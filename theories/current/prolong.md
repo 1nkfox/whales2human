@@ -89,14 +89,26 @@ animals. sw061b alone holds 426 of the 908 cue steps and 103 of the 260 entered 
 | Variant | Cue steps | Odds ratio on stopping | Held-out gain |
 | --- | ---: | ---: | ---: |
 | Without sw061b (training and test) | 482 | 1.018 | −0.00039 |
-| Entry counted only once 2 of its clicks have arrived | 549 | 1.400 | −0.00009 |
+| Entry counted only once 2 of its clicks have arrived | 549 | 1.400 (post hoc date jackknife 1.054–1.859; rotation p_rev 0.115) | −0.00009 |
 | Entry within the last 1 s only | 866 | 0.835 | +0.000003 |
 | Codas with any entering click within 5 ms of a wearer click dropped (absorption check; 48 codas) | 766 | 0.985 | −0.00027 |
 
 The variants point in both directions. An entry heard for at least two clicks goes with
-**earlier** stopping (1.40), and a very recent entry goes with later stopping (0.84). We did
-not fit uncertainty for these variants and draw no conclusion from them. Choosing one
+**earlier** stopping (1.40), and a very recent entry goes with later stopping (0.84). Choosing one
 of them now would be selecting a rule from the same examples.
+
+**Post hoc, after review by @siriusfreak.** The plan fitted no uncertainty for the variants.
+We have now computed one for the 2-click cue with the frozen date jackknife and the frozen
+199 rotations (same seed and draw order), using
+[`prolong_review.py`](../../experiments/prolong_review.py). Its date jackknife interval is
+**1.054–1.859**, which excludes 1 in the reverse direction (earlier stopping). The rotation
+null does not support it: mean rotated β +0.041, p_rev 0.115 (p_pred 0.89). Under the frozen
+rule a reverse result needs p_rev ≤ 0.05, so even as a primary cue this variant would not
+count as a reverse-direction refutation. It is a sensitivity variant, not the verdict. The
+two uncertainty measures disagree here; the rotation null, which keeps each tag's timing
+structure, is the frozen test of direction.
+(Earlier version of this paragraph: "We did not fit uncertainty for these variants and draw
+no conclusion from them.")
 
 ## Cross-view duplicates
 
