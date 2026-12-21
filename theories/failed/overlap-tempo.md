@@ -68,14 +68,52 @@ gap is within 2 ms. Both rows are flagged. The rule removed **271
 cases**, 55 of them cue cases, that would otherwise have been retained.
 Two selection steps look past t0. Both are stated in the plan. The
 duplicate rule compares the target's full gaps. "Wearer already calling"
-(17 cases) excludes a target that starts while an earlier wearer coda
-still has clicks after t0. The baseline also looks past t0, which the
+(17 cases) excludes a target that starts while a wearer coda that began in
+the previous 60 s still has clicks after t0, or has an unknown end (see
+[plan clarifications](#plan-clarifications)). The baseline also looks past t0, which the
 review pointed out. It is chosen by the target's eventual click count,
 and that count is known only once the coda ends. Every comparison here
 is therefore **conditional on the eventual click count**. It is not a
 forecast made at t0 alone. Of the 826 retained cases, 253 are cue cases. **124 of them (49%) come
 from one tag, sw061b (2015-03-02)**. Dates come from the S01 `Date`
 column of each tag's codas.
+
+## Plan clarifications
+
+Added after review by [@siriusfreak](https://github.com/siriusfreak) on
+#435. The frozen plan is unchanged. The scorer, written before the outcomes
+were computed, implements two of the eligibility steps more narrowly than
+the plan's literal wording. The plan does not state either reading, so the
+frozen counts above depend on them:
+
+1. **Step 4, "wearer already calling".** The scorer looks only at wearer
+   rows that started in `[t0 − 60 s, t0)`. An unknown-end wearer row
+   (over 40 clicks or a non-positive gap) counts as calling only if it
+   started in that window. Read literally ("another wearer row started
+   before t0 … unknown"), a single unknown-end row on sw061b would exclude
+   every later sw061b coda. That gives **314** exclusions, all on sw061b,
+   instead of 17.
+2. **Step 6, "cue unknown".** The scorer excludes a case only when the cue
+   or the placebo is still unsettled after all rows are read. A known click
+   from another row in the window therefore settles the cue. Read row by
+   row, each unknown-end row must settle both windows by its own clicks.
+   That gives **58** exclusions instead of 48.
+
+The literal readings, scored as a **post hoc sensitivity** with the frozen
+gates and seeds:
+
+| reading | wearer already calling | cue unknown | retained (cue) | Δ | date bootstrap 95% | held-out MSE M0 → M1 | p | power | verdict |
+| --- | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | --- |
+| frozen implementation | 17 | 48 | 826 (253) | +0.90% | −0.87% to +3.83% | 0.01654027 → 0.01657887 | 0.1306 | 90% | refuted |
+| literal step 4 | 314 | 31 | 598 (154) | +1.31% | −1.29% to +4.49% | 0.01657999 → 0.01663284 | 0.1000 | 100% | refuted |
+| literal step 6 | 17 | 58 | 816 (243) | +1.09% | −0.77% to +4.17% | 0.01664302 → 0.01666571 | 0.1036 | 95% | refuted |
+| both literal | 314 | 33 | 596 (152) | +1.40% | −1.21% to +4.54% | 0.01658871 → 0.01663623 | 0.0896 | 100% | refuted |
+
+Under the literal step 4 reading, sw061b loses most of its cases. The
+dominant tag for G5 then moves to 2015-03-26. Under every reading G1 passes
+and G2 to G5 fail. The frozen rule returns "refuted" each time. We keep the
+frozen implementation as the primary score because it was committed before
+any tempo was computed (53ce0389).
 
 ## Result beside the comparison
 

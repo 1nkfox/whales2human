@@ -162,8 +162,29 @@ def window_state(tag, t0, lo, hi, before):
     return None if unknown else 0
 
 
-def evaluate(x, tag, flagged):
-    """(reason, None) or ("retained", case dict) for one wearer row."""
+def unsettled_rows(tag, t0):
+    """Post hoc per-row reading of step 6: an unknown-end non-wearer row
+    started in [t0 - 60, t0) whose own known clicks neither fall in nor
+    pass the cue window, or (if it started before t0 - 3) the placebo
+    window. Other rows' clicks are not allowed to settle it."""
+    for r in tag.started(t0 - BASE_W, t0):
+        if r["focal"] != 0 or r["end"] is not None:
+            continue
+        if not has_click(r, t0 - CUE_W, t0) and r["clicks"][-1] < t0:
+            return True
+        if (r["start"] < t0 - PL_HI and not has_click(r, t0 - PL_LO, t0 - PL_HI)
+                and r["clicks"][-1] < t0 - PL_HI):
+            return True
+    return False
+
+
+def evaluate(x, tag, flagged, reading=()):
+    """(reason, None) or ("retained", case dict) for one wearer row.
+    `reading` (post hoc, see the result page's plan clarifications) may
+    hold "literal4" (step 4 over every earlier wearer row, however old) and
+    "literal6" (step 6 judged row by row). The default is the frozen
+    implementation: step 4 over wearer rows started in [t0 - 60, t0) and
+    step 6 as "the cue or placebo is still unsettled"."""
     if x["end"] is None:
         return "target end unknown", None
     if x["n"] < 3:
@@ -172,8 +193,9 @@ def evaluate(x, tag, flagged):
         return "duplicate in target", None
     t0 = x["start"]
     earlier = [r for r in tag.started(t0 - BASE_W, t0) if r is not x]
-    for w in earlier:
-        if w["focal"] == 1 and (w["end"] is None or w["end"] > t0):
+    calling = (tag[:bisect.bisect_left(tag.starts, t0)] if "literal4" in reading else earlier)
+    for w in calling:
+        if w is not x and w["focal"] == 1 and (w["end"] is None or w["end"] > t0):
             return "wearer already calling", None
     base = [w for w in earlier if w["focal"] == 1 and w["n"] == x["n"] and
             w["end"] is not None and t0 - BASE_W <= w["end"] <= t0]
@@ -187,7 +209,7 @@ def evaluate(x, tag, flagged):
                    len(r["clicks"]) >= 2 and r["clicks"][1] <= t0
                    for r in tag.started(t0 - BASE_W, t0)))
     plac = window_state(tag, t0, t0 - PL_LO, t0 - PL_HI, t0 - PL_HI)
-    if cue is None or plac is None:
+    if cue is None or plac is None or ("literal6" in reading and unsettled_rows(tag, t0)):
         return "cue unknown", None
     hist = {b["line"]}
     hist |= {r["line"] for r in tag.started(b["start"], t0)}
@@ -204,7 +226,7 @@ def evaluate(x, tag, flagged):
                             tgaps=list(x["gaps"]), bgaps=list(b["gaps"]))
 
 
-def select(rows, flagged):
+def select(rows, flagged, reading=()):
     tags = defaultdict(list)
     for r in rows:
         tags[r["tag"]].append(r)
@@ -215,7 +237,7 @@ def select(rows, flagged):
         for x in tags[t]:
             if x["focal"] != 1:
                 continue
-            reason, case = evaluate(x, tags[t], flagged)
+            reason, case = evaluate(x, tags[t], flagged, reading)
             table[t][reason] += 1
             if case:
                 cases.append(case)
@@ -395,6 +417,21 @@ def bootstrap(cases, ys, rng):
     return vals[int(0.025 * BOOT)], vals[int(0.975 * BOOT) - 1]
 
 
+def frozen_score(cases):
+    """The frozen gates, bootstrap, power checks and verdict, with the
+    published seeds."""
+    ys = [c["y"] for c in cases]
+    rng = random.Random(SEED)
+    g = gates(cases, ys, SHUFFLES, rng)
+    ci = bootstrap(cases, ys, rng)
+    pw, _ = power(cases, ys, +1, random.Random(SEED + 1))
+    rev = power(cases, ys, -1, random.Random(SEED + 2))
+    refuted = pw >= 0.8 and ((g["b_all"] is not None and g["b_all"] <= 0) or g["gain1"] <= 0
+                             or (g["p"] is not None and g["p"] > 0.05))
+    verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
+    return g, ci, pw, rev, verdict
+
+
 def pct(x):
     return 100 * (math.exp(x) - 1)
 
@@ -437,6 +474,34 @@ def variant(label, cases, rng, out=print):
         f"{sum(1 for b in g['fold_b'].values() if b is not None and b > 0)}/{len(g['fold_b'])}; "
         f"p {g['p']:.4f}; without {g['dom_date']} gain {g['gain5']:+.3e}")
     return g
+
+
+def plan_reading_section(rows, flagged):
+    """Post hoc: the frozen counts rest on two readings of the plan that its
+    text does not state (pointed out by @siriusfreak in review of #435)."""
+    print("\nPlan clarifications: literal readings of steps 4 and 6 (post hoc sensitivity)")
+    print("Frozen implementation: step 4 counts only wearer rows started in [t0 - 60, t0);")
+    print("step 6 excludes only when the cue or placebo is still unsettled after all rows.")
+    for label, reading in (("literal step 4", ("literal4",)),
+                           ("literal step 6", ("literal6",)),
+                           ("literal steps 4 and 6", ("literal4", "literal6"))):
+        table, cs = select(rows, flagged, reading)
+        total = Counter()
+        for c in table.values():
+            total += c
+        by4 = Counter(t for t, c in table.items() for _ in range(c["wearer already calling"]))
+        g, (lo, hi), pw, (rp, rs), verdict = frozen_score(cs)
+        print(f"  {label}: " + ", ".join(f"{r} {total[r]}" for r in REASONS))
+        print(f"    wearer already calling by tag: " +
+              ", ".join(f"{t} {k}" for t, k in sorted(by4.items())))
+        print(f"    cue {sum(c['cue'] for c in cs)}; Delta {g['delta']:+.6f} ({pct(g['delta']):+.2f}%, "
+              f"date bootstrap {pct(lo):+.2f}% to {pct(hi):+.2f}%); M0 {g['mse']['M0']:.8f}, "
+              f"M1 {g['mse']['M1']:.8f}, gain {g['gain1']:+.3e}; folds b>0 "
+              f"{sum(1 for b in g['fold_b'].values() if b is not None and b > 0)}/{len(g['fold_b'])}; "
+              f"p {g['p']:.4f}; gain(M2 over Mp) {g['gain2']:+.3e}; without {g['dom_date']} "
+              f"gain {g['gain5']:+.3e}; " + " ".join(f"{k} {'pass' if g[k] else 'fail'}"
+                                                     for k in ("G1", "G2", "G3", "G4", "G5")))
+        print(f"    power {pw:.0%}, reverse supported {rs} of {POWER_REPS}; verdict {verdict}")
 
 
 def missed_click_section(cases):
@@ -535,6 +600,18 @@ def self_test():
     assert evaluate(tgt, tag([base, run, tgt]), set())[0] == "wearer already calling"
     run = make_row(4, "t", 41, ["0.1"] * 40, "5", W)           # unknown end
     assert evaluate(tgt, tag([base, run, tgt]), set())[0] == "wearer already calling"
+    # post hoc plan readings: an unknown-end wearer row started over 60 s
+    # earlier excludes only under the literal step 4 reading
+    old = make_row(4, "t", 41, ["0.1"] * 40, "-100", W)
+    assert evaluate(tgt, tag([old, base, tgt]), set())[0] == "retained"
+    assert evaluate(tgt, tag([old, base, tgt]), set(), ("literal4",))[0] == "wearer already calling"
+    # an unsettled unknown-end row is excused by another row's cue click only
+    # under the frozen (global) reading of step 6
+    unk = make_row(3, "t", 41, ["0.1"] * 40, "10", O)          # known to 14.0
+    o = make_row(6, "t", 2, ["0.3"], "19.4", O)                # click 19.7 in the cue window
+    plc = make_row(7, "t", 2, ["0.1"], "16.6", O)              # settles the placebo
+    assert evaluate(tgt, tag([base, unk, o, plc, tgt]), set())[1]["cue"] == 1
+    assert evaluate(tgt, tag([base, unk, o, plc, tgt]), set(), ("literal6",))[0] == "cue unknown"
     # baseline must end within 60 s and have the same count
     far = make_row(1, "t", 5, ["0.2"] * 4, "-45", W)           # ends -44.2
     assert evaluate(tgt, tag([far, tgt]), set())[0] == "no recent own baseline"
@@ -649,9 +726,7 @@ def main():
     insid = sum(c["inside"] for c in cases if c["cue"])
     print(f"\nCue cases with another voice's click inside the target coda: {insid} of {ncue}")
 
-    rng = random.Random(SEED)
-    g = gates(cases, ys, SHUFFLES, rng)
-    lo, hi = bootstrap(cases, ys, rng)
+    g, (lo, hi), pw, (rp, rs), verdict = frozen_score(cases)
     print(f"\nDelta = mean y(cue) - mean y(no cue) = {g['delta']:+.6f} "
           f"({pct(g['delta']):+.2f}% tempo; date bootstrap 95% {pct(lo):+.2f}% to {pct(hi):+.2f}%)")
     print(f"Dominant tag {g['dom']} ({g['dom_date']}): {g['dom_cues']} of {ncue} cue cases")
@@ -667,14 +742,10 @@ def main():
     print(f"Without {g['dom_date']}: gain {g['gain5']:+.3e}, b {g['b5']:+.6f}")
     for k in ("G1", "G2", "G3", "G4", "G5"):
         print(f"{k}: {'pass' if g[k] else 'fail'}")
-    pw, _ = power(cases, ys, +1, random.Random(SEED + 1))
-    rp, rs = power(cases, ys, -1, random.Random(SEED + 2))
     print(f"\nPower (+5% injected on shuffled y): G1-G3,G5 pass in {pw:.0%} of {POWER_REPS}")
     print(f"Reverse (-5% injected): G1-G3,G5 pass in {rp:.0%}; supported in {rs} of {POWER_REPS}")
-    refuted = pw >= 0.8 and ((g["b_all"] is not None and g["b_all"] <= 0) or g["gain1"] <= 0
-                             or (g["p"] is not None and g["p"] > 0.05))
-    verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
     print(f"\nVerdict: {verdict}")
+    plan_reading_section(rows, flagged)
     missed_click_section(cases)
     recognition_section(cases)
     recovery_section(Path(args.root), manifest(), cases)
