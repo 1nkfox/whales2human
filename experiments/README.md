@@ -4229,3 +4229,10 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## DTAG frame QC
+
+[Result](../theories/current/frame-qc.md) · [Frozen plan](frame-qc/plan.md) ·
+[Commands and expected counts](frame-qc/README.md). This offline check uses
+all 27 S06 v2 sensor files without audio. The later panel gives 380/384
+abrupt 20° detections on quiet copies but only 1/384 four-second ramps.
