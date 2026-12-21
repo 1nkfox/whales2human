@@ -97,3 +97,22 @@ from root with NumPy and SciPy is
 `python3 -m experiments.second_sensor "$D"`. Print group totals,
 exclusions, logs and trial locators. Recalculate the deciding
 counts or predictions independently.
+
+## Implementation details before fitting M
+
+The end-time recount uses #426 a7d1fca. Match the first n−1 strictly
+positive slots **in place** or abstain, n ≤ 40. Include the same 60 s
+context lookback. Cross-tag flags apply to both copies if either is
+focal, as in #426. Group tags by year and ordinal day in S06 names,
+including 103a on its own date. No files necessary for sw114a
+(no non-wearer candidates) or sw133b (no focal labels). W02 guard
+requires the outcome deadline strictly before flag minus 30 s.
+
+Retain spaced pitch cases first. Then test calibration so whether a
+sensor passes cannot rearrange the cue sample. Keep the primary
+controls and eligible pool fixed for the extra no-click and pitch
+scores. Take past-only matches from the same pool. Report raw control
+hits for that pool too. Tied issue times use lower S19A line.
+For rotation sort by time on each tag and use one random nonzero
+circular shift per tag per draw. Drop dates with no matches and show
+them explicitly. Use precomputed tag orientation as supplied.
