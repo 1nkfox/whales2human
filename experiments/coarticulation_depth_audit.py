@@ -4,8 +4,9 @@
 Verifies SHA-256 checksums for S58B (focal-coarticulation-metadata.csv, codamd.csv),
 S81A (Shane_Annotations.xlsx), and 19 S06 v2 .mat sensor files; reproduces the
 PhonologyCodaVowel.R binomial mixed model (lines 211 to 265); and tests survival
-under subtype screening, continuous hydrostatic depth and causal past-only posture,
-within-coda Last-Click controls, time-reversal placebos, within-bout fixed effects,
+under subtype screening (including Overlap-only and Blend-kept sensitivity),
+continuous hydrostatic depth and causal past-only posture, paired Last-Click
+(exact McNemar) and backward controls, within-bout fixed effects on f1pk and specpk,
 per-whale concentration, and development vs. later date splits.
 """
 from __future__ import annotations
@@ -132,6 +133,15 @@ def shane_to_s06_tag(rec_str: str, date_str: str) -> str:
     return f"sw{yr}_{short}"
 
 
+def shane_date_to_iso(date_str: str) -> str:
+    ds = date_str.strip()
+    if re.match(r"\d{2}-\d{2}-\d{4}$", ds):
+        dd, mm, yyyy = ds.split("-")
+        return f"{yyyy}-{mm}-{dd}"
+    dt = datetime(1899, 12, 30) + timedelta(days=int(float(ds)))
+    return dt.strftime("%Y-%m-%d")
+
+
 def tag_to_true_date(tag: str) -> str:
     m = re.match(r"sw(\d{2})_(\d{3})([a-z])$", tag)
     if not m:
@@ -198,6 +208,13 @@ def clean_float(val: float | np.floating | None) -> float | None:
     return f
 
 
+def exact_mcnemar_p(b_c1_only: int, c_clast_only: int) -> float:
+    n_disc = b_c1_only + c_clast_only
+    if n_disc == 0:
+        return 1.0
+    return float(stats.binomtest(min(b_c1_only, c_clast_only), n_disc, 0.5, alternative="two-sided").pvalue)
+
+
 def ols_fit(y: np.ndarray, X: np.ndarray):
     beta, _, _, _ = np.linalg.lstsq(X, y, rcond=None)
     resid = y - X @ beta
@@ -245,8 +262,12 @@ def logit_fit(y: np.ndarray, X: np.ndarray, ridge: float = 1e-4, max_iter: int =
     return b, se, z, pval
 
 
-def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 31):
-    """Exact binomial GLMM with random intercept (1 | group) via Gauss-Hermite quadrature."""
+def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 61):
+    """Exact binomial GLMM with random intercept (1 | group) via Gauss-Hermite quadrature.
+
+    Uses full (k+1)x(k+1) inverse Hessian for fixed-effect covariance so uncertainty in
+    log(sd_whale) propagates into fixed-effect SEs, and returns optimizer status.
+    """
     uniq = sorted(set(groups))
     g_arr = np.array(groups)
     g_idx = [np.where(g_arr == u)[0] for u in uniq]
@@ -257,7 +278,7 @@ def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 3
 
     def nll_and_grad(params: np.ndarray) -> tuple[float, np.ndarray]:
         beta = params[:k]
-        log_sd = float(np.clip(params[k], -10.0, 4.0))
+        log_sd = float(np.clip(params[k], -8.0, 3.0))
         sd = math.exp(log_sd)
         eta_base = X @ beta
         total = 0.0
@@ -274,7 +295,6 @@ def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 3
             total -= m + math.log(z_norm)
             w_post /= z_norm
             diff = p - y[idx, None]
-            # Weighted score across quadrature nodes
             w_diff = diff @ w_post
             grad_b += X[idx].T @ w_diff
             grad_lsd += sd * float(np.sum(w_post * gh_z * np.sum(diff, axis=0)))
@@ -288,7 +308,7 @@ def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 3
         jac=True,
         method="L-BFGS-B",
         bounds=bounds,
-        options={"ftol": 1e-12, "gtol": 1e-7, "maxiter": 300},
+        options={"ftol": 1e-13, "gtol": 1e-8, "maxiter": 400},
     )
     params = res.x
     eps = 1e-5
@@ -300,11 +320,16 @@ def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 3
         _, gm = nll_and_grad(params - ei)
         H[:, i] = (gp - gm) / (2.0 * eps)
     H = 0.5 * (H + H.T)
-    cov = np.linalg.pinv(H[:k, :k])
+    # Use full joint covariance when log_sd is interior; fall back to beta block at boundary
+    if -7.9 < params[k] < 2.9:
+        cov_full = np.linalg.pinv(H)
+        cov = cov_full[:k, :k]
+    else:
+        cov = np.linalg.pinv(H[:k, :k])
     se = np.sqrt(np.maximum(np.diag(cov), 0.0))
     z = np.where(se > 0, params[:k] / se, np.nan)
     pval = 2.0 * stats.norm.sf(np.abs(z))
-    return params[:k], se, z, pval, float(math.exp(float(np.clip(params[k], -10.0, 4.0)))), float(-res.fun)
+    return params[:k], se, z, pval, float(math.exp(float(np.clip(params[k], -8.0, 3.0)))), float(-res.fun), bool(res.success)
 
 
 def zscore(arr: np.ndarray) -> np.ndarray:
@@ -340,6 +365,63 @@ def cluster_bootstrap_stat(rows: list[dict], cluster_fn, stat_fn, reps: int, rng
     }
 
 
+def audit_row_date_swaps(rows: list[dict]) -> dict:
+    """Row-by-row check of tagondt and codadt against true_date (S06 DOY / S81A calendar)."""
+    by_tag: dict[str, dict] = {}
+    total_tagondt_swapped = 0
+    total_codadt_swapped = 0
+    total_either_swapped = 0
+    for r in rows:
+        td = r["true_date"]
+        t_sw = r["tagondt_csv"][:10] != td
+        c_sw = r["codadt_csv"][:10] != td
+        e_sw = t_sw or c_sw
+        total_tagondt_swapped += int(t_sw)
+        total_codadt_swapped += int(c_sw)
+        total_either_swapped += int(e_sw)
+        entry = by_tag.setdefault(
+            r["tag"],
+            {
+                "tag": r["tag"],
+                "whale": r["whale"],
+                "true_date": td,
+                "total_rows": 0,
+                "swapped_rows": 0,
+                "valid_rows": 0,
+                "csv_dates_seen": set(),
+            },
+        )
+        entry["total_rows"] += 1
+        entry["csv_dates_seen"].add(r["tagondt_csv"][:10])
+        if e_sw:
+            entry["swapped_rows"] += 1
+        else:
+            entry["valid_rows"] += 1
+
+    swapped_tags = []
+    for tag, info in sorted(by_tag.items()):
+        if info["swapped_rows"] > 0:
+            swapped_tags.append({
+                "tag": info["tag"],
+                "whale": info["whale"],
+                "true_date": info["true_date"],
+                "csv_dates_seen": sorted(info["csv_dates_seen"]),
+                "swapped_rows": info["swapped_rows"],
+                "valid_rows": info["valid_rows"],
+                "total_rows": info["total_rows"],
+            })
+
+    return {
+        "swapped_tags_n": len(swapped_tags),
+        "total_tags_n": len(by_tag),
+        "swapped_rows_n": total_either_swapped,
+        "tagondt_swapped_rows_n": total_tagondt_swapped,
+        "codadt_swapped_rows_n": total_codadt_swapped,
+        "swapped_rows_pct": round(100.0 * total_either_swapped / len(rows), 2) if rows else 0.0,
+        "tags": swapped_tags,
+    }
+
+
 def build_dataset(root: Path) -> tuple[list[dict], dict]:
     coart_csv = locate_file(root, "focal-coarticulation-metadata.csv", ("S58B", "coda-vowel-phonology", ""))
     codamd_csv = locate_file(root, "codamd.csv", ("S58B", "coda-vowel-phonology", ""))
@@ -367,6 +449,7 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
 
     rows: list[dict] = []
     dt_mismatch_max = 0.0
+    shane_doy_date_mismatches = 0
     for idx, r in enumerate(raw_rows):
         pcid = int(r["prevcodanum"])
         cid = int(r["codanum"])
@@ -386,6 +469,8 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
         cur_end_k = sample_s06_causal(s06_map[tag], t_cur_end)
 
         true_date = tag_to_true_date(tag)
+        if shane_date_to_iso(cs["Date"]) != true_date:
+            shane_doy_date_mismatches += 1
         cur_cmd = codamd.get(cid, {})
         prev_cmd = codamd.get(pcid, {})
         numpks = int(r["numpks"])
@@ -403,7 +488,12 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
             "subtype": r["handvsubtype"].strip(),
             "prevcodanum": pcid,
             "codanum": cid,
+            "prevclicknum": int(r["prevclicknum"]),
+            "clicknum": int(r["clicknum"]),
             "deltasec": deltasec,
+            "duration": float(cs["Duration"]),
+            "nclicks_s81a": int(float(cs["nClicks"])),
+            "prev_nclicks_s81a": int(float(ps["nClicks"])),
             "prevf1pk": flt(r["prevf1pk"]),
             "f1pk": flt(r["f1pk"]),
             "prevspecpk": flt(r["prevspecpk"]),
@@ -414,6 +504,7 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
             "prevmatch": mismatch_flag(r["prevhandvcat"], prevnumpks),
             "is_change": 1.0 if r["coart"] in ("ia", "ai") else 0.0,
             "tagondt_csv": r["tagondt"],
+            "codadt_csv": r["codadt"],
             "tag": tag,
             "ptag": ptag,
             "true_date": true_date,
@@ -438,51 +529,63 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
         })
 
     by_prevcid: dict[int, list[dict]] = defaultdict(list)
+    by_cid: dict[int, dict] = {}
     for r in rows:
         by_prevcid[r["prevcodanum"]].append(r)
+        by_cid[r["codanum"]] = r
+
     for r in rows:
         nxt = by_prevcid.get(r["codanum"], [])
         if len(nxt) == 1:
             r["clast_f1pk"] = nxt[0]["prevf1pk"]
             r["clast_specpk"] = nxt[0]["prevspecpk"]
             r["clast_numpks"] = nxt[0]["prevnumpks"]
+            r["clast_clicknum"] = nxt[0]["prevclicknum"]
             r["clast_match"] = mismatch_flag(r["handv"], nxt[0]["prevnumpks"])
             r["c1_minus_clast"] = r["f1pk"] - r["clast_f1pk"]
+            r["c1_minus_clast_specpk"] = r["specpk"] - r["clast_specpk"]
         else:
             r["clast_f1pk"] = math.nan
             r["clast_specpk"] = math.nan
             r["clast_numpks"] = -1
+            r["clast_clicknum"] = -1
             r["clast_match"] = math.nan
             r["c1_minus_clast"] = math.nan
+            r["c1_minus_clast_specpk"] = math.nan
+        # Attach previous coda's subtype when prevcodanum itself appears as a codanum
+        prev_row = by_cid.get(r["prevcodanum"])
+        r["prev_subtype_known"] = prev_row is not None
+        r["prev_subtype"] = prev_row["subtype"] if prev_row is not None else None
 
+    r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
     meta = {
         "n_rows": len(rows),
         "n_unique_codanum": len(set(r["codanum"] for r in rows)),
         "same_tag_always": all(r["tag"] == r["ptag"] for r in rows),
         "s06_in_bounds": sum(1 for r in rows if r["in_bounds"]),
         "deltasec_vs_s81a_max_abs_err_s": round(dt_mismatch_max, 9),
+        "shane_vs_s06_doy_date_mismatches": shane_doy_date_mismatches,
         "n_tags": len(s06_map),
-        "n_dates": len(set(r["true_date"] for r in rows)),
-        "n_dev_dates": len(set(r["true_date"] for r in rows if r["dev_split"])),
-        "n_later_dates": len(set(r["true_date"] for r in rows if not r["dev_split"])),
+        "n_dates_all": len(set(r["true_date"] for r in rows)),
+        "n_dev_dates_all": len(set(r["true_date"] for r in rows if r["dev_split"])),
+        "n_later_dates_all": len(set(r["true_date"] for r in rows if not r["dev_split"])),
+        "n_dates_r_exact": len(set(r["true_date"] for r in r_exact)),
+        "n_dev_dates_r_exact": len(set(r["true_date"] for r in r_exact if r["dev_split"])),
+        "n_later_dates_r_exact": len(set(r["true_date"] for r in r_exact if not r["dev_split"])),
+        "n_switch_dates_r_exact": len(set(r["true_date"] for r in r_exact if r["is_change"] == 1.0)),
         "n_whales": len(set(r["whale"] for r in rows)),
+        "s58b_prevclicknum_vs_s81a_nclicks_mismatches_all": sum(1 for r in rows if r["prevclicknum"] != r["prev_nclicks_s81a"]),
+        "s58b_prevclicknum_vs_s81a_nclicks_mismatches_r": sum(1 for r in r_exact if r["prevclicknum"] != r["prev_nclicks_s81a"]),
         "s06_fs_hz": {t: s06_map[t]["fs"] for t in sorted(s06_map)},
     }
     return rows, meta
 
 
 def integrity_audit(rows: list[dict]) -> dict:
-    by_tag: dict[str, list[dict]] = defaultdict(list)
-    for r in rows:
-        by_tag[r["tag"]].append(r)
-    swapped_tags = []
-    swapped_rows = 0
-    for tag, rs in sorted(by_tag.items()):
-        td = rs[0]["true_date"]
-        csv_d = rs[0]["tagondt_csv"][:10]
-        if td != csv_d:
-            swapped_tags.append({"tag": tag, "whale": rs[0]["whale"], "true_date": td, "csv_date": csv_d, "rows": len(rs)})
-            swapped_rows += len(rs)
+    r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
+    dt_lt_10_all = [r for r in rows if 0 < r["deltasec"] < 10]
+    date_swap_all = audit_row_date_swaps(rows)
+    date_swap_r = audit_row_date_swaps(r_exact)
 
     xbout_all = [r for r in rows if not r["same_bout"]]
     xbout_by_coart = {}
@@ -522,12 +625,11 @@ def integrity_audit(rows: list[dict]) -> dict:
     ]
 
     return {
-        "date_swap": {
-            "swapped_tags_n": len(swapped_tags),
-            "total_tags_n": len(by_tag),
-            "swapped_rows_n": swapped_rows,
-            "swapped_rows_pct": round(100.0 * swapped_rows / len(rows), 2),
-            "tags": swapped_tags,
+        "date_swap": date_swap_all,
+        "date_swap_r_exact": {
+            "swapped_rows_n": date_swap_r["swapped_rows_n"],
+            "total_rows_n": len(r_exact),
+            "swapped_rows_pct": date_swap_r["swapped_rows_pct"],
         },
         "cross_bout": {
             "n": len(xbout_all),
@@ -536,7 +638,10 @@ def integrity_audit(rows: list[dict]) -> dict:
             "by_coart": xbout_by_coart,
         },
         "subtypes": {
-            "total_flagged": sum(1 for r in rows if r["subtype"] != ""),
+            "total_flagged_all_1097": sum(1 for r in rows if r["subtype"] != ""),
+            "total_flagged_dt_lt_10_all_whales": sum(1 for r in dt_lt_10_all if r["subtype"] != ""),
+            "n_dt_lt_10_all_whales": len(dt_lt_10_all),
+            "total_flagged_r_exact_760": sum(1 for r in r_exact if r["subtype"] != ""),
             "counts": dict(Counter(r["subtype"] for r in rows if r["subtype"] != "")),
             "by_coart": subtype_by_coart,
             "all_ia_mismatches_in_dataset": ia_mismatches,
@@ -551,6 +656,7 @@ def concentration_audit(rows: list[dict]) -> dict:
         pf = by_w.get("PINCHY", 0) + by_w.get("FORK", 0)
         return {
             "n_pairs": len(sub),
+            "n_dates": len(set(r["true_date"] for r in sub)),
             "n_switches": len(sw),
             "ia": sum(1 for r in sw if r["coart"] == "ia"),
             "ai": sum(1 for r in sw if r["coart"] == "ai"),
@@ -590,6 +696,7 @@ def fit_match_suite(
     run_exact_r: bool,
     boot_reps: int,
     rng: np.random.Generator,
+    bout_key: str = "bout",
 ) -> dict:
     sub_v = [r for r in sub if math.isfinite(r[ykey])]
     y = np.array([r[ykey] for r in sub_v])
@@ -605,7 +712,7 @@ def fit_match_suite(
 
     out: dict = {"n": len(sub_v), "n_change": int(chg.sum()), "n_mismatch": int(y.sum())}
 
-    def pack_glmm(b, se, z, p, sd, ll):
+    def pack_glmm(b, se, z, p, sd, ll, ok):
         return {
             "beta_change": round(float(b[1]), 4),
             "se": round(float(se[1]), 4),
@@ -613,25 +720,26 @@ def fit_match_suite(
             "p": clean_float(float(f"{p[1]:.6g}")),
             "sd_whale": round(float(sd), 4),
             "loglik": round(float(ll), 4),
+            "converged": ok,
         }
 
     if run_exact_r:
         XA = np.column_stack([np.ones(len(sub_v)), chg, hv_i, phv_i])
-        out["glmm_exact_r_gh21"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=21))
-        out["glmm_exact_r_gh41"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=41))
+        out["glmm_exact_r_gh61"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=61))
+        out["glmm_exact_r_gh101"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=101))
         XA_d = np.column_stack([np.ones(len(sub_v)), chg, hv_i, phv_i, logp, logp * v_target])
-        out["glmm_exact_r_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XA_d, grps, n_gh=41))
+        out["glmm_exact_r_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XA_d, grps, n_gh=61))
         XA_dp = np.column_stack([np.ones(len(sub_v)), chg, hv_i, phv_i, logp, dep, logp * v_target, dpdt, pitch])
-        out["glmm_exact_r_plus_depth_posture"] = pack_glmm(*glmm_ri_logit(y, XA_dp, grps, n_gh=41))
+        out["glmm_exact_r_plus_depth_linP_posture"] = pack_glmm(*glmm_ri_logit(y, XA_dp, grps, n_gh=61))
 
     XB = np.column_stack([np.ones(len(sub_v)), chg, v_target])
-    out["glmm_pooled_raw"] = pack_glmm(*glmm_ri_logit(y, XB, grps, n_gh=41))
+    out["glmm_pooled_raw_gh61"] = pack_glmm(*glmm_ri_logit(y, XB, grps, n_gh=61))
+    out["glmm_pooled_raw_gh101"] = pack_glmm(*glmm_ri_logit(y, XB, grps, n_gh=101))
     XC = np.column_stack([np.ones(len(sub_v)), chg, v_target, logp, logp * v_target])
-    out["glmm_pooled_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XC, grps, n_gh=41))
+    out["glmm_pooled_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XC, grps, n_gh=61))
     XD = np.column_stack([np.ones(len(sub_v)), chg, v_target, logp, dep, logp * v_target, dpdt, pitch])
-    out["glmm_pooled_plus_depth_posture"] = pack_glmm(*glmm_ri_logit(y, XD, grps, n_gh=41))
+    out["glmm_pooled_plus_depth_linP_posture"] = pack_glmm(*glmm_ri_logit(y, XD, grps, n_gh=61))
 
-    # Same-vowel directional counts & Fisher exact tests
     if ykey == "prevmatch":
         a_chg = [r for r in sub_v if r["coart"] == "ai"]
         a_sty = [r for r in sub_v if r["coart"] == "aa"]
@@ -670,15 +778,15 @@ def fit_match_suite(
             "stay_n": n0,
             "stay_pct": round(100.0 * k0 / n0, 2) if n0 else None,
             "fisher_p": clean_float(float(f"{fp:.6g}")) if math.isfinite(fp) else None,
-            "depth_wfe_logit_beta": dep_b,
-            "depth_wfe_logit_p": dep_p,
+            "depth_linP_wfe_logit_beta": dep_b,
+            "depth_linP_wfe_logit_p": dep_p,
         }
 
     out["a_vowel"] = dir_summary(a_chg, a_sty)
     out["i_vowel"] = dir_summary(i_chg, i_sty)
 
     if boot_reps > 0:
-        def pooled_depth_fe_stat(sample: list[dict]) -> float | None:
+        def pooled_depth_wfe_ridge_stat(sample: list[dict]) -> float | None:
             ys = np.array([r[ykey] for r in sample])
             chgs = np.array([r["is_change"] for r in sample])
             if ys.sum() < 2 or chgs.sum() < 2 or (len(sample) - chgs.sum()) < 2:
@@ -691,12 +799,41 @@ def fit_match_suite(
             b, _, _, _ = logit_fit(ys, X, ridge=1e-2)
             return float(b[1])
 
-        out["boot_pooled_plus_depth_by_date"] = cluster_bootstrap_stat(
-            sub_v, lambda r: r["true_date"], pooled_depth_fe_stat, boot_reps, rng
+        out["boot_wfe_ridge001_pooled_plus_depth_by_date"] = cluster_bootstrap_stat(
+            sub_v, lambda r: r["true_date"], pooled_depth_wfe_ridge_stat, boot_reps, rng
         )
-        out["boot_pooled_plus_depth_by_bout"] = cluster_bootstrap_stat(
-            sub_v, lambda r: (r["tag"], r["bout"]), pooled_depth_fe_stat, boot_reps, rng
+        out["boot_wfe_ridge001_pooled_plus_depth_by_bout"] = cluster_bootstrap_stat(
+            sub_v, lambda r: (r["tag"], r[bout_key]), pooled_depth_wfe_ridge_stat, boot_reps, rng
         )
+    return out
+
+
+def paired_c1_vs_clast_mcnemar(sub: list[dict]) -> dict:
+    """Exact paired comparison (McNemar) of Click 1 vs Last Click mismatch on codas with both clicks."""
+    paired = [r for r in sub if math.isfinite(r["match"]) and math.isfinite(r["clast_match"])]
+    missing = [r for r in sub if math.isfinite(r["match"]) and not math.isfinite(r["clast_match"])]
+    out = {
+        "n_paired": len(paired),
+        "n_missing": len(missing),
+        "missing_by_coart": dict(Counter(r["coart"] for r in missing)),
+        "by_coart": {},
+    }
+    for c in ("aa", "ia", "ai", "ii"):
+        cs = [r for r in paired if r["coart"] == c]
+        c1_only = sum(1 for r in cs if r["match"] == 1 and r["clast_match"] == 0)
+        cl_only = sum(1 for r in cs if r["match"] == 0 and r["clast_match"] == 1)
+        both_m = sum(1 for r in cs if r["match"] == 1 and r["clast_match"] == 1)
+        both_0 = sum(1 for r in cs if r["match"] == 0 and r["clast_match"] == 0)
+        out["by_coart"][c] = {
+            "n": len(cs),
+            "c1_mismatch": c1_only + both_m,
+            "clast_mismatch": cl_only + both_m,
+            "c1_only": c1_only,
+            "clast_only": cl_only,
+            "both_mismatch": both_m,
+            "both_match": both_0,
+            "exact_mcnemar_p": clean_float(float(f"{exact_mcnemar_p(c1_only, cl_only):.6g}")),
+        }
     return out
 
 
@@ -737,7 +874,6 @@ def hydrostatic_scaling_audit(rows: list[dict]) -> dict:
                 "p": clean_float(float(f"{res.pvalue:.6g}")),
             }
 
-    # Lag-1 autocorrelation in constant-depth (|dP| <= 2 m) pure 1+1+3 pairs
     lag1 = {}
     for c, pool in [("aa", aa_113), ("ii", ii_113)]:
         sub = [r for r in pool if abs(r["ddepth"]) <= 2.0 and r["same_bout"]]
@@ -760,8 +896,19 @@ def hydrostatic_scaling_audit(rows: list[dict]) -> dict:
     }
 
 
-def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generator) -> dict:
-    def pair_ols_suite(sub: list[dict], c_sw: str, c_st: str, ycol: str, dcol: str, dpcol: str, pcol: str, do_boot: bool) -> dict:
+def continuous_spectral_audit(rows: list[dict], boot_reps: int, rng: np.random.Generator) -> dict:
+    def pair_ols_suite(
+        sub: list[dict],
+        c_sw: str,
+        c_st: str,
+        ycol: str,
+        dcol: str,
+        dpcol: str,
+        pcol: str,
+        bcol: str,
+        do_boot: bool,
+        add_dur_clicks: bool = False,
+    ) -> dict:
         comb = [r for r in sub if r["coart"] in (c_sw, c_st)]
         sw = [r for r in comb if r["coart"] == c_sw]
         st = [r for r in comb if r["coart"] == c_st]
@@ -776,7 +923,7 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
         whales = sorted(set(r["whale"] for r in comb))
         W = np.column_stack([[1.0 if r["whale"] == w else 0.0 for r in comb] for w in whales[1:]]) if len(whales) > 1 else np.empty((len(comb), 0))
 
-        b_raw, se_raw, p_raw = ols_fit(y, np.column_stack([np.ones(len(comb)), is_sw]))
+        b_raw, _, p_raw = ols_fit(y, np.column_stack([np.ones(len(comb)), is_sw]))
         b_d, se_d, p_d = ols_fit(y, np.column_stack([np.ones(len(comb)), is_sw, logp, dep]))
         b_dpw, se_dpw, p_dpw = ols_fit(y, np.column_stack([np.ones(len(comb)), is_sw, logp, dep, dpdt, pitch, W]))
 
@@ -793,21 +940,22 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
             "plus_depth_post_wfe_p": clean_float(float(f"{p_dpw[1]:.6g}")),
         }
 
-        # Strict within-bout fixed effects (only bouts containing both switch and stay)
+        # Strict within-bout fixed effects grouped by the TARGET coda's bout (bcol: 'bout' or 'pbout')
         by_b = defaultdict(list)
         for r in comb:
-            by_b[(r["tag"], r["bout"])].append(r)
+            by_b[(r["tag"], r[bcol])].append(r)
         mixed = [r for _, rs in sorted(by_b.items()) if len(set(x["coart"] for x in rs)) == 2 for r in rs]
-        bouts = sorted(set((r["tag"], r["bout"]) for r in mixed))
+        bouts = sorted(set((r["tag"], r[bcol]) for r in mixed))
         if len(bouts) >= 1 and sum(1 for r in mixed if r["coart"] == c_sw) >= 2:
             ym = np.array([r[ycol] for r in mixed])
             is_swm = np.array([1.0 if r["coart"] == c_sw else 0.0 for r in mixed])
             depm = np.array([r[dcol] for r in mixed])
             logpm = np.log(np.maximum(depm, 0.0) + 10.0)
-            Bm = np.column_stack([[1.0 if (r["tag"], r["bout"]) == b_ else 0.0 for r in mixed] for b_ in bouts[1:]]) if len(bouts) > 1 else np.empty((len(mixed), 0))
+            Bm = np.column_stack([[1.0 if (r["tag"], r[bcol]) == b_ else 0.0 for r in mixed] for b_ in bouts[1:]]) if len(bouts) > 1 else np.empty((len(mixed), 0))
             Xm = np.column_stack([np.ones(len(mixed)), is_swm, logpm, depm, Bm])
             bm, sem, pm = ols_fit(ym, Xm)
             res["bout_fe_plus_depth"] = {
+                "bout_key": bcol,
                 "n_bouts": len(bouts),
                 "n_sw": int(is_swm.sum()),
                 "n_st": len(mixed) - int(is_swm.sum()),
@@ -815,26 +963,36 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
                 "se": round(float(sem[1]), 1),
                 "p": clean_float(float(f"{pm[1]:.6g}")),
             }
+            if add_dur_clicks:
+                durm = np.array([r["duration"] for r in mixed])
+                nclm = np.array([float(r["nclicks_s81a"]) for r in mixed])
+                Xmdc = np.column_stack([np.ones(len(mixed)), is_swm, logpm, depm, durm, nclm, Bm])
+                bmdc, semdc, pmdc = ols_fit(ym, Xmdc)
+                res["bout_fe_plus_depth_dur_clicks"] = {
+                    "beta_hz": round(float(bmdc[1]), 1),
+                    "se": round(float(semdc[1]), 1),
+                    "p": clean_float(float(f"{pmdc[1]:.6g}")),
+                }
             if do_boot and boot_reps > 0:
                 def bout_fe_stat(sample: list[dict]) -> float | None:
                     sb = defaultdict(list)
                     for rr in sample:
-                        sb[(rr["tag"], rr["bout"])].append(rr)
+                        sb[(rr["tag"], rr[bcol])].append(rr)
                     mx = [rr for _, rs in sb.items() if len(set(x["coart"] for x in rs)) == 2 for rr in rs]
-                    bs = sorted(set((rr["tag"], rr["bout"]) for rr in mx))
+                    bs = sorted(set((rr["tag"], rr[bcol]) for rr in mx))
                     if len(bs) < 1 or sum(1 for rr in mx if rr["coart"] == c_sw) < 2:
                         return None
                     yy = np.array([rr[ycol] for rr in mx])
                     sws = np.array([1.0 if rr["coart"] == c_sw else 0.0 for rr in mx])
                     dd = np.array([rr[dcol] for rr in mx])
                     llp = np.log(np.maximum(dd, 0.0) + 10.0)
-                    BB = np.column_stack([[1.0 if (rr["tag"], rr["bout"]) == b_ else 0.0 for rr in mx] for b_ in bs[1:]]) if len(bs) > 1 else np.empty((len(mx), 0))
+                    BB = np.column_stack([[1.0 if (rr["tag"], rr[bcol]) == b_ else 0.0 for rr in mx] for b_ in bs[1:]]) if len(bs) > 1 else np.empty((len(mx), 0))
                     XX = np.column_stack([np.ones(len(mx)), sws, llp, dd, BB])
                     bb, _, _ = ols_fit(yy, XX)
                     return float(bb[1])
 
                 res["bout_fe_plus_depth"]["boot_by_bout"] = cluster_bootstrap_stat(
-                    mixed, lambda r: (r["tag"], r["bout"]), bout_fe_stat, boot_reps, rng
+                    mixed, lambda r: (r["tag"], r[bcol]), bout_fe_stat, boot_reps, rng
                 )
         if do_boot and boot_reps > 0:
             def dpw_stat(sample: list[dict]) -> float | None:
@@ -853,7 +1011,7 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
                 return float(bb[1])
 
             res["boot_dpw_by_date"] = cluster_bootstrap_stat(comb, lambda r: r["true_date"], dpw_stat, boot_reps, rng)
-            res["boot_dpw_by_bout"] = cluster_bootstrap_stat(comb, lambda r: (r["tag"], r["bout"]), dpw_stat, boot_reps, rng)
+            res["boot_dpw_by_bout"] = cluster_bootstrap_stat(comb, lambda r: (r["tag"], r[bcol]), dpw_stat, boot_reps, rng)
         return res
 
     r_sub = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
@@ -861,7 +1019,6 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
     all_clean = [r for r in rows if r["subtype"] == "" and r["same_bout"]]
     clean_113 = [r for r in all_clean if r["same_113"]]
 
-    # Within-coda Click 1 - Last Click summary
     def c1_clast_block(sub: list[dict]) -> dict:
         out = {}
         for c in ("aa", "ia", "ai", "ii"):
@@ -876,7 +1033,6 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
                 "median_hz": round(float(np.median(vals)), 1),
                 "wilcoxon_p": clean_float(float(f"{wp:.6g}")) if math.isfinite(wp) else None,
             }
-        # Mann-Whitney ia vs aa and ai vs ii
         for sw_c, st_c in [("ia", "aa"), ("ai", "ii")]:
             v1 = [r["c1_minus_clast"] for r in sub if r["coart"] == sw_c and math.isfinite(r["c1_minus_clast"])]
             v0 = [r["c1_minus_clast"] for r in sub if r["coart"] == st_c and math.isfinite(r["c1_minus_clast"])]
@@ -886,7 +1042,6 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
                 out[f"diff_{sw_c}_minus_{st_c}_hz"] = round(float(np.mean(v1) - np.mean(v0)), 1)
         return out
 
-    # Mixed bouts 1+1+3 C1 - CLast
     mixed_113_ia = []
     by_b = defaultdict(list)
     for r in clean_113:
@@ -895,6 +1050,7 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
     for _, rs in sorted(by_b.items()):
         if len(set(x["coart"] for x in rs)) == 2:
             mixed_113_ia.extend(rs)
+
     mixed_113_ai = []
     by_b2 = defaultdict(list)
     for r in clean_113:
@@ -904,7 +1060,6 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
         if len(set(x["coart"] for x in rs)) == 2:
             mixed_113_ai.extend(rs)
 
-    # deltasec bins on clean same-bout
     dt_bins = {}
     for bname, filt in [
         ("0_to_3s", lambda r: r["same_bout"] and r["subtype"] == "" and 0 < r["deltasec"] <= 3.0),
@@ -915,37 +1070,48 @@ def continuous_f1_audit(rows: list[dict], boot_reps: int, rng: np.random.Generat
     ]:
         bsub = [r for r in rows if filt(r)]
         dt_bins[bname] = {
-            "ia_vs_aa": pair_ols_suite(bsub, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", False),
-            "ai_vs_ii": pair_ols_suite(bsub, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", False),
+            "ia_vs_aa": pair_ols_suite(bsub, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", "bout", False),
+            "ai_vs_ii": pair_ols_suite(bsub, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", "bout", False),
         }
 
     return {
         "all_1097_forward": {
-            "ia_vs_aa": pair_ols_suite(rows, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", True),
-            "ai_vs_ii": pair_ols_suite(rows, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", True),
+            "ia_vs_aa": pair_ols_suite(rows, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", "bout", True),
+            "ai_vs_ii": pair_ols_suite(rows, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", "bout", True),
         },
         "all_1097_backward": {
-            "ai_vs_aa_prev": pair_ols_suite(rows, "ai", "aa", "prevf1pk", "pdepth", "pdpdt", "ppitch", False),
-            "ia_vs_ii_prev": pair_ols_suite(rows, "ia", "ii", "prevf1pk", "pdepth", "pdpdt", "ppitch", False),
+            "ai_vs_aa_prev": pair_ols_suite(rows, "ai", "aa", "prevf1pk", "pdepth", "pdpdt", "ppitch", "pbout", False),
+            "ia_vs_ii_prev": pair_ols_suite(rows, "ia", "ii", "prevf1pk", "pdepth", "pdpdt", "ppitch", "pbout", False),
         },
         "r_clean_745_forward": {
-            "ia_vs_aa": pair_ols_suite(r_clean, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", True),
-            "ai_vs_ii": pair_ols_suite(r_clean, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", True),
+            "ia_vs_aa": pair_ols_suite(r_clean, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", "bout", True, add_dur_clicks=True),
+            "ai_vs_ii": pair_ols_suite(r_clean, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", "bout", True, add_dur_clicks=True),
+        },
+        "r_clean_745_specpk_forward": {
+            "ia_vs_aa": pair_ols_suite(r_clean, "ia", "aa", "specpk", "depth", "dpdt", "pitch", "bout", False),
+            "ai_vs_ii": pair_ols_suite(r_clean, "ai", "ii", "specpk", "depth", "dpdt", "pitch", "bout", False),
         },
         "all_clean_same_bout_forward": {
-            "ia_vs_aa": pair_ols_suite(all_clean, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", True),
-            "ai_vs_ii": pair_ols_suite(all_clean, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", True),
+            "ia_vs_aa": pair_ols_suite(all_clean, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", "bout", True),
+            "ai_vs_ii": pair_ols_suite(all_clean, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", "bout", True),
+        },
+        "all_clean_same_bout_specpk_forward": {
+            "ia_vs_aa": pair_ols_suite(all_clean, "ia", "aa", "specpk", "depth", "dpdt", "pitch", "bout", False),
+            "ai_vs_ii": pair_ols_suite(all_clean, "ai", "ii", "specpk", "depth", "dpdt", "pitch", "bout", False),
         },
         "clean_113_same_bout_forward": {
-            "ia_vs_aa": pair_ols_suite(clean_113, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", True),
-            "ai_vs_ii": pair_ols_suite(clean_113, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", True),
+            "ia_vs_aa": pair_ols_suite(clean_113, "ia", "aa", "f1pk", "depth", "dpdt", "pitch", "bout", True),
+            "ai_vs_ii": pair_ols_suite(clean_113, "ai", "ii", "f1pk", "depth", "dpdt", "pitch", "bout", True),
         },
         "within_coda_c1_minus_clast": {
             "all_with_clast": c1_clast_block(rows),
+            "r_clean_745": c1_clast_block(r_clean),
             "clean_same_bout": c1_clast_block(all_clean),
-            "clean_113_dP_le_2m": c1_clast_block([r for r in clean_113 if abs(r["ddepth"]) <= 2.0]),
+            "clean_113_dP_le_2m_all_bouts": c1_clast_block([r for r in clean_113 if abs(r["ddepth"]) <= 2.0]),
             "clean_113_mixed_bouts_ia_aa": c1_clast_block(mixed_113_ia),
             "clean_113_mixed_bouts_ai_ii": c1_clast_block(mixed_113_ai),
+            "clean_113_mixed_bouts_ia_aa_dP_le_2m": c1_clast_block([r for r in mixed_113_ia if abs(r["ddepth"]) <= 2.0]),
+            "clean_113_mixed_bouts_ai_ii_dP_le_2m": c1_clast_block([r for r in mixed_113_ai if abs(r["ddepth"]) <= 2.0]),
         },
         "deltasec_bins": dt_bins,
     }
@@ -955,17 +1121,28 @@ def run_selftest() -> None:
     rng = np.random.default_rng(42)
     # 1. Verify causal indexing never reads sample > t_sec
     fake_s06 = {"p": np.arange(200, dtype=float), "fs": 10.0, "pitch": np.zeros(200)}
-    # At t = 10.09 s -> floor(100.9) = 100, NOT 101!
     sample = sample_s06_causal(fake_s06, 10.09)
     assert sample["idx"] == 100 and sample["depth"] == 100.0, f"Causal index failed: {sample}"
     assert abs(sample["dpdt"] - 10.0) < 1e-9, f"Causal dpdt failed: {sample}"
 
-    # 2. Verify GLMM Gauss-Hermite quadrature recovers true beta and matches n_gh=21 vs 41
+    # 2. Verify row-by-row date-swap audit handles mixed valid/swapped rows in a single tag
+    mixed_tag_rows = [
+        {"tag": "sw15_061b", "whale": "ATWOOD", "true_date": "2015-03-02", "tagondt_csv": "2015-02-03 11:20:26", "codadt_csv": "2015-02-03 11:29:02"},
+        {"tag": "sw15_061b", "whale": "ATWOOD", "true_date": "2015-03-02", "tagondt_csv": "2015-03-02 11:20:26", "codadt_csv": "2015-03-02 12:00:00"},
+        {"tag": "sw15_061b", "whale": "ATWOOD", "true_date": "2015-03-02", "tagondt_csv": "2015-03-02 11:20:26", "codadt_csv": "2015-02-03 12:05:00"},
+    ]
+    ds = audit_row_date_swaps(mixed_tag_rows)
+    assert ds["swapped_rows_n"] == 2 and ds["tagondt_swapped_rows_n"] == 1 and ds["codadt_swapped_rows_n"] == 2, f"Mixed-tag swap test failed: {ds}"
+    assert ds["tags"][0]["valid_rows"] == 1 and ds["tags"][0]["swapped_rows"] == 2, f"Per-tag mixed counts failed: {ds}"
+
+    # 3. Verify exact McNemar helper
+    assert abs(exact_mcnemar_p(4, 6) - 0.75390625) < 1e-8
+    assert abs(exact_mcnemar_p(3, 5) - 0.7265625) < 1e-8
+
+    # 4. Verify GLMM Gauss-Hermite quadrature converges (n_gh=61 vs 101) and recovers true beta
     n_groups = 6
     n_per = 120
-    groups = []
-    xs = []
-    ys = []
+    groups, xs, ys = [], [], []
     true_b0, true_b1, true_sd = -1.2, 0.9, 0.5
     for g in range(n_groups):
         u = rng.normal(0.0, true_sd)
@@ -977,23 +1154,23 @@ def run_selftest() -> None:
         ys.append(yg)
     X = np.column_stack([np.ones(n_groups * n_per), np.concatenate(xs)])
     y = np.concatenate(ys)
-    b41, _, _, _, sd41, ll41 = glmm_ri_logit(y, X, groups, n_gh=41)
-    b81, _, _, _, sd81, ll81 = glmm_ri_logit(y, X, groups, n_gh=81)
-    assert abs(b41[1] - b81[1]) < 1e-5 and abs(ll41 - ll81) < 1e-3, f"Quadrature mismatch: {b41[1]} vs {b81[1]}, {ll41} vs {ll81}"
-    assert abs(b41[1] - true_b1) < 0.25, f"GLMM beta recovery failed: {b41[1]}"
+    b61, _, _, _, sd61, ll61, ok61 = glmm_ri_logit(y, X, groups, n_gh=61)
+    b101, _, _, _, sd101, ll101, ok101 = glmm_ri_logit(y, X, groups, n_gh=101)
+    assert ok61 and ok101, "GLMM failed to converge in selftest"
+    assert abs(b61[1] - b101[1]) < 1e-5 and abs(ll61 - ll101) < 1e-4, f"Quadrature mismatch: {b61[1]} vs {b101[1]}, {ll61} vs {ll101}"
+    assert abs(b61[1] - true_b1) < 0.25, f"GLMM beta recovery failed: {b61[1]}"
 
-    # 3. Verify depth confounding creates spurious Change effect without depth and collapses with depth
+    # 5. Verify depth confounding creates spurious Change effect without depth and collapses with depth
     n_sim = 2400
     depth = np.concatenate([
-        rng.uniform(10, 160, 1000),  # aa (mostly deep, overlaps shallow)
-        rng.uniform(4, 40, 200),     # ia (shallower)
-        rng.uniform(10, 80, 200),    # ai (deeper)
-        rng.uniform(2, 30, 1000),    # ii (mostly shallow, overlaps deeper)
+        rng.uniform(10, 160, 1000),
+        rng.uniform(4, 40, 200),
+        rng.uniform(10, 80, 200),
+        rng.uniform(2, 30, 1000),
     ])
     vowel_i = np.array([0] * 1200 + [1] * 1200, dtype=float)
     chg = np.array([0] * 1000 + [1] * 200 + [1] * 200 + [0] * 1000, dtype=float)
     logp = zscore(np.log(depth + 10.0))
-    # True DGP: ZERO coarticulation, ONLY opposite-sign hydrostatic depth effect on a vs i
     eta = -1.8 + 0.8 * vowel_i - 1.4 * logp * (1.0 - vowel_i) + 1.4 * logp * vowel_i
     y_sim = rng.binomial(1, 1.0 / (1.0 + np.exp(-eta))).astype(float)
     b_no_d, _, _, p_no_d = logit_fit(y_sim, np.column_stack([np.ones(n_sim), chg, vowel_i]))
@@ -1022,11 +1199,16 @@ def main() -> int:
     rows, meta = build_dataset(args.inputs_root)
 
     r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
-    r_clean = [r for r in r_exact if r["subtype"] == "" and r["same_bout"]]
+    r_no_overlap = [r for r in r_exact if r["subtype"] != "Overlap"]  # n = 759, keeping ALL Blend rows!
+    r_sb_clean_or_blend = [r for r in r_exact if r["same_bout"] and r["subtype"] in ("", "Blend")]  # n = 753
+    r_no_blend_overlap = [r for r in r_exact if r["subtype"] not in ("Blend", "Overlap")]  # n = 751
+    r_clean = [r for r in r_exact if r["subtype"] == "" and r["same_bout"]]  # n = 745
+    r_clean_both = [r for r in r_clean if r["prev_subtype_known"] and r["prev_subtype"] == ""]  # symmetric clean
     r_clean_113 = [r for r in r_clean if r["same_113"]]
+    r_exact_paired = [r for r in r_exact if math.isfinite(r["clast_match"])]  # n = 741
+    r_clean_paired = [r for r in r_clean if math.isfinite(r["clast_match"])]  # n = 726
     all_clean = [r for r in rows if r["subtype"] == "" and r["same_bout"]]
 
-    # Depth distributions by coart
     depth_summary = {}
     for label, pool in [("all_1097", rows), ("r_exact_760", r_exact), ("r_clean_745", r_clean)]:
         ds = {}
@@ -1042,7 +1224,6 @@ def main() -> int:
             }
         depth_summary[label] = ds
 
-    # Sensitivity counts on match (leave-outs and date splits)
     sensitivity_counts = {}
     for sname, sfilt in [
         ("r_exact_dev_lt_2015_04_01", lambda r: r["dev_split"] and 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES),
@@ -1055,13 +1236,12 @@ def main() -> int:
         ("all_excl_pinchy_fork", lambda r: r["whale"] not in ("PINCHY", "FORK")),
     ]:
         sub = [r for r in rows if sfilt(r) and math.isfinite(r["match"])]
-        entry = {"n": len(sub)}
+        entry = {"n": len(sub), "n_dates": len(set(r["true_date"] for r in sub))}
         for c in ("aa", "ia", "ai", "ii"):
             cs = [r for r in sub if r["coart"] == c]
             entry[c] = {"mismatch": int(sum(r["match"] == 1 for r in cs)), "n": len(cs)}
         sensitivity_counts[sname] = entry
 
-    # Per-whale mismatch breakdown in R exact & R clean
     per_whale_r = {}
     for label, pool in [("r_exact_760", r_exact), ("r_clean_745", r_clean)]:
         pw = {}
@@ -1082,38 +1262,50 @@ def main() -> int:
         "depth_summary": depth_summary,
         "per_whale_r": per_whale_r,
         "sensitivity_counts": sensitivity_counts,
+        "paired_mcnemar": {
+            "r_exact_741": paired_c1_vs_clast_mcnemar(r_exact),
+            "r_clean_726": paired_c1_vs_clast_mcnemar(r_clean),
+        },
         "match_audit": {
             "r_exact_forward": fit_match_suite(r_exact, "match", "depth", "dpdt", "pitch", True, args.boot_reps, rng),
-            "r_exact_backward_placebo": fit_match_suite(r_exact, "prevmatch", "pdepth", "pdpdt", "ppitch", True, args.boot_reps, rng),
+            "r_no_overlap_759_forward": fit_match_suite(r_no_overlap, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_sb_clean_or_blend_753_forward": fit_match_suite(r_sb_clean_or_blend, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_no_blend_overlap_751_forward": fit_match_suite(r_no_blend_overlap, "match", "depth", "dpdt", "pitch", False, 0, rng),
+            "r_exact_paired_741_forward": fit_match_suite(r_exact_paired, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_exact_within_coda_clast": fit_match_suite(r_exact, "clast_match", "clast_depth", "clast_dpdt", "clast_pitch", False, args.boot_reps, rng),
+            "r_exact_backward_placebo": fit_match_suite(r_exact, "prevmatch", "pdepth", "pdpdt", "ppitch", True, args.boot_reps, rng, bout_key="pbout"),
             "r_clean_forward": fit_match_suite(r_clean, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng),
-            "r_clean_backward_placebo": fit_match_suite(r_clean, "prevmatch", "pdepth", "pdpdt", "ppitch", True, args.boot_reps, rng),
+            "r_clean_paired_726_forward": fit_match_suite(r_clean_paired, "match", "depth", "dpdt", "pitch", False, 0, rng),
             "r_clean_within_coda_clast": fit_match_suite(r_clean, "clast_match", "clast_depth", "clast_dpdt", "clast_pitch", False, args.boot_reps, rng),
+            "r_clean_backward_placebo": fit_match_suite(r_clean, "prevmatch", "pdepth", "pdpdt", "ppitch", True, args.boot_reps, rng, bout_key="pbout"),
+            "r_clean_both_codas_backward": fit_match_suite(r_clean_both, "prevmatch", "pdepth", "pdpdt", "ppitch", True, 0, rng, bout_key="pbout"),
             "r_clean_113_forward": fit_match_suite(r_clean_113, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng),
             "all_1097_forward": fit_match_suite(rows, "match", "depth", "dpdt", "pitch", True, args.boot_reps, rng),
-            "all_1097_backward_placebo": fit_match_suite(rows, "prevmatch", "pdepth", "pdpdt", "ppitch", True, 0, rng),
+            "all_1097_backward_placebo": fit_match_suite(rows, "prevmatch", "pdepth", "pdpdt", "ppitch", True, 0, rng, bout_key="pbout"),
             "all_clean_same_bout_forward": fit_match_suite(all_clean, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng),
             "dt_ge_10s_all_negctrl": fit_match_suite([r for r in rows if r["deltasec"] >= 10.0], "match", "depth", "dpdt", "pitch", False, 0, rng),
         },
         "hydrostatic_scaling": hydrostatic_scaling_audit(rows),
-        "continuous_f1": continuous_f1_audit(rows, args.boot_reps, rng),
+        "continuous_spectral": continuous_spectral_audit(rows, args.boot_reps, rng),
     }
 
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
 
-    # Concise structured stdout summary
     ma = results["match_audit"]
-    print(f"Verified S58B+S81A+S06: {meta['n_rows']} pairs, {meta['n_tags']} tags, {meta['n_dates']} dates ({meta['n_dev_dates']} dev / {meta['n_later_dates']} later), max TsTo-deltasec err = {meta['deltasec_vs_s81a_max_abs_err_s']} s")
-    print(f"Integrity: {results['integrity']['date_swap']['swapped_rows_n']}/{meta['n_rows']} ({results['integrity']['date_swap']['swapped_rows_pct']}%) date-swapped rows across {results['integrity']['date_swap']['swapped_tags_n']} tags; {results['integrity']['cross_bout']['n']} cross-bout pairs (max {results['integrity']['cross_bout']['max_deltasec_s']} s); {results['integrity']['subtypes']['total_flagged']} non-clean subtype rows.")
-    print(f"R exact (n=760) GLMM exact-R: beta={ma['r_exact_forward']['glmm_exact_r_gh21']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_gh21']['p']}); +depth: beta={ma['r_exact_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_plus_depth']['p']})")
-    print(f"R exact pooled: raw beta={ma['r_exact_forward']['glmm_pooled_raw']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_raw']['p']}); +depth beta={ma['r_exact_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_plus_depth']['p']}); +depth+post beta={ma['r_exact_forward']['glmm_pooled_plus_depth_posture']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_plus_depth_posture']['p']})")
-    print(f"R clean (n=745) pooled: raw beta={ma['r_clean_forward']['glmm_pooled_raw']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_raw']['p']}); +depth beta={ma['r_clean_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth']['p']}); +depth+post beta={ma['r_clean_forward']['glmm_pooled_plus_depth_posture']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth_posture']['p']})")
-    print(f"R clean ia vs aa: {ma['r_clean_forward']['a_vowel']['switch_mismatch']}/{ma['r_clean_forward']['a_vowel']['switch_n']} vs {ma['r_clean_forward']['a_vowel']['stay_mismatch']}/{ma['r_clean_forward']['a_vowel']['stay_n']} (Fisher p={ma['r_clean_forward']['a_vowel']['fisher_p']})")
-    print(f"R clean ai vs ii: C1={ma['r_clean_forward']['i_vowel']['switch_mismatch']}/{ma['r_clean_forward']['i_vowel']['switch_n']} (+depth p={ma['r_clean_forward']['i_vowel']['depth_wfe_logit_p']}) vs CLast={ma['r_clean_within_coda_clast']['i_vowel']['switch_mismatch']}/{ma['r_clean_within_coda_clast']['i_vowel']['switch_n']} vs Backward ia={ma['r_clean_backward_placebo']['i_vowel']['switch_mismatch']}/{ma['r_clean_backward_placebo']['i_vowel']['switch_n']}")
-    cf = results["continuous_f1"]
-    print(f"Continuous f1pk BoutFE+Depth R clean: ia={cf['r_clean_745_forward']['ia_vs_aa']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cf['r_clean_745_forward']['ia_vs_aa']['bout_fe_plus_depth']['p']}), ai={cf['r_clean_745_forward']['ai_vs_ii']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cf['r_clean_745_forward']['ai_vs_ii']['bout_fe_plus_depth']['p']})")
+    mc = results["paired_mcnemar"]
+    ds_all = results["integrity"]["date_swap"]
+    ds_r = results["integrity"]["date_swap_r_exact"]
+    print(f"Verified S58B+S81A+S06: {meta['n_rows']} pairs, {meta['n_tags']} tags, {meta['n_dates_all']} dates ({meta['n_dev_dates_all']} dev / {meta['n_later_dates_all']} later; R subset: {meta['n_dates_r_exact']} dates = {meta['n_dev_dates_r_exact']} dev / {meta['n_later_dates_r_exact']} later), max TsTo-deltasec err = {meta['deltasec_vs_s81a_max_abs_err_s']} s")
+    print(f"Integrity: {ds_all['swapped_rows_n']}/{meta['n_rows']} ({ds_all['swapped_rows_pct']}%) date-swapped rows across {ds_all['swapped_tags_n']} tags ({ds_r['swapped_rows_n']}/{ds_r['total_rows_n']} in R subset); {results['integrity']['cross_bout']['n']} cross-bout pairs (max {results['integrity']['cross_bout']['max_deltasec_s']} s); {results['integrity']['subtypes']['total_flagged_all_1097']} subtype-flagged rows ({results['integrity']['subtypes']['total_flagged_r_exact_760']} in R).")
+    print(f"R exact (n=760) Exact-R GLMM: raw beta={ma['r_exact_forward']['glmm_exact_r_gh61']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_gh61']['p']}); +depth beta={ma['r_exact_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_plus_depth']['p']})")
+    print(f"R excl 1 Overlap only (n=759, keeping all Blends) Exact-R GLMM: raw beta={ma['r_no_overlap_759_forward']['glmm_exact_r_gh61']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_exact_r_gh61']['p']}); +depth beta={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['p']})")
+    print(f"R exact pooled: raw beta={ma['r_exact_forward']['glmm_pooled_raw_gh61']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_raw_gh61']['p']}); +depth beta={ma['r_exact_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_plus_depth']['p']})")
+    print(f"R clean (n=745) pooled: raw beta={ma['r_clean_forward']['glmm_pooled_raw_gh61']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_raw_gh61']['p']}); +depth beta={ma['r_clean_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth']['p']}); +depth+linP+post beta={ma['r_clean_forward']['glmm_pooled_plus_depth_linP_posture']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth_linP_posture']['p']})")
+    print(f"Paired McNemar ai C1 vs CLast: R exact {mc['r_exact_741']['by_coart']['ai']['c1_mismatch']}->{mc['r_exact_741']['by_coart']['ai']['clast_mismatch']}/22 (p={mc['r_exact_741']['by_coart']['ai']['exact_mcnemar_p']}); R clean {mc['r_clean_726']['by_coart']['ai']['c1_mismatch']}->{mc['r_clean_726']['by_coart']['ai']['clast_mismatch']}/16 (p={mc['r_clean_726']['by_coart']['ai']['exact_mcnemar_p']})")
+    cs = results["continuous_spectral"]
+    print(f"Continuous f1pk BoutFE+Depth R clean: ia={cs['r_clean_745_forward']['ia_vs_aa']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_forward']['ia_vs_aa']['bout_fe_plus_depth']['p']}), ai={cs['r_clean_745_forward']['ai_vs_ii']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_forward']['ai_vs_ii']['bout_fe_plus_depth']['p']}); specpk: ia={cs['r_clean_745_specpk_forward']['ia_vs_aa']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_specpk_forward']['ia_vs_aa']['bout_fe_plus_depth']['p']}), ai={cs['r_clean_745_specpk_forward']['ai_vs_ii']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_specpk_forward']['ai_vs_ii']['bout_fe_plus_depth']['p']})")
     return 0
 
 
