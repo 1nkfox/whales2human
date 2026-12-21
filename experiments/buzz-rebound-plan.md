@@ -127,3 +127,14 @@ to the rule. All dates remain spent. Superseded direct errors were
 44.947405 and 14.632583, seven-bin context to original update
 45.798438 to 69.920924 and 9.761786 to 23.258862. The earlier commits
 retain all scoring versions.
+
+## After correction
+
+At ca51e156 the planned update still lost (45.757420 to 79.724483
+and 13.669274 to 30.007041). The direct alternative helped only
+on July 1. Independent checks identified four uses of 182b_27
+and a zero detection bin in both that mark and the largest target.
+Show direct error after deleting each A and after deleting each B.
+As an outcome-selected diagnostic remove cases with a zero bin on
+any of the three openings. Do not retrain or treat that as a forecast.
+Show direct error on fine-filtered P and A too.
