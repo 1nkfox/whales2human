@@ -140,3 +140,18 @@ Post hoc diagnostics on the same cases, without claiming a new test.
   check status against the distance plot (Fig. 4E), including the
   consecutive opposite cases. Inspect mismatches without changing
   the definition of contact or substituting any outcome.
+
+## After the persistence comparison
+
+[Same cases](https://github.com/Waland2/whales2human/commit/e34516d7c46bf1b084cd7cad2575edc4ffef67a1)
+gave .092562 for firmer persistence, .104473 applying it only at splits.
+Equal whale-times reversed the small gain. No common shift reached
+.005 with both sexes improving. Keep these checks post hoc.
+
+Give the sex rule every possible choice of when to fire. Compute the
+lowest error possible even letting each time use its actual outcomes
+to choose a common adjustment from 0 to .15, always up for females
+and down for Allan. Compare with firmer persistence on the original
+times and check sensitivity to changing eligibility when the two
+recording origins vary independently by up to a minute each. These
+are hindsight bounds for this family of forecasts only.
