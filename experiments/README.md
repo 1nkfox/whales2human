@@ -4229,3 +4229,41 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Pair voice
+
+The [voice check](../theories/current/pair-voice.md) for T-297 follows its
+[frozen plan](pair-voice-plan.md). It reads the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `aab40e2`,
+both checked against [pair-range.sha256](pair-range.sha256) with paths
+relative to `$D` (`S01/` and `S19A/`). `DominicaCodas.csv` and the sensor
+files are not needed. Standard library only. Tested with Python 3.10.4.
+[pair_voice.py](pair_voice.py) imports the link and attribution functions of
+[pair_range.py](pair_range.py) unchanged, so the 152 directed links are
+T-297's.
+
+~~~sh
+python3 -I experiments/pair_voice.py "$D"
+python3 -I experiments/pair_voice.py "$D" --details
+python3 -I experiments/pair_voice.py "$D" --checks
+python3 -I experiments/pair_voice_check.py "$D"
+~~~
+
+Expect 2,719 S01 rows with a coda IPI (19 with fewer than three valid click
+IPIs, 1,102 without a unique S19A match, mostly on 061b, 100b and 133a).
+On 090a–090b the signatures are 3.4583 ms (PINCHY, 66 codas) and 3.3417 ms
+(FORK, 18), the medians of the credited links 3.4250 and 3.2792 ms
+(Δ +0.1458), agreement 38/55 and 13/13, verdict `two voices`. On 091a–091b
+expect 2.8979 and 3.0854 ms (Δ −0.1875), 24/24 and 19/24, `two voices`. On
+119a–119b expect `inconclusive, no contrast`, because TBB has one signature
+coda. The last line reads `primary 090a-090b after the method check: two
+voices`. `--details` adds one line per link: S01 rows on both tags (header
+= row 1), the credited tag, the IPI on each view, the link IPI, agreement and
+time-local signatures. `--checks` prints only post hoc lines: copied-interval
+check, views beyond ±25%, clear calls, other-day signatures, q refitted on
+voice-verified links (+0.11 m on 090, +1.89 m on 091, linear clock), bout
+medians and the within-bout shuffle. The default output has SHA-256
+`44ebddddbb5f42bdf906f651aa4e5ab4d231399427619df5033b04e0c3d45f83` on our
+run. The second implementation prints one table row per pair. Its p values
+come from different shuffles. Every other number must match.

@@ -25,6 +25,15 @@ cannot separate these. Paired-tag designs that treat the role-1 tag as the
 caller and the other tag as the listener cannot use these timings to confirm
 the credit.
 
+**Follow-up, [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) (@egbred).** The
+[pulse-interval check](pair-voice.md) found two voices behind the opposite
+credits on 31 March and 1 April 2015 by a rule frozen in advance. On
+31 March the PINCHY-credited links read 3.425 ms and the FORK-credited ones
+3.279 ms, against signatures 0.117 ms apart. Links whose voice agrees with
+the credit still give q = +0.11 m (se 0.34), so the one-source reading does
+not hold there and the arrangement reading stands. 29 April 2014 stayed
+inconclusive. The closing score above is unchanged.
+
 [Plan](../../experiments/pair-range-plan.md) ·
 [Script](../../experiments/pair_range.py) ·
 [Replay](../../experiments/README.md#pair-distance)
@@ -200,6 +209,11 @@ separately for verified credits. If verified opposite-direction codas still
 give q near zero, the arrangement explanation stands. A new sample with
 three or more synchronized tags would then allow true positions rather than
 path differences.
+
+The pulse-spacing part is done in [the voice check](pair-voice.md): two
+voices on 31 March and 1 April, verified q +0.11 m and +1.89 m, 29 April
+inconclusive. Own-tag audio features for the ambiguous PINCHY credits and
+three synchronized tags remain open.
 
 ## Checks
 
