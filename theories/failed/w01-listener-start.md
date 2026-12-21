@@ -4,10 +4,10 @@
 first sees a long gap, adding that cue did not help predict when the other
 annotated voice would start its next coda. On the five development dates
 that had scored rows, the date-averaged error **rose** by **0.00556**
-log10 units. The fitted effect pointed the **wrong way** on every scored
-date: after a closing cue the next start was later, not sooner. **937 of
-1,000** within-recording shuffles did at least as well. A matched
-comparison went the same way. This does not change W01.
+log10 units. On that frozen fit the trigger coefficient was positive in
+every scored fold. **937 of 1,000** within-recording shuffles did at
+least as well. A matched comparison also failed to show a sooner start.
+This does not change W01.
 
 A later case audit, written after that score, does not rescue the rule.
 It does narrow the claim. The 34 scored triggers sit in **12** recording
@@ -93,8 +93,8 @@ The shuffle median gain was −0.00141 and the 95th percentile was
 
 For 17 of 34 scored triggers, up to three same-date peers matched on
 click number, elapsed time and pace. The equal-date mean of
-(peer log latency − trigger log latency) was **−0.24576**. After a
-closing cue the next annotated start was later, not sooner. Only
+(peer log latency − trigger log latency) was **−0.24576**. That matched
+comparison does not support a sooner start after the cue. Only
 2015-03-02 and 2015-03-26 had a positive matched difference.
 
 Median scored latency was 2.863 s after a trigger and 2.386 s after a
@@ -158,6 +158,36 @@ one gap of 0.9 ms; the plan's all-gap 15 ms screen dropped it.
 chosen other role was still inside a coda at the trigger click. Nine of
 those were on 2015-03-02. The frozen rule treated that as a response
 already underway.
+
+## Review checks after the score
+
+[@vezmenov](https://github.com/vezmenov) rebuilt the opportunities
+independently and recovered the same 69/712 opportunities, 34/233 scores
+and −0.00556 gain. A recount here matches that rebuild.
+
+The 267 scores point to **38** distinct next-start rows. One next-start
+row supplies 22 scores, and 23 next-start rows appear on both sides of
+the comparison. Weighting each score by the inverse of how often its
+next-start row appears gives equal-date gain **−0.00749**. Weighting by
+caller row gives **−0.00941**. All five trigger coefficients stayed
+positive under both weights. These weights are retrospective.
+
+The frozen scorer also requires every gap in the caller to be at least
+15 ms, while W01's opening rule uses only the first eight gaps.
+Restricting that check to the opening gives 70/727 opportunities and the
+same 267 scores. Dropping the cross-tag disputed-view screen gives
+34/237 scores and gain **−0.00249**. Both screens were in the frozen
+plan. The negative verdict does not depend on them.
+
+## Plan and score notes
+
+The plan asked for seven date MAEs. Two dates had no scored rows, so the
+equal-date average uses the five dates that did. The plan's "5 of 7
+dates" support rule was therefore unreachable. The shuffle in the scorer
+permutes scored rows within each date and recording, not every eligible
+opportunity. The planned Brier score was computed after the first score
+and is reported above as a secondary check. None of these notes changes
+the failed verdict.
 
 ## Counterexamples
 
