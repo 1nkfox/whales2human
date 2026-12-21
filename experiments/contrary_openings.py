@@ -232,6 +232,27 @@ def challenge(items):
           sum(n for v, n in hist.items() if v <= observed), sum(hist.values()))
 
 
+def hard(label, items):
+    """Descriptive comparisons added after both panels, ties favor recency."""
+    if not items:
+        return
+    hits = Counter()
+    dates = Counter(x.marks[1].tag for x in items)
+    errors = Counter()
+    for x in items:
+        c = x.sign == x.c_sign
+        f = int(x.follower > HALF)
+        for name, pick in [('direction', c), ('recent', 0), ('follower', f),
+                           ('history', x.history > HALF), ('updated', favor(x.history, c) > HALF)]:
+            hits[name] += int(pick == x.y)
+        for name, p in [('recent', F(1, 4)), ('follower', F(1+2*f, 4))]:
+            weight = F(1, len(dates)*dates[x.marks[1].tag])
+            errors[name] += weight*(p-x.y)**2
+            errors[name+' updated'] += weight*(favor(p, c)-x.y)**2
+    print('hard', label, len(items), dict(hits),
+          'simple errors', {k: round(float(v), 9) for k, v in errors.items()})
+
+
 def run(raw, tags, details):
     seqs = defaultdict(list)
     for m in raw:
@@ -277,6 +298,10 @@ def run(raw, tags, details):
         score(name, checks[name])
     score('anchored', checks['anchored'])
     challenge(items)
+    score('after end', [x for x in items if x.marks[-1].t > x.marks[1].end])
+    score('during', [x for x in items if x.marks[-1].t <= x.marks[1].end])
+    hard("all", items)
+    hard("known", [x for x in items if x.follower != HALF])
 
 
 if __name__ == '__main__':
