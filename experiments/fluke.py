@@ -3,7 +3,7 @@ import argparse
 import csv
 from collections import defaultdict
 from hashlib import sha256
-from math import cos, isfinite, radians, sin
+from math import atan2, cos, degrees, isfinite, radians, sin
 from pathlib import Path
 from statistics import mean
 
@@ -75,6 +75,53 @@ def score(history, target, first, last):
     return errors + [min(errors[0], errors[7])], chosen == 0j, tie
 
 
+def direction(history, target, valid, first, last):
+    # Separate retrospective check. Here the answer is deliberately available.
+    end, lon, lat, angles = last
+    past = [a for a in valid if a[0] <= end - 60]
+    before = max(past, key=lambda a: a[0]) if past else first
+
+    def offset(p):
+        return 6371000 * complex(radians(p[1] - lon) * cos(radians(lat)), radians(p[2] - lat))
+
+    truth, prior, motion = offset(target), offset(history[-1]), -offset(before)
+    if not truth or not motion:
+        return None
+
+    def error(angle, point=truth):
+        azimuth = degrees(atan2(point.real, point.imag))
+        return abs((angle - azimuth + 180) % 360 - 180)
+
+    choice = min(angles, key=lambda a: error(a, prior)) if prior else angles[0]
+    hdg = degrees(atan2(motion.real, motion.imag))
+    axis = min(error(hdg), error(hdg + 180))
+    circle = [min(error(a + turn) for a in angles) for turn in range(360)]
+    floor = min(abs(p - truth) for p in project(truth, 0j, angles))
+    return [circle[0], axis, error(choice), floor, *circle[1:]]
+
+
+def directional_summary(rows):
+    rows = [(d, i, r) for d, i, _, r in rows if r is not None]
+    print("direction pairs", len(rows), "fields: oracle_deg boat_axis_deg chosen_deg free_range_m")
+    for d, i, r in rows:
+        print("angles", d, i, fmt(r[:4]))
+    dates = sorted({d for d, _, _ in rows})
+    if len(dates) < 3:
+        print("direction inconclusive")
+        return
+    passed = True
+    for omit in [None, *dates]:
+        values = summary([r for r in rows if r[0] != omit])
+        # Equal but opposite changes can cancel exactly across dates.
+        # Keep numerical ties in the planned "as good" count.
+        delta = [v - values[0] for v in values[4:]]
+        ties = sum(abs(x) <= 1e-10 for x in delta)
+        ties_or_better = ties + sum(x < -1e-10 for x in delta)
+        print("omit", omit, fmt(values[:4]), "rotations as good", ties_or_better, "/ 359", "ties", ties)
+        passed &= values[0] < values[1] and ties_or_better <= .05 * 359
+    print("direction robust win", passed)
+
+
 def cases(date, data):
     bytime = defaultdict(list)
     for t, x, y, *_ in data["ground_truth"]:
@@ -101,7 +148,7 @@ def cases(date, data):
         print(date, i, len(valid), "gap/first-after/last-before (s)",
               int(finish-start), int(first[0]-start), int(finish-last[0]),
               "candidates/zero/tie", len(last[3]), int(clipped), int(tie), fmt(err))
-        yield date, i, err
+        yield date, i, err, direction(fixes[:i], fixes[i], valid, first, last)
 
 
 def fmt(values):
@@ -118,7 +165,8 @@ def summary(rows):
 
 def main(root):
     print("metres", *METHODS)
-    rows = [r for d, data in read_files(root).items() for r in cases(d, data)]
+    both = [r for d, data in read_files(root).items() for r in cases(d, data)]
+    rows = [r[:3] for r in both]
     dates = sorted({d for d, _, _ in rows})
     print("scored", len(rows), "dates", len(dates))
     if len(dates) < 3:
@@ -133,6 +181,7 @@ def main(root):
         print("omit", d, fmt(runs[-1]))
     print("odd pairs", fmt(summary([r for r in rows if r[1] % 2])))
     print("robust win", all(v[0] < min(v[1:7]) for v in runs))
+    directional_summary(both)
 
 
 if __name__ == "__main__":
