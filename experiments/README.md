@@ -4589,3 +4589,36 @@ contradictions in 287 testable with S01 and 276 with FULL. The direct
 checks print the partner, its signed start offset in frames and
 shared frame count. Expect two direct links for 1492, one for 1494
 and none for 1499.
+
+## Can a different start place the two undated clips?
+
+[Timing plan](quietjoin-slide-plan.md) · [Spectral follow-up](quietjoin-envelope-plan.md)
+· [Results](../theories/current/quietjoin.md#can-a-different-start-place-the-two-undated-clips)
+
+Use the previous clip 493 Python environment with NumPy and SciPy.
+Under `$D` supply S19A/retag.csv, S58B/codasp.csv, S182C/clickspec.csv
+and S07/{1258,1260,1492,1494,1499}.wav as described in [SOURCES](../SOURCES.md).
+Both scripts check the input digests. Run from the repository root.
+
+```sh
+python3 -IB experiments/quietjoin_slide.py "$D"
+python3 -IB experiments/quietjoin_envelope.py "$D"
+```
+
+The first command reuses quietjoin_edges.py for band power and
+quietjoin_spectra.py for library ranks. Expect zero forward timing
+starts passing 100 in 1492, 1494 and 1499 and all four control rows
+passing. Full-window maxima by direct convolution and separate
+channel intersections agree on winning locations, order ranks and
+every threshold decision in all 168 searches. A first relative
+tolerance of 1e−7 failed on control 1260 (maximum difference 1.39e−7).
+Print the discrepancy and check those decisions directly. No acceptance
+threshold changed. The spectral helper also needed Python integers
+for sample positions in its decimal calculation.
+
+In the second command, check all eligible spectral comparisons with
+direct Fourier sums and distances between unit vectors. Expect 20
+and 47 forward scores ≥.85 for 1499 with the same maximum .86069479.
+The two audit rows give zero passing both rank requirements. Excluded
+edge windows equal total minus complete. Controls pass in both grids
+before and after conversion.

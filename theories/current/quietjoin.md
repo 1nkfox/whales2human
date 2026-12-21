@@ -1116,3 +1116,74 @@ power and timing failures stand. Reordering, missing rows or different
 cuts could hide recordings. No date, caller or encounter is newly
 authenticated. The original stereo streams and clock references
 for sw090a and sw090b are still needed.
+
+## Can a different start place the two undated clips?
+
+[Timing plan](../../experiments/quietjoin-slide-plan.md) · [Spectral follow-up](../../experiments/quietjoin-envelope-plan.md)
+· [Replay](../../experiments/README.md#can-a-different-start-place-the-two-undated-clips)
+
+**Neither clip passes even with a free start.** Each fits the length
+of one March 31 call. Neither call is among the nine disputed overlaps.
+The narrow question here is whether we can place a recording from the
+right day. The previous fixed-start failures and control clips were
+known. All calls here are reused.
+
+For each of the first five [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment)
+marks take peak band power within ±150 µs on each channel of the
+[Paradise et al. S07](../../SOURCES.md#s07-wham-clips) clip. Divide
+by the median on that channel. The weakest of these ten values must
+reach 100, and the correct order must beat all 23 other orders of the
+four intervals. Every order gets every native sample start with five
+complete search windows. Times below refer to the best forward start.
+The margin is forward minus the best other order. Ties count against
+the proposed order.
+
+| Clip / call | kHz | Starts | Best start, s | At 0.5 s | Forward | Reversed | Margin | Rank of 24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1494 / 7345 sw090b | 48 | 47,986 | .875688 | .43 | 8.42 | 7.09 | −15.68 | 12 |
+| 1499 / 7066 sw090a | 48 | 47,988 | .873250 | .78 | 1.61 | 1.75 | −.22 | 24 |
+| 1492 / 7132 adverse | 48 | 47,985 | .861063 | .52 | 4.88 | 1.80 | −9.23 | 4 |
+| 1258 / 4985 control | 120 | 143,012 | .499833 | 74.66M | 74.66M | 214,782 | 53.75M | 1 |
+| 1258 converted | 48 | 57,206 | .499854 | 73.90M | 73.90M | 193,086 | 52.60M | 1 |
+| 1260 / 4987 control | 120 | 119,963 | .499825 | 131.11M | 131.11M | 389 | 125.49M | 1 |
+| 1260 converted | 48 | 47,986 | .499833 | 132.66M | 132.66M | 397 | 126.97M | 1 |
+
+Clip 1492 has a competing 2010 placement. Positive controls from one
+sw061b deployment recover the expected start to within .18 ms at both
+rates. Their enormous ratios reflect the low median power in these
+clips. They tell us little about sensitivity to a distant source.
+
+Only 7066 has a full five-click [Beguš and Sprouse S182C](../../SOURCES.md#s182c-click-spectra)
+reference among the three proposals. At its best timing start, channel
+two scores .722525 on the [earlier spectral comparison](#does-the-spectrum-support-clip-493).
+That ranks 569 of 1,316 and 222 of 299 with the same five
+[Beguš et al. S58B](../../SOURCES.md#s58b-spectral-labels) labels.
+Controls score .9977 or better and rank first in both comparisons.
+
+### What if timing misses the best spectral fit?
+
+After seeing that failure we removed the power requirement. Search
+all complete channel-two windows for 7066. Also reverse the five
+reference spectra at unchanged times. The second grid interpolates
+the same signal to 120 kHz between the first and last native origins.
+
+| Grid | Complete / proposed | Forward ≥.85 | Reversed ≥.85 | Best forward | Best reversed |
+|---|---:|---:|---:|---:|---:|
+| Native | 47,834 / 47,988 | 20 | 45 | .860695 | .859538 |
+| Interpolated | 119,586 / 119,969 | 47 | 111 | .860695 | .859931 |
+
+The .85 cutoff alone **does allow a match**. Both maxima for the
+forward reference fall at .796125 s and rank 84 of 1,316 and 76 of
+299. Both controls exceed .998 and rank first on both grids. As a
+post hoc check we ranked every forward score ≥.85. The best ranks
+over those starts were 84 and 76 on the native grid and 82 and 74
+on the finer grid. None met both required ranks (top 14 and first).
+Nearby starts reuse samples. Counts are search results, not independent
+trials. Edge windows lacking full coverage were excluded. Complete
+windows all had finite power.
+
+This leaves both dates unresolved. Weak signals, missing clicks,
+different receivers and nonuniform timing errors can defeat this
+procedure. Interpolation cannot restore a lost frequency band.
+We still need authenticated sw090a and sw090b audio with a time map
+before checking those overlaps or naming a source.
