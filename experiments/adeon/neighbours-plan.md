@@ -78,3 +78,5 @@ milliseconds, which is why test 1b does not use positions. A null result bounds 
   test (seven of BLE AMAR705, eight of SAV AMAR679). A later reanalysis of the same files found no gain in forecasting the listener's click count.
   I learned of both after freezing this plan. No rule here came from them. The pooled result will also be reported without these 15 files,
   and #1060 has priority for the first recipient test on ADEON.
+- 2026-12-21, before any test score. `detect()` crashed on 11 of 1,784 files of BLE AMAR705 whose last click lay within 4.5 ms of the end. The bound at the
+  end of the file is now correct. Files that did not crash give the same clicks as before.
