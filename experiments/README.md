@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Repeating changes at click six
+
+[T-885 plan](scale-overlap-plan.md) · [Coverage correction](scale-overlap-coverage.md)
+· [Report](../theories/failed/scale-overlap.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues) · [S02](../SOURCES.md#s02-pacific-codas)
+
+Use Python 3.10+ and NumPy. Set D to [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
+and P to [Pacific V2](https://osf.io/download/9hwmj/?version=2). Keep both outside
+the checkout. Both readers verify SHA-256. Use full for the main result,
+legacy for the original date omission and floor to require gaps of at least 10 ms.
+
+```sh
+for m in legacy full floor
+do
+  python3 -IB experiments/scale_overlap.py "$D" "$P" "$m"
+  python3 -IB experiments/scale_overlap_check.py "$D" "$P" "$m"
+done
+```
+
+In full mode expect 1,391 and 9,643 cases. The seven mean columns give
+absolute errors for the two basic models, two stronger models, median
+of matched targets and two stronger models on substitute targets.
+Each model pair is ordered without then with the cue. The checker uses
+a different target formula and regression solver. Add --detail to that
+command for donor lines and omissions. Keep detailed logs private.
