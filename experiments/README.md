@@ -4714,3 +4714,17 @@ grep -E '^(shift|minus|zero|plus|2017 presence)' "$Q/boundary.log"
 Expect 47, 57 and 75 flags changed from the selected A minute.
 Each date line gives unequal comparisons, distinct retreats and
 conditional squared errors before and after the update.
+
+To check [the depth bounds](../theories/failed/buzz-mean.md#even-choosing-which-updates-to-keep-cannot-beat-b-alone)
+reuse the same Q, minute file and bins.log.
+
+```sh
+"$P" -m experiments.buzz_layer_bound "$Q"
+```
+
+Expect midpoint loss .13158361 and best possible row-by-row loss
+.13018715. The second calculation reads the R file with rdata,
+joins on absolute timestamps, reconstructs probabilities via odds
+and enumerates every distinct threshold. To check the broader
+bound directly, take the smaller of history_loss and cue_loss in
+each CSV row, average within B, then average the six means.

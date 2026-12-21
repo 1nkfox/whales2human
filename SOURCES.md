@@ -1876,7 +1876,15 @@ concerns codas. [#438](https://github.com/DenisSergeevitch/whales2human/pull/438
 preserves movement replays. [#439](https://github.com/DenisSergeevitch/whales2human/pull/439)
 studies an opening interval. [#440](https://github.com/DenisSergeevitch/whales2human/pull/440)
 by @alex-karo uses ±10 s in a click-rate plan. We borrow that
-timing challenge for S101B starts. No new feeding arrival established.
+timing challenge for S101B starts.
+[@gulldan's #442](https://github.com/DenisSergeevitch/whales2human/pull/442)
+suggests the midpoint gap and a diminishing update for a different
+outcome on 2019 records. We use S148M histories on the original
+three dates to bound savings on retreats. No external PR code run.
+[#441](https://github.com/DenisSergeevitch/whales2human/pull/441)
+uses drifters, [#443](https://github.com/DenisSergeevitch/whales2human/pull/443)
+compares acoustic paths and [#444](https://github.com/DenisSergeevitch/whales2human/pull/444)
+checks coda specificity. No new feeding arrival established.
 
 The Norwegian sensitivity analysis extends [S300M](#s300m-deep-dive-and-minute-means).
 Reuse its earlier credits, terms and checksums. Match S148M to

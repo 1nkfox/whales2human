@@ -219,3 +219,11 @@ the best permitted action in hindsight is either the full update
 or no update on each row. Compare its exact maximum saving with
 both target gaps above. Keep the same frozen forecasts and no new
 tuning. This is a bound, never a deployable strategy.
+
+[Depth plan](https://github.com/lazarevtill/whales2human/commit/fa399011cbdcedf11fa8bb5a40adbf0805761f86)
+· [Depth test](https://github.com/lazarevtill/whales2human/commit/c6ca2387b7724387aa7a06d33d02f43f36f8d2f3)
+· [Per-row bound plan](https://github.com/lazarevtill/whales2human/commit/dc3a9c9d39462e96a2e28a6bad59d6f6d95cdcc0)
+· [Recount](https://github.com/lazarevtill/whales2human/commit/16ec46245d002405bfb0b82fbcfe604b19b448dc)
+· [Results](../theories/failed/buzz-mean.md#even-choosing-which-updates-to-keep-cannot-beat-b-alone).
+Maximum saving .00149662 even with arbitrary row-specific
+attenuation. Stop without altering the clock, predictor or margin.

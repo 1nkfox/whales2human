@@ -274,3 +274,53 @@ tables agree on presence at all 343 decisions, though counts differ
 on some windows at rows 22760, 22761, 23611 and 23612. These are
 sensitivity checks of emission timing on existing dates. No fitted
 forecast was changed. No travel time was inferred.
+
+### Even choosing which updates to keep cannot beat B alone
+
+**Knowing every outcome in advance would still leave loss at
+.13019, above .12914 for B alone.** This applies to the 621
+documented-retreat forecasts above with their models, weights and
+cue minutes held fixed. It covers any choice from zero to full
+strength for each update. It does not cover a different model,
+a reversed or stronger effect, or a verified arrival.
+
+The idea came from [#442](https://github.com/DenisSergeevitch/whales2human/pull/442),
+which asks about another buzz. Here we ask about a retreat. Suppose
+a companion's buzz is most useful when both whales are at similar
+depths. At the midpoint of A's earlier minute estimate their vertical
+gap d in metres by linear interpolation between past depth readings.
+Scale the log odds change by 100/(100+d). Similar depth can still
+mean large horizontal separation.
+
+| Update | Mean log loss | Saving against both histories |
+| --- | ---: | ---: |
+| None | .131684 | 0 |
+| Scale by midpoint gap | .131584 | .000100 |
+| Full strength | .130888 | .000796 |
+| Best choice per row using outcomes | .130187 | .001497 |
+| B alone | **.129135** | .002549 |
+
+The midpoint rule saved .000129, .000113 and .000059 on 199,
+182 and 186 respectively. Omitting one date gave .000086–.000121.
+It lost against full strength on all three. Of 1,999 rotations
+307 did as well or better (plus-one tail .154). At ≤100 m gap
+there were 3 retreats in 94 decisions, none marked, and the
+saving was −.000417. Requiring zero B starts in the preceding
+three minutes left 373 decisions with three retreats, all unmarked,
+and a saving of −.000251. These groups overlap.
+
+**Why the bound works.** For each row move the log odds from
+the history forecast towards its full buzz update. With a binary
+outcome log loss changes monotonically along that segment. No
+intermediate point beats both ends. Take the lower loss on each
+row, keeping 517 updates and skipping 104, then average with the
+original weights. The most this can save is .001497. Even ignoring
+the .01 target, matching B alone needs .002549.
+
+For the narrower family that can only reduce the multiplier as
+depth separation increases, the [slope bound](../../experiments/buzz-azores-plan.md#can-similar-depth-rescue-the-reversal-forecast)
+limits savings to .000878 at the midpoint. Taking gaps at the
+start and end instead gives ceilings of .000881 and .000885,
+against actual savings of .000162 and .000042. Further adjusting
+this weight cannot close the gap. Which feeding buzz reached the
+other tag remains unresolved.
