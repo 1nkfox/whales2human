@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## First handoff
+
+[T-589](../theories/failed/first-handoff.md) · [Plan](first-handoff-plan.md) · [Later checks](first-handoff-checks.md) · [S04](../SOURCES.md#s04-may-recordings)
+
+From the linked team folders put the 27 original launch .xls files
+in [inputs.sha256](inputs.sha256) and 27 corresponding .flac files in
+[may-audio.sha256](may-audio.sha256) under `$D/S04/`. Keep the names.
+The program verifies both lists. Tested with Python 3.12.16,
+NumPy 2.3.5, xlrd 2.0.1 and FFmpeg 7.1.6 on PATH.
+
+```sh
+python3 -I experiments/first_handoff.py "$D" --details
+```
+
+Expect 758 starts, 303 tested, shape vs level balanced accuracy
+0.73319 vs 0.79731 and 0.71047 vs 0.97222. No manual scoring.
+Detailed rows identify target, prior Focal 0 and 1 rows, switch truth
+and decisions (1 means switch), clean and close flags, absolute target
+class, worksheet intensity, log peak deviation in PCM units and whether
+another mark occurs within 3 ms. The offline intensity output uses
+index 12 for the supplied field and 13 for the measured log peak.
+The fixed `EARLIER` exclusion lists are the two row numbers in each
+of 99 retained pairs printed by the [#587 frozen scorer](https://github.com/weals-theater/whales2human/blob/9327747f0670449b8c65640a44d8601ef8bf3061/experiments/pulse_partition.py)
+on the same inputs. Used only for the last two subset checks.

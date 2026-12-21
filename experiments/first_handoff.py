@@ -12,6 +12,30 @@ HERE = Path(__file__).parent
 MS = 60  # samples in the 60 kHz mono archive
 
 
+# Offline audit only. Both sheet rows in each retained pair from PR #587.
+EARLIER = {
+    "sw140a_Coda_15": {7, 8, 9, 11, 12, 13, 14, 15, 16, 17},
+    "sw140a_Coda_2": {2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 24, 25, 26, 27,
+        28, 29},
+    "sw140a_Coda_3": {3, 4, 7, 8},
+    "sw140b_Coda_11": {3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 22, 23, 24, 25, 27, 28,
+        29, 30, 32, 33, 34, 35},
+    "sw140b_Coda_13": {8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20},
+    "sw140b_Coda_25": {13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 25, 27, 32, 33, 38, 39, 40, 41,
+        47, 49, 50, 51, 52, 53, 57, 58, 67, 68},
+    "sw140b_Coda_27": {13, 14, 17, 18, 24, 25, 29, 30, 33, 34, 56, 57, 68, 69, 77, 78, 80, 81},
+    "sw140b_Coda_28": {6, 7, 19, 20, 22, 23, 26, 27, 29, 30, 36, 37, 49, 51},
+    "sw140b_Coda_30": {6, 7, 8, 9, 10, 11, 12, 13, 14, 15},
+    "sw140b_Coda_31": {2, 3, 6, 7, 9, 10, 20, 21},
+    "sw140b_Coda_33": {2, 3, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20},
+    "sw140b_Coda_36": {5, 6, 7, 8, 12, 13, 16, 17, 18, 20, 21, 23, 24, 25, 26, 28, 30, 31, 46,
+        47, 50, 51, 55, 56},
+    "sw143a_Coda_2": {5, 6},
+    "sw143a_Coda_4": {6, 7},
+    "sw143a_Coda_8": {30, 31, 32, 33},
+}
+
+
 def inputs(root, manifest):
     found = {}
     for line in (HERE / manifest).read_text().splitlines():
@@ -88,7 +112,9 @@ def cases(root, losses):
             close = abs(parts[0][1]-parts[1][1]) <= np.log(2)
             losses['tested'] += 1
             yield (name, row, ref[0][1], ref[1][1], int(y != recent_class),
-                   *(int(r != recent_class) for r in pred), int(clean), int(close))
+                   *(int(r != recent_class) for r in pred), int(clean), int(close),
+                   int(y), tab.cell_value(row-1, 2), parts[2][1],
+                   sum(n for v, n in clicks.items() if abs(t-v) <= 180) > 1)
 
 
 def report(label, data):
@@ -102,6 +128,25 @@ def report(label, data):
     print(label, 'counts', *counts, 'discordant wins', *discord, 'balanced', *ba)
 
 
+def intensity(rows, files):
+    for column in (12, 13):
+        totals, fractions = Counter(), []
+        missing = sum(not isinstance(r[column], (int, float)) for r in rows)
+        for name in files:
+            here = [r for r in rows if r[0] == name and isinstance(r[column], (int, float))]
+            counts = Counter(int(np.sign(a[column]-b[column]))
+                             for a in here if a[11] for b in here if not b[11])
+            if counts:
+                totals.update(counts)
+                fractions.append((counts[1]+counts[0]/2)/sum(counts.values()))
+                print(name, column, 'higher tied lower', counts[1], counts[0], counts[-1])
+        if fractions:
+            print('intensity' if column == 12 else 'first peak', 'missing', missing,
+                  'files', len(fractions), 'higher tied lower', totals[1], totals[0], totals[-1],
+                  'pooled, file mean', round((totals[1]+totals[0]/2)/sum(totals.values()), 6),
+                  round(sum(fractions)/len(fractions), 6))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
@@ -111,7 +156,7 @@ def main():
     records = list(cases(args.root, losses))
     print('marks', sum(losses.values()), dict(losses))
     if args.details:
-        print('file target ref0 ref1 switch shape level latest shifted clean close')
+        print('file target ref0 ref1 switch shape level latest shifted clean close focal intensity log_peak crowded')
         for row in records:
             print(*row)
     print('switch then repeat. Each list is N and correct for shape, level, latest, shifted')
@@ -131,6 +176,10 @@ def main():
         report('close', [r for r in rows if r[10]])
         report('nonreused', first)
         report('one tag', [r for r in rows if r[0].startswith(('sw140b', 'sw143a'))])
+        print('another mark within 3 ms', sum(r[14] for r in rows))
+        report('other targets', [r for r in rows if r[1] not in EARLIER.get(r[0], set())])
+        report('all three outside', [r for r in rows if EARLIER.get(r[0], set()).isdisjoint(r[1:4])])
+        intensity(rows, files)
         for name in files:
             report(name, [r for r in rows if r[0] == name])
             report('without '+name, [r for r in rows if r[0] != name])
