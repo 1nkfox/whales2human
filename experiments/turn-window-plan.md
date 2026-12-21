@@ -152,3 +152,12 @@ B gain −.057742 and role difference −.074757, both still
 negative. With positive pitch the three-date B gain is −.124362
 and role difference −.119494. Same decision thresholds, primary
 pitch and additional diagnostics as recorded above.
+
+## Clarification after [review](https://github.com/DenisSergeevitch/whales2human/pull/454#pullrequestreview-6434738329)
+
+The original implementation counts one-to-one conflicts only
+among pairs meeting both half-second clock checks. It separately
+blocks a wearer credit with a matching wearer pattern on the
+other tag anywhere in that tag pair. Added post hoc checks of
+bias, joint omission of both small dates, prior turn state,
+bout grouping and calibration without changing the forecasts.

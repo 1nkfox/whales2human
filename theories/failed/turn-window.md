@@ -5,10 +5,12 @@
 [Replay](../../experiments/README.md#paired-turns)
 
 **Retire the 10% reduction for the receiving wearer on paired
-calls.** On 1 April it improved the forecast for both animals,
-more for the recipient. Across four dates it helped the caller
-and hurt the recipient. Dropping any one date left that result
-intact. This test cannot determine whether a whale heard the call.
+calls.** The forecast already underestimated B's turns on the
+two smallest dates (12 calls). Reducing it made the error worse.
+On the other two dates (89 calls) the reduction improved the
+forecast slightly. Giving each date equal weight, the rule failed
+even after dropping any one date. This is a result about forecast
+bias. It cannot determine whether B heard or responded to A.
 
 ## The question the second tag can answer
 
@@ -30,8 +32,10 @@ and Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture)
 [the role screens in #436](https://github.com/DenisSergeevitch/whales2human/pull/436).
 A's tag credits its wearer, B's a nonwearer. Require 3–41 clicks,
 equal counts, positive gaps agreeing within 2 ms and both ends
-within .5 s of the offset. Remove multiple links and competing
-wearer credits even for matching patterns off the clock.
+within .5 s of the offset. Count competing matches for uniqueness
+**only inside** this start and end window. Separately exclude a
+wearer mark with a matching wearer pattern on the other tag
+**at any time**, even outside the window.
 The 158 retained links are the panel *before* spacing in #436,
 which measured an eight-second endpoint after the coda ended.
 These dates have been studied. Only this paired path score on
@@ -92,6 +96,40 @@ The roles need not be exchangeable. The two dates with 89 of
 calls equally gives B −.009406 and Δ −.012460, with **positive**
 centered Δ +.007089. A one-call date gets the same primary
 weight as a 48-call date.
+
+## What the gain measures
+
+Following [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/454#pullrequestreview-6434738329),
+write r for the observed log rate minus its forecast and d
+for the positive change in log forecast from cutting it.
+Then G = r² − (r + d)² = −2dr − d². A win for the cut
+means the observed log rate lies below the midpoint of the
+two forecasts. Across the 202 role cases G correlates −.994
+with r. Δ can reflect different forecast biases by role.
+
+- The two smallest dates contribute −.096024 to Δ of −.092077.
+  Omitting **both** gives B +.005656 and Δ +.007894. The first
+  three results meant April 1 would need B above +.254031
+  and Δ above +.375259 to turn both averages positive.
+  A modest improvement could pass the April test alone.
+  The threshold was severe, though B alone could in principle
+  have reached +.359246 with zero observed turning.
+- Mean B residual at −6 s was +.149 across dates. On April 29
+  B residuals were +.493, +.678 and +.469 at −6, 0 and +6 s.
+  Correlations between prior log rate and current residual were
+  .540 for B and .070 for A. Across 55 calls where B was already
+  turning faster than forecast, Δ was −.042708. For the other
+  46 it was +.023707.
+- As a sensitivity check, shift both log forecasts for each
+  role by that role's mean error at the two neighboring origins
+  on the other three dates, weighting dates equally. This gives
+  Δ −.064770 across dates but +.017015 across calls. It uses
+  other dates in hindsight.
+- Group successive calls on the left tag's clock until a gap
+  exceeds 30 s. Ten of 21 bout means were positive, average
+  −.040196. Resampling 21 bouts with replacement 20,000 times
+  gives a central 95% range −.094744 to +.005180. These bouts
+  still share whales and dates. All four checks are post hoc.
 
 ## Attempts to reverse the conclusion
 

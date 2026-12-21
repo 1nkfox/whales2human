@@ -1801,6 +1801,17 @@ then uncut B loss. Average True uses persistence. Look for 60
 earlier and 101 total pairs, primary B minus A −.125086 then
 −.092077. Positive pitch gives −.084693 overall.
 
+The full check also prints post-review diagnostics. Bias gives n,
+B mean log residuals at −6, 0 and +6 s, and largest share of B
+loss. Association gives gain versus residual, then prior rate
+versus residual for A and B on log and original scales. State
+splits calls by prior B above forecast then the rest. Small and
+large give the contribution of the two small dates and the mean
+of the other two (A, B and difference). Needed gives the two
+April thresholds and april_max_b assumes zero observed B rate.
+Bouts gives count, positive count, mean and resampling limits.
+Calibration gives equal-date, equal-call then per-date contrasts.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

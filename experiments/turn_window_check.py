@@ -107,6 +107,57 @@ def measure(rows, persist=False):
                  gap[:, 0]-(gap[:, 1]+gap[:, 2])/2, loss[:, 1, 0]]
 
 
+def diagnose(block, rec):
+    """Post-review bias and influence diagnostics for the primary rotation."""
+    clocks = {i: (tag, row[0]) for tag, group in rec.items() for i, row in group.items()}
+    daily, chunks = [], []
+    for group in block:
+        obs = np.array([v[2] for v in group])
+        truth = np.log1p(obs[:, :, :, 1])
+        pred = np.log1p(obs[:, :, :, 2])
+        step = pred-np.log1p(.9*obs[:, :, :, 2])
+        residual = truth-pred
+        gain = -step*(2*residual+step)
+        assert np.array_equal(gain > 0, truth < pred-step/2)
+        daily.append((obs[:, :, 0, 0], residual[:, :, 0], step[:, :, 0], gain[:, :, 0],
+                      residual[:, :, 1:].mean((0, 2))))
+        delta = gain[:, 1, 0]-gain[:, 0, 0]
+        print('bias', len(group), *residual[:, 1, [1, 0, 2]].mean(0),
+              max(residual[:, 1, 0]**2)/sum(residual[:, 1, 0]**2))
+        left = [next(t for tag, t in (clocks[i], clocks[j]) if tag.endswith('a')) for i, j, _ in group]
+        order = np.argsort(left)
+        cuts = np.flatnonzero(np.diff(np.array(left)[order]) > D('30'))+1
+        chunks.extend(float(np.mean(g)) for g in np.split(delta[order], cuts))
+    before, err, step, g = (np.vstack(v) for v in list(zip(*daily))[:4])
+    delta = g[:, 1]-g[:, 0]
+    print('association', np.corrcoef(err.ravel(), g.ravel())[0, 1],
+          *(np.corrcoef(np.log1p(before[:, j]), err[:, j])[0, 1] for j in [0, 1]),
+          *(np.corrcoef(before[:, j], err[:, j])[0, 1] for j in [0, 1]))
+    base = np.array([v[2][1, 0, 2] for group in block for v in group])
+    state = before[:, 1] > base
+    for use in [state, ~state]:
+        print('state', int(sum(use)), float(delta[use].mean()))
+    mean_g = np.array([v[3].mean(0) for v in daily])
+    print('small', *(mean_g[:2].sum(0)/4), np.diff(mean_g[:2], axis=1).sum()/4)
+    print('large', *mean_g[2:].mean(0), np.diff(mean_g[2:], axis=1).mean())
+    print('needed', -mean_g[:3, 1].sum(), -np.diff(mean_g[:3], axis=1).sum())
+    y = np.array([v[2][1, 0, 2] for v in block[-1]])
+    print('april_max_b', np.mean(np.log1p(y)**2-np.log1p(.9*y)**2))
+    rng = np.random.default_rng(454)
+    sample = rng.choice(chunks, (20000, len(chunks))).mean(1)
+    print('bouts', len(chunks), sum(t > 0 for t in chunks), np.mean(chunks),
+          *np.quantile(sample, [.025, .975]))
+    # Add a common correction in log(1+rate) to both forecasts, using
+    # only adjacent-origin residuals on the three other dates per role.
+    other = np.stack([v[4] for v in daily])
+    centered = []
+    for j, (_, _, d, gain, _) in enumerate(daily):
+        offset = np.delete(other, j, axis=0).mean(0)
+        centered.append(np.diff(gain+2*d*offset, axis=1).ravel())
+    print('calibration', np.mean([x.mean() for x in centered]), np.mean(np.concatenate(centered)),
+          *[x.mean() for x in centered])
+
+
 def check(root, log, late):
     rec = read(root)
     cases, scores = {}, {}
@@ -168,6 +219,8 @@ def check(root, log, late):
                 print('recount', sign, x, len(day), *result)
                 if len(by_role) == 2:
                     balance.append(np.mean(by_role, axis=0))
+        if sign < 0 and late:
+            diagnose(block, rec)
         data = sum(block, [])
         print('pooled', sign, len(data), *measure(data).mean(0))
         if balance:
