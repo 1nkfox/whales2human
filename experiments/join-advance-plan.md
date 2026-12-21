@@ -245,3 +245,34 @@ started first, and flag absolute margins ≤15 ms separately. In a
 multi-cue bin report each pair. A negative margin contradicts
 waiting for A2 only for the proposed roles and direct marks.
 Do not select an alternative gate or optimize a score.
+
+## Final check for a missed or already-started return
+
+On 061b the opening and later-click screens both favored c in
+one hit (23/26/27/28) and one miss (214/216/217/218). I know the
+timings, the clips' durations, opening lags, third-and-later
+similarities and IPI results. Only the miss also passes the
+IPI contrast. The incoming clips cover the flagged prediction
+bins for both. A single wrong or missed start could change the
+interpretation. Audit these two recordings directly. No more
+forecast fits.
+
+- Use the first two clicks of each prior wearer call a and b as
+  four stereo templates, on the [opening audit](join_audio.py)
+  filter. Scan the whole incoming crop, including 0.5 s before
+  its anchor, and the two intervening crops 24 and 25 or crop 215
+  between a and b (including any overlap with the marks of a or b).
+  Check first for mislabeled or earlier events. Score normalized
+  stereo correlation at every complete 1 ms position by sliding a
+  template. Require ≥0.80 for a template from **each** reference
+  call at the same position (allow ±0.2 ms around it). Collapse
+  detections within 15 ms. Report earlier matches, coverage, matches
+  in flagged bins, and correspondence within 2 ms of marks. In the
+  c crop check the known first two clicks as positive controls.
+  This can spot a loud lookalike or a failure to recognize a known
+  return. Missing, weak or changing calls remain possible. No
+  inference of silence. Report the prior pattern of onsets in
+  these examples as a check on shared activity.
+- Separately verify acoustic results with an alternative decoder,
+  independent lag and waveform calculations. Archive all failures
+  and stop with the timing verdict and source limits.
