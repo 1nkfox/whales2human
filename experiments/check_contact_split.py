@@ -141,12 +141,27 @@ def check_clocks(frames, audio):
     for a, b in product(left, right):
         for (x, n), (y, m) in product(partial(left[a], b), partial(right[b], a)):
             differences.append(Q(x+y, scale*(m+n)))
+    limits = float(min(differences)), float(max(differences))
     print("independent patterns", sum(map(len, left.values())), sum(map(len, right.values())),
-          "excess vs persistence", float(min(differences)), float(max(differences)))
+          "excess vs persistence", *limits)
+    return limits
 
 
-def check(path, video, audio, delay):
-    report = path.read_text(encoding="utf-8").split(f"delay {delay} excluded")[1].split("times, rows, split")[0]
+def excess_losses(a, b, y, group, targets):
+    """Excess squared loss over firmer persistence, by split status."""
+    def excess(w, flag):
+        update = Q(-flag if w == "Allan" else flag, 10)
+        last = Q(2*b[w]-1, 10)
+        residual = (1 + a[w] + b[w]*2 + group)/6 - y[w]
+        return (update-last)*(2*residual+update+last)
+
+    return [(excess("Allan", i) + mean(excess(w, i) for w in targets-{"Allan"}))/2
+            for i in (0, 1)]
+
+
+def check(text, video, audio, delay):
+    section = text.split(f"delay {delay} excluded")[1]
+    report = section.split("times, rows, split")[0]
     reported = [line.split() for line in report.splitlines() if line.startswith(("case ", "whale "))]
     entries = {int(v[1]): v for v in reported if v[0] == "case"}
     whales = {(int(v[1]), v[2]): v for v in reported if v[0] == "whale"}
@@ -156,7 +171,7 @@ def check(path, video, audio, delay):
     frames = {}
     for t in range(1420, 2070, 5):
         stamps = [min(video, key=lambda v: abs(v-u)) for u in (t-8, t-3, t+5)]
-        if any(abs(v-u) > 1 for v, u in zip(stamps, (t-8, t-3, t+5))):
+        if any(abs(v-u) > 1 for v, u in zip(stamps, (t-8, t-3, t+5), strict=True)):
             continue
         a, b, y = (video[s] for s in stamps)
         prior = (a.keys() & b.keys()) - {"YoY", "Ariel"}
@@ -165,15 +180,7 @@ def check(path, video, audio, delay):
             continue
         group = Q(sum(b[w] for w in prior), len(prior))
         if delay == 65:
-            # Excess squared loss over firmer persistence, by split status.
-            def excess(w, flag):
-                update = Q(-flag if w == "Allan" else flag, 10)
-                last = Q(2*b[w]-1, 10)
-                residual = (1 + a[w] + b[w]*2 + group)/6 - y[w]
-                return (update-last)*(2*residual+update+last)
-
-            frames[t] = [(excess("Allan", i) + mean(excess(w, i) for w in targets-{"Allan"}))/2
-                         for i in (0, 1)]
+            frames[t] = excess_losses(a, b, y, group, targets)
         high = t - delay
         files = [k for k, v in starts.items() if min(v) <= high-5 and max(v) >= high]
         if len(files) != 1:
@@ -190,7 +197,8 @@ def check(path, video, audio, delay):
         v = entries.pop(t)
         require((int(v[2]), int(v[3]), int(v[5]), int(v[6])) ==
                 (int(k[-3:]), line, split, conflict) and abs(float(v[4])-t+fifth)<1e-8
-                and all(abs(float(u)-s)<.001 for u,s in zip(v[7:10], stamps)), f"cue {t}")
+                and all(abs(float(u)-s) < .001 for u, s in zip(v[7:10], stamps, strict=True)),
+                f"cue {t}")
         total = [Q(0)]*6
         for w in targets:
             weight = Q(1, 2 if w == "Allan" else 2*(len(targets)-1))
@@ -203,11 +211,15 @@ def check(path, video, audio, delay):
             got = list(map(float, whales.pop((t, w))[3:]))
             want = [a[w], b[w], y[w], group, p, probs[1], *loss[:2]]
             require(all(abs(m-n)<1e-9 for m,n in zip(want, got, strict=True)), f"whale {t} {w}")
-            total = [s+q*weight for s,q in zip(total, loss)]
+            total = [s+q*weight for s, q in zip(total, loss, strict=True)]
+        require(abs(total[0]-total[1]-float(v[-3])) < 5.1e-8, f"gain {t}")
         losses.append(total)
         grouped[k].append((int(split), total[0]-total[-1]))
     require(not entries and not whales, "extra entries")
-    scores = list(map(mean, zip(*losses)))
+    scores = list(map(mean, zip(*losses, strict=True)))
+    fields = section.split("persist-split combined ")[1].splitlines()[0].split()
+    require(all(abs(score-float(fields[j])) < 5.1e-8
+                for score, j in zip(scores, (0, 1, 2, 6, 8, 3), strict=True)), "aggregate losses")
     print("delay, times, H, sex, all-up, persist, combined, always-sex", delay, len(losses),
           *(round(float(s), 9) for s in scores))
     null = []
@@ -217,7 +229,10 @@ def check(path, video, audio, delay):
     shifts = list(product(*null))
     print("rotations", sum(sum(v) >= (scores[0]-scores[1])*len(losses) for v in shifts), len(shifts))
     if delay == 65:
-        check_clocks(frames, audio)
+        limits = check_clocks(frames, audio)
+        bounds = text.split("fixed rule excess range ")[1].splitlines()[0].split()
+        require(all(abs(v-float(s)) < 1e-12 for v, s in zip(limits, bounds, strict=True)),
+                "independent clock range")
 
 
 def main():
@@ -231,8 +246,10 @@ def main():
     ]:
         require(hashlib.sha256(path.read_bytes()).hexdigest() == digest, "unexpected source")
     video, audio = read_pdf(args.paper), read_book(args.workbook)
+    data = args.details.read_bytes()
+    text = data.decode("utf-16" if data.startswith(b"\xff\xfe") else "utf-8-sig")
     for delay in (65, 5):
-        check(args.details, video, audio, delay)
+        check(text, video, audio, delay)
 
 
 if __name__ == "__main__":

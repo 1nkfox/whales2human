@@ -5,7 +5,7 @@ import hashlib
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from decimal import Decimal
-from itertools import accumulate, product
+from itertools import accumulate, pairwise, product
 from math import prod
 from pathlib import Path
 from statistics import fmean
@@ -22,7 +22,7 @@ NS = 10**9
 
 
 def contacts(path):
-    """Read dots, not connecting lines. Match S8B positions to visible S8D times."""
+    """Match individual S8B dots to visible S8D times."""
     with pymupdf.open(path) as pdf:
         ink = pdf[29].get_drawings()
     # T-237's middle S8D panel, 24 min at 480.562 pt, 10.783 pt per 3 min.
@@ -57,7 +57,7 @@ def contacts(path):
     print("S8B dots, frames, max clock discrepancy (s)", len(dots), len(xs), round(error, 5))
     print("yes/seen", " ".join(f"{w} {sum(f.get(w, 0) for f in frames)}/"
                                f"{sum(w in f for f in frames)}" for w in ROWS))
-    return dict(zip(times, frames))
+    return dict(zip(times, frames, strict=True))
 
 
 class Trial(NamedTuple):
@@ -129,7 +129,7 @@ def audio(path):
         for i, xs in rows.items():
             if len(xs) < 5:
                 continue
-            a, b, c, d = [y-x for x, y in zip(xs, xs[1:5])]
+            a, b, c, d = [y-x for x, y in pairwise(xs[:5])]
             split = 2 * min(a, b) >= 3 * max(c, d)
             clash = any(j != i and abs(x - t) <= 2_000_000
                         for x in xs[:5] for t, j in marks)
@@ -181,8 +181,8 @@ def errors(obs, split, omit=None):
         forecasts = (h, h + delta*split, h + .1*split, h + delta, last, h - delta*split,
                      h + persist, h + persist*split, combined)
         by_sex[w == "Allan"].append(tuple((p-y)**2 for p in forecasts))
-    group_means = [tuple(map(fmean, zip(*rows))) for rows in by_sex.values()]
-    return tuple(map(fmean, zip(*group_means)))
+    group_means = [tuple(map(fmean, zip(*rows, strict=True))) for rows in by_sex.values()]
+    return tuple(map(fmean, zip(*group_means, strict=True)))
 
 
 def gain(row):
@@ -212,12 +212,13 @@ def summary(label, cases, details=False):
     print(label, "times, rows, split, whale-times", len(cases), len({c.cue.line for c in cases}),
           len(changed), sum(len(c.obs.whales) for c in cases))
     print("H sex all-up always-sex last reverse persist persist-split combined",
-          *(f"{fmean(v):.7f}" for v in zip(*scores)))
+          *(f"{fmean(v):.7f}" for v in zip(*scores, strict=True)))
+    extremes = map(fmean, zip(*bounds, strict=True))
     print("better worse tie", sum(v > 1e-12 for v in changed), sum(v < -1e-12 for v in changed),
           len(scores) - sum(abs(v) > 1e-12 for v in changed),
-          "gain, bounds", *(f"{v:.7f}" for v in (fmean(map(gain, scores)), *map(fmean, zip(*bounds)))))
-    print("better/worse for every omission", sum(a>1e-12 for a,b in bounds),
-          sum(b < -1e-12 for a,b in bounds))
+          "gain, bounds", *(f"{v:.7f}" for v in (fmean(map(gain, scores)), *extremes)))
+    print("better/worse for every omission", sum(a > 1e-12 for a, b in bounds),
+          sum(b < -1e-12 for a, b in bounds))
 
 
 def rotate(cases, condition):
@@ -227,8 +228,8 @@ def rotate(cases, condition):
             (c.split, gain(errors(z, True))))
     rotations = []
     for rows in groups.values():
-        split, gains = zip(*rows)
-        rotations.append([sum(g for flag, g in zip(split[i:]+split[:i], gains) if flag)
+        split, gains = zip(*rows, strict=True)
+        rotations.append([sum(g for flag, g in zip(split[i:]+split[:i], gains, strict=True) if flag)
                           for i in range(len(rows))])
     actual = sum(r[0] for r in rotations)
     tail = sum(sum(x) >= actual-1e-12 for x in product(*rotations))
@@ -240,7 +241,7 @@ def diagnostics(cases, video):
     by_whale, states = defaultdict(list), Counter()
     flags, residuals = [], []
     equal_times, pooled = [], []
-    for z, k, c in cases:
+    for z, _, c in cases:
         per_time = []
         before = [min(video, key=lambda v: abs(v-t)) for t in (z.t-143, z.t-138)]
         ok = (abs(before[0]-z.t+143) <= 1 and abs(before[1]-z.t+138) <= 1
@@ -267,25 +268,26 @@ def diagnostics(cases, video):
             female = fmean(y-h for w, (_, _, y, h) in z.whales.items() if w != "Allan")
             residuals.append((female - (male[2] - male[3]))/2)
         flags.append(gain(errors(z, c.split)))
-        equal_times.append(tuple(map(fmean, zip(*per_time))))
+        equal_times.append(tuple(map(fmean, zip(*per_time, strict=True))))
         pooled.extend(per_time)
     for label, pairs in [("equal per time", equal_times), ("pooled", pooled)]:
-        print(label, "H sex", *map(fmean, zip(*pairs)))
-    print("female means by time H sex",
-          *map(fmean, zip(*(errors(z, c.split, "Allan")[:2] for z, _, c in cases))))
+        print(label, "H sex", *map(fmean, zip(*pairs, strict=True)))
+    females = [errors(z, c.split, "Allan")[:2] for z, _, c in cases]
+    print("female means by time H sex", *map(fmean, zip(*females, strict=True)))
     print("after split (male, last, actual)", dict(states))
     print("pooled subsets: n, split, contacts, H, sex, better, worse")
     for name, rows in by_whale.items():
-        split, y, h, sex = zip(*rows)
+        split, y, h, sex = zip(*rows, strict=True)
+        changes = [a-b for a, b in zip(h, sex, strict=True)]
         print(name, len(rows), sum(split), sum(y), round(fmean(h), 7), round(fmean(sex), 7),
-              sum(a>b for a,b in zip(h, sex)), sum(a<b for a,b in zip(h, sex)))
+              sum(v > 0 for v in changes), sum(v < 0 for v in changes))
     # Average saving over split cases is 2 * delta * mean signed residual - delta**2.
     best = max(0, min(.15, fmean(residuals))) if residuals else 0
     print("optimal adjustment, saving", best, sum(2*best*r-best**2 for r in residuals)/len(cases))
     for k in sorted({x.file for x in cases}):
         summary(str(k), [x for x in cases if x.file == k])
     for m in sorted({x.obs.t//60 for x in cases}):
-        keep = [g for x, g in zip(cases, flags) if x.obs.t//60 != m]
+        keep = [g for x, g in zip(cases, flags, strict=True) if x.obs.t//60 != m]
         if keep:
             print("omit minute", m, "gain", round(fmean(keep), 7))
     rotate(cases, False)
@@ -315,7 +317,7 @@ def offsets(trials, rec, delay):
             edges.extend(right-c.fifth-d for c in cues for d in (0, 5*NS))
             limits.update(v for v in edges if abs(v) < 60*NS)
     edges = sorted(limits)
-    return [(x, 0) for x in edges] + [((a+b)/2, b-a) for a, b in zip(edges, edges[1:])]
+    return [(x, 0) for x in edges] + [((a+b)/2, b-a) for a, b in pairwise(edges)]
 
 
 def clock(trials, rec, delay):
@@ -332,7 +334,7 @@ def clock(trials, rec, delay):
         split = [values[z.t] for z, _, c in sample if c.split]
         n = len(sample)
         if n >= 12 and 5 <= len(split) <= n-5:
-            total, female, male, worst = [sum(v)/n for v in zip(*split)]
+            total, female, male, worst = [sum(v)/n for v in zip(*split, strict=True)]
             gains.append((total, n, shift/NS))
             for test, ok in [("positive", total > 1e-12), ("target", total >= .005-1e-12),
                              ("target+both", total >= .005-1e-12 and min(female, male)>1e-12),
@@ -359,7 +361,7 @@ def hindsight(trials, rec):
         gains[z.t] = row[0]-row[6], gain(row)
 
     def compare(times):
-        return tuple(map(fmean, zip(*(scores[t] for t in sorted(times)))))
+        return tuple(map(fmean, zip(*(scores[t] for t in sorted(times)), strict=True)))
 
     print("best per time vs persistence", compare([z.t for z, _, _ in match(trials, rec)]))
 
