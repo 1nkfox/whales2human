@@ -4357,3 +4357,23 @@ events=1003 O=139 E_own=103.069089 beta_z=0.399442 HR=1.490993` with HR CI
 `[0.889716, 2.498617]`. For alone it prints `intervals=618 events=514 O=115
 E_own=59.294375 beta_z=0.947174 HR=2.578412` with CI `[1.236249,
 5.377728]`. The random draws are in the scorer only.
+
+Post hoc, at pre-publication review (finer baseline, one stratum per tag ×
+activity cluster of the origin):
+
+~~~sh
+python3 -I experiments/join_cycle.py "$D" --posthoc-strata
+python3 -I experiments/join_cycle_check.py "$D" --posthoc-strata
+~~~
+
+The scorer takes about 1 minute and skips the frozen run. It prints `strata
+with events 99; events whose risk set holds only themselves (no information)
+45 of 1617`. Next it prints `tag x cluster strata, frozen cohort: intervals
+1774, events 1617, O 275, E_own 180.7481, O/E_own 1.5215, beta 0.600111, HR
+1.8223, jackknife SE 0.230436, HR 95% CI 1.1600 to 2.8627` and `held-out gain
+0.008722 nats/event; positive on 7 of 13 scored dates`. The last line is `tag x
+cluster strata, IPI-near rows removed: intervals 1156, events 1003, O 139,
+E_own 110.9788, O/E_own 1.2525, beta 0.319522, HR 1.3765, jackknife SE
+0.250798, HR 95% CI 0.8419 to 2.2504`. The checker prints the same frozen-cohort
+fit, `O=275 E_own=180.748088 beta_z=0.600111 HR=1.822321 jackknife
+SE=0.230436 HR CI=[1.160043, 2.862699]`.

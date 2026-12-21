@@ -225,6 +225,25 @@ Commands and expected lines are in
 [experiments/README.md](../../experiments/README.md#joining-beyond-the-own-cycle). The
 independent checker reproduces both IPI fits to 6 decimals.
 
+## Post hoc check: a finer baseline (pre-publication review)
+
+This check is also **post hoc**. The frozen model gives each tag one free baseline over the
+voice's own elapsed time. A tag spans hours, with quiet and busy stretches. So we refit with
+one baseline per **tag × activity cluster**, taking the cluster (30 s gap rule) of the
+interval's origin. Each start is then compared only with other voices' silences in the same
+bout. There are 99 strata with starts. 45 of the 1,617 starts are alone in their risk set and
+carry no information.
+
+| Baseline | O | E_own | O/E_own | HR (date jackknife 95%) | Held-out gain |
+| --- | ---: | ---: | ---: | --- | --- |
+| Per tag (frozen) | 275 | 156.35 | 1.76 | 2.04 (1.18–3.50) | +0.0115, 7 of 13 dates |
+| **Per tag × activity cluster** | 275 | 180.75 | 1.52 | **1.82 (1.16–2.86)** | +0.0087, 7 of 13 dates |
+| Per tag × cluster, IPI-near rows removed | 139 | 110.98 | 1.25 | 1.38 (0.84–2.25) | — |
+
+The bout-level baseline absorbs part of the excess (O/E_own 1.76 → 1.52, HR 2.04 → 1.82),
+but the interval stays above 1 on the full cohort. Combined with the IPI check, it does not:
+HR 1.38 (0.84–2.25). The checker reproduces the tag × cluster fit to 6 decimals.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and

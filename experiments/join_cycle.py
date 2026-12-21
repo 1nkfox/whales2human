@@ -244,6 +244,7 @@ def build(rows, tdate, flagged, censor_target=False):
                     if flag_cut:
                         dup["censored"] += 1
                     ivs.append(dict(tag=tag, date=tdate[tag], voice=voice, line=A["line"],
+                                    cl=(tag, cl_of[A["line"]]),
                                     E=E, L=stop - E, event=event,
                                     target=B["line"] if event else None,
                                     own_start=A["start"]))
@@ -290,7 +291,10 @@ def covariates(t, voice, won, wen, oon, oper, cue=CUE):
 
 
 def risk_sets(ivs, stratum="tag"):
-    """For each event: (event index, [indices at risk], elapsed)."""
+    """For each event: (event index, [indices at risk], elapsed).
+
+    stratum "tag" is the frozen rule; "cl" (post hoc, pre-publication review) uses
+    one stratum per tag x activity cluster of the origin."""
     by_tag = defaultdict(list)
     for i, v in enumerate(ivs):
         by_tag[v[stratum]].append(i)
@@ -686,6 +690,32 @@ def posthoc_ipi(rows, out=print, jobs=1, draws=DRAWS):
 
 
 
+# ---------------------------------------------------------------- post hoc: finer baseline
+# Added at pre-publication review; not in the frozen plan, not used for the verdict.
+
+def posthoc_strata(rows, out=print):
+    """One free baseline per tag x activity cluster (cluster of the origin row) instead of
+    per tag, on the frozen cohort and, for comparison, with IPI-near rows removed."""
+    tdate = tag_dates(rows)
+    flagged = flag_duplicates(rows, tdate)
+    out("POST HOC strata (pre-publication review): one baseline per tag x activity cluster")
+    ivs, _, _, _ = build(rows, tdate, flagged)
+    rs = risk_sets(ivs, "cl")
+    single = sum(1 for _, R, _ in rs if len(R) == 1)
+    out(f"   strata with events {len({ivs[i]['cl'] for i, _, _ in rs})}; events whose risk set "
+        f"holds only themselves (no information) {single} of {len(rs)}")
+    r = quick(rows, tdate, flagged, stratum="cl", jack=True)
+    gain, per = heldout(r["D"])
+    out("tag x cluster strata, frozen cohort: " + fmt(r))
+    out(f"   held-out gain {gain:.6f} nats/event; positive on "
+        f"{sum(1 for n, g in per.values() if n >= 10 and g > 0)} of "
+        f"{sum(1 for n, g in per.values() if n >= 10)} scored dates")
+    cls = ipi_classes(rows, signatures(rows, flagged))
+    near = {l for l, c in cls.items() if c == "near"}
+    r = quick(without(rows, near), tdate, flagged, stratum="cl", jack=True)
+    out("tag x cluster strata, IPI-near rows removed: " + fmt(r))
+
+
 def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False,
             censor_target=False):
     tdate = tag_dates(rows)
@@ -978,6 +1008,8 @@ def main():
                     help="post hoc (review): IPI-near other voices removed / alone, "
                          "with per-tag-matched random draws; skips the frozen run")
     ap.add_argument("--draws", type=int, default=DRAWS)
+    ap.add_argument("--posthoc-strata", action="store_true",
+                    help="post hoc (review): tag x activity-cluster baseline; skips the frozen run")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -985,6 +1017,9 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
+    if a.posthoc_strata:
+        posthoc_strata(rows)
+        return
     if a.posthoc_ipi:
         posthoc_ipi(rows, jobs=a.jobs, draws=a.draws)
         return

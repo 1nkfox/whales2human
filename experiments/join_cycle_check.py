@@ -637,10 +637,22 @@ def posthoc_main(D, what):
         print('POST HOC IPI: near rows=%d, other rows not near=%d' % (len(near), len(rest)))
         print('  IPI-near removed:', posthoc_fit(rows, dates, near))
         print('  IPI-near alone:  ', posthoc_fit(rows, dates, rest))
+    else:
+        # tag x activity-cluster strata (cluster of the origin row A)
+        for iv in ivs:
+            iv['tag_frozen'] = iv['tag']
+            iv['tag'] = '%s#%d' % (iv['tag'], iv['A'].cluster)
+        evs = risk_pairs(ivs)
+        for e in evs:
+            e['tag'] = ivs[e['i']]['tag_frozen']
+        for iv in ivs:
+            iv['tag'] = iv['tag_frozen']
+        des = design(evs, ivs, T)
+        print('POST HOC strata tag x cluster:', report(des, evs, len(ivs)))
 
 
 def main():
-    for flag, what in (('--posthoc-ipi', 'ipi'),):
+    for flag, what in (('--posthoc-ipi', 'ipi'), ('--posthoc-strata', 'strata')):
         if flag in sys.argv:
             posthoc_main(sys.argv[1], what)
             return
