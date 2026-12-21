@@ -28,23 +28,24 @@ def april_inputs(folder):
     with pymupdf.open(checked('calves.pdf')) as pdf:
         marks, ends = source.april(pdf[3].get_drawings(), pdf[5].get_drawings(), LO,
                                    other['p'].size/other['fs'].item(), spans=True)
-    assert LO <= min(marks) <= max(marks) < HI
+    assert LO <= min(marks) and np.all(ends >= marks) and max(ends) < HI
     return p, marks, ends
 
 
 def decisions(p, stride):
     """Rebuild the 10 Hz selection without the forecast or travel routines."""
-    for i in range(0, (HI-60)*10+1, stride):
-        if i < (LO+240)*10:
-            continue
+    first = (LO+240)*10
+    for i in range(first+(-first) % stride, (HI-60)*10+1, stride):
         if p[i] < 100:
             continue
         direction = 1 if p[i] > p[i-600] else -1
         if any(direction*(p[j]-p[j-600]) < 20 for j in (i, i-600, i-1800)):
             continue
+
         def moving(j):
             tail = direction*(p[j-150:j+1]-p[j])
             return tail[0] <= -3 and max(tail) <= 2
+
         if moving(i) and moving(i-1800):
             back = direction*(p[i:i+601]-p[i+600])
             yield i, int(max(back) >= 10 and back[-151] >= 3)
@@ -65,6 +66,7 @@ def check(folder, lines):
         elif line.startswith('pass '):
             run = json.loads(line[5:])
             a, = [r for r in run['dates'] if r['day'] == 'April']
+            assert run['n'] not in tails and run['phase'] == 3*((run['n']-1)//3)
             tails[run['n']] = a['tail']
     assert cases == {(t % 300+j, t): (y[t], observed[t]) for t in y for j in (1, 2, 3)}
     assert set(tails) == set(range(1, 301))
@@ -108,9 +110,12 @@ def check(folder, lines):
     native = dict(decisions(p, 1))
     assert {i//10: v for i, v in native.items() if i % 30 == 0} == y
     sizes = np.bincount(np.array(list(native)) % 3000, minlength=3000)
+    turning = np.array([i for i, hit in native.items() if hit])
+    runs = np.split(turning, np.where(np.diff(turning) > 1)[0]+1)
+    print('turning decision runs (s)', [(int(r[0])/10, int(r[-1])/10) for r in runs])
     distance, tick, a, b = min(
         (max(0, i/10-180-b, a-(i/10-120)), i, a, b)
-        for i in native if native[i] for a, b in zip(marks, ends, strict=True))
+        for i in turning for a, b in zip(marks, ends, strict=True))
     bound = len(shifts)-len(marks)*max(sizes)
     print('native decisions, turns, cut range, guaranteed empty',
           len(native), sum(native.values()), min(sizes), max(sizes), bound)
