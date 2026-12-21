@@ -4229,3 +4229,18 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Overlapping companion codas and body turns
+
+`[NEW]` · [plan](overlap-turn-plan.md) · [results and counterexamples](../theories/failed/overlap-turn.md) · [manifest](overlap-turn.sha256) · [scorer](overlap_turn.py) · [independent checker](overlap_turn_check.py). Pure Python 3.11+ standard library only (tested on Python 3.12.3); no third-party packages required.
+
+Place the external inputs outside the checkout in `$D`: [S01](../SOURCES.md#s01-dominica-dialogues) `S01/sperm-whale-dialogues.csv` (role agreement audit only), [S19A](../SOURCES.md#s19a-retagged-deployment) `retagged/dswp-2014-2016-retagged-maor-2025.csv`, and the 21 [S06 v2](../SOURCES.md#s06-depth-and-posture) `prh10.mat` / `prh13.mat` files listed in [overlap-turn.sha256](overlap-turn.sha256) under `$D/S06/`. Both scripts verify every SHA-256 checksum before reading.
+
+```sh
+(cd "$D" && sha256sum -c - < /path/to/whales2human/experiments/overlap-turn.sha256)
+python3 -I experiments/overlap_turn.py --selftest
+python3 -I experiments/overlap_turn.py "$D" --details
+python3 -I experiments/overlap_turn_check.py "$D"
+```
+
+Expect `--selftest` to pass all four checks (linear solver error `< 1e-12`, zero future sensor leakage, planted `+10°` response recovered with `p_rot < 0.05`, shared-state null rejected). On the real inputs (exact-`Decimal` primary run), expect **102** cross-tag disputed wearer rows, **427** spaced development anchors (**121** `cue = 1`, **306** `cue = 0`; 427/427 and 121/121 `S01` role agreement), equal-date LODO MSE **0.385220 → 0.390786** (gain **−0.005567**, −1.45%, `beta_cue = −0.118189`, 0/7 positive folds, jackknife `[−0.012294, +0.005741]`, 1,000-draw cyclic rotation `p = 0.5684`), pre-cue placebo **0.391823 → 0.380636** (**+0.011187**, `beta = −0.217785`), and held-out later dates (**93** anchors across 6 dates, **28** `cue = 1` / **65** `cue = 0`, `sw133b` 0 anchors due to 157 blank `Focal` rows) **0.483343 → 0.492482** (**−0.009139**), verdict `FAILED (retire prediction)`. The first-scored binary-float revision (`4aa05aac`) dropped `sw078a` row 1373 on the exact `-0.0100 s` boundary (giving 426 dev anchors, dev gain `−0.006048`, later gain `−0.008557`, same verdict). The independent `Decimal` + Cholesky checker (`overlap_turn_check.py`, no shared code) reproduces all counts and scores to six decimal places. No manual steps.
