@@ -183,3 +183,19 @@ left, requiring both delay residuals ≤0.30 ms and median correlation
 ≥.70. Compare A2 shifts ±20 and ±40 ms. Substitute the first
 qualifying earlier arrival only in this sensitivity. Never revise
 the forecasts. The other bottom files are still unscored.
+
+## Independent receivers, after Dec 19 22:00 and Dec 21
+
+The first bottom date's initial advantage reversed under the waveform
+check (.10333 vs .10067). Dec 21 gave 25/30 matches vs 24/30 and a
+small .00286 saving on 21 returns. Neither triangle B nor any reserved
+outcome has been scored. Add one check of path assignment, never a
+selection or an extra vote. Run the unchanged peak rule on B1–B3,
+held outside assignment and forecasting. Look for both four-click
+histories by a unique shift per train and sensor within ±3.5 s of A1
+and residuals ≤4 ms. Require distinct peaks. For corroboration require
+at least two common sensors with plausible inter-sensor delays (≤240
+ms) and ≥12 ms difference between the trains' final delays across
+those sensors. Compare disjoint windows centered 10 s earlier and
+later with identical coverage. Require room for all three searches.
+Failure to match cannot show absence.

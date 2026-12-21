@@ -489,6 +489,40 @@ def overlap(root, rows, details):
             print("overlap", r["t"], "A/B possible alignments", len(a), len(b))
     print("bottom to species marks", dict(counts))
 
+def remote_check(channels, rows, start):
+    """Withheld B1-B3. No use in the forecasts or main assignments."""
+    peaks = [[p.t for p in ch] for ch in channels]
+    count = Counter()
+
+    def locate(times, v, move):
+        matches = []
+        for s in buoy.window(times, v[-1]+move, 3500*MS):
+            hits = [buoy.window(times, s+t-v[-1], 4*MS) for t in v]
+            if all(len(h) == 1 for h in hits):
+                matches.append([h[0] for h in hits])
+        return matches[0] if len(matches) == 1 else None
+
+    for r in rows:
+        v = r["ticks"][0]
+        if min(v) < start*bp.RATE+14604*MS or max(v) >= 586396*MS:
+            count["edge"] += 1
+            continue
+        count["tested"] += 1
+        r["remote"] = []
+        for move in (-10, 0, 10):
+            pairs = []
+            for ch in peaks:
+                a, b = (locate(ch, seq, move*bp.RATE) for seq in (v[:4], v[4:]))
+                if a and b and set(a).isdisjoint(b):
+                    pairs.append(np.array(a+b))
+            ok = any(max(abs(d)) <= 240*MS and abs(d[3]-d[7]) >= 12*MS
+                     for i, j in combinations(pairs, 2) for d in [i-j])
+            r["remote"].append((len(pairs), ok))
+            count[move, "any sensor"] += int(bool(pairs))
+            count[move, "separated"] += int(ok)
+    print("B1-B3", list(map(len, channels)), dict(count))
+
+
 def run(root, mode, details):
     if mode in ("tags", "dev"):
         tag_check(root)
@@ -516,6 +550,8 @@ def run(root, mode, details):
         if count["ok"]:
             with sf.SoundFile(path) as f:
                 check_hidden(bp.peaks(path, digest, start, audit=True), trials, f, channels)
+        if trials:
+            remote_check(bp.peaks(path, digest, start, first=4), trials, start)
         for r in trials:
             r.update(day=name[:10], file=name, either3=r["ref3"] or r["query3"],
                      both3=r["ref3"] and r["query3"], clean=not r["clipped"], steady=not r["uneven"], no_hidden=not r["hidden"],
