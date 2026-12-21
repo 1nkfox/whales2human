@@ -53,6 +53,10 @@ def overlaps(x, y, scale):
     # A free shift can put all paired differences within 2e of zero
     # exactly when their range is at most 4e. Integer comparisons.
     a, b = x.times, y.times
+    if scale == 'fixed':
+        # Interior movement in original ticks with endpoints fixed.
+        d = max(abs(i*b[-1]-j*a[-1]) for i,j in zip(a,b))
+        return 4*d, 10000*(a[-1]+b[-1])
     if scale:
         d = [1000*(i*b[-1]-j*a[-1]) for i,j in zip(a,b)]
         return max(d)-min(d), a[-1]*b[-1]
@@ -100,17 +104,26 @@ def main(path, details):
     b = [v for v in rows if v.date > '2015-03-31']
     dates = sorted({v.date for v in rows})
     print('early, later, dates', len(a), len(b), len(dates))
-    for scale in (False, True):
+    for scale in (False, True, 'fixed'):
+        near = 0
+        closest = {}
         graphs = {(k,e):[] for k in range(2) for e in (0,1,5)}
         for x in a:
             for y in b:
-                if x.labels == y.labels:
-                    continue
                 num, den = overlaps(x,y,scale)
+                near += num <= 20*den
+                for k in range(2):
+                    if x.labels[k] == y.labels[k]:
+                        continue
+                    if k not in closest or num*closest[k][1] < den*closest[k][0]:
+                        closest[k] = (num, den, x.line, y.line, x.labels[k], y.labels[k])
                 if num <= 20*den:
                     for (k,e), edges in graphs.items():
                         if num <= 4*e*den and x.labels[k] != y.labels[k]:
                             edges.append((x.line,y.line))
+        print('near at 5 ms all labels', scale, near)
+        for key, (num,den,*info) in closest.items():
+            print('closest', scale, 'GD'[key], *info, 'threshold', f'{num/(4*den):.9f}')
         for (k,e), edges in graphs.items():
             print('scale, label, ms', scale, 'GD'[k], e)
             for date in [None]+(dates if e == 5 else []):

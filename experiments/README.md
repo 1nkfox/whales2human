@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Study T-710 timing collisions
+
+[T-710](../theories/failed/timing-collisions.md) · [Plan](timing-collisions-plan.md)
+
+Python 3.11+, SciPy 1.17.0. Set `D` to a directory outside the repository.
+Save the linked inputs ([S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/timing_collisions.py "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 1,774 earlier and 359 later rows. At 5 ms, False (original
+time) gives zero conflicting pairs, True (scaled) gives 192 and 190
+disjoint pairs. The [fixed-endpoint check](timing-collisions-check.md)
+gives 238 and 237. Each matching lists early and later CSV line numbers
+(header is 1), followed by the two sides of a cover of equal size.
+Different optimal solutions can certify the same bound.
