@@ -16,7 +16,9 @@ of eleven dates and disappeared on the later dates as a group. Recheck
 on new encounters before interpreting this as a response.
 After [excluding similar pulse intervals](#could-uncertain-caller-credits-carry-the-gain),
 the remaining gain turns negative without one date. A [clock discrepancy](#does-the-april-clock-matter)
-on that date can bring the filtered gain to a tie.
+on that date can bring the filtered gain to a tie. On the other four
+later dates, the [calibrated forecast](#can-ordinary-motion-predict-the-slowdown)
+did slightly better without the 10% cut.
 
 ## A forecast at the first click
 
@@ -271,6 +273,57 @@ the integer sweep. The original 769-row export matched its pinned hash
 on regeneration. [Replay](../../experiments/README.md#turn-clock-check).
 This sensitivity on reused data cannot identify the caller or show
 that the wearer responded.
+
+## Can ordinary motion predict the slowdown?
+
+**The 10% cut did not improve the calibrated forecast.** The
+[plan](https://github.com/weals-theater/whales2human/blob/794bf523eb370a2b33c0d8c390a8460cf0c1c307/experiments/turn-history-plan.md)
+kept the corrected path target, excluded 091 entirely and tested the
+other four later dates. Their outcomes were already known. We fit
+log(1 + path rate) by least squares on seven earlier dates, weighting
+dates equally. The inputs are depth, recent depth change, two windows
+of rotation history, recent wearer activity and time since each role's
+last mark. The fit uses 23,659 ten-second grid points with no annotated
+nonwearer start in the preceding four seconds or the origin bin.
+It has no indicator for the new call. At the test call compare this
+forecast with 90% of it on the original rate scale.
+
+All 124 later cases outside 091 had complete follow-up, a comparison
+six seconds early and a control 12–120 s earlier matched on the same
+history with the training mark screen. Excluding 29 near pulse matches
+left 65 far and 30 unknown, including every case on 115b. One control
+was used twice, giving 94 distinct controls. G is uncut minus cut
+squared log1p error. Higher is better.
+
+| Tag | Cases | G at call | G at control | G six seconds early |
+| --- | ---: | ---: | ---: | ---: |
+| 097a | 20 | −0.002057 | −0.030668 | −0.001476 |
+| 100a | 13 | −0.011716 | −0.028030 | −0.028465 |
+| 103a | 35 | +0.015002 | −0.002308 | −0.019664 |
+| 115b | 27 | −0.003773 | −0.008260 | −0.004099 |
+| Equal dates | 95 | −0.000636 | −0.017316 | −0.013426 |
+
+At calls the fitted history scored **0.168436** and the cut **0.169072**.
+Repeating the preceding two seconds scored 0.225218, or 0.231366 when
+cut. The original five-match median scored 0.250424. Calibration
+improved the comparison on average. The cut hurt less at calls than
+at either control, yet it helped only 43 of 95 times. The largest miss
+from cutting (S19A line 3097, G −0.154949) and the largest gain
+(3221, +0.267814) occurred on the same unidentified wearer's date.
+
+The planned margin over zero and both controls ranged from −0.005848
+to +0.003057 on deleting one date. With all 124 cases G was −0.000894.
+Preventing any overlap between retained triples left 33 filtered cases
+(5, 6, 16, 6). G was −0.002862 at calls versus +0.002023 at matched
+controls. The early target is also part of the call's history.
+Unmarked times could contain sounds, and training on ordinary moments
+may calibrate poorly near calls. This failure of a fixed adjustment
+leaves other effects open.
+
+A separate implementation using quaternion chords and QR first gave
+−0.000631 after flooring previous marks to 0.1 s. Both implementations
+agreed with that rounding and with the primary elapsed times from the
+original timestamps. All 124 control choices matched. [Replay](../../experiments/README.md#turn-history-check).
 
 ## Coverage and next test
 

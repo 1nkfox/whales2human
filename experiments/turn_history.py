@@ -1,6 +1,7 @@
 """Calibrate recent motion on seven earlier tags. See turn-history-plan.md."""
 import argparse
 import csv
+from dataclasses import replace
 from pathlib import Path
 from runpy import run_path
 
@@ -123,9 +124,11 @@ def report(label, days):
     print("passes", bool(min(margin(avg), *omit) > 0 and avg[4] < avg[6]))
 
 
-def main(root, cases):
+def main(root, cases, details, floor_history):
     table = root/"S19A/retag.csv"
     marks = list(PATH["calls"](table))
+    if floor_history:
+        marks = [replace(m, t=m.t//TICK*TICK) for m in marks]
     groups = {i: g for i, _, g, _, _ in CREDIT["credits"](table, cases)}
     panel = {t: [] for t in sorted(CREDIT["LATER"]-{"sw091a"})}
     for r in csv.reader(cases.read_text().splitlines(), delimiter="\t"):
@@ -135,6 +138,11 @@ def main(root, cases):
     beta = calibrate(root, marks)
     full = {t: triples(root, marks, beta, t, rows) for t, rows in panel.items()}
     filtered = {t: [r for r in rows if r[3] != "near"] for t, rows in full.items()}
+    if details:
+        print("case: line, tag, pulse group, control lag s, call G, control G, early G")
+        for tag, rows in full.items():
+            for u, c, line, group, scores in rows:
+                print("case", line, tag, group, (u-c)//10, *scores[:3])
     report("filtered", filtered)
     report("full", full)
     report("disjoint", {t: disjoint(rows) for t, rows in filtered.items()})
@@ -144,5 +152,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("cases", type=Path)
+    p.add_argument("--details", action="store_true")
+    p.add_argument("--floor-history", action="store_true", help="Reproduce first verifier")
     args = p.parse_args()
-    main(args.root, args.cases)
+    main(args.root, args.cases, args.details, args.floor_history)

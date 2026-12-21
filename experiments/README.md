@@ -4343,3 +4343,18 @@ The first two and last two rows of the main sweep compare 0 and
 −0.000005290 and the 769-case G to remain positive. All 27 starts
 on 091a must remain available. The post hoc grid has 10 of 21 values
 at or below zero. No offset is selected.
+
+### Turn history check
+
+Use the [corrected export and the same inputs](#turn-path). See the
+[plan](turn-history-plan.md) and [results](../theories/current/turn-path.md#can-ordinary-motion-predict-the-slowdown).
+
+~~~sh
+"$P" -IB experiments/turn_history.py "$D" "$D/corrected.tsv" --details
+"$P" -IB experiments/turn_history.py "$D" "$D/corrected.tsv" --floor-history
+~~~
+
+Expect 23,659 training anchors and 95 filtered cases with equal-date
+G −0.000635930. The second command reproduces the first verifier's
+rounding sensitivity, −0.000630972. Both fail. The details include
+S19A line numbers, control lags and gains for all 124 cases.
