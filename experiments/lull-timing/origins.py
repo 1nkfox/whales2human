@@ -4,7 +4,8 @@ import csv
 import sys
 from collections import Counter, defaultdict
 from decimal import Decimal
-from math import gcd
+from fractions import Fraction
+from math import floor, gcd
 from pathlib import Path
 
 import numpy as np
@@ -68,6 +69,34 @@ def exact_interval(gains):
     return np.quantile(totals/len(gains), [.025, .975])
 
 
+def shift_bound(rows, y, p):
+    """Lower bound the share of joint rotations strictly better than the observed signs."""
+    counts = Counter(r.tag for r in rows)
+    blocks = defaultdict(list)
+    for r, label, forecast in zip(rows, y, p, strict=True):
+        # Difference in saving = .1 times change in sign times weighted residual.
+        # Use exact ratios for the stored forecasts, in units of 1e-5 saving.
+        e = Fraction(float(label))-Fraction(float(forecast))
+        blocks[r.call.rec].append((r.sign, 10_000*e/(len(counts)*counts[r.tag])))
+    low, hist = 0, np.ones(1, dtype=np.int64)
+    for block in blocks.values():
+        signs, scaled = zip(*block)
+        if len(set(signs)) == 1:  # all rotations contribute exactly zero
+            continue
+        if int(hist.sum()) > np.iinfo(np.int64).max // len(block):
+            raise OverflowError("Too many joint shifts to count")
+        steps = Counter(floor(sum((signs[i-k]-signs[i])*v for i, v in enumerate(scaled)))
+                        for k in range(len(block)))
+        # Add each possible rounded-down contribution to the preceding histogram.
+        start = min(steps)
+        updated = np.zeros(len(hist)+max(steps)-start, dtype=np.int64)
+        for value, n in steps.items():
+            j = value-start
+            updated[j:j+len(hist)] += n*hist
+        low, hist = low+start, updated
+    return int(hist[max(0, 1-low):].sum()) / int(hist.sum())
+
+
 def metrics(train, rows, tags):
     dates = np.array([r.tag for r in rows])
     w = score.weights(dates)
@@ -96,12 +125,15 @@ def metrics(train, rows, tags):
     _, tail = score.rotations(rows, s, .1*w*e)
     early = (s == 1).sum()
     mixed = len(set(dates[s == 1]) & set(dates[s == -1]))
-    return dict(n=len(y), early=early, late=len(y)-early, mixed=mixed,
-                history=history, timed=history-w@gain, gain=w@gain,
-                motion=simple, coin=coin, shifted=.1*w@(rotated[rec]*e)-.0025,
-                on_motion=.1*w@(s*(y-motion))-.0025, best=best, tail=tail,
-                bootstrap=np.quantile(boot, .025), exact=exact_interval(gains)[0],
-                **{"omit_"+t: v for t, v in omit.items()})
+    result = dict(n=len(y), early=early, late=len(y)-early, mixed=mixed,
+                  history=history, timed=history-w@gain, gain=w@gain,
+                  motion=simple, coin=coin, shifted=.1*w@(rotated[rec]*e)-.0025,
+                  on_motion=.1*w@(s*(y-motion))-.0025, best=best, tail=tail,
+                  bootstrap=np.quantile(boot, .025), exact=exact_interval(gains)[0],
+                  **{"omit_"+t: v for t, v in omit.items()})
+    if tags == score.LATER:
+        result["shift_bound"] = shift_bound(rows, y, p)
+    return result
 
 
 def report(panel, results, table):
