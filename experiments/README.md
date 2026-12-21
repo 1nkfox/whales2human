@@ -1446,6 +1446,7 @@ at `S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both hashes are checked.
 python3 -I experiments/overlap_boundaries.py "$D"
 python3 -I experiments/overlap_boundaries.py "$D" --labels
 python3 -I experiments/overlap_boundaries.py "$D" --groups
+python3 -I experiments/overlap_boundaries.py "$D" --interactions
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1494,6 +1495,16 @@ it first. Compute (E_AB − E_A) − (E_B − E_0) before rounding, then
 repeat with R in place of E.
 For the ratio, compare R_A + R_B − R_0, 81 / (E_A + E_B − E_0)
 and R_AB. Expect successive increases of about 0.00001026 and 0.00010645.
+
+The [six-pair comparison](../theories/current/overlap-boundaries.md#does-interaction-explain-any-crossing)
+is in `--interactions` and the JSON field `interactions`. Each row
+keeps A and B present, the other two absent and sw061b omitted.
+`I_E` is E_AB − E_A − E_B + E_0, computed within RECs before pooling.
+`R_add` adds the separate ratio changes to R_0. `R_from_add_E` divides
+O by E_AB − I_E. The increments from R_add to R_from_add_E and on to
+R_AB are `nonlinear` and `via_E`. Their sum is `I_R`. In each table
+four pairs go from below one to above (`crosses`). No pair changes
+side between R_add and R_AB (`changes_side`).
 
 ## Overlap without roles
 

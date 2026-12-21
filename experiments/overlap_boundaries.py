@@ -224,20 +224,52 @@ def label_rows(cases, native):
                            same_O=v["all_O"] - v["O"], same_E=v["all_E"] - v["E"])
 
 
-def group_rows(cases, audit, keys):
+def group_records(cases, audit, side, choice):
     """The sw061b deletion, with the flagged sw106a case always absent."""
+    records = []
+    for r in RECS:
+        if r == GROUP_OMIT:
+            continue
+        primary, masks = cases[r][side]
+        mask = tuple(choice.get(k, "absent") for k in audit[r]["confirmed"])
+        records.append(primary if r == LOCAL else masks[mask])
+    return records
+
+
+def group_rows(cases, audit, keys):
     for s in FILES:
         for states in product(STATES, repeat=len(keys)):
             choice = dict(zip(keys, states))
-            records = []
-            for r in RECS:
-                if r == GROUP_OMIT:
-                    continue
-                primary, masks = cases[r][s]
-                mask = tuple(choice[k] for k in audit[r]["confirmed"])
-                records.append(primary if r == LOCAL else masks[mask])
+            records = group_records(cases, audit, s, choice)
             columns = {f"g{k}": state for k, state in choice.items()}
             yield dict(table=s, omitted=GROUP_OMIT, **columns, **pool(records))
+
+
+def interactions(cases, audit, keys):
+    """Join A, B or both on the same clicks. The two other groups stay absent."""
+    rec = {k: r for r, info in audit.items() for k in info["confirmed"]}
+    for s in FILES:
+        for a, b in combinations(keys, 2):
+            cells = [group_records(cases, audit, s, {a: x, b: y})
+                     for x, y in (("split", "split"), ("joined", "split"),
+                                  ("split", "joined"), ("joined", "joined"))]
+            base, first, second, both = map(pool, cells)
+            o = both["all_O"]
+            assert all(v["all_O"] == o for v in (base, first, second))
+            # Difference within each REC first, so unchanged terms cancel exactly.
+            ie = sum((ab["all_E"] - u["all_E"]) - (v["all_E"] - z["all_E"])
+                     for z, u, v, ab in zip(*cells))
+            r_add = first["all_ratio"] + second["all_ratio"] - base["all_ratio"]
+            r_from_e = o / (both["all_E"] - ie)
+            result = both["all_ratio"]
+            yield dict(table=s, A=a, B=b, REC_A=rec[a], REC_B=rec[b], O=o,
+                       E_0=base["all_E"], E_A=first["all_E"], E_B=second["all_E"],
+                       E_AB=both["all_E"], I_E=ie, R_0=base["all_ratio"],
+                       R_A=first["all_ratio"], R_B=second["all_ratio"],
+                       R_add=r_add, R_from_add_E=r_from_e,
+                       R_AB=result, nonlinear=r_from_e-r_add, via_E=result-r_from_e,
+                       I_R=result-r_add, crosses=base["all_ratio"] < 1 < result,
+                       changes_side=(r_add > 1) != (result > 1))
 
 
 def analyze(root):
@@ -289,6 +321,7 @@ def analyze(root):
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
                 per_record=native, labels=list(label_rows(cases, native)),
                 groups_without_061=list(group_rows(cases, audit, keys)),
+                interactions=list(interactions(cases, audit, keys)),
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -317,16 +350,18 @@ if __name__ == "__main__":
     cli.add_argument("root", type=Path)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--json", action="store_true")
-    mode.add_argument("--labels", action="store_true",
+    mode.add_argument("--labels", dest="csv_key", action="store_const", const="labels",
                       help="write CSV comparing cross-role and all starts by REC, total and omission")
-    mode.add_argument("--groups", action="store_true",
+    mode.add_argument("--groups", dest="csv_key", action="store_const", const="groups_without_061",
                       help="write CSV for absent, split or joined groups without sw061b")
+    mode.add_argument("--interactions", dest="csv_key", action="store_const", const="interactions",
+                      help="write CSV separating expectation and ratio effects for six pairs")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:
         print(json.dumps(result, indent=2, allow_nan=False))
-    elif args.labels or args.groups:
-        rows = result["labels" if args.labels else "groups_without_061"]
+    elif args.csv_key:
+        rows = result[args.csv_key]
         writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

@@ -212,12 +212,37 @@ the second join lowers E by **(g1340 + g1376)/L ≈ 0.008584** more
 than that same join would on its own. For S01 the separate changes
 sum to −0.378415 and the joint change is −0.386999.
 
-The interaction in the ratio is small. Adding the two separate
-changes to the starting ratio gives about 1.00216. Applying the two
-separate changes to the starting E gives 81 / 80.8246 ≈ 1.00217. Using
-the actual joint E gives 1.00228. The first difference comes from
-the nonlinear division and the second from the shared REC. **The
-crossing survives either approximation.**
+### Does interaction explain any crossing?
+
+**Four pairs cross one. None needs an interaction to cross.** Keep
+the other two groups absent. For each pair, O stays fixed across its
+four layouts. First add the two single changes to the starting ratio.
+Then apply the single changes to E and divide O by that result.
+Finally use the actual joint E. For 1340 + 1376 these three ratios
+are 1.00216, 1.00217 and 1.00228 on both sets of times.
+
+The first increment comes from nonlinear division. The second comes
+from the interaction in E, the amount by which the joint E differs
+from adding the two changes separately. The two ratio increments
+below are in millionths, rounded separately. Both tables agree at
+the precision shown.
+
+| Groups | RECs | Interaction in E | Division × 10⁶ | From E × 10⁶ | Split → joined O/E |
+|---|---|---:|---:|---:|---:|
+| 1340 + 1347 | Same | −0.007255 | +16 | +90 | 0.99741 → 1.00319 |
+| 1340 + 1376 | Same | −0.008584 | +10 | +106 | 0.99750 → 1.00228 |
+| 1347 + 1376 | Same | −0.008740 | +11 | +109 | 1.00481 → 1.00964 |
+| 1340 + 1753 | Different | 0 | +20 | 0 | 0.98714 → 0.99345 |
+| 1347 + 1753 | Different | 0 | +20 | 0 | 0.99467 → 1.00097 |
+| 1376 + 1753 | Different | 0 | +13 | 0 | 0.99476 → 1.00007 |
+
+In sw078a the largest interaction occurs for 1347 + 1376, already
+above one. Group 1753 is in sw085a. Its change in E adds exactly to
+each sw078a change because each REC has its own start count and span.
+All three such pairs still show a small interaction in the pooled
+ratio from division alone. Even for 1376 + 1753, adding the separate
+ratio changes gives **1.00006** before that increment. Both joins
+are needed, but their separate effects suffice.
 
 ## How close is 1.00007?
 
