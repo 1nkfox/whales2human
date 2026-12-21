@@ -4229,3 +4229,67 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-472 Search clicks and vertical travel
+
+[Result](../theories/failed/search-braking.md) · [Plan and decisions](search-braking-plan.md) ·
+[Click table and clocks](../SOURCES.md#s472p-paired-search-records) ·
+[Jacobs et al. pressure](../SOURCES.md#s06-depth-and-posture) · [File pins](search-braking.sha256)
+
+Use a new folder outside the repository. From the root, download the
+originals with curl and Python 3.12+ (tested with 3.14.6). Alternatively
+save the supplement's `clall.txt` in `$D` and the ten listed v2
+`prh10.mat` files under `$D/S06`. The scorer checks SHA-256 before
+loading each input. No manual marking is needed.
+
+```sh
+D=../search-data
+python3 -I - "$D" <<'PY'
+from pathlib import Path
+import json, re, subprocess, sys
+
+def fetch(url, path):
+    subprocess.run(["curl", "-fsSL", "--retry", "2", url, "-o", str(path)], check=True)
+
+d = Path(sys.argv[1])
+(d / "S06").mkdir(parents=True, exist_ok=True)
+source = "https://raw.githubusercontent.com/TiagoAMarques/SpermWhaleCueRates/"
+fetch(source + "f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd",
+      d / "source.txt")
+# Read the public download link as text. Never run the supplied R code.
+link, = re.findall(r'https://www\.dropbox\.com/scl/fi/\w+/clall\.txt\?rlkey=\w+&dl=0',
+                   (d / "source.txt").read_text(encoding="utf8"))
+fetch(link[:-1]+"1", d / "clall.txt")
+api = "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files"
+fetch(api+"?folder_id=root&version=2", d / "index.json")
+ids = {r["filename"]: r["id"] for r in json.loads((d / "index.json").read_bytes())}
+for line in Path("experiments/search-braking.sha256").read_text().splitlines()[1:]:
+    path = d / line.split()[1]
+    fetch(api+"/"+ids[path.name]+"/file_downloaded?version=2", d / "link.json")
+    fetch(json.loads((d / "link.json").read_bytes())["url"], path)
+    print(path.name, flush=True)
+(d / "link.json").unlink()
+PY
+```
+
+Run the development dates first. The later dates use development
+training only. The two text files contain each signed outcome,
+forecasts and difference in squared error (positive means worse).
+They include grid seconds on the first tag and A/B source line numbers
+in `clall.txt` counting its header as one. Keep them local.
+
+```sh
+python3 -m venv "$D/env"
+py="$D/env/bin/python"
+"$py" -m pip install numpy==2.5.5 scipy==1.18.1
+"$py" -I experiments/test_search_braking.py
+"$py" -I experiments/search_braking.py "$D" --audit --rows > "$D/dev.txt"
+"$py" -I experiments/search_braking.py "$D" --later --audit --rows > "$D/later.txt"
+"$py" -I experiments/check_search_braking.py "$D" "$D/dev.txt" "$D/later.txt"
+```
+
+Omit `--rows` for summaries alone. Omit `--audit` to skip post-score
+checks. Expect MSE 35.546832 → 35.580636 on 1,903 forecasts and
+43.740234 → 43.771898 on 1,022 later. The separate reconstruction
+compares all 2,925 rows within 1e−8 and prints the best possible
+monotone savings of 0.116765% and 0.127127%.
