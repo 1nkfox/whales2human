@@ -100,3 +100,28 @@ Check whether the same peaks are chosen. This tests matching, not direct
 arrival. Print peak and support counts by file, including the references
 that left one window without both classes. Run opening_voice_refs.py and
 opening_voice_check.py with the same S04 directory.
+
+## Attack the perfect forced choices
+
+The raw median-peak control agreed with all 11 single credits, yet forced
+answers on both neither claims. This prompted one last post hoc audit.
+Reproduce all 22 levels from the signed 16-bit integers and a second
+link implementation. Report the additive change to a minus b (dB) that
+would reverse each call. Find the full interval of constant gain offsets
+that keep all eleven proxy decisions correct. Ask which double credits,
+especially H1/H2, can flip INSIDE this range. This is a feasibility
+argument, not gain calibration. Repeat at ±6 dB for illustration and
+omit positions that reach 0.99 full scale on either side. Require three
+remaining positions. Never infer wearer from a louder channel alone.
+
+As a competing annotation explanation, recover each tag's binary Focal
+flag separately using only its own median raw peak. Fit one cutoff per
+recorder on the other paired window's linked calls (including double
+and neither), minimize mistakes over midpoints between adjacent training
+values plus constant votes, breaking ties toward the lowest cutoff.
+Test on the opposite window and compare to always focal. Report the joint
+states, including double and neither. No target label, IPI or worksheet
+intensity in the predictor. Label agreement may reflect received level
+or annotation practice, not emitter identity. No threshold tuning.
+Keep the failed primary and independent code check. This audit is part
+of opening_voice_check.py.
