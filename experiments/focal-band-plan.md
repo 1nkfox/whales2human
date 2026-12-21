@@ -82,3 +82,29 @@ tags with independent positions and movement histories.
 Run `python3 -I experiments/focal_band.py "$D" --details` on the pinned
 files. Report screens, denominators, scores by date, every decision and
 miss by locator. Independently recompute the central result before claiming it.
+
+## Implementation decisions before scoring
+
+A checksum and timing inventory found that every March excerpt except 1390
+has a unique duration match (±2 samples) **within S19A lines 2–219**. Require
+a bijection there agreeing with #748's order. This lets the delay check use
+no labels in matching. Duration is for this offline join only. Use all
+positive ICI columns in order for collision checks (their sum recovers
+Duration even on lines 110, 156 and 182). Require ICI1 itself positive for
+a pace forecast. Do not interpret a zero as a zero-second opening.
+
+Use the symmetric Hann. For delay maximize signed correlation, refine
+interior maxima only. A competing mark within 8 ms in either direction
+includes marks in the same row. Keep ineligible rows as adjacency barriers
+and collision evidence. Eligibility for classifying a cue is independent
+of whether the animal later returns. In triples only A needs audio features.
+Exclude a B that has a marked click in progress at A's start in a separate
+sensitivity (last marked click at or after A1). No May timing match within
+2 ms across tags has two binary credits after the sheet exclusions.
+
+Delete the recording with most classified onsets (break ties by name)
+and refit both tasks. Also show single-date deletions of test scores
+without refitting. Score the unchanged predictions on the unclipped
+subset. For disjoint pairs sort edges within each recording by absolute
+RMS difference, then smaller and larger source row. Report all misses
+by row. A fixed 100 ms margin after A2 concerns the recorder clock only.
