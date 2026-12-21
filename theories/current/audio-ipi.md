@@ -8,9 +8,10 @@ adjudication and the sensitivity bounds.
 
 **No, and the waveform is not a clean replacement either.** On codas
 made by a whale other than the tag wearer, the published inter-pulse
-interval (IPI) is wrong in an estimated **22.5 %** of views in the
-2015 DSWP table ([S19A](../../SOURCES.md#s19a-retagged-deployment);
-stratum Wilson bounds 17.0–29.5 %) and **36.7 %** in the 2018
+interval (IPI) is wrong in an estimated **22.5 %** of views on
+sw061b (2 March 2015), the one S19A tag that joins to public audio
+([S19A](../../SOURCES.md#s19a-retagged-deployment); stratum Wilson bounds
+17.0–29.5 %), and **36.7 %** in the 2018
 worksheets ([S04](../../SOURCES.md#s04-may-recordings); 16.1–47.6 %).
 "Wrong" means outside a blind reading of the waveform by more than
 0.08 ms or 3 %. For the wearer's own codas the table is wrong in
@@ -71,10 +72,12 @@ source × wearer × size strata (6 per disagreement stratum, 2 controls
 with |d| ≤ 0.03 ms, seed 20261221), rendered as coded plots with no
 values shown ([renderer](../../experiments/audio_ipi_cases.py)), and
 read by eye as a point or range, or marked ambiguous. The readings'
-SHA-256 was written into the plan before the key was opened. A
-second, pre-registered census then read every remaining S19A
-non-wearer view with |d| > 0.25 ms (23 more; hash also recorded
-first). Before submission a separate review agent had judged the
+SHA-256 was written into the plan before the key was opened. After the first sample was scored, a census was planned (plan
+addendum) and read every remaining S19A non-wearer view with
+|d| > 0.25 ms (23 more; readings hash recorded before the key was
+opened). The first sample alone gave a non-wearer table error of
+31.6 %; the census replaces it for that stratum. Either value gives the
+same frozen decision (not trustworthy). Before submission a separate review agent had judged the
 first prototype's 19 largest sw061b disagreements from its own plots.
 On the nine clips where both made a table call, the verdicts agree 9/9.
 The reader here knew that agent's overall split but not which coded
@@ -102,8 +105,8 @@ both, since all eight controls were.
 
 | Source, codas | Table error | Waveform error |
 | --- | ---: | ---: |
-| S19A wearer | 0.0 % (0–0.9) | 1.2 % |
-| S19A other whale (census) | 22.5 % (17.0–29.5) | 16.9 % (11.4–25.2) |
+| S19A wearer, sw061b | 0.0 % (0–0.9) | 1.2 % |
+| S19A other whale, sw061b (census) | 22.5 % (17.0–29.5) | 16.9 % (11.4–25.2) |
 | S04 wearer | 9.1 % (3.8–14.7) | 4.1 % |
 | S04 other whale | 36.7 % (16.1–47.6) | 29.9 % (14.0–42.7) |
 
@@ -126,13 +129,18 @@ view is off by more than 25 % on only 2/68 and 4/48.
 
 | Finding | Published | Under the error profile | Reading |
 | --- | --- | --- | --- |
-| [Pair voice](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | near view only 42/55, 13/13; consistent links only 34/47; random far-view errors two voices in 165/200 draws (22.5 %), 117/200 (31.6 %) | holds |
-| Pair voice, 1 Apr 2015, 091a/b | two voices; 24/24, 19/24 | near only 24/24, 24/24; far only at the 2/3 bar (16/24); random errors two voices 165/200, 88/200 | holds, far view is the weak side |
+| [Pair voice](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | near view only 41/55, 13/13 (42/55 in floating point; one view sits exactly at the midpoint); far view only 33/55, 13/13, mixed (38/55 if the five midpoint views count); consistent links only 34/47; random far-view errors: two voices in 165/200 draws at 22.5 %, 117/200 at 31.6 % (first-sample rate) | sensitive by the frozen rule (35/200 draws change; far view alone mixed); near view alone keeps two voices |
+| Pair voice, 1 Apr 2015, 091a/b | two voices; 24/24, 19/24 | near only 24/24, 24/24; far only at the 2/3 bar (16/24); random errors two voices 165/200, 88/200 | sensitive by the frozen rule (35/200 draws change); near view alone keeps two voices; far view only at the 2/3 bar |
 | [Alternating voices](alternating-voices.md) | A-B-A-B 17/75, alternatives 0 | A-B-A-B median 10/75, alternatives 0 in every draw | grouping verdict holds |
 | Alternating voices, "36 disagreed within a role" | 36/75 | if every window were truly consistent, about 32 of 75 would still contain a wrong non-wearer value | not evidence against the roles |
 | [Size and reply](../failed/size-reply.md) | larger 11/41 vs smaller 94/226, −0.148 | larger group median 100 codas (82–122), difference −0.115 (−0.199 to −0.020) | direction holds, groups are mostly misassigned |
-| [Two tags disagree on the pulses](../../discoveries/pulse-views.md) | 1.37 ms change on one tag only | S19A row 3648 reads 0.544 of the same coda on the other tag across all five clicks | most likely a half-type table error in one view |
+| [Two tags disagree on the pulses](../../discoveries/pulse-views.md) | 1.37 ms change on one tag only | S19A row 3648 reads 0.533–0.556 of the same coda on the other tag in every click (0.544 for the coda; inside the audit's half band, 0.44–0.56) | most likely a half-type table error in one view |
 | [Voice marker](voice-marker.md) | wearer rule from table IPIs | uses views where the two tags agree | low exposure |
+
+By the plan's rule a finding is *sensitive* if its verdict changes in at
+least 10 % of draws or under either single-view recount. The T-176 and
+T-403 rows report how their key counts move, and their comparative
+verdicts hold.
 
 ## Limits
 

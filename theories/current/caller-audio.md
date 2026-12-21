@@ -34,9 +34,9 @@ with them every frozen pass condition holds, but only post hoc.
 **Published IPIs: right for the wearer's own codas, unreliable for other
 whales' codas, and a single-receiver waveform reading does not fix that.**
 Against a blind reading of the waveform, the table IPI is wrong in
-**0 %** of wearer views and **22.5 %** of other-whale views in the 2015 DSWP
-table ([S19A](../../SOURCES.md#s19a-retagged-deployment), census of the
-largest disagreements), and **9.1 %** and **36.7 %** in the 2018 worksheets
+**0 %** of wearer views and **22.5 %** of other-whale views on sw061b in the
+DSWP table ([S19A](../../SOURCES.md#s19a-retagged-deployment), one tag,
+census of the largest disagreements), and **9.1 %** and **36.7 %** in the 2018 worksheets
 ([S04](../../SOURCES.md#s04-may-recordings), sampled). A careful waveform
 estimator is wrong on **16.9 %** and **29.9 %** of other-whale views. About a
 quarter of the table's errors on other whales' codas are readings at half
@@ -187,13 +187,15 @@ clean confident codas, median error 0.0034 ms). It still has no explicit
 baseline removal, IPI/2 remains its main error, and a strong overlapping
 source can still enter the window. Disagreements were drawn by stratum,
 plotted without values and read by eye; the readings' hash was committed
-before the key was opened. A pre-registered census then read every
-remaining S19A non-wearer view that differed by more than 0.25 ms.
+before the key was opened. After the first sample was scored
+(non-wearer table error 31.6 %), a census was planned (plan addendum)
+and read every remaining S19A non-wearer view that differed by more
+than 0.25 ms. Either value gives the same frozen decision.
 
 | Codas | Table wrong | Waveform estimator wrong |
 | --- | ---: | ---: |
-| S19A wearer | 0.0 % (0–0.9) | 1.2 % |
-| S19A other whale (census) | **22.5 %** (17.0–29.5) | **16.9 %** (11.4–25.2) |
+| S19A wearer, sw061b | 0.0 % (0–0.9) | 1.2 % |
+| S19A other whale, sw061b (census) | **22.5 %** (17.0–29.5) | **16.9 %** (11.4–25.2) |
 | S04 wearer | 9.1 % (3.8–14.7) | 4.1 % |
 | S04 other whale (6 per stratum) | **36.7 %** (16.1–47.6) | **29.9 %** (14.0–42.7) |
 
@@ -220,8 +222,12 @@ IPIs perturbed with the measured error profile
   in five S19A values to be wrong, often by half. Keep a value only where
   two receivers agree, or where it is the wearer's own view.
 - **Pair voice ([#PR-T297](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297)).**
-  The two-voice verdicts hold: using only each wearer's own view gives
-  42/55 and 13/13 on 31 March 2015 and 24/24 and 24/24 on 1 April. A
+  By this audit's frozen rule both two-voice verdicts are sensitive: they
+  change in 35 of 200 draws on each day (17.5 %, above the 10 % bar), and
+  on 31 March the far view alone reads mixed (33/55). Using only each
+  wearer's own view, which needs no other-whale value, keeps two voices:
+  41/55 and 13/13 on 31 March 2015 (one view exactly at the 3.400 ms
+  midpoint) and 24/24 and 24/24 on 1 April. A
   review of the wearer's own views of the questioned PINCHY credits found
   only rows 2100 and 2152 clearly outside her spread, the two rows the
   caller check of [Five clicks and a long dive](../../discoveries/dive.md)
@@ -236,8 +242,8 @@ IPIs perturbed with the measured error profile
   dominate group membership: the larger-caller group grows from 41 to a
   median of 100 codas.
 - **[Two tags disagree on the pulses](../../discoveries/pulse-views.md).**
-  The sw119b value of the highlighted coda is 0.544 of the sw119a value
-  across all five clicks, the shape of an IPI/2 table reading. No audio
+  The sw119b value of the highlighted coda is 0.533–0.556 of the sw119a value
+  click by click (0.544 for the coda), the shape of an IPI/2 table reading. No audio
   exists for that pair to confirm it.
 - Related work: [#404](https://github.com/DenisSergeevitch/whales2human/pull/404)
   saw loud non-wearers in the same 2018 audio, and
