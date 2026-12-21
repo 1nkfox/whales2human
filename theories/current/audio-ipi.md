@@ -2,6 +2,10 @@
 
 [NEW] · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · audit of reused recordings and tables
 
+Detail page of the [tag audio audit](caller-audio.md), which also checks
+the caller labels. This page holds the IPI estimator, the blind
+adjudication and the sensitivity bounds.
+
 **No, and the waveform is not a clean replacement either.** On codas
 made by a whale other than the tag wearer, the published inter-pulse
 interval (IPI) is wrong in an estimated **22.5 %** of views in the
@@ -54,7 +58,11 @@ same failure seen in real data below.
 (87.0 % wearer, 53.6 % other) and 64.9 % of the 847 S04 views
 (74.2 % wearer, 58.2 % other; 66.9 % of the 604 S04 views labelled
 wearer or not). Among confident views the median spread of
-per-click values is 0.003 ms.
+per-click values is 0.003 ms. On confident wearer views that agree within 0.10 ms, the
+estimator reads below the table by a median of 0.020 ms (S07) and
+0.004 ms (S04). That is a method offset between envelope
+autocorrelation with sub-sample interpolation and the tables' peak
+picking, not an error of either.
 
 ## The blind adjudication
 
@@ -66,9 +74,11 @@ read by eye as a point or range, or marked ambiguous. The readings'
 SHA-256 was written into the plan before the key was opened. A
 second, pre-registered census then read every remaining S19A
 non-wearer view with |d| > 0.25 ms (23 more; hash also recorded
-first). On the nine clips where reviewer R2 of this push had
-independently judged the table from its own plots, the two readers'
-table verdicts agree 9/9.
+first). Before submission a separate review agent had judged the
+first prototype's 19 largest sw061b disagreements from its own plots.
+On the nine clips where both made a table call, the verdicts agree 9/9.
+The reader here knew that agent's overall split but not which coded
+case was which clip.
 
 | Group | Cases | Table wrong | Audio wrong | Both wrong | Both right | Ambiguous |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -82,9 +92,9 @@ quarter are IPI/2 (an arrival halfway along the train taken as the
 first reflection); most of the rest read 0.64–0.85 of the true
 spacing, with single cases near IPI/3 and 1.8 × IPI. The waveform's
 errors are similar in kind: IPI/2, or a strong early arrival at
-1.0–1.6 ms or 2.0–2.4 ms taken as the first reflection. Neither side is systematically right,
-which matches reviewer R1's observation that implausible values
-(< 1.75 ms or > 4.5 ms) appear in both.
+1.0–1.6 ms or 2.0–2.4 ms taken as the first reflection. Neither side
+is systematically right, which matches a review agent's earlier
+count of implausible values (< 1.75 ms or > 4.5 ms) on both sides.
 
 Error rates are stratum-weighted over all views with both values;
 views where table and audio agree within 0.10 ms count as right for
@@ -116,8 +126,8 @@ view is off by more than 25 % on only 2/68 and 4/48.
 
 | Finding | Published | Under the error profile | Reading |
 | --- | --- | --- | --- |
-| Pair voice (branch `t297-pair-voice`, not merged), 2 Mar 090a/b | two voices; 38/55, 13/13 | near view only 42/55, 13/13; consistent links only 34/47; random far-view errors two voices in 165/200 draws (22.5 %), 117/200 (31.6 %) | holds |
-| Pair voice, 19 Mar 091a/b | two voices; 24/24, 19/24 | near only 24/24, 24/24; far only at the 2/3 bar (16/24); random errors two voices 165/200, 88/200 | holds, far view is the weak side |
+| [Pair voice](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | near view only 42/55, 13/13; consistent links only 34/47; random far-view errors two voices in 165/200 draws (22.5 %), 117/200 (31.6 %) | holds |
+| Pair voice, 1 Apr 2015, 091a/b | two voices; 24/24, 19/24 | near only 24/24, 24/24; far only at the 2/3 bar (16/24); random errors two voices 165/200, 88/200 | holds, far view is the weak side |
 | [Alternating voices](alternating-voices.md) | A-B-A-B 17/75, alternatives 0 | A-B-A-B median 10/75, alternatives 0 in every draw | grouping verdict holds |
 | Alternating voices, "36 disagreed within a role" | 36/75 | if every window were truly consistent, about 32 of 75 would still contain a wrong non-wearer value | not evidence against the roles |
 | [Size and reply](../failed/size-reply.md) | larger 11/41 vs smaller 94/226, −0.148 | larger group median 100 codas (82–122), difference −0.115 (−0.199 to −0.020) | direction holds, groups are mostly misassigned |
@@ -138,7 +148,7 @@ direction; it bounds sensitivity and does not reconstruct the truth.
 
 ## Next test
 
-Read the S19A non-wearer IPI from both tags' audio for the two-tag
-pairs (2 March onward) and keep a view only where the two
-receivers agree. That is the measurement the pair and voice
+Read the S19A non-wearer IPI from both tags' audio for the 2015
+two-tag pairs (31 March and 1 April) and keep a view only where the two
+receivers agree. That audio is not public. That is the measurement the pair and voice
 findings need, and it does not depend on either table.

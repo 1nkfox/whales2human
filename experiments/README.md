@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Caller from tag audio
 
-[Page](../theories/current/caller-audio.md) · [plan](caller-audio-plan.md) ·
+[Audit page](../theories/current/caller-audio.md) · [plan](caller-audio-plan.md) ·
 [script](caller_audio.py). Download the 30 S04 FLACs and 30 first-sheet
 worksheets from the [audio](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE)
 and [worksheet](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
@@ -4249,39 +4249,69 @@ P=.venv/bin/python
 "$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
   --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 "$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
-  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --exploratory
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --exploratory --out "$O"
+"$P" -I experiments/caller_audio_check.py "$O/views.csv"
+# post hoc, added in review: score on the full S07 joins
+"$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --s07-join duration
+"$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
+  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --s07-join sequence
 ```
 
-The self-test recovers synthetic IPIs within 0.03 ms. The primary run
-takes under a minute on a 2019 laptop CPU. Expect the S07 join
-`189` rows, click check `177` pass and `12` fail (`24` pass at +30 ms),
-then for held-out 2015-03-02, 2018-05-20 and 2018-05-23: tool balanced
-accuracy `0.952`, `0.900`, `0.883` with abstention `31.1%`, `16.4%`,
-`6.4%`; table-IPI baseline `0.770`, `0.684`, `0.716`; level only
-`0.883`, `0.861`, `0.864`. Table audit: S07 focal `91.9%` and
+The self-test needs no data. Its maximum IPI error is `0.0286` ms at
+60 kHz and `0.0307` ms at 120 kHz. The primary run takes under a minute
+on a 2019 laptop CPU and gives the frozen result. Expect the S07 join
+`189` rows, click check `177` pass and `12` fail (`24` pass at +30 ms).
+For held-out 2015-03-02, 2018-05-20 and 2018-05-23 the tool's balanced
+accuracy is `0.952`, `0.900` and `0.883`, with abstention `31.1%`,
+`16.4%` and `6.4%`; forced, it is `0.888`, `0.849` and `0.873`. The
+table-IPI baseline gives `0.770`, `0.684` and `0.716`, and level only
+gives `0.883`, `0.861` and `0.864`. Table audit: S07 focal `91.9%` and
 non-focal `64.8%` within 0.10 ms; S04 `84.0%` and `53.1%`.
-`--exploratory` adds the stereo rule (balanced accuracy `0.615`), the
-two-tag links (22; 11/11 single credits louder on the credited tag;
-timing order 9/9 in a15/b19 and 6/13 in a16/b21) and the post-score
-diagnostics. `--out DIR` writes per-view features; keep it outside the
-checkout. [caller_audio_check.py](caller_audio_check.py) refits the
-scores from that file with a separate optimizer and must print the same
-three balanced accuracies and abstention rates for A, B1 and B3. It was
+
+`--exploratory` adds the post-score checks:
+- the stereo rule (balanced accuracy `0.615`, threshold `13.85` µs);
+- the two-tag links (22; 11/11 single credits louder on the credited
+  tag; timing order 9/9 in a15/b19 and 6/13 in a16/b21);
+- the single-cue and intensity diagnostics.
+
+It also adds four sections requested in review:
+- level only at the tool's abstention band (`0.919`, `0.910`, `0.898`);
+- per-file and per-chunk accuracy (minimum `0.83`, `0.75`, `0.76`);
+- clipped wearer clicks (`33.3%` sw140a, `8.1%` sw140b, `35.0%` sw143a,
+  `0` on sw061b);
+- the click check with shifted marks (`0` of 189 pass at −30 and −10 ms;
+  `113` at +10 ms and `24` at +30 ms, almost all wearer codas).
+
+`--s07-join` changes only the S07 views and prints `POST HOC`. With
+`duration` (189 views) 2 March gives `0.961` with `25.4%` abstention and
+ECE `0.087`. With `sequence` (218 views, the map of
+`audio_ipi.sequence_map`) it gives `0.955`, `26.1%` and `0.088`. Both
+print "frozen rule applied … pass". These cannot change the frozen
+verdict.
+
+`--out DIR` writes per-view features; keep it outside the checkout.
+[caller_audio_check.py](caller_audio_check.py) refits the scores from
+that file with a separate optimizer. It must print the same three
+balanced accuracies and abstention rates for A, B1 and B3. It was
 written by the same agent and checks the scoring only, not the waveform
 measurements. No manual steps.
 
-```sh
-"$P" -I experiments/caller_audio.py --s04 "$D/S04" --s07 "$D/S07" \
-  --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --skip-verify --out "$O"
-"$P" -I experiments/caller_audio_check.py "$O/views.csv"
-```
-
 ## Pulse intervals of other whales
 
-[audio-ipi.md](../theories/current/audio-ipi.md) ·
+[audio-ipi.md](../theories/current/audio-ipi.md) (detail of the
+[tag audio audit](../theories/current/caller-audio.md)) ·
 [plan](audio-ipi-plan.md). Needs numpy, scipy, soundfile, xlrd and
 matplotlib (cases only). `$D` holds S01, S04, S07 and S19A as in
 SOURCES; `$O` and `$Q` are output folders outside the checkout.
+
+Without `--s07-map`, S07 views come from the frozen duration join plus
+click check of `caller_audio.py` (177 views). `--s07-map sequence`
+builds the full map: clips 1204–1422 are S19A lines 2–219 ordered by
+first appearance of `REC`, then `Whale`, then line, with clip 1390 the
+one clip whose length breaks the chain. The script stops unless all 218
+pairs match `Duration` + 1 s within two samples. `--s07-map FILE` takes
+a `clip,s19a_line` CSV and re-checks every pair the same way.
 
 ```sh
 "$P" -I experiments/audio_ipi.py --self-test --out "$O"
@@ -4301,6 +4331,7 @@ SOURCES; `$O` and `$Q` are output folders outside the checkout.
   --s07 "$D/S07" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
   --s07-map sequence --out "$Q/census/png"
 "$P" -I experiments/audio_ipi_audit.py census "$Q/views.csv" "$O/adjudication" "$Q/census"
+"$P" -I experiments/audio_ipi_audit.py clipping "$Q/views.csv"   # added in review
 python3 -I experiments/audio_ipi_check.py "$O" "$Q"
 # sensitivity of dependent findings (default rate 0.225)
 python3 -I experiments/audio_ipi_bound_t176.py --s01 "$D/S01/sperm-whale-dialogues.csv" \
@@ -4323,9 +4354,17 @@ waveform `16.9%`. [audio_ipi_check.py](audio_ipi_check.py) is a
 separate standard-library recount of coverage, agreement, confusion,
 weighted rates and both frozen decisions, and must print "not
 trustworthy" and "neither replacement nor validated screen". The
+`clipping` prints the share of located clicks the estimator flags as
+clipped (|x| ≥ 0.995 or a flat top; a looser flag than the 0.999 rule in
+`caller_audio.py`): wearer clicks `66.7%` on sw140a, `21.5%` on sw140b,
+`70.5%` on sw143a and `1.6%` on sw061b. The
 bound scripts import the published T-176, T-403 and pair-voice code
 unchanged and print, at rate 0.225: A-B-A-B supported median `10`
 of 75 with both alternatives `0`; larger-group difference median
 `-0.115`; pair-voice two voices in `165/200` draws for 090a/b and
-091a/b. The readings and per-view values are not committed: S19A and S04
+091a/b. The pair-voice bound needs a checkout of
+[#PR-T297](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297)
+for `--code`. The `score` and `census` steps need the blind readings:
+with your own readings the numbers will differ, and with ours (not
+published) they reproduce exactly. The readings and per-view values are not committed: S19A and S04
 carry no dataset licence, so only aggregates are published.

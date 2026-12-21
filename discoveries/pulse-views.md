@@ -45,6 +45,15 @@ time scaling of that call cannot account for both. Which pulse was
 identified, reflections, recording angle, transcription and an incorrect
 match remain possible explanations. Neither table alone resolves them.
 
+A later [audit against tag audio](../theories/current/audio-ipi.md)
+([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)) read
+other whales' codas blind on sw061b (2 March 2015). About 22.5 % of their
+S19A pulse intervals were wrong, and about a quarter of those errors were
+readings at half the true interval. The sw119b value here has that shape
+(0.544 of sw119a in all five clicks), which makes a half-interval reading
+on sw119b the most likely explanation. No audio exists for 29 April 2014
+to confirm it, and neither row is the wearer's own view.
+
 ## How often did that matter?
 
 We linked calls without using pulse spacing, role or movement. A change
