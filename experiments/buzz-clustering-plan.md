@@ -1,6 +1,6 @@
 # Can one buzz predict clustering in another whale's next two minutes?
 
-Frozen 2026-12-21 by @apodgaiko with Codex, local PR TBD, base
+Frozen 2026-12-21 by @apodgaiko with Codex, [PR #581](https://github.com/DenisSergeevitch/whales2human/pull/581), base
 9fd51e07215717dc339d3bd649c5a0ab28373ac2. Exploratory. I read prior
 results on these recordings, tag clocks and schema, but have not
 scored these outcomes. No new encounters. Unlike [#175](https://github.com/DenisSergeevitch/whales2human/pull/175)

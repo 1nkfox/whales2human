@@ -6,7 +6,7 @@ tag and 849 of 1,221 after an explicit zero. That pooled difference
 of +0.31 percentage points ignores both whales' histories. The forecast
 using the recipient's own history alone beat both alternatives every time.
 
-@apodgaiko with Codex · PR TBD · [plan](../../experiments/buzz-clustering-plan.md)
+@apodgaiko with Codex · [PR #581](https://github.com/DenisSergeevitch/whales2human/pull/581) · [plan](../../experiments/buzz-clustering-plan.md)
 796cf026b594e7475bc11a3394342f9ffaa9d139 · [replay](../../experiments/README.md#two-matching-minutes).
 This exploratory follow-up to [T-95](shared-foraging.md) and
 [T-368](buzz-direction.md) reuses Norwegian recordings. It tests the
