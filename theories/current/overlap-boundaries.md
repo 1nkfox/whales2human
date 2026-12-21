@@ -267,6 +267,42 @@ A separate rational-arithmetic enumeration confirmed the ordered event
 changes, both label counts, expectations, deletions and all 81 layouts
 on each table's times.
 
+## Do pairs suffice for three or four groups?
+
+**Yes for E, and for deciding whether O/E exceeds one.** After the
+same sw061b deletion, take each triple and all four groups. Start
+with every included group split. Keep the remaining pieces present
+when measuring a single join or a pair. For instance, within the
+four-group set a triple leaves the fourth group split. Omitting it
+would change the sample.
+
+Each join changes the start count and summed duration by fixed amounts.
+The span stays fixed. Their product in (n − 1)D/L therefore contains
+only single and pair terms. Exact fractions recover E in all 48 layouts
+per table (4 × 8 plus 16). O stays fixed within each set. Dividing O
+by the reconstructed E gives the exact ratio. Adding the single and
+pair effects directly on the ratio leaves a small remainder from division.
+
+| Groups, all joined | O | S01 pair fit → direct | S19A pair fit → direct |
+|---|---:|---:|---:|
+| 1340 + 1347 + 1376 | 82 | 0.99415894 → 0.99416060 | 0.99415855 → 0.99416021 |
+| 1340 + 1347 + 1753 | 81 | 0.98596798 → 0.98596875 | 0.98596791 → 0.98596868 |
+| 1340 + 1376 + 1753 | 81 | 0.98508409 → 0.98508491 | 0.98508373 → 0.98508455 |
+| 1347 + 1376 + 1753 | 82 | 0.99240446 → 0.99240529 | 0.99240408 → 0.99240491 |
+| All four | 82 | 0.97744291 → 0.97744679 | 0.97744253 → 0.97744641 |
+
+For all four, the remainder is about 3.88 millionths of the ratio.
+The four triple terms contribute about 3.864 millionths together and
+the fourth-order term just 0.01645 millionths. All 48 layouts stay
+below one by either calculation.
+
+**Changing coverage can still cross one.** With each group joined,
+adding a third group takes the ratio below one in 10 of 12 additions
+per table. Only 1340 + 1753 already starts below one. Adding the
+fourth group never changes sides. For example, adding 1347 to
+1376 + 1753 takes O from 81 to 82 while E rises from 80.994 to 82.628,
+moving the ratio from 1.00007 to 0.99240 on S19A times.
+
 ## Limits
 
 This compares segmentation within recorders, unlike the cross-tag

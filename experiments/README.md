@@ -1447,6 +1447,7 @@ python3 -I experiments/overlap_boundaries.py "$D"
 python3 -I experiments/overlap_boundaries.py "$D" --labels
 python3 -I experiments/overlap_boundaries.py "$D" --groups
 python3 -I experiments/overlap_boundaries.py "$D" --interactions
+python3 -I experiments/overlap_boundaries.py "$D" --higher
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1505,6 +1506,17 @@ O by E_AB − I_E. The increments from R_add to R_from_add_E and on to
 R_AB are `nonlinear` and `via_E`. Their sum is `I_R`. In each table
 four pairs go from below one to above (`crosses`). No pair changes
 side between R_add and R_AB (`changes_side`).
+
+Use `--higher` or JSON `higher_order` for [triples and all four](../theories/current/overlap-boundaries.md#do-pairs-suffice-for-three-or-four-groups)
+under the same deletion. Within each fixed set, start with every group
+split. Subtract all proper subset effects from each direct score to
+obtain its interaction. `R_pairs` sums the baseline, single and pair
+terms of the ratio. `R_from_pair_E` divides O by the corresponding
+reconstruction of E. The increments to that ratio and then to `R_direct`
+are `nonlinear` and `via_E`. The same remainder is `third` plus `fourth`.
+Scores refer to all included groups joined. The last three columns
+count layouts, direct ratios above one and changes of side from the
+pair fit across all layouts. Expect 48, 0 and 0 per table.
 
 ## Overlap without roles
 

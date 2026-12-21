@@ -6,6 +6,7 @@ import json
 import sys
 from collections import Counter
 from decimal import Decimal as D
+from fractions import Fraction
 from itertools import accumulate, combinations, pairwise, permutations, product
 from pathlib import Path
 from typing import NamedTuple
@@ -130,9 +131,10 @@ def score(rows):
     inside = [(a, b) for a, b in permutations(rows, 2)
               if a.times[0] < b.times[0] < a.times[-1]]
     events = sorted((a.row, b.row) for a, b in inside if a.role != b.role)
+    exact_E = Fraction(sum(durations) * (n-1)) / Fraction(span)
     return dict(rows=n, opportunities=sum(weights), events=events, O=len(events),
                 E=float(sum(w*d for w, d in zip(weights, durations))/span),
-                all_O=len(inside), all_E=float(sum(durations)*(n-1)/span))
+                all_O=len(inside), all_E=float(exact_E), exact_E=exact_E)
 
 
 def layouts(a, b, rec):
@@ -272,6 +274,48 @@ def interactions(cases, audit, keys):
                        changes_side=(r_add > 1) != (result > 1))
 
 
+def pair_fit(values):
+    """Recover the baseline, single and pair terms at every set of joins."""
+    terms, fitted = {}, {}
+    for mask in sorted(values, key=len):
+        # Subtract all lower orders, including the all-split baseline.
+        terms[mask] = values[mask] - sum(v for m, v in terms.items() if m < mask)
+        fitted[mask] = sum(v for m, v in terms.items() if m <= mask and len(m) <= 2)
+    return fitted, terms
+
+
+def higher_order(cases, audit, keys):
+    """Check triples and the four together, holding membership fixed."""
+    for s in FILES:
+        for active in [*combinations(keys, 3), tuple(keys)]:
+            full = frozenset(active)
+            counts, expected = {}, {}
+            for order in range(len(active) + 1):
+                for joined in combinations(active, order):
+                    mask = frozenset(joined)
+                    choice = {k: "joined" if k in mask else "split" for k in active}
+                    records = group_records(cases, audit, s, choice)
+                    counts[mask] = sum(v["all_O"] for v in records)
+                    expected[mask] = sum(v["exact_E"] for v in records)
+
+            assert len(set(counts.values())) == 1
+            o = counts[full]
+            ratios = {m: o/e for m, e in expected.items()}
+            e2, _ = pair_fit(expected)
+            r2, terms = pair_fit(ratios)
+            assert e2 == expected  # Exact fractions, including the split layouts.
+            via_pairs = o/e2[full]
+            yield dict(table=s, groups="+".join(map(str, active)), O=o,
+                       E_pairs=float(e2[full]), E_direct=float(expected[full]),
+                       R_pairs=float(r2[full]), R_from_pair_E=float(via_pairs),
+                       R_direct=float(ratios[full]), nonlinear=float(via_pairs-r2[full]),
+                       via_E=float(ratios[full]-via_pairs),
+                       third=float(sum(v for m, v in terms.items() if len(m) == 3)),
+                       fourth=float(sum(v for m, v in terms.items() if len(m) == 4)),
+                       layouts=len(ratios), above_one=sum(r > 1 for r in ratios.values()),
+                       changes_side=sum((r2[m] > 1) != (r > 1) for m, r in ratios.items()))
+
+
 def analyze(root):
     (a, bad_a), (b, bad_b) = [read(root, s) for s in FILES]
     cases, names, audit = {}, {}, {}
@@ -318,10 +362,14 @@ def analyze(root):
     supported = all(v["contributing"] >= (3 if omit == "none" else 2)
                     and v["E"] >= (5 if omit == "none" else 0) and v["ratio"] > 1
                     for scores in endpoints.values() for omit, v in scores.items())
+    # Keep exact fractions internal and retain the original per-REC JSON schema.
+    per_record = {s: {r: {k: v for k, v in row.items() if k != "exact_E"}
+                      for r, row in records.items()} for s, records in native.items()}
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
-                per_record=native, labels=list(label_rows(cases, native)),
+                per_record=per_record, labels=list(label_rows(cases, native)),
                 groups_without_061=list(group_rows(cases, audit, keys)),
                 interactions=list(interactions(cases, audit, keys)),
+                higher_order=list(higher_order(cases, audit, keys)),
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -356,6 +404,8 @@ if __name__ == "__main__":
                       help="write CSV for absent, split or joined groups without sw061b")
     mode.add_argument("--interactions", dest="csv_key", action="store_const", const="interactions",
                       help="write CSV separating expectation and ratio effects for six pairs")
+    mode.add_argument("--higher", dest="csv_key", action="store_const", const="higher_order",
+                      help="check pairwise reconstruction for triples and all four groups")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:
