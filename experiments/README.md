@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-663 Paired endings
+
+[Plan](paired-ending-plan.md) · [Turn controls](paired-ending-check.md)
+· [Report](../theories/current/paired-ending.md).
+Follow [Pair distance](#pair-distance) for all eleven inputs including
+eight S06 files. The parent verifies [hashes](pair-range.sha256).
+Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -I experiments/paired_ending.py "$D" --rows
+```
+
+Expect 76 cases, 22 switches and five wins in nine comparisons at
+level 3. Brier .17677 to .15889, then .11060 to .11974 with turn
+history. Case lines give date, S01 cue then target rows in current
+A/B order, each tag's depth and ten-second change (m) and completed
+wearer count, A click count and duration (s), ratios on A and B,
+B-next indicator, history and augmented predictions. Rank levels
+add REC pair, caller, recent B presence and click count in order.
+No manual scoring.

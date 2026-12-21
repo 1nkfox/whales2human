@@ -64,10 +64,14 @@ def sample(root):
                 count["depth"] += 1
                 continue
             key = tuple(rows[cue[k]]["rec"] for k in ("ra", "rb"))
+            past = [link for link in seq[:j]
+                    if tuple(rows[link[k]]["rec"] for k in ("ra", "rb")) == key
+                    and all(m["t"] < n["t"] for m, n in zip(ordered(link), (a, b)))]
+            turn = (int(bool(past)), int(bool(past) and past[-1]["s"] != cue["s"]))
             count["used"] += 1
             features = ha+hb+[a["n"], a["clicks"][-1]-a["t"]]
             yield (day, key, a["tag"], [r["row"] for r in (a, b, u, v)],
-                   features, ratio(a), ratio(b), int(v["wearer"]))
+                   features, ratio(a), ratio(b), int(v["wearer"]), turn)
         print(day, screening[pair], count)
 
 
@@ -75,15 +79,17 @@ def ranks(groups, dates, values, target):
     # Each component lists all possible sums of pair wins for one stratum.
     components, observed, totals = [], defaultdict(float), Counter()
     for idx in groups.values():
-        n = sum(target[idx])
+        n = int(sum(target[idx]))
         if n == 0 or n == len(idx):
             continue
         day = dates[idx[0]]
         totals[day] += n*(len(idx)-n)
+
         def wins(positive):
             return sum(1 if values[i]-values[j] > 1e-9 else
                        .5 if abs(values[i]-values[j]) <= 1e-9 else 0
                        for i in positive for j in idx if j not in positive)
+
         observed[day] += wins([i for i in idx if target[i]])
         components.append((day, [wins(c) for c in combinations(idx, n)]))
     if not totals:
@@ -100,7 +106,7 @@ def ranks(groups, dates, values, target):
 
 
 def score(cases, rows):
-    dates, keys, caller, ids, X, a, b, target = zip(*cases)
+    dates, keys, caller, ids, X, a, b, target, turns = zip(*cases)
     X, a, b, target = map(np.asarray, (X, a, b, target))
     print("B threshold positives, switches, disagreements", sum(b >= 1.5),
           sum(target[b >= 1.5]), sum((a >= 1.5) != (b >= 1.5)))
@@ -114,9 +120,17 @@ def score(cases, rows):
             for name, values in (("A", a), ("binary", (b >= 1.5).astype(int))):
                 print(name)
                 ranks(groups, dates, values, target)
+            disagreements = 0
             for key, idx in groups.items():
+                for i, j in combinations(idx, 2):
+                    if target[i] != target[j]:
+                        def order(v):
+                            return 0 if abs(v[i]-v[j]) <= 1e-9 else np.sign(v[i]-v[j])
+                        disagreements += int(order(a) != order(b))
                 if np.ptp(target[idx]):
                     print("mixed rows", key, [(ids[i][0], target[i].item()) for i in idx])
+
+            print("rank disagreements", disagreements)
 
     days = sorted(set(dates))
     folds = [np.array(dates) == d for d in days]
@@ -124,15 +138,15 @@ def score(cases, rows):
         print("No held-date comparison", Counter(dates))
         return
 
-    def fit(x):
+    def fit(x, keep=np.ones(len(X), bool)):
         pred, slope = np.empty(len(x)), []
         for test in folds:
-            train = x[~test]
+            train = x[keep & ~test]
             sd = train.std(0)
             z = (x-train.mean(0))/np.where(sd > 0, sd, 1)
-            m = target[~test].mean()
-            a = z[~test]
-            beta = np.linalg.solve(a.T@a+np.eye(a.shape[1]), a.T@(target[~test]-m))
+            m = target[keep & ~test].mean()
+            a = z[keep & ~test]
+            beta = np.linalg.solve(a.T@a+np.eye(a.shape[1]), a.T@(target[keep & ~test]-m))
             pred[test] = np.clip(m+z[test]@beta, 0, 1)
             slope.append(beta[-1])
         return pred, np.array(slope)
@@ -152,6 +166,42 @@ def score(cases, rows):
         print(name, errors(p), errors(p).mean())
     print("slopes", slopes, "gain", gain, gain.mean(), "omit",
           (gain.sum()-gain)/(len(days)-1))
+
+
+    # Post-score controls retain the original date splits.
+    def refit(keep):
+        p, q = fit(X, keep)[0], fit(np.c_[X, b], keep)[0]
+        delta = (target-p)**2-(target-q)**2
+        return np.mean([delta[t & keep].mean() for t in folds if (t & keep).any()])
+
+    records, direction = defaultdict(list), defaultdict(list)
+    for i, key in enumerate(keys):
+        records[key].append(i)
+        direction[key, caller[i]].append(i)
+    avg = b.copy()
+    for idx in direction.values():
+        avg[idx] = b[idx].mean()
+    prevalence = np.empty(len(X))
+    for test in folds:
+        prevalence[test] = target[~test].mean()
+    extra = np.c_[X, turns]
+    for name, pred in (("A ratio", fit(np.c_[X, a])[0]),
+                       ("block mean", fit(np.c_[X, avg])[0]),
+                       ("prevalence", prevalence), ("turn", np.array(turns)[:, 1]),
+                       ("extra", fit(extra)[0]), ("extra + B", fit(np.c_[extra, b])[0])):
+        print(name, errors(pred), errors(pred).mean())
+    print("remove >=1.5", refit(b < 1.5))
+    omissions = [(refit(~np.isin(np.arange(len(X)), idx)), key) for key, idx in records.items()]
+    print("record omissions", min(omissions), max(omissions))
+    rng = np.random.default_rng(663)
+    null = []
+    for _ in range(999):
+        rotated = b.copy()
+        for idx in direction.values():
+            rotated[idx] = np.roll(b[idx], rng.integers(len(idx)))
+        null.append((errors(base)-errors(fit(np.c_[X, rotated])[0])).mean())
+    print("rotated median, p95, >= observed", np.quantile(null, [.5, .95]),
+          sum(null >= gain.mean()))
 
 
 if __name__ == "__main__":
