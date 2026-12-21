@@ -180,4 +180,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#92](https://github.com/DenisSergeevitch/whales2human/pull/92). No discovery changed. Adding the [order of two previous openings](theories/failed/context.md) worsened the joint forecast of the next marked role and wait in both development and transfer.*
 
+*Reviewed 2026-12-20 in [#244](https://github.com/DenisSergeevitch/whales2human/pull/244). No discovery changed. A [caller's coda vowel](theories/failed/vowel-move.md) did not improve the forecast of another tagged whale's next 10 s depth change on four dates (−0.0202 m², 2/4 dates, shuffle p = 0.368, after a past-only sensor-index correction; earlier version −0.0226 m², p = 0.404). Where the listener descended more after category a, it was already descending before the coda ended.*
+
 *Reviewed 2026-12-21 in [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300). No discovery changed. The [feeding buzz forecast](theories/failed/buzz-level.md) lost on three of four pairs. [Same-whale comparisons](theories/failed/buzz-choice.md) rejected the recent mark update in all five supported tests of that window. [Disjoint blocks](theories/failed/buzz-blocks.md) gave too few marked turns on multiple dates. No verified arrival or new listener check. The progress bar stays unchanged.*

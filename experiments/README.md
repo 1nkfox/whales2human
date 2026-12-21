@@ -2675,6 +2675,59 @@ python3 -I experiments/listener_identity_check.py "$D/S01/sperm-whale-dialogues.
 **Original frozen plan, now a retrospective comparison of signed delays.** Omit `--no-reply-yet`. 244 of its 595 replies had started before the decision time. Expect **595 eligible turns** on 11 development tag-dates from 9 whales, Fork's gains **−0.019, −0.017 and −0.062 s**, **T = −0.0326 s**, **p = 81/129 = 0.6279** and `PRIMARY VERDICT: IDENTITY ADDS NOTHING (fail)`. The label shuffle gives p = 9647/10000. `--followup` adds the exploratory checks written after that verdict without changing the planned output. With `--details`, the same-cue secondary prints the median delay to Pinchy's (+2.411 s, n 24) and Fork's (+2.554 s, n 5) next codas. The checker without `--no-reply-yet` prints `eligible 595`, `T = -0.0326 threshold 0.0840`, `>=T 81, p=0.6279`, `S = -0.1623, positive 2/10`, `p=0.9675` and, with `--oracle`, `T 0.0195`, `38 / 129` and `29/129`. A checking agent wrote that path from the frozen plan before reading the scorer.
 
 `--details` lists every turn and exclusion by CSV line number, header = line 1, in either mode. Wearer names come from the closest-row join described on the result page. Cross-tag credits use a clock offset estimated from the data. No step is manual.
+## Vowel and movement
+
+[Plan](vowel-move-plan.md) · [analysis](vowel_move.py) · [results](../theories/failed/vowel-move.md).
+Requires NumPy and SciPy in an isolated environment (tested with Python 3.12).
+Uses the [S19A](../SOURCES.md#s19a-retagged-deployment) table in `$D/S19A`, the
+[S58B](../SOURCES.md#s58b-spectral-labels) `codamd.csv` and `codasp.csv` in `$D/S58B`,
+`DominicaCodas.csv` from [S01](../SOURCES.md#s01-dominica-dialogues) in `$D/S01` (dates only), and twelve
+[S06 v2](../SOURCES.md#s06-depth-and-posture) sensor files in `$D/S06`:
+`sw14_119a/119b`, `sw15_078a/078b/078c`, `sw15_090a/090b`, `sw15_091a/091b`
+(`prh10.mat`), `sw16_133aprh10.mat` and `sw16_133bprh13.mat` (12.5 Hz).
+The script checks every SHA-256. The Mendeley web links sit behind a browser
+check, but the public API returns a direct link:
+
+```sh
+api=https://data.mendeley.com/public-api/datasets/msvscjgtfp/files
+curl -fsS "$api?folder_id=root&version=2" -o "$D/S06/files.json"
+for f in sw14_119aprh10.mat sw14_119bprh10.mat sw15_078aprh10.mat sw15_078bprh10.mat \
+         sw15_078cprh10.mat sw15_090aprh10.mat sw15_090bprh10.mat sw15_091aprh10.mat \
+         sw15_091bprh10.mat sw16_133aprh10.mat sw16_133bprh13.mat; do
+  id=$(python3 -I -c "import json,sys;print(next(x['id'] for x in json.load(open(sys.argv[1])) if x['filename']==sys.argv[2]))" "$D/S06/files.json" "$f")
+  url=$(curl -fsS "$api/$id/file_downloaded?version=2" | python3 -I -c "import json,sys;print(json.load(sys.stdin)['url'])")
+  curl -fsS "$url" -o "$D/S06/$f"
+done
+.venv/bin/python -I experiments/vowel_move.py "$D"            # primary, hand labels
+.venv/bin/python -I experiments/vowel_move.py "$D" --auto     # automated labels
+.venv/bin/python -I experiments/vowel_move.py "$D" --details  # adds every case
+.venv/bin/python -I experiments/vowel_move_check.py "$D"      # independent recount
+.venv/bin/python -I experiments/vowel_move.py "$D" --rounded  # earlier version (nearest sample)
+.venv/bin/python -I experiments/vowel_move_check.py "$D" --rounded
+```
+
+Expect five clock offsets (119a/b −1870.161, 078a/c −2466.838, 090a/b
+−1449.715, 091a/b −2000.202, 133a/b −109.238 s), 109 flagged role-1 rows,
+and **832 candidates = 206 retained + 626 excluded** (304 no clock, 129
+cross-view duplicate, 47 no label, 146 off-animal span, 0 sensor gap).
+Sensor indexes are the last sample at or before t0 (141 retained cases
+would read a later sample under nearest-sample rounding).
+Primary date-mean saving −0.020231 m², positive on 2/4 dates, shuffle
+p = 0.368, pooled −0.030945 with exchange bootstrap [−0.115130, +0.048415]
+over 23 exchanges. Future placebo +0.004688 vs observed −0.013955 on 199
+cases. Pre-t0 check −0.136968 (3/4 positive). Dropping 2015-03-31 and refitting
+gives +1.836727 (3/3). Secondary +3.559293 deg² (3/4, post hoc p = 0.052).
+`--auto`: 191 retained, primary −0.072024 (0/4, p = 0.950), dropping
+2015-03-31 gives −3.630392, secondary −11.447506 (1/4, p = 0.978). The
+independent recount prints the same per-date errors. The `sw15_078b`
+file is checked but contributes no case because its pairs have no clock.
+
+Earlier version (`--rounded`, nearest sample, could read up to one sample
+after t0; superseded after review): primary −0.022552 (2/4, p = 0.404),
+pooled −0.033669 [−0.117683, +0.044988], placebo +0.005946 vs −0.015173,
+pre-t0 −0.150469, drop 2015-03-31 +1.911244, secondary +4.348321 (post hoc
+p = 0.048); `--auto` −0.068728 (1/4), drop −4.146014, secondary −7.376923
+(p = 0.932).
 
 ## Moved boundary
 
