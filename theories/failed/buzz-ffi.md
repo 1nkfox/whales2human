@@ -218,6 +218,34 @@ The ±5 s test also matched 15 of 109 marked **non-turns**.
 The raw tag-on times gave zero close forward matches before the
 nine searchable 2019 marked turns.
 
+### Four of seven misses had no nearby rapid candidate
+
+[After @abarsegov's comment](https://github.com/DenisSergeevitch/whales2human/pull/300#issuecomment-7919635759)
+we [checked the lists](../../experiments/buzz-ffi-arrival-plan.md#what-could-the-seven-misses-exclude)
+before comparing rhythm. For the seven 2019 turns, six had at least
+one B detection within 5 s of a rapid start on A (plus the 2 ms
+tolerance). **Only three had a rapid start on B that close**, all
+on 259b (rows 16432, 16554, 16565). None matched forward. Row
+16554 matched in reverse. At 60 s the counts were seven with a
+detection, six with a rapid candidate and four with a forward match.
+No amount of relaxing rhythm agreement alone can fix missing
+candidates at the original time limit.
+
+We reproduced the contributor's [measurement control](https://github.com/abarsegov/whales2human/blob/05e56ae2796467b33e5d00b5302f6e82341133dd/experiments/rapid-results.md).
+On 5 September 2019, **both tags were on one whale**. Among 558
+comparable minutes across all phases, both flagged the same 230
+feeding minutes. List 248b had a rapid start in 229 of those and
+248a in 16. Of 213 with starts on b only, 212 still lacked one on
+a after widening both bin edges by 5 s.
+
+On a separate grid of 534 minutes covering the overlapping click
+lists, only 14/237 rapid bins on b matched a, versus 14/15 in the
+other direction. Reversing the receiving intervals gave 12 and 11.
+The minute labels may share processing. This single attachment
+cannot separate recording, annotation and extraction differences
+or estimate detection rates across whales. **Zero verified arrivals
+does not rule out exposure.**
+
 ### The ambiguous July 2017 overlap
 
 The original clock fit failed for 182a. On the

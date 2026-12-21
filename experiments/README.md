@@ -4918,6 +4918,20 @@ plotted depth and show raw and centered errors. Annotation rows
 refer to the original buzz table excluding its header. The recount
 shares the selected movement rows and the stated origin choices.
 
+The same recount prints [candidate availability](../theories/failed/buzz-ffi.md#four-of-seven-misses-had-no-nearby-rapid-candidate)
+([plan](https://github.com/lazarevtill/whales2human/commit/17ca24929f4c92f70f1bba85d265ee695f7a80d1)).
+Candidate columns are recipient row, width, any detection and
+any rapid start near an A rapid start. Expect 6/7 and 3/7 at 5 s.
+The same-whale calendar check requires two previous valid rows on
+248a and one on b. The first join without that rule gave 560 rows
+and stopped. Restoring it gives 558. Both depth checks pass
+(286 and 343 comparisons within 1 s, median errors under 1.4 m).
+Feeding control counts a, b, both, b only and b only widening a.
+Expect 16, 229, 16, 213, 212. For the separate overlap control,
+trim 60 s at each end of the common span, keep full minutes from
+the left boundary and assign windows by first pulse. Expect 15, 14,
+11 on a and 237, 14, 12 on b (eligible, forward, reversed).
+
 ### Travel time on the July overlap
 
 [T-300 results](../theories/failed/buzz-ffi.md#could-these-pulses-travel-between-the-whales-in-time)
