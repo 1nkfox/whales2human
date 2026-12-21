@@ -323,7 +323,8 @@ def recordings(folder):
         counts, page = pdf.pages
         total = {line[1]: int(line.split()[1]) for line in counts.extract_text().splitlines()
                  if line.startswith("#") and line[1].isdigit()}
-        frame, = [r for r in page.rects if r["top"] > 550 and r["width"] > 285 and r["height"] > 168]
+        frame, copy = [r for r in page.rects if r["top"] > 550 and r["width"] > 285 and r["height"] > 168]
+        assert all(frame[k] == copy[k] for k in ("top", "bottom", "x0", "x1"))
         legend = sorted((r["top"], r["non_stroking_color"]) for r in page.rects
                         if 79 < r["x0"] < 80 and 670 < r["top"] < 720)
         for w, (_, color) in zip("234679", legend, strict=True):

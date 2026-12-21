@@ -658,3 +658,7 @@ qualify even when the candidate is the same whale, never using
 identity to narrow a date difference. Retain true elapsed time
 only to define whether a short return actually happened. Count
 any genuine return thus screened out as a loss of coverage.
+
+At ec12d382 the Dominica reader stopped before scoring because
+two background rectangles occupy identical coordinates. Require
+both frames to agree. No change to the comparisons.
