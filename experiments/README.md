@@ -4252,6 +4252,7 @@ P="$D/gap-env/bin/python"
 "$P" -I experiments/reply_gap_audio.py "$D" --posthoc
 "$P" -I experiments/reply_gap_audio.py "$D" --tags
 "$P" -I experiments/reply_gap_audio.py "$D" --injection
+"$P" -I experiments/reply_gap_audio.py "$D" --trains
 "$P" -I experiments/reply_gap_audio_check.py "$D"
 "$P" -I experiments/reply_gap_audio_check.py "$D" --posthoc
 "$P" -I experiments/reply_gap_audio_check.py "$D" --tags
@@ -4260,4 +4261,6 @@ P="$D/gap-env/bin/python"
 
 Tested with Python 3.13.3. Each run takes about 10 s (`--injection` about 45 s) and needs about 4.5 GB of memory, because whole recordings are filtered at once. Both scripts check SHA-256 for the worksheets, the FLACs and T-124's files. Expect the gate at 230/239 and 53/54. Expect 4 unmarked candidates, after a non-wearer coda 0 overlapping, 0 quick and 1 later, against 45, 28 and 26 annotated wearer codas. Expect Fisher p 1.0000, the rerun at 0.625 (0.348–0.882) and the decision "the 2018 shortage is not missing marks". `--sensitivity` prints the four rows of the report table. `--cases` lists no quick candidates. `--posthoc` is the click-by-click check added after scoring: 0 quick candidates, and loud unmarked clicks 1 quick against 12 later (1 against 18 at threshold 0.3). `--tags` prints the per-tag table: T-124's wearer quick replies 1 vs 5.8, 16 vs 23.6 and 11 vs 15.1 for sw140a, sw140b and sw143a. `--injection`, also added after scoring, skips 943, 322 and 19 placements and recovers quick placements 285/448 with the planned grouping and 447/448 click by click (34/139 and 138/139 after a loud coda); the power lines read 0.123 and 6.2e-22 (0.894 and 7.2e-18). The recount prints the same figures, to six decimals where it prints decimals. No manual steps beyond the downloads.
 
-`--pair` reads only the seven 20 May worksheets checked against [sensor-shape.sha256](sensor-shape.sha256) and needs no audio. Expect two lines: sw140a_Coda_15 / sw140b_Coda_19 with 9 shared codas, 3 credited to both wearers, and 9 sw140a and 8 sw140b wearer codas in a 151.6 s overlap; sw140a_Coda_16 / sw140b_Coda_21 with 13 shared codas, 6 credited to both, and 10 and 15 wearer codas in 117.3 s.
+`--pair` reads only the seven 20 May worksheets checked against [sensor-shape.sha256](sensor-shape.sha256) and needs no audio. Expect two lines: sw140a_Coda_15 / sw140b_Coda_19 with 9 shared codas, 3 credited to both wearers, an offset spread of 9 ms, and 9 sw140a and 8 sw140b wearer codas in a 151.6 s overlap; sw140a_Coda_16 / sw140b_Coda_21 with 13 shared codas, 6 credited to both, a spread of 7 ms, and 10 and 15 wearer codas in 117.3 s.
+
+`--trains` (the plan's long-train report, added after review) lists 8 long trains, none starting 0–2 s after a non-wearer coda, and places each of the 9 uncovered wearer codas inside one.

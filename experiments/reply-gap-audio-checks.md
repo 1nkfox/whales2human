@@ -29,3 +29,29 @@ All 19 recordings align without an offset: annotated wearer clicks sit on loud t
 Click counts in brackets. **Recall** of voice-checked wearer codas: **230/239 = 0.962** overall and **53/54 = 0.981** for wearer codas that follow a non-wearer coda ending 0–4 s earlier. **Gate: pass.**
 
 **Caveat recorded before scoring.** Loudness does not separate the wearer from every other voice. In sw140b_Coda_11, sw140b_Coda_13, sw143a_Coda_4 and sw143a_Coda_8 more than half the annotated non-wearer clicks reach the threshold. An unmarked loud candidate in those recordings may be another whale. The plan is unchanged; this limits how a large unmarked count could be read, not a small one.
+
+## Long trains (planned report, added after review)
+
+Printed by `reply_gap_audio.py --trains` after the maintainer's and @siriusfreak's reviews. The plan lists long trains under "Reported, not decisive", and this mode prints them.
+
+```text
+Planned report (long trains), added after review
+  sw140b_Coda_25: long train at 112.316 s, 16 clicks over 2.517 s, gap after the preceding non-wearer coda none
+  sw140b_Coda_25: wearer coda at 112.315 s not covered; inside a long train: yes
+  sw140b_Coda_27: long train at 123.070 s, 12 clicks over 3.109 s, gap after the preceding non-wearer coda none
+  sw140b_Coda_27: wearer coda at 123.070 s not covered; inside a long train: yes
+  sw143a_Coda_4: long train at 3.580 s, 18 clicks over 1.043 s, gap after the preceding non-wearer coda none
+  sw143a_Coda_4: long train at 11.615 s, 20 clicks over 1.149 s, gap after the preceding non-wearer coda none
+  sw143a_Coda_4: wearer coda at 3.580 s not covered; inside a long train: yes
+  sw143a_Coda_4: wearer coda at 11.615 s not covered; inside a long train: yes
+  sw143a_Coda_6: long train at 28.548 s, 16 clicks over 12.559 s, gap after the preceding non-wearer coda none
+  sw143a_Coda_7: long train at 62.110 s, 9 clicks over 3.238 s, gap after the preceding non-wearer coda none
+  sw143a_Coda_7: wearer coda at 62.110 s not covered; inside a long train: yes
+  sw143a_Coda_7: wearer coda at 64.202 s not covered; inside a long train: yes
+  sw143a_Coda_8: long train at 31.222 s, 9 clicks over 3.160 s, gap after the preceding non-wearer coda none
+  sw143a_Coda_8: long train at 43.619 s, 9 clicks over 3.267 s, gap after the preceding non-wearer coda 4.063 s
+  sw143a_Coda_8: wearer coda at 33.088 s not covered; inside a long train: yes
+  sw143a_Coda_8: wearer coda at 31.222 s not covered; inside a long train: yes
+  sw143a_Coda_8: wearer coda at 43.619 s not covered; inside a long train: yes
+  long trains 8; starting 0-2 s after a non-wearer coda 0
+```

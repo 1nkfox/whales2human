@@ -1,5 +1,5 @@
 """Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases | --posthoc | --tags
-                                                              | --injection | --pair]
+                                                              | --injection | --pair | --trains]
 
 Checks the S04 audio for loud, unmarked wearer codas after another whale's coda (T-404).
 DATA_DIR holds S04/*.xls and the matching S04/*.flac, and t124/ with T-124's reply_direction_2018.py,
@@ -416,12 +416,41 @@ def pair_inventory(s04):
                   f"{own_b} sw140b wearer codas")
 
 
+def trains(recordings, limits, gap):
+    """Planned report added after review: each long train of the planned grouping, its gap after the preceding
+    non-wearer coda, and the annotated wearer codas no kept group covers (the recall misses)."""
+    total = quick = 0
+    for rec in recordings:
+        times, groups, current = rec.picks(limits[rec.name]), [], []
+        for t in times:
+            if current and t - current[-1] > gap:
+                groups.append(current)
+                current = []
+            current.append(t)
+        if current:
+            groups.append(current)
+        long = [g for g in groups if len(g) > CLICKS[1] or g[-1] - g[0] > SPAN]
+        kept = [g for g in groups if CLICKS[0] <= len(g) <= CLICKS[1] and g[-1] - g[0] <= SPAN]
+        for g in long:
+            g_other = preceding_other_gap(rec.codas, g[0])
+            total += 1
+            quick += g_other is not None and 0 <= g_other <= QUICK
+            print(f"  {rec.name}: long train at {g[0]:.3f} s, {len(g)} clicks over {g[-1] - g[0]:.3f} s, "
+                  f"gap after the preceding non-wearer coda {'none' if g_other is None else f'{g_other:.3f} s'}")
+        for coda in rec.wearer:
+            if not any(g[0] <= coda[-1] and g[-1] >= coda[0] for g in kept):
+                inside = any(g[0] <= coda[-1] and g[-1] >= coda[0] for g in long)
+                print(f"  {rec.name}: wearer coda at {coda[0]:.3f} s not covered; inside a long train: "
+                      f"{'yes' if inside else 'no'}")
+    print(f"  long trains {total}; starting 0-2 s after a non-wearer coda {quick}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0],
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    for mode in ("gate", "sensitivity", "cases", "posthoc", "tags", "injection", "pair"):
+    for mode in ("gate", "sensitivity", "cases", "posthoc", "tags", "injection", "pair", "trains"):
         modes.add_argument(f"--{mode}", action="store_true")
     args = parser.parse_args()
     data = args.data_dir
@@ -447,6 +476,9 @@ def main():
         return
     if args.tags:
         return per_tag(t124, recs, recordings, limits)
+    if args.trains:
+        print("Planned report (long trains), added after review")
+        return trains(recordings, limits, 1.0)
     if args.injection:
         print("POST HOC, not in the plan: injection and recovery of real wearer codas")
         return injection(recordings, limits, 1.0)
