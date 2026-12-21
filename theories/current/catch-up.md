@@ -39,7 +39,7 @@ Every number below is printed in the [recorded outputs](../../experiments/catch-
 The last column is the plan's check that rotations put enough events in each band. It is not a comparison for O.
 
 - **Pooled, 1,246 silences and 1,193 starts.** C = **1.247** (date jackknife −0.226 to 2.721). Over 2–8 s it is 1.562.
-- **Rotations.** p_lower for the shortage 0.002, p_upper for the excess 0.022. @siriusfreak's recount adds that 0 of 499 rotations reach both the observed shortage and the observed excess.
+- **Rotations.** p_lower for the shortage 0.002, p_upper for the excess 0.022. @siriusfreak's recount ([review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913); not recomputed) adds that 0 of 499 rotations reach both the observed shortage and the observed excess.
 - **2018 tags alone:** 2–4 s 1.24 (clip jackknife 0.79–1.95), C 0.70. **2014–2016 tags alone:** 1.26 (date jackknife 0.90–1.77), C 1.42.
 
 **Frozen verdict: withheld starts return.** Every condition held: a shortage (p 0.002), an excess in 2–4 s (p 0.022), C ≥ 0.5, the excess without the dominant date, and on the 2018 tags alone. The rule puts no interval condition on C, and C's interval includes 0.
@@ -76,13 +76,13 @@ The 2–4 s excess comes from 3–4 s; 2–3 s is about 1. Beyond 5 s each bin h
 | --- | ---: | ---: | ---: |
 | Frozen primary | 0.792 | 1.260 | 1.25 |
 | Quiet since the end (no other coda has begun since) | 0.838 | 1.366 | 1.76 |
-| Previous-gap strata (tag × tercile of the wearer's last silence) | 0.808 | 1.152 (rotation p_upper 0.134, @siriusfreak) | 0.92 |
+| Previous-gap strata (tag × tercile of the wearer's last silence) | 0.808 | 1.152 (rotation p_upper 0.134, @siriusfreak's [review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913), not recomputed) | 0.92 |
 | Caller check (codas near the wearer's pulse interval ignored) | 0.875 | 1.238 | 1.74 |
 | Without the running-coda and onset terms | 0.718 | 1.209 | 0.82 |
 
 - The excess does not come from the wearer joining a new coda: counting only time when no other coda has begun since the end makes it larger (1.37).
 - Codas near the wearer's pulse interval, which may be its own, carry part of the shortage (0.79 becomes 0.88), as in T-465. They do not carry the excess.
-- A baseline per tercile of the wearer's previous silence weakens the excess most (1.15), and C falls to 0.92. The plan ran no rotations for the sensitivities. @siriusfreak's recount rotated this one: the excess then has p_upper 0.134, while the shortage keeps p_lower 0.004. So the excess depends on how much of the wearer's own rhythm the baseline absorbs.
+- A baseline per tercile of the wearer's previous silence weakens the excess most (1.15), and C falls to 0.92. The plan ran no rotations for the sensitivities. @siriusfreak's recount ([review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913); not recomputed) rotated this one: the excess then has p_upper 0.134, while the shortage keeps p_lower 0.004. So the excess depends on how much of the wearer's own rhythm the baseline absorbs.
 
 ## Which rivals produce this shape? (post hoc)
 
@@ -97,7 +97,7 @@ The 2–4 s excess comes from 3–4 s; 2–3 s is about 1. Beyond 5 s each bin h
 
 In these parameterisations, a shared tempo and unannotated or mislabelled wearer codas do not give the observed shape. A weaker mixture of these worlds is untested here; @abarsegov's diluted foresight world is under [Related evidence from review](#related-evidence-from-review). The frozen [self-tests](../../experiments/catch-up-checks.md) add two worlds. A wearer that only postpones its start gives C 0.63 (the recount's own world: 0.58). A caller that ends codas early in the wearer's long silences gives C −1.16. So C 1.25 is larger than pure postponement gives in this model.
 
-@siriusfreak also shifted every other-voice row by fixed lags in his own code. The dip-then-excess shape appears at other lags too (−4 s: 0.656 and 1.375, C 1.21). Random matched reference times never gave the shortage (0 of 80 draws) but reached the 2–4 s hazard ratio of 1.26 in up to about 7% of draws. Rhythmic alternation can produce an excess at several lags, so the shape is not specific to postponement.
+@siriusfreak also shifted every other-voice row by fixed lags in his own code ([review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913); his numbers, not recomputed). The dip-then-excess shape appears at other lags too (−4 s: 0.656 and 1.375, C 1.21). Random matched reference times never gave the shortage (0 of 80 draws) but reached the 2–4 s hazard ratio of 1.26 in up to about 7% of draws. Rhythmic alternation can produce an excess at several lags, so the shape is not specific to postponement.
 
 ## Within activity clusters (post hoc)
 
@@ -123,7 +123,7 @@ These numbers are his; this PR did not recompute them.
 
 ## Checks
 
-- **Before outcomes.** The plan was pushed at 15:34:22 UTC on 21 December ([19a6aef](https://github.com/lemonleks/whales2human/blob/19a6aefb/experiments/catch-up-plan.md)). The scorer, its self-tests and the risk-set counts (counted before any fit) were pushed at 15:39:16 ([c262958](https://github.com/lemonleks/whales2human/commit/c2629588)). The output file of the first scored run was created 9 s later, at 15:39:25. The recount's output was created at 15:40:20. No risk row has τ exactly on a band edge, so the bands recover T-465's cue exactly.
+- **Before outcomes.** The plan was pushed at 15:34:22 UTC on 21 December ([19a6aef](https://github.com/lemonleks/whales2human/blob/19a6aefb/experiments/catch-up-plan.md)). The scorer, its self-tests and the risk-set counts (counted before any fit) were pushed at 15:39:16 ([c262958](https://github.com/lemonleks/whales2human/commit/c2629588)). Our local log files (not checkable from this repository) show the first scored run's output created 9 s later, at 15:39:25, and the recount's at 15:40:20. No risk row has τ exactly on a band edge, so the bands recover T-465's cue exactly.
 - **One crash, fixed openly.** The first scored run printed the primary, the verdict and every sensitivity above. It crashed at 15:53:01 in the descriptive profile, which fitted only 9 of its 21 columns. The fix ([51da8d2](https://github.com/lemonleks/whales2human/commit/51da8d28), pushed 15:53:48, when the rerun started) changed the profile fit and the S04 block's interval label (clip jackknife, not date). The rerun matches the first run up to the profile except that label. Both outputs are [recorded verbatim](../../experiments/catch-up-checks.md#added-after-scoring-following-review-21-december-2026).
 - **Independent recount.** A separate agent wrote [`catch_up_check.py`](../../experiments/catch_up_check.py) from the plan alone, without seeing the scorer. Every number both print agrees to six decimals: counts, hazard ratios, jackknife intervals, C, rotation p-values, every sensitivity and the profile. The recount covers the frozen analysis only. The post hoc analyses (rival worlds, same-cluster risk sets, per tag) are not recounted.
 
@@ -138,7 +138,7 @@ These numbers are his; this PR did not recompute them.
   - who the caller was.
 - **Fragile points:**
   - the jackknife intervals of the excess and of C include 1 and 0;
-  - the previous-gap baseline weakens the excess to 1.15, with rotation p_upper 0.134 (@siriusfreak);
+  - the previous-gap baseline weakens the excess to 1.15, with rotation p_upper 0.134 (@siriusfreak's [review](https://github.com/DenisSergeevitch/whales2human/pull/929#pullrequestreview-6444672913), not recomputed);
   - the dominant date alone shows almost no excess, and the pooled excess comes mostly from two tags;
   - the 2018 tags alone give C 0.70 with a wide interval.
 - **Reused data.** sw061b dominates the 2014–2016 tags. The band edges follow T-138's summary of overlapping recordings. Open PRs #901, #929, #949 and #959 score the same 1,193 starts; #888 scores the 2018 part (234 starts). This is a new test on old data, not a replication, and it moves no progress check: a timing correlation passes no check from the listener stage onward.

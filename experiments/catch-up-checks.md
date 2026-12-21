@@ -29,7 +29,7 @@ No risk row has τ exactly on a band edge, so the plan's identity z = max(b0, b1
 
 Nothing above this heading has changed. The outputs below are copied verbatim from the run logs; only the absolute path in the first run's traceback is shortened to `…/experiments/catch_up.py`. The `real/user/sys` lines are the shell's `time`.
 
-**Timeline (UTC, 21 December 2026).** File creation times of the run logs, beside GitHub push times:
+**Timeline (UTC, 21 December 2026).** File creation times of our local run logs, beside GitHub push times. The push times can be checked in the fork's activity log; the local file times cannot be checked from this repository:
 
 - 15:39:16 · scorer, self-tests and gate ([c262958](https://github.com/lemonleks/whales2human/commit/c2629588)) pushed.
 - 15:39:25 · output of the first scored run created, 9 s after that push. It crashed in the profile at 15:53:01.
