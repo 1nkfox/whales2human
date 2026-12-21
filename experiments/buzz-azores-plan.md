@@ -140,3 +140,30 @@ illustrate rounding sensitivity, without estimating clock error.
 The three new logs reproduced byte for byte in an empty Python
 environment with fresh source downloads. The timing and margin
 tests retain their original cutoffs. No verified reception.
+
+## Does the same start count on both clocks?
+
+Follow-up to [#440](https://github.com/DenisSergeevitch/whales2human/pull/440)
+by @alex-karo. Reuse only the ±10 s sensitivity idea. I saw the
+12 outcomes, selected and earlier A counts, and on both marked
+cases checked exact starts. Some starts lie within a second of
+the original boundary. A sensitivity test cannot establish the
+actual error on these clocks.
+
+Keep each B decision, previous models and all 12 outcomes fixed.
+In S101B compute two exposures for all 621 rows. First, reproduce
+the selected A minute exactly. Then ask which A starts fall in
+[t−180,t−120) on B's clock using recording origins. Do not
+interpret a count of zero as silence. Cross-check 2017 against
+S300A. Shift A by −10, 0 and +10 seconds relative to B. A robust
+assignment must retain at least one identical onset throughout
+that range. Report every retreat whose classification changes.
+Check B's own starts in [t−60,t) to challenge attribution.
+
+For each offset, repeat the conditional comparison, keeping prior
+slowing, same direction, spacing, and equal retreat weights. Report
+support and errors by date. Require gains on at least two dates
+at every offset before calling the direction stable. Treat fewer
+than two informative dates as inconclusive. Do not choose an offset
+or use time shifts as evidence of arrival. This check cannot rescue
+the failed forecast. Do not change any fitted forecasts.
