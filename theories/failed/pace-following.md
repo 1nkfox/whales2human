@@ -1,7 +1,10 @@
-# T-214 · The wearer did not follow another whale's calling pace
+# T-214 · Another role's calling pace did not improve a forecast of role 1's next coda
 
-**Knowing how fast another whale had just been repeating its codas did
-not improve a forecast of when the tag wearer would call next.** A
+**Knowing how fast another annotated role had just been repeating its
+codas did not improve a forecast of when role 1 (presumed to be the tag
+wearer) would call next.** This is a result about forecast performance for
+annotated roles. It does not show which animals called or that the wearer
+heard the other role (see [Limits](#limits)). A
 whale calls codas at a rough pace, one every few seconds. If whales
 converge on each other's pace, the wearer's next coda-to-coda period
 should be shorter after hearing another role call quickly. The fitted
@@ -37,7 +40,7 @@ screen for codas credited to the wearer on two tags (below). Then [S05](../../SO
 (Aluma et al., 2023 birth encounter, 17 recordings) was scored once
 with the model frozen on all seven dates.
 
-## Duplicate wearer credits (post hoc screen)
+## Candidate duplicate wearer credits (post hoc screen)
 
 The same coda can be credited to role 1 on two tags of the same day. This
 screen was added **after** the first scoring, at review of #214, following the
@@ -47,10 +50,25 @@ maintainer's request in #135. It is not in the frozen plan.
 - Before tags are selected, every S01 role-1 coda is compared with role-1
   codas on the other tags of the same day. Codas with an equal click count
   and every inter-click interval within 2 ms are flagged on **both** tags.
-- 58 matching pairs flag 109 rows. They are on 090a 8, 090b 8, 119a 37,
-  119b 37, 091a 8 and 091b 11. The 091 tags are on a spent date and are not
-  used. The matches have a constant time offset between tags, so they are
-  one coda heard twice and not chance coincidences.
+- 58 candidate matching pairs flag 109 rows. They are on 090a 8, 090b 8,
+  119a 37, 119b 37, 091a 8 and 091b 11. The 091 tags are on a spent date and
+  are not used. These are **candidate** matches, not confirmed duplicates.
+  The `TsTo` offset between tags is not constant across all of them:
+  - 090: 8 pairs, one per row, offset −1449.81 s (recording 001) and
+    −1449.67 s (recording 004).
+  - 119: 39 pairs for 37 rows per tag. 37 pairs sit at −1870.16 to
+    −1870.17 s. Rows 3488 and 3490 on 119a each also match rows 3582 and
+    3584 on 119b, at −1861.50 and −1878.85 s.
+  - 091: 11 pairs. 6 are at −2000.24 s. The other 5 are scattered: row 2661
+    on 091a matches rows 2752, 2835 and 2842 on 091b at about −2,000,
+    +20,171 and +20,190 s. Row 2659 matches 2750 (−2,000 s) and 2767
+    (+5,140 s), 2733 matches 2838 (+12,925 s) and 2735 matches 2740
+    (−9,320 s).
+  A single offset is consistent with one coda recorded on two tags, but the
+  scattered offsets show that equal click counts within 2 ms can also match
+  different codas. The screen is kept as a conservative exclusion: every
+  flagged row is treated as possibly shared, whether or not the match is
+  real. (Offsets recounted at review of #214 from the S01 rows.)
 - An event is blocked as `duplicate` if B's previous, current or next coda,
   the caller's two cue codas or its two future codas is a flagged row. Only
   role 1 is screened, and the caller is never role 1 in S01, so in practice

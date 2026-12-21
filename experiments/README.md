@@ -3392,7 +3392,7 @@ python3 -I experiments/pace_following_check.py "$D" --no-screen  # earlier versi
 
 Tested with Python 3.12. The [plan](pace-following-plan.md) fixes the tags, eligibility, features and criteria. By default both scripts apply a **post hoc** duplicate screen that is not in the plan. It follows the [duplicate rule](#which-recordings-count). Role-1 codas with an equal click count and every gap within 2 ms of a role-1 coda on another tag of the same day are flagged on both tags. Any event whose B history, target or caller codas touch a flagged row is blocked. Expected output from `pace_following.py`:
 
-- Screen: 58 matching pairs, 109 flagged rows (090a 8, 090b 8, 091a 8, 091b 11, 119a 37, 119b 37).
+- Screen: 58 candidate matching pairs, 109 flagged rows (090a 8, 090b 8, 091a 8, 091b 11, 119a 37, 119b 37). These are candidate matches, not confirmed duplicates: 119 has 39 pairs for 37 rows per tag, and on 091 row 2661 matches three 091b rows at different offsets. Flagged rows are excluded conservatively.
 - Reconciliation: S01 3,840 rows = 1,387 unused-tag rows + 1,593 context-only codas + 860 role-1 codas. The 860 split into 491 retained, 71 first, 17 previous period out of range, 66 no next, 0 early, 17 over 30 s, 187 no caller, 8 caller period out of range and 3 duplicate. All 3 are on 090b. S05 5,731 = 3,561 retained + 103 + 270 + 47 + 0 + 138 + 1,270 + 342 + 0.
 - Leave-one-date-out: date-averaged gain −0.000388, positive on 4/7 dates, positive coefficient in 7/7 folds. Shuffle q95 +0.000572, 261/1,000 at least as good. Without 2015-03-02: −0.001403, 3/6 positive.
 - Placebo on 421 events: real +0.000396 (5/7), future +0.000597 (4/7). Power check with 25% injected following: +0.016168, 6/7.
