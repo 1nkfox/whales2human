@@ -132,3 +132,10 @@ scoring 091. Apply the unchanged main test to 091 separately.
    Check all single-bout deletions and the earlier turn among gains.
    Neither assignments chosen in hindsight nor revised assumptions
    are operational predictions.
+
+Development recount matched all 158. The first budget reaching +0.5°
+was 12 changes. The 20 connected sets allowed at most +0.150049°.
+The adjacent delay check excluded no switch direction. Before April,
+also count the minimum switches *inside* those sets if changes between
+sets are free. Inspect individual matches and compare pressure tracks
+over the full overlap to check the separate-device premise.
