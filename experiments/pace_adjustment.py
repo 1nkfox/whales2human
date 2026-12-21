@@ -1,0 +1,147 @@
+"""T-599. Can the first five clicks predict vertical speed matching?"""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+from math import floor, isfinite
+from pathlib import Path
+from statistics import mean
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paired_descent as paired
+
+
+@dataclass(frozen=True)
+class Case:
+    a: str
+    b: str
+    rows: tuple
+    k: int
+    fast: bool
+    prior_a: float
+    prior_b: float
+    target: float
+
+    def error(self, fraction):
+        return abs(self.prior_b + fraction*(self.prior_a-self.prior_b) - self.target)
+
+
+def measure(trial, traces, shift):
+    a, b = trial.caller, trial.listener
+    i, j = (floor(c.times[0]*10)-10+shift for c in (a, b))
+    k = floor(b.times[4]*10)+5+shift
+    p = traces[b.tag][0]
+    if min(i, j) < 54 or k < 4 or k+50 >= len(p):
+        return None
+    values = (traces[a.tag][1, i], traces[b.tag][1, j], (p[k+50]-p[k])/5)
+    if not all(map(isfinite, values)):
+        return None
+    return Case(a.tag, b.tag, trial.ids, k, b.fast, *map(float, values))
+
+
+def groups(cases, key):
+    result = defaultdict(list)
+    for c in cases:
+        result[key(c)].append(c)
+    return result.values()
+
+
+def score(cases, loss):
+    return mean(mean(loss(c) for c in day) for day in groups(cases, lambda c: c.b[:3]))
+
+
+def report(label, cases):
+    if not cases:
+        print(label, "empty")
+        return
+    own = score(cases, lambda c: c.error(0))
+    fixed = score(cases, lambda c: c.error(.5))
+    rule = score(cases, lambda c: c.error(.5*c.fast))
+    print(label, len(cases), sum(c.fast for c in cases), own, fixed, rule,
+          own-rule, fixed-rule, sum(c.fast and c.error(.5) < c.error(0) for c in cases),
+          sum(c.fast and c.error(.5) == c.error(0) for c in cases))
+
+
+def rotation(cases, state):
+    # Among nonzero shifts every other flag occupies this position once.
+    expected = {}
+    movable = fast = 0
+    for block in groups(cases, lambda c: (c.a, c.b, state and c.prior_b >= .9)):
+        n = sum(c.fast for c in block)
+        if 0 < n < len(block):
+            movable += len(block)
+            fast += n
+        for c in block:
+            prob = (n-c.fast)/(len(block)-1) if len(block) > 1 else n
+            expected[c] = prob*c.error(.5) + (1-prob)*c.error(0)
+    print("rotation", state, movable, fast, score(cases, expected.get))
+
+
+def bound(cases, conditional):
+    # A sum of absolute affine errors has a minimum at an endpoint or kink.
+    knots = {0., 1.}
+    for c in cases:
+        if (not conditional or c.fast) and c.prior_a != c.prior_b:
+            w = (c.target-c.prior_b)/(c.prior_a-c.prior_b)
+            if 0 < w < 1:
+                knots.add(w)
+
+    def loss(w):
+        return score(cases, lambda c: c.error(w if c.fast or not conditional else 0))
+
+    best, weight = min((loss(w), w) for w in knots)
+    print("bound", conditional, len(knots), weight, best, loss(0)-best)
+
+
+def run(root, details):
+    calls, contested = paired.read_calls(root)
+    links, _ = paired.link(calls, contested, .002)
+    traces = {c.tag: paired.movement(root, c.tag) for pair in links for c in pair}
+    _, broad = paired.select(links, traces)
+    samples = {}
+    for shift in (0, -150):
+        rows = []
+        for trial in broad:
+            c = measure(trial, traces, shift)
+            if c is None:
+                print("skip", shift, *trial.ids)
+                continue
+            rows.append(c)
+            if details:
+                print("case", shift, *c.rows, c.a, c.b, c.k, int(c.fast),
+                      c.prior_a, c.prior_b, c.target, c.error(0), c.error(.5), c.error(.5*c.fast))
+        samples[shift] = rows
+    cases = samples[0]
+    common = {c.rows for c in cases} & {c.rows for c in samples[-150]}
+    print("group N fast own always fast-only gain-own gain-always fast-wins fast-ties")
+    report("all", cases)
+    for day in sorted({c.b[:3] for c in cases}):
+        report(day, [c for c in cases if c.b.startswith(day)])
+        report("without-"+day, [c for c in cases if not c.b.startswith(day)])
+    for fast in (True, False):
+        report("fast" if fast else "slow", [c for c in cases if c.fast == fast])
+    for shift in samples:
+        report("common"+str(shift), [c for c in samples[shift] if c.rows in common])
+    disjoint = []
+    overlaps = 0
+    for block in groups(cases, lambda c: c.b):
+        previous = last = -1
+        for c in sorted(block, key=lambda x: (x.k, x.rows)):
+            overlaps += c.k < previous
+            previous = c.k+50
+            if c.k >= last:
+                disjoint.append(c)
+                last = c.k+50
+    print("overlap with previous", overlaps)
+    report("disjoint", disjoint)
+    for flag in (False, True):
+        rotation(cases, flag)
+        bound(cases, flag)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", type=Path)
+    parser.add_argument("--rows", action="store_true")
+    args = parser.parse_args()
+    run(args.data, args.rows)
