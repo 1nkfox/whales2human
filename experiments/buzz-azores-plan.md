@@ -65,3 +65,28 @@ counts against the prediction. Fewer than two informative dates is
 inconclusive. Bin availability depends on B's own foraging and
 cannot establish hearing, prior movement in the last 15 s or the
 original continuous outcome. No promotion on these dates.
+
+## Try to break the apparent gain
+
+The short bins raised documented retreats from two to twelve. Only
+two are on marked minutes, one each on 182a and 186b. They recur
+in 35 and 59 comparisons. Pooling pairs within date appears to
+favor the update on 182 and 186 even under the coverage check.
+Giving each wearer equal weight could change the answer on 182.
+I have seen those counts, not the following scores.
+
+1. For both coverage rules, average the conditional errors once per
+   positive minute, then across such minutes on each date. Report
+   the equal-wearer version too, excluding wearers with no comparisons.
+   This is a diagnostic of reuse. Keep all original pair counts.
+2. Now that every training split contains positives, reinstate
+   the original [held-out date comparison](buzz-mean-plan.md#a-different-test-if-the-audio-is-missing)
+   with the short-bin outcome. Keep all 621, including gaps, as
+   forecasts of documentation. Use the same support, equal weights,
+   loss, .01 margin, first-in-run check, omissions and 1,999 timing
+   rotations. Do not tune anything. Any failure under the earlier
+   rule defeats a candidate. No claim of absence in undetected rows.
+3. Independently reconstruct the set, outcomes and forecasts.
+   Check the two marked positives in both acoustic tables against
+   the selected A minute and the original 180–120 s window.
+   Check B's own activity on all twelve. No arrival assumption.
