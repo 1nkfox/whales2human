@@ -1,0 +1,120 @@
+# Can earlier clicks identify a later one on another hydrophone?
+
+@Waland2 · 2026-12-21 · [T02](../theories/current/shared-rhythm.md)
+· [#787](https://github.com/DenisSergeevitch/whales2human/pull/787)
+· [#202](../theories/failed/sensor-shape.md)
+
+A tag helped distinguish loud and quiet clicks in #787. On a fixed
+array, #202 matched two recordings of the **same** pulse. Would a
+pattern of pulses inside a click persist across emissions and
+receivers? If a departure from that pattern reflects a change in
+activity, it might precede a break in another regular train. Beam
+direction, reflections, shared noise or a missed pulse could do both
+jobs without any individual signature or communication.
+
+## Sample locked before scoring
+
+I have read the catalog, methods and published counts including
+[#70](../theories/current/bottom-pressure.md), [#87](../theories/current/close-lead.md),
+[#301](https://github.com/DenisSergeevitch/whales2human/pull/301) and
+[#411](https://github.com/DenisSergeevitch/whales2human/pull/411).
+Downloads have started. No new profiles, assignments, alarms or scores
+examined. All reused evidence is exploratory. Reserve dates for a
+single run of the frozen code, with no claims of new whales. Never
+fit to outcomes or replace a silent file.
+
+Use the first triangle A1/A2/A3 in [Rychen et al., S09](../SOURCES.md#s09-whalesonic).
+Bottom FLACs are ten minutes, UTC. Use December 2023 and January 2024.
+
+- Develop on the two dates with many opportunities in #70. Dec 19
+  22:00 from second 300, 22:10 in full, and Dec 21 22:00 in full.
+- Reserve the other 22:00 files from Dec 15 through 24 inclusive.
+  Also use full files near field reports of sperm whales, Dec 1 01:30,
+  7 08:30, 15 21:30, 18 23:50, 22 10:10, 24 23:10, 29 17:20,
+  Jan 1 19:30, 2 18:30, 4 17:40 and 11 08:10. Some #70
+  timing counts already known. Group all files and views by date.
+- Separate species check on the overlapping Dec 19
+  [Mine et al., S87M](../SOURCES.md#s87m-norway-annotations)
+  marked WAV. Use B/C/D for timing inside the physical bounds in
+  #87, task 1 sperm whale marks on B, task 2 and fourth sensor A
+  for checks. The filename alone does not set the clock.
+- Separate tag check on the four opposite-credit pairs of #202
+  ([Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings)).
+  Match fourth clicks on sw140b to clicks 1–3 on sw140a. Also
+  try the reverse view and the rule that the louder query belongs
+  to the wearer. One spent date from #787. These linked codas are
+  a retrospective test with uncertain labels, never added to Norway.
+
+## One decision per new pair
+
+Reuse [#70](bottom_pressure.py). Two regular four-click histories
+linked by two repeated arrival delays, separated by ≥12 ms on at
+least one delay, no shared peaks or fixed-shift triples. A ends
+between B's penultimate and latest click on A1. Freeze at latest B
++250 ms on A1. Allow time for other arrivals and detector support.
+Keep the first eligible pair in time order, never reusing either
+query as a query. Earlier history may recur. Require disjoint
+measurement windows per sensor. List every exclusion. Local B is
+the focal track here. It has no tag. A track can be an echo.
+
+Take a 24 ms window centered at each peak, high-pass/band-limit at
+4–20 kHz, summarize RMS in 0.1 ms bins. Compare autocorrelations
+at 1–10 ms lags after removing level, normalized to unit length.
+Use squared Euclidean distance. Which pairing of the two A1 queries
+to their three-click mean profiles on A2 has lower total cost?
+Also pair by squared dB differences from the median preceding level
+on A2. Half credit ties. No timing or path coordinates enter either
+cost. Test **added** value by following shape when the two enrollment
+levels or two query levels differ by ≤3 dB and level otherwise.
+
+Report accuracy, paired wins/losses, both close-level subsets and
+errors by date. Controls include A3 enrollment, A1 enrollment,
+same-emission A2 matches, and background windows 30 ms earlier.
+Challenge with stricter delay/echo checks and removal of repeated
+histories. Give each date with scores equal weight. Require ≥40
+pairs total and ≥10 on each of ≥3 dates in reserve. The proposed
+replacement needs ≥60% correct and ≥5 percentage points over level.
+The combined rule separately needs ≥5 points over level. Require
+positive gain on dropping any date and a positive lower 95% date
+bootstrap bound, and improvement over background. Below support is
+inconclusive. With support, missing the point target retires that
+rule. Passing the point target alone leaves it unresolved.
+
+## Does an unusual click on A predict a break on B?
+
+Use exactly the issued array pairs, irrespective of correct matching.
+Use the delay labels so a favorable selection of classifier hits
+cannot help. Flag A if its latest A1 profile lies farther from the
+mean of its three predecessors on A1 than **any pair** of those
+predecessors lie from one another. Compare the first delay-linked B
+return within 2 s to B's three-gap median. Score only returns after
+the decision and after A on all receivers. No return is unknown.
+A break means an absolute gap error >10% of the median.
+
+Raise [#70's](../theories/current/bottom-pressure.md) probability
+by .10 on that flag. Its starting .10 increases by .10 each for
+busy preceding two seconds, B already uneven and weak B. Compare
+Brier loss with the unchanged forecast, B's own shape flag, A's
+level change (same distance rule in dB), and within-file circular
+rotations of A's flags. Check B initially steady, earlier order
+across sensors, possible missed/doubled returns, ambiguous delays
+and missing-outcome bounds. B was already clicking. No claim that
+A arrived at the animal before B changed.
+
+Require ≥40 verified, ≥10 flags and ≥10 verified on each of ≥3
+reserved dates. Require ≥.002 equal-date Brier saving, beating both
+rivals, rotation tail ≤.05 and the same deletion and bootstrap
+guard. Retire below the point target with support. Otherwise apply
+the uncertainty rule above. Report development separately, including
+failures and unsupported cases. Never promote an unidentified path
+to evidence of a listener.
+
+## Replay
+
+Run `python -I experiments/path_profile.py INPUT dev --details` and
+then `python -I experiments/path_profile.py INPUT reserve --details`
+on verified inputs. Freeze the implementation before reserve.
+Include source hashes, detector counts, ticks for every pair,
+decisions, misses, returns and uncertainty. Check key counts and
+scores independently from source windows. No recordings, positions
+or human annotation tables in git.
