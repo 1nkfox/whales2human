@@ -206,3 +206,34 @@ the first test. A copied mark, wrong link or indirect path can break
 the model even with entirely different rows. Check a constructed
 case where disjoint links would suffice, independently reconstruct
 the matches and verify extrema. Commands will be in experiments/README.md.
+
+### Shared selection and joint follow-up
+
+[First check](https://github.com/weals-theater/whales2human/commit/8b72d09ab63a68df725e6772976db17130316d31).
+No tightened bounds on 13 targets with support. An independent
+selection audit found that 20 of the 49 distinct witnesses could
+supply at least one reference's prior alignment check. Two original
+references have no other eligible prior match. The evidence is
+disjoint in rows but linked by selection.
+
+Before scoring this follow-up, freeze two additional checks.
+
+1. Keep all 15 questions fixed. Remove from the candidate pool any
+   link passing the original preceding-alignment condition for any
+   reference (both times strictly earlier by ≤60 s, lag within
+   100 ms). Rebuild the peer requirement. Count supported targets and
+   compare the same outside floors. No refitting of the original sample.
+2. Use all 49 primary witnesses as free constraints at once, including
+   the potential alignment links, along with all 32 original pairs.
+   Does a **single** solution still permit all 32,768 assignments of
+   the targets at the original primary budget? Impose the earlier
+   common signed lag condition D ≤ 2r/c on targets only, retain free
+   constraints for all extra links, estimate minimum required error
+   and verify feasibility independently. Failure of that construction
+   alone would not exclude an individual label.
+
+Report the smallest extra lag contrast a pair of eligible witnesses
+would need to beat the original B maximum at its target, holding the
+time-gap allowances fixed. This is a sensitivity calculation on
+observed schedules, not a proposed edit to the data. These checks
+cannot establish independent animals or clean up source labels.
