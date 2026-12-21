@@ -54,3 +54,18 @@ only the reference span on row 883 replaced by its S01 counterpart.
 This last substitution isolates leverage, never a data correction.
 Check the sum of declared intervals against Duration and the displayed
 gap position on the disputed example. Do not modify either source.
+
+## How often could an extra interval change the opening?
+
+Among six shared development returns, changing only that reference
+span reproduced the entire score difference (+0.010360 vs −0.016549).
+The S01 row's Duration exceeds its gap sum by 1.4 microseconds. This
+motivates one final descriptive input audit before counting occurrences.
+Use the same 13 selected tag streams, unique exact tag/onset on both
+sides, at least three declared clicks and positive declared intervals
+in both rows. Count unequal two-gap spans and isolate cases where
+deleting just one S19A gap reproduces the complete S01 gap vector
+exactly, uniquely. Report how often the deleted gap is one of the
+first two and within 0.1 microsecond of S01 Duration minus its gap sum.
+List row locators with --details. No causal attribution, filtering,
+additional fitted rule or change to the primary sample.

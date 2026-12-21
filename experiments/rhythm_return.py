@@ -45,7 +45,7 @@ class Call:
         return self.gaps[1]/self.gaps[0] if shape else self.span
 
 
-def load(root, alternate=False):
+def load(root, alternate=False, details=False):
     if alternate:
         path = root / "S19A/roles.csv"
         expected = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
@@ -58,6 +58,8 @@ def load(root, alternate=False):
             n = int(r["nClicks"])
             short = ns(r["Duration"]) if alternate and n > 41 else None
             gaps = () if short is not None else tuple(ns(r[f"ICI{j}"]) for j in range(1, n))
+            if details and i == (883 if alternate else 893):
+                print("sum minus duration in us", i, (sum(gaps)-ns(r["Duration"]))/1000)
             yield Call(i, r["REC"], r["Whale"], ns(r["TsTo"]), gaps, short)
 
 
@@ -219,9 +221,10 @@ def by_day(label, rows, details=False):
 def forecast(label, runs, details=False):
     if runs:
         last, half, gain = zip(*(r.error() for r in runs))
+        calls = {c for r in runs for c in r.rows}
         print(label, "pooled last half gain", *map(fmt, map(mean, (last, half, gain))),
               "wins losses ties", signs(gain), "REC", len({r.rows[0].rec for r in runs}),
-              "codas", len({c.row for r in runs for c in r.rows}))
+              "codas", len(calls), "clicks", sum(1+len(c.gaps) for c in calls))
     by_day(label, [(r.day, r.error()[2]) for r in runs], details)
 
 
@@ -273,6 +276,44 @@ def line(r):
           "recovery", fmt(r.d(-2)-r.d(-1)), "gain", fmt(r.error()[2]))
 
 
+def alignment(original, ret, alt, details):
+    # A post hoc sensitivity analysis. Never change the rows used for scoring.
+    index = defaultdict(list)
+    for c in alt:
+        index[c.rec[:6], c.t].append(c)
+    eligible = {tuple(c.row for c in r.rows): r for r in ret}
+    common, other, substitute = [], [], []
+    for old in original:
+        links = [index[c.rec[:6], c.t] for c in old.rows]
+        if any(len(xs) != 1 for xs in links):
+            print("no unique onset", [c.row for c, xs in zip(old.rows, links) if len(xs) != 1])
+            continue
+        rows = tuple(xs[0].row for xs in links)
+        if details:
+            for x, (y,) in zip(old.rows, links):
+                if x.rec != y.rec or x.gaps != y.gaps or x.role != y.role:
+                    print("alignment", x.row, y.row, "same REC, role", x.rec == y.rec,
+                          x.role == y.role, "counts", len(x.gaps)+1, len(y.gaps)+1,
+                          "same gaps", x.gaps == y.gaps, "nonpositive fields",
+                          [j for j, g in enumerate(y.gaps, 1) if g <= 0])
+        if rows not in eligible:
+            print("outside S19A run set", old.target, rows)
+            continue
+        new = eligible[rows]
+        common.append(old)
+        other.append(new)
+        if new.a[0].row == 883:
+            assert old.a[0].row == 893
+            print("second gap us", new.a[0].gaps[1]/1000, "equal remaining gaps",
+                  old.a[0].gaps == new.a[0].gaps[:1]+new.a[0].gaps[2:])
+            # Only the reference span is used in error(), never its role or REC.
+            new = Run(new.day, new.rows, (old.a[0],)+new.a[1:], True)
+        substitute.append(new)
+    for label, cases in (("shared S01", common), ("shared S19A", other),
+                         ("sensitivity only", substitute)):
+        by_day(label, [(r.day, r.error()[2]) for r in cases])
+
+
 def retag(alt, dates, original, details):
     print("S19A")
     candidates = select(alt, dates)
@@ -295,13 +336,7 @@ def retag(alt, dates, original, details):
     print("unchanged histories", len(old.keys() & new.keys()),
           "unmatched S01", sorted(old[x] for x in old.keys()-new.keys()),
           "unmatched S19A", sorted(new[x] for x in new.keys()-old.keys()))
-    if details:
-        for r in original:
-            if signature(r) not in new:
-                print("history", r.target, "S01", [c.role for c in r.rows],
-                      "S19A by onset", [[(a.row, a.role, a.gaps == c.gaps)
-                                        for a in alt if a.rec == c.rec and a.t == c.t]
-                                       for c in r.rows])
+    alignment(original, ret, alt, details)
 
 
 def main():
@@ -309,8 +344,8 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
-    raw = {c.row: c for c in load(args.root)}
-    alt = list(load(args.root, True))
+    raw = {c.row: c for c in load(args.root, details=args.details)}
+    alt = list(load(args.root, True, args.details))
     for name, dates in (("development", cal.DEV), ("spent", cal.LATER)):
         print(name)
         runs = select(raw.values(), dates)
@@ -324,6 +359,7 @@ def main():
                               "gain", fmt(r.error()[2]), "recovery", fmt(r.d(-2)-r.d(-1)))
         back = [r for r in runs if r.b and r.k]
         forecast("reentry", back, True)
+        movement("reentry", back)
         forecast("N", [r for r in runs if not r.b and r.k], True)
         forecast("same count", [r for r in back if len({len(c.gaps) for c in r.a}) == 1])
         forecast("disjoint", list(disjoint(back)))
