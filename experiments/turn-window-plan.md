@@ -161,3 +161,18 @@ blocks a wearer credit with a matching wearer pattern on the
 other tag anywhere in that tag pair. Added post hoc checks of
 bias, joint omission of both small dates, prior turn state,
 bout grouping and calibration without changing the forecasts.
+
+## April clock sensitivity after review
+
+This is a post hoc reproduction of
+[@weals-theater's comparison](https://github.com/DenisSergeevitch/whales2human/pull/454#issuecomment-7910624309)
+in [#488](https://github.com/DenisSergeevitch/whales2human/pull/488).
+I saw the endpoint results first. Keep the primary coda-to-posture
+join unchanged, following [the updated #429 timing evidence](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7917633514).
+Use the same 41 April links, the original rotation and the three
+published clock choices. Move every coda start for the specified
+physical tag before taking the 10 Hz floor. Rebuild activity and
+the five matches for both roles. Compare B gain, B minus A, cut
+and persistence losses and the four-date gains. Check which side
+of the reported pressure steps the 078c and 091a cases occupy.
+Do not use these results to choose a clock or change the forecast.

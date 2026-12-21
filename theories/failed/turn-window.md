@@ -7,8 +7,9 @@
 **Retire the 10% reduction for the receiving wearer on paired
 calls.** The forecast already underestimated B's turns on the
 two smallest dates (12 calls). Reducing it made the error worse.
-On the other two dates (89 calls) the reduction improved the
-forecast slightly. Giving each date equal weight, the rule failed
+With the original timestamps the reduction helped slightly on the
+other two dates (89 calls). The April 1 gain depends on how call
+times are aligned to movement. Giving each date equal weight, the rule failed
 even after dropping any one date. This is a result about forecast
 bias. It cannot determine whether B heard or responded to A.
 
@@ -83,8 +84,8 @@ Center each gain by subtracting its average at −6 and +6 s.
 
 B's loss rose from .541165 to .602153. A's dropped from .257296
 to .226207. Earlier dates gave B −.084677 and Δ −.125086.
-The last date passed both sign tests in the plan, but the
-four-date averages fail both. Centered B gain was +.032262
+The last date passed both sign tests with the original coda
+timestamps. The four-date averages fail both. Centered B gain was +.032262
 on April 1 and −.019678 overall. Δ was −.007463 at −6 s and
 −.050861 at +6 s. The later control may include a response.
 
@@ -96,6 +97,40 @@ The roles need not be exchangeable. The two dates with 89 of
 calls equally gives B −.009406 and Δ −.012460, with **positive**
 centered Δ +.007089. A one-call date gets the same primary
 weight as a 48-call date.
+
+## April clock sensitivity
+
+We kept **all 41 April 1 pairs at their original coda times**.
+[@lazarevtill's correction in #429](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7917633514)
+reports that the motion record of tag 091a skips time near 6,432 s.
+The coda times appear to share the skip. The proposed 11.23 s
+correction applies to the separate search-click file when locating
+movement after that step. This test uses the coda table. All scored
+091a onsets lie between 7,865.26 and 15,197.25 s. The only scored
+078c call, at 792.79 s, precedes the reported step at 16,346 s.
+
+Following [@weals-theater's review](https://github.com/DenisSergeevitch/whales2human/pull/454#issuecomment-7910624309)
+and the [updated #488 comparison](https://github.com/weals-theater/whales2human/blob/bd7c290e803367b60feb713afdae4be7942154cc/theories/current/coda-clock.md#do-both-april-turn-gains-survive-the-clock-choice),
+I reproduced the two earlier 11.27 s shifts as **post hoc stress
+tests**. Hold the acoustic links fixed. Move every start on the
+specified physical tag before rounding down to a tenth of a second.
+Rebuild the recent-start indicators and select all five earlier
+matches again. A and B can switch tags between calls.
+
+| Added seconds on 091a, 091b | April B gain | April Δ | B cut loss | B prior loss | Four-date B gain | Four-date Δ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0, 0 (primary) | +.010077 | +.006951 | .169247 | .173664 | −.060988 | −.092077 |
+| 0, −11.27 | −.043520 | −.024450 | .273281 | .122717 | −.074388 | −.099927 |
+| +11.27, 0 | +.006285 | +.004808 | .164649 | .135116 | −.061937 | −.092613 |
+
+The two loss columns are for April. Prior repeats B's preceding
+two seconds. On lines 2675/2745, moving 091b earlier changes B's
+observed rate from 4.69 to 15.56°/s and the uncut forecast from
+9.88 to 4.78°/s. B was already turning at 14.02°/s in that shifted
+window. Both April gains reverse under this shift. Neither alternative
+rescues the four-date prediction. Forecast accuracy alone cannot
+establish synchronization. The quaternion check and a separate
+matrix calculation agreed on all three April summaries.
 
 ## What the gain measures
 

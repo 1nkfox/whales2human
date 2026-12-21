@@ -1814,6 +1814,20 @@ April thresholds and april_max_b assumes zero observed B rate.
 Bouts gives count, positive count, mean and resampling limits.
 Calibration gives equal-date, equal-call then per-date contrasts.
 
+To reproduce the [April clock sensitivity](../theories/failed/turn-window.md#april-clock-sensitivity)
+after the full run, keep the same files and use the optional flag.
+
+```sh
+"$P" -I experiments/turn_window_check.py "$D" "$D/all.log" --april --clocks
+```
+
+Span gives tag, count and the earliest and latest scored onsets in
+seconds. Example gives shifts on 091a and 091b in seconds, two CSV
+lines and B's prior, observed and predicted rates. Clock gives those
+shifts, April count, B gain, B minus A, B cut loss, B persistence
+loss, then both gains over four dates. Expect 41 pairs each time
+and April contrasts +.006951, −.024450 and +.004808 respectively.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

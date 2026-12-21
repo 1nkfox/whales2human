@@ -158,7 +158,40 @@ def diagnose(block, rec):
           *[x.mean() for x in centered])
 
 
-def check(root, log, late):
+def clock_check(root, rec, block):
+    """Keep the original acoustic links. Shift the join to posture by tag."""
+    for tag in ('078c', '091a'):
+        onsets = [rec[tag][k][0] for day in block for i, j, _ in day
+                  for k in (i, j) if k in rec[tag]]
+        print('span', tag, len(onsets), min(onsets), max(onsets))
+    april = block[-1]
+    assert len(april) == 41
+    earlier = sum(measure(day)[:, 1:3].mean(0) for day in block[:-1])
+    for left, right in [('0', '0'), ('0', '-11.27'), ('11.27', '0')]:
+        lookup = {}
+        for tag, shift in [('091a', left), ('091b', right)]:
+            shifted = {k: (row[0]+D(shift), *row[1:]) for k, row in rec[tag].items()}
+            forecast = sensor(root, tag, shifted, -1)
+            for k, (t, *_) in shifted.items():
+                lookup[k] = (forecast, int(t*10))
+        rows = []
+        for i, j, original in april:
+            data = [fn(t+dt) for fn, t in (lookup[i], lookup[j]) for dt in (0, -60, 60)]
+            assert all(item is not None for item in data)
+            rates = np.array([v[1] for v in data]).reshape(2, 3, 3)
+            if left == right == '0':
+                assert np.array_equal(rates, original)
+            rows.append((i, j, rates))
+            if (i, j) == (2675, 2745):
+                print('example', left, right, i, j, *rates[1, 0])
+        result = measure(rows)
+        gains = result[:, 1:3].mean(0)
+        cut = result[:, -1].mean()-gains[0]
+        persist = measure(rows, persist=True)[:, -1].mean()
+        print('clock', left, right, len(rows), *gains, cut, persist, *((earlier+gains)/4))
+
+
+def check(root, log, late, clocks=False):
     rec = read(root)
     cases, scores = {}, {}
     for line in log.read_text().splitlines():
@@ -221,6 +254,8 @@ def check(root, log, late):
                     balance.append(np.mean(by_role, axis=0))
         if sign < 0 and late:
             diagnose(block, rec)
+            if clocks:
+                clock_check(root, rec, block)
         data = sum(block, [])
         print('pooled', sign, len(data), *measure(data).mean(0))
         if balance:
@@ -235,4 +270,4 @@ def check(root, log, late):
 
 
 if __name__ == '__main__':
-    check(Path(sys.argv[1]), Path(sys.argv[2]), '--april' in sys.argv)
+    check(Path(sys.argv[1]), Path(sys.argv[2]), '--april' in sys.argv, '--clocks' in sys.argv)
