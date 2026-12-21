@@ -4235,6 +4235,7 @@ depth separations. No manual steps.
 [T-577 report](../theories/failed/nearby-search-runs.md) ·
 [First plan and clarification](nearby-search-runs-plan.md) ·
 [Subsequent depth checks](nearby-search-depth.md) ·
+[Step correction](nearby-search-skip.md) ·
 [Script and SHA-256 pins](nearby_search_runs.py).
 
 Use an external directory `D`. From the authors' supplement linked in
@@ -4252,6 +4253,7 @@ Tested with Python 3.14.6. No manual matching or external analysis programs.
 python3 -m venv "$D/check-env"
 "$D/check-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
 "$D/check-env/bin/python" -IB experiments/nearby_search_runs.py "$D"
+"$D/check-env/bin/python" -IB experiments/nearby_search_skip.py "$D"
 ```
 
 Expect crossing indices 150506 and 130500. The filtered A to B comparison
@@ -4262,3 +4264,9 @@ contain all nine clicks on both clocks. Depth lines give median absolute
 errors in metres for pressure on A and B and the mean. The last two stretches
 have 222 and 31 paired positions, with continuous lower bounds 3.05955
 and 2.54358 m under the competing split. Raw skips the initial endpoint filter.
+
+The second script applies [#429’s updated step](https://github.com/DenisSergeevitch/whales2human/pull/429)
+and checks recovery of 11.2 s on 091a. Expect 59/108 at the fixed seam,
+51/127 searching locally, and 169 and 15 later windows with corrected
+minimum B margins +.299 and +.302 s before additional uncertainty.
+The original unadjusted margin is on click clocks only.

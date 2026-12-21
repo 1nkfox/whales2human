@@ -6,11 +6,80 @@
 [Replay](../../experiments/README.md#search-clicks-around-the-april-crossing)
 
 **The 452 matching windows come from three stretches.** One is too early.
-Both nearby stretches follow the crossing. They support the later alignment
-of B on A's axis, conditional on a timing allowance. They cannot check that
-alignment on both sides of the crossing.
+Both nearby stretches follow the crossing. Correcting for seconds missing
+on 091a favors **B first**, reversing the unadjusted reading below. The
+margin is too small for the original timing allowance.
 
-## Why a single order matters
+## Correction after the 091a pressure step
+
+[@lazarevtill corrected #429](https://github.com/lazarevtill/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md#a-clock-that-is-11-seconds-off)
+on 21 December. On 091a, pressure and codas appear to skip the same seconds
+near 6432 s. The search-click list counts them. The depths in that list
+can agree with pressure simply because they were looked up using the same
+nominal times, about 11 s late. **Withdraw the inference from the +9.696 s
+margin to pressure order.** It applied a click offset to pressure. The
+within-tag calculation below checks the export, not this join.
+
+[Correction plan](https://github.com/weals-theater/whales2human/commit/89d2447c7eb22dbb69d22abf87435d46234d754c)
+after the original scores. All 452 windows are after the skip. A literal
+6432.4 s cut leaves a gap of .463 s. Checking the rounding after seeing
+that result places one additional click before the split and the next gap
+is 34.095 s, as in #429. No match changes side. Subtract 11.230 s from A
+after the skip, leaving the click matching intact. The local stretches
+still come only **after** the crossing. B must be first for a pressure
+offset ≤2000.500 s. Positive margins below clear that threshold. The last
+two columns also allow 50 ppm drift from the farther start on either tag.
+
+| Local windows | Original lag (s) | Adjusted lag (s) | Worst B margin (s) | With .1 s + drift | With 1 s + drift |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 169 | 2011.428–2011.431 | 2000.198–2000.201 | .299 | .184 | −.716 |
+| 15 | 2011.420–2011.428 | 2000.190–2000.198 | .302 | .179 | −.721 |
+
+All 184 go from A first to B first under the correction alone. All are
+unresolved at the original 1 s stress. The coda estimate 2000.202 gives a
+.298 s margin. Agreement after subtracting the difference between acoustic
+offsets cannot independently validate that difference.
+
+### Can depth alone supply such a precise correction?
+
+Give the starting lag 2011.470 s zero error. At least 10.970 s must be
+removed to guarantee B first. At or below 10.770 s A wins. The largest
+adjacent pressure jump in the specified interval is −4.109 m at index
+64324. Extrapolating 3 s lines across the step, with .7 s guards, yields
+−6.270 m at −.563 m/s, equivalent to **11.140 s**. An overestimate of
+more than **.170 s** could erase the B lead.
+
+Hide 112 samples in each intact 20 s block on that same tag. Of 2,015
+blocks, seven were near the real skip. Of 2,008 screened, 108 passed the
+predefined depth and ascent gates at the known seam. The final 41 samples
+formed no block. The estimator recovers 11.2 s exactly on a straight line.
+On real traces compare signed estimation error to the available margin.
+An underestimate, however poor, always passes this one-sided check.
+The last column instead tests absolute error ≤.26 s.
+
+| Fit | Half hours | Median signed / absolute error (s) | B margin survives | Ambiguous | Error large enough for A | Within .26 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Known seam | 15 | −.001 / 1.014 | 59/108 | 2 | 47 | 14 |
+| Same, −.6 ± .1 m/s | 11 | −.396 / 1.180 | 24/40 | 0 | 16 | 3 |
+| Largest fitted jump within .7 s | 17 | +.635 / 1.049 | 51/127 | 5 | 71 | 14 |
+
+**54.6% falls short of 95%.** Omitting each contributing half hour in
+turn gives 52.6–56.7%. The local search gives 11.224 s at index 64318
+and 38.6–41.6% across omissions. Both beat assigning zero missing time
+(11.2 s absolute error) on median error. But block 624 overestimates
+by 9.997 s at the fixed seam. Block 1385 returns an impossible −4.039 s
+even at −.599 m/s. We kept it as specified.
+
+Two separate implementations independently checked the pressure recovery
+and the acoustic windows respectively. These repeated blocks on one
+animal cannot give odds for the true order. A real loss may affect sensor
+filtering. Speed within the hidden stretch can differ from both endpoints.
+The result limits the precision claim from pressure alone. It leaves
+#429's evidence for a skip and the original failure to bracket intact.
+
+## Original checks before the correction
+
+### Why a single order matters
 
 On 1 April 2015, after shallow returns 141498 and 124069 on 091a/b, we
 rechecked the first samples at 30 m or deeper. The [S06](../../SOURCES.md#s06-depth-and-posture)
@@ -27,7 +96,7 @@ single-tag comparisons in [#488](https://github.com/DenisSergeevitch/whales2huma
 and the Norway range test in [#507](https://github.com/DenisSergeevitch/whales2human/pull/507).
 This is a retrospective timing audit of previously studied records.
 
-## How many distinct stretches?
+### How many distinct stretches?
 
 Rebuild #429's nine-click matches on [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
 A verifier noticed that my original prose omitted the input filter in #429's
@@ -90,7 +159,7 @@ remaining margin is +9.696 s locally. These allowances are stress tests.
 Source paths, echoes, duplicated detections or clock changes might violate
 them. Later evidence cannot be used to issue a forecast at the earlier return.
 
-## Do the depths belong with the matched times?
+### Do the depths belong with the matched times?
 
 [Added after the coverage result](../../experiments/nearby-search-depth.md).
 The 452 overlapping windows contain 580 distinct one-to-one pairs of click
