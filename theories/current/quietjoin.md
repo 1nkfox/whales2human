@@ -590,3 +590,84 @@ use a vertical array, and the [CETI birth study, Methods](https://pmc.ncbi.nlm.n
 reports one underwater hydrophone. Neither measurement supplies the
 missing simultaneous two-wearer credits. This search does not exclude
 unpublished records or future releases.
+
+## Could WhAM locate the March overlaps?
+
+**No complete match at the planned 150 µs tolerance.** We searched
+all 1,501 WhAM clips for the nine March overlaps that were a single
+wearer credit away from reciprocal labels. We cannot assign any of
+the disputed calls to FORK. The previous four reciprocal pairs and
+their scores stand.
+
+[Plan before the search](https://github.com/weals-theater/whales2human/commit/d5782b33910fb385d4aac85518c75030598ef1ee)
+· [Commands](../../experiments/README.md#march-overlap-audio-search)
+· [Clock locators](../../experiments/quietjoin_march_locators.py)
+· [Search code](../../experiments/quietjoin_march.py)
+
+### What the tags identify
+
+[Tønnesen et al. S196T](../../SOURCES.md#s196t-tag-inventory)
+list PINCHY (5560) and FORK (5151) on 31 March 2015 in
+[Table 1](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=5).
+In [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment),
+sw090a has the PINCHY wearer credit and sw090b has FORK. The wearer
+name alone cannot identify every caller. In the
+nine candidate pairs the disputed sw090b rows still have IDN 0.
+
+For example, S19A rows 2037/2038 are in sw090a001_5117, starting
+at 5138.6318 s on its deployment clock. Their other views, rows
+2322/2323 in sw090b001_3663, begin at 3688.8266 s on a different
+clock. The locator prints all 18 windows, recording names, coda IDs
+and bounds from the earliest start through the last annotated mark.
+These are search windows. A UTC conversion or audio file offset
+would require an additional clock map.
+
+The corresponding [Jacobs et al. S06 v2](../../SOURCES.md#s06-depth-and-posture)
+files sw15_090aprh10.mat and sw15_090bprh10.mat are available.
+Both passed [the sensor checksums](../../experiments/translator/sensors.sha256).
+They contain A, Aw, M, Mw, fs, head, p, pitch and roll at a sampling
+rate of 10 Hz. Neither file contains the acoustic waveforms. The
+[WhAM release](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+contains numbered WAV clips with no explicit link to these deployment
+times. Its [dataset card](https://huggingface.co/datasets/orrp/DSWP)
+describes a mixture of tag and hydrophone excerpts.
+
+### All marks on each receiver
+
+From each tag separately, pool and sort the marks of both overlapping
+calls. The 18 templates have 10 to 13 marks each. Scan all 2,634
+channels of [Paradise et al. S07](../../SOURCES.md#s07-wham-clips),
+including 438 at 120 kHz. Apply the T-81 bandpass and peak detector.
+Anchor the first mark to a detected peak and require a different,
+successively later peak for every other mark. Compare with reversing
+the whole template and with delaying the later call by 30 ms.
+Two independent timing checks agreed. One checks nearest peaks
+and assigns them forward, the other works backward using inclusive
+integer sample bounds. Both use the same detected peaks.
+
+At 150 µs there were zero target or decoy matches. No candidate
+remained to check on a second channel or against a neighboring call.
+The positive controls recovered [S01](../../SOURCES.md#s01-dominica-dialogues)
+rows 56 and 58 in clips 1258 and 1260 respectively on both channels
+within 1 ms of 0.5 s. These single-call controls cannot establish
+sensitivity to longer, overlapping calls.
+
+At **1 ms** the search becomes nonspecific. Each row counts unique
+files, channels and templates with a match, then the sum of
+template–channel–anchor matches. Files, channels and positions
+can represent the same sound many times.
+
+| Rate | Pattern | Files | Channels | Templates | Matches |
+| --- | --- | ---: | ---: | ---: | ---: |
+| All | Observed | 73 | 131 | 18 | 69,365 |
+| All | Reversed | 86 | 149 | 18 | 70,230 |
+| All | Delayed | 73 | 124 | 18 | 57,526 |
+| 120 kHz | Observed | 27 | 39 | 4 | 97 |
+| 120 kHz | Reversed | 36 | 54 | 6 | 169 |
+| 120 kHz | Delayed | 26 | 33 | 6 | 90 |
+
+The search cannot exclude a clipped excerpt, weak marks, echoes
+or different timing precision. To test these assignments we still
+need original tag channels tied to the two clocks and evidence
+about the speaker independent of the disputed labels. This source
+check adds no biological encounter or evidence of hearing.

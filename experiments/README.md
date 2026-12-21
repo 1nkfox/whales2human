@@ -4407,3 +4407,31 @@ Expect 329 links, 47 close pairs, 29 overlaps and five reciprocal
 overlaps before further exclusions. Four remain. No new date passes
 on timing alone. Allowing one flag edit gives an upper bound of one
 additional date after fixed exclusions. No edits are applied.
+
+## March overlap audio search
+
+[T-789 plan](quietjoin_march_plan.md) · [Report](../theories/current/quietjoin.md#could-wham-locate-the-march-overlaps)
+· [Clock locators](quietjoin_march_locators.py)
+
+Set S19A to the [retagged CSV](../SOURCES.md#s19a-retagged-deployment)
+and S01 to [sperm-whale-dialogues.csv](../SOURCES.md#s01-dominica-dialogues).
+WAV is the directory containing 1.wav through 1501.wav from
+[S07](../SOURCES.md#s07-wham-clips). Under D/S06 put
+sw15_090aprh10.mat and sw15_090bprh10.mat from
+[S06 v2](../SOURCES.md#s06-depth-and-posture), with the
+[pinned hashes](translator/sensors.sha256). Python 3.11+ with
+NumPy, SciPy, SoundFile and xlrd. Tested on Python 3.14.6 with
+NumPy 2.5.5, SciPy 1.18.1, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/quietjoin_march_locators.py "$S19A" "$D/S06"
+python3 -IB experiments/quietjoin_march.py "$S19A" "$S01" "$WAV"
+```
+
+The first command checks both sensor files at 10 Hz and prints
+nine deployment-clock windows per tag. The second verifies the
+WhAM digest, checks distinct-peak assignment and inclusive endpoints
+on synthetic cases, then scans all 2,634 channels. Expect both
+positive controls on both channels, zero complete 150 µs matches
+and 73, 86 and 73 matching files at 1 ms for the observed, reversed
+and delayed templates respectively. No manual audio assignments.
