@@ -97,3 +97,20 @@ row and summary unchanged. The opposite correction saved 0.6068152
 ms by date but lost 0.5930108 ms by case. Its ceiling was
 2.2166655 ms. An integer dynamic program independently recovered
 both bounds. Keep all settings for transfer.
+
+## Pulse diagnostic correction after transfer
+
+The primary result was +3.2076880 ms on 48 later cases, falling
+to −0.1507744 without sw103a, then −1.3109354 on 56 May cases.
+The initial later IPI subset at [49958b4a](https://github.com/vezmenov/whales2human/commit/49958b4a42a49bfadd5b1b4a1e91dd1bdc82a646)
+had 17 cases and +4.0085523 ms. That subset is invalid. Line 3121
+has 65535 in all three pulse fields. Our two readers both treated
+that missing value as a measurement. Require three positive values,
+none equal to 65535, as in [#388](../theories/failed/first-voice.md).
+Correct the IPI field only and compare all old and new predictions.
+
+All five sw103a updates used the maximum positive adjustment. Compare
+with applying a second copy of the previous wearer adjustment rather
+than using any A. This is a post hoc bias check. Also report the
+ceiling without sw103a, recut rotations there and report the offered
+gain in the raw number of milliseconds on each omitted date.

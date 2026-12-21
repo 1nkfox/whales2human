@@ -70,7 +70,8 @@ def records():
                     if dt <= 0:
                         break
                     times.append(times[-1]+dt)
-                spacing = median([Decimal(r[f'IPI{k}']) for k in [1, 2, 3]]) if len(times)>=3 else 0
+                pulses = [Decimal(r[f'IPI{k}']) for k in [1, 2, 3]] if len(times)>=3 else []
+                spacing = median(pulses) if pulses and all(0<x<65535 for x in pulses) else 0
                 m[r['REC']][i] = (times, r['Focal']=='1.0', float(spacing))
     if '--later' in sys.argv:
         hashes = Path(__file__).with_name('inputs.sha256').read_text().splitlines()

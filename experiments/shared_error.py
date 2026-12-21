@@ -100,7 +100,8 @@ def load(root, later):
                 if gap <= 0:
                     break
                 t.append(t[-1]+gap)
-            ipi = median(float(r['IPI'+str(k)]) for k in (1, 2, 3)) if len(t) >= 3 else 0
+            pulse = [float(r['IPI'+str(k)]) for k in (1, 2, 3)] if len(t) >= 3 else []
+            ipi = median(pulse) if pulse and min(pulse)>0 and 65535 not in pulse else 0
             records[day].append(Call(i, r['REC'], r['Whale'] == '1', t, ipi))
     if later:
         for line in Path(__file__).with_name('inputs.sha256').read_text().splitlines():
@@ -202,6 +203,8 @@ def report(label, rows, test=False):
     opposite = errors[3]-abs(base-shift-y)
     print('reverse', label, *(f'{x:.7f}' for x in
           (w@opposite, ceiling(-cue, y-base, w), gain.mean(), opposite.mean(), w@(errors[2]-errors[3]))))
+    repeat = abs(np.maximum(0, base+np.clip(own/4, -20, 20))-y)
+    print('repeat', label, f'{w@repeat:.7f}', f'{w@(repeat-errors[4]):.7f}', f'{gain.sum():.7f}')
     by = [sum(w[i]*gain[i] for i, r in enumerate(rows) if r[0] == d) for d in days]
     flips = sum(sum(i*j for i, j in zip(by, signs)) >= sum(by)-1e-10
                 for signs in product([-1, 1], repeat=len(days)))
@@ -250,7 +253,9 @@ def main(root, later):
         report(label+'-history', [r for r in rows if r[4]])
         for day in sorted({r[0] for r in rows}):
             report(day, [r for r in rows if r[0] == day])
-            report('omit-'+day, [r for r in rows if r[0] != day])
+            report('omit-'+day, [r for r in rows if r[0] != day], day == '103')
+            print('date-total', day, sum(abs(r[-1]-r[-3])-abs(r[-1]-r[-3]-np.clip(r[-2]/4, -20, 20))
+                                         for r in rows if r[0] == day))
 
 
 if __name__ == '__main__':
