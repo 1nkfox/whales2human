@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two stroke counts on one whale
+
+[T-700 plan](stroke-clock-plan.md) · [Report](../theories/failed/stroke-clock.md).
+Use the original [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` outside the checkout. [S164F](../SOURCES.md#s164f-double-deployments)
+documents assignment. Python 3.14.6, rdata 1.1.0, pandas 3.1.2,
+NumPy 2.5.5 and SciPy 1.18.1 tested. Both scripts check SHA-256.
+POSIXct warnings from rdata leave numeric seconds.
+
+```sh
+python3 -IB experiments/stroke_clock.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/stroke_clock_check.py "$D/Supplementary_data.Rdata"
+```
+
+Lower and upper offset bounds are 639 and 260 for 248, 43 and −280
+for 250. The independent linear programs agree on no feasible series
+and 0/18 and 0/38 feasible half-hour blocks.
