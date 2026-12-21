@@ -200,3 +200,17 @@ paths on three of four channels need not corroborate the fourth.
 Use this and simultaneous +1/+3/+7 shifts as diagnostic counts,
 without changing the original forecast results. No source
 promotion based on a single reference or a single date.
+
+## Post hoc audit of the periodic peaks
+
+The strong-detector outcome is on record in the full score log.
+Overlap has only two qualifying dates and both lose. Prior has
+144 outcomes and loses on equal dates. The weaker overlap and
+prior checks also lose. In 1995 two channels per cut have most
+successive strong peaks within 0.5 ms of 1/60 s. Shifting only
+the reference by a second leaves 24 scored overlaps in 1995,
+exactly the original count. This shift is near a multiple of
+that period. Check ±1.007, ±2.021 and ±3.043 s separately,
+rotating only channel one's detected peaks, on all three
+transfer dates yielding strong cases. Report counts only and
+keep the original unshifted estimates. No further fitting.
