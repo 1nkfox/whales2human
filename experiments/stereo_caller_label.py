@@ -1,9 +1,9 @@
 """Stereo direction label for callers on the S07 120 kHz clips, and a rescoring of the
 raw #737 and #548 excesses on that subset. Plan: experiments/stereo-caller-label-plan.md.
 
-A tag's two hydrophones hear a click with a delay set by the source direction. Two codas
-about a second apart whose delays differ clearly cannot come from one whale. The label uses
-no level, no Focal flag and no table IPI. Roles from the table are used only to define the
+A tag's two hydrophones hear a click with a delay set by the source direction. Within about
+a second, two codas whose delays differ clearly cannot come from one whale. The label uses
+no level, no Focal flag and no table IPI (it does use the annotated click times). Roles from the table are used only to define the
 published effects that are rescored.
 
 usage:
@@ -96,7 +96,7 @@ def clusters(codas, gap=30.0):
 
 
 def join_clips(codas):
-    """Sequence join of S19A lines 2-219 to clips 1204-1422 (no 1390), as in #PR-AUDIT."""
+    """Sequence join of S19A lines 2-219 to clips 1204-1422 (no 1390), as in #748."""
     sub = [c for c in codas if c["line"] in STEREO_LINES]
     recs = []
     for c in sorted(sub, key=lambda c: c["line"]):
