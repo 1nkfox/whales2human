@@ -77,3 +77,24 @@ Each wait with at least one eligible tick counts once in the mean.
   B anchor or target and ticks whose latest eligible A row within
   2 s is disputed. Sensitivity only, using complete row matches.
   Check removing a date from both training and scoring with refits.
+
+## After 604396bc
+
+Four-date loss 2.769336 versus full 2.776407 and own 2.769659.
+Three marked starts in 966 warning ticks against 15.105 expected
+under full. Three dates with warnings. B's local cue alone did better
+(2.763650). Gain over own misses .001. The .781 was itself informed
+by these dates via #465. No claim of a fully held-out rule.
+
+Keep the primary. Test three specific rivals in the independent
+reconstruction. First, condition on local warning. Report the four
+cross-tabulated warning states, apply the multiplier only on remote
+warnings absent locally, and refit the full baseline with local
+status as a predictor. Second, match at exactly the same elapsed
+tick, same wearer and same recording. Condition on a start among
+competing waits and compare the normalized full hazards before
+and after weighting. Third, remove all disputed B and recent A rows
+as planned and count how much is left under both challenges.
+Show the gain with a newly fitted warning coefficient using only
+other dates, and without the direction from the full-dataset refit.
+These diagnostics do not replace the threshold or the planned fit.
