@@ -25,3 +25,17 @@
    Start at 5 on odd, 6 on even. It now reproduces all 2,435 earlier
    predictions within 1e-9, including the 1,214 primary windows. No
    scorer change. Freeze both calculations here for the 2019 test.
+5. [Transfer freeze](https://github.com/artkruglov/whales2human/commit/35d0b6dd0287a0020d7f6729c4e00dfa9b4ba5a9).
+   The 1,423 primary windows gave a loss increase of .00156587 and
+   no pair improved. The zero diagnostic also lost (.00193906).
+   The complementary 1,436 windows gave a gain of .00221169. The
+   independent calculation matched all 2,859 forecasts. Retire the rule.
+6. **After transfer.** The sign changed when we started one minute
+   later. How much freedom does the arbitrary starting minute give?
+   Use only the saved predictions. Enumerate both starting choices
+   for each of the eight 2019 recipients, one choice per tag for its
+   entire deployment. Recompute the equal-pair gain and its maximum
+   over a common nonnegative weight. Report the full range, the number
+   with three improving pairs and the number reaching 1% at .10 and
+   at their best weight. Show the odd result without 259 and the mean
+   of both grid scores. No selection of a replacement grid or refit.
