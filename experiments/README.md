@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Steady stroke target
+
+[T-520 result](../theories/failed/steady-target.md) · [plan](steady-target.md)
+· [S160W credits and checksum](../SOURCES.md#s160w-norway-2019-paired-tags).
+Use Python 3.12.8 and uv from the repository root.
+
+```sh
+D=$(mktemp -d)
+uv venv --python 3.12.8 "$D/env"
+uv pip install --python "$D/env/bin/python" numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$D/env/bin/python" -I experiments/steady_target.py "$D/Supplementary_data.Rdata" --cases
+```
+
+The T-179 loader verifies bytes and 60-second intervals. POSIX class
+warnings are expected with numeric Unix seconds. No manual choices.
+Pair lines give N, successes, buzzes, buzz successes, history and updated
+errors, gain and updated misses. Each case gives pair, caller, A and B
+row names, buzz, outcome and both probabilities. Expect 662 cases,
+gain .001895 and 64 rotations at least as good.
