@@ -224,4 +224,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
 
+*Reviewed 2026-12-20 in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403). No discovery changed. [T-403](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/226 after five post hoc review fixes; 11/41 vs 94/228 after three; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
+
 *Reviewed 2026-12-20 in [#369](https://github.com/DenisSergeevitch/whales2human/pull/369). No discovery changed. In [the rare-coda turning test](theories/failed/rare-turn.md), after review, with every available sensor file and rarity counted as planned, click-count rarity gave no improvement over shuffled cues in forecasting the wearer's 20 s turning: gain −0.00815 on 44 later cases, beating 18% of placebo runs (earlier versions on 15 files: −0.00806 and +0.00057). [No reading of the plan](theories/failed/rare-turn.md#every-reading-of-the-plan) passes all four criteria.*
