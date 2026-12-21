@@ -14,3 +14,10 @@ the other trial's A gap. This breaks the pairing but swaps directions.
 As an attribution stress test, score all nine double credits and two
 neither credits by relative band power and report the nearest to a tie.
 These are diagnostics on one used window or date. No new confirmation.
+
+The best common fixed tempo gave 46.787 ms versus 44.639 for the
+two actual cues. But the two opening pairs look close to 2:1 and
+1:2. As a deliberately outcome-informed challenge, use only B:
+below 200 ms move 10% toward twice B's own gap, otherwise 10%
+toward half. Report the entire range of split points giving those
+choices. This cannot count as independent evidence for that rival.
