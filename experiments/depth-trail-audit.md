@@ -24,3 +24,17 @@ in [0, 0.1], choosing the smallest minimizer. This exhausts the
 piecewise linear objective. Carry that fitted weight unchanged to
 091 as a secondary sensitivity. Fit again omitting each development
 date to check dependence. Keep the planned 10% verdict.
+
+## Can a better choice of calls rescue the fixed step?
+
+Post hoc after reading all four date summaries in 05e85aee.
+Keep #798 selection, roles, history, target, horizon and 10% step.
+Allow hindsight to move the even flags anywhere on the same date,
+keeping their count. Minimize mean absolute error. Compare with
+history and the original 0.020 m development threshold, check each
+date omission and April separately. Also allow any number of flags
+to see what the count constraint costs. Report the largest update
+count that can strictly beat history per date. Verify by independent
+dynamic programming on the source replay. These bounds can rule
+out changing only which calls trigger at that frequency on this
+sample. They cannot validate a new forecast.
