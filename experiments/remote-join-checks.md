@@ -508,3 +508,20 @@ Figures from other pages, quoted with pinned links and line numbers. The derived
 | Holdout lag bins (O, E_own, O/E_own) | 0–0.2 s: 7, 6.88, 1.02; 0.2–0.5 s: 19, 8.80, 2.16; 0.5–1 s: 27, 12.46, 2.17 | [lines 81–83](https://github.com/Takexito/whales2human/blob/28335894da6c8dbdbe50eab38778edda45f5e80a/theories/current/may-wearer-join.md#L81-L83), same page |
 | T-1056, end-cue HR on these listeners | 0.44 (20 against 33.0); "Supported under the frozen rule, but fragile (post hoc)" | [`remote-shortage.md` line 5](https://github.com/lemonleks/whales2human/blob/ddb14255737ad7574f0eb36a98621d1be0609cbe/theories/current/remote-shortage.md#L5) at ddb14255 (head of #1056) |
 | T-129, CETI23 overlap against its uniform reference | 241 against 303.38, ratio .794 | [`role-free.md` line 129](https://github.com/DenisSergeevitch/whales2human/blob/9fd51e07215717dc339d3bd649c5a0ab28373ac2/theories/current/role-free.md#L129) at 9fd51e07 |
+
+## Addendum J1, written before running it: would missed overlapping codas reveal a joining excess?
+
+Remote annotators may miss codas that overlap another coda. A missed joiner would hide exactly the excess T-737 found on tags. T-1056's C2 and C3 detectors cannot see such codas, because they drop every pick inside an annotated span.
+
+- **Picks.** In the 16 recordings with a listener, use the same picks as T-1056's C2: the 2–24 kHz envelope with the ±2 ms running maximum, picks at least 30 ms apart, above the 10th percentile of the annotated clicks' peak levels in that recording.
+- **Overlap candidates.**
+  - Drop every pick within 3 ms of any annotated click, of any row. Keep the picks that fall inside some annotated row's span, from first click to last click plus 0.5 s.
+  - Group the kept picks with gaps of at most 0.7 s. A candidate is a group of 3–15 picks, at most 3 s long, whose first pick lies inside an annotated span.
+  - Compute each candidate's IPI with T-1056's estimator, using its picks as click times. It is listener-like if reliable (at least 4 picks, click agreement of at least 0.6) and within 0.05 ms of a listener centre in its recording.
+- **Printout.**
+  - Per recording: picks, candidates and listener-like candidates.
+  - For listener-like candidates: how many start within 1 s after the first click of a cue coda of that listener, and within 0.2 s.
+- **Insertion (reported only).**
+  - Add the listener-like candidates to their listener's timeline as own codas, with the same functions as T-1056's `--insert`, and refit T-737's model unchanged.
+  - Print events, O, E_own, HR with the profile interval, and p_upper over 499 rotations.
+  - Reading: if HR with insertion is at least 1.5, missed overlapping codas could hide a joining excess of the tag size, and the page says so. Otherwise the remote null survives this check.
