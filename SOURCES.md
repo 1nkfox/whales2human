@@ -195,7 +195,7 @@ May 20 and 23, 2018. [Input inventory](experiments/README.md#other-recordings) i
 
 [T-215](theories/failed/spectral-change.md) repeats the [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) timing links on the 20 May 2018 tag clips (sw140a 2, 3, 15, 16 and sw140b 19, 21, 26). [Input hashes](experiments/spectral-change.sha256) cover seven workbooks and seven mono FLAC files. We compare spectral changes across the first three marked clicks in each view. No separate dataset license identified in the public folders. Retrieve originals from the links above. No audio or workbooks included.
 
-[T-738](theories/current/own-cycle-2018.md) fits T-465's own-cycle hazard model to the first worksheets of the 19 clips with focal labels. It uses sw140b 7, 8, 19, 21, 26, 28, 30, 31, 33, 36 and 38 only to flag codas credited on both 20 May tags. Hashes come from [inputs.sha256](experiments/inputs.sha256) and [sensor-shape.sha256](experiments/sensor-shape.sha256). We use click times, focal flags and the IPI column. No workbooks included.
+[T-738](theories/current/own-cycle-2018.md) reproduces [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) on the same inputs. It fits T-465's own-cycle hazard model to the first worksheets of the 19 clips with focal labels, and uses sw140b 7, 8, 19, 21, 26, 28, 30, 31, 33, 36 and 38 only to flag codas credited on both 20 May tags. Hashes come from [inputs.sha256](experiments/inputs.sha256) and [sensor-shape.sha256](experiments/sensor-shape.sha256). We use click times, focal flags and the IPI column. No workbooks included.
 
 ## S05 Birth encounter
 
