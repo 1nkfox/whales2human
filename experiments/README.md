@@ -2800,6 +2800,44 @@ Outcomes and four forecasts agreed within 10⁻¹² at printed precision.
 The attachment replay matched the original detailed output byte for
 byte. These checks use the same recordings. The commands above run
 the published analysis.
+## Turn length
+
+[Plan](turn-length-plan.md) · [analysis](turn_length.py) · [independent recount](turn_length_check.py) · [result](../theories/failed/turn-length.md).
+Use the [S01 dialogues](#start-with-one-file) and the [S05](#other-recordings)
+Haifa CSV under the same external `D`. Both are SHA-256 checked. Standard
+library only. Tested with Python 3.12.3. The shuffle control and bootstraps take about 20 s.
+
+```sh
+python3 -I experiments/turn_length.py "$D" --sensitivity
+python3 -I experiments/turn_length.py "$D" --details
+python3 -I experiments/turn_length_check.py "$D"
+python3 -I experiments/turn_length_labels.py "$D"   # post hoc label audit, also needs S19A
+```
+
+Expect 1,641 development candidates = 686 retained + 955 excluded
+(audit: 0 earlier closed B runs skipped for still calling at `t0`; the same on S05),
+date-mean saving −0.00077 (2/7 positive), shuffle p 0.9151, dominant
+date dropped −0.00327, future placebo +0.00038 against cue −0.00082 on 641,
+date-cluster bootstrap interval −0.0707 to +0.3211 and date-then-segment
+−0.1031 to +0.3467 (post hoc; the earlier version's segment bootstrap,
+−0.0618 to +0.1572, is still printed and labelled as the earlier version). S05 gives 3,022 = 909 + 2,113,
+segment-mean −0.00246 (0/17), with 906 of 909 A runs a single coda.
+The recount prints the same counts and savings. Each `trial` line gives
+date, segment, B's first S01 row (one-based with header), A and B roles,
+B's previous run, A's run, B's run, local mean, codas ended in the last
+60 s, A's next run (placebo, `None` if absent), both predictions and the
+squared-error saving. No manual decisions.
+
+The post hoc [label audit](turn_length_labels.py) (added in review of PR #161,
+not in the plan, changes no score) also reads the SHA-256-checked
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV under
+`D/S19A/`. Expect 43 of 2,491 development codas credited to two different
+wearers on simultaneous tags (35 on 2014-04-29, 8 on 2015-03-31), including
+rows 2092 and 2093 (own IDN 5560, sw090b001_3840 IDN 5151), and 3 of 686
+retained targets touching them (all 2015-03-31). It then applies the
+[#159](https://github.com/DenisSergeevitch/whales2human/pull/159) overlap rule
+to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
+recordings (3,969 label 1), 0 mismatches.
 
 ## Time to the next buzz
 
