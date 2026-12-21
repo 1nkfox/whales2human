@@ -61,3 +61,20 @@ interval carried across the boundary from a fresh regular start.
 A continuous encounter interval is never proof of continuous
 clicking. An independent calculation should recover the scored
 hours and risks. Pin inputs and give commands and counts.
+
+## Inventory check before aligning
+
+[#441](https://github.com/DenisSergeevitch/whales2human/pull/441).
+8,143 unique whole UTC hours on 89 drifters per category.
+7,975 per table report pctEff = 1. The combined table has
+five duplicated keys. Use the single-category inputs. Round
+event endpoints to milliseconds to handle floating point
+jitter. Require the exact three UTC hour keys. Exclude from
+training every triple sharing even one UTC date with any test
+triple. Use UTC hour of the middle row for the half-day split.
+For rotations use the mean score saving over all eligible
+test decisions to retain shifts with no flags. Shift flags
+in the chronologically ordered list of full unmasked hours
+within each deployment, including zero and wrapping across
+gaps. Time reversal uses a separate fit. Report the first slow
+onset in each shared hour and any overlap as separate checks.
