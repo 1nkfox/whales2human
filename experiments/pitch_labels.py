@@ -135,10 +135,11 @@ def bounds(rows, lab, diff):
             change = (cue[:, te] - projection @ z[te].T)*beta[:, None]
             gains[ix] = (residual[te]**2 - (residual[te]-change)**2).mean(1)
         by_day.append(gains)
-        print(day, "gain range", min(gains), max(gains), "positive", (gains > 0).sum())
+        print(day, "gain range", f"{min(gains):+.6f} {max(gains):+.6f}",
+              "positive", (gains > 0).sum())
     means = np.mean(by_day, axis=0)
     wins = (np.array(by_day) > 0).sum(axis=0)
-    print("all resolutions", n, "range", min(means), max(means),
+    print("all resolutions", n, "range", f"{min(means):+.6f} {max(means):+.6f}",
           "positive", (means > 0).sum(), "dates won", Counter(map(int, wins)))
     # Direct full-design refits at both endpoints and both extremes.
     for j in (0, n-1, means.argmin(), means.argmax()):
@@ -266,8 +267,9 @@ def timing(root, rows, details):
                     pa[i], pa[i]-pa[i-100], *c["x"][6:8], *counts]
         return dict(c, x=features, y2=abs(qb[j+50]-qb[j]))
 
-    earlier, marked, clear, residuals = [], [], [], []
+    earlier, mapped, marked, clear, residuals = [], [], [], [], []
     lost, missing = Counter(), Counter()
+    sample_steps, starts = Counter(), defaultdict(list)
     release = {"119a": 33470, "119b": 31620, "078a": 35600, "090b": 32485}
     buffered = []
     for c in rows:
@@ -275,6 +277,7 @@ def timing(root, rows, details):
         a = calls[c["row"]]
         off = offsets[x, y]
         tb = a.end + off
+        starts[y].append(parent.index(sens[y][2], tb))
         if a.end >= release.get(x, np.inf)-30 or tb+5 >= release.get(y, np.inf)-30:
             buffered.append(a.row)
         check = rebuild(c, a.end, tb)
@@ -301,7 +304,9 @@ def timing(root, rows, details):
         if isinstance(new, str):
             missing[new] += 1
             continue
+        mapped.append(c)
         marked.append(new)
+        sample_steps[parent.index(10, b.end) - parent.index(10, tb)] += 1
         residuals.append(b.end-tb)
         other = [t for w in codas[y] if w != b for t in clicks(w)]
         competing = any(abs(t-s) <= .010 for s in clicks(b) for t in other)
@@ -311,6 +316,8 @@ def timing(root, rows, details):
             print("linked rows A B", a.row, b.row, "end residual (s)", f"{b.end-tb:+.7f}",
                   "competing mark", competing)
     print("W02 buffer crossings", buffered)
+    print("B windows overlapping a previous B outcome",
+          sum((np.diff(sorted(times)) < 50).sum() for times in starts.values()))
     print("earlier exclusions", lost, "second-view exclusions", missing)
     keep = set(map(key, earlier))
     compare([c for c in rows if key(c) in keep], "now")
@@ -318,7 +325,9 @@ def timing(root, rows, details):
     if residuals:
         print("marked minus mapped end seconds min/median/max", min(residuals),
               np.median(residuals), max(residuals))
+    print("B index changes", sample_steps)
     print("second-view disagreements", [c["row"] for c in marked if c["cue"] != c["auto"]])
+    compare(mapped, "second-view-mapped")
     compare(marked, "second-view", details=details)
     compare(clear, "no-competing-mark")
 
