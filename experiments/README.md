@@ -1315,6 +1315,17 @@ separation and observed gap at the opposite end of the array.
 Expect 72 pairs, four close forecasts at 26.455 ms MAE before and
 after shifting, 26/30 wider forecasts scored. Zero pairs on the other
 dates or with reversed channels.
+## Matched replies
+
+[The matched-reply test](../theories/failed/matched-reply.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. It needs only the Python 3.11+ standard library and checks the launch hashes. The [plan](continuation-plan.md) was committed before scoring.
+
+```sh
+python3 -I experiments/continuation.py "$D" --transfer
+python3 -I experiments/continuation.py "$D" --count-only --transfer
+python3 -I experiments/continuation_s05_labels.py "$D"
+```
+
+Expect 466 development opportunities: 192/243 continuations after a match vs 180/223 after a mismatch, with a stratified difference of −0.0512. The mean leave-one-date-out gain is −0.00583 bits (2/5 dates positive). Placebo subset 243: real +0.01229 vs placebo +0.01009. The `omit-date refit` lines drop each scored date from the data and rerun leave-one-date-out: primary −0.00438 without 2015-03-02 (3/4 positive) and −0.00413 to −0.00867 without any other date; placebo subset without 2015-03-02 real −0.01456, placebo −0.04717. The earlier version printed `omit-one` values (−0.00065 without 2015-03-02) that only removed that date's test score while keeping it in training. With `--transfer`, S05 gives 856 opportunities (339/515 vs 202/341), gain −0.00073 bits, pooled difference +0.0659 and a risk difference stratified by segment (`Recording`) of +0.0332. The earlier version of the script stratified S05 by its single date, so its `MH risk difference` line printed the pooled +0.0659; the +0.033 by segment on the result page was not reproduced by the documented command until this correction. The later S01 dates give 116 (68/74 vs 36/42), gain −0.00233. Post hoc, after review: no source documents exhaustive annotation of B, so `coverage bounds` lines treat `y = 0` as unknown. Development: unknown 51 + 43, stratified −0.0512 if unannotated = silent, worst-case bounds −0.2287 to +0.1775, sign reversed by a 6.2 % relative annotation shortfall in the match arm. S05 by segment: +0.0332, bounds −0.3539 to +0.3870, 5.2 %. Later dates: +0.0458, bounds −0.0990 to +0.1448, 8.9 %. With `--count-only`: development −0.0430, −0.2260 to +0.1830, 5.3 %. The frozen-rule numbers above assume unannotated = silent. `--details` prints one `op` line per opportunity: date, recording, row of A's coda (with the header), match, placebo match and whether B continued. A separate SQLite recount reproduced all 466 development rows and both transfer tables. No manual steps. **Correction after the plan (review):** S05 `SegmentWhale` labels are overlap order, not callers ([#159](https://github.com/DenisSergeevitch/whales2human/pull/159), [#149](https://github.com/DenisSergeevitch/whales2human/pull/149), [#167](https://github.com/DenisSergeevitch/whales2human/pull/167)). In all 856 S05 opportunities B is label 2 or higher and its coda overlapped (or, in one case, tied at 1 ns with) an earlier coda; A is label 1 in 855. The S05 lines (339/515 vs 202/341, +0.0659, +0.0332, −0.3539 to +0.3870, −0.00073 bits) therefore do not measure continuation and are withdrawn as recipient evidence. The command still prints them; read them as an annotation check only. The post hoc `continuation_s05_labels.py` line should read `n 856`, `B label >= 2` 856, `A label 1` 855 and 856 with B starting while an earlier coda was active (1 ns ties). See [Why S05 was withdrawn](../theories/failed/matched-reply.md#why-s05-was-withdrawn-correction-after-the-plan).
 
 ## Sparring tempo
 
@@ -1632,6 +1643,46 @@ and squared error saved. An independent forward search from each A
 minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
+
+## First voice
+
+[Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment).
+From the repository root with Python 3.14.8 and D set to an empty
+external directory. Leave both source files and logs there.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/first_voice.py "$D" > "$D/dev.log"
+"$P" -I experiments/first_voice.py "$D" --later > "$D/later.log"
+"$P" -I experiments/first_voice_check.py "$D" "$D/dev.log" "$D/later.log"
+"$P" -I experiments/first_voice.py "$D" --audit-clocks
+curl -fLsS --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/sperm-whale-dialogues.csv"
+"$P" -I experiments/first_voice_gaps.py "$D"
+"$P" -I experiments/first_voice.py "$D" --recover > "$D/positive.log"
+"$P" -I experiments/first_voice.py "$D" --recover --later > "$D/positive-later.log"
+"$P" -I experiments/first_voice_check.py "$D" "$D/positive.log" "$D/positive-later.log" --recover
+grep -v '^trial ' "$D/dev.log" "$D/later.log"
+```
+
+Expect 184 known and five unknown development cases in the original
+audit. Main decisions give 45 development and 13 later. Trial rows
+give date, CSV lines for A, W and C, different flag, target line
+(zero for no marked start with later follow-up) and timing forecast.
+The three errors compare timing, adjusted and opposite. The second
+reader gives hits and totals for similar then different, date-adjusted
+difference and six errors for timing, adjustment, always subtract,
+always add, .5 and .5 with adjustment. It verifies all 58 first
+choices and checks that line 396 excludes its whole recording.
+The optional positive-gap sensitivity also needs S01 dialogues.
+Expect 3,930 count-complete rows and a second check of 83 and 16
+predictions. All source line numbers count the header as one.
 
 ## Calf stay
 
@@ -3979,6 +4030,45 @@ next A/B/C, projection sign (+1 raises B), count probability, adjusted
 probability, onset lag, lead from click two, pause from A's end, prior
 B's end minus click two, group S/R/W and squared-error gain. Time
 differences are integer nanoseconds. Negative gain marks a worse update.
+
+## Next role agreement
+
+[Second-click forecast](../theories/failed/return-at-two.md) · [forecast plan](return-at-two-plan.md) · [recorder comparison](../theories/failed/next-role-agreement.md) · [audit plan](next-role-agreement-plan.md) · [post hoc checks](next-role-agreement-checks.md). Python 3.11+ standard library, tested on Python 3.14.6. Use the original [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment) files. All four programs verify SHA-256 before scoring.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A.csv"
+python3 -I experiments/return_at_two.py "$D/S01.csv" "$D/S19A.csv" --cases
+python3 -I experiments/return_at_two_check.py "$D/S01.csv" "$D/S19A.csv" --cases
+python3 -I experiments/next_role_agreement.py "$D/S01.csv" "$D/S19A.csv" --cases --diagnostics
+python3 -I experiments/next_role_recount.py "$D/S01.csv" "$D/S19A.csv" --diagnostics
+```
+
+The first two commands after downloading score the next role. Expect history → cue Brier .230754 → .231428 over 1,384 cases, and .262224 → .264149 on 44 more. Eighty forecasts can be scored on both recorders, with 74 agreeing B targets. The primary program prints each tag, current A, prior A, latest B and successor lines, outcome, cue sign, clean flag, rotated sign, count/history/cue probabilities and gain. The independent check prints the same locators, outcome and sign followed by the pace sign, clean flag, history and cue probabilities and gain. See the report for exclusions and date deletion.
+
+The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
+
+## Fixed starts
+
+[T-294](../theories/failed/fixed-starts.md) holds the timing of every
+start fixed while varying coda lengths. Use Python 3.12.16 with
+the standard library and the [S01](../SOURCES.md#s01-dominica-dialogues)
+file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --check
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 290,922 legal permutations in the 148 small groups. Each
+`anchor` line gives REC, original line including header, observed,
+expected, minimum and maximum after counts. Summary columns give
+view, anchors, variable after counts, after observed and expected,
+then inside observed and expected. Of 2,491 anchors, 531 can change
+their after count. The equal-date result is 9.049374 vs 9.365735
+per 100 (lower tail .2268). See the [plan](fixed-starts-plan.md)
+and [post hoc checks](fixed-starts-checks.md).
 ## Rare coda and turning
 
 T-369 tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for all 22 annotated tags in `$D/S06`: 106a, 106b, 114a, 114b, 119a, 119b, 061b, 078a, 078b, 078c, 085a, 090a, 090b, 091a, 091b, 097a, 100a, 100b, 115b, 133a, 133b and 134a (`sw16_133bprh13.mat` and `sw16_134aprh13.mat` are 12.5 Hz). Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256), [paired-opening.sha256](paired-opening.sha256) or [rare-turn.sha256](rare-turn.sha256) (114a, pinned from its [S2D](../SOURCES.md#s2d-dive-eligibility) record). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
