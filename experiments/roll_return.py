@@ -179,7 +179,7 @@ def ridge(x, y, w, test):
     return w@y + ((test-center)/sd) @ fit, fit[-1]
 
 
-def score(rows, mode="forward"):
+def score(rows, mode="forward", per_case=False):
     windows = [r.reverse if mode == "reverse" else r.forward for r in rows]
     x = np.array([v[0] for v in windows])
     y = np.array([v[1] for v in windows])
@@ -193,6 +193,8 @@ def score(rows, mode="forward"):
             flag[here] = np.roll(flag[here], 1)
     full = np.column_stack([x, flag])
     weights = np.array([1/counts[tag] for tag in dates])
+    if per_case:
+        weights[:] = 1
     forecasts = np.column_stack([x[:, 1], np.zeros((len(y), 2))])
     slopes = {}
     for animal in sorted(set(wearer)):
@@ -205,15 +207,19 @@ def score(rows, mode="forward"):
     return by_day, slopes, y, forecasts
 
 
-def report(name, rows, mode="forward", details=None):
-    daily, slopes, y, pred = score(rows, mode)
+def report(name, rows, mode="forward", details=None, per_case=False):
+    daily, slopes, y, pred = score(rows, mode, per_case)
     exposure = Counter(r.tag for r in rows if r.flag)
     counts = Counter(r.tag for r in rows)
     mixed = sum(0 < exposure[t] < counts[t] for t in daily)
-    errors = np.mean(list(daily.values()), axis=0)
+    errors = np.average(list(daily.values()), axis=0,
+                        weights=[counts[t] for t in daily] if per_case else None)
     print(name, len(rows), sum(exposure.values()), len(daily), mixed, "MSE",
           *np.round(errors, 9), "gain", round(errors[1]-errors[2], 9),
           "positive slopes", sum(b > 0 for b in slopes.values()), "/", len(slopes))
+    if name == "before":
+        for tag, v in daily.items():
+            print("before-date", tag, "gain", round(v[1]-v[2], 9))
     if name != "primary":
         return
     blocks = Counter()
@@ -234,7 +240,68 @@ def report(name, rows, mode="forward", details=None):
                                  v, p, h, a, (v-h)**2-(v-a)**2])
 
 
-def main(root, details):
+def crosscheck(path, rows, calls):
+    by_tag = defaultdict(list)
+    with checked(path, "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2").open(
+            newline="", encoding="utf-8-sig") as f:
+        for v in csv.DictReader(f):
+            by_tag[v["REC"][2:6]].append(v)
+    index = defaultdict(list)
+    for tag, group in by_tag.items():
+        for j, v in enumerate(sorted(group, key=lambda v: D(v["TsTo"]))):
+            index[tag, D(v["TsTo"])].append((j, v))
+    matches, seen, kept = {}, Counter(), []
+    for line, c in calls.items():
+        found = index[c.rec[2:6], c.start]
+        if len(found) != 1:
+            seen["no unique onset"] += 1
+            continue
+        j, v = found[0]
+        gaps = tuple(D(v[f"ICI{k}"]) for k in range(1, int(v["nClicks"])))
+        ok = gaps == c.gaps and c.role == v["Whale"]
+        matches[line] = j, v["REC"], ok
+        seen["identical" if ok else "different"] += 1
+    for case in rows:
+        if case.a in matches and case.b in matches:
+            i, f, a = matches[case.a]
+            j, g, b = matches[case.b]
+            seen["both starts"] += 1
+            seen["cross REC"] += int(f != g)
+            if f == g and a and b and i+1 == j:
+                kept.append(case)
+    print("S01 checks", dict(seen))
+    return kept
+
+
+def later(root, rows, s01):
+    print("exploratory diagnostics")
+    raw = read(root)
+    lines = {i for r in rows for i in (r.a, r.b)}
+    calls = {c.line: c for seq in raw.values() for c in seq if c.line in lines}
+    print("distinct clicks", sum(c.n for c in calls.values()), "REC", len({c.rec for c in calls.values()}))
+    tiny = {i for i, c in calls.items() if min(c.gaps)*120000 < 1}
+    print("short-gap rows", sorted(tiny))
+    own = [r for r in rows if any(c.focal == 1 and calls[r.b].start < c.start <=
+                                  calls[r.b].start+sum(calls[r.b].gaps) for c in raw[r.tag])]
+    print("wearer starts during B", len(own), "high", sum(r.flag for r in own))
+    print("exact ties", sum(abs(calls[r.a].ipi-calls[r.b].ipi) == D(".05") for r in rows))
+    levels = defaultdict(set)
+    for r in rows:
+        levels[r.tag].add(r.flag)
+    groups = {"no-tiny": [r for r in rows if r.a not in tiny and r.b not in tiny],
+              "mixed": [r for r in rows if len(levels[r.tag]) == 2]}
+    if s01:
+        groups["agreement"] = crosscheck(s01, rows, calls)
+    for name, sample in groups.items():
+        report(name, sample)
+        report(name+"-before", sample, "reverse")
+    report("equal-cases", rows, per_case=True)
+    report("equal-cases-before", rows, "reverse", per_case=True)
+    for t in TAGS:
+        report("before-omit-"+t, [r for r in rows if r.tag != t], "reverse")
+
+
+def main(root, details, s01):
     raw = collect(root)
     rows = [r for r in raw if r.floor]
     print("primary codas", len({i for r in rows for i in (r.a, r.b)}))
@@ -251,9 +318,13 @@ def main(root, details):
         report(f"clock{s}", [r for r in collect(root, s) if r.floor])
 
 
+    later(root, rows, s01)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", type=Path, help="new TSV for primary row errors")
+    parser.add_argument("--s01", type=Path, help="optional S01 dialogue CSV for the boundary check")
     args = parser.parse_args()
-    main(args.root, args.details)
+    main(args.root, args.details, args.s01)
