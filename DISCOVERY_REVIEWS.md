@@ -192,4 +192,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#230](https://github.com/DenisSergeevitch/whales2human/pull/230). No discovery changed. Both [three-click forecasts](theories/failed/approach-three.md) missed the development target and lost on both May dates.*
 
+*Reviewed 2026-12-20 in [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332). No discovery changed. The [recipient check](theories/current/calf-stay.md) ties the opening with prior movement and depth. W02 measures the caller.*
+
 *Reviewed 2026-12-20 in [#309](https://github.com/DenisSergeevitch/whales2human/pull/309). No discovery changed. The [signed turn forecast](theories/failed/turn-sign.md) missed by 9.305° against 7.771° for holding course.*
