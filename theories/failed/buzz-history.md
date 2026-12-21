@@ -1,4 +1,4 @@
-# Should we raise the chance of one feeding buzz ending when another ends?
+# T-471 · Should we raise the chance of one feeding buzz ending when another ends?
 
 **The update hurt on both deployments with enough examples.** Even
 in hindsight, the best fraction of the remaining probability to add
@@ -15,7 +15,7 @@ we must also score ties and unmatched decisions. A whale may already
 be changing its pace or vertical movement during a pursuit.
 
 We knew those comparisons before the [plan](../../experiments/buzz-history-plan.md)
-at `224b4f2a`. This is exploratory reuse of three deployments, with
+at [224b4f2a](https://github.com/embriodead/whales2human/commit/224b4f2a6325600eb986d2f55b3e9b1ce385e02e). This is exploratory reuse of three deployments, with
 the two 2017 overnights kept whole. It supplies no new encounters.
 
 ## Forecast at the second whale's tag
