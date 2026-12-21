@@ -49,3 +49,39 @@ require audio on both. Test an emission proxy only.
    retreat or lose the final motion requirement. Earlier slowing or
    shared prey can explain an association. This is a plot reanalysis,
    never a recovery of the original pressure sensor files.
+
+## After scoring the four dates
+
+[First plan](https://github.com/lazarevtill/whales2human/commit/216c6fefe994847c94b1e95a9f56ef8cd3dbfc41).
+The 3 s analysis gave 31 turns in 499 decisions, five informative
+matches and a ceiling of seven. The 6.1 s comparison gave 35 in 820
+and seven informative matches. Can a forecast use the unmatched
+minutes without relying on that selective coverage?
+
+- Hold out each entire 2019 date in turn. Use the original history
+  models, fixed penalty and odds multiplier. Add absolute 15 s / 60 s
+  progress at t and signed progress over the final 15 s at t−180
+  (metres / 10, positive along current travel), plus signed full
+  minute change there (/100) to both histories. Fit the observed
+  turn label, never the net proxy. Score equal recipient means within
+  date and date means equally. Compare own history, both histories
+  and both plus the mark. Require 20 turns, two dates with marked
+  turns, and both classes in training. Worse than either history
+  defeats that forecast with support. A candidate needs .001 saving
+  over each, positive after deleting each date, better than 95% of
+  1,999 within-hour rotations and agreement for the black line alone
+  at 6.1 s. Report per-date losses, misses, and repeat with prior
+  travel required. Selection depends on continued clicking, so any
+  gain on the 3 s sample alone is suspect.
+- As an earlier-period check, try pages 94/110 and 132/148 against
+  S148M, using S101T baseline cutoffs as the initial zero on these
+  relative axes. If that fails, find the offset using only the first
+  half of each curve by minimum absolute error over ±2 h at integer
+  seconds, ≥60 matching minutes and ≥80% coverage of the half.
+  Require second half ≥30 matches, median ≤5 m, 90th percentile
+  ≤15 m and next best offset >60 s away at least 10 m worse on
+  the first half. Stop on unresolved clocks. Keep 2017 separate,
+  use all four 2019 dates as training and the same scoring rule if
+  eligible. Never call previously examined encounters replication.
+- Independently extract curves, check turn labels and solve forecast
+  equations separately. Report disagreements. Preserve earlier scores.
