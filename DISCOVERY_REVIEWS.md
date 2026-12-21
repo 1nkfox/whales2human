@@ -172,4 +172,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
 
+*Reviewed 2026-12-20 in [#83](https://github.com/DenisSergeevitch/whales2human/pull/83). No discovery changed. The [S07 audit](theories/failed/waveforms.md) found identical audio in parts of 793 of 1,501 files. Keep linked files together in training and test splits. The groups do not establish independent encounters.*
+
 *Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
