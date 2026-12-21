@@ -119,3 +119,13 @@ same B. Check sensitivity once by keeping the earliest per recipient,
 then the next at least 50 samples after the last kept start, refitting
 on this subset. This removes overlap of targets, not shared histories.
 Treat any change as dependence on sampling, with no new decision.
+
+The earliest set retained 116 cases and gave −2.260069 by hand but
++5.437691 automatically (3/4 dates, including +20.595265 on seven
+April 2014 calls). Challenge this exploratory exception. Repeat paired
+shifts and omit 29 April 2014 with refitting. Count maximum-size
+nonoverlapping sets by dynamic programming within recipient. Sample
+999 uniformly with replacement (Python Random, seed 20261221), refit
+and report the distribution of both scores and dates won. This uses
+future times to check selection and estimates no biological probability.
+No picking a subset or changing the original verdict.
