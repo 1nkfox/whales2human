@@ -4229,3 +4229,68 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-787 First-click frequency balance
+
+[Result](../theories/failed/focal-band.md) · [Plan](focal-band-plan.md)
+· [Scorer](focal_band.py) · [Separate recount](focal_band_check.py).
+Run from the checkout on Python 3.12 (tested on 3.12.16). Use an
+external `D`. The manual step is retrieving the [S04](../SOURCES.md#s04-may-recordings)
+[27 named worksheets](#other-recordings) and same-stem mono FLACs in
+`$D/S04` from the team's two folders. Omit sw140b 19, 21 and 26 as
+duplicate views. The scorer verifies [these hashes](inputs.sha256) and
+[the audio hashes](may-audio.sha256). No manual relabeling.
+
+Fetch the [S19A](../SOURCES.md#s19a-retagged-deployment) table and the
+[S07](../SOURCES.md#s07-wham-clips) stereo block if missing. The scorer
+checks the table hash and SHA-256 of the concatenated binary SHA-256
+digests of the WAVs in number order, including unmatched 1390.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S04" "$D/S07"
+curl -fLsS --retry 3 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+rev=a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1204 1422); do
+  curl -fLsS --retry 3 "https://huggingface.co/datasets/orrp/DSWP/resolve/$rev/$i.wav" -o "$D/S07/$i.wav" || break
+done
+```
+
+```sh
+python3.12 -m venv "$D/focal-env"
+P="$D/focal-env/bin/python"
+"$P" -m pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.13.1 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/focal_band.py "$D" --details > "$D/focal.txt"
+"$P" -I experiments/focal_band_check.py "$D" "$D/focal.txt"
+"$P" -I experiments/focal_band.py "$D" --strict
+```
+
+Expect 610 decisions in 27 recording segments on three reused dates,
+.778203 vs .773432 bits (level vs adding frequency balance), 19/66
+label and 28/59 delay wins for the higher ratio. On 81 returns, expect
+37.648716 vs 25.544069 ms (combined vs repeating). The report includes
+a refit dropping the largest segment. `--strict` removes 31 uncertain
+March links before fitting and leaves 69 returns (39.333 vs 30.112 ms).
+
+- Use sheet 1 arrival columns from column 5, and S19A lines 2–219.
+  Match each March clip by sample count within two samples of
+  120,000 × (1 + Duration). Check agreement with
+  [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)'s
+  sequence join. The first mark is at 0.5 s. Sum positive gap fields
+  for later marks. Neither order nor duration is a feature.
+- `--details` reports each `click` by sheet or REC and source row
+  (header = 1), WAV number (0 in May), flag, features, four wearer
+  probabilities and losses. Order is level, level plus ratio, ratio
+  alone, level plus earlier ratio. Classify as focal from .5 upward.
+  `label` and `delay` show both rows, signed advantage of row one
+  (focal flag difference or reduction in delay SD in samples) and wins
+  for the higher ratio, higher RMS and earlier ratio. `return` lists
+  all three rows, two decisions to move and five absolute errors
+  (combined, repeat, always move, level, rotated).
+- Codex wrote both implementations. The recount reads the marks again,
+  uses the sequence join, direct Fourier sums, separate lag fits,
+  Newton steps and a distance matrix. Expect `recount agrees` for
+  all 610 primary feature vectors and two main probabilities, 125
+  pair decisions and 81 returns. This checks computation on the same
+  recordings. No independent human caller validation.
