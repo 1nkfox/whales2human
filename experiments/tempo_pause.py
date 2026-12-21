@@ -50,6 +50,9 @@ def read(root, source):
                              velocity=number(r['pre_buzz_vertical_velocity_m_s' if old else
                                                'pre_buzz_vertical_speed_mps']),
                              ramp=math.log1p(number(r['ramp_up_duration_s'])),
+                             speed=math.log(number(r['avg_speed_3d_m_s' if old else 'speed_3d_mps'])),
+                             adaptive=math.log(number(r['pitch_adaptive_speed_3d_m_s' if old
+                                                        else 'speed_3d_mps'])),
                              average=math.log((int(r['n_clicks'])-1)/duration)))
     for r in data:
         dive, k = r['dive'], r['k']
@@ -213,6 +216,31 @@ def run(train, test, label, features, details):
                         *losses['base'][i],*losses['full'][i]])
 
 
+def rivals(train, test):
+    # Post hoc. Keep all original forecasts fixed, add separate diagnostic fits.
+    def compare(a, b, label, features):
+        w = weights(b)
+        y = np.log1p(column(b,'pause'))
+        base = fit(a,features)
+        full = fit(a,features+('rate',))
+        pred = [model.predict(b)[:,0] for model in (base,full)]
+        err = np.array([(v-y)**2 for v in pred])
+        diff = err[0]-err[1]
+        print('rival',label,len(a),len(b),'base, full, gain, pooled gain, slope',
+              fmt([*(err @ w), w @ diff, diff.mean(),full.slope[-1,0]]))
+
+    for speed in ('speed','adaptive'):
+        cols = BASE+('ramp',speed)
+        a,b = (eligible(rows,cols) for rows in (train,test))
+        compare(a,b,speed+' subset',BASE)
+        compare(a,b,speed+' context',cols)
+    a,b = (eligible(rows,MODELS['prior']) for rows in (train,test))
+    compare(a,b,'forward',BASE)
+    def earlier(rows):
+        return [dict(r,pause=math.expm1(r['prior'])) for r in rows]
+    compare(earlier(a),earlier(b),'backward',BASE)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root',type=Path)
@@ -229,6 +257,7 @@ def main():
         check = run_path(str(Path(__file__).with_name('tempo_pause_rate.py')))['check']
         bad = check(args.root / 'data' / TRAIN[0], args.root / 'data/dswp/buzz_clicks.csv')
         run([r for r in train if r['event'] not in bad],test,'short-gaps',BASE,details)
+    rivals(train,test)
     if args.details:
         with args.details.open('x',newline='') as f:
             writer = csv.writer(f, delimiter='\t',lineterminator='\n')
