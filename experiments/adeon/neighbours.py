@@ -14,6 +14,19 @@ import numpy as np
 C = 1500.0
 BINS = np.arange(0, 0.51, 0.05)
 SHIFTS = np.r_[-40:-4:1.0, 5:41:1.0]
+# The old and the new lander of a site recorded side by side for up to three weeks, so the first dates of a test
+# deployment hold the same whales as the development data. First independent date of each test deployment:
+START = {"ble/adeon_ble_amar705.1-2-3-4.16": "20191117", "sav/adeon_sav_amar679.1-2-3-4.16": "20191027",
+         "wil/adeon_wil_amar532.1-2-3-4.16": "20191025", "hat/adeon_hat_amar378.1-2-3-4.16": "20191024"}
+
+
+def tracks(path):
+    """Tables written by scan.py on this machine, without the dates shared with a development deployment."""
+    with open(path, "rb") as f:
+        d = pickle.load(f)
+    first = START.get(d["station"], "")
+    d["files"] = {k: v for k, v in d["files"].items() if k.split(".")[-2][:8] >= first}
+    return d
 
 
 def runmed(x, k):
@@ -308,8 +321,7 @@ def main():
     a = p.parse_args()
     data = []
     for path in a.tracks:
-        with open(path, "rb") as f:                                          # written by scan.py on this machine
-            d = pickle.load(f)
+        d = tracks(path)
         data += list(pairs(d["files"], d["depth"]))
     print(f"{len(data)} ordered pairs of simultaneous whales, {len({x[0] for x in data})} files, "
           f"{len({(x[5], x[1]) for x in data})} station-days")

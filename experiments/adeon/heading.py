@@ -8,11 +8,10 @@ used: bearing rate x horizontal range. A group moving with velocity U shows side
 q = (-sin a, cos a). Two whales on the same side then drift the same way, on opposite sides opposite ways."""
 import argparse
 import datetime as dt
-import pickle
 
 import numpy as np
 
-from neighbours import copy_share, separation, sperm
+from neighbours import copy_share, separation, sperm, tracks
 
 STEP = 30.0                 # s, window for one speed estimate
 SPREAD = 0.7                # m/s, individual wandering added to the measurement error in every weight
@@ -63,8 +62,7 @@ def evidence(v):
 
 
 def read(path):
-    with open(path, "rb") as f:                                             # written by scan.py on this machine
-        d = pickle.load(f)
+    d = tracks(path)
     station = d["station"].split("/")[0]
     out = []
     for name, (whales, _, noise) in sorted(d["files"].items()):

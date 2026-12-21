@@ -42,3 +42,7 @@ A rank says nothing about whether calls maintain it.
 
 - 2026-12-21, before any test score. `detect()` in [`lander.py`](lander.py) crashed on 11 of 1,784 files of BLE AMAR705 whose last click lay within 4.5 ms of the
   end of the file. The bound is now correct. Other files give the same clicks as before.
+- 2026-12-21, **after I had seen the result of BLE AMAR705 alone**, before pooling and before any other test deployment was scored. The old and the
+  new lander of a site recorded side by side for days: until 2019-11-16 at BLE, 10-26 at SAV, 10-24 at WIL, 10-23 at HAT. Those test dates hold whales already in the
+  development data, so they are not independent. They are now dropped (`START` in [`neighbours.py`](neighbours.py)). The heaviest date of BLE AMAR705,
+  2019-10-31, was one of them. The earlier result, with these dates, is kept in the report.
