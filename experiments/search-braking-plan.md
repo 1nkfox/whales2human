@@ -100,3 +100,20 @@ Estimate the best nonnegative multiple of the fitted correction as
 a ceiling on rescaling that particular forecast. Keep full coverage
 pressure and click-only results separate. Use line numbers with the
 header as line 1, one pair of last-click locators per decision.
+
+## Development decision and additional checks
+
+[Locked scorer](https://github.com/Waland2/whales2human/commit/0488a38740464cac17157615b57bc32907b87669).
+Development 1,903 forecasts, MSE 35.546832 → 35.580636 m². All
+four A slopes were negative. Dropping 090 reversed the small overall
+loss. Retire the forecast. Preserve the planned later test unchanged.
+
+A learned effect can point the wrong way. After those results but
+before later scores, also bound the **literal** prediction by adding
+k times A's log ratio directly to each history forecast. For every
+k ≥ 0, how much can it possibly save on these outcomes? Report by date
+and with equal date weights, including later dates separately. This
+hindsight bound is descriptive. Recount the original forecasts separately
+from the source and inspect how many physical forecast intervals are
+shared by both directions. For proxy coverage, separate missing B endpoints
+from changed eligibility. Do not search for a winning time or cutoff.
