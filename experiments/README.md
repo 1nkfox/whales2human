@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Orienting the fifth waveform
+
+[T-1023 plan](wave-arrow-plan.md)
+· [Report](../theories/current/wave-arrow.md)
+
+Use Python 3.10+ with NumPy, SciPy, SoundFile and xlrd.
+Under D/S04 put all 27 sheet and WAV pairs from
+[Gubnitsky et al.](../SOURCES.md#s04-may-recordings).
+Both commands verify [sheet](inputs.sha256) and
+[audio](may-audio.sha256) hashes.
+
+```sh
+python3 -IB experiments/wave_arrow.py "$D"
+python3 -IB experiments/wave_arrow_check.py "$D"
+```
+
+Row fields give May day, file, flag, target and control sheet
+rows, any full-scale sample in the pair, then doubled scores
+in plan order for own history, fourth, paired history and
+later energy. File fields give the four primary accuracies.
+Test fields give the same four and four sets of gains versus
+fourth, paired history, later energy and chance. These sets
+give mean, worst file omission, adjusted lower bound and
+full-scale-free mean. Expect 206 and 104 decisions. Independent
+checking uses the same file list and compares against a second
+calculation. Expect primary totals of 192 and 99.
