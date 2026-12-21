@@ -175,6 +175,26 @@ def report(trials):
     print('rotatable real shifted', len(real), equal_date(real), equal_date(shifted))
 
 
+def optimum(trials, fixed=None):
+    # Absolute loss is linear between consecutive zero-residual weights.
+    by_tag = defaultdict(list)
+    weights = {0., 1.}
+    for q in trials:
+        x, y, _ = q.aux
+        if x and 0 < y/x < 1:
+            weights.add(y/x)
+        by_tag[q.day].append((x, y))
+
+    def gain(w):
+        return mean(mean(abs(y)-abs(y-w*x) for x, y in rows) for rows in by_tag.values())
+
+    best = max(sorted(weights), key=gain)
+    print('post hoc best weight, saving', round(best, 8), round(gain(best), 8))
+    if fixed is not None:
+        print('development weight later', round(gain(fixed), 8))
+    return best
+
+
 def panel(path, tags, details):
     data, crowded = read(path, tags)
     counts, trials = Counter(), []
@@ -199,6 +219,7 @@ def panel(path, tags, details):
         for q in trials:
             print('rows', *(r.line for r in q.rows), 'stats', *(round(x, 8) for x in q.stats),
                   'flags', *q.flags)
+    return trials
 
 
 if __name__ == '__main__':
@@ -208,5 +229,5 @@ if __name__ == '__main__':
     opts = parser.parse_args()
     if sha256(opts.path.read_bytes()).hexdigest() != PIN:
         raise ValueError('Check S19A file version')
-    for group in (DEV, LATER):
-        panel(opts.path, group, opts.details)
+    first, second = [panel(opts.path, group, opts.details) for group in (DEV, LATER)]
+    optimum(second, optimum(first))
