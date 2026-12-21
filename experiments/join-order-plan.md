@@ -148,3 +148,24 @@ have no intervening dispute or unknown-end block through the bin.
 Keep only full comparable bins, removing waits without full coverage
 even when a start was seen. The cluster boundary uses annotations and
 cannot establish recording coverage. Verify independently.
+
+### Accounting for different clocks and weighting · post hoc
+
+The delayed flag has 13 later hits against 10.64 expected with equal
+weights within a set, yet a negative derivative when each date counts
+equally. Do not conceal the competing pooled reading. For all scheduled
+sets also average over returns, as in #548, and report the delayed
+flag's gain, slope and hindsight ceiling under each baseline. The
+date-balanced losses remain primary.
+
+The 83 delayed hits on the grid need not be among the 275 parent events.
+Before cross-tabulating, pair each parent event with the most recent
+eligible A onset in its last second. Count whether it had even started,
+whether its second mark was present and whether that mark was over
+100 ms old at the preceding scheduled issue. Show how many of the 83
+scheduled hits come from outside the parent window. Give both panels
+and repeat the count of timely parent cues on measurable, dissimilar
+returns with no shared mark. Use the last onset for attributing a
+particular pair and check for multiple candidates. Preserve all prior
+thresholds. This diagnostic uses the outcome. It does not select the
+forecast cohort.
