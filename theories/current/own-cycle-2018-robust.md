@@ -15,7 +15,7 @@ For the faint-coda alternative on T-124's statistic, with frozen classes and inj
 
 ## Why these two checks
 
-At the same time since the wearer's own last coda ended, the 2018 tag wearers started 31 codas in the 2 s after another voice's coda ended, against 39.8 expected (hazard ratio 0.676, rotation p 0.006). That residual survived the pulse-interval caller check that erased T-465's residual on the 2014–2016 tags. Two explanations were still open.
+At the same time since the wearer's own last coda ended, the 2018 tag wearers started 31 codas in the 2 s after another voice's coda ended, against 39.8 expected (hazard ratio 0.676, rotation p 0.006). That residual survived the worksheet-IPI caller check that erased T-465's residual on the 2014–2016 tags (0.644). Removing as many random other codas does about as well (18 of 100 draws ≤ 0.644, P = 0.188), and with audio-measured pulse intervals the check is inconclusive (HR 0.937, 0.635–1.381; open PR [#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)). Two explanations were still open.
 
 - **Missing faint codas.** In review of #404, @siriusfreak counted 41–42 faint unmarked click groups in these recordings, 8 of them ending 0–2 s before an annotated wearer coda. If those are other whales' codas, they would turn wearer starts into cue starts and weaken the shortage.
 - **The wearer's previous gap.** If other whales time their coda ends to the wearer's rhythm, a baseline that knows that rhythm should absorb the residual. On S19A it pushed T-465's residual to 0.89, with an interval including 1.
@@ -109,7 +109,7 @@ Limits:
 - **Small sample.** Two dates, three tags, 19 clips and 31–36 cue starts.
 - **Faint groups are unverified.** The screens cannot tie a faint group to a whale. The repertoire screen rejects about one real coda in nine, so a few rejected groups may be real. It is also lenient for short groups: @siriusfreak found ([review](https://github.com/DenisSergeevitch/whales2human/pull/888#pullrequestreview-6443160580); not recomputed) that it passes 9–25% of random 3-click rhythms and none of 8 clicks. 4 of the 8 validated groups have 3 clicks, and 3 sit in sw140a_Coda_15 at 1.0–1.5% of T_w, where T_f is 0.0046, far below the other clips. Some validated groups are plausibly noise; with one added cue start, that changes nothing here. A validated group can still be a faint rendering of the wearer's own coda.
 - **Previous gap within a clip.** Arm B computes the previous gap within each clip, so the first wearer coda of every clip goes to level 3 (19 intervals). T-465 computed it across the whole deployment, so the comparison with S19A mixes two definitions.
-- **Not independent of related results.** T-516, T-738, open PR #901 and this test all score the same 19 clips, 234 starts and 31 cue starts. Each "survives" is conditional on the same events. These are the S04 tags also used by #404; this is a robustness check, not a new encounter.
+- **Not independent of related results.** T-516, T-738, open PRs #901 and #1059 and this test all score the same 19 clips, 234 starts and 31 cue starts. Each "survives" is conditional on the same events. These are the S04 tags also used by #404; this is a robustness check, not a new encounter.
 
 No discovery and no progress stage changes.
 
@@ -118,4 +118,4 @@ No discovery and no progress stage changes.
 Two routes could move this beyond robustness checks on the same 19 clips.
 
 - **Who adjusts.** Open PR [#901](https://github.com/DenisSergeevitch/whales2human/pull/901) compared other-voice codas that began before the wearer's previous coda ended with codas that began after. Its verdict is "not separable": pre-committed ends are too few and sit early in the pause. Its next step is to measure the other whale's own rhythm on paired tags.
-- **New encounters.** Freeze the 2018 model, its pulse-interval caller check and these two arms on new paired-tag deployments.
+- **New encounters.** Freeze the 2018 model, its pulse-interval caller check and these two arms on new paired-tag deployments, and compare the caller check with count-matched random removal (T-465's convention; open [#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)).
