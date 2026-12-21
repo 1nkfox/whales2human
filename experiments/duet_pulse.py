@@ -107,7 +107,29 @@ def tail(n, accepted, hits):
     return 1+sum(hit(rng.sample(range(n), n)) for _ in range(99999)), 100000
 
 
-def growth(ref, query, years100, rivals):
+def offset(ref, query, rivals, possible, error):
+    # A common offset plus tolerance accepts one interval of signed gaps.
+    # It must cover k consecutive true values, allowing e at each end.
+    n = len(ref)
+    k = ceil(.75*n)
+    signed = sorted(b-a for a, b in zip(ref, query))
+    for e in (0, error):
+        all_reject, hard_reject = [], []
+        for lo, hi in zip(signed, signed[k-1:]):
+            # A false gap can itself shift by e. Anything still inside
+            # [lo+2e, hi-2e] must be accepted even in the best case.
+            def outside(i, j):
+                return not lo+2*e <= query[i]-ref[j] <= hi-2*e
+
+            all_reject.append(sum(outside(i, j) for i in range(n) for j in range(n) if i != j))
+            sets = possible if e else rivals
+            best = any if e else fmean
+            hard_reject.append(sum(best(outside(i, j) for j in js) for i, js in enumerate(sets)))
+        print("allowance", e, "offset max rejections, all vs hard (separate)",
+              max(all_reject), max(hard_reject))
+
+
+def growth(ref, query, years100, rivals, rounding):
     # At rate g (microseconds per .01 year), pair i,j has residual
     # |q_i - r_j - t_i*g|. With >=k true hits, use the kth true residual
     # as the threshold. An incorrect pair can only cross it at equality
@@ -117,12 +139,20 @@ def growth(ref, query, years100, rivals):
     gaps = np.subtract.outer(query, ref)
     true = list(zip(gaps.diagonal().tolist(), years100))
     edges = {Fraction(0)}
+    # With rounding, one residual may shift by e(g)=1+.5*g us.
+    # Grant the true pair -e and each incorrect pair +e. Compare
+    # |b-s*g| + 2*e(g) to |a-t*g|, allowing both signs on the right.
     for a, t in true:
         for row, s in zip(gaps.tolist(), years100):
             for b in row:
                 for num, den in ((a-b, t-s), (a+b, t+s)):
-                    if den and num*den > 0:
+                    if not rounding and num*den > 0:
                         edges.add(Fraction(num, den))
+                    if rounding:
+                        for sign in (-1, 1):
+                            u, v = num-2*sign, den+sign
+                            if u*v > 0:
+                                edges.add(Fraction(u, v))
     # Rejection is strict, so an endpoint cannot reject more than both
     # adjacent intervals. Take a fraction between each pair, then one
     # beyond the last. Compare scaled integers to keep ties exact.
@@ -140,18 +170,19 @@ def growth(ref, query, years100, rivals):
         p, q = np.array(rates[start:start+256], dtype=np.int64).T
         d = abs(q[:, None, None]*gaps - (p[:, None]*years100)[:, :, None])
         cut = np.partition(d.diagonal(axis1=1, axis2=2), k-1, axis=1)[:, k-1]
-        reject = (d > cut[:, None, None]) & ~np.eye(n, dtype=bool)
+        bound = cut-(2*q+p) if rounding else cut
+        reject = (d > bound[:, None, None]) & ~np.eye(n, dtype=bool)
         for j, score in enumerate((reject.sum((1, 2)), (reject*weights).sum((1, 2)))):
             i = score.argmax()
             if score[i] > best[j]:
                 best[j] = int(score[i])
-                examples[j] = (round(100*p[i]/q[i], 5), round(cut[i]/q[i], 5))
-    print("growth intervals", len(rates), "at least", k, "hits, separate max rejections",
+                examples[j] = (round(float(100*p[i]/q[i]), 6), round(float(cut[i]/q[i]), 6))
+    print("growth intervals", len(rates), "rounding", rounding, "at least", k, "hits, separate max rejections",
           best[0], "/", n*(n-1), "and", Fraction(best[1], w), "/", n,
-          "witnesses (us/year, cutoff us)", examples)
+          "examples (us/year, nominal kth residual us)", examples)
 
 
-def verify(label, sample, error, details, years100=None):
+def verify(label, sample, ref_error, query_error, details, years100=None, tag=False):
     names = list(sample)
     ref, query = zip(*sample.values())
     n = len(names)
@@ -160,9 +191,8 @@ def verify(label, sample, error, details, years100=None):
     diagonal = sorted(abs(a-b) for a, b in zip(ref, query))
     negatives = []
     rivals, names_right = [], []
-    hard_sets, upper, unique = [], [], 0
-    # Half last digit in a table, 10 us on the graph.
-    ref_error = {15: 10, 10: 5, 20: 10, 1: .5}[error]
+    hard_sets, expanded, upper, unique = [], [], [], 0
+    error = ref_error+query_error
     min_cut = max(0, diagonal[ceil(.75*n)-1]-error)
     accepted = set()
     for i in ix:
@@ -176,6 +206,7 @@ def verify(label, sample, error, details, years100=None):
         hard_sets.append(hard)
         # Two reference distances can each move by twice the reading error.
         possible = [j for j in others if abs(ref[i]-ref[j]) <= nearest+4*ref_error]
+        expanded.append(possible)
         upper.append(max(ds[j] for j in possible)+error > min_cut)
         unique += ds[i] <= LIMIT and all(ds[j] > LIMIT for j in others)
         rivals.append(fmean(ds[j] > LIMIT for j in hard))
@@ -209,8 +240,11 @@ def verify(label, sample, error, details, years100=None):
         print("allowance", e, "optimistic fixed hits", sum(d-e <= LIMIT for d in diagonal),
               "rejections", sum(d+e > LIMIT for d in negatives),
               "min cutoff at 75% hits", k, "max rejections there", sum(d+e > k for d in negatives))
+    if tag:
+        offset(ref, query, hard_sets, expanded, error)
     if years100 is not None:
-        growth(ref, query, years100, hard_sets)
+        for rounding in (False, True):
+            growth(ref, query, years100, hard_sets, rounding)
 
 
 if __name__ == "__main__":
@@ -219,8 +253,9 @@ if __name__ == "__main__":
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     early, pooled, repeated = dominica(args.root)
-    verify("pre-2014 to tag", early, 15, args.details)
-    verify("pooled to tag", pooled, 10, args.details)
-    verify("towed years", repeated, 20, args.details)
+    # Half the last digit per printed value, 10 us per plotted point.
+    verify("pre-2014 to tag", early, 10, 5, args.details, tag=True)
+    verify("pooled to tag", pooled, 5, 5, args.details, tag=True)
+    verify("towed years", repeated, 10, 10, args.details)
     for label, (cohort, spans) in zip(("NZ all", "NZ >=1 year"), kaikoura(args.root), strict=True):
-        verify(label, cohort, 1, args.details, spans)
+        verify(label, cohort, .5, .5, args.details, spans)
