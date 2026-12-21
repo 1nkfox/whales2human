@@ -1,4 +1,4 @@
-# W02 redundancy · The fast-opening cue is mostly redundant with prior descent
+# W02 agreement · The fast-opening cue and prior descent agree on 40 of 45 events
 
 **Track T-224** · parent [W02](dive.md) · owner @Serouce · [PR #224](https://github.com/DenisSergeevitch/whales2human/pull/224)
 Related: [F04](../theories/failed/dive-state.md) (failed transfer),
@@ -8,10 +8,11 @@ Input: the published derived [dive-events.csv](../experiments/dive-events.csv)
 
 ## One sentence
 
-The W02 fast-opening acoustic cue is **~89% redundant** with the prior-descent cue:
-they agree on 40/45 events, the fast cue's unique contribution is just 2 events (net
-−1 versus motion), and on the 5 discordant pairs the difference is statistically
-indistinguishable from zero (exact McNemar p = 1.0).
+The fast-opening forecast and the prior-descent forecast agree on **40/45**
+events. They disagree on five events, all from two dates. On 2 March 2015 the
+fast cue is right on 1 disagreement and wrong on 2. On 31 March 2015 it is right
+on 1 and wrong on 1. An event-level McNemar calculation on those five pairs
+assumes independent pairs and cannot establish redundancy or equivalence.
 
 ## Why this matters
 
@@ -61,29 +62,38 @@ are long dives; when both say "no" (23 events) none are. All uncertainty lives i
 - **Agreement (fast == descending): 40/45 = 0.889.**
 - Fast net unique value (fast-only − descending-only) = **−1**.
 
-### Discordant test
+### Date-level contrasts
+
+| Date | Fast cue right, descent wrong | Descent right, fast cue wrong | Rows |
+| --- | ---: | ---: | --- |
+| 2015-03-02 | 1 | 2 | 232, 514, 1197 |
+| 2015-03-31 | 1 | 1 | 2472, 2552 |
+
+### Event-level McNemar calculation
 
 Exact two-sided McNemar/binomial on 5 discordant pairs (fast 2 vs descent 3):
-**p = 1.0**. The fast cue's unique contribution is not distinguishable from zero; if
-anything motion is slightly better.
+**p = 1.0**. This calculation treats the five events as independent pairs. The
+events come from only two dates, so the p-value cannot establish redundancy or
+equivalence.
 
-## Descriptive verdict: largely redundant
+## Descriptive verdict: agreement on 40/45, two date contrasts
 
-Agreement ≥ 0.80, net unique value ≤ 0, McNemar p ≥ 0.05 → **largely redundant**.
-The fast opening carries almost no predictive information beyond the caller's own
-prior descent. This quantifies W02's motion-rival note: the acoustic association is
-real (42/45 vs 26.24 within-tag expectation) but is mostly shared with a simple
-movement cue, and adds nothing significant on its own.
+The two forecasts agree on 40/45 events. The five disagreements are the two
+date-level contrasts above. The frozen script label `largely redundant` is a
+descriptive rule on agreement, net unique count and the event-level p-value. It
+is not a finding that the cues carry independent information, or that they are
+equivalent.
 
 ## What this changes, and what it does not
 
-- **Quantifies W02's rival.** The fast cue is ~89% redundant with prior descent; its
-  unique contribution (2 events) is not significant. W02's caller association stands,
-  but the acoustic cue is not independently informative here.
-- **Does not establish signaling.** A redundant cue is consistent with the caller's
-  own behavior driving both the sound and the dive; it does not show the sound
-  announces anything to a recipient ([T01](../theories/current/dive-intention.md),
-  F02, F05).
+- **Describes W02's rival.** The two forecasts agree on 40/45 events. The five
+  disagreements come from 2 March and 31 March 2015, with date contrasts 1 vs 2
+  and 1 vs 1. W02's caller association stands. These counts do not show that the
+  acoustic cue adds independent information.
+- **Does not establish signaling.** Agreement with prior descent is consistent
+  with the caller's own behavior driving both the sound and the dive; it does not
+  show the sound announces anything to a recipient
+  ([T01](../theories/current/dive-intention.md), F02, F05).
 - **Small sample.** 45 events, 7 development dates, 5 discordant pairs — the McNemar
   test has little power; "not distinguishable from zero" is not "proven zero".
 
@@ -104,7 +114,7 @@ python3 -I experiments/w02_redundancy_check.py
 ```
 
 The first prints `launch guard PASS` (sound 42, movement 43, within-tag 26.24), the
-joint table, redundancy (both 40, fast-only 2, descending-only 3, neither 0,
-agreement 0.889), McNemar p = 1.0 and `DESCRIPTIVE verdict: largely redundant`. The
-second (own convolution and binomial) prints `OK: independent recount agrees on every
-decisive count.`
+joint table, agreement 40/45, the five discordant rows, McNemar p = 1.0 and the
+frozen script label `largely redundant`. That label is not a claim of redundancy
+or equivalence. The second (own convolution and binomial) prints `OK: independent
+recount agrees on every decisive count.`
