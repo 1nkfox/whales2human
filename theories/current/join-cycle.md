@@ -252,6 +252,14 @@ HR 1.38 (0.84–2.25). The checker reproduces the tag × cluster fit to 6 decima
   onset would produce. It is also what a wearer would produce if it anticipated another
   whale's start from cues other than that whale's own pause length. Timing cannot separate
   the two. A common trigger acting within a second on both whales is also not excluded.
+- **Rival: the wearer's own codas labelled as another voice.** If a wearer coda, a
+  duplicate annotation of it or its echo is credited to another role and starts within 1 s
+  of a wearer onset, it is counted as "another voice starting into the wearer's coda". That
+  needs no second whale and no reaction. The shared-click screen (1 ms) removes only exact
+  duplicates. The post hoc IPI check points this way: the excess sits mainly in other-voice
+  codas within 0.10 ms of the wearer's signature, and without them HR is 1.49 (0.89–2.50).
+  Similar-sized companions would give the same IPI pattern, so this rival is not shown. It is
+  also not excluded, and it is the explanation that must be ruled out first.
 - **Annotation and assignment.** Other voices are annotated local roles, not identified
   whales. Annotators might mark faint other-voice codas more readily when they overlap a
   wearer coda, or the wearer's loud clicks might hide them. Either would bias the cue
@@ -267,7 +275,10 @@ HR 1.38 (0.84–2.25). The checker reproduces the tag × cluster fit to 6 decima
 ## Next test
 
 On recordings not yet used, freeze the same own-cycle model for other voices joining a
-wearer onset. Also check the joined codas from audio, to confirm separate sources and full
+wearer onset. First rule out mislabelled own codas. For the IPI-near joined codas, check from
+audio or tag acceleration (the flutter a whale's own click produces on its tag, as #71
+suggests) whether the wearer produced them. Score the far-IPI codas separately with the
+split frozen in advance. Also check the joined codas from audio, to confirm separate sources and full
 annotation around wearer codas. To test whether the joiner reacts, look for onsets the
 joiner could not yet have heard (start-to-start delay shorter than the travel time on
 localized pairs). Those should show no excess if joining is a reaction. Also test whether
