@@ -306,6 +306,17 @@ A second automated review (three findings) followed.
    directory only when the path has one. No number changed; the 244-row case table
    written this way matches the scorer's `--cases` table.
 
+## Third-party checks (not recomputed here)
+
+- **Independent reproduction in [#738](https://github.com/DenisSergeevitch/whales2human/pull/738)** (@lemonleks, plan frozen without seeing this one). Their scorer imports T-465's `own_cycle.py` with an S04 adapter, and a separate recount was written from their plan alone. Both give 244 cases, 234 starts, O 31, E_own 39.77, HR 0.676 (0.648 / 0.745 by date), held-out gain +0.0072 and p_lower 0.006. E_rot is 58.64 with T-465's rotation code; ours is 58.21 after the review corrections.
+- Frozen before their scoring:
+  - a caller check that takes the signature from the tag's other clips: HR 0.644 (clip jackknife 0.51–0.81, 99 of 241 removed; the whole-tag version here gives 0.551);
+  - the running-coda covariate: 0.743 (0.43–1.27);
+  - all three together: 0.683;
+  - same-cluster risk sets: 0.566 (0.35–0.90);
+  - the own pause's share: 68%, left undetermined by a clip bootstrap;
+  - a clip jackknife for the primary: 0.43–1.06.
+
 ## Reproduce
 
 See [experiments/README.md](../../experiments/README.md#may-own-cycle-shortage).
