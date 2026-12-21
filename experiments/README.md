@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T01 · All 57 later tag links were already deep at the first click
+
+[Plan](surface-pairs-plan.md) · [Method](surface_pairs.py) · [Results](../theories/current/surface-pairs.md) · @AlexVolkov31 · [#502](https://github.com/DenisSergeevitch/whales2human/pull/502)
+
+Python 3.12, NumPy 2.4.6, SciPy 1.15.3. Use S01 and the [S06 v2 files](inputs.sha256) for 119a/b, 078a/c, 090a/b, 091a/b and 133a/b. Keep the released filenames. Check the console for missing traces. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/surface_pairs.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags.
