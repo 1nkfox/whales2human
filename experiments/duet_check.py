@@ -257,6 +257,17 @@ def challenges(turns, data, gaps_by_id, start, tag):
     for t in n:
         k = np.array([tag[i] == t for i in ids])
         print(t, [(int(y[z].sum()), int(z.sum())) for z in (k & (shape > 0), k & (shape <= 0))])
+    # Post hoc bound for *all* common nonnegative strengths, including [20, infinity).
+    # Each binary loss is monotone in the strength. Let each turn in an interval
+    # choose its better endpoint. Even this optimistic loss cannot reach the goal.
+    eta = np.log(p/(1-p))
+    scale = np.arange(2001)[:, None]/100
+    predicted = expit(eta + scale*log(1.5)*shape)
+    limit = np.where(shape == 0, p, (shape > 0).astype(float))
+    costs = (np.vstack((predicted, limit))-y)**2
+    bound = costs[0] @ w - (np.minimum(costs[:-1], costs[1:]) @ w).min()
+    print("upper bound on Brier saving", bound)
+    assert bound < .00176
     for col, v in ((9, shape), (10, duration)):
         gain = (p-y)**2 - (np.array([float(turns[i][col]) for i in ids])-y)**2
         null = np.zeros(1)

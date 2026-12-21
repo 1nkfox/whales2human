@@ -4229,3 +4229,63 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-785 Returning callers
+
+[Result](../theories/failed/duet.md) · [Decision record](duet-plan.md) ·
+[Scorer](duet.py) · [Independent recount](duet_check.py)
+
+Use Python 3.12 (tested on 3.12.16). From the repository root, put
+the original inputs outside the checkout. The first three files are
+[Diamant et al., S82R](../SOURCES.md#s82r-recording-identifiers),
+[Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment) and
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
+For [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture) use
+the ten named MAT files. The scorer checks the workbook hash and
+[these](inputs.sha256) [two manifests](recipient-pace.sha256).
+
+```sh
+D="$HOME/whales2human-inputs/duet"
+mkdir -p "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/sperm-whale-dialogues.csv"
+api=https://data.mendeley.com/public-api/datasets/msvscjgtfp/files
+curl -fsSL "$api?folder_id=root&version=2" -o "$D/files.json"
+for f in sw14_106aprh10.mat sw14_114bprh10.mat sw14_119bprh10.mat \
+         sw15_061bprh10.mat sw15_078aprh10.mat sw15_085aprh10.mat sw15_090aprh10.mat \
+         sw15_100bprh10.mat sw16_133aprh10.mat sw16_134aprh13.mat
+do
+  id=$(python3 -I -c 'import json,sys;print(next(x["id"] for x in json.load(open(sys.argv[1])) if x["filename"]==sys.argv[2]))' "$D/files.json" "$f")
+  url=$(curl -fsSL "$api/$id/file_downloaded?version=2" | python3 -I -c 'import json,sys;print(json.load(sys.stdin)["url"])')
+  curl -fsSL "$url" -o "$D/S06/$f"
+done
+python3 -m venv "$D/env"
+. "$D/env/bin/activate"
+python3 -m pip install openpyxl==3.1.5 numpy==2.3.5 scipy==1.17.0
+python3 -I experiments/duet.py "$D" --details > "$D/decisions.txt"
+python3 -I experiments/duet_check.py "$D" "$D/decisions.txt"
+```
+
+If individual links fail, extract just the named files from the
+[v2 ZIP](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2).
+No manual event selection. Without `--details` the scorer prints summaries.
+For the recount supply the full UTF-8 output. It checks the primary
+assignments and all single-call and turn decisions on those same inputs.
+
+- `pair` gives earlier and later dates, two S82R key lists in the same
+  caller order on each side, then spacing and duration hits. First run
+  uses the 2 ms veto, second exact matches only. Expect 8 vs 11 of 14
+  for 1+1+3 and 3 vs 0 of 3 for 5R1. `reference` lists historical
+  wearer then companion keys for each tag.
+- `single` gives tag, S19A row (header = 1), wearer flag and the two
+  votes. Expect 366 calls, equal-date balanced accuracy .54633 vs
+  .38180. `turn` adds the next row and seconds from decision to next
+  start before the outcome flag. After the votes come the probabilities
+  for history and context, spacing, duration and reversed spacing.
+- Expect 348 usable turns including training, 79 with old profiles.
+  Mean Brier errors .130513, .129003, .124888, .133408. The recount
+  requires agreement within 1e-6. Exact rotation tails 72,180/107,640
+  for spacing and 163/414 for duration. Row 3404 alone reverses the
+  spacing gain when omitted. The upper bound on the saving across
+  common nonnegative weights is .001759 rounded upward.
