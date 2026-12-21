@@ -28,6 +28,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
-| [T-428 · Surface codas and the next dive's depth](dive-depth.md) | Inconclusive on 7 cue dives (5 from one whale). Bring tags with several fully annotated coda-rich surface intervals after measured dives, from at least five whales. |
+| [T-428 · Surface codas and the next dive's depth](dive-depth.md) | Inconclusive on 7 cue dives (5 from one whale). The sign reverses when one paired dive is re-admitted. Bring about 100 cue dives from 10 or more whales, from fully annotated coda-rich surface intervals after measured dives, with time of day in the baseline. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

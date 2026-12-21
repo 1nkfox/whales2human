@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import loadmat
-from scipy.stats import spearmanr
+from scipy.stats import nct, norm, spearmanr, t as student_t
 
 DEV_DATES = ("2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02",
              "2015-03-19", "2015-03-26", "2015-03-31")
@@ -576,6 +576,25 @@ def time_of_day(cases, info, root, hashes):
         BASE = base0
 
 
+def power_note(info):
+    """POST HOC (after @siriusfreak's #428 recount): how many cue dives would a
+    residual shift of the observed size need? Normal approximation, two-sided
+    alpha 0.05, independent dives; plus a t-test on 5 whale means (no
+    between-whale variance, so this is optimistic)."""
+    print("\nPOST HOC REVIEW DIAGNOSTIC 5: power for the next test (not a verdict gate)")
+    rc = [q["c"]["y"] - q["pb"] for q in info["preds"] if q["c"]["n_other"] > 0]
+    rn = [q["c"]["y"] - q["pb"] for q in info["preds"] if q["c"]["n_other"] == 0]
+    za, zb = norm.ppf(0.975), norm.ppf(0.8)
+    for eff in (info["res"], 43.93):
+        for label, sd in (("non-cue", float(np.std(rn, ddof=1))), ("cue", float(np.std(rc, ddof=1)))):
+            n80 = ((za + zb) * sd / eff) ** 2
+            p30 = norm.cdf(eff / (sd / math.sqrt(30)) - za)
+            se = sd / math.sqrt(30)
+            p5 = 1 - nct.cdf(student_t.ppf(0.975, 4), 4, eff / se)
+            print(f"  shift {eff:.2f} m, residual SD {sd:.2f} m ({label}): {n80:.0f} independent cue dives "
+                  f"for 80% power; power with 30 dives {p30:.3f}; 30 dives as 5 whale means {p5:.3f}")
+
+
 # ---------------------------------------------------------------- tests
 
 def synthetic(effect, seed):
@@ -789,6 +808,7 @@ def main():
     g3_breakdown(cases, info)
     dose_within_cue(cases, info, rows)
     time_of_day(cases, info, a.root, hashes)
+    power_note(info)
     print("\nPOST HOC SENSITIVITY: recovered coda ends (added after the #428 review; "
           "not a verdict gate, the frozen rule above stays primary)")
     for mode, title in (("gaps", "first n-1 strictly positive ICIs, only where their sum equals Duration"),

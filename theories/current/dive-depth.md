@@ -160,12 +160,14 @@ Recovery admits two dives, both after coda-rich intervals. On 2014-04-16, 106b's
 
 - Missing annotation. The cue counts annotated codas only, and "no annotated non-wearer coda" does not mean the listener heard nothing.
 - The listener's hearing and intent. A coda recorded on the wearer's tag reached the tag. That does not show the wearer attended to it, and depth after a social bout does not show why the whale dived there.
-- Independence. Five of seven cue dives are from one whale (061b) on one date. Every recording has been used in earlier analyses.
+- Independence. The 7 cue dives come from 3 whales on 3 dates. Five are from one whale (061b) on one date, and they are serially linked through the previous dive's depth. Their residuals are −14, −186, −374, +350 and +268 m, and the +350 m is a rebound after the 137 m dive. Every recording has been used in earlier analyses.
 - Clocks. Coda times and depth samples are matched by tag-file seconds, as in earlier S06 studies. A few seconds of offset is irrelevant at the scale of a dive but cannot be ruled out.
 
 ## Next decisive test
 
-Use complete-coverage acoustic annotation of tags with **several** coda-rich surface intervals that come after a measured dive, rather than the first interval after tagging. Freeze this exact model, and score at least 30 cue dives from at least five whales. Add the group's own dive timing (paired tags) to separate "heard codas" from "the group was socializing".
+Use complete-coverage acoustic annotation of tags with **several** coda-rich surface intervals that come after a measured dive, rather than the first interval after tagging. Freeze the model with **time of day added to the baseline**, and score about **100 cue dives from 10 or more whales**. Add the group's own dive timing (paired tags) to separate "heard codas" from "the group was socializing". Count a synchronized paired dive once.
+
+Earlier version of this target: "at least 30 cue dives from at least five whales". That target is underpowered (post hoc check after [@siriusfreak](https://github.com/siriusfreak)'s recount, printed by the scorer). The non-cue residual SD is 143.93 m and the cue-dive SD is 257.42 m. Detecting a +47.68 m shift at 80% power with independent dives needs about 72 cue dives at the non-cue SD and 229 at the cue SD (84 and 269 for the earlier +43.93 m). With 30 cue dives, power is 0.44 at the non-cue SD and 0.17 at the cue SD. Treated as 5 whale means, it is 0.29 and 0.12, and that already assumes no between-whale variation. About 100 cue dives from 10 or more whales is the smallest target that is not clearly underpowered at the smaller SD.
 
 ## Credits
 
