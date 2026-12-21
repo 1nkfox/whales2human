@@ -42,3 +42,20 @@ No later or May outcomes inspected. Freeze the transfer code here.
 Do not replace the original order score or threshold. The main
 prediction already failed. Compare the frozen version to all
 published runs, including positive transfer results if any.
+
+## Could a different matching order rescue the comparison?
+
+After transfer: gains are −.00645239 on 59 later and −.00104303
+on 72 May trials. Greedy matching yielded nine, one and one pairs.
+Only one development pair has no W/N overlap on either side.
+The sole May pair uses the uncertain 140b sheet 27. Before looking
+at the full graph, compute the **maximum** number of disjoint N pairs
+under exactly the same calipers via bipartite augmenting paths.
+Verify with a vertex cover of the same size. Also report bounds if
+both W/N sequences must be nonoverlapping, with and without the
+0.5 s elapsed caliper. Keep the original selected trials, retain
+the 25% ratio limits and never use waits to choose edges. Repeat
+for May without the two uncertain sheets. This is an upper bound
+on available comparisons under those restrictions only. Unique N
+rows still do not guarantee independent encounters. Preserve all
+original scores.

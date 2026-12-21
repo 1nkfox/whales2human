@@ -149,6 +149,11 @@ def select(marks, allow_tiny=False):
     for m in marks:
         recs[m.rec].append(m)
     rows, loss, early = [], Counter(), Counter()
+    stages = Counter()
+    eligible = [m for m in marks if m.focal == '0' and m.size >= 3 and min(m.gaps) >= D('.001')]
+    keys = defaultdict(set)
+    for m in eligible:
+        keys[m.size, m.end-m.t, m.edges].add(m.gaps[-1] > m.gaps[0])
     for rec, seq in sorted(recs.items()):
         if rec in EXTRA or any(m.focal not in ('1', '0') for m in seq):
             continue
@@ -172,9 +177,11 @@ def select(marks, allow_tiny=False):
             elif busy > n.end:
                 loss['active'] += 1
             elif i+1 < len(seq) and seq[i+1].t <= n.end+D('.25'):
+                stages[n.gaps[-1] > n.gaps[0], 'early '+seq[i+1].focal] += 1
                 loss['early'] += 1
                 early[seq[i+1].focal] += 1
             else:
+                stages[n.gaps[-1] > n.gaps[0], 'landmark'] += 1
                 j = next((k for k in range(i+1, len(seq)) if seq[k].focal == '1'), None)
                 if j is None or seq[j].t > n.end+8:
                     loss['no R by 8'] += 1
@@ -190,6 +197,13 @@ def select(marks, allow_tiny=False):
                                       int(b > a)-int(b < a), j > i+1))
     assert len({s.r for s in rows}) == len(rows)
     if not allow_tiny:
+        print('complete N after gap guards', len(eligible), 'exact mixed keys',
+              sum(len(signs) > 1 for signs in keys.values()))
+        for b in [False, True]:
+            seen = [s for s in rows if (s.sign > 0) == b]
+            print('last longer', b, 'early W, early N, landmark, scored, by 2s',
+                  stages[b, 'early 1'], stages[b, 'early 0'], stages[b, 'landmark'],
+                  len(seen), sum(s.wait <= 2 for s in seen))
         print('input', len(marks), 'disputed wearers', len(disputed),
               'W-N', len(rows)+sum(loss.values()), 'losses', dict(loss),
               'early first role', dict(early))
@@ -200,15 +214,20 @@ def select(marks, allow_tiny=False):
 
 
 def matches(rows):
-    candidates = []
+    candidates, similar = [], set()
     for p, m in product([r for r in rows if r.sign > 0], [r for r in rows if r.sign < 0]):
         if p.n.tag != m.n.tag or p.n.size != m.n.size:
             continue
         diff = abs(p.elapsed-m.elapsed)
         def dims(s):
             return (*s.n.edges, s.n.end-s.n.t)
-        if diff <= D('.5') and all(4*max(v, w) <= 5*min(v, w) for v, w in zip(dims(p), dims(m))):
+        if all(4*max(v, w) <= 5*min(v, w) for v, w in zip(dims(p), dims(m))):
+            similar.update([p.n, m.n])
+            if diff > D('.5'):
+                continue
             candidates.append((diff, p.key, m.key, p, m))
+    print('opposite-order rows before and after elapsed check', len(similar),
+          len({s.n for c in candidates for s in c[-2:]}))
     used, wins, dates = set(), 0, set()
     for _, _, _, p, m in sorted(candidates):
         if p.n in used or m.n in used:
@@ -240,13 +259,15 @@ def variants(marks):
 
 def fit(train, test, kind):
     def features(s, reverse=False):
+        if kind == 'sign':
+            return s.history[10:]
         if kind == 'cycle':
             return s.history[:10]
         if kind == 'unordered':
             return s.history
         return s.history + (-s.sign if reverse else s.sign,)
     x = np.array([features(s) for s in train], float)
-    y = np.array([log(s.wait) for s in train])
+    y = np.array([float(s.sign > 0) if kind == 'sign' else log(s.wait) for s in train])
     sd, avg = x.std(0), x.mean(0)
 
     def scale(v):
@@ -291,7 +312,65 @@ def score(rows, frozen=None, show=False, details=False):
             f'gain {fmt([b-c])} wins {sum(v[1] > v[2] for v in per_day)}')
 
 
+def recover(rows, frozen):
+    errors, counts = [], Counter()
+    for day in sorted({s.n.day for s in rows}):
+        train = [s for s in rows if s.n.day != day] if frozen is None else frozen
+        test = [s for s in rows if s.n.day == day]
+        base = np.mean([s.sign > 0 for s in train])
+        p = np.clip(fit(train, test, 'sign')[0], 0, 1)
+        y = np.array([float(s.sign > 0) for s in test])
+        errors.append([np.mean((y-base)**2), np.mean((y-p)**2)])
+        counts.update((int(i), int(j > .5)) for i, j in zip(y, p))
+    print('recover Brier fraction, features', fmt(np.mean(errors, axis=0)),
+          'TN FP FN TP', *(counts[i, j] for i, j in product(range(2), repeat=2)))
+
+
+def suspect(x, y):
+    def times(c):
+        t = [c.t]
+        for g in c.gaps:
+            t.append(t[-1]+g)
+        return t
+    a, b = sorted([times(x), times(y)], key=len)
+    i, j, hits = 0, 0, 0
+    while i < len(a) and j < len(b):
+        if abs(a[i]-b[j]) <= D('.001'):
+            hits += 1
+            i, j = i+1, j+1
+        elif a[i] < b[j]:
+            i += 1
+        else:
+            j += 1
+    if hits >= 2:
+        return True
+    if len(a) >= 3:
+        for j in range(len(b)-len(a)+1):
+            offsets = [v-u for u, v in zip(a, b[j:])]
+            if max(offsets)-min(offsets) <= D('.002'):
+                return True
+    return False
+
+
+def screens(rows):
+    print('outer difference >2ms', score([s for s in rows if s.n.edges[1]-s.n.edges[0] > D('.002')]))
+    print('suspect W-N, N-R', sum(suspect(s.w, s.n) for s in rows),
+          sum(suspect(s.n, s.r) for s in rows))
+    print('without either', score([s for s in rows if not suspect(s.w, s.n)
+                                   and not suspect(s.n, s.r)]))
+    for sign in (-1, 1):
+        direct = [s for s in rows if s.sign == sign and not s.intervening and
+                  s.n.t-s.w.end > D('.25') and s.r.end-s.n.end <= 8]
+        if direct:
+            print('two pauses sign, n, left, right', sign, len(direct),
+                  float(median(s.n.t-s.w.end for s in direct)),
+                  float(median(s.wait for s in direct)))
+
+
 def run(panel, frozen, details):
+    recover(panel['primary'], frozen['primary'] if frozen is not None else None)
+    if frozen is None:
+        screens(panel['primary'])
     for name, rows in panel.items():
         fitset = frozen[name] if frozen is not None else None
         print(name, score(rows, fitset, name == 'primary', name == 'primary' and details))
