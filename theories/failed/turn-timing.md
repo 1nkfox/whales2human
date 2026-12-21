@@ -1,10 +1,11 @@
 # T-551 · Whose clicks came before the slower turn?
 
-**Retire this prediction.** In **12 of 31** exchanges the tagged whale
-turned more slowly 2–4 seconds after another voice started. In the other
-**19** it turned more slowly 2–4 seconds after its own last click.
-Giving each date equal weight, the later window won **27.1%** of the time.
-Neither result tells us what caused the whale to turn.
+**The prediction was unsupported in this sample.** In **12 of 31**
+exchanges the tag's net rotation rate was lower 2–4 seconds after
+another voice started. In the other **19** it was lower 2–4 seconds
+after the wearer's own last click. Giving each date equal weight, the
+later window won **27.1%** of the time. The frozen rule failed here.
+Six reused dates cannot settle whether other encounters show an effect.
 
 Exploratory · @KarimovDev with Codex · [PR #551](https://github.com/DenisSergeevitch/whales2human/pull/551)
 · [Plan before scoring](https://github.com/KarimovDev/whales2human/blob/fbeed0373eb778123e17af920d2e38b921f53b84/experiments/turn-timing-plan.md)
@@ -29,7 +30,7 @@ heading can affect the estimate ([orientation methods](../../SOURCES.md#s90m-ori
 The comparison is retrospective.
 The earlier window can begin before the other voice arrives.
 
-| Date | Slower after other / pairs | After other vs before other¹ | Gap ≥4 s | Forecasts with cue | History error | With cue |
+| Date | Lower net rate after other / pairs | After other vs before other¹ | Gap ≥4 s | Forecasts with cue | History error | With cue |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2014-04-16 | 0/1 | 0/1 | — | 1 | 0.3424 | 0.0268 |
 | 2014-04-24 | — | — | — | 0 | — | — |
@@ -47,6 +48,27 @@ On March 26, S01 rows **1776/1777** give 5.55°/s after the wearer and
 15.32°/s after the other voice, a miss. On **1843/1844** they give
 12.05 and 1.29°/s, a hit. Both are from the same tag.
 
+## How uncertain is the result?
+
+[@siriusfreak independently reproduced the counts](https://github.com/DenisSergeevitch/whales2human/pull/551#pullrequestreview-6438652301)
+and questioned the original wording “Retire this prediction.” We retain
+the [prespecified decision](../../experiments/turn-timing-plan.md#decision)
+for these data only. The following checks were added after review.
+
+- The 95% bootstrap percentile interval for the equal-date score is
+  **6.1–51.0%**. We enumerated all 46,656 ordered samples of six whole
+  dates with replacement. Two dates contain one pair each and two share
+  a wearer. This interval describes instability in a small sample.
+  It cannot reliably bound a population effect.
+- Even under an idealized model with independent pairs, a true 60%
+  win rate trips the ≤50% failure cutoff in **22.5%** of samples with
+  these date sizes. At 65% it happens in **13.2%**. We summed binomial
+  probabilities for this cutoff alone. The failed rule does not rule
+  out moderate effects.
+- The pooled ratio of incoming to own net rate has geometric mean
+  **0.932** and median **1.088**. Even the direction of a typical change
+  depends on how it is summarized. Neither replaces the planned score.
+
 ## Could any later window do as well?
 
 - The [rule](../../experiments/turn-timing-plan.md#decision) fails at
@@ -56,7 +78,8 @@ On March 26, S01 rows **1776/1777** give 5.55°/s after the wearer and
   about the predicted direction only and assumes exchangeable signs.
 - Two dates supplied one pair apiece. On the four dates with multiple
   pairs the score was **40.7%**. Giving each wearer ending the gap from
-  a different exchange that day gave **45.5%** on average. Of 1,950
+  a different exchange that day gave **45.5%**, averaging over nonzero
+  shifts within each date and then equally over dates. Of 1,950
   combinations of cyclic shifts including the original, 1,566 did at
   least as well. Shifting preserves the gaps and movement traces but
   can change immediate activity and sometimes barely moves a window.
@@ -67,8 +90,13 @@ On March 26, S01 rows **1776/1777** give 5.55°/s after the wearer and
   the result **favored** the later window, 6/10 on four dates (66.7%
   by date). In a [post hoc check](https://github.com/KarimovDev/whales2human/blob/f06b91b7eee0b3f5121eba9bc2549777f20204d6/experiments/turn-timing-checks.md)
   only three dates had multiple long gaps. Restricting shifts to those
-  gaps gave 55.6% real versus 47.2% shifted, with 11/24 combinations
+  gaps gave 55.6% real versus 47.2% shifted by the same averaging rule, with 11/24 combinations
   at least as high. These few cases leave the long-gap question open.
+
+The exact reference for each tail also allows individual dates to keep
+their own gaps. Averaging all combinations except the unchanged one gives
+44.64% (1,949 combinations) and 52.42% (23 for long gaps). Including
+that last combination gives 44.64% and 52.55%, respectively.
 
 ## Would the next voice help a forecast?
 
@@ -82,7 +110,8 @@ Fit on other dates. Keep the wearer's subsequent replies.
 Of **4,186** overlapping decisions, **38** had the cue, including all
 31 pairs above. On those 38 the cue improved 17 forecasts and worsened
 21. With equal date weights, error fell from **1.927617 to 1.926051°/s**.
-The fitted adjustment predicted **more** rotation in all seven folds.
+The 0.001566°/s gain (0.08%) was negligible. The fitted adjustment
+predicted **more** rotation in all seven folds.
 The largest gain came from one case on April 16. Across all decisions errors
 were 1.859736 and 1.859546°/s. Refitting without March 26, the busiest
 cue date, raised flagged error from 1.823033 to 1.834744°/s with the cue.
@@ -96,7 +125,7 @@ S01 records rows 514, 529 and 1009 under `sw061b003`. S19A rows 508,
 523 and 997 have the same starts under `sw061b00`. Joining by tag and
 start across releases restored all three, all misses. That sensitivity
 gave **12/34** (25.9% by date), **6/12** at long gaps and 1.869052 vs
-1.878933°/s on 41 flagged decisions out of 5,467. The original rule stands.
+1.878933°/s on 41 flagged decisions out of 5,467. The sample verdict is unchanged.
 
 S19A gives the same wearer ID on March 19 and 26, covering 19/31 pairs.
 In a further [dependence check](https://github.com/KarimovDev/whales2human/blob/ffa06c7105da70d45e9020ad0411d3cb850dc49e/experiments/turn-timing-checks.md#after-those-checks)

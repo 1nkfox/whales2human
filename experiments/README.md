@@ -4291,5 +4291,14 @@ forecasts made worse by the cue.
   The [second implementation](turn_timing_check.py) reconstructs both
   samples with integer nanoseconds, matrix traces and augmented least
   squares. It checks the pairs, date counts, rates and all main fold
-  predictions and errors to printed precision, and recounts both tails.
+  predictions and errors to printed precision, and recounts the tails.
   These calculations reuse the same data.
+
+The [review checks](turn-timing-checks.md#review-revision)
+give a whole-date bootstrap interval of 0.061111–0.510256 from the 2.5th
+and 97.5th percentiles of all six-date draws. The two rotation rows show
+the real value, the mean with every date shifted, the mean when at least
+one date shifts and the mean including the original combination. For long
+gaps these are 0.555556, 0.472222, 0.524155 and 0.525463. Both tails
+include the original. The ratio summaries and hypothetical independent-pair
+calculation have no part in selection or scoring.

@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 from itertools import product
+from math import comb, lcm, prod
 from pathlib import Path
 
 import numpy as np
@@ -214,20 +215,48 @@ def offsets(group):
 
 
 def rotation_test(label, shifts):
-    print(label, "real vs rotated %.6f %.6f" %
-          (np.mean([v[0] for v in shifts]), np.mean([np.mean(v[1:]) for v in shifts])))
+    # The descriptive control changes the delay on every date. The exact
+    # reference also lets each date keep its own delays (offset zero).
+    real = np.mean([v[0] for v in shifts])
+    shifted = np.mean([np.mean(v[1:]) for v in shifts])
+    full = np.mean([np.mean(v) for v in shifts])
+    n = prod(map(len, shifts))
+    print(label, "real / all dates shifted / any shifted / full %.6f %.6f %.6f %.6f" %
+          (real, shifted, (n*full-real)/(n-1), full))
     print(label, "rotation tail", end=" ")
     tail(shifts)
+
+
+def review_checks(scores, sizes, ratios):
+    """Post hoc descriptions only. No changes to the decision rule."""
+    samples = [sum(v)/len(v) for v in product(scores, repeat=len(scores))]
+    lo, hi = np.percentile(samples, [2.5, 97.5])
+    print(f"date bootstrap {len(samples)} draws, 95% range {lo:.6f} {hi:.6f}")
+    print("pooled rate ratios geometric mean / median %.6f %.6f" %
+          (np.exp(np.mean(np.log(ratios))), np.median(ratios)))
+    # Illustrate just the <= 50% cutoff with independent Bernoulli pairs.
+    # Integer weights keep scores exactly on the boundary on the failing side.
+    scale = lcm(*sizes)
+    ways = Counter()
+    for wins in product(*(range(n+1) for n in sizes)):
+        units = sum(w*(scale//n) for w, n in zip(wins, sizes))
+        if 2*units <= len(sizes)*scale:
+            ways[sum(wins)] += prod(comb(n, w) for w, n in zip(wins, sizes))
+    for p in (.60, .65):
+        prob = sum(k*p**w*(1-p)**(sum(sizes)-w) for w, k in ways.items())
+        print(f"independent pairs p={p:.2f} chance of score <= 50% {prob:.6f}")
 
 
 def timing(pairs, details):
     counts, flips, shifts = Counter(), [], []
     summaries, long_shifts = {}, []
+    ratios = []
     print("timing date n wins ties fraction vs_lead no_heading long_n long_wins shifted")
     for day, group in pairs.items():
         scores, leads, tilt, long = [], [], [], []
         for pair in group:
             a, b = pair.after(0), pair.after(pair.gap)
+            ratios.append(b/a)
             lead = rate(pair.x, int(10*pair.b.clicks[0])-40)
             score = win(a, b)
             scores.append(score)
@@ -257,6 +286,7 @@ def timing(pairs, details):
     tail(flips)
     rotation_test("multi-pair", shifts)
     rotation_test("post-hoc long", long_shifts)
+    review_checks([s[0] for s in summaries.values()], [len(g) for g in pairs.values()], ratios)
     return summaries
 
 

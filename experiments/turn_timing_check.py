@@ -6,6 +6,7 @@ from collections import defaultdict
 from fractions import Fraction
 from itertools import accumulate, product
 from math import acos, cos, degrees, sin
+from statistics import geometric_mean, median
 from pathlib import Path
 from typing import NamedTuple
 
@@ -150,6 +151,18 @@ def check_grid(rows, expected):
             np.testing.assert_allclose(actual, expected[keys[i]], atol=5.01e-7, rtol=0)
 
 
+def check_controls(lines, name, groups):
+    # Explicit Cartesian enumeration, including zero offsets.
+    values = [sum(v)/len(v) for v in product(*groups)]
+    moved = [sum(v)/len(v) for v in product(*(g[1:] for g in groups))]
+    metrics = [values[0], sum(moved)/len(moved), sum(values[1:])/(len(values)-1),
+               sum(values)/len(values)]
+    line = next(s for s in lines if s.startswith(name + " real /"))
+    np.testing.assert_allclose(list(map(float, line.split()[-4:])), list(map(float, metrics)),
+                               atol=5.01e-7, rtol=0)
+    print(name, "rotation tail", sum(v >= values[0] for v in values), "of", len(values))
+
+
 def main(root, report):
     hashes = {name: h for h, name in map(str.split, Path(__file__).with_name(
         "inputs.sha256").read_text().splitlines())}
@@ -175,7 +188,7 @@ def main(root, report):
 
     source = table(get("S01/sperm-whale-dialogues.csv"))
     revised = table(get("retag.csv"))
-    rows, rotations, flips = [], [], []
+    rows, rotations, flips, longer, ratios = [], [], [], [], []
     chosen = total = wins = 0
     for tag, (day, _) in DAYS.items():
         data = loadmat(get(f"S06/sw{day[2:4]}_{tag}prh10.mat"), squeeze_me=True,
@@ -183,11 +196,11 @@ def main(root, report):
         group, turn, grid, n = rebuild(tag, source, revised, data, join_tag)
         chosen += n
         rows.extend(grid)
-        delays = [b.start-a.end for a, b in group]
         success = lead = tilt = long = long_wins = 0
         for a, b in group:
             own = turn(a.end//TICK+20)
             later = turn(b.start//TICK+20)
+            ratios.append(later/own)
             before = turn(b.start//TICK-40)
             result = [(b.start-a.end)/S, own, later, before, float(later < own)]
             np.testing.assert_allclose(result, pairs.pop((day, a.number, b.number)),
@@ -205,23 +218,31 @@ def main(root, report):
             flips.append([Fraction(success, size), Fraction(size-success, size)])
             metrics = [size, success, 0, success/size, lead/size, tilt/size, long, long_wins]
             np.testing.assert_allclose(metrics, timing.pop(day), atol=5.01e-7, rtol=0)
-        if len(group) > 1:
+        for sample, target in [(group, rotations),
+                               ([(a, b) for a, b in group if b.start-a.end >= 4*S], longer)]:
+            if len(sample) < 2:
+                continue
+            delays = [b.start-a.end for a, b in sample]
             scores = []
-            for offset in range(len(group)):
+            for offset in range(len(sample)):
                 shifted = delays[offset:] + delays[:offset]
                 count = sum(turn((a.end+d)//TICK+20) < turn(a.end//TICK+20)
-                            for (a, _), d in zip(group, shifted))
-                scores.append(Fraction(int(count), len(group)))
-            rotations.append(scores)
+                            for (a, _), d in zip(sample, shifted))
+                scores.append(Fraction(int(count), len(sample)))
+            target.append(scores)
 
     assert not pairs and not timing and chosen == 310
-    observed = sum(r[0] for r in rotations)
-    totals = [sum(v) for v in product(*rotations)]
     check_grid(rows, trials)
     print("Verified", wins, "wins in", total, "pairs and", len(rows), "forecasts")
     actual = sum(v[0] for v in flips)
     print("Date flip tail", sum(sum(z) >= actual for z in product(*flips)), "of", 2**len(flips))
-    print("Rotation tail", sum(s >= observed for s in totals), "of", len(totals))
+    check_controls(lines, "multi-pair", rotations)
+    check_controls(lines, "post-hoc long", longer)
+    scores = [v[0] for v in flips]
+    draws = sorted(sum(v)/len(scores) for v in product(scores, repeat=len(scores)))
+    k = len(draws)//40
+    print("Date bootstrap %.6f %.6f" % (draws[k], draws[-1-k]))
+    print("Rate ratios %.6f %.6f" % (geometric_mean(ratios), median(ratios)))
 
 
 if __name__ == "__main__":

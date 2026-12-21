@@ -38,7 +38,7 @@ exclude every date with the held-out wearer's ID from training while
 retaining equal date weights for scoring. Also show the paired score
 without that wearer. This tests sensitivity to repeated animals only.
 
-## Review revision · 2026-12-21
+## Review revision
 
 [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/551#pullrequestreview-6438652301)
 independently reproduced the counts and asked how far the conclusion travels.
