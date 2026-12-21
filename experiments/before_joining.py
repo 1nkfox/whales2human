@@ -156,23 +156,45 @@ def band(call, ref):
     return "N" if abs(call.pulse-ref) <= F(1, 10) else "F"
 
 
-def breakdown(groups, refs, valid):
+def breakdown(groups, refs, valid, wear, days, mode):
     totals = defaultdict(list)
     for tag, intervals in groups.items():
         on = sorted(w.start for w in valid[tag])
+        ref = refs[tag]
+        pools = defaultdict(list)
         for e in intervals:
-            if not e.b:
+            p = band(e.a, ref)
+            if mode == "clean" and (p == "?" or e.a.usable < 2 or e.wait <= SEC
+                                    or any(w.start <= e.a.end and e.a.start <= w.end
+                                           for w in wear[tag])):
                 continue
-            # Fraction exposed in the original tag risk set at this own wait.
-            times = [v.a.end + e.wait for v in intervals if v.wait >= e.wait]
-            exposed = sum(bisect_right(on, t) > bisect_right(on, t-SEC) for t in times)
-            p, q = band(e.a, refs[tag]), band(e.b, refs[tag])
-            for key in ("all", "from "+p, "to "+q, p+q):
-                totals[key].append((bool(e.cues), F(exposed, len(times))))
-    print("group, events, cued, expected, excess")
+            key = tag if mode == "tag" else e.a.voice
+            pools[key, p if mode in ("prior", "clean") else "*"].append(e)
+        for group in pools.values():
+            for e in group:
+                if not e.b:
+                    continue
+                times = [v.a.end + e.wait for v in group if v.wait >= e.wait]
+                exposed = sum(bisect_right(on, t) > bisect_right(on, t-SEC) for t in times)
+                p, q = band(e.a, ref), band(e.b, ref)
+                for key in ("all", "from "+p, "to "+q, p+q):
+                    totals[key].append((days[tag], bool(e.cues), F(exposed, len(times)), len(times)))
+    print(mode, "group, events, cued, expected, excess, singleton, other constant, informative")
     for k, values in sorted(totals.items()):
-        obs, exp = map(sum, zip(*values))
-        print(k, len(values), obs, round(float(exp), 5), round(float(obs-exp), 5))
+        obs = sum(x for _, x, _, _ in values)
+        exp = sum(y for _, _, y, _ in values)
+        single = sum(n == 1 for _, _, _, n in values)
+        informative = Counter(d for d, _, y, _ in values if 0 < y < 1)
+        m = informative.total()
+        print(k, len(values), obs, round(float(exp), 5), round(float(obs-exp), 5),
+              single, len(values)-single-m, m)
+        if mode in ("prior", "clean") and k in ("from F", "from N"):
+            local = Counter()
+            for d, x, y, _ in values:
+                local[d] += x-y
+            print("date excess", [(d, round(float(local[d]), 4)) for d in sorted(local)])
+            print("informative dates, omission range", len(informative),
+                  float(obs-exp-max(local.values())), float(obs-exp-min(local.values())))
 
 
 def eligible(events, wear, valid, refs, mode):
@@ -381,7 +403,8 @@ def main():
     wear = {t: [r for r in rows if r.role == "1.0"] for t, rows in tags.items()}
     valid = {t: [r for r in rows if r.row not in bad] for t, rows in wear.items()}
     refs = {t: reference(ws) for t, ws in valid.items()}
-    breakdown(groups, refs, valid)
+    for mode in ("tag", "voice", "prior", "clean"):
+        breakdown(groups, refs, valid, wear, days, mode)
     for mode in ("primary", "unshared", "past", "disjoint", "omit"):
         print(mode)
         states = eligible(events, wear, valid, refs, mode)
