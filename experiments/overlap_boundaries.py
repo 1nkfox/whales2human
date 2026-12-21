@@ -292,6 +292,57 @@ def third_group(cases, audit, keys, names):
                            duration_over_mean=float(interval/start))
 
 
+def edge_rows(a, b, cases, audit, names):
+    """Outer clicks of joined 1340, with 1347 and 1376 already present."""
+    pairs, groups_end, local = {}, {}, {}
+    rec, = [r for r in RECS if 1340 in audit[r]["confirmed"]]
+    for r, mapping in names.items():
+        for i, j in mapping.items():
+            if j == SHIFT:
+                continue
+            parts = audit[r]["confirmed"].get(j)
+            x = tuple(t for p in (parts or [i]) for t in a[r][p].times)
+            y = b[r][j].times
+            assert x[0] == y[0]
+            if parts:
+                groups_end[j] = y[-1] - x[-1]
+            else:
+                pairs[r, j] = abs(y[-1] - x[-1])
+            if r == rec:
+                local[j] = dict(S01=x, S19A=y)
+
+    kept = [v for (r, j), v in pairs.items() if r != GROUP_OMIT]
+    assert set(audit[rec]["confirmed"]) == {1340, 1347, 1376}
+    for s in FILES:
+        old = group_records(cases, audit, s, {1347: "joined", 1376: "joined"})
+        o = sum(v["all_O"] for v in old)
+        e = sum(v["exact_E"] for v in old)
+        x = local[1340][s]
+        others = {j: item[s] for j, item in local.items() if j != 1340}
+        # Neither version of 1340 touches an old interval on either clock.
+        for z in local[1340].values():
+            assert all(t[-1] < z[0] or t[0] > z[-1] for t in others.values())
+        end, left = max((t[-1], j) for j, t in others.items() if t[-1] < x[0])
+        start, right = min((t[0], j) for j, t in others.items() if t[0] > x[-1])
+        n = len(others)
+        span = max(t[-1] for t in others.values()) - min(t[0] for t in others.values())
+        rate = Fraction(n) / Fraction(span)  # expected starts per ms
+        d = Fraction(x[-1] - x[0])
+        mean = Fraction(sum(t[-1]-t[0] for t in others.values())) / n
+        cut = d - (o-e)/rate  # full E also includes rate times the old mean
+        first, last = x[1]-x[0], x[-1]-x[-2]
+        assert 0 < cut < min(first, last) and cut + mean > first + last
+        yield dict(table=s, REC=rec, pairs=len(pairs), kept=len(kept),
+                   max_pair_end_ms=float(max(pairs.values())), max_kept_end_ms=float(max(kept)),
+                   **{f"end_delta_{j}_ms": float(v) for j, v in sorted(groups_end.items())},
+                   duration_ms=float(d), O=o, E0=float(e), n=n, span_ms=float(span),
+                   interval_cut_ms=float(cut), full_cut_ms=float(cut+mean),
+                   R_full_at_interval_cut=float(o/(o+rate*mean)),
+                   first_gap_ms=float(first), last_gap_ms=float(last),
+                   left=left, earlier_ms=float(x[0]-end),
+                   right=right, later_ms=float(start-x[-1]))
+
+
 def interactions(cases, audit, keys):
     """Join A, B or both on the same clicks. The two other groups stay absent."""
     rec = {k: r for r, info in audit.items() for k in info["confirmed"]}
@@ -416,6 +467,7 @@ def analyze(root):
                 interactions=list(interactions(cases, audit, keys)),
                 higher_order=list(higher_order(cases, audit, keys)),
                 third_group=list(third_group(cases, audit, keys, names)),
+                edges_1340=list(edge_rows(a, b, cases, audit, names)),
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -454,6 +506,8 @@ if __name__ == "__main__":
                       help="check pairwise reconstruction for triples and all four groups")
     mode.add_argument("--third", dest="csv_key", action="store_const", const="third_group",
                       help="separate observed and expected changes on adding a third joined group")
+    mode.add_argument("--edges", dest="csv_key", action="store_const", const="edges_1340",
+                      help="compare measured outer clicks, equality and first event changes for 1340")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:

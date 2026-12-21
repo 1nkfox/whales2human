@@ -363,6 +363,41 @@ The duration surplus is this full surplus minus D/L. When 1340 enters
 last, D/L is largest because both longer groups are already present.
 The three paths share one final set of rows.
 
+### Can the observed boundaries change the result?
+
+**No.** For 1340, S01 rows 1354 + 1355 and S19A agree on the first
+click. S19A ends 0.0004 ms later. The 17 clicks span 1737.8246 and
+1737.8250 ms. Even counting the S01 pieces separately with 1347 and
+1376 joined leaves 82 overlaps and a full all-start ratio below one
+(0.99104 split, 0.99416 joined on either clock).
+
+All 324 matched pairs and the four confirmed groups have identical
+starts across tables. The largest absolute end difference is 0.0059 ms
+among the pairs, also among the 217 retained here, and 0.0578 ms among
+the groups. These are selected matches. Even moving both outer clicks
+inward by 2 ms each would shorten 1340 by only 4 ms.
+
+| One edge of 1340 moves, others fixed | S01 (ms) | S19A (ms) |
+|---|---:|---:|
+| Shorten to reach one with duration alone | 24.450914 | 24.520387 |
+| First click reaches second / last reaches penultimate | 82.85 / 97.6833 | 82.85 / 97.6833 |
+| Shortening needed for full ratio equality at 82 overlaps | 1054.128493 | 1054.199032 |
+| Extend left to the end of 1339 | 1535.3000 | 1535.3000 |
+| Extend right to the start of 1341 | 3310.0754 | 3310.0750 |
+
+**Shortening** reaches duration-only equality while O stays 82.
+The full ratio there is 0.99430. It cannot reach one by moving the
+outer clicks inward while preserving their order. Of the 0.069473 ms
+difference between duration thresholds, 0.0004 ms comes from 1340
+and the rest from E₀, since the cutoff is d − (O₁ − E₀)L/n.
+
+**Extending** adds no event at contact. Just beyond it, 1339 → 1340
+on the left or 1340 → 1341 on the right raises O to 83. At that jump
+the duration-only ratio crosses above one on the left (1.00347)
+and stays below one on the right (0.99373). The full ratio stays
+below one in both cases. These hypothetical moves locate the
+thresholds. They do not change the 2 ms match rule or the sample.
+
 ## Limits
 
 This compares segmentation within recorders, unlike the cross-tag

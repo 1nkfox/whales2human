@@ -1449,6 +1449,7 @@ python3 -I experiments/overlap_boundaries.py "$D" --groups
 python3 -I experiments/overlap_boundaries.py "$D" --interactions
 python3 -I experiments/overlap_boundaries.py "$D" --higher
 python3 -I experiments/overlap_boundaries.py "$D" --third
+python3 -I experiments/overlap_boundaries.py "$D" --edges
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1538,6 +1539,18 @@ positive values in ascending order to find the tightest crossings.
 `interval_surplus_ms` rescales the latter surplus by REC span in ms
 divided by its old row count. `duration_over_mean` compares the added
 duration with the old mean in that REC.
+
+Use `--edges` or JSON `edges_1340` to [check the 1340 boundaries](../theories/current/overlap-boundaries.md#can-the-observed-boundaries-change-the-result).
+The two rows hold 1347 and 1376 joined on each clock. First clicks
+are checked for equality. Pair maxima use absolute last-click differences.
+Group end deltas are S19A minus joined S01. The two `cut_ms` columns
+give the shortening needed for equality with O fixed. Compare them
+with the first and last gaps. In the opposite direction, `earlier_ms`
+and `later_ms` measure outward travel to contact with the neighbors
+in S19A row IDs. Only a move strictly beyond contact adds an event.
+For the ratio just past contact at distance h, divide O + 1 by
+E0 + n(d + h)/L for duration alone, or by E1 + nh/L for the full
+ratio. Use d and L in ms and E1 from the corresponding `--third` row.
 
 ## Overlap without roles
 
