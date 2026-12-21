@@ -897,3 +897,25 @@ The S19A focal tags show just two 1+1+3 wearers repeating inside
    all-caller grouping nor ties silently confer identity. Verify
    independently from catalogue keys. Nothing here validates the
    source labels or provides a new holdout.
+
+### Matched check after 06e9c081
+
+I have seen the individual errors. With the returning names supplied,
+duration matched 12/16 groups on seven recordings. With only the
+number of returns it matched 10/27 on 21 recordings and named 4/7
+unavailable groups incorrectly. The denominators changed. Recount
+the latter rule on the same seven recordings and same 16 returning
+groups. Separate withholding the identity set from mixing in
+newcomers. First remove newcomer groups but give the full library
+of candidates. Then include all groups with the correct return count.
+Do the same for spacing. On the eight 1+1+3 pair tests themselves
+swap only the reference to the latest day for each name to see if
+the perfect duration result requires pair-specific recordings.
+Keep the reference time window, profiles and target groups fixed.
+
+For the separate nearest-group comparison (16/27 by spacing, 11/27
+by duration), compare two nonacoustic choices on the exact same
+returners. Take the most recently observed name and the name with
+the most qualifying calls in the 30-day library, splitting ties.
+Check dependence on unit and remove recordings with only one known
+returner. These descriptive checks cannot recover missing names.
