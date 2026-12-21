@@ -76,6 +76,13 @@ Use [Assayag et al. (S19A)](../../SOURCES.md#s19a-retagged-deployment) sw103a on
 [Aluma et al.](../../SOURCES.md#s05-birth-encounter) Haifa annotations.
 One recorder per May day. All 17 July segments represent one encounter.
 
+**Scope of the July check.** The [overlap-order audit](endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers)
+reconstructs all 5,731 S05 labels from timing alone when gaps are rounded
+to 1 ns (5,730 at released precision). Those 25 returns test annotation
+timing and cannot establish a second caller. Keeping the original table
+below, the planned deletion of July leaves 10 returns on three dates
+and a mean gain of −0.199096 bits. The sample remains too small.
+
 | Date | Better / N | Actual gap | 0.8P | 1.2P | Reversed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2016-04-12 | 0 / 1 | −.249 | .084 | .221 | .238 |
