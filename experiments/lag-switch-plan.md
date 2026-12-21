@@ -137,3 +137,41 @@ before aggregation. Does changing only the denominator account for
 any two-delay hits? Reuse all pairs with no retuning. These follow-ups
 are exploratory even on the later date and cannot change the primary
 frequency decision. Use the same command plus --checks.
+
+## After both dates and the level checks
+
+On 23 May the count is 11/1312 (0.84%). Four additions together
+gave 65/328 and the odd/even check gave 38/328. The 23 May details
+hash is `26eeec2adf0f67e031dba162b645295e229b70b08259d3bf71d57fa4a4e0b327`.
+Combining native level, mark alignment and a cropped window yielded
+46/2144 and 4/656 one-position successes. No decision changed.
+
+**Correction to the interim wording above.** The word “including”
+incorrectly treated 209 as a subset of 319. The two tests have the
+same denominator but different criteria. A reviewer of our outputs
+found the intersections are 208 and 36. Preserve the original counts
+and report the intersections and counterexample separately.
+
+### Could one translation do this?
+
+Our four additions deliberately move the donor's four windows
+independently. As a post hoc check, take the same pairs and measure
+the timing edits that required. We have seen examples and the lag
+outputs, not the distribution of required edits. For each row use
+the four supplied marks plus their respective local peak offsets
+as above. Subtract the other row's four times in order. A single
+integer translation of a whole row can put all four peak differences
+within six samples of a chosen delay exactly when the spread of
+these four differences is ≤12 samples. Report the minimum possible
+worst error per pair (half the spread rounded up), count ≤6 and
+give the smallest, median and closest example on each date. Repeat
+with marks alone. This necessity for reproducing the intended peak
+geometry does not test the output scores of a continuous mixture.
+No claims about unobserved calls, source motion or repeated echoes.
+
+As a support check use all unordered pairs of rows retained in the
+primary pairs within each file, counting each once. Show the same
+bounds and total rows with any compatible partner. These overlapping
+choices are dependent. Do not select donors from them for rescoring.
+Expect few matches because the original rhythms vary. Keep the
+original pairings and verdict regardless. Use --checks.

@@ -138,9 +138,13 @@ def readings(c, clean):
             'odd': pick(c[::2].sum(0)), 'even': pick(c[1::2].sum(0))}
 
 
-def trial(u, v, level, crop):
+def trial(u, v, level, crop, native=False, marks=False, isolate=False):
     target, kt = peaks(u)
     donor, kd = peaks(v)
+    if native:
+        target, donor = (a - a.mean(1, keepdims=True) for a in (u, v))
+    if marks:
+        kd = kt
     clean = curves(corr(target))
     x = np.pad(target, ((0, 0), (0, 0 if crop else 330)))
     rx = corr(x)
@@ -157,7 +161,13 @@ def trial(u, v, level, crop):
         err = np.max(abs((plus+minus)/2-separate)/separate[:, :1])
         if not err < 1e-10:
             raise ValueError('signed correlation identity')
-        for name, r in [('added', plus), ('inverted', minus), ('separate', separate)]:
+        terms = [('added', plus), ('inverted', minus), ('separate', separate)]
+        if isolate:
+            for label, r in terms[:2]:
+                # Replace only zero lag, leaving all numerator products untouched.
+                terms.extend([('numerator '+label, np.c_[separate[:, 0], r[:, 1:]]),
+                              ('energy '+label, np.c_[r[:, 0], separate[:, 1:]])])
+        for name, r in terms:
             for test, lags in readings(curves(r), clean).items():
                 out[name, test].append(lags)
         out['base', 'clean'].append(pick(clean.sum(0)))
@@ -227,9 +237,45 @@ def report(name, records):
               'pass' if effect.mean() >= .10 and min(omit) > 0 else 'fail')
 
 
-def run(root, day, details):
+def checks(original):
+    def counts(out, key):
+        def hit(k):
+            return abs(out[key, k] - GAPS) <= 6
+        repeat = hit('odd') & hit('even') & (abs(out[key,'odd']-out[key,'even']) <= 6)
+        return np.array([hit('single').all(1).sum(), hit('four').all(), repeat.all()], int)
+
+    results = defaultdict(list)
+    ratios = []
+    for a,b,u,v in original:
+        clean = max(abs(u).max(),abs(v).max()) < .999*32768
+        for left, right in ((u,v),(v,u)):
+            x,y = (abs(w-w.mean(1, keepdims=True))[:, 90:151].max(1) for w in (left,right))
+            ratios.extend((r,clean) for r in y/x)
+            for name in ('equal','native','marks','crop','combined'):
+                out = trial(left, right, 1., name in ('crop','combined'),
+                            native=name in ('native','combined'),
+                            marks=name in ('marks','combined'), isolate=name=='equal')
+                for label in ('added','separate'):
+                    results[name+' '+label].append((counts(out,label), clean))
+                if name == 'equal':
+                    for term in ('numerator','energy'):
+                        for label in ('added','inverted'):
+                            results[term].append((counts(out, term+' '+label), clean))
+
+    for exclude in (False, True):
+        scale = [r for r,ok in ratios if ok or not exclude]
+        print('clean only', exclude, 'outside half to double',
+              sum(not .5 <= r <= 2 for r in scale), 'of', len(scale))
+        for k, values in results.items():
+            z = [v for v,ok in values if ok or not exclude]
+            print(k, 'directions', len(z), 'single four repeat', *sum(z, np.zeros(3,int)))
+
+
+def run(root, day, details, extra):
     calibration()
     original = pairs(root, day)
+    if extra:
+        return checks(original)
     for name,level,crop in [('primary',1.,False),('half',.5,False),
                             ('double',2.,False),('crop',1.,True)]:
         rows, clean = [], []
@@ -247,6 +293,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data', type=Path)
     parser.add_argument('day', type=int, choices=(20,23))
-    parser.add_argument('--details', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--details', action='store_true')
+    mode.add_argument('--checks', action='store_true')
     args = parser.parse_args()
-    run(args.data, args.day, args.details)
+    run(args.data, args.day, args.details, args.checks)
