@@ -4254,3 +4254,20 @@ original test triples and 289 acoustic triples. Wider-panel errors
 for history, added peak and rotated peak are .330895, .331913 and
 .330445. The program also checks disjoint triples, verifies the
 outcomes via adjacent sorted rows and solves the fit twice.
+
+### Count dispersion on the Azores tag
+
+[External plan](count-dispersion-transfer-plan.md) · [Source](../SOURCES.md#s744a-azores-click-trains).
+Keep the same D and url as above. In addition to the original events
+and manifest obtain the DSWP click table and the Dryad deposit from
+its Zenodo mirror. Add SciPy (tested 1.18.1). Run from repository root.
+
+```sh
+curl -fLsS "$url/data/dswp/buzz_clicks.csv" -o "$D/data/dswp/buzz_clicks.csv"
+curl -fLsS 'https://zenodo.org/records/3981161/files/sw17_196a_data.mat?download=1' -o "$D/sw17_196a_data.mat"
+python3 -IB experiments/count_dispersion_azores.py "$D"
+```
+
+Expect 108 trains and 62 triples, .4679815 and .4730157 mean errors,
+and seven of 18 dives helped. The script checks the input hashes,
+count lists, two rate calculations, two fits, controls and omissions.

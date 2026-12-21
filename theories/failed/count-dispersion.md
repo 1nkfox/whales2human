@@ -57,3 +57,47 @@ Augmented least squares reproduced all predicted values. These checks
 use the same files. The wider comparison fails the planned improvement
 rule. A new test would need independent acoustic sampling with click
 detection quality recorded before selecting tags for movement analysis.
+
+## One Azores deployment as an external check
+
+**The extra rate information also lost here.** In 62 consecutive
+triples from 18 dives, the average absolute log-count error rose from
+.467982 to .473016. The peak helped seven dives, including dive 8
+(.59028 to .56721), but hurt eleven, including dive 9 (.92533 to
+.94212). The paired 95% interval for gain is [−.01504, +.00338]
+when resampling dives with the fit held fixed. Leaving any one dive
+out gives −.00669 to −.00190. These dives share a whale.
+
+The [external plan](../../experiments/count-dispersion-transfer-plan.md)
+preceded these forecasts. [Tønnesen et al.](../../SOURCES.md#s744a-azores-click-trains)
+released one deployment, sw17_196a, also used for other questions
+in [#444](https://github.com/DenisSergeevitch/whales2human/pull/444)
+and [#503](https://github.com/DenisSergeevitch/whales2human/pull/503).
+Neither training nor the original CETI evaluation for this question
+used this tag. We kept the acoustic DSWP coefficients, including the
++.02019 peak slope, and used no Azores data to set them.
+
+Of 27 dives, one had no buzz list. The other 26 supplied 108 trains.
+Counts and endpoints agree with the click lists. Use time from the
+first mark to the last for duration. Estimate the median of reciprocal
+inter-click intervals, and the maximum smoothed rate using the
+[DSWP procedure](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/src/dswp/buzz_thresholds.py#L36-L62).
+The median reconstruction matched 3,685/3,685 DSWP labels. The peak
+matched 3,671 exactly within 0.000001 Hz. The other 14 lie within
+the edge check. Use the published DSWP features for training.
+
+| Check | History | Add peak | Shift peak | Repeat | Training median |
+|---|---:|---:|---:|---:|---:|
+| Equal dive weight | .467982 | .473016 | .475037 | .696737 | .495950 |
+| Equal triple weight | .443026 | .449240 | .448961 | .672308 | .463653 |
+| Disjoint triples, 27 tests, 1,133 training | .511665 | .527993 | .521862 | .728106 | .535746 |
+
+On 60 changed rows in 16 dives the real cue beat rotation (.448085
+versus .450359) but not the primary history comparison overall.
+Changing the rate window boundary by a nanosecond either way left
+the primary numbers unchanged. Inverting the median interval gave
+.467981 and .473016. Direct counting inside each rate window and an
+augmented least-squares fit independently checked the reconstruction.
+A missed detection can affect both rates and counts. These results
+support retiring this particular forecast. They cannot establish
+that pursuit effort is unrelated to the number of clicks.
