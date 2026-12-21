@@ -224,4 +224,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
 
+*Reviewed 2026-12-20 in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403). No discovery changed. [T-403](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/226 after five post hoc review fixes; 11/41 vs 94/228 after three; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
+
 *Reviewed 2026-12-20 in [#325](https://github.com/DenisSergeevitch/whales2human/pull/325). No discovery changed. In [12 paired-tag cases](theories/failed/paired-stay.md), the second whale stayed down after all 8 fast openings by the first whale. Its own earlier descent already explained 10, and the stratified test gave p = 0.25. W02's caller rule gave 9 of 10 on four later tags (p = 0.111). This is short of the planned threshold but does not contradict [W02](discoveries/dive.md).*
