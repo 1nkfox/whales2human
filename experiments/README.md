@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## ADEON 3D foraging listener
+
+[Report](../theories/failed/adeon-3d-listener.md) · [Frozen plan](adeon-listener-plan.md) · [Primary scorer](adeon_listener.py) · [Checksums](adeon-listener.sha256).
+
+Uses [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) 4-channel 16 kHz / 24-bit bottom-lander FLAC recordings (`26` pre-registered holdout dates = `13 BLE + 13 SAV`, `734.86 MB`, plus `7` spent development FLACs across `3` dates) and [SADEONP](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) hourly presence spreadsheets (`4` CSVs). Keep all external FLACs and `metadata/*.csv` outside the checkout under `$D` and verify checksums before running (`shasum -a 256 -c experiments/adeon-listener.sha256` from `$D`). Tested offline with Python 3.12, NumPy 2.5.5, SciPy 1.18.1, and SoundFile 0.14.0 (`uv run --offline --python 3.12 --with numpy --with scipy --with soundfile`).
+
+```sh
+python3 -I experiments/adeon_listener.py --selftest
+python3 -I experiments/adeon_listener.py --power-check
+python3 -I experiments/adeon_listener.py --dev "$D" --sha256 experiments/adeon-listener.sha256 --placebo --details
+python3 -I experiments/adeon_listener.py --holdout "$D" --sha256 experiments/adeon-listener.sha256 --placebo --details
+```
+
+Expected primary outputs:
+- `--selftest`: all 7 pipeline, `#244`, and SHA-256 locks pass (`L_eff = 48.94 cm` vs `49.00 cm`, `CV = 0.98%`, `whaleA_err = 0.04°`, Lloyd's mirror `z = 300.2 m` vs `300 m`, `SW=2, MINKE=1, HF_DELPH=1`, placebos `1144 → 9 / 0`, planted cue `+1.80` vs pre-cue `+0.25 deg/min`, `#244` `+2.5 deg/min` constant turn → `−0.001 deg/min, p_shift = 0.665`, missing SHA-256 raises `ValueError`).
+- `--power-check` (`M = 1,000` dev-calibrated `N = 26` cohorts): `H0` primary `2.5%` / full-PASS `0.9%`; `H0_#244` primary `3.0%` / full-PASS `0.7%`; `H1 (+0.55 deg/min)` primary `86.4%`; `H1 (±0.65 deg/min)` full-PASS `85.2% / 84.9%`; `H1 (+0.75)` full-PASS `92.9%`.
+- `--dev --placebo` (`7` spent FLACs, `3` dates): `amar384` `L_eff = 48.68 cm (CV 2.72%, pass=True)`, `amar509` `L_eff = 49.07 cm (CV 1.64%, pass=True)`; `SW=34, MINKE=3, HF_DELPH=2`; placebos `45,033 → 111 (99.75%) / 0 (100%)` with `0` tracks and `0` events; `156` events, `Δ = +0.1324 deg/min (p_shift = 0.7560, p_date = 0.2569)`, verdict `INCONCLUSIVE (coverage gap)`.
+- `--holdout --placebo` (`26` untouched dates, `734.86 MB`, ~8 min): all 4 deployments pass 6-DOF calibration (`amar384 49.14 cm`, `amar705 49.20 cm`, `amar509 49.24 cm`, `amar679 47.79 cm`); `SW=90, HF_DELPH=7, MINKE=3, WEAK=4`; placebos `141,111 → 395 (99.72%) / 0 (100.00%)` with `0` SW tracks and `0` events; **`17` scored dates (`9 BLE`, `8 SAV`), `397` non-overlapping events** (`1,394` excluded), **`Δ_hat = −0.4757 deg/min`**, `p_shift = 0.0550`, `p_date = 0.0992`, `pre_cue = −0.0345 (p_pre_diff = 0.1702)`, `a_twd = −0.8745 (p_shift = 0.0090)`, `LODO MSE 9.9131 → 9.8521 (+0.0611)`, `max_lev = 0.359`, `BLE = +0.1927` vs `SAV = −1.2276`, Lloyd's mirror `185` events (`t_prop` med `+0.955 s`, min `+0.013 s`), frozen verdict **`FAIL`**.
+
+An independent blind second implementation (`experiments/adeon_listener_check.py`) and replay command will be added in Commit #5.
