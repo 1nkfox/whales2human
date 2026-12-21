@@ -4229,3 +4229,51 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Own-cycle shortage
+
+[T-PRNUM](../theories/current/own-cycle.md) follows the
+[frozen plan](own-cycle-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against [own-cycle.sha256](own-cycle.sha256)
+with paths relative to `$D`. It needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/own_cycle.py --test
+python3 -I experiments/own_cycle.py "$D" --cases scorer.tsv
+python3 -I experiments/own_cycle_check.py "$D" --cases check.tsv
+~~~
+
+The self-tests take about 45 s and end `self-tests passed`. Each data run
+takes about 7 minutes, almost all of it the 499 rotations. Pass
+`--rotations 0` for a 30 s run, which leaves p unknown and so ends
+`VERDICT: evidence gap`. The scorer prints the tag dates (sw115b, sw133b,
+sw134a in 2016) and `duplicate-flagged rows: 457`. It then reconciles 1,580
+candidate wearer rows: focal unknown 157, unknown end 2, duplicate flag 372,
+own overlap 0, origin blocked 6, no follow-up 47, **retained 996**. Next come
+959 events with 37 censored, and the tables by date and by tag (intervals,
+events, O, E_own) shown on the result page. The dominant tag sw061b holds
+378 of 959 events and 82 of 135 cue events. The model lines follow:
+
+- full fit `-0.247254, 0.180061, -0.203982`, HR cue 0.7809
+- held-out gain `0.001436` nats per event, with per-date gains
+- jackknife SE 0.106996, HR 95% CI 0.6332 to 0.9632
+- without 2015-03-02, beta cue −0.325886
+- `rotations 499: E_rot 293.0220`, median rotated beta 0.077372,
+  p_lower 0.0020, p_upper 1.0000
+- `O 135; E_own 157.5413; O/E_own 0.8569; O/E_rot 0.4607`
+- `VERDICT: supported`
+
+The sensitivity lines are: window (0.25, 2] HR 0.6788 (O 105, E_own
+137.5781); without sw061b HR 0.7219 on 581 events; without the
+own-activity covariate HR 0.7922.
+
+The checker prints the same counts, coefficients, gains, jackknife and
+rotation statistics to 6 decimals (mean rotated beta 0.074323). It
+prints 455 flagged rows because it compares all 40 stored ICI columns.
+Comparing only the first n−1 gives 457, as in the scorer, and the
+retained cases are the same either way. The two case tables agree on
+every interval, origin, follow-up length, event and cue value. In the
+`target` column the scorer leaves censored intervals blank and the
+checker gives the next wearer row. No manual steps.
