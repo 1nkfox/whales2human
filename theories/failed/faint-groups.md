@@ -85,6 +85,16 @@ The plan's secondary check looked for the multipulse structure of sperm whale cl
 
 With possible codas added, the upper end stays below 1 in all 10 runs with T-124's shuffle seeds 0–9 (0.992–0.998). It stays below 1 in 9 of 10 runs with bootstrap seeds 1–10 (0.989–1.002). Without the additions it is 0.869–0.883 throughout.
 
+## The paired tag, checked after scoring
+
+Three of the seven possible codas at 0–2 s come from sw140a_Coda_15, which sw140b_Coda_19 recorded at the same time from a few metres away. A [rule fixed before that audio was read](../../experiments/faint-groups-paired-plan.md) asked whether each possible coda in the clip also arrives on sw140b. The two tags share 9 annotated codas, so the shift between them is known: 1.190 s, over a 151.6 s overlap. A group counts as heard if at least max(3, n − 1) of its n clicks have a sw140b pick within 2 ms at one delay within 10 ms of the shift.
+
+- **Possible codas:** 0 of 10 in the overlap are heard on sw140b, including all three at 0–2 s. None has even one click matched.
+- **Negative control:** 0 of 30 moved copies are heard.
+- **Positive control:** only 4 of 8 annotated non-wearer codas are heard, below the rule's 80%, so the check is **not informative**.
+
+sw140b's threshold is 15 times sw140a_Coda_15's (0.0697 against 0.0046), so faint events on sw140a may simply not register there. The groups may be noise local to one tag, but this check cannot show it.
+
 ## Checks
 
 - **Before outcomes.** The [plan](https://github.com/lemonleks/whales2human/commit/ccc17abf) was committed and pushed at 17:46:25 UTC on 21 December, before any candidate existed. The [gate and readings](https://github.com/lemonleks/whales2human/commit/bdbd6320) followed at 17:53:17 UTC, before any group was placed relative to a wearer coda or any ratio was computed. The times are commit times; GitHub's push record for the fork is the independent record.

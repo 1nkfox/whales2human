@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/faint_groups.py DATA_DIR (--test | --gate | --score | --seeds)
+"""Usage: python3 -I experiments/faint_groups.py DATA_DIR (--test | --gate | --score | --seeds | --paired)
 
 Do unmarked faint codas from other whales explain the 2018 post-coda shortage? See faint-groups-plan.md.
 DATA_DIR holds S04/ (first worksheets and FLAC), t124/ (T-124's code and inputs.sha256), t404/ (T-404's
@@ -289,6 +289,73 @@ def seeds(data, rga, t124):
                   + f"; below 1 in {sum(r[4] < 1 for r in res)} of {len(res)}")
 
 
+PAIR = ("sw140a_Coda_15", "sw140b_Coda_19")
+
+
+def paired(data, rga, t124):
+    """Addendum (faint-groups-paired-plan.md): which possible codas of sw140a_Coda_15 also arrive on sw140b_Coda_19."""
+    from scipy.signal import find_peaks
+    entries = Path(__file__).with_name("sensor-shape.sha256").read_text().split()
+    digests = dict(zip(entries[1::2], entries[0::2]))
+    for suffix in ("xls", "flac"):
+        rga.verify(data / "S04" / f"{PAIR[1]}.{suffix}", digests[f"{PAIR[1]}.{suffix}"])
+    recs, clips = build(rga, t124, data)
+    cl = next(c for c in clips if c.name == PAIR[0])
+    rows_a = [(f, c) for f, _, c in rga.worksheet(data / "S04" / f"{PAIR[0]}.xls") if f is not None]
+    rows_b = [(f, c) for f, _, c in rga.worksheet(data / "S04" / f"{PAIR[1]}.xls") if f is not None]
+    links = [cb[0] - ca[0] for _, ca in rows_a for _, cb in rows_b if len(ca) == len(cb) >= 3
+             and all(abs((y - x) - (v - u)) <= 0.002 for x, y, u, v in zip(ca, ca[1:], cb, cb[1:]))]
+    mode = Counter(round(d) for d in links).most_common(1)[0][0]
+    links = [d for d in links if abs(d - mode) <= 3]
+    s = median(links)
+    lo = max(min(c[0] for _, c in rows_a), min(c[0] for _, c in rows_b) - s)
+    hi = min(max(c[-1] for _, c in rows_a), max(c[-1] for _, c in rows_b) - s)
+    env, maxed, rate = rga.envelope(data / "S04" / f"{PAIR[1]}.flac")
+    other_b = [t for f, c in rows_b if f is False for t in c]
+    thr = float(np.percentile(maxed[np.round(np.asarray(other_b) * rate).astype(int)], 10))
+    picks = np.sort(find_peaks(env, height=thr, distance=round(rga.SPACING * rate))[0] / rate)
+    print(f"{PAIR[0]} / {PAIR[1]}: {len(links)} shared codas, shift {s:.6f} s, overlap {lo:.3f} to {hi:.3f} s; "
+          f"sw140b threshold {thr:.6f}, picks {len(picks)}")
+
+    def best(clicks):
+        top = 0
+        for step in range(-100, 101):
+            d = s + step / 10000
+            k = np.searchsorted(picks, np.asarray(clicks) + d)
+            near = [min(abs(picks[j] - (t + d)) if j < len(picks) else math.inf,
+                        abs(picks[j - 1] - (t + d)) if j else math.inf) for j, t in zip(k, clicks)]
+            top = max(top, sum(x <= 0.002 for x in near))
+        return top
+
+    def heard(clicks):
+        return best(clicks) >= max(3, len(clicks) - 1)
+    inside = lambda c: lo <= c[0] and c[-1] <= hi
+    units = [(g, p) for g, c, p in candidates([cl], recs)[PAIR[0]] if c == CLASSES[3] and inside(g)]
+    print("units: first click s, clicks, position, best count, heard on both tags")
+    out = {}
+    for g, p in units:
+        b = best(g)
+        out[g[0]] = b >= max(3, len(g) - 1)
+        print(f"  {g[0]:.4f} {len(g)} {p} {b} {'yes' if out[g[0]] else 'no'}")
+    pos = [c for c in cl.other_rows if len(c) >= 3 and inside(c)]
+    neg = [[t + m for t in g] for g, _ in units for m in (5, 7, 11, 13)]
+    neg = [c for c in neg if inside(c) and not cl.rec.marked([c[0], c[-1]])]
+    n_pos, n_neg = sum(map(heard, pos)), sum(map(heard, neg))
+    print(f"units heard {sum(out.values())}/{len(out)}; positive control {n_pos}/{len(pos)} "
+          f"({n_pos / len(pos):.6f}); negative control {n_neg}/{len(neg)} ({n_neg / len(neg) if neg else math.nan:.6f})")
+    informative = n_pos / len(pos) >= 0.8
+    one_tag = []
+    for g, p in units:
+        if p == "0-2":
+            verdict = ("two-tag" if out[g[0]] else "one-tag only") if informative else "not informative"
+            print(f"  0-2 s group at {g[0]:.4f}: {verdict}")
+            if informative and not out[g[0]]:
+                one_tag.append(g[0])
+    possible = {n: [g for g, c, _ in gs if c == CLASSES[3] and not (n == PAIR[0] and g[0] in one_tag)]
+                for n, gs in candidates(clips, recs).items()}
+    show_oe(rga, t124, augmented(recs, possible), "EXPLORATORY: possible codas minus one-tag-only groups")
+
+
 def show_oe(rga, t124, recs, label):
     O, E, oe, lo, hi = oe_interval(t124, recs)
     _, lo2, hi2 = rga.oe_with_interval(t124, recs)
@@ -454,7 +521,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path, nargs="?")
     mode = parser.add_mutually_exclusive_group(required=True)
-    for m in ("--test", "--gate", "--score", "--seeds"):
+    for m in ("--test", "--gate", "--score", "--seeds", "--paired"):
         mode.add_argument(m, action="store_true")
     args = parser.parse_args()
     if args.test:
@@ -464,6 +531,8 @@ def main():
     rga, t124 = load(args.data_dir)
     if args.gate:
         gate(args.data_dir, rga, t124)
+    elif args.paired:
+        paired(args.data_dir, rga, t124)
     elif args.seeds:
         seeds(args.data_dir, rga, t124)
     else:
