@@ -582,6 +582,7 @@ def self_test():
 # ---------------------------------------------------------------- post hoc (added after scoring)
 
 SHARE = Fraction(1, 1000)
+TINY_LINE = 2605              # S19A CSV line (header = 1) of the sw091a wearer coda in P5
 
 
 def shared_clicks(a, b, t0):
@@ -602,7 +603,9 @@ def posthoc(rows, cases, ys, flips):
     """Not in the frozen plan. (1) The opposite (attraction) tail of the
     same coda sign-flip null, with the same draws as G3. (2) The raw-scale
     x coefficient. (3) The gates after removing near opportunities whose
-    cue row shares two or more earlier clicks with the wearer row."""
+    cue row shares two or more earlier clicks with the wearer row.
+    (5)-(6), added at review: leverage of the (3) + dominant-date gain on one
+    microsecond-gap wearer coda and on rows with any stored gap <= 1 ms."""
     print("\nPost hoc checks (added after scoring; not gates, not in the plan)")
     mo = Moments(cases, ys)
     w, mean, sd = fit_m(mo, len(BASE))
@@ -636,6 +639,36 @@ def posthoc(rows, cases, ys, flips):
           f"> 0 in {sum(v > 0 for v in g['fold_b'].values())} of {len(g['fold_b'])} folds; "
           f"avoidance p {g['p']:.4f}; without {g['dom_date']}: gain {g['gain4']:+.4e}, "
           f"x coefficient {g['b4']:+.6f}")
+    # P5-P6 added in the review of #451 (credit @vezmenov): leverage of the
+    # P3 + dominant-date gain. Base = P3 removed and the dominant date dropped.
+    base = [c for c in keep if c["date"] != g["dom_date"]]
+
+    def lev(label, sub):
+        _, mse, _, fb, allm = lodo(sub, [c["y"] for c in sub])
+        b = fit_m(allm, len(MODELS["M1"]))[0][-1]
+        print(f"    {label}: n {len(sub)}, near > 0 {sum(c['near'] > 0 for c in sub)}; MSE M0 "
+              f"{mse['M0']:.6f}, M1 {mse['M1']:.6f}; gain {mse['M0'] - mse['M1']:+.6f}; "
+              f"x coefficient {b:+.6f}, > 0 in {sum(v > 0 for v in fb.values())} of {len(fb)} folds")
+
+    print(f"P5. one wearer coda with a microsecond gap (S19A line {TINY_LINE}, "
+          f"ICI2 = 1.4e-6 s): leverage on the P3 + {g['dom_date']} gain")
+    lev(f"P3 removed, {g['dom_date']} dropped (as P3 above)", base)
+    nk = [c["k"] for c in base if c["line"] == TINY_LINE and c["near"] > 0]
+    lev(f"  and its {len(nk)} near cases (k = {', '.join(map(str, nk))}) dropped",
+        [c for c in base if not (c["line"] == TINY_LINE and c["near"] > 0)])
+    lev("  and the whole wearer coda dropped", [c for c in base if c["line"] != TINY_LINE])
+
+    def tiny(r):
+        return any(x <= SHARE for x in r["gaps"])
+
+    def screened(sub):
+        return [c for c in sub if not tiny(byline[c["line"]])
+                and not (c["cue_line"] is not None and tiny(byline[c["cue_line"]]))]
+
+    print("P6. drop every case whose wearer row or selected cue row has a stored gap <= 1 ms "
+          "(whole rows, retrospective)")
+    lev(f"P3 removed, {g['dom_date']} dropped, then screened", screened(base))
+    lev("all retained cases, screened (P3 kept, all dates)", screened(cases))
     print("P4. the 12 nearest projections (tag, CSV line, click k, date, delta ms, x, y ms, cue line)")
     for c in sorted(near, key=lambda c: (-c["near"], c["tag"], c["line"], c["k"]))[:12]:
         print(f"    {c['tag']} {c['line']} {c['k']} {c['date']} {1000 * float(c['delta']):+.2f} "

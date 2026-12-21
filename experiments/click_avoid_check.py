@@ -70,6 +70,7 @@ def load(d):
                     break
                 gaps.append(g)
             w.gaps, w.unknown = gaps, unknown
+            w.raw = [Fr(r[f"ICI{j}"].strip() or "0") for j in range(1, min(w.n - 1, 40) + 1)]
             c = [w.start]
             for g in gaps:
                 c.append(c[-1] + g)
@@ -136,7 +137,7 @@ def evaluate(a, k, tagrows, use_dup=True):
         return REASONS[5], None
     c = a.clicks
     fw = c[k] + (c[k] - c[k - 1])
-    best = None
+    best = brow = None
     for b in sorted(hist, key=lambda r: r.line):
         if not b.nonwearer:
             continue
@@ -147,7 +148,7 @@ def evaluate(a, k, tagrows, use_dup=True):
         if fo <= t0:
             continue
         if best is None or abs(fo - fw) < abs(best - fw):
-            best = fo
+            best, brow = fo, b
     e = c[k + 1] - fw
     y = min(Fr(40), max(Fr(-40), 1000 * e))
     if best is None:
@@ -160,7 +161,7 @@ def evaluate(a, k, tagrows, use_dup=True):
     g1 = c[k] - c[k - 1]
     f = dict(lg=math.log(g1), dr=math.log(g1 / (c[k - 1] - c[k - 2])) if k >= 2 else 0.0,
              first=1 if k == 1 else 0, lk=math.log(k), other=other,
-             near=float(near), x=float(x), y=float(y))
+             near=float(near), x=float(x), y=float(y), row=a, cue=brow, t0=t0)
     return None, f
 
 
@@ -232,6 +233,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data")
     ap.add_argument("--cases", required=True)
+    ap.add_argument("--posthoc", action="store_true",
+                    help="also print the post hoc leverage checks added at review")
     args = ap.parse_args()
     check_hashes(args.data)
     rows, tdate = load(args.data)
@@ -304,12 +307,46 @@ def main():
     bR, _ = fit(rest, M1)
     print(f"G4: n={len(rest)} MSE0={g0:.10f} MSE1={g1:.10f} gain={g0 - g1:.10f} x_coef={bR[-1]:.9f}")
 
+    if args.posthoc:
+        posthoc(opps, ddate)
+
     with open(args.cases, "w", encoding="utf-8", newline="") as f:
         f.write("tag\tline\tk\tdate\tlg\tdr\tfirst\tlk\tother\tnear\tx\ty\n")
         for o in sorted(opps, key=lambda o: (o["tag"], o["line"], o["k"])):
             f.write("\t".join([o["tag"], str(o["line"]), str(o["k"]), o["date"],
                                fmt(o["lg"]), fmt(o["dr"]), str(o["first"]), fmt(o["lk"]),
                                str(o["other"]), fmt(o["near"]), fmt(o["x"]), fmt(o["y"])]) + "\n")
+
+
+# ---------- post hoc leverage checks (added at review of #451, not in the plan) ----------
+MS = Fr(1, 1000)
+
+
+def n_shared(o):
+    """Cue-row clicks at or before t0 within 1 ms of a wearer click at or before t0."""
+    mine = [v for v in o["row"].clicks if v <= o["t0"]]
+    return sum(1 for v in o["cue"].clicks if v <= o["t0"] and any(abs(v - m) <= MS for m in mine))
+
+
+def posthoc(opps, ddate):
+    def show(label, sub):
+        m0, m1, per, xco = lodo(sub)
+        b, _ = fit(sub, M1)
+        print(f"{label}: n={len(sub)} near>0={sum(o['near'] > 0 for o in sub)} MSE0={m0:.6f} "
+              f"MSE1={m1:.6f} gain={m0 - m1:+.6f} x_coef={b[-1]:+.6f} "
+              f"folds>0={sum(v > 0 for v in xco.values())}/{len(xco)}")
+
+    p3 = [o for o in opps if not (o["near"] > 0 and n_shared(o) >= 2)]
+    base = [o for o in p3 if o["date"] != ddate]
+    print("post hoc (not in plan)")
+    show(f"P3 shared clicks removed, {ddate} dropped", base)
+    show("  minus near cases of S19A line 2605",
+         [o for o in base if not (o["row"].line == 2605 and o["near"] > 0)])
+    show("  minus whole wearer coda 2605", [o for o in base if o["row"].line != 2605])
+    tiny = lambda w: any(g <= MS for g in w.raw)
+    scr = lambda sub: [o for o in sub if not tiny(o["row"]) and not (o["cue"] and tiny(o["cue"]))]
+    show("  minus cases whose wearer or cue row has a stored gap <= 1 ms", scr(base))
+    show("all retained, stored gap <= 1 ms screen only", scr(opps))
 
 
 if __name__ == "__main__":

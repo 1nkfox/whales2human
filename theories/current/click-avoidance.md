@@ -167,6 +167,32 @@ click 3. It clicked 11.0 ms early on sw100b 2998 click 3. The scorer's
   found none. Without the 13: 110 near collisions, coefficient −0.481,
   negative in 14 of 14 folds, avoidance p = 0.955. After also dropping
   2015-03-02, the gain is −0.083 and the coefficient −0.367.
+- **That last gain is unstable: one wearer coda flips its sign.** (Added
+  at review, post hoc, after a leverage check by
+  [@vezmenov](https://github.com/vezmenov) on #451; recomputed here by
+  both the scorer and the checker.) The sw091a wearer coda on S19A CSV
+  line 2605 (header = line 1) has a stored second gap of 1.4 µs. Its
+  clicks 1 and 2 both lie within 0.08 ms of the same click of the cue
+  row on line 2604. The P3 screen counts matched *cue* clicks, so it
+  counts one and keeps the row. Starting from the 2,411 cases left after
+  the 13 shared-click cases and 2015-03-02 are removed (48 near
+  collisions, gain −0.083, the earlier version above):
+
+  | Further cases removed (post hoc) | Cases | Near | MSE M0 → M1 (ms²) | Gain | `x` coefficient (folds > 0) |
+  | --- | --- | --- | --- | --- | --- |
+  | none (earlier version) | 2,411 | 48 | 350.4017 → 350.4844 | −0.083 | −0.367 (0 of 13) |
+  | the 3 near cases of line 2605 (`k` = 1, 5, 10) | 2,408 | 45 | 349.3175 → 349.1006 | **+0.217** | −0.519 (0 of 13) |
+  | the whole wearer coda on line 2605 | 2,398 | 45 | 349.6138 → 349.3950 | +0.219 | −0.520 (0 of 13) |
+  | every case whose wearer row or selected cue row has any stored gap ≤ 1 ms | 2,365 | 45 | 331.2359 → 330.7267 | +0.509 | −0.767 (0 of 13) |
+
+  The same ≤ 1 ms screen on all 4,116 retained cases (shared-click cases
+  and all dates kept) leaves 4,066 cases and 120 near collisions, gain
+  +0.211, coefficient −0.623 (0 of 14 folds). The sign of the *gain* in
+  the P3 + dominant-date check therefore depends on three cases. It
+  should not be read as evidence either way. The fitted `x` coefficient
+  stays negative (toward the other click) in every variant and every
+  fold, and the frozen gates and verdict do not change. These are
+  leverage checks chosen after seeing the data, not tests.
 
 ## What this does and does not show
 
@@ -179,7 +205,8 @@ click 3. It clicked 11.0 ms early on sw100b 2998 click 3. The scorer's
 - The lean toward the other click is **consistent with** several
   explanations, and none of them is identified. (1) Whales may pull their
   clicks toward each other's rhythm. (2) Clicks close together may be
-  attributed to the wrong voice, as the 13 shared-click cases suggest.
+  attributed to the wrong voice, as the 13 shared-click cases and the
+  microsecond-gap wearer coda on line 2605 suggest.
   (3) Annotators may place close clicks consistently.
 - **Strongest limitation: power.** Only 123 near collisions remained,
   half from one tag, and the residual spread is about 18.6 ms. A real
@@ -200,14 +227,22 @@ tag or by pulse structure measured from audio. Gather at least 500 near
 collisions from five or more wearers, with no tag supplying more than a
 third. Freeze the attraction direction as the prediction, keep the same
 baseline and null, and screen shared clicks (any two clicks within
-1 ms) before scoring.
+1 ms) before scoring. Screen within rows too, not only between them, as
+[@vezmenov](https://github.com/vezmenov) suggested on #451: before
+scoring, exclude any case whose wearer row or cue row has two observed
+clicks up to `t0` within 1 ms of each other. This check uses only the
+observed prefix, so it never screens on future outcomes, and it keeps
+microsecond gaps out of the log-gap predictors. It would not remove
+case `k` = 1 of line 2605, where the 1.4 µs gap is the outcome itself.
+Such a case stays in and is clipped, because screening on the outcome
+is not allowed.
 
 ## Commands
 
 ```sh
 python3 -I experiments/click_avoid.py "$D" --test --cases scorer.tsv
 python3 -I experiments/click_avoid.py "$D" --posthoc
-python3 -I experiments/click_avoid_check.py "$D" --cases check.tsv
+python3 -I experiments/click_avoid_check.py "$D" --cases check.tsv --posthoc
 cmp scorer.tsv check.tsv
 ```
 
@@ -221,4 +256,8 @@ the same data, not the biology. **Order of work:** the checker happened
 to finish before the scorer was first run on data. The scorer had
 already been written and self-tested against synthetic cases. It was
 committed unchanged before its first data run. The post hoc section was
-added in a later commit, and the frozen output did not change.
+added in a later commit, and the frozen output did not change. The
+P5–P6 leverage checks (line 2605 and the ≤ 1 ms screen) were added at
+review. The checker's `--posthoc` option recomputes them with its own
+shared-click count and solver, and its numbers match to six decimals.
+`--posthoc` changes neither the case table nor the frozen output.

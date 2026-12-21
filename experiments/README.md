@@ -4243,7 +4243,7 @@ needs Python 3.11+ and the standard library only.
 ~~~sh
 python3 -I experiments/click_avoid.py "$D" --test --cases scorer.tsv
 python3 -I experiments/click_avoid.py "$D" --posthoc
-python3 -I experiments/click_avoid_check.py "$D" --cases check.tsv
+python3 -I experiments/click_avoid_check.py "$D" --cases check.tsv --posthoc
 cmp scorer.tsv check.tsv
 ~~~
 
@@ -4263,6 +4263,17 @@ The gates are G1 fail, G2 pass, G3 fail and G4 fail. Power is 5% of 20,
 and the reverse case is supported in 0 of 20. Then come the four planned
 sensitivity lines, ending `Verdict: inconclusive`. `--posthoc` prints
 the attraction tail (p = 0.0320), the raw coefficient (−5.046 ms per
-unit `x`), the shared-click screen (13 of 123) and the 12 nearest cases.
-The checker prints the same counts, MSEs, coefficients, S = −194.744598
-and the G4 refit, and `cmp` reports no difference. No manual steps.
+unit `x`), the shared-click screen (13 of 123; without them and
+2015-03-02, gain −8.2672e-02 and coefficient −0.367392) and the 12 nearest cases.
+It also prints the post hoc leverage checks added at review. Starting
+from that 2,411-case set, P5 drops the three near cases of wearer coda
+S19A line 2605 (`k` = 1, 5, 10). That leaves 2,408 cases and 45 near,
+with MSE 349.317500 → 349.100649 and gain +0.216851. Dropping the whole
+coda gives 2,398 cases and gain +0.218854. P6 drops cases whose wearer
+or cue row has a stored gap ≤ 1 ms, which leaves 2,365 cases, 45 near
+and gain +0.509235. The coefficient is −0.767018 in 0 of 13 positive
+folds. The same screen on all retained cases leaves 4,066 cases and
+gain +0.210603. The checker prints the same counts, MSEs, coefficients,
+S = −194.744598 and the G4 refit. With `--posthoc` it also prints the
+same five post hoc lines to six decimals. `cmp` reports no difference.
+No manual steps.
