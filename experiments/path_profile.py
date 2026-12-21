@@ -6,11 +6,11 @@ import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from functools import lru_cache
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 import numpy as np
-from scipy import signal
+from scipy import ndimage, signal
 import soundfile as sf
 
 HERE = Path(__file__).resolve().parent
@@ -119,6 +119,56 @@ def views(f, times, sensors, step):
     return np.stack(signals).reshape(len(sensors), 2, 4, 2, -1), clipped
 
 
+def intervening(f, channels, t, gap, last, da):
+    """Inspect the covered buoy alarm for an earlier unmarked arrival."""
+    ms = buoy.MS
+    if da is None:
+        print("unavailable fourth delay")
+        return
+    start = t-2500*ms
+    f.seek(start)
+    raw = f.read(gap+2800*ms)[:, [1, 2, 3, 0]]
+    z = signal.sosfilt(buoy.FILTER, raw.T)
+    relaxed = []
+    for ch in z:
+        rms = np.sqrt(np.maximum(0, ndimage.uniform_filter1d(ch**2, 50)))
+        maxima = np.flatnonzero(ndimage.maximum_filter1d(rms, 601) == rms)
+        # Previous full second on the WAV clock, as for #87.
+        hits = []
+        for j in maxima:
+            if t < start+j < t+gap+200*ms:
+                end = (start+j-ms)//buoy.RATE*buoy.RATE-start
+                bg = np.median(rms[end-buoy.RATE:end])
+                if rms[j] >= 2.3*bg > 0:
+                    hits.append(int(j+start))
+        relaxed.append(hits)
+
+    def cc(ch, u, v):
+        a, b = u-start, v-start
+        template = ch[a-60:a+60]
+        block = ch[b-100:b+100]
+        norm = np.sqrt(np.convolve(block**2, np.ones(120), "valid")*(template@template))
+        return np.max(np.abs(np.correlate(block, template))/np.maximum(norm, 1e-24))
+
+    for label, peaks in (("broad", channels), ("relaxed", relaxed)):
+        for shift in (0, -40, -20, 20, 40):
+            found = 0
+            for s in peaks[0]:
+                if not t+250*ms < s < t+gap-12*ms:
+                    continue
+                d = [last.x+shift*ms, last.y, da]
+                windows = [buoy.window(c, s+v, 4*ms) for c, v in zip(peaks[1:], d)]
+                for other in product(*windows):
+                    before = (*last.times(), t+da)
+                    now = (s, *other)
+                    corr = [cc(ch, u, v) for ch, u, v in zip(z, before, now)]
+                    err = [p-s-v for p, v in zip(other, d)]
+                    print(label, "C shift", shift, "ticks", now, "errors", err,
+                          "median cc", round(np.median(corr), 4), np.round(corr, 4))
+                    found += 1
+            print(label, "C shift", shift, "candidates", found)
+
+
 def marked_return(table, t, a, b):
     if t > 270*buoy.RATE-2500*buoy.MS:
         return "edge", 0
@@ -190,6 +240,8 @@ def buoy_check(root, details):
                 count.update(fresh=1, fresh_profile=r["profile"], fresh_level=r["level"])
             outcome, gap = marked_return(table, t, a, b)
             count[("flag " if r["flag"] else "no flag ")+outcome] += 1
+            if r["flag"] and outcome in ("break", "regular"):
+                intervening(f, channels, t, gap, b[-1], db)
             if details:
                 r.update(ticks=times, task2=check, fourth_offsets=[da, db], clipped=clip,
                          fresh=fresh, outcome=outcome, gap=gap)

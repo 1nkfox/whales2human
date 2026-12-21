@@ -157,3 +157,17 @@ delays, unique at that time and the same order and break rules as on
 the bottom. Do not pool, impute a missing return or apply a bottom
 noise calibration to buoys. Publish the disjoint check and verify
 profile decisions from the WAV separately.
+
+## After the descriptive return check
+
+The [covered](https://github.com/Waland2/whales2human/commit/cfdcb5adea4ff730ba3247840629ab4afccf5266)
+flag at WAV tick 26699677 preceded a 1592.16 ms interval. The previous
+three gaps were already shortening. Before inspecting the intervening
+waveforms, check for a missed click between the decision and 12 ms
+before the marked return, with no requirement to be near half-time.
+Use all four buoy channels at the previous B delays, ±4 ms. Compare
+the unscreened #87 peaks with a 2.3 times background, ±3 ms maximum
+screen as in #70. Shift C ±20 or ±40 ms as controls. For candidates
+on all four, report delay residuals and median normalized correlation
+to the prior B pulse (1.2 ms template, ±0.4 ms, absolute maximum).
+These are possible arrivals. Keep the original outcome.
