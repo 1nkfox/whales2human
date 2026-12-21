@@ -241,6 +241,14 @@ that and have no vote. They ask what the movement before the call is.
     agreement would not be a replication. If it fades, movement tied to an
     earlier coda and dying down can explain it.
 
+11. **Near and far comparisons.** @vezmenov rebuilt the sets from the raw
+    files and [split the comparisons](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7898856670)
+    at 60 s from the call. On the calls that have both kinds, the raised swing
+    was small against near moments and large against far ones. We repeat that
+    split here, and before looking apply it to one more measure, the change in
+    rotation 2 to 4 s after the call from checks 9 and 10. If far moments
+    carry that change too, a different activity state can explain it.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page

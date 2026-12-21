@@ -284,6 +284,16 @@ def followup(tags):
             print(f"  {name}, keeping whole tags together p={whole(u, np.array([s['tag'] for s in sets])):.4f}, "
                   f"whole dates p={whole(u, dates):.4f}")
         print(f"  {NAMES[5]} alone, after minus before {across[:, 5].mean():.4f}, whole dates p={whole(across[:, 5:6], dates):.4f}")
+        away = np.array([np.pad(np.abs(np.array(s["moments"]) - s["s"]), (0, MOST + 1 - s["n"]),
+                                constant_values=np.nan) for s in sets])[:, 1:]
+        bands = {"within 60 s": away <= 60, "further away": away > 60}
+        both = np.all([b.any(1) for b in bands.values()], 0)
+        print(f"  {np.nansum(away <= 60)} of {np.isfinite(away).sum()} comparisons within 60 s, both kinds for {both.sum()} calls")
+        for name, v in (("axis swing before", changes(w, earlier)[..., 10]), ("axis swing after", base[..., 10]),
+                        (f"{NAMES[5]}, after minus before", (base - changes(w, earlier))[..., 5])):
+            wins = (v[:, :1] > v[:, 1:]) + .5 * (v[:, :1] == v[:, 1:])
+            print(f"    {name}: " + ", ".join(f"{band} {np.mean([wins[i, b[i]].mean() for i in np.flatnonzero(both)]):.4f}"
+                                             for band, b in bands.items()))
         sensitivity_by_date(w, dates)
         gain = np.sign(np.round(after[:, 10] - before[:, 10], 9))
         print(f"  axis swing ranks higher after the call in {(gain > 0).sum()}, lower in {(gain < 0).sum()}, "
