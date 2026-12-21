@@ -15,9 +15,17 @@ from statistics import mean, pstdev
 
 SHA = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
 # Recording origins in UTC seconds from #119. Joint windows from #236.
-START = {"sw05_199a": 40047, "sw05_199b": 45795, "sw05_199c": 53832,
-         "sw17_182a": 60953, "sw17_182b": 62236,
-         "sw17_186a": 61431, "sw17_186b": 83338}
+def seconds(clock):
+    h, m, s = map(int, clock.split(":"))
+    return 3600*h + 60*m + s
+
+
+START = {"sw05_199a": seconds("11:05:47"), "sw05_199b": seconds("12:43:15"),
+         "sw05_199c": seconds("14:57:12"), "sw17_182a": seconds("16:55:53"),
+         "sw17_182b": seconds("17:17:16"), "sw17_186a": seconds("17:03:51"),
+         "sw17_186b": seconds("23:08:58")}
+assert list(START.values()) == [47147-7200, 52995-7200, 61032-7200, 61235-282,
+                                62236, 61431, 83333+5]
 WINDOW = {"199": (53832, 94395), "182": (62236, 108052), "186": (83333, 128792)}
 
 

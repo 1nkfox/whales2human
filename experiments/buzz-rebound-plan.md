@@ -115,3 +115,15 @@ update and the original on the same eligible cases with seven bins
 on all three marks, so every target bin ends within four seconds.
 Rebuild all features and training outcomes for that check. These
 are post hoc checks on spent dates. Keep the verdict.
+
+## Clock correction after the independent check
+
+The separate clock calculation put 199a_59 at 55,270.9 s and chose
+199b_30. At ecc4fefe it was at 55,370.9 s and excluded. I typed
+40,047 for 11:05:47 UTC instead of 39,947 (47,147 minus 7,200 in
+#236). Replace all origins by clock strings from #119, check each
+against #236 and rerun selection, training and every score. No change
+to the rule. All dates remain spent. Superseded direct errors were
+44.947405 and 14.632583, seven-bin context to original update
+45.798438 to 69.920924 and 9.761786 to 23.258862. The earlier commits
+retain all scoring versions.
