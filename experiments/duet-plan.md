@@ -149,3 +149,90 @@ rotated saving to the actual saving. Check whether a recording-wide
 inclination to vote for B suffices. Recheck the leverage of individual
 turns and inspect support for the nonwearer credit on other tags.
 These are diagnostics on spent data. None can establish a new rule.
+
+## 5R1 follow-up before scoring · 2026-12-21
+
+The first study at [9fa1f59](https://github.com/Waland2/whales2human/commit/9fa1f597430d4911ac2d703107bf018398122e1d)
+stands. Its 3/3 on 5R1 came from one pair in 2008 and 2010.
+[Gero et al., field methods](../SOURCES.md#s24g-identity-cues)
+describe the same recording setup in those two seasons. Does an
+individual difference survive the move from historical recordings to
+animal tags years later? Similarity within a social unit, individual
+growth and changes in recording conditions are serious alternatives.
+
+This is exploratory. I saw the previous results, including
+[#486](https://github.com/DenisSergeevitch/whales2human/pull/486)
+on second-gap transfers, and counted IDs, types, years, available
+spectra and disputed fives. One unfamiliar tagged ID loses all three
+calls to the veto. No distances, transfer choices or combined acoustic
+scores examined. Launch dates remain spent. The previous paired
+eligibility rule does **not** acquire new qualifying pairs here.
+This tests verification against a library given a known unit.
+
+**Primary test.** Use the original S82R 5R1 filter including the 2 ms
+veto. Enroll each four-digit code with ≥3 calls across 2005–2010.
+Average the original vectors within day then equally over days. At
+the end of each later deployment, average all eligible 5R1s and
+compare to every enrolled code in its unit by Euclidean distance.
+Hold out the entire tag period. No change to historical features.
+Run centered log gaps and log duration separately.
+
+Use historical data to decide when to say unknown. For every enrolled
+ID with ≥2 dates compare each date mean to its own mean on all other
+dates. Take the 75th percentile (nearest rank) of those distances,
+pooling one value per ID-day. Accept the nearest name only at or
+inside that radius. Reject ties within 1e-12. Also force a choice,
+then withhold each true name (same radius). Check if **any** single
+distance cutoff could satisfy the count rules even in hindsight.
+
+Use [S19A](../SOURCES.md#s19a-retagged-deployment) five-click focal
+5R1s with valid gaps and matching role 1, named ID, no competing
+focal credit on another tag within 2 ms on all four gaps. Respect
+the release flags in dive.py with its 30 s buffer. Require unique
+matching focal name and 5R1 in [S58B](../SOURCES.md#s58b-spectral-labels)
+codamd.csv by coda number and duration within 1 ms. These catalogues
+share recordings. Require ≥3 eligible calls and ≥2 reference names in
+the tag's unit. Skip mixed-ID tags. Count a deployment once, repeat
+using one vote per returning ID and omit one date at a time. On
+simultaneous qualifying tags keep the larger eligible sample, then
+the first tag alphabetically. For actual missing names, distinguish
+no eligible library from rejection. Never infer a reply from an ID.
+
+With ≥3 returning IDs from ≥2 units require ≥75% of known deployments
+named correctly, no real stranger accepted and ≤25% false names after
+withholding. Require a ≥.10 advantage over duration in the mean of
+known correct rate and real stranger rejection rate. Compare every
+permutation of whole historical names within unit, keeping the same
+permutation across years. A miss retires this rule. Even success
+cannot validate rejection on just one real stranger. Without the
+returner floor report a coverage gap. Show individual call choices
+as a sensitivity on the same dates, using the same radius.
+
+**Receiver check.** Match the eligible 5R1 calls to nonwearer copies
+on another tag that day by [#166](../theories/failed/remote-voice.md)
+timing rules (unique both ways, complete 4–41 click trains, 2 ms per
+gap, offset within 1 s of ≥3 other links for the directed tag pair).
+Use one copy per focal event. Compare the two profiles on the identical
+subset of ≥3 matched calls. Check .2 ms and 50 ms tolerances separately.
+Require three dates and two callers for transfer evidence.
+
+**Additional channels.** S82R has no historical click spectra for
+this comparison. In a separate tag-only check keep the credited
+deployments with ≥3 complete 5R1s. For each returning deployment
+compare to each identity's latest strictly earlier deployment, any
+unit, with ≥2 candidates. Compare rhythm alone to median within-click
+pulse spacing (five valid IPIs, 0 < x < 65535) and log spectra
+([S182C](../SOURCES.md#s182c-click-spectra), mean-centered within
+each of the five clicks over 1–<10 kHz then averaged). Use mean call
+features per deployment and Euclidean distance. Combine three ranks
+equally, abstain on a tie. Require ≥3 returning IDs on ≥3 later dates
+and more correct choices than every channel. Otherwise the benefit
+is unresolved. Pulse spacing may enter attribution and is never an
+independent check. Report time spans, including same-year returns.
+
+Run `python3 -I experiments/duet_5r1.py "$D" --details` on the
+[duet inputs](README.md#t-785-returning-callers) plus the two pinned
+CSVs above. Freeze the scorer first. Cross-check the choices separately.
+Only test the original next-turn rule on 5R1 if ≥3 dates have incoming
+5R1s and the required historical same-REC wearer profiles. Otherwise
+report that support limit before any turn scores.
