@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Remote waveform peaks
+
+[T-986](../theories/current/remote-peaks.md) · [Plan](remote-peaks-plan.md)
+· [Script](remote_peaks.py). Python 3.11+, NumPy and xlrd.
+Use the [S62R](../SOURCES.md#s62r-remote-codas) links for the
+12 XLS files in [the manifest](coda-sonar.sha256). Place the sheets
+and the seven original WAVs with suffixes 086, 104, 109, 116, 205,
+225 and 232 in the same external Remote directory. Use the original
+CETI23 file names. No renaming, resampling or spreadsheet conversion.
+
+```sh
+python3 -IB experiments/remote_peaks.py "$D/Remote"
+```
+
+Expect 174, 153, 0, 1, 20 in the selection line. The two output
+methods are 0 (absolute peak) and 1 (energy). Method 2 bounds
+direct change after excluding any rival or disagreement. Field 1
+is direct rounding, field 2 is rounding click times. Expect zero
+direct changes and one set of 6 changed cells for absolute peaks
+in CETI23-225 row 41. All other cells are unchanged. See
+[#983](https://github.com/DenisSergeevitch/whales2human/pull/983)
+for the date lookup by trimmed recording name in S120.
