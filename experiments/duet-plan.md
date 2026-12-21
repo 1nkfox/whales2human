@@ -804,3 +804,18 @@ breaking ties against the correct name, first at the measured
 distances then allowing ±20 µs per distance adversely. Separate
 the six histories and the enlarged library. Keep the same 75%
 benchmark. No more tuning on these observations.
+
+**One consistency check after 2fddf6f7.** Thirteen of eighteen
+are guaranteed in the enlarged library at measured distances.
+The five other queries need not be simultaneously vulnerable.
+Can a *single* calendar make all five miss? Look for a witness
+using the .10 year filter and one shift per ID, requiring every
+shift to lie inside the actual intersection with photo windows.
+Use the latest qualifying point per ID, ties against the true
+name. Try for ≥.01 year separation from either one-year boundary
+for the blocking points (then .001 if needed). Check actual
+eligibility of later measurements that could supersede them.
+Keep the same 18 queries without using their gaps to choose who
+qualifies. If successful verify the witness directly. Otherwise
+report the conservative bound only. This uses outcomes to find
+a counterexample and cannot reconstruct true recording dates.
