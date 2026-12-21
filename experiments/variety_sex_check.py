@@ -112,6 +112,10 @@ def support(raw, rate, channels, first_gap):
 
 def audit_clocks(d, groups, out, gaps):
     # Choose a single offset per recording on fragments with no forecasts.
+    def strong(height, j):
+        background = sorted(height[j+15*k] for k in range(-10, 11) if k)
+        return height[j] > max(background[-2], 3*median(background))
+
     with (d / "borrow-links.csv").open() as f:
         recording = {int(r["group"]): r["key"] for r in csv.DictReader(f) if r["clip"]}
     used = {row[1] for row in out.values()}
@@ -135,10 +139,7 @@ def audit_clocks(d, groups, out, gaps):
                 for center in (F(500), 500+gaps[i][0]):
                     height = {j: max(dx[ceil((center+j-2)*rate/1000):floor((center+j+2)*rate/1000)+1])
                               for j in range(-450, 451)}
-                    def strong(j):
-                        background = sorted(height[j+15*k] for k in range(-10, 11) if k)
-                        return height[j] > max(background[-2], 3*median(background))
-                    flags.append({j for j in offsets if strong(j)})
+                    flags.append({j for j in offsets if strong(height, j)})
                 if g in used:
                     test[i] = flags
                 else:

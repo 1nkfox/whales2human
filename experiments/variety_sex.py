@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime
 from fractions import Fraction
 from hashlib import sha256
-from itertools import accumulate, combinations, islice, product
+from itertools import accumulate, combinations, islice, pairwise, product
 from math import comb
 from pathlib import Path
 from random import Random
@@ -258,7 +258,7 @@ def turns(d, calls, clean):
         starts = Counter(t for t, _ in seq)
         times = {k: list(accumulate(calls[k].gaps, initial=t)) for t, k in seq}
         counts["first"] += 1
-        for (ta, i), (tb, j) in zip(seq, seq[1:]):
+        for (ta, i), (tb, j) in pairwise(seq):
             a, b = calls[i], calls[j]
             lead = tb - times[i][1]
             if starts[ta] > 1 or starts[tb] > 1:
