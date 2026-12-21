@@ -1,0 +1,211 @@
+"""Assign four recorded clicks to four on another tag without inter-click times."""
+import argparse
+import subprocess
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from hashlib import file_digest
+from itertools import permutations, product
+from pathlib import Path
+from statistics import median
+
+import numpy as np
+import xlrd
+
+HERE = Path(__file__).resolve().parent
+MS = 60
+PERM = np.array(list(permutations(range(4))))
+I, J = np.triu_indices(4, 1)
+
+
+@dataclass
+class View:
+    lag: np.ndarray
+    direct: np.ndarray
+    similarity: np.ndarray
+    level: np.ndarray
+    flags: str
+
+
+def pins(filename):
+    return {Path(name).name: digest for digest, name in
+            (row.split() for row in (HERE / filename).read_text().splitlines())
+            if Path(name).name.startswith('sw140')}
+
+
+def checked(path, digest):
+    with path.open('rb') as f:
+        if file_digest(f, 'sha256').hexdigest() != digest:
+            raise ValueError(f'Check input bytes for {path.name}')
+    return path
+
+
+def sheets(root, hashes):
+    calls = {}
+    for filename, h in sorted(hashes.items()):
+        if not filename.endswith('.xls'):
+            continue
+        path = checked(root / filename, h)
+        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        for i in range(1, sheet.nrows):
+            n, _, _, _, *times = sheet.row_values(i)
+            ticks = np.array([round(v*60000) for v in times if v != ''])
+            if n != len(ticks) or not np.all(np.diff(ticks) > 0):
+                raise ValueError(f'check {filename} row {i+1}')
+            calls[path.stem, i+1] = ticks
+    return calls
+
+
+def links(calls):
+    """T-202 timing and mutual uniqueness, across all supplied sheets."""
+    a = [k for k in calls if k[0].startswith('sw140a') and len(calls[k]) >= 4]
+    b = [k for k in calls if k[0].startswith('sw140b') and len(calls[k]) >= 4]
+    by_window, degree = defaultdict(list), Counter()
+    for x, y in product(a, b):
+        if len(calls[x]) != len(calls[y]):
+            continue
+        delta = calls[y]-calls[x]
+        if max(abs(np.diff(delta))) <= 2*MS:
+            degree.update((x, y))
+            by_window[x[0], y[0]].append((x, y, int(delta[0])))
+    print('rows, >=4, candidate pairs', len(calls), len(a)+len(b), sum(map(len, by_window.values())))
+    for window, group in by_window.items():
+        one = [(x, y, z) for x, y, z in group if degree[x] == degree[y] == 1]
+        keep = []
+        if len(one) >= 4:
+            for x, y, z in one:
+                others = [lag for u, _, lag in one if u != x]
+                if abs(z-median(others)) <= 15*MS:
+                    keep.append((x, y))
+        print('timing', *window, 'candidates unique kept', len(group), len(one), len(keep))
+        if keep:
+            yield window, sorted(keep, key=lambda link: calls[link[0]][0])
+
+
+def normalize(x):
+    n = np.linalg.norm(x)
+    if n == 0:
+        raise ValueError('zero energy')
+    return x/n
+
+
+def shape(x, y):
+    # 121 samples. Index 120 is zero lag.
+    return abs(np.correlate(x, y, 'full')[105:136]).max()
+
+
+def features(audio, ticks, other):
+    lags, snippets, levels = [], [], []
+    seen, flags = set(), set()
+    for t in ticks[:4]:
+        if t < 20*MS or t+12*MS >= len(audio):
+            raise ValueError('edge')
+        local = audio[t-120:t+121]
+        dev = abs(local-local.mean())
+        pos = t-120+dev.argmax()
+        if pos in seen:
+            raise ValueError('shared peak')
+        seen.add(pos)
+        if dev.max() < 3*audio[t-1200:t-300].std():
+            flags.add('W')
+        if abs(audio[t-240:t+721]).max() >= .999*32768:
+            flags.add('C')
+        if np.any(abs(other-t) <= 15*MS):
+            flags.add('N')
+        x = audio[pos-120:pos+600]
+        x = normalize(x-x.mean())
+        autocorr = np.correlate(x, x, 'full')[719+120:719+480]
+        lags.append(normalize(abs(autocorr).reshape(60, 6).max(axis=1)))
+        z = audio[pos-60:pos+61]
+        snippets.append(normalize(z-z.mean()))
+        levels.append(np.log(dev.max()))
+    within = np.zeros((4, 4))
+    for i, j in zip(I, J):
+        within[i, j] = within[j, i] = shape(snippets[i], snippets[j])
+    return View(np.array(lags), np.array(snippets), within, levels-np.mean(levels),
+                ''.join(sorted(flags)))
+
+
+def score(a, b):
+    """The correct B order is used only to grade all 24 competing assignments."""
+    lag = a.lag @ b.lag.T
+    direct = np.array([[shape(x, y) for y in b.direct] for x in a.direct])
+    rel = a.similarity[I, J] - b.similarity[PERM[:, I], PERM[:, J]]
+    level = a.level - b.level[PERM]
+    table = np.column_stack((lag[np.arange(4), PERM].sum(axis=1),
+                             direct[np.arange(4), PERM].sum(axis=1),
+                             -(rel**2).sum(axis=1), -(level**2).sum(axis=1)))
+    rank = (table >= table[0]-1e-9).sum(axis=0)
+    tied = (table >= table.max(axis=0)-1e-9).sum(axis=0) > 1
+    best = PERM[table.argmax(axis=0)]
+    right = (best == np.arange(4)).sum(axis=1)
+    right[tied] = 0
+    return rank, right, best[0] if not tied[0] else None
+
+
+def summarize(label, records):
+    print(label, 'links', len(records))
+    if not records:
+        return
+    ranks, positions, _ = zip(*(score(a, b) for a, b in records))
+    hits = np.array(ranks) == 1
+    print(' exact', *hits.sum(axis=0), 'positions', *np.sum(positions, axis=0),
+          'median rank', *np.median(ranks, axis=0))
+    if len(records) >= 2:
+        control = []
+        for k in range(1, len(records)):
+            control.append(sum(score(a, records[(i+k) % len(records)][1])[0][0] == 1
+                               for i, (a, _) in enumerate(records)))
+        print(' false pair exact', *control, 'mean', round(float(np.mean(control)), 3))
+        remaining = hits.sum(axis=0)-hits
+        print(' exact after deletion min', *remaining.min(axis=0), 'max', *remaining.max(axis=0))
+
+
+def run(root, calls, hashes):
+    pooled = []
+    for window, pairs in links(calls):
+        views = {}
+        for filename in window:
+            name = filename+'.flac'
+            path = checked(root / name, hashes[name])
+            raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(path), '-f', 's16le', '-'])
+            audio = np.frombuffer(raw, '<i2').astype(float)
+            for key in {k for pair in pairs for k in pair if k[0] == filename}:
+                other = np.concatenate([ts for k, ts in calls.items() if k[0] == filename and k != key])
+                try:
+                    views[key] = features(audio, calls[key], other)
+                except ValueError as ex:
+                    print('abstain', key, ex)
+        records = []
+        for x, y in pairs:
+            if x not in views or y not in views:
+                continue
+            a, b = views[x], views[y]
+            ranks, right, winner = score(a, b)
+            order = 'tie' if winner is None else ''.join(str(i+1) for i in winner)
+            print('rows', x[1], y[1], a.flags or '-', b.flags or '-', order,
+                  'ranks', *ranks, 'positions', *right)
+            records.append((a, b))
+        summarize('window', records)
+        summarize('unclipped', [(a, b) for a, b in records if 'C' not in a.flags+b.flags])
+        summarize('strict', [(a, b) for a, b in records if not (a.flags+b.flags)])
+        pooled.extend(records)
+    if pooled:
+        h = np.array([score(a, b)[0] == 1 for a, b in pooled])
+        e = h.sum(axis=0)-h
+        print('pooled', len(pooled), 'exact', *h.sum(axis=0),
+              'positions', *np.sum([score(a, b)[1] for a, b in pooled], axis=0),
+              'min lead after deletion', *(e[:, :1]-e[:, 1:]).min(axis=0))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('root', type=Path)
+    root = parser.parse_args().root / 'S04'
+    short = pins('sensor-shape.sha256')
+    hashes = pins('inputs.sha256') | short
+    calls = sheets(root, hashes)
+    print('columns: lag, direct, relative shape, level')
+    print('primary')
+    run(root, calls, hashes)
+    print('seven sheets only')
+    run(root, {k: v for k, v in calls.items() if k[0]+'.xls' in short}, hashes)
