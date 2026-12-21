@@ -87,6 +87,7 @@
 | T-84 | [Timing within a coda](theories/failed/syntax.md) | Four forecasts failed. A follow-up would need independent click assignments and separately marked boundaries. | @weals-theater · [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) |
 | T-83 | [Separate shared audio before evaluating a forecast](theories/failed/waveforms.md) | Recover session dates and compare independently localized sources | [@weals-theater](https://github.com/weals-theater) · [#83](https://github.com/DenisSergeevitch/whales2human/pull/83) |
 | T-244 | [Vowel and the other whale's movement](theories/failed/vowel-move.md) | Retired update. New simultaneously tagged pairs with blind spectral labels on both wearers and measured separation; test the pitch-change lead only where both labellers agree. | @Takexito · [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) |
+| T-124 | [Reply gap](theories/current/reply-gap.md) | Score the frozen reply-direction split on tags outside S19A and S04, and bin reply pairs by caller–listener distance where two tags overlap. | @siriusfreak · [#124](https://github.com/DenisSergeevitch/whales2human/pull/124) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
