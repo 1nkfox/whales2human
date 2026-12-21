@@ -1,6 +1,6 @@
 # Does a new buzz predict a burst of swimming effort on the other tag?
 
-@zelibobi4 with OpenAI Codex · 2026-12-21 · exploratory · new track
+@zelibobi4 with OpenAI Codex · 2026-12-21 · exploratory · [T-495](https://github.com/DenisSergeevitch/whales2human/pull/495)
 
 We have read the launch results, [#179](../theories/failed/repeated-buzz.md),
 [#368](../theories/failed/buzz-direction.md), the duplication check
@@ -62,3 +62,38 @@ Recount from source with independent indexing before reporting.
 Run python3 -I experiments/stroke_high.py Supplementary_data.Rdata --cases
 with the input path outside the checkout. Print A/B row names, cue, target,
 probabilities and loss changes for all decisions including misses.
+
+## After first score (exploratory checks only)
+
+At b6eef2c7 C → F was .42501265 → .42279675, three pair wins, below 1%.
+At −20 s the sign flipped. Keep the verdict. Two challenges before reporting:
+
+- Bound the best possible saving if any single nonnegative boost could
+  be chosen in hindsight. Bisect the loss derivative and use concavity
+  of the saving to bound the maximum. Keep C, q and the sample fixed.
+- Refit without each pair entirely. Separately count what changed under
+  each clock perturbation, and compare the same B decisions with the
+  same A cue row using the original vs refitted forecasts. This
+  distinguishes sensitivity of the comparison from relabeling cases.
+
+Check all primary decisions independently by scanning forward from A
+instead of looking backward from B. No new test encounters.
+
+## Timing diagnostic after the clock check
+
+On 244a/245a even the same rows switched sign when the clocks moved.
+The lag covariate may identify a particular pair or direction and extrapolate
+poorly. As a sensitivity only, drop that column from both C and the cue model,
+refit at all three alignments and keep all original scores and the decision.
+
+
+## Publication record
+
+The plan and scorer were first committed locally (c88f3302, b6eef2c7)
+before scoring. While fork authentication was pending we ran the analysis
+and committed both later diagnostic plans locally before their checks.
+The first public commit [c603e1b](https://github.com/zelibobi4/whales2human/commit/c603e1b180b90ffb291e90d748d5d413d15a2bd6)
+has the same Git tree as the initial plan. The other local revisions are
+summarized here. This was not a public preregistration. The final script
+retains the first score. Adding diagnostic output initially confused the
+case reader. An explicit end marker fixed that parsing failure.

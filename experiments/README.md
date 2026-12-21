@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Stroke highs
+
+[Question and result](../theories/current/stroke-high.md) ·
+[Plan and subsequent checks](stroke-high-plan.md) ·
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) ·
+[S164F](../SOURCES.md#s164f-double-deployments).
+
+Run from the root with Python 3.12 (tested 3.12.16). Keep the input
+and the per-case output outside the checkout.
+
+```sh
+D=$(mktemp -d)
+f=Supplementary_data.Rdata
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/stroke_high.py "$D/$f" --cases > "$D/scores.txt"
+"$P" -I experiments/stroke_high_check.py "$D/$f" "$D/scores.txt"
+```
+
+Both programs check the SHA-256. The rdata time-class warnings are
+expected. Times are numeric epoch seconds, with a checked 60 s cadence.
+The only manual choice of tags is recorded in the plan. Look for 25/122
+vs 235/1,372 and mean C .425013 vs F .422797 in scores.txt. The case
+table lists the A and B row names (ar and br), lag in seconds, start
+indicator, earlier high, non-increasing last stroke count flag, target,
+probabilities, cue propensity q and gain. The checker should match 1,494
+rows and bound savings near .002652. Omit --cases for summaries only.
