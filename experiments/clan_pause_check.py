@@ -161,6 +161,32 @@ def rebuild(root, tags):
             yield tag, i, before, after, movement(y0, y0+n), x
 
 
+def challenge(events, cases, views):
+    """Post hoc. Can one adjustment per day explain the gain?"""
+    sample = [(tag, before-after, y, features[-1], cases[tag, i][3])
+              for tag, i, before, after, y, features in events if tag in views]
+    size = Counter(r[0] for r in sample)
+    first = {}
+    weights, held, subsequent = [], [], []
+    for tag, offset, *_ in sample:
+        weights.append(1/(len(size)*size[tag]))
+        subsequent.append(tag in first)
+        held.append(first.setdefault(tag, offset))
+    shift, y, repeat, h = np.array([r[1:] for r in sample]).T
+    actual = h + log(1.25)*shift
+    carry = h + log(1.25)*np.array(held)
+
+    def loss(forecast):
+        return np.average((y-forecast)**2, weights=weights)
+
+    # Project the residuals onto the adjustment vector, truncated at zero.
+    best = max(0, np.dot(weights, shift*(y-h))/np.dot(weights, shift**2))
+    print("first tag", views[0], "first cue loss", loss(carry), "actual", loss(actual),
+          "better after first", sum(subsequent & (abs(y-actual) < abs(y-carry))), "/", sum(subsequent))
+    print("repeat", loss(repeat), "updated repeat", loss(repeat+log(1.25)*shift),
+          "best H update", loss(h+best*shift))
+
+
 def check(root, log_file, full):
     cases = {}
     for line in log_file.read_text(encoding="utf-8-sig").splitlines():
@@ -192,9 +218,11 @@ def check(root, log_file, full):
                 gain = change*(2*(obs-h)-change)
                 diffs.append(np.subtract([before, after, obs, h, h+change, gain], cases[t, i]))
     err = np.max(np.abs(diffs), axis=0)
-    print(len(events), "cases verified, maximum absolute discrepancies", err)
     if max(err) > 1e-8:
         raise ValueError("Audit disagrees")
+    print(len(events), "cases verified, maximum absolute discrepancies", err)
+    for views in ([DEV, LATER, ["103a"]] if full else [DEV]):
+        challenge(events, cases, views)
 
 
 if __name__ == "__main__":
