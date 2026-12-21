@@ -26,7 +26,7 @@ def survey(folder):
     with checked(folder, "tags.txt").open() as f:
         rows = csv.reader(f, delimiter=" ")
         next(rows)  # The body has an extra leading row number.
-        inventory = {r[1]: (r[2], int(r[3]), int(r[6])) for r in rows}
+        inventory = {r[1]: (r[2], int(r[3]), int(r[6]), int(r[5])) for r in rows}
     seen = set()
     with checked(folder, "clall.txt").open("rb") as f:
         if next(f).split() != [b'"sss"', b'"tag"', b'"z"']:
@@ -45,9 +45,11 @@ def survey(folder):
         print(tag, "inventory clicks", inventory[tag][2], "rows", len(stamps),
               "unique times", len(set(stamps)), "gaps >5s", sum(g > 5 for g in gaps),
               "max gap (s)", round(max(gaps), 1))
+        print(tag, "inventory duration, first and last mark (s)", inventory[tag][3],
+              round(stamps[0], 3), round(stamps[-1], 3))
     a, b = nz.values()
     # Stress the hypothetical origin, without matching any clicks or using z.
-    for offset in (2699, 2700, 2701):
+    for offset in (2640, 2699, 2700, 2701, 2760):
         span = min(a[-1], b[-1]+offset) - max(a[0], b[0]+offset)
         print("hypothetical start difference (s)", offset,
               "intersection of outer spans (min)", round(max(0, span)/60, 3))

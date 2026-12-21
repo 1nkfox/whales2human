@@ -24,8 +24,13 @@ python3 -I "$F/check.py" "$D"
 
 Expect six candidate matches from 132 combinations and a 363 min
 nominal attachment overlap. See [all six dates](../../theories/current/paired-records.md).
-The SQL check uses the rounded data rows instead of header locations.
-It also checks a separate manual reading of the two attachment times.
+The SQL check uses the rounded row locations independently of the event
+headers. It checks a separate manual reading of both starts. Of 56 equal
+numbers, expect 12 segment means above the published maximum, four by
+more than 100 m. The May check enumerates every ordered five-dive subset
+of the nine eligible deployments. Its best and next-best mean absolute
+errors should be 3.903 and 42.866 m, agreeing with the dynamic program.
+The 60, 180 and 300 s summaries reuse the underlying observations.
 Use the pinned bytes. When a provider changes formatting, inspect the
 release and extraction before making a new comparison.
 

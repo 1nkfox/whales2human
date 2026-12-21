@@ -1,4 +1,4 @@
-"""Read only public timing, provenance and grouping fields. Never output locations."""
+"""Check public timing, grouping and dive summaries. Never output locations."""
 import argparse
 import csv
 import hashlib
@@ -7,6 +7,7 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
+from functools import cache
 from itertools import product
 from pathlib import Path
 
@@ -38,9 +39,10 @@ def read_release(path):
     for event, lat, lon, clock in re.findall(pattern, header):
         require(event not in events, "duplicate event in metadata")
         events[event] = dict(at=datetime.fromisoformat(clock), site=(lat, lon),
-                             ids=set(), dives=set(), times=[], rows=[])
+                             ids=set(), dives=set(), times=[], rows=[], data=[])
     for r in csv.DictReader(io.StringIO(body), delimiter="\t"):
         item = events[r["Event"]]
+        item["data"].append(r)
         item["ids"].add(int(r["Spec ID"]))
         item["dives"].add(int(r["Dive no"]))
         item["times"].append(datetime.fromisoformat(r["Date/Time"]))
@@ -66,6 +68,73 @@ def field_days(path):
         days[datetime.strptime(date, "%d/%m/%Y").date()].append(tag)
     require(len(days) == len(entries) == 24, "review Table 3 extraction")
     return days
+
+
+def depth_series(event, size):
+    # Integer millimetres keep ties deterministic across platforms.
+    values = {}
+    for row in event["data"]:
+        if row.get("DDU [s]") != size:
+            continue
+        key = int(row["Dive no"])
+        depth = round(float(row["Dive depth [m]" if size else "DMD [m]"]) * 1000)
+        require(size or key not in values, "repeated maximum")
+        values[key] = max(values.get(key, depth), depth)
+    return dict(sorted(values.items()))
+
+
+def fit(series, targets):
+    """Match every target once in order. Skip only segment dives."""
+    entries = list(series.items())
+
+    @cache
+    def cost(i, j):
+        if j == len(targets):
+            return 0, ()
+        if len(entries) - i < len(targets) - j:
+            return float("inf"), ()
+        number, depth = entries[i]
+        loss, path = cost(i + 1, j + 1)
+        return min(cost(i + 1, j), (loss + abs(depth - targets[j]), (number,) + path))
+
+    loss, path = cost(0, 0)
+    return loss / (1000 * len(targets)), path
+
+
+def depth_check(segments, match):
+    print("day size_s equal_no mean_gt_max gt10m gt100m first_buzz_dive_minus_stamp_s",
+          "candidates same_MAE_m other_MAE_m other_day reversed_same_MAE_m")
+    for a, b in sorted(match, key=lambda p: p[0]["day"]):
+        maxima = depth_series(b, None)
+        targets = list(maxima.values())
+        for size in ("30", "60", "180", "300"):
+            depths = depth_series(a, size)
+            overlap = depths.keys() & maxima.keys()
+            diff = [depths[k] - maxima[k] for k in overlap]
+            rows = [r for r in a["data"] if r["DDU [s]"] == size]
+            flagged = {r["Dive no"] for r in rows if int(r["Dive no buzzes [#]"])}
+            first = min(r["Date/Time"] for r in rows if r["Dive no"] in flagged)
+            delta = int((datetime.fromisoformat(first) - b["at"]).total_seconds())
+            eligible = [(depth_series(c, size), c["day"])
+                        for c in segments.values() if c is not a]
+            others = [(fit(ds, targets)[0], day) for ds, day in eligible
+                      if len(ds) >= len(targets)]
+            best, other = min(others)
+            same, path = fit(depths, targets)
+            require(path, "same-day series too short")
+            reverse, _ = fit(depths, targets[::-1])
+            print(a["day"], size, len(diff), *(sum(x > t for x in diff)
+                  for t in (0, 10000, 100000)), delta, 1 + len(others),
+                  f"{same:.3f}", f"{best:.3f}", other, f"{reverse:.3f}")
+            if a["day"].isoformat() == "2019-05-17":
+                print("May (DMD dive, segment dive, DMD minus largest mean in m)",
+                      [(k, n, (maxima[k]-depths[n])/1000) for k, n in zip(maxima, path)])
+                if size != "30":
+                    continue
+                early = [r for r in a["data"] if datetime.fromisoformat(r["Date/Time"]) < b["at"]]
+                print("May earlier rows, rows with buzz, largest mean (m)", len(early),
+                      sum(int(r["Dive no buzzes [#]"]) > 0 for r in early),
+                      max(float(r["Dive depth [m]"]) for r in early))
 
 
 def compare(folder):
@@ -95,6 +164,7 @@ def compare(folder):
                          for duration, stamp in item["rows"] if duration == size)
         print(f"{size}s: {counts.total()} rows, {len(counts)} event-times,"
               f" {sum(c > 1 for c in counts.values())} repeated keys")
+    depth_check(segments, match)
 
 
 def new_zealand(path):

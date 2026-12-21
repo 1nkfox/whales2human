@@ -1,8 +1,8 @@
 # T-39 · Which records could test a five-second turn?
 
 **No new scoreable encounter was established.** The most useful lead is
-a pair of males instrumented off Kaikōura on 2 March 2013. The published
-data can identify the deployment pair. They cannot reconstruct the
+a pair of males instrumented off Kaikōura on 2 March 2013. The field report and inventory
+point to two deployments. They cannot reconstruct the
 fourth arrival and continuous orientation of the other whale.
 
 [Plan](../../experiments/paired-records/plan.md) · [Commands](../../experiments/paired-records/) · [Source credits](../../SOURCES.md#s-pair-records-deployment-inventories)
@@ -17,6 +17,10 @@ describes a metadata screen. [PR 300](https://github.com/DenisSergeevitch/whales
 already counted separate releases and examined other pairs. The new
 checks compare identifiers across releases and test the time support
 of named deployments. A second representation cannot establish replication.
+[PR 621](https://github.com/DenisSergeevitch/whales2human/pull/621) uses
+one-minute Azores segments for a prediction. The clock checks in
+[PR 996](https://github.com/DenisSergeevitch/whales2human/pull/996) use
+a Gulf sample. Here we test the link between two Azores releases.
 
 ## Two instruments on different animals
 
@@ -37,11 +41,16 @@ includes the 2013 deployments. No claim of a newly released recording.
 | pm13_061a | 15,348 | 30,064 | 184 | 2,457 s |
 | pm13_061b | 11,932 | 22,397 | 136 | 2,053 s |
 
-The counts have different selection scopes. Neither is an encounter count.
+The two counts differ and neither counts encounters. For 061b the
+inventory duration is 17,519 s, while the first and last marks occur at
+5,496.663 and 22,891.825 s. Using that duration as the last recording
+timestamp would exclude existing marks. The two time origins or inclusion
+rules need to be reconciled.
 If elapsed time began at attachment, the first-to-last mark ranges
 would overlap for 229.067 minutes. At 2,699 and 2,701 s relative start
 differences the range is 229.084 and 229.051 minutes. This is only a
-clock diagnostic. It does not measure continuous observation, distance,
+clock diagnostic. A minute of start uncertainty either way expands this
+range to 228.067–230.067 min. It does not measure coverage, distance,
 receipt or clock accuracy. No sound or movement is inferred in the gaps.
 The three columns give elapsed time, tag and depth at a mark. They lack
 independently assigned coda arrivals and the continuous heading and
@@ -74,20 +83,60 @@ file's tagging field. Dive numbers are local to the source.
 
 [The field inventory](https://doi.org/10.3389/fmars.2022.914397)
 lists one deployment on each of these dates within its sample.
-Co-location and 56/57 shared dive numbers are consistent with reuse.
-There is no authoritative mapping here. Keep each candidate match
-together until verified. Do not infer two whales or merge records as
-established duplicates. The other dates supply no evidence of a pair
-from this join. This screen cannot rule out deployments spanning dates.
+Treat these as possible repeated deployments until the custodians can
+map the files. This screen cannot rule out deployments spanning dates.
+The segment file alone has 9,618 rows at 30 s on 5,033 distinct event
+and time keys. Of these keys 4,585 occur twice. Neither archive supplies
+four attributed arrivals or a five-second attitude series.
 
-On 17 May, segment index 1740 is stamped 14:30. Dive indices 22–26
-all carry 16:08:07. Under literal same-clock alignment, 219 rows from
-seven dive numbers precede that stamp. Different time definitions,
-processing, different records or an error remain possible. Do not
-apply 5,887 s as a clock correction. The 30 s subset alone has 9,618
-rows on 5,033 distinct (event, timestamp) keys. Of these, 4,585 occur
-twice. They cannot be timed uniquely from that key alone. Neither
-archive supplies four click arrivals or a five-second attitude series.
+### A shared number fails a physical check
+
+The initial audit counted 56 of 57 dive numbers in both tables. That
+overlap is a poor guide to identity. Compare the deepest 30 s **mean**
+from the segment file to the whole-dive **maximum** (DMD) with the same
+number. A mean cannot exceed the maximum of the same samples on the
+same scale. It does here in 12 of 56 comparisons, by over 10 m in ten
+and over 100 m in four. For the deployment starting 29 March 2019,
+dive 17, segment index 8900 (30 March at 05:14) averages 1,358.290 m.
+Dive index 16 gives a maximum of 965.33 m, a 392.96 m discrepancy.
+Differences in sampling, processing, boundaries and numbering all need
+checking. This rules out a literal join under the stated assumptions.
+It does not establish an error in either original study.
+
+### Could the May difference reflect selection?
+
+On 17 May 2019 segment index 1740 is stamped 14:30. Dive indices 22–26
+all carry 16:08:07. All 219 earlier rows (seven dive numbers across four
+resolutions) report zero buzzes. Their largest mean depth is 253.774 m.
+The first 30 s row of the first dive with any marked buzz is at 16:09,
+53 s after that shared stamp. This is the start of the retained dive
+segments, not the time of the buzz. This retrospective selection uses
+later information. Never apply it to the recipient forecast. Selection
+could explain the apparent 5,887 s gap. Do not shift a clock by it.
+
+As an exploratory check, take each listed DMD in ascending dive-number
+order. Minimize mean absolute depth difference against a subsequence of
+the largest 30 s means in ascending local dive-number order, allowing
+skips only in the segment file. Repeat for every long enough deployment,
+without using dates to score. Compare the candidate defined by date and
+site with the best other date. Depth errors below are in metres.
+
+| Start | Eligible series | Same date | Best other | Other date | Reverse DMD on same date |
+| --- | ---: | ---: | ---: | --- | ---: |
+| 2018-10-19 | 11 | 1.990 | 17.616 | 2019-03-29 | 11.846 |
+| 2019-03-29 | 3 | 12.638 | 199.489 | 2019-06-09 | 97.582 |
+| 2019-05-17 | 9 | 3.903 | 42.866 | 2019-03-29 | 80.273 |
+| 2019-06-07 | 9 | 10.971 | 8.247 | 2019-06-09 | 92.222 |
+| 2019-06-09 | 2 | 27.224 | 109.824 | 2019-03-29 | 62.062 |
+| 2019-06-12 | 7 | 7.814 | 24.980 | 2019-06-09 | 85.161 |
+
+For May, DMD numbers 2, 3, 5, 6, 8 align with segment dives 10, 12,
+13, 15, 17 within the date at all four resolutions. Enumeration confirms
+the 30 s fit. Yet June 7 prefers June 9 at every resolution. The same
+date wins on 5/6 at 30 and 60 s, dropping to 2/6 at 180 and 300 s,
+when even May prefers March. Coarser means smooth peaks, longer series
+permit more matches and these are reused records. This exercise tests
+a linkage shortcut. It gives no validated identities or independent trials.
 
 ## Four more same-day labels
 

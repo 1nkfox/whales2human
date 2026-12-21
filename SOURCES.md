@@ -1088,7 +1088,7 @@ Used for the [paired-records audit](theories/current/paired-records.md).
 See [commands](experiments/paired-records/README.md) and SHA-256 checks
 in [audit.py](experiments/paired-records/audit.py) and
 [coverage.py](experiments/paired-records/coverage.py). Accessed
-21 December 2026. Only timing, coverage and provenance checks.
+21 December 2026. Timing, coverage and dive provenance checks.
 No original files or exact locations redistributed.
 
 - M. Guerra, L. Hickmott, J. van der Hoop, W. Rayment, E. Leunissen,
@@ -1113,7 +1113,8 @@ No original files or exact locations redistributed.
   Mónica A. Silva and Sergi Pérez-Jorge (2024), [Foraging data to model
   energy acquisition and requirements of sperm whales](https://doi.org/10.1594/PANGAEA.968456),
   23 May. Both CC BY 4.0. Use full tab exports, event metadata,
-  local specimen and dive IDs, segment lengths and timestamps. Reuse
+  local IDs, segment lengths, timestamps, mean and maximum depths and
+  recorded buzz counts. Reuse
   after [PR 300](https://github.com/DenisSergeevitch/whales2human/pull/300)
   and [PR 340](https://github.com/DenisSergeevitch/whales2human/pull/340).
   Cláudia Oliveira, Sergi Pérez-Jorge, Rui Prieto, Irma Cascão,
