@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Prolonging an entered coda
+
+[T-PRNUM](../theories/current/prolong.md) follows the
+[frozen plan](prolong-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against [prolong.sha256](prolong.sha256)
+with paths relative to `$D`. It needs Python 3.11+ and the standard library only.
+
+```sh
+python3 -I experiments/prolong.py --test
+python3 -I experiments/prolong.py "$D" --rotations 199 --jobs 3
+python3 -I experiments/prolong_check.py "$D" --steps /tmp/prolong-steps.csv
+```
+
+Expect 1,423 wearer codas (281 flagged targets, 82 flagged histories, 1 with
+missing gaps, 24 with a shared onset click, 1,035 retained), 5,022 steps (129
+abstain), 4,893 retained steps with 983 stops and 908 cue steps in 260 codas.
+β_z −0.06799921 (odds ratio 0.934, date jackknife 0.711–1.228), held-out gain
+−0.00010450 nats per step, rotation p_pred 0.410 and p_rev 0.595, verdict
+**inconclusive**. The scorer prints the per-date and per-tag table on the result
+page, and the checker reproduces every number above. No manual steps.
