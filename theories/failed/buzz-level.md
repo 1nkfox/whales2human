@@ -19,6 +19,9 @@ matched or beat the mark every time in May. Without May the mark
 always made the average forecast worse. [Comparing two moments on
 one whale](buzz-choice.md) cancels that general increase. Recent
 marks lost on both dates with turns under all five movement scores.
+Across [300 forecasts with disjoint windows](buzz-blocks.md), all
+15 gains of at least .01 involve the same calf turn. None had
+enough marked decisions and turns across dates.
 
 [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · [plan and decisions](../../experiments/buzz-level-plan.md)

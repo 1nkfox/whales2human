@@ -127,7 +127,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) | [T-84 · Within-coda spacing](theories/failed/syntax.md) | Reused [S01](#s01-dominica-dialogues) DominicaCodas.csv (2005–2012) for training, [S02](#s02-pacific-codas) v2 for Pacific transfer, [S03](#s03-galapagos-codas) and [S05](#s05-birth-encounter) as separate checks. Intervals, source keys and dates for forecasting and duplicate checks, S02 location for sensitivity. No dialogue tags. |
 | 2026-12-21 | @DenisSergeevitch · direct maintainer update | [Translation progress bar](AGENTS.md#the-translation-progress-bar) | [S11](#s11-cover) · Replaced the cover illustration with a generated pixel-art progress bar. Its starting levels restate [W01](discoveries/closing.md), [W02](discoveries/dive.md) and the published catalogues in [S01](#s01-dominica-dialogues) and [S02](#s02-pacific-codas). No new whale data. |
 | 2026-12-20 | [@weals-theater](https://github.com/weals-theater) · [#83](https://github.com/DenisSergeevitch/whales2human/pull/83) | [T-83](experiments/waveforms-report.md), Q17–20 | [S07](#s07-wham-clips) · Searched 1,501 WAVs for identical samples, grouped overlaps, measured pulse shape and level, and tested returns using stereo delays. Reused the full set for the [Q17 split check](experiments/waveforms-report.md#can-a-lookup-copy-the-next-100-ms) at 500 ms, including the W04 pair. |
-| 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. [S300P](#s300p-paired-recording-search) screens releases and uses the same figures and pressure tracks for all 60 minute origins. [S300B](#s300b-slowing-and-buzz-timing) uses these records and the two calves’ pitch for a pressure-triggered forecast, timing and rank checks. [S300G](#s300g-search-for-paired-recordings) checks the Azores and other catalogs and reuses the pressures including 133a for 30 movement and timing comparisons. [S300C](#s300c-which-tags-overlapped) checks overlap of the seven pairs, Azores coverage and 30 conditional turn comparisons on the same pressure records. |
+| 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. [S300P](#s300p-paired-recording-search) screens releases and uses the same figures and pressure tracks for all 60 minute origins. [S300B](#s300b-slowing-and-buzz-timing) uses these records and the two calves’ pitch for a pressure-triggered forecast, timing and rank checks. [S300G](#s300g-search-for-paired-recordings) checks the Azores and other catalogs and reuses the pressures including 133a for 30 movement and timing comparisons. [S300C](#s300c-which-tags-overlapped) checks overlap of the seven pairs, Azores coverage and 30 conditional turn comparisons on the same pressure records. [S300D](#s300d-atlantic-archives-and-azores-tags) checks the two Atlantic pairs, Azores releases and three movement forecasts over 100 non-overlapping schedules. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1431,6 +1431,120 @@ PY
 Expect 17089 12 1150 0 and 84 11 1 0. The second zero compares
 point dates only and cannot rule out overlapping deployments.
 
+## S300D Atlantic archives and Azores tags
+
+[T-300, five-minute blocks](theories/failed/buzz-blocks.md),
+21 December 2026 UTC. All scores reuse [S300C](#s300c-which-tags-overlapped),
+[S300G](#s300g-search-for-paired-recordings), [S174G](#s174g-gulf-trio),
+[S300L](#s300l-gulf-depth-series) and [S300R](#s300r-receiver-search).
+Credit the SWSS and WHOI teams, Johnson, Marques and Thomas for Gulf
+marks and depths, and the Dominica Sperm Whale Project, Jacobs et al.
+and Tønnesen et al. for the calf pressure records and acoustic
+assignments. Same files, terms, clocks and hashes. We fit movement
+forecasts on other dates and report derived losses. The external
+checks below supplied no forecast inputs or redistributed files.
+
+Screened the [all-state PR list](https://api.github.com/repos/DenisSergeevitch/whales2human/pulls?state=all&sort=created&direction=desc&per_page=100)
+after #423 through #424. Checked the description and changed files
+of [#424](https://github.com/DenisSergeevitch/whales2human/pull/424)
+by @vezmenov and the collection method in [Laurent et al., PeerJ
+(2025)](https://doi.org/10.7717/peerj.19614). The Martinique
+recordings support timing comparisons without a paired receiver
+depth trace. No external PR code run.
+
+### Where the original Atlantic material went
+
+Palka and Johnson (eds., 2007), [R/V Delaware report](https://www.govinfo.gov/content/pkg/GOVPUB-I-a6b92aba1d3237ca937264ce7c4cc6b5/pdf/GOVPUB-I-a6b92aba1d3237ca937264ce7c4cc6b5.pdf),
+§§4–4.1, PDF p. 18, plus the tables and hash in [S300C](#s300c-which-tags-overlapped).
+The report documents a full archival copy at NOAA's Northeast
+Fisheries Science Center and raw media at WHOI's marine mammal
+center. It describes 96 kHz audio for these four tags, a separate
+12-channel 50 Hz sensor stream including depth, and an acoustic
+event catalog. This is archival provenance from 2007. Current
+availability of these files is unverified.
+
+Two **search intervals**, read manually from the creak symbols
+in the depth plots and projected using Table 2. Times are coarse
+seconds since each tag was attached. Align the actual sample
+clocks and inspect both sides before using any event.
+
+- **16 July 2003, sw03_197a/b.** On Fig. 7 (PDF p. 26), look
+  at the second deep dive, roughly 5400–6300 s on 197a. The
+  Table 2 starts differ by 4644 s, putting that interval around
+  756–1656 s on 197b. The other published start for 197b in
+  [Ward et al.](#follow-up-on-the-seven-woods-hole-dates) would
+  move it by about eight minutes. No 197b trace in this figure.
+- **25 July 2003, sw03_206a/c.** Fig. 11 (PDF p. 30) shows
+  creaks around 4400–5400 s on 206c during its second dive.
+  Add 4423 s for the nominal 206a clock, giving 8823–9823 s.
+  The shallow coda labels in this figure and the non-focal
+  coda counts in Table 7 do not identify feeding arrivals on
+  206a. The figure contains only 206c.
+
+Both intervals lie within nominal common recording time. A mark
+on one plot gives no direct-path match on the other device. These
+windows are for locating signals, not selected test examples.
+Retain all eligible moments of an entire new encounter for scoring.
+
+**Public holdings checked.** NOAA NCEI [passive acoustic archive](https://www.ncei.noaa.gov/products/passive-acoustic-data),
+NEFSC [provider notes](https://storage.googleapis.com/noaa-passive-bioacoustic/nefsc/README.pdf)
+and [file index](https://storage.googleapis.com/noaa-passive-bioacoustic/big_query_metadata/NCEI_NEFSC_PAD_metadata.csv).
+In the retrieved index all 92,465 rows parsed, spanning 789 distinct
+start dates from 18 December 2007 to 24 May 2010. This particular
+index misses 2003. It cannot exclude other holdings. Verify in a
+directory outside Git with the downloaded CSV.
+
+```sh
+python3 - <<'PY'
+import csv, datetime, hashlib, pathlib
+p = pathlib.Path("NCEI_NEFSC_PAD_metadata.csv")
+assert hashlib.sha256(p.read_bytes()).hexdigest() == "2590357cf0f46212bce84255fd2e89e6aae1926172f770a1d4e4b9f08525afc3"
+with p.open() as f:
+    days = [datetime.datetime.strptime(row["START_DATE"], "%d-%b-%y").date()
+            for row in csv.DictReader(f)]
+print(len(days), len(set(days)), min(days), max(days))
+PY
+```
+
+Cristina Bascuñán, NOAA NEFSC, [Cetacean Tagging DEL-03-06](https://repository.library.noaa.gov/view/noaa/27920/noaa_27920_DS1.pdf)
+(6 October 2003), describes shipboard hydrography. NOAA NEFSC,
+[DE0306 EK500 collection](https://doi.org/10.7289/V5833Q0F),
+2003 data cataloged in 2015, covers 19 July–1 August and describes
+water-column sonar. Neither supplies the two animal-borne streams.
+Catalog and report use only. No licence assumed for raw files.
+
+### A separate Azores pair
+
+Cláudia Oliveira et al. (2016), [Sperm whale codas may encode
+individuality as well as clan identity](https://doi.org/10.1121/1.4949478),
+[SDU copy](https://findresearcher.sdu.dk/ws/portalfiles/portal/135435999/Sperm_whale_codas_may_encode_individuality_as_well_as_clan_identity.pdf),
+SHA-256 `043489ef4bfa836fd7b2372c65f2b7a265b30c18ddd52f1116decb73aeacb915`.
+Table I, Fig. 1 and role assignment methods. SDU self-archiving
+terms, link only. On 10 August 2010 **pm10_222a and pm10_222b**
+both had audio and sensors. The times 6 h 14 min and 15 h 08 min
+are durations **on each wearer**, not start times or evidence of
+simultaneous wear. The paper separates own and nearby clicks and
+studies codas. I could not establish cross-tag overlap, locate the
+raw WAVs or verify feeding arrivals.
+
+For the newer field campaign, Oliveira and Cascão,
+[DETEKT Deliverable 4](https://doi.org/10.5281/zenodo.24692390),
+p. 5 and pp. 7–11, terms and checksum in [S300B](#s300b-slowing-and-buzz-timing).
+The authors say the agreement does not permit releasing the
+collected data with the report. The storage description concerns
+cable recordings. It does not identify a public animal-tag archive.
+Do not extend this statement to separate projects or older data.
+
+For both searches, [Zenodo](https://zenodo.org/api/records) q and
+[DataCite](https://api.datacite.org/dois) query, each ID in double
+quotes joined with OR, returned no matches in either catalog for
+either group on 21 December UTC.
+
+- sw03_197a, sw03_197b, sw03_206a, sw03_206c, sw197a, sw197b, sw206a, sw206c
+- pm10_222a, pm10_222b, sw10_222a, sw10_222b, pm10_211b, pm10_226a, pm10_228a
+
+These are limited metadata checks. Unindexed data may still exist.
+No archive requests or messages sent.
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
