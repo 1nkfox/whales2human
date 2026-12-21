@@ -2,8 +2,9 @@
 
 Checks the S04 audio for loud, unmarked wearer codas after another whale's coda (T-404).
 DATA_DIR holds S04/*.xls and the matching S04/*.flac, and t124/ with T-124's reply_direction_2018.py,
-reply_direction.py, ipi_roles.py and inputs.sha256 from commit 8cfb5a9. SHA-256 digests are
-checked before parsing. Requires NumPy, SciPy, soundfile and xlrd. Nothing is written.
+reply_direction.py, ipi_roles.py and inputs.sha256 from #124's branch (the three code files are
+byte-identical at 8cfb5a9 and in the rebuilt 968cf2b). SHA-256 digests are checked before parsing.
+Requires NumPy, SciPy, soundfile and xlrd. Nothing is written.
 See reply-gap-audio-plan.md.
 """
 
@@ -29,7 +30,6 @@ T124 = {
     "reply_direction_2018.py": "c91b7c41b49dd2b6392049da5cf25acc9efab52839bb71c94b739cff98c0b577",
     "reply_direction.py": "0e1cfbec42da624d593907e1a827a70fd3e1308d9861ac34715906607992cc0a",
     "ipi_roles.py": "f7df4415392dbf532ce04bb6d5eb9b93af6bbdc9dfbcbfbfbdec2ea779fbebe2",
-    "inputs.sha256": "c7f943300b59141f365fa5a6badaadc0104b2845592ae03a3d8f28439dd5b0bc",
 }
 RECORDINGS = ([f"sw140a_Coda_{n}" for n in (2, 3, 15, 16)]
               + [f"sw140b_Coda_{n}" for n in (11, 12, 13, 14, 25, 27)]
@@ -93,7 +93,7 @@ def envelope(path):
 class Recording:
     def __init__(self, data, name, codas, rows, sig, voice):
         self.name, self.tag, self.codas = name, name[:6], codas
-        verify_audio(data, name)
+        verify_inputs(data, name)
         self.env, self.maxed, self.rate = envelope(data / "S04" / f"{name}.flac")
         self.spans = [(c[0], c[-1]) for _, _, c in rows]
         # Voice-checked wearer rows, exactly as T-124 selects them.
@@ -159,10 +159,11 @@ def grouped(times, gap, split):
     return keep, sum(len(g) > CLICKS[1] or g[-1] - g[0] > SPAN for g in groups)
 
 
-def verify_audio(data, name):
-    manifest = Path(__file__).with_name("may-audio.sha256").read_text().split()
-    digests = dict(zip(manifest[1::2], manifest[0::2]))
-    verify(data / "S04" / f"{name}.flac", digests[f"S04/{name}.flac"])
+def verify_inputs(data, name):
+    for manifest, suffix in (("inputs.sha256", "xls"), ("may-audio.sha256", "flac")):
+        entries = Path(__file__).with_name(manifest).read_text().split()
+        digests = dict(zip(entries[1::2], entries[0::2]))
+        verify(data / "S04" / f"{name}.{suffix}", digests[f"S04/{name}.{suffix}"])
 
 
 def preceding_other_gap(codas, start):

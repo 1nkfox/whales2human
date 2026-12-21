@@ -24,7 +24,6 @@ T124_HASHES = {
     'reply_direction_2018.py': 'c91b7c41b49dd2b6392049da5cf25acc9efab52839bb71c94b739cff98c0b577',
     'reply_direction.py': '0e1cfbec42da624d593907e1a827a70fd3e1308d9861ac34715906607992cc0a',
     'ipi_roles.py': 'f7df4415392dbf532ce04bb6d5eb9b93af6bbdc9dfbcbfbfbdec2ea779fbebe2',
-    'inputs.sha256': 'c7f943300b59141f365fa5a6badaadc0104b2845592ae03a3d8f28439dd5b0bc',
 }
 
 

@@ -14,7 +14,7 @@ A tag records its wearer far louder than any other whale, so the wearer's codas 
 
 ## What we did
 
-T-124's own code (commit `8cfb5a9`) supplies the codas, the voice check, the pairs and the null. It runs unchanged and reproduces 28 vs 44.5. We band-passed each FLAC to 2–24 kHz and set a loudness threshold at half the 10th percentile of the annotated wearer clicks in that recording. Clicks 30 ms apart or more were grouped when their gaps were at most 1 s. A group of 3–15 clicks within 3 s counts as a candidate coda. It is unmarked if it touches no annotated coda.
+T-124's own code (commit `8cfb5a9`; byte-identical in the branch as rebuilt) supplies the codas, the voice check, the pairs and the null. It runs unchanged and reproduces 28 vs 44.5. We band-passed each FLAC to 2–24 kHz and set a loudness threshold at half the 10th percentile of the annotated wearer clicks in that recording. Clicks 30 ms apart or more were grouped when their gaps were at most 1 s. A group of 3–15 clicks within 3 s counts as a candidate coda. It is unmarked if it touches no annotated coda.
 
 The detector covered **230 of 239** annotated wearer codas, and **53 of 54** of those that follow another whale's coda within 4 s. That gate was committed before any unmarked candidate was counted.
 
