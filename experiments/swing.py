@@ -43,7 +43,12 @@ def calls(root, name, tag):
             if r["REC"][:6] == tag:
                 gaps = [
                     round(float(r[f"ICI{k}"]) * 1e7)
-                    for k in range(1, int(r["nClicks"]))
+                    for k in range(
+                        1,
+                        min(4, int(r["nClicks"]))
+                        if name == "roles.csv"
+                        else int(r["nClicks"]),
+                    )
                 ]
                 start = round(float(r["TsTo"]) * 1e7)
                 yield start, row, r.get("Focal", r["Whale"]), gaps
