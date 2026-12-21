@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @weals-theater · [#503](https://github.com/DenisSergeevitch/whales2human/pull/503) | [T-503](theories/failed/echo-clock.md) | Reuse [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure) echo knots and click times with dive pressure and regular-click depths for clock and recovery checks. One deployment shared with #444. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1085,3 +1086,25 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
+
+## S-AZORES-ECHO Surface returns and pressure
+
+**Pernille Tønnesen**, [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg),
+12 August 2020, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/),
+[open archive](https://zenodo.org/records/3981161).
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg
+Madsen**, [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134),
+Biology Letters (2020). Reuse the ID and deployment sw17_196a
+from [@Grisha-Pochuev's #444](https://github.com/DenisSergeevitch/whales2human/pull/444).
+[T-503](theories/failed/echo-clock.md) uses the [two native inputs](experiments/echo-clock.sha256)
+for marked track points, cleaned click times and depth at 25 Hz.
+The [third file](experiments/echo-audit.sha256) supplies regular click
+times and depths. No waveform or source file redistributed.
+
+The [marking tool](https://zenodo.org/records/3981161/files/d3echotool2_blind.m)
+describes the click-time and two-way-delay columns. The
+[launcher](https://zenodo.org/records/3981161/files/AZ_run_d3echotool2.m)
+also calls a second tool. Final label selection blind to depth is
+unverified. The [figure script](https://zenodo.org/records/3981161/files/FIG1_forsub_v2.m)
+motivates a whole-second lookup sensitivity. We read these scripts
+without running them.

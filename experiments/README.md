@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Surface echo clock
+
+[T-503](../theories/failed/echo-clock.md) · [Plan](echo-clock-plan.md) ·
+[Diagnostics](echo-clock-audit.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure).
+Run at the repository root. Python 3.14.6 was used. The scripts verify
+the source bytes. No MATLAB, manual annotation or external code needed.
+
+~~~sh
+set -eu
+D=$(mktemp -d)
+for file in sw17_196a_echo.mat sw17_196a_dive.mat sw17_196a_data.mat
+do
+    curl -fLsS --retry 2 "https://zenodo.org/records/3981161/files/$file?download=1" -o "$D/$file"
+done
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/echo_clock.py "$D" --details
+"$P" -I experiments/echo_audit.py "$D" --details
+~~~
+
+The first surface block should give 503/513 tracks on five dives,
+centered margin 0.849568 m and a failure. The 1480 m/s sensitivity
+passes. Expect 494 depth hits vs 97 most recent and 500 using previous
+labels. Omitting the third eligible dive (17) gives zero clock margin
+on hit fractions. Omit both --details switches for summaries.

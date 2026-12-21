@@ -52,6 +52,8 @@ def challenge(i, w, obs, clicks, depth, details):
         diff = hits[:, col]-hits[:, 1]
         print(shifts[col], "changed, won, lost", sum(p[col] != p[1] for p in chosen),
               (diff > 0).sum(), (diff < 0).sum())
+    unchanged = sum(x[0] == x[1] == x[2] for x in chosen)
+    print("identical under all clocks", unchanged)
     return hits.mean(0)
 
 
@@ -63,6 +65,7 @@ def check(root, details=False):
     reg = loadmat(path)["whale"].ravel()
     counts = Counter()
     gains, ranks, geometry = [], [], []
+    regular, linked = [], []
     intervened, sensitivity = [], []
     for i, e, start, p, gap in CLOCK["read"](root):
         if abs(gap) > 1.00001:
@@ -90,6 +93,7 @@ def check(root, details=False):
         for label, a in zip(("zero", "rounded", "minus", "plus"), err):
             if cover.any():
                 print(label, "median p95", *np.percentile(a[cover], [50, 95]).round(6))
+        regular.extend(err[0, cover])
         unique, index, n = np.unique(t, return_index=True, return_counts=True)
         lookup = {u: err[0, k] for u, k, m in zip(unique, index, n)
                   if m == 1 and ok[k] and np.isfinite(err[0, k])}
@@ -113,11 +117,7 @@ def check(root, details=False):
             rank.update(end-k for k in np.flatnonzero(abs(clicks[:end]-cue) <= .001))
             error = abs(750*(arrival-clicks[:end])-(dep[:end]+depth(arrival))/2)
             finite = np.flatnonzero(np.isfinite(error))
-            best = None
-            if finite.size:
-                tied = finite[error[finite] <= error[finite].min()+1e-8]
-                if len(tied) == 1:
-                    best = tied[0]
+            best = pick(error, finite)
             recent = end > 0 and abs(clicks[last]-cue) <= .001
             geom = best is not None and abs(clicks[best]-cue) <= .001
             local.update(dict(n=1, intervened=int(intervening), recent=int(recent),
@@ -127,6 +127,7 @@ def check(root, details=False):
             examples.setdefault((int(recent), int(geom)), j)
             if details:
                 print("cell", i, j, "intervening", max(0, since), "hits", int(recent), int(geom))
+        linked.extend(subset)
         if subset:
             print("exact joins", len(subset), "median p95", *np.percentile(subset, [50, 95]).round(6))
         ranks.append({int(k): v/len(w) for k, v in rank.items()})
@@ -140,6 +141,8 @@ def check(root, details=False):
     if len(gains) != 5 or counts["n"] != 503:
         raise ValueError("First-knot panel changed")
     omitted = [np.delete(gains, j).mean() for j in range(len(gains))]
+    for label, group in (("regular", regular), ("surface", linked)):
+        print(label, "pooled zero, n median p95", len(group), *np.percentile(group, [50, 95]))
     print("total", dict(counts), "lookup support", 2*counts["linked"] >= counts["n"])
     print("geometry minus recent, omissions", np.mean(gains), *omitted)
     for drop in [None, *range(len(gains))]:
