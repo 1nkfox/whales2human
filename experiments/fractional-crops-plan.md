@@ -101,3 +101,26 @@ counts and directly recheck its windows. Require the same procedure to
 allow at least 1/2 on 225 (check the interval from 19.98 to 20.02 s
 including endpoints as a positive control). Independently check the
 exclusion. Run the same command with `--continuous`.
+
+## After the ceiling · what would this tolerance cost on 225?
+
+The [continuous check](https://github.com/weals-theater/whales2human/commit/12c0cfa7865bc12166a066dece6cd91d694dbe3b)
+peaked at 5/11 on the weaker half across the eleven. The 225 control
+has twelve passing integer-ms shifts, including 19,998 and 20,000.
+The narrower question is whether passing the clock test alone preserves
+the exact links at 20 s. Known at 20 s from #126 and #582 are 56 shared
+worksheet peaks and three further pairs of identical raw and filtered
+peaks at S120 R21842, R21832, R21837. We expect at least one passing
+shift to lose a shared peak. If all original links persist at all twelve
+shifts, that prediction fails.
+
+For each passing grid point on 225, repeat #126's closest-XLS test
+within 2 ms, requiring both raw and filtered peak sample agreement.
+Report total distinct filtered peaks and how many original (R row, raw
+sample, filtered sample) links persist. Separately count which of the
+three named R rows still point to their original pair of peak indices
+in the ±2 ms windows. This tests a necessary condition for the #582
+links, without recomputing detector groupings. Use all in-clip rows
+including those omitted at the 252 ms margin. No replacement clock
+selection, behavioral rescoring or claims that the passing offsets are
+equally plausible. Include with `--continuous`. Post hoc, same recording.
