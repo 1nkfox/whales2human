@@ -228,9 +228,15 @@ def timed(sheets, others, views, details):
             for p, a, _ in by_day:
                 if a[i, 0] != a[i, 2]:
                     print('  possible change', w, p.file, p.target.line, 'loss' if a[i, 1] else 'gain')
-        for src, dst in pairs:
-            if src.file.startswith(day) and dst.start - src.start <= 2*R:
-                print('  sign exposed', src.file, src.line, dst.line)
+        # Display added after scoring. The nearest outside marks matter too.
+        minimum = min((b.start - a.start, b.file, a.line, b.line) for a, b in pairs
+                      if b.file.startswith(day))
+        print('  closest prior ms', minimum[0]*1000/U, *minimum[1:])
+        for p, _, _ in by_day:
+            for a in others[p.file]:
+                d = p.target.start - a.start
+                if any(abs(d-edge) <= 2*R for edge in (-U, 0, U//5, U)):
+                    print('  near edge ms', p.file, a.line, p.target.line, d*1000/U)
         if not views:
             for file in sorted({p.file for p in pauses if p.file.startswith(day)}):
                 summarize(by_day, 'drop ' + file, file)
@@ -238,6 +244,12 @@ def timed(sheets, others, views, details):
         targets = {p.target.line for p in pauses if p.file == f and p.target}
         print(f, 'linked targets', sorted(targets & LINKS[f]),
               'conflict targets', sorted(targets & CONFLICTS[f]))
+        for p in pauses:
+            if p.file == f and p.target:
+                for a in others[f]:
+                    d = p.target.start - a.start
+                    if hit(d, 'prior') or hit(d, 'future'):
+                        print('  adjacent other/wearer', a.line, p.target.line, 'ms', d*1000/U)
         for a, b in pairs:
             if b.file == f:
                 print('  other/wearer', a.line, b.line, 'linked', a.line in LINKS[f],
