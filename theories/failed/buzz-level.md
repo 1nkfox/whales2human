@@ -16,7 +16,9 @@ arrival was verified. Triggering on [the whale’s own slowing](buzz-braking.md)
 exposed two May comparisons that a buzz update made worse.
 Across [30 tests](buzz-grid.md), a uniform increase in turn odds
 matched or beat the mark every time in May. Without May the mark
-always made the average forecast worse.
+always made the average forecast worse. [Comparing two moments on
+one whale](buzz-choice.md) cancels that general increase. Recent
+marks lost on both dates with turns under all five movement scores.
 
 [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300)
 · @lazarevtill with OpenAI Codex · [plan and decisions](../../experiments/buzz-level-plan.md)
