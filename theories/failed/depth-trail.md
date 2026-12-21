@@ -120,3 +120,34 @@ tags with independently localized callers, direct first arrivals
 separated from reflections at B and measured movement on both
 tags before the call. Include situations where the target is deeper
 as well as shallower than the forecast.
+
+## Could a different click pattern pick better moments?
+
+Even perfect selection would have failed at the observed update
+counts. In this [post hoc check](../../experiments/depth-trail-audit.md),
+keep the same 10% step and credited roles. For each trial subtract
+the history error from the error after taking the step. For exactly
+k updates, the smallest possible total error equals the history
+total plus the k smallest differences. Any other choice replaces
+at least one of those differences with one no smaller.
+
+| Date | Updates / trials | History MAE, m | Best at same count | Best at any count | Most updates that could beat history |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 119 | 12 / 13 | .433 | .545 | .418 | 8 |
+| 078 | 0 / 1 | .027 | .027 | .027 | none |
+| 090 | 37 / 48 | .593 | .771 | .506 | 28 |
+| Separate 091 | 12 / 22 | 1.004 | 1.286 | .896 | 6 |
+
+With equal development dates the best same-count error was .448 m
+against .351 m from history. Dropping one date left .056–.145 m
+of added error. A second calculation kept the lowest total for
+each count as each source pair was added, comparing taking the
+step with skipping it. Both methods agreed on every date.
+
+Allowing fewer updates lowered the best achievable development
+error to .317 m. This requires knowing the outcomes. On April 1
+even six well-chosen updates could beat history, but seven or more
+could never do so here. These limits apply only to this sample,
+forecast and step size. A future test should record how often its
+cue fires during shared descents before interpreting a miss as
+evidence against the acoustic distinction.

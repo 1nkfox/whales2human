@@ -57,6 +57,8 @@ def trial(a, b):
 
 
 scores = defaultdict(list)
+best = defaultdict(lambda: [0.])
+counts = defaultdict(int)
 for filename in sys.argv[2:]:
     for line in Path(filename).read_text().splitlines():
         if not line.startswith("trial "):
@@ -68,6 +70,16 @@ for filename in sys.argv[2:]:
         assert all(isclose(x, float(fields[k]), abs_tol=1e-9, rel_tol=0)
                    for x, k in [(target, 11), (h, 13), (truth, 16)]), (i, j)
         print("errors", i, j, before, after)
-        scores[fields[1][:3]].append((before, after))
+        day = fields[1][:3]
+        scores[day].append((before, after))
+        counts[day] += even
+        # Minimum total error for each count, with or without this row.
+        update = abs((9*h+target)/10 - truth)
+        prev = best[day]
+        best[day] = [min(x+before, y+update) for x, y in
+                     zip(prev+[float("inf")], [float("inf")]+prev)]
 for day, rows in scores.items():
     print("verified", day, len(rows), *map(mean, zip(*rows)))
+    curve = [total/len(rows) for total in best[day]]
+    better = [i for i, value in enumerate(curve) if value < curve[0]]
+    print("bound", day, counts[day], curve[counts[day]], min(curve), max(better, default="none"))

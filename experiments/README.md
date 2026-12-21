@@ -4244,7 +4244,8 @@ R=$(mktemp -d)
 python3 -I experiments/depth_trail.py "$D" > "$R/dev"
 python3 -I experiments/depth_trail.py "$D" --spent > "$R/april"
 python3 -I experiments/depth_trail_check.py "$D" "$R/dev" "$R/april" > "$R/check"
-grep '^verified' "$R/check"
+grep -h '^hindsight' "$R/dev" "$R/april"
+grep -E '^(verified|bound)' "$R/check"
 python3 -I experiments/depth_trail_weight.py "$R/dev" "$R/april"
 ```
 
@@ -4255,3 +4256,11 @@ onset indices, pulse support, even, prior approach and five-click
 flags, target, onset depth, history, hold, linear and actual depths.
 Summary columns give count, updates, wins, losses then errors in
 report order. The check prints both absolute misses by source lines.
+
+The last two equal-date and omission columns give the minimum error
+at the observed daily update counts and at unrestricted counts.
+Compare each hindsight line to the corresponding independent bound
+line (the latter includes the date). Fields are update count, minimum
+error at that count, minimum over all counts and largest count beating
+history. Expect same-count minima .545, .027, .771 and 1.286 m and
+largest winning counts 8, none, 28 and 6.

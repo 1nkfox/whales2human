@@ -53,13 +53,21 @@ def report(rows, label):
     shifted = np.mean(rotations, axis=0) if rotations else loss(even)  # singleton identity
     errors = np.array([abs(h-truth), loss(even), loss(1), loss(even, now), shifted,
                        abs(hold-truth), abs(velocity-truth)])
+    if label == "main":
+        # Cheapest k changes give the best possible subset of size k.
+        added = np.sort(errors[2] - errors[0])
+        curve = errors[0].mean() + np.r_[0, added.cumsum()] / len(rows)
+        k = int(even.sum())
+        better = np.flatnonzero(curve < curve[0])
+        print("hindsight", k, curve[k], curve.min(), better[-1] if better.size else "none")
     for name, mask in [('all', even >= 0), ('five', full > 0),
                        ('approach', prior > 0), ('other', prior == 0)]:
         diff = errors[0, mask]-errors[1, mask]
         if len(diff):
             print(label, name, len(diff), int(sum(even[mask])), int(sum(diff > 0)),
                   int(sum(diff < 0)), errors[:, mask].mean(axis=1).round(6).tolist())
-    return errors.mean(axis=1)
+    if label == "main":
+        return np.r_[errors.mean(axis=1), curve[k], curve.min()]
 
 
 if __name__ == "__main__":
