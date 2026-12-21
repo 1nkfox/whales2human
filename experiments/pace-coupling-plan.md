@@ -94,3 +94,39 @@ All rules are frozen in `experiments/pace_coupling.py` at this commit:
 ## Verification target
 
 After streaming the 12 reserved excerpts outside the repository checkout (`$D/S09`), pin every extracted `.npy` SHA-256 in `experiments/pace-coupling.sha256`, run `experiments/pace_coupling.py` once on the 12 reserved excerpts, and verify every track count, window count, MSE, permutation tail, and placebo score with an independent second implementation (`experiments/pace_coupling_check.py`) that shares no code with `pace_coupling.py`.
+
+---
+
+## Cycle 1 result (commit `d38a67c9`) and diagnosed bottlenecks
+
+Running the exact frozen Cycle-1 code across all 12 reserved dates (480 s each, 96 minutes of 4-buoy 100 kHz audio) matched the independent implementation (`experiments/pace_coupling_check.py`) to 0 key mismatches, `0.0` difference in `y` and `da`, and 15 decimal places on all LODO metrics:
+
+- **Decoy control (`+3 s` C, `+7 s` D):** **0** verified tracks and **0** scored windows across all 12 reserved dates (and 0 on development `2023-12-15`; **0/13** total).
+- **Power & verdict under Cycle-1 rules:** **Inconclusive (underpowered).** Only **5** of 12 reserved dates scored windows (`2023-12-18`: 11, `2023-12-24`: 4, `2024-01-01`: 8, `2024-01-02`: 2, `2024-01-12`: 1), totaling **26** unique recipient windows (18 abstained for missing outcome, 0 shared-click exclusions) and only **1** date with $\ge 10$ windows — below the frozen 6-date / 100-window / 4-date-$\ge 10$ floor.
+- **Cycle-1 scores (5 dates, 26 windows):** Equal-date LODO ridge MSE rose from `0.211011` ($M_0$) to `0.235223` ($M_1$), saving **`-0.024212`** (`-11.5%`, 95% date-bootstrap CI `[-0.0468, -0.0016]`, wins `2/5`, circular-shift $p = 0.904$). Zero-parameter persistence (`0.135187`) beat both ridge models by 36%, fixed `+0.10` lost (`0.137157`), and the reverse-time future-A placebo (`+0.042583`, 7 windows) beat past-A (`-0.000328`).
+- **Diagnosed engineering bottlenecks:**
+  1. **Wide-baseline global-`argmax` fragmentation:** On 500–1,131 m arrays (`2023-12-07`, `12-29`, `2024-01-04`, `01-11`), requiring each buoy's single global `argmax` over ±550 ms collapsed `1,677–4,298` sperm-whale clicks into `262–1,448` tiny tracklets and only `0–1` verified tracks (`0` scored windows on 7 dates).
+  2. **1-window equal-date weight blowup:** Giving a 1-window date (`2024-01-12`) 20% of training weight inflated LODO ridge MSE by 56% over persistence (`0.2110` vs `0.1352`).
+  3. **Far-field 3D range ill-conditioning:** On compact 100–200 m arrays (`2023-12-18`, `2024-01-12`), TRF and L-BFGS-B 3D fits agreed to `0.00 ms` TDOA residual yet diverged by up to `46.5 s` in estimated range-based $\hat{\Delta}_{\text{causal}}$.
+
+---
+
+## Cycle 2 pre-registered revision (frozen before scoring 9 unscored dates)
+
+To resolve Cycle 1's power bottleneck without tuning on unscored outcomes, Cycle 2 modifies only the wide-baseline tracker seeding and small-date weighting, calibrated exclusively on already-spent `2024-01-01` (535–978 m wide baseline):
+
+- **Tracker upgrade (`experiments/pace_coupling_v2.py` + independent `experiments/pace_coupling_v2_check.py`):**
+  - Replace single global `argmax` seeding with **Top-K (`k <= 5`, min separation 15 ms, `r >= 0.58`, `SNR >= 2.0`)** per buoy, selecting the best 4-buoy tuple passing all pairwise triangle bounds, `>= 2` buoys with `r >= 0.68` and `SNR >= 2.2`, AND exact **4-buoy 3D closure residual `<= 2.0 ms`**.
+  - Active-track continuation radius `±6 ms`, `min(r) >= 0.45`, `>= 2` buoys `r >= 0.65` and `SNR >= 2.0`, exclusive margin `>= 0.06`, attachment `8.0 + 0.25 * dt` ms.
+  - Calibration check on already-spent `2024-01-01` (excluded from Cycle-2 primary test): recovered **10** verified tracks and **44** scored windows (up from 5 tracks / 8 windows in Cycle 1), while keeping **0** verified tracks and **0** scored windows on decoy-shifted buoys (`+3 s` C, `+7 s` D).
+- **Model stabilization:** Keep the exact same target $y_B = b_3 - b_2$, 10 s windows, 4 s causal guard, and predictor set $(b_2, b_2 - b_1, \tilde{\Delta}_A)$, but cap per-date weight at $w_d = \min(n_d, 10)$ (so dates with $\ge 10$ windows carry equal weight while 1–2 window dates cannot distort ridge fits) and set $\lambda = 20.0$. Report persistence, fixed `+0.10`/`-0.10` rules, pooled MSE, and equal-date MSE on dates with $n_d \ge 5$ alongside the primary capped-weight LODO ridge score.
+- **Cycle-2 primary test set — 9 previously unscored dates (ZERO outcomes observed in Cycle 1):**
+  - Seven dates that produced `0` scored windows in Cycle 1 (`2023-12-07`, `12-11`, `12-19`, `12-28`, `12-29`, `2024-01-04`, `01-11`, exact same 480 s excerpts) PLUS two completely untouched 4-buoy dates from `recording_overview.xlsx`:
+    - `2023-11-30`: `2023-11-30--04-00-37--00-40-15.hdf5`, elapsed `1200–1680 s` (480 s, official SHA-256 prefix `3f985869e9f75ded`; after engine noise ends at `04h20` and before speaker emission at `04h35`).
+    - `2024-01-08`: `2024-01-08--16-57-00--00-51-16.hdf5`, elapsed `300–780 s` (480 s, official SHA-256 prefix `5777f32030273a95`; medium-density sperm whales, disjoint from `0–180 s` in `#87`).
+  - None of the 5 Cycle-1 scored dates (`Dec 18, Dec 24, Jan 1, Jan 2, Jan 12`) or dev date (`Dec 15`) enters the Cycle-2 primary score.
+- **Frozen Cycle-2 decision rule:**
+  - **Inconclusive (underpowered):** Fewer than 5 eligible dates, fewer than 100 total scored windows, or fewer than 4 dates with $\ge 10$ scored windows.
+  - **Pass:** Adequate power AND capped-weight LODO saving $S \ge 0.0005$ AND $M_1$ beats persistence AND positive $\hat{\beta}_A$ on a majority of folds AND $S > 0$ after dropping any single date AND wins on $\ge 70\%$ of dates with $n_d \ge 5$ AND $p_{\text{shift}} \le 0.05$ AND beats future-A placebo ($S_{\text{past}} > S_{\text{future}}, S_{\text{past}} > 0$) AND remains positive on well-constrained causal pairs (`max(dc_trf, dc_lbfgs) <= 4.0 s`).
+  - **Fail (retire hypothesis):** Adequate power AND ($S \le 0$, OR $M_1$ loses to persistence, OR $p_{\text{shift}} > 0.10$ with bootstrap upper 95% relative saving $< 2\%$, OR future-A placebo ties or beats past-A).
+
