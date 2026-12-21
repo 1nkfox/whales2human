@@ -9,6 +9,7 @@ import numpy as np
 
 SHA = "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2"
 S = 10**13  # decimal timestamp ticks per second
+# Original control transcription. The corrected run uses 6586 and adds 8 s to START.
 CENTERS = {241: 4230, 248: 6594}
 START = {241: 8*3600+32*60+44, 248: 4*3600+33*60+46}
 
@@ -104,15 +105,16 @@ def span(x):
     return max(x)-min(x)
 
 
-def describe(day, events, funnel, offset, details):
+def describe(day, events, funnel, offset, details, corrected=False):
     lag = [r[1] for r in events]
     print(day, "pairs, qualifying, reciprocal, merged, overlaps removed", *funnel)
     print("runs, clicks", len(events), sum(q-p+1 for _, _, p, q, *_ in events))
     if not events:
         return 0, 0, 0
-    h = [(r[0]//S+START[day])//3600 for r in events]
+    start = START[day]+(8 if corrected and day == 248 else 0)
+    h = [(r[0]//S+start)//3600 for r in events]
     mid = (min(lag)+max(lag))/2
-    log = CENTERS[day]*S-offset
+    log = CENTERS[day]*S-offset if day == 241 else 0
     print("signed seconds min max span", min(lag)/S, max(lag)/S, span(lag)/S)
     print("metres signed, log absolute, free constant, free clock center shift (s)",
           1500*span(lag)/S, 1500*span([abs(a-log) for a in lag])/S,
@@ -135,15 +137,12 @@ def describe(day, events, funnel, offset, details):
 
 def trial(series, details, corrected):
     print("corrected control" if corrected else "original control")
-    if corrected:
-        CENTERS[248] = 6586
-        START[248] = 4*3600+33*60+54
     scores = {}
     ok = True
     for day, (x, y) in series.items():
-        center = CENTERS[day]*S
+        center = (6586 if corrected and day == 248 else CENTERS[day])*S
         runs, stats = match(x, y, center)
-        scores[day] = describe(day, runs, stats, center, details)
+        scores[day] = describe(day, runs, stats, center, details, corrected)
         counts = {d: len(match(x, y, center+d*S)[0])
                   for d in range(-600, 601, 120) if d}
         print("shifted seconds and run counts", counts)

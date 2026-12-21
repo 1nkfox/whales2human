@@ -109,6 +109,17 @@ def contamination(target, control, longer):
     print("witness max adjacent step (m/s), run numbers", max(
         (max(0, abs(y[i]-y[i-1])-120*UNIT)/(2*UNIT)*S/(target[i][0]-target[i-1][0]),
          i, i+1) for i in range(1, len(target))))
+    for i, j in [(42, 45), (74, 42)]:
+        print("ordered pair, signed difference minus drift (m)", i, j,
+              (x[i-1]-x[j-1]-abs(t[i-1]-t[j-1]))/UNIT)
+    print("74 to 75 elapsed seconds", (target[74][0]-target[73][0])/S)
+    rolling = []
+    for i, row in enumerate(target):
+        end = next((j for j, r in enumerate(target) if r[0] >= row[0]+3600*S), len(target))
+        w = solve(geometry(target[:i]+target[end:], 50))[0]
+        rolling.append((max(0, w-60*UNIT)/UNIT, i+1, end))
+    print("sliding hour, at most 1 km, total, weakest (m, first, last)",
+          sum(w <= 1000 for w, _, _ in rolling), len(rolling), min(rolling))
     ids = range(len(target))
     pairs = sorted(((abs(x[i]-x[j])-t[i]+t[j], j, i) for i in ids for j in range(i)),
                    reverse=True)
