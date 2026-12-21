@@ -42,6 +42,8 @@ For a flat surface and speed c, a return delayed by t adds ct of path length. Th
 
 For the RMS returns the late direct choice fails this necessary test at 1,450, 1,500 and 1,550 m/s even with ±0.25 ms per timestamp. The deliberately loose bound cannot rule it out at ±0.50 ms. Both condition on the chosen four returns. This is not a rejection of the mark in isolation. examples.csv lists numerical fits for the early choice with an illustrative 3 m horizontal baseline. Inspect achieved order and residuals. The optimizer penalizes deviations from the target own offsets and order. The measurements leave the depth ordering uncertain. Absolute heading is free to rotate. Neither recipient nor ear-side exposure follows.
 
+**Depth correction after review.** In `bounds.csv`, `minimum_depth_m` now reports half the largest nominal path excess. Both endpoints of the path with the largest excess must reach that depth. Other endpoints may be shallower. At 1,500 m/s the bounds for `early`, `only_B_late` and `all_original` are 26.025, 26.025 and 26.1125 m. The previous calculation used the smallest excess. Timestamp tolerances apply to the separate feasibility test. Its results and both review flags are unchanged.
+
 ## Replay
 
 See also the [two review flags](../theories/current/echo-assignments.md) and [initial fifth-click comparison](receiver-wave-review.md). The waveform discrepancy was known before the shape test. Use absolute paths for D and M and a fresh output directory O.

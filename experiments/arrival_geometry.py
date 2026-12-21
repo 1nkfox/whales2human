@@ -139,7 +139,9 @@ def analyze(out):
                         tolerance_ms=ms,
                         min_gap_m=b,
                         impossible=bool(b > 0),
-                        minimum_depth_m=e.min() / 2,
+                        # Each path requires both endpoints at least e_ij/2 deep.
+                        # Report the strongest nominal requirement across paths.
+                        minimum_depth_m=e.max() / 2,
                     )
                 )
         e, k, lag = observable(direct, echo)
@@ -178,6 +180,11 @@ def analyze(out):
                     ),
                 )
                 fits.append(s)
+    # Unequal path excesses in the three fifth-click assignments at 1,500 m/s.
+    np.testing.assert_allclose(
+        [t["minimum_depth_m"] for t in tests if t["c"] == 1500 and t["tolerance_ms"] == 0],
+        [26.025, 26.025, 26.1125],
+    )
     ap.save(out, "examples.csv", fits)
     ap.save(out, "bounds.csv", tests)
 
