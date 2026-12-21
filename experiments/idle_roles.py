@@ -21,6 +21,7 @@ class Call(NamedTuple):
     end: int
     shape: tuple
     pulse: object
+    labels: tuple
 
 
 def load(path):
@@ -50,7 +51,8 @@ def load(path):
             p = [v for v in p if v>0]
             duration = sum(gaps)
             c = Call(i,int(r['Whale']),t,t+duration,tuple(g/duration for g in gaps),
-                     median(p) if len(p)>=3 else None)
+                     median(p) if len(p)>=3 else None,
+                     (r['guy_coda_type'],r['decision_tree_coda_type']))
             parts[r['REC']].append(c)
             flow['rows'] += 1
             flow['clicks'] += n
@@ -96,10 +98,13 @@ def assign(day, group, scores, flow, details):
         idle = vote(lambda x:x.end)
         recent = vote(lambda x:-x.end)
         scores['H2'][day].append((int(idle==c.role),int(recent==c.role)))
+        frequency = min(candidates,key=lambda k:(
+            -sum(c.start-TEN<=u.start<c.start for u in history[k]),k))
+        scores['frequency'][day].append((int(idle==c.role),int(frequency==c.role)))
         flow['choices'] += 1
         flow['outside'] += c.role not in candidates
         if details:
-            print('H2',day,c.line,c.role,idle,recent,*(u.line for k,u in sorted(candidates.items())))
+            print('H2',day,c.line,c.role,idle,recent,frequency,*(u.line for k,u in sorted(candidates.items())))
         if c.pulse is None or any(x.pulse is None for x in candidates.values()):
             flow['pulse unavailable'] += 1
             continue
@@ -111,6 +116,7 @@ def assign(day, group, scores, flow, details):
 
 
 def exchange(day,group,scores,flow,details):
+    used = {'disjoint':set(),'same':set(),'both':set()}
     for i,(a,b) in enumerate(zip(group,group[1:])):
         if (len(a.shape)!=4 or len(b.shape)!=4 or a.role==b.role
                 or b.start-a.start>TEN or a.end>b.start):
@@ -135,9 +141,19 @@ def exchange(day,group,scores,flow,details):
         win = (old<new) if old!=new else 0.5
         flow['exchange'] += 1
         scores['H4'][day].append((float(win),0.5))
+        context = [a,b]+[z[-1] for z in before]+[z[0] for z in after]
+        names_agree = len({v.labels for v in context})==1
+        loc = {v.line for v in context}
+        checks = []
+        for label, busy in used.items():
+            if (label!='disjoint' and not names_agree) or (label!='same' and busy & loc):
+                continue
+            busy.update(loc)
+            checks.append(label)
+            scores[label][day].append((float(win),0.5))
         if details:
             print('H4',day,a.line,b.line,*(z[-1].line for z in before),
-                  *(z[0].line for z in after),round(old,9),round(new,9))
+                  *(z[0].line for z in after),round(old,9),round(new,9),*checks)
 
 
 def summary(scores):
@@ -158,6 +174,7 @@ def summary(scores):
 
 def main(path,details):
     scores = {f'H{i}':defaultdict(list) for i in range(1,5)}
+    scores.update({s:defaultdict(list) for s in ('frequency','disjoint','same','both')})
     flow = Counter()
     for day,group in load(path):
         capacity(day,group,{u.role for u in group},scores,flow,details)
