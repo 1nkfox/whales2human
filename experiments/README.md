@@ -4261,6 +4261,8 @@ P="$D/env/bin/python"
 "$P" -I experiments/remote_join_check.py "$D" --test
 "$P" -I experiments/remote_join_check.py "$D"
 "$P" -I experiments/remote_join_posthoc.py "$D" --procs 6
+"$P" -I experiments/remote_join_posthoc.py "$D" --test
+"$P" -I experiments/remote_join_posthoc.py "$D" --overlaps --procs 6
 )
 ```
 
@@ -4278,3 +4280,4 @@ Tested with Python 3.13.3. `--test` takes about 50 s, because it includes T-737'
   - Sensitivities: T-1056's variant 230 events, HR 1.00214767 (0.67745262 to 1.45905728); close-IPI joiners as cues 204 events, HR 0.95581866; unknown codas ignored 288 events, HR 0.91790822; every non-own coda a cue 288 events, HR 0.80010390.
   - Own starts per onset 0.048132 (cue), 0.055556 (unreliable IPI) and 0.106061 (0.05–0.10 ms band).
   - exp(β_end) 0.44683783 (0.24914438 to 0.76714869); power 0.89249570 at HR 2.0 and 0.51699212 at HR 1.5; z 2.1666, two-sided p 0.0303.
+- **`--overlaps` (Addendum J1).** 184 overlap candidates, 18 of them listener-like. With insertion: O 30, E_own 28.96, HR 1.184 (0.746–1.839), p_upper 0.246.
