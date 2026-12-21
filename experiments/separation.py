@@ -12,6 +12,7 @@ from decimal import Decimal
 from itertools import accumulate, combinations, groupby, product
 from pathlib import Path
 from random import Random
+from runpy import run_path
 from statistics import mean, median
 
 MS = 1_000_000
@@ -256,6 +257,33 @@ def by_date(rows):
     return grouped(rows, lambda x: x.day)
 
 
+def audit_birth_labels(root, rows, details):
+    """Post hoc #159 check at the original forecast times. Never reselect or rescore."""
+    audit = run_path(str(Path(__file__).with_name("birth_labels.py")))
+    path = root / "S05/Haifa_annotations.csv"
+    # Keep all spans for reconstruction, including the three rows omitted from scoring.
+    records = audit["timings"](path)
+    full = audit["labels"](records)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        marked = {i: int(r["SegmentWhale"]) for i, r in enumerate(csv.DictReader(stream), 2)}
+    matches = sum(full[i] == label for i, label in marked.items())
+    print("S05 full label matches", f"{matches}/{len(marked)}")
+    scored = [x for x in rows if x.target is not None]
+    changed_b = same = 0
+    if details:
+        print("changed labels: file A_row B_row cutoff_s full_A full_B cutoff_A cutoff_B")
+    for x in scored:
+        rec = x.b.call.rec
+        a, b = x.a.call.row, x.b.call.row
+        prefix = dict(audit["reconstruct"](records[rec], cutoff=x.now))
+        changed_b += prefix[b] != full[b]
+        same += prefix[a] == prefix[b]
+        if details and (prefix[a] != full[a] or prefix[b] != full[b]):
+            print(rec, a, b, f"{x.now / 1e9:.9f}", full[a], full[b], prefix[a], prefix[b])
+    print("S05 at forecast: B changed", f"{changed_b}/{len(scored)}",
+          "A and B same", f"{same}/{len(scored)}")
+
+
 def displaced(days, rows, details):
     """Post hoc control. Move A's clock before selecting opportunities."""
     shifts = [s for s in range(-500, 501, 50) if s]
@@ -395,14 +423,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--birth", action="store_true", help="separate S05 check")
+    parser.add_argument("--birth-labels", action="store_true",
+                        help="audit S05 overlap labels at forecast time (implies --birth)")
     parser.add_argument("--movement", action="store_true", help="split S01 by prior descent using S06")
     parser.add_argument("--details", action="store_true", help="all predictions in ms from forecast")
     args = parser.parse_args()
-    data = load(args.root, args.birth)
+    data = load(args.root, args.birth or args.birth_labels)
     tagged = sample(data, TAGS+MAY)
     evaluate(tagged, args.details)
     displaced(data, tagged, args.details)
     if args.movement:
         movement(args.root, tagged)
-    if args.birth:
-        evaluate(sample(data, ("birth",)), args.details, birth=True)
+    if args.birth or args.birth_labels:
+        birth = sample(data, ("birth",))
+        evaluate(birth, args.details, birth=True)
+        if args.birth_labels:
+            audit_birth_labels(args.root, birth, args.details)

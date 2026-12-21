@@ -1,6 +1,6 @@
 # T-22 · Do overlapping voices leave room for the next click?
 
-**Retire the 5 ms adjustment.** When two click patterns were due to coincide closely, forecasting a little more space between them made the next click harder to predict. Across seven tagged dates with scores, the average miss grew from **23.09 to 24.82 ms**. The rule lost on six dates. In a separate birth encounter the miss grew from **41.42 to 41.82 ms**.
+**Retire the 5 ms adjustment.** When two click patterns were due to coincide closely, forecasting a little more space between them made the next click harder to predict. Across seven tagged dates with scores, the average miss grew from **23.09 to 24.82 ms**. The rule lost on six dates. In a retrospective check of the annotations from one birth encounter the miss grew from **41.42 to 41.82 ms**.
 
 20 December 2026 · @vicistomin with OpenAI Codex · [#22](https://github.com/DenisSergeevitch/whales2human/pull/22) · [Plan before scoring](https://github.com/vicistomin/whales2human/blob/37d03f44797dd5b34afa0dfc3f9bcfa2493a4bda/experiments/separation-plan.md) · [Replay](../../experiments/README.md#overlapping-clicks)
 
@@ -61,11 +61,17 @@ The rule called for 47 earlier and 59 later arrivals among the scores. It improv
 
 ## A separate encounter
 
-We [froze the implementation](https://github.com/vicistomin/whales2human/blob/f0c16709c68a9ec944ffd3530c9ecfaa22d88781/experiments/separation.py) before scoring [S05, Aluma et al. and the Haifa annotation team](../../SOURCES.md#s05-birth-encounter). All 17 segments on 8 July 2023 count as **one encounter**, now used. Within each `Recording`, assume `TfS` gives seconds from a common origin, then add intervals. Treat `SegmentWhale` as a local track. Any track can be B, with A required to start earlier on a different track. Omit internal zero intervals (rows 898, 3123, 3546). These are weaker assignments than tagged calls.
+We [froze the implementation](https://github.com/vicistomin/whales2human/blob/f0c16709c68a9ec944ffd3530c9ecfaa22d88781/experiments/separation.py) before scoring [S05, Aluma et al. and the Haifa annotation team](../../SOURCES.md#s05-birth-encounter). All 17 segments on 8 July 2023 count as **one encounter**, now used. Within each `Recording`, assume `TfS` gives seconds from a common origin, then add intervals. The original screen allowed any `SegmentWhale` label for B and required an earlier start with a different label for A. It omitted rows 898, 3123 and 3546 for internal zero intervals.
 
-Of 5,728 calls with 31,352 marks, 537 qualified (515 different A calls). Of 490 scored, 233 forecast earlier and 257 later. Away improved 227 and worsened 263. Errors were **41.42 ms keep, 41.82 away, 41.70 toward**. With B's local pace adjustment they were **32.61, 33.24 and 32.94 ms**. Five cases fell back to B's last gap to keep predictions in the future.
+Of 5,728 calls with 31,352 marks, 537 qualified (515 different A calls). Of 490 scored, 233 forecast earlier and 257 later. Away improved 227 and worsened 263. Errors were **41.42 ms keep, 41.82 away, 41.70 toward**. Adjusting for recent pace under the same label gave **32.61, 33.24 and 32.94 ms**. Five cases fell back to B's last gap to keep predictions in the future.
 
 Away gained −0.40 ms. The 47 unknowns allow −0.81 to +0.07 ms if all continued. With longer lead (459), first use of A (470) or no 8 ms conflict (416), gains were −0.42, −0.42 and −0.29 ms. A continued in 311 scores and came close in 139 (gain −0.55 ms). Rotating within 42 mixed groups covering 461 scores gave an upper tail of 0.4305. There is no independent date comparison here.
+
+**Post hoc label check after [#159](https://github.com/DenisSergeevitch/whales2human/pull/159).** The [overlap rule](../../experiments/birth_labels.py) assigns one plus the highest number among earlier calls still active at onset, or one if none remain. It counts touching intervals and breaks onset ties by row. Using full spans, including the three rows omitted from scoring, reproduced **5,731/5,731** labels from timing alone. A repeated label cannot identify a returning animal.
+
+Keeping the original 490 scored pairs fixed, we truncated every call at its last mark available by each forecast and reconstructed the labels again. B's number changed in **16/490** pairs. In **9/490** pairs A and B now had the same number, violating the original different-label requirement. In `CETI23-279` rows 966 and 967, A's third mark at 13.10773 s preceded B's start at 13.16333 s. At the 13.33979 s forecast both labels reconstructed as 1. A's fourth mark extended its span across B's start only at 13.42673 s, after B's target at 13.41885 s. The full labels were 1 and 2.
+
+The [replay](../../experiments/README.md#overlapping-clicks) with `--birth-labels` checks label availability without changing the forecasts or scores. S05 supports only a retrospective comparison on annotations. The tagged dates determine the verdict.
 
 ## What remains open
 
