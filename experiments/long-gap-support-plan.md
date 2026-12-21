@@ -59,3 +59,12 @@ record the evidence gap, not a failure of a whale to respond. A pass
 would still need new localized audio, documented coverage and a frozen
 comparison with prior motion before any claim about recipients.
 Run `python3 -I experiments/long_gap_support.py "$D"`.
+
+### File checks before the first match
+
+Fourteen S19A rows have an incomplete or nonpositive interval sequence.
+Retain them in onset order, stop at the first invalid interval, require
+complete A and at least the first four valid gaps for B. Use Whale for
+the broad screen. The 157 missing Focal fields on 133b cannot support
+strict reciprocal credit. Treat missing or contradictory focal status
+as an abstention there. S01 has complete intervals and uses Whale alone.
