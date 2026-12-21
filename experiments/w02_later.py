@@ -72,6 +72,25 @@ def load_calls(path, tags):
     return calls
 
 
+def load_s19a_calls(path, tag):
+    """Addendum A1: wearer and other rows for one S19A-only tag (Focal = 1 as wearer)."""
+    if sha(path) != RETAG_SHA:
+        raise SystemExit("retag checksum mismatch")
+    out = []
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        for i, r in enumerate(csv.DictReader(fh), start=2):
+            if r["Tag"] != tag:
+                continue
+            n = int(float(r["nClicks"]))
+            ici = [float(r[f"ICI{k}"]) for k in range(1, min(n, 41))]
+            foc = r["Focal"]
+            whale = "1" if foc not in ("", "NaN", "nan") and float(foc) == 1 else "0"
+            out.append({"row": i, "tag": tag, "t": float(r["TsTo"]), "n": n, "ici": ici,
+                        "whale": whale, "end": float(r["TsTo"]) + sum(ici)})
+    out.sort(key=lambda c: (c["t"], c["row"]))
+    return {tag: out}
+
+
 def load_depth(tagdir, tag, dev):
     import numpy as np
     from scipy.io import loadmat
@@ -235,8 +254,32 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dev", action="store_true")
     g.add_argument("--later", action="store_true")
+    g.add_argument("--a1", action="store_true", help="addendum A1: sw103a from S19A, pooled with the later dates")
     a = ap.parse_args()
     dates = tag_dates(a.retag)
+    if a.a1:
+        later_calls = load_calls(a.dialogues, set(LATER_TAGS))
+        later_deps = {t: load_depth(a.tags, t, False) for t in LATER_TAGS}
+        lex = duplicates(later_calls, LATER_TAGS, dates) | conflicts(later_calls)
+        later, _ = events(later_calls, later_deps, LATER_TAGS, dates, lex)
+        c103 = load_s19a_calls(a.retag, "sw103a")
+        d103 = {"sw103a": load_depth(a.tags, "sw103a", False)}
+        r = d103["sw103a"]
+        print(f"{dates.get('sw103a')} sw103a {r['file']} fs={r['fs']:g} sha256={r['sha']} "
+              f"wearer rows={sum(c['whale'] == '1' for c in c103['sw103a'])} window end {r['end'] / r['fs']:.0f} s")
+        ev103, log = events(c103, d103, ["sw103a"], dates, conflicts(c103))
+        print("selection: " + ", ".join(f"{k} {v}" for k, v in log.items()))
+        for e in ev103:
+            print(f"  {e['date']} {e['tag']} S19A line {e['dialogue_row']} span {e['span']:.3f} depth5 {e['z5']:.1f} "
+                  f"speed {e['speed']:+.2f} fast {e['fast']} desc {e['descending']} away {e['away']} "
+                  f"return {e['return_min']:.1f} min")
+        print("\nA1 sw103a alone:")
+        if ev103:
+            show(ev103)
+        print("\nA1 pooled with the later dates:")
+        show(later + ev103)
+        print(f"  VERDICT: {verdict(later + ev103)}")
+        return
     tags = DEV_TAGS if a.dev else LATER_TAGS
     calls = load_calls(a.dialogues, set(tags))
     deps = {t: load_depth(a.tags, t, a.dev) for t in tags}

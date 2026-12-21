@@ -50,6 +50,14 @@ The scorer was first run with `--dev` on the twelve development tags, using W02'
 
 With these, the development run selects 45 events: 44 of the 45 manifest rows with identical decisions, and row 1550 instead of 1553 (same excursion at the start of sw085a, both slow and back). It reproduces every W02 count: fast 19/20 away, slower 2/25, sound 42/45, movement 43/45. No threshold, horizon or decision rule was changed.
 
+## Addendum A1 (written after the later-date verdict HELD, before any sw103a trip was computed)
+
+sw103a (2016) is in S19A but not in the S01 dialogue CSV, so the main run could not see it. It has an S06 v2 prh file (`sw16_103aprh10.mat`, SHA-256 `5a6a8e10…171d`, matching the API listing). [T-37](../theories/current/entry-motion.md) used it for two-second motion, not for this outcome.
+
+- Apply the same rule and code to sw103a, reading S19A rows (`Tag` = sw103a; `Focal` = 1 as the wearer; `TsTo`, `nClicks`, `ICI1–ICI40`). Row numbers are S19A CSV lines.
+- Report its trips. Recompute the frozen verdict on the later dates plus sw103a.
+- If the pooled verdict differs from HELD, report the pooled verdict as the updated result and change the progress bar accordingly. If it is still HELD, nothing changes.
+
 ## What has been seen already
 
 - In two earlier local studies (`companion-own-state`, `partner-departure-calls`) I examined 091a/b, 100a/b and 133a/b. I looked at coda regularity by descent state and at coda counts around deep-dive onsets, using depth and focal flags. Most annotated wearer codas fell 30–300 s after the whale's own dive onset. I did not compute opening span against time to return on any later date.
