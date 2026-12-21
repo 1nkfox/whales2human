@@ -201,3 +201,23 @@ as a comparison. This bounds a specific error mechanism under the
 recorded order, allowing the same disputed marks and no new fitting.
 It cannot resolve missed A clicks, label or clock errors. The original
 decision and both later scores stay fixed.
+
+### Result of the order check
+
+With either order, changing all 69 openings gave +.002894. The best
+eight gave +.004933. A best nine gave +.005011. Every one of those
+nine B marks came before its nearest A click. Among marks with
+A strictly first (32), changing all gave +.001454 and no combination
+improved on +.002841. Retire doubling. A two-tag timing test remains
+inconclusive. See the [hit and miss in one recording](../theories/failed/join-pulse.md#one-informative-comparison-on-two-clocks).
+
+The script prints the nine lines with their signed differences.
+Within each block and B role, enumerate joint changes as in the
+original bounds. Divide each subtotal by that date's return count
+and by seven. When combining groups, retain the best running sum
+for each exact number of changed marks. This is sufficient since
+the next group's contribution is independent of the choices already
+made. The check used a second implementation with SQL, matrices and
+separate per-date maxima combined after scoring. A direct calculation
+using differences between tag times reproduced the three interpolated
+errors and the 21 controls.

@@ -7,7 +7,18 @@ from pathlib import Path
 from statistics import fmean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from join_pulse import DEV, LATER, MS, S, assignments, blocks, extreme, inventory, read, score
+from join_pulse import (
+    DEV,
+    LATER,
+    MS,
+    S,
+    assignments,
+    blocks,
+    extreme,
+    inventory,
+    read,
+    score,
+)
 
 
 def counterparts(matches):
@@ -65,9 +76,13 @@ def paired(tag, group, starts, linked, own, totals, tags):
                 by_block[b.tag, b.rec, left].append((p, q, other_starts))
     for (other, rec, _), rows in by_block.items():
         x, y, masks = zip(*rows)
-        a_starts = [c for c in tags[tag] if c.focal == "1.0" and c.start in starts]
+        local_rec = linked[y[0].line].rec
+        a_starts = [c for c in tags[tag] if c.rec == local_rec and c.focal == "1.0"
+                    and c.start in starts]
         b_heard = {c.line: c for c in tags[other] if c.rec == rec and c.focal == "0.0"
                    and c.start in masks[0]}
+        if len(a_starts) != len(starts) or len(b_heard) != len(masks[0]):
+            raise ValueError("Ambiguous cue times on paired recordings")
         cues = [(a, linked[a.line]) for a in a_starts
                 if a.line in linked and linked[a.line].line in b_heard]
         print("paired", tag, other, "B lines on both clocks",
@@ -201,8 +216,9 @@ def inspect_example(rows, linked):
               min(abs(old-cue), abs(new-cue)) > 12)
 
 
-def rescue(tags, relaxed):
+def timing_bounds(tags, relaxed):
     """Development only. Maximize mean gain for each exact number of changed marks."""
+    offsets = {}
     for earlier in (False, True):
         best = {0: (0., [])}
         for tag in DEV:
@@ -210,13 +226,17 @@ def rescue(tags, relaxed):
             groups = [(v, a) for _, _, a, vs in blocks(tags[tag], relaxed, Counter()) for v in vs]
             weight = 1 / (len(DEV) * sum(len(v) for v, _ in groups))
             for group, starts in groups:
-                allowed = {p.line for p in group if not earlier or
-                           any(0 < p.origin+p.first-t <= 30*MS for t in marks)}
+                for p in group:
+                    if p.distance <= 30*MS and p.line not in offsets:
+                        offsets[p.line] = [(t-p.origin-p.first)/MS for t in marks
+                                           if abs(t-p.origin-p.first) <= 30*MS]
                 update = {}
                 for moved in assignments(group, 30):
-                    if not moved <= allowed:
+                    if earlier and any(min(offsets[i]) >= 0 for i in moved):
                         continue
                     gain = score(group, starts, moved)*weight
+                    # Groups share no score terms. Only the best partial sum per
+                    # count can improve when we append this group's assignment.
                     for n, (g, ids) in best.items():
                         k = n + len(moved)
                         if k not in update or g+gain > update[k][0]:
@@ -228,9 +248,12 @@ def rescue(tags, relaxed):
         k = min((k for k in best if best[k][0] >= .005), default=None)
         if k is None:
             print("Target unreachable")
+        elif k == 0:
+            print("Target reached without moving marks")
         else:
-            print("Minimum moves", k, "previous best", round(best[k-1][0], 8),
-                  "gain", round(best[k][0], 8), "lines", best[k][1])
+            print("Minimum moves", k, "best with fewer", round(max(best[j][0] for j in range(k)), 8),
+                  "gain", round(best[k][0], 8), "line and A minus B1 (ms)",
+                  [(i, offsets[i]) for i in best[k][1]])
 
 
 def main():
@@ -254,7 +277,7 @@ def main():
         print("Panel", panel)
         report(panel, tags, unsafe, linked, own, args.cases)
     inspect_example(rows, linked)
-    rescue(tags, unsafe - linked.keys())
+    timing_bounds(tags, unsafe - linked.keys())
 
 
 if __name__ == "__main__":

@@ -4252,10 +4252,11 @@ done
 python3 -m venv "$D/venv"
 "$D/venv/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
 "$D/venv/bin/python" -I experiments/join_pulse.py "$D" --calibrate --cases > "$D/joins.txt"
+"$D/venv/bin/python" -I experiments/join_views.py "$D" --cases > "$D/views.txt"
 "$D/venv/bin/python" -I experiments/join_audio.py "$D"
 ```
 
-Both scripts verify SHA-256 before reading. No hand labels to add.
+All three scripts verify SHA-256 before reading. No hand labels to add.
 [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
 supply the annotated calls. [Paradise et al., S07](../SOURCES.md#s07-wham-clips)
 supply the stereo excerpts. The Dominica Sperm Whale Project collected
@@ -4270,6 +4271,17 @@ the recordings. Do not commit the inputs or case listings.
   development only. Every `case` line gives tag, prior and next CSV line
   (header = 1), both pauses and nearest A mark distance in ms, cue,
   cued and total pauses at risk and gain. Negative gains are misses.
+- [Two tags](join_views.py) uses just retag.csv and the standard library.
+  It prints the offset checks, all paired pauses on each local clock and
+  the timing bounds. With `--cases` it also lists each link and all
+  expanded returns in the same `case` format. Expect 143 links, then
+  1,369 and 310 returns with gains +.0028405 and +.0392062. Only
+  3602→3605 (3507→3510 on the second tag) changes the forecast among
+  43 and eight paired pauses. Expect 401.6 and 400.3 ms leads. Compare
+  `case 119b 3608 3610` with `case 119b 3602 3605` for equal and
+  opposite scores. The last lines give the [minimum changes](join-pulse-checks.md#result-of-the-order-check)
+  to reach .005 on expanded development at 30 ms. Expect nine if A
+  can come later, unreachable with A strictly first.
 - [Stereo](join_audio.py) follows the inferred clip join in
   [#914](https://github.com/DenisSergeevitch/whales2human/pull/914).
   Order lines 2–219 by recording in order of appearance, then numeric

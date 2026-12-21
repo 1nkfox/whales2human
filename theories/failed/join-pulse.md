@@ -18,7 +18,9 @@ voice's own pause. The gain was **0.0394**. Even allowing every first
 mark within 15 ms of a tagged whale's click to move to the second mark
 left at least **17.67 excess joins**. But checking both calls for a
 consistent, distinct voice left only **12** informative comparisons.
-We cannot establish that the same animal returned or heard a cue.
+In a separate [two-tag check](#one-informative-comparison-on-two-clocks)
+only **one of 51** pauses changed the forecast. We cannot establish
+that the same animal returned or heard a cue.
 
 ## What was forecast
 
@@ -196,9 +198,90 @@ a whale. Different paths can alter it too. The last check was prompted
 by line 2838 on 097a, with two marks just 4.7 µs apart. That date's
 only changed forecast disappears.
 
+## What changes when two tags recorded a call?
+
+The primary screen removes even a call credited to **one** wearer if
+the other tag also recorded it. That can exclude exactly the cases
+where we could check a return. In a [post hoc audit](../../experiments/join-pulse-checks.md#follow-up-on-the-duplicate-screen)
+we counted such calls once on the original scoring tag. We still
+excluded conflicting credits and ambiguous matches. This follows
+[T-297](../current/pair-range.md) and
+[#762](https://github.com/DenisSergeevitch/whales2human/pull/762)
+but requires both B calls to check the same pause on two clocks.
+
+On [S19A](../../SOURCES.md#s19a-retagged-deployment) five tag pairs
+had a clear clock offset. We found 329 candidate links, none in
+the ±30 s decoy windows. Only 143 had a unique match and a single
+wearer credit. Restoring those calls added 11, 13 and 105 pauses on
+119b, 078a and 090b, plus nine on 091b. The number of cued or eligible
+pauses changed in 63 existing comparisons, all on development dates.
+
+| Expanded sample | New joins / added returns vs expected | All joins / returns vs expected | Gain | Range at 15 ms | Match activity |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development | 5 / 129 vs 3.96 | 208 / 1,369 vs 155.23 | +.00284 | +.00218 to +.00426 | −.00624 |
+| Later | 1 / 9 vs .50 | 47 / 310 vs 27.43 | +.03921 | +.03321 to +.04588 | +.02926 |
+
+Leaving out one date gave −.00481 to +.01517 and +.02339 to +.04808.
+At the 15 ms minimum those ranges were −.00550 to +.01440 and
++.01639 to +.04108. The development rule still fails.
+
+**Could moving more first clicks change that verdict?** With these
+extra rows and the wider ±30 ms screen, the development ceiling
+reaches +.005163. It takes at least nine carefully chosen changes
+out of 69. Eight can give at most +.004933. In the best nine-change
+example (+.005011), every nearby A click came **after** B's disputed
+mark, by 0.1–29 ms. Moving all 69 gives +.002894.
+
+A later pulse of a marked A click cannot precede it on that recorder.
+Allow only the 32 marks with an A click strictly earlier by at most
+30 ms. Even choosing the most favorable subset gives at most +.002841.
+Moving all 32 gives +.001454. This depends on the recorded order.
+It cannot rule out an unmarked A click or a mistake in both labels.
+
+### One informative comparison on two clocks
+
+Require B's prior and next calls on both tags, with both credited to
+the other wearer and consecutive on that tag too. Compare only A
+starts linked across those same recordings. We get **43 pauses** on
+three development dates (3 on 119b, 2 on 078a, 38 on 090b) and
+**eight** later, all on 091b. Only one forecast changed on either
+clock, far below 40 across five dates. Both clocks gave one join vs
+0.5 expected on development and zero vs zero later, even with a
+200 ms minimum lead. Missing links are common enough to matter.
+On 1 April, line 2708 led 2709 by 179.4 ms. A possible counterpart
+on 2617 led 2618 by 179.2 ms but had five clicks instead of six.
+
+On **29 April 2014**, lines 3602→3605 on tag 119b and 3507→3510
+on 119a describe the one informative pause. At 4.636 s after B
+finished on 119b, two pauses were still open. Only this one had
+the cue. The forecast raised its probability from 1/2 to 2/3.
+
+- A began **401.6 ms** before B on A's tag and **400.3 ms** before
+  B on B's tag (3604 and 3509). All three B clicks fell between A's
+  second and third clicks. Interpolating between those two A marks
+  would put B's clicks **1.298, 1.280 and 1.281 ms later** on B's tag
+  than observed. In the other 21 linked codas on that pair the largest
+  error at an interior click was 0.739 ms. Different paths are plausible.
+  Matching already selects similar gaps, and a whole coda could have
+  a timing offset. These are three clicks in one return.
+- On B's tag, median pulse spacings for B before and after were both
+  3.317 ms, against 2.833 for A. On A's tag they were **2.342 and
+  5.233** against 2.917 for A. Only one view supports B continuity.
+- The expanded single-tag comparison also includes **3608→3610** in
+  that recording. Here B returned **86.4 ms before** A's next start
+  (3611). One other pause of three had the cue, so the probability
+  fell from 1/3 to 1/4. That loss cancels the gain on 3605 exactly.
+  The possible counterpart 3515 differs from 3610 by up to 8.16 ms
+  between corresponding gaps, so the two-clock check loses this miss.
+
+The recording clocks agree on the order of one apparent join.
+Selection and uncertain caller labels prevent a test of whether an
+identified whale responded.
+
 ## Coverage and next test
 
-The 3,933 S19A rows include 892 alternate views used only for screening.
+In the primary analysis the 3,933 S19A rows include 892 alternate
+views used only for screening.
 The selected 99 and 50 recording labels contain 2,423 and 618 codas
 (13,938 and 3,309 declared clicks). One 54-click row lacks enough
 interval columns. Split recordings after a start gap over 30 seconds.
@@ -216,7 +299,12 @@ window functions and a matrix of elapsed times. All 1,541 case
 identifiers, risk counts, scores and both panels' extrema agreed
 to printed precision. A second waveform read using a single merged
 stream per pair, explicit time shifts and upsampled delay estimates
-recovered both correlation rankings and 46/48 versus 0/10.
+recovered both correlation rankings and 46/48 versus 0/10. A separate
+rebuild of the two-tag audit matched all 143 links, 1,679 expanded
+returns, 51 shared pauses and the single changing comparison. Computing
+the best scores separately by date and then combining them recovered
+the nine-change minimum and the earlier-click ceiling. These checks
+reuse the recordings.
 
 **Next test.** On new, continuously recorded pairs, assign each
 animal from its own tag and time A's first arrival at B. Have an
