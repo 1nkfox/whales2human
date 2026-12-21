@@ -48,7 +48,8 @@ def decode(i, r, wearer):
 
 
 def sources(root):
-    calls, blocks, other, retags, units = [], defaultdict(list), defaultdict(list), defaultdict(list), defaultdict(set)
+    calls, blocks = [], defaultdict(list)
+    other, retags, units = defaultdict(list), defaultdict(list), defaultdict(set)
     for i, r in read(root/"S01/sperm-whale-dialogues.csv", S01):
         x = decode(i, r, r["Whale"] == "1")
         calls.append(x)
@@ -130,7 +131,7 @@ def graph(root):
         if any(y.wearer != x.wearer and y.start <= t <= y.end for y in block):
             return "ongoing"
         later = sorted((y.start-t, y.row) for y in block if t < y.start <= t+2*SEC)
-        opposite = next(((s, i) for s, i in later if valid_side[i] != x.wearer), None)
+        opposite = next(((s, i) for s, i in later if side[i] != x.wearer), None)
         if opposite and opposite[1] not in valid:
             return "uncertain"
         # #510 screening can only be inferred on this specific panel after
@@ -139,7 +140,7 @@ def graph(root):
         switch = int(bool(opposite and later[0] == opposite))
         return (opposite[0] if opposite else 2*SEC), switch, ok
 
-    valid_side = {c.row: c.wearer for group in blocks.values() for c in group}
+    side = {c.row: c.wearer for group in blocks.values() for c in group}
     edges, greedy, used = [], [], set()
     counts = {"early": Counter(), "late": Counter()}
     for x in rows:
