@@ -42,7 +42,7 @@ def trains(t, gap):
 
 
 def match(x, y, k, radius=np.inf):
-    # Keep the two polarities separate. Test all offsets, including implausible ones.
+    # Compare each direction separately. Infinite radius allows all offsets.
     def windows(series):
         blocks = [np.lib.stride_tricks.sliding_window_view(t, k) for t in series if len(t) >= k]
         if not blocks:
@@ -52,10 +52,17 @@ def match(x, y, k, radius=np.inf):
     b, iy = windows(y)
     if a is None or b is None:
         return (0, 0)
-    tree = cKDTree(np.diff(b, axis=1))
+    def features(w):
+        # Include the allowed offset in the search to avoid expanding
+        # thousands of candidates hours away on dense click lists.
+        gaps = np.diff(w, axis=1)
+        if not np.isfinite(radius):
+            return gaps
+        return np.column_stack((gaps, w[:, 0]*.002/(radius+.002)))
+    tree = cKDTree(features(b))
     raw, aligned = set(), set()
     for i in range(0, len(a), 512):
-        hits = tree.query_ball_point(np.diff(a[i:i+512], axis=1), .002000001, p=np.inf)
+        hits = tree.query_ball_point(features(a[i:i+512]), .002000001, p=np.inf)
         for j, ids in enumerate(hits, i):
             if ids:
                 ids = np.asarray(ids)
@@ -75,6 +82,7 @@ def pressure(tag, frame):
     t = bounds.index[~conflict].to_numpy()
     z = bounds['min'][~conflict].to_numpy()
     print('repeated with conflicting depths', tag, int(conflict.sum()))
+    decisions = []
     for lo, hi in intervals(t, 3):
         if t[hi-1]-t[lo] < 300:
             continue
@@ -90,10 +98,73 @@ def pressure(tag, frame):
             moving += 1
             if direction*(z[i]-z[p]) < 3 or max(direction*(z[p:i+1]-z[i])) > 2:
                 continue
+            decisions.append(t[i])
             eligible += 1
             if direction*(z[f]-z[end]) >= 3 and max(direction*(z[i:end+1]-z[end])) >= 10:
                 turns += 1
         print('depth', tag, round(t[hi-1]-t[lo], 2), total, moving, eligible, turns)
+    return decisions
+
+
+def link(data, decisions):
+    # The earlier intervals overlap. Express their union on the 215a clock.
+    assert len(decisions) and np.ptp(decisions) < 60
+    lo, hi = min(decisions)-180, max(decisions)-120
+    print('decision spread, earlier union length', np.ptp(decisions), hi-lo)
+
+    def separation(a, b):
+        return max(0, lo-b, a-hi)
+
+    for key, shift in [('sw21_215a', 0), ('sw21_215b', 13570.05)]:
+        t = data[key][0]+shift
+        print('listed clicks in earlier union, seconds before first or after last', key,
+              int(((t >= lo) & (t < hi)).sum()), round(t[0]-hi, 3), round(lo-t[-1], 3))
+    for gap in (.05, .1, .2):
+        for key, delta in [('sw21_215a', 0), ('sw21_215b', 13570.05)]:
+            runs = trains(data[key][0]+delta, gap)
+            starts = [r[0] for r in runs]
+            near = min(separation(s, s) for s in starts)
+            print('earlier', key, gap, len(runs), sum(lo <= s < hi for s in starts),
+                  'nearest start, any part', round(near, 3),
+                  round(min(separation(r[0], r[-1]) for r in runs), 3))
+    x = trains(data['sw21_215a'][0], .1)
+    y = trains(data['sw21_215b'][0]+13570.05, .1)
+    from numpy.lib.stride_tricks import sliding_window_view
+    shifts = np.arange(-1200, 1201, 120)
+    counts = np.zeros(len(shifts), dtype=int)
+    # All possible offset intervals for each run pair. Count each pair
+    # only once per shifted clock, even when many windows pass.
+    for a in x:
+        if len(a) < 20:
+            continue
+        aw = sliding_window_view(a, 20)
+        for b in y:
+            if len(b) < 20:
+                continue
+            bw = sliding_window_view(b, 20)
+            if min(a[-1], b[-1]+1261) < max(a[0], b[0]-1261):
+                continue
+            i, j = np.where(np.max(abs(np.diff(aw)[:, None, :]-np.diff(bw)), axis=2) <= .002000001)
+            if not len(i):
+                continue
+            diff = aw[i]-bw[j]
+            lower, upper = diff.max(axis=1)-.002, diff.min(axis=1)+.002
+            valid = lower <= upper+1e-9
+            if not valid.any():
+                continue
+            distance = np.maximum(lower[valid, None]-shifts, shifts-upper[valid, None])
+            best = np.maximum(0, distance.min(axis=0))
+            counts += best <= 60+1e-9
+            correction = best[shifts == 0].item()
+            if correction <= 60+1e-9:
+                print('fit lengths, correction, within 2.5, distance from A run to earlier union',
+                      len(a), len(b), round(correction, 4), correction <= 2.5,
+                      round(separation(a[0], a[-1]), 3))
+    print('shift counts', counts.tolist(), int(sum(counts[shifts != 0] >= counts[shifts == 0])))
+    for gap in (.1, .2):
+        x = trains(data['pm10_228a'][0], gap)
+        y = trains(data['pm10_228b'][0]+6600, gap)
+        print('228 fixed', gap, match(x, y, 10, 60.))
 
 
 def anchored(data, offsets):
@@ -106,7 +177,7 @@ def anchored(data, offsets):
         print('anchored', key, *(match(x, v, k, 60.) for k in [10, 20] for v in [y, reverse]))
 
 
-def screen(data, table, full):
+def screen(data, table):
     by_day = defaultdict(list)
     for tag in sorted(data):
         by_day[tag[:8]].append(tag)
@@ -124,7 +195,9 @@ def screen(data, table, full):
     anchored(data, offsets)
     for k in sorted(set(t for pair in pairs for t in pair)):
         if spans(data[k][1])[0] >= 300:
-            pressure(k, table[table.tag == k])
+            decisions = pressure(k, table[table.tag == k])
+            if k == 'sw21_215a':
+                link(data, decisions)
     for gap in [.05, .1, .2]:
         runs = {k: trains(v[0], gap) for k, v in data.items()}
         for k in sorted(set(t for pair in pairs for t in pair)):
@@ -133,7 +206,7 @@ def screen(data, table, full):
         for key, lo, hi in [('sw03_197a', 5400, 6300), ('sw03_206c', 4400, 5400)]:
             print('figure', gap, key, sum(t[0] <= hi and t[-1] >= lo for t in runs[key]))
         for a, b in pairs:
-            if not full and a[:-1] not in offsets:
+            if a[:-1] not in offsets:
                 continue
             if not runs[a] or not runs[b]:
                 continue
@@ -143,4 +216,4 @@ def screen(data, table, full):
 
 
 if __name__ == '__main__':
-    screen(*read(Path(sys.argv[1])), full='--all' in sys.argv)
+    screen(*read(Path(sys.argv[1])))
