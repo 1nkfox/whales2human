@@ -610,3 +610,84 @@ without dominant encounter CETI23-203: beta -0.718259
 encounter jackknife SE 0.328319; HR 95% interval 0.229812 to 0.832369
 VERDICT: supported
 ```
+
+## Post hoc checks (verbatim), run once after the plan in remote-shortage-posthoc-plan.md
+
+Run at 20:58:40 UTC on 21 December 2026, after the post hoc plan was committed ([31a4a762](https://github.com/lemonleks/whales2human/commit/31a4a762)). Runtime 83 s. The self-tests ran first.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR"
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+scored run reproduced (no re-roling): events 192, O 20, E_own 33.029998, beta cue -0.826986
+-- Rival 1: the censoring rule removes quick starts
+== A. Reliability by timing: codas in the 16 recordings with a listener
+  (0, 0.25] s: codas 43, without a reliable IPI 13, share 0.302326
+  (0.25, 2] s: codas 304, without a reliable IPI 72, share 0.236842
+  (2, 4] s: codas 481, without a reliable IPI 119, share 0.247401
+  (4, 10] s: codas 126, without a reliable IPI 28, share 0.222222
+  (10, inf] s: codas 21, without a reliable IPI 6, share 0.285714
+  no earlier end (or zero gap): codas 20, without a reliable IPI 4
+  criterion: share in (0.25, 2] 0.236842 against 1.5 x share in (2, 10] (147/607 = 0.242175; limit 0.363262): does not count against the result
+== B1. Unknown codas with an IPI within 0.10 ms of the centre as own: listeners 27; own 570, cue 1392, unknown 526
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 101, origin blocked 0, no follow-up 14, retained 455; sum 570
+silences 455, events 328, censored 127 (cluster end 5, unknown coda 121, other 1)
+O 39; E_own 64.259974 (O/E_own 0.606910); E_rot 90.785571 (O/E_rot 0.429584)
+full fit beta (cue, other activity, own activity) = -0.810903, -0.131326, 0.164794; HR cue 0.444456; encounter jackknife SE 0.170175, HR 0.318400 to 0.620419
+without the encounter with the most events (CETI23-203, 59 events): beta cue -0.729400
+held-out gain 0.027702 nats/event; CETI22-027: events 40, gain 0.001513, CETI23-037: events 4, gain 0.012010 (not scored), CETI23-109: events 10, gain 0.068664, CETI23-157: events 14, gain 0.000097, CETI23-164: events 7, gain 0.022614 (not scored), CETI23-184: events 8, gain -0.000950 (not scored), CETI23-203: events 59, gain 0.046908, CETI23-205: events 7, gain 0.000069 (not scored), CETI23-213: events 14, gain 0.018366, CETI23-222: events 36, gain 0.041365, CETI23-223: events 46, gain 0.012328, CETI23-224: events 32, gain 0.097037, CETI23-225: events 26, gain -0.011753, CETI23-232: events 8, gain 0.001361 (not scored), CETI23-239: events 17, gain 0.014533
+rotations 499: median rotated beta 0.024854, p_lower 0.0020, p_upper 1.0000
+frozen decision rule applied to this variant (reported only): supported
+  criterion: HR 0.444456 (counts against if >= 0.90), p_lower 0.0020 (counts against if > 0.05): does not count against the result
+== B2. Every unknown coda as own (a bound, reported only): listeners 27; own 1096, cue 1392, unknown 0
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 206, origin blocked 0, no follow-up 19, retained 871; sum 1096
+silences 871, events 853, censored 18 (cluster end 13, unknown coda 0, other 5)
+O 196; E_own 264.526377 (O/E_own 0.740947); E_rot 284.270541 (O/E_rot 0.689484)
+full fit beta (cue, other activity, own activity) = -0.504585, -0.055380, 0.142995; HR cue 0.603756; encounter jackknife SE 0.123326, HR 0.474116 to 0.768845
+without the encounter with the most events (CETI23-223, 342 events): beta cue -0.598721
+held-out gain 0.015136 nats/event; CETI22-027: events 49, gain 0.001790, CETI23-037: events 42, gain 0.075964, CETI23-109: events 16, gain 0.057071, CETI23-157: events 14, gain 0.000003, CETI23-164: events 12, gain 0.023297, CETI23-184: events 8, gain 0.000541 (not scored), CETI23-203: events 108, gain 0.024596, CETI23-205: events 9, gain 0.000229 (not scored), CETI23-213: events 16, gain 0.011405, CETI23-222: events 115, gain -0.006546, CETI23-223: events 342, gain 0.010755, CETI23-224: events 51, gain 0.013162, CETI23-225: events 42, gain 0.042826, CETI23-232: events 8, gain -0.000797 (not scored), CETI23-239: events 21, gain 0.009811
+rotations 499: median rotated beta 0.035775, p_lower 0.0020, p_upper 1.0000
+frozen decision rule applied to this variant (reported only): supported
+-- Rival 2: missing or merged annotations
+== C. Unannotated click groups in the 16 recordings with a listener (threshold: 10th percentile of annotated clicks' +-2 ms peak levels)
+  CETI22-027: duration 398.1 s, picks 605, candidates 10; per bin 0 in 16.6 s, 1 in 106.9 s, 2 in 50.4 s, 2 in 43.6 s; outside the bins 5
+  CETI23-037: duration 150.0 s, picks 292, candidates 4; per bin 0 in 8.2 s, 0 in 48.3 s, 2 in 26.8 s, 1 in 18.5 s; outside the bins 1
+  CETI23-109: duration 99.0 s, picks 304, candidates 2; per bin 0 in 5.8 s, 1 in 32.9 s, 0 in 17.3 s, 0 in 9.2 s; outside the bins 1
+  CETI23-157: duration 82.0 s, picks 154, candidates 6; per bin 0 in 3.6 s, 2 in 24.5 s, 1 in 25.5 s, 2 in 13.4 s; outside the bins 1
+  CETI23-164: duration 66.0 s, picks 114, candidates 0; per bin 0 in 3.5 s, 0 in 23.7 s, 0 in 16.2 s, 0 in 8.7 s; outside the bins 0
+  CETI23-184: duration 40.0 s, picks 77, candidates 0; per bin 0 in 2.2 s, 0 in 14.2 s, 0 in 13.4 s, 0 in 4.1 s; outside the bins 0
+  CETI23-203: duration 305.0 s, picks 724, candidates 5; per bin 0 in 17.9 s, 2 in 109.6 s, 1 in 56.7 s, 0 in 30.2 s; outside the bins 2
+  CETI23-203b: duration 100.0 s, picks 289, candidates 1; per bin 0 in 6.4 s, 0 in 39.6 s, 1 in 18.0 s, 0 in 2.8 s; outside the bins 0
+  CETI23-205: duration 45.0 s, picks 97, candidates 0; per bin 0 in 2.5 s, 0 in 15.7 s, 0 in 11.8 s, 0 in 7.9 s; outside the bins 0
+  CETI23-213: duration 70.0 s, picks 145, candidates 1; per bin 0 in 4.3 s, 1 in 25.6 s, 0 in 22.2 s, 0 in 6.7 s; outside the bins 0
+  CETI23-222: duration 406.0 s, picks 1862, candidates 11; per bin 0 in 36.9 s, 4 in 171.4 s, 5 in 52.0 s, 2 in 32.7 s; outside the bins 0
+  CETI23-223: duration 602.3 s, picks 2205, candidates 16; per bin 0 in 43.1 s, 6 in 217.4 s, 5 in 89.9 s, 5 in 44.5 s; outside the bins 0
+  CETI23-224: duration 155.0 s, picks 379, candidates 1; per bin 0 in 8.6 s, 1 in 50.0 s, 0 in 30.1 s, 0 in 21.8 s; outside the bins 0
+  CETI23-225: duration 130.0 s, picks 352, candidates 2; per bin 0 in 10.3 s, 2 in 51.7 s, 0 in 25.8 s, 0 in 6.3 s; outside the bins 0
+  CETI23-232: duration 46.0 s, picks 52, candidates 0; per bin 0 in 2.2 s, 0 in 15.3 s, 0 in 12.3 s, 0 in 11.7 s; outside the bins 0
+  CETI23-239: duration 121.0 s, picks 201, candidates 1; per bin 0 in 5.8 s, 0 in 40.0 s, 0 in 22.3 s, 0 in 13.7 s; outside the bins 1
+  (0, 0.25] s: candidates 0, exposure 178.139 s, rate 0.000000 per s
+  (0.25, 2] s: candidates 20, exposure 986.726 s, rate 0.020269 per s
+  (2, 4] s: candidates 17, exposure 490.563 s, rate 0.034654 per s
+  (4, 10] s: candidates 12, exposure 275.734 s, rate 0.043520 per s
+  candidates outside the bins (no earlier end, or more than 10 s after it): 11
+  criterion: (0.25, 2] holds 20 candidates (needs >= 13) and its rate is 0.584897 times that of (2, 4] (needs >= 1.5): does not count against the result
+== D. Possible merged rows: largest inter-click gap > 1 s or > 3 x the row's median gap (reported only)
+  CETI23-037 (has a listener): rows 2 of 80 (sheet rows 30, 70); own codas of a listener 0, of which end that listener's silence 0
+  CETI23-093b: rows 2 of 5 (sheet rows 4, 3); own codas of a listener 0, of which end that listener's silence 0
+  CETI23-109 (has a listener): rows 1 of 26 (sheet rows 14); own codas of a listener 0, of which end that listener's silence 0
+  CETI23-164 (has a listener): rows 4 of 17 (sheet rows 12, 9, 8, 4); own codas of a listener 1, of which end that listener's silence 0
+  CETI23-184 (has a listener): rows 1 of 13 (sheet rows 11); own codas of a listener 0, of which end that listener's silence 0
+  CETI23-203b (has a listener): rows 3 of 41 (sheet rows 38, 8, 3); own codas of a listener 1, of which end that listener's silence 0
+  CETI23-221: rows 1 of 6 (sheet rows 1); own codas of a listener 0, of which end that listener's silence 0
+  CETI23-222 (has a listener): rows 6 of 172 (sheet rows 172, 165, 152, 102, 72, 67); own codas of a listener 3, of which end that listener's silence 0
+  CETI23-223 (has a listener): rows 10 of 208 (sheet rows 138, 121, 117, 68, 67, 63, 53, 48, 29, 23); own codas of a listener 0, of which end that listener's silence 0
+  CETI23-224 (has a listener): rows 6 of 97 (sheet rows 23, 71, 18, 66, 16, 64); own codas of a listener 4, of which end that listener's silence 0
+  CETI23-232 (has a listener): rows 5 of 10 (sheet rows 8, 6, 4, 3, 2); own codas of a listener 5, of which end that listener's silence 5
+  all: rows 41 of 1184, 38 in the recordings with a listener; own codas of a listener 14, of which end a silence (event) 5
+READING: survives (no criterion counts against the result); the frozen verdict stays supported
+```
