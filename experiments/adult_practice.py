@@ -121,7 +121,7 @@ def collect(marks, labels):
             delta = [x-y for x, y in zip(first, second)]
             print("triple", name, date, kind, [r["line"] for r in run[:3]],
                   [r["label"] for r in run[:3]], *[round(x, 6) for x in (*first, *second)])
-            yield dict(name=name, date=date, kind=kind, **dict(zip(METRICS, delta)))
+            yield dict(name=name, date=date, kind=kind, initial=first[0], final=second[0], **dict(zip(METRICS, delta)))
         print(tag, counts)
         if number != "6070":
             flow.update(counts)
@@ -137,6 +137,29 @@ def mix(rows, metric):
     groups = [[r for r in rows if r["kind"] == k] for k in TYPES]
     if all(groups):
         return tuple((2*a+b)/3 for a, b in zip(*(stats(g, metric) for g in groups)))
+
+
+def matched_examples(rows):
+    """Post hoc comparison. Subsets overlap, so use only as counterexamples."""
+    from itertools import combinations
+    young = [r for r in rows if r["name"] == "TWEAK"]
+    threshold = mean(r["L1"] for r in young)
+    adult = [r for r in rows if r["name"] != "TWEAK"]
+    for kind in TYPES:
+        for group, records in (("juvenile", young), ("adult", adult)):
+            sample = [r for r in records if r["kind"] == kind]
+            for field in ("initial", "final"):
+                values = [r[field] for r in sample]
+                print(kind, group, field, "range", min(values), max(values))
+    for name, date in sorted({(r["name"], r["date"]) for r in adult}):
+        day = [r for r in adult if (r["name"], r["date"]) == (name, date)]
+        sets = [s for s in combinations(day, 3)
+                if sum(r["kind"] == "1+1+3" for r in s) == 2]
+        if sets:
+            drops = [s for s in sets if all(r["L1"] > 0 for r in s)]
+            print("same mix", name, date, len(sets), "three drops", len(drops),
+                  "also reach juvenile mean",
+                  sum(mean(r["L1"] for r in s) >= threshold for s in drops))
 
 
 def report(rows):
@@ -159,3 +182,4 @@ if __name__ == "__main__":
     rows = list(collect(marks, labels))
     report([r for r in rows if r["name"] == "TWEAK"])
     report([r for r in rows if r["name"] != "TWEAK"])
+    matched_examples(rows)

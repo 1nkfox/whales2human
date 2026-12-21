@@ -46,6 +46,24 @@ and animals. Sam contributed four 5R1 runs, including S01 rows
 −.007848. On Tweak's own date Fork's three runs were all 1+1+3,
 including a miss at 1433–1435 (.036889 to .042841).
 
+## Could one adult show the same pattern?
+
+After scoring we enumerated all sets of two 1+1+3 runs and one 5R1
+run from a single adult on a single date. Only Atwood and Pinchy
+qualified. Atwood had 12 of 40 sets with three L1 reductions, 11 of
+which also equalled or exceeded Tweak’s mean reduction. Pinchy had
+three of 42 sets with three reductions, all three reaching that mean.
+These overlapping subsets reuse runs. They provide counterexamples
+to juvenile specificity, not independent trials or probabilities.
+
+Starting variability also differed. Tweak’s two initial 1+1+3
+distances (.109278 and .125281) both exceeded the adult maximum
+(.099764). Even their final distances (.106563 and .111443) exceeded
+the adult final maximum (.070603). More room to converge and regression
+toward typical timing could contribute to Tweak’s larger reduction.
+The comparison also confounds age with sex and individual identity.
+All adults here are female and Tweak is male.
+
 ## Selection and limits
 
 Match named adult and juvenile IDs by deployment date from
