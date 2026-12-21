@@ -85,3 +85,15 @@ score after omitting such histories. Also require both A and B gaps
 to agree within 20% of B as a diagnostic against skipped multiples,
 and calculate the best single multiplier from 1 through 1.1 with
 hindsight. Keep these out of the decision.
+
+## After later score
+
+213 later scores, 57 wins, all five scored days lose, −30.532 ms.
+73 unknowns. The equal-day bound on gain is +3.106 ms. Shuffled
+internal delays yielded a 95th percentile of 95 scores. An arbitrary
+shuffle also destroys short runs of similar delays, so additionally
+rotate the entire lag sequence by one random offset per clip. Keep
+the joint order and test alignment to arrival times. No change of rule.
+Recheck at least five supporting marks for each win or loss, from raw
+audio. Report whether any individual whole day benefits even from a
+smaller positive extension.
