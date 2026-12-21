@@ -4229,3 +4229,42 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two donors and a third whale
+
+Use fresh output paths and an isolated Python 3.14.6 environment.
+Under `$D` provide the following pinned files. No data or report
+pages are distributed. SHA-256 checks run before scoring.
+
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+  `S148M/Manuscript_mtab_etab.Rd`, Isojunno and the field teams,
+  CC BY 4.0. Use released Start_UTC and baseline nBUZZ.
+- [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+  `S160W/Supplementary_data.Rdata`, Wensveen et al., revision
+  0a36e4c. Article CC BY 4.0, separate data terms unclear.
+  Use datetime, fitBool_baseline and BUZZ_pres. In both tables
+  rdata's POSIXct warnings leave numeric seconds. Keep tenths of
+  seconds and check the 60 s grids. Row IDs are R row names.
+- [S174G](../SOURCES.md#s174g-gulf-trio)
+  [SWSS Year 1](https://espis.boem.gov/final%20reports/3041.pdf)
+  as `S174G/3041.pdf`. Public report, separate terms unclear.
+  Reuse the [#174 reader](gulf_ascent.py), all phases, local
+  minutes from midnight. Keep the three panels on their own plot.
+  No manual transcription.
+
+[T-578](../theories/failed/buzz-switch.md) · [Plan](buzz-switch-plan.md)
+· [After scoring](buzz-switch-support.md) · [Script](buzz_switch.py).
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 scipy==1.18.1 Pillow==13.0.0 pypdf==7.4.2
+python3 -I experiments/buzz_switch.py "$D" --details histories.tsv
+```
+
+Expect 393 histories. The details give both marked donor rows,
+recipient and matched repeat locators, depth, three-minute rise,
+reference probability p and outcome y. The last two columns are
+filled only on matched changes. Find the repeat by group, recipient
+and row. Use an empty state for absent forecasts (nan). In order
+199, 255, Gulf expect 17, three and 12 matched changes, with
+zero, zero and four target marks. The reported alignment tail is
+a fraction of cyclic comparisons with ties counted against the rule.

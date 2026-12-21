@@ -5,6 +5,7 @@ import hashlib
 import math
 import runpy
 from collections import Counter, defaultdict
+from itertools import combinations
 from pathlib import Path
 from statistics import mean
 from typing import NamedTuple
@@ -40,6 +41,19 @@ def norway(folder, newer):
     else:
         m['base'] = m.Session == 'Baseline'
         ids, names, clock, cue = m.Tag_ID, ('199a','199b','199c'), 'Start_UTC','nBUZZ'
+    # Inventory all tags, before the masks. Confirm contiguous minute grids.
+    spans = {}
+    for key in sorted(set(ids)):
+        stamps = sorted(m.loc[ids == key,clock])
+        if any(abs(y-x-60) > 1e-5 for x,y in zip(stamps,stamps[1:])):
+            raise ValueError(key)
+        spans[key] = stamps[0],stamps[-1]+60
+    print('archive rows, tags',len(m),len(spans))
+    for triple in combinations(spans,3):
+        start = max(spans[k][0] for k in triple)
+        end = min(spans[k][1] for k in triple)
+        if start < end:
+            print('shared coverage',*triple,'min',round((end-start)/60,2))
     out = {}
     for n in names:
         a = m[ids == ('sw19_' if newer else 'sw05_')+n].sort_values(clock)
@@ -173,6 +187,16 @@ def report(group, tags, details, full=True):
     ordered = [r for r in rows if not r.overlap]
     print('ordered',score(ordered,list(match(ordered,False))))
     print('same last source',score(rows,list(match(rows,True))))
+    starts = {(r.b,r.index) for r in rows if r.changed()}
+    print('post hoc change runs',sum((b,i-1) not in starts for b,i in starts))
+    for state in (.10,.25,None):
+        keep = [r for r in rows if r.p == state or (state is None and math.isnan(r.p))]
+        print('post hoc',state,'change, repeat',*[f'{sum(r.y for r in keep if r.changed()==c)}/'
+              f'{sum(r.changed()==c for r in keep)}' for c in (True,False)])
+    if pairs:
+        a,b = max(pairs,key=lambda pair:distance(*pair))
+        print('largest distance',a.b,a.row,b.row,distance(a,b),'absolute gaps',
+              abs(a.z-b.z),abs(a.rise-b.rise),abs(a.index-b.index))
     print('matched stratum counts',dict(Counter((a.p,b.p) for a,b in pairs)))
 
 
