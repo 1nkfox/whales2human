@@ -1,4 +1,5 @@
-"""Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases | --posthoc | --pair]
+"""Usage: python3 -I experiments/reply_gap_audio.py DATA_DIR [--gate | --sensitivity | --cases | --posthoc | --tags
+                                                              | --injection | --pair]
 
 Checks the S04 audio for loud, unmarked wearer codas after another whale's coda (T-404).
 DATA_DIR holds S04/*.xls and the matching S04/*.flac, and t124/ with T-124's reply_direction_2018.py,
@@ -24,7 +25,7 @@ import soundfile as sf
 import xlrd
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, find_peaks, sosfiltfilt
-from scipy.stats import fisher_exact
+from scipy.stats import binom, fisher_exact
 
 T124 = {
     "reply_direction_2018.py": "c91b7c41b49dd2b6392049da5cf25acc9efab52839bb71c94b739cff98c0b577",
@@ -47,6 +48,8 @@ SPAN = 3.0
 WIDEN = 0.05
 RECALL = 0.80
 QUICK, LATER = 2.0, 4.0
+GRID = (0.25, 0.75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75)  # post hoc injection gaps after a non-wearer coda end, s
+MARGIN = 0.010
 
 
 def sha256(path):
@@ -81,12 +84,18 @@ def worksheet(path):
     return rows
 
 
-@lru_cache(maxsize=None)
-def envelope(path):
-    """|band-passed signal| and its ±2 ms running maximum, float32 to bound memory."""
+def band(path):
+    """Band-passed channel mean, float32 to bound memory."""
     signal, rate = sf.read(path, always_2d=True)
     sos = butter(4, BAND, btype="bandpass", fs=rate, output="sos")
-    env = np.abs(sosfiltfilt(sos, signal.mean(axis=1))).astype(np.float32)
+    return sosfiltfilt(sos, signal.mean(axis=1)).astype(np.float32), rate
+
+
+@lru_cache(maxsize=None)
+def envelope(path):
+    """|band-passed signal| and its ±2 ms running maximum."""
+    y, rate = band(path)
+    env = np.abs(y)
     return env, maximum_filter1d(env, 2 * round(WINDOW * rate) + 1), rate
 
 
@@ -94,7 +103,8 @@ class Recording:
     def __init__(self, data, name, codas, rows, sig, voice):
         self.name, self.tag, self.codas = name, name[:6], codas
         verify_inputs(data, name)
-        self.env, self.maxed, self.rate = envelope(data / "S04" / f"{name}.flac")
+        self.path = data / "S04" / f"{name}.flac"
+        self.env, self.maxed, self.rate = envelope(self.path)
         self.spans = [(c[0], c[-1]) for _, _, c in rows]
         # Voice-checked wearer rows, exactly as T-124 selects them.
         wearer = [clicks for focal, ipi, clicks in rows if focal and (
@@ -138,9 +148,9 @@ class Recording:
     def marked(self, group):
         return any(group[0] <= b + WIDEN and group[-1] >= a - WIDEN for a, b in self.spans)
 
-    def loose(self, threshold, gap):
+    def loose(self, threshold, gap, picks=None):
         """Post hoc: drop clicks inside annotated spans, regroup the rest, never across a span."""
-        times = [t for t in self.picks(threshold)
+        times = [t for t in (self.picks(threshold) if picks is None else picks)
                  if not any(a - WIDEN <= t <= b + WIDEN for a, b in self.spans)]
         between = lambda t1, t2: any(t1 < a - WIDEN and b + WIDEN < t2 for a, b in self.spans)
         return (*grouped(times, gap, between), times)
@@ -245,9 +255,7 @@ def score(t124, recs, recordings, limits, gap, label, cases=False, posthoc=False
     a_gaps = [preceding_other_gap(rec.codas, c["s"]) for rec in recordings for c in rec.codas if c["spk"] == "W"]
     (u_over, u_quick, u_later), (a_over, a_quick, a_later) = binned(u_gaps), binned(a_gaps)
     p = fisher_exact([[u_quick, u_later], [a_quick, a_later]], alternative="greater")[1]
-    augmented = {name: sorted(codas + [{"s": g[0], "d": g[-1] - g[0], "spk": "W", "date": name[:6]}
-                                       for g in unmarked.get(name, [])], key=lambda c: c["s"])
-                 for name, codas in recs.items()}
+    augmented = augment(recs, unmarked)
     oe, low, high = oe_with_interval(t124, augmented)
     print(f"{label}: unmarked candidates={sum(map(len, unmarked.values()))} long trains={trains}")
     print(f"  unmarked after a non-wearer coda: overlap={u_over} quick={u_quick} later={u_later}")
@@ -264,6 +272,110 @@ def score(t124, recs, recordings, limits, gap, label, cases=False, posthoc=False
                 if gap_other is not None and 0 <= gap_other <= QUICK:
                     print(f"{rec.name} {g[0]:.3f} {len(g)} {g[-1] - g[0]:.3f} {gap_other:.3f}")
     return u_quick, p, oe, high, augmented
+
+
+def augment(recs, unmarked):
+    """T-124's list with every unmarked candidate added as a wearer coda."""
+    return {name: sorted(codas + [{"s": g[0], "d": g[-1] - g[0], "spk": "W", "date": name[:6]}
+                                  for g in unmarked.get(name, [])], key=lambda c: c["s"])
+            for name, codas in recs.items()}
+
+
+def in_bin(gap, kind):
+    return gap is not None and (0 <= gap <= QUICK if kind == "quick" else QUICK < gap <= LATER)
+
+
+def per_tag(t124, recs, recordings, limits):
+    """Planned report, not decisive: counts per tag, and T-124's wearer quick replies per tag."""
+    tally, unmarked = {}, {}
+    for rec in recordings:
+        groups, _ = rec.candidates(limits[rec.name], 1.0)
+        unmarked[rec.name] = [g for g in groups if not rec.marked(g)]
+        t = tally.setdefault(rec.tag, Counter())
+        t["recordings"] += 1
+        t["unmarked"] += len(unmarked[rec.name])
+        for coda in rec.wearer:
+            hit = any(g[0] <= coda[-1] and g[-1] >= coda[0] for g in groups)
+            gap_other = preceding_other_gap(rec.codas, coda[0])
+            t["wearer"] += 1
+            t["covered"] += hit
+            if gap_other is not None and 0 <= gap_other <= LATER:
+                t["after"] += 1
+                t["covered after"] += hit
+        for key, starts in (("unmarked", [g[0] for g in unmarked[rec.name]]), ("annotated", [c[0] for c in rec.wearer])):
+            for kind, n in zip(("overlap", "quick", "later"), binned(preceding_other_gap(rec.codas, s) for s in starts)):
+                t[key, kind] += n
+    plain, added = t124.per_recording(recs), t124.per_recording(augment(recs, unmarked))
+    for tag, t in tally.items():
+        names = [n for n in t124.FILES if n.startswith(tag)]
+        o, e, r = t124.ratio(*plain, names, "W")
+        o2, e2, r2 = t124.ratio(*added, names, "W")
+        print(f"{tag}: recordings={t['recordings']} wearer codas={t['wearer']} recall={t['covered']}/{t['wearer']} "
+              f"after a non-wearer coda 0-4 s={t['covered after']}/{t['after']}")
+        print(f"  unmarked={t['unmarked']} overlap={t['unmarked', 'overlap']} quick={t['unmarked', 'quick']} "
+              f"later={t['unmarked', 'later']}; annotated overlap={t['annotated', 'overlap']} "
+              f"quick={t['annotated', 'quick']} later={t['annotated', 'later']}")
+        print(f"  T-124 wearer quick replies {o} vs {e:.1f} expected (O/E {r:.3f}); "
+              f"with unmarked added {o2} vs {e2:.1f} (O/E {r2:.3f})")
+
+
+def injection(recordings, limits, gap):
+    """Post hoc: a real wearer coda from the same recording added at fixed gaps after each non-wearer coda end."""
+    rng = random.Random(SEED)
+    tally, skipped = Counter(), Counter()
+    for rec in recordings:
+        y, rate = band(rec.path)
+        limit = limits[rec.name]
+        donors = sorted(rec.wearer)
+        clicks = {c[0]: c for c in rec.other}
+        starts = [c["s"] for c in rec.codas]
+        for k, coda in enumerate(rec.codas):
+            if coda["spk"] != "O":
+                continue
+            loud = bool((rec.peaks(clicks[coda["s"]], rec.offset) >= limit).any())
+            for g in GRID:
+                donor = rng.choice(donors)  # drawn before the skip checks, so a skip never shifts later draws
+                start = coda["s"] + coda["d"] + g
+                stop = start + donor[-1] - donor[0]
+                i0 = round((donor[0] + rec.offset - MARGIN) * rate)
+                i1 = round((donor[-1] + rec.offset + MARGIN) * rate)
+                j0 = round((start + rec.offset - MARGIN) * rate)
+                j1 = j0 + i1 - i0
+                if k + 1 < len(starts) and starts[k + 1] <= start:
+                    skipped["another listed coda starts first"] += 1
+                    continue
+                if rec.marked([start, stop]):
+                    skipped["slot holds an annotated row"] += 1
+                    continue
+                if min(i0, j0) < 0 or max(i1, j1) > len(y):
+                    skipped["outside the recording"] += 1
+                    continue
+                saved = rec.env[j0:j1].copy()
+                rec.env[j0:j1] = np.abs(y[j0:j1] + y[i0:i1])
+                try:
+                    picks = rec.picks(limit)
+                finally:
+                    rec.env[j0:j1] = saved
+                kind = "quick" if g <= QUICK else "later"
+                frozen = [f for f in grouped(picks, gap, lambda a, b: False)[0] if not rec.marked(f)]
+                loose = rec.loose(limit, gap, picks)[0]
+                for key in (g, kind):
+                    for subset in ("all", "loud") if loud else ("all",):
+                        tally[key, subset, "n"] += 1
+                        for name, groups in (("frozen", frozen), ("loose", loose)):
+                            tally[key, subset, name] += any(
+                                f[0] <= stop + MARGIN and f[-1] >= start - MARGIN
+                                and in_bin(preceding_other_gap(rec.codas, f[0]), kind) for f in groups)
+    print("  skipped: " + ", ".join(f"{reason}={n}" for reason, n in sorted(skipped.items())))
+    for subset, label in (("all", "after any non-wearer coda"),
+                          ("loud", "after a non-wearer coda with an annotated click above the threshold")):
+        print(f"  {label}: placements, recovered by the frozen pipeline, recovered click by click")
+        for key in (*GRID, "quick", "later"):
+            n, f, c = (tally[key, subset, x] for x in ("n", "frozen", "loose"))
+            print(f"    {key}: n={n} frozen={f} ({f / n:.2f}) click-by-click={c} ({c / n:.2f})")
+        n, f, c = (tally["quick", subset, x] for x in ("n", "frozen", "loose"))
+        print(f"    if 8 quick wearer codas were missing: P(frozen finds at most 3)={binom.cdf(3, 8, f / n):.3f}, "
+              f"P(click by click finds none)={(1 - c / n) ** 8:.1e}")
 
 
 def decision(passed, quick, p, oe, high):
@@ -309,7 +421,7 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("data_dir", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    for mode in ("gate", "sensitivity", "cases", "posthoc", "pair"):
+    for mode in ("gate", "sensitivity", "cases", "posthoc", "tags", "injection", "pair"):
         modes.add_argument(f"--{mode}", action="store_true")
     args = parser.parse_args()
     data = args.data_dir
@@ -333,6 +445,11 @@ def main():
     passed = gate(recordings, limits, 1.0, report=True)
     if args.gate:
         return
+    if args.tags:
+        return per_tag(t124, recs, recordings, limits)
+    if args.injection:
+        print("POST HOC, not in the plan: injection and recovery of real wearer codas")
+        return injection(recordings, limits, 1.0)
     if args.posthoc:
         print("POST HOC, not in the plan: clicks marked one by one, so a coda touching an annotated one is seen")
         for factor in (0.5, 0.3):

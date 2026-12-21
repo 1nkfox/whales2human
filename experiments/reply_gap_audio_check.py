@@ -1,6 +1,6 @@
 """Independent recount for reply-gap-audio-plan.md; gate before scoring.
 
-python3 -I experiments/reply_gap_audio_check.py DATA_DIR [--gate | --cases | --posthoc]
+python3 -I experiments/reply_gap_audio_check.py DATA_DIR [--gate | --cases | --posthoc | --tags | --injection]
 """
 
 import argparse
@@ -17,7 +17,7 @@ import soundfile as sf
 import xlrd
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, find_peaks, sosfiltfilt
-from scipy.stats import fisher_exact
+from scipy.stats import binom, fisher_exact
 
 
 T124_HASHES = {
@@ -76,7 +76,21 @@ def overlaps(a, b, pad=0.):
     return a[0] <= b[1] + pad and b[0] - pad <= a[1]
 
 
-def load(data, recs):
+def waveform(path):
+    wave, fs = sf.read(path)
+    if wave.ndim == 2:
+        wave = wave.mean(axis=1)
+    return sosfiltfilt(butter(4, (2000, 24000), fs=fs, btype="bandpass", output="sos"), wave), fs
+
+
+def click_peaks(x, fs, times):
+    radius = round(fs * .002)
+    centers = np.rint(np.asarray(times) * fs).astype(int)
+    return np.array([x[max(i - radius, 0):min(i + radius + 1, len(x))].max(initial=0)
+                     if -radius <= i < len(x) + radius else 0 for i in centers])
+
+
+def load(data, recs, tags=False):
     audio = manifest('may-audio.sha256')
     rng = np.random.default_rng(20261221)
     pool = defaultdict(list)
@@ -84,31 +98,26 @@ def load(data, recs):
     for name, codas in recs.items():
         if not codas:
             continue
-        rows = [r for r in worksheet(data / "S04" / f"{name}.xls") if r]
+        rows = [r for r in worksheet(data / "S04" / f"{name}.xls") if len(r) >= (2 if tags else 1)]
         clicks = {(r[0], r[-1] - r[0]): r for r in rows}
         known = {speaker: [t for c in codas if c['spk'] == speaker
                            for t in clicks[c['s'], c['d']]] for speaker in 'WO'}
         path = f'S04/{name}.flac'
         verify(data / path, audio[path])
-        wave, fs = sf.read(data / path)
-        if wave.ndim == 2:
-            wave = wave.mean(axis=1)
-        x = sosfiltfilt(butter(4, (2000, 24000), fs=fs, btype="bandpass", output="sos"), wave)
+        x, fs = waveform(data / path)
+        if tags:
+            x = x.astype(np.float32)
         np.abs(x, out=x)
         before, after, offset = alignment(x, fs, known['W'], rng)
         if after < 5:
             print(f"{name}: alignment {before:.3f} -> {after:.3f}, best offset {offset:+.3f} s; dropped")
             continue
-        radius = round(fs * .002)
-        peaks = {}
-        for speaker, times in known.items():
-            centers = np.rint((np.asarray(times) + offset) * fs).astype(int)
-            peaks[speaker] = np.array([x[max(i - radius, 0):min(i + radius + 1, len(x))].max(initial=0)
-                                       if -radius <= i < len(x) + radius else 0 for i in centers])
+        peaks = {speaker: click_peaks(x, fs, np.asarray(times) + offset) for speaker, times in known.items()}
         pool[name[:6]].extend(peaks['W'])
         base = np.percentile(peaks['W'], 10) if len(peaks['W']) >= 20 else None
         # Peaks below the smallest tested threshold cannot suppress taller peaks.
-        idx, props = find_peaks(x, height=0 if base is None else .3 * base, distance=.030 * fs)
+        distance = round(.030 * fs) if tags else .030 * fs
+        idx, props = find_peaks(x, height=0 if base is None else (.5 if tags else .3) * base, distance=distance)
         inputs[name] = (before, after, offset, base, peaks, idx / fs - offset, props['peak_heights'],
                         [(r[0], r[-1]) for r in rows])
     return {name: (before, after, offset, base if base is not None else np.percentile(pool[name[:6]], 10),
@@ -161,6 +170,121 @@ def annotated(codas):
             yield c, gap_bin(c['s'], codas[i - 1] if i else None)
 
 
+def recall(codas, candidates):
+    hits = total = near_hits = near_total = 0
+    for c, label in annotated(codas):
+        hit = any(overlaps(bounds(c), span) for span in candidates)
+        hits += hit
+        total += 1
+        if label in ('quick', 'later'):
+            near_hits += hit
+            near_total += 1
+    return hits, total, near_hits, near_total
+
+
+def tag_report(inputs, recs, reference):
+    by_tag, updated, _, _ = score(inputs, recs)
+    before = reference.per_recording(recs)
+    after = reference.per_recording(updated)
+    for tag, (unmarked, marked) in sorted(by_tag.items()):
+        names = [name for name in reference.FILES if name.startswith(tag)]
+        recordings = [name for name in names if name in inputs]
+        coverage = []
+        for name in recordings:
+            _, _, _, base, _, times, heights, _ = inputs[name]
+            coverage.append(recall(recs[name], detect(times, heights, .5 * base, 1.)[0]))
+        hits, total, near_hits, near_total = map(sum, zip(*coverage))
+        added = sum(len(updated[name]) - len(recs[name]) for name in names)
+        bins = ('overlap', 'quick', 'later')
+        u, a = ('/'.join(str(counts[b]) for b in bins) for counts in (unmarked, marked))
+        o, e, r = reference.ratio(*before, names, 'W')
+        new_o, new_e, new_r = reference.ratio(*after, names, 'W')
+        print(f"{tag}: recordings {len(recordings)}; wearer {total}; recall {hits}/{total}; "
+              f"recall 0–4 s {near_hits}/{near_total}; unmarked {added}; overlap/quick/later {u} vs {a}; "
+              f"T-124 {o} vs {e:.6f} (O/E {r:.6f}); rerun {new_o} vs {new_e:.6f} (O/E {new_r:.6f})")
+
+
+def injection_report(data, recs):
+    audio = manifest('may-audio.sha256')
+    rng = random.Random(20261221)
+    offsets = (.25, .75, 1.25, 1.75, 2.25, 2.75, 3.25, 3.75)
+    skips = Counter()
+    counts = np.zeros((len(offsets), 2, 3), dtype=int)
+    attempted = 0
+    for name, codas in recs.items():
+        if not any(c['spk'] == 'O' for c in codas):
+            continue
+        rows = [r for r in worksheet(data / 'S04' / f'{name}.xls') if len(r) >= 2]
+        clicks = {(r[0], r[-1] - r[0]): r for r in rows}
+        wearer = [clicks[c['s'], c['d']] for c in codas if c['spk'] == 'W']
+        marked = [(r[0], r[-1]) for r in rows]
+        starts = [c['s'] for c in codas]
+        path = f'S04/{name}.flac'
+        verify(data / path, audio[path])
+        y, fs = waveform(data / path)
+        y = y.astype(np.float32)
+        # SciPy's peak finder takes float64; store the exact float32 envelope values once.
+        envelope = np.empty(len(y))
+        np.abs(y, out=envelope)
+        wearer_peaks = click_peaks(envelope, fs, [t for row in wearer for t in row]).astype(np.float32)
+        threshold = .5 * np.percentile(wearer_peaks, 10)
+        distance = round(.030 * fs)
+        for i, c in enumerate(codas):
+            if c['spk'] != 'O':
+                continue
+            loud = click_peaks(envelope, fs, clicks[c['s'], c['d']]).max() >= threshold
+            for k, g in enumerate(offsets):
+                donor = rng.choice(wearer)
+                attempted += 1
+                start = bounds(c)[1] + g
+                stop = start + (donor[-1] - donor[0])
+                if i + 1 < len(codas) and starts[i + 1] <= start:
+                    skips['next coda'] += 1
+                    continue
+                if any(overlaps((start, stop), r, .05) for r in marked):
+                    skips['marked'] += 1
+                    continue
+                i0, i1 = round((donor[0] - .010) * fs), round((donor[-1] + .010) * fs)
+                j0 = round((start - .010) * fs)
+                j1 = j0 + i1 - i0
+                if min(i0, j0) < 0 or max(i1, j1) > len(y):
+                    skips['outside signal'] += 1
+                    continue
+                envelope[j0:j1] = np.abs(y[j0:j1] + y[i0:i1])
+                idx, props = find_peaks(envelope, height=threshold, distance=distance)
+                np.abs(y[j0:j1], out=envelope[j0:j1])
+                times = idx / fs
+                label = 'quick' if g <= 2 else 'later'
+                target = (start - .010, stop + .010)
+
+                def matches(span):
+                    if not overlaps(span, target):
+                        return False
+                    prev = bisect_left(starts, span[0])
+                    return gap_bin(span[0], codas[prev - 1] if prev else None) == label
+
+                candidates, _ = detect(times, props['peak_heights'], threshold, 1.)
+                frozen = any(matches(span) and not any(overlaps(span, r, .05) for r in marked)
+                             for span in candidates)
+                _, groups = posthoc_groups(times, marked, 1.)
+                clickwise = any(3 <= len(group) <= 15 and group[-1] - group[0] <= 3.
+                                and matches((group[0], group[-1])) for group in groups)
+                counts[k, 0] += (1, frozen, clickwise)
+                if loud:
+                    counts[k, 1] += (1, frozen, clickwise)
+    assert counts[:, 0, 0].sum() + skips.total() == attempted
+    print("Skips: " + ', '.join(f"{reason} {skips[reason]}" for reason in ('next coda', 'marked', 'outside signal')))
+    print("Counts: valid/frozen/click-by-click")
+    quick, later = counts[:4].sum(axis=0), counts[4:].sum(axis=0)
+    for label, (all_counts, loud_counts) in zip([*(f"g={g:.2f}" for g in offsets), 'quick', 'later'],
+                                                [*counts, quick, later]):
+        a, b = ('/'.join(map(str, row)) for row in (all_counts, loud_counts))
+        print(f"{label}: all {a}; loud {b}")
+    for label, (valid, frozen, clickwise) in zip(('all', 'loud'), quick):
+        print(f"Quick power {label}: frozen P(X<=3)={binom.cdf(3, 8, frozen / valid):.9g}; "
+              f"click-by-click P(X=0)={(1 - clickwise / valid)**8:.9g}")
+
+
 def gate(inputs, recs):
     hits = total = near_hits = near_total = 0
     for name, (before, after, offset, base, peaks, times, heights, _) in inputs.items():
@@ -172,13 +296,11 @@ def gate(inputs, recs):
             shares.append(f"{speaker} {k}/{len(p)} ({k / len(p):.2%})" if len(p) else f"{speaker} 0/0 (n/a)")
         print(f"{name}: alignment {before:.3f} -> {after:.3f}, offset {offset:+.3f} s, "
               f"T={threshold:.9g} ({'recording' if len(peaks['W']) >= 20 else 'tag pool'}), " + ', '.join(shares))
-        for c, label in annotated(recs[name]):
-            hit = any(overlaps(bounds(c), span) for span in candidates)
-            hits += hit
-            total += 1
-            if label in ('quick', 'later'):
-                near_hits += hit
-                near_total += 1
+        h, t, nh, nt = recall(recs[name], candidates)
+        hits += h
+        total += t
+        near_hits += nh
+        near_total += nt
     print(f"Recall overall: {hits}/{total}" + (f" ({hits / total:.2%})" if total else " (n/a)"))
     print(f"Recall 0–4 s: {near_hits}/{near_total}" + (f" ({near_hits / near_total:.2%})" if near_total else " (n/a)"))
     passed = bool(total and 5 * hits >= 4 * total and (near_total < 10 or 5 * near_hits >= 4 * near_total))
@@ -264,6 +386,8 @@ def main():
     mode.add_argument('--gate', action='store_true')
     mode.add_argument('--cases', action='store_true')
     mode.add_argument('--posthoc', action='store_true')
+    mode.add_argument('--tags', action='store_true')
+    mode.add_argument('--injection', action='store_true')
     args = parser.parse_args()
     assert [gap_bin(s, {'s': 0., 'd': 1., 'spk': 'O'}) for s in (0., 1., 3., 3.01, 5., 5.01)] == [
         'overlap', 'quick', 'quick', 'later', 'later', None]
@@ -278,7 +402,13 @@ def main():
         path = f'S04/{name}.xls'
         verify(data / path, xls[path])
     recs, _, _ = reference.read(data / 'S04')
-    inputs = load(data, recs)
+    if args.injection:
+        injection_report(data, recs)
+        return
+    inputs = load(data, recs, tags=args.tags)
+    if args.tags:
+        tag_report(inputs, recs, reference)
+        return
     if args.posthoc:
         clicks, groups = posthoc_groups(np.array([0., .1, .2, .4, .5]), [(.2, .3)], 1.)
         assert clicks.tolist() == [0., .1, .4, .5] and [g.tolist() for g in groups] == [[0., .1], [.4, .5]]
