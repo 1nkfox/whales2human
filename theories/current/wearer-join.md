@@ -139,6 +139,10 @@ The two per-interval tables agree on all 1,002 intervals (origin line, E, follow
 
 This is a calculation check on the same data, not a replication.
 
+## Holdout check on the May 2018 tags
+
+The unchanged model was frozen again and scored on the independent S04 May 2018 tags (different whales, dates and annotators): see [the holdout page](may-wearer-join.md). The wearer started a coda in the second after a non-wearer coda's first click at about 2.1× the rate of other moments at equal own elapsed time, but without the near-coincident (0–0.2 s) excess seen here. Details, the independent checker and the limits are on that page.
+
 ## Third-party checks (not recomputed here)
 
 - [@weals-theater in #740](https://github.com/DenisSergeevitch/whales2human/pull/740) independently reproduced O 262 of 959 starts against E_own 135.90, HR 2.538 and held-out gain +0.06543 nats per start.

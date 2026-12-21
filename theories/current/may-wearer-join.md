@@ -1,6 +1,6 @@
-# T-PRNUM · The tag wearer's start into other codas on the May 2018 tags
+# T-737 holdout · The tag wearer's start into other codas on the May 2018 tags
 
-**Status: supported (transferred, exploratory).** @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [frozen plan](../../experiments/may-wearer-join-plan.md) · [scorer](../../experiments/may_wearer_join.py) · [independent check](../../experiments/may_wearer_join_check.py) · [replay](../../experiments/README.md#may-wearer-joining) · parent: [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) (wearer joining on the 2014–2016 tags) · parent track [T02 shared rhythm](shared-rhythm.md)
+**Status: supported (transferred, exploratory).** Holdout check for [T-737 wearer joining](wearer-join.md), added to the same PR. @Takexito · [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) · [frozen plan](../../experiments/may-wearer-join-plan.md) · [scorer](../../experiments/may_wearer_join.py) · [independent check](../../experiments/may_wearer_join_check.py) · [replay](../../experiments/README.md#may-wearer-joining) · parent: [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) (wearer joining on the 2014–2016 tags) · parent track [T02 shared rhythm](shared-rhythm.md)
 
 ## The question in plain words
 
