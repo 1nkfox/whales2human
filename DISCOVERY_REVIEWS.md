@@ -168,4 +168,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
+
+*Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
+
 *Reviewed 2026-12-20 in [#369](https://github.com/DenisSergeevitch/whales2human/pull/369). No discovery changed. In [the rare-coda turning test](theories/failed/rare-turn.md), after review, with every available sensor file and rarity counted as planned, click-count rarity gave no improvement over shuffled cues in forecasting the wearer's 20 s turning: gain −0.00815 on 44 later cases, beating 18% of placebo runs (earlier versions on 15 files: −0.00806 and +0.00057). [No reading of the plan](theories/failed/rare-turn.md#every-reading-of-the-plan) passes all four criteria.*

@@ -3267,6 +3267,19 @@ histories. Query 30 neighbors, convert the smoothed counts to odds and
 apply the multipliers. For the rotation check draw 999 offsets per bin
 in date then time order and rotate the ordered labels right by each offset.
 No manual annotation or new field observations enter this check.
+
+## Timing within a coda
+
+[T-84](../theories/failed/syntax.md) tests four [planned forecasts](syntax-plan.md). Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv` and the S02, S03 and S05 CSVs in [Other recordings](#other-recordings). Set `D` to the external input directory. The [analysis](syntax.py) and [independent calculation](syntax_check.py) require NumPy and SciPy.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+details=$(mktemp)
+python3 -I experiments/syntax.py "$D" --details > "$details"
+python3 -I experiments/syntax_check.py "$D" "$details"
+```
+
+Expect 4,306 scored Pacific codas in Q15, with 60.30 ms error for the correction versus 56.61 ms for the opening beat. The checker should report a gain of −3.684110155 ms. Run the analysis without `--details` for summaries only.
 ## Rare coda and turning
 
 T-369 tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for all 22 annotated tags in `$D/S06`: 106a, 106b, 114a, 114b, 119a, 119b, 061b, 078a, 078b, 078c, 085a, 090a, 090b, 091a, 091b, 097a, 100a, 100b, 115b, 133a, 133b and 134a (`sw16_133bprh13.mat` and `sw16_134aprh13.mat` are 12.5 Hz). Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256), [paired-opening.sha256](paired-opening.sha256) or [rare-turn.sha256](rare-turn.sha256) (114a, pinned from its [S2D](../SOURCES.md#s2d-dive-eligibility) record). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
