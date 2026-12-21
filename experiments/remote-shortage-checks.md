@@ -739,3 +739,13 @@ inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 118
   criterion: (0.25, 2] holds 101 candidates (needs >= 13) and its rate is 1.255335 times that of (2, 4] (needs >= 1.5): does not count against the result
 READING C2: survives C2; the frozen verdict stays supported
 ```
+
+## Addendum C3, written after C2 and before running it
+
+C2 passed its frozen criterion (rate ratio 1.255 against 1.5), but its count matters. It found 101 unannotated groups in (0.25, 2]. At the (2, 4] rate that window would hold about 80, so the surplus of about 21 is larger than the deficit of 13 starts. So C2 alone cannot rule out missed quick codas. C3 asks whether those groups look like a listener.
+
+- For each C2 candidate with at least 4 picks, compute the IPI with the plan's estimator, using the candidate's picks as click times.
+- A candidate is listener-like if it is reliable (click agreement ≥ 0.6) and within 0.05 ms of the centre of a listener in its recording.
+- Print listener-like candidates by bin, with rates per second of exposure (C's exposure), and the same counts for all reliable candidates.
+
+C3 *counts against the result* if (0.25, 2] holds at least 13 listener-like candidates, enough to fill the deficit. It is added after the post hoc run and never changes the frozen verdict.
