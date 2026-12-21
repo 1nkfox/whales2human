@@ -182,3 +182,28 @@ wearer starts with decimal times and augmented least squares matched
 all 147 triples, waits, ending estimates and return forecasts to
 0.000001 ms. Use this scorer unchanged for the six spent dates and
 the single EC2 context. No further fitting on these dates.
+
+## Replay decision and source audit
+
+[Replay freeze](https://github.com/Waland2/whales2human/commit/b57b6dd9eeedb7504911a440ae8064e86f2c1cd4).
+On 38/148 EC1 replay anchors the EC1 rule lost on all five dates
+with scores (1322.05 → 1337.30 ms). EC2 supplied one case on 103a.
+All dates are now used. Independent reconstruction verified 186 rows.
+Keep the retirement. No re-selection, new model or new candidate.
+
+After seeing the results, check whether source uncertainty could hide
+an advantage. Audit the fixed predictions, with no refitting.
+
+- Following the cautions in [#71](../theories/current/voice-marker.md)
+  and [#403](../theories/failed/size-reply.md), require ≥3 valid pulse
+  intervals per coda. Compare medians on the tag's sample grid.
+  Keep the two B medians within 0.10 ms and A more than 0.10 ms from
+  each. These full-call measurements only check label plausibility.
+- For each cue with a matching focal view, look on that same second
+  recorder for **both** B marks as nonfocal calls. Require a unique
+  full gap match per row (same count ≥4, each gap within 2 ms) in
+  the same recording with both onset lags relative to A within 100 ms
+  of those on B's tag. Report the row locators even on disagreement.
+  Compare [the two-recorder check](../theories/failed/next-role-agreement.md).
+- Calculate leave-one-date ranges on the fixed forecasts, including
+  the replay. Separate these omissions from development refits.
