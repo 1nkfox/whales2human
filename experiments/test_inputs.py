@@ -9,8 +9,11 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 DIALOGUES = "S01/sperm-whale-dialogues.csv"
+BIRTH = "S05/Haifa_annotations.csv"
 CSV = (b"REC,nClicks,TsTo,ICI1,ICI2,ICI3,ICI4,ICI5,ICI6,ICI7,ICI8\n"
        b"sw106a001,9,0,.05,.05,.05,.05,.05,.05,.05,.11\n")
+BIRTH_CSV = ("Recording,TfS,SegmentWhale," + ",".join(f"ICI{i}" for i in range(1, 40))
+             + "\nCETI23-277,1,1," + ".05," * 7 + ".11" + ",0" * 31 + "\n").encode()
 
 
 class ReleaseChecks(unittest.TestCase):
@@ -20,13 +23,18 @@ class ReleaseChecks(unittest.TestCase):
         self.root = Path(temp.name)
         self.scripts = self.root / "scripts"
         self.scripts.mkdir()
-        for script in HERE.glob("*.py"):
-            shutil.copy(script, self.scripts)
+        for name in ("check_inputs.py", "closing.py", "dive.py", "newborn_contact.py",
+                     "endings_followup.py", "endings_rescore.py"):
+            shutil.copy(HERE / name, self.scripts)
         self.manifest = self.scripts / "inputs.sha256"
+        self.launch = self.scripts / "launch-files.txt"
 
-    def pin(self, key, data):
+    def pin(self, key, data, *, launch=True):
         with self.manifest.open("a", encoding="ascii") as f:
             print(hashlib.sha256(data).hexdigest(), key, sep="  ", file=f)
+        if launch:
+            with self.launch.open("a", encoding="ascii") as f:
+                print(key, file=f)
         path = self.root / key
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(data)
@@ -54,9 +62,10 @@ class ReleaseChecks(unittest.TestCase):
         self.assertIn("S99", bad.stderr)
 
     def test_only_launch_files_count_even_with_later_inputs_present(self):
+        self.pin("S06/sw16_103aprh10.mat", b"later", launch=False)
         self.pin("S06/launch.mat", b"launch")
-        for key in ("S06/sw16_103aprh10.mat", "S06/array.wav", "retagged.csv"):
-            (self.root / key).write_bytes(b"later")
+        self.pin("retag.csv", b"later", launch=False).unlink()
+        (self.root / "S06/array.wav").write_bytes(b"later")
         for selection in ((), ("S06",)):
             result = self.cli("check_inputs.py", self.root, *selection)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -66,18 +75,60 @@ class ReleaseChecks(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("Unknown input selection", bad.stderr)
 
+    def test_launch_inventory_matches_the_release(self):
+        keys = (HERE / "launch-files.txt").read_text().splitlines()
+        shared = {line.split()[1] for line in (HERE / "inputs.sha256").read_text().splitlines()}
+        self.assertEqual(len(keys), 44)
+        self.assertEqual(len(set(keys)), 44)
+        self.assertTrue(set(keys) <= shared)
+        self.assertEqual(sum(k.startswith("S06/") for k in keys), 12)
+        self.assertNotIn("S06/sw16_103aprh10.mat", keys)
+
+    def test_missing_or_duplicate_launch_key_fails(self):
+        self.pin(DIALOGUES, CSV)
+        for extra in (DIALOGUES, BIRTH):
+            self.launch.write_text(f"{DIALOGUES}\n{extra}\n")
+            bad = self.cli("check_inputs.py", self.root)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn(extra, bad.stderr)
+
+    def test_other_readers_verify_renamed_csv_before_parsing(self):
+        self.pin(BIRTH, BIRTH_CSV)
+        self.pin(DIALOGUES, CSV)
+        for reader, key in (
+            ("newborn_contact.audio", BIRTH),
+            ("endings_rescore.calls", BIRTH),
+            ("endings_followup.rows", DIALOGUES),
+        ):
+            with self.subTest(reader=reader):
+                module, function = reader.split(".")
+                renamed = self.root / "renamed.csv"
+                shutil.copyfile(self.root / key, renamed)
+                code = ("import sys, pathlib\n"
+                        "sys.path.insert(0, str(pathlib.Path.cwd()))\n"
+                        f"from scripts.{module} import {function}\n"
+                        f"print(len(list({function}(pathlib.Path('renamed.csv')))))")
+                cmd = [sys.executable, "-I", "-S", "-c", code]
+                good = subprocess.run(cmd, cwd=self.root, text=True, capture_output=True)
+                self.assertEqual(good.returncode, 0, good.stderr)
+                self.assertEqual(good.stdout.strip(), "1")
+                renamed.write_bytes(b"\xff")
+                bad = subprocess.run(cmd, cwd=self.root, text=True, capture_output=True)
+                self.assertNotEqual(bad.returncode, 0)
+                self.assertIn(f"SHA-256 mismatch for {key}", bad.stderr)
+
     def test_select_individual_file_and_group_without_unrelated_data(self):
-        self.pin("retagged.csv", CSV)
+        self.pin("S03/example.csv", CSV)
         self.pin(DIALOGUES, CSV).unlink()
         self.pin("S04/example.xls", b"v1")
-        for key in ("retagged.csv", "S04/example.xls"):
+        for key in ("S03/example.csv", "S04/example.xls"):
             result = self.cli("check_inputs.py", self.root, key, "S04")
             self.assertEqual(result.returncode, 0, result.stderr)
         self.pin("S02/example.csv", CSV)
-        (self.root / "retagged.csv").write_bytes(b"changed")
-        bad = self.cli("check_inputs.py", self.root, "S02", "retagged.csv")
+        (self.root / "S03/example.csv").write_bytes(b"changed")
+        bad = self.cli("check_inputs.py", self.root, "S02", "S03/example.csv")
         self.assertNotEqual(bad.returncode, 0)
-        self.assertIn("retagged.csv", bad.stderr)
+        self.assertIn("S03/example.csv", bad.stderr)
 
     def test_replay_needs_manifest_only_for_external_inputs(self):
         shutil.copy(HERE / "dive-events.csv", self.scripts)

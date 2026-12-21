@@ -42,13 +42,33 @@ def verify(key, path):
         raise ValueError(f"SHA-256 mismatch for {key}. Expected {expected}, got {actual}")
 
 
+def launch_keys():
+    """Keep launch membership fixed as later analyses add checksums."""
+    entries = manifest()
+    path = Path(__file__).resolve().with_name("launch-files.txt")
+    try:
+        keys = path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        raise ValueError(f"Cannot read {path.name} ({exc.strerror})") from exc
+    if not keys:
+        raise ValueError(f"Empty {path.name}")
+    seen = set()
+    for key in keys:
+        if key in seen:
+            raise ValueError(f"Duplicate entry for {key} in {path.name}")
+        if key not in entries:
+            raise ValueError(f"{key} from {path.name} is missing from inputs.sha256")
+        seen.add(key)
+    return keys
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="directory containing the S01, S02, ... folders")
-    parser.add_argument("sources", nargs="*", help="source IDs or manifest paths (default all)")
+    parser.add_argument("sources", nargs="*", help="source IDs or paths in launch-files.txt (default all launch files)")
     args = parser.parse_args()
     try:
-        keys = manifest().keys()
+        keys = launch_keys()
     except ValueError as exc:
         parser.error(str(exc))
     selected = set(args.sources)
