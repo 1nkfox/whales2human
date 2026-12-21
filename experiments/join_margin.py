@@ -3,9 +3,9 @@
 import math
 import runpy
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 jo = runpy.run_path(str(Path(__file__).with_name("join_order.py")))
 S, MS, Q = jo["S"], jo["MS"], jo["STEP"]
@@ -142,6 +142,21 @@ def report(data):
                     informative += sum(k for k, _, dist in batch if len(dist) > 1)
                     if name == "second+100" and base == "flat":
                         print("day", d, events, hits, f"{e:.6f}", f"{slopes[-1]:+.7f}")
+                if name == "second+100":
+                    pooled = [(1 / opportunities, h, dist) for _, h, dist in terms]
+                    print(
+                        "pooled",
+                        panel,
+                        base,
+                        *(
+                            f"{z:+.8f}"
+                            for z in (
+                                score(pooled, 0)[1],
+                                score(pooled, math.log(2))[0],
+                                ceiling(pooled),
+                            )
+                        ),
+                    )
                 omits = [mean(slopes[:i] + slopes[i + 1 :]) for i in range(len(rows))]
                 assert abs(mean(slopes) - score(terms, 0)[1]) < 1e-10
                 print(
@@ -165,11 +180,54 @@ def report(data):
                 )
 
 
+def clocks(rows, days, data):
+    """Keep the actual A of the parent event fixed when moving to grid time."""
+    tally = defaultdict(Counter)
+    for tag, group in jo["groups"](data, lambda x: x[0]):
+        a = [x for x in rows if x.tag == tag and x.wearer and not x.disputed]
+        pulses = [x.pulse for x in a if x.pulse is not None]
+        ref = median(pulses) if len(pulses) >= 10 else None
+        clicks = sorted(t for x in a for t in x.times)
+        day = tally["earlier" if days[tag] in jo["DEV"] else "later"]
+        for _, calls, pool in group:
+            for v in pool:
+                if not v.event:
+                    continue
+                t = v.event.start
+                issue = v.b.end + (v.age - 1) // Q * Q
+                assert issue > v.b.end
+                on = [x for x in a if t - S < x.start <= t]
+                delayed = visible(calls, issue)[3]
+                if not on:
+                    day["grid only"] += delayed
+                    continue
+                last = max(on, key=lambda x: x.start)
+                first = last.start < issue
+                second = len(last.times) > 1 and last.times[1] < issue
+                timely = second and last.times[1] + 100 * MS < issue
+                clean = not jo["marker"](v.event, ref, clicks)
+                day.update(
+                    {
+                        "parent": 1,
+                        "multiple": int(len(on) > 1),
+                        "first": first,
+                        "second": second,
+                        "confirmed": timely,
+                        "any confirmed": delayed,
+                        "screened": clean,
+                        "screened confirmed": clean and timely,
+                    }
+                )
+    for name, counts in sorted(tally.items()):
+        print("timing", name, dict(sorted(counts.items())))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     days, rows = jo["source"](Path(sys.argv[1]))
     data = jo["parent"](rows, days, False)
+    clocks(rows, days, data)
     for complete in (False, True):
         print("Require full span", complete)
         report(list(batches(days, data, complete)))

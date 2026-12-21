@@ -209,7 +209,7 @@ def logloss(weights, events):
     )
 
 
-def samples(day, pool, ids, wearer, right, cuts):
+def samples(day, pool, ids, wearer, right, cuts, clean):
     onsets = defaultdict(list)
     for x in ids:
         if x not in flagged:
@@ -247,6 +247,28 @@ def samples(day, pool, ids, wearer, right, cuts):
                 any(x in avail for x in recent),
                 any(focal[x] and times[x][1] >= t - T - 1 for x in avail),
             ]
+            if j:
+                bucket = timing["earlier" if day < "2015-04-01" else "later"]
+                cues = sorted(
+                    (start(x), x) for x in wearer if 0 <= start(j) - start(x) < 1
+                )
+                if cues:
+                    _, x = cues[-1]
+                    timely = x in avail
+                    bucket.update(
+                        {
+                            "parent": 1,
+                            "multiple": int(len(cues) > 1),
+                            "first": x in recent,
+                            "second": len(times[x]) > 1 and times[x][1] < t,
+                            "confirmed": timely,
+                            "any confirmed": flags[3],
+                            "screened": j in clean,
+                            "screened confirmed": j in clean and timely,
+                        }
+                    )
+                else:
+                    bucket["grid only"] += flags[3]
             old = any(focal[x] and t - 3 <= start(x) < t - 2 for x in avail)
             values.append(
                 (
@@ -326,7 +348,7 @@ def verify():
         pools, spans, cuts = sample(ids)
         for (_, left), pool in pools.items():
             orders(days[tag], pool, a, left, spans[left], clean)
-            samples(days[tag], pool, ids, unflag, spans[left], cuts)
+            samples(days[tag], pool, ids, unflag, spans[left], cuts, clean)
         for alt in (0, 1):
             delays = {
                 i: age
@@ -357,16 +379,18 @@ def verify():
         )
 
 
-def margin_report():
+def margin_report(pooled=False):
     for full in (False, True):
         for early in (True, False):
             for base in (0, 2):
-                for mode in range(5):
+                for mode in [3] if pooled else range(5):
                     by_day = [
                         v
                         for (f, b, m, d), v in moments.items()
                         if (f, b, m, d < "2015-04-01") == (full, base, mode, early)
                     ]
+                    if pooled:
+                        by_day = [sum(by_day, [])]
                     parts = []
                     count = hits = info = 0
                     for day in by_day:
@@ -407,7 +431,7 @@ def margin_report():
                             left = a
                     assert right < 16
                     print(
-                        "check",
+                        "pooled-check" if pooled else "check",
                         int(full),
                         "earlier" if early else "later",
                         "history" if base else "flat",
@@ -426,7 +450,10 @@ if __name__ == "__main__":
     flagged = set()
     answer = {}
     moments = defaultdict(list)
+    timing = defaultdict(Counter)
     verify()
+    for tag, c in sorted(timing.items()):
+        print("timing", tag, dict(sorted(c.items())))
     print("order comparisons and bins", len(answer))
     if len(sys.argv) > 2:
         worst = 0.0
@@ -445,3 +472,4 @@ if __name__ == "__main__":
             f"{worst:.3g}",
         )
     margin_report()
+    margin_report(True)
