@@ -365,6 +365,53 @@ def power(clips, res, draws=POWER_DRAWS, seed=SEED):
     return hits / draws
 
 
+def planted_counts(clips, ratio, draws=POWER_DRAWS, seed=SEED):
+    """POST HOC: totals T under a planted ratio (same planting as power)."""
+    rng = random.Random(seed)
+    prepared = []
+    for stem in sorted(clips):
+        c = clips[stem]
+        W = windows(c)
+        L = c["S1"] - c["S0"]
+        on = [float(r["times"][0] - c["S0"]) for r in c["other"]]
+        if not on or not W:
+            continue
+        mw = measure(W)
+        q = min(1.0, float((ratio - 1) * mw / (L - mw)))
+        Wl = [(float(a - c["S0"]), float(b - c["S0"])) for a, b in W]
+        prepared.append((on, Wl, float(L), q))
+    out = []
+    for _ in range(draws):
+        t = 0
+        for on, Wl, L, q in prepared:
+            u = rng.random() * L
+            for p in on:
+                y = (p + u) % L
+                if any(a < y <= b for a, b in Wl) or rng.random() < q:
+                    t += 1
+        out.append(t)
+    return out
+
+
+def posthoc(out):
+    """POST HOC diagnostics, added after the frozen verdict was seen."""
+    O = out["res"]["O"]
+    counts = out["placebo"]
+    print("POST HOC (not gates; added after scoring)")
+    print(f"  placebo shifts with count >= observed {O}: "
+          f"{sum(c >= O for c in counts)} of {len(counts)} "
+          f"({[d for d, c in zip(SHIFTS, counts) if c >= O]})")
+    t = planted_counts(out["clips"], PLANT_RATIO)
+    print(f"  planted {float(PLANT_RATIO)}x: mean T {sum(t) / len(t):.2f}; "
+          f"share of draws with T <= {O}: {sum(x <= O for x in t) / len(t):.4f}")
+    for d in sorted(out["by_date"]):
+        sub = {k: c for k, c in out["clips"].items() if c["date"] == d}
+        r = score(sub)
+        pw = power(sub, r)
+        print(f"  date {d}: power at {float(PLANT_RATIO)}x alone {fmt(pw, 3)}; "
+              f"p_lower {fmt(r['p_lower'])}")
+
+
 def verdict(res, by_date, drop_dom, r_local, pw):
     R, pu, pl = res["R"], res["p_upper"], res["p_lower"]
     if pu is None or R is None:
@@ -587,6 +634,8 @@ def main():
     ap.add_argument("D", nargs="?")
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="post hoc diagnostics added after scoring")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
@@ -594,7 +643,10 @@ def main():
     n = check_date_convention(root / "S19A" / "dswp-2014-2016-retagged-maor-2025.csv")
     print(f"date convention checked on {n} S19A tags; sw140 = "
           f"{tag_date('sw140a', 2018)}, sw143 = {tag_date('sw143a', 2018)}")
-    report(analyze(load_s04(root)), details=a.details)
+    out = analyze(load_s04(root))
+    report(out, details=a.details)
+    if a.posthoc:
+        posthoc(out)
 
 
 if __name__ == "__main__":
