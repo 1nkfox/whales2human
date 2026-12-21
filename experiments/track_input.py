@@ -32,7 +32,8 @@ def sections(data):
     for row in read(data / "S01/DominicaCodas.csv", DATES):
         d, m, y = map(int, row["Date"].replace("-", "/").split("/"))
         day = date(y, m, d).isoformat()
-        assert calendar.setdefault(row["codaNUM2018"], day) == day
+        known = calendar.setdefault(row["codaNUM2018"], day)
+        assert known == day
     votes, groups = defaultdict(set), defaultdict(list)
     for row in read(data / "S19A/retagged.csv", CODAS):
         tag = row["Tag"].removeprefix("sw")
@@ -102,6 +103,8 @@ if __name__ == "__main__":
         raise SystemExit("Require assertions")
     if sys.argv[1:] == ["--test"]:
         test()
+    elif len(sys.argv) != 2:
+        raise SystemExit("Pass --test or the root of the data directory")
     else:
         for key, items in sections(sys.argv[1]).items():
             print(key, len(items), sum(len(seq) for _, seq, _ in items),
