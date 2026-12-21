@@ -1,0 +1,66 @@
+# Audio caller check: checks
+
+[Plan](audio-caller-check-plan.md), frozen at d8b6abd5. Scorer: [`audio_caller_check.py`](audio_caller_check.py). `D` is the data directory described in the scorer's docstring.
+
+## Self-tests
+
+`python3 -I experiments/audio_caller_check.py "$D" --test` passes in about 28 s on an Apple M4 Pro. It runs T-738's own `--test` (T-465's self-tests included), which takes most of that time. It then runs these:
+
+- T-1056's estimator recovers a known IPI at 60 kHz, and fewer than 4 clicks is not reliable.
+- On synthetic rows, the caller check matches T-738's `far_ends`. The signature leaves out the coda's own clip and needs at least 10 wearer codas. A difference of exactly 0.10 ms counts as near. Rows with no IPI and incomplete rows are never near.
+- On a synthetic tag, the cue model with nothing removed reproduces T-465's design, and removing every other coda leaves no cue. Rotated far ends rank the observed coefficient lowest.
+- The reading rule is tested, and so is parsing of `report()` output.
+
+## Gate, printed before scoring
+
+Printed and committed before any O, E_own or hazard ratio with audio IPIs was computed. Command: `python3 -I experiments/audio_caller_check.py "$D" --gate`. Runtime 4.2 s on an Apple M4 Pro. Output, verbatim:
+
+```
+intervals 244, events 234 (T-738's cohort)
+sample rows 515: reliable audio IPI on 426 (170 of 241 other rows)
+== Gate: counts before scoring (band 0.10 ms; signature from the tag's other sample clips, >= 10 codas)
+  sw140a: complete other codas 49, with a reliable audio IPI 42; IPI-near by audio 37, by worksheet 31, by both 28; wearer rows 39, with a reliable audio IPI 37, of them with a signature 37, more than 0.10 ms from it 2
+    sw140a_Coda_2: audio signature 3.2476 ms from 25 codas; worksheet signature 3.2700 ms from 27 codas
+    sw140a_Coda_3: audio signature 3.2449 ms from 32 codas; worksheet signature 3.2700 ms from 34 codas
+    sw140a_Coda_15: audio signature 3.2417 ms from 30 codas; worksheet signature 3.2700 ms from 30 codas
+    sw140a_Coda_16: audio signature 3.2394 ms from 24 codas; worksheet signature 3.2850 ms from 26 codas
+  sw140b: complete other codas 137, with a reliable audio IPI 90; IPI-near by audio 61, by worksheet 40, by both 35; wearer rows 118, with a reliable audio IPI 110, of them with a signature 110, more than 0.10 ms from it 3
+    sw140b_Coda_11: audio signature 3.3513 ms from 92 codas; worksheet signature 3.3500 ms from 100 codas
+    sw140b_Coda_12: audio signature 3.3588 ms from 92 codas; worksheet signature 3.3500 ms from 100 codas
+    sw140b_Coda_13: audio signature 3.3488 ms from 99 codas; worksheet signature 3.3500 ms from 107 codas
+    sw140b_Coda_14: audio signature 3.3486 ms from 100 codas; worksheet signature 3.3400 ms from 108 codas
+    sw140b_Coda_25: audio signature 3.3429 ms from 82 codas; worksheet signature 3.3400 ms from 83 codas
+    sw140b_Coda_27: audio signature 3.3489 ms from 85 codas; worksheet signature 3.3300 ms from 92 codas
+  sw143a: complete other codas 55, with a reliable audio IPI 38; IPI-near by audio 27, by worksheet 28, by both 19; wearer rows 117, with a reliable audio IPI 109, of them with a signature 109, more than 0.10 ms from it 7
+    sw143a_Coda_1: audio signature 3.1223 ms from 102 codas; worksheet signature 3.1600 ms from 109 codas
+    sw143a_Coda_2: audio signature 3.1224 ms from 93 codas; worksheet signature 3.1600 ms from 101 codas
+    sw143a_Coda_3: audio signature 3.1224 ms from 91 codas; worksheet signature 3.1600 ms from 98 codas
+    sw143a_Coda_4: audio signature 3.1243 ms from 105 codas; worksheet signature 3.1600 ms from 113 codas
+    sw143a_Coda_5: audio signature 3.1253 ms from 99 codas; worksheet signature 3.1600 ms from 107 codas
+    sw143a_Coda_6: audio signature 3.1220 ms from 100 codas; worksheet signature 3.1600 ms from 108 codas
+    sw143a_Coda_7: audio signature 3.1252 ms from 86 codas; worksheet signature 3.1600 ms from 91 codas
+    sw143a_Coda_8: audio signature 3.1247 ms from 92 codas; worksheet signature 3.1600 ms from 97 codas
+    sw143a_Coda_9: audio signature 3.1223 ms from 104 codas; worksheet signature 3.1600 ms from 112 codas
+  all: complete other codas 241, with a reliable audio IPI 170; IPI-near by audio 125, by worksheet 99, by both 82; wearer rows 274, with a reliable audio IPI 256, of them with a signature 256, more than 0.10 ms from it 12
+```
+
+The gate also asserts three things:
+
+- T-738's cohort has 244 intervals and 234 events.
+- The worksheet-IPI caller check marks 99 of 241 complete other codas as IPI-near.
+- This scorer's worksheet far ends equal T-738's `far_ends` exactly.
+
+## Ambiguities resolved before scoring
+
+The plan is frozen, so these are recorded here rather than in the plan.
+
+1. **Overlapping readings.** An HR in [0.90, 1) meets "erased" and also "survives" or "weakened". "Erased" takes precedence, so survival is never claimed for an HR this close to 1.
+2. **Reading input.** The reading uses HR and the clip-jackknife upper bound as T-738's `report()` prints them, to 6 decimals.
+3. **Wearer signature rows.** These are all wearer rows of the tag's sample clips with a reliable audio IPI. Incomplete and duplicate-flagged rows count too, as `far_ends` uses every wearer row with a worksheet IPI. The coda's own clip is left out.
+4. **Reliable rule.** The rule is T-1056's `coda()` flag, unchanged: an IPI exists, the worksheet row has at least 4 clicks, and click agreement is at least 0.6. Rows without a reliable IPI have no audio IPI. They are never near, and they never contribute to a signature.
+5. **Wearer rows more than 0.10 ms from their signature.** Only wearer rows with a reliable audio IPI and a signature are counted, against the leave-own-clip-out signature, the same one used for the other codas.
+6. **"By both".** This is the intersection of the audio and worksheet IPI-near sets. Each set uses its own signature.
+7. **Bands.** The 0.05, 0.10 and 0.15 ms bands are exact rationals, compared with the float audio difference. A difference equal to the band counts as near.
+8. **Unreliable removed.** The IPI-near set plus every complete other coda without a reliable audio IPI.
+9. **Rotation p_lower.** This uses T-465's `rotation_shifts` (seed 20261221, 499 rotations), in the order T-738 used. Only the rotated ends of complete other codas outside the IPI-near set form the cue. The IPI-near set stays as observed, and so do the base covariates (other activity and own activity), as in the primary. p_lower = (1 + rotations with β ≤ β_obs) / 500. Before fitting, the scorer asserts that the unrotated design equals the primary design.
+10. **T-738 check.** The worksheet variant must print O 20 and match E_own 27.50, HR 0.644 and the bounds 0.510–0.814 at the recorded precision. Otherwise the scored run stops.
