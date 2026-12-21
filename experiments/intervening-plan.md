@@ -110,3 +110,14 @@ report clipping to physically possible angles [0°, 180°] and dropping
 2 March from training as well as evaluation. These diagnostics were
 prompted by the early results and cannot rescue the original forecast.
 No changes to the rule, thresholds or assignment.
+
+## Decision after opening the later scores
+
+[Lock](https://github.com/Waland2/whales2human/commit/877e5ddad3e688d4d3733bdd8f6229fbfd14dd01).
+On 69 later endpoints (30 A B A and 39 B A A) the score worsened
+from 0.904078 to 0.930084. Both dates lost. The forecast fails under
+the original conditions. As an assignment audit, also count how often
+both A rows can be linked to a single other tagged wearer by unique
+full-gap matches, consistent offsets and similar pulses. This retrospective
+check cannot enter the prediction. Keep the contribution about one
+failed forecast. No new hypothesis will be scored on these dates.
