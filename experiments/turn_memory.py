@@ -3,7 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from itertools import groupby, product
-from math import comb, isfinite
+from math import comb, isfinite, lcm
 from pathlib import Path
 from statistics import mean
 import sys
@@ -102,10 +102,72 @@ def summarize(h):
     return correct/n, switches/n, 1-switches/n
 
 
+def paths(group, threshold, step):
+    seq = [r["role"] for r in group]
+    bands = [v["t"]-u["t"] > threshold for u, v in zip(group, group[1:])]
+    left = Counter(zip(seq, seq[1:], bands))
+    roles = sorted(set(seq))
+    out = Counter()
+
+    def extend(i, prev, current, score):
+        if i == len(bands):
+            if current == seq[-1]:
+                out[score] += 1
+            return
+        for nxt in roles:
+            edge = current, nxt, bands[i]
+            if left[edge]:
+                left[edge] -= 1
+                hit = i > 0 and (i-1) % step == 0 and prev == nxt
+                extend(i+1, current, nxt, score+hit)
+                left[edge] += 1
+    extend(0, None, seq[0], 0)
+    return out
+
+
+def tail(dist, observed):
+    return sum(n for k, n in dist.items() if k >= observed)/dist.total()
+
+
+def check(segments_by_date, threshold, step):
+    daily = {}
+    variable = 0
+    for date, segments_for_day in segments_by_date.items():
+        dist = Counter({0: 1})
+        trials = correct = 0
+        for group in segments_for_day:
+            seq = [r["role"] for r in group]
+            h = hits(seq, step)
+            w = paths(group, threshold, step)
+            if threshold == 8 and step == 1:
+                assert w == distribution(seq)
+            trials += h.total()
+            correct += h[False, False]+h[True, True]
+            variable += len(w) > 1
+            dist = combine(dist, w)
+        daily[date] = (trials, correct, dist)
+    scale = lcm(*(n for n, _, _ in daily.values()))
+    joint = equal = minus = Counter({0: 1})
+    full = weighted = smaller = 0
+    for date, (n, correct, dist) in daily.items():
+        joint = combine(joint, dist)
+        equal = combine(equal, {k*(scale//n): v for k, v in dist.items()})
+        full += correct
+        weighted += correct*(scale//n)
+        if date != "02-03-2015":
+            smaller += correct
+            minus = combine(minus, dist)
+    print("check threshold step variable", threshold, step, variable,
+          "hits", full, "pooled, equal, omitted tails",
+          tail(joint, full), tail(equal, weighted), tail(minus, smaller),
+          "expected equal", sum(k*v for k, v in equal.items())/equal.total()/scale/len(daily))
+
+
 def run(tags, dates, old=False, last=False, limit=8, singles=False, rows=False):
     print("old last limit singles", old, last, limit, singles)
     pooled, joint, dropped, disjoint = Counter(), Counter({0: 1}), Counter(), Counter()
     scores, thirds = [], []
+    kept = defaultdict(list)
     for day, options in sorted(dates.items()):
         if (day in OLD) != old:
             continue
@@ -121,6 +183,7 @@ def run(tags, dates, old=False, last=False, limit=8, singles=False, rows=False):
                 dropped[reason] += 1
                 dropped[reason+" rows"] += len(seq)
                 continue
+            kept[day].append(group)
             h, w = hits(seq), distribution(seq)
             nseg += 1
             variable += len(w) > 1
@@ -141,6 +204,9 @@ def run(tags, dates, old=False, last=False, limit=8, singles=False, rows=False):
         disjoint.update(side)
         joint = combine(joint, dist)
     print("exclusions", dropped)
+    if not (old or last or singles) and limit == 8:
+        for threshold, step in [(8, 1), (2, 1), (4, 1), (8, 3)]:
+            check(kept, threshold, step)
     print("previous switch, next switch", pooled, "disjoint", disjoint)
     if not scores:
         return
