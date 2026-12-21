@@ -192,6 +192,12 @@ differences of 0.4–2.7 m.
 - The caller-from-audio tool cannot be scored against physics on these
   recordings. Its level-only twin scores the same on the eight decided
   views.
+- The same limit appears on the 2015 tag pairs, from annotated marks
+  only: open [#395](https://github.com/DenisSergeevitch/whales2human/pull/395)
+  finds no two shared calls more than 2 ms apart in arrival difference
+  in 37 of 41 recordings, and [two tags, one start](two-tag-order.md)
+  ([#81](https://github.com/DenisSergeevitch/whales2human/pull/81)) needs
+  independently assigned tags for the same reason.
 
 ## What would settle it
 
