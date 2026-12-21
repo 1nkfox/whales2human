@@ -126,6 +126,72 @@ def check_interior(f, anchor, gap):
     return hits
 
 
+def local_peaks(rms, start, width, ratio):
+    hits = []
+    for j in np.flatnonzero(maximum_filter1d(rms, width) == rms):
+        if j < 55000 or j > len(rms)-1251:
+            continue
+        lo = (j-50013)//5000*5000
+        bg = np.median(rms[lo:lo+50000])
+        if rms[j] >= ratio*bg > 0:
+            hits.append(j+start)
+    return np.array(hits)
+
+
+def example(root):
+    """One file. Scan all local delay matches without the tracker's path priorities."""
+    file = "2023-12-19--22-00-00.flac"
+    path = root/file
+    hashes = Path(__file__).with_name("bottom-pressure.sha256").read_text().splitlines()
+    with path.open("rb") as stream:
+        if [hashlib.file_digest(stream, "sha256").hexdigest(), file] not in [s.split() for s in hashes]:
+            raise ValueError(file)
+    # Three receivers, four previous A then four previous B. 50 kHz from file start.
+    marks = np.array([[28150902, 28192504, 28235568, 28280543, 28176431, 28213742, 28250695, 28286776],
+                      [28155547, 28197152, 28240216, 28285186, 28182313, 28219628, 28256537, 28292670],
+                      [28159341, 28200946, 28244009, 28288978, 28184899, 28222234, 28259130, 28295204]])
+    anchor = marks[0, 7]
+    start = 559*50000
+    with sf.SoundFile(path) as f:
+        check_state(f, marks, file)
+        f.seek(4*start)
+        data = f.read(10*200000)
+        b, a = butter(4, [4000, 20000], fs=200000, btype="band")
+        primary = []
+        for ch in range(3):
+            y = lfilter(b, a, data[:, ch])[::4]
+            rms = np.sqrt(np.convolve(y*y, np.ones(25)/25, "same"))
+            primary.append(local_peaks(rms, start, 2501, 2.8))
+            if ch == 1:
+                short = local_peaks(rms, start, 301, 2.8)
+                weak, strong = 28329139, 28330291
+                assert weak in short and weak not in primary[1] and strong in primary[1]
+                assert np.argmax(rms[weak-start-1250:weak-start+1251])-1250 == strong-weak
+                print("A2 peak ratio, strong/weak", round(float(rms[strong-start]/rms[weak-start]), 4))
+
+        def arrivals(last, insert=False):
+            result = []
+            for t in primary[0]:
+                if anchor < t <= last[0]+100000:
+                    options = []
+                    for ch in (1, 2):
+                        peaks = np.append(primary[ch], weak) if insert and ch == 1 else primary[ch]
+                        options.append(peaks[abs((peaks-t)-(last[ch]-last[0])) <= 150])
+                    result.extend((int(t), int(u), int(v)) for u in options[0] for v in options[1])
+            return result
+
+        for j in (3, 7):
+            for insert in (False, True):
+                print("A" if j == 3 else "B", "insert", insert, arrivals(marks[:, j], insert))
+        later = arrivals(marks[:, 7])[0]
+        first = arrivals(marks[:, 7], True)[0]
+        print("B median, original and restored gaps ms",
+              np.median(np.diff(marks[0, 4:]))/50, (later[0]-anchor)/50, (first[0]-anchor)/50)
+        earlier = check_interior(f, marks[:, 7], first[0]-anchor)
+        assert tuple(earlier) == first
+        check_extra(root, f, dict(ticks=marks, follow=later, t=anchor), earlier, 5, 175000)
+
+
 def check_extra(root, f, r, earlier, ch, span):
     """Rebuild the two extra receiver matches independently of the track search."""
     ref = np.array(r["ticks"])[:, 4:]
@@ -138,18 +204,7 @@ def check_extra(root, f, r, earlier, ch, span):
     y = lfilter(b, a, x)
     rms = np.sqrt(np.convolve(y[::4]**2, np.ones(25)/25, "same"))
 
-    def peaks(width, ratio):
-        hits = []
-        for j in np.flatnonzero(maximum_filter1d(rms, width) == rms):
-            if j < 55000 or j > len(rms)-1251:
-                continue
-            lo = (j-50013)//5000*5000
-            bg = np.median(rms[lo:lo+50000])
-            if rms[j] >= ratio*bg > 0:
-                hits.append(j+start)
-        return np.array(hits)
-
-    primary = peaks(2501, 2.8)
+    primary = local_peaks(rms, start, 2501, 2.8)
     shifts = primary[abs(primary-r["t"]) <= span]-r["t"]
     matched = []
     for s in shifts:
@@ -157,7 +212,7 @@ def check_extra(root, f, r, earlier, ch, span):
         if np.all((differences <= 200).sum(axis=1) == 1):
             matched.append((s, primary[differences.argmin(axis=1)]))
     (shift, anchors), = matched
-    weak = peaks(301, 2.3)
+    weak = local_peaks(rms, start, 301, 2.3)
     target = earlier[0]+shift
 
     def probe(d):
@@ -307,10 +362,15 @@ if __name__ == "__main__":
     p.add_argument("log", type=Path, nargs="?")
     p.add_argument("--day", action="store_true", help="check timing against all 21 tag sheets")
     p.add_argument("--extra", action="store_true", help="also recheck B2 and C with channels.yaml")
+    p.add_argument("--example", action="store_true", help="one bottom FLAC and channels.yaml only")
     args = p.parse_args()
     if args.extra and not args.log:
         p.error("--extra takes a dev log")
-    if args.day:
+    if args.example:
+        if args.log or args.day:
+            p.error("--example takes only the input directory")
+        example(args.root)
+    elif args.day:
         if args.log:
             p.error("--day takes only the input directory")
         day_links(args.root)
