@@ -4,8 +4,8 @@ T-789 · [#789](https://github.com/DenisSergeevitch/whales2human/pull/789) · @w
 
 [Plan f3365b9](https://github.com/weals-theater/whales2human/commit/f3365b9c8e4179f3211035f5280ddcac32b9a8d5) · [Replay](../../experiments/README.md#longest-gaps-with-fixed-endpoints) · [Independent code](../../experiments/quietjoin_check.py)
 
-**Transfer update.** One further pair has cross-tag support in six
-windows, only two with overlapping marked spans. The
+**Transfer update.** One further pair has [cross-tag support](#does-the-sign-survive-on-the-other-receiver) in six
+windows. Both overlapping cases keep their sign on both receivers. The
 [14-date comparison](#does-the-reduction-transfer-to-dominica-codas)
 missed the 5% criterion. The [two May dates](#a-transfer-to-coda-recordings-off-dominica)
 passed the planned rotation test narrowly. The [intact-rhythm
@@ -314,3 +314,33 @@ second calculation using integer cross-products and exact
 fractions. The difference on the original Mauritius panels
 remains descriptive. A convincing transfer requires other
 identified sparring pairs with timing-independent assignment.
+
+## Does the sign survive on the other receiver?
+
+**Yes for the two witnessed overlaps in this one encounter.**
+We [fixed this diagnostic](https://github.com/weals-theater/whales2human/commit/e92ea0a49a2dfc1f84be5d62d9f0c43945a96545)
+after seeing the S19A result on sw091a. On 1 April 2015 the two
+wearer IDs in the retagged table are 5759 (TBB, sw091a) and 5726
+(SAM, sw091b). We used only the six pairs with matching patterns
+and opposite credits described above. We kept the click ordinals
+selected in the first recording when scoring their counterparts
+in the second. The second recording has its own times. No alignment
+of clocks or reselection on its grid enters the score.
+
+| A rows | B rows in corresponding order | Marks | A observed / control ms | B observed / control ms | Spans overlap on both |
+| --- | --- | --- | --- | --- | --- |
+| 2615 / 2614 | 2706 / 2705 | 5 + 3 | 73.950 / 93.289 | 73.957 / 93.337 | Yes |
+| 2673 / 2674 | 2743 / 2744 | 4 + 5 | 297.658 / 297.658 | 297.167 / 297.167 | No |
+| 2684 / 2685 | 2754 / 2755 | 5 + 5 | 64.700 / 73.919 | 60.400 / 70.514 | Yes |
+| 2689 / 2688 | 2759 / 2758 | 5 + 5 | 353.149 / 353.149 | 357.933 / 357.933 | No |
+| 2691 / 2690 | 2761 / 2760 | 5 + 5 | 248.523 / 248.523 | 253.617 / 253.617 | No |
+| 2695 / 2694 | 2765 / 2764 | 5 + 5 | 231.357 / 231.357 | 236.150 / 236.150 | No |
+
+The two overlaps retain the direction on both receivers. In the
+other four, the order of the within-track intervals cannot affect
+the longest gap, so these four ties provide no evidence of alignment.
+Matching the entire interval pattern across tags favors agreement
+between receivers. This checks sensitivity to the second recording
+geometry. It adds no independent observations to the 14 dates,
+does not resolve the failed donor test and does not replicate the
+Mauritius sparring context.
