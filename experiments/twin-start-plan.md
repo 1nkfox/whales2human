@@ -56,3 +56,24 @@ studied including in #454. No independent confirmation. No fitted model.
   (at least four usable shifts), positive on all three challenges.
   Insufficient support is inconclusive. Keep a failure and recount
   from raw rows and sensor arrays with separate code.
+
+## After three earlier dates, before 091
+
+At [69c6d7a4](https://github.com/vezmenov/whales2human/commit/69c6d7a4)
+the three earlier pairs issued 38, 0, 24 forecasts, of which 20, 0,
+10 could be scored. Only 119 allowed matches, both ties at zero.
+Only one represented date, gain zero, no change under ±100 ms or
+the shared click check. The planned support criterion is already
+impossible. No change to that test.
+
+Is poor matching responsible? Count a ceiling for **any** pairing,
+including one allowed to see the answer. Ignore similarity, depth and
+the two minute limit, keeping tag, time since B start and usable
+cycles fixed. Add the smaller group size per stratum. For potentially
+informative pairs sum min(recent hits, older misses) plus min(recent
+misses, older hits). Repeated cycles can still count at several
+ticks. To show how much depends on the cut between ages, also allow
+any split of cue ages within the original range separately in every
+stratum. This is a deliberately optimistic bound, never a new forecast.
+Check the aligned clocks against the tabulated offsets and report
+how many starts were lost to conflicting roles.
