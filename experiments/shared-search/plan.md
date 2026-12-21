@@ -139,3 +139,26 @@ The adjacent delay check excluded no switch direction. Before April,
 also count the minimum switches *inside* those sets if changes between
 sets are free. Inspect individual matches and compare pressure tracks
 over the full overlap to check the separate-device premise.
+
+## After the separate April check
+
+[Scorer and recount at replay](https://github.com/Waland2/whales2human/commit/60458bc).
+61 decisions in six bouts, −0.491849° to +1.477137° against history.
+Here a single assignment per bout could clear 0.5°. First per bout,
+even the better assignment lost to persistence on average in each
+panel. No change to the verdict. After scoring I checked deletion
+effects on first opportunities and on the two equal-role means, and
+counted exact copies of all seven gaps. Replays keep the rows and
+forecasts fixed. The checker uses full overlapping file seconds for
+the pressure contrast, including possible off-animal time.
+
+## Diagnostic after both panels
+
+Crossing two planned comparisons, the best one-caller-per-bout
+assignment for the adjusted forecast against persistence still lost
+on every date (by 0.487°, 0.557°, 0.509° and 0.137°). This comparison
+changes the baseline as well as the adjustment. To isolate them, add
+the same capped turn directly to persistence and calculate the same
+bounds. Also check the original comparison on the heading and timing
+perturbations and with one bout removed. Descriptive only, without new
+encounters or a new pass decision.

@@ -171,6 +171,8 @@ def cases(root, pair, data):
     traces = [sensor(root, tag) for tag in (a, b)]
     links, decoys = matches(x, y)
     audit = Counter(candidates=len(links))
+    audit["exact_gap_copies"] = sum(np.array_equal(np.diff(x[i:i+8]), np.diff(y[j:j+8]))
+                                    for _, i, j in links)
     print(a, "shift counts", *decoys)
     for bout, t, i, j in select(x, y, links, audit):
         initial = min(x[i], y[j])
@@ -243,9 +245,11 @@ def report(rows):
     for r in main:
         first.setdefault((r["day"], r["bout"]), r)
     show("first", list(first.values()))
-    for key, n in bouts.items():
-        if n == max(bouts.values()):
-            show("omit-largest-" + str(key), [r for r in main if (r["day"], r["bout"]) != key])
+    # Post-score influence check, without retuning either forecast.
+    for key in first:
+        other = [r for r in main if (r["day"], r["bout"]) != key]
+        show("drop-" + "-".join(map(str, key)), other)
+        show("first-drop-" + "-".join(map(str, key)), [r for k, r in first.items() if k != key])
     for key in ("prior", "closer", "save"):
         print(key, "number of favorable assignments per issue",
               sorted(Counter(int(r[key+"0"] > 0) + int(r[key+"1"] > 0) for r in main).items()))

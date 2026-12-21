@@ -15,6 +15,8 @@ S = 1_000_000_000
 DEPLOYMENTS = [("14_119a", "14_119b", "1870.17"), ("15_061b", "15_061c", "3833.84"),
                ("15_078a", "15_078c", "2466.84"), ("15_090a", "15_090b", "1449.72"),
                ("15_091a", "15_091b", "2011.47")]
+END = {"14_119a": 33440, "14_119b": 31590, "15_061b": 26800,
+       "15_078a": 35570, "15_090b": 32455}
 
 
 def read(folder, pairs):
@@ -116,14 +118,20 @@ def check(pair, data, rows):
     off = int(Decimal(delta)*S)
     left, right = data[a], data[b]
     x, y = left[0], [v+off for v in right[0]]
+    # One sample per second on the second clock during joint file coverage.
+    p = left[2]["p"][off//10**8:END.get(a, 10**6)*10:10]
+    q = right[2]["p"][:END.get(b, 10**6)*10:10]
+    n = min(len(p), len(q))
+    delta_z = abs(p[:n] - q[:n])
+    print(a, "over 100 m apart by depth", np.count_nonzero(delta_z > 100),
+          "of", np.isfinite(delta_z).sum(), "seconds")
     for t, bout, comp, i, j in rebuild(x, y):
         row = next(rows)
         assert row["day"] == a[3:6] and int(row["bout"]) == bout
         for n, (stream, index, shift) in enumerate([(left, i, 0), (right, j, off)]):
             assert int(row[f"line{n}"]) == stream[1][stream[0][index]][0]
             assert int(row[f"end{n}"]) == stream[1][stream[0][index+7]][0]
-            end = {"14_119a": 33440, "14_119b": 31590, "15_061b": 26800,
-                   "15_078a": 35570, "15_090b": 32455}.get((a, b)[n], 10**6)
+            end = END.get((a, b)[n], 10**6)
             tick = (t-shift)//10**8
             for field in stream[2].values():
                 if isinstance(field, np.ndarray):
