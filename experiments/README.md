@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Shared-click overlap
 
-[T-PRNUM](../theories/failed/shared-overlap.md) follows the
+[T-457](../theories/failed/shared-overlap.md) follows the
 [frozen plan](shared-overlap-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
 `Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)

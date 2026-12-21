@@ -1,6 +1,6 @@
-# T-PRNUM · Shared clicks do not explain other voices starting inside the tag wearer's codas
+# T-457 · Shared clicks do not explain other voices starting inside the tag wearer's codas
 
-**Retired explanation, exploratory.** Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+**Retired explanation, exploratory.** Owner @Takexito · [#457](https://github.com/DenisSergeevitch/whales2human/pull/457) ·
 [frozen plan](../../experiments/shared-overlap-plan.md) · [scorer](../../experiments/shared_overlap.py) ·
 [independent checker](../../experiments/shared_overlap_check.py) · [replay](../../experiments/README.md#shared-click-overlap).
 
