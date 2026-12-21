@@ -4317,3 +4317,43 @@ censored), 25 intervals censored at a flagged row, full fit `0.713694,
 CI 1.1824 to 3.5248, without 2015-03-02 beta 0.981801, `rotations 499:
 E_rot 154.1283`, p_upper 0.0020, `O 275; E_own 156.1163; O/E_own 1.7615;
 O/E_rot 1.7842` and `VERDICT: supported`.
+
+Post hoc, at pre-publication review (IPI-near other voices, mirroring a review
+of [#465](https://github.com/DenisSergeevitch/whales2human/pull/465)):
+
+~~~sh
+python3 -I experiments/join_cycle.py "$D" --posthoc-ipi --jobs 4
+python3 -I experiments/join_cycle_check.py "$D" --posthoc-ipi
+~~~
+
+This reads `IPI1`–`IPI40` as well. A coda's IPI is the median of its stored
+click IPIs above 0 and not 65535. A tag's signature is the median coda IPI of
+its unflagged wearer codas, with at least 10 needed (the rule of
+[#71](https://github.com/DenisSergeevitch/whales2human/pull/71)). The frozen
+run is skipped. The scorer takes about 7 minutes on 4 processes (200 + 200
+draws, `--draws N` to change). It prints one signature line per tag, for
+example `sw061b: signature 3.0917 ms (n 407); other rows near 270, far 592`.
+It then prints:
+
+- `other-voice rows: near 827, far 1439, no IPI 4, no signature 83`
+- frozen events by target class: near `566, 125, 54.4738, 2.2947`; far
+  `1006, 146, 100.3691, 1.4546`; no IPI `3, 2, 0.2926`; no signature
+  `42, 2, 1.2133`
+- `IPI-near rows removed as voices (827 rows): intervals 1156, events 1003,
+  O 139, E_own 103.0691, O/E_own 1.3486, beta 0.399442, HR 1.4910, jackknife
+  SE 0.263416, HR 95% CI 0.8897 to 2.4986`
+- `IPI-near rows alone (1526 other rows removed): intervals 618, events 514,
+  O 115, E_own 59.2944, O/E_own 1.9395, beta 0.947174, HR 2.5784, jackknife
+  SE 0.375047, HR 95% CI 1.2362 to 5.3777`
+- `matched random removal: 200 draws, HR median 1.8303, 2.5% 1.6677, 97.5%
+  2.0604, min 1.5903, max 2.1651`; 0 draws at or below the IPI split
+  (p_lower 0.0050), mean events 1008.1
+- `matched random keep (alone): 200 draws, HR median 2.0232, 2.5% 1.5243,
+  97.5% 2.4679`; 1 draw at or above (p_upper 0.0100), mean events 460.5
+
+The checker skips its self-tests and rotations in this mode and takes about
+20 s. It prints `near rows=827`, then for removal `intervals=1156
+events=1003 O=139 E_own=103.069089 beta_z=0.399442 HR=1.490993` with HR CI
+`[0.889716, 2.498617]`. For alone it prints `intervals=618 events=514 O=115
+E_own=59.294375 beta_z=0.947174 HR=2.578412` with CI `[1.236249,
+5.377728]`. The random draws are in the scorer only.

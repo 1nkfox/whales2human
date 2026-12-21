@@ -73,7 +73,8 @@ def iso(s):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
-def make_row(line, tag, n, gap_strings, start, focal, date=None, rec="R", whale="2"):
+def make_row(line, tag, n, gap_strings, start, focal, date=None, rec="R", whale="2",
+             ipi=None):
     gaps = [ticks(g) for g in gap_strings[:min(n - 1, 40)]]
     start = ticks(start) if isinstance(start, str) else start
     clicks = [start]
@@ -85,7 +86,7 @@ def make_row(line, tag, n, gap_strings, start, focal, date=None, rec="R", whale=
     return dict(line=line, tag=tag, n=n, gaps=gaps, start=start, clicks=clicks,
                 last=clicks[-1], complete=complete,
                 end=clicks[-1] if complete else None, focal=focal, date=date,
-                voice=(tag, rec, whale))
+                voice=(tag, rec, whale), ipi=ipi)
 
 
 def load(root, hashes):
@@ -100,8 +101,28 @@ def load(root, hashes):
             rows.append(make_row(line, r["Tag"], int(r["nClicks"]),
                                  [r[f"ICI{j}"] for j in range(1, 41)], r["TsTo"],
                                  focal, dates.get(r["codaNUM2018"]),
-                                 r["REC"].strip(), r["Whale"].strip()))
+                                 r["REC"].strip(), r["Whale"].strip(),
+                                 coda_ipi([r[f"IPI{j}"] for j in range(1, 41)])))
     return rows
+
+
+def coda_ipi(strings):
+    """Post hoc (pre-publication review): the coda's median click IPI in ms, exact,
+    over stored click IPIs > 0 and != 65535 (missing code), as in #71's ipi_roles.py.
+    None if no click has an IPI. Not used by the frozen analysis."""
+    v = []
+    for x in strings:
+        x = (x or "").strip()
+        if not x:
+            continue
+        f = Fraction(x)
+        if f > 0 and f != 65535:
+            v.append(f)
+    if not v:
+        return None
+    v.sort()
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
 
 
 def tag_dates(rows):
@@ -268,11 +289,11 @@ def covariates(t, voice, won, wen, oon, oper, cue=CUE):
     return (z, c, w, o, q)
 
 
-def risk_sets(ivs):
+def risk_sets(ivs, stratum="tag"):
     """For each event: (event index, [indices at risk], elapsed)."""
     by_tag = defaultdict(list)
     for i, v in enumerate(ivs):
-        by_tag[v["tag"]].append(i)
+        by_tag[v[stratum]].append(i)
     out = []
     for tag in sorted(by_tag):
         idx = by_tag[tag]
@@ -485,6 +506,184 @@ def posthoc_report(D, rs, ivs, out):
         f"HR {math.exp(b[0]):.4f}, O {observed(Dd)}, E_own {e_own(Dd):.4f}")
     Dr = [x for x, (i, _, _) in zip(D, rs) if ivs[i]["tag"] != "sw061b"]
     out(f"POST HOC other tags: O {observed(Dr)}, E_own {e_own(Dr):.4f}")
+
+# ---------------------------------------------------------------- post hoc: IPI-near other voices
+# Added after scoring, at pre-publication review (mirror of a reviewer finding on #465).
+# Not in the frozen plan and not used for the verdict.
+
+NEAR = Fraction(1, 10)             # 0.10 ms, #71's same-whale tolerance
+MIN_SIG = 10                       # #71: signature needs >= 10 singly credited focal codas
+DRAWS = 200
+DRAW_SEED = 20261222
+
+
+def signatures(rows, flagged):
+    """Per tag: (median coda IPI of unflagged focal codas with an IPI, n) or (None, n)."""
+    out = {}
+    for t in sorted({r["tag"] for r in rows}):
+        v = sorted(r["ipi"] for r in rows if r["tag"] == t and r["focal"] == 1
+                   and r["line"] not in flagged and r["ipi"] is not None)
+        if len(v) >= MIN_SIG:
+            m = len(v) // 2
+            out[t] = (v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2, len(v))
+        else:
+            out[t] = (None, len(v))
+    return out
+
+
+def ipi_classes(rows, sig):
+    """Other-voice rows by class: near (|IPI - signature| <= 0.10 ms), far, no IPI,
+    no signature (tag without a usable wearer signature)."""
+    cls = {}
+    for r in rows:
+        if r["focal"] != 0:
+            continue
+        s_ = sig.get(r["tag"], (None, 0))[0]
+        if s_ is None:
+            cls[r["line"]] = "no signature"
+        elif r["ipi"] is None:
+            cls[r["line"]] = "no IPI"
+        else:
+            cls[r["line"]] = "near" if abs(r["ipi"] - s_) <= NEAR else "far"
+    return cls
+
+
+def without(rows, lines):
+    """Rows with the given other-voice rows removed as voices (focal -1: they still
+    count for activity clusters and duplicate flags, but are neither wearer nor voice)."""
+    return [dict(r, focal=-1) if r["line"] in lines else r for r in rows]
+
+
+def quick(rows, tdate, flagged, stratum="tag", jack=False):
+    ivs, why, ctx, _ = build(rows, tdate, flagged)
+    rs = risk_sets(ivs, stratum)
+    W = {t: wearer_index(c["group"], flagged) for t, c in ctx.items()}
+    O = {t: other_index(c["group"], flagged) for t, c in ctx.items()}
+    D = design(ivs, rs, W, O)
+    b = fit(D, FULL)
+    res = dict(n_iv=len(ivs), n_ev=len(D), O=observed(D), E_own=e_own(D), beta=b, D=D)
+    if jack:
+        se, _ = jackknife(D)
+        res.update(se=se, lo=math.exp(b[0] - 1.96 * se), hi=math.exp(b[0] + 1.96 * se))
+    return res
+
+
+def fmt(r):
+    s_ = (f"intervals {r['n_iv']}, events {r['n_ev']}, O {r['O']}, E_own {r['E_own']:.4f}, "
+          f"O/E_own {r['O'] / r['E_own']:.4f}, beta {r['beta'][0]:.6f}, "
+          f"HR {math.exp(r['beta'][0]):.4f}")
+    if "se" in r:
+        s_ += f", jackknife SE {r['se']:.6f}, HR 95% CI {r['lo']:.4f} to {r['hi']:.4f}"
+    return s_
+
+
+def matched_draws(cls, mode, draws, seed=DRAW_SEED):
+    """Per-tag-matched random sets of other-voice rows to remove.
+
+    mode "remove": remove as many rows with an IPI as are near on that tag.
+    mode "alone": keep as many rows with an IPI as are near on that tag and remove the
+    rest; rows without an IPI or on tags without a signature are removed in every draw,
+    as in the IPI-near-alone fit. Draw order: tags sorted, pool rows by line,
+    random.Random(seed).sample per tag."""
+    rng = random.Random(seed)
+    pools, k = defaultdict(list), Counter()
+    for line in sorted(cls):
+        if cls[line] in ("near", "far"):
+            pools[_TAG_OF[line]].append(line)
+        if cls[line] == "near":
+            k[_TAG_OF[line]] += 1
+    fixed = {l for l, c in cls.items() if c in ("no IPI", "no signature")}
+    out = []
+    for _ in range(draws):
+        rem = set(fixed) if mode == "alone" else set()
+        for t in sorted(pools):
+            pick = rng.sample(pools[t], k[t])
+            if mode == "remove":
+                rem |= set(pick)
+            else:
+                rem |= set(pools[t]) - set(pick)
+        out.append(rem)
+    return out
+
+
+_TAG_OF = {}
+_DRAW = {}
+
+
+def _draw_job(rem):
+    g = _DRAW
+    r = quick(without(g["rows"], rem), g["tdate"], g["flagged"])
+    return r["beta"][0], r["O"], r["E_own"], r["n_ev"]
+
+
+def run_draws(rows, tdate, flagged, sets, jobs):
+    _DRAW.update(rows=rows, tdate=tdate, flagged=flagged)
+    if jobs > 1:
+        import multiprocessing as mp
+        with mp.get_context("fork").Pool(jobs) as pool:
+            return pool.map(_draw_job, sets, chunksize=2)
+    return [_draw_job(x) for x in sets]
+
+
+def summarize(res, obs_beta, out, label):
+    bs = sorted(x[0] for x in res)
+    n = len(bs)
+    q = lambda p: bs[min(n - 1, int(p * n))]
+    below = sum(1 for b in bs if b <= obs_beta)
+    out(f"{label}: {n} draws, HR median {math.exp(q(0.5)):.4f}, 2.5% {math.exp(q(0.025)):.4f}, "
+        f"97.5% {math.exp(q(0.975)):.4f}, min {math.exp(bs[0]):.4f}, max {math.exp(bs[-1]):.4f}; "
+        f"draws with beta <= IPI split {below} (p_lower {(1 + below) / (1 + n):.4f}), "
+        f">= {sum(1 for b in bs if b >= obs_beta)} "
+        f"(p_upper {(1 + sum(1 for b in bs if b >= obs_beta)) / (1 + n):.4f}); "
+        f"mean O {sum(x[1] for x in res) / n:.2f}, mean E_own {sum(x[2] for x in res) / n:.4f}, "
+        f"mean events {sum(x[3] for x in res) / n:.1f}")
+
+
+def posthoc_ipi(rows, out=print, jobs=1, draws=DRAWS):
+    tdate = tag_dates(rows)
+    flagged = flag_duplicates(rows, tdate)
+    sig = signatures(rows, flagged)
+    cls = ipi_classes(rows, sig)
+    _TAG_OF.clear()
+    _TAG_OF.update({r["line"]: r["tag"] for r in rows})
+    out("POST HOC IPI (pre-publication review): coda IPI = median click IPI (> 0, != 65535); "
+        "signature = median coda IPI of unflagged wearer codas, >= 10 codas; near = within 0.10 ms")
+    for t in sorted(sig):
+        s_, n = sig[t]
+        c = Counter(cls[r["line"]] for r in rows if r["tag"] == t and r["focal"] == 0)
+        out(f"   {t}: signature {'none' if s_ is None else f'{float(s_):.4f} ms'} "
+            f"(n {n}); other rows near {c['near']}, far {c['far']}, no IPI {c['no IPI']}, "
+            f"no signature {c['no signature']}")
+    tot = Counter(cls.values())
+    out("other-voice rows: " + ", ".join(f"{k} {tot[k]}" for k in
+                                         ("near", "far", "no IPI", "no signature")))
+    # split of the frozen events by the class of the target row
+    ivs, _, ctx, _ = build(rows, tdate, flagged)
+    rs = risk_sets(ivs)
+    W = {t: wearer_index(c["group"], flagged) for t, c in ctx.items()}
+    O = {t: other_index(c["group"], flagged) for t, c in ctx.items()}
+    D = design(ivs, rs, W, O)
+    out("frozen events by target class: events, O, E_own, O/E_own")
+    for k in ("near", "far", "no IPI", "no signature"):
+        sb = [x for x, (i, _, _) in zip(D, rs) if cls[ivs[i]["target"]] == k]
+        if sb:
+            out(f"   {k}: {len(sb)}, {observed(sb)}, {e_own(sb):.4f}, "
+                f"{observed(sb) / e_own(sb):.4f}")
+        else:
+            out(f"   {k}: 0")
+    near = {l for l, c in cls.items() if c == "near"}
+    keep_only = {l for l, c in cls.items() if c != "near"}
+    r_rm = quick(without(rows, near), tdate, flagged, jack=True)
+    out(f"IPI-near rows removed as voices ({len(near)} rows): " + fmt(r_rm))
+    r_al = quick(without(rows, keep_only), tdate, flagged, jack=True)
+    out(f"IPI-near rows alone ({len(keep_only)} other rows removed): " + fmt(r_al))
+    if draws > 0:
+        res = run_draws(rows, tdate, flagged, matched_draws(cls, "remove", draws), jobs)
+        summarize(res, r_rm["beta"][0], out, "matched random removal")
+        res = run_draws(rows, tdate, flagged, matched_draws(cls, "alone", draws), jobs)
+        summarize(res, r_al["beta"][0], out, "matched random keep (alone)")
+    return dict(sig=sig, cls=cls, removed=r_rm, alone=r_al)
+
 
 
 def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False,
@@ -756,6 +955,11 @@ def self_test():
     assert verdict(500, 100, 1.5, 1.0, 0.99, None, 0.1, {"d": (50, 0.1)}, 1.0, 3.0) != "supported"
     assert verdict(500, 100, 1.5, -0.5, 0.01, 0.99, -0.1, {"d": (50, -0.1)}, -0.5, 0.9) == "refuted"
     assert verdict(500, 100, 0.9, 1.0, 0.99, 0.001, 0.1, {"d": (50, 0.1)}, 1.0, 3.0) == "evidence gap"
+    # post hoc helpers (review): coda IPI skips 0, 65535 and blanks; removal keeps clusters
+    assert coda_ipi(["3.1", "0.0", "65535", "3.3", " ", ""]) == Fraction(16, 5)
+    assert coda_ipi(["0", "65535"]) is None
+    r0 = synth_row(2, "A", 0, [0.1], 0, D)
+    assert without([r0], {2})[0]["focal"] == -1 and r0["focal"] == 0
     print("self-tests passed")
 
 
@@ -770,6 +974,10 @@ def main():
                     help="post hoc: a flagged target censors instead of excluding")
     ap.add_argument("--posthoc", action="store_true",
                     help="post hoc: also fit the dominant tag sw061b alone")
+    ap.add_argument("--posthoc-ipi", action="store_true",
+                    help="post hoc (review): IPI-near other voices removed / alone, "
+                         "with per-tag-matched random draws; skips the frozen run")
+    ap.add_argument("--draws", type=int, default=DRAWS)
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -777,6 +985,9 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
+    if a.posthoc_ipi:
+        posthoc_ipi(rows, jobs=a.jobs, draws=a.draws)
+        return
     analyse(rows, a.rotations, cases=a.cases, jobs=a.jobs, posthoc=a.posthoc,
             censor_target=a.posthoc_target)
 

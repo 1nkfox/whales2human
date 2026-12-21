@@ -32,7 +32,7 @@ def fstr(x):
 # ---------------------------------------------------------------- rows
 class Row:
     __slots__ = ('line', 'tag', 'rec', 'whale', 'focal', 'start', 'clicks', 'n', 'gaps',
-                 'complete', 'end', 'reach', 'flag', 'cluster', 'code', 'voice', 'idx')
+                 'complete', 'end', 'reach', 'flag', 'cluster', 'code', 'voice', 'idx', 'ipi')
 
 
 def make_row(line, tag, rec, whale, focal, tsto, n, icis, code=''):
@@ -56,7 +56,18 @@ def make_row(line, tag, rec, whale, focal, tsto, n, icis, code=''):
     r.reach = clicks[-1]
     r.flag = False
     r.voice = (tag, rec, whale) if focal == '0' else None
+    r.ipi = None
     return r
+
+
+def ipi_of(strs):
+    """Post hoc (review): median of stored click IPIs that are > 0 and not 65535."""
+    v = sorted(Fraction(x.strip()) for x in strs if x.strip())
+    v = [x for x in v if x > 0 and x != 65535]
+    if not v:
+        return None
+    h = len(v) // 2
+    return v[h] if len(v) % 2 == 1 else (v[h - 1] + v[h]) / 2
 
 
 def read_inputs(D):
@@ -85,6 +96,7 @@ def read_inputs(D):
             icis = [ticks(x['ICI%d' % i]) for i in range(1, 41)]
             rows.append(make_row(line, x['Tag'].strip(), x['REC'].strip(), x['Whale'].strip(),
                                  focal, ticks(x['TsTo']), n, icis, x['codaNUM2018'].strip()))
+            rows[-1].ipi = ipi_of([x['IPI%d' % i] for i in range(1, 41)])
     dates = {}
     bytag = defaultdict(Counter)
     for r in rows:
@@ -569,7 +581,69 @@ def selftests():
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- post hoc (pre-publication review)
+def posthoc_fit(rows, dates, drop):
+    """Refit with other-voice rows in `drop` removed as voices (they still form clusters)."""
+    saved = {}
+    for r in rows:
+        if r.line in drop:
+            saved[r.line] = r.focal
+            r.focal = 'x'
+    try:
+        T, ivs, excl, _, _ = build(rows, dates)
+        evs = risk_pairs(ivs)
+        des = design(evs, ivs, T)
+    finally:
+        for r in rows:
+            if r.line in saved:
+                r.focal = saved[r.line]
+    return report(des, evs, len(ivs))
+
+
+def report(des, evs, niv):
+    O = sum(1 for xe, mem in des if xe[0] == 1)
+    E = sum(sum(n for k, n in mem if k[0] == 1) / sum(n for k, n in mem) for xe, mem in des)
+    beta, _ = analysis_core(des, evs)
+    dfull = prep(des, FULL)
+    dates = sorted(set(e['date'] for e in evs))
+    jb = [fit([dfull[k] for k, e in enumerate(evs) if e['date'] != d], 5)[0] for d in dates]
+    nd = len(jb)
+    mb = sum(jb) / nd
+    se = math.sqrt((nd - 1) / nd * sum((b - mb) ** 2 for b in jb))
+    return ('intervals=%d events=%d O=%d E_own=%.6f beta_z=%.6f HR=%.6f jackknife SE=%.6f '
+            'HR CI=[%.6f, %.6f]' % (niv, len(des), O, E, beta[0], math.exp(beta[0]), se,
+                                    math.exp(beta[0] - 1.96 * se), math.exp(beta[0] + 1.96 * se)))
+
+
+def posthoc_main(D, what):
+    rows, dates = read_inputs(D)
+    T, ivs, excl, _, _ = build(rows, dates)   # sets duplicate flags
+    if what == 'ipi':
+        near, rest = set(), set()
+        for tag in sorted(T):
+            sig_v = sorted(r.ipi for r in T[tag]['rows']
+                           if r.focal == '1' and not r.flag and r.ipi is not None)
+            h = len(sig_v) // 2
+            sig = None
+            if len(sig_v) >= 10:
+                sig = sig_v[h] if len(sig_v) % 2 else (sig_v[h - 1] + sig_v[h]) / 2
+            for r in T[tag]['rows']:
+                if r.focal != '0':
+                    continue
+                if sig is not None and r.ipi is not None and abs(r.ipi - sig) <= Fraction(1, 10):
+                    near.add(r.line)
+                else:
+                    rest.add(r.line)
+        print('POST HOC IPI: near rows=%d, other rows not near=%d' % (len(near), len(rest)))
+        print('  IPI-near removed:', posthoc_fit(rows, dates, near))
+        print('  IPI-near alone:  ', posthoc_fit(rows, dates, rest))
+
+
 def main():
+    for flag, what in (('--posthoc-ipi', 'ipi'),):
+        if flag in sys.argv:
+            posthoc_main(sys.argv[1], what)
+            return
     selftests()
     global TSV_OUT
     D = sys.argv[1]

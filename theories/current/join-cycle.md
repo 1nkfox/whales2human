@@ -160,6 +160,71 @@ its start. The result: 1,779 intervals are retained (5 more, all censored; 504 e
 gain +0.011507, positive on 7 of 13 dates. Without 2015-03-02 the HR is 2.669. The verdict is
 still **supported**. The frozen numbers above are unchanged.
 
+## Post hoc check: other-voice codas with the wearer's pulse interval (pre-publication review)
+
+This check was added after scoring, at pre-publication review. It is **post hoc** and not
+part of the frozen verdict. A reviewer on the sibling PR
+[#465](https://github.com/DenisSergeevitch/whales2human/pull/465) (same data, mirror
+question) found that its residual largely disappeared when it removed "other" codas whose
+inter-pulse interval (IPI) lies within 0.10 ms of the wearer's (HR 0.78 → 0.93). The same
+concern is stronger here. Suppose a wearer coda were labelled as another voice and started
+inside one of the wearer's own codas. That alone would create "other voices start into the
+wearer's codas".
+
+**Rule.** We follow [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+(`ipi_roles.py`, [voice marker](voice-marker.md)):
+
+- A coda's IPI is the median of its stored click IPIs (`IPI1`–`IPI40` in
+  [S19A](../../SOURCES.md#s19a-retagged-deployment)), skipping 0 and the missing code 65535.
+- The wearer's signature is the median coda IPI of that tag's unflagged (singly credited)
+  wearer codas. It needs at least 10 such codas.
+- An other-voice coda is **IPI-near** if it lies within 0.10 ms of the signature (exact
+  comparison).
+
+IPI grows with head and body length
+([Gordon 1991](../../SOURCES.md#s91g-pulse-interval-size)), so an IPI-near coda is either the
+wearer's own coda, labelled as another voice, or a coda from a companion of similar size. The
+table cannot tell them apart. 19 tags have a signature. sw078b, sw115b and sw119b have fewer
+than 10 usable wearer codas, so their 83 other-voice rows stay in every fit. sw114a and
+sw133b have no other-voice rows to classify.
+
+Of 2,353 other-voice rows, 827 are near, 1,439 far, 4 have no IPI and 83 are on tags without
+a signature. The 0.10 ms band is wide. Different whales differ by a median of 0.254 ms
+(#71), so many near codas certainly come from other whales. A per-tag-matched random
+removal therefore serves as the comparison. In each tag it removes the same number of
+other-voice rows with an IPI as the IPI split does, at random, in 200 draws (seed 20261222).
+Removed rows still count for activity clusters and duplicate flags. They are no longer
+origins, targets or covariates.
+
+| Post hoc fit | Intervals | Starts | O | E_own | O/E_own | HR (date jackknife 95%) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Frozen cohort (for reference) | 1,774 | 1,617 | 275 | 156.35 | 1.76 | 2.04 (1.18–3.50) |
+| **IPI-near other-voice rows removed** (827 rows) | 1,156 | 1,003 | 139 | 103.07 | 1.35 | **1.49 (0.89–2.50)** |
+| IPI-near rows alone (1,526 other rows removed) | 618 | 514 | 115 | 59.29 | 1.94 | 2.58 (1.24–5.38) |
+| Matched random removal, 200 draws | — | 1,008 (mean) | 167.8 (mean) | 101.67 (mean) | — | median 1.83, 95% of draws 1.67–2.06, lowest 1.59 |
+| Matched random keep (same size as "alone"), 200 draws | — | 461 (mean) | 81.0 (mean) | 46.39 (mean) | — | median 2.02, 95% of draws 1.52–2.47 |
+
+None of the 200 random removals brought the hazard ratio as low as removing the IPI-near
+codas did (p 0.005). Only 1 of the 200 random sets of the same size as the IPI-near set gave
+a hazard ratio as high as the IPI-near codas alone (p 0.010). In the frozen cohort's own
+events the split is just as sharp. Starts whose coda is IPI-near give O 125 against E_own
+54.5 (2.29×). Far starts give 146 against 100.4 (1.45×).
+
+**So the IPI split is not like a random thinning: the joining excess sits mainly in
+other-voice codas whose pulse interval matches the wearer's.** Without them the hazard ratio
+falls from 2.04 to 1.49. Its date jackknife interval (0.89–2.50) then includes 1. A residual
+of about the size of #104's within-bout ratio (O/E_own 1.35) remains, but it is not
+distinguishable from no effect at this sample size. This weakens the result. Two readings
+fit, and these data cannot separate them:
+
+- the wearer's own codas, or duplicate annotations or echoes of them, labelled as another
+  voice;
+- companions of similar size, whose joining would be real.
+
+Commands and expected lines are in
+[experiments/README.md](../../experiments/README.md#joining-beyond-the-own-cycle). The
+independent checker reproduces both IPI fits to 6 decimals.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
