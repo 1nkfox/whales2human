@@ -481,3 +481,23 @@ returning whales with alternatives before interpreting rejection.
 Separately count confirmed histories with marks in both the early
 (through 2002) and stereo (from 2005) equipment periods. If the plot
 cannot support these comparisons, document the gap and stop.
+
+### Calendar outcome and measurement method check
+
+The five clearly traceable histories allow other dated references
+for at most three short-return whales. Omit the four ambiguous
+histories from calendar matching and stop before scoring rejection.
+All nine remain in the comparison using only elapsed time.
+
+**Last sensitivity analysis on the same recordings.** Does
+verification fail just because of the envelope median? Table II
+also reports modes and two other measurement methods. I have
+seen these columns and some entries, as well as all envelope
+results. Apply the identical .20 ms rule to all six summaries
+separately on the same nine towed and tag IDs. For each, use its
+own closest reference rivals, then also the original envelope
+rivals to hold the alternatives fixed. Show same, different,
+difficult negatives and uniquely correct IDs. Bound specificity
+at 7/9 hits over all absolute cutoffs. Do not choose a winning
+method from these data, combine methods, or treat this as another
+test set. Annual values for the alternatives are unavailable.
