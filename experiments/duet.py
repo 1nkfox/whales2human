@@ -169,6 +169,8 @@ def assignment(tests, details):
     print("trials, distinct pairs, target dates", len(tests), len(pairs), len(days))
     if not tests:
         return
+    print("both sides: dates, REC, IDs", len({s.day for p, a, b in tests for s in (a, b)}),
+          len({id(s) for p, a, b in tests for s in (a, b)}), len(set().union(*pairs)))
     for day, cases in days.items():
         print(day, len(cases), "shape, duration hits", *[sum(point(*t, m) for t in cases) for m in (0, 1)])
         if details:
@@ -351,6 +353,11 @@ def trials(root, library, details):
     for tag in DEV+REPLAY:
         stream = tags[tag]
         who, = {c.who for c in stream if c.focal}
+        if details:
+            for pair, session in library.items():
+                if who in pair:
+                    other, = (w for w in pair if w != who)
+                    print("reference", tag, session.day, session.keys[who], session.keys[other])
         trace, rate2 = pressure(root, tag)
         stop = ((RELEASE[tag]-30)*S if RELEASE.get(tag) else len(trace)*2*S//rate2)
         sections = grouped(stream, lambda c: c.rec)
@@ -378,7 +385,7 @@ def trials(root, library, details):
                     turns.append(outcome)
                     flow["used"] += 1
                     passed[c.rec] += 1
-        print(tag, "rows, clicks, REC, turn REC", len(stream), sum(len(c.times) for c in stream),
+        print(tag, "rows, available marks, REC, turn REC", len(stream), sum(len(c.times) for c in stream),
               len(sections), len(passed), dict(flow))
         if single:
             # Correct positive and negative decisions, half credit for a tie.
@@ -439,6 +446,7 @@ def score_turns(turns, details):
     for tag, ids in days.items():
         print("B next, n, Brier (base shape duration reverse)", tag, y[ids].sum(), len(ids),
               losses[ids].mean(axis=0), "helped", np.sum(gains[ids] > 0))
+    print("pooled Brier", losses.mean(axis=0))
     for name, subset in (("development", DEV), ("replay", REPLAY), ("all", DEV+REPLAY)):
         for guard in (0, 600*MS):
             keep = [[i for i in ids if test[i].lead > guard] for tag, ids in days.items() if tag in subset]
