@@ -320,6 +320,10 @@ A second automated review (three findings) followed.
   - Faint unmarked codas: 8 of 39 faint groups pass an echo screen and a rhythm screen. With them added, HR stays at 0.676 (p 0.008).
   - The wearer's previous gap: strata by tag × cluster × previous-gap tercile give 0.591 (p 0.006). On S19A the same strata moved #465's residual to 0.89.
   - Both still pass T-465's gates. The clip jackknife intervals still include 1, and under the strata only 81 of 234 starts keep a cue contrast.
+- **What a real-time rule can know** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/516), [plans and replay](https://github.com/abarsegov/whales2human/blob/b133c784a44ff4a53ffedef9864a3ee0e71159f2/experiments/turn-origin-results.md); coefficients fixed on S19A before May). Reproduced 244 intervals, 234 starts, 31 vs 39.77, HR 0.67637.
+  - For a call beginning during the wearer's pause, the rule using its annotated end gained on both May dates (+0.00960, +0.00151 nats per start).
+  - A stricter rule using only clicks marked before the prediction instant (a 250 ms to under 2 s gap since the latest such click) predicted fewer starts on S19A (HR 0.712) but lost on both May dates (−0.00233, −0.00805). In 14/27 and 7/14 such starts the incoming call still had a later click.
+  - Their reading: keep an association with annotated ends separate from a forecast available in real time.
 
 ## Reproduce
 
