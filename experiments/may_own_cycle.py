@@ -455,8 +455,25 @@ def observed(D):
 
 # ---------------------------------------------------------------- rotation
 
-def rotation_offsets(ctx, R, seed=SEED):
-    """For each rotation: {stem: sorted rotated last clicks of retained non-wearer rows}."""
+def shift_row(first, last, u, a, b):
+    """Shifted last click of one row in cluster [a, b] (L = b - a > 0) by offset u.
+    Plan rule: the row moves as a block, moved back by L when its shifted first
+    click is >= b."""
+    L = b - a
+    if first + u >= b:
+        return last + u - L
+    return last + u
+
+
+def rotation_offsets(ctx, R, seed=SEED, rotate_flagged=False):
+    """For each rotation: {stem: sorted rotated last clicks of retained non-wearer rows}.
+
+    Implementation correction (review finding 1, after the scored run): flagged
+    (cross-view duplicate) non-wearer rows are held at their observed positions,
+    as the plan keeps flags as observed. Observed follow-up can never see such a row
+    as a cue (its history excludes the origin, its first click censors), so rotating
+    it created null exposure that the observed data cannot have. rotate_flagged=True
+    reproduces the earlier version. The random draws are unchanged."""
     rng = random.Random(seed)
     out = []
     stems = sorted(s for s in ctx if ctx[s]["sheet"]["roles"])
@@ -474,8 +491,10 @@ def rotation_offsets(ctx, R, seed=SEED):
                     continue
                 u = F(rng.randrange(1000000), 1000000) * L
                 for r in mine:
-                    back = L if r["first"] + u >= b else 0
-                    lasts.append(r["last"] + u - back)
+                    if r["flag"] and not rotate_flagged:
+                        lasts.append(r["last"])
+                    else:
+                        lasts.append(shift_row(r["first"], r["last"], u, a, b))
             rot[stem] = sorted(lasts)
         out.append(rot)
     return out
@@ -624,7 +643,7 @@ def strat(D, ivs, key):
     return dict(rows)
 
 
-def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None):
+def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None, rotate_flagged=False):
     prep, acc = prepare(sheets)
     ivs, why, ctx = build(prep)
     n_wear_rows = sum(1 for s in prep if s["roles"] and not s["screen_only"]
@@ -685,7 +704,7 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None):
     p_lower = p_upper = oe_rot = None
     if R > 0:
         bs, Os = [], []
-        for rot in rotation_offsets(ctx, R):
+        for rot in rotation_offsets(ctx, R, rotate_flagged=rotate_flagged):
             Dr = make_design(ivs, ctx, rot=rot)
             bs.append(fit(Dr, FULL)[0])
             Os.append(observed(Dr))
@@ -693,7 +712,8 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None):
         oe_rot = O / Erot if Erot > 0 else None
         p_lower = (1 + sum(b <= b_full[0] for b in bs)) / (R + 1)
         p_upper = (1 + sum(b >= b_full[0] for b in bs)) / (R + 1)
-        out(f"rotations {R}: E_rot {Erot:.8f}, O/E_rot {oe_rot:.8f}, mean beta_r "
+        out(("earlier version (flagged rows rotated) " if rotate_flagged else "")
+            + f"rotations {R}: E_rot {Erot:.8f}, O/E_rot {oe_rot:.8f}, mean beta_r "
             f"{sum(bs) / R:.8f}, p_lower {p_lower:.6f}, p_upper {p_upper:.6f}")
     else:
         out("rotations 0: p unknown")
@@ -935,6 +955,21 @@ def self_test():
     check(len(rot[0][s]) == len(ctx[s]["oth"]), "rotation keeps every retained non-wearer row")
     check(all(any(a <= x <= b + 1 for a, b, _ in cl) for x in rot[0][s]),
           "rotated ends stay inside their cluster span (plus coda length)")
+    # review finding 1: a flagged non-wearer row is held in place by the rotation null
+    wr = [srow(2 + k, 1, str(6 * k)) for k in range(30)]          # wearer every 6 s, 0..174 s
+    fl = srow(40, 0, "100.5", n=4, gap="0.3")                       # sole non-wearer coda, flagged
+    cp = srow(2, 1, "500", n=4, gap="0.3")                          # its copy as a wearer row, other tag
+    prep, _ = prepare([dict(stem="sw900a_Coda_1", tag="sw900a", date="2030-01-01", rows=wr + [fl]),
+                       dict(stem="sw900b_Coda_1", tag="sw900b", date="2030-01-01", rows=[cp])])
+    ivs, _, ctx = build(prep)
+    D0 = make_design(ivs, ctx)
+    Or_new = [observed(make_design(ivs, ctx, rot=r)) for r in rotation_offsets(ctx, 199)]
+    Or_old = [observed(make_design(ivs, ctx, rot=r))
+              for r in rotation_offsets(ctx, 199, rotate_flagged=True)]
+    check(prep[0]["rows"][-1]["flag"] and observed(D0) == 0 and all(o == 0 for o in Or_new),
+          "flagged non-wearer row is not rotated: O_r = O = 0 in every draw")
+    check(any(o > 0 for o in Or_old),
+          f"earlier version (flagged row rotated) creates null cues ({sum(o > 0 for o in Or_old)}/199 draws)")
     print("SELF-TEST", "OK" if ok else "FAILED")
     return ok
 
@@ -946,6 +981,8 @@ def main():
     ap.add_argument("--cases")
     ap.add_argument("--sensitivity-rotations", type=int, default=None,
                     help="rotations for the post hoc review sensitivities (default: same as --rotations)")
+    ap.add_argument("--rotate-flagged", action="store_true",
+                    help="earlier version of the null (before review finding 1): flagged rows rotated")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test or not a.root:
@@ -954,7 +991,7 @@ def main():
     print(f"date convention checked on {n} S19A tags against S01 Date: OK")
     sheets = load_s04(a.root)
     sr = a.rotations if a.sensitivity_rotations is None else a.sensitivity_rotations
-    analyse(sheets, R=a.rotations, cases=a.cases, sens_rot=sr)
+    analyse(sheets, R=a.rotations, cases=a.cases, sens_rot=sr, rotate_flagged=a.rotate_flagged)
 
 
 if __name__ == "__main__":

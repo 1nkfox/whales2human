@@ -58,6 +58,10 @@ Ambiguity choices (most literal reading taken):
      most common date per S19A tag (codas without a join ignored); day of year of that
      date must equal the tag's number. Tag with most events: ties broken by name.
  A17. Power uses SE from the full pooled model; E_rot = mean of O_r over rotations.
+ A18. Implementation correction after review (finding 1): flagged (rule 7) non-wearer rows
+     stay in the covariate stream at their observed positions but are not shifted by the
+     rotation ("flags ... stay as observed"); the observed rules never let them act as a
+     cue. --rotate-flagged reproduces the earlier version.
 """
 import argparse
 import bisect
@@ -557,7 +561,12 @@ def Phi(x):
 
 
 # ---------------------------------------------------------------- rotations
-def rotation_shifts(sheets, cls, cov, rng, sheet_order):
+def rotation_shifts(sheets, cls, cov, rng, sheet_order, flags=frozenset()):
+    """Implementation correction (review finding 1): rows in flags (cross-view
+    duplicate flags) keep shift 0. The observed exclusion and censoring rules never
+    let a flagged row act as a cue, and the plan keeps flags as observed, so a
+    rotated flagged row would add null exposure the observed data cannot have.
+    flags=frozenset() reproduces the earlier version. Draws are unchanged."""
     shifts = {}
     for si in sheet_order:
         for c in cls[si]:
@@ -571,7 +580,7 @@ def rotation_shifts(sheets, cls, cov, rng, sheet_order):
                 continue
             members = set(c["rows"])
             for ri in cov.nw[si]:
-                if ri in members:
+                if ri in members and (si, ri) not in flags:
                     r = sheets[si]["rows"][ri]
                     sh = u if r["first"] + u < c["end"] else u - L
                     shifts[(si, ri)] = sh
@@ -644,13 +653,18 @@ def analyse(label, cases, cov, lasts, cue="main", full_idx=(0, 1, 2), base_idx=(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("root")
+    ap.add_argument("root", nargs="?")
     ap.add_argument("--rotations", type=int, default=499)
     ap.add_argument("--cases-tsv", default=None)
     ap.add_argument("--no-alt-rotation", action="store_true")
     ap.add_argument("--no-screen-views", action="store_true",
                     help="earlier version: do not read the excluded clips for the duplicate screen")
+    ap.add_argument("--rotate-flagged", action="store_true",
+                    help="earlier version of the null (before review finding 1): rotate flagged rows")
+    ap.add_argument("--self-test", action="store_true", help="synthetic rotation tests only")
     a = ap.parse_args()
+    if a.self_test or not a.root:
+        sys.exit(0 if self_test() else 1)
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
     ntag = date_check(a.root)
@@ -744,11 +758,13 @@ def main():
     D0, O0 = build(lasts)
     assert O0 == O
 
+    held = frozenset() if a.rotate_flagged else frozenset(flags)
+
     def run_rot(order, n):
         rng = random.Random(20261221)
         betas, Os = [], []
         for _ in range(n):
-            sh = rotation_shifts(sheets, cls, cov, rng, order)
+            sh = rotation_shifts(sheets, cls, cov, rng, order, held)
             Dr, Or = build(cov.nw_lasts(sh))
             b, _, _ = fit(Dr, 3)
             betas.append(b[0])
@@ -763,7 +779,8 @@ def main():
     order_all = sorted((i for i in range(len(sheets)) if not sheets[i]["screen_only"]),
                        key=lambda i: sheets[i]["name"])
     Er, pl, pu, betas = run_rot(order_all, a.rotations)
-    print("\n=== rotation null (%d rotations, all sheets in draw order) ===" % a.rotations)
+    print("\n=== rotation null (%d rotations, all sheets in draw order%s) ===" % (
+        a.rotations, "; earlier version: flagged rows rotated" if a.rotate_flagged else "; flagged rows held"))
     oer = O / Er if Er else None
     print("E_rot %s O %d O/E_rot %s p_lower %s p_upper %s" % (fmt(Er), O, fmt(oer), fmt(pl), fmt(pu)))
     if betas:
@@ -833,6 +850,46 @@ def main():
     print("verdict: %s" % v)
     if v == "inconclusive" and power < 0.5:
         print("note: approximate power %s < 0.5 -> underpowered" % fmt(power))
+
+
+def self_test():
+    """Synthetic checks of the rotation (review corrections)."""
+    ok = True
+
+    def check(c, msg):
+        nonlocal ok
+        print(("PASS " if c else "FAIL ") + msg)
+        ok = ok and c
+
+    def mk(name, tag, rows):
+        return {"name": name, "tag": tag, "date": "2030-01-01", "roles": True, "screen_only": False,
+                "rows": [{"line": i + 2, "size": len(t), "focal": f, "ftimes": [Fraction(x) for x in t],
+                          "ipi": None} for i, (f, t) in enumerate(rows)]}
+
+    # finding 1: the sole non-wearer coda is flagged (its gaps match a wearer row on the other tag)
+    wr = [(1, [6 * k + 0.2 * j for j in range(5)]) for k in range(30)]
+    fl = (0, [100.5 + 0.25 * j for j in range(4)])
+    sheets = [mk("sw900a_Coda_1.xls", "sw900a", wr + [fl]),
+              mk("sw900b_Coda_1.xls", "sw900b", [(1, [500 + 0.25 * j for j in range(4)])])]
+    S = scale_times(sheets)
+    flags = dup_flags(sheets, S, wearer_only=False)
+    shared, echo = screens(sheets, S)
+    cls = clusters(sheets, S)
+    cases, _, _ = build_cases(sheets, cls, flags, S)
+    cov = Cov(sheets, S, shared, echo)
+    build = fast_design(cases, risk_structure(cases), cov)
+    _, O = build(cov.nw_lasts())
+    rng = random.Random(20261221)
+    new = [build(cov.nw_lasts(rotation_shifts(sheets, cls, cov, rng, [0, 1], frozenset(flags))))[1]
+           for _ in range(199)]
+    rng = random.Random(20261221)
+    old = [build(cov.nw_lasts(rotation_shifts(sheets, cls, cov, rng, [0, 1])))[1] for _ in range(199)]
+    check((0, len(wr)) in flags and O == 0 and all(o == 0 for o in new),
+          "flagged non-wearer row held: O_r = O = 0 in every draw")
+    check(any(o > 0 for o in old), "earlier version (flagged row rotated) gives O_r > 0 in %d/199 draws"
+          % sum(o > 0 for o in old))
+    print("SELF-TEST", "OK" if ok else "FAILED")
+    return ok
 
 
 if __name__ == "__main__":

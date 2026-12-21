@@ -47,10 +47,10 @@ only. The earlier version, which did not read them, is kept in the right column.
 | --- | --- | --- |
 | Cases (intervals) / wearer starts (events) | 244 / 234 | 258 / 248 |
 | Starts within 2 s of a non-wearer end (O) | **31** | 31 |
-| Expected under rotation (E_rot) | 58.48 → **O/E_rot 0.53** | 60.87 → 0.51 |
+| Expected under rotation (E_rot) | 58.21 → **O/E_rot 0.53** (before [correction 4](#review-corrections): 58.48 → 0.530) | 60.87 → 0.51 |
 | Expected at equal own elapsed time (E_own) | 39.77 → **O/E_own 0.78** | 42.16 → 0.74 |
 | Hazard ratio for the cue (full model) | **0.676** (profile 95% interval 0.451–0.985, model-based) | 0.640 (0.429–0.929) |
-| Rotation p for HR this low or lower (predicted direction) | **0.006** (499 rotations; p for the opposite direction 0.996) | 0.002 (1.000) |
+| Rotation p for HR this low or lower (predicted direction) | **0.006** (499 rotations; p for the opposite direction 0.996; unchanged by correction 4) | 0.002 (1.000) |
 | Held-out gain, leave one date out | **+0.0072** nats per start (20 May +0.0111, 23 May +0.0024) | +0.0092 (+0.0141, +0.0026) |
 | HR fitted on 20 May alone / 23 May alone | 0.648 / 0.745 | 0.604 / 0.745 |
 | Approximate power at the S19A value HR 0.78 | 0.35 | 0.35 |
@@ -71,7 +71,7 @@ Side by side with the earlier result:
 
 | | 2014–2016 tags (#465) | May 2018 tags (this page) |
 | --- | --- | --- |
-| O/E_rot (raw shortage) | 0.46 | 0.53 (earlier version 0.51) |
+| O/E_rot (raw shortage) | 0.46 | 0.53 (0.5325; before correction 4 0.5301; earlier version 0.51) |
 | O/E_own (after own cycle) | 0.86 | 0.78 (earlier version 0.74) |
 | HR | 0.78 (jackknife 0.63–0.96) | 0.68 (profile 0.45–0.98; earlier version 0.64) |
 | Held-out gain | +0.0014 | +0.0072 (earlier version +0.0092) |
@@ -134,7 +134,7 @@ statistics, so it shows what the frozen rule would have said.
 | Variant | Starts | O / E_own | HR (profile 95%) | Rotation p_lower | Held-out gain (20 May, 23 May) | HR 20 May / 23 May | Frozen rule would give |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Primary (corrected) | 234 | 31 / 39.77 | 0.676 (0.451–0.985) | 0.006 | +0.0072 (+0.0111, +0.0024) | 0.648 / 0.745 | supported |
-| Without sw140b/27 and sw143a/8 (uncertain assignments) | 191 | 25 / 30.17 | 0.702 (0.446–1.069) | 0.008 | +0.0040 (+0.0083, −0.0012) | 0.649 / 0.816 | supported |
+| Without sw140b/27 and sw143a/8 (uncertain assignments) | 191 | 25 / 30.17 | 0.702 (0.446–1.069) | 0.012 (before correction 4: 0.008) | +0.0040 (+0.0083, −0.0012) | 0.649 / 0.816 | supported |
 | IPI-near non-wearer rows removed as cues (89 of 241) | 234 | 20 / 28.63 | 0.551 (0.335–0.869) | 0.006 | +0.0041 (+0.0142, −0.0082) | 0.482 / 0.772 | supported |
 | IPI-near non-wearer rows alone as cues | 234 | 12 / 11.37 | 1.032 (0.557–1.761) | 0.506 | −0.0042 (−0.0030, −0.0056) | 1.310 / 0.817 | evidence gap (E_own < 20) |
 
@@ -223,10 +223,12 @@ The rotation null had one reading difference. The plan says draws go "then
 sheet (sorted)". The scorer draws for the 19 sheets with roles, and the
 checker by default draws for all 27 sheets. The unlabelled sheets have no
 non-wearer rows, so this only changes which random offsets each cluster
-receives. Under the scorer's order the checker gives E_rot 58.48096192 and
+receives. Under the scorer's order the checker gives E_rot 58.21442886 and
 p 0.006 / 0.996, identical to the scorer. Under its own default it gives
-E_rot 58.47, O/E_rot 0.530 and the same p values (earlier version: 60.87 and
-p 0.002 / 1.000 under the scorer's order, 60.99 under the checker's). The
+E_rot 58.17, O/E_rot 0.533 and p 0.008 / 0.994 (before correction 4: 58.47,
+0.530 and p 0.006 / 0.996, both scripts reproduce them with `--rotate-flagged`;
+earlier version: 60.87 and p 0.002 / 1.000 under the scorer's order, 60.99 under
+the checker's). The
 screen-only views draw no rotation in either script. Both are draws of the
 same null, and no gate depends on the difference. The checker read the
 sensitivity window "(0.25, 2] s" as a lag, so the last click falls in
@@ -262,13 +264,35 @@ frozen plan is unchanged; these are recorded here.
    result: removing IPI-near cues gives HR 0.55, inside the range of matched
    random removals, and IPI-near cues alone show no residual.
 
+A second automated review (three findings) followed.
+
+4. **Implementation correction: flagged rows are not rotated.** The frozen
+   rotation shifts "every retained non-wearer row" while "flags ... stay as
+   observed". Both scripts had shifted the 8 duplicate-flagged non-wearer rows
+   with the others (6 of them in clusters with retained cases: sw140a clip 16 and
+   sw140b clip 27). In the observed data such a row can never be a cue: a case
+   whose last 60 s touch it is excluded, and a later one is censored at its first
+   click. Rotated, it could land in an eligible 2 s window, adding null exposure
+   the observed data cannot have and so overstating the shortage. Both scripts now
+   keep flagged rows at their observed positions in every draw (same random draws);
+   new synthetic self-tests show a flagged sole non-wearer coda gives O = O_r = 0
+   in every draw (O_r > 0 in 41 of 199 draws before). `--rotate-flagged`
+   reproduces the earlier null. E_rot fell from 58.48 to 58.21 (O/E_rot 0.530 →
+   0.533); mean rotated β_cue 0.0745 → 0.0748; p_lower stayed 0.006 and p_upper
+   0.996. In the post hoc variants E_rot became 45.89 (was 46.14, p_lower 0.012,
+   was 0.008) without the uncertain sheets, 36.31 (36.37, p 0.006) with IPI-near
+   cues removed, and 22.75 (23.11, p 0.504, was 0.506) with IPI-near cues alone.
+   Observed counts, coefficients, gains, intervals and power are unchanged. **The
+   verdict did not change.**
+
 ## Reproduce
 
 See [experiments/README.md](../../experiments/README.md#may-own-cycle-shortage).
 Every number on this page is printed by
-`python -I experiments/may_own_cycle.py "$D"`, which takes a few minutes. The
-exceptions are the checker's own-order rotation values (E_rot 58.47, O/E_rot 0.530),
-which `experiments/may_own_cycle_check.py` prints.
+`python -I experiments/may_own_cycle.py "$D"`, which takes about 15 minutes. The
+exceptions are the checker's own-order rotation values (E_rot 58.17, O/E_rot 0.533,
+p 0.008 / 0.994), which `experiments/may_own_cycle_check.py` prints, and the
+values before correction 4, which either script prints with `--rotate-flagged`.
 
 ## Next decisive test
 
