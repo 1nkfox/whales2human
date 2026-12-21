@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import math
+import random
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from decimal import Decimal
-from itertools import combinations, pairwise
+from itertools import accumulate, combinations, pairwise
 from pathlib import Path
 from statistics import mean, median
 from typing import NamedTuple
@@ -22,6 +24,7 @@ class Case(NamedTuple):
     count: int
     opposite: bool
     errors: tuple
+    subset: tuple
 
 
 def read(path):
@@ -53,14 +56,24 @@ def pace(bin_rows):
         return math.log(median(gaps)/S)
 
 
-def shared(x, y, strict):
-    lag = sorted(a[0]-b[0] for a in x for b in y if abs(a[0]-b[0]) <= 3*S)
+def collision(x, y):
+    stamps = [r[0] for r in y]
+    lag = []
+    for a in x:
+        t = a[0]
+        lo = bisect_left(stamps, t-3*S)
+        hi = bisect_right(stamps, t+3*S)
+        lag.extend(t-u for u in stamps[lo:hi])
+    lag.sort()
     size = min(len(x), len(y))
-    n = max(3, math.ceil(size/10)) if strict else max(4, math.ceil(size/5))
-    return any(q-p <= 4_000_000 for p, q in zip(lag, lag[n-1:]))
+
+    def found(n):
+        return any(q-p <= 4_000_000 for p, q in zip(lag, lag[n-1:]))
+
+    return found(max(4, math.ceil(size/5))), found(max(3, math.ceil(size/10)))
 
 
-def select(bins, tags, strict, details):
+def select(bins, tags, strict, details, audit=None):
     counts, stops = Counter(), Counter()
     for j in range(0, max(i for i, k in bins if k in tags)+1, 4):
         hist, logs, change, z = {}, {}, {}, {}
@@ -76,7 +89,9 @@ def select(bins, tags, strict, details):
         if len(hist) < 3:
             counts["short"] += 1
             continue
-        if any(shared(x, y, strict) for x, y in combinations(hist.values(), 2)):
+        if audit is not None:
+            audit[j] = hist
+        if any(collision(x, y)[strict] for x, y in combinations(hist.values(), 2)):
             counts["shared"] += 1
             continue
         counts[len(hist)] += 1
@@ -101,7 +116,11 @@ def select(bins, tags, strict, details):
                 print("case", j*10, b, near, far, len(hist), int(opposite),
                       *(hist[k][-1][1] for k in (b, near, far)),
                       others[0][0], others[-1][0], *updates[1:4], target, *forecasts)
-            yield Case(j*10, b, near, far, len(hist), opposite, errors)
+            subset = ()
+            if len(others) == 3:
+                loss = [(pred+.1*change[k]-target)**2 for _, k in others]
+                subset = tuple(mean(v) for v in zip(*combinations(loss, 2)))
+            yield Case(j*10, b, near, far, len(hist), opposite, errors, subset)
     print("blocks", dict(counts), "recipients", dict(stops))
 
 
@@ -115,8 +134,45 @@ def score(label, rows):
     return loss
 
 
+def surrogate(bins, audit, rows):
+    rng = random.Random(792)
+    flags = [[set() for _ in range(99)] for _ in range(2)]
+    actual = [set(), set()]
+    for j, hist in audit.items():
+        observed = [collision(x, y) for x, y in combinations(hist.values(), 2)]
+        for rule in (0, 1):
+            if any(v[rule] for v in observed):
+                actual[rule].add(j*10)
+        for draw in range(99):
+            trains = []
+            for k in sorted(hist):
+                train = []
+                for i in range(j, j+3):
+                    marks = bins[i, k]
+                    gaps = [q[0]-p[0] for p, q in pairwise(marks)]
+                    rng.shuffle(gaps)
+                    train.extend((t,) for t in accumulate(gaps, initial=marks[0][0]))
+                    assert train[-1][0] == marks[-1][0]
+                trains.append(train)
+            hits = [collision(x, y) for x, y in combinations(trains, 2)]
+            for rule in (0, 1):
+                if any(v[rule] for v in hits):
+                    flags[rule][draw].add(j*10)
+    for mode in (0, 1):
+        for label, values in (("excluded", list(map(len, flags[mode]))),
+                              ("overlap", [len(f & actual[mode]) for f in flags[mode]])):
+            print("surrogate", mode, label, len(actual[mode]), min(values), median(values), max(values))
+    changes = defaultdict(list)
+    for r in rows:
+        changes[r.t].append(r.errors[1]-r.errors[2])
+    contrasts = [mean(mean(v) for t, v in changes.items() if t not in f) for f in flags[1]]
+    print("surrogate near minus far", min(contrasts), median(contrasts), max(contrasts),
+          "near wins", sum(c < 0 for c in contrasts))
+
+
 def run(bins, details):
-    rows = list(select(bins, "abcd", False, details))
+    audit = {}
+    rows = list(select(bins, "abcd", False, details, audit))
     score("all", rows)
     score("opposite", [r for r in rows if r.opposite])
     for n in (3, 4):
@@ -128,6 +184,17 @@ def run(bins, details):
         score(f"omit hour {h}", [r for r in rows if r.t//3600 != h])
     score("without d", list(select(bins, "abc", False, False)))
     score("strict", list(select(bins, "abcd", True, False)))
+    four = [r for r in rows if r.count == 4]
+    score("two donors", [r._replace(errors=r.subset) for r in four])
+    for k in CS:
+        score("four B "+k, [r for r in four if r.b == k])
+        score("four omit B "+k, [r for r in four if r.b != k])
+    for h in sorted({r.t//3600 for r in four}):
+        score(f"four hour {h}", [r for r in four if r.t//3600 == h])
+    by_loss = sorted(rows, key=lambda r: r.errors[1]-r.errors[2])
+    for r in (by_loss[0], by_loss[-1]):
+        print("extreme", r.t, r.b, r.near, r.far, r.errors[1], r.errors[2])
+    surrogate(bins, audit, rows)
 
 
 if __name__ == "__main__":
