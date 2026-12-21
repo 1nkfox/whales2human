@@ -149,6 +149,13 @@ The unchanged model was frozen again and scored on the independent S04 May 2018 
 - Keeping the wearer as target, they compared other-voice onsets 0.2 s to under 1 s **before** each candidate time with onsets in the same window **after** it. On 956 starts, the earlier window won by 0.03863 nats per start.
 - **Caution on order.** At a comparison time, an onset in the later window can sit just before that interval's own next wearer start. In their post hoc check (812 targets, both fitted models held fixed), restricting comparison times to those isolated from neighbouring starts moved the earlier window's lead from +0.04315 to −0.00322. A stricter subset did not reverse. Isolation uses future gaps, so it is a sensitivity check only.
 - Their suggested next test: sample comparison times on a fixed clock, without seeing the next start.
+- **Coincident starts** ([@aklto](https://github.com/DenisSergeevitch/whales2human/pull/737), plan frozen before any lag count; [S19A branch](https://github.com/aklto/whales2human/tree/coincident-starts), [S04 branch](https://github.com/aklto/whales2human/tree/coincident-starts-2018)).
+  - Within ±50 ms, where neither start can be a reaction to the other's first click: 52 wearer/other-voice start pairs against 19.8 expected from within-bout rotation (O/E 2.6, p 0.001), above expectation on all 8 dates with enough data.
+  - The excess is symmetric: O/E 1.52 for 50–1000 ms after the other onset and 1.58 for the same span before it.
+  - 17 of the 52 pairs involve an other-voice row that shares a click (≤ 1 ms) with the wearer coda, likely annotation constructs. Without them: 35 vs 17.9.
+  - Against jittering every start by up to ±0.5 s, the centre is not special: 35 vs 33.2 after the shared-click screen. There is no spike at zero and no gap at reaction latencies.
+  - On the May 2018 clips with the rule unchanged: 5 vs 3.50 expected, below their planned minimum, so insufficient. This is consistent with the holdout's lack of a near-coincident excess.
+  - Their reading: within about 0.2 s the excess is not shown to be a reaction to the heard onset; both whales start in the same sub-second windows.
 
 ## What this does and does not show
 
