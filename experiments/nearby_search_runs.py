@@ -1,6 +1,7 @@
 """Can the search-click matches in #429 bracket the 091 crossing in #892?"""
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
+from decimal import Decimal
 from hashlib import file_digest
 from pathlib import Path
 from typing import NamedTuple
@@ -39,15 +40,20 @@ def crossings(root):
 
 
 def clicks(root):
+    depths = {}
     series = {day+letter: [] for day in DATES for letter in "ab"}
     with checked(root, "S429C/clall.txt").open() as f:
         next(f)
         for line in f:
-            _, time, tag, _ = line.split()
+            _, time, tag, z = line.split()
             key = tag.strip('"')
             if key in series:
                 series[key].append(float(time))
-    return {k: np.unique(v) for k, v in series.items()}
+                if key.startswith("sw15_091"):
+                    record = Decimal(time), float(z)
+                    if depths.setdefault((key, float(time)), record) != record:
+                        raise ValueError("inconsistent duplicate time")
+    return {k: np.unique(v) for k, v in series.items()}, depths
 
 
 class Match(NamedTuple):
@@ -121,7 +127,7 @@ def whole_day(rows):
           *np.quantile([m.lag for m in band], [0, .5, 1]),
           "sharing", sum(len(g) for g in overlap if len(g) > 1),
           "components", len(overlap), "stretches", len(groups),
-          "largest", max(map(len, groups)))
+          "sizes", sorted(map(len, groups), reverse=True))
 
 
 def usual(t):
@@ -170,10 +176,54 @@ def compare(rows, target, gap, radius):
           "best weaker side", max(map(min, decoys)))
 
 
+def errors(times, listed, pressure, adjustments, exchange=False):
+    per_tag = []
+    for k in range(2):
+        idx = [int((time + adjustments[k])*10) for time in times[k]]
+        if min(idx) < 0 or max(idx) >= len(pressure[k]):
+            raise ValueError("uncovered time")
+        delta = pressure[k][idx] - listed[1-k if exchange else k]
+        if not np.isfinite(delta).all():
+            raise ValueError("missing depth")
+        per_tag.append(float(np.median(np.abs(delta))))
+    return tuple(per_tag + [sum(per_tag)/2])
+
+
+def local_depth(root, records, a, b, rows):
+    pressure = [loadmat(root / f"S06/sw15_091{k}prh10.mat", squeeze_me=True,
+                        variable_names=["p"])["p"] for k in "ab"]
+    delta = Decimal("11.268")
+    splits = sorted({Decimal(i)/10 for i in range(113)} | {delta, delta/2})
+    groups = stretches([m for m in rows if abs(m.lag-SEARCH) <= 2], 60)
+    for number, group in enumerate(sorted(groups, key=lambda g: min(m.a for m in g)), 1):
+        for length in (9, 1):
+            pairs = set()
+            for m in group:
+                ia, ib = np.searchsorted(a, m.a), np.searchsorted(b, m.b)
+                pairs.update(zip(a[ia:ia+length], b[ib:ib+length]))
+            times, listed = [], []
+            for col, label in zip(zip(*sorted(pairs)), ("091a", "091b")):
+                if len(set(col)) != len(pairs):
+                    raise ValueError("click assignment is not one to one")
+                t, z = zip(*(records["sw15_"+label, v] for v in col))
+                times.append(t)
+                listed.append(np.array(z))
+            inputs = times, listed, pressure
+            base = errors(*inputs, (0, 0))
+            swapped = errors(*inputs, (0, 0), exchange=True)
+            shifted = {x: errors(*inputs, (-x, delta-x)) for x in splits}
+            best = min(splits, key=lambda x: shifted[x][-1])
+            print("stretch", number, "positions", length, "pairs", len(pairs), "best x", best)
+            for name, values in (("own", base), ("exchange", swapped),
+                                 ("B later", shifted[0]), ("A earlier", shifted[delta]),
+                                 ("best", shifted[best])):
+                print(name, *(f"{v:.7f}" for v in values))
+
+
 def main(root):
     target = tuple(crossings(root))
     assert target == (15050.6, 13050.0)
-    raw = clicks(root)
+    raw, records = clicks(root)
     for filtered in (True, False):
         for day in DATES:
             a, b = (raw[day+k] for k in "ab")
@@ -188,6 +238,8 @@ def main(root):
                     for gap, radius in [(60, 3600), (20, 3600), (120, 3600),
                                         (60, 1800), (60, 7200)]:
                         compare(rows, target, gap, radius)
+                    if filtered and not reverse:
+                        local_depth(root, records, a, b, rows)
 
 
 if __name__ == "__main__":

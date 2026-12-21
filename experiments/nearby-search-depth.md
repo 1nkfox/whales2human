@@ -33,3 +33,17 @@ tag, the distant stretch as a comparison, both endpoint splits and
 sensitivity to taking only the first click of each window. These are
 diagnostics on one reused date after recording, with no fitted rule or
 behavioral forecast. No inference about biological senders.
+
+## Can an allocation between grid points rescue the join?
+
+After scoring the 115 allocations, the two local stretches had errors
+.037114 and .038287 m against 6.203700 and 5.176148 m at the best splits.
+Use the same records, positions, medians and 1 m margin. Check a conservative
+bound before making a claim about the continuous range. For every split at
+least one tag moves by 5.634 to 11.268 s. Allow a different shift for every
+click of that tag, minimize its absolute error over every pressure index
+attainable within that interval, then take the median. Give the other tag
+zero error. Half the smaller of these two medians bounds the paired loss
+from below. Require this bound to exceed the observed loss by at least
+1 m on each local stretch. A lower value would leave this check inconclusive.
+No other shift family is covered.
