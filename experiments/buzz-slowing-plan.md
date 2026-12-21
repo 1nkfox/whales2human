@@ -143,3 +143,34 @@ the calf's whole track gave eligible April decisions at 9561–9591 s
 for mark three and none for the other five marks. All three nominal
 sets of possible comparisons agreed. A clean export reproduced the log
 byte for byte with the original pinned inputs.
+
+## The Gulf middle whale at one second
+
+Exploratory after @weals-theater's [#1020](https://github.com/DenisSergeevitch/whales2human/pull/1020)
+and [#996](https://github.com/DenisSergeevitch/whales2human/pull/996).
+I know the Gulf results, the reported coverage and profile name
+sw02_254c. I have seen the schema and no one-second movement scores.
+Can the finer profile reproduce the turn in minute 823 and change
+the four matched pairs after controlling for slowing? It cannot
+recheck the bottom whale's one informative pair. Neither the source
+of a plotted mark nor its arrival is verified.
+
+Use the candidate 10:34 local origin on 11 September 2002. Require
+a finite unbroken second grid and check against the first 5,851
+LATTE samples on C from 11:09:42 at 3 s spacing. In each half
+(split after 2,925 samples) require median absolute depth error
+≤5 m and 90th percentile ≤15 m as for the other tag clocks. Require
+lower median error than both other tracks. Also test the best
+integer clock correction in ±60 s on the first half by median
+absolute error, ties to smallest magnitude then lower correction.
+Report both and abstain for a failed clock. Never optimize on turns.
+
+Use the same grid, eligibility, companion covariates, marks,
+exposure strata, matching and errors as above, replacing only
+the middle recipient with the 1 Hz profile. Score without further
+depth adjustment. Compare eligible decisions, turns and individual
+disagreements with the plotted analysis. Repeat subsampling the
+profile at the plotted times to separate resolution from alignment.
+Keep the requirement for ten informative pairs. Check the labels
+independently from the original timestamps. A clock fit within
+one encounter cannot establish independent replication.
