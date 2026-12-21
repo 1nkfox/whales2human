@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Alternate tags and acceleration
+
+[T-921 plan](motion-context-plan.md) · [Results](../theories/current/motion-context.md)
+
+Under an external D put the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
+at S19A/retag.csv and [S06 v2](../SOURCES.md#s06-depth-and-posture)
+files in S06 using [the original names](translator/sensors.sha256).
+Use all 20 files through 115b, omitting 133a and 134a. Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1 tested. Input SHA-256 checks are automatic.
+
+```sh
+python3 -IB experiments/motion_context.py "$D"
+python3 -IB experiments/motion_context_check.py "$D"
+```
+
+Mean rows give window, date, distinct P and ordered substitution
+counts, then losses with cue, history, training median, substitution
+and mean standardized slope. Expect 137 and 46 windows in the full
+panels and 106 and 40 after restricting P. Alternate radius gives
+.093620 against .093886. Gain rows give mean, central limits, omission
+extremes and winning dates. Worst rows give extra loss, day, tag,
+P/A lines, outcome, augmented and history predictions and substitution
+loss. The check shares the screened windows, builds features separately
+and uses QR and explicit substitutions for 120 date rows. Its post hoc
+lines show clipped cue, history and substitution losses.
