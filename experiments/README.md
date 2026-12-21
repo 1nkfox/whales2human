@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Fifth arrival
+
+[T-513](../theories/current/fifth-arrival.md) checks annotations on
+reused dates, with all links frozen before either fifth mark is read.
+Use Python 3.11+ with the standard library. From the root, put the
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) at
+`DATA/S01/sperm-whale-dialogues.csv` using the pinned Sharma et al.
+revision there. The script verifies [its SHA-256](pair-range.sha256).
+
+```sh
+python3 -I experiments/fifth_arrival.py DATA
+```
+
+Expect 323 prefix links, digest
+`aa0c29073e0c9b87f5cc99d099703eea31385df81435da2b5ee33810b6349e65`.
+The unshifted score is 310/321. Compare 312 by copying A's gap and 16
+by repeating B's gap across the five groups. Both shifts have zero
+links. The output includes each miss, the [additional checks](fifth-arrival-plan.md)
+and two single-excerpt failures on day 133. No manual matching.
