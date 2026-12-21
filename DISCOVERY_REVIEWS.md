@@ -164,4 +164,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
 
+*Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
+
 *Reviewed 2026-12-20 in [#83](https://github.com/DenisSergeevitch/whales2human/pull/83). No discovery changed. The [S07 audit](theories/failed/waveforms.md) found identical audio in parts of 793 of 1,501 files. Keep linked files together in training and test splits. The groups do not establish independent encounters.*
