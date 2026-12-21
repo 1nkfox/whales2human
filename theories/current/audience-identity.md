@@ -73,6 +73,8 @@ Cases are wearer codas, not animals. **1,423 candidate wearer codas** =
 47 not on an EC1 tag + 281 duplicate in target + 315 wearer already
 calling + 67 no recent own coda + 57 feature unknown + 77 duplicate in
 history + **579 retained** (the scorer prints this by tag).
+The 315 "wearer already calling" exclusions are one stretch: the rest of
+the sw061b deployment (see below).
 
 - **Cross-view duplicates:** 457 rows are flagged (a wearer coda with the
   same click count and every gap within 2 ms on another same-day tag,
@@ -84,7 +86,13 @@ history + **579 retained** (the scorer prints this by tag).
   a case if any earlier wearer coda has an end after t0 or an unknown
   end, with no time limit. sw061b has two wearer rows with unknown ends
   (file lines 182 and 396, one with 54 clicks, so only 40 gaps are
-  stored). Every later sw061b coda is therefore excluded. Our first run
+  stored). Every later sw061b coda is therefore excluded. **So the
+  primary sample contains no sw061b case after file line 182 (tag clock
+  7,196 s): all 315 sw061b wearer codas from there to the end of the
+  deployment (25,087 s) are excluded for this reason alone, not because
+  of anything about those codas.** sw061b keeps 74 primary cases, all
+  at or before line 182. (Stated explicitly after review 5,
+  @siriusfreak.) Our first run
   used a 120 s limit that the plan does not state. The independent
   checker found the difference (see [the correction](#correction-after-the-first-run)).
   Both versions are reported. After review, a third reading bounds an
