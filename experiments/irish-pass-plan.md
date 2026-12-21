@@ -114,3 +114,21 @@ and applies the same method to the actual bin mask. It is a geometry
 check only. As a sensitivity to uneven timing, evaluate the same
 frozen lines at the actual target median time after scoring. This
 uses later data and is not the main forecast.
+
+## Primary decision before controls
+
+At 32777109, 108 issues, 78 targets across five B colors and four
+blocks. Own 1.046600° versus paired 1.048456°, loss .001857°.
+Even allowing each of 30 unmarked targets to favor the cue by the
+full size of its change gives at most .049191° saved across all
+issues. This retires the .10° prediction. Keep the promised controls.
+For reproducibility pass the exclusion counter explicitly so the
+same function works when imported. Verify identical primary output.
+
+Additional diagnostic after the loss. Can an observed advantage for
+one color occur in a setting where no animals coordinate? Add a
+common sinusoidal angular measurement offset of amplitude one degree
+to every synthetic bearing, period 300 s with zero phase at time
+zero. This is a hypothetical shared measurement disturbance. Do
+not estimate a real heading change from it. Check once with the
+fixed parameters, including an unfavorable result.

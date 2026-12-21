@@ -89,7 +89,7 @@ class Trial:
         return abs(np.array(v)-self.actual)
 
 
-def trials(tracks, exact_time=False):
+def trials(tracks, exact_time=False, checks=None):
     for j in range(8, 78):
         history, residual, now, audit = {}, {}, {}, Counter()
         for c, obs in tracks.items():
@@ -120,7 +120,8 @@ def trials(tracks, exact_time=False):
             yield Trial(b, a, j, g, now[b], residual[b], .25*residual[a],
                         *(target or (np.nan, np.nan)), bool(target and crowded(tracks, b, j+2)))
         assert sum(audit.values()) == len(tracks)
-        checks.update(audit)
+        if checks is not None:
+            checks.update(audit)
 
 
 def summary(name, events, details=False):
@@ -163,6 +164,6 @@ if __name__ == '__main__':
     report, journal = images(Path(sys.argv[1]))
     checks = Counter()
     tracks = read(report)
-    events = list(trials(tracks))
+    events = list(trials(tracks, checks=checks))
     print('coverage', dict(checks))
     summary('primary', events, True)
