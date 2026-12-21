@@ -24,6 +24,7 @@ class Call(NamedTuple):
     gaps: tuple
     focal: str
     pulse: D | None
+    rec: str
 
 
 def load(path):
@@ -42,7 +43,7 @@ def load(path):
             if len(gaps) != n-1 or not gaps or min(gaps) <= 0:
                 gaps = ()
             series[tag].append(Call(i, day, tag, start, start+D(row['Duration']),
-                                    gaps, row['Focal'], pulse))
+                                    gaps, row['Focal'], pulse, row['REC']))
     return series
 
 
@@ -95,6 +96,9 @@ class Event(NamedTuple):
     first: tuple
     second: tuple
     joint: str
+    lines: tuple
+    recs: tuple
+    pulse_gap: D
 
 
 def events(series, ms, buffer, details):
@@ -131,9 +135,16 @@ def events(series, ms, buffer, details):
             refs = [median(c.pulse for c in history) for history in histories]
             first, second = (vote(c.pulse, refs) for c in (a, b))
             joint = first[0] if first[0] == second[0] and max(first[1], second[1]) <= D('.1') else '-'
+            if '-' in (first[0], second[0]):
+                counts['tie'] += 1
+            elif first[0] != second[0]:
+                counts['disagree'] += 1
+            elif joint == '-':
+                counts['too far'] += 1
             counts['events'] += 1
             counts['clicks'] += len(a.gaps)+1
-            result.append(Event(a.day, truth, first, second, joint))
+            result.append(Event(a.day, truth, first, second, joint, (a.line, b.line),
+                                (a.rec, b.rec), abs(a.pulse-b.pulse)))
             if details:
                 print('event', a.day, a.line, b.line, truth, a.pulse, b.pulse, *refs,
                       first[0], second[0], joint,
@@ -142,9 +153,14 @@ def events(series, ms, buffer, details):
     return result
 
 
-def single(group, side, k):
+def precision(group, side, k, closest=False):
     # Score k strongest non-tied votes. Average uniformly over boundary ties.
-    votes = [(e[side][2], int(e[side][0] == e.credit)) for e in group if e[side][0] != '-']
+    if side == 'both':
+        votes = [(-max(e.first[1], e.second[1]), int(e.joint == e.credit))
+                 for e in group if e.joint != '-']
+    else:
+        votes = [(-e[side][1] if closest else e[side][2], int(e[side][0] == e.credit))
+                 for e in group if e[side][0] != '-']
     cut = sorted(v[0] for v in votes)[-k]
     tied = [hit for strength, hit in votes if strength == cut]
     high = [hit for strength, hit in votes if strength > cut]
@@ -153,6 +169,7 @@ def single(group, side, k):
 
 def report(data, label):
     scores = []
+    print(label, 'credit to decision', dict(Counter(e.credit+e.joint for e in data)))
     for day, batch in groupby(sorted(data, key=lambda e: e.day), key=lambda e: e.day):
         group = list(batch)
         chosen = [e for e in group if e.joint != '-']
@@ -163,7 +180,7 @@ def report(data, label):
         if not k:
             continue
         joint = D(sum(e.joint == e.credit for e in chosen))/k
-        row = (joint, single(group, 2, k), single(group, 3, k),
+        row = (joint, precision(group, 2, k), precision(group, 3, k),
                D(max(base['A'], base['B']))/len(group))
         print('precisions', *map(float, row))
         scores.append(row)
@@ -177,14 +194,50 @@ def report(data, label):
                   *[float(mean(delta[:k]+delta[k+1:])) for k in range(len(scores))])
 
 
+def followup(original, buffered):
+    chosen = [e for e in original if e.joint != '-']
+    for label, sample in [('issued', chosen), ('neither', [e for e in chosen if e.credit == 'N'])]:
+        print(label, len(sample), 'equal and within .001 ms', sum(e.pulse_gap == 0 for e in sample),
+              sum(e.pulse_gap <= D('.001') for e in sample))
+    print('error counts', Counter(e.recs for e in chosen if e.joint != e.credit).most_common())
+    common = {e.lines for e in original} & {e.lines for e in buffered}
+    print('common eligible', len(common))
+    by_day = defaultdict(list)
+    for e in original:
+        by_day[e.day].append(e)
+    values = []
+    for group in by_day.values():
+        k = sum(e.joint != '-' for e in group)
+        if k:
+            values.append([precision(group, i, k, True) for i in (2, 3)])
+    print('primary closest', *[float(mean(c)) for c in zip(*values)])
+    for index in range(2):
+        values = []
+        for day in sorted(by_day):
+            groups = [[e for e in s if e.day == day and e.lines in common]
+                      for s in (original, buffered)]
+            k = min(sum(e.joint != '-' for e in g) for g in groups)
+            if not k:
+                print('no common answers', day)
+                continue
+            g = groups[index]
+            values.append([precision(g, 'both', k)] +
+                          [precision(g, i, k, flag) for flag in [False, True] for i in (2, 3)])
+            print('matched', day, k, *map(float, values[-1]))
+        print('matched means', *[float(mean(c)) for c in zip(*values)])
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('table', type=Path)
     ap.add_argument('--details', action='store_true')
     args = ap.parse_args()
     series = load(args.table)
+    samples = []
     for ms, delay in [(2, 2), (2, 30), (1, 2)]:
         data = events(series, ms, delay, args.details)
+        samples.append(data)
         report(data, 'all')
         if (ms, delay) == (2, 2):
             report([e for e in data if e.credit != 'N'], 'single-credit')
+    followup(samples[0], samples[1])
