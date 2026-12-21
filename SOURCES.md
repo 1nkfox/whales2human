@@ -161,6 +161,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
+| 2026-12-21 | @weals-theater · [#621](https://github.com/DenisSergeevitch/whales2human/pull/621) | [T-621](theories/failed/azores-order.md) | [S340A](#s340a-azores-dive-segments) · Use one-minute buzz counts and movement in adjacent segments, training in 2017–18 and evaluating in 2019. |
 
 ## S01 Dominica dialogues
 
@@ -1081,6 +1082,23 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S340A Azores dive segments
+
+**Sergi Pérez-Jorge, Cláudia Oliveira, Rui Prieto, Irma Cascão, Patrick J. O.
+Miller and Mónica A. Silva** (2024). [Dive metrics of sperm whales collected
+between 2017 and 2019 off the Azores, Portugal](https://doi.org/10.1594/PANGAEA.964726).
+PANGAEA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Collection, click assignment and segment definitions](https://doi.org/10.1186/s40462-023-00393-2),
+Pérez-Jorge, Oliveira, Iglesias Rivas, Prieto, Cascão, Wensveen, Miller
+and Silva (2023). Keep the source ID introduced in
+[#340](https://github.com/DenisSergeevitch/whales2human/pull/340).
+
+[T-621](theories/failed/azores-order.md) uses the UTF-8 text export, SHA-256
+`48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
+Use the 60 s rows, event, specimen and dive keys, published time, buzz
+counts, mean depth and depth and vertical velocity variances. Window
+selection, models and comparisons are ours. No source rows redistributed.
 
 ## Adding credit
 

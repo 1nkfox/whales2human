@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Azores buzz order
+
+[T-621](../theories/failed/azores-order.md) · [plan](azores-order-plan.md)
+· [S340A](../SOURCES.md#s340a-azores-dive-segments). Save the original
+[PANGAEA tab file](https://doi.pangaea.de/10.1594/PANGAEA.964726?format=textfile)
+as `azores.tab` in an external directory D, retaining the comment
+header and UTF-8 encoding. Both scripts check SHA-256. Tested with
+Python 3.14.6 and NumPy 2.5.5. The independent reader adds pandas 3.1.2.
+
+```sh
+python3 -I experiments/azores_order.py "$D/azores.tab"
+python3 -I experiments/azores_order_check.py "$D/azores.tab"
+```
+
+Expect 447 training and 871 evaluation windows. Forward equal-record
+MSE rises from .0064438971 to .0064442708. Backward it rises from
+.0050253472 to .0050267021. Append `--cases` to either command for
+all decisions, forward first. Match by direction and the C text line.
+The primary prints event, line, order flag, target, copy, base, update,
+swapped update and weighted gain. The checker prints line, target and
+the same four predictions. Keep event outputs local. No manual labels.
