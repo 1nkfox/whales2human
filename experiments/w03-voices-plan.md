@@ -38,3 +38,5 @@ Also report, as context:
 ## Already seen
 
 W03's timing, margins and roles are public and have been reanalysed by #36, #43 and #57. #71 printed only that 25 of 26 W03 rows join to S22. It printed no W03 IPI value.
+
+> **Link correction, 2026-12-21** (added after review; the plan text above is unchanged). The source this plan calls S22 is catalogued as [S19A](../SOURCES.md#s19a-retagged-deployment) (same file, SHA-256 `17b37605…`).
