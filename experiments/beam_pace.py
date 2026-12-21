@@ -190,16 +190,20 @@ def aggregate(rows, strict):
 
 def main(cache, sample):
     groups = defaultdict(dict)
+    drifts = defaultdict(set)
     masks = {'cces': 'SM3*.npz', 'bombyx': 'clip*.npz'}
     for path in sorted(cache.glob(masks.get(sample, sample+'.npz'))):
         date = path.stem[10:18] if sample == 'cces' else path.stem
         groups[date][path.stem] = list(measure(path))
+        with np.load(path) as data:
+            drifts[date].add(int(data["drift"]))
     assert sum(map(len, groups.values())) == {'cces': 102, 'bombyx': 2}.get(sample, 1)
     for strict in (0, 1):
         aggregate(groups, strict)
         if sample == 'cces':
+            assert all(len(s) == 1 for s in drifts.values())
             for label, fn in [
-                    ('4', lambda d: d < '20181001'), ('17', lambda d: d >= '20181001'),
+                    ('4', lambda d: drifts[d] == {4}), ('17', lambda d: drifts[d] == {17}),
                     ('new', lambda d: d[4:] in ('0731','0811','0815','0817','1003','1008','1111','1115'))]:
                 print('subset', strict, label)
                 aggregate({d: v for d, v in groups.items() if fn(d)}, strict)

@@ -124,3 +124,16 @@ on each arrival (19 samples on CCES as in #415), dB relative
 to full scale. Check relative lags at native rate with a
 zero-phase 6–18 kHz filter, tolerance 25 µs. No threshold
 selected on a forecast.
+
+## Before the CCES run
+
+BOMBYX clip 1 gave 38 regular histories, zero pairs. Clip 2
+gave 72 scores and one unresolved before the within-click
+test, 56 and one after. Zero A rise warnings in the scoring
+window. Bleik pilot, before and after gave 0, 2 and 4 regular
+histories respectively and no pairs. Keep these coverage
+failures. The downloaded file list shows drift 4 extends into
+October. Correct the unrun CCES subgroup code to use each
+file's drift metadata instead of a calendar split. No change
+to the primary forecast or detector. Do not select a lower
+level rise threshold.
