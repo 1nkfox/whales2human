@@ -71,3 +71,33 @@ Sensor placement, filtering, clock drift and separate stroke detection
 could all produce count differences. Whether a particular summary
 or forecast survives them requires stroke-level annotations or a
 calibration study on additional paired devices.
+
+## How many detections could still agree?
+
+**Post hoc, exploratory.** The primary contradiction was already
+known. A later local screen asked whether 95% of the detections
+could still share event times. Keep only complete bins inside the
+common coverage of [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
+at the released times. This gives 563 bins per tag on 248 and
+1,145 on 250. A match consumes one count on each device and requires
+a positive overlap of their half-open minutes. There is no minimum
+spacing, so a very short overlap can host several matches.
+
+| Pair | Counts a / b | Nearest bins | Maximum pairs M | 2M / total detections |
+| --- | ---: | ---: | ---: | ---: |
+| 248 | 3,102 / 2,723 | 2,580 | 2,580 | 88.58% |
+| 250 | 5,303 / 5,627 | 4,730 | 5,178 | 94.75% |
+
+Pair the earliest two available detections when their bins overlap.
+An earlier bin ending before the other begins cannot match later.
+If an optimum pairs both heads elsewhere, exchanging those two
+partners works because both grids have equal bin length. With only
+one head matched, simply replace its partner. An independent maximum
+flow over overlapping bins agrees.
+
+Holding the selected bins fixed, shifting b by either one second
+raises 248's ceiling to 93.22% by introducing new overlaps. On 250
+it stays 94.75%. Dropping one bin at each end per tag, the best
+ceilings are 93.28% and 94.76%. Both miss 95%. These are permissive
+upper bounds on matching counts. There is no calibration of real
+stroke times, detector accuracy or processing differences here.

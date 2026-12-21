@@ -4247,3 +4247,14 @@ python3 -IB experiments/stroke_clock_check.py "$D/Supplementary_data.Rdata"
 Lower and upper offset bounds are 639 and 260 for 248, 43 and −280
 for 250. The independent linear programs agree on no feasible series
 and 0/18 and 0/38 feasible half-hour blocks.
+
+For the post hoc retention bound reuse the same file and environment.
+
+```sh
+python3 -IB experiments/stroke_retention.py "$D/Supplementary_data.Rdata"
+python3 -IB experiments/stroke_retention_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect maximum matched counts 2,580 and 5,178, rising to 2,715 and
+5,178 with either one-second displacement. Both programs verify the
+input hash. The second uses a separate maximum-flow implementation.
