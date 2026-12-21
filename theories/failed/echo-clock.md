@@ -70,8 +70,9 @@ we checked regular-click depths in a separate file of the same release.
 The two depth products disagree. On 15,522 regular clicks with common
 coverage the median absolute difference at zero was 2.973 m (95th
 percentile 3.147 m). It was 2.949 m rounding to whole seconds and
-5.764 and 5.657 m at the two shifts. One further click lacked coverage
-at a shift. On 487 exact joins to our surface cues the zero median was
+5.764 and 5.657 m at the two shifts. The [replay table](../../experiments/README.md#surface-echo-clock)
+gives both percentiles for all four lookups. One further click lacked
+coverage at a shift. On 487 exact joins to our surface cues the zero median was
 2.925 m. All four checked dives exceeded our 1 m warning level. Dive
 17 had no regular-click times and one NaN placeholder. After the first
 run stopped there we explicitly skipped its regular-depth comparison.
@@ -115,7 +116,10 @@ the delay closest to the previous resolved delay in arrival order. It
 requires prior labels and starts each dive with the most recent click.
 
 A separate scalar replay reproduced the selections, margins and
-deletions. These are correlated annotations on one whale. Reconstructing
+deletions. A second check used interpolation by sample index and
+nearest-neighbor searches on transformed click times. It reproduced
+all four pooled medians and 95th percentiles and the 489 unchanged
+assignments. These are correlated annotations on one whale. Reconstructing
 arrivals from labels cannot test an echo detector. No caller, recipient
 or movement response is identified. To test a clock on a new pair,
 use independently timed transmissions or recorded synchronization

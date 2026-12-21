@@ -4254,5 +4254,19 @@ P="$D/env/bin/python"
 The first surface block should give 503/513 tracks on five dives,
 centered margin 0.849568 m and a failure. The 1480 m/s sensitivity
 passes. Expect 494 depth hits vs 97 most recent and 500 using previous
-labels. Omitting the third eligible dive (17) gives zero clock margin
-on hit fractions. Omit both --details switches for summaries.
+labels. All three clocks choose the same click for 489 of 503 marks,
+including some misses. Omitting the third eligible dive (17) gives
+zero clock margin on hit fractions. Omit both --details switches for
+summaries.
+
+The four `regular pooled` rows use the same 15,522 clicks with depth
+coverage at every lookup time. They pool individual absolute errors
+before taking percentiles. The 487 exact surface joins are a separate
+zero-shift check.
+
+| Lookup time | Median error (m) | 95th percentile (m) |
+| --- | ---: | ---: |
+| Original | 2.973 | 3.147 |
+| Nearest second | 2.949 | 3.328 |
+| −11.27 s | 5.764 | 14.574 |
+| +11.27 s | 5.657 | 15.501 |

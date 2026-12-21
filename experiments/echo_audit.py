@@ -54,7 +54,7 @@ def challenge(i, w, obs, clicks, depth, details):
               (diff > 0).sum(), (diff < 0).sum())
     unchanged = sum(x[0] == x[1] == x[2] for x in chosen)
     print("identical under all clocks", unchanged)
-    return hits.mean(0)
+    return hits.mean(0), unchanged
 
 
 def check(root, details=False):
@@ -65,7 +65,9 @@ def check(root, details=False):
     reg = loadmat(path)["whale"].ravel()
     counts = Counter()
     gains, ranks, geometry = [], [], []
-    regular, linked = [], []
+    regular = {label: [] for label in ("zero", "rounded", "minus", "plus")}
+    linked = []
+    identical = 0
     intervened, sensitivity = [], []
     for i, e, start, p, gap in CLOCK["read"](root):
         if abs(gap) > 1.00001:
@@ -90,10 +92,11 @@ def check(root, details=False):
         ok = np.isfinite(t) & (t > 0) & np.isfinite(z)
         cover = ok & np.isfinite(err).all(axis=0)
         print("dive, regular, valid, common", i, len(t), ok.sum(), cover.sum())
-        for label, a in zip(("zero", "rounded", "minus", "plus"), err):
+        for label, a in zip(regular, err, strict=True):
             if cover.any():
-                print(label, "median p95", *np.percentile(a[cover], [50, 95]).round(6))
-        regular.extend(err[0, cover])
+                errors = a[cover]
+                regular[label].extend(errors)
+                print(label, "median p95", *np.percentile(errors, [50, 95]).round(6))
         unique, index, n = np.unique(t, return_index=True, return_counts=True)
         lookup = {u: err[0, k] for u, k, m in zip(unique, index, n)
                   if m == 1 and ok[k] and np.isfinite(err[0, k])}
@@ -102,7 +105,9 @@ def check(root, details=False):
         clicks = clicks[np.isfinite(clicks)]
         dep = depth(clicks)
         obs = {j: (cue, delay) for j, cue, delay in points}
-        sensitivity.append(challenge(i, w, obs, clicks, depth, details))
+        rates, unchanged = challenge(i, w, obs, clicks, depth, details)
+        sensitivity.append(rates)
+        identical += unchanged
         local, rank = Counter(), Counter()
         examples = {}
         for j, _ in w:
@@ -141,8 +146,10 @@ def check(root, details=False):
     if len(gains) != 5 or counts["n"] != 503:
         raise ValueError("First-knot panel changed")
     omitted = [np.delete(gains, j).mean() for j in range(len(gains))]
-    for label, group in (("regular", regular), ("surface", linked)):
-        print(label, "pooled zero, n median p95", len(group), *np.percentile(group, [50, 95]))
+    for label, group in regular.items():
+        print("regular pooled", label + ", n median p95", len(group), *np.percentile(group, [50, 95]))
+    print("surface pooled zero, n median p95", len(linked), *np.percentile(linked, [50, 95]))
+    print("pooled identical under all clocks", identical, "of", counts["n"])
     print("total", dict(counts), "lookup support", 2*counts["linked"] >= counts["n"])
     print("geometry minus recent, omissions", np.mean(gains), *omitted)
     for drop in [None, *range(len(gains))]:
