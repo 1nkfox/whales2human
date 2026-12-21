@@ -89,3 +89,9 @@ exposure. For the deletion, remove the recording contributing most
 comparable hits per panel, ties alphabetical. Report dates with no
 comparisons. One-sided sign flips use date mean savings. The primary
 test has no role or timing fit. Run development before later dates.
+
+The first reader at c42738ec stopped before any scores. S19A line
+396 declares 54 clicks but the table ends at ICI40. Read at most
+the available columns and flag this incomplete call. It stays in
+order as a blocked B start. Also flag every nonpositive series as
+planned. Use the stored prefix for screening only.

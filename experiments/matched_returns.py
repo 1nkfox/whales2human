@@ -50,8 +50,8 @@ def inputs(root, panel):
                 if (d < CUT) != (panel == 'early'):
                     continue
                 n = int(r['nClicks'])
-                gaps = [ns(r[f'ICI{j}']) for j in range(1, n)]
-                ok = n >= 2 and min(gaps)>0 and r['Focal'] in ('1.0', '0.0')
+                gaps = [ns(r[f'ICI{j}']) for j in range(1, min(n, 41))]
+                ok = 2 <= n <= 41 and min(gaps)>0 and r['Focal'] in ('1.0', '0.0')
                 t = list(accumulate(gaps, initial=ns(r['TsTo'])))
                 data[d].append(Call(r['Tag'], r['REC'], i, r['Focal']=='1.0', t, gaps, not ok))
     else:
