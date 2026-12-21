@@ -351,9 +351,146 @@ def prior_votes(root, cases, tracks, shifts, by_id, manifest, details):
                                     vote=int((n >= 3) == test.away)))
     for key, cnt in sorted(totals.items()):
         print("hits", key, cnt["scored"], cnt["sound"], cnt["speed"], cnt["vote"])
+    return library
 
 
-def run(root, details):
+def clock_indices(first, fifth, low, high):
+    """Partition a closed offset interval at both floor clocks and each round tie."""
+    cuts = {low, high}
+    for t in (first, fifth, first+STEP//2):
+        begin = (t+low)//STEP+1
+        end = (t+high)//STEP
+        cuts.update(k*STEP-t for k in range(begin, end+1))
+    edges = sorted(cuts)
+    points = cuts | {(x+y)//2 for x, y in zip(edges, edges[1:])}
+    # All marks and shifts have much coarser resolution than one nanosecond.
+    if any(y-x < 2 for x, y in zip(edges, edges[1:])):
+        raise ValueError("Cannot represent open interval")
+    return sorted({((first+d)//STEP, (fifth+d)//STEP, round((first+d)/STEP)-10)
+                   for d in points})
+
+
+def clock_check(calls, tracks, shifts, blocks, updated, cases, library, details):
+    a, b, c = "078a", "078b", "078c"
+    step_at = 163464*STEP
+    low, center, high = shifts[c, a]
+    target, = [r for r in calls[c] if r.line == 1532]
+    if any(blocks[t] for t in (a, b, c)) or any(b in pair for pair in shifts):
+        raise ValueError("Revisit March 19 duplicate blocks or 078b support")
+    # The original clock uses equal lengths. The two witness screens do not.
+    candidates = []
+    for x, y in product(calls[a], calls[c]):
+        if min(len(x.gaps), len(y.gaps)) < 4:
+            continue
+        delta = max(abs(u-v) for u, v in zip(x.gaps[:4], y.gaps[:4]))
+        if delta < TOL:
+            offset = x.time[0]-y.time[0]
+            flags = (int(len(x.gaps) == len(y.gaps)),
+                     int(min(x.gaps[:4]+y.gaps[:4]) > 0),
+                     int(min(x.gaps[:4]+y.gaps[:4]) > 0 and delta < TOL//2))
+            if round(offset/SECOND) == round(center/SECOND):
+                print("anchor", x.line, y.line, y.time[0], offset, *flags)
+                if y.time[4] >= step_at:
+                    raise ValueError("Calibrate the two sides separately")
+            if y == target and flags[1]:
+                candidates.append(offset)
+    print("matches", len(candidates),
+          sum(low+9*SECOND-SECOND//2 <= d <= high+17*SECOND+SECOND//2 for d in candidates))
+
+    # #325's within-tag screens and #211's library are unchanged when coda
+    # and sensor time omit the same seconds. Check their support explicitly.
+    selected = []
+    for tag in (a, b, c):
+        screen = Counter(updated[r.line] for r in calls[tag] if r.line in updated)
+        print("local-screen", tag, sum(screen.values()), *sorted(f"{k}:{v}" for k, v in screen.items()))
+        for r in calls[tag]:
+            if r.line not in updated:
+                continue
+            j = r.time[4]//STEP
+            start = tracks[tag].excursion(j)
+            if tag == c and min(start, r.time[0]//STEP-104) <= step_at//STEP <= j+12050:
+                raise ValueError(f"Unknown history or coverage at {r.line}")
+            if updated[r.line] == "ok":
+                selected.append(r)
+    if any(r.tag == c for r in library):
+        raise ValueError("Check local reference clock")
+    days = sorted({r.tag[:3] for r in library if r.tag[:3] != "078"})
+    t = tracks[a]
+
+    def score(i, j, k):
+        if t.status(i, j) != "ok":
+            raise ValueError("Lost target coverage or eligibility")
+        z = Trip(a, target.line, t.earlier(k), t.away(j))
+        prior = t.prior(i)
+        if not z.x or prior[0] < 0:
+            raise ValueError("Missing prior")
+        n, _, peers, _ = nearest(z, library)
+        votes = [nearest(z, [r for r in library if r.tag[:3] != day])[0] for day in days]
+        return (t.excursion(j), z.away, *prior[:3], n, *votes, peers,
+                *prior[4:7], f"{t.depth[k]:.6f}")
+
+    # Every retained non-March-19 case uses only clocks unaffected by this step.
+    rest = Counter()
+    for r, tag, i, j in cases:
+        if r == target:
+            continue
+        track = tracks[tag]
+        k = round((r.time[0]+shifts[r.tag, tag][1])/STEP)-10
+        z = Trip(tag, r.line, track.earlier(k), track.away(j))
+        n = nearest(z, library)[0]
+        rest.update(total=1, sound=int(r.fast() == z.away),
+                    speed=int((track.speed[i-10] >= .9) == z.away), vote=int((n >= 3) == z.away))
+    print("unchanged", *(rest[k] for k in ("total", "sound", "speed", "vote")))
+    print("omit-order", *days)
+    first, fifth = target.time[0], target.time[4]
+    records = {}
+    for indices in clock_indices(first, fifth, low+9*SECOND, high+17*SECOND):
+        records[indices] = score(*indices)
+        if details:
+            print("joint-index", *indices, *records[indices])
+    profiles = set()
+    example = 1123*SECOND//100
+    for gap in [0, *range(90*STEP, 171*STEP, STEP), example]:
+        statuses = []
+        for r in selected:
+            for dest in (a, b, c):
+                if dest == r.tag:
+                    continue
+                reason = "no-clock"
+                if (r.tag, dest) in shifts:
+                    base = shifts[r.tag, dest][1]
+                    if dest == c:
+                        if r.time[0]+base < step_at+gap and r.time[4]+base >= step_at:
+                            raise ValueError("Projection inside the missing interval")
+                        base -= gap if r.time[0]+base >= step_at+gap else 0
+                    elif r.time[0] >= step_at:
+                        base += gap
+                    i, j = ((r.time[m]+base)//STEP for m in (0, 4))
+                    if dest == c and i-104 <= step_at//STEP <= j+12050:
+                        raise ValueError("Unknown recipient coverage")
+                    reason = tracks[dest].status(i, j)
+                    if reason == "ok":
+                        reason += ":"+str(tracks[dest].excursion(j))
+                statuses.append(f"{r.line}:{dest}:{reason}")
+        profiles.add(tuple(statuses))
+        indices = ((first+center+gap)//STEP, (fifth+center+gap)//STEP,
+                   round((first+center+gap)/STEP)-10)
+        result = records[indices] if gap else score(*indices)
+        if details or gap in (0, 9*SECOND, 17*SECOND, example):
+            print("duration", gap, *indices, *result)
+    for profile in sorted(profiles):
+        print("recipient-screen", *profile)
+    print("states", len(records), *(len(set(v)) for v in zip(*records)), len(profiles))
+    for name, col in zip(("trip", "away", "speed", "rapid", "tilted", "votes", *days),
+                         zip(*records.values())):
+        print("bounds", name, min(col), max(col))
+    for name, col in zip(("depth", "descent", "pitch", "vote-depth"),
+                         list(zip(*records.values()))[-4:]):
+        print("bounds", name, min(map(float, col)), max(map(float, col)))
+    print("rankings", *sorted({r[-5] for r in records.values()}))
+
+
+def run(root, details, clock=False):
     calls, conflict = read_calls(root)
     blocked, blocks = duplicate_times(calls)
     groups = [[d[:3]+s for s in d[3:]] for d in PAIRS]
@@ -422,12 +559,14 @@ def run(root, details):
                 ("119", 0): 1, ("078", 1): 1, ("090", 1): 4, ("090", 0): 3, ("091", 1): 3}):
         raise ValueError("Check #325 dates or predictions")
     shared_trips(cases, tracks, reference)
-    prior_votes(root, cases, tracks, shifts, by_id, manifest, details)
+    library = prior_votes(root, cases, tracks, shifts, by_id, manifest, details)
+    if clock:
+        clock_check(calls, tracks, shifts, blocks, updated, cases, library, details)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
-    args = parser.parse_args()
-    run(args.root, args.details)
+    parser.add_argument("--clock", action="store_true", help="Stress the 078c time break")
+    run(**vars(parser.parse_args()))

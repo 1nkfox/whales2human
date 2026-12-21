@@ -7,6 +7,12 @@ beyond its examples: the deepest reference was at 330 m, the two
 animals at 588.72 and 889.45 m on the vote clock. Remove one training
 date and the second forecast fails.
 
+**Clock update, 2026-12-21.** Those depths use the original
+alignment. Allowing for [missing time on 078c](#missing-time-on-078c)
+puts the first animal at **594.10–598.71 m** on the vote clock.
+The same five neighbors still predict a long trip. The alignment
+after the break has no direct anchor in these calls.
+
 This is an exploratory check for [T01](../theories/current/dive-intention.md).
 [@Takexito's #325](https://github.com/Takexito/whales2human/blob/3bf900273d24959b17ad00bed23e7559fd2873dc/theories/failed/paired-stay.md)
 predicted that the wearer of tag B would stay below the top 10 m
@@ -146,6 +152,60 @@ the caller. A test of departure still needs independently timed
 arrivals on new dates with both tempos and comparable shallow
 recipients before movement begins.
 
+## Missing time on 078c
+
+After the original result, [#429](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7917633514)
+reported a 9–17 s gap at about 16,346 s on 19 March 2015. The
+[follow-up plan](stay-clock-plan.md) (`a68dbe11`) asks whether the
+gap changes the comparison. On 1 April we keep the unshifted
+local coda times: #429 reports that the 091a sensor and coda
+records both skip the same time. Its separate click file retains it.
+
+**The March clock comes from the beginning of the deployment.**
+All ten equal-length matches and all eleven prefix matches, at
+both tolerances, fall between 721.41 and 874.61 s on 078c.
+Row 1532 begins at 21,209.0353 s. There is no matching four-gap
+prefix on 078a even without restricting the time difference.
+Projection is conditional on the coda clock skipping the same
+time as 078c pressure and on the early offset otherwise holding.
+Neither drift nor travel time is bounded by the early offsets.
+
+For 1532 add **2,466.8232–2,466.8862 s plus 9–17 s** to the
+078c times to read 078a. Keep local times fixed on each tag.
+Check the entire interval, splitting it wherever the first or
+fifth mark reaches a sample time or the first mark reaches a
+half sample. Include the boundaries with ties to even. This gives
+82 onset indices, 81 fifth indices and 81 vote indices, in **242
+attainable triples**. These are possible readings of one case.
+
+| 078a at row 1532 | Original median offset | Across corrected offsets |
+| --- | ---: | ---: |
+| Depth one second before onset, m | 588.69 | 594.00–598.71 |
+| Descent then, m/s | 0.376 | 0.569–0.661 |
+| Pitch then, degrees | −22.88 | −30.78 to −21.60 |
+| Stay votes, all other dates | 5 | 5 |
+| Stay votes without 2 March | 4 | 4–5 |
+
+These depths use #325's floor index. The earlier summary uses
+#211's rounded index. No speed warning and a pitch warning in
+every case. Row 1532 stayed on the same 078a trip (start index
+232135), stayed down and retained the same five neighbors in
+order. Dropping each training date still left a majority in
+all 1,452 checks. The miss at 2061 without 2 March stands.
+
+**Selection.** All 97 revised March 19 caller screens are local:
+14 conflicts, 36 shallow, 40 repeats and seven selected. No
+duplicate credit blocks on these tags. No 078c history used here
+or follow-up crosses the break. The 34 reference rows include
+no 078c. At the median offset, the original and 82 gap scenarios
+(9–17 s by 0.1 s, plus 11.23 s as an illustration) give identical
+recipient screens. Of 14 candidates nine lack a clock, one lacks
+coverage and three are shallow. The only survivor is 1532.
+The other eleven trials are on other dates. Both predictions
+held: sound and the movement vote remain at 12/12 versus 10/12
+for speed, and no training-date deletion reverses 1532. The
+timing of any sound at the second whale remains unknown.
+
 ## Reproduce
 
 @aumkara with OpenAI GPT-6.3 Astra. [Plan](stay-witness-plan.md)
@@ -169,6 +229,7 @@ license assumed. Tested with Python 3.14.11, NumPy 2.4.4 and SciPy 1.17.1.
 
 ```sh
 python3 -I experiments/stay_witness.py "$D" --details
+python3 -I experiments/stay_witness.py "$D" --details --clock
 ```
 
 1. `screen`: 665 candidate wearer calls with five or more marks.
@@ -210,3 +271,13 @@ on 665 caller and 38 recipient screens, all clock bins, 27 timing
 checks, 34 reference votes, 12 peer rankings and 75 deletions. It
 checks the calculation on the same recordings. No new encounter
 or independent acoustic assignment was obtained.
+
+`--clock` appends the March 19 check. The first attempted invocation
+returned only the original 987 lines because the parser did not
+forward the flag. After fixing the call, the full output has 1,348
+lines including `states 242 82 81 81 1`. For `joint-index`, read
+first, fifth and vote indices, preceding visit end, away, speed
+decision, two warnings, full vote, six votes in `omit-order`, peers,
+depth, descent, pitch and vote depth. `duration` adds the gap in
+nanoseconds. An independent recount intersected the three sampling
+intervals for each possible triple and checked all 361 added lines.
