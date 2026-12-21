@@ -73,3 +73,36 @@ not animals. No SegmentWhale. Use all prior openings except
 the current A pair for pace. Do not promote results on these data.
 Keep recordings whole, no model fitting. Document decisions on
 boundaries before running. Report even complete failure.
+
+## Details before scoring
+
+[#448](https://github.com/DenisSergeevitch/whales2human/pull/448).
+Use the same 30 s lookback from B1 throughout. Reject unknown roles,
+incomplete calls, disputed wearers and overlapping B histories in
+that window including one extending through B1. Same exact REC
+and first alphabetical wearer tag per date in S19A. Use the first
+n−1 positive gaps of the 40 and check duration within 100 ns.
+Cross-tag disputed means a B on another tag on that day with the
+same count and all gaps within 2 ms or first three within 1 ms.
+In May omit sheets with missing roles and 140b 27 and 143a 8.
+A 2 ms tie at B1 with a prior click or simultaneous start excludes.
+At B2 a cross-sequence click within 2 ms is an audit flag only.
+Also flag near copies, first intervals within 2 ms of one another.
+No restriction on A3 or subsequent series at issue. Use all valid
+complete anonymous openings with second click strictly before B1
+for anonymous history, not requiring their ends or nonoverlap.
+Anonymous controls have no separate previous A. In the tagged
+panels add only the latest-by-onset older A interval if already
+completed by B1 and still feasible at e. Pool all strictly feasible
+gaps (>e). Empty pool falls back to Hold. The anonymous files
+use the same 30 s limit and lone-mark screen counting all voices.
+
+Use nanosecond clocks, then errors in ms. Rotate for each panel
+separately in lexical record order then B time, with offsets
+drawn by NumPy default_rng. Compare sums with 1e−7 ms tolerance.
+Leave-one-out median lead only on records with ≥2 scored cases,
+whether or not leads differ. Apply the same mean absolute error
+to all. Test the four clicks in May as in #439. Each peak of the
+absolute sample difference within 2 ms must beat ±20, 40 and 60 ms
+controls. Compare reported IPI differences ≥.2 ms. Use only after
+forecasting. No sound check assigns the callers. Record all panels.
