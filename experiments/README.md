@@ -4229,3 +4229,14 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Feeding buzzes at similar depths
+
+[T-442 report](../theories/failed/buzz-layer.md) · [Plan](buzz-layer/plan.md)
+· [Downloads, commands and exclusions](buzz-layer/README.md).
+Run [score.py](buzz-layer/score.py) and [check.py](buzz-layer/check.py)
+with uv on [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S148M](../SOURCES.md#s148m-norwegian-minute-records). Expect 314/1,097
+and 99/584 B starts. Both comparisons retire the rule. The two methods
+agree on maximum savings of .00270539 and .00088920 for the fixed
+probabilities and nonincreasing depth weights in [0,1].

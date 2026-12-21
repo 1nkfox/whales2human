@@ -8,6 +8,7 @@ import hashlib
 import sys
 import warnings
 from bisect import bisect_left
+from io import StringIO
 from itertools import permutations
 from pathlib import Path
 
@@ -139,6 +140,35 @@ def bound(panel):
     return total
 
 
+def subset(name, rows):
+    losses = rows[["history", "p", "cue"]].sub(rows.y, axis=0).pow(2)
+    avg = losses.groupby(rows.pair).mean().mean()
+    print(
+        name,
+        len(rows),
+        "rows",
+        int(rows.y.sum()),
+        "starts",
+        " ".join(f"{k}={v:.8f}" for k, v in avg.items()),
+        f"saved={avg.p - avg.cue:+.8f}",
+    )
+
+
+def coverage(primary, earlier, main, early):
+    initial = set()
+    for _, tag in main.groupby("ind", observed=True):
+        use = tag.sort_values("datetime").use
+        starts = use & ~use.shift(fill_value=False)
+        initial.update(use.index[use & (starts.cumsum() == 1)])
+    subset("First baseline runs", primary[primary.ar.isin(initial) & primary.br.isin(initial)])
+
+    prior = early.sort_values("datetime").groupby("Tag_ID").BUZZ_prop.shift()
+    values = prior.loc[earlier.br].to_numpy(float)
+    clean = earlier[values == 0]
+    print("Previous B minute", "with buzz time", sum(values > 0), "unknown", sum(np.isnan(values)))
+    subset("No recorded buzz time", clean)
+
+
 def verify(folder, output):
     study = source(
         folder / "Supplementary_data.Rdata",
@@ -182,7 +212,10 @@ def verify(folder, output):
     f["reverse"] = f.p - change * 50 / (100 + f.gap)
     f["saved"] = (f.cue - f.p) * (2 * f.y - f.cue - f.p)
 
-    ledger = pd.read_csv(output, sep=" ")
+    lines = Path(output).read_text().splitlines()
+    header = next(line for line in lines if line.startswith("row pair "))
+    rows = [line[4:] for line in lines if line.startswith("row ") and line != header]
+    ledger = pd.read_csv(StringIO("\n".join([header[4:], *rows])), sep=" ")
     checked = f.merge(ledger, on=keys, validate="one_to_one", suffixes=("", "_reported"))
     assert len(checked) == len(f) == len(ledger)
     for col in ledger.columns.drop(keys):
@@ -194,6 +227,7 @@ def verify(folder, output):
             f"Verified {len(panel)} rows, {int(panel.y.sum())} starts, "
             f"saving {saved:+.8f}, ceiling {bound(panel):.8f}"
         )
+    coverage(f[primary], f[~primary], main, early)
 
 
 if __name__ == "__main__":

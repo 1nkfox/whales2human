@@ -155,3 +155,8 @@ or missing BUZZ_prop in B's previous minute despite no new start.
 On S160W retain only forecasts within both tags' first uninterrupted
 baseline runs, since the full mask admits later observations. Report the
 same scores without refitting. Neither check changes the decision.
+
+[Coverage checks fixed here](https://github.com/gulldan/whales2human/commit/e387e33fa3e4cda101a62cec6b2888537c4113d8).
+The first 2019 baseline runs gave +.001094 on 697 rows but still lost
+to B alone. Earlier, 24 of 584 prior minutes had some buzz time, none
+unknown. The remaining 560 gave −.000044. The original rule stays retired.
