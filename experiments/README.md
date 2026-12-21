@@ -4229,3 +4229,37 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Rubato pull
+
+[T-PRNUM](../theories/failed/rubato-pull.md) tests the [frozen plan and Revision 1](rubato-plan.md).
+It reads Assayag et al.'s retagged table ([S19A](../SOURCES.md#s19a-retagged-deployment)),
+downloaded as in [One-minute departures](#one-minute-departures) to
+`$D/S14/`, and checks its SHA-256 before parsing. Standard library only
+for the scorer; the independent recount needs NumPy. Tested with Python
+3.13.18 and NumPy 2.5.3.
+
+```sh
+F=dswp-2014-2016-retagged-maor-2025.csv
+python3 -I experiments/rubato.py --self-check
+python3 -I experiments/rubato.py "$D/S14/$F"
+python3 -I experiments/rubato.py "$D/S14/$F" --details
+python3 -I experiments/rubato_check.py "$D/S14/$F"
+```
+
+The self-check prints Δβ −0.168 (drift), +0.429 (mutual copying) and
++0.375 (both) on synthetic tags. The primary run prints **164**
+development opportunities on five views, joint βP 0.0508, βF 0.0894,
+**Δβ −0.0386**, βP alone 0.1299, mean distances **0.1200 / 0.1211 s**,
+date-mean MSE history .002812, cue .002914, control .002954 and
+`VERDICT: retire: shared situation suffices`; the later dates give 28
+opportunities and `inconclusive`. Bootstrap intervals use 4,000 date
+draws with seed 20261221 (a few draws with too few rows are skipped and
+counted). `--details` lists every opportunity with CSV rows of b0, b1, a1
+and a2 (header = row 1), y, xP, xF and the listener's trend. The recount
+reimplements selection with NumPy arrays and should print the same 164,
+slopes and distances, plus 84/164 closer to the heard cue and sign
+agreement 83 versus 84. Its drop-one-date fits use type means from all
+164 opportunities, so its without-061b Δβ (0.2944) differs slightly from
+the scorer's (0.3000), which refits type means on the subset. No manual
+steps.
