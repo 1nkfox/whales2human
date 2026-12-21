@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-569 · Reversed overlap](reciprocal.md) | Adding prior overlap raised Brier error from 0.202864 to 0.204051. | Hold out dates and verify both callers independently. |
 | [F01 · A fast repeat brings the other whale in](rapid-invitation.md) | Similar break rates after ordinary clicks. One apparent reply reached another buoy before the proposed cue. | Verify arrival order and compare the other whale's own pace. |
 | [F02 · A change of call initiates a dive](descent-command.md) | In two compelling examples the listener had already tilted downward. | Look for earlier cues and measure posture as well as depth. |
 | [T-386 · First voice change](first-voice.md) | The reversal lost on 45 separate histories. No later recording had both categories. | Count each prior turn once and check for calls already in progress. |
