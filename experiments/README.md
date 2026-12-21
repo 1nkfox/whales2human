@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Role history and horizon
+
+[T-935 plan](role-horizon-plan.md) · [Report](../theories/current/role-horizon.md)
+
+Use Python 3.14 and NumPy 2.5.5. Save
+[S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S58B/codasp.csv and S58B/codamd.csv](../SOURCES.md#s58b-spectral-labels)
+and [S182C/clickspec.csv](../SOURCES.md#s182c-click-spectra)
+in an external directory D. Main reader checks all four SHA-256 values.
+No manual inputs.
+
+```sh
+python3 -IB experiments/role_horizon.py "$D"
+python3 -IB experiments/role_horizon_check.py "$D"
+```
+
+Pulse windows count intervening marks, P to A onset separation
+over 30 s and A to B onset separation over 30 s as three flags.
+Expect 99 consecutive triples and 271 in the expansion, with 172
+intervening cases. Spectral panels each score the same 198 triples.
+Summaries give cases, days, varying dates, nonmodal cues, events,
+history, augmented, constant, substitute and optional zero losses,
+slope and decision. Gains give reference minus augmented means, 95%
+date intervals, omission ranges and wins. Misses show maximum excess
+over constant, date, S19A lines, outcome and losses in the same order.
+Decision rows show original, expanded and overall broad status. The
+checker prints expansion flag, key, nonreuse flag, cases, number of
+date losses and maximum discrepancy. Expect 32 rows and 1,440 losses
+agreeing within 1e−9.
