@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @weals-theater · [#892](https://github.com/DenisSergeevitch/whales2human/pull/892) | [T-577](theories/failed/own-return-clock.md) | Reuse [S892R](#s892r-individual-clocks) for the return pairs in [#577](https://github.com/DenisSergeevitch/whales2human/pull/577) and the April offset from #429. Isojunno and Wensveen et al. S148M/S160W depth and eligibility, Jacobs et al. S06 pressure and Assayag et al. S19A clock anchors. Compare elapsed times and previous intervals. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1081,6 +1082,34 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S892R Individual clocks
+
+@weals-theater, [earlier arrival in #577](https://github.com/weals-theater/whales2human/tree/3d73b971fe6f353071a0b631e02c9fcc6dbecd5a/experiments)
+(2026), MIT for project code. Use the two selectors and data manifest at this revision.
+[Replay and file pins](experiments/README.md#individual-return-clocks).
+Reuse the following records under their original terms.
+
+- Saana Isojunno and the 2005 and 3S field teams [S148M](#s148m-norwegian-minute-records),
+  and Paul Wensveen et al. [S160W](#s160w-norway-2019-paired-tags). Use tag, UTC, baseline,
+  depth_first and availability of nBUZZ or BUZZ_pres for #577 eligibility. Credit
+  Teloni et al. [S95T](#s95t-norway-deployment-clocks), Lam et al.
+  [S101T](#s101t-paired-tag-times) and Kvadsheim et al. [S164F](#s164f-double-deployments)
+  for deployment identities, timing and cutoffs. Keep the exclusions of
+  [#553](https://github.com/DenisSergeevitch/whales2human/pull/553).
+- Ellen Jacobs et al. [S06](#s06-depth-and-posture), ten p and fs series.
+  DSWP recordings and Maor Assayag et al. [S19A](#s19a-retagged-deployment),
+  Tag, TsTo, nClicks and click gaps for whole-day offsets following
+  [#244](https://github.com/DenisSergeevitch/whales2human/pull/244).
+  Apply the [#297](theories/current/pair-range.md) end restrictions.
+- @lazarevtill, [April clock comparison in #429](https://github.com/DenisSergeevitch/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click.py#L15-L24)
+  (2026), project MIT. Use only the reported 2011.47 s A-minus-B alternative.
+  Credit Tiago A. Marques et al., Shane Gero, DSWP and the DTAG teams for the
+  [underlying click records](https://github.com/DenisSergeevitch/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+  No separate license identified for those records. No click table needed here.
+
+We derived the [pair comparisons](theories/failed/own-return-clock.md).
+No original records redistributed.
 
 ## Adding credit
 

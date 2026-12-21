@@ -53,7 +53,7 @@ def history(times, depths, returns):
 
 def norway(ref, data, limit):
     # Only the seven predeclared groups. Do not enter the Gulf reader.
-    for g, tracks in islice(data, 7):
+    for g, tracks in data:
         visits = {}
         for tag, s in tracks.items():
             times = s.ticks * (SECOND//10)
@@ -182,6 +182,32 @@ def report(title, pairs, details):
         scores(selected, True)
 
 
+def april(ref, native, details):
+    """Across the 091 alternative alignment from #429, find all changes in order."""
+    (tags, offset, raw), = [r for r in native if r[0][0] == "091a"]
+    lo, hi, step = -offset, 2_011_470_000, SECOND//10
+    assert lo == 2_000_202_000 and all(raw[k][1] == step for k in tags)
+    edges = [lo, *range((lo//step+1)*step, hi, step), hi]
+    probes = sorted(edges+[(x+y)//2 for x, y in zip(edges, edges[1:])])
+    print("091 probes", len(probes), "A minus B in microseconds")
+    a = ref["view"](raw[tags[0]], 0, False)
+    previous = None
+    last = None
+    for dt in probes:
+        views = a, ref["view"](raw[tags[1]], -dt, False)
+        verdicts = {}
+        for now, idx in ref["pairs"](views, 10):
+            key = tuple(i[1] for i in idx)
+            verdicts[key] = ref["case"](views, now, idx)[0][3]
+        if previous is not None and verdicts != previous:
+            print("last probe", last, previous)
+        if verdicts != previous or dt == hi:
+            print("boundary" if dt in edges else "interior", dt, verdicts)
+        previous, last = verdicts, dt
+    revised = [(ids, -hi if ids == tags else off, records) for ids, off, records in native]
+    report("Dominica 10 alternate 091", dominica(ref, revised, 10, 0), details)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -200,6 +226,7 @@ def main():
         report(f"Norway {limit}", norway(nor, tracks, limit), args.details)
         for shift in ([0, -1, 1] if limit == 10 else [0]):
             report(f"Dominica {limit} {shift:+d}", dominica(dom, native, limit, shift), args.details)
+    april(dom, native, args.details)
 
 
 if __name__ == "__main__":
