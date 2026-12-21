@@ -4850,3 +4850,39 @@ The verifier reads raw PDF operators with pypdf using separately
 transcribed tick scales. It rechecks vertices, membership, turns,
 flag histories and fitted probabilities. See the report for
 rounding differences. The exposure and date assignments are shared.
+
+### Pulse checks before plotted turns
+
+[T-300 results](../theories/failed/buzz-ffi.md#did-the-train-reach-the-other-tag)
+· [Initial plan](https://github.com/lazarevtill/whales2human/commit/70141a63a366e4b65b72413edca3fa31f7909536)
+· [Clock challenges](buzz-ffi-arrival-plan.md#clock-failures).
+Reuse the Python environment, plots and two R files from
+[Norwegian turns](#norwegian-turns-between-minute-readings)
+and clall.txt from [Depth at click times](#depth-at-click-times).
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+Q="$HOME/whales2human-inputs/T300-overlap"
+P="$D/env/bin/python"
+curl -fsSL --retry 3 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/sheets.zip"
+"$P" -m experiments.buzz_ffi_arrival "$D/plots.pdf" "$D" "$Q/clall.txt" > "$D/hits.txt"
+grep -A11 '^fit 2 ' "$D/hits.txt"
+"$P" -m experiments.buzz_ffi_overlap "$D" "$Q/clall.txt" "$D/plots.pdf"
+```
+
+The first script checks SHA-256, clocks and all cue bins. Fits 0–3
+mean attachment, fitted, alternative recording origins passing the
+checks, then alternatives including the failed 241b. Rows group
+by flag and turn. Counts are bins with any rapid segment on A, then
+with matches at 5 and 60 s offset limits forward and in reverse.
+Suffix p widens bin edges by 5 s. Expect 0/7 and 1/1 forward hits
+at 5 s before marked turns on passing alternative clocks.
+
+The independent recount starts at the marked turn locators in the
+previous CSV sections. It reads times with pyreadr and raw text,
+intersects offset intervals, and prints counts of overlapping windows
+in order 5 s forward, reversed, 60 s forward, reversed. For row
+19661 expect 26, 30, 5404 and 4874. Local shifts use the nearest
+plotted depth and show raw and centered errors. Annotation rows
+refer to the original buzz table excluding its header. The recount
+shares the selected movement rows and the stated origin choices.

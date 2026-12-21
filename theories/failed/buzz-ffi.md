@@ -130,3 +130,74 @@ Seek new dates with pressure recorded independently of click activity
 and the same feeding train traced from one wearer to the other.
 Leave the [arrival question](../../experiments/buzz-slowing-plan.md)
 open.
+
+## Did the train reach the other tag?
+
+**No feeding arrival is verified.** One 2017 marked turn had
+matching rapid sequences, but both whales were buzzing. Which
+one came first depends on how depth is used to set the clocks.
+
+Following [#505](https://github.com/DenisSergeevitch/whales2human/pull/505)
+by @weals-theater, we aligned [click lists](../../SOURCES.md#s300t-time-and-depth-at-clicks)
+to the plots. We knew the turn outcomes and the earlier search for
+shared patterns. [Plan and changes](../../experiments/buzz-ffi-arrival-plan.md)
+· [Replay](../../experiments/README.md#pulse-checks-before-plotted-turns).
+
+Look for 20 consecutive clicks on both tags with gaps ≤100 ms.
+Require gaps to agree within 2 ms, all paired times within 2 ms
+of a common offset and that offset within ±5 s. Start on A
+inside the earlier cue bin. We also tried ±60 s, widening the
+bin by 5 s each side and reversing B's intervals. This tests
+compatibility. Detection lists can omit arrivals, include the
+wearer's own clicks or contain copies. A zero is no proof of silence.
+
+| Recording | Covered decisions | Marked turns | Close forward match before a marked turn |
+| --- | ---: | ---: | --- |
+| 255 and 259 | 348 | 7 | 0, including wider bin |
+| 241 | 65 | 2 | Excluded by clock check, 0 on alternative clock |
+| 244/245 | 86 | 1 | No 244a list |
+| 182 and 186 | 137 | 1 | 1, also matches in reverse |
+
+All seven marked turns on 255 and 259 had a rapid segment on A.
+Allowing ±60 s produced four forward matches and five reversed.
+The ±5 s test also matched 15 of 109 marked **non-turns**.
+The raw tag-on times gave zero close forward matches before the
+nine searchable 2019 marked turns.
+
+### The ambiguous July 2017 overlap
+
+The original clock fit failed for 182a. On the
+[published recording clocks](search-time.md#recording-origins)
+the cue at 182b row 20867 began at 20:22:16.2 UTC. A turn on
+182a followed row 19661. The [buzz annotations](../../SOURCES.md#s101b-buzz-tables)
+put A's buzz 17.9–30.2 s into the cue bin and one of B's own
+buzzes at 3.1–27.3 s. All 26 matching windows began at 19.60–19.92 s
+on A and 16.85–17.47 s on B. **Each falls inside the respective
+wearer's annotated buzz.** These overlapping windows do not give
+26 distinct exchanges. The longest match had 24 clicks. Reversing
+the gaps yielded 30 matches of length 20. One of 20 deliberate
+clock shifts gave 55. There was also a close match before an
+unmarked turn on 182b at row 20874.
+
+The compatible offsets put B first by 2.38–2.75 s. That order
+is conditional. Minimizing each tag's median absolute depth error
+in the preceding ten minutes shifted B relative to A by +3.8 s.
+Then 26 of 63 matches allowed B to come second. Allowing a constant
+depth bias by centering the residuals gave +.5 s, with zero of 32
+in that order. The following ten minutes gave +2.4 vs +1.0 s.
+The cue bin itself gave +12.6 vs −.1 s. These are sensitivity
+checks with correlated depth products. Neither the direction nor
+the source of a received buzz is established.
+
+### Clock exclusions
+
+Fit an integer adjustment within ±120 s of attachment on the first
+half, check the second half separately. For 2017 we started with
+the rounded attachment minutes. The initial 182a fit failed
+(late median error 69.93 m). T-127's 16:55:53 origin gave 4.44 m
+and passed. The initial 241b fit gave 10.55 m and failed. Using
+[#429](https://github.com/DenisSergeevitch/whales2human/pull/429)'s
+4230.11 s after the fitted 241a origin reduced that to .27 m but
+left **482 first-half observations**, below the planned 500. The
+alternative clock stays excluded. Keep the original location of
+every movement decision. No extra dates or new sound assignments.
