@@ -1,6 +1,6 @@
-# T-PRNUM · Does a larger calling audience bring the clan's identity coda?
+# T-446 · Does a larger calling audience bring the clan's identity coda?
 
-**Status: inconclusive (exploratory).** Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Frozen plan](../experiments/audience-identity-plan.md) · [Scorer](../experiments/audience_identity.py) · [Independent check](../experiments/audience_identity_check.py) · [How to rerun](../experiments/README.md#audience-size-and-the-identity-coda)
+**Status: inconclusive (exploratory).** Owner @Takexito · [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) · [Frozen plan](../experiments/audience-identity-plan.md) · [Scorer](../experiments/audience_identity.py) · [Independent check](../experiments/audience_identity_check.py) · [How to rerun](../experiments/README.md#audience-size-and-the-identity-coda)
 
 ## In plain words
 
