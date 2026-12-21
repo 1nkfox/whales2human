@@ -4229,3 +4229,50 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Which voice led the close starts?
+
+[T02 report](../theories/current/join-order.md) · [#564](https://github.com/DenisSergeevitch/whales2human/pull/564)
+· [Plan and dated sequence of checks](join-order-plan.md) · [Two input hashes](join-order.sha256).
+Python 3.12, standard library. Use a private directory outside the repository.
+The event file must be a new file and stays private. Nothing is fitted or
+downloaded by the Python programs. There are no manual choices.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) · Sharma et al., 2024, Project CETI and DSWP. Use only the key and date in DominicaCodas.csv at 7228c8e.
+- [S19A](../SOURCES.md#s19a-retagged-deployment) · Assayag et al., 2026, DSWP observations. Retagged table at aab40e2. Read tag and local labels, onsets, counts, gaps and pulse spacing. Pair and history fields are unused. See the source ledger for terms. No data bundled.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A"
+curl --fail --location --silent --show-error https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv --output "$D/S01/DominicaCodas.csv"
+curl --fail --location --silent --show-error https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv --output "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/test_join_order.py
+python3 -I experiments/join_order.py "$D" --cases "$D/order.csv"
+python3 -I experiments/join_margin.py "$D"
+python3 -I experiments/join_order_check.py "$D" "$D/order.csv"
+```
+
+[Clock and order](join_order.py) gives 275/1,617 against 156.348802
+expected in the parent sample, then 156.116317 when five more intervals
+are censored. The two primary rows give 288 and 50 contrasts, with
++.0125440 and +.1080844 nats per return. On the grid, waiting for
+click two plus 100 ms raises loss by .0072267 and .0077995 nats
+relative to the activity comparison. The reported gains are negative.
+
+[Later diagnostics](join_margin.py) report 127 earlier, four within
+2 ms, 144 later than the wearer's second mark. Of 275, only 72 have
+the second mark plus 100 ms strictly before issue. The bound uses
+the distribution of the flagged count conditional on k marked returns.
+Rows labelled pooled weight all returns equally. The rest average dates
+equally. The two sections use the scheduled sample and a stricter
+end-of-bin coverage check.
+
+[Second calculation](join_order_check.py) rebuilds the sample from
+decimal timestamps. It multiplies polynomials by splitting subsets
+in halves and checks the gain maximum directly over multipliers.
+No scorer imports. With the optional private table, it must match all
+2,881 sets and scores within 1e−9. Compare its bound rows by date and
+its numeric flag indices 0–4 with first, first+100, second, second+100
+and reset in the diagnostic output. [Synthetic tests](test_join_order.py)
+cover clock boundaries, recognition and tied outcomes. Neither this
+recount nor the historical dates supply independent biological evidence.
