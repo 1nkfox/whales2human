@@ -69,7 +69,11 @@ Negative means the competing mark was earlier. **8/12** controls
 passed the main rule, 9/12 the narrower search, 8/12 the wider
 one and 4/12 the alternative band. Only **4/12** passed all
 versions with a range ≤.10 ms. Moving the rival 15 ms farther
-away left **0/13** main passes. Timing at a supplied annotation
+away left **0/13** passes under the complete rule. Seven shifted
+windows had two usable channel gaps, with no passes among them.
+Six lacked at least one required peak (lines 43, 122, 141, 189,
+215 and 219). These are unavailable measurements. All 13
+unshifted cases had both gaps. Timing at a supplied annotation
 can be informative even when a repeat measurement is ambiguous.
 
 ## Do the pulses repeat?
