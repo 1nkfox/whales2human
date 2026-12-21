@@ -4270,3 +4270,32 @@ timing loss and saving in bits. Each `trigger` line gives date code,
 recording, anchor, other and target rows, delay in microseconds, hit
 and both probabilities. The scorer prints selection counts twice
 because both tests use the same intervals.
+
+### Onset challenge on additional dates
+
+[Results](../theories/failed/onset.md#six-additional-recording-dates)
+· [Follow-up plan](onset-plan.md#pr-543-follow-up--additional-recordings).
+Use the same environment as above. This command can use an empty D.
+It requires only the [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSVs plus the separate
+[S05](../SOURCES.md#s05-birth-encounter) control as `birth.csv`.
+
+```sh
+"$P" -I experiments/onset_download.py "$D" --challenge
+"$P" -I experiments/onset.py "$D" --challenge --details > "$D/challenge.txt"
+"$P" -I experiments/onset_check.py "$D" "$D/challenge.txt" --challenge
+grep -E '^(delay|timing-only|known ID|133b no)' "$D/challenge.txt"
+```
+
+Expect 83 primary returns on five scorable days and +.194786 bits
+saved per return. The group lines, in order, show the primary views,
+alternate views, known wearers absent from training and the separate
+birth control. Empty dates have no score. The checker verifies 2,883
+additional intervals (83 primary, 81 alternate-only, 2,719 control)
+plus the original 635 training intervals. The 107 alternate returns
+include 26 also used in the primary views. Do not pool the groups.
+
+To repeat the optional archive inventory, verify the [S81A workbook](../SOURCES.md#s81a-april-annotations)
+hash and take the distinct first six characters of nonempty REC
+values on AllCodas. Compare to S01 REC prefixes plus sw103a. This
+inventory supplies no model inputs.

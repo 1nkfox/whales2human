@@ -7,6 +7,10 @@ weights. But it lost on average across seven earlier dates. Retire the
 general prediction under the [original rule](../../experiments/onset-plan.md).
 A separate prediction of a return within 200 ms lost on all three later dates.
 
+[Follow-up on six additional dates](#six-additional-recording-dates).
+All five scorable dates improved, but only three met the coverage minimum.
+The historical check remains inconclusive.
+
 @hikkamisama with OpenAI Codex · [PR #543](https://github.com/DenisSergeevitch/whales2human/pull/543)
 · [Replay and case output](../../experiments/README.md#onset-timing-in-100-ms-steps)
 
@@ -149,3 +153,104 @@ first analysis's B selection. Adjacent intervals share histories.
 Shared activity, movement, echoes or annotation practice may explain
 the result. Test a frozen rule on new localized pairs with verified
 arrivals, movement of both whales and continuous coverage.
+
+## Six additional recording dates
+
+**The direction repeated on all five scorable dates. The confirmation
+test is inconclusive.** Only three of the six dates reached the planned
+minimum of ten returns each. Across the 83 usable intervals, knowing
+the other onset improved 54 forecasts. The average saving was .19479
+bits per return with equal date weights, or .16536 pooling returns.
+The earlier seven-date failure still stands.
+
+[Plan committed before scoring](https://github.com/hikkamisama/whales2human/blob/e3f8193516fea8d106b0b302be50f1019452323a/experiments/onset-plan.md#pr-543-follow-up--additional-recordings)
+· [Reproduce the challenge](../../experiments/README.md#onset-challenge-on-additional-dates)
+
+### Which observations are independent?
+
+These six [S01](../../SOURCES.md#s01-dominica-dialogues) dates are
+outside both the seven training dates and the three original transfer
+dates. They remain part of the same archive, and [F04](dive-state.md)
+already used them for a different question. Treat this as a historical
+test on separate recordings. The [S81A](../../SOURCES.md#s81a-april-annotations)
+workbook supplied no further date. Its recording prefixes matched S01
+plus the already used April 2016 tag sw103a.
+
+Recreate both forecasts using only the same 635 training intervals.
+Keep the 100 ms clock, eligibility, weights and score unchanged.
+Take the [T-131 views](../../experiments/continuation.py) fixed in
+advance, screening all nine tags for duplicate credits first.
+A return with A means at least one forecast bin had an eligible
+other start in the previous five seconds.
+
+| Date | Tag | Returns | With A | History | With timing | Bits saved | Improved |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2015-04-01 | 091b | 26 | 23 | 5.55879 | 5.33220 | +.22658 | 17 |
+| 2015-04-07 | 097a | 12 | 10 | 4.56460 | 4.27599 | +.28862 | 9 |
+| 2015-04-10 | 100b | 31 | 29 | 5.44553 | 5.39167 | +.05386 | 18 |
+| 2016-04-24 | 115b | 5 | 5 | 5.49307 | 5.25727 | +.23580 | 4 |
+| 2016-05-12 | 133b | 0 | 0 | — | — | — | — |
+| 2016-05-13 | 134a | 9 | 7 | 4.85020 | 4.68112 | +.16908 | 6 |
+| **Scorable dates** | | **83** | **74** | **5.18244** | **4.98765** | **+.19479** | **54** |
+
+The six views contain 3,290 clicks in 592 series across 40 recording
+groups. Of 149 wearer anchors, 19 lacked a next mark, three fell
+outside the window and 44 failed the credit or collision checks.
+Nineteen wearer rows across the nine tags had potential duplicate
+credits. Twelve other-role starts in the primary views were excluded
+for competing clicks. Sixteen groups contributed scores. The only
+wearer mark on 133b (S01 row 3652) had no next wearer mark.
+Rows 2783 → 2786 in sw091b002_13142 saved 1.236 bits. Rows 3052 → 3054
+in sw100b002 lost 1.154 bits.
+
+### Challenges to the gain
+
+- Omitting each scorable date left +.17133 to +.23002 bits. None of
+  999 within-return rotations matched the gain. Delaying A by 100 ms
+  cut the saving to +.06311 and 35 rotations matched or beat it,
+  missing the planned 975 wins for that sensitivity. The controls
+  condition on each observed interval. They do not give a population
+  significance level.
+- [S19A](../../SOURCES.md#s19a-retagged-deployment) focal IDs link
+  097a to the training wearer on 119b. The other four scored tags,
+  with IDs absent from the seven training views, saved .17133 bits
+  across 71 returns. This cannot exclude recurring non-wearers.
+  The first command stopped before scoring on blank 133b focal flags.
+  Skip blanks for ID lookup only. S01 still determines eligibility.
+- Switching all three paired days together to 091a, 100a and 133a
+  gave +.12981 bits on 107 returns, with five of six dates improving
+  and a loss of .04087 on 100a. This reuses encounters. No alternate
+  tag fills the primary sample's missing date.
+- [After scoring](../../experiments/onset-plan.md#after-the-challenge--attribution-and-timing-checks),
+  deleting any one recording left +.16853 to +.21197 bits. Removing
+  returns with competing pulses within 20 ms left +.13544 on 41.
+  Removing the 17 returns with A starting within 250 ms before B
+  left **+.06159 on 66**, with four dates improving. This selection
+  uses the outcome. It cannot determine when B prepared to start.
+- Bins within one second of A contributed +.10562 bits, the next four
+  seconds +.09564 and bins without a recent A −.00647. Across whole
+  intervals, those with any recent A saved .22629 on 74, while the
+  remaining nine lost .02456 across four dates. The models estimate
+  their shared predictors separately, so they can differ without A.
+
+### A separate recording without a verified wearer
+
+Use the [S05 birth encounter](../../SOURCES.md#s05-birth-encounter)
+only as an annotation control. As in [#159](third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test),
+assign B when no earlier series is still active, counting touching
+endpoints as overlap and breaking onset ties by row. This reconstructs
+**all 5,731 binary labels** from timing and row order. No persistent
+wearer is established. The 17 segments on 8 July 2023 count as one
+encounter and contribute nothing to the table above.
+
+Of 3,969 apparent B starts, 17 lacked follow-up, 523 were outside the
+window and 710 were blocked. On 2,719 returns the timing model lost
+.03964 bits (6.26872 → 6.30836). This does not resolve source
+assignment in the tag data.
+
+The second implementation separately enumerated all 164 additional
+tag intervals across both sets of views and all 2,719 control intervals.
+It reproduced the gains within .000003 bits using the published S05
+column instead of the reconstructed labels. The original replay is
+unchanged. Confirmation still needs new, independently attributed
+recordings with adequate coverage on every date.
