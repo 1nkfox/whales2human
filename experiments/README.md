@@ -4229,3 +4229,39 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Shared-click overlap
+
+[T-PRNUM](../theories/failed/shared-overlap.md) follows the
+[frozen plan](shared-overlap-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against
+[shared-overlap.sha256](shared-overlap.sha256) with paths relative to `$D`.
+It needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/shared_overlap.py --test
+python3 -I experiments/shared_overlap.py "$D" --posthoc --cases scorer.tsv
+python3 -I experiments/shared_overlap_check.py "$D" --cases check.tsv
+cmp scorer.tsv check.tsv
+~~~
+
+The self-tests take about 5 s and end `Self-tests: all passed`. The
+data run takes about 15 s. It reports 2,510 non-wearer rows: 157 focal
+unknown, 167 duplicate flag, 18 short cluster, 439 with no wearer coda
+in the cluster, 23 with an onset in blocked time and **1,706 retained**
+(reconciles: True). Of the 1,423 wearer rows, 1,140 are retained, 2 have
+an unknown end and 281 are duplicate-flagged. The cross-view rule flags
+457 rows and removes 167 other-voice rows as cases. Retained cases split
+into 24 shared, 0 echo-only and 1,682 screened. Then come the tables by date
+and by tag, followed by `O_all 313  E_all 179.210096  R_all 1.746553`,
+`O_scr 304  E_scr 176.497968  R_scr 1.722399` and `F 0.046998`. The date
+bootstrap gives R_all [1.4936, 2.2533], R_scr [1.4746, 2.2169] and
+F [0.0096, 0.1148]. Dropping 2015-03-02 (843 of 1,706 cases) gives R_all
+2.078083, R_scr 2.047493 and F 0.049258. The run ends
+`Verdict: annotation does not explain`, followed by seven sensitivity
+lines and three post hoc lines: 8 lagged copies, screened minus lagged
+1.718742 (F 0.052931), and single coincidences 62/313 = 0.198 vs
+15/492 = 0.030. The checker prints the same counts and its case table is
+byte-identical. No manual steps.

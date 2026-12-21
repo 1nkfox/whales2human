@@ -1,0 +1,140 @@
+# T-PRNUM · Shared clicks do not explain other voices starting inside the tag wearer's codas
+
+**Retired explanation, exploratory.** Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+[frozen plan](../../experiments/shared-overlap-plan.md) · [scorer](../../experiments/shared_overlap.py) ·
+[independent checker](../../experiments/shared_overlap_check.py) · [replay](../../experiments/README.md#shared-click-overlap).
+
+## In plain words
+
+A tag on a sperm whale records the wearer's own codas loudly, plus the codas of other whales nearby.
+Earlier work ([#104](https://github.com/DenisSergeevitch/whales2human/pull/104)) found that a second
+whale often starts a coda *while* the first is still calling, more often than chance. If true, whales
+overlap on purpose (chorus) rather than strictly taking turns. But an annotation artefact could
+produce the same pattern: some rows marked as "another whale" may really be the wearer's own clicks
+labelled a second time. Such a row would start inside the wearer's coda by construction.
+
+We tested this artefact explanation directly. On the [S19A](../../SOURCES.md#s19a-retagged-deployment)
+tags, other voices started inside the wearer's codas **313 times against 179.2 expected** (1.75×).
+Removing every row that shares at least two clicks (within 1 ms) with a wearer coda, or copies one,
+removed only **4.7%** of that excess. The excess remains **1.72×** (304 vs 176.5) among other-voice rows
+whose clicks are independent of the wearer's. So the double-annotation explanation fails, and the
+excess is **consistent with** genuine overlap by other whales. It does not show why they overlap, or
+that the wearer heard them.
+
+## Question and prediction
+
+- **Unit:** an annotated other-voice coda onset on the wearer's own tag (a case, not an animal).
+- **Observed O:** cases whose onset lies inside a retained wearer coda (first to last click).
+- **Expected E:** exact expectation under a circular rotation of the other-voice onsets within their
+  activity cluster (gap rule 30 s, shift at least 2 s from zero). The wearer's codas stay fixed. Time
+  occupied by wearer rows that are excluded (unknown end, duplicate-flagged or blank role) is
+  removed from both O and E.
+- **Annotation explanation (H_dup)** predicted that removing shared-click and echo-like rows takes
+  away at least half of the excess O − E (F ≥ 0.5). The rival (real overlap) predicted that F < 0.5
+  and that the screened ratio stays above 1, also without the dominant date.
+
+## Result
+
+| Measure | All cases | Screened (no shared clicks, no echo copy) |
+| --- | ---: | ---: |
+| Cases | 1,706 | 1,682 |
+| Onsets inside wearer codas, O | 313 | 304 |
+| Expected, E | 179.210 | 176.498 |
+| O / E | **1.747** [1.494, 2.253] | **1.722** [1.475, 2.217] |
+| Excess O − E | 133.79 | 127.50 |
+
+Brackets are 95% date-bootstrap intervals (10,000 draws over 14 dates). The share of the excess
+removed by the screen is **F = 0.047** [0.010, 0.115].
+
+Without the dominant date (2015-03-02, sw061b, 843 of 1,706 cases), O/E is 2.078 for all cases and 2.047
+screened, with F = 0.049. **Frozen verdict: annotation does not explain** (H_dup refuted).
+
+### By date
+
+| Date | Cases | O all | E all | O screened | E screened | Shared |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 84 | 22 | 8.229 | 22 | 8.229 | 0 |
+| 2014-04-24 | 17 | 10 | 4.686 | 10 | 4.686 | 0 |
+| 2014-04-29 | 21 | 0 | 0.433 | 0 | 0.433 | 0 |
+| 2015-03-02 | 843 | 118 | 85.374 | 116 | 84.678 | 7 |
+| 2015-03-19 | 112 | 23 | 12.965 | 23 | 12.844 | 1 |
+| 2015-03-26 | 172 | 66 | 30.259 | 65 | 29.908 | 2 |
+| 2015-03-31 | 135 | 16 | 9.330 | 16 | 9.236 | 4 |
+| 2015-04-01 | 70 | 6 | 5.137 | 5 | 4.545 | 3 |
+| 2015-04-07 | 29 | 2 | 1.199 | 2 | 1.160 | 1 |
+| 2015-04-10 | 84 | 23 | 10.493 | 19 | 9.765 | 5 |
+| 2016-04-12 | 65 | 15 | 7.344 | 15 | 7.344 | 0 |
+| 2016-04-24 | 38 | 1 | 0.450 | 1 | 0.450 | 0 |
+| 2016-05-12 | 20 | 7 | 0.751 | 7 | 0.751 | 0 |
+| 2016-05-13 | 16 | 4 | 2.559 | 3 | 2.467 | 1 |
+
+O exceeds E on 13 of 14 dates, before and after screening. The exception is 2014-04-29 (0 vs 0.43).
+2015-04-01 is barely above (5 vs 4.55 screened). Its two tags, sw091a and sw091b, hold 3 of the 24
+shared rows. On sw091a alone, O is below E (2 vs 3.73; screened 1 vs 3.13). The per-tag
+table is printed by the scorer. Each date comes from the S01 `Date` column of the tag's codas.
+
+### Counts and exclusions
+
+Of the 2,510 non-wearer rows, 157 had a blank role (all sw133b), 167 were removed by the cross-view
+duplicate rule and 18 were in clusters shorter than 10 s. Another 439 were in clusters without a
+retained wearer coda, and 23 started in blocked wearer time. That leaves **1,706 retained** (total
+reconciled). Of the 1,423 wearer rows, 1,140 are retained wearer time, 2 have unknown ends (more than
+40 clicks) and 281 are flagged by the cross-view rule. That rule flagged 457 rows in all (equal click
+count, every gap within 2 ms on another tag of the same date, both sides). Among retained cases, 24
+share clicks with a wearer row and none is an echo-like copy.
+
+### Sensitivity (not used in the verdict)
+
+| Change | O / E all | O / E screened | F |
+| --- | ---: | ---: | ---: |
+| Cluster gap 15 s | 1.663 | 1.641 | 0.049 |
+| Cluster gap 60 s | 1.804 | 1.778 | 0.046 |
+| S19A `Bout` column as cluster | 1.595 | 1.575 | 0.050 |
+| Shared tolerance 0.5 ms or 2 ms | 1.747 | 1.722 | 0.047 |
+| Shared needs only 1 click within 1 ms | 1.747 | 1.560 | 0.326 |
+| Minimum rotation 1 s | 1.757 | 1.733 | 0.047 |
+
+### Post hoc checks (added after scoring)
+
+- **Lagged copies.** A row that repeats at least 3 of a wearer coda's clicks (each within 1 ms) after
+  a constant lag of up to 50 ms would be a surface echo with a different click count. There were 8
+  such cases. 2 were not already screened, and 1 of them lies inside a wearer coda. Removing them too
+  leaves O/E 303/176.29 = 1.719 and F = 0.053.
+- **Single coinciding clicks.** 62 of the 313 onsets inside wearer codas (19.8%) have at least one
+  click within 1 ms of a wearer click. When the same rows are shifted by ±2 s or ±3 s and still land
+  inside a wearer coda, the rate is 15/492 = 3.0%. So single shared clicks are about 6.5 times more
+  common than chance placement gives. This is consistent with one detected click being assigned to
+  both overlapping trains, but it does not identify the cause. Even if all these rows are removed (the 1-click sensitivity), the excess
+  stays at 1.56× and F = 0.33 < 0.5.
+
+## What this does and does not show
+
+- It retires one explanation: on S19A, other-voice onsets inside the wearer's codas are not mostly
+  double-annotated wearer clicks or echo-like copies. The excess appears on 13 of 14 dates, survives
+  dropping the dominant tag and does not depend on the cluster rule.
+- It is **consistent with** other whales starting codas while the wearer calls. It does not separate
+  that from other artefacts. For example, an annotator may find quieter overlapping codas more easily
+  when they sit inside a loud wearer coda. Alternatively, the 30 s clusters may still group bursts of
+  joint activity at a finer scale than the rotation preserves. The sharper cluster rules (15 s, `Bout`)
+  lower the ratio somewhat (1.66, 1.60) but do not remove it.
+- Missing annotation is not silence. E is computed only over annotated cluster spans, and an empty
+  stretch of a cluster is not treated as a quiet one.
+- Single coinciding clicks are much more common than chance. Click-level cues built from overlapping
+  rows, as in [#451](https://github.com/DenisSergeevitch/whales2human/pull/451) and
+  [#435](https://github.com/DenisSergeevitch/whales2human/pull/435), should screen them.
+- These are the same DSWP recordings that [#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
+  and many earlier tests used. This is a check of an explanation on reused data, not a replication on
+  new encounters. 843 of 1,706 cases come from one tag (sw061b).
+
+## Strongest limitation and next test
+
+The strongest limitation is that the screen only catches artefacts visible in the click times. To
+separate real overlap from detection bias, we need audio. The next test would take overlapping
+other-voice rows on two dates, verify from the waveform (pulse structure or arrival direction) that
+each comes from a different source than the wearer, and then recount O/E on the verified rows.
+
+## Sources
+
+[S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise and Diamant 2026; DSWP recordings) and the
+`Date` column of [S01](../../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (Sharma et al. 2024).
+No rows are redistributed.
