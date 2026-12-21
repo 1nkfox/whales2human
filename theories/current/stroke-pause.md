@@ -144,12 +144,15 @@ None of these was followed by a delayed stroke.
 ## Counts and exclusions
 
 Cue candidates: 2,510 (2,353 non-wearer rows plus all 157 rows of
-`sw133b`, which has no `Focal` value) = **122 retained** + 157 no wearer
+`sw133b`, which has no `Focal` value) = **138 retained** + 157 no wearer
 label + 12 cue end unknown (more than 40
 clicks) + 2 sensor gap + 1,095 shallow + 168 no rhythm + 510 irregular
 rhythm + 52 weak rhythm + 21 rhythm already interrupted + 67 wearer
 calling + 13 another coda's end unknown + 88 duplicate in history + 10
 duplicate in target + 177 spacing (another retained cue within 10 s).
+(An earlier version of this sentence gave 122 retained, the count before
+`sw103a` was added; the listed counts sum to 2,510 only with 138, the
+figure in the [replay notes](../../experiments/README.md#stroke-pause-after-a-coda).)
 Control candidates: 72,307 grid moments = **21,103 retained** + 78 sensor
 gap + 31,564 shallow + 2,099 no rhythm + 15,709 irregular + 943 weak + 415
 already interrupted + 29 wearer calling + 324 coda nearby + 1 coda end
