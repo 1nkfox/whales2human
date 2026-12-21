@@ -1085,6 +1085,14 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
 
+## S429C Click times of tagged sperm whales
+
+**Tiago A. Marques and colleagues**, per-click table `clall.txt` for the study in [TiagoAMarques/SpermWhaleCueRates](https://github.com/TiagoAMarques/SpermWhaleCueRates) (last changed 25 October 2024). The supplement of that repository links the [file on Dropbox](https://www.dropbox.com/scl/fi/eihokxcimaz15y83c4v37/clall.txt?rlkey=uyz2l2l8zrzbx6b73dnio3mji&dl=0). 417,146,705 bytes, downloaded 21 December 2026, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Columns `sss` (seconds since the start of the tag record), `tag` and `z` (depth in m), 7,559,858 clicks on 150 tags, 2001 to 2021. Credit the field, tagging and click annotation teams of each deployment, in Dominica **Shane Gero and the Dominica Sperm Whale Project** with the DTAG teams.
+
+**No license is stated** for the file or the repository. Read for private analysis only. No rows, times or depths from it are redistributed. We have not completed the author list and the citation of the paper. Please correct them if you know them.
+
+[T-429](theories/current/heard-call.md) uses `sss` and `tag` for sw14_119a/b, sw15_078a/b/c, sw15_090a/b and sw15_091a/b, and `z` to check the clock against [S06](#s06-depth-and-posture).
+
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
