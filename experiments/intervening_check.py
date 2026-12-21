@@ -12,7 +12,8 @@ from types import SimpleNamespace
 import numpy as np
 from scipy.io import loadmat
 
-DAYS = "106a 114b 119a 061b 078a 085a 090a".split()
+DAYS = ["106a", "114b", "119a", "061b", "078a", "085a", "090a"]
+LIMIT_DATES = {tag[:3] for tag in DAYS}
 LIMIT = dict(zip(DAYS, [30625, 23360, 33440, 26800, 35570, 34230, None]))
 EPS = Decimal(".002")
 
@@ -21,6 +22,8 @@ def catalog(root):
     groups = defaultdict(dict)
     with (root / "retagged/codas.csv").open(encoding="utf-8-sig", newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
+            if r["Tag"][2:5] not in LIMIT_DATES:
+                continue
             n = int(r["nClicks"])
             t = [Decimal(r["TsTo"])]
             g = [Decimal(r[f"ICI{k}"] or 0) for k in range(1, min(n, 41))]
@@ -172,6 +175,7 @@ def transcript(path):
 def check(rows, targets, path):
     observed = transcript(path)
     errors = defaultdict(list)
+    degree_errors = []
     worst = 0
     outside = np.zeros(2, int)
     reduced = [q for q in rows if q.tag != "061b"]
@@ -181,12 +185,19 @@ def check(rows, targets, path):
         squared = (forecasts - scores[:, :1])**2
         for q, values, loss in zip(test, scores, squared):
             expected = observed.pop(q.key)
-            worst = max(worst, max(abs(np.r_[q.d, values, loss]-expected)))
+            delta = abs(np.r_[q.d, values, loss] - expected)
+            if not np.isfinite(delta).all():
+                raise ValueError(f"Nonfinite value at {q.key}")
+            worst = max(worst, max(delta))
             if q.link == 3:
                 print("possible pair", q.key, "ABA" if q.sign == 1 else "BAA")
         clipped = np.clip(forecasts, 0, log1p(180))
+        degree_errors.append(abs(np.expm1(clipped) - np.expm1(scores[:, :1])).mean(axis=0))
         outside += (forecasts != clipped).sum(axis=0)
         errors["raw"].append(squared.mean(axis=0))
+        for name, sign in (("ABA", 1), ("BAA", -1)):
+            subset = squared[[q.sign == sign for q in test]]
+            errors[name].append(subset.mean(axis=0))
         errors["clipped"].append(((clipped - scores[:, :1])**2).mean(axis=0))
         if tag != "061b":
             _, sub = forecast(reduced, tag)
@@ -194,6 +205,7 @@ def check(rows, targets, path):
     if observed or not np.isfinite(worst) or worst > 1e-7:
         raise ValueError(f"Mismatch, {len(observed)} extra, largest difference {worst}")
     print(targets, "max difference", f"{worst:.3g}", "out of range", outside)
+    print("clipped MAE in degrees", np.round(np.mean(degree_errors, axis=0), 5))
     for name, values in errors.items():
         a, b = np.mean(values, axis=0)
         print(f"{name} {a:.7f}/{b:.7f} gain={100*(a-b)/a:+.3f}%")

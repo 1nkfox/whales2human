@@ -283,6 +283,27 @@ def summary(name, rows, targets, mode="post", details=False):
     return gain(mse)
 
 
+def input_checks(rows, targets, calls):
+    # Post hoc. Preserve the frozen forecasts and refit each subset separately.
+    def intact(t):
+        return all(min(q.gaps[:3]) > 2 * MS for q in (t.a, t.b, t.c))
+
+    def complete(t):
+        return all(q.n == len(q.times) for q in (t.a, t.b, t.c))
+
+    def adjacent(t):
+        start = min(t.a.start, t.b.start)
+        return sum(start <= q.start <= t.c.start for q in calls[t.tag]) == 3
+
+    selected = [t for t in rows if t.tag in targets]
+    print("within-row <=2ms / incomplete series, endpoint lines",
+          [t.c.row for t in selected if not intact(t)],
+          [t.c.row for t in selected if not complete(t)])
+    summary("spacing", [t for t in rows if intact(t)], targets)
+    summary("complete", [t for t in rows if intact(t) and complete(t)], targets)
+    summary("adjacent", [t for t in rows if adjacent(t)], targets)
+
+
 def rotations(rows, targets, observed):
     groups = defaultdict(list)
     for i, t in enumerate(rows):
@@ -321,6 +342,7 @@ def main():
     for flag in ("thin", "pulse"):
         summary(flag, [t for t in rows if getattr(t, flag)], targets)
     rotations(rows, targets, observed)
+    input_checks(rows, targets, calls)
 
 
 if __name__ == "__main__":
