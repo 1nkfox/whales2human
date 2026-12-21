@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Listener ceiling
+
+Counts the vocal listener opportunities the S01 annotations contain, before any forecast, and reports what that count could ever detect. Needs the [quick-start file](#start-with-one-file) and no third-party package.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/listener_ceiling.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect **3,463** cue-listener pairs on the seven development dates at m = 2, H = 10 s, from **2,018** distinct cue codas; a pooled MDRR of **1.13×**; one recording supplying **51%** of all pairs; and, at the recording-date unit, **7 of 7** dates required to reach p < 0.05. See the [argument](listener-ceiling.md) and the [frozen plan](listener-ceiling-plan.md).
+

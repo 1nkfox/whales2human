@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-21 in [#978](https://github.com/DenisSergeevitch/whales2human/pull/978). No discovery changed and the progress bar is unchanged: the [listener-opportunity census](experiments/listener-ceiling.md) counts what S01 contains and scores no hypothesis. It finds 3,463 cue-listener pairs on the seven development dates — cues are not scarce — but one recording supplies 51% of the file's pairs, and at the recording-date unit the evidence rules require, a sign test over seven dates needs all seven to agree to reach p < 0.05. It qualifies no published finding; it bounds what any future vocal listener test on S01 can achieve.*
+
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
