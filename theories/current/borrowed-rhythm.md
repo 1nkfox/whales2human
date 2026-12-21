@@ -10,24 +10,32 @@ Estimate each whale's usual rhythm from at least three earlier five-click calls 
 
 Take the two other voices that started most recently in the preceding 30 seconds. Predict the closer voice and compare with the more recent one. Require a clear preceding history, then at 0.4 seconds after the last click ask who has the next marked start in the following six seconds. An ongoing call, a near tie, a disputed next mark or an intervening caller cannot count as success. These are recorder times. We do not have individual arrival times or evidence that a whale perceived the call.
 
+## Which historical times can we trust?
+
+**Correction after scoring.** We withdraw the historical orderings below as evidence of who followed whom. [@egbred’s audit in #1011](https://github.com/egbred/whales2human/blob/16f3ea48e2a1b22dea932173d39d810f1af41107/experiments/s07-join-audit/README.md) found the expected click pattern at the proposed cut in only **1/695** readable 48 kHz WhAM clips, versus **328/348** at 44.1 kHz mono. The lengths matched the catalogue even when the audio failed. Joining identical samples establishes where clips overlap, but cannot attach the catalogue's caller or click times to those samples.
+
+Our [locator and WAV check](../../experiments/borrow-replay.md#check-the-historical-links) matched all 594 linked clip IDs to the same catalogue rows as #1011. Of 20 clips used in our waveform check, 16 belong to the disputed 48 kHz block, including all six in May 2008 group 826. All four January controls are 44.1 kHz mono. These are block assignments. We did not classify each clip as a mismatch.
+
+Across the full index, **14 of 19** putative three-label fragments use 48 kHz audio, including **all nine** with three earlier 5R1 profiles. Setting that block aside leaves **no** eligible three-label 5R1 fragment. The file-wide resemblance scores below use catalogue intervals alone. The paired-tag caller test and the 2014–16 role comparison also do not depend on these audio links.
+
 ## Two 5R1 candidates in one recording
 
 Among 11 historical recording keys off Dominica, only **11 February 2010** supplied three attributed animals with three or more earlier 5R1s each. The training counts were 42 for 5562, nine for 6035 and 21 for 6058. We used only earlier dates, excluding ambiguous gap trains. Across 41 assigned 5R1 calls in that file, 34 were closest to their own caller. Only two of the other seven passed both direction checks.
 
-| Call ID | Resembled | What the reconstructed excerpt suggests |
+| Call ID | Resembled | Original ordering under the disputed link |
 | --- | --- | --- |
-| 3459 by 6058 | 6035 | Group 1124 starts with this call. The next mark, 3517, is credited to **6058 again**, about 0.549 s after the end. |
-| 3465 by 6058 | 5562 | Group 1130 starts with 3513 by **5562**, then 6058 enters about **0.514 s after 5562 finishes**. The excerpt ends about 0.5 s after 6058 finishes. No next caller can be established. |
+| 3459 by 6058 | 6035 | The join places this call first in group 1124 and 3517 by **6058 again** about 0.549 s after its end. |
+| 3465 by 6058 | 5562 | The join places 3513 by **5562** first in group 1130 and 3465 about **0.514 s after 3513 ends**. Only 0.5 s remains after 3465. |
 
-Call 3465 was the closest match to 3513 among 6058's 15 same-file 5R1s. This raises a useful alternative. A caller could be matching an earlier sound while answering. We selected this comparison post hoc. Of five adjacent differently credited 5R1 pairs, one overlapped and one other pair also ranked first against that speaker's alternatives, in a pool of only three. Even the profile match is fragile. Each candidate survived three of five leave-one-training-date-out checks. Only 3465 survived replacing means with medians. **Neither excerpt contains three identified voices.**
+Call 3465 was the closest match to 3513 among 6058's 15 same-file 5R1s. We selected this comparison post hoc. Whether 3513 came first is unknown, so matching an earlier sound while answering remains speculative. Of five differently credited 5R1 pairs adjacent under the original joins, one overlapped and one other pair also ranked first against that speaker's alternatives, in a pool of only three. Even the profile match is fragile. Each candidate survived three of five leave-one-training-date-out checks. Only 3465 survived replacing means with medians. **Neither excerpt contains three identified voices.**
 
-The timestamps rely on joins of short WhAM excerpts. We rechecked the original samples. At the proposed times, **0/11** clicks in 1124 and **0/10** in 1130 met the amplitude check, compared with **23/23** in January 2005 group 64. Even varying the common time origin and plausible sample-rate ratios gave at most three hits per candidate fragment. The calls could be masked or misaligned. No acoustic confirmation of this ordering.
+Our original waveform check used a different detector from #1011. At the proposed times, **0/11** clicks in 1124 and **0/10** in 1130 met the amplitude check, compared with **23/23** in January 2005 group 64. Even varying the common time origin and plausible sample-rate ratios gave at most three hits per candidate fragment. The same screen found 9/31 peaks in group 826. These counts cannot establish masking, caller identity or the order of the labelled calls.
 
 ### Why the earlier promising case fails
 
-Of 19 recovered stretches with three labels, nine had all three earlier 5R1 profiles. Twelve of the 13 eligible 5R1s were closest to the credited producer. The exception, 3466, was **farther** from the alternative 5562 than its producer usually was. No 5R1 passed the full rule. Six had a usable two-voice history and five of those were last in their excerpt.
+For comparison, retaining the original joins gave 19 stretches with three labels, nine with all three earlier 5R1 profiles. Twelve of the 13 eligible 5R1s were closest to the credited producer. The exception, 3466, was **farther** from the alternative 5562 than its producer usually was. No 5R1 passed the full rule. Six had a usable two-voice history and five of those were last in their excerpt.
 
-The remaining case, 3500 in group 1133, is instructive. It is a nominal win for a rule forced to choose between companions. The last speaker was 6058 and the next was apparently 6035, 0.790 s later. Yet the distances were **0.098 to the caller 5562**, 0.227 to 6035 and 0.237 to 6058. The cue moved closer to *both* companions. Its group scored 0/30 on the waveform check. The May 2008 apparent win in group 826 used a **six-click** cue, outside this test. Of 12 historical 1+1+3 calls with all profiles in the three-label stretches, 3489 and 3483 passed resemblance. Neither had both alternatives on record beforehand.
+The remaining case, 3500 in group 1133, is instructive. It is a nominal win for a rule forced to choose between companions. The disputed join places 6058 before the cue and 6035 after it, 0.790 s later. Yet the distances were **0.098 to the caller 5562**, 0.227 to 6035 and 0.237 to 6058. The cue moved closer to *both* companions. Its group scored 0/30 on the waveform check. The May 2008 apparent win in group 826 used a **six-click** cue, outside this test. Of 12 historical 1+1+3 calls with all profiles in the three-label stretches, 3489 and 3483 passed resemblance. Neither had both alternatives on record beforehand.
 
 ## When rhythm and recency disagree
 
@@ -51,4 +59,4 @@ An additional check on 5,731 birth annotations reproduced every local number usi
 
 ## What would change the verdict?
 
-Recover the continuous master and click timestamps for **2010-DOM20100211_0014_processed441-SPOON-KNIFE-CAN**, especially IDs 3459, 3465, 3500, 3513 and 3517. Start by confirming whether 3513 precedes 3465 as the excerpt suggests. Then check whether call 3465 predicts any later entry beyond the existing alternation. Independent positions, call assignments and both listeners' prior activity are essential. In new encounters, test whether multiple callers match the same whale **before it enters**, controlling for its earlier call, proximity, movement and the conversational order. The current evidence cannot distinguish an intentional name from ordinary variation.
+Recover the continuous master and click timestamps for **2010-DOM20100211_0014_processed441-SPOON-KNIFE-CAN**, especially IDs 3459, 3465, 3500, 3513 and 3517. Establish the order of 3513 and 3465 directly on that recording. Then check whether call 3465 predicts any later entry beyond the preceding turn sequence. Independent positions, call assignments and both listeners' prior activity are essential. In new encounters, test whether multiple callers match the same whale **before it enters**, controlling for its earlier call, proximity, movement and the conversational order. The current evidence cannot distinguish an intentional name from ordinary variation.

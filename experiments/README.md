@@ -4252,4 +4252,4 @@ In `identity.csv` filter `both=1` for the same-day pair comparison. Multiple row
 
 ## Borrowed rhythm
 
-[Replay the three-voice test](borrow-replay.md) with historical signatures, local roles and an audio check.
+[Replay the three-voice test](borrow-replay.md) with historical signatures, local roles and an audio check. [Check the disputed historical links](borrow-replay.md#check-the-historical-links) before using any fragment timings.
