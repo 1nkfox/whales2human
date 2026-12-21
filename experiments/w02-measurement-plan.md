@@ -119,3 +119,14 @@ the relative onsets of both patterns in these files and apply the same
 spectral rule separately to all excluded 120 kHz clips. Check for 6108
 and for other ordered coda matches in those two files. This is a source
 lookup, with no change to either the spectral thresholds or W02.
+
+### What if the counts were wrong too?
+
+After seeing the single transfers and five-versus-five counts, check
+the minimal number of one-way changes if the series sizes may change.
+Keep every time fixed. Move each pair of B marks to A without moving
+any back (seven versus three), report the resulting first five and
+repeat the pressure and score checks. Include a summary for both starts
+fixed. This supplements the planned comparisons. No actual correction.
+After finding identical 242.8 ms delays in two clips we also compared
+their shared stereo samples directly to check for duplication.
