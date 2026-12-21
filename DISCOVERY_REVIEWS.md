@@ -218,4 +218,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
 
+*Reviewed 2026-12-20 in [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361). No discovery changed. The [separate array check](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) still rejects the same assignment at all four assumed speeds. The correction concerns sediment attribution and conditional counts.*
+
 *Reviewed 2026-12-20 in [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226). No discovery changed. [First free](theories/current/birth-layers.md) recovered 68/77 successors. The #159 follow-up recovered 77/77 from timing. The 79/84 W01 hits remain.*
