@@ -1,10 +1,13 @@
 # T-548 · Do other voices start into the tag wearer's codas beyond their own calling cycle?
 
 Status: **supported as frozen on reused recordings (exploratory), weakened by post hoc
-checks.** The excess sits mainly in other-voice codas whose pulse interval matches the
-wearer's. Without them the effect is not distinguishable from none (HR 1.49, 0.89–2.50).
-This is an open question, not a discovery. (Earlier version of this status line: "supported
-on reused recordings (exploratory).")
+checks.** The frozen model pools all voices of a tag in one baseline, so by itself it does
+not control each voice's own clock (code review). With one baseline per voice, the hazard
+ratio is 1.92 (1.03–3.60), a narrow survival. The excess sits mainly in other-voice codas
+whose pulse interval matches the wearer's. Without them the effect is not distinguishable
+from none: HR 1.49 (0.89–2.50) per tag and 1.38 (0.82–2.30) per voice. This is an open
+question, not a discovery. (Earlier versions of this status line: "supported on reused
+recordings (exploratory)", then the same status without the per-voice numbers.)
 
 **Other voices (annotated non-wearer roles) start a coda in the first second after a tag
 wearer's coda onset about twice as often as their own calling rhythm predicts.** Earlier work found that other voices start inside
@@ -14,8 +17,11 @@ bouts). One explanation needs no reaction at all. Each other voice could simply 
 own schedule, with the wearer's codas happening to fall where those schedules come due. On
 the S19A tags, **275** other-voice coda starts came within 1 s after a wearer coda onset.
 Rotating the wearer's codas gives **154.1** expected (1.78×). Comparing moments at the
-**same time since that voice's own last coda ended** gives **156.3** expected (1.76×). So the
-voices' own pauses explain almost none of the excess. With the wearer's recent calling and
+**same time since that voice's own last coda ended** gives **156.3** expected (1.76×). That
+comparison pools all voices of a tag. Matching each voice only against its own silences
+(post hoc, code review) gives **183.5** expected (1.50×). So the voices' own pauses explain
+about a quarter of the rotation excess, not "almost none" as an earlier version of this page
+said ([details](#post-hoc-check-each-voices-own-clock-code-review)). With the wearer's recent calling and
 ending, and other voices' activity, in the model, the start rate in that second is
 **2.04×** the rate at other moments of the same own cycle. The date jackknife 95% interval
 is 1.18–3.50. None of 499 rotations gave a coefficient as high (p 0.002).
@@ -36,6 +42,16 @@ lower than all 200 per-tag-matched random removals of the same number of codas (
 that the most direct non-social reading, mislabelled own codas, has not been ruled out
 ([details](#post-hoc-check-other-voice-codas-with-the-wearers-pulse-interval-pre-publication-review)).
 
+**Post hoc, after code review, the own-cycle rival is only narrowly excluded.** The frozen
+model gives each tag one baseline. When voices on a tag have different pause lengths, that
+does not hold each recipient's own clock fixed. A synthetic test shows the problem. Two
+voices call on fixed clocks with no response to the wearer, and the frozen model returns
+**supported** (HR 14.3). One baseline per recipient voice gives HR **1.92 (jackknife
+1.03–3.60)** on the real data, rotation p 0.002, held-out gain +0.0126, positive on 9 of 13
+dates. The frozen gates, applied post hoc to this fit, still pass. With the IPI-near codas
+also removed, HR is **1.38 (0.82–2.30)**
+([details](#post-hoc-check-each-voices-own-clock-code-review)).
+
 @Takexito · [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) ·
 [plan, frozen before scoring](../../experiments/join-cycle-plan.md) ·
 [scorer](../../experiments/join_cycle.py) · [independent checker](../../experiments/join_cycle_check.py) ·
@@ -49,7 +65,9 @@ ones that neither whale produced in reaction to the other. If other voices call 
 cycle and the wearer tends to start where those cycles come due, rotation shows an "excess"
 of joining with no reaction behind it. Here each other voice (a local role on one tag and
 recording) is the recipient. Its clock is the time since its own last coda **ended**. The
-model leaves that baseline free on each tag. The cue is a wearer coda onset in the last
+model leaves that baseline free on each tag. All voices of a tag share it, which does not
+control voice-specific pause lengths (see the
+[post hoc voice check](#post-hoc-check-each-voices-own-clock-code-review)). The cue is a wearer coda onset in the last
 second. Only the first click of that coda needs to have been heard, so no feature looks
 ahead. [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) applied
 own-timing matching to the delayed peak after an end, not to starts inside a coda.
@@ -258,6 +276,61 @@ The bout-level baseline absorbs part of the excess (O/E_own 1.76 → 1.52, HR 2.
 but the interval stays above 1 on the full cohort. Combined with the IPI check, it does not:
 HR 1.38 (0.84–2.25). The checker reproduces the tag × cluster fit to 6 decimals.
 
+## Post hoc check: each voice's own clock (code review)
+
+This check was added after an automated code review of #548. It is **post hoc** and not part
+of the frozen verdict. The plan's risk set at each start holds all of that tag's silences at
+the same elapsed time, whichever voice they belong to. If voices on one tag have different
+pause lengths, a fast voice's starts are compared with a slow voice's silences at the same
+elapsed time. Where the wearer's codas fall relative to each voice's schedule then decides
+the cue coefficient. That is exactly the own-cycle rival the test meant to exclude.
+
+**Counterexample (self-test `synth_clock`, both scripts).** Six synthetic tags, one date
+each. The wearer calls every 2 s. Voice 2 starts 0.3 s after each wearer onset and pauses a
+fixed 1.8 s. Voice 3 starts 1.5 s after every tenth onset and pauses 19.8 s. Neither voice
+responds to anything. The frozen model returns **supported**: HR 14.29, jackknife
+13.47–15.15, gain +0.0135 on 6 of 6 dates, p 0.05 with 19 rotations. One baseline per tag ×
+activity cluster gives the same HR, 14.29. One baseline per voice gives HR **1.00**. Adding
+the voice's own onset count in the last 60 s as a covariate (r) on the per-tag baseline does
+**not** remove the artefact (HR 6.31). Only the per-voice baseline does. A planted joining
+effect (`synth_tag`, one voice per tag) keeps HR 3.15–3.28 under every variant.
+
+**Fits.** The per-voice baseline compares each start only with the same voice's other
+silences at equal elapsed time. 77 of the 1,617 starts are alone in their voice's risk set
+and carry no information. The covariate r = log(1 + the voice's own unflagged onsets in
+(t − 60, t]) is a history-derived calling rate, available at t.
+
+| Baseline | O | E_own | O/E_own | HR (date jackknife 95%) | Held-out gain, dates > 0 | Rotation p (499) |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| Per tag (frozen, for reference) | 275 | 156.35 | 1.76 | 2.04 (1.18–3.50) | +0.0115, 7 of 13 | 0.002 |
+| **Per voice** | 275 | 183.54 | 1.50 | **1.92 (1.03–3.60)** | +0.0126, 9 of 13 | 0.002 |
+| Per tag + r (fails the counterexample) | 275 | 156.35 | 1.76 | 2.23 (1.38–3.61) | +0.0225, 9 of 13 | — |
+| Per voice + r | 275 | 183.54 | 1.50 | 2.05 (1.22–3.45) | +0.0262, 10 of 13 | 0.002 |
+| **Per voice, IPI-near rows removed** | 139 | 113.54 | 1.22 | **1.38 (0.82–2.30)** | +0.0019, 9 of 12 | — |
+| Per tag + r, IPI-near rows removed | 139 | 103.07 | 1.35 | 1.67 (1.11–2.50) | +0.0076, 9 of 12 | — |
+| Per voice + r, IPI-near rows removed | 139 | 113.54 | 1.22 | 1.57 (1.08–2.27) | +0.0189, 10 of 12 | — |
+
+Without the dominant date 2015-03-02 (refit), the per-voice HR is 2.65. Its rotation null
+gives E_rot 154.13 and a median rotated β of 0.011, and no rotation reached the observed β.
+Applied post hoc to the per-voice fit, the frozen gates give **supported**. The coefficient
+of r is positive in every fit (0.64–0.99). A voice that has called more in the last minute
+starts again sooner.
+
+**Reading.** The per-voice baseline is the control the counterexample calls for, so it is
+the main line here. On the full cohort the cue effect survives it, but narrowly. The
+jackknife lower bound is 1.03. O/E_own falls from 1.76 to 1.50, so voice-specific pacing
+accounts for about a quarter of the excess over rotation ((183.5 − 154.1) / (275 − 154.1)).
+The earlier sentence "the voices' own pauses explain almost none of the excess" was wrong
+and has been replaced. Combined with the IPI-near removal, the per-voice fit gives 1.38
+(0.82–2.30), which is not distinguishable from no effect. That agrees with the earlier
+per-tag (1.49) and per-cluster (1.38) results. Adding r to the per-voice fit gives 1.57
+(1.08–2.27) after IPI removal. That is one of seven post hoc fits, chosen after the frozen
+score, so we do not read it as rescuing the effect. The own-cycle rival is therefore
+excluded only on the full cohort, and only narrowly. The mislabelled-own-coda rival remains
+open. Commands and expected lines are in
+[experiments/README.md](../../experiments/README.md#joining-beyond-the-own-cycle). The
+checker reproduces all six real-data fits to 6 decimals.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
@@ -280,6 +353,10 @@ HR 1.38 (0.84–2.25). The checker reproduces the tag × cluster fit to 6 decima
   effect. Assigning starts to tracks can itself create overlap ratios
   ([#129](https://github.com/DenisSergeevitch/whales2human/pull/129)). The shared-click
   screen removes the most direct form of double annotation (HR 1.78 remains), but not these.
+- **Pooled own clocks.** The frozen per-tag baseline does not control voice-specific pause
+  lengths. A synthetic example with no response returns "supported" under it. The post hoc
+  per-voice baseline removes that artefact, but it leaves 77 starts without a comparison
+  and was chosen after scoring.
 - **Partial annotation of other voices.** Unannotated codas of a voice lengthen its apparent
   own cycle. This affects both arms of the comparison but is not measured.
 - **Uneven forecast value.** The gain comes mostly from a few dates (2014-04-16, 2015-03-26,
@@ -289,7 +366,7 @@ HR 1.38 (0.84–2.25). The checker reproduces the tag × cluster fit to 6 decima
 ## Next test
 
 On recordings not yet used, freeze the same own-cycle model for other voices joining a
-wearer onset. First rule out mislabelled own codas. For the IPI-near joined codas, check from
+wearer onset, with one baseline per recipient voice (not per tag). First rule out mislabelled own codas. For the IPI-near joined codas, check from
 audio or tag acceleration (the flutter a whale's own click produces on its tag, as #71
 suggests) whether the wearer produced them. Score the far-IPI codas separately with the
 split frozen in advance. Also check the joined codas from audio, to confirm separate sources and full

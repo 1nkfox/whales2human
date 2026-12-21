@@ -40,6 +40,9 @@ REASONS = ("focal unknown", "unknown end", "duplicate flag", "own overlap",
            "origin blocked", "no follow-up", "retained")
 NAMES = ("z", "c", "w", "o", "q")
 FULL, BASE = (0, 1, 2, 3, 4), (1, 2, 3, 4)
+# post hoc (code review of #548): r = log(1 + the recipient voice's own unflagged onsets
+# in (t - 60, t]), a history-derived measure of its own calling rate
+FULL_R, BASE_R = (0, 1, 2, 3, 4, 5), (1, 2, 3, 4, 5)
 
 
 def ticks(s):
@@ -294,7 +297,9 @@ def risk_sets(ivs, stratum="tag"):
     """For each event: (event index, [indices at risk], elapsed).
 
     stratum "tag" is the frozen rule; "cl" (post hoc, pre-publication review) uses
-    one stratum per tag x activity cluster of the origin."""
+    one stratum per tag x activity cluster of the origin; "voice" (post hoc, code
+    review) uses one stratum per recipient voice (Tag, REC, Whale), so each voice's
+    silences are compared only with its own silences at the same elapsed time."""
     by_tag = defaultdict(list)
     for i, v in enumerate(ivs):
         by_tag[v[stratum]].append(i)
@@ -308,11 +313,13 @@ def risk_sets(ivs, stratum="tag"):
     return out
 
 
-def design(ivs, rs, W, O, cue=CUE, clock=None):
+def design(ivs, rs, W, O, cue=CUE, clock=None, own=False):
     """Per event: (date, Counter{covariate tuple: count}, event tuple).
 
     W[tag] = (wearer onsets, wearer ends); O[tag] = (other onsets, per voice).
-    clock(j) gives the absolute time origin of interval j (default its E)."""
+    clock(j) gives the absolute time origin of interval j (default its E).
+    own (post hoc, code review): append r = log(1 + the voice's own onsets in
+    (t - 60, t])."""
     out = []
     for i, R, e in rs:
         tag = ivs[i]["tag"]
@@ -323,6 +330,8 @@ def design(ivs, rs, W, O, cue=CUE, clock=None):
         for j in R:
             t = ivs[j]["E"] + e
             x = covariates(t, ivs[j]["voice"], won, wen, oon, oper, cue)
+            if own:
+                x += (math.log1p(count_in(oper.get(ivs[j]["voice"], []), t - HORIZON, t)),)
             cnt[x] += 1
             if j == i:
                 ev = x
@@ -390,22 +399,22 @@ def solve(A, b):
     return [M[i][n] / M[i][i] for i in range(n)]
 
 
-def heldout(D):
+def heldout(D, full=FULL, base=BASE):
     dates = sorted({d for d, _, _ in D})
     per, allg = {}, []
     for d in dates:
         tr = [x for x in D if x[0] != d]
         te = [x for x in D if x[0] == d]
-        bf, bb = fit(tr, FULL), fit(tr, BASE)
-        g = [term(bf, FULL, cnt, ev) - term(bb, BASE, cnt, ev) for _, cnt, ev in te]
+        bf, bb = fit(tr, full), fit(tr, base)
+        g = [term(bf, full, cnt, ev) - term(bb, base, cnt, ev) for _, cnt, ev in te]
         per[d] = (len(te), sum(g) / len(g))
         allg += g
     return sum(allg) / len(allg), per
 
 
-def jackknife(D):
+def jackknife(D, full=FULL):
     dates = sorted({d for d, _, _ in D})
-    bs = [fit([x for x in D if x[0] != d], FULL)[0] for d in dates]
+    bs = [fit([x for x in D if x[0] != d], full)[0] for d in dates]
     mb = sum(bs) / len(bs)
     k = len(bs)
     se = math.sqrt((k - 1) / k * sum((b - mb) ** 2 for b in bs))
@@ -453,13 +462,13 @@ _POOL = {}
 def _rot_job(rot):
     g = _POOL
     W = {t: wearer_index(c["group"], g["flagged"], rot[t]) for t, c in g["ctx"].items()}
-    Dr = design(g["ivs"], g["rs"], W, g["O"])
-    return fit(Dr, FULL)[0], observed(Dr)
+    Dr = design(g["ivs"], g["rs"], W, g["O"], own=g["own"])
+    return fit(Dr, FULL_R if g["own"] else FULL)[0], observed(Dr)
 
 
-def run_rotations(ctx, ivs, rs, O, flagged, R, jobs):
+def run_rotations(ctx, ivs, rs, O, flagged, R, jobs, own=False):
     shifts = rotation_shifts(ctx, R)
-    _POOL.update(ctx=ctx, ivs=ivs, rs=rs, O=O, flagged=flagged)
+    _POOL.update(ctx=ctx, ivs=ivs, rs=rs, O=O, flagged=flagged, own=own)
     if jobs > 1:
         import multiprocessing as mp
         with mp.get_context("fork").Pool(jobs) as pool:
@@ -558,16 +567,17 @@ def without(rows, lines):
     return [dict(r, focal=-1) if r["line"] in lines else r for r in rows]
 
 
-def quick(rows, tdate, flagged, stratum="tag", jack=False):
+def quick(rows, tdate, flagged, stratum="tag", jack=False, own=False):
     ivs, why, ctx, _ = build(rows, tdate, flagged)
     rs = risk_sets(ivs, stratum)
     W = {t: wearer_index(c["group"], flagged) for t, c in ctx.items()}
     O = {t: other_index(c["group"], flagged) for t, c in ctx.items()}
-    D = design(ivs, rs, W, O)
-    b = fit(D, FULL)
-    res = dict(n_iv=len(ivs), n_ev=len(D), O=observed(D), E_own=e_own(D), beta=b, D=D)
+    D = design(ivs, rs, W, O, own=own)
+    b = fit(D, FULL_R if own else FULL)
+    res = dict(n_iv=len(ivs), n_ev=len(D), O=observed(D), E_own=e_own(D), beta=b, D=D,
+               ivs=ivs, rs=rs, ctx=ctx, O_idx=O)
     if jack:
-        se, _ = jackknife(D)
+        se, _ = jackknife(D, FULL_R if own else FULL)
         res.update(se=se, lo=math.exp(b[0] - 1.96 * se), hi=math.exp(b[0] + 1.96 * se))
     return res
 
@@ -714,6 +724,57 @@ def posthoc_strata(rows, out=print):
     near = {l for l, c in cls.items() if c == "near"}
     r = quick(without(rows, near), tdate, flagged, stratum="cl", jack=True)
     out("tag x cluster strata, IPI-near rows removed: " + fmt(r))
+
+
+# ---------------------------------------------------------------- post hoc: recipient's own clock
+# Added after the automated code review of #548; not in the frozen plan, not used for the
+# frozen verdict. Pooling all voices of a tag in one risk set does not control each
+# voice's own pause distribution: two voices with different fixed clocks at different
+# phases give a large cue "effect" with no response at all (self-test synth_clock).
+
+SPECS = (("voice", False, "voice strata (one baseline per recipient voice)"),
+         ("tag", True, "tag strata + own-rate covariate r"),
+         ("voice", True, "voice strata + own-rate covariate r"))
+
+
+def posthoc_voice(rows, R=ROTATIONS, out=print, jobs=1):
+    tdate = tag_dates(rows)
+    flagged = flag_duplicates(rows, tdate)
+    near = {l for l, c in ipi_classes(rows, signatures(rows, flagged)).items() if c == "near"}
+    out("POST HOC recipient baseline (code review): r = log(1 + own onsets in (t-60, t])")
+    res = {}
+    for label, rr in (("frozen cohort", rows), ("IPI-near rows removed", without(rows, near))):
+        for stratum, own, name in SPECS:
+            full = FULL_R if own else FULL
+            r = quick(rr, tdate, flagged, stratum=stratum, jack=True, own=own)
+            D, rs, ivs = r["D"], r["rs"], r["ivs"]
+            single = sum(1 for _, Rk, _ in rs if len(Rk) == 1)
+            gain, per = heldout(D, full, BASE_R if own else BASE)
+            npos = sum(1 for n, g in per.values() if n >= 10 and g > 0)
+            nsc = sum(1 for n, g in per.values() if n >= 10)
+            dom = Counter(d for d, _, _ in D).most_common(1)[0][0]
+            bdom = fit([x for x in D if x[0] != dom], full)[0]
+            out(f"{name}, {label}: " + fmt(r))
+            out(f"   events alone in their risk set {single} of {len(rs)}; held-out gain "
+                f"{gain:.6f} nats/event, positive on {npos} of {nsc} scored dates; "
+                f"without {dom} (refit) beta cue {bdom:.6f}, HR {math.exp(bdom):.4f}"
+                + (f"; beta r {r['beta'][5]:.6f}" if own else ""))
+            # rotations only where the recipient's own clock is controlled (voice strata);
+            # the own-rate covariate alone fails the synth_clock self-test
+            if R > 0 and label == "frozen cohort" and stratum == "voice":
+                rb, rc = run_rotations(r["ctx"], ivs, rs, r["O_idx"], flagged, R, jobs, own)
+                b0 = r["beta"][0]
+                pu = (1 + sum(1 for b in rb if b >= b0)) / (1 + R)
+                pl = (1 + sum(1 for b in rb if b <= b0)) / (1 + R)
+                Er = sum(rc) / R
+                oer = r["O"] / Er if Er > 0 else None
+                v = verdict(r["n_ev"], r["O"], oer, b0, pl, pu, gain, per, bdom, r["hi"])
+                out(f"   rotations {R}: E_rot {Er:.4f}, median rotated beta "
+                    f"{sorted(rb)[len(rb) // 2]:.6f}, p_upper {pu:.4f}, p_lower {pl:.4f}; "
+                    f"frozen gates applied post hoc: {v}")
+                r["verdict"] = v
+            res[(label, stratum, own)] = r
+    return res
 
 
 def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False,
@@ -885,6 +946,24 @@ def synth_tag(tag, mode, seed, date, n=150):
     return rows
 
 
+def synth_clock(tag, date, k, n=150):
+    """Post hoc (code review): no response to the wearer. Wearer codas every 2 s; voice 2
+    starts 0.3 s (+0.05 k) after each wearer onset with a fixed 1.8 s pause; voice 3
+    starts 1.5 s after every tenth wearer onset with a fixed 19.8 s pause."""
+    rows, line = [], (k + 1) * 10000
+    for i in range(n):
+        rows.append(synth_row(line, tag, round(10 + 2 * i, 4), [0.2, 0.2], 1, date, "1"))
+        line += 1
+    for i in range(n - 1):
+        rows.append(synth_row(line, tag, round(10.3 + 0.05 * k + 2 * i, 4), [0.1, 0.1], 0,
+                              date, "2"))
+        line += 1
+    for i in range((2 * n - 20) // 20):
+        rows.append(synth_row(line, tag, round(11.5 + 20 * i, 4), [0.1, 0.1], 0, date, "3"))
+        line += 1
+    return rows
+
+
 def self_test():
     D = "2015-01-01"
     # no look-ahead: an onset after t never enters z; an end after t never enters c
@@ -985,6 +1064,25 @@ def self_test():
     assert verdict(500, 100, 1.5, 1.0, 0.99, None, 0.1, {"d": (50, 0.1)}, 1.0, 3.0) != "supported"
     assert verdict(500, 100, 1.5, -0.5, 0.01, 0.99, -0.1, {"d": (50, -0.1)}, -0.5, 0.9) == "refuted"
     assert verdict(500, 100, 0.9, 1.0, 0.99, 0.001, 0.1, {"d": (50, 0.1)}, 1.0, 3.0) == "evidence gap"
+    # post hoc (code review): voice-specific clocks, no response. The frozen tag-pooled
+    # model calls this "supported"; voice strata must not find a cue effect.
+    rows = []
+    for k in range(6):
+        rows += synth_clock(f"T{k}", f"2015-0{k + 1}-01", k)
+    res = analyse(rows, R=19, out=lambda s: None, sens=False)
+    assert res["verdict"] == "supported" and res["beta"][0] > 1, res["verdict"]
+    td = tag_dates(rows)
+    rv = quick(rows, td, set(), stratum="voice")
+    assert abs(rv["beta"][0]) < 1e-6 and rv["O"] == round(rv["E_own"], 9), rv["beta"]
+    # the own-rate covariate alone does not remove this artefact (HR about 6.3)
+    assert quick(rows, td, set(), stratum="tag", own=True)["beta"][0] > 1
+    # planted joining still survives voice strata and the own-rate covariate
+    rows = []
+    for k in range(6):
+        rows += synth_tag(f"T{k}", "join", 100 + k, f"2015-0{k + 1}-01")
+    td = tag_dates(rows)
+    for st, own in (("voice", False), ("tag", True), ("voice", True)):
+        assert quick(rows, td, set(), stratum=st, own=own)["beta"][0] > 0.3, (st, own)
     # post hoc helpers (review): coda IPI skips 0, 65535 and blanks; removal keeps clusters
     assert coda_ipi(["3.1", "0.0", "65535", "3.3", " ", ""]) == Fraction(16, 5)
     assert coda_ipi(["0", "65535"]) is None
@@ -1010,6 +1108,9 @@ def main():
     ap.add_argument("--draws", type=int, default=DRAWS)
     ap.add_argument("--posthoc-strata", action="store_true",
                     help="post hoc (review): tag x activity-cluster baseline; skips the frozen run")
+    ap.add_argument("--posthoc-voice", action="store_true",
+                    help="post hoc (code review): recipient-specific baselines (voice strata, "
+                         "own-rate covariate), with --rotations; skips the frozen run")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -1019,6 +1120,9 @@ def main():
     rows = load(Path(a.root), manifest())
     if a.posthoc_strata:
         posthoc_strata(rows)
+        return
+    if a.posthoc_voice:
+        posthoc_voice(rows, a.rotations, jobs=a.jobs)
         return
     if a.posthoc_ipi:
         posthoc_ipi(rows, jobs=a.jobs, draws=a.draws)

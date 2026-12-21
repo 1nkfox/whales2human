@@ -577,6 +577,33 @@ def selftests():
     r0 = [iv for iv in ivt if iv['A'].line == 3]
     assert r0 and r0[0]['reason'] == 'blocked', r0
     assert ex['origin blocked'] == 1, ex
+    # post hoc (code review of #548): voice-specific fixed clocks, no response to the
+    # wearer. Tag-pooled risk sets give a large cue effect; voice strata give none.
+    rows4, dates4, ln = [], {}, 2
+    def S(tag, whale, focal, start, gap):
+        g = ticks(gap)
+        return make_row(ln, tag, 'r1', whale, focal, ticks(start), 3, [g, g] + [0] * 38)
+    for k in range(6):
+        tag = 'T%d' % k
+        dates4[tag] = 'd%d' % k
+        for i in range(150):
+            rows4.append(S(tag, '1', '1', str(10 + 2 * i), '0.2')); ln += 1
+        for i in range(149):
+            rows4.append(S(tag, '2', '0', str(Fraction('10.3') + Fraction(k, 20) + 2 * i), '0.1')); ln += 1
+        for i in range(14):
+            rows4.append(S(tag, '3', '0', str(Fraction('11.5') + 20 * i), '0.1')); ln += 1
+    T4, iv4, _, _, _ = build(rows4, dates4)
+    for by_voice, own in ((False, False), (True, False), (False, True), (True, True)):
+        ev4 = voice_events(iv4, by_voice)
+        if own:
+            d4 = design_own(ev4, iv4, T4)
+            b4 = fit([(x6(xe), [(x6(k), n) for k, n in mem]) for xe, mem in d4], 6)[0]
+        else:
+            b4 = analysis_core(design(ev4, iv4, T4), ev4)[0][0]
+        if by_voice:
+            assert abs(b4) < 1e-6, (by_voice, own, b4)
+        else:
+            assert b4 > 1, (by_voice, own, b4)   # own rate alone does not fix it
     print('self-tests passed')
 
 
@@ -615,9 +642,113 @@ def report(des, evs, niv):
                                     math.exp(beta[0] - 1.96 * se), math.exp(beta[0] + 1.96 * se)))
 
 
+# ---------------------------------------------------------------- post hoc (code review of #548)
+# Recipient-specific baselines: one stratum per recipient voice, and/or the voice's own
+# onset count in (t - 60 s, t] as a covariate r (entered as log(1 + n)).
+def design_own(evs, ivs, T):
+    out = []
+    for ev in evs:
+        info = T[ev['tag']]
+        cc = Counter()
+        xe = None
+        for j, t in ev['mem']:
+            iv = ivs[j]
+            z, c, w = cov(info, iv['voice'], t, info['won'], info['wend'])
+            o, q = cov_other(info, iv['voice'], t)
+            r = cnt(info['von'].get(iv['voice'], []), t - 60 * SEC, t)
+            key = (z, c, w, o, q, r)
+            cc[key] += 1
+            if j == ev['i']:
+                xe = key
+        out.append((xe, list(cc.items())))
+    return out
+
+
+def x6(key):
+    z, c, w, o, q, r = key
+    return (float(z), float(c), lg(w), lg(o), float(q), lg(r))
+
+
+def report6(des, evs, niv):
+    data = []
+    for xe, mem in des:
+        cc = Counter()
+        for k, n in mem:
+            cc[x6(k)] += n
+        data.append((x6(xe), list(cc.items())))
+    O = sum(1 for xe, mem in des if xe[0] == 1)
+    E = sum(sum(n for k, n in mem if k[0] == 1) / sum(n for k, n in mem) for xe, mem in des)
+    beta = fit(data, 6)
+    dates = sorted(set(e['date'] for e in evs))
+    jb = [fit([data[k] for k, e in enumerate(evs) if e['date'] != d], 6)[0] for d in dates]
+    nd = len(jb)
+    mb = sum(jb) / nd
+    se = math.sqrt((nd - 1) / nd * sum((b - mb) ** 2 for b in jb))
+    return ('intervals=%d events=%d O=%d E_own=%.6f beta_z=%.6f beta_r=%.6f HR=%.6f '
+            'jackknife SE=%.6f HR CI=[%.6f, %.6f]' % (
+                niv, len(des), O, E, beta[0], beta[5], math.exp(beta[0]), se,
+                math.exp(beta[0] - 1.96 * se), math.exp(beta[0] + 1.96 * se)))
+
+
+def voice_events(ivs, by_voice):
+    if not by_voice:
+        return risk_pairs(ivs)
+    for iv in ivs:
+        iv['tag_frozen'] = iv['tag']
+        iv['tag'] = '%s#%s' % (iv['tag'], '|'.join(iv['voice']))
+    evs = risk_pairs(ivs)
+    for e in evs:
+        e['tag'] = ivs[e['i']]['tag_frozen']
+    for iv in ivs:
+        iv['tag'] = iv['tag_frozen']
+    return evs
+
+
+def voice_fits(rows, dates, drop, label):
+    saved = {}
+    for r in rows:
+        if r.line in drop:
+            saved[r.line] = r.focal
+            r.focal = 'x'
+    try:
+        T, ivs, _, _, _ = build(rows, dates)
+        for by_voice, own, name in ((True, False, 'voice strata'),
+                                    (False, True, 'tag strata + own rate'),
+                                    (True, True, 'voice strata + own rate')):
+            evs = voice_events(ivs, by_voice)
+            if own:
+                print('POST HOC %s, %s:' % (name, label), report6(design_own(evs, ivs, T), evs, len(ivs)))
+            else:
+                print('POST HOC %s, %s:' % (name, label), report(design(evs, ivs, T), evs, len(ivs)))
+    finally:
+        for r in rows:
+            if r.line in saved:
+                r.focal = saved[r.line]
+
+
+def near_rows(T):
+    near = set()
+    for tag in sorted(T):
+        sig_v = sorted(r.ipi for r in T[tag]['rows']
+                       if r.focal == '1' and not r.flag and r.ipi is not None)
+        h = len(sig_v) // 2
+        if len(sig_v) < 10:
+            continue
+        sig = sig_v[h] if len(sig_v) % 2 else (sig_v[h - 1] + sig_v[h]) / 2
+        for r in T[tag]['rows']:
+            if r.focal == '0' and r.ipi is not None and abs(r.ipi - sig) <= Fraction(1, 10):
+                near.add(r.line)
+    return near
+
+
 def posthoc_main(D, what):
     rows, dates = read_inputs(D)
     T, ivs, excl, _, _ = build(rows, dates)   # sets duplicate flags
+    if what == 'voice':
+        near = near_rows(T)
+        voice_fits(rows, dates, set(), 'frozen cohort')
+        voice_fits(rows, dates, near, 'IPI-near rows removed (%d)' % len(near))
+        return
     if what == 'ipi':
         near, rest = set(), set()
         for tag in sorted(T):
@@ -652,7 +783,8 @@ def posthoc_main(D, what):
 
 
 def main():
-    for flag, what in (('--posthoc-ipi', 'ipi'), ('--posthoc-strata', 'strata')):
+    for flag, what in (('--posthoc-ipi', 'ipi'), ('--posthoc-strata', 'strata'),
+                       ('--posthoc-voice', 'voice')):
         if flag in sys.argv:
             posthoc_main(sys.argv[1], what)
             return
