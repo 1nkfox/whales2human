@@ -58,3 +58,7 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+## Does a close pair predict the next one?
+
+Allow general clustering. After two starts 1–5 ticks apart, do the next two roles start close together more often than after longer gaps? Holding both timing distributions and the order fixed in law, [a design calculation](../../experiments/recurrence-power.md) finds at most 27.44% and 31.38% power at 5% size on two views, even optimizing disjoint forecast times for a specified contrast. This failed the 80% requirement before scoring the association. More separate encounters and a model that generates successive histories are needed.
