@@ -6,7 +6,7 @@ was computed. Branch `swarm/c-array`, based on `caller-from-audio`.
 
 ## Why
 
-[Caller from audio](../theories/current/caller-audio.md) found that
+[Caller from audio](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT) found that
 the tag "wearer" labels behave like loudness labels (intensity predicts
 the focal flag with AUC 0.95–0.99) and that IPI alone cannot split
 same-sized companions. Caller labels grounded in physical position,
