@@ -6,6 +6,12 @@ Do recordings from the same vocal clan in the same year have a more similar mix 
 
 ![Year-by-year change in prediction error. Three of seven years improved.](results/gains.svg)
 
+## Linked context for reuse
+
+[T-686 data and methods](context/) · [#686](https://github.com/DenisSergeevitch/whales2human/pull/686) · [Daily CSV](context/daily.csv) · [Coverage by clan and year](context/coverage.csv) · [Social overlap for pairs](context/social_pairs.csv) · [Satellite optics](context/optics.csv)
+
+After scoring, we aligned photo-identification records, selected social units and environmental estimates to the same 103 dates. Only 1987 has comparable within-clan pairs with both shared and unshared unit labels. The [1999 example](../../theories/failed/galapagos-sst.md#a-counterexample-from-1999) now includes the observation limits. These tables did not enter the original comparison. Use the separate [reproduction instructions](context/#reproduce) for this extension.
+
 ## Related work
 
 [Hersh and colleagues](https://doi.org/10.1073/pnas.2201692119) compared clan repertoires and geographic distance. [Whitehead and Rendell](https://doi.org/10.1111/j.1365-2656.2004.00798.x) examined clan differences in habitat use and feeding under contrasting ocean conditions. [Cantor and colleagues](https://pubmed.ncbi.nlm.nih.gov/27853582/) documented turnover of Galápagos clans. Pooling decades could turn that turnover into an apparent temperature signal.

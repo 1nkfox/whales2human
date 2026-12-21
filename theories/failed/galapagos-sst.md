@@ -16,6 +16,8 @@ On 13 March, **72 of 79** Slow-Increasing clan codas had three clicks. On 6 Apri
 
 This was the largest miss for both models, selected after scoring. On a scale from 0 for identical distributions to 1 for no shared lengths, the observed difference was 0.808. The baseline predicted 0.116 and the temperature model predicted 0.114. The days were 24 days apart and the individual whales are unknown. Nine comparisons involving 13 March accounted for 86.6% of the temperature model’s 1999 squared error. Removing **all of 1999** and refitting still raised error by 3.91%.
 
+**Context added after scoring in [#686](https://github.com/DenisSergeevitch/whales2human/pull/686).** The [corrected photo-ID workbook](../../experiments/galapagos-ocean/context/SOURCES.md#gal-photo) lists unit T on all ten linked 1999 days. It records 25 photo-identifications on 13 March and just two on 6 April. The matching key is a date in the same region. The [coverage audit](../../experiments/galapagos-ocean/context/) cannot establish that the same animals called or that both samples represent the same group. These records do not explain the error.
+
 The reverse also occurred. For the Regular clan on 23 February and 14 April 1985 the anomalies differed by 3.11 °C, the widest gap in this sample, yet the observed distance was only 0.022. The largest *increase* in squared error from adding temperature occurred on 13 and 16 February 2013. The models predicted 0.088 and 0.034 against an observed 0.245. [All 338 estimates and errors](../../experiments/galapagos-ocean/results/predictions.csv)
 
 ## How we tested it
@@ -38,6 +40,6 @@ Mean squared error rose from **0.00955363 to 0.00992586**. The baseline minus ex
 
 ## What remains open
 
-The specific three-day surface anomaly model failed. These temperatures describe an approximately 83 km neighbourhood around each recording position. We do not know the whales’ previous locations, deep-water conditions, prey density or who produced each coda. Clan assignments also draw on vocal repertoires.
+The specific three-day surface anomaly model failed. These temperatures describe an approximately 83 km neighbourhood around each recording position. We do not know the whales’ previous locations, local conditions at dive depth, prey density or who produced each coda. Clan assignments also draw on vocal repertoires.
 
 **A follow-up hypothesis** is that changes in the mix of speakers and social activities account for more of the day-to-day variation than surface temperature does. The 1999 contrast motivates this question without settling it. A useful test needs new encounters with repeated photo-identified groups, independently attributed calls, consistent recording effort, activity labels and simultaneous depth and prey data. Compare the same identified whales across conditions, then test on separate encounters. To investigate meaning, also track recipients before and after each call. These seven years have been examined and cannot serve as fresh confirmation.
