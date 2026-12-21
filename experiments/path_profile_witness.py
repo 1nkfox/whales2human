@@ -1,5 +1,7 @@
 """T-834. Check long development gaps on C and B1-B3. Keep target times out of alignment."""
 import argparse
+from collections import Counter
+from itertools import pairwise
 import json
 from pathlib import Path
 import sys
@@ -18,12 +20,67 @@ def offsets(peaks, history, later, span):
     return result
 
 
-def audit(root, log):
+def continuations(channels, r):
+    """Keep the two histories fixed and read their very next extensions."""
+    a, b = r["ids"]
+    after = {}
+    seen = False
+    for t, k, active in bp.tracks(channels, Counter()):
+        if t == r["t"]:
+            assert k == b
+            history = [p.times for j in (a, b) for p in active[j][-4:]]
+            assert history == list(zip(*r["ticks"]))
+            seen = True
+        elif t > r["t"]+2*bp.RATE:
+            break
+        elif seen and k in (a, b):
+            after.setdefault(k, active[k][-1].times)
+    assert seen
+    return after.get(a), after.get(b)
+
+
+def competition(root, trials, lines, hashes):
+    """Post hoc detector check. Reinsert just one displaced peak, without deleting any."""
+    candidates = {(int(v[1]), int(v[3])): tuple(map(int, v[3:6])) for v in map(str.split, lines)
+                  if v[:1] == ["supported"] and v[2] == "0"}
+    for name, start in DEV.items():
+        original = bp.peaks(root/name, hashes[name], start)
+        loose = bp.peaks(root/name, hashes[name], start, audit=True)
+        for r in trials:
+            if r["file"] != name or r.get("alternative", r["gap"]) == r["gap"]:
+                continue
+            pulse = candidates[r["t"], r["t"]+r["alternative"]]
+            (ch, peak), = [(i, p) for i in range(3) for p in loose[i]
+                           if p.t == pulse[i] and p.stronger]
+            near = peak.t+peak.stronger
+            a, b = continuations(original, r)
+            assert list(b) == r["follow"]
+            print(name, r["t"], "A"+str(ch+1), "weaker", pulse, "ratio", round(peak.ratio, 4),
+                  "stronger", near, "next A", a, "matches", bool(a and a[ch] == near))
+            if a:
+                old = r["a"]
+                gaps = [y-x for x, y in pairwise(r["ticks"][0][:4])]
+                print("A delay changes ms", [(a[i]-a[0]-old[i]+old[0])/MS for i in (1, 2)],
+                      "gap / median ms", (a[0]-old[0])/MS, sorted(gaps)[1]/MS,
+                      "A minus earlier B ms", [(u-v)/MS for u, v in zip(a, pulse)])
+            if peak.ratio < 2.8:
+                print("below primary threshold, no insertion")
+                continue
+            assert peak.t > r["t"]+250*MS and all(p.t != peak.t for p in original[ch])
+            revised = original.copy()
+            revised[ch] = sorted([*original[ch], peak], key=lambda p: p.t)
+            a2, b2 = continuations(revised, r)
+            print("next B after insertion", b2, "exact", b2 == pulse, "same next A", a2 == a)
+
+
+def audit(root, log, collisions):
     hashes = tags.manifest("bottom-pressure.sha256")
-    trials = [json.loads(s[6:]) for s in log.read_text(encoding="utf-8-sig").splitlines()
-              if s.startswith("trial ")]
+    lines = log.read_text(encoding="utf-8-sig").splitlines()
+    trials = [json.loads(s[6:]) for s in lines if s.startswith("trial ")]
     if {r["file"] for r in trials} != set(DEV):
         raise ValueError("Need --details from dev")
+    if collisions:
+        return competition(root, trials, lines, hashes)
     for name, start in DEV.items():
         rows = [r for r in trials if r["file"] == name and r["status"] == "ok"
                 and 5*r["gap"] >= 8*r["m"]]
@@ -59,5 +116,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("log", type=Path)
+    parser.add_argument("--competition", action="store_true", help="replay single peak insertions")
     args = parser.parse_args()
-    audit(args.root, args.log)
+    audit(args.root, args.log, args.competition)
