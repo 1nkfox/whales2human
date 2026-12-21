@@ -97,7 +97,7 @@ These are reported, not used for the verdict. They were frozen in our plan befor
 | All three together | 18 | 25.23 | 0.683 | 0.506–0.922 |
 | Same-cluster risk sets | 31 | 45.55 | 0.566 | 0.354–0.904 |
 
-On S19A, removing codas within 0.10 ms of the wearer's pulse-interval signature erased the residual (0.95×). Here 99 of 241 complete other codas are that close. The signature comes from the tag's other clips, so the clip's own codas never set it. Removing those 99 codas leaves the residual at 0.64×. So codas near the wearer's own pulse interval, which may be mislabelled wearer codas, do not carry the 2018 residual. The running-coda covariate weakens it most (0.74×, interval to 1.27).
+On S19A, removing codas within 0.10 ms of the wearer's pulse-interval signature erased the residual (0.95×). Here 99 of 241 complete other codas are that close. The signature comes from the tag's other clips, so the clip's own codas never set it. Removing those 99 codas leaves the residual at 0.64×. *Corrected after a later test, open PR [#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059):* removing 99 random other codas with the same per-tag counts gives about the same hazard ratio (18 of 100 draws at or below 0.644). So surviving this check shows only that the residual outlasts losing 99 of 241 other codas, not that it is free of mislabelled wearer codas. With pulse intervals measured from the audio, 125 of the 170 measurable other codas fall within 0.10 ms of the wearer, and the check is inconclusive (HR 0.94, 0.64–1.38, but random removal does that about as often). (Earlier version: "So codas near the wearer's own pulse interval, which may be mislabelled wearer codas, do not carry the 2018 residual.") The running-coda covariate weakens it most (0.74×, interval to 1.27).
 
 ## Checks
 
@@ -115,7 +115,7 @@ On S19A, removing codas within 0.10 ms of the wearer's pulse-interval signature 
 
 ## What this does and does not show
 
-On encounters T-465 did not use, its frozen model again finds fewer wearer starts right after another coda than the wearer's own cycle predicts. Here the residual survives the caller check that erased it on S19A, and #404 found no loud unmarked wearer codas 0–2 s after other codas in this audio (on a check chosen after scoring). The sample is small: 31 cue starts, two dates, three tags, and clips that are not independent (sw140a and sw140b were within metres of each other).
+On encounters T-465 did not use, its frozen model again finds fewer wearer starts right after another coda than the wearer's own cycle predicts. Here the residual survives the worksheet-IPI caller check that erased it on S19A, though that check is not specific on these tags ([#1059](https://github.com/DenisSergeevitch/whales2human/pull/1059)), and #404 found no loud unmarked wearer codas 0–2 s after other codas in this audio (on a check chosen after scoring). The sample is small: 31 cue starts, two dates, three tags, and clips that are not independent (sw140a and sw140b were within metres of each other).
 
 It does not test:
 
