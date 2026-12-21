@@ -28,6 +28,12 @@ class HeardCall(unittest.TestCase):
         np.testing.assert_allclose(u[:, 0, 0], [1, .5])
         np.testing.assert_allclose(u[0, :3, 1], [.75, .75, 0])    # 3 and 1 are equally far from the median
 
+    def test_rounding_does_not_split_the_middle_of_an_even_set(self):
+        f = np.random.default_rng(0).normal(size=(200, 6, 1))
+        u = h.outranked(f)[0][..., 1]
+        middle = np.argsort(f[..., 0], 1)[:, 2:4]
+        np.testing.assert_array_equal(np.take_along_axis(u, middle, 1), .1)      # tied with each other, above nobody
+
     def test_planted_responses_start_after_the_call(self):
         w = np.random.default_rng(0).normal(size=(5, h.C + 81, 7))
         for kind, size in h.PLANTED:

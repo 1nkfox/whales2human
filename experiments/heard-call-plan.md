@@ -281,6 +281,15 @@ above changed.
   response. The planted gain shows sensitivity to extra movement and sets no
   limit. That would need moments without a call, matched on the movement
   before them.
+- **The scorer had a rounding error.** In an even set the two middle values are equally
+  far from the median, but the subtraction could make them differ in the last digit.
+  They then ranked one above the other instead of tied, in 93 of 516 cases after the
+  call and 66 before it. The [finding](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7910656963)
+  is by @weals-theater. The numbers above are the first ones and stay as they were. With
+  the fix the false alarms stay at 4.8%, vigour × 2 is detected in 91.2% instead of
+  90.2%, and the score after the call is 61.70% (*p* = .0041) instead of 61.77%
+  (.0038). By whole dates it is *p* = .106 instead of .102. The score before the call
+  and every decision stay. The recount had tied these values from the start.
 - *Net roll* was never defined, as a [later review](https://github.com/DenisSergeevitch/whales2human/pull/429#pullrequestreview-6434886321)
   noted. A posture is heading, then minus pitch, then roll (Rz·Ry(−pitch)·Rx).
   Net roll is the size of the turn about the body's own axis in the rotation from

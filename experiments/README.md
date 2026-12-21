@@ -4256,22 +4256,22 @@ python3 -I experiments/heard_call.py "$D" --review
 python3 -I experiments/heard_call.py "$D" --orientation
 ```
 
-Expect three passing tests, then 131 calls and 603 comparisons in every run.
+Expect four passing tests, then 131 calls and 603 comparisons in every run.
 Both programs stop if a checksum differs. The score takes about ten
 seconds, the follow-ups under a minute and the calibration about two minutes.
 
 | Run | Expected |
 | --- | --- |
-| Calibration | False alarms .048, half of calls answered: turn 30° .998, vigour × 2 .902 |
-| Score | After .1177, *p* .0038. Before .1529, *p* .0001. Difference +.0309 [−.0726, +.1187] |
+| Calibration | False alarms .048, half of calls answered: turn 30° .998, vigour × 2 .912 |
+| Score | After .1170, *p* .0041. Before .1529, *p* .0001. Difference +.0281 [−.0734, +.1138]. Before the rounding fix .1177, *p* .0038 |
 | Recount | After 11.70%, *p* .0046. Before 15.29%, *p* .0001 |
-| Follow-ups, whole dates together | After *p* .0992, before *p* .0417, after minus before *p* .0359 |
+| Follow-ups, whole dates together | After *p* .1046, before *p* .0417, after minus before *p* .0377 |
 | Follow-ups, near and far comparisons | 63 calls with both. Swing after: within 60 s .5500, further away .6370 |
 | Follow-ups, marked spans | 22 of 603 comparisons inside one |
-| Follow-ups, 8 s of silence | 65 calls. After *p* .0199, before *p* .0622, swing gain +.019 [−.032, +.090] against +.147 |
+| Follow-ups, 8 s of silence | 65 calls. After *p* .0210, before *p* .0614, swing gain +.019 [−.032, +.090] against +.147 |
 | Review, published change in rotation | .3843, without its term after the call .3239, plain rotation at 2 to 4 s .5988 |
-| Orientation | Our pitch sign steadier on 22 of 22 tags. Roll before the call .6529, whole dates *p* .0403, after *p* .1016 |
-| Review, without 15_078 and 15_090 | 75 calls. After *p* .1714, before *p* .2714 |
+| Orientation | Our pitch sign steadier on 22 of 22 tags. Roll before the call .6529, whole dates *p* .0403, after *p* .1063 |
+| Review, without 15_078 and 15_090 | 75 calls. After *p* .1703, before *p* .2221 |
 
 The recount reads *change of pitch* differently and rounds ties differently,
 as the plan's last section explains. The random draws are seeded. No step
@@ -4361,6 +4361,6 @@ measures can run in parallel. `clocks` also needs SciPy. The last command needs 
 | `level` | 061b/c .30, .27 with depth taken out. 091a/b .46 with the shared clicks, .11 without |
 | `shapes` | *p* .096, .370, .836, .342 |
 | `power` 1 to 5 | Passes the complete rule in 2%, 30%, 92%, 100%, 100% of 40 tries. 48.6 h of 191 h scored |
-| Without 1 April 2015 | Stillness .4525 and .4230, *p* .0076 and .0063. Heard call .1207, whole dates *p* .0955 |
+| Without 1 April 2015 | Stillness .4525 and .4230, *p* .0076 and .0063. Heard call .1207, whole dates *p* .0932 |
 
 The random draws are seeded. No step needs a manual decision.

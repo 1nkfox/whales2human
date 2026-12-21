@@ -162,7 +162,11 @@ def changes(w, c=C):
 
 def outranked(f):
     """Share of the other members that each member outranks, on 12 changes and how unusual each is."""
-    f = np.concatenate((f, np.abs(f - np.nanmedian(f, 1, keepdims=True))), -1)
+    order, n = np.sort(f, 1), np.isfinite(f).sum(1, keepdims=True)
+    low, high = (np.take_along_axis(order, k, 1) for k in ((n - 1) // 2, n // 2))
+    # The two middle values of an even set are equally far from the median. Rounding must not split them.
+    unusual = np.where((f == low) | (f == high), (high - low) / 2, np.abs(f - (low + high) / 2))
+    f = np.concatenate((f, unusual), -1)
     a, b = f[:, :, None], f[:, None]
     wins = np.where(np.isnan(a - b), 0, (a > b) + .5 * (a == b)).sum(2) - .5
     size = np.isfinite(f[..., 0]).sum(1)

@@ -39,7 +39,7 @@ This matters for anyone who compares two tags with this file.
 
 ## A clock that is 11 seconds off
 
-Identical runs of clicks also fix the clocks between tags. For 119a/b and 090a/b they agree with the shared codas in the [coda table](../../SOURCES.md#s19a-retagged-deployment) to 0.1 s. For **091a/b they do not**. The clicks give 2011.47 s five times, the codas 2000.20 s during the same minutes, and the tag start times printed in the table 2010 s. An earlier [plan](../../experiments/lead-runs/PLAN.md) had noticed that the last two disagree. So the coda times of one of these tags are probably about 11.3 s off its sensor clock. We cannot tell which, and have not ruled out an error in the click file.
+Identical runs of clicks also fix the clocks between tags. For 119a/b and 090a/b they agree with the shared codas in the [coda table](../../SOURCES.md#s19a-retagged-deployment) to 0.1 s. For **091a/b they do not**. The clicks give 2011.47 s five times, the codas 2000.20 s during the same minutes, and the tag start times printed in the table 2010 s. An earlier [plan](../../experiments/lead-runs/PLAN.md) had noticed that the last two disagree. So the coda times of one of these tags are probably about 11.3 s off its sensor clock. We cannot tell which, and have not ruled out an error in the click file. @weals-theater looked for the codas themselves in the click lists to decide it and found no match on any tag ([#488](https://github.com/DenisSergeevitch/whales2human/pull/488)).
 
 Any test that joins coda times with movement on 1 April 2015 should be repeated without that date. We did so for ours. Both [stillness](../current/stillness.md) and [heard call](../current/heard-call.md) keep their verdicts.
 
