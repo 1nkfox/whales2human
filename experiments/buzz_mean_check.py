@@ -58,9 +58,17 @@ def verify(minute, text):
         odds = history/(1-history)*1.5**(group.z.to_numpy()-q)
         np.testing.assert_allclose(odds/(1+odds), save.loc[idx, 'cue'], atol=1e-8, rtol=0)
     assert sorted(verified) == sorted(save.index)
+    reported = [int(row.split()[2]) for row in text.splitlines()
+                if row.startswith('witness ') and not row.startswith('witness rows ')]
+    assert sorted(reported) == sorted(join.loc[join.y == 1, 'b_row'])
+    for model in ['history', 'B_only', 'cue']:
+        prob = save[model]
+        loss = -np.log(np.where(save.y == 1, prob, 1-prob))
+        np.testing.assert_allclose(loss, save[model+'_loss'], atol=1e-8, rtol=0)
     print('matched, verified forecasts, witnesses', len(join), len(verified), sum(y))
     b = join[join.B == '186b']
-    same = b[(b.z == 0) & (b.b_row.map(lambda i: m.depth_first.iloc[i-1] > m.depth_first.iloc[i-2]))]
+    descent = b.b_row.map(lambda i: m.depth_first.iloc[i-1] > m.depth_first.iloc[i-2])
+    same = b[(b.z == 0) & descent]
     for label, group in [('186b', b), ('unmarked descent', same), ('other unmarked descents', same[same.y == 0])]:
         flags = m.starts.iloc[group.b_row-1]
         print(label, 'total missing any multiple', len(flags), flags.isna().sum(),

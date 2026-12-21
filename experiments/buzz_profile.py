@@ -48,13 +48,16 @@ def locate(table, tx, depth):
         error = np.abs(pred-d[ix])
         train, test = np.split(error, 2, axis=1)
         ca, cb = (np.isfinite(v).sum(axis=1) for v in (train, test))
-        for k in np.flatnonzero((ca >= 20) & (cb >= 20)):
-            fits.append((np.nanmean(train[k]), name, starts[k], ca[k],
-                         np.nanmean(test[k]), cb[k]))
+        ok = (ca >= 20) & (cb >= 20)
+        early = np.nansum(train[ok], axis=1)/ca[ok]
+        late = np.nansum(test[ok], axis=1)/cb[ok]
+        fits.extend(zip(early, [name]*len(early), starts[ok], ca[ok], late, cb[ok]))
+
+    def pooled(r):
+        return (r[0]*r[3]+r[4]*r[5])/(r[3]+r[5])
+
     for key in sorted(set(f[1] for f in fits)):
         subset = [r for r in fits if r[1] == key]
-        def pooled(r):
-            return (r[0]*r[3]+r[4]*r[5])/(r[3]+r[5])
         top = min(subset, key=pooled)
         print('post hoc', key, 'best early', round(min(subset)[0], 3),
               'best full', round(pooled(top), 3), top[2])
