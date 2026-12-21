@@ -245,6 +245,27 @@ inconclusive**. They show that the shared, label-robust switches are
 concentrated on one date. The two similar marginal rates do not mean
 that the same rare events were measured twice.
 
+### Post hoc: label reliability (exploratory)
+
+*Added after review by @siriusfreak; not in the plan, not a gate.*
+
+- Of the 958 wearer codas that carry both a usable human and a usable
+  automated label, the two agree on 914. All 44 disagreements are human
+  *i* and automated *a*.
+- Of the 30 hand-label switches, 16 are corroborated: both codas carry the
+  same automated as human label (10 with the cue, 6 without). Five are
+  contradicted (4 and 1). Nine cannot be checked because the automated
+  label of one coda is `?` (2 and 7). The unchecked switches include two
+  *a*→*i*→*a* flickers on sw061b (S19A lines 177/180 and 239/241, all
+  without the cue).
+- Restricted to the 367 cases whose two codas carry identical hand and
+  automated labels, the split is 10/182 vs 6/185, an OR of 1.73 (exact
+  95% CI 0.56 to 5.93, Fisher p 0.32). Nine of those 16 switches are on
+  2015-03-31.
+
+This leans toward the prediction, but it is post hoc, rests on 16 events
+and comes mostly from one date. It does not change the verdict.
+
 **Counterexamples.** On sw090a the wearer switched after another voice
 in 6 of 14 cases, against 4 of 26 without one. On sw061b, with the most
 cue cases, it switched in 2 of 91 after another voice and 4 of 85

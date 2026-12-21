@@ -799,6 +799,30 @@ def wilson(k, n, z=1.96):
     return c - h, c + h
 
 
+def label_reliability(rows, cases):
+    """Exploratory: hand vs automated labels on the same wearer codas and on
+    the codas behind each hand-label switch."""
+    both = [r for r in rows if r["focal"] == 1 and r["vowel"]["hand"] and r["vowel"]["auto"]]
+    agree = sum(r["vowel"]["hand"] == r["vowel"]["auto"] for r in both)
+    dis = Counter((r["vowel"]["hand"], r["vowel"]["auto"]) for r in both
+                  if r["vowel"]["hand"] != r["vowel"]["auto"])
+    line = {r["line"]: r for r in rows}
+    status = {}
+    for c in cases:
+        p, t = line[c["prev_line"]]["vowel"], line[c["line"]]["vowel"]
+        if p["auto"] is None or t["auto"] is None:
+            status[c["line"]] = "unchecked"
+        elif p["auto"] == p["hand"] and t["auto"] == t["hand"]:
+            status[c["line"]] = "same labels"
+        else:
+            status[c["line"]] = "labels differ"
+    sw = Counter(("corroborated" if status[c["line"]] == "same labels" else
+                  "cannot check" if status[c["line"]] == "unchecked" else "contradicted", c[CUE])
+                 for c in cases if c["y"])
+    agreed = [c for c in cases if status[c["line"]] == "same labels"]
+    return len(both), agree, dis, sw, agreed
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -941,6 +965,17 @@ def main():
           f"and base rate {t[2]}/{t[3]}: "
           + ", ".join(f"OR {k:g} {v:.2f}" for k, v in fp.items())
           + f"; smallest OR with 80% power {min_detectable_or(t[1], t[3], t[2] / t[3]):.2f}")
+    nb, ag, dis, sw, agreed = label_reliability(rows, cases)
+    print(f"Label reliability (exploratory): wearer codas with both labels {nb}, agree {ag}; "
+          f"disagreements (hand, automated) "
+          + ", ".join(f"{h}/{a} {k}" for (h, a), k in sorted(dis.items())))
+    print("  hand-label switches by automated check (heard = 1 / heard = 0): "
+          + ", ".join(f"{k} {sw[(k, 1)]}/{sw[(k, 0)]}" for k in ("corroborated", "contradicted",
+                                                               "cannot check")))
+    ta = table2(agreed)
+    print(f"  cases whose two codas carry the same hand and automated labels: {len(agreed)}; "
+          f"switches {ta[0]}/{ta[1]} vs {ta[2]}/{ta[3]}, OR {odds_ratio(*ta):.2f}, exact 95% CI "
+          f"{exact_or_ci(*ta)[0]:.2f} to {exact_or_ci(*ta)[1]:.2f}, Fisher p {fisher_p(*ta):.2f}")
     pw2, n2 = power(cases, ys, +1, random.Random(SEED + 3), POSTHOC_REPS)
     _, r2 = power(cases, ys, -1, random.Random(SEED + 4), POSTHOC_REPS)
     print(f"Planned power check with {POSTHOC_REPS} replicates (post hoc; planned run above has "

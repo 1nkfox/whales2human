@@ -657,6 +657,11 @@ def main():
 
     print("\nSENSITIVITY 2 (autovbycoda labels):")
     lab_a = build_labels(md_rows, sp_rows, "autovbycoda")
+    pairs = Counter((vowel_of(r, lab_h), vowel_of(r, lab_a)) for r in rows if r.focal == 1)
+    nb = sum(v for (h, x), v in pairs.items() if h and x)
+    print("  post hoc label agreement on wearer codas with both labels: %d of %d; disagreements %s" % (
+        sum(v for (h, x), v in pairs.items() if h and x and h == x), nb,
+        {"%s/%s" % k: v for k, v in pairs.items() if k[0] and k[1] and k[0] != k[1]}))
     cases_a, reasons_a = select(rows, by_tag, tag_date, lab_a, True)
     ca = Counter(reasons_a[r.idx] for r in rows if r.focal == 1)
     print("  eligibility: " + ", ".join("%s=%d" % (k, ca[k]) for k in REASONS))
