@@ -452,3 +452,32 @@ At 6db9783f the graph check stopped on MLS100, whose first averaged
 point is .032 year from the origin. The initial .02-year check
 assumed exact alignment at zero. Check the plotted range and order
 instead. Gaps between successive points need no origin assumption.
+
+### Calendar support for the short comparisons
+
+Updating on a confirmed sighting gave 12/18 intermediate hits vs
+1/18 with the original profile but missed 75% by whale. Adjacent
+comparisons within a plotted year gave 8/8. Are nearby reference
+measurements also close for different whales?
+
+**Post hoc feasibility and falsification.** Growcott (2010), Fig. 4.3
+plots overlapping records on a calendar axis. The IDs have distinct
+marker shapes and tones. I saw that figure and Miller's periods.
+The caption and recording years may disagree. Use recording marks,
+never the fitted lines. Use shape, tone and horizontal position only
+to align the nine IDs with Miller's elapsed time. Require matching
+style at the first and last period and coverage of each intervening
+period within .25 year of one time shift, or exclude the ID. Record
+how this was checked. Treat an ambiguous style or shift as missing.
+Retain this as a check of the same data, never a replication.
+
+If alignment is supported, use each genuine adjacent comparison of
+≤1 year and every other supported ID with a reference at about the
+same time as its earlier point (within .5 year and strictly before
+the later point). Use the closest period in time for each rival.
+Give one vote per query and show date uncertainty. Use Miller's IPI
+values and the unchanged tolerance. Require at least four different
+returning whales with alternatives before interpreting rejection.
+Separately count confirmed histories with marks in both the early
+(through 2002) and stereo (from 2005) equipment periods. If the plot
+cannot support these comparisons, document the gap and stop.
