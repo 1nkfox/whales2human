@@ -268,11 +268,69 @@ def choose(query, refs):
     return winner, winner if len(accepted) == 1 else None
 
 
+def frontier(points, e, target):
+    # Any false match no farther from its nearest name and no closer
+    # to its runner-up must be accepted if we take a given hit. Conversely
+    # the union of the accepted hits' upper sets realizes this bound.
+    good, bad = [], []
+    for own, rivals in points:
+        gaps = sorted([own] + rivals + [float("inf")])
+        if own < float("inf") and max(0, own-e) < min(rivals, default=float("inf"))+e:
+            good.append((max(0, own-e), min(rivals, default=float("inf"))+e))
+        elif gaps[0]+e < gaps[1]-e:
+            bad.append((gaps[0]+e, gaps[1]-e))
+    # e=20 lets each possible hit take its best distances independently
+    # and each certain error its worst. A possible tie may abstain.
+    states = {0: 0}  # bit mask of wrong names forced -> most hits selected
+    for d1, d2 in good:
+        blocked = sum(1 << i for i, (a, b) in enumerate(bad) if a <= d1 and b >= d2)
+        for mask, n in list(states.items()):
+            union = mask | blocked
+            states[union] = max(states.get(union, 0), n+1)
+    costs = [min((mask.bit_count() for mask, n in states.items() if n >= ceil(target*r)),
+                 default=None) for r in (.5, .75)]
+    return states[0], *costs
+
+
+def confidence(tests):
+    full, masked, shortlist = [], [], []
+    for q, refs in tests:
+        if not refs:
+            continue
+        own = next((distance(q, r) for r in refs if r.name == q.name), float("inf"))
+        rivals = [distance(q, r) for r in refs if r.name != q.name]
+        full.append((own, rivals))
+        if own != float("inf") and rivals:
+            masked.append((float("inf"), rivals))
+            if len(rivals) >= 2:
+                spare = max(0, 2-sum(d < own for d in rivals))
+                shortlist.append((min(1, spare/(1+rivals.count(own))), 2/len(refs)))
+    print("top two or random", sum(x for x, _ in shortlist), "/", len(shortlist), average(shortlist))
+    for min_size in (1, 2):
+        for hide in (False, True):
+            cases = [(d, r) for d, r in full+(masked if hide else [])
+                     if len(r)+int(d < float("inf")) >= min_size]
+            returns = sum(d < float("inf") for d, _ in cases)
+            print("min candidates", min_size, "add masked", hide, "returns", returns,
+                  "nonempty", len(cases))
+            counts = [[0, 0] for _ in range(3)]
+            for own, rivals in cases:
+                a, b = sorted([own, *rivals, float("inf")])[:2]
+                for k, take in enumerate([a <= LIMIT, a <= LIMIT < b, 2*a <= b]):
+                    if take and a < b:
+                        counts[k][int(own != a)] += 1
+            print("correct and wrong, nearest within cutoff, unique, twofold", counts)
+            for e in (0, 20):
+                print("allowance", e, "safe hits, errors needed at half and 75%",
+                      *frontier(cases, e, returns))
+
+
 def open_test(histories, origins, trials, details, blind=False):
     # Independent of the query pulse. Use dates only. Observations from
     # the same ID share the time origin, so compare elapsed times directly.
     visits = [v for w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
     counts = Counter()
+    tests = []
     audited = {}
     most_recent = []
     blind_scores, missing = [], []
@@ -291,6 +349,7 @@ def open_test(histories, origins, trials, details, blind=False):
         if blind and not present and any(r.name == q.name and 0 < q.t-r.t <= 100 for r in visits):
             missing.append(q.label())
         refs = list(previous.values())
+        tests.append((q, refs))
         winners = choose(q, refs)
         counts[present, min(2, len(refs)), *("skip" if s is None else "ok" if s == q.name else "error"
                                              for s in winners)] += 1
@@ -309,6 +368,7 @@ def open_test(histories, origins, trials, details, blind=False):
     print("most recent name credit", sum(most_recent), "/", len(most_recent))
     for keys, n in sorted(counts.items()):
         print("present, candidates (2=2+), nearest, unique, count", *keys, n)
+    confidence(tests)
 
 
 def recordings(folder):
@@ -372,6 +432,7 @@ def single_reference(groups):
 
 def towed(folder, details):
     trials, nulls, draws, rosters = [], [], [], []
+    tests = []
     for yr, groups in sorted(recordings(folder).items()):
         print("year", yr, "counts", {w: len(v) for w, v in groups.items()})
         if len(groups) < 2:
@@ -383,6 +444,7 @@ def towed(folder, details):
                     values = [r.ipi for r in recordings_i if r != q]
                     if values:
                         refs[name] = Visit(name, 0, yr, round(fmean(values)))
+                tests.append((q, list(refs.values())))
                 if w not in refs:
                     print("absent", q.label(), "nearest and unique", *choose(q, refs.values()))
                     continue
@@ -427,6 +489,7 @@ def towed(folder, details):
     best = max(fmean(fmean(order.index(w) == min(map(order.index, group)) for w in group if len(group[w]) > 1)
                      for group in rosters) for order in permutations(ids))
     print("best fixed preference", best)
+    confidence(tests)
 
 
 def main(folder, details):
