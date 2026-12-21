@@ -4229,3 +4229,44 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Remote join
+
+[Plan](remote-join-plan.md) · [scorer](remote_join.py) · [independent recount](remote_join_check.py) · [recorded outputs](remote-join-checks.md) · [result](../theories/current/remote-join.md).
+
+The inputs are the 33 [S62R](../SOURCES.md#s62r-remote-codas) worksheets and WAVs in `$D/Remote`, without renaming or converting them, and T-465's `own_cycle.py` in `$D/t465`. The [paired opening test](#paired-opening-test) lists them. The Drive ids are in `remote-shortage-files.tsv` in open PR #1056, and the files are checked against [paired-opening.sha256](paired-opening.sha256). T-465's script comes from #465 at `82356744f9dd2a83442171f62051976493ed624e`. Two pinned scripts are also needed:
+- T-1056's `remote_shortage.py` at `8dc0d7c4`, with `paired-opening.sha256` beside it, in `$D/t1056`;
+- T-737's `wearer_join.py` and `may_wearer_join.py` at `28335894`, in `$D/t737`.
+
+Both are checked by SHA-256.
+
+```sh
+(
+set -euo pipefail
+D=/path/to/inputs   # set this
+mkdir -p "$D/t1056" "$D/t737" "$D/t465"
+git fetch https://github.com/Takexito/whales2human 82356744f9dd2a83442171f62051976493ed624e
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+git fetch https://github.com/lemonleks/whales2human 8dc0d7c48c4c6517f0078c5dd71e05dbd3cd84b7
+git show 8dc0d7c48c4c6517f0078c5dd71e05dbd3cd84b7:experiments/remote_shortage.py > "$D/t1056/remote_shortage.py"
+cp experiments/paired-opening.sha256 "$D/t1056/"
+git fetch https://github.com/Takexito/whales2human 28335894da6c8dbdbe50eab38778edda45f5e80a
+for f in wearer_join.py may_wearer_join.py wearer-join.sha256; do git show "28335894da6c8dbdbe50eab38778edda45f5e80a:experiments/$f" > "$D/t737/$f"; done
+P="$D/env/bin/python"
+"$P" -I experiments/remote_join.py "$D" --test
+"$P" -I experiments/remote_join.py "$D" --gate
+"$P" -I experiments/remote_join.py "$D" --procs 6
+"$P" -I experiments/remote_join_check.py "$D" --test
+"$P" -I experiments/remote_join_check.py "$D"
+)
+```
+
+Tested with Python 3.13.3. `--test` takes about 50 s, because it includes T-737's self-tests. The scored run and the recount take about 20 s each.
+
+**Expected output.**
+- **Gate.** 27 listeners, 321 cases, 192 events (T-1056's, reproduced). Onset exposure 0.137821. The shared-click screen removes 0 rows.
+- **Scored run.**
+  - O 26, E_own 25.425056, β_on 0.108294 (HR 1.114375, profile 0.685712 to 1.764098).
+  - p_upper 0.3200 and held-out gain −0.01003798.
+  - It ends "VERDICT: inconclusive".
+- **Recount.** It prints the same numbers.
