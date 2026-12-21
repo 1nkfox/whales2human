@@ -146,16 +146,15 @@ def loss(score, y):
 
 
 def predict(df, training=None):
-    x = np.stack(df.pop("X"))
-    for group in df.group.unique() if training is None else [None]:
-        if training is None:
-            test = df.group.to_numpy() == group
-            train, labels = x[~test], df[~test]
-        else:
-            test = np.ones(len(df), dtype=bool)
-            train, labels = np.stack(training.X), training
+    # Each row either belongs to one held-out 2019 group or to the external test.
+    if training is None:
+        folds = [(df.group == g, df[df.group != g]) for g in df.group.unique()]
+    else:
+        folds = [(np.ones(len(df), dtype=bool), training)]
+    for test, labels in folds:
+        train, target = np.stack(labels.X), np.stack(df.loc[test, "X"])
         for label, column in [("stay", "score"), ("mark", "expected")]:
-            df.loc[test, column] = logits(train, labels[label].to_numpy(), x[test])
+            df.loc[test, column] = logits(train, labels[label].to_numpy(), target)
     df["p"] = expit(df.score)
     df["q"] = expit(df.expected)
     df["residual"] = df.mark - df.q
@@ -173,6 +172,20 @@ def summary(name, df):
     print(name, len(df), "experiments", len(stats), " ".join(
         f"{k}={v:.8f}" for k, v in stats.mean().items()))
     return stats
+
+
+def breakdown(df):
+    """Post hoc accounting only. Do not change a forecast or the decision."""
+    sizes = df.groupby("group").group.transform("size")
+    print("equal minutes", df[["base", "cue", "gain"]].mean().round(8).to_dict())
+    for flag, rows in df.groupby("mark"):
+        part = (rows.gain / sizes.loc[rows.index]).sum() / df.group.nunique()
+        print("mark", flag, "stay", rows.stay.sum(), "/", len(rows),
+              "contribution to equal-group gain", round(part, 8))
+    print("recipient, forecasts, marks, stays, UTC dates")
+    for b, rows in df.groupby("B"):
+        dates = pd.to_datetime(rows.time // 10, unit="s", utc=True).dt.date
+        print(b, len(rows), rows.mark.sum(), rows.stay.sum(), dates.min(), dates.max())
 
 
 def rotations(df):
@@ -218,7 +231,7 @@ def main():
             print(group, "mark", flag, "stay", h.stay.sum(), "/", len(h),
                   "already", h.prior.sum(), "better", (h.gain > 0).sum(),
                   "worse", (h.gain < 0).sum())
-    stats = summary("primary", df)
+    stats = summary("transfer" if earlier else "primary", df)
     print(stats.to_string(float_format="%.8f"))
     omit = (stats.gain.sum()-stats.gain)/(len(stats)-1)
     print("omit from score", omit.round(8).to_dict())
@@ -243,6 +256,7 @@ def main():
     summary("reflected", score(reflect=True))
     for offset in (-20, 20):
         summary(f"clock {offset:+d}s", score(offset))
+    breakdown(df)
     if args.details:
         columns = "group A a_row B b_row lag mark stay prior p q updated delta1 delta2"
         print(df[columns.split()].to_csv(index=False, lineterminator="\n"), end="")

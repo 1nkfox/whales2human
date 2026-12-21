@@ -15,24 +15,32 @@ from scipy.special import expit
 
 PAIRS = {1: ("241a", "241b"), 3: ("244a", "245a"),
          8: ("255b", "255c"), 9: ("259a", "259b")}
+EARLY = {199: ("199a", "199b", "199c"), 182: ("182a", "182b"), 186: ("186a", "186b")}
 SHA = "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"
+EARLY_SHA = "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"
 
 
-def read(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
-        raise ValueError("Unexpected S160W bytes")
+def read(path, early=False):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (EARLY_SHA if early else SHA):
+        raise ValueError(f"Unexpected bytes in {path.name}")
     raw = pyreadr.read_r(str(path))
     m = raw["mtab"]
-    m["valid"] = raw["fitBool_baseline"].iloc[:, 0].fillna(False).to_numpy(bool)
+    if early:
+        m = m.rename(columns={"Tag_ID": "ind", "Start_UTC": "datetime", "fl_rate": "fluken"})
+        m["valid"] = m.Session == "Baseline"
+        m["BUZZ_pres"] = np.sign(m.nBUZZ)
+    else:
+        m["valid"] = raw["fitBool_baseline"].iloc[:, 0].fillna(False).to_numpy(bool)
     # pyreadr loses the R row names. Verify the tag order before attaching them.
     named = rdata.read_rda(path)["mtab"]
-    np.testing.assert_array_equal(m.ind.to_numpy(), named.ind.to_numpy())
+    np.testing.assert_array_equal(m.ind.to_numpy(), named["Tag_ID" if early else "ind"].to_numpy())
     m["row"] = named.index.to_numpy(int)
     m["tick"] = m.datetime.dt.round("100ms").dt.as_unit("ns").astype("int64") // 100_000_000
     tags = {}
-    for pair in PAIRS.values():
-        for tag in pair:
-            h = m[m.ind == "sw19_" + tag]
+    for group, names in (EARLY if early else PAIRS).items():
+        prefix = ("sw05_" if group == 199 else "sw17_") if early else "sw19_"
+        for tag in names:
+            h = m[m.ind == prefix + tag]
             if len(h) < 8 or not (np.diff(h.tick) == 600).all():
                 raise ValueError(f"Check minute clock on {tag}")
             tags[tag] = list(h[["tick", "valid", "row", "depth_first", "fluken", "BUZZ_pres"]]
@@ -51,9 +59,9 @@ def history(w):
             w[-2].fluken, sum(r.fluken for r in w[:-1]) / 5]
 
 
-def cases(tags):
-    for group, pair in PAIRS.items():
-        for a, b in (pair, pair[::-1]):
+def cases(tags, groups=PAIRS):
+    for group, names in groups.items():
+        for a, b in zip(names, names[1:] + names[:1]):
             sender, recipient = tags[a], tags[b]
             times = [r.tick for r in recipient]
             for j in range(4, len(sender) - 1):
@@ -102,34 +110,51 @@ def logits(x, y, test):
     return z[test] @ fit.x
 
 
-def check(source, details):
+def check(source, details, earlier):
     columns = "group A a_row B b_row lag mark stay prior".split()
     offsets = ["delta1", "delta2"]
-    data = pd.DataFrame(cases(read(source)), columns=columns + offsets + ["x"]).sort_values("b_row")
+    fields = columns + offsets + ["x"]
+    data = pd.DataFrame(cases(read(source)), columns=fields).sort_values("b_row")
+    training = data
+    if earlier:
+        data = pd.DataFrame(cases(read(earlier, True), EARLY), columns=fields).sort_values("b_row")
     text = details.read_text(encoding="utf-8-sig")
     start = text.index(",".join(columns))
     given = pd.read_csv(io.StringIO(text[start:])).sort_values("b_row")
     np.testing.assert_array_equal(data[columns].to_numpy(), given[columns].to_numpy())
     np.testing.assert_allclose(data[offsets], given[offsets], atol=1e-8, rtol=0)
-    x, y, mark = np.stack(data.x), data.stay.to_numpy(), data.mark.to_numpy()
+    base, q = np.empty(len(data)), np.empty(len(data))
+    group_id = data.group.to_numpy()
+    for fold in ([None] if earlier else PAIRS):
+        train = training if earlier else training[training.group != fold]
+        target = np.ones(len(data), dtype=bool) if earlier else group_id == fold
+        combined = pd.concat([train, data[target]])
+        test = np.arange(len(combined)) >= len(train)
+        x = np.stack(combined.x)
+        base[target] = logits(x, combined.stay.to_numpy(), test)
+        q[target] = expit(logits(x, combined.mark.to_numpy(), test))
+    update = base + np.log(1.5) * (data.mark.to_numpy() - q)
+    probs = np.column_stack((expit(base), q, expit(update)))
+    delta = abs(probs - given[["p", "q", "updated"]].to_numpy())
+    np.testing.assert_allclose(delta, 0, atol=1e-7)
+    y = data.stay.to_numpy()
     losses = []
-    for group in PAIRS:
-        test = data.group.to_numpy() == group
-        base = logits(x, y, test)
-        q = expit(logits(x, mark, test))
-        update = base + np.log(1.5) * (mark[test] - q)
-        probs = np.column_stack((expit(base), q, expit(update)))
-        delta = abs(probs - given.loc[test, ["p", "q", "updated"]].to_numpy())
-        np.testing.assert_allclose(delta, 0, atol=1e-7)
-        loss = np.logaddexp(0., (1 - 2 * y[test]) * np.stack((base, update))).mean(1)
+    for group in (EARLY if earlier else PAIRS):
+        test = group_id == group
+        if not test.any():
+            print(group, "no cases")
+            continue
+        scores = np.stack((base[test], update[test]))
+        loss = np.logaddexp(0., (1 - 2 * y[test]) * scores).mean(1)
         losses.append(loss)
-        print(group, f"{sum(y[test])}/{sum(test)}", *loss, "max discrepancy", delta.max())
-    print("Equal pairs", *np.mean(losses, axis=0))
+        print(group, f"{sum(y[test])}/{sum(test)}", *loss, "max discrepancy", delta[test].max())
+    print("Equal groups" if earlier else "Equal pairs", *np.mean(losses, axis=0))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("details", type=Path)
+    parser.add_argument("--earlier", type=Path)
     args = parser.parse_args()
-    check(args.source, args.details)
+    check(args.source, args.details, args.earlier)

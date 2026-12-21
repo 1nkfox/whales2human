@@ -4229,3 +4229,49 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Staying near a feeding depth
+
+[T-481 evidence](../theories/current/layer-stay.md) · [plan and transfer decision](layer-stay-plan.md)
+· [scorer](layer_stay.py) · [independent calculation](layer_stay_check.py).
+
+Use a new directory outside the clone. From the repository root with
+Python 3.11 (tested on 3.11.1), download the two credited minute tables.
+Both programs verify the SHA-256 digests in
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S148M](../SOURCES.md#s148m-norwegian-minute-records). No R code or
+manual event selection. Keep the detailed outputs outside Git.
+
+```sh
+D="$HOME/whales-t481"
+mkdir -p "$D"
+S="$D/Supplementary_data.Rdata"
+E="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$S"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$E"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 rdata==1.1.0 pyreadr==0.5.3
+"$P" -I experiments/layer_stay.py "$S" --details > "$D/main.txt"
+"$P" -I experiments/layer_stay_check.py "$S" "$D/main.txt"
+"$P" -I experiments/layer_stay.py "$S" --earlier "$E" --details > "$D/transfer.txt"
+"$P" -I experiments/layer_stay_check.py "$S" "$D/transfer.txt" --earlier "$E"
+```
+
+Expect 156/359 stays in 2019, equal-group log loss .517024 → .520025.
+With 2019 as training only, expect 115/166 earlier, .514122 → .527734.
+Both decisions are inconclusive on coverage. The second calculation
+pairs forward from A, reads measurements via pyreadr and fits by BFGS.
+It uses rdata only for R row names and order checks. Warnings about
+POSIX constructors there do not affect the pyreadr clock. All case
+keys, marks and outcomes must match, probabilities within 1e−7.
+
+The final CSV in each output lists every opportunity. `a_row` starts
+the cue minute and `b_row` is the forecast boundary. `lag` is seconds
+since the cue minute ended. `prior` and `stay` indicate two samples
+inside the band before the cue and after prediction, respectively.
+`p` predicts staying, `q` predicts a buzz start, `updated` uses the actual
+flag. Either signed depth offset `delta1` or `delta2` outside [−75, 75] m
+defeats a stay. A forecast worsens if the probability of the observed
+outcome falls. The extra equal-minute and mark contributions describe
+the frozen scores after the fact.
