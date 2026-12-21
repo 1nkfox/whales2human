@@ -93,16 +93,17 @@ def run(cases, details):
     train = np.isin(tags, source.DEV)
     later = np.isin(tags, source.LATER)
 
-    def fit(z):
-        mu, sd = z[train].mean(0), z[train].std(0)
+    def fit(z, use=train):
+        mu, sd = z[use].mean(0), z[use].std(0)
         std = (z-mu)/np.where(sd > 0, sd, 1)
-        m = y[train].mean()
-        h = std[train]
-        beta = np.linalg.solve(h.T@h+np.eye(h.shape[1]), h.T@(y[train]-m))
-        return np.clip(m+std@beta, 0, 1), beta[-1], sd[-1]
+        m = y[use].mean()
+        h = std[use]
+        beta = np.linalg.solve(h.T@h+np.eye(h.shape[1]), h.T@(y[use]-m))
+        raw = m+std@beta
+        return np.clip(raw, 0, 1), raw, beta[-1], sd[-1]
 
     base = fit(x)[0]
-    full, slope, scale = fit(np.c_[x, r])
+    full, raw, slope, scale = fit(np.c_[x, r])
     binary = fit(np.c_[x, r >= 1.5])[0]
     predictions = np.array([np.zeros(len(x)), x[:, 7], base, full, binary])
     print("train n, B, slope", train.sum(), y[train].sum(), slope)
@@ -131,13 +132,6 @@ def run(cases, details):
         blocks[keys[i]].append(i)
     print("blocks, movable", len(blocks), sum(len(v) for v in blocks.values() if np.ptp(r[v])))
     rng = np.random.default_rng(669)
-    # Recover unclipped linear predictions to change just the test ratio.
-    z = np.c_[x, r]
-    mu, sd = z[train].mean(0), z[train].std(0)
-    std = (z-mu)/np.where(sd > 0, sd, 1)
-    m = y[train].mean()
-    h = std[train]
-    raw = m+std@np.linalg.solve(h.T@h+np.eye(h.shape[1]), h.T@(y[train]-m))
     test = [tags == t for t in source.LATER if t in tags]
     null = []
     for _ in range(499):
@@ -149,6 +143,25 @@ def run(cases, details):
         diff = (base-y)**2-(pred-y)**2
         null.append(np.mean([diff[t].mean() for t in test]))
     print("rotations median p95 >=observed", np.quantile(null, [.5, .95]), sum(null >= gain.mean()))
+    # Diagnostic mixtures of fixed forecasts, never used to tune predictions.
+    def by_day(values):
+        return np.array([values[t].mean() for t in test])
+    delta = full-base
+    for label, values in (("linear", 2*(base-y)*delta), ("quadratic", delta**2),
+                          ("always B", (1-y)**2), ("prevalence", (y[train].mean()-y)**2)):
+        print(label, by_day(values), by_day(values).mean())
+    reduced = train & (tags != "sw061b")
+    b0 = fit(x, reduced)[0]
+    b1, _, beta, _ = fit(np.c_[x, r], reduced)
+    change = by_day((b0-y)**2-(b1-y)**2)
+    print("without 061b", reduced.sum(), beta, change, change.mean())
+    recs = np.array([key[0] for key in keys])
+    omit = []
+    for rec in sorted(set(recs[later])):
+        use = recs != rec
+        losses = (base-y)**2-(full-y)**2
+        omit.append((np.mean([losses[t & use].mean() for t in test if (t & use).any()]), rec))
+    print("omit REC", len(omit), min(omit), max(omit))
     if details:
         for i in range(len(x)):
             print("case", tags[i], *ids[i], *x[i], r[i], outcome[i], int(focal[i]),
