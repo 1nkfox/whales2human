@@ -8,10 +8,12 @@ verified against inputs.sha256).
 
 ## One sentence
 
-The T01-proposed deeper endpoint — a sustained descent crossing 30 m within 60 s of a
-non-focal coda — has **zero qualifying outcomes** among the 37 shallow-listener
-windows on the development dates: within 60 s the listener reaches at most 27.2 m,
-and dives to ≥30 m occur only at 120–300 s, too late for the proposed window.
+The stricter endpoint used here — depth crosses 30 m within 60 s of click five —
+has **zero outcomes** among the 37 shallow-listener windows. The maximum depth at
+60 s is 27.2 m. Four windows later share **one** sw061b crossing at file second
+17404.6, at +134.9, +114.6, +87.3 and +65.9 s after click five. The original T01
+question about descent onset followed by an eventual 30 m crossing is not scored
+here.
 
 ## Why this matters
 
@@ -54,26 +56,27 @@ retrospective local roles, no proof of hearing or identity. Reused development d
 | 120 s | 37 | 8.1 m | 58.6 m | 3 | 0 |
 | 300 s | 37 | 8.7 m | 113.1 m | 4 | 4 |
 
-The shallow-listener windows do not reach 30 m within 60 s at all (max 27.2 m). The
-listeners do dive eventually — 4 reach ≥100 m within 300 s — but the departures happen
-at 120–300 s, outside the proposed 60 s window. The zero is genuine, not an artifact
-of the sustain criterion.
+No window reaches 30 m within 60 s (max 27.2 m). Four windows later reach 30 m,
+and all four are the same sw061b crossing at file second 17404.6. From S01 rows
+892, 904, 920 and 930 the first 30 m crossings are +134.9, +114.6, +87.3 and
++65.9 s after click five. At +60 s in the last of those windows the whale is
+already at 27.2 m. The zero is for the stricter rule that requires the crossing
+itself within 60 s.
 
 ## Verdict: evidence gap, not a testable forecast
 
-With zero outcomes the deeper endpoint cannot be fit or scored on these dates. This
-is a precise documentation of **why T01's proposed test fails on the available
-data**: the shallow-listener windows selected by F05's gate rarely contain a fast
-sustained departure. T01 needs new paired tags with verified shallow departures on
-multiple dates (as F05 and T01 already conclude), or a longer horizon — but a longer
-horizon weakens the link to the specific coda.
+With zero outcomes the stricter 60 s crossing endpoint cannot be fit or scored on
+these dates. [T01](../theories/current/dive-intention.md) asks about the onset of
+a sustained descent within 60 seconds that ultimately crosses 30 m. That onset
+question is left open, because this page does not score a specified onset rule.
 
 ## What this changes, and what it does not
 
 - **Confirms F05's infrastructure** on the real downloaded sensor data (37 windows,
   2 movements reproduced).
-- **Documents the T01 evidence gap quantitatively** (0 outcomes; dives at 120–300 s).
-  Does not establish or refit a listener forecast.
+- **Documents zero outcomes for the stricter 60 s crossing rule.** The four later
+  30 m reaches are one shared sw061b crossing. The original onset question stays
+  open. Does not establish or refit a listener forecast.
 - **No recipient/signaling claim.** Zero outcomes means no evidence either way about
   whether a coda announces a dive; it means the proposed test is not measurable here.
 
@@ -98,4 +101,5 @@ python3 -I experiments/listener_dive_check.py "$D"
 The first prints `F05 primary guard: 37 windows, 2 deeper`, `0 dive outcomes`, the
 depth diagnostic (60 s max 27.2 m, 0 reach ≥30 m) and `VERDICT: underpowered`. The
 second (independent endpoint/diagnostic logic) prints `OK: independent recount agrees
-on every decisive count.`
+on every decisive count.` The four later 30 m reaches are one shared crossing;
+they are not four separate dives.
