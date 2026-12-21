@@ -65,6 +65,9 @@ def opportunities(calls, disputed, counts):
         if any(b.end >= a.start or not b.gaps or b.gaps[0] <= 0 for b in prior[-2:]):
             counts["unfinished_or_invalid"] += 1
             continue
+        if "--complete" in sys.argv and any(b.n > 41 for b in prior[-2:]):
+            counts["truncated"] += 1
+            continue
         if any(b.row in disputed for b in prior[-2:]):
             counts["credit"] += 1
             continue
@@ -133,7 +136,10 @@ def main(path):
         if not test.any():
             print(tag, 0)
             continue
-        logits = fit(x, y, ~test)
+        hold = test
+        if "--wearer" in sys.argv and tag in TAGS[-3:]:
+            hold = np.isin(tags, TAGS[-3:])
+        logits = fit(x, y, ~hold)[test[hold]]
         p = expit(logits[:, None] + .4*delta[test])
         loss = (p-y[test, None])**2
         gain = loss[:, 0]-loss[:, 1]
