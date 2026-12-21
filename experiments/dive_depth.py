@@ -5,7 +5,9 @@ Implements experiments/dive-depth-plan.md. Needs NumPy and SciPy:
     python -I experiments/dive_depth.py "$D" [--test] [--details] [--cases FILE]
 
 The "recovered coda ends" sensitivity (added post hoc after the #428 review)
-is not part of the frozen plan and never feeds the verdict.
+is not part of the frozen plan and never feeds the verdict. Neither do the
+POST HOC REVIEW DIAGNOSTICS added after @siriusfreak's recount on #428
+(the paired target-blocked dive and the later blocks).
 
 D holds S01/, S19A/ and S06/ as listed in experiments/dive-depth.sha256.
 """
@@ -418,6 +420,59 @@ def bootstrap(preds, dates, draws=2000, seed=SEED, cue="cue"):
     return float(lo), float(hi), skipped
 
 
+# ------------------------------------------- post hoc review diagnostics
+
+def paired_target_event(allcases, cases, rows, flagged):
+    """POST HOC (after @siriusfreak's #428 recount; not a verdict gate).
+    The development dives blocked only by `duplicate in target` are re-admitted
+    as one paired event, with both views, and with one view at a time."""
+    print("\nPOST HOC REVIEW DIAGNOSTIC 1: the target-blocked development dives "
+          "(not a verdict gate; the frozen primary stays primary)")
+    blocked = [c for c in allcases if c["blocked_target"] and c["date"] in DEV_DATES]
+    by_tag = defaultdict(list)
+    for r in rows:
+        by_tag[r["tag"]].append(r)
+    for c in blocked:
+        tr = TagRows(by_tag[c["tag"]])
+        t0 = Fraction(str(c["t0"]))
+        tend = t0 + Fraction(60 * 120)
+        fl = [r for r in tr.started(t0, tend) if r["line"] in flagged and r["start"] - t0 < 600]
+        roles = Counter("wearer" if r["focal"] == 1 else "non-wearer" if r["focal"] == 0 else "blank"
+                        for r in fl)
+        print(f"  {c['date']} {c['tag']} k {c['k']} t0 {c['t0']:.1f} s: {c['n_other']} other / {c['n_own']} own "
+              f"codas, max {c['y']:.2f} m; flagged rows in the first 10 min of the dive: "
+              f"{', '.join(str(r['line']) for r in fl)} ({dict(roles)})")
+    tags = sorted({c["tag"] for c in blocked})
+    if len(blocked) == 2 and len(tags) == 2 and blocked[0]["date"] == blocked[1]["date"]:
+        a, b = sorted(blocked, key=lambda c: c["tag"])
+        ra = [r for r in rows if r["tag"] == a["tag"]]
+        rb = [r for r in rows if r["tag"] == b["tag"]]
+        offs = []
+        for x in ra:
+            for y in rb:
+                if x["n"] == y["n"] and (x["focal"] == 1 or y["focal"] == 1) and \
+                        all(abs(g - h) <= TOL for g, h in zip(x["gaps"], y["gaps"])):
+                    offs.append(float(x["start"] - y["start"]))
+        off = float(np.median(offs))
+        print(f"  clock offset {a['tag']} - {b['tag']} from {len(offs)} duplicate pairs: median {off:.2f} s "
+              f"(IQR {np.percentile(offs, 25):.2f} to {np.percentile(offs, 75):.2f}); "
+              f"t0 difference after the offset {a['t0'] - b['t0'] - off:+.1f} s")
+        ca = [r for r in TagRows(ra).ended(Fraction(str(a["t0"])) - Fraction(str(a["surf_min"] * 60)),
+                                        Fraction(str(a["t0"]))) if r["focal"] == 0]
+        cb = [r for r in TagRows(rb).ended(Fraction(str(b["t0"])) - Fraction(str(b["surf_min"] * 60)),
+                                        Fraction(str(b["t0"]))) if r["focal"] == 0]
+        shared = [(x, y) for x in ca for y in cb if abs(float(x["start"] - y["start"]) - off) < 1.0]
+        print(f"  cue codas on both tags (start within 1 s after the offset): " + (", ".join(
+            f"{x['line']}={y['line']} ({x['n']}/{y['n']} clicks"
+            f"{', gaps within 2 ms' if x['n'] == y['n'] and all(abs(g - h) <= TOL for g, h in zip(x['gaps'], y['gaps'])) else ''})"
+            for x, y in shared) or "none"))
+    for title, keep in (("re-admit both views of the paired dive", {c["tag"] for c in blocked}),
+                        *((f"re-admit only the {t} view", {t}) for t in tags)):
+        cs = cases + [c for c in blocked if c["tag"] in keep]
+        print(f" {title}")
+        verdict(cs, DEV_DATES)
+
+
 # ---------------------------------------------------------------- tests
 
 def synthetic(effect, seed):
@@ -627,6 +682,7 @@ def main():
             ("placebo: non-wearer codas after the dive", cases, "placebo")):
         print(f" {title}")
         verdict(cs, DEV_DATES, cue)
+    paired_target_event(allcases, cases, rows, flagged)
     print("\nPOST HOC SENSITIVITY: recovered coda ends (added after the #428 review; "
           "not a verdict gate, the frozen rule above stays primary)")
     for mode, title in (("gaps", "first n-1 strictly positive ICIs, only where their sum equals Duration"),

@@ -2,7 +2,7 @@
 
 Owner @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · Parent [T01 dive intentions](dive-intention.md) · [Frozen plan](../../experiments/dive-depth-plan.md) · [Scorer](../../experiments/dive_depth.py) · [Independent check](../../experiments/dive_depth_check.py)
 
-**Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 47.7 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +74 m²; earlier version, before 114a was pinned: 43.9 m and +103 m²). Only 4 of the 7 dives were deeper than forecast, 5 of the 7 came from one whale on one date, and the sign reverses when two more cue dives are allowed in. The question remains open. These recordings are too thin to answer it.
+**Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 47.7 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +74 m²; earlier version, before 114a was pinned: 43.9 m and +103 m²). Only 4 of the 7 dives were deeper than forecast, and 5 of the 7 came from one whale on one date. **The sign of the effect is not identified.** The two development dives removed by the target-window duplicate block are one synchronized paired dive (090a and 090b, 2015-03-31). Re-admitting that one event turns the cue-dive residual to **−20.79 m** on 9 cue dives, with the cue coefficient positive in 1 of 7 folds. Under the plan's own rule that reading is **refuted** ([post hoc check](#post-hoc-the-paired-target-blocked-dive)). The question remains open. These recordings are too thin to answer it.
 
 ## The question
 
@@ -90,9 +90,28 @@ Values are with 114a pinned. The earlier version, before 114a, is in brackets.
 | --- | ---: | ---: | --- |
 | Binary cue (n ≥ 1) | −1,251.37 (−1,424.17) | +47.68 m (7) (+43.93) | worse than the count |
 | Only intervals with at least one annotated coda of any role | +27,381.00 (unchanged) | +14.87 m (7) (unchanged) | only 8 development dives on 3 dates. Dropping 2015-03-02 leaves one dive per date, and that refit is degenerate (gain 0) |
-| Without the target-window duplicate block | −2,112.81 (−1,996.05) | **−20.79 m (9)** (−24.91) | the two re-admitted cue dives (2015-03-31, 090a and 090b, late in their records) were shallow. The sign reverses (frozen rule: refuted) |
+| Without the target-window duplicate block | −2,112.81 (−1,996.05) | **−20.79 m (9)** (−24.91) | the two re-admitted cue dives (2015-03-31, 090a and 090b, late in their records) were shallow. They are two views of one paired dive ([below](#post-hoc-the-paired-target-blocked-dive)). The sign reverses (frozen rule: refuted) |
 | Placebo: non-wearer codas after the dive | −2,169.78 (−2,340.09) | +23.33 m (10) (+17.73) | coefficients positive in 6/7 folds, as for the real cue. This is consistent with a behavioural-state explanation. It does not identify one |
 | Later dates, train on all development dates (spent) | +339.84 (+356.22) | +48.75 m (4) (+51.82) | MSE 7,593.98 → 7,254.13 m² (earlier 7,633.30 → 7,277.08). Adding 103a after review is post hoc. Its two cue dives (10 other / 7 own codas, 893.97 m; 17 / 6, 814.93 m) were deeper than forecast. These are four dives on three dates, all of them spent. Without 103a: +197.48 m² on 32 dives (earlier version, before 114a: +226.22 m², −15.91 m on 2 cue dives, opposite sign) |
+
+## Post hoc: the paired target-blocked dive
+
+Added after [@siriusfreak](https://github.com/siriusfreak)'s independent recount on [#428](https://github.com/DenisSergeevitch/whales2human/pull/428). This is **post hoc**, not a verdict gate, and the frozen primary above is unchanged. Both programs print it.
+
+Of the 4 dives removed by `duplicate in target`, two are on development dates, 090a (t0 = 33,660.9 s, 526.35 m) and 090b (t0 = 32,208.1 s, 409.97 m), both on 2015-03-31. They are **one synchronized paired dive**, not two events:
+
+- The 88 duplicate pairs between the two tags give a clock offset of 1,449.71 s (median; IQR 1,449.67 to 1,449.76). After that offset the two t0 values are 3.1 s apart.
+- All 5 cue codas on 090a have a counterpart on 090b that starts within 1 s after the offset (rows 2259–2263 and 2546, 2555–2558). Three of them also have the same click count and every gap within 2 ms. The other two differ by one click (2260/2555) or by more than 2 ms in a gap (2259/2546). These are the same Whale 2 codas heard on both tags.
+- The flagged rows inside the dive (2266–2278 on 090a, 2561–2573 on 090b) are credited to the wearer on 090a and to a non-wearer on 090b. No row is credited to the wearer on both tags, so they are not *disputed credits* in the sense of the [experiments README](../../experiments/README.md#which-recordings-count). They enter neither the features nor the outcome. The frozen plan's step 9 blocked them anyway, and that stays primary.
+
+| Variant (development dates) | Dives | Cue dives | G1 gain (m²) | Cue-dive residual | Cue coefficient > 0 | Plan's rule |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Frozen primary | 67 | 7 | −74.22 | +47.68 m | 7/7 | inconclusive |
+| Re-admit the paired dive, both views | 69 | 9 | −2,112.81 | **−20.79 m** | 1/7 | **refuted** |
+| Re-admit the 090a view only | 68 | 8 | −846.93 | +19.58 m | 2/7 | refuted |
+| Re-admit the 090b view only | 68 | 8 | −2,071.53 | −1.11 m | 1/7 | refuted |
+
+Earlier version of the "both views" row, before 114a was pinned: −1,996.05 m² and −24.91 m. Every way of re-admitting the one event fails G1 and has the coefficient negative in most folds, so the plan's refutation rule would return **refuted**. The primary stays inconclusive because the plan froze the block. The direction of the effect therefore depends on a single paired dive that the plan excluded for a reason that does not apply to it.
 
 ## Post hoc: recovered coda ends
 

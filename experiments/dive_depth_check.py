@@ -8,7 +8,8 @@ standardised with training means and population standard deviations.
     python -I experiments/dive_depth_check.py "$D" [--cases FILE]
 
 Also recomputes the post hoc "recovered coda ends" sensitivity added after
-the #428 review (not a verdict gate).
+the #428 review and the post hoc re-admission of the target-blocked paired
+development dive added after @siriusfreak's recount (neither is a verdict gate).
 
 Needs NumPy and SciPy only to read the MATLAB sensor files.
 """
@@ -268,6 +269,21 @@ def g1_g3(cases):
     return len(use), mb - mf, top, mb3 - mf3
 
 
+def readmit(cases, keep):
+    """POST HOC: re-admit target-blocked development dives on the tags in `keep`."""
+    use = [dict(c) for c in cases if c["date"] in DEV and (not c["blocked"] or c["tag"] in keep)]
+    res, coefs, mb, mf = loo(use, DEV)
+    cr = [c["y"] - c["pb"] for c in res if c["n_other"] > 0]
+    pos = sum(w > 0 for _, w in coefs)
+    g1 = mb - mf
+    r = sum(cr) / len(cr)
+    if g1 <= 0 and (r <= 0 or pos < len(coefs) / 2):
+        rule = "refuted"
+    else:
+        rule = "not refuted"
+    return len(use), g1, len(cr), r, pos, len(coefs), rule
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
@@ -302,6 +318,12 @@ def main():
         left = sorted(r["no"] for r in rr if r["en"] is None)
         print(f"  {how}: still unknown {left}; development dives {n}; G1 gain {g1:+.6f}; "
               f"G3 without {top} {g3:+.6f}")
+    print("post hoc paired target-blocked dive (not a verdict gate):")
+    bl = sorted({c["tag"] for c in cases if c["blocked"] and c["date"] in DEV})
+    for keep in [set(bl)] + [{t} for t in bl]:
+        n, g1, nc, r, pos, nf, rule = readmit(cases, keep)
+        print(f"  re-admit {'+'.join(sorted(keep))}: dives {n}, G1 gain {g1:+.6f}, cue dives {nc}, "
+              f"mean residual {r:+.6f}, coefficient > 0 in {pos}/{nf}, refutation rule: {rule}")
     if a.cases:
         with a.cases.open("w") as f:
             f.write("tag\tk\tdate\tn_other\tn_own\tprev_max\tprev_dur\tsurf_min\tdescent\ty\tblocked\tpb\tpf\n")
