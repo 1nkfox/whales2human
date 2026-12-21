@@ -58,3 +58,41 @@ sources. Test a mechanism for missing arrivals, not individual labels.
   clip hashes and a compact replay, no audio. A positive result
   would demonstrate a detection bias only. It cannot explain any
   particular natural pause without a separate measurement.
+
+## Before mixing
+
+First 14 development excerpts, 3–20 kHz and 8 times background,
+91 peaks and only four clips with a regular triple. Switching to
+Oestreich's 1.4–4 kHz band and a sixfold floor gave 263 peaks and
+nine clips with triples. Keep the second detector, check mark
+support without calling every pulse a sperm whale. Saw some early
+times and counts, no mixture scores. Later data retrieval in progress.
+
+- Take 64 kHz after causal fourth-order filtering. 16-sample RMS.
+  Max in ±15 ms, above six times the previous 500 ms block median.
+  At each third peak from .5 through 27 s choose from earlier peaks
+  a final gap .38–1.5 s, previous gap within 8% of it. Minimize
+  absolute gap difference then prefer shorter final gap and earlier
+  first peak. Round two-gap average to nearest tick, even on ties.
+- Compare every A and B triple in paired months, pairing the first
+  two, next two etc. Leave last unpaired. Set predicted A4 exactly
+  at predicted B4 versus 100 ms later. Thus A's period must be at
+  least 100 ms longer than B's to place A3 at or before B3 both
+  ways. At issue require no further detectable A or B peak through
+  B3 +20 ms, using the earlier placement for A. Detector lookahead
+  fits the 40 ms lead from B3. Amplitude scale equalizes median
+  RMS peak across each triple. Filter separately and sum linearly.
+- Target first isolated-channel B peak in [80%,120%] of its forecast
+  gap. This fixes B's mark for both mixtures. Check whether any
+  mixture peak within ±5 ms survives the same 15 ms competition.
+  Use B's threshold at B3 for both mixtures and require the target
+  itself above this floor. Count all abstentions. This tests picking,
+  not attribution. A mark could fill B's place.
+- Average miss differences first within distinct B target sample
+  (give each eligible mixture equal weight), then within month
+  pair then equally across pairs. Enumerate exact sign tail. Phase
+  diagnostic moves A 100 ms earlier instead of aligning it. Replay
+  at half gain and 2 ms and 10 ms tolerances. Report actual nearest
+  A pulse distance and signed balance among discordant decisions.
+  The onset separation is constructed, never learned from a future
+  mark. If too few pairs survive, retain that coverage result.
