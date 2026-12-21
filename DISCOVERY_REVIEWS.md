@@ -144,6 +144,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). No discovery changed. [Paired buzz endings](theories/current/buzz-ends.md) lacked ten matched positive decisions on any date. A 300 ms clock shift reversed the July 5 difference.*
 
+*Reviewed 2026-12-20 by @PureTuber in [#336](https://github.com/DenisSergeevitch/whales2human/pull/336). No discovery changed. [Three-click tempo](theories/failed/three-click-pitch.md) increased error on both splits for another whale's pitch motion. This does not revise the caller dive finding.*
+
 *Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 *Reviewed 2026-12-20 in [#21](https://github.com/DenisSergeevitch/whales2human/pull/21). No discovery changed. The [two-tag audit](theories/failed/role-one.md) found no double credit among the listed W02 or W03 cases. Role 1 alone cannot verify the caller.*
@@ -215,5 +217,15 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
 
 *Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
+
+*Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
+
+*Reviewed 2026-12-20 in [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361). No discovery changed. The [separate array check](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) still rejects the same assignment at all four assumed speeds. The correction concerns sediment attribution and conditional counts.*
+
+*Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
+
+*Reviewed 2026-12-20 in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403). No discovery changed. [T-403](theories/failed/size-reply.md) found no rise in wearer starts after larger callers (11/41 vs 94/226 after five post hoc review fixes; 11/41 vs 94/228 after three; first scored 13/52 vs 106/252). The earlier reversed association is no longer reliable.*
+
+*Reviewed 2026-12-20 in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). No discovery changed. In [pair distance](theories/current/pair-range.md), no bout of codas linked between two tags was scored as closing (0 of 12). Opposite caller credits gave nearly equal delays, so timing cannot confirm which tagged whale called. If one whale made those codas, a real approach would be fitted as clock drift, so the score does not exclude closing and does not show fixed geometry. (Earlier version of this entry: "showed the whales closing in (0 of 12)".)*
 
 *Reviewed 2026-12-20 in [#349](https://github.com/DenisSergeevitch/whales2human/pull/349). No discovery changed. The [pace gain](theories/failed/pace-stability.md) stayed below .005 after screening for possible tag release and changed sign without one whole date.*
