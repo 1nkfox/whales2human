@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from decimal import Decimal as D
 from itertools import product
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from continuation import DEV, LATER, check
@@ -90,7 +90,7 @@ def select(root, dates):
                 flow['some' if others else 'none'] += 1
                 groups[day, rec, y.role].append(case)
     print('excerpts', len(recs), dict(sorted(flow.items())))
-    return groups
+    return groups, recs
 
 
 def match(groups, mode):
@@ -119,9 +119,30 @@ def match(groups, mode):
             yield day, a, b
 
 
-def summarize(groups, mode, details):
+def audit(pairs, recs):
+    """Descriptive checks added after scoring. No rematching."""
+    index = {c.line: rec for rec in recs for c in recs[rec]}
+    a_rows, b_rows, wins = set(), set(), 0
+    spanning = Counter()
+    for day, a, b in pairs:
+        wins += b.distances()[0] > a.distances()[0]
+        for arm, c in enumerate((a, b)):
+            a_rows.update(c.rows())
+            b_rows.update(o.line for o in c.others)
+            other = [o for o in recs[index[c.y.line]] if o.role != c.y.role]
+            for label, call in [('X', c.x), ('Y', c.y)]:
+                if any(o.start < call.start < o.end() for o in other):
+                    spanning[arm, label] += 1
+    print('excerpts', len({index[i] for i in a_rows}), 'A rows', len(a_rows),
+          'B rows', len(b_rows), 'in both', len(a_rows & b_rows), 'wins', wins)
+    print('spanning (arm, onset)', dict(sorted(spanning.items())))
+    print('median seconds between Xs', median(abs(a.x.start-b.x.start) for _, a, b in pairs))
+
+
+def summarize(groups, mode, details, recs):
     scores = defaultdict(list)
-    for day, a, b in match(groups, mode):
+    pairs = list(match(groups, mode))
+    for day, a, b in pairs:
         u, v = a.distances()
         w, z = b.distances()
         scores[day].append((u, w, w-u, z-v, w-u-z+v))
@@ -137,6 +158,10 @@ def summarize(groups, mode, details):
     if not daily:
         print(mode, 'no pairs')
         return
+    if mode == 'main':
+        audit(pairs, recs)
+        print('pooled forward, net', *(f'{mean(r[i] for rs in scores.values() for r in rs):.4f}'
+                                      for i in (2, 4)))
     print(mode, 'pairs', sum(map(len, scores.values())), 'days', len(daily),
           'equal-day', *(f'{mean(xs):.4f}' for xs in zip(*daily)))
     if len(daily) > 1:
@@ -153,7 +178,7 @@ if __name__ == '__main__':
     ap.add_argument('--later', action='store_true')
     args = ap.parse_args()
     for split in ([DEV, LATER] if args.later else [DEV]):
-        groups = select(args.root, split)
+        groups, recs = select(args.root, split)
         print('mode day pairs no-B with-B forward prior net (ms)')
         for mode in ('main', 'disjoint', 'clean', 'decoy'):
-            summarize(groups, mode, args.details)
+            summarize(groups, mode, args.details, recs)
