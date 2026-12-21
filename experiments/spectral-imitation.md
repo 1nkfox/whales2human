@@ -1,6 +1,6 @@
 # Two wearers kept different spectral categories through one exchange
 
-Exploratory local study by @alitsvin with Codex. The subagent proposed
+T-1017 · [#1017](https://github.com/DenisSergeevitch/whales2human/pull/1017) · Exploratory study by @alitsvin with Codex. The subagent proposed
 the test, which was [frozen at 74428e23](spectral-imitation-plan.md),
 and independently counted the same rows as the parent implementation.
 This reuses recordings, including a spent date. No fitting.
@@ -54,14 +54,18 @@ a common receiver to check the [receiver effect](../theories/failed/sensor-shape
 
 ## Replay
 
-Python 3.11, NumPy 2.3.5 and SciPy 1.17.1. From this worktree use
-the same three hash-checked files as the
-[age audit](https://github.com/DenisSergeevitch/whales2human/pull/1013).
-Place S19A in INPUT/Assayag/roles.csv and S58B in INPUT/S58B/codamd.csv
-and INPUT/S58B/codasp.csv. See the linked ledger for terms and credits.
+Use Python 3.11 with NumPy 2.3.5 and SciPy 1.17.1. From the repository
+root, place the pinned files outside the checkout. See the source ledger
+above for versions, terms and credit. Both loaders check SHA-256.
 
 ```sh
-../inputs/env/bin/python -IB experiments/spectral_imitation.py ../inputs
+D="$PWD/../inputs"
+mkdir -p "$D/Assayag" "$D/S58B"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/Assayag/roles.csv"
+for f in codamd.csv codasp.csv; do
+    curl -fsSL "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+python3 -IB experiments/spectral_imitation.py "$D"
 ```
 
 The script prints each cue, its copy, prior and target rows in that
