@@ -350,6 +350,21 @@ def shape_check(rows, train):
     print('shapes mean', *map(fmt, np.mean(stats, axis=0)))
 
 
+def benchmark(rows, train):
+    gains, slopes = [], []
+    for day in sorted({r.day for r in rows}):
+        tr = [r for r in rows if r.day != day] if train is None else train
+        test = [r for r in rows if r.day == day]
+        y = np.array([r.hit for r in test])
+        base, _ = fit(tr, test, 'neither')
+        pred, beta = fit(tr, test, 'Y')
+        slopes.append(beta)
+        gains.append(np.mean((base-y)**2-(pred-y)**2))
+    omit = [(sum(gains)-v)/(len(gains)-1) for v in gains] if len(gains)>1 else []
+    print('Y vs neither', fmt(np.mean(gains)), 'slope range', fmt(min(slopes)), fmt(max(slopes)),
+          'wins', sum(v > 0 for v in gains), 'drop one', *map(fmt, omit))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
@@ -382,6 +397,8 @@ def main():
         for label, group in groups.items():
             print(label)
             score(group, dev_fits.get(label), args.details and label == 'primary', label == 'first')
+            if label not in ('first', 'rotate'):
+                benchmark(group, dev_fits.get(label))
         shape_check(rows, dev_fits.get('primary'))
         if split == 'development':
             dev_fits = groups
