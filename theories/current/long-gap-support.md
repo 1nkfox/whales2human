@@ -1,4 +1,4 @@
-# Who made the two calls around a long pause?
+# T-667 · Who made the two calls around a long pause?
 
 **None of the ten long-gap exchanges in [#551](https://github.com/DenisSergeevitch/whales2human/pull/551)
 had two tags crediting the two wearers in turn.** Six had only one
@@ -10,7 +10,8 @@ This is a limit on checking the speakers. A second whale might have
 been untagged. A missing mark cannot establish silence or lack of hearing.
 The movement question remains open.
 
-@KarimovDev with Codex · exploratory · [plan](../../experiments/long-gap-support-plan.md)
+@KarimovDev with Codex · exploratory · [#667](https://github.com/DenisSergeevitch/whales2human/pull/667)
+· [plan](../../experiments/long-gap-support-plan.md)
 · [replay](../../experiments/README.md#two-voices-across-a-long-gap)
 
 ## A second recording of both calls
@@ -46,6 +47,13 @@ recording with a 4–8 s gap and at least five incoming clicks. Each row
 below is a separate screen. The ten and twelve are nested in the
 development panel. Candidate views need not be independent.
 
+We looked for a second tag with the same first four gaps in the incoming
+call and the same length and all gaps in the preceding call, allowing
+less than 2 ms difference per gap. For reciprocal credit that second
+tag must mark the first call as another whale's and the next as its own.
+The [plan](../../experiments/long-gap-support-plan.md#decision-before-matching)
+specifies the checks for ambiguous matches, duplicate credits and clocks.
+
 | S01 screen | Local | Another tag that date | Incoming match | Both match | Reciprocal roles | Clean and aligned |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Original long gaps | 10 | 4 | 1 | 1 | 0 | 0 |
@@ -58,6 +66,9 @@ March 31 case has both matches. Dropping the same-recording limit and
 doubling interval tolerance to 4 ms yields three incoming matches and
 still just one double match. Even before role or clock checks, the
 planned minimum of 20 usable exchanges on four dates is unreachable.
+The 21 local candidates came from April 16, 2014 (1), and March 2 (6),
+19 (3), 26 (7) and 31 (4), 2015. Removing any one date still gives zero
+reciprocal matches.
 
 On the six later dates both reciprocal matches came from April 1, 2015.
 S01 rows 2786/2787 and 2716/2717 have competing marks from rows 2788

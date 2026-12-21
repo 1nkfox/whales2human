@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Two voices across a long gap
 
-[Source audit](../theories/current/long-gap-support.md) · [plan](long-gap-support-plan.md)
+[T-667 source audit](../theories/current/long-gap-support.md) · [plan](long-gap-support-plan.md)
 · [script](long_gap_support.py). Use the [S01 CSV](#start-with-one-file)
 and [S19A](../SOURCES.md#s19a-retagged-deployment) saved as `$D/retag.csv`.
 Both are checked against [inputs.sha256](inputs.sha256). Use Python 3.11+
@@ -4249,7 +4249,9 @@ python3 -I experiments/long_gap_support.py "$D"
 The three-digit day codes are unique across these dates. A `case` lists
 the date code, two local row IDs, number of annotated tags and candidate
 counterparts. A `views` line gives the roles, clock and competing-mark
-checks for each ordered double match. Both releases yield 21 development
+checks for each ordered double match. The input tables cover 3,840
+codas (21,660 listed clicks) in S01 and 3,933 codas (22,365 listed
+clicks) in S19A. Both releases yield 21 development
 candidates with zero supported and 15 later candidates with one supported.
 S19A adds a single-tag day. Fourteen S19A sequences have incomplete gaps
 and 157 lack focal labels. See the [file checks](long-gap-support-plan.md#file-checks-before-the-first-match).
