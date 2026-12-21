@@ -111,3 +111,21 @@ without estimating instrument drift or establishing independent picks.
 Check on a planted affine copy with one displaced mark. Compare rate
 results with a separate implementation before publication. Run with
 `--stretch` in addition to the original options.
+
+## A common rate for all three calls · post hoc
+
+[The rate check](https://github.com/weals-theater/whales2human/commit/da2416b6ee4ac76db56c85a89017f09078de798a)
+left ten triples with all three members outside the free-rate envelope
+after one edit, zero after two. Zero does **not** mean all three fit.
+How many triples can fit in full, particularly #21's first example?
+The same pair of clocks might run at a common relative rate over a
+triple. Intersect the unions of feasible rates for the three members.
+Allow a different translation and choice of free positions per call.
+Report counts with zero, one, two and three compatible members when
+each can pick its own rate, and the count with all three compatible at
+one positive rate, including the fixed-rate comparison. Use the same
+22 triples and both edit budgets under `--stretch`. Expect fewer full
+fits with a shared rate than with separate rates for two edits. Give
+an example if possible. No constraint on the absolute start offset
+and no claim about actual clock behavior. Check the intersections
+independently. No change to any earlier gate.
