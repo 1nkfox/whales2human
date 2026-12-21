@@ -4,7 +4,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from itertools import accumulate, combinations, groupby
 from pathlib import Path
@@ -299,6 +299,39 @@ def predict(training, testing=None, owners=None):
     return forecasts
 
 
+def diagnostics(training, testing, ec1):
+    """Pre-replay challenges, chosen after seeing development scores."""
+    data = training if testing is None else testing
+    if not data:
+        return
+    w = weights(data)
+    typical = np.median(ec1[:, 2])/S
+    a = np.array([r.remaining for r in data])
+    y = np.array([r.delay for r in data])
+    pace = np.array([sum(r.x[8:10]) for r in data])
+    print(f"A constant {typical*1000:.2f} ms, MAE constant {1000*w @ abs(a-typical):.5f}, "
+          f"pace {1000*w @ abs(a-pace):.5f}, B before capped end {sum(y < a)}/{len(y)}")
+    med = {tag: np.median([q.delay for q in training if q.tag != tag])
+           for tag in {r.tag for r in data}}
+    simple = np.array([[med[r.tag], med[r.tag] if r.x[3] else r.x[2]-r.x[0]] for r in data])
+    print("B median, cycle MAE", np.round(error(y, simple, w), 5))
+
+    def hindsight(events):
+        if events is not None:
+            return [replace(r, estimates=[r.remaining]) for r in events]
+
+    def plant(events):
+        if events is not None:
+            return [replace(r, delay=np.clip(r.delay+r.estimates[0]-typical, .1, 6))
+                    for r in events]
+
+    future = predict(hindsight(training), hindsight(testing))
+    print("B history, with actual A (future information)", np.round(error(y, future, w), 5))
+    demo = predict(plant(training), plant(testing))
+    simulated = np.array([r.delay for r in plant(data)])
+    print("Artificial waits, history and EC1", np.round(error(simulated, demo[:, :2], w), 5))
+
+
 def weights(data):
     counts = Counter(r.tag for r in data)
     return np.array([1 / (len(counts)*counts[r.tag]) for r in data])
@@ -418,6 +451,7 @@ def main():
     print("Development")
     dev, owners = trials(args.root, DEV, refs, labels, args.details)
     report(dev, predict(dev), args.details)
+    diagnostics(dev, None, refs[0])
     for key in [*DEV, "same wearer"]:
         subset = [r for r in dev if r.tag != key]
         pred = predict(subset, owners=owners if key == "same wearer" else None)
@@ -429,6 +463,7 @@ def main():
             print("Spent replay" if tags is SPENT else "EC2 context, descriptive only")
             test, _ = trials(args.root, tags, refs, labels, args.details)
             report(test, predict(dev, test), args.details)
+            diagnostics(dev, test, refs[0])
 
 
 if __name__ == "__main__":
