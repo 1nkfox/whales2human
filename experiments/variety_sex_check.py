@@ -110,7 +110,56 @@ def support(raw, rate, channels, first_gap):
     return result
 
 
-def solve(d, full, groups):
+def audit_clocks(d, groups, out, gaps):
+    # Choose a single offset per recording on fragments with no forecasts.
+    with (d / "borrow-links.csv").open() as f:
+        recording = {int(r["group"]): r["key"] for r in csv.DictReader(f) if r["clip"]}
+    used = {row[1] for row in out.values()}
+    offsets = range(-300, 301)
+    for rec in sorted({recording[g] for g in used}):
+        training, test = [], {}
+        spans = Counter()
+        for g, mapping in groups.items():
+            if recording[g] != rec:
+                continue
+            for i, clip in mapping.items():
+                with wave.open(str(d / "S07" / f"{clip}.wav")) as f:
+                    rate = f.getframerate()
+                    spans[abs(1000*f.getnframes()/rate-1000-sum(gaps[i])) <= 1000/rate+.1] += 1
+                    x = array("h", f.readframes(f.getnframes()))
+                    if sys.byteorder == "big":
+                        x.byteswap()
+                    x = x[::f.getnchannels()]
+                dx = [0] + [abs(u-v) for u, v in zip(x[1:], x)]
+                flags = []
+                for center in (F(500), 500+gaps[i][0]):
+                    height = {j: max(dx[ceil((center+j-2)*rate/1000):floor((center+j+2)*rate/1000)+1])
+                              for j in range(-450, 451)}
+                    def strong(j):
+                        background = sorted(height[j+15*k] for k in range(-10, 11) if k)
+                        return height[j] > max(background[-2], 3*median(background))
+                    flags.append({j for j in offsets if strong(j)})
+                if g in used:
+                    test[i] = flags
+                else:
+                    training.extend(flags)
+        tally = Counter(j for hits in training for j in hits)
+        shift = max(offsets, key=lambda j: (tally[j], -abs(j), -j))
+        votes = Counter()
+        n = 0
+        for (a, b), row in out.items():
+            if recording[row[1]] == rec:
+                flags = test[a] + test[b]
+                assert [0 in hits for hits in flags] == row[-1]
+                votes.update(set.intersection(*flags))
+                n += 1
+        print("clock", rec, "duration checks", dict(spans), "training marks", len(training),
+              "shift_ms", shift, "hits at zero/picked", tally[0], tally[shift],
+              "test turns", n, "four peaks zero/picked/best", votes[0], votes[shift],
+              max(votes.values(), default=0))
+
+
+def solve(d, full, groups, audit):
     names, day, who, gap = read(d, full)
     male = {"6035", "5727", "5703"}
     unit_u = {"5151", "5562", "6035", "6058"}
@@ -157,6 +206,8 @@ def solve(d, full, groups):
             losses = [(p-y)**2 for p in pred]
             out[a, b] = (day[b], g, who[a], who[b], origin[b]-marks[a][1], int(clash),
                          [v, x, y, *pred, *losses], flags)
+    if audit:
+        audit_clocks(d, groups, out, gap)
     return values, out
 
 
@@ -224,6 +275,7 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("--all", action="store_true")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--audit", action="store_true", help="scan alternative crop offsets")
     args = p.parse_args()
     groups = clip_data(args.folder, args.all, args.list)
-    verify(*solve(args.folder, args.all, groups))
+    verify(*solve(args.folder, args.all, groups, args.audit))

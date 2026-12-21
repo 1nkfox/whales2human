@@ -2,7 +2,7 @@
 import argparse
 import csv
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from fractions import Fraction
 from hashlib import sha256
@@ -179,6 +179,31 @@ def marker(calls, details):
     print("within recording", dict(outcomes))
 
 
+def stability(calls):
+    for i, series in sorted(group(calls, lambda c: c.who).items()):
+        counts = Counter()
+        trace = []
+        for day, chunk in sorted(group(series, lambda c: c.day).items()):
+            counts.update(c.kind for c in chunk if c.kind)
+            if counts.total() >= 10:
+                trace.append((day, round(diversity(list(counts.elements())), 6)))
+        print("rolling", i, trace)
+    young = [c for c in calls if c.kind and c.who in ("6035", "6058")]
+
+    def gap(rows):
+        m, f = ([c.kind for c in rows if c.who == i] for i in ("6035", "6058"))
+        return diversity(m) - diversity(f)
+
+    if young:
+        for rec, g in group(young, lambda c: c.rec).items():
+            rest = [c for c in young if c.rec != rec]
+            print("omit recording starting with", min(c.key for c in g), "M-F", gap(rest))
+            if min(Counter(c.who for c in g).get(i, 0) for i in ("6035", "6058")) >= 3:
+                diffs = {k.key: gap([c for c in g if c != k]) for k in g}
+                print("shared M-F", gap(g), "drop one", min(diffs.values()), max(diffs.values()),
+                      "nonpositive", [k for k, v in diffs.items() if v <= 0])
+
+
 def rate(calls):
     return (1 + sum(c.quick for c in calls)) / (2 + len(calls))
 
@@ -271,7 +296,7 @@ def scores(rows):
     return [sum(x*y for x, y in zip(w, col)) for col in zip(*(t.errors() for t in rows))]
 
 
-def monotone(rows, weights):
+def monotone(rows, weights, details=True):
     # Pool adjacent D levels whose fitted steps rise instead of falling.
     blocks = []
     by_d = group(range(len(rows)), lambda i: rows[i].d)
@@ -290,7 +315,39 @@ def monotone(rows, weights):
         blocks.append((idx, slope, curve))
     fits = {i: min(.5, max(0., a/b)) for idx, a, b in blocks for i in idx}
     err = sum(weights[i]*(t.h + fits[i]*(t.a.quick-t.h) - t.b.quick)**2 for i, t in enumerate(rows))
-    print("best monotone", err, sorted({(t.d, fits[i]) for i, t in enumerate(rows)}))
+    if details:
+        print("best monotone", err, sorted({(t.d, fits[i]) for i, t in enumerate(rows)}))
+    return err
+
+
+def audit(rows, calls):
+    # Derivatives for all rules that increase copying up to a D cutoff.
+    w = weights(rows)
+    for d in sorted({t.d for t in rows}):
+        print("prefix", d, sum(2*a*(t.h-t.b.quick)*(t.a.quick-t.h)
+                               for a, t in zip(w, rows) if t.d <= d))
+    for day in sorted({t.a.day for t in rows}):
+        sub = [t for t in rows if t.a.day != day]
+        print("oracle without", day, scores(sub)[0], monotone(sub, weights(sub), False))
+    print("equal turns", *map(fmean, zip(*(t.errors() for t in rows))))
+    print("first per fragment", *scores([g[0] for g in group(rows, lambda t: t.fragment).values()]))
+    alt = []
+    for t in rows:
+        kinds = [c.other for c in calls if c.who == t.a.who and c.day < t.a.day and c.other]
+        assert len(kinds) >= 10
+        alt.append(replace(t, d=diversity(kinds)))
+    print("alternative types", *scores(alt))
+    shifts = []
+    for block in group(range(len(rows)), lambda i: (rows[i].b.day, rows[i].a.who)).values():
+        losses = {}
+        for k in range(len(block)):
+            seq = tuple(rows[j].a.quick for j in block[k:]+block[:k])
+            losses[seq] = sum(w[i]*(rows[i].h+(1-rows[i].d)*(x-rows[i].h)/2-rows[i].b.quick)**2
+                              for x, i in zip(seq, block))
+        shifts.append(losses.values())
+    observed = scores(rows)[2]
+    dist = [sum(s) for s in product(*shifts)]
+    print("exact tail", sum(x <= observed+1e-12 for x in dist), len(dist))
 
 
 def challenge(rows):
@@ -353,7 +410,12 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--audit", action="store_true", help="post hoc checks on the full panel")
     args = parser.parse_args()
     data, good = load(args.folder, args.all)
     marker(good, args.details)
-    report(turns(args.folder, data, good), args.details)
+    panel = turns(args.folder, data, good)
+    report(panel, args.details)
+    if args.audit and args.all:
+        stability(good)
+        audit(panel, good)
