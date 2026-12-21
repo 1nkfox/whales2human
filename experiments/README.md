@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Study T-764 anonymous rhythm
+
+[T-764](../theories/current/anonymous-rhythm.md) · [Plan](anonymous-rhythm-plan.md)
+
+Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
+Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/anonymous_rhythm.py "$D/newCoverage/S82R/Results.xlsx" --details
+```
+
+Expect 3,387 rows. H1 gives 664/713 equal adjacent statuses, H2
+118 matched equivalents and H3 six dates. Detail lines give H1 date,
+first retained recording key, count, named count and agreements.
+H2 gives the same locator, zero-based 200 ms bin, anonymous total and
+rejected count, then named total and rejected count. H3 lists target
+keys. Omissions keep the original histories.
