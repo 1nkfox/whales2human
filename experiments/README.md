@@ -3203,6 +3203,70 @@ gains within 0.0000005 ms. Separate calculations also recovered the
 motion scores and direct B lookup. Truncating each REC at B3 preserved
 all 966 eligibility decisions and the selected prefix features. These
 are computation checks on the same dates.
+
+## Third role after two starts
+
+[T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
+Use the original CSV and `D` from [Start with one file](#start-with-one-file).
+Python 3.11+ standard library only. No manual assignments.
+
+```sh
+python3 -I experiments/thirdvoice.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 201 forecasts and 188 scores on five dates, with outside roles
+in 29/56 close and 48/132 farther starts. Equal-date Brier rises from
+0.164423 to 0.166424 after adding the cutoff. The script prints every
+refit and shift, then a separate post hoc check without earlier outside
+clicks crossing the pair (150 scores, gain +0.001415).
+
+Omit `--details` for summaries. With it, `skip` gives the reason and
+source lines, counting the header as line 1. Each `case` gives the
+segment, three source lines, close and outside flags, prior appearance
+of C's label, clearance in ms, two probabilities, two squared errors
+and an earlier outside click flag. Recount by averaging each error
+column within deployment, then averaging the five means.
+
+## Three-minute returns
+
+[T-53](../theories/failed/resurfacing.md) uses the original
+[S01 dialogues](../SOURCES.md#s01-dominica-dialogues) and all twelve
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files in
+[inputs.sha256](inputs.sha256). Follow [Dive forecasts](#dive-forecasts)
+to place them outside the checkout. Also save the
+[S19A CSV from Assayag et al.](../SOURCES.md#s19a-retagged-deployment) with its original
+bytes as `$D/Assayag/roles.csv`. All fourteen hashes are checked. Tested
+on Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/return-env"
+"$D/return-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+"$D/return-env/bin/python" -I experiments/resurfacing.py "$D" --details
+```
+
+Expect **51** decisions, 0/9 fast and 24/42 slower returns. Equal-date
+Brier **.17324050** from history and **.18569036** with tempo, 636/999
+rotations at least as favorable. The [script](resurfacing.py) prints the
+[planned analysis](resurfacing-plan.md) and [additional checks](resurfacing-checks.md).
+With `--details` each row gives the source line including header,
+tag, tempo, interleaving, rise by clicks one and five, delay in seconds
+(dash for no visit in time), probabilities and mistakes at ≥.5.
+
+**Independent recount.** A separate implementation on the same files
+recovered all 51 rows, flags and outcomes, both probabilities to eight
+decimals and the rotation count. To repeat the check independently, sort
+decimal arrival times per tag and count all marks within 2 ms of each
+prefix click, truncating each search at the fifth arrival. Inspect the first four gaps only for the
+Assayag join. Compute trailing medians by sliding five-sample windows,
+split the indices at ≤10 m into consecutive runs and keep their starts
+if length ≥50. Search the first such start strictly after each decision,
+floored to 10 Hz. Fit a SciPy cKDTree on the other dates' scaled grid
+histories. Query 30 neighbors, convert the smoothed counts to odds and
+apply the multipliers. For the rotation check draw 999 offsets per bin
+in date then time order and rotate the ordered labels right by each offset.
+No manual annotation or new field observations enter this check.
 ## Reverse pace
 
 [T-219](../theories/failed/reverse-pace.md) asks whether another voice's next coda-to-coda period follows the tag wearer's latest period. It uses only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at `$D/S01/sperm-whale-dialogues.csv`. The script checks SHA-256 against [inputs.sha256](inputs.sha256) and uses only the Python standard library. It involves no manual decisions. The [plan](reverse-pace-plan.md) fixes the tags, duplicate rule, eligibility, features and criteria. From the repository root:
