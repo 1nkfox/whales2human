@@ -4232,12 +4232,12 @@ depth separations. No manual steps.
 
 ## Depth-bound credits
 
-[Can the depth sensors confirm which tagged whale made a coda?](../theories/current/depth-credit.md)
+[Can the depth sensors confirm which tagged whale made a coda, on the current annotation coverage?](../theories/current/depth-credit.md)
 uses the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and eight
 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files (119a/b, 078a/c, 090a/b,
 091a/b). Set `D` to a folder that holds `S01/retag.csv` and `S06/`. The scorer
 checks every hash itself. We used Python 3.13.14, NumPy 2.5.5, SciPy 1.18.1 and
-pandas 3.1.2 (recount only).
+pandas 3.1.2 (recount and coverage checks only).
 
 ~~~sh
 (cd "$D" && shasum -a 256 -c -) < experiments/depth-credit.sha256
@@ -4261,3 +4261,43 @@ coda within 60 s, against 338 of 374 near ones, and it lists the 31 codas at
 views by credit and prints `credited sw091a minus credited sw091b: +2.40`
 (+9.47, +0.24 and +0.37 ms for the other three pairs). The recount prints `TOTAL far focal codas 31; other tag annotated
 within 60 s: 0; within 300 s: 0`. No manual steps.
+
+After the second review in #877, the remaining planned sensitivities were run
+alone with the unchanged scorer, and a separate post hoc script checks
+annotation coverage, usable far codas, clock support, D4 by cue and the records.
+It does not import the scorer. None of these commands changes the output above.
+
+~~~sh
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 75 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 300 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --c 1500 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --tol 0.002 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --tol 0.005 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --local | tail -1
+python3 -I experiments/depth_credit_coverage.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+~~~
+
+Each sensitivity prints `matched 0 on 0 pairs ... -> INSUFFICIENT`. The
+coverage script prints, in order:
+
+- **C1.** 0 of the 31 far codas inside the other tag's annotated span. It
+  prints the table of the four bouts and their predicted times.
+- **C2.** `|dz| >= 150 m: 78 codas (31 focal); inside other tag's span 0`, and
+  for |Δz| ≥ 15 m 133 codas with 0 covered.
+- **C3.** On the 5 s grid, 13.3 h at |Δz| ≥ 150 m with both tags annotated
+  within 60 s 0.0 % and covered 0.1 %, against 8.8 h at < 5 m with 12.1 %
+  and 21.4 %. 75 % of the shared views on 091a/b are deeper than 100 m (max 265 m).
+- **C4.** 091b stays between −0.5 and 2.0 m until 5,801 s (97 min), and the
+  longest interval between dives is 28 min. It marks the 5 codas of the 091a
+  bout unusable and prints `frozen 31; usable for the bound 26 on 3 pairs`.
+- **C5.** The 078a/c line rests on 8 views over 92 s (+657.5 ppm), 20,382–20,500 s
+  from the far codas. It is 13.41–13.49 s off a constant offset there.
+- **C6.** For 119a/b, without `sw119a001_3844` the difference is +1.07 ms.
+  The bootstrap over cues gives −1.20 to +16.13 ms on 119a/b and +0.67 to
+  +3.76 on 091a/b, where all four within-cue differences are positive.
+- **C7.** All 497 focal codas are accounted for, the same with the sw090b W02
+  flag. It lists CSV lines 3507 and 3510 (3 clicks). Only the 091a bout has
+  calibration views within 30 min for the local clock.
+- **C8.** `decidable under the declared rule: 24 of 26 usable far codas`.
+
+The C3–C8 checks cut sw090b at its W02 flag. No manual steps.
