@@ -157,3 +157,63 @@ onset exposure (share of risk-set time with z_on = 1): 218.752 of 1587.221 s = 0
 cue rows removed by the shared-click screen: 0 of 1392
 GATE: pass
 ```
+
+## Independent recount: gate output, printed before scoring
+
+[remote_join_check.py](remote_join_check.py) was written by a separate agent from the plan and T-737's holdout plan, without reading the scorer or `may_wearer_join.py`. Its gate matches the scorer's counts.
+
+```text
+python3 -I experiments/remote_join_check.py "$DATA_DIR" --gate
+inputs: remote_shortage.py, wearer_join.py and the 66 Remote files match; worksheets 33, codas 1184
+== Gate (counts only)
+listeners 27 in 16 recordings, 15 encounters; own 400, cue 1392, unknown 696
+own codas 400: own overlap 69, no follow-up 10, retained 321; sum 400
+cases 321, events 192, censored 129 (cluster end 4, 60 s cap 1, unknown coda 124); activity clusters 34
+onset exposure: share of risk-set time with z_on = 1: 0.137821
+shared-click screen: cue rows removed 0 of 1392
+-- by encounter: cases, events
+   CETI22-027: 36, 31
+   CETI23-037: 13, 0
+   CETI23-109: 8, 3
+   CETI23-157: 11, 8
+   CETI23-164: 7, 4
+   CETI23-184: 6, 5
+   CETI23-203: 52, 32
+   CETI23-205: 7, 6
+   CETI23-213: 9, 5
+   CETI23-222: 43, 22
+   CETI23-223: 53, 27
+   CETI23-224: 29, 15
+   CETI23-225: 25, 18
+   CETI23-232: 8, 8
+   CETI23-239: 14, 8
+-- by listener: cases, events
+   CETI22-027 2.394: 36, 31
+   CETI23-037 2.813: 5, 0
+   CETI23-037 3.145: 8, 0
+   CETI23-109 2.693: 8, 3
+   CETI23-157 3.117: 11, 8
+   CETI23-164 3.644: 7, 4
+   CETI23-184 3.124: 6, 5
+   CETI23-203 2.652: 24, 16
+   CETI23-203 3.122: 20, 12
+   CETI23-203b 3.162: 8, 4
+   CETI23-205 2.728: 7, 6
+   CETI23-213 2.901: 9, 5
+   CETI23-222 1.825: 17, 9
+   CETI23-222 2.176: 17, 7
+   CETI23-222 3.491: 9, 6
+   CETI23-223 2.867: 27, 18
+   CETI23-223 3.495: 11, 4
+   CETI23-223 4.520: 7, 3
+   CETI23-223 4.962: 8, 2
+   CETI23-224 2.712: 7, 2
+   CETI23-224 2.884: 5, 2
+   CETI23-224 3.269: 8, 4
+   CETI23-224 3.417: 9, 7
+   CETI23-225 2.879: 12, 8
+   CETI23-225 3.481: 13, 10
+   CETI23-232 3.343: 8, 8
+   CETI23-239 3.404: 14, 8
+GATE: T-1056's listeners, silences and events (27, 321, 192): reproduced
+```
