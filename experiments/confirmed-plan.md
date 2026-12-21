@@ -74,3 +74,15 @@ outside the tree and Python, NumPy and xlrd installed is
 hits, losses, counterexamples and controls. No target is a claim of
 unrecorded silence. No motion, source separation or travel time is
 established by these records.
+
+## Development record before the three later dates
+
+With ee970d58 the immediate refit agrees at 2.826848 → 2.817411 on
+2,057 intervals. The delayed rule wins five dates and saves .004492
+(2.829640 → 2.825148). This is **below .005**, so it fails the rule
+already. At a constant 500 ms it costs .001494. No change to rule
+or comparison for the later dates. Report the later panel even if it
+succeeds. The screened role-1 gain .010943 rests on eight intervals
+on 29 April 2014. It loses on the other six dates. As a post-score
+diagnostic inspect the eight calls and the alternative sw119b view
+with the same six training dates. Do not select either by performance.
