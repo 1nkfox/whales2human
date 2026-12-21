@@ -505,9 +505,11 @@ def remote_check(channels, rows, start):
                 matches.append([h[0] for h in hits])
         return matches[0] if len(matches) == 1 else None
 
+    # Both controls must fit inside the detector's [start + 1.1 s, 599.9 s) coverage.
+    guard = (10000+3500+4)*MS
     for r in rows:
         v = r["ticks"][0]
-        if min(v) < start*bp.RATE+14604*MS or max(v) >= 586396*MS:
+        if min(v)-guard < start*bp.RATE+1100*MS or max(v)+guard >= 600*bp.RATE-100*MS:
             count["edge"] += 1
             continue
         count["tested"] += 1
@@ -518,8 +520,8 @@ def remote_check(channels, rows, start):
                 a, b = (locate(ch, seq, move*bp.RATE) for seq in (v[:4], v[4:]))
                 if a and b and set(a).isdisjoint(b):
                     pairs.append(np.array(a+b))
-            ok = any(max(abs(d)) <= 240*MS and abs(d[3]-d[7]) >= 12*MS
-                     for i, j in combinations(pairs, 2) for d in [i-j])
+            delays = (i-j for i, j in combinations(pairs, 2))
+            ok = any(max(abs(d)) <= 240*MS and abs(d[3]-d[7]) >= 12*MS for d in delays)
             r["remote"].append((len(pairs), ok))
             count[move, "any sensor"] += int(bool(pairs))
             count[move, "separated"] += int(ok)

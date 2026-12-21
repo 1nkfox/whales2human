@@ -91,22 +91,23 @@ def check_state(f, marks, file):
     x = f.read(4*(t+12500-start), dtype="float32")[:, :3]
     b, a = butter(4, [4000, 20000], fs=200000, btype="band")
     weak = False
+
+    def ratio(rms, i):
+        begin = (i-50013)//5000*5000-start
+        return rms[i-start]/np.median(rms[begin:begin+50000])
+
     for ch, row in enumerate(marks):
         y = lfilter(b, a, x[:, ch])[::4]
         rms = np.sqrt(np.convolve(y*y, np.ones(25)/25, "same"))
 
-        def ratio(i):
-            begin = (i-50013)//5000*5000-start
-            return rms[i-start]/np.median(rms[begin:begin+50000])
-
         for j in row:
-            assert ratio(j) >= 2.8
+            assert ratio(rms, j) >= 2.8
             assert np.argmax(rms[j-start-1250:j-start+1251]) == 1250
-        weak |= ratio(row[-1]) < 5
+        weak |= ratio(rms, row[-1]) < 5
         if ch == 0:
             loc = np.flatnonzero(maximum_filter1d(rms, 2501) == rms)+start
             past = loc[(loc >= max(t-100000, origin+55000)) & (loc < t)]
-            busy = sum(ratio(i) >= 2.8 for i in past) >= 6
+            busy = sum(ratio(rms, i) >= 2.8 for i in past) >= 6
     return int(busy), int(weak)
 
 
