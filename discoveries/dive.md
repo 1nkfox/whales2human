@@ -24,18 +24,20 @@ These are the trips a critic should examine first. A large raw association leave
 
 ## Later dates (held test)
 
-We applied the same rule unchanged to the six later dialogue dates (1 April 2015 to 13 May 2016). None of them was used to choose the rule. Before any later event was computed, the selection code was checked on the development tags. It reproduced every count above, and 44 of the 45 manifest rows with identical decisions. Five later dates produced eligible trips.
+**Weakened.** We applied the same rule unchanged to tags from dates that were not used to choose it. Before any later trip was computed, the selection code was checked on the development tags. It reproduced every count above, and 44 of the 45 manifest rows with identical decisions.
 
 | First to fifth click | Away at least 20 min | Back sooner |
 | --- | ---: | ---: |
 | Under 0.5 s | **9** | 0 |
-| At least 0.5 s | **2** | 3 |
+| At least 0.5 s | **4** | 5 |
 
-The sound forecast was right on **12 of 14** trips, with a one-sided Fisher p of 0.027. The frozen criteria required a difference of at least 0.50 in the share away (it was 0.60), at least 80 % correct and p ≤ 0.05. All three passed, so the rule **held**.
+**Fast openings still went with long stays, 9 of 9.** But four of nine slower openings did too. The sound forecast was right on **14 of 18** trips (77.8 %). The planned minimum was 80 %. The other two criteria passed: a difference of 0.56 in the share away, against at least 0.50, and a one-sided Fisher p of 0.015. Earlier descent at 0.9 m/s or faster was right on **16 of 18**.
 
-Movement still ties it. Earlier descent at 0.9 m/s or faster was also right on 12 of 14 trips. Of the four disagreements, each forecast won two. The two trips the sound won had descent speeds of 0.86 and 0.82 m/s, just under the cutoff. After seeing the result, any speed cutoff from 0.5 to 0.8 m/s gets all 14 right. Pooled over both samples, the one fast opening made at a descent below 0.5 m/s was followed by a quick return.
+The test ran in two frozen steps. The six later dialogue dates (1 April 2015 to 13 May 2016) gave 14 trips on five dates: 9 of 9 against 2 of 5, sound 12 of 14, p 0.027. That first step passed. A pre-declared addendum then added sw103a (12 April 2016), which is in the [retagged table](../SOURCES.md#s19a-retagged-deployment) but not in the dialogue CSV. Its four trips were all slower openings. Two of them were made while the whale was already descending at 1.2–1.3 m/s, and both were followed by dives of about 45 minutes. The sound got those wrong and movement got them right. The addendum's rule was to report the pooled verdict, so the result is **weakened**, not held.
 
-The result leans on 1 April 2015, which supplies 7 of the 14 trips. Without that date the sample is too small for a verdict (7 trips). On that date, two pairs of trips by the two tagged whales are the same descents, 13 s and 49 s apart. Counting each joint descent once leaves 12 trips: 7 of 7 against 2 of 5, p 0.045. The later dates had been used for [F04](../theories/failed/dive-state.md) and other questions, but not for this outcome.
+Across the 18 trips, sound and movement disagreed six times. Movement was right four times. The two trips the sound won had descent speeds of 0.86 and 0.82 m/s, just under the cutoff. On the first 14 trips, a speed cutoff from 0.5 to 0.8 m/s gets all of them right (post hoc). Pooled with the development trips, the one fast opening made at a descent below 0.5 m/s was followed by a quick return. So the later dates add no sign that the opening carries information beyond the caller's movement.
+
+The later sample leans on 1 April 2015 (7 of 18 trips). On that date, two pairs of trips by the two tagged whales are the same descents, 13 s and 49 s apart. The later dates had been used for [F04](../theories/failed/dive-state.md) and other questions, but not for this outcome.
 
 [Plan](../experiments/w02-later-plan.md) · [replay](../experiments/README.md#w02-on-the-later-dates) · @aklto · PR pending (local branch `w02-later-dates`).
 

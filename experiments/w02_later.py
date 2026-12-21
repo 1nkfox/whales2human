@@ -31,7 +31,7 @@ DEV_TAGS = ["sw106a", "sw106b", "sw114b", "sw119a", "sw119b", "sw061b", "sw078a"
 LATER_TAGS = ["sw091a", "sw091b", "sw097a", "sw100a", "sw100b", "sw115b", "sw133a", "sw133b", "sw134a"]
 SUBSTITUTE = True  # amendment before scoring: needed to reproduce the W02 manifest (see plan)
 HEBREW_MONTH = {"מרץ": "03", "אפר": "04", "אפר׳": "04", "אפריל": "04", "מאי": "05"}
-YEAR = {"106": 14, "114": 14, "119": 14, "115": 16, "133": 16, "134": 16}
+YEAR = {"106": 14, "114": 14, "119": 14, "103": 16, "115": 16, "133": 16, "134": 16}
 
 
 def sha(path):
