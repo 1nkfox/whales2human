@@ -50,7 +50,18 @@ def reference(root):
                   for c, u, d, _ in items])
     g = np.array([row[3] for row in items])
 
-    def estimate(query, tag):
+    def estimate(query, tag, bounds=False):
+        if bounds:
+            # Enclose the ratio over a +/- 2 ms box. Each reference can
+            # have a different closest point, so this is conservative.
+            lo, hi = np.log((query-.002)/g), np.log((query+.002)/g)
+            near = np.maximum(0, np.maximum(lo, -hi))
+            far = np.maximum(abs(lo), abs(hi))
+            local, other = w.T @ np.exp(-12.5*np.array([
+                (far**2).sum(axis=1), (near**2).sum(axis=1)]).T) + .0001
+            if tag == "103a":
+                local, other = other, local
+            return local[0]/(local[0]+other[1]), local[1]/(local[1]+other[0])
         sims = np.exp(-12.5*np.log(query/g)**2).cumprod(axis=1)
         m = w.T @ sims[:, 1:] + .0001
         return m[int(tag == "103a")]/m.sum(axis=0)
@@ -187,7 +198,7 @@ def challenge(events, cases, views):
           "best H update", loss(h+best*shift))
 
 
-def rejoin(root, tags, events, ids):
+def rejoin(root, tags, events, ids, separated):
     """Reconstruct the immediately previous opening on each local stream."""
     role = {i: r["Whale"] for i, r in read(root, "retag.csv")}
     estimate = reference(root)
@@ -210,6 +221,9 @@ def rejoin(root, tags, events, ids):
                         continue
                     old = eligible[j][1]
                     if eligible[j][0] < start:
+                        left, right = estimate(old, tag, True), estimate(g, tag, True)
+                        if left[0] > right[1] or right[0] > left[1]:
+                            separated.add(i)
                         pairs[i] = j, estimate(old, tag)[1], [age, dist(np.log(g), np.log(old)),
                                                               *map(log, old)]
     for tag, i, _, current, y, x in events:
@@ -233,8 +247,9 @@ def check(root, log_file, full, changes=False):
             cases[tag, int(row)] = list(map(float, data))
     tags = DEV + (LATER+["103a"] if full else [])
     events = list(rebuild(root, tags))
+    separated = set()
     if changes:
-        events = list(rejoin(root, tags, events, ids))
+        events = list(rejoin(root, tags, events, ids, separated))
     if set(cases) != {(t, i) for t, i, *_ in events} or len(cases) != len(events):
         raise ValueError("Selected rows disagree")
     diffs = []
@@ -260,6 +275,13 @@ def check(root, log_file, full, changes=False):
         raise ValueError("Audit disagrees")
     print(len(events), "cases verified, maximum absolute discrepancies", err)
     if changes:
+        for views in ([DEV, LATER, ["103a"]] if full else [DEV]):
+            kept = defaultdict(list)
+            for (tag, row), values in cases.items():
+                if tag in views and row in separated:
+                    kept[tag].append(values[-1])
+            print(views[0], "separated pairs", sum(map(len, kept.values())), "dates", len(kept),
+                  "saving", np.mean([np.mean(v) for v in kept.values()]) if kept else "NA")
         return
     for views in ([DEV, LATER, ["103a"]] if full else [DEV]):
         challenge(events, cases, views)

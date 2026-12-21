@@ -113,6 +113,8 @@ def score(data, variables, views, two, details):
         if tag != "panel":
             daily.append(w @ gain[j])
     w = cp.weights(t)
+    print("updated repeat", w @ (obs-X[panel, 0]-step)**2,
+          "median and max absolute score change", np.median(abs(p-q)), max(abs(p-q)))
     rotate(group, w, obs-h, step, w @ gain)
     cross, size = w @ ((obs-h)*(p-q)), w @ (p-q)**2
     print("residual product, best nonnegative saving", cross, max(0, cross)**2/size if size else 0)
@@ -140,6 +142,10 @@ def score(data, variables, views, two, details):
                      ("both linked", np.array([e.line in two and a.row in two for e, a, *_ in rows]))]:
         print(label, sum(j), len(set(t[j])), "wins", sum(gain[j] > 0),
               "saving", cp.weights(t[j]) @ gain[j] if j.any() else "NA")
+        if label == "both linked":
+            for tag in np.unique(t[j]):
+                flag = j & (t == tag)
+                print("linked", tag, sum(flag), gain[flag].mean())
 
 
 def main():
