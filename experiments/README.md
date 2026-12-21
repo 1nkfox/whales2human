@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Rubato pull
 
-[T-PRNUM](../theories/failed/rubato-pull.md) tests the [frozen plan and Revision 1](rubato-plan.md).
+[T-473](../theories/failed/rubato-pull.md) tests the [frozen plan and Revision 1](rubato-plan.md).
 It reads Assayag et al.'s retagged table ([S19A](../SOURCES.md#s19a-retagged-deployment)),
 downloaded as in [One-minute departures](#one-minute-departures) to
 `$D/S14/`, and checks its SHA-256 before parsing. Standard library only

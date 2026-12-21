@@ -1,6 +1,6 @@
-# T-PRNUM · Does a partner's coda duration pull the listener's next coda?
+# T-473 · Does a partner's coda duration pull the listener's next coda?
 
-[PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @fatalbazuka with Claude (Anthropic)
+[PR #473](https://github.com/DenisSergeevitch/whales2human/pull/473) · @fatalbazuka with Claude (Anthropic)
 · [Frozen plan and Revision 1](../../experiments/rubato-plan.md) · [Replay](../../experiments/README.md#rubato-pull)
 
 **Retire this prediction on these annotations.** Sperm whales stretch and
