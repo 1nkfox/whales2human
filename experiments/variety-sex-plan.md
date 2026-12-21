@@ -133,3 +133,13 @@ One B2 had a close competitor. Rotating X changed nothing.
   B1 peaks supported, and with all four peaks supported. Check how
   many distinct X placements the rotations actually allow. None of
   these challenges changes the plan, cutoff, or primary forecast.
+
+## Freeze for the remaining dates
+
+[Early check](https://github.com/Waland2/whales2human/commit/2c5731ae94d910e0f83dcf7a0f643245b357e9f6)
+recovered all six turns. Four passed all peaks, all on 3 February
+(H .165020271, variety .404286983). Prior D was zero on 24 and
+28 typed calls, also zero under alternative labels. Click counts
+including untyped calls broke that tie. Best monotone error equalled H,
+also by enumeration. Run the unchanged scorer on the full sample and
+the separate checker including its enumeration. No revisions to gates.

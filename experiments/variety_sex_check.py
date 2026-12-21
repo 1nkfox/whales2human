@@ -116,7 +116,7 @@ def solve(d, full, groups):
     unit_u = {"5151", "5562", "6035", "6058"}
     ok = {i for i in day if who[i] in unit_u | {"5130", "5560", "5561", "5563", "5722", "5703", "5727"}}
     ok -= {i for i, j in permutations(ok, 2) if day[i] == day[j] and who[i] != who[j]
-           and len(gap[i]) == len(gap[j]) >= 3 and max(map(abs, (a-b for a, b in zip(gap[i], gap[j])))) <= 2}
+           and len(gap[i]) == len(gap[j]) >= 3 and all(abs(a-b) <= 2 for a, b in zip(gap[i], gap[j]))}
     values = {x: different([i for i in ok if who[i] == x], names) for x in {who[i] for i in ok}}
     rank = [int(m > f) + F(m == f, 2) for x, m in values.items() for y, f in values.items()
             if x in male and y not in male and (x in unit_u) == (y in unit_u) and None not in (m, f)]
@@ -160,10 +160,40 @@ def solve(d, full, groups):
     return values, out
 
 
+def oracle(out):
+    """Enumerate every partition of the observed D levels into adjacent runs."""
+    count = Counter(t[0] for t in out.values())
+    levels = defaultdict(list)
+    for day, *_, nums, _ in out.values():
+        d, x, y, h = nums[:4]
+        levels[d].append((F(1, count[day]*len(count)), x-h, y-h))
+    best = 1
+    for mask in range(2**(len(levels)-1)):
+        blocks = [[]]
+        for j, d in enumerate(sorted(levels)):
+            if j and mask & (1 << (j-1)):
+                blocks.append([])
+            blocks[-1].extend(levels[d])
+        last, loss = 1, 0
+        for block in blocks:
+            w = sum(a*b*c for a, b, c in block)/sum(a*b*b for a, b, c in block)
+            w = max(0, min(w, F(1, 2)))
+            if w > last:
+                break
+            loss += sum(a*(w*b-c)**2 for a, b, c in block)
+            last = w
+        else:
+            best = min(best, loss)
+    return best
+
+
 def verify(values, out):
     left, pairs = set(values), set(out)
+    bound = None
     for line in sys.stdin:
         fields = line.split()
+        if line.startswith("best monotone "):
+            bound = float(fields[2])
         if line.startswith("whale "):
             i = fields[1]
             left.remove(i)
@@ -177,6 +207,7 @@ def verify(values, out):
             assert all(abs(float(x)-y) < 1e-12 for x, y in zip(fields[9:], nums, strict=True)), key
             print("peaks", *key, "".join(str(int(t)) for t in peaks))
     assert not left and not pairs, (left, pairs)
+    assert abs(bound-oracle(out)) < 1e-12
     print("verified", len(values), "animals and", len(out), "turns")
     for k in (0, 3, 4):
         days = defaultdict(list)
