@@ -1,0 +1,273 @@
+"""T-440. Predict the size of a click rate recovery on another tag."""
+import argparse
+import csv
+import hashlib
+import io
+import math
+import zipfile
+from bisect import bisect_left
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from functools import cache
+from itertools import permutations, product
+from pathlib import Path
+from statistics import mean, pstdev
+
+SHA = "2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5"
+# Recording origins in UTC seconds from #119. Joint windows from #236.
+START = {"sw05_199a": 40047, "sw05_199b": 45795, "sw05_199c": 53832,
+         "sw17_182a": 60953, "sw17_182b": 62236,
+         "sw17_186a": 61431, "sw17_186b": 83338}
+WINDOW = {"199": (53832, 94395), "182": (62236, 108052), "186": (83333, 128792)}
+
+
+def recovery(rates):
+    best = 0
+    for i in range(1, len(rates)-1):
+        peak = min(max(rates[:i]), max(rates[i+1:]))
+        best = max(best, peak - rates[i])
+    return best
+
+
+@cache
+def unordered(rates):
+    return mean(recovery((rates[0], *p, rates[-1]))
+                for p in permutations(rates[1:-1]))
+
+
+@dataclass(frozen=True)
+class Mark:
+    key: str
+    tag: str
+    start: int
+    end: int
+    prior: tuple
+    fine: bool
+    rates: tuple
+    offset: int
+
+    def features(self, age, size):
+        return (size, self.end-self.start, *self.prior, age)
+
+
+def number(s):
+    return math.nan if s in ("", "NA") else float(s)
+
+
+def read(path, day):
+    bins = defaultdict(dict)
+    marks = []
+    with zipfile.ZipFile(path) as archive:
+        def rows(table):
+            with archive.open(f"IsojunnoMiller_2018_{table}.csv") as f:
+                for r in csv.DictReader(io.TextIOWrapper(f, newline="")):
+                    tag = r["ind"]
+                    if tag in START and tag[5:8] == day:
+                        t = START[tag]*1000 + round(1000*float(r["sfromtot"]))
+                        yield r, tag, t, round(1000*float(r["duration"]))
+
+        for r, tag, t, width in rows("ltab"):
+            if width == 500:
+                if t in bins[tag]:
+                    raise ValueError(f"Duplicate bin on {tag} at {t}")
+                bins[tag][t] = number(r["clickrate"])
+        times = {tag: sorted(seq) for tag, seq in bins.items()}
+        for r, tag, t, width in rows("btab"):
+            seq = times[tag]
+            i = bisect_left(seq, t)
+            u = seq[i] if i < len(seq) else t+500
+            rates = ()
+            if u-t < 500 and u+4000 <= t+width:
+                vals = tuple(bins[tag].get(u+j*500, math.nan) for j in range(8))
+                if all(math.isfinite(x) and x >= 0 for x in vals):
+                    rates = vals
+            prior = tuple(number(r[k]) for k in ("rMax", "depth_mean", "vspeed_mean", "odba_rms"))
+            marks.append(Mark(r[""], tag, t, t+width, prior, r["filtBool1"] == "TRUE",
+                              rates, u-t))
+    return sorted(marks, key=lambda m: (m.start, m.key))
+
+
+@dataclass(frozen=True)
+class Case:
+    b: Mark
+    p: Mark
+    a: Mark
+    x: tuple
+    excess: float
+    y: float
+
+
+def select(marks, day, shift=0, details=False):
+    lo, hi = (s*1000 for s in WINDOW[day])
+    last, cases, counts = {}, [], Counter()
+    for b in marks:
+        t = b.start
+        p = last.get(b.tag)
+        last[b.tag] = b
+        donors = sorted((a for a in marks if a.tag != b.tag
+                         and 30000 <= t-a.end-shift <= 600000),
+                        key=lambda m: -m.end)
+        a = donors[0] if donors else None
+        if not lo <= t < hi:
+            why = "outside"
+        elif not p or not 0 < t-p.end <= 600000:
+            why = "history"
+        elif not a:
+            why = "no_A"
+        elif len(donors) > 1 and a.end == donors[1].end:
+            why = "tie"
+        elif min(p.start, a.start+shift) < lo:
+            why = "boundary"
+        elif not all(map(math.isfinite, p.prior+a.prior)):
+            why = "measures"
+        elif not p.rates:
+            why = "P_bins"
+        elif not a.rates:
+            why = "A_bins"
+        elif not b.rates or t+b.offset+4000 > hi:
+            why = "followup"
+        else:
+            avg = unordered(a.rates)
+            x = (p.features(t-p.end, recovery(p.rates))
+                 + a.features(t-a.end-shift, avg)
+                 + (abs(p.prior[1]-a.prior[1]),))
+            cases.append(Case(b, p, a, x, recovery(a.rates)-avg, recovery(b.rates)))
+            why = "scored"
+        counts[why] += 1
+        if details and why != "scored":
+            print("skip", b.key, why)
+    print("counts", day, shift, len(marks), dict(counts))
+    return cases
+
+
+@dataclass(frozen=True)
+class Forecast:
+    case: Case
+    own: float
+    context: float
+
+
+def predict(train, cases):
+    scales = [pstdev(col) for col in zip(*(c.x for c in train))]
+    result = []
+    for c in cases:
+        distances = []
+        for d in train:
+            if c.b.key == d.b.key:
+                continue
+            terms = [((a-b)/s)**2 if s else 0 for a, b, s in zip(c.x, d.x, scales)]
+            distances.append((sum(terms[:7]), sum(terms), d.b.key, d.y))
+        def estimate(i):
+            nearest = sorted(distances, key=lambda row: (row[i], row[2]))[:20]
+            assert len(nearest) == 20
+            return mean(row[3] for row in nearest)
+        result.append(Forecast(c, estimate(0), estimate(1)))
+    return result
+
+
+def weights(rows):
+    counts = Counter(r.case.b.tag for r in rows)
+    return [1/(len(counts)*counts[r.case.b.tag]) for r in rows]
+
+
+def report(label, rows, details=False):
+    if not rows:
+        print(label, "no cases")
+        return
+    losses = [0.]*4
+    wins = Counter()
+    if details:
+        print("case B P A lead_ms offset_ms Y excess repeat history context update SE_context SE_update")
+    for w, r in zip(weights(rows), rows):
+        c = r.case
+        estimates = (c.x[0], r.own, r.context, r.context+c.excess/4)
+        errors = [(v-c.y)**2 for v in estimates]
+        losses = [x+w*e for x, e in zip(losses, errors)]
+        wins["win" if errors[3] < errors[2] else "loss" if errors[3] > errors[2] else "tie"] += 1
+        if details:
+            print("case", c.b.key, c.p.key, c.a.key, c.b.start-c.a.end, c.b.offset,
+                  c.y, c.excess, *estimates, *errors[2:])
+    gain = losses[2]-losses[3]
+    print(label, len(rows), "A", len({r.case.a.key for r in rows}),
+          "repeat history context update gain", *(f"{v:.6f}" for v in (*losses, gain)), dict(wins))
+    return gain
+
+
+def rotations(rows):
+    by_tag = defaultdict(set)
+    for r in rows:
+        a = r.case.a
+        by_tag[a.tag].add((a.end, a.key, r.case.excess))
+    # Add each tag's contribution for every offset. Each A moves as one unit.
+    parts = []
+    for tag, values in sorted(by_tag.items()):
+        group = sorted(values)
+        indices = {k: i for i, (_, k, _) in enumerate(group)}
+        gains = []
+        for offset in range(len(group)):
+            gain = 0
+            for w, r in zip(weights(rows), rows):
+                if r.case.a.tag == tag:
+                    i = indices[r.case.a.key]
+                    step = group[(i+offset) % len(group)][2]/4
+                    gain += w*step*(2*(r.case.y-r.context)-step)
+            gains.append(gain)
+        parts.append(gains)
+    actual = sum(p[0] for p in parts)
+    gains = [sum(v) for v in product(*parts)]
+    print("rotations >= actual", sum(x >= actual-1e-10 for x in gains), len(gains),
+          "range", min(gains), max(gains))
+
+
+def checks(rows, marks):
+    first = {}
+    near = {m.key for m in marks for n in marks if n.tag != m.tag
+            and abs(n.start-m.start) <= 1000 and abs(n.end-m.end) <= 1000}
+    for r in rows:
+        first.setdefault(r.case.a.key, r)
+    print("near copies", sorted(near), "affected",
+          sum(any(m.key in near for m in (r.case.b, r.case.p, r.case.a)) for r in rows))
+    print("distinct Y, excess", len({r.case.y for r in rows}), len({r.case.excess for r in rows}),
+          "positive Y", sum(r.case.y > 0 for r in rows))
+    for tag in sorted({r.case.b.tag for r in rows}):
+        report(tag, [r for r in rows if r.case.b.tag == tag])
+    report("first", list(first.values()))
+    report("P before A", [r for r in rows if r.case.p.end < r.case.a.start])
+    report("fine P A", [r for r in rows if r.case.p.fine and r.case.a.fine])
+    report("B aligned", [r for r in rows if r.case.b.offset == 0])
+    drops = []
+    for key in first:
+        rest = [r for r in rows if r.case.a.key != key]
+        if rest:
+            drops.append(sum(w*r.case.excess/4*(2*(r.case.y-r.context)-r.case.excess/4)
+                             for w, r in zip(weights(rest), rest)))
+    if drops:
+        print("drop one A", min(drops), max(drops))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--test", action="store_true")
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    if hashlib.sha256(args.archive.read_bytes()).hexdigest() != SHA:
+        parser.error("Expected S101B Data Sheet 1")
+    for day in WINDOW:
+        if day != "199" and not args.test:
+            break
+        marks = read(args.archive, day)
+        cases = select(marks, day, details=args.details)
+        if day == "199":
+            train = cases
+        rows = predict(train, cases)
+        report(day, rows, args.details)
+        checks(rows, marks)
+        if day != "199":
+            rotations(rows)
+            for shift in (-10000, 10000):
+                report(shift, predict(train, select(marks, day, shift)))
+
+
+if __name__ == "__main__":
+    main()
