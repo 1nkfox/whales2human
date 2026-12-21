@@ -175,6 +175,12 @@ The unchanged model was frozen again and scored on the independent S04 May 2018 
   - Both pooled sets exceed both conditional 97.5th percentiles, but May 23 alone and S19A without sw061b miss both. Under the least favourable grid alignment per tag, the pooled residual stays positive (+0.95 points in S19A, +2.72 in May), but it can reverse on May 23 and without sw061b, failing the stronger stability check.
   - A matched audio control ([#908](https://github.com/DenisSergeevitch/whales2human/pull/908#issuecomment-7917486445)) found lower detector sensitivity after a return. The before/after contrast cannot say who reacted to whom.
 
+- **Transfer to the CETI 2022–23 remote recordings** ([@lemonleks in #1068](https://github.com/DenisSergeevitch/whales2human/pull/1068); both scripts imported unchanged by SHA-256; the holdout rule frozen, with recording encounters in place of dates; listeners told apart by audio pulse interval as in #1056).
+  - Primary: 26 starts vs 25.4 expected, HR 1.11 (profile 0.69–1.76), **inconclusive** under the frozen rule (upper bound above 1.5).
+  - Lag split: 6 vs 7.16 at 0–0.2 s and 20 vs 18.27 at 0.2–1 s. The same fit shows the post-coda shortage of #465 (end-cue HR 0.45, 0.25–0.77).
+  - Remote cues are by construction at least 0.10 ms from the listener's interval, so the comparable tag figure is 2.14 (cues unlike the wearer). A post hoc z-test against the 2018 holdout gives z 2.17 (p 0.03). Treating unknown codas differently gives HR 0.80–1.00.
+  - Caveats: listener identity is inferred, and overlapping codas missed on remote recordings (#129's overlap deficit, 0.794) could hide joining. This does not show the tag excess is an artefact.
+
 ## What this does and does not show
 
 - **Consistent with** two-way overlap. Each whale starts into a coda that has just begun more often than its own rhythm and the surrounding activity predict. It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s of the onset's arrival on the tag. That alone does not separate a reaction from shared anticipation.
