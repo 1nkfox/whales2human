@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @khakhulin · [#832](https://github.com/DenisSergeevitch/whales2human/pull/832) | [T02 overdue clicks](theories/failed/missed-beat.md) | [S429C](#s429c-click-times-of-tagged-sperm-whales) timing, depth, deployment list and shared runs. [S101B](#s101b-buzz-tables) depth comparison. [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) clocks via T-119. [S164F](#s164f-double-deployments) device assignment, [S160W](#s160w-norway-2019-paired-tags) exposure context. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1081,6 +1082,48 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S429C Click times of tagged sperm whales
+
+**Tiago A. Marques et al.**, *Estimating sperm whale cue rates to
+inform passive acoustic density estimation via cue counting*. The
+[authors' README](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/README.md)
+describes a submission to the Journal of the Acoustical Society of
+America. Use the 2024 repository version
+`f35af43d1978877a95bf832dc5c2b2725512b377`. Credit the authors for
+compiling click and tag tables, and the original field, tagging and
+acoustic annotation teams in Dominica, the Azores, Norway, Delaware,
+the Gulf of Mexico, Kaikōura and the Mediterranean. These include
+Shane Gero and the Dominica Sperm Whale Project, the DTAG teams,
+[Teloni and colleagues](#s95t-norway-deployment-clocks) and the
+[3S](#s101t-paired-tag-times) field [crews](#s164f-double-deployments).
+The repository does not give the full author list. We found no
+separate license for these tables. Obtain them from the authors for
+private analysis. No data, direct storage link or external code
+redistributed.
+
+For [T02 / #832](theories/failed/missed-beat.md) use the
+[supplement's Related Files section](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+for `clall.txt`, 417,146,705 bytes, and the authors'
+[ListOfTagsUsed.txt](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/ListOfTagsUsed.txt).
+See [checksums](experiments/missed-beat.sha256). Use row IDs, tag,
+elapsed time and depth. The [analysis](experiments/missed_beat.py)
+lists 25 tags for the paired comparison and two on one animal for
+the control. For separate validation choose one device on each of
+34 other dates using only tag and region in the list. Exposed
+Norwegian records in the full file are included in the paired test
+even though the authors exclude exposures in their cue-rate analysis.
+
+Credit @lazarevtill for locating this source, the shared-click
+warning and [#429 clocks at 8e939249](https://github.com/lazarevtill/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click.py).
+Use @weals-theater's [241 alignment](https://github.com/DenisSergeevitch/whales2human/pull/505)
+and [248 correction](https://github.com/DenisSergeevitch/whales2human/pull/507).
+The remaining origins come from the [T-119 check](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past)
+by @ildarshidullin-png following @Waland2 and @vezmenov. We reused
+published differences only. For seven 2005 and 2017 tags, check
+elapsed time and depth against the separately published
+[S101B](#s101b-buzz-tables) CSV, including every interval with data
+under each alignment being compared.
 
 ## Adding credit
 
