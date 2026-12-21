@@ -104,6 +104,7 @@
 | T-131 | [A matched reply keeps the other calling](theories/failed/matched-reply.md) (inconclusive) | First document annotation coverage of B (exhaustive annotation or a blind audio audit of silent windows), then score continuation against each caller's own rhythm on independently localised recordings | @Takexito · [#131](https://github.com/DenisSergeevitch/whales2human/pull/131) |
 | T-294 | [Fixed starts](theories/failed/fixed-starts.md) | Endpoint prediction retired. Compare fixed-width windows on independently localized pairs. | @weals-theater · [#294](https://github.com/DenisSergeevitch/whales2human/pull/294) |
 | T-297 | [Pair distance](theories/current/pair-range.md) | Verify the two-tag caller credits independently of timing, then refit the two-way path difference. Add synchronized trios for positions. | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) |
+| T-707 | [Tempo turn](theories/failed/tempo-turn.md) | Rule retired. Check peak and trough directions on independently localized sequences. | @weals-theater · [#707](https://github.com/DenisSergeevitch/whales2human/pull/707) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
