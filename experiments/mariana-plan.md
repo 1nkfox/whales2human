@@ -56,3 +56,12 @@ threshold selection on these dates.
   three-second window on the same event. This bounds whether a
   different choice of temporal neighbors could help. Verify times,
   links, comparisons and this bound independently.
+
+## Before the first score
+
+The intake assertion at [7434db7d](https://github.com/vezmenov/whales2human/commit/7434db7d)
+stopped on repeated UIDs across detectors. Record the set of detector
+memberships rather than assuming one per UID. Only detector 1 enters
+the forecast as planned. Check both channels there. The UID join by
+event is unchanged. The detections file contains an RDS object with
+an rda suffix. Read the stored arrays only.

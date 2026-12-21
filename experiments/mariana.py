@@ -34,8 +34,9 @@ def read(root):
         paths.append(path)
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore', 'Unknown file type: assumed RDS')
+        warnings.filterwarnings('ignore', 'Wrong extension .rda for file in RDS format')
         study = rdata.parser.parse_file(paths[0]).object
-    events, index, samples = {}, {}, Counter()
+    events, index, samples = {}, defaultdict(set), Counter()
     for key, event in named(dict(attrs(study))['events']).items():
         e = dict(attrs(event))
         label = named(e['species'])['id'].value[0].value.decode()
@@ -48,8 +49,7 @@ def read(root):
             cols = named(table)
             ids = [v.value.decode() for v in cols['UID'].value]
             for uid in set(ids):
-                assert uid not in index
-                index[uid] = code, detector[-1]
+                index[uid].add((code, detector[-1]))
             if detector != 'Click_Detector_1':
                 continue
             for i, uid in enumerate(ids):
@@ -60,10 +60,12 @@ def read(root):
         assert all(len(v) == 2 and v[0][1] == v[1][1] and {a for a, _ in v} == {b'1', b'2'}
                    for v in clicks.values())
         events[code] = sorted(v[0][1] for v in clicks.values())
-    print('events', sum(samples.values()), len(events), 'uids', len(index))
+    assert all(len(set(k for k, _ in hits)) == 1 for hits in index.values())
+    print('events', sum(samples.values()), len(events), 'uids', len(index),
+          'multiple', sum(len(hits)>1 for hits in index.values()))
     for f in paths[1:]:
         ids = rdata.read_rda(f)['UID']
-        print('reference', f.name, len(ids), dict(Counter(index.get(i) for i in ids)))
+        print('reference', f.name, len(ids), dict(Counter(tuple(sorted(index.get(i, ()))) for i in ids)))
     return events
 
 
