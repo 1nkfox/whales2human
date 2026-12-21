@@ -98,3 +98,28 @@ extraction or the enlarged panels. Give individual counterexamples
 and group counts. The plot is a reconstruction of an already used
 sensor. Earlier outward travel could itself follow the cue. This
 cannot date a reaction or test reception.
+
+## After the failed whole-panel coverage check
+
+The whole panels matched their wearers, but **0/128** forecasts have
+the required density. The traces have gaps of up to 15–18 s. The first
+pass also inspected the nine baseline detail panels and their 49 covered
+decisions, including five retreats. The internal grid sanity check
+initially stopped on p. 218 (1.07 s deviation from the endpoint line).
+Allow 2 s grid rounding, keeping the validation rules and the same UTC
+conversion. No lag adjustment.
+
+Two exploratory checks, keeping both failures and missing cases visible.
+Use all enlarged panels spanning decisions, adding 187/190/193, 200/203/206,
+225/228, 235/238, 303 and 316 to 184, 197, 220/222, 232, 300, 313
+and 333/335. The added panels' titles and axes have been inspected,
+without joining these panels to forecasts. Take the first qualifying
+page in PDF order. Keep the exact original motion and validation rules
+including the 6.1 s gaps, source baseline mask and fixed cases. Then
+use whole panels separately for a **net change** sensitivity. Keep
+the 6.1 s endpoint tolerances and drop the internal spacing condition
+only. This gives 49 candidate windows before checking the changes.
+Compare classifications on the intersection. No pooling into a new
+sample. These estimates cannot establish continuous motion. Check
+classification stability over both clock shifts and the higher cutoff,
+and report loss on the subset as a descriptive comparison only.

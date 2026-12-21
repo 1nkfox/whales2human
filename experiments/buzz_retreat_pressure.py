@@ -1,0 +1,156 @@
+"""T-1010. Check pre-decision motion against FFI Appendix B pressure panels."""
+
+import argparse
+import csv
+import hashlib
+import re
+import runpy
+from pathlib import Path
+
+import numpy as np
+import pymupdf
+
+
+SHA256 = "2cfbbfaf3ab2542139d7bcd93977c110463ae1442be606290e8c674a20178c19"
+# One-based PDF page numbers. Each first labelled tick falls on the first
+# UTC day of its tag except for the two baseline details of 244a (Sep 2).
+WHOLE = {"241a": 182, "241b": 195, "244a": 218, "245a": 230,
+         "255b": 298, "255c": 311, "259b": 331}
+DETAIL = {"241a": [184], "241b": [197], "244a": [220, 222], "245a": [232],
+          "255b": [300], "255c": [313], "259b": [333, 335]}
+
+
+def axis(coords, ticks, values, tolerance):
+    a, b = ticks[0], ticks[-1]
+    scale = (values[-1] - values[0]) / (b - a)
+    if len(ticks) != len(values) or max(abs((ticks - a) * scale + values[0] - values)) > tolerance:
+        raise ValueError("Nonlinear or incomplete axis")
+    return (coords - a) * scale + values[0]
+
+
+def extract(doc, number, midnight):
+    page = doc[number - 1]
+    drawings = page.get_cdrawings()
+    words = page.get_text("words")
+    # One long black polyline in the pressure panel. Ignore all overlaid
+    # acoustic markings. PDF coordinates increase toward deeper depths.
+    trace, = [d["items"] for d in drawings if d.get("color") == (0, 0, 0)
+              and len(d["items"]) > 120 and 380 < d["rect"][1] < 410]
+    if any(item[0] != "l" for item in trace) or any(
+            a[2] != b[1] for a, b in zip(trace, trace[1:])):
+        raise ValueError(f"Broken trace on page {number}")
+    x, y = np.array([trace[0][1]] + [line[2] for line in trace]).T
+    grid = [d["rect"] for d in drawings if d.get("color")
+            and .86 < min(d["color"]) <= max(d["color"]) < .88]
+    hours = np.array(sorted(x0 for x0, y0, x1, y1 in grid
+                            if 380 < y0 < 410 and y1 - y0 > 120))
+    levels = np.array(sorted(y0 for x0, y0, x1, y1 in grid
+                             if 391 <= y0 < 552 and x1 - x0 > 240))
+    labels = [word[4] for word in sorted(words) if word[1] > 665
+              and re.fullmatch(r"\d\d:\d\d", word[4])]
+    # Pages 311 and 331 also print half-hour labels between hourly grid lines.
+    times = [3600 * int(t[:2]) + 60 * int(t[3:]) for t in labels
+             if number not in (311, 331) or t.endswith(":00")]
+    seconds = times[0] + np.cumsum([0, *(np.diff(times) % 86400)])
+    depths = np.array(sorted(int(t[4]) for t in words
+                             if t[2] < 59 and 385 < t[1] < 550 and t[4].isdigit()))
+    if np.any(np.diff(x) < 0):
+        raise ValueError(f"Non-monotone clock on page {number}")
+    return midnight + axis(x, hours, seconds, 2), axis(y, levels, depths, 1)
+
+
+def validate(plot, track):
+    times, depths = plot
+    errors = []
+    for r in track:
+        t = r.tick / 10
+        if not times[0] <= t <= times[-1] or not np.isfinite(r.depth):
+            continue
+        j = np.argmin(abs(times - t))
+        if abs(times[j] - t) <= 3:
+            errors.append(abs(depths[j] - r.depth))
+    med, high = np.quantile(errors, [.5, .9]) if errors else (np.nan, np.nan)
+    return (len(errors) >= 30 and med <= 5 and high <= 15,
+            f"{len(errors)}/{med:.2f}/{high:.2f}")
+
+
+def panels(doc, tags, pairs, pages):
+    out = {}
+    for name, numbers in pages.items():
+        other, = [b for pair in pairs.values() if name in pair for b in pair if b != name]
+        for number in numbers:
+            day = tags[name][0].tick // 864000 + int(number in (220, 222))
+            plot = extract(doc, number, day * 86400)
+            ok, actual = validate(plot, tags[name])
+            ambiguous, decoy = validate(plot, tags[other])
+            print(f"{number} {name} n/median/p90 {actual}, {other} decoy {decoy}, "
+                  f"usable {ok and not ambiguous}")
+            if ok and not ambiguous:
+                out.setdefault(name, []).append(plot)
+    return out
+
+
+def movement(plots, row, shift=0):
+    t = int(row["tick"]) / 10 + shift
+    for times, depths in plots.get(row["recipient"], []):
+        if not times[0] <= t - 15 < t <= times[-1]:
+            continue
+        i, j = np.searchsorted(times, [t - 15, t], side="right") - 1
+        if max(t - 15 - times[i], t - times[j], *np.diff(times[i:j+1])) <= 6.1:
+            return int(row["side"]) * (depths[j] - depths[i])
+    return np.nan
+
+
+def summarize(rows, changes, threshold):
+    y = np.array([int(r["retreat"]) for r in rows])
+    m = np.array([int(r["mark"]) for r in rows])
+    group = np.array([r["group"] for r in rows])
+    p = np.array([[float(r[k]) for k in ("p", "updated_p")] for r in rows])
+    loss = -np.log(np.where(y[:, None], p, 1 - p))
+    for label, region in [("missing", np.isnan(changes)), ("early", changes >= threshold),
+                          ("remaining", changes < threshold)]:
+        counts = []
+        scores = []
+        for g in sorted(set(group)) + ["all"]:
+            keep = region if g == "all" else (group == g) & region
+            sides = [keep & (m == v) for v in (1, 0)]
+            counts.append(g + " " + " ".join(f"{sum(y[s])}/{sum(s)}" for s in sides))
+            if keep.any() and g != "all":
+                scores.append(loss[keep].mean(axis=0))
+        print(label, " | ".join(counts))
+        if label == "remaining" and scores:
+            print(f"remaining {len(scores)} groups equally weighted", np.mean(scores, axis=0))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inputs", type=Path)
+    parser.add_argument("cases", type=Path, help="caller-first checked CSV")
+    args = parser.parse_args()
+    source = args.inputs / "Appendix-B.pdf"
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SHA256:
+        raise ValueError("Unexpected Appendix B SHA-256")
+    model = runpy.run_path(str(Path(__file__).with_name("buzz_vertical_retreat.py")))
+    tags = model["load_tags"](args.inputs, True)
+    with args.cases.open() as csvfile:
+        rows = list(csv.DictReader(csvfile))
+    with pymupdf.open(source) as doc:
+        whole = panels(doc, tags, model["LATE"], {k: [v] for k, v in WHOLE.items()})
+        detail = panels(doc, tags, model["LATE"], DETAIL)
+    observed = np.array([movement(whole, r) for r in rows])
+    zoom = np.array([movement(detail, r) for r in rows])
+    both = np.isfinite(observed) & np.isfinite(zoom)
+    agree = (observed >= 3) == (zoom >= 3)
+    print(f"detail coverage {np.isfinite(zoom).sum()}, same flag {sum(agree & both)}/{sum(both)}")
+    for row, move, enlarged, mismatch in zip(rows, observed, zoom, both & ~agree):
+        if row["retreat"] == "1" or mismatch:
+            print(f"{row['caller']} {row['cue_row']} mark {row['mark']} -> "
+                  f"{row['recipient']} {row['decision_row']} retreat {row['retreat']} "
+                  f"prior plotted change {move:+.2f}, detail {enlarged:+.2f}")
+    for shift, threshold in [(0, 3), (-3, 3), (3, 3), (0, 5)]:
+        print(f"shift {shift}, threshold {threshold}, retreats/cases (start, zero)")
+        summarize(rows, np.array([movement(whole, r, shift) for r in rows]), threshold)
+
+
+if __name__ == "__main__":
+    main()
