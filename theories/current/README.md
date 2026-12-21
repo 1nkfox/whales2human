@@ -28,5 +28,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
+| [T-894 · The longest third interval](return-bounds.md) | Three of 72 returns and none of 33 in May had a strictly longest third gap. Seek new independently assigned data. The alternate range forecast failed on May 23. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
