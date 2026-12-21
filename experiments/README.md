@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sustained roll
+
+[T-525 evidence](../theories/current/side-roll.md) · [Plan](side-roll-plan.md) · [Scorer](side_roll.py)
+
+Use the two CSV downloads and eight S06 v2 MAT files in [Pitch motion](#pitch-motion).
+Use its ZIP command and extraction loop if individual links fail. We used
+HTTP byte ranges on that ZIP for those same eight members. All matched
+both the v2 metadata and [pinned hashes](inputs.sha256). No manual edits.
+Tested with Python 3.12.8, NumPy 2.0.1 and SciPy 1.18.0.
+
+```sh
+curl -fsSL 'https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2' -o "$D/metadata.json"
+python3 -I - "$D" <<'PY'
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+meta = {r["filename"]: r["content_details"]["sha256_hash"] for r in json.loads((root/"metadata.json").read_text())}
+for tag in "14_106a 14_114b 14_119a 15_061b 15_078a 15_085a 15_090a 16_103a".split():
+    f = root/"S06"/f"sw{tag}prh10.mat"
+    assert hashlib.sha256(f.read_bytes()).hexdigest() == meta[f.name]
+PY
+python3 -I experiments/side_roll.py "$D"
+```
+
+Expect 8/74 development banks, Brier .181269 to .188348, 791/999
+rotations at least as good, then 1/2 with no updates. Each row gives
+tag, retagged CSV line (header 1), decision tick, bank, shortening,
+history and updated probabilities, dialogue agreement, clear match,
+second-tag partner line (0 absent) and stable flag. The inherited
+opening audit prints counts before the posture gate.
