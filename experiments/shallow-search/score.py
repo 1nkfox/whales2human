@@ -114,12 +114,12 @@ class Case:
         return self.a[:3]
 
 
-def opportunities(tags, pair):
+def opportunities(tags, pair, phase=0):
     a, b, offset = pair
     counts, cases, errors = Counter(), [], []
     for src, rec, lag in ((a, b, offset), (b, a, -offset)):
         A, B = tags[src], tags[rec]
-        for sec in range(600, len(B.p)//10, 60):
+        for sec in range(600+phase, len(B.p)//10, 60):
             now = sec*100 + lag  # hundredths on A
             if now < 60000 or now >= 10*len(A.p):
                 continue
