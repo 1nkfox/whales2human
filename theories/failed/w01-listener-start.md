@@ -107,7 +107,7 @@ equal-date gain −0.00384, coefficient positive on every scored date.
 
 Dropping `sw061b` made the remaining four-date MAE gain **+0.00715**,
 above that subset's shuffle 95th percentile. The coefficients on those
-four folds stayed **positive** (+0.255 to +0.365). A smaller error with
+four folds stayed **positive** (+0.237 to +0.365). A smaller error with
 the wrong sign is not the planned sooner-start effect, and the primary
 score had already failed.
 
@@ -150,14 +150,21 @@ with three clicks left after the trigger.
 On `sw106a004_30827`, lines 3213 and 3215 are 23-click role-2 calls.
 Role 1 nearby makes 4- and 5-click calls. After line 3213 ends at
 30914.363 s, the next role-1 start is line 3214 at 30920.936 s. The
-7 s latency is the wait until that later short coda, not a start locked
-to the slowdown. Line 3219 on the same stretch is a 25-click call with
+scored latency from the trigger is 6.787 s, and the wait after the
+annotated ending is 6.573 s. That is the time until the later short
+coda, not a start locked to the slowdown. Line 3219 on the same stretch is a 25-click call with
 one gap of 0.9 ms; the plan's all-gap 15 ms screen dropped it.
 
 **Fourteen further trigger opportunities were excluded** because the
-chosen other role was still inside a coda at the trigger click. Nine of
-those were on 2015-03-02. The frozen rule treated that as a response
-already underway.
+scorer marked the chosen other role as still inside a coda at the
+trigger click. Nine of those were on 2015-03-02. The plan asked to count
+"already calling" and "last coda still active" separately. The scorer
+checks the active overlap first, so those two plan classes are merged in
+the printed table. A separate reading of the plan recovers the same
+34/233 scored rows: trigger abstentions would then be already calling 13
+and last coda still active 2, and peer abstentions already calling 106
+and last coda still active 120. Twelve of the 14 implementation "active"
+trigger exclusions also meet the already-calling rule.
 
 ## Review checks after the score
 
@@ -182,8 +189,10 @@ plan. The negative verdict does not depend on them.
 ## Plan and score notes
 
 The plan asked for seven date MAEs. Two dates had no scored rows, so the
-equal-date average uses the five dates that did. The plan's "5 of 7
-dates" support rule was therefore unreachable. The shuffle in the scorer
+equal-date average uses the five dates that did. The support rule asked
+for a positive gain on at least 5 of 7 dates. With only five scored
+dates, that required every scored date to gain. The observed count was
+1 of 5. The shuffle in the scorer
 permutes scored rows within each date and recording, not every eligible
 opportunity. The planned Brier score was computed after the first score
 and is reported above as a secondary check. None of these notes changes
