@@ -1,0 +1,85 @@
+# Does a later coda shift a lull in turning later?
+
+@Waland2 with OpenAI Codex · 21 December 2026 · [T01](../../theories/current/dive-intention.md)
+
+[#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+found less net rotation two to four seconds after incoming starts,
+but also a dip before them. A shared quiet phase could explain both.
+If a coda actually times a brief lull, **a one-second difference in
+start time should predict which second is quieter**, even given the
+wearer's recent turning and the fact that a coda began. Compare
+starts inside a clock interval. No unmarked time serves as silence.
+
+Exploratory. I read the repo, related scores including
+[#453](https://github.com/DenisSergeevitch/whales2human/pull/453),
+[#454](https://github.com/DenisSergeevitch/whales2human/pull/454),
+[#551](https://github.com/DenisSergeevitch/whales2human/pull/551),
+[#642](https://github.com/DenisSergeevitch/whales2human/pull/642)
+and [#688](https://github.com/DenisSergeevitch/whales2human/pull/688),
+and checked file inventories, labels, row counts and sensor fields.
+No new call-to-movement joins, eligibility counts or scores seen.
+All dates have been studied. Nothing here can establish hearing.
+
+## Fixed comparison
+
+- [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment)
+  retagged marks, [Jacobs et al., S06 v2](../../SOURCES.md#s06-depth-and-posture)
+  on the same tag clock. One view per date. Develop on 106a, 114b,
+  119a, 061b, 078a, 085a, 090a, leaving each date out in turn.
+  Then fit on all development dates and score 097a, 100b, 103a,
+  115b, 133a and 134a once, after committing the code. Keep 091 out
+  because of [clock uncertainty](https://github.com/DenisSergeevitch/whales2human/pull/488).
+  Use S19A time directly including [133a](../../theories/failed/recipient-pace.md#may-12-clock-check).
+- At each even file second g require exactly one marked nonwearer
+  start in [g−2.5, g−0.5), no further nonwearer start through g.
+  A is that local source (Focal 0, Whale other than 1), B the wearer.
+  Require the next two clicks within 0.5 s of onset, both gaps
+  ≥10 ms. Reject another start within 50 ms. These are retrospective
+  labels. Use only the opening for the decision, keep later replies.
+  Schedule the first qualifying forecast then wait at least 4 s
+  between issues so no outcome windows are reused. Check finite
+  sensors back 9 s, W02 release buffers where known and follow-up
+  through g+3. Count unknown outcomes separately.
+- Label early (+1) for onset before g−1.5, late (−1) otherwise.
+  B's net rotation is the angle between endpoint orientations
+  Rz(heading) Ry(−pitch) Rx(roll), last sample through each endpoint.
+  Forecast 1 for less rotation in [g,g+1] than [g+2,g+3], 0 for
+  more, 0.5 for a tie. An onset at g−2 puts the proposed two-to-four
+  second lull over the first window. At g−1 it covers the second.
+- History sees both opening gaps, counts of earlier wearer and
+  nonwearer starts in the 10 s before the bin, wearer starts since
+  its left edge, B's depth, pitch, 3 s and 6 s depth changes and
+  six successive one-second log(1 + rotation in degrees) values
+  ending at g. Fit linear ridge on training dates with equal date
+  weights, training standardization, mean squared loss plus .05
+  times squared slopes, free intercept. Clip to [.10,.90].
+  Add .05 times the early/late sign. Also compare .50 and a history
+  without acoustic features. Lower Brier loss wins.
+- Require ≥80 scored calls, ≥25 of each timing and ≥4 dates with
+  both timings in each panel. Below support, inconclusive. Retire
+  the rule if the absolute equal-date saving vs history is below
+  .002 in either supported panel. Keep a candidate only if each
+  beats both simpler controls, all date deletions still save loss,
+  the paired date bootstrap lower 95% endpoint is positive and
+  ≤5% of 999 within-recording circular shifts of the signs do as
+  well. Otherwise unresolved. Uncertainty describes these dates,
+  conditional on fits. Report by date and check returning wearers.
+
+## Ways to lose
+
+Compare the same early/late votes on the two windows **six seconds
+earlier**, both before the cue. Check whether B was already slowing,
+whether total angular travel tells the same story and whether moving
+the grid by one second reverses the result. Screen cross-tag credits
+using the first four gaps within 2 ms and repeated clock offsets,
+separately from issuing forecasts. No resolved sound paths or
+continuous proof of tag attachment. Test sensitivity to a planted
+timing effect. Bound the best possible saving from any common
+additive weight from 0 to .10, with the baseline fixed. These checks
+cannot rescue a failed primary test.
+
+Run `python -I experiments/lull-timing/score.py DATA dev --rows`
+then replace `dev` with `later`. Verify SHA-256 against the repo
+inventories. Report decisions and misses by CSV line, abstentions,
+losses, controls and counterexamples. Rebuild the main result with
+a separate implementation. Preserve any changes and failed versions.
