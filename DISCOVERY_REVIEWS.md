@@ -122,6 +122,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#179](https://github.com/DenisSergeevitch/whales2human/pull/179). No discovery changed. Adding [repeated feeding buzzes](theories/failed/repeated-buzz.md) to the forecast of another whale’s vertical reversal raised log loss from .372745 to .374465.*
 
+*Reviewed 2026-12-20 in [#186](https://github.com/DenisSergeevitch/whales2human/pull/186). No discovery changed. The [middle-click rule](theories/failed/offbeat.md) missed its target for predicting when another whale reached its highest pitch angle.*
+
 *Reviewed 2026-12-20 in [#213](https://github.com/DenisSergeevitch/whales2human/pull/213). No discovery changed. [Adjacent starts](theories/failed/next-turn.md) accounted for 35.8% of the delayed excess from onset and 52.5% from the last click. The latter fell below half without two disputed sheets.*
 
 *Reviewed 2026-12-20 in [#204](https://github.com/DenisSergeevitch/whales2human/pull/204). No discovery changed. All 59 [regional rhythm matches](theories/failed/regional-rhythm.md) on the development dates continued the previous rhythm. One of 12 later matches was a switch.*
