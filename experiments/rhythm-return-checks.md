@@ -34,3 +34,23 @@ Before running on [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment):
    is a diagnosis of sample changes only.
 
 An independent implementation will check the score and example lines.
+
+## Locating a discrepancy after the exact comparison
+
+Only two of the eight development histories agreed exactly. S19A
+had six eligible cases, with equal-date gain −0.016549. A REC
+abbreviation is documented in the [local-turn audit](../theories/failed/local-turn.md).
+The standout difference is S01 893 and S19A 883, the opening
+reference for targets 896 and 886. The second gap in the latter table
+is about 1.4 microseconds. The individual forecast gain changes sign.
+The case with target 561 also changes click count in S19A. These
+are observations from the scored rows, not hypotheses on new data.
+
+For diagnosis, link every S01 history by tag and unique exact decimal
+start, ignoring REC only for this comparison. Print unmatched, count,
+gap, local order and REC differences. Compare the same shared histories
+using (a) S01 as published, (b) S19A as published and (c) S19A with
+only the reference span on row 883 replaced by its S01 counterpart.
+This last substitution isolates leverage, never a data correction.
+Check the sum of declared intervals against Duration and the displayed
+gap position on the disputed example. Do not modify either source.

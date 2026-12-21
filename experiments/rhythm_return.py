@@ -5,6 +5,7 @@ import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
+from hashlib import sha256
 from itertools import pairwise
 from math import log
 from pathlib import Path
@@ -20,7 +21,7 @@ HORIZON = 8 * SECOND
 
 
 def ns(s):
-    return int(Decimal(s) * SECOND)
+    return Decimal(s) * SECOND
 
 
 @dataclass(frozen=True)
@@ -28,12 +29,13 @@ class Call:
     row: int
     rec: str
     role: str
-    t: int
+    t: Decimal
     gaps: tuple
+    truncated: Decimal | None = None
 
     @property
     def end(self):
-        return self.t + sum(self.gaps)
+        return self.t + (self.truncated if self.truncated is not None else sum(self.gaps))
 
     @property
     def span(self):
@@ -43,12 +45,20 @@ class Call:
         return self.gaps[1]/self.gaps[0] if shape else self.span
 
 
-def load(root):
-    path = cal.check(root, "S01/sperm-whale-dialogues.csv")
+def load(root, alternate=False):
+    if alternate:
+        path = root / "S19A/roles.csv"
+        expected = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
+        if sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError("Wrong S19A release")
+    else:
+        path = cal.check(root, "S01/sperm-whale-dialogues.csv")
     with path.open(newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
-            gaps = tuple(ns(r[f"ICI{j}"]) for j in range(1, int(r["nClicks"])))
-            yield Call(i, r["REC"], r["Whale"], ns(r["TsTo"]), gaps)
+            n = int(r["nClicks"])
+            short = ns(r["Duration"]) if alternate and n > 41 else None
+            gaps = () if short is not None else tuple(ns(r[f"ICI{j}"]) for j in range(1, n))
+            yield Call(i, r["REC"], r["Whale"], ns(r["TsTo"]), gaps, short)
 
 
 @dataclass(frozen=True)
@@ -146,7 +156,7 @@ def select(calls, dates, mode="strict"):
     return runs
 
 
-def match(runs):
+def match(runs, details):
     options = []
     for b in runs:
         if not b.b or not b.k:
@@ -162,6 +172,11 @@ def match(runs):
             if max(b.wait, n.wait)*2 > 3*min(b.wait, n.wait) or delta > 0.15:
                 continue
             options.append((abs(log(b.wait/n.wait))+delta, b.target, n.target, b, n))
+    if details:
+        for b in runs:
+            if b.b and b.k:
+                print("options", b.target, [(j, n.a[-1].rec == b.a[-1].rec)
+                                            for _, i, j, _, n in options if i == b.target])
     used = set()
     for _, i, j, b, n in sorted(options, key=lambda p: p[:3]):
         if i not in used and j not in used:
@@ -220,7 +235,7 @@ def movement(label, runs):
               fmt(mean(r.d(-1, shape) for r in runs)))
     if runs:
         change = [r.a[-1].span-r.a[-2].span for r in runs]
-        print(label, "slower faster equal", signs(change), "median ms", fmt(median(change)/1e6))
+        print(label, "slower faster equal", signs(change), "median ms", fmt(median(change)/1000000))
 
 
 def second_tag(root, gaps, raw, details):
@@ -245,8 +260,48 @@ def second_tag(root, gaps, raw, details):
         assessed["checked"] += 1
         assessed["extra"] += bool(extra)
         if details:
-            print("alternate", x, y, a.row, b.row, "extra", extra)
+            print("alternate", x, y, a.row, b.row, "extra",
+                      [(z, 1+len(raw[z].gaps), float((raw[z].t-a.end)/1000000)) for z in extra])
     print("N intervals", len(gaps), "other view", dict(assessed))
+
+
+def line(r):
+    # Absolute spans tell a contraction from an overshoot in the right direction.
+    ids = [c.row for c in r.rows]
+    spans = [float(c.span/1000000) for c in r.a]
+    print("path", r.day, r.k, ids, "A ms", spans, "step", fmt(log(spans[-1]/spans[-2])),
+          "recovery", fmt(r.d(-2)-r.d(-1)), "gain", fmt(r.error()[2]))
+
+
+def retag(alt, dates, original, details):
+    print("S19A")
+    candidates = select(alt, dates)
+    ret = [r for r in candidates if r.b and r.k]
+    forecast("alternate annotation", ret, True)
+    if details:
+        for r in ret:
+            line(r)
+    if original is None:
+        print("extra day", dict(Counter((r.k, r.b) for r in candidates)))
+        return
+
+    def signature(r):
+        return tuple((c.rec, c.t, c.gaps) for c in r.rows)
+
+    # Strict B histories have exactly two roles in the same order for fixed k.
+    # An exact signature plus that pattern permits a local renumbering.
+    old = {signature(r): r.target for r in original}
+    new = {signature(r): r.target for r in ret}
+    print("unchanged histories", len(old.keys() & new.keys()),
+          "unmatched S01", sorted(old[x] for x in old.keys()-new.keys()),
+          "unmatched S19A", sorted(new[x] for x in new.keys()-old.keys()))
+    if details:
+        for r in original:
+            if signature(r) not in new:
+                print("history", r.target, "S01", [c.role for c in r.rows],
+                      "S19A by onset", [[(a.row, a.role, a.gaps == c.gaps)
+                                        for a in alt if a.rec == c.rec and a.t == c.t]
+                                       for c in r.rows])
 
 
 def main():
@@ -255,6 +310,7 @@ def main():
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
     raw = {c.row: c for c in load(args.root)}
+    alt = list(load(args.root, True))
     for name, dates in (("development", cal.DEV), ("spent", cal.LATER)):
         print(name)
         runs = select(raw.values(), dates)
@@ -271,17 +327,29 @@ def main():
         forecast("N", [r for r in runs if not r.b and r.k], True)
         forecast("same count", [r for r in back if len({len(c.gaps) for c in r.a}) == 1])
         forecast("disjoint", list(disjoint(back)))
-        forecast("overlap", [r for r in select(raw.values(), dates, "overlap") if r.b and r.k])
+        relaxed = [r for r in select(raw.values(), dates, "overlap") if r.b and r.k]
+        forecast("overlap", relaxed)
+        parts = defaultdict(list)
+        for r in relaxed:
+            parts[r.rows[0].end > r.a[0].t, r.a[-2].end > r.rows[-2].t].append(r)
+        for key, subset in sorted(parts.items()):
+            forecast("overlap initial/return "+str(key), subset)
         forecast("hidden", select(raw.values(), dates, "hide"))
-        matched = list(match(runs))
+        matched = list(match(runs, args.details))
         by_day("matched gain", [(b.day, b.error()[2]-n.error()[2]) for b, n in matched], True)
         by_day("prior recovery", [(b.day, b.d(-3)-b.d(-2)-n.d(-3)+n.d(-2))
                                   for b, n in matched])
+        by_day("actual recovery", [(b.day, b.d(-2)-b.d(-1)-n.d(-2)+n.d(-1))
+                                   for b, n in matched])
         if args.details:
+            for r in back:
+                line(r)
             for b, n in matched:
                 print("match", b.day, b.k, b.target, n.target)
         gaps = sorted({(r.a[-2].row, r.target) for r in runs if not r.b})
         second_tag(args.root, gaps, raw, args.details)
+        retag(alt, dates, back, args.details)
+    retag(alt, {"103a": "20160412"}, None, args.details)
 
 
 if __name__ == "__main__":
