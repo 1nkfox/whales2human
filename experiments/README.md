@@ -2660,7 +2660,7 @@ for f in codamd.csv codasp.csv; do
   curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
 done
 python3 -I experiments/vowel_match.py "$D" --details
-python3 -I experiments/vowel_match.py "$D" --auto
+python3 -I experiments/vowel_match.py "$D" --auto --details   # save as "$T/auto.txt" for the checker
 python3 -I experiments/vowel_match.py "$D" --gap 1
 python3 -I experiments/vowel_match.py "$D" --details --min-clicks 4   # earlier version
 python3 -I experiments/vowel_match.py "$D" --auto --mirror-first-any # earlier mirror rule
