@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Joining beyond the own cycle
 
-[T-PRNUM](../theories/current/join-cycle.md) follows the
+[T-548](../theories/current/join-cycle.md) follows the
 [frozen plan](join-cycle-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
 `Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)

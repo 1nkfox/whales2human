@@ -1,4 +1,4 @@
-# T-PRNUM · Do other voices start into the tag wearer's codas beyond their own calling cycle?
+# T-548 · Do other voices start into the tag wearer's codas beyond their own calling cycle?
 
 Status: **supported as frozen on reused recordings (exploratory), weakened by post hoc
 checks.** The excess sits mainly in other-voice codas whose pulse interval matches the
@@ -36,7 +36,7 @@ lower than all 200 per-tag-matched random removals of the same number of codas (
 that the most direct non-social reading, mislabelled own codas, has not been ruled out
 ([details](#post-hoc-check-other-voice-codas-with-the-wearers-pulse-interval-pre-publication-review)).
 
-@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+@Takexito · [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) ·
 [plan, frozen before scoring](../../experiments/join-cycle-plan.md) ·
 [scorer](../../experiments/join_cycle.py) · [independent checker](../../experiments/join_cycle_check.py) ·
 [how to reproduce](../../experiments/README.md#joining-beyond-the-own-cycle). Parent:
