@@ -20,7 +20,9 @@ left at least **17.67 excess joins**. But checking both calls for a
 consistent, distinct voice left only **12** informative comparisons.
 In a separate [two-tag check](#one-informative-comparison-on-two-clocks)
 only **one of 51** pauses changed the forecast. We cannot establish
-that the same animal returned or heard a cue.
+that the same animal returned or heard a cue. [Two further dates](#two-more-dates-with-a-weaker-voice-label)
+gave a small gain for the next non-wearer start. Matching recent
+activity again reversed it on average.
 
 ## What was forecast
 
@@ -39,8 +41,9 @@ block that reached *d*, including this one. At that elapsed time
 the baseline gives each an equal chance of being the one that ended.
 The candidate gives twice the weight to each where A began in the
 preceding second, strictly after B finished and before the prediction
-instant. No future click enters that cue. Selection and checking the
-recorded labels are retrospective. This is conditional on an annotated
+instant. The cue uses start times only. Recognizing a click as the
+start of a coda and assigning the voice can require later marks.
+Selection and labels are retrospective. This is conditional on an annotated
 return, with no estimate of the chance of silence.
 
 If *k* pauses qualify and *h* have the cue, the baseline chance is
@@ -278,13 +281,58 @@ The recording clocks agree on the order of one apparent join.
 Selection and uncertain caller labels prevent a test of whether an
 identified whale responded.
 
+## Two more dates with a weaker voice label
+
+On [20 and 23 May 2018](../../SOURCES.md#s04-may-recordings),
+[Gubnitsky et al.](https://doi.org/10.1038/s41598-025-97009-z)
+give a single label for non-wearers. A pause can begin with one
+whale and end with another. The [frozen May test](../../experiments/join-pulse-checks.md#before-looking-at-may-scores)
+therefore asks about the **next marked non-wearer start**. These
+are different recordings, already used in other studies including
+[W03](../../discoveries/paired-starts.md). There is no tuning on May.
+
+| Date | Joins / returns vs expected | Helped / hurt | Gain | Match activity | Use future A | Shifts at least as good |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 May | 26 / 103 vs 20.81 | 20 / 40 | +.00924 | +.00650 | +.00463 | 67 / 999 |
+| 23 May | 5 / 38 vs 3.85 | 4 / 15 | +.00664 | −.01400 | +.05618 | 221 / 999 |
+| Equal dates for scores | 31 / 141 vs 24.66 | 24 / 55 | +.00794 | −.00375 | +.03040 | 69 / 999 |
+
+Both dates improved as predicted, but neither held up to removing
+a single influential recording. Without sw140b sheet 11 the first
+date falls to −.00913. Without sw143a sheet 3 the second falls to
+−.02612. That sheet had **four joins in five** vs 2.15 expected.
+Sheet 7 on the same tag had **one in 27** vs 1.70 expected, with
+15 misses. Here even an A start in the **next** second scores well
+(+.09409). That information cannot be used to predict B. Shared
+activity or A following B could produce the association.
+
+Requiring at least 200 ms of lead gave +.01014 across dates. The
+15 ms and 30 ms ranges were +.00773 to +.00794 and +.00565 to
++.01044. Requiring consistent pulse spacing for the two B calls
+and separation from A left seven pauses with just three changed
+forecasts on 20 May and no pauses on 23 May. Two dates cannot meet
+the five-date floor. **The individual-whale question stays open.**
+Pooling non-wearer labels on the original S19A recordings alone
+changes the development and later gains to +.00450 and +.03625.
+Do not combine May with the original scores.
+
+Of 27 launch worksheets, eight lacked roles, four had only one
+role and [two had disputed assignments](early-entry.md).
+We used three more [overlapping views](sensor-shape.md)
+only for duplicate checks. The 13 retained sheets contain 367 codas
+and 2,088 marked clicks. Of 171 non-wearer rows, exclude 15 first in
+block, four overlaps, three long waits and eight unsafe intervals.
+An independent calculation using the Calamine spreadsheet reader
+and elapsed-time matrices reproduced the 141 cases, bounds, activity
+and future checks, and shift counts.
+
 ## Coverage and next test
 
 In the primary analysis the 3,933 S19A rows include 892 alternate
 views used only for screening.
 The selected 99 and 50 recording labels contain 2,423 and 618 codas
 (13,938 and 3,309 declared clicks). One 54-click row lacks enough
-interval columns. Split recordings after a start gap over 30 seconds.
+interval columns. We split recordings after a start gap over 30 seconds.
 Of 1,575 and 392 non-wearer calls, exclude in order 149/53 first
 within voice and block, 16/2 with incomplete previous or returning
 call, 0/0 own overlaps, 26/2 whose second mark is too late, and

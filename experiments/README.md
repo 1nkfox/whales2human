@@ -4235,8 +4235,9 @@ depth separations. No manual steps.
 [T-1000](../theories/failed/join-pulse.md) · [plan](join-pulse-plan.md)
 · [changes and post hoc tests](join-pulse-checks.md).
 From the repo root with Python 3.12, use a new external directory.
-For the timing results alone the standard library suffices. The
-calibration bounds and the stereo check use the packages below.
+For the original timing results and the two-tag check the standard
+library suffices. The calibration and stereo tests need NumPy and
+SciPy. The separate May test uses xlrd.
 
 ```sh
 D="$HOME/whales2human-join-1000"
@@ -4256,7 +4257,7 @@ python3 -m venv "$D/venv"
 "$D/venv/bin/python" -I experiments/join_audio.py "$D"
 ```
 
-All three scripts verify SHA-256 before reading. No hand labels to add.
+Each script verifies SHA-256 before parsing. No hand labels to add.
 [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
 supply the annotated calls. [Paradise et al., S07](../SOURCES.md#s07-wham-clips)
 supply the stereo excerpts. The Dominica Sperm Whale Project collected
@@ -4291,6 +4292,32 @@ the recordings. Do not commit the inputs or case listings.
   Expect 46/48 detected mixtures and an A-like pulse for line 43,
   then 0/10 and abstention for 141. See the [decision record](join-pulse-checks.md)
   for peak matching and the channel prediction check.
+
+For [May 2018](join_may.py) keep the same directory and retag.csv.
+The [public file IDs](join-may-files.txt) identify the 27 launch
+worksheets and three overlapping views in
+[Gubnitsky et al.'s folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+([S04](../SOURCES.md#s04-may-recordings)). Use the first sheet in
+each file. The program checks [launch](inputs.sha256) and
+[alternate](sensor-shape.sha256) hashes. As above, keep files outside Git.
+
+```sh
+mkdir -p "$D/S04"
+tr -d '\r' < experiments/join-may-files.txt | while read -r name id
+do
+  url="https://drive.usercontent.google.com/download?id=$id&export=download"
+  curl -fLsS --retry 3 "$url" -o "$D/S04/$name" || break
+done
+"$D/venv/bin/python" -m pip install xlrd==2.0.2
+"$D/venv/bin/python" -I experiments/join_may.py "$D" --cases > "$D/may.txt"
+```
+
+May `case` lines use the worksheet stem and Excel row numbers.
+Expect 103 and 38 returns, 26 and five joins against 20.80966 and
+3.85061. The equal-date gain is +.0079400, with 69/999 shifts at
+least as good. After activity matching expect −.0037465. The last
+section pools the other voice labels in S19A to match the weaker
+May question. Expect +.0044994 and +.0362477 on the original panels.
 
 For the post hoc calibration bound put β = log multiplier. Each event
 contributes `cue × β − log(1 − p + p × exp(β))`, with p the cued fraction

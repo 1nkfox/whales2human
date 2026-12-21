@@ -260,3 +260,16 @@ of pulse measurements in the 27 launch sheets. No join scores.
    would contradict improvement on both. Even success cannot satisfy
    the five-date floor or demonstrate transfer to individual listeners.
    Independently rebuild from worksheets. No further selection.
+
+### May decision
+
+[6ab90bf](https://github.com/Waland2/whales2human/commit/6ab90bfcd74c2538adc8b75abaf9c1a77e3ad235)
+gave +.00924 and +.00664 on 20 and 23 May. Both are positive,
+but omitting one recording on each date can reverse the result.
+Matching recent activity gave −.00375 on average. A future start
+gave +.03040. Only three forecasts changed after the pulse check,
+all on one date. The pooled timing pattern does not resolve the
+individual return question. Separate parsing with python-calamine
+0.11.0 and a matrix calculation agreed on all 141 cases, shifts
+and bounds. A separate SQL comparison recovered +.00450 and +.03625
+after pooling the original labels. [Details](../theories/failed/join-pulse.md#two-more-dates-with-a-weaker-voice-label).
