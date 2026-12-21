@@ -100,3 +100,39 @@ reconstruct the comparisons before drawing a conclusion.
 
 Planned replay from the root with the earlier pinned environment,
 `python -m experiments.buzz_grid GULF DOMINICA`.
+
+## Decisions on 21 December UTC
+
+[Plan commit](https://github.com/lazarevtill/whales2human/commit/9a817d814195897a6717e734e4c843d67303a15b)
+and [implementation before scoring](https://github.com/lazarevtill/whales2human/commit/71b5ecb0b6c65749d6f79b7f1809c2d87734d884).
+Used full available pressure history for the dive feature, flooring
+15 s boundaries on the May clock. The stored Gulf trace starts at
+40182 s. Removed the four May neighborhoods from scoring only.
+Required marked turns on two dates, not just marks on two dates.
+
+[All thirty rows](../theories/failed/buzz-grid.md#all-thirty-comparisons)
+are retained. Pass one reproduced the earlier forecast. Pass 29 failed
+the supported test. The remaining 29 are inconclusive, including 12
+below minimum support. No rule or score changed after the first run.
+The universal increase won 25 times in May and tied five times.
+An initial running summary mistakenly counted those five ties as
+wins. In each tie both eligible alarms were marked.
+
+For an independent calculation, Codex read the original Gulf PDF
+rectangles using [the separate reader](buzz_turn_check.py) and the
+SWSS embedded image. For Dominica it reconstructed point centers
+from pypdf path operations on PDF pages 4 and 6 and reread the MAT
+channels. It formed vector masks before spacing events, rebuilt
+the distances with SciPy cityblock, explicitly shifted the mark
+times forward and enumerated pairs directly. This separate local
+calculation agreed on all 3,694 input rows including exclusions,
+outcomes, flags and donor probabilities. Date errors, rank counts,
+future controls and rotation tails agreed within 1e-11. The checks
+reuse the same clocks, tag mappings and Gulf symbol detector. They
+cannot validate those choices or establish an independent encounter.
+
+The deposit and ORCID checks found the report and a permit. Free
+text searches for ORCIDs missed known records. The final search
+uses the indexed creator field. After the grid we added the optional
+catalog follow-up for the depth profiles. No new encounter qualified.
+Stop here until there is simultaneous recording evidence.

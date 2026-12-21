@@ -1,6 +1,7 @@
 """T-300. Live search leads, one query per grid row. Save metadata outside Git."""
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 from urllib.parse import urlencode
@@ -73,9 +74,37 @@ def search(source, query):
     raise ValueError('incomplete search')
 
 
+def profiles(root, hits):
+    # A second tag on the same date is a lead. Metadata cannot prove overlap.
+    by_date = {}
+    for ref, title in hits:
+        if not (title.startswith('Physeter macrocephalus') and title.endswith('Depth Profile')):
+            continue
+        key = ref.rsplit('/', 1)[-1]
+        assert re.fullmatch(r'W[0-9]+', key)
+        path = root/f'{key}.json'
+        if not path.exists():
+            with urlopen('https://api.openalex.org/works/'+key, timeout=60) as response:
+                record = json.load(response)
+            path.write_text(json.dumps(record))
+            time.sleep(1)
+        record = json.loads(path.read_text())
+        assert record['title'] == title
+        words = record['abstract_inverted_index']
+        description = ' '.join(w for i, w in sorted((i, w) for w, ids in words.items() for i in ids))
+        day, animal = title.split(' Animal ')
+        link = record['primary_location']['landing_page_url']
+        by_date.setdefault(day, []).append((animal.split()[0], link))
+        print('profile', key, link, title, description)
+    for day, records in sorted(by_date.items()):
+        if len(records) >= 2:
+            print('shared date', day, sorted(records))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cache', type=Path, help='new directory outside checkout, reuse for same snapshot')
+    parser.add_argument('--profiles', action='store_true', help='follow OpenAlex DTAG depth records')
     args = parser.parse_args()
     root = args.cache.resolve()
     assert not root.is_relative_to(Path(__file__).resolve().parents[1])
@@ -95,5 +124,7 @@ if __name__ == '__main__':
         archive, term, hits = json.loads(path.read_text())
         assert (archive, term) == (source, query)
         print(n, source, len(hits), query, flush=True)
+        if args.profiles and n == 16:
+            profiles(root, hits)
     if errors:
         raise SystemExit(f'Retry failed queries {errors}')

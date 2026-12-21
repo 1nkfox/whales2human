@@ -3259,3 +3259,53 @@ rank counts are 6/3/0 and 6/1/2 (wins/ties/losses).
   to the alarm in the original travel direction, difference and
   last 3 s travel. The [report](../theories/failed/buzz-braking.md)
   explains the alternative scores and the timing caveats.
+
+### Thirty tests of reversals
+
+[T-300 results](../theories/failed/buzz-grid.md)
+· [Plan and independent calculation](buzz-grid-plan.md)
+· [Catalog and PR checks](../SOURCES.md#s300g-search-for-paired-recordings).
+Use the same Python, Gulf and Dominica inputs as in
+[the reversal replay](#reversals-during-vertical-travel).
+No new inputs for scoring. From the repository root run
+
+```sh
+"$P" -m experiments.buzz_grid "$G" "$D" --cases > "$G/grid.log"
+grep '^pass ' "$G/grid.log"
+awk '$1=="case" && $2==29 && $9 && ($7 || $8)' "$G/grid.log"
+"$P" - "$G/grid.log" <<'PY'
+import collections, json, sys
+lines = open(sys.argv[1]).readlines()
+rows = [json.loads(x[5:]) for x in lines if x.startswith("pass ")]
+cases = [x.split() for x in lines if x.startswith("case ")]
+used = [x for x in cases if x[8]=="1"]
+print(len(cases), len(used), len({tuple(x[3:5]) for x in used}),
+      len({tuple(x[3:5]) for x in used if x[6]=="1"}))
+print(collections.Counter(x["result"] for x in rows))
+print(sum(x["drop"][-1] < 0 for x in rows))
+print(collections.Counter((s["all"] > s["gain"], s["all"] == s["gain"])
+                          for x in rows for s in x["dates"] if s["day"]=="May"))
+PY
+```
+
+Expect 3694, 3323, 372, 26. One failure, 29 inconclusive,
+30 losses omitting May, 25 universal wins and five ties in May.
+The case columns after the prefix are pass, date, recipient, alarm
+second (Gulf chart or calf file), direction (+1 down), turn, number
+of marked companions, scored flag, motion and updated probabilities,
+future count on common coverage or a dash, and seconds to the extreme.
+A missing donor gives NaN and the row is excluded. The screen gives
+counts before and after the guards. Each pass prints date errors,
+savings, gains on date omission in date order, influence checks,
+rank triples (pairs, original wins, updated wins), timing tails
+(at least as good, total shifts), and future triples (common count,
+real saving, future saving). The all field gives universal saving.
+
+Optional live inventory, independent of scoring. Use a fresh cache
+directory outside Git to refresh. Inspect titles and promising file
+lists manually. Search counts and records can change.
+
+```sh
+"$P" -m experiments.buzz_inventory "$G/grid-search" --profiles > "$G/search.log"
+grep '^shared date' "$G/search.log"
+```
