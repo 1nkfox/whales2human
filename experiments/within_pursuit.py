@@ -216,12 +216,76 @@ def report(day, data, show):
         score("shifted A", [r for r in changed if r.target is not None])
 
 
+def bounds(pairs, horizon):
+    # Retrospective stress test, most generous speed and +1 s for clock error.
+    print("onset proxies", len(pairs))
+    if not pairs:
+        return
+    shortfall, onset = [], []
+    for b, a in pairs:
+        km = Case(b, a, None, "-").km()
+        if km is None:
+            raise ValueError("Missing onset proxy")
+        latest = b.time/1000 + horizon + 1
+        shortfall.append(km - 1.55*(latest - a.time/1000 + 2))
+        onset.append(km - 1.55*(latest - a.start/1000))
+    for label, gaps in (("first bin", shortfall), ("buzz onset", onset)):
+        print(label, "within reach", sum(x <= 0 for x in gaps), "minimum deficit km", min(gaps))
+
+
+def disjoint(rows):
+    # Optimize separately in each component, retaining both orders as distinct choices.
+    from itertools import combinations, product
+    choices = []
+    for ids in linked(rows):
+        group = [r for r in rows if r.b.key in ids]
+        for n in range(len(group), 0, -1):
+            opts = [s for s in combinations(group, n)
+                    if len({k for r in s for k in (r.b.key, r.a.key)}) == 2*n]
+            if opts:
+                choices.append(opts)
+                break
+    deltas = Counter()
+    for choice in product(*choices):
+        subset = [r for g in choice for r in g]
+        saving = sum(r.loss(r.b.trend)-r.loss(r.a.trend) for r in subset)
+        deltas[len(subset), saving] += 1
+    print("max subsets (size, total saved vs own)", sorted(deltas.items()))
+
+
+def stress(data, day, path):
+    rows = [r for r in select(data, day, 0)[0] if r.target is not None]
+    if day == "199":
+        score("already matching", [r for r in rows if r.b.trend*r.a.trend > 0])
+        disjoint(rows)
+        return
+    print("T-900")
+    bounds([(r.b, r.a) for r in rows], 1)
+    if path:
+        ends = {(h.key, h.row): h for _, _, seq in histories(data, day, 0) for h in seq}
+        old = []
+        for line in path.read_text().splitlines():
+            if not line.startswith("case sw17_" + day):
+                continue
+            _, b, a, ar, br, _, lead, *rest = line.split()
+            x, y = ends[b, br], ends[a, ar]
+            assert x.time-y.time == int(lead)
+            old.append((x, y))
+        assert len(old) == {"182": 8, "186": 15}[day]
+        print("T-236", "same buzz pairs",
+              len({(r.b.key, r.a.key) for r in rows} & {(x.key, y.key) for x, y in old}),
+              "same endpoints", len({(r.b, r.a) for r in rows} & set(old)))
+        bounds(old, 2)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sheet", type=Path)
     parser.add_argument("positions", type=Path)
     parser.add_argument("--rows", action="store_true")
+    parser.add_argument("--depth-rows", type=Path, help="optional T-236 --rows output")
     args = parser.parse_args()
     data = read(args.sheet, args.positions)
     for day in SPAN:
         report(day, data, args.rows)
+        stress(data, day, args.depth_rows)
