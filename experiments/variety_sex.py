@@ -378,15 +378,21 @@ def challenge(rows):
 
 
 def tags(d):
-    """Separate two-date stress test. No tag calls enter the historical forecast."""
+    """Separate March stress test. No tag calls enter the historical forecast."""
     roster = {("19", "6070"): ("sw078c", "TWEAK"), ("19", "5151"): ("sw078a", "FORK"),
               ("31", "5560"): ("sw090a", "PINCHY"), ("31", "5151"): ("sw090b", "FORK")}
+    roster["26", "5151"] = ("sw085a", "FORK")
+    stop = {"sw078a": 35600, "sw085a": 34260, "sw090b": 32485}  # dive.py
+    path = checked(d / "S01/sperm-whale-dialogues.csv",
+                   "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
+    with path.open(encoding="utf-8-sig") as f:
+        dialogue = group(csv.DictReader(f), lambda r: r["REC"][:6])
     path = checked(d / "retag.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
     with path.open(encoding="utf-8-sig") as f:
         retag = group(csv.DictReader(f), lambda r: r["codaNUM2018"])
     with (d / "S01/DominicaCodas.csv").open(encoding="utf-8-sig") as f:
         tagged = [r for r in csv.DictReader(f) if r["IDN"] != "0" and
-                  r["Date"].replace("-", "/") in ("19/03/2015", "31/03/2015")]
+                  r["Date"].replace("-", "/") in ("19/03/2015", "26/03/2015", "31/03/2015")]
 
     def match(a, b, ms):
         return a["nClicks"] == b["nClicks"] and all(
@@ -394,7 +400,7 @@ def tags(d):
             for j in range(1, int(a["nClicks"])))
 
     for (day, i), label in roster.items():
-        reasons, kinds = Counter(), []
+        reasons, kinds, strict = Counter(), [], []
         for r in tagged:
             if (r["Date"][:2], r["IDN"]) != (day, i):
                 continue
@@ -414,11 +420,28 @@ def tags(d):
                 reasons["untyped"] += 1
             else:
                 kinds.append(r["CodaType"])
+                t = float(s["TsTo"])
+                same = [o for o in dialogue[s["Tag"]] if abs(t-float(o["TsTo"])) <= .001 and match(r, o, 1)]
+                if (len(same) == 1 and same[0]["Whale"] == "1"
+                        and t+float(s["Duration"]) < stop.get(s["Tag"], float("inf"))-30):
+                    strict.append(r["CodaType"])
         pairs = list(combinations(kinds, 2))
         dif = sum(a != b for a, b in pairs)
         value = diversity(kinds) if len(kinds) >= 10 else None
         assert value is None or abs(value - dif/len(pairs)) < 1e-12
         print("tag", day, i, dict(reasons), "typed", len(kinds), dif, len(pairs), "D", value)
+        print("strict", day, i, len(strict), diversity(strict) if len(strict) >= 10 else None)
+        if i == "5151":
+            # Extreme completions put all missing calls in the largest type or each in a new one.
+            n = reasons.total()
+            major, freq = Counter(kinds).most_common(1)[0]
+            print("Fork", day, "multiplicities", sorted(Counter(kinds).values(), reverse=True),
+                  "restore all", diversity(kinds+[major]*n), diversity(kinds+list(range(n))))
+            if day == "19":
+                # The most common type remains largest even after dropping 29 of it.
+                assert freq-(len(kinds)-32) > len(kinds)-freq
+                balanced = [major]*(freq-len(kinds)+32) + [k for k in kinds if k != major]
+                print("max D at n=32", diversity(balanced))
 
 
 def report(rows, details):
