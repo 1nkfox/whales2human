@@ -1122,3 +1122,10 @@ rotations 499: median rotated beta 0.011061, p_lower 0.0040, p_upper 0.9980
 frozen decision rule applied to this variant (reported only): supported
 READING F (reported only; the frozen verdict stays supported): HR 0.474743 at 0.15 ms, 0.440387 at 0.20 ms, 0.443200 at 0.30 ms, 0.523834 at 0.50 ms; below 0.7 at 0.30 and 0.50 ms, so cue codas close to the listener's interval do not carry the result
 ```
+
+## Addendum G, written before running it: is the insertion sensitivity confined to the first 0.25 s?
+
+Of the 19 listener-like groups in the cue window, 13 start in the first 0.25 s after an annotated end. On the tag recordings that window behaves differently: T-465 reported an excess of wearer starts there. The (0.25, 2] window (reported in the scored run: HR 0.459, 0.207–1.014) leaves that window out.
+
+- **Re-run.** The `--insert` variants (all 25 groups; and without the 2 possible tails) with the cue window (0.25, 2] instead of (0, 2]. Print the same primary block: events, O, E_own, HR with the encounter jackknife, p_lower with 499 rotations, held-out gain.
+- **Reading (reported only).** If HR with all 25 groups stays below 0.70 with an upper bound below 1, the insertion sensitivity comes from the first 0.25 s, and the page says so. Otherwise the page says it extends into (0.25, 2].
