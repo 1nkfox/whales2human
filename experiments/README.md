@@ -4229,3 +4229,44 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Retained pauses
+
+[T-866 report](../theories/failed/retained-pauses.md) · [Original plan](retained-pauses-plan.md)
+· [Numerical check](retained-pauses-separation.md). Tested on Python 3.14.6.
+Obtain the 27 matching .xls and mono 60 kHz .flac files in the S04 lines of
+[inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256)
+from [Gubnitsky et al.](../SOURCES.md#s04-may-recordings). Put them under
+`../pause-inputs/S04/` at the listed paths. Include excluded files.
+The program checks these files and the three downloads below.
+Inspect the [two pinned Python sources](../SOURCES.md#s933c-timing-code)
+before running. It loads their functions from the checked bytes.
+
+```sh
+python3 -m venv ../pause-env
+P=../pause-env/bin/python
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2 soundfile==0.13.1
+D=../pause-inputs
+mkdir -p "$D/S04"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
+curl -fLsS https://raw.githubusercontent.com/maxoon-netizen/whales2human/1bafb719627750b94bca248476079f5c5cfb7215/experiments/omnibus_granger.py -o "$D/omnibus_granger.py"
+curl -fLsS https://raw.githubusercontent.com/weals-theater/whales2human/6ed3088f9ca4e0f67466cf8b95d64705e784205c/experiments/clicks_so_far.py -o "$D/clicks_so_far.py"
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+"$P" -IB experiments/retained_pauses.py "$D" "$D/roles.csv" "$D/omnibus_granger.py" "$D/clicks_so_far.py" --nulls --check --details
+```
+
+SHA-256 in download order
+
+- [S19A](../SOURCES.md#s19a-retagged-deployment) CSV `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`
+- #866 Python `e434258cf25c865da8b45574994206a825e8b55208196839acfde3c5b81cf0b5`
+- #925 Python `a226c75b5f9a4f3eadc7c146c311fc8bccbcd9b3e7e9a45304f329b021316491`
+
+Expect 0/1,982 early development bins with starts and 166/174 May returns.
+The original optimizer gave −.02417 bits per window here. Its empty
+first band makes this value solver dependent. With `--check`, expect
+half-count gains +.032372 and −.049720 (day codes 140 and 143) and
+109/199 shifts at least as high with `--nulls`. Omit `--details` to hide
+individual scores and shifts. Each anchor line gives file, sheet row
+(header is row 1), available bins capped at the horizon, hit indicator,
+bins scored, horizon past the last mark and five path scores in bits
+(M0, M1, Start, Prefix, Click). No manual relabeling.
