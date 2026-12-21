@@ -71,3 +71,30 @@ to report exclusions, stays / opportunities by mark and experiment,
 losses, sensitivity and a row-level forecast table. Check the counts
 and losses independently. Freeze implementation before running. A new
 test would need synchronized arrivals and measured prey on new pairs.
+
+## Decision after 2019, before opening the earlier minute table
+
+The [first plan](https://github.com/storozhukkk/whales2human/commit/2918382c8ff8f3c4d700b7300aaa1e077fefe9b7)
+and [frozen scorer](https://github.com/storozhukkk/whales2human/commit/bfabfab3513c4719d7081182d17656f3d9afcda2)
+gave 156/359 stays, loss .51702418 → .52002499. Only groups 1 and 9
+met support. The primary verdict stays **inconclusive**. The reflected
+band gained .00340841, and a +20 s clock shift changed the sign.
+A separate calculation checked the 359 cases. Keep all rules and
+thresholds. Ask whether the same correction travels to other deployments,
+without pooling them into the first test or fitting anything to them.
+
+For this secondary check train both models on all four 2019 groups,
+score [S148M](../SOURCES.md#s148m-norwegian-minute-records) once. I have
+read its definitions, related results and code, including [#216](../theories/failed/regular-time.md)
+and #179. Different encounters, still exploratory. Use Start_UTC without
+an attachment shift, Session = Baseline only, nBUZZ > 0 vs explicit zero,
+fl_rate and depth_first. Require the same coverage at every boundary.
+Use [#179's](../theories/failed/repeated-buzz.md) single caller per
+recipient in the [2005 trio](../SOURCES.md#s95t-norway-deployment-clocks),
+199a → b → c → a, and both directions in the two
+[2017 pairs](../SOURCES.md#s101t-paired-tag-times), 182 and 186.
+Keep each deployment together. The common 2005 clock shift cancels.
+Each date must meet the original floor for a transfer verdict. Repeat
+the checks above, rebuilding training as well as test data for clock and
+reflection challenges. Run both scripts with an additional
+`--earlier /path/to/Manuscript_mtab_etab.Rd`.
