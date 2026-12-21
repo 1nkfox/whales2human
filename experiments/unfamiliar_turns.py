@@ -133,6 +133,8 @@ class Forecast(NamedTuple):
     vote: int
     strict: int
     tight: bool
+    match: str
+    removed: int
 
 
 def forecasts(root):
@@ -168,16 +170,30 @@ def forecasts(root):
                 assert q.three is not None and pool and f.name != wearer
                 vote = 1 if min(abs(q.three-v) for v in pool.values()) <= 50000 else -1
                 strict = 1 if R["identify"](q.three, pool) != "-" else -1
-                testing[d].append((turn, c, q, f, tight, vote, strict))
+                nearest = R["identify"](q.three, pool, True)
+                match = "none" if vote < 0 else ("correct" if nearest == f.name else "wrong")
+                decoy = min((abs(q.three-v) for w, v in pool.items() if w != f.name), default=float("inf"))
+                testing[d].append((turn, c, q, f, tight, vote, strict, match, 1 if decoy <= 50000 else -1))
                 reasons["tested"] += 1
             print("linked flow", d, tag, dict(reasons))
+    turns = []
     for d, batch in sorted(testing.items()):
         train = [x for date, g in all_turns.items() if date != d and date.isoformat() < "2015-04-01" for x in g]
         print("held", d, "train", len(train), "eligible", len(all_turns[d]), "linked", len(batch))
         for info, logit in zip(batch, baseline(train, [r[0] for r in batch])):
-            (_, y, nxt, dt), c, q, f, tight, vote, strict = info
-            yield Forecast(str(d), q.tag, (q.tag, f.name, c.rec), c.row, f.row, nxt, logit,
-                           dt, y, vote, strict, tight)
+            (_, y, nxt, dt), c, q, f, tight, vote, strict, match, removed = info
+            turns.append(Forecast(str(d), q.tag, (q.tag, f.name, c.rec), c.row, f.row, nxt, logit,
+                                  dt, y, vote, strict, tight, match, removed))
+    md = {r["codanum"]: r for i, r in R["read"](root, "codamd.csv")}
+    events = {x.row: c.row for c, f, _ in paired.values() for x in (c, f)}
+    assert len(events) == 2*len(paired)
+    outcomes = {events.get(t.outcome, t.outcome) for t in turns}
+    assert len(outcomes) == len(turns)
+    print("next starts also serving as cues", len(outcomes & {t.row for t in turns}))
+    focal = [md[raw[t.outcome]["codaNUM2018"]] for t in turns if t.y]
+    assert all(r["focal"] == "True" for r in focal)
+    print("focal endpoints, missing names", len(focal), sum(not r["whale"] for r in focal))
+    return turns, [t for t in turns if t.outcome in events]
 
 
 def loss(t, shift):
@@ -188,6 +204,7 @@ def score(tests, label):
     print(label, len(tests))
     if not tests:
         return
+    print("match status, wearer next", dict(Counter((t.match, t.y) for t in tests)))
     days = defaultdict(list)
     blocks = defaultdict(list)
     for t in tests:
@@ -204,6 +221,8 @@ def score(tests, label):
         daily.append(errors(batch))
         print(d, len(batch), "Brier base, pulse, reversed, strict", *np.round(daily[-1], 7))
     print("equal days", *np.round(np.mean(daily, axis=0), 7))
+    print("true caller removed, equal days",
+          round(fmean(fmean(loss(t, t.removed) for t in g) for g in days.values()), 7))
     gain = [a-b for a, b, _, _ in daily]
     if len(gain)>1:
         print("saving", fmean(gain), "omit days", *[fmean(gain[:i]+gain[i+1:]) for i in range(len(gain))])
@@ -229,11 +248,13 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
-    turns = list(forecasts(args.root))
+    turns, paired_next = forecasts(args.root)
     if args.details:
         for t in turns:
             print("turn", t.day, t.tag, t.row, t.twin, t.outcome, t.delay, t.y, t.vote, t.strict, t.tight,
-                  *[round(expit(t.logit+s*log(1.5)), 8) for s in (0, t.vote, -t.vote, t.strict)])
+                  *[round(expit(t.logit+s*log(1.5)), 8) for s in (0, t.vote, -t.vote, t.strict)],
+                  t.match, t.removed)
     score(turns, "all")
     score([t for t in turns if t.tight], "tight")
     score([t for t in turns if t.delay >= S], "one-second lead")
+    score(paired_next, "paired next")
