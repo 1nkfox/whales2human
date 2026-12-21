@@ -19,12 +19,12 @@ def utc(h, m, s=0):
     return ((h * 60 + m) * 60 + s) * 1000
 
 
-# Continue past hour 24 for the same deployment.
+# S148M recording origins in UTC. Continue past hour 24 on each deployment.
 CLOCKS = {
-    "199": {"sw05_199a": utc(13, 5, 47), "sw05_199b": utc(14, 43, 15),
-            "sw05_199c": utc(16, 57, 12)},
-    "182": {"sw17_182a": utc(17, 0, 35), "sw17_182b": utc(17, 17, 16)},
-    "186": {"sw17_186a": utc(17, 3, 51), "sw17_186b": utc(23, 8, 53)},
+    "199": {"sw05_199a": utc(11, 5, 47), "sw05_199b": utc(12, 43, 15),
+            "sw05_199c": utc(14, 57, 12)},
+    "182": {"sw17_182a": utc(16, 55, 53), "sw17_182b": utc(17, 17, 16)},
+    "186": {"sw17_186a": utc(17, 3, 51), "sw17_186b": utc(23, 8, 58)},
 }
 WINDOWS = {
     "199": [(0, math.inf)],

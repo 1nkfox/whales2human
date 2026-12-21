@@ -116,3 +116,19 @@ the gain if zero outcomes are unresolved and set aside. That subset
 uses outcome information and cannot validate the forecast. Compare
 with the 2005 fit first. These checks cannot identify the cause of
 the change in recorded pauses.
+
+## Clock correction after review, 2026-12-21
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/153#pullrequestreview-6431673356)
+identified a cue that finished after the forecast. We used attachment
+labels as the origin of elapsed recording time. Follow
+[#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+and the [seven-tag audit](../theories/failed/search-time.md).
+Use recording starts in UTC. Subtract two hours from all three 199
+labels, subtract 282 s from 182a and add 5 s to 186b. Leave 182b
+and 186a unchanged. Keep all UTC windows, features, controls and
+decision criteria fixed. Select again from all marks, repeat the fit
+and every check, and inspect 182b_29 against 182a_31 and 182a_32.
+These outcomes are known. This is an exploratory correction.
+The [original report](https://github.com/alex-karo/whales2human/blob/beca0b1143abf8e5f753b277d8d287063c0cf0fd/theories/current/buzz-pause.md)
+preserves all earlier scores.
