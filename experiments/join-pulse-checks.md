@@ -103,3 +103,44 @@ unsafe rows. As a post hoc measurement check flag these entire calls
 as unsafe, using the same intersection rule, and repeat the nominal
 score without tuning. The 15 ms limit matches the primary pulse
 screen and is a stress test, not a biological minimum.
+
+## Follow-up on the duplicate screen
+
+After [the first report](https://github.com/Waland2/whales2human/commit/698c229da75a8c5de1828b10eaf1322f12aa0eed),
+before rescoring. The screen flags even calls credited to only one
+wearer if the other tag also recorded them. This can remove exactly
+the evidence needed to check B. I know the reported concentrations
+on 31 March and 1 April from [T-297](../theories/current/pair-range.md),
+[#762](https://github.com/DenisSergeevitch/whales2human/pull/762)
+and [#979](https://github.com/DenisSergeevitch/whales2human/pull/979).
+This post hoc check uses the two spent panels separately, with no fit.
+No change to the original decision.
+
+1. Change only the duplicate screen. On S19A match complete same-day
+   calls across tags with equal count ≥3 and every gap within 2 ms.
+   Before using credits, require ≥5 matches in a unique most frequent
+   whole-second offset bin per pair. Accept candidates within 1.5 s of
+   that bin, unique both ways across tags. Check decoys at ±30 s.
+   Restore only unambiguous matches with one focal and one explicitly
+   nonfocal view. Keep all double credits, unknown credits and competing
+   matches flagged by the original screen unsafe. Keep one scoring tag
+   per date. No second observation for a second microphone.
+2. Rebuild the fixed one-second score on the original clock, including
+   the ±15 ms bounds, old vs added pauses, date deletions and recent
+   activity check. Do the additions move the development gain across
+   .005, or erase the later gain? Old comparisons can also change.
+3. Separately keep only pauses whose two B calls have single credits on
+   the same second tag, consecutive among its wearer calls in one REC
+   with the same overlap, 30 s and safety requirements. Do **not**
+   require an A cue for entry. Compare only the same linked A starts
+   in those two RECs, scoring on each tag's local clock from B's prior
+   end. Keep voices, blocks and paired recordings separate. Check
+   whether the same starts precede the return on both clocks and with
+   ≥200 ms lead. Show individual rows, not just pooled counts. Require
+   the original 40 changes on five dates per panel for a two-view
+   timing comparison. Sparse annotation can miss both a cue and an
+   intervening start. These labels do not independently verify identity.
+4. Rebuild the links and decisive counts separately. Use
+   `python -I experiments/join_views.py "$D"` with the same retag.csv.
+   This audits #1000's selection, not the different timing windows or
+   clock fits in prior work.
