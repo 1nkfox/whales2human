@@ -12,7 +12,7 @@ Status: **matches [T-516](https://github.com/DenisSergeevitch/whales2human/pull/
 
 A whale seldom starts a coda in the 2 s after another whale's coda ends (T-124). On the 2014–2016 [S19A](../../SOURCES.md#s19a-retagged-deployment) tags, T-465 showed that most of that shortage is the wearer's own pause after calling: 0.46× against rotations, 0.86× at the same time since the wearer's own last coda ended. Its residual of 0.78× did not survive post hoc alternatives. It asked for the same model on recordings it had not used, with the wearer's marks checked against audio.
 
-The 2018 [S04](../../SOURCES.md#s04-may-recordings) tags are the only other tag recordings here with wearer labels, and #404 found no missing wearer codas after another whale's coda in their audio.
+The 2018 [S04](../../SOURCES.md#s04-may-recordings) tags are the only other tag recordings here with wearer labels, and #404 found no loud unmarked wearer codas 0–2 s after another whale's coda in their audio (one at 2–4 s), on a check chosen after scoring.
 
 ## The test
 
@@ -115,11 +115,11 @@ On S19A, removing codas within 0.10 ms of the wearer's pulse-interval signature 
 
 ## What this does and does not show
 
-On encounters T-465 did not use, its frozen model again finds fewer wearer starts right after another coda than the wearer's own cycle predicts. Here the residual survives the caller check that erased it on S19A, and #404 found no missing wearer codas after other codas in this audio. The sample is small: 31 cue starts, two dates, three tags, and clips that are not independent (sw140a and sw140b were within metres of each other).
+On encounters T-465 did not use, its frozen model again finds fewer wearer starts right after another coda than the wearer's own cycle predicts. Here the residual survives the caller check that erased it on S19A, and #404 found no loud unmarked wearer codas 0–2 s after other codas in this audio (on a check chosen after scoring). The sample is small: 31 cue starts, two dates, three tags, and clips that are not independent (sw140a and sw140b were within metres of each other).
 
 It does not test:
 
-- unmarked faint codas from other whales. Tested since in our open PR [#888](https://github.com/DenisSergeevitch/whales2human/pull/888): with the 8 of 39 faint groups that pass its screens added, the hazard ratio stays 0.676; with all 39, 0.760 (reported only). Our open PR [#997](https://github.com/DenisSergeevitch/whales2human/pull/997) adds its 7 possible faint codas and gets 0.736 (clip jackknife 0.477–1.136). Both are their numbers, not recomputed here;
+- unmarked faint codas from other whales. Tested since in our open PR [#888](https://github.com/DenisSergeevitch/whales2human/pull/888): with the 8 of 39 faint groups that pass its screens added, the hazard ratio stays 0.676; with all 39, 0.760 (reported only). Our open PR [#997](https://github.com/DenisSergeevitch/whales2human/pull/997) adds all 36 possible faint codas and gets 0.736 (clip jackknife 0.477–1.136). Both are their numbers, not recomputed here;
 - finer baselines. #888's strata by tag × cluster × previous-gap tercile give 0.591 (its number), with only 81 of 234 starts keeping a cue contrast;
 - who adjusts;
 - a forecast available in real time (see [Limits found on #516](#limits-found-on-516)).
