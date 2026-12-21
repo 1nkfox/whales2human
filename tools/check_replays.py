@@ -61,11 +61,17 @@ def guide_errors(text, files=None):
             section = line[3:]
             if fence:
                 errors.add("Heading inside shell block: " + section)
-        for script in re.findall(r" -I experiments/([\w-]+\.py)", line):
-            if not shell or not present(ROOT / "experiments" / script):
-                errors.add("Unfenced or missing command: " + script)
-            elif needed.get(section) == script:
-                del needed[section]
+        # Inline examples still need a real script. Only shell blocks
+        # can supply the required replay for a section.
+        spans = [line] if fence else re.split(r"(`[^`]+`)", line)
+        for index, span in enumerate(spans):
+            for script in re.findall(r" -I experiments/([\w-]+\.py)", span):
+                if not (shell or index % 2) or not present(
+                    ROOT / "experiments" / script
+                ):
+                    errors.add("Unfenced or missing command: " + script)
+                elif shell and needed.get(section) == script:
+                    del needed[section]
         if not fence:
             for link in re.findall(r"\]\(([^)# ]+)(?:#[^)]*)?\)", line):
                 if ":" not in link:

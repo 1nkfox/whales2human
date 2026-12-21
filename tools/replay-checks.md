@@ -16,7 +16,7 @@ in experiments/README.md. It never evaluates a guide command. This small
 checker targets the current guide conventions, not general Markdown.
 
 Strict mode correctly fails on the interleaved guide at 2512cb3. To verify
-the proposed independent repair, save just the public guide text from
+the original independent repair, save just the public guide text from
 [the #136 revision](https://github.com/vezmenov/whales2human/blob/cee2d24b568d7d443ce36eaaa92e20f7bdc6fdb3/experiments/README.md)
 outside the checkout and pass its path to --guide. Expect three successful
 summaries and Guide OK. No PR code is needed for that comparison.
@@ -25,8 +25,8 @@ The pull_request job uses Python 3.12 and the first parent of the test
 merge as its base. Existing guide messages remain visible. New messages
 fail the job. The arithmetic checks always run in full. Comparison is by
 message, so the same defect in the same section can mask another instance.
-Use strict mode at review. Once #136 lands, the restored commands become
-the baseline. CI uses a hosted runner with read-only contents permission,
+Use strict mode at review. The commands restored by #136 are now part of the
+baseline. CI uses a hosted runner with read-only contents permission,
 no stored checkout credentials, secrets or third-party datasets. Keep
 the manual review and isolated original-file replay in REVIEW.md.
 
@@ -45,14 +45,14 @@ Run each script only after inspection, without secrets.
 
 ## Check against the updated guide
 
-On main at 9974db4 the spectral and paired commands are still interleaved.
-Strict mode reports them. This PR adds the missing shell block for the
-positive control and recognizes both tilde fences and text examples.
-The job compares against the base so pre-existing failures stay visible.
+After #136 merged, the guide at 9fd51e0 still had bare commands in
+Positive control and Voice marker audit. This PR puts both command
+sequences in shell blocks. It also checks the script path in an inline
+example such as the WhAM details command without treating that example
+as an unfenced shell block. Inline examples cannot satisfy the two
+required section checks.
 
-To repeat the integration check, combine this guide edit with the
-[guide from the #136 test merge](https://github.com/DenisSergeevitch/whales2human/blob/ba2f22dbd2d1f3abde54f885f28b7aec45410135/experiments/README.md)
-using f62092c as the common base. Run the strict check with the combined
-guide via --guide. Expect all three replays and Guide OK. The #136 text
-alone still lacks the positive-control fence. No commands from that
-guide were executed.
+Run `python3 -I tools/test_replays.py` for the guide cases. The strict
+check on this branch should print three successful summaries and
+`Guide OK`. It reads the examples as text and runs only the three
+summary scripts listed in the checker.
