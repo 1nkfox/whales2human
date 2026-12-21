@@ -268,6 +268,17 @@ The plan's declared uncertainty is the date bootstrap (−0.032 to
 +0.141), and the verdict comes from the frozen gates. Neither interval
 changes the verdict.
 
+**Other whales' codas against the wearer's own codas.** If the delay is
+a response to hearing another whale, the wearer's own coda ends, scored
+with the same rules (the wearer-calling rule ignores the scored coda
+itself), should show less of it. All development tags: other-whale cue
+ends 15/95 delayed, own coda ends 5/81. Without `sw061b`: 3/41 against
+1/38. Without `sw061b` and only in dives that hold both kinds: 0/18
+against 0/27 (the reviewer reported 0/18 against 0/32; our own-coda
+count differs, likely through eligibility details). Outside `sw061b`
+there are too few delays of either kind to show that the effect is
+specific to other whales' codas.
+
 ## What this cannot show
 
 - **Clock alignment.** Sound times (S19A `TsTo`) and sensor samples were
