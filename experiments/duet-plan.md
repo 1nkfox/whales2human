@@ -289,3 +289,75 @@ table (5560, 5562, 6058). This uses a retrospective season roster,
 not event-level presence. Report both rosters regardless of outcome.
 On the actual magnitude of each of the 13 receiver differences, none
 of the 16 corner assignments changed.
+
+## A different test of identity using pulses inside clicks · 2026-12-21
+
+The [earlier analysis](https://github.com/Waland2/whales2human/commit/e9c740d45849687d247a81407eab346ca12c4193)
+left two tag-only returns where pulse spacing alone matched the
+combined rule. Do independently assigned whales retain the same
+spacing when the recorder or year changes? Use the **inter-pulse
+interval (IPI)** within each echolocation click. It is distinct from
+the inter-click gaps used for 5R1. Large differences in body size
+could separate distant alternatives even if similar individuals
+are interchangeable. Growth and recording aspect can shift IPI.
+
+**Exposure.** Exploratory. I read the papers' methods, conclusions,
+captions and some example values, including Bøttcher et al.'s first
+few towed entries, variation of order .2 ms, a large discrepancy
+on synchronized clicks, and the growth of whale 2. The published
+summaries are public and the Dominica animals could overlap previous
+work. I have not scored these comparisons or inspected the tag
+columns, the full year plot or Miller's individual rows. Related
+[#166](../theories/failed/remote-voice.md), [#249](https://github.com/DenisSergeevitch/whales2human/pull/249),
+[#609](https://github.com/DenisSergeevitch/whales2human/pull/609),
+[#634](https://github.com/DenisSergeevitch/whales2human/pull/634)
+and [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
+address missing callers, juvenile growth or tag labels. Here we
+test **same versus different** using photo-ID links, including a
+second population. No receiver behavior is available from the
+summaries. No change to either turn analysis.
+
+**At comparison time**, given a reference IPI and a candidate IPI
+with both IDs hidden, say same when their absolute difference is
+≤.20 ms (a round tolerance motivated by the published variation).
+Otherwise say different. Use every true pair and every possible
+different-ID pairing within each test. No fitting. Keep ties at
+the cutoff. Score sensitivity and specificity with equal weight.
+The constant alternative gets 50% balanced accuracy. Require at
+least 75% for **each** rate, above half balanced after omitting
+any ID from both sides and a whole-label upper tail ≤.05. Count
+IDs, never the clicks or all cross-pairs, as the units. Permute
+the second list exactly for n≤9, else use 99,999 draws (Python
+Random seed 785, plus-one). No pooling across tests.
+
+1. **Dominica, both years and equipment.** From
+   [Bøttcher et al.](https://doi.org/10.1121/1.5047657) Fig. 4 take
+   each whale's latest strictly pre-2014 towed annual envelope median
+   (line endpoints, not median of dots). Compare with Table II tag
+   envelope medians (2014–15). Require ≥4 whales. Check all nine
+   Table II pooled towed vs tag summaries separately. Those years
+   can overlap. Check Table III same-click comparisons separately
+   to challenge an explanation by growth alone.
+2. **Dominica, towed only.** Compare first and last annual medians
+   in Fig. 4 among all returning IDs. Do not assume unchanged gear.
+3. **Kaikōura, New Zealand.** From [Miller's thesis](https://hdl.handle.net/10523/2173)
+   Table 2.1, first vs last IPI for every photo-ID with repeated
+   recordings. Use every reported span. Also restrict to spans
+   ≥1 year. These are retrospective comparisons. Dates can overlap
+   between whales. Do not infer a chronological deployment forecast.
+
+**Challenges.** Pair each whale with the other whale closest to
+its **reference** IPI, sharing weight across ties. Recompute
+specificity on these difficult negatives. Require ≥75% there too
+before recommending identification among similar alternatives.
+Give nearest-name credit split across exact ties. Sweep all common
+absolute cutoffs solely to bound performance, including whether any
+could meet both 75% requirements. Allow for half the last printed
+unit either way per table value and at least .01 ms per graph read.
+Give a favorable bound if rounding might rescue the rule. Verify
+the sources, plot geometry, decisive cases and scores separately.
+
+Code will run as `python3 -I experiments/duet_pulse.py "$D"` with
+external PDFs only. Stop if the source cannot support a comparison
+and report why. Retain a failed rule even if one population passes.
+Keep any code and findings in [#785](https://github.com/DenisSergeevitch/whales2human/pull/785).
