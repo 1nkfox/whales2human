@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Matched donor areas and years
+
+[T-690 plan](donorpairs-plan.md) · [Report](../theories/current/donorpairs.md).
+Obtain [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+from OSF. Set `$F` to `pacific_coda_data.csv` and `$D` to a private
+output directory. Use a fresh file. Both scripts verify SHA-256.
+Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/donorpairs.py "$F" --details "$D/donorpairs.tsv"
+python3 -IB experiments/donorpairs_check.py "$F" "$D/donorpairs.tsv"
+```
+
+Expect 27,594 call × donor comparisons on 5,861 calls over 44
+dates. Same clan, other clans and union score 4.397292, 5.309544
+and 4.841500 bits. A recurrence checks each comparison and all
+4,096 donor sign assignments.
