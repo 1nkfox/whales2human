@@ -90,6 +90,16 @@ forecast made at t0 alone. Of the 826 retained cases, 253 are cue cases. **124 o
 from one tag, sw061b (2015-03-02)**. Dates come from the S01 `Date`
 column of each tag's codas.
 
+**Clustering** (added after review by [@siriusfreak](https://github.com/siriusfreak);
+files from the S19A `REC` column, bouts from its `Bout` column within each
+tag). The 253 cue cases come from 18 tags, 13 dates, **56 recording files**
+and 69 tag bouts. The 826 retained cases come from 106 files and 126 bouts.
+On sw061b, the 124 cue cases fall in 11 files and 24 bouts, and **one file,
+`sw061b00`, holds 85** of them. That file is a third of all cue cases. The
+effective sample for the cue is therefore far smaller than 253 codas. It
+is closer to a few dozen bouts, and the date-level uncertainty above is
+the honest unit.
+
 ## Prior work
 
 The frozen plan lists the repository PRs it checked (#328, #42, #177,

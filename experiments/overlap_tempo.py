@@ -102,6 +102,7 @@ def load(root, hashes, recover=False):
             rows.append(make_row(line, r["Tag"], n,
                                  [r[f"ICI{j}"] for j in range(1, 41)],
                                  r["TsTo"], focal, dates.get(r["codaNUM2018"]), recover))
+            rows[-1]["rec"], rows[-1]["bout"] = r["REC"], r["Bout"]   # reporting only
     tagdate = {}
     for t in sorted({r["tag"] for r in rows}):
         c = Counter(r["date"] for r in rows if r["tag"] == t and r["date"])
@@ -232,6 +233,7 @@ def evaluate(x, tag, flagged, reading=()):
     return "retained", dict(tag=x["tag"], line=x["line"], date=x.get("tdate"), n=x["n"],
                             cue=cue, plac=plac, cue2=cue2, y=math.log(mt) - math.log(mb),
                             base_line=b["line"], inside=inside, early=early, bcue=bcue,
+                            rec=x.get("rec"), bout=x.get("bout"),
                             tgaps=list(x["gaps"]), bgaps=list(b["gaps"]))
 
 
@@ -875,6 +877,18 @@ def main():
             fb = f"{pct(mean(b)):+7.2f}" if b else "     --"
             fd = f"{pct(mean(a) - mean(b)):+7.2f}" if a and b else "     --"
             print(f"  {d} {t}  {len(sub):4d} {len(a):4d}  {fa}  {fb}  {fd}")
+    print("\nClustering (post hoc report): tags, dates, recording files (REC), tag bouts (Tag, Bout)")
+    for label, sub in (("cue cases", [c for c in cases if c["cue"]]), ("all retained", cases)):
+        files = Counter(c["rec"] for c in sub)
+        print(f"  {label} {len(sub)}: tags {len({c['tag'] for c in sub})}, dates "
+              f"{len({c['date'] for c in sub})}, files {len(files)}, bouts "
+              f"{len({(c['tag'], c['bout']) for c in sub})}; largest file "
+              f"{files.most_common(1)[0][0]} {files.most_common(1)[0][1]}")
+    for t in sorted({c["tag"] for c in cases if c["cue"]}):
+        sub = [c for c in cases if c["cue"] and c["tag"] == t]
+        files = Counter(c["rec"] for c in sub)
+        print(f"  {t}: cue {len(sub)}, files {len(files)}, bouts {len({c['bout'] for c in sub})}, "
+              f"largest file {files.most_common(1)[0][0]} {files.most_common(1)[0][1]}")
     insid = sum(c["inside"] for c in cases if c["cue"])
     print(f"\nCue cases with another voice's click inside the target coda: {insid} of {ncue}")
 
