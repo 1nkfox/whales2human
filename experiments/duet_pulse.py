@@ -1,0 +1,168 @@
+"""T-785. Cross-recording verification from two photo-ID studies. Units are microseconds."""
+import argparse
+import hashlib
+import re
+from collections import defaultdict
+from itertools import permutations
+from math import ceil, factorial
+from pathlib import Path
+from random import Random
+from statistics import fmean
+
+import pdfplumber
+
+LIMIT = 200
+HASH = {
+    "bottcher2018.pdf": "c739f64d1f1c908c90166eb569dc09192ec901ec35cdbe89acab3332e67c808b",
+    "miller2010.pdf": "e46fc879b7ada5218bbc9f8af4084707c1e12df963960ce07e486b9fc9bda020",
+}
+
+
+def checked(root, name, pages):
+    path = root / name
+    with path.open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != HASH[name]:
+            raise ValueError(f"Unexpected edition of {name}")
+    return pdfplumber.open(path, pages=pages)
+
+
+def micro(x):
+    return round(float(x)*1000)
+
+
+def annual(page):
+    # Fig. 4. The PDF uses filled polygons for lines. Read their center
+    # at each vertex year. Do not use the single-recording dots.
+    frame = next(r for r in page.rects if r["top"] > 550 and r["width"] > 285 and r["height"] > 168)
+    swatches = sorted((r["top"], r["non_stroking_color"]) for r in page.rects
+                      if 79 < r["x0"] < 80 and 670 < r["top"] < 720)
+    output = {}
+    for who, (_, color) in zip("234679", swatches, strict=True):
+        line, = [c for c in page.curves if c["top"] > 555 and c["x0"] > 90
+                 and c["width"] > 44 and c["non_stroking_color"] == color]
+        vertices = defaultdict(list)
+        for x, y in line["pts"]:
+            year = 2004 + 12*(x-frame["x0"])/frame["width"]
+            assert abs(year-round(year)) < .01
+            vertices[round(year)].append(y)
+        values = {}
+        for yr, ys in sorted(vertices.items()):
+            center = (max(ys)+min(ys))/2
+            values[yr] = micro(2 + 1.5*(frame["bottom"]-center)/frame["height"])
+        assert len(values) >= 2 and set(values) <= {2005, 2008, 2010, 2015}
+        output[who] = values
+    return output
+
+
+def dominica(root):
+    with checked(root, "bottcher2018.pdf", [4, 5, 6, 7]) as pdf:
+        counts, table, sync, graph = pdf.pages
+        rows = [l.split() for l in counts.extract_text().splitlines() if re.match(r"^#\d ", l)]
+        assert len(rows) == 9
+        print("Table I towed recordings, clicks, tag dives, clicks",
+              *(sum(int(r[j]) for r in rows) for j in (1, 2, 4, 5)))
+        matches = re.findall(r"^(?:Towed |Tag )?#(\d) (\d\.\d\d) ", table.extract_text(), re.M)
+        assert "".join(w for w, _ in matches) == "123456789"*2
+        towed = {w: micro(v) for w, v in matches[:9]}
+        tag = {w: micro(v) for w, v in matches[9:]}
+        both = re.findall(r"^Whale#(\d) Soundtrap (\d\.\d\d) .*?\nTag (\d\.\d\d) ",
+                          sync.extract_text(), re.M)
+        assert [w for w, a, b in both] == ["4", "5"]
+        for w, a, b in both:
+            print("same clicks", w, rows[int(w)-1][-1], "difference", abs(micro(a)-micro(b)))
+        years = annual(graph)
+    print("Fig. 4 annual observations", sum(map(len, years.values())))
+    earlier, repeat = {}, {}
+    for w, values in years.items():
+        pre = max(y for y in values if y < 2014)
+        print("Fig. 4", w, "years", *values, "to tag from", pre)
+        earlier[w] = values[pre], tag[w]
+        repeat[w] = values[min(values)], values[max(values)]
+    return earlier, {w: (towed[w], tag[w]) for w in tag}, repeat
+
+
+def kaikoura(root):
+    # Table 2.1 spans two pages. Select first and last IPI, not derived lengths.
+    with checked(root, "miller2010.pdf", [40, 41]) as pdf:
+        rows = [l.split() for p in pdf.pages for l in p.extract_text().splitlines()
+                if re.match(r"^[A-Z]+\d+ \d+ \d+\.\d\d \d\.\d{3} \d\.\d{3} ", l)]
+    assert len(rows) == len({r[0] for r in rows}) == 32 and all(int(r[1]) >= 2 for r in rows)
+    for limit in (0, 1):
+        sub = [r for r in rows if float(r[2]) >= limit]
+        print("Kaikoura minimum years", limit, "recordings", sum(int(r[1]) for r in sub))
+        yield {r[0]: (micro(r[3]), micro(r[4])) for r in sub}
+
+
+def tail(n, accepted, hits):
+    # Across permutations the total number accepted stays fixed. Balanced
+    # accuracy increases exactly with the number accepted on the diagonal.
+    def hit(order):
+        return sum((i, j) in accepted for i, j in enumerate(order)) >= hits
+
+    if n <= 9:
+        return sum(map(hit, permutations(range(n)))), factorial(n)
+    rng = Random(785)
+    return 1+sum(hit(rng.sample(range(n), n)) for _ in range(99999)), 100000
+
+
+def verify(label, sample, error, details):
+    names = list(sample)
+    ref, query = zip(*sample.values())
+    n = len(names)
+    assert n >= 4
+    ix = range(n)
+    diagonal = sorted(abs(a-b) for a, b in zip(ref, query))
+    negatives = []
+    rivals, names_right = [], []
+    accepted = set()
+    for i in ix:
+        ds = [abs(query[i]-a) for a in ref]
+        others = [j for j in ix if i != j]
+        accepted.update((i, j) for j in ix if ds[j] <= LIMIT)
+        negatives.extend(ds[j] for j in others)
+        # Select the difficult alternatives with reference measurements only.
+        nearest = min(abs(ref[i]-ref[j]) for j in others)
+        hard = [j for j in others if abs(ref[i]-ref[j]) == nearest]
+        rivals.append(fmean(ds[j] > LIMIT for j in hard))
+        best = [j for j in ix if ds[j] == min(ds)]
+        names_right.append((i in best)/len(best))
+        if details:
+            print("query", names[i], "own gap", ds[i], "other accepts",
+                  sum(ds[j] <= LIMIT for j in others), "nearest name", [names[j] for j in best],
+                  "rival gaps", {names[j]: ds[j] for j in hard})
+
+    def balance(omit=None):
+        m = n-int(omit is not None)
+        hits = sum(i == j and i != omit for i, j in accepted)
+        false = sum(i != j and omit not in (i, j) for i, j in accepted)
+        return (hits/m+1-false/(m*(m-1)))/2
+
+    hits = sum(d <= LIMIT for d in diagonal)
+    correct = sum(d > LIMIT for d in negatives)
+    deleted = [balance(i) for i in ix]
+    print(label, "same", hits, "/", n, "different", correct, "/", len(negatives),
+          "balanced", balance(), "nearest rival rejected", fmean(rivals),
+          "name credit", sum(names_right))
+    print("omit ID", min(deleted), max(deleted), "permutation tail", *tail(n, accepted, hits))
+
+    # At least ceil(.75*n) hits requires a cutoff at or above this order
+    # statistic. Raising the cutoff cannot increase specificity. Even let
+    # every true gap shrink and every false gap grow independently.
+    for e in (0, error):
+        k = max(0, diagonal[ceil(.75*n)-1]-e)
+        print("allowance", e, "optimistic fixed hits", sum(d-e <= LIMIT for d in diagonal),
+              "rejections", sum(d+e > LIMIT for d in negatives),
+              "min cutoff at 75% hits", k, "max rejections there", sum(d+e > k for d in negatives))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    early, pooled, repeated = dominica(args.root)
+    verify("pre-2014 to tag", early, 15, args.details)
+    verify("pooled to tag", pooled, 10, args.details)
+    verify("towed years", repeated, 20, args.details)
+    for label, cohort in zip(("NZ all", "NZ >=1 year"), kaikoura(args.root), strict=True):
+        verify(label, cohort, 1, args.details)
