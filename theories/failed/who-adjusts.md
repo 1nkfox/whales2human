@@ -124,4 +124,4 @@ Limits:
 
 ## Next test
 
-The lever must reach the late pause. On paired tags, each whale's codas come from the tag it wears, so the other whale's own calling rhythm can be measured on its own tag. Split late ends by whether the other whale's own rhythm made that end due. If the wearer still holds back after ends its partner's rhythm set, the partner did not time them to the wearer. [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) plans the own-tag design on the S19A pairs.
+The lever must reach the late pause. On paired tags, each whale's codas come from the tag it wears, so the other whale's own calling rhythm can be measured on its own tag. Split late ends by whether the other whale's own rhythm made that end due. If the wearer still holds back after ends its partner's rhythm set, the partner did not time them to the wearer. [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) planned the own-tag design on the S19A pairs; open PR [#979](https://github.com/DenisSergeevitch/whales2human/pull/979) found it can be built only on sw091a/b, so this needs new synchronised tags.
