@@ -185,7 +185,7 @@ def conditional(data, test, omit=None, shift=None, audit=None):
     elif audit is not None:
         features[8], features[11] = 18+2*audit, 19+2*audit
     if omit is not None:
-        features.remove(9+omit)
+        features.remove(19+2*audit if audit in range(4) and omit == 2 else 9+omit)
     if shift is not None:
         j, index = shift
         features[9+j] = index
