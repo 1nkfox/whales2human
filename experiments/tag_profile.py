@@ -15,6 +15,7 @@ CLICKS = "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2"
 LATTE = "764f42ccabc5e98badad5d228d0218704b97c6f7f75de16ca23ab0a7522da963"
 LAYER = "de556953517b2fc44c3dc3b46c4297f3cc283186f22e4580e07e38fea7776b2e"
 STARTS = {"10:13": (36780, 37680, 38040), "11:09": (40140, 37680, 38040)}
+PANEL = (-13.07, -14.46, -14.76)  # Negative SWSS minus LATTE medians, #344.
 SHIFTS = (0, -1800, 1800, -120, 120)
 SPANS = (("early", 40500, 55800), ("late", 56700, 78000))
 LABELS = "abc"
@@ -60,6 +61,22 @@ def clicks(path):
     return [{t: median(v) for t, v in pairs.items()} for pairs in table]
 
 
+def axis_check(raw, height):
+    ticks = re.findall(rb"250\.738 ([0-9.]+) m\n219\.398 \1 l\nS", raw)
+    ticks = [float(y) for y in ticks if float(y) > 1000]
+    labels = re.search(rb"\[\(-800\).*?\(0\)\]TJ", raw)
+    if len(ticks) != 5 or not labels or not ticks == sorted(ticks):
+        raise ValueError("depth ticks unavailable")
+    depth = [abs(int(v)) for v in re.findall(rb"\((-?\d+)\)", labels.group())]
+    if depth != [800, 600, 400, 200, 0]:
+        raise ValueError("different depth labels")
+    scale = 800/(1829.88-1029.55)
+    # The difference between two linear functions peaks at an endpoint.
+    residual = max(abs((1829.88-y)*scale-z) for y, z in zip(ticks, depth))
+    edge = height*scale/2
+    print(f"ticks {residual:.6f} m edge {edge:.6f} m combined {residual+edge:.6f} m")
+
+
 def profiles(path, layer_only):
     # Axis calibration and complete B grid from @vezmenov, #344.
     if layer_only:
@@ -74,10 +91,13 @@ def profiles(path, layer_only):
     # Consecutive filled rectangles form one plotted series.
     pattern = rb"(?:(?:[0-9.]+ ){4}re\nf\n)+"
     blocks = []
+    tallest = 0
     for match in re.finditer(pattern, raw):
         points = {}
         for line in match.group().splitlines()[::2]:
             left, bottom, width, height = map(float, line.split()[:4])
+            if len(blocks) < 3:
+                tallest = max(tallest, abs(height))
             if left in points:
                 raise ValueError("duplicate plotted column")
             points[left] = (1829.88 - bottom - height/2)*800/(1829.88 - 1029.55)
@@ -86,6 +106,7 @@ def profiles(path, layer_only):
     print("LATTE counts", sizes)
     if sizes != [13739, 13749, 13743, 6958, 7527, 7041]:
         raise ValueError("unexpected LATTE layers")
+    axis_check(raw, tallest)
     grid = sorted(blocks[1])
     if any(set(d).difference(grid) for d in blocks[:3]):
         raise ValueError("unmatched abscissa")
@@ -255,7 +276,7 @@ def offsets(delta, weights, sizes, nminutes):
     return np.array(out)
 
 
-def fit(train):
+def fit(train, panel=0):
     delta, w, _, _ = train
     depth = offsets(*train)
 
@@ -265,7 +286,8 @@ def fit(train):
 
     time = best(delta)
     joint = best(delta-depth)
-    return [(ZERO, 0), (ZERO, depth[ZERO]), (time, 0), (joint, depth[joint])]
+    return [(ZERO, 0), (ZERO, depth[ZERO]), (time, 0), (joint, depth[joint]),
+            (best(delta-panel), panel)]
 
 
 def evaluate(data, rules):
@@ -278,26 +300,29 @@ def numbers(values):
 
 
 def calibrate(rows, grid):
-    print("models: unchanged depth time joint")
+    print("models: unchanged depth time joint panel")
+    consistent = True
     passed = True
     for i, points in enumerate(rows):
         early, late = [residuals(i, points, grid, *s) for s in SPANS]
         train, test = weighted(early), weighted(late)
-        rules = fit(train)
+        rules = fit(train, PANEL[i])
         loss = evaluate(test, rules)
         print(PROFILES[i], "seconds,metres", *(f"{LAGS[j]},{z:.6f}" for j, z in rules))
         print("early", numbers(evaluate(train, rules)), "late", numbers(loss))
+        consistent &= loss[4] < min(loss[1:3]) and abs(loss[4]-loss[3]) <= 5
         if i == 1:
             passed &= min(loss[:2])-loss[2] >= 5
         for stage, data in (("refit", early), ("remove", late)):
             for b in sorted(set(data[0]//30)):
                 sample = weighted(data, b)
-                alt = fit(sample) if stage == "refit" else rules
+                alt = fit(sample, PANEL[i]) if stage == "refit" else rules
                 loss = evaluate(test if stage == "refit" else sample, alt)
                 print(PROFILES[i], stage, b, "time", LAGS[alt[2][0]], "joint", LAGS[alt[3][0]],
-                      "late", numbers(loss), "time gains", numbers(loss[:2]-loss[2]))
+                      "panel", LAGS[alt[4][0]], "late", numbers(loss), "time gains", numbers(loss[:2]-loss[2]))
                 if i == 1:
                     passed &= loss[2] < min(loss[:2])
+    print("panel consistency", "pass" if consistent else "fail")
     print("time alone on B", "pass" if passed else "fail")
 
 
