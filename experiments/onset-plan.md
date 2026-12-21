@@ -116,3 +116,50 @@ cross-role pulse pair (≤20 ms) involving either B coda and any A in
 the recording. Show loss contributions through 1 s after A, at older
 ages, and with no A in 5 s. Report the same diagnostics for development.
 The last screen is deliberately harsh and cannot certify two sources.
+
+## PR 543 follow-up · additional recordings
+
+Before scoring this extension I saw tag inventories, S19A focal IDs,
+other studies' summaries and the previous 635 + 216 scores. The
+question is whether the +.05455 bits on the three transfer dates
+persists on recording dates outside **both** original sets. The
+[launch rules](README.md#which-recordings-count) mark six S01 dates as
+spent by F04. Use them only for a frozen historical challenge. They
+are distinct recordings for this model, never a fresh holdout for the
+project. No model selection, extra fitting dates or tuning. S81A has
+the same deployment prefixes as S01 plus sw103a, hence no new day.
+
+- Preserve both fitted forecasts from 1907361a. Fit once on the same
+  seven dates (635 returns) per delay setting. No changes to the
+  predictors, 100 ms clock, (1,10] s target, credit and collision
+  screens, within-return rotations or equal-date log score. The
+  separate 200 ms shortcut remains retired.
+- Use the existing [T-131](continuation.py) views 091b, 097a, 100b,
+  115b, 133b, 134a. Screen all nine views of these six days before
+  selecting. Do not substitute if one lacks B. As sensitivity only,
+  replace b with a on all three paired days together. Never combine
+  views. Compare available S19A focal IDNs to the training wearers.
+  Unlabelled or repeated recipients limit independence. Show the
+  subset with known wearer IDs absent from training as a diagnostic.
+- Require the prior transfer standard (at least .01 bits saved,
+  improvements on at least two thirds of dates, at least 975/999
+  rotation wins and ≥10 returns on each of six dates). Report all
+  days including zeros, and average all nonempty days even below ten.
+  A nonpositive mean contradicts the direction on the scored sample.
+  Inadequate coverage leaves the full check inconclusive regardless.
+  Report 100 ms delay, each date deletion, individual misses and the
+  share of intervals with any usable A age. If A is absent, refitting
+  common slopes can still move a prediction.
+- Keep the 8 July 2023 S05 recording separate. It has no verified
+  wearer. As a negative control score the same frozen forecasts
+  treating label 1 as B. Reconstruct this assignment from whether
+  any earlier call is still active, including touching endpoints
+  and breaking start ties by row, per [#159](../theories/failed/third-click.md).
+  Use all 17 segments as one recording date. A gain reproducible from
+  timing alone cannot establish tracking of a second whale. Never
+  pool this with the tag dates. No outcome from this diagnostic can
+  rescue a prediction.
+- Rebuild selections or scores independently and preserve the original
+  command and output. Run the new replay with
+  `python3 -I experiments/onset.py D --challenge --details` using the
+  pinned CSVs in the [source ledger](../SOURCES.md).
