@@ -257,3 +257,32 @@ after observing this. No changes to selection, scores or thresholds.
    This can expose a conflict but cannot prove a direct path.
 2. As a sensitivity only, substitute just these two earlier peaks.
    Keep the four-candidate sensitivity and primary results.
+
+## Could one train mask the other?
+
+On the first disputed row the stronger peak on A2 is about 902 ms
+after A's last pulse there. The preceding gap on A1 was about 900 ms.
+One possible explanation is A's next click, close enough on A2 for
+the detector to suppress B. The support checks above substituted
+an alternative **without** rerunning the original track assignment.
+
+Test this retrospectively on all four development alternatives.
+No reserve test. Use the four candidate triples already reported by
+`--details` and locate the stronger peak within ±25 ms as before.
+
+- Run the original tracker. Does that stronger peak belong to the
+  next extension of A's exact four-pulse history? Report deviations
+  from A's previous two arrival delays and A's three-gap median.
+  Require both delay changes ≤3 ms as in #70. Also report how far
+  the pulses are apart on each sensor. If the other pulse cannot be
+  assigned to A, leave its origin open.
+- Where the weaker peak clears the original 2.8 times background
+  threshold, reinstate that peak alone. Keep the stronger peak
+  and every other detection. Rerun from the start of the excerpt.
+  Require an identical history through the decision. Does B's first
+  subsequent extension use the candidate triple exactly? Does A's
+  next extension change? A case failing these checks cannot show
+  simple suppression by A. Show any lower-threshold case separately.
+
+This diagnoses the detector on selected examples. Never adjust a
+prediction or substitute a new headline score.
