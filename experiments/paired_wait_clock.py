@@ -60,6 +60,8 @@ def run(root, mode):
         return
     gap = 1123 if mode == "alternate" else 1127
     samples = (0, 281, 563, 845, 1127) if mode == "check" else range(gap+1)
+    # All lookbacks on 091a follow the break reported in the revised #429.
+    assert min(known[r.origin].marks[-1] + r.h * base["Q"] for r in reference) > 6437 * base["S"]
     for x in [None, *samples]:
         delta = {A:0, B:0} if x is None else {A:x, B:x-gap}
         days[april] = [shift(row, known, levels, delta) for row in reference]

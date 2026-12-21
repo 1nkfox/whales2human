@@ -29,7 +29,7 @@ Keep both recordings together.
 * Adding the warning helped either model on average. With both
   models warned, the two-tag forecast was already behind.
 * Redistributing training weight by date alone also changed the
-  winner. On the candidate April pressure clocks the two-tag
+  winner. Under deliberate April pressure shifts the two-tag
   forecast already lost on average before reweighting.
 
 These are reused dates selected for eventual marked returns. The test

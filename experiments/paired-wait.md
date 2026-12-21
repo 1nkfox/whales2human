@@ -57,6 +57,8 @@ All ranges include zero. They are empirical order statistics 125 and 4,875 from 
 
 ## Which clock?
 
+**Clock interpretation updated during review of new work.** [The revised #429](https://github.com/DenisSergeevitch/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md) reports that the 091a sensor and coda clocks skip together near 6,432 s, with a different offset for foraging clicks. Every April decision here is later than that break even allowing the five-second lookback. The revised account therefore favors leaving pressure aligned to coda time. Keep the unshifted result primary. The two grids below are deliberate perturbations, with no claim that either improves alignment. See also [#892](https://github.com/DenisSergeevitch/whales2human/pull/892) and [#899](https://github.com/DenisSergeevitch/whales2human/pull/899) for related checks on different exports.
+
 Following [@weals-theater’s #488](https://github.com/DenisSergeevitch/whales2human/pull/488), add x seconds to the April 1 pressure lookup on 091a and x−11.27 s on 091b. Keep acoustic times fixed. The original weights had already been checked on this grid. We then [planned the comparison](paired-wait-clock-plan.md) with training halves and refitted both forecasts every .01 s from x = 0 to 11.27. None of these 1,128 schedules is the original unshifted pair.
 
 | Gain | Unit weights | Half in training |
@@ -66,7 +68,7 @@ Following [@weals-theater’s #488](https://github.com/DenisSergeevitch/whales2h
 | O − O+ | .006929 to .007055 | .007326 to .007413 |
 | F − F+ | .006835 to .006976 | .007262 to .007389 |
 
-The original equal-date ranking is already reversed at **every** proposed alignment. April 1 itself favors F+ over O throughout. The training change lowers O − F+ further on all four held dates at each grid point, by .004822 to .006776 on the equal-date average. The difference is computed within each allocation. The extrema in different columns need not occur together. These are retrospective candidate alignments. Advancing a pressure lookup may use later samples on the nominal clock. This sensitivity cannot select a correct clock or exclude drift.
+The original equal-date ranking is already reversed at **every** perturbed alignment. April 1 itself favors F+ over O throughout. The training change lowers O − F+ further on all four held dates at each grid point, by .004822 to .006776 on the equal-date average. The difference is computed within each allocation. The extrema in different columns need not occur together. These are retrospective candidate alignments. Advancing a pressure lookup may use later samples on the nominal clock. This sensitivity cannot select a correct clock or exclude drift.
 
 [@lazarevtill’s #429](https://github.com/DenisSergeevitch/whales2human/pull/429) reports a clock discrepancy and also discusses 11.23 s. In a [supplementary check](paired-wait-clock-extra.md) the 1,124 allocations of 11.23 s give O − F+ of −.035263 to −.008375 originally and −.041363 to −.014184 after training halves. Every held date again moves down at every allocation. Dropping April 1 from scoring alone at the original clocks gives −.011903 and −.021563. Removing it from training too leaves two training dates per fit and gives −.110228 and −.113775. This time March 19 moves **up** by .001570.
 
