@@ -4229,3 +4229,20 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Study T-723 rejected rhythm
+
+[T-723](../theories/failed/rejected-rhythm.md) · [Plan](rejected-rhythm-plan.md)
+
+Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
+Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/rejected_rhythm.py "$D/newCoverage/S82R/Results.xlsx" --details
+```
+
+Expect 71 matches on 20 target dates. Shape gets 26 rejected
+neighbours vs 15 by duration. Shuffle p = 0.8095. Exact count
+18,903/23,625. Detail lines list date, target key, shape and duration
+keys, then their rejection flags. None means no candidate in range.
