@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Own-cycle shortage
 
-[T-PRNUM](../theories/current/own-cycle.md) follows the
+[T-465](../theories/current/own-cycle.md) follows the
 [frozen plan](own-cycle-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
 `Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)

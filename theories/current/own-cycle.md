@@ -1,4 +1,4 @@
-# T-PRNUM · Does the reply shortage survive the wearer's own calling cycle?
+# T-465 · Does the reply shortage survive the wearer's own calling cycle?
 
 Status: **supported on reused recordings (exploratory), small effect.** This is an open
 question, not a discovery.
@@ -21,7 +21,7 @@ alone cannot show who adjusts: another whale could equally time its codas to end
 wearer is about to stay quiet. The gain as a forecast is tiny: **+0.0014 nats per start**
 on held-out dates, positive on 7 of 12 scored dates.
 
-@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+@Takexito · [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) ·
 [plan, frozen before scoring](../../experiments/own-cycle-plan.md) ·
 [scorer](../../experiments/own_cycle.py) · [independent checker](../../experiments/own_cycle_check.py) ·
 [how to reproduce](../../experiments/README.md#own-cycle-shortage). Parent:
