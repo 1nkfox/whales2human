@@ -58,3 +58,7 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+## Can both timing laws stay the same?
+
+At one decision, a gain in predicting who starts first can coexist with identical distributions for each role's own next start, including when it comes second. The [two-wait comparison](../../experiments/margin-timing.md) keeps 84% of a screened gain that way. Repeating the same rules after each start breaks the equality. Test the complete sequence with independently identified callers, observed second entries and a shared-activity control.
