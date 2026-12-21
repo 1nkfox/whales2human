@@ -125,3 +125,16 @@ one of those rows. The first cut follows #333. The second tests a wider
 margin. Neither can certify when the fault started. Keep the full-mask
 result even if it disagrees with both. Run scorer and checker with
 `--third-tag 255b` then `--third-tag 255c`, keeping details separate.
+
+### After scoring the additional pairs
+
+[Plan](https://github.com/storozhukkk/whales2human/commit/4b49f7a24cc8dd8d8a13b197719ea0d555015bd1)
+and [frozen implementation](https://github.com/storozhukkk/whales2human/commit/02c61c7801fc2417d445e3c0e276d6a8580c9c2f).
+The b/d gain of .009451 (29 cases) changed sign at both caller
+offsets. The c/d gain was −.016251 (16 cases). Both are inconclusive.
+After scoring I inspected contiguous runs. Dropping 255b rows
+42006–42008 left +.000575. Report the full leave-one-run-out range
+per pair. Also check each ±20 s shift on 255d alone in both roles,
+leaving training clocks fixed. This separates a shift on one instrument
+from the original perturbation that moved every caller and refitted
+the models. Neither diagnostic changes the verdict.
