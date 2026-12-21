@@ -236,3 +236,20 @@ CSVs above. Freeze the scorer first. Cross-check the choices separately.
 Only test the original next-turn rule on 5R1 if ≥3 dates have incoming
 5R1s and the required historical same-REC wearer profiles. Otherwise
 report that support limit before any turn scores.
+
+### After the 5R1 run at eeaa8363
+
+Spacing named 2/4 returns (3/4 forced), rejected 1/1 real outsider
+and gave 2/4 false names after removal. Duration gave 1/4, 0/1
+and 3/4. Both tags chose 5560 across 13 matched calls. Two tag-only
+returns favored both combined ranks and pulses alone. No next-turn
+date passed the prerequisite. Preserve these results.
+
+**Post hoc challenge.** Matching receivers on gaps might guarantee
+the same label. Holding the historical library fixed, can any gaps
+inside the matching tolerance reverse the focal decision? Check the
+whole allowed box of mean log gaps, for the 13 links and the seven
+tighter ones. Also drop each historical date in turn and rebuild the
+library and radius. Count lost support separately. Check the effect
+of weighting each excerpt equally on the five tag queries. These
+checks cannot turn one deployment into independent evidence.
