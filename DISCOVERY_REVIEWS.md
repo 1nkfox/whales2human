@@ -212,4 +212,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#217](https://github.com/DenisSergeevitch/whales2human/pull/217). The [second-click forecast](theories/failed/return-at-two.md) slightly increased error on seven dates considered together and on one separate deployment. No discovery changed.*
 
+*Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
+
+*Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
+
 *Reviewed 2026-12-20 in [#219](https://github.com/DenisSergeevitch/whales2human/pull/219). No discovery changed. The [T-219 reverse pace test](theories/failed/reverse-pace.md) found that the tag wearer's recent calling pace did not help forecast when another whale would call next. After the review's end check removed one case whose previous coda was still open, the gain was +0.0002 in squared log error on 562 events, positive on 2/6 dates, and 886/1,000 shuffles matched it. The small gain rests on two 2014 dates (36 events), and the wearer's not-yet-heard future pace did better (scored version: +0.002, 809/1,000).*

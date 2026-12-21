@@ -1644,6 +1644,46 @@ minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
 
+## First voice
+
+[Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment).
+From the repository root with Python 3.14.8 and D set to an empty
+external directory. Leave both source files and logs there.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/first_voice.py "$D" > "$D/dev.log"
+"$P" -I experiments/first_voice.py "$D" --later > "$D/later.log"
+"$P" -I experiments/first_voice_check.py "$D" "$D/dev.log" "$D/later.log"
+"$P" -I experiments/first_voice.py "$D" --audit-clocks
+curl -fLsS --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/sperm-whale-dialogues.csv"
+"$P" -I experiments/first_voice_gaps.py "$D"
+"$P" -I experiments/first_voice.py "$D" --recover > "$D/positive.log"
+"$P" -I experiments/first_voice.py "$D" --recover --later > "$D/positive-later.log"
+"$P" -I experiments/first_voice_check.py "$D" "$D/positive.log" "$D/positive-later.log" --recover
+grep -v '^trial ' "$D/dev.log" "$D/later.log"
+```
+
+Expect 184 known and five unknown development cases in the original
+audit. Main decisions give 45 development and 13 later. Trial rows
+give date, CSV lines for A, W and C, different flag, target line
+(zero for no marked start with later follow-up) and timing forecast.
+The three errors compare timing, adjusted and opposite. The second
+reader gives hits and totals for similar then different, date-adjusted
+difference and six errors for timing, adjustment, always subtract,
+always add, .5 and .5 with adjustment. It verifies all 58 first
+choices and checks that line 396 excludes its whole recording.
+The optional positive-gap sensitivity also needs S01 dialogues.
+Expect 3,930 count-complete rows and a second check of 83 and 16
+predictions. All source line numbers count the header as one.
+
 ## Calf stay
 
 [Plan](calf-stay-plan.md) · [Results](../theories/current/calf-stay.md)
@@ -4008,6 +4048,27 @@ python3 -I experiments/next_role_recount.py "$D/S01.csv" "$D/S19A.csv" --diagnos
 The first two commands after downloading score the next role. Expect history → cue Brier .230754 → .231428 over 1,384 cases, and .262224 → .264149 on 44 more. Eighty forecasts can be scored on both recorders, with 74 agreeing B targets. The primary program prints each tag, current A, prior A, latest B and successor lines, outcome, cue sign, clean flag, rotated sign, count/history/cue probabilities and gain. The independent check prints the same locators, outcome and sign followed by the pace sign, clean flag, history and cue probabilities and gain. See the report for exclusions and date deletion.
 
 The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
+
+## Fixed starts
+
+[T-294](../theories/failed/fixed-starts.md) holds the timing of every
+start fixed while varying coda lengths. Use Python 3.12.16 with
+the standard library and the [S01](../SOURCES.md#s01-dominica-dialogues)
+file from [Start with one file](#start-with-one-file).
+
+```sh
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --check
+python3 -I experiments/fixed_starts.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 290,922 legal permutations in the 148 small groups. Each
+`anchor` line gives REC, original line including header, observed,
+expected, minimum and maximum after counts. Summary columns give
+view, anchors, variable after counts, after observed and expected,
+then inside observed and expected. Of 2,491 anchors, 531 can change
+their after count. The equal-date result is 9.049374 vs 9.365735
+per 100 (lower tail .2268). See the [plan](fixed-starts-plan.md)
+and [post hoc checks](fixed-starts-checks.md).
 ## Reverse pace
 
 [T-219](../theories/failed/reverse-pace.md) asks whether another voice's next coda-to-coda period follows the tag wearer's latest period. It uses only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at `$D/S01/sperm-whale-dialogues.csv`. The script checks SHA-256 against [inputs.sha256](inputs.sha256) and uses only the Python standard library. It involves no manual decisions. The [plan](reverse-pace-plan.md) fixes the tags, duplicate rule, eligibility, features and criteria. From the repository root:
