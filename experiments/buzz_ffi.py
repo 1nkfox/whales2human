@@ -152,7 +152,9 @@ def measure(x, y, t, gap, row):
               path.max()-path[-1], sign*(y[h]-y[i]), x[g+path.argmax()]-t)
     pre = y[c]-y[a]
     ok = pre*sign >= 20 and sign*(y[c]-y[b]) >= 3 and max(sign*(y[b:c+1]-y[c])) <= 2
-    return r, abs((y[c]-y[b])/pre) if ok else None, abs(r.recent/r.last), [abs(r.recent/r.last), sign*(y[c]-y[b])/10, sign*pre/100]
+    fraction = abs(r.recent/r.last)
+    extra = [fraction, sign*(y[c]-y[b])/10, sign*pre/100]
+    return r, abs((y[c]-y[b])/pre) if ok else None, fraction, extra
 
 
 def analyze(tracks, frames, curves, gap, black, offset, details):
@@ -203,19 +205,32 @@ def analyze(tracks, frames, curves, gap, black, offset, details):
     return pd.DataFrame(eligible)
 
 
-def predict(data, prior, details=False):
+def split(data, prior, own_only):
+    if own_only:
+        data = data.assign(both=data.own)
     use = data[data.pre] if prior else data
     modern = use[use.pair.isin(["241", "244", "255", "259"])]
     early = use[~use.index.isin(modern.index)]
-    parts = [level.forecast(modern[modern.pair != name], part)
-             for name, part in modern.groupby("pair")]
-    for label, out in (("2019", pd.concat(parts)), ("2017", level.forecast(modern, early))):
-        print("test", label, "prior", prior)
+    for name, part in modern.groupby("pair"):
+        yield modern[modern.pair != name], part
+    yield modern, early
+
+
+def predict(data, prior, details=False, own_only=False):
+    parts = [level.forecast(train, test) for train, test in split(data, prior, own_only)]
+    for label, out in (("2019", pd.concat(parts[:-1])), ("2017", parts[-1])):
+        print("test", label, "prior", prior, "own only", own_only)
         for name, g in out.groupby("pair"):
             level.summary(name, g)
             level.summary("drop "+name, out[out.pair != name])
         level.summary("score", out)
         level.rotate(out)
+        # After seeing the answer, set z=y. The resulting log loss is
+        # no larger than for either possible label or no update.
+        best = out.base + level.WEIGHT*(out.y-out.q)
+        bound = np.logaddexp(0, best)-best*out.y
+        print("hindsight bound", round(level.weights(out) @ bound, 8),
+              "own misses", ((out.B_only >= .5) != out.y).sum())
         if details:
             print(out.to_csv(index=False), end="")
 
@@ -242,3 +257,4 @@ if __name__ == "__main__":
             whole = pd.concat([recent, older], ignore_index=True)
             for prior in (False, True):
                 predict(whole, prior, details)
+                predict(whole, prior, details, True)
