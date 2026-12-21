@@ -424,17 +424,59 @@ def self_test():
     return ok
 
 
+# ---------------------------------------------------------------- post hoc (after scoring)
+
+def posthoc_track(D):
+    """POST HOC, descriptive. The relational label cannot say which coda of a two-source pair
+    is the wearer. Here the wearer's direction is anchored on the annotators' majority: the
+    median delay of the other wearer-labelled (Focal 1) measured codas of the same REC within
+    +-60 s, excluding the coda itself. A coda is 'on the wearer track' if within 3 us of it.
+    This uses table roles, so it is not annotation-free and does not change any verdict."""
+    codas = load_rows(Path(D) / S19A_NAME)
+    clusters(codas)
+    stats = {k: 0 for k in ("clicks", "edge", "collision", "clipped", "weak", "low_corr", "accepted")}
+    measure(codas, Path(D) / "S07", stats)
+    W = [c for c in codas if c["role"] == "W" and c["delay"] is not None and c["line"] in STEREO_LINES]
+
+    def track(x):
+        v = [w["delay"] for w in W if w is not x and w["rec"] == x["rec"] and abs(w["start"] - x["start"]) <= 60]
+        return float(np.median(v)) if len(v) >= 3 else None
+
+    def on(x):
+        t = track(x)
+        if t is None or x["delay"] is None:
+            return None
+        return abs(x["delay"] - t) <= 3.0
+
+    print("POST HOC wearer track (annotator-majority anchor, 3 us)")
+    for effect in ("J737", "J548"):
+        kp = key_pairs(codas, effect)
+        tg, cues = targets(codas, effect)
+        keyset = {b["line"] for b, _, _ in kp}
+        for name, group in (("key targets", [b for b, _, _ in kp]), ("other targets", [b for b in tg if b["line"] not in keyset]),
+                            ("key cues", [c for _, c, _ in kp])):
+            v = [on(x) for x in group]
+            v = [x for x in v if x is not None]
+            print(f"  {effect} {name}: on track {sum(v)}/{len(v)}")
+        both = [(b["line"], c["line"]) for b, c, k in kp if on(b) and on(c)]
+        print(f"  {effect} key pairs with both codas on the wearer track: {both}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("D", nargs="?")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--draws", type=int, default=999)
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--posthoc-track", action="store_true", help="post hoc wearer-track description")
     a = ap.parse_args()
     if a.self_test:
         sys.exit(0 if self_test() else 1)
     if not a.D:
         ap.error("data folder required")
+    if a.posthoc_track:
+        posthoc_track(a.D)
+        return
     run(a.D, a.draws, a.details)
 
 
