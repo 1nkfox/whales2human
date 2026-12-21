@@ -16,6 +16,19 @@ On the 2018 [S04](../../SOURCES.md#s04-may-recordings) tags of Gubnitsky et al.,
 
 @siriusfreak's exploratory count in that review found 41–42 unmarked 3–15-click groups. Of these, 8 ended 0–2 s before a wearer coda and 3 ended 2–4 s before one. Adding all of them gave 0.73 (0.44–1.00). The maintainer asked us to record this as an untested alternative. Those numbers were known before our plan.
 
+**Overlap with our own open PR [#888](https://github.com/DenisSergeevitch/whales2human/pull/888).** Its Arm A had already searched the same audio with almost the same rule: a threshold at the 10th percentile of annotated non-wearer clicks, and 3–15 picks within 3 s. It added the groups to T-738's model:
+
+- 39 faint groups, 8 of which passed its echo and repertoire screens;
+- HR 0.676 with those 8, and 0.76 with all 39 (p 0.030).
+
+We missed this when writing the plan, which does not list it. T-997 differs in three ways:
+
+- it scores T-124's statistic, which the #404 reviewers questioned;
+- it classes groups by echo, buzz and slow-train rules instead of a repertoire screen;
+- it measures recovery by injection.
+
+Its T-738 secondary (0.736 with 36 possible codas) agrees with #888's 0.76.
+
 ## What we did
 
 The plan was fixed before any of our candidates existed.
@@ -117,7 +130,7 @@ sw140b's threshold is 15 times sw140a_Coda_15's (0.0697 against 0.0046), so fain
 ## Checks
 
 - **Order of work.**
-  - Before the plan, we knew @siriusfreak's 41–42 groups and their O/E 0.73 (0.44–1.00). A short facts script had printed the annotated non-wearer interval distribution and each clip's annotated non-wearer click levels.
+  - Before the plan, we knew @siriusfreak's 41–42 groups and their O/E 0.73 (0.44–1.00). Our own #888 Arm A (above) had also been run, but the plan omits it. A short facts script had printed the annotated non-wearer interval distribution and each clip's annotated non-wearer click levels.
   - The [plan](https://github.com/lemonleks/whales2human/commit/ccc17abf) was pushed at 17:46 UTC on 21 December, before any of our candidates existed.
   - Both scripts were written after that push. omp wrote the scorer, reusing T-404's functions, and a separate agent wrote the check in parallel. The [gate and readings](https://github.com/lemonleks/whales2human/commit/bdbd6320) followed at 17:53 UTC.
   - The gate computes positions in memory but printed none. No position or ratio was printed or inspected before scoring.
