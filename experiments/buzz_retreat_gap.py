@@ -76,6 +76,10 @@ def norway(folder):
         row = dict(group=case['group'], A=a, B=b, cue=cue.row, decision=b0.row,
                    mark=int(cue.mark), R=r, prior=P['movement'](plots, case),
                    p=float(case['p']), updated=float(case['updated_p']))
+        bins = [v for v in tags[a] if b0.tick-600 < v.tick < b1.tick]
+        row['baseline_A'] = int(sum(
+            min(v.tick+600, b1.tick)-max(v.tick, b0.tick)
+            for v in bins if v.baseline) == 600)
         def gaps(depth):
             if depth is None:
                 return np.nan, np.nan
@@ -87,6 +91,8 @@ def norway(folder):
             if not shift:
                 # A depth perturbation of 5 m at each end changes g or h by at most 10.
                 row['strict'] = classify(r, row['g'], row['h']) if depths is not None else ''
+                row['start_side'] = s*(b0.depth-depths[0]) if depths is not None else np.nan
+                row['end_side'] = s*(b1.depth-depths[1]) if depths is not None else np.nan
         row['g_minute'], row['h_minute'] = gaps(two_times(*coarse[a], t, 60.001))
         results.append(row)
     if len(results) != 128 or sum(v['R'] for v in results) != 21:
@@ -127,6 +133,47 @@ def scores(rows):
         print('omit', omit, 'covered losses', avg(covered), 'full bounds', avg(bounds))
 
 
+def allowed(v, strict, perturb, mask):
+    if not v['R']:
+        return [0]
+    if mask and not v['baseline_A']:
+        return [0, 1]
+    result = set()
+    for suffix in ('', '_early', '_late') if perturb else ('',):
+        g, h = v['g'+suffix], v['h'+suffix]
+        if not np.isfinite(g):
+            return [0, 1]
+        radius = 10 if perturb else 0
+        # Outer bound. g and h share the same A endpoints.
+        if g-radius < 10 or (strict and h+radius >= 10):
+            result.add(0)
+        if g+radius >= 10 and (not strict or h-radius < 10):
+            result.add(1)
+    return sorted(result)
+
+
+def challenge(rows):
+    groups = sorted({v['group'] for v in rows})
+    for strict in (True, False):
+        for perturb, mask in [(False, False), (True, False), (True, True)]:
+            summary = np.zeros(3)
+            lower = upper = 0
+            for day in groups:
+                sample = [v for v in rows if v['group'] == day]
+                for v in sample:
+                    options = allowed(v, strict, perturb, mask)
+                    lower += min(options)
+                    upper += max(options)
+                    p, q = v['p'], v['updated']
+                    diff = np.log(q/(1-q))-np.log(p/(1-p))
+                    # Saved log loss and derivative at zero are affine in the label.
+                    saved = [np.log((1-q)/(1-p)) + y*diff for y in options]
+                    slope = max((y-p)*diff/M['CUE_WEIGHT'] for y in options)
+                    summary += np.array([min(saved), max(saved), slope])/len(sample)/len(groups)
+            print('strict, perturb, mask', strict, perturb, mask,
+                  'possible count', lower, upper, 'gain bounds, max slope', summary)
+
+
 def check_plots(rows):
     summarize(rows, 'Norway')
     summarize(rows, 'omit', omit=True)
@@ -149,6 +196,7 @@ def check_plots(rows):
                   *(round(v[k], 2) for k in ('g', 'h', 'g_early', 'g_late', 'g_minute', 'prior')))
     print('R with g <= 0 even allowing 5 m each end', sum(v['R'] and v['g'] <= -10 for v in rows))
     scores(rows)
+    challenge(rows)
 
 
 def dominica(folder):

@@ -83,3 +83,25 @@ the stationary-B condition. These challenges follow the result.
   direction. Check both the three time offsets with depth allowance
   and whether B was already on the opposite side of A at t or t+60.
   No new acoustic fitting or exposure inference.
+
+## Can an incorrect event rate explain the negative score?
+
+After confirming the negative bounds, one concern remains. Both
+predictions were trained on the original outcome. The strict event is
+rarer. Test where the forecasts place their odds within a date while
+removing any common intercept per date and model. This diagnostic
+conditions retrospectively on the number of strict events per date.
+It is not a forecast available at t or a test of exchangeability.
+
+For each assignment of the nine missing R, score the subset of event
+minutes under each model, conditional on its size within each date.
+Give each subset weight equal to the product of its forecast odds.
+Normalize over subsets of the same size, divide negative log score
+by all decisions on that date and average the four dates equally.
+Zero-event dates have one possible subset and contribute zero.
+Repeat with the conservative timing and depth allowances. Keep
+the original coefficient, compare with zero saving, report extrema
+and check with a second implementation. If signs differ among
+completions, a within-date ranking advantage is unresolved. Report
+the maximum strict event count against the original 20-event
+minimum separately. No significance claim from dependent minutes.
