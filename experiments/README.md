@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Galapagos grid audit
+
+[T-626 plan](grid-trace-plan.md) · [Report](../theories/current/grid-trace.md).
+Retrieve [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Use `$D/S02/pacific_coda_data.csv` and
+`$D/S03/codasp.galapagos.20260423.csv` outside the repository.
+Both programs verify the input digests. Use Python 3.11+ and NumPy
+(tested on 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/grid_trace.py "$D" --details "$D/grid.tsv"
+python3 -IS experiments/grid_trace_check.py "$D" "$D/grid.tsv"
+```
+
+Expect 5,149 pairs, 336 recent queries and accuracy .646960 with
+20 ms bins. The checker recomputes .636125 on the finer matching
+and compares all 523 primary and finer-match query scores.
