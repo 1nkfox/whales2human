@@ -1,264 +1,229 @@
-"""T-218. Fix the timeline and exchange labels between comparable overlap groups."""
-import csv
-import hashlib
-import sys
-import random
-from fractions import Fraction
+"""T-294. Exchange durations on each local track without moving any start."""
+import argparse
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
+import csv
+from decimal import Decimal
+from fractions import Fraction
+from hashlib import sha256
+from itertools import permutations
+from math import lcm
 from pathlib import Path
+from random import Random
+from statistics import mean
 from typing import NamedTuple
 
-import xlrd
+S = 10**9
+VIEWS = "106a 114b 119a 061b 078a 085a 090a".split()
+DIGEST = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 
 
-class Call(NamedTuple):
-    row: int
+class Mark(NamedTuple):
+    t: int
+    line: int
     role: int
-    start: float
-    end: float
+    d: int
+    clicks: int
 
 
-def checked(path, digest):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-        raise ValueError(f"Unexpected file: {path.name}")
-    return path
+def ns(x):
+    return round(Decimal(x) * S)
 
 
-# Same S19A and S04 reader as #213, retained for standalone replay.
-def read(root):
-    groups = defaultdict(list)
-    src = checked(root/"roles.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
-    with src.open(encoding="utf8", newline="") as f:
-        for i, r in enumerate(csv.DictReader(f), 2):
-            if r["Tag"] != "sw103a":
+def read(path):
+    if sha256(path.read_bytes()).hexdigest() != DIGEST:
+        raise ValueError("Expected the pinned S01 dialogue table")
+    records = defaultdict(list)
+    with path.open(newline="") as f:
+        for line, r in enumerate(csv.DictReader(f), 2):
+            if r["REC"][2:6] in VIEWS:
+                gaps = [ns(r[f"ICI{i}"]) for i in range(1, 29)]
+                d = sum(x for x in gaps if x > 0)
+                records[r["REC"]].append(Mark(ns(r["TsTo"]), line, int(r["Whale"]),
+                                               d, int(r["nClicks"])))
+    return {k: sorted(v) for k, v in sorted(records.items())}
+
+
+def groups(records, mode, counts):
+    for rec, marks in records.items():
+        if mode == "multiclick":
+            counts["single"] += sum(m.clicks == 1 for m in marks)
+            marks = [m for m in marks if m.clicks > 1]
+        if mode == "guard":
+            near = {m for a, b in zip(marks, marks[1:]) if b.t-a.t <= S//10 for m in (a, b)}
+            counts["near"] += len(near)
+            marks = [m for m in marks if m not in near]
+        bouts = []
+        for m in marks:
+            if not bouts or m.t - bouts[-1][-1].t > 30*S:
+                bouts.append([])
+            bouts[-1].append(m)
+        for bout in bouts:
+            end = max(m.t + m.d for m in bout)
+            limit, cap = {}, {}
+            for m in reversed(bout):
+                cap[m] = limit.get(m.role, end) - m.t
+                limit[m.role] = m.t
+            if any(m.d > cap[m] for m in bout):
+                counts["omitted"] += len(bout)
                 continue
-            start = float(r["TsTo"])
-            duration = sum(float(r[f"ICI{j}"]) for j in range(1, int(r["nClicks"])))
-            if duration:
-                groups["20160412", r["REC"]].append(
-                    Call(i, int(r["Whale"]), start, start+duration))
-            else:
-                print("no duration", i)
-    for line in Path(__file__).with_name("inputs.sha256").read_text().splitlines():
-        digest, name = line.split()
-        if not name.startswith("S04/"):
+            counts["bouts"] += 1
+            tracks = defaultdict(list)
+            for m in bout:
+                tracks[m.role, m.clicks if mode == "clicks" else 0].append(m)
+            for (role, _), track in tracks.items():
+                # Keep the same-role cap even when splitting donors by click count.
+                others = [m.t for m in marks if m.role != role]
+                yield rec, sorted(track, key=lambda m: (cap[m], m.line)), cap, end, others
+
+
+def assignments(track, cap, end, others, mode):
+    """Yield a slot's newly eligible donors, scores and exact marginal probabilities."""
+    lengths = sorted(m.d for m in track)
+    remaining = []
+    for i, m in enumerate(track):
+        old = len(remaining)
+        stop = bisect_right(lengths, cap[m])
+        remaining.extend([Fraction(1)] * (stop-old))
+        # Every donor chosen earlier fits this slot. Exactly stop-i are still free.
+        assert stop > i
+        probs = [p/(stop-i) for p in remaining]
+        assert sum(probs) == 1
+        remaining = [p-q for p, q in zip(remaining, probs)]
+        score = mode != "room" or m.t + 2*lengths[-1] <= end
+        after, inside = [], []
+        for d in lengths[:stop]:
+            edge = bisect_left(others, m.t+d)
+            after.append(bisect_left(others, m.t+2*d)-edge if score else 0)
+            inside.append(max(0, edge-bisect_right(others, m.t)) if score else 0)
+        yield m, range(old, stop), probs, after, inside, lengths.index(m.d), score
+
+
+def audit(records):
+    """Check all small blocks and the two legal swaps in the report."""
+    groups_checked = tried = legal = 0
+    examples = []
+    closest = []
+    for rec, track, cap, end, others in groups(records, "main", Counter()):
+        for m in track:
+            closest.extend((abs(dt), dt, m.line) for t in others
+                           if abs(dt := t - m.t - m.d) < S//1000)
+        lines = {m.line: m for m in track}
+        for a, b in [(1185, 929), (384, 330)]:
+            if a in lines:
+                x, y = lines[a], lines[b]
+                assert y.d <= cap[x] and x.d <= cap[y]
+                scores = [sum(d <= t-x.t < 2*d for t in others) for d in (x.d, y.d)]
+                examples.append((a, b, *scores))
+        if len(track) > 8:
             continue
-        path = checked(root/name, digest)
-        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
-        if set(sheet.col_values(1)[1:]) != {0, 1}:
-            print("roles", path.stem, sheet.nrows-1)
-            continue
-        day = "20180520" if path.stem.startswith("sw140") else "20180523"
-        for i in range(1, sheet.nrows):
-            row = sheet.row_values(i)
-            clicks = [float(x) for x in row[4:] if x != ""]
-            if len(clicks) >= 2:
-                groups[day, path.stem].append(Call(i+1, int(row[1]), clicks[0], clicks[-1]))
-            else:
-                print("short", path.stem, i+1)
-    return groups
+        groups_checked += 1
+        sizes = sorted(m.d for m in track)
+        observed = [Counter() for m in track]
+        count = 0
+        for order in permutations(range(len(track))):
+            tried += 1
+            if all(sizes[j] <= cap[m] for m, j in zip(track, order)):
+                count += 1
+                for i, j in enumerate(order):
+                    observed[i][j] += 1
+        legal += count
+        for i, (_, _, probs, *_) in enumerate(assignments(track, cap, end, others, "main")):
+            assert sum(observed[i].values()) == count > 0
+            assert all(observed[i][j] == p*count for j, p in enumerate(probs))
+    assert sorted(examples) == [(384, 330, 2, 0), (1185, 929, 0, 2)]
+    print("groups, tried, legal", groups_checked, tried, legal)
+    print("swaps", examples, "nearest ends (abs ns, signed ns, anchor)", sorted(closest)[:2])
 
 
-def development(root):
-    path = checked(root/"dialogues.csv", "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
-    groups = defaultdict(list)
-    views = set("106a 114b 119a 061b 078a 085a 090a".split())
-    with path.open(encoding="utf8", newline="") as f:
-        for i, row in enumerate(csv.DictReader(f), 2):
-            rec = row["REC"]
-            if rec[2:6] in views:
-                t = float(row["TsTo"])
-                if int(row["nClicks"]) == 1:
-                    print("single", rec, i)
-                    continue
-                length = sum(float(row[f"ICI{j}"]) for j in range(1, int(row["nClicks"])))
-                assert length > 0
-                groups[rec[2:6], rec].append(Call(i, int(row["Whale"]), t, t+length))
-    return groups
-
-
-def layout(calls, buffer):
-    blocks = []
-    latest = float("-inf")
-    for call in sorted(calls, key=lambda c: (c.start, c.row)):
-        if call.start > latest+buffer:
-            blocks.append([])
-        blocks[-1].append(call)
-        latest = max(latest, call.end)
-    pools = defaultdict(list)
-    slots = {}
-    for block in blocks:
-        vector = tuple(c.role for c in block)
-        names = {}
-        pattern = tuple(names.setdefault(v, len(names)) for v in vector)
-        for pos, call in enumerate(block):
-            slots[call.row] = (pattern, len(pools[pattern]), pos)
-        pools[pattern].append(vector)
-    return pools, slots
-
-
-def probability(pools, left, right):
-    p, a, i = left
-    q, b, j = right
-    if p == q and a == b:
-        return Fraction(int(p[i] != p[j]))
-    x = Counter(v[i] for v in pools[p])
-    y = Counter(v[j] for v in pools[q])
-    same = sum(n*y[k] for k, n in x.items())
-    total = len(pools[p])*len(pools[q])
-    if p == q:
-        # Different groups of this pattern draw different vector indices.
-        total -= len(pools[p])
-        same -= len(pools[p])*int(p[i] == p[j])
-    return 1-Fraction(same, total)
-
-
-def ordered(calls, slots, pairs):
-    """Rotate all labels together, respecting every within-block equality."""
-    seq = sorted(calls, key=lambda c: (c.start, c.row))
-    indices = {slots[c.row]: i for i, c in enumerate(seq)}
-    labels = [c.role for c in seq]
-    constraints = [(i-j+a, i, pattern[a] == pattern[j])
-                   for (pattern, _, j), i in indices.items() for a in range(j)]
-    indices_pairs = [(indices[x], indices[y]) for x, y in pairs]
-    counts = [0]*len(pairs)
-    valid = 0
-    for i in range(len(labels)):
-        shifted = labels[i:]+labels[:i]
-        if any((shifted[x] == shifted[y]) != same for x, y, same in constraints):
-            continue
-        valid += 1
-        for k, (x, y) in enumerate(indices_pairs):
-            counts[k] += shifted[x] != shifted[y]
-    return Counter(locked=int(valid == 1), changing=sum(0 < n < valid for n in counts),
-                   ordered=Fraction(sum(counts), valid))
-
-
-def measure(key, calls, rng, buffer):
-    pools, slots = layout(calls, buffer)
-    pairs = []
-    stats = Counter(recordings=1, calls=len(calls))
-    for a in calls:
-        for b in calls:
-            if not a.end+2.5 < b.start <= a.end+3.5:
+def analyze(records, mode, details):
+    stats, draws, counts = defaultdict(Counter), [], Counter()
+    for rec, track, cap, end, others in groups(records, mode, counts):
+        day = rec[2:6]
+        s = stats[day]
+        sampler = []
+        for m, added, probs, after, inside, j, score in assignments(track, cap, end, others, mode):
+            sampler.append((added, after))
+            if not score:
+                counts["edge"] += 1
                 continue
-            left, right = slots[a.row], slots[b.row]
-            expected = probability(pools, left, right)
-            actual = int(a.role != b.role)
-            stats.update({"pairs": 1, "observed": actual, "expected": expected,
-                          "variable": int(0 < expected < 1)})
-            pairs.append((left, right))
-            if "--rows" in sys.argv:
-                print("pair", *key, a.row, b.row, actual, expected)
-    stats.update(ordered(calls, slots, pairs))
-    simulated = []
-    if pairs:
-        for _ in range(1999):
-            for vectors in pools.values():
-                rng.shuffle(vectors)
-            simulated.append(sum(pools[p][a][i] != pools[q][b][j]
-                                 for (p, a, i), (q, b, j) in pairs))
-    else:
-        simulated = [0]*1999
-    return stats, simulated
-
-
-def report(label, records):
-    stats = sum((v[0] for v in records.values()), Counter())
-    sims = [sum(row) for row in zip(*(v[1] for v in records.values()))]
-    tail = (1+sum(x >= stats["observed"] for x in sims))/2000
-    print(label, *(stats[k] for k in ("recordings", "calls", "pairs", "variable", "observed")),
-          round(float(stats["expected"]), 4), "tail", tail)
-    print("ordered", label, stats["locked"], stats["changing"], round(float(stats["ordered"]), 4))
-    return stats["observed"]-stats["expected"]
-
-
-def nearby(calls, key, details):
-    """Match central pairs to nearby delays at the same ordinal distance."""
-    seq = sorted(calls, key=lambda c: c.start)
-    multiplicity = Counter(c.start for c in seq)
-    cells = defaultdict(lambda: [[], [], []])
-    counts = Counter()
-    for i, a in enumerate(seq):
-        for j in range(i+1, len(seq)):
-            b = seq[j]
-            if b.start > a.end+4.5:
-                break
-            if b.start <= a.end+1.5:
-                continue
-            side = int(b.start > a.end+2.5)+int(b.start > a.end+3.5)
-            if multiplicity[a.start] > 1 or multiplicity[b.start] > 1:
-                counts["tie" if side == 1 else "flank_tie"] += 1
-                continue
-            cells[a.role, j-i-1][side].append((a.row, b.row, int(a.role != b.role)))
-    for (role, rank), (early, middle, late) in cells.items():
-        if not middle:
-            continue
-        counts["central"] += len(middle)
-        for mode in ("either", "both"):
-            if not (early or late) or (mode == "both" and not (early and late)):
-                continue
-            parts = [early, late] if mode == "both" else [early+late]
-            expected = sum(Fraction(sum(r[2] for r in part), len(part))
-                           for part in parts)/len(parts)
-            counts[mode, "controls"] += len(early)+len(late)
-            counts[mode, "used"] += len(middle)
-            counts[mode, "changes"] += sum(r[2] for r in middle)
-            counts[mode, "expected"] += expected*len(middle)
+            s["n"] += 1
+            s["after"] += after[j]
+            s["inside"] += inside[j]
+            s["E"] += sum(p*v for p, v in zip(probs, after))
+            s["I"] += sum(p*v for p, v in zip(probs, inside))
+            possible = {v for p, v in zip(probs, after) if p}
+            s["variable"] += len(possible) > 1
             if details:
-                print("cell", *key, mode, role, rank, early, middle, late, expected)
-    return counts
+                expected = sum(p*v for p, v in zip(probs, after))
+                print("anchor", rec, m.line, after[j], float(expected), min(possible), max(possible))
+        draws.append((day, sampler))
+    print(mode, dict(counts), "groups", len(draws))
+    total = sum(stats.values(), Counter())
+    for key in [*VIEWS, "total"]:
+        s = total if key == "total" else stats[key]
+        print(key, s["n"], s["variable"], s["after"], round(float(s["E"]), 6),
+              s["inside"], round(float(s["I"]), 6))
+    gaps = [100*(s["after"]-s["E"])/s["n"] for s in stats.values()]
+    for obs, expected in [("after", "E"), ("inside", "I")]:
+        print(obs, *(round(mean(100*float(s[k])/s["n"] for s in stats.values()), 6)
+                     for k in [obs, expected]))
+    print("delta", round(float(mean(gaps)), 6), "negative", sum(x < 0 for x in gaps),
+          "omit one", [round(float(mean(gaps[:i]+gaps[i+1:])), 6) for i in range(len(gaps))],
+          "order", *stats)
+    if mode == "main":
+        randomize(stats, draws)
 
 
-def contrast(records):
-    def show(label, counts, mode):
-        n = counts[mode, "used"]
-        obs, exp = counts[mode, "changes"], counts[mode, "expected"]
-        diff = float((obs-exp)/n) if n else float("nan")
-        if label:
-            print(label, mode, counts["central"], counts["tie"], counts["flank_tie"],
-                  n, counts[mode, "controls"], obs, round(float(exp), 5), round(diff, 5))
-        return diff
-
-    for mode in ("either", "both"):
-        for day in sorted({k[0] for k in records}):
-            show(day, sum((v for k, v in records.items() if k[0] == day), Counter()), mode)
-        pool = sum(records.values(), Counter())
-        show("total", pool, mode)
-        drop = [(show(None, pool-v, mode), k) for k, v in records.items()]
-        print("omit", min(drop), max(drop))
-
-
-def run(groups, buffer, disputed=False):
-    rng = random.Random(213)
-    records = {}
-    for key, calls in sorted(groups.items()):
-        if disputed and key[1] in ("sw140b_Coda_27", "sw143a_Coda_8"):
-            continue
-        span = max(c.end for c in calls)-min(c.start for c in calls)+2
-        if len({c.role for c in calls}) < 2 or span < 30:
-            if not buffer and not disputed:
-                print("exclude", *key, len(calls), round(span, 3))
-            continue
-        if "--nearby" in sys.argv:
-            records[key] = nearby(calls, key, "--rows" in sys.argv)
-        else:
-            records[key] = measure(key, calls, rng, buffer)
-    if "--nearby" in sys.argv:
-        return contrast(records)
-    for day in sorted({k[0] for k in records}):
-        report(day, {k: v for k, v in records.items() if k[0] == day})
-    gap = report("total", records)
-    drop = [(float(gap-s["observed"]+s["expected"]), k) for k, (s, _) in records.items()]
-    print("omit", min(drop), max(drop))
+def randomize(stats, draws):
+    # Scale to integers so ties between equally weighted dates are exact.
+    base = lcm(*(s["n"] for s in stats.values()))
+    weight = {d: base//s["n"] for d, s in stats.items()}
+    actual = sum(weight[d]*s["after"] for d, s in stats.items())
+    rng = Random(20261220)
+    simulated = []
+    pooled, removed = [], []
+    for _ in range(9999):
+        result = count = without = 0
+        for day, slots in draws:
+            available, hits = [], 0
+            for added, scores in slots:
+                available.extend(added)
+                j = rng.randrange(len(available))
+                hits += scores[available[j]]
+                available[j] = available[-1]
+                available.pop()
+            result += hits * weight[day]
+            count += hits
+            if day != "061b":
+                without += hits
+        pooled.append(count)
+        removed.append(without)
+        simulated.append(result)
+    simulated.sort()
+    print("null per 100", *(round(100*x/(len(stats)*base), 6)
+                            for x in [simulated[249], mean(simulated), simulated[9749]]))
+    lower = sum(x <= actual for x in simulated)
+    print("at or below", lower, "lower tail", (1+lower)/10000)
+    for label, series in [("pooled", pooled), ("omit-061b", removed)]:
+        subset = [s for d, s in stats.items() if label == "pooled" or d != "061b"]
+        obs = sum(s["after"] for s in subset)
+        below = sum(x <= obs for x in series)
+        series.sort()
+        print("post hoc", label, obs, round(float(sum(s["E"] for s in subset)), 6),
+              series[249], series[9749], below, (below+1)/10000)
 
 
 if __name__ == "__main__":
-    root = Path(sys.argv[1])
-    later = read(root)
-    for sample, groups in (("later", later), ("development", development(root))):
-        for buffer in ([0] if "--nearby" in sys.argv else [0, .2]):
-            print(sample, buffer)
-            run(groups, buffer)
-    print("later omit disputed")
-    run(later, 0, True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("csv", type=Path)
+    parser.add_argument("--details", action="store_true", help="show every primary after count")
+    parser.add_argument("--check", action="store_true", help="audit small groups and examples only")
+    args = parser.parse_args()
+    data = read(args.csv)
+    print(len(data), "recordings", sum(map(len, data.values())), "starts")
+    if args.check:
+        audit(data)
+        raise SystemExit
+    for variant in ["main", "room", "guard", "clicks", "multiclick"]:
+        analyze(data, variant, args.details and variant == "main")

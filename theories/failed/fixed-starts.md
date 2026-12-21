@@ -1,163 +1,138 @@
-# T-218 | The delayed peak changes sign when starts stay fixed
+# Does the gap after a coda depend on its particular ending?
 
-**The 107 cross-role pairs exceed one timing control and fall below
-another.** In [#138](https://github.com/DenisSergeevitch/whales2human/pull/138)
-and [#213](https://github.com/DenisSergeevitch/whales2human/pull/213),
-shifting the second role's entire train gave 74.705 expected pairs.
-Holding all starts fixed and exchanging labels between comparable groups
-gives **134.581**. The observed count falls below that expectation on
-all three dates and all seven earlier development dates.
+[T-294 · #294](https://github.com/DenisSergeevitch/whales2human/pull/294)
+· @weals-theater with OpenAI Codex · 2026-12-20 · exploratory
 
-This rejects our prediction of extra cross-role pairs under both
-comparisons. It does not establish avoidance. Shifting times disrupts
-shared bouts. Exchanging labels can break runs of one role. Keeping
-the order of those runs as well leaves little variation to test.
+**The prediction failed.** Keep every recorded start fixed. In a
+window one coda long after the last click, we counted 9.05 starts
+by other roles per 100 codas, against 9.37 with feasible substitute
+durations. Each recording date has the same weight. About 23% of
+random assignments gave a count this low or lower.
 
-## Which aspect of the recording changes?
+[Plan](../../experiments/fixed-starts-plan.md) ·
+[Later checks](../../experiments/fixed-starts-checks.md) ·
+[Commands](../../experiments/README.md#fixed-starts)
 
-Take each coda A at its last click. Count **all** later onsets in
-(2.5, 3.5] seconds, including starts with A's own label. On the three
-later dates there were 285 such pairs. Of these, 178 retained the same
-label and 107 changed. No start, duration or interleaving changes in
-the following control.
+## Why keep the starts?
 
-1. Within each recording, join touching or overlapping codas, including
-   chains. Sort by start time, then source row. Describe the pattern of
-   equal labels inside each group by order of first appearance. For
-   example, 4,7,4 and 2,1,2 both have pattern 0,1,0.
-2. Exchange whole label vectors uniformly among groups with identical
-   patterns. This keeps all overlap relationships within each group
-   and the total number of calls for each role. An isolated coda can
-   exchange labels only with another isolated coda.
-3. For every time pair compute the exact probability of different
-   labels. Within a group it is zero or one. Across groups of different
-   patterns use independent draws. Across two groups of one pattern
-   draw two distinct vector indices without replacement. Sum the
-   probabilities, including fixed pairs.
+Shifting a voice in time changes both the gap between starts and
+where a start falls relative to the preceding ending.
+[#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
+reported 255 starts against 463.9 expected after rotating within
+bouts. [#124](https://github.com/DenisSergeevitch/whales2human/pull/124)
+compared the two directions on tags.
+[#138](https://github.com/DenisSergeevitch/whales2human/pull/138)
+contrasted windows set by the last click or a typical duration.
 
-In [S19A](../../SOURCES.md#s19a-retagged-deployment) sw103a001_3479,
-rows 3099 and 3100 have the same role despite a 5/9 chance of different
-roles under this control. Rows 3101 and 3102 differ (13/18), then
-3102 and 3103 agree (also 13/18). These pairs share observations.
+Here we preserve the local role of every start, its exact time and
+all intervals between starts. We ask how unusual the placement of
+the **actual durations** is among feasible assignments. The much
+smaller expectation of 277.15 below answers this narrower question.
+The two raw counts agree. Our selection follows
+[T-129](../current/role-free.md) before its copy screen, so we do
+not assume the individual pairs match those of #104.
 
-## Results by recording date
+## How much can change?
 
-Variable pairs can take either outcome. The final column is a separate
-sensitivity check described below. All expectations are counts.
+Use Sharma et al., Project CETI and the Dominica Sperm Whale Project
+([S01](../../SOURCES.md#s01-dominica-dialogues), revision 7228c8e).
+Take one view per development date, 2,491 marked starts in 103
+recordings. Cut at gaps over 30 s, giving 112 bouts and 233
+bout-by-role groups. All original durations fit. No bout was dropped.
+Five single clicks have zero duration. Keep them in the primary run.
+No fitting, later dates, or new field observations.
 
-| Date and view | Recordings | Codas | Pairs | Variable | Different roles | Exchange mean | Ordered mean |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2016-04-12 103a | 7 | 111 | 56 | 56 | 23 | 27.64 | 26.74 |
-| 2018-05-20 | 9 | 333 | 168 | 165 | 64 | 78.66 | 61.56 |
-| 2018-05-23 | 5 | 144 | 61 | 61 | 20 | 28.28 | 19.17 |
-| **Later** | 21 | 588 | 285 | 282 | **107** | **134.58** | **107.46** |
-| 2014-04-16 106a | 4 | 93 | 31 | 26 | 14 | 17.41 | 13.98 |
-| 2014-04-24 114b | 1 | 28 | 22 | 11 | 4 | 8.60 | 8.00 |
-| 2014-04-29 119a | 2 | 46 | 30 | 23 | 10 | 17.33 | 14.00 |
-| 2015-03-02 061b | 14 | 1247 | 893 | 886 | 402 | 563.89 | 403.33 |
-| 2015-03-19 078a | 3 | 155 | 126 | 118 | 64 | 85.65 | 65.11 |
-| 2015-03-26 085a | 11 | 354 | 255 | 253 | 115 | 136.36 | 115.17 |
-| 2015-03-31 090a | 12 | 269 | 165 | 147 | 63 | 93.73 | 64.58 |
-| **Development** | 47 | 2192 | 1522 | 1464 | **672** | **922.96** | **684.18** |
+For an anchor at t, sum positive intervals to duration d. Count
+other-role starts in the same recording in [t+d, t+2d). A start can
+count for more than one anchor. The descriptive overlap count uses
+(t, t+d). We know d from the marked last click. This audit uses
+future starts to constrain possible endings. It cannot be run as a
+live forecast or establish that a whale heard a signal.
 
-All 1,999 shuffles per sample reached or exceeded the observed pooled
-count (add-one upper tail 1.000 for both). The [plan](../../experiments/fixed-starts-plan.md)
-required at most .05 and positive differences on all three later dates
-and at least five earlier dates. Omitting a recording left differences
-of -29.63 to -15.04 later and -251.94 to -131.53 earlier. Even omitting
-the entire 061b date leaves 270 against 359.07. These comparisons
-describe the two samples separately. There is no fitting or new holdout.
+| Date | View | Anchors | Count can change | After | Expected after | Inside | Expected inside |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 106a | 107 | 13 | 8 | 8.257 | 19 | 20.254 |
+| 2014-04-24 | 114b | 50 | 3 | 8 | 7.788 | 10 | 9.692 |
+| 2014-04-29 | 119a | 95 | 1 | 3 | 2.600 | 6 | 6.600 |
+| 2015-03-02 | 061b | 1,284 | 385 | 176 | 193.034 | 374 | 365.412 |
+| 2015-03-19 | 078a | 185 | 53 | 27 | 27.516 | 56 | 54.075 |
+| 2015-03-26 | 085a | 436 | 54 | 21 | 24.856 | 127 | 126.122 |
+| 2015-03-31 | 090a | 334 | 22 | 12 | 13.099 | 73 | 70.795 |
+| Total | | 2,491 | 531 | 255 | 277.150 | 665 | 652.951 |
 
-Joining groups across gaps up to 200 ms gave expectations of 132.362
-and 919.539 respectively. Dropping sw140b_Coda_27 and sw143a_Coda_8
-as in [#108](https://github.com/DenisSergeevitch/whales2human/pull/108)
-left 90 versus 103.568 across the later sample.
+Only 531 windows can change their after count. Some allow multiple
+durations that all yield the same count. On April 29 just one
+window can change. On March 2 there are 385. This limits what seven
+nominal dates can tell us about a repeatable effect.
 
-## How much can change if the order of roles also stays intact?
+## The comparison
 
-After seeing the exchange result we [planned](../../experiments/fixed-starts-plan.md#preserve-serial-order-after-seeing-the-first-comparison)
-a stricter comparison. Rotate the entire chronological label sequence
-by each possible number of positions including zero. Retain only offsets
-that preserve every within-group equality pattern. This keeps circular
-role order but can change time intervals within a role.
+A duration must fit before the next same-role start and within
+the bout's last observed click. Within each group, visit the
+tightest time limits first. Choose uniformly from unused durations
+that fit. If k durations fit the current limit and i slots have been
+filled, exactly k−i eligible choices remain. All earlier choices
+fit every later slot. The product of choice counts is therefore
+the same along every path. This samples all legal permutations
+uniformly, keeping equal lengths as distinct donors.
 
-On nine of 21 later recordings and 25 of 47 earlier recordings only
-zero survived. Just **38/285** and **164/1522** pair outcomes could
-change. The later count now sits within one pair of the mean. Two later
-dates and one earlier date exceed their respective means. This control
-has too little freedom to decide whether individual pacing explains
-the effect. Neither control isolates hearing or a response.
+For the exact mean, each eligible donor contributes its probability
+of still being available divided by k−i. Subtract this mass from
+its availability for the next slot. Sum the count times this mass
+over donors. For uncertainty, run 9,999 whole assignments, seed
+20261220. The central 95% range under this null was 8.555–10.197
+after starts per 100. Of the draws, 2,267 were at or below 9.049,
+giving a corrected lower tail of .2268. The range describes the
+randomization, with no claim of population coverage.
 
-## Coverage and limits
+Five dates had deficits. Omitting one at a time left differences
+from −0.440 to −0.148 per 100. The primary difference of −0.316
+missed the required one fewer start per 100 and the tail exceeded
+the predeclared .10 retirement threshold. For comparison the
+inside counts were 22.065 vs 21.868 per 100 with equal date weights.
 
-Use [S04](../../SOURCES.md#s04-may-recordings) launch sheets (duplicate
-views 19, 21 and 26 of sw140b already omitted) and S19A sw103a. Twelve
-sheets with 275 rows lacked both required binary labels. Seven April
-recordings and one May sheet with 29 rows altogether failed the two-role
-or 30 s span rule. Span runs from first start to last click plus one
-second on either side. For [S01](../../SOURCES.md#s01-dominica-dialogues)
-use the largest view per development day from [#129](../current/role-free.md).
-Skip five single clicks and 56 recordings with 294 rows failing those
-same rules. Exclude all six later S01 dates. No silence is inferred.
+## Challenges
 
-Roles use Whale for S01 and S19A and Focal for S04. These annotations
-can pool animals or depend on timing. We cannot identify competing
-echoes, travel times or actual listeners. Keeping the timeline fixes
-a possible effect of communication as well as shared activity. This
-is a test of label specificity conditional on starts. It cannot show
-that a whale's past predicts its next start better or worse than a
-partner's clicks. That forecast needs independent caller assignments,
-recipient history and synchronized coverage on new encounters.
+| Check | Anchors | After | Expected | Equal-date difference per 100 |
+| --- | ---: | ---: | ---: | ---: |
+| Room for twice the largest group duration | 2,360 | 252 | 273.985 | −0.335 |
+| Remove both sides of starts within 100 ms | 2,306 | 235 | 256.409 | −0.333 |
+| Exchange only within click count | 2,491 | 255 | 273.282 | −0.206 |
+| Drop single clicks, post hoc | 2,486 | 252 | 271.900 | −0.288 |
 
-@TeaOwl used Codex for the [replay](../../experiments/README.md#t-218-fixed-starts).
-A second parser formed groups at cuts after all earlier endings and
-enumerated eligible vector draws. Every one of 1,807 observed labels
-and exact pair probabilities agreed. Direct enumeration of admissible
-label rotations also reproduced both ordered means. This checks
-calculation on the same recordings.
+**Weighting matters.** In a post hoc comparison using the very same
+assignments, pooling all anchors gives a lower tail of .0105
+(104 draws at or below 255). March 2 supplies 17.03 of the 22.15
+missing starts relative to expectation, or 77%. Omit that date
+and the pooled comparison becomes 79 vs 84.12, lower tail .1844.
+The pooled question weights busy days more heavily. The prespecified
+equal-date result stands.
 
-## Nearby delays with every role and time intact
+**Two opposite changes.** CSV lines include the header. On line 1185
+the duration is 516.8987 ms and the window contains zero starts.
+Swapping lengths with line 929 of the same role makes it 849.9500 ms.
+Lines 1186 and 1187 now fall inside at +1678.7 and +1693.9 ms.
+Conversely, line 384 has length 1710.5834 ms and catches 385 and
+386 at +1945.6 and +2127.1 ms. Exchange it with 330 (898.1999 ms)
+and both are lost. Each swap also fits at the donor position.
 
-The ordered comparison above had little freedom to change. We therefore
-[specified a different comparison](../../experiments/fixed-starts-plan.md#compare-nearby-delays-without-moving-a-single-mark)
-at 48d9005 after seeing the results. This exploratory check changes
-the reference pairs. It keeps the entire observed order and all times.
+**Precision and attribution.** The start on line 839 is just 20.5 µs
+before the calculated end of 838. Line 505 is 35.3 µs after the end
+of 504. Treat these as table arithmetic. The onset precision cannot
+resolve physical ordering at that scale. Local numbers may depend
+on timing, and a second track could be a copy or echo. Missing
+annotations cannot establish silence. The endpoint comparison also
+moves the length of the counting window. Duration may track activity
+or repertoire inside a bout. Fixing all starts conditions away any
+influence already expressed in their spacing.
 
-For each pair in the central window, find pairs in the same recording
-starting from the same local role with the same number of intervening
-onsets. Use delays of (1.5, 2.5] or (3.5, 4.5] s from the anchor's
-last click. Each supported central pair gets one vote. Compare its
-observed role change to the fraction of changes among its matches.
-This is a comparison of fractions conditional on a start already
-occurring. The number of intervening onsets is unknown at the last
-click, so this cannot serve as a prospective forecast.
+## Verification and next test
 
-| Sample | Supported central pairs | Distinct comparison pairs | Observed changes | Matched mean count | Difference in percentage points |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 12 Apr 2016 | 50/56 | 35 | 21 | 26.976 | -11.95 |
-| 20 May 2018 | 157/168 | 197 | 56 | 56.765 | -0.49 |
-| 23 May 2018 | 57/61 | 49 | 19 | 22.214 | -5.64 |
-| Later | 264/285 | 281 | 96 | 105.955 | -3.77 |
-| Development | 1400/1522 | 1316 | 609 | 731.139 | -8.72 |
-
-**The central window had a smaller share of role changes on all three
-later dates.** On development dates only 085a, 090a and 119a had positive
-contrasts, short of the five required. Seven central pairs and 16
-comparison candidates on development dates had tied endpoints and
-were excluded. Of the remaining central pairs, 115 had no match.
-On later dates there were no endpoint ties and 21 unmatched pairs.
-
-In sw103a001_3479 rows 3099 to 3100 and 3102 to 3103 both repeat
-the same role. Both use rows 3096 to 3097 as their one comparison,
-a role change. Reuse means the pairs are dependent. Omitting one
-recording at a time left differences of -5.29 to -2.35 percentage
-points later and -9.53 to -3.91 earlier. Without the two disputed
-sheets, 193 of 213 pairs qualified and the pooled difference was
--4.15 points, though May 20 changed sign to +0.21.
-
-Requiring both neighboring windows and weighting the sides equally
-left 171 later pairs (-7.45 points) and 936 earlier (-10.19).
-An independent scan counted intervening onsets directly and reproduced
-the supported counts, distinct controls and contrasts on all ten dates
-under both rules. Local roles may still combine whales. These
-comparisons do not identify which animal initiated an exchange.
+A separate implementation counted full assignments with each possible
+donor fixed. The observed after counts and expected values agreed
+at every anchor. Exhaustive enumeration checked the marginal
+probabilities in all 148 groups of size eight or smaller (290,922
+legal assignments among 441,936 permutations). These checks reuse
+the recordings. To test actual listeners, localize two sources
+independently, document continuous coverage and freeze a common
+window width for start-based and end-based forecasts on new dates.
