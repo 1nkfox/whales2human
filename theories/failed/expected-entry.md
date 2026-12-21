@@ -1,4 +1,4 @@
-# T-837 · Does an on-time coda predict the other whale starting?
+# T-837 · An on-time coda did not improve the S19A return forecast
 
 **The forecast failed its main test.** On seven development dates the tag wearer
 started a new series of clicks within half a second on **13 of 48**
@@ -7,12 +7,12 @@ when its expected start went unmarked. Knowing about that start made
 the forecast slightly worse after accounting for earlier behavior and
 giving each date equal weight.
 
-The cue helped on both May 2018 dates, with 9/17 quick returns after
-a marked start and 5/33 after a blank. In **eight of the nine** quick returns after a marked start, the
-wearer's first click reached the recorder **before the other voice's
-third click**. If the assignments and direct arrivals are right and
-arrival order at the tag reflects order at the wearer, waiting for that
-third click cannot explain those eight starts.
+Adding the cue lowered error on both May 2018 dates. The wearer returned quickly
+after 9/17 marked starts and 5/33 blanks. In **8 of those 9** quick pairs
+the wearer's first click reached the recorder before the other voice's
+third. **We would expect 6.7 of 9** if each quick return fell independently
+and uniformly within its half-second window. The chance of at least eight
+would be 19%. The order alone gives little evidence of a response.
 
 @Waland2 with OpenAI Codex · [#837](https://github.com/DenisSergeevitch/whales2human/pull/837)
 · [T02](../current/shared-rhythm.md) · [Plan and decisions](../../experiments/expected-entry-plan.md)
@@ -84,21 +84,43 @@ The May gain is a secondary result. All dates have been studied before.
 | 2018-05-23 · 143 | 5/11 | 0/8 | +.012468 |
 
 - Weighting every forecast equally gives +.001173 on development.
-  March 2 supplies 131/207. Refitting without it gives −.004936
-  across six dates and reduces the May saving to +.002849. Removing
-  April 16 from scoring alone changes the development sign. At S19A
+  March 2 supplies 131/207. Refitting without it gives −.004936 on the
+  other six development dates, −.005647 on later S19A and +.002849 in May.
+  Removing April 16 from scoring alone changes the development sign. At S19A
   lines 3236 and 3238, line 3239 raised the chance of a quick return
   from 38.5% to 43.1%. Line 3241 came too late.
 - The middle 95% of all ordered resamples of seven fixed date scores
   runs from −.01613 to +.00834. This measures sensitivity to date weights.
   Individuals can recur and fits share training data.
-- Rotating the marks among eligible times within each excerpt matched
-  or beat the gain in 356/999, 453/999 and 27/999 draws respectively.
-  The fits stay fixed. This breaks local timing but can also change
-  its relationship to movement. Removing any one May sheet kept its
-  date's saving positive. Dropping 140a clip 2 reduced May 20 to +.001500.
+- Rotating the marks within excerpts with the fits fixed matched or
+  beat the gain in 356/999 draws on development, 453/999 on later S19A
+  and 27/999 in May. The shifts include zero. On three development dates
+  and four later dates every shift preserves every mark because each
+  excerpt has only one slot type. Elsewhere a shift can also change the
+  relationship to movement. The May comparison is exploratory on two
+  previously studied dates.
+- Removing any one May sheet from scoring **without refitting** kept
+  its date's saving positive. Dropping 140a clip 2 reduced May 20 to +.001500.
   Marked slots contributed +.007751 of May 20's +.007777 and +.008680
   of May 23's +.012468, dividing each sum by all forecasts that day.
+
+## How much do the raw rates tell us?
+
+These post hoc comparisons count quick returns without fitting a forecast.
+On development the difference was +4.4 percentage points (pooled 95%
+confidence interval −8.3 to +19.5, two-sided Fisher p = .56). Comparing within
+dates gave an odds ratio of 1.42 (95% interval 0.67–3.04). Without
+March 2 the rates were 3/16 after a mark and 12/60 after a blank.
+
+In May only **4 of 10** contributing clips had both slot types. One
+clip, 143a clip 7, supplied 10/17 marked slots and 4/9 quick marked
+returns. Pooling all slots gives two-sided Fisher p = .008. Randomly
+reassigning marks within each clip, keeping both the number of marks
+and the number of quick returns fixed, gives a 5.3% chance of at least
+nine quick marked returns (exact two-sided p = .078). The odds ratio
+within clips was 18.25 with a wide 95% interval of 0.95–351. Repeated
+targets and shared histories weaken the assumption that slots within
+a clip are interchangeable. May still supplies only two recording dates.
 
 ## When could B use the cue?
 
@@ -108,10 +130,22 @@ The May gain is a secondary result. All dates have been studied before.
 | May 2018 (9) | 5 | 1 | 1 | 1 |
 
 The 100 ms is an assumed reporting delay. This tests when the cue
-might be available to a detector. We do not know how long a whale needs. Even allowing zero delay,
-B preceded click three in 10/13 development cases by 49–378 ms and
-8/9 May cases by 54–399 ms. This describes the selected quick starts.
-It cannot establish why the starts were close.
+might be available to a detector. We do not know how long a whale needs.
+With zero delay, B preceded click three in 10/13 development cases by 49–378 ms and
+8/9 May cases by 54–399 ms. If the assignments and sound paths are
+right and the order at the tag matches that at B, those starts could
+not have waited for click three.
+
+The clock already puts a quick B start 0.25–1.25 s after A's marked
+start. Following [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/837#pullrequestreview-6443576675),
+we held A's clicks fixed and used the fraction of each scoring window
+before click three as the chance of B going first. In May, three windows
+lay entirely before click three and one entirely after it. Only five
+could give either order. Combining independent uniform starts gives
+6.7/9 expected in May (75%, probability of at least eight .19) and
+8.5/13 on development (65%, probability of at least ten .23).
+This checks the window design. It cannot distinguish a quick response
+to clicks one or two from unrelated starts.
 
 Four of the five quick marked pairs on May 23 came from 143a clip 7.
 In the largest May gain, row 11 raised
@@ -141,6 +175,13 @@ quick pair has independent support from this check.
 | Omit motion from both fits | −.004013 | −.004584 | +.010123 |
 
 The earlier check uses a future flag and separately eligible waits.
+Dropping the planned eight-second return requirement gives 13/59 vs
+36/201 on development and 9/21 vs 5/46 in May. Four of the 17 extra May
+forecasts had less than eight seconds of audio left. In
+`sw140b_Coda_11` one forecast fell 0.40 s past the end of the clip.
+These additional cases count missing marks as misses. They cannot
+establish silence and none entered the primary score.
+
 The delayed fit learned the **opposite** direction. All five reportable
 development flags and all three later flags missed. No rule that only
 raises the history probability at those flags can improve log loss, even
@@ -165,7 +206,7 @@ the two earlier starts and new A share a local role code. Those include
 | Excerpts / codas / parsed click positions | 99 / 2,423 / 13,925 | 42 / 566 / 3,043 | 17 / 399 / 2,243 |
 | Consecutive A pairs | 1,498 | 335 | 158 |
 | Outside 1.5–8 s / overlapping deadlines | 409 / 29 | 57 / 8 | 36 / 2 |
-| No B within 8 s / already started within 1 s | 583 / 145 | 159 / 45 | 22 / 29 |
+| No prior B within 8 s / already started within 1 s | 583 / 145 | 159 / 45 | 22 / 29 |
 | History or slot quality / unavailable motion | 59 / 8 | 18 / 0 | 2 / 0 |
 | No B follow-up / suspect target | 53 / 5 | 17 / 4 | 17 / 0 |
 | Kept / distinct targets / contributing excerpts | 207 / 188 / 32 | 27 / 26 / 15 | 50 / 44 / 10 |

@@ -15,6 +15,7 @@ import xlrd
 from scipy.io import loadmat
 from scipy.optimize import minimize
 from scipy.special import expit
+from scipy.stats import binomtest, fisher_exact, hypergeom, norm
 
 TRAIN = "106a 114b 119b 061b 078a 085a 090b".split()
 TEST = "091b 097a 100b 103a 115b 134a".split()
@@ -75,6 +76,7 @@ def source(root):
 def rebuild(root, records, wrong):
     skip = {"sw140b_Coda_"+str(i) for i in (19, 21, 26, 27)} | {"sw143a_Coda_8"}
     result = {}
+    missing_may = []
     for day in TRAIN+TEST+MAY:
         if day not in MAY:
             file, = (root/"S06").glob(f"sw??_{day}prh*.mat")
@@ -94,11 +96,17 @@ def rebuild(root, records, wrong):
                     continue
                 end = t = p+500*MS
                 k = bisect_right(starts, t)
-                if not 0 < k < len(b) or not S <= t-starts[k-1] <= 8*S or starts[k]-t > 8*S:
+                if not k or not S <= t-starts[k-1] <= 8*S:
+                    continue
+                ids = [h for h, (_, ts) in rec.items() if t-16*S <= ts[0] <= t]
+                if any((name, h) in wrong for h in [i, j]+ids):
+                    continue
+                if k == len(b) or starts[k]-t > 8*S:
+                    if day in MAY:
+                        missing_may.append((name, t))
                     continue
                 stop, target = b[k]
-                ids = [h for h, (_, ts) in rec.items() if t-16*S <= ts[0] <= t]
-                if any((name, h) in wrong for h in [i, j, target]+ids):
+                if (name, target) in wrong:
                     continue
                 limit = t-750*MS
                 recent = [v for v, _ in a if limit-8*S < v <= limit]
@@ -128,8 +136,9 @@ def rebuild(root, records, wrong):
                 labels = [b[k-1][1], ",".join(map(str, inside)) or "-", target, bool(inside),
                           stop <= end+500*MS, clean, max(seen, default=0) >= 2, third <= t,
                           third+100*MS <= t, third+100*MS < stop]
-                result[day, name, i, j] = x, labels, third-stop
-    return result
+                result[day, name, i, j] = x, labels, third-stop, third-t
+    return result, missing_may
+
 
 def refit(data, group):
     training = [k for k in data if k[0] in TRAIN and k[0] != group]
@@ -157,9 +166,78 @@ def refit(data, group):
     return dict(zip(testing, zip(*probabilities)))
 
 
-def check(root, output, audio):
+def window_check(data, hits):
+    """Place each quick B start uniformly in its own half-second window."""
+    waits = np.array([data[k][3] for k in hits])
+    assert np.isfinite(waits).all()  # all selected pairs have a third click
+    chances = np.clip(waits / (500*MS), 0, 1)
+    observed = sum(data[k][2] > 0 for k in hits)
+    mass = np.array([1.])
+    for p in chances:
+        mass = np.convolve(mass, [1-p, p])
+    print("uniform window", len(hits), "forced before", sum(chances == 1),
+          "impossible", sum(chances == 0), f"expected {chances.sum():.6f}",
+          f"P(at least {observed}) {mass[observed:].sum():.6f}")
+
+
+def rate_checks(data, keys, by_clip):
+    """Post hoc raw counts. Group development by date and May by clip."""
+    # Rows are marked and blank. Columns are hits and misses.
+    groups = defaultdict(lambda: np.zeros((2, 2), dtype=int))
+    for k in keys:
+        marked, quick = data[k][1][3:5]
+        group = k[1] if by_clip else k[0]
+        groups[group][int(not marked), int(not quick)] += 1
+    tables = np.array(list(groups.values()))
+    pooled = tables.sum(axis=0)
+    print("pooled counts", pooled.tolist(), "Fisher two-sided", fisher_exact(pooled).pvalue)
+
+    # Mantel-Haenszel odds ratio and Robins-Breslow-Greenland log variance.
+    a, b, c, d = tables.reshape(-1, 4).T
+    n = a+b+c+d
+    r, s = a*d/n, b*c/n
+    p, q = (a+d)/n, (b+c)/n
+    num, den = r.sum(), s.sum()
+    variance = ((p @ r)/num**2 + (q @ r + p @ s)/(num*den) + (q @ s)/den**2)/2
+    bounds = (num/den)*np.exp(norm.ppf([.025, .975])*math.sqrt(variance))
+    print("by", "clip" if by_clip else "date", "odds ratio", num/den, "95% CI", *bounds)
+
+    if by_clip:
+        # Exchange marked labels within each clip, preserving both margins.
+        mass = np.array([1.])
+        for name, table in sorted(groups.items()):
+            (a, b), (c, d) = table
+            print("clip", name, f"marked {a}/{a+b} blank {c}/{c+d}")
+            pmf = hypergeom.pmf(np.arange(a+b+1), a+b+c+d, a+c, a+b)
+            mass = np.convolve(mass, pmf)
+        observed = pooled[0, 0]
+        two_sided = mass[mass <= mass[observed]+1e-14].sum()
+        print(f"within-clip P(at least {observed}) {mass[observed:].sum():.6f}",
+              f"two-sided {two_sided:.6f}")
+    else:
+        # Newcombe difference of proportions from two Wilson intervals.
+        x, y = pooled[:, 0]/pooled.sum(axis=1)
+        u, v = [binomtest(h, h+m).proportion_ci(method="wilson") for h, m in pooled]
+        print("pooled difference", x-y, "95% CI", x-y-math.hypot(x-u.low, v.high-y),
+              x-y+math.hypot(u.high-x, y-v.low))
+
+
+def check_coverage(root, checked, missing_may):
+    """Measure remaining audio only for May clocks excluded for no follow-up."""
+    import soundfile as sf
+
+    durations = {name: sf.info(checked(root, f"S04/{name}.flac")).duration
+                 for name in sorted({name for name, _ in missing_may})}
+    remaining = [(name, durations[name]-t/S) for name, t in missing_may]
+    short = [(name, seconds) for name, seconds in remaining if seconds < 8]
+    print("May no return with <8 s left", len(short), "/", len(missing_may))
+    for name, seconds in short:
+        print("audio left", name, f"{seconds:.6f}")
+
+
+def check(root, output, audio, coverage=False):
     records, wrong = source(root)
-    data = rebuild(root, records, wrong)
+    data, missing_may = rebuild(root, records, wrong)
     predicted = {}
     for group in TRAIN+TEST+MAY:
         predicted.update(refit(data, group))
@@ -181,13 +259,16 @@ def check(root, output, audio):
     print("Verified clocks, labels, probabilities and savings", len(data), "max error", max(error))
     with (root/"retag.csv").open(encoding="utf-8-sig", newline="") as f:
         roles = {i: r["Whale"] for i, r in enumerate(csv.DictReader(f), 2)}
-    for days in (TRAIN, TEST, MAY):
+    for panel, days in (("development", TRAIN), ("later", TEST), ("May", MAY)):
         keys = [k for k in data if k[0] in days]
         hits = [k for k in keys if all(data[k][1][3:5])]
-        print(days[0], "marked hits", len(hits), "before third", sum(data[k][2] > 0 for k in hits),
+        print(panel, "marked hits", len(hits), "before third", sum(data[k][2] > 0 for k in hits),
               "before third + 100 ms", sum(data[k][2] > -100*MS for k in hits),
               "third after B by ms", sorted(round(data[k][2]/MS, 2)
                                             for k in hits if data[k][2] > 0))
+        if days in (TRAIN, MAY):
+            window_check(data, hits)
+            rate_checks(data, keys, by_clip=days == MAY)
         # All n**n ordered resamples of n fixed date scores, without refitting.
         means = [np.mean([savings[k] for k in keys if k[0] == d]) for d in days]
         samples = np.zeros(1)
@@ -208,9 +289,12 @@ def check(root, output, audio):
             if day in MAY:
                 for name in sorted({k[1] for k in trial}):
                     print("omit", name, np.mean([savings[k] for k in trial if k[1] != name]))
-    if audio:
-        # Reuse T-108 unchanged for the offline pulse audit only.
+    if audio or coverage:
+        # Reuse T-108's file checks and pulse audit offline.
         earlier = runpy.run_path(str(Path(__file__).with_name("early_entry.py")))
+    if coverage:
+        check_coverage(root, earlier["checked"], missing_may)
+    if audio:
         calls, cases, gains = {}, [], []
         for (day, name, i, j), a, b, hit in audio_cases:
             date = "20180520" if day == "140" else "20180523"
@@ -265,5 +349,7 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--audio", action="store_true")
+    parser.add_argument("--coverage", action="store_true",
+                        help="check FLAC durations for May clocks without a marked return")
     options = parser.parse_args()
-    check(options.root, options.output, options.audio)
+    check(options.root, options.output, options.audio, options.coverage)
