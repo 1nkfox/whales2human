@@ -377,6 +377,50 @@ def challenge(rows):
     print("rotation tail", count, "/ 10000")
 
 
+def tags(d):
+    """Separate two-date stress test. No tag calls enter the historical forecast."""
+    roster = {("19", "6070"): ("sw078c", "TWEAK"), ("19", "5151"): ("sw078a", "FORK"),
+              ("31", "5560"): ("sw090a", "PINCHY"), ("31", "5151"): ("sw090b", "FORK")}
+    path = checked(d / "retag.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
+    with path.open(encoding="utf-8-sig") as f:
+        retag = group(csv.DictReader(f), lambda r: r["codaNUM2018"])
+    with (d / "S01/DominicaCodas.csv").open(encoding="utf-8-sig") as f:
+        tagged = [r for r in csv.DictReader(f) if r["IDN"] != "0" and
+                  r["Date"].replace("-", "/") in ("19/03/2015", "31/03/2015")]
+
+    def match(a, b, ms):
+        return a["nClicks"] == b["nClicks"] and all(
+            abs(round(float(a[f"ICI{j}"])*1e9)-round(float(b[f"ICI{j}"])*1e9)) <= ms*MS
+            for j in range(1, int(a["nClicks"])))
+
+    for (day, i), label in roster.items():
+        reasons, kinds = Counter(), []
+        for r in tagged:
+            if (r["Date"][:2], r["IDN"]) != (day, i):
+                continue
+            if int(r["nClicks"]) >= 4 and any(s["Date"][:2] == day and s["IDN"] != i
+                                               and match(r, s, 2) for s in tagged):
+                reasons["disputed"] += 1
+                continue
+            candidates = retag[r["codaNUM2018"]]
+            if len(candidates) != 1:
+                reasons["nonunique/missing"] += 1
+                continue
+            s = candidates[0]
+            if (s["Tag"], s["Name"]) != label or s["IDN"] != i or s["Whale"] != "1" or (
+                    float(s["Focal"]) != 1 or not match(r, s, 1)):
+                reasons["mismatch"] += 1
+            elif "NOISE" in r["CodaType"]:
+                reasons["untyped"] += 1
+            else:
+                kinds.append(r["CodaType"])
+        pairs = list(combinations(kinds, 2))
+        dif = sum(a != b for a, b in pairs)
+        value = diversity(kinds) if len(kinds) >= 10 else None
+        assert value is None or abs(value - dif/len(pairs)) < 1e-12
+        print("tag", day, i, dict(reasons), "typed", len(kinds), dif, len(pairs), "D", value)
+
+
 def report(rows, details):
     print("Brier H fixed variety reverse female adult prior")
     by_day = group(rows, lambda t: t.b.day)
@@ -411,6 +455,7 @@ if __name__ == "__main__":
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--audit", action="store_true", help="post hoc checks on the full panel")
+    parser.add_argument("--tags", action="store_true", help="additional March 2015 check")
     args = parser.parse_args()
     data, good = load(args.folder, args.all)
     marker(good, args.details)
@@ -419,3 +464,5 @@ if __name__ == "__main__":
     if args.audit and args.all:
         stability(good)
         audit(panel, good)
+    if args.tags:
+        tags(args.folder)
