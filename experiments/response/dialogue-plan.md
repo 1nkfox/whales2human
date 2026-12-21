@@ -31,3 +31,18 @@ A values inside REC (999 random rotations, seed 662). Require positive
 gain under each restriction and above 97.5% of rotations for a candidate.
 Record every miss, decision and exclusion. No inference of physical action
 or intent. Replay with python -I experiments/response/dialogue.py INPUT_DIR.
+
+## After the primary run
+
+Across 256 cases the position score fell from .00337248 (repeat) and
+.00254069 (always average) to .00235268. But 612/999 rotations matched
+or beat it. Span failed outright. On sw103a only six cases qualified.
+Post hoc diagnostic on these same cases, without fitting the replacement:
+substitute a perfectly even opening (0.5) for every A position. Decompose
+the advantage over repeat into decisions shared with this rule and the
+remaining decisions. Compute exact mean gain under all within-REC rotations
+and identify records where rotations can change any decision. Check
+the most influential date and remove the largest gain. Recompute from
+original rows using unrounded gaps, since masked.py rounds click times
+to microseconds. A comparable gain from a constant would challenge the
+need for any partner at all. No biological inference on this sample.
