@@ -258,3 +258,23 @@ The bound must exceed .05 everywhere to rule this out. Cross-check
 against direct sums without rounding. The unequal-step argument
 then applies at each fixed offset. No claim about other predictors,
 separate clocks for different files or other whales.
+
+### Separate changing calls from changing windows
+
+At [3b51335](https://github.com/Waland2/whales2human/commit/3b5133524bc8acfc4dc8aa27dfee69a154888555)
+the minimum conservative fraction was .161778, ruling out every
+common origin. Direct unrounded counts exceeded this bound at every
+offset. The timing question is settled for this rule on these data.
+One descriptive check remains. The selected calls can change when
+we move the grid. Does the later average loss persist for the **same**
+calls, and how often does the simpler early/late vote get it right?
+
+Keep only S19A lines scored at every origin, including edge cases.
+Do this retrospectively for evaluation only. Each such line spends
+one second in each timing class. Keep the fits on their original
+samples. Compare mean Brier savings and raw correct fractions versus
+the original six-seconds-earlier control, averaging over the cycle
+then giving equal weight to each represented date. Show sensitivity
+to dropping the singleton. If the average loss disappears, the claim
+does not carry to this fixed set. This check conditions on later
+eligibility. It cannot select forecasts or overturn the main test.
