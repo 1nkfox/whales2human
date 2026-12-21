@@ -19,11 +19,12 @@ FILES = [
 
 
 def fetch(name):
+    start = 600 if "--replay" in sys.argv else 1800
     root = Path(sys.argv[1])
     path = root / name
     source = path if path.exists() else Archive(name)
     with h5py.File(source, "r") as f:
-        pos = np.array([[f["recorders/Rec-"+b+"/track/"+axis][1800:1920]
+        pos = np.array([[f["recorders/Rec-"+b+"/track/"+axis][start:start+120]
                          for axis in "xyz"] for b in "BCDA"], dtype="<f8")
         print(name, pos.shape, np.isfinite(pos).all(), flush=True)
         np.save(root / (name[:10]+"-relative.npy"), pos-pos[0], allow_pickle=False)
@@ -34,7 +35,8 @@ def fetch(name):
             if dest.exists():
                 continue
             print("reading", dest.name, flush=True)
-            data = ch[180000000:192000000] if path.exists() else source.piece(ch, 1800, 120)
+            data = (ch[start*100000:(start+120)*100000] if path.exists()
+                    else source.piece(ch, start, 120))
             with dest.open("xb") as stream:
                 np.save(stream, np.asarray(data, dtype="<f4"), allow_pickle=False)
             print(hashlib.sha256(np.asarray(data, dtype="<f4").tobytes()).hexdigest(),
@@ -42,5 +44,7 @@ def fetch(name):
 
 
 if __name__ == "__main__":
+    if "--replay" in sys.argv:
+        FILES = FILES[1:2]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(fetch, FILES))

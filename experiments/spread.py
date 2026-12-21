@@ -9,13 +9,19 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import close_lead as lead
 from spread_fetch import FILES
+from spread_location import geometry, support
 
 MS, RATE = lead.MS, lead.RATE
 END = 120 * RATE
 
 
+REPLAY = "--replay" in sys.argv
+if REPLAY:
+    FILES = FILES[1:2]
+
+
 def load(root, day):
-    manifest = Path(__file__).with_name("spread.sha256")
+    manifest = Path(__file__).with_name("spread-replay.sha256" if REPLAY else "spread.sha256")
     hashes = {k: h for h, k in map(str.split, manifest.read_text().splitlines())}
 
     def read(key):
@@ -30,7 +36,7 @@ def load(root, day):
     pos = read("-relative")
     bounds = [int(np.ceil((np.linalg.norm(pos[i]-pos[j], axis=0).max()+25)/1.4))*MS
               for i, j in [(0, 1), (0, 2), (1, 2), (0, 3)]]
-    return bounds, [lead.detect(read(k))[0] for k in "BCDA"]
+    return pos, bounds, [lead.detect(read(k))[0] for k in "BCDA"]
 
 
 def witness(a, b, pulse, channel, limit):
@@ -45,7 +51,7 @@ def witness(a, b, pulse, channel, limit):
     return u[-1] < z[-1] and len(tail) == 1 and len(set(u+z+tail)) == 8
 
 
-def analyze(day, bounds, channels):
+def analyze(day, pos, bounds, channels):
     table = lead.triples(channels[:3], bounds)
     ref, _, _, check = channels
     decoy = sorted((t+30*RATE) % END for t in check)
@@ -53,6 +59,7 @@ def analyze(day, bounds, channels):
     short = lead.histories(table, 3, n)
     long = lead.histories(table, 4, n)
     print(day, "peaks", *map(len, channels), "histories", len(short), len(long))
+    support(day, long, check, bounds[-1])
     rows, used = [], set()
     for t, b in long.items():
         if t > END-2500*MS:
@@ -92,6 +99,7 @@ def analyze(day, bounds, channels):
         print("trial", day, *x, *y, p.t, abs(gap-base)/MS, abs(gap-base-delta)/MS,
               int(good), int(fake), int(fresh), int(prior))
         if good:
+            geometry(day, pos, a, b, p, check, bounds[-1])
             print("paths", day, a, b, p)
     print(day, dict(n))
     if not rows:

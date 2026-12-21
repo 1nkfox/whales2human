@@ -17,3 +17,9 @@ whether any allows the reverse. This is a search for counterexamples,
 not exhaustive bounds or on-animal verification. Use one common
 buoy frame within each pair, ignoring drift over those seconds.
 No locations published.
+
+Before opening scores, add one separately reported positive control.
+Replay the identical rule at seconds 600–719 on Dec 15, the file with
+32 supported histories in #608. Check recovery of those 32 and show
+the new forecast on that known material. Never pool this with new
+windows or count it as an independent encounter.
