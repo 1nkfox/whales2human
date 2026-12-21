@@ -10,7 +10,7 @@ import sys
 S = 10**6
 D = S//5
 BIG = 10**20
-NAMES = ("clocks","hits","flag","cue_switch","any_switch","hit_switch",
+NAMES = ("clocks","hits","flag","cue_switch","any_switch","hit_switch","young_switch","older_switch",
          "full","cue","gf","gb","gapfull","gapbase")
 ZERO = (0.,)*len(NAMES)
 
@@ -22,7 +22,7 @@ def plus(a,b,scale=1):
 def values(row,beta,loss):
     x,y,g = row.x,row.hit,row.guess
     base = loss(sumprod(x[:-1],beta["base"]),y)
-    return (1,y,x[-1],int(x[-1]!=g[-1]),int(x!=g),int(x!=g)*y,
+    return (1,y,x[-1],int(x[-1]!=g[-1]),int(x!=g),int(x!=g)*y,int(x[19]!=g[19]),int(x[18]!=g[18]),
             base-loss(sumprod(x,beta["full"]),y),
             base-loss(sumprod(x[:-1]+g[-1:],beta["full"]),y),
             base-loss(sumprod(g,beta["full"]),y),
@@ -48,8 +48,8 @@ def cells(b):
         if i:
             center = 2*a-b.own[i-1]
             knots.update(v for v in (center-S//2,center+S//2) if start<v<stop)
-        for seq in (b.own_clicks,b.other_clicks):
-            knots.update(relevant(seq,start,stop,(0,D,4*D)))
+        knots.update(relevant(b.own_clicks,start,stop,(0,D,4*D)))
+        knots.update(relevant(b.other_clicks,start,stop,(0,D,4*D,8*S)))
         for seq in (b.other,b.guess):
             knots.update(relevant(seq,start,stop,(0,D,4*D,8*S)))
         times = sorted(knots)
@@ -107,7 +107,7 @@ def check(c,b,beta,loss,e):
 def describe(record):
     total = record[0]
     assert total>0
-    rates = {k:v if i<6 else 1000*v/total for i,(k,v) in enumerate(zip(NAMES,record))}
+    rates = {k:v if i<8 else 1000*v/total for i,(k,v) in enumerate(zip(NAMES,record))}
     return rates
 
 
@@ -124,7 +124,7 @@ def sweep(items,equal):
         for vals,width in ((at,0),(level,next_t-t)):
             if equal:
                 rates = [describe(row) for row in vals]
-                d = {k:fsum(w[k] for w in rates)/(len(vals) if i>=6 else 1)
+                d = {k:fsum(w[k] for w in rates)/(len(vals) if i>=8 else 1)
                      for i,k in enumerate(NAMES)}
             else:
                 d = describe(tuple(map(fsum,zip(*vals))))
