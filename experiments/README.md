@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Trimming changes in pulse spacing
+
+[T-839 plan](pulse-trim-plan.md) · [Results](../theories/failed/pulse-trim.md)
+
+Use Python 3.10+ with the standard library. Set `$X` to the original
+[Mevorach et al. S120](../SOURCES.md#s120-dominica-pulse-intervals)
+workbook and `$T` to [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV. Both scripts verify SHA-256. Keep data and case output private.
+
+```sh
+python3 -IB experiments/pulse_trim.py "$X" "$T" --rows
+python3 -IB experiments/pulse_trim_check.py "$X" "$T"
+```
+
+Omit `--rows` for date summaries alone. The six losses in order are
+trim, mean, median, typical, midpoint and shift. Workbook locators
+give sheet number and first mark's worksheet row in a time-sorted
+block. Expect 8,805 and 8,585 workbook blocks, 57 and 44 coda rows.
+The checker reads each sheet in full, reconstructs the tag calendar
+by deployment prefix, uses decimal changes and reports all four
+sets of equal-date errors. Main and independent values agree to ten
+decimal places. No manual selection after download.
