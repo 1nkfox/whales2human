@@ -280,18 +280,23 @@ def check_spacing(rows, windows):
     gains = compare(first, "disjoint")
     rotations(first, [g for g, _ in gains])
     compare([c for c in first if c["date"] != "2014-04-29"], "disjoint-omit-April-2014")
-    samples = []
+    samples, omitted = [], []
     for _ in range(999):
         chosen = {i for draw in draws for i in draw()}
         assert len(chosen) == len(first)
         keep = [c for c in rows if c["row"] in chosen]
         samples.append([score(keep, q) for q in labels(keep).T])
+        keep = [c for c in keep if c["date"] != "2014-04-29"]
+        omitted.append([score(keep, q)[0] for q in labels(keep).T])
     print("maximum sets", total)
     for name, results in zip(("hand", "auto"), zip(*samples)):
         saving, wins = np.array(results).T
         print(name, "999 sets: min, quartiles, max", np.percentile(saving, [0, 25, 50, 75, 100]),
               "positive", (saving > 0).sum(), "wins", Counter(map(int, wins)),
               "positive and >=3 wins", ((saving > 0) & (wins >= 3)).sum())
+    for name, saving in zip(("hand", "auto"), np.array(omitted).T):
+        print(name, "same sets without 2014: min, median, max", np.percentile(saving, [0, 50, 100]),
+              "positive", (saving > 0).sum())
 
 
 def timing(root, rows, details):
