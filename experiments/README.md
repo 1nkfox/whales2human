@@ -1475,6 +1475,16 @@ filter for `absent` in both g1340 and g1347. Compare `split` and `joined` for
 g1376 and g1753 on each table. All four combinations give `all_O` = 81.
 Only the row with both groups joined has `all_E` below 81. Compare before rounding.
 
+For [1340 and 1376](../theories/current/overlap-boundaries.md#why-do-1340-and-1376-differ),
+hold g1347 and g1753 at `absent`. In sw078a the 60 paired rows plus
+four pieces give summed durations of 61.7829327 s on S01 times and
+61.7829386 s on S19A times. In S01 subtract the last click of 1354
+from the start of 1355, and the last click of 1392 from the start
+of 1394. In S19A read ICI8 of 1340 and ICI5 of 1376. For a single
+join, subtract D/L from the split `all_E` and add 62 times the gap
+divided by L, using seconds throughout. Compare with the corresponding
+`joined` row. The remaining three recordings contribute the same E.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

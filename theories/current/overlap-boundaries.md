@@ -150,11 +150,6 @@ the left. Both sets of click times give the same rounded values.
 | 1347 + 1753 | 81 | 0.99467 | 0.99741 | 0.99821 | 1.00097 | Both |
 | 1376 + 1753 | 81 | 0.99476 | 0.99652 | 0.99830 | 1.00007 | Both |
 
-All four crossings keep O at 81. With 1340 and 1376, joining 1376
-alone reverses the directed event above but leaves E at 81.060.
-Joining 1340 alone leaves the event intact and takes E to 80.968.
-The change of direction and the crossing can occur separately.
-
 Across 108 ways to change one group with the other three fixed
 (4 × 27 per table), adding its separate pieces always lowers O/E
 and takes it below one in 39 cases.
@@ -164,6 +159,41 @@ divided by span. Joining removes starts, which here outweighs adding
 the gaps to the durations. With all four groups, O stays at 82 and E
 falls from 84.831 to 83.892 on either clock. The decline below one
 therefore occurs when the extra series enter the sample.
+
+## Why do 1340 and 1376 differ?
+
+Keep just these two groups with the 217 matched rows. The **location**
+of a gap matters for the ordered event. In 1376 the neighbor starts
+41.3202 ms into the gap and is still active when the second piece
+starts. Joining removes 1393 → 1394 and adds 1376 → 1377, as
+[shown above](#which-start-counts). The entire interval of 1340 is
+clear of other rows. Its join changes no event. All four layouts have
+32 overlaps in sw078a and 49 elsewhere.
+
+The **length** of the gap matters for the expectation. With both
+groups split, sw078a has 64 starts, summed duration D ≈ 61.783 s and
+span L = 135.6937594 s. The pooled E is about 81.203. Each single
+join removes one start and includes a gap of length g in the duration.
+The REC contribution changes from 63D/L to 62(D + g)/L. Holding D
+fixed first gives **−D/L** for the lost start, then **+62g/L** for
+the gap. The table rounds each term separately after calculation.
+
+| Times | Join only | Gap (ms) | Start effect | Gap effect | Total change in E | Pooled E |
+|---|---:|---:|---:|---:|---:|---:|
+| S01 | 1340 | 481.6746 | −0.455312 | +0.220083 | −0.235229 | 80.967792 |
+| S01 | 1376 | 683.1202 | −0.455312 | +0.312125 | −0.143186 | 81.059835 |
+| S19A | 1340 | 481.6750 | −0.455312 | +0.220083 | −0.235229 | 80.967797 |
+| S19A | 1376 | 683.1780 | −0.455312 | +0.312152 | −0.143160 | 81.059866 |
+
+At O = 81 the pooled E equals 81 for a gap of 552.16 ms on S01
+times or 552.15 ms on S19A times. The shorter gap in 1340 leaves E
+below 81. The longer gap in 1376 puts E back above 81 despite the
+reversal. These values follow from the observed totals and set no
+new matching rule.
+
+With both joins, only 61 other starts remain per row. Both gaps get
+weight 61/L, so the change in E is about 0.008584 more negative than
+the sum of the two single changes. Either order gives the same result.
 
 ## How close is 1.00007?
 
