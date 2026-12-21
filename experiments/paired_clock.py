@@ -40,8 +40,10 @@ def records(root):
         for i, row in enumerate(csv.DictReader(src), 2):
             if row['Tag'] not in tags:
                 continue
+
             def ns(key):
                 return round(Decimal(row[key]) * S)
+
             n = int(row['nClicks'])
             gaps = tuple(ns(f'ICI{j}') for j in range(1, n)) if 3 <= n <= 41 else ()
             f, w = row['Focal'], row['Whale']
@@ -111,14 +113,18 @@ def predictor(root, side, marks):
         t, index = np.unique(ticks.ravel(), return_inverse=True)
         if t.min() < 40 or t.max() + 40 >= len(p) or np.any(missing[t+41] != missing[t-40]):
             raise ValueError('Incomplete target or anchor grid')
+
         def rates(begin):
             ix = t[:, None] + begin + np.arange(0, 21, 5)
             r = Rotation.from_euler('ZYX', angles[ix.ravel()])
             m = r.as_matrix().reshape(len(t), 5, 3, 3)
+
             def arc(a, b):
                 cos = ((a*b).sum(axis=(-2, -1)) - 1) / 2
                 return np.degrees(np.arccos(cos.clip(-1, 1))) / 2
+
             return arc(m[:, :-1], m[:, 1:]).sum(axis=1), arc(m[:, 0], m[:, -1])
+
         first, second = rates(-40), rates(-20)
         features = np.column_stack([p[t]/10, (p[t]-p[t-40])/2, *np.log1p(first), *np.log1p(second)])
         index = index.reshape(ticks.shape)
@@ -131,12 +137,15 @@ def predictor(root, side, marks):
         y = rates(20)[0][index]
         return np.column_stack((second[0][index[:, 0]], y[:, 0],
                                 np.median(np.take_along_axis(y, best, axis=1), axis=1)))
+
     return forecast
 
 
-def replay(root, details):
+def replay(root, details, curve):
     tags = records(root)
     pairs, spaced = panel(tags)
+    # For each mark, tag index 0 or 1 identifies 091a or 091b.
+    # Output role index 0 or 1 identifies A or B in that pair.
     # Row 0 is the original (0, 0). Other rows are the split-clock family.
     grid = boundaries(m.t-i*SHIFT for i, marks in enumerate(tags) for m in marks)
     ends = [0, 1, len(grid)]
@@ -159,13 +168,17 @@ def replay(root, details):
 
     def losses(v, col=2):
         obs, pred = v[..., 1], v[..., col]
+
         def loss(x):
             return (np.log1p(obs)-np.log1p(x))**2
+
         return loss(pred), loss(.9*pred)
+
     def gains(v):
         uncut, reduced = losses(v)
         g = uncut - reduced
         return g[..., 1], g[..., 1] - g[..., 0]
+
     gb, delta = gains(table)
     b, d = gb.mean(1), delta.mean(1)
     u, c = losses(table)
@@ -173,26 +186,32 @@ def replay(root, details):
             not np.allclose([b[0], d[0], u[0, :, 1].mean(), c[0, :, 1].mean()],
                             [.010077, .006951, .179325, .169247], atol=5e-7, rtol=0)):
         raise ValueError('April reproduction failed')
+
     def label(k):
         return 'original' if k == 0 else f'x={grid[k-1]/S:.9f}'
+
     def line(k, j):
         a, r = sorted(pairs[j], key=lambda m: -m.role)
         print(label(k), a.line, r.line, *np.round(table[k, j].ravel(), 9), round(delta[k, j], 9))
+
     if details:
         for k in ends:
             for j in range(len(pairs)):
                 line(k, j)
     print('Delta wins at original, x=0, x=11.27', *(delta[ends] > 1e-10).sum(1))
     print('metric: original, x=0, x=11.27, min at x, max at x')
+
     def report(name, v):
         lo, hi = np.argmin(v[1:])+1, np.argmax(v[1:])+1
         print(name, *v[ends].round(9), round(v[lo], 9), label(lo), round(v[hi], 9), label(hi))
+
     report('G_B', b)
     report('Delta', d)
     report('smaller', np.minimum(b, d))
     report('B uncut', u[:, :, 1].mean(1))
     report('B cut', c[:, :, 1].mean(1))
-    report('B prior', losses(table, 0)[0][:, :, 1].mean(1))
+    prior = losses(table, 0)[0][:, :, 1].mean(1)
+    report('B prior', prior)
     report('Delta -6', gains(early)[1].mean(1))
     left = np.array([a.role == 1 for a, _ in pairs])
     for name, mask in [('a to b', left), ('b to a', ~left), ('spaced', spaced)]:
@@ -208,11 +227,25 @@ def replay(root, details):
     line(0, j)
     line(ends[k+1], j)
     print('April signs survive' if min(b.min(), d.min()) > 0 else 'April signs not robust')
+    margin = np.stack([b, d, prior-c[:, :, 1].mean(1)])
+    if curve:
+        with curve.open('x') as out:
+            np.savetxt(out, np.column_stack([grid/S, margin[:, 1:].T]),
+                       fmt='%.12f', header='x_seconds G_B Delta gain_over_prior')
+    witness = margin[:, 1:].min(0).argmax() + 1
+    print('post hoc best minimum, G_B, Delta, gain vs prior', label(witness),
+          round(margin[:, witness].min(), 9), *margin[:, witness].round(9))
+    for k in ends[1:]:
+        omitted = np.stack([gb[k], delta[k]])
+        means = (omitted.sum(1, keepdims=True)-omitted)/(len(pairs)-1)
+        print('omit one', label(k), 'G_B then Delta, min max',
+              *np.stack([means.min(1), means.max(1)], axis=1).ravel().round(9))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data', type=Path)
     parser.add_argument('--details', action='store_true')
+    parser.add_argument('--curve', type=Path, help='new file for the split-clock scores')
     args = parser.parse_args()
-    replay(args.data, args.details)
+    replay(args.data, args.details, args.curve)

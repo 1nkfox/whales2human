@@ -10,6 +10,8 @@ last call goes from **0.184 m** unshifted to **5.236 or 6.559 m**. These
 are alternative readings of the same two traces. [A separate check](#is-the-search-click-depth-on-the-pressure-clock)
 on 274 and 273 search-click minutes favors unshifted pressure on
 each tag. We still cannot select a correction for the codas.
+The [paired turn comparison](#do-both-april-turn-gains-survive-the-clock-choice)
+also changes sign depending on which tag shifts.
 
 [First plan](../../experiments/coda-clock-plan.md) ·
 [Additional checks](../../experiments/coda-clock-check.md) ·
@@ -26,7 +28,8 @@ clicks recur in two tables **on each tag separately**. We also tested how
 much the choice would matter for the depth comparison in
 [@Takexito's #297](pair-range.md). The question matters for short
 movement windows such as [#453](https://github.com/DenisSergeevitch/whales2human/pull/453).
-The turn forecast is rechecked separately in that PR.
+That PR rechecks the single-tag forecast. Below we also check
+the paired April result from #454.
 
 We knew the published clocks, #297's endpoints and earlier lag summaries.
 The [first plan](https://github.com/weals-theater/whales2human/blob/cdfcd28c56c4f602cf5f7a9232dafad3869700cf/experiments/coda-clock-plan.md)
@@ -262,9 +265,87 @@ click table and the exported pressure on either April tag. Both
 may share the same processing error. We still lack a separate
 synchronization mark connecting S01 coda times to either record.
 
+## Do both April turn gains survive the clock choice?
+
+**No.** Shifting 091b alone reverses both signs on the 41 paired
+April calls in [@vezmenov's #454](https://github.com/DenisSergeevitch/whales2human/pull/454).
+Shifting 091a alone keeps both positive. The original four-date
+forecast still fails throughout. This [planned check](../../experiments/paired-clock-plan.md)
+uses both tags at once. [#453](https://github.com/DenisSergeevitch/whales2human/pull/453)
+tested a different set of calls.
+
+We reproduced [#454 at 3fdc4040](https://github.com/vezmenov/whales2human/blob/3fdc40404ba05e2b5496fb0588de08593c37af19/theories/failed/turn-window.md)
+before shifting anything. Keep the acoustic matches fixed. A's tag
+credits its wearer, B's a nonwearer. The roles can reverse between
+calls. Of 48 [S19A](../../SOURCES.md#s19a-retagged-deployment) links on
+1 April 2015, seven had a recent nonwearer start on B. Both tags had
+complete [S06](../../SOURCES.md#s06-depth-and-posture) movement for the
+remaining 41, including every candidate history window at all shifts.
+
+At each tag's first mark, predict angular path rate 2–4 s later.
+Match depth, depth change, earlier turns and marked activity to
+19 earlier moments. Compare the median of the closest five to
+90% of that median. G is the saving in squared log(1 + rate)
+error from the cut. Δ compares that saving for B against A.
+Both must be positive for the April result to hold. The last
+column repeats B's previous two seconds without the cut.
+
+| Shift added to marks (091a, 091b) | G for B | Δ | Δ wins | B error before cut | B error after cut | B prior error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original (0, 0) | +.010077 | +.006951 | 19/41 | .179325 | .169247 | .173664 |
+| (0, −11.27 s) | −.043520 | −.024450 | 19/41 | .229761 | .273281 | .122717 |
+| (+11.27 s, 0) | +.006285 | +.004808 | 20/41 | .170934 | .164649 | .135116 |
+
+On lines 2675/2745, B's observed rate changes from 4.69 to 15.56°/s
+when moving 091b back. Its uncut forecast changes from 9.88 to 4.78°/s.
+The preceding rate was already 14.02°/s on the shifted join. This
+pair has the largest endpoint change in Δ (+.004 to −.300).
+The 22 calls with 091b as B lose .088925 on average there.
+B's gain on the 19 reverse calls stays +.009055 because 091a, now B,
+keeps its original timestamps. With 12 s spacing on both tags (14 calls), Δ is
+−.055072 and +.011266 at the respective endpoints. Six seconds
+earlier the full sample gives −.022829 and −.029637.
+
+Using the rounded discrepancy from #429, consider every split
+(x, x − 11.27) in seconds, 0 ≤ x ≤ 11.27. On 091a and 091b respectively,
+move **all** start marks on each tag before rebuilding history.
+Times are rounded to nanoseconds as in #454. Between successive
+crossings of a 10 Hz boundary by any start, neither the floor nor
+membership in a half-open history window changes. Evaluate at each
+left edge and the final endpoint, 25,131 evaluations in all. This
+counts lookups on one date, with no probability assigned to a split.
+
+- G for B ranges from −.053093 to +.014594, Δ from −.052618 to
+  +.014569. The smaller of the two ranges from −.053093 to +.014347.
+- Omitting April gives −.084677 and −.125086 on the other three
+  dates. With equal date weights the four-date means stay
+  approximately between
+  −.076781 and −.059859 for B and between −.106969 and −.090172 for Δ.
+- [Post hoc challenge](../../experiments/paired-clock-plan.md#after-the-primary-sweep).
+  Can any split also beat B's prior rate? Maximize the minimum of
+  G for B, Δ and the saving over persistence, all at the same split.
+  Even the best minimum is −.003727 at x = 10.103 s. There G for B
+  and Δ are +.008169 and +.006750, but the prior wins. No split meets
+  all three conditions. The original (0, 0) lies outside this family
+  and passes all three. Dropping any one call preserves both signs
+  at each one-tag shift.
+
+A separate quaternion calculation matched all six rates and Δ for
+41 pairs at each of the three tabulated joins within 1e−8. Another
+sweep computed relative rotations directly and separated whole
+ticks from start phases. All three margins agreed within 1e−8 at
+every split. [Replay](../../experiments/README.md#paired-april-clock).
+
+The movement window and the forecast history both change. The
+comparison measures sensitivity to alignment, with no independent
+caller localization, evidence of hearing or test on a new encounter.
+Both clocks could share a further offset or drift. An error in the
+search table could leave the original alignment correct.
+
 ## Verification and next observation
 
-A second implementation used integer timestamps, rebuilt both bouts and
+For the earlier S01 depth comparison, a second implementation
+used integer timestamps, rebuilt both bouts and
 fitted slopes separately by credited direction. It recovered the zero
 counts, endpoints and changes, also finding zero for reversed and
 other-tag controls at all 60 additional integer shifts. Both checks used

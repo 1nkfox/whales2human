@@ -4293,3 +4293,31 @@ Details give the minute number, rank in the sorted unique detection
 list (one-based) and signed differences p minus z. The 119b affine
 comparison fails. The chosen +0.4 s gives a later median error of
 0.404 m versus 0.459 m without the shift. No manual selections.
+
+## Paired April clock
+
+[Plan](paired-clock-plan.md) · [Result](../theories/current/coda-clock.md#do-both-april-turn-gains-survive-the-clock-choice) · [Scorer](paired_clock.py)
+
+Use the [April environment](#april-coda-clock) and the two S06 v2
+091 files only for movement. Add the Assayag et al. [S19A table](../SOURCES.md#s19a-retagged-deployment)
+from aab40e2. D is an external directory. From the repository root
+with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1 run
+
+~~~sh
+mkdir -p "$D/S19A"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/S19A/$file"
+"$D/clock-env/bin/python" -I experiments/paired_clock.py "$D" --details
+~~~
+
+The script verifies all three hashes by basename against
+[recipient-pace.sha256](recipient-pace.sha256), where the S19A file
+has the legacy S14 path. Expect 48 links, seven recent starts excluded,
+41 cases and 25,131 split evaluations. Each detail line gives the
+join, A and B CSV lines (header line 1), then prior, observed and
+matched rates for each in degrees per second, then Δ. Expect Δ
++.006951 originally and −.024450 and +.004808 at the two endpoints.
+The approximate four-date means use the published six-decimal
+averages of the three earlier dates from [#454](https://github.com/DenisSergeevitch/whales2human/pull/454).
+Use optional `--curve FILE` with a new path to export the split
+positions, B gain, Δ and gain over repeating the previous rate.
