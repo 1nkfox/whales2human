@@ -770,6 +770,29 @@ def self_test():
     print("self-tests passed")
 
 
+def posthoc(rows, out=print):
+    """Post hoc (after scoring, not in the frozen plan): O and E_own by the age of the
+    latest other-voice first click at the event time, at equal own elapsed time."""
+    tdate = tag_dates(rows)
+    flagged = flag_duplicates(rows, tdate)
+    ivs, _, ctx, _ = build(rows, tdate, flagged)
+    rs = risk_sets(ivs)
+    lists = {t: tag_lists(c["group"], flagged) for t, c in ctx.items()}
+    bins = [(0, U // 5), (U // 5, U // 2), (U // 2, U), (U, 2 * U), (2 * U, 3 * U)]
+
+    def inbin(t, L, lo, hi):          # some first click with age in [lo, hi)
+        return count_in(L["ons"], t - hi, t - lo) > 0
+    out("POST HOC: events with an other-voice first click aged [lo, hi) s at the event time")
+    for lo, hi in bins:
+        o = e = 0.0
+        for i, R, el in rs:
+            L = lists[ivs[i]["tag"]]
+            o += inbin(ivs[i]["E"] + el, L, lo, hi)
+            e += sum(inbin(ivs[j]["E"] + el, L, lo, hi) for j in R) / len(R)
+        out(f"   [{Fraction(lo, U)}, {Fraction(hi, U)}): O {int(o)}, E_own {e:.4f}, "
+            f"O/E_own {o / e:.4f}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", nargs="?")
@@ -777,6 +800,8 @@ def main():
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--cases")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="post hoc: O and E_own by onset age (not in the frozen plan)")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -784,6 +809,9 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
+    if a.posthoc:
+        posthoc(rows)
+        return
     analyse(rows, a.rotations, cases=a.cases, procs=a.procs)
 
 
