@@ -169,6 +169,27 @@ def show(name,rows):
             print(' omit',r['a'],r['arow'],r['b'],r['brow'],f'{x-y:+.9f}')
 
 
+def sensitivity(rows):
+    # Follow-up on the predeclared scores. Do not fill in a missing observation.
+    scored = [r for r in rows if r['status'] == 'ordered']
+    ambiguous = [r for r in rows if r['status'] == 'overlap']
+    def gain(r,y):
+        return (r['p']-y)**2 - (r['q']-y)**2
+    if ambiguous:
+        fixed = sum(gain(r,r['y']) for r in scored)
+        options = [[gain(r,y) for y in (0,1)] for r in ambiguous]
+        n = len(scored)+len(ambiguous)
+        print('including ambiguous',n,'gain bounds',*[
+            (fixed+sum(map(which,options)))/n for which in (min,max)])
+    if scored:
+        print('changed choice',sum((r['p'] >= .5) != (r['q'] >= .5) for r in scored))
+        pairs = sorted({(r['a'],r['b']) for r in scored})
+        if len(pairs) > 1:
+            # Extra check. Primary rotations pool all dyads of a deployment.
+            separate = [[r for r in scored if (r['a'],r['b']) == pair] for pair in pairs]
+            print('rotate inside dyads',sum(len(s)*losses(s)[3] for s in separate)/len(scored))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data',type=Path)
@@ -188,6 +209,7 @@ def main():
             scored = [r for r in rows if r['y'] is not None]
             print(group,limit,dict(counts))
             show(group,scored)
+            sensitivity(rows)
             show('age<=30s',[r for r in scored if r['age'] <= 30])
             if scored and group not in ('241','Gulf'):
                 x,y,*_ = losses(scored)
