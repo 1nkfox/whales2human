@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Hidden opening order
+
+[T-881 plan](skew-sign-plan.md) · [Report](../theories/failed/skew-sign.md)
+
+Use [S782M](../SOURCES.md#s782m-mediterranean-dialects) as M and
+[S02 v2](../SOURCES.md#s02-pacific-codas) as P. Supply the two
+original CSV paths. The scripts check their hashes. Tested with
+Python 3.14 and NumPy 2.5.5. The checker needs only standard Python.
+
+```sh
+python3 -IB experiments/skew_sign.py "$M" "$P"
+python3 -IB experiments/skew_sign_check.py "$M" "$P"
+```
+
+Expect 3,517 and 3,377 calls. The checker prints number of calls,
+years and agreement for inferred type, direct vote and global vote.
+Its second line adds the supplied type first on the supported set.
+The third line compares inferred and local votes. Repeat for S02.
+The main program also shows regional and annual results, failed
+CSV line numbers and a post hoc refit without the largest visit.
