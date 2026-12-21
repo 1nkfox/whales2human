@@ -46,6 +46,7 @@ def panel(page):
     black = vertices((0., 0., 0.), 100)
     pink = vertices((1., 0., 1.), 2)
     assert np.all(np.diff(black[:, 0]) >= 0)
+    # Coincident abscissas use the first observation, black before magenta.
     for points in (np.vstack([black, pink]), black):
         x, idx = np.unique(points[:, 0], return_index=True)
         yield np.polyval(tx, x), np.polyval(dy, points[idx, 1])
@@ -169,13 +170,14 @@ def analyze(tracks, frames, curves, gap, black, offset, details):
             result = "outside" if who in curves else "no panel"
             for page, versions in curves.get(who, []):
                 result = measure(*versions[black], t, gap, row)
-                if result != "outside":
+                if not isinstance(result, str) or result != "outside":
                     break
             if isinstance(result, str):
                 counts[result] += 1
                 continue
             r, prior, now, extra = result
-            eligible.append(dict(row._asdict(), y=r.turn(), own=row.own+extra,
+            # A's four completed flags before the cue precede the depth gap.
+            eligible.append(dict(row._asdict(), y=r.turn(), older=row.both[-2], own=row.own+extra,
                                  both=row.both+extra, pre=prior is not None,
                                  peak=r.peak_s, back=r.back, finish=r.finish))
             counts["eligible"] += 1
@@ -231,6 +233,15 @@ def predict(data, prior, details=False, own_only=False):
         bound = np.logaddexp(0, best)-best*out.y
         print("hindsight bound", round(level.weights(out) @ bound, 8),
               "own misses", ((out.B_only >= .5) != out.y).sum())
+        if own_only:
+            def loss(value):
+                v = out.base + level.WEIGHT*(value-out.q)
+                return np.logaddexp(0, v) - v*out.y
+            rate = out.groupby(["B", "hour"]).z.transform("mean")
+            checks = [loss(out.older), (1-rate)*loss(0)+rate*loss(1), loss(rate)]
+            for key, g in [*out.groupby("pair"), ("all", out)]:
+                print("activity", key, *(round(level.weights(g) @ val.loc[g.index], 8)
+                                         for val in checks))
         if details:
             print(out.to_csv(index=False), end="")
 
@@ -251,7 +262,8 @@ if __name__ == "__main__":
     for gap in (3, 6.1):
         for black, offset in [(False, 0), (True, 0), (False, -3), (False, 3)]:
             recent = analyze(*modern, gap, black, offset, details)
-            if offset or (gap == 3 and black) or (gap == 6.1 and not black):
+            # Forecast comparison uses dense combined or coarse black only.
+            if offset or (gap, black) not in [(3, False), (6.1, True)]:
                 continue
             older = analyze(*early, gap, black, offset, details)
             whole = pd.concat([recent, older], ignore_index=True)

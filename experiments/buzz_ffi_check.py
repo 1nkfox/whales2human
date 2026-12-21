@@ -86,7 +86,7 @@ def scores(train, test):
         assert fit.success and np.max(abs(fit.fun)) < 1e-7
         np.testing.assert_allclose(expit(new @ fit.x), forecast[name], atol=1e-8, rtol=0)
     odds = forecast.history/(1-forecast.history)
-    for value, name in [(test.z, "cue"), (test.y, "best")]:
+    for value, name in [(test.z, "cue"), (test.y, "best"), (test.older, "older")]:
         revised = odds*1.5**(value-forecast.q)
         prob = revised/(1+revised)
         loss = -np.log(np.where(test.y, prob, 1-prob))
@@ -107,16 +107,25 @@ if __name__ == "__main__":
             check = recount(pdf, bundle, gap, black)
             actual = reported.set_index("b_row")
             assert set(check) == set(actual.index)
+            for trial in reported.itertuples():
+                flags, rows = bundle[0][trial.A][3:5]
+                j = trial.cue_row-rows[0]
+                assert flags[j] == trial.z and flags[j-4:j].mean() == trial.older
             for k, (back, finish, event) in check.items():
                 assert actual.loc[k, "y"] == event
-                if max(abs(actual.loc[k, "back"]-back), abs(actual.loc[k, "finish"]-finish)) > .1:
-                    print("difference", k, back, finish, actual.loc[k, ["back", "finish"]].tolist())
+            deltas = np.abs(actual.loc[list(check), ["back", "finish"]].to_numpy()
+                            - np.array(list(check.values()))[:, :2])
+            print("differences > .1 m and maximum by measure", (deltas > .1).sum(axis=0),
+                  deltas.max(axis=0).round(4))
             print("independent", len(check), sum(v[2] for v in check.values()))
             frames.append(reported)
         for pre in (False, True):
             for own in (False, True):
                 parts = [scores(a, b) for a, b in ffi.split(pd.concat(frames, ignore_index=True), pre, own)]
                 for g in [pd.concat(parts[:-1]), parts[-1]]:
-                    losses = g.groupby(["pair", "B"])[["B_only_loss", "history_loss", "cue_loss", "best_loss"]]
+                    fields = ["B_only_loss", "history_loss", "cue_loss", "best_loss"]
+                    if own:
+                        fields.append("older_loss")
+                    losses = g.groupby(["pair", "B"])[fields]
                     print("scores", len(g), pre, own, losses.mean().groupby(level=0).mean()
                           .mean().round(8).tolist())
