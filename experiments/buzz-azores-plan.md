@@ -208,3 +208,14 @@ Compare this ceiling to the margin and to the saving needed to beat
 B alone. This cannot rule out other models, stronger adjustments or
 effects of actual proximity. Record failed versions and stop if even
 this hindsight bound misses the target.
+
+The first midpoint fit saved .00010016 with a tangent ceiling
+of .00087782, below the .00254861 needed to equal B. Before
+the independent calculation, add one broader hindsight test.
+Ignore all ordering and allow a different multiplier per decision
+between zero and one, even using that row's outcome. Binary log
+loss decreases monotonically towards the correct class. Therefore
+the best permitted action in hindsight is either the full update
+or no update on each row. Compare its exact maximum saving with
+both target gaps above. Keep the same frozen forecasts and no new
+tuning. This is a bound, never a deployable strategy.
