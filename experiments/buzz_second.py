@@ -16,9 +16,9 @@ def align(tracks, p):
     ix = FIRST-START+3*np.arange(5851)
     best = min((np.median(abs(tracks['C'][:2925]-p[ix[:2925]+s])), abs(s), s)
                for s in range(-60, 61))[2]
-    for shift in sorted({0, best}):
+    for shift, bias in [*( (s, 0) for s in sorted({0, best}) ), (-15, -14.76)]:
         valid = True
-        z = p[ix+shift]
+        z = p[ix+shift]+bias
         for part in [slice(2925), slice(2925, None)]:
             errors = [abs(tracks[k][part]-z[part]) for k in 'CAB']
             med, p90 = np.percentile(errors[0], [50, 90])
@@ -26,9 +26,9 @@ def align(tracks, p):
             print('clock', shift, len(errors[0]), 'C median p90, A B medians',
                   np.round([med, p90, *rivals], 4))
             valid &= med <= 5 and p90 <= 15 and med < min(rivals)
-        print('accepted', shift, bool(valid))
+        print('accepted', shift, bias, bool(valid))
         if valid:
-            yield shift, z
+            yield shift, bias
 
 
 def main(folder, profile):
@@ -38,7 +38,7 @@ def main(folder, profile):
     p = g.depth.to_numpy()
     assert np.isfinite(p).all()
     tracks = turn.latte(folder/'latte.pdf')
-    print('accepted shifts', [s for s, _ in align(tracks, p)])
+    print('accepted shifts', list(align(tracks, p)))
 
 
 if __name__ == '__main__':
