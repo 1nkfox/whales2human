@@ -671,3 +671,112 @@ or different timing precision. To test these assignments we still
 need original tag channels tied to the two clocks and evidence
 about the speaker independent of the disputed labels. This source
 check adds no biological encounter or evidence of hearing.
+
+## Can one coda identify a March clip?
+
+T-789 · 21 December 2026 · @weals-theater with OpenAI Codex · exploratory
+
+**Neither apparent match from the nine disputed overlaps identifies
+a recording.** The [previous search](#could-wham-locate-the-march-overlaps)
+found no complete two-call pattern within 150 µs. At 1 ms even
+reversed patterns matched in 86 files against 73 forward. A short
+clip might contain a single coda and cut off its companion. We
+[fixed a separate search](https://github.com/weals-theater/whales2human/commit/f0479af26a5d2868048931ff32a1e3357dca8732)
+before scoring single calls and kept the earlier result.
+
+### Which recordings qualified?
+
+Use the 31 March 2015 annotations of [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment).
+Of 333 sw090a rows, 332 qualified. Of 295 sw090b rows, 293 qualified.
+Require a recording key with an underscore, positive intervals and
+at least five marks, allowing shorter codas for the disputed calls.
+All 36 individual views from the nine overlaps qualified with at
+least five marks. The 625 qualifying rows can include several views
+of the same event. Row numbers here count the header.
+
+Scan all 1,501 [Paradise et al. WhAM files, S07](../../SOURCES.md#s07-wham-clips).
+Of 2,634 channels, 1,153 have a [T-81 peak](../../experiments/two_tag_audio.py)
+within 2 ms of the presumed 0.5 s crop position. Require a different
+successive peak within 150 µs of each offset. Check the first five
+marks and then the complete coda, comparing the same calls with
+interval order reversed. Forward and backward peak assignment agree.
+Both [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues)
+controls, rows 56 and 58 in clips 1258 and 1260 respectively,
+pass on both channels with starts within 1 ms of 0.5 s.
+
+| Timing | Marks | Distinct rows | Files | Row, file and channel combinations | Disputed rows |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Forward | First five | 21 | 16 | 24 | 2 |
+| Reversed | First five | 33 | 19 | 33 | 2 |
+| Forward | Whole call | 19 | 16 | 22 | 2 |
+| Reversed | Whole call | 28 | 18 | 28 | 2 |
+
+A lead requires the **same complete call on both channels** with
+anchors within 1 ms, plus at least three common companion marks on
+both channels. Use the paired call for disputed examples and the
+nearest other start in the same recording elsewhere. Check only
+marks inside the clip and more than 2 ms from all selected marks.
+No complete call, forward or reversed, passed the two-channel test.
+
+- In 493, channel 2 matched row 2180 on sw090a at zero-based sample
+  24017. None of the five covered marks from its companion row 2181
+  matched. Channel 1 matched another row, 2214, and reversed row 2307.
+- In 494, channel 1 matched row 2330 on sw090b at sample 24010.
+  Two of five covered marks from row 2331 matched. Reversed row 2468
+  matched at that same anchor.
+
+These rows belong to different overlaps. Reversal fits and competing
+placements limit specificity. A different crop origin, a weak mark,
+an echo or clock error could also hide a real match. The
+[timing replay](../../experiments/README.md#march-single-coda-search)
+makes no manual assignments.
+
+### Does the spectrum support clip 493?
+
+**No.** The single-channel timing fit for row 2180 fails all
+three [spectral checks fixed after the timing scan](https://github.com/weals-theater/whales2human/commit/bbe1b7186762332ea677debaa4b1a9d006bac3f5).
+The five clicks score .780344 against coda 7107. We required .85,
+a rank of 14 or better among 1,316 reference codas and first place
+among the 299 with the same five automatic labels. Its ranks are
+94 and 79. This weakens the case for retrieving the same waveform.
+
+We joined the [S19A](../../SOURCES.md#s19a-retagged-deployment)
+marks to [Beguš and Sprouse's S182C spectra](../../SOURCES.md#s182c-click-spectra)
+and [Beguš et al.'s S58B labels](../../SOURCES.md#s58b-spectral-labels)
+by coda number. The other disputed fit, row 2330 in clip 494, is
+coda 7263. It has no reference in either spectral table used here.
+Row 2330 is local role 3 with ID zero. FORK names the wearer.
+Neither 493 nor 494 appears in the [47 earlier inferred links](../../experiments/recipient/wham.csv).
+
+On [Paradise et al.'s WhAM excerpts](../../SOURCES.md#s07-wham-clips)
+use channel 2 and the first five marks. Keep the timing anchor 24017
+in 493. The controls use the nearest T-81 peak within 1 ms of 0.5 s.
+Repeat both controls after resampling to 48 kHz. At 120 kHz for
+analysis, locate the largest absolute sample within 150 µs of each
+expected mark. Use the [published 3.5 ms window](https://www.biorxiv.org/content/10.1101/2025.06.09.658556v1.full)
+and normalize the 34 power bins between 2 and 10 kHz separately per
+click. Average the five sums of square roots of corresponding power
+fraction products. A value of one means identical normalized shapes.
+
+| Clip | Coda | Input kHz | Score | Rank overall | Rank within first five labels |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 1258 | 4985 | 120 | .997709 | 1/1316 | 1/742 |
+| 1258 | 4985 | 48 simulated | .997742 | 1/1316 | 1/742 |
+| 1260 | 4987 | 120 | .998135 | 1/1316 | 1/742 |
+| 1260 | 4987 | 48 simulated | .998149 | 1/1316 | 1/742 |
+| 493 | 7107 | 48 | .780344 | 94/1316 | 79/299 |
+
+Both controls begin with five a labels. Coda 7107 has five i labels,
+with individual scores .739, .780, .813, .760 and .809. The controls
+are two examples from the same deployment. Their resampled versions
+test rate conversion only. They cannot establish sensitivity to
+overlap or a different receiver. Decimal timing, direct Fourier
+sums and distances between square-root spectra reproduce the peak
+positions, scores and ranks in the [replay](../../experiments/README.md#clip-493-spectral-check).
+
+The two disputed WAV headers report stereo 48 kHz. [Sharma et al.](https://www.nature.com/articles/s41467-024-47221-8)
+describe stereo 120 kHz DTag audio. The [WhAM card](https://huggingface.co/datasets/orrp/DSWP)
+includes other recording systems and lacks per-file provenance.
+Neither the rates nor the failed comparison can rule out another
+recording of the same event. No date, caller credit or encounter
+has been added.

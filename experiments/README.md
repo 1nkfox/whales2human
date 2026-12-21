@@ -4435,3 +4435,49 @@ on synthetic cases, then scans all 2,634 channels. Expect both
 positive controls on both channels, zero complete 150 µs matches
 and 73, 86 and 73 matching files at 1 ms for the observed, reversed
 and delayed templates respectively. No manual audio assignments.
+
+## March single coda search
+
+T-789 · [Plan](quietjoin_anchor_plan.md) · [Result](../theories/current/quietjoin.md#can-one-coda-identify-a-march-clip)
+
+Set D to an external folder with the original
+[S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S01/sperm-whale-dialogues.csv](../SOURCES.md#s01-dominica-dialogues)
+and 1.wav to 1501.wav directly under [S07](../SOURCES.md#s07-wham-clips).
+The [earlier search](#march-overlap-audio-search) lists dependencies.
+Use Python 3.11+ with NumPy, SciPy, SoundFile and xlrd.
+The script checks both CSV hashes and the combined WAV digest.
+
+```sh
+python3 -IB experiments/quietjoin_anchor.py "$D/S19A/retag.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S07"
+```
+
+Expect 332 and 293 eligible rows. Each complete match prints S19A row,
+direction, length, file number, sampling rate, channel, anchor sample
+and counts of covered and matched companion marks. Only forward fits
+test companion marks. The summaries count unique rows, files,
+row–file–channel combinations and disputed rows. Expect 19/16/22/2
+for whole forward calls and 28/18/28/2 reversed. Neither yields a
+two-channel fit. Both known controls pass on both channels.
+
+## Clip 493 spectral check
+
+T-789 · [Plan](quietjoin_spectra_plan.md) · [Result](../theories/current/quietjoin.md#does-the-spectrum-support-clip-493)
+
+Under an external folder D place [S07](../SOURCES.md#s07-wham-clips)
+493.wav, 494.wav, 1258.wav and 1260.wav inside S07, plus
+[S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S58B/codasp.csv](../SOURCES.md#s58b-spectral-labels) and
+[S182C/clickspec.csv](../SOURCES.md#s182c-click-spectra).
+The script checks each SHA-256. Tested with Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/quietjoin_spectra.py "$D"
+```
+
+Expect both controls to rank first before and after resampling,
+493 to score .78034413 and rank 94/1316 overall and 79/299 within
+the same first five labels. Clip 494 has no reference for 7263.
+Direct Fourier sums and an equivalent distance calculation must
+agree within 1e−10 per click, with identical ranks.
