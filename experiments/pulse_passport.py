@@ -109,7 +109,7 @@ def fmt(values):
     return ','.join(f'{float(x):.9f}' for x in values)
 
 
-def test(visits, label, fields, details):
+def test(visits, label, fields, details, omit=None):
     hits, wrong, known, unseen = defaultdict(list), [], [], []
     for part in visits:
         c = part[0]
@@ -128,17 +128,19 @@ def test(visits, label, fields, details):
             if details:
                 print('distance', label, c.tag, name, fmt([distances[name]]))
         alternatives = sorted((d, name) for name, d in distances.items() if name != c.name)
-        if not alternatives:
-            raise ValueError('no distractor')
-        alt, rival = alternatives[0]
-        wrong.append(alt)
+        alt, rival = alternatives[0] if alternatives else (float('inf'), '-')
+        if alternatives:
+            wrong.append(alt)
         if c.name not in distances:
             unseen.append(alt)
-            print('new', label, c.tag, c.name, rival, fmt([alt]))
+            if omit is None:
+                print('new', label, c.tag, c.name, rival, fmt([alt]))
             continue
         truth = distances[c.name]
         hits[c.name].append(int(truth < alt))
         known.append((truth, alt))
+        if omit is not None:
+            continue
         anchor = profile(library[c.name])[0]
         near = [n for n, g in library.items() if n != c.name and abs(profile(g)[0]-anchor) <= F(1, 10)]
         unit = [n for n, g in library.items() if n != c.name and g[0].unit == c.unit]
@@ -147,6 +149,12 @@ def test(visits, label, fields, details):
               'near', near, 'unit', unit)
     if not known or not wrong:
         return
+    if omit is not None:
+        print('omit', omit, label, len(known), 'hits', sum(t < a for t, a in known),
+              'zero-false ceiling', sum(t < min(wrong) for t, _ in known))
+        return
+    print('challenge', label, 'ceiling new only', sum(t < a and t < min(unseen) for t, a in known),
+          'masked only', sum(t < min(y for _, y in known) for t, _ in known))
     cut = F(1, 20)
     # False acceptance means any candidate within the cutoff, including a tie.
     print('score', label, len(known), 'hits', sum(sum(v) for v in hits.values()),
@@ -174,7 +182,9 @@ def run(calls, case, details):
         print('profile', case, name, group[0].name, fmt(profile(batch)), *(c.row for c in batch))
     for label, fields in [('full', (0, 1, 2)), ('median', (0,)), ('spread', (1, 2))]:
         test(visits, label, fields, details)
-    return visits
+        if case == 'base' and label != 'spread':
+            for day in sorted({g[0].day for g in visits}):
+                test([g for g in visits if g[0].day != day], label, fields, False, day)
 
 
 def context(calls, folder, details):
@@ -253,6 +263,9 @@ if __name__ == '__main__':
     ap.add_argument('--sensors', type=Path, help='parent of S06 directory')
     args = ap.parse_args()
     calls, disputed = read(args.table)
+    for tag in sorted({c.tag for c in calls}):
+        initial = [c.row for c in calls if c.tag == tag][:10]
+        print('timing flags', tag, len(disputed.intersection(initial)), 'of', len(initial))
     run(calls, 'base', args.details)
     run([c for c in calls if c.row not in disputed], 'clean', args.details)
     run([c for c in calls if c.n == 5], 'five', args.details)

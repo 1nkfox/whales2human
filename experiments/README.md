@@ -4229,3 +4229,31 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Pulse passport
+
+[T-609 results](../theories/failed/pulse-passport.md) ·
+[Plan](pulse-passport-plan.md) · [Context](pulse-context-plan.md) ·
+[Checks after scoring](pulse-passport-checks.md)
+
+Use Python 3.11+ (tested on 3.12.16). Put the original
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV from aab40e2 in
+`$D/S19A/roles.csv` outside the checkout. For the optional sensor
+analysis install SciPy (tested with 1.17.0). Download the ten PRH files
+from [S06 v2](../SOURCES.md#s06-depth-and-posture) to `$D/S06/`.
+Use sw14_114b and 119b, sw15_078a, 085a, 090b, 091a, 097a and 100a,
+and sw16_133a, each ending in `prh10.mat`, plus `sw16_134aprh13.mat`.
+[Exact names and SHA-256](pulse_passport.py). Each run checks all
+requested inputs. No manual decisions or generated inputs.
+
+~~~sh
+python3 -I experiments/pulse_passport.py "$D/S19A/roles.csv"
+python3 -I experiments/pulse_passport.py "$D/S19A/roles.csv" --details --sensors "$D"
+~~~
+
+Expect 1,350 retained series. First-ten hits 5, 5 and 0 of 6 for
+full, median and spread. The combined zero-false-accept ceiling is zero
+for both primary rules. For five-click series both ceilings become one.
+With sensors expect 85 depth anchors before matching and zero afterwards,
+149 pitch anchors before and 74 afterwards, 14 disjoint. Details include
+all distances in ms, CSV lines (header 1) and zero-based samples.
