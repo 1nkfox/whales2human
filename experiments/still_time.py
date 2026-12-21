@@ -109,12 +109,20 @@ def run(root):
                 groups[str(threshold)].append(obs)
                 if threshold == .1:
                     local.append(obs)
+                    # Post hoc check. Keep history fixed and begin at or
+                    # after the second acoustic mark, rather than before.
+                    first = int((q*10).to_integral_value(rounding='ROUND_CEILING'))
+                    changes = np.diff(p[first:first+81:10])
+                    forward = (abs(changes) <= threshold).sum()
+                    groups['next tick'].append((tag, z, forward))
                     if j >= stop:
                         groups['disjoint'].append(obs)
                         stop = j+80
         for i, (t, z, y) in enumerate(local):
             other = local[(i+len(local)//2) % len(local)]
             groups['rotate'].append((t, z[:-1]+[other[1][-1]], y))
+    print('labels changed', sum(x[-1] != y[-1] for x, y in
+                                zip(groups['0.1'], groups['next tick'])))
     for name, events in groups.items():
         losses = defaultdict(list)
         for t, z, y in events:

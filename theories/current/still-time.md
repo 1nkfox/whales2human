@@ -14,7 +14,8 @@ gave .703198. This leaves no useful improvement over the simpler rival.
 Use [S19A](../../SOURCES.md#s19a-retagged-deployment) and
 [S06](../../SOURCES.md#s06-depth-and-posture) with the plan's coverage
 and the same release trimming as [#453](https://github.com/DenisSergeevitch/whales2human/pull/453).
-Use the tick at or immediately before the second nonwearer mark.
+Issue the prediction at the second nonwearer mark, when the gap
+is known. Use the latest sensor tick at or before that mark for history.
 Count the next eight one-second net depth changes with magnitude at
 most .1 m, including exact equality. Quiet vertical movement can
 include horizontal swimming and within-second reversals. This measure
@@ -38,3 +39,12 @@ quiet periods remain alternatives. The data are reused and the source
 role does not establish receipt. Test against persistence on fresh,
 synchronized tracks with measured source distance and independent onset
 labels before interpreting a link to movement.
+
+## Sensor timing check after the main run
+
+The original target starts at the preceding tick. Up to 0.1 s of
+its first second can therefore precede the second acoustic mark.
+Move only the target to the first tick at or after that mark.
+This changes 265 of 1,294 labels. Error goes from .918758 to
+.903268 s with the gap. Persistence still wins at .696558 s.
+The original results above are retained for comparison.
