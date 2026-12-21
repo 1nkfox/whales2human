@@ -57,3 +57,15 @@ as replication. Independently recompute from source. No animal identity,
 communication content, evidence of hearing, or extrapolation to missed
 pulses. A positive would motivate a separate survey under independent
 sampling, never a change in the translation progress bar.
+
+### After scoring, before a stronger coverage control
+
+H4 gave 42.38% and 40.76% lower error than blocks. The selected values
+are in the reference. For a disjoint check in the same first 128 marks
+and the literal systematic panel, reserve 32 random marks and keep the
+remaining 96 sorted. Compare all six regular starts, blocks and paired
+starts of 16 against those same 32. Also try a random sample of 16 from
+96 without replacement and one independently drawn per stratum of six.
+Use 128 splits per file, seed 77301, equal files within date then equal
+dates. Is regular spacing helping beyond random coverage? Report both
+differences with no new pass condition. Limited to this finite window.
