@@ -77,3 +77,9 @@ any split of cue ages within the original range separately in every
 stratum. This is a deliberately optimistic bound, never a new forecast.
 Check the aligned clocks against the tabulated offsets and report
 how many starts were lost to conflicting roles.
+
+The first checker stopped on a 54-click sw061b series outside these
+dates (40 interval columns). Limit the parser to the four dates as in
+the scorer. Add counts of distinct cycles and positive ticks. No score
+or selection rule changed. Earlier ceilings for informative pairs were
+all zero.

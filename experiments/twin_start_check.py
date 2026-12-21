@@ -16,6 +16,8 @@ start, gaps, rec, focal, invalid = {}, {}, {}, set(), set()
 with next(base.glob('dswp-2014-2016-retagged-maor-2025.csv')).open() as f:
     for i, row in enumerate(csv.DictReader(f), 2):
         tag = row['Tag'][2:]
+        if tag[:3] not in ("119", "078", "090", "091"):
+            continue
         start[i] = D(row['TsTo'])
         gaps[i] = [D(row['ICI'+str(k)]) for k in range(1, int(row['nClicks']))]
         rec[i] = row['REC']
@@ -62,6 +64,8 @@ def audit(name, other, offset, p, q, counts, ceiling):
             hit = int(bool(event) and start[target]-now <= D('.5'))
             if event and target not in invalid:
                 pool.append((age, hit))
+                counts["cycles", b] = 1
+                counts["target tick"] += hit
             m, n = int(now*10), int((now+offset)*10)
             if min(m, n) < 40 or m >= p.size or n >= q.size:
                 continue
@@ -129,7 +133,8 @@ for x, y, clock in sets[:4 if '--all' in sys.argv else 3]:
     for k in ('issued', 'unknown', 'disputed', 'recent', 'older'):
         assert f"'{k}': {counts[k]}" in day if counts[k] else f"'{k}':" not in day
     print(x, 'offset', median(dense), len(dense), 'conflicts', len(clashes),
-          'other exclusions', len(set(all_rows) & (invalid-clashes)), 'ceilings', *limits)
+          'other exclusions', len(set(all_rows) & (invalid-clashes)), 'ceilings', *limits,
+          'cycles', sum(isinstance(k, tuple) for k in counts), 'hits', counts['target tick'])
 expected = [(t[2][3:], *map(int, t[3:-1]), float(t[-1]))
             for t in map(str.split, out) if t[:2] == ['pair', 'main']]
 assert expected == actual
