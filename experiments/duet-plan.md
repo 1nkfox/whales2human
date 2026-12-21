@@ -778,3 +778,29 @@ same date sensitivities. Count the individual wrong matches forcing
 the limit. Test the half-coverage target again on this mixture.
 The mixture is a stress test. Its proportions need not occur in
 nature. No additional cutoffs or biological claims.
+
+### Calendar audit after 03d2b417
+
+The half-coverage bound with actual outsiders moved from 5/21
+at zero errors to 12/21 under wider date uncertainty. The latter
+has **fewer** guaranteed rivals. One original history, LNL160,
+has a .41 year spread of start estimates. Unlike the others it
+would fail the .20 year agreement check used for the 31 additional
+IDs. The original plan kept the outer range and filtered on all
+photo sightings instead. Also apply the stricter filter to all
+IDs and show lost coverage, including outsider errors. Keep the
+original result. Count repeated uses of measurements and how
+often reference and query map to the same approximate half-year.
+
+Stress the shortlist on the original eligible 18. Include every
+additional reference that **could** be earlier and within one
+year for some pair of admissible dates, including overlapping
+date intervals. Give each other whale its closest possible
+measurement in pulse distance, even if the newest would differ.
+Hold the true latest reference fixed. This overstates competition
+and is only a lower bound on retention. It cannot be used as a
+forecast. Report how many are guaranteed still in the first two,
+breaking ties against the correct name, first at the measured
+distances then allowing ±20 µs per distance adversely. Separate
+the six histories and the enlarged library. Keep the same 75%
+benchmark. No more tuning on these observations.
