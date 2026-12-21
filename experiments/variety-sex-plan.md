@@ -222,3 +222,14 @@ also gave 61, 189 and 32. Enumerating all 72 count profiles of size
 32 on March 19 gave maximum .468. Adding all exclusions to the leading
 March 31 type gave .616. This bounds the catalogue comparison only.
 [Full results and next test](../theories/failed/variety-sex.md).
+
+## Type definition after the clean replay
+
+Fork's March 31 sample has 13 each of two five-click types. Check the
+dependence on that distinction. On the same retained calls, collapse
+everything to click count. Then split **only five-click calls** by the
+already fixed quick opening (≤180 ms). Report both outcomes. Check
+the historical rank and forecast using these two definitions as
+sensitivities on the same typed histories, retaining NOISE exclusions.
+The published categories may depend on corpus-wide clustering.
+No tuning or new claim of transfer.
