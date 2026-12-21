@@ -71,3 +71,11 @@ and an independent check. Gates above are fixed independently of these numbers.
   parsers and summaries; imports neither the analysis nor closing.py) that must
   agree on every published count.
 - Inputs outside the checkout; only derived aggregates and scripts committed.
+
+## Review correction (2026-12-21)
+
+The maintainer asked to limit the public summary to observed sample counts and
+the W01 sensitivity. S02 GAL has 5,008/10,959 codas with at most five clicks;
+S03 has 480/687 (69.87%), above every listed clan. Three marginal ranges do not
+establish a common mix or rule out annotation effects. The exploratory result
+stays out of the discovery list. Frozen gates are unchanged.
