@@ -71,3 +71,41 @@ annotated tag. This is a separate exploratory sensitivity check.
   Keep all other decisions fixed. Separate a class switch, a change in
   eligibility, and an actual timing discrepancy. Do not infer physical
   measurement accuracy from these tests.
+
+## The March 2 overlap, after checking the single-mark bound
+
+Exploratory follow-up on S01 1197/1198 at 18852.6096 s on sw061b003.
+Already seen before this extension: both rows, their gaps, roles, S19A
+pulse intervals, the S2B inventory for these IDs, the one-mark bound,
+the W02 outcomes and previous S07 placements. A shorter opening for the
+putative wearer could remove one sound miss. Keep the W02 rule, pressure
+processing, score and 45 original trips above. No new date or recipient.
+
+* Join S01 to S19A and S81A by unique tag/onset within 1 ms as above.
+  Check both sequences, roles, coda numbers and all available within-click
+  pulse intervals (IPI). Treat these as related annotations. Keep the IPI
+  attached to its mark. Compare with the nearest earlier and later complete
+  five-click calls per role in the same S01 REC, excluding this pair.
+  As a diagnostic only, sum absolute deviations from each role's flanking
+  median over all ten marks. Report ties and the best switching alternative.
+  No fitting or decision by IPI. IPI may have informed the original labels.
+* Enumerate every chronological five versus five assignment of the ten
+  existing marks. Count switches by number of exchanged pairs. Separate
+  both original starts fixed, wearer's start fixed, and unrestricted.
+  Identify which original marks a minimal exchange must move. Include a
+  complete role swap and one-way single transfers separately. Four clicks
+  lose eligibility. Do not invent a replacement trip or treat 1198 as an
+  additional trip. Recompute speed at each onset, fifth-click eligibility
+  and outcome from S06. A switch matters if it changes the original score.
+  Counts are possibilities, never probabilities or corrected labels.
+* Seek the original waveform. Search all 1,501 S07 clips at arbitrary
+  offsets for each five-mark pattern and the ten together. Use the broad
+  energy filter in recipient/wham.py, sum channels, 100 times median
+  energy, peaks separated by at least 4 ms. Anchor on each peak and allow
+  ±2 ms for every other mark. Include reversed gaps and a known same-tag
+  positive (S01 58 in clip 1260). Check S2B spectra with the existing
+  recipient/spectra.py identification rule and its calibration exclusion.
+  Verify ordered matches by click offsets agreeing within 1 ms. Timing
+  alone cannot identify the recording. Without an authenticated waveform
+  leave actual assignment errors unresolved. No relabeling or publication
+  of raw data.
