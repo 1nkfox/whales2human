@@ -4229,3 +4229,19 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-591 Ship-noise labels from timing
+
+[Report](../theories/failed/noise-gaps.md) · [Plan](noise-gaps-plan.md)
+
+Use Python 3.13.11, NumPy 2.3.5. Get the pinned inputs from
+[Diamant et al. (2026), S82R](../SOURCES.md#s82r-recording-identifiers) and [Sharma et al. (2024), S01](../SOURCES.md#s01-dominica-dialogues).
+Place `Results.xlsx` and `sperm-whale-dialogues.csv` one directory above the checkout.
+Run from the repository root with assertions enabled.
+
+```sh
+python3.13 -I experiments/noise_gaps.py ../Results.xlsx ../sperm-whale-dialogues.csv
+```
+
+The [script](noise_gaps.py) checks the source digests and prints aggregate results.
+Adding the three interior click positions raised loss from 1.1946 to 1.2215 bits per opening. The full model lost on all four dates.
