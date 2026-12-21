@@ -67,6 +67,7 @@ def detail(x, y, folder):
               hits[:, 3].max(), "B at or after A", (hits[:, 3] >= 0).sum(),
               "zero possible", ((hits[:, 2] <= 0) & (hits[:, 3] >= 0)).sum())
         if not reverse:
+            print("B starts", hits[:, 1].min(), hits[:, 1].max())
             lo, hi = 20, 1+len(x)
             while hi-lo > 1:
                 k = (lo+hi)//2
@@ -83,9 +84,51 @@ def detail(x, y, folder):
             print("shift counts", counts)
 
 
-def main(folder, path):
+def local(table, path):
+    # T-127 recording clocks vs relative exposure ticks on pages 94 and 110.
+    from . import buzz_ffi as ffi
+
+    check(path, ffi.PLOTS)
+    start = 20*3600+22*60+16.2
+    with ffi.pymupdf.open(path) as pdf:
+        offsets = {}
+        for tag in ("182a", "182b"):
+            x, y = next(ffi.panel(pdf[ffi.EARLY[tag]-1]))
+            x = x + 22*3600 + 18*60 - start
+            t, z = np.asarray(table[tag]).T
+            t = t+CLOCK[tag]-start
+            for low, high in ((-600, 0), (60, 660), (0, 60)):
+                use = (t >= low) & (t < high)
+                loss = []
+                for dt in np.arange(-100, 101)/10:
+                    u = t[use]+dt
+                    j = np.searchsorted(x, u).clip(1, len(x)-1)
+                    j -= u-x[j-1] <= x[j]-u
+                    r = (y[j]-z[use])[abs(u-x[j]) <= 3]
+                    if len(r) < 30:
+                        continue
+                    loss.append([np.median(abs(r)), np.median(abs(r-np.median(r))), dt])
+                if loss:
+                    a = np.asarray(loss)
+                    best = a[np.argmin(a[:, :2], axis=0), 2]
+                    print("local", tag, low, use.sum(), best, a[:, :2].min(axis=0).round(3))
+                    offsets[tag, low] = best
+    for low in (-600, 60, 0):
+        if not all((k, low) in offsets for k in table):
+            continue
+        for da, db in zip(offsets["182b", low], offsets["182a", low]):
+            a, b = [np.unique(np.asarray(table[tag])[:, 0])+CLOCK[tag]+dt-start
+                    for tag, dt in [("182b", da), ("182a", db)]]
+            candidates = [(u, v, l, h) for u, v, l, h in
+                          common(a[(a >= 0) & (a < 62)], b, 5) if u < 60]
+            print("sensitivity", low, "B-A shift", round(db-da, 2), "forward, B no earlier",
+                  len(candidates), sum(h >= 0 for _, _, _, h in candidates))
+
+
+def main(folder, path, plots):
     check(path, "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2")
     groups = {k: [] for k in CLOCK}
+    paired = {"182a": [], "182b": []}
     with path.open("rb") as f:
         next(f)
         for line in f:
@@ -93,6 +136,9 @@ def main(folder, path):
             k = tag[-5:-1].decode()
             if k in groups and tag[1:5] in (b"sw17", b"sw19") and depth != b"NA":
                 groups[k].append(float(sec))
+                if k in paired:
+                    paired[k].append((float(sec), float(depth)))
+    local(paired, plots)
     for k, values in groups.items():
         groups[k] = np.unique(values) + CLOCK[k]
     for file, digest, tag, stamp, flag in [
@@ -111,7 +157,7 @@ def main(folder, path):
             for pad in (0, 5):
                 # Allow a window to extend beyond the bin if it starts in it.
                 z = x[(x >= -pad) & (x <= 62+pad)]
-                print("pad", pad, [sum(u < 60+pad for u, *_ in common(z, y, w, rev))
+                print("pad", pad, [sum(1 for u, *_ in common(z, y, w, rev) if u < 60+pad)
                                   for w in (5, 60) for rev in (False, True)])
             if i == 19661:
                 detail(x[(x >= 0) & (x < 60)], y, folder)

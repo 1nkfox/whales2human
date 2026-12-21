@@ -30,6 +30,9 @@ def origin(name, tracks, panels, data, fixed=None):
         x, y = t[ok]/1000, depth[ok]
         tolerance, minimum = 1, 30
 
+    possible = (ct >= x[0]-125) & (ct <= x[-1]+125)
+    ct, cz = ct[possible], cz[possible]
+
     def errors(s, early):
         u = ct+s
         ix = np.searchsorted(x, u).clip(1, len(x)-1)
@@ -117,5 +120,6 @@ if __name__ == "__main__":
                      if name in overrides else best)
             origins[name] = (base, best, other, base+overrides[name] if name in overrides else best)
             runs[name] = bursts(np.unique(g.sss))
-        for fit in [1, 0, 2, 3]:
+        # Raw tag-on, fitted, alternative and alternative including failed clocks.
+        for fit in [0, 1, 2, 3]:
             search(rows, tracks, runs, origins, fit)
