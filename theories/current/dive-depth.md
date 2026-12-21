@@ -17,20 +17,20 @@ The plan was committed before the scorer existed. It is **exploratory**. All rec
 
 ## Who qualified
 
-The 21 tags with an S06 sensor file had 152 candidate descents past 100 m. Tag 114a has no sensor file. The S06 file for 103a (2016-04-12, a spent later date) is not in this run's pinned set. Neither tag can contribute dives.
+The 22 tags with an S06 sensor file had 159 candidate descents past 100 m. Tag 114a has no sensor file. After review the S06 file for 103a (2016-04-12, a spent later date) was added to the pinned set. It adds 7 candidates and 5 retained dives on a later date. The development cohort is unchanged. Earlier version, without 103a: 21 tags, 152 candidates, 5 at record start, 9 sensor glitches and 95 retained.
 
 | Reason | Dives |
 | --- | ---: |
 | tag without wearer label (133b) | 10 |
-| starts at record start | 5 |
-| sensor glitch (non-finite, a jump of more than 10 m per sample, or deeper than 2,000 m) | 9 |
+| starts at record start | 6 |
+| sensor glitch (non-finite, a jump of more than 10 m per sample, or deeper than 2,000 m) | 10 |
 | dive incomplete | 1 |
 | no previous dive | 14 |
 | coda end unknown (a row in the interval with more than 40 clicks or a zero stored gap) | 4 |
 | duplicate in history | 10 |
 | duplicate in target | 4 |
-| **retained** | **95** |
-| total | 152 |
+| **retained** | **100** |
+| total | 159 |
 
 **Cross-view duplicates.** 457 S19A rows are flagged: a wearer coda with the same click count and every gap within 2 ms on another tag of the same date, flagged on both tags. The flags removed **14 dives**: 10 whose surface interval contained a flagged row and 4 with a flagged row during the dive. The second check looks past t0. The maintainer's duplicate rule requires it, and a sensitivity run without it is reported below.
 
@@ -46,7 +46,7 @@ Most coda-rich surface intervals were lost for structural reasons. `--details` l
 | 2015-03-26 | 5 | 1 | 816 m | 804 m | 085a |
 | 2015-03-31 | 4 | 0 | – | 911 m | 090a, 090b |
 
-The later, spent dates add 32 dives (2015-04-01, 2015-04-07, 2015-04-10, 2016-05-12 and 2016-05-13), and 2 of them are cue dives. "Others" means **no annotated non-wearer coda**, not silence. The annotation may not cover those intervals.
+The later, spent dates add 37 dives (2015-04-01, 2015-04-07, 2015-04-10, 2016-04-12, 2016-05-12 and 2016-05-13), and 4 of them are cue dives. Earlier version, without 103a: 32 dives on five dates, 2 cue dives. "Others" means **no annotated non-wearer coda**, not silence. The annotation may not cover those intervals.
 
 ## Result
 
@@ -81,7 +81,7 @@ The largest counterexample is the dive after the richest bout, 173 non-wearer co
 | Only intervals with at least one annotated coda of any role | +27,381.00 | +14.87 m (7) | only 8 development dives on 3 dates. Dropping 2015-03-02 leaves one dive per date, and that refit is degenerate (gain 0) |
 | Without the target-window duplicate block | −1,996.05 | **−24.91 m (9)** | the two re-admitted cue dives (2015-03-31, 090a and 090b, late in their records) were shallow. The sign reverses (frozen rule: refuted) |
 | Placebo: non-wearer codas after the dive | −2,340.09 | +17.73 m (10) | coefficients positive in 6/7 folds, as for the real cue. This is consistent with a behavioural-state explanation. It does not identify one |
-| Later dates, train on all development dates (spent) | +226.22 | −15.91 m (2) | two cue dives, opposite sign |
+| Later dates, train on all development dates (spent) | +356.22 | +51.82 m (4) | MSE 7,633.30 → 7,277.08 m². Adding 103a after review is post hoc. Its two cue dives (10 other / 7 own codas, 893.97 m; 17 / 6, 814.93 m) were deeper than forecast. These are four dives on three dates, all of them spent. Earlier version, without 103a: +226.22 m², −15.91 m on 2 cue dives, opposite sign |
 
 ## Post hoc: recovered coda ends
 
@@ -97,7 +97,7 @@ Recovery admits two dives, both after coda-rich intervals. On 2014-04-16, 106b's
 
 ## Independent check
 
-[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 152 dispositions and all 99 retained or target-blocked cases (tag, dive, date, counts, every feature, outcome and both predictions). The largest difference at six printed decimals is 0. Its pooled gain is −103.202292 m², the same as the scorer's. It also recomputes the post hoc recovered-end variants with its own `Decimal` arithmetic (G1 +192.276957 and G3 −186.128261 m² on 65 dives; G1 −81.207992 and G3 −163.359022 m² on 67).
+[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 159 dispositions and all 104 retained or target-blocked cases (earlier version: 152 and 99) (tag, dive, date, counts, every feature, outcome and both predictions). The largest difference at six printed decimals is 0. Its pooled gain is −103.202292 m², the same as the scorer's, and its later-date gain is +356.223835 m². It also recomputes the post hoc recovered-end variants with its own `Decimal` arithmetic (G1 +192.276957 and G3 −186.128261 m² on 65 dives; G1 −81.207992 and G3 −163.359022 m² on 67).
 
 ## What this cannot show
 

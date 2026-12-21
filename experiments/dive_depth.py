@@ -660,6 +660,15 @@ def main():
         print(f"  {len(later)} dives on {len(later_dates)} dates, {len(rc)} cue dives; gain {g:+.4f} m^2; "
               f"cue coef {mf_['w'][-1]:+.3f}; mean cue-dive residual "
               f"{(np.mean(rc) if rc else float('nan')):+.2f} m")
+        print(f"  MSE baseline {np.mean((ty - pb2) ** 2):.6f}, with cue {np.mean((ty - pf2) ** 2):.6f}")
+        for c, yy, b, f_ in zip(later, ty, pb2, pf2):
+            if c["n_other"] > 0:
+                print(f"  cue dive {c['date']} {c['tag']} k {c['k']} t0 {c['t0']:.1f} s: {c['n_other']} other / "
+                      f"{c['n_own']} own, max {yy:.2f} m (baseline {b:.1f}, with cue {f_:.1f})")
+        old = [i for i, c in enumerate(later) if c["tag"] != "103a"]
+        go = float(np.mean((ty[old] - pb2[old]) ** 2) - np.mean((ty[old] - pf2[old]) ** 2))
+        print(f"  earlier version, without 103a (not pinned before the #428 review): "
+              f"{len(old)} dives, gain {go:+.4f} m^2")
     if a.details:
         print("\nDETAILS (development held-out predictions)")
         print("  date tag k t0_s n_other n_own surf_min prev_max y pred_base pred_cue placebo_n")

@@ -285,6 +285,15 @@ def main():
     print(f"development held-out: n {len(res)}, MSE base {mb:.6f}, cue {mf:.6f}, gain {mb - mf:+.6f}")
     print(f"cue dives {len(cr)}, mean baseline residual {sum(cr) / len(cr):+.6f}")
     print("cue coefficients:", ", ".join(f"{d} {w:+.6f}" for d, w in coefs))
+    tr = [c for c in use if c["date"] in DEV]
+    lt = [c for c in use if c["date"] not in DEV]
+    if lt:
+        pb, _ = fit_predict(tr, lt, COLS)
+        pf, _ = fit_predict(tr, lt, COLS + ["cue"])
+        sb = sum((c["y"] - x) ** 2 for c, x in zip(lt, pb)) / len(lt)
+        sf = sum((c["y"] - x) ** 2 for c, x in zip(lt, pf)) / len(lt)
+        print(f"later dates (spent secondary): n {len(lt)}, cue dives {sum(c['n_other'] > 0 for c in lt)}, "
+              f"MSE base {sb:.6f}, cue {sf:.6f}, gain {sb - sf:+.6f}")
     print("post hoc recovered coda ends (not a verdict gate):")
     for how in ("gaps", "duration"):
         rr = fill_ends(rows, how)
