@@ -4350,6 +4350,35 @@ R time-class warnings as above. No manual case selection.
   are research assumptions. The code checks hashes, counts and
   calibration. These cannot confirm who heard a buzz.
 
+### Virginia deployment check
+
+[Virginia pair](../theories/failed/buzz-level.md#a-virginia-pair-with-audio-on-both-tags)
+· [S300E](../SOURCES.md#s300e-virginia-pair). Use the preceding
+environment. Compare May 7 starts and estimated release times in
+Tables 5–6 with fleet Table 5. The CATS interval encloses both
+proposed DTAG intervals. The two readers below check the native
+image widths, including axes and margins.
+
+```sh
+curl -fsSL --retry 3 'https://navymarinespeciesmonitoring.us/application/files/7517/8040/9897/Engelhaupt_et_al._2026_-_OCS_VACAPES_2025_-_Final.pdf' -o "$G/virginia.pdf"
+"$P" - "$G/virginia.pdf" <<'PYTHON'
+import hashlib, sys, pymupdf, pypdf
+from pathlib import Path
+p = Path(sys.argv[1])
+assert hashlib.sha256(p.read_bytes()).hexdigest() == 'c12227f870d471f8c4b451d2d6700fb8a5dcec73f0ea5f8a3fc3f8fea47613b8'
+r = pypdf.PdfReader(p)
+with pymupdf.open(p) as doc:
+    for i, minutes in [(29, 24*60+8*60+54-19*60-15), (30, 48*60+7*60+43-16*60-58)]:
+        image, = doc[i].get_images()
+        assert image[2] == r.pages[i].images[0].image.width
+        print(minutes, image[2], round(60*minutes/image[2], 2))
+PYTHON
+```
+
+Expect 819, 1446, 33.98 and 2325, 1473, 94.70 for minutes, pixels
+and seconds per column. Do not infer original sampling rates from
+image resolution.
+
 ### One-second Gulf clock check
 
 [Result](../theories/failed/buzz-level.md#a-one-second-record-failed-the-gulf-clock-check)

@@ -509,6 +509,39 @@ On the existing records, the only informative Gulf comparison went
 against the buzz. In May off Dominica the mark agreed with the
 whale's movement. Neither comparison establishes reception.
 
+### A Virginia pair with audio on both tags
+
+The [VACAPES field report](../../SOURCES.md#s300e-virginia-pair)
+documents **two different sperm whales carrying acoustic tags on
+7 May 2025**. Its cover identifies both whales together. Tables
+5–6 give these estimated wear windows in GMT.
+
+| Whale | Recording | Start on 7 May | Estimated end | Audio |
+| --- | --- | ---: | --- | ---: |
+| HDRVAPm156 | DTAG 338, pm25_127a | 19:15 | 8 May 08:54 | 240 kHz |
+| HDRVAPm155 | CATS 002, pm250507 | 16:58 | 9 May 07:43 | 96 kHz |
+
+The table times suggest **819 minutes together**. The DTAG duration
+column gives 945 minutes, implying 11:00 on 8 May, 126 minutes
+later. The fleet report repeats the discrepancy. Appendix C also
+lists CATS 002 beside HDRVAPm154 on 7 May. We use the cover and
+deployment table attribution provisionally. Neither tag-off time
+was observed.
+
+Figures 12–13 show each wearer's own buzzes. Figure 12 uses
+uncalibrated depth after a calibration error. Even spreading the
+shorter DTAG interval and the 2,325 CATS minutes over the entire
+raster widths gives about 34 and 95 seconds per column. These
+figures cannot supply the required 3 s pressure grid or show the
+same feeding train arriving on the second tag. No raw audio or
+sensor files found. The June 3 pairing also fails because its
+DTAG was unrecovered.
+
+The next check is to verify the recording clocks, CATS wearer and
+pressure calibration on the original files, then trace the same
+pulse train across both recordings before scoring any movement.
+[Source check](../../experiments/README.md#virginia-deployment-check).
+
 ### Why 328 nonfocal buzzes do not supply 328 arrivals
 
 The [3S click-train release](../../SOURCES.md#s300a-buzz-arrival-audit)
