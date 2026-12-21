@@ -715,7 +715,9 @@ def main():
     print("duplicate rule: excluded %d cases, censored %d retained cases" % (acc["duplicate flag"], dup_cens))
 
     if a.cases_tsv:
-        os.makedirs(os.path.dirname(a.cases_tsv), exist_ok=True)
+        parent = os.path.dirname(a.cases_tsv)
+        if parent:  # a bare filename has no parent to create (review finding 3)
+            os.makedirs(parent, exist_ok=True)
         with open(a.cases_tsv, "w") as f:
             f.write("sheet\tline\tE\tfollowup\tevent\n")
             for c in cases:

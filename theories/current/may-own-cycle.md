@@ -301,6 +301,10 @@ A second automated review (three findings) followed.
    (a 1–5 s coda in a [0, 10] s cluster shifted 8.8544 s ends at 13.8544 s under
    the plan rule and at 3.8544 s when wrapped). The frozen rule would still give
    "supported".
+6. **Checker fix: bare case-table filename.** `--cases-tsv cases.tsv` crashed
+   (`os.makedirs('')`) before writing the table. The checker now creates a parent
+   directory only when the path has one. No number changed; the 244-row case table
+   written this way matches the scorer's `--cases` table.
 
 ## Reproduce
 
