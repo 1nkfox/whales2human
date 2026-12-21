@@ -199,15 +199,79 @@ def report(groups, lead, details):
                   f"{s.weight:.12f}", *(int(x) for x in s.flags()))
 
 
+def intervals(seq, n, cutoff):
+    """Alternative pairs of intervals for window completion, inclusive integer ends."""
+    def bounds(t):
+        return max(3*S, t+1), min(t+3*S, cutoff)
+
+    last = bounds(seq[n-1])
+    if last[0] > last[1]:
+        return
+    prior = []
+    for t in seq[:n-1]:
+        lo, hi = bounds(t)
+        if lo > hi:
+            continue
+        if prior and lo <= prior[-1][1]+1:
+            prior[-1] = prior[-1][0], hi
+        else:
+            prior.append((lo, hi))
+    for earlier in prior:
+        yield earlier, last
+
+
+def minimum(choices):
+    """One choice per feasible slot. Selected disjoint intervals certify each minimum."""
+    best = None
+    for selection in product(*choices):
+        ends = []
+        constraints = {interval for pair in selection for interval in pair}
+        for lo, hi in sorted(constraints, key=lambda x: x[1]):
+            if not ends or ends[-1] < lo:
+                ends.append(hi)
+        if best is None or len(ends) < len(best):
+            best = ends
+    return best
+
+
+def schedules(sheets, crops, both):
+    for k, (other, _) in sheets.items():
+        cases = [(lead, s) for lead, groups in both.items() for g in groups
+                 for s in g if s.sheet == k and s.cues]
+        budget = len(crops[k])
+        options = [list(pair for i, n in s.cues
+                        for pair in intervals(other[i], n, s.when)) for _, s in cases]
+        feasible = [p for p in options if p]
+        opt = minimum(feasible)
+        fixed = [j*3*S for j in range(1, budget+1)]
+        print("budget", k, budget, len(cases), len(cases)-len(feasible),
+              math.prod(map(len, feasible)), len(opt))
+        for (lead, s), choices in zip(cases, options):
+            def covered(ends):
+                def seen(t):
+                    return any(e-3*S <= t < e <= s.when for e in ends)
+                return any(seen(other[i][n-1]) and any(map(seen, other[i][:n-1]))
+                           for i, n in s.cues)
+
+            if covered(opt) != bool(choices):
+                raise ValueError("Completion certificate failed")
+            print("schedule", lead, k, s.origin, s.candidate, int(s.event),
+                  int(s.flags()[2]), int(covered(fixed)), int(bool(choices)))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sheets", type=Path)
     parser.add_argument("predictions", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--schedule", action="store_true", help="Compare budgets on the two cutoffs jointly")
     args = parser.parse_args()
     sheets = load_sheets(args.sheets)
     for lead in (0, Q):
         check(list(comparisons(sheets, lead)), lead)
     crops = load_crops(args.predictions)
-    for lead in (0, Q):
-        report(list(comparisons(sheets, lead, crops)), lead//MS, args.details)
+    both = {lead//MS: list(comparisons(sheets, lead, crops)) for lead in (0, Q)}
+    for lead, groups in both.items():
+        report(groups, lead, args.details)
+    if args.schedule:
+        schedules(sheets, crops, both)
