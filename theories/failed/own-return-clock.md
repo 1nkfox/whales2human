@@ -13,7 +13,59 @@ common to take as long or longer as it was to take less time among earlier winne
 **That prediction failed in Dominica.** Repeating each animal's previous interval
 also failed to improve reliably on arrival alone.
 
-## Two clocks per pair
+## Correction after two clock steps
+
+**One order with a 0.360 s sampled lead accounts for the entire advantage
+of the prior intervals in Dominica.** Removing it reverses the comparison
+even on the preferred clocks. Keep the failure in both collections.
+
+[Retrospective plan](https://github.com/weals-theater/whales2human/commit/f761f20bfea4553417dba494d0a01e8d364ba800)
+after [@lazarevtill's correction in #429](https://github.com/lazarevtill/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md#a-clock-that-is-11-seconds-off).
+The 2011.470 s alternative below uses search clicks and is inappropriate
+for the later pressure samples. With 11.230 s missing on 091a, apply
+2011.470 s before the break and 2000.240 s afterwards. On 078c add
+11.230 s after the break to the original alignment. This second duration
+is a stress assumption. Rebuild pairs and prior durations. Neither
+correction changes the 17 resolved orders out of 24 at 10 m. One reuse
+was rejected, four pairs lacked both hits and three had only A's.
+No resolved pair crosses a break from decision to its recorded hits.
+
+| Dominica, lower Brier is better | Scored | Arrival | Previous | Exchanged | Gain vs arrival |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 14 | .113062 | .100822 | .139679 | +.012240 |
+| Both steps | 14 | .112761 | .100561 | .139208 | +.012200 |
+| Both steps, omit close order | 13 | .083506 | .100072 | .084859 | −.016566 |
+| Both steps, exclude histories spanning a step | 12 | .119529 | .109617 | .144203 | +.009912 |
+| Same exclusion, omit close order | 11 | .085570 | .109863 | .080427 | −.024293 |
+
+The corrected pooled gain clears .01 and fails without 091 (−.016643
+against arrival and −.012731 against exchange), as predicted. For 141498
+and 124069, B reached 30 m first by .360 s at sample times. The losses on
+this pair alone were .493086, .106917 and .845738 in table order. A .260 s
+increase in the offset uses the entire margin before the crossing intervals
+can overlap. [#899](https://github.com/DenisSergeevitch/whales2human/pull/899)
+finds support for B first conditional on the correction, with insufficient
+independent evidence to ensure that precision.
+
+A conservative repeat excludes the current and preceding dive histories
+touching the missing interval. It drops 189972/169731 and 226038/203324
+on 078 and 103734/88757 on 091. The last already lacked a previous
+interval. Same-or-longer falls from 6/15 earlier wins to 5/12, with 14
+orders and two missing histories. **The pooled .01 prediction now fails.**
+Omitting 091 gives −.026104 against arrival and −.029562 against exchange.
+
+Crossing two April offsets (2000.240 and 2000.202 s after the skip) with
+four March durations (9, 11.23, 13 and 17 s) gives gains .012181–.012208
+over arrival before exclusions and .009880–.009991 after. Without the
+close order, previous intervals lose to both alternatives in all eight
+settings with or without exclusions. An independent implementation from
+the same inputs agreed on 510 printed losses and differences within 1e−9.
+These are repeated checks on four contributing groups. No new encounters.
+The apparent benefit depends on one order even if the timing is right.
+
+## Original analysis before the clock correction
+
+### Two clocks per pair
 
 [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/577#pullrequestreview-6441758345)
 motivated the arrival control in #577. We knew those outcomes before planning this
@@ -82,7 +134,7 @@ At 5 and 20 m the same-or-longer counts were 8/14 and 8/17 in Norway, 6/15
 and 6/15 in Dominica. Adding −1 or +1 s to all Dominica B-minus-A offsets gave
 7/16 or 6/15 at 10 m. These are repeats on shared observations.
 
-## Does the last interval help?
+### Does the last interval help?
 
 Use the immediately preceding complete return on each tag, including unpaired
 returns. Predict each crossing time as the new return time plus its last measured
@@ -116,7 +168,7 @@ including with clipping (.095481 vs .109666 on 15). Removing 199 reversed
 the strict 20 m gain (.117880 vs .088404 on seven). In Dominica own history
 scored .100752 vs .112903 at 5 m and .100684 vs .113257 at 20 m.
 
-## One disputed crossing changes the sign
+### One disputed crossing changes the sign
 
 After seeing the 0.398 s margin and the sensitivity to a one-second shift, we
 [planned a targeted check](../../experiments/own-return-offset.md). For 1 April 2015

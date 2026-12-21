@@ -4265,6 +4265,7 @@ Only seven Norwegian groups are read. No Gulf files needed.
 
 ```sh
 "$D/env/bin/python" -IB experiments/own_return_clock.py "$D" "$D/ref" --details
+"$D/env/bin/python" -IB experiments/own_return_steps.py "$D" "$D/ref"
 ```
 
 POSIXct warnings from rdata leave numeric seconds. The selector checks the minute grid.
@@ -4274,4 +4275,13 @@ followed by forecast status and probabilities of A first. Norway uses R row name
 Dominica zero-based native indices. Scores list arrival, own and reversed term.
 Expect 17 ordered pairs in each at 10 m. Of 16 and 15 earlier wins, 8 and 6
 took as long or longer. The 227 April probes change just one order. On 14 common
-Dominica histories, own Brier loss rises from .100822 to .124696.
+Dominica histories, applying the uncorrected search offset raises own Brier
+loss from .100822 to .124696. That offset is now a sensitivity check only.
+
+The second command uses just the pinned Dominica selector, manifest, S06
+and S19A. See the [step plan](own-return-steps.md). It prints the two
+clock parameters in microseconds, then arrival, previous and exchanged
+losses and the two gains. The first corrected comparison has 14 strict
+orders, gain .012200424 over arrival and −.016566366 without the close
+April order. Excluding histories spanning the gaps gives 12 strict
+orders and gain .009912025.
