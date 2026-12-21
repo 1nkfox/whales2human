@@ -28,6 +28,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
-| [W04 · New Dominica recordings](fourth-remote.md) | Frozen W04 was inconclusive on 2022–2023 sheets: 6/7 vs 0.00 on 2 recordings from one or two days, mostly 7-click vs 5-click rows. Check on audio whether the 9 sharp sevens are merged calls, then test dated new encounters with a criterion that works when expected ≈ 0. |
+| [W04 · New Dominica recordings](fourth-remote.md) | Inconclusive on 2022–2023 sheets: 6/7 vs 0.00 on 2 recordings from one or two days (inferred). Check on the S62R audio, with #63, whether the sharp sevens are merged calls and the mild rows were cut short. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

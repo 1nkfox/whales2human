@@ -4274,7 +4274,8 @@ and 6/7 vs 0.00 on 2 keys with them on 10 March, all INCONCLUSIVE. It also
 prints the two cross-key duplicate views: 184:2 (10 March) of 131:2
 (undated) and 225:3 of 213:20 (both 13 March).
 Section 9 repeats the sweep with the frozen verdict. Every cutoff is
-INCONCLUSIVE except 0.50, which gives HOLDS with 3/28 vs 0.00 on 5 keys. It
+INCONCLUSIVE except 0.50, which gives HOLDS with 3/28 vs 0.00 on 5
+recording keys (INCONCLUSIVE with date keys, section 14). It
 also lists the 0.40 peers that turn sharp: 203:100 (0.355), 203:44 (0.382)
 and 203:54 (0.360). Section 10 prints kept rows 3×2, 4×155, 5×663, 6×118,
 7×157, 8×0, 9×3 and 10×1, a 7-click row in 26 of 33 files (the longest in
@@ -4283,5 +4284,22 @@ and 203:54 (0.360). Section 10 prints kept rows 3×2, 4×155, 5×663, 6×118,
 four are irregular (later gaps beyond ×2). Section 12 lists the two S2 cases
 (one peer group). Without later gaps under 70 ms it gives 3/4 vs 0.00 on 2
 keys, INCONCLUSIVE. Section 13 prints the base rate 161/942 = 0.171 and
-one-sided 95% Wilson bounds of 0.548–0.967 (6/7), 0.146–0.535 (4/13) and
-0.044–0.240 (3/28).
+Wilson bounds, each one-sided 95%: lower 0.548, upper 0.967 (6/7); lower
+0.146, upper 0.535 (4/13); lower 0.044, upper 0.240 (3/28). These are
+illustrations, not a rule.
+
+Added after a second independent review (post hoc, sections 14–17; sections
+1–13 print the same lines as before). Sections 8–17 reuse the scorer's
+functions and have no separate recount in this repository. Section 14 gives
+the 0.40 and 0.50 cutoffs with date keys (203 files as their own key): 4/13
+vs 0.00 and 3/29 vs 0.00 on 4 keys, both INCONCLUSIVE, with every success on
+13 March. With recording keys, 12 of the 28 cases at 0.50 are CETI22-027.
+Section 15 splits the 161/942: sharp 9/11, mild 4/154 and ineligible
+148/777. Eligible mild rows reach seven 3/88 on 13 March and 1/21 in the 203
+files. Section 16 sorts the 85 removed rows: 79 repeat a row of the same
+sheet at the same start, 4 at an offset of 11–13 ms, and 2 repeat a row of
+another recording key. Section 17 finds all 6,221 click times on a 1 ms grid,
+so the recount's integer milliseconds agree by construction. Nine rows that
+otherwise meet the rule have a third gap of exactly 160 ms. The frozen
+"< 160 ms" excludes them, and they would all be mild. Counted, they would give 6/8 vs 0.00 (203:65 becomes a peer
+of 203:43), still INCONCLUSIVE.

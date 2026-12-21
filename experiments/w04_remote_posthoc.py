@@ -32,6 +32,18 @@ frozen verdict, and none is a test:
     that have any later gap under 70 ms (cutoff chosen after section 11).
 13. Base rate of reaching seven among kept rows with at least 5 clicks,
     and one-sided 95% Wilson bounds for O/n (illustration only).
+
+Sections 14-17 were added after a second independent review (same rules):
+14. The 0.40 and 0.50 cutoffs with date keys (203 files as their own key),
+    and which keys the matched cases come from.
+15. The section 13 base rate split by eligibility, and the eligible-mild
+    rate on the keys with matched cases.
+16. Duplicate views by kind: same sheet (same start or offset), cross-key.
+17. Time grid of all click times, rows that a third gap of exactly 160 ms
+    would make eligible, and the score if they were counted.
+
+Sections 8-17 reuse the scorer's functions (opening, peers_for, analyse,
+score). They have no separate recount in this repository.
 """
 import sys
 from collections import Counter
@@ -145,12 +157,14 @@ T126 = {"070": "03-01", "086": "03-02", "104": "03-03", "109": "03-04", "116": "
 INFERRED = {"190": "03-10", "213": "03-13", "222": "03-13", "223": "03-13", "224": "03-13"}
 
 
-def analyse_by(keyf, keep=lambda r: True):
-    """w.analyse with any grouping key: same eligibility, peers and order."""
+def analyse_by(keyf, keep=lambda r: True, op=None):
+    """w.analyse with any grouping key: same eligibility, peers and order.
+    op replaces w.opening (used only in section 17)."""
+    op = op or w.opening
     groups = {}
     for r in rows:
-        if keep(r) and w.opening(r):
-            groups.setdefault(keyf(r["file"]), {"sharp": [], "mild": []})[w.opening(r)].append(r)
+        if keep(r) and op(r):
+            groups.setdefault(keyf(r["file"]), {"sharp": [], "mild": []})[op(r)].append(r)
     out = []
     for key in sorted(groups):
         for c in groups[key]["sharp"]:
@@ -312,3 +326,72 @@ for cut in (1 / 3, 0.40, 0.50):
     lo, hi = wilson(o, n)
     print(f"  cutoff {cut:.3f}: O/n {o}/{n} = {o / n:.3f}, one-sided 95% bounds {lo:.3f} (lower), {hi:.3f} (upper)")
 w.SHARP = 1 / 3
+
+# Sections 14-17 were added after a second independent review (post hoc).
+# Sections 1-13 and their output are unchanged. Nothing below changes the verdict.
+print("14. cutoffs 0.40 and 0.50 with date keys (203 files as their own key; exploratory)")
+for cut in (0.40, 0.50):
+    w.SHARP = cut
+    _, cs = w.analyse(rows)
+    print(f"  cutoff {cut:.2f} recording keys, matched cases per key: "
+          + ", ".join(f"{k} {v}" for k, v in sorted(Counter(c["key"] for c in cs if c["peers"]).items())))
+    cs = analyse_by(lambda f: date_key(f, None))
+    w.score(cs, f"  cutoff {cut:.2f} date keys")
+    print("    matched cases per key: "
+          + ", ".join(f"{k} {v}" for k, v in sorted(Counter(c["key"] for c in cs if c["peers"]).items()))
+          + "; reaching seven: " + ", ".join(f"{loc(c['case'])} ({c['key']})" for c in cs
+                                             if c["peers"] and c["case"]["n"] >= 7))
+w.SHARP = 1 / 3
+
+print("15. section 13 base rate split by eligibility (illustration only)")
+five = [r for r in rows if r["n"] >= 5]
+for label, sel in (("sharp", lambda r: w.opening(r) == "sharp"), ("mild", lambda r: w.opening(r) == "mild"),
+                   ("not eligible", lambda r: w.opening(r) is None)):
+    x = [r for r in five if sel(r)]
+    print(f"  kept rows with >=5 clicks, {label}: {sum(r['n'] >= 7 for r in x)}/{len(x)} reach seven")
+for k in ("2023-03-13", "CETI23-203"):
+    x = [r for r in rows if w.opening(r) == "mild" and date_key(r["file"], None) == k]
+    print(f"  eligible mild rows reaching seven on key {k}: {sum(r['n'] >= 7 for r in x)}/{len(x)}")
+
+print("16. duplicate views by kind")
+times = {f"{f}:{i}": t for f, i, t in w.read_rows(sys.argv[1])}
+kinds = Counter()
+offsets = []
+for a, b in dropped:
+    fa, fb = a.split(":")[0], b.split(":")[0]
+    if fa == fb:
+        off = (times[a][0] - times[b][0]) * 1000
+        if abs(off) < 10:
+            kinds["same sheet, same start (< 10 ms)"] += 1
+        else:
+            kinds["same sheet, start offset"] += 1
+            offsets.append(f"{a} of {b} {off:+.0f} ms")
+    elif w.key_of(fa) == w.key_of(fb):
+        kinds["other sheet, same key"] += 1
+    else:
+        kinds["other key"] += 1
+print("  " + ", ".join(f"{k}: {v}" for k, v in kinds.items()))
+print("  offsets: " + ", ".join(offsets))
+
+print("17. time grid and eligibility boundaries")
+allt = [x for t in times.values() for x in t]
+print(f"  click times {len(allt)}, not on a 1 ms grid: {sum(abs(x * 1000 - round(x * 1000)) > 1e-6 for x in allt)}")
+
+
+def opening_le(r):
+    g = r["gaps"]
+    if len(g) < 3 or g[0] < .220 or g[1] < .220 or not (.015 <= g[2] <= .160):
+        return None
+    return "sharp" if g[2] / ((g[0] + g[1]) / 2) < w.SHARP else "mild"
+
+
+added = [r for r in rows if opening_le(r) and not w.opening(r)]
+print(f"  rows eligible only if gap 3 = 160 ms counted (frozen rule: < 160 ms): {len(added)}, all "
+      + "/".join(sorted({opening_le(r) for r in added})) + ": " + ", ".join(loc(r) for r in added))
+frozen_peers = {id(c["case"]): [id(p) for p in c["peers"]] for c in w.analyse(rows)[1]}
+cs = analyse_by(w.key_of, op=opening_le)
+w.score(cs, "  gap 3 <= 160 ms (not the frozen rule)")
+for c in cs:
+    if [id(p) for p in c["peers"]] != frozen_peers[id(c["case"])]:
+        ps = ", ".join(f"{loc(p)}={p['n']}" for p in c["peers"])
+        print(f"    {loc(c['case'])} n={c['case']['n']}: peers {ps}")
