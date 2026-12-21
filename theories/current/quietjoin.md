@@ -1268,3 +1268,80 @@ dates. Quiet, mono, truncated or differently timed copies could
 escape this search. This is a census of one release, without
 independent encounter sampling. We need native stereo audio tied
 to the two deployment clocks. All prior failures remain.
+
+## Can the preceding call identify the recording?
+
+**Neither disputed tag is identified.** At the 2,158 starts passing
+the two five-mark return readings, even the last click of the
+preceding call would fall outside the available sound. Searching
+for that earlier call alone gives many plausible timings. None of
+the 1,203 starts with a spectral reference passes both the affinity
+and ranking tests. A competing 2 March reference ranks first for
+clip 1392 even when its five spectra are reversed.
+
+[Plan](../../experiments/quietjoin-precursor-plan.md)
+· [Replay](../../experiments/README.md#can-the-preceding-call-identify-the-recording)
+
+### Where should the earlier call be?
+
+In [S19A](../../SOURCES.md#s19a-retagged-deployment) lines 2032
+and 2317, 6970 and 7256 begin 4.1336 and 4.1328 seconds before
+the respective returns. For every previous forward hit, project
+all five earlier marks on the same tag clock. Round each net
+offset once. Also allow any other clip connected by shared stereo
+frames. At 120 kHz the nearest projected mark is still 242,923
+samples before the first available frame, more than two seconds.
+This is **missing coverage** at all 904 and 1,254 positions,
+including the overlap between files. There is no observed silence
+test here. The seven-mark return had no hits.
+
+### Does the precursor alone match?
+
+Use the same power threshold and complete windows as for the return.
+Of 1,501 [S07](../../SOURCES.md#s07-wham-clips) files, 368 were
+mono, four had unusable medians and 28 were too short.
+
+| Tag and code | Files | Starts | Passing starts | Passing files | Reversed files | Rotated files, shifts 1 to 3 |
+|---|---:|---:|---:|---:|---:|---|
+| sw090a 6970 | 1,101 | 45,268,532 | 1,203 | 7 | 0 | 3, 1, 3 |
+| sw090b 7256 | 1,101 | 45,265,874 | 1,194 | 8 | 0 | 3, 1, 3 |
+
+Both pass in 1306, 1367, 1369, 1392, 1395, 1396 and 1404.
+Only 7256 passes in 1210. Some of the same clips fit both a call
+and its proposed return separately. They cannot join them at the
+published spacing. Adjacent starts and overlapping clips reuse sound.
+
+For 6970 follow the previous 2–10 kHz channel-two comparison
+with the five-click [S182C](../../SOURCES.md#s182c-click-spectra)
+library. Require mean affinity at least .85, rank at most 14 of
+1,316 and sole first place within the [S58B](../../SOURCES.md#s58b-spectral-labels)
+five-label prefix. Reverse each reference's five spectra as a
+control. Require exactly one forward waveform component and none
+reversed. All 1,203 windows were complete. In either order 32
+starts reach .85 but zero pass the combined test. At the forward
+maximum, 1306 sample 60,558 scores .87668, rank 124 overall and
+56 of 299 within prefix. For 7256 there is no complete reference.
+
+### Does 2 March explain the spectra?
+
+Keep the 0.5 s cut fixed on channel two. The two positive controls
+pass only in forward order. The three test clips have the same
+prefix as the controls. Ranks here agree in the full library
+and among the 742 calls with that prefix.
+
+| Clip | sw061b code | Forward affinity | Rank | Reverse affinity | Rank |
+|---|---|---:|---:|---:|---:|
+| 1258 control | 4985 | .99771 | 1 | .98741 | 12 |
+| 1260 control | 4987 | .99813 | 1 | .99430 | 11 |
+| 1368 | 5095 | .99771 | 2 | .99463 | 10 |
+| 1369 | 5096 | .95569 | 11 | .95681 | 9 |
+| 1392 | 5119 | .99990 | 1 | .99793 | 1 |
+
+Only 1392 leads within prefix and the reversal also leads.
+Clip 1404's proposed code 5131 lacks a complete reference.
+High spectral affinity is compatible with the competing date
+but cannot verify it. The reference spectra may derive from the
+same recordings. This is a separate measurement on reused calls,
+with no new encounter, source assignment or change to the original
+gap estimates. Resolving the two extra marks still needs the
+original sw090a001_5117 and sw090b001_3663 audio and tag clocks.

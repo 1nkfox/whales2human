@@ -4648,3 +4648,27 @@ on per-frame eligibility. Separate backward intersections and direct
 minima give the same start sets. The second command uses those four
 forward files. Expect 269,651 identical stereo frames between 1392
 and 1404 and zero sample discrepancy with the sw061b lag.
+
+## Can the preceding call identify the recording?
+
+[Plan](quietjoin-precursor-plan.md)
+· [Report](../theories/current/quietjoin.md#can-the-preceding-call-identify-the-recording)
+
+Use Python with NumPy and SciPy. In the [source](../SOURCES.md)
+tree D use S19A/retag.csv, S58B/codasp.csv, S182C/clickspec.csv
+and S07/1.wav through S07/1501.wav. Input hashes are checked.
+
+```sh
+python3 -IB experiments/quietjoin_precursor.py "$D"
+```
+
+Read the two rows per spectral test as forward then reversed.
+The spectrum summary gives clip, reference, anchors, complete
+windows and passes in those two orders. Only controls 1258 and
+1260 pass exclusively forward. In the precursor scan expect
+1,203 and 1,194 passing native positions for order 0.
+Order 1 reverses gaps, orders 2–4 rotate by 1–3 gaps. Expect
+zero projected coverage in every return group. Two calculations
+verify power and passing starts in quietjoin_return. Direct
+Fourier sums and distances verify affinities and ranks in
+quietjoin_spectra. The last line gives zero specific components.
