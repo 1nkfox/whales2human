@@ -62,6 +62,16 @@ The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O�
 
 For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
 
+## Blind endings (T03)
+
+[Plan](blind-endings-plan.md) · [Result](../theories/current/post-ending-audio.md) · [PR #619](https://github.com/DenisSergeevitch/whales2human/pull/619). Looks for same-call clicks in the half second of [WhAM](../SOURCES.md#s07-wham-clips) audio after each annotated coda end, blind to whether the call is a W01 forecast. Put the 1,501 WAVs from revision `a2e5d6dd` in `$D/S07` as `1.wav` … `1501.wav`. The script checks the T-133 inventory digest and reuses `window_check.py` for duplicate groups and `closing.py` for W01. Use Python 3.11+ with NumPy and SciPy. It runs in about 30 s.
+
+```sh
+python3 -I experiments/blind_endings.py "$D"
+```
+
+Expect 1,028 representatives and 312 anchored clips. Recovery should be **246/294** and decoy **25/312**. There should be 37 eligible calls and 24 forecasts, with 18 matched and **0/18** continuing against 0.00 expected. The verdict should read `no verdict: fewer than 20 matched forecasts`. The audio checks the annotated boundary. The clips probably overlap S01 encounters, so this is not a biological replication.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
