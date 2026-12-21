@@ -1,16 +1,17 @@
-# T-577 · Which whale dives first after a shared pause?
+# T-577 · Which whale reaches 30 m first after two returns?
 
 21 December 2026 · @weals-theater with OpenAI Codex ·
 [#577](https://github.com/DenisSergeevitch/whales2human/pull/577) ·
 [Plan](../../experiments/first-down-plan.md) ·
 [Replay](../../experiments/README.md#first-to-30-m)
 
-**Adding the feeding history never changed the predicted leader
-in 17 resolved Norwegian pauses.** On the pair with independent
-evidence of proximity, 241b reached 30 m first in all four
-determined cases. Movement alone picked 241b each time. The small
-improvement in probability error disappears on deleting one case.
-Retire the fixed adjustment.
+**The fixed feeding penalty failed the stability test.** At the
+10 m shallow cutoff, the penalty changed none of the 17 determined
+Norwegian movement choices. It could barely move the score on the
+primary pair. In a post hoc comparison the earlier arrival alone
+picked 16/17 first crossings, falling to 15/17 with feeding. At 20 m
+the original adjustment did change one choice, correctly. Only
+241 has independent evidence of proximity here.
 
 ## One decision per pause
 
@@ -59,6 +60,56 @@ The mean gain across the three other scorable Norwegian groups
 was +.012217. Without the singleton on 182 both remaining groups
 lost. Within-dyad rotations on 199 score .150798.
 
+## How much could the feeding term change?
+
+[@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/577#pullrequestreview-6441758345)
+prompted a [post hoc comparison](../../experiments/first-down-review.md).
+At 10 m, the absolute difference in movement scores before the
+logistic transformation ranged from .269 to 2.771 (median .716).
+The feeding adjustment averaged .165 in absolute size and reached
+.5. Even giving that maximum either sign could move the choice in
+only 6/17 cases. Using each group's own maximum gives 2/9 on 199,
+0/1 on 182, 0/4 on 241 and 1/3 on 259, with no ties. On 241
+the smallest gap was .341 and the largest adjustment .2. On 182
+three marked minutes of difference could have reversed a .269
+gap where the actual difference of two did not.
+
+Compare the original movement rule to using only time since the
+return, logistic((minutes shallow on A − minutes shallow on B)/5).
+Apply the same adjustment to each. Depth alone uses the latest
+depth difference divided by ten inside the logistic function.
+The later return defines the decision. By design one clock has
+just started and the other whale may already be ready to dive.
+Earlier arrival is an essential baseline for a new test.
+
+| Norway | Orders | Movement | With feeding | Arrival | With feeding | Depth alone |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 m pooled | 15 | .142479 | .144608 | .134725 | .135539 | .248046 |
+| 10 m pooled | 17 | .148746 | .150536 | .122406 | .122730 | .279146 |
+| 10 m equal group | 17 | .181463 | .171857 | .119445 | .112846 | .317004 |
+| 10 m primary 241 | 4 | .098240 | .096466 | .068409 | .069155 | .290793 |
+| 20 m pooled | 18 | .238249 | .238018 | .123782 | .122579 | .417116 |
+
+- At 10 m, correct choices in table order were 14, 14, 16, 15
+  and 9 out of 17. At rows 2514/4684 on 199a/c, the arrival
+  probability for A fell from .570 to .496. A crossed first.
+  This same pair changed at all three cutoffs. At 20 m arrival
+  alone picked 17/18. Movement went from 10 to 11 correct when
+  feeding flipped 199a/b rows 2309/3784 (−.048 to +.052 before
+  the logistic transformation). The pooled 20 m probability scores
+  improve slightly even as the arrival model loses a correct choice.
+- At 10 m equal weighting favors feeding. Omitting the sole order
+  on 182 makes both equal-group gains negative (−.005117 and
+  −.001637). That one order gave +.053776 for movement. On 199
+  the unrounded difference rounds to −.006655, on 259 to −.010471.
+  Pool the 13 orders outside 241 and the movement loss rises from
+  .164286 to .167173. No changes to the original acceptance rule.
+- The original report omitted the bound on 199. At 10 m, rows
+  2120/3596 on 199a/b reached 30 m at +332 and +360 s. Including
+  either ordering bounds movement gain at −.007851 to −.003090
+  and arrival gain at −.004756 to −.000241. These are alternative
+  assignments only. The checker prints every cutoff with overlap.
+
 ## A 25-second difference with no clear winner
 
 On 241a and 241b the older reading was 35 s old on every resolved
@@ -76,6 +127,8 @@ at +695 s, B at +720 s. The brackets (635,695] and (660,720]
 overlap for 35 s. A's forecast rose from .887 to .921. Counting
 this as a fifth order either way bounds the gain between −.011029
 and +.002744. The first sampled hit alone could conceal a loss.
+Under the arrival-only comparison, feeding loses either way on 241
+(gain −.008228 to −.000162).
 
 ## Other dates
 
@@ -105,7 +158,18 @@ overlap. Even padding each coverage interval by a segment plus
 one minute at both ends gives zero overlaps at each resolution.
 The shortest gap between deployments is 22 h 29 min.
 
-## What does minute sampling hide?
+## Dominica side check · What does minute sampling hide?
+
+These dates test movement and resolution only. In the post hoc
+native-rate comparison the arrival rule picked 15/17 orders at
+each cutoff. Its equal-day Brier was .118323, .118528 and .118786
+at 5, 10 and 20 m. Movement picked 14, 11 and 3, depth alone two
+each time. Seven of 17 orders at 10 m came from 078. Omitting
+each scored day in turn leaves arrival loss .103797–.132559,
+below movement in all four comparisons. As the threshold changes,
+the later return tends to be measured close to that threshold.
+Depth alone is especially sensitive to this design. Separate
+implementations reproduced the Norwegian and Dominica comparisons.
 
 On five additional, previously studied Dominica dates the [S06](../../SOURCES.md#s06-depth-and-posture) pressure files support a movement check. [S19A](../../SOURCES.md#s19a-retagged-deployment) provides social codas for retrospective clock alignment following [#244](https://github.com/DenisSergeevitch/whales2human/pull/244). The matched files lack feeding annotations. We did not substitute codas for feeding marks. Different wearers and nearby detections do not establish hearing or proximity.
 

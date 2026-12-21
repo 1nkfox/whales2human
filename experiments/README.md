@@ -4296,3 +4296,24 @@ python3 -I experiments/first_down_azores.py "$D/azores.tab"
 
 Expect 17,089 rows across four segment durations with zero overlapping
 deployment pairs out of 66. No pressure trajectories reconstructed.
+
+### First crossing after review
+
+[Post hoc comparisons](first-down-review.md). Use the same environment,
+Norwegian and Gulf inputs and five Dominica dates as above. The first
+directory supplies S148M, S160W and S174G to the original loader. The
+second supplies S06 and S19A. They can be the same directory. The
+Gulf panel does not enter these new comparisons.
+
+```sh
+python3 -IB experiments/first_down_review.py "$D" "$D"
+```
+
+Read Norway columns as movement, movement with feeding, earlier
+arrival, earlier arrival with feeding and depth. At 10 m expect
+14, 14, 16, 15 and 9 correct on 17 pooled orders. Positive gains
+mean lower Brier loss after adding feeding. Bounds include both
+assignments of overlapping crossing times. Dominica has only the
+three movement-based controls. Expect 11, 15 and 2 correct there
+at 10 m. Group omissions and the pooled and equal-group losses
+are printed separately.
