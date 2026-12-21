@@ -2,6 +2,8 @@
 import argparse
 import csv
 import math
+from contextlib import redirect_stdout
+from io import StringIO
 import runpy
 from bisect import bisect_right
 from collections import defaultdict
@@ -41,12 +43,16 @@ def source(root):
                 wrong.add((r["REC"], n))
             records[r["REC"]][n] = int(r["Whale"]) == 1, ts
 
-    for f in sorted((root/"S04").glob("sw*_Coda_*.xls")):
-        sheet = xlrd.open_workbook(str(f)).sheets()[0]
-        if all(z in (0, 1) for z in sheet.col_values(1)[1:]):
-            for n in range(1, sheet.nrows):
-                cells = sheet.row_values(n)
-                records[f.stem][n+1] = (cells[1] == 1, [ticks(z) for z in cells[4:] if z != ""])
+    for tag, numbers in {"140a": [2, 3, 15, 16],
+                         "140b": [7, 8, 11, 12, 13, 14, 19, 21, 25, 26, 27, 28, 30, 31, 33, 36, 38],
+                         "143a": range(1, 10)}.items():
+        for num in numbers:
+            f = root/"S04"/f"sw{tag}_Coda_{num}.xls"
+            sheet = xlrd.open_workbook(str(f)).sheets()[0]
+            if all(z in (0, 1) for z in sheet.col_values(1)[1:]):
+                for n in range(1, sheet.nrows):
+                    cells = sheet.row_values(n)
+                    records[f.stem][n+1] = (cells[1] == 1, [ticks(z) for z in cells[4:] if z != ""])
 
     by_day = defaultdict(list)
     for name, rec in records.items():
@@ -177,7 +183,9 @@ def check(root, output, audio):
         keys = [k for k in data if k[0] in days]
         hits = [k for k in keys if all(data[k][1][3:5])]
         print(days[0], "marked hits", len(hits), "before third", sum(data[k][2] > 0 for k in hits),
-              "before third + 100 ms", sum(data[k][2] > -100*MS for k in hits))
+              "before third + 100 ms", sum(data[k][2] > -100*MS for k in hits),
+              "third after B by ms", sorted(round(data[k][2]/MS, 2)
+                                            for k in hits if data[k][2] > 0))
         for day in days:
             trial = [k for k in keys if k[0] == day]
             clean = [k for k in trial if data[k][1][5]]
@@ -197,6 +205,46 @@ def check(root, output, audio):
             cases.append(earlier["Case"](date, name, j, b, a, [], hit))
             gains.append(savings[day, name, i, j])
         earlier["audio"](root, calls, cases, gains)
+        compare_audio(root, earlier, calls, cases)
+
+
+def compare_audio(root, earlier, calls, cases):
+    """Descriptive checks after seeing May. No waveform is used in a prediction."""
+    import soundfile as sf
+    from scipy import signal, ndimage
+
+    sos = signal.butter(4, [3000, 20000], fs=60000, btype="bandpass", output="sos")
+
+    def peak(f, t):
+        k = round(60000*t/S)
+        f.seek(k-1800)
+        x = signal.sosfiltfilt(sos, f.read(3600))
+        energy = ndimage.uniform_filter1d(x*x, 15)
+        j = 1680+np.argmax(energy[1680:1921])
+        if energy[j] <= 0 or energy[j] < 16*np.median(energy):
+            return None
+        return k+j-1800
+
+    for c in cases:
+        if not c.y:
+            continue
+        sheet = calls[c.day, c.rec]
+        a = sheet[c.entrant][1]
+        b = sheet[c.target][1]
+        decoys = [earlier["Case"](c.day, c.rec, c.anchor, i, c.entrant, [], False)
+                  for i, (is_b, ts) in sheet.items()
+                  if is_b and i != c.target and abs(ts[0]-a[0]) >= 2*S]
+        log = StringIO()
+        with redirect_stdout(log):
+            earlier["audio"](root, calls, decoys, np.zeros(len(decoys)))
+        lines = log.getvalue().splitlines()
+        assert len(lines) == len(decoys)
+        with sf.SoundFile(root/"S04"/(c.rec+".flac")) as f:
+            u, v = peak(f, a[2]), peak(f, b[0])
+        print("audit", c.rec, c.entrant, c.target, "other passes",
+              sum(z.endswith(" pass") for z in lines), "/", len(lines),
+              "third minus B, ms, marks / peaks", round((a[2]-b[0])/MS, 2),
+              "weak" if u is None or v is None else round((u-v)/60, 2))
 
 
 if __name__ == "__main__":

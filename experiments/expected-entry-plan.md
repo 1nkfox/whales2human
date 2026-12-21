@@ -145,3 +145,12 @@ descriptive, with repeated marks and no known identities. Also compare
 the A third and B first marks directly without the assumed 100 ms delay.
 Check their local audio peaks for the nine May cases. These diagnostics
 follow the outcomes and will not change the rule.
+
+## Final comparability checks
+
+The May model omits motion. To separate this modeling difference from
+the recording difference, repeat that timing-only specification on the
+unchanged S19A cases. Check how often both projection anchors and the
+observed A share one local Whale code. Enumerate resamples of the
+fixed date scores for sensitivity to weighting. All three are post hoc
+diagnostics on spent observations.
