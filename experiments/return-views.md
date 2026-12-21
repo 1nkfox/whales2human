@@ -1,21 +1,26 @@
 # Which return is the forecast about?
 
-T-606 · [#606](https://github.com/DenisSergeevitch/whales2human/pull/606) · @weals-theater with OpenAI Codex · 2026-12-21 · [Shared rhythm](shared-rhythm.md)
+T-606 · [#606](https://github.com/DenisSergeevitch/whales2human/pull/606) · @weals-theater with OpenAI Codex · 2026-12-21 · [Shared rhythm](../theories/current/shared-rhythm.md)
 
-**Both tags agree on the two-second deadline in 34 of 34 cases
-with two observed targets.** Another 34 cases have only a candidate
-on the caller's tag. In 17 of those, the candidate itself matches a
-mark on the second tag, but **neither** tag credits the call to its
-wearer. All 17 come from one date.
+**The paired waits were too close for a robust disagreement.** For a disagreement with a 100 ms margin on both sides,
+the two waits must differ by at least 200 ms. Among the 34 paired
+cases the largest difference was 5.2 ms. They look like repeated
+views of the same events. Timing alone cannot prove source identity.
 
-That distinction matters when defining the outcome. The next voice on
-the caller's recorder can give a precise time without identifying a
-particular recipient. Keep the two-target question open. The planned
-contradiction with both returns observed did not occur.
+More informative are **17 candidates marked nonfocal on both tags**.
+They all come from 31 March, in seven excerpts without a single
+focal mark on the second recorder. A missing or mistaken attribution
+could look like a third whale. This is a measurement note.
+
+[Review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/606#pullrequestreview-6439610419)
+· [Retrospective audit plan](return-opportunities-plan.md)
+· [Independent check](return_opportunities.py). The original
+34/34 agreement is retained below. The new check asks whether the
+observed pairs could have distinguished the two readings.
 
 ## One reply time, two nonfocal marks
 
-On 31 March 2015, read these [S19A](../../SOURCES.md#s19a-retagged-deployment)
+On 31 March 2015, read these [S19A](../SOURCES.md#s19a-retagged-deployment)
 CSV rows, counting the header as row 1. A is sw090a and B is sw090b.
 
 | Recorder | Cue row, role | Next candidate row, role | Elapsed from cue |
@@ -33,7 +38,7 @@ a label is wrong.
 
 ## Match the cue first
 
-[Plan](../../experiments/return-views-plan.md) · [Replay](../../experiments/README.md#return-deadlines-on-two-tags)
+[Plan](return-views-plan.md) · [Replay](README.md#return-deadlines-on-two-tags)
 · Assayag, Gero, Paradise and Diamant (2026), retagged Dominica
 Sperm Whale Project annotations. All dates have prior uses. No model
 training or independent replication.
@@ -75,9 +80,10 @@ independently select their outcomes after a shared cue.
 
 The last column includes an exact tie at A rows 2266/2267.
 The 34 paired cues contain 170 clicks and lead to 30 distinct
-target rows on each side. A disagreement at least 100 ms from
-the deadline on both sides would have refuted robust agreement.
-There is none even without that margin. Requiring the target and
+target rows on each side. All 34 labels agree even
+without a margin. Given the observed waits, no deadline could
+produce a robust disagreement. The selection rule itself did allow
+different targets. Requiring the target and
 cue within one REC per recorder, no competing B target credit and
 a later alignment anchor leaves 31/31 agreements. Dropping 1 April
 leaves only nine paired cases.
@@ -91,9 +97,16 @@ Only 17/34 targets meet the reciprocal link rule. Restricting the
 uniqueness search to ±100 ms around the expected local time recovers
 eight more ambiguous links. Nine still fail the pattern rule.
 
+Click counts agree in 33/34 cases. All gaps agree within 10 ms in
+31/34. For cues 2616/2707 the selected targets 2617/2708 are just
+0.3 ms apart in elapsed time (3.9400 and 3.9397 s) yet contain
+five and six clicks. The other two gap mismatches reuse targets
+3613/3518. Similar waits are compatible with two views of one
+event, including different annotations.
+
 ## What selecting paired targets conceals
 
-[Additional checks after scoring](../../experiments/return-views-checks.md).
+[Additional checks after scoring](return-views-checks.md).
 Among the 34 A-only returns (30 distinct targets), 17 meet the
 two-second deadline. Another count of 17, including 11 of those
 early cases, links to a nonfocal B mark (15 distinct marks). Neither
@@ -103,10 +116,28 @@ both a later anchor and a mark in the same B excerpt at least eight
 seconds past the cue. This is evidence of recorded activity, not
 continuous coverage.
 
+The review prompted a comparison by **B cue excerpt**. A focal
+mark anywhere can include the very target under study. For a check
+that excludes it, use only B focal starts strictly before the cue
+in the same excerpt. A recording counts once if any included cue
+meets the condition.
+
+| Observed candidates | Cues | B excerpts | B focal anywhere, cues | B focal earlier, cues | B focal earlier, excerpts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Both | 34 | 12 | 34 | 30 | 10 |
+| A only | 34 | 9 | 0 | 0 | 0 |
+| Of A only, linked nonfocal | 17 | 7 | 0 | 0 | 0 |
+
+No B cue excerpt contributes to both groups. Omitting 31 March
+leaves earlier B starts in 28/31 paired and 0/3 A-only cases.
+These groups differ in prior activity or annotation before the
+putative reply. They cannot separate those explanations. Absence
+of a focal label is insufficient to infer silence.
+
 Following the most recent nonfocal number within 15 s on A keeps
 32/34 of the A-only targets, including **all 17** nonfocal links.
 It keeps the same target in all 30 paired cases where that comparison
-is possible. A [local number](partner-switch.md) cannot certify which
+is possible. A [local number](../theories/current/partner-switch.md) cannot certify which
 whale made the sound.
 
 ## Could the earlier pace predict the deadline?
@@ -122,7 +153,9 @@ predict early, but the selected starts at 3608/3513 are 4.8451 and
 4.8445 s away.
 
 Post hoc, a four-second period from the last start gets **26/29**.
-Rotating previous periods one place within date and direction while
+This predicts early once two seconds have elapsed since
+the last selected start. Rotating previous periods one place
+within date and direction while
 holding elapsed time fixed gets 25/29. Restricting to the first cue
 per distinct B target gives 23/26 for all three methods. Removing
 disputed credits in B's two prior marks or target gives 24/27 for
@@ -134,7 +167,11 @@ Codex wrote the analysis and rechecked it from integer onset times,
 pairwise maximum gap differences and binary search on each role's
 timeline. After explicitly handling the tied start, the second
 calculation agreed on all 34 pairs of targets, 17 nonfocal links,
-eight early examples with both guards and forecast totals. A decisive
-test needs independently localized callers and complete recording
-coverage on new dates, including intervals where no focal return
-was marked.
+eight early examples with both guards and forecast totals.
+Two independent reconstructions from the
+CSV also agreed on the timing bounds, click discrepancies and
+prior focal counts. A useful future comparison would keep cases
+with competing, independently localized callers and continuous
+coverage on new dates. One pair of verified different waits
+straddling two seconds by at least 100 ms each would refute the
+proxy. A sample without competing targets leaves it untested.
