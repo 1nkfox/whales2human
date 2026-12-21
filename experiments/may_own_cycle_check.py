@@ -76,6 +76,9 @@ import xlrd
 S01_HASH = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
 S19A_HASH = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 EXCLUDED_CLIPS = {"sw140b_Coda_19.xls", "sw140b_Coda_21.xls", "sw140b_Coda_26.xls"}
+# Implementation correction (review finding 1): the excluded clips are read for the
+# cross-view duplicate screen only (hashes from experiments/sensor-shape.sha256).
+# They give no case, covariate, candidate or rotation draw.
 
 
 def sha256(path):
@@ -137,14 +140,26 @@ def date_check(root):
     return len(cnt)
 
 
-def read_sheets(root, repo):
+def screen_list(repo):
+    out = {}
+    with open(os.path.join(repo, "experiments", "sensor-shape.sha256")) as f:
+        for line in f:
+            p = line.split()
+            if len(p) == 2 and p[1] in EXCLUDED_CLIPS:
+                out[p[1]] = p[0]
+    assert set(out) == EXCLUDED_CLIPS
+    return out
+
+
+def read_sheets(root, repo, screen_views=True):
     listed = s04_list(repo)
+    screen = screen_list(repo) if screen_views else {}
     sheets = []
-    for name in sorted(listed):
-        if name in EXCLUDED_CLIPS:
+    for name in sorted(set(listed) | set(screen)):
+        if name in EXCLUDED_CLIPS and name not in screen:
             continue
         path = os.path.join(root, "S04", name)
-        if sha256(path) != listed[name]:
+        if sha256(path) != (screen.get(name) or listed[name]):
             sys.exit("hash mismatch " + name)
         sh = xlrd.open_workbook(path).sheet_by_index(0)
         rows = []
@@ -169,7 +184,8 @@ def read_sheets(root, repo):
         tag = name.split("_")[0]
         doy = int(tag[2:5])
         date = datetime.date(2018, 1, 1) + datetime.timedelta(days=doy - 1)
-        sheets.append({"name": name, "tag": tag, "date": date.isoformat(), "roles": roles, "rows": rows})
+        sheets.append({"name": name, "tag": tag, "date": date.isoformat(), "roles": roles, "rows": rows,
+                       "screen_only": name in screen})
     return sheets
 
 
@@ -225,7 +241,7 @@ def screens(sheets, S):
     sec1 = S
     shared, echo = set(), set()
     for si, s in enumerate(sheets):
-        if not s["roles"]:
+        if not s["roles"] or s["screen_only"]:
             continue
         W = [r for r in s["rows"] if r["wearer"]]
         allw = sorted(t for r in W for t in r["t"])
@@ -282,6 +298,8 @@ def build_cases(sheets, cls, flags, S):
     cases = []
     dup_cens = 0
     for si, s in enumerate(sheets):
+        if s["screen_only"]:
+            continue
         if not s["roles"]:
             acc["focal unknown"] += len(s["rows"])
             continue
@@ -343,7 +361,7 @@ class Cov:
         self.nw = {}  # si -> list of (ri) retained non-wearer
         self.wl = {}
         for si, s in enumerate(sheets):
-            if not s["roles"]:
+            if not s["roles"] or s["screen_only"]:
                 continue
             self.nw[si] = [ri for ri, r in enumerate(s["rows"])
                            if r["nonw"] and not r["unk"] and (si, ri) not in shared and (si, ri) not in echo]
@@ -628,15 +646,19 @@ def main():
     ap.add_argument("--rotations", type=int, default=499)
     ap.add_argument("--cases-tsv", default=None)
     ap.add_argument("--no-alt-rotation", action="store_true")
+    ap.add_argument("--no-screen-views", action="store_true",
+                    help="earlier version: do not read the excluded clips for the duplicate screen")
     a = ap.parse_args()
     repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
     ntag = date_check(a.root)
     print("date check: %d S19A tags match day-of-year convention; sw115b, sw133b, sw134a in 2016" % ntag)
-    sheets = read_sheets(a.root, repo)
+    sheets = read_sheets(a.root, repo, screen_views=not a.no_screen_views)
     S = scale_times(sheets)
-    print("sheets read: %d (with roles %d, without roles %d)" % (
-        len(sheets), sum(s["roles"] for s in sheets), sum(not s["roles"] for s in sheets)))
+    scored = [s for s in sheets if not s["screen_only"]]
+    print("sheets read: %d (with roles %d, without roles %d); screen-only views %d (%d rows)" % (
+        len(scored), sum(s["roles"] for s in scored), sum(not s["roles"] for s in scored),
+        len(sheets) - len(scored), sum(len(s["rows"]) for s in sheets if s["screen_only"])))
     unk = sum(r["unk"] for s in sheets for r in s["rows"])
     print("unknown-end rows: %d" % unk)
 
@@ -644,9 +666,12 @@ def main():
     flags_ww = dup_flags(sheets, S, wearer_only=True)
     shared, echo = screens(sheets, S)
     cls = clusters(sheets, S)
-    print("flagged rows (rule 7, any role): %d ; wearer rows among them %d" % (
-        len(flags), sum(sheets[si]["rows"][ri]["wearer"] for si, ri in flags)))
-    print("flagged rows (wearer-wearer rule): %d" % len(flags_ww))
+    def in_scored(fl):
+        return [(si, ri) for si, ri in fl if not sheets[si]["screen_only"]]
+    print("flagged rows (rule 7, any role) in scored sheets: %d ; wearer rows among them %d ; in screen-only views %d" % (
+        len(in_scored(flags)), sum(sheets[si]["rows"][ri]["wearer"] for si, ri in in_scored(flags)),
+        len(flags) - len(in_scored(flags))))
+    print("flagged rows (wearer-wearer rule) in scored sheets: %d" % len(in_scored(flags_ww)))
     print("screened non-wearer rows: shared %d, echo %d, union %d" % (
         len(shared), len(echo), len(shared | echo)))
     print("clusters: %d total, %d with L>0" % (sum(len(c) for c in cls),
@@ -658,7 +683,7 @@ def main():
     for r in REASONS:
         print("  %-15s %d" % (r, acc[r]))
         tot += acc[r]
-    ncand = sum(len(s["rows"]) if not s["roles"] else sum(r["wearer"] for r in s["rows"]) for s in sheets)
+    ncand = sum(len(s["rows"]) if not s["roles"] else sum(r["wearer"] for r in s["rows"]) for s in scored)
     print("  total %d = candidates %d (%s)" % (tot, ncand, "reconciled" if tot == ncand else "MISMATCH"))
     print("duplicate rule: excluded %d cases, censored %d retained cases" % (acc["duplicate flag"], dup_cens))
 
@@ -733,7 +758,8 @@ def main():
         pu = (1 + sum(1 for v in betas if v >= bf[0])) / (n + 1)
         return Er, pl, pu, betas
 
-    order_all = sorted(range(len(sheets)), key=lambda i: sheets[i]["name"])
+    order_all = sorted((i for i in range(len(sheets)) if not sheets[i]["screen_only"]),
+                       key=lambda i: sheets[i]["name"])
     Er, pl, pu, betas = run_rot(order_all, a.rotations)
     print("\n=== rotation null (%d rotations, all sheets in draw order) ===" % a.rotations)
     oer = O / Er if Er else None

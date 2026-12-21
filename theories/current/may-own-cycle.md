@@ -39,23 +39,27 @@ sw140b on 20 May 2018, and sw143a on 23 May 2018.
 
 ## Result
 
-| | Value |
-| --- | --- |
-| Cases (intervals) / wearer starts (events) | 258 / 248 |
-| Starts within 2 s of a non-wearer end (O) | **31** |
-| Expected under rotation (E_rot) | 60.87 → **O/E_rot 0.51** |
-| Expected at equal own elapsed time (E_own) | 42.16 → **O/E_own 0.74** |
-| Hazard ratio for the cue (full model) | **0.640** (profile 95% interval 0.429–0.929, model-based) |
-| Rotation p for HR this low or lower (predicted direction) | **0.002** (499 rotations; p for the opposite direction 1.000) |
-| Held-out gain, leave one date out | **+0.0092** nats per start (20 May +0.0141, 23 May +0.0026) |
-| HR fitted on 20 May alone / 23 May alone | 0.604 / 0.745 |
-| Approximate power at the S19A value HR 0.78 | 0.35 |
+Corrected after review ([implementation correction 1](#review-corrections)): the
+overlapping sw140b views 19, 21 and 26 are now read for the duplicate screen
+only. The earlier version, which did not read them, is kept in the right column.
+
+| | Value | Earlier version |
+| --- | --- | --- |
+| Cases (intervals) / wearer starts (events) | 244 / 234 | 258 / 248 |
+| Starts within 2 s of a non-wearer end (O) | **31** | 31 |
+| Expected under rotation (E_rot) | 58.48 → **O/E_rot 0.53** | 60.87 → 0.51 |
+| Expected at equal own elapsed time (E_own) | 39.77 → **O/E_own 0.78** | 42.16 → 0.74 |
+| Hazard ratio for the cue (full model) | **0.676** (profile 95% interval 0.451–0.985, model-based) | 0.640 (0.429–0.929) |
+| Rotation p for HR this low or lower (predicted direction) | **0.006** (499 rotations; p for the opposite direction 0.996) | 0.002 (1.000) |
+| Held-out gain, leave one date out | **+0.0072** nats per start (20 May +0.0111, 23 May +0.0024) | +0.0092 (+0.0141, +0.0026) |
+| HR fitted on 20 May alone / 23 May alone | 0.648 / 0.745 | 0.604 / 0.745 |
+| Approximate power at the S19A value HR 0.78 | 0.35 | 0.35 |
 
 | Stratum | Cases | Starts | O | E_own |
 | --- | ---: | ---: | ---: | ---: |
-| 20 May 2018 | 152 | 143 | 21 | 29.64 |
+| 20 May 2018 | 138 (earlier 152) | 129 (143) | 21 (21) | 27.25 (29.64) |
 | 23 May 2018 | 106 | 105 | 10 | 12.52 |
-| sw140a | 36 | 33 | 0 | 5.52 |
+| sw140a | 22 (earlier 36) | 19 (33) | 0 (0) | 3.13 (5.52) |
 | sw140b | 116 | 110 | 21 | 24.11 |
 | sw143a | 106 | 105 | 10 | 12.52 |
 
@@ -67,10 +71,10 @@ Side by side with the earlier result:
 
 | | 2014–2016 tags (#465) | May 2018 tags (this page) |
 | --- | --- | --- |
-| O/E_rot (raw shortage) | 0.46 | 0.51 |
-| O/E_own (after own cycle) | 0.86 | 0.74 |
-| HR | 0.78 (jackknife 0.63–0.96) | 0.64 (profile 0.43–0.93) |
-| Held-out gain | +0.0014 | +0.0092 |
+| O/E_rot (raw shortage) | 0.46 | 0.53 (earlier version 0.51) |
+| O/E_own (after own cycle) | 0.86 | 0.78 (earlier version 0.74) |
+| HR | 0.78 (jackknife 0.63–0.96) | 0.68 (profile 0.45–0.98; earlier version 0.64) |
+| Held-out gain | +0.0014 | +0.0072 (earlier version +0.0092) |
 
 In both collections the own cycle explains a large part of the raw
 shortage, and a residual below 1 remains.
@@ -79,17 +83,19 @@ shortage, and a residual below 1 remains.
 
 - **Low power and a small sample.** The design had only about 35% power
   to detect the S19A value. A significant estimate from a low-powered test
-  tends to overstate the effect, so 0.64 is probably too strong. Read the
+  tends to overstate the effect, so 0.68 is probably too strong. Read the
   transfer as "a residual below 1 is present again", not as "the residual is
   larger in 2018".
-- **One tag dominates.** sw140b supplies 110 of 248 starts and 21 of 31 cue
-  events. Without it, the refitted HR is 0.52 (10 cue events vs E_own
-  18.05). In a post hoc check, the held-out gain without sw140b was negative
-  (−0.028: +0.043 on 20 May, −0.051 on 23 May). The 23 May score was then
-  trained on only 33 sw140a starts. The forecast gain is therefore not robust to
+- **One tag dominates.** sw140b supplies 110 of 234 starts and 21 of 31 cue
+  events. Without it, the refitted HR is 0.59 (10 cue events vs E_own
+  15.66; earlier version 0.52 vs 18.05). In a post hoc check, the held-out gain
+  without sw140b was negative (−0.026: +0.044 on 20 May, −0.038 on 23 May;
+  earlier version −0.028). The 23 May score was then
+  trained on only 19 sw140a starts (earlier version 33). The forecast gain is therefore not robust to
   the dominant tag, although the sign of the effect is.
-- **sw140a shows the pattern only as an absence:** 0 cue events against 5.5
-  expected.
+- **sw140a shows the pattern only as an absence:** 0 cue events against 3.1
+  expected (earlier version 5.5). Most sw140a cases in clips 15 and 16 are now
+  excluded as disputed credits.
 - **Two dates and three tags.** These are cases, not animals. sw140a and
   sw140b were on the same day and may record the same whales.
 - **Non-wearer voices are not separated** in S04, and a non-wearer end
@@ -112,16 +118,17 @@ parent (#465) is not yet merged.
 
 ## Sensitivity (frozen in the plan, no gate)
 
-| Variant | HR | Note |
-| --- | ---: | --- |
-| Cue window (0.25, 2] s | 0.600 | O 26, E_own 37.79, gain +0.0129 |
-| Without w (own recent calling) | 0.646 | gain +0.0078 vs base (a) |
-| Without sw140b (refitted) | 0.517 | 138 starts, O 10, E_own 18.05 |
-| Earlier duplicate rule (wearer vs wearer only) | 0.663 | 0 flags, 259 cases, 249 starts, O 32 |
+| Variant | HR | Note | Earlier version (HR, note) |
+| --- | ---: | --- | --- |
+| Cue window (0.25, 2] s | 0.632 | O 26, E_own 35.65, gain +0.0098 | 0.600; O 26, E_own 37.79, gain +0.0129 |
+| Without w (own recent calling) | 0.690 | gain +0.0063 vs base (a) | 0.646; gain +0.0078 |
+| Without sw140b (refitted) | 0.591 | 124 starts, O 10, E_own 15.66 | 0.517; 138 starts, O 10, E_own 18.05 |
+| Earlier duplicate rule (wearer vs wearer only) | 0.650 | 9 flags, 249 cases, 239 starts, O 31 | 0.663; 0 flags, 259 cases, 249 starts, O 32 |
 
 ## Accounting
 
-There are 27 worksheets with 758 rows. 8 sheets (all sw140b: 7, 8, 28, 30, 31,
+There are 27 scored worksheets with 758 rows, plus 3 screen-only views (sw140b 19,
+21 and 26; 89 rows) read only for the duplicate screen. 8 sheets (all sw140b: 7, 8, 28, 30, 31,
 33, 36, 38; 243 rows) carry no role labels. They supply no case and no
 covariate, and their rows count only for the duplicate flags. The 19 sheets
 with roles contain 274 wearer rows, and every row is accounted for:
@@ -129,19 +136,24 @@ with roles contain 274 wearer rows, and every row is accounted for:
 | Reason | Wearer rows |
 | --- | ---: |
 | Unknown end | 0 |
-| Duplicate flag | 1 |
+| Duplicate flag | 17 (earlier version 1) |
 | Own overlap (next coda starts before this one ends) | 1 |
 | Origin blocked | 0 |
-| No follow-up (last row of its cluster) | 14 |
-| **Retained** | **258** |
+| No follow-up (last row of its cluster) | 12 (earlier version 14) |
+| **Retained** | **244** (earlier version 258) |
 
 With the 243 rows of unlabelled sheets, the total is 517 candidates, and the scorer
 checks this reconciliation. The **cross-view duplicate rule** compares a wearer coda
 with a coda of any role on the other tag of the same day: equal click count,
-every gap within 2 ms. It flags 2 rows, sw140a_Coda_16 line 21 (a wearer
-coda) and sw140b_Coda_27 line 58 (a non-wearer coda). The rule **removed
-1 case and censored 1 other case** at the flagged row's first click. The
-wearer-only rule of our earlier May run flags nothing. All 241 non-wearer
+every gap within 2 ms. It now flags 21 rows in the scored sheets (13 wearer
+codas, 8 non-wearer codas), 20 of them in sw140a clips 15 and 16 against
+sw140b views 19 and 21, plus sw140b_Coda_27 line 58. View 26 adds no flag. The rule
+**removed 17 cases and censored 1 other case** at the flagged row's first
+click. In the earlier version, which did not read the overlapping views, it
+flagged 2 rows and removed 1 case. The wearer-only rule of our earlier May run
+now flags 9 rows in the scored sheets: the double wearer credits between
+a15/b19 and a16/b21 recorded in [sensor-shape](../failed/sensor-shape.md).
+In the earlier version it flagged nothing. All 241 non-wearer
 rows passed the shared-click and echo screens, and no row had a click-count
 mismatch.
 
@@ -152,7 +164,8 @@ A separate agent wrote
 the frozen plan alone, without reading the scorer. It has its own reader,
 its own screens and interval builder, and its own Cox fit, using exact integer time
 units. It implements the same model, objective, penalty (λ = 1, not
-scaled) and covariates. The two case tables agree on all 258 intervals
+scaled) and covariates. The two case tables agree on all 244 intervals
+(earlier version: all 258)
 (sheet, line, origin, follow-up, event). Every count, coefficient, gain,
 per-date fit, profile bound, power and sensitivity agrees to all 8 printed
 decimals.
@@ -161,20 +174,41 @@ The rotation null had one reading difference. The plan says draws go "then
 sheet (sorted)". The scorer draws for the 19 sheets with roles, and the
 checker by default draws for all 27 sheets. The unlabelled sheets have no
 non-wearer rows, so this only changes which random offsets each cluster
-receives. Under the scorer's order the checker gives E_rot 60.87174349 and
-p 0.002 / 1.000, identical to the scorer. Under its own default it gives
-E_rot 60.99, O/E_rot 0.508 and the same p values. Both are draws of the
+receives. Under the scorer's order the checker gives E_rot 58.48096192 and
+p 0.006 / 0.996, identical to the scorer. Under its own default it gives
+E_rot 58.47, O/E_rot 0.530 and the same p values (earlier version: 60.87 and
+p 0.002 / 1.000 under the scorer's order, 60.99 under the checker's). The
+screen-only views draw no rotation in either script. Both are draws of the
 same null, and no gate depends on the difference. The checker read the
 sensitivity window "(0.25, 2] s" as a lag, so the last click falls in
 [t − 2, t − 0.25). The scorer uses (t − 2, t − 0.25]. No end falls on either
 edge, so both give the same numbers.
+
+## Review corrections
+
+Changes after the first scored run, in response to an automated review. The
+frozen plan is unchanged; these are recorded here.
+
+1. **Implementation correction: read the omitted views for the duplicate
+   screen.** The plan drops sw140b clips 19, 21 and 26 from scoring
+   (overlapping views), and its rule 3 screens wearer rows against "all
+   sheets". The first version therefore never compared sw140a clips 15 and 16
+   with their overlapping sw140b views, although
+   [sensor-shape](../failed/sensor-shape.md) records nine double wearer credits
+   there. The [repository rule](../../experiments/README.md#which-recordings-count)
+   says a study crediting calls to wearers must exclude disputed credits, so both
+   scripts now read the three views (hashes from
+   [sensor-shape.sha256](../../experiments/sensor-shape.sha256)) for the
+   duplicate screen only. They supply no case, covariate, candidate or rotation
+   draw. Self-tests cover this. The earlier numbers are kept beside the new ones
+   above. **The verdict did not change:** all four gates still pass.
 
 ## Reproduce
 
 See [experiments/README.md](../../experiments/README.md#may-own-cycle-shortage).
 Every number on this page is printed by
 `python -I experiments/may_own_cycle.py "$D"`, which takes a few minutes. The
-exceptions are the checker's own-order rotation values (E_rot 60.99, O/E_rot 0.508),
+exceptions are the checker's own-order rotation values (E_rot 58.47, O/E_rot 0.530),
 which `experiments/may_own_cycle_check.py` prints.
 
 ## Next decisive test

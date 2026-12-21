@@ -44,6 +44,16 @@ EXTRA_HASHES = {
     "S19A/dswp-2014-2016-retagged-maor-2025.csv":
         "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
 }
+# Implementation correction (review finding 1, after the first scored run): the
+# overlapping sw140b views omitted from scoring are still read, for the cross-view
+# duplicate screen only (repository rule: a study crediting calls to wearers must
+# exclude disputed credits). They supply no case, covariate or rotation draw.
+# Hashes as recorded in experiments/sensor-shape.sha256.
+SCREEN_ONLY = {
+    "sw140b_Coda_19": "899236241eaf8ebbba5df1648f170f94a2526aa5f1d841ba1b4874f18fd08aa6",
+    "sw140b_Coda_21": "c46ecc57ed14c8db3d431ca5daae0f24ffbe02e5961b6ce598ac75f64a693905",
+    "sw140b_Coda_26": "a72d80f5bac98c06c2448113b9089054c76db4dd2186da975b06e4679fd272ea",
+}
 
 
 # ---------------------------------------------------------------- inputs
@@ -83,16 +93,20 @@ def check_date_convention(root):
     return len(per)
 
 
-def load_s04(root):
+def load_s04(root, screen_views=True):
     import xlrd
     root = Path(root)
     sheets = []
+    listed = []
     for line in Path(__file__).with_name("inputs.sha256").read_text().splitlines():
         if not line.strip():
             continue
         sha, name = line.split()
-        if not name.startswith("S04/"):
-            continue
+        if name.startswith("S04/"):
+            listed.append((sha, name, False))
+    if screen_views:
+        listed += [(sha, f"S04/{stem}.xls", True) for stem, sha in sorted(SCREEN_ONLY.items())]
+    for sha, name, screen_only in listed:
         path = root / name
         sha_ok(path, sha)
         sh = xlrd.open_workbook(str(path)).sheet_by_index(0)
@@ -102,7 +116,7 @@ def load_s04(root):
             rows.append(dict(line=j + 1, size=v[0], focal=v[1],
                              times=[F(t) for t in v[4:] if t != ""]))
         tag = path.stem.split("_")[0]
-        sheets.append(dict(stem=path.stem, tag=tag,
+        sheets.append(dict(stem=path.stem, tag=tag, screen_only=screen_only,
                            date=doy_date(tag, 2018).isoformat(), rows=rows))
     return sheets
 
@@ -135,8 +149,13 @@ def prepare(sheets, dup_rule="any"):
                              times=t, first=t[0] if t else None,
                              last=t[-1] if t else None, unknown=unknown,
                              flag=False, screen=""))
+        so = s.get("screen_only", False)
         out.append(dict(stem=s["stem"], tag=s["tag"], date=s["date"],
-                        roles=roles, rows=rows))
+                        roles=roles, rows=rows, screen_only=so))
+        if so:
+            acc["screen_sheets"] += 1
+            acc["screen_rows"] += len(rows)
+            continue
         acc["rows_total"] += len(rows)
         acc["sheets"] += 1
         acc["sheets_no_roles"] += 0 if roles else 1
@@ -157,10 +176,11 @@ def prepare(sheets, dup_rule="any"):
                         continue
                     if same_coda(a, b):
                         a["flag"] = b["flag"] = True
-    acc["flagged_rows"] = sum(r["flag"] for s in out for r in s["rows"])
+    acc["flagged_rows"] = sum(r["flag"] for s in out if not s["screen_only"] for r in s["rows"])
+    acc["flagged_screen_rows"] = sum(r["flag"] for s in out if s["screen_only"] for r in s["rows"])
     # non-wearer screens
     for s in out:
-        if not s["roles"]:
+        if not s["roles"] or s["screen_only"]:
             continue
         wear = [r for r in s["rows"] if r["focal"] == 1 and r["times"]]
         wclicks = [u for w in wear for u in w["times"]]
@@ -203,6 +223,8 @@ def build(prep):
     ivs, why, ctx = [], Counter(), {}
     dup_censored = 0
     for s in prep:
+        if s.get("screen_only"):
+            continue                      # duplicate screen only: no case, covariate or draw
         cls = clusters(s["rows"])
         cl_of = {}
         for ci, (_, _, members) in enumerate(cls):
@@ -501,12 +523,16 @@ def strat(D, ivs, key):
 def analyse(sheets, R=ROTATIONS, out=print, cases=None):
     prep, acc = prepare(sheets)
     ivs, why, ctx = build(prep)
-    n_wear_rows = sum(1 for s in prep if s["roles"] for r in s["rows"] if r["focal"] == 1)
-    n_nr = sum(len(s["rows"]) for s in prep if not s["roles"])
+    n_wear_rows = sum(1 for s in prep if s["roles"] and not s["screen_only"]
+                      for r in s["rows"] if r["focal"] == 1)
+    n_nr = sum(len(s["rows"]) for s in prep if not s["roles"] and not s["screen_only"])
     out(f"sheets {acc['sheets']}, without roles {acc['sheets_no_roles']} "
         f"({n_nr} rows; their rows count only for duplicate flags)")
     out(f"rows {acc['rows_total']}; unknown-end rows "
-        f"{sum(r['unknown'] for s in prep for r in s['rows'])}; flagged rows {acc['flagged_rows']}")
+        f"{sum(r['unknown'] for s in prep if not s['screen_only'] for r in s['rows'])}; "
+        f"flagged rows {acc['flagged_rows']}")
+    out(f"screen-only views (duplicate screen only): {acc['screen_sheets']} sheets, "
+        f"{acc['screen_rows']} rows, flagged rows there {acc['flagged_screen_rows']}")
     out(f"non-wearer rows in role sheets: kept {acc['other_kept']}, shared {acc['other_shared']}, "
         f"echo {acc['other_echo']}")
     tot = sum(why[r] for r in REASONS)
@@ -514,6 +540,9 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None):
         + ", ".join(f"{r} {why[r]}" for r in REASONS)
         + f"; total {tot} = {n_wear_rows} + {n_nr}: {'OK' if tot == n_wear_rows + n_nr else 'MISMATCH'}")
     out(f"duplicate rule: excluded {why['duplicate flag']} cases, censored {why['_dup_censored']}")
+    out("flagged rows: " + ", ".join(
+        f"{s['stem']}:{r['line']}({'wearer' if r['focal'] == 1 else 'other' if r['focal'] == 0 else 'no role'})"
+        for s in prep for r in s["rows"] if r["flag"]))
     if cases:
         with open(cases, "w") as f:
             f.write("sheet\tline\tE\tL\tevent\n")
@@ -589,6 +618,17 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None):
     out(f"  0711 duplicate rule (wearer-wearer): flagged rows {acc2['flagged_rows']}, "
         f"excluded {why2['duplicate flag']}, intervals {len(ivs2)}, events {len(D2)}, "
         f"O {observed(D2)}, E_own {e_own(D2):.8f}, beta_cue {b2[0]:.8f} (HR {math.exp(b2[0]):.8f})")
+    if any(s.get("screen_only") for s in sheets):
+        old = [s for s in sheets if not s.get("screen_only")]
+        po, _ = prepare(old)
+        io, wo, co = build(po)
+        Do = make_design(io, co)
+        bo = fit(Do, FULL)
+        go, pgo = heldout(Do)
+        pdo = {d: fit([x for x in Do if x[0] == d], FULL)[0] for d in sorted({x[0] for x in Do})}
+        out(f"  earlier version (omitted views not screened): intervals {len(io)}, events {len(Do)}, "
+            f"O {observed(Do)}, E_own {e_own(Do):.8f}, beta_cue {bo[0]:.8f} (HR {math.exp(bo[0]):.8f}), "
+            f"gain {go:.8f}; " + "; ".join(f"{d} alone HR {math.exp(b):.8f}" for d, b in pdo.items()))
     return dict(ivs=ivs, why=why, D=D, beta=b_full, gain=gain, per=per, per_date=per_date,
                 O=O, Eown=Eo, oe_rot=oe_rot, p_lower=p_lower, p_upper=p_upper,
                 verdict=v, ci_hr=ci_hr, power=pw)
@@ -676,6 +716,21 @@ def self_test():
     r0 = [v for v in ivs if v["line"] == 2]
     check(len(r0) == 1 and not r0[0]["event"] and r0[0]["L"] == F(5) - F("0.8")
           and why["duplicate flag"] == 2, "flagged W' censors at its start, never an event")
+    # review finding 1: a screen-only view flags a double wearer credit, supplies nothing else
+    sh = [dict(stem="sw900a_Coda_1", tag="sw900a", date="2030-01-01",
+               rows=[srow(2, 1, "0"), srow(3, 1, "10", n=6, gap="0.13"), srow(4, 0, "12")]),
+          dict(stem="sw900b_Coda_9", tag="sw900b", date="2030-01-01", screen_only=True,
+               rows=[srow(2, 1, "40", n=6, gap="0.13"), srow(3, 1, "80", n=3, gap="0.4"),
+                     srow(4, 0, "90", n=4, gap="0.31")])]
+    prep, acc = prepare(sh)
+    ivs, why, ctx = build(prep)
+    check(acc["flagged_rows"] == 1 and acc["flagged_screen_rows"] == 1
+          and prep[0]["rows"][1]["flag"], "screen-only view flags the matching wearer row")
+    check("sw900b_Coda_9" not in ctx and all(v["stem"] == "sw900a_Coda_1" for v in ivs)
+          and sum(why[r] for r in REASONS) == 2 and acc["rows_total"] == 3,
+          "screen-only view supplies no case, covariate, draw or candidate")
+    prep, acc = prepare([dict(s, screen_only=False) for s in sh[:1]])
+    check(acc["flagged_rows"] == 0, "without the screen-only view the conflict is invisible")
     # unknown-end W, origin blocked, own overlap
     ivs, why, _ = one([srow(2, 1, "0", size=6), srow(3, 1, "10")])
     check(why["unknown end"] == 1, "unknown-end W excluded")
