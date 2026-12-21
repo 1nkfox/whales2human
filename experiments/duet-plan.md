@@ -819,3 +819,20 @@ Keep the same 18 queries without using their gaps to choose who
 qualifies. If successful verify the witness directly. Otherwise
 report the conservative bound only. This uses outcomes to find
 a counterexample and cannot reconstruct true recording dates.
+
+### How short are the comparisons?
+
+**Descriptive split of spent records after a91e3b27.** I have
+seen the dates and outcomes, including a 1+1+3 reversal after
+four days. Show what is available on a scale of days as well
+as seasons. Keep all existing outcomes and criteria. Group
+the original screened S82R assignment tests by elapsed days
+(1–7, 8–30, over 30) for each type. In the first 30 days
+together give each target date equal weight as in the primary
+analysis and keep duration as competitor. Show loss of support
+for the original floor of three pairs and six dates. For the
+matched photo-ID comparisons split at half a plotted year.
+Report true, hard, unique and nearest successes on the two
+sides. Never pool assignments of social calls with the photo-ID
+measurements. No fitting, new hypothesis or claim about a
+specific day in an undated field season.
