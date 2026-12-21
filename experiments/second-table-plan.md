@@ -132,3 +132,36 @@ inputs and do not supply a new test date or change any threshold.
    searches. A failure can exclude only this narrow copy model.
    A match could also be repeated pulse structure. No claim about
    a direct path, caller or coda. Check independently.
+
+## Do the published pulse measurements show the same change?
+
+[Diagnostics](https://github.com/weals-theater/whales2human/commit/8fe5c95afcca3c4a59f09f1b5d945960fb5299d7)
+put all five A26 peaks in B's event list. B's lags are 259, 259,
+274, 274, 259 samples. The third and fourth each miss B's running
+0.12 ms tolerance by 0.03625 ms. The narrow replica screen found
+no equally energetic window on either side. Only one block can
+supply a qualifying train, with 8/14 possible offsets.
+
+Last post hoc attribution check on the same 13 March clip. The three
+matched pulses have known workbook row numbers. I have seen the
+S120 column names and [#120](https://github.com/DenisSergeevitch/whales2human/pull/120)'s
+published method. I have not compared the IPI values of these rows.
+For each of the phase, cepstrum and autocorrelation columns in ms,
+would a rise of more than 0.12 ms from the median of the first two
+to the third survive? Require all three columns to show that rise
+to call it robust across these measurements. Also report whether
+the second would have passed the same running limit from the first.
+This is an audit of one numerical criterion only. Do not change
+either detector. A measured failure in any column contradicts
+unanimity. Otherwise missing or invalid inputs leave it unresolved.
+
+For scale, compare B event lags to each column on all in-range S120
+peaks in this recording. Use the same unambiguous dual-maximum
+match within 2 ms, using the actual sample time of each B event.
+Tabulate the 56 shared and the other 124 separately, coverage and
+agreement within 0.12 ms among valid pairs and median absolute
+difference. For each method keep numeric finite IPI in [1.5,5.5] ms
+as in the phase range of #120. Do not replace missing values.
+Events before grouping, workbook estimators and the detector can
+share measurement errors. No source identification or change to the
+primary verdict. Verify from the original sheet separately.
