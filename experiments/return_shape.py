@@ -37,13 +37,16 @@ def read(retag, may):
             gaps = tuple(round(float(r[f'ICI{k}'] or 0)*10**7) for k in range(1,min(n,41)))
             if not 3<=n<=41 or min(gaps)<=0:
                 gaps = ()
-            role = 1 if a and r['Focal']=='1.0' and r['Whale']=='1' else (
+            role = 1 if a > 0 and r['Focal']=='1.0' and r['Whale']=='1' else (
                 0 if not a and r['Focal']=='0.0' and r['Whale']=='2' else -1)
             by_tag[t].append(Call(i,t,r['REC'],round(float(r['TsTo'])*10**7),gaps,role,a))
     # Each Julian-day prefix in this pinned table identifies one date.
     for day in sorted({t[:5] for t in by_tag}):
         tags = sorted(t for t in by_tag if t[:5]==day)
-        selected = max(tags,key=lambda t:sum(c.role==1 and '_' in c.rec and bool(c.gaps) for c in by_tag[t]))
+        def known(tag):
+            return sum(c.role == 1 and c.identity != 9999 and '_' in c.rec and bool(c.gaps)
+                       for c in by_tag[tag])
+        selected = max(tags, key=known)
         yield day,10**7,[c for t in tags for c in by_tag[t]],selected
     days = defaultdict(list)
     pins = Path(__file__).with_name('inputs.sha256')

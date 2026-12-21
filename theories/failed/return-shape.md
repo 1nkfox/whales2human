@@ -98,3 +98,9 @@ including donors. Rebuilding May eligibility and scoring separately
 also reproduced both dates. To revisit the question use independently
 assigned callers and arrival times and a model of the wearer's
 previous changes trained on other encounters.
+
+After [the related T-853 review](https://github.com/DenisSergeevitch/whales2human/pull/853#discussion_r5002091029)
+we also excluded ID 9999 before ranking receivers here. Only sw103a
+lost any counted rows (47). It was the only receiver on that date,
+already excluded at the triple stage. No receiver changed and the
+full replay, including all exclusion counts, was byte-identical.
