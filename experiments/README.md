@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Search time and pitch
+
+[T-549](../theories/current/search-pitch.md) uses [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the T-216 reader in this checkout. From the repository root with
+Python 3.12, keep the input and per-case output outside the checkout.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0
+f=Manuscript_mtab_etab.Rd
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+"$P" -IB experiments/search_pitch.py "$D/$f" --cases > "$D/pitch.txt"
+"$P" -IB experiments/search_pitch_check.py "$D/$f" "$D/pitch.txt"
+```
+
+Both scripts verify the archive digest. The fallback warnings about
+POSIXct and POSIXt leave numeric seconds. The reader checks spacing.
+Expect 369 + 141 + 181 rows, H .066294, C .071015, F .070968, 604
+rotations at least as good, hindsight minimum .070241. The CSV section
+of pitch.txt gives original R row names ar and br and every forecast.
+A negative gain is a larger squared miss after the adjustment.
+The check reconstructs eligibility, refits and tests the scores without
+importing the main scorer. No manual matching.
