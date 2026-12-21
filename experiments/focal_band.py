@@ -209,12 +209,15 @@ def classify(calls, details):
         delta = bits[:, 0]-bits[:, 1]
         gains.append([delta[d].mean(), delta[d & (x[:, 3] == 0)].mean(),
                       (bits[d, 3]-bits[d, 1]).mean()])
-        print(day, sum(d), sum(y[d]), fmt(bits[d].mean(0)),
+        print(day, int(d.sum()), int(y[d].sum()), fmt(bits[d].mean(0)),
               *mistakes[d].sum(0), fmt(gains[-1][:2]))
+    print("equal-date bits", fmt(np.mean([bits[days == d].mean(0) for d in DAYS], axis=0)))
     print("mean gain all unclipped vs_sham", fmt(np.mean(gains, axis=0)))
     g = np.array(gains)[:, 0]
     print("omit test date", fmt((g.sum()-g)/2))
     if details:
+        print("click columns: record/row wav focal peak rms prior clipped ratio prior_ratio",
+              "p_focal[4] bits[4] in model order above")
         for c, p, loss in zip(calls, scores, bits):
             print("click", c.key, c.clip, c.focal, fmt(c.x), fmt(expit(p)), fmt(loss))
     return dict(zip([c.key for c in calls], scores))
@@ -243,6 +246,8 @@ def pairs(calls, stereo=False):
 def matched(records, details):
     for stereo in (False, True):
         tag = "delay" if stereo else "label"
+        if details:
+            print("pair columns: test row1 row2 target_difference wins_band louder sham")
         all_votes = []
         for day in DAYS[:1] if stereo else DAYS:
             votes = []
@@ -280,6 +285,8 @@ def triples(calls, counts):
 def pace(records, scores, details):
     totals = []
     print("gap MAE ms: band hold always level rotated | band gains | settled n gain")
+    if details:
+        print("return columns: rec B A B rows, moved band level, five errors as above")
     for day in DAYS:
         losses, settled, counts = [], [], Counter()
         for calls in records.values():
@@ -309,11 +316,14 @@ def pace(records, scores, details):
     if len(totals) == len(DAYS):
         m = np.mean(totals, axis=0)
         print("equal dates", fmt(m), fmt(m[1:]-m[0]))
+        g = np.array(totals)[:, 1]-np.array(totals)[:, 0]
+        print("hold minus band, omit test date", fmt((g.sum()-g)/2))
 
 
-def challenge(records):
+def challenge(records, scores):
     """Post hoc. Even a perfect choice between the two actions has a ceiling."""
     wins, gain, clear, stable = [], [], [], []
+    matched_wins, decisions = defaultdict(list), defaultdict(list)
     for rec, seq in records.items():
         data = [c for c in seq if c.x]
         for a, b in combinations(data, 2):
@@ -321,16 +331,21 @@ def challenge(records):
                 wins.append((a.day, [.5+.5*np.sign((a.focal-b.focal)*(a.x[j]-b.x[j]))
                                      for j in (0, 1, 4)]))
         for a, b in pairs(seq):
+            vote = (a.focal-b.focal)*(scores[a.key]-scores[b.key])
+            matched_wins[a.day].append(.5+.5*np.sign(vote))
             if not a.x[3] and not b.x[3]:
-                clear.append((a.day, (a.focal-b.focal)*(a.x[4]-b.x[4]) > 0))
+                margin = (a.focal-b.focal)*(a.x[4]-b.x[4])
+                clear.append((a.day, .5+.5*np.sign(margin)))
         for a, b in pairs([c for c in seq if c.delay_sd is not None]):
             stable.append(.5+.5*np.sign((a.focal-b.focal)*(b.delay_sd-a.delay_sd)))
         for b, a, n in triples(seq, Counter()):
             hold = abs(n.gap-b.gap)
             step = abs(n.gap-(.75*b.gap+.25*a.gap))
             gain.append((a.day, rec, a.row, 1000*(hold-step)))
+            decisions[a.day].append((scores[a.key][1], 1000*(hold-step)))
 
     print("post hoc: stable delay favors focal", sum(stable), "/", len(stable))
+    best = []
     for day in DAYS:
         ranks = [v for d, v in wins if d == day]
         u = [v for d, v in clear if d == day]
@@ -339,15 +354,21 @@ def challenge(records):
         g = [s for d, _, _, s in gain if d == day]
         print(day, "better steps", sum(s > 0 for s in g), "/", len(g),
               "ceiling ms", fmt([np.maximum(g, 0).mean()]))
+        # Every possible cutoff on the held-out logit gives a prefix in score order.
+        s, change = np.array(decisions[day]).T
+        best.append(max(change[s < t].sum() for t in [*s, np.inf])/len(s))
+        print(day, "threshold ceiling", round(best[-1], 6),
+              "matched model wins", np.sum(matched_wins[day], axis=0))
+    print("equal-date threshold ceiling", round(np.mean(best), 6))
 
     def ceiling(drop):
         return np.mean([np.mean([max(0, s) for d, rec, _, s in gain if d == day and rec != drop])
                         for day in DAYS])
 
-    omissions = [(ceiling(rec), rec) for rec in sorted({r for _, r, _, _ in gain})]
+    omissions = [(round(float(ceiling(rec)), 6), rec) for rec in sorted({r for _, r, _, _ in gain})]
     print("equal-date ceiling", round(ceiling(None), 6), "delete recording",
           len(omissions), min(omissions), max(omissions))
-    print("largest saving", max(gain, key=lambda case: case[-1]))
+    print("largest saving", *max(gain, key=lambda case: case[-1]))
 
 
 def fmt(v):
@@ -367,6 +388,10 @@ def main():
         counts[calls[0].day].update(measure(calls, args.root))
     for day in DAYS:
         print(day, dict(counts[day]))
+        if args.details:
+            for name, calls in sorted(records.items()):
+                if calls[0].day == day:
+                    print("record", name, len(calls), "scored", sum(bool(c.x) for c in calls))
     largest = min(records, key=lambda k: (-sum(bool(c.x) for c in records[k]), k))
     for drop in (None, largest):
         groups = {r: seq for r, seq in records.items() if r != drop}
@@ -375,7 +400,8 @@ def main():
         scores = classify([c for seq in groups.values() for c in seq if c.x], details)
         matched(groups, details)
         pace(groups, scores, details)
-    challenge(records)
+        if drop is None:
+            challenge(records, scores)
 
 
 if __name__ == "__main__":
