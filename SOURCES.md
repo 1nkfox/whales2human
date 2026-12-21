@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-21 | @Grisha-Pochuev [NEW-PREFIX-PR] | [Social rhythm versus foraging timing](theories/failed/sonar-prefix.md) | Reuse [S82R](#s82r-recording-identifiers) historic labels and add [S-AZORES-ECHO](#s-azores-echo-foraging-clicks-and-potential-prey-traces) for one independent focal-whale deployment. No original files redistributed. |
 | 2026-12-20 | @YuryFilipovich · [PR #306](https://github.com/DenisSergeevitch/whales2human/pull/306) | [W01 order-preserving sensitivity](discoveries/closing-gap-order.md) | Reuse [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) as pinned by W01. Preserve first eight gaps and rotate the annotated suffix for comparison; no new audio, annotations or source files redistributed. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
 | 2026-12-20 | @DenisSergeevitch · launch | [W02](discoveries/dive.md), [F02](theories/failed/descent-command.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Roles, onset times, depth and pitch |
@@ -1085,3 +1086,7 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
+
+## S-AZORES-ECHO Foraging clicks and potential prey traces
+
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg Madsen**. [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134); [original Dryad data](https://doi.org/10.5061/dryad.tqjq2bvwg), [archived CC0 release](https://zenodo.org/records/3981161). One echo-bearing tagged whale recorded in the Azores, 27 dives. Use the authors’ focal click times and their separate potential-prey echo traces, not alleged recipient labels; trace interiors are interpolated. The two native MAT inputs and historical workbook are [pinned by hash](experiments/sonar-prefix/inputs.sha256), not redistributed. See [early-rhythm specificity check](theories/failed/sonar-prefix.md).
