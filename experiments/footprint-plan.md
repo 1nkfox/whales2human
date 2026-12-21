@@ -53,3 +53,24 @@ Otherwise leave open. Positions, recording sessions, equipment,
 animal composition and classification can remain confounded.
 This is a retrospective catalogue test without a listener, causal
 forecast or new encounters.
+
+## Review check · location labels on both sides
+
+[@RenatBogdanov's question](https://github.com/DenisSergeevitch/whales2human/pull/797#discussion_r5001509439)
+concerns the GAL sensitivity, part of the acceptance rule. The
+[original report](https://github.com/weals-theater/whales2human/commit/78a7ae2265fe7e1782be63062545814e0fc2c57b)
+already gives 252 triples over 13 dates with gain .033793, and .037897
+on 14 dates in the earlier site comparison. We checked only the center
+label or one representative location. The impact is unscored here.
+
+On the same pinned S02, leave the primary matches, valid-date indices,
+seeds, aggregation and gates unchanged. Count missing and mixed loc
+labels in included sites, cells and triples. Compare the old selections
+to requiring all three original matched calls explicitly outside GAL,
+without rematching. For the original screen require every contributing
+record in both sites and its permutation pool outside GAL. Verify that
+the cell shortcut gives identical membership or explicitly recompute
+the filtered pools, preserving site support ≥2. Treat empty and #N/A
+locations as unknown. Recount with independent code. Report any lost
+units and changed errors, even if the primary result is unchanged.
+No new observations or claims about animal behavior.
