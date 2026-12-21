@@ -51,7 +51,7 @@ class Call:
         return int(self.gaps[0] <= 180*MS)
 
 
-def load(d, full, roster=UNIT):
+def load(d, full):
     src = checked(d / "S01/DominicaCodas.csv",
                   "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")
     path = checked(d / "Results.xlsx",
@@ -59,7 +59,7 @@ def load(d, full, roster=UNIT):
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
     rows = book["allcodas"].values
     header = next(rows)
-    calls = {}
+    calls, roster = {}, UNIT | CONTROLS
     with src.open(encoding="utf-8-sig") as f:
         for k, r in enumerate(islice(csv.DictReader(f), 4930), 1):
             w = dict(zip(header, next(rows)))
@@ -76,6 +76,10 @@ def load(d, full, roster=UNIT):
             calls[k] = Call(k, day.isoformat(), w["REC"], who, gaps,
                             "" if "NOISE" in kind else kind, "" if alt in ("NOISE", "699") else alt)
     book.close()
+    return calls
+
+
+def select(calls, roster):
     known = [c for c in calls.values() if c.who in roster]
     bad = set()
     for block in group(known, lambda c: (c.day, len(c.gaps))).values():
@@ -88,7 +92,7 @@ def load(d, full, roster=UNIT):
           len(calls), len(known), len(bad), len(clean), sum(len(c.gaps)+1 for c in clean),
           len({c.day for c in clean}), len({c.rec for c in clean}), sum(not c.kind for c in clean))
     print("disputed keys", sorted(bad))
-    return calls, clean
+    return clean
 
 
 def diversity(types):
@@ -224,6 +228,7 @@ class Turn:
     past: float
     clash: bool
     lead: int
+    recent: Call | None
 
     def predict(self):
         z = self.a.quick - self.h
@@ -279,7 +284,10 @@ def turns(d, calls, clean, keys=(1, 2, 3, 4, 9, 10, 11)):
                     counts["history"] += 1
                     continue
                 clash = any(abs(t-times[j][1]) <= 2*MS for k in times if k != j for t in times[k])
-                out.append(Turn(g, tb, a, b, diversity(types), rate(own), rate(before), clash, lead))
+                prev = [calls[k] for t, k in seq if k in ok and calls[k].who == b.who
+                        and starts[t] == 1 and times[k][1] < tb]
+                out.append(Turn(g, tb, a, b, diversity(types), rate(own), rate(before), clash, lead,
+                                prev[-1] if prev else None))
     print("screen", dict(counts), "scored", len(out))
     for day, i in sorted({(t.a.day, t.a.who) for t in out}):
         earlier = [c for c in history[i] if c.day < day]
@@ -390,14 +398,57 @@ def challenge(rows):
     print("rotation tail", count, "/ 10000")
 
 
-def tags(d, april=False):
+def local_pace(rows):
+    updated = [replace(t, h=(t.h+t.recent.quick)/2) if t.recent else t for t in rows]
+    present = [t for t in updated if t.recent]
+    for t in present:
+        print("recent", t.b.key, t.recent.key, *t.predict()[:3])
+    for panel, sample in [("all", updated), ("with_prior", present)]:
+        if not sample:
+            print("local", panel, 0)
+            continue
+        for label, part in [*sorted(group(sample, lambda t: t.b.day).items()), ("total", sample)]:
+            print("local", panel, len(part), label, *scores(part)[:3])
+        for date in sorted({t.b.day for t in sample}):
+            rest = [t for t in sample if t.b.day != date]
+            if rest:
+                print("local", panel, "without", date, *scores(rest)[:3])
+
+
+def matched_size(calls, i, n):
+    """Count actual subsets, weighting each type profile by its multiplicity."""
+    calls.sort()
+    types = [r[2] for r in calls]
+    counts = Counter(types)
+    pairs = comb(n, 2)
+    ways = Counter({(0, 0): 1})
+    for freq in counts.values():
+        new = Counter()
+        for (size, equal), num in ways.items():
+            for j in range(min(n-size, freq)+1):
+                new[size+j, equal+comb(j, 2)] += num*comb(freq, j)
+        ways = new
+    above = sum(num for (size, equal), num in ways.items() if size == n and 2*equal < pairs)
+    total = comb(len(types), n)
+    assert total == sum(num for (size, _), num in ways.items() if size == n)
+    windows = [diversity(types[k:k+n]) for k in range(len(types)-n+1)]
+    print("matched", i, n, above, total, "windows", sum(v > .5 for v in windows), len(windows),
+          min(windows), max(windows))
+    print("strict types", i, dict(counts), "count D", diversity([r[3] for r in calls]))
+    for rec, block in group(calls, lambda r: r[1]).items():
+        inside, rest = [r[2] for r in block], [r[2] for r in calls if r[1] != rec]
+        print("section", i, rec, len(block), diversity(inside) if len(inside) >= 10 else None,
+              "without", diversity(rest) if len(rest) >= 10 else None)
+
+
+def tags(d, april_sizes=None):
     """Separate marker tests. No tag calls enter the historical forecast."""
     roster = {("19", "6070"): ("sw078c", "TWEAK"), ("19", "5151"): ("sw078a", "FORK"),
               ("31", "5560"): ("sw090a", "PINCHY"), ("31", "5151"): ("sw090b", "FORK")}
     roster["26", "5151"] = ("sw085a", "FORK")
     stop = {"sw078a": 35600, "sw085a": 34260, "sw090b": 32485}  # dive.py
     dates = ("19/03/2015", "26/03/2015", "31/03/2015")
-    if april:
+    if april_sizes:
         roster = {("16", "5720"): ("sw106a", "FRUIT"), ("16", "5719"): ("sw106b", "SOURSOP")}
         stop = {"sw106a": 30655, "sw106b": 32175}
         dates = ("16/04/2014",)
@@ -420,6 +471,7 @@ def tags(d, april=False):
     for (day, i), label in roster.items():
         reasons = Counter()
         kinds, strict, openings, untyped = [], [], [], []
+        retained = []
         for r in tagged:
             if (r["Date"][:2], r["IDN"]) != (day, i):
                 continue
@@ -447,12 +499,15 @@ def tags(d, april=False):
                 if (len(same) == 1 and same[0]["Whale"] == "1"
                         and t+float(s["Duration"]) < stop.get(s["Tag"], float("inf"))-30):
                     strict.append(r["CodaType"])
+                    retained.append((t, s["REC"], r["CodaType"], n))
         pairs = list(combinations(kinds, 2))
         dif = sum(a != b for a, b in pairs)
         value = diversity(kinds) if len(kinds) >= 10 else None
         assert value is None or abs(value - dif/len(pairs)) < 1e-12
         print("tag", day, i, dict(reasons), "typed", len(kinds), dif, len(pairs), "D", value)
         print("strict", day, i, len(strict), diversity(strict) if len(strict) >= 10 else None)
+        if april_sizes:
+            matched_size(retained, i, april_sizes[i])
         if len(kinds) >= 10:
             print("count and split five", day, i, diversity([x.rstrip("q") for x in openings]),
                   diversity(openings), "quick fives", openings.count("5q"),
@@ -489,7 +544,7 @@ def report(rows, details, families=False):
         print(label, len(sub), *scores(sub)[:3])
     for x in sorted(set(by_day) | {c.who for t in rows for c in (t.a, t.b)}):
         keep = [t for t in rows if x not in (t.b.day, t.a.who, t.b.who)]
-        if keep:
+        if keep or families:
             print("without", x, len(keep), *scores(keep)[:3])
     challenge(rows)
     if details:
@@ -497,11 +552,12 @@ def report(rows, details, families=False):
         for t in rows:
             print("case", t.b.day, t.fragment, t.a.key, t.b.key, t.a.who, t.b.who, t.lead/MS,
                   int(t.clash), t.d, t.a.quick, t.b.quick, *t.predict(), *t.errors())
+        local_pace(rows)
 
 
-def family_test(d, original, details):
+def family_test(d, data, original, details):
     """Test the fixed cutoff against female controls, keeping panels separate."""
-    data, extra = load(d, True, CONTROLS)
+    extra = select(data, CONTROLS)
     calls = original + extra
     roster = UNIT | CONTROLS
     kinds = marker_scores(calls)
@@ -531,8 +587,9 @@ def family_test(d, original, details):
                               len(a), len(b), paired[-1])
             print("gap", field, child, mother, gap, "shared", len(paired),
                   fmean(paired) if paired else None)
-    tags(d, april=True)
-    report(turns(d, data, extra, keys=(5, 6, 7, 8)), details, families=True)
+    tags(d, Counter(c.who for c in extra if c.kind and CONTROLS[c.who] == "A"))
+    panel = turns(d, data, extra, keys=(5, 6, 7, 8))
+    report(panel, details, families=True)
 
 
 if __name__ == "__main__":
@@ -548,9 +605,10 @@ if __name__ == "__main__":
         parser.error("use --families with --all, separately from --tags and --audit")
     if args.audit and not args.all:
         parser.error("--audit requires --all")
-    data, good = load(args.folder, args.all)
+    data = load(args.folder, args.all)
+    good = select(data, UNIT)
     if args.families:
-        family_test(args.folder, good, args.details)
+        family_test(args.folder, data, good, args.details)
         raise SystemExit
     marker(good, args.details)
     panel = turns(args.folder, data, good)

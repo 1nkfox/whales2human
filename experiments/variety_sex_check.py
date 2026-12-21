@@ -7,8 +7,8 @@ from array import array
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from hashlib import sha256
-from itertools import accumulate, combinations, islice, permutations
-from math import ceil, floor
+from itertools import accumulate, combinations, islice, permutations, product
+from math import ceil, comb, floor, prod
 from pathlib import Path
 from statistics import mean, median
 
@@ -182,7 +182,7 @@ def family_gaps(ok, who, rec, labels):
             if min(len(a), len(b)) >= 10:
                 whole = different(a, names) - different(b, names)
             by_rec = []
-            for recording in {rec[i] for i in a & names.keys()} & {rec[i] for i in b}:
+            for recording in {rec[i] for i in a} & {rec[i] for i in b}:
                 left, right = ([names[i] for i in side if rec[i] == recording] for side in (a, b))
                 if min(len(left), len(right)) >= 2:
                     x, y = (mean(F(u != v) for u, v in permutations(side, 2)) for side in (left, right))
@@ -191,6 +191,51 @@ def family_gaps(ok, who, rec, labels):
                 shared = mean(by_rec)
             result[source, str(child), str(parent)] = whole, len(by_rec), shared
     return result
+
+
+def april_check(d):
+    """Start with dialogue wearer rows and look up typed catalogue calls."""
+    def rows(file):
+        with (d / file).open(encoding="utf-8-sig") as f:
+            return list(csv.DictReader(f))
+
+    def close(a, b, tolerance):
+        return a["nClicks"] == b["nClicks"] and all(
+            abs(F(a[f"ICI{j}"])-F(b[f"ICI{j}"])) <= F(tolerance, 1000) for j in range(1, int(a["nClicks"])))
+
+    catalog = [r for r in rows("S01/DominicaCodas.csv") if r["Date"] == "16-04-2014" and r["IDN"] != "0"]
+    # No unresolved same-length (>=4) cross-wearer copies on this date.
+    assert not any(close(a, b, 2) for a, b in combinations(catalog, 2)
+                   if a["IDN"] != b["IDN"] and int(a["nClicks"]) >= 4)
+    dialog = rows("S01/sperm-whale-dialogues.csv")
+    times = rows("retag.csv")
+    results, strict = {}, {}
+    for tag, i, stop, n in [("sw106a", "5720", 30625, 12), ("sw106b", "5719", 32145, 15)]:
+        found = []
+        for r in dialog:
+            if r["Whale"] != "1" or not r["REC"].startswith(tag) or F(r["TsTo"])+F(r["Duration"]) >= stop:
+                continue
+            linked = [s for s in times if s["REC"] == r["REC"] and s["Whale"] == "1"
+                      and s["IDN"] == i and abs(F(s["TsTo"])-F(r["TsTo"])) <= F(1, 1000)]
+            matched = [a for a in catalog if a["IDN"] == i and "NOISE" not in a["CodaType"]
+                       and any(s["codaNUM2018"] == a["codaNUM2018"] and close(s, a, 1) for s in linked)
+                       and close(r, a, 1)]
+            if matched:
+                a, = matched
+                found.append((F(r["TsTo"]), a["CodaType"]))
+        seq = [v for _, v in sorted(found)]
+        freq = list(Counter(seq).values())
+        # Independently enumerate profiles that fail the cutoff.
+        below = sum(prod(comb(x, y) for x, y in zip(freq, v))
+                    for v in product(*(range(min(n, x)+1) for x in freq))
+                    if sum(v) == n and 2*sum(x*(x-1) for x in v) >= n*(n-1))
+        windows = [mean(F(a != b) for a, b in combinations(seq[k:k+n], 2)) for k in range(len(seq)-n+1)]
+        total = comb(len(seq), n)
+        results[i] = (n, total-below, total, sum(w > F(1, 2) for w in windows), len(windows),
+                      min(windows), max(windows))
+        strict[i] = len(seq), mean(F(a != b) for a, b in combinations(seq, 2))
+        print("April", i, *strict[i])
+    return results, strict
 
 
 def solve(d, full, groups, audit, families):
@@ -204,16 +249,17 @@ def solve(d, full, groups, audit, families):
                  and len(gap[i]) == len(gap[j]) >= 3 and all(abs(a-b) <= 2 for a, b in zip(gap[i], gap[j]))}
     ok |= extra
     contrasts = family_gaps(ok, who, rec, {"kind": names, "other": alt}) if families else {}
+    controls = {who[i] for i in extra}
     values = {x: different([i for i in ok if who[i] == x], names) for x in {who[i] for i in ok}}
     rank = [int(m > f) + F(m == f, 2) for x, m in values.items() for y, f in values.items()
-            if y not in {who[i] for i in extra}
-            if x in male and y not in male and (x in unit_u) == (y in unit_u) and None not in (m, f)]
+            if x in male and y not in male | controls and (x in unit_u) == (y in unit_u)
+            and None not in (m, f)]
     print("within-unit rank", sum(rank), "/", len(rank))
 
     def probability(keys):
         return F(1+sum(gap[k][0] <= 180 for k in keys), 2+len(keys))
 
-    out = {}
+    out, recent = {}, {}
     for g, mapping in groups.items():
         if len({who[k] for k in mapping if k in ok}) < 2:
             continue
@@ -237,6 +283,12 @@ def solve(d, full, groups, audit, families):
                 continue
             x, y = int(gap[a][0] <= 180), int(gap[b][0] <= 180)
             h = probability(bb)
+            prior = [i for i in prev if i in ok and who[i] == who[b] and marks[i][1] < origin[b]
+                     and list(origin.values()).count(origin[i]) == 1]
+            if prior:
+                last = max(prior, key=origin.get)
+                r = (h+int(gap[last][0] <= 180))/2
+                recent[b] = last, r, (3*r+x)/4, ((1+v)*r+(1-v)*x)/2
             pred = [h, (3*h+x)/4, ((1+v)*h+(1-v)*x)/2, ((2-v)*h+v*x)/2,
                     h if who[a] in male else (h+x)/2, h if who[a] in male | {"6058", "5719", "5978"} else (h+x)/2,
                     (3*h+probability(aa))/4]
@@ -247,7 +299,7 @@ def solve(d, full, groups, audit, families):
                          [v, x, y, *pred, *losses], flags)
     if audit:
         audit_clocks(d, groups, out, gap)
-    return values, out, contrasts
+    return values, out, contrasts, recent, april_check(d) if families else ({}, {})
 
 
 def oracle(out):
@@ -277,13 +329,23 @@ def oracle(out):
     return best
 
 
-def verify(values, out, contrasts):
+def verify(values, out, contrasts, recent, april):
     left, pairs = set(values), set(out)
+    matched, strict = april
     bound = None
     for line in sys.stdin:
         fields = line.split()
         if line.startswith("best monotone "):
             bound = float(fields[2])
+        if line.startswith("recent "):
+            nums = recent.pop(int(fields[1]))
+            assert all(abs(x-float(y)) < 1e-12 for x, y in zip(nums, fields[2:], strict=True))
+        if line.startswith("matched "):
+            nums = matched.pop(fields[1])
+            assert all(abs(x-float(y)) < 1e-12 for x, y in zip(nums, fields[2:5]+fields[6:], strict=True))
+        if line.startswith("strict 16 "):
+            size, score = strict.pop(fields[2])
+            assert int(fields[3]) == size and abs(score-float(fields[4])) < 1e-12
         if line.startswith("gap "):
             total, n, same = contrasts.pop(tuple(fields[1:4]))
             assert n == int(fields[6])
@@ -302,6 +364,7 @@ def verify(values, out, contrasts):
             assert all(abs(float(x)-y) < 1e-12 for x, y in zip(fields[9:], nums, strict=True)), key
             print("peaks", *key, "".join(str(int(t)) for t in peaks))
     assert not left and not pairs and not contrasts, (left, pairs, contrasts)
+    assert not recent and not matched and not strict, (recent, matched, strict)
     if out:
         assert abs(bound-oracle(out)) < 1e-12
     print("verified", len(values), "animals and", len(out), "turns")
@@ -316,6 +379,8 @@ def verify(values, out, contrasts):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Re-run without -O for verification.")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--all", action="store_true")
