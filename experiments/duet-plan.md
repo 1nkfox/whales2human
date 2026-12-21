@@ -593,3 +593,59 @@ planned, report those discrepancies and separately drop both IDs.
 Do not supplement any group with a table value. Also check collapsing
 equal marks within one time to one before averaging. This targets
 overplotting and repeated measurements. Keep the original score.
+
+### Challenges after the first short-return score
+
+The matched comparison kept all 20 genuine pairs. It rejected
+79.33% of alternatives with one vote per return, but only 8/20
+nearest reference rivals. Exactly eight returns were unambiguous.
+The closest name was right on 17/20 vs 9/20 for older references.
+The one-year library gave 17/20 and 10 unique. A tighter .080 ms
+cutoff found in hindsight got 15/20 same and 15/20 hard rejections
+in the matched comparison. No change to the .20 ms rule.
+
+**Open library and counterexamples.** A real query need not belong
+to a whale measured within a year. On all 35 periods from 2014
+onwards, use the same prior-year library. Include first appearances
+and returns after gaps over one year. The true identity should then
+be unavailable. Split empty lists, one choice and multiple choices.
+Compare taking the nearest within .20 ms to requiring exactly one
+within tolerance. Abstain on ties. Count correct, wrong, abstained
+separately when the name is present and absent. Check the best
+possible unique-correct count across tolerances. Separate cases
+with a competing reference within .20 ms of the true reference
+(known before seeing the query value) and show the errors. Check
+ranking by recency alone and by pulse distance with ±10 µs error.
+Also use one recording rather than a whole seasonal query, averaging
+outcomes over marks within period. These are on spent histories.
+
+**Within-season transfer.** Can even this easier retrospective
+comparison hold in Dominica? [Bøttcher et al.](https://doi.org/10.1121/1.5047657)
+Fig. 4 has 50 individual recording dots for the six repeat IDs.
+Earlier work used the annual lines. I have seen the graph and
+annual values, counts by identity and year, and know recording
+quality varies. I have not extracted dot heights or scored
+within-year matches. Use every towed year with ≥2 IDs. Multiple
+recordings can be from one day. No inference of order or new
+sample relative to this paper's earlier results.
+
+1. Hide one dot. Average each ID's remaining recording medians
+   in that field year, including other IDs with one reference.
+   Use the exact same acceptance, rival, unique and ranking tests.
+   Keep queries with no remaining reference for that whale as
+   unknowns. Require ≥4 returning IDs and ≥3 usable field years.
+   Report equal ID-year and equal year results, plus every miss.
+   Apply the same 75% requirements for each verification rate and
+   unique names. Show sensitivity to each year and identity.
+2. As an alternative, try every choice of **one** recording per
+   ID as reference, giving each choice equal weight and hiding all
+   other recordings. Compare the nearest name to uniform guesses
+   and to fixed name preferences. With all the remaining query
+   recordings of one whale kept together, count whole-name
+   permutations within years, not individual dots. Report this
+   descriptive control only where the roster is fixed.
+3. Account for graph reading uncertainty. Check Table I, individual
+   glyphs and the score separately. Do not fit a new threshold to
+   the second population. If timing, counts or labels are unresolved,
+   state which comparisons are unsupported. No inference about codas
+   or another whale's movement from either series.
