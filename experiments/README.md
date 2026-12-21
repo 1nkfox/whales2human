@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Click avoidance
 
-[T-PRNUM](../theories/current/click-avoidance.md) follows the
+[T-451](../theories/current/click-avoidance.md) follows the
 [frozen plan](click-avoid-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
 `Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)

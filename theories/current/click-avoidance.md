@@ -1,4 +1,4 @@
-# T-PRNUM · Does the tag wearer move its next click away from another whale's click?
+# T-451 · Does the tag wearer move its next click away from another whale's click?
 
 **Inconclusive (exploratory). Avoidance was not supported, and the data
 leaned the other way.** When another whale's next click was due within
@@ -8,7 +8,7 @@ all 14 date folds. The planned avoidance test gave p = 0.968. The
 frozen verdict is **inconclusive**, not refuted, because the data could
 detect a planted 5 ms avoidance shift in only 5% of 20 trials.
 
-@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+@Takexito · [#451](https://github.com/DenisSergeevitch/whales2human/pull/451) ·
 [Frozen plan](../../experiments/click-avoid-plan.md) ·
 [Scorer](../../experiments/click_avoid.py) ·
 [Independent checker](../../experiments/click_avoid_check.py) ·
