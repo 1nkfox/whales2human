@@ -114,3 +114,26 @@ retag.csv and S06 files as in [the manifests](inputs.sha256) and
 [recipient pace](recipient-pace.sha256). Independently reconstruct
 the decisive counts and losses from the pinned inputs. Keep raw data
 and event tables out of git.
+
+## Implementation decisions before scoring
+
+[First plan](https://github.com/Waland2/whales2human/commit/224ddb0dc88a50f92eff40d76635a00e35677d97)
+· [PR #1026](https://github.com/DenisSergeevitch/whales2human/pull/1026).
+
+Use [T-366's parser](local_turn.py) for a retrospective table-quality
+check including fully stored positive gaps. Count invalid records and
+disputed credits first. Block them as cues or prior starts. The 157
+rows on 133b have no focal flag, so the planned screen abstains on
+that date. Do not substitute another tag. I inspected these fields
+and the catalogue joins before any new acoustic or movement scores.
+One delay-sensitive guard concerns possible earlier copies. Require the
+earlier prefix complete by A4. Check spacing across sections, histories
+within section and gaps of ≥4 s between accepted fourth clicks.
+
+Use 10,000 bootstrap resamples (seed 8101) of fixed date means.
+Rotations include the original alignment and count a tie within
+10⁻¹⁴. For each of 54 alternative pairs replacing K and P, change
+only x, keeping H fixed. For the single EC2 date drop recording
+sections separately. The earlier-activity and sampling checks restrict
+the same predictions. These are sensitivity checks, not other chances
+to pass.
