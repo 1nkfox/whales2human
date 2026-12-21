@@ -4229,3 +4229,31 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Timing and tilt-pressure agreement
+
+[T-940 plan](tilt-side-plan.md) · [Results](../theories/failed/tilt-side.md)
+
+Under an external D put the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
+at S19A/retag.csv and all 22 [S06 v2](../SOURCES.md#s06-depth-and-posture)
+files in S06 using [the original names](translator/sensors.sha256).
+Both scripts check SHA-256 hashes. Tested with Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/tilt_side.py "$D"
+python3 -IB experiments/tilt_side_check.py "$D"
+```
+
+Mean rows give windows, dates, distinct P and ordered substitutions,
+then MAE for history, timing match, median, substitution, separate
+log ratios and those ratios plus the match, finally standardized
+match slopes without and with the ratios. Date rows use the same
+loss and slope order. Expect 137 original, 46 alternate and 12 May
+windows. Alternate MAE rises from .123385 to .130449. Gain lines
+give mean, central limits, omission extremes and date wins. Worst
+rows give extra loss, date, tag, P and A table lines, observation,
+match forecast, history forecast and the two forecasts using separate
+ratios. The second script checks 38 date rows using scalar features,
+QR and explicit substitutions on the same selected windows. Its
+final diagnostic counts changes in 134a outcomes after interpolation.
