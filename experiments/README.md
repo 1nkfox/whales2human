@@ -4229,3 +4229,88 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Timing a lull in turning
+
+[T-931 results](../theories/failed/lull-timing.md) ·
+[First plan and subsequent decisions](lull-timing/plan.md) ·
+[Forecasts](lull-timing/score.py) · [Independent calculation](lull-timing/check.py) ·
+[Timing bounds](lull-timing/audit.py)
+
+From the checkout root, use an external directory and Python 3.12
+(tested on 3.12.16). Read [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment)
+and [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture)
+for credits and terms. These shell commands get the pinned CSV and
+only the 13 required sensor files (580 MB). Alternatively download
+the named files by hand from the two source links. Keep the CSV as
+`retag.csv` and the MAT files in `S06/`. Both programs check against
+[inputs.sha256](inputs.sha256) and [recipient-pace.sha256](recipient-pace.sha256).
+No manual alignment, label changes or row selection.
+
+```sh
+D="$HOME/whales2human-inputs/lull-931"
+mkdir -p "$D/S06"
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.17.1
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+curl -fLsS 'https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2' -o "$D/files.json"
+"$P" -I - "$D" <<'PY'
+import json, pathlib, subprocess, sys
+root = pathlib.Path(sys.argv[1])
+files = {r["filename"]: r["id"] for r in json.loads((root/"files.json").read_bytes())}
+for tag in "14_106a 14_114b 14_119a 15_061b 15_078a 15_085a 15_090a 15_097a 15_100b 16_103a 16_115b 16_133a 16_134a".split():
+    name = "sw" + tag + ("prh13.mat" if tag == "16_134a" else "prh10.mat")
+    url = f"https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files/{files[name]}/file_downloaded"
+    subprocess.run(["curl", "-fLsS", "--retry", "2", url, "-o", root/"S06"/name], check=True)
+PY
+"$P" -IB experiments/lull-timing/score.py "$D" dev --rows > "$D/dev.txt"
+"$P" -IB experiments/lull-timing/score.py "$D" later --rows > "$D/later.txt"
+"$P" -IB experiments/lull-timing/check.py "$D" "$D/dev.txt" "$D/later.txt"
+"$P" -IB experiments/lull-timing/audit.py "$D" "$D/dev.txt" "$D/later.txt"
+```
+
+Expect **278 and 128** primary decisions (1,912 and 758 declared
+clicks, 37 and 21 REC excerpts) and **294 and 126** aligned decisions.
+The primary rows give S19A line (header 1), tag, issue second, timing
+sign, both angles in degrees, outcome, both probabilities, saving,
+earlier and path outcomes and link status. Negative savings are misses.
+`aligned_row` gives net score and mirror, then path score and mirror.
+Phase 0 is primary. Phase 1 is the odd-second diagnostic. Later mode
+also loads development inputs to fit the models. All dates are spent.
+
+| Primary flow in order, source rows | Development | Later |
+| --- | ---: | ---: |
+| S19A on one selected tag per date | 2,462 | 490 |
+| Nonwearer starts | 1,507 | 318 |
+| Multiple nonwearer starts in bin | 301 | 32 |
+| Newer nonwearer mark by issue | 51 | 10 |
+| No qualifying opening triple | 832 | 134 |
+| Another start within 50 ms | 6 | 8 |
+| History unavailable or beyond release guard | 12 | 0 |
+| Too soon after scheduled forecast | 27 | 6 |
+| Missing follow-up | 0 | 0 |
+| Scored | 278 | 128 |
+
+For the aligned test, from the same 1,507 and 318 starts remove
+1,060/159 on opening, 19/10 on competition, 14/0 on history and
+120/23 on overlap. No follow-up lost. Use S19A TsTo on each tag,
+sample zero at file start. Apply the [W02](dive.py) release stops
+minus 30 s where known. At 10 Hz the paired windows span ten steps.
+At 12.5 Hz on 134a, flooring gives 12 steps for both primary windows
+and 13 for both on the odd grid. The analyst's marks are supplied.
+Treat an empty interval as unmarked. No live onset detector is tested.
+
+The [plan](lull-timing/plan.md#fixed-comparison) defines features,
+weights and thresholds. Fit on other development dates for each
+development prediction and on all development dates for later ones.
+Remove returning focal IDN codes from training as a check. This gives
+.300364 → .293919 in development and leaves the later scores unchanged.
+Unknown IDs cannot exclude returning animals. [The checker](lull-timing/check.py)
+walks the clock with integer ticks, constructs rotations as explicit
+matrices and solves augmented least squares. It checks all primary
+rows within 1e−8 and both net scores per aligned row exactly.
+The timing advantage over the average circular shift is +.004023
+then **−.001826**. The checker centers residuals by REC. The audit
+enumerates shifts of each excerpt and compares their weighted mean
+to the formula. These checks use the same observations.
