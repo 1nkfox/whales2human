@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter, defaultdict
-from itertools import pairwise, permutations
+from itertools import pairwise, permutations, product
 from pathlib import Path
 from statistics import fmean, median
 
@@ -245,6 +245,32 @@ def check_extra(root, f, r, earlier, ch, span):
     margin = [np.linalg.norm(pos[i]-pos[j])*1000/1469-abs(arrivals[i]-arrivals[j])/50
               for i in range(4) for j in range(i)]
     print("minimum pairwise travel slack ms", np.min(margin, axis=0).round(3))
+    joint_check(pos, arrivals)
+
+
+def joint_check(pos, arrivals):
+    """For each emission allow any point, with one clock setting for the six."""
+    sensors = pos[1:]-pos[0]
+    square = np.sum(sensors**2, axis=1)
+
+    def fits(d):
+        # For source x and range r to A1, |x-s_i| = r+d_i. Solve for x=u-r*v.
+        u, v = np.linalg.solve(sensors, np.column_stack(((square-d*d)/2, d))).T
+        for r in np.roots([v@v-1, -2*(u@v), u@u]):
+            if not np.isreal(r) or min(r.real, min(r.real+d)) < 0:
+                continue
+            predicted = np.linalg.norm((u-r.real*v)-(pos-pos[0]), axis=1)
+            if max(abs(predicted-r.real-np.r_[0., d])) < 1e-5:
+                return True
+        return False
+
+    delta = (arrivals[1:]-arrivals[0]).T/50  # ms
+    nominal = [int(fits(row*1.469)) for row in delta]
+    grid = [max(map(abs, offsets)) for offsets in product(range(-7, 8), repeat=3)
+            if all(fits((row+offsets)*1.469) for row in delta)]
+    print("joint nominal 4 history, earlier, later", nominal,
+          "common offsets fitting all", len(grid), "of", 15**3,
+          "smallest maximum shift ms", min(grid, default=None))
 
 
 def check_state(f, marks, file):
