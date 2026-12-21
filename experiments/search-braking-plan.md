@@ -83,3 +83,20 @@ then `python -I experiments/search_braking.py D --later`. Include a
 `--rows` option for source locators and per-forecast errors. Independently
 reconstruct the key predictions from original inputs before review.
 Record changes, controls and scores without replacing this revision.
+
+## Implementation lock before scoring
+
+Use nanosecond integers for click comparisons. The grid runs from
+the second tag's origin to the last possible fresh gap on both tags.
+Check median raw pressure error at click times with floor indexing.
+The wider duplicate screen adds 30 s at both ends of the veto interval
+and uses future information for sensitivity only. A local rotation is
+uniform over all cyclic shifts including zero within each direction
+and 600 s block on tag one's clock, seed 472. Check if B's absolute
+vertical speed fell from (u−40,u−20] to (u−20,u−10] before A's recent
+block. Plant 20 times A's log ratio in signed metres on development
+outcomes and repeat the fits. A 10% shorter gap thus subtracts 2.11 m.
+Estimate the best nonnegative multiple of the fitted correction as
+a ceiling on rescaling that particular forecast. Keep full coverage
+pressure and click-only results separate. Use line numbers with the
+header as line 1, one pair of last-click locators per decision.
