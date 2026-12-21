@@ -6,7 +6,10 @@ T-507 · [#507](https://github.com/DenisSergeevitch/whales2human/pull/507)
 **A one-kilometre lower bound survives deleting any clock hour but
 fails when the hour can start at a click.** This is a conditional
 calculation about the recorded delays. The actual change in whale
-separation is unknown.
+separation is unknown. At fixed separation, switching emitters
+alone cannot fit all 86 selected runs under the two-wearer
+direct-path assumptions below. The 1875 m example checks the
+solver. It does not fit these observations.
 
 In [#429](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/theories/failed/next-click.md)
 @lazarevtill reported about 2.5 s of lag variation in Norway and
@@ -111,6 +114,32 @@ signed difference of 42 minus 45 is still at least **1378.57 m**.
 They must have opposite signs with 42 positive. For 74 minus 42
 it is at least **1180.20 m**, requiring 42 negative. Both cannot hold.
 
+### Why five runs suffice for the lower bound
+
+[@siriusfreak independently reproduced the optimum](https://github.com/DenisSergeevitch/whales2human/pull/507#pullrequestreview-6436808223)
+and highlighted 42 minus 45. That contrast is signed. On those two
+runs alone a constant clock at the midpoint makes their absolute
+lags equal. The folded width would be **zero**. The extra constraints
+can be checked by hand using runs 58, 74 and 85.
+
+Let the corrected signed lags in metres be y. Subtracting the maximum
+pairwise drift gives the following lower limits on y differences,
+rounded down to 0.01 m.
+
+| Runs | 42 − 45 | 74 − 58 | 74 − 85 | 58 − 42 |
+| --- | ---: | ---: | ---: | ---: |
+| Lower limit (m) | 1378.57 | 1445.63 | 3153.69 | −265.44 |
+
+Suppose the absolute values have width below 1378.57 m. The first
+two differences force 42 positive and 58 negative. The third forces
+at least one absolute value above 1576.84 m, so **every** absolute
+value must exceed 198.27 m. Then 58 minus 42 must be below −396.54 m,
+contradicting the fourth limit. With full precision the five-run
+solver returns exactly the full width, 1378.572088 m before the
+60 m allowance. These runs were selected after scoring.
+
+### How the full-series solver works
+
 For the full optimum write signed lags in metres as x. Let E be
 the largest absolute pair difference less the allowed drift for
 that pair. For proposed folded width W, twice the band midpoint
@@ -148,6 +177,9 @@ For any fixed receiver spacing D greater than their largest absolute
 value, a source at (D + signed value)/2 from A along the segment
 produces that path difference. This construction allows arbitrary
 source locations at each event. It supplies no biological trajectory.
+The field record distinguishes the two deployments. The timing test
+alone cannot verify which animals carried the tags or emitted the
+sounds. Double attachment elsewhere cannot be excluded by this test.
 
 [Reproduce](../../experiments/README.md#t-507-norwegian-shared-runs).
 A second implementation matched run selections and deletion counts.

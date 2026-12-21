@@ -4258,4 +4258,6 @@ and 512 comparisons with exhaustive signs. Add `--details` to
 print feasible clock corrections. At 50 ppm expect 1318.57 m,
 one of 3655 two-run deletions and one of 86 sliding hours giving
 933.47 m. Twelve matching gaps give 975.68 m. The printed pass
-for the full series precedes the failed two-run challenge.
+for the full series precedes the failed two-run challenge. The
+review checks give zero folded width on runs 42 and 45 alone and
+1378.572088 m on runs 42, 45, 58, 74 and 85 at 50 ppm before slack.
