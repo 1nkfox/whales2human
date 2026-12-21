@@ -24,11 +24,11 @@ class Span(NamedTuple):
     reach: int
 
 
-def source(root,may):
+def source(root,may,extra=None):
     code = "mirror_may.py" if may else "mirror_data.py"
     m = runpy.run_path(str(Path(__file__).with_name(code)))
     if may:
-        raw,groups = m["prepare"](root)
+        raw,groups = m["prepare"](root,extra)
         s = lcm(10,*(x.denominator for v in raw.values() for side in v for x in side),
                 *(x.denominator for block in groups.values() for r in block
                   for x in (r.length,r.origin,r.reach)))
@@ -113,8 +113,8 @@ def aggregate(records):
                 events=sum(w[0] for w,v in records))
 
 
-def collect(root,may,guard):
-    s,streams,groups,days = source(root,may)
+def collect(root,may,guard,extra=None):
+    s,streams,groups,days = source(root,may,extra)
     allsets = defaultdict(list)
     for k,spans in groups.items():
         w = weights(spans,s,guard)
@@ -124,7 +124,15 @@ def collect(root,may,guard):
         for key in ["all",days[k],k]+(["omission"] if k!=("sw140b" if may else "sw061b") else []):
             allsets[key].extend(rec)
     result = {k:aggregate(v) for k,v in allsets.items()}
-    if may and not guard:
+    if extra and not guard:
+        main = result["all"]
+        assert main["events"]==234
+        a,b = main["bands"][8]
+        assert a==51 and abs(b-27.5374)<.000051
+        expected = (2.22,2.07,.90,1.22,1.16,1.10)
+        for (x,y),ratio in zip(main["bands"],expected):
+            assert abs(x/y-ratio)<.00501
+    elif may and not guard:
         for k,(n,m,x,y) in TAG.items():
             a,b = result[k]["bands"][8]
             assert len(groups[k])==n and result[k]["events"]==m

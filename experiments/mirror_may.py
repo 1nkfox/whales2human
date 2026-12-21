@@ -181,14 +181,22 @@ class Wait(NamedTuple):
     reach: F
 
 
-def read(root):
+ADDED = ("sw140b_Coda_19","sw140b_Coda_21","sw140b_Coda_26")
+EXTRA = "bf967176bb164c1a0a5417f8783483c2d13f7b7dca2a13dedde3c06201a6baac"
+
+
+def read(root,extra=None):
     pins = manifest("inputs.sha256",BASE)
     assert {k for k in pins if k.startswith("S04/")}=={"S04/"+x+".xls" for x in FILES}
     assert not (root/"S04").is_symlink()
     groups = defaultdict(list)
-    for name in FILES:
+    if extra:
+        more = manifest("sensor-shape.sha256",EXTRA)
+        assert not (extra/"S04").is_symlink()
+    for name in FILES+(ADDED if extra else ()):
         path = "S04/"+name+".xls"
-        grid = cells(workbook(checked(root/path,pins[path])))
+        raw = checked(extra/path,more[name+".xls"]) if name in ADDED else checked(root/path,pins[path])
+        grid = cells(workbook(raw))
         for line,v in sorted(grid.items()):
             marks = tuple(F.from_float(v[k]) for k in sorted(v) if k>=4)
             assert v[0]==len(marks)>=2 and v.get(1) in (None,0,1)
@@ -206,17 +214,21 @@ def read(root):
                 if all(abs((b-a)-(y-x))<=F(1,500)
                        for (a,b),(x,y) in zip(pairwise(r.marks),pairwise(q.marks))):
                     disputed.update((q,r))
-    assert {(r.sheet,r.line) for r in disputed}=={("sw140a_Coda_16",21),("sw140b_Coda_27",58)}
-    assert sum(map(len,by.values()))==758
+    if extra:
+        assert len(disputed)==41
+        assert sum(map(len,by.values()))==847
+    else:
+        assert {(r.sheet,r.line) for r in disputed}=={("sw140a_Coda_16",21),("sw140b_Coda_27",58)}
+        assert sum(map(len,by.values()))==758
     sheets = {s:sorted(v,key=lambda r:(r.start,r.line)) for s,v in by.items()
-              if all(r.role in (0,1) for r in v)}
+              if s not in ADDED and all(r.role in (0,1) for r in v)}
     assert set(sheets)==set(RECORDINGS)
     assert Counter(r.role for v in sheets.values() for r in v)=={0:241,1:274}
     return sheets,disputed
 
 
-def prepare(root):
-    sheets,disputed = read(root)
+def prepare(root,extra=None):
+    sheets,disputed = read(root,extra)
     groups = defaultdict(list)
     flow = Counter()
     streams = {}
@@ -248,7 +260,11 @@ def prepare(root):
                 continue
             assert end>e
             groups[r.tag].append(Wait(key,r.line,e,end-e,event,reach[r]))
-    assert flow==dict(dispute=1,overlap=1,zero=14)
+    if extra:
+        assert sum(map(len,groups.values()))==244
+        assert sum(r.event for v in groups.values() for r in v)==234
+    else:
+        assert flow==dict(dispute=1,overlap=1,zero=14)
     return streams,dict(groups)
 
 

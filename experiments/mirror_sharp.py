@@ -115,9 +115,9 @@ def feasible(earlier,a,b,s):
     return tuple(F(x,scale) for x in (*found,nominal,relaxed_low,relaxed_high))
 
 
-def compute(root,may,guard):
+def compute(root,may,guard,extra=None):
     m = runpy.run_path(str(Path(__file__).with_name("mirror_continuous.py")))
-    s,streams,groups,days = m["source"](root,may)
+    s,streams,groups,days = m["source"](root,may,extra)
     result = defaultdict(lambda:[F(0)]*6)
     for k,spans in groups.items():
         w = m["weights"](spans,s,guard)
@@ -164,9 +164,19 @@ def test():
 
 
 if __name__=="__main__":
-    if not __debug__ or len(sys.argv)!=2:
+    if not __debug__ or len(sys.argv) not in (2,3):
         raise SystemExit("Require assertions and DATA or --test")
-    if sys.argv[1]=="--test":
+    if len(sys.argv)==3:
+        root,extra = map(Path,sys.argv[1:])
+        m = runpy.run_path(str(Path(__file__).with_name("mirror_continuous.py")))
+        for guard in (False,True):
+            check = m["collect"](root,True,guard,extra)
+            for record in compute(root,True,guard,extra):
+                item = check[record["key"]]
+                record.update(views=30,events=item["events"],late=item["bands"][5],
+                              local=item["bounds"])
+                print(json.dumps(record,allow_nan=False),flush=True)
+    elif sys.argv[1]=="--test":
         test()
     else:
         for may in (True,False):
