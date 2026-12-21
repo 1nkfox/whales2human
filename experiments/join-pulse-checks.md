@@ -273,3 +273,34 @@ individual return question. Separate parsing with python-calamine
 0.11.0 and a matrix calculation agreed on all 141 cases, shifts
 and bounds. A separate SQL comparison recovered +.00450 and +.03625
 after pooling the original labels. [Details](../theories/failed/join-pulse.md#two-more-dates-with-a-weaker-voice-label).
+
+## After the independent review
+
+[@siriusfreak's recount with Claude](https://github.com/DenisSergeevitch/whales2human/pull/1000#pullrequestreview-6446614623)
+reproduced the primary analysis and audio. The reviewer did not
+assess the two-tag or May work. I have seen the reviewer's timing
+counts, pulse comparisons and uncertainty estimates. The following
+is an explicitly post hoc reproduction using the original S19A
+panel only, after reading the [#552](https://github.com/DenisSergeevitch/whales2human/pull/552)
+and [#564](https://github.com/DenisSergeevitch/whales2human/pull/564)
+results. It changes no decision. No claims of independent dates.
+
+- Compare observed and expected presence of A **before** and
+  **after** the same B risk times in (0, 50), [50, 200) and
+  [200, 1000] ms, also (0, 200), (0, 1000] and (1000, 2000] ms.
+  Use only A starts strictly after B's prior end. Keep exact ties
+  out. Count whether any start is present in each band and check
+  overlap before attributing the total. Compare excesses and gains
+  in both orders. An A start after B is never a usable forecast.
+  Repeat (0, 200) and [200, 1000] restricting elapsed times to
+  strictly exceed the upper edge for equal room before and after.
+  Missing marks, busy periods and B's own coda can break symmetry.
+- Report illustrative Student intervals over the seven date means,
+  nominal and ≥200 ms lead. Omit 133a and 134a together. Check the
+  null means and upper ranks. Use only non-wearers for the previous
+  B activity flag as originally intended. Compare the output before
+  and after this correction.
+- Use the same pulse medians as the original check. Compare joined B
+  with the most recent qualifying A in the same pause, within 0.10 ms.
+  Check gaps and pulse intervals in the 10.8 ms example. Verify the
+  timing decomposition separately from the source.
