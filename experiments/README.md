@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Companion lists
+
+[T-860 method and results](../theories/current/companion-lists.md) · Set D to the directory of [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers). With openpyxl 3.1.5 run `python3 -I experiments/companion_lists.py "$D/DominicaCodas.csv" "$D/Results.xlsx" --details`. Expect 49 comparisons, 56.58% vs 68.48% by date and three one-label completions.
