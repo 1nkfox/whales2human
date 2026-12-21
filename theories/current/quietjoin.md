@@ -972,3 +972,69 @@ It adds no absolute date for either clip, no wearer assignment
 and no encounter. The decisive missing items remain the original
 stereo sw090a and sw090b streams with their clock references or
 a source-to-clip manifest tied to those clocks.
+
+## Searching by two relative offsets
+
+**Neither sw090a nor sw090b yielded a placement.** An unknown
+common crop origin need not prevent the search. For two clips from
+one stream subtract their start times, then their end times. These
+two differences should match the corresponding differences between
+the two annotated calls if the cuts used the same leading and the
+same trailing padding. The padding values need not be equal.
+
+The [plan](https://github.com/weals-theater/whales2human/commit/e30ffe58397d98d5404196dacd798c9bb650733a)
+used the [same WhAM archive](../../SOURCES.md#s07-wham-clips) and
+[retagged table](../../SOURCES.md#s19a-retagged-deployment). Of 1,501
+clips, 793 share exact samples with another under the T02 alignment.
+Within each connected group require at least 50 ms of shared stereo
+PCM, every sample identical and at least 16 different left-channel
+values. This gives 484 pairs in 240 groups. Of those pairs 399
+are at 48 kHz, 72 at 120 kHz, seven at 96 kHz and six at 44.1 kHz.
+
+Keep three to 41 marks with positive gaps and a recording suffix.
+Use TsTo and sum all original gaps. Never compare clocks across
+tags. Count all pairs in each recording, regardless of local role.
+Individual clips or calls can participate in several pairs.
+
+| Tag | Eligible / rows | Catalogue pairs | Start at 150 µs | Both | Start at 1 ms | Both |
+|---|---:|---:|---:|---:|---:|---:|
+| sw061b, 2 March 2015 | 428 / 1,270 | 10,786 | 90 | 68 | 176 | 68 |
+| sw090a, 31 March | 333 / 333 | 3,909 | 16 | 0 | 72 | 0 |
+| sw090b, 31 March | 295 / 295 | 3,183 | 16 | 0 | 58 | 0 |
+
+Start counts are file-pair and table-pair combinations over both
+orientations. Both differences must pass the same absolute tolerance.
+All 68 control matches were unique in both directions, in 65 groups,
+all at 120 kHz. Mean total padding per pair ranged from .9999921
+to 1.0000042 seconds. There was no swapped-duration match at 150 µs.
+At 1 ms there was one, sw090a lines 2000/2001 against clips 989/1020.
+Their actual ending difference missed by 188.829 ms. These controls
+do not calibrate sensitivity on the 48 kHz files.
+
+For the [nine disputed pairs on two tags](#what-the-tags-identify),
+four combinations passed on starts at 150 µs. The table gives
+WAV minus annotation differences in milliseconds.
+
+| Clips | S19A lines | Start error | End error |
+|---|---|---:|---:|
+| 632 / 698 | 2278 / 2279 | +.0167 | −74.8138 |
+| 632 / 698 | 2573 / 2574 | +.0167 | −74.6805 |
+| 1143 / 1183 | 2272 / 2273 | −.1125 | +235.1167 |
+| 1143 / 1183 | 2567 / 2568 | −.1125 | +235.1697 |
+
+The same two WAV pairs match starts on both receivers. Treating
+those views as independent would double the apparent evidence.
+Even at 1 ms all 18 starting matches failed on ends. The
+[previously found pair](#which-clips-share-a-recording) 481/493
+has displacements 46,088 and 41,614 frames at 48 kHz. It also fails
+the two-edge search. No test here can place isolated clip 494.
+
+The [replay](../../experiments/README.md#searching-by-two-relative-offsets)
+uses integer comparisons and verifies them by sorted rational times
+and differences of implied padding. An initial choice of 100 ns
+integer units could not represent every decimal gap and stopped at
+the precision assertion. The corrected code retains all decimal
+places without changing the tolerances. This is an arithmetic check
+on shared source data. The test misses edited, isolated or variably
+padded crops and incompatible clocks. We still need the original
+streams and clock references or a source manifest for 31 March.

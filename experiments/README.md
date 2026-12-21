@@ -4538,3 +4538,24 @@ in microseconds, S01 numbers and FULL lines with REC. Expect one
 row per historical number and 276 of 276 pairs sharing a label at
 each tolerance. Summary keys 0, 1 and 2 mean zero, one and multiple
 rows per historical query. Empty categories are omitted.
+
+## Searching by two relative offsets
+
+[Plan](quietjoin-relative-plan.md) · [Report](../theories/current/quietjoin.md#searching-by-two-relative-offsets)
+
+Set R to [S19A retag.csv](../SOURCES.md#s19a-retagged-deployment)
+and W to the [S07 WAV directory](../SOURCES.md#s07-wham-clips) from
+the [earlier search](#competing-crop-placements). Use Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1. Both source digests are checked.
+
+```sh
+python3 -IB experiments/quietjoin_relative.py "$R" "$W"
+```
+
+Expect 484 stereo pairs. For each tolerance (µs), summary rows
+give start and joint matches, joint matches after swapping call
+durations, unique leads, disputed subset and lead groups. Window
+and swapped lines give tag, table lines, files, Hz and signed start
+and actual end errors (µs). Lead lines give tag, table lines,
+files, component, Hz and mean total padding in seconds. Expect
+68 sw061b and zero sw090a and sw090b leads at both tolerances.
