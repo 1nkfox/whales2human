@@ -4257,6 +4257,7 @@ P="$D/cu-env/bin/python"
 "$P" -I experiments/catch_up_forecast_check.py "$D" --test
 "$P" -I experiments/catch_up_forecast_check.py "$D" --gate
 "$P" -I experiments/catch_up_forecast_check.py "$D"
+python3 -I experiments/catch_up_forecast_compare.py   # keyed comparison of the two recorded outputs
 ```
 
 If #465, #738 or #929 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` for #465, `https://github.com/lemonleks/whales2human` for #738 and #929). Tested with Python 3.13.3 and xlrd 2.0.2.

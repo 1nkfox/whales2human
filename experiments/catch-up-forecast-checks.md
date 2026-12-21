@@ -287,3 +287,20 @@ He corrected the reading in that point ("the data don't separate the two", "inco
 > In the homogeneous simulations, the observed +0.0030 sits at the **99.5th percentile of the zero-effect null** and at the 22nd percentile under #929's effect. So the observed gain is unusual if the bands carried nothing, and typical if the effect were real. The pooled date bootstrap includes 0 mainly because dates differ more than either simulation allows (observed interval width 0.020 vs about 0.016 simulated).
 
 > - **Power is an upper bound.** The "about 33%" pass rate uses the in-sample penalised all-date fit as the true effect (in-sample gain +0.0094), which is inflated by winner's curse. It also ignores the same-cluster criterion, which can't be redrawn jointly with the tag risk sets. So the real chance of passing the full frozen rule was at most about a third. The size target (about 2,400–3,000 starts over 30 or more dates for about 80%) carries the same homogeneity caveat.
+
+### Keyed comparison of the two recorded outputs (added after review)
+
+[catch_up_forecast_compare.py](catch_up_forecast_compare.py) reads the two verbatim blocks above. It compares values under the same key (comparison, risk set, date or summary), not as unordered numbers.
+
+```text
+python3 -I experiments/catch_up_forecast_compare.py
+keyed values in both outputs 116, differing by more than 5e-7: 0
+  pooled and per-date gains (3 comparisons x 2 risk sets): 90
+  bootstrap bounds: 12
+  by-cohort gains, tag risk sets: 6
+  transfers: 4
+  positive-date counts: 2
+  gains without 2015-03-02: 2
+scorer only 20: K/B same-cluster 2014-04-29; K/B same-cluster 2016-04-24; K/B same-cluster positive; K/B same-cluster without 2015-03-02; K/B tag 2014-04-29; K/B tag 2016-04-24; K/W same-cluster 2014-04-29; K/W same-cluster 2016-04-24; K/W same-cluster positive; K/W same-cluster without 2015-03-02; K/W tag 2014-04-29; K/W tag 2016-04-24; W/B same-cluster 2014-04-29; W/B same-cluster 2016-04-24; W/B same-cluster positive; W/B same-cluster without 2015-03-02; W/B tag 2014-04-29; W/B tag 2016-04-24; W/B tag positive; W/B tag without 2015-03-02
+recount only 6: K/B same-cluster S04; K/B same-cluster S19A; K/W same-cluster S04; K/W same-cluster S19A; W/B same-cluster S04; W/B same-cluster S19A
+```
