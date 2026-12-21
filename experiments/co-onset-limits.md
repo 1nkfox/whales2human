@@ -6,6 +6,8 @@
 
 The key assumption is that two overlapping codas cannot carry the same label within a half. All original halves meet it. This is a rule for a sensitivity analysis. We do not know the true callers or whether the labels were assigned using timing.
 
+The 39 sections include repeated views. [All 16 ways to keep one view per known duplicate group](#one-view-of-each-repeated-exchange) retain the guarantee on 35 sections. The largest guaranteed extra allowance rises from four to five labels per half.
+
 ## What stays fixed
 
 [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002) by @sergey-nechaev, revision `13ccd13f`, tested a build-up of synchrony. It found 232 early pairs against about 120.5 after shifting, then 180 against 108.2. Build-up failed. We reuse that question's measurement, split and seven development dates. See the [sequence of exploratory checks](co-onset-plan.md).
@@ -56,6 +58,20 @@ For the trend use the parent's different statistic D, the equal-section mean of 
 
 Now choose different legal assignments for each half to raise late and lower early log ratios. We can reach **+.01666** at .5 s while keeping all k labels and at least three starts each. Conversely, with every label's count and every near pair fixed, two-label swaps move D to −.10078 or −.34513, changing 923 or 937 of 2,151 labels. We found no reversal in that stricter search. Holding counts fixed would leave a uniform full-circle shift mean unchanged. With restricted shifts, which starts share a label also matters. These are deliberately selected examples. They do not measure error rates.
 
+## One view of each repeated exchange
+
+[@siriusfreak's review of #1002](https://github.com/DenisSergeevitch/whales2human/pull/1002#pullrequestreview-6446454990) identified four repeated views. [@abarsegov's follow-up](https://github.com/DenisSergeevitch/whales2human/pull/1002#issuecomment-7922920932) already integrated signed shifts, compared opening cuts and evaluated all 16 selections with one recorder per repeated exchange. Their corrected offset matters for one March 31 match. We reproduce their counts and extend the comparison to all permitted assignments. Analytic shift means and the sensitivity to repeated views are prior work.
+
+On the 39 sections, compare opposite tags on the two flagged dates, using approximate B minus A offsets −1449.7 s for 090 and −1870.16 s for 119. Center on the median difference within .25 s of that offset. Pair sorted starts greedily within .1 s, recenter on the median paired difference and repeat. Keep matches covering at least 95% of the larger section. This recovers four disjoint pairs. It is a reconstruction of those groups, not a survey of all duplication.
+
+Choose one section in each pair. The 16 possible 35-section rosters overlap heavily. They are alternative ways to count the same material.
+
+* On the original labels the .5 s counts are 216 early and 173–174 late. On **every** roster, 212 early and 170–171 late are forced. The smallest lower bounds on C/E are **1.536 and 1.274**, rounded down. Even after dropping any one additional date, the minima exceed 1.46 and 1.21.
+* D ranges from −.1805 to −.1652. Carrying the three-or-more-per-label construction over to these rosters gives positive D from +.0560 to +.0726. The 1 s late counterexample also persists on every roster, with C falling 3.287 to 3.910 below E.
+* The four-extra-label guarantee survives every selection. **The five-extra-label example fails on every selection**, leaving C above E by .759 to 1.410. The initial bound cannot decide that case. A further calculation below establishes that the late count beats the mean by at least .05508 even at five extra labels across all 16 selections. Early is already safe without a cap. The same 128 attempts with six extra labels give late C below E by .051 to .698 on every selection. Thus **five** is the largest common extra allowance on the 35, compared with four on the 39.
+
+The separate 31-section check keeps one device per date and loses even unpaired sections. Neither check supplies independent behavioral replication.
+
 ## Proof and computation
 
 On each retained span L ≥ 20 s, each shifted onset covers two disjoint arcs with unit density divided by 16 s. Split at every arc endpoint. For two elementary intervals let x and y count the covering onset indices by label and X and Y their totals. The ordered cross-label density is
@@ -74,9 +90,19 @@ Take the m smallest successive increments 1+uᵢ+vᵢ, 3+uᵢ+vᵢ, … across l
 
 For small halves subtract from the independent-every-mark E the least total same-label pair probability. Partition recursively by trying every nonoverlapping subset containing the first remaining mark, then the complement with one fewer label. Singletons cost zero. For examples, assign each call to a legal group and improve one at a time using within-group sums of the near indicator minus pair probability. Use both signs and retain the original as a candidate. The three-start version also improves the original and the low C−E solution without letting a group fall below three. The count-preserving search instead takes the best legal pair swap for up to 500 improvements. No claimed optimum uses these searches.
 
+### Refining the five-label check on the 35 sections
+
+Our first upper bound was inconclusive there. We added a [post hoc lower bound on removed weight](co_onset_price.py). Work in integer twice-area units. Write pᵢⱼ for the weight if two marks shift independently. A legal single-label group S removes cost(S) = ∑ pᵢⱼ over pairs in S. Choose **any** integer prices aᵢ for the marks and compute
+
+    P = max over legal S of (∑ᵢ∈S aᵢ − cost(S)).
+
+The empty group makes P nonnegative. Every partition into at most K groups then removes at least ∑ aᵢ − KP. Subtract this lower bound from the independent-every-mark mean in the same units. The code tries multiple price vectors, keeping the strongest valid bound. Neither convergence nor optimal prices are required.
+
+For each price vector we need the true maximum P. On late halves of 12–40 starts, enumerate compatible additions to S. Increments only decrease as more starts are added, so prune if even the sum of all positive increments cannot improve the best value. On the 365-start half, split indices in zero-based order into [12,227) and its complement in cyclic order for speed. Dropping cross-block costs and allowing K labels in each block weakens the guarantee. Within a block keep the best value for each set of earlier selected marks that could still affect the remaining choices. Skip any nonpositive addition. The future cannot make it more attractive. On all other sizes retain the previous bounds. Both solvers are checked against small exhaustive searches. This extra calculation only concerns the late, five-extra-label comparison on the duplicate-resolved selections.
+
 ## Prior evidence and limits
 
-[#129](https://github.com/DenisSergeevitch/whales2human/pull/129) by @vezmenov already showed that timing can explain label separation, including a construction assigning tracks from timing. [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) tested shared activity. [#218](https://github.com/DenisSergeevitch/whales2human/pull/218) by @TeaOwl held starts fixed and exchanged labels. [#765](https://github.com/DenisSergeevitch/whales2human/pull/765), [#895](https://github.com/DenisSergeevitch/whales2human/pull/895) and [#248](https://github.com/DenisSergeevitch/whales2human/pull/248) by @weals-theater cover track counts, boundaries and pooling. [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) studied co-onsets and arrival direction, [#395](https://github.com/DenisSergeevitch/whales2human/pull/395) and [#714](https://github.com/DenisSergeevitch/whales2human/pull/714) checked competing recorder evidence and [#980](https://github.com/DenisSergeevitch/whales2human/pull/980) varied whole-track roles. Here the new result is a bound over **all** permitted assignments with the signed-shift mean recomputed each time. It is an independent analysis of [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002)'s sample.
+[#129](https://github.com/DenisSergeevitch/whales2human/pull/129) by @vezmenov already showed that timing can explain label separation, including a construction assigning tracks from timing. [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) tested shared activity. [#218](https://github.com/DenisSergeevitch/whales2human/pull/218) by @TeaOwl held starts fixed and exchanged labels. [#765](https://github.com/DenisSergeevitch/whales2human/pull/765), [#895](https://github.com/DenisSergeevitch/whales2human/pull/895) and [#248](https://github.com/DenisSergeevitch/whales2human/pull/248) by @weals-theater cover track counts, boundaries and pooling. [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) studied co-onsets and arrival direction, [#395](https://github.com/DenisSergeevitch/whales2human/pull/395) and [#714](https://github.com/DenisSergeevitch/whales2human/pull/714) checked competing recorder evidence and [#980](https://github.com/DenisSergeevitch/whales2human/pull/980) varied whole-track roles. Here the new result is a bound over **all** permitted assignments with the signed-shift mean recomputed each time. [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027) studies broader dependence on whole exchanges with a different wrap and shift law. No bound here applies to that law. This is an independent analysis of [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002)'s sample.
 
 It remains possible that whales actively coordinate. Common activity, missed marks, duplicated recordings or annotation boundaries could also cluster starts. The split uses future information. This calculation identifies no listener, direction or meaning. A stronger test would fix caller identity independently of timing, use continuous coverage and ask whether one caller's entry predicts another's next mark beyond shared activity and its own clock.
 
@@ -86,7 +112,8 @@ Use [S01 Dominica dialogues](../SOURCES.md#s01-dominica-dialogues) by Pratyusha 
 
 ```sh
 python3 -I -B experiments/co_onset_bound.py --test
+python3 -I -B experiments/co_onset_price.py
 python3 -I -B experiments/co_onset.py "$D"
 ```
 
-CPython 3.13, standard library, assertions enabled. Expect the test message and 13 JSON lines. The first includes the main result and earlier checks. The next two change width, followed by all labels, penultimate clicks and eight larger caps. The 1 s and five-extra-label lines fingerprint the late examples by hashing sorted REC, space, comma-joined decimal labels and LF for each section. No manual outcome choices. Codex wrote the scripts and analysis. Checks include exhaustive small assignments, a second integration by trapezoids and an independent reconstruction of the roster and the two late counterexamples.
+CPython 3.13, standard library, assertions enabled. Expect two test messages and 13 JSON lines. The first includes the main result and earlier checks. The next two change width, followed by all labels, penultimate clicks and eight larger caps. For .5 s and 1 s on the original roster, `single_views` gives the range over the 16 selections. Check `late_refined` at five extra labels and `late_example` at six. Both fields give the observed count less the shift mean, using a lower bound and an explicit assignment respectively. The 1 s and five- and six-extra-label lines fingerprint the late examples by hashing sorted REC, space, comma-joined decimal labels and LF for each section. No manual outcome choices. Codex wrote the scripts and analysis. Checks include exhaustive small assignments, a second integration by trapezoids and an independent reconstruction of the roster and the two late counterexamples.

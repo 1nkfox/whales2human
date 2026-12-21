@@ -212,7 +212,7 @@ def _swaps(edges, original, k, direction):
 
 
 def _restarts(n, k, edges):
-    """Post hoc search for an exception at five extra labels."""
+    """Post hoc search for an exception at higher label caps."""
     adj = [[] for _ in range(n)]
     for i, j, near, p, clash in edges:
         if p or near or clash:
@@ -316,6 +316,13 @@ def solve(starts, ends, roles, width, extra=0, refine=False, search=False):
         witness = _restarts(n, k, edges)
         assert witness["C"] >= forced and witness["E"] <= result["cap"]
         result["search"] = witness
+        if extra == 5:
+            from pathlib import Path
+            import runpy
+            tighten = runpy.run_path(str(Path(__file__).with_name("co_onset_price.py")))["tighten"]
+            loss = tighten(starts, ends, k, edges, labels=witness["labels"])
+            result["refined"] = min(result["cap"], whole - Fraction(loss, DEN))
+            assert witness["E"] <= result["refined"]
     if refine:
         assert not extra and not budget and low['min3']
         for name, direction in (("plus", 1), ("minus", -1)):

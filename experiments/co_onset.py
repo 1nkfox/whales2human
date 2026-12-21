@@ -6,7 +6,8 @@ from hashlib import sha256
 from io import StringIO
 from math import log
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
+from itertools import chain, combinations, product
 from typing import NamedTuple
 import json
 import runpy
@@ -86,7 +87,7 @@ def estimate(part, width, retain_all, last, extra, late):
     v = [x for x in part if retain_all or x.role in keep]
     refine = (width == U//2 and not retain_all and last == "end" and not extra)
     return solve([x.onset for x in v], [getattr(x, last) for x in v],
-                 [x.role for x in v], width, extra, refine, late and extra == 5)
+                 [x.role for x in v], width, extra, refine, late and extra in (5, 6))
 
 
 def score(row):
@@ -177,6 +178,73 @@ def summary(panel, checks):
     return result
 
 
+def duplicate_pairs(rows):
+    # Recover the groups in the #1002 discussion without hard-coding REC names.
+    def align(xs, ys, shift):
+        # Greedily match sorted starts within a fixed symmetric tolerance.
+        # Matching the earliest compatible pair maximizes cardinality.
+        i = j = 0
+        differences = []
+        while i < len(xs) and j < len(ys):
+            delta = ys[j].onset - xs[i].onset
+            if abs(delta-shift) <= U//10:
+                differences.append(delta)
+                i += 1
+                j += 1
+            elif delta < shift:
+                j += 1
+            else:
+                i += 1
+        return differences
+
+    pairs = []
+    for left, right in combinations(sorted(rows), 2):
+        if left[:5] != right[:5] or left[5] == right[5]:
+            continue
+        approx = {"090": -1449700000, "119": -1870160000}.get(left[2:5])
+        if approx is None:
+            continue
+        a, b = [rows[name][0] + rows[name][1] for name in (left, right)]
+        deltas = [y.onset-x.onset for x in a for y in b
+                  if abs(y.onset-x.onset-approx) <= U//4]
+        if not deltas:
+            continue
+        first = align(a, b, median(deltas))
+        if not first:
+            continue
+        hits = align(a, b, median(first))
+        if len(hits)*20 >= max(len(a), len(b))*19:
+            pairs.append((left, right))
+    assert len(pairs) == 4 and len(set(chain.from_iterable(pairs))) == 8
+    return pairs
+
+
+def single_views(panel, pairs, extra):
+    values = defaultdict(list)
+    for drop in product(*pairs):
+        selected = {name: v for name, v in panel.items() if name not in drop}
+        assert len(selected) == 35
+        tab = summary(selected, extra == 0)
+        values["D"].append(tab["contrast"])
+        if not extra:
+            values["raised"].append(tab["three"][1])
+        for i, key in enumerate(("early", "late")):
+            s = tab[key]
+            values[key + "_C"].append(s["C"])
+            values[key + "_forced"].append(s["forced"])
+            values[key + "_floor"].append(s["floor"])
+            values[key + "_margin"].append(s["forced"] - s["cap"])
+            if extra == 5 and i:
+                values["late_refined"].append(s["forced"] - sum(
+                    v[1]["refined"] for v in selected.values()))
+            if not extra:
+                values[key + "_omit"].append(min(s["omit"]))
+        suffix = "search" if extra in (5, 6) else "low"
+        witnesses = [v[1][suffix] for v in selected.values()]
+        values["late_example"].append(sum(z["C"]-z["E"] for z in witnesses))
+    return {k: (min(v), max(v)) for k, v in values.items()}
+
+
 def report(rows, width=500, retain_all=False, last="end", extra=0):
     panel = {r: [estimate(part, width*1000, retain_all, last, extra, i == 1)
                  for i, part in enumerate(halves)]
@@ -189,7 +257,9 @@ def report(rows, width=500, retain_all=False, last="end", extra=0):
         out["one_per_date"] = summary(view, False)
     if checks and width == 500:
         out["earlier_checks"] = contrast_checks(rows)
-    if width == 1000 or extra == 5:
+    if not retain_all and last == "end" and width in (500, 1000):
+        out["single_views"] = single_views(panel, duplicate_pairs(rows), extra)
+    if width == 1000 or extra in (5, 6):
         key = "low" if width == 1000 else "search"
         digest = sha256()
         results = []
