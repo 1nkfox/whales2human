@@ -1420,3 +1420,62 @@ We verified the rates again from the WAV headers. Excluding
 the flagged formats would not remove any of these starts.
 This comparison does not date the 120 kHz clips or validate
 the earlier 48 kHz length candidates 1494 and 1499.
+
+## How often does a second train survive the same check?
+
+**All 15 other eligible cuts contain the second pattern, but
+one also admits the reversed intervals.** Nine of ten groups
+pass the full specificity check. All come from the same proposed
+recording date, 2 March 2015. This rules out an explanation in
+which our rule always misses a second train outside the original
+example. It leaves sensitivity on other dates open. No original
+sw090a or sw090b recording was identified.
+
+[Plan](../../experiments/quietjoin-calibration-plan.md)
+· [Replay](../../experiments/README.md#checking-other-simultaneous-trains)
+· [Code](../../experiments/quietjoin_calibration.py)
+
+Revisit the 1,369 candidate placements in forward length runs
+from [S01](../../SOURCES.md#s01-dominica-dialogues) and
+[S07](../../SOURCES.md#s07-wham-clips). Restrict to 120 kHz
+stereo. See [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011)
+on the risk of trusting lengths. All 198 remaining cuts point to
+one date. Set aside the entire shared-sound group of 1392 and
+1404. They again pass as expected. Of 196 others, 59 lack an
+unambiguous [S19A](../../SOURCES.md#s19a-retagged-deployment)
+match with at least five marks. One more fails the primary power
+test. In the 136 passing cuts look for another row on the same
+tag and REC with overlapping first-five spans. Ten neighbours
+lack full window coverage. All 15 others have at least four
+marks 1 ms or more from the primary marks.
+
+Keep the original cut at half a second. For each train test
+the first five marks at their recorded spacing and separation.
+Each mark needs power at least 100 times median on both channels
+within 150 microseconds. The altered neighbour keeps its onset
+and duration. Reverse the four gaps or rotate by one, two or
+three places. Count a group only when every cut recovers its
+neighbour and rejects all four alternatives.
+
+| Subset | Forward hits | Reversed | Rotations | Specific groups | Omit one group |
+|---|---:|---:|---:|---:|---:|
+| All eligible | 15/15 | 1/15 | 0/45 | 9/10 | 88.9–100% |
+| Both rows exactly five clicks | 8/8 | 1/8 | 0/24 | 4/5 | 75–100% |
+
+Nine cuts have a Focal 1 anchor and six have a Focal 0 anchor. These are labels,
+not independent animal identifications. Clip 1389 anchors 5116
+and accepts both orders of 5093. The opposite cut 1366 accepts
+only the recorded order. A diagnostic added after scoring puts
+the three reversed interior marks 13.6727, 1.9862 and 1.9862 ms
+from the nearest mark in either five-mark train. The control
+hit therefore needs more than reuse of the original marked
+centres. Other peaks or sustained power remain possible.
+
+Independent window counts and rational rounding agree with
+the primary calculation. Shared recordings do not give
+independent encounters. The plan called for at least five
+groups on each of two dates and at least 80% specific on each.
+The date requirement fails before looking at performance.
+Selection on a clear first train may also favour the second.
+The March 31 search still needs source audio with a clock
+reference for each tag.

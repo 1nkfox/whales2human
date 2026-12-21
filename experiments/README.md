@@ -4694,3 +4694,26 @@ Expect both fixed controls true. In the four nonempty forward
 searches 904, 1,254, 1,203 and 1,191 starts have full coverage.
 No joint hits. All specific flags are false.
 The format audit after #1011 reports nine files at 120000 Hz.
+
+## Checking other simultaneous trains
+
+[T-789 plan](quietjoin-calibration-plan.md)
+· [Report](../theories/current/quietjoin.md#how-often-does-a-second-train-survive-the-same-check)
+
+Use Python 3.10+ with NumPy and SciPy. Supply the same S01
+DominicaCodas.csv, S19A retag.csv and 1,501 S07 WAVs as above,
+each under its source ID in D. Keep assertions on. The command
+verifies hashes and reconstructs the forward length runs.
+
+```sh
+python3 -IB experiments/quietjoin_calibration.py "$D"
+```
+
+Pair fields give proposed date, clip, shared-sound group, both
+catalogue numbers, both Focal flags, exact-five and old-group
+indicators, then five binary masks for the neighbour in recorded,
+reversed and three rotated orders. Day fields give subset, date,
+pairs, clips, forward hits, cuts admitting any altered order,
+groups, specific groups and minimum and maximum fractions after
+one omission. Expect 15, 15, 15, 1, 10 and 9 before omissions
+in the full panel. The old group contributes only to the checks.
