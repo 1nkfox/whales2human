@@ -1,0 +1,87 @@
+"""Check travel time on the 26 overlapping windows. No positions in output."""
+from pathlib import Path
+import sys
+
+import numpy as np
+import pandas as pd
+
+from . import buzz_ffi as ffi
+from .buzz_ffi_overlap import CLOCK, common
+
+
+def range_km(a, b):
+    lat, lon = a.T
+    other, meridian = b.T
+    h = np.sin((lat-other)/2)**2 + np.cos(lat)*np.cos(other)*np.sin((lon-meridian)/2)**2
+    arc = 12742*np.arcsin(np.sqrt(h))
+
+    def vector(x, y):
+        return np.stack([np.cos(x)*np.cos(y), np.cos(x)*np.sin(y), np.sin(x)], axis=1)
+
+    chord = 6371*np.linalg.norm(vector(lat, lon)-vector(other, meridian), axis=1)
+    np.testing.assert_allclose(arc, chord, atol=.001, rtol=0)
+    return arc
+
+
+def audit(r, lower, upper):
+    for speed in (1.5, 1.6):
+        print("speed, least correction A to B", speed, round(min(r/speed-upper), 4))
+        for shift in (0, 3.8, .5, 2.4, 1., 12.6, -.1):
+            for key, delay in (("A to B", upper+shift), ("B to A", -lower-shift)):
+                slack = (r-speed*delay)/2
+                feasible = np.where(delay >= 0, np.maximum(0, slack), np.inf)
+                print(key, "shift, counts at 0/1 km, least km", shift, sum(feasible == 0),
+                      sum(feasible <= 1), round(min(feasible), 4))
+
+
+def main(mask, plots, table):
+    for file, digest in [
+        (mask, "6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d"),
+        (plots, ffi.PLOTS),
+        (table, "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2")]:
+        ffi.slowing.check(file, digest)
+    m = pd.read_csv(mask)
+    start = 20*3600+22*60+16.2
+    tags = ["182b", "182a"]
+    clicks = {k: [] for k in tags}
+    with table.open("rb") as f:
+        next(f)
+        for line in f:
+            if b'"sw17_182' in line:
+                _, ts, tag, _ = line.split()
+                k = tag[-5:-1].decode()
+                if k in tags:
+                    clicks[k].append(float(ts)+CLOCK[k]-start)
+    a, b = [np.unique(clicks[k]) for k in tags]
+    x, y, lower, upper = np.array(list(common(a[(a >= 0) & (a < 60)], b, 5))).T
+    assert len(x) == 26
+    locations, depths, leading = [], [], []
+    with ffi.pymupdf.open(plots) as doc:
+        for who, times, limits in zip(tags, (x, y), ([17.9], [3.1, 29.3])):
+            u, z = next(ffi.panel(doc[ffi.EARLY[who]-1]))
+            u += 22*3600+18*60-start
+            depth = []
+            for t in times:
+                j = np.argmin(abs(t-u))
+                assert abs(u[j]-t) <= 3
+                depth.append(z[j])
+            depths.append(np.asarray(depth))
+            g = m[(m.ind == "sw17_"+who) & (m.label == "BUZZ")]
+            onset = g.sfromtot + CLOCK[who] - start
+            rows = g[onset.round(2).isin(limits)]
+            assert len(rows) == len(limits)
+            locations.append(np.radians(rows[["Lat_whale", "Lon_whale"]].to_numpy()))
+            leading.append(rows.depth_first.to_numpy())
+    p = np.repeat(locations[0], len(x), axis=0)
+    for which, frac in (("interpolated", (y-3.1)/26.2), ("early", 0*y), ("late", 0*y+1)):
+        b = locations[1][0]+frac[:, None]*np.diff(locations[1], axis=0)
+        horizontal = range_km(p, b)
+        for name, dz in (("plot", depths[0]-depths[1]),
+                         ("starts", leading[0]-np.interp(frac, [0, 1], leading[1]))):
+            r = np.hypot(horizontal, dz/1000)
+            print("distance", which, name, round(min(r), 4), round(max(r), 4))
+            audit(r, lower, upper)
+
+
+if __name__ == "__main__":
+    main(*map(Path, sys.argv[1:]))
