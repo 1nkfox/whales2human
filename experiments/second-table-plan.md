@@ -94,3 +94,41 @@ that candidate would interrupt the gap, conditional on counting it.
 These are intervals between pooled marks. No inference about a
 whale's silence, identity, hearing or reply. Check the counts and
 sample indices with a separate implementation.
+
+## After the count · 21 December 2026
+
+[Run before these diagnostics](https://github.com/weals-theater/whales2human/commit/49cc51e5ffa38bc70345b2680894a18402c08695).
+The first three of five A26 clicks matched, the sole qualifying train
+among 27. It would split a 2.592 s interval at 1.417625 s. All 40
+clock shifts lost but 577/999 local rolls tied. B gave 0/28. The
+primary verdict stays inconclusive. Both analyses and all outcomes
+above are known. The following post hoc challenges use those same
+inputs and do not supply a new test date or change any threshold.
+
+1. Why did so many rolls tie? For each eligible train enumerate all
+   circular offsets of the 10 s click blocks that touch it. Report
+   which can reach three, and the exact fraction reaching three for
+   any such train. If only one block can contribute, list the fate of
+   all its offsets. Compare to the frozen simulation.
+2. Where does detector B first lose the A26 sequence? At ±1 ms trace
+   all five across its event list and retained trains. At the event
+   stage check the fixed B amplitude, spacing and autocorrelation
+   requirements as needed, then B grouping if all three shared
+   peaks survive. Report agreement at the click level separately
+   from agreement on a group. Do not tune or rerun with looser cuts.
+3. Could the first three matches share a strong precursor outside
+   the worksheet? Test the specific rival of a near-constant delayed
+   replica. For each raw maximum, use 96 samples [−48,+48) around
+   it on the causal filtered trace of #126. At integer lags from
+   6 through 50 ms inclusive, compare to earlier 96-sample windows
+   using absolute cosine similarity (either polarity) with earlier
+   energy at least equal. For one shared delay allow ±24 samples of
+   lag variation per click. Maximize the weakest of the three best
+   similarities at each common delay. Flag at ≥0.70. Check the same
+   test on all five clicks, and the reverse direction separately.
+   Validate on a synthetic copy at 20 ms with inverted polarity and
+   ±24 samples of jitter, and an isolated synthetic target. The
+   6 ms lower bound avoids most within-click lags used by the two
+   searches. A failure can exclude only this narrow copy model.
+   A match could also be repeated pulse structure. No claim about
+   a direct path, caller or coda. Check independently.
