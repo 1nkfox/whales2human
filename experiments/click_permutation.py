@@ -41,19 +41,20 @@ def checked(path, digest):
 
 
 def sheets(root, hashes):
-    calls = {}
+    calls, roles = {}, {}
     for filename, h in sorted(hashes.items()):
         if not filename.endswith('.xls'):
             continue
         path = checked(root / filename, h)
         sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
         for i in range(1, sheet.nrows):
-            n, _, _, _, *times = sheet.row_values(i)
+            n, role, _, _, *times = sheet.row_values(i)
             ticks = np.array([round(v*60000) for v in times if v != ''])
             if n != len(ticks) or not np.all(np.diff(ticks) > 0):
                 raise ValueError(f'check {filename} row {i+1}')
             calls[path.stem, i+1] = ticks
-    return calls
+            roles[path.stem, i+1] = str(int(role)) if role in (0, 1) else "?"
+    return calls, roles
 
 
 def links(calls):
@@ -110,7 +111,7 @@ def features(audio, ticks, other):
             flags.add('W')
         if abs(audio[t-240:t+721]).max() >= .999*32768:
             flags.add('C')
-        if np.any(abs(other-t) <= 15*MS):
+        if np.any(abs(other-t) <= 15*MS) or np.any((ticks != t) & (abs(ticks-t) <= 15*MS)):
             flags.add('N')
         x = audio[pos-120:pos+600]
         x = normalize(x-x.mean())
@@ -160,7 +161,6 @@ def summarize(label, records):
         print(' false pair exact', *control, 'mean', round(float(np.mean(control)), 3))
         remaining = hits.sum(axis=0)-hits
         print(' exact after deletion min', *remaining.min(axis=0), 'max', *remaining.max(axis=0))
-
 
 
 def path_score(a, b):
@@ -215,7 +215,29 @@ def path_checks(pairs):
                   'rotation hits', *control)
 
 
-def run(root, calls, hashes, primary=False):
+def focal_checks(pairs, roles):
+    groups = defaultdict(list)
+    for x, y, a, b in pairs:
+        groups[roles[x]+roles[y]].append((a, b))
+
+    def hits(a, b):
+        return np.array([score(a, b)[0][0] == 1, path_score(a.long, b.long)[0] == 1])
+
+    single = []
+    print('focal columns: pulse lag, long path')
+    for key, seq in sorted(groups.items()):
+        direct = [hits(a, b) for a, b in seq]
+        if key in ('10', '01'):
+            single.extend(direct)
+        false = [hits(a, b) for i, (a, _) in enumerate(seq)
+                 for j, (_, b) in enumerate(seq) if i != j]
+        print('credits', key, 'n, hits', len(seq), *np.sum(direct, axis=0),
+              'false n, hits', len(false), *(np.sum(false, axis=0) if false else ('NA',)))
+    print('single credit n, hits', len(single),
+          *(np.sum(single, axis=0) if single else ('NA',)))
+
+
+def run(root, calls, hashes, roles=None):
     pooled = []
     for window, pairs in links(calls):
         views = {}
@@ -237,6 +259,8 @@ def run(root, calls, hashes, primary=False):
             a, b = views[x], views[y]
             ranks, right, winner = score(a, b)
             order = 'tie' if winner is None else ''.join(str(i+1) for i in winner)
+            if roles and ranks[0] == 1:
+                print('lag hit and focal flags', x[1], y[1], roles[x], roles[y])
             print('rows', x[1], y[1], a.flags or '-', b.flags or '-', order,
                   'ranks', *ranks, 'positions', *right)
             records.append((a, b))
@@ -244,8 +268,9 @@ def run(root, calls, hashes, primary=False):
         summarize('window', records)
         summarize('unclipped', [(a, b) for a, b in records if 'C' not in a.flags+b.flags])
         summarize('strict', [(a, b) for a, b in records if not (a.flags+b.flags)])
-        if primary and path_data:
+        if roles and path_data:
             path_checks(path_data)
+            focal_checks(path_data, roles)
         pooled.extend(records)
     if pooled:
         h = np.array([score(a, b)[0] == 1 for a, b in pooled])
@@ -261,9 +286,9 @@ if __name__ == '__main__':
     root = parser.parse_args().root / 'S04'
     short = pins('sensor-shape.sha256')
     hashes = pins('inputs.sha256') | short
-    calls = sheets(root, hashes)
+    calls, roles = sheets(root, hashes)
     print('columns: lag, direct, relative shape, level')
     print('primary')
-    run(root, calls, hashes, primary=True)
+    run(root, calls, hashes, roles)
     print('seven sheets only')
     run(root, {k: v for k, v in calls.items() if k[0]+'.xls' in short}, hashes)

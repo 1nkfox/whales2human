@@ -4229,3 +4229,37 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Click permutation
+
+[T-603](../theories/failed/click-permutation.md) uses the first
+worksheets of 21 [S04](../SOURCES.md#s04-may-recordings) files on
+20 May 2018. Download all `sw140*.xls` files in [inputs.sha256](inputs.sha256)
+plus `sw140b_Coda_19.xls`, `sw140b_Coda_21.xls` and
+`sw140b_Coda_26.xls` from Gubnitsky et al. Those three are extra
+views of the same day, necessary for the paired search. Add the four
+matching FLAC files for a15, a16, b19 and b21, for example
+`sw140a_Coda_15.flac`. The [T-202 hashes](sensor-shape.sha256) cover
+the extra worksheets and audio. Store the originals under `$D/S04`
+outside the repository. The replay checks each input before use.
+
+Tested with Python 3.12.16 and FFmpeg 7.1.6 on PATH. In an isolated
+environment from the repository root run
+
+```sh
+python3 -m pip install numpy==2.3.5 xlrd==2.0.1
+python3 -I experiments/click_permutation.py "$D"
+```
+
+Expect 25 candidate links and 19 accepted, split 9 and 10. Each
+row gives worksheet row numbers (header 1), C for clipping, W for
+weak signal, N for a nearby mark, dash for none, and the B order
+chosen by the delay rule. The ranks and correct position counts
+are in the order delay, direct waveform, relative shape and level.
+The pooled exact counts are 2, 1, 3 and 3. On the seven-sheet
+sensitivity they are 3, 1, 4 and 3. Post hoc path lines show the
+rank, positions and true margin over the best alternative for each
+link. Expect 0 and 0 exact for short snippets, 4 and 0 for long
+ones. Synthetic controls give 9/9 and 10/10. No manual scoring.
+[Original plan](click-permutation-plan.md) ·
+[Post hoc checks](click-permutation-path.md).
