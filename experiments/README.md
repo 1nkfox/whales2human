@@ -4229,3 +4229,34 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## W02 on the later dates
+
+The [held test of W02](../discoveries/dive.md#later-dates-held-test) applies the
+unchanged five-click rule to the six later dialogue dates. It uses the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, the
+[S19A](../SOURCES.md#s19a-retagged-deployment) table (dates only) and 21
+[S06](../SOURCES.md#s06-depth-and-posture) v2 prh files: the twelve
+development tags for the implementation check, and nine later tags. Set `D` to
+a folder that holds `S01/` and `S06/`. We used Python 3.13.14, NumPy 2.5.5,
+SciPy 1.18.1 and pandas 3.1.2 (recount only).
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
+A="--dialogues $D/S01/sperm-whale-dialogues.csv --retag $D/S01/retag.csv --tags $D/S06"
+python3 -I experiments/w02_later.py $A --dev
+python3 -I experiments/w02_later.py $A --later
+python3 -I experiments/w02_later_posthoc.py $A
+python3 -I experiments/w02_later_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/retag.csv" "$D/S06"
+~~~
+
+`--dev` ends with `DEV CHECK: manifest 45, selected 45, shared rows 44,
+identical decisions 44` (row 1550 instead of 1553). It then prints fast 19/20
+away, slower 2/25, sound 42/45 and movement 43/45. `--later` lists 14 events
+on 5 dates, fast 9/9 away and slower 2/5, sound and movement 12/14 each, and
+Fisher one-sided p 0.02747. It ends with `VERDICT: HELD`. The post hoc script
+gives leave-one-date-out verdicts (insufficient without 1 April 2015) and the
+tempo and speed sweeps (speed 0.5–0.8 m/s: 14/14). It also prints the screens
+removed and the pooled 59 trips (fast 28/29 away, slower 4/30). The recount
+lists the same 14 rows. No manual steps. The amendments made before scoring
+are in the [plan](w02-later-plan.md#amendments-before-scoring-the-later-dates-fixed-on-development-tags-only).

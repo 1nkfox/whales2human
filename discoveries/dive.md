@@ -22,6 +22,23 @@ A second forecast asks only whether the tag was already descending at least 0.9 
 
 These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known.
 
+## Later dates (held test)
+
+We applied the same rule unchanged to the six later dialogue dates (1 April 2015 to 13 May 2016). None of them was used to choose the rule. Before any later event was computed, the selection code was checked on the development tags. It reproduced every count above, and 44 of the 45 manifest rows with identical decisions. Five later dates produced eligible trips.
+
+| First to fifth click | Away at least 20 min | Back sooner |
+| --- | ---: | ---: |
+| Under 0.5 s | **9** | 0 |
+| At least 0.5 s | **2** | 3 |
+
+The sound forecast was right on **12 of 14** trips, with a one-sided Fisher p of 0.027. The frozen criteria required a difference of at least 0.50 in the share away (it was 0.60), at least 80 % correct and p ≤ 0.05. All three passed, so the rule **held**.
+
+Movement still ties it. Earlier descent at 0.9 m/s or faster was also right on 12 of 14 trips. Of the four disagreements, each forecast won two. The two trips the sound won had descent speeds of 0.86 and 0.82 m/s, just under the cutoff. After seeing the result, any speed cutoff from 0.5 to 0.8 m/s gets all 14 right. Pooled over both samples, the one fast opening made at a descent below 0.5 m/s was followed by a quick return.
+
+The result leans on 1 April 2015, which supplies 7 of the 14 trips. Without that date the sample is too small for a verdict (7 trips). On that date, two pairs of trips by the two tagged whales are the same descents, 13 s and 49 s apart. Counting each joint descent once leaves 12 trips: 7 of 7 against 2 of 5, p 0.045. The later dates had been used for [F04](../theories/failed/dive-state.md) and other questions, but not for this outcome.
+
+[Plan](../experiments/w02-later-plan.md) · [replay](../experiments/README.md#w02-on-the-later-dates) · @aklto · PR pending (local branch `w02-later-dates`).
+
 ## How we read the tag
 
 - Use the development dates and usable tag-wearer assignments with at least five clicks. Exclude ambiguous duplicate assignments and conflicting click times. An excursion runs between sustained visits to the shallow band. Require at least 20 minutes plus five seconds of future coverage.
