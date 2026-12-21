@@ -131,9 +131,12 @@ On that collapsed set the trigger coefficient was negative in 4 of 5
 folds, so the frozen positive sign is not a stable description of
 "later starts". The planned direction still failed.
 
-**The planned secondary Brier score also lost.** Using each training
-fold's start-within-2-s rate, then splitting that rate by trigger,
-raised Brier error from 0.36117 to 0.37562.
+**The secondary Brier score depends on the average.** The plan asked
+for a Brier score for a start within 2 s and did not say whether to
+pool rows or average dates. Pooling the held-out rows raises Brier
+error from 0.36117 to 0.37562. Averaging the five scored dates equally
+moves it from 0.31900 to 0.31603. Neither figure changes the primary
+equal-date log-latency verdict.
 
 **Seventeen triggers had no matched peer** at the same date and click.
 Most of those were clicks 16 to 22, where untriggered peers are scarce.
