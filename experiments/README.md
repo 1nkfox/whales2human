@@ -4229,3 +4229,19 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Which mark moved
+
+[T-847](../theories/failed/copied-mark.md) uses the pinned S01 file from
+[Start with one file](#start-with-one-file). Python 3.11+, standard library.
+
+```sh
+python3 -I experiments/copied_mark.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+The first block gives 192 pairs. At 0, 5, 10 and 20 ms each pair of
+columns gives donor then midpoint accuracy. Read `omit score None`
+for equal dates (10 ms 0.666872 vs 0.526906). The next block removes
+2 March from training and scoring. The final two hold onset times fixed
+and show 9 and 29 pairs. Details give CSV lines, click numbers, signed
+errors and pair scores. No manual choices.
