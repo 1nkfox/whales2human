@@ -8,8 +8,8 @@ recent label history predicted. The fitted odds ratio was **0.95** (date jackkni
 **0.75–1.20**). Rotated wearer trains gave a value at least this large 42% of the time
 (p 0.42), and adding the cue did not improve held-out forecasts (−0.00014 nats per click). The
 interval excludes the frozen 1.5 margin, so the reaction explanation is retired on these
-tags. The raw difference (10.3% against 7.7% changes) is real in the counts. Past-only features
-of the wearer itself take it up, not any effect of the incoming click.
+tags. The raw difference (10.3% against 7.7% changes) is real in the counts. The wearer's own past-only
+features are enough to account for it.
 
 Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
 [frozen plan](../../experiments/click-vowel-plan.md) ·
