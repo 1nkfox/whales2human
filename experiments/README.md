@@ -4279,3 +4279,26 @@ and `python3 -I experiments/onset.py "$D" --challenge --details`.
 Keep the union of non-birth case keys. The two immediate losses in
 each case matched within 0.000001 bits with different optimizers.
 The #562 script needs neither S05 nor external PR code.
+
+### Sensitivity of the T-562 timing control
+
+[Post hoc plan](when-known-review.md) · [Analysis](when_known_review.py).
+Use the environment above and the same dialogues.csv, roles.csv and
+S04 sheets. Only the seven S01 training and five scored historical
+dates enter these scores. No S06 or S05 needed for this command.
+
+```sh
+python3 -IB experiments/when_known_review.py "$D"
+```
+
+The 2 × 2 table has invariant and changeable rows, waiting and hit
+columns. Expect 645 changeable steps, including 12 hits, worth
++.001519 of the total +.027073 bits. Both reported 95% bootstrap
+ranges include zero. The first simulation keeps the observed tick
+grid. The second reconstructs all prefixes and stops at the first
+generated hit. They give 212 and 665 passes out of 10,000 at the
+fitted strength. Increased factors alter the generating logits only.
+Each simulated recording uses a common shift across all its returns.
+MCSE is the Monte Carlo standard error as a fraction. The first
+comparison uses 500-label batches and the second draws each hit
+by inverting the return distribution. No reassignment of real outcomes.

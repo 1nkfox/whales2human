@@ -62,6 +62,69 @@ def simulate(blocks, scale):
     print("scale pass n rate MCSE", scale, wins, 10000, rate, np.sqrt(rate*(1-rate)/10000))
 
 
+def extend(v):
+    """Allow continued waiting. The 89th uncertain tick starts at 9.8 s."""
+    tick = np.arange(10,99)
+    now = v.first.start + tick*ref["STEP"]
+    # Use only the unchanged previous gap, empty flag and history count.
+    prior, absent = v.b[0,37:39]
+    gap = abs(tick/10-prior*5)
+    seen = np.searchsorted(v.first.marks, now)
+    age = (now-np.asarray(v.first.marks)[seen-1])/ref["S"]
+    b = np.column_stack((np.ones(len(tick)), np.eye(40)[tick*2//5,4:],
+                         np.tile([prior,absent],(len(tick),1)),
+                         np.minimum(4,gap),gap<.5,np.full(len(tick),v.b[0,41]),
+                         seen/5,np.minimum(4,age)))
+    return v._replace(now=now,b=b)
+
+
+def stopped(trials, rows, other, totals, x, z, edges, w):
+    # Precompute loss by possible first hit, ending with all survival.
+    schedules = []
+    for key, indices in sorted(rows.items()):
+        records = ref["release"](other[key])
+        releases = np.array([r for r,s,_ in records],dtype=int)
+        delays = np.array([r-s for r,s,_ in records],dtype=int)
+        pool = []
+        for j in indices:
+            v = extend(trials[j])
+            a,b,_ = ref["design"]([v], other, "three", {})
+            size = len(trials[j].now)
+            original = slice(edges[j],edges[j+1])
+            np.testing.assert_allclose(a[:size],x[original],rtol=0,atol=1e-12)
+            np.testing.assert_array_equal(b[:size],z[original])
+            if len(records)<2:
+                continue
+            fixed = a@w[:-7]
+            effect = np.stack([ref["available"](v.now,releases,releases-np.roll(delays,k))
+                               @ w[-7:] for k in range(len(records))])
+            if not (effect!=effect[0]).any():
+                continue
+            logits = fixed+effect
+            wait = np.cumsum(np.logaddexp(0.,logits), axis=1)
+            losses = np.column_stack((wait-logits,wait[:,-1]))/np.log(2)
+            delta = (losses-losses[0]).T/(len(totals)*totals[key[0]])
+            pool.append((fixed,effect[0],delta))
+        if pool:
+            schedules.append(pool)
+    for scale in (1,4,8):
+        rng = np.random.default_rng(56220+scale)
+        wins = 0
+        for _ in range(20):
+            margin = np.zeros((500,999))
+            for pool in schedules:
+                diffs = np.zeros((500,pool[0][2].shape[1]))
+                for fixed, effect, delta in pool:
+                    survival = np.cumprod(expit(-fixed-scale*effect))
+                    first = np.searchsorted(1-survival, rng.random(500))
+                    diffs += delta[first]
+                draw = rng.integers(diffs.shape[1],size=margin.shape)
+                margin += np.take_along_axis(diffs,draw,axis=1)
+            wins += np.sum((margin>1e-12).sum(axis=1)>=975)
+        rate = wins/10000
+        print("stopped scale pass n rate MCSE", scale,wins,10000,rate,np.sqrt(rate*(1-rate)/10000))
+
+
 def main(root):
     trials, other = ref["select"](*ref["read"](root))
     x,z,_ = ref["design"](trials, other, "three", {})
@@ -113,6 +176,7 @@ def main(root):
     bootstrap(by_rec)
     for scale in (1,4,8):
         simulate(blocks, scale)
+    stopped(trials, rows, other, totals, x, z, edges, w)
 
 
 if __name__ == "__main__":

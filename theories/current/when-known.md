@@ -3,13 +3,13 @@
 [T02 · Shared rhythm](shared-rhythm.md) · [#562](https://github.com/DenisSergeevitch/whales2human/pull/562)
 · @weals-theater with OpenAI Codex · 21 December 2026 · exploratory
 
-**Inconclusive.** On 83 recorded returns, remembering the onset saved
-0.02707 bits per return beyond the individual clicks, the time of the
-third-click report and the wearer's rhythm. Assigning other opening
-durations from the same recording did at least as well in **341 of
-999** runs. Only 12 of the 83 return bins could change age category
-under that control. These recordings give little leverage to identify
-the value of the exact opening.
+**Inconclusive.** Remembering an onset saved 0.02707 bits per
+recorded return. **94.4% of that gain came from steps the timing
+control could never alter.** The rotation requirement passed in
+only 6.65% of simulations at the fitted strength when each simulated
+return stopped the forecast. These are model-based sensitivity checks
+on a reused sample from #543. Missing this requirement tells us
+little about whether the exact onset is useful.
 
 ## What could be known at the time?
 
@@ -103,8 +103,9 @@ dates met #543's original minimum of ten returns.
   Rotate the onset-to-report durations to the right within each REC
   in report order. Sample offsets including zero in sorted tag and
   REC order for all 36 excerpts with at least two releases. Fifteen
-  contributed scores. Only 12 could change an age band, affecting up
-  to 645/3,157 steps. The mean control gain was +0.02729 (range
+  excerpts contributed scores to the rotations. Only 12 excerpts
+  could change an age band, affecting 645/3,157 steps. Separately,
+  only 12 of 83 hit steps could change band. The mean control gain was +0.02729 (range
   +0.02218 to +0.03958). **658 wins fell short of 975 required.**
   This full-record diagnostic can invent impossible openings and
   cannot supply an exchangeable biological null.
@@ -126,6 +127,63 @@ dates met #543's original minimum of ten returns.
   lost there on all three, −0.01030 on average. These are sensitivity
   checks on spent dates. No selection among them.
 
+### What could the timing control detect?
+
+[@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/562#pullrequestreview-6441950437)
+prompted this [post hoc audit](../../experiments/when-known-review.md).
+Partition the **primary** score at fixed fits, retaining every
+return in the denominator, with equal weight per date. This differs
+from the immediate model above.
+
+| Could a shift change onset age band? | Waiting steps, bits | Hit steps, bits | Net bits |
+| --- | ---: | ---: | ---: |
+| No | 2,441, +.028842 | 71, −.003288 | +.025554 |
+| Yes | 633, +.004817 | 12, −.003299 | +.001519 |
+
+The gain came entirely from predicting continued waiting (+.033659).
+At observed starts the model lost .006586 bits. 091b and 097a supply
+94.9% of the sum of the five date means. With fits fixed, the central
+95% range is −.00114 to +.05528 across all 3,125 ordered resamples of
+dates and −.01057 to +.06923 over 50,000 draws resampling dates and
+then excerpts within date. Five dates and 16 excerpts allow little
+precision. As a deliberately selected stress test, removing the three
+largest positive contributions (sw097a001_524, sw134a001_319 and
+sw091b002_13101, 14 returns) leaves −.00373 bits.
+
+In the original data, 341/999 rotations did at least as well as
+the real onsets. How often could the real onsets strictly beat
+at least 975 rotations if the fitted model generated the labels?
+Keep all fitted scoring coefficients fixed. For generation only,
+multiply the seven onset coefficients by the indicated factor.
+Each entry uses 10,000 simulations with 999 new within-excerpt
+rotations in each, including possible zero shifts.
+
+| Simulated labels | Fitted | 4× | 8× |
+| --- | ---: | ---: | ---: |
+| Independent labels on the observed step grid | 2.12% | 24.71% | 82.94% |
+| Stop at the first generated return | 6.65% | 34.86% | 78.90% |
+
+The first simulation permits multiple hits per return. Its 2.12%
+differed from the review's approximate 7%. We preserved it and
+[specified a second check](../../experiments/when-known-review.md#after-the-fixed-grid-calculation).
+Extend the waiting history to the full 89 uncertain steps at each
+anchor. Generate the first return from successive hazards, with
+the final bin certain, then stop. This gives 6.65% (Monte Carlo
+standard error 0.25 percentage points). The simulated earlier
+or later B starts never change A's observed schedule, even if
+a simulated history extends past known coverage. Neither simulation
+recreates the reviewer's exact implementation or estimates power
+for live exchanges. They describe one decision threshold under
+two artificial models. Extending the grid changes both exposure to
+A's marks and the stopping rule. We cannot attribute the difference
+to stopping alone. A separate simulation using cumulative hazards
+and different random draws obtained 6.77% at unit strength, versus
+2.32% for independent labels. Separate fits also reproduced the
+gain partition and the exact date interval.
+
+The large change with effect strength
+makes the original inconclusive result worth retaining.
+
 ### Could a constant delay suffice?
 
 [Post hoc plan](https://github.com/weals-theater/whales2human/blob/0d931c6e51343817673677f2936afb32fe13f9df/experiments/when-known-plan.md#after-the-primary-run--21-december-2026).
@@ -133,7 +191,13 @@ Refit with proxy onsets 755.858 ms before each report, the median
 from 1,561 training releases. Recompute that median inside each
 development fold. Real timestamps beat this proxy by +0.04165
 historically (5.23441 to 5.19276, four of five dates). Their age
-bands differed at 966 steps and 18 hits. The proxy won on 100b by
+bands differed at 966 steps and 18 hits. The proxy lost .01458 bits
+to the baseline. The relevant real gain over baseline remains .02707.
+For a given series, onset age equals report age plus the first-to-third
+duration plus 100 ms. Across 431 historical releases the duration
+alone had median .442 s (quartiles .175 and .840 s). The latest
+onset and latest release can also belong to different series.
+This comparison cannot isolate onset memory from opening tempo. The proxy won on 100b by
 0.02205. Real timestamps gained +0.00433 on development, +0.00717
 on transfer and +0.03484 with alternate views.
 
@@ -162,9 +226,26 @@ S01 line 1671 and S19A lines 3137 and 3165. None is among the first
 two gaps. Individual marks can still repeat. Echoes, shared activity,
 direct paths, movement onset and time of arrival at B remain unresolved.
 
+The ±2 ms collision screen selects partly on the relative timing
+being studied. Near-coincident marks can vanish from the onset
+comparison by design. The published sample cannot test them.
+
 Seek new continuous paired recordings with independent localization
 and synchronized movement on both animals. Verify when the third
 direct click actually reached B. Log reports before each forecast,
 include intervals with no return under verified coverage, and compare
 against both animals' ongoing behavior. Prioritize openings for which
 actual and substitute timings make different predictions.
+
+For a new conditional timing test, give the baseline A's **source**
+opening duration, report time, individual clicks and both animals'
+histories. Compare adding the independently measured arrival of A's
+first direct click at B. Exact duration and the report timestamp on
+one clock already determine the source onset. A separate receiver
+measurement is essential. Before scoring, require a simulated
+chance ≥80% of passing the rotation check at a prespecified 0.01-bit
+gain under a validated return model. If support is inadequate, leave
+the question open. Otherwise require ≥0.01 bits per return on at
+least four of five new dates and a positive mean after deleting
+each. A miss retires that prediction. Test return probability
+including intervals with no return as a separate endpoint.
