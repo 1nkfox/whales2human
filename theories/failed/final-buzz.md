@@ -10,6 +10,13 @@ average probability error from **.036452 to .036618**. Using B alone
 did better still. The [planned](../../experiments/final-buzz-plan.md)
 gain was at least .001.
 
+The [first commit](https://github.com/Oyshoboy/whales2human/commit/4c78f380cddec0764a8693592ec6903bc84994c7)
+froze the test before scoring. The first run used the scheduled boundary
+described below. After seeing its scores we checked the literal boundary
+rule and refitted after deleting each deployment. These additional checks
+used the same data and were first committed with the results. All four
+pairs are spent for this question.
+
 ## What the tags tell us
 
 We reused [Wensveen et al. and the 3S crews, S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
@@ -74,7 +81,7 @@ Four groups cannot give precise population uncertainty.
 
 - **Already climbing.** Excluding rises of at least 10 m in the last
   minute leaves just 5 finals in 595. Shared .011950, lull .012072.
-  The cue gives little evidence of advance warning before ascent.
+  This screen measures recent movement. It cannot establish when ascent began.
 - **Timing.** Requiring 120 seconds instead of 60 leaves 52/964.
   Shared .037297, lull .037810. This tests older information only.
 - **End of A's record.** The first implementation required the latest
@@ -90,6 +97,6 @@ Codex designed and ran both calculations. The second reconstructs full
 dives and fits by BFGS instead of Newton steps. All 964 labels and lull
 indicators agreed and B, shared and lull probabilities matched within
 .00001. This checks arithmetic on reused observations. With only five
-early finals, further tuning here cannot establish a listener effect.
+finals left after the movement screen, further tuning here cannot establish a listener effect.
 Seek new paired tags with localized arrivals, prey observations and
 enough last starts before ascent to separate shared dive phase.
