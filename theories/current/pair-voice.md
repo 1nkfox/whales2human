@@ -1,6 +1,6 @@
 # Do the opposite credits on two tags come from two voices?
 
-[T-297](pair-range.md) follow-up · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · exploratory, reused recordings
+[T-297](pair-range.md) follow-up · [#747](https://github.com/DenisSergeevitch/whales2human/pull/747) · @egbred · 2026-12-21 · exploratory, reused recordings
 
 **Two pulse intervals on 1 April 2015. On 31 March the same reading rests
 on one FORK bout.** [T-297](pair-range.md) found that codas credited to the
@@ -146,7 +146,7 @@ These are post hoc checks.
 ## Robustness to errors in other whales' table IPIs
 
 These checks are post hoc. An open audit,
-[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT),
+[#748](https://github.com/DenisSergeevitch/whales2human/pull/748),
 reports from blind waveform readings that S19A IPIs of codas not made by the tag wearer are wrong in
 **22.5%** of cases (census, 17.0–29.5%; 31.6% in the first sample). Most
 errors are half readings or an early arrival taken as the first pulse.
@@ -181,7 +181,7 @@ All checks below were chosen after the verdicts and cannot change them.
   bouts. Only the size of the gap argues against it.
 - **A reference that does not depend on that day's labels.** Credits and
   signatures both come from role-1 labels, which track loudness on the tag
-  ([#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)).
+  ([#748](https://github.com/DenisSergeevitch/whales2human/pull/748)).
   A same-day signature can therefore include a loud close companion. FORK's
   18 same-day signature codas span 3.167–3.417 ms, and PINCHY's 66 include
   four FORK-like values, 3.267–3.288 ms. FORK also wore tags on 19 and 26
@@ -245,7 +245,7 @@ change that.
   was not FORK, is not excluded for FORK's bout. If that is what happened, q
   measures that companion's position, not the pair's. The third-voice median
   uses only views from tags the caller did not wear. Those are the table
-  values the audit in [#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT) found least reliable, so treat 3.296 ms as
+  values the audit in [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) found least reliable, so treat 3.296 ms as
   approximate.
 - **The PINCHY credits that sit nearer FORK.** At link level, 17 of the 55
   PINCHY credits on 31 March lie nearer FORK's same-day signature. Their
@@ -285,7 +285,7 @@ change that.
   independent of how the credits were assigned. T-71's
   [plan](../../experiments/ipi-roles-plan.md) notes that the original
   annotators may have used IPI when labelling. If role 1 mostly reflects
-  loudness, as [#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT) finds, then IPI agreement is not circular through
+  loudness, as [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) finds, then IPI agreement is not circular through
   loudness. That still does not show that IPI was unused.
 - The scorer and its first post hoc checks were committed together, after
   the scored run. No commit holds a scorer without the post hoc checks. The

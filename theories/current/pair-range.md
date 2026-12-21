@@ -25,7 +25,7 @@ cannot separate these. Paired-tag designs that treat the role-1 tag as the
 caller and the other tag as the listener cannot use these timings to confirm
 the credit.
 
-**Follow-up, [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) (@egbred).** The
+**Follow-up, [#747](https://github.com/DenisSergeevitch/whales2human/pull/747) (@egbred).** The
 [pulse-interval check](pair-voice.md) found two voices behind the opposite
 credits on 31 March and 1 April 2015 by a rule frozen in advance. On 1 April
 the credits alternate within bouts and still separate (−0.188 ms against
