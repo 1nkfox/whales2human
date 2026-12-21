@@ -67,13 +67,13 @@ def blue(color):
     return color is not None and color[2] > .9 and color[0] < .5
 
 
-def april(fig, zoom, offset, other_length):
+def april(fig, zoom, offset, other_length, *, spans=False):
     # Fig. 1c first and last coloured paths, including the calf's red search clicks.
     # Fig. 3m–p zero tick, last labelled tick and its seconds. The drawings and
     # path indices refer only to the pinned article and PyMuPDF version.
     panels = [(400, 399, 121.878, 184.998, 100), (381, 394, 220.880, 289.841, 1000),
               (366, 390, 319.884, 405.253, 2000), (389, 382, 418.886, 503.256, 600)]
-    marks = []
+    marks, ends = [], []
     for dive, (first, last, x0, x1, span) in enumerate(panels, 1):
         start = seconds(fig[first]["rect"].x0)
         end = seconds(fig[last]["rect"].x1)
@@ -93,6 +93,7 @@ def april(fig, zoom, offset, other_length):
             if len(cluster):
                 assert np.any((angle >= cluster[0]-2) & (angle <= cluster[-1]+2))
                 marks.append(start+offset+cluster[0])
+                ends.append(start+offset+cluster[-1])
                 print("April dive, first/last dot (file s), dots", dive,
                       np.round(start+offset+cluster[[0, -1]], 2), len(cluster))
     assert len(marks) == 6
@@ -100,7 +101,7 @@ def april(fig, zoom, offset, other_length):
     print("April span, 115b duration, maximum fitting any offset",
           round(np.ptp(marks), 1), other_length,
           max(np.sum((marks >= t) & (marks <= t+other_length)) for t in marks))
-    return marks
+    return (marks, np.array(ends)) if spans else marks
 
 
 def may(fig, adult, origin, calf_window):

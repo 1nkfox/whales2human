@@ -26,18 +26,17 @@ def april_inputs(folder):
     assert len(p) > HI*10 and np.isfinite(p[LO*10:HI*10+1]).all()
     other = loadmat(checked('sw16_115bprh10.mat'), variable_names=['p', 'fs'])
     with pymupdf.open(checked('calves.pdf')) as pdf:
-        marks = source.april(pdf[3].get_drawings(), pdf[5].get_drawings(), LO,
-                             other['p'].size/other['fs'].item())
+        marks, ends = source.april(pdf[3].get_drawings(), pdf[5].get_drawings(), LO,
+                                   other['p'].size/other['fs'].item(), spans=True)
     assert LO <= min(marks) <= max(marks) < HI
-    return p, marks
+    return p, marks, ends
 
 
-def decisions(p):
+def decisions(p, stride):
     """Rebuild the 10 Hz selection without the forecast or travel routines."""
-    for t in range(0, HI, 3):
-        if t-240 < LO or t+60 > HI:
+    for i in range(0, (HI-60)*10+1, stride):
+        if i < (LO+240)*10:
             continue
-        i = 10*t
         if p[i] < 100:
             continue
         direction = 1 if p[i] > p[i-600] else -1
@@ -48,12 +47,12 @@ def decisions(p):
             return tail[0] <= -3 and max(tail) <= 2
         if moving(i) and moving(i-1800):
             back = direction*(p[i:i+601]-p[i+600])
-            yield t, int(max(back) >= 10 and back[-151] >= 3)
+            yield i, int(max(back) >= 10 and back[-151] >= 3)
 
 
 def check(folder, lines):
-    p, marks = april_inputs(folder)
-    y = dict(decisions(p))
+    p, marks, ends = april_inputs(folder)
+    y = {i//10: v for i, v in decisions(p, 30)}
     observed = {t: int(any(t-180 <= x < t-120 for x in marks)) for t in y}
     cases, tails = {}, {}
     for line in lines:
@@ -101,8 +100,23 @@ def check(folder, lines):
     assert min(blanks) >= floor
     print('per cut, decisions and empty rotations', min(sizes), max(sizes),
           min(blanks), max(blanks), 'of', len(shifts))
-    print('guaranteed empty', floor, 'closest cuts', [3*i for i,n in enumerate(blanks) if n == min(blanks)])
+    closest = [3*i for i, n in enumerate(blanks) if n == min(blanks)]
+    print('guaranteed empty', floor, 'closest cuts', closest)
     assert min(sizes) > 0 and gap > 20 and 20*floor >= len(shifts)
+
+    # Does sampling only every 30th pressure tick miss a short opportunity?
+    native = dict(decisions(p, 1))
+    assert {i//10: v for i, v in native.items() if i % 30 == 0} == y
+    sizes = np.bincount(np.array(list(native)) % 3000, minlength=3000)
+    distance, tick, a, b = min(
+        (max(0, i/10-180-b, a-(i/10-120)), i, a, b)
+        for i in native if native[i] for a, b in zip(marks, ends, strict=True))
+    bound = len(shifts)-len(marks)*max(sizes)
+    print('native decisions, turns, cut range, guaranteed empty',
+          len(native), sum(native.values()), min(sizes), max(sizes), bound)
+    print('nearest span gap, decision, first, last',
+          round(distance, 3), tick/10, round(a, 3), round(b, 3))
+    assert min(sizes) > 0 and distance > 20 and 20*bound >= len(shifts)
 
 
 if __name__ == '__main__':
