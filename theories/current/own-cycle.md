@@ -308,6 +308,7 @@ These are reported by their authors on #465 and were not recomputed in this repo
   - In a simulation with 22.5% independent IPI errors across tags, the median HR excluding near was 0.889 (0.837–0.946 over 200 draws) and near only 0.580 (0.464–0.704). The near-only HR stayed lower in every draw.
   - A deliberately adverse, outcome-aware construction reverses the near-only sign: doubling the IPIs of 32 near calls that never cued a start gives HR 1.007 near only and 0.770 for the complement. This shows the limit of the independent-error assumption, not that those calls were wrong.
   - Their conclusion: keep the current caution about the residual. Independent caller attribution is still needed.
+  - **Follow-up on the 32 doublings** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/465)). Seven of the 32 could be matched to stereo recordings, all on sw061b, 2 March 2015. Four supported the table spacing, three were inconclusive, and none supported doubling. Every one of the 32 changes is needed for the reversal: restoring any single original value brings the near-only HR back to 0.959–0.991, and keeping the four audio-supported values gives 0.924. This weakens that specific error pattern. Other combinations, systematic misattribution and the 25 unmatched calls remain open.
 
 ## Limits
 
