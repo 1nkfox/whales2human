@@ -10,6 +10,8 @@ NEW · @aklto · 2026-12-21 · PR pending (local branch `depth-bound-credits`) �
 
 Many paired-tag listener designs treat the S19A `Focal = 1` tag as the caller and the other tagged whale as the listener. [Pair distance](pair-range.md) ([#297](https://github.com/DenisSergeevitch/whales2human/pull/297)) found that codas credited to opposite wearers reached the two tags with nearly the same delay. It concluded that timing alone cannot confirm a credit. [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) found that the wearer labels are almost perfectly predicted by loudness and asked for a label that does not come from loudness.
 
+Related open work: [#395](https://github.com/DenisSergeevitch/whales2human/pull/395) (@gulldan) tests arrival differences against role labels on two tags without a depth bound, and one pair of 526 clears its motion allowance; [#489](https://github.com/DenisSergeevitch/whales2human/pull/489) finds the 119a/b range result depends on clock flexibility; [#488](https://github.com/DenisSergeevitch/whales2human/pull/488) and [#503](https://github.com/DenisSergeevitch/whales2human/pull/503) leave an 11.27 s pressure-clock ambiguity on these tags unresolved, which this test did not vary; [#66](https://github.com/DenisSergeevitch/whales2human/pull/66) found 45 double wearer credits that reannotation did not resolve.
+
 Depth gives a bound from a separate sensor. If two whales are |Δz| metres apart vertically, a sound needs at least |Δz| / c to pass between them. A coda made by the wearer of tag X reaches X at once and tag Y at least |Δz| / c later. If the credit were reversed, Y would hear it first by at least that much. Nothing about the coda timing is assumed.
 
 ## The frozen test
