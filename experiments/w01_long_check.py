@@ -7,8 +7,10 @@ is a calculation check, not a biological replication.
 
 Usage:
     python3 -I experiments/w01_long_check.py --pacific "$D/S02/pacific_coda_data.csv" \
-        --dominica "$D/S01/sperm-whale-dialogues.csv"
-Standard library only.
+        --dominica "$D/S01/sperm-whale-dialogues.csv" \
+        --birth "$D/S05/Haifa_annotations.csv"
+Without --birth the Pacific and Dominica counts are checked and birth counts
+are reported as skipped. Standard library only.
 """
 import argparse
 import csv
@@ -254,11 +256,16 @@ def main():
         check("long n", d["long"][2], 75); check("long O", d["long"][0], 71)
         check("long E", d["long"][1], 42.1666667)
         check("trivial n", d["trivial"][2], 1); check("trivial O", d["trivial"][0], 1)
+    else:
+        print("Birth counts skipped: pass --birth to check S05.")
 
     if fails:
         print(f"\nFAIL: {len(fails)} checks disagreed: {fails}")
         raise SystemExit(1)
-    print("\nOK: independent recount agrees on every decisive count.")
+    if args.birth:
+        print("\nOK: independent recount agrees on every decisive count.")
+    else:
+        print("\nOK: Pacific and Dominica counts agree. Birth counts were not checked.")
 
 
 if __name__ == "__main__":

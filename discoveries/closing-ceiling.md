@@ -67,8 +67,8 @@ trigger. Removing the trivial forecasts leaves +2.67 on 24 long forecasts.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Pacific long | 96 | 63 | 46/63 | 18/22 vs 13.33 | +4.67 | 68.5% vs 51.9% (9 dates) | **inconclusive (underpowered, <30 matched)** |
 | Pacific trivial ≤11 | 258 | 222 | 222/222 | 89/89 vs 89.00 | 0.00 | 100% vs 100% | ceiling-driven |
-| Dominica dev long | 80 | 71 | 68/71 | 49/51 vs 30.00 | **+19.00** | 93.1% vs 59.1% (4 dates) | **not merely a ceiling** |
-| Birth long | 87 | 83 | 78/83 | 71/75 vs 42.17 | **+28.83** | one encounter | **not merely a ceiling** |
+| Dominica dev long | 80 | 71 | 68/71 | 49/51 vs 30.00 | **+19.00** | 93.1% vs 59.1% (4 dates) | not merely a ceiling |
+| Birth long | 87 | 83 | 78/83 | 71/75 vs 42.17 | **+28.83** | one encounter | not merely a ceiling |
 
 The frozen label `not merely a ceiling` means only that those long-coda matched
 rows clear the pre-registered numeric gates. It does not settle annotation
