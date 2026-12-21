@@ -64,3 +64,21 @@ The plan is frozen, so these are recorded here rather than in the plan.
 8. **Unreliable removed.** The IPI-near set plus every complete other coda without a reliable audio IPI.
 9. **Rotation p_lower.** This uses T-465's `rotation_shifts` (seed 20261221, 499 rotations), in the order T-738 used. Only the rotated ends of complete other codas outside the IPI-near set form the cue. The IPI-near set stays as observed, and so do the base covariates (other activity and own activity), as in the primary. p_lower = (1 + rotations with β ≤ β_obs) / 500. Before fitting, the scorer asserts that the unrotated design equals the primary design.
 10. **T-738 check.** The worksheet variant must print O 20 and match E_own 27.50, HR 0.644 and the bounds 0.510–0.814 at the recorded precision. Otherwise the scored run stops.
+
+## Independent recount: gate output, printed before scoring
+
+[audio_caller_check_check.py](audio_caller_check_check.py) was written by a separate agent from the plan, T-738's plan and T-738's page, without reading the scorer. Its counts match the scorer's gate.
+
+```text
+python3 -I experiments/audio_caller_check_check.py "$DATA_DIR" --gate
+candidate wearer rows: focal unknown 0, unknown end 0, duplicate flag 17, own overlap 1, origin blocked 0, no follow-up 12, retained 244; sum 274
+intervals 244, events 234, censored 10
+-- per tag: complete other codas; reliable audio IPI (other complete, wearer all); IPI-near by audio / worksheet / both (0.10 ms); audio near at 0.05 / 0.15; unreliable others; wearer rows > 0.10 ms from their own audio signature (of reliable wearer rows with a signature)
+   sw140a audio signatures by clip: 2 3.2476, 3 3.2449, 15 3.2417, 16 3.2394
+   sw140a: others 49; reliable 42 other, 37 of 39 wearer; near audio 37, worksheet 31, both 28; audio 0.05 11, 0.15 42; unreliable others 7; wearer strays 2 of 37
+   sw140b audio signatures by clip: 11 3.3513, 12 3.3588, 13 3.3488, 14 3.3486, 25 3.3429, 27 3.3489
+   sw140b: others 137; reliable 90 other, 110 of 118 wearer; near audio 61, worksheet 40, both 35; audio 0.05 48, 0.15 65; unreliable others 47; wearer strays 3 of 110
+   sw143a audio signatures by clip: 1 3.1223, 2 3.1224, 3 3.1224, 4 3.1243, 5 3.1253, 6 3.1220, 7 3.1252, 8 3.1247, 9 3.1223
+   sw143a: others 55; reliable 38 other, 109 of 117 wearer; near audio 27, worksheet 28, both 19; audio 0.05 20, 0.15 27; unreliable others 17; wearer strays 7 of 109
+   all: others 241; reliable 170 other, 256 of 274 wearer; near audio 125, worksheet 99, both 82; audio 0.05 79, 0.15 134; unreliable others 71; wearer strays 12 of 256
+```
