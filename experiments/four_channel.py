@@ -144,11 +144,10 @@ def distinct(a, b):
             and all(set(x).isdisjoint(y) for x, y in zip(a.tracks, b.tracks)))
 
 
-def scan(channels, weak, length, prior=False):
+def scan(channels, weak, length, prior, catalog):
     known, scored = [], []
     counts = Counter(peaks=len(channels[0]))
-    for k in channels[0]:
-        options = list(triples(channels, k))
+    for k, options in catalog:
         if len(options) != 1:
             counts['ambiguous' if options else 'no_triple'] += 1
             continue
@@ -188,7 +187,7 @@ def scan(channels, weak, length, prior=False):
     return counts, scored
 
 
-def compute(root, later):
+def compute(root, later, quiet):
     both = [defaultdict(list), defaultdict(list)]
     for day, files in inventory(root):
         if day not in DEV and not later:
@@ -201,11 +200,15 @@ def compute(root, later):
         assert all(i.frames == length and i.samplerate == (
             43900 if label == '90039002' and j == 0 else FS) for j, i in enumerate(info))
         _, strong, weak = zip(*(peaks(root/f) for f in files))
+        if quiet:
+            strong = weak
         moved = [sorted((p+d*FS) % length for p in times)
                  for d, times in zip((0, 1, 3, 7), strong)]
+        raw = [(k, list(triples(strong, k))) for k in strong[0]]
+        fake_catalog = [(k, list(triples(moved, k))) for k in moved[0]]
         for prior, output in enumerate(both):
-            real, cases = scan(strong, weak, length, prior)
-            fake, _ = scan(moved, moved, length, prior)
+            real, cases = scan(strong, weak, length, prior, raw)
+            fake, _ = scan(moved, moved, length, prior, fake_catalog)
             print('flow', prior, day, label, *map(len, strong), dict(real), dict(fake), flush=True)
             used = set()
             output[day].extend([])
@@ -280,6 +283,7 @@ def results(output):
 
 
 if __name__ == '__main__':
-    for label, sample in zip(['overlap', 'prior'], compute(Path(sys.argv[1]), '--later' in sys.argv)):
+    for label, sample in zip(['overlap', 'prior'], compute(Path(sys.argv[1]), '--later' in sys.argv,
+                                                        '--quiet' in sys.argv)):
         print('mode', label)
         results(sample)

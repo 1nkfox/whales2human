@@ -153,3 +153,18 @@ As the gap grows, one moving source could change its delays.
 This is a different-path control on the same recordings. It
 cannot rescue a failed overlapping forecast. Allow the same
 next interval to appear in both tallies, never add them.
+
+## Last development diagnostic
+
+Fifteen prior-turn targets improve from 68.1375 to 62.2173 ms
+but these use the same two earlier triples eleven and four
+times. Rotation changes nothing. Extrapolating B alone gives
+41.5242 ms. The sole overlap match may skip a weaker click,
+so repeat both analyses once with the already specified
+three-times-background detector on **all** channels and
+all positions. Keep the 6× detector primary. No additional
+threshold search. For 3× the weak and detection sets coincide
+so ignore its clear flag. Check triple counts after the same
+time displacement. Faster computation may reuse triples for
+both partner windows. For both detectors count distinct A
+histories. Report when there is no real variation to rotate.
