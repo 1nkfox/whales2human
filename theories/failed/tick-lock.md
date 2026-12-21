@@ -74,6 +74,24 @@ are computational totals. Many pairs share calls. Types may depend
 on these same intervals, and repeated callers, recording conditions
 or shared acceleration can affect all three times.
 
+### Did removing type add untyped calls?
+
+[RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/851#discussion_r5002218655)
+identified an inconsistency. The original checker asserted that every
+type was present before either grouping. A missing label would stop
+the check, although the primary analysis allows such a call when
+ignoring type. We [planned a recount](../../experiments/tick-lock-coverage.md)
+and separated those decisions.
+
+Of 3,536 eligible Mediterranean and 3,444 eligible Pacific calls,
+**zero** have a blank, `NA` or `#N/A` type in either archive.
+Zero groups are affected in either archive, before or after requiring
+two calls. The extra 250 and 198 calls respectively can be paired
+once different labels share a group. They already had labels. Both
+checker versions matched all 1,356 cells. Synthetic examples in both
+formats now exercise missing labels and a singleton. These checks
+say nothing about how reliably the original types were assigned.
+
 ## Uncertainty and counterexamples
 
 For each within-type comparison subtract third-click disagreement

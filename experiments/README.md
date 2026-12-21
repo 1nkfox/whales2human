@@ -4254,3 +4254,10 @@ output columns give second, standalone second interval, third,
 fourth and permuted third in ms. The checker verifies 1,356 cells
 including the versions ignoring type and reports an extra analysis
 with exact duplicate interval triples removed.
+
+The [coverage check](tick-lock-coverage.md) prints four counts per
+archive. They give untyped calls and affected wildcard groups, then
+the same two counts after the two-call minimum. Expect 0 0 0 0 in
+each archive. A synthetic test in each file format checks that a
+group with two labeled and three unlabeled calls keeps five without
+type, two within type. A separate untyped singleton is excluded.
