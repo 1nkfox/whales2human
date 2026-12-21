@@ -152,8 +152,11 @@ both pauses nonnegative. The largest of their smaller pauses was
 −0.020 ms, too close to zero to infer physical overlap reliably.
 Conversely, ignoring role requirements, 2,232 complete triples passed
 both pause limits. Their label orders were AAA 1,607, ABB 621 and AAB
-four. These counts describe the annotation. They cannot establish
-how the roles were assigned or how whales actually took turns.
+four. After scoring, we reproduced the [T-88 correction](../failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test).
+At nanosecond rounding with touching endpoints counted as overlaps,
+timing alone reconstructs all 5,731 `SegmentWhale` labels. This
+explains why strict alternation is absent under the pause screen.
+The birth zero provides no evidence about animals taking turns.
 See [T-129](role-free.md) on the risks of timing-dependent labels.
 
 ## Reproduce
@@ -162,6 +165,7 @@ Set `S19` to the [S19A](../../SOURCES.md#s19a-retagged-deployment) retagged `dsw
 
 ```sh
 F=experiments/clarification-repeat
+python3 -I experiments/birth_labels.py "$S05"
 python3 -I "$F/repair.py" "$S19" "$S05" --details
 python3 -I "$F/check.py" "$S19" "$S05"
 ```
