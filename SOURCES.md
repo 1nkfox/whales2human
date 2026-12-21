@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @antonakulov, [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) | [T-401 Norwegian pair separation](theories/failed/norway-pair-separation.md) | Reuse [S95T](#s95t-norway-deployment-clocks) (Table 1 UTC times and p. 124 visual tracking limits), [S101T](#s101t-paired-tag-times) (Table 3.7 times/positions, Figures 2.1/3.4/3.5, pp. 10-13 & 90), [S148M](#s148m-norwegian-minute-records) (`mtab`/`etab` focal `Lat`/`Lon`, `Bathy_First`, `SPLmax`, `SELmax`, `UPAS_tsince`, `GMOO_tsince`, `depth_first`), [S299R](#s299r-regular-search-trains) (`Supplement_data.csv` model-reconstructed onset positions for 2017 `182a/b` and `186a/b`, flagged by `@vezmenov` from `#385`), [S164F](#s164f-double-deployments) (Tables 3.2/3.4/3.8, Figures 3.5/3.7/3.12/3.14, printed p. 110 / PDF p. 112 tagging plan), and [S160W](#s160w-norway-2019-paired-tags) (`Supplementary_data.Rdata` `SL_hrange_min`, `SEL_max_incr`, `DW_2h`, `UPAS_2h`, `BUZZ_pres`, `depth_first`, plus Wensveen et al. 2025 article PDF field definitions). Script parses coordinates locally from SHA-256-verified PDFs and CSV; no raw positions, tables, or third-party data redistributed in code or commit history. Credits [#164](theories/failed/two-tags.md), [#339](https://github.com/DenisSergeevitch/whales2human/pull/339), [#333](https://github.com/DenisSergeevitch/whales2human/pull/333), [#299](https://github.com/DenisSergeevitch/whales2human/pull/299), and [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -852,6 +853,10 @@ Link only. No raw tracks, code or tables redistributed.
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
 
+- [Wensveen et al. (2025) open-access article PDF](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1)
+  SHA-256 `79b7477fa872103c6572354977cbdf8e1d91480e5de35b80b6b72685c80d3002`, CC BY 4.0.
+  Verified in [T-401](theories/failed/norway-pair-separation.md) for Sections 2.3-2.4 track-reconstruction scope and field definitions (`SL_hrange_min`, `SEL_max_incr`, `BF_2h`/`DW_2h`, repeat-tagged `253b/c`).
+
 ## S368P Buzz direction comparison
 
 @ildarshidullin-png with Claude Code, 2026, [A feeding buzz forecast
@@ -1081,6 +1086,31 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S299R Regular search trains
+
+**Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller**, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science* 38 (2022), 682-704, online 2021. Credit the
+3S field crews for deployments and tracking, and the authors for
+acoustic audits, detection and review, tag movement processing, and
+track reconstruction. Article copyright remains with its rightsholders.
+
+- [Isojunno, MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+  [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+  SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+  No separate data license identified. Link only; no raw rows, positions,
+  or upstream code redistributed. Same file used in open [#292](https://github.com/DenisSergeevitch/whales2human/pull/292),
+  [#299](https://github.com/DenisSergeevitch/whales2human/pull/299),
+  [#350](https://github.com/DenisSergeevitch/whales2human/pull/350), and
+  [#385](https://github.com/DenisSergeevitch/whales2human/pull/385).
+  Used in [T-401](theories/failed/norway-pair-separation.md) (following
+  `@vezmenov`'s review check) for model-reconstructed `Lat_whale`/`Lon_whale`
+  at `RC`/`BUZZ` onsets on `sw17_182a/b` and `sw17_186a/b` and endpoint
+  parity against [S101T](#s101t-paired-tag-times) Table 3.7.
 
 ## Adding credit
 
