@@ -1,6 +1,6 @@
 # Does a chorus of 1+1+3 codas come before a dive?
 
-NEW · PR pending · @gulldan · 2026-12-21 · exploratory replication, reused recordings
+T-474 · [#474](https://github.com/DenisSergeevitch/whales2human/pull/474) · @gulldan · 2026-12-21 · exploratory replication, reused recordings
 
 **Inconclusive. The published difference did not appear at its published
 size, and the public tags hold too few all-`1+1+3` bouts to settle it.**
