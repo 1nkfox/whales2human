@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T03 · Endpoint loss and type labels](edge-types.md) | Removing the first click cost 2.50 extra points vs the last, below five. The order reversed with original count supplied. | Test genuine fours alongside clipped fives. |
 | [F01 · A fast repeat brings the other whale in](rapid-invitation.md) | Similar break rates after ordinary clicks. One apparent reply reached another buoy before the proposed cue. | Verify arrival order and compare the other whale's own pace. |
 | [F02 · A change of call initiates a dive](descent-command.md) | In two compelling examples the listener had already tilted downward. | Look for earlier cues and measure posture as well as depth. |
 | [T-386 · First voice change](first-voice.md) | The reversal lost on 45 separate histories. No later recording had both categories. | Count each prior turn once and check for calls already in progress. |

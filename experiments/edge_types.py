@@ -1,7 +1,7 @@
 """Classification of labelled S01 codas with a masked endpoint. See edge-types-plan.md."""
 import argparse
 import csv
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import datetime
 from hashlib import sha256
 from pathlib import Path
@@ -173,10 +173,12 @@ def delete_dates(train, test, fixed):
     for phase, block in [("train", train), ("test", test)]:
         for date in sorted({r[1] for r in block}):
             if phase == "train":
-                data = score([r for r in train if r[1] != date], test, ("mixed", "restricted"))
+                data = score([r for r in train if r[1] != date], test, ("mixed", "restricted", "side"))
             else:
                 data = fixed
             row = dict(phase=phase, removed=date, difference=contrast(data, exclude=date).mean())
+            for m in ("restricted", "side"):
+                row[m + "_difference"] = contrast(data, m, date).mean()
             for m in ("mixed", "restricted"):
                 for v in ("first", "last"):
                     pairs = confusions(data[m, v], data[m, "clean"], date)
@@ -220,6 +222,26 @@ def write_data(out, data):
     return totals
 
 
+def accounting(data, out):
+    """Post-score breakdown. The two forced choices use identical five-label scores."""
+    rows = []
+    clean = data["mixed", "clean"]
+    for v in ("first", "last"):
+        full, restricted = data["mixed", v], data["restricted", v]
+        assert np.array_equal(full["line"], restricted["line"])
+        short = np.isin(full["pred"], FOUR)
+        assert np.array_equal(full["pred"][~short], restricted["pred"][~short])
+        rows.append(dict(view=v, four_label=int(short.sum()),
+                         five_label_error=int((~short & error(full)).sum()),
+                         fixed_by_count=int((error(full) & ~error(restricted)).sum()),
+                         still_wrong=int((short & error(restricted)).sum())))
+    save(out/"accounting.csv", rows)
+    both = (~error(clean) & (data["mixed", "first"]["pred"] == "4D") &
+            (data["mixed", "last"]["pred"] == "2+3") & (clean["true"] == "1+1+3"))
+    print("1+1+3 correct then 4D and 2+3", int(both.sum()), "on",
+          len(set(clean["date"][both])), "dates")
+
+
 def run(path, out):
     train, test, counts = read(path)
     out.mkdir(exist_ok=True, parents=True)
@@ -232,6 +254,7 @@ def run(path, out):
     save(out/"inventory.csv", inventory)
     data = score(train, test)
     totals = write_data(out, data)
+    accounting(data, out)
     removed = delete_dates(train, test, data)
     save(out/"deletions.csv", removed)
     vals = contrast(data)

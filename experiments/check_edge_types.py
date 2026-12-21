@@ -121,6 +121,7 @@ def main():
     ap.add_argument("input", type=Path)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--omit", action="store_true", help="Refit without each training date")
+    ap.add_argument("--verify-dates", type=Path, help="Check deletions.csv after independent fitting")
     args = ap.parse_args()
     early, late = sample(args.input)
     replay(early, late, args.out)
@@ -128,12 +129,20 @@ def main():
     print("Held dates, discordant rows, first minus last", len(delta), discordant, mean(delta.values()))
     test = {d: mean(v for k, v in delta.items() if d != k) for d in delta}
     print("Held omissions", min(test.values()), max(test.values()))
-    if args.omit:
+    if args.omit or args.verify_dates:
         train = {}
         for d in sorted({r.day for r in early}):
             fit_delta, _ = paired([r for r in early if r.day != d], late)
             train[d] = mean(fit_delta.values())
         print("Training omissions", len(train), min(train.values()), max(train.values()))
+        if args.verify_dates:
+            independent = {(phase, str(day)): v for phase, rows in (("train", train), ("test", test))
+                           for day, v in rows.items()}
+            with args.verify_dates.open(newline="", encoding="utf-8") as f:
+                other = {(r["phase"], r["removed"]): float(r["difference"]) for r in csv.DictReader(f)}
+            if set(other) != set(independent) or any(abs(other[k]-v) > 1e-12 for k, v in independent.items()):
+                raise ValueError("Omission mismatch")
+            print("Agreed on all", len(independent), "date deletions to 1e-12")
 
 
 if __name__ == "__main__":
