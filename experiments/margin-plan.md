@@ -21,3 +21,15 @@ The target set before scoring was positive equal-date mean log gain over the fin
 3. As an exploratory stress test, complete both distributions with strictly positive later arrivals estimated from earlier dates. Score the actual pair of waits, including ties and missing marks. Report any reversal. An extra forecast for the second time requires assumptions absent from the first-event score. Never read the score gain as evidence that the underlying biological clocks are unchanged.
 
 Use only annotations and the original date split for forecasting. No new claims about hearing, recipients, individual voices or independent encounters.
+
+## Completion rule specified before scoring the two waits
+
+Use the screened 100 ms recorded tracks, same earlier fit and same seven dates. After one role starts alone, the missing role can first appear at each later tick until the horizon. Intervening starts by the winner do not count as a second role. In each elapsed band from the original issue use a common hazard h for this appearance, stratified by initial observed role label and first winner. Estimate h on the seven earlier dates from (hits + .5)/(at risk + 1), counting risk from the tick after the first winner through the first missing-role appearance or tick 100. Use odds multipliers 1/2, 1 and 2 as a sensitivity. Do not select among them.
+
+For O hidden behind W, write δ for the scaled changes. At each t the baseline must assign at least δₜ⁺ of later O probability and the challenger at least δₜ⁻. At any tick the unmatched earlier W-win mass is identical across laws before those allocations. Call it R. The greatest cumulative common extra allowed by tick t is the suffix minimum for u ≥ t of
+
+    sum strictly before u of min(w, w − δ) minus |δᵤ|.
+
+Assign an extra h times the difference between this ceiling and the common extra already used. Add the appropriate compulsory amount to that increment in each law, then divide by R for the conditional hazard. This spreads the demand proportionally across still-eligible earlier winners. Reverse roles and signs for W hidden behind O. The ceiling protects future feasibility. If any cells have forced zeros, report them. With positive slack, positive h below one gives positive probabilities.
+
+Compare date-balanced log scores for the two complete predictions and decompose into first-result gain and additional change from the second arrival or its absence. Also compare each completed law to using h directly after the same first prediction without any common-margin constraint. Include observed versus predicted both-role rates. A common hazard after a first win is intentionally simple. The second score tests this completion rule and cannot decide whether a different rule would work. These are forecasts issued once, with time measured from that decision throughout. No part of this check changes the primary first-entry comparison.
