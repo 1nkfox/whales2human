@@ -212,4 +212,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#217](https://github.com/DenisSergeevitch/whales2human/pull/217). The [second-click forecast](theories/failed/return-at-two.md) slightly increased error on seven dates considered together and on one separate deployment. No discovery changed.*
 
+*Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
+
 *Reviewed 2026-12-20 in [#231](https://github.com/DenisSergeevitch/whales2human/pull/231). No discovery changed. [Timing within a completed gap](theories/failed/within-gap-phase.md) missed the 1 ms target and lost to repeating the last gap.*
