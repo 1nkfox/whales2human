@@ -836,3 +836,64 @@ Report true, hard, unique and nearest successes on the two
 sides. Never pool assignments of social calls with the photo-ID
 measurements. No fitting, new hypothesis or claim about a
 specific day in an undated field season.
+
+### Does the 30-day duration result need the answers in advance?
+
+**Exploratory after fdc23995.** Within 30 days duration assigned
+all 8 pairs of 1+1+3 groups correctly against 6 for relative spacing.
+Four target dates fall short of the original six. Beyond 30 days
+it got 3/6. On 5R1 within 30 days it got 0/2 against 2/2, one pair.
+The matched photo comparisons gave 4/11 unique within half a year
+and 4/9 later. Keep the pulse and social tests separate.
+
+All S82R labels and original results are spent. I inspected counts,
+dates and membership with no new scoring. The 1+1+3 pairs were
+selected with the true roster. On May 4 one shared recording
+contains a fourth whale outside the previous day's three. The
+May 3 reference recording also varies by pair. A repeated order
+among known speakers might fail to name any individual on its own.
+The S19A focal tags show just two 1+1+3 wearers repeating inside
+30 days across dates, underpowered for a separate naming test.
+
+1. Keep the original pair choices and permutation blocks. Report
+   the exact fraction of whole-block relabelings giving 8/8 by
+   duration. Keep a consistent relabeling when a block is reused.
+   For each target pair also try one uniformly drawn coda per
+   caller jointly, using every possible draw, keeping both earlier
+   profiles. Then try a single coda against the two earlier profiles
+   **alone** with no target companion. Split ties. Weight callers,
+   pairs within date and target dates equally. Show both rhythms
+   separately. Test whether duration reaches the original single-call
+   60% balanced accuracy and survives deletion of each date.
+2. Remove the pair selection. Keep the original screening and
+   compare only within social unit and coda type. At each REC,
+   use all IDs with any eligible example on the previous 30 calendar
+   days, excluding today. Average all calls on that ID's most recent
+   previous eligible day. Never update from a guess. Require at
+   least two candidates, giving 21 recordings for 1+1+3 and eight
+   for 5R1. For every recording group by caller but hide names.
+   No exact within-REC decision time or listener outcome available.
+3. Compare three levels of help. (a) Give the exact set of returning
+   names and remove newcomers. Match all remaining groups to the
+   roster at once. Require ≥2 returners for this score. (b) Give
+   only the count of returners. Choose that many matches using
+   distinct names and distinct groups. Leave the rest unnamed.
+   Minimize summed squared profile distance, average optimizers
+   within 1e-12. (c) Let each group select its nearest candidate
+   independently. No abstention here. For each show exact names
+   on returners, wrong names on outsiders and entirely correct
+   recordings. Show uniform expectation for a returner's name
+   (1/k for k true names in a, k/(number of groups × candidates)
+   in b, reciprocal candidate count in c). Also compare giving
+   preference to the same names without hearing the query in c.
+4. Compare duration with relative spacing. Weight recording means
+   equally per target date, then dates equally within each score,
+   excluding recordings with no denominator. Test the claim that
+   duration can name at least 75% of returning groups on at least
+   six dates and three IDs with only the count in (b), beating
+   uniform by ≥10 percentage points and still above uniform after
+   omitting any target date. Include all rejections and outsiders
+   in the audit, separating forced decisions. Check that neither
+   all-caller grouping nor ties silently confer identity. Verify
+   independently from catalogue keys. Nothing here validates the
+   source labels or provides a new holdout.
