@@ -172,6 +172,13 @@ visits then give 143 contributing groups and 689 pairs. These are
 coarse, conditional planning points. [Design grid](../../experiments/closing-support/design.csv)
 · [stress tests](../../experiments/closing-support/stress-checks.csv).
 
+**Exceeding 100 ms is harder.** A [separate follow-up](../../experiments/closing-support/README.md#strict-benefit-above-100-ms)
+asks whether the lower evidence bound clears .10 when the true mean
+is .15. At 768 h under ordinary conservative assumptions, the product
+test succeeds in 33.23%, 16.73% and 1.55% for one-, two- and four-hour
+visits. Even .15 requires all non-ties to favor the alarm in that law.
+Do not use direction power as evidence for clearing the useful margin.
+
 ## What would reverse the advice?
 
 Under the stated yields, favor more independent groups. If locating

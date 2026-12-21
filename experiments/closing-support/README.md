@@ -211,3 +211,51 @@ An independent sum over geometric total pair counts, with binomial
 allocation to surviving visits, reproduced all six crossings by
 bisection. The resulting switch points concern the fixed population
 mean. Here d is half the high–low contrast in milliseconds.
+
+## Strict benefit above 100 ms
+
+[Separate local plan](strict-plan.md) · [code](strict.py) · [all 99 cells](strict.csv).
+Exploratory follow-up after the main and selection checks. The plan
+was frozen in a separate local scratch commit before simulation and
+copied here after scoring. It concerns the same contributor model.
+No new data or retuning of the previous tests.
+
+```sh
+P=experiments/closing-support
+O=$(mktemp -d)
+python3 -IB "$P/strict.py" "$O"
+diff -u "$P/strict.csv" "$O/strict.csv"
+```
+
+For group averages X in seconds, reject mean ≤.10 if the product
+of 1+.45(X−.10) across independent contributing groups reaches 20
+and support is adequate. The same nonnegative-product argument
+applies. This is a third separate decision. The first grid points
+with 95% Wilson lower probability ≥.80 at .15 and conditional upper
+error ≤.06 at .10 are below. G and pairs are medians at .15.
+
+| Regime | Hours per visit | Budget | G | Pairs | Above .10 when true .15 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Optimistic | 1 | 3072 | 1136 | 1860 | 93.25% |
+| Optimistic | 2 | 3072 | 872 | 2170 | 96.56% |
+| Optimistic | 4 | 3072 | 555 | 2324 | 96.51% |
+| Conservative | 1 | 1536 | 309 | 552 | 82.63% |
+| Conservative | 2 | 3072 | 459 | 1290 | 98.94% |
+| Conservative | 4 | 3072 | 286 | 1380 | 94.01% |
+| Concentrated | 1 | 3072 | 618 | 1105 | 98.43% |
+| Concentrated | 2 | 3072 | 459 | 1289 | 95.78% |
+| Concentrated | 4 | 3072 | 286 | 1383 | 81.41% |
+
+These are coarse comparisons, not minimum required hours. At 768 h
+and .15 in the ordinary conservative model the three rates are
+33.23%, 16.73% and 1.55%. With .125 the same rates are 5.40%, 2.19%
+and 0.13%. A separate check drawing individual proposed pairs before
+thinning and multiplying only active terms gave 33.52%, 16.47% and
+1.60% at .15 in 30,000 studies per cell. The highest conditional
+Wilson upper error across .10 cells on the main strict grid is below
+.87%. The .15 model is deliberately favorable. With 20% non-ties
+averaging .75 s in magnitude it requires every unequal difference
+to be positive. In the optimistic law the same mean allows losses,
+so power need not be ordered by retention. Even identical .15 means
+would need 135 groups for this particular product. Higher precision
+for other tests and a different outcome distribution remain possible.
