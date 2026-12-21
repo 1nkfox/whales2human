@@ -4229,3 +4229,16 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Ornaments and chorus change
+
+Scores [T-1034](../theories/current/ornament-change.md): the published ornament test of Sharma et al. (2024), then the same comparison with position and overlap state held fixed, mirrored in time, by date, with recomputed labels and with a two-role flag. Needs the [quick-start file](#start-with-one-file) and the authors' `ornaments.p` from the [same source](../SOURCES.md#s01-dominica-dialogues), saved beside it. Fixed seeds, no third-party package. The label file is a pickle; the script walks its opcodes and never unpickles it.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/ornament_change.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_change_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_change.py --self-test --calibrate 200
+```
+
+Expect the published counts **93/150** and **1,524/2,985** (odds ratio 1.56), then **93 against 79.9 expected** within strata (p 0.0186), **86 against 85.3** backwards, the line `READING: SURVIVES`, and **86 against 78.4** (p 0.1644) when a pair needs two roles. The second command is the labelled post hoc (leave one date out, kinds of change, same-role pairs). The third passes the self-test and reprints the 200-world synthetic table (about a minute and a half). See the [frozen plan](ornament-change-plan.md).
