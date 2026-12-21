@@ -190,3 +190,49 @@ as more 30-day trials.
   references one at a time. Keep the source materials external.
   One encounter with a changed partner, no independent listener
   test or estimate of population performance.
+
+## After 17da52cd · can extra measurements help on tagged animals?
+
+The isolated Mauritius example accepted one of four returning and
+one of two other calls. In the tag data I have seen membership,
+type and coverage counts, T-166, T-785 and the spent later days.
+No settings selected on later days. This small retrospective
+check grants a group from one known source and uses its own tag.
+Actual remote support must be considered separately.
+
+- Reuse the [T-166 extraction](remote_voice.py) on all S19A dates,
+  including its disputed-credit veto, S58B wearer check and
+  cross-tag matching. For both names and timing keep focal
+  role 1 with confirmed name. Use any such recent call for
+  membership. Audit support for ≥2 prior names within unit and for
+  hearing a returning and an unlisted caller on the same other tag.
+  Count these over the 1–30 previous days without today's calls.
+- T-785 compared returning whales. Now permit a missing whale.
+  Use a deployment with ≥1 agreed S19A and S58B 1+1+3 with all
+  five valid pulse estimates, duration agreement and five complete
+  [S182C](../SOURCES.md#s182c-click-spectra) spectra. Keep all
+  eligible deployments. Pool units for the diagnostic comparison
+  with ≥2 recent profiles, one latest qualifying day per name.
+  Compare to simply asking if the unit has been seen, and give
+  the same-unit result with ≥1 reference separately. No abstentions
+  hidden for thin enrollment. Check ≥3 calls for both sides too.
+- After the deployment, compare the mean timing profile as above,
+  median of per-coda median pulse spacings and mean of centered
+  natural log click spectra (1 to <10 kHz, RMS difference).
+  Each modality gives a distance to each candidate. For combination
+  scale each by its median pairwise distance in the prior gallery,
+  then take RMS across all three. No query calibration. For single
+  features use the raw distance. Test the .10 timing rule and .05 ms
+  pulse rule. Report nearest name and all distances to the closest
+  candidate. Give the unscaled single features, combination and
+  unit-only comparison equal opportunities.
+- Do deployments with a missing name have a larger nearest gap than
+  returns? Compare all pairs, ties half, equal days per class.
+  Report whether *any* one cutoff can name every return correctly
+  and reject every outsider. Show best return count without a false
+  acceptance. Inspect the common date separately. No general
+  success without ≥6 dates per class, ≥75% each at a prechosen
+  threshold and a ten-point advantage over the stronger baseline.
+  Few returns and own-tag recording conditions limit interpretation.
+  Do not credit repeated calls, use a tag name to label an
+  unverified remote speaker or infer the recipient's experience.
