@@ -98,8 +98,13 @@ def run(root):
                 continue
             k = int(10*prev)
             mark = any(D('.5') <= s-u <= D('1.5') for u in a)
+            # Added after the first run. Truncate cue availability at
+            # the first sensor tick of the outcome, holding its start fixed.
+            cutoff = D(int(s*10)-5)/10
+            strict = any(s-D('1.5') <= u <= cutoff for u in a)
             past = any(D('2.5') <= s-u <= D('3.5') for u in a)
             for name, sig, offset, cue in [
+                ('strict', elev, 0, strict), ('strict raw', reversed_angle, 0, strict),
                 ('post', elev, 0, mark), ('earlier', elev, 20, mark),
                 ('cue shift', elev, 0, past), ('reverse', reversed_angle, 0, mark),
                 ('magnetic', magnetic, 0, mark), ('mirror', mirrored, 0, mark)

@@ -55,3 +55,13 @@ A nonwearer label is a recording role. Recurrent individuals, repeated
 windows and shared swim phase limit interpretation. Retire the extra
 cue for this target. Test an independently calibrated elevation measure
 on new paired tags with onsets annotated blind to posture.
+
+## Checking the first tick after the original analysis
+
+The planned cue window ends exactly 0.5 s before the known wearer
+onset. The first target tick can precede that boundary by less than
+0.1 s. Truncating the cue at the tick removes 16 exposures. Of the
+remaining 109, nine had a crest under the planned rotation sign and
+ten under raw pitch. With this stricter cutoff the planned Brier
+comparison is .107485 to .107570 and raw pitch gives .083869 to
+.084079. Both still lose. All comparisons use the known later start.
