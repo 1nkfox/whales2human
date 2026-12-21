@@ -749,3 +749,41 @@ C2 passed its frozen criterion (rate ratio 1.255 against 1.5), but its count mat
 - Print listener-like candidates by bin, with rates per second of exposure (C's exposure), and the same counts for all reliable candidates.
 
 C3 *counts against the result* if (0.25, 2] holds at least 13 listener-like candidates, enough to fill the deficit. It is added after the post hoc run and never changes the frozen verdict.
+
+## Addendum C3 output (verbatim)
+
+Run at 21:04:04 UTC on 21 December 2026, after the addendum was committed ([78a851f9](https://github.com/lemonleks/whales2human/commit/78a851f9)). Runtime 16 s. The self-tests ran first.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --c3
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== C3. Are C2's candidates listener-like? Candidates with >= 4 picks; reliable: click agreement >= 0.6; listener-like: reliable and within 0.05 ms of a listener centre
+  CETI22-027: centres 2.394; candidates 11, short 4, unreliable 7, reliable 0 (listener-like 0); per bin listener-like/reliable 0/0, 0/0, 0/0, 0/0
+  CETI23-037: centres 2.813, 3.145; candidates 12, short 4, unreliable 7, reliable 1 (listener-like 0); per bin listener-like/reliable 0/0, 0/1, 0/0, 0/0
+  CETI23-109: centres 2.693; candidates 19, short 4, unreliable 11, reliable 4 (listener-like 1); per bin listener-like/reliable 1/4, 0/0, 0/0, 0/0
+  CETI23-157: centres 3.117; candidates 15, short 5, unreliable 9, reliable 1 (listener-like 1); per bin listener-like/reliable 0/0, 1/1, 0/0, 0/0
+  CETI23-164: centres 3.644; candidates 5, short 4, unreliable 1, reliable 0 (listener-like 0); per bin listener-like/reliable 0/0, 0/0, 0/0, 0/0
+  CETI23-184: centres 3.124; candidates 2, short 1, unreliable 1, reliable 0 (listener-like 0); per bin listener-like/reliable 0/0, 0/0, 0/0, 0/0
+  CETI23-203: centres 2.652, 3.122; candidates 21, short 5, unreliable 12, reliable 4 (listener-like 0); per bin listener-like/reliable 0/3, 0/1, 0/0, 0/0
+  CETI23-203b: centres 3.162; candidates 9, short 3, unreliable 3, reliable 3 (listener-like 1); per bin listener-like/reliable 1/1, 0/2, 0/0, 0/0
+  CETI23-205: centres 2.728; candidates 2, short 1, unreliable 1, reliable 0 (listener-like 0); per bin listener-like/reliable 0/0, 0/0, 0/0, 0/0
+  CETI23-213: centres 2.901; candidates 2, short 0, unreliable 1, reliable 1 (listener-like 1); per bin listener-like/reliable 0/0, 1/1, 0/0, 0/0
+  CETI23-222: centres 1.825, 2.176, 3.491; candidates 62, short 10, unreliable 29, reliable 23 (listener-like 8); per bin listener-like/reliable 5/14, 3/7, 0/1, 0/1
+  CETI23-223: centres 2.867, 3.495, 4.520, 4.962; candidates 92, short 11, unreliable 52, reliable 29 (listener-like 9); per bin listener-like/reliable 4/13, 0/8, 3/5, 2/2
+  CETI23-224: centres 2.712, 2.884, 3.269, 3.417; candidates 7, short 2, unreliable 2, reliable 3 (listener-like 2); per bin listener-like/reliable 1/1, 1/2, 0/0, 0/0
+  CETI23-225: centres 2.879, 3.481; candidates 13, short 3, unreliable 4, reliable 6 (listener-like 2); per bin listener-like/reliable 1/1, 0/4, 1/1, 0/0
+  CETI23-232: centres 3.343; candidates 0, short 0, unreliable 0, reliable 0 (listener-like 0); per bin listener-like/reliable 0/0, 0/0, 0/0, 0/0
+  CETI23-239: centres 3.404; candidates 3, short 3, unreliable 0, reliable 0 (listener-like 0); per bin listener-like/reliable 0/0, 0/0, 0/0, 0/0
+  (0, 0.25] s: exposure 178.139 s; listener-like 13, rate 0.072977 per s; all reliable 37, rate 0.207703 per s
+  (0.25, 2] s: exposure 986.726 s; listener-like 6, rate 0.006081 per s; all reliable 27, rate 0.027363 per s
+  (2, 4] s: exposure 490.563 s; listener-like 4, rate 0.008154 per s; all reliable 7, rate 0.014269 per s
+  (4, 10] s: exposure 275.734 s; listener-like 2, rate 0.007253 per s; all reliable 3, rate 0.010880 per s
+  all candidates: short 60, unreliable 140, reliable 75 (listener-like 25); outside the bins: listener-like 0, other reliable 1
+  criterion: (0.25, 2] holds 6 listener-like candidates (counts against if >= 13): does not count against the result
+READING C3: survives C3; the frozen verdict stays supported
+```

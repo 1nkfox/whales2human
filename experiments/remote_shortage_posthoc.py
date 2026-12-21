@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -6,9 +6,9 @@ censoring rule removing quick starts, and missed or merged annotations. Imports 
 (the frozen scorer) unchanged and reuses its parser, IPI estimator, identity rule, timelines, model
 and rotations. DATA_DIR is the scorer's. Nothing is written.
 
---test runs the self-tests of the new pieces (no recordings needed). --c2 runs only check C2, added after the
-post hoc run and written before running it in remote-shortage-checks.md ("Addendum C2"): check C with
-T-404's click-by-click grouping.
+--test runs the self-tests of the new pieces (no recordings needed). --c2 and --c3 run only the addenda
+written after the post hoc run and before running them, in remote-shortage-checks.md: C2 is check C with
+T-404's click-by-click grouping, C3 asks whether C2's candidates carry a listener's IPI.
 """
 
 import argparse
@@ -208,13 +208,10 @@ def check_a(recs, names):
     return against
 
 
-def check_c(data, recs, names, group=candidates, label="C. Unannotated click groups"):
-    print(
-        f"== {label} in the {len(names)} recordings with a listener (threshold: "
-        f"{PERCENTILE}th percentile of annotated clicks' +-{WINDOW * 1000:g} ms peak levels)"
-    )
+def detected(data, recs, names, group):
+    """Per recording with a listener: name, band-passed signal, rate, picks, candidates (group(picks, rows)),
+    sorted annotated ends and C's exposure per bin."""
     digests = {k: v for k, v in rs.manifest("paired-opening.sha256").items() if k.startswith("Remote/")}
-    count, expo, other = [0] * len(C_BINS), [0.0] * len(C_BINS), Counter()
     for name in names:
         y, rate = rs.prep(rs.checked(data / f"Remote/{name}.WAV", digests[f"Remote/{name}.WAV"]))
         env = np.abs(y)
@@ -225,9 +222,17 @@ def check_c(data, recs, names, group=candidates, label="C. Unannotated click gro
         picks = find_peaks(env, height=threshold, distance=round(SPACING * rate))[0] / rate
         spans = [(float(c["times"][0]), float(c["times"][-1])) for c in recs[name]]
         ends = sorted(b for _, b in spans)
-        groups = group(picks, spans)
+        yield name, y, rate, picks, group(picks, spans), ends, exposure(spans, len(y) / rate, C_BINS)
+
+
+def check_c(data, recs, names, group=candidates, label="C. Unannotated click groups"):
+    print(
+        f"== {label} in the {len(names)} recordings with a listener (threshold: "
+        f"{PERCENTILE}th percentile of annotated clicks' +-{WINDOW * 1000:g} ms peak levels)"
+    )
+    count, expo, other = [0] * len(C_BINS), [0.0] * len(C_BINS), Counter()
+    for name, y, rate, picks, groups, ends, ex in detected(data, recs, names, group):
         bins = [bin_of(age_at(ends, g[0]), C_BINS) for g in groups]
-        ex = exposure(spans, len(y) / rate, C_BINS)
         for k in bins:
             if k is None:
                 other[name] += 1
@@ -248,6 +253,71 @@ def check_c(data, recs, names, group=candidates, label="C. Unannotated click gro
         f"  criterion: (0.25, 2] holds {count[1]} candidates (needs >= {C_COUNT}) and its rate is "
         f"{rs.ratio(rates[1], rates[2])} times that of (2, 4] (needs >= {C_RATE}): "
         f"{'COUNTS AGAINST the result' if against else 'does not count against the result'}"
+    )
+    return against
+
+
+def c3_class(y, rate, group, centres):
+    """C3: 'short' (< MIN_CLICKS picks), 'unreliable', 'reliable' or 'listener-like' (reliable and within the
+    scorer's own window of a listener centre), with the scorer's IPI estimator on the picks as click times."""
+    if len(group) < rs.MIN_CLICKS:
+        return "short"
+    ipi, agree, _ = rs.coda_ipi(y, rate, group)
+    if ipi is None or agree < rs.MIN_AGREE:
+        return "unreliable"
+    return "listener-like" if any(abs(ipi - m) <= rs.PRIMARY[2] for m in centres) else "reliable"
+
+
+def check_c3(data, recs, names):
+    print(
+        f"== C3. Are C2's candidates listener-like? Candidates with >= {rs.MIN_CLICKS} picks; reliable: click "
+        f"agreement >= {rs.MIN_AGREE}; listener-like: reliable and within {rs.PRIMARY[2]} ms of a listener centre"
+    )
+    kinds = ("listener-like", "reliable")
+    count = {k: [0] * len(C_BINS) for k in kinds}
+    expo, total = [0.0] * len(C_BINS), Counter()
+    for name, y, rate, _, groups, ends, ex in detected(data, recs, names, loose):
+        centres = [m for m, _ in rs.listeners(recs[name])]
+        here = {k: [0] * len(C_BINS) for k in kinds}
+        seen = Counter()
+        for g in groups:
+            cls = c3_class(y, rate, g, centres)
+            seen[cls] += 1
+            b = bin_of(age_at(ends, g[0]), C_BINS)
+            if b is None:
+                seen[f"{cls} outside the bins"] += 1
+                continue
+            if cls == "listener-like":
+                here["listener-like"][b] += 1
+            if cls in kinds:
+                here["reliable"][b] += 1
+        total.update(seen)
+        expo = [a + b for a, b in zip(expo, ex)]
+        for k in kinds:
+            count[k] = [a + b for a, b in zip(count[k], here[k])]
+        print(
+            f"  {name}: centres {', '.join(f'{m:.3f}' for m in centres)}; candidates {len(groups)}, short "
+            f"{seen['short']}, unreliable {seen['unreliable']}, reliable {seen['reliable'] + seen['listener-like']} "
+            f"(listener-like {seen['listener-like']}); per bin listener-like/reliable "
+            + ", ".join(f"{a}/{b}" for a, b in zip(here["listener-like"], here["reliable"]))
+        )
+    for j, (lo, hi) in enumerate(C_BINS):
+        e = expo[j]
+        print(
+            f"  ({lo}, {hi}] s: exposure {e:.3f} s; listener-like {count['listener-like'][j]}, rate "
+            f"{count['listener-like'][j] / e:.6f} per s; all reliable {count['reliable'][j]}, rate "
+            f"{count['reliable'][j] / e:.6f} per s"
+        )
+    print(
+        f"  all candidates: short {total['short']}, unreliable {total['unreliable']}, reliable "
+        f"{total['reliable'] + total['listener-like']} (listener-like {total['listener-like']}); outside the bins: "
+        f"listener-like {total['listener-like outside the bins']}, other reliable "
+        f"{total['reliable outside the bins']}"
+    )
+    against = count["listener-like"][1] >= C_COUNT
+    print(
+        f"  criterion: (0.25, 2] holds {count['listener-like'][1]} listener-like candidates (counts against if "
+        f">= {C_COUNT}): {'COUNTS AGAINST the result' if against else 'does not count against the result'}"
     )
     return against
 
@@ -284,27 +354,29 @@ def setup(oc, data):
     rows, tdate, unknown, found = timelines(oc, recs, never)
     assert rows == rs.timelines(oc, recs)[0]
     names = sorted({x[0] for x in found})
+    print(
+        f"inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas {sum(map(len, recs.values()))}; "
+        f"recordings with a listener {len(names)}"
+    )
     return recs, rows, tdate, unknown, names
 
 
 def run_c2(oc, data):
     recs, *_, names = setup(oc, data)
-    print(
-        f"inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas {sum(map(len, recs.values()))}; "
-        f"recordings with a listener {len(names)}"
-    )
     c = check_c(data, recs, names, loose, "C2. Unannotated click groups, click by click (addendum)")
     print(f"READING C2: {'weakened by C2' if c else 'survives C2'}; the frozen verdict stays supported")
+
+
+def run_c3(oc, data):
+    recs, *_, names = setup(oc, data)
+    c = check_c3(data, recs, names)
+    print(f"READING C3: {'weakened by C3' if c else 'survives C3'}; the frozen verdict stays supported")
 
 
 def run(oc, data):
     recs, rows, tdate, unknown, names = setup(oc, data)
     ivs, _, ctx, _ = rs.silences(oc, rows, tdate, unknown)
     D = oc.design(ivs, oc.risk_sets(ivs), *rs.clocks(oc, ctx))
-    print(
-        f"inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas {sum(map(len, recs.values()))}; "
-        f"recordings with a listener {len(names)}"
-    )
     print(
         f"scored run reproduced (no re-roling): events {len(D)}, O {oc.observed(D)}, E_own {oc.e_own(D):.6f}, "
         f"beta cue {oc.fit(D, oc.FULL)[0]:.6f}"
@@ -356,6 +428,14 @@ def self_test():
     assert loose([5.0, 5.3, 5.96, 6.12, 6.5], row) == []  # 5.96 and 6.12 lie within 50 ms of the row
     # merged rows: one gap over 1 s, or over 3 x the median gap
     assert merged_row([0, 0.2, 0.4, 1.5]) and merged_row([0, 0.1, 0.2, 0.3, 0.7]) and not merged_row([0, 0.2, 0.5])
+    # C3 on a synthetic click train with a 3.0 ms pulse interval, picks as click times
+    rng = np.random.default_rng(1056)
+    train = [0.01, 0.2, 0.4, 0.6, 0.8]
+    y = rs.synth_train(96000, 3.0, train, rng)
+    assert c3_class(y, 96000, train, [2.0, 3.03]) == "listener-like"
+    assert c3_class(y, 96000, train, [3.07]) == "reliable" and c3_class(y, 96000, train, []) == "reliable"
+    assert c3_class(y, 96000, train[:3], [3.0]) == "short"
+    assert c3_class(rng.normal(0, 1e-3, 96000), 96000, train, [3.0]) != "listener-like"  # noise, no pulses
     # B rules on hand-made codas around a centre of 3.0 ms
     cs = [{"ipi": 3.07, "reliable": True}, {"ipi": 3.09, "reliable": False}, {"ipi": 3.2, "reliable": False}]
     assert [rs.role(c, 3.0, rs.PRIMARY[2]) for c in cs] == ["unknown"] * 3
@@ -371,11 +451,12 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--c2", action="store_true")
+    mode.add_argument("--c3", action="store_true")
     args = parser.parse_args()
     if args.test:
         return self_test()
     oc = rs.load_t465(args.data_dir / "t465")
-    (run_c2 if args.c2 else run)(oc, args.data_dir)
+    (run_c2 if args.c2 else run_c3 if args.c3 else run)(oc, args.data_dir)
 
 
 if __name__ == "__main__":
