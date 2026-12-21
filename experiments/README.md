@@ -4257,7 +4257,7 @@ identical decisions 44` (row 1550 instead of 1553). It then prints fast 19/20
 away, slower 2/25, sound 42/45 and movement 43/45. `--later` lists 14 events
 on 5 dates, fast 9/9 away and slower 2/5, sound and movement 12/14 each, and
 Fisher one-sided p 0.02747. It ends with `VERDICT: HELD` for this first step. `--a1`
-(the pre-declared addendum, which needs `S06/sw16_103aprh10.mat`, SHA-256
+(the addendum written after step 1, which needs `S06/sw16_103aprh10.mat`, SHA-256
 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`) lists four
 sw103a trips (S19A lines 3092, 3120, 3173 and 3189, all slower). Pooled over 18
 trips it prints fast 9/9, slower 4/9, sound 14/18, movement 16/18 and p 0.01471.
