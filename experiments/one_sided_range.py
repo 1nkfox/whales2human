@@ -4,9 +4,9 @@ import argparse
 import csv
 import hashlib
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 import numpy as np
@@ -153,6 +153,8 @@ class Event:
     b: float
     lag: float
     dz: float
+    ia: int = 0
+    ib: int = 0
 
 
 def prepare(root):
@@ -185,6 +187,8 @@ def prepare(root):
                     float(b.t),
                     float((b.t - a.t) * 1000),
                     dz,
+                    u,
+                    v,
                 )
             )
         if len(block) == len(group):
@@ -195,7 +199,7 @@ def prepare(root):
     print("coverage blocks targets", len(out), n)
     if n < 10 or len(out) < 3:
         raise ValueError("Insufficient coverage")
-    return out
+    return out, traces
 
 
 @dataclass(frozen=True)
@@ -235,13 +239,13 @@ def solve(block, mode, budget=Budget(), details=False):
         bound(-d, -lower)
         bound(-c - d - error, -y)
         bound(c - d - error, y)
-        role = mode if m.target else "A"
+        role = (mode[m.i] if isinstance(mode, dict) else mode) if m.target else "A"
         allowance = 2 * budget.radius / 1.5
-        if role == "A":
+        if role in ("A", "both"):
             bound(c + d - error, y + allowance)
-        elif role == "B":
+        if role in ("B", "both"):
             bound(-c + d - error, -y + allowance)
-        elif role != "free":
+        if role not in ("A", "B", "free", "both"):
             raise ValueError(role)
         for j, w in enumerate(events[:k]):
             a, b = abs(m.a - w.a), abs(m.b - w.b)
@@ -292,9 +296,71 @@ def fixtures():
     assert solve(pair, "free") < TOL
 
 
-def run(root, details):
+def challenge(blocks, traces, details):
+    """Post hoc intersections, mixtures and shifted vertical bounds."""
+    entire = sorted((m for g in blocks for m in g), key=lambda m: m.a)
+    print("latest B onset and dive.py cutoff", max(m.b for m in entire), 32485 - 30)
+    point = MODELS["point"]
+    for k, block in enumerate(blocks, 1):
+        ids = [m.i for m in block if m.target]
+        scores = {}
+        for mix in product("AB", repeat=len(ids)):
+            scores["".join(mix)] = solve(block, dict(zip(ids, mix, strict=True)))
+        print(
+            "common",
+            k,
+            solve(block, "both", Budget(), details),
+            "mixtures",
+            len(scores),
+            "max",
+            max(scores.values()),
+            "failures",
+            [label for label, v in scores.items() if v > 1 + TOL],
+        )
+        print("point no depth", k, solve(block, "B", replace(point, flat=True)))
+        if 2279 in ids:
+            # Minimum radius at fixed error. A larger radius only relaxes constraints.
+            lo, hi = 0.0, 1.0
+            assert solve(block, "B", point) > 1 and solve(block, "B", Budget()) <= 1
+            for _ in range(32):
+                mid = (lo + hi) / 2
+                if solve(block, "B", replace(point, radius=mid)) > 1:
+                    lo = mid
+                else:
+                    hi = mid
+            print("radius m", k, hi)
+    for name, budget in MODELS.items():
+        print(
+            "whole",
+            name,
+            "ref free A B both",
+            *(
+                solve(entire, m, budget, details and name == "primary" and m == "both")
+                for m in ("ref", "free", "A", "B", "both")
+            ),
+        )
+    for u, v in product((-1, 0, 1), repeat=2):
+        scores = []
+        for block in blocks:
+            shifted = []
+            for m in block:
+                i, j = m.ia + u, m.ib + v
+                if not (0 <= i < len(traces[0]) and 0 <= j < len(traces[1])):
+                    break
+                z = float(abs(traces[0][i] - traces[1][j]))
+                if not np.isfinite(z):
+                    break
+                shifted.append(replace(m, dz=z))
+            scores.append(
+                solve(shifted, "B", point) if len(shifted) == len(block) else None
+            )
+        print("shift point B", u, v, *scores)
+
+
+def run(root, details, extra):
     fixtures()
-    for k, block in enumerate(prepare(root), 1):
+    blocks, traces = prepare(root)
+    for k, block in enumerate(blocks, 1):
         refs = [m for m in block if not m.target]
         targets = [m for m in block if m.target]
         print(
@@ -333,10 +399,14 @@ def run(root, details):
                         solve(left, "B", budget),
                     )
 
+    if extra:
+        challenge(blocks, traces, details)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--challenge", action="store_true")
     args = parser.parse_args()
-    run(args.root, args.details)
+    run(args.root, args.details, args.challenge)
