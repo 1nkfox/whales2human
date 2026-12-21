@@ -21,7 +21,7 @@
 Indices are `first = int(10·t1)` and `fifth = int(10·t5)`. The forecast is issued at click five.
 
 - **Target.** Use #18's target: the natural log of the standard deviation of acceleration magnitude over samples `[fifth+10, fifth+110)`, that is seconds 1–11 after click five.
-- **Baseline H.** The #18 predictors: log activity in `[first−210, first−110)` and `[first−110, first−10)`, mean depth and pitch over the two halves of the last 5 s before `first−10`, and the counts of wearer and non-wearer starts between 21 s and 1 s before the first click. We add five more:
+- **Baseline H.** The #18 predictors: log activity in `[first−210, first−110)` and `[first−110, first−10)`, mean depth and pitch over the two 5 s halves of `[first−110, first−10)` (erratum, see below), and the counts of wearer and non-wearer starts between 21 s and 1 s before the first click. We add five more:
   - log activity in `[first−10, fifth)` (movement through issue, at least 5 samples, otherwise excluded);
   - the three previous contour codes (−1, 0, +1);
   - log current and previous opening span (first to fifth click);
@@ -50,6 +50,10 @@ Indices are `first = int(10·t1)` and `fifth = int(10·t5)`. The forecast is iss
 ## What was already seen
 
 A Codex scouting run counted eligible pairs and disruption from S01 alone (870 pairs, 626 with disruption > 0; per date 23, 11, 25, 322, 63, 103, 79) without opening any movement file. Claude ran #13 and #18 code earlier in this session for T-835. #18's published activity results on these tags are known. No model with disruption, or any target for these forecasts, has been computed.
+
+## Erratum before scoring
+
+The frozen text at `10daa623` described the #18 posture predictors as the two halves of the last 5 s before `first−10`. The #18 code (`acceleration.window`) uses the two 5 s halves of the 10 s `[first−110, first−10)`. We follow #18, as the plan intended. This correction was made before any target or model was computed.
 
 ## Inputs
 
