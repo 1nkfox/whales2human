@@ -315,3 +315,21 @@ dropping the largest absolute change does in each panel. Count
 distinct calls, crossings per day and how many have a second view.
 This describes the fixed predictions after inspection. No refit or
 further search for a better rule.
+
+The post hoc deletion saved −.003811, +.000147 and +.001616.
+No crossing had complementary second views of both calls. The prior
+EC2 opening on line 3116 had both raw clan similarities below the
+.0001 regularizer. Keep it. The EC2 sign is fragile.
+
+### Additional catalogue coverage
+
+[S28V tables S2–S3](../SOURCES.md#s28v-caribbean-repertoires) identify
+two more EC2 units **absent** from the 2005–12 reference. I saw the
+unit/date counts, no scores. Separately check all 329 FULL rows
+labelled H and 373 labelled X (2018–19), the exact single-unit matches
+outside the previous test for S3 EC2 names after 2012. Exclude mixed
+labels and unlisted groups. Keep the historical reference intact.
+As above, require lower fourth-click error in each new unit for
+consistency, with dates equally weighted. No movement data or order
+inferred from these rows. This supplementary check cannot change
+either movement verdict.

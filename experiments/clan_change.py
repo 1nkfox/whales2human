@@ -57,14 +57,16 @@ def features(data, ref):
     previous = np.array([a.gaps[:3] for _, a, *_ in data])/cp.S
     tags = np.array([e.tag for e, *_ in data])
     sim = cp.similarities(np.vstack([previous, current]), ref)
-    old, new = np.split(cp.support(sim, cp.membership(ref)), 2)
+    second = cp.membership(ref)
+    old, new = np.split(cp.support(sim, second), 2)
+    raw = np.column_stack([sim[:, j, 1].mean(axis=1) for j in (~second, second)])
     for p in (old, new):
         p[tags == cp.EC2] = 1-p[tags == cp.EC2]
     distance = np.linalg.norm(np.log(previous/current), axis=1)
     X = np.column_stack(([e.history for e, *_ in data], new[:, 0], np.log(previous),
                          old[:, 1], [age for _, _, age, _ in data], distance))
     y = np.array([e.y for e, *_ in data])
-    return X, y, tags, old[:, 1], new[:, 1]
+    return X, y, tags, old[:, 1], new[:, 1], np.stack(np.split(raw, 2), axis=1)
 
 
 def rotate(group, w, residual, step, actual):
@@ -83,7 +85,7 @@ def rotate(group, w, residual, step, actual):
 
 
 def score(data, variables, views, two, details):
-    X, y, tags, prev, now = variables
+    X, y, tags, prev, now, raw = variables
     panel = np.isin(tags, views)
     if not panel.any():
         print("no pairs", views)
@@ -94,27 +96,39 @@ def score(data, variables, views, two, details):
     t, obs, p, q = tags[panel], y[panel], prev[panel], now[panel]
     step = cp.STEP*(p-q)
     gain = (obs-h)**2-(obs-h-step)**2
+    linked = np.array([e.line in two and a.row in two for e, a, *_ in rows])
     forecasts = np.column_stack((X[panel, 0], h, h+step, h-step, h+cp.STEP*(.5-q)))
     if details:
         print("pair tag current prior p4_prior p4_current y H update saving")
         for i, (e, a, *_rest) in enumerate(rows):
             print("pair", e.tag, e.line, a.row, p[i], q[i], obs[i], h[i], h[i]+step[i], gain[i])
 
-    print("tag n REC roles less more wins ties repeat H update reverse fixed0.5 saving")
+    print("tag n REC roles less more wins ties repeat H update reverse fixed0.5 saving",
+          "cross_away cross_back cross_linked")
     days = [tag for tag in views if tag in t]
     daily = []
     for tag in days+["panel"]:
         j = t == tag if tag != "panel" else np.ones(len(t), dtype=bool)
         w = cp.weights(t[j])
         losses = w @ (obs[j, None]-forecasts[j])**2
+        crossed = j & ((p >= .5) != (q >= .5))
         print(tag, sum(j), len({r.rsplit("/", 1)[0] for r in group[j]}), len(set(group[j])),
               sum(p[j] > q[j]), sum(p[j] < q[j]), sum(gain[j] > 0), sum(gain[j] == 0),
-              *losses, w @ gain[j])
+              *losses, w @ gain[j], sum(crossed & (p > q)), sum(crossed & (p < q)),
+              sum(crossed & linked))
         if tag != "panel":
             daily.append(w @ gain[j])
     w = cp.weights(t)
     print("updated repeat", w @ (obs-X[panel, 0]-step)**2,
           "median and max absolute score change", np.median(abs(p-q)), max(abs(p-q)))
+    print("distinct calls", len({i for e, a, *_ in rows for i in (e.line, a.row)}))
+    if len(t) > 1 and step.any():
+        k = np.argmax(abs(step))
+        e, a, *_ = rows[k]
+        keep = np.arange(len(t)) != k
+        print("largest change", a.row, e.line, "share squared", step[k]**2/(step @ step),
+              "raw EC1 EC2 prior then current", *raw[panel][k].ravel(),
+              "saving without pair", cp.weights(t[keep]) @ gain[keep])
     rotate(group, w, obs-h, step, w @ gain)
     cross, size = w @ ((obs-h)*(p-q)), w @ (p-q)**2
     print("residual product, best nonnegative saving", cross, max(0, cross)**2/size if size else 0)
@@ -139,7 +153,7 @@ def score(data, variables, views, two, details):
                      ("cross away", (p >= .5) & (q < .5)),
                      ("cross back", (p < .5) & (q >= .5)),
                      ("no prior trend", step*trend <= 0),
-                     ("both linked", np.array([e.line in two and a.row in two for e, a, *_ in rows]))]:
+                     ("both linked", linked)]:
         print(label, sum(j), len(set(t[j])), "wins", sum(gain[j] > 0),
               "saving", cp.weights(t[j]) @ gain[j] if j.any() else "NA")
         if label == "both linked":
