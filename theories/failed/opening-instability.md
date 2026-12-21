@@ -76,7 +76,7 @@ The 11 misses (A → B, header counts as line 1) were 15→17, 35→38, 52→53,
 
 Only 52→53 had both changes. A's opening shrank from 596 to 184 ms
 (rows 49 and 52), while B's expanded from 89 to 555 ms (51 and 53).
-B started 137 ms after A's third click, during A's 21-click call.
+B started 137.275 ms after A's third click, during A's 21-click call.
 The other flags were 129→130, 180→181, 236→237, 3134→3136 and 3138→3139.
 For instance 3134 left 2.75 seconds of lead but B's span stayed near 86 ms.
 
