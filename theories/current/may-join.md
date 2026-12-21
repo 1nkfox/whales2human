@@ -91,6 +91,19 @@ Earlier published numbers stay here. Each correction is a separate commit.
    without sw140b 1.458 (p 0.078) → 1.526 (p 0.057); inside-coda 1.164 →
    1.180; IPI 1.482 → 1.516; power 0.991 → 0.987. Placebo counts and 23 May
    unchanged. The verdict stays inconclusive.
+2. **Sheets with known disputed assignments (post hoc sensitivity, not a
+   change of the primary).** Earlier S04 tracks omit sw140b_Coda_27 and
+   sw143a_Coda_8 for uncertain assignments ([third-click transfer plan](../../experiments/third-click-transfer-plan.md),
+   [approach-three](../failed/approach-three.md), [paired starts](../../discoveries/paired-starts.md)
+   on interleaved callers under one role in May). This plan's frozen sheet
+   rule excludes only sheets without complete binary roles, so both sheets
+   (116 rows: 46 wearer, 70 non-wearer) stay in the primary score, which
+   therefore carries this assignment caveat. Without them (they still feed
+   the wearer-credit screen): 219 cases, 171 non-wearer onsets, **37 vs
+   26.69 (1.39×, p 0.033)**; 20 May 1.62×, 23 May **0.73×**; without sw140b
+   1.66× (p 0.040); placebo counts [41, 27, 14, 19, 16, 48, 29, 19], R_local
+   1.39. The frozen gates would also give **inconclusive** here: the
+   23 May reversal remains.
 
 ### Correction during the check
 
@@ -107,7 +120,8 @@ No gate or verdict changed.
 27 worksheets: 8 have blank role labels (all sw140b: 7, 8, 28, 30, 31, 33,
 36, 38) and are excluded. That leaves 19 sheets with 515 rows (243 rows
 fell in the excluded sheets; 758 total). No row had a click-count
-mismatch. 274 wearer onsets (cases): 265 used, **9 blocked by the
+mismatch. These 19 sheets include sw140b_Coda_27 and sw143a_Coda_8, which
+other S04 tracks treat as disputed assignments (sensitivity above). 274 wearer onsets (cases): 265 used, **9 blocked by the
 cross-view duplicate rule**, all sw140a rows matching a wearer row in the
 screening-only views sw140b 19 and 21 (55 wearer rows read in the three
 views). Among the scored sheets alone no sw140a wearer coda matched an sw140b

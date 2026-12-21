@@ -30,6 +30,10 @@ PLANT_RATIO = F(178, 100)
 POWER_DRAWS = 2000
 SEED = 20261221
 IPI_TOL = Decimal("0.10")
+# POST HOC (review of #493): sheets that earlier S04 tracks (#11, #42,
+# #108, third-click-transfer-plan.md) omit for uncertain assignments.
+# Not excluded by the frozen plan, so only a sensitivity here.
+DISPUTED = ("sw140b_Coda_27", "sw143a_Coda_8")
 HEBREW_MONTHS = {"ינואר": 1, "פברואר": 2, "מרץ": 3, "אפריל": 4, "מאי": 5,
                  "יוני": 6, "יולי": 7, "אוגוסט": 8, "ספטמבר": 9,
                  "אוקטובר": 10, "נובמבר": 11, "דצמבר": 12}
@@ -443,7 +447,26 @@ def planted_counts(clips, ratio, draws=POWER_DRAWS, seed=SEED):
     return out
 
 
-def posthoc(out):
+def brief(label, out):
+    res, dd = out["res"], out["drop_dom"]
+    print(f"  {label}: cases {out['acc']['wearer_rows'] - out['acc']['wearer_flagged']} "
+          f"used, N {out['acc']['other_kept']}; pooled O {res['O']} E {fmt(res['E'])} "
+          f"R {fmt(res['R'], 3)} p_upper {fmt(res['p_upper'])} p_lower {fmt(res['p_lower'])}")
+    print("    by date " + "; ".join(f"{d} R {fmt(r, 3)}" for d, r in sorted(out["by_date"].items()))
+          + f"; without {out['dom']} R {fmt(dd['R'], 3)} p_upper {fmt(dd['p_upper'])}")
+    print(f"    placebo {out['placebo']} R_local {fmt(out['r_local'], 3)}; "
+          f"power {fmt(out['power'], 3)}; frozen gates would give: {out['verdict']}")
+
+
+def without_disputed(sheets, screen, do_power=True):
+    """POST HOC sensitivity: drop the DISPUTED sheets from scoring. They
+    stay available to the wearer-credit screen, like the omitted views."""
+    kept = {k: v for k, v in sheets.items() if k not in DISPUTED}
+    extra = screen_views({k: v for k, v in sheets.items() if k in DISPUTED})
+    return analyze(kept, do_power=do_power, screen=dict(screen or {}, **extra))
+
+
+def posthoc(out, sheets=None, screen=None):
     """POST HOC diagnostics, added after the frozen verdict was seen."""
     O = out["res"]["O"]
     counts = out["placebo"]
@@ -474,6 +497,10 @@ def posthoc(out):
         pw = power(sub, r)
         print(f"  date {d}: power at {float(PLANT_RATIO)}x alone {fmt(pw, 3)}; "
               f"p_lower {fmt(r['p_lower'])}")
+    if sheets is not None:
+        print("SENSITIVITY (post hoc, review of #493): without the disputed sheets "
+              + ", ".join(DISPUTED))
+        brief("disputed sheets removed", without_disputed(sheets, screen))
 
 
 def verdict(res, by_date, drop_dom, r_local, pw):
@@ -704,6 +731,12 @@ def selftest():
     check("sweep matches a midpoint grid",
           all(abs(float(dist.get(k2, 0)) - grid.get(k2, 0) / n) < 1e-3
               for k2 in set(dist) | set(grid)))
+    # post hoc disputed-sheet sensitivity drops those sheets from scoring
+    dsh = sheets_from({"sw140b_Coda_27": ("d8", [_row(2, 1, _coda(10)), _row(3, 0, _coda("10.5", 3))]),
+                       "sw140a_Coda_1": ("d8", [_row(2, 1, _coda(40, 4, "0.3")), _row(3, 0, _coda("40.5", 3))])})
+    dz = without_disputed(dsh, {}, do_power=False)
+    check("disputed sheet is not scored in the sensitivity",
+          set(dz["clips"]) == {"sw140a_Coda_1"} and dz["res"]["O"] == 1)
     print("SELFTEST", "OK" if ok else "FAILED")
     return ok
 
@@ -722,10 +755,12 @@ def main():
     n = check_date_convention(root / "S19A" / "dswp-2014-2016-retagged-maor-2025.csv")
     print(f"date convention checked on {n} S19A tags; sw140 = "
           f"{tag_date('sw140a', 2018)}, sw143 = {tag_date('sw143a', 2018)}")
-    out = analyze(load_s04(root), screen=screen_views(load_s04(root, screen_only=True)))
+    sheets = load_s04(root)
+    screen = screen_views(load_s04(root, screen_only=True))
+    out = analyze(sheets, screen=screen)
     report(out, details=a.details)
     if a.posthoc:
-        posthoc(out)
+        posthoc(out, sheets, screen)
 
 
 if __name__ == "__main__":

@@ -441,6 +441,53 @@ def selftests():
     print("self-tests: ok")
 
 
+# ---------------------------------------------------------------- post hoc
+# POST HOC (review of #493): sheets earlier S04 tracks omit for uncertain
+# assignments. The frozen plan does not exclude them; sensitivity only.
+DISPUTED = {"sw140b_Coda_27", "sw143a_Coda_8"}
+
+
+def core(sheets, views):
+    """Primary pipeline on a sheet subset: pooled, dates, drop-dominant,
+    placebo, power and the frozen gates."""
+    clips, acc = build(sheets, views)
+    pooled = score(clips)
+    dateR = {d: score([c for c in clips if c["date"] == d])["R"]
+             for d in sorted({c["date"] for c in clips})}
+    tags = sorted({c["tag"] for c in clips})
+    nt = {t: sum(c["N"] for c in clips if c["tag"] == t) for t in tags}
+    dom = max(tags, key=lambda t: (nt[t], t))
+    gwo = score([c for c in clips if c["tag"] != dom])
+    pl = placebo(clips)
+    El = F(sum(pl.values()), len(pl))
+    Rl = F(pooled["O"]) / El if El > 0 else None
+    pw = power(clips, pooled["dist"])
+    return dict(clips=clips, acc=acc, pooled=pooled, dateR=dateR, dom=dom, gwo=gwo,
+                pl=pl, Rl=Rl, pw=pw,
+                v=verdict(pooled["R"], pooled["up"], pooled["lo"], dateR, gwo["R"], Rl, pw))
+
+
+def disputed_sensitivity(sheets, views):
+    kept = [s for s in sheets if s["stem"] not in DISPUTED]
+    extra = [dict(stem=s["stem"], tag=s["tag"], date=s["date"],
+                  wearers=[dict(times=sorted(r["times"])) for r in s["rows"]
+                           if r["focal"] == 1.0 and r["size"] == len(r["times"])
+                           and len(r["times"]) >= 2])
+             for s in sheets if s["stem"] in DISPUTED]
+    return core(kept, list(views) + extra)
+
+
+def show(label, r):
+    p = r["pooled"]
+    print(f"  {label}: cases {r['acc']['wearer'] - r['acc']['flagged']} N {r['acc']['kept']} "
+          f"O={p['O']} E={fmt(p['E'],4)} R={fmt(p['R'],4)} p_upper={fmt(p['up'])} "
+          f"p_lower={fmt(p['lo'])}")
+    print("    dates " + " ".join(f"{d}:R={fmt(x,4)}" for d, x in r["dateR"].items())
+          + f" without {r['dom']}: R={fmt(r['gwo']['R'],4)} p_upper={fmt(r['gwo']['up'])}")
+    print("    placebo " + " ".join(f"{d:+d}:{r['pl'][d]}" for d in SHIFTS)
+          + f" R_local={fmt(r['Rl'],4)} power={r['pw']:.4f} gates -> {r['v']}")
+
+
 # ---------------------------------------------------------------- main
 def verdict(R, up, lo, dateR, R_wo, R_local, pw):
     if up is None:
@@ -461,7 +508,8 @@ def verdict(R, up, lo, dateR, R_wo, R_local, pw):
 def main():
     selftests()
     sheets = load()
-    clips, acc = build(sheets, load_screen_views())
+    views = load_screen_views()
+    clips, acc = build(sheets, views)
     print("== accounting ==")
     for k in ["sheets", "noroles", "rows", "blank_rows", "rows_noroles", "mismatch", "wearer",
               "flagged", "other", "shared", "echo", "kept", "screen_views", "screen_wearers"]:
@@ -522,6 +570,9 @@ def main():
 
     print("== verdict ==")
     print("  " + verdict(pooled["R"], pooled["up"], pooled["lo"], dateR, gwo["R"], R_local, pw))
+
+    print("== post hoc sensitivity (review of #493): without sw140b_Coda_27, sw143a_Coda_8 ==")
+    show("disputed removed", disputed_sensitivity(sheets, views))
 
 
 if __name__ == "__main__":
