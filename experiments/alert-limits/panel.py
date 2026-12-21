@@ -129,10 +129,10 @@ def forecasts(rows):
         train = [r for r in rows if r.day != d]
         cells = groups(train, lambda r: r.h)
         for x in test:
-            def shrunk(i):
-                pool = F(1+sum(r[i] for r in train), 2+len(train))
-                return (sum(r[i] for r in cells[x.h])+5*pool)/(5+len(cells[x.h]))
-            yield x, shrunk(5), x.flag-shrunk(4), F(1, len(test)*len(by_day))
+            def shrunk(field):
+                pool = F(1+sum(getattr(r, field) for r in train), 2+len(train))
+                return (sum(getattr(r, field) for r in cells[x.h])+5*pool)/(5+len(cells[x.h]))
+            yield x, shrunk("y"), x.flag-shrunk("flag"), F(1, len(test)*len(by_day))
 
 
 def clip(p):
