@@ -284,6 +284,23 @@ the deviation and its fix.
 - **Verdict unchanged.** The placebo is a secondary check. No primary
   number changed, and the verdict stays **inconclusive**.
 
+## Correction: a skipped permutation test no longer counts as p = 0
+
+The automated review of [#426](https://github.com/DenisSergeevitch/whales2human/pull/426)
+also found that `--perms 0` made the scorer report `permutation p: 0.0`
+without running any permutation. That passed the p ≤ 0.05 gate. On this
+data set other gates already failed, so the verdict was still
+inconclusive. A case table that passed every other gate would have been
+called supported without a null test. Now `--perms 0` leaves p unknown
+and prints "not computed", and an unknown p cannot pass the gate.
+Negative counts are rejected. The checker has the same rule. It does not
+repeat the permutations, so its verdict is at most inconclusive unless the
+scorer's p is passed with `--p`. New synthetic self-tests in both scripts
+check this. A forward synthetic set that is supported with 200
+permutations becomes inconclusive with none. The published run used 1000
+permutations, so no number changed. p stays 0.053, and the verdict stays
+**inconclusive**.
+
 ## Next test
 
 Freeze this rule and one added restriction: listeners that are

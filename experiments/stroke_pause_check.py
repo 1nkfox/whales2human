@@ -5,13 +5,15 @@ Written from the plan without importing stroke_pause.py. Own CSV parsing
 own medians and Newton solver in plain Python. SciPy is used only to read
 the MAT files and to obtain the same Butterworth coefficients.
 
-    python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE]
+    python -I experiments/stroke_pause_check.py "$D" [--cases FILE] [--compare FILE] [--p P]
     python -I experiments/stroke_pause_check.py --test    # synthetic self-tests
 
 Reproduces every case label, the leave-one-date-out gains, the MH risk
 difference, the dominant-date refit, the later-date scores and the pre-coda
 placebo pairs (both timing rules). The random
-procedures (bootstrap, permutation) are not repeated.
+procedures (bootstrap, permutation) are not repeated; --p passes the scorer's
+permutation p to the verdict gates, otherwise p is unknown and the checker's
+verdict can be at most inconclusive.
 """
 import csv
 import hashlib
@@ -439,6 +441,20 @@ def mh(cases):
     return num / den
 
 
+def decide(folds, rd, dfolds, p):
+    """Plan verdict from the gates. p is the permutation p-value, or None when
+    the null test was not performed; an unknown p never passes the gate."""
+    gain = sum(v["gain"] for v in folds.values()) / len(folds)
+    if gain <= 0 or rd <= 0:
+        return "fails"
+    dgain = sum(v["gain"] for v in dfolds.values()) / len(dfolds) if dfolds else float("nan")
+    ok = (sum(v["gain"] > 0 for v in folds.values()) * 2 > len(folds)
+          and all(v["coef"] > 0 for v in folds.values())
+          and p is not None and p <= 0.05
+          and dgain > 0 and bool(dfolds) and all(v["coef"] > 0 for v in dfolds.values()))
+    return "supported" if ok else "inconclusive"
+
+
 def synthetic_tag(marks, n=2000):
     T = object.__new__(Tag)
     T.fs, T.p, T.q, T.y, T.up = Fraction(10), [100.0] * n, [0.0] * n, [0.1] * n, list(marks)
@@ -461,6 +477,15 @@ def self_test():
     # later marks cannot move t_p
     T2 = synthetic_tag([m for m in marks if m <= math.floor(tp * 10)] + [930, 931, 1500])
     assert placebo_moment(Fraction(100), T2) == tp
+    # gates: every deterministic gate passes, the null test was or was not run
+    good = {d: {"gain": 0.01, "coef": 0.5} for d in "abcdef"}
+    assert decide(good, 0.1, dict(list(good.items())[:5]), 0.01) == "supported"
+    assert decide(good, 0.1, dict(list(good.items())[:5]), None) == "inconclusive"
+    assert decide(good, 0.1, dict(list(good.items())[:5]), 0.2) == "inconclusive"
+    bad = {d: {"gain": -0.01, "coef": -0.5} for d in "abcdef"}
+    assert decide(bad, -0.1, bad, None) == "fails"
+    print("checker self-test passed: unknown permutation p (null test not run) gives "
+          "inconclusive, never supported")
     print("checker self-test passed: placebo t_p 92.4 s from its own past (label 0), "
           "cue-end rule 88.8 s (label 1); t_p unchanged after replacing later marks")
 
@@ -521,6 +546,9 @@ def main():
         print(f"{lab}: reasons {dict(sorted(Counter(p['why' + key] or 'scored' for p in placebos).items()))}; "
               f"development pairs {len(sc)}, cue-only {pairs[(1, 0)]}, before-only {pairs[(0, 1)]}, "
               f"both {pairs[(1, 1)]}")
+    pval = float(sys.argv[sys.argv.index("--p") + 1]) if "--p" in sys.argv else None
+    print(f"verdict from the gates with permutation p {pval if pval is not None else 'unknown (not repeated here)'}: "
+          f"{decide(folds, mh(dev), df, pval)}")
     later = sorted({c["date"] for c in cases} - DEV)
     tf = score(cases, set(dates), later)
     for d, v in tf.items():

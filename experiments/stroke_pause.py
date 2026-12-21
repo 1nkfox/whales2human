@@ -532,6 +532,8 @@ def permutation(cases, dates, observed, n, seed=SEED):
 
 
 def verdict(cases, dates, perms, quiet=False):
+    if perms < 0:
+        raise ValueError("perms must be >= 0")
     per = Counter(c["date"] for c in cases if c["cue"])
     enough = [d for d in dates if per[d] >= 5]
     if len(enough) < 3:
@@ -550,8 +552,10 @@ def verdict(cases, dates, perms, quiet=False):
         v = "fails"
         p = None
     else:
-        p = permutation(cases, dates, gain, perms) if perms else 0.0
-        ok = (pos > len(folds) / 2 and coef_all and p <= 0.05 and dgain > 0 and dcoef)
+        # perms = 0 skips the null test: p stays unknown and cannot pass the gate
+        p = permutation(cases, dates, gain, perms) if perms > 0 else None
+        ok = (pos > len(folds) / 2 and coef_all and p is not None and p <= 0.05
+              and dgain > 0 and dcoef)
         v = "supported" if ok else "inconclusive"
     return v, dict(folds=folds, gain=gain, pos=pos, coef_all=coef_all, rd=rd,
                    dom=dom, dfolds=dfolds, dgain=dgain, dcoef=dcoef, p=p)
@@ -682,8 +686,12 @@ def self_test(root, hashes, rows, flagged):
     rev, _ = verdict(synthetic(-1.5, 4), dates, 0)
     assert fwd == "supported", fwd
     assert rev != "supported", rev
+    # a skipped null test (perms = 0) leaves p unknown and blocks "supported"
+    fwd0, res0 = verdict(synthetic(1.5, 3), dates, 0)
+    assert fwd0 == "inconclusive" and res0["p"] is None, (fwd0, res0["p"])
     print(f"self-test passed: {checked_n} moments unchanged after overwriting samples "
-          f"after t and adding a later coda; forward synthetic {fwd}, reverse {rev}")
+          f"after t and adding a later coda; forward synthetic {fwd}, reverse {rev}, "
+          f"forward without permutations {fwd0}")
 
 
 # ---------------------------------------------------------------- report
@@ -751,11 +759,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--test", action="store_true")
-    ap.add_argument("--perms", type=int, default=1000)
+    ap.add_argument("--perms", type=int, default=1000,
+                    help="permutation refits (0 skips the null test; p is then unknown "
+                         "and the verdict cannot be 'supported')")
     ap.add_argument("--cases")
     ap.add_argument("--details", action="store_true",
                     help="post hoc: list retained cues and delay rates by vertical direction")
     args = ap.parse_args()
+    if args.perms < 0:
+        ap.error("--perms must be >= 0")
     root = Path(args.root)
     hashes = manifest()
     rows, tagdate = load_codas(root, hashes)
@@ -805,7 +817,12 @@ def main():
               f"coef > 0 every fold {res['dcoef']}")
         for d, x in res["dfolds"].items():
             print(f"    fold {d}: gain {x['gain']:+.6f} coef {x['coef']:+.4f}")
-        print(f"  permutation p: {res['p'] if res['p'] is not None else 'not run (gate already failed)'}")
+        if res["p"] is not None:
+            print(f"  permutation p: {res['p']}")
+        elif v == "fails":
+            print("  permutation p: not run (gate already failed)")
+        else:
+            print("  permutation p: not computed (--perms 0); the support gate cannot pass")
     # secondary
     print("\nSECONDARY (not part of the verdict)")
     tr = transfer(cases, list(DEV_DATES), sorted({c['date'] for c in later}))
