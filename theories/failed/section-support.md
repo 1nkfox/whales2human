@@ -32,12 +32,12 @@ better than reversing the direction and positive with the baseline
 association split by prior turn. The original prediction used all cases.
 The later methods note emphasizes spacing after review.
 
-| Panel | Cases | M | W | Both | Planned | Reverse | Split baseline |
+| Panel | Cases | M | W | Both | Planned | Split baseline | Reverse |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Seven earlier dates | 597 | 301 | 140 | 71 | +.007396 | −.015879 | +.005435 |
-| Five later dates | 104 | 44 | 14 | 4 | −.030069 | +.020576 | −.034426 |
-| Earlier, spaced | 359 | 180 | 92 | 45 | +.018508 | −.023805 | +.019370 |
-| Later, spaced | 65 | 25 | 12 | 3 | −.032697 | +.020782 | −.032434 |
+| Seven earlier dates | 597 | 301 | 140 | 71 | +.007396 | +.005435 | −.015879 |
+| Five later dates | 104 | 44 | 14 | 4 | −.030069 | −.034426 | +.020576 |
+| Earlier, spaced | 359 | 180 | 92 | 45 | +.018508 | +.019370 | −.023805 |
+| Later, spaced | 65 | 25 | 12 | 3 | −.032697 | −.032434 | +.020782 |
 
 Positive means higher log probability of the observed outcome, averaging
 cases within date and then dates equally. On the five later dates the
@@ -65,7 +65,7 @@ The earlier forecast changed **predicted** association. The
 pairwise counts fixed within sections. Its power bounds apply only to
 that conditional test. They do not explain away this failed forecast.
 
-## Optional replay of the earlier scores
+## Optional replay of the main scores and selected controls
 
 Use CPython 3.13 and the unchanged [S19A](../../SOURCES.md#s19a-retagged-deployment)
 table in `$DATA/S19A/retagged.csv`. The Dominica Sperm Whale Project
