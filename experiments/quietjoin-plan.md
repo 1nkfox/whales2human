@@ -100,3 +100,19 @@ could all create a difference even if neither whale adjusts.
 Use 1–10 ms as the valid IPI range on full codas. Also report a
 9,999-draw date bootstrap and 199 perturbations of starts by uniform
 ±50 microseconds to check sensitivity to the time grid.
+
+## Does the other receiver preserve the sign in the two witnessed overlaps?
+
+Post hoc diagnostic, 21 December 2026. We know the six matched
+windows, the two overlapping row pairs on sw091a and the aggregate
+score on A. We have not scored the same click ordinals on sw091b.
+Use only those six zero-origin windows with opposite focal credits
+from the S19A test. Keep the exact click ordinals selected on A.
+Use the corresponding ordinal times on B without a new grid, a
+clock fit, time stretching or pooling. Recheck equal counts and
+all gap matches within 1 ms. Compute observed and rotation means
+per view, report both separately. Ask whether the two overlapping
+examples on A both still overlap and both have strictly shorter
+maxima than the rotation mean on **both** receivers. One tie, loss
+or missing overlap defeats this consistency claim. Show the other
+four pairs for reference. No new animals, no population inference.
