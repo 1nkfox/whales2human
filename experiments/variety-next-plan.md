@@ -97,3 +97,24 @@ S06/ tag files, S19A CSV with original name directly in D).
 ```sh
 python3 -I experiments/variety_next.py "$D" --details
 ```
+
+## After the first score (452ea6c9)
+
+Four switches among 51 development turns missed the five-switch floor.
+Gain +.00185642 became −.00003285 without the single scored 106a turn.
+Tweak contributed zero turns. The 14 later turns were all repeats.
+These checks on development only cannot rescue that result.
+
+- Can the same update using B's own variety, already in the baseline,
+  match A's gain? Substitute B's R2 − 1 (singleton zero) throughout the
+  centered offset, keeping the strata by A's last switch, baseline,
+  cases and date weights fixed. Check leverage by refitting without
+  106a wherever both training classes remain. If a fold cannot fit,
+  report that gap instead of averaging the rest.
+- Enumerate every distinct rotation of the one variable development
+  block. Count how many true switches could change forecasts. Audit
+  the influential turn's nine calls against sw106b (equal count and
+  every gap within 2 ms) and check S19A guy_coda_type versus S01
+  CodaType on the switch endpoints. Previous work (#297) found
+  no anchor on this tag pair. Check previous B types and competing
+  marks directly. These are diagnosis and attribution checks only.
