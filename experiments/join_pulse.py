@@ -1,0 +1,244 @@
+"""T-1000. Conditional timing of a return under uncertain opening marks."""
+import argparse
+import csv
+import hashlib
+import itertools
+import math
+import random
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from decimal import Decimal
+from pathlib import Path
+from statistics import fmean
+
+S19A = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
+DEV = "106a 114b 119b 061b 078a 085a 090b".split()
+LATER = "091b 097a 100b 115b 133a 134a 103a".split()
+S = 10**9
+MS = S // 1000
+SEED = 548914
+
+
+@dataclass(frozen=True)
+class Call:
+    line: int
+    tag: str
+    rec: str
+    role: str
+    focal: str
+    clicks: tuple
+    end: int
+    complete: bool
+
+    @property
+    def start(self):
+        return self.clicks[0]
+
+
+def read(root):
+    data = (root / "retag.csv").read_bytes()
+    if hashlib.sha256(data).hexdigest() != S19A:
+        raise ValueError("Unexpected S19A retag.csv")
+    return list(csv.DictReader(data.decode("utf-8-sig").splitlines()))
+
+
+def inventory(rows):
+    calls, unsafe = [], set()
+    by_day = defaultdict(list)
+    for i, r in enumerate(rows, 2):
+        tag, n = r["Tag"][2:], int(r["nClicks"])
+        gaps = [Decimal(r[f"ICI{k}"] or "0") for k in range(1, min(n, 41))]
+        start = Decimal(r["TsTo"])
+        clicks = tuple(round(t * S) for t in itertools.accumulate(gaps, initial=start))
+        complete = n == len(clicks) and n >= 2 and min(gaps) > 0
+        end = clicks[-1] if complete else max(*clicks, round((start + Decimal(r["Duration"])) * S))
+        a = Call(i, tag, r["REC"], r["Whale"], r["Focal"], clicks, end, complete)
+        calls.append(a)
+        if not complete or not a.role or a.focal not in ("1.0", "0.0"):
+            unsafe.add(i)
+        for b, other in by_day[tag[:3], n]:
+            if b.tag != tag and "1.0" in (a.focal, b.focal) and all(
+                abs(g - h) <= Decimal(".002") for g, h in zip(gaps, other)
+            ):
+                unsafe.update((i, b.line))
+        by_day[tag[:3], n].append((a, gaps))
+    return calls, unsafe
+
+
+@dataclass(frozen=True)
+class Pause:
+    previous: int
+    line: int
+    origin: int
+    first: int
+    second: int
+    distance: float
+    activity: tuple
+
+
+def blocks(rows, unsafe, why):
+    """Yield A start times and B risk sets, keeping the two timing options paired."""
+    recs = defaultdict(list)
+    danger = [r for r in rows if r.line in unsafe]
+    marks = sorted(t for r in rows if r.focal == "1.0" for t in r.clicks)
+    for r in rows:
+        recs[r.rec].append(r)
+    for rec in recs.values():
+        parts = []
+        for r in sorted(rec, key=lambda c: (c.start, c.line)):
+            if not parts or r.start - parts[-1][-1].start > 30*S:
+                parts.append([])
+            parts[-1].append(r)
+        for part in parts:
+            safe = [r for r in part if r.line not in unsafe]
+            starts = [r.start for r in safe if r.focal == "1.0"]
+            last, voices = {}, defaultdict(list)
+            for b in part:
+                if b.focal != "0.0":
+                    continue
+                a = last.get(b.role)
+                last[b.role] = b
+                if a is None:
+                    why["first in block"] += 1
+                elif not (a.complete and b.complete):
+                    why["incomplete"] += 1
+                elif b.start <= a.end:
+                    why["overlap"] += 1
+                elif b.clicks[1] - a.end > 30*S:
+                    why["long"] += 1
+                elif any(r.start <= b.clicks[1] and a.start <= r.end for r in danger):
+                    why["unsafe"] += 1
+                else:
+                    recent = [r for r in safe if a.start - 10*S <= r.start < a.start]
+                    history = (any(r.role == b.role for r in recent),
+                               any(r.focal == "1.0" for r in recent))
+                    dist = min((abs(t - b.start) for t in marks), default=math.inf)
+                    voices[b.role].append(Pause(a.line, b.line, a.end, b.start - a.end,
+                                                b.clicks[1] - a.end, dist, history))
+                    why["scored"] += 1
+            if voices:
+                yield (part[0].start, max(r.end for r in part), starts, list(voices.values()))
+
+
+def cue(starts, origin, d, mode):
+    t = origin + d
+    if mode == "future":
+        return bisect_right(starts, t) < bisect_right(starts, t + S)
+    lo = max(origin + 1, t - S)
+    hi = t - 200*MS if mode == "lead" else t - 1
+    return bisect_left(starts, lo) < bisect_right(starts, hi)
+
+
+def score(group, starts, moved=(), mode="past", cases=None):
+    """Conditional log gain. A longer pause can contribute to several denominators."""
+    waits = [b.second if b.line in moved else b.first for b in group]
+    total = 0.
+    for b, d in zip(group, waits):
+        risk = [p for p, w in zip(group, waits) if w >= d]
+        hits = sum(cue(starts, p.origin, d, mode) for p in risk)
+        observed = cue(starts, b.origin, d, mode)
+        gain = math.log(2 if observed else 1) - math.log1p(hits / len(risk))
+        if cases is not None:
+            cases.append((b, int(observed), hits, len(risk), gain))
+        total += gain
+    return total
+
+
+def extreme(group, starts, width):
+    ids = [b.line for b in group if b.distance <= width * MS]
+    if len(ids) > 16:
+        raise ValueError("Use the plan's termwise bound for a larger panel")
+    choices = (set(itertools.compress(ids, bits))
+               for bits in itertools.product((0, 1), repeat=len(ids)))
+    values = [(score(group, starts, move), sorted(move)) for move in choices]
+    return min(values), max(values)
+
+def analyze(tag, rows, unsafe, rng, show):
+    why, sums, cases = Counter(), Counter(), []
+    panel = list(blocks(rows, unsafe, why))
+    print(tag, "calls", len(rows), "declared positions available", sum(len(r.clicks) for r in rows),
+          "unsafe", sum(r.line in unsafe for r in rows), "REC", len({r.rec for r in rows}),
+          "blocks scored", len(panel), "B outcomes", dict(why))
+    if not panel:
+        return None
+    for _, _, starts, voices in panel:
+        for group in voices:
+            sums["gain"] += score(group, starts, cases=cases)
+            for mode in ("lead", "future"):
+                sums[mode] += score(group, starts, mode=mode)
+            sums["named"] += score(group, starts, {43, 141})
+            strata = defaultdict(list)
+            for b in group:
+                strata[b.activity].append(b)
+            sums["activity"] += sum(score(v, starts) for v in strata.values())
+            for width in (15, 30):
+                low, high = extreme(group, starts, width)
+                sums[f"min{width}"] += low[0]
+                sums[f"max{width}"] += high[0]
+                if show and low[0] != high[0]:
+                    print("bounds", tag, width, group[0].line, "move for min/max", low, high)
+    if show:
+        print("case tag prior next B1_ms B2_ms nearest_A_ms cue hits risk gain")
+        for b, y, h, k, g in cases:
+            print("case", tag, b.previous, b.line, b.first/MS, b.second/MS, b.distance/MS,
+                  y, h, k, f"{g:.10f}")
+    n = len(cases)
+    changed = sum(0 < h < k for _, _, h, k, _ in cases)
+    won = sum(y and h < k for _, y, h, k, _ in cases)
+    observed = sum(y for _, y, *_ in cases)
+    expected = sum(h/k for _, _, h, k, _ in cases)
+    sums["base"] = sum(math.log(k) for _, _, _, k, _ in cases)
+    sums["with"] = sums["base"] - sums["gain"]
+    scores = {key: v/n for key, v in sums.items()}
+    print(" ", tag, "n O E win loss", n, observed, round(expected, 5), won, changed - won,
+          "near 15/30", *(sum(b.distance <= w*MS for b, *_ in cases) for w in (15, 30)),
+          "scores", {k: round(v, 7) for k, v in scores.items()})
+    shifted = []
+    for _ in range(999):
+        total = 0.
+        for left, right, starts, voices in panel:
+            shift = rng.randrange(right - left)
+            rot = sorted(left + (s - left + shift) % (right - left) for s in starts)
+            total += sum(score(v, rot) for v in voices)
+        shifted.append(total/n)
+    return scores, shifted, changed
+
+
+def report(tags, calls, unsafe, show):
+    rng, result = random.Random(SEED), {}
+    for tag in tags:
+        r = analyze(tag, [a for a in calls if a.tag == tag], unsafe, rng, show)
+        if r is not None:
+            result[tag] = r
+    values = [r[0] for r in result.values()]
+    means = {k: fmean(row[k] for row in values) for k in values[0]}
+    print("Equal dates", {k: round(v, 7) for k, v in means.items()})
+    print("Dates varying, changed", sum(r[2] > 0 for r in result.values()),
+          sum(r[2] for r in result.values()))
+    print("Omit date: nominal, minimum 15 ms")
+    for tag in result:
+        print(tag, *(round(fmean(v[k] for t, (v, _, _) in result.items() if t != tag), 7)
+                     for k in ("gain", "min15")))
+    rotations = [fmean(x) for x in zip(*(r[1] for r in result.values()))]
+    print("Shifts at least nominal / 999", sum(x >= means["gain"] for x in rotations),
+          "mean", round(fmean(rotations), 7))
+    for k in ("gain", "min15"):
+        rng = random.Random(SEED)
+        boot = sorted(fmean(row[k] for row in rng.choices(values, k=len(values)))
+                      for _ in range(10000))
+        print(k, "bootstrap 95%", round(boot[249], 7), round(boot[9749], 7))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--panel", choices=("dev", "later", "both"), default="both")
+    args = parser.parse_args()
+    calls, unsafe = inventory(read(args.root))
+    print("S19A calls", len(calls), "unsafe", len(unsafe))
+    if args.panel != "later":
+        report(DEV, calls, unsafe, args.cases)
+    if args.panel != "dev":
+        report(LATER, calls, unsafe, args.cases)
