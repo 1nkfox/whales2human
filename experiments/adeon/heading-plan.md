@@ -76,3 +76,16 @@ Whales in different recordings may be the same animal. Only part 1, within one r
   new lander of a site recorded side by side for days: until 2019-11-16 at BLE, 10-26 at SAV, 10-24 at WIL, 10-23 at HAT. Those test dates hold whales already in the
   development data, so they are not independent. They are now dropped (`START` in [`neighbours.py`](neighbours.py)). The heaviest date of BLE AMAR705,
   2019-10-31, was one of them. The earlier result, with these dates, is kept in the report.
+
+## A second question, frozen on 2026-12-21 for the four unread deployments
+
+Rival: the group set off in some direction long ago, and every whale just keeps going. Then the course of the group in **earlier** recordings should
+make the present neighbours useless. [`earlier.py`](earlier.py) adds that course (same site, up to 1.5 h before) to the forecast. Its coefficients come from 2018-2019 only.
+
+- **Prediction for HAT AMAR378, JAX AMAR495, VAC AMAR510 and CHB AMAR706:** the partial correlation of the neighbours' movement with a whale's next two minutes, given its own
+  movement and the earlier course, is above 0. It fails if the 95% interval includes 0. Fewer than 100 forecasts or 10 station-days is no verdict.
+- **State of the data:** at this commit these four have hours selected by click counts, and part of the click tables of JAX. No bearing, track or movement exists.
+- **Already seen**, so exploratory: 2018-2019 gives +0.147 (0.065 to 0.244). BLE AMAR705, SAV AMAR679 and WIL AMAR532 give +0.183 (0.068 to 0.281).
+- **A trap I fell into first.** A window of 1.5 h before *and after* the forecast made the neighbours look useless in 2019-2020. The later recordings contain the same whale
+  after its move. Only earlier recordings are fair.
+
