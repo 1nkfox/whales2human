@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Neighbour clicks
+
+[Neighbour clicks](../theories/failed/neighbour-clicks.md) needs Python 3.11, numpy, scipy, numba and soundfile. Tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take two minutes.
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+mkdir -p "$D"
+python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # also sav/adeon_sav_amar679... and wil/adeon_wil_amar532...
+python3 scan.py screen "$D/ble705"
+python3 scan.py detect "$D/ble705"
+python3 scan.py track "$D/ble705" "$D/ble705.pkl"
+python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl --inject
+```
+
+Expect 108,238 forecasts from 1,656 ordered pairs, chi² 5.3 on 10 for clicks heard and 417 pauses against 417.8. The shifted values for pace vary in the fourth decimal between runs. With `--inject` chi² is 935 and the pause ratio 1.321.
