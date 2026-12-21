@@ -4233,17 +4233,24 @@ depth separations. No manual steps.
 ## Two-tag arrival labels
 
 [Page](../theories/current/two-tag-labels.md) · [plan and attempts](two-tag-labels-plan.md) ·
-[script](two_tag_labels.py) · [link recount](two_tag_recount.py). Same
-`$D/S04` folder and Python environment as
-[Caller from tag audio](#caller-from-tag-audio); the scoring stage also
-reads the `views.csv` that `caller_audio.py --out "$O"` writes (keep
-both outside the checkout).
+[script](two_tag_labels.py) · [link recount](two_tag_recount.py). Download
+the 30 [S04](../SOURCES.md#s04-may-recordings) FLACs and 30 first-sheet
+worksheets listed in the manifests below from the
+[audio](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE)
+and [worksheet](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+folders into `$D/S04` (the analysis reads the 21 sw140 clips and the
+worksheets of a15, a16, b19 and b21); the script checks them against
+[may-audio.sha256](may-audio.sha256), [sensor-shape.sha256](sensor-shape.sha256)
+and [inputs.sha256](inputs.sha256). Python 3.10 with NumPy 2.2.6,
+SciPy 1.15.3, soundfile 0.14.0 and xlrd 2.0.2 in a virtual environment.
 
 ```sh
+P=.venv/bin/python
 "$P" -I experiments/two_tag_labels.py --self-test
 "$P" -I experiments/two_tag_labels.py --s04 "$D/S04" --stage inventory
 "$P" -I experiments/two_tag_labels.py --s04 "$D/S04" --stage score --views "$O/views.csv"
 "$P" -I experiments/two_tag_recount.py "$D/S04"
+"$P" -I experiments/two_tag_labels.py --s04 "$D/S04" --stage recheck --skip-verify
 ```
 
 The self-test prints drift `29.3 ppm` (true 30) and sides `50/50`. The
@@ -4258,8 +4265,22 @@ window (inconclusive); S2 `1/4` and `0/2` loud trains on the other side;
 S3 tool balanced accuracy `0.333` abstaining and `0.533` forced; K1
 decoys keep 56–117 of 921 and 0–20 of 414 pairs; K3 sides `0/27` and
 `21/0`; then the per-view listing with row locators and the offset-free
-contrasts. The recount links 9 and 13 calls and prints, for credited A
-only against B only within 10 s, `expected 1, reversed 0, unresolved 1`
-for a15/b19 and `expected 2, reversed 2, unresolved 0` for a16/b21.
+contrasts. Its full output has SHA-256 `ae2d7def6917503c…` (prefix).
+The recount links 9 and 13 calls and prints, for credited A only
+against B only within 10 s, `expected 1, reversed 0, unresolved 1` for
+a15/b19 and `expected 2, reversed 2, unresolved 0` for a16/b21 (output
+SHA-256 prefix `1f01f2b424d05da2`). The post hoc recheck matches the 16
+best-scoring a/b clip pairs at their best lag: 921 and 414 for the two
+overlaps, 5–149 for the other 14 (a16/b27 `149`, and `107`–`149` at its
+K1 shifts), with the K1 shifts on each.
 `--out DIR` writes per-click and per-unit tables; keep them outside the
 checkout. No manual steps.
+
+S2 on annotated views and S3 read per-view features (`f1`, `f2`, `f3`,
+table IPI, tool probability) from the `views.csv` written by
+`caller_audio.py --out "$O"` in
+[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT).
+That is the only input from another analysis: the S3 level-only model
+uses `fit_logistic` and `predict` copied into this script. Without
+`--views` the score stage runs everything else unchanged and prints that
+these two tables were skipped.
