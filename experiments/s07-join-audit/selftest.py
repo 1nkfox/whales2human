@@ -3,7 +3,8 @@
 usage: python3 -I selftest.py
 A coda cropped by the rule under test (first click at 0.5 s) must be supported at
 the anchor and its crop edges must rank high; the same clicks moved 200 ms later
-must lose both. Also checks the WAV reader, the chain rebuild and Wilson bounds.
+must lose both. Also checks the WAV reader, the chain rebuild, the one-sample
+length tolerance of map_check.py and Wilson bounds.
 """
 import os
 import sys
@@ -15,7 +16,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import PAD, clip_detections, pattern, read_pcm, read_wav, wilson
 from edge_rank import one as edge_one
-from map_check import chain
+from map_check import TOL, candidates, chain
 from score import anchored, free
 
 FS = 48000
@@ -64,6 +65,10 @@ def main():
         assert edge["start_rank"] < 0.9 and edge["end_rank"] < 0.9, edge
     ch = chain([1, 2, 3, 4], {1: [10, 50], 2: [11], 3: [5, 12], 4: [13, 3]})
     assert ch == {1: 10, 2: 11, 3: 12, 4: 13}, ch
+    # Length rule: one sample (25 us) at 48 kHz, not the first version's 0.6 ms (~30 samples).
+    assert TOL == 0.000025 and TOL < 1.25 / FS, TOL
+    cand = candidates({1: 0.5, 2: 0.5 + 1 / FS, 3: 0.5 + 30 / FS, 4: 0.5 - 30 / FS}, {10: 0.5, 11: 0.7})
+    assert cand == {1: [10], 2: [10], 3: [], 4: []}, cand
     lo, hi = wilson(0, 21)
     assert lo == 0 and abs(hi - 0.1546) < 1e-3
     lo, hi = wilson(1, 695)

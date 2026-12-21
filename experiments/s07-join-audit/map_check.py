@@ -2,8 +2,10 @@
 
 usage: python3 -I map_check.py D [join.csv]
   1. Every mapped clip's length minus 1 s equals its row's Duration (crop rule
-     coda + 0.5 s each side) within 0.6 ms.
-  2. Rebuild the map from lengths and order alone: candidate rows within 0.6 ms,
+     coda + 0.5 s each side) within 25 µs (about one sample). Exits with an
+     error if any pair's frames differ from (Duration + 1 s) x rate by more than
+     one sample.
+  2. Rebuild the map from lengths and order alone: candidate rows within 25 µs,
      then the longest chain in which clip number and row both increase
      (patience method), and compare it with the committed map.
   3. Optional: Zer0dot's inferred links (S207R join.csv; its codaNUM column is
@@ -19,7 +21,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ORDER, block, check_zer0dot, inputs, inventory, load_dc, load_map
 
-TOL = 0.0006
+TOL = 0.000025  # one sample at 44.1 and 48 kHz (a first version used 0.6 ms, about 30 samples)
 
 
 def chain(clips, cand):
@@ -42,11 +44,27 @@ def chain(clips, cand):
     return out
 
 
+def candidates(lengths, durations):
+    """clip -> rows (sorted by Duration) whose Duration is within TOL of the
+    clip's length minus 1 s. lengths: clip -> s, durations: row -> s."""
+    durs = sorted((d, ln) for ln, d in durations.items())
+    keys = [d for d, _ in durs]
+    return {c: [durs[k][1] for k in range(bisect.bisect_left(keys, x - TOL),
+                                          bisect.bisect_right(keys, x + TOL))]
+            for c, x in sorted(lengths.items())}
+
+
 def main():
     S07, DCF = inputs(sys.argv[1])
     dc, inv, jm = load_dc(DCF), inventory(S07), load_map()
     length = {c: inv[c][2] / inv[c][0] - 1.0 for c in inv}
     print(f"map under test: {len(jm)} clips")
+    off = {c: abs(inv[c][2] - (dc[jm[c]]["dur"] + 1.0) * inv[c][0]) for c in jm}
+    bad = sorted(c for c in jm if off[c] > 1.0 + 1e-6)  # 1e-6: float rounding only
+    print(f"|frames - (Duration + 1 s) x rate| max {max(off.values()):.2f} samples; "
+          f"more than one sample: {len(bad)}")
+    if bad:
+        raise SystemExit(f"pairs off by more than one sample: {bad}")
     by = defaultdict(list)
     for c in sorted(jm):
         by[block(c, inv)].append(c)
@@ -57,14 +75,11 @@ def main():
         down = sum(jm[b2] < jm[a] for a, b2 in zip(cs, cs[1:]))
         dates = sorted({dc[jm[c]]["date"] for c in cs})
         print(f"{b:13s} clips {len(cs):4d} ({cs[0]}-{cs[-1]}) lines {jm[cs[0]]}-{jm[cs[-1]]} | "
-              f"|length-1 s - Duration| max {max(res):.3f} ms, within 0.6 ms {sum(r <= 0.6 for r in res)}/{len(cs)} | "
+              f"|length-1 s - Duration| max {max(res):.3f} ms, within 25 us {sum(r <= 0.025 for r in res)}/{len(cs)} | "
               f"next clip = next row {steps[True]}/{steps[True] + steps[False]}, row decreases {down} | "
               f"{len(dates)} dates {dates[0]}..{dates[-1]}")
 
-    durs = sorted((r["dur"], ln) for ln, r in dc.items())
-    keys = [d for d, _ in durs]
-    cand = {c: [durs[k][1] for k in range(bisect.bisect_left(keys, length[c] - TOL),
-                                           bisect.bisect_right(keys, length[c] + TOL))] for c in sorted(inv)}
+    cand = candidates(length, {ln: r["dur"] for ln, r in dc.items()})
     ch = chain(sorted(inv), cand)
     same = sum(ch.get(c) == jm[c] for c in jm)
     extra = sorted(c for c in ch if c not in jm)
