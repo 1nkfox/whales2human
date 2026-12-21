@@ -139,16 +139,22 @@ class Tag(list):
         return self[bisect.bisect_left(self.starts, lo):bisect.bisect_left(self.starts, hi)]
 
 
-def evaluate(x, tag, flagged):
-    """(reason, None) or ("retained", case dict) for one wearer row."""
+def evaluate(x, tag, flagged, lookback=None):
+    """(reason, None) or ("retained", case dict) for one wearer row.
+
+    Step 3 follows the plan text: any wearer row that started before t0
+    (no time limit) whose last click is after t0 or unknown. `lookback`
+    = 120 reproduces the first run, which only checked rows started in
+    [t0 - 120, t0); it is kept as a labelled sensitivity analysis."""
     if x["clan"] != "EC1":
         return "not EC1 tag", None
     if x["line"] in flagged:
         return "duplicate in target", None
     t0 = x["start"]
     earlier = [r for r in tag.started(t0 - HIST, t0) if r is not x]
-    for w in earlier:
-        if w["focal"] == 1 and (w["end"] is None or w["end"] > t0):
+    before = tag.started(t0 - lookback, t0) if lookback else tag[:bisect.bisect_left(tag.starts, t0)]
+    for w in before:
+        if w is not x and w["focal"] == 1 and (w["end"] is None or w["end"] > t0):
             return "wearer already calling", None
     own = [w for w in earlier if w["focal"] == 1 and w["end"] is not None
            and t0 - WIN <= w["end"] <= t0]
@@ -171,7 +177,7 @@ def evaluate(x, tag, flagged):
     return "retained", case
 
 
-def select(rows, flagged):
+def select(rows, flagged, lookback=None):
     tags = defaultdict(list)
     for r in rows:
         tags[r["tag"]].append(r)
@@ -182,7 +188,7 @@ def select(rows, flagged):
         for x in tags[t]:
             if x["focal"] != 1:
                 continue
-            reason, case = evaluate(x, tags[t], flagged)
+            reason, case = evaluate(x, tags[t], flagged, lookback)
             table[t][reason] += 1
             if case:
                 cases.append(case)
@@ -407,6 +413,10 @@ def self_test():
     # an unknown-end wearer row counts as already calling
     unkw = make_row(10, "t", 41, ["0.1"] * 40, "5", W, "1")
     assert evaluate(tgt, setup([own, unkw, tgt]), set())[0] == "wearer already calling"
+    # plan rule has no time limit; the 120 s sensitivity ignores older rows
+    old = make_row(12, "t", 41, ["0.1"] * 40, "-500", W, "1")
+    assert evaluate(tgt, setup([old, own, tgt]), set())[0] == "wearer already calling"
+    assert evaluate(tgt, setup([old, own, tgt]), set(), 120)[0] == "retained"
     # own coda must end in the window
     far = make_row(1, "t", 5, ["0.2"] * 4, "-45", W, "1", IDENTITY)       # ends -44.2
     assert evaluate(tgt, setup([far, tgt]), set())[0] == "no recent own coda"
@@ -454,23 +464,11 @@ def self_test():
 
 # ---------------------------------------------------------------- main
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("root", nargs="?")
-    ap.add_argument("--test", action="store_true")
-    ap.add_argument("--cases")
-    args = ap.parse_args()
-    if args.test:
-        self_test()
-    if not args.root:
-        return
-    rows, tagdate, tagclan = load(Path(args.root), manifest())
-    flagged = flag_duplicates(rows)
-    table, cases = select(rows, flagged)
-    _, nodup = select(rows, set())
+def report(rows, flagged, tagdate, tagclan, lookback):
+    table, cases = select(rows, flagged, lookback)
+    _, nodup = select(rows, set(), lookback)
     kept = {c["line"] for c in cases}
     removed = [c for c in nodup if c["line"] not in kept]
-    print(f"Rows {len(rows)}; duplicate-flagged rows {len(flagged)}")
     print("\nCandidates (wearer rows) by tag and first failing reason")
     print("tag     date       clan | " + " | ".join(REASONS) + " | total")
     total = Counter()
@@ -533,7 +531,32 @@ def main():
     print(f"Reverse (odds /1.5 per voice planted): supported in {rs} of {POWER_REPS}")
     refuted = pw >= 0.8 and (g["b_all"] <= 0 or g["gain"] <= 0 or g["p"] > 0.05)
     verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
+    return verdict, cases
+
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", nargs="?")
+    ap.add_argument("--test", action="store_true")
+    ap.add_argument("--cases")
+    args = ap.parse_args()
+    if args.test:
+        self_test()
+    if not args.root:
+        return
+    rows, tagdate, tagclan = load(Path(args.root), manifest())
+    flagged = flag_duplicates(rows)
+    print(f"Rows {len(rows)}; duplicate-flagged rows {len(flagged)}")
+    unk = [r for r in rows if r["focal"] == 1 and r["end"] is None]
+    print("Wearer rows with unknown end (tag, file line, start s, clicks): "
+          + "; ".join(f"{r['tag']} {r['line']} {float(r['start']):.1f} {r['n']}" for r in unk))
+    print("\n=== Primary analysis (plan step 3 as written: no time limit) ===")
+    verdict, cases = report(rows, flagged, tagdate, tagclan, None)
     print(f"\nVerdict: {verdict}")
+    print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
+    sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
+    print(f"\nSensitivity verdict: {sverdict}")
     if args.cases:
         with open(args.cases, "w", newline="") as f:
             w = csv.writer(f, delimiter="\t", lineterminator="\n")
