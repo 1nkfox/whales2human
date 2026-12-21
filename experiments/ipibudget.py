@@ -181,6 +181,38 @@ def disjoint(rows, details, audit=False):
     print("disjoint omit min", fmt(omit.min(axis=0)), "max", fmt(omit.max(axis=0)))
 
 
+def paired_reference(rows, details):
+    """Review by @artkruglov. Score each grid and block on their shared complement."""
+    ix = np.arange(128)
+    grids = ix.reshape(16, 8).T
+    blocks = ix.reshape(8, 16)
+    refs = np.array([[np.setdiff1d(ix, np.union1d(g, b)) for b in blocks] for g in grids])
+    assert refs.shape == (8, 8, 98)
+    days = defaultdict(list)
+    for day, x in rows:
+        phase = x[:128, 1]
+        target = np.quantile(phase[refs], Q, axis=-1)  # quantile, grid, block
+        g = np.quantile(phase[grids], Q, axis=-1)[:, :, None]
+        b = np.quantile(phase[blocks], Q, axis=-1)[:, None, :]
+        days[day].append([abs(g - target).mean(), abs(b - target).mean()])
+    dates = sorted(days)
+    scores = np.array([np.mean(days[d], axis=0) for d in dates])
+    if details:
+        for d, pair in zip(dates, scores):
+            print("reference98 date", d, fmt(pair))
+    grid, block = scores.mean(axis=0)
+    gains = scores[:, 1] - scores[:, 0]
+    worst = gains.argmin()
+    print("reference98 files dates", len(rows), len(dates),
+          "grid block reduction", fmt([grid, block, 1 - grid/block]),
+          "grid wins", (gains > 0).sum())
+    print("reference98 worst", dates[worst], fmt(scores[worst]))
+    if len(dates) > 1:
+        left = scores.sum(axis=0) - scores
+        reductions = 1 - left[:, 0]/left[:, 1]
+        print("reference98 omit range", fmt([reductions.min(), reductions.max()]))
+
+
 def main():
     data, details = load()
     names = Counter(k[-1] for k in data)
@@ -228,6 +260,7 @@ def main():
                 panel(rows, True, details)
                 disjoint(rows, details)
                 disjoint(draws[key], details, audit=True)
+                paired_reference(rows, details)
 
 
 if __name__ == "__main__":

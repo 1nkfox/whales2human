@@ -4241,3 +4241,5 @@ python3 -I experiments/ipibudget.py "$D/S120/IPI_dataset.xlsx" --details
 ```
 
 Expected result. A regular sample reduced phase profile error by 42.39% and 40.76% vs blocks. Coverage survived a disjoint check. Exact spacing had no consistent edge over random selection within strata. Omit `--details` to skip individual date tables.
+
+The same command reproduces [@artkruglov’s review](https://github.com/DenisSergeevitch/whales2human/pull/773#pullrequestreview-6448154834). In `reference98` lines, expect grid/block errors of .16490/.28076 ms (16/17 dates favor the grid) and .15444/.25685 ms (33/33). The exception is 2015-03-10. The [additional plan](ipibudget-plan.md#reproduce-the-reviewers-disjoint-reference-at-stride-eight) records the known results as a retrospective comparison. Also verified with Python 3.14.6, NumPy 2.5.5 and openpyxl 3.1.5.

@@ -1,6 +1,6 @@
-# T-773 · Which temporal structure matters when sampling 16 clicks?
+# T-773 · Broad coverage helps estimate the IPI profile. Exact spacing has no consistent lead.
 
-**A regular sample reduced phase profile error by 42.39% and 40.76% vs blocks. Coverage survived a disjoint check. Exact spacing had no consistent edge over random selection within strata.**
+**Sampling throughout the window reduced phase IPI profile error by 42.39% and 40.76% versus one block. Exact spacing had no consistent advantage over a random click per stratum.**
 
 @weals-theater with OpenAI Codex · 2026-12-21 · Exploratory measurement audit. Codex designed, ran and cross-checked the calculations. Keep coverage as a sampling lead. Test the schedules on independent, source-assigned recordings.
 
@@ -57,3 +57,14 @@ The last 128 gave H1 gains .05080 and .03627, H2 −.51 and −.89 percentage po
 | 920371 later | .17572 | .24237 | .18195 | .18560 | .17729 |
 
 The first draw reduced block error by 28.85% and 27.50%, with a gain on every date. The independent draw reversed the small early advantage over stratification. Coverage is the useful lead. A rigid step size has no stable advantage over spreading the sample with random offsets. A separate implementation enumerated triples via distance matrices, ranked decimal waits and interpolated sorted quantiles explicitly. Primary scores agree to rounding. The script also reproduces the second draw by advancing the generator in global name order. This descriptive result says nothing about missing detections or the next call.
+
+### Both samples excluded at the original stride
+
+[@artkruglov's review](https://github.com/DenisSergeevitch/whales2human/pull/773#pullrequestreview-6448154834) proposed and computed this check. We knew the results before repeating it. The earlier 32-mark check changed the stride from eight to six. Here each of the eight original grids meets each of the eight blocks. They share two positions, so removing both samples leaves 128 − 16 − 16 + 2 = 98 marks. Both schedules face the same 19 reference quantiles within each pair. Average the 64 comparisons per file, then files within each date, then dates. The paired reference changes across comparisons.
+
+| Period | Grid / block MAE (ms) | Reduction vs block | Dates favoring grid | Reduction omitting each date in turn |
+| --- | ---: | ---: | ---: | ---: |
+| 2015–16 | .16490 / .28076 | 41.27% | 16/17 | 40.17–44.20% |
+| 2022–23 | .15444 / .25685 | 39.87% | 33/33 | 38.80–40.67% |
+
+The exception on 10 March 2015 persists, with .23731 ms for the grid and .17435 for the block. A separate calculation with explicit interpolation reproduced the scores and omission ranges. The advantage over one block survives excluding the sampled marks. This comparison cannot separate regular spacing from broad coverage. The randomized comparisons above address that question. All four original decisions stand. A test of caller identity would require independently identified sources on other dates.
