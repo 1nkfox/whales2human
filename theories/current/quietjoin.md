@@ -4,7 +4,14 @@ T-789 · [#789](https://github.com/DenisSergeevitch/whales2human/pull/789) · @w
 
 [Plan f3365b9](https://github.com/weals-theater/whales2human/commit/f3365b9c8e4179f3211035f5280ddcac32b9a8d5) · [Replay](../../experiments/README.md#longest-gaps-with-fixed-endpoints) · [Independent code](../../experiments/quietjoin_check.py)
 
-**Transfer update.** One further pair has [cross-tag support](#does-the-sign-survive-on-the-other-receiver) in six
+**New whole-coda search.** On the other date, 29 April 2014,
+[the SALLY and TBB overlap](#another-wearer-pair-gives-a-longer-maximum-on-both-receivers)
+has a longer maximum on both receivers. A 1.917 ms pulse discrepancy
+limits source confidence. [The WhAM search](#can-the-april-29-audio-be-located-in-wham)
+could not authenticate the recording. A further TBB and SAM example
+also goes in the opposite direction. No general reduction established.
+
+**Earlier fixed-window test.** One further pair has [cross-tag support](#does-the-sign-survive-on-the-other-receiver) in six
 windows. Both overlapping cases keep their sign on both receivers. The
 [14-date comparison](#does-the-reduction-transfer-to-dominica-codas)
 missed the 5% criterion. The [two May dates](#a-transfer-to-coda-recordings-off-dominica)
@@ -344,3 +351,162 @@ between receivers. This checks sensitivity to the second recording
 geometry. It adds no independent observations to the 14 dates,
 does not resolve the failed donor test and does not replicate the
 Mauritius sparring context.
+
+## Another wearer pair gives a longer maximum on both receivers
+
+**A second date supplies one counterexample under the annotation
+rule. Its source assignment is uncertain.** On 29 April 2014 the
+deployment labels are SALLY (sw119a, 6052) and TBB (sw119b, 5759).
+TBB also appears in the previously studied pair with SAM on
+1 April 2015. The new comparison adds one date to the two-receiver
+overlap check, within the already used Dominica archive. It cannot
+supply a new sparring encounter or two entirely different animals.
+
+### Search beyond two-second bins
+
+[Plan before the whole-coda search](https://github.com/weals-theater/whales2human/commit/2b5bf039e18765f6818d96afcd6f63dcd11dfd30)
+· [Commands](../../experiments/README.md#t-789-whole-coda-search)
+· [Independent recount](../../experiments/quietjoin_pairs_check.py).
+
+On all 14 [S19A](../../SOURCES.md#s19a-retagged-deployment) dates
+we allowed any explicitly nonfocal local role, searched both directions
+and kept complete codas of three or more clicks. A link is one coda
+on two tags. A reciprocal pair requires two links, with a different
+wearer credited for each coda. We used the [T-297](pair-range.md)
+clock screen. Equal counts and every interval within 2 ms identify
+candidate copies. The unique most common whole-second clock offset
+needs at least five matches. Require unique links within 1.5 s of
+that offset. The control offsets 30 s away gave no links.
+
+Of 3,933 rows with 22,365 declared marks, 3,919 had complete
+positive intervals and at least three clicks. Five of ten same-day
+tag combinations met the clock requirement. Of 368 candidate links,
+329 lay in a qualifying offset band and all 329 were unique. The
+focal screen rejected 167 links, other wearer claims removed four
+and competing marks within 2 ms removed 20 more. Of 138 retained
+directed links, 85 credited the first tag and 53 the second.
+
+| Tags | Unique links | Close pairs | Overlap on both | Reciprocal overlaps before quality checks | Kept |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 078a/c | 9 | 1 | 1 | 0 | 0 |
+| 090a/b | 176 | 27 | 22 | 0 | 0 |
+| 091a/b | 60 | 15 | 4 | 4 | 3 |
+| 119a/b | 75 | 4 | 2 | 1 | 1 |
+| 133a/b | 9 | 0 | 0 | 0 | 0 |
+| Total | 329 | 47 | 29 | 5 | 4 |
+
+Close starts fall within 2 s on either receiver in one recording
+per view. Of those 47 pairs, 19 had reciprocal labels before
+quality checks. The five with spans overlapping on both receivers
+include 091a rows 2630/2631 and 091b 2721/2722, lost to competing
+marks. The remaining four have distinct wearer IDs, no third
+annotated row touching the combined span and at most 2 s of marks
+on each receiver. No retained pair reuses a call. Missing annotations
+and unobserved echoes are still possible.
+
+### Four whole-coda comparisons
+
+Rows count the header. Columns give observed maximum and mean of
+all independent within-coda cyclic gap rotations in ms, separately
+on each receiver. Each receiver uses its own clock.
+
+| S19A rows on A | Rows on B, same order | A observed / mean | B observed / mean | Shorter on both |
+| --- | --- | ---: | ---: | --- |
+| 119a 3509/3510 | 119b 3604/3605 | 350.411 / 333.015 | 350.417 / 332.686 | No |
+| 091a 2614/2615 | 091b 2705/2706 | 83.166 / 94.975 | 83.181 / 95.026 | Yes |
+| 091a 2675/2676 | 091b 2745/2746 | 73.466 / 72.353 | 74.029 / 72.631 | No |
+| 091a 2684/2685 | 091b 2754/2755 | 64.700 / 73.919 | 60.400 / 70.514 | Yes |
+
+On 119 the three-click coda falls entirely inside the second gap
+of the five-click coda. The longest gap is the first one, already
+over before the shorter coda begins. Four of eight rotations tie
+the observed maximum and four shorten it on each tag. This defeats
+the shorter-gap prediction for that marked pair. Only one additional
+date qualified against the planned minimum of three, so transfer
+remains **inconclusive**. Requiring four clicks and a gap match
+within 1 ms leaves 313 unique links and only the three 091 overlaps.
+
+The original two 091 overlaps keep their direction. The first now
+uses five plus five marks instead of five plus three. The additional
+091 pair also gives a longer maximum. The six original window
+comparisons above stay as scored. The other four nonoverlapping
+windows cannot qualify in this design.
+
+### How credible is the source assignment?
+
+Median interpulse intervals (IPI) in ms use at least three values
+between 1 and 10 ms per call. The order follows the row pairs above.
+
+| A rows | A medians | B medians | Within-tag contrast ≥0.10 ms, same sign on both |
+| --- | --- | --- | --- |
+| 3509/3510 | 2.833 / 3.317 | 2.917 / 5.233 | Yes |
+| 2614/2615 | 3.083 / 2.900 | 3.117 / 2.867 | Yes |
+| 2675/2676 | 2.925 / 3.000 | 3.033 / 3.067 | No |
+| 2684/2685 | 2.883 / 3.108 | 2.892 / 3.100 | Yes |
+
+The 119 three-click medians differ **between receivers by 1.917 ms**.
+The planned contrast within each recording passes even with that
+large disagreement. As a post hoc check the [T-81](two-tag-order.md)
+start-lag rule gives 400.3 vs 401.6 ms. The 1.3 ms difference falls
+below its 4.410 ms allowance. Only 091 rows 2684/2685 clear this
+additional rule. Echoes, sensor orientation or a spurious assignment
+remain possible. The 119 example challenges the timing pattern under
+the stated labels. It cannot confirm that those animals produced
+both series or heard one another.
+
+### What other records contribute
+
+- A separate decimal enumeration on S19A gave the same four pairs
+  and scores. A **post hoc** check of [Gero and DSWP's AllCodas,
+  S81A](../../SOURCES.md#s81a-april-annotations) recovered the same
+  four from 3,948 rows with catalogue IDs. Workbook rows
+  3527/3522 and 3617/3633 agree with S19A on the 119 roles, counts,
+  starts, intervals and IPI values at the tabulated precision.
+- [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues)
+  provides a coverage check. Of 3,840 rows on 13 dates, 3,826
+  qualified by length and intervals. Of 335 unique links, 30 pairs
+  overlap on both tags and four survive the role and quality checks.
+  Rows 3415/3416 and 3510/3511 describe the 119 case. These two
+  tables and S19A reuse the same recordings.
+- [Gubnitsky et al. S04](../../SOURCES.md#s04-may-recordings) supplied
+  847 rows with 4,939 marks in 30 sheets including three duplicate
+  views used only for this search. Two of 68 same-day cross-tag
+  clip combinations met the clock screen. The 22 unique links
+  yielded just one close reciprocal pair on 20 May 2018. Its marked
+  spans did not overlap, consistent with T-81. On 23 May the sample
+  has only one tag. This count does not establish absence of other
+  animals. We still need further dates with independently identified
+  sources, reliable pulse measurements and concurrent audio.
+
+## Can the April 29 audio be located in WhAM?
+
+After observing the pulse discrepancy we [registered an archive
+search](https://github.com/weals-theater/whales2human/commit/ba4b15de19da6ae46abdba2a3c785bb52449b99d).
+Using the [S07 WhAM clips](../../SOURCES.md#s07-wham-clips)
+and the [T-81 peak detector](../../experiments/two_tag_audio.py),
+we tried every detected peak on all 2,634 channels of 1,501 files
+as the first of eight marks reconstructed separately for each tag.
+We required distinct peaks in the same channel for all marks.
+
+**Neither complete pattern matched within 0.15 ms.** The five-click
+track alone matched 10 files for A and 12 for B. None of those
+hits came from the 438 channels at 120 kHz. Even a five-click
+match cannot authenticate the three-click track that needs checking.
+The known positive examples in clips 1258 and 1260 were recovered
+on both channels at this tolerance.
+
+| Files at 1 ms tolerance | Original | Reversed | Later call delayed 30 ms |
+| --- | ---: | ---: | ---: |
+| sw119a, 120 kHz | 6 | 3 | 5 |
+| sw119b, 120 kHz | 5 | 2 | 3 |
+| sw119a, all rates | 46 | 42 | 48 |
+| sw119b, all rates | 44 | 41 | 47 |
+
+At 0.15 ms neither decoy matched either eight-mark pattern.
+At 1 ms the controls also produce many candidate offsets. The
+archive lacks a verified tag and date link for this event. Missed
+peaks, channel selection, a cut through the event or annotations
+at a different point in a pulse could prevent retrieval. This
+search cannot decide whether the two source labels are right.
+We need the original two recordings around 2895.448 s on
+sw119a and 1025.2874 s on sw119b with their time references.

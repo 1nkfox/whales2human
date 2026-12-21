@@ -4341,3 +4341,48 @@ python3 -IB experiments/quietjoin_receiver_check.py RETAG.csv transfer.tsv
 Expect paired means of 211.556 / 216.316 ms on A and 213.204 /
 218.120 ms on B over six windows each. This verifies the ordinals
 and rotation sums conditional on the cross-tag matches.
+
+## T-789 whole-coda search
+
+[Plan](quietjoin_pairs_plan.md) · [Report](../theories/current/quietjoin.md#another-wearer-pair-gives-a-longer-maximum-on-both-receivers)
+
+Use Python 3.10+ with xlrd 2.0.2. Set A to the
+[S19A CSV](../SOURCES.md#s19a-retagged-deployment), B to the
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), M to a
+directory of all 30 [S04](../SOURCES.md#s04-may-recordings) XLS
+worksheets and W to [S81A](../SOURCES.md#s81a-april-annotations)
+Shane_Annotations.xlsx. Include the 27 first-sheet files from
+[launch](inputs.sha256) and sw140b clips 19, 21, 26 from
+[T-202](sensor-shape.sha256). No audio is needed for these counts.
+Use the original files unchanged. Both scripts verify their inputs.
+
+```sh
+python3 -IB experiments/quietjoin_pairs.py "$A" "$B" "$M"
+python3 -IB experiments/quietjoin_pairs_check.py "$A" "$W"
+```
+
+Expect 329, 335 and 22 unique links, with 4, 4 and 0 reciprocal
+overlaps surviving. S19A 3509/3510 and 3604/3605 give 350.411
+vs 333.015 and 350.417 vs 332.686 ms. The independent decimal
+calculation rebuilds the four S19A pairs and extends the search
+to the AllCodas sheet using cached values. It reads no formula
+as code. The two catalogues describe the same observations.
+
+## T-789 April 29 audio retrieval
+
+[Plan](quietjoin_audio_plan.md) · [Report](../theories/current/quietjoin.md#can-the-april-29-audio-be-located-in-wham).
+Reuse A and B from the preceding section. Follow the
+[WhAM instructions](../SOURCES.md#s07-wham-clips) for the original
+1.wav through 1501.wav in folder V. The existing reader verifies
+the ordered digest. Use Python 3.11+ with NumPy, SciPy and xlrd.
+
+```sh
+python3 -IB experiments/quietjoin_audio.py "$A" "$B" "$V"
+```
+
+Expect zero complete matches at 0.15 ms. At 1 ms the A and B
+patterns match 46 and 44 files across all rates. The two positive
+control clips give 2 and 2 candidate offsets for 1258, 11 and 7
+for 1260 at 0.15 ms. The code checks nearest-peak distances by
+intersecting inclusive integer sample ranges at each anchor.
+Both calculations share the detector.
