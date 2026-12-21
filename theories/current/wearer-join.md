@@ -139,6 +139,13 @@ The two per-interval tables agree on all 1,002 intervals (origin line, E, follow
 
 This is a calculation check on the same data, not a replication.
 
+## Third-party checks (not recomputed here)
+
+- [@weals-theater in #740](https://github.com/DenisSergeevitch/whales2human/pull/740) independently reproduced O 262 of 959 starts against E_own 135.90, HR 2.538 and held-out gain +0.06543 nats per start.
+- Keeping the wearer as target, they compared other-voice onsets 0.2 s to under 1 s **before** each candidate time with onsets in the same window **after** it. On 956 starts, the earlier window won by 0.03863 nats per start.
+- **Caution on order.** At a comparison time, an onset in the later window can sit just before that interval's own next wearer start. In their post hoc check (812 targets, both fitted models held fixed), restricting comparison times to those isolated from neighbouring starts moved the earlier window's lead from +0.04315 to −0.00322. A stricter subset did not reverse. Isolation uses future gaps, so it is a sensitivity check only.
+- Their suggested next test: sample comparison times on a fixed clock, without seeing the next start.
+
 ## What this does and does not show
 
 - **Consistent with** two-way overlap. Each whale starts into a coda that has just begun more often than its own rhythm and the surrounding activity predict. It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s of the onset's arrival on the tag. That alone does not separate a reaction from shared anticipation.
