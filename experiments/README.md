@@ -4901,3 +4901,25 @@ in order 5 s forward, reversed, 60 s forward, reversed. For row
 plotted depth and show raw and centered errors. Annotation rows
 refer to the original buzz table excluding its header. The recount
 shares the selected movement rows and the stated origin choices.
+
+### Travel time on the July overlap
+
+[T-300 results](../theories/failed/buzz-ffi.md#could-these-pulses-travel-between-the-whales-in-time)
+· [Initial plan](https://github.com/lazarevtill/whales2human/commit/6e2e431042282263eacb955b436369925f811513)
+· [Wider search](buzz-range-plan.md#the-5-s-screen-was-too-narrow).
+After the [pulse check](#pulse-checks-before-plotted-turns), keep
+the same environment, D and Q and add the [position table](../SOURCES.md#s300a-buzz-arrival-audit).
+
+```sh
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$D/masking.csv"
+"$P" -m experiments.buzz_range "$D/masking.csv" "$D/plots.pdf" "$Q/clall.txt" > "$D/travel.txt"
+grep -E '^(distance|horizontal|direct subtraction|least clock|recount|longest compatible)' "$D/travel.txt"
+```
+
+Expect 5,404 overlapping forward windows. Independent recount lines
+give endpoint allowance (km), lower clock correction (s) and number
+compatible. Expect 0, 20, 23. For the main enumeration each block
+indicates full minute vs annotated interval and reversal of B's
+gaps. Clock label −2 means the full ±2 s span. Last column gives
+the subset inside B's own buzz. Only aggregate distances leave
+the calculation. See the plan for assumptions and shared inputs.

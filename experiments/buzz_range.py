@@ -34,7 +34,7 @@ def audit(r, lower, upper):
                       sum(feasible <= 1), round(min(feasible), 4))
 
 
-def longer(a, b):
+def longer(a, b, extent):
     # A and B times are relative to 20:22:16.2 on the published clocks.
     # One-based S101B rows 2629 on A and 2483-2485 on B.
     own = [(-14.5, .6), (3.1, 27.3), (29.3, 55.)]
@@ -51,7 +51,7 @@ def longer(a, b):
             last = b[np.searchsorted(b, y)+19]
             inside = np.any([(y >= u) & (last <= v) for u, v in own], axis=0)
             for error in (0, 1, 3):
-                low, high = (18-2*error)/1.6, (18.2+2*error)/1.4
+                low, high = (18-2*error)/1.6, (extent+2*error)/1.4
                 for s, t in shifts:
                     ok = (upper+t >= low) & (lower+s <= high)
                     print("compatible", error, s, int(sum(ok)), int(sum(ok & inside)))
@@ -78,6 +78,42 @@ def nearby(m, start):
     print("horizontal bracket km", ranges.min(), ranges.max())
 
 
+def recount(a, b):
+    """Subtract the actual timestamps directly, independent of cumulative gap sums."""
+    a = a[(a >= 17.9) & (a <= 30.2)]
+    b = b[(b >= -43) & (b <= 91)]
+
+    def windows(v, k):
+        return np.array([v[j:j+k] for j in range(len(v)-k+1)
+                         if np.max(np.diff(v[j:j+k])) <= .100000001])
+
+    def intervals(k):
+        w = windows(b, k)
+        pairs = []
+        for train in windows(a, k):
+            delta = w-train
+            ok = ((abs(delta).max(axis=1) <= 60.002001) &
+                  (abs(np.diff(delta)).max(axis=1) <= .002001) &
+                  (delta.max(axis=1)-delta.min(axis=1) <= .004001))
+            if ok.any():
+                pairs.extend(zip(delta[ok].max(axis=1)-.002, delta[ok].min(axis=1)+.002))
+        return np.asarray(pairs).reshape((-1, 2))
+
+    lo, hi = intervals(20).T
+    print("direct subtraction", len(lo), max(hi[hi < 8]), min(lo[lo > 16.7]))
+    print("least clock error", np.maximum(10-hi, lo-20.5/1.4).min())
+    for error, start, end in [(1, -2, 2), (3, -2, 2), (1, 12.6, 12.6)]:
+        left, right = (18-2*error)/1.6-end, (18.5+2*error)/1.4-start
+        hits = sum((hi >= left) & (lo <= right))
+        print("recount", error, start, hits)
+        if hits:
+            for k in range(21, len(a)+2):
+                low, high = intervals(k).T
+                if not ((high >= left) & (low <= right)).any():
+                    print("longest compatible", k-1)
+                    break
+
+
 def main(mask, plots, table):
     for file, digest in [
         (mask, "6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d"),
@@ -100,7 +136,10 @@ def main(mask, plots, table):
     x, y, lower, upper = np.array(list(common(a[(a >= 0) & (a < 60)], b, 5))).T
     assert len(x) == 26
     nearby(m, start)
-    longer(a, b)
+    for extent in (18.2, 18.5):
+        print("upper nominal km", extent)
+        longer(a, b, extent)
+    recount(a, b)
     locations, depths, leading = [], [], []
     with ffi.pymupdf.open(plots) as doc:
         for who, times, limits in zip(tags, (x, y), ([17.9], [3.1, 29.3])):

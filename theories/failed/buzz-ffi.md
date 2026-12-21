@@ -226,3 +226,51 @@ and passed. The initial 241b fit gave 10.55 m and failed. Using
 left **482 first-half observations**, below the planned 500. The
 alternative clock stays excluded. Keep the original location of
 every movement decision. No extra dates or new sound assignments.
+
+### Could these pulses travel between the whales in time?
+
+**None of 5,404 candidate windows fit the estimated direct path
+under the main assumptions.** The first ±5 s timing screen was too
+narrow. Following @eugeneasib's
+[#649](https://github.com/DenisSergeevitch/whales2human/pull/649),
+we reopened the full ±60 s search at row 19661. The
+[reconstructed positions](../../SOURCES.md#s300a-buzz-arrival-audit)
+put 182b and 182a about 18 km apart. At
+[1,500 m/s](https://oceanservice.noaa.gov/facts/sound.html), sound
+would take about 12 s. The range is an estimate, and the clicks alone
+cannot establish which tag recorded an emission.
+
+Use A's position at the buzz start and interpolate B's between
+the two flanking buzz starts. Adding plotted depth differences
+gives 18.07 km. Using either B endpoint or the annotated start
+depths changes this by less than .01 km. Positions at nearby signal
+starts give a wider horizontal range of 18.04–18.34 km. One such
+position was over four minutes after the cue bin began.
+
+For an illustrative direct path, take 18.0–18.5 km, allow 1 km
+error at each end, speed 1,400–1,600 m/s and ±2 s relative clock
+error. Thus B minus A on the working clocks must lie between
+16/1.6 − 2 = **8 s** and 20.5/1.4 + 2 = **16.64 s**. All 20-click
+matches from the full minute also fit inside the one annotated
+A buzz. None had a compatible delay in this interval. The closest
+ones on either side ended at −2.38 s or began at +16.99 s. Direct
+timestamp subtraction independently recovered that gap. The
+initial 18.2 km upper bound gave the same decision.
+
+| Assumption changed | Forward windows | B intervals reversed | Longest forward run |
+| --- | ---: | ---: | ---: |
+| None | 0 | 0 | — |
+| Allow 3 km per endpoint | 20 | 6 | 26 clicks |
+| Use the extreme +12.6 s clock correction instead of ±2 s | 23 | 30 | 24 clicks |
+
+With the other bounds fixed, a relative clock allowance of **2.35 s**
+would admit a forward match. All five other local clock estimates
+gave zero. Every forward match under either relaxation fell inside
+B's own annotated buzz. For the original 26 windows even the
+extreme clock change at 1,500 m/s needs at least 1.37 km slack
+per endpoint. At 1,600 m/s, 1 km per endpoint and that same
+correction, 22 pass the minimum travel time. The result depends on
+assumptions about clocks, positions and direct propagation. No
+arrival is verified, and missed pulses or later echoes remain possible.
+[Plan](../../experiments/buzz-range-plan.md) ·
+[Replay](../../experiments/README.md#travel-time-on-the-july-overlap).
