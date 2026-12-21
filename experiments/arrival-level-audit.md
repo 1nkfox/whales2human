@@ -13,3 +13,10 @@ links, requiring opposite credit and both openings above the same 6 dB
 screen. Check if the previous and target B also have opposite credits.
 Use extra views for verification only. Recompute scores directly from
 the listed worksheet and audio positions. Do not tune the rule.
+
+The exact rotation tail was 21/25. No scored triple included a linked
+call. The largest saving compares a 20-click wearer history to a
+five-click target on 143a/4. Check influence by dropping just that
+trial, then by excluding overlapping B histories (last B mark at or
+after A start) to isolate clean turns. This latter audit uses completed
+annotations. It is not a replacement forecast.
