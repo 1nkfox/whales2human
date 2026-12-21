@@ -178,3 +178,26 @@ without changing the forecast or adding any observations to it.
   Matching itself selects similar gaps. Motion, different paths,
   pulse choices and the unknown timing errors preclude identifying
   animals or estimating distance. No population test.
+
+## Can the expanded 30 ms upper bound come from a later pulse?
+
+[Paired results](https://github.com/Waland2/whales2human/commit/2c2f6246)
+gave 401.6 and 400.3 ms leads, with the three interleaved B clicks
+1.280–1.298 ms early relative to the interpolated A clicks. The
+largest of 21 control errors was 0.739 ms. Only one tag gave B
+consistent pulse spacing. A second possible cue, 179.4 vs 179.2 ms
+on 1 April, failed the equal-count match.
+
+One unresolved measurement question arose in the independent rebuild.
+With restored rows, **even the best** ±15 ms case still fails, but
+the ±30 ms ceiling exceeds the original target by .000163. That
+stress test allowed the implicated A click to come **after** B's
+first mark. A later pulse of a marked A click cannot precede it on
+the same recorder. On the expanded development panel only, recompute
+the 30 ms ceiling requiring an A mark **strictly before** B1. For
+both timing screens, find the minimum number of changes needed to
+reach .005, if possible. Report blindly moving every eligible mark
+as a comparison. This bounds a specific error mechanism under the
+recorded order, allowing the same disputed marks and no new fitting.
+It cannot resolve missed A clicks, label or clock errors. The original
+decision and both later scores stay fixed.
