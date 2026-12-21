@@ -111,6 +111,32 @@ def test(tag, rows, times, ms, details=False, omit=False):
     return choice
 
 
+def unrestricted(rows, times, ms):
+    """Ignore clock and uniqueness. Index all quadruples by their first gap."""
+    pool = sorted((times[i+1]-t, times[i+2]-t, times[i+3]-t)
+                  for i, t in enumerate(times[:-3]))
+    first = [x[0] for x in pool]
+    tol = D(ms)/1000
+    hits = []
+    for line, _, _, gaps in rows:
+        a, b, c = accumulate(gaps)
+        lo, hi = bisect_left(first, a-tol), bisect_right(first, a+tol)
+        if any(abs(y-b) <= tol and abs(z-c) <= tol for _, y, z in pool[lo:hi]):
+            hits.append(line)
+    return hits
+
+
+def selftest():
+    gaps = tuple(map(D, ("0.15", "0.2", "0.25")))
+    rows = [(i, "demo", D(1), gaps) for i in (1, 2)]
+    times = list(accumulate(gaps, initial=D(1)+DELTA))
+    tol = D("0.003")
+    assert match(rows[:1], times, DELTA, tol)[3] == {1: "demo"}
+    assert match(rows, times, DELTA, tol)[2] == [1, 2]
+    assert match(rows, times, D(0), tol)[0] == 0
+    assert unrestricted(rows, times, 3) == [1, 2]
+
+
 def vertical(root):
     data = PARENT["read"](root)
     pairs, _, marks = PARENT["link"](data)
@@ -152,6 +178,7 @@ def vertical(root):
 
 
 def main(root, details):
+    selftest()
     calls, totals, times = read(root)
     choices = {}
     for tag in TAGS:
@@ -168,6 +195,10 @@ def main(root, details):
     else:
         verdict = "incompatible"
     print("controls", control, "one-tag test", verdict)
+    for tag in TAGS:
+        for ms in (3, 5):
+            hits = unrestricted(calls[tag], times[tag], ms)
+            print("anywhere", tag, ms, len(hits), hits if details else "")
     vertical(root)
 
 
