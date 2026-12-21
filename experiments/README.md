@@ -1737,6 +1737,70 @@ time since shallow and peak depth alone and each with speed.
 Expect 12, 10, 10, 10, 8, 10, 12, 11, 12. Path shortfalls in ms are
 at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 
+## Paired turns
+
+[Result](../theories/failed/turn-window.md) · [Plan and correction](turn-window-plan.md)
+· [Scorer](turn_window.py) · [Independent check](turn_window_check.py)
+
+Run from the root with Python 3.14.8 and D set to a new external
+directory. Get [S19A](../SOURCES.md#s19a-retagged-deployment) and
+eight [S06](../SOURCES.md#s06-depth-and-posture) v2 files. The
+scorer verifies [annotation](paired-opening.sha256) and
+[posture](inputs.sha256) hashes.
+
+```sh
+mkdir -p "$D"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+while read -r name id; do
+  sha=$(awk -v path="S06/$name" '$2 == path { print $1; exit }' experiments/inputs.sha256 experiments/recipient-pace.sha256)
+  for suffix in '' '?version=2' '' '?version=2'; do
+    if [ -f "$D/$name" ] && printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c -; then
+      break
+    fi
+    curl -fsSL --retry 3 "$base/$id/file_downloaded$suffix" -o "$D/$name.part" || continue
+    if printf '%s  %s\n' "$sha" "$D/$name.part" | shasum -a 256 -c -; then
+      mv "$D/$name.part" "$D/$name"
+    else
+      sleep 3
+    fi
+  done
+  printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c - || exit 1
+done <<'FILES'
+sw14_119aprh10.mat db0de7b4-56c8-41eb-826a-b4d0aa7cbc72
+sw14_119bprh10.mat aee25f53-1201-420d-abaf-8125b012f5c8
+sw15_078aprh10.mat db5224fd-a9de-4309-a43d-734e19d1a3d3
+sw15_078cprh10.mat ada762ea-9210-4f48-af5c-1316204ad967
+sw15_090aprh10.mat b3458fd3-b4bd-416a-ac1f-814f1c34def1
+sw15_090bprh10.mat 47108743-c5e1-4ebc-a4c4-f35ef2bf8df0
+sw15_091aprh10.mat f002e98a-51bc-4a7e-adf4-414984bdb90b
+sw15_091bprh10.mat d93e9108-2c46-4301-b5cc-4563c22951cf
+FILES
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/turn_window.py "$D" > "$D/earlier.log"
+"$P" -I experiments/turn_window_check.py "$D" "$D/earlier.log"
+"$P" -I experiments/turn_window.py "$D" --april > "$D/all.log"
+"$P" -I experiments/turn_window_check.py "$D" "$D/all.log" --april
+grep -E '^(flow|date primary|summary|omit primary|wearers)' "$D/all.log"
+```
+
+Case gives pitch sign, A and B CSV lines, tight, spaced and
+B-start flags, six sets of lags in tenths of a second and
+six triples of prior, observed and predicted rates in degrees
+per second. Order is A then B, each at onset, −6 and +6 s.
+Date gives method, day, n, wins, losses, onset triples for A
+and B, uncut losses for A and B, cut losses in the same order,
+gains A, B and B minus A and those three centered on adjacent
+origins. Summary weights dates equally. Omit drops the indicated
+date (zero based) and gives the last six numbers. Recount gives
+gains A, B and B minus A, the latter at −6, +6 and centered,
+then uncut B loss. Average True uses persistence. Look for 60
+earlier and 101 total pairs, primary B minus A −.125086 then
+−.092077. Positive pitch gives −.084693 overall.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

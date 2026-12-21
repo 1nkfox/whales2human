@@ -1,0 +1,130 @@
+# T-429 · Which whale turned less?
+
+@vezmenov · [#454](https://github.com/DenisSergeevitch/whales2human/pull/454) ·
+[Plan and correction](../../experiments/turn-window-plan.md) ·
+[Replay](../../experiments/README.md#paired-turns)
+
+**Retire the 10% reduction for the receiving wearer on paired
+calls.** On 1 April it improved the forecast for both animals,
+more for the recipient. Across four dates it helped the caller
+and hurt the recipient. Dropping any one date left that result
+intact. This test cannot determine whether a whale heard the call.
+
+## The question the second tag can answer
+
+[@weals-theater's #453](https://github.com/DenisSergeevitch/whales2human/pull/453)
+tested a shorter turn forecast after marked arrivals, excluding
+series matched on another tag. Take the other side of that split.
+When two tags record one series, does reducing the forecast for
+**B alone** save more error than doing so for **A alone**?
+This comparison holds the event fixed. Differences in posture,
+activity, tag placement and forecast accuracy can still favor
+one role. As in [@lazarevtill's #429](https://github.com/DenisSergeevitch/whales2human/pull/429),
+a turn may already be underway.
+
+Use the Dominica Sperm Whale Project recordings retagged by
+Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment)
+and Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture)
+10 Hz depth and attitude. Link the same series with
+[@Takexito's four clock offsets](vowel-move.md) and
+[the role screens in #436](https://github.com/DenisSergeevitch/whales2human/pull/436).
+A's tag credits its wearer, B's a nonwearer. Require 3–41 clicks,
+equal counts, positive gaps agreeing within 2 ms and both ends
+within .5 s of the offset. Remove multiple links and competing
+wearer credits even for matching patterns off the clock.
+The 158 retained links are the panel *before* spacing in #436,
+which measured an eight-second endpoint after the coda ended.
+These dates have been studied. Only this paired path score on
+1 April was kept apart until the earlier calculations were checked.
+
+| Date | Tags | Links | Recent | Scored | A to B, then reverse | Wins / losses |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| 2014-04-29 | 119a/b | 24 | 13 | 11 | SALLY to TBB 7, 4 | 2 / 9 |
+| 2015-03-19 | 078a/c | 8 | 7 | 1 | FORK to TWEAK 1, 0 | 0 / 1 |
+| 2015-03-31 | 090a/b | 78 | 30 | 48 | PINCHY to FORK 34, 14 | 28 / 20 |
+| 2015-04-01 | 091a/b | 48 | 7 | 41 | TBB to SAM 22, 19 | 19 / 22 |
+
+Exclude another nonwearer start on B's tag in the preceding
+four seconds. No further losses to ties, missing history or
+follow-up. All 101 links also pass .1 s at both ends. Six
+wearers, four dyads and repeated calls. Linkage uses the full
+series in hindsight. The first marked arrival on each clock
+is an analysis origin. Path delays, echoes, earlier unmarked
+clicks, interpolation and sensor smoothing limit any live claim.
+
+## What was predicted
+
+Measure degrees per second along the angular path from +2 to
++4 s, summing half-second rotations in ZYX(head, −pitch, roll).
+On each tag take the median outcome from its five most similar
+earlier instants 12, 18, …, 120 s back. Match on prior depth,
+depth change, net and total turning in two preceding two-second
+windows and recent starts by both roles. Match separately at
+the call and six seconds either side. See the plan for scales,
+tie rules, coverage and release limits.
+
+G is the reduction in squared error of log(1 + rate) when
+predicting 90% of that median. Compare B's G minus A's G (Δ).
+Positive Δ is a win. There were 49 wins, 52 losses and no ties.
+Rates are means of prior / observed / predicted uncut rates.
+Center each gain by subtracting its average at −6 and +6 s.
+
+| Date | A rates | B rates | G for A | G for B | Δ | Centered Δ |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Apr 29 | 9.66 / 6.02 / 8.26 | 13.66 / 18.29 / 5.70 | .041631 | −.116719 | −.158350 | −.058670 |
+| Mar 19 | 5.76 / 4.66 / 8.45 | 10.07 / 26.98 / 13.46 | .087200 | −.138546 | −.225746 | −.230469 |
+| Mar 31 | 8.90 / 7.85 / 7.69 | 7.38 / 7.41 / 6.80 | −.007602 | .001234 | .008837 | .007893 |
+| Apr 1 | 6.97 / 6.32 / 6.32 | 7.49 / 6.47 / 6.84 | .003126 | .010077 | .006951 | .029585 |
+| Equal dates | 7.82 / 6.22 / 7.68 | 9.65 / 14.79 / 8.20 | .031089 | −.060988 | −.092077 | −.062915 |
+
+B's loss rose from .541165 to .602153. A's dropped from .257296
+to .226207. Earlier dates gave B −.084677 and Δ −.125086.
+The last date passed both sign tests in the plan, but the
+four-date averages fail both. Centered B gain was +.032262
+on April 1 and −.019678 overall. Δ was −.007463 at −6 s and
+−.050861 at +6 s. The later control may include a response.
+
+Omitting one date gives B −.084677 to −.035136 and Δ −.125715
+to −.047521. Flipping the signs of whole date contrasts gives
+an upper tail of 13/16, a reference under exchangeable roles.
+The roles need not be exchangeable. The two dates with 89 of
+101 comparisons both show small improvements. Weighting all
+calls equally gives B −.009406 and Δ −.012460, with **positive**
+centered Δ +.007089. A one-call date gets the same primary
+weight as a 48-call date.
+
+## Attempts to reverse the conclusion
+
+| Check | Calls | G for B | Δ |
+| --- | ---: | ---: | ---: |
+| Positive pitch, refit matches | 101 | −.098883 | −.084693 |
+| One endpoint rotation | 101 | −.068214 | −.132864 |
+| 0.1 s steps | 101 | −.052647 | −.059894 |
+| 1 s steps | 101 | −.063826 | −.095120 |
+| Body axis alone | 101 | −.036398 | −.035306 |
+| Space by ≥12 s on both tags | 45 | −.058818 | −.080553 |
+| B starts within (0, 4] s | 26 | −.077825 | −.142840 |
+| Equal directions on three two-way dates | 100 | −.021538 | −.032920 |
+| Repeat preceding two seconds | 101 | −.052911 | −.079015 |
+
+The last two checks were added after seeing the initial earlier
+output. Repeating B's own rate beats the matched median outright
+(.368775 vs .541165 uncut). The B-start subgroup uses a future
+annotation and has 4, 0, 2 and 20 cases. It cannot identify replies.
+On CSV lines 3510 and 3605, B was already turning at 62.43°/s,
+reached 94.39 and had a prediction of only 4.81. Removing this
+largest uncut B error leaves B −.051627 and Δ −.079272.
+
+**Scoring correction.** The first [earlier summary](https://github.com/vezmenov/whales2human/blob/080698075625420779517f792957343f347dc674/experiments/turn-window-plan.md)
+confused the three origins with the three fields per origin.
+Its B −.022084 and Δ −.000805 are invalid. Before opening April
+I [corrected the indexing](https://github.com/vezmenov/whales2human/commit/636376b35c6bce81ec382db311b3d8403fc0c0ca).
+The original 60 case rows stayed identical. A separate calculation
+using decimal clocks and explicit quaternions rejects the old
+losses. It now agrees on 101 pairs, 606 sets of five anchors per
+pitch convention, rates and date scores including centered gains.
+
+A decisive follow-up would use independently localized arrivals
+and synchronized posture on new dyads, compare against recent
+turn rate and match steady versus already turning recipients
+before looking at the response.
