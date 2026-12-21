@@ -67,3 +67,27 @@ nearest forward lag outside each boundary and the least symmetric
 clock allowance needed for one. Check longest forward lengths under
 the loose clocks and the 3 km position sensitivity where windows
 remain. Never count overlapping windows as new turns.
+
+## Allow motion between fixes
+
+After the fixed-range check, @weals-theater's
+[#953](https://github.com/DenisSergeevitch/whales2human/pull/953)
+suggests bounding movement since each position estimate and checking
+a second table. Exploratory verification on the same 182b → 182a
+matches. The first click of every candidate must fit. Allow 1 km
+per fix, 10 m/s per whale, ±2 s relative clock error, 2 s extra
+motion per tag, straight travel at 1,400–1,600 m/s. Use complete
+S300A positions within 300 s of bin start. Repeat replacing 182b
+only with S148M minute positions, allowing 60 s extra motion for
+uncertain bin timing. Check starts without this extra minute too.
+No positions from S148M on 182a. Both releases may share tracks.
+
+Compute each fix pair's 3D chord at depth. Add and subtract both
+position errors and motion over the absolute time from each fix
+to its tag's first pulse. Require the offset interval to overlap
+the times allowed by **all** fix pairs. Check each track for
+contradictory fixes. Count forward and reversed windows and the
+least speed allowance that admits one. Independently check the
+count by direct time differences and a second distance formula.
+Any surviving window leaves arrival open. A zero is conditional
+on these allowances. Neither outcome assigns the clicks.
