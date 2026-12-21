@@ -117,5 +117,5 @@ No discovery and no progress stage changes.
 
 Two routes could move this beyond robustness checks on the same 19 clips.
 
-- **Who adjusts.** Compare other-voice codas that began before the wearer's previous coda ended, so their end was set before the wearer's pause began, with codas that began after. A wearer that still holds back after the first kind cannot be explained by callers timing their ends.
+- **Who adjusts.** Open PR [#901](https://github.com/DenisSergeevitch/whales2human/pull/901) compared other-voice codas that began before the wearer's previous coda ended with codas that began after. Its verdict is "not separable": pre-committed ends are too few and sit early in the pause. Its next step is to measure the other whale's own rhythm on paired tags.
 - **New encounters.** Freeze the 2018 model, its pulse-interval caller check and these two arms on new paired-tag deployments.
