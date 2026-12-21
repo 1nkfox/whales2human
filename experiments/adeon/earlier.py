@@ -73,7 +73,7 @@ def main():
     print("partial correlation with the next two minutes, given the whale's own movement")
     partial("neighbours", d, x[:, :2], y, x[:, 2])
     partial("earlier course", d, x[:, :2], y, x[:, 3])
-    partial("neighbours, given both", d, x[:, [0, 1, 3]], y, x[:, 2])
+    partial("neighbours, given earlier", d, x[:, [0, 1, 3]], y, x[:, 2])
     partial("earlier, given neighbours", d, x[:, :3], y, x[:, 3])
     if alone.sum() > 30:
         partial("lone whales, earlier", day[alone], z[alone, :2], z[alone, 4], z[alone, 3])
