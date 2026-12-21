@@ -6,7 +6,9 @@
 
 **Retire the half step.** When two codas begin A1, B1, A2, a
 forecast partway toward A's gap helped on the development dates.
-It missed on eight of nine later cases. In May it was worse on
+The 5.989 ms saving over Hold was only **0.457 ms** over B's
+last gap, with a date bootstrap range of −7.39 to +5.38 ms.
+It missed on eight of nine later cases against Hold. In May it was worse on
 both dates. Even with hindsight no fixed fraction of A's opening
 could have saved the required 2 ms on either transfer panel.
 
@@ -16,6 +18,11 @@ could have saved the required 2 ms on either transfer panel.
 tested a recent nonwearer click at B1. The stricter screen in
 [#439](https://github.com/DenisSergeevitch/whales2human/pull/439)
 required one incoming mark starting a series just before B1.
+Matching record and B line to its flagged rows recovers all
+68 development, nine later and 16 May cases here. The May
+subset has a median B opening of 463.84 ms, and 14/16 have
+a preceding median above 400 ms in #439. The later decision
+uses A2 on overlapping samples, with no new encounters.
 In [#62](https://github.com/DenisSergeevitch/whales2human/pull/62)
 the short A interval was already available at B1. Here wait until
 20 ms after A2 reaches B's tag. If B2 hasn't arrived, how long
@@ -97,6 +104,33 @@ Mean absolute errors in ms per eligible start, with wins against Hold.
 | May 140 | 15 | 9.33 | 11.74 | 18.94 | −17.66 |
 | May 143 | 1 | 6.37 | 24.02 | 6.37 | −2.41 |
 
+After [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/448#pullrequestreview-6434654554),
+I resampled entire records, then entire dates with cases, with
+replacement 20,000 times per panel. Each draw uses the original
+number of groups and averages over all their cases. The central
+95% of savings in ms were as follows.
+
+| Panel | Over Hold, records | Over Hold, dates | Over Last, records | Over Last, dates |
+| --- | ---: | ---: | ---: | ---: |
+| Development | .27 to 15.15 | 1.91 to 15.21 | −5.01 to 6.30 | −7.39 to 5.38 |
+| Later | −28.10 to −5.69 | −19.30 to −4.24 | −27.55 to −5.19 | −18.46 to −4.85 |
+| May | −7.20 to −1.07 | −17.66 to −2.41 | −2.60 to 17.49 | −17.66 to 7.20 |
+
+Records on one date can share an encounter. With just six,
+four and two dates these ranges describe sensitivity. In
+particular, the two-date endpoints are the two single-date
+results. There is little evidence for a development gain
+beyond B's latest pace.
+
+In three development cases (CSV lines 795, 1654 and 3300),
+the elapsed time already exceeded B's recent median. Errors
+were 97.18 Hold, 32.93 Half and 11.58 Last. They contribute
+192.74 of 407.23 ms saved over Hold. On the other 65 those
+errors were 25.33, 22.03 and 23.49. On date 085 alone Half
+saved 96.89 ms summed against Last, exceeding the entire
+development margin of 31.05 ms. No later or May floor bound
+the median.
+
 No cases on 114, 100, 115 or 133. Removing 078 or 085 puts Last
 ahead of Half. Later misses the 20-case floor even with four dates.
 May meets its ten-case, two-date floor, barely on the second date.
@@ -154,6 +188,8 @@ also limiting exchanges to fixed 60 s blocks of B1 (39 moved).
 - After development, averaging from Last gave 21.242, then
   27.894 later and 15.248 in May. Halfway to the most recent
   older available A instead gave 29.016, 22.437 and 18.886.
+  First raise that older interval to e if shorter, then
+  average with Hold. Without an older A use Hold.
 - With outcomes known, minimize absolute error at all kinks of
   Hold + weight × (Copy − Hold), including weights 0 and 1.
   Development saves up to 6.225 ms at .410. Later saves zero at

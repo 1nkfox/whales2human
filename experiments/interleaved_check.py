@@ -215,6 +215,32 @@ def bound(x):
     return abs(y-((1-alpha)*h+alpha*c)).mean()
 
 
+def compare_last(panel, slots):
+    """Post-review diagnosis. Keep record and date resampling separate."""
+    records = sorted(slots)
+    rec = np.repeat(records, [len(slots[k]) for k in records])
+    date = np.array([k[2:5] for k in rec])
+    x = np.vstack([slots[k] for k in records])
+    err = abs(x[:, 2, None]-x[:, [3, 4, 7]])
+    saving = err[:, [0, 2]]-err[:, 1, None]
+    hit = x[:, 3] > x[:, 10]+1e-8
+    print('floor', panel, hit.sum(), np.median(x[:, 2]), *saving.mean(0))
+    for label, rows in [('bind', hit), ('free', ~hit)]:
+        if rows.any():
+            print(label, panel, rows.sum(), *err[rows].mean(0), *saving[rows].sum(0))
+    for label, keys in [('record', rec), ('date', date)]:
+        rng = np.random.default_rng(448)
+        units = sorted(set(keys))
+        blocks = np.array([[sum(keys == k), *saving[keys == k].sum(0)] for k in units])
+        totals = blocks[rng.integers(len(units), size=(20000, len(units)))].sum(1)
+        draws = totals[:, 1:]/totals[:, :1]
+        print('resample', panel, label, len(units), *np.quantile(draws, [.025, .975], axis=0).T.ravel(),
+              *np.mean(draws <= 0, axis=0))
+        if label == 'date':
+            for key, block in zip(units, blocks):
+                print('contribution', panel, key, *block)
+
+
 def main(root, log):
     published, may, oracles = {}, defaultdict(list), {}
     for line in log.read_text().splitlines():
@@ -247,6 +273,8 @@ def main(root, log):
         err = abs(x[:, 2, None]-x[:, [3, 4, 7, 11, 12]])
         print('independent', panel, len(x), *err.mean(0))
         assert abs(bound(x)-oracles[panel]) < 1e-8
+        if panel in ('dev', 'later', 'May'):
+            compare_last(panel, slots)
         scramble(slots)
         slack = x[:, 2]-x[:, 1] >= 100-1e-8
         if slack.any():

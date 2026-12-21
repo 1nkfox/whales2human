@@ -177,3 +177,11 @@ that alone cannot justify exchanging leads between sections.
 Also rerun the comparison on B2s at least 100 ms after A2 across
 all panels as a descriptive slack check. This uses the outcome,
 so do not treat it as a new selection rule or response threshold.
+
+## Clarification after [review](https://github.com/DenisSergeevitch/whales2human/pull/448#pullrequestreview-6434654554)
+
+The older-A diagnostic in the original code floors the earlier
+interval at e before averaging with Hold. With no older completed
+A use Hold. Added record and date resampling against Last and
+Hold and a breakdown by whether the floor raised the median.
+These are post hoc. The original cases and forecasts stand.
