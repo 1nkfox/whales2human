@@ -202,8 +202,8 @@ def evaluate(x, tag, flagged, kind="hand"):
     before = [w for w in lab if w["end"] < prev["end"]]
     pp = max(before, key=lambda w: (w["end"], w["start"], w["line"])) if before else None
     e_prev = prev["end"]
-    case = dict(tag=x["tag"], line=x["line"], date=x["tdate"], start=t0,
-                end=x["end"],
+    case = dict(tag=x["tag"], line=x["line"], prev_line=prev["line"], date=x["tdate"],
+                start=t0, end=x["end"],
                 prev_i=int(vp == "i"),
                 own_i=sum(w["vowel"][kind] == "i" for w in lab) / len(lab),
                 prev_sw=int(pp is not None and pp["vowel"][kind] != vp),
@@ -538,6 +538,62 @@ def self_test():
 
 # ---------------------------------------------------------------- report
 
+def common_support(hand, auto):
+    """Post hoc diagnostic (not in the plan, added after a PR #445 comment):
+    join the hand- and automated-label case tables on the (previous,
+    current) S19A lines and cross-tabulate the two switch labels by `heard`.
+    Descriptive counts only; nothing is refitted."""
+    a = {(c["prev_line"], c["line"]): c for c in auto}
+    pairs = [(h, a[(h["prev_line"], h["line"])]) for h in hand
+             if (h["prev_line"], h["line"]) in a]
+    for h, x in pairs:
+        assert h["heard"] == x["heard"] and h["date"] == x["date"]
+    return pairs
+
+
+def report_common(hand, auto):
+    pairs = common_support(hand, auto)
+    print(f"\nPost hoc diagnostic: common support of hand and automated labels")
+    print(f"hand cases {len(hand)}, automated cases {len(auto)}, common transitions "
+          f"{len(pairs)}")
+    print("  heard  n    both  hand only  auto only  neither | hand  auto")
+    for k in (1, 0):
+        sub = [(h["y"], x["y"]) for h, x in pairs if h[CUE] == k]
+        n = len(sub)
+        cnt = Counter(sub)
+        print(f"  {k:5d} {n:4d} {cnt[(1, 1)]:6d} {cnt[(1, 0)]:10d} {cnt[(0, 1)]:10d} "
+              f"{cnt[(0, 0)]:8d} | {cnt[(1, 1)] + cnt[(1, 0)]:2d}/{n:<4d}"
+              f"{cnt[(1, 1)] + cnt[(0, 1)]:2d}/{n}")
+    both = [(h, x) for h, x in pairs if h["y"] and x["y"]]
+    same_dir = sum(1 for h, x in both if h["prev_i"] == x["prev_i"])
+    print(f"Switches labelled by both methods: {len(both)}, same direction (a->i or i->a) "
+          f"in {same_dir} (by date: "
+          + ", ".join(f"{d} {k}" for d, k in sorted(Counter(h["date"] for h, _ in both).items()))
+          + "; by tag: "
+          + ", ".join(f"{t} {k}" for t, k in sorted(Counter(h["tag"] for h, _ in both).items()))
+          + ")")
+    keys = {(h["prev_line"], h["line"]) for h, _ in pairs}
+    for name, cs in (("hand", hand), ("automated", auto)):
+        for k in (1, 0):
+            lost = [c for c in cs if c[CUE] == k and c["y"]
+                    and (c["prev_line"], c["line"]) not in keys]
+            tot = sum(1 for c in cs if c[CUE] == k and c["y"])
+            print(f"  {name} switches with heard = {k} outside common support: "
+                  f"{len(lost)} of {tot} ("
+                  + ", ".join(f"{t} {n}" for t, n in sorted(Counter(c["tag"] for c in lost).items()))
+                  + ")")
+    big = Counter(h["date"] for h, _ in both).most_common(1)
+    if big:
+        d = big[0][0]
+        for name, j in (("hand", 0), ("automated", 1)):
+            cells = []
+            for k in (1, 0):
+                sub = [p[j]["y"] for p in pairs if p[0][CUE] == k and p[0]["date"] != d]
+                cells.append(f"{sum(sub)}/{len(sub)}")
+            print(f"  without {d}, {name} label on common support: heard = 1 {cells[0]}, "
+                  f"heard = 0 {cells[1]}")
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -638,6 +694,7 @@ def main():
     summary(clean, tags, "1. clean targets (no non-wearer overlap; uses marks after t0)")
     _, acases, _ = select(rows, flagged, "auto")
     summary(acases, tags, "2. automated label (autovbycoda)")
+    report_common(cases, acases)
     print(f"\nVerdict: {verdict}")
     if args.cases:
         with open(args.cases, "w", newline="") as f:

@@ -137,6 +137,39 @@ Planned sensitivity analyses (not gates):
    are 419 cases, with switch share 11/209 vs 10/210. Gain −0.00239,
    coefficient −0.083, positive in 2 of 14 folds.
 
+### Post hoc diagnostic: same transitions, two labels
+
+*Added after review; not in the plan, not a gate, nothing refitted.*
+Following a comment by @vezmenov on
+[#445](https://github.com/DenisSergeevitch/whales2human/pull/445), the
+scorer joins the hand-label (498) and automated-label (419) case tables on
+the previous and current S19A lines. Only **385** transitions are in both.
+Our own code reproduces every count in that comment:
+
+| Same transitions | n | Both switch | Hand only | Automated only | Neither |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Other voice's coda in gap (`heard = 1`) | 191 | 10 | 4 | 0 | 177 |
+| No such annotation (`heard = 0`) | 194 | 6 | 1 | 1 | 186 |
+
+- On the common transitions the hand split is 14/191 vs 7/194, and the
+  automated split 10/191 vs 7/194. So the two sensitivity rates (16/248
+  vs 14/250 and 11/209 vs 10/210) differ mainly by **sample**, not by
+  label. Restricting to common support drops 2 of 16 hand switches with
+  the cue but 7 of 14 without it (4 of those 7 on sw061b). Of the
+  automated switches outside common support, 3 of 10 without the cue are
+  on sw103a, which has no human labels.
+- The two methods agree on the direction (*a*→*i* or *i*→*a*) of all 16
+  switches they share. **Nine of those 16 are on 2015-03-31** (8 on
+  sw090a, 1 on sw090b).
+- Without 2015-03-31, the common-support split is 4/176 vs 4/169 with
+  the automated label and 8/176 vs 4/169 with the hand label.
+
+These descriptive counts come from a post hoc join of the same
+recordings. They do not change any gate, and the **verdict stays
+inconclusive**. They show that the shared, label-robust switches are
+concentrated on one date. The two similar marginal rates do not mean
+that the same rare events were measured twice.
+
 **Counterexamples.** On sw090a the wearer switched after another voice
 in 6 of 14 cases, against 4 of 26 without one. On sw061b, with the most
 cue cases, it switched in 2 of 91 after another voice and 4 of 85
@@ -181,4 +214,7 @@ fully annotated bouts, or several labelled wearers in exchanges where
 another unit joins. Require at least 100 switches across at least five
 wearers, with no tag above a third. Freeze the same model and gates, and
 add depth change from the tag sensors to the base model. Vowel labels for
-non-wearer codas would allow a direct test of vowel matching.
+non-wearer codas would allow a direct test of vowel matching. Following
+@vezmenov's comment on #445, also report the hand/automated agreement on
+the common transitions, and cap any one date at a third of the switches
+that both label methods agree on (post hoc addition to this wording).
