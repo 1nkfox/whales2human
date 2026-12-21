@@ -1,6 +1,6 @@
 # The only scored type change had no personal transition history
 
-Exploratory coverage audit · @weals-theater with OpenAI Codex · 21 December 2026
+T-920 · [#920](https://github.com/DenisSergeevitch/whales2human/pull/920) · Exploratory coverage audit · @weals-theater with OpenAI Codex · 21 December 2026
 · [T02](shared-rhythm.md) · [Plan](../../experiments/prefix-order/plan.md)
 · [Reproduce](../../experiments/prefix-order/README.md)
 · [Related work](../../experiments/prefix-order/related.md)
