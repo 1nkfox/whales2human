@@ -67,3 +67,31 @@ the 2021 Azores and 2018 Dominica offsets reported in #429. Count
 both 10- and 20-click runs and reversed runs under the 100 ms gap
 definition. These clocks may themselves be based on shared marks.
 Exclude none of the original failures.
+
+## Try to rule out the 2021 Azores lead
+
+One 2021 Azores depth span gave 24 eligible turning moments
+on sw21_215a and one pair of runs passes the 20-click timing
+screen with a ±60 s search. These results motivate a check on the
+same data. I have not looked at the separation between the two
+observations, run lengths, required clock corrections or marks in
+the earlier windows. Do not call them a linked sequence.
+
+Use the #429 offset (add 13570.05 s to 215b). Take every eligible
+215a click as one dependent view of the same span. On the 215a
+clock, consider the union of earlier [t−180,t−120) intervals.
+Ask if any 215b candidate starts there, if any 215a candidate
+starts there, and if any 20-click match can put a common arrival
+there, even allowing the full search radius for the other tag.
+Give the nearest separation. Repeat the start check with the two
+sensitivity gap limits. Do not shift the response time to improve
+alignment.
+
+For all 20-click matches on 215a/b, report smallest absolute
+correction to the nominal offset, whether there is a fit within
+2.5 s of it, and the number of shifted clocks with as many or more
+matched train pairs. Shift the second list by ±120, ±240, …,
+±1200 s and redo the ±60 s search. These are timing diagnostics,
+not independent trials. Check the 200 ms matches on 228a/b against
+the fixed ±60 s window too. Do not reassign tags or select a new
+clock from these results. Verify movement and timing separately.
