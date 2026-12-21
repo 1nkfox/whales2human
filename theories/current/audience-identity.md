@@ -168,6 +168,35 @@ primary analysis or the verdict.
    Applying the split would change no case, so the analysis is
    unchanged. [`audience_identity_sections.py`](../experiments/audience_identity_sections.py)
    (post hoc check) prints these facts.
+3. **Zero stored gaps.** 14 S19A rows have a stored 0 among their first
+   `nClicks − 1` gaps. The plan says an end is unknown when a stored gap
+   is non-positive and that missing gaps are never filled with 0. Both
+   scripts already do exactly that, so the primary is unchanged. As a
+   **post hoc** sensitivity, a row is recovered when its first
+   `nClicks − 1` positive stored gaps exist and add up to `Duration`
+   (within 1e-9 s). That holds for 11 rows (file lines 110, 156, 182,
+   465, 555, 1644, 1645, 2860, 3313, 3368 and 3641). Lines 396 (54
+   clicks), 1637 and 1802 stay short and keep unknown ends. Line 182 is
+   one of the two sw061b wearer rows behind the 315 exclusions. Once it
+   is recovered, only line 396 still blocks the later sw061b codas under
+   plan step 3. The duplicate flags are unchanged (457 rows).
+
+All readings, same seed, gates and power check. Only the first row is
+the plan's primary. The others are sensitivities, and the last three
+were added after review (post hoc).
+
+| Reading | Retained | `voices` coef. (folds > 0) | Gain (eligible dates improved) | Rotation p | Without dominant date: gain, coef. | Power | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Primary: plan as written** | 579 | +0.0159 (9/13) | −0.00346 (0/4) | 0.671 | −0.00210, −0.141 | 15% | **inconclusive** |
+| First run: 120 s step 3 | 812 | +0.132 (13/13) | −0.00176 (3/5) | 0.379 | −0.00520, +0.069 | 10% | inconclusive |
+| REACH = 10 s (post hoc) | 812 | +0.132 (13/13) | −0.00176 (3/5) | 0.379 | −0.00520, +0.069 | 10% | inconclusive |
+| Zero-gap recovery (post hoc) | 710 | −0.0323 (2/13) | −0.00236 (1/5) | 0.675 | −0.00596, −0.008 | 5% | inconclusive |
+| Recovery + REACH (post hoc) | 913 | +0.0825 (12/13) | −0.00171 (4/5) | 0.315 | −0.00596, −0.008 | 25% | inconclusive |
+
+No reading passes G2, G3 or G4, and none reaches the 80% power that
+"refuted" needs. Under every reading the held-out gain from the cue is
+negative. The verdict does not change. For each reading, the
+scorer's and checker's case tables are byte-identical.
 
 ## Correction after the first run
 
@@ -193,7 +222,12 @@ calculation (same analyst team, same data), not the biology.
   time.
 - `voices` counts **annotated** voices. Segments where annotators
   separated more voices may differ in recording quality or distance.
-  Missing annotation makes the count an undercount. It cannot create a
+  Missing annotation makes the count an undercount.
+  Coda ends that cannot be computed (more than 40 clicks or a stored
+  zero gap) drive most of the 315 "wearer already calling" and 57
+  "feature unknown" exclusions in the primary. With recovery and REACH,
+  those counts fall to 2 and 20 (see the
+  [review revision](#review-revision-2026-12-21)). It cannot create a
   positive link, but it can hide one.
 - Role labels are local to each tag, and the 2014–2016 tags overlap S01
   and every earlier S19A study. These are not independent encounters.

@@ -7,6 +7,11 @@ Standard library only. Usage:
 --reach S is a post hoc sensitivity added after review (not in the plan):
 an unknown-end wearer row counts as "wearer already calling" only while
 t0 - its first click <= S seconds (the repository's REACH = 10 s).
+--recover is a post hoc sensitivity added after review (not in the plan):
+when a zero or negative value sits among the first nClicks-1 stored
+intervals, use the first nClicks-1 strictly positive stored intervals
+instead, provided there are that many and they add up to Duration
+(within 1e-9 s). Otherwise the row keeps an unknown end.
 """
 import csv
 import hashlib
@@ -46,7 +51,22 @@ def iso_date(s):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
-def load(root):
+def recovered(n, stored, duration):
+    """Positive-interval recovery for one row, or None (see --recover)."""
+    if n > 40:
+        return None
+    head = stored[:n - 1]
+    if all(x and Decimal(x) > 0 for x in head):
+        return None
+    pos = [x for x in stored if x and Decimal(x) > 0][:n - 1]
+    if len(pos) < n - 1:
+        return None
+    if abs(sum((Decimal(x) for x in pos), Decimal(0)) - Decimal(duration)) > Decimal("1e-9"):
+        return None
+    return pos
+
+
+def load(root, recover=False):
     s01 = {}
     with open(root / S01, encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -58,6 +78,10 @@ def load(root):
             n = int(Decimal(r["nClicks"]))
             stored = [r[f"ICI{k}"].strip() for k in range(1, 41)]
             ngap = min(n - 1, 40)
+            fixed = recovered(n, stored, r["Duration"].strip()) if recover else None
+            if fixed is not None:
+                stored = fixed + [""] * (40 - len(fixed))
+                RECOVERED.append(rd.line_num)
             gaps, known = [], (n <= 40)
             for k in range(ngap):
                 g = Decimal(stored[k]) if stored[k] else None
@@ -76,6 +100,9 @@ def load(root):
                 whale=r["Whale"].strip(), y=int(r["guy_coda_type"].strip() == TARGET),
                 key=int(Decimal(cn)) if cn else None))
     return s01, rows
+
+
+RECOVERED = []
 
 
 def tag_meta(s01, rows):
@@ -301,6 +328,10 @@ def selftest():
     kn = dict(known=True, t0=Decimal(0), last=Decimal(2))
     assert still_calling(kn, Decimal("1.5"), Decimal(10))
     assert not still_calling(kn, Decimal(2), None)
+    z = ["0.2", "0", "0.3", "0.1"] + ["0"] * 36
+    assert recovered(4, z, "0.6") == ["0.2", "0.3", "0.1"]
+    assert recovered(4, z, "0.7") is None and recovered(5, z, "0.6") is None
+    assert recovered(3, ["0.2", "0.3"] + ["0"] * 38, "9") is None
 
 
 def main(argv):
@@ -310,6 +341,9 @@ def main(argv):
         k = args.index("--cases")
         cases_file = args[k + 1]
         del args[k:k + 2]
+    recover = "--recover" in args
+    if recover:
+        args.remove("--recover")
     reach = None
     if "--reach" in args:
         k = args.index("--reach")
@@ -320,7 +354,11 @@ def main(argv):
     selftest()
     root = Path(args[0])
     verify(root)
-    s01, rows = load(root)
+    s01, rows = load(root, recover)
+    if recover:
+        print(f"POST HOC SENSITIVITY: {len(RECOVERED)} rows recovered from zero gaps "
+              f"(file lines {RECOVERED}); still unknown end: "
+              f"{[r['line'] for r in rows if not r['known']]}")
     meta = tag_meta(s01, rows)
     flags = flag_duplicates(rows, meta)
     if reach is not None:

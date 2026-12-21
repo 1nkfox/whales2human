@@ -30,6 +30,7 @@ CAP = 3
 LAM = 1.0
 SHUFFLES, POWER_REPS, POWER_SHUF = 10000, 20, 500
 EFFECT = math.log(1.5)
+RECOVER_TOL = Fraction(1, 10 ** 9)   # post hoc zero-gap recovery: sum must equal Duration
 IDENTITY = "1+1+3"
 REASONS = ("not EC1 tag", "duplicate in target", "wearer already calling",
            "no recent own coda", "feature unknown", "duplicate in history", "retained")
@@ -61,10 +62,28 @@ def iso(s):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
-def make_row(line, tag, n, gap_strings, start, focal, whale="1", ctype="", date=None):
+def recover_gaps(n, gap_strings, duration):
+    """Post hoc sensitivity (not in the plan): a row whose first n - 1
+    stored gaps contain a non-positive value is recovered as the first
+    n - 1 positive stored gaps, if there are that many and their sum
+    equals `Duration` within 1e-9 s. Returns the gap strings or None."""
+    if n > 40 or all(Fraction(g) > 0 for g in gap_strings[:n - 1]):
+        return None
+    pos = [g for g in gap_strings if Fraction(g) > 0][:n - 1]
+    if len(pos) != n - 1 or abs(sum(map(Fraction, pos)) - Fraction(duration)) > RECOVER_TOL:
+        return None
+    return pos
+
+
+def make_row(line, tag, n, gap_strings, start, focal, whale="1", ctype="", date=None,
+             duration=None):
     """One coda. `clicks` are the known click times: the onset and the
     stored gaps up to the first non-positive one. `end` is the last click
-    only if every click is known (n <= 40 and all gaps > 0)."""
+    only if every click is known (n <= 40 and all gaps > 0). With
+    `duration` given (post hoc sensitivity), recover_gaps() runs first."""
+    rec = recover_gaps(n, gap_strings, duration) if duration is not None else None
+    if rec is not None:
+        gap_strings = rec
     gaps = [Fraction(g) for g in gap_strings[:min(n - 1, 40)]]
     start = Fraction(start)
     clicks = [start]
@@ -75,10 +94,10 @@ def make_row(line, tag, n, gap_strings, start, focal, whale="1", ctype="", date=
     known = n <= 40 and len(clicks) == n
     return dict(line=line, tag=tag, n=n, gaps=gaps, start=start, clicks=clicks,
                 end=clicks[-1] if known else None, focal=focal, whale=whale,
-                ctype=ctype, date=date, tdate=date, clan=None)
+                ctype=ctype, date=date, tdate=date, clan=None, recovered=rec is not None)
 
 
-def load(root, hashes):
+def load(root, hashes, recover=False):
     dates, clans = {}, {}
     with checked(root, S01, hashes).open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
@@ -91,7 +110,8 @@ def load(root, hashes):
             row = make_row(line, r["Tag"], int(r["nClicks"]),
                            [r[f"ICI{j}"] for j in range(1, 41)], r["TsTo"], focal,
                            r["Whale"].strip(), r["guy_coda_type"].strip(),
-                           dates.get(r["codaNUM2018"]))
+                           dates.get(r["codaNUM2018"]),
+                           r["Duration"] if recover else None)
             row["sclan"] = clans.get(r["codaNUM2018"])
             row["duration"] = Fraction(r["Duration"])
             rows.append(row)
@@ -395,6 +415,16 @@ def self_test():
     assert make_row(9, "t", 5, ["0.1", "0", "0.1", "0.1"], "0", O)["end"] is None
     r, c = evaluate(tgt, setup([own, tgt]), set())
     assert r == "retained" and c["voices"] == 0 and c["own_prev"] == 1 and c["y"] == 0
+    # post hoc zero-gap recovery: first n - 1 positive gaps whose sum equals Duration
+    z = ["0.2", "0", "0.3", "0.1"] + ["0"] * 36
+    assert make_row(9, "t", 4, z, "0", O)["end"] is None
+    zr = make_row(9, "t", 4, z, "0", O, duration="0.6")
+    assert zr["recovered"] and zr["end"] == Fraction("0.6")
+    assert make_row(9, "t", 4, z, "0", O, duration="0.7")["end"] is None      # sum mismatch
+    assert make_row(9, "t", 5, z, "0", O, duration="0.6")["end"] is None      # too few gaps
+    assert make_row(9, "t", 41, ["0.1"] * 40, "0", O, duration="4")["end"] is None
+    ok = make_row(9, "t", 3, ["0.2", "0.3"] + ["0"] * 38, "0", O, duration="9")
+    assert not ok["recovered"] and ok["end"] == Fraction("0.5")              # complete rows untouched
     # two other voices finished in the window; same label counted once
     a = make_row(3, "t", 3, ["0.1", "0.1"], "12", O, "2", IDENTITY)
     b = make_row(4, "t", 3, ["0.1", "0.1"], "13", O, "3", "5R1")
@@ -580,9 +610,27 @@ def main():
     print("\n=== Post hoc sensitivity (review): an unknown end is bounded at first click + 10 s ===")
     rverdict, rcases = report(rows, flagged, tagdate, tagclan, None, REACH)
     print(f"\nREACH sensitivity verdict: {rverdict}")
+    rows2, tagdate2, tagclan2 = load(Path(args.root), manifest(), recover=True)
+    flagged2 = flag_duplicates(rows2)
+    rec = [r for r in rows2 if r["recovered"]]
+    still = [r for r in rows2 if r["end"] is None]
+    print("\n=== Post hoc sensitivity (review): zero stored gaps recovered when the first "
+          "nClicks-1 positive gaps sum to Duration ===")
+    print(f"Recovered rows {len(rec)} (file lines {', '.join(str(r['line']) for r in rec)}); "
+          f"rows still without a known end {len(still)} "
+          f"(file lines {', '.join(str(r['line']) for r in still)}); "
+          f"duplicate-flagged rows {len(flagged2)}")
+    print("\n--- zero-gap recovery with plan step 3 as written ---")
+    zverdict, zcases = report(rows2, flagged2, tagdate2, tagclan2, None)
+    print(f"\nRecovery sensitivity verdict: {zverdict}")
+    print("\n--- zero-gap recovery with the REACH = 10 s bound ---")
+    zrverdict, zrcases = report(rows2, flagged2, tagdate2, tagclan2, None, REACH)
+    print(f"\nRecovery + REACH sensitivity verdict: {zrverdict}")
     if args.cases:
         write_cases(args.cases, cases)
         write_cases(args.cases + ".reach10", rcases)
+        write_cases(args.cases + ".recover", zcases)
+        write_cases(args.cases + ".recover-reach10", zrcases)
 
 
 def write_cases(path, cases):
