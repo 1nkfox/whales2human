@@ -2,7 +2,9 @@
 
 **Inconclusive.** When another whale's coda ended at the tag of a whale
 swimming steadily at depth, the listener's next tail stroke was late by
-more than half a cycle in **14 of 91** cases. At comparable moments with
+more than half a cycle in **14 of 91 cue cases** (coda ends, not
+animals: 51 of the 91 cases and 11 of the 14 delays come from one tag
+wearer, `sw061b`). At comparable moments with
 no annotated coda it was late in **825 of 12,890** (6.4%). One recording
 date carries the difference. Without it, codas were followed by a late
 stroke in **3 of 40** cases (7.5%) against 6.4%. Dropping that date and
@@ -183,9 +185,16 @@ separately.
   band-passed pitch (0.10–0.35 Hz). It was not validated against
   accelerometer stroke detection. Turns and posture changes can create or
   hide marks.
-- **Independence.** Cues within one episode share a dive and a social
+- **Independence.** The unit counted is a cue case (one retained coda
+  end), not a listener. The 91 development cue cases come from 9 tag
+  deployments on 6 dates: `sw061b` 51, `sw090b` 10, `sw090a` 9, `sw114b` 9,
+  `sw085a` 4, `sw106a` 3, `sw106b` 2, `sw119b` 2, `sw119a` 1. We did not
+  establish how many distinct animals wore these tags. Cues within one episode share a dive and a social
   context. The date bootstrap and leave-one-date-out scoring treat dates
-  as units, but 6 of 6 scored development dates are few.
+  as units, but 6 of 6 scored development dates are few. *Earlier
+  wording* in the [review record](../../DISCOVERY_REVIEWS.md) said "14/91
+  listeners". It was corrected after the automated review of
+  [#426](https://github.com/DenisSergeevitch/whales2human/pull/426).
 
 ## Independent check
 
