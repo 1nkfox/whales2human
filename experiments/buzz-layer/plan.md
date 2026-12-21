@@ -78,3 +78,21 @@ ties, losses and a row-level ledger including misses.
 Run `uv run --script experiments/buzz-layer/score.py "$D/Supplementary_data.Rdata" --details`
 with the SHA-256 in S160W. Freeze the scorer before opening scores.
 Keep all inputs and detailed outputs outside the tree.
+
+## Implementation freeze
+
+[T-442](https://github.com/DenisSergeevitch/whales2human/pull/442) ·
+[original plan](https://github.com/gulldan/whales2human/commit/0f6b8e32fa5aa41f86f96d223f24a08db984cfbf).
+Only schema, tag sizes and synthetic outcomes inspected since that commit.
+On artificial clocks I flipped x and y and hid later depth and stroke
+measurements. The forecast features stayed fixed. Removing x excluded
+that opportunity. The first synthetic fixture used integer strokes and
+could not encode missing values. I changed its storage to float.
+
+Use the five baseline bins on each tag through the boundary, with depth
+at the boundary. Require B's target bin to be baseline too. Depth and
+log depth use the last boundary (floor at 1 m for the logarithm).
+Steps are differences in metres per minute. Use training population
+standard deviations and unweighted training rows. Shift groups in
+ascending tag and band order with NumPy default_rng. Ten-minute blocks
+are fixed UTC intervals of B decisions. No forecast or gate changed.
