@@ -85,6 +85,9 @@ def audit(name, other, offset, p, q, counts, ceiling):
             else:
                 counts['recent' if age < 1 else 'older'] += 1
                 groups[int(age >= 1)].append(((b, a, target, int(age*10**9), hit), vector))
+        if any(h for _, h in pool):
+            print('positive stratum', name, step/4, len(pool), 'ticks, hits',
+                  sum(h for _, h in pool), 'cue ages', *(str(a) for a, _ in pool))
         ceiling[:2] += bound(pool, 1)
         if pool:
             ceiling[2:] += np.max([bound(pool, age) for age, _ in pool], axis=0)
