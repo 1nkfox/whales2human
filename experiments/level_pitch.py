@@ -93,9 +93,15 @@ def main(root, spent):
     g, placebo, flip = map(savings, (actual, back, swap))
     cue, falling = np.stack(actual)[:, 5:].T.astype(bool)
     weights = np.zeros(len(rows))
+    strict = np.array([min(len(a.gaps), len(b.gaps)) >= 4 and pair.matches(a, b, 4)
+                       and None not in (ipis[a.line], ipis[b.line])
+                       and abs(ipis[a.line]-ipis[b.line]) <= .10 for a, b, _ in rows])
     for day, ix in days.items():
         weights[ix] = 1/(len(days)*len(ix))
         clean = [i for i in ix if not falling[i]]
+        tight = [i for i in ix if strict[i]]
+        print("audit", day, "strict", len(tight), "updates", cue[tight].sum(),
+              "gain", g[tight].mean() if tight else None, "flip-all", flip[ix].mean())
         print("date", day, len(ix), cue[ix].sum(), "MAE", e[ix].mean(axis=0),
               "gain", g[ix].mean(), "past", placebo[ix].mean(),
               "clean", len(clean), g[clean].mean() if clean else None)
@@ -105,6 +111,17 @@ def main(root, spent):
     if len(days) > 1:
         for day in days:
             print("omit", day, np.mean([g[ix].mean() for key, ix in days.items() if key != day]))
+    increments = weights*(flip-g)
+    order = [i for i in np.argsort(-increments) if increments[i] > 0]
+    running = weights @ g
+    for i in order:
+        if running >= 0:
+            break
+        running += increments[i]
+        print("flip", rows[i][0].line, rows[i][1].line, running)
+    by_day = [[g[ix].mean(), flip[ix].mean()] for ix in days.values()]
+    alternatives = [np.mean(case) for case in product(*by_day)]
+    print("whole-pair range", min(alternatives), max(alternatives))
     tables = []
     for ix in blocks.values():
         possible = weights[ix]*(e[ix, 1]-e[ix, 3])

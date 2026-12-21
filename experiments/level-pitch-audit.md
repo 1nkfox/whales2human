@@ -18,3 +18,13 @@ to erase the loss by sorting their equal-date gain increments.
 Also reverse labels as a whole by deployment pair. Recalculate the
 main predictions with a second implementation using the published
 row locators, integer sample indices and scalar historical matching.
+
+The April stress test increased error from 2.8474° to 4.8084°.
+Even the best event-wise role assignment lost 1.7290°. The scalar
+recount agreed on both panels. As a post hoc size check, compute
+the one-sided slope of saving at zero for shrinking by any positive
+fraction. Also bound this slope by choosing the better slope per
+event across both assignments. If the upper bound is nonpositive,
+concavity for each fixed assignment rules out any common positive
+fraction under the same history forecasts. Otherwise report the
+limit without optimizing a new rule.
