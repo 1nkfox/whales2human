@@ -20,6 +20,20 @@ from scipy.spatial.distance import cdist
 S19A_URL = "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv"
 S01_URL = "https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv"
 S06_URL = "https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2"
+# W02, experiments/dive.py. Suspected release in file seconds, before the buffer.
+RELEASE = {
+    "sw061b": 26830,
+    "sw078a": 35600,
+    "sw085a": 34260,
+    "sw090b": 32485,
+    "sw106a": 30655,
+    "sw106b": 32175,
+    "sw114b": 23390,
+    "sw119a": 33470,
+    "sw119b": 31620,
+}
+# Five additional possible pairs found on inspection, outside the unique matches.
+DISPUTED = {7565, 7656, 7567, 7658, 7568, 7659, 8525, 8619, 8527, 8621}
 MAT_HASHES = {
     name: digest
     for digest, name in (
@@ -197,16 +211,23 @@ def replay_days(df, exclude_names=False):
     total = {
         c: int(results[c].sum()) for c in ["n", "majority", "gap", "duration", "fixed"]
     }
-    differences = ((results.gap - results.majority) / results.n).to_numpy()
-    signs = np.array(list(itertools.product([-1, 1], repeat=len(differences))))
-    p = np.mean(abs(signs @ differences) >= abs(differences.sum()) - 1e-10)
+    signs = np.array(list(itertools.product([-1, 1], repeat=len(results))))
     print(results.to_string(index=False))
     print("Totals:", total)
     print("Macro recall:", by_class.mean().round(4).to_dict())
-    print(
-        f"Equal-date gain over majority {differences.mean():.4f}, paired sign-flip p={p:.5f}"
-    )
-    print("Dates beating majority:", int((differences > 0).sum()), "of", len(results))
+    for baseline in ["majority", "duration"]:
+        differences = ((results.gap - results[baseline]) / results.n).to_numpy()
+        p = np.mean(abs(signs @ differences) >= abs(differences.sum()) - 1e-10)
+        print(
+            f"Equal-date gain over {baseline} {differences.mean():.4f}, "
+            f"paired sign-flip p={p:.5f}"
+        )
+        print(
+            f"Dates beating {baseline}:",
+            int((differences > 0).sum()),
+            "of",
+            len(results),
+        )
     return total
 
 
@@ -279,6 +300,42 @@ def main(folder):
     replay_days(g, exclude_names=True)
     print("Sensitivity: omit every date with dual assignments from the larger sample")
     replay_days(g[~g.day.isin(conflict.day)])
+    print("W02 release guard: exclude onsets from 30 s before suspected release")
+    limit = g.Tag.map(RELEASE).fillna(np.inf)
+    valid = g.TsTo < limit - 30
+    removed = g[~valid]
+    print(removed[["Tag", "codaNUM2018", "TsTo"]].to_string(index=False))
+    if (
+        set(removed.Tag) != {"sw106a"}
+        or len(removed) != 25
+        or (removed.TsTo >= limit[~valid]).sum() != 24
+    ):
+        raise ValueError("Check release exclusions")
+    guarded = g[valid]
+    print("Guarded original, 13 dates")
+    clean = replay_days(guarded[guarded.day != "sw133"])
+    print("Guarded including sw133a, 14 dates")
+    extended = replay_days(guarded)
+    print("Guarded including sw133a, also exclude shared names")
+    strict = replay_days(guarded, exclude_names=True)
+    print("Guarded 14 dates, remove ten additional disputed assignments")
+    if not DISPUTED.issubset(guarded.codaNUM2018):
+        raise ValueError("Check disputed assignments")
+    fewer = guarded[~guarded.codaNUM2018.isin(DISPUTED)]
+    replay_days(fewer)
+    replay_days(fewer, exclude_names=True)
+    print("Original without the entire sw106 date")
+    replay_days(original[original.day != "sw106"])
+    for actual, expected in [
+        (clean, (1275, 686, 939, 801, 943)),
+        (extended, (1306, 686, 970, 901, 974)),
+        (strict, (1306, 409, 795, 830, 974)),
+    ]:
+        if (
+            tuple(actual[k] for k in ("n", "majority", "gap", "duration", "fixed"))
+            != expected
+        ):
+            raise ValueError("Unexpected release sensitivity result")
     if first != {
         "n": 1300,
         "majority": 711,
