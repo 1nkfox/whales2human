@@ -255,7 +255,7 @@ def build(prep):
             if nxt is not None and nxt["first"] <= E:
                 why["own overlap"] += 1
                 continue
-            if any(a <= E < b for a, b in blocks):
+            if any(a <= E <= b for a, b in blocks):
                 why["origin blocked"] += 1
                 continue
             cend = cls[cl_of[W["line"]]][1]
