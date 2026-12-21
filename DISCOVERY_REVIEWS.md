@@ -164,4 +164,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
 
+*Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
+
 *Reviewed 2026-12-20 in [#131](https://github.com/DenisSergeevitch/whales2human/pull/131). No discovery changed. The [matched-reply](theories/failed/matched-reply.md) test is inconclusive after review. The annotations cannot show that the other whale was silent, so the earlier failed verdict is withdrawn. Nothing supports the hypothesis. Earlier: in [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) the [quick opening test](theories/current/paired-opening.md) lacked support across dates. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
