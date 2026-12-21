@@ -96,6 +96,44 @@ def selftest():
     print("fixed switch and exhaustive sign checks passed", count)
 
 
+def contamination(target, control, longer):
+    """Sensitivity to individual mismatches, holding the rate cap at 50 ppm."""
+    for ppm in (10, 50):
+        x, t, _ = geometry(control, ppm)
+        pair = max((abs(x[i]-x[j])-t[i]+t[j], j+1, i+1)
+                   for i in range(len(x)) for j in range(i))
+        print("248 limiting pair, ppm, tolerance (m)", pair[1:], ppm, pair[0]/(2*UNIT))
+    x, t, excess = geometry(target, 50)
+    _, proof = solve((x, t, excess))
+    y = [abs(2*v-c) for v, c in zip(x, proof)]
+    print("witness max adjacent step (m/s), run numbers", max(
+        (max(0, abs(y[i]-y[i-1])-120*UNIT)/(2*UNIT)*S/(target[i][0]-target[i-1][0]),
+         i, i+1) for i in range(1, len(target))))
+    ids = range(len(target))
+    pairs = sorted(((abs(x[i]-x[j])-t[i]+t[j], j, i) for i in ids for j in range(i)),
+                   reverse=True)
+    for k in (2, 3):
+        count = total = 0
+        for skip in itertools.combinations(ids, k):
+            total += 1
+            peak = next(v for v, i, j in pairs if i not in skip and j not in skip)
+            subset = ([x[i] for i in ids if i not in skip],
+                      [t[i] for i in ids if i not in skip], peak)
+            if clock(subset, 1060*UNIT) is not None:
+                if count == 0:
+                    print("first successful deletion, width (m)", [r+1 for r in skip],
+                          max(0, solve(subset)[0]/UNIT-60))
+                count += 1
+        print("remove, at most 1000 m, total", k, count, total)
+        if count:
+            break
+    h = [(r[0]//S+prior["START"][241])//3600 for r in longer]
+    print("12 gaps full width (m)", max(0, solve(geometry(longer, 50))[0]/UNIT-60))
+    print("12 gaps weakest width (m), hour", min(
+        (max(0, solve(geometry([r for r, a in zip(longer, h) if a != v], 50))[0]/UNIT-60), v)
+        for v in set(h)))
+
+
 def main(path, details):
     selftest()
     series = prior["read"](path)
@@ -123,6 +161,7 @@ def main(path, details):
             print("weakest hour, width", min(drop, key=drop.get), min(drop.values()))
         print("2000 m required", required >= 2000*UNIT)
     print("inconclusive" if tolerance > 30 else "passes" if required >= 1000*UNIT else "fails")
+    contamination(target, control, prior["match"](*series[241], 4230*S, 12)[0])
 
 
 if __name__ == "__main__":
