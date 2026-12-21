@@ -143,3 +143,31 @@ recovered all six turns. Four passed all peaks, all on 3 February
 including untyped calls broke that tie. Best monotone error equalled H,
 also by enumeration. Run the unchanged scorer on the full sample and
 the separate checker including its enumeration. No revisions to gates.
+
+## After both scores
+
+[Locked run](https://github.com/Waland2/whales2human/commit/579ee24ffc373eb167e174df15f05b77af41dac4)
+gave rank 9/13 (21/84 allocations), balanced accuracy .6875. The marker
+is inconclusive. Retire the forecast. Across 42 turns on four dates,
+H .074867805, fixed .128857203, variety .149464669. The independent
+recount agreed on 11 whales, 42 turns and a best decreasing-weight
+score equal to H. Only four turns had all four peaks. None from 2010
+did. All work below is post hoc, with no change to the original scores.
+
+* Check the weight bound by prefix sums of the derivative at zero and
+  repeat it omitting one date at a time. Enumerate the 144 distinct
+  rotations. Check sensitivity to equal turns, to keeping only the
+  first decision in each fragment and to the alternative type release.
+* The only same-stage mixed pair shared one recording with ≥2 typed
+  calls each. Check the influence of one typed call there and of one
+  recording on their overall order. Audit individual changes in the
+  .5 classification as dates accumulate, without using future dates.
+* Does one common audio offset explain the missing peaks? For each
+  recording with decisions, choose a time shift on **other fragments**
+  only, maximizing channel-one support at annotated first and second
+  clicks over ±300 ms in 1 ms steps. Use the same 20 displaced controls,
+  breaking ties by least absolute shift then earlier. Compare on the
+  scored fragments with zero and the full grid. Check crop length against
+  annotated duration + 1 s to within one sample plus .1 ms. An offset
+  chosen on the test fragments cannot validate the clock. Do not change
+  a forecast or use absence of peaks as evidence of silence.
