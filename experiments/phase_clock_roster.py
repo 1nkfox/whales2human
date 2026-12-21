@@ -149,9 +149,13 @@ def candidates(seq,flags,lag,flow=None):
         pair = None
         if len(wearers)>=2 and wearers[-2]>left:
             p = wearers[-1]-wearers[-2]
+            if not valid_period(p):
+                flow["A_outside"] += 1
             if valid_period(p):
                 pair = Clock(b.tag,b.rec,t/S,p/S,(b.start-old)/S,
                              (t-b.start)/S,(t-wearers[-1])/S)
+        else:
+            flow["A_missing"] += 1
         yield t,pair
 
 
@@ -224,7 +228,7 @@ if __name__=="__main__":
         for mode in COUNTS:
             flow = Counter()
             rows,counts = census(Path(sys.argv[1]),mode,flow)
-            missing = sum(v for k,v in flow.items() if k!="B_onsets")
+            missing = sum(v for k,v in flow.items() if k!="B_onsets" and not k.startswith("A_"))
             assert flow["B_onsets"]-missing==COUNTS[mode][0]
             print(json.dumps(dict(mode=mode,columns=["eligible","retained","paired"],
                                   by_day=counts,total=COUNTS[mode],flow=flow,
