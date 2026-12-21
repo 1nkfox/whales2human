@@ -91,6 +91,12 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+## T-1036 Can the absolute waits rule out a planned power target?
+
+[Plan](sign-ceiling/plan.md) · [Reproduction](sign-ceiling/) · [Results](../theories/current/sign-ceiling.md)
+
+Check the best possible evidence from masked absolute waits and visit counts. Reproduce finite power bounds and repeated-group limits.
+
 ## Calibrate a rare-event decision rule
 
 [F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
