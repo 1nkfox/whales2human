@@ -59,3 +59,9 @@ Report counts (opportunities, with and without cue, exclusions) and the class di
 ## Claim limit
 
 This is an exploratory reanalysis of reused annotations. Click count is a coarse view of coda type. A pooled "other voice" is not an identified caller. Hearing is assumed from a coda having ended before the wearer started. Travel time is unknown.
+
+## Revisions (after the plan commit 688f4056)
+
+- **Implementation detail, disclosed:** both scripts use a reference-class parameterisation (class ≤3 fixed at zero) and a 1e-3 penalty on the intercepts for numerical stability when a class is rare in a training fold. The plan said "unpenalised". The penalty was set before the first score. Everything else is as written.
+- **Checker fix:** the first checker run used full Newton steps, which diverged on six folds. It now halves steps on the penalised objective. Only the checker changed. Afterwards it matched every date gain within 0.0005 bits.
+- **Post hoc, labelled in the results:** `--lam 10/100/1000` reruns, added after the first score showed large losses, to ask whether the failure was only overfitting. They do not change the frozen verdict.
