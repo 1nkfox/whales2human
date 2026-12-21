@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Fourth pulse step
+
+[T-897 plan](pulse-slip-plan.md) · [Report](../theories/failed/pulse-slip.md)
+
+Set R to the original [S19A](../SOURCES.md#s19a-retagged-deployment)
+retagged CSV. Both scripts verify its hash. Tested with Python 3.14
+and NumPy 2.5.5. No model files or other input tables are required.
+
+```sh
+python3 -IB experiments/pulse_slip.py "$R"
+python3 -IB experiments/pulse_slip_check.py "$R"
+```
+
+Compare the five summary rows with the five lines in the checker.
+Each lists triples, dates, events and five date-weighted Brier losses
+in order of added cue, history, training prevalence, nearest previous
+maximum and replaced pulse measurements. The primary calculation
+also prints standardized slope, dates, misses, omissions, and a
+post hoc refit excluding constant A. Expect 72/11/14 on the main
+panel, with .197007 vs .175761 for cue vs nearest.
