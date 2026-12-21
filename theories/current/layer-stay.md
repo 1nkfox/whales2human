@@ -156,3 +156,76 @@ starting at A matched all 525 cases and outcomes on the same recordings.
 The next test needs new pairs with measured arrivals, prey depth and
 continuous tracks. Compare similar approaches to the same prey layer
 with and without received buzzes before B has settled.
+
+## Two more pairs on the same date
+
+On 12 September 2019 a third whale, 255d, carried a tag alongside
+255b and 255c. The [3S field report](../../SOURCES.md#s164f-double-deployments)
+lists three animals with four tags in CEE09. The focal whale carried
+both 255a and b. The Figure 3.12 caption repeats c, but its map and
+the deployment table distinguish c and d. We excluded 254a, which
+overlapped in time but belonged to a different experiment. See also
+[#333](https://github.com/DenisSergeevitch/whales2human/pull/333)
+and [#401](https://github.com/DenisSergeevitch/whales2human/pull/401).
+
+[Wensveen et al., Table 1](../../SOURCES.md#s160w-norway-2019-paired-tags)
+report a pressure sensor failure during baseline on 255d. The archive
+retains 235 consecutive baseline minutes with all required fields,
+09:00–12:54 UTC. We used those boundaries, then repeated the test
+without the last 30 or 60 minutes, including any affected follow-up.
+The precise onset of the problem is unknown.
+
+[Before scoring](../../experiments/layer-stay-plan.md#additional-tag-on-12-september-2019)
+we kept the same forecast and held out all of experiment 8. Only
+336 opportunities from experiments 1, 3 and 9 trained the two models.
+The two extra pairs share a whale and a date. We report them separately
+and leave the original averages unchanged.
+
+| Pair | No start, stays / trials | Start, stays / trials | History loss | With buzz | Gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 255b/d | 3/10 | 7/19 | .644151 | .634701 | +.009451 |
+| 255c/d | 2/8 | 2/8 | .483814 | .500066 | −.016251 |
+
+**Only one direction improved.** Predicting b from d helped on average
+(+.030929 over 19 forecasts). Predicting d from b hurt (−.031359 over
+10). Both c → d and d → c lost (−.023950 over 10 and −.003419 over 6).
+At 255d row 43284, the start on 255c row 42820 raised the forecast
+from .490 to .538. The second sample was 88 m above the center.
+
+| Challenge | b/d cases and gain | c/d cases and gain |
+| --- | ---: | ---: |
+| Drop 255d's last 30 minutes | 20 · +.009109 | 14 · −.019807 |
+| Drop its last 60 minutes | 12 · +.001513 | 13 · −.023800 |
+| Drop shared recipient boundaries | 28 · +.009008 | 15 · −.016333 |
+| Exclude B already inside at both pre-cue checks | 25 · +.009791 | 14 · −.002427 |
+| Nonoverlapping outcomes | 17 · +.003092 | 12 · −.014980 |
+| Reflected center | 29 · −.016775 | 16 · −.013366 |
+| Every caller −20 s, refit | 22 · −.012124 | 16 · −.023485 |
+| Every caller +20 s, refit | 30 · −.004298 | 20 · −.024931 |
+
+Of 999 hourly rotations, 37 matched or beat b/d and 771 matched or
+beat c/d. Only 25/29 and 12/16 rows fell in recipient hours with both
+flags. Each new pair shared one recipient boundary with b/c and none
+with the other new pair. From 1,319 and 752 starting B minutes, the
+ordered exclusions were 255 and 54 for B history, 604 and 238 for A
+history or timing, 163 and 169 shallow, 268 and 275 outside the band
+and zero for follow-up.
+
+**Two post hoc checks.** Removing each uninterrupted run of eligible
+minutes on one recipient left gains of +.000575 to +.016599 across
+12 runs for b/d and −.020606 to −.008843 across 11 for c/d. Three
+consecutive stays on b (rows 42006–42008) account for most of the
+b/d gain. Without them it fell below the planned .002 target.
+
+Moving only 255d's clock 20 s earlier, in both roles, kept training
+fixed and turned the b/d gain into −.020472 on 23 cases. The original
+lags of 76.8 and 103.2 s moved outside the 60 to under 120 s window
+in opposite directions. **None of the original cue and recipient
+row pairs survived.** Moving it 20 s later preserved all 29 and
+gave +.011999. For c/d both shifts lost (−.023658 on 20 and −.013638
+on 16). These shifts test dependence on bin assignment. There is no
+measurement here of clock error or of which buzz reached another whale.
+
+The independent implementation matched all 45 additional forecasts.
+This one reused date cannot meet the three-group minimum. The result
+remains **inconclusive**.

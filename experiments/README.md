@@ -4275,3 +4275,24 @@ flag. Either signed depth offset `delta1` or `delta2` outside [−75, 75] m
 defeats a stay. A forecast worsens if the probability of the observed
 outcome falls. The extra equal-minute and mark contributions describe
 the frozen scores after the fact.
+
+### Third tag on 12 September 2019
+
+Use the same environment and S160W file. Each command pairs one
+wearer with 255d, with experiment 8 entirely excluded from fitting.
+[Plan](layer-stay-plan.md#additional-tag-on-12-september-2019) ·
+[results and limits](../theories/current/layer-stay.md#two-more-pairs-on-the-same-date).
+
+```sh
+for partner in 255b 255c; do
+  "$P" -I experiments/layer_stay.py "$S" --third-tag "$partner" --details > "$D/$partner.txt"
+  "$P" -I experiments/layer_stay_check.py "$S" "$D/$partner.txt" --third-tag "$partner"
+done
+```
+
+Expect 10/29 stays for b/d (.644151 → .634701), 4/16 for c/d
+(.483814 → .500066). Removing the last 30 and 60 minutes of 255d
+leaves 20 and 12 cases for b/d, 14 and 13 for c/d. The checker
+reconstructs each cut and the shared recipient counts. The scorer
+also reports omission of consecutive runs and shifts of 255d alone.
+Keep both pair scores separate from the original averages.

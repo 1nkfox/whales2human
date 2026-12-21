@@ -226,11 +226,25 @@ def third_checks(tracks, partner, df, score):
         print(a, "to", rows.B.iloc[0], "stays/trials by mark",
               {k: (int(g.stay.sum()), len(g)) for k, g in rows.groupby("mark")})
         summary("direction", rows)
+    d = tracks["255d"]
+    last = d.time[d.base].max()
     for minutes in (30, 60):
-        d = tracks["255d"]
-        last = d.time[d.base].max()
         shorter = replace(d, base=d.base & (d.time <= last - minutes*600))
-        summary(f"trim {minutes} min", score(trimmed=shorter))
+        summary(f"trim {minutes} min", score(tag_d=shorter))
+
+    # Post hoc checks. One clock shift must move 255d even when it is B.
+    for shift in (-20, 20):
+        moved = replace(d, time=d.time + shift*10)
+        shifted = score(tag_d=moved)
+        summary(f"255d alone {shift:+d}s", shifted)
+        if not shifted.empty:
+            print("original anchor and cue matches",
+                  len(df.merge(shifted, on=["b_row", "a_row"], validate="1:1")))
+    runs = (df.B.ne(df.B.shift()) | df.time.diff().ne(600)).cumsum()
+    print("omit each contiguous B run, first and last R rows and remaining gain")
+    for run, rows in df.groupby(runs):
+        print(rows.B.iloc[0], rows.b_row.iloc[0], rows.b_row.iloc[-1],
+              round(df.loc[runs != run, "gain"].mean(), 8))
 
 
 def main():
@@ -245,13 +259,13 @@ def main():
     tracks = read(args.file, third=bool(partner))
     earlier = read(args.earlier, True) if args.earlier else None
 
-    def score(offset=0, reflect=False, trimmed=None):
+    def score(offset=0, reflect=False, tag_d=None):
         if partner:
             train = {g: tags for g, tags in PAIRS.items() if g != 8}
             fit = opportunities(tracks, offset, reflect, train, report=False)
-            tags = tracks if trimmed is None else {**tracks, "255d": trimmed}
+            tags = tracks if tag_d is None else {**tracks, "255d": tag_d}
             test = opportunities(tags, offset, reflect, {8: (partner, "255d")},
-                                 report=trimmed is None)
+                                 report=tag_d is None)
             return predict(test, training=fit) if len(test) else test
         later = opportunities(tracks, offset, reflect, report=earlier is None)
         if earlier is None:
