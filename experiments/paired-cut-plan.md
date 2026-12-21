@@ -100,3 +100,23 @@ Keep this conservative rule, report the limitation. Print the
 extra-channel links too for independent recounting. The confirmation
 flag on two-channel targets is vacuous and only the array has
 confirmed scores. No scoring changes.
+
+## After both panels
+
+At [45bcc0cb](https://github.com/vezmenov/whales2human/commit/45bcc0cb)
+all nine 1987 targets lost, 219.506836 → 260.409614 ms. Five
+unresolved. No array cue case passed the extra channels at true
+alignment. Add three diagnostics without changing the scores.
+
+1. Bound any gain from the five missing targets by the distance
+   between the two point forecasts (triangle inequality).
+2. Flag 1987 cases consistent with a fixed delay between A and B
+   (both interval differences ≤2 ms on their respective channels)
+   or strong copies (one of the two A marks has absolute normalized
+   waveform match ≥0.55 with a B mark on both microphones under
+   the same 64-sample, ±24-sample comparison). A weak match cannot
+   rule out an echo. Check the B-only and A-only stages of the
+   extra-channel screen to locate the losses.
+3. Recheck all real-alignment cue cases with the lag tolerance
+   halved, by flagging survivors of the original links. This is
+   an assignment sensitivity, no new search for a winning rule.
