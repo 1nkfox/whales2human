@@ -1,6 +1,6 @@
 # Does the tag wearer start into another whale's coda beyond its own calling cycle?
 
-[T-PRNUM · #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · parent [T02 shared rhythm](shared-rhythm.md) · @OWNER · 2026-12-21 · exploratory, reused recordings
+[T-737 · #737](https://github.com/DenisSergeevitch/whales2human/pull/737) · parent [T02 shared rhythm](shared-rhythm.md) · @Takexito · 2026-12-21 · exploratory, reused recordings
 
 **Supported as frozen (exploratory).** The tag wearer is the whale carrying the recording tag, so its own codas are the best-annotated events in the file. Compare moments at the same time since the wearer's own last coda ended. In the second after another voice's coda begins, the wearer starts a coda about **2.5×** as often as at other moments (hazard ratio 2.54, date jackknife 2.24–2.87). The comparison model also accounts for:
 
