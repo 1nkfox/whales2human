@@ -4229,3 +4229,36 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Chorus before a dive
+
+[Plan](chorus-dive-plan.md) · [analysis](chorus_dive.py) · [result](../theories/current/chorus-dive.md).
+Exploratory replication. Set D outside this checkout. Python 3.11 or newer
+with NumPy and SciPy. The script checks the hash of
+[S19A](../SOURCES.md#s19a-retagged-deployment) and of every
+[S06](../SOURCES.md#s06-depth-and-posture) file listed in
+[inputs.sha256](inputs.sha256), and prints the hash of the four that are not
+listed there. The following uses the public **Download All** ZIP (about
+3 GB) and extracts only the 14 files.
+
+```sh
+mkdir -p "$D/retagged" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for f in sw14_106aprh10 sw14_114bprh10 sw14_119bprh10 sw15_061bprh10 sw15_078aprh10 sw15_085aprh10 sw15_090bprh10 sw15_091bprh10 sw15_097aprh10 sw15_100bprh10 sw16_103aprh10 sw16_115bprh10 sw16_133bprh13 sw16_134aprh13
+do
+    unzip -jn "$D/S06-v2.zip" "*/${f}.mat" -d "$D/S06"
+done
+python3 -I experiments/chorus_dive.py "$D/retagged/codas.csv" "$D/S06" --details
+```
+
+Expect 14 tags, four hash notes (097a, 100b, 115b, 134a) and 89 bouts with
+3 outside the record and 1 without follow-up. All bouts: all-`1+1+3` 6/15,
+other 19/70, difference +0.1286, tail 0.1834. Shallow bouts: 5/7 and 16/35,
++0.2571, tail 0.2440. Leave one date out +0.0410 to +0.3121. Section 2:
+baseline log loss 0.7974, pooled gain −0.03038, shuffle 95th percentile
++0.07041, tail 0.6120, 4 dates with both kinds. Verdict inconclusive. The
+"all tags" sensitivity line only differs from the main one if depth files
+for further tags are present in `$D/S06`. Details list each scored bout with
+tag, end time, codas, outcome, label, share and the wearer's state. About
+11 s. No manual steps.
