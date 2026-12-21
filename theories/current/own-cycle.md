@@ -303,6 +303,13 @@ These are reported by their authors on #465 and were not recomputed in this repo
 - **Date deletions with both controls** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/465#issuecomment-7904337767)). This combines the literal post hoc censor with same-cluster risk sets, then removes each date from training and testing and refits. The pooled result is HR 0.731 and held-out gain −0.001049 nats/start. HR stays below 1 under every deletion (0.555–0.774). Only 2015-03-02 reverses the pooled gain sign: without it the gain is +0.009254. Our reading is unchanged. The shortage is stable, and the forecast gain depends on one date and on how local the comparison is.
 - **Audio check of cue/return pairs** (@abarsegov). Both calls could be placed in the S07 audio for 4 of the 135 cue-positive starts, all on sw061b. Two pairs had enough clicks, and their channel delays differed by 0–1 samples. Similar delays can come from different whales, and none of the four tests the IPI-near subset. The source question (misassigned wearer calls vs similar-sized companions) stays open.
 
+- **Waveform pulse intervals and the IPI-near split** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/465#issuecomment-7911931213), with #748's estimator).
+  - With click marks and caller labels held fixed, changing only the inter-pulse intervals cannot change the full fit, which stayed at HR 0.781. It can only move calls across the 0.10 ms split.
+  - Replacing the table IPI with all 99 available waveform estimates (17 calls change group) gives HR 0.944 excluding near and 0.548 near only. The table gives 0.946 and 0.546. Only 6 of 135 exposed starts had a mapped cue.
+  - In a simulation with 22.5% independent IPI errors across tags, the median HR excluding near was 0.889 (0.837–0.946 over 200 draws) and near only 0.580 (0.464–0.704). The near-only HR stayed lower in every draw.
+  - A deliberately adverse, outcome-aware construction reverses the near-only sign: doubling the IPIs of 32 near calls that never cued a start gives HR 1.007 near only and 0.770 for the complement. This shows the limit of the independent-error assumption, not that those calls were wrong.
+  - Their conclusion: keep the current caution about the residual. Independent caller attribution is still needed.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
