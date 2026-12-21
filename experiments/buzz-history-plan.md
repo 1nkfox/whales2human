@@ -54,3 +54,14 @@ Run python -m experiments.buzz_history ../whales2human-inputs/sheet.zip --rows
 from the repository root. Print enrollment, scores and row IDs for
 independent checking. Recount key forecasts separately from the CSVs.
 If unsuccessful, do not search for a better cutoff on these dates.
+
+## After scoring
+
+Brier gains were -0.0101915, +0.0005372 and -0.0205950 in deployment
+order. The first and third dates lost despite doing better than the
+mean shuffle. To locate that difference, split the original gains
+by whether scored strata contain both cue values. Check which cue
+and outcome cells lost coverage. Bound the gain from reinstating
+missing rows, giving each omitted cued end up to 0.36 (p=0) and
+all other omissions zero at best. These are descriptive checks,
+not changes to the rule. Keep the primary verdict.
