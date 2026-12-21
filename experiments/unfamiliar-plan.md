@@ -1,0 +1,90 @@
+# Can a recording reveal a caller missing from the last 30 days?
+
+@Waland2 with OpenAI Codex · 2026-12-21 · exploratory follow-up to
+[T-785](https://github.com/DenisSergeevitch/whales2human/pull/785).
+The exposure and decisions below precede the new scores.
+
+**Prediction.** A short social click sequence (a coda) with both
+unusual relative gaps and unusual total duration can flag at least
+one caller outside the recent local list. This removes two hints from
+T-785. No speaker grouping and no number of returning whales are given
+for the query. The strongest rival is a familiar whale using a type
+missing from recent labeled calls. Longer recordings also have more
+chances for an extreme call. The test concerns a catalog entry.
+We cannot infer biological familiarity, arrival order, an unmarked
+whale's absence, or a response to a particular animal.
+
+**Exposure.** T-785 used these recordings. I know its pair scores,
+the 30-day type-specific errors and some individual durations. I
+inspected roster and coda-type coverage across types, including
+mixed recordings, and know the new group counts approximately.
+Many supposed newcomers in a single type already had a different
+type. I have not scored the following alarm. No untouched test set
+in this table. Related [T-166](../theories/failed/remote-voice.md),
+[#592](https://github.com/DenisSergeevitch/whales2human/pull/592) and
+[#634](https://github.com/DenisSergeevitch/whales2human/pull/634) ask
+about a particular name, or use another tag.
+
+## Freeze the catalog test
+
+1. [S82R](../SOURCES.md#s82r-recording-identifiers), allcodas keys
+   1–4930. Use four-digit IDs belonging to one unit only. A recent
+   caller has any such label in the same unit on days 1–30 before
+   this date. Count every named entry for membership even if unusable
+   for timing. For timing use positive gaps, ≥4 clicks and the last
+   ELKI2name token excluding noise. Before removing noise, discard
+   both sides of same-day same-length different-ID matches within
+   2 ms on every gap, then exact duplicates within ID and date
+   (keep first). Do not update on this date. Earlier membership
+   and acoustic profiles come from the catalog, never from guesses.
+2. Use each date × social unit × REC with eligible labeled calls
+   and ≥2 recent IDs. At its close, hide all target names. Flag
+   the presence of a caller missing from the library among those
+   calls. Equal weight to recordings per class within date, then
+   equal dates per class. Also report raw counts, mixed vs entirely
+   new, labeled groups, calls, dates, social units, exclusions and
+   every error. Never treat calls as independent trials. The
+   historical part has no IPI, within-record clocks or recipient.
+3. Reference per ID and (type, click count) is its mean feature
+   vector on the most recent eligible day for that type in the
+   window. Use centered natural log gaps and log total first-to-last
+   duration. Compare each query with every reference for that type.
+   Squared distance = mean squared difference between centered
+   log gaps + squared difference in log duration. Flag the recording
+   if any query lacks that type or its nearest distance exceeds .10
+   (roughly a ten percent timing change, chosen without a fit).
+   With no match output unknown. Otherwise the unique nearest
+   candidate gives a provisional name. Abstain on equal names.
+   The alarm uses distance alone. Catalog types and social units are
+   supplied context, possibly assigned retrospectively.
+4. Compare against flagging only types absent from the library,
+   either feature alone at .10 and a constant decision (balanced
+   accuracy .5). Require ≥75% sensitivity and ≥75% specificity,
+   ≥10 percentage points balanced gain over type absence alone,
+   positive gain after omitting each target date, ≥6 dates with
+   positives and ≥6 with negatives. Report influence of units,
+   recordings containing both classes and excluding unsupported
+   calls. For each mixed recording compare an absent group's alarm
+   fraction with a returning group's, splitting ties and averaging
+   first over pairs then recordings then dates. Show how often
+   different types alone can explain it. These are descriptive.
+5. Post hoc upper limit even if the cutoff knew the answers.
+   Search all common cutoffs on the same distances, including
+   never flagging supported calls. Keep unknown types fixed.
+   Also grant a second policy ignoring unsupported calls entirely
+   where at least one call remains. Report the best specificity
+   retaining ≥75% sensitivity. Audit cases by an independent
+   extraction and a second distance formula before drawing conclusions.
+
+## Other evidence
+
+The tag release S19A contains pulse information and can be linked
+to spectra. I know its focal counts, prescreening coverage, 2015
+repeat names and the earlier tag analyses. Check same-unit support,
+cross-tag duplicate and source-label limitations before trying a
+separate acoustic comparison. Record that design before scoring it.
+A recipient test needs an independently attributable other caller
+with and without a prior entry on multiple dates, a tracked listener,
+audible time order and baselines using its own recent activity.
+Check availability before claiming anything about behavior.
+A separate agent is screening other archives for independent labels.
