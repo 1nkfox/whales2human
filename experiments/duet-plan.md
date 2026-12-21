@@ -253,3 +253,30 @@ tighter ones. Also drop each historical date in turn and rebuild the
 library and radius. Count lost support separately. Check the effect
 of weighting each excerpt equally on the five tag queries. These
 checks cannot turn one deployment into independent evidence.
+
+### Field checks after the first sensitivity analysis
+
+The seven tight links force agreement within their tolerance. Five
+of 16 corners on the wider 13-link comparison switch the winner.
+Both correct returns survive all 24 historical date omissions. The two
+misses concern one individual. Keep those results and the cutoffs.
+
+Two source checks suggest targeted challenges. These are **post hoc**.
+The ID-day counts and all previous results are known.
+
+- The [field supplement](../SOURCES.md#s24g-identity-cues) separates
+  2005, 2007/09 and 2008/10 recording systems. Only one same-unit
+  pair has ≥3 eligible 5R1s per ID on two such systems and later tags.
+  Repeat the original two-way assignment between each pair of systems
+  including tags, averaging equally over dates as above. Allow
+  different recording dates within each system. A reversal challenges
+  portability. This loses the same-recording control. Group by year
+  as a proxy for equipment, never infer a specific serial number.
+- [Beslin's 2015 photo-ID roster](../SOURCES.md#s785b-dominica-roster)
+  pools units F and U. Check these two 2015 F deployments again with
+  all historical F and U candidates together. Keep the same radii.
+  Also measure how much the actual differences between receiver
+  copies could change the result. Use each linked call's largest
+  absolute gap difference as its bound in all four coordinates.
+
+These are diagnostics of the failed rule. Do not select a new one.
