@@ -14,7 +14,7 @@ The margin is thin:
 
 On the 2018 [S04](../../SOURCES.md#s04-may-recordings) tags of Gubnitsky et al., T-124 counts 28 wearer replies within 2 s after another whale's coda, against 44.5 expected. [#404](https://github.com/DenisSergeevitch/whales2human/pull/404) found no missing *wearer* codas. Its reviewers pointed to the other direction: an unmarked faint coda from another whale just before a wearer coda would turn that wearer coda into a quick reply.
 
-@siriusfreak's exploratory count in that review found 41–42 unmarked 3–15-click groups. Of these, 8 ended 0–2 s before a wearer coda and 3 ended 2–4 s before one. Adding all of them gave 0.73 (0.44–1.00). The maintainer asked us to record this as an untested alternative. Those numbers were known before our plan.
+@siriusfreak's exploratory count in [that review](https://github.com/DenisSergeevitch/whales2human/pull/404#pullrequestreview-6433659333) (his numbers, not recomputed) found 41–42 unmarked 3–15-click groups. Of these, 8 ended 0–2 s before a wearer coda and 3 ended 2–4 s before one. Adding all of them gave 0.73 (0.44–1.00). The maintainer asked us to record this as an untested alternative. Those numbers were known before our plan.
 
 **Overlap with our own open PR [#888](https://github.com/DenisSergeevitch/whales2human/pull/888).** Its Arm A had already searched the same audio with almost the same rule: a threshold at the 10th percentile of annotated non-wearer clicks, and 3–15 picks within 3 s. It added the groups to T-738's model:
 
@@ -82,7 +82,7 @@ The groups that end within 4 s of a wearer coda are listed below with clip times
 | sw143a_Coda_7 | 86.742 | 3 | 0.045 | buzz-like | 0–2 s |
 
 - **The largest share comes from one clip.** Three of the seven possible codas at 0–2 s are in sw140a_Coda_15. Its threshold (0.0046) is less than a quarter of any other clip's. It alone yields 14 of the 41 candidates and has 4 trains too long to keep. Its three groups (6–7 clicks, median intervals 0.40–0.42 s) could be fragments of a distant whale's regular clicks, split where the rule refuses to group across an annotated row [INFERENCE].
-- **No delayed copies.** @siriusfreak saw about five groups that looked like delayed copies, and the frozen rule finds none. It demands 1 ms agreement at a single delay, so it would miss multipath echoes whose delay drifts.
+- **No delayed copies.** @siriusfreak saw about five groups that looked like delayed copies ([review](https://github.com/DenisSergeevitch/whales2human/pull/404#pullrequestreview-6433659333); not recomputed), and the frozen rule finds none. It demands 1 ms agreement at a single delay, so it would miss multipath echoes whose delay drifts.
 - **One borderline buzz.** sw143a_Coda_7 at 79.7 s has a median interval of 0.052 s, just above the 0.05 s buzz bound. Counting it as a coda follows the rule and favours the alternative.
 
 ## Power
