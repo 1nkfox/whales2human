@@ -11,13 +11,12 @@ are printed; per-click tables go to --out (keep outside the repository).
 
     python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage inventory
     python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage clock
-    python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage score --views "$O/views.csv"
+    python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage score [--views "$O/views.csv"]
     python -I experiments/two_tag_labels.py --self-test
 """
 import argparse
 import csv
 import hashlib
-import importlib.util
 import math
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -48,6 +47,7 @@ C = 1500.0
 TWIN_DROP = False       # attempt 1 dropped them (see the plan, after scoring)
 OVERLAP_RATIO = 2.0     # plan said 3.0; changed label-free after the inventory (addendum)
 DECOY_SHIFTS = (0.73, -0.73, 1.71, -1.71, 3.29, -3.29)
+LAMBDA = 1.0            # ridge penalty of the level-only model in S3 (as in caller_audio.py)
 
 
 def sha256(path):
@@ -635,19 +635,46 @@ def s2_views(views, vcsv, title):
             print(f"    {pr}: {rate(sum(not v['own'] for v in l2), len(l2))}")
 
 
-def s3(views, vcsv, ca_mod, title):
+# fit_logistic and predict are copied unchanged from experiments/caller_audio.py
+# (the caller-from-audio scorer, #PR-AUDIT) so that this script imports nothing
+# from another branch; S3 needs them for its level-only model.
+
+def fit_logistic(X, y, lam=LAMBDA):
+    mu, sd = X.mean(0), X.std(0)
+    sd[sd == 0] = 1
+    Z = np.column_stack([np.ones(len(X)), (X - mu) / sd])
+    w = np.zeros(Z.shape[1])
+    pen = np.full(Z.shape[1], lam)
+    pen[0] = 0
+    for _ in range(100):
+        p = 1 / (1 + np.exp(-Z @ w))
+        g = Z.T @ (p - y) + pen * w
+        H = (Z * (p * (1 - p))[:, None]).T @ Z + np.diag(pen)
+        step = np.linalg.solve(H, g)
+        w -= step
+        if np.max(np.abs(step)) < 1e-10:
+            break
+    return dict(w=w, mu=mu, sd=sd)
+
+
+def predict(m, X):
+    Z = np.column_stack([np.ones(len(X)), (X - m["mu"]) / m["sd"]])
+    return 1 / (1 + np.exp(-Z @ m["w"]))
+
+
+def s3(views, vcsv, title):
     print(f"\n## S3 · Tool and cues vs physics own side (annotated views) {title}")
     allv = list(vcsv.values())
     tr = [v for v in allv if v["date"] != "2018-05-20" and v["focal"] is not None and v["f1"] is not None
           and v["f3"] is not None]
-    m_lvl = ca_mod.fit_logistic(np.array([[v["f1"]] for v in tr]), np.array([v["focal"] for v in tr], float))
+    m_lvl = fit_logistic(np.array([[v["f1"]] for v in tr]), np.array([v["focal"] for v in tr], float))
     te = [v for v in allv if v["date"] == "2018-05-20" and v["focal"] is not None and v["f1"] is not None
           and v["f3"] is not None]
     sig = {}
     for tag in ("sw140a", "sw140b"):
         f = [v["table_ipi"] for v in te if v["tag"] == tag and v["focal"] == 1 and v["table_ipi"] is not None]
         sig[tag] = float(np.median(f))
-    plv = lambda w: float(ca_mod.predict(m_lvl, np.array([[w["f1"]]]))[0])
+    plv = lambda w: float(predict(m_lvl, np.array([[w["f1"]]]))[0])
     d = [v for v in views if v.get("own") is not None and v["key"] in vcsv]
     rules = {
         "tool A (abstain .2-.8)": lambda w: None if w["p_wearer"] is None or .2 < w["p_wearer"] < .8 else int(w["p_wearer"] >= .8),
@@ -730,16 +757,8 @@ def load_views_csv(path):
     return out
 
 
-def load_caller_audio():
-    spec = importlib.util.spec_from_file_location("caller_audio", HERE / "caller_audio.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
 def score(results, folder, views_csv):
-    vcsv = load_views_csv(views_csv)
-    ca_mod = load_caller_audio()
+    vcsv = load_views_csv(views_csv) if views_csv else {}
     views, trs = [], []
     for res in results:
         if "clock" not in res:
@@ -769,11 +788,16 @@ def score(results, folder, views_csv):
     s1_table([v for v in views if "u" in v and v["clip"]], "(views with a clipped click)")
     s2_trains(trs, "(primary)", listing=True)
     s2_trains([t for t in trs if not t["clip"]], "(no clipped clicks)")
-    s2_views(views, vcsv, "(primary)")
+    if vcsv:
+        s2_views(views, vcsv, "(primary)")
+    else:
+        print("\n## S2 (annotated views) and S3 skipped: they need the per-view features written by "
+              "caller_audio.py --out (#PR-AUDIT); pass --views")
     dec = [v for v in views if v.get("own") is not None]
     bad = [v for v in dec if (v["rel"] > 0) != (v["side"] == "a")]
     print(f"  annotated views: louder tag by raw relative level (a - b) disagrees with arrival side in {rate(len(bad), len(dec))}")
-    s3(views, vcsv, ca_mod, "(primary)")
+    if vcsv:
+        s3(views, vcsv, "(primary)")
     rotation_control(views)
     print("\n## K3 · offset moved by ± the median half separation h")
     for sgn in (+1, -1):
@@ -915,6 +939,27 @@ def decoys(found):
         print(f"  {fa.stem}/{fb.stem}: true {len(acc)} pairs / {len(trs)} trains; " + "; ".join(row))
 
 
+def recheck(folder, top=16):
+    """Post hoc, label-free (plan, after scoring, item 6): delay-consistent matching at the best lag of the
+    highest-scoring a/b clip pairs, with the K1 shifts. Clip pairs that do not overlap are a control that
+    cannot land on the same click train."""
+    files = sorted(Path(folder).glob("sw140*_Coda_*.flac"), key=lambda p: (p.name.split("_")[0], int(p.stem.split("_")[-1])))
+    rows = []
+    for x in [p for p in files if p.name.startswith("sw140a")]:
+        for y in [p for p in files if p.name.startswith("sw140b")]:
+            tau, n, bg = overlap(clicks_of(x), clicks_of(y))
+            rows.append((n / max(bg, 1), x.stem, y.stem, x, y, tau))
+    rows.sort(key=lambda r: (-r[0], r[1], r[2]))
+    print(f"\n## Recheck (post hoc, label-free): matching at the best lag of the {top} best-scoring a/b clip pairs")
+    for r, _, _, x, y, tau in rows[:top]:
+        ca, cb = clicks_of(x), clicks_of(y)
+        acc, trs = match(ca, cb, tau)
+        trs, _ = echo_screen(acc, trs, ca, cb)
+        dec = [len(match(ca, cb, tau, shift=sh)[0]) for sh in DECOY_SHIFTS]
+        print(f"  {x.stem}/{y.stem}: ratio {r:.2f}, tau0 {tau:+.3f} s: accepted {len(acc)}, trains {len(trs)}; "
+              f"K1 shifts {', '.join(f'{sh:+.2f} s {k}' for sh, k in zip(DECOY_SHIFTS, dec))}")
+
+
 # ---------------------------------------------------------------- self-test
 
 def self_test(seed=3, verbose=False):
@@ -982,8 +1027,9 @@ def self_test(seed=3, verbose=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--s04")
-    ap.add_argument("--stage", choices=("inventory", "clock", "score"), default="clock")
-    ap.add_argument("--views", help="views.csv written by caller_audio.py --out (for S3)")
+    ap.add_argument("--stage", choices=("inventory", "clock", "score", "recheck"), default="clock")
+    ap.add_argument("--views", help="views.csv written by caller_audio.py --out (#PR-AUDIT); "
+                    "needed only for S2 on annotated views and S3")
     ap.add_argument("--out", help="folder for per-click tables (outside the repository)")
     ap.add_argument("--skip-verify", action="store_true")
     ap.add_argument("--self-test", action="store_true")
@@ -996,6 +1042,9 @@ def main():
         print(f"S04 files verified {n_ok}, not in manifests {unknown}")
     found = inventory(a.s04)
     if a.stage == "inventory":
+        return
+    if a.stage == "recheck":
+        recheck(a.s04)
         return
     out = Path(a.out) if a.out else None
     if out:
@@ -1016,8 +1065,6 @@ def main():
                 print(f"  {r['fa'].stem}/{r['fb'].stem}: {1e6 * r['clock']['slope']:+.1f} ppm "
                       f"(boot sd {1e6 * np.std(b):.1f})")
     if a.stage == "score":
-        if not a.views:
-            raise SystemExit("--views is required for --stage score")
         found_ab = [(x, y, t) for x, y, t in found if x.name.startswith("sw140a") and y.name.startswith("sw140b")]
         views, trs = score(results, a.s04, a.views)
         decoys(found_ab)
