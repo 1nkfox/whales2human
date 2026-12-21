@@ -42,13 +42,11 @@ def distances(a, b):
     return dist(a[:-1], b[:-1]), abs(a[-1]-b[-1])
 
 
-def history(root, details):
-    marks = duet["historical"](root)
-    sections, flow = duet["historical_sections"](marks, "5R1", 2*MS)
+def enroll(marks, sections, details=False, omit=None):
     by_id = defaultdict(lambda: defaultdict(list))
     paired = set()
     for (day, unit, rec), groups in sections.items():
-        if day.year > 2010:
+        if day.year > 2010 or day == omit:
             continue
         if len(groups) > 1:
             paired.update(groups)
@@ -57,7 +55,8 @@ def history(root, details):
     lib, calibration = defaultdict(dict), []
     for (unit, who), days in sorted(by_id.items()):
         if sum(map(len, days.values())) < 3:
-            print("too few historical calls", unit, who)
+            if details:
+                print("too few historical calls", unit, who)
             continue
         x = np.array([np.mean([vector(marks[k][-1]) for k in keys], axis=0) for keys in days.values()])
         lib[unit][who] = x.mean(axis=0)
@@ -67,8 +66,9 @@ def history(root, details):
         if details:
             print("enroll", unit, who, *days.values())
     cutoff = np.sort(calibration, axis=0)[ceil(.75*len(calibration))-1]
-    print("historical", dict(flow), "library", {k: len(v) for k, v in lib.items()},
-          "calibration days", len(calibration), "radii", cutoff)
+    if omit is None:
+        print("library", {k: len(v) for k, v in lib.items()},
+              "calibration days", len(calibration), "radii", cutoff)
     return lib, cutoff, paired
 
 
@@ -187,6 +187,37 @@ def transfer(clean, labels, lib, cutoff, details):
     return selected
 
 
+def sensitivity(selected, clean, labels, lib, cutoff, marks, sections):
+    dates = {day for day, unit, rec in sections}
+    deletions = [enroll(marks, sections, omit=d)[:2] for d in sorted(dates)]
+    for t in selected:
+        day, unit, who = labels[t]
+        recs = duet["grouped"](clean[t], lambda c: c.rec)
+        equal = np.mean([np.mean([vector(c.gaps) for c in cs], axis=0) for cs in recs.values()], axis=0)
+        x = np.mean([vector(c.gaps) for c in clean[t]], axis=0)
+        answers = Counter()
+        for refs, radii in deletions:
+            if len(refs[unit]) < 2 or (who in lib[unit] and who not in refs[unit]):
+                answers["no support"] += 1
+            else:
+                answers[choose(decisions(x, refs[unit], 0), radii[0])] += 1
+        print("omit historical day", t, dict(answers), "equal REC", len(recs),
+              choose(decisions(equal, lib[unit], 0), cutoff[0]))
+
+
+def box(pairs, tolerance, refs, radius):
+    # Each coordinate of mean log gaps ranges between its two endpoint means.
+    # Centering is linear. Squared distance is convex, and the difference
+    # between two squared distances is affine, so checking 16 corners suffices.
+    gaps = np.array([a.gaps for a, _ in pairs])
+    corners = []
+    for signs in product((-1, 1), repeat=4):
+        x = np.log((gaps+tolerance*np.array(signs))/S).mean(axis=0)
+        ds = decisions(np.r_[x-x.mean(), 0.0], refs, 0)
+        corners.append(choose(ds, radius))
+    print("box tolerance ms", tolerance/MS, "corner labels", dict(Counter(corners)))
+
+
 def receivers(selected, clean, labels, lib, cutoff, all_calls, details):
     for t in selected:
         day, unit, who = labels[t]
@@ -199,6 +230,7 @@ def receivers(selected, clean, labels, lib, cutoff, all_calls, details):
         for strict in (False, True):
             subset = [(f, c) for f, c, tight in links if tight or not strict]
             if len(subset) >= 3:
+                box(subset, MS//5 if strict else 2*MS, lib[unit], cutoff[0])
                 for view in (0, 1):
                     x = np.mean([vector(pair[view].gaps) for pair in subset], axis=0)
                     ds = decisions(x, lib[unit], 0)
@@ -248,8 +280,12 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    library, radii, paired = history(args.root, args.details)
+    marks = duet["historical"](args.root)
+    sections, flow = duet["historical_sections"](marks, "5R1", 2*MS)
+    print("historical", dict(flow))
+    library, radii, paired = enroll(marks, sections, args.details)
     sample, credits, table, calls = tags(args.root, paired)
     chosen = transfer(sample, credits, library, radii, args.details)
+    sensitivity(chosen, sample, credits, library, radii, marks, sections)
     receivers(chosen, sample, credits, library, radii, calls, args.details)
     channels(args.root, sample, credits, table)
