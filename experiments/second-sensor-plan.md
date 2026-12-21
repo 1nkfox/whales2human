@@ -141,3 +141,16 @@ or later by a tenth of a pitch period, keeping sets fixed. Also
 recompute scores counting a grid control no more than once per tag,
 taking sets in time order and skipping a whole set on any reuse.
 These checks cannot reverse the verdict.
+
+## Review checks after scoring
+
+[@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/427#pullrequestreview-6434217861)
+raised control reuse, balance and power. Both RMS terms use the last
+ten seconds ending at issue in the original implementation. Leave
+that definition and all scores intact. Count distinct late controls,
+depth and time gaps, and controls with a new marked start before
+the outcome deadline. Drop entire sets with such a control as a
+sensitivity only. Also compute the conditional chance of positive
+mean gain under a doubling with fixed totals and independent sets.
+This deliberately simplified diagnostic ignores repeated controls,
+date dependence and variation in event totals across samples.
