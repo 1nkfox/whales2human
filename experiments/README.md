@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Opening tempo at equal catalogue spacing
+
+[T-797 plan](footprint-plan.md) · [Report](../theories/current/footprint.md).
+Set `$F` to the OSF [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+file `pacific_coda_data.csv` in its original order. Use a fresh private
+directory `$D` outside the checkout. Both scripts check SHA-256. Use
+Python 3.11+ and NumPy, tested with 3.14.6 and 2.5.5.
+
+```sh
+python3 -IB experiments/footprint.py "$F" --details "$D/footprint.tsv"
+python3 -IB experiments/footprint_check.py "$F" "$D/footprint.tsv"
+```
+
+Expect an initial difference .039745 on 30 dates, followed by
+545 triples on 27 dates. Same-site and other-site errors are
+.111340 and .134265. The separate checker directly enumerates
+the original pairs and verifies all matching indices, dates and
+errors by looking for midpoints. No coordinates are output.
