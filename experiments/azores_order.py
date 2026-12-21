@@ -27,13 +27,18 @@ def groups(columns, left):
                      if len(v)]).reshape(-1, 2)
 
 
-def extract(rgb, dark):
+def extract(rgb, dark, mask=False):
     for tag, (x, end, y, bottom) in FRAMES.items():
         left = x+9
         crop = rgb[y+9:bottom-8, left:end-8]
         r, g, b = crop.transpose(2, 0, 1)
-        a = groups((crop.max(2) < dark).any(0), left)
-        w = groups(((r-b > 100) & (r-g > 45)).sum(0) >= 3, left)
+        orange = (r-b > 100) & (r-g > 45)
+        black = crop.max(2) < dark
+        if mask:
+            windows = np.lib.stride_tricks.sliding_window_view(np.pad(orange, 2), (5, 5))
+            black &= ~windows.any((2, 3))
+        a = groups(black.any(0), left)
+        w = groups(orange.sum(0) >= 3, left)
         yield tag, left, crop.shape[1], a, w
 
 
@@ -45,6 +50,25 @@ def pairs(a, b, radius):
     near_b = d == d.min(1)[:, None]
     both = near_a & near_b & (near_a.sum(0) == 1) & (near_b.sum(1)[:, None] == 1)
     return list(zip(*np.where(both & (d <= radius))))
+
+
+def exact(rgb, mask):
+    local, global_counts = [], []
+    total = 0
+    for tag, left, width, A, B in extract(rgb, 130, mask):
+        a, b = A.mean(1), B.mean(1)
+        counts = np.array([len(pairs((a-left+k) % width+left, b, 20))
+                           for k in range(width)])
+        total += counts[0]
+        local.append(counts[np.r_[-60:-20, 21:61]])
+        global_counts.append(counts[1:])
+    coupled = [local[0], local[1]+local[2], *local[3:]]
+    for name, arrays in [("global", global_counts), ("local", local), ("coupled", coupled)]:
+        ways = np.array([1], dtype=np.int64)
+        for counts in arrays:
+            ways = np.convolve(ways, np.bincount(counts))
+        print("exact", mask, name, total, ways[total:].sum(), ways.sum(),
+              ways[total:].sum()/ways.sum())
 
 
 def audit(rgb, radius=20, dark=130, pad=0, rows=False):
@@ -89,3 +113,5 @@ if __name__ == "__main__":
     audit(rgb, rows=args.rows)
     for options in [dict(radius=10), dict(radius=30), dict(dark=90), dict(pad=1)]:
         audit(rgb, **options)
+    exact(rgb, False)
+    exact(rgb, True)
