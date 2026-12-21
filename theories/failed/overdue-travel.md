@@ -176,3 +176,99 @@ but the timing assumption decides the change. Keep both cases open.
 Independent code reproduced all 18 excesses within 0.000001 m. Both
 releases may share tracks. Agreement tests sensitivity to representation
 on one device and gives no independent error bound for either whale.
+
+## Can the same click still be near the missing beat?
+
+[Common-clock plan](https://github.com/weals-theater/whales2human/commit/e8ceb8541343346d2057ad5bd1c4db61fbbb8918)
+· [Replay](../../experiments/overdue_clock.py)
+· Retrospective, after all nine outcomes and both position checks.
+
+**None of the nine selected clicks could both be emitted near the
+missing beat and reach B by the recorded return** under the bounds
+below. Even if we drop the emission requirement, none could arrive
+by the end of the near-beat window. This addresses one possible physical
+reading of a recorded flag. #832 scored a forecast with the clocks as
+listed. It did not require this mechanism.
+
+Keep the original linked marks fixed. Take B's last click as zero.
+A constant advance D makes A's time e become e−D on B's clock.
+The position times on A change by the same amount. For anchor positions
+x and y at original times u and v, arrival by R requires
+
+    distance(x,y) ≤ 2000 + 10(|u−e| + |v−R|) + 1600(R−e+D).
+
+The two clock terms cancel within tag. Each second earlier than R
+would add at most 10 m of movement allowance while costing 1,600 m
+of travel. We use the same ±300 s positions, including later ones.
+The old motion allowance gave an extra 40 m. Restoring it leaves
+all four exclusion counts unchanged.
+
+| Deadline | Cases excluded even with 2 s advance | Minimum necessary advance, 3671239 | Minimum necessary advance, 3672677 |
+| --- | ---: | ---: | ---: |
+| Expected beat P | 9/9 | 2.293 s | 2.478 s |
+| End of flag window 1.2P | 9/9 | 2.209 s | 2.305 s |
+| Forecast issue 1.6P | 8/9 | 2.042 s | 1.959 s |
+| Actual next B mark r | 7/9 | 1.923 s | 1.457 s |
+
+These are lower bounds from the strongest anchor pair, rounded.
+With no shift all nine fail even by r. Instant travel on the original
+clocks allows all nine. No missing positions in this retrospective
+check. Four cases are on 182, five on 186. We give each source the
+favorable sign here, even when opposite directions would need incompatible
+shifts. All seven other returns already fail this generous test.
+
+For emission during [.8P,1.2P] the **maximum** allowed advances on the
+two open rows are just 0.057 and 0.235 s. At those advances the travel
+shortfalls by r are 2,987 and 1,956 m. Even with the full two seconds
+and no emission restriction the shortfalls by 1.2P are 335 and 488 m.
+Reassigning the flag to another mark would ask a different question.
+
+### A possible earlier source
+
+Could both selected marks still arrive by the actual returns? Yes,
+in an idealized model. Use one advance for 182b and 182a as reference.
+Include 15 and 11 position estimates respectively, from 300 s before
+the first case through 300 s after the second. With the four event
+points this gives 17 and 13 knots. Constrain every position within
+1 km, every segment to at most 10 m/s and every point at or below
+the spherical surface. Join consecutive knots by straight lines.
+Sound at 1,600 m/s can reach a moving receiver by the deadline if
+the distance from the fixed emission point to the receiver then is
+within the travel budget. This follows by continuity along the path.
+
+- The anchors require a common advance of at least 1.92333 s. The
+  first construction at 2 s had only microseconds to spare. In a
+  [numerical refinement](https://github.com/weals-theater/whales2human/commit/fad2bb97bb4210e6202c9f10fd91f792c1bbc41a)
+  the script also finds paths at **1.925 s**, including when we
+  require reported S299R anchor and S429C event depths within 1 m.
+  The two event chords are 3,709 and 4,601 m. The largest position
+  discrepancy is just under 1,000 m and the highest segment speed
+  just under 10 m/s. This is close to the allowed extremes. The depth
+  constraint is an extra construction check. We have no assurance of
+  metre-level accuracy in either source.
+- The original A times were +0.388 and +0.922 s. At any common
+  advance large enough for both, **both emissions precede even
+  the last B click before the pause**. At the maximum allowed advance
+  the available time from reception to return is at most 77.2 and
+  546.0 ms. Divide the 122.67 and 868.09 m of remaining travel budget
+  by 1,590 m/s. These are ceilings under the model. No reaction delay
+  was measured.
+- At 1,500 m/s the first return is impossible on **any** allowed
+  path. It needs at least 1,548.7 m/s even with a 2 s advance.
+  The second needs at least 1,305.8 m/s. A different construction
+  permits that return alone at 1,500 m/s.
+- [At the earlier forecast deadline](https://github.com/weals-theater/whales2human/commit/9067075f6e1a46980908e9e4104f3a89dd1f04e9),
+  the first depth witness misses 3672677 by 803 m at D=2, the tighter
+  one by 683 m. A different pair of paths permits both returns and
+  arrival by 1.6P on 3672677. We verified the interpolated receiver
+  position directly. The first case remains excluded by 1.6P.
+
+A separate reconstruction agreed on all 72 lower bounds at printed
+precision. Independent constrained optimization found depth-compatible
+paths by 1.92434 s and an alternative satisfying the extra decision
+deadline by 1.96021 s. Numerical precision describes the calculation.
+None of this establishes the actual clock shift, feasible bathymetry,
+acceleration, measured propagation, caller identity or what B heard.
+The two examples come from one recording pair. Independent relative
+timing that established an advance of at most 1.4 s would settle
+the last two return cases under the same spatial assumptions.

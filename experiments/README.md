@@ -4273,3 +4273,23 @@ python3 -m venv "$D/minute-env"
 The script verifies the S148M hash. Expect seven positive margins with
 the extra minute and eight without. Row 3671239 switches from −366 to
 +234 m. Positions stay local. No manual matching.
+
+For the [common-clock follow-up](overdue-clock-plan.md) run the
+standard-library command with the same S429C and S299R files.
+
+```sh
+python3 -IB experiments/overdue_clock.py "$D"
+```
+
+Expect nine cases, with 9, 9, 8 and 7 exclusions at the expected beat,
+end of the flag window, forecast issue and actual return. D advances
+the source device, in seconds. The two excesses in metres are for
+emission inside the band with arrival by the return, then for arrival
+by 1.2P at D=2. The 40 m rows reproduce the old motion padding.
+The common lower bound is about 1.92333 s. The script alternately
+projects the proposed points onto the distance and depth constraints
+and checks the original inequalities independently of the stopping
+rule. Expect verified paths at 1.925 s and a separate construction
+meeting the second decision deadline at D=2. The slope of a segment
+is bounded in three dimensions. Positions are never printed. A failed
+search would be inconclusive. No manual adjustments.

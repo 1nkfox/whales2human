@@ -89,19 +89,23 @@ def individual(c, anchors):
     lo = max(-2., e-1.2*p)
     print(c.key, c.a, "to", c.b, "P e r", *(f"{v:.6f}" for v in (p, e, r)),
           "allowed by emission", f"{lo:.6f}", f"{hi:.6f}")
+    print("instantaneous at D=0 by r", e <= r)
     for extra in (0, 40):
         need = [lower(c, anchors, d, extra) for d in (p, 1.2*p, 1.6*p, r)]
         print(" extra m", extra, "advance at P 1.2P 1.6P r",
               *(f"{v:.6f}" for v in need), "emit and reach excluded", need[-1] > hi,
               "arrival by 1.2P excluded", need[1] > 2,
               "excess m", *(round(v*SOUND, 2) for v in (need[-1]-hi, need[1]-2)))
+        if extra == 0:
+            primary = need
+    return primary
 
 
 def toward(x, y, fraction):
     return tuple(a+fraction*(b-a) for a, b in zip(x, y))
 
 
-def construct(anchors, cases, z, advance):
+def construct(anchors, cases, z, advance, early=False):
     """Alternately project to anchor balls, segment lengths and radial depths.
 
     This is a search for a witness only. A failed search proves nothing.
@@ -124,6 +128,8 @@ def construct(anchors, cases, z, advance):
         edges.extend((i, j, 10*(j[1]-i[1])/S) for i, j in pairwise(keys))
     for c in cases:
         length = SOUND*(c.relative(c.reply)-c.relative(c.emit)+advance)
+        if early and c.key == 3672677:
+            length -= (SOUND+10)*(c.relative(c.reply)-1.6*c.p)
         signals.append(((0, c.emit), (1, c.reply), length))
     limits = edges+signals
     if min(d for i, j, d in limits) <= 0:
@@ -148,7 +154,7 @@ def construct(anchors, cases, z, advance):
     return None
 
 
-def validate(x, anchors, cases, z):
+def validate(x, anchors, cases, z, advance, early):
     """Recompute directly from the source constraints, outside the search."""
     errors, speeds, offsets = [], [], []
     for side, pts in enumerate(anchors):
@@ -160,6 +166,8 @@ def validate(x, anchors, cases, z):
         speeds.extend(dist(x[side, t], x[side, u])*S/(u-t) for t, u in pairwise(times))
     chords, dt = [], []
     for c in cases:
+        if min(t for side, t in x if side == 1) > c.emit-2*S:
+            raise ValueError("check receiver coverage from earliest emission")
         source, recipient = x[0, c.emit], x[1, c.reply]
         if z:
             offsets.extend(abs(EARTH-hypot(*pt)-z[row])
@@ -175,8 +183,21 @@ def validate(x, anchors, cases, z):
         needed = [d/speed-lag for d, lag in zip(chords, dt)]
         print("speed", speed, "required", *needed, "common", max(needed),
               "slack at two s", *(2-v for v in needed))
-        if speed == SOUND and max(needed) > 2:
+        if speed == SOUND and max(needed) > advance:
             raise ValueError("late")
+    c, = [case for case in cases if case.key == 3672677]
+    deadline = 1.6*c.p
+    for t, u in pairwise(sorted(stamp for side, stamp in x if side == 1)):
+        if c.relative(t) <= deadline <= c.relative(u):
+            fraction = (deadline-c.relative(t))/((u-t)/S)
+            b = toward(x[1, t], x[1, u], fraction)
+            d = dist(x[0, c.emit], b)
+            margin = SOUND*(deadline-c.relative(c.emit)+2)-d
+            print("3672677 at decision, D=2, chord and spare m", d, margin)
+            if early and margin < 0:
+                raise ValueError("late at decision")
+            return
+    raise ValueError("receiver trajectory does not bracket 1.6P")
 
 
 def joint(root, cases, anchors):
@@ -184,6 +205,10 @@ def joint(root, cases, anchors):
         raise ValueError("check direction")
     bounds = [lower(c, anchors, c.relative(c.reply)) for c in cases]
     print("all anchors required advances", *bounds, "joint lower", max(bounds))
+    for c, bound in zip(cases, bounds):
+        dt = (c.reply-c.emit)/S
+        print(c.key, "minimum speed, maximum time before return",
+              SOUND*(dt+bound)/(dt+2), SOUND*(2-bound)/(SOUND-10))
     ids = {row for c in cases for row in c.ids}
     z = {}
     with checked(root, "S429C/clall.txt").open("rb") as stream:
@@ -195,19 +220,36 @@ def joint(root, cases, anchors):
             key = int(row.strip(b'"'))
             if key in ids and depth != b"NA" and isfinite(float(depth)):
                 z[key] = float(depth)
-    for depths in ([z, {}] if set(z) == ids else [{}]):
-        print("depth challenge", bool(depths))
-        x = construct(anchors, cases, depths, 2.)
+    settings = [(2., False, {}), (1.925, False, {})]
+    if set(z) == ids:
+        settings.extend([(2., False, z), (1.925, False, z), (2., True, z)])
+    for advance, early, depths in settings:
+        print("depth challenge", bool(depths), "advance", advance, "early check", early)
+        x = construct(anchors, cases, depths, advance, early)
         if x is None:
             print("no verified construction")
         else:
-            validate(x, anchors, cases, depths)
+            validate(x, anchors, cases, depths, advance, early)
+
+
+def selftest():
+    c = Case(0, "a", "b", 0, 1., S, 2*S, (1, 2))
+    anchors = [[(S, (0, 0, 0))], [(2*S, (5200, 0, 0))]]
+    # Even allowing 1 km at each end, 3200 m needs two seconds.
+    assert lower(c, anchors, 2) == 1.
+    assert lower(c, anchors, 1) == 3190/1600
+    assert abs(lower(c, anchors, 2, 40)-.975) < 1e-12
+    assert toward((0, 1, 2), (2, 3, 4), .5) == (1., 2., 3.)
 
 
 def main(root):
+    selftest()
     cases, tables = events(clicks(root)), positions(root)
-    for c in cases:
-        individual(c, near(tables, [c]))
+    estimates = [individual(c, near(tables, [c])) for c in cases]
+    complete = [v for v in estimates if v is not None]
+    print("complete", len(complete), "of", len(cases), "excluded at D=2 by P, 1.2P, 1.6P, r",
+          *(sum(v[j] > 2 for v in complete) for j in range(4)))
+    print("excluded by r at D=0", sum(v[-1] > 0 for v in complete))
     both = [c for c in cases if c.key in OPEN]
     joint(root, both, near(tables, both))
 
