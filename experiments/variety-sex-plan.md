@@ -197,3 +197,17 @@ at aab40e2 on the same coda number with matching wearer ID, name, tag,
 count and gaps within 1 ms, focal flag and role 1. Drop nonmatches.
 Check n and D by counting pairs directly. A misclassified case rules
 out perfect separation here. No new fitted value or change in verdict.
+
+## After the two tag dates
+
+[Run](https://github.com/Waland2/whales2human/commit/4214978b23403c7ebf725f804f7dfbe0053659ee)
+gave D .647 for Tweak and .269 for Fork on 19 March. Pinchy .386,
+Fork .673 on 31 March. I checked the type totals for Fork. Challenge
+this same-female switch post hoc. Bound D on any 32 of 61 early typed
+calls and bound both days even returning every excluded catalogue row
+for Fork with arbitrary labels. Check all three of her [T-26](../theories/failed/listener-tempo.md)
+development dates, adding 26 March 085a with the same gates. Require
+agreement with S01 dialogue wearer by tag, start and gaps within 1 ms
+and censor after the repository's [release cutoffs](dive.py). Report
+losses. Keep the original scores. These are alternative readings of
+the same records. No new threshold, male or test of biological transfer.
