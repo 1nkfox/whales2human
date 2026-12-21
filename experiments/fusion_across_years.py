@@ -1,11 +1,12 @@
 """T-1054. Historical profiles versus 2019 FVUnit labels in S28V FULL."""
 
+import csv
 import hashlib
 import itertools
 import math
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +48,9 @@ def read(path):
     book.close()
     print("FULL rows", dict(counts))
     for key, rows in groups.items():
-        print(key, len(rows), "calls on", len({d for d, _ in rows}), "dates")
+        label = key if isinstance(key, str) else f"{key[0]} {key[1]}"
+        print(label, "calls", len(rows), "dates", len({d for d, _ in rows}))
+    print("distinct training dates", len({day for u in UNITS for day, _ in groups[u]}))
     return groups
 
 
@@ -84,7 +87,7 @@ def score(groups, by_call=False):
     basis = dict(zip(keys, np.eye(len(keys))))
     single = {u: basis[u] for u in UNITS}
     pool = np.mean(list(single.values()), axis=0)
-    dates = {u: [k for k in keys[9:] if k[0] == u] for u in (*CONTROLS, JOINT)}
+    dates = {u: [k for k in keys[len(UNITS):] if k[0] == u] for u in (*CONTROLS, JOINT)}
 
     def losses(test, candidates):
         weights = [len(groups[k]) if by_call else 1 for k in test]
@@ -101,9 +104,10 @@ def score(groups, by_call=False):
         return compare("call-weighted", "FU", result)
 
     controls = sum(compare("control", u, losses(dates[u], single)) for u in CONTROLS)
+    compare("balanced pairs", "FU", {a+b: result[a+b] for a, b in PAIRS})
     primary = compare("all dates", "FU", result)
-    print("ordered candidates", " ".join(f"{k}={v:.8f}" for k, v in
-                                         sorted(result.items(), key=lambda p: p[1])))
+    ordered = sorted(result.items(), key=lambda p: p[1])
+    print("ordered candidates", " ".join(f"{k}={v:.8f}" for k, v in ordered))
     daily, omitted = [], []
     for k in joint:
         daily.append(compare(str(k[1]), "FU", losses([k], candidates)))
@@ -116,9 +120,9 @@ def score(groups, by_call=False):
 
 def main(path):
     groups = read(path)
-    if (min(len(groups[u]) for u in UNITS) < 20 or
-            sum(k[0] == JOINT for k in groups) != 4 or
-            any(not any(k[0] == u and isinstance(k, tuple) for k in groups) for u in CONTROLS)):
+    later = Counter(k[0] for k in groups if isinstance(k, tuple))
+    if (min(len(groups[u]) for u in UNITS) < 20 or later[JOINT] != 4
+            or any(not later[u] for u in CONTROLS)):
         print("Inconclusive coverage")
         return
     controls, primary, daily, omissions = score(groups)
@@ -133,5 +137,29 @@ def main(path):
         print("Candidate historical pair recovery in one event")
 
 
+def coverage(path):
+    """Optional post-score feasibility audit of S01. Never read its intervals."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (
+        "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
+    ):
+        raise ValueError("Expected S01 DominicaCodas.csv")
+    counts = defaultdict(Counter)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for x in csv.DictReader(stream):
+            if x["nClicks"] != "5" or x["Unit"] not in ("F", "U") or x["IDN"] in ("0", ""):
+                continue
+            day = datetime.strptime(x["Date"].replace("-", "/"), "%d/%m/%Y").date()
+            counts[x["Unit"], x["IDN"]][day] += 1
+    for (unit, _), rows in counts.items():
+        early = [d for d in rows if d.year <= 2010]
+        late = [d for d in rows if d.year == 2015]
+        if early and late:
+            print("S01 recurring code", unit, "first year", min(early).year,
+                  "early dates/calls", len(early), sum(rows[d] for d in early),
+                  "2015 dates/calls", len(late), sum(rows[d] for d in late))
+
+
 if __name__ == "__main__":
     main(Path(sys.argv[1]))
+    if len(sys.argv) > 2:
+        coverage(Path(sys.argv[2]))

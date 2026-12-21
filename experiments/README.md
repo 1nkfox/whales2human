@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-1054
+
+[Historical recovery of F and U](../theories/failed/fusion-across-years.md) · [Plan](fusion-across-years-plan.md) · [Script](fusion_across_years.py)
+
+Use [S28V Acoustic data v1](../SOURCES.md#s28v-caribbean-repertoires) outside the repository.
+For the optional coverage check also supply [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues).
+Set `D` to that directory. Both hashes are checked. Tested with Python 3.12.10
+and openpyxl 3.1.5, NumPy 2.4.6 and SciPy 1.15.3 in an isolated environment.
+
+```sh
+python -I experiments/fusion_across_years.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+```
+
+Expect 2,037 reference rows, 115 joint and 300 control calls.
+The script prints all scores, dates and exclusions. F+U ranks 14/36
+among pairs and 18/46 overall. Single controls rank 4, 4 and 2 of 9.
+Expect `Inconclusive historical discrimination` and two recurring codes
+if the second input is supplied. These 2019 dates have been examined.
