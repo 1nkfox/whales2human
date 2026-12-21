@@ -4229,3 +4229,32 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Earlier change in click count
+
+[T02 / #969 report](../theories/failed/early-count.md) ·
+[Plan](early-count-plan.md) · [Hindsight test](early-count-bound.md) ·
+[Replay](early_count.py)
+
+Use an external directory D. Check the source terms. Follow the authors'
+[S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+for the full clall.txt, unchanged line endings. Place it at
+"$D/S429C/clall.txt". Download the other two files as below. All three
+SHA-256 values are checked. Tested with Python 3.14.6.
+
+```sh
+mkdir -p "$D/S429C" "$D/S299R" "$D/S148M"
+curl -fsSL https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv -o "$D/S299R/Supplement_data.csv"
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/S148M/Manuscript_mtab_etab.Rd"
+python3 -m venv ../early-env
+../early-env/bin/python -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2
+../early-env/bin/python -IB experiments/early_count.py "$D"
+```
+
+Read the first penalty 0.01 block for each deployment. Expect 4982 and
+6694 directed bins. Errors for repeat versus early are 2.63509 versus
+3.17374 and 2.41619 versus 3.12894. The two numbers under each
+subgroup give common and early errors. Cases show UTC seconds from
+deployment day midnight, delay, early difference, B target and predictions
+in header order. The hindsight rows use the held answers. Both direct
+adjustments to repeat minimize error at weight zero.

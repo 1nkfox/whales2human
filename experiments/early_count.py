@@ -176,6 +176,42 @@ def ridge(train, test, columns, penalty):
     return (test[:, columns]-center)/scale@beta + y.mean(), beta[-1]
 
 
+def optimum(y, base, effect):
+    """Oracle weight, using even the held answers. Clipping adds zero crossings."""
+    moving = effect != 0
+    roots = np.concatenate([(level-base[moving])/effect[moving]
+                            for level in (0, y[moving])])
+    candidates = np.unique(np.append(roots[np.isfinite(roots) & (roots >= 0)], 0.))
+    best = (math.inf, 0.)
+    for i in range(0, len(candidates), 64):
+        weights = candidates[i:i+64]
+        forecasts = np.maximum(0, base + weights[:, None]*effect)
+        losses = np.abs(forecasts-y).mean(axis=1)
+        j = np.argmin(losses)
+        best = min(best, (float(losses[j]), abs(float(weights[j]))))
+    return best
+
+
+def hindsight(train, test, penalty, common):
+    y = test[:, 2]
+    base, _ = ridge(train, test, common, penalty)
+    scale = train[:, -3].std()
+    mean = train[:, -3].mean()
+    z = (train[:, -3]-mean)/scale
+    # Fit the common model twice, at fixed cue weights zero and one.
+    adjusted = train.copy()
+    adjusted[:, 2] -= z
+    unit, _ = ridge(adjusted, test, common, penalty)
+    effect = unit + (test[:, -3]-mean)/scale - base
+    original, beta = ridge(train, test, common+[-3], penalty)
+    np.testing.assert_allclose(base+beta*effect, original, rtol=1e-9, atol=1e-9)
+    for name, u, v in (("ridge", base, effect), ("repeat", test[:, 3], test[:, -3])):
+        err, weight = optimum(y, u, v)
+        zero = np.mean(abs(y-np.maximum(0, u)))
+        print("hindsight", name, "MAE, weight, % saved vs own zero slope",
+              f"{err:.10f} {weight:.10f} {100*(1-err/zero):.8f}")
+
+
 def score(pair, train, test, penalty, details):
     t, tick, y, prior, previous = test[:, :5].T
     total = test[:, 17]  # Three keys, then 14 history features.
@@ -194,10 +230,11 @@ def score(pair, train, test, penalty, details):
     print(pair, "penalty", penalty, "standardized slopes", np.round(slopes, 9))
     print("MAE", *[f"{z:.9f}" for z in avg])
     support = min(np.count_nonzero(early), np.count_nonzero(y)) >= 100
-    print("pass" if slopes[0] > 0 and avg[3] <= .99*min(np.delete(avg, 3)) else "fail",
-          "supported", support)
+    passed = slopes[0] > 0 and avg[3] <= .99*min(np.delete(avg, 3))
+    print(("pass" if passed else "fail") if support else "inconclusive")
     if not details:
         return
+    hindsight(train, test, penalty, common)
     print("early changes", np.count_nonzero(early), "nonempty B", np.count_nonzero(y),
           "km", round(km.min(), 2), round(km.max(), 2), "H", lag.min(), lag.max())
     masks = {"a to b": source_a == 1, "b to a": source_a == 0,
