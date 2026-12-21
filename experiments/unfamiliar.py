@@ -1,10 +1,12 @@
 """Flag a recent-list outsider in a recording without names or speaker counts."""
 import argparse
+import csv
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations, islice, product
-from math import inf, log, sqrt
+from datetime import date, datetime
+from math import comb, inf, log, sqrt
 from pathlib import Path
 from statistics import fmean
 from typing import NamedTuple
@@ -18,7 +20,7 @@ MODES = ("absent", "spacing", "duration", "both")
 
 class Call(NamedTuple):
     key: int
-    day: object
+    day: date
     unit: str
     rec: str
     name: str
@@ -41,14 +43,14 @@ def catalog(path):
     table = book["allcodas"].values
     fields = next(table)
     entries = []
-    counts = Counter()
+    unnamed = 0
     units = defaultdict(set)
     for k, cells in enumerate(islice(table, 4930), 1):
         row = dict(zip(fields, cells))
         assert row["codaNUM2018"] == k
         name = str(row["IDN"])
         if not (name.isdigit() and len(name) == 4):
-            counts["no ID"] += 1
+            unnamed += 1
             continue
         units[name].add(row["Unit"])
         n = row["nClicks"]
@@ -59,6 +61,12 @@ def catalog(path):
         entries.append(Call(k, row["Date"].date(), row["Unit"], row["REC"], name, kind, gaps))
     book.close()
     assert k == 4930 and all(len(v) == 1 for v in units.values())
+    print("all", k, "no ID", unnamed, "named", len(entries), "IDs", len(units))
+    return entries
+
+
+def screen(entries):
+    counts = Counter()
     keep = [c for c in entries if len(c.gaps) >= 3 and min(c.gaps) > 0]
     counts["short or invalid"] = len(entries)-len(keep)
     disputed = set()
@@ -75,12 +83,12 @@ def catalog(path):
             counts["repeat"] += 1
         else:
             seen.add(dup)
-            if c.kind[0].upper() == "NOISE":
+            if "NOISE" in c.kind[0].upper():
                 counts["noise"] += 1
             else:
                 clean.append(c)
-    print("all", k, "named", len(entries), "IDs", len(units), "eligible", len(clean), dict(counts))
-    return entries, clean
+    print("eligible", len(clean), dict(counts))
+    return clean
 
 
 def profile(call):
@@ -115,7 +123,7 @@ class Decision:
 
 @dataclass
 class Trial:
-    day: object
+    day: date
     unit: str
     key: int
     roster: set
@@ -235,8 +243,94 @@ def summarize(tests, label):
         print("omit", field, "gain vs type, omitted, balanced", min(omitted), max(omitted))
 
 
-def main(path, details):
-    tests = recordings(*catalog(path))
+def challenges(trials, entries):
+    before, seen = set(), set()
+    mixed = [t for t in trials if t.mixed]
+    for t in trials:
+        for d in t.rows:
+            if d.outsider:
+                k = t.day, d.call.name
+                seen.add(k)
+                if any(c.name == d.call.name and (t.day-c.day).days > 30 for c in entries):
+                    before.add(k)
+    print("outsider ID-days", len(seen), "seen before this window", len(before))
+    print("March 3 out", *[rates([t for t in trials if t.day.isoformat() != "2010-03-03"], m)
+                            for m in (0, 3)])
+    for mode in (0, 3):
+        def alarms(t):
+            return sum(x.gap(mode) > LIMIT for x in t.rows)
+
+        def probability(t, n):
+            size = len(t.rows)
+            k = min(n, size)
+            return 1-comb(size-alarms(t), k)/comb(size, k)
+
+        def rank(x, y):
+            a = alarms(x)*len(y.rows)
+            b = alarms(y)*len(x.rows)
+            return (a > b)+.5*(a == b)
+
+        print("exposure", MODES[mode])
+        for n in (1, 3):
+            hit = date_mean((t.day, probability(t, n)) for t in trials if t.positive)
+            spec = date_mean((t.day, 1-probability(t, n)) for t in trials if not t.positive)
+            print("draw", n, hit, spec, (hit+spec)/2)
+        print("fraction AUC", date_mean(
+            (a.day, date_mean((b.day, rank(a, b)) for b in trials if not b.positive))
+            for a in trials if a.positive))
+        flags = Counter()
+        shared = []
+        for t in mixed:
+            votes = {x.outsider for x in t.rows if x.gap(mode) > LIMIT}
+            flags[True in votes, False in votes] += 1
+            for kind, rows in groups(t.rows, lambda x: x.call.kind).items():
+                if len({x.outsider for x in rows}) == 2:
+                    shared.append((t.day, t.key, kind[0], [fmean(x.gap(mode) > LIMIT for x in rows
+                                                               if x.outsider == pos) for pos in (True, False)]))
+        print("mixed alarms (outside, returning)", dict(flags), "same types", shared)
+
+
+def old_roster(entries, clean):
+    # Old T-785 decisions were specific to one coda type.
+    for kind in ("1+1+3", "5R1"):
+        rows = [c for c in clean if c.kind == (kind, 5)]
+        counts = Counter()
+        for (d, u, _), series in groups(rows, lambda x: (x.day, x.unit, x.rec)).items():
+            types = {x.name for x in rows if x.unit == u and 1 <= (d-x.day).days <= 30}
+            any_kind = {x.name for x in entries if x.unit == u and 1 <= (d-x.day).days <= 30}
+            if len(types) >= 2:
+                for w in {x.name for x in series}-types:
+                    counts[d.isoformat(), w in any_kind] += 1
+        print("missing from type, actually in library", kind, dict(sorted(counts.items())))
+
+
+def other_types(path, entries, clean):
+    with path.open("rb") as file:
+        if hashlib.file_digest(file, "sha256").hexdigest() != (
+                "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"):
+            raise ValueError("Unexpected edition of DominicaCodas.csv")
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        cross = {int(r["codaNUM2018"]): r for r in csv.DictReader(f)}
+    labels, changed = {}, Counter()
+    for c in entries:
+        r = cross[c.key]
+        assert r["IDN"] == c.name and r["Unit"] == c.unit
+        assert int(r["nClicks"]) == c.kind[1] and datetime.strptime(r["Date"], "%d/%m/%Y").date() == c.day
+        assert c.gaps == tuple(round(1e9*float(r[f"ICI{i}"])) for i in range(1, c.kind[1]))
+        s = r["CodaType"]
+        labels[c.key] = s
+        if ("NOISE" in s.upper()) != (c.kind[0].upper() == "NOISE"):
+            changed[c.kind[0], s] += 1
+    print("agreed on keys, dates, names, unit, count and gaps", len(labels), "noise changes", dict(changed))
+    both = [c for c in clean if "NOISE" not in labels[c.key].upper()]
+    relabeled = [c._replace(kind=(labels[c.key], c.kind[1])) for c in entries]
+    return (("intersection", both), ("S01", screen(relabeled)))
+
+
+def main(path, details, cross):
+    entries = catalog(path)
+    clean = screen(entries)
+    tests = recordings(entries, clean)
     counts(tests, details)
     summarize(tests, "all recordings")
     supported = [Trial(t.day, t.unit, t.key, t.roster, [x for x in t.rows if x.scores])
@@ -246,11 +340,21 @@ def main(path, details):
     # Keep the original target even if only the returning calls have a reference.
     print("ignore unsupported calls, keep original target", len(fixed),
           rates(fixed, 3), "ceiling", ceiling(fixed, 3))
+    challenges(tests, entries)
+    old_roster(entries, clean)
+    if cross:
+        for label, subset in other_types(cross, entries, clean):
+            print("alternative", label, "retained", len(subset))
+            alt = recordings(entries, subset)
+            counts(alt, details)
+            summarize(alt, label)
+            challenges(alt, entries)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("workbook", type=Path)
+    p.add_argument("--cross", type=Path, help="S01 DominicaCodas.csv")
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
-    main(args.workbook, args.details)
+    main(args.workbook, args.details, args.cross)
