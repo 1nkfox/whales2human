@@ -305,7 +305,7 @@ def build(rows, G, m, share_tol, share_k, bout, flagged=None):
                 cases.append(dict(line=r["line"], tag=tag, date=r["tdate"], cluster=ci,
                                   onset=r["start"], inside=int(inside(r["start"], W)),
                                   e=q / (1 - bb), shared=int(r["line"] in shared),
-                                  echo=int(r["line"] in echoes)))
+                                  echo=int(r["line"] in echoes), span=(a, b), R=R, Bk=Bk))
     nflag_other = sum(1 for r in rows if r["focal"] == 0 and r["line"] in flagged)
     return cases, why, wear, dict(flagged=len(flagged), flagged_other=nflag_other,
                                   shared=len(shared), echoes=len(echoes))
@@ -600,6 +600,14 @@ def selftest():
     r = analyse(planted("outside"), p)
     check(f"screen removing cases outside codas (F < 0) never 'annotation explains' ({r['v']})",
           r["v"] != "annotation explains")
+    # post hoc local window: retained [10, 11], blocked [11.5, 12], cluster [9, 30]
+    c = dict(span=(Fraction(9), Fraction(30)), onset=Fraction(10, 1) + Fraction(1, 2),
+             R=[(Fraction(10), Fraction(11))], Bk=[(Fraction(23, 2), Fraction(12))])
+    # w = 1: window [9.5, 10.25] u [10.75, 11.5]; retained 0.25 + 0.25; free 1.5
+    check("local window expectation (w 1 s) is 1/3", local_expect(c, Fraction(1)) == Fraction(1, 3))
+    # w = 2: [9, 10.25] (clipped) u [10.75, 12.5]; retained 0.5; free 1.25 + 1.75 - 0.5
+    check("local window clips to cluster and removes blocked time",
+          local_expect(c, Fraction(2)) == Fraction(1, 5))
     r = analyse(planted("real"), p, draws=0)
     check("zero bootstrap draws -> inconclusive", r["v"] == "inconclusive")
     print("Self-tests:", "all passed" if ok else "FAILED")
@@ -656,6 +664,45 @@ def chance_single(rows, cases, shifts=(-3, -2, 2, 3)):
     return sum(obs), len(obs), sum(sh), len(sh)
 
 
+LOCAL_W = (Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4))
+LOCAL_GAP = Fraction(1, 4)
+
+
+def local_expect(c, w, gap=LOCAL_GAP):
+    """Post hoc (review of #457): chance of landing in retained wearer time when
+    the onset is moved within [u-w, u-gap] or [u+gap, u+w], clipped to the
+    cluster without wrapping, blocked time removed. None if no unblocked time."""
+    a, b = c["span"]
+    u = c["onset"]
+    win = clip([(u - w, u - gap), (u + gap, u + w)], a, b)
+    free = measure(win) - measure([(max(s, x), min(e, y)) for s, e in win
+                                   for x, y in c["Bk"] if min(e, y) > max(s, x)])
+    if free <= 0:
+        return None
+    hit = measure([(max(s, x), min(e, y)) for s, e in win
+                   for x, y in c["R"] if min(e, y) > max(s, x)])
+    return hit / free
+
+
+def local_scale(cases, ws=LOCAL_W, gap=LOCAL_GAP):
+    """Return {w: (O, E, dates with O > E, dates, cases without free time)}."""
+    out = {}
+    for w in ws:
+        o, e, nz = 0, Fraction(0), 0
+        per = defaultdict(lambda: [0, Fraction(0)])
+        for c in cases:
+            q = local_expect(c, w, gap)
+            if q is None:
+                nz += 1
+                continue
+            o += c["inside"]
+            e += q
+            per[c["date"]][0] += c["inside"]
+            per[c["date"]][1] += q
+        out[w] = (o, e, sum(v[0] > v[1] for v in per.values()), len(per), nz)
+    return out
+
+
 def posthoc(rows, flagged):
     print("\nPost hoc checks (added after scoring, not in the frozen plan):")
     res = analyse(rows, PRIMARY, draws=0, flagged=flagged)
@@ -675,6 +722,14 @@ def posthoc(rows, flagged):
     print(f"  Single-click coincidence (>= 1 click within 1 ms of a wearer click): observed "
           f"{a}/{n} = {a / n:.3f} of cases inside wearer codas; shifted by +-2 s or +-3 s and "
           f"still inside a wearer coda {b}/{m} = {b / m:.3f}")
+    print("  Local time scale (review of #457; a description, not a null): onset moved within "
+          "0.25 s to w s on either side, clipped to the cluster, no wrap, blocked time removed")
+    scr = [c for c in cs if screened(c)]
+    one = analyse(rows, dict(PRIMARY, share_k=1), draws=0, flagged=flagged)["cases"]
+    for label, sub in (("screened", scr), ("1-click screen", [c for c in one if screened(c)])):
+        for w, (o, e, up, nd, nz) in local_scale(sub).items():
+            print(f"    {label:14s} w {float(w):3g} s: O/E {o}/{float(e):.3f} = {float(o / e):.3f}, "
+                  f"dates with O > E {up}/{nd}, cases without free time {nz}")
 
 
 def main():

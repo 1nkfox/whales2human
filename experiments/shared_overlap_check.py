@@ -232,7 +232,8 @@ def analyse(rows, bytag, flagged, dists, echo, G=Fr(30), bout=False, tol=Fr(1, 1
                 e = q / (1 - bq)
                 sh = is_shared(dists[r["line"]], tol, k)
                 cases.append(dict(line=r["line"], tag=t, date=r["date"], cluster=ci, onset=r["start"],
-                                  inside=inside(W, r["start"]), e=e, shared=sh, echo=r["line"] in echo))
+                                  inside=inside(W, r["start"]), e=e, shared=sh, echo=r["line"] in echo,
+                                  lo=a, hi=z, R=R, Bl=Bl))
     return excl, cases
 
 
@@ -340,6 +341,24 @@ def main():
         _, cs2 = analyse(rows, bytag, flagged, dists, echo, **kw)
         p = point(per_date(cs2))
         print(f"  {name}: {len(cs2)} {p[0]} {float(p[1]):.6f} {fmt(p[4])} {fmt(p[5])} {fmt(p[6])}")
+    # Post hoc diagnostic added in review of #457 (not in the plan): local time scale.
+    print("== Post hoc local window (0.25..w s each side, clipped, no wrap): set w O E dates_O>E/dates")
+    _, c1 = analyse(rows, bytag, flagged, dists, echo, k=1)
+    for label, cs3 in (("screened", cases), ("k=1 screened", c1)):
+        cs3 = [c for c in cs3 if not c["shared"] and not c["echo"]]
+        for wd in (Fr(1, 2), Fr(1), Fr(2), Fr(4)):
+            O3, E3, byd = 0, Fr(0), defaultdict(lambda: [0, Fr(0)])
+            for c in cs3:
+                u = c["onset"]
+                pieces = [(max(c["lo"], u - wd), u - Fr(1, 4)), (u + Fr(1, 4), min(c["hi"], u + wd))]
+                pieces = [(x, y) for x, y in pieces if y > x]
+                free = sum((y - x - meas_in(c["Bl"], x, y) for x, y in pieces), Fr(0))
+                assert free > 0, c["line"]
+                q = sum((meas_in(c["R"], x, y) for x, y in pieces), Fr(0)) / free
+                O3 += int(c["inside"]); E3 += q
+                byd[c["date"]][0] += int(c["inside"]); byd[c["date"]][1] += q
+            up = sum(1 for v in byd.values() if v[0] > v[1])
+            print(f"  {label} w={float(wd):g}: {O3} {float(E3):.6f} {up}/{len(byd)}")
     if cases_file:
         with open(cases_file, "w") as f:
             f.write("line\ttag\tdate\tcluster\tonset\tinside\te\tshared\techo\n")

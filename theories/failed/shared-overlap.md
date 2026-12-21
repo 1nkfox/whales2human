@@ -106,6 +106,27 @@ share clicks with a wearer row and none is an echo-like copy.
   common than chance placement gives. This is consistent with one detected click being assigned to
   both overlapping trains, but it does not identify the cause. Even if all these rows are removed (the 1-click sensitivity), the excess
   stays at 1.56× and F = 0.33 < 0.5.
+- **Local time scale** (post hoc, added after review of #457; suggested by
+  [@vezmenov](https://github.com/vezmenov), recomputed here with our own code in the scorer and checker).
+  For each screened onset u, the onset is moved anywhere within [u − w, u − 0.25 s] ∪ [u + 0.25 s, u + w],
+  clipped to its cluster without wrapping. The local expectation is the retained wearer time in that window
+  divided by its unblocked time, summed over the 1,682 screened cases (every window had unblocked time).
+  The observed count stays 304.
+
+  | w | Local expected | 304 / expected | Dates with O > E |
+  | ---: | ---: | ---: | ---: |
+  | 0.5 s | 271.205 | 1.121 | 11/14 |
+  | 1 s | 235.835 | 1.289 | 11/14 |
+  | 2 s | 170.194 | 1.786 | 13/14 |
+  | 4 s | 163.618 | 1.858 | 13/14 |
+
+  With the 1-click screen (251 onsets inside), the 0.5 s window expects 225.303 (1.114, 12/14 dates).
+  At 0.5 s the dates at or below expectation are 2014-04-29 (0 vs 0.75), 2015-04-01 (5 vs 5.01) and
+  2015-04-10 (19 vs 19.50). So most of the excess over the 30 s rotation is already present at a 2 s
+  scale, and within about 1 s of the onset other-voice starts are only 12–29% more likely to fall inside
+  a wearer coda. A nearby shift can stay inside the same wearer coda, so this is a description of the
+  time scale, not a better null and not a refutation. It is compatible both with other voices clustering
+  around an ongoing exchange and with whales deliberately joining a coda in progress.
 
 ## What this does and does not show
 

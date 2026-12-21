@@ -4263,5 +4263,12 @@ F [0.0096, 0.1148]. Dropping 2015-03-02 (843 of 1,706 cases) gives R_all
 `Verdict: annotation does not explain`, followed by seven sensitivity
 lines and three post hoc lines: 8 lagged copies, screened minus lagged
 1.718742 (F 0.052931), and single coincidences 62/313 = 0.198 vs
-15/492 = 0.030. The checker prints the same counts and its case table is
-byte-identical. No manual steps.
+15/492 = 0.030. A fourth post hoc block (added after review of #457)
+prints the local time scale for the screened cases, O 304 against local
+expectations 271.205, 235.835, 170.194 and 163.618 for w = 0.5, 1, 2 and
+4 s (dates with O > E 11, 11, 13 and 13 of 14), and for the 1-click
+screen, O 251 against 225.303, 197.426, 146.120 and 143.370 (12, 11, 12
+and 13 of 14). The self-tests include two exact checks of this window.
+The checker prints the same counts (its last block gives the same local
+expectations to six decimals) and its case table is byte-identical. No
+manual steps.
