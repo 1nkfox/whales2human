@@ -155,3 +155,20 @@ development, before any replay scores, will help interpret the failure.
 
 No search for a new cutoff or winner. Use the original rule unchanged
 on the spent days and show all outcomes on the separate EC2 day.
+
+## Stronger comparison found in development
+
+The [diagnostics](https://github.com/Waland2/whales2human/commit/8ac57fa)
+gave 110.37 ms for the constant A remainder and 361.86 for two
+more average gaps. B preceded the capped end on 13/147 returns.
+Giving away the actual ending cost 1377.89 ms. The planted delay
+on observed data still lost (1332.19 → 1339.97 ms), so this test may
+miss relevant effects. The clean synthetic fixture did recover one.
+
+The simple B cycle at 922.35 ms beat both the training median
+(1326.94) and the history model. Before replay, add one sensitivity
+comparison. Carry the **identical** EC1 correction (before clipping)
+over to the unbounded cycle estimate, then clip both and show MAE,
+with and without the median fallback cases. Report how many dates
+have an observed previous B interval. This does not replace the
+primary test. No strength or timing parameters change.
