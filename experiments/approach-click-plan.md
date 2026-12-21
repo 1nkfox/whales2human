@@ -152,3 +152,25 @@ model 0 8 -48.85862521018141 -9.137118043650686 0.366158503484647 28.66570193059
 model 1 7 -55.01537079727414 -11.49968199567727 -11.439108360443507 31.359713201878478 16.402964243052736 0.36004472498228796 -3.121623566015922
 model 1 8 -55.01396597803136 -11.505929458088893 -11.44818119892784 31.356025709684566 16.388002037045798 0.3675620656591898 -2.222689946185565 -6.611815654289003
 ```
+
+## After May, before anonymous checks
+
+819 retained. M0 414.428457 vs M1 414.421531, small advantage
+in pooled rows. On the 17 active projections 367.842 vs 364.387.
+14 on May 20 helped as a group but only three on May 23 and those
+lost. Removing a single file can reverse the pooled comparison.
+Shift tail .439. Inconclusive on the predeclared support floor.
+The stronger-screened training fit lost on transport.
+
+Keep all predictions. For diagnosis separate the gain due to
+refitting base coefficients from the addition of the signed
+feature by zeroing just x in the M1 prediction. Report contributions
+to total gain from the zero-cue and active subsets. Show the
+role of the largest individual residual. Audit future A marks
+within 25 ms of their own projection, B's projection and actual
+target separately. In May test peaks at all five marks within
+2 ms vs ±20, 40 and 60 ms as in #448. Test active cases passing
+the pulse spacing screen, excluding competing targets within
+2 ms, and requiring both checks plus waveform support. Freeze
+the same scorer for the anonymous controls, no new comparisons
+promoted to primary.
