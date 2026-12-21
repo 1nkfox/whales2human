@@ -69,7 +69,7 @@ def iso(s):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
-def make_row(line, tag, n, gap_strings, start, focal, date=None):
+def make_row(line, tag, n, gap_strings, start, focal, date=None, ipi=None):
     gaps = [ticks(g) for g in gap_strings[:min(n - 1, 40)]]
     start = ticks(start) if isinstance(start, str) else start
     clicks = [start]
@@ -80,7 +80,26 @@ def make_row(line, tag, n, gap_strings, start, focal, date=None):
     complete = n <= 40 and len(clicks) == n
     return dict(line=line, tag=tag, n=n, gaps=gaps, start=start, clicks=clicks,
                 last=clicks[-1], complete=complete,
-                end=clicks[-1] if complete else None, focal=focal, date=date)
+                end=clicks[-1] if complete else None, focal=focal, date=date, ipi=ipi)
+
+
+def coda_ipi(strings):
+    """Post hoc review diagnostic only (#71 rule): median of the positive
+    IPI1-IPI40 values in ms, 65535 treated as missing; exact Fractions."""
+    v = []
+    for s in strings:
+        s = (s or "").strip()
+        try:
+            x = Fraction(s)
+        except (ValueError, ZeroDivisionError):
+            continue
+        if 0 < x and x != 65535:
+            v.append(x)
+    if not v:
+        return None
+    v.sort()
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
 
 
 def load(root, hashes):
@@ -94,7 +113,8 @@ def load(root, hashes):
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"].strip())
             rows.append(make_row(line, r["Tag"], int(r["nClicks"]),
                                  [r[f"ICI{j}"] for j in range(1, 41)], r["TsTo"],
-                                 focal, dates.get(r["codaNUM2018"])))
+                                 focal, dates.get(r["codaNUM2018"]),
+                                 coda_ipi([r[f"IPI{j}"] for j in range(1, 41)])))
     return rows
 
 
@@ -427,7 +447,7 @@ def verdict(n_ev, n_cue, oe_rot, beta, p_lower, p_upper, gain, per, beta_dom, ci
 
 # ---------------------------------------------------------------- main analysis
 
-def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False):
+def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False, review=False):
     tdate = tag_dates(rows)
     for t in ("sw115b", "sw133b", "sw134a"):
         if t in tdate and tdate[t] and not tdate[t].startswith("2016"):
@@ -528,6 +548,8 @@ def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False):
         f"positive on {sum(1 for g in scl if g > 0)} of {len(scl)} scored dates")
     for d, (n, g) in perl.items():
         out(f"   {d}: events {n}, gain {g:.6f}{'' if n >= 10 else ' (not scored)'}")
+    if review:
+        review_diagnostics(rows, ivs, rs, ctx, oth, own, D, flagged, out)
     if cases:
         with open(cases, "w") as f:
             f.write("tag\tdate\tline\tE_s\tfollowup_s\tevent\ttarget\tcue_at_event\n")
@@ -538,6 +560,287 @@ def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False):
                         f"{evz.get(i, '')}\n")
     return dict(verdict=v, beta=beta, gain=gain, O=O, E_own=Eo, oe_rot=oe_rot,
                 p_lower=p_lower, n_ev=n_ev, why=why)
+
+
+# ---------------------------------------------------------------- post hoc review diagnostics
+# Added after the review of #465 by @siriusfreak. None of this is in the frozen
+# plan and none of it enters the verdict. Same intervals, clocks, lambda and folds
+# as the frozen run unless a line says otherwise.
+
+AGE_BINS = ((0, U // 4), (U // 4, U), (U, CUE))      # cue age [0, .25], (.25, 1], (1, 2] s
+NEAR = Fraction(1, 10)                               # #71: within 0.10 ms of the wearer signature
+SPLIT = 3 * U                                        # own-elapsed split at 3 s
+DRAWS = 100                                          # matched random removals
+BOOT = 200                                           # date bootstrap resamples
+DIAG_SEED = 465
+
+
+def compress(D):
+    """Merge identical covariate rows in each risk set (weights) for fast refits;
+    the event row is kept as its own entry."""
+    out = []
+    for date, X, pos in D:
+        c = Counter(X)
+        xs = list(c)
+        out.append((date, xs, [c[x] for x in xs], X[pos]))
+    return out
+
+
+def fit_w(C, lam=LAM):
+    p = len(C[0][3]) if C else 0
+    beta = [0.0] * p
+    for _ in range(100):
+        g = [-lam * b for b in beta]
+        H = [[(lam if r == c else 0.0) for c in range(p)] for r in range(p)]
+        for _, Xs, ns, xe in C:
+            eta = [sum(b * v for b, v in zip(beta, x)) for x in Xs]
+            m = max(eta)
+            wts = [n * math.exp(h - m) for n, h in zip(ns, eta)]
+            S = sum(wts)
+            mu = [sum(wt * x[k] for wt, x in zip(wts, Xs)) / S for k in range(p)]
+            for k in range(p):
+                g[k] += xe[k] - mu[k]
+            for r in range(p):
+                for c in range(r, p):
+                    v = sum(wt * x[r] * x[c] for wt, x in zip(wts, Xs)) / S - mu[r] * mu[c]
+                    H[r][c] += v
+                    if c != r:
+                        H[c][r] += v
+        step = solve(H, g)
+        beta = [b + s for b, s in zip(beta, step)]
+        if max(abs(s) for s in step) < 1e-10:
+            break
+    return beta
+
+
+def jack_w(C, k=0):
+    dates = sorted({c[0] for c in C})
+    full = fit_w(C)[k]
+    bs = [fit_w([c for c in C if c[0] != d])[k] for d in dates]
+    mb = sum(bs) / len(bs)
+    se = math.sqrt((len(bs) - 1) / len(bs) * sum((b - mb) ** 2 for b in bs))
+    return full, math.exp(full - 1.96 * se), math.exp(full + 1.96 * se)
+
+
+def boot_w(C, k=0, n=BOOT, seed=DIAG_SEED):
+    """Date bootstrap: resample dates with replacement, refit, 2.5/97.5 percentiles."""
+    by = defaultdict(list)
+    for c in C:
+        by[c[0]].append(c)
+    dates = sorted(by)
+    rng = random.Random(seed)
+    hr = []
+    for _ in range(n):
+        pick = [rng.choice(dates) for _ in dates]
+        hr.append(math.exp(fit_w([c for d in pick for c in by[d]])[k]))
+    hr.sort()
+    return hr[int(0.025 * n)], hr[int(0.975 * n) - 1]
+
+
+def diag_design(ivs, rs, fn):
+    """Generic design: fn(tag, t, elapsed) -> covariate tuple."""
+    return [(ivs[i]["date"], [fn(ivs[i]["tag"], ivs[j]["E"] + e, e) for j in R], R.index(i))
+            for i, R, e in rs]
+
+
+def last_end(sorted_list, t):
+    k = bisect.bisect_right(sorted_list, t)
+    return sorted_list[k - 1] if k else None
+
+
+def age_bin(oth, t):
+    x = last_end(oth, t)
+    if x is None:
+        return None
+    age = t - x
+    for b, (lo, hi) in enumerate(AGE_BINS):
+        if (age >= lo if b == 0 else age > lo) and age <= hi:
+            return b
+    return None
+
+
+def running_index(starts_ends):
+    """(sorted starts, running max of reach) for the running covariate."""
+    se = sorted(starts_ends)
+    mx, best = [], None
+    for _, r in se:
+        best = r if best is None or r > best else best
+        mx.append(best)
+    return [s for s, _ in se], mx
+
+
+def running(idx, t):
+    """1 if some other-voice row has started by t and not yet reached its end
+    (last known click for unknown-end rows): start <= t < reach."""
+    starts, mx = idx
+    k = bisect.bisect_right(starts, t)
+    return 1 if k and mx[k - 1] > t else 0
+
+
+def review_diagnostics(rows, ivs, rs, ctx, oth, own, D, flagged, out):
+    if out is print:
+        out = lambda s: print(s, flush=True)
+    out("== POST HOC review diagnostics (after review of #465 by @siriusfreak; "
+        "not in the plan, not used for the verdict)")
+    O, Eo = observed(D), e_own(D)
+    # 0. own-clock share and rotation draw order
+    shifts = rotation_shifts(ctx, ROTATIONS)
+    n_draw = sum(1 for t in ctx for a, b, _ in ctx[t]["clusters"] if b - a > 0)
+    n_zero = sum(1 for t in ctx for a, b, _ in ctx[t]["clusters"] if b - a <= 0)
+    out(f"rotation draw order: {n_draw} clusters with L > 0 take one draw each per "
+        f"rotation; {n_zero} clusters with L = 0 take no draw")
+    ev = [(ivs[i]["tag"], ivs[i]["E"] + e) for i, _, e in rs]
+    rot_bins = [[0, 0, 0] for _ in shifts]
+    for r, rot in enumerate(shifts):
+        o_r = {t: sorted(rot[t].values()) for t in ctx}
+        for tag, t in ev:
+            b = age_bin(o_r[tag], t)
+            if b is not None:
+                rot_bins[r][b] += 1
+    E_rot = sum(sum(x) for x in rot_bins) / len(shifts)
+    out(f"E_rot {E_rot:.4f}; missing starts against rotation {E_rot - O:.2f}, of which the "
+        f"own clock (E_rot - E_own) accounts for {E_rot - Eo:.2f} "
+        f"({(E_rot - Eo) / (E_rot - O):.3f}); log scale "
+        f"{math.log(Eo / E_rot) / math.log(O / E_rot):.3f}")
+    # 1. cue age
+    out("-- cue age (time since the latest other end at the event): O, E_rot, O/E_rot, "
+        "E_own, O/E_own")
+    Da = diag_design(ivs, rs, lambda tag, t, e: (age_bin(oth[tag], t),))
+    for b, (lo, hi) in enumerate(AGE_BINS):
+        Ob = sum(1 for _, X, pos in Da if X[pos][0] == b)
+        Eb = sum(sum(1 for x in X if x[0] == b) / len(X) for _, X, _ in Da)
+        Rb = sum(x[b] for x in rot_bins) / len(shifts)
+        out(f"   {'[' if b == 0 else '('}{Fraction(lo, U)}, {Fraction(hi, U)}] s: O {Ob}, "
+            f"E_rot {Rb:.2f}, O/E_rot {Ob / Rb:.3f}, E_own {Eb:.2f}, O/E_own {Ob / Eb:.3f}")
+    # 2. IPI-near other codas
+    sig = {}
+    for tag, c in ctx.items():
+        v = sorted(r["ipi"] for r in c["group"] if r["focal"] == 1 and r["ipi"] is not None)
+        if len(v) >= 10:
+            n = len(v)
+            sig[tag] = v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+    cases_tags = sorted({v["tag"] for v in ivs})
+    comp = {t: [r for r in ctx[t]["group"] if r["focal"] == 0 and r["complete"]]
+            for t in cases_tags}
+    near = {t: [r for r in comp[t] if t in sig and r["ipi"] is not None
+                and abs(r["ipi"] - sig[t]) <= NEAR] for t in cases_tags}
+    n_comp = sum(len(v) for v in comp.values())
+    n_near = sum(len(v) for v in near.values())
+    n_noipi = sum(1 for t in cases_tags for r in comp[t] if r["ipi"] is None)
+    allo = [r for r in rows if r["focal"] == 0]
+    n_all_near = sum(1 for r in allo if r["tag"] in sig and r["ipi"] is not None
+                     and abs(r["ipi"] - sig[r["tag"]]) <= NEAR)
+    out(f"-- IPI-near other codas (|coda IPI - wearer signature| <= 0.10 ms; signature = "
+        f"median coda IPI of all the tag's wearer rows, a whole-tag quantity): "
+        f"{n_near} of {n_comp} complete other codas on case tags "
+        f"({n_near / n_comp:.3f}; {n_noipi} without an IPI count as not near); "
+        f"{n_all_near} of {len(allo)} other rows on all tags")
+    for t in cases_tags:
+        out(f"   {t}: signature {float(sig[t]) if t in sig else None}, near {len(near[t])} "
+            f"of {len(comp[t])}")
+    nearset = {r["line"] for v in near.values() for r in v}
+    far_e = {t: sorted(r["end"] for r in comp[t] if r["line"] not in nearset) for t in cases_tags}
+    near_e = {t: sorted(r["end"] for r in comp[t] if r["line"] in nearset) for t in cases_tags}
+
+    pts = [(ivs[i]["tag"], [ivs[j]["E"] + e for j in R]) for i, R, e in rs]
+
+    def design_cue(src):
+        """Frozen design with z rebuilt from the other-end list src; a and w unchanged."""
+        return [(d, [(1 if count_in(src[tag], t - CUE, t) else 0,) + x[1:]
+                     for t, x in zip(ts, X)], pos)
+                for (d, X, pos), (tag, ts) in zip(D, pts)]
+
+    for name, src in (("near codas removed as cues", far_e), ("near codas alone as cues", near_e)):
+        Dx = design_cue(src)
+        C = compress(Dx)
+        b, lo, hi = jack_w(C)
+        bl, bh = boot_w(C)
+        out(f"   {name}: O {observed(Dx)}, E_own {e_own(Dx):.2f}, O/E_own "
+            f"{observed(Dx) / e_own(Dx):.3f}, HR {math.exp(b):.3f} (jackknife {lo:.3f}-{hi:.3f}; "
+            f"date bootstrap {bl:.3f}-{bh:.3f})")
+        if src is far_e:
+            hr_far = math.exp(b)
+    rng = random.Random(DIAG_SEED)
+    hrs = []
+    for _ in range(DRAWS):
+        keep = {}
+        for t in cases_tags:
+            drop = set(r["line"] for r in rng.sample(comp[t], len(near[t])))
+            keep[t] = sorted(r["end"] for r in comp[t] if r["line"] not in drop)
+        hrs.append(math.exp(fit_w(compress(design_cue(keep)))[0]))
+    hrs.sort()
+    ge = sum(1 for h in hrs if h >= hr_far)
+    out(f"   random removal of the same number of complete other codas per tag "
+        f"({DRAWS} draws, seed {DIAG_SEED}): median HR {hrs[DRAWS // 2]:.3f}, range "
+        f"{hrs[0]:.3f}-{hrs[-1]:.3f}; {ge} of {DRAWS} draws >= {hr_far:.3f} "
+        f"(P = {(1 + ge) / (1 + DRAWS):.3f})")
+    # 3. finer baselines
+    C = compress(D)
+    b, lo, hi = jack_w(C)
+    bl, bh = boot_w(C)
+    out(f"-- baselines: frozen strata (tag): HR {math.exp(b):.3f} (jackknife {lo:.3f}-{hi:.3f}; "
+        f"date bootstrap {bl:.3f}-{bh:.3f})")
+    rsl = risk_sets(ivs, local=True)
+    Cl = compress(design(ivs, rsl, oth, own))
+    b, lo, hi = jack_w(Cl)
+    bl, bh = boot_w(Cl)
+    out(f"   strata tag x activity cluster: HR {math.exp(b):.3f} (jackknife {lo:.3f}-{hi:.3f}; "
+        f"date bootstrap {bl:.3f}-{bh:.3f})")
+    # previous gap: wearer's own last silence before W (previous wearer end to W start),
+    # known at E; terciles over retained intervals that have one
+    prev = {}
+    for tag, c in ctx.items():
+        wear = sorted((r for r in c["group"] if r["focal"] == 1), key=lambda r: (r["start"], r["line"]))
+        for k in range(1, len(wear)):
+            p_ = wear[k - 1]
+            if p_["complete"] and wear[k]["start"] > p_["end"]:
+                prev[wear[k]["line"]] = wear[k]["start"] - p_["end"]
+    gaps = sorted(prev[v["line"]] for v in ivs if v["line"] in prev)
+    c1, c2 = gaps[len(gaps) // 3], gaps[2 * len(gaps) // 3]
+    terc = []
+    for v in ivs:
+        g = prev.get(v["line"])
+        terc.append(3 if g is None else (0 if g <= c1 else 1 if g <= c2 else 2))
+    ivt = [dict(v, cl=(v["cl"], terc[i])) for i, v in enumerate(ivs)]
+    rst = risk_sets(ivt, local=True)
+    Ct = compress(design(ivt, rst, oth, own))
+    b, lo, hi = jack_w(Ct)
+    bl, bh = boot_w(Ct)
+    out(f"   strata tag x cluster x previous-gap tercile (cuts {float(Fraction(c1, U)):.3f}, "
+        f"{float(Fraction(c2, U)):.3f} s; {sum(1 for x in terc if x == 3)} intervals without a "
+        f"previous gap form their own level): HR {math.exp(b):.3f} (jackknife {lo:.3f}-{hi:.3f}; "
+        f"date bootstrap {bl:.3f}-{bh:.3f})")
+    # 4. other coda still running at t
+    se_by = {t: running_index([(r["start"], reach(r)) for r in ctx[t]["group"] if r["focal"] == 0])
+             for t in cases_tags}
+    Dr = diag_design(ivs, rs, lambda tag, t, e: covariates(t, oth[tag], own[tag])
+                     + (running(se_by[tag], t),))
+    Cr = compress(Dr)
+    br = fit_w(Cr)
+    _, lo, hi = jack_w(Cr)
+    pz = [x for _, X, _ in Dr for x in X if x[0] == 1]
+    pn = [x for _, X, _ in Dr for x in X if x[0] == 0]
+    out(f"-- running covariate (an other coda started by t and not yet ended): HR cue "
+        f"{math.exp(br[0]):.3f} (jackknife {lo:.3f}-{hi:.3f}), HR running {math.exp(br[3]):.3f}; "
+        f"running in {sum(x[3] for x in pz) / len(pz):.3f} of cue risk pairs vs "
+        f"{sum(x[3] for x in pn) / len(pn):.3f} of non-cue pairs; events while running "
+        f"{sum(X[pos][3] for _, X, pos in Dr)}")
+    # 5. own-elapsed split
+    Ds = diag_design(ivs, rs, lambda tag, t, e: (lambda z, a, w: (z * (e < SPLIT), z * (e >= SPLIT),
+                                                                   a, w))(*covariates(t, oth[tag], own[tag])))
+    bs = fit_w(compress(Ds))
+    out(f"-- own-elapsed split at 3 s: HR cue before {math.exp(bs[0]):.3f}, after "
+        f"{math.exp(bs[1]):.3f}")
+    for lo_, hi_ in ((0, 3), (3, 10), (10, 60)):
+        sub = [x for x, (_, _, e) in zip(D, rs) if lo_ * U <= e < hi_ * U or (hi_ == 60 and e == 60 * U)]
+        out(f"   elapsed [{lo_}, {hi_}) s: events {len(sub)}, O {observed(sub)}, "
+            f"E_own {e_own(sub):.2f}, O/E_own {observed(sub) / e_own(sub):.3f}")
+    # 6. units
+    for name, keep in (("sw061b alone", lambda t: t == "sw061b"),
+                       ("all but sw061b", lambda t: t != "sw061b")):
+        Dk = [x for x, (i, _, _) in zip(D, rs) if keep(ivs[i]["tag"])]
+        out(f"-- {name}: events {len(Dk)}, O {observed(Dk)}, HR {math.exp(fit_w(compress(Dk))[0]):.3f}")
+    out(f"units: {len(cases_tags)} tags with intervals on {len({v['date'] for v in ivs})} dates")
 
 
 # ---------------------------------------------------------------- self-tests
@@ -659,6 +962,19 @@ def self_test():
            dict(tag="A", cl=1, L=7, event=True), dict(tag="B", cl=0, L=8, event=True)]
     assert [R for _, R, _ in risk_sets(ivl)] == [[0, 1, 2], [1, 2], [3]]
     assert [R for _, R, _ in risk_sets(ivl, local=True)] == [[0, 1], [2], [3]]
+    # post hoc review helpers: cue age bins, running covariate, coda IPI, weighted fit
+    oth = [ticks("10.0")]
+    assert age_bin(oth, ticks("10.0")) == 0 and age_bin(oth, ticks("10.25")) == 0
+    assert age_bin(oth, ticks("10.2500001")) == 1 and age_bin(oth, ticks("11.0")) == 1
+    assert age_bin(oth, ticks("12.0")) == 2 and age_bin(oth, ticks("12.0000001")) is None
+    idx = running_index([(ticks("5"), ticks("6")), (ticks("1"), ticks("9"))])
+    assert running(idx, ticks("8.9")) == 1 and running(idx, ticks("9")) == 0
+    assert running(idx, ticks("0.5")) == 0
+    assert coda_ipi(["3.1", "0", "65535", "3.3", "", "3.2"]) == Fraction("3.2")
+    assert coda_ipi(["3.1", "3.2"]) == Fraction("3.15") and coda_ipi(["0", ""]) is None
+    Dw = [("d", [(1, 0.0, 0.0), (0, 0.5, 0.0), (0, 0.5, 0.0), (0, 0.0, 0.3)], 1),
+          ("d", [(0, 0.2, 0.0), (1, 0.0, 0.1), (1, 0.0, 0.1)], 0)]
+    assert max(abs(x - y) for x, y in zip(fit(Dw, FULL), fit_w(compress(Dw)))) < 1e-9
     # Newton fit vs grid optimum
     Dx = [("d", [(1, 0.0, 0.0), (0, 0.5, 0.0), (0, 0.0, 0.3)], 1),
           ("d", [(0, 0.2, 0.0), (1, 0.0, 0.1)], 0),
@@ -696,6 +1012,8 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--posthoc-censor", action="store_true",
                     help="post hoc: flagged rows after the origin censor follow-up")
+    ap.add_argument("--posthoc-review", action="store_true",
+                    help="post hoc diagnostics requested in review of #465 (not for the verdict)")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -703,7 +1021,8 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
-    analyse(rows, a.rotations, cases=a.cases, censor_flags=a.posthoc_censor)
+    analyse(rows, a.rotations, cases=a.cases, censor_flags=a.posthoc_censor,
+            review=a.posthoc_review)
 
 
 if __name__ == "__main__":

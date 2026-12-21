@@ -1,10 +1,17 @@
 # T-465 · Does the reply shortage survive the wearer's own calling cycle?
 
-Status: **supported on reused recordings (exploratory), small effect.** This is an open
-question, not a discovery.
+Status: **supported on its frozen gates (reused recordings, exploratory); the residual is not
+robust to post hoc alternatives.** This is an open question, not a discovery.
 
-**Most of the known reply shortage is the tag wearer's own pause after it calls. A smaller
-part remains once that pause is held fixed.** Earlier work found that whales seldom start a
+**Most of the known reply shortage is the tag wearer's own pause after it calls.** Holding
+that pause fixed accounts for 135.5 of the 158.0 missing starts (86%; 80% on the log scale).
+Under the frozen model a smaller residual remains (0.78×). Reasonable post hoc alternatives
+put it near 0.89–0.95×, with intervals that include 1
+([second review](#post-hoc-diagnostics-after-the-second-review)). We do not claim a robust
+residual. (Earlier version of this summary: "A smaller part remains once that pause is held
+fixed.")
+
+Earlier work found that whales seldom start a
 coda in the 2 s after another whale's coda ends: about half as often as chance
 ([#104](https://github.com/DenisSergeevitch/whales2human/pull/104),
 [#124](https://github.com/DenisSergeevitch/whales2human/pull/124)). On the S19A tags the
@@ -16,8 +23,9 @@ rate in those 2 s is **0.78×** that of other moments at the same point in its o
 (date jackknife 95% interval 0.63–0.96; none of 499 rotations gave a coefficient as low,
 p 0.002).
 
-The pattern is **consistent with** the wearer holding back after another whale's coda. Timing
-alone cannot show who adjusts: another whale could equally time its codas to end when the
+Under the frozen model the pattern is **consistent with** the wearer holding back after
+another whale's coda. That reading does not survive the post hoc diagnostics below. Timing
+alone also cannot show who adjusts: another whale could equally time its codas to end when the
 wearer is about to stay quiet. The gain as a forecast is tiny: **+0.0014 nats per start**
 on held-out dates, positive on 7 of 12 scored dates.
 
@@ -34,6 +42,18 @@ records does not survive this more local comparison
 [scorer](../../experiments/own_cycle.py) · [independent checker](../../experiments/own_cycle_check.py) ·
 [how to reproduce](../../experiments/README.md#own-cycle-shortage). Parent:
 [T02 shared rhythm](shared-rhythm.md). Related: #104, #124, #138, #213, #359, #404.
+
+**Rivals named in the second review.** [#124](https://github.com/DenisSergeevitch/whales2human/pull/124)
+(T-124, @siriusfreak) reported two things that compete with the cue. Both figures are as the
+reviewer reports them; we did not recompute them here.
+
+- An **overlap excess**: wearer starts overlapping another coda, 283 against 165.9 expected
+  (O/E 1.706).
+- **Same-voice near codas**: 38% of "other" codas near the wearer were the same voice.
+
+Both rival a listener holding back. Starts may shift *into* a running coda rather than be
+withheld after it ends. Or "other" codas near the wearer's own pulse interval may be the
+wearer's own codas.
 
 ## Why the comparison matters
 
@@ -165,13 +185,127 @@ pose a different prediction task, and there the cue does not help on held-out da
 Rotation p and the jackknife were not recomputed for this control. Both scripts print it
 (`POST HOC same-cluster risk sets`) and agree to every printed digit.
 
+## Post hoc diagnostics after the second review
+
+@siriusfreak recounted #465 from the plan with separate code and reproduced the frozen
+numbers. They then asked for the sensitivities below. None is in the frozen plan, and none
+changes the verdict. All are **post hoc**, and the analysis choices in them are ours: the
+signature, bins, tercile cuts, seeds and resample counts. Run on the frozen 996 intervals:
+`own_cycle.py "$D" --posthoc-review` (block `== POST HOC review diagnostics`). The
+independent checker was not extended to these lines. Our numbers come from our own code.
+Where they differ from the review's, both are given.
+
+**Which post hoc censor reading.** The page uses the literal reading. A flagged row excludes
+an interval only if it is W itself, or if it starts by the origin and touches the 60 s
+before it. A flagged next wearer row beyond follow-up is ignored. That gives the **1,002
+intervals** above (HR 0.776). Under this reading the held-out gain is positive on **7 of 12**
+scored dates; 2015-03-02 is −0.0004. The 8 of 12 the review quotes belongs to the earlier
+998-interval version.
+
+**Rotation draw order (clarification, not a change).** The plan says "Clusters with L = 0 are
+not rotated". It does not say whether such a cluster still takes a draw from the shared
+generator. In the scorer and checker it does not. Each of the 163 clusters with L > 0 takes
+one `randrange` per rotation, in tag then cluster order. The single L = 0 cluster takes
+none. E_rot 293.02 depends on this reading.
+
+**How much is the own clock.** Against rotations 158.0 starts are missing (293.02 − 135).
+Matching own elapsed time accounts for 135.5 of them: 86%, or 80% on the log scale. The
+review gives 136.8 of 159.3; with the frozen E_rot and E_own we get 135.5 of 158.0.
+
+**Cue age.** This is time from the latest other-voice end to the wearer's start.
+
+| Cue age | O | E_rot | O/E_rot | E_own | O/E_own |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0–0.25 s | 33 | 38.81 | 0.85 | 22.39 | **1.47** |
+| 0.25–1 s | 41 | 112.69 | 0.36 | 57.29 | 0.72 |
+| 1–2 s | 61 | 141.52 | 0.43 | 77.87 | 0.78 |
+
+At matched own time the first 0.25 s is an **excess**, and the frozen (0, 2] window mixes it
+into the deficit. The review's last row (O 70, 0.46, 0.85) cannot be right, because its O
+values sum to 144 rather than 135. Ours sum to 135.
+
+**Other codas close to the wearer's pulse interval.** We use the rule of
+[#71](https://github.com/DenisSergeevitch/whales2human/pull/71). A coda's IPI is the median of
+its positive `IPI1`–`IPI40` (65535 is missing). The tag's signature is the median over all
+its wearer rows (at least 10). A coda is "near" if its IPI is within 0.10 ms of the
+signature, inclusive and exact.
+
+The signature uses the whole tag, including codas after the prediction time, so this is a
+diagnostic, not a forecast. 805 of 2,302 complete other codas on case tags are near (35%;
+the review counts 787). They make up most other codas on sw090b (153/255), sw106b (28/32)
+and sw134a (19/25).
+
+| Cue built from | O | E_own | O/E_own | HR | Date jackknife | Date bootstrap (200) |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| All other codas (frozen) | 135 | 157.54 | 0.857 | 0.781 | 0.633–0.963 | 0.557–0.951 |
+| IPI-near codas removed | 110 | 110.97 | 0.991 | **0.946** | 0.777–1.152 | 0.614–1.104 |
+| IPI-near codas alone | 30 | 51.72 | 0.580 | 0.546 | 0.405–0.736 | 0.363–0.767 |
+
+We also removed the same number of complete other codas from each tag at random (100 draws).
+The median HR was 0.824, with a range of 0.688–0.974. 1 of 100 draws reached 0.946
+(P ≈ 0.02). The review reports about .04–.05. So the residual concentrates on IPI-near codas
+more than random removal would produce. Removing them leaves no shortage at matched own time
+(O/E_own 0.99). There are two readings, and these data cannot separate them:
+
+1. **Mislabelled own codas.** The IPI-near "other" codas are partly the wearer's own codas
+   labelled as another voice. On this reading the residual is own-cycle timing, and H_own
+   explains the whole shortage. This matches T-124's report that 38% of near codas were the
+   same voice.
+2. **Similar-sized companions.** They are other whales whose size is close to the wearer's.
+   On this reading there is a real shortage, but it is concentrated after those companions'
+   codas.
+
+**Finer baselines.** These use the same covariates and λ, with smaller strata:
+
+| Strata (free baseline per) | HR | Date jackknife | Date bootstrap (200) |
+| --- | ---: | --- | --- |
+| Tag (frozen) | 0.781 | 0.633–0.963 | 0.557–0.951 |
+| Tag × activity cluster | 0.739 | 0.437–1.249 | 0.442–0.862 |
+| Tag × cluster × previous-gap tercile | 0.894 | 0.601–1.330 | 0.568–1.018 |
+
+The previous gap is the wearer's own last silence, from its previous coda end to the start
+of W, so it is known at the origin. Tercile cuts are 3.063 and 4.263 s. The 19 intervals
+without a previous gap form their own level. With these finer strata the jackknife interval
+includes 1. The review got 0.917 for the tercile version with its own cuts.
+
+**Another coda still running at t.** This covariate is known at prediction time: an other
+coda that started by t and has not yet reached its last click. Adding it gives HR(running)
+**2.37** and moves the cue to **HR 0.885** (jackknife 0.705–1.111). Running codas are rarer
+at cue moments: 10.6% of cue risk pairs against 17.3% of non-cue pairs. 251 of the 959
+starts begin while another coda runs. So part of the shortage *after* an end is an excess
+*during* the coda. That is the same direction as T-124's overlap excess.
+
+**Own elapsed time.** If we split the cue at 3 s since the wearer's own end, the HR is
+**1.20** before and **0.575** after. By band, O/E_own is 1.18 for 0–3 s (68 vs 57.5), 0.65
+for 3–10 s (53 vs 82.2) and 0.78 for 10–60 s (14 vs 17.9). The residual therefore does not
+sit at short own-elapsed times, as a refractory pause would. It sits at 3–10 s.
+
+**Units.** There are 20 tags on 14 dates. sw061b alone gives 82 of 135 cue starts (61%) and
+HR 0.805; the other 19 tags give 0.722. The date bootstrap of the frozen HR is 0.557–0.951,
+which comes close to 1.
+
+**Reading.** The frozen gates pass, and the verdict stays **supported as frozen**. The
+residual is not robust to reasonable alternatives, though:
+
+- without IPI-near cues it is HR 0.95, at O/E_own 0.99;
+- with a finer baseline it is 0.89, with an interval that includes 1;
+- with a running-coda covariate it is 0.89;
+- it reverses into an excess in the first 0.25 s and the first 3 s.
+
+We therefore withdraw the wording "a smaller, significant residual … consistent with
+holding back". These data support only the first part of the result: most of the
+rotation shortage is the wearer's own pause.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
   #124. This is a new test on old data, not a replication.
 - **Who adjusts.** A residual of 0.78× at matched own elapsed time is what a holding-back
   listener would produce. It is also what other whales would produce if they timed their
-  codas to end just before the wearer's quiet spells. Timing cannot separate the two.
+  codas to end just before the wearer's quiet spells. Timing cannot separate the two. After
+  the second review (post hoc), the residual itself is fragile. It falls to 0.95× without
+  other codas near the wearer's pulse interval, which may be the wearer's own codas. It falls
+  to 0.89× with finer strata or a running-coda covariate.
 - **Coverage.** Wearer starts come from annotation. Missing wearer marks inside a cluster
   would lengthen intervals. [#404](https://github.com/DenisSergeevitch/whales2human/pull/404)
   found no unmarked wearer codas after other codas in other (2018) audio, but this was not
@@ -185,7 +319,10 @@ Rotation p and the jackknife were not recomputed for this control. Both scripts 
 ## Next test
 
 On recordings not yet used (for example new paired tags), freeze the same own-cycle model and
-test whether the 0.7–0.8× residual holds. To separate who adjusts, use cases where the other
+test whether any residual holds. Freeze these with it, chosen here post hoc: the cue window
+(0.25, 2] s, the running-coda covariate, and a caller check that removes codas within
+0.10 ms of the wearer's pulse interval using a signature from training codas only. (Earlier
+version: "test whether the 0.7–0.8× residual holds".) To separate who adjusts, use cases where the other
 whale's coda length was set before the wearer's own pause began. One example is a long coda
 already started before the wearer finished. Also verify wearer-mark completeness from the
 audio.

@@ -28,6 +28,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
-| [T-465 · Own-cycle shortage](own-cycle.md) | At equal time since the wearer's own last coda, starts within 2 s of another coda's end were 0.78× (0.63–0.96) on reused tags, against 0.46× under rotation. Freeze the model on new tags and separate who adjusts. |
+| [T-465 · Own-cycle shortage](own-cycle.md) | Most of the 0.46× rotation shortage is the wearer's own pause (0.86× at equal own time). The frozen residual of 0.78× is not robust (post hoc 0.89–0.95×, intervals include 1). Freeze the model on new tags with a running-coda covariate and an IPI caller check. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

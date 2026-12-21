@@ -4245,7 +4245,7 @@ python3 -I experiments/own_cycle.py "$D" --cases scorer.tsv
 python3 -I experiments/own_cycle_check.py "$D" --cases check.tsv
 ~~~
 
-The self-tests take about 45 s and end `self-tests passed`. Each data run
+The self-tests take about 60 s (earlier version, before the review helpers: 45 s) and end `self-tests passed`. Each data run
 takes about 7 minutes, almost all of it the 499 rotations. Pass
 `--rotations 0` for a 30 s run, which leaves p unknown and so ends
 `VERDICT: evidence gap`. The scorer prints the tag dates (sw115b, sw133b,
@@ -4302,3 +4302,44 @@ follow-up, which is a look-ahead. It printed duplicate flag 370, retained 998
 (959 events, 39 censored), full fit `-0.246529, 0.180254, -0.205521`, HR cue
 0.7815, gain 0.001431, CI 0.6343 to 0.9629, p_lower 0.0020, `O 135; E_own
 157.4576; O/E_own 0.8574; O/E_rot 0.4607` and `VERDICT: supported`.
+
+Post hoc diagnostics after the second review (by @siriusfreak; not in the plan,
+not used for the verdict). They run on the frozen cohort and take about 8 minutes,
+mostly the 100 matched removals and 5 × 200 date bootstraps (seed 465). The
+checker does not print these lines.
+
+~~~sh
+python3 -I experiments/own_cycle.py "$D" --rotations 0 --posthoc-review
+~~~
+
+After the frozen and same-cluster lines, it prints
+`== POST HOC review diagnostics`, followed by:
+
+- `rotation draw order: 163 clusters with L > 0 take one draw each per rotation;
+  1 clusters with L = 0 take no draw`
+- `E_rot 293.0220; missing starts against rotation 158.02, of which the own clock
+  (E_rot - E_own) accounts for 135.48 (0.857); log scale 0.801`
+- cue age `[0, 1/4] s: O 33, E_rot 38.81, O/E_rot 0.850, E_own 22.39, O/E_own 1.474`;
+  `(1/4, 1]: O 41, ... O/E_rot 0.364, ... O/E_own 0.716`;
+  `(1, 2]: O 61, ... O/E_rot 0.431, ... O/E_own 0.783`
+- IPI-near other codas `805 of 2302 complete other codas on case tags (0.350; 4 without
+  an IPI count as not near)`, then per-tag signatures and counts
+- `near codas removed as cues: O 110, E_own 110.97, O/E_own 0.991, HR 0.946 (jackknife
+  0.777-1.152; date bootstrap 0.614-1.104)`
+- `near codas alone as cues: O 30, E_own 51.72, O/E_own 0.580, HR 0.546 (jackknife
+  0.405-0.736; date bootstrap 0.363-0.767)`
+- `random removal ... (100 draws, seed 465): median HR 0.824, range 0.688-0.974;
+  1 of 100 draws >= 0.946 (P = 0.020)`
+- baselines: tag HR 0.781 (jackknife 0.633-0.963; bootstrap 0.557-0.951); tag ×
+  cluster 0.739 (0.437-1.249; 0.442-0.862); tag × cluster × previous-gap tercile
+  (cuts 3.063, 4.263 s) 0.894 (0.601-1.330; 0.568-1.018)
+- `running covariate ...: HR cue 0.885 (jackknife 0.705-1.111), HR running 2.372;
+  running in 0.106 of cue risk pairs vs 0.173 of non-cue pairs; events while running 251`
+- `own-elapsed split at 3 s: HR cue before 1.202, after 0.575`; O/E_own 1.183
+  (0–3 s), 0.645 (3–10 s), 0.782 (10–60 s)
+- `sw061b alone: events 378, O 82, HR 0.805`; `all but sw061b: events 581, O 53,
+  HR 0.722`; `units: 20 tags with intervals on 14 dates`
+
+Under `--posthoc-censor` (1,002 intervals) the held-out gain 0.001496 is
+positive on 7 of 12 scored dates (2015-03-02 −0.000416). The 8 of 12 belongs to
+the earlier 998-interval version.
