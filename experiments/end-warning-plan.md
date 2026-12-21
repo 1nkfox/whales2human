@@ -129,3 +129,24 @@ The checks below are all exploratory and can weaken the interpretation.
    the per-date gain range deleting one sheet from that date, each
    tag alone, and count calls whose apparent pause is invalidated
    by a subsequent click on that row. Expose all counterexamples.
+
+## Forecast lead after the first challenges
+
+The projected-end control matched the first date (+.016312),
+then lost (−.002423). Holding that flag fixed left 25 and 14
+events with differing warnings and +.002299 and +.004171 on all
+events. The 23 May sign reverses on one sheet deletion. The other
+major limitation is the issue time. Score the same fixed risk
+sets with the information cutoff moved 250 ms earlier, keeping
+the two baseline counts at that earlier cutoff. This tests advance
+information on the same conditional comparisons. It still uses
+event ages to form the comparisons retrospectively.
+
+Also strip A row boundaries out of the **warning**. Pool nonwearer
+clicks. Require the latest click to have age [.25,2) s and its
+immediate predecessor to be within .5 s of it. Compare at the
+original and earlier cutoff against the corresponding base. Only
+the baseline counts still use row boundaries. Check the effect
+of making the whole comparison uniform before applying the pooled
+warning. An unrelated last click can cancel a pause in this test.
+These are post hoc falsification attempts. No change to eligibility.
