@@ -28,6 +28,8 @@ PL_LO, PL_HI = Fraction(7, 2), Fraction(3)   # placebo [t0 - 7/2, t0 - 3]
 BASE_W = Fraction(60)            # own baseline must end in [t0 - 60, t0]
 SHUFFLES, BOOT, POWER_REPS, POWER_SHUF = 10000, 2000, 20, 500
 EFFECT = math.log(1.05)
+# Post hoc (added after review of #435, not in the frozen plan):
+MISS_R = Fraction(3, 2)          # missed-click screens: a gap >= 1.5x the reference
 REASONS = ("target end unknown", "too few clicks", "duplicate in target",
            "wearer already calling", "no recent own baseline", "cue unknown",
            "duplicate in history", "retained")
@@ -184,7 +186,8 @@ def evaluate(x, tag, flagged):
                  for r in tag.started(t0 - BASE_W, x["end"] + Fraction(1, 10**9)))
     return "retained", dict(tag=x["tag"], line=x["line"], date=x.get("tdate"), n=x["n"],
                             cue=cue, plac=plac, y=math.log(mt) - math.log(mb),
-                            base_line=b["line"], inside=inside)
+                            base_line=b["line"], inside=inside,
+                            tgaps=list(x["gaps"]), bgaps=list(b["gaps"]))
 
 
 def select(rows, flagged):
@@ -382,6 +385,61 @@ def pct(x):
     return 100 * (math.exp(x) - 1)
 
 
+# ---------------------------------------------------------------- post hoc sensitivities
+#
+# Added after the automated review of #435 and after the frozen score was
+# known. They are not part of the plan, cannot change its verdict and are
+# reported beside the primary numbers only.
+
+def median(v):
+    v = sorted(v)
+    k = len(v)
+    return v[k // 2] if k % 2 else (v[k // 2 - 1] + v[k // 2]) / 2
+
+
+def missed_click_flags(c):
+    """Two post hoc screens for a click lost (or added) under overlap.
+    `median`: a target gap >= 1.5x the baseline's median gap (a lost
+    interior click merges two gaps into one long one). `pairwise`: at
+    the same position, a target gap >= 1.5x or <= 1/1.5 of the baseline
+    gap (a lost or extra click in either coda shifts the pattern)."""
+    t, b = c["tgaps"], c["bgaps"]
+    med = max(t) >= MISS_R * median(b)
+    pair = any(x >= MISS_R * y or y >= MISS_R * x for x, y in zip(t, b))
+    return med, pair
+
+
+def variant(label, cases, rng, out=print):
+    """Delta, date bootstrap, M0/M1 held-out MSE and p for a variant case set
+    (post hoc; the frozen verdict is not recomputed from it)."""
+    ys = [c["y"] for c in cases]
+    ncue = sum(c["cue"] for c in cases)
+    g = gates(cases, ys, SHUFFLES, rng)
+    lo, hi = bootstrap(cases, ys, rng)
+    out(f"  {label}: cases {len(cases)}, cue {ncue}; Delta {g['delta']:+.6f} "
+        f"({pct(g['delta']):+.2f}%, date bootstrap {pct(lo):+.2f}% to {pct(hi):+.2f}%); "
+        f"M0 {g['mse']['M0']:.8f}, M1 {g['mse']['M1']:.8f}, gain {g['gain1']:+.3e}; "
+        f"b {g['b_all']:+.6f}, folds b>0 "
+        f"{sum(1 for b in g['fold_b'].values() if b is not None and b > 0)}/{len(g['fold_b'])}; "
+        f"p {g['p']:.4f}; without {g['dom_date']} gain {g['gain5']:+.3e}")
+    return g
+
+
+def missed_click_section(cases):
+    print("\nPost hoc missed-click sensitivity (added after review; not in the frozen plan)")
+    print("Same-count matching does not protect against a lost interior click: the target then")
+    print("has n-1 annotated clicks over the same span and is matched to an (n-1)-click baseline.")
+    flags = [missed_click_flags(c) for c in cases]
+    for k, name in enumerate(("median", "pairwise")):
+        fc = sum(f[k] for f, c in zip(flags, cases) if c["cue"])
+        fn = sum(f[k] for f, c in zip(flags, cases) if not c["cue"])
+        print(f"  {name} screen flags {fc} of {sum(c['cue'] for c in cases)} cue cases and "
+              f"{fn} of {sum(1 - c['cue'] for c in cases)} others")
+    rng = random.Random(SEED + 10)
+    variant("drop median-screen cases", [c for c, f in zip(cases, flags) if not f[0]], rng)
+    variant("drop pairwise-screen cases", [c for c, f in zip(cases, flags) if not f[1]], rng)
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -432,6 +490,20 @@ def self_test():
     assert evaluate(tgt, tag([far, tgt]), set())[0] == "no recent own baseline"
     other_n = make_row(1, "t", 4, ["0.2"] * 3, "10", W)
     assert evaluate(tgt, tag([other_n, tgt]), set())[0] == "no recent own baseline"
+    # post hoc: a lost interior click is NOT protected by same-count matching.
+    # A true six-click coda with 0.2 s gaps that loses one interior mark has
+    # five clicks over 1 s; against a five-click 0.2 s baseline it reads +25%.
+    lost = make_row(2, "t", 5, ["0.2", "0.4", "0.2", "0.2"], "20", W)
+    r, c = evaluate(lost, tag([base, lost]), set())
+    assert r == "retained" and abs(c["y"] - math.log(1.25)) < 1e-12
+    assert missed_click_flags(c) == (True, True)
+    # ...and a uniformly slower coda with the same pattern is not flagged
+    r, c = evaluate(tgt, tag([base, tgt]), set())
+    assert missed_click_flags(c) == (False, False)
+    # a lost click in the baseline is caught by the pairwise screen only
+    bl = make_row(1, "t", 5, ["0.2", "0.4", "0.2", "0.2"], "10", W)
+    ok = make_row(2, "t", 5, ["0.2"] * 4, "20", W)
+    assert missed_click_flags(evaluate(ok, tag([bl, ok]), set())[1]) == (False, True)
     # a flagged row anywhere in the history excludes the case
     quiet = make_row(5, "t", 3, ["0.1", "0.1"], "12", O)       # no click in windows
     assert evaluate(tgt, tag([base, quiet, tgt]), {5})[0] == "duplicate in history"
@@ -536,6 +608,7 @@ def main():
                              or (g["p"] is not None and g["p"] > 0.05))
     verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
     print(f"\nVerdict: {verdict}")
+    missed_click_section(cases)
     if args.cases:
         with open(args.cases, "w", newline="") as f:
             w = csv.writer(f, delimiter="\t", lineterminator="\n")

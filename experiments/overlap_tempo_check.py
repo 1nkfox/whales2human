@@ -24,6 +24,7 @@ THREE = Decimal("3")
 THREE_HALF = Decimal("3.5")
 SIXTY = Decimal("60")
 TOL = Decimal("0.002")
+MISS_R = Decimal("1.5")   # post hoc missed-click screens (added after review)
 
 REASONS = ["target end unknown", "too few clicks", "duplicate in target",
            "wearer already calling", "no recent own baseline", "cue unknown",
@@ -298,6 +299,42 @@ def fmt(v, nd=12):
     return "undefined" if v is None else f"{float(v):+.{nd}f}"
 
 
+# ---------- post hoc sensitivities (added after the review of #435) ----------
+
+def med(v):
+    v = sorted(v)
+    k = len(v)
+    return v[k // 2] if k % 2 else NUM.divide(v[k // 2 - 1] + v[k // 2], Decimal(2))
+
+
+def miss_flags(c):
+    t, b = c["tg"], c["bg"]
+    m = max(t) >= MISS_R * med(b)
+    p = any(x >= MISS_R * y or y >= MISS_R * x for x, y in zip(t, b))
+    return m, p
+
+
+def summary(label, cases):
+    """Deterministic part of a variant: Delta, all-date b, M0/M1 held-out MSE, gain."""
+    yc = mean([c["y"] for c in cases if c["cue"] == 1])
+    yn = mean([c["y"] for c in cases if c["cue"] == 0])
+    mse, _, foldb = lodo(cases, ("M0", "M1"))
+    pos = sum(1 for b in foldb.values() if b is not None and b > 0)
+    print(f"  {label}: n {len(cases)}, cue {sum(c['cue'] for c in cases)}, "
+          f"Delta {fmt(NUM.subtract(yc, yn), 6)}, M0 {fmt(mse['M0'], 8)}, M1 {fmt(mse['M1'], 8)}, "
+          f"gain {fmt(gain(mse, 'M1', 'M0'), 9)}, folds b>0 {pos}/{len(foldb)}")
+
+
+def missed_click_check(cases):
+    print("post hoc missed-click screens:")
+    fl = [miss_flags(c) for c in cases]
+    for k, name in enumerate(("median", "pairwise")):
+        print(f"  {name} flags cue {sum(f[k] for f, c in zip(fl, cases) if c['cue'])}, "
+              f"other {sum(f[k] for f, c in zip(fl, cases) if not c['cue'])}")
+    summary("drop median-screen cases", [c for c, f in zip(cases, fl) if not f[0]])
+    summary("drop pairwise-screen cases", [c for c, f in zip(cases, fl) if not f[1]])
+
+
 def main(argv):
     args = list(argv[1:])
     cases_file = None
@@ -346,7 +383,8 @@ def main(argv):
             r = x["row"]
             cases.append({"tag": r.tag, "line": r.line, "start": r.start, "date": r.date,
                           "n": r.n, "cue": x["cue"], "plac": x["plac"],
-                          "base_line": x["base"].line, "y": x["y"]})
+                          "base_line": x["base"].line, "y": x["y"],
+                          "tg": r.gaps, "bg": x["base"].gaps})
     cases.sort(key=lambda c: (c["tag"], c["start"], c["line"]))
     ncue = sum(c["cue"] for c in cases)
     print(f"retained n {len(cases)}; cue n {ncue}; plac n {sum(c['plac'] for c in cases)}; "
@@ -394,6 +432,8 @@ def main(argv):
               f"{100 * top / ncue:.1f}%), drop date {domdate}: n {len(rest)}, "
               f"cue n {sum(c['cue'] for c in rest)}, "
               f"gain(M1 over M0) = {fmt(gain(mse5, 'M1', 'M0'), 15)}, b = {fmt(c5['b'])}")
+
+    missed_click_check(cases)
 
     if cases_file:
         with open(cases_file, "w", encoding="utf-8", newline="") as fh:

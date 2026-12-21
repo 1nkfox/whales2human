@@ -17,7 +17,11 @@ click annotated in that half second. The 95% date-bootstrap interval was
 p = 0.13. A synthetic 5% slowdown passed the same gates in 18 of 20
 trials, so the test could have detected a 5% slowdown. The observed
 effect points in the predicted direction, but its interval excludes a 5%
-slowdown. Effects of a few percent either way remain possible.
+slowdown. Effects of a few percent either way remain possible. A [post hoc
+missed-click check](#post-hoc-missed-click-sensitivity), added after review,
+shows that the +0.90% is not a clean tempo bound. Cue cases more often have
+the gap pattern of a lost click, and without those cases the contrast
+reverses to −0.71% or −0.91%. The verdict stays failed.
 
 ## The question
 
@@ -96,10 +100,16 @@ date and tag is printed by the scorer.
 - **Overlap annotation is the main limitation.** In 220 of the 253 cue
   cases another voice also has a click inside the target coda. A misplaced
   or missing click under an overlap changes exactly the gaps we measured.
-  We could not check the audio. Because the outcome compares codas with
-  the same count, a dropped or added click would move the case to another
-  baseline or exclude it rather than stretch its tempo. We did not check
-  how often that happens.
+  We could not check the audio. *Earlier version of this page:* "Because
+  the outcome compares codas with the same count, a dropped or added click
+  would move the case to another baseline or exclude it rather than
+  stretch its tempo." **That was wrong.** Suppose a true six-click coda
+  with 0.2 s gaps loses one interior mark. It becomes five annotated
+  clicks over 1 s. It is then matched to a five-click 0.2 s baseline and
+  reads as 25% slower, with no real tempo change. A lost click in the
+  baseline biases y the other way. Same-count matching protects against
+  neither. See the [post hoc sensitivity](#post-hoc-missed-click-sensitivity)
+  below.
 - The comparison group may contain unannotated clicks. That would dilute
   a real difference and cannot create one.
 - A placebo comparison can only be *consistent with* shared context. It
@@ -107,6 +117,37 @@ date and tag is printed by the scorer.
   heard the other whale.
 - The tags overlap S01 recordings and every earlier S19A study, so this
   is not an independent encounter sample. The result is exploratory.
+
+## Post hoc missed-click sensitivity
+
+Added after the automated review of #435, once the frozen score was known.
+It is **post hoc**. It uses the same recordings and does not change the
+frozen verdict. Both screens use only the stored gaps of the target and of
+its baseline. Neither is a validated click detector.
+
+- **median screen:** a target gap is at least 1.5 times the baseline's
+  median gap. A lost interior click merges two gaps into one long one.
+  This screen also flags codas whose rhythm is naturally uneven.
+- **pairwise screen:** at some position the target gap is at least 1.5
+  times the baseline gap, or at most 1/1.5 of it. This catches a lost or
+  extra click in either coda.
+
+| | cue cases flagged | others flagged | retained (cue) | Δ | date bootstrap 95% | held-out MSE M0 → M1 | permutation p |
+| --- | ---: | ---: | ---: | ---: | --- | --- | ---: |
+| primary (frozen) | — | — | 826 (253) | +0.90% | −0.87% to +3.83% | 0.01654027 → 0.01657887 | 0.1306 |
+| drop median-screen cases | 60 of 253 (24%) | 73 of 573 (13%) | 693 (193) | −0.91% | −2.96% to +0.19% | 0.00622523 → 0.00623291 | 0.8782 |
+| drop pairwise-screen cases | 21 of 253 (8%) | 34 of 573 (6%) | 771 (232) | −0.71% | −1.81% to −0.10% | 0.00302000 → 0.00302637 | 0.9355 |
+
+In both screens the cue coefficient is negative in all 14 date folds, and
+the cue still worsens held-out forecasts. Lost-click patterns are more
+common in the cue cases. Those few cases carry most of the squared error
+and all of the positive Δ. The published +0.90% and its upper bound of
++3.83% therefore cannot be read as a bound on biological slowdown. With
+the screens applied the sign is a slight speed-up, which the plan counts
+against the hypothesis. That speed-up is post hoc. It is not a new
+finding, and one screen's interval only just excludes zero. **The verdict
+stays failed.** Neither screen can tell a lost click from a true change in
+rhythm. Only audio can.
 
 ## Independent check
 
@@ -119,6 +160,9 @@ coefficients, the four held-out MSEs, both gains and the G5 refit agree
 to 15 decimals. The difference is below 1e-15. It omits the random parts
 (permutation, bootstrap and power). Same analyst and same data, so this
 checks the calculation, not the biology.
+The post hoc missed-click screens were added to both scripts after review
+by the same agent, so the checker reproduces their counts, Δ and held-out
+MSE but is not independent for them.
 
 ## Reproduce
 
