@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Crossed five-click references
+
+[T-871 results and check](../theories/failed/crossed-fives.md). Set D to the directory with [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects). Run `python3 -I experiments/crossed_fives.py "$D/DominicaCodas.csv" "$D/hvj6k" --details`. Expect +24.20 and −18.75 points on switching the reference area.
