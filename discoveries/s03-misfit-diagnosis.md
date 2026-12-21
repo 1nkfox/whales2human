@@ -1,4 +1,4 @@
-# S03 misfit diagnosis · The clan-mixture misfit lives in the classified vowel repertoire
+# S03 subset fits · Classified and unclassified codas under separate clan mixtures
 
 **Track T-229** · owner @Serouce · [PR #229](https://github.com/DenisSergeevitch/whales2human/pull/229)
 Builds on [T-203 / PR #203](https://github.com/DenisSergeevitch/whales2human/pull/203)
@@ -8,9 +8,10 @@ Builds on [T-203 / PR #203](https://github.com/DenisSergeevitch/whales2human/pul
 
 ## One sentence
 
-The S03 clan-mixture misfit is concentrated in the **classified vowel repertoire**
-(especially the 'a' category), **not** the unclassified '?' codas — refuting the
-simple hypothesis that unclassifiable (annotation-artifact) codas drive the misfit.
+Fitting a separate clan mixture to each S03 subset gives TV **0.179** on 374
+classified codas and TV **0.110** on 313 unclassified codas. The date-bootstrap
+intervals overlap. Each group gets a different fitted mixture, so this ordering
+does not partition the pooled error or establish its cause.
 
 ## Why this matters
 
@@ -38,8 +39,7 @@ Reused collections → exploratory reanalysis, not replication.
 | i | 238 | 4.5 | 4.79 | 120.2 |
 | ? | 313 | 5 | 5.89 | 96.2 |
 
-The unclassified '?' codas are indeed longer and faster-opening — but that does not
-make them the source of the misfit.
+The unclassified '?' codas are longer and faster-opening in these summaries.
 
 ### Per-subset clan-mixture fit
 
@@ -51,31 +51,34 @@ make them the source of the misfit.
 | a | 136 | 0.2436 | [0.128, 0.356] | RI .33, SH .33, FP .22 |
 | i | 238 | 0.1479 | [0.098, 0.241] | SH .81 |
 
-### Frozen verdict: repertoire-driven (classified worse)
+### Observed ordering
 
-TV(a/i) = 0.179 > TV(?) = 0.110. The classified subset fits **worse** than the
-unclassified — the **opposite** of the annotation hypothesis. The misfit is worst in
-the 'a' vowel category (TV 0.244); 'i' fits better (0.148, dominated by SH). The
-simple "unclassifiable codas drive the misfit" hypothesis is refuted in direction.
+TV(a/i) = 0.179 > TV(?) = 0.110. The classified subset has the larger TV under
+its own fitted mixture. The 'a' subset has TV 0.244; 'i' has TV 0.148. The
+frozen script label `repertoire-driven` records that ordering. Because each
+subset is fit separately, the comparison does not show which subset drives the
+pooled error of 0.141.
 
 ## Honest limits
 
 - **The bootstrap CIs overlap** (a/i [0.111, 0.256] vs ? [0.059, 0.203]): the
   difference is suggestive, not decisive. The 'a' subset (n=136) is small and its TV
   estimate noisy.
-- **The cause is not resolved.** Localizing the misfit to the classified repertoire
-  does not distinguish a distinct Galápagos repertoire/clan from era change or from
-  vowel-labelling convention. S03 has no clan label.
+- **The cause is not resolved.** The subset ordering does not distinguish a
+  distinct Galápagos repertoire/clan from era change or from vowel-labelling
+  convention. S03 has no clan label. A claim about which subset drives the pooled
+  error would need contributions under the same pooled fit and a date-grouped
+  uncertainty check.
 - **No meaning claim.** Caller-association structure only; no recipient, word or
   translation.
 
 ## What this changes, and what it does not
 
-- **Refines #203.** The misfit is not primarily an unclassified-coda annotation
-  artifact; it lives in the classified vowel repertoire (especially 'a'). This narrows
-  the explanation space but does not close it.
-- **Does not overturn #203.** The full-distribution misfit (TV 0.141) stands; this
-  localizes it.
+- **Adds subset fits to #203.** Classified TV 0.179 and unclassified TV 0.110 are
+  the observed ordering. The overlapping intervals keep the uncertainty visible.
+  This does not identify the cause of the pooled misfit.
+- **Does not overturn #203.** The full-distribution misfit (TV 0.141 at the
+  likelihood fit) stands.
 - **Next decisive evidence:** clan-labelled S03, or independent annotation of the same
   recordings, to separate repertoire from annotation/era.
 
@@ -92,7 +95,7 @@ python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_c
     --galapagos "$D/S03/codasp.galapagos.20260423.csv"
 ```
 
-The first prints the vowel summaries, per-subset TV with bootstrap CIs, and
-`DESCRIPTIVE verdict: repertoire-driven (classified worse...)`. The second (separate
-EM, non-degenerate start) prints `OK: independent recount agrees on every decisive
-count.`
+The first prints the vowel summaries, per-subset TV with bootstrap CIs, and the
+frozen script label `repertoire-driven`. That label records TV(a/i) > TV(?); it
+does not partition the pooled error. The second (separate EM, non-degenerate
+start) prints `OK: independent recount agrees on every decisive count.`

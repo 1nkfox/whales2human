@@ -4,10 +4,11 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 
 | Record | Prediction | Status | What you can inspect |
 | --- | --- | --- | --- |
-| [W01](closing.md) | How soon a rapid sequence ends | Transferred across collections | Raw annotation replay, same-date controls, abstentions |
+| [W01](closing.md) | How soon a rapid sequence ends | Transferred across collections | Raw annotation replay, same-date controls, abstentions; [order-preserving sensitivity check](closing-gap-order.md) |
 | [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
-| [S03 misfit diagnosis](s03-misfit-diagnosis.md) | Where the S03 clan-mixture misfit lives | Diagnosis (T-229), refines #203 | Per-vowel subset mixture fits, bootstrap; classified repertoire worse |
+| [Pulse spacing](pulse-views.md) | Whether two tags registered the same change | A measurement counterexample | Two-tag matching, [competing peaks](pulse-views.md#two-possible-delays-in-one-click), [sound paths](../experiments/pulse-path.md) and [five-second forecasts](../theories/failed/pulse-turn-5s.md) |
+| [S03 subset fits](s03-misfit-diagnosis.md) | How classified and unclassified S03 codas fit separate clan mixtures | Exploratory (T-229), reanalysis | Per-subset TV, overlapping bootstrap intervals |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
