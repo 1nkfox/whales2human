@@ -224,8 +224,40 @@ def evaluate(groups, stable, lag, label, details=False):
     return (avg, fixed_gain, *means, *omissions)
 
 
-def run(path, details):
-    cache, stable = inventory(load(path), details)
+def ties(tracks, cache, stable):
+    def keys(block):
+        return frozenset((r.a, r.b) for r in block.values())
+
+    choices = []
+    for g, (first, second) in PAIRS.items():
+        a, b = tracks[first], tracks[second]
+        representatives = {}
+        for d in [0, *probes(b.start-a.start)]:
+            representatives.setdefault(keys(cache[g, d, -d]), d)
+        choices.append(list(representatives.values()))
+        for s in (-20000, 20000):
+            target = keys(cache[g, s, s])
+            print("distance", g, s, len(representatives),
+                  min(len(target ^ k) for k in representatives))
+
+        knot = (b.start-a.start+MINUTE//2) % MINUTE - MINUTE//2
+        if -20000 < knot < 20000:
+            for d in (knot-100, knot, knot+100):
+                groups = {h: cache[h, 0, 0] for h in PAIRS}
+                groups[g] = direction(a, b, d)[0] | direction(b, a, -d)[0]
+                score = evaluate(groups, stable, True, None)
+                print("near", g, d, len(groups[g]), sum(x > 0 for x in score[2:6]),
+                      *(f"{v:+.9f}" for v in score))
+    for ds in itertools.product(*choices):
+        groups = {g: cache[g, d, -d] for g, d in zip(PAIRS, ds)}
+        score = evaluate(groups, stable, False, None)
+        print("selection", *ds, sum(map(len, groups.values())),
+              *(f"{v:+.9f}" for v in score))
+
+
+def run(path, details, check_ties):
+    tracks = load(path)
+    cache, stable = inventory(tracks, details)
     for lag in (True, False):
         for s, expected in zip(SHIFTS, (-.006164, -.003001, .002036)):
             groups = {g: cache[g, s, s] for g in PAIRS}
@@ -249,11 +281,14 @@ def run(path, details):
               *(int(a.sum()) for a in (gain > 0, gain >= .002, wins >= 3, robust,
                  enough >= 3, (gain >= .002) & (enough >= 3),
                  (gain >= .002) & (wins >= 3) & (robust > 0), fixed > 0)))
+    if check_ties:
+        ties(tracks, cache, stable)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("supplement", type=Path)
     cli.add_argument("--details", action="store_true")
+    cli.add_argument("--ties", action="store_true", help="Check all selections and both grid ties")
     args = cli.parse_args()
-    run(args.supplement, args.details)
+    run(args.supplement, args.details, args.ties)
