@@ -191,9 +191,33 @@ below 81. The longer gap in 1376 puts E back above 81 despite the
 reversal. These values follow from the observed totals and set no
 new matching rule.
 
-With both joins, only 61 other starts remain per row. Both gaps get
-weight 61/L, so the change in E is about 0.008584 more negative than
-the sum of the two single changes. Either order gives the same result.
+### Does join order matter?
+
+**Order changes the contribution assigned to each join.** Either path
+ends with the same 81 directed pairs. In both orders the ratio passes
+one when 1340 is joined and the event reverses when 1376 is joined.
+The steps below describe edits to the same rows at fixed times.
+
+| Times | Join order | First ΔE | Second ΔE | O/E before, after one, after both |
+|---|---|---:|---:|---|
+| S01 | 1340 then 1376 | −0.235229 | −0.151770 | 0.9974998 → 1.0003978 → 1.0022765 |
+| S01 | 1376 then 1340 | −0.143186 | −0.243813 | 0.9974998 → 0.9992618 → 1.0022765 |
+| S19A | 1340 then 1376 | −0.235229 | −0.151744 | 0.9974998 → 1.0003977 → 1.0022761 |
+| S19A | 1376 then 1340 | −0.143160 | −0.243813 | 0.9974998 → 0.9992615 → 1.0022761 |
+
+Both groups are in the same REC. After a single join, each new gap
+contributes 62g/L to E. After both joins, each row has only 61
+other starts and each gap contributes 61g/L. Thus
+the second join lowers E by **(g1340 + g1376)/L ≈ 0.008584** more
+than that same join would on its own. For S01 the separate changes
+sum to −0.378415 and the joint change is −0.386999.
+
+The interaction in the ratio is small. Adding the two separate
+changes to the starting ratio gives about 1.00216. Applying the two
+separate changes to the starting E gives 81 / 80.8246 ≈ 1.00217. Using
+the actual joint E gives 1.00228. The first difference comes from
+the nonlinear division and the second from the shared REC. **The
+crossing survives either approximation.**
 
 ## How close is 1.00007?
 

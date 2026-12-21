@@ -1485,6 +1485,16 @@ join, subtract D/L from the split `all_E` and add 62 times the gap
 divided by L, using seconds throughout. Compare with the corresponding
 `joined` row. The remaining three recordings contribute the same E.
 
+To check [join order](../theories/current/overlap-boundaries.md#does-join-order-matter),
+use the same four CSV rows per table. Let 0 denote both split,
+A only 1340 joined, B only 1376 joined and AB both joined. For E
+(`all_E`) or R (`all_ratio`), the interaction is the difference
+between the effect of a join made second and the effect of making
+it first. Compute (E_AB − E_A) − (E_B − E_0) before rounding, then
+repeat with R in place of E.
+For the ratio, compare R_A + R_B − R_0, 81 / (E_A + E_B − E_0)
+and R_AB. Expect successive increases of about 0.00001026 and 0.00010645.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
