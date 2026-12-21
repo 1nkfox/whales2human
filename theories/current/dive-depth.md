@@ -17,7 +17,7 @@ The plan was committed before the scorer existed. It is **exploratory**. All rec
 
 ## Who qualified
 
-The 21 tags with an S06 sensor file had 152 candidate descents past 100 m. Tags 103a and 114a have no sensor file, so no dives can be formed for them.
+The 21 tags with an S06 sensor file had 152 candidate descents past 100 m. Tag 114a has no sensor file. The S06 file for 103a (2016-04-12, a spent later date) is not in this run's pinned set. Neither tag can contribute dives.
 
 | Reason | Dives |
 | --- | ---: |
