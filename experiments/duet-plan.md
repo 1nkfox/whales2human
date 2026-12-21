@@ -361,3 +361,7 @@ Code will run as `python3 -I experiments/duet_pulse.py "$D"` with
 external PDFs only. Stop if the source cannot support a comparison
 and report why. Retain a failed rule even if one population passes.
 Keep any code and findings in [#785](https://github.com/DenisSergeevitch/whales2human/pull/785).
+
+The first extraction at a64ea712 stopped before scoring. The PDF
+reader interleaved right-column text between rows of Table III.
+Crop that table to the left column. No rule or cutoff changed.

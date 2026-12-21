@@ -66,7 +66,7 @@ def dominica(root):
         towed = {w: micro(v) for w, v in matches[:9]}
         tag = {w: micro(v) for w, v in matches[9:]}
         both = re.findall(r"^Whale#(\d) Soundtrap (\d\.\d\d) .*?\nTag (\d\.\d\d) ",
-                          sync.extract_text(), re.M)
+                          sync.crop((33, 620, 305, 754)).extract_text(), re.M)
         assert [w for w, a, b in both] == ["4", "5"]
         for w, a, b in both:
             print("same clicks", w, rows[int(w)-1][-1], "difference", abs(micro(a)-micro(b)))
