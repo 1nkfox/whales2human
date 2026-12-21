@@ -236,3 +236,51 @@ Actual remote support must be considered separately.
   Few returns and own-tag recording conditions limit interpretation.
   Do not credit repeated calls, use a tag name to label an
   unverified remote speaker or infer the recipient's experience.
+
+## After d8dd9216 · does an apparent pulse match predict the next turn?
+
+A different question is testable even though the identity contrast
+is confounded with the receiver. The two signs below may vary within
+one individual's calls. For the 132 paired calls I checked how often
+the match would be positive (10/16, 0/5, 9/13, 0/63, 9/16, 19/19 on
+119a, 078c, 090a, 090b, 091a, 091b). I know aggregate results from
+T-166 and the earlier turn task. I have not scored these forecasts.
+Retrospective diagnostic, **no** inference about true familiarity.
+
+- At the receiving tag use the median pulse spacing of the first
+  three clicks. Enroll with T-166 on days 1–30 before, excluding
+  the receiving whale. A gap ≤.05 ms to any profile is a match.
+  Raise the odds of this wearer starting the next marked coda by
+  1.5 for a match, divide by 1.5 otherwise. Also reverse the vote
+  and check T-166's stricter runner-up veto. Hypothesis chosen
+  because an apparently familiar voice might invite a turn.
+  Closest rival is conversational pace and context, including tag,
+  caller mix and the quality of received pulse measurements.
+- Use all six receiving deployments with a verified remote copy,
+  all lengths ≥4. Score only one receiving view per credited source
+  series, selected by T-166 without using pulse values. Forecast
+  400 ms after the final click here, given an immediate next start
+  in this REC within six further seconds. Never skip a start. Use
+  all raw marks for exclusions. Reject overlapping cues, near
+  copies, ongoing or already started responses, conflicting credits,
+  invalid recent history (12 s), ambiguous next starts and missing
+  sensor coverage. Use S06 pressure, stopping 30 s before any
+  reported tag release. Excerpts and matched copies are known
+  retrospectively. Missing starts have no silence label.
+- Hold out whole dates. Use eligible nonwearer cues on the other
+  development dates of these six tags to fit a ridge logistic
+  baseline, penalty 5 times squared standardized slopes as in
+  T-785. Train for 1 April only on development. Include both roles'
+  counts, recencies, last periods and last role in 12 s, cue click
+  count, duration, first and last gap, pressure and two-second
+  change. Do not use future pressure to predict. Compare Brier
+  error (lower better) averaging turns within date then dates.
+  Show errors, support, split, and each date's influence.
+- Shift pulse votes cyclically within tag, linked speaker and
+  excerpt. Keep starts, baseline, marks and target fixed. Enumerate
+  shifts when possible, else 9,999 draws, seed 785. Compare the
+  stricter T-166 linkage flag and a one-second minimum lead after
+  decision. Require ≥.005 saving, improvement over reversed vote,
+  ≤.05 upper rotation tail and positive gain omitting each date,
+  ≥3 dates varying within receiver and ≥3 dates with both outcomes.
+  If support fails, report the scores descriptively and stop.
