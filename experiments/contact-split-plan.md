@@ -161,3 +161,11 @@ found opposite Allan contact marks at 1734.38 and 1735.72 s, both
 within 1 s of the 1735 target. Recheck with the earliest and latest
 eligible follow-up frame for every issue, holding the past fixed.
 Keep the nearest-frame score as primary.
+
+[On those 49 times](https://github.com/Waland2/whales2human/commit/4ad7f655301777591b800968bcbf8f65ae73f36c)
+even the best adjustment at each time gave .096461 vs .092562
+for firmer persistence. Changing both origins could select a subset
+where that hindsight comparison reversed. Check whether the actual
+fixed rule can also beat firmer persistence on any such selection.
+Verify clock coverage independently. The latest-frame check changed
+the gain from .002057 to −.000392. Trace which decisions changed it.
