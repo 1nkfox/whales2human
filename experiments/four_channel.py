@@ -144,7 +144,7 @@ def distinct(a, b):
             and all(set(x).isdisjoint(y) for x, y in zip(a.tracks, b.tracks)))
 
 
-def scan(channels, weak, length):
+def scan(channels, weak, length, prior=False):
     known, scored = [], []
     counts = Counter(peaks=len(channels[0]))
     for k in channels[0]:
@@ -154,7 +154,9 @@ def scan(channels, weak, length):
             continue
         b, = options
         known.append(b)
-        a = next((v for v in reversed(known) if b.t[0] < v.t[2] <= k-20*MS
+        low, high = ((b.t[0]-8*FS, b.t[0]-20*MS) if prior else
+                     (b.t[0]+1, k-20*MS))
+        a = next((v for v in reversed(known) if low <= v.t[2] <= high
                   and distinct(v, b)), None)
         if a is None:
             counts['no_partner'] += 1
@@ -187,7 +189,7 @@ def scan(channels, weak, length):
 
 
 def compute(root, later):
-    output = defaultdict(list)
+    both = [defaultdict(list), defaultdict(list)]
     for day, files in inventory(root):
         if day not in DEV and not later:
             continue
@@ -199,27 +201,28 @@ def compute(root, later):
         assert all(i.frames == length and i.samplerate == (
             43900 if label == '90039002' and j == 0 else FS) for j, i in enumerate(info))
         _, strong, weak = zip(*(peaks(root/f) for f in files))
-        real, cases = scan(strong, weak, length)
         moved = [sorted((p+d*FS) % length for p in times)
                  for d, times in zip((0, 1, 3, 7), strong)]
-        fake, _ = scan(moved, moved, length)
-        print('flow', day, label, *map(len, strong), dict(real), dict(fake), flush=True)
-        used = set()
-        output[day].extend([])
-        for a, b, stop, ahead, missed in cases:
-            marks = set(a.t+b.t+(stop,))
-            spaced = used.isdisjoint(marks)
-            if spaced:
-                used.update(marks)
-            far = min(abs(x-y) for x, y in zip(a.path, b.path)) >= 8*MS
-            different = max(abs(np.diff(a.t)-np.diff(b.t))) > TOL
-            order = max(x[-1] for x in a.tracks) < min(x[-1] for x in b.tracks)
-            flags = [far, different, order, spaced, ahead, not missed]
-            print('case', day, label, *a.t, *b.t, stop, *a.path, *b.path, *map(int, flags))
-            earlier, last = np.diff(b.t)/MS
-            output[day].append((label, (a.mean(), b.mean(), last, last+(last-earlier)/2,
-                                       (stop-b.t[2])/MS), flags))
-    return output
+        for prior, output in enumerate(both):
+            real, cases = scan(strong, weak, length, prior)
+            fake, _ = scan(moved, moved, length, prior)
+            print('flow', prior, day, label, *map(len, strong), dict(real), dict(fake), flush=True)
+            used = set()
+            output[day].extend([])
+            for a, b, stop, ahead, missed in cases:
+                marks = set(a.t+b.t+(stop,))
+                spaced = used.isdisjoint(marks)
+                if spaced:
+                    used.update(marks)
+                far = min(abs(x-y) for x, y in zip(a.path, b.path)) >= 8*MS
+                different = max(abs(np.diff(a.t)-np.diff(b.t))) > TOL
+                order = max(x[-1] for x in a.tracks) < min(x[0 if prior else -1] for x in b.tracks)
+                flags = [far, different, order, spaced, ahead, not missed]
+                print('case', prior, day, label, *a.t, *b.t, stop, *a.path, *b.path, *map(int, flags))
+                earlier, last = np.diff(b.t)/MS
+                output[day].append((label, (a.mean(), b.mean(), last, last+(last-earlier)/2,
+                                           (stop-b.t[2])/MS), flags))
+    return both
 
 
 def errors(rows, center):
@@ -277,4 +280,6 @@ def results(output):
 
 
 if __name__ == '__main__':
-    results(compute(Path(sys.argv[1]), '--later' in sys.argv))
+    for label, sample in zip(['overlap', 'prior'], compute(Path(sys.argv[1]), '--later' in sys.argv)):
+        print('mode', label)
+        results(sample)

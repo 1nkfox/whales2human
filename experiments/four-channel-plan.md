@@ -129,3 +129,27 @@ Displace detected peak lists on channels 2, 3 and 4 by +1,
 for earlier four-channel matches with weaker peaks at three
 times background in the same lag window. These are diagnostic
 and do not remove misses from the primary score.
+
+## Development before the seven other dates
+
+Of 5,892 channel-one peaks, 1,356 have one admissible triple,
+but only one has a qualifying overlapping partner. 9000800C,
+ending reference index 6634801. B mean 339.9375 ms, error
+8.7875 vs 31.68125 for the quarter step. A weaker peak could
+precede the target. No displaced-channel triples. The excluded
+clock group adds five unpaired triples. Keep the primary rule
+and both dates as spent. Its support is likely to be tiny.
+
+One follow-up motivated by this bottleneck. Is the same pace
+forecast usable **between** turns? Change only the time condition,
+keeping every other guard. Use the latest different-path A whose
+last reference peak precedes B1 by 20 ms to 8 s inclusive,
+instead of lying inside the B prefix. Do not mix the two tests.
+Report the same comparisons and support independently. Use the
+chronologically first matched reference peaks to space cases.
+For the stricter order check require the last A3 arrival to
+precede even the first B1 arrival across the four channels.
+As the gap grows, one moving source could change its delays.
+This is a different-path control on the same recordings. It
+cannot rescue a failed overlapping forecast. Allow the same
+next interval to appear in both tallies, never add them.
