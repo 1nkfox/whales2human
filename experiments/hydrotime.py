@@ -110,6 +110,22 @@ def intervals(calls):
     return sorted(waits, key=lambda w: w.length), history, counts
 
 
+def audit_motion(sensor, t):
+    fs, z = sensor
+    out = []
+    for lag in (Fraction(1, 5), Fraction(1, 2), 1, 0):
+        a, b, c = [ceil(fs*(t-lag-j)) for j in (2, 1, 0)]
+        def level(x):
+            if lag:
+                step = np.linalg.norm(np.diff(x, axis=0), axis=1)
+            else:
+                step = np.abs(np.diff(np.linalg.norm(x, axis=1)))
+            return np.log(step.mean()+1e-10)
+        old, new = level(z[a:b, 3:]), level(z[b:c, 3:])
+        out.extend([old, old-new])
+    return out
+
+
 def features(sensor, t, history):
     fs, z = sensor
     def since(series, left, right=0):
@@ -131,7 +147,7 @@ def features(sensor, t, history):
     own, starts, ends = history
     context = [since(own, 12), since(starts, 12, 1), since(ends, 2), since(ends, 12, 2)]
     return [*context, *live[0], *live[1], int(since(starts, 1)>0),
-            *past[1], int(since(starts, 9, 8)>0), int(since(starts, 1, Fraction(1, 5))>0)]
+            *past[1], int(since(starts, 9, 8)>0), int(since(starts, 1, Fraction(1, 5))>0), *audit_motion(sensor, t)]
 
 
 def races(calls, sensor):
@@ -162,8 +178,12 @@ def stack(blocks):
     return np.vstack(blocks), first, np.repeat(np.arange(len(blocks)), sizes)
 
 
-def conditional(data, test, omit=None, shift=None):
+def conditional(data, test, omit=None, shift=None, audit=None):
     features = list(range(13))
+    if audit == 4:
+        features.remove(8)
+    elif audit is not None:
+        features[8], features[11] = 18+2*audit, 19+2*audit
     if omit is not None:
         features.remove(9+omit)
     if shift is not None:
@@ -195,7 +215,7 @@ def fmt(vector):
 
 
 def score(data, tags, details):
-    stats = []
+    stats, checks = [], []
     for tag in tags:
         if not data[tag]:
             continue
@@ -212,10 +232,17 @@ def score(data, tags, details):
         varied = sum(np.ptp(x[:, 9:13], axis=0)>0 for x in blocks)
         print('date', tag, len(lines), 'varies', *varied, 'slopes', fmt(weights),
               'loss', fmt(stats[-1]))
+        checks.append([])
+        for j in range(5):
+            altered, slopes = conditional(train, test, audit=j)
+            drop, _ = conditional(train, test, omit=2, audit=j)
+            checks[-1].append((drop-altered).mean())
+            print('audit', tag, j, fmt([slopes[-2], altered.mean(), drop.mean()]))
         if details:
             for line, x, costs in zip(lines, blocks, values):
                 print('case', tag, line, len(x), fmt(x[0, 9:13]), fmt(costs))
     risks = np.array(stats)
+    print('audit_gains', fmt(np.mean(checks, axis=0)))
     print('mean', fmt(risks.mean(axis=0)))
     for j in range(4):
         gain = risks[:, j+2]-risks[:, 1]
