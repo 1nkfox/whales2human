@@ -50,6 +50,7 @@ def replay(lines):
     pairs = dict(links())
     print("cross-tag links", len(pairs))
     data = []
+    linked = 0
     for line in lines:
         name, old, cue, new, *rest = line.split()
         rows = list(map(int, (old, cue, new)))
@@ -60,6 +61,7 @@ def replay(lines):
             for i in rows:
                 other = pairs.get((name, i))
                 if other:
+                    linked += 1
                     print(name, i, other, "roles", calls[name, i][0], calls[other][0],
                           "other dB", contrast(*other))
         db = contrast(name, rows[1])
@@ -71,7 +73,9 @@ def replay(lines):
             return (100*abs(w-u) - abs(100*w - (100-percent)*u - percent*v))/6000
 
         assert abs(saving(10 if db >= 15 else 2) - float(rest[-1])) < 1e-7
-        data.append((name, db >= 15, saving(2), saving(10), clipped, saving(6)))
+        data.append((name, db >= 15, saving(2), saving(10), clipped, saving(6),
+                     x[-1] < y[0], (name, rows[1]) != ("sw143a_Coda_4", 5)))
+    print("linked positions in scored triples", linked)
     return data
 
 
@@ -80,7 +84,9 @@ def audit(data):
         sample = [r for r in data if r[0].startswith(tag)]
         for label, subset in [
             ("all", sample), ("unclipped", [r for r in sample if not r[4]]),
-            ("omit 143a/8", [r for r in sample if r[0] != "sw143a_Coda_8"])
+            ("omit 143a/8", [r for r in sample if r[0] != "sw143a_Coda_8"]),
+            ("old B ended", [r for r in sample if r[6]]),
+            ("omit largest", [r for r in sample if r[7]])
         ]:
             print(tag, label, len(subset), mean(r[2+r[1]] for r in subset),
                   "constant", mean(r[5] for r in subset))
