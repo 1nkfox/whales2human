@@ -1,0 +1,41 @@
+# Running T-208's frozen plan: readings fixed before any cross-tag timing
+
+The plan is [`own-tag-reply-plan.md`](own-tag-reply-plan.md), byte-identical to @ifgolubev's commit `21ad6b8` in [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) (SHA-256 `84e36062…7d626`). @ifgolubev owns the question and the design. This run is by @lemonleks with omp (Claude Opus 5.5). A separate agent writes the second implementation from the plan and this note alone, as the plan's "Independent check" asks.
+
+Written 21 December 2026, **before any call was matched across tags and before any time difference, distance or reply timing was computed**. Before writing this note I looked only at:
+
+- per-tag row counts, `TsTo` ranges, `TagOnTime`, recording names and dates in S19A;
+- the variable names and sample rates of the S06 files;
+- the published SHA-256 of each S06 file.
+
+The plan's text is unchanged. These are the places where it has to be read, and how.
+
+## Step 1
+
+1. **Clock origin.** In S19A, `TsTo` counts seconds from the tag's own `TagOnTime`: the two tags of each pair cover the same local times when their `TsTo` ranges are added to their `TagOnTime`. A call heard by both tags therefore has start on B minus start on A near `TagOnTime`(A) − `TagOnTime`(B). The plan writes "`TagOnTime` of B minus `TagOnTime` of A", which has the opposite sign under its own definition of Δ as start on B minus start on A. We use the value consistent with Δ, TagOn(A) − TagOn(B), and keep the ±60 s tolerance.
+2. **Pairs that cannot be built.** sw133a has no `TagOnTime`, so the sw133a/b pair (an F04 date) has no nominal clock difference and is reported as not built. sw114a has one row, so sw114a/b will fall below five matches. Every other listed pair is attempted: sw106a/b, sw114a/b, sw119a/b, sw078a/b, sw078a/c, sw078b/c and sw090a/b on development dates, and sw091a/b and sw100a/b on F04 dates. A is always the tag whose name sorts first.
+3. **Gaps.** A row is a matching candidate only if it has at least 4 clicks and all `nClicks` − 1 gaps are stored (at most 41 clicks), as in T-465's complete gap vectors. Gaps are compared index by index, |gap_A − gap_B| ≤ 1.0 ms.
+4. **The 3 s window.** Candidate pairs are placed at Δ − nominal. Windows start at each candidate's value and span [v, v + 3 s]. The window with the most candidates wins; ties go to the smallest v. "Exactly one candidate there" means that the A row is in exactly one candidate pair inside the window, and so is the B row.
+5. **Nearest call for anchors.** Times are the starts on A's tag for both calls. For each source-A call, take the source-B call with the nearest A-tag start, if within 10 s; then do the reverse. Ties go to the earlier call. The union of pairs is kept, each pair once.
+6. **Theil–Sen.** The time of an anchor is the mean A-tag start of its two calls. The slope is the median of pairwise slopes over anchor pairs with distinct times. The intercept is the median of offset − slope × time.
+7. **Depth.** Depth is the S06 pressure-derived depth `p` at sample floor(fs × `TsTo`) of each tag's own file (fs = 10 Hz for `prh10.mat`). The check uses |depth_A − depth_B| and passes a fix if distance ≥ |depth_A − depth_B| − 5 m − 0.02 × distance. A fix whose sample index falls outside a file is not checked and is counted. sw133b exists only as `prh13.mat` (12.5 Hz); its pair is not built (item 2).
+8. **Per-file clocks.** For each recording file on A's tag with at least 3 anchors, take the median clock residual. A "step" is a difference of more than 2 ms between consecutive files. If any step exists, the clock is refitted per file for files with at least 10 anchors, and anchors in smaller files keep the pair's fit. The decision and the residuals are printed before any reply timing is computed.
+9. **Table agreement.** Each S19A row on a scored tag is paired with the S01 dialogue row of the same `REC`, the same `nClicks` and the nearest `TsTo` within 1 s. We report how many agree within 1 ms on start and first gap, and list the exceptions.
+
+## Step 2
+
+10. **Calls.** As the plan says, every `Focal` = 1 row on X's tag is a call by X, including rows that are also `Focal` = 1 on Y's tag (step 1's "conflict"). Their number among eligible calls is reported.
+11. **Arrival on Y's clock.** With offset(t) = a + b·t on A's clock:
+    - if X = A, arrival = start_A + offset(start_A) + travel;
+    - if X = B, the A-clock time is t_A = (start_B − a)/(1 + b), and arrival on A's clock = t_A + travel.
+12. **Travel time.** Distance fixes are all matched source-A and source-B calls of the pair, placed at their A-tag start. A call's travel time is interpolated linearly between the two bracketing fixes when they are at most 120 s apart; otherwise it is the nearest fix within 120 s; otherwise the call is not scored.
+13. **Windows.** After arrival a: [a, a + 0.25], (a + 0.25, a + 2] and (a + 2, a + 5]. Y's starts are the `TsTo` of `Focal` = 1 rows on Y's tag.
+14. **Coverage.** A span runs from the earliest `TsTo` of any row in a `REC` on Y's tag to the latest coda end (start plus stored gaps) in that `REC`. A call or shift is inside a span if [a, a + 5] lies within it. Shifts must stay in the real arrival's span.
+15. **Own-cycle time.** u(t) = t − (latest Y start at or before t), or idle if that is more than 30 s or there is no earlier Y start.
+16. **Shifts.** Comparison 1 uses ±8, ±9, …, ±20 s (26 shifts, at least 8 valid). Comparison 2 uses ±5, ±5.25, …, ±30 s (202 shifts, at least 5 valid), where valid also needs |u(a + s) − u(a)| ≤ 0.5 s or both idle. Each comparison's O and E are summed over the calls eligible for it.
+17. **Exchanges.** Eligible calls of both directions of a pair, ordered by A-tag time, split where consecutive calls are more than 60 s apart. Bootstrap: 2,000 resamples of exchanges with replacement, one `random.Random(20261220)` stream, and O/E = ΣO/ΣE per resample. The interval is the sorted values at indices 50 and 1949.
+18. **Single-tag view.** Cues are the matched `Focal` = 0 copies on Y's tag of X's calls, with arrival read directly as their `TsTo` on Y's tag, then the same windows, coverage and comparisons.
+19. **Missed marks.** Among X's calls eligible under comparison 2, the share with a matched copy on Y's tag. These are split by whether a Y coda (start to end) contains the arrival. The interval comes from the same exchange bootstrap, with a fresh `random.Random(20261220)`.
+20. **Mutually blind starts.** A Y start falling after X's emission time placed on Y's clock without travel, and at or before the arrival. The shifted-clock expectation uses comparison 1's shifts.
+
+Development dates give the verdict and are committed before the F04 dates are run once with the same code.
