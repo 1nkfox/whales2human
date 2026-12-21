@@ -4238,8 +4238,10 @@ matching mono 60 kHz FLACs from [Gubnitsky et al., S04](../SOURCES.md#s04-may-re
 Use the published names in one directory `$D/S04`. Combine the 27
 [launch tables](inputs.sha256) and [audio files](may-audio.sha256)
 with sw140b 19, 21 and 26 from [these pins](sensor-shape.sha256).
-The program checks all 60 file hashes. Only the 27 primary waveforms
-enter the audio calculation. No separate dataset license identified.
+The program checks all 60 file hashes. Eleven of the 27 primary
+recordings have eligible windows. Screen disputed wearer credits
+across all 30 sheets. Expect nine pairs involving alternate views
+and one affected median outside the primary set. No separate dataset license identified.
 Use the original folders under their terms. No data supplied here.
 
 From the repository root in a clean environment, tested with Python 3.14.6,

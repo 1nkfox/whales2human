@@ -95,10 +95,18 @@ Of 758 rows with 4,421 marks, 243 rows in eight files lacked roles,
 an immediately preceding nonwearer, seven exceeded 8 s, 18 lacked
 history, and 64 failed its timing or availability check. All 50
 remaining outcomes were measurable, with 312 marks in seven files on
-May 20 and four files on May 23. No two wearer credits on different
-tags that day matched in count and every gap within 2 ms. In the
-three extra views one nonpositive reading in sw140b 21 row 6 removes
-row 7. Multiple views do not increase the number of days.
+May 20 and four files on May 23. Among the 27 primary sheets no two
+wearer credits on different tags that day matched in count and every
+gap within 2 ms. In the three extra views one nonpositive reading in
+sw140b 21 row 6 removes row 7. Multiple views do not add days.
+
+**Credit correction after the first replay.** Checking all 30 sheets
+together finds nine disputed wearer pairs across tags. None is a
+target or the latest wearer in a scored history. One earlier median
+input in an alternate view is disputed. For sw140b 21 row 19,
+remove row 14 (matches sw140a 16 row 18) and retain rows 16 and 18.
+The all-view median error changes from [.158500](https://github.com/weals-theater/whales2human/commit/605b52a3966ebc6e2b2a929aecf12f50c945a483)
+to .158192. No primary prediction, signed forecast or audio result changes.
 
 The 100 outside inputs use 79 distinct rows with 441 marks. Twenty-one
 rows enter twice and 16 targets later serve as wearer history.

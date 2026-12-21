@@ -81,7 +81,28 @@ def ratio(new, old):
     return max(-2., min(2., log2(new / old)))
 
 
-def cases(table, primary, calls, counts):
+def disputed_credits(sheets):
+    # Compare wearer labels across recorders on the same date before scoring.
+    credits, excluded = {}, set()
+    for path, core, calls in sheets:
+        for c in calls:
+            if c.role != 1:
+                continue
+            gaps = [b-a for a, b in pairwise(c.marks)]
+            bucket = credits.setdefault((path.name[:5], len(gaps)), [])
+            for other, row, prior_core, prior in bucket:
+                if other.name[:6] == path.name[:6]:
+                    continue
+                if all(abs(a-b) <= Decimal('.002') for a, b in zip(gaps, prior)):
+                    print('disputed credit', other.stem, row, path.stem, c.row)
+                    if core and prior_core:
+                        raise ValueError('Disputed primary credits')
+                    excluded.update(((path, c.row), (other, row)))
+            bucket.append((path, c.row, core, gaps))
+    return excluded
+
+
+def cases(table, primary, calls, counts, excluded):
     day = {'sw140': 20, 'sw143': 23}[table.name[:5]]
     counts['marks'] += sum(len(c.marks) for c in calls)
     if primary:
@@ -116,7 +137,10 @@ def cases(table, primary, calls, counts):
         if not all(c.volts.is_finite() and c.volts > 0 for c in (old, new)):
             counts['bad voltage'] += 1
             continue
-        own_log = [log2(c.span) for c in own if c.marks[-1] <= cutoff][-3:]
+        if (table, b.row) in excluded or (table, own[-1].row) in excluded:
+            raise ValueError('Disputed target or most recent wearer')
+        own_log = [log2(c.span) for c in own
+                   if c.marks[-1] <= cutoff and (table, c.row) not in excluded][-3:]
         last = own_log[-1]
         x = ratio(new.volts, old.volts)
         d = ratio(new.span, old.span)
@@ -184,19 +208,8 @@ def main():
     np.set_printoptions(precision=9, linewidth=120)
     counts = {True: Counter(), False: Counter()}
     sheets = [(p, core, read(p)) for p, core in inputs(args.s04)]
-    # Guard against cross-recorder duplicates in the 27 primary tables.
-    credits = {}
-    for path, core, calls in sheets:
-        for c in calls:
-            if core and c.role == 1:
-                gaps = [b-a for a, b in pairwise(c.marks)]
-                bucket = credits.setdefault((path.name[:5], len(gaps)), [])
-                for tag, other in bucket:
-                    if tag != path.name[:6] and all(abs(a-b) <= Decimal('.002')
-                                                    for a, b in zip(gaps, other)):
-                        raise ValueError('Disputed wearer credit')
-                bucket.append((path.name[:6], gaps))
-    rows = [r for p, core, calls in sheets for r in cases(p, core, calls, counts[core])]
+    excluded = disputed_credits(sheets)
+    rows = [r for p, core, calls in sheets for r in cases(p, core, calls, counts[core], excluded)]
     if args.details:
         with args.details.open('x', newline='') as out:
             writer = csv.DictWriter(out, fieldnames=rows[0], delimiter='\t')
