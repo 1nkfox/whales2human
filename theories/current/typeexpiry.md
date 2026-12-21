@@ -97,3 +97,71 @@ independently measured effort are needed. Survey selection, unequal
 opportunities to record a type and repertoire-based clan assignment
 may account for the pattern. These data establish neither individual
 persistence nor an animal's response to another call.
+
+## Independent Mediterranean survey check
+
+[Follow-up plan c025a2d](../../experiments/typeexpiry-transfer-plan.md) · [Replay](../../experiments/README.md#mediterranean-spatial-check)
+
+**The regional version cannot be scored. The smaller-scale prediction
+failed.** The [Mediterranean survey](../../SOURCES.md#s782m-mediterranean-dialects)
+is independent of the Pacific recordings. Its two dialect classes are
+derived from the recorded repertoires. Equating them with Pacific clans
+or pooling their type codes would be unjustified. The Pacific test
+still lacks a sixth clan-year.
+
+The reference publication distinguishes the Balearic Islands and
+the Hellenic Trench. Of 5,291 rows, 371 lacked an assigned dialect.
+Of 4,920 remaining, 2,404 slow calls were Balearic, 146 slow and
+2,370 fast were Hellenic. There were no repeated full rows or repeated
+repertoire/file/call keys. Recorded longitudes ranged from 0.93 to
+25.10 degrees east. The Pacific archive crosses the dateline, so a
+longitude range alone cannot distinguish the samples. The two archives
+shared zero valid recording dates. The date, click count and first
+two millisecond-rounded gaps also gave zero matches. The field surveys
+are separate even though authors and analysis practices overlap.
+
+With named regions, 29 pairs met the frequency bands, nine also
+passed the ratio filter, four also matched day counts and **zero**
+had follow-up in a third area. This last failure is inevitable with
+only two regions. [S28V](../../SOURCES.md#s28v-caribbean-repertoires)
+has Caribbean location and date fields but no per-row type and clan
+combination usable directly. We did not derive clans from the outcome.
+
+### The grid test
+
+Keep each dialect in its own time sequence. For the predeclared 0.25°
+grid the 53 initial pairs fell to 40 after matching counts and 25
+after matching numbers of dates. All 25 had at least 20 follow-up
+calls outside their initial cells. As in the original comparison,
+compute the probability of seeing the type at least once in a random
+sample of 20 calls without replacement, then average differences
+within dialect-year and across groups. The assigned label is local.
+These are observations of sampling, with no measured transmission.
+
+| Geographic rule | Pairs | Dialect-years | Multiple cells | One cell | Difference, points |
+|---|---:|---:|---:|---:|---:|
+| 0.25° | 25 | 9 | .29370 | .33814 | −4.44 |
+| Shift both axes by half a cell | 31 | 10 | .35955 | .33001 | +2.95 |
+| 0.5° | 35 | 9 | .31763 | .26991 | +4.77 |
+| 0.125° | 28 | 9 | .29389 | .33937 | −4.55 |
+| 0.25°, clean calls only | 19 | 10 | .36186 | .39059 | −2.87 |
+
+The main grid met the support rule with eight starting years and
+two dialects. Its sign fails the directional test. Resampling whole
+starting years 10,000 times gave a conditional 95% interval of
+−15.72 to +7.45 points. Omission of one year left −8.95 to −1.22
+points. Leaving out one dialect gave −3.95 or −5.06. With the
+same pairs and no subsequent geographic filter the difference was
+−4.11 points. Exact initial counts gave −7.01 points on 13 pairs.
+Exact date counts retained one pair (+13.33 points). The sign changes
+with grid placement, which changes the matched observations too.
+The data cannot establish an opposite effect either.
+
+Codex checked the results with a separate reader using rational
+coordinate boundaries and sequential sampling probabilities. All
+25 primary pair identities, counts and differences agreed within
+5 × 10⁻¹³. The main script skips the Pacific missing longitude code
+“Unk” in its extent summary, after a first read failed on that code.
+This has no role in the Mediterranean selection. The decisive next
+test still needs multiple independently classified clans, at least
+three regions and follow-up effort outside the starting regions.

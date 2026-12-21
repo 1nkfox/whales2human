@@ -4,6 +4,19 @@ This is the ledger for the work published here. The original researchers collect
 
 **Every PR updates the [use log](#use-log)**, including replications, negative findings, corrections and documentation changes. Cite the source IDs in the experiment log and link to individual entries in the report. When citing a result elsewhere, cite the original data team and paper alongside the relevant version of this project.
 
+## S782M Mediterranean dialects
+
+**T. Hersh, P. Alexiadou, J. M. Brotons, M. Cerdà, E. Pirotta, A. Frantzis and L. Rendell** (2026).
+[Data and code](https://doi.org/10.17605/OSF.IO/W39RM) for
+*Dialect variation in Mediterranean sperm whales shows evidence
+of cultural evolution in an isolated population*. Credit the Balearic
+and Hellenic survey teams. OSF lists [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[Analyzed codas](https://osf.io/download/hvj6k/) SHA-256
+`67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`.
+[Dictionary](https://osf.io/download/tnj3z/). [T-782](theories/current/typeexpiry.md)
+groups assigned calls into spatial cells and derives detection
+probabilities. No raw rows or coordinates are distributed.
+
 ## Use log
 
 | Date | Owner and PR | Work | Sources and use |
