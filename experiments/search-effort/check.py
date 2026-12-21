@@ -53,8 +53,11 @@ class Tag:
     def __init__(self, root, name, marks, offset):
         self.name = name
         self.offset = offset * (NS // 100)
-        data = loadmat(root / "S06" / f"{name}prh10.mat", squeeze_me=True,
-                       variable_names=["p", "pitch", "A", "fs"])
+        data = loadmat(
+            root / "S06" / f"{name}prh10.mat",
+            squeeze_me=True,
+            variable_names=["p", "pitch", "A", "fs"],
+        )
         self.p, self.pitch = data["p"], data["pitch"]
         self.norm = np.linalg.norm(data["A"], axis=1)
         self.end = len(self.p) * NS // 10
@@ -70,19 +73,27 @@ class Tag:
         return (time - self.offset) * 10 // NS
 
     def activity(self, end, size=100):
-        sd = self.norm[end - size + 1:end + 1].std()
+        sd = self.norm[end - size + 1 : end + 1].std()
         return math.log(sd) if sd > 0 else math.nan
 
     def block(self, end, size=100):
         speed = (self.p[end] - self.p[end - size]) * 10 / size
-        return [self.p[end], self.pitch[end], speed, abs(speed), self.activity(end, size)]
+        return [
+            self.p[end],
+            self.pitch[end],
+            speed,
+            abs(speed),
+            self.activity(end, size),
+        ]
 
     def history(self, u):
         end = self.sample(u)
         if self.p[end] < 100:
             return
         groups, last = [[], []], None
-        for i in range(max(1, bisect_right(self.times, u - 20 * NS)), bisect_right(self.times, u)):
+        for i in range(
+            max(1, bisect_right(self.times, u - 20 * NS)), bisect_right(self.times, u)
+        ):
             gap = self.gaps[i - 1]
             if gap <= NS // 200:
                 return
@@ -120,7 +131,10 @@ def examples(first, second):
         left, right = first.history(u), second.history(u)
         if not (left and right):
             continue
-        for b, (bx, bc, bp), (ax, ac, ap) in [(first, left, right), (second, right, left)]:
+        for b, (bx, bc, bp), (ax, ac, ap) in [
+            (first, left, right),
+            (second, right, left),
+        ]:
             end = b.sample(t)
             if not b.p[end] >= 100 or t + step >= b.end + b.offset:
                 continue
@@ -129,16 +143,24 @@ def examples(first, second):
             y, repeat = b.activity(end + 100), b.activity(end)
             if np.isfinite([*both, y, repeat]).all():
                 yield {
-                    "date": b.name[5:8], "B": b.name, "t": t // NS,
-                    "target": y, "repeat": repeat, "cue": ac,
-                    "own": own + [bc], "no_self": both,
-                    "context": both + [bc], "plus": both + [bc, ac],
+                    "date": b.name[5:8],
+                    "B": b.name,
+                    "t": t // NS,
+                    "target": y,
+                    "repeat": repeat,
+                    "cue": ac,
+                    "own": own + [bc],
+                    "no_self": both,
+                    "context": both + [bc],
+                    "plus": both + [bc, ac],
                 }
 
 
 def predict(train, test, model):
     # Augment weighted least squares with one synthetic row per penalized slope.
-    weights = np.concatenate([np.full(len(d), 1 / (len(d) * len(train))) for d in train])
+    weights = np.concatenate(
+        [np.full(len(d), 1 / (len(d) * len(train))) for d in train]
+    )
     x = np.array([row[model] for d in train for row in d])
     y = np.array([row["target"] for d in train for row in d])
     center = weights @ x
@@ -155,8 +177,10 @@ def predict(train, test, model):
 def rebuild(root, april):
     pairs = PAIRS if april else PAIRS[:-1]
     marks = read_marks(root, pairs)
-    days = [list(examples(Tag(root, a, marks[a], 0), Tag(root, b, marks[b], dt)))
-            for a, b, dt in pairs]
+    days = [
+        list(examples(Tag(root, a, marks[a], 0), Tag(root, b, marks[b], dt)))
+        for a, b, dt in pairs
+    ]
     result = []
     for test in days:
         train = [day for day in days[:4] if day is not test]
@@ -164,7 +188,9 @@ def rebuild(root, april):
         losses = []
         for key in (*MODELS, "repeat"):
             values = predictions[key] if key in predictions else [r[key] for r in test]
-            mse = np.mean([(v - r["target"]) ** 2 for v, r in zip(values, test, strict=True)])
+            mse = np.mean(
+                [(v - r["target"]) ** 2 for v, r in zip(values, test, strict=True)]
+            )
             losses.append(f"{key}={mse:.10f}")
         print(test[0]["date"], len(test), *losses)
         for i, row in enumerate(test):
@@ -210,8 +236,14 @@ def main():
         missing, extra = ours.keys() - theirs.keys(), theirs.keys() - ours.keys()
         raise ValueError(f"Missing {sorted(missing)[:5]}, extra {sorted(extra)[:5]}")
     for key in ours:
-        np.testing.assert_allclose(ours[key], theirs[key], atol=1e-8, rtol=0, equal_nan=False,
-                                   err_msg=f"{key} {FIELDS}")
+        np.testing.assert_allclose(
+            ours[key],
+            theirs[key],
+            atol=1e-8,
+            rtol=0,
+            equal_nan=False,
+            err_msg=f"{key} {FIELDS}",
+        )
     print(f"Matched {len(ours)} rows within 1e-8")
 
 

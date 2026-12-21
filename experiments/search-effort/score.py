@@ -63,10 +63,10 @@ def read_tag(root, name, rows):
     index = ticks // (NS//10)
     ok = (index >= 0) & (index < len(depth)) & np.isfinite(z)
     delta = np.abs(depth[index[ok]] - z[ok])
-    print(name, "marks", len(rows), "unique", len(times), "clock checks", len(delta),
-          "median and p95 m", np.round(np.percentile(delta, [50, 95]), 5))
     if not np.isfinite(delta).all() or not len(delta) or np.median(delta) > 2:
         raise ValueError(f"Check clock on {name}")
+    print(name, "marks", len(rows), "unique", len(times), "clock checks", len(delta),
+          "median and p95 m", np.round(np.percentile(delta, [50, 95]), 5))
     return Tag(name, times, line[first], depth, pitch, np.linalg.norm(accel, axis=1))
 
 
@@ -101,7 +101,8 @@ def tempo(tag, cutoff):
     if min(mid, len(good)-mid) < 5 or ends[-1] < cutoff-2*NS:
         return "few"
     early, late = np.median(gaps[good[:mid]]), np.median(gaps[good[mid:]])
-    return (log(early/NS), log(early/late), tag.line[left+good[-1]], len(good))
+    return (log(early/NS), log(early/late), tag.line[left+good[-1]], len(good),
+            good[-1] == len(gaps)-1)
 
 
 def activity(tag, end, size=100):
@@ -132,11 +133,12 @@ class Trial:
     target: float
 
 
-def build(first, second, offset, lead=5, wide=False, verbose=False):
+def build(first, second, offset, lead=5, wide=False, verbose=False, strict=False):
     day = first.name[5:8]
     ends = shared_ends(first.time, second.time + offset * (NS//100), wide)
     stop = min(len(first.depth)*10, len(second.depth)*10+offset)  # centiseconds
-    counts, records = Counter(), []
+    counts = Counter(missing=0, nonfinite=0, constant=0)
+    records = []
     largest_gap = 0
     for t in range(ceil((offset+6000)/1000)*10, ceil(stop/100), 10):
         counts["grid"] += 2
@@ -149,6 +151,8 @@ def build(first, second, offset, lead=5, wide=False, verbose=False):
         rates = tempo(first, u), tempo(second, u-offset*(NS//100))
         if "close" in rates or "few" in rates:
             counts["close" if "close" in rates else "few"] += 2
+            continue
+        if strict and not all(rate[4] for rate in rates):
             continue
         issue = t*10, (100*t-offset)//10
         cut = [i-10*lead for i in issue]
@@ -169,7 +173,13 @@ def build(first, second, offset, lead=5, wide=False, verbose=False):
                 continue
             target = activity(recipient, i+100)
             if not np.isfinite(target):
-                counts["followup"] += 1
+                window = recipient.norm[i+1:i+101]
+                if len(window) < 100:
+                    counts["missing"] += 1
+                elif not np.isfinite(window).all():
+                    counts["nonfinite"] += 1
+                else:
+                    counts["constant"] += 1
                 continue
             records.append(Trial(day, recipient.name, t, rates[a][2], rates[b][2],
                                  x, rates[b][1], rates[a][1], repeat, before, target))
@@ -206,8 +216,9 @@ def forecast(rows, label, *, april=False, distinct=False, plant=False, out=None)
     if plant:
         y += log(1.1)/log(2)*cue
     context = np.column_stack((x, self_cue))
-    models = dict(repeat=None, own=np.column_stack((x[:, :16], self_cue)),
-                  no_self=x, context=context, plus=np.column_stack((context, cue)))
+    # B contributes 5 values per motion block (three blocks) and an earlier gap.
+    models = {"own": np.column_stack((x[:, :16], self_cue)), "no_self": x,
+              "context": context, "plus": np.column_stack((context, cue))}
     dates = ["091"] if april else sorted(set(days))
     losses, slopes = [], []
     details = []
@@ -219,13 +230,13 @@ def forecast(rows, label, *, april=False, distinct=False, plant=False, out=None)
             train &= ~np.isin(days, ["061", *exclude[day]])
         pred = {"repeat": np.array([r.repeat for r in rows if r.date == day])}
         for key, features in models.items():
-            if features is not None:
-                pred[key], slope = ridge(features[train], features[test], y[train], days[train])
+            pred[key], slope = ridge(features[train], features[test], y[train], days[train])
+            if key == "plus":
+                slopes.append(slope)
         losses.append([np.mean((p-y[test])**2) for p in pred.values()])
-        slopes.append(slope)
         diff = (pred["context"]-y[test])**2 - (pred["plus"]-y[test])**2
         if out:
-            print(day, len(diff), "MSE", np.round(losses[-1], 8), "A slope", round(slope, 7),
+            print(day, len(diff), "MSE", np.round(losses[-1], 8), "A slope", round(slopes[-1], 7),
                   "wins ties losses", *(np.sum(f(diff, 0)) for f in (np.greater, np.equal, np.less)))
             for j, i in enumerate(np.flatnonzero(test)):
                 r = rows[i]
@@ -278,6 +289,8 @@ def main():
     parser.add_argument("--rows", type=Path, required=True)
     parser.add_argument("--april", action="store_true")
     args = parser.parse_args()
+    if args.rows.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
+        parser.error("Choose an output path outside the repository")
     pairs = PAIRS + ([APRIL] if args.april else [])
     marks = read_clicks(args.data, pairs)
     tags = {k: read_tag(args.data, k, v) for k, v in marks.items()}
@@ -299,7 +312,12 @@ def main():
     for omit in sorted({r.date for r in rows}):
         forecast([r for r in rows if r.date != omit], "omit "+omit)
     forecast(collect(PAIRS, wide=True), "wider veto")
-    forecast(collect(PAIRS, lead=10), "10 s lead")
+    forecast(collect(PAIRS, strict=True), "last observed gap regular")
+    longer = collect(PAIRS, lead=10)
+    forecast(longer, "10 s lead")
+    common = {(r.b, r.t) for r in rows} & {(r.b, r.t) for r in longer}
+    for data, label in ((rows, "5 s"), (longer, "10 s")):
+        forecast([r for r in data if (r.b, r.t) in common], "common "+label)
     forecast(rows, "plant", plant=True)
     rotations(rows, gain)
 

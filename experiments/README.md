@@ -15,6 +15,10 @@ python3 -I experiments/closing.py --dominica "$D/S01/sperm-whale-dialogues.csv"
 
 Expect **115 eligible**, 41 without a forecast, **71/74** correct within two clicks. With close same-date comparisons, the result is 52/54 versus 32.67 expected. The exact one-click forecast gives 34/54 versus 7.83. Compare the [Pacific reversal](../theories/failed/one-click-left.md).
 
+## Search clicks and movement
+
+[T-687](../theories/failed/search-effort.md) · [Plan, input versions and replay](search-effort/README.md). On 5,726 forecasts adding the other tag’s change in click pace increased mean squared error from .180180 to .180244. The independent calculation also covers 1,308 separate April forecasts.
+
 ## Other recordings
 
 Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). For the CSV files it checks SHA-256 before reading. Preserve the original bytes and line endings.

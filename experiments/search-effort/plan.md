@@ -133,3 +133,15 @@ fixed predictions). Also compute the best possible saving if an analyst
 could multiply all fitted adjustments by one nonnegative number chosen
 after seeing the targets. Report the spread of actual cue sizes to put
 the planted change in context. These checks do not select a new forecast.
+
+## After both scores
+
+The unchanged [development fit](https://github.com/ormeilu/whales2human/commit/ae6fb54aec92bda091eee2942b2db4b96b5ab13f)
+saved 0.00715% on April 1 and lost under the earlier clock. Keep
+the retirement. A separate code review prompted two additional
+development checks. Require the last observed gap itself to be regular,
+then compare both lead times on the intersection of eligible rows.
+The [report](../../theories/failed/search-effort.md) also gives post hoc
+pooled counts of activity increases for intuition. We separated the
+three follow-up counters (all zero), clarified output labels and
+checked the primary CSVs against the originals. No rule changed.
