@@ -6,7 +6,7 @@ seven clicks. Selecting the shortest third gaps found 28. Only one
 date separated their scores. This challenges an extra claim about
 scaling, leaving the original sharp versus mild comparison intact.
 
-2026-12-21 · @apodgaiko with Codex · PR TBD ·
+2026-12-21 · @apodgaiko with Codex · PR [#557](https://github.com/DenisSergeevitch/whales2human/pull/557) ·
 [Plan](../../experiments/fourth-budget-plan.md) at `19422ecf` ·
 [Replay](../../experiments/README.md#w04-equal-alarm-counts)
 
