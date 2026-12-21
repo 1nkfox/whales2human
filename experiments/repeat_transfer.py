@@ -176,6 +176,36 @@ def select(seq, bad, counts):
         yield Test(group, b.t, rows+(z,), values, flags)
 
 
+def summary(rows):
+    by_tag = defaultdict(list)
+    for day, values in rows:
+        by_tag[day].append(values)
+    if not rows:
+        return (0, 0)
+    return (len(rows), len(by_tag),
+            *(round(mean(mean(row[i] for row in records) for records in by_tag.values()), 7)
+              for i in range(len(rows[0][1]))))
+
+
+def challenge(groups):
+    changed, unchanged = groups['H4'], groups['H4_same']
+    print('post hoc H4. cases dates rates (changed same) gains (changed same)')
+    for local in (False, True):
+        result = []
+        for q in changed:
+            controls = [r for r in unchanged if r.day == q.day and r.values[1] == q.values[1]
+                        and ('P_between' in q.flags) == ('P_between' in r.flags)
+                        and (not local or r.rows[0].rec == q.rows[0].rec)]
+            if controls:
+                result.append((q.day, (q.values[0], mean(r.values[0] for r in controls),
+                                      q.losses[0]-q.losses[1],
+                                      mean(r.losses[0]-r.losses[1] for r in controls))))
+        print('matched same REC' if local else 'matched date', *summary(result))
+    policies = [(q.day, (q.losses[0], q.losses[1] if q.key == 'H4' else q.losses[0],
+                         q.losses[1])) for q in changed+unchanged]
+    print('policies base changed-only all', *summary(policies))
+
+
 def metrics(qs):
     per_date = defaultdict(list)
     for q in qs:
@@ -221,6 +251,8 @@ def run(path, tags, details):
             for q in qs:
                 print('row', key, *(r.line for r in q.rows), 'values',
                       *(round(x, 8) for x in q.values), 'flags', *q.flags)
+
+    challenge(groups)
 
 
 if __name__ == '__main__':
