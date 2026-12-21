@@ -127,6 +127,17 @@ If hearing codas pushed the listener deeper, more codas should go with deeper di
 
 Seven dives cannot show a dose-response in either direction. These checks do show that the positive mean residual does not come from the dives with the most codas or the latest codas.
 
+## Exploratory: afternoon versus evening diving
+
+Added after [@siriusfreak](https://github.com/siriusfreak)'s recount. **Exploratory and post hoc**, not a verdict gate. The baseline in the frozen plan has no time of day. The scorer takes local time as S19A `TagOnTime` + t0.
+
+- All 7 cue dives start between **13.57 and 17.50 h**. Non-cue dives in that window lie **+49.27 m** above the baseline (n = 29), about the same as the cue dives (+47.68 m). Non-cue dives from 18 to 6 h lie **−165.82 m** below it (n = 15).
+- Adding a night indicator to the baseline is not robust. Depending on where night starts (17.5, 18, 18.5, 19 or 20 h), the cue-dive residual is +3.29, −4.88, −12.20, +26.26 or +39.14 m. The three earliest cutoffs give `refuted` under the plan's rule, and the two later ones give `inconclusive`.
+- The reviewer reported that the 18:00 cutoff hinged on sw061b's only non-cue dive (18.48 h). I could not reproduce that. Coding that dive as day at the 18:00 cutoff moves the residual from −4.88 to −0.66 m, not back above zero. The residual turns positive only when night starts at 19 h or later.
+- The clock is uncertain. `TagOnTime` puts 090a 2,150 s after 090b, but the duplicate codas give 1,449.71 s ([above](#post-hoc-the-paired-target-blocked-dive)), a difference of about 700 s. Hours here may be off by minutes.
+
+So the result **cannot be separated from afternoon versus evening diving**. This does not show that time of day explains it.
+
 ## Post hoc: recovered coda ends
 
 This check was added after [@vezmenov](https://github.com/vezmenov)'s review on [#428](https://github.com/DenisSergeevitch/whales2human/pull/428). It is **post hoc**, not in the frozen plan, and not a verdict gate. The frozen rule above stays primary. Of the 14 S19A rows with an unknown end, 11 can be recovered. For those rows, the first n − 1 strictly positive values of `ICI1`–`ICI40` sum to the row's `Duration` within 1e−12 s. Rows 396 (54 clicks), 1637 and 1802 (too few positive gaps) stay unknown. Some recovered gaps are only microseconds long. This checks endpoint arithmetic, not which clicks belong to the coda.

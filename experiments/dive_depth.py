@@ -526,6 +526,56 @@ def dose_within_cue(cases, info, rows):
         verdict(out, DEV_DATES, "wcue")
 
 
+def time_of_day(cases, info, root, hashes):
+    """EXPLORATORY, POST HOC (after @siriusfreak's #428 recount). Local hour
+    taken as S19A `TagOnTime` + t0; the tag clocks are uncertain (see the
+    090a/090b check). Not a verdict gate."""
+    print("\nPOST HOC REVIEW DIAGNOSTIC 4: time of day (exploratory, not a verdict gate)")
+    on = defaultdict(Counter)
+    with checked(root, S19A, hashes).open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["TagOnTime"].strip():
+                on[r["Tag"][2:]][r["TagOnTime"].strip()] += 1
+    hour = {}
+    for t, c in on.items():
+        hh, mm, ss = map(int, c.most_common(1)[0][0].split(":"))
+        hour[t] = hh + mm / 60 + ss / 3600
+    if "090a" in hour and "090b" in hour:
+        print(f"  TagOnTime 090a - 090b = {(hour['090a'] - hour['090b']) * 3600:.0f} s "
+              f"(compare the coda-derived offset in diagnostic 1)")
+    preds = info["preds"]
+    for q in preds:
+        q["h"] = (hour[q["c"]["tag"]] + q["c"]["t0"] / 3600) % 24
+    cue = [q for q in preds if q["c"]["n_other"] > 0]
+    lo, hi = min(q["h"] for q in cue), max(q["h"] for q in cue)
+    hs = ", ".join("%.2f" % q["h"] for q in sorted(cue, key=lambda q: q["h"]))
+    print(f"  cue dives start at {hs} h")
+    win = [q["c"]["y"] - q["pb"] for q in preds if q["c"]["n_other"] == 0 and lo <= q["h"] <= hi]
+    nig = [q["c"]["y"] - q["pb"] for q in preds if q["c"]["n_other"] == 0 and (q["h"] >= 18 or q["h"] < 6)]
+    print(f"  non-cue dives between {lo:.2f} and {hi:.2f} h: mean baseline residual {np.mean(win):+.2f} m (n={len(win)})")
+    print(f"  non-cue dives from 18 to 6 h: {np.mean(nig):+.2f} m (n={len(nig)})")
+    n61 = [q for q in preds if q["c"]["tag"] == "061b" and q["c"]["n_other"] == 0]
+    print("  061b non-cue dives at " + ", ".join(f"{q['h']:.2f} h" for q in n61))
+    global BASE
+    base0 = BASE
+    try:
+        for cut, flip in ((17.5, False), (18.0, False), (18.0, True), (18.5, False), (19.0, False), (20.0, False)):
+            cs = []
+            for q in preds:
+                night = q["h"] >= cut or q["h"] < 6
+                if flip and q["c"]["tag"] == "061b" and q["c"]["n_other"] == 0:
+                    night = False
+                cs.append(dict(q["c"], night=float(night)))
+            BASE = base0 + ("night",)
+            v = verdict(cs, DEV_DATES, quiet=True)
+            print(f"  baseline + night indicator (from {cut:.1f} to 6 h"
+                  f"{', 061b non-cue dive coded day' if flip else ''}): G1 {v['g1']:+.2f} m^2, "
+                  f"cue-dive residual {v['res']:+.2f} m, coefficient > 0 in {v['npos']}/{v['nfolds']}, "
+                  f"{v['verdict']}")
+    finally:
+        BASE = base0
+
+
 # ---------------------------------------------------------------- tests
 
 def synthetic(effect, seed):
@@ -738,6 +788,7 @@ def main():
     paired_target_event(allcases, cases, rows, flagged)
     g3_breakdown(cases, info)
     dose_within_cue(cases, info, rows)
+    time_of_day(cases, info, a.root, hashes)
     print("\nPOST HOC SENSITIVITY: recovered coda ends (added after the #428 review; "
           "not a verdict gate, the frozen rule above stays primary)")
     for mode, title in (("gaps", "first n-1 strictly positive ICIs, only where their sum equals Duration"),
