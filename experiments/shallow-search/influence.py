@@ -3,6 +3,7 @@ import csv
 import sys
 from collections import Counter
 from contextlib import redirect_stdout
+from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
@@ -16,6 +17,41 @@ import score
 def refit(rows):
     with redirect_stdout(None):
         return score.predict(rows)
+
+
+def strength(rows):
+    """Bracket the largest saving for any common fast/slow odds ratio R >= 1."""
+    w = score.weights(rows, range(len(rows)), False)
+    assert np.all(w.sum(axis=1) == 15)  # denominators of p, q are both 17
+    n = Counter(r.day for r in rows)
+    positives = 1 + w @ [int(r.crossing > 0) for r in rows]
+    fast = 1 + w @ [int(r.median < .5) for r in rows]
+
+    def gains(x):
+        # x = R^(-1/17). All arithmetic on the fixed neighbor counts is rational.
+        out = []
+        for r, a, b in zip(rows, positives, fast):
+            p, q, y = int(a), int(b), int(r.crossing > 0)
+            if r.median < .5:
+                f = p / (p + (17-p)*x**(17-q))
+            else:
+                f = p*x**q / (17-p + p*x**q)
+            out.append(((Fraction(p, 17)-y)**2 - (f-y)**2)/(len(n)*n[r.day]))
+        return out
+
+    # A binary outcome makes each row's gain monotone in x. Its larger
+    # endpoint value bounds the row even if the total turns in the interior.
+    best, tol = Fraction(0), Fraction(1, 10**6)
+    stack = [(Fraction(0), gains(Fraction(0)), Fraction(1), gains(Fraction(1)))]
+    while stack:
+        left, a, right, b = stack.pop()
+        best = max(best, sum(a), sum(b))
+        if sum(map(max, a, b)) > best+tol:
+            mid = (left+right)/2
+            m = gains(mid)
+            stack.extend([(left, a, mid, m), (mid, m, right, b)])
+    print("best possible saving in", float(best), float(best+tol),
+          "below .005", best+tol < Fraction(5, 1000))
 
 
 def delete_crossings(rows):
@@ -66,6 +102,7 @@ def coverage(tags, rows):
     keep = [r for r in rows if r.b != "061c"]
     print("without 061c as recipient", len(keep))
     score.predict(keep, verbose=True)
+    strength(keep)
     delete_crossings(keep)
     flat = [r for r in rows if np.ptp(tags[r.b].p[r.sec*10-300:r.sec*10+1]) <= .25]
     print("low depth range by recipient", Counter(r.b for r in flat))
@@ -101,6 +138,7 @@ def main(root):
         if phase == 0:
             coverage(tags, rows)
             print("all recipients")
+            strength(rows)
             delete_crossings(rows)
             print("origin, windows, distinct departures, saving, spaced windows, spaced saving")
         sub = list(score.spaced(rows))
