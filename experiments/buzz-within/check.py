@@ -56,6 +56,11 @@ def challenge(rows):
     total, den, _ = tally(rows, 1)
     inside, sub, _ = tally(rows, 2)
     print("241 retained numerator/denominator", inside/total, sub/den)
+    for deep in (False, True):
+        selected = [r for r in rows if r[0][-3] == deep]
+        print("241 depth >=20", deep, "rows/runs/starts", len(selected),
+              len({r[1] for r in selected}), sum(r[3] % 2 for r in selected),
+              "original/within terms", *tally(selected, 1), *tally(selected, 2))
     omissions = []
     for run in sorted({r[1] for r in rows}):
         keep = [r for r in rows if r[1] != run]

@@ -88,3 +88,8 @@ and .580343 vs .575584 later. On 244a/245a they were .442128 vs
 contributed only initial rows. The first baseline is evaluated at A's
 cue minute and B's target minute. A contiguous mask is an imperfect
 proxy for exposure history.
+
+Final denominator audit (descriptive, after scoring). Separate the
+two depth bands on 241 to check whether shallow stretches contributed
+any of the excess. Zero of 661 shallow target minutes had a start.
+All 546 starts and both numerators came from the deeper band.

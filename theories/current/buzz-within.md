@@ -64,12 +64,17 @@ denominator too retains 56.52% of it, giving 16.741 / 200.059 or
 **8.37 points** on the within-stretch scale. Splitting removes some
 variation in X even if the underlying difference is constant.
 
+- In a final depth check, the 38 shallow stretches had **0 starts
+  in 661 minutes**. All 546 starts, and the entire numerator before
+  and after splitting, came from 1,320 minutes in 45 stretches at
+  least 20 m deep. Keeping the shallow rows reproduces the published
+  denominator. No inference of acoustic silence follows.
 - Both directions contributed positively, +3.70 points for A = 241a
   and +5.77 for A = 241b on their respective original scales. Among
   999 rotations of X within matched stretches, two reached the observed
   numerator (corrected tail .003). This reference can break serial
   dependence. Only one pair was selected.
-- Contributions came from 63 stretches with both cue values. Omitting
+- There were 63 stretches with both cue values in at least one subgroup. Omitting
   any single stretch left a positive numerator. Recomputing the half
   criterion afterward, **11 of 83** omissions fell short. Omitting
   241b's stretch starting at source row 29601 gave 47.70%.
@@ -118,10 +123,10 @@ with losses still lost in this subset. Restricting to both tags'
 initial baseline stretches after scoring left B alone ahead on
 all four pairs.
 
-**Two consecutive forecasts.** On 241a rows 27856 and 27857 both had
+**Two consecutive forecasts.** On 241a, rows 27856 and 27857 both had
 marked starts. The cue raised the forecast for 241b row 29196 from
-21.0% to 26.7% and missed. On row 29197 it raised 21.3% to 27.0% and
-helped. See [the miss ledger command](../../experiments/README.md#within-dive-buzz-timing).
+21.0% to 26.7%. B had no marked start. On row 29197 the forecast rose
+from 21.3% to 27.0% and B started. See [the command for misses](../../experiments/README.md#within-dive-buzz-timing).
 The unit is a minute containing at least one marked start. We cannot
 count individual clicks or infer a successful catch.
 
