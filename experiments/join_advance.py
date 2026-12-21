@@ -53,7 +53,7 @@ class Block:
 def checked(root, folder, stem, manifests):
     files = {}
     for name in manifests:
-        for line in Path(__file__).with_name(name).read_text(encoding="utf8").splitlines():
+        for line in (Path(__file__).parent / name).read_text(encoding="utf8").splitlines():
             digest, path = line.split()
             if path.startswith(folder + "/") and stem in Path(path).name:
                 files[path] = digest
