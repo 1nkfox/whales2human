@@ -4229,3 +4229,37 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-865 lead placebo for wearer joining
+
+[T-865](../theories/current/lead-placebo.md) · [plan](lead-placebo-plan.md) · [#865](https://github.com/DenisSergeevitch/whales2human/pull/865).
+Uses the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and the
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (Date only), the same files as #737.
+Standard library only. Tested with Python 3.15.3 on Windows. Runtime about 1.5 minutes.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -I experiments/lead_placebo.py --test
+python3 -I experiments/lead_placebo.py "$D"
+```
+
+The script checks both SHA-256 values. It first rebuilds the #737 model and stops unless it
+reproduces 1,002 intervals, 959 events, O 262, E_own 135.90 and β_on 0.9314. Expect 457 flagged
+rows and these lines, among the per-date table, lag profile and sensitivity runs:
+
+```text
+[run] primary: events 959; lag O 262 E_own 135.90 (1.93x) HR 2.99; lead O 272 E_own 201.12 (1.35x) HR 1.91; HR_lag/HR_lead 1.57 [1.12, 2.19]
+[run] dates favouring lag: 10 of 12 scored
+[run] VERDICT: directional (supports H_cue)
+[run] D1 near windows +-0.5 s: events 959; lag O 162 E_own 82.06 (1.97x) HR 2.62; lead O 199 E_own 104.97 (1.90x) HR 2.52; HR_lag/HR_lead 1.04 [0.80, 1.34]
+[run] D2 short (ends by t+0.5 s): events 162, onset in (t+0.5, t+1] O 10 / E_own 14.27 = 0.70
+[run] D2 long (runs past t+1 s): events 511, onset in (t+0.5, t+1] O 57 / E_own 54.01 = 1.06
+```
+
+A separate recount read `TsTo` as floating point straight from the CSV and scanned onsets by
+brute force on the same intervals. It gave lag 261 / 135.88 and lead 273 / 201.14. Four other-voice
+onsets fall exactly on a wearer start. Exact arithmetic puts them in (t − 1, t], and rounding
+moved one of them across. No manual steps.

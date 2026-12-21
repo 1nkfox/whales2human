@@ -136,7 +136,7 @@ a calling wearer. Neither is information carried by the heard onset.
 
 Two diagnostics, chosen after seeing the profile, so **exploratory**:
 
-- **D1, near windows only.** Same model with (t − 0.5, t] against (t + 0.5 s lead) (t, t + 0.5].
+- **D1, near windows only.** Same model with lag (t − 0.5, t] against lead (t, t + 0.5].
   Report δ and its jackknife interval. Read with the frozen thresholds, but not as a verdict.
 - **D2, does the deficit follow the wearer's own coda?** Split events by the length of the
   coda the wearer starts at t: **short** if it is complete and its last click is at or
