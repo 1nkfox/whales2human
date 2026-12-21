@@ -1737,6 +1737,53 @@ time since shallow and peak depth alone and each with speed.
 Expect 12, 10, 10, 10, 8, 10, 12, 11, 12. Path shortfalls in ms are
 at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 
+## Matched returns
+
+[Result](../theories/failed/matched-returns.md) · [Plan and corrections](matched-returns-plan.md)
+· [Scorer](matched_returns.py) · [Checker and bounds](matched_returns_check.py)
+
+From the repository root with Python 3.14.8. Put the [27 original
+S04 worksheets](#other-recordings) in S04 under an external directory
+D. Both CSVs are fetched below. All hashes are checked by the scorer.
+The checker reads the saved logs.
+
+```sh
+mkdir -p "$D/S01" "$D/retagged"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+for panel in early later may; do
+  for mode in raw sections local; do
+    if [ "$mode" = raw ] && [ "$panel" != early ]; then continue; fi
+    f="$D/$panel-$mode.log"
+    "$P" -I experiments/matched_returns.py "$D" "$panel" "$mode" > "$f" || exit 1
+    grep -E '^(sections|flow|date|all|drop)' "$f"
+    "$P" -m experiments.matched_returns_check "$D" "$panel" "$mode" "$f" || exit 1
+  done
+done
+```
+
+Raw retains the original recording key. Sections restores three
+recording sections on March 2. Local also splits after gaps over
+30 s. Pair gives date, recording, tick number (units of 0.5 s),
+hit start and next line, comparison start and next line, exact
+baseline flag match and the two sets of four weights in order
+(base, recent, older, future). Hit gives date, recording, tick,
+start and next line, comparisons, helped, harmed, four mean
+losses and exact-match gain if available. Flow gives exclusions.
+Date gives hits, hits with exposure contrasts, four mean losses,
+matched hits and matched gain. All, omit and drop show date count,
+hits, hits and dates with a contrast, base and recent losses,
+recent, older and future gains, matched hits and gain, sign-flip
+numerator and denominator. Verified gives pair count, hits, hits
+with exposure contrasts before and after matching, helped and
+harmed pairs and equal-pair gain. Optimum gives multiplier, maximum
+saving and initial slope. Expect 6,215, 99 and 1,266 verified
+section pairs with primary gains −.002155, +.006970 and −.000297.
+The early optimum is 1. The raw early run gives 9,952 pairs.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

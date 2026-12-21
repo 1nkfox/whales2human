@@ -33,7 +33,7 @@ class Call:
     bad: bool
 
 
-def inputs(root, panel):
+def inputs(root, panel, mode):
     data = defaultdict(list)
 
     def verify(path, pin):
@@ -72,6 +72,27 @@ def inputs(root, panel):
                 g = [y-x for x, y in zip(t, t[1:])]
                 data[d].append(Call(p.stem[:6], p.stem, i+1, r[1]==1, t, g,
                                     not g or min(g)<=0))
+    if mode != 'raw' and panel == 'early':
+        f = verify(root/'S01/sperm-whale-dialogues.csv',
+                   '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2')
+        with f.open(encoding='utf-8-sig') as source:
+            times = [(ns(r['TsTo']), r['REC']) for r in csv.DictReader(source)
+                     if r['REC'].startswith('sw061b')]
+        n = Counter()
+        for x in data['2015-03-02']:
+            if x.rec == 'sw061b00':
+                x.rec, = {rec for t, rec in times if abs(t-x.times[0])<=S//10000}
+                n[x.rec] += 1
+        print('sections', dict(n))
+    if mode == 'local':
+        for rows in data.values():
+            last, index = {}, Counter()
+            for x in sorted(rows, key=lambda a:a.times[0]):
+                rec = x.rec
+                if rec in last and x.times[0]-last[rec]>30*S:
+                    index[rec] += 1
+                last[rec] = x.times[0]
+                x.rec = rec+'-'+str(index[rec])
     return data
 
 
@@ -89,7 +110,7 @@ def prepare(rows, may):
         counts['input'] += 1
         if not may and x.tag != top:
             counts['other_view'] += 1
-        elif x.rec in ('sw140b_Coda_27', 'sw143a_Coda_8'):
+        elif x.rec.split('-')[0] in ('sw140b_Coda_27', 'sw143a_Coda_8'):
             counts['disputed_sheet'] += 1
         else:
             recs[x.rec].append(x)
@@ -203,9 +224,10 @@ def aggregate(rows, label):
 
 
 if __name__ == '__main__':
-    root, panel = sys.argv[1:]
+    root, panel, mode = sys.argv[1:]
+    assert mode in ('raw', 'sections', 'local')
     assert panel in ('early', 'later', 'may')
-    rows = list(score(inputs(Path(root), panel)))
+    rows = list(score(inputs(Path(root), panel, mode)))
     aggregate(rows, 'all')
     for day in sorted({r[0] for r in rows}):
         aggregate([r for r in rows if r[0]!=day], 'omit '+day)
