@@ -106,6 +106,17 @@ Sensitivity (not used for the verdict): cue window (0.25, 2] s gives HR 0.679 (O
 137.6). Dropping the own-activity covariate gives HR 0.792. Without sw061b, which is the same
 as without its date, HR is 0.722 on 581 starts.
 
+## Post hoc check after self-review
+
+The frozen rule also dropped an interval when a flagged row started **later**, inside its
+follow-up, so it used marks from after the prediction time to choose the cohort. Under a
+post hoc rule (`--posthoc-censor`), a flagged row blocks an interval only if it touches the
+60 s before the origin. A flagged row that starts later censors follow-up at its start.
+The result: 998 intervals are retained (2 more, both censored; 370 removed by the duplicate
+rule), with the same 959 starts and 135 cue starts. E_own is 157.46, HR 0.782 (jackknife
+0.634–0.963), rotation p 0.002, held-out gain +0.001431. Without 2015-03-02 the HR is 0.723.
+The verdict is still **supported**. The frozen numbers above are unchanged.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and

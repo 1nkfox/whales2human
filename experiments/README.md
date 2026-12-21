@@ -4277,3 +4277,10 @@ retained cases are the same either way. The two case tables agree on
 every interval, origin, follow-up length, event and cue value. In the
 `target` column the scorer leaves censored intervals blank and the
 checker gives the next wearer row. No manual steps.
+
+Post hoc, after self-review: `own_cycle.py "$D" --posthoc-censor` makes a flagged
+row that starts inside follow-up censor that interval instead of excluding it. It
+prints duplicate flag 370, retained 998 (959 events, 39 censored), full fit
+`-0.246529, 0.180254, -0.205521`, HR cue 0.7815, gain 0.001431, CI 0.6343
+to 0.9629, p_lower 0.0020, `O 135; E_own 157.4576; O/E_own 0.8574; O/E_rot
+0.4607` and `VERDICT: supported`.

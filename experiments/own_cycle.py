@@ -148,8 +148,13 @@ def clusters(group):
     return [(min(x["start"] for x in c[2]), c[1], c[2]) for c in out]
 
 
-def build(rows, tdate, flagged=None):
-    """Return (intervals, reasons Counter, per-tag context)."""
+def build(rows, tdate, flagged=None, censor_flags=False):
+    """Return (intervals, reasons Counter, per-tag context).
+
+    censor_flags (post hoc, after review of the frozen rule): a flagged row
+    blocks the interval only if it touches [E - 60 s, E]; a flagged row that
+    starts later, inside follow-up, censors follow-up at its start instead of
+    excluding the interval, so eligibility uses only marks available at E."""
     if flagged is None:
         flagged = flag_duplicates(rows, tdate)
     by_tag = defaultdict(list)
@@ -190,8 +195,15 @@ def build(rows, tdate, flagged=None):
                 if E < s < stop:
                     stop, event = s, False
             origin_blocked = any(s <= E < e for s, e in blocks)
-            dup = (W["line"] in flagged or (nxt is not None and nxt["line"] in flagged)
-                   or any(fs <= stop and fe >= E - HORIZON for fs, fe in flag_rows))
+            if censor_flags:
+                dup = (W["line"] in flagged or (nxt is not None and nxt["line"] in flagged)
+                       or any(fs <= E and fe >= E - HORIZON for fs, fe in flag_rows))
+                for fs, fe in flag_rows:
+                    if E < fs < stop:
+                        stop, event = fs, False
+            else:
+                dup = (W["line"] in flagged or (nxt is not None and nxt["line"] in flagged)
+                       or any(fs <= stop and fe >= E - HORIZON for fs, fe in flag_rows))
             if dup:
                 why["duplicate flag"] += 1
             elif nxt is not None and nxt["start"] <= E:
@@ -406,14 +418,16 @@ def verdict(n_ev, n_cue, oe_rot, beta, p_lower, p_upper, gain, per, beta_dom, ci
 
 # ---------------------------------------------------------------- main analysis
 
-def analyse(rows, R=ROTATIONS, out=print, cases=None):
+def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False):
     tdate = tag_dates(rows)
     for t in ("sw115b", "sw133b", "sw134a"):
         if t in tdate and tdate[t] and not tdate[t].startswith("2016"):
             raise ValueError(f"{t} date {tdate[t]} not in 2016")
     flagged = flag_duplicates(rows, tdate)
     _, why0, _ = build(rows, tdate, flagged=set())
-    ivs, why, ctx = build(rows, tdate, flagged)
+    ivs, why, ctx = build(rows, tdate, flagged, censor_flags)
+    if censor_flags:
+        out("POST HOC: flagged rows inside follow-up censor instead of excluding")
     n_wear = sum(1 for r in rows if r["focal"] == 1) + why["focal unknown"]
     out(f"tag dates: {tdate}")
     out(f"duplicate-flagged rows: {len(flagged)}")
@@ -580,6 +594,16 @@ def self_test():
     assert 4 in f2 and 5 in f2
     iv2, w2, _ = build(rows2, t2, f2)
     assert all(v["tag"] != "A" for v in iv2) and w2["duplicate flag"] >= 2, w2
+    # post hoc rule: a flagged row starting after the origin censors, not excludes
+    rows4 = [synth_row(2, "A", 100, [0.2], 1, D), synth_row(3, "A", 106, [0.2], 1, D),
+             synth_row(4, "A", 103, [0.1, 0.1], 0, D), synth_row(5, "B", 103, [0.1, 0.1], 1, D)]
+    t4 = tag_dates(rows4)
+    f4 = flag_duplicates(rows4, t4)
+    iv4, w4, _ = build(rows4, t4, f4)
+    assert not any(v["line"] == 2 for v in iv4)
+    iv4, w4, _ = build(rows4, t4, f4, censor_flags=True)
+    v = [x for x in iv4 if x["line"] == 2][0]
+    assert not v["event"] and v["E"] + v["L"] == rows4[2]["start"], v
     # unknown-end other row censors follow-up at its last known click
     rows3 = [synth_row(2, "A", 0, [0.2], 1, D), synth_row(3, "A", 9, [0.2], 1, D),
              synth_row(4, "A", 3, [0.1] * 41, 0, D)]
@@ -621,6 +645,8 @@ def main():
     ap.add_argument("--rotations", type=int, default=ROTATIONS)
     ap.add_argument("--cases")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--posthoc-censor", action="store_true",
+                    help="post hoc: flagged rows after the origin censor follow-up")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -628,7 +654,7 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
-    analyse(rows, a.rotations, cases=a.cases)
+    analyse(rows, a.rotations, cases=a.cases, censor_flags=a.posthoc_censor)
 
 
 if __name__ == "__main__":
