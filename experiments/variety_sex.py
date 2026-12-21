@@ -374,6 +374,33 @@ def older_counts(rows, calls):
     print("Feb 3 history, fixed, original, alternative bounds", *scores(panel)[:3], min(losses), max(losses))
 
 
+def spacing(calls, data):
+    """Position of click three within a five-click train, including untyped calls."""
+    fives = [c for c in calls if len(c.gaps) == 4]
+
+    def position(c):
+        return Fraction(sum(c.gaps[:2]), sum(c.gaps))
+
+    scar = [c for c in fives if c.who == "5727" and c.day.startswith("2005")]
+    for key, block in [("Scar 2005", scar), ("Jan 23", [c for c in scar if c.day == "2005-01-23"]),
+                       ("Jan 26", [c for c in scar if c.day == "2005-01-26"])]:
+        p = [position(c) for c in block]
+        print("spacing", key, len(p), float(min(p)), float(max(p)),
+              "both longer", sum(min(c.gaps[:2]) > max(c.gaps[2:]) for c in block))
+
+    print("spacing Jan 26 all IDs", Counter(c.who for c in data.values()
+                                            if c.day == "2005-01-26" and len(c.gaps) == 4))
+    for within in [False, True]:
+        scores = {}
+        for i, block in sorted(group(fives, lambda c: c.who).items()):
+            p = [(c.rec, position(c)) for c in block]
+            diffs = [abs(x-y) for (a, x), (b, y) in combinations(p, 2) if not within or a == b]
+            if len(block) >= 10 and diffs:
+                scores[i] = sum(diffs)/len(diffs)
+            print("spacing", within, i, len(block), len(diffs), float(scores[i]) if i in scores else None)
+        print("spacing within", within, rank(scores), tail(scores, False), tail(scores, True))
+
+
 def audit(rows, calls):
     older_counts(rows, calls)
     # Derivatives for all rules that increase copying up to a D cutoff.
@@ -682,5 +709,6 @@ if __name__ == "__main__":
     if args.audit:
         stability(good)
         audit(panel, good)
+        spacing(good, data)
     if args.tags:
         tags(args.folder)

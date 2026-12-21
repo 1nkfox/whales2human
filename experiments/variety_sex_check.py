@@ -263,11 +263,15 @@ def compare_recipients(out, rec, earlier, gap, male):
         for (day, _, who, quick), parts in sorted(cells.items()):
             if not (parts.keys() & male and parts.keys() - male):
                 continue
+            rates = {}
             for caller, pairs in parts.items():
                 included.extend(pairs)
                 hits = sum(out[k][-2][2] == quick for k in pairs)
+                rates[caller] = F(hits, len(pairs))
                 print("cell", label, day, who, quick, caller, "D", float(out[pairs[0]][-2][0]),
                       "matches", hits, len(pairs), "median B ms", float(median(gap[b][0] for a, b in pairs)), pairs)
+            for f, m in product(sorted(parts.keys()-male), sorted(parts.keys() & male)):
+                print("match difference", label, day, who, quick, f, m, rates[f]-rates[m])
         print("with both sexes", label, len(included))
         return included
 
@@ -281,6 +285,8 @@ def compare_recipients(out, rec, earlier, gap, male):
     for panel, keys in [("all", out), ("matched", matched), ("young", juveniles), ("peaks", peaks)]:
         compare(keys, panel)
         for day in sorted({out[k][0] for k in keys}):
+            if panel == "all":
+                compare([k for k in keys if out[k][0] == day], day)
             compare([k for k in keys if out[k][0] != day], panel+" without "+day)
 
 
