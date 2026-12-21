@@ -95,3 +95,21 @@ matched train pairs. Shift the second list by ±120, ±240, …,
 not independent trials. Check the 200 ms matches on 228a/b against
 the fixed ±60 s window too. Do not reassign tags or select a new
 clock from these results. Verify movement and timing separately.
+
+## Check the assumed offset without using rapid clicks
+
+The earlier window ended 1249.935 s before the first listed
+215b click on the #429 alignment. The offset matters. Check all
+six clock estimates (four target pairs, 140a/b and 215a/b)
+against the table using ordinary clicks only. I have not measured
+these clock checks. Look for ten consecutive clicks with each
+of nine gaps above .2 s and at most 2.5 s. Search all possible
+offsets, keeping the same gap and constant-offset tolerances. Compare
+to reversed ordinary sequences. Count candidate windows, report
+the range of compatible offsets relative to nominal and count
+matches outside ±60 s. Count disjoint matches greedily in first-tag
+time, without reusing clicks on either tag. A unique narrow range
+would corroborate the alignment, not establish its acoustic cause
+or prove a constant clock over an unobserved portion of a deployment.
+If an alternative enables coverage, retract the timing exclusion
+for that alternative. No new response windows or scoring.
