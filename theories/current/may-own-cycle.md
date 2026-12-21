@@ -1,6 +1,6 @@
-# T-PRNUM · The own-cycle reply shortage on the May 2018 tags
+# T-516 · The own-cycle reply shortage on the May 2018 tags
 
-**Status: supported by the frozen gates (transferred, exploratory), but weak: underpowered design, one dominant tag, and the model-based interval includes 1 without two uncertain-assignment sheets.** @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [frozen plan](../../experiments/may-own-cycle-plan.md) · [scorer](../../experiments/may_own_cycle.py) · [independent check](../../experiments/may_own_cycle_check.py) · parent: [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) (own-cycle shortage on the 2014–2016 tags)
+**Status: supported by the frozen gates (transferred, exploratory), but weak: underpowered design, one dominant tag, and the model-based interval includes 1 without two uncertain-assignment sheets.** @Takexito · [#516](https://github.com/DenisSergeevitch/whales2human/pull/516) · [frozen plan](../../experiments/may-own-cycle-plan.md) · [scorer](../../experiments/may_own_cycle.py) · [independent check](../../experiments/may_own_cycle_check.py) · parent: [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) (own-cycle shortage on the 2014–2016 tags)
 
 ## The question in plain words
 

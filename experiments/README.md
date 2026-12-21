@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## May own-cycle shortage
 
-[T-PRNUM](../theories/current/may-own-cycle.md) · [plan](may-own-cycle-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not scored but are read, hash-checked, for the duplicate screen only). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`, both hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
+[T-516](../theories/current/may-own-cycle.md) · [plan](may-own-cycle-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not scored but are read, hash-checked, for the duplicate screen only). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`, both hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
 
 ```sh
 "$D/s04-env/bin/python" -I experiments/may_own_cycle.py --test                  # synthetic self-tests, about 30 s
