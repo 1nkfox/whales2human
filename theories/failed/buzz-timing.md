@@ -1,8 +1,10 @@
-# T-1006 · Does a feeding buzz predict an earlier start by another whale?
+# T-1006 · Can a feeding buzz predict which minute another whale starts buzzing?
 
-**The forecast got worse on all four test pairs.** In 480 windows after
-whale A began a feeding buzz, whale B began one in the first
-minute alone **70 times** and in the second minute alone **70 times**.
+**Adding whale A's buzz start increased the error in predicting which
+of the next two minutes would contain a buzz start by whale B.**
+The forecast worsened on all four test pairs. In 480 windows after a start on A,
+B started a buzz in the first minute alone **70 times** and in the
+second minute alone **70 times**.
 The [Norwegian tags](../../SOURCES.md#s160w-norway-2019-paired-tags)
 recorded starts in both minutes 162 times and neither minute 178 times.
 
@@ -11,10 +13,13 @@ recorded starts in both minutes 162 times and neither minute 178 times.
 | Buzz start | 480 | 70 | 70 | 162 | 178 |
 | Recorded zero | 943 | 151 | 141 | 202 | 449 |
 
-Those raw counts give every window the same weight. The forecast
-below accounts for recent behavior and gives each pair the same
-weight. It asks about **timing**. Both whales could be busy in the
-same prey layer without one giving advance notice of the other's timing.
+**Activity and timing give different answers.** Counting the 162 windows
+with starts in both minutes, B started in 232/480 windows (48.3%) in
+each minute after A started. After a recorded zero on A the rates were
+353/943 (37.4%) and 343/943 (36.4%). Both rates were higher after an
+A start. That raw association weights each window equally and could
+reflect shared prey. The forecast compares the two minutes after
+accounting for recent behavior and gives the four pairs equal weight.
 
 @artkruglov with OpenAI Codex · [PR #1006](https://github.com/DenisSergeevitch/whales2human/pull/1006)
 · [plan before scoring](https://github.com/artkruglov/whales2human/commit/b53a38cb074cb90fdaf480efc8818ce06063863a)
@@ -133,6 +138,24 @@ this constraint is at most **0.981%**. The [separate check](../../experiments/bu
 found 17 grids that could reach 1% with some positive weight. At the
 smallest weight reaching 1%, none helped three pairs. This only bounds
 the specified update on the fixed forecasts.
+
+## What the fixed update can detect
+
+[Independent review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1006#pullrequestreview-6447427427)
+prompted two [post hoc checks](../../experiments/buzz-timing/scope.py)
+on the frozen primary forecasts.
+
+- **Expected improvement below the threshold.** If the expected remaining timing
+  error were 0.10 × *r*, the planned weight would save 0.01 × *Q*,
+  about **0.42%** of the observed baseline loss. The threshold was 1%.
+  With zero association the same weight costs .001284 in expected error.
+  The observed loss increase was .001566 and the fitted slope
+  *L*/(2*Q*) was −.01095. Retiring this update leaves smaller effects open.
+- **Much of A's activity was predictable.** The model using both whales'
+  histories and movement ranked A's start minutes above its zero minutes
+  with within-pair AUCs of .807 to .964. On pair 255, subtracting *q*
+  left 34.2% of the original flag variance. The update tests the extra
+  information in the unexpected part of A's start.
 
 ## What remains open
 

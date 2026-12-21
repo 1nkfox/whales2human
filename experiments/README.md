@@ -4254,6 +4254,7 @@ curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v
 "$P" -I experiments/buzz-timing/score.py "$D" --details > "$D/transfer.txt"
 "$P" -I experiments/buzz-timing/check.py "$D" "$D/transfer.txt"
 "$P" -I experiments/buzz-timing/grids.py "$D/transfer.txt"
+"$P" -I experiments/buzz-timing/scope.py "$D/transfer.txt"
 grep -E '^(score|equal groups|shifts|RETIRE)' "$D/transfer.txt"
 ```
 
@@ -4273,3 +4274,10 @@ saved estimates. Of 256 choices, zero improve three pairs at weight
 .10. The alternate calculation uses full precision and solves for
 the first weight reaching 1% in each grid. Expect `17 0` for reaching
 1% and also helping three pairs.
+
+The [review follow-up](buzz-timing/scope.py) reads only the original
+2019 primary grid. Expect 232/480 starts in each minute after A starts,
+353/943 and 343/943 after a recorded zero, and within-pair AUCs
+.807–.964 for predicting A's flag. The implied saving at a slope and
+weight of .10 is 0.4219% of the observed context loss. This calculation
+leaves the forecast, threshold and decision unchanged.
