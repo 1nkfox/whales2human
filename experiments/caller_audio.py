@@ -153,7 +153,8 @@ def parabolic(y, i):
         a, b, c = y[i - 1], y[i], y[i + 1]
         den = a - 2 * b + c
         if den != 0:
-            return i + 0.5 * (a - c) / den, b - 0.25 * (a - c) * (a - c) / den
+            off = 0.5 * (a - c) / den
+            return i + off, b - 0.25 * (a - c) * off
     return float(i), y[i]
 
 
