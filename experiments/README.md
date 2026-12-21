@@ -4234,8 +4234,9 @@ depth separations. No manual steps.
 
 [Question and results](../theories/current/half-second.md) · [Plan](half-second/plan.md)
 · [Design and post hoc check](half-second/design.md).
-Use [S19A](../SOURCES.md#s19a-retagged-deployment) from the authors.
-The scripts verify its SHA-256. From the repository root with Python
+Use [S19A](../SOURCES.md#s19a-retagged-deployment) from the authors and
+[S01](../SOURCES.md#s01-dominica-dialogues) for the section check.
+The scripts verify both SHA-256 digests. From the repository root with Python
 3.13 (tested on 3.13.7), no manual label choices are needed.
 
 ```sh
@@ -4253,12 +4254,26 @@ grep -hE '^(loss|strict wins)' "$D/dev.txt" "$D/later.txt"
 ```
 
 Expect 256 and 55 decisions with gains of .01249626 and .02534441
-bits. The timing update beats 837 and 726 of 999 recording shifts.
+bits. The timing update beats 837 and 726 of 999 Tag × REC shifts.
 The independent check enumerates from cues, refits using least squares
-and verifies the predictions. It also reports the post hoc recording
+and verifies the predictions. It also reports the post hoc Tag × REC
 and elapsed-second reassignment means .01280766 and .02117752.
 The two local text files include all exclusions by category, losses
 by date, and one trial line per decision with the tag, REC, four CSV
 line numbers (header = 1), elapsed second, late label, outcome, stricter
 subset flag, three probabilities and the change in loss. Keep them
 outside the public tree.
+
+For the [post hoc section sensitivity](../theories/current/half-second.md#section-sensitivity),
+reuse the same development forecasts and change only the grouping of
+`sw061b00` in the two controls.
+
+```sh
+REV01=7228c8eed2cc27ddd23b74c51aeccec9d762389e
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/$REV01/data/sperm-whale-dialogues.csv" -o "$D/dialogues.csv"
+"$P" -I experiments/half-second/sections.py "$D/retagged.csv" "$D/dialogues.csv" "$D/dev.txt"
+```
+
+Expect 7, 59 and 7 decisions in sections 002 to 004. The number of
+shifts beaten rises from 837 to 857 of 999 and the mean reassigned
+gain falls from .01280766 to .01227670 bits. Observed gain stays .01249626.

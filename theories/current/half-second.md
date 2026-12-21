@@ -9,10 +9,10 @@ predict the tagged whale's next marked start?
 On seven dates, a return fell in the forecast window after **32/110**
 late starts and **12/146** early ones. That gap looks promising.
 But the tagged whale's own clock matters. The forecast gained **0.01250
-bits per decision**. Reassigning early and late labels within the same
-recording at the same time since the tagged whale's last start gave
-**0.01281** on average in a follow-up check. The original prediction
-also missed its planned timing control. We cannot separate a response
+bits per decision**. Reassigning labels at the same elapsed second
+gave **0.01281** on average within the original Tag × REC keys and
+**0.01228** after splitting a pooled key into its three sections.
+Both groupings missed the planned timing threshold. We cannot separate a response
 from shared timing or annotation patterns here.
 
 ## What was predictable?
@@ -90,11 +90,11 @@ The large 2 March recording date supplies 141/256 decisions.
 | 2016-04-12 103a | 0/10 | 0/1 | +.03289 | +.02384 |
 
 **Timing control failed.** Rotate the early/late labels across eligible
-decisions in order within each recording, without moving any recorded
+decisions in order within each S19A Tag × REC key, without moving any recorded
 start. The forecast beat **837/999** shifts, below the required 95%.
 The mean shifted gain was +.00338 and the 95th percentile +.01782.
-Only 19/36 recordings had both labels. The later forecast beat 726/999
-(mean +.01768, 95th percentile +.03657) with 8/20 mixed recordings
+Only 19/36 keys had both labels. The later forecast beat 726/999
+(mean +.01768, 95th percentile +.03657) with 8/20 mixed keys
 and only four starts. These are diagnostics. Changing activity and
 unequal histories can make assignments nonexchangeable.
 
@@ -124,7 +124,7 @@ only **42/110** of late ones. Just 3 of those 155 decisions saw a start.
 At later decisions the fractions were 11/33 early versus 30/68 late.
 A rotation can change how often each half falls at the first decision.
 
-Keep each recording **and k** fixed. Within each group, let q be the
+Keep each Tag × REC key **and k** fixed. Within each group, let q be the
 fraction of late labels. Average each saved prediction's gain with
 a late label weighted q and an early label weighted 1−q. Linearity
 gives the exact mean over uniform reassignments even for dependent
@@ -135,9 +135,33 @@ decisions. Groups with constant labels cannot change.
 | Development | 71 | 24 | 7 (81 decisions, 3 dates) | .012496 | .012808 |
 | Later | 30 | 6 | 1 (3 decisions, 1 date) | .025344 | .021178 |
 
-Thus the development gain can persist even after losing the specific
-pairings within groups. This does not prove a shared clock, or show that
-animals ignore one another. The planned verdict remains inconclusive.
+### Section sensitivity
+
+Post hoc, following [@vezmenov's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/1028#issuecomment-7926085434)
+and [T-366](../failed/local-turn.md). The S19A key `sw061b00` pools
+three sections of [S01](../../SOURCES.md#s01-dominica-dialogues).
+The original controls could move labels across gaps over 600 seconds.
+We split only this key for both development controls, keeping all 256
+forecasts, outcomes, date weights and the later set unchanged.
+
+[Match starts](../../experiments/half-second/sections.py) on the same
+tag within 0.1 ms. All 838 have a unique section. S19A lines 875,
+876, 955 and 956 each match two rows within 003. Sections 002, 003 and
+004 have 74, 724 and 40 starts and contribute 7, 59 and 7 decisions.
+For each decision all four marks belong to the same section. Restart
+seed 1028 for each control run, using forecast file order (002 to 004).
+For reassignment, a cell also fixes k. Mixed cells vary in both early
+or late label and outcome.
+
+| Grouping | Units | Shifts beaten | Mixed / all cells | Decisions in mixed cells | Reassigned mean | Observed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Planned Tag × REC, pooled | 36 | 837/999 | 7/71 | 81 | +.012808 | +.012496 |
+| Split sw061b00 only | 38 | 857/999 | 8/76 | 45 | +.012277 | +.012496 |
+
+The reassigned mean moves from just above the observed gain to just
+below it. Far fewer decisions retain both contrasts. Neither rotation
+count reaches 950 wins. The verdict remains inconclusive. This cannot
+establish a shared clock or show that animals ignore one another.
 
 ## What the archive can support
 
@@ -152,14 +176,14 @@ for arithmetic gives no assurance of clock accuracy.
 
 | Sequential accounting | Development | Later |
 | --- | ---: | ---: |
-| Primary recordings / marks, extra marks screened | 99 / 2,423, plus 569 | 56 / 723, plus 218 |
+| Primary keys / marks, extra marks screened | 99 / 2,423, plus 569 | 56 / 723, plus 218 |
 | Incomplete / disputed / close primary marks (can overlap) | 12 / 45 / 47 | 158 / 11 / 50 |
 | B anchors considered | 848 | 195 |
 | Exclude no recent B, then no return in 10 s, then failed endpoint screen | 137, 120, 68 | 38, 32, 27 |
 | Already returned before first tick after those screens | 0 | 0 |
 | Remaining anchors / decisions before cue check | 523 / 1,927 | 98 / 392 |
 | Exclude no A, multiple A, failed cue screen | 1,652, 12, 7 | 332, 0, 5 |
-| Scored recordings / anchors / decisions | 36 / 236 / 256 | 20 / 53 / 55 |
+| Scored keys / anchors / decisions | 36 / 236 / 256 | 20 / 53 / 55 |
 
 [Independent computation](../../experiments/half-second/check.py)
 started from each A using decimal time, focal flags and a separate
