@@ -570,8 +570,8 @@ and [follow-up checks](turn-checks.md). Get the S01 dialogue CSV as in
 place the W02 `prh10.mat` files under `$D/S06`. The replay needs all except
 `sw15_078bprh10.mat`. If using Download All, unzip outside the checkout
 and place the eleven files directly in that folder. There is no need
-to open the audio. The script checks [SHA-256](inputs.sha256) on each
-input. There are no manual event selections.
+to open the audio. The script checks each input against the [launch](inputs.sha256) and
+[movement](motion-transfer.sha256) inventories. There are no manual event selections.
 
 Run from the repository root with Python 3.12 (tested on 3.12.13).
 
@@ -623,8 +623,9 @@ Both calculations reuse the published role assignments and recordings.
 Keep the original inputs. Add [Jacobs et al.](../SOURCES.md#s06-depth-and-posture)
 `sw16_103aprh10.mat` from the same archive to `$D/S06` and the
 [S19A table from Assayag et al.](../SOURCES.md#s19a-retagged-deployment).
-Both files use the [same names and checksums](inputs.sha256) as
-[Fourth click and turns](#fourth-click-and-turns).
+The [movement inventory](motion-transfer.sha256) covers both files. The
+table is the same one used in [Pitch motion](#pitch-motion), here saved
+as `retag.csv`. See the [replay check](#movement-input-check).
 
 ```sh
 F=dswp-2014-2016-retagged-maor-2025.csv
@@ -3481,11 +3482,49 @@ differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
 
+## Movement input check
+
+[Recipient turns](#recipient-turns) and [Pitch motion](#pitch-motion) both
+use the 103a sensor on 12 April 2016. They store the same retagged table
+under two names. The [three paths](motion-transfer.sha256) keep their
+original SHA-256 hashes when the shared list changes. Where both lists
+name a file, the hashes must agree.
+
+At `9fd51e07`, removing the two shared entries proposed in [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
+made the first follow-up stop at `retag.csv` and the second at
+`S06/sw16_103aprh10.mat`. The following check repeats both forecasts
+with the shared list and then without any of the three movement entries.
+Use a fresh **D** with the two tables, both local names of the retagged
+table and the sensor files for both studies. Set **P** to a Python
+interpreter with NumPy and SciPy. Run from the repository root.
+
+```sh
+(
+  set -eu
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  cp experiments/recipient_turn.py experiments/three_click_pitch.py "$tmp/"
+  cp experiments/inputs.sha256 experiments/motion-transfer.sha256 "$tmp/"
+  for pass in shared reduced; do
+    "$P" -I "$tmp/recipient_turn.py" "$D" --followup --details > "$tmp/$pass.turn"
+    "$P" -I "$tmp/three_click_pitch.py" "$D" --transfer --events > "$tmp/$pass.pitch"
+    awk 'NR==FNR {skip[$2]=1; next} !($2 in skip)' "$tmp/motion-transfer.sha256" experiments/inputs.sha256 > "$tmp/inputs.sha256"
+  done
+  cmp "$tmp/shared.turn" "$tmp/reduced.turn"
+  cmp "$tmp/shared.pitch" "$tmp/reduced.pitch"
+)
+```
+
+Both comparisons should be silent. The 21 turn forecasts give mean
+absolute errors of 5.426264° and 6.059135°. The 26 pitch forecasts give
+mean squared errors of 0.13595929 and 0.13950681. Both use the same
+2016 deployment. This check adds no independent encounter.
+
 ## Pitch motion
 
 [Result and misses](../theories/failed/three-click-pitch.md) · [Plan and decisions](three-click-pitch-plan.md) · [Scorer](three_click_pitch.py)
 
-From the repository root with Python 3.12, curl and unzip. The two tables are [SP1](../SOURCES.md#sp1-retagged-openings) and [S01](../SOURCES.md#s01-dominica-dialogues). Use the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files listed below. Download them individually from [Mendeley](https://data.mendeley.com/datasets/msvscjgtfp/2) or use the archive commands (3.03 GB before extraction). The script checks [SHA-256](inputs.sha256) before parsing. No hand editing needed.
+From the repository root with Python 3.12, curl and unzip. The two tables are [SP1](../SOURCES.md#sp1-retagged-openings) and [S01](../SOURCES.md#s01-dominica-dialogues). Use the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files listed below. Download them individually from [Mendeley](https://data.mendeley.com/datasets/msvscjgtfp/2) or use the archive commands (3.03 GB before extraction). The script checks the [launch](inputs.sha256) and [movement](motion-transfer.sha256) hashes before parsing. See the [replay check](#movement-input-check). No hand editing needed.
 
 ```sh
 D="$HOME/whales2human-inputs"
