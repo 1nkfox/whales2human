@@ -255,7 +255,17 @@ def build(root, hashes, rows, tagdate, flagged):
                 f["blocked_target"] = reason == "duplicate in target"
                 cases.append(f)
             counts[tag][reason or "retained"] += 1
+            if reason and reason != "duplicate in target":
+                a = Fraction(prev["e"]) / fs if prev is not None and prev["e"] is not None else Fraction(-1)
+                hist = tr.started(a, Fraction(d["i"]) / fs)
+                n0 = sum(r["focal"] == 0 for r in hist)
+                if n0:
+                    EXCLUDED.append((tagdate[tag], tag, k, reason, n0,
+                                     sum(r["focal"] == 1 for r in hist)))
     return cases, counts
+
+
+EXCLUDED = []
 
 
 # ---------------------------------------------------------------- model
@@ -551,6 +561,9 @@ def main():
     rn = [q["c"]["y"] - q["pb"] for q in info["preds"] if q["c"]["cue"] == 0]
     print(f"  mean baseline residual: cue dives {info['res']:+.2f} m (n={info['ncue']}), "
           f"no annotated non-wearer coda {np.mean(rn):+.2f} m (n={len(rn)})")
+    rc = [q["c"]["y"] - q["pb"] for q in info["preds"] if q["c"]["cue"] > 0]
+    print(f"  cue dives deeper than the baseline forecast: {sum(r > 0 for r in rc)} of {len(rc)}; "
+          f"on sw061b: {sum(q['c']['tag'] == '061b' for q in info['preds'] if q['c']['cue'] > 0)} of {len(rc)}")
     lo, hi, sk = bootstrap(info["preds"], DEV_DATES)
     print(f"  date bootstrap 95% of (cue - no-cue) residual: {lo:+.2f} to {hi:+.2f} m ({sk} draws skipped)")
     print(f"  PRIMARY verdict: {info['verdict']}")
@@ -584,6 +597,11 @@ def main():
             c = q["c"]
             print(f"  {c['date']} {c['tag']} {c['k']} {c['t0']:.1f} {c['n_other']} {c['n_own']} "
                   f"{c['surf_min']:.1f} {c['prev_max']:.1f} {c['y']:.1f} {q['pb']:.1f} {q['pf']:.1f} {c['placebo_n']}")
+    if a.details:
+        print("\nEXCLUDED dives whose surface interval holds annotated non-wearer codas")
+        print("  date tag k reason n_other_started n_own_started")
+        for e in sorted(EXCLUDED):
+            print("  " + " ".join(str(x) for x in e))
     if a.cases:
         with a.cases.open("w") as f:
             f.write("tag\tk\tdate\tt0\tn_other\tn_own\tprev_max\tprev_dur\tsurf_min\tdescent\ty\tblocked\tpb\tpf\n")

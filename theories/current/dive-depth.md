@@ -1,0 +1,103 @@
+# T-PRNUM · Do other whales' codas at the surface predict how deep the listener dives next?
+
+Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent [T01 dive intentions](dive-intention.md) · [Frozen plan](../../experiments/dive-depth-plan.md) · [Scorer](../../experiments/dive_depth.py) · [Independent check](../../experiments/dive_depth_check.py)
+
+**Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 43.9 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +103 m²). Only 4 of the 7 dives were deeper than forecast, 5 of the 7 came from one whale on one date, and the sign reverses when two more cue dives are allowed in. The question remains open. These recordings are too thin to answer it.
+
+## The question
+
+A tagged sperm whale is at the surface between foraging dives. Other whales' codas are annotated on its tag. When it next descends past 100 m, does the number of those codas predict that this dive will go **deeper** than its own previous dive, its surface time, its descent speed and its own calling predict? A dive is a large, slow, easily measured decision. If surface codas coordinate a group's foraging departure, the depth a listener commits to could be where that shows.
+
+- **Cue:** `log(1 + n)`, where n counts the non-wearer (`Focal` = 0) codas whose end lies in the current surface interval, at or before the 100 m crossing t0. Codas still running at t0 do not count.
+- **Recipient and outcome:** the tag wearer and the maximum depth of the dive it is starting ([S06](../../SOURCES.md#s06-depth-and-posture) pressure).
+- **Baseline:** previous dive maximum and duration, surface minutes, descent speed over the 30 s before t0 (floor indexes, samples at or before t0 only), and the wearer's own coda count in the same interval.
+- **Score:** a ridge linear regression (λ = 1, standardized on the training folds), scored by leaving one of the seven development dates out. The gain is the drop in held-out MSE when the cue is added. The direction is fixed in advance: deeper.
+
+The plan was committed before the scorer existed. It is **exploratory**. All recordings have been analysed before, and a feasibility listing (described in the plan) showed every dive's maximum depth beside its surface coda counts before the plan was frozen.
+
+## Who qualified
+
+The 21 tags with an S06 sensor file had 152 candidate descents past 100 m. Tags 103a and 114a have no sensor file, so no dives can be formed for them.
+
+| Reason | Dives |
+| --- | ---: |
+| tag without wearer label (133b) | 10 |
+| starts at record start | 5 |
+| sensor glitch (non-finite, a jump of more than 10 m per sample, or deeper than 2,000 m) | 9 |
+| dive incomplete | 1 |
+| no previous dive | 14 |
+| coda end unknown (row with more than 40 clicks in the interval) | 4 |
+| duplicate in history | 10 |
+| duplicate in target | 4 |
+| **retained** | **95** |
+| total | 152 |
+
+**Cross-view duplicates.** 457 S19A rows are flagged: a wearer coda with the same click count and every gap within 2 ms on another tag of the same date, flagged on both tags. The flags removed **14 dives**: 10 whose surface interval contained a flagged row and 4 with a flagged row during the dive. The second check looks past t0. The maintainer's duplicate rule requires it, and a sensitivity run without it is reported below.
+
+Most coda-rich surface intervals were lost for structural reasons. `--details` lists all 28 excluded dives whose interval holds annotated non-wearer codas. Eleven are the first interval after tagging, which has no previous dive (for example 078a with 112 codas, 085a with 126, 119a with 36). Four contain a row of more than 40 clicks whose end is unknown (061b with 149 and 21, 085a with 57, 106b with 33). Ten are on the 2015-03-31 and 2015-04-01 paired tags and are blocked as duplicates. Three have sensor glitches. The checks for sensor glitches and incomplete dives also read samples after t0. They decide whether the outcome can be measured, not which dives get a cue.
+
+| Development date | Retained dives | After ≥ 1 annotated non-wearer coda | Median depth, cue dives | Median depth, others | Tags |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2014-04-16 | 11 | 0 | – | 597 m | 106a, 106b |
+| 2014-04-24 | 6 | 1 | 873 m | 693 m | 114b |
+| 2014-04-29 | 15 | 0 | – | 861 m | 119a, 119b |
+| 2015-03-02 | 6 | 5 | 776 m | 480 m | 061b |
+| 2015-03-19 | 16 | 0 | – | 780 m | 078a, 078b, 078c |
+| 2015-03-26 | 5 | 1 | 816 m | 804 m | 085a |
+| 2015-03-31 | 4 | 0 | – | 911 m | 090a, 090b |
+
+The later, spent dates add 32 dives (2015-04-01, 2015-04-07, 2015-04-10, 2016-05-12 and 2016-05-13), and 2 of them are cue dives. "Others" means **no annotated non-wearer coda**, not silence. The annotation may not cover those intervals.
+
+## Result
+
+| Gate (predicted direction: deeper) | Observed | Pass |
+| --- | --- | :---: |
+| G1 pooled held-out MSE gain > 0 | −103.20 m² (baseline 25,809.44, with cue 25,912.64; MAE 117.95 vs 118.51 m) | no |
+| G2 cue coefficient > 0 in ≥ 5/7 folds and cue-dive residual > 0 | 7/7 folds; mean baseline residual +43.93 m on 7 cue dives (−10.44 m on 56 others) | yes |
+| G3 drop 2015-03-02 from training and test, refit | +1,438.03 m² (2 cue dives left) | yes |
+| G4 gain > 0 on ≥ half the test dates with cue dives | 2 of 3 | yes |
+
+**Verdict: inconclusive.** G1 failed, but the residual and coefficients point the predicted way, so the refutation rule does not apply. The date-cluster bootstrap 95% interval for the cue-minus-other residual is −2.88 to +203.07 m. Fifty of 2,000 draws had no cue dive and were skipped.
+
+The seven cue dives, with depth in m and the baseline forecast in brackets:
+
+| Date | Tag | Non-wearer / own codas | Previous max | Dive max (forecast) |
+| --- | --- | ---: | ---: | ---: |
+| 2014-04-24 | 114b | 5 / 1 | 862 | 873 (759) |
+| 2015-03-02 | 061b | 8 / 1 | 1,024 | 902 (915) |
+| 2015-03-02 | 061b | 14 / 13 | 902 | 723 (912) |
+| 2015-03-02 | 061b | 173 / 77 | 174 | **137** (528) |
+| 2015-03-02 | 061b | 31 / 9 | 137 | 776 (444) |
+| 2015-03-02 | 061b | 1 / 4 | 776 | 1,049 (785) |
+| 2015-03-26 | 085a | 40 / 41 | 830 | 815 (625) |
+
+The largest counterexample is the dive after the richest bout, 173 non-wearer codas on 061b, which reached only 137 m. The largest positive residual (+333 m) is the next dive, which followed that 137 m dive. A return to the whale's usual foraging depth, which a baseline built on the last dive cannot anticipate, explains it as well as a response to the 31 codas does.
+
+## Challenges (reported, not gates)
+
+| Check | Gain (m²) | Cue-dive residual | Reading |
+| --- | ---: | ---: | --- |
+| Binary cue (n ≥ 1) | −1,424.17 | +43.93 m (7) | worse than the count |
+| Only intervals with at least one annotated coda of any role | +27,381.00 | +14.87 m (7) | only 8 development dives on 3 dates. Dropping 2015-03-02 leaves one dive per date, and that refit is degenerate (gain 0) |
+| Without the target-window duplicate block | −1,996.05 | **−24.91 m (9)** | the two re-admitted cue dives (2015-03-31, 090a and 090b, late in their records) were shallow. The sign reverses (frozen rule: refuted) |
+| Placebo: non-wearer codas after the dive | −2,340.09 | +17.73 m (10) | coefficients positive in 6/7 folds, as for the real cue. This is consistent with a behavioural-state explanation. It does not identify one |
+| Later dates, train on all development dates (spent) | +226.22 | −15.91 m (2) | two cue dives, opposite sign |
+
+## Independent check
+
+[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 152 dispositions and all 99 retained or target-blocked cases (tag, dive, date, counts, every feature, outcome and both predictions). The largest difference at six printed decimals is 0. Its pooled gain is −103.202292 m², the same as the scorer's.
+
+## What this cannot show
+
+- Missing annotation. The cue counts annotated codas only, and "no annotated non-wearer coda" does not mean the listener heard nothing.
+- The listener's hearing and intent. A coda recorded on the wearer's tag reached the tag. That does not show the wearer attended to it, and depth after a social bout does not show why the whale dived there.
+- Independence. Five of seven cue dives are from one whale (061b) on one date. Every recording has been used in earlier analyses.
+- Clocks. Coda times and depth samples are matched by tag-file seconds, as in earlier S06 studies. A few seconds of offset is irrelevant at the scale of a dive but cannot be ruled out.
+
+## Next decisive test
+
+Use complete-coverage acoustic annotation of tags with **several** coda-rich surface intervals that come after a measured dive, rather than the first interval after tagging. Freeze this exact model, and score at least 30 cue dives from at least five whales. Add the group's own dive timing (paired tags) to separate "heard codas" from "the group was socializing".
+
+## Credits
+
+[S19A](../../SOURCES.md#s19a-retagged-deployment) Assayag, Gero, Paradise and Diamant (2026). Coda times, wearer labels and duplicate rule. [S01](../../SOURCES.md#s01-dominica-dialogues) Sharma et al. (2024), `Date` column only. [S06](../../SOURCES.md#s06-depth-and-posture) Jacobs et al. (2024), depth. Field recordings by the Dominica Sperm Whale Project.

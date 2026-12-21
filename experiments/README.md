@@ -3559,3 +3559,18 @@ The checker reports these increases as negative gains.
 A [post hoc check](context-role-diagnostic.md) drops one scored date at a
 time. The small role gain changes sign on development. The original
 joint prediction still fails.
+
+## Surface codas and the next dive's depth
+
+[T-PRNUM](../theories/current/dive-depth.md) · @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](dive-depth-plan.md)
+
+Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/` and the 20 [S06](../SOURCES.md#s06-depth-and-posture) `prh` files under `$D/S06/`. Both scripts refuse files that do not match [dive-depth.sha256](dive-depth.sha256). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2. No manual steps.
+
+```sh
+python3 -m venv "$D/dive-env"
+"$D/dive-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/dive-env/bin/python" -I experiments/dive_depth.py "$D" --test --details
+"$D/dive-env/bin/python" -I experiments/dive_depth_check.py "$D"
+```
+
+The self-tests run first. They check that a depth sample after t0 cannot change any feature, that running or later codas stay out of the cue, that unknown-end and duplicate-flagged rows block selection, every exclusion reason, and that a planted shallower effect cannot return "supported". Then expect 457 flagged rows and 152 candidate dives (10 + 0 + 5 + 9 + 1 + 14 + 4 + 10 + 4 + 95 = 152). The development held-out MSE should be **25,809.436120** without the cue and **25,912.638412** with it, a gain of **−103.202292**. The cue dives give a residual of +43.93 m (n = 7) and 4 of 7 are deeper. The bootstrap interval is −2.88 to +203.07 m, and the output ends `PRIMARY verdict: inconclusive`. The checker prints the same reason counts and the same MSEs to six decimals. With `--cases FILE` both programs write a per-dive table for direct comparison.
