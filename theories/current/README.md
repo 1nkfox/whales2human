@@ -5,7 +5,9 @@ These are open questions. Each page proposes a test. No result has been counted 
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
+| [T01 · Prior depth and a long stay](calf-stay.md) | Match recipient depth, motion and recorded arrivals. The two speed errors occurred at 589 and 890 m. |
 | [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. Check the [two-buoy test](array-pace.md) with independent locations. Check [near arrivals](pacific-arrival.md) on assigned pairs. Check [quick second clicks](paired-opening.md) independently. Check the [level test](bottom-pressure.md) with independent pulse labels. Separate [Guadeloupe paths](guadeloupe.md) on an array. Verify [Bahamas echoes](bahamas-echo.md) across receivers. Check [short leads](close-lead.md) with known source locations. Check the [return clock](return-clock.md) on new encounters. See [Hawaii pace](hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. |
+| [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T03 · Endings](endings.md) | Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
@@ -24,6 +26,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
+| [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 | [T-187 · Energy within a click](third-pulse.md) | Independent seven-click codas recorded from multiple directions with caller orientation. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
