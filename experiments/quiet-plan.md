@@ -1,8 +1,8 @@
 # Are quiet, overlapping trains missing from the released annotations?
 
-Local exploratory work by @storozhukkk with OpenAI Codex. Base 557f6e4a.
+Exploratory work by @storozhukkk with OpenAI Codex.
 All 33 S62R excerpts were previously read. The three apparent omissions
-in two files (local report `separate-results.md` at 557f6e4a) motivated this test. No whole-audio
+in [two files](quiet-results.md#three-motivating-cases) motivated this test. No whole-audio
 enumeration vs the sheets has been scored. Show all files, then exclude
 CETI22-027 and CETI23-223 together. No claim of unseen replication.
 This is an annotation audit. Neither a named whale nor an intention
@@ -63,4 +63,8 @@ in isolation and mixed to assess detector masking. These probes check
 selection effects, not the original labelling process. Report failed
 controls, examples in both directions and all uninformative files.
 Stop after these checks. Keep media, annotations and event-level data
-outside version control. No new submission authorized.
+outside version control.
+
+The original plan is preserved in [the first commit](https://github.com/storozhukkk/whales2human/commit/b14187d892214e8ea35ccbc23aa4e8fe266769f4).
+This copy replaces local file references and removes the local submission
+note. The comparison and stopping rule are unchanged.

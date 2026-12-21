@@ -4229,3 +4229,12 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Quiet trains during overlap
+
+The [annotation audit](../theories/failed/quiet-overlap.md) compares unmarked
+overlapping and isolated candidates on 33 [S62R](../SOURCES.md#s62r-remote-codas)
+recordings. [Commands and checks](quiet-results.md#reproduce) cover the two
+audio searches, the separate recount and the controlled mixtures. The
+[CETI22-027 timing example](quiet-results.md#three-motivating-cases)
+needs only the matching WAV and XLS.
