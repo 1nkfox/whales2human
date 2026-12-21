@@ -129,3 +129,6 @@ if __name__ == '__main__':
     print('marks', len(marks), 'disputed', len(disputed(marks)))
     score(opportunities(marks, disputed(marks)), True)
     score(opportunities(marks, set()), False)
+    print('Post hoc refit without the largest date')
+    reduced = [c for c in marks if not c.rec.startswith('sw061')]
+    score(opportunities(reduced, disputed(reduced)), False)
