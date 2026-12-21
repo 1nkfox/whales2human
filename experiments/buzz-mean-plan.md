@@ -77,3 +77,30 @@ Missing this sufficient condition does not rule out a turn.
 Record all limits. This cannot establish reception, hearing or a
 listener response. Stop with the original field test unscored if no
 new recording qualifies.
+
+## Two checks after the first pass
+
+The chart selected 199c, a decoy, and failed both half tests.
+The Norwegian model could not forecast 186 because neither donor
+date had a witnessed turn. The forecasts it could make had no
+positive outcomes. I have not counted or inspected the 186 cases
+under the new definition. Preserve the abstention and early results.
+
+- To check the plot failure, independently locate the depth line
+  using a second color contrast, inspect the coverage of each tag,
+  and give the minimum early and full error per tag. A full-record
+  match would only diagnose possible ambiguity, not replace the
+  split test. Check why the 199c decoy could win.
+- To keep 186 visible without fitting to that date, enumerate
+  every pair of decisions on the same B going the same direction,
+  at least six minutes apart with opposite A flags. Compare only
+  pairs with exactly one witnessed turn. Give the marked moment
+  probability .60 if both indicators (lower last/previous speed
+  ratio and higher within-minute slowing) favor it, .40 when
+  both favor the other moment and .50 otherwise. Multiply the
+  marked odds by 1.5. Report conditional Brier errors before and
+  after, the number of distinct events and the largest possible
+  number of discordant pairs without reusing an endpoint. Same
+  support requirements as above. This descriptive check shares
+  decisions and cannot fill a missing date. Report all witnessed
+  turns, including those with no eligible comparison.
