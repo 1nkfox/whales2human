@@ -47,3 +47,20 @@ on different dates, ≥0.5° average gain, positive on each date and
 better than control, stable under offsets and missingness bounds for a
 candidate. With support and no gain the update fails. Otherwise report
 inconclusive. With zero eligible encounters stop at a source map.
+
+## Exploratory provenance follow-up, 21 December
+
+After the first inventory, inspect whether the matching dive numbers
+can even describe the same depth samples. The overlap counts, the May
+discrepancy and an initial 30 s depth alignment (including its wrong
+date) are already known. No recipient outcome is involved. For each of
+the six date-and-site candidates, compare a dive maximum to the largest
+published segment mean with that local number. As a diagnostic, fit all
+reported maxima in number order to a strictly increasing subsequence of
+segment dive numbers, minimizing absolute depth differences. Compare
+every sufficiently long deployment, including mismatched dates. Repeat
+at 60 s and with reversed order, and check May by exhaustive enumeration.
+A different date winning even once disqualifies this rule for assigning
+identity by itself. Examine selection of foraging dives as an alternative
+to a clock shift. All these checks are retrospective source diagnostics.
+None changes the forecast or qualifies a recipient.
