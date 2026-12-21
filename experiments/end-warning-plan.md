@@ -90,3 +90,42 @@ require an end strictly before t. Report controls even for a
 failed transfer. For rotations use Python Random(466), sorted sheet
 names, one uniform draw per sheet per replicate, shift right by
 floor(draw × risk-set size). Use an add-one tail count.
+
+## Challenges after seeing both dates
+
+[First scorer](https://github.com/vezmenov/whales2human/commit/dba6a76bff33cb28378adf17ed6f00e6278d7cb2)
+gave gains .016008 and .002279 nats on 111 and 70 events. Equal
+date gain .009143, tail 22/1000. The older window lost overall but
+beat the warning on May 23. Keep those numbers. No new fitting.
+The checks below are all exploratory and can weaken the interpretation.
+
+1. Does this require observing when A's clicks pause? On the same
+   risk sets, replace the flag by the identical age test on **first**
+   clicks of A rows that have reached two marks by the tick. Also
+   try an expected end instead of an observed pause. Shift the A
+   first click by the median duration of up to five most recent
+   prior A rows completed at least 0.5 s before that first click.
+   Use 1 s with no history. Include all A rows with two marks so
+   far. Keep the two-second count covariate identical. Compare
+   direct gains, and match the actual and comparison intervals on
+   the projected-end flag. Does a real pause still help?
+2. Upweight by two if the B start interval immediately preceding
+   the origin would place the new start within 0.5 s of the tick.
+   No boost for no previous B. Hold this stronger base fixed when
+   adding the pause. Separately match risk sets on B call duration
+   within 250 ms of the origin call of the actual return. This
+   also holds time since B onset approximately fixed.
+3. Reverse timing diagnostic. Use any confirmed A ending in the
+   *future* interval (t + .25, t + 2] instead. Include the same
+   factor and base, with no causal reading. Give a coherent
+   shuffle of full recent exposure histories by rotating all A
+   click times together in the audio duration of each sheet.
+   Shift within [5, duration−5] s, independently by sheet, 999
+   draws with Random(1466). Map each prediction time back modulo
+   duration, recompute its pause from actual prior marks without
+   joining the ends. Keep the original base weights unchanged.
+   Durations only bound the clock. Unmarked coverage is uncertain.
+4. Is any benefit concentrated in a single recording subset? Give
+   the per-date gain range deleting one sheet from that date, each
+   tag alone, and count calls whose apparent pause is invalidated
+   by a subsequent click on that row. Expose all counterexamples.
