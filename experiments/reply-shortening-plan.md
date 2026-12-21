@@ -66,3 +66,38 @@ The whale version is narrow. A whale makes two codas in a row. If another voice 
 ## Data already examined
 
 I have worked with this file in T-955, T-970, T-978, T-1002, T-1027 and T-1034: onset timing, co-onsets, roles, duplicate views and ornaments. I have not computed a duration change between successive codas. For this plan I counted eligible pairs only. On a first pass, development dates gave 937 answered, 310 unanswered and 376 co-onset-only pairs with context, with 5 to 151 unanswered pairs per date; later dates gave 232, 67 and 118. The duplicate rule linked 38 recording pairs, all at one clock offset per tag pair. No outcome was looked at.
+
+## Revision 1 · 2026-12-22 · before any real pair was scored
+
+The steps above were frozen in the first commit and are kept as written. Before scoring I ran both that instrument and the one below on synthetic worlds whose answer is known (`reply_shortening.py --calibrate 200`; four rules, 200 worlds each). No real duration change had been computed when this revision was written; the only real numbers seen were counts of pairs by flag.
+
+**Why the first version is superseded.** I first worried about a shared state. The first version mostly survives that world (a direction in 10 of 200). It fails a different one. When a long coda merely *draws* a reply and the reply changes nothing, the first version reads "shorter after a reply" in 111 of 200 worlds: the answered codas are the long ones, and a long coda is followed by a shorter one anyway. It also finds a real 8% shortening in only 164 of 200.
+
+**What changes.**
+
+- **Outcome.** e, the residual of ln(duration of q) after predicting it from ln(duration of p) with one slope and an intercept per click class of p. For each date the line is fitted on the other development dates; later dates use the line from all development dates. The flags are not used in the fit. This asks whether q is shorter *than p alone predicts*.
+- **Windows that mirror each other.** With G the gap from p start to q start, and counting starts of other roles: *reply* in [p + 0.5, q − 0.5); *before* in [p − G + 0.5, p − 0.5); *after* in [q + 0.5, q + G − 0.5); *with p* in [p − 0.5, p + 0.5); *with q* in [q − 0.5, q + 0.5). A reply must now start at least 0.5 s before q. Pairs need G over 1.5 s.
+- **Pairs compared.** Only pairs whose surroundings look the same in both directions of time: *before* equals *after*, and *with p* equals *with q*. A state that codas merely share has no direction in time, so on these pairs it cannot make q differ from p on average; a reply that changes the next coda can.
+- **Strata.** Date × gap bin × *before* × *with p*. The click count of p moves into the fitted line. Statistic, null, seed and permutation count are unchanged.
+- **Context rule, duplicate rule, pair definition:** unchanged.
+
+**Steps.** P1: T on e, reply against no reply, development dates. P4 as before. Secondary outcomes as before, on the same pairs and strata. Sensitivity: S1 the raw change d in place of e; S2 *with p* and *with q* not required to match (both become strata); S3 every pair, strata by all four neighbour flags; S4 one tag per date; S5 role 1 only; S6 strata also by click class of p; S7 strata also by the sign of the role's previous change; S8 without the context rule. The old P2 becomes a description of the other direction: whether a coda that is longer than p predicts is more often followed by another role's coda. The first version's P1 to P3 are computed once and printed for the record, with the reading its own table gives.
+
+**Readings.**
+
+| Reading | Condition |
+| --- | --- |
+| **Shorter after a reply** | P1: T < 0, p < 0.05. T < 0 on at least five qualifying dates (on all of them if fewer than six qualify). T < 0 without 2015-03-02. S1 also has T < 0. |
+| **Longer after a reply** | The same with T > 0. |
+| **No reply effect detected** | P1 p ≥ 0.05. The central 95% of the null's T is reported as the size this test could have seen. |
+| **Mixed** | Anything else. |
+
+A date qualifies with at least five pairs in each class inside strata that hold both classes. **Abstain** if those strata hold fewer than 100 pairs in either class, or fewer than four dates qualify.
+
+**Why S1 is in the rule.** One line cannot fit every role. Where a role's codas follow its own last coda more closely than the line says, e keeps a trace of p and a long coda that draws a reply looks like *lengthening*; the raw change d errs the other way. A reply effect has to show the same sign under both.
+
+**Calibration of the revised instrument** (200 worlds per rule): nothing planted, a direction read in 5 (3 shorter, 2 longer); a shared state that shifts durations, 3 shorter and 1 mixed; a long coda draws a reply, no direction read, 26 mixed; a reply shortens the next coda by 8%, found in 199.
+
+**Counts under the revised definitions, flags only.** Development dates: 1,602 eligible pairs with context, 726 of them symmetric; the strata that hold both classes contain 262 pairs with a reply and 309 without, of which 164 and 215 are from 2015-03-02. Four dates qualify (2015-03-02, 03-19, 03-26, 03-31), which is the minimum. Later dates: 30 and 33, so the later dates will abstain and are reported only for completeness.
+
+**Self-test note.** The hand-worked expectations for the window test were wrong on the first run: I had listed the pairs of one role and forgotten that the replying role's codas form pairs too. The code was right and the expectations were corrected.
