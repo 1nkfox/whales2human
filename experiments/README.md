@@ -4939,3 +4939,20 @@ indicates full minute vs annotated interval and reversal of B's
 gaps. Clock label −2 means the full ±2 s span. Last column gives
 the subset inside B's own buzz. Only aggregate distances leave
 the calculation. See the plan for assumptions and shared inputs.
+
+For [motion between fixes](../theories/failed/buzz-ffi.md#motion-between-position-estimates)
+append the S148M table. See the [initial bound](https://github.com/lazarevtill/whales2human/commit/9f85dfe34ea91fa87407a88961e93627aa359ff0)
+and [bin check](https://github.com/lazarevtill/whales2human/commit/c548c06b170e62bda95c812273c06d07993bd0a9).
+
+```sh
+"$P" -m experiments.buzz_range "$D/masking.csv" "$D/plots.pdf" "$Q/clall.txt" "$D/Manuscript_mtab_etab.Rd" > "$D/motion.txt"
+grep -E '^(motion|survivor)' "$D/motion.txt"
+```
+
+Read position rule, reversed gaps, fixes on each tag, windows, fits
+and minimum speed allowance in m/s. Expect 0, 1, 0, 0 fits forward
+and none reversed. The survivor line gives first and last times on
+A and B and the common delay interval across all 20 pulses. Compare
+the spans with S101B rows 2629 and 2485. The script checks direct
+subtraction against summed gaps, Cartesian against spherical distances
+and first-pulse counts against direct interval intersections.

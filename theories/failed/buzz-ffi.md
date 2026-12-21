@@ -303,3 +303,41 @@ assumptions about clocks, positions and direct propagation. No
 arrival is verified, and missed pulses or later echoes remain possible.
 [Plan](../../experiments/buzz-range-plan.md) ·
 [Replay](../../experiments/README.md#travel-time-on-the-july-overlap).
+
+### Motion between position estimates
+
+**One of the 5,404 windows fits only under a wider timing allowance
+for the caller's positions.** Following @weals-theater's
+[#953](https://github.com/DenisSergeevitch/whales2human/pull/953),
+we allowed both whales to move at up to 10 m/s. Use all 11 fixes
+on 182b (A) and 23 on 182a (B) within 300 s either side of bin
+start. Then substitute 11 [minute positions](../../SOURCES.md#s148m-norwegian-minute-records)
+on A. These may share the underlying track. B lacks minute positions.
+
+Take the chord between each pair of fixes at the recorded depths
+on a sphere of radius 6,371 km. For the first pulse, widen each
+distance in metres by 2,000 plus 10 times the combined age in
+seconds of both fixes, counting absolute time in either direction
+and two extra seconds per tag. Keep the same ±2 s relative clock
+and sound speeds. A candidate must fit all 253 distance bounds.
+
+| Positions on A | Fits at 10 m/s | Least speed allowance for any first pulse |
+| --- | ---: | ---: |
+| Signal starts | 0 | 70.84 m/s |
+| Minute starts | 0 | 27.09 m/s |
+| Minute starts ±60 s | 1 | 9.19 m/s |
+| Anywhere inside the minute | 0 | 16.14 m/s |
+
+The surviving match spans 19.551–19.984 s on A and 36.545–36.978 s
+on B after 20:22:16.2 UTC. All 20 pulses fit a common offset near
+16.992 s under that allowance. Both sequences sit inside their
+wearers' [own buzzes](#the-ambiguous-july-2017-overlap) (S101B rows
+2629 and 2485). No reversed sequence passed in 4,874 comparisons.
+
+Adding 60 s to the age also allows a position from **before** the
+minute. After seeing the match we took the farther edge of each
+minute instead. Even the first pulse then failed. These speeds
+measure the allowance required by the calculation. No track
+precision or reception is established.
+[Plan and follow-up](../../experiments/buzz-range-plan.md#allow-motion-between-fixes)
+· [Replay](../../experiments/README.md#travel-time-on-the-july-overlap).
