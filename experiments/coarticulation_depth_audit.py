@@ -262,7 +262,7 @@ def logit_fit(y: np.ndarray, X: np.ndarray, ridge: float = 1e-4, max_iter: int =
     return b, se, z, pval
 
 
-def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 61):
+def glmm_ri_logit(y: np.ndarray, X: np.ndarray, groups: list[str], n_gh: int = 101):
     """Exact binomial GLMM with random intercept (1 | group) via Gauss-Hermite quadrature.
 
     Uses full (k+1)x(k+1) inverse Hessian for fixed-effect covariance so uncertainty in
@@ -624,6 +624,24 @@ def integrity_audit(rows: list[dict]) -> dict:
         if r["coart"] == "ia" and r["match"] == 1
     ]
 
+    ns_flag = [r for r in rows if r["coart"] in ("aa", "ii") and r["subtype"] != ""]
+    ns_cln = [r for r in rows if r["coart"] in ("aa", "ii") and r["subtype"] == ""]
+    k_nsf, n_nsf = int(sum(r["match"] == 1 for r in ns_flag)), len(ns_flag)
+    k_nsc, n_nsc = int(sum(r["match"] == 1 for r in ns_cln)), len(ns_cln)
+    p_proxy = float(stats.fisher_exact([[k_nsf, n_nsf - k_nsf], [k_nsc, n_nsc - k_nsc]]).pvalue)
+
+    ai_flag = [r for r in rows if r["coart"] == "ai" and r["subtype"] != ""]
+    ai_cln = [r for r in rows if r["coart"] == "ai" and r["subtype"] == ""]
+    k_aif, n_aif = int(sum(r["match"] == 1 for r in ai_flag)), len(ai_flag)
+    k_aic, n_aic = int(sum(r["match"] == 1 for r in ai_cln)), len(ai_cln)
+    p_ai_flag = float(stats.fisher_exact([[k_aif, n_aif - k_aif], [k_aic, n_aic - k_aic]]).pvalue)
+
+    sw_fr = sum(1 for r in r_exact if r["is_change"] == 1.0 and r["subtype"] != "")
+    sw_nr = sum(1 for r in r_exact if r["is_change"] == 1.0)
+    st_fr = sum(1 for r in r_exact if r["is_change"] == 0.0 and r["subtype"] != "")
+    st_nr = sum(1 for r in r_exact if r["is_change"] == 0.0)
+    p_enrich_r = float(stats.fisher_exact([[sw_fr, sw_nr - sw_fr], [st_fr, st_nr - st_fr]]).pvalue)
+
     return {
         "date_swap": date_swap_all,
         "date_swap_r_exact": {
@@ -644,6 +662,29 @@ def integrity_audit(rows: list[dict]) -> dict:
             "total_flagged_r_exact_760": sum(1 for r in r_exact if r["subtype"] != ""),
             "counts": dict(Counter(r["subtype"] for r in rows if r["subtype"] != "")),
             "by_coart": subtype_by_coart,
+            "outcome_proxy_non_switching_aa_ii": {
+                "flagged_mismatch": k_nsf,
+                "flagged_n": n_nsf,
+                "flagged_pct": round(100.0 * k_nsf / n_nsf, 2),
+                "clean_mismatch": k_nsc,
+                "clean_n": n_nsc,
+                "clean_pct": round(100.0 * k_nsc / n_nsc, 2),
+                "fisher_p": clean_float(float(f"{p_proxy:.6g}")),
+            },
+            "ai_flagged_vs_clean": {
+                "flagged_mismatch": k_aif,
+                "flagged_n": n_aif,
+                "clean_mismatch": k_aic,
+                "clean_n": n_aic,
+                "fisher_p": clean_float(float(f"{p_ai_flag:.6g}")),
+            },
+            "r_exact_switch_enrichment": {
+                "change_flagged": sw_fr,
+                "change_n": sw_nr,
+                "nochange_flagged": st_fr,
+                "nochange_n": st_nr,
+                "fisher_p": clean_float(float(f"{p_enrich_r:.6g}")),
+            },
             "all_ia_mismatches_in_dataset": ia_mismatches,
         },
     }
@@ -725,20 +766,20 @@ def fit_match_suite(
 
     if run_exact_r:
         XA = np.column_stack([np.ones(len(sub_v)), chg, hv_i, phv_i])
-        out["glmm_exact_r_gh61"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=61))
         out["glmm_exact_r_gh101"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=101))
+        out["glmm_exact_r_gh201"] = pack_glmm(*glmm_ri_logit(y, XA, grps, n_gh=201))
         XA_d = np.column_stack([np.ones(len(sub_v)), chg, hv_i, phv_i, logp, logp * v_target])
-        out["glmm_exact_r_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XA_d, grps, n_gh=61))
+        out["glmm_exact_r_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XA_d, grps, n_gh=101))
         XA_dp = np.column_stack([np.ones(len(sub_v)), chg, hv_i, phv_i, logp, dep, logp * v_target, dpdt, pitch])
-        out["glmm_exact_r_plus_depth_linP_posture"] = pack_glmm(*glmm_ri_logit(y, XA_dp, grps, n_gh=61))
+        out["glmm_exact_r_plus_depth_linP_posture"] = pack_glmm(*glmm_ri_logit(y, XA_dp, grps, n_gh=101))
 
     XB = np.column_stack([np.ones(len(sub_v)), chg, v_target])
-    out["glmm_pooled_raw_gh61"] = pack_glmm(*glmm_ri_logit(y, XB, grps, n_gh=61))
     out["glmm_pooled_raw_gh101"] = pack_glmm(*glmm_ri_logit(y, XB, grps, n_gh=101))
+    out["glmm_pooled_raw_gh201"] = pack_glmm(*glmm_ri_logit(y, XB, grps, n_gh=201))
     XC = np.column_stack([np.ones(len(sub_v)), chg, v_target, logp, logp * v_target])
-    out["glmm_pooled_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XC, grps, n_gh=61))
+    out["glmm_pooled_plus_depth"] = pack_glmm(*glmm_ri_logit(y, XC, grps, n_gh=101))
     XD = np.column_stack([np.ones(len(sub_v)), chg, v_target, logp, dep, logp * v_target, dpdt, pitch])
-    out["glmm_pooled_plus_depth_linP_posture"] = pack_glmm(*glmm_ri_logit(y, XD, grps, n_gh=61))
+    out["glmm_pooled_plus_depth_linP_posture"] = pack_glmm(*glmm_ri_logit(y, XD, grps, n_gh=101))
 
     if ykey == "prevmatch":
         a_chg = [r for r in sub_v if r["coart"] == "ai"]
@@ -806,6 +847,81 @@ def fit_match_suite(
             sub_v, lambda r: (r["tag"], r[bout_key]), pooled_depth_wfe_ridge_stat, boot_reps, rng
         )
     return out
+
+
+def power_analysis_clean(r_clean: list[dict], r_clean_match_res: dict, n_sims: int, rng: np.random.Generator) -> dict:
+    """Analytical upper bounds and parametric power simulation on the clean R subset (n = 745)."""
+    p0_aa = 9.0 / 435.0
+    odds0 = p0_aa / (1.0 - p0_aa)
+    ub_19 = 1.0 - (0.025) ** (1.0 / 19.0)
+    ub_40 = 1.0 - (0.025) ** (1.0 / 40.0)
+
+    y = np.array([r["match"] for r in r_clean])
+    hv = np.array([1.0 if r["handv"] == "i" else 0.0 for r in r_clean])
+    chg = np.array([r["is_change"] for r in r_clean])
+    lp = zscore(np.log(np.maximum([r["depth"] for r in r_clean], 0.0) + 10.0))
+    whales = sorted(set(r["whale"] for r in r_clean))
+    W = np.column_stack([[1.0 if r["whale"] == w else 0.0 for r in r_clean] for w in whales[1:]])
+
+    # Baseline null probability model including depth*vowel + whale FE
+    X0_d = np.column_stack([np.ones(len(r_clean)), hv, lp, lp * hv, W])
+    b0_d, _, _, _ = logit_fit(y, X0_d, ridge=1e-4)
+    eta0_d = X0_d @ b0_d
+
+    X_pool_raw = np.column_stack([np.ones(len(r_clean)), chg, hv, W])
+    X_pool_d = np.column_stack([np.ones(len(r_clean)), chg, hv, lp, lp * hv, W])
+    idx_ia = np.array([r["coart"] == "ia" for r in r_clean])
+    idx_aa = np.array([r["coart"] == "aa" for r in r_clean])
+    idx_ai = np.array([r["coart"] == "ai" for r in r_clean])
+    idx_ii = np.array([r["coart"] == "ii" for r in r_clean])
+
+    sim_out = {}
+    for label, beta_true in [("at_pooled_beta_1_033", 1.0333), ("at_exact_r_beta_1_306", 1.3062)]:
+        p_imp = (odds0 * math.exp(beta_true)) / (1.0 + odds0 * math.exp(beta_true))
+        p_sim = 1.0 / (1.0 + np.exp(-(eta0_d + beta_true * chg)))
+        hit_raw = 0
+        hit_depth = 0
+        hit_joint = 0
+        for _ in range(n_sims):
+            ys = rng.binomial(1, p_sim).astype(float)
+            br, _, _, pr = logit_fit(ys, X_pool_raw, ridge=1e-4)
+            if br[1] > 0 and pr[1] < 0.05:
+                hit_raw += 1
+            bd, _, _, pd = logit_fit(ys, X_pool_d, ridge=1e-4)
+            if bd[1] > 0 and pd[1] < 0.05:
+                hit_depth += 1
+            k_ia, n_ia = int(ys[idx_ia].sum()), int(idx_ia.sum())
+            k_aa, n_aa = int(ys[idx_aa].sum()), int(idx_aa.sum())
+            k_ai, n_ai = int(ys[idx_ai].sum()), int(idx_ai.sum())
+            k_ii, n_ii = int(ys[idx_ii].sum()), int(idx_ii.sum())
+            p_ia = stats.fisher_exact([[k_ia, n_ia - k_ia], [k_aa, n_aa - k_aa]]).pvalue
+            p_ai = stats.fisher_exact([[k_ai, n_ai - k_ai], [k_ii, n_ii - k_ii]]).pvalue
+            if (k_ia / n_ia > k_aa / n_aa) and (k_ai / n_ai > k_ii / n_ii) and p_ia < 0.05 and p_ai < 0.05:
+                hit_joint += 1
+        sim_out[label] = {
+            "beta_true": beta_true,
+            "implied_ia_rate_pct": round(100.0 * p_imp, 2),
+            "prob_zero_of_19_ia": round((1.0 - p_imp) ** 19, 4),
+            "power_pooled_raw_wfe_p05": round(hit_raw / n_sims, 3),
+            "power_pooled_plus_depth_wfe_p05": round(hit_depth / n_sims, 3),
+            "power_both_directions_fisher_p05": round(hit_joint / n_sims, 3),
+        }
+
+    b_raw = r_clean_match_res["glmm_pooled_raw_gh101"]["beta_change"]
+    se_raw = r_clean_match_res["glmm_pooled_raw_gh101"]["se"]
+    b_d = r_clean_match_res["glmm_pooled_plus_depth"]["beta_change"]
+    se_d = r_clean_match_res["glmm_pooled_plus_depth"]["se"]
+    return {
+        "n_sims": n_sims,
+        "clean_aa_rate_pct": round(100.0 * p0_aa, 2),
+        "expected_ia_mismatches_in_19_under_null": round(19.0 * p0_aa, 3),
+        "prob_zero_of_19_ia_under_null": round((1.0 - p0_aa) ** 19, 4),
+        "clopper_pearson_95_upper_0_of_19_pct": round(100.0 * ub_19, 2),
+        "clopper_pearson_95_upper_0_of_40_pct": round(100.0 * ub_40, 2),
+        "r_clean_glmm_pooled_raw_wald95": [round(b_raw - 1.96 * se_raw, 4), round(b_raw + 1.96 * se_raw, 4)],
+        "r_clean_glmm_pooled_plus_depth_wald95": [round(b_d - 1.96 * se_d, 4), round(b_d + 1.96 * se_d, 4)],
+        "simulations": sim_out,
+    }
 
 
 def paired_c1_vs_clast_mcnemar(sub: list[dict]) -> dict:
@@ -1139,7 +1255,7 @@ def run_selftest() -> None:
     assert abs(exact_mcnemar_p(4, 6) - 0.75390625) < 1e-8
     assert abs(exact_mcnemar_p(3, 5) - 0.7265625) < 1e-8
 
-    # 4. Verify GLMM Gauss-Hermite quadrature converges (n_gh=61 vs 101) and recovers true beta
+    # 4. Verify GLMM Gauss-Hermite quadrature converges (n_gh=101 vs 201) and recovers true beta
     n_groups = 6
     n_per = 120
     groups, xs, ys = [], [], []
@@ -1154,11 +1270,11 @@ def run_selftest() -> None:
         ys.append(yg)
     X = np.column_stack([np.ones(n_groups * n_per), np.concatenate(xs)])
     y = np.concatenate(ys)
-    b61, _, _, _, sd61, ll61, ok61 = glmm_ri_logit(y, X, groups, n_gh=61)
     b101, _, _, _, sd101, ll101, ok101 = glmm_ri_logit(y, X, groups, n_gh=101)
-    assert ok61 and ok101, "GLMM failed to converge in selftest"
-    assert abs(b61[1] - b101[1]) < 1e-5 and abs(ll61 - ll101) < 1e-4, f"Quadrature mismatch: {b61[1]} vs {b101[1]}, {ll61} vs {ll101}"
-    assert abs(b61[1] - true_b1) < 0.25, f"GLMM beta recovery failed: {b61[1]}"
+    b201, _, _, _, sd201, ll201, ok201 = glmm_ri_logit(y, X, groups, n_gh=201)
+    assert ok101 and ok201, "GLMM failed to converge in selftest"
+    assert abs(b101[1] - b201[1]) < 1e-5 and abs(ll101 - ll201) < 1e-4, f"Quadrature mismatch: {b101[1]} vs {b201[1]}, {ll101} vs {ll201}"
+    assert abs(b101[1] - true_b1) < 0.25, f"GLMM beta recovery failed: {b101[1]}"
 
     # 5. Verify depth confounding creates spurious Change effect without depth and collapses with depth
     n_sim = 2400
@@ -1199,6 +1315,10 @@ def main() -> int:
     rows, meta = build_dataset(args.inputs_root)
 
     r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
+    r_excl_pinchy = [r for r in r_exact if r["whale"] != "PINCHY"]  # n = 644, all flags kept
+    r_shallow_lt20m = [r for r in r_exact if r["depth"] < 20.0]  # n = 434, non-parametric depth screen
+    r_prev_unflagged = [r for r in r_exact if (not r["prev_subtype_known"]) or r["prev_subtype"] == ""]  # n = 740
+    r_prev_known_clean = [r for r in r_exact if r["prev_subtype_known"] and r["prev_subtype"] == ""]  # n = 722
     r_no_overlap = [r for r in r_exact if r["subtype"] != "Overlap"]  # n = 759, keeping ALL Blend rows!
     r_sb_clean_or_blend = [r for r in r_exact if r["same_bout"] and r["subtype"] in ("", "Blend")]  # n = 753
     r_no_blend_overlap = [r for r in r_exact if r["subtype"] not in ("Blend", "Overlap")]  # n = 751
@@ -1253,6 +1373,9 @@ def main() -> int:
             }
         per_whale_r[label] = pw
 
+    r_clean_fwd = fit_match_suite(r_clean, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng)
+    power_clean = power_analysis_clean(r_clean, r_clean_fwd, 500, rng)
+
     results = {
         "meta": meta,
         "boot_reps": args.boot_reps,
@@ -1266,15 +1389,20 @@ def main() -> int:
             "r_exact_741": paired_c1_vs_clast_mcnemar(r_exact),
             "r_clean_726": paired_c1_vs_clast_mcnemar(r_clean),
         },
+        "power_clean": power_clean,
         "match_audit": {
             "r_exact_forward": fit_match_suite(r_exact, "match", "depth", "dpdt", "pitch", True, args.boot_reps, rng),
+            "r_excl_pinchy_644_forward": fit_match_suite(r_excl_pinchy, "match", "depth", "dpdt", "pitch", False, 0, rng),
+            "r_shallow_lt20m_434_forward": fit_match_suite(r_shallow_lt20m, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_prev_unflagged_740_forward": fit_match_suite(r_prev_unflagged, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_prev_known_clean_722_forward": fit_match_suite(r_prev_known_clean, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_no_overlap_759_forward": fit_match_suite(r_no_overlap, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_sb_clean_or_blend_753_forward": fit_match_suite(r_sb_clean_or_blend, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_no_blend_overlap_751_forward": fit_match_suite(r_no_blend_overlap, "match", "depth", "dpdt", "pitch", False, 0, rng),
             "r_exact_paired_741_forward": fit_match_suite(r_exact_paired, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_exact_within_coda_clast": fit_match_suite(r_exact, "clast_match", "clast_depth", "clast_dpdt", "clast_pitch", False, args.boot_reps, rng),
             "r_exact_backward_placebo": fit_match_suite(r_exact, "prevmatch", "pdepth", "pdpdt", "ppitch", True, args.boot_reps, rng, bout_key="pbout"),
-            "r_clean_forward": fit_match_suite(r_clean, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng),
+            "r_clean_forward": r_clean_fwd,
             "r_clean_paired_726_forward": fit_match_suite(r_clean_paired, "match", "depth", "dpdt", "pitch", False, 0, rng),
             "r_clean_within_coda_clast": fit_match_suite(r_clean, "clast_match", "clast_depth", "clast_dpdt", "clast_pitch", False, args.boot_reps, rng),
             "r_clean_backward_placebo": fit_match_suite(r_clean, "prevmatch", "pdepth", "pdpdt", "ppitch", True, args.boot_reps, rng, bout_key="pbout"),
@@ -1297,12 +1425,14 @@ def main() -> int:
     mc = results["paired_mcnemar"]
     ds_all = results["integrity"]["date_swap"]
     ds_r = results["integrity"]["date_swap_r_exact"]
+    pw = results["power_clean"]
     print(f"Verified S58B+S81A+S06: {meta['n_rows']} pairs, {meta['n_tags']} tags, {meta['n_dates_all']} dates ({meta['n_dev_dates_all']} dev / {meta['n_later_dates_all']} later; R subset: {meta['n_dates_r_exact']} dates = {meta['n_dev_dates_r_exact']} dev / {meta['n_later_dates_r_exact']} later), max TsTo-deltasec err = {meta['deltasec_vs_s81a_max_abs_err_s']} s")
     print(f"Integrity: {ds_all['swapped_rows_n']}/{meta['n_rows']} ({ds_all['swapped_rows_pct']}%) date-swapped rows across {ds_all['swapped_tags_n']} tags ({ds_r['swapped_rows_n']}/{ds_r['total_rows_n']} in R subset); {results['integrity']['cross_bout']['n']} cross-bout pairs (max {results['integrity']['cross_bout']['max_deltasec_s']} s); {results['integrity']['subtypes']['total_flagged_all_1097']} subtype-flagged rows ({results['integrity']['subtypes']['total_flagged_r_exact_760']} in R).")
-    print(f"R exact (n=760) Exact-R GLMM: raw beta={ma['r_exact_forward']['glmm_exact_r_gh61']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_gh61']['p']}); +depth beta={ma['r_exact_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_plus_depth']['p']})")
-    print(f"R excl 1 Overlap only (n=759, keeping all Blends) Exact-R GLMM: raw beta={ma['r_no_overlap_759_forward']['glmm_exact_r_gh61']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_exact_r_gh61']['p']}); +depth beta={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['p']})")
-    print(f"R exact pooled: raw beta={ma['r_exact_forward']['glmm_pooled_raw_gh61']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_raw_gh61']['p']}); +depth beta={ma['r_exact_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_pooled_plus_depth']['p']})")
-    print(f"R clean (n=745) pooled: raw beta={ma['r_clean_forward']['glmm_pooled_raw_gh61']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_raw_gh61']['p']}); +depth beta={ma['r_clean_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth']['p']}); +depth+linP+post beta={ma['r_clean_forward']['glmm_pooled_plus_depth_linP_posture']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth_linP_posture']['p']})")
+    print(f"R exact (n=760) Exact-R GLMM: raw beta={ma['r_exact_forward']['glmm_exact_r_gh101']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_gh101']['p']}); +depth beta={ma['r_exact_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_plus_depth']['p']})")
+    print(f"R excl PINCHY (n=644, all flags kept) pooled GLMM: raw beta={ma['r_excl_pinchy_644_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_excl_pinchy_644_forward']['glmm_pooled_raw_gh101']['p']}); +depth beta={ma['r_excl_pinchy_644_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_excl_pinchy_644_forward']['glmm_pooled_plus_depth']['p']})")
+    print(f"R P<20m (n=434, no param depth) pooled GLMM: raw beta={ma['r_shallow_lt20m_434_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_shallow_lt20m_434_forward']['glmm_pooled_raw_gh101']['p']}); exact-R raw={ma['r_shallow_lt20m_434_forward']['glmm_exact_r_gh101']['beta_change']:+.4f} (p={ma['r_shallow_lt20m_434_forward']['glmm_exact_r_gh101']['p']})")
+    print(f"R prev-coda unflagged (n=740) pooled raw={ma['r_prev_unflagged_740_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_prev_unflagged_740_forward']['glmm_pooled_raw_gh101']['p']}); excl 1 Overlap only (n=759) pooled raw={ma['r_no_overlap_759_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_pooled_raw_gh101']['p']}), exact-R +depth={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['p']})")
+    print(f"R clean (n=745) pooled: raw beta={ma['r_clean_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_raw_gh101']['p']}, 95% CI {pw['r_clean_glmm_pooled_raw_wald95']}); +depth beta={ma['r_clean_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth']['p']}, 95% CI {pw['r_clean_glmm_pooled_plus_depth_wald95']}); power(+depth p<0.05 at 1.033/1.306)={pw['simulations']['at_pooled_beta_1_033']['power_pooled_plus_depth_wfe_p05']}/{pw['simulations']['at_exact_r_beta_1_306']['power_pooled_plus_depth_wfe_p05']}")
     print(f"Paired McNemar ai C1 vs CLast: R exact {mc['r_exact_741']['by_coart']['ai']['c1_mismatch']}->{mc['r_exact_741']['by_coart']['ai']['clast_mismatch']}/22 (p={mc['r_exact_741']['by_coart']['ai']['exact_mcnemar_p']}); R clean {mc['r_clean_726']['by_coart']['ai']['c1_mismatch']}->{mc['r_clean_726']['by_coart']['ai']['clast_mismatch']}/16 (p={mc['r_clean_726']['by_coart']['ai']['exact_mcnemar_p']})")
     cs = results["continuous_spectral"]
     print(f"Continuous f1pk BoutFE+Depth R clean: ia={cs['r_clean_745_forward']['ia_vs_aa']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_forward']['ia_vs_aa']['bout_fe_plus_depth']['p']}), ai={cs['r_clean_745_forward']['ai_vs_ii']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_forward']['ai_vs_ii']['bout_fe_plus_depth']['p']}); specpk: ia={cs['r_clean_745_specpk_forward']['ia_vs_aa']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_specpk_forward']['ia_vs_aa']['bout_fe_plus_depth']['p']}), ai={cs['r_clean_745_specpk_forward']['ai_vs_ii']['bout_fe_plus_depth']['beta_hz']:+.1f} Hz (p={cs['r_clean_745_specpk_forward']['ai_vs_ii']['bout_fe_plus_depth']['p']})")
