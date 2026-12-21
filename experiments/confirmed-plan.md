@@ -86,3 +86,22 @@ succeeds. The screened role-1 gain .010943 rests on eight intervals
 on 29 April 2014. It loses on the other six dates. As a post-score
 diagnostic inspect the eight calls and the alternative sw119b view
 with the same six training dates. Do not select either by performance.
+
+## Later result before a role and label check
+
+On the frozen later dates, delayed ages save .007894 nats, all three
+dates positive. No rotation reaches it. Timing from release does slightly
+better than timing from onset. Omitting March 2 from training reverses
+the pooled result. Role 1 still gains .010244 after that omission and
+the cross-role screen. This unexpected subset motivated a post-score
+check. Refit on role 1 only, excluding disputed sheets, contacts within
+2 ms with **any other series** on either endpoint and duplicate credits
+on S01 (both views of equal counts of four or more clicks, label 1
+on different tags on that date with every gap within 2 ms). Discard
+intervals without bridging. Retain the whole preceding annotated history
+for estimating pace and context. This retrospective screen cannot be
+used at issue. Report both panels, with a second later fit omitting
+March 2. Compare a stronger rival as well, adding one variable per
+age band counting newly recognized entries regardless of their
+original onset ages. Does adding the original bands on top help?
+Use the same penalty. This diagnostic cannot rescue a primary failure.
