@@ -1,6 +1,6 @@
-"""S07J per-clip evidence (PLAN.md 'Evidence per clip' and artefact checks 1-5).
+"""Per-clip evidence (PLAN.md 'Evidence per clip' and artefact checks 1-5).
 
-usage: python -I score.py S07_DIR DominicaCodas.csv S19A.csv IDS2_clip_source_map.csv IDS2_join_chain.csv OUT.csv
+usage: python3 -I score.py D OUT_DIR      (writes OUT_DIR/score.csv; 3 processes)
 Detector frozen by tune.py: k=15, rel=0.05, sep=5 ms, tol=2 ms, 0.5 ms smoothing.
 Output: one row per mapped clip with locators and aggregate scores only.
 """
@@ -13,10 +13,9 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from s07j_common import (PAD, block, clip_detections, inventory, load_dc, load_map,
-                         match_counts, pattern)
+from common import (PAD, block, clip_detections, decoy_pool, inputs, inventory,
+                    load_dc, load_map, match_counts, pattern)
 
-PARAMS = dict(smooth_ms=0.5, k_mad=15, sep_ms=5, rel=0.05)
 TOL, WIN, STEP = 0.002, 0.005, 0.00025
 SCALES = (0.99, 1.0, 1.01)
 TEST_SCALES = (44100 / 48000, 48000 / 44100, 0.5, 2.0) + tuple(np.round(np.arange(0.97, 1.0301, 0.005), 3))
@@ -54,7 +53,7 @@ def free(dets, pred, dur, scales=SCALES):
 
 def one(args):
     c, path, row, decoys, neigh = args
-    fs, dur, ts, hs, live = clip_detections(path, PARAMS)
+    fs, dur, ts, hs, live = clip_detections(path)
     dets = [np.sort(t) for t in ts]
     n = row["n"]
     pj = pattern(row["ici"])
@@ -98,14 +97,12 @@ def one(args):
 
 
 def main():
-    S07, DCF, S19A, MAPF, CHAINF, OUT = sys.argv[1:7]
+    S07, DCF = inputs(sys.argv[1])
+    OUT = os.path.join(sys.argv[2], "score.csv")
     dc = load_dc(DCF)
     inv = inventory(S07)
-    jm = load_map(MAPF, CHAINF, S19A, dc)
-    byn = {}
-    for ln, r in dc.items():
-        if r["ok"]:
-            byn.setdefault(r["n"], []).append(ln)
+    jm = load_map()
+    byn = decoy_pool(dc)
     jobs = []
     for c in sorted(jm):
         row = dc[jm[c]]

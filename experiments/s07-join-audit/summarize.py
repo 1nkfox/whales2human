@@ -1,6 +1,6 @@
-"""S07J block summary under the frozen decision rule (PLAN.md).
+"""Block summary under the frozen decision rule (PLAN.md).
 
-usage: python -I summarize.py score.csv tune.csv > summary.txt
+usage: python3 -I summarize.py OUT_DIR > OUT_DIR/summary.txt   (reads score.csv, writes classes.csv)
 """
 import csv
 import os
@@ -11,9 +11,11 @@ from collections import defaultdict
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from s07j_common import wilson
+from common import ORDER, wilson
 
-rows = list(csv.DictReader(open(sys.argv[1])))
+OUT = sys.argv[1]
+with open(os.path.join(OUT, "score.csv"), newline="") as f:
+    rows = list(csv.DictReader(f))
 for r in rows:
     for k in ("f", "f_free", "q", "q_free", "rank", "dec_f_mean", "det_per_s"):
         r[k] = float(r[k])
@@ -31,7 +33,6 @@ for r in rows:
         r["cls"] = "unclear"
     r["nb"] = {int(k): (float(v) if v else None) for k, v in (x.split(":") for x in r["neigh"].split("|"))}
 
-ORDER = ["44.1k mono", "120k", "96k", "44.1k stereo", "48k"]
 by = defaultdict(list)
 for r in rows:
     by[r["block"]].append(r)
@@ -169,7 +170,7 @@ for b in ("48k", "44.1k stereo", "96k"):
               f"supported {sum(r['cls'] == 'supported' for r in rs)} contradicted {sum(r['cls'] == 'contradicted' for r in rs)} "
               f"unreadable {sum(r['cls'] == 'unreadable' for r in rs)} | f_free>=.8 {np.mean([r['f_free'] >= .8 for r in rs]):.2f} q_free {np.mean([r['q_free'] for r in rs]):.2f}")
 
-with open(os.path.join(os.path.dirname(sys.argv[1]), "classes.csv"), "w", newline="") as f:
+with open(os.path.join(OUT, "classes.csv"), "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["clip", "block", "line", "date", "cls", "f", "f_free", "q", "q_free"])
     for r in rows:

@@ -1,12 +1,14 @@
-"""S07J artefact check 3b: search each clip's joined row in the stitched audio of
-its exact-overlap group (identical PCM places all members on one time line), and
+"""Artefact check 3b: search each clip's joined row in the stitched audio of its
+exact-overlap group (identical PCM places all members on one time line), and
 report where the best free placement falls relative to the 0.5 s crop anchor.
 
-usage: python -I group_search.py S07_DIR DominicaCodas.csv S19A IDS2_map IDS2_chain overlaps.csv OUT.csv
+usage: python3 -I group_search.py D OUT_DIR   (reads OUT_DIR/overlaps.csv, writes
+       OUT_DIR/group_search.csv; 3 processes)
 """
 import csv
 import os
 import random
+import statistics as st
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -14,9 +16,9 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from s07j_common import PAD, block, clip_detections, inventory, load_dc, load_map, match_counts, pattern
+from common import (ORDER, PAD, block, clip_detections, decoy_pool, inputs, inventory, load_dc,
+                    load_map, match_counts, pattern)
 
-PARAMS = dict(smooth_ms=0.5, k_mad=15, sep_ms=5, rel=0.05)
 TOL, STEP, NDEC = 0.002, 0.00025, 20
 
 
@@ -41,7 +43,7 @@ def one(job):
     spans = []
     own = None
     for m, st in members:
-        fs, dur, ts, hs, live = clip_detections(f"{S07}/{m}.wav", PARAMS)
+        fs, dur, ts, hs, live = clip_detections(f"{S07}/{m}.wav")
         spans.append((st, st + dur))
         for ch, t in enumerate(ts):
             dets_ch[ch].append(t + st)
@@ -72,20 +74,21 @@ def one(job):
 
 
 def main():
-    S07, DCF, S19A, MAPF, CHAINF, OV, OUT = sys.argv[1:8]
+    S07, DCF = inputs(sys.argv[1])
+    OV = os.path.join(sys.argv[2], "overlaps.csv")
+    OUT = os.path.join(sys.argv[2], "group_search.csv")
     dc = load_dc(DCF)
     inv = inventory(S07)
-    jm = load_map(MAPF, CHAINF, S19A, dc)
+    jm = load_map()
     adj = defaultdict(list)
-    for p in csv.DictReader(open(OV)):
+    with open(OV, newline="") as f:
+        ovl = list(csv.DictReader(f))
+    for p in ovl:
         a, b, fs = int(p["a"]), int(p["b"]), int(p["fs"])
         d = (int(p["a0"]) - int(p["b0"])) / fs  # start_b - start_a
         adj[a].append((b, d))
         adj[b].append((a, -d))
-    byn = defaultdict(list)
-    for ln, r in dc.items():
-        if r["ok"]:
-            byn[r["n"]].append(ln)
+    byn = decoy_pool(dc)
     jobs = []
     for c in sorted(jm):
         row = dc[jm[c]]
@@ -112,7 +115,21 @@ def main():
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         w.writerows(res)
-    print("clips", len(res))
+    print("joined row searched in the stitched exact-overlap group (free placement)")
+    by = defaultdict(list)
+    for r in res:
+        by[r["block"]].append(r)
+    for b in ORDER:
+        rs = by[b]
+        grp = [r for r in rs if r["group_size"] > 1]
+        fc = [r for r in rs if r["f_clip_free"] >= 0.8]
+        fg = sum(r["f_group_free"] >= 0.8 for r in rs)
+        offs = [r["off_clip"] for r in fc if r["off_clip"] != ""]
+        print(f"{b:13s} clips {len(rs)}, in groups {len(grp)} (span median "
+              f"{st.median(r['group_span'] for r in grp) if grp else 0:.2f} s, max "
+              f"{max((r['group_span'] for r in grp), default=0):.2f} s) | clip f_free>=0.8 {len(fc)} | group {fg} "
+              f"(decoys {st.mean(r['q_group'] for r in rs):.3f}) | offsets within 5 ms of the 0.5 s anchor "
+              f"{sum(abs(o) <= 0.005 for o in offs)}/{len(offs)}, within 15 ms {sum(abs(o) <= 0.015 for o in offs)}")
 
 
 if __name__ == "__main__":

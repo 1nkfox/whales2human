@@ -1,26 +1,25 @@
-"""S07J detector tuning on positive-control clips only (PLAN.md, 'Detector').
+"""Detector tuning on positive-control clips only (PLAN.md, 'Detector').
 
-usage: python -I tune.py S07_DIR DominicaCodas.csv S19A.csv IDS2_clip_source_map.csv IDS2_join_chain.csv OUT.csv
+usage: python3 -I tune.py D OUT_DIR      (writes OUT_DIR/tune.csv)
 Tuning set = odd-numbered PC clips (44.1k mono, 120k); held-out = even PC clips.
 Objective per grid point = mean[joined row supported] - mean[decoy supported],
 supported = anchored f >= 0.8 (first click within 0.5 s +- 5 ms, scales 0.99/1/1.01).
 """
 import csv
 import itertools
+import os
 import random
 import sys
 
-import numpy as np
-import soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import (PAD, block, best_anchored, detect, envelopes, inputs, inventory,
+                    load_dc, load_map, pattern, read_wav)
 
-sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-from s07j_common import (PAD, block, best_anchored, detect, envelopes, inventory,
-                         load_dc, load_map, pattern)
-
-S07, DCF, S19A, MAPF, CHAINF, OUT = sys.argv[1:7]
+S07, DCF = inputs(sys.argv[1])
+OUT = os.path.join(sys.argv[2], "tune.csv")
 dc = load_dc(DCF)
 inv = inventory(S07)
-jm = load_map(MAPF, CHAINF, S19A, dc)
+jm = load_map()
 pcs = sorted(c for c in jm if block(c, inv) in ("44.1k mono", "120k") and dc[jm[c]]["ok"] and dc[jm[c]]["n"] >= 3)
 byn = {}
 for ln, r in dc.items():
@@ -35,7 +34,7 @@ for c in pcs:
     rng = random.Random(7 * 100000 + c)
     pool = [ln for ln in byn[row["n"]] if dc[ln]["date"] != row["date"]]
     dec = dc[rng.choice(pool)]
-    x, fs = sf.read(f"{S07}/{c}.wav", always_2d=True)
+    x, fs = read_wav(f"{S07}/{c}.wav")
     e = envelopes(x, fs, 0.5)
     half = "odd" if c % 2 else "even"
     pj, pd = pattern(row["ici"]), pattern(dec["ici"])

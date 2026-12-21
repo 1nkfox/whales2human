@@ -1,6 +1,7 @@
-"""S07J detection-free join check on exact-overlap pairs (PLAN.md artefact check 5).
+"""Detection-free join check on exact-overlap pairs (PLAN.md artefact check 5).
 
-usage: python -I overlap_check.py overlaps.csv DominicaCodas.csv S19A.csv IDS2_map IDS2_chain S07_DIR [zer0dot_join.csv]
+usage: python3 -I overlap_check.py D OUT_DIR [join.csv]   (reads OUT_DIR/overlaps.csv;
+       join.csv = Zer0dot's inferred links, S207R, compared as a second map)
 Two clips sharing identical PCM come from one recording, so under a correct join
 their rows must share a date, and the clip that starts later in the recording
 (shared run later in the first clip) should map to the later row.
@@ -10,25 +11,28 @@ recording (inferred from DC order).
 """
 import csv
 import os
+import random
 import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from s07j_common import block, inventory, load_dc, load_map
+from common import block, check_zer0dot, inputs, inventory, load_dc, load_map
 
-OV, DCF, S19A, MAPF, CHAINF, S07 = sys.argv[1:7]
-ZJ = sys.argv[7] if len(sys.argv) > 7 else None
+S07, DCF = inputs(sys.argv[1])
+OV = os.path.join(sys.argv[2], "overlaps.csv")
+ZJ = sys.argv[3] if len(sys.argv) > 3 else None
 dc = load_dc(DCF)
 inv = inventory(S07)
-jm = load_map(MAPF, CHAINF, S19A, dc)
-maps = {"S07J/IDS2/R2": jm}
+jm = load_map()
+maps = {"map under test": jm}
 if ZJ:
-    z = {}
+    check_zer0dot(ZJ)
+    line_of = {r["num"]: ln for ln, r in dc.items()}  # Zer0dot codaNUM = codaNUM2018
     with open(ZJ, newline="") as f:
-        for r in csv.DictReader(f):
-            z[int(r["clip"])] = int(r["codaNUM"]) + 1  # codaNUM2018 k sits on file line k+1
+        z = {int(r["clip"]): line_of[r["codaNUM"]] for r in csv.DictReader(f)}
     maps["Zer0dot"] = z
-pairs = list(csv.DictReader(open(OV)))
+with open(OV, newline="") as f:
+    pairs = list(csv.DictReader(f))
 for name, m in maps.items():
     stats = defaultdict(Counter)
     gaps = defaultdict(list)
@@ -66,7 +70,6 @@ for name, m in maps.items():
 
 # Null for 'same date': replace one member of each pair by the clip at the same
 # clip-number distance on a random side (same block), 1,000 draws, seed 3.
-import random
 print("== same-date null (map under test)")
 rng = random.Random(3)
 for blk in ("44.1k mono", "44.1k stereo", "48k", "96k"):

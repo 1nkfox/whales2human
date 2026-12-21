@@ -1,16 +1,25 @@
-"""S07J Phase 3: which W04 'historical' (DC 2005-2012) sharp openings sit on S07
-clips, in which block, and what the S07J score says there. Own implementation of
-the W04 selection rule (discoveries/fourth-click.md); counts by date are compared
-with experiments/fourth-by-day.csv. Prints locators and block-level labels only.
-usage: python -I w04_hist.py DominicaCodas.csv classes.csv fourth-by-day.csv
+"""Impact on W04: which 'historical' (DominicaCodas 2005-2012) sharp openings sit on
+S07 clips, in which block, and what the frozen per-clip class says there. Own
+implementation of the W04 selection rule (discoveries/fourth-click.md); counts by
+date are compared with experiments/fourth-by-day.csv. Prints locators and classes only.
+
+usage: python3 -I w04_rows.py D OUT_DIR   (reads OUT_DIR/classes.csv from summarize.py)
 """
-import csv, os, sys
+import csv
+import os
+import sys
 from collections import Counter, defaultdict
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from s07j_common import load_dc
-dc = load_dc(sys.argv[1])
-cls = {int(r["line"]): r for r in csv.DictReader(open(sys.argv[2]))}
-ref = {r["date"]: r for r in csv.DictReader(open(sys.argv[3])) if r["source"] == "historical"}
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from common import inputs, load_dc
+
+_, DCF = inputs(sys.argv[1])
+dc = load_dc(DCF)
+with open(os.path.join(sys.argv[2], "classes.csv"), newline="") as f:
+    cls = {int(r["line"]): r for r in csv.DictReader(f)}
+with open(os.path.join(HERE, "..", "fourth-by-day.csv"), newline="") as f:
+    ref = {r["date"]: r for r in csv.DictReader(f) if r["source"] == "historical"}
 cnt = defaultdict(Counter)
 sharp_rows = []
 for ln, r in dc.items():
@@ -41,5 +50,6 @@ for ln in sharp_rows:
     c = cls.get(ln)
     blk = c["block"] if c else "not in S07"
     tot[blk] += 1
-    print(f"sharp DC line {ln} {dc[ln]['date']} n>=7:{dc[ln]['n'] >= 7} -> {blk}" + (f" clip {c['clip']} S07J class {c['cls']} (f {c['f']}, f_free {c['f_free']})" if c else ""))
+    print(f"sharp DC line {ln} {dc[ln]['date']} n>=7:{dc[ln]['n'] >= 7} -> {blk}"
+          + (f" clip {c['clip']} class {c['cls']} (f {c['f']}, f_free {c['f_free']})" if c else ""))
 print("sharp cases by S07 block:", dict(tot))

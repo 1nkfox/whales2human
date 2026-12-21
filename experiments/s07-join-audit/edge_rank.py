@@ -1,26 +1,27 @@
-"""S07J artefact check 3c (exploratory, threshold-free crop-edge test, added after
-the Phase 1 outcome): is the envelope at the inferred crop edges (0.5 s and
-end - 0.5 s, max within +-5 ms) higher than at 36 displaced positions (+-25..450 ms)?
-A weak coda hidden by a loud click elsewhere would still rank high here.
+"""Artefact check 3c (exploratory, threshold-free crop-edge test, added after the
+frozen outcome): is the envelope at the inferred crop edges (0.5 s and end - 0.5 s,
+maximum within +-5 ms) higher than at 36 displaced positions (+-25..450 ms)?
+It uses no table row, so a faint coda hidden by a loud click elsewhere still ranks
+high. Clips are labelled by block if the map gives them a row with >= 3 clicks
+(the scored set), otherwise "unjoined <rate> Hz x<channels>".
 
-usage: python -I edge_rank.py S07_DIR OUT.csv
+usage: python3 -I edge_rank.py D OUT_DIR      (writes OUT_DIR/edge_rank.csv; 3 processes)
 """
 import csv
 import os
 import sys
+from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from s07j_common import PAD, envelopes
-
-S07, OUT = sys.argv[1:3]
+from common import ORDER, PAD, block, envelopes, inputs, inventory, load_dc, load_map, read_wav, wilson
 
 
-def one(c):
-    x, fs = sf.read(f"{S07}/{c}.wav", always_2d=True)
+def one(path):
+    c = int(os.path.basename(path)[:-4])
+    x, fs = read_wav(path)
     e = envelopes(x, fs, 0.5).max(axis=1)
     dur = len(e) / fs
     w = int(0.005 * fs)
@@ -37,16 +38,37 @@ def one(c):
         dv = [v(t0 + o) for o in disp if 0.0 <= t0 + o <= dur]
         dv = [u for u in dv if u == u]
         out[name + "_rank"] = round((sum(u < ev for u in dv) + 0.5 * sum(u == ev for u in dv)) / len(dv), 4)
-        out[name + "_db"] = round(10 * np.log10(ev), 2)
+        with np.errstate(divide="ignore"):  # a silent edge window gives -inf
+            out[name + "_db"] = round(10 * np.log10(ev), 2)
     return out
 
 
-if __name__ == "__main__":
-    clips = list(range(1, 1502))
+def main():
+    S07, DCF = inputs(sys.argv[1])
+    out_csv = os.path.join(sys.argv[2], "edge_rank.csv")
     with ProcessPoolExecutor(max_workers=3) as ex:
-        res = list(ex.map(one, clips, chunksize=16))
-    with open(OUT, "w", newline="") as f:
+        res = list(ex.map(one, [os.path.join(S07, f"{c}.wav") for c in range(1, 1502)], chunksize=16))
+    with open(out_csv, "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(res[0]))
         wr.writeheader()
         wr.writerows(res)
-    print("clips", len(res))
+    dc, inv, jm = load_dc(DCF), inventory(S07), load_map()
+    by = defaultdict(list)
+    for r in res:
+        c = r["clip"]
+        row = dc[jm[c]] if c in jm else None
+        lab = block(c, inv) if row and row["ok"] and row["n"] >= 3 else f"unjoined {r['fs']} Hz x{r['ch']}"
+        by[lab].append(r)
+    print("crop-edge rank: share of clips whose edge beats >= 90% of displaced positions (chance 0.10 / 0.10 / 0.01)")
+    for b in ORDER + sorted(k for k in by if k not in ORDER):
+        rs = by[b]
+        s = [r["start_rank"] for r in rs]
+        e = [r["end_rank"] for r in rs]
+        k = sum(v >= 0.9 for v in s)
+        lo, hi = wilson(k, len(s))
+        print(f"{b:22s} clips {len(rs):4d} | start {k:4d} = {k / len(s):.3f} [{lo:.3f}, {hi:.3f}] | "
+              f"end {sum(v >= 0.9 for v in e) / len(e):.3f} | both {sum(a >= 0.9 and z >= 0.9 for a, z in zip(s, e)) / len(s):.3f}")
+
+
+if __name__ == "__main__":
+    main()

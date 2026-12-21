@@ -1,6 +1,6 @@
-"""S07J own exact-overlap finder (PLAN.md artefact checks 3 and 5).
+"""Exact-overlap finder (PLAN.md artefact checks 3 and 5).
 
-usage: python -I overlap.py S07_DIR OUT.csv
+usage: python3 -I overlap.py D OUT_DIR      (writes OUT_DIR/overlaps.csv)
 Pairs of clips with the same rate and channel count that share >= 50 ms of
 identical multichannel PCM (>= 16 distinct channel-1 values in the run).
 Candidates come from 16-frame keys around the 300 strongest strict channel-1
@@ -14,17 +14,19 @@ from collections import defaultdict
 from functools import lru_cache
 
 import numpy as np
-import soundfile as sf
 from scipy.ndimage import maximum_filter1d
 
-S07, OUT = sys.argv[1:3]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import inputs, inventory, read_pcm
+
+S07, _ = inputs(sys.argv[1])
+OUT = os.path.join(sys.argv[2], "overlaps.csv")
 NPK, HALF = 300, 8
 
 
 @lru_cache(maxsize=64)
 def pcm(c):
-    x, fs = sf.read(f"{S07}/{c}.wav", dtype="int16", always_2d=True)
-    return x, fs
+    return read_pcm(f"{S07}/{c}.wav")
 
 
 def keys(c):
@@ -73,11 +75,10 @@ def run(a, b, ia, ib):
 
 
 def main():
-    clips = sorted(int(n[:-4]) for n in os.listdir(S07) if n.endswith(".wav") and n[:-4].isdigit())
+    inv = inventory(S07)
     groups = defaultdict(list)
-    for c in clips:
-        info = sf.info(f"{S07}/{c}.wav")
-        groups[(info.samplerate, info.channels)].append(c)
+    for c in sorted(inv):
+        groups[inv[c][:2]].append(c)
     out = []
     for fmt, cs in groups.items():
         index = defaultdict(list)
