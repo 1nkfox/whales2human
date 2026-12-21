@@ -153,3 +153,26 @@ would break the interpretation. Shared earlier rhythms remain possible.
 The decisive next data are continuous synchronized recordings with A's
 source verified and the same waveform measured on B before the return,
 including periods with no subsequent mark.
+
+## Does another position table change the two open cases?
+
+[Planned after the nine-hit check](https://github.com/weals-theater/whales2human/commit/3cd6a3d5095f69c42a246069e521f7cd39fa6439).
+[@vezmenov checked agreement between releases](https://github.com/DenisSergeevitch/whales2human/pull/385#issuecomment-7895524065).
+We instead replaced the train positions on device b with minute positions
+from [Isojunno's S148M](../../SOURCES.md#s148m-norwegian-minute-records)
+and repeated the travel calculation. We found 739/743 complete minutes
+on 182b and 806/830 on 186b. There were none on 182a or 186a, so we
+kept S299R on device a. The lowercase device suffix stays fixed when
+caller and recipient swap.
+
+Allow another 60 s of motion on the minute side for uncertainty about
+when in a bin the position applies. Each hit has ten minute estimates
+within ±300 s. All nine pass the within-tag consistency checks. **The
+same seven returns are excluded.** For 3671239 and 3672677 the largest
+excesses are −366 and −828 m. Treating the minute location as exact at
+bin start instead gives +234 and −228 m. That would exclude an eighth,
+but the timing assumption decides the change. Keep both cases open.
+
+Independent code reproduced all 18 excesses within 0.000001 m. Both
+releases may share tracks. Agreement tests sensitivity to representation
+on one device and gives no independent error bound for either whale.

@@ -4257,3 +4257,19 @@ Seven of nine have a positive excess with all nearby positions.
 Omit --details to suppress individual cases. Each case lists clock
 (0 recording, 1 alternate), B device, B row ID, flag, target and
 available margins in metres. An absent margin means abstention.
+
+For the separate [minute-position sensitivity](overdue_minutes.py),
+retain both original files and add [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+With Python 3.14.6 run the following from the repository root.
+
+```sh
+mkdir -p "$D/S148M"
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/S148M/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/minute-env"
+"$D/minute-env/bin/python" -m pip install rdata==1.1.0 xarray==2026.12.0 pandas==3.1.2 numpy==2.5.5
+"$D/minute-env/bin/python" -IB experiments/overdue_minutes.py "$D"
+```
+
+The script verifies the S148M hash. Expect seven positive margins with
+the extra minute and eight without. Row 3671239 switches from −366 to
++234 m. Positions stay local. No manual matching.
