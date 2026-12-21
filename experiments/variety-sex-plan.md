@@ -318,3 +318,27 @@ the same fixed and variety steps, also restricted to turns that had
 such a prior B. Check date sensitivity. This cannot supply missing
 motion or rule out a response already in progress. No new decision
 threshold or change to any primary test.
+
+[Matched-size check](https://github.com/Waland2/whales2human/commit/703448f21f7174d88bfe7ef9f52b17290b4e0c6e)
+gave 14/14 and 18/18 overlapping April windows above .5. Removing
+one section took Fruit Salad below the cutoff (.467). Soursop stayed
+above it. A dialogue-first recount and independent subset enumeration
+agreed. Using recent B pace where possible (6/42 and 1/5) gave
+history .067437 vs variety .142415 on the original turns and .007497
+vs .126874 on J. The checker matched the new probabilities and all
+original scores were unchanged. [Verdict and missing comparison](../theories/failed/variety-sex.md#same-caller-different-recipients).
+No further sex contrast with a common identified recipient of
+age-matched callers is available in this panel.
+
+## Credit sensitivity on the shared 2009 recording
+
+The recording containing key 43 actually spans keys 42–71. I checked
+the remaining three anonymous rows. All 30 calls fall in just two
+types and each identified whale was credited exclusively with one.
+How many assigned calls would have to be wrong to put either or both
+animals above .5 in 2009? As a post hoc bound, let any call go to the
+mother, the daughter or neither. Keep types and ≥10 calls per whale
+fixed as requirements. Count a change or deletion of a published ID
+as one error and place anonymous calls freely. Minimize errors over
+all allocations by type. Also give the largest D with no credit errors.
+This is a sensitivity on available calls, not an attribution model.
