@@ -110,3 +110,24 @@ counts, decisions, misses, denominators and controls. Freeze code before
 scoring, recount from source independently and preserve any revisions.
 No further fitting on these results. Next seek new synchronized encounters
 with two known returners and separately localized calls.
+
+### Implementation decisions before scoring
+
+The training view 061b has 838 rows with a truncated REC. Follow
+[#366](../theories/failed/local-turn.md) and recover each such REC from
+[S01](../SOURCES.md#s01-dominica-dialogues) sperm-whale-dialogues.csv,
+unique section within 0.1 ms. That CSV contributes no targets. Use
+the S19A seconds directly, including [133a](../theories/failed/recipient-pace.md#may-12-clock-check).
+Use integer nanoseconds throughout. For the historical veto check all
+eligible named fives before type selection. In each type, synchronize
+permutations across recordings with identical retained rosters on the
+same day in the same unit. Use the smallest key among the pair for ties.
+The three-pair floor means distinct unordered pairs.
+
+Score single marks without needing a next start. Exclude cue collisions,
+echo candidates and release failures there too. For turns use separate
+last-role indicators, recencies at A onset, and decision-time depth
+and trailing change. Keep earlier and later scores separate and report
+the combined equal-date summary as specified. Challenge any turn gain
+with the best common nonnegative multiplier in hindsight (diagnostic
+only). Also enumerate the historical null if small enough.
