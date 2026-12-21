@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## One start per positive minute
+
+[T-742 plan](buzz-cap-plan.md) · [Report](../theories/failed/buzz-cap.md).
+Download the [S160W table](../SOURCES.md#s160w-norway-2019-paired-tags)
+outside the checkout. [S164F](../SOURCES.md#s164f-double-deployments)
+documents tag assignment. Both scripts verify SHA-256. Tested with
+Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2 and rdata
+1.1.0. POSIXct warnings leave numeric timestamps.
+
+```sh
+python3 -IB experiments/buzz_cap.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/buzz_cap_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect zero required double bins and zero flips on 248, 33 required
+double bins and 33 flips on 250. The latter has 166 positive runs,
+33 odd. The independent program checks both optima and the 383
+minimum common starts under the exact-label assumption.
