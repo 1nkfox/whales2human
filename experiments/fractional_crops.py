@@ -125,7 +125,57 @@ def search(kind, key, rows, audio, details):
     return passed, guard and best[-1]-crop <= 4, crop
 
 
-def main(root, details):
+def continuous(name, rows, audio):
+    """Maximize the weaker fraction, ignoring all guards except counts and coverage."""
+    signal, peaks, win = audio
+    # One sample = 62,500 ticks at 6 GHz. Every possible change is at an
+    # even tick, so the next tick also represents the open interval to its right.
+    step, margin = 62500, 252*MS*6
+    ts = np.array([r[0] for r in rows])
+    parity = ts//S % 2
+    left, right = ts*6-len(win)*step+margin+1, ts*6-margin+1  # [left, right)
+    if name == "CETI23-225":
+        left = np.maximum(left, 19980*MS*6)
+        right = np.minimum(right, 20020*MS*6+1)
+
+    # In crop coordinates, a run of center wins at samples k..l starts
+    # at the upper rounding boundary of l and ends at the lower one of k.
+    k, l = np.flatnonzero(np.diff(win)).reshape(-1, 2).T
+    k = k+1
+    start = -l*step-step//2 + l%2
+    stop = -k*step+step//2 + (1-k%2)
+    segments = [[] for _ in range(4)]
+    for t, side, a, b in zip(ts, parity, left, right):
+        if a >= b:
+            continue
+        segments[side].append(np.array([[a, b]]))
+        x, y = np.maximum(a, 6*t+start), np.minimum(b, 6*t+stop)
+        use = x < y
+        segments[side+2].append(np.column_stack((x[use], y[use])))
+
+    # Counts at each change. Count starts at or before d minus ends at
+    # or before d, processing all coincident changes together.
+    spans = [np.concatenate(part) for part in segments]
+    offsets = np.unique(np.concatenate(spans))
+    def active(bounds):
+        a, b = np.sort(bounds, axis=0).T
+        return a.searchsorted(offsets, side="right") - b.searchsorted(offsets, side="right")
+    n, m, h, j = map(active, spans)
+    keep = np.flatnonzero((n >= 10) & (m >= 10))
+    i = keep[np.minimum(h[keep]/n[keep], j[keep]/m[keep]).argmax()]
+    d = offsets[i]
+    # Direct recount from windows at the maximizing witness.
+    pos = ts*6-d
+    take = (pos >= margin) & (pos+margin < len(win)*step)
+    q, r = divmod(pos[take], step)
+    mid = q + ((2*r > step) | ((2*r == step) & (q%2 == 1)))
+    counts = summarize(signal, peaks, mid, parity[take], d)[2]
+    assert counts[:2] == (f"{h[i]}/{n[i]}", f"{j[i]}/{m[i]}")
+    print("continuous", name, "ticks", d, "wins", *counts[:2],
+          "at-least-half", int(2*h[i] >= n[i] and 2*j[i] >= m[i]))
+
+
+def main(root, details, bounds):
     data = {}
     for split in ("dev", "reserve"):
         for (day, name, sheet), marks in original["first_clicks"](root, split).items():
@@ -147,6 +197,8 @@ def main(root, details):
         ok, _, shift = search("plant", key, planted, audio, False)
         if ok and abs(shift-31371) <= 2:
             recovered.append(name)
+        if bounds:
+            continuous(name, rows, audio)
         del audio
     ok, _, d = matches["CETI23-225"]
     control = ok and abs(d-20000) <= 2
@@ -162,5 +214,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--continuous", action="store_true")
     args = parser.parse_args()
-    main(args.root, args.details)
+    main(args.root, args.details, args.continuous)
