@@ -1,0 +1,549 @@
+"""Does the tag wearer click more slowly when it starts a coda into another whale's clicking?
+
+Implements experiments/overlap-tempo-plan.md. Standard library only:
+
+    python3 -I experiments/overlap_tempo.py "$D" [--test] [--cases FILE]
+    python3 -I experiments/overlap_tempo.py --test
+
+D holds S01/DominicaCodas.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv,
+checked against experiments/overlap-tempo.sha256.
+"""
+import argparse
+import bisect
+import csv
+import hashlib
+import math
+import random
+import sys
+from collections import Counter, defaultdict
+from fractions import Fraction
+from pathlib import Path
+
+S19A = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
+S01 = "S01/DominicaCodas.csv"
+SEED = 20261221
+TOL = Fraction(2, 1000)          # duplicate rule: every gap within 2 ms
+CUE_W = Fraction(1, 2)           # cue window [t0 - 1/2, t0]
+PL_LO, PL_HI = Fraction(7, 2), Fraction(3)   # placebo [t0 - 7/2, t0 - 3]
+BASE_W = Fraction(60)            # own baseline must end in [t0 - 60, t0]
+SHUFFLES, BOOT, POWER_REPS, POWER_SHUF = 10000, 2000, 20, 500
+EFFECT = math.log(1.05)
+REASONS = ("target end unknown", "too few clicks", "duplicate in target",
+           "wearer already calling", "no recent own baseline", "cue unknown",
+           "duplicate in history", "retained")
+
+
+# ---------------------------------------------------------------- inputs
+
+def manifest():
+    out = {}
+    for line in Path(__file__).with_name("overlap-tempo.sha256").read_text().splitlines():
+        if line.strip():
+            h, name = line.split()
+            out[name] = h
+    return out
+
+
+def checked(root, name, hashes):
+    path = root / name
+    with path.open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != hashes[name]:
+            raise ValueError(f"Unexpected input: {name}")
+    return path
+
+
+def iso(s):
+    d, m, y = s.strip().replace("/", "-").split("-")
+    return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
+
+
+def make_row(line, tag, n, gap_strings, start, focal, date=None):
+    """One coda. `clicks` holds the click times that are known: the onset
+    and the stored gaps up to the first non-positive one. `end` is the
+    last click only if every click is known (n <= 40, all gaps > 0)."""
+    gaps = [Fraction(g) for g in gap_strings[:min(n - 1, 40)]]
+    start = Fraction(start)
+    clicks = [start]
+    for g in gaps:
+        if g <= 0:
+            break
+        clicks.append(clicks[-1] + g)
+    known = n <= 40 and len(clicks) == n
+    return dict(line=line, tag=tag, n=n, gaps=gaps, start=start,
+                clicks=clicks, end=clicks[-1] if known else None,
+                focal=focal, date=date)
+
+
+def load(root, hashes):
+    dates = {}
+    with checked(root, S01, hashes).open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            dates[r["codaNUM2018"]] = iso(r["Date"])
+    rows = []
+    with checked(root, S19A, hashes).open(encoding="utf-8-sig", newline="") as f:
+        for line, r in enumerate(csv.DictReader(f), 2):
+            n = int(r["nClicks"])
+            focal = {"1.0": 1, "0.0": 0}.get(r["Focal"].strip())
+            rows.append(make_row(line, r["Tag"], n,
+                                 [r[f"ICI{j}"] for j in range(1, 41)],
+                                 r["TsTo"], focal, dates.get(r["codaNUM2018"])))
+    tagdate = {}
+    for t in sorted({r["tag"] for r in rows}):
+        c = Counter(r["date"] for r in rows if r["tag"] == t and r["date"])
+        tagdate[t] = c.most_common(1)[0][0] if c else None
+    for r in rows:
+        r["tdate"] = tagdate[r["tag"]]
+    return rows, tagdate
+
+
+def flag_duplicates(rows):
+    """A wearer row matched (same click count, every stored gap within
+    2 ms) on another tag of the same date flags both rows."""
+    by_date = defaultdict(list)
+    for r in rows:
+        if r["tdate"]:
+            by_date[r["tdate"]].append(r)
+    flagged = set()
+    for group in by_date.values():
+        for a in group:
+            if a["focal"] != 1:
+                continue
+            for b in group:
+                if b["tag"] == a["tag"] or b["n"] != a["n"] or len(b["gaps"]) != len(a["gaps"]):
+                    continue
+                if all(abs(x - y) <= TOL for x, y in zip(a["gaps"], b["gaps"])):
+                    flagged.add(a["line"])
+                    flagged.add(b["line"])
+    return flagged
+
+
+# ---------------------------------------------------------------- selection
+
+class Tag(list):
+    def __init__(self, rows):
+        super().__init__(sorted(rows, key=lambda r: (r["start"], r["line"])))
+        self.starts = [r["start"] for r in self]
+
+    def started(self, lo, hi):
+        """Rows with lo <= start < hi."""
+        return self[bisect.bisect_left(self.starts, lo):bisect.bisect_left(self.starts, hi)]
+
+
+def has_click(r, lo, hi):
+    return any(lo <= k <= hi for k in r["clicks"])
+
+
+def window_state(tag, t0, lo, hi, before):
+    """1 if a non-wearer row that started before `before` has a known
+    click in [lo, hi]; 0 if none and nothing unknown could still fall
+    there; None if an unknown-end row could. Uses rows started before
+    `before` <= t0 only, and their clicks up to `hi` <= t0."""
+    state, unknown = 0, False
+    for r in tag.started(t0 - BASE_W, before):
+        if r["focal"] != 0:
+            continue
+        if has_click(r, lo, hi):
+            state = 1
+        elif r["end"] is None and r["clicks"][-1] < hi:
+            unknown = True
+    if state == 1:
+        return 1
+    return None if unknown else 0
+
+
+def evaluate(x, tag, flagged):
+    """(reason, None) or ("retained", case dict) for one wearer row."""
+    if x["end"] is None:
+        return "target end unknown", None
+    if x["n"] < 3:
+        return "too few clicks", None
+    if x["line"] in flagged:
+        return "duplicate in target", None
+    t0 = x["start"]
+    earlier = [r for r in tag.started(t0 - BASE_W, t0) if r is not x]
+    for w in earlier:
+        if w["focal"] == 1 and (w["end"] is None or w["end"] > t0):
+            return "wearer already calling", None
+    base = [w for w in earlier if w["focal"] == 1 and w["n"] == x["n"] and
+            w["end"] is not None and t0 - BASE_W <= w["end"] <= t0]
+    if not base:
+        return "no recent own baseline", None
+    b = max(base, key=lambda w: (w["end"], w["start"], w["line"]))
+    cue = window_state(tag, t0, t0 - CUE_W, t0, t0)
+    plac = window_state(tag, t0, t0 - PL_LO, t0 - PL_HI, t0 - PL_HI)
+    if cue is None or plac is None:
+        return "cue unknown", None
+    hist = {b["line"]}
+    hist |= {r["line"] for r in tag.started(b["start"], t0)}
+    hist |= {r["line"] for r in tag.started(t0 - BASE_W, t0) if has_click(r, t0 - PL_LO, t0)}
+    if hist & flagged:
+        return "duplicate in history", None
+    mt = sum(x["gaps"], Fraction(0)) / (x["n"] - 1)
+    mb = sum(b["gaps"], Fraction(0)) / (b["n"] - 1)
+    inside = any(r["focal"] == 0 and has_click(r, t0 + Fraction(1, 10**9), x["end"])
+                 for r in tag.started(t0 - BASE_W, x["end"] + Fraction(1, 10**9)))
+    return "retained", dict(tag=x["tag"], line=x["line"], date=x.get("tdate"), n=x["n"],
+                            cue=cue, plac=plac, y=math.log(mt) - math.log(mb),
+                            base_line=b["line"], inside=inside)
+
+
+def select(rows, flagged):
+    tags = defaultdict(list)
+    for r in rows:
+        tags[r["tag"]].append(r)
+    tags = {t: Tag(v) for t, v in tags.items()}
+    table = defaultdict(Counter)
+    cases = []
+    for t in sorted(tags):
+        for x in tags[t]:
+            if x["focal"] != 1:
+                continue
+            reason, case = evaluate(x, tags[t], flagged)
+            table[t][reason] += 1
+            if case:
+                cases.append(case)
+    return table, cases
+
+
+# ---------------------------------------------------------------- models
+
+def solve(A, v):
+    """Gaussian elimination with partial pivoting; None if singular."""
+    k = len(v)
+    M = [list(A[i]) + [v[i]] for i in range(k)]
+    for c in range(k):
+        p = max(range(c, k), key=lambda i: abs(M[i][c]))
+        if abs(M[p][c]) < 1e-12:
+            return None
+        M[c], M[p] = M[p], M[c]
+        for i in range(k):
+            if i != c:
+                f = M[i][c] / M[c][c]
+                M[i] = [a - f * bb for a, bb in zip(M[i], M[c])]
+    return [M[i][k] / M[i][i] for i in range(k)]
+
+
+def design(c, cols):
+    return [1.0] + [float(c[k]) for k in cols]
+
+
+def fit(cases, ys, cols):
+    k = len(cols) + 1
+    A = [[0.0] * k for _ in range(k)]
+    v = [0.0] * k
+    for c, y in zip(cases, ys):
+        x = design(c, cols)
+        for i in range(k):
+            v[i] += x[i] * y
+            for j in range(k):
+                A[i][j] += x[i] * x[j]
+    return solve(A, v)
+
+
+MODELS = {"M0": (), "M1": ("cue",), "Mp": ("plac",), "M2": ("plac", "cue")}
+
+
+def lodo(cases, ys):
+    """Held-out squared errors per model and per-fold cue coefficients."""
+    dates = sorted({c["date"] for c in cases})
+    err = {m: [0.0] * len(cases) for m in MODELS}
+    fold_b = {}
+    for d in dates:
+        tr = [i for i, c in enumerate(cases) if c["date"] != d]
+        te = [i for i, c in enumerate(cases) if c["date"] == d]
+        for m, cols in MODELS.items():
+            w = fit([cases[i] for i in tr], [ys[i] for i in tr], cols)
+            for i in te:
+                if w is None:
+                    err[m][i] = float("nan")
+                else:
+                    pred = sum(a * b for a, b in zip(w, design(cases[i], cols)))
+                    err[m][i] = (ys[i] - pred) ** 2
+            if m == "M1":
+                fold_b[d] = None if w is None else w[1]
+    return dates, err, fold_b
+
+
+def mean(v):
+    return sum(v) / len(v) if v else float("nan")
+
+
+def delta(cases, ys, cue=None):
+    cue = cue or [c["cue"] for c in cases]
+    a = [y for y, q in zip(ys, cue) if q == 1]
+    b = [y for y, q in zip(ys, cue) if q == 0]
+    return mean(a) - mean(b)
+
+
+def permutation_p(cases, ys, shuffles, rng):
+    if shuffles <= 0:
+        return None
+    obs = delta(cases, ys)
+    by_tag = defaultdict(list)
+    for i, c in enumerate(cases):
+        by_tag[c["tag"]].append(i)
+    cue = [c["cue"] for c in cases]
+    hits = 0
+    for _ in range(shuffles):
+        perm = list(cue)
+        for idx in by_tag.values():
+            vals = [cue[i] for i in idx]
+            rng.shuffle(vals)
+            for i, v in zip(idx, vals):
+                perm[i] = v
+        if delta(cases, ys, perm) >= obs - 1e-15:
+            hits += 1
+    return (1 + hits) / (1 + shuffles)
+
+
+def gates(cases, ys, shuffles, rng, report=None):
+    dates, err, fold_b = lodo(cases, ys)
+    w1 = fit(cases, ys, MODELS["M1"])
+    w2 = fit(cases, ys, MODELS["M2"])
+    b_all = None if w1 is None else w1[1]
+    mse = {m: mean(e) for m, e in err.items()}
+    g1 = b_all is not None and b_all > 0 and all(b is not None and b > 0 for b in fold_b.values())
+    gain1 = mse["M0"] - mse["M1"]
+    per = {}
+    for d in dates:
+        idx = [i for i, c in enumerate(cases) if c["date"] == d]
+        ncue = sum(cases[i]["cue"] for i in idx)
+        per[d] = (len(idx), ncue, mean([err["M0"][i] for i in idx]) - mean([err["M1"][i] for i in idx]))
+    elig = [d for d in dates if per[d][1] >= 3]
+    wins = sum(per[d][2] > 0 for d in elig)
+    g2 = gain1 > 0 and len(elig) > 0 and wins * 2 >= len(elig)
+    p = permutation_p(cases, ys, shuffles, rng)
+    g3 = p is not None and p <= 0.05
+    gain2 = mse["Mp"] - mse["M2"]
+    b2 = None if w2 is None else w2[2]
+    g4 = gain2 > 0 and b2 is not None and b2 > 0
+    cue_by_tag = Counter(c["tag"] for c in cases if c["cue"] == 1)
+    dom = max(sorted(cue_by_tag), key=lambda t: cue_by_tag[t]) if cue_by_tag else None
+    dom_date = next(c["date"] for c in cases if c["tag"] == dom) if dom else None
+    keep = [i for i, c in enumerate(cases) if c["date"] != dom_date]
+    rc, ry = [cases[i] for i in keep], [ys[i] for i in keep]
+    if len({c["date"] for c in rc}) >= 2:
+        _, err5, _ = lodo(rc, ry)
+        gain5 = mean(err5["M0"]) - mean(err5["M1"])
+        w5 = fit(rc, ry, MODELS["M1"])
+        b5 = None if w5 is None else w5[1]
+    else:
+        gain5, b5 = float("nan"), None
+    g5 = gain5 > 0 and b5 is not None and b5 > 0
+    res = dict(G1=g1, G2=g2, G3=g3, G4=g4, G5=g5, b_all=b_all, fold_b=fold_b,
+               mse=mse, gain1=gain1, gain2=gain2, b2=b2, per=per, elig=elig, wins=wins,
+               p=p, delta=delta(cases, ys), dom=dom, dom_date=dom_date,
+               dom_cues=cue_by_tag.get(dom, 0), gain5=gain5, b5=b5)
+    res["supported"] = all(res[g] for g in ("G1", "G2", "G3", "G4", "G5"))
+    return res
+
+
+def shuffled_within_tag(cases, ys, rng):
+    out = list(ys)
+    by_tag = defaultdict(list)
+    for i, c in enumerate(cases):
+        by_tag[c["tag"]].append(i)
+    for idx in by_tag.values():
+        vals = [ys[i] for i in idx]
+        rng.shuffle(vals)
+        for i, v in zip(idx, vals):
+            out[i] = v
+    return out
+
+
+def power(cases, ys, sign, rng):
+    passes = supported = 0
+    for _ in range(POWER_REPS):
+        syn = shuffled_within_tag(cases, ys, rng)
+        syn = [y + sign * EFFECT * c["cue"] for y, c in zip(syn, cases)]
+        g = gates(cases, syn, POWER_SHUF, rng)
+        passes += g["G1"] and g["G2"] and g["G3"] and g["G5"]
+        supported += g["supported"]
+    return passes / POWER_REPS, supported
+
+
+def bootstrap(cases, ys, rng):
+    dates = sorted({c["date"] for c in cases})
+    by = defaultdict(list)
+    for c, y in zip(cases, ys):
+        by[c["date"]].append((c["cue"], y))
+    vals = []
+    while len(vals) < BOOT:
+        pick = [rng.choice(dates) for _ in dates]
+        a = [y for d in pick for q, y in by[d] if q == 1]
+        b = [y for d in pick for q, y in by[d] if q == 0]
+        if a and b:
+            vals.append(mean(a) - mean(b))
+    vals.sort()
+    return vals[int(0.025 * BOOT)], vals[int(0.975 * BOOT) - 1]
+
+
+def pct(x):
+    return 100 * (math.exp(x) - 1)
+
+
+# ---------------------------------------------------------------- self-tests
+
+def self_test():
+    W, O = 1, 0
+    F = Fraction
+
+    def tag(rows):
+        return Tag(rows)
+
+    base = make_row(1, "t", 5, ["0.2"] * 4, "10", W)          # ends 10.8
+    tgt = make_row(2, "t", 5, ["0.25"] * 4, "20", W)
+    # 41-click row has no end; a non-positive gap makes the end unknown
+    assert make_row(9, "t", 41, ["0.1"] * 40, "0", O)["end"] is None
+    assert make_row(9, "t", 5, ["0.1", "0", "0.1", "0.1"], "0", O)["end"] is None
+    # no other voice: cue 0
+    r, c = evaluate(tgt, tag([base, tgt]), set())
+    assert r == "retained" and c["cue"] == 0 and c["plac"] == 0
+    assert abs(c["y"] - math.log(1.25)) < 1e-12
+    # a click exactly at t0 - 1/2 counts (exact fraction edge)
+    o = make_row(3, "t", 2, ["0.3"], "19.2", O)                # clicks 19.2, 19.5
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue"] == 1
+    o = make_row(3, "t", 2, ["0.2999999"], "19.2", O)          # 19.4999999 < 19.5
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue"] == 0
+    # a click after t0 cannot enter the cue, even from a row that began before t0
+    o = make_row(3, "t", 2, ["1.0000001"], "19", O)            # clicks 19, 20.0000001
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue"] == 0
+    # a row starting exactly at t0 is not a cue
+    o = make_row(3, "t", 3, ["0.1", "0.1"], "20", O)
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue"] == 0
+    # placebo uses only rows started before t0 - 3 and clicks in [t0-3.5, t0-3]
+    o = make_row(3, "t", 2, ["0.1"], "16.6", O)                # click 16.7 in window
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["plac"] == 1
+    o = make_row(3, "t", 2, ["0.1"], "17.05", O)               # starts after t0 - 3
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["plac"] == 0
+    # an unknown-end row whose known clicks end before the window: cue unknown
+    o = make_row(3, "t", 41, ["0.1"] * 40, "10", O)            # known to 14.0
+    assert evaluate(tgt, tag([base, o, tgt]), set())[0] == "cue unknown"
+    # ...but a known click in the window settles it
+    o = make_row(3, "t", 41, ["0.1"] * 40, "15.6", O)          # known 15.6..19.6
+    assert evaluate(tgt, tag([base, o, tgt]), set())[1]["cue"] == 1
+    # a wearer coda still running at t0 excludes the case
+    run = make_row(4, "t", 5, ["0.2"] * 4, "19.5", W)          # ends 20.3
+    assert evaluate(tgt, tag([base, run, tgt]), set())[0] == "wearer already calling"
+    run = make_row(4, "t", 41, ["0.1"] * 40, "5", W)           # unknown end
+    assert evaluate(tgt, tag([base, run, tgt]), set())[0] == "wearer already calling"
+    # baseline must end within 60 s and have the same count
+    far = make_row(1, "t", 5, ["0.2"] * 4, "-45", W)           # ends -44.2
+    assert evaluate(tgt, tag([far, tgt]), set())[0] == "no recent own baseline"
+    other_n = make_row(1, "t", 4, ["0.2"] * 3, "10", W)
+    assert evaluate(tgt, tag([other_n, tgt]), set())[0] == "no recent own baseline"
+    # a flagged row anywhere in the history excludes the case
+    quiet = make_row(5, "t", 3, ["0.1", "0.1"], "12", O)       # no click in windows
+    assert evaluate(tgt, tag([base, quiet, tgt]), {5})[0] == "duplicate in history"
+    assert evaluate(tgt, tag([base, quiet, tgt]), {1})[0] == "duplicate in history"
+    assert evaluate(tgt, tag([base, tgt]), {2})[0] == "duplicate in target"
+    # the duplicate flag marks both sides
+    a = make_row(10, "a", 3, ["0.100", "0.200"], "0", W, "d")
+    b = make_row(11, "b", 3, ["0.1015", "0.1985"], "5", O, "d")
+    cc = make_row(12, "b", 3, ["0.103", "0.2"], "9", O, "d")
+    for r in (a, b, cc):
+        r["tdate"] = "d"
+    assert flag_duplicates([a, b, cc]) == {10, 11}
+    # gates check the predicted direction
+    rng = random.Random(1)
+    cases, ys = [], []
+    for d in range(4):
+        for i in range(40):
+            q = i % 2
+            cases.append(dict(tag=f"t{d}", date=f"d{d}", cue=q, plac=(i // 2) % 2))
+            ys.append(rng.gauss(0, 0.02) + 0.05 * q)
+    g = gates(cases, ys, 200, random.Random(2))
+    assert g["G1"] and g["G2"] and g["G3"] and g["supported"], g
+    g = gates(cases, [y - 0.1 * c["cue"] for y, c in zip(ys, cases)], 200, random.Random(2))
+    assert not g["G1"] and not g["G3"] and not g["supported"]
+    assert gates(cases, ys, 0, random.Random(2))["p"] is None
+    assert not gates(cases, ys, 0, random.Random(2))["supported"]
+    print("self-tests passed")
+
+
+# ---------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root", nargs="?")
+    ap.add_argument("--test", action="store_true")
+    ap.add_argument("--cases")
+    a = ap.parse_args()
+    if a.test:
+        self_test()
+    if not a.root:
+        return
+    rows, tagdate = load(Path(a.root), manifest())
+    flagged = flag_duplicates(rows)
+    table, cases = select(rows, flagged)
+    _, nodup = select(rows, set())
+    kept = {c["line"] for c in cases}
+    removed = [c for c in nodup if c["line"] not in kept]
+    print(f"Rows {len(rows)}; duplicate-flagged rows {len(flagged)}")
+    print("\nCandidates (wearer rows) by tag and first failing reason")
+    print("tag     date        " + " | ".join(REASONS) + " | total")
+    total = Counter()
+    for t in sorted(tagdate):
+        c = table.get(t, Counter())
+        total += c
+        print(f"{t:7} {tagdate[t]}  " + " ".join(f"{c[r]:4d}" for r in REASONS) + f"  {sum(c.values()):5d}")
+    ncand = sum(1 for r in rows if r["focal"] == 1)
+    print("all                 " + " ".join(f"{total[r]:4d}" for r in REASONS) +
+          f"  {sum(total.values()):5d}  (wearer rows {ncand}; reconciled {sum(total.values()) == ncand})")
+    print(f"sw133b rows without Focal labels (no candidates): {sum(1 for r in rows if r['focal'] is None)}")
+    print(f"\nDuplicate rule removed {len(removed)} cases that would otherwise be retained "
+          f"({sum(c['cue'] for c in removed)} cue cases)")
+
+    ys = [c["y"] for c in cases]
+    ncue = sum(c["cue"] for c in cases)
+    print(f"\nRetained cases {len(cases)}: cue {ncue}, no annotated other-voice click in the 0.5 s "
+          f"{len(cases) - ncue}; placebo {sum(c['plac'] for c in cases)}")
+    print("\nBy date and tag: cases, cue cases, mean y cue (% tempo), mean y no-cue (%)")
+    for d in sorted({c["date"] for c in cases}):
+        for t in sorted({c["tag"] for c in cases if c["date"] == d}):
+            sub = [c for c in cases if c["tag"] == t]
+            a = [c["y"] for c in sub if c["cue"]]
+            b = [c["y"] for c in sub if not c["cue"]]
+            fa = f"{pct(mean(a)):+7.2f}" if a else "     --"
+            fb = f"{pct(mean(b)):+7.2f}" if b else "     --"
+            print(f"  {d} {t}  {len(sub):4d} {len(a):4d}  {fa}  {fb}")
+    insid = sum(c["inside"] for c in cases if c["cue"])
+    print(f"\nCue cases with another voice's click inside the target coda: {insid} of {ncue}")
+
+    rng = random.Random(SEED)
+    g = gates(cases, ys, SHUFFLES, rng)
+    lo, hi = bootstrap(cases, ys, rng)
+    print(f"\nDelta = mean y(cue) - mean y(no cue) = {g['delta']:+.6f} "
+          f"({pct(g['delta']):+.2f}% tempo; date bootstrap 95% {pct(lo):+.2f}% to {pct(hi):+.2f}%)")
+    print(f"Dominant tag {g['dom']} ({g['dom_date']}): {g['dom_cues']} of {ncue} cue cases")
+    print(f"M1 cue coefficient b (all dates) = {g['b_all']:+.6f}; folds with b > 0: "
+          f"{sum(1 for b in g['fold_b'].values() if b is not None and b > 0)} of {len(g['fold_b'])}")
+    print("Held-out MSE: " + ", ".join(f"{m} {v:.8f}" for m, v in g["mse"].items()))
+    print(f"gain(M1 over M0) = {g['gain1']:+.3e}; gain(M2 over Mp) = {g['gain2']:+.3e}, b in M2 = {g['b2']:+.6f}")
+    print("Per-date gain (M1 over M0): cases, cue, gain")
+    for d, (n, q, v) in g["per"].items():
+        print(f"  {d} {n:4d} {q:4d} {v:+.3e}{'  (eligible)' if d in g['elig'] else ''}")
+    print(f"Dates with >= 3 cue cases improved: {g['wins']} of {len(g['elig'])}")
+    print(f"Permutation p (one-sided, {SHUFFLES} within-tag shuffles) = {g['p']:.4f}")
+    print(f"Without {g['dom_date']}: gain {g['gain5']:+.3e}, b {g['b5']:+.6f}")
+    for k in ("G1", "G2", "G3", "G4", "G5"):
+        print(f"{k}: {'pass' if g[k] else 'fail'}")
+    pw, _ = power(cases, ys, +1, random.Random(SEED + 1))
+    rp, rs = power(cases, ys, -1, random.Random(SEED + 2))
+    print(f"\nPower (+5% injected on shuffled y): G1-G3,G5 pass in {pw:.0%} of {POWER_REPS}")
+    print(f"Reverse (-5% injected): G1-G3,G5 pass in {rp:.0%}; supported in {rs} of {POWER_REPS}")
+    refuted = pw >= 0.8 and ((g["b_all"] is not None and g["b_all"] <= 0) or g["gain1"] <= 0
+                             or (g["p"] is not None and g["p"] > 0.05))
+    verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
+    print(f"\nVerdict: {verdict}")
+    if a.cases:
+        with open(a.cases, "w", newline="") as f:
+            w = csv.writer(f, delimiter="\t")
+            w.writerow(["tag", "line", "date", "n", "cue", "plac", "base_line", "y"])
+            for c in cases:
+                w.writerow([c["tag"], c["line"], c["date"], c["n"], c["cue"], c["plac"],
+                            c["base_line"], f"{c['y']:.12f}"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
