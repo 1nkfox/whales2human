@@ -4229,3 +4229,20 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Longest gap position
+
+[T-524](../theories/failed/gap-position.md) uses the unchanged Sharma et al.
+[S01](../SOURCES.md#s01-dominica-dialogues) CSV from “Start with one file”.
+Tested with Python 3.12.8 and NumPy 2.0.1.
+
+```sh
+python3 -I experiments/gap_position.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/gap_position_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 75 triples. Each primary row gives REC, CSV lines, cue and observed
+position, forecasts and squared losses in repeat, context, cue, shifted
+order. Date means .083173, .103099, .103997, .105793 precede unscreened
+and reduced refits. The second script reconstructs consecutive wearer
+pairs with rational times and checks every triple and position.
