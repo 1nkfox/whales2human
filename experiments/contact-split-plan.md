@@ -112,3 +112,31 @@ swap Allan's designation with each visible female in turn, including
 the weighting. Treat differences below 1e-12 as ties for rotations.
 Record the file times and gaps to the nearest nanosecond for
 bookkeeping. This is not the accuracy of the acoustic clock.
+
+## After the first scores
+
+[Frozen scorer](https://github.com/Waland2/whales2human/commit/dfd71f8de3bef4e2a183d8eeb6cf4fbc46a1994a)
+gave .109298 → .107241 on 49 times, .118093 for all-up. The rule
+cleared the retirement test but missed .005, lost on females, had
+33/390 rotations as good and could lose under either clock or caller
+uncertainty. Inconclusive. Short lead .115252 → .113307.
+The 15 split cases gave 13 better forecasts for Allan, 12 with two
+prior No marks and a third No. One change, at t = 1730, gave the
+largest gain. Keep the primary verdict and every threshold.
+
+Post hoc diagnostics on the same cases, without claiming a new test.
+
+- Is a firmer forecast of persistence enough? Move H by .10 toward
+  the latest binary status at every time, independently of sound
+  and sex. Also compare that move just after splits. Count actual
+  status changes and decisions crossing .5. Retain the original
+  sex weights, then check equal whale-times and equal whales per
+  time. Repeat rotations within file and Allan's (E,L) state.
+- Report how often the .005 target is achievable across the common
+  clock range, also requiring gains for both sexes and under every
+  single-emitter omission. Check the strongest individual examples
+  and how many cases favor the same conclusion whatever the caller.
+- Independently reconstruct the workbook and the PDF geometry and
+  check status against the distance plot (Fig. 4E), including the
+  consecutive opposite cases. Inspect mismatches without changing
+  the definition of contact or substituting any outcome.
