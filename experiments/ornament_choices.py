@@ -26,11 +26,18 @@ def flatten(v, flags):
 def clusters(v, distinct, lock):
     """Odd paths have a single unmatched call. Join paths that can affect one score."""
     group = []
+    if lock == "cells":
+        bits = study.greedy(v, distinct)
+        front = list(study.mark(v, bits, False))
+        back = list(study.mark(v[::-1], bits[::-1], False))[::-1]
+        cells = [(x[0] and y[0], x[2]//2, y[2]//2) for x, y in zip(front, back)]
     for i, j in study.paths(v, distinct):
         if (j-i) % 2 == 0:
             continue
         choices = [t for t in range(i, j, 2)
                    if t == j-1 or not lock or not (v[t][3] or v[j-1][3])]
+        if lock == "cells":
+            choices = [t for t in choices if cells[t] == cells[j-1]]
         if len(choices) < 2:
             continue
         if group and choices[0] - group[-1][-1] > 4:
@@ -61,6 +68,8 @@ def prepare(blocks, distinct, lock):
                     b[path[-1]] = 1
                     b[j] = 0
                 changes.append(tuple(x-y for x, y in zip(flatten(v, b), original)))
+            if lock == "cells":
+                assert all(not any(row[0::4] + row[1::4]) for row in changes)
             count *= len(changes)
             mean = plus(mean, tuple(F(sum(z), len(z)) for z in zip(*changes)))
             if len(set(changes)) > 1:
@@ -235,5 +244,8 @@ if __name__ == "__main__":
         all_blocks = study.read(*map(Path, sys.argv[1:]))
         for roster, distinct, lock in product(("all", "one"), (False, True), (False, True)):
             v = [g for g in all_blocks if roster == "all" or g[0][0] in study.ONE]
+            result = run(v, distinct, lock)
+            if roster == "all" and not distinct and lock:
+                result["fixed_cells"] = run(v, False, "cells")
             print(json.dumps(dict(roster=roster, distinct=distinct, lock=lock,
-                                  **run(v, distinct, lock))), flush=True)
+                                  **result)), flush=True)
