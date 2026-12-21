@@ -7,7 +7,7 @@ outcome unchanged. This changes population, cue and scale. It cannot
 replicate a coda result. Unlike [#518](https://github.com/DenisSergeevitch/whales2human/pull/518)
 the future motion of BOTH animals determines the target.
 
-Use [S160W](../SOURCES.md#s160w) baseline e1,3,8,9 only. Exclude same-animal
+Use [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) baseline e1,3,8,9 only. Exclude same-animal
 double tags per [two tags](../theories/failed/two-tags.md). Pair each first
 tag boundary with the nearest second within 30 s, earlier on ties. Require
 one-to-one matches and baseline depths at offsets -2 through +2 minutes

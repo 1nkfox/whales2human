@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-617 Speed gap
+
+[Plan](gap-shrink-plan.md) · [Report](../theories/failed/gap-shrink.md).
+Download the pinned [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata outside the repository. Use Python 3.14.7.
+
+```sh
+python -m pip install rdata==1.0.0 numpy==2.5.5 pandas==3.1.2
+python -I experiments/gap_shrink.py ../Supplementary_data.Rdata --rows
+```
+
+Expect numeric timestamps (POSIX class warnings), 17,710 archive rows,
+1,755 cases, mean gain -0.009091 and 268/499 rotations at least as good.
+Lag counters use tenths of seconds, second minus first. Cases give group,
+one-based boundary rows (positive tag first, otherwise listed order), flag,
+older, current and future rate gaps, second animal contribution, history
+and augmented absolute errors in m/min. No manual selection.
