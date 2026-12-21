@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Calibrated lag windows
+
+[T-660](../theories/failed/lag-window.md) · [Plan](lag-window-plan.md) · [Freeze](lag-window-freeze.md)
+
+Set `D` to a data directory outside the repository and save the exact
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) as
+`$D/S19A/roles.csv`. Python 3.11+ with the standard library suffices.
+The script checks SHA-256. No manual matching.
+
+```sh
+python3 -I experiments/lag_window.py "$D/S19A/roles.csv" --details --later
+```
+
+Omit `--later` for calibration only or `--details` for summaries.
+Each case gives date, tags, CSV line pairs for older anchor, newer
+anchor and target (header is line 1), then absolute errors in ms for
+trend, hold, median and opposite. Expect 308 unique links, 183 early
+and 36 later targets, and later date-balanced scores 8.723918 for trend
+and 7.496970 for hold. Removing dual focal links gives 151 and 33
+targets, with scores 8.522500 and 7.766667. Refits omit one calibration
+date at a time. No future anchor enters a forecast. The catalogue
+supplies the reference links retrospectively.
