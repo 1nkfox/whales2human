@@ -2,7 +2,7 @@
 
 **The 48 kHz clips (2008–2010) and the 44.1 kHz stereo clips (March 2005) in the [WhAM release, S07](../../SOURCES.md#s07-wham-clips) match their paired [DominicaCodas rows, S01](../../SOURCES.md#s01-dominica-dialogues) in length, order and date, but their audio does not match those codas: the row's clicks are not at the crop position, nor anywhere else in the clip more often than decoy rows, and clicks fall at the crop edges no more often than chance.** Each file is one second longer than its row's `Duration`, to one sample, and clips that share audio pair with rows of one date. Yet the row's clicks sit at the predicted place in **1 of 695** readable 48 kHz clips and **0 of 21** 44.1 kHz stereo clips. With the same detector, 44.1 kHz mono and 120 kHz clips give **94%** and **91%**. Do not read DominicaCodas labels on these 799 clips as labels of their audio.
 
-@egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · [Frozen plan](PLAN.md) · [Replay](../README.md#s07-clip-crops)
+@egbred · [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011) · [Frozen plan](PLAN.md) · [Replay](../README.md#s07-clip-crops)
 
 This is a source correction. It tests no whale behaviour and changes no discovery. Clip and row numbers below are locators. Rows are DominicaCodas file lines with the header as line 1.
 
