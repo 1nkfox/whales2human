@@ -162,4 +162,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
 
+*Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
+
 *Reviewed 2026-12-20 in [#405](https://github.com/DenisSergeevitch/whales2human/pull/405). No discovery changed. The [warning split](theories/current/warning-expiry.md) concerns the timing of marked returns. Five of six comparable dates have just one upcoming alert and the screened contrast misses the planned size. After [review](https://github.com/DenisSergeevitch/whales2human/pull/405#pullrequestreview-6433133175), both wearer models had greater 250 ms loss than a constant 50% on these six dates.*
