@@ -178,6 +178,8 @@ def challenges(rows):
     report("earlier than B1", [t for t in rows if t.lead >= 100*MS])
     report("clear B3", [t for t in rows if not t.clash])
     report("sex != stage", [t for t in rows if "6058" in (t.a.whale, t.b.whale)])
+    report("sex == stage", [t for t in rows if "6058" not in (t.a.whale, t.b.whale)])
+    report("omit March 2010", [t for t in rows if t.b.day != "2010-03-04"])
     print("history fallback", sum(t.used < 5 for t in rows))
     for field, ids in [("day", lambda t: {t.b.day}), ("group", lambda t: {t.group}),
                        ("whale", lambda t: {t.a.whale, t.b.whale})]:
@@ -213,6 +215,8 @@ def challenges(rows):
 
     print("factor two n same, loss", sum(t.same and z <= 2 for t, z in zip(rows, ratios)),
           numbers([filtered(2, 1)]))
+    print("factor two everyone", numbers([sum(v*abs(x - (t.b.gaps[0]*c/2 if z <= 2 else 0))/MS
+          for v, x, t, c, z in zip(w, residuals, rows, changes, ratios))]))
     low = min(filtered(z, m) for z in set(ratios) | {1} for m in points)
     print("oracle ratio + multiplier error, saving", numbers([low, r-low]))
 

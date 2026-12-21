@@ -89,6 +89,35 @@ def peaks(raw, channels, rate, gaps):
     return out
 
 
+def rescue(raw, rate, channels, a, b, gaps):
+    """Post hoc. Search all translations on the frame grid, even using B3."""
+    import numpy as np
+
+    found = [False, False]
+    width, radius = round(rate/250), rate//500
+    for ch in range(channels):
+        near = {}
+        for i in (a, b):
+            x = np.frombuffer(raw[i], dtype="<i2")[ch::channels].astype(int)
+            dx = np.abs(np.diff(x, prepend=x[0]))
+            background = np.median(dx[:len(dx)//width*width].reshape(-1, width).max(axis=1))
+            # At every frame, is there a loud sample within 2 ms?
+            acc = np.cumsum(np.pad(dx > 3*background, (radius+1, radius)))
+            near[i] = acc[2*radius+1:] > acc[:-2*radius-1]
+        for scale in (1, Fraction(147, 160), Fraction(160, 147)):
+            for rev in (0, 1):
+                # Each file has nominal onset at 500 ms, so a common shift
+                # corresponds to the same frame index in both files.
+                tracks = []
+                for i in (a, b):
+                    x, y = gaps[i][:2]
+                    for t in (0, y if rev else x, x+y):
+                        tracks.append(near[i][round(t*rate*scale/1000):])
+                n = min(map(len, tracks))
+                found[rev] |= bool(np.logical_and.reduce([v[:n] for v in tracks]).any())
+    return tuple(found)
+
+
 def rebuild(folder, years, groups):
     gaps, ids, dates, recs = records(folder, years)
     male = {"5727", "5703", "6035"}
@@ -98,7 +127,7 @@ def rebuild(folder, years, groups):
            if ids[i] != ids[j] and dates[i] == dates[j] and len(gaps[i]) == len(gaps[j]) >= 3
            and max(map(lambda x, y: abs(x-y), gaps[i], gaps[j])) <= 2}
     eligible -= bad
-    cases, support, spans, digests = {}, {}, Counter(), {}
+    cases, support, spans, digests, possible = {}, {}, Counter(), {}, {}
     for group, mapping in groups.items():
         assert len({recs[i] for i in mapping}) == 1
         raw = {}
@@ -149,13 +178,14 @@ def rebuild(folder, years, groups):
             cases[a, b] = (group, dates[b], target, forecasts)
             marks = peaks(raw[a], channels, rate, gaps[a])+peaks(raw[b], channels, rate, gaps[b])
             support[a, b] = list(zip(*marks))
+            possible[a, b] = rescue(raw, rate, channels, a, b, gaps)
     for year in years:
         subset = [c for c in digests if (c <= 292) == (year == 2005)]
         digest = hashlib.sha256(b"".join(digests[i] for i in sorted(subset))).hexdigest()
         assert digest == {2005: "219fb6a7eea06c4029fca74b5bc09ce6c479397be2d380ff4b8b5fc897df9591",
                           2010: "763999c81ba18cb89ccf01decba80b31d911eeae2240cfe26d6a279dd44e34f7"}[year]
     print("duration checks by year", dict(spans))
-    return cases, support
+    return cases, support, possible
 
 
 def main():
@@ -171,7 +201,7 @@ def main():
         return
     if not __debug__:
         raise RuntimeError("Run without -O so checks are enabled")
-    cases, tests = rebuild(args.folder, years, groups)
+    cases, tests, possible = rebuild(args.folder, years, groups)
 
     # Only now compare with the CSV/index scorer.
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -183,11 +213,13 @@ def main():
         group, date, y, preds = cases[key]
         assert t.group == group and str(date) == t.b.day and y*1_000_000 == t.b.gaps[1]
         assert max(abs(x - f/1e6) for x, f in zip(preds, t.forecasts())) < 1e-8
-        print(date, group, *key, "".join(str(int(v)) for v in tests[key][10]))
+        print(date, group, *key, "".join(str(int(v)) for v in tests[key][10]),
+              "any shift, reversed", *possible[key])
     print("verified", len(cases), "forecasts")
     for day in sorted({t.b.day for t in rows}):
         sample = [t for t in rows if t.b.day == day]
         grids = [tests[t.a.key, t.b.key] for t in sample]
+        print(day, "any shift, reversed", *map(sum, zip(*(possible[t.a.key, t.b.key] for t in sample))))
         for n in (5, 6):
             good = [t for t, g in zip(sample, grids) if all(g[10][:n])]
             shifted = sum(all(v[:n]) for g in grids for k, v in enumerate(g) if k != 10)
