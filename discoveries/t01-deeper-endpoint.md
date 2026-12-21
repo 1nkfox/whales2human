@@ -1,4 +1,4 @@
-# T01 deeper endpoint · The proposed sustained-dive test has no outcomes on these dates
+# T01 deeper endpoint · The 60 s crossing rule has no outcomes on these dates
 
 **Track T-239** · parent [T01](../theories/current/dive-intention.md) · builds on
 [F05](../theories/failed/fast-listener.md) · owner @Serouce · [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239).
@@ -21,12 +21,12 @@ here.
 20 s) and found the fast-opening cue added nothing. The open
 [T01](../theories/current/dive-intention.md) question proposes a more meaningful
 endpoint: "the onset of a sustained descent within 60 seconds that ultimately crosses
-30 m." This page tests whether that endpoint is even measurable on the available
-recordings, using the real sensor data.
+30 m." This page scores a stricter rule, a 30 m crossing within 60 s of
+click five. It does not score the onset question.
 
 ## What was done
 
-Download the 12 S06 v2 tag files (577 MB), verify SHA-256, and reuse F05's published
+Download the seven F05 primary S06 v2 tag files, verify SHA-256, and reuse F05's published
 processing (listener.py) unchanged: one view per date, the shallow-clear eligibility
 gate (listener ≤10 m from 5 s before onset through click five, clear of underway
 descent, coverage, no competing marks, 20 s refractory). Reproduce F05's primary
@@ -78,14 +78,15 @@ question is left open, because this page does not score a specified onset rule.
   30 m reaches are one shared sw061b crossing. The original onset question stays
   open. Does not establish or refit a listener forecast.
 - **No recipient/signaling claim.** Zero outcomes means no evidence either way about
-  whether a coda announces a dive; it means the proposed test is not measurable here.
+  whether a coda announces a dive. It means the stricter 60 s crossing rule has
+  no outcomes on these windows.
 
 ## Strongest remaining rivals
 
 The eligibility gate selects listeners already shallow and not descending, which
 biases against fast departures; retrospective roles may pool callers; the 60 s
 horizon is arbitrary. A different gate or horizon changes the sample, not the
-conclusion that these dates lack fast sustained departures near non-focal codas.
+conclusion that these windows do not cross 30 m within 60 s of click five.
 
 ## Reproduce
 
