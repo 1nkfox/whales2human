@@ -68,13 +68,25 @@ def recount(bounds, channels):
             offsets.append(diff[0])
         return all(sum(s <= r <= s+800 for r in offsets) < 3 for s in offsets)
 
+    def fourth(seq, extra=None):
+        end = seq[-1][0]
+        valid = []
+        for mark in near(check, end, ba):
+            hits = [near(check, p[0]+mark-end, 400) for p in seq]
+            if all(len(hit) == 1 for hit in hits):
+                valid.append([hit[0] for hit in hits])
+        if len(valid) != 1:
+            return []
+        if extra is None:
+            return valid[0]
+        more = near(check, extra+valid[0][-1]-end, 400)
+        return valid[0]+more if len(more) == 1 else []
+
     trials, supported = [], 0
     for t, b in paths[4].items():
         if t > 11750000:
             continue
-        shifts = [s-t for s in near(check, t, ba)
-                  if all(len(near(check, p[0]+s-t, 400)) == 1 for p in b)]
-        supported += len(shifts) == 1
+        supported += bool(fourth(b))
         candidates = [a for s, a in paths[3].items() if 1000 <= t-s <= 130000
                       and all(i < j for i, j in zip(a[-1], b[-1])) and separate(a, b)]
         if not candidates:
@@ -89,8 +101,10 @@ def recount(bounds, channels):
             continue
         i, j, k = [p[0] for p in candidates[-1]]
         error = 4*actual-2*(m+gaps[-1])
+        u, v = fourth(candidates[-1]), fourth(b, tail[0][0])
+        good = len(set(u+v)) == 8 and u[-1] < v[-2]
         trials.append((i, j, k, *(p[0] for p in b), tail[0][0],
-                       abs(error)/400, abs(error-(k-j)+(j-i))/400))
+                       abs(error)/400, abs(error-(k-j)+(j-i))/400, int(good)))
     return supported, trials
 
 
