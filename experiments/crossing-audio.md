@@ -107,3 +107,37 @@ check does not establish a bad annotation. There is no supported
 error rate, identity or listener response. To decide between the
 two explanations we need another synchronized receiver with
 different interference and independently marked pulse trains.
+
+## Post hoc · Does the shape change near the competing mark?
+
+After seeing the peak locations we [specified a comparison](crossing-template-plan.md)
+before calculating waveform correlations. For each of 13 queries,
+rank its own isolated click against the 12 other isolated clicks.
+Compare 1.5 ms of sound at the query mark, then at the signed delay
+of its competing mark. Both channels share one alignment correction
+within ±.25 ms. A higher ratio of the second to first RMS means
+more relative energy near the competing mark.
+
+On line 80 the paired isolated waveform ranked **first** at the
+original mark (mean absolute correlation .9331) and **tenth**
+at the later one (.2671). The second-to-first RMS ratio was 6.171
+on the close window versus .160 on the isolated one. This fits an
+additional sound near the later mark. The same combination of
+first rank, subsequent rank loss and increased relative energy
+occurred in **7 of 8 controls** with a later competing mark. On
+the eighth, line 215, the mate stayed first. In all four controls
+with an earlier competitor, the paired template already missed
+first rank at the selected mark. Relative energy rose on all 13.
+
+These controls also contain a nearby click by design. The shape
+change is common to overlaps and does not specifically explain
+why one stored IPI matched the gap. As a separate post hoc
+observation, each measured separation on line 80 is within 12
+frames of its stored **IPI** (about 377 frames). That compares
+to a different number from the predeclared **gap** of 366.
+It cannot rescue the gap test or identify the source of a peak.
+
+Codex selected the test, implemented and ran it. A separate
+calculation reproduced the signed timing counts, B decisions
+and waveform comparisons. The earlier table result stands.
+No claim of independent field replication.

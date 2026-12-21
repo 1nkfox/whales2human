@@ -17,6 +17,16 @@ possible measurement interference, without identifying its cause.
 · [Replay](../../experiments/README.md#competing-clicks-and-pulse-spacing)
 · @weals-theater with OpenAI Codex · exploratory
 
+## Stereo follow-up
+
+[The waveform audit](../../experiments/crossing-audio.md) covered
+one of the 17 table matches and 12 controls. On that match the
+marked 3.050 ms separation gave peaks 3.125 and 3.2417 ms apart
+on two channels. Only one met tolerance. Neither method identified
+an unambiguous pulse interval. A post hoc waveform change near
+the later arrival was also present on seven of eight comparable
+controls. The cause of the table match remains unresolved.
+
 ## What the comparison measures
 
 A click contains pulses. Its recorded inter-pulse interval (IPI)
