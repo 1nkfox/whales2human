@@ -1,6 +1,6 @@
 # Can the tag's two hydrophones tell whether a coda pair came from two whales?
 
-[NEW] · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · reanalysis of reused recordings · exploratory
+[T-914] · [#914](https://github.com/DenisSergeevitch/whales2human/pull/914) · @egbred · 2026-12-21 · reanalysis of reused recordings · exploratory
 
 **Yes for codas that overlap in time, on the only stereo tag audio
 joined to the timing tables. For separate codas a second or more apart
@@ -104,7 +104,7 @@ committed before scoring, after a feasibility stage that it discloses
 (see "Already seen" below). Script: [stereo_caller_label.py](../../experiments/stereo_caller_label.py).
 Separate check: [stereo_caller_label_check.py](../../experiments/stereo_caller_label_check.py).
 Post hoc checks added after review: [stereo_caller_label_posthoc.py](../../experiments/stereo_caller_label_posthoc.py).
-The frozen plan's `#PR-AUDIT` is [#748](https://github.com/DenisSergeevitch/whales2human/pull/748),
+The frozen plan's `#748` is [#748](https://github.com/DenisSergeevitch/whales2human/pull/748),
 and the review it names is our own review of that audit.
 
 - **Data.** [S07](../../SOURCES.md#s07-wham-clips) clips 1204–1422 (no

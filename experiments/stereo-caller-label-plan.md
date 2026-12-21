@@ -4,7 +4,7 @@ Owner: @egbred. Agent: Claude Opus 5.5 wrote this plan and will write the
 scorer and a separate check, then score once. Track ID `[NEW]` until a PR
 number exists. **Exploratory** (see "What was already seen").
 
-Follows the [tag audio audit (#PR-AUDIT)](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT).
+Follows the [tag audio audit (#748)](https://github.com/DenisSergeevitch/whales2human/pull/748).
 It found that the table's caller (`Focal`) labels track loudness, so
 agreement with them cannot validate identity. Builds on stereo delay
 checks by @abarsegov ([#465 comment](https://github.com/DenisSergeevitch/whales2human/pull/465#issuecomment-7904556802)),
@@ -102,7 +102,7 @@ any timing effect was computed, but some delay differences were seen.
   `a2e5d6d` (CC BY 4.0), 120 kHz stereo. Clip 1390 has no row.
 - [S19A](../SOURCES.md#s19a-retagged-deployment) lines 2–219, which
   are all rows of the ten `sw061b001_*` RECs on sw061b (2 March 2015).
-- **Join**, as in #PR-AUDIT and R2's review:
+- **Join**, as in #748 and R2's review:
   - order lines 2–219 by first appearance of `REC`, then `Whale`
     (numeric), then line;
   - assign clips 1204–1422 in order, skipping 1390;
