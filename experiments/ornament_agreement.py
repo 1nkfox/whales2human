@@ -176,6 +176,102 @@ def describe(source, bits, tags, pairs):
     return result
 
 
+def anchors(t, k):
+    for i in range(len(t)-4):
+        x = tuple(t[i+j] for j in range(5) if j != k)
+        if all(0 < v-u < (24_000_000 if j == k-1 else 12_000_000)
+               for j, (u, v) in enumerate(pairwise(x))):
+            yield x[1]-x[0], i+k, x
+
+
+def proposals(a, b):
+    """Treat the focal start as missing in each four-anchor comparison."""
+    candidates = defaultdict(list)
+    for k in range(5):
+        right = sorted(anchors(b, k))
+        gaps = [g for g, j, x in right]
+        for gap, i, x in anchors(a, k):
+            for _, j, y in right[bisect_left(gaps, gap-20000):bisect_right(gaps, gap+20000)]:
+                shifts = [u-v for u, v in zip(x, y)]
+                if max(shifts)-min(shifts) <= 20000:
+                    candidates[i, j].append(max(shifts)+min(shifts))
+    return candidates
+
+
+def predict(source, tags, bits, decoy):
+    proposed = 0
+    errors = {}
+    clocks = {k: starts(source, v) for k, v in tags.items()}
+    for a, b in combinations(sorted(tags), 2):
+        if (a[:3] != b[:3]) != decoy:
+            continue
+        options = proposals(clocks[a], clocks[b])
+        proposed += len(options)
+        left = Counter(i for i, j in options)
+        right = Counter(j for i, j in options)
+        for (i, j), values in options.items():
+            if left[i] == right[j] == 1:
+                actual = 2*(clocks[a][i]-clocks[b][j])
+                errors[tags[a][i], tags[b][j]] = [abs(actual-v) for v in values]
+    result = dict(proposed=proposed, unique=len(errors))
+    for fn in (min, max):
+        for limit in (2000, 10000):
+            keep = [pair for pair, e in errors.items() if fn(e) <= 2*limit]
+            result[f"{fn.__name__}_{limit}"] = counts(keep, bits)
+    return result
+
+
+def block(source, seq, index):
+    t = starts(source, seq)
+    at = lo = hi = seq.index(index)
+    while lo and t[lo]-t[lo-1] < 12_000_000:
+        lo -= 1
+    while hi+1 < len(seq) and t[hi+1]-t[hi] < 12_000_000:
+        hi += 1
+    rows = seq[lo:hi+1]
+    names = {}
+    pattern = [names.setdefault(source[i]["Whale"], len(names)) for i in rows]
+    own = [i for i in rows if source[i]["Whale"] == source[index]["Whale"]]
+    near = [i for i, u in zip(seq, t) if abs(u-t[at]) <= 10_000_000]
+    rec = [j for j in seq if source[j]['REC'] == source[index]['REC']]
+    relative = [(u-t[at], source[j]['nClicks']) for j, u in zip(seq, t) if j in near]
+    local = [(round(Decimal(u)/10000), c) for u, c in relative]
+    return dict(rows=rows, position=rows.index(index), pattern=pattern, near=near,
+                recording=(len(rec), rec.index(index)), local=local,
+                own_counts=[source[i]["nClicks"] for i in own], tag_start=seq[0] == index,
+                rec_start=rec[0] == index)
+
+
+def contexts(source, tags, pairs, bits):
+    summary = []
+    matches = set(pairs)
+    keys = ("position", "pattern", "own_counts", "recording", "local")
+    features = {i: block(source, tags[source[i]["REC"][2:6]], i) for p in pairs for i in p}
+    comparable = [(i, j) for i, j in pairs if all(features[i][k] == features[j][k] for k in keys)]
+    for i, j in sorted(pairs):
+        if bits[i] == bits[j] or source[i]["nClicks"] != source[j]["nClicks"]:
+            continue
+        if bits[j]:
+            i, j = j, i
+        date = source[i]["REC"][2:5]
+        x, y = features[i], features[j]
+        near = list(zip(x["near"], y["near"]))
+        same = (len(x["near"]) == len(y["near"]) and
+                all(source[u]["nClicks"] == source[v]["nClicks"] for u, v in near))
+        def error(u, v):
+            return max(abs(s-t) for s, t in zip(train(source[u]), train(source[v]), strict=True))
+        linked = (len(x["rows"]) == len(y["rows"]) and
+                  all((u, v) in matches or (v, u) in matches for u, v in zip(x["rows"], y["rows"])))
+        summary.append(dict(date=date, max_error_ps=error(i, j), clicks=len(train(source[i])),
+                            near_size=[len(z["near"]) for z in (x, y)],
+                            near_aligned_ps=max(error(u, v) for u, v in near) if same else None,
+                            block_fully_linked=linked, lengths=[len(z["rows"]) for z in (x, y)],
+                            same={s: x[s] == y[s] for s in keys},
+                            first_in_tag=[x["tag_start"], y["tag_start"]],
+                            first_in_recording=[x["rec_start"], y["rec_start"]]))
+    return dict(equal_count_disputes=summary, common_features=counts(comparable, bits))
+
+
 def run(source, bits, tags, n, r, decoy=False):
     by_tag = {}
     pairs = {}
@@ -187,7 +283,11 @@ def run(source, bits, tags, n, r, decoy=False):
         matches = {(tags[a][i], tags[b][j]): e for (i, j), e in links.items()}
         by_tag[a+"-"+b] = [raw, retained, counts(matches, bits)]
         pairs.update(matches)
-    return dict(n=n, r=r, decoy=decoy, compared=len(by_tag),
+    extra = {}
+    if n == 5 and r == 20000:
+        extra['masked'] = predict(source, tags, bits, decoy)
+        extra['context'] = contexts(source, tags, pairs, bits)
+    return dict(n=n, r=r, decoy=decoy, compared=len(by_tag), **extra,
                 raw=sum(v[0] for v in by_tag.values()), retained=sum(v[1] for v in by_tag.values()),
                 tags=by_tag if not decoy else {k: v for k, v in by_tag.items() if v[0]},
                 **components(pairs, bits), **describe(source, bits, tags, pairs))
@@ -201,6 +301,7 @@ def test():
     v = [0, 301, 810, 1900, 3005]
     w = [t+100 for t in v]
     assert len(match(v, w, 5, 20)[0]) == 5
+    assert proposals(v, w)[2, 2] == proposals(v, [100, 401, 200000, 2000, 3105])[2, 2]
     assert not match(v, w+[t+10000 for t in w], 5, 20)[0]
     assert not match(v+[3025], w, 5, 20)[0]
     assert match(v, w[:-1]+[w[-1]+20], 5, 20)[0][4, 4] == [40]
