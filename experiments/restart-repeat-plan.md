@@ -60,3 +60,15 @@ gates. Rebuild cases and scores independently. Stop after these checks.
 
 Run python3 -IB experiments/restart_repeat.py DIR --dev before transfer,
 then without --dev with --cases to list every prediction and miss.
+
+## Development decision before 2019
+
+Holding out each older group in turn gave 153 restart and 378 established
+minutes. On restarts the update saved .008456 nats against M (.626706
+to .618250), improving 199 and 186 but losing 182. C (.610491) and
+H (.591907) both did better. The established comparison saved .000202.
+Keep this mixed result and freeze the original rule unchanged. Fit
+once on all 531 older rows before scoring 2019. The initial baseline
+check requires both tags still in their first uninterrupted baseline
+run. The planted check simulates independent outcomes given the
+forecasts, so it only tests sensitivity under that simulation.
