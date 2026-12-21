@@ -131,3 +131,12 @@ sample. Group 66 has a link of just 1,109 samples. Require a unique
 alignment and report unresolved fragments. Count length agreement
 to one sample plus 0.1 ms for the table precision. The link itself
 depends on duration, so this cannot validate the identity of a whale.
+
+## Freeze
+
+[Development check](https://github.com/Waland2/whales2human/commit/3193d79b5b373f8571f8d91076acc853e120735d)
+recovered 18/18 from the workbook and PCM. With all six peaks, 9
+remain and error rises from 27.358333 to 29.560946 ms. Updating
+only within a factor of two leaves two updates and gives 44.244944 ms
+across the 18. Even optimizing ratio and size saves only 0.412100 ms.
+Use these programs unchanged for the later dates. No tuning on 2010.
