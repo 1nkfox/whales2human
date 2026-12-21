@@ -1129,3 +1129,62 @@ Of the 19 listener-like groups in the cue window, 13 start in the first 0.25 s a
 
 - **Re-run.** The `--insert` variants (all 25 groups; and without the 2 possible tails) with the cue window (0.25, 2] instead of (0, 2]. Print the same primary block: events, O, E_own, HR with the encounter jackknife, p_lower with 499 rotations, held-out gain.
 - **Reading (reported only).** If HR with all 25 groups stays below 0.70 with an upper bound below 1, the insertion sensitivity comes from the first 0.25 s, and the page says so. Otherwise the page says it extends into (0.25, 2].
+
+## Addendum G output (verbatim)
+
+Run at 23:00:08 UTC on 21 December 2026, after the addendum was committed ([3281df78](https://github.com/lemonleks/whales2human/commit/3281df78)). Runtime 29 s. The self-tests ran first, and `--insert` was rerun first to confirm its output is unchanged after `primary()` gained the `lo_cue` argument. The mode asserts that, without insertions, it reproduces the scored run's (0.25, 2] row. In the reading line, "not below 0.70 with an upper bound below 1" means the two conditions do not both hold: HR is below 0.70, but the upper bound is above 1.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --insert-late
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Addendum G: the --insert variants with the cue window (0.25, 2] (the scorer's lo_cue = CUE // 8). Without insertions this reproduces the scored run's (0.25, 2] row: O 18, E_own 29.069345, HR 0.458684
+  CETI23-109 at 87.499 s: picks 6, IPI 2.6587 ms (listener 2.693), 0.200 s after the latest annotated end, tail no
+  CETI23-157 at 72.487 s: picks 5, IPI 3.0891 ms (listener 3.117), 0.791 s after the latest annotated end, tail no
+  CETI23-203b at 39.096 s: picks 4, IPI 3.1557 ms (listener 3.162), 0.144 s after the latest annotated end, tail no
+  CETI23-213 at 27.846 s: picks 4, IPI 2.9411 ms (listener 2.901), 0.656 s after the latest annotated end, tail no
+  CETI23-222 at 18.073 s: picks 5, IPI 1.8053 ms (listener 1.825), 0.087 s after the latest annotated end, tail no
+  CETI23-222 at 29.426 s: picks 5, IPI 1.8584 ms (listener 1.825), 0.059 s after the latest annotated end, tail no
+  CETI23-222 at 147.337 s: picks 4, IPI 3.4827 ms (listener 3.491), 0.078 s after the latest annotated end, tail no
+  CETI23-222 at 152.551 s: picks 7, IPI 1.8323 ms (listener 1.825), 0.100 s after the latest annotated end, tail no
+  CETI23-222 at 163.825 s: picks 8, IPI 1.8579 ms (listener 1.825), 0.102 s after the latest annotated end, tail no
+  CETI23-222 at 182.108 s: picks 12, IPI 1.7980 ms (listener 1.825), 0.764 s after the latest annotated end, tail no
+  CETI23-222 at 215.402 s: picks 5, IPI 2.1966 ms (listener 2.176), 1.272 s after the latest annotated end, tail no
+  CETI23-222 at 277.818 s: picks 5, IPI 2.1337 ms (listener 2.176), 0.312 s after the latest annotated end, tail no
+  CETI23-223 at 9.184 s: picks 4, IPI 2.8698 ms (listener 2.867), 0.148 s after the latest annotated end, tail no
+  CETI23-223 at 12.943 s: picks 5, IPI 2.8799 ms (listener 2.867), 0.170 s after the latest annotated end, tail no
+  CETI23-223 at 17.514 s: picks 5, IPI 2.8728 ms (listener 2.867), 0.123 s after the latest annotated end, tail yes
+  CETI23-223 at 21.342 s: picks 5, IPI 2.8889 ms (listener 2.867), 0.066 s after the latest annotated end, tail yes
+  CETI23-223 at 148.611 s: picks 5, IPI 2.9169 ms (listener 2.867), 4.419 s after the latest annotated end, tail no
+  CETI23-223 at 313.137 s: picks 7, IPI 4.5389 ms (listener 4.520), 3.674 s after the latest annotated end, tail no
+  CETI23-223 at 327.140 s: picks 10, IPI 4.9996 ms (listener 4.962), 2.627 s after the latest annotated end, tail no
+  CETI23-223 at 347.799 s: picks 4, IPI 4.9328 ms (listener 4.962), 2.046 s after the latest annotated end, tail no
+  CETI23-223 at 388.584 s: picks 6, IPI 3.5346 ms (listener 3.495), 4.032 s after the latest annotated end, tail no
+  CETI23-224 at 76.026 s: picks 5, IPI 2.7258 ms (listener 2.712), 0.061 s after the latest annotated end, tail no
+  CETI23-224 at 89.290 s: picks 4, IPI 3.4162 ms (listener 3.417), 0.342 s after the latest annotated end, tail no
+  CETI23-225 at 32.886 s: picks 4, IPI 3.4921 ms (listener 3.481), 0.132 s after the latest annotated end, tail no
+  CETI23-225 at 96.566 s: picks 7, IPI 3.5193 ms (listener 3.481), 3.624 s after the latest annotated end, tail no
+== all listener-like groups added (25 groups), cue window (0.25, 2]: listeners 27; own 425, cue 1443, unknown 696
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 10, retained 346; sum 425
+silences 346, events 212, censored 134 (cluster end 4, unknown coda 129, other 1)
+O 28; E_own 37.949250 (O/E_own 0.737827); E_rot 56.336673 (O/E_rot 0.497012)
+full fit beta (cue, other activity, own activity) = -0.502940, -0.217909, 0.124606; HR cue 0.604750; encounter jackknife SE 0.344959, HR 0.307568 to 1.189080
+without the encounter with the most events (CETI23-223, 34 events): beta cue -0.643472
+held-out gain 0.001711 nats/event; CETI22-027: events 31, gain 0.021795, CETI23-109: events 4, gain 0.044107 (not scored), CETI23-157: events 9, gain -0.002853 (not scored), CETI23-164: events 4, gain -0.001796 (not scored), CETI23-184: events 5, gain -0.007128 (not scored), CETI23-203: events 32, gain 0.020719, CETI23-205: events 6, gain 0.000792 (not scored), CETI23-213: events 5, gain 0.001574 (not scored), CETI23-222: events 29, gain -0.070771, CETI23-223: events 34, gain -0.028790, CETI23-224: events 17, gain 0.064911, CETI23-225: events 20, gain 0.039204, CETI23-232: events 8, gain 0.002938 (not scored), CETI23-239: events 8, gain 0.002951 (not scored)
+rotations 499: median rotated beta 0.018573, p_lower 0.0060, p_upper 0.9960
+frozen decision rule applied to this variant (reported only): supported
+== tails left out (23 groups), cue window (0.25, 2]: listeners 27; own 423, cue 1437, unknown 696
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 10, retained 344; sum 423
+silences 344, events 210, censored 134 (cluster end 4, unknown coda 129, other 1)
+O 28; E_own 37.178564 (O/E_own 0.753122); E_rot 55.551102 (O/E_rot 0.504040)
+full fit beta (cue, other activity, own activity) = -0.472228, -0.193345, 0.114471; HR cue 0.623611; encounter jackknife SE 0.354397, HR 0.311347 to 1.249060
+without the encounter with the most events (CETI23-203, 32 events): beta cue -0.407847
+held-out gain -0.000138 nats/event; CETI22-027: events 31, gain 0.020576, CETI23-109: events 4, gain 0.042665 (not scored), CETI23-157: events 9, gain -0.002915 (not scored), CETI23-164: events 4, gain -0.001755 (not scored), CETI23-184: events 5, gain -0.007134 (not scored), CETI23-203: events 32, gain 0.019057, CETI23-205: events 6, gain 0.000732 (not scored), CETI23-213: events 5, gain 0.001502 (not scored), CETI23-222: events 29, gain -0.063434, CETI23-223: events 32, gain -0.041927, CETI23-224: events 17, gain 0.059443, CETI23-225: events 20, gain 0.036733, CETI23-232: events 8, gain 0.002861 (not scored), CETI23-239: events 8, gain 0.002873 (not scored)
+rotations 499: median rotated beta 0.010392, p_lower 0.0120, p_upper 0.9900
+frozen decision rule applied to this variant (reported only): inconclusive
+READING G (reported only; the frozen verdict stays supported): with all 25 groups and the (0.25, 2] window HR 0.604750 (0.307568 to 1.189080); not below 0.70 with an upper bound below 1, so the insertion sensitivity extends into (0.25, 2]
+```

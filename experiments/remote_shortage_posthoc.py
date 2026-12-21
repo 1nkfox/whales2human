@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo | --sep]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo | --sep | --insert-late]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -17,7 +17,8 @@ dates documented in S120's IPI_dataset.xlsx (DATA_DIR/S120, checked by SHA-256; 
 reports own overlaps per listener and drops listeners. --ipi-agree compares per-coda IPIs with the
 independent recount, remote_shortage_check.py. --echo runs Addendum E (in remote-shortage-checks.md, written
 before it ran): which inserted groups replicate an earlier annotated coda's gaps, and --insert without them. --sep
-runs Addendum F (written before it ran): the primary with the cue separation raised from 0.10 ms.
+runs Addendum F (written before it ran): the primary with the cue separation raised from 0.10 ms. --insert-late
+runs Addendum G (written before it ran): the --insert variants with the cue window (0.25, 2].
 """
 
 import argparse
@@ -178,25 +179,28 @@ def timelines(oc, recs, as_own, extra=None, sep=rs.SEP):
     return rows, tdate, unknown, found
 
 
-def rotated(oc, ivs, ctx, own):
-    """E_rot and the rotated cue betas over T-465's 499 seeded rotations, as in the scorer's run()."""
+def rotated(oc, ivs, ctx, own, lo_cue=0):
+    """E_rot and the rotated cue betas over T-465's 499 seeded rotations, as in the scorer's run(); lo_cue as in
+    T-465's design() (--insert-late: the (0.25, 2] window)."""
     rsets = oc.risk_sets(ivs)
     rot_z, betas = [0] * len(rsets), []
     for rot in oc.rotation_shifts(ctx, oc.ROTATIONS):
-        Dr = oc.design(ivs, rsets, {t: sorted(rot[t].values()) for t in ctx}, own)
+        Dr = oc.design(ivs, rsets, {t: sorted(rot[t].values()) for t in ctx}, own, lo_cue=lo_cue)
         rot_z = [a + X[pos][0] for a, (_, X, pos) in zip(rot_z, Dr)]
         betas.append(oc.fit(Dr, oc.FULL)[0])
     return sum(rot_z) / len(betas), betas
 
 
-def primary(oc, label, rows, tdate, unknown, found):
-    """The scorer's primary block (its run(), rotations included) on the given timelines."""
+def primary(oc, label, rows, tdate, unknown, found, lo_cue=0):
+    """The scorer's primary block (its run(), rotations included) on the given timelines; lo_cue > 0 drops cue ends
+    in the first lo_cue ticks, as the scorer's reported (0.25, 2] window row. Returns HR, p_lower and the encounter
+    jackknife interval of the HR."""
     ivs, why, ctx, cause = rs.silences(oc, rows, tdate, unknown)
     oth, own = rs.clocks(oc, ctx)
-    E_rot, betas = rotated(oc, ivs, ctx, own)
+    E_rot, betas = rotated(oc, ivs, ctx, own, lo_cue)
 
     def build(iv):
-        return oc.design(iv, oc.risk_sets(iv), oth, own)
+        return oc.design(iv, oc.risk_sets(iv), oth, own, lo_cue=lo_cue)
 
     D = build(ivs)
     O, E_own = oc.observed(D), oc.e_own(D)
@@ -216,7 +220,8 @@ def primary(oc, label, rows, tdate, unknown, found):
     beta = oc.fit(D, oc.FULL)[0]
     R = len(betas)
     p_lower = (1 + sum(b <= beta for b in betas)) / (1 + R)
-    return math.exp(beta), p_lower
+    se = rs.jackknife(oc, ivs, build)
+    return math.exp(beta), p_lower, (math.exp(beta - 1.96 * se), math.exp(beta + 1.96 * se))
 
 
 # ---------------------------------------------------------------- checks
@@ -442,13 +447,26 @@ def listener_like(data, recs, names):
             yield name, c, ends, centres
 
 
-def run_insert(oc, data):
-    recs, *_, names = setup(oc, data)
-    print(
-        "== Insertion, added after an internal review before merging; the reviewer's figures came first. C3's "
-        "listener-like groups in every bin enter the timelines as codas through the scorer's coda() and role(); "
-        f"tail: starts within {TAIL} s after the end of an annotated coda with an IPI within {rs.PRIMARY[2]} ms"
-    )
+def run_insert(oc, data, late=False):
+    """--insert; late (--insert-late, Addendum G): the same insertions scored with the cue window (0.25, 2]."""
+    recs, rows, tdate, unknown, names = setup(oc, data)
+    lo_cue = oc.CUE // 8 if late else 0
+    if late:
+        ivs, _, ctx, _ = rs.silences(oc, rows, tdate, unknown)
+        D = oc.design(ivs, oc.risk_sets(ivs), *rs.clocks(oc, ctx), lo_cue=lo_cue)
+        base = (oc.observed(D), f"{oc.e_own(D):.6f}", f"{math.exp(oc.fit(D, oc.FULL)[0]):.6f}")
+        assert base == (18, "29.069345", "0.458684"), base
+        print(
+            "== Addendum G: the --insert variants with the cue window (0.25, 2] (the scorer's lo_cue = CUE // 8). "
+            f"Without insertions this reproduces the scored run's (0.25, 2] row: O {base[0]}, E_own {base[1]}, "
+            f"HR {base[2]}"
+        )
+    else:
+        print(
+            "== Insertion, added after an internal review before merging; the reviewer's figures came first. C3's "
+            "listener-like groups in every bin enter the timelines as codas through the scorer's coda() and role(); "
+            f"tail: starts within {TAIL} s after the end of an annotated coda with an IPI within {rs.PRIMARY[2]} ms"
+        )
     extra = {}
     for name, c, ends, centres in listener_like(data, recs, names):
         extra.setdefault(name, []).append(c)
@@ -461,9 +479,23 @@ def run_insert(oc, data):
             + f", tail {'yes' if tail(c, recs[name]) else 'no'}"
         )
     clean = {n: [c for c in cs if not tail(c, recs[n])] for n, cs in extra.items()}
+    out = {}
     for label, add in (("all listener-like groups added", extra), ("tails left out", clean)):
         k = sum(map(len, add.values()))
-        primary(oc, f"{label} ({k} groups)", *timelines(oc, recs, never, add))
+        label = f"{label} ({k} groups)" + (", cue window (0.25, 2]" if late else "")
+        out[label] = primary(oc, label, *timelines(oc, recs, never, add), lo_cue=lo_cue)
+    if late:
+        hr, _, (lo, hi) = next(iter(out.values()))
+        within = hr < 0.70 and hi < 1
+        print(
+            f"READING G (reported only; the frozen verdict stays supported): with all 25 groups and the (0.25, 2] "
+            f"window HR {hr:.6f} ({lo:.6f} to {hi:.6f}); "
+            + (
+                "below 0.70 with an upper bound below 1, so the insertion sensitivity comes from the first 0.25 s"
+                if within
+                else "not below 0.70 with an upper bound below 1, so the insertion sensitivity extends into (0.25, 2]"
+            )
+        )
 
 
 def replica_run(times, src):
@@ -724,7 +756,7 @@ def run(oc, data):
     )
     print("-- Rival 1: the censoring rule removes quick starts")
     a = check_a(recs, names)
-    hr, p_lower = primary(
+    hr, p_lower, _ = primary(
         oc, f"B1. Unknown codas with an IPI within {B1_NEAR:.2f} ms of the centre as own", *timelines(oc, recs, b1)
     )
     against_b1 = hr >= 0.90 or p_lower > 0.05
@@ -810,7 +842,7 @@ def main():
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--c2", action="store_true")
     mode.add_argument("--c3", action="store_true")
-    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo", "--sep"):
+    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo", "--sep", "--insert-late"):
         mode.add_argument(flag, action="store_true")
     args = parser.parse_args()
     if args.test:
@@ -818,6 +850,7 @@ def main():
     oc = rs.load_t465(args.data_dir / "t465")
     modes = {"c2": run_c2, "c3": run_c3, "insert": run_insert, "dates": run_dates, "overlap": run_overlap}
     modes["ipi_agree"], modes["echo"], modes["sep"] = run_ipi_agree, run_echo, run_sep
+    modes["insert_late"] = lambda oc, data: run_insert(oc, data, late=True)
     next((f for k, f in modes.items() if getattr(args, k)), run)(oc, args.data_dir)
 
 
