@@ -44,11 +44,11 @@ The unclassified '?' codas are longer and faster-opening in these summaries.
 
 | Subset | n | TV | Date-bootstrap 95% CI | Dominant clans |
 | --- | ---: | ---: | ---: | --- |
-| all | 687 | 0.1408 | [0.078, 0.214] | SH .28, PO .25, SI .21 |
-| **a/i (classified)** | 374 | **0.1790** | [0.111, 0.256] | SH .55, SI .26 |
-| **? (unclassified)** | 313 | **0.1103** | [0.059, 0.203] | PO .53, RI .27 |
-| a | 136 | 0.2436 | [0.128, 0.356] | RI .33, SH .33, FP .22 |
-| i | 238 | 0.1479 | [0.098, 0.241] | SH .81 |
+| all | 687 | 0.1408 | [0.087, 0.220] | SH .28, PO .25, SI .21 |
+| **a/i (classified)** | 374 | **0.1790** | [0.108, 0.269] | SH .55, SI .26 |
+| **? (unclassified)** | 313 | **0.1103** | [0.060, 0.206] | PO .53, RI .27 |
+| a | 136 | 0.2436 | [0.126, 0.348] | RI .33, SH .33, FP .22 |
+| i | 238 | 0.1479 | [0.102, 0.247] | SH .81 |
 
 ### Observed ordering
 
@@ -60,7 +60,7 @@ pooled error of 0.141.
 
 ## Honest limits
 
-- **The bootstrap CIs overlap** (a/i [0.111, 0.256] vs ? [0.059, 0.203]): the
+- **The bootstrap CIs overlap** (a/i [0.108, 0.269] vs ? [0.060, 0.206]): the
   difference is suggestive, not decisive. The 'a' subset (n=136) is small and its TV
   estimate noisy.
 - **The cause is not resolved.** The subset ordering does not distinguish a

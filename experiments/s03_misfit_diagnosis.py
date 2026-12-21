@@ -144,7 +144,9 @@ def main():
         obs = counts(items)
         w = em(P, obs)
         t = tv(P, w, obs)
-        ci = boot_tv(P, items, args.boot, args.seed + hash(name) % 1000)
+        # Fixed offsets keep the date bootstrap stable across processes.
+        seed_offset = {"all": 0, "a/i": 1, "?": 2, "a": 3, "i": 4}[name]
+        ci = boot_tv(P, items, args.boot, args.seed + seed_offset)
         top = sorted(zip(CLANS, w), key=lambda x: -x[1])[:3]
         res[name] = t
         cis = f"[{ci[0]:.4f}, {ci[1]:.4f}]" if ci else "n/a"
