@@ -216,3 +216,25 @@ and print paired uncertainty for both receiver checks. These are
 secondary diagnostics. No receiver selection or change to the tests.
 The reserve inputs are still downloading. File names, groups and
 all decisions stay as planned.
+
+## A withheld sensor for disputed development gaps
+
+After the freeze, the [frozen scorer](https://github.com/Waland2/whales2human/commit/c2e39890429e5601a7953b594e08f58e4443d469)
+gave eight development returns ≥1.6 periods. Four had earlier candidates on A1–A3.
+The B1–B3 test required **both** trains. Can another hydrophone
+corroborate just the recipient's intervening pulse? Use the
+[logic of #70's buoy check](bottom_buoys.py) on the bottom array,
+including C, which we have not yet analyzed. This is retrospective,
+development only. Leave all frozen forecasts and reserve code unchanged.
+
+- For each long gap look for B's four anchor clicks and original
+  return on C (±1.5 s from A1) and B1, B2, B3 (±3.5 s). Use the
+  initial peak detector. Set the offset at B's fourth click. Require
+  exactly one offset with one peak at each other time within 4 ms.
+  Repeat on A2 and A3 as a check on sensitivity at known receivers.
+- Only then use the intervening pulse times, where available.
+  On each aligned sensor use the weaker peak detector of #70.
+  Require exactly one peak within 4 ms and none shifting the target
+  by −40, −20, +20 or +40 ms. Report all alignments and control
+  hits. One additional sensor passing would corroborate timing only.
+  Missing alignments are inconclusive. No extra test on reserve.
