@@ -4229,3 +4229,26 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Late waveform replicas
+
+[T-753](../theories/failed/late-replica.md) · [Plan](late-replica-plan.md) ·
+[Challenge](late-replica-checks.md)
+
+Place the seven paired-tag sheets and mono FLACs in
+[sensor-shape.sha256](sensor-shape.sha256) under `$D/S04` with original file
+names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/late_replica.py "$D"
+~~~
+
+Expect `primary pairs positions 9 36` and `primary pairs positions 13 52`.
+The second primary `combined` line begins `0.74285 0.72387 0.42634 1.15897
+5.43141 1.06154`. The header gives the H1 to H4 order. Row lines start with
+A and B sheet rows and position count. A and B lines contain only H1 to H3.
+Errors use milliseconds. Each bin line starts at 8 ms in 1 ms steps with 24
+ms included at the right endpoint. The final number is the fraction in the
+two edge bins.
