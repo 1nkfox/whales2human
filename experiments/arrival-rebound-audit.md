@@ -15,3 +15,15 @@ fourth-channel marks. Count how many fourth checks remain when no
 BCD history or target pulse can be reused (greedy chronological within
 date). Keep thresholds and main score unchanged. These are checks of
 one apparent pair and correlated opportunities, not a fresh test.
+
+The strict pair has positive leads on all receivers but negative
+slack for every retained optimum (at 1450 m/s, −958 to −574 ms).
+The last marks straddle a one-second track boundary. The first audit
+asserted a common second and stopped before scoring slack. Use the
+respective track seconds and approximate a stationary reference
+during 428 ms. Try to overturn the sign over the entire ±5 ms
+tolerance rather than only best fits. Cover each assumed depth by
+square cells on the original domain, pruning impossible delay ranges
+by the triangle inequality. Bound slack conservatively on retained
+cells, or show a feasible counterexample. This concerns this click
+versus the last B mark. Check the later B return separately.

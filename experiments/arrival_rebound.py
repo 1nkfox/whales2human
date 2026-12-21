@@ -15,7 +15,7 @@ MS, RATE = lead.MS, lead.RATE
 END = 120*RATE
 
 
-def locations(pos, p, fourth):
+def locations(pos, p, fourth, speed=1450):
     """Multi-start damped Gauss-Newton in each horizontal plane."""
     receivers = pos[:, :, p.t//RATE]
     observed = np.array([p.x, p.y, fourth])/MS
@@ -30,12 +30,12 @@ def locations(pos, p, fourth):
         points = np.column_stack([xy, z])
         delta = points[:, None, :] - receivers
         dist = np.linalg.norm(delta, axis=2)
-        error = (dist[:, 1:]-dist[:, :1])/1.45 - observed
+        error = (dist[:, 1:]-dist[:, :1])/(speed/1000) - observed
         loss = (error**2).sum(axis=1)
         take = loss < best
         best[take], solutions[take], residual[take] = loss[take], points[take], error[take]
         unit = delta[:, :, :2]/dist[:, :, None]
-        jac = (unit[:, 1:]-unit[:, :1])/1.45
+        jac = (unit[:, 1:]-unit[:, :1])/(speed/1000)
         jt = jac.transpose(0, 2, 1)
         step = np.linalg.solve(jt @ jac + .0001*np.eye(2), jt @ error[:, :, None])
         xy = np.clip(xy - step[:, :, 0], -4000, 4000)
@@ -72,6 +72,7 @@ def analyze(day, pos, channels):
     b_paths = lead.histories(table, 4, n)
     print(day, "detections", *map(len, channels), "histories", len(a_paths), len(b_paths))
     scores = []
+    used = set()
     for t, b in b_paths.items():
         if t > END-2500*MS:
             n["edge"] += 1
@@ -107,6 +108,10 @@ def analyze(day, pos, channels):
                 center = follow[0].t+witness
                 ok = len(lead.window(check, center, lead.TOL)) == 1
                 early = len(lead.window(check, center-50*MS, lead.TOL)) == 1
+                ids = {(j, tick) for p in b+follow for j, tick in enumerate(p.times())}
+                if not ids & used:
+                    used.update(ids)
+                    n.update(disjoint=1, disjoint_hit=int(ok), disjoint_early=int(early))
                 n.update(tested=1, hit=int(ok), early_hit=int(early))
                 print("verify", day, t, witness, center, int(ok), int(early), round(rms, 3),
                       len(sites), len(fake))
@@ -124,6 +129,8 @@ def analyze(day, pos, channels):
             leads = [u-v for u, v in zip(b[-1].times(), a[-1].times())]
             strict = min(*leads, now+witness-w) > 0
             other, _ = locations(pos, a[-1], w)
+            if strict:
+                print("strict paths", day, a, b, follow, w, witness)
             if len(other) and len(sites):
                 separated = np.linalg.norm(other[:, None]-sites, axis=2).min() > 100
         scores.append(losses)
