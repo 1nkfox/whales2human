@@ -168,4 +168,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
+
 *Reviewed 2026-12-20 in [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344). No discovery changed. The [measured-distance check](theories/failed/measured-companion.md) changes the companion order in a reused trio but does not rescue the prediction.*
