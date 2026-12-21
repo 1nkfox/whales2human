@@ -281,5 +281,11 @@ above changed.
   response. The planted gain shows sensitivity to extra movement and sets no
   limit. That would need moments without a call, matched on the movement
   before them.
+- *Net roll* was never defined, as a [later review](https://github.com/DenisSergeevitch/whales2human/pull/429#pullrequestreview-6434886321)
+  noted. A posture is heading, then minus pitch, then roll (Rz·Ry(−pitch)·Rx).
+  Net roll is the size of the turn about the body's own axis in the rotation from
+  the first posture to the last. The `--orientation` run tests the sign.
+- The quiet time before a call went from 5 s to 3 s during calibration, as told
+  above. That choice saw counts and planted responses, no score.
 - "Its first click" under *Caller and arrival* means the first click of the
   caller's coda, not of a coda on 133b.

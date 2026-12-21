@@ -70,6 +70,8 @@ A [second program](../../experiments/stillness_check.py), written by another age
 
 ## The next decisive test
 
+**A related forecast has failed.** On 101 calls from four of these dates, with both whales tagged, @vezmenov lowered the forecast of rotation 2 to 4 s after the call by 10% ([#454](https://github.com/DenisSergeevitch/whales2human/pull/454)). It helped the receiver's forecast less than the caller's on the average of dates (−.092), driven by two dates with 12 calls. On the two dates with 89 calls it helped the receiver slightly more. That score asks something else, whether a fixed cut beats the wearer's own similar moments. It gives no support to a dip that belongs to *receiving* a call.
+
 These 14 dates are used up. We know of no public sperm whale recordings with both arrival times and movement that have not been used here. On **new dates with tags on both whales**:
 
 - bar wearer codas from 8 s before to 4 s after, for calls and moments alike;

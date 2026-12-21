@@ -424,6 +424,28 @@ def review(tags):
             print(f"    {offset:+} s p={whole(u[ok], dates[ok]):.4f} {NAMES[top]} {u[ok, top].mean():.3f}")
 
 
+def orientation(tags):
+    """Is the pitch sign right, and does it matter? Exact p values over all sign patterns of the dates."""
+    flip, steady = np.array([1, -1, 1, 1, 1, 1, 1]), []
+    for _, _, x in tags.values():
+        steep = np.abs(x[:-10, 1]) > np.radians(70)
+        steady.append([np.nanmedian(turned(y[:-10], y[10:])[0][steep]) for y in (x, x * flip)])
+    steady = np.array(steady)
+    print(f"steeper than 70 degrees, median rotation per second {np.median(steady, 0).round(1)} with our pitch sign and "
+          f"the other, ours is steadier on {(steady[:, 0] < steady[:, 1]).sum()} of {len(steady)} tags")
+    for quiet in (3, 8, 13):
+        sets = select(tags, quiet=quiet)[0]
+        w, dates = np.stack([s["w"] for s in sets]), np.array([s["date"] for s in sets])
+        days, index = np.unique(dates, return_inverse=True)
+        signs = 1 - 2 * ((np.arange(2**len(days))[:, None] >> np.arange(len(days))) & 1)
+        for name, c in (("before", C - 10 * EARLIER), ("after", C)):
+            for sign, x in (("ours", w), ("the other", w * flip)):
+                u, sums = outranked(changes(x, c))[0][:, 0], np.zeros((len(days), 24))
+                np.add.at(sums, index, u - .5)
+                p = (np.abs(signs @ sums).max(1) >= np.abs(sums.sum(0)).max() - 1e-9).mean()
+                print(f"  {quiet} s quiet, {name}, pitch sign {sign}: roll {u[:, 11].mean():.4f}, whole dates p={p:.4f}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
@@ -431,6 +453,7 @@ def main():
     parser.add_argument("--followup", action="store_true")
     parser.add_argument("--review", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--orientation", action="store_true")
     args = parser.parse_args()
     tags = load(args.root)
     sets, tally = select(tags)
@@ -442,6 +465,8 @@ def main():
         return followup(tags)
     if args.review:
         return review(tags)
+    if args.orientation:
+        return orientation(tags)
     after, lead = report("After the call", sets)
     before, _ = report("Before the call", sets, C - 10 * EARLIER)
     print("measure, after, before")
