@@ -317,8 +317,38 @@ def _count(seq):
 
 # ---------------------------------------------------------------- real data
 
-def load_views(s04, s07, s19a):
-    """S04 worksheet rows and the click-confirmed S07 stereo clips joined to S19A (as in caller_audio)."""
+def map_s07(folder, rows, mapfile):
+    """S07 views from a clip -> S19A line map (header = line 1); each entry re-verified by length."""
+    import soundfile as sf
+    views, bad = [], 0
+    with open(mapfile, newline="") as f:
+        for m in csv.DictReader(f):
+            if not m.get("s19a_line"):
+                continue
+            c, line = int(m["clip"]), int(m["s19a_line"])
+            r = rows[line - 2]
+            path = Path(folder) / f"{c}.wav"
+            info = sf.info(path)
+            if abs(info.frames / info.samplerate - 1.0 - float(r["Duration"])) > 2.0 / info.samplerate:
+                bad += 1
+                continue
+            n = int(r["nClicks"])
+            gaps = [float(r[f"ICI{k}"]) for k in range(1, min(n, 41))]
+            ipis = [float(r[f"IPI{k}"]) for k in range(1, min(n, 40) + 1)]
+            ipis = [x if 0 < x < 100 else None for x in ipis]
+            valid = [x for x in ipis if x is not None]
+            views.append(dict(tag=r["Tag"], date="2015-03-02", file=path, key=f"S19A:{line}:clip{c}",
+                              focal=int(float(r["Focal"])) if r["Focal"] not in ("", None) else None,
+                              size=n, table_ipi=float(np.median(valid)) if valid else None,
+                              clicks=list(0.5 + np.cumsum([0.0] + gaps)), click_ipi=ipis, rec=r["REC"],
+                              source="S07"))
+    if bad:
+        raise SystemExit(f"S07 map: {bad} entries fail the length check")
+    return views
+
+
+def load_views(s04, s07, s19a, s07_map=None):
+    """S04 worksheet rows and S07 stereo clips joined to S19A (click-confirmed as in caller_audio, or by a map)."""
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import caller_audio as ca   # same folder; reuses the join and its click check
@@ -327,6 +357,8 @@ def load_views(s04, s07, s19a):
     v04 = ca.read_s04(s04)
     for v in v04:
         v["source"] = "S04"
+    if s07_map:
+        return v04 + map_s07(s07, rows, s07_map)
     v07, _ = ca.join_s07(s07, rows)
     ca.measure_views(v07)
     for v in v07:
@@ -397,6 +429,7 @@ def main():
     ap.add_argument("--s19a")
     ap.add_argument("--out", help="folder for per-view output (outside the repository)")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--s07-map", help="clip,s19a_line CSV for the stereo clips (sequence join); default: duration join + click check")
     ap.add_argument("--unflagged-only", action="store_true",
                     help="development mode: measure only the S04 rows with an empty focal column")
     a = ap.parse_args()
@@ -405,7 +438,7 @@ def main():
     if a.self_test:
         self_test(out=a.out)
         return
-    views = load_views(a.s04, a.s07, a.s19a)
+    views = load_views(a.s04, a.s07, a.s19a, a.s07_map)
     if a.unflagged_only:
         views = [v for v in views if v["source"] == "S04" and v["focal"] is None]
     measure_all(views)

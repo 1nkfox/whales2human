@@ -243,3 +243,7 @@ is rendered with the same renderer, coded from 101 in a random order
 SHA-256 is recorded before the key is opened. The census replaces the
 sample for that stratum; first-sample numbers stay reported. Where a
 clip was also judged by R2, the two readers' verdicts are compared.
+
+Census readings (23 views; 22 read as a point or range, 1 ambiguous)
+recorded before the key was opened, SHA-256
+`0ece228e1880aa7844cd73ecd5240b1e66abc6373c9a21b0eca1ee14380255e5`.

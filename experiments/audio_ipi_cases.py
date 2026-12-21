@@ -91,11 +91,12 @@ def main():
     ap.add_argument("--s07", required=True)
     ap.add_argument("--s19a", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--s07-map")
     a = ap.parse_args()
     import soundfile as sf
     with open(a.cases, newline="") as f:
         cases = list(csv.DictReader(f))
-    views = {v["key"]: v for v in ai.load_views(a.s04, a.s07, a.s19a)}
+    views = {v["key"]: v for v in ai.load_views(a.s04, a.s07, a.s19a, a.s07_map)}
     Path(a.out).mkdir(parents=True, exist_ok=True)
     cache = {}
     for c in cases:
