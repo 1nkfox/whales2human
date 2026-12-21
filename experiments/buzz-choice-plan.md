@@ -95,3 +95,16 @@ by a second calculation. Stop without claiming replication.
 
 Replay from the root using the pinned environment and files with
 `python -m experiments.buzz_choice GULF DOMINICA --cases`.
+
+## Diagnostic frozen after the 30 scores
+
+All five earlier Turn savings were small and positive. All five
+later Turn savings were negative. Their double-mark exclusions differ.
+Before looking at the intersection, restrict the two windows to
+exactly the same alarms. Keep every other rule. Recalculate the two
+Turn savings per date for all five movement scores. Count how often
+the marked member turned among pairs with different labels, how
+many turns supply the wins, and which turns change label. If the
+difference disappears here, exclusions suffice to explain it.
+Otherwise retain the narrower observation and the original verdicts.
+This is a post hoc check on spent data, no new pass or held-out claim.
