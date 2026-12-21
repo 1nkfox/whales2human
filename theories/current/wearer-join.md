@@ -159,6 +159,7 @@ The unchanged model was frozen again and scored on the independent S04 May 2018 
 - **Second implementation from the frozen plans** ([@YevgeniyMovsesov in #865](https://github.com/DenisSergeevitch/whales2human/pull/865), written without importing or running our code). S19A: 457 flags, 1,002 intervals, 959 starts, O 262, E_own 135.90, HR 2.54. May 2018 holdout: 258 intervals, 248 starts, O 53, E_own 28.1411, HR 2.10, and 7 vs 6.88 in the 0–0.2 s bin. Rotations and held-out gains were not reproduced.
   - Data note: S01 `DominicaCodas.csv` writes the same day as both `19/03/2015` and `19-03-2015`. Our counts unify them; a naive reader splits shared dates and gets 249 flags and 1,154 intervals.
   - Adding an onset the wearer cannot yet have heard, in (t, t + 1], to the same model: S19A HR 1.91 vs 2.99 for the heard onset (ratio 1.57, 1.12–2.19); May 2018 ratio 1.76 (0.82–3.69). On May the excess sits 0.2–1 s before the wearer's start, with none near zero.
+  - Stricter cross-view duplicate screen on the holdout: reading sw140b clips 19, 21 and 26 for the screen only, as #516 adopted after review, flags 41 rows instead of 2 and leaves 244 intervals and 234 starts. The heard-onset cue then gives O 51, E_own 27.54, HR 2.07 (vs 53, 28.14, 2.10). Rotations and held-out gain were not rerun under it.
 
 ## What this does and does not show
 
