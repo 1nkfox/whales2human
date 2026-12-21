@@ -58,6 +58,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-358 · Caribbean dialect and depth](clan-depth.md) | Adding the opening's resemblance to EC1 raised ten-second depth displacement error on seven dates combined and on a separate day. | Check whether the new calls even fall within the training range. |
 | [T-372 Trio activity](trio-effort.md) | Nearer in depth ranked correctly 44/96 times after a feeding mark vs 53/96 controls. | Measure arrival and range to both companions on new days. |
 | [T-384 Third gap](third-gap.md) | The other third gap raised error from 26.572 to 27.148 ms. Even selecting time margin and weight in hindsight saved at most 0.787 ms. | Verify caller assignments on new paired openings. |
+| [T-336 Three-click tempo did not improve the forecast of another whale's pitch motion](three-click-pitch.md) | Tempo increased forecast error on seven development dates in aggregate and on a separate date. | Seek new synchronized pairs with both movement histories and independently located callers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
-| [T-336 Three quick clicks predict stronger pitch motion](three-click-pitch.md) | Tempo increased forecast error on seven development dates in aggregate and on a separate date. | Compare with the wearer's recent movement and check the source on a second tag. |
