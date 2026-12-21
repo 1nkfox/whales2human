@@ -150,3 +150,41 @@ susceptibility of this estimator at matched levels. A nonpositive
 gain with that coverage fails the controlled prediction. Otherwise
 inconclusive. Report failures of transfer between settings. All
 mixtures are interventions on recorded signals from one date.
+
+## After scoring · attempts to break the apparent array result
+
+The 19 screened pairs gave six first arrivals with a >7 ms pick only
+on the close side and one only on the far side. We saw their separations,
+pulse picks and inter-sensor delays. The six picks look close to the
+separations. Shortening the window erased this pattern. The May mixture
+gained 15.41 percentage points, nearly all at imposed gaps above 7 ms.
+Neither archive supplies a qualifying natural test. Preserve that limit.
+
+1. Complete the 500 ms shifted comparison with the same stability and
+   isolation screens, and check a −500 ms shift too. Count distinct file
+   numbers and receiver directions. For the unshifted 19, assess whether
+   the two triples can share any single assignment of three channels to
+   the five array positions at 20 m spacing. Allow 1 ms slack on each
+   bound at 1500 m/s. Repeat at 1400 m/s. Passing necessary bounds cannot
+   rule out a reflection. Examine delays of supporting triples and
+   how often the same pair of delays recurs at the same time separation
+   within 1 ms in that file. Check for an extra detected (even unlinked)
+   peak within 2–10 ms on the far side. Count these as warnings only,
+   since constituent pulses also make peaks.
+2. Count first-arrival long picks within 0.10 ms of the near gap.
+   Independently read the native waveforms, remeasure using an FFT,
+   and recompute the primary difference and file omissions. Also use
+   positive autocorrelation only on the same long window. Suppress the
+   competing peak within ±0.6 ms on the close waveform, with a cosine
+   ramp back to full weight by 1.0 ms. Compare with suppressing its
+   mirror (same distance before the first arrival). Do this on every
+   screened pair. A loss only on removing the competitor is consistent
+   with a contribution to the chosen peak. Other arrivals can coexist.
+3. Independently reconstruct the timings on the May inputs, explain
+   differences from the 22 links in the seven-file #202 comparison,
+   verify the primary mix with FFT autocorrelation and a direct cosine
+   taper, and check omissions and long-lag hits. Report sign-only
+   autocorrelation (largest positive peak) at unchanged ±12 ms too.
+   For S19A check whether the zero count survives relaxing the timing
+   screen to three clicks with no uniqueness or clock gate. This is
+   coverage only. No new claim on the same recordings.
