@@ -4622,3 +4622,29 @@ and 47 forward scores ≥.85 for 1499 with the same maximum .86069479.
 The two audit rows give zero passing both rank requirements. Excluded
 edge windows equal total minus complete. Controls pass in both grids
 before and after conversion.
+
+## Four stereo hits and an alternative date
+
+[Search plan](quietjoin-return-plan.md)
+· [Follow-up plan](quietjoin-return-check-plan.md)
+· [Report](../theories/current/quietjoin.md#four-stereo-hits-and-an-alternative-date)
+
+Use Python with NumPy and SciPy as for the previous T-789 searches.
+Under D place S19A/retag.csv and the 1,501 original numbered S07
+WAVs in S07. Use S01 for DominicaCodas.csv and FULL for S28V
+rsos211737_si_002.xlsx. See [sources](../SOURCES.md). Both commands
+check the original input hashes.
+
+```sh
+python3 -IB experiments/quietjoin_return.py "$D"
+python3 -IB experiments/quietjoin_return_check.py "$D" "$S01" "$FULL"
+```
+
+The first command reports every passing file. Order 0 is forward,
+1 reversed, then left rotations starting at one interval. Expect
+904, zero and 1,254 passing forward starts. For all three patterns
+specific is false. Uniform filtering and explicit convolution agree
+on per-frame eligibility. Separate backward intersections and direct
+minima give the same start sets. The second command uses those four
+forward files. Expect 269,651 identical stereo frames between 1392
+and 1404 and zero sample discrepancy with the sw061b lag.

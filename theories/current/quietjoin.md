@@ -1187,3 +1187,84 @@ different receivers and nonuniform timing errors can defeat this
 procedure. Interpolation cannot restore a lost frequency band.
 We still need authenticated sw090a and sw090b audio with a time map
 before checking those overlaps or naming a source.
+
+## Four stereo hits and an alternative date
+
+**Two clips contain the same 269,651 stereo frames.** Their
+27.1 ms shift exactly matches two starts on sw061b on 2 March.
+A search for the [#974](https://github.com/DenisSergeevitch/whales2human/pull/974)
+return on 31 March would count both clips. The seven-mark version
+never passed. We have no original sw090a or sw090b recording to
+resolve the disputed marks.
+
+[Search plan](../../experiments/quietjoin-return-plan.md)
+· [Follow-up plan](../../experiments/quietjoin-return-check-plan.md)
+· [Replay](../../experiments/README.md#four-stereo-hits-and-an-alternative-date)
+
+### Does arbitrary clip padding help?
+
+The previous all-origin search tested other calls in particular
+clips. Here take the five marks on [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment)
+line 2033 (6980, sw090a) and all seven on line 2318 (7270, sw090b).
+Also test the five left after dropping 2 and 4 in **the latter**
+as a post hoc diagnostic from #974. Neither original duration plus
+one second fits a [Paradise et al. S07](../../SOURCES.md#s07-wham-clips)
+file within two frames. This time ignore duration and try every
+possible starting sample allowing complete windows.
+
+Keep the preceding sliding test's power, both channels and ±150 µs
+windows. Every mark must reach 100 times the channel median on
+each channel. Take the weakest of these ratios as score. Include
+only stereo. Of 1,501 clips, 368 were mono and four had unusable
+power medians. A further 47 clips for sw090a or 46 for sw090b
+were too short. One specific lead would require exactly one file
+passing forward and none passing the reversed or cyclic controls.
+
+| Pattern | Clips | Starts | Passing starts | Forward files | Reversed files | Nonzero left rotations, files per shift |
+|---|---:|---:|---:|---|---|---|
+| 6980 five | 1,082 | 40,739,057 | 904 | 1369, 1392, 1404 | 600 | 0, 0, 2 |
+| 7270 seven | 1,083 | 40,821,281 | 0 | none | none | 0, 0, 0, 0, 0 |
+| 7270 reduced | 1,083 | 40,821,281 | 1,254 | 1368, 1369, 1392, 1404 | 600 | 1, 0, 0 |
+
+The rotated hits are 1461 and 1494 for 6980, 600 for reduced 7270.
+Each forward score peaked in 1369. Both five-mark variants reached
+334.34 and the seven marks reached only 86.30. Clips 1258 and
+1260 passed their known first five marks near 0.5 s, both within
+0.18 ms at their best. Two calculations agreed on the passing
+starts using separate power averages and forward versus backward
+tests. Adjacent starts use the same sounds.
+
+### Which comparison could expose a false lead?
+
+After seeing the four files we checked the earlier consecutive
+length placements from [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues)
+and [Vachon et al. S28V](../../SOURCES.md#s28v-caribbean-repertoires).
+Both lists point to 2 March 2015. These catalogues share data.
+By each S01 number look up the corresponding S19A row on sw061b.
+At the expected 0.5 s start, the full 2 March patterns pass in all
+four files and their reversed intervals fail. Arbitrary start
+rescues a reversal in 1368.
+
+| Clip | S01 number | FULL line | S19A line | Marks | Fixed forward | Fixed reverse | Best reverse anywhere |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1368 | 5095 | 7272 | 187 | 5 | 35,656,549 | .645 | 1,170.18 |
+| 1369 | 5096 | 7273 | 188 | 7 | 3,728 | .662 | 4.96 |
+| 1392 | 5119 | 7294 | 190 | 5 | 87,235,075 | .342 | 10.50 |
+| 1404 | 5131 | 7306 | 189 | 5 | 97,870 | .412 | 5.57 |
+
+All four use 120 kHz. Search both stereo prefixes in all six
+pairs, requiring at least 50 ms of continuous overlap and full
+equality through the earlier end. Only 1392 and 1404 pass.
+File 1392 starts 3,252 frames after 1404. Every 6980 start
+passing in 1392 (316 of 316) also passes in 1404, as does every
+reduced 7270 start (403 of 403). S19A starts 7,224.8166 and
+7,224.7895 s differ by exactly those 3,252 frames. The other
+five clip pairs also belong to different waveform components.
+
+The order, earlier-day marks and sample shift give a strong
+alternative to a 31 March assignment. An aligned power peak
+cannot identify the source or path. Nor do lengths authenticate
+dates. Quiet, mono, truncated or differently timed copies could
+escape this search. This is a census of one release, without
+independent encounter sampling. We need native stereo audio tied
+to the two deployment clocks. All prior failures remain.
