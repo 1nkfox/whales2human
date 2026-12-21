@@ -176,3 +176,8 @@ for _ in range(199):
             shifted[group] = np.roll(cue[group], rng.integers(1, len(group)))
     null.append((base-score(shifted)).mean())
 print("shift median p95 >= observed", np.quantile(null, [.5, .95]), sum(null >= gain.mean()))
+print("post-score diagnostics")
+print("cue positive, outcome", Counter(zip((cue > 0).tolist(), y.tolist())))
+scored = [r.lines for r in rows if r.y is not None]
+print("reused B", len({b for a, b, c in scored} & {c for a, b, c in scored}))
+print("largest cues", sorted((r.cue, r.lines) for r in rows if r.y is not None)[-2:])
