@@ -214,4 +214,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
 
+*Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
+
 *Reviewed 2026-12-20 in [PR #382](https://github.com/DenisSergeevitch/whales2human/pull/382). No discovery changed. [A stereo screen](theories/failed/bleik-clangs.md) found no qualifying two-band warning. A delayed replica passed nearly as often as three pulses.*
