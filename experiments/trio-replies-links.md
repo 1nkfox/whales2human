@@ -22,3 +22,23 @@ reversing the gaps with the endpoints unchanged. For illustration keep
 only matches without a reverse hit. Also count any of the six listening
 clips meeting those criteria. Even a match establishes no caller, animal,
 behavior, true source clock, or full exchange. Preserve zero results.
+
+## A short overlap noticed after that lookup
+
+Only lines 179 and 180 had a cue and its next onset among the 52
+forecasts, in 1362.wav and 1382.wav. Their expected shared region
+was about 38.5 ms. A local inspection found 4,621 exactly equal stereo
+frames there, below the 50 ms cutoff of [#83](waveforms-report.md).
+Count every suffix-prefix alignment ≥10 ms on these two full clips in
+both orders and on each channel. Compare reversal of the second clip,
+show how many distinct values occur and measure the difference from
+the annotation-implied separation in samples. Search every 120 kHz
+clip for the first 10 ms of 1382 and the last 10 ms of 1362 to check
+for repeated content. Preserve independent grouping in the older work.
+Use these links only for visualization and a playback reconstruction.
+
+On the continuous stitch, inspect the strongest absolute first difference
+within 1 ms of each of the ten expected marks, separately on each channel.
+Report the measured end-to-next-onset gap and the five-click shape
+comparison against the original two histories. These windows are selected
+by the annotation. The lookup is not independent detection or validation.
