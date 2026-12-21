@@ -26,3 +26,13 @@ separately, without a new decision threshold.
 4. Check whether common S19A rows with truncated recording names on
    061b cross an S01 recording boundary. If needed, remove affected
    pairs without replacing them. The earlier 061b deletion stands.
+
+## After matching exact start times in S01
+
+The shortened names produced no boundary crossing among cases matched
+by tag and decimal start. Nine of the 420 matched source rows differ in
+count or gaps. As a separate exploratory refit require both calls to
+have unique matches in S01 with identical click count, decimal gaps
+and Whale, adjacent on that tag in the same S01 REC. This also loses
+sw103a, which is absent from S01. Keep the primary timeline unchanged.
+Check the same reverse-time comparison and retain both outcomes.
