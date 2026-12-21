@@ -3281,6 +3281,20 @@ python3 -I experiments/syntax_check.py "$D" "$details"
 
 Expect 4,306 scored Pacific codas in Q15, with 60.30 ms error for the correction versus 56.61 ms for the opening beat. The checker should report a gain of −3.684110155 ms. Run the analysis without `--details` for summaries only.
 
+## Shared sound in WhAM clips
+
+[T-83](waveforms-report.md) checks all 1,501 [S07](../SOURCES.md#s07-wham-clips) WAVs. After following the [input instructions](waveforms-report.md#reproduction-and-credit), run from the checkout.
+
+```sh
+python3 -I experiments/waveforms.py "$D" --groups > "$D/groups.csv"
+python3 -I experiments/waveforms_grid.py "$D" > "$D/grid.txt"
+python3 -I experiments/waveforms_copy.py "$D" "$D/groups.csv" --details > "$D/copy.txt"
+```
+
+The [prefix lookup](waveforms-report.md#can-a-lookup-copy-the-next-100-ms) recovered 434/1,501 hidden continuations by filename. It could issue no predictions after grouping. The [follow-up plan](waveforms-copy-plan.md) fixes the split and controls.
+
+The CSV assigns files to 1,029 groups including 708 singletons. Keep each group together when splitting data. These groups cannot establish the number of independent encounters. The second search should report 599 overlapping pairs touching 793 files. For all four tests and individual pulse choices use `python3 -I experiments/waveforms.py "$D" --details`.
+
 ## Next role agreement
 
 [Second-click forecast](../theories/failed/return-at-two.md) · [forecast plan](return-at-two-plan.md) · [recorder comparison](../theories/failed/next-role-agreement.md) · [audit plan](next-role-agreement-plan.md) · [post hoc checks](next-role-agreement-checks.md). Python 3.11+ standard library, tested on Python 3.14.6. Use the original [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment) files. All four programs verify SHA-256 before scoring.
