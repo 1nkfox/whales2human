@@ -350,3 +350,38 @@ A separate local calculation processed the 30 rows one at a time,
 retaining the least cost per pair of type counts. The 3,089 eligible
 allocations agreed. With one fewer error, the maximum for the target
 whale in each case was 28/57. [Worked example and scope](../theories/failed/variety-sex.md#mother-and-daughter).
+
+## Can the scored turns distinguish caller sex from the opening itself?
+
+Exploratory after the first two panels. I have seen the 42 forecasts,
+paired counts by caller and recipient, which four have all peaks, the
+earlier 2005 scores, and text and partial OCR from Schulz (2007). The
+[thesis](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/content)
+appears to have different counts in early F. I have not tallied these
+matched contrasts or scored the older figure. No new encounters.
+
+* Hold B, date, recording and quick/slow X fixed. In the original
+  42, compare the fraction of B openings matching X for each female
+  vs male A within a cell. H is identical. The proposed explanation
+  predicts a higher fraction for the female if her prior D is lower.
+  Show all cells, their exact D order, counts, differences and keys.
+  Repeat restricting to two young callers (especially Knife following
+  Spoon or Canopener on 11 February) and with all four peak checks.
+  If a filter removes a side, give zero **comparisons**. No effect
+  estimate without both sides. Count how many independent dates,
+  callers and recipients carry each sign and drop each date. Even a
+  positive difference is inconclusive without age-matching, at least
+  two dates and two recipients with the same direction under both
+  screens. A nonpositive contrast is a counterexample only locally.
+  Retain the original scoring panel and decisions.
+* Check 2005 F against the earlier work. From Schulz Fig. 3.1 use
+  categorical type counts, excluding unclassified calls, same ≥10
+  minimum, D and cutoff. Check marginal totals and ambiguity before
+  scoring. Compare with 2005 S01 on shared animals, show misses and
+  sex ranks. Bound unreadable values or abstain. Check the recording
+  labels behind supported contrasts against Table 6.1. Different
+  inclusion or attribution rules can change counts. Do not assume
+  one-to-one matching, impute missing names or change any credit.
+  Recount the comparison separately from workbook and waveform
+  results, check the figure by direct pairs or a second publication,
+  and provide locators for the manual steps. Preserve only summaries.
