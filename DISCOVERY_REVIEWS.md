@@ -215,4 +215,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#294](https://github.com/DenisSergeevitch/whales2human/pull/294). No discovery changed. With [all starts fixed](theories/failed/fixed-starts.md), the deficit after the last click missed the planned threshold on seven dates combined.*
 
 *Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
+
+*Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
+
 *Reviewed 2026-12-21 in [#435](https://github.com/DenisSergeevitch/whales2human/pull/435). No discovery changed. [Starting a coda into another whale's clicks](theories/failed/overlap-tempo.md) did not reliably slow the tag wearer's coda (+0.90%, date interval −0.87% to +3.83%, held-out gain −3.86 × 10⁻⁵, p 0.13 on 253 cue cases, 124 from one tag), so the prediction failed and the progress bar is unchanged.*
