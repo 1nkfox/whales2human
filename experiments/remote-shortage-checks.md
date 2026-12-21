@@ -196,3 +196,105 @@ rotations 499: E_rot 53.777555; evidence floor (events >= 100, E_rot >= 30): met
   rows with no Focal label: 0; rows 515
 GATE: precision pass, coverage pass
 ```
+
+## Independent recount: gate output, printed before scoring
+
+[remote_shortage_check.py](remote_shortage_check.py) was written by a separate agent from the plan, T-465's plan and result page and T-738's plan, without reading the scorer. Its gate matches the scorer's on every count above and on E_rot to six decimals.
+
+```text
+python3 -I experiments/remote_shortage_check.py "$DATA_DIR" --gate
+codas (rows with >= 2 clicks): 1184 in 33 recordings; reliable 877
+== gate 1: instrument precision (reliable codas with >= 6 clicks, odd vs even clicks)
+   CETI23-038: codas 3, median |odd - even| 0.0041 ms
+   CETI23-070: codas 1, median |odd - even| 0.0096 ms
+   CETI23-086: codas 3, median |odd - even| 0.0115 ms
+   CETI23-093b: codas 2, median |odd - even| 0.0046 ms
+   CETI23-104: codas 3, median |odd - even| 0.0024 ms
+   CETI23-109: codas 5, median |odd - even| 0.0056 ms
+   CETI23-157: codas 5, median |odd - even| 0.0113 ms
+   CETI23-163: codas 3, median |odd - even| 0.0022 ms
+   CETI23-163b: codas 3, median |odd - even| 0.0021 ms
+   CETI23-163c: codas 4, median |odd - even| 0.0044 ms
+   CETI23-164: codas 10, median |odd - even| 0.0194 ms
+   CETI23-184: codas 4, median |odd - even| 0.0209 ms
+   CETI23-190: codas 5, median |odd - even| 0.0085 ms
+   CETI23-203: codas 7, median |odd - even| 0.0016 ms
+   CETI23-203b: codas 6, median |odd - even| 0.0059 ms
+   CETI23-205: codas 3, median |odd - even| 0.0349 ms
+   CETI23-213: codas 5, median |odd - even| 0.0028 ms
+   CETI23-221: codas 1, median |odd - even| 0.0103 ms
+   CETI23-222: codas 42, median |odd - even| 0.0052 ms
+   CETI23-223: codas 29, median |odd - even| 0.0041 ms
+   CETI23-224: codas 23, median |odd - even| 0.0089 ms
+   CETI23-225: codas 10, median |odd - even| 0.0071 ms
+   CETI23-232: codas 8, median |odd - even| 0.0057 ms
+   CETI23-239: codas 1, median |odd - even| 0.0070 ms
+gate 1: codas 186 (a half without a peak: 0); median |difference| 0.005484 ms; limit 0.02 -> PASS
+== gate 2: coverage per recording (voices: centre/width/n; listeners: own, cue, unknown)
+   CETI22-027 (CETI22-027): codas 91, reliable 79, voices [2.3944/0.0142/41, 3.1015/0.0031/8, 3.1990/0.0162/30]
+      CETI22-027:L1 centre 2.3944 ms: own 36, cue 38, unknown 17
+   CETI23-037 (CETI23-037): codas 80, reliable 43, voices [2.8132/0.0229/10, 3.1446/0.0139/17]
+      CETI23-037:L1 centre 2.8132 ms: own 10, cue 33, unknown 37
+      CETI23-037:L2 centre 3.1446 ms: own 17, cue 24, unknown 39
+   CETI23-038 (CETI23-038): codas 44, reliable 17, voices [-]
+   CETI23-070 (CETI23-070): codas 7, reliable 6, voices [-]
+   CETI23-086 (CETI23-086): codas 7, reliable 6, voices [-]
+   CETI23-093 (CETI23-093): codas 11, reliable 9, voices [-]
+   CETI23-093b (CETI23-093): codas 5, reliable 5, voices [-]
+   CETI23-104 (CETI23-104): codas 8, reliable 4, voices [-]
+   CETI23-109 (CETI23-109): codas 26, reliable 17, voices [2.6928/0.0272/9]
+      CETI23-109:L1 centre 2.6928 ms: own 8, cue 8, unknown 10
+   CETI23-116 (CETI23-116): codas 8, reliable 5, voices [-]
+   CETI23-131 (CETI23-131): codas 7, reliable 7, voices [-]
+   CETI23-157 (CETI23-157): codas 18, reliable 14, voices [3.1170/0.0183/14]
+      CETI23-157:L1 centre 3.1170 ms: own 14, cue 0, unknown 4
+   CETI23-163 (CETI23-163): codas 12, reliable 6, voices [-]
+   CETI23-163b (CETI23-163): codas 7, reliable 3, voices [-]
+   CETI23-163c (CETI23-163): codas 8, reliable 4, voices [-]
+   CETI23-164 (CETI23-164): codas 17, reliable 10, voices [3.6438/0.0127/8]
+      CETI23-164:L1 centre 3.6438 ms: own 8, cue 2, unknown 7
+   CETI23-181 (CETI23-181): codas 7, reliable 5, voices [-]
+   CETI23-184 (CETI23-184): codas 13, reliable 13, voices [3.1237/0.0087/12]
+      CETI23-184:L1 centre 3.1237 ms: own 11, cue 0, unknown 2
+   CETI23-190 (CETI23-190): codas 16, reliable 12, voices [-]
+   CETI23-192 (CETI23-192): codas 8, reliable 7, voices [-]
+   CETI23-203 (CETI23-203): codas 102, reliable 69, voices [2.6524/0.0130/27, 3.1223/0.0174/27]
+      CETI23-203:L1 centre 2.6524 ms: own 25, cue 42, unknown 35
+      CETI23-203:L2 centre 3.1223 ms: own 24, cue 42, unknown 36
+   CETI23-203b (CETI23-203): codas 41, reliable 32, voices [3.1618/0.0285/17]
+      CETI23-203b:L1 centre 3.1618 ms: own 10, cue 18, unknown 13
+   CETI23-203c (CETI23-203): codas 19, reliable 15, voices [-]
+   CETI23-205 (CETI23-205): codas 11, reliable 10, voices [2.7275/0.0169/9]
+      CETI23-205:L1 centre 2.7275 ms: own 9, cue 0, unknown 2
+   CETI23-213 (CETI23-213): codas 25, reliable 21, voices [2.9012/0.0294/18]
+      CETI23-213:L1 centre 2.9012 ms: own 13, cue 3, unknown 9
+   CETI23-213b (CETI23-213): codas 9, reliable 7, voices [-]
+   CETI23-221 (CETI23-221): codas 6, reliable 6, voices [-]
+   CETI23-222 (CETI23-222): codas 172, reliable 147, voices [1.8252/0.0133/21, 2.1757/0.0179/18, 2.7527/0.0656/94, 3.4910/0.0030/8]
+      CETI23-222:L1 centre 1.8252 ms: own 19, cue 126, unknown 27
+      CETI23-222:L2 centre 2.1757 ms: own 17, cue 129, unknown 26
+      CETI23-222:L3 centre 3.4910 ms: own 9, cue 138, unknown 25
+   CETI23-223 (CETI23-223): codas 208, reliable 129, voices [2.8673/0.0312/43, 3.4951/0.0201/12, 4.5200/0.0133/9, 4.6978/0.0361/16, 4.9617/0.0179/8]
+      CETI23-223:L1 centre 2.8673 ms: own 28, cue 98, unknown 82
+      CETI23-223:L2 centre 3.4951 ms: own 11, cue 117, unknown 80
+      CETI23-223:L3 centre 4.5200 ms: own 8, cue 120, unknown 80
+      CETI23-223:L4 centre 4.9617 ms: own 8, cue 120, unknown 80
+   CETI23-224 (CETI23-224): codas 97, reliable 89, voices [2.7121/0.0206/20, 2.8837/0.0217/10, 3.2688/0.0153/18, 3.4172/0.0247/35]
+      CETI23-224:L1 centre 2.7121 ms: own 14, cue 67, unknown 16
+      CETI23-224:L2 centre 2.8837 ms: own 10, cue 77, unknown 10
+      CETI23-224:L3 centre 3.2688 ms: own 16, cue 71, unknown 10
+      CETI23-224:L4 centre 3.4172 ms: own 22, cue 58, unknown 17
+   CETI23-225 (CETI23-225): codas 52, reliable 45, voices [2.8793/0.0134/15, 3.4810/0.0269/21]
+      CETI23-225:L1 centre 2.8793 ms: own 13, cue 30, unknown 9
+      CETI23-225:L2 centre 3.4810 ms: own 14, cue 26, unknown 12
+   CETI23-232 (CETI23-232): codas 10, reliable 10, voices [3.3426/0.0135/10]
+      CETI23-232:L1 centre 3.3426 ms: own 10, cue 0, unknown 0
+   CETI23-239 (CETI23-239): codas 32, reliable 25, voices [3.4042/0.0340/21]
+      CETI23-239:L1 centre 3.4042 ms: own 16, cue 5, unknown 11
+gate 2: listeners 27 in 16 recordings, 15 encounters ['CETI22-027', 'CETI23-037', 'CETI23-109', 'CETI23-157', 'CETI23-164', 'CETI23-184', 'CETI23-203', 'CETI23-205', 'CETI23-213', 'CETI23-222', 'CETI23-223', 'CETI23-224', 'CETI23-225', 'CETI23-232', 'CETI23-239']; own 400, cue 1392, unknown 696; need >= 3 encounters -> PASS
+== gate 3: volume
+candidate own codas: own overlap 69, no follow-up 10, retained 321; sum 400
+silences 321, events 192, censored 129: cluster end 4, unknown coda 124, other 1
+E_rot 53.777555 (499 rotations); evidence floor (events >= 100, E_rot >= 30): met
+gate 4 (S04 instrument check, reported only): not run by this recount
+```
