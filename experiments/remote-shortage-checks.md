@@ -701,3 +701,41 @@ Check C groups all picks first and then drops any group that touches an annotate
 - Candidates are groups of 3–15 picks, at most 3 s long. Binning, exposure and the criterion are the same as C.
 
 C2 *counts against the result* if (0.25, 2] holds at least 13 candidates **and** its rate per second is at least 1.5 times that of (2, 4]. It is added after the post hoc run and never changes the frozen verdict.
+
+## Addendum C2 output (verbatim)
+
+Run at 21:01:53 UTC on 21 December 2026, after the addendum was committed ([1ed0ad8f](https://github.com/lemonleks/whales2human/commit/1ed0ad8f)). Runtime 17 s. The self-tests ran first.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --c2
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== C2. Unannotated click groups, click by click (addendum) in the 16 recordings with a listener (threshold: 10th percentile of annotated clicks' +-2 ms peak levels)
+  CETI22-027: duration 398.1 s, picks 605, candidates 11; per bin 1 in 16.6 s, 1 in 106.9 s, 2 in 50.4 s, 2 in 43.6 s; outside the bins 5
+  CETI23-037: duration 150.0 s, picks 292, candidates 12; per bin 2 in 8.2 s, 5 in 48.3 s, 3 in 26.8 s, 1 in 18.5 s; outside the bins 1
+  CETI23-109: duration 99.0 s, picks 304, candidates 19; per bin 10 in 5.8 s, 4 in 32.9 s, 3 in 17.3 s, 1 in 9.2 s; outside the bins 1
+  CETI23-157: duration 82.0 s, picks 154, candidates 15; per bin 3 in 3.6 s, 5 in 24.5 s, 3 in 25.5 s, 3 in 13.4 s; outside the bins 1
+  CETI23-164: duration 66.0 s, picks 114, candidates 5; per bin 1 in 3.5 s, 1 in 23.7 s, 2 in 16.2 s, 0 in 8.7 s; outside the bins 1
+  CETI23-184: duration 40.0 s, picks 77, candidates 2; per bin 1 in 2.2 s, 1 in 14.2 s, 0 in 13.4 s, 0 in 4.1 s; outside the bins 0
+  CETI23-203: duration 305.0 s, picks 724, candidates 21; per bin 7 in 17.9 s, 8 in 109.6 s, 3 in 56.7 s, 0 in 30.2 s; outside the bins 3
+  CETI23-203b: duration 100.0 s, picks 289, candidates 9; per bin 3 in 6.4 s, 4 in 39.6 s, 1 in 18.0 s, 1 in 2.8 s; outside the bins 0
+  CETI23-205: duration 45.0 s, picks 97, candidates 2; per bin 0 in 2.5 s, 1 in 15.7 s, 0 in 11.8 s, 0 in 7.9 s; outside the bins 1
+  CETI23-213: duration 70.0 s, picks 145, candidates 2; per bin 0 in 4.3 s, 2 in 25.6 s, 0 in 22.2 s, 0 in 6.7 s; outside the bins 0
+  CETI23-222: duration 406.0 s, picks 1862, candidates 62; per bin 37 in 36.9 s, 14 in 171.4 s, 8 in 52.0 s, 3 in 32.7 s; outside the bins 0
+  CETI23-223: duration 602.3 s, picks 2205, candidates 92; per bin 31 in 43.1 s, 41 in 217.4 s, 13 in 89.9 s, 6 in 44.5 s; outside the bins 1
+  CETI23-224: duration 155.0 s, picks 379, candidates 7; per bin 3 in 8.6 s, 3 in 50.0 s, 0 in 30.1 s, 0 in 21.8 s; outside the bins 1
+  CETI23-225: duration 130.0 s, picks 352, candidates 13; per bin 1 in 10.3 s, 10 in 51.7 s, 2 in 25.8 s, 0 in 6.3 s; outside the bins 0
+  CETI23-232: duration 46.0 s, picks 52, candidates 0; per bin 0 in 2.2 s, 0 in 15.3 s, 0 in 12.3 s, 0 in 11.7 s; outside the bins 0
+  CETI23-239: duration 121.0 s, picks 201, candidates 3; per bin 1 in 5.8 s, 1 in 40.0 s, 0 in 22.3 s, 0 in 13.7 s; outside the bins 1
+  (0, 0.25] s: candidates 101, exposure 178.139 s, rate 0.566973 per s
+  (0.25, 2] s: candidates 101, exposure 986.726 s, rate 0.102359 per s
+  (2, 4] s: candidates 40, exposure 490.563 s, rate 0.081539 per s
+  (4, 10] s: candidates 17, exposure 275.734 s, rate 0.061654 per s
+  candidates outside the bins (no earlier end, or more than 10 s after it): 16
+  criterion: (0.25, 2] holds 101 candidates (needs >= 13) and its rate is 1.255335 times that of (2, 4] (needs >= 1.5): does not count against the result
+READING C2: survives C2; the frozen verdict stays supported
+```

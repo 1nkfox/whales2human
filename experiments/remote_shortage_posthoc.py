@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -6,7 +6,9 @@ censoring rule removing quick starts, and missed or merged annotations. Imports 
 (the frozen scorer) unchanged and reuses its parser, IPI estimator, identity rule, timelines, model
 and rotations. DATA_DIR is the scorer's. Nothing is written.
 
---test runs the self-tests of the new pieces (no recordings needed).
+--test runs the self-tests of the new pieces (no recordings needed). --c2 runs only check C2, added after the
+post hoc run and written before running it in remote-shortage-checks.md ("Addendum C2"): check C with
+T-404's click-by-click grouping.
 """
 
 import argparse
@@ -70,23 +72,32 @@ def exposure(spans, duration, bins):
     return out
 
 
-def candidates(picks, spans):
-    """Groups of picks (gaps <= GROUP_GAP) with CLICKS picks, at most SPAN s long, touching no span +- WIDEN."""
+def grouped(times, split):
+    """Groups of times (gaps <= GROUP_GAP, never where split(previous, next)) with CLICKS picks, at most SPAN s long."""
     groups, cur = [], []
-    for t in picks:
-        if cur and t - cur[-1] > GROUP_GAP:
+    for t in times:
+        if cur and (t - cur[-1] > GROUP_GAP or split(cur[-1], t)):
             groups.append(cur)
             cur = []
         cur.append(t)
     if cur:
         groups.append(cur)
+    return [g for g in groups if CLICKS[0] <= len(g) <= CLICKS[1] and g[-1] - g[0] <= SPAN]
+
+
+def candidates(picks, spans):
+    """C: groups of all picks that touch no span +- WIDEN."""
     return [
         g
-        for g in groups
-        if CLICKS[0] <= len(g) <= CLICKS[1]
-        and g[-1] - g[0] <= SPAN
-        and not any(g[0] <= b + WIDEN and g[-1] >= a - WIDEN for a, b in spans)
+        for g in grouped(picks, lambda a, b: False)
+        if not any(g[0] <= b + WIDEN and g[-1] >= a - WIDEN for a, b in spans)
     ]
+
+
+def loose(picks, spans):
+    """C2 (T-404's click-by-click rule): drop picks within WIDEN of a span, regroup the rest, never across a span."""
+    free = [t for t in picks if not any(a - WIDEN <= t <= b + WIDEN for a, b in spans)]
+    return grouped(free, lambda t1, t2: any(t1 < a - WIDEN and b + WIDEN < t2 for a, b in spans))
 
 
 def merged_row(times):
@@ -197,9 +208,9 @@ def check_a(recs, names):
     return against
 
 
-def check_c(data, recs, names):
+def check_c(data, recs, names, group=candidates, label="C. Unannotated click groups"):
     print(
-        f"== C. Unannotated click groups in the {len(names)} recordings with a listener (threshold: "
+        f"== {label} in the {len(names)} recordings with a listener (threshold: "
         f"{PERCENTILE}th percentile of annotated clicks' +-{WINDOW * 1000:g} ms peak levels)"
     )
     digests = {k: v for k, v in rs.manifest("paired-opening.sha256").items() if k.startswith("Remote/")}
@@ -214,7 +225,7 @@ def check_c(data, recs, names):
         picks = find_peaks(env, height=threshold, distance=round(SPACING * rate))[0] / rate
         spans = [(float(c["times"][0]), float(c["times"][-1])) for c in recs[name]]
         ends = sorted(b for _, b in spans)
-        groups = candidates(picks, spans)
+        groups = group(picks, spans)
         bins = [bin_of(age_at(ends, g[0]), C_BINS) for g in groups]
         ex = exposure(spans, len(y) / rate, C_BINS)
         for k in bins:
@@ -268,11 +279,26 @@ def check_d(recs, names, rows, ivs):
     )
 
 
-def run(oc, data):
+def setup(oc, data):
     recs = rs.load(data)
     rows, tdate, unknown, found = timelines(oc, recs, never)
     assert rows == rs.timelines(oc, recs)[0]
     names = sorted({x[0] for x in found})
+    return recs, rows, tdate, unknown, names
+
+
+def run_c2(oc, data):
+    recs, *_, names = setup(oc, data)
+    print(
+        f"inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas {sum(map(len, recs.values()))}; "
+        f"recordings with a listener {len(names)}"
+    )
+    c = check_c(data, recs, names, loose, "C2. Unannotated click groups, click by click (addendum)")
+    print(f"READING C2: {'weakened by C2' if c else 'survives C2'}; the frozen verdict stays supported")
+
+
+def run(oc, data):
+    recs, rows, tdate, unknown, names = setup(oc, data)
     ivs, _, ctx, _ = rs.silences(oc, rows, tdate, unknown)
     D = oc.design(ivs, oc.risk_sets(ivs), *rs.clocks(oc, ctx))
     print(
@@ -324,6 +350,10 @@ def self_test():
     picks = [5.0, 5.5, 6.1, 10.0, 10.1, 20.0, 20.6, 21.2, 21.8, 22.4, 23.0, 23.6, 30.0, 30.2, 30.4]
     assert candidates(picks, [(1.0, 2.0)]) == [[5.0, 5.5, 6.1], [30.0, 30.2, 30.4]]
     assert candidates(picks, [(6.14, 7.0), (29.0, 29.96)]) == []
+    # C2: a pick inside a row is dropped, and groups never join across a row (C drops the whole group)
+    picks, row = [5.0, 5.3, 5.6, 5.9, 6.05, 6.4, 6.7, 7.0], [(6.0, 6.1)]
+    assert loose(picks, row) == [[5.0, 5.3, 5.6, 5.9], [6.4, 6.7, 7.0]] and candidates(picks, row) == []
+    assert loose([5.0, 5.3, 5.96, 6.12, 6.5], row) == []  # 5.96 and 6.12 lie within 50 ms of the row
     # merged rows: one gap over 1 s, or over 3 x the median gap
     assert merged_row([0, 0.2, 0.4, 1.5]) and merged_row([0, 0.1, 0.2, 0.3, 0.7]) and not merged_row([0, 0.2, 0.5])
     # B rules on hand-made codas around a centre of 3.0 ms
@@ -338,11 +368,14 @@ def main():
         description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("data_dir", type=Path)
-    parser.add_argument("--test", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--test", action="store_true")
+    mode.add_argument("--c2", action="store_true")
     args = parser.parse_args()
     if args.test:
         return self_test()
-    run(rs.load_t465(args.data_dir / "t465"), args.data_dir)
+    oc = rs.load_t465(args.data_dir / "t465")
+    (run_c2 if args.c2 else run)(oc, args.data_dir)
 
 
 if __name__ == "__main__":
