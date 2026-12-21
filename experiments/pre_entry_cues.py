@@ -110,7 +110,7 @@ def clock(left, right, c, ta, tb):
     v = [x for x in right if tb-x.start <= 60*S and len(x.marks) >= 4
          and x.marks[3] < tb-1100*MS]
     prior = sorted(links(u, v, False), key=lambda e: -e[0].start)
-    if not prior or (len(prior)>1 and prior[0][0].start == prior[1][0].start):
+    if not prior or (len(prior) > 1 and prior[0][0].start == prior[1][0].start):
         return None
     return prior[0]
 
@@ -125,8 +125,17 @@ def predict(c, right, ta, tb, lag, k=3, width=50):
     return pool[0] if len(pool) == 1 else ("multiple" if pool else "none")
 
 
+def last_start(rows, cutoff):
+    past = [r for r in rows if r.start < cutoff]
+    if not past:
+        return "none"
+    top = max(r.start for r in past)
+    best = [r.line for r in past if r.start == top]
+    return best[0] if len(best) == 1 else "multiple"
+
+
 def scores(case, tags):
-    day, a, b, c, d = case
+    _, a, b, c, d = case
     left, right = tags[a.tag], tags[b.tag]
     t, u = a.start, b.start
     pair = clock(left, right, c, t-100*MS, u)
@@ -140,9 +149,25 @@ def scores(case, tags):
                    guard200=test(guard=200), width100=test(width=100))
     decoys = sum(isinstance(test(offset=lag-j*S), int) for j in range(1, 11)) if pair else 0
     f = Counter(clock=int(bool(pair)), decoys=decoys)
+    # Post hoc baseline. B's truncation point already reveals the entry window.
+    guesses["lastB"] = last_start(right, u-100*MS)
+    guesses["gatedB"] = guesses["lastB"] if c.start < t-100*MS else "late-A"
+    if lag is not None and c.start < t-100*MS:
+        shifts = [test(1, offset=lag-j*S) for j in range(1, 11)]
+        f.update(shifted=len(shifts), unique=sum(isinstance(v, int) for v in shifts),
+                 correct=shifts.count(d.line) if d else 0)
     if d:
+        on = guesses["onset"] == d.line
+        for key in ("lastB", "gatedB"):
+            other = guesses[key] == d.line
+            f["gain-"+key] = int(on and not other)
+            f["loss-"+key] = int(other and not on)
         for k in (0, 1, 2, -1):
-            f[f"visible{k+1 or 'last'}"] = int(c.marks[k]<t-100*MS and d.marks[k]<u-100*MS)
+            visible = c.marks[k] < t-100*MS and d.marks[k] < u-100*MS
+            f["visible" + ("last" if k == -1 else str(k+1))] = int(visible)
+        f["five"] = int(len(c.marks) == 5)
+        f["all_at_match"] = int(guesses["main"] == d.line and f["visiblelast"])
+        f["decoy_trials"] = 10 * int(lag is not None and c.marks[2] < t-100*MS)
         for key, x in guesses.items():
             f[key] = int(x == d.line)
             f["wrong-"+key] = int(isinstance(x, int) and x != d.line)
@@ -156,14 +181,23 @@ def main():
     args = parser.parse_args()
     streams = read(args.csv)
     rows, windows, missing = [], defaultdict(list), Counter()
-    for case in sample(streams):
+    cases = sample(streams)
+    if args.details:
+        print("day entries(A,B) cues(A,B) B-credit [anchor] onset two main entryLag",
+              "uncensored guard0 guard200 width100 decoys lastB gatedB")
+    for case in cases:
         day, a, b, c, d = case
         f, g, pair = scores(case, streams[day])
         if args.details:
             print(day, a.line, b.line, c.line, d.line if d else "-", d.focal if d else "-",
-                  [x.line for x in pair] if pair else [], *g.values(), f["decoys"])
+                  [x.line for x in pair] if pair else [], *list(g.values())[:8], f["decoys"],
+                  g["lastB"], g["gatedB"])
+            if d:
+                leads = [(z.start - w.marks[k])/MS for z, w in ((a, c), (b, d))
+                         for k in (0, 1, 2, -1)]
+                print("leads-ms", a.line, *leads)
         if not d:
-            missing.update({k:int(isinstance(v, int)) for k, v in g.items()})
+            missing.update({k: int(isinstance(v, int)) for k, v in g.items()})
             missing.update(f)
             continue
         separate = all(abs(x.start-t) >= S for x in (a, b) for t in windows[x.tag])
@@ -172,18 +206,23 @@ def main():
                 windows[x.tag].append(x.start)
         rows.append((day, d.focal, separate, f, g["main"]))
     print("no unique full reference, returns only", dict(missing))
-    print("group n clock visible(1,2,3,last) correct", *g, "wrong(same order) decoys")
-    cols = ["clock", "visible1", "visible2", "visible3", "visiblelast", *g,
-            *("wrong-"+key for key in g), "decoys"]
+    print("group n clock visible(1,2,3,last) correct", *g)
+    cols = ["clock", "visible1", "visible2", "visible3", "visiblelast", *g]
     dates = sorted({r[0] for r in rows})
     groups = {"all": rows, "reciprocal": [r for r in rows if r[1] == "1.0"],
               "disjoint": [r for r in rows if r[2]]}
     for day in dates:
         groups[day] = [r for r in rows if r[0] == day]
         groups["omit-"+day] = [r for r in rows if r[0] != day]
+    extra = ["gain-lastB", "loss-lastB", "gain-gatedB", "loss-gatedB", "shifted", "unique", "correct"]
     for name, group in groups.items():
         sums = sum((r[3] for r in group), Counter())
         print(name, len(group), *(sums[k] for k in cols))
+        if name in ("all", "reciprocal") or args.details:
+            print("  wrong among returns", {k: sums["wrong-"+k] for k in g})
+            print("  five marks", sums["five"], "all visible at main hit", sums["all_at_match"],
+                  "three-mark decoy returns / eligible", sums["decoys"], "/", sums["decoy_trials"])
+            print("  onset check", {k: sums[k] for k in extra})
     print("main abstentions", dict(Counter(r[-1] for r in rows if isinstance(r[-1], str))))
 
 
