@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Intervals outside the usual range
+
+[T-967 plan](gap-domains-plan.md) · [Report](../theories/failed/gap-domains.md)
+
+R is [S19A](../SOURCES.md#s19a-retagged-deployment) retag.csv and
+D contains [27 S04 sheets](#other-recordings) under S04/. Both
+readers check the original hashes and the [input list](inputs.sha256).
+Use Python 3.14, NumPy 2.5.5 and xlrd 2.0.2. Keep inputs external.
+
+```sh
+python3 -IB experiments/gap_domains.py "$R" "$D"
+python3 -IB experiments/gap_domains_check.py "$R" "$D"
+```
+
+Expect 115 then 85 triples. Day lines report history, added,
+median, self and replacement losses and the standardized slope.
+Miss lines give maximum excess over history, date, source lines
+(header is one), target and predictions. Bounds give the four
+gains against history, median, self and replacement in blocks
+of lower then upper bootstrap limits, then minimum and maximum
+omission means. Panel lines list earlier, May 20 and May 23
+in order. All 17 fail at least once. Expect four checked panels
+of 14 dates for two outcomes under both row policies.
