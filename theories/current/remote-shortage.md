@@ -1,0 +1,103 @@
+# T-1056 · Does the post-coda shortage transfer to the CETI 2022–23 remote recordings?
+
+@lemonleks with omp (Claude Opus 5.5) · [#1056](https://github.com/DenisSergeevitch/whales2human/pull/1056) · 21 December 2026 · Model from [T-465](https://github.com/DenisSergeevitch/whales2human/pull/465); tag results in [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) and [T-738](https://github.com/DenisSergeevitch/whales2human/pull/738) (open PRs) · [Plan, frozen before scoring](../../experiments/remote-shortage-plan.md) · [Gate, scored output and post hoc checks](../../experiments/remote-shortage-checks.md) · [Post hoc plan](../../experiments/remote-shortage-posthoc-plan.md) · [Replay](../../experiments/README.md#remote-shortage)
+
+**Supported under the frozen rule, in a collection nobody had scored for this question.** The recordings are 33 from 2022–23, made with remote hydrophones by Project CETI and annotated by the University of Haifa team. Whales were told apart by the pulse interval of their clicks. Each started a coda less often in the 2 s after another whale's coda ended than at other moments at the same time since its own last coda: **20 starts against 33.0 expected, hazard ratio 0.44**. The encounter jackknife interval is 0.23–0.83, and none of 499 rotations gave a coefficient as low (p 0.002). The tag recordings gave 0.78 (2014–2016, T-465) and 0.68 (2018, T-516 and T-738). A separate implementation, written from the plan alone, matched every number. Post hoc checks with criteria fixed before running found no sign of the two obvious artefacts: the censoring rule removing quick starts, and missed or merged annotations.
+
+The listeners are inferred. They are 27 tight clusters of pulse intervals measured from the audio, in 16 recordings and 15 encounters, with no ground truth for who is who. Recording dates are not documented, except a header date on the one 2022 file. This is not a discovery, and timing alone cannot show who adjusts.
+
+## Why this test
+
+Every earlier test of this shortage used tag recordings of the Dominica Sperm Whale Project: [S19A](../../SOURCES.md#s19a-retagged-deployment) (2014–2016) and [S04](../../SOURCES.md#s04-may-recordings) (2018). There the listener is the tag wearer, whose codas are annotated from the tag it carries. A shortage seen only on such recordings could come from how tag annotations are made. A second collection tests that: another platform, other years and another annotation team. The question is whether T-465's model, unchanged, still finds the shortage there.
+
+## The test
+
+- **Data.** [S62R](../../SOURCES.md#s62r-remote-codas): 33 Haifa worksheets with click times and their WAV files, 1,184 codas. One recording is from 2022 (CETI22-027; its header says `TAPE=220709`, read as 9 July 2022) and 32 are from 2023. They are checked against [paired-opening.sha256](../../experiments/paired-opening.sha256).
+- **Instrument.** A pulse interval (IPI) per coda from the annotated clicks, as fixed in the plan.
+  - 877 codas are reliable (at least 4 clicks and click agreement of at least 0.6).
+  - Split-half precision: odd against even clicks differ by a median of 0.0055 ms (186 codas). The plan's limit was 0.02 ms.
+- **Listeners.** Per recording, reliable IPIs are grouped into voices. A voice is a listener if it is tight (width ≤ 0.035 ms), at least 0.10 ms from every other voice and has at least 8 own codas. Codas at least 0.10 ms away count as another whale's (cues). The rest are unknown, may be the listener's own, and censor its silence. This gives 27 listeners in 16 recordings and 15 encounters, with 400 own, 1,392 cue and 696 unknown codas.
+- **Model.** T-465's full model, imported unchanged:
+  - one free baseline per listener on time since its own last coda;
+  - the cue: another coda ended in the last 2 s;
+  - other-voice activity and the listener's own recent calling.
+  Encounters (recording numbers, with letter suffixes merged) take the place of dates. 321 silences give 192 events; 124 of the 129 censorings fall at unknown codas. E_rot is 53.78, so the evidence floor of T-738's rule (100 events, E_rot 30) is met.
+
+## Results
+
+| | Starts in the window (O) | Expected at equal own time (E_own) | Hazard ratio (encounter jackknife) |
+| --- | ---: | ---: | --- |
+| **Primary: cue in the last 2 s** | **20** | **33.03** | **0.437 (0.230–0.832)** |
+| Window 0.25–2 s (reported only) | 18 | 29.07 | 0.459 (0.207–1.014) |
+| Strict identity: 5 listeners, 4 encounters (reported only) | 4 | 9.29 | 0.381 (0.244–0.594) |
+| Unknown codas as cues instead of censoring (reported only) | 38 | 58.15 | 0.463 (0.322–0.666) |
+
+The hazard ratios come from the full model, so they are not O / E_own.
+
+- **Rotations.** p_lower 0.002 (median rotated β +0.008), and p_upper 1.000.
+- **Held-out gain** +0.0203 nats per event. It is positive on 5 of the 6 encounters with at least 10 events.
+- **Without CETI23-203**, the encounter with most events, β is −0.718.
+- **Encounters merged when their numbers are at most 5 apart** (11 groups; reported only): the same hazard ratio, with jackknife 0.283–0.675. The verdict is unchanged.
+- **By encounter, O against E_own:**
+  - 2022-027: 1 against 2.91
+  - 203: 1 against 3.91
+  - 222: 9 against 12.86
+  - 223: 6 against 5.12, the one encounter above expectation
+  - 224: 1 against 3.51
+  - 225: 2 against 4.14
+- **Verdict under the frozen rule: supported.**
+
+## Post hoc checks
+
+[Criteria](../../experiments/remote-shortage-posthoc-plan.md) were pushed before the checks ran. [`remote_shortage_posthoc.py`](../../experiments/remote_shortage_posthoc.py) imports the scorer unchanged.
+
+- **A. Is a quick start more often unreliable, and so censored?** No. 72 of 304 codas starting 0.25–2 s after another coda's end lack a reliable IPI (0.237), against 147 of 607 at 2–10 s (0.242).
+- **B1. Unknown codas within 0.10 ms of the listener counted as its own.** HR 0.444 (0.318–0.620), p_lower 0.002, with 328 events.
+- **B2. Every unknown coda counted as the listener's own.** This is an extreme bound, since it hands listeners codas that are surely other whales'. HR 0.604 (0.474–0.769), p_lower 0.002.
+- **C. Unannotated click groups,** found by the plan's detector, as a sign of missed codas. Groups starting 0.25–2 s after an annotated end appear at 0.020 per second, against 0.035 at 2–4 s and 0.044 at 4–10 s. Missed codas are not concentrated where the shortage is. C cannot see a missed coda within 0.7 s of an annotated one, because the two merge into one group. C2, written after this run and before it was run, removes that blind spot with T-404's click-by-click rule. It finds 101 unannotated groups 0.25–2 s after an end, at 1.26 times the rate at 2–4 s. That is below the 1.5 times that would count against the result, but the surplus of about 21 groups exceeds the deficit of 13 starts.
+- **C3. Do those groups look like a listener?** Also written before it was run. Only 6 of the groups in 0.25–2 s carry a reliable pulse interval within 0.05 ms of a listener in their recording, against the 13 needed to fill the deficit. Their rate there is lower than at 2–4 s: 0.0061 against 0.0082 per second.
+- **The first 0.25 s** after an end holds far more unannotated groups: 101, of which 13 are listener-like, mostly in CETI23-222 and 223. They could be echoes or unannotated coda tails. They lie outside the cue windows that count here and were not examined further.
+- **D. Possible merged rows.** 41 of 1,184 rows have a gap over 1 s or over three times their median gap. 14 of them are a listener's own codas, and 5 of those end a silence as events, all in CETI23-232.
+
+No criterion counted against the result.
+
+## Checks
+
+- **Before outcomes.**
+  - The plan was pushed at 20:39:27 UTC on 21 December ([a08bccc](https://github.com/lemonleks/whales2human/blob/a08bccc1/experiments/remote-shortage-plan.md)).
+  - At 20:52:58 one push carried the scorer, its self-tests and gate, the independent recount and its gate ([febfb20](https://github.com/lemonleks/whales2human/commit/febfb205)).
+  - The scored output was pushed at 20:54:08 ([40a8efe](https://github.com/lemonleks/whales2human/commit/40a8efeb)).
+  - The post hoc criteria followed at 20:54:45 ([31a4a76](https://github.com/lemonleks/whales2human/commit/31a4a762)), before those checks ran. Push times are from the fork's activity log.
+- **Independent recount.** [`remote_shortage_check.py`](../../experiments/remote_shortage_check.py) was written by a separate agent from the plan, T-465's plan and result page and T-738's plan, without reading the scorer. It has its own parser, IPI estimator, identity rule and censoring, and uses T-465's code only for the model fit. It matches the scorer on:
+  - every gate count, and E_rot to six decimals;
+  - O, E_own, β, the interval and both rotation p-values;
+  - the held-out gain, the β without CETI23-203 and the verdict.
+  It does not compute the reported-only rows or the post hoc checks.
+- **Self-tests.** The IPI estimator recovers synthetic intervals of 2.1234, 3.2468 and 4.4321 ms within 0.005 ms. In a synthetic world where the listener withholds for 2 s after other codas, β is −4.99; where it ignores them, β is +0.05.
+- **Instrument on S04 (reported only).** On the 19 S04 tag clips, the same estimator agrees with the worksheets' `IPI [ms]` within 0.10 ms for 79% of wearer codas and 52% of other codas. Its own split-half precision there is 0.0037 and 0.0044 ms. The estimator is precise, but why the worksheet IPIs differ for other whales' codas is not established here.
+
+## What this does and does not show
+
+- **It shows:** under T-465's frozen model, the shortage appears in a different collection, with other years, platform and annotators. The listeners there are identified by pulse interval rather than by wearing a tag, and the shortage is larger than on tags.
+- **It does not show who adjusts.** A caller that times its codas to the listener's quiet spells fits the same timing ([#901](https://github.com/DenisSergeevitch/whales2human/pull/901)).
+- **It does not show that the listeners are single whales.**
+  - 69 of 400 own codas overlap the next own coda. That is a sign of two whales with close intervals, or of rows annotated twice.
+  - No caller identity here has been checked against an independent source.
+- **It does not show complete annotation.** Missed codas are checked only by C, C2 and C3, which use a simple detector.
+- **It does not give a real-time forecast.** The cue uses annotated coda ends.
+- **Limits.**
+  - The encounters are grouped by file number because dates are missing.
+  - Most recordings last under 2 minutes, so the 15 encounters contribute very unequally.
+  - CETI23-232's possibly merged rows carry 5 events.
+
+**Already seen before the plan** (also listed in it):
+- outcome-free IPI histograms, precision and listener counts for these recordings;
+- the S04 IPI comparison;
+- open PR T02 paired openings' unlabelled reply timing on the same files;
+- every tag result named above.
+
+## Next test
+
+- **Ground truth for the identity rule.** Find encounters with a tagged whale and a remote recording at the same time, and check that the tagged whale's codas form one voice.
+- **New recordings.** Freeze this whole pipeline and score remote recordings not yet released or annotated.
+- **Who adjusts.** Paired tags with the other whale's own rhythm (#901) remain the route.

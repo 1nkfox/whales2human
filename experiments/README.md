@@ -4229,3 +4229,44 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Remote shortage
+
+[Plan](remote-shortage-plan.md) · [scorer](remote_shortage.py) · [independent recount](remote_shortage_check.py) · [post hoc checks](remote_shortage_posthoc.py) and their [plan](remote-shortage-posthoc-plan.md) · [recorded outputs](remote-shortage-checks.md) · [result](../theories/current/remote-shortage.md).
+
+Use an external directory `D`. Put the 33 [S62R](../SOURCES.md#s62r-remote-codas) remote worksheets and their WAV files in `$D/Remote`, without renaming or converting them. [remote-shortage-files.tsv](remote-shortage-files.tsv) gives each file's Drive id, and the files are checked against [paired-opening.sha256](paired-opening.sha256). The reported-only S04 instrument check needs the 19 [S04](#other-recordings) sample clips used by T-738 and their worksheets in `$D/S04`. T-465's `own_cycle.py` is fetched from #465 at `82356744` and checked by SHA-256.
+
+```sh
+mkdir -p "$D/Remote" "$D/t465"
+tail -n +2 experiments/remote-shortage-files.tsv | while IFS=$'\t' read -r name id; do
+  curl -fLsS "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$D/Remote/$name" || exit 1
+done
+git fetch https://github.com/Takexito/whales2human 82356744f9dd2a83442171f62051976493ed624e
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+python3 -m venv "$D/env"; P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 xlrd==2.0.2
+"$P" -I experiments/remote_shortage.py "$D" --test
+"$P" -I experiments/remote_shortage.py "$D" --gate
+"$P" -I experiments/remote_shortage.py "$D"
+"$P" -I experiments/remote_shortage_check.py "$D" --test
+"$P" -I experiments/remote_shortage_check.py "$D"
+"$P" -I experiments/remote_shortage_posthoc.py "$D" --test
+"$P" -I experiments/remote_shortage_posthoc.py "$D"
+"$P" -I experiments/remote_shortage_posthoc.py "$D" --c2
+"$P" -I experiments/remote_shortage_posthoc.py "$D" --c3
+```
+
+Tested with Python 3.13.3. The scorer and the recount each take about 20 s, and the post hoc run about 85 s.
+
+**Expected output.**
+- **Gate.** Precision median 0.0055 ms over 186 codas. 27 listeners in 16 recordings and 15 encounters; own 400, cue 1,392, unknown 696. 321 silences, 192 events, 129 censored (124 at unknown codas). E_rot 53.777555, so the floor is met.
+- **Scored run.** O 20, E_own 33.029998, β −0.826986 (HR 0.437366, encounter jackknife 0.229812 to 0.832369), p_lower 0.0020, held-out gain 0.020329, and "VERDICT: supported". The recount prints the same numbers.
+- **Post hoc run.**
+  - A: 0.236842 against a limit of 0.363262.
+  - B1: HR 0.444456, p_lower 0.0020.
+  - B2: HR 0.604.
+  - C: (0.25, 2] holds 20 candidates at 0.585 times the (2, 4] rate.
+  - D: 41 rows flagged.
+  - The run ends "READING: survives".
+- **`--c2`.** (0.25, 2] holds 101 candidates at 1.255 times the (2, 4] rate.
+- **`--c3`.** 6 listener-like candidates in (0.25, 2] (rate 0.006081 per s), against 4 in (2, 4] (0.008154). The criterion does not count against the result.
