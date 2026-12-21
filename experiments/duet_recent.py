@@ -311,6 +311,123 @@ def open_test(histories, origins, trials, details, blind=False):
         print("present, candidates (2=2+), nearest, unique, count", *keys, n)
 
 
+def recordings(folder):
+    # Bøttcher et al., Fig. 4. Each filled disk denotes one recording.
+    path = folder/"bottcher2018.pdf"
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != (
+                "c739f64d1f1c908c90166eb569dc09192ec901ec35cdbe89acab3332e67c808b"):
+            raise ValueError("Unexpected edition of Bøttcher et al. (2018)")
+    years = defaultdict(dict)
+    with pdfplumber.open(path, pages=[4, 7]) as pdf:
+        counts, page = pdf.pages
+        total = {line[1]: int(line.split()[1]) for line in counts.extract_text().splitlines()
+                 if line.startswith("#") and line[1].isdigit()}
+        frame, = [r for r in page.rects if r["top"] > 550 and r["width"] > 285 and r["height"] > 168]
+        legend = sorted((r["top"], r["non_stroking_color"]) for r in page.rects
+                        if 79 < r["x0"] < 80 and 670 < r["top"] < 720)
+        for w, (_, color) in zip("234679", legend, strict=True):
+            dots = [s for s in page.curves if s["non_stroking_color"] == color and len(s["pts"]) == 11
+                    and frame["top"] < s["top"] < frame["bottom"] and abs(s["width"]-3.61) < .01]
+            assert len(dots) == total[w]
+            for dot in dots:
+                x = (dot["x0"]+dot["x1"])/2
+                y = (dot["top"]+dot["bottom"])/2
+                date = 2004+12*(x-frame["x0"])/frame["width"]
+                yr = round(date)
+                assert abs(yr-date) < .02
+                us = round(2000+1500*(frame["bottom"]-y)/frame["height"])
+                group = years[yr].setdefault(w, [])
+                group.append(Visit(w, len(group)+1, yr, us))
+    print("towed Table I", total, "plotted", sum(len(g) for groups in years.values() for g in groups.values()))
+    return years
+
+
+def single_reference(groups):
+    # All draws of one recording for each candidate. One vote per
+    # returning ID, averaged over queries and draws. Permute ID blocks
+    # once per year, consistently over every draw in that year.
+    matrix = Counter()
+    results = []
+    queries = [w for w in groups if len(groups[w]) > 1]
+    for sample in product(*groups.values()):
+        credit = []
+        for w in queries:
+            refs = sorted(sample, key=lambda r: r.name != w)
+            qs = [q for q in groups[w] if q != refs[0]]
+            credit.append(average(scores(q, refs) for q in qs))
+            for q in qs:
+                gaps = [distance(q, r) for r in refs]
+                for r, gap in zip(refs, gaps):
+                    if gap == min(gaps):
+                        matrix[w, r.name] += 1/(len(qs)*gaps.count(gap))
+        results.append(average(credit))
+    null = [fmean(matrix[w, dest] for w, dest in zip(groups, order) if w in queries)/len(results)
+            for order in permutations(groups)]
+    assert abs(null[0]-average(results)[5]) < 1e-10
+    print("one per ID", len(results), "draws", fmt(average(results)))
+    return average(results), null
+
+
+def towed(folder, details):
+    trials, nulls, draws, rosters = [], [], [], []
+    for yr, groups in sorted(recordings(folder).items()):
+        print("year", yr, "counts", {w: len(v) for w, v in groups.items()})
+        if len(groups) < 2:
+            continue
+        for w, recordings_w in groups.items():
+            for q in recordings_w:
+                refs = {}
+                for name, recordings_i in groups.items():
+                    values = [r.ipi for r in recordings_i if r != q]
+                    if values:
+                        refs[name] = Visit(name, 0, yr, round(fmean(values)))
+                if w not in refs:
+                    print("absent", q.label(), "nearest and unique", *choose(q, refs.values()))
+                    continue
+                choices = [refs.pop(w), *refs.values()]
+                trials.append((q, choices))
+                if details:
+                    print("towed", yr, q.label(), "own then alternatives, signed gaps us",
+                          *(f"{r.name}={q.ipi-r.ipi}" for r in choices))
+        rosters.append(groups)
+        result, null = single_reference(groups)
+        draws.append(result)
+        nulls.append(null)
+
+    def summarize(rows):
+        both = defaultdict(list)
+        for q, refs in rows:
+            both[q.t, q.name].append((q, refs))
+        years = defaultdict(list)
+        for (yr, w), subset in both.items():
+            years[yr].append(rates(subset))
+        return average([average(a) for a in years.values()]), average([rates(a) for a in both.values()])
+
+    ids = sorted({q.name for q, _ in trials})
+    years = sorted({q.t for q, _ in trials})
+    assert len(ids) >= 4 and len(years) >= 3
+    print("towed pooled", len(trials), fmt(rates(trials)))
+    print("equal years then IDs", fmt(summarize(trials)[0]), "equal ID-year", fmt(summarize(trials)[1]))
+    challenges(trials)
+    for yr in years:
+        rows = [(q, r) for q, r in trials if q.t == yr]
+        print("year rates", yr, len(rows), fmt(summarize(rows)[0]))
+        print("omit year", yr, fmt(summarize([(q, r) for q, r in trials if q.t != yr])[0]))
+    for w in ids:
+        rows = [(q, [r for r in refs if r.name != w]) for q, refs in trials if q.name != w]
+        print("omit ID", w, fmt(summarize(rows)[0]))
+    observed = average(draws)
+    tail, total = 0, 0
+    for draw in product(*nulls):
+        total += 1
+        tail += fmean(draw) >= observed[5]-1e-10
+    print("single equal years", fmt(observed), "whole-name tail", tail, "/", total)
+    best = max(fmean(fmean(order.index(w) == min(map(order.index, group)) for w in group if len(group[w]) > 1)
+                     for group in rosters) for order in permutations(ids))
+    print("best fixed preference", best)
+
+
 def main(folder, details):
     path = folder/"dickson2020.pdf"
     with path.open("rb") as stream:
@@ -343,5 +460,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--towed", action="store_true", help="also check Dominica within each field year")
     args = parser.parse_args()
     main(args.root, args.details)
+    if args.towed:
+        towed(args.root, args.details)
