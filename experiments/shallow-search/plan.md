@@ -127,3 +127,19 @@ selection. Also refit at all 60 whole-second origins of the minute
 grid, applied to all dates together. Check the full and spaced samples.
 These reuse the same dives. Do not choose a preferred grid.
 Score April only by the frozen replay protocol.
+
+## Replay decision
+
+Removing the three warnings reversed the development gain (−.003553
+with refitting). Half of the minute origins gained. April at the
+original offset gave 1/16 versus 10/50 and .222702 → .196896 despite
+the lower fast rate. Both clock changes gained too. The shallow-time
+comparison alone scored .175933. The primary verdict stays inconclusive.
+
+After seeing this, split the April saving by fast and slower calls.
+From the saved probabilities, compare forcing the slower update everywhere
+and enumerate all paired circular shifts of the actual flags within each
+direction, leaving the development estimates fixed. This distinguishes
+good timing from a general reduction of overpredicted risks and a change
+in the proportion of fast windows. These are diagnostics on the spent
+replay. No new forecasts on the raw data.
