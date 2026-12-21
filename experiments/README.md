@@ -4279,7 +4279,8 @@ checkout. No manual steps.
 S2 on annotated views and S3 read per-view features (`f1`, `f2`, `f3`,
 table IPI, tool probability) from the `views.csv` written by
 `caller_audio.py --out "$O"` in
-[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT).
+[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)
+(SHA-256 `947bf8b203377adc1b340175297827ab43ca4e42fabef5574c9541db2c27dd9a` at that PR's head).
 That is the only input from another analysis: the S3 level-only model
 uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that

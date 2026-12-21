@@ -18,12 +18,14 @@ exchanged:
   (both tags, all three long trains), so they are other whales. Moving
   the zero by its own uncertainty puts every decided view on one side
   (0/27 or 21/0).
-- **The wearers called from too close together.** Codas credited to the
+- **The credited calls are too close in delay.** Codas credited to the
   two wearers differ in inter-tag delay by at most 3 ms within 30 s, and
   by 0.2–1.7 ms within 10 s. One source's own delay wanders by a median
   0.3–0.6 ms over 3–25 s, a far tag can time the wrong pulse (about
   3 ms, one pulse interval), and the nose-to-tag distance is a few
-  metres. All three are as large as the contrast.
+  metres. All three are as large as the contrast. That fits wearers
+  calling within a few metres of each other, or credits that do not
+  separate two sources; these recordings cannot tell which.
 
 Every frozen test is **inconclusive**: the focal flags (S1, 4 decided
 focal views in one window, 20 needed across both), the "loudest =
@@ -91,12 +93,17 @@ A synthetic pair with 30 ppm drift and a weak far-tag first pulse is
 recovered at 29.3 ppm with every side right.
 
 The delays in a15/b19 form two persistent tracks near +2.5 to +2.7 ms
-and −2.9 ms (52–144 clicks each), with other sources out to −11 and
+and −2.9 ms (52–144 clicks each), with small trains out to −11 and
 +7 ms. After scoring we checked their levels: −16.6 to −23.3 dB on tag a
 and −19.3 to −28.5 dB on tag b, relative to each tag's reference, where
 wearer-credited clicks sit near 0 dB. They are not the wearers' own
 clicks, so their midpoint is not the clock zero, and moving the offset
 by ±h puts every decided view on one side (0/27 or 21/0).
+Small trains at the extremes behave more like the wearers: −11.3 ms
+(9 clicks, −1.6 dB on tag b) and +6.9 to +7.2 ms (4–5 clicks, about
+−1.8 dB on tag a) are near wearer level on their nearer tag. They are
+too few to set a zero, and their 7–11 dB level difference between tags
+is small for a whale's own clicks, so they do not settle it.
 
 ### Controls that can land on the same click train
 
@@ -128,10 +135,15 @@ are the three clipped both-credited links at 35–45 s (a15 rows 3, 4
 and 5). There the detector and the link recount disagree by
 2.75–2.94 ms, about one pulse interval: the detector times an earlier
 weak arrival on tag b, the recount the annotated strong pulse. With the
-recount timing all three move to a's side. Wearer clicks on these tags
-are often saturated, as [#389](https://github.com/DenisSergeevitch/whales2human/pull/389)
-found in the same window, so a clipped click can shift both its level
-and its timed pulse.
+recount timing all three move to a's side. The two timings pick different
+pulses on tag b. The detector's earlier weak arrival is most likely P0,
+the pulse tag a times for the wearer's own click. Pairing P0 on tag a
+with a later pulse on tag b biases the delay toward a's side by one
+pulse interval, so the recount's move to a's side is expected from the
+pulse choice. Clipping, which
+[#389](https://github.com/DenisSergeevitch/whales2human/pull/389) found
+in the same window, changes these clicks' levels but can move a timed
+peak by only a fraction of a millisecond.
 
 ## Exploratory: without a clock zero
 
@@ -173,7 +185,7 @@ point the same way (already seen before this plan, descriptive only):
 calls credited to A only read 3.30 and 3.25 ms in the two windows,
 calls credited to B only 3.36 and 3.33 ms, and for most of these calls
 the two tags agree within 0.05 ms. That fits two emitters a few metres
-apart. The same PR finds that single-estimator pulse intervals of
+apart, or one emitter. The same PR finds that single-estimator pulse intervals of
 non-wearer clicks are unreliable on these 2018 tags, so this is not a
 test. It mirrors [T-297](pair-range.md#exploratory-what-the-two-way-delays-imply)
 on the 2015 pairs: credited codas from opposite whales with two-way path
@@ -222,6 +234,8 @@ Any one of these, on two simultaneously tagged whales:
    pairs that do not overlap, or shifts off the trains' click interval,
    instead of fixed time shifts.
 
-All counts reuse recordings that T-202, T-389, T-81 and the
+All counts reuse recordings that T-202,
+[#389](https://github.com/DenisSergeevitch/whales2human/pull/389),
+[#81](https://github.com/DenisSergeevitch/whales2human/pull/81) and the
 caller-from-audio check analysed; this is a measurement on one date,
 not a new encounter.
