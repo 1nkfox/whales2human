@@ -1,7 +1,7 @@
 """Assign one newly marked click after two clicks per known track."""
 import argparse
 import subprocess
-from collections import Counter
+from collections import Counter, namedtuple
 from hashlib import file_digest
 from itertools import combinations
 from pathlib import Path
@@ -12,6 +12,8 @@ import xlrd
 HERE = Path(__file__).resolve().parent
 MS = 60  # samples per ms
 NAMES = 'level rhythm shape arbitration earlier'.split()
+Event = namedtuple('Event', 'clip k t past ref pred quality check')
+Check = namedtuple('Check', 'margins isolated clear varied alt')
 
 
 def manifest(name):
@@ -48,6 +50,7 @@ def preference(a, b):
 
 
 def correlation(shapes):
+    # Zero lag for two 121-sample signals is index 120. Shift by up to 15 samples.
     return np.array([max(abs(np.correlate(s, shapes[-1], 'full')[105:136]))
                      for s in shapes[:-1]])
 
@@ -62,14 +65,15 @@ def classify(t, past, present, earlier):
         i, j = np.flatnonzero(np.array(past) == row)
         rhythm = -abs(np.log((t[-1] - t[j]) / (t[j] - t[i])))
         scores.append([rhythm, *cues[[i, j]].mean(axis=0)])
-    rhythm, level, shape, before = map(lambda pair: preference(*pair), zip(*scores))
+    rhythm, level, shape, before = [preference(*pair) for pair in zip(*scores)]
+    margins = np.subtract(*scores)[:2]  # rhythm and level, A minus B
 
     def decide(vote):
         if '-' in (level, rhythm):
             return '-'
         return level if level == rhythm else vote
 
-    return level + rhythm + shape + decide(shape) + decide(before)
+    return level + rhythm + shape + decide(shape) + decide(before), margins
 
 
 def replay(root, counts):
@@ -113,7 +117,7 @@ def replay(root, counts):
                 counts['reuse'] += 1
                 continue
             used.update(past)
-            answers = classify(t, past, current, previous)
+            answers, margins = classify(t, past, current, previous)
             noise = signal[t[:, None] + np.arange(-1200, -300)].std(axis=1)
             clip_flag = abs(signal[t[:, None] + np.arange(-180, 181)]).max() >= .999 * 32768
             weak = np.any(current[1] < 5 * noise)
@@ -121,40 +125,84 @@ def replay(root, counts):
             ref = key.get(marks[k][1], 'X')
             counts['kept'] += 1
             quality = ('C' if clip_flag else '') + ('W' if weak else '') or '.'
-            yield clip, k, t, past, ref, answers, quality
+            # Retrospective sensitivity checks. No feedback to the classifier.
+            isolated = all(abs(x - 30 * MS - y) > 6 * MS for x in t for y, _ in marks)
+            clear = k + 1 == len(marks) or marks[k+1][0] - t[4] > 6 * MS
+            lag2 = t[3] - t[2] if past[2] == past[0] else t[2] - t[3]
+            varied = abs(lag2 - (t[1] - t[0])) > 8 * MS
+            alt = 'A' if past[3] == past[1] else 'B'
+            check = Check(margins, isolated, clear, varied, alt)
+            yield Event(clip, k, t, past, ref, answers, quality, check)
 
 
 def report(events, details):
     flagged = set()
     for (i, a), (j, b) in combinations(enumerate(events), 2):
-        if a[0] != b[0] and a[0][:5] == b[0][:5]:
-            if max(abs(np.diff(a[2]) - np.diff(b[2]))) <= 2 * MS:
+        if a.clip != b.clip and a.clip[:5] == b.clip[:5]:
+            if max(abs(np.diff(a.t) - np.diff(b.t))) <= 2 * MS:
                 flagged.update((i, j))
     print('cross-file flags', len(flagged))
     print('clip, target rank (1-based), sample (0-based), rows, ref, choices, flags')
-    for clip, k, t, past, ref, pred, quality in events:
+    for clip, k, t, past, ref, pred, quality, _ in events:
         if details or pred[3] != ref:
             print(clip, k + 1, t[-1], *past, ref, pred, quality)
 
     def show(label, subset):
         hits = Counter()
-        for _, _, _, _, ref, pred, _ in subset:
+        for _, _, _, _, ref, pred, _, _ in subset:
             hits.update(name for name, choice in zip(NAMES, pred) if choice == ref)
         print(label, len(subset), *(hits[name] for name in NAMES))
 
+    def conflict(e):
+        return e.pred[0] != e.pred[1] and '-' not in e.pred[:2]
+
     print('group N correct:', *NAMES)
     show('all', events)
-    show('disagree', [e for e in events if e[5][0] != e[5][1] and '-' not in e[5][:2]])
-    show('clean', [e for e in events if e[-1] == '.'])
+    show('disagree', [e for e in events if conflict(e)])
+    show('clean', [e for e in events if e.quality == '.'])
     show('unique', [e for i, e in enumerate(events) if i not in flagged])
-    print('targets', dict(Counter(e[4] for e in events)), 'abstentions',
-          [sum(e[5][i] == '-' for e in events) for i in range(len(NAMES))])
-    print('quality flags', dict(Counter(e[-1] for e in events)))
+    print('targets', dict(Counter(e.ref for e in events)), 'abstentions',
+          [sum(e.pred[i] == '-' for e in events) for i in range(len(NAMES))])
+    print('quality flags', dict(Counter(e.quality for e in events)))
     for size in (5, 6, None):
-        for group in sorted({e[0][:size] for e in events}):
-            show(group, [e for e in events if e[0][:size] == group])
+        for group in sorted({e.clip[:size] for e in events}):
+            show(group, [e for e in events if e.clip[:size] == group])
             if size:
-                show('without_' + group, [e for e in events if e[0][:size] != group])
+                show('without_' + group, [e for e in events if e.clip[:size] != group])
+
+    print('post hoc')
+    used = {(e.clip, j) for e in events for j in range(e.k-4, e.k+1)}
+    print('distinct marks', len(used))
+    show('within two rows', [e for e in events if e.ref != 'X'])
+    first = {}
+    for event in events:
+        first.setdefault(event.clip, event)
+    show('first per file', list(first.values()))
+    show('isolated control', [e for e in events if e.check.isolated])
+    show('isolated target', [e for e in events if e.check.clear])
+    show('variable lag', [e for e in events if e.check.varied])
+    print('level comparison (+win, -loss), and disagreements (N, arbitration, level)')
+    for size in (0, 5, None):
+        for group in sorted({e.clip[:size] for e in events}):
+            rows = [e for e in events if e.clip[:size] == group]
+            diffs = [(e.pred[3] == e.ref) - (e.pred[0] == e.ref) for e in rows]
+            disagreements = [e for e in rows if conflict(e)]
+            print(group or 'all', diffs.count(1), diffs.count(-1), len(disagreements),
+                  *(sum(e.pred[i] == e.ref for e in disagreements) for i in (3, 0)))
+
+    for name, rows in [('all', events), ('conflicts', [e for e in events if conflict(e)]),
+                       ('isolated conflicts', [e for e in events if e.check.isolated and conflict(e)])]:
+        print(name, len(rows), 'alternate, earlier, shape, sum',
+              sum(e.check.alt == e.ref for e in rows), sum(e.pred[4] == e.ref for e in rows),
+              sum(e.pred[2] == e.ref for e in rows), sum(preference(sum(e.check.margins), 0) == e.ref for e in rows))
+
+    # Sweep level weight from 0 to 1. A tie cannot increase the hit count.
+    rhythm, level = np.array([e.check.margins for e in events]).T
+    sign = np.array([{'A': 1, 'B': -1, 'X': 0}[e.ref] for e in events])
+    cuts = [0.] + sorted(a / (a-b) for a, b in zip(rhythm, level) if a*b < 0) + [1.]
+    weights = [0., 1.] + [(a+b)/2 for a, b in zip(cuts, cuts[1:])]
+    print('best level + rhythm with hindsight',
+          max(sum(sign * (w*level + (1-w)*rhythm) > 0) for w in weights))
 
 
 if __name__ == '__main__':
