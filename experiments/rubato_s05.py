@@ -1,6 +1,7 @@
 """Bound on tempo following: does a whale's next coda move toward the one it just heard?
 
-Replication on the 2023 birth encounter (S05). Frozen plan: experiments/rubato-s05-plan.md. Standard library only.
+Run on the 2023 birth encounter (S05), planned as a replication. Its voices (SegmentWhale) are overlap lanes rebuilt from
+timing, not caller identity, so the result is a descriptive check on annotation lanes. Frozen plan: experiments/rubato-s05-plan.md. Standard library only.
 
     python3 -I experiments/rubato_bound.py "$D/S05/Haifa_annotations.csv"
 """
@@ -42,7 +43,9 @@ def load(path):
                 continue
             gaps = tuple(v[:k])
             rec = r["Recording"]
-            # "date" is the cluster key; here one segment of the 8 July 2023 encounter
+            # "date" is the cluster key; here one segment of the 8 July 2023 encounter.
+            # SegmentWhale is an overlap lane rebuilt from timing (1 + the largest label still sounding), not caller
+            # identity: "role" here means lane, so this run is a descriptive check on lanes (see rubato-following.md).
             recs[rec].append(dict(line=i, rec=rec, date=rec, n=k + 1, role=r["SegmentWhale"],
                                   t0=float(r["TfS"]), dur=sum(gaps), gaps=gaps))
     for rec, v in recs.items():
