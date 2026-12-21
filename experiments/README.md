@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-555 Earlier and later peaks
+
+[Plan](peak-arrow-plan.md) · [Result](../theories/failed/peak-arrow.md)
+· [Source](../SOURCES.md#s101b-buzz-tables). Save Data Sheet 1 outside
+the repository as buzz.zip. The [T-119 reader](buzz_peaks.py) checks
+the ZIP hash. Its clock constants suffice. No manual steps.
+
+```sh
+python -m venv "$D/arrow"
+"$D/arrow/bin/python" -m pip install numpy==2.4.6
+"$D/arrow/bin/python" -I experiments/peak_arrow.py "$D/buzz.zip" --rows
+```
+
+Tested with Python 3.14. Expect 294 training cases, then 26 and 46
+bracketed targets. In each row find B, prior B, earlier A, later A,
+both peak counts and squared losses for repeat, history, context,
+earlier and later. Earlier minus later error is +.00005605 and
+−.00006513. Deletion ranges give percentage gains against context
+then later. Omit --rows to suppress individual scores and exclusions.
