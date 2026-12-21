@@ -306,20 +306,34 @@ def summarize(cases, logit, q):
     strata = [np.asarray(rows) for rows in strata.values() if len(rows) > 1]
     movable = sum(len(rows) for rows in strata if np.ptp(mark[rows]) > 0)
     rng = np.random.default_rng(20261221)
-    as_good = 0
+    as_good = marks_as_good = 0
     for _ in range(999):
         rotated = residual.copy()
+        rotated_marks = mark.copy()
         for rows in strata:
-            rotated[rows] = np.roll(residual[rows], rng.integers(len(rows)))
+            offset = rng.integers(len(rows))
+            rotated[rows] = np.roll(residual[rows], offset)
+            rotated_marks[rows] = np.roll(mark[rows], offset)
         placebo = equal_group(baseline - loss(y, logit + CUE_WEIGHT * rotated))
         as_good += placebo >= overall - 1e-14
+        # Post hoc sensitivity: keep each case's expected q in place.
+        marks_placebo = equal_group(baseline - loss(y, logit + CUE_WEIGHT * (rotated_marks - q)))
+        marks_as_good += marks_placebo >= overall - 1e-14
     tail = (1 + as_good) / 1000
     print(f"rotation {as_good}/999 as good, tail {tail:.3f}, mixed-stratum minutes {movable}")
+    print(f"post hoc mark-only rotation {marks_as_good}/999 as good, "
+          f"tail {(1 + marks_as_good) / 1000:.3f}")
 
     # The log-loss saving is concave in the common weight. A nonpositive
     # initial slope rules out gains for every positive weight in this family.
     slope = equal_group((y - sigmoid(logit)) * residual)
     print(f"initial slope of equal-deployment saving {slope:+.9f}")
+    if overall < 0:
+        # By concavity, all weights above CUE_WEIGHT lose. The tangent at
+        # zero bounds the saving on the remaining interval.
+        bound = CUE_WEIGHT * max(0, slope)
+        print(f"post hoc bound over nonnegative weights {bound:.9f} "
+              f"({bound / equal_group(baseline):.4%})")
     if len(cases) < 120 or min(y.sum(), len(y) - y.sum()) < 20 or supported < 3:
         print(f"verdict insufficient support ({supported} qualifying deployments)")
     elif relative < 0.01 or sum(gain > 0 for gain in group_gains) < 3 or omit_score <= 0:
