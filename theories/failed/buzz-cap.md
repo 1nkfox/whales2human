@@ -90,3 +90,68 @@ because further events there cover exactly the same bins. These
 are calculations on the same two deployments. A different clock
 or label definition could change the constraints. Testing whether
 real detections agree needs separately audited event times.
+
+## How much of the multiplicity does a lower bound recover?
+
+**282 of 952, or 29.62%**, on two simulated clocks drawn from the
+same annotated starts. The minimum reached half the known count on
+9 of 27 informative tags. Both tests missed the [planned
+thresholds](../../experiments/buzz-cap-transfer-plan.md). Keep the
+lower bound for what the flags require. It is a poor substitute for
+a count of all minutes with multiple starts. In particular, 29.62%
+does not supply a correction factor for the 33 bins on 250.
+
+### Which recordings could test this?
+
+The [S164F cruise report](../../SOURCES.md#s164f-double-deployments),
+Table 3.1 note 1 and Figure 3.12, identifies additional double deployments
+253a/b and 255a/b. The [S160W table](../../SOURCES.md#s160w-norway-2019-paired-tags)
+has 557 and 1,059 rows for their b devices but **no rows for either
+a device**. A subsequent tag or a different wearer cannot stand in
+for a missing simultaneous record. We did not find a new same-wearer
+pair with event times for both instruments in the checked releases.
+
+[Isojunno and Miller's S101B](../../SOURCES.md#s101b-buzz-tables)
+provides 3,715 distinct annotated starts on 28 deployments in 2005–17.
+All 28 IDs also occur in [S148M](../../SOURCES.md#s148m-norwegian-minute-records).
+None occurs in S160W. Treat the older tables as overlapping evidence.
+These are other deployments with **one event list per tag**, reused
+in earlier studies. The replay tests information loss on binning.
+It cannot replicate agreement between two physical devices.
+
+### Freeze the starts, then hide the counts
+
+Use `sfromtot` in seconds relative to each recording's own start.
+There is no time-zone conversion, UTC join or attachment-time
+correction. Using tag-on instead of recording start can change the
+bin phase, as in the [earlier timing audit](duration.md). Our clocks
+are synthetic and cannot locate these events relative to another
+animal's clock. Of 103,294 rows, 99,579 lack a deployment identifier.
+All named starts were finite, with no coincident duplicates per tag.
+
+On each tag apply half-open minute bins with offsets zero and 35.2 s,
+then hide all counts except presence. Keep a blank bin on each side
+of the finite list. A zero denotes no listed start there. It does
+not establish recording coverage or silence. Both views count in
+the denominator. Their bins are dependent. Sum the forced minima
+and compare that sum with the actual number of bins containing at
+least two **listed** starts. This ratio measures counts, without
+identifying which bins were recovered.
+
+| Second offset | Starts | Known multiple bins | Forced minimum | Ratio | Tags reaching half |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 35.2 s | 3,715 | 952 | 282 | 29.62% | 9/27 |
+| 0 s | 3,715 | 944 | 0 | 0% | 0/27 |
+| 10 s | 3,715 | 953 | 167 | 17.52% | 3/28 |
+| 20 s | 3,715 | 972 | 274 | 28.19% | 7/28 |
+| 30 s | 3,715 | 955 | 299 | 31.31% | 9/27 |
+| 35.2 s, filtBool1 true | 1,891 | 308 | 130 | 42.21% | 12/24 |
+
+On sw05_199c there were 126 multiple bins but only ten were required.
+On sw05_196a the minimum reached nine of eleven. Sw09_141a had no
+multiple bin at the main offset. Omitting each recording year in
+turn left ratios from 27.32% to 33.47%. Several tags share dates.
+A second implementation using rational time and interval assignments
+agreed on all 28 primary tag counts and all six summaries. The exact
+bound never exceeded the known count. This exploratory check does
+not address clock drift, detector error or unlisted buzzes.

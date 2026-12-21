@@ -4248,3 +4248,25 @@ Expect zero required double bins and zero flips on 248, 33 required
 double bins and 33 flips on 250. The latter has 166 positive runs,
 33 odd. The independent program checks both optima and the 383
 minimum common starts under the exact-label assumption.
+
+For the [simulated-clock calibration](buzz-cap-transfer-plan.md)
+download [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) as
+`$D/buzz.zip`. Both programs verify the ZIP digest and read only
+the event CSV. No extraction or R code is needed. Python 3.14.6
+standard library tested.
+
+```sh
+python3 -IB experiments/buzz_cap_replay.py "$D/buzz.zip" --details
+python3 -IB experiments/buzz_cap_replay_check.py "$D/buzz.zip"
+```
+
+Expect 282 required of 952 multiple bins at 35.2 s, with 9/27 tags
+reaching half. For the optional source overlap check use the same
+environment as the two-tag calculation plus [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+
+```sh
+python3 -IB experiments/buzz_cap_inventory.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
+```
+
+Expect 28 S101B tag IDs also in S148M, zero in S160W and no S160W
+rows for 253a or 255a.
