@@ -4229,3 +4229,31 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Other numbered roles
+
+[T-946 plan](role-transfer-plan.md) · [Results](../theories/current/role-transfer.md)
+
+Save [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment) and
+[S58B/codasp.csv and S58B/codamd.csv](../SOURCES.md#s58b-spectral-labels)
+under external folder D. The primary reader checks all three hashes.
+Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/role_transfer.py "$D"
+python3 -IB experiments/role_transfer_check.py "$D"
+```
+
+New rows give date, local role, P/A/B CSV lines, cue and outcome.
+Support rows give cases, dates, tags, distinct source rows, event
+count when binary and local role counts before and after filtering.
+Day and summary losses are history, history plus cue, constant, cue
+substitutions and zero for isolate-slow. Summaries start with cases,
+dates, varying dates, nonmodal cues and events, ending with slope and
+decision. Gains give mean, resampled limits, omission range and wins.
+Misses give maximum loss increase from constant, date, lines, target
+and losses. Expect 106 pooled pulse triples and 200 pooled waits.
+Decision rows give original, additional, combined and overall scope.
+The independent checker prints panel, question, nonreuse flag,
+case count, date losses checked and maximum difference. Expect
+880 losses within 1e−9.
