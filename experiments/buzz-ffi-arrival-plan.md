@@ -1,0 +1,32 @@
+# Could the same rapid run precede a plotted turn?
+
+T-300 · @lazarevtill with OpenAI Codex · 21 December 2026 UTC
+
+Exploratory availability check following @weals-theater's #505 and
+the [Norwegian plots](../theories/failed/buzz-ffi.md). I know the
+turns, the prior S300T all-offset counts, tag-on times, list
+inventory and #429's 4230.11 s offset on 241. No train correspondences
+scored yet against those turns. These click lists have no waveform or
+source labels. Even a unique match needs audio to certify it.
+
+Use each of the earlier 499 and 137 dense decisions once. S300T
+has both tags on 182, 186, 241, 255 and 259. Missing 244a excludes
+244/245. Align per-tag sss to tag-on UTC per S101T and S164F.
+Check all integer origin changes within ±120 s by median absolute
+depth error at clicks against the nearest plotted vertex within 3 s,
+using the first half of each plot only. Require ≥500 observations on
+each half, both median errors ≤5 m and late 90th percentile ≤15 m.
+Do not optimize for pulse agreement. Without a plot (259a) use S160W
+minute depths with listed clicks within 1 s, minimum 30 per half.
+Report failures and offsets. Retain tag-on as a separate challenge.
+
+For each A mark window [u−60,u), look for 20 consecutive clicks
+with gaps ≤100 ms on both tags. Require corresponding gaps within
+2 ms and a common offset within 2 ms per click. Allow 5 s either
+side of fitted origin for travel and error. Look for any 20-click
+segment starting in the bin, also for zeros and the reversed
+interval pattern on B. Repeat tolerating ±60 s relative offset
+and in each case using first clicks within ±5 s of bin boundaries
+as a sensitivity. Report if any identified positive survives. Trace
+any match to its row and check it separately. Never recode zero as
+silence. Even a lack of matches could reflect annotation filters.
