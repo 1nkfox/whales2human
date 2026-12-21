@@ -45,6 +45,8 @@ def changes(root, tags, calls):
             excluded = Counter()
             day = score.trials(tag, calls, sensor, {}, Decimal(a)/T,
                                angle_cache=angles, flow=excluded)
+            if excluded["unknown"]:
+                raise ValueError(f"Missing follow-up on {tag} at offset {a}/{T}")
             # Count midpoints in [a,b). Exact boundaries have zero duration.
             for reason, n in excluded.items():
                 flow[reason] += n*(b//2-a//2)
@@ -54,8 +56,9 @@ def changes(root, tags, calls):
             for r in day:
                 if r.sign == 1:
                     early[r.call.line] += b//2-a//2
-            # Only the scored inputs enter the fits, losses and shift means.
-            key = [(r.call.line, r.sign, r.features, r.net[6], r.net[8]) for r in day]
+            # Include both the earlier control and the forecast even at exact ties.
+            key = [(r.call.line, r.sign, r.features, r.net[0], r.net[2], r.net[6], r.net[8])
+                   for r in day]
             if key != previous:
                 updates[a][tag] = day
                 previous = key
