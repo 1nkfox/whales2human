@@ -45,7 +45,7 @@ about direct arrivals or continuous pressure.
 
 ## After the shared-minute comparison
 
-The first run stopped on the R mask type. [After converting the vector](https://github.com/lazarevtill/whales2human/commit/805a79f3)
+The first run stopped on the R mask type. [After converting the vector](https://github.com/lazarevtill/whales2human/commit/805a79f3b2773f56ef41bdcab5a98739f5ce9859)
 both added pairs and the shared comparison fell below 20 events.
 The d flag raised loss on both recipients without d pressure. Extend
 the same pre-existing no-slowing cut to this flags-only check. Also

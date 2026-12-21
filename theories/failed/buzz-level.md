@@ -434,6 +434,67 @@ Next, use new encounters with both pulse trains and continuous depth.
 Match on slowing measured before the buzz as well as at the decision,
 keep nonoverlapping windows and verify arrival before the turn.
 
+### A third whale on 12 September
+
+**Seven of eight net reversals followed a slowdown already visible
+in the recipient's last minute.** In the eighth, both companions
+had buzz starts. The two flags cannot distinguish a caller for that
+case. There are too few reversals for the [planned minimum of 20](../../experiments/buzz-third-plan.md).
+
+This sensitivity check follows @storozhukkk's
+[#481](https://github.com/DenisSergeevitch/whales2human/pull/481),
+which used 255d to study staying near a depth. The
+[cruise records](../../SOURCES.md#s164f-double-deployments) identify
+three whales b, c and d. Tags a and b were on the same whale.
+[Wensveen et al., Table 1 note 2](../../SOURCES.md#s160w-norway-2019-paired-tags)
+report a depth sensor failure on d during baseline. We cannot certify
+any cutoff before it. All comparisons reuse the same encounter.
+
+**Ignore d depth altogether.** At each eligible decision on b or c,
+require measured starts or zero on both companions using the original
+lag. Use the recipient's own history alone for the reversal and expected
+flag models, trained on the same 621 earlier minutes. Update the odds
+as before with the other b/c tag's flag, d's flag or their mean.
+Measure log loss per whale, then average the two. Lower is better.
+
+| Same recipient decisions | Turns / decisions | Own | Other b/c flag | d flag | Mean flag |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| b | 3/155 | .10024 | .09959 | .10590 | .10238 |
+| c | 5/151 | .11956 | .11978 | .12699 | .12286 |
+| Both recipients | 8/306 | .10990 | .10968 | .11645 | .11262 |
+| Flags disagree | 3/116 | .12077 | .12096 | .13878 | .12871 |
+| Drop last hour on d | 7/233 | .11527 | .11367 | .12068 | .11673 |
+| First in each eligible run | 0/28 | .21044 | .21759 | .25772 | .23602 |
+| No prior slowing | 1/143 | .08581 | .08668 | .09443 | .09016 |
+
+All three turns on disagreement minutes followed a mark on d alone
+(3/95 vs 0/21). But the update raised many false forecasts too.
+At c row 15370, d row 15829 had a start and b row 14361 had zero.
+The forecast rose from .609 to .693 without a reversal. At b row
+14373, the only turn without prior slowing, both flags raised .023
+to just .032. All four forecasts missed it at .5. Across 306 minutes
+they made 11, 12, 13 and 13 errors in table order. The last row and
+the d timing control were [added after seeing the losses](../../experiments/buzz-third-plan.md#after-the-shared-minute-comparison).
+Rotating d marks within recipient and hour matched or beat actual
+timing 436/1,999 times.
+
+**If we keep the questionable pressure series**, the original two-tag
+model gives opposite impressions across the two additional pairings.
+Both reuse the same 106 decisions and 11 reversals on d.
+
+| Pair | Mark | Zero | Own | Both histories | Add mark | Rotations as good / 1,999 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| b/d | 9/125 | 5/136 | .20046 | .20401 | .19958 | 6 |
+| c/d | 9/123 | 7/130 | .21055 | .20566 | .20753 | 467 |
+
+The b/d update saves less than .001 over the recipient alone and
+loses to it after trimming either 30 or 60 minutes from d. The c/d
+update loses to both histories after either cut. Excluding prior
+slowing leaves 6/126 and 5/122 turns respectively. **Inconclusive**
+in each comparison. No additional date, verified arrival or continuous
+turn. Keep the original four-pair result unchanged.
+[Replay and exclusions](../../experiments/README.md#third-norwegian-tag).
+
 ## Does the buzz add anything beyond prior slowing?
 
 **Still unresolved.** The [new search](../../SOURCES.md#s300a-buzz-arrival-audit)

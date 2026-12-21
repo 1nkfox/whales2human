@@ -4778,3 +4778,30 @@ bracket, sustained travel, final movement eligibility and retreats.
 Ordinary clock lines give forward then reversed matches, greedy
 disjoint count, outer offset corrections in seconds and count
 entirely outside ±60 s. Empty searches report two zeros.
+
+### Third Norwegian tag
+
+[T-300 results](../theories/failed/buzz-level.md#a-third-whale-on-12-september)
+· [Initial plan](https://github.com/lazarevtill/whales2human/commit/484c137cd930fa97afac1201f454402fe9b7bdc5)
+· [Timing check](buzz-third-plan.md#after-the-shared-minute-comparison).
+Reuse the two downloads and Python environment from
+[Buzzes during vertical travel](#buzzes-during-vertical-travel).
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+P="$D/env/bin/python"
+"$P" -m experiments.buzz_third "$D" --cases > "$D/third.txt"
+"$P" -m experiments.buzz_third_check "$D"
+```
+
+Read the six sections in order. The three pairs b/c, b/d, c/d give
+18/582, 14/261 and 16/253 net reversals. The next three use the same
+8/306 outcomes on b and c with the peer flag, d flag and mean flag.
+The pressure-free comparison for d excludes 678 minutes for recipient
+history or depth, 216 for travel and 351 for cue coverage out of 1,551.
+No further loss for follow-up. One-based mtab positions `cue_row` and
+`d_row` locate the two cue bins in these sections. Use `b_row` for the
+decision and compare `cue >= .5` with `y` for each miss. The check reads
+both files with pyreadr, joins forward from cue times, refits by solving
+the score equations and compares row keys, flags, labels, probabilities
+and losses (absolute tolerance 1e-8). No manual selection.
