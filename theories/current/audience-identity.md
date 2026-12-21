@@ -318,7 +318,10 @@ own code) prints these post hoc diagnostics after the primary verdict.
 
   Unpenalised, the `voices` coefficient (per voice, log odds) is +0.63
   alone, −0.08 with `oth_log` and +0.02 in the full M1. These data cannot
-  separate the number of voices from copying and date. The reviewer's
+  separate the number of voices from copying and date, the plan's
+  strongest rival (shared bout context and copying; see
+  [S131S](../../SOURCES.md#s131s-coda-matching-study) on coda overlap and
+  matching). The reviewer's
   values (3.33, 3.16, 2.09, 1.10, CI 0.27–4.57) agree to rounding. Their
   share classes may differ slightly from ours.
 - **3 voices is 0/9 from two bouts.** Eight of the nine cases come from
@@ -402,7 +405,13 @@ calculation (same analyst team, same data), not the biology.
   and every earlier S19A study. These are not independent encounters.
 - The fitted rivals (own repetition, other voices' type share) are
   *consistent with* copying or shared bout context explaining the raw
-  rise. This test does not identify that cause. Nothing here shows that
+  rise. Overlapping and type matching of codas in Dominica exchanges were
+  described by
+  [Schulz, Whitehead, Gero and Rendell 2008 (S131S)](../../SOURCES.md#s131s-coda-matching-study).
+  The reviewer's name for this rival, *chorusing* (more 1+1+3 when the
+  group calls more), is the same as the plan's bout-context rival. It is
+  our framing, not a claim we take from that paper. This test does not
+  identify that cause. Nothing here shows that
   the wearer heard the other voices or chose its coda for them.
 
 ## Next decisive test
