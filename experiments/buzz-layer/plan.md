@@ -160,3 +160,34 @@ same scores without refitting. Neither check changes the decision.
 The first 2019 baseline runs gave +.001094 on 697 rows but still lost
 to B alone. Earlier, 24 of 584 prior minutes had some buzz time, none
 unknown. The remaining 560 gave −.000044. The original rule stays retired.
+
+## Review checks after seeing both samples
+
+The initial rule stays retired. These are **post hoc**. We have read
+[@vezmenov's recount](https://github.com/DenisSergeevitch/whales2human/pull/442#issuecomment-7899847400)
+and [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/442#pullrequestreview-6434487889),
+including their estimates. Keep all dates, forecasts, masks and the
+.001 threshold fixed. No independent confirmation remains here.
+
+Clock clarification for the [original scorer](https://github.com/gulldan/whales2human/commit/fe0cc4b25acb24e13db23a2add74f12f98a48dff).
+Call A's cue minute j. A's movement and strokes cover j−4 through j,
+with depths at the six boundaries through the end of j. The context
+gets only the four flags j−4 through j−1. The fifth flag is x. For B
+at minute i, use i−5 through i−1, including all five flags and the
+depth at i. The decision precedes any measurement of B's target outcome.
+
+1. Separate the change from B alone to the paired context from the
+   change due to the cue. Divide the latter into x=1 and x=0 contributions
+   using all forecasts per pair as the denominator. Check both samples
+   and omit each pair in turn with predictions fixed.
+2. Among cases within 100 m at midpoint, count those within 100 m
+   throughout A's minute under the same interpolation. Check both ends
+   and each intervening B boundary. Show counts by pair and x. This
+   diagnoses uncertainty in the depth proxy. Keep the original rows.
+3. Test the smaller comparison suggested in review. Refit the same
+   penalised logistic model on B's inputs plus x alone, plus closeness
+   c=100/(100+d) alone, and plus x, c and x times c. Compare with B
+   alone and isolate the added value of the two x terms over B plus c.
+   Use the original held-out pairs and 2019-only transfer training.
+   Report pair variation and check with a second solver. No selection
+   or change to the primary forecast based on these results.
