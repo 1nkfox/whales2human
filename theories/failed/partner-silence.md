@@ -10,6 +10,12 @@ clicking within ten minutes in **42 of 110** cases. At the same point of its
 other clicking bouts it would have done so in **40.42**. We set the test and its failure
 conditions [before counting](../../experiments/partner-silence-plan.md) any ending after a cue.
 
+**This question was asked first in [T-180](https://github.com/DenisSergeevitch/whales2human/pull/180) by @vezmenov.** That test read
+clicking periods from a published chart of three Gulf of Mexico whales on one date in 2002,
+and none of its 3 cues was followed by an ending. We found it only after scoring,
+because our plan could not search PR descriptions below #463. Ours is a larger test of nearly the
+same idea on other dates, and it reaches the same answer. The exact rules differ.
+
 ## Why it can look like an answer
 
 When the two bouts had begun within ten minutes of each other, the second whale
