@@ -3155,12 +3155,16 @@ at 36159 and 82329. For the influence checks average the printed
 
 ## Buzz pauses
 
-[T-153](../theories/current/buzz-pause.md) uses
+[T-153](../theories/failed/buzz-pause.md) uses
 [Isojunno and Miller](../SOURCES.md#s101b-buzz-tables), Data Sheet 1.
-The [plan](buzz-pause-plan.md) lists the clock readings from
-[Teloni et al.](../SOURCES.md#s95t-norway-deployment-clocks) and
-[Lam et al.](../SOURCES.md#s101t-paired-tag-times). The script includes
-those values. No manual matching is needed. Use a new external directory
+Use the recording starts from [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+The [plan](buzz-pause-plan.md#clock-correction-after-review-2026-12-21)
+records the changes to [Teloni et al.](../SOURCES.md#s95t-norway-deployment-clocks)
+and [Lam et al.](../SOURCES.md#s101t-paired-tag-times) attachment times.
+The script includes the corrected values. To verify the seven starts,
+run the [T-119 clock check](#buzz-peaks-and-pitch) through the
+`buzz_clock_check.py` command. No manual matching is needed.
+Use a new external directory
 from the repository root. Tested with Python 3.14.7 and NumPy 2.5.5.
 
 ```sh
@@ -3174,9 +3178,12 @@ python3 -m venv "$D/env"
 
 [buzz_pause.py](buzz_pause.py) checks the ZIP hash and reads only
 the buzz CSV. The first run fits on 199. The second repeats that fit
-and scores 182 and 186. At zero clock shift expect 251, 60 and 71 cases.
-Context minus updated Brier error is −.00412847, +.01066793 and
-+.02143489. Rotation counts are 9/196 and 141/240. H uses B history,
+and scores 182 and 186. At zero clock shift expect 251, 50 and 72 cases.
+Context minus updated Brier error is −.00412847, −.01125835 and
++.01819654. Rotation counts are 121/143 and 139/240. The fixed increase
+gives .47356672 and .51195704 on the test dates. At .50 neither
+date changes any decisions. Check that `sw17_182a_31` uses
+`sw17_182b_28` and `sw17_182a_32` uses `sw17_182b_29`. H uses B history,
 C adds context and F adds A's rate change. Each `case` line gives
 the four source keys, change sign, short pause flag, H, C, F and the
 two squared errors. Each `skip` gives the first reason for exclusion.
