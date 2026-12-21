@@ -78,8 +78,8 @@ def matches(a, b, reverse):
     gx, ix = windows(x)
     gy, iy = windows(y)
     tree = cKDTree(gy)
-    dist, nearest = tree.query(gx, p=np.inf, distance_upper_bound=.004)
-    two = tree.query(gx, k=2, p=np.inf, distance_upper_bound=.004)[0]
+    two, indices = tree.query(gx, k=2, p=np.inf, distance_upper_bound=.004)
+    dist, nearest = two[:, 0], indices[:, 0]
     print("eligible", len(ix), len(iy), "multiple", np.isfinite(two[:, 1]).sum(),
           "tied nearest", (np.isfinite(dist) & (two[:, 0] == two[:, 1])).sum())
     out = []
@@ -189,6 +189,21 @@ def errors(times, listed, pressure, adjustments, exchange=False):
     return tuple(per_tag + [sum(per_tag)/2])
 
 
+def lower_bound(times, listed, pressure, delta):
+    # One recorder moves by at least half the discrepancy. Let its optimal
+    # shift vary click by click and give the other recorder zero error.
+    medians = []
+    for k, sign in enumerate((-1, 1)):
+        minima = []
+        for t, z in zip(times[k], listed[k]):
+            lo, hi = sorted(int((t+sign*d)*10) for d in (delta/2, delta))
+            minima.append(np.min(np.abs(pressure[k][lo:hi+1]-z)))
+        medians.append(np.median(minima))
+    if not np.isfinite(medians).all():
+        raise ValueError("missing pressure in shift range")
+    return min(medians)/2
+
+
 def local_depth(root, records, a, b, rows):
     pressure = [loadmat(root / f"S06/sw15_091{k}prh10.mat", squeeze_me=True,
                         variable_names=["p"])["p"] for k in "ab"]
@@ -213,7 +228,8 @@ def local_depth(root, records, a, b, rows):
             swapped = errors(*inputs, (0, 0), exchange=True)
             shifted = {x: errors(*inputs, (-x, delta-x)) for x in splits}
             best = min(splits, key=lambda x: shifted[x][-1])
-            print("stretch", number, "positions", length, "pairs", len(pairs), "best x", best)
+            print("stretch", number, "positions", length, "pairs", len(pairs), "best x", best,
+                  "bound", f"{lower_bound(*inputs, delta):.7f}")
             for name, values in (("own", base), ("exchange", swapped),
                                  ("B later", shifted[0]), ("A earlier", shifted[delta]),
                                  ("best", shifted[best])):
