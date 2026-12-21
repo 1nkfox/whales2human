@@ -39,3 +39,16 @@ same decisions and recordings follow. None can replace that score.
   earlier fits fixed and reselect A from scratch. This stress test
   does not estimate clock error. Count changed locators. Do not select
   the better offset. Use the same scores for unchanged clocks.
+
+The ±10 s results were +.000878 for −10 and −.001445 for +10.
+Among the 19 reused positive minutes on 259, savings averaged
+−.000134 over their 38 decisions. The other 87 saved .008018.
+The maximum mean saving while improving 241 is bounded by .000542.
+
+Two final post hoc checks, prompted by the S160W baseline definition
+and the .007845 disadvantage of adding context to B alone. Keep scores
+only in the first uninterrupted run of baseline on both tags (original
+fits). Also apply the same order update to the B-only probability on
+all original decisions, retaining q from the context model. This
+distinguishes a poor context forecast from a poor timing adjustment.
+These checks use spent data and cannot change the primary verdict.
