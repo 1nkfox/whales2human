@@ -4229,3 +4229,28 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Passing an earlier depth
+
+[T-629](../theories/failed/layer-pass.md) · [Plan and SHA-256 pins](layer-pass-plan.md).
+Place [Isojunno's minute data](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd)
+under `S148M/Manuscript_mtab_etab.Rd` and
+[Wensveen et al.'s supplementary data](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
+under `S160W/Supplementary_data.Rdata` in an external directory D.
+See [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) for credits and terms.
+
+```sh
+python3 -I experiments/layer_pass.py "$D"
+python3 -I experiments/layer_pass_check.py "$D"
+```
+
+Tested with Python 3.14, NumPy 2.5.5, pandas 3.1.2 and rdata 1.1.0.
+Both implementations verify file digests before reading. rdata may warn
+about POSIXct and POSIXt, returning numeric seconds. Both check minute
+spacing. Expect 171 training and 241 test cases, equal-deployment
+Brier .15734393 to .15750427. Add `--cases` for every held-out
+forecast. The common key is deployment, B tag, B decision row, A cue
+row (R row names). Both show cue and outcome. The primary then prints
+prevalence, straight projection, base, update and weighted gain. The
+checker prints base and update. No manual decisions. Keep cases local.
