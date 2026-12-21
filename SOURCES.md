@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @Waland2 · PR pending | [Recent callers](theories/failed/unfamiliar.md) | [S82R](#s82r-recording-identifiers) and [S01](#s01-dominica-dialogues) for recent lists, typing and gaps. [S19A](#s19a-retagged-deployment), [S58B](#s58b-spectral-labels) and [S182C](#s182c-click-spectra) for wearer profiles, source checks and pulse votes. [S06](#s06-depth-and-posture) for six pressure traces. [SM18](#sm18-mauritius-enrollment) and [SM20](#sm20-mauritius-changed-partner) for isolated call comparisons. [SM19](#sm19-intervening-exchange), [SM24](#sm24-partner-context) and [SM26](#sm26-speaker-method) for chronology, relationship and attribution. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1081,6 +1082,66 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## SM18 Mauritius enrollment
+
+**Pascale Giraudet and Université de Toulon**, [interview and
+illustration](https://www.univ-tln.fr/on-est-les-seuls-au-monde-a-savoir-qui-dit-quoi-pascale-giraudet-decrypte-le-langage-des-cachalots/),
+16 October 2026. The [original 4000 × 2000 panel](https://www.univ-tln.fr/wp-content/uploads/20230518-GX011645-DELPHINE-CHESNA_cachalot.png)
+is headed 20230518-GX011645-DELPHINE-CHESNA.wav. Use the labels in
+the panel, separate from the interview's account of Vanessa.
+[Image record](https://www.univ-tln.fr/wp-json/wp/v2/media/20231),
+SHA-256 `687263032e6a105ff29f65b7568542c4eb32cfa366eb3513b79850667e5c2d62`.
+For [recent callers](theories/failed/unfamiliar.md) read isolated
+eight-click intervals from colored markers. No source images or
+click tables redistributed. See the [university credits](https://www.univ-tln.fr/mentions-legales-credits/).
+No open reuse license identified.
+
+## SM20 Mauritius changed partner
+
+**Pascale Giraudet and Solène Besnehard**, [Individual sperm whale
+coda characterization](https://web.archive.org/web/20260315020252/https://cian.lis-lab.fr/wp-content/uploads/2026/02/individual-spermwhale-coda-characterization-Pascale-Giraudet.pdf#page=15),
+slides created 2025, hosted 2026. SHA-256
+`d7d72431665fa01f52a395cb43787cb6db12732157dc3e6286a035a2f331a9ee`.
+Slides 3 and 11–12 describe the assignments. Slides 15–16 show
+20230520-GX011684-DELPHINE-CAROLINE.wav. Read isolated eight-click
+intervals for [comparison with SM18](theories/failed/unfamiliar.md#one-changed-partner-in-mauritius).
+The field collaboration includes Longitude 181, Indian Ocean Marine
+Life Foundation and the Toulon team. See [SM24](#sm24-partner-context)
+and [SM26](#sm26-speaker-method). No open license identified.
+Link only, no plates, media or per-click data included.
+
+## SM19 Intervening exchange
+
+**Salomé Viethen**, [Étude comparée du répertoire de codas de deux
+groupes de cachalots récemment séparés (Île Maurice)](https://web.archive.org/web/20250317072056/https://sabiod.lis-lab.fr/pub/S-VIETHEN_Maurice2023_Rapport_Stage-2024.pdf#page=23),
+Université de Toulon, 2024. SHA-256
+`30b28e21b0a1d5304ec98ef8bddb8cfc38fc3ba1f5cfa836afff9a1eec72751c`.
+Pages 23–24 on GX011654 establish a 19 May encounter with Caroline
+and Delphine. Of 18 codas, 15 had attributions. No gap measurements
+taken from this waveform. See the [earlier search](experiments/lead-runs/search.md).
+No separate reuse terms identified. Link only.
+
+## SM24 Partner context
+
+**Véronique and François Sarano**, Longitude 181 and partners,
+[La voix des cachalots, rapport de mission 2024](https://www.longitude181.org/wp-content/uploads/2024/10/Rapport-mission-cachalots-Maurice-Longiitude181-2024.pdf#page=44).
+SHA-256 `d3c130050e443704643bb66d7163a0f1fb5048472702002e89e2d2bf1d3ac6e8`.
+Pages 39, 44–45 give the mother–offspring relationship for Delphine
+and Chesna and 2018 birth year for Chesna. Context only. No open
+license identified or report material reproduced.
+
+## SM26 Speaker method
+
+**Adam Chareyre, Pascale Giraudet, Maha Mellal, Sébastien Paris,
+Randall Balestriero, Véronique Sarano, François Sarano and Hervé Glotin**,
+[LeAudioJEPA](https://doi.org/10.1109/MLSP68619.2026.11772485), MLSP
+2026. [HAL v1, pp. 5–6](https://web.archive.org/web/20261215170016/https://hal.science/hal-05726830/file/part2_merged-3.pdf#page=5),
+SHA-256 `edb45234e921fd51d2b1018dac084023acb67598e1d2b447edbff780b9c00e98`.
+Manuscript marked CC BY-NC-ND 4.0. Cite only for the reported use of
+click gaps in detection, pulse timing in attribution and visual checks.
+Figure 2 includes the same GX011684 event as SM20. No independent
+event or model output added.
 
 ## Adding credit
 
