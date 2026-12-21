@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Matched click shifts
+
+[T-875 method and results](../theories/failed/pacific-shift.md) · With NumPy run `python3 -I experiments/pacific_shift.py "$D/pacific_coda_data.csv" --details` on [S02 v2](../SOURCES.md#s02-pacific-codas). Expect 2,816 targets, 18.55% vs 18.69% at 10 ms.
