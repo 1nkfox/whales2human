@@ -78,6 +78,17 @@ Beyond 5 s each bin holds 1–5 starts, with hazard ratios from 0.51 to 2.11.
 
 The frozen [self-tests](../../experiments/catch-up-checks.md) add two worlds. A wearer that postpones its start gives C 0.63. A caller that ends codas early in the wearer's long silences gives C −1.16.
 
+## Within activity clusters (post hoc)
+
+[T-949](https://github.com/DenisSergeevitch/whales2human/pull/949) found that the bands do not forecast held-out dates when each start is compared only with silences from its own activity cluster. [`catch_up_posthoc.py`](../../experiments/catch_up_posthoc.py) therefore refits the frozen model on all dates with those same-cluster risk sets. This was written after both results.
+
+| Risk sets | 0.25–2 s | 2–4 s | 4–8 s | C (date jackknife) |
+| --- | ---: | ---: | ---: | ---: |
+| Same tag (frozen) | 0.792 (0.636–0.986) | 1.260 (0.968–1.641) | 1.360 | 1.25 (−0.23 to 2.72) |
+| Same tag and activity cluster | 0.725 (0.496–1.060) | 1.177 (0.924–1.499) | 1.234 | 0.88 (0.10 to 1.65) |
+
+The shape persists within clusters: a deeper dip, a slightly smaller excess, and C 0.88, whose jackknife interval excludes 0. So the forecast failure within clusters does not mean the shape disappears there. It reflects how few silences each start is compared with (73 starts have no comparison at all) and how much the effect varies between dates.
+
 ## Checks
 
 - **Before outcomes.** The plan was pushed at 15:34:22 UTC on 21 December ([19a6aef](https://github.com/lemonleks/whales2human/blob/19a6aefb/experiments/catch-up-plan.md)). The scorer, its self-tests and the outcome-free counts were pushed at 15:39:16 ([c262958](https://github.com/lemonleks/whales2human/commit/c2629588)), before any model was fitted on real data. No risk row has τ exactly on a band edge, so the bands recover T-465's cue exactly.
