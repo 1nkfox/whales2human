@@ -113,3 +113,24 @@ average those means. Treat discrepancies ≤1e−10 in log score
 as ties. Space calls greedily by the left tag's onset in the
 12 s screen, checking separation from the previous kept pair
 on both tags even when roles switch.
+
+## Earlier dates before opening 1 April
+
+110 links, 50 recent exclusions, 60 comparisons (11, 1, 48).
+Equal-date B gain −.022084, B minus A −.000805, with average
+centered contrast −.052211. Without the single case on 19 March,
+B gain is +.027040 and role difference +.050738. Keep that
+date and the original decision. Positive pitch gives B gain
+−.004280, difference +.009813. A single date can dominate.
+
+Retain both conventions and all comparisons. Also report
+equal-call means, the contribution of the largest error and
+role differences averaged equally across the two directions
+within dates where both occur. Compute a persistence rival
+using the preceding [−2,0] rate at all three origins. This
+uses no extra fits. A date-specific forecasting error could
+make the same role look favorable even away from the call.
+Check onset versus both nearby times on the same calls.
+These are additional diagnostics only. Independently recover
+all paired rows, all anchors, scores and direct paths of the
+orientation in both conventions before interpreting the results.
