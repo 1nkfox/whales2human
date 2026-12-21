@@ -1,0 +1,256 @@
+"""Flag a recent-list outsider in a recording without names or speaker counts."""
+import argparse
+import hashlib
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import combinations, islice, product
+from math import inf, log, sqrt
+from pathlib import Path
+from statistics import fmean
+from typing import NamedTuple
+
+import openpyxl
+
+SHA = "eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29"
+LIMIT = .10
+MODES = ("absent", "spacing", "duration", "both")
+
+
+class Call(NamedTuple):
+    key: int
+    day: object
+    unit: str
+    rec: str
+    name: str
+    kind: tuple
+    gaps: tuple
+
+
+def groups(rows, key):
+    data = defaultdict(list)
+    for row in rows:
+        data[key(row)].append(row)
+    return data
+
+
+def catalog(path):
+    with path.open("rb") as file:
+        if hashlib.file_digest(file, "sha256").hexdigest() != SHA:
+            raise ValueError("Unexpected edition of Results.xlsx")
+    book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    table = book["allcodas"].values
+    fields = next(table)
+    entries = []
+    counts = Counter()
+    units = defaultdict(set)
+    for k, cells in enumerate(islice(table, 4930), 1):
+        row = dict(zip(fields, cells))
+        assert row["codaNUM2018"] == k
+        name = str(row["IDN"])
+        if not (name.isdigit() and len(name) == 4):
+            counts["no ID"] += 1
+            continue
+        units[name].add(row["Unit"])
+        n = row["nClicks"]
+        gaps = tuple(round(1e9*(row[f"ICI{i}"] or 0)) for i in range(1, n))
+        if gaps and min(gaps) > 0:
+            assert abs(sum(gaps)-row["Duration"]*1e9) < 1
+        kind = row["ELKI2name"].split()[-1], n
+        entries.append(Call(k, row["Date"].date(), row["Unit"], row["REC"], name, kind, gaps))
+    book.close()
+    assert k == 4930 and all(len(v) == 1 for v in units.values())
+    keep = [c for c in entries if len(c.gaps) >= 3 and min(c.gaps) > 0]
+    counts["short or invalid"] = len(entries)-len(keep)
+    disputed = set()
+    for g in groups(keep, lambda c: (c.day, len(c.gaps))).values():
+        for a, b in combinations(g, 2):
+            if a.name != b.name and max(abs(x-y) for x, y in zip(a.gaps, b.gaps)) <= 2_000_000:
+                disputed.update((a.key, b.key))
+    clean, seen = [], set()
+    for c in keep:
+        dup = c.day, c.name, c.gaps
+        if c.key in disputed:
+            counts["disputed"] += 1
+        elif dup in seen:
+            counts["repeat"] += 1
+        else:
+            seen.add(dup)
+            if c.kind[0].upper() == "NOISE":
+                counts["noise"] += 1
+            else:
+                clean.append(c)
+    print("all", k, "named", len(entries), "IDs", len(units), "eligible", len(clean), dict(counts))
+    return entries, clean
+
+
+def profile(call):
+    gaps = [log(x/1e9) for x in call.gaps]
+    center = fmean(gaps)
+    return tuple(x-center for x in gaps)+(log(sum(call.gaps)/1e9),)
+
+
+def discrepancy(q, p):
+    return fmean((x-y)**2 for x, y in zip(q[:-1], p[:-1], strict=True)), (q[-1]-p[-1])**2
+
+
+@dataclass
+class Decision:
+    call: Call
+    outsider: bool
+    # Name -> squared differences in relative gaps and duration.
+    scores: dict
+
+    def distances(self, mode):
+        return {w: sqrt((0., a, b, a+b)[mode]) for w, (a, b) in self.scores.items()}
+
+    def gap(self, mode):
+        return min(self.distances(mode).values(), default=inf)
+
+    def name(self, mode):
+        values = self.distances(mode)
+        best = min(values.values(), default=inf)
+        tied = [w for w in values if abs(values[w]-best) <= 1e-12]
+        return tied[0] if best <= LIMIT and len(tied) == 1 else None
+
+
+@dataclass
+class Trial:
+    day: object
+    unit: str
+    key: int
+    roster: set
+    rows: list
+    ignore: bool = False
+
+    @property
+    def positive(self):
+        return any(x.outsider for x in self.rows)
+
+    @property
+    def mixed(self):
+        return self.positive and any(not x.outsider for x in self.rows)
+
+    def maxgap(self, mode):
+        return max(x.gap(mode) for x in self.rows if x.scores or not self.ignore)
+
+
+def recordings(entries, clean):
+    dropped = Counter()
+    trials = []
+    for (day, unit, _), calls in sorted(groups(clean, lambda c: (c.day, c.unit, c.rec)).items()):
+        def earlier(c):
+            return c.unit == unit and 1 <= (day-c.day).days <= 30
+
+        roster = {c.name for c in entries if earlier(c)}
+        if len(roster) < 2:
+            dropped[len(roster)] += 1
+            continue
+        library = defaultdict(dict)
+        prior = groups(filter(earlier, clean), lambda c: (c.kind, c.name))
+        for (kind, name), rows in prior.items():
+            last = max(c.day for c in rows)
+            library[kind][name] = tuple(map(fmean, zip(*(profile(c) for c in rows if c.day == last))))
+        results = []
+        for c in calls:
+            scores = {w: discrepancy(profile(c), ref) for w, ref in library[c.kind].items()}
+            results.append(Decision(c, c.name not in roster, scores))
+        trials.append(Trial(day, unit, min(c.key for c in calls), roster, results))
+    print("excluded REC, 0 and 1 candidates", dropped[0], dropped[1])
+    return trials
+
+
+def date_mean(items):
+    daily = groups(items, lambda row: row[0])
+    return fmean(fmean(v for d, v in group) for group in daily.values()) if daily else float("nan")
+
+
+def rates(tests, mode, cut=LIMIT):
+    return tuple(date_mean((t.day, (t.maxgap(mode) > cut) == pos) for t in tests if t.positive == pos)
+                 for pos in (True, False))
+
+
+def ceiling(tests, mode):
+    # A larger cutoff can only reduce sensitivity and improve specificity.
+    levels = sorted({-1., *(t.maxgap(mode) for t in tests if t.maxgap(mode) < inf)})
+    feasible = [(threshold, rates(tests, mode, threshold)) for threshold in levels]
+    return max((v for v in feasible if v[1][0] >= .75-1e-12), default=None)
+
+
+def paired(tests, mode):
+    def compare(score, control):
+        return (score > control)+.5*(score == control)
+    items = []
+    for t in tests:
+        if not t.mixed:
+            continue
+        g = groups(t.rows, lambda x: x.call.name)
+        data = defaultdict(list)
+        for z in g.values():
+            data[z[0].outsider].append(fmean(x.gap(mode) > LIMIT for x in z))
+        items.append((t.day, fmean(compare(a, b) for a, b in product(data[True], data[False]))))
+    return date_mean(items)
+
+
+def counts(tests, details):
+    print("total trials, dates", len(tests), len({t.day for t in tests}))
+    for label, part in (("returning", [t for t in tests if not t.positive]),
+                        ("mixed", [t for t in tests if t.mixed]),
+                        ("outside", [t for t in tests if t.positive and not t.mixed])):
+        print(label, "REC, dates, groups, calls", len(part), len({t.day for t in part}),
+              sum(len({x.call.name for x in t.rows}) for t in part), sum(len(t.rows) for t in part))
+    for pos in (True, False):
+        pop = [t for t in tests if t.positive == pos]
+        print("class", pos, "REC, dates, units", len(pop), len({t.day for t in pop}),
+              dict(Counter(t.unit for t in pop)))
+        rows = [x for t in tests for x in t.rows if x.outsider == pos]
+        print("outsider", pos, "calls, IDs, lack type, flag, correct names", len(rows),
+              len({x.call.name for x in rows}), sum(not x.scores for x in rows),
+              sum(x.gap(3) > LIMIT for x in rows), sum(x.name(3) == x.call.name for x in rows))
+    for t in tests:
+        if details or (t.maxgap(3) > LIMIT) != t.positive:
+            print("REC", t.day, t.unit, t.key, "roster", len(t.roster), "mixed", t.mixed,
+                  "outside", t.positive, "gaps", *(round(t.maxgap(m), 5) for m in range(4)))
+        if details:
+            for x in t.rows:
+                print("call", x.call.key, x.call.kind[0], "outside", x.outsider, "gap", round(x.gap(3), 6),
+                      "name", x.name(3), "right", x.name(3) == x.call.name)
+
+
+def summarize(tests, label):
+    print(label, len(tests))
+    for m, name in enumerate(MODES):
+        sens, spec = rates(tests, m)
+        hits = Counter((t.positive, t.maxgap(m) > LIMIT) for t in tests)
+        print(name, "hits, misses, false, true negatives", hits[True, True], hits[True, False],
+              hits[False, True], hits[False, False], "date sens, spec, balanced, mixed",
+              *[round(x, 5) for x in (sens, spec, (sens+spec)/2, paired(tests, m))])
+        if m:
+            print("cutoff ceiling", name, ceiling(tests, m))
+    for field in ("day", "unit"):
+        omitted = []
+        for key in sorted({getattr(t, field) for t in tests}):
+            keep = [t for t in tests if getattr(t, field) != key]
+            actual = fmean(rates(keep, 3))
+            omitted.append((actual-fmean(rates(keep, 0)), str(key), actual))
+        print("omit", field, "gain vs type, omitted, balanced", min(omitted), max(omitted))
+
+
+def main(path, details):
+    tests = recordings(*catalog(path))
+    counts(tests, details)
+    summarize(tests, "all recordings")
+    supported = [Trial(t.day, t.unit, t.key, t.roster, [x for x in t.rows if x.scores])
+                 for t in tests if any(x.scores for x in t.rows)]
+    summarize(supported, "supported calls only, regroup truth")
+    fixed = [Trial(t.day, t.unit, t.key, t.roster, t.rows, True) for t in tests if any(x.scores for x in t.rows)]
+    # Keep the original target even if only the returning calls have a reference.
+    print("ignore unsupported calls, keep original target", len(fixed),
+          rates(fixed, 3), "ceiling", ceiling(fixed, 3))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("workbook", type=Path)
+    p.add_argument("--details", action="store_true")
+    args = p.parse_args()
+    main(args.workbook, args.details)
