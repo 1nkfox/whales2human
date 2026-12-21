@@ -331,6 +331,15 @@ open. Commands and expected lines are in
 [experiments/README.md](../../experiments/README.md#joining-beyond-the-own-cycle). The
 checker reproduces all six real-data fits to 6 decimals.
 
+## Third-party checks (not recomputed here unless stated)
+
+- **Per-voice refit** ([@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/548), computational approval on `36fade3c`). They ran `risk_sets(ivs, "voice")` with every other frozen rule kept: full cohort HR 1.9233 (date jackknife 1.03–3.60), gain +0.012561 on 9/13 dates; IPI-far 1.3766 (0.82–2.30); IPI-near only 2.3680 (1.34–4.20). The full-cohort and IPI-far numbers match the per-voice section above exactly.
+- **Exposure sums and an audio check** ([@weals-theater](https://github.com/DenisSergeevitch/whales2human/pull/548), [#552](https://github.com/DenisSergeevitch/whales2human/pull/552)). They reproduced all 1,774 intervals.
+  - Of the 125 IPI-near cued starts, 94 already had a near prior in the same local voice. Matched near-vs-uncued returns (38 pairs) do not establish a source switch.
+  - The exposure sum for 275 observed starts is 156.35 by tag, 183.54 by (Tag, REC, Whale) and 195.86 adding a prior band. With a measurable prior free of wearer overlap and waits over 1 s, the disjoint comparison is 55 vs 43.36.
+  - In 47 indexed S07 clips, only one pair passed the stereo gates on both trains, and it was too ambiguous for reassignment.
+  - Their reading: keep the timing excess separate from any claim of two callers.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
