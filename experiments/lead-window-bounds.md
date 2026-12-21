@@ -50,7 +50,7 @@ geometry plan also proposed simulations. In exploratory checks, shifting a
 cluster's onsets together while preserving its count near wearer starts
 could reproduce the overall late shortage but missed the earlier excess
 and overstated the shortage without sw061b. Those mechanism checks are
-separate from this proof. No explanation of behavior passed on that basis.
+background outside this replay. No explanation of behavior passed on that basis.
 
 ## Inputs and exact replay
 
@@ -209,6 +209,29 @@ be near or far in isolation. But a far mark in the second must fall
 in (.75,.875), which also makes the first far. The near upper bound
 falls from +.5 to zero. A single mark at 1 attains zero. Marks at
 .625 and 1 attain −.5. This is a geometric test fixture only.
+
+## Additional cross-recorder check
+
+After the 27-sheet analysis, [#865 added a sensitivity](https://github.com/DenisSergeevitch/whales2human/blob/d42c70bf89aceaa2a62b96b1e35d845727c9b6b7/theories/current/lead-placebo.md)
+using [#516's](https://github.com/DenisSergeevitch/whales2human/pull/516)
+duplicate screen. The aggregate ratio was known before our
+[additional plan](lead-views.md). Use the three extra S04 worksheets
+for sw140b clips 19, 21 and 26 in `$EXTRA/S04` solely for the
+duplicate check. The [additional manifest](sensor-shape.sha256)
+pins their versions. They contribute no new starts.
+
+```sh
+python3.13 -I -B experiments/mirror_sharp.py "$D" "$EXTRA"
+```
+
+Expect 14 lines. The 41 flagged rows leave 244 waits with
+234 starts and 19 late positives against 17.238. The near range
+is −5.930 to −4.849, the far range +6.611 to +7.692. Near remains
+negative on both dates. Far remains positive on May 20 and negative
+on May 23. With the reach guard the near range is −5.932 to −4.795
+on 225 starts. Omitting sw140b **after** the expanded screen
+changes the unguarded total difference from +.207 to −.097 because
+the other view loses waits. We keep the 27-sheet test primary.
 
 ## What can break the interpretation?
 
