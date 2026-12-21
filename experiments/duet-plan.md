@@ -765,3 +765,16 @@ and plot. No comparisons with these 31 other animals scored yet.
    independent date uncertainty for the true ID. Use no hindsight
    cutoffs. These endpoint measurements can represent a single
    recording. A partial list cannot recreate field conditions.
+
+**Final disproof attempt after a00800f0.** The original six-name
+library gave false unique names to 6/13 other whales with nonempty
+lists. One wrong nearest distance was just 3 µs. Another was 39 µs
+with no other name within 500 µs. Repeat the **same** monotone
+confidence bound on those actual outsiders together with the 35
+original visits against the same six histories, without adding
+outsiders to the references. Report zero-error capacity before and
+after masking, including the favorable 20 µs allowance. Keep the
+same date sensitivities. Count the individual wrong matches forcing
+the limit. Test the half-coverage target again on this mixture.
+The mixture is a stress test. Its proportions need not occur in
+nature. No additional cutoffs or biological claims.
