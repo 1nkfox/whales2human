@@ -201,5 +201,8 @@ for shift in (0, -1, 1):
     groups = [sample(data, pair, shift) for pair in PAIRS]
     score(groups, shift == 0)
     if shift == 0:
+        for delta in (-11.27, 11.27):
+            print("Post-plan April relative shift", delta)
+            score(groups[:4]+[sample(data, PAIRS[4], delta)])
         print("Stronger last step")
         score([[r for r in g if abs(r[9]) >= 3] for g in groups])
