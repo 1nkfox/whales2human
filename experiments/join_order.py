@@ -409,7 +409,7 @@ def grid(days, data):
     flow = Counter()
     for tag, calls, pool in data:
         for v in pool:
-            last = (v.age - int(v.event is not None)) // STEP
+            last = (v.age - (1 if v.event else STEP)) // STEP
             flow["positions"] += max(0, last)
             if v.event and not last:
                 flow["too early"] += 1
