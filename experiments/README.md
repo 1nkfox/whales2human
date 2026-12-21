@@ -4851,6 +4851,21 @@ transcribed tick scales. It rechecks vertices, membership, turns,
 flag histories and fitted probabilities. See the report for
 rounding differences. The exposure and date assignments are shared.
 
+For the [within-dive control](../theories/failed/buzz-ffi.md#does-timing-matter-within-a-dive)
+run the following after the same downloads.
+[Plan](https://github.com/lazarevtill/whales2human/commit/5a44bfa5b6bdd377f87ded16c516f1d08e8c6ecd).
+
+```sh
+"$P" -m experiments.buzz_within "$D/plots.pdf" "$D" > "$D/within.txt"
+grep -E '^original|^movable|^omit' "$D/within.txt"
+```
+
+Expect 86, 261 and 665 ties or better among 1,999 rotations on the
+first 499 rows. Each block checks mean rotated loss by enumerating
+all cyclic shifts per group and by weighting the two possible losses
+by flag proportions. Omission lines give mean rotated minus actual
+loss on retained dates without refitting.
+
 ### Pulse checks before plotted turns
 
 [T-300 results](../theories/failed/buzz-ffi.md#did-the-train-reach-the-other-tag)

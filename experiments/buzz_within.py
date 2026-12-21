@@ -21,10 +21,11 @@ def compare(out, tracks):
 
     w = level.weights(data)
     print("original", len(data), data.y.sum(), w @ data.B_only_loss, w @ data.cue_loss)
-    for cols in [["B", "dive"], ["B", "dive", "down"], ["B", "dive", "down", "first", "second"]]:
+    keys = ["B", "dive", "down", "first", "second"]
+    for cols in [keys[:2], keys[:3], keys]:
         groups = data.groupby(cols)
         p = groups.z.transform("mean")
-        keys = (p > 0) & (p < 1)
+        movable = (p > 0) & (p < 1)
         expected = np.zeros(len(data))
         for value in (0, 1):
             v = data.base + level.WEIGHT*(value-data.q)
@@ -40,7 +41,7 @@ def compare(out, tracks):
                 per_shift.append(-w[g.index] @ np.log(np.where(g.y, r/(1+r), 1/(1+r))))
             actual += np.mean(per_shift)
         np.testing.assert_allclose(actual, w @ expected, rtol=0, atol=1e-10)
-        print(cols, "movable", keys.sum(), data.y[keys].sum(), "mean", actual)
+        print(cols, "movable", movable.sum(), data.y[movable].sum(), "mean", actual)
         for k in data.pair.unique():
             subset = data.pair != k
             print("omit", k, level.weights(data[subset]) @ (expected[subset]-data.cue_loss[subset]))

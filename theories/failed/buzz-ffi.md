@@ -101,6 +101,31 @@ On both earlier dates combined only 1/30 marked vs 13/107 other
 minutes turned. Too few events to judge transfer. The advantage
 does not pass the timing control.
 
+### Does timing matter within a dive?
+
+In a [later check](../../experiments/buzz-within-plan.md) following
+@Waland2's [#547](https://github.com/DenisSergeevitch/whales2human/pull/547),
+we held B's forecast and expected flag probability fixed. Rotate
+A's flags among the same recipient's eligible minutes in one dive.
+A dive here is an uninterrupted series of baseline minute readings
+≥20 m, possibly partial. Then keep travel direction and B's two
+previous buzz flags fixed too.
+
+| Preserved on B | Movable minutes / turns | Mean rotated loss | Rotations as good as .31552 / 1,999 |
+| --- | ---: | ---: | ---: |
+| Dive | 415 / 25 | .32069 | 86 |
+| Dive and direction | 250 / 15 | .31802 | 261 |
+| Both plus two prior flags | 171 / 9 | .31638 | 665 |
+
+The actual mark beat 95% of shifts only under the loosest control.
+Finer comparisons also leave fewer turns where the flag can change.
+Dropping 259 under the strictest comparison put the actual loss
+.00101 above the mean rotation. On the 396 decisions with pre-cue
+travel, 331, 706 and 956 shifts matched or beat the real timing.
+On the coarser black trace the counts were 97, 119 and 1,100
+(430, 551 and 1,275 requiring pre-cue travel). Shared dive phase
+and recipient activity remain plausible explanations.
+
 ## Coverage limits the comparison
 
 Use the black pressure line and the magenta line showing depth during
