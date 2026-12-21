@@ -4257,5 +4257,7 @@ with `matched 0 on 0 pairs ... -> INSUFFICIENT`. Unmatched candidates are 14
 script (written after the frozen result) prints a maximum depth gap of 8.7 m
 over 333 shared views. It finds 0 of 33 far credited codas with any other-tag
 coda within 60 s, against 338 of 374 near ones, and it lists the 31 codas at
-|Δz| ≥ 150 m. The recount prints `TOTAL far focal codas 31; other tag annotated
+|Δz| ≥ 150 m. D4, added after review in #877, splits the calibration
+views by credit and prints `credited sw091a minus credited sw091b: +2.40`
+(+9.47, +0.24 and +0.37 ms for the other three pairs). The recount prints `TOTAL far focal codas 31; other tag annotated
 within 60 s: 0; within 300 s: 0`. No manual steps.
