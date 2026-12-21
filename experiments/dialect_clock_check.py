@@ -3,13 +3,14 @@
 import argparse
 import csv
 import hashlib
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal
+from fractions import Fraction
 from heapq import nsmallest
 from itertools import combinations
 from math import log
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 from typing import NamedTuple
 
 import numpy as np
@@ -170,6 +171,7 @@ def verify(data, listed, views):
     features, delays, actual, lookup_times = map(np.asarray, zip(*data.values()))
     offsets = np.column_stack([np.zeros(len(keys)), lookup_times])
     ridge = np.eye(features.shape[1])
+    daily = {}
     worst = 0
     for tag in views:
         train = np.isin(tags, EARLY) & (tags != tag)
@@ -184,14 +186,90 @@ def verify(data, listed, views):
         design = np.vstack([z[train], ridge*np.sqrt(train.sum()/10)])
         labels = np.vstack([y[train]-intercept, np.zeros((len(ridge), 4))])
         slopes = np.linalg.lstsq(design, labels, rcond=None)[0]
-        preds = np.clip(intercept+z[test]@slopes+offsets[test], .1, 6.)
+        raw = intercept+z[test]@slopes+offsets[test]
+        preds = np.clip(raw, .1, 6.)
         losses = abs(preds-delays[test, None])
+        remaining = features[test, 2]-features[test, 0]
+        cycle = np.where(features[test, 3], median(delays[train]), remaining)
+        adjusted = np.column_stack([cycle, cycle+raw[:, 1]-raw[:, 0]]).clip(.1, 6.)
+        daily[tag] = np.hstack([losses, abs(adjusted-delays[test, None])]).mean(axis=0)*1000
         values = np.column_stack([delays[test], preds, losses[:, 0]-losses[:, 1],
                                   actual[test], lookup_times[test]])*1000
         errors = abs(values-np.array([listed[keys[i]] for i in test]))
         worst = max(worst, errors.max())
         np.testing.assert_allclose(errors, 0, atol=.000001)
     print("Verified", len(keys), "returns. Largest difference (ms)", f"{worst:.10f}")
+    for name, group in (("dev", EARLY), ("spent", LATE), ("EC2", ["103a"])):
+        rows = [daily[t] for t in group if t in daily]
+        if rows:
+            print(name, "B MAE history EC1 EC2 Pacific cycle cycle+EC1 (ms)",
+                  np.round(np.mean(rows, axis=0), 5))
+
+
+def pulse(row):
+    # T-403 sample grids. Pulse spacing is stored in ms.
+    rate = 125 if row["Tag"][2:] in ("115b", "133b", "134a") else 120
+    times = []
+    for j in range(1, min(40, int(row["nClicks"]))+1):
+        value = Fraction(row[f"IPI{j}"] or "0")
+        if value > 0 and value != 65535:
+            exact = Fraction(round(rate*value), rate)
+            if abs(exact-value) > Fraction(1, 100000):
+                raise ValueError("Off sample grid")
+            times.append(exact)
+    return median(times) if len(times) >= 3 else None
+
+
+def audit(root, views, listed, data):
+    """Only after checking the scores. No source check enters a forecast."""
+    raw = read(root, "retag.csv")
+    marks, bad = load(root, views, "retag.csv")
+    by_line = {m.line: m for m in marks}
+
+    def peer(c, q):
+        return (len(c.gaps) >= 3 and q.valid and q.tag != c.tag and q.tag[:3] == c.tag[:3]
+                and len(q.gaps) == len(c.gaps)
+                and max(abs(a-b) for a, b in zip(c.gaps, q.gaps)) <= TOL)
+
+    for split in (EARLY, LATE, ["103a"]):
+        outcome, scores, kept = Counter(), defaultdict(list), defaultdict(list)
+        for (tag, prev, cue, target), values in listed.items():
+            if tag not in split:
+                continue
+            scores[tag].append(values[5])
+            p, a, b = [by_line[i] for i in (prev, cue, target)]
+            ip, ia, ib = [pulse(raw[i-2]) for i in (prev, cue, target)]
+            if None in (ip, ia, ib):
+                reason = "missing"
+            elif abs(ip-ib) > Fraction(1, 10):
+                reason = "B differs"
+            elif min(abs(ip-ia), abs(ia-ib)) <= Fraction(1, 10):
+                reason = "A near B"
+            else:
+                reason = "separated"
+                kept[tag].append(values[5])
+            outcome[reason] += 1
+            links = [q for q in marks if q.focal and peer(a, q)]
+            if len(links) == 1 and links[0].line not in bad:
+                link = links[0]
+                anchors = [[q.line for q in marks if q.tag == link.tag and q.rec == link.rec
+                            and not q.focal and peer(c, q)
+                            and abs((q.time-link.time)-(c.time-a.time)) <= BILLION//10]
+                           for c in (p, b)]
+                print("Cross-check", tag, prev, cue, target, link.tag, anchors[0],
+                      link.line, anchors[1], reason)
+                x = data[tag, prev, cue, target][0]
+                print("  B prior period, elapsed, cycle wait (unclipped, ms)",
+                      np.round(np.array([x[2], x[0], x[2]-x[0]])*1000, 4)
+                      if not x[3] else "no period")
+        if not scores:
+            continue
+        daily = {t: mean(xs) for t, xs in scores.items()}
+        print("Pulse check", split[0], dict(outcome), "days", len(kept),
+              "saving (ms)", round(mean(map(mean, kept.values())), 5) if kept else "NA")
+        if len(daily) > 1:
+            omit = [mean(v for t, v in daily.items() if t != key) for key in daily]
+            print("Fixed omission savings (ms)", round(min(omit), 5), round(max(omit), 5))
 
 
 if __name__ == "__main__":
@@ -208,3 +286,4 @@ if __name__ == "__main__":
     if len(records) != len(listed) or set(listed) != set(data):
         raise ValueError(f"Disagreement in return rows {set(listed) ^ set(data)}")
     verify(data, listed, views)
+    audit(args.root, views, listed, data)
