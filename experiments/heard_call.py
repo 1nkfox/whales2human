@@ -3,6 +3,7 @@
 Plan: heard-call-plan.md. Needs NumPy, SciPy and the external S06 and S19A files.
   heard_call.py D --calibrate   planted responses at moments without a call
   heard_call.py D               score the real calls
+  heard_call.py D --followup    checks chosen after seeing that score
 """
 import argparse
 import csv
@@ -116,7 +117,8 @@ def select(tags, voice="other", quiet=QUIET):
             w = np.full((MOST + 1, C + 10 * POST + 1, x.shape[1]), np.nan)
             for m, t in enumerate(members):
                 w[m] = x[int(10 * t) - C:int(10 * t) + 10 * POST + 1]
-            sets.append({"date": date, "tag": tag, "row": row, "s": s, "depth": depth, "n": len(members), "w": w})
+            sets.append({"date": date, "tag": tag, "row": row, "s": s, "depth": depth, "n": len(members), "w": w,
+                         "moments": members})
     return sets, tally
 
 
@@ -212,8 +214,8 @@ def calibrate(sets, runs):
         print(f"  {kind:7}{amount:5}  {power[5]:.3f}  {enough[0] if enough else 'none'}")
 
 
-def report(name, sets, c=C, runs=9999):
-    u, size = outranked(changes(np.stack([s["w"] for s in sets]), c))
+def report(name, sets, c=C, runs=9999, values=None):
+    u, size = outranked(changes(np.stack([s["w"] for s in sets]), c) if values is None else values)
     score = u[:, 0].mean(0)
     lead = int(np.abs(score - .5).argmax())
     null = draws(u, size, runs, np.random.default_rng(7))
@@ -224,10 +226,46 @@ def report(name, sets, c=C, runs=9999):
     return u[:, 0], lead
 
 
+def followup(tags, sets):
+    earlier = C - 10 * EARLIER
+    for quiet in (3, 8, 13):
+        chosen = select(tags, quiet=quiet)[0]
+        report(f"{quiet} quiet seconds, after", chosen)
+        report(f"{quiet} quiet seconds, before", chosen, earlier)
+        w = np.stack([s["w"] for s in chosen])
+        report(f"{quiet} quiet seconds, change", chosen, values=changes(w) - changes(w, earlier))
+    offsets, profile = range(-24, 17, 4), []
+    for s in sets:
+        x, starts = tags[s["tag"]][2], [int(10 * t) for t in s["moments"]]
+        if min(starts) < 240 + C or max(starts) + 160 + 10 * POST >= len(x):
+            continue
+        w = np.full((len(offsets), MOST + 1, C + 10 * POST + 1, x.shape[1]), np.nan)
+        for i, o in enumerate(offsets):
+            for m, k in enumerate(starts):
+                w[i, m] = x[k + 10 * o - C:k + 10 * o + 10 * POST + 1]
+        if np.isfinite(w[:, :len(starts)]).all():
+            profile.append(w)
+    print("window start relative to the call, on the calls covered throughout")
+    for i, o in enumerate(offsets):
+        report(f"  {o:+} to {o + POST:+} s", sets[:len(profile)], values=changes(np.stack([w[i] for w in profile])))
+        score = outranked(changes(np.stack([w[i] for w in profile])))[0][:, 0].mean(0)
+        print(f"{'':32}axis swing {score[10]:.3f}, roll {score[11]:.3f}, mean rotation {score[4:8].mean():.3f}, "
+              f"mean vigour {score[:4].mean():.3f}")
+    before, lead = report("Before the call", sets, earlier)
+    dates = np.array([s["date"] for s in sets])
+    for d in sorted(set(dates)):
+        print(f"  {d} n={(dates == d).sum():3} {NAMES[lead]} {before[dates == d, lead].mean():.3f}, "
+              f"others together {before[dates != d, lead].mean():.3f}")
+    own = select(tags, "wearer")[0]
+    report("Wearer's own codas, after", own)
+    report("Wearer's own codas, before", own, earlier)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path)
     parser.add_argument("--calibrate", action="store_true")
+    parser.add_argument("--followup", action="store_true")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     tags = load(args.root)
@@ -236,6 +274,8 @@ def main():
     print("sets by tag", dict(Counter(s["tag"] for s in sets)), "comparisons", sum(s["n"] - 1 for s in sets))
     if args.calibrate:
         return calibrate(sets, 400)
+    if args.followup:
+        return followup(tags, sets)
     after, lead = report("After the call", sets)
     before, _ = report("Before the call", sets, C - 10 * EARLIER)
     print("measure, after, before")

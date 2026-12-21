@@ -179,3 +179,26 @@ planted the test raised a false alarm in 4.8% of 9,999 draws.
 
 Both references pass 80%, so a *p* above .05 retires the prediction. The test
 is blind to answers given by fewer than about a third of listeners.
+
+## Scored once, then these follow-ups
+
+The frozen score came out at *p* = .0038 after the call and *p* = .0001 before
+it. The leading measure was no further from 50% after than before (+.031,
+95% −.073 to +.119), so the rule returns **inconclusive** and the rival
+predicted the pattern better. The checks below were chosen **after** seeing
+that and have no vote. They ask what the movement before the call is.
+
+1. **Were earlier calls in the way?** The rule asks for only 3 s of quiet, so
+   the eight seconds before a call can hold other codas, the wearer's own
+   included. Repeat with 8 s and 13 s of quiet before calls and comparisons. If
+   the signal before the call vanishes, earlier calls explain it.
+2. **Did movement change when the call came?** Score each measure after the
+   call minus the same measure before it. A response adds movement across the
+   call. A situation already underway does not.
+3. **When is the signal strongest?** Move the eight-second window from 24 s
+   before to 16 s after the call, on the calls covered throughout. A flat
+   profile means calls fall in restless periods. A peak before the call means
+   the listener moved first. A peak after it would favour a response.
+4. **Is one date behind it?** Show the leading measure before the call by date
+   and without each date.
+5. **The wearer's own calls**, before and after, on the same measures.
