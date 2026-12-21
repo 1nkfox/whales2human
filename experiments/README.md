@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Bounds at the fifth mark
+
+[T-853](../theories/failed/pulse-range.md) · [Plan](pulse-range-plan.md).
+A is the original [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+retagged CSV. Both scripts verify the ledger hash. Use Python 3.10+
+and NumPy 1.22+ at the repository root.
+
+```sh
+python3 -IB experiments/pulse_range.py "$A"
+python3 -IB experiments/pulse_range_check.py "$A"
+```
+
+Read the four errors as baseline, added, upper bound and clipped
+baseline for gain. For change the last two columns are training
+median and the last-change fit. True denotes trimming. Expect 832
+rows, 794 after trimming. Compare all 12 dates and the mean of
+each column. Full gain errors begin .041775380, .005888220,
+.004054107 and .024343015 ms. Full change errors are .039684140,
+.038039194, .021322825 and .021908271 ms. The checker also omits
+each date before refitting.
