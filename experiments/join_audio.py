@@ -135,6 +135,52 @@ def inspect(root, rows, mapping, i, j):
     masking(z, aa, bb)
 
 
+def scan(steps, cue, clips, rows, filt):
+    """Post hoc. Search for the prior wearer's waveform even away from marks."""
+    from scipy import ndimage, signal
+
+    def filtered(r):
+        return signal.sosfiltfilt(filt, clips[r].astype(float), axis=0)
+
+    def bank(r):
+        wave = filtered(r)
+        return [snippet(wave, (t-r.start)/1e9)[0] for t in r.clicks[:2]]
+
+    def response(wave, ref, energy):
+        scores = []
+        for pulse in ref:
+            cross = signal.fftconvolve(wave, pulse[::-1], mode="valid", axes=0).sum(axis=1)
+            scores.append(cross/np.maximum(energy*np.linalg.norm(pulse), 1e-12))
+        return ndimage.maximum_filter1d(np.maximum(*scores), 49)
+
+    s = steps[-1]
+    refs = [bank(r) for r in (s.a, s.b)]
+    marks = [(t, r.line, j) for r in rows for j, t in enumerate(r.clicks, 1)]
+    for r in [v for v in rows if s.a.start < v.start < s.b.start] + [cue, s.c]:
+        wave = filtered(r)
+        power = (wave**2).sum(axis=1)
+        energy = np.sqrt(np.convolve(power, np.ones(120), mode="valid"))
+        score = np.minimum(*(response(wave, ref, energy) for ref in refs))
+        origin = r.start - 500_000_000
+        times = origin + np.rint((np.arange(len(score))+60)*(1e9/FS)).astype(np.int64)
+        idx = signal.find_peaks(np.r_[-np.inf, score, -np.inf], height=.80, distance=1801)[0]-1
+        detections = []
+        for k in idx:
+            t = int(times[k])
+            near = [(line, j) for u, line, j in marks if abs(u-t) <= 2_000_000]
+            detections.append((round((t-cue.start)/1e6, 3), round(float(score[k]), 4), near))
+        print("scan", r.line, "ms from cue, score, nearby marks", detections)
+        if r == cue:
+            for z in steps:
+                use = (times >= z.t) & (times < z.t+200_000_000)
+                if times[0] > z.t or times[-1] < z.t+200_000_000:
+                    raise ValueError("Partial forecast bin")
+                print("covered bin", z.t, int(z.event), round(float(max(score[use])), 5))
+        if r == s.c:
+            print("control", r.line, "first two", [round(float(max(score[abs(times-t) <= 2_000_000])), 5)
+                                                   for t in r.clicks[:2]])
+
+
 def clip_order(rows):
     recs = list(dict.fromkeys(r["REC"] for r in rows[:218]))
     lines = sorted(range(2, 220), key=lambda n: (

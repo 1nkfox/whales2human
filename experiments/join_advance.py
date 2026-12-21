@@ -400,7 +400,7 @@ def margins(blocks, cases):
 
 def stereo(root, raw, blocks, rows):
     """Post hoc lag comparison. The waveform of c is an audit only."""
-    from join_audio import FS, clip_order, get_clip, lag, similarity, snippet
+    from join_audio import FS, clip_order, get_clip, lag, scan, similarity, snippet
     from scipy import signal
 
     mapping = clip_order(raw)
@@ -483,6 +483,11 @@ def stereo(root, raw, blocks, rows):
                   "stable separate same swap", earlier, separate, same, swap)
             label = tails(calls, rows, lambda r, t: pulse(r, t)[0], similarity)
             counts[int(s.event), "tail "+label] += 1
+            if c.line in (28, 218):
+                for r in rows:
+                    if s.a.start < r.start < s.b.start and r not in clips:
+                        clips[r] = get_clip(root, mapping[r.line], raw[r.line-2], digests)
+                scan(steps, q, clips, rows, filt)
     print("stereo (hit, status)", dict(counts))
 
 
