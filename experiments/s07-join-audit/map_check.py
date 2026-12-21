@@ -4,7 +4,9 @@ usage: python3 -I map_check.py D [join.csv]
   1. Every mapped clip's length minus 1 s equals its row's Duration (crop rule
      coda + 0.5 s each side) within 25 µs (about one sample). Exits with an
      error if any pair's frames differ from (Duration + 1 s) x rate by more than
-     one sample.
+     one sample. Also: Duration equals the sum of the row's gaps (rows whose
+     gaps are all listed), so the length came from that row; and which WAVs
+     are all zeros.
   2. Rebuild the map from lengths and order alone: candidate rows within 25 µs,
      then the longest chain in which clip number and row both increase
      (patience method), and compare it with the committed map.
@@ -19,7 +21,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ORDER, block, check_zer0dot, inputs, inventory, load_dc, load_map
+from common import ORDER, block, check_zer0dot, inputs, inventory, load_dc, load_map, read_pcm
 
 TOL = 0.000025  # one sample at 44.1 and 48 kHz (a first version used 0.6 ms, about 30 samples)
 
@@ -65,6 +67,12 @@ def main():
           f"more than one sample: {len(bad)}")
     if bad:
         raise SystemExit(f"pairs off by more than one sample: {bad}")
+    full = [c for c in jm if dc[jm[c]]["ok"]]
+    gap = [abs(dc[jm[c]]["dur"] - sum(dc[jm[c]]["ici"])) * 1e3 for c in full]
+    print(f"Duration = sum of the row's gaps within 0.01 ms: {sum(g <= 0.01 for g in gap)}/{len(full)} "
+          f"mapped rows with all gaps listed (max {max(gap):.4f} ms)")
+    zero = [c for c in sorted(inv) if not read_pcm(os.path.join(S07, f"{c}.wav"))[0].any()]
+    print("all-zero WAVs:", ", ".join(f"{c}:{block(c, inv)}" for c in zero))
     by = defaultdict(list)
     for c in sorted(jm):
         by[block(c, inv)].append(c)

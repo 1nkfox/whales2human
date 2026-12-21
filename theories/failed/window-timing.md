@@ -27,7 +27,7 @@ The primary excess missed the 20-point floor. Removing one format at a time left
 - At 120 kHz, the earlier guess hit 0/148. Both ends hit in 96/148 against 0/5,328 jointly displaced. Channel two gave 112/148 at the end. Channels share the same recording.
 - Following [#83](https://github.com/DenisSergeevitch/whales2human/pull/83), we recovered 599 pairs with ≥50 ms of identical multichannel samples in 1,501 files. We kept the lowest file number per connected group and excluded the group containing [1301](../../discoveries/fourth-click.md). This left 1,028 representatives, no incomplete windows. Exact matching can miss edited copies. File groups and displaced windows are dependent, and the release supplies no per-file encounter dates. These are counts of a fixed archive. The format-omission range measures sensitivity. There is no basis here for an encounter-level confidence interval.
 
-*Post hoc note, 2026-12-21 ([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)): the [S07 crop audit](../../experiments/s07-join-audit/README.md) finds that the 48 kHz and 44.1 kHz stereo files were not cut around their paired codas, so the format split coincides with how those clips were cut. The verdict above is unchanged.*
+*Post hoc note, 2026-12-21 ([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)): the [S07 crop audit](../../experiments/s07-join-audit/README.md) finds no click at the crop edges of the 48 kHz and 44.1 kHz stereo files and no match to their paired codas, so the format split coincides with which files hold a coda at the crop. The verdict above is unchanged.*
 
 ## Did the length predict a marked ending?
 
