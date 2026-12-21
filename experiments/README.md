@@ -4008,9 +4008,19 @@ python3 -I experiments/next_role_recount.py "$D/S01.csv" "$D/S19A.csv" --diagnos
 The first two commands after downloading score the next role. Expect history → cue Brier .230754 → .231428 over 1,384 cases, and .262224 → .264149 on 44 more. Eighty forecasts can be scored on both recorders, with 74 agreeing B targets. The primary program prints each tag, current A, prior A, latest B and successor lines, outcome, cue sign, clean flag, rotated sign, count/history/cue probabilities and gain. The independent check prints the same locators, outcome and sign followed by the pace sign, clean flag, history and cue probabilities and gain. See the report for exclusions and date deletion.
 
 The last two commands audit recorded series. Expect 225 initial links, 186 usable pairs, RR/RS/SR/SS = 122/2/4/58. Of 64 with any switch, 37 agree on both the switch and next train. The primary program prints date, A and B anchors, A and B successors, flags and first disagreement. The independent decimal recount prints A anchor, A successor, B anchor, B successor, flags and first disagreement. Its “ok” means “match”. CSV line numbers include the header. The two audit programs use the same data, with no manual assignments. The optional post hoc check finds six of 20 gap discrepancies consistent with changing one interior click.
+
 ## W03 voice check
+
+```sh
 python3 -I experiments/w03_voices.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv"
+```
+
 The [plan](w03-voices-plan.md) was frozen before any W03 IPI was viewed. Expect 12 joined S01 opportunities, 1 not joined, 6 May abstentions. Rows 1784/1785 are **distinct** (0.3500 ms). Rows 1917/1918 are **ambiguous** (0.0917 ms). Verdict *UNRESOLVED*; no pair is echo-like. A separate recount from the raw columns gave the same click IPIs.
+
 The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.flac` from the [S04 audio folder](../SOURCES.md#s04-may-recordings) (SHA-256 `d3edd51e6ef61723d626b478cb50713821feb881e2262722135ead9908221ed0`), the matching worksheet, and NumPy, SciPy, `soundfile` and `xlrd==2.0.2`.
+
+```sh
 .venv/bin/python -I experiments/w03_may_ipi.py "$D/S04audio/sw140b_Coda_27.flac" "$D/S04/sw140b_Coda_27.xls"
+```
+
 Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
