@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from decimal import Decimal as D, InvalidOperation
 from hashlib import sha256
-from itertools import pairwise
+from itertools import combinations, pairwise
 from math import log
 from pathlib import Path
 
@@ -330,11 +330,89 @@ def audit(one, two):
               'B gain and delta', fmt([gain[0], gain[0]-reference[0]]))
 
 
+def two_intervals(root, data, alt, workbook):
+    def unique(calls):
+        blocks = defaultdict(list)
+        for c in calls:
+            if c.rec[2:6] in DEV:
+                blocks[c.rec[:6], c.t].append(c)
+        return {k: v[0] for k, v in blocks.items() if len(v)==1 and len(v[0].gaps)>=3}
+
+    a, b = unique(data), unique(alt)
+    shared = a.keys() & b.keys()
+    tolerance = D('0.0000001')
+    hits = {}
+    with (root/'S01/sperm-whale-dialogues.csv').open(newline='') as f:
+        duration = {n: D(r['Duration']) for n, r in enumerate(csv.DictReader(f), 2)}
+    for k in sorted(shared):
+        x, y = a[k], b[k]
+        if y.n != x.n+2:
+            continue
+        matches = [(i, j) for i, j in combinations(range(y.n-1), 2)
+                   if y.gaps[:i]+y.gaps[i+1:j]+y.gaps[j+1:] == x.gaps]
+        if len(matches) == 1:
+            i, j = matches[0]
+            hits[y.row] = (y, i+1, j+1)
+            extra = y.gaps[i]+y.gaps[j]
+            residual = duration[x.row]-x.dur
+            print('two extra', x.row, y.row, 'positions', i+1, j+1,
+                  'us', y.gaps[i]*1000000, y.gaps[j]*1000000,
+                  'residual agrees', abs(residual-extra)<=tolerance,
+                  'log q', fmt([x.shape(-1), y.shape(-1)]))
+    print('development unique pairs', len(shared), 'two extra', len(hits),
+          'terminal', sum(j == y.n-1 for y, i, j in hits.values()))
+    if not workbook:
+        return
+    import openpyxl
+    path = root/'S81A/Shane_Annotations.xlsx'
+    if sha256(path.read_bytes()).hexdigest() != (
+            '88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d'):
+        raise ValueError('S81A checksum')
+    with (root/'S19A/roles.csv').open(newline='') as f:
+        ids = {int(r['codaNUM2018']): hits[n] for n, r in enumerate(csv.DictReader(f), 2)
+               if n in hits}
+    assert len(ids) == len(hits)
+    book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    sheet = iter(book['AllCodas'].values)
+    header = next(sheet)
+    matched = Counter()
+    for line, vals in enumerate(sheet, 2):
+        if vals[0] not in ids:
+            continue
+        r = dict(zip(header, vals))
+        y, i, j = ids[vals[0]]
+        if str(r['REC'])[:6] != y.rec[:6] or abs(D(str(r['TsTo']))-y.t)>tolerance:
+            continue
+        ok = r['nClicks']==y.n and all(abs(D(str(r[f'ICI{k}']))-g)<=tolerance
+                                       for k, g in enumerate(y.gaps, 1))
+        same = [bool(r[f'IPI{k}'] and r[f'IPI{k}']>0 and r[f'IPI{k}']==r[f'IPI{k+1}'])
+                for k in (i, j)]
+        matched[y.row] += 1
+        print('AllCodas', line, 'id', vals[0], 'S19A', y.row, 'count and gaps', ok,
+              'equal positive IPI', *same)
+    book.close()
+    assert matched == Counter(hits.keys())
+
+
+def may_duplicates(calls):
+    # A screen only. The two views of May 20 are never counted as separate days.
+    comparisons = matches = 0
+    for x in calls:
+        if not x.rec.startswith('sw140a') or x.n < 4:
+            continue
+        for y in calls:
+            if y.rec.startswith('sw140b') and y.n == x.n:
+                comparisons += 1
+                matches += int(max(abs(a-b) for a, b in zip(x.gaps, y.gaps)) <= D('.002'))
+    print('May cross-tag gap matches, pairs', matches, comparisons)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root', type=Path)
     p.add_argument('--details', action='store_true')
     p.add_argument('--transfer', action='store_true')
+    p.add_argument('--workbook', action='store_true')
     args = p.parse_args()
     data = list(tables(args.root))
     alt = list(tables(args.root, True))
@@ -347,6 +425,7 @@ def main():
     print('Disjoint order')
     orders(base['disjoint'])
     audit(base['primary'], other['primary'])
+    two_intervals(args.root, data, alt, args.workbook)
     if args.transfer:
         for label, raw, dates, fitted in (
                 ('S01 later', data, LATER, base), ('S19A later', alt, LATER, other),
@@ -358,6 +437,7 @@ def main():
                 orders(group['disjoint'], fitted['disjoint'])
         sheets = list(may(args.root))
         print('May')
+        may_duplicates(sheets)
         panel(select(sheets, {'140a': '20180520', '140b': '20180520', '143a': '20180523'}),
               base, args.details)
         print('May one tag')
