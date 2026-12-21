@@ -288,3 +288,72 @@ and both error sums at the primary setting.
 5. **Where the result goes.** Inconclusive by the frozen rule, so the
    question stays open under [current theories](../theories/current/dive-phase.md)
    with the evidence gap stated in numbers.
+
+6. **Review of `8a5977b`, 2026-12-21.** @siriusfreak recounted the result
+   from this plan and the report without the code, @vezmenov checked the
+   2019 cases from the source rows, and @DenisSergeevitch asked that the
+   84 misses in 137 cases, the rotated comparison and the seven dates
+   stay together. The frozen score, its null and the verdict are
+   unchanged and the output before the new section is byte-identical.
+   Everything below is post hoc and sits behind `--explore` after a
+   `REVIEW` line. Three of my earlier statements are withdrawn.
+
+   - **Withdrawn: "caps following at 20%".** The plan says the following
+     check compares "within bands of minutes since B surfaced". The
+     scorer also kept each ordered pair as its own stratum. I had not
+     noticed the difference, and the recount script compared only the
+     counts. With bands only the difference is +0.0066 (p = .29) instead
+     of +0.0004 (p = .49), which matches the reviewer's +0.0067, and the
+     grid bound of the planted control is .30 instead of .20. Both
+     readings are now reported side by side. Neither differs from
+     rotated days. The full definitions of the rows and both cues are in
+     the report. A variant whose cue counts only starts that lasted ten
+     rows gives 11 of 199 against 202 of 3,230.
+   - **Withdrawn: the 12-minute bound.** An independent rebuild of the
+     planted pull detected 12 minutes in 84% of trials under equal-date
+     weighting against 74% here. The figure depends on how rebuilt dive
+     starts are placed. This scorer keeps them as exact times and does
+     not round them to rows.
+   - **Withdrawn: the guard "changes no line".** The phase-locking tail
+     for 2019-09-16 rests on 55 of 500 rotated draws and those for the
+     2017 pairs on 66 to 181. Another seed can drop below the guard of
+     50. The counts are now printed.
+   - **Cases that share a cycle.** The 137 cases are 106 distinct
+     recipient cycles: 40 of 59 on 2005-07-18 and 16 of 28 on
+     2019-09-12. With each cycle weighted once in the fit and in the
+     error the skill is −0.0058 (p = .35, 500 rotations).
+   - **sw19_254a.** The cruise report
+     ([S164F](../SOURCES.md#s164f-double-deployments), Tables 3.1 and
+     3.8) assigns it to CEE08 and sw19_255b and sw19_255c to CEE09. It
+     was tagged the afternoon before, 52 and 59 km from where the other
+     two were tagged. Without the four ordered pairs that include it,
+     119 cases remain with a skill of −0.0025 (p = .34), and −0.0061
+     (p = .37) with each cycle weighted once.
+   - **sw19_255d.** The plan left it out "because its depth sensor
+     failed". The source is Table 1, note 2 of Wensveen et al.: the tag
+     "suffered a depth sensor failure during the baseline period". The
+     file still holds 260 rows from it, 235 of them baseline, with four
+     dives of 52 to 58 rows down to 1,547 m. The exclusion was my choice
+     and the released rows did not force it. As a caller it adds nine
+     cases: skill −0.0039 (p = .34). As a caller and a recipient: 149
+     cases, −0.0040 (p = .35).
+   - **Counts spelled out.** Strangers: 299 recipient and caller pairs
+     were recorded at least two days apart and 198 of them had a case.
+     Clicks: the seven 2005 and 2017 tags made 149 dives in all
+     sessions, 137 with both click values known, 129 with clicking. That
+     137 only happens to equal the number of cases. Among the 57
+     distinct dive starts behind the 2005 and 2017 cases, 54 show
+     clicking. sw17_186b clicked at 7 of 14 starts.
+   - **144 or 145 before the coverage rule.** The reviewer counted 145.
+     The extra case appears when a caller submergence cut short by the
+     end of its record is treated as still under way. The scorer treats
+     it as ended and gives 144. The 137 scored cases do not depend on
+     it.
+   - **Below the floor.** The two dates with four and five cases do not
+     "score" for the consistency rule but do enter the pooled skill,
+     which this plan defines over all held-out cases.
+
+   [dive_phase_check.py](dive_phase_check.py) now also recounts the
+   distinct cycles by date, the cycle-weighted skill and the bands-only
+   following difference, and agrees. No threshold, definition, date or
+   exclusion of the frozen analysis changed.

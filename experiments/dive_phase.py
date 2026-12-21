@@ -32,7 +32,7 @@ DATES = [
     ("2019-09-12", "S160W", ["sw19_254a", "sw19_255b", "sw19_255c"]),
     ("2019-09-16", "S160W", ["sw19_259a", "sw19_259b"]),
 ]
-SKIP = {"sw19_255d"}            # depth sensor failed
+SKIP = {"sw19_255d"}            # left out by the plan; see the review section
 SEED = 20261221
 GRID = [0, 1, 2, 3, 5, 8, 12]   # planted largest shift per cycle, minutes
 FLOOR = 8                       # cases for a date to score
@@ -219,7 +219,7 @@ def gather(pairs, callers, recs, **kw):
     return np.concatenate(g), np.concatenate(y), np.concatenate(ph)
 
 
-def load(folder):
+def load(folder, skip=SKIP):
     import rdata
     tags = {}
     for source, (name, digest) in FILES.items():
@@ -241,16 +241,17 @@ def load(folder):
             base = np.asarray(data["fitBool_baseline"]).astype(bool)
             rc = None
         z = m["depth_first"].to_numpy(float)
-        for tag in sorted(set(who) - SKIP):
+        for tag in sorted(set(who) - set(skip)):
             pick = who == tag
             tags[tag] = (source, Tag(tag, t[pick], z[pick], base[pick],
                                      None if rc is None else rc[pick]))
     return tags
 
 
-def follow_cells(caller, tag, rec, baseline, reverse):
+def follow_cells(caller, tag, rec, baseline, reverse, lasted=False):
     """Rows where B is shallow between dives. Did B dive at the next row, by whether A's
-    reference began in the last three minutes (or A's next dive starts in the three after)?"""
+    reference began in the last three minutes (or A's next dive starts in the three after)?
+    lasted keeps as a cue only the starts of submergences that went on for ten rows."""
     cells = {}
     for i in range(len(rec.cycle)):
         first, last = rec.rows[i] + rec.len[i], rec.rows[i + 1] - 1
@@ -267,6 +268,10 @@ def follow_cells(caller, tag, rec, baseline, reverse):
             ok = (u + 240.0 < caller.t1) & (u >= caller.t0)
         else:
             a, _, _, covered = caller.reference(u)
+            if lasted:
+                j = np.searchsorted(caller.ls, u + EPS, "right") - 1
+                a = np.where(j >= 0, caller.ls[np.maximum(j, 0)], -np.inf) \
+                    if len(caller.ls) else np.full(len(u), -np.inf)
             x = a > u - 180.0 + EPS
             ok = covered & (u - 180.0 >= caller.t0)
         if baseline:
@@ -312,6 +317,52 @@ def mantel_haenszel(cell_sets):
                 num += w * (y1 / n1 - y0 / n0)
                 den += w
     return (num / den if den else float("nan")), table
+
+
+def merge_cells(cell_sets):
+    """One set of cells by band, summed over ordered pairs."""
+    merged = {}
+    for cells in cell_sets:
+        for band, values in cells.items():
+            cell = merged.setdefault(band, [0, 0, 0, 0])
+            for i in range(4):
+                cell[i] += values[i]
+    return [merged]
+
+
+def case_keys(pairs, callers, recs):
+    """Date index, outcome, phase and the recipient cycle (tag, dive start) of every case."""
+    g, y, ph, key = [], [], [], []
+    for d, a, b in pairs:
+        yy, pp, _, (u, _, _) = build(callers[a], recs[b])
+        g.append(np.full(len(yy), d))
+        y.append(yy)
+        ph.append(pp)
+        key += [(b, float(v)) for v in u]
+    return np.concatenate(g), np.concatenate(y), np.concatenate(ph), key
+
+
+def cycle_weights(key):
+    """One unit of weight per recipient cycle, split among the cases that share it."""
+    times = {}
+    for k in key:
+        times[k] = times.get(k, 0) + 1
+    return np.array([1.0 / times[k] for k in key])
+
+
+def weighted_skill(g, y, phase, w, groups):
+    """Held-out skill with weights in both the fit and the squared error."""
+    x = np.column_stack([np.ones(len(y)), np.sin(phase), np.cos(phase)])
+    sse = np.zeros(2)
+    for d in range(groups):
+        test, train = g == d, g != d
+        if not test.any() or train.sum() < 10:
+            continue
+        root = np.sqrt(w[train])
+        coef, *_ = np.linalg.lstsq(x[train] * root[:, None], y[train] * root, rcond=None)
+        mean = np.sum(w[train] * y[train]) / np.sum(w[train])
+        sse += [np.sum(w[test] * (y[test] - mean) ** 2), np.sum(w[test] * (y[test] - x[test] @ coef) ** 2)]
+    return float(1 - sse[1] / sse[0]) if sse[0] > 0 else float("nan")
 
 
 def tail(null, obs):
@@ -406,7 +457,7 @@ def main():
 
     print("\n== strangers: callers recorded at least two days away, same clock time")
     sg, sy, sp = [], [], []
-    n_str = 0
+    n_str = n_far = 0
     for i, (_, source, both) in enumerate(DATES):
         for b in both:
             tb = tags[b][1]
@@ -415,6 +466,7 @@ def main():
                     continue
                 days = np.round(((tb.t[0] + tb.t[-1]) - (ta.t[0] + ta.t[-1])) / 2 / 86400.0)
                 yy, pp, _, _ = build(Caller(ta.moved(days * 86400.0)), recs[b])
+                n_far += 1
                 if len(yy):
                     n_str += 1
                     sg.append(np.full(len(yy), i))
@@ -485,14 +537,17 @@ def main():
     print(f"fit on all cases: sin {coef[1]:+.3f} cos {coef[2]:+.3f} min, largest shift "
           f"{amp:.3f} min, cycle shortest at phase {short:.0f} deg (90 = a quarter cycle after the caller)")
 
+    band_only = {}
     for label, reverse in (("caller began a dive in the last three minutes", False),
                            ("caller's next dive starts in the three minutes after", True)):
         def rd(cl, base=True):
-            return mantel_haenszel([follow_cells(cl[a], tags[b][1], recs[b], base, reverse)
-                                    for _, a, b in pairs])
-        o, table = rd(callers)
+            sets = [follow_cells(cl[a], tags[b][1], recs[b], base, reverse) for _, a, b in pairs]
+            return mantel_haenszel(sets) + (mantel_haenszel(merge_cells(sets))[0],)
+        o, table, o_band = rd(callers)
         rngf = np.random.default_rng(SEED + 9)
-        nl = np.array([rd(rotated(rngf))[0] for _ in range(n_side)])
+        both_nulls = np.array([rd(rotated(rngf))[::2] for _ in range(n_side)])
+        nl = both_nulls[:, 0]
+        band_only[reverse] = (o_band, both_nulls[:, 1])
         if not reverse:
             follow_obs, follow_null = o, nl
         t = table.astype(int)
@@ -502,6 +557,7 @@ def main():
     print("phase locking by ordered pair (mean resultant length of phase, shared-day tail)")
     rngl = np.random.default_rng(SEED + 11)
     rots = [rotated(rngl) for _ in range(n_side)]
+    valid = []
     for d, a, b in pairs:
         pp = build(callers[a], recs[b])[1]
         if len(pp) < 4:
@@ -510,6 +566,7 @@ def main():
         nl = np.array([np.abs(np.exp(1j * q).mean()) if len(q) >= 4 else np.nan
                        for q in (build(rr[a], recs[b])[1] for rr in rots)])
         enough = np.sum(~np.isnan(nl)) >= 50
+        valid.append((dates[d], a, b, len(pp), int(np.sum(~np.isnan(nl)))))
         print(" ", dates[d], a, b, len(pp), f"{lock:.3f}", f"{tail(nl, lock):.3f}" if enough else "n/a")
 
     hit = tot = 0
@@ -583,6 +640,7 @@ def main():
           f"sd {np.nanstd(follow_null):.4f} q95 {np.nanquantile(follow_null, .95):+.4f}")
     print("planted_follow_probability mean_risk_difference q05 detection")
     shares = [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]
+    plant_band = np.zeros((len(shares), n_plant))
     table = []
     for j, f in enumerate(shares):
         rngq = np.random.default_rng(SEED + 3000 + j)
@@ -594,6 +652,7 @@ def main():
                 fake = planted_following(rot[a], tags[b][1], recs[b], f, rngq)
                 sets.append(follow_cells(rot[a], fake, Recipient(fake), True, False))
             out[r] = mantel_haenszel(sets)[0]
+            plant_band[j, r] = mantel_haenszel(merge_cells(sets))[0]
         table.append((np.nanquantile(out, .05), float(np.nanmean(out > np.nanquantile(follow_null, .95)))))
         print(f"{f:.2f} {np.nanmean(out):+.4f} {table[-1][0]:+.4f} {table[-1][1]:.3f}")
     up = None
@@ -605,6 +664,134 @@ def main():
     first = next((f for f, (_, det) in zip(shares, table) if f > 0 and det >= 0.8), None)
     print(f"95% upper bound on the follow probability: {'above the grid' if up is None else up}; "
           f"smallest value detected at 0.80 or more: {first}")
+
+    print("\n== REVIEW, added after the reviews of 8a5977b. Not part of the frozen plan.")
+    print("-- cases that share a recipient cycle (one cycle of B scored once for each A)")
+    print("date cases distinct_recipient_cycles cycles_scored_twice")
+    _, _, _, key = case_keys(pairs, callers, recs)
+    seen = 0
+    for i, date in enumerate(dates):
+        part = [k for k, gi in zip(key, g) if gi == i]
+        seen += len(set(part))
+        print(date, len(part), len(set(part)), len(part) - len(set(part)))
+    print("all", len(key), seen, len(key) - seen)
+
+    def variant(label, use, weigh, cl=callers, rc=recs, names_=names, tags_=tags, seed=13):
+        gg, yy, pp, kk = case_keys(use, cl, rc)
+        ww = cycle_weights(kk) if weigh else np.ones(len(yy))
+        o = weighted_skill(gg, yy, pp, ww, G)
+        rngv = np.random.default_rng(SEED + seed)
+        nl = np.zeros(n_side)
+        for r in range(n_side):
+            turned = {n_: Caller(tags_[n_][1], int(rngv.integers(30, tags_[n_][1].n - 29)))
+                      for n_ in names_}
+            g2, y2, p2, k2 = case_keys(use, turned, rc)
+            nl[r] = weighted_skill(g2, y2, p2, cycle_weights(k2) if weigh else np.ones(len(y2)), G)
+        print(f"{label}: cases {len(yy)} distinct cycles {len(set(kk))} skill {o:+.4f} "
+              f"null mean {np.nanmean(nl):+.4f} sd {np.nanstd(nl):.4f} one-sided p {tail(nl, o):.4f}")
+
+    print(f"-- sensitivity asked for at review, {n_side} rotations each")
+    variant("frozen score recomputed", pairs, False)
+    variant("each recipient cycle weighted once, in the fit and in the error", pairs, True)
+    apart = [pr for pr in pairs if "sw19_254a" not in pr[1:]]
+    variant("without the pairs that include sw19_254a", apart, False)
+    variant("without those pairs, each recipient cycle weighted once", apart, True)
+
+    print("-- sw19_255d, left out by the plan")
+    full = load(args.folder, skip=())
+    extra = full["sw19_255d"][1]
+    first, length = submergences(extra.z)
+    print(f"rows {extra.n} baseline rows {int(extra.base.sum())} rows without depth "
+          f"{int(np.isnan(extra.z).sum())} deepest {np.nanmax(extra.z):.0f} m, submergences of",
+          *length, "rows")
+    names_d = names + ["sw19_255d"]
+    cl_d = {n_: Caller(full[n_][1]) for n_ in names_d}
+    rc_d = {n_: Recipient(full[n_][1]) for n_ in names_d}
+    trio = DATES[5][2]
+    as_caller = [(5, "sw19_255d", b) for b in trio]
+    variant("with sw19_255d as a caller", pairs + as_caller, False, cl_d, rc_d, names_d, full)
+    variant("with sw19_255d as a caller and a recipient",
+            pairs + as_caller + [(5, a, "sw19_255d") for a in trio], False, cl_d, rc_d, names_d, full)
+
+    print("-- following within three minutes: the scorer compared within ordered pair and band, "
+          "the plan's text names bands only")
+    for reverse, label in ((False, "caller began a submergence in the last three minutes"),
+                           (True, "caller's next dive starts in the three minutes after")):
+        o_band, nl_band = band_only[reverse]
+        print(f"bands only, pooled over pairs, {label}: risk difference {o_band:+.4f} "
+              f"null mean {np.nanmean(nl_band):+.4f} sd {np.nanstd(nl_band):.4f} "
+              f"one-sided p {tail(nl_band, o_band):.4f}")
+
+    def lasted_rd(cl, pool):
+        sets = [follow_cells(cl[a], tags[b][1], recs[b], True, False, lasted=True) for _, a, b in pairs]
+        return mantel_haenszel(merge_cells(sets) if pool else sets)
+    for pool in (False, True):
+        o, t = lasted_rd(callers, pool)
+        rngk = np.random.default_rng(SEED + 9)
+        nl = np.array([lasted_rd(rotated(rngk), pool)[0] for _ in range(n_side)])
+        t = t.astype(int)
+        print(f"cue only from starts that lasted ten rows, {'bands only' if pool else 'pair and band'}: "
+              f"B dived {t[0]} of {t[0] + t[1]} rows, otherwise {t[2]} of {t[2] + t[3]}, "
+              f"risk difference {o:+.4f} one-sided p {tail(nl, o):.4f}")
+    o_band, nl_band = band_only[False]
+    q95b = np.nanquantile(nl_band, 0.95)
+    print("planted following scored with bands only: planted_follow_probability mean q05 detection")
+    tb = []
+    for j, f in enumerate(shares):
+        v = plant_band[j]
+        tb.append((np.nanquantile(v, 0.05), float(np.nanmean(v > q95b))))
+        print(f"{f:.2f} {np.nanmean(v):+.4f} {tb[-1][0]:+.4f} {tb[-1][1]:.3f}")
+    up = None
+    for j in range(len(shares) - 1, -1, -1):
+        if o_band < tb[j][0]:
+            up = shares[j]
+        else:
+            break
+    print(f"grid bound with bands only: {'above the grid' if up is None else up}; smallest value "
+          f"detected at 0.80 or more: {next((f for f, (_, det) in zip(shares, tb) if f > 0 and det >= 0.8), None)}")
+
+    print("-- counts behind lines of the first output")
+    print(f"strangers: {n_far} recipient and caller pairs recorded at least two days apart, "
+          f"{n_str} of them with at least one case")
+    print(f"phase locking, rotated draws with the four cases needed, of {n_side}:")
+    for row in valid:
+        print(" ", *row)
+    print("clicks at the dive start, by tag: dives, both click values known, regular clicking")
+    for name in names:
+        tag = tags[name][1]
+        if tag.rc is None:
+            continue
+        known = [not np.isnan(tag.rc[row:row + 2]).any() for row in recs[name].rows]
+        heard = [bool((tag.rc[row:row + 2] > 0).any()) for row in recs[name].rows]
+        print(" ", name, len(known), sum(known), sum(h for h, k in zip(heard, known) if k))
+    starts = sorted({k for k in key if tags[k[0]][1].rc is not None})
+    rows_ = [(tags[b][1], int(np.searchsorted(tags[b][1].t, u))) for b, u in starts]
+    known = [not np.isnan(t.rc[r:r + 2]).any() for t, r in rows_]
+    heard = [bool((t.rc[r:r + 2] > 0).any()) for (t, r), k in zip(rows_, known) if k]
+    print(f"  dive starts behind the eligible 2005 and 2017 cases: {len(starts)} distinct, "
+          f"{sum(known)} with both values known, regular clicking at {sum(heard)}")
+
+    def before_coverage(open_end):
+        total = 0
+        for _, a, b in pairs:
+            c, r = callers[a], recs[b]
+            end = c.se.copy()
+            if open_end and len(end) and tags[a][1].z[-1] >= 20 and abs(end[-1] - c.t1) < 1:
+                end[-1] = np.inf
+            for n_ in np.flatnonzero(~r.early & r.clean):
+                u = r.d[n_]
+                j = np.searchsorted(c.ls, u + EPS, "right") - 1
+                ref, row = (c.ls[j], c.lrow[j]) if j >= 0 else (-np.inf, 0)
+                k = np.searchsorted(c.ss, u + EPS, "right") - 1
+                if k >= 0 and end[k] > u + EPS and c.ss[k] > ref:
+                    ref, row = c.ss[k], c.srow[k]
+                per = c.period[np.searchsorted(c.ls, u - 600.0 + EPS, "right")]
+                if (u >= c.t0 and np.isfinite(ref) and not np.isnan(per)
+                        and (u - ref) / 60.0 <= 1.5 * per + EPS and r.base_cycle[n_] and c.base[row]):
+                    total += 1
+        return total
+    print(f"cases without the coverage rule: {before_coverage(False)}; if a caller submergence cut "
+          f"short by the end of its record also counts as under way: {before_coverage(True)}")
     return 0
 
 
