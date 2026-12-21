@@ -73,12 +73,59 @@ Of the joint events **127 persist, one leaves and two enter**.
 | sw090a004_29065 | 112 / 94.53 | 1.185 | 113 / 93.93 | 1.203 |
 
 On each table's background times, cross 16 boundary choices with two
-groupings and two timing alternatives on sw106a. Across all layouts
-and deletions the ratio stays above one (1.160–1.452). Ignoring role
-labels on the same rows keeps the numerator and gives 0.853 and 0.864
-overall, below one throughout. This latter reference allows self-overlap.
+groupings and two timing alternatives on sw106a. Across all joint layouts
+and deletions the cross-role ratio stays above one (1.160–1.452).
+The all-start ratio stays below one (0.795–0.979).
+
+## Why does the ratio fall below one?
+
+**No overlap disappears.** Every observed interior start is already
+in a pair with different labels. Dropping the label restriction admits
+pairs of distinct rows with the same label. In the joint comparison
+that adds 7,546 possible ordered pairs in S01 and 7,242 in S19A.
+They contribute **zero observed** against **44.81 and 44.51 expected**.
+That outweighs the cross-role excess of 22.67 and 24.27. The pooled
+ratios fall from 1.215 to 0.853 in S01 and from 1.232 to 0.864 in S19A.
+
+For each A of duration d in a REC of span L, let m be the number of
+rows with A's label, including A. The [all-start reference](role-free.md#same-starts-different-reference)
+adds (m − 1) × d/L to the expectation. It allows independent starts
+within a label. Rotating intact role trains would keep the within-label
+count fixed at zero. This difference alone cannot distinguish how
+labels were assigned from constraints on a real caller.
+
+Each arrow shows expected counts **with different labels → any labels**
+on identical rows. O is unchanged across the arrow. Paired values agree
+between tables to the precision shown. Joint O lists S01 / S19A.
+
+| REC | Paired O | Paired E | Joint O | Joint E in S01 | Joint E in S19A |
+|---|---:|---:|---:|---:|---:|
+| sw106a002_9999 | 7 | 3.76 → 5.75 | 7 / 8 | 4.31 → 6.64 | 4.35 → 6.68 |
+| sw061b002_14375 | 46 | 47.52 → 64.41 | 46 / 46 | 47.52 → 64.41 | 47.52 → 64.41 |
+| sw078a001_3209 | 31 | 19.36 → 25.40 | 33 / 33 | 23.45 → 30.61 | 22.96 → 29.96 |
+| sw085a002_9376 | 26 | 18.37 → 28.71 | 26 / 26 | 19.24 → 30.41 | 19.10 → 30.12 |
+| sw090a004_29065 | 16 | 10.80 → 18.06 | 16 / 16 | 10.80 → 18.06 | 10.80 → 18.06 |
+| **Total** | **126** | **99.82 → 142.33** | **128 / 129** | **105.33 → 150.14** | **104.73 → 149.24** |
+
+Only sw085a and sw090a cross from above to below one. Both sw106a and
+sw078a stay above. The largest increase in E (+16.89) comes from
+sw061b, already below one. Its 46 overlaps fall 18.41 short of
+the all-start expectation. Each row covers one REC within a date.
+
+**Coverage matters when omitting sw061b.** On the 324 pairs the
+all-start ratio is 0.885 in both tables. This is the only deletion
+that takes it above one (80 / 77.92 = 1.027). Including the four
+complete groups adds two observed overlaps on the remaining RECs
+against an increase of 6.91 / 5.97 expected. The ratios fall to
+0.967 / 0.977 before adding the flagged 23 clicks, then reach
+0.957 / 0.978 with them. This compares coverage at each table's own
+boundaries. The cross-role excess survives every deletion at all
+three levels of coverage.
+
 A separate rational-arithmetic enumeration confirmed the ordered event
-changes, expectations and deletion scores.
+changes, both label counts, expectations and deletion scores.
+
+## Limits
 
 This compares segmentation within recorders, unlike the cross-tag
 question in [#715](https://github.com/DenisSergeevitch/whales2human/pull/715).

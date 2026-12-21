@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from collections import Counter
 from decimal import Decimal as D
 from itertools import accumulate, combinations, pairwise, permutations, product
@@ -198,6 +199,29 @@ def directed(records):
     return {(r, i, j) for r, row in records.items() for i, j in row["events"]}
 
 
+def label_rows(cases, native):
+    """Relax only the label restriction within each fixed set of rows."""
+    def subsets(records):
+        for rec, v in records.items():
+            yield "record", rec, [v]
+        yield "total", "", list(records.values())
+        for rec in records:
+            yield "omit", rec, [v for r, v in records.items() if r != rec]
+
+    for s, joint in native.items():
+        paired = {r: cases[r][s][0] for r in RECS}
+        # All four complete groups lie outside the flagged recording.
+        plus4 = joint | {LOCAL: paired[LOCAL]}
+        for coverage, records in (("paired", paired), ("plus4", plus4), ("joint", joint)):
+            for subset, rec, selected in subsets(records):
+                v = pool(selected)
+                # Distinct ordered pairs within RECs, never across RECs.
+                pairs = sum(x["rows"] * (x["rows"] - 1) for x in selected)
+                yield dict(coverage=coverage, table=s, subset=subset, REC=rec, **v,
+                           same_pairs=pairs - v["opportunities"],
+                           same_O=v["all_O"] - v["O"], same_E=v["all_E"] - v["E"])
+
+
 def analyze(root):
     (a, bad_a), (b, bad_b) = [read(root, s) for s in FILES]
     cases, names, audit = {}, {}, {}
@@ -244,7 +268,7 @@ def analyze(root):
                     and v["E"] >= (5 if omit == "none" else 0) and v["ratio"] > 1
                     for scores in endpoints.values() for omit, v in scores.items())
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
-                per_record=native,
+                per_record=native, labels=list(label_rows(cases, native)),
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -271,10 +295,17 @@ def summary(data):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    cli.add_argument("--json", action="store_true")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--json", action="store_true")
+    mode.add_argument("--labels", action="store_true",
+                      help="write CSV comparing cross-role and all starts by REC, total and omission")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:
         print(json.dumps(result, indent=2, allow_nan=False))
+    elif args.labels:
+        writer = csv.DictWriter(sys.stdout, fieldnames=list(result["labels"][0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(result["labels"])
     else:
         summary(result)
