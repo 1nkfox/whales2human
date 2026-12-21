@@ -1,0 +1,416 @@
+"""T02, PR #832. An empty beat on one tag and a mark on another."""
+
+import argparse
+import hashlib
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import combinations, product
+from pathlib import Path
+
+import numpy as np
+
+S = 10**9
+MS = 10**6
+# Seconds added to each local clock. Relative differences from #429.
+DOM = {
+    "sw14_119": dict(a=0, b=1870.17),
+    "sw15_061": dict(b=0, c=3833.84),
+    "sw15_078": dict(a=0, b=1224.22, c=2466.84, d=3053.39),
+    "sw15_090": dict(a=0, b=1449.72),
+    "sw15_091": dict(a=0, b=2011.47),
+    "sw18_140": dict(a=0, b=2093.46),
+}
+# #119 recording origins for 199, 182, 186. #505 for 241, #429 for 215.
+AWAY = {
+    "sw05_199": dict(a=0, b=5848, c=13885),
+    "sw17_182": dict(a=0, b=1283),
+    "sw17_186": dict(a=0, b=21907),
+    "sw19_241": dict(a=0, b=4230),
+    "sw21_215": dict(a=0, b=13570.05),
+}
+CONTROL = {"sw19_248": dict(a=0, b=6586)}  # #507, S164F, same animal
+ALTERNATE = {
+    "sw17_182": dict(a=0, b=1001),
+    "sw17_186": dict(a=0, b=21902),
+    "sw19_241": dict(a=0, b=4230.11),
+}
+
+
+@dataclass
+class Stream:
+    t: np.ndarray
+    depth: np.ndarray
+    row: np.ndarray
+
+
+def read(path, groups):
+    pin = Path(__file__).with_name("missed-beat.sha256").read_text().split()[0]
+    with path.open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != pin:
+            raise ValueError("Wrong S429C input")
+    tags = {
+        f'"{d}{k}"'.encode(): d + k for d, offsets in groups.items() for k in offsets
+    }
+    rows = defaultdict(list)
+    with path.open("rb") as f:
+        next(f)
+        for line in f:
+            loc, sec, tag, z = line.split()
+            if tag in tags:
+                rows[tags[tag]].append(
+                    (
+                        round(float(sec) * S),
+                        float(z) if z != b"NA" else np.nan,
+                        int(loc[1:-1]),
+                    )
+                )
+    result = {}
+    for tag in sorted(tags.values()):
+        t, z, locs = zip(*rows[tag])
+        t, i = np.unique(t, return_index=True)
+        result[tag] = Stream(t, np.array(z)[i], np.array(locs)[i])
+        print("marks", tag, len(locs), "duplicates", len(locs) - len(i))
+    return result
+
+
+def rhythm(t):
+    g = np.lib.stride_tricks.sliding_window_view(np.diff(t), 5)
+    p = np.partition(g, 2)[:, 2]
+    ok = (
+        (g >= S // 4) & (g <= S * 3 // 2) & (5 * abs(g - p[:, None]) <= p[:, None])
+    ).all(axis=1)
+    return np.r_[np.zeros(5, dtype=np.int64), np.where(ok, p, 0)]
+
+
+def shared(a, b, t):
+    """First and last time occupied by both five-mark runs, near decision t."""
+    ia, ib = np.searchsorted(a, [t - 30 * S, t + 30 * S + 1])
+    ja, jb = np.searchsorted(b, [t - 30 * S, t + 30 * S + 1])
+    a, b = a[ia:ib], b[ja:jb]
+    if min(len(a), len(b)) < 5:
+        return False, False
+    ga, gb = (np.lib.stride_tricks.sliding_window_view(np.diff(x), 4) for x in (a, b))
+    # A match needs to start within 5 s and agree on each of four intervals.
+    lo = a[:-4].searchsorted(b[:-4] - 5 * S)
+    hi = a[:-4].searchsorted(b[:-4] + 5 * S, side="right")
+    n = hi - lo
+    y = np.repeat(np.arange(len(n)), n)
+    x = np.repeat(lo + n - n.cumsum(), n) + np.arange(len(y))
+    for k in range(4):
+        ok = abs(ga[x, k] - gb[y, k]) <= 2 * MS
+        x, y = x[ok], y[ok]
+    return bool(np.any((a[x + 4] <= t) & (b[y + 4] <= t))), bool(len(y))
+
+
+def flank(a, b, i):
+    """Select from two disjoint outer pieces, with the A interior hidden."""
+
+    def edges(k, side):
+        inds = np.arange(4) * side
+        ref = np.diff(b[k + inds])
+        if not np.all((abs(ref) >= S // 5) & (abs(ref) <= 2 * S)):
+            return []
+        lo, hi = a.searchsorted([b[k] - 5 * S, b[k] + 5 * S + 1])
+        j = np.arange(max(lo, -min(inds)), min(hi, len(a) - max(inds)))
+        gaps = np.diff(a[j[:, None] + inds])
+        good = (
+            (abs(gaps - ref) <= 2 * MS) & (abs(gaps) >= S // 5) & (abs(gaps) <= 2 * S)
+        ).all(1)
+        return j[good]
+
+    return [
+        (left, right)
+        for left in edges(i, -1)
+        for right in edges(i + 1, 1)
+        if left < right and abs((a[right] - a[left]) - (b[i + 1] - b[i])) <= 5 * MS
+    ]
+
+
+def reveal(a, left, right, p):
+    if right == left + 1:
+        return "empty"
+    if right > left + 2:
+        return "many"
+    x, w = a[left + 1] - a[left], a[right] - a[left]
+    for mul, name in [(2, "center"), (1, "early"), (3, "late")]:
+        if 5 * abs(4 * x - mul * w) <= 4 * p:
+            return name
+    return "other"
+
+
+def inspect_gap(a, b, period):
+    """No A activity condition. Count every eligible double gap including misses."""
+    t = a.t
+    cand = np.flatnonzero(
+        (period[:-1] > 0) & (5 * abs(np.diff(b.t) - 2 * period[:-1]) <= period[:-1])
+    )
+    results = {}
+    for shift in (0, -120, 120):
+        stats = Counter()
+        hits = []
+        u = t + S * shift
+        for i in cand:
+            if i + 4 >= len(b.t):
+                stats["edge"] += 1
+                continue
+            pairs = flank(u, b.t, i)
+            if len(pairs) != 1:
+                stats["ambiguous" if pairs else "unlinked"] += 1
+                continue
+            left, right = pairs[0]
+            label = reveal(u, left, right, period[i])
+            stats[label] += 1
+            hits.append((int(b.row[i]), int(a.row[left]), int(a.row[right]), label))
+        results[shift] = (stats, hits)
+    return results
+
+
+def features(t, z, i, p, end):
+    g = np.diff(t[i[:, None] + np.arange(-5, 1)]) / p[:, None]
+    count = t.searchsorted(end, "right") - t.searchsorted(end - 30 * S)
+    speed = (z[i] - z[i - 5]) * S / (t[i] - t[i - 5])
+    return np.column_stack((p / S, g, g.std(1), count, z[i], speed))
+
+
+@dataclass
+class Cases:
+    key: np.ndarray
+    y: np.ndarray
+    x: np.ndarray
+    mask: np.ndarray
+
+
+def select(a, b, pa, pb):
+    stats = Counter()
+    i = np.arange(len(b.t))
+
+    def keep(name, test):
+        nonlocal i
+        stats[name] = int((~test).sum())
+        i = i[test]
+
+    keep("history", pb > 0)
+    keep("terminal", i < len(b.t) - 1)
+    keep("early", 5 * (b.t[i + 1] - b.t[i]) > 8 * pb[i])
+    keep("depthB", np.isfinite(b.depth[i] + b.depth[i - 5]))
+    j = a.t.searchsorted(b.t[i], "right") - 1
+    keep("priorA", (j >= 5) & (pa[j] > 0) & (2 * (b.t[i] - a.t[j]) <= 3 * pa[j]))
+    j = a.t.searchsorted(b.t[i], "right") - 1
+    keep("depthA", np.isfinite(a.depth[j] + a.depth[j - 5]))
+    keep("edgeA", 5 * (a.t[-1] - b.t[i] + 100 * MS) >= 8 * pb[i])
+    t, p = b.t[i], pb[i]
+    j = a.t.searchsorted(t, "right") - 1
+    q = pa[j]
+    age = t - a.t[j]
+
+    def hit(center):
+        lo = t + (center * p - p + 4) // 5
+        hi = t + (center * p + p) // 5
+        return a.t.searchsorted(hi, "right") > a.t.searchsorted(lo)
+
+    # Does continuing A's pace predict any A event inside the B band?
+    first = (5 * age + 4 * p + 5 * q - 1) // (5 * q)
+    proj = 5 * (first * q - age) <= 6 * p
+    x = np.column_stack(
+        (
+            features(b.t, b.depth, i, p, t),
+            features(a.t, a.depth, j, q, t),
+            abs(a.depth[j] - b.depth[i]),
+            age / q,
+            proj,
+            hit(-5),
+            hit(5),
+            a.t.searchsorted(t - 10 * S + 6 * p // 5, "right")
+            > a.t.searchsorted(t - 10 * S + (4 * p + 4) // 5),
+        )
+    )
+    y = 5 * abs(b.t[i + 1] - t - 2 * p) <= p
+    flags = np.array([shared(a.t, b.t, u) for u in t], bool).reshape(-1, 2)
+    stats["prior_shared"] = int(flags[:, 0].sum())
+    stats["kept"] = len(t) - stats["prior_shared"]
+    assert sum(stats.values()) == len(b.t)
+    return stats, Cases(b.row[i], y, x, flags)
+
+
+def weights(keys):
+    _, idx, count = np.unique(keys, return_inverse=True, return_counts=True)
+    return 1 / count[idx]
+
+
+def logit(x, y, w, v):
+    """Training-only scaling, independent intercept, Newton iterations."""
+    y = y.astype(float)
+    center = np.average(x, weights=w, axis=0)
+    sd = np.sqrt(np.average((x - center) ** 2, weights=w, axis=0))
+
+    def design(x):
+        return np.column_stack(
+            (np.ones(len(x)), (x - center) / np.where(sd > 1e-10, sd, 1))
+        )
+
+    z = design(x)
+    beta = np.zeros(z.shape[1])
+    reg = np.r_[0.0, np.full(x.shape[1], 10.0)]
+    for _ in range(80):
+        p = 1 / (1 + np.exp(-(z @ beta)))
+        grad = z.T @ (w * (p - y)) + reg * beta
+        hess = z.T @ ((w * p * (1 - p))[:, None] * z) + np.diag(reg)
+        delta = np.linalg.solve(hess, grad)
+        beta -= delta
+        if np.max(abs(delta)) < 1e-10:
+            return design(v) @ beta, beta[-1]
+    raise ArithmeticError("logistic fit did not converge")
+
+
+def combine(parts):
+    return Cases(
+        *(
+            np.concatenate([getattr(c, name) for c in parts])
+            for name in ("key", "y", "x", "mask")
+        )
+    )
+
+
+MODELS = [[], list(range(10)), list(range(24)), [*range(24), 25], list(range(25))]
+
+
+def score(train, test, screen):
+    def evaluate(c):
+        m = ~c.mask[:, screen] if screen is not None else np.ones(len(c.key), bool)
+        return c.key[m], c.y[m].astype(float), c.x[m]
+
+    k, y, x = evaluate(train)
+    key, actual, v = evaluate(test)
+    w = weights(k)
+    coeff = []
+    predictions = []
+    for cols in MODELS:
+        logits, beta = logit(x[:, cols], y, w, v[:, cols])
+        predictions.append(logits)
+        coeff.append(beta)
+    raw = np.array(predictions).T
+    loss = np.logaddexp(0, raw) - actual[:, None] * raw
+    hits = v[:, 24] > 0
+    summary = [
+        len(key),
+        len(set(key)),
+        len(set(key[actual > 0])),
+        len(set(key[hits])),
+        len(set(key[~hits])),
+        len(set(key[hits & (actual > 0)])),
+    ]
+    if not len(key):
+        return summary, np.full(len(MODELS), np.nan), coeff[-1], np.empty((0, 9))
+    detail = np.column_stack((key, actual, v[:, 24:], raw))
+    return summary, np.average(loss, axis=0, weights=weights(key)), coeff[-1], detail
+
+
+def report(groups, screen, name, save=None):
+    print(
+        "model",
+        name,
+        "directed targets double hit nohit hit_double | constant B both stale cue | standardized cue slope",
+    )
+    scores = defaultdict(list)
+    for d, case in groups.items():
+        train = combine([groups[day] for day in DOM if day != d])
+        nums, loss, slope, detail = score(train, case, screen)
+        print(d, *nums, *(f"{x:.8f}" for x in loss), f"{slope:.7f}")
+        if save is not None:
+            np.savetxt(save / f"{d}.txt", detail, fmt="%.15g")
+        if nums[0]:
+            panel = "develop" if d in DOM else ("control" if d in CONTROL else "away")
+            scores[panel].append(loss)
+    for panel, values in scores.items():
+        losses = np.array(values)
+        print(name, panel, "mean", *(f"{x:.8f}" for x in losses.mean(0)))
+        if len(values) > 1:
+            gain = losses[:, 2] - losses[:, -1]
+            loo = (gain.sum() - gain) / (len(values) - 1)
+            tail = sum(
+                np.dot(gain, s) >= gain.sum() - 1e-13
+                for s in product((-1, 1), repeat=len(gain))
+            )
+            print(
+                "gain %.8f wins %d range %.8f %.8f tail %d/%d"
+                % (gain.mean(), sum(gain > 0), min(loo), max(loo), tail, 2 ** len(gain))
+            )
+
+
+def make(data, groups, travel=0, save=None, inspect=True):
+    periods = {k: rhythm(v.t) for k, v in data.items()}
+    samples = {}
+    for d, origins in groups.items():
+        parts = []
+        totals = Counter()
+        flanks = defaultdict(Counter)
+        labels = defaultdict(list)
+        pair_details = []
+        for left, right in combinations(origins, 2):
+            for x, y in [(left, right), (right, left)]:
+                a, b = data[d + x], data[d + y]
+                offset = round((origins[x] - origins[y] + travel) * S)
+                a = Stream(a.t + offset, a.depth, a.row)
+                count, c = select(a, b, periods[d + x], periods[d + y])
+                parts.append(c)
+                totals.update(count)
+                if inspect:
+                    finds = inspect_gap(a, b, periods[d + y])
+                    for shift, (stats, hits) in finds.items():
+                        flanks[shift].update(stats)
+                        for key, left, right, code in hits:
+                            pair_details.append(
+                                f"{key} {x}{y} {shift} {left} {right} {code}"
+                            )
+                            if not shift:
+                                labels[key].append(code)
+        samples[d] = combine(parts)
+        print(d, dict(totals))
+        if inspect:
+            print(
+                "flanks",
+                d,
+                *(f"{s} {dict(v)}" for s, v in flanks.items()),
+                "targets",
+                len(labels),
+                "all_center",
+                sum(set(q) == {"center"} for q in labels.values()),
+                "multiple",
+                sum(len(q) > 1 for q in labels.values()),
+            )
+            if save is not None:
+                (save / f"{d}-links.txt").write_text(
+                    "".join(x + "\n" for x in pair_details)
+                )
+                c = samples[d]
+                np.savetxt(
+                    save / f"{d}-all.txt",
+                    np.column_stack((c.key, c.y, c.mask, c.x)),
+                    fmt="%.15g",
+                )
+    return samples
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("path", type=Path)
+    p.add_argument("--development", action="store_true")
+    p.add_argument(
+        "--details", type=Path, help="private directory outside the repository"
+    )
+    args = p.parse_args()
+    groups = DOM if args.development else DOM | AWAY | CONTROL
+    if args.details:
+        args.details.mkdir(parents=True, exist_ok=True)
+    data = read(args.path, groups)
+    samples = make(data, groups, save=args.details)
+    report(samples, 0, "primary", args.details)
+    report(samples, None, "inclusive")
+    report(samples, 1, "strict")
+    if not args.development:
+        report(samples | make(data, ALTERNATE, inspect=False), 0, "alternate")
+        report(make(data, groups, travel=1, inspect=False), 0, "delay")
+
+
+if __name__ == "__main__":
+    main()

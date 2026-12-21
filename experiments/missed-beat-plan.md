@@ -93,3 +93,24 @@ Intended replay from the root using Python and NumPy
 
     python3 -I experiments/missed_beat.py "$D/clall.txt" --development
     python3 -I experiments/missed_beat.py "$D/clall.txt"
+
+## Implementation choices before any scores
+
+Use integer nanoseconds rounded to nearest. At duplicated timestamps
+keep the first row. Use population SD of relative gaps for scatter,
+net depth change over five intervals for speed, and count the closed
+30 s ending at last B for each tag. Project positive integer multiples
+of A's period. Training and standardization weight each target once
+within its eligible set, dividing its weight across available partners.
+Use the same B weight rule in scoring and the support check counts
+different targets with a cue and different targets without one.
+Skip a target entirely if the corresponding list is terminal. The
+shifted cue uses the same 0.4 P window ten seconds earlier on the same
+cases. For extra travel time move A's availability one second later
+and redo selection. For the strict screen require all five marks
+on each tag within the expanded window. For the flanks use the 5 s
+allowance at each inner edge, the two side bands have half-width
+0.2 P just like the center and any mark outside them is retained.
+Report all links locally and require all matched views of a target
+to support a central hit for credit. Compare ±120 s separately.
+Check again with all dates of a region given equal weight.
