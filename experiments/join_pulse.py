@@ -13,8 +13,8 @@ from pathlib import Path
 from statistics import fmean
 
 S19A = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
-DEV = "106a 114b 119b 061b 078a 085a 090b".split()
-LATER = "091b 097a 100b 115b 133a 134a 103a".split()
+DEV = ["106a", "114b", "119b", "061b", "078a", "085a", "090b"]
+LATER = ["091b", "097a", "100b", "115b", "133a", "134a", "103a"]
 S = 10**9
 MS = S // 1000
 SEED = 548914
@@ -27,6 +27,7 @@ class Call:
     rec: str
     role: str
     focal: str
+    count: int
     clicks: tuple
     end: int
     complete: bool
@@ -53,7 +54,7 @@ def inventory(rows):
         clicks = tuple(round(t * S) for t in itertools.accumulate(gaps, initial=start))
         complete = n == len(clicks) and n >= 2 and min(gaps) > 0
         end = clicks[-1] if complete else max(*clicks, round((start + Decimal(r["Duration"])) * S))
-        a = Call(i, tag, r["REC"], r["Whale"], r["Focal"], clicks, end, complete)
+        a = Call(i, tag, r["REC"], r["Whale"], r["Focal"], n, clicks, end, complete)
         calls.append(a)
         if not complete or not a.role or a.focal not in ("1.0", "0.0"):
             unsafe.add(i)
@@ -161,7 +162,7 @@ def extreme(group, starts, width):
 def analyze(tag, rows, unsafe, rng, show):
     why, sums, cases = Counter(), Counter(), []
     panel = list(blocks(rows, unsafe, why))
-    print(tag, "calls", len(rows), "declared positions available", sum(len(r.clicks) for r in rows),
+    print(tag, "calls", len(rows), "declared clicks", sum(r.count for r in rows),
           "unsafe", sum(r.line in unsafe for r in rows), "REC", len({r.rec for r in rows}),
           "blocks scored", len(panel), "B outcomes", dict(why))
     if not panel:
@@ -183,7 +184,7 @@ def analyze(tag, rows, unsafe, rng, show):
                 if show and low[0] != high[0]:
                     print("bounds", tag, width, group[0].line, "move for min/max", low, high)
     if show:
-        print("case tag prior next B1_ms B2_ms nearest_A_ms cue hits risk gain")
+        print("# case tag prior next B1_ms B2_ms nearest_A_ms cue hits risk gain")
         for b, y, h, k, g in cases:
             print("case", tag, b.previous, b.line, b.first/MS, b.second/MS, b.distance/MS,
                   y, h, k, f"{g:.10f}")
@@ -206,7 +207,7 @@ def analyze(tag, rows, unsafe, rng, show):
             rot = sorted(left + (s - left + shift) % (right - left) for s in starts)
             total += sum(score(v, rot) for v in voices)
         shifted.append(total/n)
-    return scores, shifted, changed
+    return scores, shifted, changed, (n, observed, expected, won, changed-won)
 
 
 def report(tags, calls, unsafe, show):
@@ -218,11 +219,13 @@ def report(tags, calls, unsafe, show):
     values = [r[0] for r in result.values()]
     means = {k: fmean(row[k] for row in values) for k in values[0]}
     print("Equal dates", {k: round(v, 7) for k, v in means.items()})
+    print("Pooled n O E win loss", *(round(sum(x), 5) for x in
+                                     zip(*(r[3] for r in result.values()))))
     print("Dates varying, changed", sum(r[2] > 0 for r in result.values()),
           sum(r[2] for r in result.values()))
     print("Omit date: nominal, minimum 15 ms")
     for tag in result:
-        print(tag, *(round(fmean(v[k] for t, (v, _, _) in result.items() if t != tag), 7)
+        print(tag, *(round(fmean(r[0][k] for t, r in result.items() if t != tag), 7)
                      for k in ("gain", "min15")))
     rotations = [fmean(x) for x in zip(*(r[1] for r in result.values()))]
     print("Shifts at least nominal / 999", sum(x >= means["gain"] for x in rotations),
@@ -278,6 +281,7 @@ def calibration(tags, calls, unsafe, beta=None):
     for width in (15, 30):
         grid = np.linspace(0, 8, 4001)
         best, tail = np.zeros_like(grid), 0.
+        pooled = np.zeros((2, 2))
         for tag, groups in panels.items():
             weight = 1 / (len(panels) * sum(len(v) for v, _ in groups))
             limits = np.zeros((2, 2))
@@ -291,6 +295,8 @@ def calibration(tags, calls, unsafe, beta=None):
                     best += weight * np.maximum.reduce(list(curves))
                     tail += weight * max(slope(8, y, p) for y, p in choices)
             print(tag, width, "O and O-E min/max", limits.round(5).tolist())
+            pooled += limits
+        print("Pooled", width, "O and O-E min/max", pooled.round(5).tolist())
         if tags == DEV:
             if tail >= 0:
                 raise ValueError("Need a larger upper endpoint")
@@ -305,8 +311,26 @@ def source_check(tags, rows, calls, unsafe):
     from fractions import Fraction
     from statistics import median
 
+    results = defaultdict(list)
+    short = {r.line for r in calls if r.tag in tags and
+             any(0 < y-x < 15*MS for x, y in itertools.pairwise(r.clicks))}
+    print("Calls with short positive gaps", len(short))
+
+    def record(label, cases):
+        n = len(cases)
+        changed = sum(0 < h < k for _, _, h, k, _ in cases)
+        gain = sum(case[-1] for case in cases)/n if n else None
+        print(tag, label, "n changed gain", n, changed, round(gain, 7) if n else "NA")
+        if n:
+            results[label].append((n, changed, gain))
+
     for tag in tags:
         selected = [r for r in calls if r.tag == tag]
+        cases = []
+        for _, _, starts, voices in blocks(selected, unsafe | short, Counter()):
+            for group in voices:
+                score(group, starts, cases=cases)
+        record("no short gaps", cases)
         grid = 125 if tag in ("115b", "133b", "134a") else 120
         medians = {}
         for c in selected:
@@ -337,9 +361,29 @@ def source_check(tags, rows, calls, unsafe):
                             (b.previous in far and abs(medians[b.line] - medians[b.previous])
                              <= Fraction(1, 20)))]
                     score(kept, starts, cases=cases)
-            print("IPI", tag, "stable" if stable else "far", "n, changed, sum gain",
-                  len(cases), sum(0 < h < k for _, _, h, k, _ in cases),
-                  round(sum(case[-1] for case in cases), 7))
+            record("stable IPI" if stable else "far IPI", cases)
+    for label, group in results.items():
+        n, changed, gains = zip(*group)
+        print(label, "n changed varying dates total dates gain", sum(n), sum(changed),
+              sum(x > 0 for x in changed), len(n), round(fmean(gains), 7))
+
+
+def self_test():
+    """Two scheduled B returns with no reaction. A can still appear useful."""
+    p = Pause(1, 2, 0, 3*S, 4*S, 0, ())
+    q = Pause(3, 4, 10*S, 3500*MS, 4*S, S, ())
+    starts = [2500*MS]
+    # At 3 s two pauses are still open. Only the first has the cue.
+    assert math.isclose(score([p, q], starts), math.log(4/3))
+    # Move that start to 4 s. At 3.5 s the second returns without the cue,
+    # against the first which is still cued at the inclusive one-second edge.
+    assert math.isclose(score([p, q], starts, {2}), math.log(2/3))
+    assert extreme([p, q], starts, 15)[0][1] == [2]
+    assert score([q], starts) == 0
+    assert not cue([0], 0, S, "past") and not cue([S], 0, S, "past")
+    assert cue([S], 0, 2*S, "past") and not cue([S], 0, 2*S+1, "past")
+    assert cue([S], 0, S+200*MS, "lead") and not cue([S], 0, S+200*MS-1, "lead")
+    assert not cue([S], 0, S, "future") and cue([2*S], 0, S, "future")
 
 
 if __name__ == "__main__":
@@ -349,6 +393,7 @@ if __name__ == "__main__":
     parser.add_argument("--calibrate", action="store_true", help="post hoc sensitivity (NumPy)")
     parser.add_argument("--panel", choices=("dev", "later", "both"), default="both")
     args = parser.parse_args()
+    self_test()
     rows = read(args.root)
     calls, unsafe = inventory(rows)
     print("S19A calls", len(calls), "unsafe", len(unsafe))
