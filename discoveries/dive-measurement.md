@@ -168,7 +168,9 @@ The [overlap with row 1198](../theories/current/offset.md) matters for
 source assignment. Five other marked clicks fall inside 1197's opening.
 The nearest is 30.1191 ms from an opening mark. None of the three cases
 has a competing mark within 2 ms. We cannot rule out a missing click or
-a wrong assignment. Neither follows from an overlap alone.
+a wrong assignment. Neither follows from an overlap alone. The
+[full overlap check](dive-overlap.md) tests every five-versus-five
+assignment and looks for the joint pattern in public recordings.
 
 ### Conditional changes on the same 45 trips
 

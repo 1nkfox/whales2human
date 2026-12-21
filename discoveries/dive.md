@@ -28,7 +28,9 @@ the sound cutoff measured 507.15 and 511.19 ms. Both views gave the same
 forecast. Shifting the pressure clock by up to ten samples in either
 direction kept all nine decisions on sw061b and three on sw090b. In row
 1197, any four of the five clicks span more than 500 ms. A single misplaced
-mark cannot explain the sound miss. Physical error remains unknown.
+mark cannot explain the sound miss. [Exchanging two pairs of marks](dive-overlap.md)
+can produce a tie. Pulse spacing favors the original grouping and the
+target audio remains unverified.
 
 ## How we read the tag
 
