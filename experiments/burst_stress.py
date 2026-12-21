@@ -66,6 +66,31 @@ def boot(values):
                 max_leave=max((fsum(values)-v)/6 for v in values))
 
 
+def example(b,c):
+    # Post hoc counterexample to a fixed threshold on the original clock.
+    seq = b.other_clicks
+    gaps = [c["BIG"]]+[v-u for u,v in zip(seq,seq[1:])]
+    pairs = []
+    witness = []
+    lost = set()
+    for t,i in c["clocks"](b):
+        r = c["inputs"](b,t,i)
+        lo,hi = bisect_right(seq,t-4*D),bisect_right(seq,t-D)
+        m = max(gaps[lo:hi],default=0)
+        pairs.append((m,r.x[-1]))
+        if r.x[-1]!=r.guess[-1]:
+            j = bisect_right(b.other,t-D)
+            assert r.x[-1] and j and t-4*D<b.other[j-1]
+            lost.add(j)
+        if t in (128*S,128*S+D):
+            witness.append((hi-lo,m,r.x[-1]))
+    assert len(witness)==2 and witness[0][:2]==witness[1][:2] and witness[0][2]!=witness[1][2]
+    choices = {1}|{m+1 for m,y in pairs if m<c["BIG"]}
+    lower = min(sum((m>=g)!=y for m,y in pairs) for g in choices)
+    return dict(n=len(pairs),openings=len(lost),minimum=lower,
+                same_count=witness[0][0],same_maximum=True,assignments=[z[2] for z in witness])
+
+
 def run(data,scores):
     folder = Path(__file__).parent
     c = runpy.run_path(str(folder/"burst_clocks.py"))
@@ -89,7 +114,8 @@ def run(data,scores):
         yield dict(check="date",key=key,**boot([get(z) for z in rows]))
     for n in sorted(set(streams)-set(lib["DEV"])):
         b = c["tape"](streams[n],ends.get(n,c["BIG"]),g)
-        yield dict(check="deletion",key=n,**deletion(c,b,beta,g,fit["loss"]))
+        extra = {"witness":example(b,c)} if n=="sw140b_Coda_25" else {}
+        yield dict(check="deletion",key=n,**deletion(c,b,beta,g,fit["loss"]),**extra)
     for label,seq in names.items():
         byfile = [list(filtered(c,c["tape"](streams[n],ends.get(n,c["BIG"]),g))) for n in seq]
         z = [v for rows in byfile for v in rows]
