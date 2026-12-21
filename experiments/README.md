@@ -1805,6 +1805,30 @@ probabilities in the order of the forecast table. Donors are
 alphabetical excluding the recipient. All source hashes checked
 by the script for the input CSV.
 
+## Tail-stroke trend reversal (T-414)
+
+[Frozen plan](stroke-reversal-plan.md) · [Report and misses](../theories/failed/stroke-reversal.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+
+Run from the checkout root in a Python 3.13.13 virtual environment.
+Set `D` outside the repository. Both scripts verify the [input hashes](stroke-reversal.sha256).
+Neither executes the supplied R code.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S160W"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+base=https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904
+curl -fLsS "$base/Supplementary_data.Rdata" -o "$D/S160W/Supplementary_data.Rdata"
+curl -fLsS "$base/Supplementary_code.R" -o "$D/S160W/Supplementary_code.R"
+python3 -I experiments/stroke_reversal.py "$D/S160W" "$D/reversal-audit.npz"
+python3 -I experiments/stroke_reversal_check.py "$D/S160W" "$D/reversal-audit.npz"
+```
+
+Expect 3,211 eligible windows, 961 cued. Equal-pair Brier gains are
++0.002256943 against Simple and −0.000072606 against Strong. The checker
+should print `Independent replay passed`. Keep `$D/reversal-audit.npz`
+local and outside the checkout because it includes individual rows.
+
 ## Feeding buzzes after a gap
 
 [T-368 report](../theories/failed/buzz-direction.md) · [plan](buzz-direction/plan.md)
@@ -3169,26 +3193,37 @@ first and removing interleaved openings from the 42 leaves 20 cases
 Only 18 cases coincide. In the second order row 926 is excluded early,
 so 928 qualifies and blocks 930 just 5.9118 seconds later.
 
-## Tail-stroke trend reversal (T-414)
+## Overlapping endings
 
-[Frozen plan](stroke-reversal-plan.md) · [Report and misses](../theories/failed/stroke-reversal.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
-
-Run from the checkout root in a Python 3.13.13 virtual environment.
-Set `D` outside the repository. Both scripts verify the [input hashes](stroke-reversal.sha256).
-Neither executes the supplied R code.
+[T-50](../theories/current/offset.md) · [forecast plan](offset-plan.md) ·
+[later control](offset-check.md) · [analysis](offset.py). Use the
+[S01 dialogue file](#start-with-one-file) and [S06 pressure files](#dive-forecasts)
+for sw14_106a, 114b, 119a and sw15_061b, 078a, 085a, 090a. Use the
+[manifest](inputs.sha256) filenames ending in `prh10.mat`. The script
+checks original bytes, assigns row numbers with the CSV header as 1 and
+needs no hand labels. Tested with Python 3.12.16.
 
 ```sh
 D="$HOME/whales2human-inputs"
-mkdir -p "$D/S160W"
-python3 -m pip install numpy==2.5.5 scipy==1.18.1
-base=https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904
-curl -fLsS "$base/Supplementary_data.Rdata" -o "$D/S160W/Supplementary_data.Rdata"
-curl -fLsS "$base/Supplementary_code.R" -o "$D/S160W/Supplementary_code.R"
-python3 -I experiments/stroke_reversal.py "$D/S160W" "$D/reversal-audit.npz"
-python3 -I experiments/stroke_reversal_check.py "$D/S160W" "$D/reversal-audit.npz"
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.3.5 scipy==1.17.0
+.venv/bin/python -I experiments/offset.py "$D" --details
 ```
 
-Expect 3,211 eligible windows, 961 cued. Equal-pair Brier gains are
-+0.002256943 against Simple and −0.000072606 against Strong. The checker
-should print `Independent replay passed`. Keep `$D/reversal-audit.npz`
-local and outside the checkout because it includes individual rows.
+Expect **179 scored on seven dates**, 112 smaller errors, 67 larger.
+Equal-date absolute error is 50.75089 vs 49.59160 ms, swap tail .162,
+gain with prior movement −1.39309 ms. The post hoc B lookup alone gives
+43.92343 ms. The details list every pair, A1 minus B1, B3 minus A2,
+predicted and actual A durations, actual time left in B, both forecasts
+and reduction in error (all ms). The last columns flag an endpoint
+clear of other marks within 8 ms and name the B row paired for swaps.
+
+An independent recount used decimal timestamps and enumerated all A
+partners per B row in each REC. To check the regressions, append one row
+per slope to the standardized design with a single √10 in its column, a
+zero intercept entry and target zero. Solve ordinary least squares. This
+recovered every pair and matched all displayed primary forecasts and
+gains within 0.0000005 ms. Separate calculations also recovered the
+motion scores and direct B lookup. Truncating each REC at B3 preserved
+all 966 eligibility decisions and the selected prefix features. These
+are computation checks on the same dates.
