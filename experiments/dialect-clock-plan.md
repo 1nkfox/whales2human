@@ -172,3 +172,13 @@ over to the unbounded cycle estimate, then clip both and show MAE,
 with and without the median fallback cases. Report how many dates
 have an observed previous B interval. This does not replace the
 primary test. No strength or timing parameters change.
+
+## Freeze for replay
+
+The [cycle check](https://github.com/Waland2/whales2human/commit/3fd0031b6faee01d2a2618b588f6fc0c3901e318)
+gave 922.35 → 932.68 ms. Without fallback (127 returns, seven dates)
+it gave 901.37 → 912.54 ms. Independent reconstruction from successive
+wearer starts with decimal times and augmented least squares matched
+all 147 triples, waits, ending estimates and return forecasts to
+0.000001 ms. Use this scorer unchanged for the six spent dates and
+the single EC2 context. No further fitting on these dates.
