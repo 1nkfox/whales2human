@@ -89,3 +89,23 @@ python3 -I experiments/shallow-search/score.py "$D" "$D/april.csv" --april
 
 Keep the local table with tag, minute, cue locators, outcome, both
 probabilities and loss difference for every decision outside the tree.
+
+## Implementation decisions before scoring
+
+Use the [scorer](score.py) feature scales and stable distance ties in
+pair, direction then second order. A's depth is the trailing one-second
+median. Use the earlier window's median of qualifying gaps when at least
+one exists, otherwise set the centered value to zero and flag missingness.
+The simpler forecast uses only B's time shallow with the same neighbors
+rule. For the prior check compare B's depth changes during the 20 s ending
+25 s before issue. Sample rotations uniformly including zero shifts.
+Count every test row once per scoring pass.
+
+Add an attachment sensitivity using [T-210's key](../recipient-sex-plan.md#before-scoring)
+and [S196T Table 1](../../SOURCES.md#s196t-tag-inventory). Drop 061 as
+the table does not identify both wearers here. Cut off the others 30 s
+before reported durations measured conservatively from file zero. Those
+durations need not be release times. Keep W02 cutoffs in the primary test.
+The study reports the same individual on 078/090 and another on 119/091.
+Exclude the other date with a known repeat from training as a second sensitivity.
+No changes to the decision rule.
