@@ -10,7 +10,7 @@ import hashlib
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from itertools import accumulate
 from pathlib import Path
@@ -55,10 +55,11 @@ def read_calls(root, tags):
     name = "retag.csv"
     hashes = dict(line.split()[::-1] for line in (HERE / "inputs.sha256").read_text().splitlines())
     calls = defaultdict(list)
+    days = {s[:3] for s in tags}
     with verified(root / name, hashes[name]).open(encoding="utf-8-sig", newline="") as f:
         for i, row in enumerate(csv.DictReader(f), 2):
             tag = row["REC"][2:6]
-            if tag[:3] not in {s[:3] for s in tags}:
+            if tag[:3] not in days:
                 continue
             role = int(row["Whale"])
             if not ((role == 1 and row["Focal"] == "1.0" and row["IDN"] != "0")
@@ -306,6 +307,59 @@ def audit(slots, results, later):
            if keep for i in [s.u, s.v, s.mark] if i}))
 
 
+def challenges(root, slots, results, later):
+    """Post hoc on development. Only the richer history model is refit."""
+    tags = np.array([s.tag for s in slots])
+    panel = np.isin(tags, LATER if later else DEV)
+    y = results[:, 0]
+    keep = defaultdict(list)
+    used = set()
+    richer = []
+    calls = read_calls(root, DEV + LATER if later else DEV)
+    labels = {c.line: c for group in calls.values() for c in group}
+    pulse = {tag: source_flags(group, [])[0] for tag, group in calls.items()}
+    for s in slots:
+        u, v = labels[s.u], labels[s.v]
+        t = 2*v.start - u.start
+        start, end = t-BAND, t+BAND
+        same = [c for c in calls[s.tag] if c.rec == s.rec]
+        # Do not use either future-coverage diagnostic for training or prediction.
+        following = [c for c in same if end < c.start <= end + 10]
+        keep["interior"].append(bool(following))
+        keep["continued"].append(any(c.role == v.role for c in following))
+        lines = {s.u, s.v, s.mark} - {0}
+        keep["disjoint"].append(used.isdisjoint(lines))
+        if keep["disjoint"][-1]:
+            used.update(lines)
+        keep["no near"].append(all(pulse[s.tag].get(i) != "near" for i in lines))
+        cue = labels.get(s.mark)
+        keep["three clicks"].append(cue is None or (
+            len(cue.gaps) >= 2 and min(cue.gaps[:2]) > 0 and cue.start + sum(cue.gaps[:2]) <= end))
+
+        band = [c for c in calls[s.tag] if start <= c.start <= end and c.line != s.mark]
+        target = [c.start for c in same if c.role == v.role and c.start < start]
+        previous = max((a for a in target if a < u.start), default=u.start-20)
+        gap = min(20, u.start-previous)
+        extra = (sum(c.role == 1 for c in band), sum(c.role != 1 for c in band),
+                 sum(a >= start-20 for a in target), min(60, start-same[0].start),
+                 gap, abs(gap - (v.start-u.start)))
+        richer.append(replace(s, x=s.x + tuple(map(float, extra))))
+
+    smallest = min(Counter(tags[panel]).items(), key=lambda item: item[1])[0]
+    ix = np.flatnonzero(tags == smallest)
+    h, m = ((results[ix, 2:] - y[ix, None])**2).T
+    influence = abs((h-m) - (h-m).mean())
+    drop = ix[np.argmax(influence)]
+    keep[f"omit v={slots[drop].v}"] = np.arange(len(slots)) != drop
+    for name, mask in keep.items():
+        subset = panel & mask
+        h, m = losses(tags, y, results[:, 2:], subset).mean(axis=0)
+        report(name, "n", subset.sum(), "marks", sum(bool(s.mark) for s, ok in zip(slots, subset)
+               if ok), "dates", len(set(tags[subset])), f"losses {h:.9f} {m:.9f} gain {h-m:.9f}")
+    report("richer context")
+    score(richer, later)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -316,6 +370,7 @@ def main():
     _, result = score(slots, args.later, challenge=True)
     _, before = score(slots, args.later, prior=True, challenge=True)
     audit(slots, result, args.later)
+    challenges(args.root, slots, result, args.later)
     if not args.later:
         omit = []
         for tag in DEV:

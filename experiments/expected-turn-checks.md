@@ -48,3 +48,26 @@ Do not promote a subset or a different model to the primary verdict.
    three clicks already marked for every positive return (drop the
    uncertain cases, never turn them into zeros). Report losses without
    refitting. A label could still depend on later annotation.
+
+## After those development checks
+
+The gain remained positive for bracketed slots (.001962), same-role
+continuations (.001918), disjoint lines (.004750), excluding pulse-near
+roles (.004155), returns with three clicks by decision (.001465), omitting
+line 3259 as second anchor (.002864), and richer context (.003436).
+The primary CSV was byte-identical. An independent skeptical review found
+a stronger objection. On **every** development date, B was rotating more
+on average on marked slots during the two seconds ending at decision.
+That interval overlaps the mark. On three dates B was still rotating
+more on marked slots during the target window. A fall relative to a
+high recent level can look like a response even if it is predictable.
+
+Before opening the later panel, add two diagnostics on these same slots.
+First, move the outcome and sensor history back 4.6 s (outcome ends at
+the left edge of the band, history through t − 4, past onsets before
+t − 5.2). Like the earlier placebo this conditions on the anchor gap.
+Second, augment the richer models with the eight successive half-second
+log rotation rates ending at decision to capture finer motion. Report
+marked minus unmarked mean log rates by date and screen the circular
+null by additionally preserving role within REC. These are exploratory
+challenges, not new success criteria.
