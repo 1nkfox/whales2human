@@ -62,3 +62,10 @@ fixed independently.
   nor paired_starts.py) that must agree on every published count.
 - Only derived aggregates and scripts committed; the input CSV is already in the
   repo (no new source data).
+
+## Review correction (2026-12-21)
+
+The maintainer noted that the largest joint lag is 235.8 ms. At 240 ms the split
+is 3/4 vs 0/15, at 260 ms 3/5 vs 0/14 and at 300 ms 3/8 vs 0/11. The exact split
+is therefore not unique to 250 ms. Wider cutoffs keep all three joint events near
+and dilute the near fraction. Frozen launch guards are unchanged.
