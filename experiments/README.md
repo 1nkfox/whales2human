@@ -2799,6 +2799,35 @@ mkdir -p "$D/S23"
 curl -fLsS https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content -o "$D/S23/spermwhale_sonar_state_series.csv"
 python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series.csv" --explore
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
+
+## Positive rate control
+
+[T-89 rate-model follow-up](../theories/failed/positive-control.md#rate-model-follow-up-in-449)
+· [frozen exploratory plan](positive-rate-plan.md) ·
+[episode aggregates](positive-rate-episodes.tsv). Use the same S23 CSV
+as above. Python 3.11+ standard library only.
+
+```sh
+D="$HOME/whales2human-inputs"
+F="$D/S23/spermwhale_sonar_state_series.csv"
+python3 -I experiments/positive_rate_tests.py
+python3 -I experiments/positive_rate_check.py --self-test
+python3 -I experiments/positive_rate.py "$F" --episodes > "$D/rate-main.tsv" 2> "$D/rate-main.log"
+python3 -I experiments/positive_rate_check.py "$F" --episodes > "$D/rate-check.tsv" 2> "$D/rate-check.log"
+```
+
+Expect 14 of 31 exposure episodes on six tags, O 37, E 69.713873,
+O/E 0.530741, sign-flip p 0.031250 and tag-bootstrap 95% interval
+0.436948–0.701449. Controls score four episodes on four tags, O/E
+0.663239 and p 0.437500. The required coverage was 20, so the verdict
+is **INCONCLUSIVE_FOR_COVERAGE**, not a pass. The 120-minute and
+prior-state sensitivities score five and eight episodes and have no
+vote. Both implementations reproduce all 37 episode aggregates and
+all scores. The checker has a header and descriptive exclusion text;
+the primary TSV uses short exclusion codes and zeros for unavailable
+reference fields. Sixteen primary boundary assertions and independent
+self-tests pass.
+
 ## Type switching
 
 [Plan](type-switch-plan.md) · [analysis](type_switch.py) · [result](../theories/failed/type-switch.md).

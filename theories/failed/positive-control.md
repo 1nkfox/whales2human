@@ -46,3 +46,49 @@ These checks were added after the planned result. They are not a test.
 **Next test.** Freeze a design on this dataset that scores most cues: a per-whale rate model of buzzing with a regression on exposure, instead of eligibility-gated onsets. Predefine its coverage and precision targets without treating the one-cue result as a sensitivity estimate. Then apply it unchanged to coda cues on two-tag days.
 
 [Plan](../../experiments/positive-control-plan.md) · [Replay](../../experiments/README.md#positive-control) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s23-norway-sonar-states)
+
+## Rate-model follow-up in #449
+
+The [past-only rate plan](../../experiments/positive-rate-plan.md) was
+frozen in `029a05d` before its outcomes. It is exploratory because the
+raw-rate and relaxed-onset results above were already known. Whole
+exposure and control episodes were stratified by buzz count in the five
+minutes before onset. The reference used only earlier Baseline minutes
+on the same tag and in the same stratum, with at least 20 observations
+and add-one smoothing. Tags, not minutes, were the inference clusters.
+
+**The design remained inconclusive for coverage.** It scored **14 of
+31** exposure episodes on six tags, short of the frozen floor of 20.
+Seventeen episodes had fewer than 20 reference minutes; two additional
+record-start episodes had unobservable transitions. No threshold was
+relaxed after seeing the result.
+
+| Primary result | Periods | Tags | O | E | O/E | Sign-flip p | 95% tag bootstrap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Exposures | 14 | 6 | 37 | 69.713873 | 0.530741 | 0.031250 | 0.436948–0.701449 |
+| Controls | 4 | 4 | 7 | 10.554266 | 0.663239 | 0.437500 | 0.239242–1.967364 |
+
+The exposure ratio, tail, interval and every leave-one-tag-out result
+(0.500828–0.553223) met their numerical criteria. Coverage did not, so
+this is **not a passed positive control**. Controls do not show the
+same significant reduction, but four tags cannot exclude confounding
+reliably. sw09_141a is a counterexample to uniform reduction: 2 observed
+against 1.647059 expected, ratio 1.214286. LFAS-DS and killer-whale
+playback also exceeded expectation in this selected subset.
+
+The two prespecified sensitivities had no vote. A 120-minute reference
+scored five exposures (O/E 0.402555, p = 0.062500). Adding the prior
+behavioural state scored eight on five tags (O/E 0.407676, p = 0.031250).
+Both missed the same coverage floor. They cannot rescue the primary.
+
+[Two standard-library implementations](../../experiments/README.md#positive-rate-control)
+agree on all **37/37** episode keys, strata, baseline counts, outcomes,
+exclusions and scored expectations, including all totals and decisions.
+Sixteen primary boundary assertions and the independent self-tests pass.
+The [episode aggregates](../../experiments/positive-rate-episodes.tsv)
+contain no source minute series.
+
+The model cannot be carried into coda tests as a validated positive
+control. A future design needs more eligible periods and adequate
+controls under rules frozen before its outcomes; lowering this run's
+coverage floor would not provide that evidence.

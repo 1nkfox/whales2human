@@ -1,6 +1,6 @@
 # Can a past-only buzz-rate model detect the known exposure response?
 
-T-89 follow-up · [NEW] until a draft number exists · @siriusfreak · 21 December 2026 UTC · **exploratory**.
+T-89 follow-up · [T-449](https://github.com/DenisSergeevitch/whales2human/pull/449) · @siriusfreak · 21 December 2026 UTC · **exploratory**.
 
 ## Why this test
 
