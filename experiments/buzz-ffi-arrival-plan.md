@@ -61,3 +61,17 @@ patterns for the 20-click windows. Show range of allowable offsets.
 Test distinctiveness using ±2 to ±20 minute shifts in 2-minute steps
 on the receiving clock as in S300T. Check the original 2017 start
 annotation. No attribution without waveform, path, coverage and drift.
+
+## Could the local clock reverse the order?
+
+All 26 close matches at 19661 put B first by 2.38–2.75 s on T-127
+times. This is conditional on the origins. Compare S300T click depth
+with S300F plotted depth at shifts −10 to +10 s by 0.1 s on each
+tag independently. Use nearest vertex within 3 s and median absolute
+depth error. Use the ten minutes before the cue, the ten after it and
+the bin itself separately. Also subtract the median signed residual
+per window and shift to allow a pressure bias. Require 30 finite
+matches. Report the minimizing offsets, no confidence claim. Test if
+any derived relative shift reverses order or produces an additional
+20-click match in the same bin. Keep the old clocks and the competing
+own buzz explanation. No new forecast.
