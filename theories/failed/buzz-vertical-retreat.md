@@ -4,7 +4,7 @@ The feeding-buzz forecast raised equal-deployment log loss from **0.495421 to 0.
 
 @Dmitlaw with OpenAI Codex · [PR #1010](https://github.com/DenisSergeevitch/whales2human/pull/1010) · [T01](../current/dive-intention.md) · [plan before scoring](https://github.com/Dmitlaw/whales2human/blob/7f873f856b2bb5477927cd25e264b9919d9b6648/experiments/buzz-vertical-retreat-plan.md) · [replay](../../experiments/README.md#feeding-buzzes-and-vertical-retreat)
 
-Two follow-up checks narrow the interpretation. Only five local timing groups vary in both the cue and B's next move. After checking B's last seconds on enlarged depth plots, only two of those groups still offer a comparison free of detected early motion. Both come from one pair.
+Two follow-up checks narrow the interpretation. Only five local timing groups vary in both the cue and B's next move. After checking B's last seconds on enlarged depth plots, only two of those groups still offer a comparison free of detected early motion. Both come from one pair. [Independent dates off Dominica and in the Gulf of Mexico](#can-another-population-test-the-forecast) allow a direct movement check and two exploratory figure tests.
 
 ## What we forecast
 
@@ -87,6 +87,61 @@ On the 80 covered minutes below 3 m, the unchanged forecasts give loss **.389350
 Nine uncovered retreats could bring the total with earlier outward motion from 4 to as many as 13 of 21. Across all assignments of the 43 unknown flags, gain after excluding early motion ranges from **−.018371 to +.014683**. For each possible number retained per pair, take the smallest or largest individual savings, then average the pairwise extrema. This is a missing-data bound, conditional on the observed flags being right.
 
 Of the five timing groups with both marks and outcomes, two have no enlarged coverage. One loses its only retreat to the early-motion screen (29305). Only the groups with cue rows 29200/29202 and 29225/29251/29260 retain both contrasts. All five minutes are **241b to 241a**. This links the two checks and pinpoints the lack of independent comparisons.
+
+## Can another population test the forecast?
+
+**The pressure records can test the movement screen. The public acoustic records we found cannot establish both starts and verified zeros.** We kept these checks outside the Norwegian score. [Plan before transfer](https://github.com/Dmitlaw/whales2human/blob/6e300e7298b02ae4e3ea3a3b344056f7db790099/experiments/buzz-retreat-transfer-plan.md) · [replay and local review list](../../experiments/README.md#t-1010-external-recordings).
+
+### Five paired dates off Dominica
+
+We screened the seven dates in [#332](../current/calf-stay.md#selection-and-clock-checks) with both a pressure inventory and a way to look for shared codas. The tags come from [Jacobs et al., S06](../../SOURCES.md#s06-depth-and-posture). The clocks use [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment), including its corrected 133a times. No extra S01 correction. Codas supply time references only. Matching gaps do not identify a buzz, its sender or an arrival. The deployments are separate from Norway. Several wearers can recur across dates.
+
+For each pair we added the median offset of the dominant cluster of matches to the second tag, sampling pressure at or just before whole minutes on the first. The cue ends 60 s before the forecast. We used the original motion screens in both directions, allowing perfect acoustic coverage as an optimistic assumption. The four rejected pairs 106a/b, 078a/b, 078b/c and 100a/b had 0, 0, 4 and 1 links in their strongest one-second bins. We kept [T-297's release limits](../../experiments/pair_range.py) and stayed on the matching side of the [two reported sensor breaks](https://github.com/lazarevtill/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md#a-clock-that-is-11-seconds-off) on 078c and 091a.
+
+Across 4,714 directed boundaries, first exclude 30 for B history, 10 for B follow-up and 20 for the A window. Depth or gap removes 3,364, insufficient approach removes 705 and B's prior minute-scale travel removes 438. Each row below is one [deployment date](../current/pair-range.md).
+
+| Date and tags | Links | Add (s) | Retreats / eligible | Within anchors only | B already outward | Remaining |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 · 119a/b | 73 | 1870.1608 | 7/54 | 0/0 | 5/7 | 2/47 |
+| 2015-03-19 · 078a/c | 9 | 2466.8383 | 6/24 | 0/0 | 0/3 | 6/21 |
+| 2015-03-31 · 090a/b | 182 | 1449.7150 | 11/33 | 8/26 | 2/3 | 9/30 |
+| 2015-04-01 · 091a/b | 60 | 2000.2020 | 6/29 | 1/8 | 0/1 | 6/28 |
+| 2016-05-12 · 133a/b | 9 | 109.2380 | 3/7 | 1/3 | 1/1 | 2/6 |
+| **Total** | **333** | | **33/147** | **10/37** | **8/15** | **25/132** |
+
+The last four columns all give retreats / directed opportunities. The anchor column restricts the entire required window to the interval between the first and last matched codas. **110 of 147 require extrapolating a clock offset.** The decimals let others replay the calculation. Delays in sound travel and drift limit the physical accuracy. Two directions on one date are dependent.
+
+After counting the 147 we [specified the short-window check](https://github.com/Dmitlaw/whales2human/blob/6af53280312037680d517f70a9d48a0c3ac37470/experiments/buzz-retreat-transfer-plan.md#extension-after-the-pressure-census) before inspecting the intervening samples. The last two columns partition the full set by B's outward travel of ≥3 m in the final 15 s. It preceded **8/33** retreats, falling to **3/26** without 119. On 119a → 119b, first-tag second 5340 had both early movement and retreat. Second 20580 had only early movement. Ending the interval 3 s earlier flagged 7/33 retreats and 7/114 others. Requiring 5 m flagged 7/33 and 3/114. In the 15 s ending at the *start* of the candidate minute, 10/33 and 40/114 were already moving outward on the same axis. These are net movements. A late flag could itself follow a buzz.
+
+We shifted the common minute origin by 0–59 s and the second clock by −1, 0 or +1 s. All 180 grids met necessary counts for 120 cases, 20 of each outcome and three dates with ≥10 cases and ≥3 of each outcome. Removing early movement left **73/180** grids meeting those counts (25, 23 and 25 by offset). These are alternative readings of the same records. The additional requirement of five of each cue per qualifying date remains unchecked. The local review list reduces 1,029 uses to **686 distinct tag minutes** needed to label all histories and cues on the nominal grid. It contains no outcomes. Verify clocks and coverage before interpreting any blank.
+
+### Why the click table cannot supply the labels
+
+The [Marques et al. table](../../SOURCES.md#s1010c-click-interval-audit) contains 254,602 entries on nine of these ten tags. There are no rows for 133b. We found **zero** runs of five successive gaps below 50 ms, and one at 100 ms (090a). Even on 133a, with **119 published adult buzz symbols**, neither cutoff found a single run in 29,543 entries. This rules out this detector on this table as a source of reliable starts or absences. A [separate release with 3,686 buzzes](../../SOURCES.md#s1010z-anonymous-dive-clocks) supplies relative times without a shared clock for the two wearers.
+
+### What two figures predict
+
+Use the original 118 training minutes and the same forecast with visible symbols in place of start flags, including in history. A blank means no symbol detected. No waveform resolves echoes or another animal's clicks. Lower loss is better.
+
+| Record | Retreats / marked | Retreats / blank | History | Add symbol |
+| --- | ---: | ---: | ---: | ---: |
+| Dominica · adult → calf | 1/1 | 1/1 | 1.348215 | 1.207744 |
+| Same record, raw centers | 0/0 | 2/2 | .841534 | .851342 |
+| Gulf · before 12:16 | 0/5 | 4/27 | .455273 | .457612 |
+| Gulf · whole chart | 3/16 | 13/80 | .474921 | .473008 |
+
+**Dominica.** [Tønnesen et al., Fig. 1a,d and Table 1](../../SOURCES.md#s-t18-tag-wearers) identify the adult and calf on 12 May 2016. The authors report no recorded buzzes for calf J. Following [@vezmenov's #305](https://github.com/vezmenov/whales2human/blob/93407a900e05b4e634ba33985040dfabf85ac1ca/theories/failed/jocasta.md), the panels begin at file seconds 1 and 2342. Their mean absolute depth errors against the respective tags are .17 and .19 m. Moving each circle center right and down by the stroke width (0.229 point, about 16 s horizontally) reduces circle depth error from 8.08 to .24 m. The mark at the 2820 s decision changes bins, altering both forecasts. At 9720 s the cue is blank under either reading. Both decisions end in retreat. The third adult-to-calf follow-up extends beyond the common plot. These are two of the seven opportunities above, with no outcome contrast.
+
+**Gulf of Mexico.** [SWSS Fig. 5.7.6, S174G](../../SOURCES.md#s174g-gulf-trio) shows three wearers on 11 September 2002. [T-174](gulf-ascent.md#one-new-encounter) extracts depths and hollow triangles. A minute spans about three pixels. The symbol key is uncertain. We used all six directions on the common local clock, first through the 12:16 exposure boundary. The five marked cases all have the middle or bottom whale as B. At 11:03, top → middle, the update raised retreat probability from .079 to .107 and B did not retreat. The full trace includes exposure, recovery and the first 32 cases, with 96 forecasts at 88 distinct recipient times.
+
+| Reading | Before exposure, loss saved | Whole chart, loss saved |
+| --- | ---: | ---: |
+| Original | −.002339 | +.001914 |
+| Symbols 1 min earlier | −.014266 | −.001754 |
+| Symbols 1 min later | −.005846 | −.002653 |
+| Stricter outline (36 of 37 pixels) | −.003825 | −.001017 |
+
+The small gain on the whole chart changes sign in every challenge. Each figure represents one encounter. Recounting pressure by integer sample indices confirmed all 147 decisions, the early flags, 686 requested windows and 73 grids. A caller-first join and gradient-descent refit on the same figure readings agreed within 4.56 × 10⁻¹¹ on probabilities. These checks verify calculations. Exact transfer of the acoustic rule still needs onset and negative coverage labels on both clocks.
 
 ## What a new encounter needs
 
