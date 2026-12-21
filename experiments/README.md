@@ -3835,46 +3835,6 @@ done
 
 Expect 2,634 channels, both controls within 1 ms of 0.5 s, 21,981 and 22,088 possible broad placements (22,017 and 22,189 shifted) and zero tight placements. The same command repeats May. Both audio checks use the absolute output of a forward-backward third-order Butterworth bandpass from 2 to 18 kHz. The ±1 ms local maxima for WhAM must exceed six times the channel median. May uses the local median within ±50 ms. See [the plan](two-tag-audio-plan.md) for the distinct matching and control windows.
 
-<<<<<<< HEAD
-## S01/S06 audit and NTP rangefinder
-
-[T-295](../theories/current/ntp-rangefinder-controls.md) (plan:
-[ntp-rangefinder-boyle-plan.md](ntp-rangefinder-boyle-plan.md)) uses the
-unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues),
-all 27 [S06 v2](../SOURCES.md#s06-depth-and-posture) `.mat` files, and the
-[S81A workbook](../SOURCES.md#s81a-april-annotations)
-(`Shane_Annotations.xlsx`) stored outside the checkout. Run from the
-repository root with Python 3.11+, `numpy`, and `scipy` (no Excel package
-required; the workbook is parsed via stdlib `zipfile` and `xml.etree`).
-
-```sh
-python3 -I experiments/ntp_rangefinder_controls.py \
-  --shane "$D/S04/Shane_Annotations.xlsx" \
-  --s01 "$D/S01/sperm-whale-dialogues.csv" \
-  --s06 "$D/S06" \
-  --null-reps 500
-```
-
-The script verifies the SHA-256 digests of `Shane_Annotations.xlsx` and
-`sperm-whale-dialogues.csv` before reading. Expect confirmation of the
-`52/52` `sw133a` `+7,446.3355 s` offset (`45/52` past final dive `23,709.3 s`)
-and two `12.5 Hz` S06 files (`sw16_133bprh13.mat`, `sw16_134aprh13.mat`)
-recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79),
-[#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and
-[#6](https://github.com/DenisSergeevitch/whales2human/pull/6); cross-tag
-finite IPI drift `r = +0.00298` (`p = 0.9542`, `n = 375`); `26` four-timestamp
-NTP beats (median `0.88 m`, `13/26` `d < |dDepth|`, `0/26` eligible for the
-causal test, post-hoc barometer `r = +0.8044`, `+0.4019` without `sw091` bout
-13); on 1-tag-per-date pooled runs (`79` runs, `410` beats; `13` mixed-partner
-runs, `81` beats) Role 1 lead `49.0%`, Boyle/phase `R^2 = 4.03%` (`n = 331`),
-tempo `r = +0.9102` vs `500` selection-preserving shift nulls (`med +0.8443`,
-`p = 0.006`); excluding the `13` mixed-partner runs (`66` pure runs, `329`
-beats) Role 1 lead `47.4%`, `R^2 = 6.98%` (`n = 263`), tempo `r = +0.9225` vs
-null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
-beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
-null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
-`mixed_SG` beats. No manual labeling needed.
-=======
 ## Approaching the other opening
 
 [T02 report](../theories/failed/approach-three.md) · [Frozen rules](approach-three-plan.md). Keep the inputs outside the clone. Get the [S01 CSV](#start-with-one-file) and exactly the 27 [S04 worksheets](#other-recordings) in their original formats. Save the [S19A table](../SOURCES.md#s19a-retagged-deployment) as indicated below. The programs verify the file versions. Source data and audio are not bundled. Python 3.11+ and xlrd 2.0.2 suffice. Run from the repository root, with D set to your external input directory.
@@ -3955,4 +3915,42 @@ next A/B/C, projection sign (+1 raises B), count probability, adjusted
 probability, onset lag, lead from click two, pause from A's end, prior
 B's end minus click two, group S/R/W and squared-error gain. Time
 differences are integer nanoseconds. Negative gain marks a worse update.
->>>>>>> origin/main
+
+## S01/S06 audit and NTP rangefinder
+
+[T-295](../theories/current/ntp-rangefinder-controls.md) (plan:
+[ntp-rangefinder-boyle-plan.md](ntp-rangefinder-boyle-plan.md)) uses the
+unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues),
+all 27 [S06 v2](../SOURCES.md#s06-depth-and-posture) `.mat` files, and the
+[S81A workbook](../SOURCES.md#s81a-april-annotations)
+(`Shane_Annotations.xlsx`) stored outside the checkout. Run from the
+repository root with Python 3.11+, `numpy`, and `scipy` (no Excel package
+required; the workbook is parsed via stdlib `zipfile` and `xml.etree`).
+
+```sh
+python3 -I experiments/ntp_rangefinder_controls.py \
+  --shane "$D/S04/Shane_Annotations.xlsx" \
+  --s01 "$D/S01/sperm-whale-dialogues.csv" \
+  --s06 "$D/S06" \
+  --null-reps 500
+```
+
+The script verifies the SHA-256 digests of `Shane_Annotations.xlsx` and
+`sperm-whale-dialogues.csv` before reading. Expect confirmation of the
+`52/52` `sw133a` `+7,446.3355 s` offset (`45/52` past final dive `23,709.3 s`)
+and two `12.5 Hz` S06 files (`sw16_133bprh13.mat`, `sw16_134aprh13.mat`)
+recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79),
+[#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and
+[#6](https://github.com/DenisSergeevitch/whales2human/pull/6); cross-tag
+finite IPI drift `r = +0.00298` (`p = 0.9542`, `n = 375`); `26` four-timestamp
+NTP beats (median `0.88 m`, `13/26` `d < |dDepth|`, `0/26` eligible for the
+causal test, post-hoc barometer `r = +0.8044`, `+0.4019` without `sw091` bout
+13); on 1-tag-per-date pooled runs (`79` runs, `410` beats; `13` mixed-partner
+runs, `81` beats) Role 1 lead `49.0%`, Boyle/phase `R^2 = 4.03%` (`n = 331`),
+tempo `r = +0.9102` vs `500` selection-preserving shift nulls (`med +0.8443`,
+`p = 0.006`); excluding the `13` mixed-partner runs (`66` pure runs, `329`
+beats) Role 1 lead `47.4%`, `R^2 = 6.98%` (`n = 263`), tempo `r = +0.9225` vs
+null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
+beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
+null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
+`mixed_SG` beats. No manual labeling needed.
