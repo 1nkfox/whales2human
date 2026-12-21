@@ -217,3 +217,224 @@ shared-click screen: cue rows removed 0 of 1392
    CETI23-239 3.404: 14, 8
 GATE: T-1056's listeners, silences and events (27, 321, 192): reproduced
 ```
+
+## Scored run (verbatim), run once after the gate push
+
+Run at 22:44 UTC on 21 December 2026, after the gate and the recount were pushed at 22:43:52 ([2b03cc70](https://github.com/lemonleks/whales2human/commit/2b03cc70)).
+
+```text
+python3 -I experiments/remote_join.py "$DATA_DIR" --procs 6
+inputs: the three modules and the 66 Remote files match their SHA-256; worksheets 33, codas 1184, encounters 27
+rows repeating an earlier row's complete click sequence (reported run only): 78 (CETI23-037 38, CETI23-224 40)
+T-1056's pipeline: listeners 27, silences 321, events 192; expected 27, 321, 192: pass
+== Listeners (T-737 tags): 27 in 16 recordings, 15 encounters
+  CETI22-027 2.394 (CETI22-027): own 36, cue 38, unknown 17
+  CETI23-037 2.813 (CETI23-037): own 10, cue 33, unknown 37
+  CETI23-037 3.145 (CETI23-037): own 17, cue 24, unknown 39
+  CETI23-109 2.693 (CETI23-109): own 8, cue 8, unknown 10
+  CETI23-157 3.117 (CETI23-157): own 14, cue 0, unknown 4
+  CETI23-164 3.644 (CETI23-164): own 8, cue 2, unknown 7
+  CETI23-184 3.124 (CETI23-184): own 11, cue 0, unknown 2
+  CETI23-203 2.652 (CETI23-203): own 25, cue 42, unknown 35
+  CETI23-203 3.122 (CETI23-203): own 24, cue 42, unknown 36
+  CETI23-203b 3.162 (CETI23-203): own 10, cue 18, unknown 13
+  CETI23-205 2.728 (CETI23-205): own 9, cue 0, unknown 2
+  CETI23-213 2.901 (CETI23-213): own 13, cue 3, unknown 9
+  CETI23-222 1.825 (CETI23-222): own 19, cue 126, unknown 27
+  CETI23-222 2.176 (CETI23-222): own 17, cue 129, unknown 26
+  CETI23-222 3.491 (CETI23-222): own 9, cue 138, unknown 25
+  CETI23-223 2.867 (CETI23-223): own 28, cue 98, unknown 82
+  CETI23-223 3.495 (CETI23-223): own 11, cue 117, unknown 80
+  CETI23-223 4.520 (CETI23-223): own 8, cue 120, unknown 80
+  CETI23-223 4.962 (CETI23-223): own 8, cue 120, unknown 80
+  CETI23-224 2.712 (CETI23-224): own 14, cue 67, unknown 16
+  CETI23-224 2.884 (CETI23-224): own 10, cue 77, unknown 10
+  CETI23-224 3.269 (CETI23-224): own 16, cue 71, unknown 10
+  CETI23-224 3.417 (CETI23-224): own 22, cue 58, unknown 17
+  CETI23-225 2.879 (CETI23-225): own 13, cue 30, unknown 9
+  CETI23-225 3.481 (CETI23-225): own 14, cue 26, unknown 12
+  CETI23-232 3.343 (CETI23-232): own 10, cue 0, unknown 0
+  CETI23-239 3.404 (CETI23-239): own 16, cue 5, unknown 11
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 10, retained 321; sum 400 of 400
+cases 321, events 192, censored 129 (60 s 1, cluster end 4, unknown coda 124)
+cases identical to T-1056's silences (listener, coda, start, length, event): yes
+-- by encounter: listeners, cases, events
+   CETI22-027: 1, 36, 31
+   CETI23-037: 2, 13, 0
+   CETI23-109: 1, 8, 3
+   CETI23-157: 1, 11, 8
+   CETI23-164: 1, 7, 4
+   CETI23-184: 1, 6, 5
+   CETI23-203: 3, 52, 32
+   CETI23-205: 1, 7, 6
+   CETI23-213: 1, 9, 5
+   CETI23-222: 3, 43, 22
+   CETI23-223: 4, 53, 27
+   CETI23-224: 4, 29, 15
+   CETI23-225: 2, 25, 18
+   CETI23-232: 1, 8, 8
+   CETI23-239: 1, 14, 8
+encounters with >= 10 events: 6
+onset exposure (share of risk-set time with z_on = 1): 218.752 of 1587.221 s = 0.137821; by encounter: CETI22-027 0.0996, CETI23-037 0.1379, CETI23-109 0.1100, CETI23-157 0.0000, CETI23-164 0.0161, CETI23-184 0.0000, CETI23-203 0.0850, CETI23-205 0.0000, CETI23-213 0.0322, CETI23-222 0.2749, CETI23-223 0.1539, CETI23-224 0.1370, CETI23-225 0.2287, CETI23-232 0.0000, CETI23-239 0.0063
+cue rows removed by the shared-click screen: 0 of 1392
+GATE: pass
+== Primary
+cases 321, events 192, O 26, E_own 25.42505611, O/E_own 1.02261328
+  encounter CETI22-027: cases 36, events 31, O 11, E_own 6.44539204
+  encounter CETI23-037: cases 13, events 0, O 0, E_own 0.00000000
+  encounter CETI23-109: cases 8, events 3, O 0, E_own 0.50000000
+  encounter CETI23-157: cases 11, events 8, O 0, E_own 0.00000000
+  encounter CETI23-164: cases 7, events 4, O 0, E_own 0.00000000
+  encounter CETI23-184: cases 6, events 5, O 0, E_own 0.00000000
+  encounter CETI23-203: cases 52, events 32, O 3, E_own 2.90983775
+  encounter CETI23-205: cases 7, events 6, O 0, E_own 0.00000000
+  encounter CETI23-213: cases 9, events 5, O 0, E_own 0.00000000
+  encounter CETI23-222: cases 43, events 22, O 4, E_own 6.44816017
+  encounter CETI23-223: cases 53, events 27, O 3, E_own 3.23875462
+  encounter CETI23-224: cases 29, events 15, O 2, E_own 2.72500000
+  encounter CETI23-225: cases 25, events 18, O 3, E_own 3.15791153
+  encounter CETI23-232: cases 8, events 8, O 0, E_own 0.00000000
+  encounter CETI23-239: cases 14, events 8, O 0, E_own 0.00000000
+  listener CETI22-027 2.394: cases 36, events 31, O 11, E_own 6.44539204
+  listener CETI23-037 2.813: cases 5, events 0, O 0, E_own 0.00000000
+  listener CETI23-037 3.145: cases 8, events 0, O 0, E_own 0.00000000
+  listener CETI23-109 2.693: cases 8, events 3, O 0, E_own 0.50000000
+  listener CETI23-157 3.117: cases 11, events 8, O 0, E_own 0.00000000
+  listener CETI23-164 3.644: cases 7, events 4, O 0, E_own 0.00000000
+  listener CETI23-184 3.124: cases 6, events 5, O 0, E_own 0.00000000
+  listener CETI23-203 2.652: cases 24, events 16, O 2, E_own 1.68504500
+  listener CETI23-203 3.122: cases 20, events 12, O 1, E_own 0.82479275
+  listener CETI23-203b 3.162: cases 8, events 4, O 0, E_own 0.40000000
+  listener CETI23-205 2.728: cases 7, events 6, O 0, E_own 0.00000000
+  listener CETI23-213 2.901: cases 9, events 5, O 0, E_own 0.00000000
+  listener CETI23-222 1.825: cases 17, events 9, O 2, E_own 2.68658009
+  listener CETI23-222 2.176: cases 17, events 7, O 0, E_own 1.35800866
+  listener CETI23-222 3.491: cases 9, events 6, O 2, E_own 2.40357143
+  listener CETI23-223 2.867: cases 27, events 18, O 3, E_own 2.70542129
+  listener CETI23-223 3.495: cases 11, events 4, O 0, E_own 0.20000000
+  listener CETI23-223 4.520: cases 7, events 3, O 0, E_own 0.00000000
+  listener CETI23-223 4.962: cases 8, events 2, O 0, E_own 0.33333333
+  listener CETI23-224 2.712: cases 7, events 2, O 0, E_own 0.20000000
+  listener CETI23-224 2.884: cases 5, events 2, O 0, E_own 0.00000000
+  listener CETI23-224 3.269: cases 8, events 4, O 1, E_own 0.95833333
+  listener CETI23-224 3.417: cases 9, events 7, O 1, E_own 1.56666667
+  listener CETI23-225 2.879: cases 12, events 8, O 2, E_own 2.14090909
+  listener CETI23-225 3.481: cases 13, events 10, O 1, E_own 1.01700244
+  listener CETI23-232 3.343: cases 8, events 8, O 0, E_own 0.00000000
+  listener CETI23-239 3.404: cases 14, events 8, O 0, E_own 0.00000000
+full beta (z_on, z_end, a, b, w) = 0.10829389, -0.80555954, -0.04238539, -0.22101247, 0.12392195; HR 1.11437520
+base beta (z_end, a, b, w) = -0.79928298, -0.02644027, -0.22823278, 0.12407569
+held-out gain -0.01003798 nats/event; CETI22-027: n 31, -0.03942162; CETI23-109: n 3, -0.03943306; CETI23-157: n 8, -0.00001924; CETI23-164: n 4, -0.00020783; CETI23-184: n 5, -0.00007975; CETI23-203: n 32, 0.00087960; CETI23-205: n 6, 0.00000582; CETI23-213: n 5, 0.00036388; CETI23-222: n 22, -0.02496936; CETI23-223: n 27, -0.00029676; CETI23-224: n 15, -0.00444224; CETI23-225: n 18, 0.00079410; CETI23-232: n 8, 0.00001772; CETI23-239: n 8, -0.00075038
+  beta_on on CETI22-027 alone 0.39164800 (HR 1.47941686); events 31, O 11, E_own 6.44539204
+  beta_on on CETI23-109 alone -0.37930324 (HR 0.68433806); events 3 (not in the rule), O 0, E_own 0.50000000
+  beta_on on CETI23-157 alone 0.00000000 (HR 1.00000000); events 8 (not in the rule), O 0, E_own 0.00000000
+  beta_on on CETI23-164 alone 0.00000000 (HR 1.00000000); events 4 (not in the rule), O 0, E_own 0.00000000
+  beta_on on CETI23-184 alone 0.00000000 (HR 1.00000000); events 5 (not in the rule), O 0, E_own 0.00000000
+  beta_on on CETI23-203 alone 0.14785147 (HR 1.15934069); events 32, O 3, E_own 2.90983775
+  beta_on on CETI23-205 alone 0.00000000 (HR 1.00000000); events 6 (not in the rule), O 0, E_own 0.00000000
+  beta_on on CETI23-213 alone 0.00000000 (HR 1.00000000); events 5 (not in the rule), O 0, E_own 0.00000000
+  beta_on on CETI23-222 alone -0.51728003 (HR 0.59613983); events 22, O 4, E_own 6.44816017
+  beta_on on CETI23-223 alone -0.10848395 (HR 0.89719330); events 27, O 3, E_own 3.23875462
+  beta_on on CETI23-224 alone -0.28984396 (HR 0.74838033); events 15, O 2, E_own 2.72500000
+  beta_on on CETI23-225 alone 0.06401756 (HR 1.06611112); events 18, O 3, E_own 3.15791153
+  beta_on on CETI23-232 alone 0.00000000 (HR 1.00000000); events 8 (not in the rule), O 0, E_own 0.00000000
+  beta_on on CETI23-239 alone 0.00000000 (HR 1.00000000); events 8 (not in the rule), O 0, E_own 0.00000000
+encounters with >= 10 events: 6, beta_on > 0 on 3
+dominant listener CETI22-027 2.394: 31 of 192 events, 11 of 26 cue events; beta_on without it -0.23174782 (HR 0.79314611), events 161, O 15, E_own 18.97966408
+profile 95% interval for HR: 0.68571203 to 1.76409751
+approx SE(beta_on) 0.24027479; approx power at HR 2.0: 0.89249570
+shared-click screen (gate): O 26, E_own 25.42505611, beta_on 0.10829389 (HR 1.11437520)
+rotations 499: E_rot 29.33466934, O/E_rot 0.88632327, mean beta_r 0.00115385, p_upper 0.320000, p_lower 0.682000
+VERDICT: inconclusive
+-- reported, never in the verdict
+  lag split, listener start [0, 0.2] s after the latest onset: O 6, E_own 7.15678878, O/E_own 0.83836483
+  lag split, listener start (0.2, 1] s after the latest onset: O 20, E_own 18.26826734, O/E_own 1.09479458
+  without 78 exact duplicate rows: listeners 24 in 15 encounters, cases 304, events 188, O 26, E_own 25.22505611, beta_on 0.13039874 (HR 1.13928257, profile 95% 0.69922489 to 1.80945841)
+  strict identity (width <= 0.02, >= 15 own, own within 0.03 ms): listeners 5 in 4 encounters, cases 92, events 57, O 9, E_own 8.58841678, beta_on 0.16412677 (HR 1.17836369, profile 95% 0.53952791 to 2.41781187)
+```
+
+## Independent recount: scored run (verbatim)
+
+```text
+python3 -I experiments/remote_join_check.py "$DATA_DIR"
+inputs: remote_shortage.py, wearer_join.py and the 66 Remote files match; worksheets 33, codas 1184
+== Gate (counts only)
+listeners 27 in 16 recordings, 15 encounters; own 400, cue 1392, unknown 696
+own codas 400: own overlap 69, no follow-up 10, retained 321; sum 400
+cases 321, events 192, censored 129 (cluster end 4, 60 s cap 1, unknown coda 124); activity clusters 34
+onset exposure: share of risk-set time with z_on = 1: 0.137821
+shared-click screen: cue rows removed 0 of 1392
+-- by encounter: cases, events
+   CETI22-027: 36, 31
+   CETI23-037: 13, 0
+   CETI23-109: 8, 3
+   CETI23-157: 11, 8
+   CETI23-164: 7, 4
+   CETI23-184: 6, 5
+   CETI23-203: 52, 32
+   CETI23-205: 7, 6
+   CETI23-213: 9, 5
+   CETI23-222: 43, 22
+   CETI23-223: 53, 27
+   CETI23-224: 29, 15
+   CETI23-225: 25, 18
+   CETI23-232: 8, 8
+   CETI23-239: 14, 8
+-- by listener: cases, events
+   CETI22-027 2.394: 36, 31
+   CETI23-037 2.813: 5, 0
+   CETI23-037 3.145: 8, 0
+   CETI23-109 2.693: 8, 3
+   CETI23-157 3.117: 11, 8
+   CETI23-164 3.644: 7, 4
+   CETI23-184 3.124: 6, 5
+   CETI23-203 2.652: 24, 16
+   CETI23-203 3.122: 20, 12
+   CETI23-203b 3.162: 8, 4
+   CETI23-205 2.728: 7, 6
+   CETI23-213 2.901: 9, 5
+   CETI23-222 1.825: 17, 9
+   CETI23-222 2.176: 17, 7
+   CETI23-222 3.491: 9, 6
+   CETI23-223 2.867: 27, 18
+   CETI23-223 3.495: 11, 4
+   CETI23-223 4.520: 7, 3
+   CETI23-223 4.962: 8, 2
+   CETI23-224 2.712: 7, 2
+   CETI23-224 2.884: 5, 2
+   CETI23-224 3.269: 8, 4
+   CETI23-224 3.417: 9, 7
+   CETI23-225 2.879: 12, 8
+   CETI23-225 3.481: 13, 10
+   CETI23-232 3.343: 8, 8
+   CETI23-239 3.404: 14, 8
+GATE: T-1056's listeners, silences and events (27, 321, 192): reproduced
+== Primary
+events 192; full fit beta (z_on, z_end, a, b, w) = 0.108294, -0.805560, -0.042385, -0.221012, 0.123922
+beta_on 0.108294, HR 1.114375; profile 95% interval for HR 0.685712 to 1.764098 (beta -0.377298 to 0.567639); SE 0.240275, approximate power at HR 2.0 0.892
+O 26; E_own 25.425056; O/E_own 1.022613
+rotations 499: E_rot 29.334669, median rotated beta 0.017071, p_upper 0.3200, p_lower 0.6820
+held-out gain -0.01003798 nats/event
+per encounter: events, held-out gain, beta_on fitted alone
+   CETI22-027: 31, -0.03942162, 0.391648
+   CETI23-109: 3, -0.03943306, -0.379303 (not scored)
+   CETI23-157: 8, -0.00001924, 0.000000 (not scored)
+   CETI23-164: 4, -0.00020783, 0.000000 (not scored)
+   CETI23-184: 5, -0.00007975, 0.000000 (not scored)
+   CETI23-203: 32, 0.00087960, 0.147851
+   CETI23-205: 6, 0.00000582, 0.000000 (not scored)
+   CETI23-213: 5, 0.00036388, 0.000000 (not scored)
+   CETI23-222: 22, -0.02496936, -0.517280
+   CETI23-223: 27, -0.00029676, -0.108484
+   CETI23-224: 15, -0.00444224, -0.289844
+   CETI23-225: 18, 0.00079410, 0.064018
+   CETI23-232: 8, 0.00001772, 0.000000 (not scored)
+   CETI23-239: 8, -0.00075038, 0.000000 (not scored)
+shared-click screen applied and refitted: beta_on 0.108294, HR 1.114375, O 26, E_own 25.425056
+VERDICT: inconclusive
+-- reported, never in the verdict
+lag 0-0.2 s: O 6, E_own 7.156789
+lag 0.2-1 s: O 20, E_own 18.268267
+exact duplicate rows removed (78 rows): listeners 24, cases 304, events 188, O 26, E_own 25.225056, beta_on 0.130399, HR 1.139283
+strict identity: listeners 5, cases 92, events 57, O 9, E_own 8.588417, beta_on 0.164127, HR 1.178364
+```
