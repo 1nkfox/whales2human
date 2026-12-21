@@ -1,0 +1,65 @@
+# T-684 · Can the two disputed history calls be assigned from sound?
+
+Exploratory source audit, @sotnik000 with Codex. The original prediction
+needs the two history calls H1 and H2 and the return R to be from one
+animal, with cue Q from another. In S04 a16/b21, rows 17/13, 18/14,
+19/15, 20/16, both tags claim H1 and H2, only a claims Q and only b
+claims R. We have seen these labels, timer results, the transient after
+Q and earlier level and spectral results (#202, #215, #389). No waveform
+grouping scores yet. This uses complete calls after the fact. No behavioral
+retest, identity training set or unused date.
+
+## Label-free test of the required grouping
+
+Rebuild all 22 timing links from the seven S04 sheets and their raw FLACs
+in sensor-shape.sha256 using the #202 rule. Do not use the sheet intensity,
+IPI or focal flags for matching, waveform features or the four-call test.
+Within each file separately compare every click to every click of another
+call. Center at the largest absolute sample within 1 ms of the mark,
+use raw signed audio from 1 ms before to 5 ms after that peak, demean,
+take maximum normalized correlation over shifts up to 0.5 ms either way
+(zero padding, fixed norms). Use medians over all cross-click pairs.
+Reject marks within 10 ms of another series, edge windows or peaks under
+5 times the RMS 20 to 5 ms before the mark. Require >=3 retained clicks
+per call and tag. Report saturation (absolute sample >=0.99).
+
+Test the four possible H1,H2 allocations with Q and R kept apart.
+For each history require similarity to R minus similarity to Q >=0.10
+on BOTH tags for the proposed assignment. Negative by >=0.10 favors Q.
+Otherwise abstain. A stable opposite vote on both tags challenges the
+history credit. Also compare the H1-H2 similarity to both templates,
+the strongest alternative in which H1 and H2 form a third group.
+Require H1-H2 to be within 0.10 of each history-to-R similarity or
+better for same-group support. Check if either history prefers neither
+template (both similarities below 0.30), or H1-H2 beats both templates
+by >=0.10 for both histories. These are diagnostics, not calibrated IDs.
+
+## Challenge the templates
+
+Repeat with 2 ms windows (−0.5 to +1.5 ms), excluding saturated clicks
+from the primary, and using the first half versus second half of clicks
+(odd middle excluded, >=2 per half). Shift all centers 30 ms later as a
+signal control. Show leave-one-click ranges on each primary margin.
+An unstable allocation cannot validate the original history. Reflections,
+tag response, relative orientation, clipping, near-simultaneous calls and
+unobserved whales can produce apparent groups. Absolute travel delays
+are unknown on these two mono clocks.
+
+Independently of H1/H2, ask whether the two recorders can even recover
+the eleven single-claim proxies. Use only the OTHER paired window as
+reference, median similarity to each class separately on each receiver,
+require agreement by >=0.10 on both. Report answers, errors, abstentions,
+majority by training window, and predictions on all double and neither
+claims, keeping each link together. Compare number correct minus wrong
+against all relabelings preserving class counts within window, refitting.
+Require >=8 correct of 11, no wrong and <=5% of permutations as good or
+better, no calls assigned to either of the two neither-claim controls,
+and consistent predictions for H1,H2,Q,R (b,b,a,b) before even provisional
+wearer support. Neither-claim labels are challenges, not known negatives.
+A tag-specific recording path or label practice could generalize across
+clips. Even perfect agreement cannot certify individual identities without
+external anchors. Report link counts by window, never treat clicks as
+independent encounters. Independently remeasure the four key contrasts.
+
+Run python3 -I experiments/opening_voice.py S04_directory using the
+environment for opening_end.py. Keep raw recordings outside the tree.
