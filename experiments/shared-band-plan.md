@@ -68,3 +68,14 @@ at least one omission to break 1000 m, otherwise reject that
 prediction. A window starting between events cannot remove more
 than the window starting at the next event. This is a worst-case
 check on spent data, not another encounter.
+
+## Review clarification about runs 42 and 45
+
+The [independent review](https://github.com/DenisSergeevitch/whales2human/pull/507#pullrequestreview-6436808223)
+reproduces the 50 ppm optimum and cites the 42−45 contrast. The
+verifier had already found a five-run certificate. Show which
+additional signs are needed. Using exactly the same model, expect
+zero folded width on 42 and 45 alone, since a constant offset at
+their midpoint is allowed. Check that 42, 45, 58, 74 and 85 together
+give the full optimum. If either identity fails, withhold that
+simplification. This illustrates a known result on selected runs.
