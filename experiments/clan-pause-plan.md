@@ -137,3 +137,32 @@ only x, keeping H fixed. For the single EC2 date drop recording
 sections separately. The earlier-activity and sampling checks restrict
 the same predictions. These are sensitivity checks, not other chances
 to pass.
+
+## Development result and challenges before the later replay
+
+[5e8fd4c](https://github.com/Waland2/whales2human/commit/5e8fd4cb7e0931ef002908e6713fcd27274d4acf)
+reduced historical errors .225714 → .092824 and .085927 → .042860.
+The movement prediction failed, .430088 → .442005 on 664 windows
+(327 improved, two of seven dates). Even the optimal nonnegative
+strength is zero for these history forecasts. 650/999 rotations and
+all 54 alternative partitions matched or beat it. No threshold or
+primary rule changes. Do not use the later replay to rescue it.
+
+Check three remaining rivals on the same forecasts. These are post hoc
+for development. Log their results before exposing later movement.
+
+1. A call-specific gain can hide inside a bad recording-wide shift.
+   Center x by its recording mean as an offline diagnostic. Give the
+   saving and its ceiling over nonnegative strengths. This can use future
+   calls. Also compare the 54 partitions at equal date-weighted RMS of x
+   to avoid rewarding tiny adjustments simply for being near zero.
+2. Hold out all development dates with the same focal Name as the test
+   wearer. On later dates exclude any matching early wearer from the fit.
+   Names group records only. The analysis cannot validate identities.
+3. Check a separate recording of the same call. Require an unambiguous
+   S01 nonwearer match on the selected tag (start within 0.1 ms and all
+   three gaps within 2 ms), then restrict to those with a unique
+   [T-297](../theories/current/pair-range.md) directed link to a second
+   tag marked wearer. Report losses by date with H fixed. Source
+   confirmation remains conditional because the annotation may be
+   wrong on both tags. No pairing by movement or dialect.
