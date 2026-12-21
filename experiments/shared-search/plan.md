@@ -88,3 +88,16 @@ Run `python -I experiments/shared-search/score.py D` then add `--april`,
 with external D holding clall.txt and S06/. Provide `--rows` for misses
 by source lines. Independently rebuild matches and scores and keep a
 record of decisions before requesting review.
+
+## Implementation before movement scores
+
+[T-610](https://github.com/DenisSergeevitch/whales2human/pull/610).
+Use (t−10, t] for counts and the five seconds ending just before
+the earlier first mark for the prior-turn check, with the other axis
+fixed at that window's start. Turn the forecast toward A using their
+forecast-to-A angle. Apply timing and heading checks one at a time.
+Compare upper and lower bounds against history and persistence. The
+equal-role mean is descriptive. Require the lower bound to beat the
+earlier upper bounds for a candidate. No ranking by later turn.
+Synthetic sequences checked ties, competing matches and a planted 5°
+turn before inspecting any movement on the selected tags.
