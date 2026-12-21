@@ -202,5 +202,123 @@ def learn(root):
     return np.array(outputs)
 
 
+def panels(root, mode):
+    import xlrd
+    pins, checked = files(root)
+    records = defaultdict(lambda: defaultdict(list))
+    for k in sorted(pins):
+        if not k.endswith('.xls') or not k.startswith(('S04/', 'Remote/')):
+            continue
+        tag = k.startswith('S04/')
+        if tag != (mode == 'may'):
+            continue
+        name = Path(k).stem
+        w = xlrd.open_workbook(str(checked(k))).sheet_by_index(0)
+        if tag and (name in ('sw140b_Coda_27', 'sw143a_Coda_8') or set(w.col_values(1)[1:])-{0, 1}):
+            print('omit', name, w.nrows-1)
+            continue
+        group = records['May' if tag else name[:6]][name]
+        for j in range(int(tag), w.nrows):
+            v = w.row_values(j)
+            t = [ns(x) for x in v[4 if tag else 0:] if x != '']
+            assert t
+            group.append(Row(j+1, t, len(t), tag and v[1] == 1, sorted(set(t)) != t))
+    if mode == 'may':
+        flag(records['May'], 6)
+    else:
+        with checked('S05/Haifa_annotations.csv').open() as f:
+            for i, r in enumerate(csv.DictReader(f), 2):
+                g = [ns(r[f'ICI{j}']) for j in range(1, 40)]
+                dt = [d for d in g if d > 0]
+                t = list(accumulate(dt, initial=ns(r['TfS'])))
+                records['birth'][r['Recording']].append(
+                    Row(i, t, len(t), False, not dt or dt != g[:len(dt)]))
+    return records
+
+
+def rotate(cases, weights):
+    rng = np.random.default_rng(451)
+    banks = defaultdict(list)
+    for r in cases:
+        banks[r.file].append(r)
+    gains = np.zeros(999)
+    varied = 0
+    for name in sorted(banks):
+        seq = sorted(banks[name], key=lambda r: (r.b.times[r.k], r.b.line, r.k))
+        x, y = design(seq)
+        pred = x@weights[:2].T
+        ix = [i for i, r in enumerate(seq) if r.pool]
+        n = len(ix)
+        loss = (y[:, None]-pred)**2
+        if n < 2:
+            gains += sum(loss[:, 0]-loss[:, 1])
+            continue
+        varied += n
+        gains += sum(loss[:, 0]-loss[:, 1])-sum(loss[ix, 0]-loss[ix, 1])
+        offsets = rng.integers(n, size=999)
+        delta = np.empty((n, n))
+        for i, k in enumerate(ix):
+            r = seq[k]
+            w = r.b.times[r.k]-r.b.times[r.k-1]
+            for j, a in enumerate(ix):
+                delta[i, j] = min(seq[a].pool, key=lambda v: abs(v-w))-w
+        diff = delta[np.arange(n), (np.arange(n)[None, :]-offsets[:, None]) % n]
+        near = np.maximum(0., 1-abs(diff)/(25*M))
+        base = x[ix, :-2]@weights[:2, :-2].T
+        loss = (y[ix, None]-base-near[..., None]*weights[:2, -2]
+                + (np.sign(diff)*near)[..., None]*weights[:2, -1])**2
+        gains += (loss[:, :, 0]-loss[:, :, 1]).sum(1)
+    x, y = design(cases)
+    loss = (y[:, None]-x@weights[:2].T)**2
+    observed = (loss[:, 0]-loss[:, 1]).sum()
+    print('rotate', varied, observed/len(cases), np.median(gains)/len(cases),
+          (1+sum(gains >= observed-1e-7))/1000)
+
+
+def score(label, rows, weights):
+    if not rows:
+        print('empty', label)
+        return
+    x, y = design(rows)
+    p = x@weights.T
+    z = x[:, -1]
+    err = (y[:, None]-np.column_stack([p, p[:, 0]-5*z, p[:, 0]+5*z, np.zeros(len(y))]))**2
+    d = err[:, 0]-err[:, 1]
+    print('score', label, len(rows), len({(r.file, r.b.line) for r in rows}),
+          sum(x[:, -3]), sum(z > 0), sum(z < 0), sum(abs(r.y) > 40 for r in rows),
+          *err.mean(0), 'gain', d.mean(), 'win', sum(d > 1e-8), sum(d < -1e-8))
+
+
+def transport(root, mode, weights):
+    for panel, recs in panels(root, mode).items():
+        print('panel', panel, len(recs))
+        rows = gather(recs, mode)
+        active = [r for r in rows if r.z[-1]]
+        for r in rows:
+            a = r.a
+            print('case', r.file, r.b.line, r.k, a.line if a else 0, r.j, *r.z,
+                  r.y, *(weights@np.array([1]+r.z)))
+        score(panel, rows, weights)
+        score(panel+'-cue', active, weights)
+        rotate(rows, weights)
+        if panel == 'May':
+            for date in ['sw140', 'sw143']:
+                score(date, [r for r in rows if r.file.startswith(date)], weights)
+                score(date+'-cue', [r for r in active if r.file.startswith(date)], weights)
+        for file in sorted(recs):
+            score(file, [r for r in rows if r.file == file], weights)
+            score('omit-'+file, [r for r in rows if r.file != file], weights)
+
+
 if __name__ == '__main__':
-    learn(Path(sys.argv[1]))
+    folder = Path(sys.argv[1])
+    coef = learn(folder)
+    path = Path(__file__).with_name('approach-click-plan.md')
+    stored = [list(map(float, s.split()[3:])) for s in path.read_text().splitlines()
+              if s.startswith('model ')]
+    assert len(stored) == 4
+    for expected, actual in zip(stored, coef):
+        assert np.allclose(expected, actual[:len(expected)], rtol=0, atol=1e-8)
+    if len(sys.argv) > 2:
+        assert sys.argv[2] in ('may', 'anonymous')
+        transport(folder, sys.argv[2], coef)
