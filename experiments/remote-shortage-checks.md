@@ -1062,3 +1062,11 @@ rotations 499: median rotated beta 0.025779, p_lower 0.0040, p_upper 0.9980
 frozen decision rule applied to this variant (reported only): supported
 READING E (reported only; the frozen verdict stays supported): 1 of 19 candidates in the cue window (0, 2] are replicas; fewer than half, so the page keeps the full insertion
 ```
+
+## Addendum F, written before running it: does the shortage need cues close to the listener's interval?
+
+If the shortage came from the listener's own codas being misread as another whale's, it would sit in cue codas whose interval is just past the 0.10 ms separation. The pre-review reported, without a committed command, that larger separations keep the shortage. F records that check.
+
+- Re-score the primary with the cue separation raised to 0.15, 0.20, 0.30 and 0.50 ms. Codas between 0.10 ms and the new separation become unknown, so they censor, as in the primary rule.
+- Print events, O, E_own, HR with the encounter jackknife, and p_lower from 499 rotations.
+- **Reading (reported only).** If HR stays below 0.70 at 0.30 and 0.50 ms, cue codas close to the listener's interval do not carry the result.
