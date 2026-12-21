@@ -161,7 +161,10 @@ diff -u "$P/selection-cuts.csv" "$O/selection-cuts.csv"
 ```
 
 The target here is each group's expected signed difference if sampled
-repeatedly, averaged over **all** groups. The estimator remains the
+repeatedly, averaged over the **population** before conditioning on
+any usable pairs. This fixed target is zero for the symmetric split.
+The realized mean of a finite set of scheduled groups can differ
+from zero and is outside this calculation. The estimator remains the
 unadjusted average over groups contributing at least one pair. Hold
 fixed the recording, count, loss and sign model above. Vary only
 the conditional mean with the group rate R, exponential with mean one.
@@ -203,3 +206,8 @@ and effort. They do not measure how different any actual social groups
 are. Latent long-run contrast is not identified for a group with no
 observations. A test about contributors can correctly reject its own
 zero even while the all-group mean is zero.
+
+An independent sum over geometric total pair counts, with binomial
+allocation to surviving visits, reproduced all six crossings by
+bisection. The resulting switch points concern the fixed population
+mean. Here d is half the high–low contrast in milliseconds.
