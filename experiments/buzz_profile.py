@@ -11,13 +11,17 @@ from PIL import Image
 
 from .buzz_level import EARLY
 
-PAPER = 'ca55e7c1d76b68893bc0ff7d05c974740c4c616053a6bd8d60f94f00c37584fb'
+# The repository adds a fresh timestamp and a dated cover on every download.
+FIGURE = '0d4a99c271ac41482e0aae71e8e44c9f18966a7ae8004165e123d16c4533d8f7'
 
 
 def curve(pdf):
     with pymupdf.open(pdf) as doc:
         ref, = doc[3].get_images()
-        a = np.asarray(Image.open(io.BytesIO(doc.extract_image(ref[0])['image'])).convert('RGB'))
+        image = doc.extract_image(ref[0])['image']
+        if hashlib.sha256(image).hexdigest() != FIGURE:
+            raise ValueError('Check Fais et al. Figure 1')
+        a = np.asarray(Image.open(io.BytesIO(image)).convert('RGB'))
     assert a.shape == (2244, 2025, 3)
     # Time ticks x=213.5 + 166 per 5 min. Depth ticks y=65.5 to 1019.5.
     colored = np.ptp(a[:1078], axis=2) > 50
@@ -76,7 +80,6 @@ def locate(table, tx, depth):
 
 if __name__ == '__main__':
     pdf, minute = map(Path, sys.argv[1:])
-    for path, expected in [(pdf, PAPER), (minute, EARLY)]:
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError(path.name)
+    if hashlib.sha256(minute.read_bytes()).hexdigest() != EARLY:
+        raise ValueError(minute.name)
     locate(pyreadr.read_r(str(minute))['mtab'], *curve(pdf))
