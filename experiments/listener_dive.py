@@ -1,11 +1,10 @@
-"""T01 deeper endpoint. Does a non-focal coda predict the listener's sustained dive?
+"""T-239. Does depth cross 30 m within 60 s of click five on the F05 windows?
 
-Builds on F05 (listener.py), which tested >=3 m deeper in 20 s and failed. The open
-T01 question (dive-intention.md) proposes a biologically meaningful endpoint: the
-onset of a sustained descent within 60 s that crosses 30 m. This script reproduces
-F05's primary sample as a guard, then re-scores the same shallow-listener windows
-with the deeper endpoint and a longer coverage requirement, comparing the listener's
-prior-motion baseline against adding the caller's fast-opening cue.
+Builds on F05 (listener.py), which tested >=3 m deeper in 20 s and failed. This
+script reproduces F05's primary sample as a guard, then scores a stricter rule:
+depth crosses 30 m within 60 s of click five and stays there for 60 s. It does
+not score the open T01 onset question. With zero outcomes it stops before any
+listener-model fit.
 
 The listener is the tag wearer; the caller is a non-focal role. Retrospective local
 roles; no proof of hearing or identity. Reused development dates -> exploratory

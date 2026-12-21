@@ -95,7 +95,7 @@ with a browser User-Agent; SHA-256 in inputs.sha256) and S01; NumPy + SciPy. See
 [experiments/README.md](../experiments/README.md#t01-deeper-endpoint).
 
 ```sh
-python3 -I experiments/listener_dive.py "$D"
+python3 -I experiments/listener_dive.py "$D" --details
 python3 -I experiments/listener_dive_check.py "$D"
 ```
 
