@@ -225,3 +225,21 @@ neither new trials nor a new verdict on the original grid.
 Run `python -I experiments/lull-timing/origins.py DATA` using the
 same S19A and S06 files. Preserve the original results and stop
 when the clock question is settled or the evidence runs out.
+
+### Finish checking the original criteria
+
+At [a82cda1](https://github.com/Waland2/whales2human/commit/a82cda1fbb784b2a6859183c6ee7c5afae58b82e)
+average savings were +.002169 and −.004861. Contrary to the
+possibility that no grid could beat the controls, **161 of 20,000**
+equal-width intervals and 160 exact boundaries passed the .002,
+simpler model and date deletion checks together on both panels.
+Even the separate-step bound left some origins possible.
+
+Check **all** these survivors against both remaining original gates.
+Use the same 20,000 date resamples and 999 within-REC sign shifts
+with seed 931, same tag order, fresh generators at each origin.
+Report how much of the whole cycle clears each additional hurdle.
+Also enumerate all six-date bootstrap draws as a numerical check,
+including for the mean over the full cycle. Keep fits fixed.
+This follows the first sweep. A passing interval would show how
+sensitive the procedure is, without promoting a chosen origin.
