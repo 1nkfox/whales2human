@@ -5,13 +5,14 @@ import runpy
 from bisect import bisect_left
 from collections import Counter
 from functools import lru_cache
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 import numpy as np
 import openpyxl
 import xlrd
 from scipy.io import wavfile
+from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, sosfilt
 
 NAME = 'CETI23-225'
@@ -42,11 +43,12 @@ def candidates(directory, audio):
     """Run each pinned audio search on the full clip, reproducing its CSV precision."""
     a = runpy.run_path(str(checked(directory/'quiet_detect.py', A)))
     b = runpy.run_path(str(checked(directory/'quiet_spectral.py', B)))
+    events = list(b['events'](audio))
     trains = {
         'A': [tuple(ns(float(f'{t:.7f}')) for t in r['times'])
               for r in a['detect'](audio)[0]],
         'B': [tuple(ns(float(f'{k/FS:.6f}')) for k in ticks)
-              for _, _, ticks in b['runs'](list(b['events'](audio)))]
+              for _, _, ticks in b['runs'](events)]
     }
     for label, count in [('A', 61), ('B', 63)]:
         calls = trains[label]
@@ -55,7 +57,7 @@ def candidates(directory, audio):
         digest = hashlib.sha256(''.join(' '.join(map(str, row))+'\n'
                                          for row in calls).encode()).hexdigest()
         print('detector', label, len(calls), 'clicks', len(marks), 'ns hash', digest)
-    return trains
+    return trains, events
 
 
 def sheets(path, book):
@@ -82,7 +84,8 @@ def sheets(path, book):
 def peak_reader(audio):
     raw = np.abs(audio.astype(np.int32))
     filt = butter(4, [2000, 20000], btype='bandpass', fs=FS, output='sos')
-    level = np.abs(sosfilt(filt, audio.astype(float)/32768))
+    trace = sosfilt(filt, audio.astype(float)/32768)
+    level = np.abs(trace)
 
     @lru_cache(None)
     def peaks(t):
@@ -92,7 +95,7 @@ def peak_reader(audio):
 
     def height(t):
         return level[peaks(t)[1]]
-    return peaks, height
+    return peaks, height, trace
 
 
 def screen(rows, marks, peaks, height):
@@ -181,6 +184,7 @@ def score(name, trains, marks, peaks, rows, xls, cutoff, tolerance, details):
           '/', sum(map(len, clean.values())), 'histogram', dict(sorted(Counter(hits.values()).items())),
           'complete', sum(hits[i] == len(clean[i]) for i in good),
           'including first', sum(clean[i][0] in match for i in good))
+    print('all matched first marks', sum(seq[0] in match for seq in clean.values()))
     if details:
         for i, seq in clean.items():
             print('train', name, i, 'hits', hits[i], 'of', len(seq))
@@ -211,10 +215,109 @@ def score(name, trains, marks, peaks, rows, xls, cutoff, tolerance, details):
     null = rotations(clean, match)
     print('roll histogram', dict(sorted(Counter(map(int, null)).items())),
           'beaten', int(sum(null < len(good))), 'of', len(null))
+    exact_rolls(clean, match)
     block = {i: seq[0]//(10*S) for i, seq in clean.items()}
     for b in sorted(set(block.values())):
         rest = [i for i in clean if block[i] != b]
         print('omit onset block', b, 'remaining', sum(i in good for i in rest), '/', len(rest))
+
+
+def exact_rolls(trains, match):
+    """Enumerate only blocks that affect a given train. Offsets in other blocks cancel."""
+    blocks = {}
+    for t, i in sorted((t, i) for i, seq in trains.items() for t in seq):
+        blocks.setdefault(t//(10*S), []).append((i, int(t in match)))
+    for i in trains:
+        contributions = {}
+        for b, group in blocks.items():
+            positions = [k for k, (owner, hit) in enumerate(group) if owner == i]
+            n = len(group)
+            if positions:
+                contributions[b] = [sum(group[(k-d) % n][1] for k in positions)
+                                    for d in range(n)]
+        totals = [sum(v) for v in product(*contributions.values())]
+        wins = sum(v >= 3 for v in totals)
+        if wins:
+            print('possible train', i, 'offset hits by block', contributions,
+                  'qualifying', wins, '/', len(totals))
+
+
+def replica(trace, centers, direction):
+    """Strong delayed replica with shared lag, allowing 24 samples either side."""
+    delay = np.arange(576, 4801)
+    profiles = []
+    eligible = []
+    for center in centers:
+        target = trace[center-48:center+48]
+        energy = target@target
+        require(energy > 0, 'silent target')
+        # One row for each earlier or later center. Permit polarity reversal.
+        idx = center + direction*delay
+        windows = np.lib.stride_tricks.sliding_window_view(trace, 96)[idx-48]
+        power = np.einsum('ij,ij->i', windows, windows)
+        value = np.zeros(len(delay))
+        ok = power >= energy
+        eligible.append(int(ok.sum()))
+        value[ok] = abs(windows[ok]@target)/np.sqrt(energy*power[ok])
+        profiles.append(maximum_filter1d(value, 49, mode='constant'))
+    return np.min(profiles, axis=0).max(), eligible
+
+
+def checks(groups, events, trace, peaks):
+    # Post hoc A26 trace through B. Verify which events form its opening.
+    train = groups['A'][25]
+    times = np.array([e[0] for e in events])
+    near = [np.flatnonzero(abs(times-round(t*FS/S)) <= 96) for t in train]
+    require(all(len(indices) == 1 for indices in near), 'A26 event identification')
+    linked = [r[0] for r in near]
+    print('A26 B events', [int(j)+1 for j in linked], 'retained click positions',
+          [k for k, t in enumerate(train, 1)
+           if any(abs(t-u) <= MS for seq in groups['B'] for u in seq)])
+    a = linked[0]
+    require(all(times[j] == round(t*FS/S) for j, t in zip(linked, train)),
+            'peak mismatch')
+    # Audit the first three greedy choices in B, without changing the detector.
+    source = [a]
+    while len(source) < 4:
+        center = np.mean([events[k][4] for k in source], axis=0)
+        center /= np.linalg.norm(center)
+        levels = [20*np.log10(events[k][1]) for k in source]
+        delays = [events[k][2] for k in source]
+        gap = times-times[source[-1]]
+        for j in np.flatnonzero((gap >= 5760) & (gap <= 43200)):
+            lag, vector = events[j][2], events[j][4]
+            db = 20*np.log10(events[j][1])
+            distance = abs(lag-np.median(delays))
+            passed = [distance <= .12, abs(lag-delays[0]) <= .16,
+                      abs(db-np.median(levels)) <= 9, abs(db-levels[0]) <= 12,
+                      vector@center >= .90, vector@events[a][4] >= .85]
+            print('B event', j+1, 'median lag difference', distance,
+                  'passes lag/level/spectrum pairs', ''.join(str(int(v)) for v in passed))
+            if all(passed):
+                source.append(j)
+                break
+        else:
+            break
+    print('B opening through at most four events', [int(j)+1 for j in source])
+    print('B lags ms', [float(events[j][2]) for j in linked])
+
+    toy = np.zeros(36000)
+    centers = [6000, 18000, 30000]
+    for k in centers:
+        toy[k-48:k+48] = np.linspace(-1, 1, 96)
+    require(replica(toy, centers, -1)[0] == 0, 'isolated')
+    for k, jitter in zip(centers, [-24, 0, 24]):
+        t = k-1920+jitter
+        toy[t-48:t+48] = -2*toy[k-48:k+48]
+    require(replica(toy, centers, -1)[0] > .999999, 'planted')
+    print('synthetic isolated and planted checks passed')
+    centers = [peaks(t)[0] for t in train]
+    for n in (3, 5):
+        for sign in (-1, 1):
+            score, eligible = replica(trace, centers[:n], sign)
+            print('replica', n, 'earlier' if sign < 0 else 'later',
+                  'eligible', eligible, 'score', f'{score:.8f}' if all(eligible) else 'none',
+                  'flag', bool(score >= .70))
 
 
 def main(root, code, details):
@@ -224,13 +327,15 @@ def main(root, code, details):
     xls = 'Remote/'+NAME+'.xls'
     fs, audio = wavfile.read(checked(root/wav, pins[wav]), mmap=True)
     require(fs == FS and audio.shape == (130*FS+1,) and audio.dtype == np.int16, 'audio')
-    groups = candidates(code, audio)
+    groups, events = candidates(code, audio)
     rows, marks = sheets(checked(root/xls, pins[xls]), checked(root/'IPI_dataset.xlsx', BOOK))
-    peaks, height = peak_reader(audio)
+    peaks, height, trace = peak_reader(audio)
     sheet, marks = screen(rows, marks, peaks, height)
     for name, calls in groups.items():
         for cutoff, tol in [(5, 2), (1, 2), (5, 1)]:
             score(name, calls, marks, peaks, rows, sheet, cutoff, tol, details)
+
+    checks(groups, events, trace, peaks)
 
 
 if __name__ == '__main__':
