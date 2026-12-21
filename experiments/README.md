@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Skipped beats before click six
+
+[T-698 plan](ticks-plan.md) · [Report](../theories/failed/ticks.md).
+Download [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately to
+`$D/S02/pacific_coda_data.csv` and `$D/S03/codasp.galapagos.20260423.csv`.
+Use a new private output path. Both scripts verify SHA-256. Use
+Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/ticks.py "$D" --details "$D/ticks.tsv"
+python3 -IB experiments/ticks_check.py "$D" "$D/ticks.tsv"
+```
+
+Expect 9,239 S02 and 157 S03 forecasts with targets. Mean date
+accuracy fitted vs latest .365694 vs .405661 and .242398 vs .242991.
+The checker directly minimizes squared error for all 9,396 cases.
