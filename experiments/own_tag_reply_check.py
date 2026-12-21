@@ -15,7 +15,7 @@ from random import Random
 from statistics import median, quantiles
 
 
-DATA = Path.home() / 'whales2human-inputs'
+DATA = None                       # data directory, set from the command line
 MANIFEST = Path(__file__).with_name('own-tag-reply-run.sha256')
 RETAGGED = 'S19A/dswp-2014-2016-retagged-maor-2025.csv'
 DIALOGUES = 'S01/sperm-whale-dialogues.csv'
@@ -275,6 +275,7 @@ class Instrument:
     files: dict
     hits: list
     fixes: list
+    anchors: list
 
 
 def step1(key, rows, onsets, paths, hour):
@@ -364,7 +365,32 @@ def step1(key, rows, onsets, paths, hour):
     print(f'  third outside_travel_bound={third_bad}/{third_checked} unchecked={labels["third"]-third_checked}')
     passed = order is not None and order >= .90 and depth_share is not None and depth_share >= .95
     print('  decision=' + ('pass' if passed else 'fail instrument'))
-    return Instrument(key, base, files, hits, fixes) if passed else None
+    return Instrument(key, base, files, hits, fixes, anchors) if passed else None
+
+
+def held_out_errors(anchors):
+    errors = []
+    for i, (t, y, _, _) in enumerate(anchors):
+        fit = theil_sen(anchors[:i] + anchors[i+1:])
+        if fit is not None:
+            errors.append(abs(y - offset(fit, t)))
+    return errors
+
+
+def review_checks(instruments):
+    print('Maintainer review: held-out clock and conflict-copy sensitivity (not part of verdict)')
+    withheld = set()
+    for instrument in instruments:
+        date, a, b = instrument.key
+        errors = held_out_errors(instrument.anchors)
+        summary = (f'{median(errors)*1000:.3f} max_ms={max(errors)*1000:.3f}'
+                   if errors else 'n/a max_ms=n/a')
+        print(f'  {date} {a}/{b} held-out clock: n={len(errors)}'
+              f' undefined={len(instrument.anchors)-len(errors)} median_ms={summary}')
+        conflicts = [(left, right) for left, right, label in instrument.hits if label == 'conflict']
+        withheld.update(row for pair in conflicts for row in pair)
+        print(f'  {date} {a}/{b} wearer copies removed: {a}={len(conflicts)} {b}={len(conflicts)}')
+    return withheld
 
 
 def contains(span, arrival):
@@ -406,7 +432,10 @@ class Cue:
     blind: tuple | None
 
 
-def cues(instrument, rows):
+def cues(instrument, rows, withheld=frozenset()):
+    def focal_label(row):
+        return 0 if row in withheld else row.focal
+
     key, base, files, hits, fixes = (instrument.key, instrument.base, instrument.files,
                                      instrument.hits, instrument.fixes)
     _, tag_a, tag_b = key
@@ -415,13 +444,14 @@ def cues(instrument, rows):
     scored = defaultdict(list)
     for sender, listener, from_a in ((tag_a, tag_b, True), (tag_b, tag_a, False)):
         receivers = spans(rows[listener])
-        focal = [r for r in rows[listener] if r.focal == 1]
+        focal = [r for r in rows[listener] if focal_label(r) == 1]
         starts = [r.t for r in focal]
         copies = {a if from_a else b: b if from_a else a for a, b, _ in hits}
         for row in rows[sender]:
-            if row.focal != 1:
+            if focal_label(row) != 1:
                 continue
             copy = copies.get(row)
+            copy_focal = focal_label(copy) if copy is not None else None
             predictions = []
             clock = local_clock(row.t, base, file_spans, from_a)
             when = emission(row.t, clock, from_a)
@@ -429,7 +459,7 @@ def cues(instrument, rows):
             travel = travel_at(fixes, fix_times, t_a)
             if travel is not None:
                 predictions.append((True, when + travel))
-            if copy is not None and copy.focal == 0:
+            if copy_focal == 0:
                 predictions.append((False, copy.t))
             for own, arrival in predictions:
                 span = next((span for span in receivers if contains(span, arrival)), None)
@@ -450,7 +480,7 @@ def cues(instrument, rows):
                         blind = (blind_count(arrival, when),
                                  sum(blind_count(t, when + (t-arrival)) for t in shifted) / len(shifted))
                     scored[own, comp].append(Cue(key, t_a, (sender, listener), row, observed, expected,
-                                                  travel if own else None, copy is not None and copy.focal == 1,
+                                                  travel if own else None, copy_focal == 1,
                                                   copy is not None, overlap, blind))
     return scored
 
@@ -576,10 +606,10 @@ def secondary(instruments, shifted, primary):
         print('near/far: no own-tag comparison-2 eligible calls')
 
 
-def reply(instruments, rows, keys, development):
+def reply(instruments, rows, keys, development, withheld):
     by_view = defaultdict(list)
     for instrument in instruments:
-        for metric, calls in cues(instrument, rows).items():
+        for metric, calls in cues(instrument, rows, withheld).items():
             by_view[metric].extend(calls)
     dates = sorted({key[0] for key in keys})
     dirs = [(x, y) for _, a, b in keys for x, y in ((a, b), (b, a))]
@@ -636,6 +666,8 @@ def test():
     assert len(anchors) == 12 and all(math.isclose(anchor[2], .124) for anchor in anchors)
     a0, b0 = theil_sen(anchors)
     assert math.isclose(a0, intercept) and math.isclose(b0, slope)
+    outlier = [(0, 0, 0, None), (1, 1, 0, None), (2, 2, 0, None), (3, 6, 0, None)]
+    assert held_out_errors(outlier) == [1.5, 1, 2, 3]
     assert all(math.isclose(b.t-a.t-(a0+b0*a.t), travel if label == 'A' else -travel)
                for a, b, label in hits)
     assert math.isclose(emission(50, (a0,b0), True) + travel, 60.175)
@@ -657,22 +689,40 @@ def test():
     assert response([1, 1.25, 3, 6], 1) == (1, 1, 1)
     assert response([1.25], 1) == (1, 0, 0)
     assert abs(poisson_tail(2, 1) - (1-2/math.e)) < 1e-15
+    a_caller, a_conflict, b_conflict = row(40, 1), row(38, 1), row(41, 1)
+    test_rows = {'A': [row(0, 0), a_conflict, a_caller, row(90, 0)],
+                 'B': [row(0, 0), b_conflict, row(90, 0)]}
+    instrument = Instrument(('test', 'A', 'B'), (0, 0), {},
+                            [(a_conflict, b_conflict, 'conflict')], [(40, 0)], [])
+    baseline = cues(instrument, test_rows)[True, 0]
+    assert len(baseline) == 3 and next(c for c in baseline if c.row is a_caller).observed[1] == 1
+    sensitivity = cues(instrument, test_rows, {a_conflict, b_conflict})[True, 0]
+    assert len(sensitivity) == 1 and sensitivity[0].row is a_caller and sensitivity[0].observed[1] == 0
     print('synthetic checks: passed')
 
 
 def main():
+    global DATA
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('data_dir', type=Path, nargs='?', help='directory with S19A/, S01/ and S06/ (not needed for --test)')
     mode = parser.add_mutually_exclusive_group(required=True)
     for name in ('test', 'step1', 'dev', 'f04'):
         mode.add_argument(f'--{name}', action='store_true')
     parser.add_argument('--hour', action='store_true',
                         help='Amendment A: choose the nominal from the 0, -1, or +1 hour offsets')
+    parser.add_argument('--review', action='store_true',
+                        help='report held-out clock accuracy and rerun replies without conflict copies')
     args = parser.parse_args()
+    if args.review and (args.test or args.step1):
+        parser.error('--review requires --dev or --f04')
     if args.test:
         if args.hour:
             parser.error('--hour requires --step1, --dev, or --f04')
         test()
         return
+    if args.data_dir is None:
+        parser.error('DATA_DIR is required unless using --test')
+    DATA = args.data_dir
     paths = verified_inputs()
     if args.hour:
         print('Amendment A: nominal = TagOn(A) - TagOn(B) + k*3600 s')
@@ -688,7 +738,8 @@ def main():
         if instrument is not None:
             instruments.append(instrument)
     if not args.step1:
-        reply(instruments, rows, keys, development=args.dev)
+        withheld = review_checks(instruments) if args.review else frozenset()
+        reply(instruments, rows, keys, development=args.dev and not args.review, withheld=withheld)
 
 
 if __name__ == '__main__':

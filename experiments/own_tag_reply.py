@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/own_tag_reply.py DATA_DIR (--test | --step1 | --dev | --f04)
+"""Usage: python3 -I experiments/own_tag_reply.py DATA_DIR (--test | --step1 | --dev | --f04) [--hour]
 
 Run of T-208's frozen plan (own-tag-reply-plan.md, @ifgolubev, commit 21ad6b8) as read in own-tag-reply-run.md:
 does a tagged whale hold back its next coda after a call from another tagged whale reaches it? Step 1 ties the
@@ -509,13 +509,27 @@ def step1(data, tags, plan, hour=False):
     return built
 
 
-def step2(data, tags, plan, label, hour=False):
+def step2(data, tags, plan, label, hour=False, review=False):
     built = [p for p in step1(data, tags, plan, hour) if "failed" not in p]
     print(f"######## {label}: reply test on {len(built)} built pairs")
     if not built:
         if label == "development":
             print("VERDICT: failed instrument (no development pair passed step 1)")
         return
+    if review:   # asked in the maintainer's review of #208; run here after the F04 test, never in the verdict
+        tags = dict(tags)
+        for p in built:
+            err = []
+            for i, x in enumerate(p["anchors"]):
+                rest = p["anchors"][:i] + p["anchors"][i + 1:]
+                a0, b0 = theil_sen([y["time"] for y in rest], [y["offset"] for y in rest])
+                err.append(abs(x["offset"] - (a0 + b0 * x["time"])) * 1000)
+            print(f"-- review {p['pair']}: held-out anchor error (ms) median {median(err):.3f}, max {max(err):.3f} "
+                  f"(n {len(err)})")
+            for side, tag in ((0, p["A"]), (1, p["B"])):
+                ids = {m[side]["id"] for m in p["matches"] if m[2] == "conflict"}
+                tags[tag] = [dict(r, focal=0) if r["id"] in ids else r for r in tags[tag]]
+                print(f"-- review {p['pair']}: {len(ids)} conflict copies on {tag} left out of its calls and starts")
     views = {}
     for view in ("own", "single"):
         calls = []
@@ -654,19 +668,21 @@ def main():
         mode.add_argument(m, action="store_true")
     parser.add_argument("--hour", action="store_true",
                         help="Amendment A: allow a whole-hour TagOnTime error in step 1's nominal")
+    parser.add_argument("--review", action="store_true",
+                        help="checks from the maintainer's review of #208: held-out anchors, conflict copies left out")
     args = parser.parse_args()
     if args.test:
         return self_test()
     check_inputs(args.data_dir)
     tags = load_s19a(args.data_dir)
     tag = " (Amendment A: whole-hour nominal)" if args.hour else " (frozen plan)"
-    print(f"run{tag}")
+    print(f"run{tag}{' with the review checks' if args.review else ''}")
     if args.step1:
         step1(args.data_dir, tags, DEV + F04, args.hour)
     elif args.dev:
-        step2(args.data_dir, tags, DEV, "development", args.hour)
+        step2(args.data_dir, tags, DEV, "development", args.hour, args.review)
     else:
-        step2(args.data_dir, tags, F04, "F04 dates", args.hour)
+        step2(args.data_dir, tags, F04, "F04 dates", args.hour, args.review)
 
 
 if __name__ == "__main__":

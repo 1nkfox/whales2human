@@ -89,3 +89,8 @@ On the F04 dates, sw091a/b passes: 57 matches (25 / 24 / 2 / 6), 23 anchors, clo
 Development still has no built pair, so the amendment changes no outcome. Source-A and source-B calls rarely fall within 10 s of each other. That, the 37 double-credited codas on sw119a/b, and the one-hour `TagOnTime` errors are what defeat the instrument.
 
 The F04 reply test on sw091a/b is run next, once, with both implementations. It is reported separately and never enters the verdict.
+
+## After the F04 test
+
+- **Correction to the diagnostic above.** On sw119a/b and sw091a/b the shared calls sit in 3 s windows that run from −0.17 to 2.83 s and from 9.76 to 12.76 s relative to the nominal. "Within 0.2 s and 9.8 s" referred to where those windows start.
+- **Checks from the maintainer's review of #208** (20 December, after the plan's commit): leave both copies of double-credited calls out of cues and replies, count the losses, and check the clock on held-out anchors. Both implementations run these after the F04 test, behind `--review`. They never touch step 1 or the verdict. Results are on the [result page](../theories/current/own-tag-reply.md#checks-asked-in-the-maintainers-review-of-208-run-after-the-f04-test).
