@@ -160,4 +160,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 for [#52](https://github.com/DenisSergeevitch/whales2human/pull/52). The [uneven-spacing test](theories/failed/regularity.md) leaves all four discoveries unchanged. Adding the other voice’s unevenness increased average error from 5.41 to 5.46 points in 78 returns.*
 
+*Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
+
 *Reviewed 2026-12-21 in [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300). No discovery changed. The [feeding buzz forecast](theories/failed/buzz-level.md) lost on three of four pairs. [Thirty reversal checks](theories/failed/buzz-grid.md) showed no gain without May and found no verified arrival. The published five-click result concerns the caller.*
