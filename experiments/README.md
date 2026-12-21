@@ -4229,3 +4229,37 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Motion links
+
+[T-966 plan](motion-links-plan.md) · [Report](../theories/failed/motion-links.md)
+
+Under external D place [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment)
+and [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files in S06
+for tags 106a, 114a, 119a, 061b, 078a, 085a, 090a, 091a, 097a,
+100a, 103a and 115b from [the sensor list](translator/sensors.sha256).
+Both scripts check the input hashes. Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/motion_links.py "$D"
+python3 -IB experiments/motion_links_check.py "$D"
+python3 -IB experiments/motion_links.py "$D" --omit-maximum
+python3 -IB experiments/motion_links_check.py "$D" --omit-maximum
+```
+
+Optionally pass the sensor list path as the second positional argument.
+Selection on stderr gives proposed, retained and exclusions. False
+uses all 137 windows, True the first of each prior opening (106).
+Summary rows give panel, thinning, key, windows, dates, mean absolute
+errors for history, added cue, training median, persistence and
+substitution, standardized slope, date wins against history, weakest
+lower resampling and omission bounds, and verdict. Day rows give count,
+errors and slope. Bounds list lower then upper resampling limits,
+minimum then maximum omitted gains for history, median, persistence
+and substitution in that order. Miss rows show largest loss increase
+over history, date, P and A CSV lines, outcome and both forecasts.
+
+Expect primary pressure overlap 0.069416 to 0.069674, all 16 retired.
+The separate check reports 274 windows counting history, 2,192 main
+and 1,696 thinned observations across the 16 outcomes, and 49,536
+and 29,760 substitutions within 1e−8.
