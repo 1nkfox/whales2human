@@ -12,6 +12,49 @@ HERE = Path(__file__).resolve().parent
 CLOCK = run_path(str(HERE/"echo_clock.py"))
 
 
+def pick(error, candidates):
+    if not len(candidates):
+        return None
+    values = error[candidates]
+    ties = candidates[values <= values.min()+1e-8]
+    return ties[0] if len(ties) == 1 else None
+
+
+def challenge(i, w, obs, clicks, depth, details):
+    shifts = CLOCK["SHIFTS"]
+    z = depth(clicks[:, None]+shifts)
+    common = np.isfinite(z).all(axis=1)
+    hit, chosen = [], []
+    altered = 0
+    marks = sorted((sum(obs[j]), j) for j, _ in w)
+    arrivals = np.array([a for a, j in marks])
+    for a, j in marks:
+        target = obs[j][0]
+        k = clicks.searchsorted(a)
+        use = np.flatnonzero(common[:k])
+        ranges = 750*(a-clicks[:k])
+        err = abs(ranges[:, None]-(z[:k]+depth(a+shifts))/2)
+        picks = [pick(col, use) for col in err.T]
+        old = pick(err[:, 1], np.flatnonzero(np.isfinite(err[:, 1])))
+        altered += old != picks[1]
+        previous = arrivals.searchsorted(a)-1
+        if previous < 0:
+            donor = use[-1] if len(use) else None
+        else:
+            donor = pick(abs(ranges-750*obs[marks[previous][1]][1]), use)
+        chosen.append(picks)
+        hit.append([b is not None and abs(clicks[b]-target) <= .001 for b in picks+[donor]])
+        if details:
+            print("test", i, j, "hit -/0/+/previous", *map(int, hit[-1]))
+    hits = np.array(hit, dtype=int)
+    print("common", i, "altered at zero", altered, "hits -/0/+/previous", *hits.sum(0))
+    for col in (0, 2):
+        diff = hits[:, col]-hits[:, 1]
+        print(shifts[col], "changed, won, lost", sum(p[col] != p[1] for p in chosen),
+              (diff > 0).sum(), (diff < 0).sum())
+    return hits.mean(0)
+
+
 def check(root, details=False):
     digest, name = (HERE/"echo-audit.sha256").read_text().split()
     path = root/name
@@ -20,7 +63,7 @@ def check(root, details=False):
     reg = loadmat(path)["whale"].ravel()
     counts = Counter()
     gains, ranks, geometry = [], [], []
-    intervened = []
+    intervened, sensitivity = [], []
     for i, e, start, p, gap in CLOCK["read"](root):
         if abs(gap) > 1.00001:
             continue
@@ -55,6 +98,7 @@ def check(root, details=False):
         clicks = clicks[np.isfinite(clicks)]
         dep = depth(clicks)
         obs = {j: (cue, delay) for j, cue, delay in points}
+        sensitivity.append(challenge(i, w, obs, clicks, depth, details))
         local, rank = Counter(), Counter()
         examples = {}
         for j, _ in w:
@@ -105,6 +149,8 @@ def check(root, details=False):
         score = np.mean([ranks[i].get(best, 0) for i in keep])
         fit = np.mean([geometry[i] for i in keep])
         print("omit index, best rank, rank hits, geometry, lead", drop, best, score, fit, fit-score)
+        m = np.mean([sensitivity[i] for i in keep], axis=0)
+        print("clock rates -/0/+/previous, margin", *m, m[1]-max(m[0], m[2]))
     if counts["intervened"] < 10 or np.count_nonzero(intervened) < 2:
         print("insufficient intervening clicks")
     else:
