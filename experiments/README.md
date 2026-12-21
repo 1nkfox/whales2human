@@ -1470,6 +1470,11 @@ to `split` for added series, then `split` to `joined` for boundaries
 alone. Read `all_O`, `all_E` and `all_ratio` for the all-start result.
 Expect 80 / 77.918 with all absent and 82 / 83.892 with all joined.
 
+To [check the 1.00007 case](../theories/current/overlap-boundaries.md#how-close-is-100007),
+filter for `absent` in both g1340 and g1347. Compare `split` and `joined` for
+g1376 and g1753 on each table. All four combinations give `all_O` = 81.
+Only the row with both groups joined has `all_E` below 81. Compare before rounding.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

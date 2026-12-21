@@ -141,17 +141,19 @@ The table shows O/E for each two-group subset. Each join acts within
 one group. First and second follow the order of the S19A row IDs on
 the left. Both sets of click times give the same rounded values.
 
-| Groups included | O | Both split | Join first only | Join second only | Join both |
-|---|---:|---:|---:|---:|---:|
-| 1340 + 1753 | 80 | 0.98714 | 0.98991 | 0.99067 | 0.99345 |
-| 1347 + 1376 | 82 | 1.00481 | 1.00767 | 1.00666 | 1.00964 |
-| 1340 + 1347 | 81 | 0.99741 | 1.00031 | 1.00019 | 1.00319 |
-| 1340 + 1376 | 81 | 0.99750 | 1.00040 | 0.99926 | 1.00228 |
-| 1347 + 1753 | 81 | 0.99467 | 0.99741 | 0.99821 | 1.00097 |
-| 1376 + 1753 | 81 | 0.99476 | 0.99652 | 0.99830 | 1.00007 |
+| Groups included | O | Both split | Join first only | Join second only | Join both | Minimum for O/E > 1 |
+|---|---:|---:|---:|---:|---:|---|
+| 1340 + 1753 | 80 | 0.98714 | 0.98991 | 0.99067 | 0.99345 | Never above |
+| 1347 + 1376 | 82 | 1.00481 | 1.00767 | 1.00666 | 1.00964 | Already above |
+| 1340 + 1347 | 81 | 0.99741 | 1.00031 | 1.00019 | 1.00319 | Either alone |
+| 1340 + 1376 | 81 | 0.99750 | 1.00040 | 0.99926 | 1.00228 | 1340 alone |
+| 1347 + 1753 | 81 | 0.99467 | 0.99741 | 0.99821 | 1.00097 | Both |
+| 1376 + 1753 | 81 | 0.99476 | 0.99652 | 0.99830 | 1.00007 | Both |
 
-For the last pair, joining both leaves just 0.006 more overlaps than
-expected. The threshold crossing is descriptive.
+All four crossings keep O at 81. With 1340 and 1376, joining 1376
+alone reverses the directed event above but leaves E at 81.060.
+Joining 1340 alone leaves the event intact and takes E to 80.968.
+The change of direction and the crossing can occur separately.
 
 Across 108 ways to change one group with the other three fixed
 (4 × 27 per table), adding its separate pieces always lowers O/E
@@ -162,6 +164,25 @@ divided by span. Joining removes starts, which here outweighs adding
 the gaps to the durations. With all four groups, O stays at 82 and E
 falls from 84.831 to 83.892 on either clock. The decline below one
 therefore occurs when the extra series enter the sample.
+
+## How close is 1.00007?
+
+Keep only groups 1376 and 1753 alongside the 217 paired rows. Their
+effects on E add exactly because they occur in different RECs. Joining
+1376 lowers E by about 0.144 in sw078a. Joining 1753 lowers it by
+0.288 in sw085a. The initial gap is about 0.426. Only the two joins
+together close it.
+
+| Click times | E with both joined | 81 − E | 81 / E |
+|---|---:|---:|---:|
+| S01 | 80.994100897 | +0.005899103 | 1.000072834 |
+| S19A | 80.994131021 | +0.005868979 | 1.000072462 |
+
+An exact fraction check using the original decimal times gives a
+positive difference in both tables. **Sum before rounding.** Rounding
+each REC to hundredths first gives 27.07 + 30.12 + 18.06 + 5.75 = 81.00
+in both. The true margin is under 0.006 of an expected overlap. This
+descriptive crossing supplies no additional observed event.
 
 A separate rational-arithmetic enumeration confirmed the ordered event
 changes, both label counts, expectations, deletions and all 81 layouts
