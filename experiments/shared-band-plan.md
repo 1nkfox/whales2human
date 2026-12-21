@@ -30,3 +30,27 @@ This is an exact feasibility question within the stated model.
 No implication that a fitted sequence is a physically plausible
 track. A certificate against the model need not show real movement.
 No new animals, holds, forecast, hearing or behavioral claims.
+
+## Contamination check after seeing all full-series results
+
+At 50 ppm the minimum was 1318.572 m. Omitting hour 28 left
+1160.215 m. The 248 zero-distance tolerance was 5.280 m at 50 ppm
+but **30.006 m** at 10 ppm, just over the 30 m allowance. Keep
+that failure. Identify the pair setting that tolerance at both rates.
+
+A small number of third-source, echo or spurious runs could dominate
+the 241 result without being in the same hour. With the unchanged
+50 ppm and 30 m assumptions test whether **every deletion of two
+runs** still requires more than 1000 m. Enumerate all pairs of
+deletions. Report the number that allow at most 1000 m and, if
+any, the first in run order and its exact optimum. Otherwise test
+all triples descriptively and stop there. For comparison, apply the
+same full-series solver to the already planned 12-gap selection at
+50 ppm and show its weakest single-hour deletion. No selecting
+a new primary filter or replacing the original block test.
+
+Show the shortest observed separation change per second required
+by the most abrupt adjacent step in the specific 50 ppm folded-lag
+witness after allowing 30 m per event. This describes one witness
+only. No maximum speed imposed or inferred. All checks retrospective
+on the same two deployments.
