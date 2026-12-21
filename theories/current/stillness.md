@@ -81,4 +81,4 @@ These 14 dates are used up. We know of no public sperm whale recordings with bot
 
 If the later dip is deeper, and only for received calls, hearing matters. If the two dips are alike, or show for both kinds of call, the whales share a rhythm of moving and calling. If there is no dip at all, retire it. With about 300 calls, a slowing of 20% in half of the listeners is found in only about half of studies. Plan for more.
 
-Data: [S19A](../../SOURCES.md#s19a-retagged-deployment), Assayag, Gero, Paradise and Diamant. [S06](../../SOURCES.md#s06-depth-and-posture) v2, Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen, CC BY 4.0.
+Data: [S19A](../../SOURCES.md#s19a-retagged-deployment), Assayag, Gero, Paradise and Diamant, Apache 2.0 repository, separate terms for the table unclear. [S06](../../SOURCES.md#s06-depth-and-posture) v2, Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed by us: resampled to 10 Hz, turned into measures of movement, and altered with artificial responses to test sensitivity.

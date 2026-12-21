@@ -4323,7 +4323,8 @@ The random draws are seeded. No step needs a manual decision.
 [T-429](../theories/failed/next-click.md) · [Plan](next-click-plan.md) ·
 [next_click.py](next_click.py) · [Later checks](next_click_after.py) · [Tests](test_next_click.py). Input is
 `clall.txt` from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales),
-417 MB, no license stated, so fetch it yourself and keep it outside the tree.
+417 MB. It has no stated license, so get it from the authors' supplement, linked there,
+and do not share it or put it in the tree.
 Python 3.12, NumPy 2.
 
 ```sh
