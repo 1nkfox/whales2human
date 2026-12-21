@@ -4229,3 +4229,23 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Hellenic reference samples
+
+[Report](../theories/current/hellenic-budget.md) · [Hersh et al. S782M](../SOURCES.md#s782m-mediterranean-dialects)
+· Python 3.11 or later, standard library only. Keep the CSV outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/S782M"
+mkdir -p "$D"
+curl -fsSL https://osf.io/download/hvj6k/ -o "$D/data_MedSpermWhales_AnalysedCodas.csv"
+python3 -I experiments/hellenic_budget.py "$D/data_MedSpermWhales_AnalysedCodas.csv"
+```
+
+The script checks the input hash, then lists dates, donor dates, target
+counts and exact expected fractions for split, latest, coin and pooling.
+Expect 855 test codas on 16 dates, means 0.451733, 0.397129, 0.408384
+and 0.442369. Three omission blocks drop an entire group, a target year,
+then a year in any role without replacing donors. Pair bounds use column
+1 for latest and 3 for pooled (zero-based). Four additional panels use
+the clean flag, a restricted unit list, then each area. No manual coding.
