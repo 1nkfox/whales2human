@@ -143,3 +143,20 @@ direction, leaving the development estimates fixed. This distinguishes
 good timing from a general reduction of overpredicted risks and a change
 in the proportion of fast windows. These are diagnostics on the spent
 replay. No new forecasts on the raw data.
+
+## Coverage concern found during verification
+
+The [April check](influence.py) found that even forcing the slower
+update everywhere reduced loss to .164946. 853/1,040 timing rotations
+matched or beat the observed score. The independent recount matched.
+
+I inspected the ends of the records after scoring. All seven 061c
+recipient decisions came after its last depth over 30 m, with almost
+flat negative pressure. Suspect a loose tag. Treat these as uncertain
+and refit without this recipient, keeping the other direction. Also
+check every development tag for a trailing 30 s depth range ≤0.25 m
+at issue and refit excluding those windows. This second screen uses
+no future pressure but its threshold was chosen after inspection.
+Repeat the single-crossing challenge on the rescore without 061c as
+recipient. Keep the original scores, the separate field screen and
+the April replay intact.
