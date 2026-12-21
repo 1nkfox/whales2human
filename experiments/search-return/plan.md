@@ -115,3 +115,14 @@ smaller 10 s mark set aligning one-to-one within 3 ms of a common
 lag up to 3 s. On 091 also rerun the fixed comparison moving the
 second tag by ±11.27 s ([#488](https://github.com/DenisSergeevitch/whales2human/pull/488)).
 Neither perturbation resolves the clock.
+
+## After scoring both sets
+
+April worsened from 0.27281730 to 0.27311264 on 1,564 cases, also
+worse under both shifted clocks. The separate implementation recovered
+all 7,842 primary rows. The missed-copy screen flagged 30 development
+intervals and 15 in April. The [wearer inventory](../recipient-sex-plan.md#before-scoring)
+also shows two repeated animals. As diagnostics, refit without the
+possible copies, then separately drop the unverified 061 pair and bar
+training on a known repeat of either test whale. Neither changes the
+decision rule or provides new observations.
