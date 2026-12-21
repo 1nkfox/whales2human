@@ -224,7 +224,7 @@ def nearby(t, line, pairs, withheld, offset):
           t.local[0], t.local[1], int(t.local[2]))
 
 
-def estimate(day, rows, original, details):
+def estimate(day, rows, original, details, audit):
     left, right, offset, disputed, events, ticks = rows
     pairs = links(day, left, right, offset, details)
     fits = {}
@@ -243,6 +243,7 @@ def estimate(day, rows, original, details):
         old = next((k[2] for k in original if k[:2] == (i, t.number)), None)
         if old:
             nearby(t, old, pairs, withheld, offset)
+            audit.append((t, old, t.time+sign*offset))
         for method, model in models.items():
             count, waits = summary.setdefault(method, (Counter(), set()))
             if model is None:
@@ -266,6 +267,8 @@ def estimate(day, rows, original, details):
                 waits.add(i)
                 count["hit"] += t.hit
                 count["outside"] += extrap
+                if method == "linear" and not same:
+                    audit.append((t, r[0], at))
             if details or old or keep:
                 print("case", day, method, i, t.number, len(ref), int(extrap), round(delta),
                       r[0], round(r[1]) if r[1] is not None else "-", int(keep), int(t.hit))
@@ -275,7 +278,8 @@ def estimate(day, rows, original, details):
 
 
 def evaluate(days, original, details):
-    result = {d: estimate(d, rows, original, details) for d, rows in days.items()}
+    audit = []
+    result = {d: estimate(d, rows, original, details, audit) for d, rows in days.items()}
     fields = "supported missing extrap retained lost unknown new waits hit outside".split()
     print("fields", *fields)
     for method in ("linear", "median", "neither"):
@@ -285,12 +289,60 @@ def evaluate(days, original, details):
             row = by_method[method]
             print("score", method, day, *(row[k] for k in fields))
             print("score", method, "omit-"+day, *(total[k]-row[k] for k in fields))
+    return audit
+
+
+def local_times(tags, audit):
+    """Conditional onset-rank correspondence, separate from the strict calibration links."""
+    calls = {r.line: r for rows in tags.values() for r in rows}
+    mate, qualified = {}, {}
+    for rec1, rec2 in [("090a001_5869", "090b001_4418"), ("091a003_15105", "091b002_13101"),
+                       ("091a003_15145", "091b002_13142")]:
+        a, b = [sorted((r for r in calls.values() if r.rec == "sw"+rec),
+                       key=lambda r: (r.times[0], r.line)) for rec in (rec1, rec2)]
+        if not a or len(a) != len(b):
+            print("unequal", rec1, rec2, len(a), len(b))
+            continue
+        different = sum(len(x.times) != len(y.times) for x, y in zip(a, b))
+        same_role = sum(x.focal == y.focal for x, y in zip(a, b))
+        spans = []
+        for k in (0, -1):
+            delays = [y.times[k]-x.times[k] for x, y in zip(a, b)]
+            spans.append(max(delays)-min(delays))
+        ok = not (different or same_role) and max(spans) <= 20*MS
+        print("block", rec1, rec2, len(a), different, same_role, *spans, int(ok))
+        for x, y in zip(a, b):
+            mate[x], mate[y] = y, x
+            qualified[x] = qualified[y] = ok
+
+    for t, line, at in audit:
+        b, a = t.origin, calls[line]
+        k = bisect_right(a.times, at)
+        if b not in mate or a not in mate or mate[b].rec != a.rec or len(mate[a].times) < k:
+            print("unpaired", b.line, t.number, line, k)
+            continue
+        gaps = [distance(r, mate[r]) for r in (b, a)]
+        ages, latest = [], []
+        for origin, source, focal in ((b, mate[a], False), (mate[b], a, True)):
+            when = origin.times[-1]+t.number*Q
+            age = when-source.times[k-1]
+            row, lag, _ = cue(stream(tags[origin.tag], focal), when)
+            ages.append(age)
+            latest.append(int(row == source.line and age == lag))
+        safe = all(Q+6*MS <= age < 2*S-6*MS for age in ages)
+        print("local", b.line, t.number, a.line, k, mate[b].line, mate[a].line, *gaps,
+              *(int(g < 2*MS) for g in gaps), *ages, *latest, int(qualified[b]), int(safe),
+              int(qualified[b] and safe and all(latest)), int(t.hit))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--local", action="store_true", help="Compare the seven ages on each recorder")
     args = parser.parse_args()
-    days, original = baseline(load(args.csv), args.details)
-    evaluate(days, original, args.details)
+    tags = load(args.csv)
+    days, original = baseline(tags, args.details)
+    audit = evaluate(days, original, args.details)
+    if args.local:
+        local_times(tags, audit)
