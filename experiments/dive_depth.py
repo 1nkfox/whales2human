@@ -4,6 +4,9 @@ Implements experiments/dive-depth-plan.md. Needs NumPy and SciPy:
 
     python -I experiments/dive_depth.py "$D" [--test] [--details] [--cases FILE]
 
+The "recovered coda ends" sensitivity (added post hoc after the #428 review)
+is not part of the frozen plan and never feeds the verdict.
+
 D holds S01/, S19A/ and S06/ as listed in experiments/dive-depth.sha256.
 """
 import argparse
@@ -74,6 +77,8 @@ def load_codas(root, hashes):
             focal = {"1.0": 1, "0.0": 0}.get(r["Focal"].strip())
             rows.append(dict(line=line, tag=r["Tag"][2:], n=n, gaps=gaps,
                              start=start, end=end, focal=focal,
+                             all_gaps=[Fraction(r[f"ICI{j}"]) for j in range(1, 41)],
+                             duration=Fraction(r["Duration"]),
                              date=dates.get(r["codaNUM2018"])))
     tagdate = {}
     for t in {r["tag"] for r in rows}:
@@ -82,6 +87,37 @@ def load_codas(root, hashes):
     for r in rows:
         r["tdate"] = tagdate[r["tag"]]
     return rows, tagdate
+
+
+RECOVER_TOL = Fraction(1, 10 ** 12)
+
+
+def recover_ends(rows, mode):
+    """POST HOC sensitivity (not in the frozen plan). Returns a copy of `rows`
+    with some unknown ends filled; known ends are untouched.
+
+    mode "gaps": take the first n-1 strictly positive values of ICI1-ICI40;
+      fill the end only if there are n-1 of them and their sum equals the
+      S19A `Duration` within 1e-12 s. Other rows stay unknown.
+    mode "duration": end = TsTo + Duration for every unknown end.
+    This checks endpoint arithmetic only, not which clicks belong to the coda.
+    """
+    out, filled = [], []
+    for r in rows:
+        r = dict(r)
+        if r["end"] is None:
+            if mode == "duration":
+                r["end"] = r["start"] + r["duration"]
+                filled.append(r["line"])
+            else:
+                pos = [g for g in r["all_gaps"] if g > 0]
+                if len(pos) >= r["n"] - 1:
+                    tot = sum(pos[:r["n"] - 1], Fraction(0))
+                    if abs(tot - r["duration"]) <= RECOVER_TOL:
+                        r["end"] = r["start"] + tot
+                        filled.append(r["line"])
+        out.append(r)
+    return out, filled
 
 
 def flag_duplicates(rows):
@@ -222,7 +258,8 @@ def outcome(d, p):
 
 # ---------------------------------------------------------------- cohort
 
-def build(root, hashes, rows, tagdate, flagged):
+def build(root, hashes, rows, tagdate, flagged, excluded=None):
+    excluded = EXCLUDED if excluded is None else excluded
     by_tag = defaultdict(list)
     for r in rows:
         by_tag[r["tag"]].append(r)
@@ -260,7 +297,7 @@ def build(root, hashes, rows, tagdate, flagged):
                 hist = tr.started(a, Fraction(d["i"]) / fs)
                 n0 = sum(r["focal"] == 0 for r in hist)
                 if n0:
-                    EXCLUDED.append((tagdate[tag], tag, k, reason, n0,
+                    excluded.append((tagdate[tag], tag, k, reason, n0,
                                      sum(r["focal"] == 1 for r in hist)))
     return cases, counts
 
@@ -467,6 +504,20 @@ def self_test():
     pinc = p[:d2["i"] + 500]
     di = find_dives(pinc)
     check("incomplete dive flagged", evaluate(di[1], di[0], pinc, fs, tr, set())[0] == "dive incomplete")
+    # post hoc end recovery: positive gaps must sum to Duration
+    def raw(line, n, vals, dur):
+        allg = [Fraction(v) for v in vals] + [Fraction(0)] * (40 - len(vals))
+        g = allg[:min(n - 1, 40)]
+        return dict(line=line, n=n, gaps=g, all_gaps=allg, start=Fraction(10),
+                    end=None, duration=Fraction(dur))
+    rr = [raw(1, 4, ["0.2", "0", "0.3", "0.1"], "0.6"),      # recoverable
+          raw(2, 4, ["0.2", "0", "0.3", "0.1"], "0.7"),      # sum disagrees
+          raw(3, 5, ["0.2", "0", "0.3", "0.1"], "0.6")]      # too few gaps
+    got, filled = recover_ends(rr, "gaps")
+    check("gap recovery fills only a Duration-consistent row",
+          filled == [1] and got[0]["end"] == Fraction("10.6") and got[1]["end"] is None)
+    got, filled = recover_ends(rr, "duration")
+    check("Duration variant fills every unknown end", filled == [1, 2, 3] and got[2]["end"] == Fraction("10.6"))
     # duplicate flags: both sides
     rows = [dict(line=1, tag="a", n=3, gaps=[Fraction("0.2"), Fraction("0.3")], focal=1, tdate="d"),
             dict(line=2, tag="b", n=3, gaps=[Fraction("0.2015"), Fraction("0.298")], focal=0, tdate="d"),
@@ -576,6 +627,25 @@ def main():
             ("placebo: non-wearer codas after the dive", cases, "placebo")):
         print(f" {title}")
         verdict(cs, DEV_DATES, cue)
+    print("\nPOST HOC SENSITIVITY: recovered coda ends (added after the #428 review; "
+          "not a verdict gate, the frozen rule above stays primary)")
+    for mode, title in (("gaps", "first n-1 strictly positive ICIs, only where their sum equals Duration"),
+                        ("duration", "TsTo + Duration for every unknown end")):
+        rr, filled = recover_ends(rows, mode)
+        acs, _ = build(a.root, hashes, rr, tagdate, flagged, excluded=[])
+        cs = [c for c in acs if not c["blocked_target"]]
+        ndev = sum(c["date"] in DEV_DATES for c in cs)
+        new = sorted((c["date"], c["tag"], c["k"], round(c["t0"], 1), c["n_other"], c["n_own"], round(c["y"], 2))
+                     for c in cs if (c["tag"], c["k"]) not in {(x["tag"], x["k"]) for x in cases})
+        print(f" {title}: {len(filled)} of {sum(r['end'] is None for r in rows)} unknown ends filled; "
+              f"{ndev} development dives")
+        unresolved = sorted(r["line"] for r in rr if r["end"] is None)
+        print(f"  rows still unknown: {', '.join(map(str, unresolved)) or 'none'}")
+        for x in new:
+            print(f"  added dive: date {x[0]} tag {x[1]} k {x[2]} t0 {x[3]} s, "
+                  f"{x[4]} other / {x[5]} own codas, max {x[6]} m")
+        si = verdict(cs, DEV_DATES)
+        print(f"  verdict would {'change to ' + si['verdict'] if si['verdict'] != info['verdict'] else 'stay ' + info['verdict']}")
     print("\nSECONDARY transfer (train all development dates, test later dates; spent)")
     tr = [c for c in cases if c["date"] in DEV_DATES]
     if later:

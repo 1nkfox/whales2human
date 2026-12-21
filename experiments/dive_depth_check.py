@@ -7,6 +7,9 @@ standardised with training means and population standard deviations.
 
     python -I experiments/dive_depth_check.py "$D" [--cases FILE]
 
+Also recomputes the post hoc "recovered coda ends" sensitivity added after
+the #428 review (not a verdict gate).
+
 Needs NumPy and SciPy only to read the MATLAB sensor files.
 """
 import argparse
@@ -66,6 +69,8 @@ def read(root, pin):
             en = st + sum(g, Decimal(0)) if (n <= 40 and min(g, default=1) > 0) else None
             fo = v[ix["Focal"]].strip()
             rows.append(dict(no=no, tag=v[ix["Tag"]][2:], n=n, g=g, st=st, en=en,
+                             g40=[Decimal(v[ix["ICI%d" % j]]) for j in range(1, 41)],
+                             dur=Decimal(v[ix["Duration"]]),
                              fo=1 if fo == "1.0" else (0 if fo == "0.0" else None),
                              cd=date.get(v[ix["codaNUM2018"]])))
     tdate = {}
@@ -90,6 +95,23 @@ def dups(rows, tdate):
                 flag.add(a["no"])
                 flag.add(b["no"])
     return flag
+
+
+def fill_ends(rows, how):
+    """Post hoc: 'gaps' = first n-1 positive ICIs if they sum to Duration
+    (|diff| <= 1e-12 s); 'duration' = TsTo + Duration for every unknown end."""
+    out = []
+    for r in rows:
+        r = dict(r)
+        if r["en"] is None:
+            if how == "duration":
+                r["en"] = r["st"] + r["dur"]
+            else:
+                pos = [x for x in r["g40"] if x > 0][:r["n"] - 1]
+                if len(pos) == r["n"] - 1 and abs(sum(pos, Decimal(0)) - r["dur"]) <= Decimal("1e-12"):
+                    r["en"] = r["st"] + sum(pos, Decimal(0))
+        out.append(r)
+    return out
 
 
 def descents(p):
@@ -217,6 +239,35 @@ def fit_predict(train, test, cols):
     return pred, w
 
 
+def loo(use, dates):
+    res = []
+    coefs = []
+    for d in dates:
+        te = [c for c in use if c["date"] == d]
+        tr = [c for c in use if c["date"] in dates and c["date"] != d]
+        if not te or not tr:
+            continue
+        pb, _ = fit_predict(tr, te, COLS)
+        pf, w = fit_predict(tr, te, COLS + ["cue"])
+        coefs.append((d, w[-1]))
+        for c, x, z in zip(te, pb, pf):
+            c["pb"], c["pf"] = x, z
+            res.append(c)
+    mb = sum((c["y"] - c["pb"]) ** 2 for c in res) / len(res)
+    mf = sum((c["y"] - c["pf"]) ** 2 for c in res) / len(res)
+    return res, coefs, mb, mf
+
+
+def g1_g3(cases):
+    use = [dict(c) for c in cases if not c["blocked"] and c["date"] in DEV]
+    res, _, mb, mf = loo(use, DEV)
+    per = Counter(c["date"] for c in use if c["n_other"] > 0)
+    top = sorted(per, key=lambda d: (-per[d], d))[0]
+    rest = [d for d in DEV if d != top]
+    _, _, mb3, mf3 = loo([dict(c) for c in use if c["date"] != top], rest)
+    return len(use), mb - mf, top, mb3 - mf3
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
@@ -229,25 +280,19 @@ def main():
     print(f"flagged rows {len(flag)}")
     print("reasons:", dict(sorted(reasons.items())), "total", sum(reasons.values()))
     use = [c for c in cases if not c["blocked"]]
-    res = []
-    coefs = []
-    for d in DEV:
-        te = [c for c in use if c["date"] == d]
-        tr = [c for c in use if c["date"] in DEV and c["date"] != d]
-        if not te:
-            continue
-        pb, _ = fit_predict(tr, te, COLS)
-        pf, w = fit_predict(tr, te, COLS + ["cue"])
-        coefs.append((d, w[-1]))
-        for c, x, z in zip(te, pb, pf):
-            c["pb"], c["pf"] = x, z
-            res.append(c)
-    mb = sum((c["y"] - c["pb"]) ** 2 for c in res) / len(res)
-    mf = sum((c["y"] - c["pf"]) ** 2 for c in res) / len(res)
+    res, coefs, mb, mf = loo(use, DEV)
     cr = [c["y"] - c["pb"] for c in res if c["n_other"] > 0]
     print(f"development held-out: n {len(res)}, MSE base {mb:.6f}, cue {mf:.6f}, gain {mb - mf:+.6f}")
     print(f"cue dives {len(cr)}, mean baseline residual {sum(cr) / len(cr):+.6f}")
     print("cue coefficients:", ", ".join(f"{d} {w:+.6f}" for d, w in coefs))
+    print("post hoc recovered coda ends (not a verdict gate):")
+    for how in ("gaps", "duration"):
+        rr = fill_ends(rows, how)
+        cs, rs = cohort(a.root, pin, rr, tdate, flag)
+        n, g1, top, g3 = g1_g3(cs)
+        left = sorted(r["no"] for r in rr if r["en"] is None)
+        print(f"  {how}: still unknown {left}; development dives {n}; G1 gain {g1:+.6f}; "
+              f"G3 without {top} {g3:+.6f}")
     if a.cases:
         with a.cases.open("w") as f:
             f.write("tag\tk\tdate\tn_other\tn_own\tprev_max\tprev_dur\tsurf_min\tdescent\ty\tblocked\tpb\tpf\n")

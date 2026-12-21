@@ -26,7 +26,7 @@ The 21 tags with an S06 sensor file had 152 candidate descents past 100 m. Tag 1
 | sensor glitch (non-finite, a jump of more than 10 m per sample, or deeper than 2,000 m) | 9 |
 | dive incomplete | 1 |
 | no previous dive | 14 |
-| coda end unknown (row with more than 40 clicks in the interval) | 4 |
+| coda end unknown (a row in the interval with more than 40 clicks or a zero stored gap) | 4 |
 | duplicate in history | 10 |
 | duplicate in target | 4 |
 | **retained** | **95** |
@@ -34,7 +34,7 @@ The 21 tags with an S06 sensor file had 152 candidate descents past 100 m. Tag 1
 
 **Cross-view duplicates.** 457 S19A rows are flagged: a wearer coda with the same click count and every gap within 2 ms on another tag of the same date, flagged on both tags. The flags removed **14 dives**: 10 whose surface interval contained a flagged row and 4 with a flagged row during the dive. The second check looks past t0. The maintainer's duplicate rule requires it, and a sensitivity run without it is reported below.
 
-Most coda-rich surface intervals were lost for structural reasons. `--details` lists all 28 excluded dives whose interval holds annotated non-wearer codas. Eleven are the first interval after tagging, which has no previous dive (for example 078a with 112 codas, 085a with 126, 119a with 36). Four contain a row of more than 40 clicks whose end is unknown (061b with 149 and 21, 085a with 57, 106b with 33). Ten are on the 2015-03-31 and 2015-04-01 paired tags and are blocked as duplicates. Three have sensor glitches. The checks for sensor glitches and incomplete dives also read samples after t0. They decide whether the outcome can be measured, not which dives get a cue.
+Most coda-rich surface intervals were lost for structural reasons. `--details` lists all 28 excluded dives whose interval holds annotated non-wearer codas. Eleven are the first interval after tagging, which has no previous dive (for example 078a with 112 codas, 085a with 126, 119a with 36). Four contain a row whose end the frozen rule cannot compute (061b with 149 and 21, 085a with 57, 106b with 33). One row has 54 clicks (S19A line 396). The others have a zero among their first n − 1 stored gaps (lines 110, 465, 555, 1802 and 3368). A post hoc check of these ends is [below](#post-hoc-recovered-coda-ends). Ten are on the 2015-03-31 and 2015-04-01 paired tags and are blocked as duplicates. Three have sensor glitches. The checks for sensor glitches and incomplete dives also read samples after t0. They decide whether the outcome can be measured, not which dives get a cue.
 
 | Development date | Retained dives | After ≥ 1 annotated non-wearer coda | Median depth, cue dives | Median depth, others | Tags |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -83,9 +83,21 @@ The largest counterexample is the dive after the richest bout, 173 non-wearer co
 | Placebo: non-wearer codas after the dive | −2,340.09 | +17.73 m (10) | coefficients positive in 6/7 folds, as for the real cue. This is consistent with a behavioural-state explanation. It does not identify one |
 | Later dates, train on all development dates (spent) | +226.22 | −15.91 m (2) | two cue dives, opposite sign |
 
+## Post hoc: recovered coda ends
+
+This check was added after [@vezmenov](https://github.com/vezmenov)'s review on [#428](https://github.com/DenisSergeevitch/whales2human/pull/428). It is **post hoc**, not in the frozen plan, and not a verdict gate. The frozen rule above stays primary. Of the 14 S19A rows with an unknown end, 11 can be recovered. For those rows, the first n − 1 strictly positive values of `ICI1`–`ICI40` sum to the row's `Duration` within 1e−12 s. Rows 396 (54 clicks), 1637 and 1802 (too few positive gaps) stay unknown. Some recovered gaps are only microseconds long. This checks endpoint arithmetic, not which clicks belong to the coda.
+
+| Variant | Development dives | Cue dives | G1 gain (m²) | Cue-dive residual | G3 without 2015-03-02 (m²) | Verdict under the gates |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Frozen rule (primary) | 63 | 7 | −103.20 | +43.93 m | +1,438.03 | inconclusive |
+| Positive gaps where their sum equals `Duration` | 65 | 9 | **+192.28** | +62.85 m | **−186.13** | inconclusive (G3 fails) |
+| `TsTo + Duration` for every unknown end | 67 | 11 | −81.21 | +43.89 m | −163.36 | inconclusive (G1, G3 fail) |
+
+Recovery admits two dives, both after coda-rich intervals. On 2014-04-16, 106b's dive at t0 = 27,642.5 s followed 33 other / 30 own codas and reached 493.23 m. On 2015-03-02, 061b's dive at t0 = 4,324.6 s followed 21 other / 24 own codas and reached 1,023.71 m. The 061b dive at 15,605.6 s stays blocked by row 396, and 085a's dive at 10,504.8 s stays blocked by row 1802. Filling every end from `Duration` adds those two dives as well (148 / 86 codas, 173.73 m, and 57 / 53 codas, 608.95 m). Under recovery, G1 turns positive and G3 turns negative. Neither variant passes every gate, so **the verdict does not change**. The pooled gain still depends on the 2015-03-02 whale.
+
 ## Independent check
 
-[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 152 dispositions and all 99 retained or target-blocked cases (tag, dive, date, counts, every feature, outcome and both predictions). The largest difference at six printed decimals is 0. Its pooled gain is −103.202292 m², the same as the scorer's.
+[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 152 dispositions and all 99 retained or target-blocked cases (tag, dive, date, counts, every feature, outcome and both predictions). The largest difference at six printed decimals is 0. Its pooled gain is −103.202292 m², the same as the scorer's. It also recomputes the post hoc recovered-end variants with its own `Decimal` arithmetic (G1 +192.276957 and G3 −186.128261 m² on 65 dives; G1 −81.207992 and G3 −163.359022 m² on 67).
 
 ## What this cannot show
 
