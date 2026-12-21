@@ -73,3 +73,15 @@ screens. Flag similar signed cross-delays (within 5 ms). Thin by
 retaining earliest issues with no reused time through the horizon.
 Shuffle lags 999 times, counting scored cues. Keep early and later
 runs separate. All mark times are integer 48 kHz ticks.
+
+## Before later measurements
+
+Frozen 9ea92719 gave 139 early cue issues, 116 scores and 15 wins.
+Mean gain −24.904 ms. Just one day above ten. Shuffles median 32,
+95th percentile 43. The recurrent delays merit testing on separate
+days despite the timing loss. Keep the primary unchanged. The two
+early B-like marks between B2 and issue motivate reporting the cue
+score after omitting such histories. Also require both A and B gaps
+to agree within 20% of B as a diagnostic against skipped multiples,
+and calculate the best single multiplier from 1 through 1.1 with
+hindsight. Keep these out of the decision.
