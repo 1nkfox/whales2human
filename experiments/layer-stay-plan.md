@@ -138,3 +138,21 @@ per pair. Also check each ±20 s shift on 255d alone in both roles,
 leaving training clocks fixed. This separates a shift on one instrument
 from the original perturbation that moved every caller and refitted
 the models. Neither diagnostic changes the verdict.
+
+### Episode weighting after inspecting the ascent
+
+Exploratory follow-up to [the pair scores](https://github.com/storozhukkk/whales2human/commit/5b7f196ccb88ee379b701e0d32e238f94dac95e9).
+I have seen the b/d time course and its change of sign with equal
+run weights. A shared ascent could put several forecasts in range
+during a single pause. Reconstruct the lead-in, the marked minutes
+on d and the reused checks for b rows 42006–42008. Compare removing
+these rows with giving just this run a single forecast's weight.
+
+Apply the same run definition as in the omissions to **both** extra
+pairs separately. An episode is a maximal run of eligible boundaries
+60 s apart on the same recipient within a pair. Keep singletons.
+Average each model's log losses within each run, then average runs
+equally. Also show the first and last forecast per run separately.
+Keep the original fits, eligibility, outcomes and decisions fixed.
+A sign reversal weakens the case for a reliable benefit. The episodes
+can share a dive and do not increase the number of independent dates.
