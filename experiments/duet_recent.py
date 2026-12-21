@@ -1,8 +1,8 @@
 """T-785. Same or different whale within one year, Dickson (2020)."""
 import argparse
 import hashlib
-from collections import defaultdict
-from itertools import permutations
+from collections import Counter, defaultdict
+from itertools import permutations, product
 from math import ceil, floor
 from pathlib import Path
 from statistics import fmean
@@ -25,14 +25,16 @@ class Visit(NamedTuple):
         return f"{self.name}.{self.number}"
 
 
-def read_panels(page):
+def read_panels(page, tables):
     # Each panel has its own axes. Ticks 0-20 years and 13.5-16 m.
     letters = [w["text"] for w in page.extract_words() if w["text"] in IDS]
     assert letters == IDS
     xaxes = [s for s in page.lines if s["width"] > 140]
     yaxes = [s for s in page.lines if s["height"] > 100]
     circles = [s for s in page.curves if len(s["pts"]) == 5 and 2.6 < s["width"] < 2.7]
-    histories = {}
+    rows = {s[0]: s for table in tables for line in table.extract_text().splitlines()
+            if len(s := line.split()) >= 7 and s[0] in IDS}
+    histories, marks = {}, {}
     n = 0
     for w, xaxis, yaxis in zip(IDS, xaxes, yaxes, strict=True):
         by_time = defaultdict(list)
@@ -49,10 +51,18 @@ def read_panels(page):
                for i, (t, values) in enumerate(sorted(by_time.items()), 1)]
         assert seq[0].t == 0
         histories[w] = seq
+        marks.update({v: [round(y) for y in by_time[v.t]] for v in seq})
+        # Table 4.1 lists endpoints, not necessarily the seasonal means.
+        _, count, years, first, last = rows[w][:5]
+        errors = [min(abs(y-round(float(value)*1000)) for y in marks[v])
+                  for v, value in [(seq[0], first), (seq[-1], last)]]
+        assert max(errors) <= 6
+        print("table", w, "n", count, "years table/plot", years, seq[-1].t/100,
+              "nearest endpoint differences us", *errors)
         print(w, "marks", sum(map(len, by_time.values())), "periods", len(seq),
               "largest within-period range us", round(max(max(g)-min(g) for g in by_time.values())))
     assert n == len(circles) == 162
-    return histories
+    return histories, marks
 
 
 def calendar(page, histories, allowance):
@@ -214,14 +224,101 @@ def report(trials, origins, old, details=False):
     check_limits(trials)
 
 
+def distance(v, q):
+    return abs(v.ipi-q.ipi)
+
+
+def challenges(trials):
+    close = defaultdict(list)
+    margins = []
+    for q, refs in trials:
+        near = min(distance(r, refs[0]) for r in refs[1:]) <= LIMIT
+        close[near].append((q, refs))
+        margins.append(min(distance(q, r) for r in refs[1:])-distance(q, refs[0]))
+    for near, rows in close.items():
+        print("close competitor", near, len(rows), fmt(rates(rows)))
+    # Two distances can each change by up to 20 us.
+    print("nearest guaranteed, possible", sum(x > 40 for x in margins),
+          sum(x >= -40 for x in margins))
+    # A unique hit needs the own gap <= cutoff < every other gap.
+    for e in (0, 20):
+        spans = [(max(0, distance(q, refs[0])-e), min(distance(q, r) for r in refs[1:])+e)
+                 for q, refs in trials]
+        print("max unique, gap allowance", e,
+              max(sum(lo <= cut < hi for lo, hi in spans) for cut, _ in spans))
+
+
+def multiple_measurements(trials, marks):
+    for variant in ("one query recording", "collapse equal marks"):
+        decisions = []
+        for q, refs in trials:
+            if variant.startswith("one"):
+                decisions.append(average(scores(q._replace(ipi=y), refs) for y in marks[q]))
+            else:
+                new, *others = [v._replace(ipi=fmean(set(marks[v]))) for v in [q, *refs]]
+                decisions.append(scores(new, others))
+        print(variant, fmt(average(decisions)))
+
+
+def choose(query, refs):
+    accepted = sorted((distance(r, query), r) for r in refs if distance(r, query) <= LIMIT)
+    winner = None
+    if accepted and (len(accepted) == 1 or accepted[0][0] < accepted[1][0]):
+        winner = accepted[0][1].name
+    return winner, winner if len(accepted) == 1 else None
+
+
+def open_test(histories, origins, trials, details, blind=False):
+    # Independent of the query pulse. Use dates only. Observations from
+    # the same ID share the time origin, so compare elapsed times directly.
+    visits = [v for w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
+    counts = Counter()
+    audited = {}
+    most_recent = []
+    blind_scores, missing = [], []
+    for q in visits:
+        u, v = windows(q, origins)
+        previous = {}
+        for r in visits:
+            a, b = windows(r, origins)
+            eligible = b < u and v-a <= 1
+            if not blind and q.name == r.name:
+                eligible = 0 < q.t-r.t <= 100
+            if eligible:
+                previous[r.name] = r  # ascending time per name
+        names = list(previous)
+        present = q.name in names
+        if blind and not present and any(r.name == q.name and 0 < q.t-r.t <= 100 for r in visits):
+            missing.append(q.label())
+        refs = list(previous.values())
+        winners = choose(q, refs)
+        counts[present, min(2, len(refs)), *("skip" if s is None else "ok" if s == q.name else "error"
+                                             for s in winners)] += 1
+        if details:
+            print("open", q.label(), "present", present, "nearest and unique", *winners,
+                  *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
+        if present and len(refs) > 1:
+            blind_scores.append((q, [previous[q.name]]+[r for r in refs if r.name != q.name]))
+            audited[q] = set(refs)
+            dates = [sum(windows(r, origins)) for r in refs]
+            most_recent.append((dates[names.index(q.name)] == max(dates))/dates.count(max(dates)))
+    if blind:
+        print("independent date errors, lost", missing, "retained multi", len(blind_scores), fmt(rates(blind_scores)))
+    else:
+        assert audited == {q: set(refs) for q, refs in trials}
+    print("most recent name credit", sum(most_recent), "/", len(most_recent))
+    for keys, n in sorted(counts.items()):
+        print("present, candidates (2=2+), nearest, unique, count", *keys, n)
+
+
 def main(folder, details):
     path = folder/"dickson2020.pdf"
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != SHA:
             raise ValueError("Unexpected edition of Dickson (2020)")
-    with pdfplumber.open(path, pages=[61, 63]) as pdf:
-        graph, timeline = pdf.pages
-        histories = read_panels(graph)
+    with pdfplumber.open(path, pages=[58, 59, 61, 63]) as pdf:
+        *tables, graph, timeline = pdf.pages
+        histories, marks = read_panels(graph, tables)
         for allowance in (.10, .05, .20):
             origins = calendar(timeline, histories, allowance)
             old = {w: max((v for v in histories[w] if windows(v, origins)[1] < 2014),
@@ -231,6 +328,15 @@ def main(folder, details):
                 print("recent library" if library else "time matched")
                 trials = cases(histories, origins, library)
                 report(trials, origins, old, details)
+                if allowance == .10:
+                    challenges(trials)
+                    multiple_measurements(trials, marks)
+                    reduced = {w: o for w, o in origins.items() if w not in ("HL160", "HL250")}
+                    subset = cases(histories, reduced, library)
+                    print("omit discrepant IDs, coverage only", len(subset), fmt(rates(subset)))
+                    if library:
+                        for blind in (False, True):
+                            open_test(histories, origins, trials, details, blind)
 
 
 if __name__ == "__main__":

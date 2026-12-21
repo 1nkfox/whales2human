@@ -649,3 +649,12 @@ sample relative to this paper's earlier results.
    the second population. If timing, counts or labels are unresolved,
    state which comparisons are unsupported. No inference about codas
    or another whale's movement from either series.
+
+As a stricter check, the published time axes are per whale.
+Within-whale differences cancel any error in the date origin.
+Across whales they do not. That asymmetry might favor finding the
+true name in the library. Also require the full date intervals to
+qualify even when the candidate is the same whale, never using
+identity to narrow a date difference. Retain true elapsed time
+only to define whether a short return actually happened. Count
+any genuine return thus screened out as a loss of coverage.
