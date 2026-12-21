@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Ship noise and two callers
+
+[Plan](ship-noise-plan.md) · [analysis](ship_noise.py) · [result](../theories/current/ship-noise.md).
+Exploratory. Set D outside this checkout. Standard library only, Python 3.11
+or newer. The script checks the hashes of [S19A](../SOURCES.md#s19a-retagged-deployment)
+and the [S82R](../SOURCES.md#s82r-recording-identifiers) noise table.
+
+```sh
+mkdir -p "$D/retagged" "$D/S82R"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/codasp_w_urn.csv -o "$D/S82R/codasp_w_urn.csv"
+python3 -I experiments/ship_noise.py "$D/retagged/codas.csv" "$D/S82R/codasp_w_urn.csv" --details
+```
+
+Expect 3,933 rows, 1,369 joined, 1,338 labelled. Quiet 49 bouts and 1,174
+pairs with 336 overlaps vs 242.9 expected and 176 turns vs 337.0. Noise 26
+bouts and 379 pairs with 86 vs 66.7 and 64 vs 91.4. `D_overlap` −0.0284
+with tail 0.1616, `D_turn` +0.0647 with tail 0.1196, verdict inconclusive.
+Details list each scored bout with tag, REC, start, label and counts. The
+five sensitivity blocks follow. No manual steps.
