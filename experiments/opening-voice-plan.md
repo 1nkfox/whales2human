@@ -63,3 +63,40 @@ independent encounters. Independently remeasure the four key contrasts.
 
 Run python3 -I experiments/opening_voice.py S04_directory using the
 environment for opening_end.py. Keep raw recordings outside the tree.
+
+## Follow-up after the primary comparison
+
+The primary rule was silent on all 11 single credits. In the quartet,
+receiver a gave H2/Q 0.945 and receiver b gave H1/R 0.892. This suggests
+an alternative b,a,a,b order, but the proposed pairs also share click
+counts. Near-full-scale peaks affect every Q click on a. This is post hoc
+and exploratory on one day. Keep the primary results unchanged.
+
+Test a different premise. If an attached source makes a distinctive,
+repeatable waveform at its own recorder, it should recur there in OTHER
+clips without needing any reference labels. Search S04 a2 and a3 for a,
+b26 for b, the files outside both linked windows. Use all series with
+>=3 usable clicks by the original screen. Exclude possible duplicate
+series (same count and gaps within 2 ms of a paired-window series).
+Use the third highest call similarity per recorder to require three
+examples. Call a side only at >=0.70 with >=0.10 advantage over the
+other. Print both scores and abstentions on all 22 links. Score against
+the eleven single credits only after raw predictions. Require >=8 right,
+none wrong, neither of the two unclaimed links assigned, and <=5% of
+the same window-stratified label permutations at least as good on net
+correct. Challenge with reference calls of different counts only, and
+with all near-full-scale snippets removed. Compare a simple higher raw
+peak vote on the same calls, with ties abstaining. Different gains,
+orientation and common sounds can fool either method. Test H1,H2,Q,R
+against b,b,a,b and b,a,a,b, including dropped marks. Without stable
+four-call results, controls and an external identity check, do not
+override the existing exclusions.
+
+Independently recount the original four margins from raw samples using
+a second correlation implementation. As a timing challenge, predict each
+click's center on a recorder from its time on the other plus the median
+offset of the remaining clicks of that call, then repeat peak selection.
+Check whether the same peaks are chosen. This tests matching, not direct
+arrival. Print peak and support counts by file, including the references
+that left one window without both classes. Run opening_voice_refs.py and
+opening_voice_check.py with the same S04 directory.
