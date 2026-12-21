@@ -130,6 +130,27 @@ def calculate(train, test):
     return rebuilt
 
 
+def verify_bound(predicted, catalog):
+    """Check the within-REC result using residuals from the independent fits."""
+    rec = {i: mark["REC"] for i, mark in catalog}
+    sample = [(*row, rec[i]) for i, row in predicted.items()]
+    by_day, base, plus = [], [], []
+    for tag in dict.fromkeys(r[0] for r in sample):
+        day = [r for r in sample if r[0] == tag]
+        residual = np.array([r[5]-r[6] for r in day])
+        sign = np.array([r[2] for r in day])
+        centered = residual.copy()
+        for key in {r[-1] for r in day}:
+            mask = np.array([r[-1] == key for r in day])
+            centered[mask] -= residual[mask].mean()
+        by_day.append(.1*np.mean(sign*centered))
+        if min(sign) < max(sign):
+            base.append(np.mean(residual**2))
+            plus.append(np.mean((residual-.05*sign)**2))
+    print("independent rotation excess", np.mean(by_day),
+          "mixed-date losses", np.mean(base), np.mean(plus))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("root", type=Path)
@@ -160,6 +181,8 @@ def main():
         predicted = {}
         for tag, rows in daily.items():
             predicted.update(calculate([r for r in train if r[0] != tag], rows))
+        verify_bound(predicted, catalog)
+        n_aligned = len(centered)
         for line in transcript.read_text(encoding="utf-8-sig").splitlines():
             fields = line.split()
             if fields[0].isdigit():
@@ -172,7 +195,7 @@ def main():
         if predicted or centered:
             raise ValueError("Missing forecasts in transcript")
         print("verified", transcript.name, "primary", sum(map(len, daily.values())),
-              "and all onset-aligned net votes")
+              "aligned", n_aligned)
 
 
 if __name__ == "__main__":
