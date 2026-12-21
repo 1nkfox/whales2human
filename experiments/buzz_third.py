@@ -63,7 +63,7 @@ def run(folder):
     train = turns(level.load(early, False), level.TRAIN)
     tracks = level.load(late, True, PAIRS)
     data = rdata.read_rda(late)
-    masks = data["fitBool_baseline"].fillna(False).to_numpy(dtype=bool).ravel()
+    masks = pd.Series(data["fitBool_baseline"]).fillna(False).to_numpy(dtype=bool).ravel()
     flags = data["mtab"].BUZZ_pres.to_numpy(dtype=float, na_value=np.nan)
     d_rows = tracks[D][4]
     baseline = d_rows[masks[d_rows-1]]
