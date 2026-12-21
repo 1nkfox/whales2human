@@ -103,6 +103,24 @@ def tally(rows):
     return np.array([n, yes, n-yes, int(n >= 10 and min(yes, n-yes) >= 3)])
 
 
+def motion(tracks, offsets, rows, end=0, cutoff=3, detail=False):
+    def at(tag, when):
+        hz, p = tracks[tag]
+        return p[int((when-offsets[tag])*hz+1e-8)]
+
+    kept = []
+    for a, b, t, y in rows:
+        sign = 1 if at(b, t) > at(a, t-60) else -1
+        travel = sign * (at(b, t+end) - at(b, t+end-15))
+        if not np.isfinite(travel):
+            raise ValueError('Missing prior motion')
+        if travel < cutoff:
+            kept.append((a, b, t, y))
+        elif detail:
+            print('outward', a, b, t, 'retreat', y)
+    return tally(kept)
+
+
 def recount(t, depth):
     # Reuse the frozen selector with a finite placeholder for coverage only.
     # No marks, features or scores from this cross-check leave the function.
@@ -119,7 +137,7 @@ def recount(t, depth):
 
 
 def audit(folder, output):
-    totals, labels = [], Counter()
+    totals, labels, sensitivity = [], Counter(), defaultdict(list)
     print('Counts are cases, retreats, other, days potentially balanced')
     for a, b, delta, anchors in clocks(folder):
         tracks = {tag: track(folder, tag) for tag in (a, b)}
@@ -132,21 +150,34 @@ def audit(folder, output):
             for tag, minutes in [(src, range(-5, -1)), (dst, range(-3, 0))]:
                 for k in minutes:
                     labels[tag, time + k*60 - offsets[tag]] += 1
-        variants = np.array([tally(list(windows(*grid(tracks, {a: 0, b: delta+shift}, phase))))
-                             for shift in (0, -1, 1) for phase in range(60)])
+        variants = []
+        for shift in (0, -1, 1):
+            adjusted = {a: 0, b: delta+shift}
+            for phase in range(60):
+                group = list(windows(*grid(tracks, adjusted, phase)))
+                variants.append([tally(group), motion(tracks, adjusted, group)])
+        variants = np.array(variants)
         inside = tally(list(windows(*grid(tracks, offsets, limits=anchors))))
         print(a, b, 'nominal', tally(rows), 'anchored', inside, 'min / max',
-              variants.min(0), variants.max(0), 'balanced grids', variants[:, 3].sum())
+              variants[:, 0].min(0), variants[:, 0].max(0), 'balanced grids', variants[:, 0, 3].sum())
+        for end, cutoff in [(0, 3), (-120, 3), (-3, 3), (0, 5)]:
+            remaining = motion(tracks, offsets, rows, end, cutoff, detail=(end, cutoff) == (0, 3))
+            print('retained', end, cutoff, remaining)
+            sensitivity[end, cutoff].append(remaining)
         totals.append(variants)
     counts = np.sum(totals, axis=0)
-    print('common grids', counts[0], counts.min(0), counts.max(0))
-    print('separate grids upper bounds', np.max(totals, axis=1).sum(0))
+    for i, label in enumerate(['full', 'below 3 m']):
+        print(label, 'common grids', counts[0, i], counts[:, i].min(0), counts[:, i].max(0))
+        possible = np.all(counts[:, i] >= [120, 20, 20, 3], axis=1)
+        print('grids meeting necessary counts', possible.sum(), '/', len(possible))
+    for key, values in sensitivity.items():
+        print('total retained', key, np.sum(values, axis=0))
     print('labels, unique and requested', len(labels), sum(labels.values()))
     with output.open('w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['tag', 'file_second_start_inclusive', 'duration_s', 'uses'])
+        w.writerow(['tag', 'file_second_start_inclusive', 'duration_s', 'uses', 'buzz_start'])
         for (tag, start), count in sorted(labels.items()):
-            w.writerow([tag, f'{start:.6f}', 60, count])
+            w.writerow([tag, f'{start:.6f}', 60, count, ''])
 
 
 if __name__ == '__main__':
