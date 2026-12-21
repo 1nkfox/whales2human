@@ -279,6 +279,20 @@ count differs, likely through eligibility details). Outside `sw061b`
 there are too few delays of either kind to show that the effect is
 specific to other whales' codas.
 
+**The dominant dive has one control, and it is not clean.** During a
+calling episode almost every grid moment is within 10 s of a coda, so
+the `sw061b` dive that holds 15 cues and 6 delays has a single retained
+control, at 16,150 s. It was delayed, and coda line 741 started at
+16,151.14 s, inside its outcome window (forecast stroke 16,151.30 s,
+deadline 16,154.05 s). The plan screens the look-ahead window only for
+cross-view duplicates, so this control is retained under the plan, but
+it is not a no-coda baseline. Across development, 18 of 12,890 controls
+(2 delayed) have an annotated coda starting in (t, F + P/2]. Dropping
+them (post hoc) gives MH +0.093 (plan +0.093), mean gain +0.000119
+(+0.0000687), 3/6 dates positive, and a dominant-date refit of
+−0.0000311 with all fold coefficients positive. The majority-of-dates and
+dominant-date gates still fail.
+
 ## What this cannot show
 
 - **Clock alignment.** Sound times (S19A `TsTo`) and sensor samples were
