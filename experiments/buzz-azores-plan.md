@@ -177,3 +177,34 @@ reconstruct its recording origin, omitted empty btab rows lacking
 both tag and time, and joined on epoch seconds. Enumerating each
 positive against negatives as in [the verifier](buzz_bins_check.py)
 reproduced the three sets of flags, positive rows and nine losses.
+
+## Can similar depth rescue the reversal forecast?
+
+Exploratory, all 621 labels and baseline scores known. I read
+[@gulldan's #442](https://github.com/DenisSergeevitch/whales2human/pull/442)
+about B's next buzz in 2019. Adapt its vertical gap and challenge
+to the 2005 and 2017 retreat forecasts. I have not measured the
+midpoint gaps or scored this update on retreats.
+
+Keep the 621 decisions, selected A minute, observed outcomes,
+held-out logits, expected flags, log loss and weights fixed. Use
+linear interpolation on the endpoints bounding the midpoint of A's
+selected minute on each tag. Both intervals must be entirely in
+the histories. This is a depth proxy, never a distance measurement
+or a way to supply an outcome. Multiply the existing log odds update
+by 100/(100+d) where d is the absolute depth difference in metres.
+Check both endpoints of the A minute too, and B with zero starts in
+the previous three minutes. Compare with both histories, B alone
+and the unscaled update. Keep the earlier .01 margin, date omission
+and 1,999 rotation criteria. Score all three dates separately.
+
+Try to rule out every nonincreasing multiplier between 0 and 1
+on these fixed logits. By convexity, at each gap the gain is bounded
+above by the negative derivative at zero times the multiplier.
+The weighted sum is at most the best cumulative gain over a prefix
+of sorted gaps, including the empty prefix, because every allowed
+multiplier is a mixture of such steps. Check by direct enumeration.
+Compare this ceiling to the margin and to the saving needed to beat
+B alone. This cannot rule out other models, stronger adjustments or
+effects of actual proximity. Record failed versions and stop if even
+this hindsight bound misses the target.
