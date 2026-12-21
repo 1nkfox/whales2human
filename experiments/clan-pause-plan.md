@@ -1,0 +1,116 @@
+# Does the fourth click predict quieter movement in another whale?
+
+@Waland2 with OpenAI Codex · exploratory · plan before scoring
+
+A fourth click can make an ambiguous opening sound more like the local
+clan's dialect. I predict **less movement on the recipient's tag two to
+four seconds later** when it does. A rival is that a shared activity
+already explains both the opening and the movement. The same gaps
+might also matter regardless of the local repertoire.
+
+This follows [entry and movement](../theories/current/entry-motion.md),
+[clan and depth](../theories/failed/clan-depth.md) and
+[next speaker](../theories/failed/local-turn.md). [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+and [#931](https://github.com/DenisSergeevitch/whales2human/pull/931)
+motivated the delay. Here the cue is the **change** in support for one
+clan relative to another. I have seen published results on these same
+dates, file headers, clan counts and earlier assignment audits. I have
+not scored this rule. No independent replication is possible here.
+
+## Fixed reference
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) keys 1–4930 (2005–12),
+at least four clicks, first three intervals ≥15 ms. For two and then
+three gaps compute the similarity to each historical opening as
+`exp(−sum(log(gap / reference_gap)^2) / (2 × 0.20²))`.
+Average within unit-date, then equally over dates within unit, then
+equally across units in each clan. Define p as the local clan's share
+of the two mean similarities, adding 0.0001 to each before division.
+This is a bounded resemblance score, not a probability of membership.
+The cue x = p at click four minus p at click three. Reverse the local
+clan on the EC2 recording. Context is assumed known before the call,
+following [T-366](../theories/failed/local-turn.md). The labels
+themselves depend on repertoires.
+
+First omit each historical unit and all its dates from its reference.
+Check whether the fourth click reduces the mean square of 1 − p in
+each clan, weighting units and their dates equally. Failure prevents
+a dialect interpretation. Still run the movement test.
+
+## Who and when
+
+Use the [S19A](../SOURCES.md#s19a-retagged-deployment) table on the
+[S06](../SOURCES.md#s06-depth-and-posture) v2 file clock. Development
+EC1 views 106a, 114b, 119b, 061b, 078a, 085a, 090b. Hold out each
+date completely for fitting. Freeze after development, then score once
+from all development dates on two separate checks.
+
+- Later EC1 views 091b, 097a, 100b, 115b, 133b, 134a. All six
+  [spent dates](README.md#which-recordings-count) are fixed replays,
+  never used to select settings.
+- EC2 view 103a, 12 April 2016. One date cannot show a clan difference.
+
+Check the S01 catalogue links. Use S19A start times, including on
+12 May. Restore the split 061b sections from S01 as in T-366.
+Take each nonwearer A (Focal 0, Whale >1) in order of fourth arrival
+on wearer B's tag. No ending or subsequent call required. In each
+recording require valid roles and three gaps ≥15 ms, no competing
+start from A1 through A4, no other marked click within 2 ms of
+a cue click by A4, no earlier matching opening within one second
+(all three gaps within 2 ms) and no B mark in the last 0.5 s.
+Block uncertain credits in 12 s of previous activity including B
+marked focal on two simultaneous tags in either table (equal count
+≥4, all gaps within 2 ms). Labels and credit screens are retrospective.
+A is a local role. A separation at the recorder cannot prove direct
+paths, identity or hearing. Unmarked intervals are unknown.
+
+Use the last sensor sample at or before A4 for history. Require valid
+acceleration, pressure and pitch from 12 s before through follow-up,
+stopping 30 s before W02 release flags where known. Require at least
+four seconds between retained cues on the recorder. Starting two
+seconds after the first sample at or after A4, measure two seconds of
+successive three-axis acceleration differences. Outcome y is the
+natural log of sampling rate times RMS vector length (floor the
+product at 0.000001). This can reflect rotation or vibration too.
+
+## Test and retirement
+
+Fit a history ridge model H with unpenalized intercept on other dates.
+Minimize date-average squared error plus 0.1 times squared slopes,
+standardizing predictors with the same training weights. Use activity
+as defined for y over the last 0–2, 2–4, 4–6 and 6–12 s, current
+depth and pitch, changes over 2 and 6 s, counts and ages of most
+recent marked starts of each role class in 12 s (exclude A, cap at
+12 s), three log gaps, their total span and p at click three.
+
+Forecast H − log(1.25) x. A shift of +0.5 predicts about 11% less
+activity. The size is a test choice. Compare H, repeating the last
+two seconds, and reversing x. Score mean squared log error within
+each date, then equally over dates. Give all wins, ties and losses.
+
+- Require ≥40 windows on ≥4 dates per EC1 panel. With that support
+  a nonpositive saving against H in either retires the update.
+  A candidate needs ≥1% error reduction, a majority of dates,
+  improvement over both rivals and a positive saving after dropping
+  any date in each panel. EC2 needs ≥10 windows and positive saving
+  to support transfer. Insufficient support or mixed positives
+  leave the relevant test inconclusive.
+- Compare with cyclic shifts of x within recording (999 draws,
+  seed 8101, add-one upper tail ≤.05 in each EC1 panel for a
+  candidate). Check the exact shift mean, date deletions, a 95%
+  resampling interval over date scores and the best possible gain
+  for any common nonnegative strength with H fixed.
+- Check for quieter movement already underway by restricting to
+  cases whose last two seconds were at least as active as the
+  previous two. Also omit 12.5 Hz tags, shifts in credit or clock
+  permitting. Recheck the largest day by removing it from fitting.
+  Challenge a gain with alternative groupings of historical units.
+  No refitting on the later panels.
+
+From the checkout run `python -I experiments/clan_pause.py D` for
+development and add `--all --details` for the frozen replay including
+exclusions and misses by S19A CSV line. D holds the two S01 tables,
+retag.csv and S06 files as in [the manifests](inputs.sha256) and
+[recipient pace](recipient-pace.sha256). Independently reconstruct
+the decisive counts and losses from the pinned inputs. Keep raw data
+and event tables out of git.
