@@ -5,6 +5,7 @@ import csv
 import hashlib
 import re
 import runpy
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -111,6 +112,8 @@ def summarize(rows, changes, threshold):
     group = np.array([r["group"] for r in rows])
     p = np.array([[float(r[k]) for k in ("p", "updated_p")] for r in rows])
     loss = -np.log(np.where(y[:, None], p, 1 - p))
+    if not any(np.isfinite(changes)):
+        return
     for label, region in [("missing", np.isnan(changes)), ("early", changes >= threshold),
                           ("remaining", changes < threshold)]:
         counts = []
@@ -126,6 +129,47 @@ def summarize(rows, changes, threshold):
             print(f"remaining {len(scores)} groups equally weighted", np.mean(scores, axis=0))
 
 
+def coverage(rows, zoom):
+    strata = defaultdict(list)
+    groups = defaultdict(list)
+    for i, r in enumerate(rows):
+        strata[r["group"], r["caller"], r["recipient"], int(r["tick"]) // 36000,
+               r["side"]].append(i)
+        groups[r["group"]].append(i)
+    for ids in strata.values():
+        if all(len({rows[i][k] for i in ids}) == 2 for k in ("mark", "retreat")):
+            print("mixed marks and outcomes (A row, prior B change)",
+                  [(rows[i]["cue_row"], round(float(zoom[i]), 2)) for i in ids])
+
+    # For a fixed number of retained unknowns, the extrema are achieved
+    # by retaining the smallest or largest individual savings in that group.
+    bounds = []
+    for group, ids in groups.items():
+        keep = [float(rows[i]["saved"]) for i in ids if zoom[i] < 3]
+        unknown = sorted(float(rows[i]["saved"]) for i in ids if np.isnan(zoom[i]))
+        if not keep:
+            raise ValueError(f"No known remaining cases in {group}")
+        means = [np.mean(keep + order[:k]) for order in (unknown, unknown[::-1])
+                 for k in range(len(unknown) + 1)]
+        bounds.append((min(means), max(means)))
+        print(f"{group} known remaining gain {np.mean(keep):+.9f}, unknown {len(unknown)}")
+    print("gain bounds over missing classifications", np.mean(bounds, axis=0))
+
+
+def sensitivities(rows, label, plots, dense):
+    checks = []
+    primary = np.array([movement(plots, r, dense=dense) for r in rows])
+    for shift, threshold in [(0, 3), (-3, 3), (3, 3), (0, 5)]:
+        values = primary if shift == 0 else np.array([movement(plots, r, shift, dense) for r in rows])
+        print(f"{label} shift {shift}, threshold {threshold}, covered "
+              f"{np.isfinite(values).sum()}, retreats/cases (start, zero)")
+        summarize(rows, values, threshold)
+        checks.append(np.where(np.isnan(values), -1, values >= threshold))
+    common = np.all(np.array(checks) >= 0, axis=0)
+    print(f"stable classification {sum(common & (np.ptp(checks, axis=0) == 0))}/{sum(common)}")
+    return primary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
@@ -138,31 +182,27 @@ def main():
     tags = model["load_tags"](args.inputs, True)
     with args.cases.open() as csvfile:
         rows = list(csv.DictReader(csvfile))
+    clock = {(name, r.row): r.tick for name, track in tags.items() for r in track}
+    for r in rows:
+        if int(r["tick"]) != clock[r["recipient"], int(r["decision_row"])]:
+            raise ValueError("CSV decision clock does not match S160W")
+        y = int(r["retreat"])
+        p, updated = (float(r[k]) for k in ("p", "updated_p"))
+        saving = np.log(updated / p if y else (1 - updated) / (1 - p))
+        if abs(saving - float(r["saved"])) > 1e-10:
+            raise ValueError("CSV saving does not match forecasts")
     with pymupdf.open(source) as doc:
         whole = panels(doc, tags, model["LATE"], {k: [v] for k, v in WHOLE.items()})
         detail = panels(doc, tags, model["LATE"], DETAIL)
-    for label, plots, dense in [("whole", whole, True), ("detail", detail, True),
-                                ("whole endpoints", whole, False)]:
-        checks = []
-        for shift, threshold in [(0, 3), (-3, 3), (3, 3), (0, 5)]:
-            values = np.array([movement(plots, r, shift, dense) for r in rows])
-            print(f"{label} shift {shift}, threshold {threshold}, covered "
-                  f"{np.isfinite(values).sum()}, retreats/cases (start, zero)")
-            if np.isfinite(values).any():
-                summarize(rows, values, threshold)
-            checks.append(np.where(np.isnan(values), -1, values >= threshold))
-            if shift == 0 and threshold == 3:
-                if label == "detail":
-                    zoom = values
-                elif label == "whole endpoints":
-                    net = values
-        common = np.all(np.array(checks) >= 0, axis=0)
-        print(f"stable classification {sum(common & (np.ptp(checks, axis=0) == 0))}/{sum(common)}")
+    sensitivities(rows, "whole", whole, True)
+    zoom = sensitivities(rows, "detail", detail, True)
+    net = sensitivities(rows, "whole endpoints", whole, False)
+    coverage(rows, zoom)
     both = np.isfinite(net) & np.isfinite(zoom)
     agree = (net >= 3) == (zoom >= 3)
     print(f"detail vs whole endpoints, same flag {sum(agree & both)}/{sum(both)}")
     for row, enlarged, move, mismatch in zip(rows, zoom, net, both & ~agree):
-        if row["retreat"] == "1" or mismatch:
+        if row["retreat"] == "1" or enlarged >= 3 or mismatch:
             print(f"{row['caller']} {row['cue_row']} mark {row['mark']} -> "
                   f"{row['recipient']} {row['decision_row']} retreat {row['retreat']} "
                   f"detail {enlarged:+.2f}, whole endpoints {move:+.2f}")

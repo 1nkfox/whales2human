@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @Dmitlaw · [#1010](https://github.com/DenisSergeevitch/whales2human/pull/1010) | [T-1010](theories/failed/buzz-vertical-retreat.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [T-368](theories/failed/buzz-direction.md) for training on 199a/b/c, 182a/b and 186a/b (mtab row names, Tag_ID, Start_UTC, Session, depth_first, nBUZZ). Reuse [S160W](#s160w-norway-2019-paired-tags) from T-368 for scoring on 241a/b, 244a/245a, 255b/c and 259a/b (mtab row names, ind, datetime, depth_first, BUZZ_pres, and fitBool_baseline). Convert positive counts to a start flag, join clocks and calculate changes in pressure depth. Tag grouping follows [S164F](#s164f-double-deployments) and T-368's use of [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times). Consult [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) for context about separation. Source definitions and supplementary code comments checked. Aggregate scores and case locators published. |
+| 2026-12-21 | @Dmitlaw · [#1010](https://github.com/DenisSergeevitch/whales2human/pull/1010) | [T-1010](theories/failed/buzz-vertical-retreat.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [T-368](theories/failed/buzz-direction.md) for training on 199a/b/c, 182a/b and 186a/b (mtab row names, Tag_ID, Start_UTC, Session, depth_first, nBUZZ). Reuse [S160W](#s160w-norway-2019-paired-tags) from T-368 for scoring on 241a/b, 244a/245a, 255b/c and 259a/b (mtab row names, ind, datetime, depth_first, BUZZ_pres, and fitBool_baseline). Convert positive counts to a start flag, join clocks and calculate changes in pressure depth. Tag grouping follows [S164F](#s164f-double-deployments) and T-368's use of [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times). Consult [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) for context about separation. Enumerate rotations with overlapping histories. Compare B's prior motion to [S300F](#s300f-norwegian-depth-plots) via the black pressure curves. Source definitions and supplementary code comments checked. Publish aggregate scores and case locators. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -935,6 +935,34 @@ SHA-256 `204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07`.
 Use Table 3.1 note 1 and Figures 3.8 and 3.9 for device-to-whale
 assignment in experiments 4 and 5. Credit the field team for deployment
 records. No separate reuse license assumed. Link only.
+
+## S300F Norwegian depth plots
+
+**Petter H. Kvadsheim, Saana Isojunno, Charlotte Curé, Marije L.
+Siemensma, Paul Wensveen, Frans-Peter A. Lam, Rune Roland, Benjamin
+Benti, Lise D. Sivle, Alec Burslem, Lars Kleivane and Patrick J. O.
+Miller** (2021). [The 3S3 experiment data report – using operational naval sonars to study the effects of continuous active sonar, and source proximity, on sperm whales](https://www.ffi.no/en/publications-archive/the-3s3-experiment-data-report-using-operational-naval-sonars-to-study-the-effects-of-continuous-active-sonar-and-source-proximity-on-sperm-whales),
+Norwegian Defence Research Establishment, FFI 21/00688, 18 March.
+Credit the 3S field and tag processing teams for the depths, study
+auditors for acoustic annotations and report authors for the plots.
+Appendix B.1 legend on printed p. 35 (PDF p. 37), report SHA-256
+`5d4e26fd6d0e53bc26013d664b2dcab77929f9bae2ffdfc2c59aad128bc27f75`.
+[Separate Appendix B](https://www.ffi.no/en/documents/FFI%2021_00688%20Appendix%20B%20%281%29-copy.pdf)
+SHA-256 `2cfbbfaf3ab2542139d7bcd93977c110463ae1442be606290e8c674a20178c19`.
+Public report, separate reuse terms unclear. Link only. No plots or
+digitized tracks redistributed.
+
+[T-1010](theories/failed/buzz-vertical-retreat.md#was-b-already-moving)
+uses the black depth traces for 241a/b, 244a/245a, 255b/c and 259b.
+Whole panels 182, 195, 218, 230, 298, 311, 331. Enlargements 184, 187,
+190, 193, 197, 200, 203, 206, 220, 222, 225, 228, 232, 235, 238, 300,
+303, 313, 316, 333, 335. Read UTC and depth from grid lines and check
+the prior signed displacement at [S160W](#s160w-norway-2019-paired-tags)
+forecast times. Ignore acoustic overlays. Credit @lazarevtill in
+[#300](https://github.com/DenisSergeevitch/whales2human/pull/300)
+for the [source ID](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/SOURCES.md#s300f-norwegian-depth-plots),
+plot approach and [motion check](https://github.com/lazarevtill/whales2human/blob/0fd913c352c41213177e4bdf8ed40b2f8da14e8c/experiments/buzz-ffi-plan.md).
+New extraction and forecast windows on overlapping recordings.
 
 ## S185B Bahamas tracks
 
