@@ -4,7 +4,7 @@ from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 from itertools import islice, permutations, product
-from math import exp
+from math import comb, exp, prod
 from pathlib import Path
 import runpy
 
@@ -105,10 +105,12 @@ class Spell:
 
 
 def select(ref, root):
-    single, paired, test = [], [], []
+    single, paired, test, individual = [], [], [], {}
     for g, tracks in islice(ref["load"](root), 7):
         train = g in ref["TRAIN"]
         lookup = {(n, r.row): r for n, s in tracks.items() for r in returns(ref, n, s)}
+        if not train:
+            individual[g] = list(lookup.values())
         excluded = Counter()
         if train:
             for r in lookup.values():
@@ -142,7 +144,7 @@ def select(ref, root):
         if train:
             print("training signs", g, dict(signs))
     print("training individual", len(single), "paired", len(paired), "transfer", len(test))
-    return single, paired, test
+    return single, paired, test, individual
 
 
 def estimate(pool, target=None):
@@ -294,6 +296,52 @@ def check(test, paired):
               "min median max", *np.quantile(results, (0, .5, 1)))
 
 
+def coverage(test, individual):
+    """Compare the missing sign with same-tag returns outside either role."""
+    for g, returns_ in individual.items():
+        spells = [t for t in test if t.group == g]
+        used = {r.row for t in spells for r in (t.a, t.b)}
+        assert len(used) == 2*len(spells)
+        outside = [r for r in returns_ if r.row not in used]
+        for tag in sorted({r.name for r in returns_}):
+            subset = [r for r in outside if r.name == tag]
+            signs = Counter(int(np.sign(position(r.marks))) if r.marks.any() else "empty"
+                            for r in subset)
+            first = next((r.row for r in subset if position(r.marks) > 0), None)
+            print("outside", g, tag, len(subset), dict(signs), "first positive", first)
+
+    def key(r):
+        x = r.marks
+        return r.name, len(x), int(x.sum()), np.flatnonzero(x)[-1]
+
+    for t in test:
+        if not t.a.marks.any():
+            continue
+        used = {r.row for u in test if u.group == t.group for r in (u.a, u.b)}
+        matches = [r for r in individual[t.group] if r.row not in used and r.marks.any()
+                   and key(r)[:3] == key(t.a)[:3]]
+        strict = [r for r in matches if key(r) == key(t.a)]
+        for label, pool in (("count", matches), ("last", strict)):
+            print("same", label, t.a.row, len(pool), "positive",
+                  [r.row for r in pool if position(r.marks) > 0])
+
+    for length in (1, 3):
+        totals = []
+        for g in sorted({t.group for t in test}):
+            selected = [t.a for t in test if t.group == g and t.a.marks.any()]
+            b_rows = {t.b.row for t in test if t.group == g}
+            pool = [r for r in individual[g] if r.row not in b_rows and r.marks.any()]
+            ways, all_ways = 1, 1
+            for group, n in Counter(key(r)[:length] for r in selected).items():
+                rows = [r for r in pool if key(r)[:length] == group]
+                ways *= comb(sum(position(r.marks) <= 0 for r in rows), n)
+                all_ways *= comb(len(rows), n)
+            print("choices", length, g, ways, all_ways, ways/all_ways)
+            totals.append((ways, all_ways))
+        a, b = map(prod, zip(*totals))
+        print("choices", length, "overall", a, b, a/b)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -302,7 +350,7 @@ def main():
     args = parser.parse_args()
     if sha256(args.reference.read_bytes()).hexdigest() != PIN:
         raise ValueError("Unexpected selector")
-    single, paired, test = select(runpy.run_path(str(args.reference)), args.data)
+    single, paired, test, individual = select(runpy.run_path(str(args.reference)), args.data)
     print("columns", *NAMES)
     scores = [evaluate(t, single, paired, args.details) for t in test]
     summary("transfer", scores)
@@ -321,6 +369,7 @@ def main():
             ends[s.group] = t+15*MINUTE
     summary("disjoint", kept)
     check(test, paired)
+    coverage(test, individual)
 
 
 if __name__ == "__main__":

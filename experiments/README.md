@@ -4261,3 +4261,11 @@ means lower loss for the proposed timing update than the indicated column.
 The two-history and timing columns score .114622 and .128900. No outcome
 was censored so both bounds agree. The final check gives 34 of 48 and
 611 of 720 assignments doing at least as well as the reversal.
+
+[Coverage addendum](late-dive-marks-coverage.md). The same command prints
+`outside` rows by tag after excluding both members of each pair. Expect six
+late histories in 84 remaining returns. The `same` lines give outside pool
+sizes and positive row IDs by A return. The `choices` lines count selections
+without positive q and total selections. Key length 1 fixes the tag.
+Length 3 also fixes bin count and marked count. Expect 594000/1222650 and
+240/240 overall. This check leaves the preceding output unchanged.

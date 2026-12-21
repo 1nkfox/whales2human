@@ -146,3 +146,39 @@ Another verifier checked the paired comparisons and enumerated possible
 placements. These are checks on the same animals. Shared dive state,
 retrospective masks, mark attribution and unknown exposure limit interpretation.
 No communication or causal claim follows.
+
+## Were late histories present elsewhere?
+
+[Coverage plan after the forecast results](../../experiments/late-dive-marks-coverage.md).
+We removed both wearers' returns in all nine shared spells from the 102 eligible
+individual returns in 2019. That left 84 returns. Nine had no marked bins,
+68 had an early concentration, one had a centered set of marks and six had
+a late concentration. Thus **6 of 75** marked histories outside the pairs
+leaned late. The first such examples on 241b and 259b were rows 29695 and 44533.
+Both of those tags also supplied A. This meets the two-group coverage
+prediction. No new B outcome is available from the extra returns.
+
+| Tag | Outside pairs | No marks | Early | Centered with marks | Late |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 241a | 9 | 0 | 9 | 0 | 0 |
+| 241b | 9 | 0 | 8 | 0 | 1 |
+| 244a | 23 | 6 | 16 | 1 | 0 |
+| 245a | 7 | 0 | 6 | 0 | 1 |
+| 255b | 12 | 3 | 8 | 0 | 1 |
+| 255c | 7 | 0 | 7 | 0 | 0 |
+| 259a | 0 | 0 | 0 | 0 | 0 |
+| 259b | 17 | 0 | 14 | 0 | 3 |
+
+For each marked A return, look for another history on the same tag with
+the same number of bins and marked minutes. In case order the numbers of
+outside matches were 0, 1, 1, 4, 1, 0, 1 and 2. None leaned late. Requiring
+the same final marked position left **no outside matches at all**.
+
+For scale, restore A but exclude B. Count ways of selecting as many marked
+returns per tag as were observed for A. In 241, 4950/7150 choices included
+no late history. In 259 the count was 120/171. Together that gives
+594000/1222650 (48.6%). Also fixing the number of bins and marks gives
+40/40 and 6/6, or 240/240 together. A second implementation checked the
+counts by direct enumeration. These fractions describe the available choices.
+Eligibility depends on both whales' movements, so this is no test of random
+pairing. The missing contrast cannot be attributed to the other whale.
