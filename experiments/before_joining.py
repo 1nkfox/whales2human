@@ -436,6 +436,32 @@ def coverage(events, tags, days):
         print("cue-return coverage", outcomes)
 
 
+def review_context(events, wear, refs):
+    """Descriptive review check before overlap, wait and matching exclusions."""
+    table = Counter()
+    for e in events:
+        ref = refs[e.a.tag]
+        p, q = band(e.a, ref), band(e.b, ref)
+        if "?" in (p, q) or min(e.a.usable, e.b.usable) < 2:
+            continue
+        overlap = any(w.start <= e.a.end and e.a.start <= w.end for w in wear[e.a.tag])
+        table[bool(e.cues), overlap, p+q] += 1
+    counts = {}
+    for cue in (True, False):
+        for no_overlap in (False, True):
+            cells = [table[cue, False, k] + (0 if no_overlap else table[cue, True, k])
+                     for k in ("NN", "NF", "FN", "FF")]
+            print("cue, exclude prior overlap, NN NF FN FF", cue, no_overlap, *cells)
+            if not no_overlap:
+                counts[cue] = cells
+    a, b, c, d = counts[True]
+    e, f, g, h = counts[False]
+    initial = F((a+b+c+d)*(e+g), e+f+g+h)
+    adjusted = (a+b)*F(e, e+f) + (c+d)*F(g, g+h)
+    print("near returns, raw expectation, standardized, mix, residual", a+c,
+          *[round(float(x), 5) for x in (initial, adjusted, adjusted-initial, a+c-adjusted)])
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("data", type=Path)
@@ -464,6 +490,7 @@ def main():
     coverage(events, tags, days)
     for clean in (False, True):
         disjoint_panel(groups, refs, valid, wear, days, clean)
+    review_context(events, wear, refs)
 
 
 if __name__ == "__main__":

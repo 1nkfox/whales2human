@@ -1,14 +1,21 @@
 # T-552 · Was the other voice already similar before joining?
 
-**The predicted change in pulse spacing failed.** In 94 of 125
-cued returns in the near band the preceding coda of the same local
-voice already sounded similar by this measure. Some of those
-earlier calls also overlapped the wearer. With a separate earlier
-call and nearby matched controls, the fraction ending near was **4.52 percentage points lower**
-with a cue, weighting nine dates equally. The prediction
-required at least +10. The observed and expected counts in
-[@Takexito's #548](https://github.com/DenisSergeevitch/whales2human/pull/548)
-reproduce. This does not establish that two whales took turns.
+**The frozen +10 percentage point rule failed. The size of a
+shift remains unresolved.** Weighting the nine dates equally
+gave −4.52 points, but the sign changes without the single pair
+on 1 April. Pooling the 38 pairs gave +7.89 points. These data
+neither establish nor rule out a ten-point increase.
+
+A separate timing comparison still finds **247 cued returns
+against 149.39 expected** among 1,429 with disjoint donors
+matched on local voice and prior band. Earlier similarity alone
+does not settle this excess. We cannot verify who made the calls.
+
+Revised after [@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/552#pullrequestreview-6438825768).
+The [first report](https://github.com/weals-theater/whales2human/blob/0fd86f8df24bba5d37a87dbf48a3d12e2d9c8da6/theories/failed/before-joining.md), original rules and matches are preserved.
+The comparison below adds context to the 94/125 headline and
+retains the [#548](https://github.com/DenisSergeevitch/whales2human/pull/548)
+reproduction.
 
 [Plan](../../experiments/before-joining-plan.md) ·
 [Reproduction](../../experiments/README.md#pulse-spacing-before-joining) ·
@@ -44,6 +51,40 @@ cue and four tied (S19A lines 875/876, 1966/1967, 2982/2983 and
 was near, 146 far and four unknown. Of those 125, 94 were already
 near on the previous call and 31 moved in from far. Likewise 26
 moved out. The label can change in either direction.
+
+### How often was the previous coda already near?
+
+After review we compared both groups **before** removing overlap
+and short waits. Require both bands and at least two usable
+pulse measurements in each coda. The 270 qualifying cued
+returns happen to equal the number of distinct cues above.
+These are different counts.
+
+| Previous → return | Cued | Uncued |
+|---|---:|---:|
+| Near → near | 94 | 335 |
+| Near → far | 26 | 107 |
+| Far → near | 31 | 106 |
+| Far → far | 119 | 748 |
+
+Among near returns the prior was near in **94/125 (75.2%) with
+a cue and 335/441 (76.0%) without**. Looking instead at all
+qualifying returns, the prior was near more often in the cued
+group, 120/270 (44.4%) versus 442/1,296 (34.1%).
+
+At the uncued overall rate we would expect 270 × 441/1,296 =
+91.88 near returns. Applying uncued rates within prior bands
+to the cued mix gives 120 × 335/442 + 150 × 106/854 = 109.57.
+The different starting mix accounts descriptively for **17.69
+of the 33.13** extra near returns, about half. That leaves 15.43.
+These counts concern the return band, a different question
+from the 247 observed exposures in the timing comparison.
+
+Of 94 cued near-to-near cases, **73** had a prior coda overlapping
+the wearer. Removing earlier overlaps narrows the difference in
+starting bands to 27/73 (37.0%) versus 312/990 (31.5%), before
+the wait filter. Overlapping clicks may affect the measurement.
+Standardizing the mix cannot identify a cause.
 
 ### Does the marker change specifically at a return after a cue?
 
@@ -90,6 +131,18 @@ counterexample on 1 April changes the sign by itself. Lines
 2771 → 2774 stayed near without a cue. After 2775, line 2776 was
 far. Line 2774 did double duty as the next origin. Because both
 origins were near, that shared control target could only be near.
+Dropping 1 April leaves +7.41 points. Four dates have no discordant
+pair. Even perfect sign alignment of the other five dates leaves
+16/512 tied flips. The gate has little resolution on this panel.
+
+For scale only, six of nine discordant pairs favor the cue.
+Under independent pairs, the two-sided exact McNemar reference
+is .508. Holding the discordance fraction fixed at 9/38 and
+transforming the 95% Clopper–Pearson limits for 6/9 by
+(2q − 1) × 9/38 gives **−9.5 to +20.1 points**. This conditional
+illustration ignores uncertainty in the discordance rate and
+dependence within dates. It is not a confidence interval for
+the planned equal-date estimand. The primary decision is unchanged.
 
 | Repeat the matching | Pairs | Dates | Equal-date difference, points | Sign reference |
 |---|---:|---:|---:|---:|
