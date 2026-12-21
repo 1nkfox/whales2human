@@ -37,6 +37,22 @@ class Call:
         return self.clicks[0]
 
 
+def checked(root, folder, stem, manifests):
+    files = {}
+    for name in manifests:
+        for line in (Path(__file__).parent / name).read_text(encoding="utf8").splitlines():
+            digest, path = line.split()
+            if path.startswith(folder + "/") and stem in Path(path).name:
+                if path in files and files[path] != digest:
+                    raise ValueError(f"Conflicting checksums for {path}")
+                files[path] = digest
+    (path, expected), = files.items()
+    with (root / path).open("rb") as f:
+        if hashlib.file_digest(f, "sha256").hexdigest() != expected:
+            raise ValueError(f"Unexpected input {path}")
+    return root / path
+
+
 def read(root):
     data = (root / "retag.csv").read_bytes()
     if hashlib.sha256(data).hexdigest() != S19A:
