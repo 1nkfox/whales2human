@@ -4257,3 +4257,17 @@ of a shifted or randomly reassigned alert. Six losses follow in order
 for history, doubling on alert, cyclic shifts, random relocation,
 always doubling and the richer distance. Each summary triple gives
 total, B early and B late, grouped by A early, on time, late.
+
+The [post-review check](missed-beat-review.md) reuses both panels.
+It requires only the standard library and the same CSV.
+
+```sh
+python3 -I experiments/missed_beat.py "$D/S19A/roles.csv" --review
+```
+
+Expect 11/38 vs 24/189 and 16/25 vs 9/29 on development, then
+0/2 vs 6/50 and 2/6 vs 2/3. With absolute log A change added to
+neighbor distance, the history-only losses are .13575 and .12208.
+Adding the alert gives .13519 and .12428. A history stays within
+the 16 s lookback through the decision. The 8 s activity count
+excludes B. Exact half probabilities count as positive.

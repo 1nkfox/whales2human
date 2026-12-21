@@ -4,13 +4,14 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from decimal import Decimal as D
+from fractions import Fraction
 from hashlib import sha256
 from math import fsum, log
 from pathlib import Path
 from statistics import mean, median
 
-DEV = 'sw106a sw114b sw119a sw061b sw078a sw085a sw090a'.split()
-LATER = 'sw091a sw097a sw100b sw103a sw115b sw133a sw134a'.split()
+DEV = ['sw106a', 'sw114b', 'sw119a', 'sw061b', 'sw078a', 'sw085a', 'sw090a']
+LATER = ['sw091a', 'sw097a', 'sw100b', 'sw103a', 'sw115b', 'sw133a', 'sw134a']
 END = {'sw061b': 26830, 'sw078a': 35600, 'sw085a': 34260, 'sw106a': 30655,
        'sw114b': 23390, 'sw119a': 33470}  # dive.py
 S = 20_000  # table onsets are multiples of 0.0001 s, reserve half ticks
@@ -77,6 +78,8 @@ class Case:
     intervening: int
     prior_split: bool
     sep: bool
+    a_before: bool
+    prior_sign: int
     p: float = 0
     richer: float = 0
     shift: float = 0
@@ -163,7 +166,8 @@ def select(seq, disputed, dropped):
                        and abs(prev.first_ipi-second.first_ipi) > D('.10'))
         sep = bool(a.ipi and b.ipi and abs(a.ipi-b.ipi) > D('.10'))
         yield Case(a, b, r, rows, x, miss(u, v), miss(r.t-b.t, p), audits,
-                   bool(miss(p, q)), sum(cut < z.t < r.t for z in seq), prior_split, sep)
+                   bool(miss(p, q)), sum(cut < z.t < r.t for z in seq), prior_split, sep,
+                   second.t < prev.t, miss(p, q))
 
 
 def fit(rows, train):
@@ -172,7 +176,7 @@ def fit(rows, train):
         pool = train if train else [m for m in rows if m.b.tag != c.b.tag]
         assert len(pool) >= 25
 
-        def nearest(k):
+        def nearest(k, c=c, pool=pool):
             def key(m):
                 diff = fsum(abs(a-b) for a, b in zip(c.x[:k], m.x[:k]))
                 return diff, m.b.row
@@ -276,13 +280,70 @@ def panel(data, tags, details, train=None):
     return rows
 
 
+def odds(rows, strata):
+    """Mantel-Haenszel common odds ratio. One stratum gives the crude ratio."""
+    groups = defaultdict(Counter)
+    for c in rows:
+        groups[strata(c)][bool(c.alert), c.y] += 1
+    top = bottom = 0
+    for g in groups.values():
+        top += Fraction(g[True, 1]*g[False, 0], g.total())
+        bottom += Fraction(g[True, 0]*g[False, 1], g.total())
+    return fmt([float(top/bottom)]) if bottom else 'undefined'
+
+
+def review(data, dev, later):
+    """Retrospective checks in missed-beat-review.md. No new fit."""
+    if (len(dev), len(later)) != (281, 61):
+        raise ValueError('Original case counts changed')
+    times = [m.t for m in data if m.rec == 'sw061b00']
+    print('review sw061b00 marks, onset span seconds', len(times), (max(times)-min(times))/S)
+    for label, rows in [('development', dev), ('later', later)]:
+        print('review panel', label)
+        for prior in (False, True):
+            for alert in (True, False):
+                group = [c for c in rows if c.prior == prior and bool(c.alert) == alert]
+                print('prior miss', prior, 'alert', alert, 'B misses', sum(c.y for c in group),
+                      'of', len(group))
+        for sign in (1, 0):
+            group = [c for c in rows if c.alert == sign]
+            subset = [c for c in group if c.a_before]
+            print('A', 'late' if sign else 'quiet', 'previous A before previous B',
+                  len(subset), 'of', len(group), 'B late among these',
+                  sum(c.result == 1 for c in subset))
+        for sign in (-1, 1):
+            group = [c for c in rows if c.alert == sign]
+            print('A', 'early' if sign < 0 else 'late', 'N', len(group),
+                  'matching B', sum(c.result == sign for c in group),
+                  'opposite B', sum(c.result == -sign for c in group))
+        hits = [c for c in rows if c.alert and c.y]
+        print('B reversed prior miss', sum(c.result == -c.prior_sign for c in hits),
+              'of', len(hits), 'alert hits')
+        # p = k/27. Doubling odds gives 2k/(27+k), exactly half for k = 9.
+        print('alert half ties (positive), B rows',
+              sorted(c.b.row for c in rows if c.alert and c.p == 9/27))
+        days = Counter(c.b.tag for c in rows)
+        losses = [fsum(c.losses()[i]/days[c.b.tag] for c in rows)/len(days) for i in (0, 1, 4, 5)]
+        extra = fsum(replace(c, p=c.richer).error(2 if c.alert else 1)/days[c.b.tag]
+                     for c in rows)/len(days)
+        print('equal-date history, alert, always double', fmt(losses[:3]))
+        print('seventh feature history, alert, saved', fmt([losses[3], extra, losses[3]-extra]))
+    for name, rows in [('development', dev), ('without sw061b', [c for c in dev if c.b.tag != 'sw061b'])]:
+        print('odds ratios', name, 'crude, prior, prior and date',
+              odds(rows, lambda c: None), odds(rows, lambda c: c.prior),
+              odds(rows, lambda c: (c.prior, c.b.tag)))
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('table', type=Path)
     parser.add_argument('--details', action='store_true')
     parser.add_argument('--later', action='store_true')
+    parser.add_argument('--review', action='store_true', help='append retrospective checks, implies --later')
     args = parser.parse_args()
     data = list(read(args.table))
     dev = panel(data, DEV, args.details)
-    if args.later:
-        panel(data, LATER, args.details, dev)
+    if args.later or args.review:
+        later = panel(data, LATER, args.details, dev)
+    if args.review:
+        review(data, dev, later)
