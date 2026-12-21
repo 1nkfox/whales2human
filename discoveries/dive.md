@@ -11,7 +11,7 @@ For each of 45 excursions off Dominica, take the first eligible call assigned to
 
 ## The five trips that matter most
 
-A simple forecast gets **42 of 45** right. Exchanging fast and slow labels among excursions recorded by the same instrument gives **26.24** correct on average. The calls come from 12 instruments over seven dates. Five dates have a nonzero advantage over the exchange baseline. All five favor the sound forecast. Flipping whole date effects gives one equally favorable arrangement in 32.
+A simple forecast gets **42 of 45** right. Exchanging fast and slow labels among excursions recorded by the same instrument gives **26.24** correct on average. The calls come from 12 instruments over seven dates. Five dates have a nonzero advantage over the exchange baseline. All five favor the sound forecast. Flipping the five nonzero whole-date effects gives one equally favorable arrangement in 32. The [equal-date sensitivity](dive-equal-date.md) reports the all-date raw count (4 of 128, reduced 1/32) and equal-date weighting; it is exploratory and adds no encounter.
 
 A second forecast asks only whether the tag was already descending at least 0.9 m/s before the call. It gets **43 of 45** right. Both forecasts were right on 40 trips. Their five disagreements all come from two days.
 
