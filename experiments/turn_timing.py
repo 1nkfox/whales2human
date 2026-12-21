@@ -1,5 +1,6 @@
 """T-551. Two possible clocks for a slower turn. See turn-timing-plan.md."""
 import argparse
+import csv
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
@@ -259,8 +260,9 @@ def timing(pairs, details):
     return summaries
 
 
-def forecast(rows, details):
+def forecast(rows, details, wearers=None):
     dates = np.array([r.day for r in rows])
+    groups = dates if wearers is None else np.array([wearers[d] for d in dates])
     y = np.array([r.y for r in rows])
     flag = np.array([bool(r.b) for r in rows])
     history = np.array([r.history for r in rows])
@@ -270,8 +272,9 @@ def forecast(rows, details):
     print("fold date n all_base all_bit flagged base bit saving coefficient")
     for day in np.unique(dates):
         test = dates == day
+        train = groups != groups[test][0]
         for k, x in enumerate((history, augmented)):
-            pred, coef = ridge(x[~test], y[~test], x[test])
+            pred, coef = ridge(x[train], y[train], x[test])
             preds[test, k] = np.minimum(90, pred)
         errs = np.abs(y[test, None] - preds[test])
         mae.append(errs.mean(axis=0))
@@ -297,6 +300,24 @@ def forecast(rows, details):
                   " ".join(f"{v:.6f}" for v in (r.y, *pred, *errors)))
 
 
+def wearer_check(root, scores, rows):
+    ids = defaultdict(set)
+    with checked(root, "retag.csv").open(newline="") as stream:
+        for r in csv.DictReader(stream):
+            tag = r["Tag"].removeprefix("sw")
+            if tag in PRIMARY and float(r["Focal"]):
+                ids[PRIMARY[tag]].add(r["IDN"])
+    wearers = {}
+    for day in PRIMARY.values():
+        wearers[day], = ids[day]
+    counts = Counter(wearers.values())
+    repeated = [d for d in wearers if counts[wearers[d]] > 1]
+    print("paired without", *repeated, "%.6f" %
+          np.mean([s[0] for d, s in scores.items() if d not in repeated]))
+    print("hold out each wearer, still score by date")
+    forecast(rows, False, wearers)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -316,6 +337,8 @@ def main():
     largest = Counter(r.day for r in rows if r.b).most_common(1)[0][0]
     print("refit without", largest)
     forecast([r for r in rows if r.day != largest], False)
+    if not args.tag_join:
+        wearer_check(args.root, scores, rows)
 
 
 if __name__ == "__main__":

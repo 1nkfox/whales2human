@@ -161,19 +161,21 @@ def main(root, report):
 
     lines = report.read_text().splitlines()
     join_tag = "post hoc" in lines[0]
-    pairs, trials = {}, {}
+    pairs, trials, timing = {}, {}, {}
     for row in lines:
         parts = row.split()
-        if parts[1] == "date":
+        if len(parts) < 2 or parts[1] == "date":
             continue
         if parts[0] == "pair":
             pairs[parts[1], int(parts[2]), int(parts[3])] = list(map(float, parts[4:]))
         if parts[0] == "trial":
             trials[(parts[1], *map(int, parts[2:5]))] = list(map(float, parts[5:]))
+        if parts[0] == "timing":
+            timing[parts[1]] = list(map(float, parts[2:10]))
 
     source = table(get("S01/sperm-whale-dialogues.csv"))
     revised = table(get("retag.csv"))
-    rows, rotations = [], []
+    rows, rotations, flips = [], [], []
     chosen = total = wins = 0
     for tag, (day, _) in DAYS.items():
         data = loadmat(get(f"S06/sw{day[2:4]}_{tag}prh10.mat"), squeeze_me=True,
@@ -182,6 +184,7 @@ def main(root, report):
         chosen += n
         rows.extend(grid)
         delays = [b.start-a.end for a, b in group]
+        success = lead = tilt = long = long_wins = 0
         for a, b in group:
             own = turn(a.end//TICK+20)
             later = turn(b.start//TICK+20)
@@ -191,6 +194,17 @@ def main(root, report):
                                        atol=5.01e-7, rtol=0)
             total += 1
             wins += int(later < own)
+            success += later < own
+            lead += later < before
+            tilt += turn(b.start//TICK+20, False) < turn(a.end//TICK+20, False)
+            if b.start-a.end >= 4*S:
+                long += 1
+                long_wins += later < own
+        size = len(group)
+        if size:
+            flips.append([Fraction(success, size), Fraction(size-success, size)])
+            metrics = [size, success, 0, success/size, lead/size, tilt/size, long, long_wins]
+            np.testing.assert_allclose(metrics, timing.pop(day), atol=5.01e-7, rtol=0)
         if len(group) > 1:
             scores = []
             for offset in range(len(group)):
@@ -200,11 +214,13 @@ def main(root, report):
                 scores.append(Fraction(int(count), len(group)))
             rotations.append(scores)
 
-    assert not pairs and chosen == 310
+    assert not pairs and not timing and chosen == 310
     observed = sum(r[0] for r in rotations)
     totals = [sum(v) for v in product(*rotations)]
     check_grid(rows, trials)
     print("Verified", wins, "wins in", total, "pairs and", len(rows), "forecasts")
+    actual = sum(v[0] for v in flips)
+    print("Date flip tail", sum(sum(z) >= actual for z in product(*flips)), "of", 2**len(flips))
     print("Rotation tail", sum(s >= observed for s in totals), "of", len(totals))
 
 
