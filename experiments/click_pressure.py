@@ -41,6 +41,54 @@ def errors(e):
     return np.median(abs(e), axis=0) if len(e) else np.full(len(SHIFT), np.nan)
 
 
+def compare(tag, times, first, ticks, p, z, long_change):
+    """Choose time shifts on early minutes and freeze every fitted parameter."""
+    grid = np.arange(-20, 21)
+    idx = ticks[first, None]//10+grid
+    support = (idx[:, 0] >= 0) & (idx[:, -1] < len(p))
+    samples = p[idx.clip(0, len(p)-1)]
+    support &= np.isfinite(samples).all(axis=1)
+    ranks, depth, obs = first[support], samples[support], z[first[support]]
+    split = len(ranks)//2
+    if split < 60:
+        print("conversion abstains")
+        return
+    end = times[ranks[split-1]]+120
+    later = np.array([times[i] > end for i in ranks])
+    trend = long_change[support]
+    masks = (later, later & (trend >= 10), later & (trend <= -10))
+    counts = [int(m.sum()) for m in masks]
+    print("conversion supported, early, skipped, later, rising, falling",
+          len(obs), split, len(obs)-split-counts[0], *counts)
+    if counts[0] < 60:
+        print("conversion abstains")
+        return
+    for mode in ("raw", "bias", "affine"):
+        models = []
+        for shift, x in zip(grid, depth.T):
+            a, b = 0., 1.
+            if mode == "bias":
+                a = np.median(obs[:split]-x[:split])
+            if mode == "affine":
+                X = np.column_stack((np.ones(split), x[:split]))
+                (a, b), _, rank, _ = np.linalg.lstsq(X, obs[:split], rcond=None)
+                if rank != 2:
+                    raise ValueError("Cannot fit a depth scale")
+            loss = abs(a+b*x-obs)
+            errors = [np.median(loss[m]) if m.any() else np.nan for m in masks]
+            models.append((np.median(loss[:split]), abs(shift), shift, a, b, errors))
+        best = min(models)
+        for name, v in [("zero", models[20]), ("+1", models[30]), ("fit", best)]:
+            print(mode, name, "shift, a, b, early, later, rising, falling",
+                  v[2]/10, *np.round([v[3], v[4], v[0], *v[-1]], 8))
+        gains = np.subtract(models[20][-1], best[-1])
+        print(mode, "later gains", gains.round(8))
+    if tag != "119b":
+        return
+    result = "passes" if gains[0] >= .10 and min(gains[1:]) > 0 else "fails"
+    print("affine comparison", result if min(counts[1:]) >= 10 else "abstain")
+
+
 def check(tag, events, count, root, details):
     name = f'S06/{parent["S06"][tag]}prh10.mat'
     m = loadmat(parent["checked"](root, name), variable_names=["p", "fs"], squeeze_me=True)
@@ -90,6 +138,7 @@ def check(tag, events, count, root, details):
               sum(idx[first].max(axis=1) >= 10*parent["STOP"][tag]))
     passed = bool(all_scores[:, 0].max() <= 2 and margins.min() >= 1)
     print(tag, "passes" if passed else "fails")
+    compare(tag, times, first, cs, p, z, a[:, 2]-a[:, 1])
     return passed
 
 
@@ -102,4 +151,4 @@ if __name__ == "__main__":
     print("shift order (centiseconds)", SHIFT)
     results = [check(k, series[k], totals[k], args.root, args.details)
                for k in ("119a", "119b", "090a", "090b", "091a", "091b")]
-    print("abstain" if None in results else "all pass" if all(results) else "rule fails")
+    print("long shifts", "abstain" if None in results else "all pass" if all(results) else "rule fails")
