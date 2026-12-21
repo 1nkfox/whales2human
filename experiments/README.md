@@ -1974,6 +1974,21 @@ python3 -I experiments/masked_columns.py "$D/S05/Haifa_annotations.csv" \
 Expect 326 training masks. Two values in the first five columns
 hit a clipping limit. The same 117, 280 and 302 conclusions survive.
 
+The optional [selection and model check](masked_selection.py)
+uses those same inputs and NumPy 2.4.6. Run from the repository
+root. It prints file totals and independently rebuilds the original
+birth comparison.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/masked_selection.py "$D/S05/Haifa_annotations.csv" \
+    "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
+```
+
+Expect 134 of the 889 original survivors to reach the next start.
+Edit loss falls from 0.346385 to 0.342964 with the richer design.
+Use the hidden call’s order within each file for the displaced
+duration control.
+
 ## Missing coda
 
 [T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)

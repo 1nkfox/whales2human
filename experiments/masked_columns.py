@@ -74,7 +74,7 @@ def features(right, m, n, earlier, later, count):
     )
 
 
-def training(s01, roles):
+def training(s01, roles, visit=None):
     # Independent implementation of the seven-date #114 quality and selection rules.
     calls = recordings(s01, DIALOGUE, 28)
     retag = recordings(roles, RETAG, 2)
@@ -111,6 +111,8 @@ def training(s01, roles):
             span = seq[left : right + 1]
             if not all(r.usable for r in span) or min(b.t - a.t for a, b in pairwise(span)) <= 2000:
                 continue
+            if visit is not None:
+                visit(seq, left, i, right)
             m, n = seq[i - 1], seq[i + 1]
             out.append(
                 features(seq[right].t - t, t - m.t, n.t - t, sum(m.gaps), sum(n.gaps), right - i - 1)

@@ -1,11 +1,22 @@
 # T-114 · Selection reveals part of the hidden ending
 
-**For 397 of 1,419 masked calls at the birth, the visible neighbors
-settle whether the hidden call was still open at the next start.**
-They settle 699 if we also use a count already present in the
-design. These deductions are consequences of how the examples
-were selected. They give us neither a whale identity nor evidence
-that a listener predicted an ending.
+**Which calls enter the birth test depends on the hidden ending.**
+Replace each possible target separately with a 1 µs placeholder
+**before** assigning overlap numbers. This removes 530 of the
+original 1,419 targets. Every one of the 530 reached the next
+start. The fraction reaching that start drops from 664/1,419
+(46.8%) to 134/889 (15.1%) among the original targets still
+selected. Three different targets also enter, giving 892 in the
+placeholder test. The replacement changes the examples being
+scored, including for a method that simply copies a neighbor.
+
+Within the original selection, two visible durations and relative
+start times settle overlap in 397 cases. Including a count gives
+699. The number itself need not be a model input. **Selection
+uses the numbers** to choose the hidden call, its neighbors
+and the count. The perfect deductions follow from this rule.
+They provide no evidence of what a whale knew or of how the fitted
+model reached its predictions.
 
 [Plan and prior exposure](https://github.com/GusevV1987/whales2human/blob/3db300e4d536507c56e46a0b2150400ce8367107/experiments/masked-overlap-plan.md)
 · [Original study](../theories/failed/masked.md)
@@ -104,7 +115,9 @@ five-call tables, including ties.
   original counts. The earlier full-number check and the restricted
   test use the same observations.
 - Pair each mask with the next mask’s M and N durations in its
-  file, wrapping once. That made 20 mistakes in 398 decisions.
+  file, ordered by the hidden call B's source row, wrapping once.
+  That made 20 mistakes in 398 decisions. The separate disjoint
+  scan instead visits windows in order of the right neighbor R.
   Shifting backwards gave 17 in 394. Neither made a conflicting
   pair of deductions.
 - Replace **each possible target separately** by 1 µs before
@@ -136,3 +149,55 @@ five-call tables, including ties.
 For a blind reconstruction choose the mask before using its true
 duration to define any context. For a listener forecast also require
 independent caller assignments and exclude all later starts.
+
+## Does the information explain the model's score?
+
+After [@siriusfreak’s independent review](https://github.com/DenisSergeevitch/whales2human/pull/437#pullrequestreview-6434550668),
+we [rebuilt both original ridge fits](masked_selection.py)
+on 326 training masks and rechecked the 1,419 birth masks.
+Both models receive the same selected windows. Only the richer
+90-column version gets the immediate neighbors' two durations.
+This distinction matters even though both versions have access
+to some consequences of selection.
+
+| Offline reconstruction | 48 features | 90 features |
+| --- | ---: | ---: |
+| Mean normalized edit loss | 0.346385 | 0.342964 |
+| Predicted the correct side of the next start, among 397 | 391 | 392 |
+
+The gain is the first loss minus the second, using the original
+100 ms edit cost. After splitting by the two implications, it was
+**0.00246 on the 397 settled masks and 0.00379 on the other
+1,022**. With the extra count rule it was 0.00309 on 699 and
+0.00374 on 720. The observed gain is not concentrated on the
+settled masks. This descriptive comparison cannot isolate the
+effect of giving a model those durations. It leaves the original
+three-date transfer failure unchanged. We have no basis to treat
+labels in those other tables as this same numbering rule.
+
+## Where the two planned implications apply
+
+All files belong to one birth. The preregistered minimum of 15
+deductions across three files describes coverage. Zero errors
+follow from the logic once the windows are selected.
+
+| Recording | Masks | Reaches next start | Ends before it | Undecided |
+| --- | ---: | ---: | ---: | ---: |
+| CETI23-277 | 138 | 12 | 33 | 93 |
+| CETI23-278 | 152 | 17 | 31 | 104 |
+| CETI23-279 | 79 | 7 | 16 | 56 |
+| CETI23-280 | 8 | 2 | 1 | 5 |
+| CETI23-281 | 30 | 4 | 5 | 21 |
+| CETI23-282 | 78 | 6 | 16 | 56 |
+| CETI23-283 | 38 | 2 | 6 | 30 |
+| CETI23-285 | 90 | 2 | 18 | 70 |
+| CETI23-286 | 26 | 2 | 5 | 19 |
+| CETI23-287 | 73 | 2 | 9 | 62 |
+| CETI23-288 | 21 | 0 | 4 | 17 |
+| CETI23-289 | 20 | 1 | 3 | 16 |
+| CETI23-290 | 30 | 1 | 6 | 23 |
+| CETI23-291 | 13 | 0 | 3 | 10 |
+| CETI23-292 | 393 | 41 | 69 | 283 |
+| CETI23-293 | 190 | 17 | 43 | 130 |
+| CETI23-294 | 40 | 1 | 12 | 27 |
+| Total | 1,419 | 117 | 280 | 1,022 |
