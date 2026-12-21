@@ -1,0 +1,342 @@
+"""T-787. Classify one marked click and forecast the wearer's next opening."""
+import argparse
+import csv
+import hashlib
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+import xlrd
+from scipy.optimize import minimize
+from scipy.special import expit
+
+HERE = Path(__file__).resolve().parent
+DAYS = ("2015-03-02", "2018-05-20", "2018-05-23")
+DISPUTED = {"sw140b_Coda_27", "sw143a_Coda_8"}
+WAV_DIGEST = "f5b5f3115fc07a30258fc2db369a1ea259a2339a428027b56fe818906e241348"
+
+
+@dataclass
+class Call:
+    day: str
+    rec: str
+    row: int
+    focal: int | None
+    marks: np.ndarray   # recording seconds
+    gap: float          # seconds, zero if first interval unavailable
+    clip: int = 0       # S07 number, zero for May
+    x: tuple = ()       # peak dB, RMS dB, background dB, clipped, ratio dB, sham dB
+    delay_sd: float | None = None
+
+    @property
+    def key(self):
+        return f"{self.rec}/{self.row}"
+
+
+def source(root):
+    sheets = []
+    for name in ("inputs.sha256", "may-audio.sha256"):
+        for line in (HERE / name).read_text(encoding="utf8").splitlines():
+            h, f = line.split()
+            if (f.startswith("S04/") or f == "retag.csv") and digest(root/f).hex() != h:
+                raise ValueError(f)
+            if f.startswith("S04/") and f.endswith(".xls"):
+                sheets.append(root/f)
+    for path in sorted(sheets):
+        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        for i in range(1, sheet.nrows):
+            n, label, _, _, *ts = sheet.row_values(i)
+            m = np.array([v for v in ts if v != ""])
+            if len(m) != n or np.any(np.diff(m) <= 0):
+                raise ValueError((path.name, i+1))
+            day = DAYS[1] if path.name.startswith("sw140") else DAYS[2]
+            yield Call(day, path.stem, i+1, int(label) if label in (0, 1) else None,
+                       m, m[1]-m[0])
+
+    files = {i: root/"S07"/f"{i}.wav" for i in range(1204, 1423)}
+    if hashlib.sha256(b"".join(map(digest, files.values()))).hexdigest() != WAV_DIGEST:
+        raise ValueError("S07 inventory")
+    with (root/"retag.csv").open(encoding="utf8", newline="") as f:
+        rows = dict(zip(range(2, 220), csv.DictReader(f)))
+    durations = {i: float(r["Duration"]) for i, r in rows.items()}
+    joined = {}
+    for clip, path in files.items():
+        frames = sf.info(path).frames
+        matches = [i for i, d in durations.items() if abs(frames-(1+d)*120000) <= 2]
+        if clip == 1390 and not matches:
+            continue
+        i, = matches
+        joined[clip] = i
+    # Check the earlier sequence join, never use it to choose between marks.
+    order = sorted(rows, key=lambda i: (int(rows[i]["REC"].split("_")[-1]),
+                                        int(rows[i]["Whale"]), i))
+    if list(joined.values()) != order or 1390 in joined:
+        raise ValueError("March mapping")
+    for clip, i in joined.items():
+        r = rows[i]
+        gaps = np.array([float(r[f"ICI{j}"]) for j in range(1, 41)])
+        m = float(r["TsTo"]) + np.r_[0, gaps[gaps > 0].cumsum()]
+        if r["Tag"] != "sw061b" or abs(m[-1]-m[0]-durations[i]) > 2/120000:
+            raise ValueError(i)
+        yield Call(DAYS[0], r["REC"], i, int(float(r["Focal"])), m, gaps[0], clip)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).digest()
+
+
+def window(signal, rate, t):
+    p, k = round(rate*t), rate//250
+    if p < k or p+k > len(signal):
+        return None
+    return signal[p-k:p+k]
+
+
+def taper(v):
+    return (v-v.mean()) * np.hanning(len(v))
+
+
+def ratio(v):
+    # 8 ms at either rate gives 125 Hz bins.
+    p = abs(np.fft.rfft(taper(v)))**2
+    return 10*np.log10(p[4:20].sum()/p[24:144].sum())
+
+
+def lag(w):
+    a, b = map(taper, w.T)
+    # Signed, zero-padded cross-correlation. Lags in samples.
+    c = np.correlate(np.pad(a, 3), b)
+    k = int(c.argmax())
+    if k in (0, 6):
+        return k-3
+    x, y, z = c[k-1:k+2]
+    return k-3 + .5*(x-z)/(x-2*y+z)
+
+
+def measure(calls, root):
+    counts = Counter()
+    times = np.sort(np.concatenate([c.marks for c in calls]))
+
+    def alone(t):
+        return np.count_nonzero(abs(times-t) <= .008 + 1e-10) == 1
+
+    if not calls[0].clip:
+        audio, fs = sf.read(root/"S04"/(calls[0].rec+".flac"), always_2d=True)
+        if fs != 60000 or audio.shape[1] != 1:
+            raise ValueError(calls[0].rec)
+    for c in calls:
+        counts["rows"] += 1
+        counts["marks"] += len(c.marks)
+        if c.rec in DISPUTED:
+            counts["disputed"] += 1
+            continue
+        if c.focal not in (0, 1):
+            counts["no_flag"] += 1
+            continue
+        t = c.marks[0]
+        if not alone(t):
+            counts["collision"] += 1
+            continue
+        if c.clip:
+            audio, fs = sf.read(root/"S07"/f"{c.clip}.wav", always_2d=True)
+            if fs != 120000 or audio.shape[1] != 2:
+                raise ValueError(c.clip)
+            t = .5
+        first = window(audio, fs, t)
+        back = window(audio, fs, t-.03)
+        if first is None or back is None:
+            counts["edge"] += 1
+            continue
+        v, u = first[:, 0], back[:, 0]
+        peak = abs(v).max()
+        with np.errstate(divide="ignore", invalid="ignore"):
+            x = (20*np.log10(peak), 10*np.log10(v@v/len(v)), 10*np.log10(u@u/len(u)),
+                 int(peak >= .999), ratio(v), ratio(u))
+        if not np.isfinite(x).all():
+            counts["invalid"] += 1
+            continue
+        c.x = x
+        counts["scored"] += 1
+        counts["clipped"] += x[3]
+        if c.clip:
+            m = c.marks[:5]
+            if len(m) < 5:
+                counts["short5"] += 1
+            elif not all(map(alone, m)):
+                counts["collision5"] += 1
+            else:
+                w = [window(audio, fs, t+(a-m[0])) for a in m]
+                if any(a is None or abs(a).max() >= .999 for a in w):
+                    counts["clip_or_edge5"] += 1
+                else:
+                    c.delay_sd = np.std([lag(a) for a in w[1:]])
+    return counts
+
+
+def logistic(x, y, train):
+    z = (x-x[train].mean(axis=0)) / np.maximum(x[train].std(axis=0), 1e-10)
+    z = np.column_stack((np.ones(len(z)), z))
+    a, b = z[train], y[train]
+
+    def objective(w):
+        v = a@w
+        loss = np.logaddexp(0, (1-2*b)*v).sum() + .5*(w[1:]@w[1:])
+        return loss, a.T@(expit(v)-b) + np.r_[0, w[1:]]
+
+    fit = minimize(objective, np.zeros(a.shape[1]), jac=True, method="BFGS")
+    if np.max(abs(fit.jac)) > 1e-4:
+        raise ArithmeticError(fit.message)
+    return z[~train]@fit.x
+
+
+def classify(calls, details):
+    x = np.array([c.x for c in calls])
+    y = np.array([c.focal for c in calls])
+    days = np.array([c.day for c in calls])
+    scores = np.empty((len(x), 4))
+    for day in DAYS:
+        for j, columns in enumerate(([0, 1, 2, 3], [0, 1, 2, 3, 4], [4], [0, 1, 2, 3, 5])):
+            scores[days == day, j] = logistic(x[:, columns], y, days != day)
+    bits = np.logaddexp(0, (1-2*y[:, None])*scores)/np.log(2)
+    mistakes = (scores >= 0) != y[:, None]
+    gains = []
+    print("day n focal | bits level +band band +sham | errors | gain all unclipped")
+    for day in DAYS:
+        d = days == day
+        delta = bits[:, 0]-bits[:, 1]
+        gains.append([delta[d].mean(), delta[d & (x[:, 3] == 0)].mean(),
+                      (bits[d, 3]-bits[d, 1]).mean()])
+        print(day, sum(d), sum(y[d]), fmt(bits[d].mean(0)),
+              *mistakes[d].sum(0), fmt(gains[-1][:2]))
+    print("mean gain all unclipped vs_sham", fmt(np.mean(gains, axis=0)))
+    g = np.array(gains)[:, 0]
+    print("omit test date", fmt((g.sum()-g)/2))
+    if details:
+        for c, p, loss in zip(calls, scores, bits):
+            print("click", c.key, c.clip, c.focal, fmt(c.x), fmt(expit(p)), fmt(loss))
+    return dict(zip([c.key for c in calls], scores))
+
+
+def pairs(calls, stereo=False):
+    edges = []
+    for a, b in combinations(sorted(calls, key=lambda c: c.row), 2):
+        if not a.x or not b.x:
+            continue
+        if stereo:
+            if a.delay_sd is None or b.delay_sd is None:
+                continue
+        elif a.focal == b.focal:
+            continue
+        diff = abs(a.x[1]-b.x[1])
+        if diff <= 3:
+            edges.append((diff, a.row, b.row, a, b))
+    used = set()
+    for _, i, j, a, b in sorted(edges):
+        if i not in used and j not in used:
+            used.update((i, j))
+            yield a, b
+
+
+def matched(records, details):
+    for stereo in (False, True):
+        tag = "delay" if stereo else "label"
+        all_votes = []
+        for day in DAYS[:1] if stereo else DAYS:
+            votes = []
+            for calls in records.values():
+                if calls[0].day != day:
+                    continue
+                for a, b in pairs(calls, stereo):
+                    truth = b.delay_sd-a.delay_sd if stereo else a.focal-b.focal
+                    v = [.5+.5*np.sign(truth*(a.x[j]-b.x[j])) for j in (4, 1, 5)]
+                    votes.append(v)
+                    if details:
+                        print(tag, a.key, b.key, truth, *v)
+            print(tag, day, len(votes), "wins band louder sham", np.sum(votes, axis=0))
+            all_votes.extend(votes)
+        print(tag, "total", len(all_votes), np.sum(all_votes, axis=0))
+
+
+def triples(calls, counts):
+    for b, a, n in zip(calls, calls[1:], calls[2:]):
+        if (b.focal, a.focal, n.focal) != (1, 0, 1):
+            continue
+        counts["BAB"] += 1
+        if not a.x:
+            counts["no_cue"] += 1
+        elif min(b.gap, a.gap, n.gap) <= 0:
+            counts["invalid"] += 1
+        elif max(a.marks[0]-b.marks[0], n.marks[0]-a.marks[0]) > 10:
+            counts["late"] += 1
+        elif b.marks[1] >= a.marks[0] or n.marks[0] <= a.marks[1]+.1:
+            counts["overlap"] += 1
+        else:
+            yield b, a, n
+
+
+def pace(records, scores, details):
+    totals = []
+    print("gap MAE ms: band hold always level rotated | band gains | settled n gain")
+    for day in DAYS:
+        losses, settled, counts = [], [], Counter()
+        for calls in records.values():
+            if calls[0].day != day or calls[0].rec in DISPUTED:
+                continue
+            turns = list(triples(calls, counts))
+            counts["singleton"] += len(turns) == 1
+            for i, (b, a, n) in enumerate(turns):
+                level, band = scores[a.key][:2] < 0
+                update = .25*(a.gap-b.gap)
+                decoy = .25*(turns[i-1][1].gap-b.gap)
+                pred = b.gap + np.array([band*update, 0, update, level*update, band*decoy])
+                error = 1000*abs(pred-n.gap)
+                losses.append(error)
+                counts["use_band"] += int(band)
+                counts["use_level"] += int(level)
+                if b.marks[-1] < a.marks[0]:
+                    settled.append(error)
+                if details:
+                    print("return", a.rec, b.row, a.row, n.row, int(band), int(level), fmt(error))
+        print(day, dict(counts))
+        if losses:
+            mean = np.mean(losses, axis=0)
+            totals.append(mean)
+            print(day, len(losses), fmt(mean), fmt(mean[1:]-mean[0]), len(settled),
+                  fmt([np.mean([s[1]-s[0] for s in settled])]) if settled else "-")
+    if len(totals) == len(DAYS):
+        m = np.mean(totals, axis=0)
+        print("equal dates", fmt(m), fmt(m[1:]-m[0]))
+
+
+def fmt(v):
+    return " ".join(f"{x:.6f}" for x in v)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    records, counts = defaultdict(list), defaultdict(Counter)
+    for c in source(args.root):
+        records[c.rec].append(c)
+    for calls in records.values():
+        calls.sort(key=lambda c: c.marks[0])
+        counts[calls[0].day].update(measure(calls, args.root))
+    for day in DAYS:
+        print(day, dict(counts[day]))
+    largest = min(records, key=lambda k: (-sum(bool(c.x) for c in records[k]), k))
+    for drop in (None, largest):
+        groups = {r: seq for r, seq in records.items() if r != drop}
+        print("omit recording", drop)
+        details = args.details and drop is None
+        scores = classify([c for seq in groups.values() for c in seq if c.x], details)
+        matched(groups, details)
+        pace(groups, scores, details)
+
+
+if __name__ == "__main__":
+    main()
