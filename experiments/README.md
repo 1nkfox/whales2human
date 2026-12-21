@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Double interval midpoints
+
+[T-672 report](../theories/current/midpoint.md) · [Original plan](midpoint-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+
+Rename the pinned S19A table to `retag.csv`. The checker lists each double gap and every window hit by one-based data row.
+
+```sh
+python3 -IB experiments/midpoint.py "$D"
+python3 -IB experiments/midpoint_check.py "$D"
+```
+
+Two doubles vs 28 ordinary gaps on the only paired date. Both midpoint excesses were zero.
