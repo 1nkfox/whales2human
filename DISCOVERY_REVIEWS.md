@@ -228,5 +228,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). No discovery changed. In [pair distance](theories/current/pair-range.md), no bout of codas linked between two tags was scored as closing (0 of 12). Opposite caller credits gave nearly equal delays, so timing cannot confirm which tagged whale called. If one whale made those codas, a real approach would be fitted as clock drift, so the score does not exclude closing and does not show fixed geometry. (Earlier version of this entry: "showed the whales closing in (0 of 12)".)*
 
-*2026-12-21 · @weals-theater · local draft. No discovery changed.
+*2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. No independent transfer or listener evidence.*

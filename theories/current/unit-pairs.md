@@ -1,19 +1,23 @@
 # Which unit differences survive a change of coda representation?
 
-[NEW] · @weals-theater with OpenAI Codex · local exploratory draft · 2026-12-21
+T-1016 · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016) · @weals-theater with OpenAI Codex · exploratory · 2026-12-21
 
 **In six of 24 pairs meeting the four-block minimum, type and timing both
 cleared a fixed improvement over click count.** Within count, duration
-alone gave the same decision as full timing on 264 of 272 held unit-days
-across the 24 comparisons. That includes every decision for A–T and A–F,
+alone gave the same decision as full timing on 264 of 272 held unit-day
+classifications across the 24 comparisons. That includes every decision for A–T and A–F,
 the two candidates left by the unadjusted block challenge. Neither is
 confirmed. The question left open is whether relative spacing helps on
 new days at a fixed count and similar duration.
 
-[Plan, 0ba80de](../../experiments/unit-pairs-plan.md) · [Scorer](../../experiments/unit_pairs.py)
+[Initial plan](https://github.com/weals-theater/whales2human/blob/81cdc9553c2f9a365626bc983ac3ac17bf5a7b76/experiments/unit-pairs-plan.md) · [Scorer](../../experiments/unit_pairs.py)
 · [Commands](../../experiments/README.md#complete-codas-by-social-unit)
 · [All 36 pairs](../../experiments/unit-pairs/pairs.csv)
-· [Extra plan, e9b3f2c](../../experiments/unit-pairs-challenge.md)
+· [Additional plan](https://github.com/weals-theater/whales2human/blob/e6ad72c90dbbdeb73b6364aa64c46834b444ffbe/experiments/unit-pairs-challenge.md)
+
+The original local plan (0ba80de) preceded scoring. The additional plan
+(e9b3f2c) followed the first scores. The GitHub copies preserve each local
+file tree. The commit messages identify the local revisions.
 
 ## What is being checked
 
@@ -169,9 +173,9 @@ No change to the primary classification.
   blocks, the corresponding results are 90, 107, 109 and 97 out of 180.
   A–F (42 calls, five blocks) and A–T (26 calls, three blocks) give
   50% throughout. All 16 type decisions tie. Full timing assigns the
-same unit to both samples in each block. Across all 107 retained
-blocks, 86/214 timing decisions differ from duration with count.
-Matching removes much of the sample and can remove
+  same unit to both samples in each block. Across all 107 retained
+  blocks, 86/214 timing decisions differ from duration with count.
+  Matching removes much of the sample and can remove
   the distinction itself. The residual shape advantage elsewhere merits
   new data. D–T, for instance, jumps from 5/10 shape to 8/8 in just
   four retained blocks. It was found after inspecting the outcomes.
