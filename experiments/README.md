@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## How much to borrow after a noise label
+
+[T-585](../theories/failed/noise-weight.md) predicts the next marked
+focal opening at the second nonfocal click.
+[Plan](noise-weight-plan.md) · [Additional checks](noise-weight-checks.md)
+· [Script](noise_weight.py) · [S82R credit and terms](../SOURCES.md#s82r-recording-identifiers).
+Fetch the original workbook outside the checkout. The script checks
+its SHA-256. Tested with Python 3.12.16 and openpyxl 3.1.5.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S82R"
+curl -fLsS 'https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx' -o "$D/S82R/Results.xlsx"
+python3 -m venv "$D/weight-venv"
+"$D/weight-venv/bin/python" -m pip install openpyxl==3.1.5
+"$D/weight-venv/bin/python" -I experiments/noise_weight.py "$D/S82R/Results.xlsx" --details
+```
+
+Expect 179 early and 43 later cases. Later errors are 12.515388 ms
+for repeating B and 14.301329 for either trained update. The best
+two fixed weights using the later answers give 12.463827. Each
+`case` line lists date, worksheet rows (B, A, return), prior class,
+rotated class, stricter screen flag, three opening gaps and six
+absolute errors in the order of the MAEs line. The final panel
+excludes sub-ms openings. No manual decisions required.
