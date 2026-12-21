@@ -1082,6 +1082,54 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
 
+## S-PAIR-RECORDS Deployment inventories
+
+Used for the [paired-records audit](theories/current/paired-records.md).
+See [commands](experiments/paired-records/README.md) and SHA-256 checks
+in [audit.py](experiments/paired-records/audit.py) and
+[coverage.py](experiments/paired-records/coverage.py). Accessed
+21 December 2026. Only timing, coverage and provenance checks.
+No original files or exact locations redistributed.
+
+- M. Guerra, L. Hickmott, J. van der Hoop, W. Rayment, E. Leunissen,
+  E. Slooten and M. Moore (2017), [Diverse foraging strategies by a
+  marine top predator](https://doi.org/10.1016/j.dsr.2017.08.012).
+  New Zealand field team. [Author-hosted PDF](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/guerra_etal_2017.pdf),
+  sections 2.1, 3.1 and Table 1. Actual attachment times and durations
+  of the six males, especially 061a/b. Elsevier copyright. No separate
+  permission to share sensor data inferred.
+- Tiago A. Marques and contributing DTAG field and annotation teams,
+  [Estimating sperm whale cue rates to inform passive acoustic density
+  estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377)
+  (2024 supplement). Follow [S429C in PR 429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+  and [S300T in PR 300](https://github.com/DenisSergeevitch/whales2human/pull/300).
+  Use ListOfTagsUsed.txt for region, tag, year and inventory counts.
+  Use clall.txt for tag presence and elapsed click times. No separate
+  licence identified. Link only.
+- Sergi Pérez-Jorge, Cláudia Oliveira, Rui Prieto, Irma Cascão,
+  Patrick J. O. Miller and Mónica A. Silva (2024), [Dive metrics of
+  sperm whales collected between 2017 and 2019 off the Azores](https://doi.org/10.1594/PANGAEA.964726),
+  8 March. Mariana P. Silva, Cláudia Oliveira, Rui Prieto, Irma Cascão,
+  Mónica A. Silva and Sergi Pérez-Jorge (2024), [Foraging data to model
+  energy acquisition and requirements of sperm whales](https://doi.org/10.1594/PANGAEA.968456),
+  23 May. Both CC BY 4.0. Use full tab exports, event metadata,
+  local specimen and dive IDs, segment lengths and timestamps. Reuse
+  after [PR 300](https://github.com/DenisSergeevitch/whales2human/pull/300)
+  and [PR 340](https://github.com/DenisSergeevitch/whales2human/pull/340).
+  Cláudia Oliveira, Sergi Pérez-Jorge, Rui Prieto, Irma Cascão,
+  Paul J. Wensveen and Mónica A. Silva (2022), [Exposure to whale
+  watching vessels affects dive ascents and resting behavior in sperm
+  whales](https://doi.org/10.3389/fmars.2022.914397), published PDF,
+  Table 3, CC BY. Date comparison only. No implied individual mapping.
+- Alec Burslem, Saana Isojunno, Rui Prieto, Mónica A. Silva and
+  Patrick J. O. Miller (2025), [Estimating total body lipid store of
+  free-ranging whales in vivo using drone photogrammetry and biologging tags](https://doi.org/10.1002/ece3.72472),
+  Table 3 and [digital supplement](https://doi.org/10.17605/OSF.IO/BUH2X),
+  OSF CC BY 4.0. Data Products / Field, Body_condition_23.csv (m2s4z v1)
+  and Gliding-model_Estimates_individual.csv (956fs v1). Compare
+  individual, image group and tag IDs. Credit the field, drone and
+  tag teams for the original assignments.
+
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
