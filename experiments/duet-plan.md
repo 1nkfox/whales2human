@@ -365,3 +365,36 @@ Keep any code and findings in [#785](https://github.com/DenisSergeevitch/whales2
 The first extraction at a64ea712 stopped before scoring. The PDF
 reader interleaved right-column text between rows of Table III.
 Crop that table to the left column. No rule or cutoff changed.
+
+### Pulse challenges after 291c1092
+
+The fixed rule got 5/6 same and 19/30 different from earlier towed
+recordings to tags. It rejected only 1/6 closest rivals. All six
+queries accepted at least one wrong name. Pooled 7/9 and 47/72.
+Towed repeats 5/6 and 20/30. Kaikōura 12/32 and 849/992, dropping
+to 9/29 and 704/812 for spans of at least one year. Keep all misses.
+The 46 synchronized clicks differed by .92 ms between receivers.
+
+**Post hoc checks.** A distance tolerance near a graph point can be
+misleading. Derive an optimistic bound on rejection of close rivals
+at 75% true acceptance. Let each earlier and later estimate shift by
+its full reading allowance. Even let each whale change to whichever
+plausible nearest alternative favors the test. Also count how often
+accepting only a unique match would give a correct name.
+
+All published New Zealand endpoint changes are nonnegative. Could
+growth alone explain the failures? Give the rule every advantage in
+hindsight. For each query, grant its true span in years (even though
+the name is hidden), apply the **same** elapsed time to all its
+candidates and subtract a common nonnegative rate times that span.
+On the printed measurements, bound the best possible rejection of
+all alternatives and of the fixed closest rivals at ≥75% true hits,
+over all such rates and all thresholds. Do this on all 32 whales and
+the ≥1 year subset. Include ties as matches. This is a mathematical
+diagnostic on spent outcomes, never a fitted deployment forecast.
+It cannot rule out different growth rates by size or individual.
+
+Use a separate PDF reader and rendered figure to check the data.
+Recount the decisions and challenge any sharp numerical bound with
+a second calculation. Check the influence of a whole animal, not
+a single click. No new threshold or population selected by results.
