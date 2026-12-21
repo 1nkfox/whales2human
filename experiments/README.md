@@ -2794,6 +2794,49 @@ python3 -I experiments/moved_boundary.py "$D/S01/sperm-whale-dialogues.csv" "$D/
 
 The [plan](moved-boundary-plan.md) fixes the 600 ms threshold and the verdict. The script checks both files, stops unless it reproduces the launch scores, then prints each challenge and every flipped row. Expect gains of **+18.33** and **+24.00**, `Score rule alone: SURVIVES` and `Plan verdict: NO VERDICT`, because cutting at the 100 ms gap leaves W01 with 0/74 and 0/84 forecasts. Lines marked post hoc were added after scoring. Add `--details` for every forecast and its peers. The separate implementation from [#167](https://github.com/DenisSergeevitch/whales2human/pull/167) is under [Moved-boundary replay (T03)](#moved-boundary-replay-t03).
 
+## Offbeat clicks
+
+[T-186](../theories/failed/offbeat.md) uses the
+[S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment) and eight
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files from
+[Jacobs et al.](https://data.mendeley.com/datasets/msvscjgtfp/2).
+Keep the original names under `$D/S06`. Download
+`sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`,
+`sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`,
+`sw15_090bprh10.mat` and, for transfer, [`sw16_103aprh10.mat`](https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files/7afdebfe-4510-4aac-b3ce-c891c653445e/file_downloaded).
+[The scorer](offbeat.py) checks SHA-256 against [inputs.sha256](inputs.sha256)
+and the S19A and 103a hashes in the script. Tested with Python 3.14.6.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06"
+curl -fLsS 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/offbeat-env"
+P="$D/offbeat-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/offbeat.py "$D" --details > "$D/development.txt"
+"$P" -I experiments/offbeat.py "$D" --transfer --details > "$D/transfer.txt"
+```
+
+The [plan](offbeat-plan.md) fixes the windows and tests. Expect **209/433**
+wins, mean absolute error 1336.9104 to 1336.5087 ms across dates. For
+103a alone expect **20/35**, 1235.0334 to 1226.5176 ms. The two
+`matched rotation` lines with 5 wins each give 3.82700 ms saved.
+`select` gives prefix dispositions. `case` gives each forecast with
+source row (header = 1), sample index (zero-based), times and errors
+in ms, pulse screen, disputed history and prior rise flags. `match`
+lists the retrospective pairs. No hand selection.
+
+To check the biggest transfer win, use CSV row 3116. Subtract the second
+gap from the first and halve it to get −184.9798 ms. In 103a,
+`floor(10 * (TsTo + ICI1 + ICI2))` is 36159. The highest three-sample
+mean of pitch over indices 36160–36199 is centered at 36161. The
+forecast shifts from 3900 to 3715.0202 ms against a target of 200.
+For the two largest wins (3116 and 3153) compare pitch at indices
+36153 and 82323 respectively with five samples earlier, then repeat
+at 36159 and 82329. For the influence checks average the printed
+`gain` column after excluding the two rows or each REC in turn.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
@@ -3634,6 +3677,26 @@ done
 ```
 
 Expect 2,634 channels, both controls within 1 ms of 0.5 s, 21,981 and 22,088 possible broad placements (22,017 and 22,189 shifted) and zero tight placements. The same command repeats May. Both audio checks use the absolute output of a forward-backward third-order Butterworth bandpass from 2 to 18 kHz. The ±1 ms local maxima for WhAM must exceed six times the channel median. May uses the local median within ±50 ms. See [the plan](two-tag-audio-plan.md) for the distinct matching and control windows.
+
+## Approaching the other opening
+
+[T02 report](../theories/failed/approach-three.md) · [Frozen rules](approach-three-plan.md). Keep the inputs outside the clone. Get the [S01 CSV](#start-with-one-file) and exactly the 27 [S04 worksheets](#other-recordings) in their original formats. Save the [S19A table](../SOURCES.md#s19a-retagged-deployment) as indicated below. The programs verify the file versions. Source data and audio are not bundled. Python 3.11+ and xlrd 2.0.2 suffice. Run from the repository root, with D set to your external input directory.
+
+```sh
+mkdir -p "$D/S19A" "$D/out"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/approach_three.py "$D" --cases > "$D/out/primary.tsv" 2> "$D/out/summary.txt"
+"$P" -I experiments/approach_three.py "$D" --skips > "$D/out/skips.tsv"
+"$P" -I experiments/approach_independent.py "$D" > "$D/out/independent.tsv" 2> "$D/out/recount.txt"
+"$P" -I experiments/check_approach.py "$D/out/primary.tsv" "$D/out/independent.tsv"
+```
+
+Expect 827 unique matches over 17 fields. Each tab-separated row has the excerpt name, original line numbers of current A, prior A, last B and next mark (header 1), outcome, history probability, both cue signs, both candidate probabilities, clean flag, two older-B signs, swapped shape sign and two rotation signs. Pairs are span then shape. NA identifies unavailable controls. The skip list has excerpt, line and reason for 2,197 exclusions within included excerpts. Ten omitted sheets are listed separately in the summary.
+
+Development date means for history, span and shape are .237195, .240432 and .237179. The same scores for April 2016 are .246514, .231775 and .246434 and for May 2018 are .259609, .264267 and .263013. The 2016 case listing and excerpt deletions are post hoc. No manual choice determines a forecast.
 
 ## Next role agreement
 
