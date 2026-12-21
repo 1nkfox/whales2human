@@ -1,0 +1,71 @@
+# Is the five-second tilt forecast robust to who labels the same calls?
+
+@Waland2 with OpenAI Codex · 2026-12-21 · exploratory follow-up to
+[T-244](../theories/failed/vowel-move.md) by @Takexito.
+
+I read the published results, related PRs and analysis code before this plan.
+The corrected secondary pitch savings were +3.56 deg² with hand labels
+(206 cases) and −11.45 with automatic labels (191). These reused dates,
+including spent 1 April 2015, cannot confirm a biological effect. I have
+not looked at the intersection, label differences or new scores.
+
+**Prediction.** At the end of tagged A's coda, adding its spectral category
+(*a* or *i*) will reduce error predicting the magnitude of tagged B's
+change in pitch over the next five seconds, with either labeller **on
+the same calls**. Fit the category direction on other dates. A rival is
+that the labellers cover different parts of the same dives, so different
+training or test examples drive the apparent reversal. Shared activity
+could give either category apparent predictive value before A even calls.
+
+## Freeze
+
+Use the corrected [T-244 build and fit](vowel_move.py) at upstream
+`9fd51e07`, its SHA-checked S01 dates, S19A retagged calls, S58B labels
+and ten S06 v2 sensor files ([credits](../SOURCES.md)). Reproduce both
+full scores. One case is an S19A caller row and a different recipient
+tag. Intersect by row and pair. Require matching features and outcomes.
+Keep the original focal, duplicate-credit, duration, clock, attachment
+proxy and continuous coverage screens. Missing labels mean abstention.
+These are retrospective, annotation-conditional forecasts. The pair
+clock uses the recording as calibration. Neither a direct path nor
+receipt by B is guaranteed.
+
+Use last samples at or before the mapped last click. Ridge (penalty 1,
+intercept free, training-only scaling) knows both depths, prior 10 s
+travel, B pitch and previous 5 s absolute pitch change, A click count
+and 1+1+3 indicator, both 30 s focal counts. Add just the *i* indicator.
+Leave each whole date out and average baseline minus augmented mean
+squared error in degrees² equally across dates. Print per-date scores,
+losses by row, disagreement counts and exchange counts.
+
+1. Train and test on the intersection for both readings. Require ≥3 dates
+   with ≥10 common cases and both categories under both readings, else
+   inconclusive. Nonpositive average saving for either reading retires the
+   robust-improvement prediction. For a lead require both positive on
+   ≥3 dates, still positive after removing the largest date and refitting,
+   and above the 95th percentile of 999 circular shifts of the paired
+   labels within directed pair and rhythm type (seed 20261221). Other
+   outcomes are inconclusive. Report all date omissions and the range
+   after deleting one directed T-244 exchange at a time and refitting.
+   Shifts are diagnostics with few dates and repeated calls.
+2. Isolate coverage by switching training and test sets separately between
+   full and common within each labeller. Average the two orders of
+   switching. Compare with the pure label change on common cases.
+   Test agreement-only cases too. If ≤16 contested calls, bound savings
+   over every binary resolution with refitting, otherwise show one-label
+   flips from each endpoint. This is sensitivity, never model selection.
+3. Try to break the timing interpretation. Move both motion histories and
+   the five-second target ten seconds earlier on common events, recount
+   earlier focal activity there, retaining current coda descriptors as a
+   placebo. Require that target to finish before the first click. Compare
+   on identical supported rows. Separately require a unique nonwearer
+   mark on B with equal count, gaps within 2 ms and start within 1.5 s
+   of the mapped start. Repeat on this subset, taking B's own marked end
+   for its sensors and history. Report support even if too thin to score.
+   Neither check can rescue the primary.
+
+Replay from the root with `python -I experiments/pitch_labels.py "$D" --details`
+using the [T-244 inputs](README.md#vowel-and-movement). Check the common
+case keys and held-out errors independently. The next decisive sample
+would have synchronized paired tags, verified arrivals and blinded
+spectral readings on every qualifying call.
