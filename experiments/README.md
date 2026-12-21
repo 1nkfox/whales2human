@@ -1445,6 +1445,7 @@ at `S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both hashes are checked.
 ```sh
 python3 -I experiments/overlap_boundaries.py "$D"
 python3 -I experiments/overlap_boundaries.py "$D" --labels
+python3 -I experiments/overlap_boundaries.py "$D" --groups
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1453,13 +1454,21 @@ layouts. Per-record events use S01 start IDs. Variant gains and losses
 are relative to all separate rows at S01 times. The event ledger uses
 each table's own IDs.
 
-The CSV compares the 324 pairs (`paired`), those pairs plus the four
+The `--labels` CSV compares the 324 pairs (`paired`), those pairs plus the four
 complete groups (`plus4`), then both plus the flagged timing case
 (`joint`). Each table uses its own boundaries. Read `record` for one
 REC, `total` for all five and `omit` for the other four. O and E count
 different labels, `same_*` gives the increment for equal labels and
 `all_*` includes both. Expect zero added overlaps and 44.81 / 44.51
 added to E in the joint totals. The JSON includes the same rows in `labels`.
+
+Use `--groups` for the [sw061b deletion](../theories/current/overlap-boundaries.md#which-groups-put-the-ratio-below-one)
+without the flagged 23 clicks. Each table supplies 81 rows, also in
+`groups_without_061` in JSON. Columns g1340 through g1753 use S19A
+row IDs. Fix the table and the other three groups. Compare `absent`
+to `split` for added series, then `split` to `joined` for boundaries
+alone. Read `all_O`, `all_E` and `all_ratio` for the all-start result.
+Expect 80 / 77.918 with all absent and 82 / 83.892 with all joined.
 
 ## Overlap without roles
 

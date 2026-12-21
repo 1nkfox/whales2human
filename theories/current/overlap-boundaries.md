@@ -122,8 +122,50 @@ against an increase of 6.91 / 5.97 expected. The ratios fall to
 boundaries. The cross-role excess survives every deletion at all
 three levels of coverage.
 
+## Which groups put the ratio below one?
+
+After dropping sw061b, keep the 217 matched rows per table and leave
+out the 23 flagged clicks. Start at **80 / 77.918 ≈ 1.02672** without
+role filtering. For each of the four complete groups above, omit it,
+add its separate pieces or join those pieces at fixed click times.
+Repeat all 81 combinations on each table's times. This follow-up uses
+the same recordings after seeing the pooled result.
+
+**Groups 1340 and 1753 together suffice at any boundaries.** Neither
+adds an observed overlap. Adding their separate pieces raises E to
+81.042. Joining within each group lowers E to 80.527, still above 80.
+Groups 1347 and 1376 each add one overlap. Together they stay above
+one for every layout. No single group suffices. Any three suffice.
+
+The table shows O/E for each two-group subset. Each join acts within
+one group. First and second follow the order of the S19A row IDs on
+the left. Both sets of click times give the same rounded values.
+
+| Groups included | O | Both split | Join first only | Join second only | Join both |
+|---|---:|---:|---:|---:|---:|
+| 1340 + 1753 | 80 | 0.98714 | 0.98991 | 0.99067 | 0.99345 |
+| 1347 + 1376 | 82 | 1.00481 | 1.00767 | 1.00666 | 1.00964 |
+| 1340 + 1347 | 81 | 0.99741 | 1.00031 | 1.00019 | 1.00319 |
+| 1340 + 1376 | 81 | 0.99750 | 1.00040 | 0.99926 | 1.00228 |
+| 1347 + 1753 | 81 | 0.99467 | 0.99741 | 0.99821 | 1.00097 |
+| 1376 + 1753 | 81 | 0.99476 | 0.99652 | 0.99830 | 1.00007 |
+
+For the last pair, joining both leaves just 0.006 more overlaps than
+expected. The threshold crossing is descriptive.
+
+Across 108 ways to change one group with the other three fixed
+(4 × 27 per table), adding its separate pieces always lowers O/E
+and takes it below one in 39 cases.
+Joining those pieces always raises O/E and restores it above one in
+eight cases. Within a REC, E equals (rows − 1) times summed durations
+divided by span. Joining removes starts, which here outweighs adding
+the gaps to the durations. With all four groups, O stays at 82 and E
+falls from 84.831 to 83.892 on either clock. The decline below one
+therefore occurs when the extra series enter the sample.
+
 A separate rational-arithmetic enumeration confirmed the ordered event
-changes, both label counts, expectations and deletion scores.
+changes, both label counts, expectations, deletions and all 81 layouts
+on each table's times.
 
 ## Limits
 

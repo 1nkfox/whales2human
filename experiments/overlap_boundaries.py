@@ -17,8 +17,10 @@ FILES = {
              "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"),
 }
 LOCAL = "sw106a002_9999"
-RECS = (LOCAL, "sw061b002_14375", "sw078a001_3209", "sw085a002_9376", "sw090a004_29065")
+GROUP_OMIT = "sw061b002_14375"
+RECS = (LOCAL, GROUP_OMIT, "sw078a001_3209", "sw085a002_9376", "sw090a004_29065")
 SHIFT = 3228
+STATES = ("absent", "split", "joined")
 
 
 class Series(NamedTuple):
@@ -155,16 +157,16 @@ def layouts(a, b, rec):
     result = {}
     for side in FILES:
         context = [a[i] if side == "S01" else b[j]._replace(row=i) for i, j in pairs.items()]
-        primary = score(context)
         masks = {}
-        for flags in product((False, True), repeat=len(joins)):
-            selected = frozenset(k for k, yes in zip(joins, flags) if yes)
+        for states in product(STATES, repeat=len(joins)):
             rows = context.copy()
-            for j, ids in joins.items():
+            for (j, ids), state in zip(joins.items(), states):
+                if state == "absent":
+                    continue
                 times = (tuple(t for i in ids for t in a[i].times)
                          if side == "S01" else b[j].times)
                 assert len(times) == sum(len(a[i].times) for i in ids)
-                if j in selected:
+                if state == "joined":
                     rows.append(Series(ids[0], times, b[j].role))
                 else:
                     start = 0
@@ -172,19 +174,19 @@ def layouts(a, b, rec):
                         end = start + len(a[i].times)
                         rows.append(Series(i, times[start:end], a[i].role))
                         start = end
-            masks[selected] = score(rows)
+            masks[states] = score(rows)
         # Cross-check the observed endpoint with unmodified rows and actual locators.
         if side == "S01":
             direct = [a[i] for i in pairs] + [a[i] for ids in joins.values() for i in ids]
-            native = masks[frozenset()]
+            native = masks[("split",) * len(joins)]
         else:
             direct = [b[j] for j in names.values()]
-            native = masks[frozenset(joins)]
+            native = masks[("joined",) * len(joins)]
         check = score(direct)
         mapped = native["events"] if side == "S01" else sorted(
             (names[i], names[j]) for i, j in native["events"])
         assert check == dict(native, events=mapped)
-        result[side] = primary, masks
+        result[side] = masks[("absent",) * len(joins)], masks
     return result, names, audit
 
 
@@ -222,6 +224,22 @@ def label_rows(cases, native):
                            same_O=v["all_O"] - v["O"], same_E=v["all_E"] - v["E"])
 
 
+def group_rows(cases, audit, keys):
+    """The sw061b deletion, with the flagged sw106a case always absent."""
+    for s in FILES:
+        for states in product(STATES, repeat=len(keys)):
+            choice = dict(zip(keys, states))
+            records = []
+            for r in RECS:
+                if r == GROUP_OMIT:
+                    continue
+                primary, masks = cases[r][s]
+                mask = tuple(choice[k] for k in audit[r]["confirmed"])
+                records.append(primary if r == LOCAL else masks[mask])
+            columns = {f"g{k}": state for k, state in choice.items()}
+            yield dict(table=s, omitted=GROUP_OMIT, **columns, **pool(records))
+
+
 def analyze(root):
     (a, bad_a), (b, bad_b) = [read(root, s) for s in FILES]
     cases, names, audit = {}, {}, {}
@@ -238,10 +256,11 @@ def analyze(root):
                 records = {}
                 for r in RECS:
                     if r == LOCAL:
-                        mask = frozenset([SHIFT] if joined else [])
+                        mask = ("joined" if joined else "split",)
                         records[r] = cases[r][clock][1][mask]
                     else:
-                        mask = frozenset(chosen).intersection(audit[r]["confirmed"])
+                        mask = tuple("joined" if k in chosen else "split"
+                                     for k in audit[r]["confirmed"])
                         records[r] = cases[r][s][1][mask]
                 observed = clock == s and (joined == (s == "S19A")) and all(
                     f == joined for f in flags)
@@ -269,6 +288,7 @@ def analyze(root):
                     for scores in endpoints.values() for omit, v in scores.items())
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
                 per_record=native, labels=list(label_rows(cases, native)),
+                groups_without_061=list(group_rows(cases, audit, keys)),
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -299,13 +319,16 @@ if __name__ == "__main__":
     mode.add_argument("--json", action="store_true")
     mode.add_argument("--labels", action="store_true",
                       help="write CSV comparing cross-role and all starts by REC, total and omission")
+    mode.add_argument("--groups", action="store_true",
+                      help="write CSV for absent, split or joined groups without sw061b")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:
         print(json.dumps(result, indent=2, allow_nan=False))
-    elif args.labels:
-        writer = csv.DictWriter(sys.stdout, fieldnames=list(result["labels"][0]), lineterminator="\n")
+    elif args.labels or args.groups:
+        rows = result["labels" if args.labels else "groups_without_061"]
+        writer = csv.DictWriter(sys.stdout, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
-        writer.writerows(result["labels"])
+        writer.writerows(rows)
     else:
         summary(result)
