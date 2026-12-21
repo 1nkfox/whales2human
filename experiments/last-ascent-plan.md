@@ -86,3 +86,32 @@ Replay with Python 3.12+, NumPy and SciPy from the repository root.
 Run `python3 -I experiments/last_ascent.py DATA` with original files
 under DATA/S06. Independently recount key observations and check
 the effect of omitting each recording date.
+
+## Which of #509's actual minutes does the screen remove?
+
+[T-531](https://github.com/DenisSergeevitch/whales2human/pull/531).
+[First plan](https://github.com/weals-theater/whales2human/blob/65088d2021d4c943f90b0722ef46da8af4bd8196/experiments/last-ascent-plan.md).
+After 26/89 first warnings in the B-only check were flat, ask whether
+this also happens on the actual grid in #509. The first 061c decision
+at 22,560 s has range 3.294 m in its preceding 30 s even though the
+interval **between** the seven issues is flat. Only three flagged
+tags supply a terminal comparison. Keep those limits.
+
+Rebuild the [published eligibility](https://github.com/Waland2/whales2human/blob/ec87e784771ac92645f314f6af04aee2b113fd36/experiments/shallow-search/plan.md)
+on 119ab, 061bc, 078ac and 090ab, then separately 091ab at the original
+offset. No model fitting or reforecast. Use both directions and offsets
+as published. Add [Marques's supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+clall.txt (SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2,
+DATA/S429C/clall.txt). Read time and deployment only. Check 68 windows
+and 17 flat in development, 66 windows in April. Stop on a mismatch.
+
+Report which of the flat windows precede a qualifying crossing within
+180 s, how many distinct crossings lose a warning and how many lose
+**all** their warnings. Conservatively count repeated predictions for
+a given tag and crossing once. Also report how many flat windows have
+a later qualifying 30 m crossing anywhere in the usable trace, and
+which of the seven 061c minutes escape exclusion. A single lost positive
+is sufficient for a counterexample on this narrower sample. Absence of
+later dives cannot verify release. The aggregate coverage results,
+#509's outcomes and current B-only results are already known. All are
+retrospective diagnostics. Do not reselect a depth or time threshold.
