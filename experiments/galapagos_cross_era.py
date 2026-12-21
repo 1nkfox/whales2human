@@ -1,10 +1,9 @@
-"""T-201. Galapagos coda structure across 36 years and two annotation teams.
+"""T-201. Galapagos coda length summaries for S02 GAL and S03.
 
 Compares S02 Galapagos (GAL, 1978-2014, Hersh et al.) with S03 Galapagos (2023,
-Beguš). Tests whether the short-coda structure underlying the W01 ceiling (#184,
-#193) is a stable regional signature, and whether S03's length/pace fall within the
-S02 clan envelope (clan mix) rather than requiring a temporal shift. Also applies
-the unchanged W01 rule to both collections.
+Beguš). Reports length summaries, three marginal ranges against the S02 clan
+envelope, date-bootstrap differences, and the unchanged W01 rule. Frozen gate
+labels are sample summaries. They are not a stability test or a clan-mix claim.
 
 Caller-association only; neither table has identity; no recipient claim. Both
 collections reused elsewhere -> exploratory reanalysis, not replication.
@@ -144,10 +143,11 @@ def main():
                          f"{s['le5']:.4f}", f"{s['le7']:.4f}", f"{s['ge9']:.4f}",
                          f"{s['first_gap_ms']:.2f}"])
 
-    # Gate 1: short-coda signature stable.
+    # Gate 1: frozen short-coda screen. Sample summary, not a stability test.
     g1 = all(summaries[c]["median"] <= 7 and summaries[c]["ge9"] <= 0.20
              for c in ["S02_GAL", "S03"])
     print(f"\nGate 1 short-coda signature stable (median<=7, >=9<=0.20 both): {g1}")
+    print("  sample summary only; not a stability test")
 
     # Gate 2: clan envelope.
     clan_med = [summaries[c]["median"] for c in CLANS]
@@ -167,6 +167,7 @@ def main():
     else:
         v = "inconclusive"
     print(f"  frozen verdict: {v}")
+    print("  three marginal ranges only; not a common-mix or annotation claim")
 
     # Gate 3: date-bootstrap difference S03 - S02GAL.
     med_lo, med_hi = boot_diff(s03, s02, lambda x: median(it[2] for it in x),
@@ -195,6 +196,7 @@ def main():
             w.writerows(rows_csv)
         print(f"\nwrote {args.csv}")
     print(f"\nPRIMARY verdict: {v}")
+    print("Frozen labels are sample summaries, not a stability or clan-mix finding.")
 
 
 if __name__ == "__main__":
