@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from itertools import accumulate, combinations, islice
 from pathlib import Path
-from statistics import median
+from statistics import fmean, median
 
 # Historical field roster and coarse age classes from #196. Times in ns.
 UNIT = {i: u for u, ids in {"F": "5130 5560 5561 5563 5722 5703 5727",
@@ -201,6 +201,20 @@ def challenges(rows):
     best = min((sum(v*abs(x-m*y)/MS for v, x, y in zip(w, residuals, slope)), m)
                for m in points)
     print("oracle error, multiplier, saving", numbers([*best, r-best[0]]))
+    print("equal-case repeat, sex, all", numbers(fmean(c) for c in
+          list(zip(*(t.errors() for t in rows)))[:3]))
+
+    # Secondary pace control. A filter can remove breakpoints but adds none.
+    ratios = [max(t.a.gaps[0], t.b.gaps[0])/min(t.a.gaps[0], t.b.gaps[0]) for t in rows]
+
+    def filtered(limit, m):
+        return sum(v*abs(x - (m*y if z <= limit else 0))/MS
+                   for v, x, y, z in zip(w, residuals, slope, ratios))
+
+    print("factor two n same, loss", sum(t.same and z <= 2 for t, z in zip(rows, ratios)),
+          numbers([filtered(2, 1)]))
+    low = min(filtered(z, m) for z in set(ratios) | {1} for m in points)
+    print("oracle ratio + multiplier error, saving", numbers([low, r-low]))
 
     blocks = defaultdict(list)
     for i, t in enumerate(rows):

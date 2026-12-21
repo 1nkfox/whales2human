@@ -112,3 +112,22 @@ Also shift all six by each control offset and compare the peak ranks
 over the same 21 positions. This diagnostic can see the outcome and
 never changes a forecast. Require exact multichannel overlap along
 the path linking the two excerpts to trust their relative clock.
+
+## After development, before the 2010 score
+
+[First scorer](https://github.com/Waland2/whales2human/commit/77545aa01bac3cad62ef529927cbf0f7d4303ca5)
+on 2005 gave 18 decisions, repeat 43.972121 ms, sex 46.098527,
+everyone 46.588849. Sex equalled stage throughout. In 644 → 667
+the two first gaps were 28.5 and 420.2 ms. Perhaps the animals have
+to be keeping broadly similar time already. As a secondary check
+make the same update only within a factor of two on the first gaps.
+Bound the best possible saving over repeat even choosing both the
+maximum ratio and the multiplier in [0, 2] with the answers visible.
+Also compare the equal-case score. No change to the verdict rule.
+
+Use a separate reading of S82R and reconstruct the clock by finding
+the first 10 ms of one PCM excerpt in another, checking every shared
+sample. Group 66 has a link of just 1,109 samples. Require a unique
+alignment and report unresolved fragments. Count length agreement
+to one sample plus 0.1 ms for the table precision. The link itself
+depends on duration, so this cannot validate the identity of a whale.
