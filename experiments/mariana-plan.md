@@ -65,3 +65,24 @@ memberships rather than assuming one per UID. Only detector 1 enters
 the forecast as planned. Check both channels there. The UID join by
 event is unchanged. The detections file contains an RDS object with
 an rda suffix. Read the stored arrays only.
+
+## After both dates
+
+[47f0452e](https://github.com/vezmenov/whales2human/commit/47f0452e)
+produced 55 primary scores all on OE16 on 12 July, error
+153.145455 → 187.500000 ms. July 13 allowed no qualifying
+comparison. No threshold changes. Check the following alternatives.
+
+- Count histories compatible with a fixed delay between two pairs
+  of marks allowing 20 ms difference in their gaps, then drop those
+  cases. This cannot exclude other reflected paths. Check the cost
+  of requiring the angle intervals for the complete tracks to be
+  separated after multiplying errors by 1.5.
+- Take nonoverlapping five-mark cases in order of issue, reserving
+  all marks used so far. Show the most helpful and harmful examples
+  and how much the four unknown continuations could save at most.
+- The trigger favors long B intervals. Match to an uncued case in
+  the same event within .025 of B2's angle, closest in B gap within
+  25 ms, then nearest issue time. Allow reuse of controls. Report
+  the raw gain difference to see whether the cue is needed. Also
+  check if any common nonnegative extension up to 10% can help.
