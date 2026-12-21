@@ -123,6 +123,73 @@ def check_interior(f, anchor, gap):
     assert sorted(corr)[1] >= .70
     print("earlier", anchor[0], hits, "correlation", np.round(corr, 4),
           "movement to stronger peak (ms)", np.array(movement)/50)
+    return hits
+
+
+def check_extra(root, f, r, earlier, ch, span):
+    """Rebuild the two extra receiver matches independently of the track search."""
+    ref = np.array(r["ticks"])[:, 4:]
+    times = np.column_stack([ref, earlier, r["follow"]])
+    five = times[0, [0, 1, 2, 3, 5]]
+    start = (five[0]-span-65000)//5000*5000
+    f.seek(4*start)
+    x = f.read(4*(five[-1]+span+5000-start))[:, ch]
+    b, a = butter(4, [4000, 20000], fs=200000, btype="band")
+    y = lfilter(b, a, x)
+    rms = np.sqrt(np.convolve(y[::4]**2, np.ones(25)/25, "same"))
+
+    def peaks(width, ratio):
+        hits = []
+        for j in np.flatnonzero(maximum_filter1d(rms, width) == rms):
+            if j < 55000 or j > len(rms)-1251:
+                continue
+            lo = (j-50013)//5000*5000
+            bg = np.median(rms[lo:lo+50000])
+            if rms[j] >= ratio*bg > 0:
+                hits.append(j+start)
+        return np.array(hits)
+
+    primary = peaks(2501, 2.8)
+    shifts = primary[abs(primary-r["t"]) <= span]-r["t"]
+    matched = []
+    for s in shifts:
+        differences = abs(five[:, None]+s-primary)
+        if np.all((differences <= 200).sum(axis=1) == 1):
+            matched.append((s, primary[differences.argmin(axis=1)]))
+    (shift, anchors), = matched
+    weak = peaks(301, 2.3)
+    target = earlier[0]+shift
+
+    def probe(d):
+        diff = abs(weak-target-d*50)
+        if sum(diff <= 200) != 1 or any(np.any(abs(diff-j) <= 200) for j in (1000, 2000)):
+            return None
+        return int(weak[diff.argmin()])
+
+    hit = probe(0)
+    assert hit is not None
+    grid = [(d, probe(d)) for d in range(-400, 401, 10) if d]
+    errors = [abs(h-target-50*d) for d, h in grid if h is not None]
+    k, j = 4*(anchors[3]-start), 4*(hit-start)
+    template = y[k-120:k+120]
+    windows = np.lib.stride_tricks.sliding_window_view(y[j-200:j+200], 240)
+    cc = max(abs(windows@template)/np.linalg.norm(template)/np.linalg.norm(windows, axis=1))
+    extra = np.insert(anchors, 4, hit)
+    print("extra", r["t"], "offset", shift, "ticks", extra,
+          "residual ms", (extra-times[0]-shift)/50, "correlation", round(float(cc), 4))
+    print("qualifying displacements ms", [d for d, h in grid if h is not None],
+          "of", len(grid), "as close", sum(e <= abs(hit-target) for e in errors))
+
+    raw = (root/"channels.yaml").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744":
+        raise ValueError("check channels.yaml")
+    blocks = raw.decode().split("position_m:")[1:]
+    pos = np.array([[float(line.split()[1]) for line in blocks[c].splitlines()[1:4]]
+                    for c in (0, 1, 2, ch)])
+    arrivals = np.vstack([times, extra])
+    margin = [np.linalg.norm(pos[i]-pos[j])*1000/1469-abs(arrivals[i]-arrivals[j])/50
+              for i in range(4) for j in range(i)]
+    print("minimum pairwise travel slack ms", np.min(margin, axis=0).round(3))
 
 
 def check_state(f, marks, file):
@@ -154,7 +221,7 @@ def check_state(f, marks, file):
     return int(busy), int(weak)
 
 
-def check_row(f, r):
+def check_row(f, r, layout=None):
     marks = np.array(r["ticks"])
     assert np.diff(np.sort(marks), axis=1).min() >= 1200
     assert marks[0, 6] < marks[0, 3] < marks[0, 7] == r["t"]
@@ -189,12 +256,17 @@ def check_row(f, r):
     usable = gap > 12500 and np.all(last > marks[:, 3])
     assert usable == (r["status"] == "ok")
     if usable and gap != r["alternative"]:
-        check_interior(f, marks[:, 7], r["alternative"])
+        earlier = check_interior(f, marks[:, 7], r["alternative"])
+        if layout is not None:
+            for name, t, ch, radius in [("2023-12-19--22-00-00.flac", 28286776, 5, 175000),
+                                        ("2023-12-21--22-00-00.flac", 2701790, 3, 75000)]:
+                if r["file"] == name and r["t"] == t:
+                    check_extra(layout, f, r, earlier, ch, radius)
     event = int(abs(gap-m) > m/10)
     return result, [(base+bump-event)**2 for bump in (0, .1*alarm)] if usable else None
 
 
-def main(root, log):
+def main(root, log, extra):
     if log is None:
         check_tags(root)
         return
@@ -217,7 +289,7 @@ def main(root, log):
             for r in trials:
                 assert seen.isdisjoint((r["a"][0], r["t"]))
                 seen.update((r["a"][0], r["t"]))
-                scores, loss = check_row(f, r)
+                scores, loss = check_row(f, r, root if extra else None)
                 pairs[name[:10]].append(scores)
                 if loss is not None:
                     errors[name[:10]].append(loss)
@@ -234,10 +306,13 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("log", type=Path, nargs="?")
     p.add_argument("--day", action="store_true", help="check timing against all 21 tag sheets")
+    p.add_argument("--extra", action="store_true", help="also recheck B2 and C with channels.yaml")
     args = p.parse_args()
+    if args.extra and not args.log:
+        p.error("--extra takes a dev log")
     if args.day:
         if args.log:
             p.error("--day takes only the input directory")
         day_links(args.root)
     else:
-        main(args.root, args.log)
+        main(args.root, args.log, args.extra)
