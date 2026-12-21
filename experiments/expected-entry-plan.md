@@ -164,3 +164,16 @@ their third-versus-first order at nearby peaks. See the [report](../theories/fai
 for every date, counts, exclusions, uncertainties and limits. Retire
 the forecast, preserve the positive May comparison and leave the
 identity and response question open.
+
+## After review · 2026-12-21
+
+[@siriusfreak's recount](https://github.com/DenisSergeevitch/whales2human/pull/837#pullrequestreview-6443576675)
+suggested comparing the click order with what the scoring window alone
+allows. All outcomes and the review estimates are already known. Keep
+the scorer and verdict fixed. For each quick marked pair, hold A's
+third click fixed and place B uniformly in its half-second window.
+Combine the resulting probabilities to check how often at least as many
+starts would precede click three. Compare raw return rates by development
+date and by May clip, permuting within clips at fixed margins. Check
+the recording time left on May forecasts without a marked return.
+These are post hoc checks on the same observations.
