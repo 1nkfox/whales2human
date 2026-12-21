@@ -26,6 +26,10 @@ that the same animal returned or heard a cue. [Two further dates](#two-more-date
 gave a small gain for the next non-wearer start. Matching recent
 activity again reversed it on average.
 
+When the **potential responder wore the recorder**, an incoming call
+helped predict an [early return](#did-the-wearer-break-its-own-rhythm)
+on average. That follow-up also failed a planned test.
+
 ## What was forecast
 
 A coda is a short series of clicks. Call the tagged whale A. B is a
@@ -382,6 +386,30 @@ block, four overlaps, three long waits and eight unsafe intervals.
 An independent calculation using the Calamine spreadsheet reader
 and elapsed-time matrices reproduced the 141 cases, bounds, activity
 and future checks, and shift counts.
+
+## Did the wearer break its own rhythm?
+
+We followed up the 200–1,000 ms lead with the roles reversed. The
+wearer is now the potential listener. The first mark of a different
+voice reaches its recorder before the forecast. At 200 ms steps,
+predict a start at least 200 ms ahead of the wearer's previous
+pace, accounting for prior activity, depth, vertical speed and pitch.
+
+On development, 32 early returns followed the cue against 15.38
+expected. The gain of +.00632 nats per pause exceeded .005, but
+65 of 999 timing shifts did at least as well (49 allowed). With two
+clicks already present and distinct internal pulse spacings there
+were 5 vs 4.91. Later, 5 vs 1.46 came from just 15 cued pauses,
+below the planned 40. **Retire this forecast too.**
+
+The [stereo examples](../../experiments/join-advance.md#a-stereo-hit-and-a-miss-from-the-same-day)
+show a return after 717 ms and a miss after an acoustically distinct
+cue. In the [May example](../../experiments/join-advance.md#the-clearest-may-hit-starts-too-early-for-click-two)
+that passed the opening waveform comparison, the apparent response
+started 50 ms before the second incoming click. A role swap is
+plausible. [Full results and exclusions](../../experiments/join-advance.md)
+· [Decisions](../../experiments/join-advance-plan.md)
+· [Replay](../../experiments/README.md#early-returns-on-the-wearers-clock).
 
 ## Coverage and next test
 

@@ -4335,3 +4335,74 @@ the gain can exceed the better endpoint by at most 0.002²/32. This
 applies to the maximizing assignment too, even if a different choice
 wins at an endpoint. The summed maximum slope at β = 8 is negative
 for both screens, so no fixed assignment improves further.
+
+## Early returns on the wearer's clock
+
+[Report](join-advance.md) · [Original decision and follow-ups](join-advance-plan.md)
+· [Forecast](join_advance.py) · [Acoustic checks](join_audio.py).
+Use the same external `D`, `wav`, Python 3.12 environment, `retag.csv`
+and May workbooks as [above](#one-second-joins). Install soundfile
+for May. The five synthetic checks need only NumPy and SciPy.
+
+```sh
+py="$D/venv/bin/python"
+"$py" -m pip install soundfile==0.13.1
+"$py" -I -B -m unittest discover -s experiments -p test_join_advance.py
+```
+
+Obtain the following 14 files from [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture)
+in `$D/S06/`. The script checks the [launch](inputs.sha256) and
+[recipient](recipient/inputs.sha256) hashes. You may download just
+the named files from the [archive](https://data.mendeley.com/datasets/msvscjgtfp/2).
+The full ZIP is about 3 GB. This example extracts only the needed files.
+
+```sh
+mkdir -p "$D/S06"
+curl -fLsS --retry 3 https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/s06-v2.zip"
+unzip -j -n "$D/s06-v2.zip" \
+  '*/sw14_106aprh10.mat' '*/sw14_114bprh10.mat' '*/sw14_119bprh10.mat' \
+  '*/sw15_061bprh10.mat' '*/sw15_078aprh10.mat' '*/sw15_085aprh10.mat' \
+  '*/sw15_090bprh10.mat' '*/sw15_091bprh10.mat' '*/sw15_097aprh10.mat' \
+  '*/sw15_100bprh10.mat' '*/sw16_103aprh10.mat' '*/sw16_115bprh10.mat' \
+  '*/sw16_133aprh10.mat' '*/sw16_134aprh13.mat' -d "$D/S06"
+"$py" -I experiments/join_advance.py "$D" --cases > "$D/development.txt"
+"$py" -I experiments/join_advance.py "$D" --later --cases > "$D/later.txt"
+```
+
+For the additional tests use the [51 WhAM excerpts](lead-runs/clips.sha256)
+selected below from [Paradise et al., S07](../SOURCES.md#s07-wham-clips)
+and [nine mono clips](join-may-audio.txt) from
+[Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings)
+([audio hashes](may-audio.sha256)). The stereo command adds the
+source audit to the same development forecast.
+
+```sh
+for n in 1217 1218 1219 1242 1243 1244 1261 1262 1263 1264 1265 1266 \
+         1267 1268 1269 1274 1276 1277 1278 1280 1294 1295 1296 1297 \
+         1309 1310 1311 1320 1321 1335 1361 1362 1363 1382 1392 1393 \
+         1394 1395 1397 1398 1399 1400 1401 1402 1403 1406 1407 1416 \
+         1417 1420 1421
+do
+  curl -fLsS --retry 3 "$wav/$n.wav" -o "$D/S07/$n.wav" || break
+done
+tr -d '\r' < experiments/join-may-audio.txt | while read -r name id
+do
+  url="https://drive.usercontent.google.com/download?id=$id&export=download"
+  curl -fLsS --retry 3 "$url" -o "$D/S04/$name" || break
+done
+"$py" -I experiments/join_advance.py "$D" --stereo --cases > "$D/stereo.txt"
+"$py" -I experiments/join_advance.py "$D" --may --cases > "$D/may-early.txt"
+```
+
+Expect 597, 111 and 132 pauses. Cued hits against history are
+32 vs 15.38351, 5 vs 1.46046 and 14 vs 4.38102. Equal-date gains
+are +.0063244, +.0187354 and +.0343890 with 65, 38 and 0 of
+999 shifts at least as good. In `step` rows, read recording,
+three wearer rows (header = 1), decision time in ns, outcome,
+cue rows or a dash, two-click and pulse flags, history and
+updated probabilities and log gain. A cued zero is a missed
+step. May has no per-click pulse grid, so ignore its `ipi`
+columns. Expect the stereo opening check to retain 28, 64,
+66, 68 and 218. In May the two passing `audio` pairs are
+sw140b clips 13 rows 5→6 and 25 rows 6→7. Only the second also
+passes the `prior` check in time. No manual scoring.
