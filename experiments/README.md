@@ -2117,6 +2117,25 @@ files for 14_114b, 14_119b, 15_061b, 15_078a, 15_085a, 15_090a and
 and [S58B](../SOURCES.md#s58b-spectral-labels) tables as follows.
 All inputs are SHA-256 checked. Tested on Python 3.14.8.
 
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+for f in codamd.csv codasp.csv; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/$f"
+done
+python3 -m venv "$D/spectrum-env"
+P="$D/spectrum-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/spectral_entry.py "$D" --details
+```
+
+Expect 464 manual forecasts, development savings −.000420, transfer
+unavailable. Automatic selection gives 407 plus seven, savings −.000939
+and +.001589. Each trial line reports tag, recording, S19A rows
+(count the header), manual and automatic categories, type, seconds
+from anchor end to next start, observed switch, baseline and updated
+probabilities and Brier saving.
+
 ## Spectral changes between clicks
 
 [T-215](../theories/failed/spectral-change.md) · [Plan](spectral-change-plan.md)
@@ -2242,22 +2261,6 @@ Tested with Python 3.14.8 and libsndfile 1.2.2.
 ```sh
 f=dswp-2014-2016-retagged-maor-2025.csv
 curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
-for f in codamd.csv codasp.csv; do
-  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/$f"
-done
-python3 -m venv "$D/spectrum-env"
-P="$D/spectrum-env/bin/python"
-"$P" -m pip install numpy==2.5.5 scipy==1.18.1
-"$P" -I experiments/spectral_entry.py "$D" --details
-```
-
-Expect 464 manual forecasts, development savings −.000420, transfer
-unavailable. Automatic selection gives 407 plus seven, savings −.000939
-and +.001589. Each trial line reports tag, recording, S19A rows
-(count the header), manual and automatic categories, type, seconds
-from anchor end to next start, observed switch, baseline and updated
-probabilities and Brier saving.
-
 python3 -m venv "$D/paired-env"
 P="$D/paired-env/bin/python"
 "$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
@@ -2468,6 +2471,16 @@ python3 -I experiments/listener_identity_check.py "$D/S01/sperm-whale-dialogues.
 **Original frozen plan, now a retrospective comparison of signed delays.** Omit `--no-reply-yet`. 244 of its 595 replies had started before the decision time. Expect **595 eligible turns** on 11 development tag-dates from 9 whales, Fork's gains **−0.019, −0.017 and −0.062 s**, **T = −0.0326 s**, **p = 81/129 = 0.6279** and `PRIMARY VERDICT: IDENTITY ADDS NOTHING (fail)`. The label shuffle gives p = 9647/10000. `--followup` adds the exploratory checks written after that verdict without changing the planned output. With `--details`, the same-cue secondary prints the median delay to Pinchy's (+2.411 s, n 24) and Fork's (+2.554 s, n 5) next codas. The checker without `--no-reply-yet` prints `eligible 595`, `T = -0.0326 threshold 0.0840`, `>=T 81, p=0.6279`, `S = -0.1623, positive 2/10`, `p=0.9675` and, with `--oracle`, `T 0.0195`, `38 / 129` and `29/129`. A checking agent wrote that path from the frozen plan before reading the scorer.
 
 `--details` lists every turn and exclusion by CSV line number, header = line 1, in either mode. Wearer names come from the closest-row join described on the result page. Cross-tag credits use a clock offset estimated from the data. No step is manual.
+
+## Moved boundary
+
+[T03](../theories/current/moved-boundary.md) rejoins neighboring rows and scores [W01](../discoveries/closing.md) again. It needs the [S01](../SOURCES.md#s01-dominica-dialogues) and [S05](../SOURCES.md#s05-birth-encounter) CSV files from [Other recordings](#other-recordings) and only the standard library. Tested with Python 3.11.9.
+
+```sh
+python3 -I experiments/moved_boundary.py "$D/S01/sperm-whale-dialogues.csv" "$D/S05/Haifa_annotations.csv"
+```
+
+The [plan](moved-boundary-plan.md) fixes the 600 ms threshold and the verdict. The script checks both files, stops unless it reproduces the launch scores, then prints each challenge and every flipped row. Expect gains of **+18.33** and **+24.00**, `Score rule alone: SURVIVES` and `Plan verdict: NO VERDICT`, because cutting at the 100 ms gap leaves W01 with 0/74 and 0/84 forecasts. Lines marked post hoc were added after scoring. Add `--details` for every forecast and its peers. The separate implementation from [#167](https://github.com/DenisSergeevitch/whales2human/pull/167) is under [Moved-boundary replay (T03)](#moved-boundary-replay-t03).
 
 ## Contributions
 
