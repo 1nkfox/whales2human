@@ -220,12 +220,25 @@ MODELS = {
 }
 
 
-def solve(block, mode, budget=Budget(), details=False):
-    """Variables are C relative to the first observed lag, D and common lag error e."""
+def solve(block, mode, budget=Budget(), details=False, maximum=None):
+    """Minimize common e or maximize a separation in metres with e capped.
+
+    C is relative to the first observed lag. D is in ms. With maximum
+    set, None denotes infeasible and infinity denotes no upper bound.
+    """
     events = [m for m in block if mode != "ref" or not m.target]
     n = len(events)
-    unit = np.eye(2 * n + 1)
-    error = unit[-1]
+    floor = maximum == "floor"
+    unit = np.eye(2 * n + 1 + int(floor))
+    error = unit[2 * n]
+    objective = error
+    if maximum is not None:
+        if floor:
+            objective = -unit[-1]
+        else:
+            objective = -unit[
+                n + next(i for i, m in enumerate(events) if m.i == maximum)
+            ]
     offset = events[0].lag
     rows, rhs = [], []
 
@@ -233,6 +246,8 @@ def solve(block, mode, budget=Budget(), details=False):
         rows.append(row)
         rhs.append(value)
 
+    if maximum is not None:
+        bound(error, budget.limit)
     for k, m in enumerate(events):
         c, d, y = unit[k], unit[n + k], m.lag - offset
         lower = 0 if budget.flat else max(0, m.dz - 2 * budget.depth) / 1.5
@@ -241,6 +256,11 @@ def solve(block, mode, budget=Budget(), details=False):
         bound(c - d - error, y)
         role = (mode[m.i] if isinstance(mode, dict) else mode) if m.target else "A"
         allowance = 2 * budget.radius / 1.5
+        if role == "shared":
+            bound(d, allowance)
+            if floor:
+                bound(unit[-1] - d, 0)
+            role = "both"
         if role in ("A", "both"):
             bound(c + d - error, y + allowance)
         if role in ("B", "both"):
@@ -256,8 +276,16 @@ def solve(block, mode, budget=Budget(), details=False):
                 bound(change, cap)
                 bound(-change, cap)
     res = linprog(
-        error, A_ub=rows, b_ub=rhs, bounds=[(None, None)] * n + [(0, None)] * (n + 1)
+        objective,
+        A_ub=rows,
+        b_ub=rhs,
+        bounds=[(None, None)] * n + [(0, None)] * (n + 1 + int(floor)),
     )
+    if maximum is not None:
+        if res.status == 2:
+            return None
+        if res.status == 3:
+            return np.inf
     if (
         not res.success
         or np.max(np.asarray(rows) @ res.x - rhs) > TOL
@@ -277,9 +305,19 @@ def solve(block, mode, budget=Budget(), details=False):
                 m.dz,
                 res.x[k] + offset,
                 res.x[n + k],
-                res.fun,
+                res.x[2 * n],
             )
-    return res.fun
+            if mode == "shared":
+                d = res.x[n + k]
+                limit = 2 * budget.radius / 1.5
+                lo = max(-d, d - limit)
+                hi = min(d, limit - d) if m.target else d
+                observed = m.lag - offset - res.x[k]
+                q = np.clip(observed, lo, hi)
+                if lo > hi + TOL or abs(q - observed) > res.x[2 * n] + TOL:
+                    raise ValueError("No shared lag")
+                print("true lag ms", m.i, m.j, q)
+    return -1.5 * res.fun if maximum is not None else res.fun
 
 
 def fixtures():
@@ -357,7 +395,60 @@ def challenge(blocks, traces, details):
         print("shift point B", u, v, *scores)
 
 
-def run(root, details, extra):
+def pair_cap(w, t, budget, sharpen=False):
+    # Add the A and B endpoint inequalities, then eliminate D_w.
+    a, b = abs(t.a - w.a), abs(t.b - w.b)
+    k = w.lag - t.lag + 4 * budget.radius / 1.5 + 2 * budget.limit + budget.clock * a
+    z = 0 if budget.flat else max(0, w.dz - 2 * budget.depth) / 1.5
+    # The A signed lag is also at least max(-D_w,D_w-2r/c) >= -r/c.
+    if sharpen:
+        z = max(z, budget.radius / 1.5)
+    return min(k - z, (k + budget.travel * (a + b)) / 2) * 1.5
+
+
+def measure(blocks, details):
+    """What independent constraint on the distance could test a B credit?"""
+    entire = sorted((m for g in blocks for m in g), key=lambda m: m.a)
+    targets = [m for m in entire if m.target]
+    refs = [m for m in entire if not m.target]
+    print("common true error ms", solve(entire, "shared"))
+    print(
+        "common true max floor m",
+        solve(entire, "shared", details=details, maximum="floor"),
+    )
+    for name, budget in MODELS.items():
+        for t in targets:
+            upper, i = min((pair_cap(w, t, budget), w.i) for w in refs)
+            sharp, j = min((pair_cap(w, t, budget, True), w.i) for w in refs)
+            maxima = []
+            for role in ("A", "B"):
+                choices = {m.i: (role if m == t else "free") for m in targets}
+                maxima.append(solve(entire, choices, budget, maximum=t.i))
+            a, b = maxima
+            if a != np.inf or (
+                b is not None and (b > upper + TOL or abs(b - sharp) > TOL)
+            ):
+                raise ValueError("Check envelope", t.i, a, b, upper)
+            print(
+                "max m",
+                name,
+                t.i,
+                t.j,
+                "A B",
+                a,
+                b,
+                "pair cap",
+                upper,
+                "via",
+                i,
+                "sharpened",
+                sharp,
+                "via",
+                j,
+            )
+
+
+def run(root, details, extra, bounds):
     fixtures()
     blocks, traces = prepare(root)
     for k, block in enumerate(blocks, 1):
@@ -401,6 +492,8 @@ def run(root, details, extra):
 
     if extra:
         challenge(blocks, traces, details)
+    if bounds:
+        measure(blocks, details)
 
 
 if __name__ == "__main__":
@@ -408,5 +501,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--challenge", action="store_true")
+    parser.add_argument("--bounds", action="store_true")
     args = parser.parse_args()
-    run(args.root, args.details, args.challenge)
+    run(args.root, args.details, args.challenge, args.bounds)

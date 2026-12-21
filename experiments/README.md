@@ -4229,3 +4229,32 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## One-sided range
+
+[T-606](../theories/current/one-sided-range.md) · [Plan and additions](one-sided-range-plan.md)
+· [Code and SHA-256 pins](one_sided_range.py). Tested with Python
+3.14.6. Use [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture).
+Put original `sw15_090aprh10.mat` and `sw15_090bprh10.mat` from the
+[archive](https://doi.org/10.17632/msvscjgtfp.2) in `$D/S06` below.
+No manual event selection. Keep inputs outside the repository.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/range-env"
+"$D/range-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/range-env/bin/python" -I experiments/one_sided_range.py "$D" --details --challenge --bounds > "$D/paths.txt"
+grep -E '^(links|coverage|whole|common true|max m primary)' "$D/paths.txt"
+```
+
+Expect 308 links, 128 cues, 17 selected links, 15 targets, seven
+blocks. The default tests two synthetic cases and fits each block.
+`--details` includes solutions in ms with depth differences in metres.
+Solutions can differ at equal optima. `--challenge` tests mixtures,
+the whole date and nine depth alignments. `--bounds` tests shared
+true lags (.324998 ms minimum error) and prints all separation maxima
+(primary B 3.88242–8.31250 m). `inf` means no upper bound, `None`
+means infeasible. The last two flags run post hoc diagnostics.
