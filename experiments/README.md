@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Study T-711 role renaming
+
+[T-711](../theories/current/role-renaming.md) · [Plan](role-renaming-plan.md)
+
+Python 3.11+, openpyxl 3.1.5 and SciPy 1.17.0. Set `D` to a directory outside the repository.
+Save the linked inputs ([S81A](../SOURCES.md#s81a-april-annotations), [S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/role_renaming.py "$D/newCoverage/S81A/Shane_Annotations.xlsx" "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 3,919 matches, zero raw disagreements and 3,185 returns
+in each filtered file. The [follow-up](role-renaming-check.md)
+restores the full timelines. Expect 3,189 each, with four differences.
+Endpoint lines give archive (A workbook, B CSV), date, original key,
+filtered next key and restored next key. None means no eligible return.

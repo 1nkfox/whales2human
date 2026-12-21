@@ -30,6 +30,8 @@ def load(a, b, details):
     with b.open(newline='', encoding='utf-8') as f:
         y = index(csv.reader(f))
     flow = Counter()
+    matched = {}
+    focal = Counter()
     print('key counts A, B, A-only, B-only', len(x), len(y), len(x.keys()-y.keys()),
           len(y.keys()-x.keys()))
     for key in sorted(x.keys() & y.keys()):
@@ -61,7 +63,16 @@ def load(a, b, details):
         if details and row[5] != row[6]:
             print('raw', day, row[1], i, j, row[5], row[6])
         yield row
+        matched[key] = day
+        if str(r['Focal']) in ('0','1') and s['Focal'] in ('0.0','1.0'):
+            focal['agree' if float(s['Focal']) == r['Focal'] else 'differ'] += 1
+            if details and float(s['Focal']) != r['Focal']:
+                print('flag', i, j)
+        else:
+            focal['unavailable'] += 1
     print('key flow', dict(flow))
+    print('focal check', dict(focal))
+    restore(x, y, matched, details)
 
 
 def best(rows, fixed=False):
@@ -91,6 +102,46 @@ def next_links(rows, side):
             elif b-a <= 10**8:
                 ans[i,j] = u,v
     return ans, ties
+
+
+def restore(x, y, matched, details):
+    """Separate post hoc check. Bring excluded rows back in before taking successors."""
+    pairs = []
+    for index0 in (x,y):
+        groups = defaultdict(list)
+        for key, matches in index0.items():
+            if len(matches) != 1:
+                continue
+            line, row = matches[0]
+            if not row['Date'] or not row['Tag'] or not row['REC'] or not str(row['Whale']).isdigit():
+                continue
+            time = round(float(row['TsTo'])*1e7)
+            groups[row['Tag'],row['REC']].append((None, None, None, time, time,
+                         int(row['Whale']), None, key, key, None))
+        choices = []
+        for full in (False, True):
+            table = {}
+            ties = 0
+            for group in groups.values():
+                links, count = next_links([r for r in group if full or r[7] in matched], 0)
+                ties += count
+                table.update({k[0]:v[0] for k,v in links.items() if k[0] in matched})
+            choices.append(table)
+            print('restore', 'A' if index0 is x else 'B', full,
+                  'rows, ties, returns', sum(map(len, groups.values())) if full else len(matched),
+                  ties, len(table))
+        change = Counter()
+        for k in sorted(matched):
+            old, new = (tab.get(k) for tab in choices)
+            if old != new:
+                change['new' if old is None else 'lost' if new is None else 'moved'] += 1
+                if details:
+                    print('endpoint', 'A' if index0 is x else 'B', matched[k], k, old, new)
+        print('changes', dict(change))
+        pairs.append(choices[1])
+    for d in sorted(set(matched.values())):
+        disagree = [k for k in matched if matched[k] == d and pairs[0].get(k) != pairs[1].get(k)]
+        print('restored differences', d, len(disagree), sorted(disagree))
 
 
 def main(rows, details):
