@@ -1,6 +1,6 @@
 # T03 · Can W01 tolerate losing click ten?
 
-@apodgaiko · 2026-12-21 · local PR TBD · [W01](../discoveries/closing.md)
+@apodgaiko · 2026-12-21 · [#786](https://github.com/DenisSergeevitch/whales2human/pull/786) · [W01](../discoveries/closing.md)
 
 Exploratory engineering test of the transition from detection to forecasting.
 I have seen published intact scores (including 268/285), prior PR summaries,

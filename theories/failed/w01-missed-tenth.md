@@ -4,7 +4,7 @@
 with equal weight for each Pacific date. The [plan](../../experiments/w01-missed-tenth-plan.md)
 allowed five. Removing any one date left 13.76 to 17.36 extra alarms per 100.
 
-@apodgaiko · local PR TBD · 2026-12-21 · frozen at
+@apodgaiko · [#786](https://github.com/DenisSergeevitch/whales2human/pull/786) · 2026-12-21 · frozen at
 `4dcf2ad9145f58398f82d689f6cab5a57c8ecfaa`. Codex designed and ran
 the stress test and independently rebuilt arrival times from decimal
 intervals. Both implementations agreed on all row decisions and summaries.
