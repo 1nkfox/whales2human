@@ -32,3 +32,12 @@ the gap had not already decreased. On positives split observed narrowing
 by averaging the two orders of substituting future rates for prior ones.
 Check how often B contributes positively even when overall narrowing fails.
 No inference of contact, hearing or responses from minute flags.
+
+## Post-score clarification
+
+Following [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/617#pullrequestreview-6439197745),
+repeat the contribution summary on the same two-zero windows in both
+tag orders. Show strict and 1e-9 m/min thresholds, narrowing counts,
+mean gaps, each contribution and which tag was positive. The reviewer
+provided expected comparisons. These are descriptive checks only.
+Keep the original strict count, sample and forecast tests unchanged.
