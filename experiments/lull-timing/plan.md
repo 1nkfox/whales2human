@@ -141,3 +141,13 @@ require positive date-deletion margins over the mirror and a positive
 paired date bootstrap lower endpoint. Repeat on accumulated travel.
 Keep this diagnostic separate, even if it disagrees with the main test.
 It was prompted by the development grid reversal. No new encounters.
+
+## Before opening the later panel
+
+At [424520f](https://github.com/Waland2/whales2human/commit/424520f755966ec8bba81a02071a35bc825e32c4)
+the 238 common calls gained .004435 on even issues and lost .006995
+on odd ones. The 294 onset-aligned development calls scored .53355
+against .47445 mirrored, missing .55. Retire the secondary prediction.
+No change to either test. A separate clock walk, explicit matrices and
+augmented least squares reproduced all 278 primary rows and both net
+votes per aligned row. Freeze both programs for the later replay.

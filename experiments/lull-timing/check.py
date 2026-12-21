@@ -1,0 +1,179 @@
+"""Rebuild T-931 from raw inputs. Compare to saved --rows transcripts only at the end."""
+import argparse
+import csv
+import hashlib
+from bisect import bisect_left, bisect_right
+from collections import Counter
+from fractions import Fraction
+from math import acos, cos, degrees, sin
+from pathlib import Path
+
+import numpy as np
+from scipy.io import loadmat
+
+DEV = "106a 114b 119a 061b 078a 085a 090a".split()
+TEST = "097a 100b 103a 115b 133a 134a".split()
+STOP = {"061b": 26800, "078a": 35570, "085a": 34230, "106a": 30625,
+        "114b": 23360, "119a": 33440}
+T = 10_000  # all TsTo have <=4 decimal places
+
+
+def matrix(h, p, r):
+    # Multiply yaw, negative pitch and roll matrices explicitly.
+    z = [[cos(h), -sin(h), 0], [sin(h), cos(h), 0], [0, 0, 1]]
+    y = [[cos(p), 0, -sin(p)], [0, 1, 0], [sin(p), 0, cos(p)]]
+    x = [[1, 0, 0], [0, cos(r), -sin(r)], [0, sin(r), cos(r)]]
+    return np.array(z) @ y @ x
+
+
+def turn(a, b):
+    return degrees(acos(max(-1, min(1, ((a*b).sum()-1)/2))))
+
+
+def vote(a, b):
+    return 1. if a < b else .5 if a == b else 0.
+
+
+def rebuild(catalog, tag, path):
+    rows = sorted((int(T*Fraction(d["TsTo"])), i, d) for i, d in catalog
+                  if d["REC"][2:6] == tag)
+    times = [t for t, _, _ in rows]
+    own = np.array([int(d["Whale"]) == 1 for _, _, d in rows])
+    data = loadmat(path, squeeze_me=True, variable_names=["p", "head", "pitch", "roll", "fs"])
+    hz2 = round(2*data["fs"])
+    trace = np.stack([data[key] for key in ("head", "pitch", "roll", "p")])
+    if tag in STOP:
+        trace = trace[:, :STOP[tag]*hz2//2]
+
+    def tick(t):
+        return t*hz2 // (2*T)
+
+    def opening(i):
+        t, _, d = rows[i]
+        if int(d["nClicks"]) < 3:
+            return None
+        a, b = Fraction(d["ICI1"]), Fraction(d["ICI2"])
+        if min(a, b)*100 < 1 or 2*(a+b) > 1:
+            return None
+        if bisect_right(times, t+500)-bisect_left(times, t-500) != 1:
+            return None
+        return float(a), float(b)
+
+    def turns(indices):
+        m = [matrix(*trace[:3, j]) for j in indices]
+        return [turn(a, b) for a, b in zip(m, m[1:])]
+
+    # Walk clock ticks, with no conversion from a coda to an issue time.
+    result, aligned = [], {}
+    next_time = 0
+    for g in range(10, times[-1]//T+4, 2):
+        a, b = g*T-25000, g*T
+        left, right = bisect_left(times, a), bisect_right(times, b)
+        other = np.flatnonzero(~own[left:right])
+        if g < next_time or len(other) != 1:
+            continue
+        i = left + other[0]
+        t, line, _ = rows[i]
+        gaps = opening(i)
+        if not gaps or t >= b-5000 or tick(b) >= trace.shape[1]:
+            continue
+        if not np.isfinite(trace[:, tick(b-9*T):tick(b)+1]).all():
+            continue
+        next_time = g+4
+        if tick(b+3*T) >= trace.shape[1] or not np.isfinite(trace[:, tick(b):tick(b+3*T)+1]).all():
+            continue
+        angles = turns([tick(b+j*T) for j in range(-6, 4)])
+        earlier = own[bisect_left(times, a-10*T):left]
+        depth = trace[3, tick(b)]
+        x = [depth, trace[1, tick(b)], depth-trace[3, tick(b-3*T)],
+             depth-trace[3, tick(b-6*T)], *np.log1p(angles[:6]), *gaps,
+             earlier.sum(), (~earlier).sum(), own[left:right].sum()]
+        result.append((tag, line, g, 1 if t < b-15000 else -1, angles[6], angles[8], x))
+
+    next_time = 5*T
+    for i, (t, line, _) in enumerate(rows):
+        if own[i] or t < next_time or not opening(i) or tick(t) >= trace.shape[1]:
+            continue
+        if not np.isfinite(trace[:, tick(t-5*T):tick(t)+1]).all():
+            continue
+        next_time = t+4*T
+        if tick(t+5*T) >= trace.shape[1] or not np.isfinite(trace[:, tick(t):tick(t+5*T)+1]).all():
+            continue
+        vals = []
+        for direction in (1, -1):
+            x, y, z, u = turns([tick(t+direction*j*T) for j in range(1, 6)])
+            vals.append((vote(y, u)+vote(z, x))/2)
+        aligned[line] = vals
+    return result, aligned
+
+
+def calculate(train, test):
+    counts = Counter(r[0] for r in train)
+    weights = np.array([1/counts[r[0]] for r in train])
+    x = np.array([r[-1] for r in train])
+    target = np.array([vote(r[4], r[5]) for r in train])
+    mu = np.average(x, axis=0, weights=weights)
+    std = np.sqrt(np.average((x-mu)**2, axis=0, weights=weights))
+    std[std < 1e-12] = np.inf
+    design = np.column_stack((np.ones(len(x)), (x-mu)/std))
+    scale = np.sqrt(weights/len(counts))
+    penalty = np.sqrt(.05)*np.eye(design.shape[1])[1:]
+    a = np.vstack([design*scale[:, None], penalty])
+    b = np.r_[target*scale, np.zeros(len(penalty))]
+    beta = np.linalg.lstsq(a, b, rcond=None)[0]
+    rebuilt = {}
+    for tag, line, g, sign, first, last, features in test:
+        p = np.clip(np.r_[1, (features-mu)/std] @ beta, .1, .9)
+        q = p + sign/20
+        y = vote(first, last)
+        rebuilt[line] = (tag, g, sign, first, last, y, p, q, (p-y)**2 - (q-y)**2)
+    return rebuilt
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("root", type=Path)
+    ap.add_argument("transcripts", type=Path, nargs="+", help="dev --rows, then optionally later --rows")
+    args = ap.parse_args()
+    pins = {}
+    for f in ("recipient-pace.sha256", "inputs.sha256"):
+        for row in (Path(__file__).resolve().parents[1] / f).read_text().splitlines():
+            digest, name = row.split()
+            pins[Path(name).name] = digest
+
+    def verified(path):
+        if hashlib.sha256(path.read_bytes()).hexdigest() != pins[path.name]:
+            raise ValueError(f"Check {path.name}")
+        return path
+
+    with verified(args.root / "retag.csv").open(encoding="utf-8-sig", newline="") as stream:
+        catalog = list(enumerate(csv.DictReader(stream), 2))
+    train = []
+    for group, transcript in zip([DEV, TEST][:len(args.transcripts)], args.transcripts, strict=True):
+        daily, centered = {}, {}
+        for tag in group:
+            path, = (args.root / "S06").glob(f"sw??_{tag}prh*.mat")
+            daily[tag], extra = rebuild(catalog, tag, verified(path))
+            centered.update(extra)
+            if group == DEV:
+                train += daily[tag]
+        predicted = {}
+        for tag, rows in daily.items():
+            predicted.update(calculate([r for r in train if r[0] != tag], rows))
+        for line in transcript.read_text(encoding="utf-8-sig").splitlines():
+            fields = line.split()
+            if fields[0].isdigit():
+                tag, *values = predicted.pop(int(fields[0]))
+                if fields[1] != tag:
+                    raise ValueError(line)
+                np.testing.assert_allclose(values, list(map(float, fields[2:10])), atol=1e-8, rtol=0)
+            elif fields[0] == "aligned_row":
+                np.testing.assert_equal(centered.pop(int(fields[1])), list(map(float, fields[3:5])))
+        if predicted or centered:
+            raise ValueError("Missing forecasts in transcript")
+        print("verified", transcript.name, "primary", sum(map(len, daily.values())),
+              "and all onset-aligned net votes")
+
+
+if __name__ == "__main__":
+    main()
