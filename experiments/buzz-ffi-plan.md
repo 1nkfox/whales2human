@@ -99,3 +99,16 @@ probabilities and cases fixed. If this lower bound cannot beat own
 history, changing the lag or relabelling starts alone cannot rescue
 that score. This says nothing about other weights or changing the
 eligible set. Retain both versions, including failures.
+
+## Is the timing of a particular start needed?
+
+On the same 499 decisions, adding just the mark to B saved .00730,
+yet 442/1,999 rotations equalled or beat it and 2017 reversed the gain.
+Replace that flag by the mean over A's four completed bins immediately
+**before** the cue (the existing history feature). This keeps prior
+activity and drops the newest information. Also calculate the exact
+expected log loss across uniform within-recipient UTC-hour rotations
+and replace the flag by the hourly mean as a retrospective diagnostic.
+The latter includes future flags, so it is never a forecast. Hold q,
+histories, coefficients, splits and eligible minutes fixed. Show dates
+and both coverage rules. Do not select another window or fit.
