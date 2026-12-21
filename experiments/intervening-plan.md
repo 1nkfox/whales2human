@@ -121,3 +121,15 @@ both A rows can be linked to a single other tagged wearer by unique
 full-gap matches, consistent offsets and similar pulses. This retrospective
 check cannot enter the prediction. Keep the contribution about one
 failed forecast. No new hypothesis will be scored on these dates.
+
+## Input quality checks after the independent recount
+
+Raw gaps on S19A rows 550, 552, 555 and 1194 are positive but include
+spacings under 2 ms inside an opening. The original collision veto looked
+for **another** row. Report a separate refit dropping any triple with a
+within-opening gap ≤2 ms on any selected row, then one also dropping
+incomplete full series. The latter uses later information as offline QC
+only. Also check triples with no intervening starts on the tag beyond the
+selected three, since long sequences can reuse B. Report the absolute
+errors of back-transformed predictions in degrees for scale. These are
+post hoc checks on the same forecast, with the first scores retained.
