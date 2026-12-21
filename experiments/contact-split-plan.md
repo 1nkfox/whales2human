@@ -169,3 +169,10 @@ where that hindsight comparison reversed. Check whether the actual
 fixed rule can also beat firmer persistence on any such selection.
 Verify clock coverage independently. The latest-frame check changed
 the gain from .002057 to −.000392. Trace which decisions changed it.
+
+[Separate sweep](https://github.com/Waland2/whales2human/commit/361eb49c0e36f92e5886121016124641b275e887)
+confirmed the fixed rule lost to firmer persistence by .008354 to
+.027691 under independent origin shifts. The changes in gain were at
+1520 and 1730. For a direct incremental comparison also apply the
+unchanged sex adjustment on top of firmer persistence, clipping to
+[0, 1]. This is a sensitivity analysis of the same 49 opportunities.
