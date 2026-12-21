@@ -9,6 +9,8 @@ from itertools import permutations
 from pathlib import Path
 from statistics import mean, median
 
+import numpy as np
+
 CLICKS = "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2"
 LATTE = "764f42ccabc5e98badad5d228d0218704b97c6f7f75de16ca23ab0a7522da963"
 LAYER = "de556953517b2fc44c3dc3b46c4297f3cc283186f22e4580e07e38fea7776b2e"
@@ -147,14 +149,15 @@ def ranked(means, shifts, keep=range(3)):
     return sorted((overall(means, r, keep), r) for r in RULES if r[2] in shifts)
 
 
-def margin(means, keep=range(3)):
+def margin(means, keep=range(3), shift=0):
     # On dropping a, the two clocks describe the same prediction on b and c.
     def signature(rule):
         return tuple(key(rule, i) for i in keep)
-    rivals = ((v, rule) for v, rule in ranked(means, (0,), keep)
-              if signature(rule) != signature(HYPOTHESIS))
+    target = (*HYPOTHESIS[:2], shift)
+    rivals = ((v, rule) for v, rule in ranked(means, (shift,), keep)
+              if signature(rule) != signature(target))
     best, r = min(rivals)
-    return best - overall(means, HYPOTHESIS, keep), r
+    return best - overall(means, target, keep), r
 
 
 def analyze(label, start, end, clicks_by_tag, grid):
@@ -184,9 +187,13 @@ def analyze(label, start, end, clicks_by_tag, grid):
     for i, table in enumerate(tables):
         k = key(HYPOTHESIS, i)
         worst = max(table, key=lambda m: table[m][k])
-        spread, rival = margin(means, [j for j in range(3) if i != j])
+        keep = [j for j in range(3) if i != j]
+        spread, rival = margin(means, keep)
         print("tag", LABELS[i], "worst minute", worst, f"MAE {table[worst][k]:.3f}",
               f"drop tag gap {spread:.3f}", rival)
+        for lag in (-120, 120):
+            spread, rival = margin(means, keep, lag)
+            print("drop", LABELS[i], "shift", lag, f"gap {spread:.3f}", rival)
     blocks = sorted({m//30 for table in tables for m in table})
     gaps = [(margin(r)[0], b) for b in blocks if (r := errors(tables, b))]
     if gaps:
@@ -195,6 +202,103 @@ def analyze(label, start, end, clicks_by_tag, grid):
               f"gap {lo[0]:.3f} at {lo[1]} to {hi[0]:.3f} at {hi[1]}")
     print("span pass", passed)
     return passed
+
+
+LAGS = tuple(range(-120, 121, 3))
+ZERO = LAGS.index(0)
+
+
+def residuals(tag, points, grid, label, begin, end):
+    """Same support as the primary comparison, intersected across all fine lags."""
+    minute, errors = [], []
+    missing = 0
+    for t, depth in points.items():
+        cols = indices(t, tag, begin, end)
+        if cols is None or any(None in grid[j] for j in cols.values()):
+            continue
+        j = cols[STARTS["11:09"][tag], 0]
+        profile = [grid[j+lag//3][tag] for lag in LAGS]
+        if None in profile:
+            missing += 1
+            continue
+        minute.append(int(t//60))
+        errors.append([y-depth for y in profile])
+    print("fine", LABELS[tag], label, "additional gaps", missing, "times", len(minute),
+          "minutes", len(set(minute)))
+    return np.array(minute), np.array(errors)
+
+
+def weighted(data, omit=None):
+    minutes, delta = data
+    keep = minutes//30 != omit if omit is not None else slice(None)
+    minutes = minutes[keep]
+    counts = Counter(minutes.tolist())
+    if len(counts) < 10:
+        raise ValueError("insufficient fine-lag support")
+    sizes = np.array([counts[m] for m in minutes])
+    return delta[keep], 1.0/(len(counts)*sizes), sizes, len(counts)
+
+
+def offsets(delta, weights, sizes, nminutes):
+    """Lower weighted median in each column. Resolve possible half ties exactly."""
+    order = np.argsort(delta, axis=0)
+    out = []
+    for j, ix in enumerate(order.T):
+        w = np.cumsum(weights[ix])
+        k = np.searchsorted(w, 0.5-1e-10)
+        if abs(w[k]-0.5) < 1e-10:
+            scale = math.lcm(*set(sizes.tolist()))
+            prefix = sum(scale//int(sizes[i]) for i in ix[:k+1])
+            if 2*prefix < scale*nminutes:
+                k += 1
+        out.append(delta[ix[k], j])
+    return np.array(out)
+
+
+def fit(train):
+    delta, w, _, _ = train
+    depth = offsets(*train)
+
+    def best(diff):
+        loss = np.sum(w[:, None]*np.abs(diff), axis=0)
+        return min(range(len(LAGS)), key=lambda i: (loss[i], abs(LAGS[i]), LAGS[i]))
+
+    time = best(delta)
+    joint = best(delta-depth)
+    return [(ZERO, 0), (ZERO, depth[ZERO]), (time, 0), (joint, depth[joint])]
+
+
+def evaluate(data, rules):
+    delta, w, _, _ = data
+    return np.array([np.sum(w*np.abs(delta[:, j]-z)) for j, z in rules])
+
+
+def numbers(values):
+    return " ".join(f"{v:.6f}" for v in values)
+
+
+def calibrate(rows, grid):
+    print("models: unchanged depth time joint")
+    passed = True
+    for i, points in enumerate(rows):
+        early, late = [residuals(i, points, grid, *s) for s in SPANS]
+        train, test = weighted(early), weighted(late)
+        rules = fit(train)
+        loss = evaluate(test, rules)
+        print(PROFILES[i], "seconds,metres", *(f"{LAGS[j]},{z:.6f}" for j, z in rules))
+        print("early", numbers(evaluate(train, rules)), "late", numbers(loss))
+        if i == 1:
+            passed &= min(loss[:2])-loss[2] >= 5
+        for stage, data in (("refit", early), ("remove", late)):
+            for b in sorted(set(data[0]//30)):
+                sample = weighted(data, b)
+                alt = fit(sample) if stage == "refit" else rules
+                loss = evaluate(test if stage == "refit" else sample, alt)
+                print(PROFILES[i], stage, b, "time", LAGS[alt[2][0]], "joint", LAGS[alt[3][0]],
+                      "late", numbers(loss), "time gains", numbers(loss[:2]-loss[2]))
+                if i == 1:
+                    passed &= loss[2] < min(loss[:2])
+    print("time alone on B", "pass" if passed else "fail")
 
 
 if __name__ == "__main__":
@@ -207,3 +311,4 @@ if __name__ == "__main__":
     rows = clicks(args.clall)
     tests = [analyze(*s, rows, grid) for s in SPANS]
     print("decision", "inconclusive" if None in tests else "pass" if all(tests) else "fail")
+    calibrate(rows, grid)
