@@ -4229,3 +4229,19 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Spacing change
+
+[T-526](../theories/current/spacing-change.md) · [Plan](spacing-change-plan.md) · [Later checks](spacing-change-audit.md)
+
+Python 3.12 standard library, repository root. Use Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) with the embedded hash check.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/input.csv"
+python3 -I experiments/spacing_change.py "$D/input.csv"
+```
+
+Expect 67 rows on six scored dates, equal-date errors 3.052538 vs 2.917268,
+rotation tail 158/999. The printed table locates every miss by CSV line
+(header is line 1). Negative gain marks worse predictions. No manual labels.

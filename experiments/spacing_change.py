@@ -7,6 +7,7 @@ from decimal import Decimal
 from itertools import accumulate, product
 from math import log
 from pathlib import Path
+from random import Random
 from statistics import mean, median, pstdev
 
 S = 10_000_000
@@ -154,7 +155,7 @@ def summary(errors, keep=lambda t: True):
         if subset:
             values.append(list(map(mean, zip(*subset))))
     return [sum(keep(t) for rows in errors.values() for t, *_ in rows), len(values),
-            *[round(mean(col), 6) for col in zip(*values)]]
+            *[mean(col) for col in zip(*values)]]
 
 
 def main():
@@ -183,6 +184,23 @@ def main():
 
     print("movable", summary(errors, movable))
     print("shifted", summary(score(rotated), movable))
+    print("first", summary(errors, lambda t: t is groups[t.rec][0]))
+    gains_by_rec = defaultdict(list)
+    for rows in errors.values():
+        for t, _, _, g in rows:
+            gains_by_rec[t.rec].append(g)
+    print("equal REC gain", mean(mean(mean(values) for rec, values in gains_by_rec.items()
+                                      if groups[rec][0].tag == tag) for tag in errors))
+    random = Random(526)
+    observed = summary(errors, movable)[-1]
+    tail = 0
+    for _ in range(999):
+        shifted = []
+        for group in groups.values():
+            offset = random.randrange(len(group))
+            shifted.extend(replace(t, change=group[i-offset].change) for i, t in enumerate(group))
+        tail += summary(score(shifted), movable)[-1] >= observed
+    print("rotation tail", tail, 999)
 
 
 if __name__ == "__main__":
