@@ -51,3 +51,29 @@ April 1 separately as spent. Other whales and travel times unknown.
 - Rebuild histories independently and verify the held-out fits and
   totals. Include all prediction keys, errors and misses in the replay.
   No rescue by tuning on dates scored here.
+
+## Exact fit before scores
+
+Input check only. All 497 wearer rows on the eight tags have
+positive gaps. Drop one nonwearer row with a zero gap for the local
+comparison. Use strict elapsed times 1–20 ticks after a B end. Fit
+unweighted logistic likelihood with one free intercept, ridge 1
+on tick indicators and fixed-scale features below. Use raw decimal
+nanoseconds. Keep times from first annotated onset through last end
+on both tags as a span proxy, not evidence for complete coverage.
+Each wait with at least one eligible tick counts once in the mean.
+
+- Own features are log previous B onset interval (cap and substitute
+  10 s for missing or different REC), B call length in seconds, number
+  of clicks / 5, log(1 + completed B count in last 30 s), B depth / 10 m
+  and change over five seconds / 2 m. Floor to sensor samples.
+- Full adds A's two movement features and log(1 + A count). Count
+  wearer rows with at least two observed clicks whose latest known
+  click is 2–30 s old. Warning uses the most recent eligible click
+  across rows, including incomplete rows. Include current marks.
+- Shift the warning alone at fixed eligibility, prior movement,
+  context and fitted odds. No shifted feature is a genuine forecast.
+  Refit the clean comparison after excluding waits with a disputed
+  B anchor or target and ticks whose latest eligible A row within
+  2 s is disputed. Sensitivity only, using complete row matches.
+  Check removing a date from both training and scoring with refits.
