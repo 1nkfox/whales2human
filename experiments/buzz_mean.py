@@ -75,6 +75,7 @@ def paired(data):
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import maximum_bipartite_matching
 
+    comparisons = []
     print('witness rows B, row, cue, flag, progress, net, ratio, skew')
     for r in data[data.y == 1].itertuples():
         print('witness', r.B, r.b_row, r.cue_row, r.z, r.advance, r.net, r.ratio, r.skew)
@@ -95,11 +96,13 @@ def paired(data):
                     .4 if a.ratio > b.ratio and a.skew < b.skew else .5)
                 q = 1.5*p/(1+.5*p)
                 loss.append((a.y, (a.y-p)**2, (a.y-q)**2))
+                comparisons.append((who, a.b_row if a.y else b.b_row, *loss[-1][1:]))
                 print('edge', who, a.b_row, b.b_row, a.y, p, q)
         pairs = maximum_bipartite_matching(csr_matrix(graph))
         print('matched', who, len(g), len(yes), g.y.sum(), yes.y.sum(),
               edges, len(loss), len(events), int((pairs >= 0).sum()),
               np.mean(loss, axis=0) if loss else '-')
+    return pd.DataFrame(comparisons, columns=['tag', 'positive', 'past', 'updated'])
 
 
 def test(data, cases):

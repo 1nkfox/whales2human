@@ -68,8 +68,10 @@ def spacing(tag, x, tick, start, length):
 def audit(oliveira, kather):
     # Oliveira Table II.I and Fig II.1, Kather Table 2 (except 228b).
     tags = ['222a', '222b', '228a', '228b']
+    dates = ' '.join(oliveira[44].get_text().split())
+    assert 'pm10_222a 10 Aug 2010 06:14 F pm10_222b 15:08' in dates
+    assert 'pm10_228a 16 Aug 2010 19:53 - pm10_228b 14:30' in dates
     for tag in tags:
-        assert 'pm10_'+tag in oliveira[44].get_text()
         assert 'pm10-'+tag in oliveira[49].get_text()
     for time in ['12:20', '12:36', '10:16']:
         assert time in kather[34].get_text() and time in oliveira[49].get_text()

@@ -58,7 +58,16 @@ def retest(minute, sheets):
         print(joined.groupby(['B', 'z']).agg({'bins': ['size', 'sum'], 'covered': 'sum', 'y': 'sum'}))
         for name, frame in [('all', joined), ('both with bins', joined[joined.covered])]:
             print(name)
-            mean.paired(frame)
+            edges = mean.paired(frame)
+            edges['day'] = edges.tag.str[:3]
+            for by in ['day', 'tag', 'positive']:
+                unit = edges.groupby(['day', by] if by != 'day' else 'day')[['past', 'updated']].mean()
+                print('error by', by)
+                print(unit.groupby(level=0).mean().round(7))
+        if trim == 0:
+            primary = joined
+    print('HELD OUT')
+    mean.test(primary, True)
 
 
 if __name__ == '__main__':

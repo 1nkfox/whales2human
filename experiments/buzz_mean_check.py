@@ -14,7 +14,7 @@ from .buzz_clock_check import MINUTE, BUZZ
 from .buzz_slowing import check
 
 
-def verify(minute, text):
+def verify(minute, text, short_bins=None):
     m = replay.read(minute, MINUTE)['mtab'].rename(
         columns=dict(Start_UTC='time', Tag_ID='tag', fl_rate='strokes', nBUZZ='starts'))
     limits = m.tag.str[:8].map({'sw17_182': '2017-07-01 22:18', 'sw17_186': '2017-07-06 04:12'})
@@ -26,6 +26,9 @@ def verify(minute, text):
         old, start, end = m.depth_first.iloc[r.b_row-2:r.b_row+1]
         past, mean = m.depth_mean.iloc[r.b_row-2:r.b_row]
         direction = 1 if start > old else -1
+        if short_bins is not None:
+            extreme = max if direction == 1 else min
+            mean = extreme([mean, *short_bins(m.iloc[r.b_row-1])])
         y.append(int(mean >= max(start+3, end+10) if direction == 1
                      else mean <= min(start-3, end-10)))
         design.append([*r.features, direction*(2*past-start-old)/20,
@@ -97,6 +100,9 @@ def detail(folder, m, events):
                                    ('earlier', a.tag, a.sfromtot+offset-180),
                                    ('own', b.tag, target)]:
                 on = tab[tab.ind == tag]
+                if on.empty:
+                    print(name, window, "no train table rows for tag")
+                    continue
                 dt = on.sfromtot-t
                 print(name, window, 'starts, active before',
                       int(((dt >= 0) & (dt < 60)).sum()), int(((dt < 0) & (dt+on.duration > 0)).sum()))
