@@ -102,6 +102,9 @@ choices was correct. A strong mean can hide a vulnerable position.
 
 ## Two additional blocks
 
+The original counts include repeated worksheet locations. See
+the [139/136 remote and 383/379 birth checks](#sensitivity-to-repeated-locations) below.
+
 After seeing the original scores, freeze all 17 rules for another
 test under the second plan. Their timing data had already been
 examined in [#993](https://github.com/DenisSergeevitch/whales2human/pull/993).
@@ -177,3 +180,86 @@ misses, including intact calls to measure false alarms. Equal
 omission risk across positions is artificial. A method for finding
 a guaranteed omission cannot tell us if an omission occurred,
 whether a whale responded or what the clicks mean.
+
+## Sensitivity to repeated locations
+
+[Follow-up plan](https://github.com/weals-theater/whales2human/commit/d6e1ecc57539169912990a11897e4b1447cdbeea)
+· [Run](../../experiments/README.md#hidden-position-after-removing-repeated-locations)
+· [Script](../../experiments/hidden_position_repeats.py)
+
+**All 17 rules still lose at click 2 in both blocks. Two other
+comparisons change sign.** The original 146 and 386 count annotation
+rows. The different-file screen missed shared locations within a
+file. Following the [#986 waveform comparison](https://github.com/DenisSergeevitch/whales2human/pull/986),
+we froze two further remote selections with all earlier scores
+known. A separate birth check was added post hoc.
+
+- Compare the first seven worksheet times within each CETI23 file.
+  Among 1,022 marks there are 962 distinct file and time combinations.
+  Seven pairs share all seven and three more share 2, 3 or 6.
+  These match the ten pairs with shared audio windows in #986.
+  This script checks the times against that list without reading audio.
+- For S05 add the first six gaps to TfS using decimal arithmetic.
+  Among 2,702 marks, 2,672 distinct segment and time combinations
+  remain. Three pairs match completely and four further pairs
+  share 1, 1, 1 or 6. We checked annotations only on S05.
+- Keep the first row per complete match. Separately keep the first
+  row per connected component sharing any exact time. All overlaps
+  are disjoint pairs. Each block retains 17 contributing files or
+  segments. The checks cannot rule out near copies or calls recorded
+  by different sensors.
+
+The table shows gains against longest in percentage points, with
+first-rule accuracy and longest accuracy in percent. Mean wins and
+central wins count rules with a strictly positive gain across all
+edits and across the three central edits respectively. Every one of
+the 17 tests loses at click 2 in every row of the table.
+
+| Block | Rows | Longest | First rule | Gain at click 2 for first rule | Mean wins | Central wins |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CETI23 original | 146 | 62.81 | 73.90 | −5.14 | 17 | 17 |
+| CETI23 complete | 139 | 62.88 | 74.32 | −5.40 | 16 | 17 |
+| CETI23 any | 136 | 62.65 | 74.93 | −4.78 | 16 | 16 |
+| S05 original | 386 | 84.82 | 87.62 | −5.31 | 8 | 17 |
+| S05 complete | 383 | 84.91 | 87.78 | −5.35 | 9 | 17 |
+| S05 any | 379 | 84.75 | 87.65 | −5.41 | 9 | 17 |
+
+### Which averages depend on the repeated locations?
+
+Gains below use the original, complete-match and any-shared-mark
+selections in that order. Positive values favor reconstruction.
+
+| Rule | CETI23 points | S05 points |
+| --- | ---: | ---: |
+| Share step abs | +11.096 / +11.439 / +12.279 | +2.798 / +2.872 / +2.902 |
+| Share step sq | +9.795 / +10.216 / +10.882 | +2.021 / +2.141 / +2.164 |
+| Share step max | +9.406 / +9.808 / +10.270 | +1.131 / +1.279 / +1.293 |
+| Share bend abs | +9.041 / +9.424 / +10.368 | -0.777 / -0.522 / -0.475 |
+| Share bend sq | +8.836 / +9.065 / +10.000 | -1.710 / -1.462 / -1.425 |
+| Share bend max | +7.055 / +7.338 / +8.235 | -3.808 / -3.577 / -3.562 |
+| Share skip abs | +5.616 / +5.396 / +5.368 | +0.363 / +0.157 / +0.158 |
+| Share skip sq | +3.904 / +3.741 / +3.676 | +0.518 / +0.313 / +0.317 |
+| Log step abs | +10.616 / +10.935 / +11.765 | +1.865 / +1.958 / +1.979 |
+| Log step sq | +9.110 / +9.209 / +10.000 | +1.606 / +1.775 / +1.794 |
+| Log step max | +8.767 / +9.065 / +9.657 | -0.026 / +0.165 / +0.167 |
+| Log bend abs | +7.808 / +7.986 / +8.897 | -1.969 / -1.880 / -1.847 |
+| Log bend sq | +5.959 / +6.187 / +7.059 | -3.575 / -3.394 / -3.377 |
+| Log bend max | +3.288 / +3.309 / +4.118 | -5.000 / -4.804 / -4.802 |
+| Log skip abs | +2.945 / +2.878 / +3.088 | -1.606 / -1.828 / -1.847 |
+| Log skip sq | +0.205 / +0.000 / -0.147 | -0.674 / -0.888 / -0.897 |
+| Relative | +10.068 / +10.360 / +11.176 | +1.917 / +1.880 / +1.900 |
+
+Log skip sq goes from a small gain to a tie and then a loss in
+CETI23. Its central gain also turns negative on 136 rows (−0.123
+points). Log step max moves from just below to just above zero
+in S05. The number gaining on both blocks moves from eight to
+nine. The number gaining under every file or segment omission
+moves from seven to six. The worst S05 omission now produces
+a loss for share skip abs and a tie for share skip sq. Log bend
+sq in CETI23 gains under every file omission on 136 rows only.
+No single-position comparison changes direction. The scalar
+midpoint and vectorized checks agree for all selections.
+
+These are sensitivities to the choice of rows, without new dates
+or verified naturally missed clicks. The initial twelve passes on
+S01 and S02 and five open results are unchanged.
