@@ -4327,3 +4327,19 @@ and the [minimum deletions](../theories/current/turn-path.md#how-few-deletions-c
 with example line numbers. The first also samples without replacement
 by sorted tag using Python 3.14.6 and seed 453. Of 10,000 draws, 2,117
 retained gains at most as large as the observed one.
+
+### Turn clock check
+
+After [the corrected export](#turn-path), use the same environment,
+S19A file and S06 v2 091a trace. The script verifies all three hashes.
+
+~~~sh
+"$P" -IB experiments/turn_clock.py "$D" "$D/corrected.tsv"
+~~~
+
+[Plan](turn-clock-plan.md) · [Interpretation](../theories/current/turn-path.md#does-the-april-clock-matter).
+The first two and last two rows of the main sweep compare 0 and
+11270 ms. Expect G on 511 cases to move from +0.004002520 to
+−0.000005290 and the 769-case G to remain positive. All 27 starts
+on 091a must remain available. The post hoc grid has 10 of 21 values
+at or below zero. No offset is selected.

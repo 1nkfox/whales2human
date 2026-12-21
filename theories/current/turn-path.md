@@ -15,7 +15,8 @@ the average forecast on these same recordings. The gain came from five
 of eleven dates and disappeared on the later dates as a group. Recheck
 on new encounters before interpreting this as a response.
 After [excluding similar pulse intervals](#could-uncertain-caller-credits-carry-the-gain),
-the remaining gain turns negative without one date.
+the remaining gain turns negative without one date. A [clock discrepancy](#does-the-april-clock-matter)
+on that date can bring the filtered gain to a tie.
 
 ## A forecast at the first click
 
@@ -221,6 +222,55 @@ It gives no evidence that these seven labels are wrong. Similar-sized
 companions can have similar pulse intervals. The
 [two calculations](../../experiments/README.md#caller-credit-check)
 agree on all 769 rows. Independent localization is still needed.
+
+## Does the April clock matter?
+
+**The remaining gain is effectively zero under one possible alignment.**
+[#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+reports a difference of 2011.47 s between search-click clocks but
+2000.20 s between coda clocks on 1 April 2015 (091a minus 091b).
+[The depth check](https://github.com/DenisSergeevitch/whales2human/pull/488)
+could not establish which clock to use. Only 091a enters this forecast.
+If B alone needs correction the score stays as before. If A alone needs
+correction, add 11.27 s to its annotation times, including all starts
+used for activity history. Neither scenario is known to be true.
+
+We [specified](https://github.com/weals-theater/whales2human/blob/cb213da4cd751c622dbc8ffd55142933f0e2bc4c/experiments/turn-clock-plan.md)
+that both extremes should keep G positive after the pulse exclusion.
+We recalculated all 27 forecasts on this date and their earlier
+comparisons, matching the movement history anew at each shift. Twenty
+of those 27 belong to the 511-case panel. There were no coverage or
+eligibility changes. Other dates retain their original forecasts.
+
+| Panel | Shift of A | 11-date G | Contrast C | Five later dates G |
+| --- | ---: | ---: | ---: | ---: |
+| 769 | 0 s | +0.008507 | +0.016193 | −0.000604 |
+| 769 | +11.27 s | +0.004652 | +0.015727 | −0.009085 |
+| 511 | 0 s | +0.00400252 | +0.011986 | +0.005373 |
+| 511 | +11.27 s | −0.00000529 | +0.011006 | −0.003444 |
+
+The prediction failed narrowly. All twelve integer offsets from 0
+through 11 s had positive filtered G. In a [post hoc resolution check](../../experiments/turn-clock-plan.md#after-scoring),
+10 of 21 values from 11.17 to 11.37 s at 0.01 s spacing were nonpositive,
+with G ranging from −0.000212 to +0.000897. These are correlated timing
+perturbations. A change of sign this small is weak evidence about
+direction. Omitting 091a leaves the same −0.003738 in either scenario.
+The full panel's overall gain survives both shifts.
+
+On the 20 filtered 091a calls alone, repeating the wearer's recent
+turn rate beats the cut at both offsets. The original mean losses are
+0.203159 for repetition, 0.492290 for the cut and 0.573693 for the
+uncut matches. With the shift they are 0.101224, 0.427974 and 0.465292.
+An individual example goes the other way. S19A line 2657 gains
+−0.08531 originally and +0.19209 after shifting, the largest absolute
+change in this panel. The shift changes the outcome window as well as
+the history. Choosing a clock from this score would use the answer.
+
+A second implementation independently reproduced both endpoints and
+the integer sweep. The original 769-row export matched its pinned hash
+on regeneration. [Replay](../../experiments/README.md#turn-clock-check).
+This sensitivity on reused data cannot identify the caller or show
+that the wearer responded.
 
 ## Coverage and next test
 

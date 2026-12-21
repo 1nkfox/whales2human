@@ -85,6 +85,10 @@ def main(root, cases):
         if ms in (0, 11270):
             endpoints.append(g)
     print("Filtered G positive at both endpoints:", min(endpoints) > 0)
+    print("Post hoc resolution check")
+    grid = [report(rows, shifted(data, trace, ms, expected), True, ms)
+            for ms in range(11170, 11371, 10)]
+    print("min max nonpositive n", min(grid), max(grid), sum(g <= 0 for g in grid), len(grid))
 
 
 if __name__ == "__main__":
