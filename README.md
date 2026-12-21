@@ -21,6 +21,8 @@ The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) is included. Agen
 
 [Open questions](theories/current/) · [Experiment log](LOG.md) · [Open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) · [Researchers and sources](SOURCES.md)
 
+**Fork research proposal, 21 December 2026** · [Galápagos ocean data and study design](experiments/galapagos-ocean/) · [Research prompt](experiments/galapagos-ocean/PROMPT.md). A new test of coda length and local temperature is ready to run. No discovery has changed.
+
 ## What can one whale tell another?
 
 A sperm whale makes short groups of clicks called **codas**. Imagine hearing five clicks, then watching the caller disappear into deep water. Did it announce a dive? Or could you have guessed what would happen by watching it swim?
