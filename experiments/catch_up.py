@@ -256,16 +256,16 @@ def prev_gap_strata(groups, ivs):
     return out, c1, c2
 
 
-def show(oc, label, C, beta, hr=None, c_int=None):
+def show(oc, label, C, beta, hr=None, c_int=None, unit="date"):
     c, c8, O, E = catch_up(C, beta)
     print(f"== {label}")
     for k in BANDS:
-        extra = f" (date jackknife {hr[k][0]:.6f} to {hr[k][1]:.6f})" if hr else ""
+        extra = f" ({unit} jackknife {hr[k][0]:.6f} to {hr[k][1]:.6f})" if hr else ""
         print(f"   {NAMES[k]}: O {O[k]}, E* {E[k]:.6f}, HR {math.exp(beta[k]):.6f}{extra}")
     if c is None:
         print("   C undefined (no deficit in b1)")
     else:
-        extra = "" if c_int is None else f" (date jackknife {c_int[0]:.6f} to {c_int[1]:.6f})"
+        extra = "" if c_int is None else f" ({unit} jackknife {c_int[0]:.6f} to {c_int[1]:.6f})"
         print(f"   C {c:.6f}{extra}; C_8 {c8:.6f}")
     print("   all coefficients: " + ", ".join(f"{n} {v:.6f}" for n, v in zip(NAMES, beta)))
     return c
@@ -394,7 +394,7 @@ def run(m, oc, data, gate_only):
             full = catch_up(Cc, bc)[0]
             ci = None if full is None or any(x is None for x in cs) else jack(cs, full)
             unit = "clip"
-        show(oc, f"{name} alone ({unit} jackknife)", Cc, bc, hc, ci)
+        show(oc, f"{name} alone ({unit} jackknife)", Cc, bc, hc, ci, unit)
     b7 = oc.fit_w(comp(oc, D, ALL[:7]))
     show(oc, "Without run and on", comp(oc, D, ALL[:7]), b7 + [0.0, 0.0])
     Cq = comp(oc, design(ivs, rs, tags, quiet=True))
@@ -408,7 +408,7 @@ def run(m, oc, data, gate_only):
     Cs = comp(oc, design(ivs, rs, tags, sig=lambda v: sigs.get(key_of(v, cohort_of, clip_of))))
     show(oc, "Caller check (IPI-near codas ignored for x* and zb)", Cs, oc.fit_w(Cs))
     Dp = design(ivs, rs, tags, profile=True)
-    Cp = comp(oc, Dp)
+    Cp = comp(oc, Dp, tuple(range(NBIN + 5)))
     bp = oc.fit_w(Cp)
     bsp = [oc.fit_w([x for x in Cp if x[0] != d]) for d in sorted({x[0] for x in Cp})]
     print("== Profile: 16 bins of tau (0.5 s; first closed at 0), same other covariates")
