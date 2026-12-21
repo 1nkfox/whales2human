@@ -168,7 +168,32 @@ def profile(base, own, residual, y):
     return -derivative(0), lo, best, loss(own), loss(own+np.log(1.5)*residual)
 
 
-profiles = []
+def timing(test, own, residual, y):
+    """Mean loss across rotations. Each position sees every residual once."""
+    runs = []
+    index = {b: {int(v): k for k, v in enumerate(r.row)} for b, r in tags.items()
+             if b in {key[0] for key in test}}
+    for b, row, a, _ in test:
+        i = start = index[b][row]
+        t = tags[b]
+        while start and t.u[start-1] and t.z[start-1] >= 20:
+            start -= 1
+        runs.append((a, b, start, i-start))
+    result = []
+    for offset in [None, 0, 1, 2, 3, 4]:
+        parts = defaultdict(list)
+        for i, (a, b, start, age) in enumerate(runs):
+            block = 0 if offset is None else (age + offset)//5
+            parts[a, b, start, block].append(i)
+        total = 0.
+        for ids in parts.values():
+            logits = own[ids, None] + np.log(1.5)*residual[ids]
+            total += np.logaddexp(0, logits*(1-2*y[ids, None])).mean(axis=1).sum()
+        result.append(total/len(y))
+    return result
+
+
+profiles, rotations = [], []
 for guard in [30, 90]:
     raw = [s for s in lines if s and s[0] == "row" and float(s[2]) == guard]
     by_key = {(s[5], int(s[6]), s[3], int(s[4])): s[7:] for s in raw}
@@ -189,5 +214,8 @@ for guard in [30, 90]:
             values = profile(base, own, x-q, y)
             print("slope/best weight/best loss/B/B+cue", *samples[i], *values)
             profiles.append(values)
+            rotations.append(timing(test, own, x-q, y))
+            print("rotated B+cue run/offset 0..4", *rotations[-1])
     print("verified", guard, len(raw), "forecasts")
 print("mean slope and losses", *np.mean(profiles, axis=0)[[0, 2, 3, 4]])
+print("mean rotated losses", *np.mean(rotations, axis=0))

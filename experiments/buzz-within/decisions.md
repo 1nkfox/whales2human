@@ -72,3 +72,11 @@ of the **whole** residual within B run, direction and five-minute
 block. Keep identity and singleton blocks. Show all five offsets and
 the same comparison for whole runs. This is a timing diagnostic with
 future information, never a usable forecast or a new pass criterion.
+
+Mean B-plus-residual loss .472404 vs .475060 rotating within runs and
+.474535–.475832 inside five-minute blocks. These rotations move both
+X and q. As a final attribution check hold q fixed and move only X
+in the same blocks. This deliberately breaks links between X and its
+own history. Also split the planned 2019 scores by whether both tags
+are still in their first uninterrupted baseline, as in T-368. This
+screens possible exposure carryover. No further fitting.
