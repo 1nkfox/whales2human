@@ -168,3 +168,35 @@ so ignore its clear flag. Check triple counts after the same
 time displacement. Faster computation may reuse triples for
 both partner windows. For both detectors count distinct A
 histories. Report when there is no real variation to rotate.
+
+## Freeze after development, before seven other dates
+
+3× overlap gives 7 comparisons on 2 April. Mean error falls from
+159.302 to 137.538 ms but intact rotations save 18.443 ms on
+average (tail .490). For the 124 prior cases across two dates
+mean saving is +3.903 ms, rotations +4.699 (tail .890). Keep
+these as secondary analyses. At 6× the best development rivals
+are B mean for overlap and half-trend for prior. At 3× they are
+mean and Last respectively. No further changes to cases or scores.
+
+The sole 6× overlap gives delay differences of 1684, 1691 and
+1693 samples relative to the reference. Deleting the reference
+leaves all three pairwise differences within **nine samples**.
+This could be one bad peak association on the reference alone.
+All 15 prior cases also fail to stay separated by even 2 ms on
+at least one three-channel subset. At 3×, five of seven overlaps
+and 16/124 prior pass the following stricter test. Add a guard
+before transfer, using no other recordings to choose it.
+
+For each triple pair form differences of median lags including
+zero at channel one. Delete each channel separately. Require
+the range among the remaining three numbers to be ≥8 ms after
+**every** deletion, meaning that at least one pair of sensors
+still distinguishes A and B. Also report the count failing
+even 2 ms. Reconstruct the individual channel observations
+to check the median calculation. Examine the effect of shifting
+only channel one by +1 s while keeping 2–4 intact. Coordinated
+paths on three of four channels need not corroborate the fourth.
+Use this and simultaneous +1/+3/+7 shifts as diagnostic counts,
+without changing the original forecast results. No source
+promotion based on a single reference or a single date.

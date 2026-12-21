@@ -204,11 +204,15 @@ def compute(root, later, quiet):
             strong = weak
         moved = [sorted((p+d*FS) % length for p in times)
                  for d, times in zip((0, 1, 3, 7), strong)]
+        single = [sorted((p+FS) % length for p in strong[0]), *strong[1:]]
+        single_catalog = [(k, list(triples(single, k))) for k in single[0]]
         raw = [(k, list(triples(strong, k))) for k in strong[0]]
         fake_catalog = [(k, list(triples(moved, k))) for k in moved[0]]
         for prior, output in enumerate(both):
             real, cases = scan(strong, weak, length, prior, raw)
             fake, _ = scan(moved, moved, length, prior, fake_catalog)
+            solo, _ = scan(single, single, length, prior, single_catalog)
+            print('reference', prior, day, label, dict(solo))
             print('flow', prior, day, label, *map(len, strong), dict(real), dict(fake), flush=True)
             used = set()
             output[day].extend([])
@@ -220,7 +224,11 @@ def compute(root, later, quiet):
                 far = min(abs(x-y) for x, y in zip(a.path, b.path)) >= 8*MS
                 different = max(abs(np.diff(a.t)-np.diff(b.t))) > TOL
                 order = max(x[-1] for x in a.tracks) < min(x[0 if prior else -1] for x in b.tracks)
-                flags = [far, different, order, spaced, ahead, not missed]
+                change = [0]+[x-y for x, y in zip(a.path, b.path)]
+                leave = [change[:j]+change[j+1:] for j in range(4)]
+                width = min(max(v)-min(v) for v in leave)
+                flags = [far, different, order, spaced, ahead, not missed,
+                         width >= TOL, width >= 8*MS]
                 print('case', prior, day, label, *a.t, *b.t, stop, *a.path, *b.path, *map(int, flags))
                 earlier, last = np.diff(b.t)/MS
                 output[day].append((label, (a.mean(), b.mean(), last, last+(last-earlier)/2,
@@ -248,7 +256,8 @@ def results(output):
         gain = loss[:, 0]-loss[:, 1]
         print('date', day, len(rows), int(sum(gain > 1e-8)), int(sum(gain < -1e-8)),
               *loss.mean(0), gain.mean(), *np.sum([r[2] for r in rows], axis=0))
-        for index, name in enumerate(['far', 'different', 'order', 'spaced', 'ahead', 'clear']):
+        for index, name in enumerate(['far', 'different', 'order', 'spaced', 'ahead', 'clear',
+                                     'delete2', 'delete8']):
             use = [r[2][index] for r in rows]
             if any(use):
                 print('check', day, name, sum(use), *loss[use, :2].mean(0))
