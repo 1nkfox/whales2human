@@ -845,6 +845,52 @@ def pause_check(cases):
             mantel_haenszel(cases, "prev_ovl"))
 
 
+def matching_check(rows, cases, nodup, tags_nodup):
+    """Can the matching question (#168) be asked here? A non-wearer coda gets
+    a known vowel only if it is a cross-view duplicate of a hand-labelled
+    wearer coda on another tag of the same date. Uses the latest-finishing
+    such coda in the gap; ambiguous if its twins carry both vowels."""
+    by_date = defaultdict(list)
+    for r in rows:
+        if r["tdate"]:
+            by_date[r["tdate"]].append(r)
+    twin = defaultdict(set)
+    for group in by_date.values():
+        for a in group:
+            if a["focal"] != 1 or a["vowel"]["hand"] is None:
+                continue
+            for b in group:
+                if (b["tag"] != a["tag"] and b["focal"] == 0 and b["n"] == a["n"]
+                        and len(b["gaps"]) == len(a["gaps"])
+                        and all(abs(x - y) <= TOL for x, y in zip(a["gaps"], b["gaps"]))):
+                    twin[b["line"]].add(a["vowel"]["hand"])
+    line = {r["line"]: r for r in rows}
+
+    def known(c, tag):
+        e = line[c["prev_line"]]["end"]
+        gap = [r for r in tag.started(c["start"] - HIST, c["start"])
+               if r["focal"] == 0 and r["end"] is not None and e < r["end"] <= c["start"]
+               and twin.get(r["line"])]
+        return max(gap, key=lambda r: (r["end"], r["line"])) if gap else None
+
+    with_flags = sum(1 for c in cases if c[CUE] and known(c, tags_nodup[c["tag"]]))
+    out = Counter()
+    for c in nodup:
+        if not c[CUE]:
+            continue
+        r = known(c, tags_nodup[c["tag"]])
+        if r is None:
+            continue
+        vo = twin[r["line"]]
+        vp = line[c["prev_line"]]["vowel"]["hand"]
+        moved = "switched" if c["y"] else "stayed"
+        if len(vo) > 1:
+            out[("ambiguous", moved)] += 1
+        else:
+            out[("other vowel differs" if vo != {vp} else "other vowel matches", moved)] += 1
+    return with_flags, sum(c[CUE] for c in nodup), out
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -993,6 +1039,11 @@ def main():
           + f"; correlation of heard with ln pause {r:.3f}; pause-tertile Mantel-Haenszel cue OR "
           f"{mh_t:.3f} (tertiles " + ", ".join(f"{a}/{n1} vs {b}/{n0}" for a, n1, b, n0 in strata)
           + f"); stratified by prev_ovl {mh_o:.3f}")
+    _, nodup, tags_nodup = select(rows, set())
+    wf, ncue_nodup, mt = matching_check(rows, cases, nodup, tags_nodup)
+    print(f"Matching (#168): retained cue cases whose other-voice coda has a known vowel {wf} of "
+          f"{sum(c[CUE] for c in cases)}; with duplicate flags off {sum(mt.values())} of "
+          f"{ncue_nodup}: " + ", ".join(f"{a}: {b} {k}" for (a, b), k in sorted(mt.items())))
     nb, ag, dis, sw, agreed = label_reliability(rows, cases)
     print(f"Label reliability (exploratory): wearer codas with both labels {nb}, agree {ag}; "
           f"disagreements (hand, automated) "

@@ -322,9 +322,23 @@ This checks the calculation on the same data. It is not a replication.
   [S06](../../SOURCES.md#s06-depth-and-posture) exists for every retained
   tag, but this PR does not use it. *Post hoc wording, added after review
   by @siriusfreak.*
-- **Which voice, and which vowel.** S58B labels only the wearer's codas, so
-  we cannot ask whether the wearer moved toward the other voice's vowel.
-  Local voice numbers identify no animal.
+- **Pulled toward, or disrupted?** The outcome counts *any* switch. It
+  cannot separate a wearer pulled toward the other voice's vowel from one
+  whose vowel is disrupted by hearing another voice. Matching is the
+  sharper question, and it is the one
+  [#168](https://github.com/DenisSergeevitch/whales2human/pull/168) asks
+  directly with the other tagged whale's vowel as the cue. Our plan records
+  that #168 found very few qualifying exchanges on these paired tags. This
+  PR cannot test matching by construction. S58B labels only wearer codas,
+  so another voice's coda has a known vowel only when it is a cross-view
+  duplicate of a labelled wearer coda on another tag, and the duplicate
+  rule removes all of those. None of the 248 retained cue cases has one.
+  *Post hoc, after review by @siriusfreak:* with the flags switched off,
+  27 of 317 cue cases have such a labelled other-voice coda (the latest
+  one finishing in the gap). The wearer kept its vowel in all 27: in 15
+  the vowels differed, in 11 they matched and 1 is ambiguous. So these
+  duplicate views show no switch toward or away. Local voice numbers
+  identify no animal.
 - **Independence.** All tags overlap S01 and earlier S19A studies, and
   one tag supplies over a third of the cases. Cases are codas, not
   whales.
@@ -336,7 +350,9 @@ fully annotated bouts, or several labelled wearers in exchanges where
 another unit joins. Require at least 100 switches across at least five
 wearers, with no tag above a third. Freeze the same model and gates, and
 add depth change from the tag sensors to the base model. Vowel labels for
-non-wearer codas would allow a direct test of vowel matching. Following
+non-wearer codas would allow a direct test of vowel matching, which
+separates being pulled toward the other voice from being disrupted (see
+#168). Following
 @vezmenov's comment on #445, also report the hand/automated agreement on
 the common transitions, and cap any one date at a third of the switches
 that both label methods agree on (post hoc addition to this wording).
