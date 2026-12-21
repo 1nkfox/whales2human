@@ -168,3 +168,31 @@ measures with 60 s of history on the same eligible cycles. Do not
 select by the outcome. The thresholds use proxy labels that could
 themselves depend on depth or motion. Require independent attachment
 logs before interpreting any separation as biological.
+
+## Try to break the zero control-loss result on other dates
+
+The transfer replay gave 8 of 9 W02 proxies, 0 of 94 controls
+and the disputed 061c for all three measures at both durations.
+Acceleration tied pitch, failing the proposed advantage. Only
+the date containing the largest terminal value can miss any proxy
+under this cutoff. Therefore test the other side of the comparison.
+
+Freeze the current code and thresholds. Apply the identical 300 s
+control definition to all remaining native 10 Hz S06 files in
+[the existing recipient manifest](recipient/inputs.sha256) on dates
+outside the first 14 recordings. These are 097a, 100a, 100b, 103a,
+115b and 133a. Use the nine W02 maxima, no new fitting. File ends
+less 30 s stand in for cuts as before. Do not score terminal events.
+None has a W02 label. This is an exploratory reuse of recordings
+studied elsewhere, including earlier depth work, without seeing
+this diagnostic on those ascents. It tests transport to different
+dates in the same archive only. No acoustic or listener test.
+
+Any qualifying control flagged by any 300 s measure contradicts
+the joint zero-loss observation on these dates. Otherwise require
+≥10 controls across ≥3 dates for a descriptive comparison, else
+inconclusive. Report the smallest ratio of control value to its
+threshold for each measure, separately on the original controls
+and the added panel. Repeat the unchanged 60 s check separately.
+Report all missing controls and do not pool dates or turn zero
+observed losses into an estimate of a population error rate.
