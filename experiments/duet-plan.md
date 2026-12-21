@@ -662,3 +662,37 @@ any genuine return thus screened out as a loss of coverage.
 At ec12d382 the Dominica reader stopped before scoring because
 two background rectangles occupy identical coordinates. Require
 both frames to agree. No change to the comparisons.
+
+### Can confidence separate true returns from false names?
+
+**Post hoc, after b03b9136.** In the one-year library a nearest
+name within .20 ms gave 18/21 correct and four wrong names on
+14 visits with the correct name unavailable. Requiring a single
+match gave 11/21 and two wrong names. In Dominica, nearest was
+correct in 27/36 returns, but all four held-out singletons were
+misnamed. A separate recount recovered all rosters and decisions.
+
+Adapt [T-634 by @weals-theater](https://github.com/DenisSergeevitch/whales2human/pull/634)
+to these two photo-ID series. Could **any common confidence rule**
+name at least half the returns without errors? Favor a smaller
+distance to the closest whale and a larger distance to its runner-up.
+A rule accepting one point must accept every point no worse on
+both. Give it hindsight and all thresholds. Charge one error for
+each wrong name, including when the right name is in the library.
+Abstain on ties or an empty library. Use infinite second distance
+for a single candidate. Check each series separately. Include the
+actual visits alone and then add one trial per known visit hiding
+the right name, without changing the target count. Show the
+maximum correct at zero errors and minimum forced errors at half
+and at three quarters. Compare nearest within .20 ms, unique within
+.20 ms and a twofold advantage. Report the effect of excluding
+rosters with fewer than two candidates and of date uncertainty.
+
+Test favorable rounding too. Let each distance change by up to
+20 µs in its own favor. Allow ambiguous errors to disappear and
+any possible correct name to count. These are optimistic bounds.
+Also ask a weaker question of the known returns. If we can hand
+the top two candidates to a separate observer, how often is the
+true one on that list, compared with a random pair? Split boundary
+ties. Exclude rosters with fewer than three candidates. No claim
+of validated automatic identification or of additional encounters.
