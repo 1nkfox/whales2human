@@ -128,3 +128,23 @@ native lags throughout. This check uses the original pulses and
 acceptance, not a second detection study. Inspect a disjoint subset
 taking the earliest scored rows with no reused pulse within file.
 Report all and retain the original date-weighted scores.
+
+## A rival worth challenging after all three scores
+
+Reused CCES gives 9,784 scores. The planned addition saves .193 µs
+over Base but loses to no change. Unexpectedly, simply adding a
+quarter of A's last lag change to B's last lag, as in #285, beats
+no change on average in both CCES samples here. Also true on our
+waveform subsets, with only 14 such trials on the new files.
+
+Post hoc, test that specific rival against lag persistence, the same
+quarter step from B, the previous step from A, and the negative
+of the new A step. Look for an acoustic explanation. Any small
+common rotation moves both lag estimates in the same direction.
+Under that model A's lag step relative to its period and broadside
+cosine estimates angular velocity. Rescale it to B's period and
+cosine (9.1 m and 1500 m/s, floor cosine .1) before taking one
+quarter. Compare on all scored cases and on disjoint pulses with
+distinct internal structure. Run the fixed-direction challenge
+on these rules too. This is diagnostic only. It cannot change
+the sparse-panel verdict or identify the animal that moved.
