@@ -40,7 +40,7 @@ def challenge_data(d, sets):
         d / "roles.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
     ).open(newline="") as src:
         for r in csv.DictReader(src):
-            if float(r["Focal"]) == 1 and r["IDN"] not in {"", "9999"}:
+            if r["Focal"] in {"1", "1.0"} and r["IDN"] not in {"", "9999"}:
                 wearers[r["Tag"][2:]].add(r["IDN"])
     known = set().union(*(wearers[t] for t in DEV))
     distinct = [t for t in HISTORICAL if len(wearers[t]) == 1 and not wearers[t] & known]
