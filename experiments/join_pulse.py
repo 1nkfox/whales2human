@@ -391,7 +391,9 @@ def order_check(tags, rows, calls, unsafe):
     bands = [("under 50", 1, 50*MS-1), ("50 to <200", 50*MS, 200*MS-1),
              ("200 to 1000", 200*MS, S), ("under 200", 1, 200*MS-1),
              ("full", 1, S), ("over 1000 to 2000", S+1, 2*S)]
+    floors = {"under 200": 200*MS, "200 to 1000": S}
     data, overlap = defaultdict(lambda: defaultdict(list)), Counter()
+    pulse_edges = []
     near = known = 0
     for tag in tags:
         selected = [r for r in calls if r.tag == tag]
@@ -405,6 +407,8 @@ def order_check(tags, rows, calls, unsafe):
                     risk = [b] + [p for p in group if p != b and p.first >= d]
                     lags = [[p.origin+d-a for a in starts if a > p.origin
                              and abs(p.origin+d-a) <= 2*S] for p in risk]
+                    if -200*MS in lags[0]:
+                        print("A exactly 200 ms after B, B line and risk", b.line, len(risk))
                     for sign, direction in [(1, "before"), (-1, "after")]:
                         same = [[sign*t for t in ts if sign*t > 0] for ts in lags]
                         overlap[direction] += sum(sum(t <= S for t in ts) > 1 for ts in same)
@@ -413,19 +417,27 @@ def order_check(tags, rows, calls, unsafe):
                             y, p = int(cue_here[0]), sum(cue_here)/len(risk)
                             term = y, p, math.log1p(y)-math.log1p(p)
                             data[direction, name][tag].append(term)
-                            if (name == "under 200" and d > 200*MS) or (name == "200 to 1000" and d > S):
+                            if name in floors and d > floors[name]:
                                 data[direction, name+" full room"][tag].append(term)
                     recent = [t for t in lags[0] if 0 < t <= S]
                     if recent:
                         a = by_start[b.origin+d-min(recent)]
                         if a.line in ipi and b.line in ipi:
                             known += 1
-                            near += abs(ipi[a.line]-ipi[b.line]) <= Fraction(1, 10)
+                            diff = abs(ipi[a.line]-ipi[b.line])
+                            near += diff <= Fraction(1, 10)
+                            if diff == Fraction(1, 10):
+                                pulse_edges.append((a.line, b.line))
                             if b.line == 3190:
                                 print("A and B pulse intervals at", a.line, b.line,
                                       *(round(float(ipi[j]), 6) for j in (a.line, b.line)))
+                                other = calls[b.line-2]
+                                gaps = [v-u for u, v in itertools.pairwise(a.clicks)]
+                                gaps_b = [v-u for u, v in itertools.pairwise(other.clicks)]
+                                print("Gap differences in ms", [(u-v)/MS for u, v in zip(gaps, gaps_b)])
     print("Risk queries with multiple A starts in one second", dict(overlap))
     print("B within 0.10 ms of preceding A / measured joins", near, known)
+    print("Exactly 0.10 ms apart", pulse_edges)
     for (direction, band), dates in data.items():
         all_rows = [r for terms in dates.values() for r in terms]
         y, p, _ = zip(*all_rows)
