@@ -4250,20 +4250,23 @@ python3 -m venv "$D/env"
 "$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
 "$D/env/bin/python" -I experiments/last_ascent.py DATA
 "$D/env/bin/python" -I experiments/ascent_grid.py DATA
+"$D/env/bin/python" -IB experiments/ascent_steps.py DATA --details
 "$D/env/bin/python" -I experiments/ascent_transfer.py DATA --extra
 ```
 
 The [plan](last-ascent-plan.md) records the comparisons in order. Expect
 26/89 and 15/93 flat first warnings for 30 m and 100 m. Three W02
 tags qualify. The 061c terminal ranks in order of acceleration,
-pressure, pitch and shorter acceleration are 1, 0, 1, 1. The second
-script checks the published 68 and 66 minutes and prints affected
-crossings. The flat rule removes four positive warnings in each
-sample, including every warning for one crossing per sample. A zero
-in a crossing field denotes no qualifying observation. All times
-are file seconds on the indicated recipient tag.
+pressure, pitch and shorter acceleration are 1, 0, 1, 1. The original
+grid script checks the published 68 and 66 minutes and prints affected
+crossings. The [step replay](ascent-steps.md) expects 70 and 66 minutes
+at every correction, with three entries and one exit. Details give tag,
+native 10 Hz tick, flat flag and crossing index (zero for no crossing).
+The original grid reports file seconds on the indicated recipient tag.
+The flat rule removes four positive warnings in each sample, including
+every warning for one crossing per sample.
 
-The third script drops the shallow motion selection for a separate
+The transfer script drops the shallow motion selection for a separate
 retrospective comparison. Expect 8/9 W02 proxies and 0/94 controls
 flagged by each measure at both durations. The disputed case is
 flagged. Acceleration ties pitch and fails its advantage criterion.

@@ -120,6 +120,39 @@ tag. Lack of a later dive does not demonstrate release. A release
 log or a second view of the attachment is needed before interpreting
 these observations as behavior of a known recipient.
 
+## Do the same warnings disappear on corrected clocks?
+
+**Yes for both crossings.** The original table reproduces #509's sample.
+[After that result](https://github.com/weals-theater/whales2human/commit/b33a7927feaf554f2668844c08c6cbbd1d60f1c0)
+we checked the [sensor skips reported by @lazarevtill in #429](https://github.com/lazarevtill/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md#a-clock-that-is-11-seconds-off).
+On 078c both pressure and search clicks skip time. On 091a only pressure
+does among those two records. Put the missing time back on a common axis
+using 9, 11.23, 13 or 17 s on 078c and 11.23 or 11.268 s on 091a.
+Keep issue minutes on each potential recipient's original pressure grid.
+Exclude any required interval crossing a break. All eight combinations
+give the same corrected membership.
+
+| Grid | Flat / eligible | Positive minutes removed | Crossings affected | Lost every warning |
+| --- | ---: | ---: | ---: | ---: |
+| Corrected development | 18/70 | 4/24 | 2/12 | 1 |
+| Corrected April | 40/66 | 4/11 | 3/6 | 1 |
+
+Across both directions on the five date pairs, 894 minutes passed the
+shallow screen, 826 had coverage on the other tag. No shallow recipient
+window spanned a skip. One other-tag window did. It costs the April
+091b minute at 4,440 s. Another minute enters on 091a at 17,700 s.
+Both are flat without a crossing in the horizon. April's unchanged count
+hides this swap. On 078c two minutes enter at 17,400 and 17,640 s.
+Only the latter precedes a target (17,707.3 s) and survives the flat
+screen. No missing targets among eligible minutes.
+
+Both lost warnings on 078c are before the skip, so they cannot validate
+its size. The 091a case is after it and still loses both warnings. The
+same three other crossings lose some warnings. A separate implementation
+agreed on all 1,222 minute keys, flat flags and target indices across the
+original and eight repeated grids. These reuse the same encounters.
+We did not refit #509 or verify caller identity, attachment or hearing.
+
 ## Can a steady ascent screen transfer across dates?
 
 **Acceleration failed to beat pitch.** There is a useful distinction
