@@ -127,7 +127,14 @@ one episode of 15 cues (13 in the earlier version) between 15,517 and
 16,220 s on the tag clock
 (S19A file lines 524–762). Five of these six (lines 695, 701, 708, 741
 and 762) came while the listener rose from about 170 m to 24 m with its
-head up, and its stroke period lengthened to between 5.5 and 8.5 s. The
+head up, and its stroke period lengthened to between 5.5 and 8.5 s.
+**Flagged case: line 741.** Its pause began before the coda ended. The
+stroke forecast at 16,151.30 s was already missing when the coda ended
+at 16,152.42 s (phase 1.20 cycles), and the delayed control at 16,150 s
+shares the same missing stroke. The coda began at 16,151.14 s, only
+0.16 s before that stroke was due, so this delay is not a response to
+the coda's end and at most marginally to its start. It remains a delayed
+case under the plan rule. The
 sixth (line 550) came at 90 m while it descended slowly. A rising whale
 may stop stroking and glide near the surface. A coda and an ascent glide
 would then coincide without one causing the other. The model's
@@ -292,6 +299,13 @@ them (post hoc) gives MH +0.093 (plan +0.093), mean gain +0.000119
 (+0.0000687), 3/6 dates positive, and a dominant-date refit of
 −0.0000311 with all fold coefficients positive. The majority-of-dates and
 dominant-date gates still fail.
+
+**Delays that began before the coda ended.** Of the 15 delayed cues,
+only line 741 lies inside the outcome window of a delayed control
+([flagged above](#counterexamples-and-the-dominant-date)); it is also the
+only delayed cue with a phase above one cycle at t0. Without it the
+development count would be 14/95; we do not drop it, because the plan
+has no such rule.
 
 ## What this cannot show
 
