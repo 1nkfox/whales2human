@@ -148,6 +148,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#21](https://github.com/DenisSergeevitch/whales2human/pull/21). No discovery changed. The [two-tag audit](theories/failed/role-one.md) found no double credit among the listed W02 or W03 cases. Role 1 alone cannot verify the caller.*
 
+*Reviewed 2026-12-20 in [#359](https://github.com/DenisSergeevitch/whales2human/pull/359). No discovery changed. [The delayed-start test](theories/failed/recipient-clock.md) reproduced the timing peak, but knowing the actual last click worsened forecasts on all three later dates.*
+
 *Reviewed 2026-12-20 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26). No discovery changed. A [listener's own reply tempo](theories/failed/listener-tempo.md) on other days improved its reply forecast by only 0.019 s, which 20 of 63 pretend whales matched, once replies that had already started were excluded. The score conditions on an annotated reply from the wearer within ten seconds. The overlapping replies remain only in the [retrospective comparison](theories/failed/listener-tempo.md#original-result-a-retrospective-comparison-of-signed-delays).*
 
 *Reviewed 2026-12-20 in [#368](https://github.com/DenisSergeevitch/whales2human/pull/368). No discovery changed. [Another feeding buzz](theories/failed/buzz-direction.md) helped predict a second whale's return after a gap on only one of four test pairs. The clock check concerns a [separate comparison](https://github.com/DenisSergeevitch/whales2human/pull/339).*
@@ -159,6 +161,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#372](https://github.com/DenisSergeevitch/whales2human/pull/372). No discovery changed. [T-372](theories/failed/trio-effort.md) missed both activity comparisons on one day.*
 
 *Reviewed 2026-12-21 in [#384](https://github.com/DenisSergeevitch/whales2human/pull/384). No discovery changed. [T-384](theories/failed/third-gap.md) failed both third-gap comparisons.*
+
+*Reviewed 2026-12-20 in [#389](https://github.com/DenisSergeevitch/whales2human/pull/389). No discovery changed. The [May comparison](theories/failed/level-delay.md) had zero votes in the primary test and one in one window after dropping clipped positions. Five across both were needed. It cannot assign a caller or change W03.*
 
 *Reviewed 2026-12-21 in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). No discovery changed. [T-387](theories/current/gap-transfer.md) had only four usable April updates.*
 
@@ -189,5 +193,13 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#244](https://github.com/DenisSergeevitch/whales2human/pull/244). No discovery changed. A [caller's coda vowel](theories/failed/vowel-move.md) did not improve the forecast of another tagged whale's next 10 s depth change on four dates (−0.0202 m², 2/4 dates, shuffle p = 0.368, after a past-only sensor-index correction; earlier version −0.0226 m², p = 0.404). Where the listener descended more after category a, it was already descending before the coda ended.*
 
 *Reviewed 2026-12-21 by @gulldan in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81). No discovery changed. The [two-tag check](theories/current/two-tag-order.md) had one conditional April example and no reliable forecast gain. The [May replay](theories/current/two-tag-order.md#replay-on-20-may-2018) had no qualifying pair.*
+
+*Reviewed 2026-12-20 in [#230](https://github.com/DenisSergeevitch/whales2human/pull/230). No discovery changed. Both [three-click forecasts](theories/failed/approach-three.md) missed the development target and lost on both May dates.*
+
+*Reviewed 2026-12-20 in [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332). No discovery changed. The [recipient check](theories/current/calf-stay.md) ties the opening with prior movement and depth. W02 measures the caller.*
+
+*Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
+
+*Reviewed 2026-12-21 in [#420](https://github.com/DenisSergeevitch/whales2human/pull/420). No discovery changed. The [short-lead share](theories/failed/return-competition.md) failed its date-omission rule. The recordings and labels were already used.*
 
 *Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a run of codas by one annotated role did not predict the length of the next annotated role's run on S01 development dates. Roles are tag-local labels, not identified whales.*
