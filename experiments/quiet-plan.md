@@ -2,7 +2,7 @@
 
 Local exploratory work by @storozhukkk with OpenAI Codex. Base 557f6e4a.
 All 33 S62R excerpts were previously read. The three apparent omissions
-in [two files](separate-results.md) motivated this test. No whole-audio
+in two files (local report `separate-results.md` at 557f6e4a) motivated this test. No whole-audio
 enumeration vs the sheets has been scored. Show all files, then exclude
 CETI22-027 and CETI23-223 together. No claim of unseen replication.
 This is an annotation audit. Neither a named whale nor an intention
