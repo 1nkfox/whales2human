@@ -57,9 +57,9 @@ hearing, intention or meaning is claimed.
 
 The 105 trivial forecasts are **all hits by arithmetic** (105/105). Their matched
 peers are mostly other ≤11-click codas (also guaranteed hits, contributing nothing
-to O−E); only **21% of the peer weight** comes from ≥12-click codas, and that
-minority — which keeps going past the trigger about 69% of the time — produces the
-entire +15.17. Removing the trivial forecasts leaves +2.67 on 24 long forecasts.
+to O−E); only **21% of the peer weight** comes from ≥12-click codas. Of those
+long peer slots, 27/43 still have more than two clicks left at the forecast's
+trigger. Removing the trivial forecasts leaves +2.67 on 24 long forecasts.
 
 ### Restricted pool (≥12 clicks, peers also ≥12)
 

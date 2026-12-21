@@ -8,7 +8,7 @@ w01-long-plan.md and are unchanged. This script adds:
   3. Sensitivity of the decomposition to the matching tolerances (elapsed, pace,
      peer cap) -- a rival check that the ceiling dominance is not a matching artifact.
   4. Peer-composition diagnostic: for ceiling-trivial forecasts, how much peer
-     weight comes from >=12-click codas (validates the mechanism claim).
+     weight comes from >=12-click codas. This is a sample composition count.
   5. Explicit ceiling-algebra assertions (every <=11-click forecast is a hit;
      every trigger fires at click >= 9).
 
