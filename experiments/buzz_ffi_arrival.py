@@ -17,7 +17,7 @@ START = {"182a": 17*3600, "182b": 17*3600+17*60,
          "259a": 9*3600+25*60+21, "259b": 10*3600+28*60+45}
 
 
-def origin(name, tracks, panels, data):
+def origin(name, tracks, panels, data, fixed=None):
     t, depth = tracks[name][:2]
     start = t[0]//86_400_000*86400 + START[name]
     ct, cz = data.sss.to_numpy()+start, data.z.to_numpy()
@@ -37,9 +37,13 @@ def origin(name, tracks, panels, data):
         keep = (abs(u-x[ix]) <= tolerance) & ((u <= (x[0]+x[-1])/2) == early)
         return abs(cz[keep]-y[ix[keep]])
 
-    fits = [(np.median(e), s) for s in range(-120, 121) if len(e := errors(s, True)) >= minimum]
+    offsets = range(-120, 121) if fixed is None else [fixed]
+    fits = [(np.median(e), s) for s in offsets if len(e := errors(s, True)) >= minimum]
     if not fits:
         print("no early support", name)
+        if fixed is not None:
+            a, b = errors(fixed, True), errors(fixed, False)
+            print("failed fixed", fixed, len(a), len(b), np.median(a), np.percentile(b, [50, 90]))
         return start, None
     loss, s = min(fits)
     early, late = errors(s, True), errors(s, False)
@@ -103,10 +107,15 @@ if __name__ == "__main__":
     for tracks, frames, panels in ffi.inputs(plots, folder):
         rows = ffi.analyze(tracks, frames, panels, 3, False, 0, False)
         runs, origins = {}, {}
+        overrides = {"182a": -247, "182b": 16, "186a": 51, "186b": 58, "241b": 2.11}
         for name in sorted(set(tracks) & set(START)):
             tag = ("sw17_" if name in ffi.EARLY else "sw19_")+name
             g = data[(data.tag == tag) & np.isfinite(data.z) & np.isfinite(data.sss)]
             origins[name] = origin(name, tracks, panels, g)
+            base, best = origins[name]
+            other = (origin(name, tracks, panels, g, overrides[name])[1]
+                     if name in overrides else best)
+            origins[name] = (base, best, other, base+overrides[name] if name in overrides else best)
             runs[name] = bursts(np.unique(g.sss))
-        for fit in [1, 0]:
+        for fit in [1, 0, 2, 3]:
             search(rows, tracks, runs, origins, fit)
