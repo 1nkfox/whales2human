@@ -67,7 +67,9 @@ On sw119b, CSV lines 3607–3609 give own under G and lines 3608–3610
 give intervening. D assigns 1+1+3 throughout. Only 3608 differs,
 with G label 6R despite nClicks = 5. The four required gaps sum to
 Duration at the stored precision. ICI40 is also positive after a
-run of zeroes. We cannot tell why the label or that field differs.
+run of zeroes. [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) already flagged this field when screening for
+duplicate views. Here both lost choices depend on that row.
+We cannot tell why the label or that field differs.
 
 Codex designed and ran this comparison. A separate check using
 shifted columns initially counted 222 triples because it counted
