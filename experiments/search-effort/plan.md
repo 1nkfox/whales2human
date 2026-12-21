@@ -98,3 +98,21 @@ outcome, forecasts and signed error savings. Keep these local.
 
     python -I experiments/search-effort/score.py D --rows D/dev.csv
     python -I experiments/search-effort/score.py D --april --rows D/april.csv
+
+## Implementation decisions before scoring
+
+[T-687](https://github.com/DenisSergeevitch/whales2human/pull/687) ·
+[original plan](https://github.com/ormeilu/whales2human/commit/4c587886d8ca1033b59b34fa87b5b3c009fd2a50)
+
+Use nanosecond rounding for click times and integer centiseconds for offsets.
+Index zero at tag time zero. Use the full record unless T-13 specifies a
+release, then stop 30 s before it. Each block gives final depth, final
+pitch, signed and absolute endpoint speed and log activity. The timing
+check compares the earlier log activity change above for A speeding up
+versus not (unadjusted), alongside the forward change from B's last 10 s.
+Report date deletion refits, including a refit excluding March 2 (second
+wearer not named in T-210), and remove both March 2 and the other known
+date of a repeated wearer from training in the identity check. The April
+clock challenges reselect at each offset. The planted effect adds
+log(1.1) × cue / log(2) to all targets before refitting. It tests the
+design at a known scale, without changing history. No manual exclusions.
