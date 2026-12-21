@@ -200,4 +200,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
 
+*Reviewed 2026-12-21 in [#420](https://github.com/DenisSergeevitch/whales2human/pull/420). No discovery changed. The [short-lead share](theories/failed/return-competition.md) failed its date-omission rule. The recordings and labels were already used.*
+
 *Reviewed 2026-12-20 in [#394](https://github.com/DenisSergeevitch/whales2human/pull/394). No discovery changed. The [overdue return](theories/failed/overdue-return.md) revision lost on 20 May and the matched control left little scope to isolate an exact deadline.*
