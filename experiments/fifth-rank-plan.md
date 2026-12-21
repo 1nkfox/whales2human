@@ -97,3 +97,24 @@ and key scores separately before reporting.
 ```sh
 python3 -I experiments/fifth_rank.py "$D" --details
 ```
+
+## After development, before scoring later dates
+
+At `6c246209` the 419 early cases on six contributing dates gave H
+.62360682, H + rank .61645057, persistence .54261825 and rotated
+.62645002. The +1.148% gain misses 2% and loses to persistence.
+Deleting 061b **and refitting** gives −.122%. The unrestricted choice
+of one positive weight on the fixed residual could save 3.201% relative
+to H, still behind persistence. Keep the failure and all original rules.
+
+One additional diagnostic, exploratory on early dates. Could the small
+gain be a feature of the recording segment alone? Hold H and fitted
+weights fixed. Within each date and S19A REC, rotate the **whole additive
+correction** across the retained cases. Average squared loss over all
+cyclic positions including the original one, giving each case the same
+weight as before. This preserves the mean and spread of corrections
+within recording. Count movable cases and report the difference from
+the true loss, leaving singletons fixed. Positive difference favors
+the real pairing. This check need not preserve the relation between the
+correction and the individual opening. It cannot rescue the prediction.
+Apply once alongside the unchanged forecast on the later panel.
