@@ -112,6 +112,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @PureTuber [#336](https://github.com/DenisSergeevitch/whales2human/pull/336) | [T-336 Pitch motion](theories/failed/three-click-pitch.md) | Reuse [S19A](#s19a-retagged-deployment) as [SP1](#sp1-retagged-openings) · Three-click timing, focal flags, wearer grouping and pulse-spacing audit. Reuse [S01](#s01-dominica-dialogues) for a role and competing-mark check and [S06](#s06-depth-and-posture) for prior movement and ten-second pitch windows, adding 103a. [SP2](#sp2-swimming-gaits) · Motivation. [SP3](#sp3-attribution-methods) · Attribution methods. |
 | 2026-12-20 | @vezmenov · [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136) | [spectral](experiments/README.md#spectral-entry-test) T-58 and [paired](experiments/README.md#paired-opening-test) T02 | [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings), [S05](#s05-birth-encounter), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment), [S58B](#s58b-spectral-labels), [S62R](#s62r-remote-codas) · Replay [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) and [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) to verify command order and outputs. No new data or external material. |
 | 2026-12-20 | @vezmenov · [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332) | [T01](theories/current/calf-stay.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment), [S-T18](#s-t18-tag-wearers). Recheck [#325](https://github.com/DenisSergeevitch/whales2human/pull/325) with prior posture and depth. Check arrival evidence and the May 12 2016 deployments. [17 input hashes](experiments/calf-stay.sha256). |
+| 2026-12-20 | @vezmenov · [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157) | [T-95](theories/failed/shared-foraging.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Check a common two-hour shift using [S148M](#s148m-norwegian-minute-records) and compare the two depth fields. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @khakhulin · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) | [T02 · Delayed starts](theories/failed/recipient-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues on 106a, 114b, 119a, 061b, 078a, 085a and 090a for grouped training. Reuse [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch sheets as in [T-213](theories/failed/next-turn.md). Reconstruct local starts and ends, match elapsed time, rotate streams and score quarter-second forecasts. No raw data added. |
 | 2026-12-20 | @vezmenov · [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361) | [W03](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) | Recheck Jacobs et al. [S06](#s06-depth-and-posture) methods and 30 deployment 1 WAVs. Correct the #43 sediment attribution and compare speed assumptions for the same matches. |
@@ -614,6 +615,10 @@ of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
 
+Table 1 labels its times UTC. The [T-101 timing check](https://github.com/vezmenov/whales2human/blob/a6a3c5b2a82abeee8936721cea48c3012c65f351/SOURCES.md#s101c-clock-comparison)
+verifies the discrepancy found in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+These are relative clock labels for T-95.
+
 ## S101B Buzz tables
 
 Saana Isojunno and Patrick J. O. Miller,
@@ -755,6 +760,10 @@ exposure measurements. See [When the noise goes on](https://doi.org/10.1242/jeb.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+Use mtab columns Tag_ID, Start_UTC, sfromtot, depth_first, depth_mean
+and availability of nBUZZ for sw05_199a/b/c. Reconstruct origins
+and compare S23 depths under two joins. No source data redistributed.
 
 [T-216](theories/failed/regular-time.md) uses mtab row names,
 Tag_ID, Start_UTC, sfromtot, Session, depth_first, depth_mean,
