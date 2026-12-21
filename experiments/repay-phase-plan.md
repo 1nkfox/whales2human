@@ -147,3 +147,11 @@ Otherwise give an upper bound on the possible saving using the
 most negative derivative and the cap. No positive claim on these
 dates. Verify the first-order bound at a small step by a second
 calculation. This is a sensitivity analysis on scored cases only.
+
+Compute the exact post hoc optimum as well. Fit the monotone
+curve in hindsight on the finite set of in-range residuals and
+the two endpoints by dynamic programming (absolute error is
+piecewise linear). Cross-check by integrating the cheapest
+suffix slope between successive residuals. Use rational cycle
+distances so ties use a common amplitude. Report only gains
+over repeating L. Never promote the fitted curve as a forecast.
