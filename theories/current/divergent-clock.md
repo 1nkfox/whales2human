@@ -1,6 +1,6 @@
 # When A's delay and B's own clock disagree
 
-[T02](shared-rhythm.md) · @pafs · [PR PR_NUM](https://github.com/DenisSergeevitch/whales2human/pull/PR_NUM) · exploratory · inconclusive
+[T02](shared-rhythm.md) · @pafs · [PR 461](https://github.com/DenisSergeevitch/whales2human/pull/461) · exploratory · inconclusive
 
 **Where B's own clock pointed away from the three-second window, B still started there more often than at the same elapsed time in its other intervals on the development dates (271 vs 189.4), but barely on the later dates (50 vs 46.3).** The frozen rule needed a ratio of 1.25 in both pools. The later dates gave 1.08. All ten dates had been studied in [#359](../failed/recipient-clock.md), so this is a reanalysis, not a test.
 
