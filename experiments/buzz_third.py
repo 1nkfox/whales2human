@@ -52,6 +52,7 @@ def flags_only(tracks, masks, flags):
             own = level.motion(bd, bf, i) + [bz[i-1], bz[i-5:i].mean()]
             rows.append(dict(pair="255", B=b, b_row=br[i], cue_row=cue[0], d_row=cue[1],
                              y=int((bd[i+1]-bd[i])*np.sign(last) <= -10),
+                             hour=t//3_600_000, slowing=abs(last) < abs(prev),
                              own=own, both=own, peer=flags[cue[0]-1], third=flags[cue[1]-1]))
             counts["scored"] += 1
         print(b, len(bt), dict(counts))
@@ -93,11 +94,14 @@ def run(folder):
         for label, g in [("all", out), *out.groupby("B"),
                          ("disagree", out[out.peer != out.third]),
                          ("trim 60", out[out.d_row+1 <= baseline[-1]-60]),
+                         ("not slowing", out[~out.slowing]),
                          ("first", out[out.groupby("B").b_row.diff() != 1])]:
             w = level.weights(g)
             print(name, label, "events/rows", g.y.sum(), len(g), "flags", g.peer.sum(),
                   g.third.sum(), "B/cue", round(w @ g.B_only_loss, 8), round(w @ g.cue_loss, 8),
                   "misses", *(((g[k] >= .5) != g.y).sum() for k in ("B_only", "cue")))
+        if name == "third":
+            level.rotate(out)
         yield name, out
 
 
