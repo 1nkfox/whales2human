@@ -26,3 +26,9 @@ Compare onsets within 60 s of the previous eligible event when rotating.
 Truncated REC strings can pool distant starts. Check shifts within
 runs separated by >60 s and exclude short REC strings lacking '_' as
 a sensitivity. No interpretation of a response.
+
+Before later replay I caught a loop variable shadowing the input rows.
+The additional tag-wide 2 ms screen checked only the last excerpt. It
+kept 100/100 despite 17 close pairs in the original pairwise screen.
+Correct this diagnostic to use every available click of the same tag.
+Keep the original screen and all primary predictions unchanged.

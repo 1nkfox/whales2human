@@ -150,8 +150,8 @@ def sample(path, tags):
             recs[m.rec].append(m)
     drops = Counter()
     pairs = []
-    for key, rows in sorted(recs.items()):
-        block = list(eligible(sorted(rows, key=lambda s: (s.t, s.row)), bad, drops))
+    for key, members in sorted(recs.items()):
+        block = list(eligible(sorted(members, key=lambda s: (s.t, s.row)), bad, drops))
         if len(block) >= 2:
             for i, p in enumerate(block):
                 p.shift = block[i-1].labels[2]
