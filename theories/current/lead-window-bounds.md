@@ -26,7 +26,7 @@ all of them are within half a second of a later wearer start.
 
 **Every possible sequence shows a shortage in the near group on
 15 of the 16 dates.** The remaining date contributes zero.
-In the earlier recordings that shortage must be at least 51.19
+In the earlier recordings that shortage must exceed 51
 weighted starts, despite an overall shortage of only
 22.21. In May it must be at least 4.92, despite the overall surplus.
 These are rounded differences between recorded and comparison counts.
