@@ -154,9 +154,17 @@ def check(root, log, late):
                 a = (truth-np.log1p(base))**2
                 b = (truth-np.log1p(.9*base))**2
                 result = measure(day).mean(0)
+                centers = []
+                for role in (0, 1):
+                    change = []
+                    for origin in range(3):
+                        change.append(sum((log1p(v[role, origin, 1])-log1p(v[role, origin, 2]))**2
+                                          -(log1p(v[role, origin, 1])-log1p(.9*v[role, origin, 2]))**2
+                                          for v in obs)/n)
+                    centers.append(change[0]-(change[1]+change[2])/2)
                 recovered = np.r_[obs[:, :, 0].mean(0).flatten(), a.mean(0), b.mean(0),
-                                  result[:3], result[5]]
-                assert np.allclose(recovered, [*claimed[:13], claimed[-1]], rtol=0, atol=1e-6)
+                                  result[:3], *centers, result[5]]
+                assert np.allclose(recovered, claimed, rtol=0, atol=1e-6)
                 print('recount', sign, x, len(day), *result)
                 if len(by_role) == 2:
                     balance.append(np.mean(by_role, axis=0))
