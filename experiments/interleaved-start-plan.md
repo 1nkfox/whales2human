@@ -106,3 +106,30 @@ to all. Test the four clicks in May as in #439. Each peak of the
 absolute sample difference within 2 ms must beat ±20, 40 and 60 ms
 controls. Compare reported IPI differences ≥.2 ms. Use only after
 forecasting. No sound check assigns the callers. Record all panels.
+
+## Development decision before any other panel
+
+68 development scores. The half step improves 28.496 to 22.507 ms
+against Hold, but Last gives 22.964 and removing some dates puts
+Last ahead. Lead rotation gives .001. That control alters information
+already available at B1. Test the new information more directly.
+Freeze this additional diagnostic before scoring it or opening
+later panels. Within each recording preserve A1 leads, B histories
+and B2 times. Randomly reassign **waits** from B1 to A2 among scored
+cases subject to each synthetic issue still preceding B2. Assign
+longest waits first to uniformly sampled remaining eligible targets.
+All complete feasible assignments then have the same probability
+because the eligible sets are nested. Recompute floors from the
+original unfloored median. Compare savings versus Hold for 999 draws,
+same upper tail convention and seed 448. This uses outcomes for a
+conditional negative control only. Swapping waits breaks the original
+interval distribution and can also break shared context.
+
+More importantly keep A's interval distribution intact. Repeat the
+same constrained assignment with whole A pairs (lead and wait), only
+permuting among compatible B targets. This preserves the selection
+and pairing of A's own two clicks. Report both tails. Report halfway
+from Last as well and the effect of replacing A's interval by the
+most recent available older A interval. No change to primary rule
+or success threshold. For the S19A REC truncation in #417, verify
+no 30 s lookback bridges distinct S01 segments on 061b.
