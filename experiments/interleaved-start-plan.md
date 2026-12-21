@@ -141,3 +141,25 @@ and report this stronger alternative separately. Use the same
 random assignments for the wait and whole-pair controls. Where
 there is no older completed A use Hold for that diagnostic, and
 in anonymous records use the latest other completed series.
+
+## After scoring the remaining panels
+
+Later S19A gives 9 cases, 1 win. May gives 16, 6 wins and higher
+error on each day. Retire the half step under the original rule.
+CETI22 helps but Last does better. CETI23 and birth lose.
+
+The independent reader expected strictly positive S05 gaps after
+trimming trailing padding. It stopped on line 898. Three rows
+(898, 3123, 3546) have internal or leading zeros and 1625 has
+no positive gaps. The original scorer counted positive gaps and
+blocked a row with none. Preserve those results. Reconstruct them
+independently and repeat with **all four** rows blocked, including
+the history screen. No effect on any tagged panel is possible.
+
+As a diagnostic, check whether *any* convex blend of Hold and
+full copy would have beaten Hold within each panel, even if chosen
+after observing all outcomes. Evaluate the piecewise-linear
+absolute loss at both endpoints and all observed interior kinks.
+Do not use the optimal weight to make predictions. Calculate the
+same bound independently by taking a weighted median of exact-hit
+weights with absolute forecast difference as weight.
