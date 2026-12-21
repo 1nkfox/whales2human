@@ -1,0 +1,72 @@
+# Does one whale's drop and recovery predict another's?
+
+@alex-karo with OpenAI Codex · 2026-12-21 · exploratory extension of
+[T02](../theories/current/shared-rhythm.md) and
+[T-119](../theories/failed/buzz-peaks.md). I read earlier results and
+code, including the clock correction and the reports in
+[#153](https://github.com/DenisSergeevitch/whales2human/pull/153),
+[#190](https://github.com/DenisSergeevitch/whales2human/pull/190),
+[#234](https://github.com/DenisSergeevitch/whales2human/pull/234) and
+[#280](https://github.com/DenisSergeevitch/whales2human/pull/280),
+and checked Table 2. These recordings are spent. I have yet to examine
+the source rows or score this rule. A count of peaks can include falls
+with no rise. A threshold for a return to fast clicks can miss small
+recoveries. Test the size of an actual fall followed by a rise.
+
+## Freeze before scoring
+
+At the marked start of a feeding buzz on wearer B, predict the size
+of the largest recovery in the first four seconds. Use the first eight
+consecutive full half-second rates in Hz from the start. At each inner
+bin take the smaller of the drop from the highest earlier rate and the
+rise to the highest later rate. Take the maximum of these values and
+zero. This gives zero for any monotone series. Use this same measure
+on B's immediate previous buzz P and on another wearer's buzz A.
+The forecast assumes knowledge of the start, conditional on later
+audit and coverage. No B target bin can enter the prediction.
+
+Use [S101B](../SOURCES.md#s101b-buzz-tables), both CSVs in Data Sheet 1
+with the ledger hash. Use the corrected recording origins from #119 and
+joint windows from [#236](../theories/failed/mid-buzz.md). Develop on
+199a/b/c (18 July 2005). Score once on each of 182a/b and 186a/b
+(1 and 5 July 2017) with both directions and midnight crossings together.
+Keep P ending in (0,600] s before B. Select the most recent other
+wearer's end 30–600 s earlier. Reject ties, incomplete inputs, P or A
+outside the joint window and missing four-second B follow-up.
+No substitution. Use the teams' wearer assignments. Check nearly
+coincident marks, clock shifts of ±10 s for A and both earlier quality
+flags. A 30 s buffer cannot establish arrival, separate echoes or show
+hearing. No inference of silence.
+
+Shared prey and depth could give both whales a wide range of rates.
+Does their order add anything? Keep the first and last A rates fixed
+and average recovery over all permutations of the six inner bins.
+Add one quarter of actual minus average A recovery to the context
+forecast. Expect greater recovery on B after excess recovery on A.
+Keep signed forecasts for squared error. Give the context forecast
+P recovery, duration, peak rate, mean depth, vertical speed, activity
+(ODBA) and age since end. Add the same for A with the permutation
+mean in place of recovery, plus the absolute depth difference.
+Use the mean B outcome among the 20 closest 2005 cases by squared
+distance after scaling each feature by its training standard deviation.
+Ignore constants and break ties by B key. Omit self in development
+diagnostics. Also score P features alone and repeating P recovery.
+
+Average squared Hz errors within recipient, then equally by recipient
+on each date. Require at least 20 forecasts, 10 distinct A marks and
+variation in cue and outcome per test date or call it inconclusive.
+Fail the rule if either supported date saves less than 2% over context
+or fails to beat P history. For a candidate require both dates to pass,
+positive gain after dropping each A and under either clock shift, and
+at most 5% of rotations as good on each date. Otherwise inconclusive
+if the primary score passes. Rotate the ordered excesses across distinct
+A marks within tag, keeping all uses together. Enumerate both tags'
+shifts jointly including zero. Report date and wearer scores, first
+use per A and P ending before A starts to test repeated evidence and
+a response already in progress. These checks cannot prove independence.
+
+Run python3 -I experiments/buzz_rebound.py DATA.zip for development,
+add --test for both pairs and --details for keys, exclusions, forecasts,
+outcomes and individual errors. Count every marked B once. Cross-check
+selection and scores separately. Record changes before scoring. Seek
+paired audio with measured arrival times for any independent test.
