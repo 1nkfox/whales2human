@@ -249,3 +249,42 @@ Stop with (a) a verdict on S1–S3 that survives K1–K4 and the recount,
 recounted from source locators), or (c) an evidence gap stated
 precisely (e.g., too few decided units because the two whales stayed
 within the abstention band, or no window with two supported clusters).
+
+## Addendum before scoring (label-free development)
+
+Written after the label-free stages (inventory, matching, clock) were
+run and before any physics label was compared with a focal flag, a
+level, an intensity or a tool output.
+
+- **Overlap rule changed.** The frozen rule (best lag ≥ 3× the 99.9th
+  percentile of far lags) found no overlap at all: the two known pairs
+  reach 2.52 (a15/b19, τ0 +1.190 s) and 2.45 (a16/b21, τ0 −18.280 s);
+  the best of the other 208 pairs reaches 1.41. The threshold is now
+  2.0, which sits in that gap. Only these two pairs overlap; b26
+  overlaps no a clip, and no a/a or b/b pair overlaps.
+- **Pulse slip** is implemented as: two trains overlapping in time whose
+  median u differ by 2.8–3.8 ms; the one with the larger |u| is dropped,
+  using a first clock fit, then the clock is refitted.
+- **Synthetic control (K4)** passes: drift 29.3 ppm (true 30), sides
+  50/50. It also showed that the mode midpoint is biased when the tags
+  sit off-axis from the line between the sound sources (1.2 ms there):
+  the two extreme clusters are always split correctly, but a third
+  source near the midpoint can be mislabelled. This is why only the
+  other-side count is decisive.
+- **Clock, label-free.** a15/b19: 921 matched click pairs, two
+  persistent tracks, drift +19.3 ppm (95 % bootstrap 16–43), midpoint
+  residual MAD 0.35 ms, median half separation 2.9 ms. a16/b21: 414
+  pairs, mostly short trains, only 9 windows with two clusters, drift
+  0 ppm (−87 to +147): the offset is weakly determined there and its
+  bootstrap spread enters σ, so more units will abstain. Fitting
+  a16/b21 with the a15/b19 drift (same two clocks) is reported as a
+  sensitivity, not as the primary.
+
+Information received after the plan was frozen (reviewer R1 via the
+coordinator), folded into the reporting without changing any rule:
+report how often the louder tag disagrees with the arrival side and
+where; compare the tool and level-only at equal abstention (0.2–0.8 on
+each model's probability) and with forced decisions; report clipped
+views and trains separately (timing here uses the leading-edge onset,
+not the peak, so saturation affects level more than time); give
+per-file-pair breakdowns.
