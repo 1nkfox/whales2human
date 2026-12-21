@@ -16,3 +16,11 @@ robustness, never validate identity. Score the same diagnostics
 on the separate, previously used date. Independently re-read S01
 and sensor data using only selected line numbers to rebuild history,
 truth, cues and scores. No new hypothesis on the spent sample.
+
+The development right derivative averaged −0.04236 m per planned
+step, so a smaller weight could help. Before opening 091, minimize
+equal-date development error over zero and every residual crossing
+in [0, 0.1], choosing the smallest minimizer. This exhausts the
+piecewise linear objective. Carry that fitted weight unchanged to
+091 as a secondary sensitivity. Fit again omitting each development
+date to check dependence. Keep the planned 10% verdict.
