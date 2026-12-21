@@ -135,8 +135,15 @@ That last diagnostic looks ahead.
 
 A separate byte reader reproduced the joint counts, all
 decision and target totals and every warned history, outcome
-and probability within 0.000001. Retire this archive for
-an individual response test at this resolution. For that
+and probability within 0.000001.
+
+**The forecast is inconclusive under the plan.** Five later
+warnings gave a positive gain, well short of the required 30
+warnings. The reason to retire this archive for an individual
+response test at this resolution is the measurement evidence.
+The three-detection bin cannot establish two independent intervals,
+the reversed clock does better, and planting overlapping labels
+at a boundary can create an apparent gain. For that
 question seek separate tracks assigned from waveform or
 direction before the decision, with detection effort recorded
 even when the next window is empty.
