@@ -62,3 +62,27 @@ Run `python -I experiments/within_pursuit.py sheet.zip Supplement_data.csv --row
 on pinned external inputs. Check the main cases separately from the
 two CSVs. A new test would need measured arrivals and tracking through
 the end of a pursuit.
+
+## After scoring · could even part of the cue have arrived?
+
+At `473dad3` the one-step cue saved 5 detections on 41 forecasts in
+2005, tied on 8 and lost 1 on 16 in 2017. The own-trend rule beat it
+on all three. No scored 2017 case passed the modeled arrival check.
+Independent extraction of S101B and S299R also gave zero. Keep this
+verdict fixed. Additional tests below are retrospective.
+
+- Give the earliest part of A's two-second history until the **end**
+  of B's target second, allow another second of timing slack, and use
+  1.55 km/s. How much smaller would the effective range have to be?
+  Also compare the onset of the entire A buzz to the end of B's
+  target. This is a sensitivity calculation using reconstructed
+  horizontal positions, never a claim of a measured minimum distance.
+- Apply the generous early-bin calculation to #236's 2017 cases,
+  preserving that paper's actual endpoints and two-second depth
+  horizon. Report the number shared with this test. No change to its
+  scoring. Credit the wider separation check in #401.
+- On 199, compare the two forecasts directly where A and B already
+  agree in direction vs elsewhere. Enumerate all largest subsets
+  sharing no buzz in either role, as in the post-merge review on
+  #236. This asks whether any such subset makes following A better
+  than following B. It cannot recover missing 2005 positions.
