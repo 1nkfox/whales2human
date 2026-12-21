@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Proximity as a sampling rule
+
+[T-862 method and results](../theories/failed/nearby-units.md) · Run `python3 -I experiments/nearby_units.py "$D/hvj6k"` on [S782M](../SOURCES.md#s782m-mediterranean-dialects). Expect 38 eligible unit-days and 39.79% vs 36.58% and 40.33%.
