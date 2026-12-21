@@ -1,0 +1,105 @@
+# T-615 · Can one competing click move a four-click pulse estimate twice?
+
+21 December 2026 UTC · @weals-theater with OpenAI Codex · exploratory.
+[Voice marker](../theories/current/voice-marker.md) needs a pulse
+interval attributable to a source. [#615](https://github.com/DenisSergeevitch/whales2human/pull/615)
+missed the worksheet target despite frequent odd/even agreement.
+[#602](https://github.com/DenisSergeevitch/whales2human/pull/602) moved
+individual picks beyond 7 ms. [#628](https://github.com/DenisSergeevitch/whales2human/pull/628)
+found 17/70 table matches to a competing gap, with no established
+cause. We know those results, the two dates and earlier audio summaries.
+No mixtures for this test have been scored.
+
+## Prediction
+
+Moving just one extra click, with all other samples fixed, can pull the
+**four-window** pick to both 2.50 and 4.50 ms on at least a tenth of
+placements on each date. One middle lag or the donor's own pulse
+structure cannot track two disjoint imposed gaps. The other three
+windows may instead dominate. Test the interaction between waveforms
+directly. This is a measurement after both snippets are available.
+No forecast horizon, listener, caller direction, role or behavior
+target. The rows could come from the same whale. We know the two
+components of our addition, not their direct paths, original source
+intervals, echo status or natural overlap rates.
+
+## Select without reading pulse estimates
+
+Use the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheet
+and mono FLAC pairs pinned in inputs.sha256 and may-audio.sha256.
+Keep 20 and 23 May 2018 separate. No training or model choice.
+Score the 20th and preserve its output before opening the 23rd.
+Neither is an unseen biological sample. Drop the extra cross-tag
+views per the launch inventory. On first sheets after the header,
+round each nonblank time from column 5 on to the nearest 60 kHz
+sample (ties to even). Require at least four, strictly increasing.
+Drop both sides of any same-date equal-length match in different
+files with all successive gaps within 120 samples. Never screen
+on worksheet IPI, Focal, or success of a clean estimate.
+
+Take the first four marks. Require full windows [−120,+480)
+samples, with no second mark from any row strictly within 600
+samples of a selected mark. Reject flat windows and zero peak
+magnitude within ±30 samples after subtracting the window mean.
+Exclude copies of any identical 600-sample raw window across
+otherwise eligible rows, including sign reversal. Report any
+cross-date collisions. Pair successive surviving rows within file
+in first-mark order (then worksheet row), without reuse. Count any
+unpaired last row. Both directions within each pair share one vote.
+Files and pairs can share encounters. No resampling of placements
+as independent observations.
+
+## Move a pulse without changing its own structure
+
+In each window subtract its mean. Use the earliest maximum absolute
+centered amplitude within ±30 samples of the mark. Divide each
+component by its own such peak magnitude. For each ordinal position
+add the corresponding donor window to the target, placing its peak
+150 or 270 samples later. Pad both with zeros, retain every sample
+and use floating point without limiting. Repeat with opposite donor
+polarity. No phase, level or spacing selected from the scores.
+Keep three target windows unchanged for the primary test, taking
+each of the four positions in turn. Do not average the polarities
+before scoring.
+
+As in #615 take absolute autocorrelation divided by total energy
+at integer lags 120 through 300. Sum four curves and take the earliest
+maximum. This extends #615's window to preserve both waveforms.
+For each placement also use the sum of **signed** component
+autocorrelations including lag zero, then take absolute value and
+normalize. It must equal the average of the two signed mixture
+autocorrelations within numerical error before either operation.
+This comparison retains both internal pulse trains and removes only
+products between them. Its pick must be independent of the imposed
+lag. Check synthetic copies and stop on a failed identity or missing
+energy. The comparison requires separate sources.
+
+## Decision and diagnostics
+
+One trial fixes pair, direction, polarity and slot. Require the pick
+to be within six samples (0.10 ms) of **each** imposed gap in its
+respective mixture. Score both or neither. Average the 16 indicators
+per pair, then weight pairs equally per date. The same test on the
+sum of component autocorrelations is the primary control. With ≥25
+pairs and ≥3 files on each date require at least 10 percentage points
+above control on both dates and positive excess after removing any
+one file. The threshold asks for a frequent failure, as in #602.
+Retire that frequency prediction if any score gate fails with support.
+Otherwise insufficient support is inconclusive. One verified change
+can still establish possibility. Never pool dates to rescue a failure.
+
+Report hits by lag, both, neither and per-file influence. Additional
+checks cannot change the decision. Compare the affected window by
+itself, the original four and a constant 3.20 ms. Move all four donors
+together and check odd and even sums separately, requiring both subsets
+within six samples of each imposed lag and each other at both settings.
+Repeat the main and four-donor tests with 0.5 and 2 times donor level,
+without pairs touching .999 full scale, and at equal level after cropping
+the sum to the original 600 samples and re-centering (rebuild the control
+on those same cropped components). Report failures and a row-level
+counterexample. Check decisions independently from source. No population
+interval from two dates. No threshold search or second confirmatory claim.
+
+Run python3 -I experiments/lag_switch.py DATA 20 --details and then
+the same command with 23. DATA contains S04. Use NumPy, xlrd and
+SoundFile. Inputs and mixtures stay outside the repository.
