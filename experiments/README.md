@@ -3227,6 +3227,46 @@ segment, three source lines, close and outside flags, prior appearance
 of C's label, clearance in ms, two probabilities, two squared errors
 and an earlier outside click flag. Recount by averaging each error
 column within deployment, then averaging the five means.
+
+## Three-minute returns
+
+[T-53](../theories/failed/resurfacing.md) uses the original
+[S01 dialogues](../SOURCES.md#s01-dominica-dialogues) and all twelve
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files in
+[inputs.sha256](inputs.sha256). Follow [Dive forecasts](#dive-forecasts)
+to place them outside the checkout. Also save the
+[S19A CSV from Assayag et al.](../SOURCES.md#s19a-retagged-deployment) with its original
+bytes as `$D/Assayag/roles.csv`. All fourteen hashes are checked. Tested
+on Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/return-env"
+"$D/return-env/bin/python" -m pip install numpy==2.3.5 scipy==1.17.0
+"$D/return-env/bin/python" -I experiments/resurfacing.py "$D" --details
+```
+
+Expect **51** decisions, 0/9 fast and 24/42 slower returns. Equal-date
+Brier **.17324050** from history and **.18569036** with tempo, 636/999
+rotations at least as favorable. The [script](resurfacing.py) prints the
+[planned analysis](resurfacing-plan.md) and [additional checks](resurfacing-checks.md).
+With `--details` each row gives the source line including header,
+tag, tempo, interleaving, rise by clicks one and five, delay in seconds
+(dash for no visit in time), probabilities and mistakes at ≥.5.
+
+**Independent recount.** A separate implementation on the same files
+recovered all 51 rows, flags and outcomes, both probabilities to eight
+decimals and the rotation count. To repeat the check independently, sort
+decimal arrival times per tag and count all marks within 2 ms of each
+prefix click, truncating each search at the fifth arrival. Inspect the first four gaps only for the
+Assayag join. Compute trailing medians by sliding five-sample windows,
+split the indices at ≤10 m into consecutive runs and keep their starts
+if length ≥50. Search the first such start strictly after each decision,
+floored to 10 Hz. Fit a SciPy cKDTree on the other dates' scaled grid
+histories. Query 30 neighbors, convert the smoothed counts to odds and
+apply the multipliers. For the rotation check draw 999 offsets per bin
+in date then time order and rotate the ordered labels right by each offset.
+No manual annotation or new field observations enter this check.
 ## Rare coda and turning
 
 T-369 tests whether a coda with a rare click count from another voice predicts the tag wearer's turning over the next 20 s. See the [frozen plan](rare-turn-plan.md) and the [result](../theories/failed/rare-turn.md). Put the [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and `sperm-whale-dialogues.csv` in `$D/S01`, the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table in `$D/S19A`, and the [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files for all 22 annotated tags in `$D/S06`: 106a, 106b, 114a, 114b, 119a, 119b, 061b, 078a, 078b, 078c, 085a, 090a, 090b, 091a, 091b, 097a, 100a, 100b, 115b, 133a, 133b and 134a (`sw16_133bprh13.mat` and `sw16_134aprh13.mat` are 12.5 Hz). Each input is checked against [inputs.sha256](inputs.sha256), [recipient/inputs.sha256](recipient/inputs.sha256), [paired-opening.sha256](paired-opening.sha256) or [rare-turn.sha256](rare-turn.sha256) (114a, pinned from its [S2D](../SOURCES.md#s2d-dive-eligibility) record). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.

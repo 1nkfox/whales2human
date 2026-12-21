@@ -166,4 +166,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
 
+*Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
+
 *Reviewed 2026-12-20 in [#369](https://github.com/DenisSergeevitch/whales2human/pull/369). No discovery changed. In [the rare-coda turning test](theories/failed/rare-turn.md), after review, with every available sensor file and rarity counted as planned, click-count rarity gave no improvement over shuffled cues in forecasting the wearer's 20 s turning: gain −0.00815 on 44 later cases, beating 18% of placebo runs (earlier versions on 15 files: −0.00806 and +0.00057). [No reading of the plan](theories/failed/rare-turn.md#every-reading-of-the-plan) passes all four criteria.*
