@@ -706,6 +706,47 @@ python3 -m venv "$D/overlap-env"
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
 
+## Paired orientation
+
+For [T-90](../theories/failed/alignment.md), start with the [S01 CSV](#start-with-one-file)
+and keep `D` set. From [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
+place the six files ending in `prh10.mat` with prefixes `sw14_119a`,
+`sw14_119b`, `sw15_078a`, `sw15_078c`, `sw15_090a` and `sw15_090b` in
+`$D/S06`. For the separate stress test add
+[`sw15_091aprh10.mat`](https://data.mendeley.com/datasets/msvscjgtfp/2/files/f002e98a-51bc-4a7e-adf4-414984bdb90b) and
+[`sw15_091bprh10.mat`](https://data.mendeley.com/datasets/msvscjgtfp/2/files/d93e9108-2c46-4301-b5cc-4563c22951cf).
+The script checks the development inputs against [inputs.sha256](inputs.sha256)
+and the two April traces against [recipient-pace.sha256](recipient-pace.sha256).
+Only `--audit` needs the [S19A table from Assayag et al.](../SOURCES.md#s19a-retagged-deployment).
+It uses the same CSV directly under `$D` and the same
+[checksum](paired-opening.sha256) as the [paired opening test](#paired-opening-test).
+
+```sh
+python3.12 -m venv "$D/axis-env"
+P="$D/axis-env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3
+"$P" -I experiments/alignment.py "$D" --details
+"$P" -I experiments/alignment.py "$D" --details --stress
+F=dswp-2014-2016-retagged-maor-2025.csv
+test -f "$D/$F" || curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/$F"
+"$P" -I experiments/alignment.py "$D" --details --audit
+```
+
+Expect 66 forecasts with date-mean joint errors 8.11256° vs 8.58930°,
+then 23 on the already used date with 5.91375° vs 6.20651°. Each detail
+line gives date, A and B tags and S01 rows (header is row 1), initial
+angle, pre-call closure, then five triples in degrees. The triples give
+the outcome, history forecast, adjusted forecast and their respective
+absolute errors. Within each triple read joint, B alone, A alone.
+
+The audit adds 31 closures, 17 already closing and 8 with B turning away
+from A's initial axis. Each `audit` row gives S01 rows, a flag for signs
+preserved across nine perturbations, ranges of joint closure and B's
+closure to A's initial and final axes, then the role check. Matched rows
+include S19A locators, pulse medians and reference medians in ms. Four
+cases pass the sign test and none of those also passes the pulse check.
+No manual labels are needed.
+
 ## Recipient acceleration
 
 [T-18](../theories/failed/acceleration.md) tests a [fixed increase](acceleration-plan.md)
@@ -3417,3 +3458,34 @@ python3 -I experiments/waveforms_copy.py "$D" "$D/groups.csv" --details > "$D/co
 The [prefix lookup](waveforms-report.md#can-a-lookup-copy-the-next-100-ms) recovered 434/1,501 hidden continuations by filename. It could issue no predictions after grouping. The [follow-up plan](waveforms-copy-plan.md) fixes the split and controls.
 
 The CSV assigns files to 1,029 groups including 708 singletons. Keep each group together when splitting data. These groups cannot establish the number of independent encounters. The second search should report 599 overlapping pairs touching 793 files. For all four tests and individual pulse choices use `python3 -I experiments/waveforms.py "$D" --details`.
+
+## Previous openings
+
+[T-92](../theories/failed/context.md) · @weals-theater with OpenAI Codex · [#92](https://github.com/DenisSergeevitch/whales2human/pull/92) · [Plan](context-plan.md)
+
+Use the external directory `D` above. The [forecast](context.py) checks the
+[pinned inputs](inputs.sha256) before reading them.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets listed under [Other recordings](#other-recordings). The script screens sheets and duplicate views.
+- [S06](../SOURCES.md#s06-depth-and-posture) `prh10.mat` files under `S06/` for 106a, 114b, 119a, 061b, 078a, 085a and 090a.
+- [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV at `$D/dswp-2014-2016-retagged-maor-2025.csv`, as in [Entry and movement](#entry-and-movement). Reuse that file or move the previously downloaded table to this path. Both scripts check the same SHA-256.
+
+From the repository root in a Python 3.12 virtual environment, keep detailed
+output outside the checkout. The [independent check](context_check.py)
+rebuilds the primary forecasts from the source files.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.1
+python3 -I experiments/context.py "$D" --details --transfer > "$D/context-details.txt"
+python3 -I experiments/context_check.py "$D" --transfer --check "$D/context-details.txt"
+```
+
+Expect **206** issued forecasts with matching IDs, dates, targets and
+probabilities within 0.000001. Of these, 142 development and 42 transfer
+events had a scorable next mark. Adding order increased joint log loss by
+0.03645 and 0.02349 bits per event respectively, weighting dates equally.
+The checker reports these increases as negative gains.
+
+A [post hoc check](context-role-diagnostic.md) drops one scored date at a
+time. The small role gain changes sign on development. The original
+joint prediction still fails.
