@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sustained regularity
+
+[Challenge](longest-run-plan.md) · [T-793 result](../theories/failed/longest-run.md) · [Data and credit](../SOURCES.md#s793r-regularity-inputs).
+Run in the repository root with Python 3.11+, NumPy and SciPy
+(tested with 3.14.6, 2.5.5 and 1.18.1). Keep local outputs private.
+
+```sh
+set -eu
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp"
+for f in manifest.csv dswp/buzz_events.csv dswp/buzz_clicks.csv
+do
+    curl -fLsS "$url/data/$f" -o "$D/data/$f"
+done
+curl -fLsS 'https://zenodo.org/records/3981161/files/sw17_196a_data.mat?download=1' -o "$D/sw17_196a_data.mat"
+python3 -IB experiments/longest_run.py "$D" "$D/run.tsv"
+python3 -IB experiments/longest_run_check.py "$D" "$D/run.tsv"
+```
+
+Expect 3,413 training and 82 test pairs, corrected losses .105938
+and .105510, and mean DSWP gain −.0000812. Local TSV fields are dive,
+order, target, history, added cue and rotation. Keep a fresh path.
