@@ -55,3 +55,14 @@ and its pinned manifest identify the pressure files.
   and 119 as checks where #429 reported close clock agreement. Use one
   deployment per date, never treat overlapping runs as independent timing
   measurements. No new physical claim from the control dates or sensitivities.
+
+## Clarification before the primary implementation ran
+
+A separate verifier caught a missing preprocessing detail in my prose. The
+[entry point](https://github.com/DenisSergeevitch/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click_after.py)
+also applies usual() before making windows. To reproduce the 452 keep that
+step for the #429 comparison. From the original sorted unique times remove
+both endpoints of every gap ≤0.2 s in one pass. Also run the literal version
+on unfiltered unique times. Preserve both sets of results. The two-per-side
+criterion, lags, controls and pressure event are unchanged. No local scores
+were available to the primary analyst at clarification.
