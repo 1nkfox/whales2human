@@ -536,6 +536,91 @@ Expect 41 matched and 8 unmatched windows, with matched errors of
 ratios respectively. Each `Target` lists the S19A rows used as substitutes.
 The original command and scores are unchanged.
 
+## Recipient turns
+
+[T-13](../theories/failed/recipient-turn.md) uses the [frozen plan](turn-plan.md)
+and [follow-up checks](turn-checks.md). Get the S01 dialogue CSV as in
+[Start with one file](#start-with-one-file). From the [S06 v2 archive](https://doi.org/10.17632/msvscjgtfp.2)
+place the W02 `prh10.mat` files under `$D/S06`. The replay needs all except
+`sw15_078bprh10.mat`. If using Download All, unzip outside the checkout
+and place the eleven files directly in that folder. There is no need
+to open the audio. The script checks [SHA-256](inputs.sha256) on each
+input. There are no manual event selections.
+
+Run from the repository root with Python 3.12 (tested on 3.12.13).
+
+```sh
+python3.12 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==2.4.6 scipy==1.15.3
+"$D/turn-env/bin/python" -I experiments/recipient_turn.py "$D" --details > "$D/turn.txt"
+grep -E '^(Date means|Shift mean|Date jackknife|Slow larger)' "$D/turn.txt"
+awk '$1 == "primary" && $11 > $10' "$D/turn.txt"
+```
+
+The last command lists the 141 cases where adding tempo increased absolute
+error. Omit `--details` for summaries and matched pairs only. Expected
+date-averaged errors in degrees, in output order, are as follows.
+
+| Set | Forecasts | History | History and tempo | Saving |
+| --- | ---: | ---: | ---: | ---: |
+| Primary | 310 | 7.020983 | 7.261514 | −0.240531 |
+| Settled, refit | 157 | 7.010718 | 6.551424 | +0.459294 |
+| Alternate tags | 311 | 9.999844 | 10.197080 | −0.197237 |
+| Mixed dates, added after scoring | 291 | 7.767547 | 7.645964 | +0.121583 |
+
+The primary shift mean is −0.034193° with upper tail 0.993. The
+delete-date jackknife SE is 0.393100°. Expect 8/16 larger turns after
+the slow member of a local pair. The alternate run replaces 106a,
+119a, 078a and 090a with 106b, 119b, 078c and 090b respectively.
+
+Each detail line gives set, date, S01 row (header is row one), slow flag,
+previous ten-second turn, turn since click one, observed next turn,
+two forecasts, two absolute errors and a post hoc three-second pre-onset
+angle. The last column played no part in selection or prediction.
+For a direct check on row 1777 use the 085a file. At zero-based sample
+`i`, average the ten vectors through `i` with components
+`(cos(pitch) cos(head), cos(pitch) sin(head), sin(pitch))` in radians.
+The angle between the averages at 93983 and 94083 is 100.802413°.
+At 93948 and 93978, before the first click, it is 9.164939°.
+
+As an independent arithmetic check, a separate local implementation
+parsed the intervals as fractions, screened clicks by row ID, measured
+angles with the cross product and dot product, and solved augmented
+least squares with a free intercept. It agreed on all 310 primary row
+IDs, tempo flags, measured turns, forecasts and errors to the six
+decimals printed. The included [replay](recipient_turn.py) uses decimal
+times, sorted click counts, normalized dot products and a ridge solve.
+Both calculations reuse the published role assignments and recordings.
+
+### Check the prior movement and the separate date
+
+Keep the original inputs. Add [Jacobs et al.](../SOURCES.md#s06-depth-and-posture)
+`sw16_103aprh10.mat` from the same archive to `$D/S06` and the
+[S19A table from Assayag et al.](../SOURCES.md#s19a-retagged-deployment).
+Both files use the [same names and checksums](inputs.sha256) as
+[Fourth click and turns](#fourth-click-and-turns).
+
+```sh
+F=dswp-2014-2016-retagged-maor-2025.csv
+test -f "$D/retag.csv" || curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/retag.csv"
+"$D/turn-env/bin/python" -I experiments/recipient_turn.py "$D" --followup --details > "$D/followup.txt"
+grep -E '^(Path >=|Strict without|Fast candidate|Locked by|Transfer |Offsets)' "$D/followup.txt"
+```
+
+In the extra output, `wearer` holds out each known wearer and `strict`
+refits on the 120 cases that also passed the full path check. Expect
+7.063876° vs 7.322409° and 4.394317° vs 4.319137° respectively. Each
+`path` line gives date, S01 row, maximum separation between any two
+axis estimates and the same quantity using only estimates before onset.
+Of 157 paths, 37 spanned 10° and 35 did so before onset.
+
+The `transfer` lines identify S19A rows and recording labels. Models
+trained on the original 310 cases gave 5.426264° vs 6.059135°.
+All 21 test labels were slow, so all 20 shifts tied. This 2016 date has
+now been scored. A separate calculation used pairwise chord lengths
+to check all 157 paths and augmented least squares to check all three
+additional forecast tables. The values agreed to six decimal places.
+
 ## Sixth click
 
 [T-38](../theories/failed/sixth-click.md) tests whether the preceding voice's sixth mark improves a probability forecast for the next voice. See the [plan and later checks](sixth-plan.md). From a clone, set `D` to an external input directory as [above](#start-with-one-file). Acquire the original files manually. [sixth.py](sixth.py) checks their [SHA-256 hashes](inputs.sha256).
