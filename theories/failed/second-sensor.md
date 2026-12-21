@@ -1,4 +1,4 @@
-# T-426 · Did a second sensor miss the same cycle?
+# T-426 · Did pitch and its magnetic projection miss the same cycle?
 
 **Only five of 14 late pitch crossings also lacked a magnetic
 crossing.** Seven had one on time. Two could not be checked.
@@ -15,8 +15,8 @@ An exploratory measurement check on the recordings in
 [@Takexito's #426](https://github.com/DenisSergeevitch/whales2human/pull/426)
 at a7d1fca. All dates already examined. We saw the pitch results
 before choosing this test. [#132](pitch-delay.md) tested a pitch
-forecast at coda onset. Here we ask which apparent pauses are also
-visible on another sensor and compare matched risks after an ending.
+forecast at coda onset. Here we compare two crossing rules on the same tag
+and estimate matched risks after a marked ending.
 
 ## What a sensor can tell us
 
@@ -28,15 +28,19 @@ pitch and M on the same tag clock from Jacobs et al.
 [S06](../../SOURCES.md#s06-depth-and-posture). Follow Johnson's
 [DTAG convention](../../SOURCES.md#s427j-tag-coordinates) for the
 magnetic vector in tag coordinates. A rhythm in tag pitch can stop
-crossing zero during acceleration or a change in posture. If
-magnetometry had tracked that rhythm but continues crossing on
-time, the apparent pause depends on the measurement.
+crossing zero during acceleration or a change in posture. A projection
+can cross zero even when its amplitude has fallen nearly to zero.
+Disagreement can therefore reflect a poor fit, low amplitude or
+threshold timing. Neither crossing rule directly measures a stroke.
+See the [instrument and kinematics references](../../SOURCES.md#s427j-tag-coordinates)
+for the distinction between orientation and acceleration.
 
 Use the same forward-only 0.10–0.35 Hz filter on pitch and each
 magnetic component. Fit filtered pitch from the three components
 over the first 20 s of the preceding 30. Freeze this linear
 projection. Keep it only if RMS error in the last ten seconds
-through issue is at most 60% of pitch RMS. Neither sensor is
+through issue is at most 60% of filtered pitch RMS in **those same
+ten seconds**. Both windows end at the last sample at or before issue. Neither sensor is
 an independent observation of a fluke. They share a mounting,
 posture, processing and sea conditions. The projection deliberately
 uses prior pitch. A heading change alone can invalidate it later.
@@ -161,7 +165,47 @@ all 284 retained cue moments on the two clocks and the 385 matched
 control slots, using the logged locators. It also reproduces both
 scores. It does not independently select the matches.
 
-Retire the doubling rule. An unmarked interval is no guarantee of
-silence, and neither a received sound nor a projected cycle proves
-a response. Measure fluke motion separately and localize the caller
-on new dives before interpreting a missing cycle as a pause.
+## After review
+
+[@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/427#pullrequestreview-6434217861)
+reproduced the forecasts and raised control reuse and sensitivity.
+I counted [the logged sets again](../../experiments/second_balance.py).
+The counts below refer to the half-second clock. A slot is one use of
+a control. Each distinct control is a tag and a grid second.
+
+| Check | Earlier | Later |
+| --- | ---: | ---: |
+| Distinct late controls / late slots | 12/37 | 3/6 |
+| Median cue depth minus control over slots | −73.50 m | −31.41 m |
+| Slots more than 30 minutes from cue | 152/270 | 70/115 |
+| Slots with a marked start during follow-up | 17/270 | 1/115 |
+| Sets left after dropping those with any such start | 41 | 22 |
+| Gain on remaining sets | −.02240 | −.00219 |
+
+The fit to depth and time is loose even within tag and direction.
+The table takes one difference per slot using pressure-derived depth
+at issue. Medians of the five differences first, then across sets,
+give −66.36 m and −22.02 m. These estimands give different values
+from the review's earlier depth summary.
+
+On 061b alone, 29 of 54 earlier sets supply all seven cued hits.
+Six late controls there account for 28 slots. The 16,150 s control
+appears seven times and line 741 begins during its outcome window.
+Excluding 061b leaves 0/25 against 9/125. Four of six later late
+slots use 103a at 11,890 s. Removing sets with new starts is a
+retrospective diagnostic, as the starts occur after issue.
+
+**How often could a real doubling miss the score rule?** Fix each
+set's observed total h. Under the forecast the cued moment is late
+with probability 2h/(6+h). Enumerate independent assignments with
+those probabilities, keeping date sizes and weights. Positive gain
+has probability .699 earlier and .560 later. Even under this idealized
+model both are positive only .391 of the time, before any other
+success conditions. This calculation ignores repeated controls,
+serial dependence and uncertainty in totals. It is not a power
+estimate for a new population.
+
+**The fixed forecast failed its planned rule. A doubling is unsupported
+and remains plausible.** I initially used stronger language than this
+design warrants. The data do not settle whether strokes paused.
+Validate fluke motion separately and localize calls on new dives.

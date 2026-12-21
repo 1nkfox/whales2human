@@ -1801,6 +1801,7 @@ P="$D/env/bin/python"
 grep -E '^(summary|date both|rotation|omit both)' "$D/all.log"
 "$P" -I experiments/second_sensor_check.py "$D" "$D/all.log" > "$D/check.log"
 tail -8 "$D/check.log"
+"$P" -I experiments/second_balance.py "$D" "$D/all.log"
 ```
 
 Count lines give tag, wait flag (0 end, 1 half second with release
@@ -1822,7 +1823,11 @@ Late rows give tag, wait, source line, code, issue, last allowed
 sample, projected crossing through the extended deadline (inf
 if absent) and calibration error. Final rows show counts and
 gains with −.1, zero and +.1 period changes to that deadline.
-Expect central gains −.03329770 and −.00152646.
+Expect central gains −.03329770 and −.00152646. The [review
+check](second_balance.py) gives sets, cue hits, control hits and
+gain. Expect 12 and 3 distinct late controls. Under fixed totals
+and independent doubled odds the chance of both gains being
+positive is .39096.
 
 ## Bottom pressure test
 
