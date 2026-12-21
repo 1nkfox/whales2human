@@ -231,7 +231,7 @@ def compute(root, later, quiet):
                          width >= TOL, width >= 8*MS]
                 print('case', prior, day, label, *a.t, *b.t, stop, *a.path, *b.path, *map(int, flags))
                 earlier, last = np.diff(b.t)/MS
-                output[day].append((label, (a.mean(), b.mean(), last, last+(last-earlier)/2,
+                day_cases.append((label, (a.mean(), b.mean(), last, last+(last-earlier)/2,
                                            (stop-b.t[2])/MS), flags))
     return both
 
