@@ -131,7 +131,8 @@ These are post hoc checks.
   The frozen link-level count has no value at the midpoint, so 38/55 is
   unaffected.
 - **Far view only.** Δ is +0.150 ms on 31 March, but agreement is **33/55**
-  and 13/13. Five far views sit exactly at 3.400 ms; counting them as
+  and 13/13, below the two-thirds bar, so the far view alone reads *mixed*
+  under the frozen rule. Five far views sit exactly at 3.400 ms; counting them as
   agreement gives 38/55. On 1 April the far view gives Δ −0.196 ms, 23/24
   and 16/24. The far view is the weaker half on both days. The
   difference between credits does not depend on it.
@@ -144,9 +145,9 @@ These are post hoc checks.
 
 ## Robustness to errors in other whales' table IPIs
 
-These checks are post hoc. A blind waveform audit in
-[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)
-found that S19A IPIs of codas not made by the tag wearer are wrong in
+These checks are post hoc. An open audit,
+[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT),
+reports from blind waveform readings that S19A IPIs of codas not made by the tag wearer are wrong in
 **22.5%** of cases (census, 17.0–29.5%; 31.6% in the first sample). Most
 errors are half readings or an early arrival taken as the first pulse.
 Every link here has one such far view. That PR's bound script imports this
@@ -159,6 +160,11 @@ half the errors, divided by a factor of 0.64–0.91 otherwise. Each draw uses
 | --- | --- | --- |
 | 22.5% | 165/200 (35 mixed) | 165/200 (34 mixed, 1 one voice) |
 | 31.6% | 117/200 (81 mixed, 2 one voice) | 88/200 (107 mixed, 5 one voice) |
+
+By that audit's frozen rule, a verdict that changes in at least 10% of draws
+counts as sensitive, so both days are sensitive to far-view errors (35 of 200
+draws change at 22.5%), and on 31 March the far view alone reads mixed. The
+near-view counts above use no far view and keep two voices on both days.
 
 This is a worst case for these links. The two tags' S19A values agree within
 0.10 ms on 60 of 68 links on 31 March and 39 of 48 on 1 April. The near-view
