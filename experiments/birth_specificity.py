@@ -1,5 +1,5 @@
 """Exploratory S05 phase classification versus S01. Python >=3.11, no downloads."""
-import csv, hashlib, sys
+import argparse, csv, hashlib
 from bisect import bisect
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -123,6 +123,8 @@ def main(root,out):
     counts={d:tally(by[d]) for d in DATES}
     print("S01 denominators",[(d,len(by[d])) for d in DATES])
     clock_check(birth,counts,by)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    written=0
     with out.open("w",newline="") as fp:
         w=csv.writer(fp,lineterminator="\n")
         w.writerow(["guard_min","target","feature","hits","N","sensitivity","misses","other_hits","other_N",
@@ -159,8 +161,29 @@ def main(root,out):
                     w.writerow([guard,label,feat,h,len(v),s,len(v)-h,oth,otherN,o,sum(fpday),len(ordinary),
                         macro,1-macro,max(rates),loo,p,ppv(s,macro,.1),int(ok),minus[feat]/len(smaller) if smaller else None,first]
                         +[f"{x}/{len(by[d])}" for x,d in zip(fpday,DATES)])
+                    written+=1
                 print(label,len(v),"clicks",sum(len(r[2])+1 for r in v),"5/split/long/slow/long_slow",
                       *(c[f] for f in ("5","split5","long","slow","long_slow")),
                       "median duration ms",round(median(sum(r[2]) for r in v)/1000,1),"passed",passed)
+    print(f"Wrote {written} comparisons to {out}")
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Score 40 acoustic rules on S05 birth phases versus S01 development dates."
+    )
+    parser.add_argument(
+        "input_root",
+        type=Path,
+        help="Directory containing S01/sperm-whale-dialogues.csv and S05/Haifa_annotations.csv",
+    )
+    parser.add_argument(
+        "--out",
+        required=True,
+        type=Path,
+        help="Explicit output CSV path outside the repository checkout (e.g. /tmp/birth_coda_specificity_760.csv)",
+    )
+    return parser.parse_args()
+
 if __name__=="__main__":
-    main(Path(sys.argv[1]),Path(sys.argv[2] if len(sys.argv)>2 else "castra2_specificity.csv"))
+    args = parse_args()
+    main(args.input_root, args.out)

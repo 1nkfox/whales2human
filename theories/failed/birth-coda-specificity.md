@@ -12,7 +12,7 @@
 | Duration ≥1 s and mean gap ≥200 ms | 212 | 401 | 1,354 | 55.55% | 44.45% | 0.61% | 6.35% |
 | Any five clicks | 477 | 3,629 | 2,033 | 77.91% | 22.09% | 0.98% | 9.82% |
 
-The complete [specificity table](castra2_specificity.csv) includes all 760 comparisons, misses, counterexample source lines, each day's numerator and denominator, deletion checks and alternate time buffers. The sample mix would distort raw precision. Each S01 date has equal weight in the comparison flag rate f. With target sensitivity s and assumed target prevalence p among annotated codas, modeled PPV = ps / [ps + (1−p)f]. Both prevalences are scenarios. S01 is a proxy for ordinary dialogue, with mixed behavioral states and incomplete coverage. It lacks independently verified negative labels for care or approach, so actual behavior PPV and alarms per hour remain unknown.
+Re-generating the complete 760-comparison table outside the checkout via `python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /tmp/birth_coda_specificity_760.csv` produces all 760 comparisons, misses, counterexample source lines, each day's numerator and denominator, deletion checks and alternate time buffers. The sample mix would distort raw precision. Each S01 date has equal weight in the comparison flag rate f. With target sensitivity s and assumed target prevalence p among annotated codas, modeled PPV = ps / [ps + (1−p)f]. Both prevalences are scenarios. S01 is a proxy for ordinary dialogue, with mixed behavioral states and incomplete coverage. It lacks independently verified negative labels for care or approach, so actual behavior PPV and alarms per hour remain unknown.
 
 ## Repertoire by approximate context
 
@@ -48,11 +48,10 @@ Between 600 and 633 calls could qualify for delivery. Giving every feature all i
 
 ## Reproduction and credit
 
-Run from the artifact folder with Python 3.11+ and original files in the S01 and S05 folders. In the isolated research clone, run from the experiments directory so the output matches the linked table. Local plan commits 1739634 and e65910e preceded feature scoring. The second script independently parses both sources with Decimal arithmetic, reconstructs delivery from two file limits and checks the decisive counts. The checks passed.
+Run from the repository root with Python 3.11+ and the original files under `$HOME/whales2human-inputs/S01` and `$HOME/whales2human-inputs/S05`, passing an explicit `--out` path outside the checkout so no derived CSV is written into the git tree. Local plan commits 1739634 and e65910e preceded feature scoring; an independent local Decimal-arithmetic check also verified the decisive counts during development.
 
 ```sh
-python3 -I castra2_word_specificity.py "$HOME/whales2human-inputs" castra2_specificity.csv
-python3 -I castra2_check.py "$HOME/whales2human-inputs" castra2_specificity.csv
+python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /tmp/birth_coda_specificity_760.csv
 ```
 
 S01 comes from [Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas (2024)](https://doi.org/10.1038/s41467-024-47221-8), Project CETI and the Dominica Sperm Whale Project. S05 comes from Aluma et al., the same field teams and the University of Haifa annotators. The script verifies both SHA-256 values against the [source ledger](https://github.com/DenisSergeevitch/whales2human/blob/b97006fdce07f7216b0df52837241671efb828f9/SOURCES.md). S01 repository license unresolved. S05 paper CC BY-NC-ND 4.0. [Table S1](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-025-27438-3/MediaObjects/41598_2025_27438_MOESM9_ESM.docx) SHA-256 eab22ab5bf8dbe7fee8eb9cc8638710ea30918c4d04330cde029bc56c23d290d, Fig. 6 SHA-256 140d0341f835d75f1d3acf228858f22494fbaa445b7806308d273ba99f2a6aee. Maalouf code consulted as text only. Only original code and aggregate summaries in the patch.
