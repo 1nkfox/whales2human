@@ -221,3 +221,42 @@ made. The check used a second implementation with SQL, matrices and
 separate per-date maxima combined after scoring. A direct calculation
 using differences between tag times reproduced the three interpolated
 errors and the 21 controls.
+
+## Before looking at May scores
+
+One other source has wearer labels and consecutive marks on dates
+outside S19A. On [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings)
+the second role can pool several voices. Test the same fixed one-second
+rule for the **next non-wearer mark**. This is a weaker timing question.
+The May dates are different recordings but were studied extensively
+in the project. I read [W03](../discoveries/paired-starts.md),
+[T-202](../theories/failed/sensor-shape.md),
+[T-213](../theories/failed/next-turn.md), [#108](../theories/failed/early-entry.md)
+and [#62](../theories/current/paired-opening.md), including an example
+in 140b sheet 25. I saw headers, row and role counts and the presence
+of pulse measurements in the 27 launch sheets. No join scores.
+
+1. Use the [27 launch sheets](README.md#other-recordings). Drop 140b
+   sheet 27 and 143a sheet 8 as disputed, eight sheets with incomplete
+   roles and four with only the wearer. Also get 140b sheets 19, 21
+   and 26 from the same folder as in T-202 for duplicate screening
+   **only**. Flag across different tags on a day among all 30 sheets,
+   exactly as in the primary screen. First sheet, Excel row numbers,
+   arrival times from column five, round to ns. Focal 1 is A, 0 is B.
+   Work within each sheet because time resets. No link across files.
+2. Apply the primary eligibility, score, 15/30 ms bounds, activity,
+   200 ms lead, future and 999 shift checks. Average within date by
+   return then equally across 20 and 23 May 2018. Report every sheet
+   and date, and remove each sheet. Report the same score after
+   requiring the two B rows' sheet pulse intervals to agree within
+   0.05 ms and differ by >0.10 ms from the median of ≥10 safe wearer
+   calls per tag across retained sheets. Use positive values other
+   than 65535. These supplied summaries differ from S19A's raw
+   measurements. This is an attribution challenge only.
+3. To illustrate the cost of pooling, collapse all local non-wearer
+   roles together within each original S19A recording. Keep all other
+   primary rules. No re-estimation or pooling dates across archives.
+   Look for a positive gain on each May date. Nonpositive on either
+   would contradict improvement on both. Even success cannot satisfy
+   the five-date floor or demonstrate transfer to individual listeners.
+   Independently rebuild from worksheets. No further selection.
