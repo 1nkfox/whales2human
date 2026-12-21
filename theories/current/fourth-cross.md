@@ -154,3 +154,95 @@ heard A or identify A. Collect independently attributed encounters
 with verified arrival times and at least two crossings and two
 noncrossings per test date. Keep the same thresholds and compare
 to other calls at the same prior median.
+
+## What if the intervening call keeps its pace?
+
+[Follow-up plan](https://github.com/weals-theater/whales2human/commit/21d370ad60efec68e6679ae477d06c3b0abfbd16)
+· [Commands](../../experiments/README.md#middle-gap-held-fixed)
+· [Independent check](../../experiments/fourth_cross_order_check.py)
+
+**The third gap beat using the first on the 11 earlier dates taken
+together. But 120 of 2,048 date assignments did at least as well as
+the original order.** That is 5.86%, outside the planned best 5%.
+The question stays open. This reuses the exact cases above from
+[Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment)
+and [Gubnitsky et al. S04](../../SOURCES.md#s04-may-recordings).
+Their outcomes were known before this new control.
+
+### Keeping the second gap and all call boundaries fixed
+
+The previous substitute used another call. This time write a, b
+and c for the first three gaps of the actual intervening call A.
+Keep m, the median of the prior wearer opening, fixed. Add four
+order-invariant predictors to the earlier 19-column baseline,
+log(b/m), whether b exceeds m, log((a+c)/(2m)) and the absolute
+log ratio of c to a. Then compare the cue c > m to a > m. This
+keeps the lengths, second gap, total span and all other features.
+At the returning wearer's third click the target remains a third
+gap above m, conditional on its fourth mark.
+
+For each earlier date use either the first gap or the third for
+all calls that day. Refit ridge for every assignment, holding out
+one whole date at a time. Each date has equal weight. May scores
+use only the two endpoints, fitting all earlier dates with the
+same position as in the test. Lower Brier scores are better.
+
+| Sample | Events / cases | Can switch | Events that switch | Baseline | Third | First |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier | 8 / 72 | 26 | 2 | .084120 | .078389 | .085248 |
+| May 20 | 1 / 17 | 4 | 0 | .080167 | .084966 | .079495 |
+| May 23 | 1 / 16 | 4 | 0 | .008463 | .009436 | .009050 |
+| Disjoint earlier | 8 / 54 | 19 | 2 | .089551 | .079650 | .092105 |
+| Disjoint May 20 | 1 / 13 | 4 | 0 | .102765 | .109218 | .101979 |
+| Disjoint May 23 | 1 / 11 | 3 | 0 | .012275 | .011377 | .012965 |
+
+Only two earlier positive trials can distinguish the positions
+directly. In S19A rows 3295–3297, a exceeded m while c did not.
+The target crossed and the loss rose from .405286 to .536354
+with c. Rows 1871–1873 have the opposite indicator pattern.
+Six earlier positives have the same indicator at either position,
+as do both May positives. Even then predictions can differ because
+all training indicators also change. In sw140a_Coda_3 rows 13–15
+the May 20 loss was .330446 at baseline, .537574 with c and
+.334822 with a. Count headers as row one.
+
+### Sensitivity to dates and reused rows
+
+The earlier mean gain over baseline was .005730. Its central 95%
+range from 9,999 fixed-score date resamples was −.000770 to +.013532.
+Gain over using a was .006859 (−.000273 to +.015337). The table
+reports baseline minus third and first minus third, followed by
+the baseline gain after omitting that date. Each omission keeps
+the original fitted predictions.
+
+| Date | Cases | Switchable | Gain vs baseline | Gain vs first | Omit date |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 6 | 1 | +0.001667 | -0.000649 | +0.006137 |
+| 2014-04-24 | 4 | 2 | +0.000266 | +0.000920 | +0.006277 |
+| 2014-04-29 | 2 | 0 | +0.034825 | +0.027672 | +0.002821 |
+| 2015-03-02 | 10 | 2 | -0.005927 | -0.007676 | +0.006896 |
+| 2015-03-19 | 8 | 6 | +0.000504 | +0.001848 | +0.006253 |
+| 2015-03-26 | 12 | 4 | +0.012042 | +0.012963 | +0.005099 |
+| 2015-03-31 | 4 | 3 | -0.005891 | -0.004280 | +0.006893 |
+| 2015-04-01 | 10 | 2 | +0.008855 | +0.007864 | +0.005418 |
+| 2015-04-07 | 5 | 1 | +0.021412 | +0.037232 | +0.004162 |
+| 2015-04-10 | 8 | 4 | -0.004866 | -0.000983 | +0.006790 |
+| 2016-05-13 | 3 | 1 | +0.000150 | +0.000540 | +0.006289 |
+
+Of 2,048 assignments, 118 improved and two tied at tolerance
+10⁻¹². One date could never change, leaving 1,024 distinct cue
+vectors. After removing shared rows and refitting, 68 improved
+and four tied (3.52% at least as good, 512 distinct vectors).
+The disjoint baseline gain was .009901 (−.000448 to +.021470).
+On disjoint May 23 the third gap did help, unlike the full sample.
+The order rank can change with these exclusions. The two positions
+may play different roles by construction, so this is a comparison
+among orders, without an exchangeability or significance claim.
+
+Each May date still missed both the two-event and five-switch
+floors. No comparison has identified a listener effect. The later
+test needs new dates with verified callers, arrivals and enough
+crossings at which the positions disagree. The independent
+implementation reconstructed the same eligibility and reproduced
+all 45,056 assignment-by-date scores to within 2 × 10⁻¹⁵ using
+a separate projection calculation.

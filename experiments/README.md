@@ -4252,3 +4252,24 @@ vs .072879 with the cue. May gives .081241 vs .085850 and .010325
 vs .016444 with one target event each. The second implementation
 checks 72 original, 105 strong and 78 disjoint comparisons. No
 manual assignment, audio or external fitted model is required.
+
+## Middle gap held fixed
+
+[T-887 follow-up plan](fourth-cross-order-plan.md) ·
+[Report](../theories/current/fourth-cross.md#what-if-the-intervening-call-keeps-its-pace).
+
+Use the same A, D, packages and pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S04](../SOURCES.md#s04-may-recordings) files as in the original
+T-887 check. Pick a new path outside the checkout.
+
+```sh
+python3 -IB experiments/fourth_cross_order.py "$A" "$D" --details "$D/order.tsv"
+python3 -IB experiments/fourth_cross_order_check.py "$A" "$D" "$D/order.tsv"
+```
+
+The local TSV records case locators and losses, then the 11 held-out
+date scores per assignment, with dates in calendar order. A zero bit
+uses the third gap and one uses the first. Expect 120 of 2,048 orders
+at least as good as the original, 72 after disjoint selection. The
+second implementation checks 105 and 78 cases and 22,528 held-out
+scores per analysis via a QR projection of the penalized baseline.
