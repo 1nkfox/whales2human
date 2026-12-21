@@ -30,7 +30,7 @@ nothing about passing the whole rule.
 | [#664](https://github.com/DenisSergeevitch/whales2human/pull/664) opening width loss | 736 / 7 | .25 ms | −.928512 | 4.187273 | −.084723 | 635 openings recur among five past gaps |
 | [#697](https://github.com/DenisSergeevitch/whales2human/pull/697) relative Brier saving | 856 / 10 | 2% | −.992245% | 3.408879% | −.175512% | 712 current signs recur as previous signs |
 | [#604](https://github.com/DenisSergeevitch/whales2human/pull/604) Brier saving | 281 / 7 | .005 | .001716 | .022249 | .006857 | 198 return marks recur in timing histories |
-| Same predictions | 281 / 7 | .005 | .001716 | .022249 | .002222 | Preserve each list of 25 training neighbors and its hit count instead |
+| Same predictions | 281 / 7 | .005 | .001716 | .022249 | .002222 | Preserve each list of 25 training neighbors and its miss count instead |
 
 **Three levels of evidence.** For #298 the two numbers per forecast alone
 rule out the target. For #722 copying is required by the always-latest
@@ -139,11 +139,11 @@ is +2.0938%, observed +.0515%.
 
 For [#604](https://github.com/DenisSergeevitch/whales2human/pull/604) at half of B's previous period, use an A miss outside
 75–125% of A's prior period to double the odds of B missing its own.
-Of 326 issued forecasts 281 scored, then 61 of 73 later, as in the
+Of 326 history-eligible decisions 281 scored, then 61 of 73 later, as in the
 [independent recount by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/604#pullrequestreview-6439992785).
 History loss .137937 drops to .136222. Keep six prior times wherever
 a return recurs, including 43 of 63 alerts. That alone permits .006857.
-But the baseline is `(1 + hits)/27`. With neighbor incidence matrix M
+But the baseline is `(1 + misses)/27`. With neighbor incidence matrix M
 and observed binary labels y, any new answers z that reproduce the
 forecast on the same neighbors must satisfy `Mz = My`. This works
 across the original held-date folds. The update and alerts stay fixed.
@@ -160,7 +160,7 @@ neighbors gives at most .003820 even without the clock constraints.
 Later, 40 of 61 returns recur. The gain was −.001337. One synthetic
 shift of line 2996 to 10093.0558 s scores +.001227 with the forecasts
 unchanged. With three additional synthetic onset changes in development,
-relearning hit counts changes 49 early and 12 later predictions and
+recomputing miss counts changes 49 early and 12 later predictions and
 produces +.005628 and +.000521. These changes are tests of the hypothesis
 about constraints, never proposed annotation edits.
 
