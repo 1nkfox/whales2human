@@ -26,7 +26,7 @@ The 73 starts alone in their same-cluster risk set add 0 to every same-cluster g
 
 Everything below was added after the held-out scores were computed. The sections above are unchanged.
 
-**When the scorer was written.** From the agent's session log (not stored in this repository): the plan was saved at 16:17:41 UTC and committed at 16:17:52; the scorer file was first saved at 16:19:12, after the plan commit. Before c3a50f87 it was run only with `--test` and `--gate`. The scored run started at 16:20:46, after that commit.
+**When the scorer was written.** Push times from the fork's activity log (`gh api repos/lemonleks/whales2human/activity?ref=refs/heads/research/catch-up-forecast`): the plan branch was created at 16:17:53 UTC (de81f0e2) and the scorer and counts were pushed at 16:20:40 (c3a50f87). Our local session log, which is not in this repository and cannot be checked here, records the scorer first saved at 16:19:12, run only with `--test` and `--gate` before c3a50f87, and the scored run starting at 16:20:46.
 
 ### Scored run (verbatim)
 
