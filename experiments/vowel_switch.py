@@ -639,6 +639,119 @@ def per_date_switches(cases):
     return out
 
 
+def table2(cases, key=CUE):
+    """(switches with key = 1, cases with key = 1, switches with key = 0, cases with key = 0)."""
+    a = sum(c["y"] for c in cases if c[key])
+    n1 = sum(1 for c in cases if c[key])
+    b = sum(c["y"] for c in cases if not c[key])
+    return a, n1, b, len(cases) - n1
+
+
+def odds_ratio(a, n1, b, n0):
+    return (a * (n0 - b)) / (b * (n1 - a)) if b * (n1 - a) else float("inf")
+
+
+def lchoose(n, k):
+    return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+
+
+def noncentral(psi, n1, n0, m):
+    """Conditional distribution of the heard = 1 switch count given the margins."""
+    ks = range(max(0, m - n0), min(m, n1) + 1)
+    lw = [lchoose(n1, k) + lchoose(n0, m - k) + k * math.log(psi) for k in ks]
+    top = max(lw)
+    w = [math.exp(v - top) for v in lw]
+    tot = sum(w)
+    return dict(zip(ks, (v / tot for v in w)))
+
+
+def fisher_p(a, n1, b, n0):
+    """Two-sided Fisher exact p (sum of tables no more probable than the observed)."""
+    pr = noncentral(1.0, n1, n0, a + b)
+    return min(1.0, sum(v for v in pr.values() if v <= pr[a] * (1 + 1e-7)))
+
+
+def exact_or_ci(a, n1, b, n0, alpha=0.05):
+    """Conditional (Cornfield) exact interval for the odds ratio."""
+    m = a + b
+
+    def root(tail, inc):
+        lo, hi = 1e-4, 1e4
+        for _ in range(200):
+            mid = math.sqrt(lo * hi)
+            if (tail(mid) < alpha / 2) == inc:
+                lo = mid
+            else:
+                hi = mid
+        return math.sqrt(lo * hi)
+    upper = lambda psi: sum(v for k, v in noncentral(psi, n1, n0, m).items() if k >= a)
+    lower = lambda psi: sum(v for k, v in noncentral(psi, n1, n0, m).items() if k <= a)
+    return root(upper, True), root(lower, False)
+
+
+def clustered_or_ci(cases, group="date"):
+    """Unpenalised y ~ 1 + heard (closed form), sandwich variance clustered by
+    group with the G/(G-1) small-sample factor; Wald 95% interval for the OR."""
+    a, n1, b, n0 = table2(cases)
+    p = {1: a / n1, 0: b / n0}
+    H = [[0.0, 0.0], [0.0, 0.0]]
+    u = defaultdict(lambda: [0.0, 0.0])
+    for c in cases:
+        h = c[CUE]
+        q = p[h]
+        for i, xi in enumerate((1, h)):
+            u[c[group]][i] += (c["y"] - q) * xi
+            for j, xj in enumerate((1, h)):
+                H[i][j] += q * (1 - q) * xi * xj
+    det = H[0][0] * H[1][1] - H[0][1] * H[1][0]
+    hi = (-H[1][0] / det, H[0][0] / det)          # second row of H^-1
+    g = len(u)
+    var = sum((hi[0] * v[0] + hi[1] * v[1]) ** 2 for v in u.values()) * g / (g - 1)
+    lor = math.log(odds_ratio(a, n1, b, n0))
+    return math.exp(lor - 1.96 * math.sqrt(var)), math.exp(lor + 1.96 * math.sqrt(var)), g
+
+
+def mantel_haenszel(cases, key, cue=CUE):
+    num = den = 0.0
+    for k in {c[key] for c in cases}:
+        sub = [c for c in cases if c[key] == k]
+        a, n1, b, n0 = table2(sub, cue)
+        num += a * (n0 - b) / len(sub)
+        den += b * (n1 - a) / len(sub)
+    return num / den
+
+
+LADDER = (("cue only", (CUE,)),
+          ("own vowel history and previous type, no pause, no prev_ovl",
+           ("prev_i", "own_i", "prev_sw", "prev_113", CUE)),
+          ("cue + ln pause", ("log_gap", CUE)),
+          ("cue + prev_ovl", ("prev_ovl", CUE)),
+          ("cue + ln pause + prev_ovl", ("log_gap", "prev_ovl", CUE)),
+          ("full planned M1", MODELS["M1"]))
+
+
+def coefficient_ladder(cases):
+    """Same ridge objective, all-date fit and leave-one-date-out fold signs,
+    for nested covariate sets (post hoc)."""
+    ys = [c["y"] for c in cases]
+    out = []
+    dates = sorted({c["date"] for c in cases})
+    for name, cols in LADDER:
+        w, _ = fit_predict(cases, ys, [], cols)
+        neg = 0
+        loss = {0: 0.0, 1: 0.0}
+        for d in dates:
+            tr = [c for c in cases if c["date"] != d]
+            te = [c for c in cases if c["date"] == d]
+            ty = [c["y"] for c in tr]
+            for k, cs in ((0, cols[:-1]), (1, cols)):
+                wf, ps = fit_predict(tr, ty, te, cs)
+                loss[k] += sum(logloss(q, c["y"]) for q, c in zip(ps, te))
+            neg += wf[-1] < 0
+        out.append((name, w[-1], neg, len(dates), (loss[0] - loss[1]) / len(cases)))
+    return out
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -757,6 +870,25 @@ def main():
     print(f"  without {top} (most switches): heard = 1 "
           f"{sum(c['y'] for c in rest if c[CUE])}/{sum(c[CUE] for c in rest)}, heard = 0 "
           f"{sum(c['y'] for c in rest if not c[CUE])}/{sum(1 - c[CUE] for c in rest)}")
+    t = table2(cases)
+    lo, hi = exact_or_ci(*t)
+    clo, chi, g = clustered_or_ci(cases)
+    print(f"Raw cue odds ratio {odds_ratio(*t):.3f}; exact conditional 95% CI {lo:.2f} to {hi:.2f}; "
+          f"date-clustered Wald 95% CI ({g} dates) {clo:.2f} to {chi:.2f}; Fisher two-sided "
+          f"p {fisher_p(*t):.3f}")
+    print(f"Mantel-Haenszel cue odds ratio: by tag {mantel_haenszel(cases, 'tag'):.3f}, "
+          f"by date {mantel_haenszel(cases, 'date'):.3f}")
+    print("Cue coefficient by covariate set (standardised ridge, all dates; folds negative)")
+    for name, b, neg, k, gn in coefficient_ladder(cases):
+        print(f"  {name}: {b:+.3f} (negative in {neg} of {k} folds; held-out gain from adding "
+              f"the cue {gn:+.2e})")
+    ov = table2(cases, "prev_ovl")
+    both = sum(1 for c in cases if c["prev_ovl"] and c[CUE])
+    n = len(cases)
+    n1, m1 = ov[1], sum(c[CUE] for c in cases)
+    phi = (both * n - n1 * m1) / math.sqrt(n1 * (n - n1) * m1 * (n - m1))
+    print(f"prev_ovl: {n1} cases, {both} of them with the cue (phi {phi:.2f}); switches "
+          f"{ov[0]}/{ov[1]} with prev_ovl vs {ov[2]}/{ov[3]} without (OR {odds_ratio(*ov):.2f})")
     print(f"\nVerdict: {verdict}")
     if args.cases:
         with open(args.cases, "w", newline="") as f:

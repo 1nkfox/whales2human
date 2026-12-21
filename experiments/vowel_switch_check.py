@@ -624,6 +624,26 @@ def main():
     pos = sum(1 for d in eligible_dates if ev["per"][d][2] > 0)
     print("  dates with >=10 heard=1 cases: %d; per-date gain > 0 on %d" % (len(eligible_dates), pos))
 
+    # post hoc (review of #445): raw and stratified odds ratios, nested covariate sets
+    def cells(cc, key="heard"):
+        return [[sum(1 for c in cc if c[key] == hv and c["y"] == yv) for yv in (1, 0)] for hv in (1, 0)]
+    (a1, a0), (b1, b0) = cells(cases)
+    print("  post hoc raw cue OR: %.6f" % ((a1 * b0) / (a0 * b1)))
+    for key in ("tag", "date"):
+        num = den = 0.0
+        for k in sorted(set(c[key] for c in cases)):
+            cc = [c for c in cases if c[key] == k]
+            (x1, x0), (z1, z0) = cells(cc)
+            num += x1 * z0 / len(cc)
+            den += z1 * x0 / len(cc)
+        print("  post hoc Mantel-Haenszel cue OR by %s: %.6f" % (key, num / den))
+    for names in (["heard"], ["prev_i", "own_i", "prev_sw", "prev_113", "heard"],
+                  ["log_gap", "heard"], ["prev_ovl", "heard"], ["log_gap", "prev_ovl", "heard"]):
+        bb, _ = fit_all(cases, names)
+        _, cf = lodo(cases, names)
+        print("  post hoc cue coefficient with %s: %+.6f (negative in %d of %d folds)" % (
+            "+".join(names), bb[-1], sum(1 for b in cf.values() if b[-1] < 0), len(cf)))
+
     print("\nG4 (drop date %s):" % tag_date[dom_tag])
     rest = [c for c in cases if c["date"] != tag_date[dom_tag]]
     ev4 = evaluate(rest, "g4")

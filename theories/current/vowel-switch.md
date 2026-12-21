@@ -6,9 +6,13 @@
 its coda vowel from one coda to the next: 30 switches in 498 cases (6%).
 When another voice's coda finished between the wearer's two codas, the
 wearer switched in 16 of 248 cases (6.5%). Without one it switched in 14
-of 250 (5.6%). The cue added nothing to a model that already knew the
-wearer's own vowels, the length of the pause and its previous coda. Its
-fitted effect pointed the opposite way to the prediction in every fold.
+of 250 (5.6%), a raw odds ratio of 1.16 (exact 95% interval 0.52 to
+2.64). The cue added nothing to held-out forecasts by a model that already
+knew the wearer's own vowels, the length of the pause and its previous
+coda. The sign of its fitted effect depends on the covariates. It is
+slightly positive on its own and negative once the model knows whether
+another voice overlapped the wearer's previous coda, which largely carries
+the same signal. This is not evidence of an effect against the prediction.
 Because switches are so rare, the test had only 20% power to detect a
 doubling of the odds. It can neither support nor rule out the idea.
 
@@ -148,13 +152,45 @@ overlapped the previous coda. Scoring leaves one date out at a time.
 | Reverse effect (odds ÷ 2) planted | supported in 0 of 20 | |
 
 The verdict rules require 80% power for "refuted", so the result is
-**inconclusive**. The adjusted coefficient points against the prediction.
-The raw difference (6.5% vs 5.6%) disappears once the pause length and
-an overlapped previous coda are known. Those two base covariates and the
+**inconclusive**. The adjusted coefficient is negative, but see the next
+section: that sign comes from covariates that share the cue's signal. The
+raw difference (6.5% vs 5.6%) disappears once the pause length and an
+overlapped previous coda are known. Those two base covariates and the
 previous 1+1+3 have the largest positive coefficients (+0.69, +0.47 and
 +0.57). This fits the own-state explanation, in which longer pauses and
 acoustically crowded previous codas go with label changes. It does not
 show that either one causes them.
+
+### Post hoc: the cue's sign depends on the covariates
+
+*Added after review by @siriusfreak on
+[#445](https://github.com/DenisSergeevitch/whales2human/pull/445); not in
+the plan, not a gate. Every number below was recomputed by our scorer, and
+the checker reproduces the odds ratios and the ridge coefficients.*
+
+| Model (same ridge objective, standardised) | Cue effect | Folds with negative cue coefficient | Held-out gain from adding the cue |
+| --- | --- | ---: | ---: |
+| Raw 2 × 2 | OR **1.16**. Exact 95% CI 0.52–2.64, date-clustered Wald 0.55–2.45, Fisher p 0.71 | | |
+| Mantel–Haenszel by tag / by date | OR 1.53 / 1.48 | | |
+| Cue only | +0.073 | 1 of 12 | −0.0026 |
+| Own vowel history and previous type, no pause, no `prev_ovl` | +0.063 | 1 of 12 | −0.0030 |
+| Cue + ln pause | −0.044 | 10 of 12 | −0.0024 |
+| Cue + `prev_ovl` | −0.096 | 11 of 12 | −0.0021 |
+| Cue + ln pause + `prev_ovl` | −0.284 | 12 of 12 | −0.0005 |
+| Full planned model | −0.288 | 12 of 12 | −0.0009 |
+
+`prev_ovl` (another voice overlapped the wearer's previous coda) is itself
+an "another voice was calling" signal. Of the 226 cases with `prev_ovl`,
+165 also have the cue (phi 0.42), and switches are more common with it
+(19/226 vs 11/272, OR 2.18). The planned adjustment is legitimate, and the
+cue lowers held-out skill in every version above. But the earlier wording
+"pointed the opposite way to the prediction in every fold" mostly reflects
+`prev_ovl` and the pause absorbing the cue's share of the signal. It does
+not show an effect against the prediction. The cue's direction is
+undetermined.
+
+*Earlier version of the short answer (kept for the record):* "Its fitted
+effect pointed the opposite way to the prediction in every fold."
 
 Planned sensitivity analyses (not gates):
 
