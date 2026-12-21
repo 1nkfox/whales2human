@@ -160,4 +160,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 for [#52](https://github.com/DenisSergeevitch/whales2human/pull/52). The [uneven-spacing test](theories/failed/regularity.md) leaves all four discoveries unchanged. Adding the other voice’s unevenness increased average error from 5.41 to 5.46 points in 78 returns.*
 
+*Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
+
+*Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
+
 *Reviewed 2026-12-20 in [#219](https://github.com/DenisSergeevitch/whales2human/pull/219). No discovery changed. The [T-219 reverse pace test](theories/failed/reverse-pace.md) found that the tag wearer's recent calling pace did not help forecast when another whale would call next. After the review's end check removed one case whose previous coda was still open, the gain was +0.0002 in squared log error on 562 events, positive on 2/6 dates, and 886/1,000 shuffles matched it. The small gain rests on two 2014 dates (36 events), and the wearer's not-yet-heard future pace did better (scored version: +0.002, 809/1,000).*
