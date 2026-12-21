@@ -99,25 +99,33 @@ for group, letters in [("199", "abc"), ("182", "ab"), ("186", "ab")]:
         counts["sameMinute"] += y and floor(b, t) == floor(b, seq[i+1])
         counts["short"] += y and seq[i+1]-t <= 5
         counts["overlappingMarks"] += y and seq[i+1] <= ends[b, t]
-        counts["near"] += any(abs(t-s) <= 2 or (y and abs(seq[i+1]-s) <= 2) for s in times[a])
+        near = any(abs(t-s) <= 2 or (y and abs(seq[i+1]-s) <= 2) for s in times[a])
+        counts["near"] += near
+        suspect = False
         if n >= 2:
             cluster = [s for s in times[a] if t-150 <= s < t-30]
-            counts["suspectCluster"] += any(
+            suspect = any(
                 r <= ends[a, l] or r-l <= 5 for l, r in zip(cluster, cluster[1:])
             ) or any(abs(s-r) <= 2 for s in cluster for r in seq)
-        sample.append((x, y, b, i+1, a, t))
+        counts["suspectCluster"] += suspect
+        sample.append((x, y, b, i+1, a, t, near or suspect))
     print(group, counts)
     if group == "199":
         train = sample
         assert len(train) >= 30
         continue
     losses = []
-    for x, y, b, index, a, t in sample:
+    clean = []
+    for x, y, b, index, a, t, flag in sample:
         nearest = sorted(train, key=lambda row: sum(abs(l-r) for l, r in zip(x, row[0])))[:30]
         p = (1+sum(row[1] for row in nearest))/32
         predictions = [p]+[min(1, p+.1*(cue(a, t, s) >= 2)) for s in shifts]
         losses.append([(v-y)**2 for v in predictions])
-        print(b, index, y, *predictions)
+        if not flag:
+            clean.append(losses[-1][0]-losses[-1][1])
+        print(b, index, y, *predictions, int(flag))
+    if clean:
+        print("screened", group, len(clean), mean(clean))
     scores = list(map(mean, zip(*losses)))
     if scores:
         print(group, *scores, "savings", *(scores[0]-s for s in scores[1:]))
