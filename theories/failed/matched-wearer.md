@@ -4,7 +4,7 @@
 
 **No difference detected (permutation p 0.58). The estimate points the other way.** T-131 asked whether a whale calls again sooner when the reply it hears copies its own last coda. It could not score silence, because that whale's later codas were not documented as fully annotated. Here the copied whale is the tag wearer, and its next start is scored against its own calling cycle (T-465's model, open PR [#465](https://github.com/DenisSergeevitch/whales2human/pull/465)). After another voice's coda ends during the wearer's silence, the wearer's start rate over the next 0.25–8 s is **0.86×** as high when that coda copied the wearer's last coda (T-131's rule) as when it did not. The within-cluster permutation p is 0.58.
 
-This test does **not** supply the documented coverage T-131 lacked. The wearer's codas on the 2014–2016 S19A tags (959 of 1,193 starts) come from an annotation whose coverage is undocumented. On the 2018 S04 tags, open PR [#404](https://github.com/DenisSergeevitch/whales2human/pull/404) audited the audio only for wearer quick replies 0–4 s after another coda, and that check was post hoc.
+This test does **not** supply the documented coverage T-131 lacked. The wearer's codas on the 2014–2016 S19A tags (959 of 1,193 starts) come from an annotation whose coverage is undocumented. On the 2018 S04 tags, open PR [#404](https://github.com/DenisSergeevitch/whales2human/pull/404) scanned the audio of all 19 clips with a frozen detector (230 of 239 wearer codas found; no unmarked candidate 0–2 s after another coda), but its verdict rests on a check added after scoring.
 
 ## The test
 
