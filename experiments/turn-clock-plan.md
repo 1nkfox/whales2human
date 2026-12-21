@@ -41,3 +41,14 @@ corrected export. Independently recheck the endpoint against a separate
 implementation. Reused dates only. The comparison neither verifies a
 caller nor establishes a recipient response. Movement could already be
 underway, and the change of clock alters both histories and outcomes.
+
+## After scoring
+
+The filtered 11-date gain changed from +0.004002520 to −0.000005290.
+The latter is close to zero. The 27 cases on 091a refer to the full
+panel, of which 20 remain after filtering. All 27 remained eligible.
+As a post hoc resolution check, repeat the filtered result at every
+10 ms from 11.17 through 11.37 s inclusive. Report the whole range and
+how often the sign changes relative to the original join. The offsets
+are correlated perturbations of the same observations. Keep the two
+original endpoints and do not choose a preferred clock.
