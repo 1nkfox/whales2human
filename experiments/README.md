@@ -4232,19 +4232,21 @@ depth separations. No manual steps.
 
 ## Audio caller check
 
-[Plan](audio-caller-check-plan.md) · [scorer](audio_caller_check.py) · [independent recount](audio_caller_check_check.py) · [recorded outputs](audio-caller-check-checks.md) · [result](../theories/failed/audio-caller-check.md).
+[Plan](audio-caller-check-plan.md) · [scorer](audio_caller_check.py) · [independent recount](audio_caller_check_check.py) · [post hoc checks](audio_caller_check_posthoc.py) · [recorded outputs](audio-caller-check-checks.md) · [result](../theories/failed/audio-caller-check.md).
 
-Use an external directory `D`. Put the 30 [S04](#other-recordings) worksheets and T-738's 19 sample FLACs in `$D/S04`, without renaming or converting them. [audio-caller-check-files.tsv](audio-caller-check-files.tsv) gives each file's Drive id; the files are checked against `inputs.sha256`, `sensor-shape.sha256` and `may-audio.sha256`. Three pinned scripts are fetched and checked by SHA-256:
+Use an external directory `D` and run the block from the repository root. Put the 30 [S04](#other-recordings) worksheets and T-738's 19 sample FLACs in `$D/S04`, without renaming or converting them. [audio-caller-check-files.tsv](audio-caller-check-files.tsv) gives each file's Drive id; the files are checked against `inputs.sha256`, `sensor-shape.sha256` and `may-audio.sha256`. Three pinned scripts are fetched and checked by SHA-256:
 - T-465's `own_cycle.py`, from #465;
 - T-738's `own_cycle_2018.py`, with its two manifests, from #738;
 - T-1056's `remote_shortage.py`, from #1056.
 
 ```sh
-set -o pipefail
+D=/path/to/inputs  # any directory outside the repository
+(  # a subshell, so a failure stops the block without closing your shell
+set -euo pipefail
 mkdir -p "$D/S04" "$D/t465" "$D/t738" "$D/t1056"
 tail -n +2 experiments/audio-caller-check-files.tsv | while IFS=$'\t' read -r path id; do
-  curl -fLsS "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$D/$path" || { echo "download failed: $path"; exit 1; }
-done || exit 1
+  curl -fLsS "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$D/$path" || { echo "download failed: $path" >&2; exit 1; }
+done
 git fetch https://github.com/Takexito/whales2human 82356744f9dd2a83442171f62051976493ed624e
 git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
 git fetch https://github.com/lemonleks/whales2human b9d73c0ab9e337f28db918db73f612f02e9b163f
@@ -4258,9 +4260,11 @@ python3 -m venv "$D/env"; P="$D/env/bin/python"
 "$P" -I experiments/audio_caller_check.py "$D"
 "$P" -I experiments/audio_caller_check_check.py "$D" --test
 "$P" -I experiments/audio_caller_check_check.py "$D"
+"$P" -I experiments/audio_caller_check_posthoc.py "$D"
+)
 ```
 
-Tested with Python 3.13.3. `--test` takes about 30 s (it includes T-738's and T-465's self-tests). The scored run takes about 40 s, and so does the recount.
+Tested with Python 3.13.3. `--test` takes about 30 s (it includes T-738's and T-465's self-tests). The scored run takes about 40 s, and so does the recount. The post hoc checks take about 2 min.
 
 **Expected output.**
 - **Gate.** 426 of 515 sample rows have a reliable audio IPI. Of the 241 complete other codas, 125 are IPI-near by audio, 99 by worksheet and 82 by both. 12 of 256 reliable wearer codas lie more than 0.10 ms from their signature.
@@ -4271,3 +4275,13 @@ Tested with Python 3.13.3. `--test` takes about 30 s (it includes T-738's and T-
   - With the unreliable codas also removed: HR 0.810361.
   - Rotation p_lower: 0.1680.
 - **Recount.** It prints the same numbers.
+- **Post hoc checks** (added after an internal review, never in the reading):
+  - 125 of 170 measurable other codas (74%) are audio-near.
+  - Matched random removal (seed 465, 100 draws):
+    - audio near set, pool all complete other codas: median HR 0.761, 12 of 100 ≥ 0.936875 (P = 0.129);
+    - audio near set, pool with a reliable audio IPI: median 0.880, 31 of 100 (P = 0.317);
+    - worksheet near set: median 0.734, 18 of 100 ≤ 0.644397 (P = 0.188).
+  - Band sweep HR at 0.05, 0.07, 0.08, 0.09, 0.10, 0.12, 0.15 and 0.20 ms: 0.734011, 0.887815, 0.872676, 0.913594, 0.936875, 0.975787, 0.975787 and 1.016646.
+  - Near codas also removed from other activity: HR 0.846233. Moved into own activity: HR 0.843004.
+  - Signature shifted by −0.05 and +0.05 ms: HR 0.912240 and 0.770715.
+  - Rotation null medians: HR 1.155 (audio), 1.077 (worksheet), 1.058 (nothing removed).
