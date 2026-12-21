@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-21 in [#955](https://github.com/DenisSergeevitch/whales2human/pull/955). No discovery changed, and the progress bar is unchanged: the [selection audit](experiments/selection-audit.md) scores this repository's own records rather than whale recordings, so it passes and withdraws no stage check. The audit abstained under its own pre-set rule — two blind classifications of the same 143 log rows disagreed on 16.8%, above its 10% bound — so it claims no verdict. Both passes did place one positive verdict against about six expected by chance across ~110 scored tests, which qualifies how the null results here should be read without refuting any finding.*
+
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*

@@ -4229,3 +4229,14 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Selection audit
+
+Counts the tests this repository has run and compares the positives with what the working thresholds would produce by chance. Reads only `LOG.md` and its own row classification: no external material, no network, no third-party package.
+
+```sh
+python3 -I experiments/selection_audit.py
+```
+
+At `main` SHA `9fd51e07` expect **143 rows**, **112 scored tests**, **P = 1** positive verdict against **E = 5.60**, and an independent re-read disagreeing on **24/143 = 16.8%**, which is above the plan's 10% bound: the audit abstains and claims no verdict. Against a later `main` the counts differ: the script reports the table as it stands. See the [argument](selection-audit.md) and the [frozen plan](selection-audit-plan.md).
+
