@@ -164,4 +164,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
 
+*Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
+
 *Reviewed 2026-12-20 in [#223](https://github.com/DenisSergeevitch/whales2human/pull/223). The [W01 advance-warning check](theories/failed/advance-warning.md) qualifies advance warning, not the original inclusive zero-to-two result: one- or two-click alerts gave 63 in S01 and 73 in S02 (equal-date yields 49.45% and 19.58%); 195 of 285 S02 triggers occurred at the final click. The advance-warning advantage did not transfer to S02. See the [replay and breakdown](experiments/runs/2026-12-20-w01-advance-warning/README.md).*
