@@ -84,3 +84,21 @@ can demonstrate timing compatibility only. Multiple solutions leave
 the reconstruction ambiguous. Zero solutions cannot establish
 absence of other clicks. A louder or softer multipath arrival could
 change which peaks are selected.
+
+## Detector failure and correction before retry
+
+The unanchored detector using absolute raw samples returned 35,230
+peaks, including 2,957 A6/b6 triplets at ±2 ms. I stopped enumeration
+of the completions during the first triplet. The file median is
+−0.07192993 of full scale. With a .01 floor, the DC offset alone
+exceeds threshold. Simple local extrema in background qualify.
+That detector fails. Its complete-pair count is unknown. This does
+not affect the primary locally centered search.
+
+Subtract the clip median before peak detection and ratio measurement.
+Keep clipping on the raw samples. Use exact moving maxima to avoid
+distance suppression in tied windows. Preserve the other parameters.
+Show whether the overlapping b4/A4, A4/b5 and b5/A5 triples chain
+at ±2 ms with the shared onsets identical. If they do, retain only
+later A6/b6 candidates with both prior openings within 16 s per W03.
+This is retrospective. An incomplete chain cannot rule out the event.
