@@ -42,3 +42,13 @@ about direct arrivals or continuous pressure.
    the update with support. One previously examined date cannot
    establish a positive result. Rebuild joins and forecasts
    separately before reporting anything.
+
+## After the shared-minute comparison
+
+The first run stopped on the R mask type. [After converting the vector](https://github.com/lazarevtill/whales2human/commit/805a79f3)
+both added pairs and the shared comparison fell below 20 events.
+The d flag raised loss on both recipients without d pressure. Extend
+the same pre-existing no-slowing cut to this flags-only check. Also
+break timing by rotating d flags within each recipient and UTC hour
+as before. Can either explain the loss? No further tuning or positive
+claim from these data.

@@ -61,9 +61,11 @@ def rebuild(m, pairs, turns=False):
     return pd.DataFrame(records, columns="group B b_row cue_row z y lag delta features".split())
 
 
-def score(train, test):
+def score(train, test, own_only=False):
     x, v = (np.array(df.features.tolist()) for df in (train, test))
     for k, target, key in [(12, "y", "B_only"), (23, "y", "history"), (23, "z", "q")]:
+        if own_only:
+            k = 12
         design = x[:, :k]
         def gradient(b):
             residual = expit(design @ b) - train[target].to_numpy()
@@ -94,18 +96,22 @@ def compare(data, block):
           "mean losses", actual.groupby("B")[cols].mean().mean().round(8).tolist())
 
 
-if __name__ == "__main__":
-    folder, output = map(Path, sys.argv[1:3])
-    if sys.argv[3:] not in ([], ["--turns"]):
-        raise SystemExit("Expected folder, results and optionally --turns")
-    turns = len(sys.argv) == 4
+def training(folder, turns):
     early = read(folder/"Manuscript_mtab_etab.Rd",
                  "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb")["mtab"]
     early = early.rename(columns=dict(Start_UTC="time", Tag_ID="tag", fl_rate="strokes", nBUZZ="starts"))
     limits = early.tag.str[:8].map({"sw17_182": "2017-07-01 22:18", "sw17_186": "2017-07-06 04:12"})
     keep = (early.Session == "Baseline") & (limits.isna() | (early.time <= pd.to_datetime(limits)))
-    train = rebuild(early[keep], [("sw05_199a", "sw05_199b"), ("sw17_182a", "sw17_182b"),
-                                  ("sw17_186a", "sw17_186b")], turns)
+    return rebuild(early[keep], [("sw05_199a", "sw05_199b"), ("sw17_182a", "sw17_182b"),
+                                 ("sw17_186a", "sw17_186b")], turns)
+
+
+if __name__ == "__main__":
+    folder, output = map(Path, sys.argv[1:3])
+    if sys.argv[3:] not in ([], ["--turns"]):
+        raise SystemExit("Expected folder, results and optionally --turns")
+    turns = len(sys.argv) == 4
+    train = training(folder, turns)
     dev, transfer = output.read_text().split("Transfer")
     compare(pd.concat([score(train[train.group != k], v.copy()) for k, v in train.groupby("group")]), dev)
     late = read(folder/"Supplementary_data.Rdata",
