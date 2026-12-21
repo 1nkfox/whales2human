@@ -41,7 +41,7 @@ for tag, clock in zip("199a 199b 199c 182a 182b 186a 186b".split(),
         u = int(m.Start_UTC)
         if math.isfinite(m.nBUZZ) and bisect_left(seq, u+60)-bisect_left(seq, u) == m.nBUZZ:
             good[tag][u] = m
-    print(tag, clock, len(seq), len(good[tag]), len(data))
+    print(tag, clock, first % 60, len(seq), len(good[tag]), len(data))
     times[tag, "grid"] = first
 
 
@@ -116,8 +116,11 @@ for group, letters in [("199", "abc"), ("182", "ab"), ("186", "ab")]:
         continue
     losses = []
     clean = []
+    own = []
     for x, y, b, index, a, t, flag in sample:
         nearest = sorted(train, key=lambda row: sum(abs(l-r) for l, r in zip(x, row[0])))[:30]
+        neighbors = sorted(train, key=lambda row: sum(abs(l-r) for l, r in zip(x[:4], row[0])))[:30]
+        own.append(((1+sum(row[1] for row in neighbors))/32-y)**2)
         p = (1+sum(row[1] for row in nearest))/32
         predictions = [p]+[min(1, p+.1*(cue(a, t, s) >= 2)) for s in shifts]
         losses.append([(v-y)**2 for v in predictions])
@@ -128,4 +131,5 @@ for group, letters in [("199", "abc"), ("182", "ab"), ("186", "ab")]:
         print("screened", group, len(clean), mean(clean))
     scores = list(map(mean, zip(*losses)))
     if scores:
+        print("B-only", group, mean(own))
         print(group, *scores, "savings", *(scores[0]-s for s in scores[1:]))
