@@ -3,6 +3,8 @@ import argparse
 import csv
 import json
 from collections import Counter, defaultdict
+from fractions import Fraction
+from itertools import product
 from pathlib import Path
 from statistics import fmean
 
@@ -67,6 +69,28 @@ def replay(rows, dev=False):
         metrics = [round(fmean(x), 7) for x in zip(*losses)]
         for i, key in enumerate(gaps):
             print(key, "Brier base A B dB, equal dates", metrics[4*i:4*i+4])
+        rotations([r for r in rows if r["status"] == "ok"])
+
+
+def rotations(rows):
+    """Exact check of the simulated tail. Count shifts, including ties and zero."""
+    dates = Counter(r["file"][:10] for r in rows)
+    files = defaultdict(list)
+    for r in rows:
+        files[r["file"]].append(r)
+    choices = []
+    for file, group in files.items():
+        # In hundredths of Brier loss, (b-y)^2 - (b+1-y)^2 for b,y in tenths.
+        savings = [2*(10*event(r)-round(10*float(r["base"])))-1 for r in group]
+        flags = [int(r["flag"]) for r in group]
+        totals = [sum(v*flags[j-shift] for j, v in enumerate(savings)) for shift in range(len(group))]
+        choices.append([Fraction(t, dates[file[:10]]) for t in totals])
+    observed = sum(seq[0] for seq in choices)
+    at_least = total = 0
+    for shifted in product(*choices):
+        total += 1
+        at_least += sum(shifted) >= observed
+    print("rotations at least as good as observed", at_least, "of", total)
 
 
 def event(r, gap="gap"):
