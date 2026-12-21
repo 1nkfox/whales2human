@@ -76,3 +76,34 @@ positive control with known incompatible direction and a case where
 depth alone changes feasibility. Independently check from the raw files.
 Replay with Python, NumPy and SciPy using
 `python3 -I experiments/one_sided_range.py "$D" --details`.
+
+## Post hoc checks before fitting assignments to the same path
+
+The first pass retained all 15 targets in seven blocks. B fit with e = 0
+in each block. All-A also passed with e at most 0.324999 ms. The point
+model alone rejected B once at 1.052465 ms in the last block. Separate
+fits can use different paths. We have not scored the following checks.
+
+- Impose **both** A and B inequalities at each target, keeping A at
+  the references. Do the alternatives still fit with exactly the same
+  C and D in each block? The signed true lag and error can differ with
+  the hypothetical source. This is the intersection of the two allowed
+  observed-lag bands. A pass implies a witness for every mixture of
+  roles. A failure leaves open whether each mixture has its own fit.
+  Test all mixtures separately within each block under the primary
+  bounds. Report counts and any failures (at most 64 per block).
+- Impose one path across all 32 events on the date, retaining all
+  pairwise rate bounds without resetting clocks or distances. Repeat
+  references, free, A, B and intersection. Test primary, no depth,
+  point and wide bounds. A free failure casts doubt on the across-gap
+  assumptions. If only intersection fails, do not infer a unique role.
+- For the point model repeat without depth and with each depth trace
+  shifted by one sample earlier or later independently (nine combinations
+  including zero). Stay in each excerpt pair, apply the original
+  missing-data screen. Report all B failures, especially whether
+  2279/2574 still fails. Solve for the smallest radius allowing that
+  pair under the original point-model settings apart from radius.
+  A tiny change or sign reversal would limit interpretation. Keep
+  the primary result unchanged. No inference beyond the one date.
+
+Replay with `--challenge`. Check the constraints independently.
