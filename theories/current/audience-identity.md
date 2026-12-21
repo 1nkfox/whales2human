@@ -157,6 +157,17 @@ primary analysis or the verdict.
    scripts as a labelled **post hoc** sensitivity, with self-tests.
    Result above: 812 cases, inconclusive. It is the same case set as the
    first run's 120 s rule.
+2. **Truncated `sw061b00` label.** S19A labels 838 sw061b rows
+   `sw061b00`. Matching Tag + exact `TsTo` to the
+   [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table splits them
+   into sections sw061b002, 003 and 004 (74, 724 and 40 rows, none
+   unmatched). This does not matter here. Both scripts place codas on
+   the tag clock (`TsTo`, which never decreases along sw061b) and never
+   read `REC`. The sections are 629 s and 2,735 s apart, longer than the
+   120 s history, so no case's window or history spans a boundary.
+   Applying the split would change no case, so the analysis is
+   unchanged. [`audience_identity_sections.py`](../experiments/audience_identity_sections.py)
+   (post hoc check) prints these facts.
 
 ## Correction after the first run
 
