@@ -1,4 +1,4 @@
-# Galápagos coda structure across 36 years and two annotation teams
+# Galápagos coda length summaries in S02 (1978–2014) and S03 (2023)
 
 **Track T-201** · owner @Serouce · [PR #201](https://github.com/DenisSergeevitch/whales2human/pull/201)
 Context: [W01](closing.md) and the Pacific ceiling qualifications
@@ -9,19 +9,19 @@ Context: [W01](closing.md) and the Pacific ceiling qualifications
 
 ## One sentence
 
-The Galápagos **short-coda structure** that makes W01 ceiling-dominated is a stable
-regional signature across 36 years and two annotation teams; the independent 2023
-sample (S03) is somewhat shorter and faster-opening but lies **within the S02 clan
-envelope**, so its differences are consistent with clan composition rather than a
-required temporal shift.
+S02 Galápagos rows from 1978–2014 have **5,008/10,959** codas with ≤5 clicks.
+S03 rows from 2023 have **480/687** (69.87%), above every listed S02 clan
+(maximum 67.70%, RI). The unchanged W01 rule finds a ≤11-click pool of 122/164
+on S02 GAL and 13/18 on S03. These are sample summaries. Three selected
+marginal ranges do not show that the whole distribution fits a common mix or
+rule out annotation effects.
 
 ## Why this matters
 
 #184/#193 showed the Pacific W01 advantage is largely a counting ceiling on ≤11-click
 codas, and that PALI's Galápagos gain is ceiling-driven. That rests on Galápagos
-codas being short. This page asks whether that short-coda structure is stable across
-decades and teams, using the independent S03 collection, and applies the unchanged
-W01 rule to both eras.
+codas being short. This page reports length summaries for S02 GAL (1978–2014) and
+S03 (2023) and applies the unchanged W01 rule to both collections.
 
 ## What was done
 
@@ -46,26 +46,30 @@ are reused elsewhere, so this is an **exploratory reanalysis, not replication**.
 | RI | 418 | 4 | 5.29 | 0.677 | 0.773 | 0.156 | 65.2 |
 | **S03** | 687 | 5 | 5.24 | 0.699 | 0.876 | 0.083 | 114.4 |
 
-### Gate 1 — short-coda signature stable
+### Observed summaries
 
-Both collections have median ≤ 7 clicks and ≥9-click fraction ≤ 0.20. The regional
-short-coda structure underlying #184/#193 holds in both eras. **Pass.**
+S02 GAL: 5,008/10,959 codas have ≤5 clicks (45.7%), median 6, ≥9-click fraction
+0.136. S03: 480/687 have ≤5 clicks (69.87%), median 5, ≥9-click fraction 0.083.
+The S03 ≤5 share is above every listed S02 clan: RI 67.70%, SI 67.22%, SH 65.55%,
+PALI 52.04%, FP 50.83%, PO 39.73%, REG 31.58%.
 
-### Gate 2 — S03 within the clan envelope (primary)
+### Gate 1 — pre-registered short-coda screen
+
+Both collections have median ≤ 7 clicks and ≥9-click fraction ≤ 0.20. That screen
+is a sample summary, not a stability test.
+
+### Gate 2 — three marginal ranges
 
 S03 median 5 ∈ [4, 7]; ≥9 fraction 0.083 ∈ [0.042, 0.179]; median gap1 114.4 ms ∈
-[65.2, 251.0]. All three within the seven-clan range → **consistent with clan mix**.
-S03's gap1 (114.4 ms) is strikingly close to PALI (113.7 ms), and its length profile
-matches the shorter clans (PALI/SH/FP median 5); S03 may be dominated by a
-PALI/SH-like repertoire, but **S03 carries no clan label**, so this is suggestive,
-not an assignment.
+[65.2, 251.0]. The frozen script labels this `consistent with clan mix`. Those
+three selected ranges cannot show that the whole distribution fits a common mix
+or rule out annotation effects. S03 carries no clan label.
 
 ### Gate 3 — difference from pooled S02 GAL
 
-Date-bootstrap S03 − S02GAL: median clicks −1.0, 95% CI [−1.00, +0.00] (touches 0);
-≥9 fraction −0.053, 95% CI **[−0.088, −0.018]** (excludes 0). S03 has a genuinely
-thinner long-coda tail than pooled S02 GAL — consistent with a mix skewed toward
-shorter clans (pooled S02 GAL includes REG, ≥9 fraction 0.179).
+Date-bootstrap S03 − S02GAL: median clicks −1.0; ≥9 fraction −0.053. These
+intervals describe resampled dates inside each collection. They do not separate
+era, clan mix or annotation.
 
 ### Gate 4 — W01 ceiling cross-era (unchanged rule)
 
@@ -74,19 +78,19 @@ shorter clans (pooled S02 GAL includes REG, ≥9 fraction 0.179).
 | S02 GAL | 164 | 121 | 113/121 | 122/164 (**74.4%**) |
 | S03 | 18 | 13 | 10/13 | 13/18 (**72.2%**) |
 
-The ≤11-click ceiling pool is ~72–74% of W01-eligible codas in **both** eras/teams.
-The ceiling confound is a stable regional feature, not an annotation artifact of one
-team. S03 within-two 10/13 reproduces the launch `closing.py --galapagos` exactly.
+The ≤11-click ceiling pool is 122/164 (74.4%) on S02 GAL and 13/18 (72.2%) on S03.
+That is a W01 sensitivity on these two samples. It does not show that the ceiling
+is independent of annotation. S03 within-two 10/13 reproduces the launch
+`closing.py --galapagos` exactly.
 
 ## What this changes, and what it does not
 
-- **Supports #184/#193.** The short-coda structure that drives the Pacific ceiling is
-  stable across 36 years and two teams, and the ceiling pool share is similar in both
-  eras. This strengthens the interpretation of the ceiling as a regional repertoire
-  feature.
-- **No temporal-shift claim.** S03 is within the clan envelope; the differences are
-  consistent with clan composition. A descriptive comparison cannot separate era,
-  clan mix, annotation convention and equipment.
+- **Sample summaries only.** S02 GAL 1978–2014 and S03 2023 differ in the ≤5-click
+  share (45.7% vs 69.87%). The W01 ≤11-click pool is 74.4% and 72.2% on the two
+  eligible sets. 1978–2014 is 36 years inside S02; S03 is a separate 2023 collection.
+- **No stability or clan-mix claim.** Testing stability would need an explicit time
+  comparison with sampling and annotation uncertainty. Three marginal ranges do not
+  establish a common mix. This exploratory result stays out of the discovery list.
 - **No new discovery about meaning.** Caller-association structure only; no recipient,
   word or translation claimed. S03 is small (18 W01-eligible) and one collection.
 
@@ -111,6 +115,8 @@ python3 -I experiments/galapagos_cross_era_check.py --pacific "$D/S02/pacific_co
     --galapagos "$D/S03/codasp.galapagos.20260423.csv"
 ```
 
-The first prints `Gate 1 ... True`, `frozen verdict: consistent with clan mix`, the
-date-bootstrap intervals and the W01 ceiling shares (74.4% / 72.2%). The second
-prints `OK: independent recount agrees on every decisive count.`
+The first prints the length summaries, `Gate 1 ... True`, the frozen script label
+`consistent with clan mix` for the three marginal ranges, the date-bootstrap
+intervals and the W01 ceiling shares (74.4% / 72.2%). That frozen label is not a
+claim that the full distribution fits a clan mix. The second prints `OK:
+independent recount agrees on every decisive count.`
