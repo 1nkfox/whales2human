@@ -26,6 +26,8 @@ class Mark:
     t: int
     gaps: tuple
     ipi: D | None
+    count: int
+    first_ipi: D
 
 
 def read(path):
@@ -38,9 +40,11 @@ def read(path):
             assert t % 2 == 0
             gaps = tuple(D(r.get(f'ICI{j}') or 0) for j in range(1, k))
             pulse = [D(r.get(f'IPI{j}') or 0) for j in range(1, k+1)]
+            first_ipi = pulse[0] if pulse else D(0)
             pulse = [v for v in pulse if v > 0]
             yield Mark(i, r['Tag'], r['REC'], r['Whale'], r['Focal'], int(t),
-                       gaps if gaps and min(gaps) > 0 else (), median(pulse) if pulse else None)
+                       gaps if gaps and min(gaps) > 0 else (), median(pulse) if pulse else None,
+                       k, first_ipi)
 
 
 def disputes(marks):
@@ -71,6 +75,8 @@ class Case:
     audits: tuple
     prior: bool
     intervening: int
+    prior_split: bool
+    sep: bool
     p: float = 0
     richer: float = 0
     shift: float = 0
@@ -153,8 +159,11 @@ def select(seq, disputed, dropped):
             used.update(rows)
         audits = (fresh, binary, pulse, disputed.isdisjoint(rows),
                   len({z.role for z in window}) == 2, seq[i+2].t == r.t)
+        prior_split = (prev.first_ipi > 0 and second.first_ipi > 0
+                       and abs(prev.first_ipi-second.first_ipi) > D('.10'))
+        sep = bool(a.ipi and b.ipi and abs(a.ipi-b.ipi) > D('.10'))
         yield Case(a, b, r, rows, x, miss(u, v), miss(r.t-b.t, p), audits,
-                   bool(miss(p, q)), sum(cut < z.t < r.t for z in seq))
+                   bool(miss(p, q)), sum(cut < z.t < r.t for z in seq), prior_split, sep)
 
 
 def fit(rows, train):
@@ -244,7 +253,8 @@ def panel(data, tags, details, train=None):
     used = {i for c in rows for i in c.rows}
     print('screen', sum(dropped.values())+len(rows), dict(dropped))
     print('excerpts, marks, clicks', len({c.b.rec for c in rows}), len(used),
-          sum(1+len(z.gaps) for z in data if z.row in used))
+          sum(z.count for z in data if z.row in used))
+    print('incomplete gap rows', [z.row for z in data if z.row in used and not z.gaps])
     fit(rows, train)
     for tag in tags:
         score(tag, [c for c in rows if c.b.tag == tag])
@@ -255,6 +265,9 @@ def panel(data, tags, details, train=None):
     for j, name in enumerate(['disjoint', 'binary', 'pulse', 'undisputed', 'two', 'next']):
         score(name, [c for c in rows if c.audits[j]])
     checks(rows, train)
+    # Post hoc diagnostics after both panels. Neither uses the pulse of the return.
+    score('prior pulse', [c for c in rows if c.prior_split])
+    score('separated', [c for c in rows if c.sep])
     if details:
         for c in rows:
             print('case', c.b.tag, c.b.rec, c.b.row, c.a.row, c.r.row, c.alert, c.result,

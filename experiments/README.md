@@ -4229,3 +4229,31 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two-sided timing misses
+
+[T-604](../theories/failed/missed-beat.md) uses Python 3.12 with its
+standard library and the original [S19A](../SOURCES.md#s19a-retagged-deployment)
+table by Assayag et al. from Dominica Sperm Whale Project recordings.
+From the repository root run the following. The replay checks the hash.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/missed_beat.py "$D/S19A/roles.csv" --details --later
+```
+
+Omit `--later` for development only. Expect 281 then 61 forecasts and
+equal-date Brier gains +.00171556 and −.00133654. See the
+[plan](missed-beat-plan.md) and [added checks](missed-beat-checks.md).
+
+Each `case` gives tag, excerpt, B, A and returning B source rows
+(header 1), then A's and B's miss signs (−1 early, 0 on time, +1 late).
+Six flags mark disjoint rows, separate focal classes, pulse agreement,
+no dispute, two roles and no intervening start. Next are B miss
+probabilities from history and the richer distance, then the chances
+of a shifted or randomly reassigned alert. Six losses follow in order
+for history, doubling on alert, cyclic shifts, random relocation,
+always doubling and the richer distance. Each summary triple gives
+total, B early and B late, grouped by A early, on time, late.
