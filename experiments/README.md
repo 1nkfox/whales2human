@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Pulse rival
+
+[T-634](../theories/failed/pulse-rival.md) tests if the second reference
+distance can rescue a pulse match. Use the original
+[S19A table](../SOURCES.md#s19a-retagged-deployment) from Assayag et al.,
+commit `aab40e2`, unmodified. Python 3.11+, standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/pulse_rival.py "$D/S19A/roles.csv"
+~~~
+
+Expect 1,241 screened rows and 18 ten-coda batches. Lines count the
+header as 1. In the first block (`dimensions 3`), at least three correct
+returns force 5 errors by nearest distance, 8 by ratio and 3 allowing
+both distances. The corresponding zero-error ceilings are all zero.
+`new` is a first appearance, `mask` a return with its name withheld.
+`omit` rebuilds after dropping a date and prints ceilings in that order.
+The last block uses the median only.

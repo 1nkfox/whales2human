@@ -53,7 +53,7 @@ def visits(path):
                 counts['release'] += 1
                 continue
             vals = [r[f'IPI{k}'] for k in range(1, min(n, 40)+1)]
-            p = [F(v) for v in vals if v and isfinite(float(v)) and F(v)>0 and F(v)!=65535]
+            p = [F(v) for v in vals if v and isfinite(float(v)) and F(v) > 0 and F(v) != 65535]
             if len(p) < 3:
                 counts['few IPIs'] += 1
                 continue
@@ -61,7 +61,7 @@ def visits(path):
     result = []
     for (day, tag, name), group in sorted(groups.items()):
         rows = sorted(r for r in group if r[1] not in disputed)
-        counts['excluded pairs (rows)'] += len(group) - len(rows)
+        counts['disputed rows'] += len(group) - len(rows)
         counts['after screen'] += len(rows)
         counts['reported clicks'] += sum(r[2] for r in rows)
         if len(rows) < 10:
@@ -144,6 +144,17 @@ def bounds(choices, verbose=False):
     return result
 
 
+def precision(choices):
+    # Both ordered distances can move by at most epsilon. Allow opposite
+    # shifts in every comparison and require the nearest name to stay fixed.
+    twice = F(2, 1000)
+    for h in choices:
+        if h.kind in ('hit', 'miss'):
+            block = [e.tag for e in choices if e.kind == 'new' and e.y-e.x > twice
+                     and e.x + twice <= h.x and e.y >= h.y + twice]
+            print('precision', h.tag, 'stable', h.y-h.x > twice, 'blockers', block)
+
+
 def main(path):
     data = visits(path)
     for width in [3, 1]:
@@ -151,6 +162,8 @@ def main(path):
         choices = compare(data, width, True)
         print('twice as close', dict(Counter(q.kind for q in choices if 2*q.x <= q.y)))
         bounds(choices, True)
+        if width == 3:
+            precision(choices)
         print('unmasked')
         bounds([q for q in choices if q.kind != 'mask'], True)
         for day in sorted({r[0] for r in data}):
