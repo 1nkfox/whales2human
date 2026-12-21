@@ -1070,3 +1070,55 @@ If the shortage came from the listener's own codas being misread as another whal
 - Re-score the primary with the cue separation raised to 0.15, 0.20, 0.30 and 0.50 ms. Codas between 0.10 ms and the new separation become unknown, so they censor, as in the primary rule.
 - Print events, O, E_own, HR with the encounter jackknife, and p_lower from 499 rotations.
 - **Reading (reported only).** If HR stays below 0.70 at 0.30 and 0.50 ms, cue codas close to the listener's interval do not carry the result.
+
+## Addendum F output (verbatim)
+
+Run at 22:09:06 UTC on 21 December 2026, after the addendum was committed ([89e81f69](https://github.com/lemonleks/whales2human/commit/89e81f69)). Runtime 31 s. The self-tests ran first.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --sep
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Addendum F: cue separation raised from 0.10 ms; a cue closer than the new separation to the listener's centre becomes unknown and censors. Listeners are unchanged
+== cue separation 0.15 ms: listeners 27; own 400, cue 1309, unknown 779
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 12, retained 319; sum 400
+silences 319, events 190, censored 129 (cluster end 4, unknown coda 124, other 1)
+O 20; E_own 31.451823 (O/E_own 0.635893); E_rot 51.577154 (O/E_rot 0.387769)
+full fit beta (cue, other activity, own activity) = -0.744982, -0.231398, 0.128933; HR cue 0.474743; encounter jackknife SE 0.308857, HR 0.259152 to 0.869686
+without the encounter with the most events (CETI22-027, 31 events): beta cue -0.731976
+held-out gain 0.015550 nats/event; CETI22-027: events 31, gain 0.014762, CETI23-109: events 3, gain 0.079467 (not scored), CETI23-157: events 8, gain -0.001202 (not scored), CETI23-164: events 4, gain -0.001472 (not scored), CETI23-184: events 5, gain -0.004485 (not scored), CETI23-203: events 31, gain 0.034379, CETI23-205: events 6, gain 0.000486 (not scored), CETI23-213: events 5, gain 0.000682 (not scored), CETI23-222: events 22, gain 0.075027, CETI23-223: events 27, gain -0.090677, CETI23-224: events 14, gain 0.071464, CETI23-225: events 18, gain 0.055909, CETI23-232: events 8, gain 0.001771 (not scored), CETI23-239: events 8, gain 0.000134 (not scored)
+rotations 499: median rotated beta 0.004901, p_lower 0.0040, p_upper 0.9980
+frozen decision rule applied to this variant (reported only): supported
+== cue separation 0.20 ms: listeners 27; own 400, cue 1243, unknown 845
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 13, retained 318; sum 400
+silences 318, events 186, censored 132 (cluster end 4, unknown coda 127, other 1)
+O 18; E_own 29.782108 (O/E_own 0.604390); E_rot 48.488978 (O/E_rot 0.371218)
+full fit beta (cue, other activity, own activity) = -0.820102, -0.231334, 0.146374; HR cue 0.440387; encounter jackknife SE 0.309953, HR 0.239881 to 0.808485
+without the encounter with the most events (CETI22-027, 31 events): beta cue -0.812081
+held-out gain 0.019155 nats/event; CETI22-027: events 31, gain 0.015283, CETI23-109: events 2, gain 0.045116 (not scored), CETI23-157: events 8, gain -0.001296 (not scored), CETI23-164: events 4, gain -0.001505 (not scored), CETI23-184: events 5, gain -0.005112 (not scored), CETI23-203: events 30, gain 0.049089, CETI23-205: events 6, gain 0.000621 (not scored), CETI23-213: events 5, gain 0.000825 (not scored), CETI23-222: events 22, gain 0.078833, CETI23-223: events 26, gain -0.085502, CETI23-224: events 14, gain 0.077746, CETI23-225: events 17, gain 0.055428, CETI23-232: events 8, gain 0.002073 (not scored), CETI23-239: events 8, gain 0.000201 (not scored)
+rotations 499: median rotated beta 0.016158, p_lower 0.0020, p_upper 1.0000
+frozen decision rule applied to this variant (reported only): supported
+== cue separation 0.30 ms: listeners 27; own 400, cue 1173, unknown 915
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 14, retained 317; sum 400
+silences 317, events 186, censored 131 (cluster end 4, unknown coda 126, other 1)
+O 18; E_own 29.932108 (O/E_own 0.601361); E_rot 47.979960 (O/E_rot 0.375157)
+full fit beta (cue, other activity, own activity) = -0.813734, -0.213883, 0.144881; HR cue 0.443200; encounter jackknife SE 0.308574, HR 0.242067 to 0.811454
+without the encounter with the most events (CETI22-027, 31 events): beta cue -0.792789
+held-out gain 0.019035 nats/event; CETI22-027: events 31, gain 0.018949, CETI23-109: events 2, gain 0.056057 (not scored), CETI23-157: events 8, gain -0.001592 (not scored), CETI23-164: events 4, gain -0.001430 (not scored), CETI23-184: events 5, gain -0.006229 (not scored), CETI23-203: events 30, gain 0.047902, CETI23-205: events 6, gain 0.000768 (not scored), CETI23-213: events 5, gain 0.001019 (not scored), CETI23-222: events 22, gain 0.077095, CETI23-223: events 26, gain -0.085827, CETI23-224: events 14, gain 0.071982, CETI23-225: events 17, gain 0.055685, CETI23-232: events 8, gain 0.002581 (not scored), CETI23-239: events 8, gain 0.000514 (not scored)
+rotations 499: median rotated beta 0.030158, p_lower 0.0020, p_upper 1.0000
+frozen decision rule applied to this variant (reported only): supported
+== cue separation 0.50 ms: listeners 27; own 400, cue 950, unknown 1138
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 16, retained 315; sum 400
+silences 315, events 180, censored 135 (cluster end 5, unknown coda 129, other 1)
+O 16; E_own 24.304722 (O/E_own 0.658308); E_rot 37.763527 (O/E_rot 0.423689)
+full fit beta (cue, other activity, own activity) = -0.646580, -0.238416, 0.148249; HR cue 0.523834; encounter jackknife SE 0.295459, HR 0.293558 to 0.934745
+without the encounter with the most events (CETI22-027, 31 events): beta cue -0.618084
+held-out gain 0.009075 nats/event; CETI22-027: events 31, gain 0.013970, CETI23-109: events 1, gain 0.139264 (not scored), CETI23-157: events 8, gain -0.001023 (not scored), CETI23-164: events 4, gain -0.001166 (not scored), CETI23-184: events 5, gain -0.004006 (not scored), CETI23-203: events 28, gain 0.023237, CETI23-205: events 6, gain 0.000492 (not scored), CETI23-213: events 5, gain 0.000651 (not scored), CETI23-222: events 19, gain 0.058117, CETI23-223: events 26, gain -0.067494, CETI23-224: events 14, gain 0.017362, CETI23-225: events 17, gain 0.048886, CETI23-232: events 8, gain 0.001645 (not scored), CETI23-239: events 8, gain 0.000069 (not scored)
+rotations 499: median rotated beta 0.011061, p_lower 0.0040, p_upper 0.9980
+frozen decision rule applied to this variant (reported only): supported
+READING F (reported only; the frozen verdict stays supported): HR 0.474743 at 0.15 ms, 0.440387 at 0.20 ms, 0.443200 at 0.30 ms, 0.523834 at 0.50 ms; below 0.7 at 0.30 and 0.50 ms, so cue codas close to the listener's interval do not carry the result
+```

@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo | --sep]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -16,7 +16,8 @@ verdict. --insert adds C3's listener-like groups to the timelines as codas. --da
 dates documented in S120's IPI_dataset.xlsx (DATA_DIR/S120, checked by SHA-256; needs openpyxl). --overlap
 reports own overlaps per listener and drops listeners. --ipi-agree compares per-coda IPIs with the
 independent recount, remote_shortage_check.py. --echo runs Addendum E (in remote-shortage-checks.md, written
-before it ran): which inserted groups replicate an earlier annotated coda's gaps, and --insert without them.
+before it ran): which inserted groups replicate an earlier annotated coda's gaps, and --insert without them. --sep
+runs Addendum F (written before it ran): the primary with the cue separation raised from 0.10 ms.
 """
 
 import argparse
@@ -64,6 +65,8 @@ REVIEWER_DATES = {
 # Addendum E (--echo): a replica repeats >= ECHO_RUN consecutive gaps, each within ECHO_TOL s, of an annotated coda
 # that started ECHO_LAG s earlier
 ECHO_LAG, ECHO_TOL, ECHO_RUN = (0.01, 3.0), 0.002, 3
+# Addendum F (--sep): cue separations (ms) and the HR the shortage must stay below at 0.30 and 0.50 ms
+SEP_SWEEP, SEP_LIMIT = (0.15, 0.20, 0.30, 0.50), 0.70
 
 
 def bin_of(age, bins):
@@ -146,10 +149,11 @@ def b2(c, centre):
     return True
 
 
-def timelines(oc, recs, as_own, extra=None):
+def timelines(oc, recs, as_own, extra=None, sep=rs.SEP):
     """The scorer's timelines() under its primary rule, except that an unknown coda c with
     as_own(c, centre) is the listener's own coda; the other unknown codas still censor. extra (--insert):
-    codas added per recording; listeners still come from the annotated codas alone."""
+    codas added per recording; listeners still come from the annotated codas alone. sep (--sep): cue separation
+    in ms; a cue closer than sep to the centre becomes unknown."""
     rows, tdate, unknown, found = [], {}, {}, []
     for name in sorted(recs):
         codas = recs[name]
@@ -162,6 +166,8 @@ def timelines(oc, recs, as_own, extra=None):
                 r = rs.role(c, centre, rs.PRIMARY[2])
                 if r == "unknown" and as_own(c, centre):
                     r = "own"
+                if r == "cue" and abs(c["ipi"] - centre) < sep:
+                    r = "unknown"
                 n[r] += 1
                 if r == "unknown":
                     unknown[tag].append(int(c["times"][0] * oc.U))
@@ -537,6 +543,24 @@ def run_echo(oc, data):
     )
 
 
+def run_sep(oc, data):
+    recs, *_ = setup(oc, data)
+    print(
+        "== Addendum F: cue separation raised from 0.10 ms; a cue closer than the new separation to the listener's "
+        "centre becomes unknown and censors. Listeners are unchanged"
+    )
+    hr = {}
+    for sep in SEP_SWEEP:
+        hr[sep] = primary(oc, f"cue separation {sep:.2f} ms", *timelines(oc, recs, never, sep=sep))[0]
+    held = all(hr[s] < SEP_LIMIT for s in (0.30, 0.50))
+    print(
+        "READING F (reported only; the frozen verdict stays supported): HR "
+        + ", ".join(f"{hr[s]:.6f} at {s:.2f} ms" for s in SEP_SWEEP)
+        + f"; {'below' if held else 'not below'} {SEP_LIMIT} at 0.30 and 0.50 ms, so cue codas close to the "
+        + f"listener's interval {'do not carry' if held else 'may carry'} the result"
+    )
+
+
 def s120_dates(path):
     """Recording name -> {(date, unit sheet)} in S120's workbook, by exact name."""
     out = defaultdict(set)
@@ -786,14 +810,14 @@ def main():
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--c2", action="store_true")
     mode.add_argument("--c3", action="store_true")
-    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo"):
+    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo", "--sep"):
         mode.add_argument(flag, action="store_true")
     args = parser.parse_args()
     if args.test:
         return self_test()
     oc = rs.load_t465(args.data_dir / "t465")
     modes = {"c2": run_c2, "c3": run_c3, "insert": run_insert, "dates": run_dates, "overlap": run_overlap}
-    modes["ipi_agree"], modes["echo"] = run_ipi_agree, run_echo
+    modes["ipi_agree"], modes["echo"], modes["sep"] = run_ipi_agree, run_echo, run_sep
     next((f for k, f in modes.items() if getattr(args, k)), run)(oc, args.data_dir)
 
 
