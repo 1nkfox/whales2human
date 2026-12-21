@@ -103,6 +103,14 @@ python3 -I experiments/w02_whale_posthoc.py --retag "$D/S01/retag.csv"   # post 
 
 Expected: 45 events, 12 tags, **10 whales** (FORK 16, ATWOOD 9, PINCHY 9, JOCASTA 3, NALGENE 2, TWEAK 2, four with one). Sound 42 hits, within-whale expected **25.03**, exact p 3.30e-07 (within-tag 26.24, as in `dive.py`). Movement 43 against 24.92. Six informative whales, none below expectation. Largest leave-one-whale-out p 2.36e-04 without FORK. Whale bootstrap of P(away | fast) − P(away | slower) = 0.870, 95% 0.721 to 1.000. Verdict **SPREAD OVER WHALES**. Without rows 2100 and 2152: 40 against 24.04, same verdict. The check enumerates every placement of the labels and agrees on every count; its bootstrap uses another random stream (0.714 and 0.713 at the lower bound). Post hoc: FORK alone p 0.001, PINCHY 0.008, ATWOOD 0.167 (movement 0.040); without those three, 11/11 against 7.67 (p 0.083) for both forecasts.
 
+Post hoc after review, standalone code that does not import the scorer:
+
+```sh
+python3 -I experiments/w02_whale_review.py --retag "$D/S01/retag.csv"
+```
+
+Expected: the same per-whale p values by enumeration. Under the published **within-tag** null (one whale on one day), all trips 42/26.24, without FORK and PINCHY 18/12.22 (p 0.0165; movement 19/12.11, p 0.0033), without FORK, ATWOOD and PINCHY 11/7.67 (p 0.0833 for both). Date bootstrap 95% 0.714 to 1.000. Between-whale Spearman 1.000 over six whales; this is not separate evidence, because a near-perfect forecast makes each whale's share away equal its share fast. The reviewer's point stands: the within-whale null pools FORK's three days, so it is looser than the within-tag null and the frozen label "spread over whales" overstates. Read the result as "consistent in direction in all six informative whales, carried mainly by FORK and PINCHY".
+
 ## Calibrate a rare-event decision rule
 
 [F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
