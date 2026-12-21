@@ -33,7 +33,7 @@ def cases(frame, delay):
             counts = Counter()
             key = group + a + b
             for j, t in enumerate(tb):
-                i = np.searchsorted(ta, t - 90000, side="right") - 1 - delay
+                i = np.searchsorted(ta, t - 90000 - delay * 60000, side="right") - 1
                 if j < 3 or not good_b[j-3:j].all():
                     counts["B_history"] += 1
                 elif i < 3 or t - ta[i] >= 150000 + delay * 60000 or not good_a[i-3:i+1].all():
