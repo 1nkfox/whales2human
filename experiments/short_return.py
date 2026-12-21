@@ -109,7 +109,7 @@ def history(prior, b, a):
     return tuple(h)
 
 
-def select(calls, dates, details=False):
+def select(calls, dates):
     recs = defaultdict(list)
     for c in calls:
         if c.rec[2:6] in dates:
@@ -261,6 +261,75 @@ def panel(rows, fitsets=None, details=False):
     return sets
 
 
+def orders(rows, fixed=None, details=False):
+    # Partition original losses, without conditioning the forecasts on return order.
+    by_date, moves, counts = [], Counter(), Counter()
+    targets = defaultdict(set)
+    for day in sorted({r.date for r in rows}):
+        train = [r for r in rows if r.date != day] if fixed is None else fixed
+        test = [r for r in rows if r.date == day]
+        base, full = fit(train, test)[0], fit(train, test, last)[0]
+        savings = np.zeros(3)
+        for r, h, p in zip(test, base, full):
+            b = r.targets()[0]
+            gap = r.ra.t-r.rb.t
+            i = 0 if gap >= LEAD else 1 if gap <= -LEAD else 2
+            counts[i] += 1
+            targets[i].add(r.rb)
+            savings[i] += (b-h[0])**2 - (b-p[0])**2
+            moves[(h[2]>0)==(gap>0), (p[2]>0)==(gap>0)] += 1
+            if details and (h[2] > 0) != (p[2] > 0):
+                print('flip', r.a.rec, *(c.row for c in r.calls()), 'actual B first', gap>0,
+                      'predicted margins', fmt((h[2], p[2])))
+        by_date.append(savings/len(test))
+    totals = np.array(by_date)
+    gains = totals.mean(axis=0)
+    assert abs(gains.sum()-scores(rows, fixed, quiet=True)[0]) < 1e-10
+    print('order hits history, plus, always B, fixes, spoiled',
+          moves[True, True]+moves[True, False], moves[True, True]+moves[False, True],
+          sum(r.rb.t < r.ra.t for r in rows), moves[False, True], moves[True, False])
+    for i, label in enumerate(('B first', 'A first', 'near')):
+        left = (totals[:, i].sum()-totals[:, i])/(len(totals)-1)
+        print(label, counts[i], 'unique B', len(targets[i]), 'gain, omit min/max',
+              fmt((gains[i], left.min(), left.max())))
+
+
+def audit(one, two):
+    def index(rows):
+        groups = defaultdict(list)
+        for r in rows:
+            groups[r.a.rec[:6], *(c.t for c in r.calls())].append(r)
+        return {k: v[0] for k, v in groups.items() if len(v) == 1}
+
+    data, alt = index(one), index(two)
+    keys = sorted(data.keys() & alt.keys())
+    x, y = [data[k] for k in keys], [alt[k] for k in keys]
+    print('shared', len(keys), 'changed history, q, outcomes',
+          sum(a.h != b.h for a, b in zip(x, y)), sum(a.q != b.q for a, b in zip(x, y)),
+          sum(a.targets() != b.targets() for a, b in zip(x, y)))
+    for label, rows in (('S01', one), ('S19A', two)):
+        r = max(rows, key=lambda r: abs(r.q))
+        kept = [r for r in rows if min(r.a.gaps) >= D('.001')]
+        print('extreme', label, r.a.row, fmt([r.q]), 'at least 1ms', len(kept),
+              fmt(scores(kept, quiet=True)))
+    reference = scores(y, quiet=True)
+    print('shared S01', fmt(scores(x, quiet=True)), 'S19A', fmt(reference),
+          'S19A with S01 q', fmt(scores([replace(b, q=a.q) for a, b in zip(x, y)], quiet=True)))
+    for j, (a, b) in enumerate(zip(x, y)):
+        if a.q == b.q:
+            continue
+        vect = [a.a.gaps, b.a.gaps]
+        u, v = sorted(vect, key=len)
+        remove = [k+1 for k in range(len(v)) if v[:k]+v[k+1:] == u]
+        changed = y[:]
+        changed[j] = replace(b, q=a.q)
+        gain = scores(changed, quiet=True)
+        print('change A rows', a.a.row, b.a.row, 'n', a.a.n, b.a.n,
+              'min then last us', *(float(gap*1000000) for g in vect for gap in (min(g), g[-1])),
+              'delete position', remove, 'q logs', fmt([a.q, b.q]),
+              'B gain and delta', fmt([gain[0], gain[0]-reference[0]]))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root', type=Path)
@@ -273,12 +342,20 @@ def main():
     base = panel(select(data, DEV), details=args.details)
     print('S19A development')
     other = panel(select(alt, DEV), details=args.details)
+    print('Development order')
+    orders(base['primary'], details=args.details)
+    print('Disjoint order')
+    orders(base['disjoint'])
+    audit(base['primary'], other['primary'])
     if args.transfer:
         for label, raw, dates, fitted in (
                 ('S01 later', data, LATER, base), ('S19A later', alt, LATER, other),
                 ('S19A extra', alt, {'103a': '20160412'}, base)):
             print(label)
-            panel(select(raw, dates), fitted, args.details)
+            group = panel(select(raw, dates), fitted, args.details)
+            if label == 'S01 later':
+                orders(group['primary'], fitted['primary'], args.details)
+                orders(group['disjoint'], fitted['disjoint'])
         sheets = list(may(args.root))
         print('May')
         panel(select(sheets, {'140a': '20180520', '140b': '20180520', '143a': '20180523'}),

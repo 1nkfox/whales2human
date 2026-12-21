@@ -50,3 +50,29 @@ After freezing code score the other panels once as in the original
 plan. Use S01 development fits for sw103a and May. Carry the order
 decomposition to the S01 later dates and check directional failures.
 Do not extend the exploratory substitution to those panels.
+
+## Two extra intervals at one ending
+
+Development B gains by order sum to +.00115034. The contribution
+from B leading by 100 ms was −.00105799 and that from A leading
+was +.00200344. The common-sample B gains for S01 and S19A are
+−.00203897 and −.00469095. A separate recount identified **two**
+extra S19A intervals at positions 3 and 6 of line 779 vs S01 786.
+The tiny last interval changes ln q from −.658 to −11.342. Replacing
+only this cue gives −.00193055. The S01 duration residual is 2.9 µs.
+The earlier [#506](https://github.com/DenisSergeevitch/whales2human/pull/506)
+catalogue check counted exactly one extra interval by construction.
+
+Before inspecting further source rows, extend the measurement check
+over the **seven development streams only**. Join S01 to S19A by
+unique tag and exact start, at least four clicks in each with all
+gaps positive. Count every instance where deleting exactly two
+intervals from S19A uniquely restores S01, and whether either is
+terminal. Report the positions and times, agreement with Duration
+residual within 0.1 µs and any changes to closing shape. For these
+instances check [S81A](../SOURCES.md#s81a-april-annotations) AllCodas
+by codaNUM2018, tag and onset. Compare counts, all gaps (within
+0.1 µs), and whether the IPI fields bracketing each extra interval
+are present, positive and equal. No inference of true click count.
+Use no workbook values in a forecast. This diagnostic stays optional
+in the replay. The previous forecast and hypotheses remain fixed.
