@@ -3705,3 +3705,53 @@ for k, x in marks["Gulf"][0].items():
     print(k, x[(x >= 42789) & (x < 42849)])
 PY
 ```
+
+### Disjoint five-minute windows
+
+[T-300 results](../theories/failed/buzz-blocks.md)
+· [Plan and independent check](buzz-blocks-plan.md)
+· [Recording audit](../SOURCES.md#s300d-atlantic-archives-and-azores-tags).
+From the root reuse P, G and D from [the reversal replay](#reversals-during-vertical-travel).
+No new downloads for scoring. Save all logs outside the checkout.
+
+```sh
+"$P" -m experiments.buzz_blocks "$G" "$D" --cases > "$G/blocks.log"
+"$P" -m experiments.buzz_blocks_check < "$G/blocks.log" > "$G/blocks.csv"
+cmp "$G/blocks.csv" experiments/buzz-blocks.csv
+grep '^aggregate' "$G/blocks.log"
+awk '$1=="case" && ($6 || $9)' "$G/blocks.log" > "$G/turns-and-marks.txt"
+"$P" - "$G/blocks.csv" <<'PY'
+import csv, sys
+from collections import Counter
+with open(sys.argv[1]) as f:
+    a = list(csv.DictReader(f))
+print(len(a), Counter(x["verdict"] for x in a))
+for k in ("saving", "strict", "omit_2728"):
+    print(k, sum(float(x[k]) > 0 for x in a), sum(float(x[k]) >= .01 for x in a))
+PY
+```
+
+Expect 300 inconclusive rows. Positive and ≥.01 counts are 148 and
+15, 63 and 9, 121 and 30 in that order. The recount gives Gulf,
+April and May extremes 21, 2, 6 and support on 17,017 of 1,000,000
+independently combined clock settings. The latter check uses no
+fitted probabilities.
+
+- Screen counts include all native ticks for Gulf and whole seconds
+  for the calves before selecting the common 3 s grid. The case
+  columns after the prefix are pass, date, recipient, decision
+  second, turn, stricter turn, extreme second, marked companions,
+  baseline and updated probabilities and future mark count. A dash
+  indicates abstention or no common future coverage.
+- Pass JSON gives date counts, donors and training turns, both
+  Brier scores and savings, rotations at least as good / valid /
+  attempted, common future count and real and future savings,
+  omissions and verdict. The aggregate lines give pooled saving
+  within each date and its lowest and highest cut savings. The
+  final three numbers weight those summaries equally across dates.
+- The [ledger](buzz-blocks.csv) gives pass, offset, model and
+  counts across dates. The next columns are equal-date Brier
+  errors and saving, three date savings, strict outcome saving,
+  saving after omitting one May neighborhood, universal saving
+  and the date omission range. The final fields give support
+  and verdict. Use unrounded JSON to audit decisions.

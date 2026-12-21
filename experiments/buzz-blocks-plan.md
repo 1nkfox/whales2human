@@ -117,3 +117,40 @@ Keep the original verdicts. Before computing either diagnostic:
 
 These checks diagnose leverage and the design. They cannot promote
 a forecast. The 300 fixed tests remain the only scored passes.
+
+## Decisions
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/ee568124ad45376631de8dc2ce64deb651a8ebc8)
+· [Implementation before scoring](https://github.com/lazarevtill/whales2human/commit/9db7e5405d03ec85da9cfef562f38a6ee67e8cdf)
+· [All rows](buzz-blocks.csv)
+· [Diagnostic plan after scores](https://github.com/lazarevtill/whales2human/commit/3787285c4a79c83e9a1eb500b01e63329e94d827)
+· [Recount code before diagnostics](https://github.com/lazarevtill/whales2human/commit/689705b23bd705044284e779175c808690e41b69)
+· [Conclusions](../theories/failed/buzz-blocks.md).
+
+No qualifying fresh recording. Keep all 300 as inconclusive.
+The observed marker windows, sample counts and 300 original scores
+were unchanged. No phase was selected for deployment.
+
+[Independent arithmetic](buzz_blocks_check.py) converts probability
+to odds directly and verifies spacing, exclusions, turn and mark
+counts and original and strict losses against the case log. A
+separate local calculation used the [alternate PDF and MAT read](buzz-choice-plan.md#record-of-the-run),
+vector travel selection without spacing followed by modular cuts,
+and solved the penalized score equations with Levenberg–Marquardt
+instead of Newton steps. All 3,446 pressure decisions, both labels
+and observed mark counts agreed. Across 10,338 rows, maximum
+absolute difference was .00000582 in fitted probability and
+.000000288 in date saving. PDF coordinate differences affect the
+pressure features slightly.
+
+**One disagreement.** Of 900 rotation counts, six differed. In
+May, the 75th of 79 in-range adult marks in time order maps to
+15226.0021 s by drawing rectangles versus 15225.9880 s by raw
+path endpoints. Forward rotations move the two estimates across
+the same half-open window boundary. The alternate calculation
+counts 203 versus 201 of 232 displacements matching or beating
+the gain in passes 121–123, and 42 versus 40 in 181–183. These
+are May decisions at 4920 and 11820 s, then 4980 and 11880 s.
+Both readings miss the 95% criterion. Keep the planned chart
+reader. Subsecond precision in digitization does not imply an
+accurate arrival clock.
