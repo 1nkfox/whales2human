@@ -49,8 +49,10 @@ This is one encounter.
 - **A current.** It would carry all whales alike. In the Atlantic data it is not excluded by speed alone, because the landers carried no current meter. Two facts speak against it. The effect was stronger below
   300 m (+0.221) than above (-0.038). It faded within hours, while a current of this region should last for days. The interval at 24 to 48 hours (-0.051 to 0.163) stops just below
   the main value (0.165), so the planned test rules this out only barely. In the Bahamas the whales moved at 1 m/s. A 1964 survey reports near-bottom peaks of about 0.26 m/s ([source](../SOURCES.md#sautec-tongue-of-the-ocean-currents)).
-- **A shared destination.** The whales may have set off together, or may follow the same prey layer or slope. The data cannot separate this from attention to neighbours. We think it is the best explanation.
-- **A longer memory of the whale's own path.** The baseline sees at most four minutes.
+- **A plan made earlier.** The whales may have set off together and simply keep going. We added the course of the group in the previous hour and a half to the forecast ([`earlier.py`](../experiments/adeon/earlier.py)).
+  It is a strong predictor, even for a whale with no neighbour in the recording (partial r = +0.39). The present neighbours still add to it: +0.18 (0.07 to 0.28) in 2019-2020, +0.15 (0.06 to 0.24) in 2018-2019. Together they
+  remove 12.9% of the squared error (8.0 to 16.9). **We did this after the main test, so it is exploratory.** The same comparison is frozen for the four deployments not yet read.
+- **Something they all meet now**, such as prey, a slope or a sound. The data cannot separate this from attention to neighbours. It is the rival that remains.
 
 So this is a fact about a recipient's next movement, and **not evidence that it listens**. It does set a trap for listener studies. A neighbour's sounds carry its position, its position carries the group's
 course, and the group's course forecasts the recipient. Any test of a response in movement has to beat this first.
