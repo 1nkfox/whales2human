@@ -38,7 +38,8 @@ an independent replication.
   v2 movement file. Different wearers on one date are different listeners.
   Every tag of a date stays in one fold. `Whale` = 1 marks the wearer.
 - **Caller and arrival.** Any coda of three or more clicks credited to a
-  non-wearer. Its first click on the wearer's own tag is time zero *s*. The
+  non-wearer (`Focal` = 0). Tag 133b has no wearer credits, so its codas only
+  block quiet periods. Its first click on the wearer's own tag is time zero *s*. The
   sound reached the tag on the animal, so no travel time is needed. We
   cannot show that the whale attended to it. A wrong credit can remain.
 - **Cue.** No marked coda from any voice overlaps [*s*−5, *s*), and no marked
@@ -71,22 +72,25 @@ after time zero.
 3. Change of vertical speed, change of pitch and the logs of 1° plus the net
    swing of the body axis and the net roll. Four values.
 
-Add the square of each standardized value, so that a response that goes
-either way still counts.
+That gives twelve values. A response could go either way, so also take how
+unusual each value is, its distance from the median of its own set. That makes
+**24 measures**.
 
 ## Score
 
-Within each set of one call and its comparison moments, fit a conditional
-logit with a ridge penalty on all other dates. On the held-out date, count how
-often the true moment outranks a comparison moment. Average over the moments
-of a set, then over sets. **Guessing scores 50%.** For the null, pick the
-"true" member of every set at random and refit everything, 999 times. The
-one-sided *p* adds one to both counts.
+A set is one call and its comparison moments. For each measure, find the share
+of comparison moments that the call outranks, counting ties as half, and
+average over sets. **Guessing scores 50% on every measure.** The test statistic
+is the largest distance from 50% across the 24 measures. For the null, name
+one member of every set at random as the call and take the same maximum,
+9,999 times. The *p* value adds one to both counts. It already accounts for
+looking at 24 measures. Nothing is fitted, so there is nothing to train, tune
+or leak between dates.
 
 **Before the call.** Repeat with every clock moved 8 s earlier, so that the
 "after" window ends at the first click.
 
-## Choosing the penalty and checking sensitivity, without calls
+## Checking sensitivity, without calls
 
 Drop all real call moments. In each set name one comparison moment the
 pretend call. Plant a response in the raw sensors of a random share of the
@@ -96,25 +100,25 @@ pretend calls, starting 0 to 3 s after time zero:
 - a change of **vigour** for 3 s, multiplying acceleration changes by 1.5, 2 or 3,
 - one extra **tail stroke**, a pitch cycle of 5 s and 3, 6 or 10°.
 
-Choose the penalty with the best mean detection on the seven development
-dates. Then report detection on all sets, for all, half or a quarter of the
-calls answered, with at least 100 simulated studies each. Check that the test
-raises a false alarm in about 5% of studies with nothing planted.
+Report how often the test detects each one at the 5% level when all, half or a
+quarter of the calls are answered, with 400 simulated studies each. Check that
+it raises a false alarm in about 5% of studies with nothing planted.
 **Reference responses** are a 30° turn and a doubled vigour, in half of calls.
 These numbers are committed before the real calls are scored.
 
 ## Decision
 
-- **Candidate response** if *p* ≤ .05, at least two thirds of the dates with
-  five or more cues score above 50%, *p* ≤ .05 still holds without the tag
-  with the most cues, and the score after the call exceeds the score before
-  it with a date-bootstrap 95% interval above zero.
+- **Candidate response** if *p* ≤ .05, the leading measure points the same way
+  on at least two thirds of the dates with five or more cues, *p* ≤ .05 still
+  holds without the tag with the most cues, and the leading measure is further
+  from 50% after the call than before it, with a date-bootstrap 95% interval
+  above zero.
 - **Retired** if *p* > .05 and both reference responses are detected in at
   least 80% of simulated studies.
 - **Inconclusive** otherwise.
 
-Also report, without a vote: codas after only 3 s of quiet, a fit on the seven
-development dates scored on the later ones, each date left out, and the
+Also report, without a vote: codas after only 3 s of quiet, the seven
+development dates and the later dates separately, each date left out, and the
 wearer's own codas as a comparison with a call that surely goes with
 behaviour. A second implementation written from this page checks the count.
 
@@ -123,3 +127,12 @@ behaviour. A second implementation written from this page checks the count.
 No answer about responses that start after eight seconds, about replies in
 sound, or about calls inside a dense exchange. A failure bounds responses in
 these 14 dates of off-Dominica recordings and in these measurements.
+
+## Changes before any movement was scored
+
+The first commit of this plan ranked moments with a ridge conditional logit
+fitted on other dates. We replaced it with the fixed rank score above before
+aligning any call with movement. By then we had only read the field names and
+value ranges of one file, 061a, which has no codas in the table. It asks the same question, needs no penalty or
+training split, and shows directly which measure leads. We also required an
+explicit non-wearer credit, which removes 133b as a listener.
