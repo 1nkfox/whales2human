@@ -92,3 +92,14 @@ only when the mark is ≥100 ms old. Rotate within sorted records
 using independent offsets including zero. The test statistic is
 the saving against Shared. Omission checks remove test rows
 without refitting. Report no-flag dates as ties in that contrast.
+
+## Development decision before later data
+
+768 predictions, 82 flags, 40 helped. Shared .13414149 became
+.13444851. With 114b instead, .13068293 became .13098723 across
+791. Retire the rule. Keep the two planned checks on separate
+dates to learn whether 061 alone explains the failure. No change
+to formula or eligibility. Also report an identity-free comparison
+between one mark of any rank and the first-mark flag, and the total
+number of cases in which the first-mark flag has A2 already marked
+by B2. These are diagnostics, never filters for scoring.
