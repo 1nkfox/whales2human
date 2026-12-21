@@ -1737,6 +1737,55 @@ time since shallow and peak depth alone and each with speed.
 Expect 12, 10, 10, 10, 8, 10, 12, 11, 12. Path shortfalls in ms are
 at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 
+## Interleaved starts
+
+[Result](../theories/failed/interleaved-start.md) · [Plan and decisions](interleaved-start-plan.md)
+· [Scorer](interleaved_start.py) · [Independent check](interleaved_check.py).
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. Download the following files with the paths
+and hashes in [inputs.sha256](inputs.sha256), [paired-opening.sha256](paired-opening.sha256)
+and [may-audio.sha256](may-audio.sha256) relative to D.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) S01/sperm-whale-dialogues.csv
+  and [S05](../SOURCES.md#s05-birth-encounter) S05/Haifa_annotations.csv.
+- [S04](../SOURCES.md#s04-may-recordings) 27 launch .xls files
+  in S04 and seven .flac files there, sw140a clips 2 and 15,
+  sw140b 11, 12, 13 and 25, sw143a 7.
+- [S62R](../SOURCES.md#s62r-remote-codas) 33 .xls files in Remote.
+  The first two runs only use S01 and [S19A](../SOURCES.md#s19a-retagged-deployment)
+  downloaded below.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.14.0
+"$P" -I experiments/interleaved_start.py "$D" > "$D/dev.log"
+"$P" -I experiments/interleaved_check.py "$D" "$D/dev.log"
+"$P" -I experiments/interleaved_start.py "$D" --later > "$D/all.log"
+grep -E '^(error (dev|later|May|CETI22|CETI23|birth) |rotation|oracle)' "$D/all.log"
+"$P" -I experiments/interleaved_check.py "$D" "$D/all.log" > "$D/check.log"
+grep -E '^(independent|changed|wave |blocks|slack)' "$D/check.log"
+"$P" -I experiments/interleaved_start.py "$D" --later --strict > "$D/strict.log"
+"$P" -I experiments/interleaved_check.py "$D" "$D/strict.log" --strict > "$D/check-strict.log"
+grep '^error birth ' "$D/strict.log"
+```
+
+Case rows give panel, date code, record, B and A lines, collision
+and copy flags, lead, wait, observed gap and seven forecasts in
+ms. Error rows give n, records, collision and copy counts, wins,
+losses, errors for Hold, Half, Copy, Reverse, Last, Pool and
+Shared, and saving over Hold. Rotation gives variable rows,
+n in nonsingletons, upper tail and errors on those nonsingletons
+for Hold, Half and median of other leads. Oracle prints the best
+weight, error and saving with hindsight. Independent rows give
+n and errors for Hold, Half, Last, halfway from Last and halfway
+from Hold toward an older A. Expect 68, 9 and 16 tagged cases,
+7, 21 and 230 anonymous. In May expect 13 rows moved and tails
+.002 and .708. Strict birth should retain 228.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
