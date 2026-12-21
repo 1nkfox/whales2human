@@ -114,7 +114,7 @@ def report_on(seq,t):
     return 0
 
 
-def inputs(b,t,i):
+def inputs(b,t,i,horizon=8*S):
     a = b.own
     age = t-a[i]
     assert S<=age<=8*S and i+1==after(a,t) and t+D<=b.stop
@@ -128,7 +128,7 @@ def inputs(b,t,i):
     clicks = [times(b.own_clicks,0,D),times(b.own_clicks,D,4*D),
               times(b.other_clicks,0,D),mid,int(mid>0)]
     def full(ot):
-        return tuple(feats+[times(ot,4*D,8*D),int(times(ot,0,D)>0)]+clicks+
+        return tuple(feats+[times(ot,4*D,horizon),int(times(ot,0,D)>0)]+clicks+
                      [int(times(ot,D,4*D)>0)])
     return Tick(t,int(i+1<len(a) and a[i+1]<=t+D),full(b.other),full(b.guess),
                 report_on(b.reports,t),report_on(b.proxy,t),int(times(b.other,6*D,9*D)>0))
