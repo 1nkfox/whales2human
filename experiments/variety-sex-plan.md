@@ -233,3 +233,13 @@ the historical rank and forecast using these two definitions as
 sensitivities on the same typed histories, retaining NOISE exclusions.
 The published categories may depend on corpus-wide clustering.
 No tuning or new claim of transfer.
+
+[Recode](https://github.com/Waland2/whales2human/commit/36817ab420fcc41bc1feacf43720c6a5283123bd)
+gave .268 → .333 for Fork using count alone on the outer dates.
+Splitting five-click openings gave .268 → .673. Historical ranks
+were 7/13 and 10/13, Brier .189008 and .154079. One remaining concern
+is using the catalogue's NOISE exclusion. Repeat the same split on
+**all** undisputed historical calls including those labels, keeping
+the 42 opportunities fixed, and on the tag rows that pass credit and
+matching even when untyped. This removes type labels from D entirely.
+The historical panel still conditions on the original eligibility.
