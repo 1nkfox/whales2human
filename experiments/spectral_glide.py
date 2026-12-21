@@ -248,6 +248,10 @@ def report(cases, label, rows=False):
         for c, v, f, e in zip(cases, y, pred, loss):
             print("case", c.a.row, c.b.row, c.a.tag, c.b.tag, int(c.overlap),
                   *[f"{u:.12f}" for u in (c.now[0][-1], v, *f, *e)])
+    # Post hoc sensitivity to extrapolation outside the range of a turn.
+    bounded = pred.clip(0, math.log1p(180))
+    print("bounded", label, "outside", *(pred != bounded).sum(0),
+          "errors", *averages(groups, (bounded-y[:, None])**2).mean(0))
     if label != "primary":
         return
     rng = np.random.default_rng(244)
@@ -263,6 +267,27 @@ def report(cases, label, rows=False):
     print("rotations at least as good", better, "/ 999")
 
 
+def windows(cases):
+    """Post hoc counts. Use a single local clock per pair, whichever tag called."""
+    separated = []
+    for x, y in PAIRS:
+        links = [(c.a if c.a.tag == x else c.b, c)
+                 for c in cases if c.a.tag in (x, y)]
+        links.sort(key=lambda t: t[0].end)
+        bouts = clicks = 0
+        previous = kept = -100 * SEC
+        for anchor, c in links:
+            clicks += len(anchor.gaps)+1
+            if anchor.end - previous > 30 * SEC:
+                bouts += 1
+            previous = anchor.end
+            if anchor.end - kept >= 6 * SEC:
+                separated.append(c)
+                kept = anchor.end
+        print("sample", x, len(links), "clicks", clicks, "bouts", bouts)
+    report(separated, "separated")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -273,6 +298,7 @@ def main():
         DIGESTS.setdefault(name, sha)
     cases = build(args.data, args.rows)
     report(cases, "primary", args.rows)
+    windows(cases)
     report(cases, "before")
     report([c for c in cases if not c.overlap], "no_overlap")
     for day in sorted({c.a.tag[:3] for c in cases}):
