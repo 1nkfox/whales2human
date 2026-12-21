@@ -56,6 +56,31 @@ def check_tags(root):
               [(*identify(data[[i, 1-i]]), win(data[i, :, 3, 0], roles[i])) for i in (1, 0)])
 
 
+def check_interior(f, anchor, gap):
+    """Remeasure the nearest local peaks and normalized waveform products."""
+    start = min(anchor)-60000
+    f.seek(4*start)
+    x = f.read(4*(max(anchor)+gap+2500-start))[:, :3]
+    b, a = butter(4, [4000, 20000], fs=200000, btype="band")
+    hits, corr, movement = [], [], []
+    for ch, t in enumerate(anchor):
+        y = lfilter(b, a, x[:, ch])
+        energy = np.convolve(y[::4]**2, np.ones(25), "same")
+        j = t-start+gap
+        radius = 0 if ch == 0 else 15
+        h = j-radius+np.argmax(energy[j-radius:j+radius+1])
+        assert np.max(energy[h-150:h+151]) == energy[h]
+        hits.append(int(h+start))
+        movement.append(int(np.argmax(energy[h-1250:h+1251])-1250))
+        u = 4*(t-start)
+        v = y[u-120:u+120]
+        w = np.lib.stride_tricks.sliding_window_view(y[4*h-200:4*h+200], 240)
+        corr.append(np.max(abs(w@v)/np.linalg.norm(v)/np.linalg.norm(w, axis=1)))
+    assert sorted(corr)[1] >= .70
+    print("earlier", anchor[0], hits, "correlation", np.round(corr, 4),
+          "movement to stronger peak (ms)", np.array(movement)/50)
+
+
 def check_row(f, r):
     marks = np.array(r["ticks"])
     assert np.diff(np.sort(marks), axis=1).min() >= 1200
@@ -88,6 +113,8 @@ def check_row(f, r):
     assert max(abs(last[1:]-last[0]-delays[:, 1, 3])) <= 150
     usable = gap > 12500 and np.all(last > marks[:, 3])
     assert usable == (r["status"] == "ok")
+    if usable and gap != r["alternative"]:
+        check_interior(f, marks[:, 7], r["alternative"])
     event = int(abs(gap-m) > m/10)
     return result, [(base+bump-event)**2 for bump in (0, .1*alarm)] if usable else None
 
