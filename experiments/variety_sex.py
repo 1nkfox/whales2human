@@ -194,14 +194,14 @@ def stability(calls):
         m, f = ([c.kind for c in rows if c.who == i] for i in ("6035", "6058"))
         return diversity(m) - diversity(f)
 
-    if young:
-        for rec, g in group(young, lambda c: c.rec).items():
-            rest = [c for c in young if c.rec != rec]
-            print("omit recording starting with", min(c.key for c in g), "M-F", gap(rest))
-            if min(Counter(c.who for c in g).get(i, 0) for i in ("6035", "6058")) >= 3:
-                diffs = {k.key: gap([c for c in g if c != k]) for k in g}
-                print("shared M-F", gap(g), "drop one", min(diffs.values()), max(diffs.values()),
-                      "nonpositive", [k for k, v in diffs.items() if v <= 0])
+    for rec, g in group(young, lambda c: c.rec).items():
+        rest = [c for c in young if c.rec != rec]
+        print("omit recording starting with", min(c.key for c in g), "M-F", gap(rest))
+        counts = Counter(c.who for c in g)
+        if min(counts["6035"], counts["6058"]) >= 3:
+            diffs = {k.key: gap([c for c in g if c != k]) for k in g}
+            print("shared M-F", gap(g), "drop one", min(diffs.values()), max(diffs.values()),
+                  "nonpositive", [k for k, v in diffs.items() if v <= 0])
 
 
 def rate(calls):
@@ -331,12 +331,17 @@ def audit(rows, calls):
         print("oracle without", day, scores(sub)[0], monotone(sub, weights(sub), False))
     print("equal turns", *map(fmean, zip(*(t.errors() for t in rows))))
     print("first per fragment", *scores([g[0] for g in group(rows, lambda t: t.fragment).values()]))
-    alt = []
-    for t in rows:
-        kinds = [c.other for c in calls if c.who == t.a.who and c.day < t.a.day and c.other]
-        assert len(kinds) >= 10
-        alt.append(replace(t, d=diversity(kinds)))
-    print("alternative types", *scores(alt))
+    for label, category in [("alternative types", lambda c: c.other),
+                            ("count", lambda c: len(c.gaps)+1 if c.kind else None),
+                            ("split five", lambda c: (len(c.gaps)+1, len(c.gaps) == 4 and c.quick)
+                             if c.kind else None)]:
+        alt = []
+        recoded = [replace(c, kind=category(c)) for c in calls]
+        for t in rows:
+            kinds = [c.kind for c in recoded if c.who == t.a.who and c.day < t.a.day and c.kind]
+            assert len(kinds) >= 10
+            alt.append(replace(t, d=diversity(kinds)))
+        print(label, rank(marker_scores(recoded)), *scores(alt))
     shifts = []
     for block in group(range(len(rows)), lambda i: (rows[i].b.day, rows[i].a.who)).values():
         losses = {}
@@ -400,7 +405,7 @@ def tags(d):
             for j in range(1, int(a["nClicks"])))
 
     for (day, i), label in roster.items():
-        reasons, kinds, strict = Counter(), [], []
+        reasons, kinds, strict, openings = Counter(), [], [], []
         for r in tagged:
             if (r["Date"][:2], r["IDN"]) != (day, i):
                 continue
@@ -420,6 +425,8 @@ def tags(d):
                 reasons["untyped"] += 1
             else:
                 kinds.append(r["CodaType"])
+                n = int(r["nClicks"])
+                openings.append((n, n == 5 and float(r["ICI1"]) <= .180))
                 t = float(s["TsTo"])
                 same = [o for o in dialogue[s["Tag"]] if abs(t-float(o["TsTo"])) <= .001 and match(r, o, 1)]
                 if (len(same) == 1 and same[0]["Whale"] == "1"
@@ -431,6 +438,9 @@ def tags(d):
         assert value is None or abs(value - dif/len(pairs)) < 1e-12
         print("tag", day, i, dict(reasons), "typed", len(kinds), dif, len(pairs), "D", value)
         print("strict", day, i, len(strict), diversity(strict) if len(strict) >= 10 else None)
+        if len(kinds) >= 10:
+            print("count and split five", day, i, diversity([n for n, _ in openings]),
+                  diversity(openings), "quick fives", openings.count((5, True)))
         if i == "5151":
             # Extreme completions put all missing calls in the largest type or each in a new one.
             n = reasons.total()
