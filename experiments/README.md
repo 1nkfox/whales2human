@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Can a better pairing help by click two?
+
+[T-804](../theories/failed/cue-timing.md) combines a monotone curve and one-to-one cue reassignment on [#88's cases](#third-click-forecast). With [S01](#start-with-one-file) and Python alone, run `python3 -IB experiments/cue-timing/clock_audit.py "$D"`. In all 3,003 candidate exchanges the later raw cue followed even the earlier answer. [Full replay and controls](cue-timing/README.md) show why a 2.953 ms saving with answers became a 3.308 ms loss on held dates.
