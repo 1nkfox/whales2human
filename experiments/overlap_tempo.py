@@ -864,7 +864,8 @@ def main():
     ncue = sum(c["cue"] for c in cases)
     print(f"\nRetained cases {len(cases)}: cue {ncue}, no annotated other-voice click in the 0.5 s "
           f"{len(cases) - ncue}; placebo {sum(c['plac'] for c in cases)}")
-    print("\nBy date and tag: cases, cue cases, mean y cue (% tempo), mean y no-cue (%)")
+    print("\nPercent convention: every % is 100 (e^x - 1) of a log quantity x (mean y or a Delta of mean y)")
+    print("\nBy date and tag: cases, cue cases, mean y cue (% tempo), mean y no-cue (%), Delta (%)")
     for d in sorted({c["date"] for c in cases}):
         for t in sorted({c["tag"] for c in cases if c["date"] == d}):
             sub = [c for c in cases if c["tag"] == t]
@@ -872,7 +873,8 @@ def main():
             b = [c["y"] for c in sub if not c["cue"]]
             fa = f"{pct(mean(a)):+7.2f}" if a else "     --"
             fb = f"{pct(mean(b)):+7.2f}" if b else "     --"
-            print(f"  {d} {t}  {len(sub):4d} {len(a):4d}  {fa}  {fb}")
+            fd = f"{pct(mean(a) - mean(b)):+7.2f}" if a and b else "     --"
+            print(f"  {d} {t}  {len(sub):4d} {len(a):4d}  {fa}  {fb}  {fd}")
     insid = sum(c["inside"] for c in cases if c["cue"])
     print(f"\nCue cases with another voice's click inside the target coda: {insid} of {ncue}")
 

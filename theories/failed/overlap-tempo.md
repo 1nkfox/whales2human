@@ -129,6 +129,15 @@ any tempo was computed (53ce0389).
 
 ## Result beside the comparison
 
+**Units.** y and Δ are natural-log ratios of mean gaps. Every percentage on
+this page is 100 × (e^x − 1) of such a log quantity x. That includes Δ, its
+bootstrap bounds, per-group means, the planted effects (ln 1.05 is +5%) and
+the detectable effects. For small values the two conventions agree to two
+decimals: Δ = +0.008986 is +0.90% either way. For larger values they differ.
+sw100b's cue mean is 0.1409, which is +15.13% here and would be +14.09% as
+100 × log. *Earlier version:* the convention was not stated. A reader could
+take Δ as 100 × log but the per-tag figures as e^x − 1.
+
 | | Value |
 | --- | --- |
 | Δ = mean y (cue) − mean y (no annotated click) | +0.008986 (+0.90%) |
@@ -151,10 +160,13 @@ the low end of the spread across seeds ([@siriusfreak](https://github.com/sirius
 review). The seed-stable upper bound is **+4.13%**. The post hoc rows do
 not change any gate, and the frozen values stay as the scored result.
 
-Per tag (mean tempo change, cue vs no annotated click): sw100b +15.13% vs
-+1.89% (13 cue cases), sw085a +2.66% vs +0.96% (33), sw061b +0.91% vs
-+0.74% (124), sw078a −1.72% vs +1.50% (18), sw106b −9.92% vs −1.33% (7).
-The full table by date and tag is printed by the scorer. *Earlier version:*
+Per tag (mean tempo change, cue vs no annotated click, then Δ):
+sw100b +15.13% vs +1.89%, Δ +12.99% (13 cue cases); sw085a +2.66% vs
++0.96%, Δ +1.69% (33); sw061b +0.91% vs +0.74%, Δ +0.17% (124); sw078a
+−1.72% vs +1.50%, Δ −3.18% (18); sw106b −9.92% vs −1.33%, Δ −8.71% (7).
+The full table by date and tag is printed by the scorer. Δ is a difference
+of mean log ratios. Its percentage is therefore not the difference of the
+two group percentages (sw100b: 15.13 − 1.89 = 13.24, but Δ = +12.99%). *Earlier version:*
 "The scatter is large and the signs disagree." A post hoc heterogeneity
 check ([below](#post-hoc-diagnostics-interior-clicks-baselines-and-tags))
 finds no more sign disagreement between tags than chance, so we no longer
