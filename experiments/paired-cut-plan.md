@@ -60,3 +60,28 @@ without choosing any forecast with those two channels. Keep
   dates outside 1995 and the same gain and robustness checks on
   confirmed paths. A failure there cannot settle the short cuts.
   Freeze detector details before scoring.
+
+## Detector fixed before scoring
+
+At the common file rate high-pass causally (4th-order Butterworth,
+2 kHz). Use energy in the last 20 samples. Keep maxima within ±8 ms
+above 25 times the median of the previous complete 50 ms block,
+ignoring first block and incomplete peak neighborhoods. For each
+channel-1 peak, candidates are other-channel peaks within ±25 ms.
+Compare 64 samples (40 before the energy peak) by absolute normalized
+dot product, refining by ±24 samples. Require ≥0.55 and a margin
+of ≥0.05 over any other peak. Use the actual peak times. A later
+reference peak cannot take back an earlier assignment.
+
+On each path take the immediately preceding link within 1 ms of
+the current lag. Apply interval bounds on channel 1. Require both
+interior margins on both channels and ≥5 ms between every A and B
+lag. Abstain on multiple qualifying A histories. Target the first
+subsequent B link within 1 ms of B2's lag. Require both target
+peaks after issue and at least 8 ms to the end of each cut.
+For the four-channel check require corresponding links from
+channel 1 to 3 and 4 for every mark with lag range ≤2 ms per
+train per extra channel and no shared peaks. No second contrast
+required in the extra views. Report raw and confirmed scores.
+Displaced controls shift only channel 2 timestamps. Use analogous
+checks on B alone for the no-train comparator.
