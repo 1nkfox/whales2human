@@ -73,3 +73,25 @@ separately from source. No threshold search or use of 091 for tuning.
 From the root run `python -I experiments/search-return/score.py DATA`
 with the pinned files outside the clone, then add `--later` for 091.
 Preserve decisions, counts and failures here or in the linked report.
+
+## Implementation decisions before scoring
+
+Grid from the first common 10 s tick through the last shared sensor
+tick after release buffers. Count two directions. The most recent
+return in the window supplies the locator. Both recordings must have
+recent positive marks. Use click times rounded to nanoseconds and
+sensor indices floored on each local clock. Use depth and absolute
+inclination of the mean axis at each 10 s endpoint, a single angle
+for the final 5 s, and five-second steps in every turn sum. Count
+prior returns by confirmation time. Compare errors without either
+current flag, with B's, then with both.
+
+Shift within the same directed pair and fixed 600 s block of issue
+times, including zero shifts, seed 496. Broaden the shared-run veto
+by 30 s each way as a diagnostic only (looks ahead). Compare turns
+over [u−20,u−10] and [t−10,t] by cue. Fit the best one-sided increase
+on the log scale with the original history forecasts held fixed.
+The planted check adds log(2) to flagged outcomes before refitting.
+For a detection check, count controls where omitting intervening
+marks in an otherwise regular run can create the flag while retaining
+the required recent clicks. This is a vulnerability check only.
