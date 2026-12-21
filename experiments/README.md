@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## One buzz start per marked minute
+
+[T-645](../theories/failed/minute-count.md) · [Plan and file hash](minute-count-plan.md).
+Place [Wensveen et al.'s supplementary file](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
+at `S160W/Supplementary_data.Rdata` under an external directory D.
+See [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S164F](../SOURCES.md#s164f-double-deployments) for credits and terms.
+
+```sh
+python3 -I experiments/minute_count.py "$D"
+python3 -I experiments/minute_count_check.py "$D"
+```
+
+Tested with Python 3.14, NumPy 2.5.5, pandas 3.1.2 and rdata
+1.1.0. Both scripts check SHA-256 before reading. rdata may warn
+about POSIXct and POSIXt and return numeric seconds. Both check
+clock spacing. Each grid line gives the deployment and shift
+of B in tenths of seconds, then exclusions and conflicts by tag.
+Expect `all 166 369 364 383 14 19 6 8` on 250 and
+`all 230 230 230 230 0 0 0 0` on 248 at recorded times.
+Columns give groups, positive A and B bins, minimum starts,
+minimum repeated A and B bins, then individually forced A and B bins.
+Add `--details` to print every group, the ordered row locators,
+one minimum placement (checker gives its size) and forced rows.
+Count ones in the placement for the number of starts. No manual
+choices. Keep source files and detailed outputs local.
