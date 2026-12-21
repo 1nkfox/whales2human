@@ -29,6 +29,7 @@ def motion(events, when):
     for r in events:
         by_path[r["trajectory_id"]].append(r)
     found = {}
+    audits = {round: [], int: []}
     for m in table("dswp/trajectory_index.csv"):
         assert float(m["sampling_rate_hz"]) == 25
         with np.load(checked("dswp/" + m["file"]), allow_pickle=False) as archive:
@@ -36,13 +37,26 @@ def motion(events, when):
         assert len(z) == int(m["n_samples"]) and np.isfinite(z).all()
         for r in by_path[m["trajectory_id"]]:
             assert all(m[k] == r[k] for k in ("individual_id", "deployment_id", "dive_id"))
-            i, j = int(float(r["buzz_start_s"]) * 25), int(when(r) * 25)
+            onset, end = float(r["buzz_start_s"]), float(r["buzz_end_s"])
+            for f, rows in audits.items():
+                indices = [f(t * 25) for t in (onset - 10, onset, end)]
+                if min(indices) >= 0 and max(indices) + 250 <= len(z):
+                    a, b, c = (slope(z[x:x+250]) for x in indices)
+                    rows.append((a, b, c, float(r["pre_buzz_vertical_velocity_m_s"]),
+                                 float(r["post_buzz_vertical_velocity_m_s"])))
+            i, j = int(onset * 25), int(when(r) * 25)
             if i < 255 or j + 256 > len(z):
                 continue
             a, b, c = (slope(w) for w in (z[i-255:i-5], z[j-55:j-5], z[j+6:j+256]))
             if min(abs(a), abs(c)) > 1e-10:
                 found[r["event_id"]] = (a, b, int(a * c < 0))
     print("future windows", len(found), "unavailable", len(events) - len(found))
+    for f, rows in audits.items():
+        a, b, c, pre, post = np.asarray(rows).T
+        print("anchor", f.__name__, len(a), "windows")
+        for label, v, ref in (("before", a, pre), ("onset", b, post), ("end", c, post)):
+            print(label, "same sign", sum(v*ref > 0), "MAE m/s", abs(v-ref).mean())
+        print("disagree", sum(b*c < 0), "end matches", sum((b*c < 0) & (c*post > 0)))
     return found
 
 
@@ -145,6 +159,12 @@ def score(name, rows, train=None, *, penalty=.01, primary=False, predictions=Non
     return p
 
 
+def split_motion(rows, p):
+    same = np.array([r.extra[1] for r in rows])
+    for name, take in (("steady", same), ("other", ~same)):
+        score(name, [r for i, r in enumerate(rows) if take[i]], predictions=p[:, take])
+
+
 def shift(rows, ix, offset):
     prior = np.array([rows[i].extra[0] for i in ix])
     return prior - np.roll(prior, offset)
@@ -183,7 +203,7 @@ def cases(events, mode, paths=None):
         else:
             if key not in paths:
                 continue
-            _, recent, y = paths[key]
+            pre, recent, y = paths[key]
             z.extend([recent, abs(recent)])
         if mode == "history":
             z.extend(previous[:3] + previous[4:6] + previous[7:])
@@ -194,7 +214,8 @@ def cases(events, mode, paths=None):
             if mode == "triple_lag2":
                 previous = older
         cue = previous[6] if mode in ("prior", "ols_prior") else x[6] - previous[6]
-        yield Case(r.get("individual_id", tag), tag, dive, k, key, y, z, cue, (previous[6],))
+        yield Case(r.get("individual_id", tag), tag, dive, k, key, y, z, cue,
+                   (previous[6], pre * recent > 0 if paths is not None else None))
 
 
 def main():
@@ -208,7 +229,12 @@ def main():
     score("dswp_labels", list(cases(d, "transfer")))
     if not args.tables_only:
         paths = motion(d, lambda r: float(r["buzz_end_s"]))
-        score("dswp_future", list(cases(d, "transfer", paths)))
+        rows = list(cases(d, "transfer", paths))
+        p = score("dswp_future", rows)
+        split_motion(rows, p)
+        for r in rows:
+            r.context = r.context[:-2]
+        score("no_recent", rows)
 
 
 if __name__ == "__main__":
