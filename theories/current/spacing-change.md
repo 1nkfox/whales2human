@@ -72,6 +72,21 @@ from 2.76 to 5.27 when B changed by 10.92.
   only the first scored trial per label gave 3.498 vs 3.263. Equal
   label weights within dates saved 0.147. Labels can split encounters.
 
+## Does prior movement account for the gain?
+
+The primary comparison omitted movement. In a [post hoc check](../../experiments/spacing-change-audit.md#movement-comparison-after-publication)
+we added earlier pressure, pitch and their five-second changes to both
+forecasts using Jacobs et al. [S06 v2](../../SOURCES.md#s06-depth-and-posture).
+Five 106a decisions (cue lines 3216, 3229, 3231, 3233 and 3235) fell
+after the tag release cutoff. Treat their original role 1 labels as
+particularly uncertain. The frozen analysis retains them.
+
+On the same 62 covered returns the cue reduced error from 3.2041 to
+3.0449 without motion and from 3.2042 to 3.0567 with motion. Adjusted
+gains in table order, skipping April 24, were +0.522, −0.022, +0.114,
++0.238, +0.160 and −0.126. The average saving of 0.148 still fell
+short. Tag movement is a proxy conditional on correct wearer assignment.
+
 ## What remains uncertain?
 
 One view per date leaves 2,491 of 3,030 annotated calls, 13,973 clicks

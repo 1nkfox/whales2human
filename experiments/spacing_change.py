@@ -158,9 +158,56 @@ def summary(errors, keep=lambda t: True):
             *[mean(col) for col in zip(*values)]]
 
 
+def movement_check(path, folder, trials):
+    import numpy as np
+    from scipy.io import loadmat
+
+    release = {"061b": 26830, "078a": 35600, "085a": 34260,
+               "106a": 30655, "114b": 23390, "119a": 33470}
+    manifest = Path(__file__).with_name("inputs.sha256")
+    hashes = {name: digest for digest, name in (line.split() for line in manifest.read_text().splitlines())}
+    with path.open(encoding="utf-8-sig") as source:
+        onsets = {i: ticks(r["TsTo"]) for i, r in enumerate(csv.DictReader(source), 2)
+                  if r["REC"][2:6] in TAGS}
+    covered, adjusted = [], []
+    for tag in sorted({t.tag for t in trials}):
+        year = 14 if tag.startswith("1") else 15
+        name = f"S06/sw{year}_{tag}prh10.mat"
+        file = folder / name
+        if hashlib.sha256(file.read_bytes()).hexdigest() != hashes[name]:
+            raise ValueError(name)
+        data = loadmat(file, squeeze_me=True, variable_names=["fs", "p", "pitch"])
+        if data["fs"] != 10:
+            raise ValueError("Expected 10 Hz")
+        values = np.column_stack((data["p"], data["pitch"]))
+        if tag in release:
+            values = values[:10 * (release[tag] - 30)]
+        for t in trials:
+            if t.tag != tag:
+                continue
+            i = (onsets[t.lines[2]] - S) // (S // 10)
+            if i < 54 or i >= len(values):
+                continue
+            windows = np.stack((values[i-4:i+1], values[i-54:i-49]))
+            if not np.isfinite(windows).all():
+                continue
+            (p, pitch), (old_p, old_pitch) = np.median(windows, axis=1).tolist()
+            motion = (p/100, pitch, (p-old_p)/5, pitch-old_pitch)
+            covered.append(t)
+            adjusted.append(replace(t, features=t.features + motion))
+    print("covered without motion", summary(score(covered)))
+    errors = score(adjusted, True)
+    print("covered with motion", summary(errors))
+    for tag, rows in errors.items():
+        print(tag, summary({tag: rows}))
+
+
 def main():
     trials = select(Path(sys.argv[1]))
     print("tag oldA priorB A B delay change target baseline forecast gain")
+    if len(sys.argv) == 3:
+        movement_check(Path(sys.argv[1]), Path(sys.argv[2]), trials)
+        return
     errors = score(trials, True)
     print("subset n dates zero baseline forecast gain")
     for tag, rows in sorted(errors.items()):
