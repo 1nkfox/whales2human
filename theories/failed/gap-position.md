@@ -26,18 +26,21 @@ codas, keep one fixed tag per date (2,491 marks). T-271 flags 90
 wearer marks across all views with matching length and every gap
 under 2 ms apart across tags. This retrospective assignment screen
 uses the archive, so the unscreened replay below checks sensitivity.
-The screen never supplies a predictor. Use T-271 suspected release times
+Comparing feature vectors with and without this screen found no changes
+on the 75 common triples. The screen can mask an older disputed call
+in principle. Use T-271 suspected release times
 without a margin where available.
 
 Within a recording, take a role 2 coda A after a role 1 wearer coda
 P. Of 1,033 A marks, 790 lacked the required immediately preceding,
 finished P within 20 s start to start. Another 137 had competing starts
-or ties by 500 ms after A ended, six failed release or credit checks.
+or ties by 500 ms after A ended, five reached release flags
+and one had disputed P credit.
 No additional short or near-copy exclusions. Issue 100 forecasts then,
 before inspecting later starts. Take the first wearer mark B even if
 another role intervenes. In 24 cases none was marked within 10 s of
-issue, one failed the ambiguity screen and none failed length or copy
-checks. Keep all 75 usable returns in 30 REC segments across seven
+issue, one had a tied start and none failed
+release, credit, length or copy checks. Keep all 75 usable returns in 30 REC segments across seven
 dates, with 207 distinct P/A/B rows and 1,106 annotated clicks. The
 same B can become a later P. Missing marks tell us nothing about silence.
 
@@ -85,6 +88,25 @@ still behind repeating (.078042) and shifting (.078532).
   (.101357 vs .103120) but lost to context (.100425).
 - Removing the cross-tag dispute filter (76), .103626 rose to .104659.
 
+## Post hoc movement audit
+
+The [original plan](https://github.com/Oyshoboy/whales2human/commit/6b4d10acbbe0f45684f65176fc193f973a9da9da)
+omitted wearer movement. After the negative result we
+[committed an audit](https://github.com/Oyshoboy/whales2human/commit/0ea94864)
+before fitting movement controls. Jacobs et al.'s [S06](../../SOURCES.md#s06-depth-and-posture)
+covered all 75. We used depth and pitch one second before A and changes
+from six seconds before A, each endpoint a trailing five-sample median
+on the 10 Hz file clock. This assumes aligned clocks. The earliest
+scored B started 629 ms after A ended, 129 ms after issue at the tag.
+
+With movement, context scored .111198 and adding A scored .112638
+(date bootstrap saving interval [−.003110, −.000105]). Repetition
+scored .083173 and shift .113482. Without the dispute screen all 76
+had coverage and error rose from .110689 to .112360. These are
+sensitivity checks on the original dates.
+
+## Decision
+
 The plan's minimum of 50 on five dates was met. This rejects the
 specified improvement. A small effect elsewhere remains possible.
 Role 2 and the wearer are attributed separately by the annotations,
@@ -92,7 +114,7 @@ independent of this match, but local role 2 can pool animals. We
 cannot verify echoes, direct arrival, tag attachment or caller identity
 from a table. Decimal timing retains printed precision only. The half
 second guard assumes annotated boundaries and cannot establish travel
-time, hearing or when B prepared a call. Repertoire, movement and
+time, hearing or when B prepared a call. Repertoire, unmeasured movement and
 unmarked activity remain plausible confounds. The next test needs
 new localized pairs with continuous coverage, online boundaries and
 movement history. No listener or translation check changes.

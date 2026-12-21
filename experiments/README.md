@@ -4246,3 +4246,21 @@ position, forecasts and squared losses in repeat, context, cue, shifted
 order. Date means .083173, .103099, .103997, .105793 precede unscreened
 and reduced refits. The second script reconstructs consecutive wearer
 pairs with rational times and checks every triple and position.
+
+For the post hoc movement audit use [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+and SciPy (tested with 1.18.0). Reuse the ZIP from [prior motion](#prior-motion-and-click-order)
+or download it as below. This analysis uses 090a. The script checks
+[SHA-256](inputs.sha256) before loading any sensor file.
+
+```sh
+mkdir -p "$D/S06"
+test -f "$D/S06-v2.zip" || curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for tag in sw14_106a sw14_114b sw14_119a sw15_061b sw15_078a sw15_085a sw15_090a
+do
+    unzip -jn "$D/S06-v2.zip" "*/${tag}prh10.mat" -d "$D/S06"
+done
+python3 -I experiments/gap_position_motion.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect 75/75 covered, .111198 context and .112638 with A. Without
+the dispute filter expect 76/76 covered, .110689 and .112360.
