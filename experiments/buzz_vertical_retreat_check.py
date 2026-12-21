@@ -50,7 +50,7 @@ def windows(tags, groups):
                                          marks[2], math.fsum(marks)))
                     key = (group, caller, recipient, cue.row, bb[3].row)
                     yield key, features, (int(cue.mark), int(retreat >= 10)), (
-                        bb[4].row, lag, sign, abs(gap), approach, prior, retreat)
+                        bb[4].row, decision, lag, sign, abs(gap), approach, prior, retreat)
 
 
 def probabilities(train, weight, outcomes, test):
@@ -97,7 +97,7 @@ def main():
         r = lookup.pop(key)
         if (mark, outcome) != (int(r["mark"]), int(r["retreat"])):
             raise ValueError(f"Cue or outcome differs at {key}")
-        fields = ("followup_row", "lag_s", "side", "gap_m", "a_approach_m",
+        fields = ("followup_row", "tick", "lag_s", "side", "gap_m", "a_approach_m",
                   "b_prior_m", "b_retreat_m")
         if max(abs(x - float(r[f])) for x, f in zip(locators, fields)) > 1e-8:
             raise ValueError(f"Depth or time differs at {key}")

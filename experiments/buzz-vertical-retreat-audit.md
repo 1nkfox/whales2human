@@ -123,3 +123,8 @@ Compare classifications on the intersection. No pooling into a new
 sample. These estimates cannot establish continuous motion. Check
 classification stability over both clock shifts and the higher cutoff,
 and report loss on the subset as a descriptive comparison only.
+
+After inspecting these checks, tabulate the overlap with the original
+mixed timing strata. Bound the saving after exclusion of early motion
+if any subset of the 43 unknown windows could still qualify. These are
+post hoc coverage diagnostics on the same scores.

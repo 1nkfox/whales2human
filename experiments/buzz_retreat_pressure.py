@@ -12,12 +12,14 @@ import pymupdf
 
 
 SHA256 = "2cfbbfaf3ab2542139d7bcd93977c110463ae1442be606290e8c674a20178c19"
-# One-based PDF page numbers. Each first labelled tick falls on the first
-# UTC day of its tag except for the two baseline details of 244a (Sep 2).
+# One-based PDF page numbers. The date offset refers to the first
+# labelled tick, relative to the tag's first UTC day in S160W.
 WHOLE = {"241a": 182, "241b": 195, "244a": 218, "245a": 230,
          "255b": 298, "255c": 311, "259b": 331}
-DETAIL = {"241a": [184], "241b": [197], "244a": [220, 222], "245a": [232],
-          "255b": [300], "255c": [313], "259b": [333, 335]}
+DETAIL = {"241a": [184, 187, 190, 193], "241b": [197, 200, 203, 206],
+          "244a": [220, 222, 225, 228], "245a": [232, 235, 238],
+          "255b": [300, 303], "255c": [313, 316], "259b": [333, 335]}
+DAY_OFFSET = {193: 1, 206: 1, 220: 1, 222: 1, 225: 1, 228: 2, 238: 1}
 
 
 def axis(coords, ticks, values, tolerance):
@@ -79,7 +81,7 @@ def panels(doc, tags, pairs, pages):
     for name, numbers in pages.items():
         other, = [b for pair in pairs.values() if name in pair for b in pair if b != name]
         for number in numbers:
-            day = tags[name][0].tick // 864000 + int(number in (220, 222))
+            day = tags[name][0].tick // 864000 + DAY_OFFSET.get(number, 0)
             plot = extract(doc, number, day * 86400)
             ok, actual = validate(plot, tags[name])
             ambiguous, decoy = validate(plot, tags[other])
@@ -90,13 +92,15 @@ def panels(doc, tags, pairs, pages):
     return out
 
 
-def movement(plots, row, shift=0):
+def movement(plots, row, shift=0, dense=True):
     t = int(row["tick"]) / 10 + shift
     for times, depths in plots.get(row["recipient"], []):
         if not times[0] <= t - 15 < t <= times[-1]:
             continue
         i, j = np.searchsorted(times, [t - 15, t], side="right") - 1
-        if max(t - 15 - times[i], t - times[j], *np.diff(times[i:j+1])) <= 6.1:
+        if max(t - 15 - times[i], t - times[j]) > 6.1:
+            continue
+        if not dense or np.max(np.diff(times[i:j+1])) <= 6.1:
             return int(row["side"]) * (depths[j] - depths[i])
     return np.nan
 
@@ -137,19 +141,31 @@ def main():
     with pymupdf.open(source) as doc:
         whole = panels(doc, tags, model["LATE"], {k: [v] for k, v in WHOLE.items()})
         detail = panels(doc, tags, model["LATE"], DETAIL)
-    observed = np.array([movement(whole, r) for r in rows])
-    zoom = np.array([movement(detail, r) for r in rows])
-    both = np.isfinite(observed) & np.isfinite(zoom)
-    agree = (observed >= 3) == (zoom >= 3)
-    print(f"detail coverage {np.isfinite(zoom).sum()}, same flag {sum(agree & both)}/{sum(both)}")
-    for row, move, enlarged, mismatch in zip(rows, observed, zoom, both & ~agree):
+    for label, plots, dense in [("whole", whole, True), ("detail", detail, True),
+                                ("whole endpoints", whole, False)]:
+        checks = []
+        for shift, threshold in [(0, 3), (-3, 3), (3, 3), (0, 5)]:
+            values = np.array([movement(plots, r, shift, dense) for r in rows])
+            print(f"{label} shift {shift}, threshold {threshold}, covered "
+                  f"{np.isfinite(values).sum()}, retreats/cases (start, zero)")
+            if np.isfinite(values).any():
+                summarize(rows, values, threshold)
+            checks.append(np.where(np.isnan(values), -1, values >= threshold))
+            if shift == 0 and threshold == 3:
+                if label == "detail":
+                    zoom = values
+                elif label == "whole endpoints":
+                    net = values
+        common = np.all(np.array(checks) >= 0, axis=0)
+        print(f"stable classification {sum(common & (np.ptp(checks, axis=0) == 0))}/{sum(common)}")
+    both = np.isfinite(net) & np.isfinite(zoom)
+    agree = (net >= 3) == (zoom >= 3)
+    print(f"detail vs whole endpoints, same flag {sum(agree & both)}/{sum(both)}")
+    for row, enlarged, move, mismatch in zip(rows, zoom, net, both & ~agree):
         if row["retreat"] == "1" or mismatch:
             print(f"{row['caller']} {row['cue_row']} mark {row['mark']} -> "
                   f"{row['recipient']} {row['decision_row']} retreat {row['retreat']} "
-                  f"prior plotted change {move:+.2f}, detail {enlarged:+.2f}")
-    for shift, threshold in [(0, 3), (-3, 3), (3, 3), (0, 5)]:
-        print(f"shift {shift}, threshold {threshold}, retreats/cases (start, zero)")
-        summarize(rows, np.array([movement(whole, r, shift) for r in rows]), threshold)
+                  f"detail {enlarged:+.2f}, whole endpoints {move:+.2f}")
 
 
 if __name__ == "__main__":
