@@ -189,3 +189,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#244](https://github.com/DenisSergeevitch/whales2human/pull/244). No discovery changed. A [caller's coda vowel](theories/failed/vowel-move.md) did not improve the forecast of another tagged whale's next 10 s depth change on four dates (−0.0202 m², 2/4 dates, shuffle p = 0.368, after a past-only sensor-index correction; earlier version −0.0226 m², p = 0.404). Where the listener descended more after category a, it was already descending before the coda ended.*
 
 *Reviewed 2026-12-21 by @gulldan in [#81](https://github.com/DenisSergeevitch/whales2human/pull/81). No discovery changed. The [two-tag check](theories/current/two-tag-order.md) had one conditional April example and no reliable forecast gain. The [May replay](theories/current/two-tag-order.md#replay-on-20-may-2018) had no qualifying pair.*
+
+*Reviewed 2026-12-20 in [#230](https://github.com/DenisSergeevitch/whales2human/pull/230). No discovery changed. Both [three-click forecasts](theories/failed/approach-three.md) missed the development target and lost on both May dates.*
