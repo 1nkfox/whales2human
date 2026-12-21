@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Gap timing and opening labels
 
-For [T02](../theories/current/burst-timing.md), the [replay](burst-timing.md)
+For [T02](../theories/failed/burst-timing.md), the [replay](burst-timing.md)
 tests whether a pause can reproduce an annotated opening flag. On the
 seven later S19A dates, expect no changed cue flags among 4,235
 forecasts, but 15 changes in the longer history. On May 20 expect

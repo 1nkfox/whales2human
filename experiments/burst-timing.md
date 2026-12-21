@@ -1,6 +1,6 @@
 # Replacing marked openings by gaps in pooled clicks
 
-[T02 question](../theories/current/burst-timing.md) ·
+[T02 · Retired prediction](../theories/failed/burst-timing.md) ·
 [Initial plan](burst-timing-plan.md) · [Correction](burst-history.md) ·
 [Additional checks](burst-checks.md)
 
@@ -31,6 +31,7 @@ output directory outside the clone for the fitted weights.
 python3.13 -I -B experiments/burst_proof.py --test
 python3.13 -I -B experiments/burst_proof.py "$D"
 python3.13 -I -B experiments/burst_input.py "$D"
+python3.13 -I -B experiments/burst_labels.py "$D"
 python3.13 -I -B experiments/burst_clocks.py --test
 python3.13 -I -B experiments/burst_clocks.py "$D"
 python3.13 -I -B experiments/burst_fit.py --test
@@ -39,8 +40,8 @@ python3.13 -I -B experiments/burst_phases.py "$D" "$OUT/scores.jsonl"
 python3.13 -I -B experiments/burst_stress.py "$D" "$OUT/scores.jsonl"
 ```
 
-Expect three test messages. The six data commands in order produce
-11, 35, 36, 128, 15 and 69 JSON lines. In the score file use the
+Expect three test messages. The seven data commands in order produce
+11, 35, 10, 36, 128, 15 and 69 JSON lines. In the score file use the
 `primary` mode and `primary_mean` average for equal dates. The
 `later` score row pools clocks. In the phase output `later` averages
 dates at each offset. All numbers below can be recomputed locally.
@@ -48,7 +49,9 @@ dates at each offset. All numbers below can be recomputed locally.
 ## What changes in the forecast?
 
 Follow [#794 at b4bf618d](https://github.com/DenisSergeevitch/whales2human/blob/b4bf618d20cfc22e0d63b97ac3d2ccfb04ea0859/experiments/marked_grid.py#L170-L212)
-for the timing comparison. Use the same seven earlier tags and seven
+for the timing comparison. This open, unmerged proposal by @weals-theater
+is the comparison being audited. The replay implements the forecast
+independently and requires no files from that branch. Use the same seven earlier tags and seven
 later tags as in the plan. Whole dates stay together. The later panel
 contains 483 annotated rows with 2,715 retained click times. All 198
 wearer rows stay in the timeline, 152 generate positive clocks.
@@ -69,6 +72,10 @@ biological replication. The same animal may appear across dates.
   means no listed return in (t,t+.2], with no inference of silence.
   Keep all 16,789 training forecasts with 675 positives, including
   terminal waits. See [eligibility and counts](burst_clocks.py).
+* Keep training marks and openings through each tag's stop minus
+  30 s inclusive. The complete forecast window must fit before or at
+  that boundary. Going to the stop instead gives 1,540 openings with
+  the same 265 errors and optimal range in the [label check](burst_labels.py).
 * Train a common gap cutoff by minimizing missed plus extra nonwearer
   openings at identical mark times. The first mark opens. Simultaneous
   marks can create only one opening. Count errors with multiplicity.
@@ -90,6 +97,41 @@ biological replication. The same animal may appear across dates.
   opening rule. The cutoff itself used training labels. Neither
   version recognizes raw clicks or determines which whale made them.
 
+## Why close agreement is expected
+
+The assigned opening is the first click of an annotated coda row.
+We pool the clicks **from those same rows**, retaining selection and
+role labels. Across the 14 primary tags before the training cutoff is
+applied, only 12 of 8,579 within-row gaps in 1,856 nonwearer calls reach
+.608928 s. With the cutoff, 12 of 8,308 do. On the seven later tags,
+266 of 278 openings with an observed preceding click follow a pooled
+gap at least that long. The first click on each of seven tags qualifies
+automatically. Only 2 of 1,336 other clicks qualify. The two median
+finite gaps are 3.943 and .089 s, counting three ties as zero.
+
+The exact threshold has little importance here. From 530,000 through
+800,000 µs inclusive, stepping by 1 µs, training errors range from
+265 to 273. Minimizing on the later panel itself would give 12 errors
+at 625,992–773,383 µs. That post hoc comparison was never used to set
+the forecast. The much wider range below concerns cue agreement at
+eligible forecast times, not agreement on all openings. These checks
+follow [@siriusfreak’s review](https://github.com/DenisSergeevitch/whales2human/pull/879#pullrequestreview-6442814606).
+
+| Later tag | Cued starts | Assigned gain | All three replaced |
+|---|---:|---:|---:|
+| 091a | 12 | .803 | .803 |
+| 097a | 2 | 1.707 | 1.707 |
+| 100a | 1 | .456 | .456 |
+| 103a | 1 | .317 | .280 |
+| 115b | 0 | .289 | .289 |
+| 133a | 0 | −.162 | −.162 |
+| 134a | 6 | 4.509 | 4.509 |
+
+Of 22 cued starts, 18 come from 091a and 134a. The latter supplies
+about 57% of the equal-date assigned gain. All gains below and above
+use nats per 1,000 forecasts. They concern these annotated inputs.
+No new audio was classified.
+
 ## Nominal results
 
 Positive gain means lower binary log loss, in nats per 1,000 forecasts.
@@ -100,7 +142,7 @@ compare against the matching gap baseline, frozen or refitted.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Seven later dates, equal weight | 4,235 | 152 | 1.131 | 1.131 | 1.126 | 1.128 | 1.478 |
 | Same clocks, pooled | 4,235 | 152 | .787 | .787 | .776 | .781 | 1.161 |
-| Alternate recorders, equal dates | 4,889 | 173 | .970 | .970 | .965 | .967 | 1.109 |
+| Alternate recorders, equal dates | 4,889 | 173 | .970 | .970 | .965 | .967 | 1.110 |
 | May 20 | 2,648 | 107 | 1.892 | 2.202 | 2.191 | 2.152 | 2.414 |
 | May 23 | 2,125 | 69 | −.247 | −.247 | −.247 | −.247 | −.386 |
 
@@ -113,13 +155,17 @@ The earlier flag shifted back a second gives +.762 on the original
 later panel. Dropping all nonwearer opening bands loses 1.102 against
 the assigned baseline. Different history terms can change the forecast.
 
+At the mark level on May 20 the gap rule misses 8 of 128 openings,
+and on May 23 it misses 0 of 43. It adds none on either date.
 May 20 has 206 assigned flags with 28 hits. The gap rule keeps 194
 flags with all 28 hits. There are 192 full input changes with ten
 hits. Removing sw140b clip 25 leaves gains of 1.884 assigned and
 1.884 swapped. On May 23 both frozen versions keep 91 flags with
 nine hits. Omitting sw143a clip 7 changes both gains to +.120.
 These are sensitivities. The .2 absolute agreement limit **failed**
-on May 20 and the original May 23 loss persists. Adding the two
+on May 20 because the substitute scored better by .298 (.310 for
+the cue alone). Four openings in a single clip do not separate the
+explanations. The original May 23 loss persists. Adding the two
 excluded clips leaves 12 and zero cue switches, respectively.
 
 Requiring a third click plus .1 s with the original slope reproduces
