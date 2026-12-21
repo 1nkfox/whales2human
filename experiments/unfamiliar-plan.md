@@ -284,3 +284,30 @@ Retrospective diagnostic, **no** inference about true familiarity.
   ≤.05 upper rotation tail and positive gain omitting each date,
   ≥3 dates varying within receiver and ≥3 dates with both outcomes.
   If support fails, report the scores descriptively and stop.
+
+## After 96974094 · what accounts for the apparent improvement?
+
+The wearer was next on 9/28 pulse matches and 4/32 misses. Within
+each receiver with both signs the proportions ran the other way.
+The .00874 improvement disappears without 1 April. The within-block
+tail was 86/176. The earlier catalog audit implies that the two
+callers on 1 April were both absent, so their matches must be
+misleading. I checked named endpoint coverage. S58B confirms the
+wearer role on all 13 positives but has an empty name for three
+on 119a. Of the 60 next starts, 46 have a paired view.
+
+Post hoc diagnostic, no new performance claim.
+
+- For every accepted match, check the nearest name against the
+  other tag's linked caller. Count wearer-next outcomes after
+  correct, false and no matches. Remove that caller before
+  matching, holding everything else fixed, and compare the errors
+  again. This deliberately uses the source answer to construct
+  a control. It cannot serve as an operational forecast.
+- Restrict to next starts with two linked views. Confirm positive
+  labels are wearer-marked in S58B. Also report the number of
+  starts reused as later cues. This is a check on linked
+  annotations, not an independent ground truth.
+- Record what happens to pooled and within-receiver proportions
+  on stricter links. Independently reconstruct the links, filters,
+  vote and held-date predictions, including a different fit method.
