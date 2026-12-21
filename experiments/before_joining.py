@@ -197,6 +197,58 @@ def breakdown(groups, refs, valid, wear, days, mode):
                   float(obs-exp-max(local.values())), float(obs-exp-min(local.values())))
 
 
+def disjoint_panel(groups, refs, valid, wear, days, clean):
+    """Every alternative is observed through the same wait and outside this span."""
+    omitted, totals, sizes = Counter(), defaultdict(list), defaultdict(list)
+    for tag, intervals in groups.items():
+        on = sorted(w.start for w in valid[tag])
+        pool = [(v, band(v.a, refs[tag])) for v in intervals]
+        if clean:
+            pool = [(v, p) for v, p in pool if p != "?" and v.wait > SEC and v.a.usable >= 2
+                    and all(w.start > v.a.end or v.a.start > w.end for w in wear[tag])]
+        for e, p in pool:
+            if not e.b:
+                continue
+            alternatives = [[], [], []]
+            for v, q in pool:
+                t = v.a.end + e.wait
+                if v.wait < e.wait or (t >= e.a.start and v.a.start <= e.b.start):
+                    continue
+                exposed = bisect_right(on, t) > bisect_right(on, t-SEC)
+                alternatives[0].append(exposed)
+                if v.a.voice == e.a.voice:
+                    alternatives[1].append(exposed)
+                    if p == q:
+                        alternatives[2].append(exposed)
+            if not alternatives[2]:
+                omitted[p, bool(e.cues)] += 1
+                continue
+            rates = tuple(F(sum(z), len(z)) for z in alternatives)
+            for k in ("all", p):
+                totals[k].append((days[tag], bool(e.cues), *rates))
+                sizes[k].append(len(alternatives[2]))
+    print("disjoint clean", clean, "omitted by prior and cue", sorted(omitted.items()))
+    for k, rows in sorted(totals.items()):
+        values = list(zip(*rows))
+        o = sum(values[1])
+        print(k, "n, observed, tag, voice, prior", len(rows), o,
+              *(round(float(sum(x)), 6) for x in values[2:]))
+        print("strict donors min, median, max", min(sizes[k]), median(sizes[k]), max(sizes[k]))
+        if k in ("F", "N"):
+            contrib = defaultdict(lambda: [0, 0])
+            for d, z, tag_rate, _, prior_rate in rows:
+                contrib[d][0] += z-tag_rate
+                contrib[d][1] += z-prior_rate
+            print("date excess tag and prior",
+                  [(d, *(round(float(x), 5) for x in contrib[d])) for d in sorted(contrib)])
+            for label, xs in zip(("prior", "reduction"),
+                                 ([y for x, y in contrib.values()],
+                                  [x-y for x, y in contrib.values()])):
+                omitted_date = [sum(xs)-z for z in xs]
+                print(label, "sum, omission range", float(sum(xs)),
+                      float(min(omitted_date)), float(max(omitted_date)))
+
+
 def eligible(events, wear, valid, refs, mode):
     states, why = {}, Counter()
     for e in events:
@@ -410,6 +462,8 @@ def main():
         states = eligible(events, wear, valid, refs, mode)
         score(states, match(states, mode == "disjoint"), days, mode == "primary")
     coverage(events, tags, days)
+    for clean in (False, True):
+        disjoint_panel(groups, refs, valid, wear, days, clean)
 
 
 if __name__ == "__main__":

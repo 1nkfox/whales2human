@@ -157,7 +157,8 @@ def main(root, phase):
                 continue
             group, = places
             results = []
-            print("group, cue, return, band", group, cue.row, b.row, band)
+            print("group, cue, return, band, onset lag (ms)", group, cue.row, b.row, band,
+                  float(F(b.start-cue.start, MS)))
             for both, extra in ((0, 0), (-30, 0), (30, 0), (0, -3600), (0, 3600)):
                 u = delays(pcm[group], marks[cue.row], both)
                 v = delays(pcm[group], marks[b.row], both+extra)
