@@ -4229,3 +4229,30 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Rounding peaks in May audio
+
+[T-972 plan](sound-grid-plan.md) · [Alternative trains](sound-grid-extra-plan.md) · [Results](../theories/current/sound-grid.md)
+
+Put the 27 first-sheet workbooks and same-stem mono FLACs under
+D/S04 from [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings)
+per the [worksheet](inputs.sha256) and [waveform](may-audio.sha256)
+manifests. Use original bytes, outside Git. Tested on Python 3.14,
+NumPy 2.5.5, SciPy 1.18.1, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/sound_grid.py "$D" --details
+python3 -IB experiments/sound_grid_check.py "$D"
+```
+
+Expect 491 energy-linked calls, no native later repeats and 20 after
+rounding intervals. Selection lines give frames, energy and step peak
+counts, input rows, short, duplicate, competing, edge and available
+counts. Modes 0 and 1 refer to energy and step. Picked and links lines
+give available, at marks, −17 ms and +17 ms. Label and file counts
+follow native, gap and average click rounding. Case rows list every
+positive on any reading (file, row counting header, flags and fraction).
+Omit ranges exclude one contributing file in turn for each rate change.
+Retained rows before and after clipping follow the extra plan. The
+second command repeats the full scan and checks it by direct local
+search and alternate offset calculations. No third-party data written.
