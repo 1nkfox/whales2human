@@ -1038,3 +1038,81 @@ places without changing the tolerances. This is an arithmetic check
 on shared source data. The test misses edited, isolated or variably
 padded crops and incompatible clocks. We still need the original
 streams and clock references or a source manifest for 31 March.
+
+## Which dates fit consecutive clip lengths?
+
+**Of 46 clips whose individual lengths fit 31 March 2015, 43 follow
+catalogue sequences from other dates.** One more shares over a second
+of stereo sound with a file in a sequence dated 4 March 2010. Two
+remain unresolved. None of the three outside those sequences matches
+a coda from the nine disputed overlaps by this length rule.
+
+The [plan](https://github.com/weals-theater/whales2human/commit/553ab2a3b2597260591ff27d70587cf08e22155c)
+extends the previous 24-file check to all 1,501
+[Paradise et al. S07 clips](../../SOURCES.md#s07-wham-clips), including
+isolated files. Use [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues)
+DominicaCodas.csv, retaining 8,710 of 8,719 entries over 97 dates.
+Exclude nine single clicks. Require each WAV to last one second plus
+the listed duration, allowing two frames at its native rate. Look for
+at least five consecutive file numbers matching consecutive catalogue
+numbers on one date at one rate. File order need not be chronological.
+
+| WAV rate | Files | Unique sequence fit | Outside runs |
+|---|---:|---:|---:|
+| 44.1 kHz | 394 | 376 | 18 |
+| 48 kHz | 846 | 755 | 91 |
+| 96 kHz | 42 | 40 | 2 |
+| 120 kHz | 219 | 198 | 21 |
+
+There were 43 forward runs covering 1,369 files over 27 catalogue
+dates, no ambiguous sequences and no reversed runs. Using just the
+four flanking lengths, every one of 1,197 predicted middle lengths
+passed. Overlapping windows share evidence. Both 2 March controls
+fit as expected, 1258 and 1260 at entries 4985 and 4987. No sequence
+points to 31 March. Files 493 and 494 still fit 12 February 2010.
+The [apparent start matches](#searching-by-two-relative-offsets)
+632 and 698 both fit 4 March 2010, and 1143 and 1183 both fit
+11 February 2010.
+
+The 605 eligible entries for 31 March gave 52 individual length
+matches across 46 files. Among the 36 coda numbers in the nine
+overlaps seen from both tags, four fitted an individual length.
+Files 119, 255, 708 and 862 all follow other dates. The three
+remaining files below each have one isolated March fit, with lines
+in [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment).
+
+| Clip | S01 number | S19A line | Direct stereo check at 48 kHz |
+|---|---:|---|---|
+| 1492 | 7132 | 2186, sw090a | Shares 53,561 frames with 625 and 81,398 with 1452 |
+| 1494 | 7345 | 2404, sw090b | Shares 82,982 frames with 1461, also outside runs |
+| 1499 | 7066 | 2128, sw090a | No shared segment passed |
+
+### A different catalogue and a waveform check
+
+The [second plan](https://github.com/weals-theater/whales2human/commit/ee38eeeb1752eb34cf9f3e7d6429a8fa7370f8ba)
+followed those three lengths. Use consecutive worksheet rows and
+summed intervals from [Vachon et al. S28V](../../SOURCES.md#s28v-caribbean-repertoires)
+FULL. There were 18,052 usable rows on 153 dates. Eleven had too
+few clicks or incomplete positive gaps. All 1,260 unique placements
+from 41 forward runs agree on dates with S01, including 493 and 494
+at lines 4836 and 4837. There are no reverse runs or additional
+placements. None of the three files above belongs to a run. File
+1499 fits only line 9169 by length, but even a unique length can
+mislead. File 1492 has only **one** individual length match in S01,
+yet shares exact stereo sound with 625, inside a 178-file run for
+4 March 2010.
+
+Among 321 non-singleton [T02 waveform groups](../../experiments/recipient/clips.py),
+all 287 with multiple S01 placements agree internally on dates. For
+FULL all 276 testable groups agree. We checked each direct link in
+the table by searching both clip prefixes across all compatible
+files and verifying every shared frame over at least 50 ms. File
+1452 has no ordered placement either. No date passed through it.
+
+The [replay](../../experiments/README.md#which-dates-fit-consecutive-clip-lengths)
+tests the cutting list. The catalogues reuse observations, and a
+wrong waveform could be cut to exactly the intended lengths. Earlier
+power and timing failures stand. Reordering, missing rows or different
+cuts could hide recordings. No date, caller or encounter is newly
+authenticated. The original stereo streams and clock references
+for sw090a and sw090b are still needed.

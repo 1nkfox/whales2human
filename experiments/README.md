@@ -4559,3 +4559,33 @@ and swapped lines give tag, table lines, files, Hz and signed start
 and actual end errors (µs). Lead lines give tag, table lines,
 files, component, Hz and mean total padding in seconds. Expect
 68 sw061b and zero sw090a and sw090b leads at both tolerances.
+
+## Which dates fit consecutive clip lengths?
+
+[Order plan](quietjoin-order-plan.md) · [Follow-up plan](quietjoin-outside-plan.md)
+· [Results](../theories/current/quietjoin.md#which-dates-fit-consecutive-clip-lengths)
+
+Use the Python environment and C, A, W paths from [competing crop
+placements](#competing-crop-placements), plus V from [the FULL
+workbook check](#which-clips-share-a-recording). Both commands check
+input digests. Run from the repository root.
+
+```sh
+python3 -IB experiments/quietjoin_order.py "$C" "$A" "$W"
+python3 -IB experiments/quietjoin_outside.py "$C" "$A" "$W" "$V"
+```
+
+Run lines give direction, first and last file, corresponding catalogue
+numbers or worksheet lines, date, Hz and count. Expect 43 forward S01
+runs, 1,369 placements and 1,197 correct centre predictions. Range
+queries on exact fractions are checked by integer frame arithmetic.
+A second calculation groups matches by common offset and tests the
+four flanks without consulting the centre length. The union of its
+completed five-file windows must equal the maximal-run placements.
+
+For FULL expect 41 forward runs and 1,260 placements. Neither search
+has a reverse run. Of 321 shared waveform groups, expect no date
+contradictions in 287 testable with S01 and 276 with FULL. The direct
+checks print the partner, its signed start offset in frames and
+shared frame count. Expect two direct links for 1492, one for 1494
+and none for 1499.
