@@ -19,8 +19,10 @@ Take the largest such value, or zero if there was no recovery. For
 example, a drop of 10 clicks per second followed by a rise of 6 scores 6.
 
 At the marked start of whale B's buzz, forecast this size in its first
-eight complete half-second bins. In the test cases these began 10–410 ms
-after onset. The forecaster knows a buzz is starting. An analyst might
+eight complete half-second bins. We skip the initial partial bin.
+In the test cases the first full bin began 0.01–0.41 s after the marked
+start. The eight bins cover four seconds and **end 4.01–4.41 s after
+the marked start**. The forecaster knows a buzz is starting. An analyst might
 need later clicks to identify that start. No current B rate enters the
 forecast. We predict an acoustic action during a marked pursuit. We
 cannot tell if B will hunt or if B already changed course.
@@ -134,6 +136,43 @@ all three openings left 50 and 106 cases. Direct error was 1.756 vs
   within four seconds of onset. Context, planned and direct errors
   were 45.629, 69.951 and 44.507 on July 1 and 9.600, 22.907 and
   10.127 on July 5. This is a sensitivity check on the same outcomes.
+
+## Could the cue have arrived in time?
+
+The original 185 forecasts stand. In a separate check suggested by
+[@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/440#issuecomment-7899422409),
+we compared two deadlines. The cue needs the end of A's eighth full
+bin. Some context measurements need the end of A's whole buzz. In
+each case we measured the time left until B's marked start.
+
+All 185 pairs had [S299R](../../SOURCES.md#s299r-regular-search-trains)
+positions for both wearers at their respective buzz starts. We matched
+by tag and exact start to the millisecond. We divided the horizontal
+great-circle distance on a sphere of radius 6,371 km by an assumed
+1.50 km/s. We omitted cases with less time than this estimate, separately
+for each deadline. We kept each forecast fixed and recomputed mean
+squared error in Hz² with equal weight per recipient.
+
+| Last information needed from A | July | Omitted | Kept | Context | Planned | Toward A |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eighth bin | 1 | 0 | 71 | 45.757 | 79.724 | 44.755 |
+| Eighth bin | 5 | 2 | 112 | 14.572 | 31.851 | 15.498 |
+| Whole buzz | 1 | 1 | 70 | 46.426 | 80.720 | 45.387 |
+| Whole buzz | 5 | 6 | 108 | 14.499 | 31.835 | 15.433 |
+
+The planned rule still increased error in every comparison. For
+`sw17_186b_242` → `sw17_186a_178`, the eighth bin left 37.39 s
+against an estimated 44.45 s. For `sw17_186b_247` → `sw17_186a_184`
+it left 41.69 s against 45.24 s. Both still fell short at 1.55 km/s.
+At 1.40 km/s one more July 5 case fell short for the eighth bin.
+The whole-buzz counts stayed the same at both speeds.
+
+These [modeled positions](https://github.com/DenisSergeevitch/whales2human/pull/401#issuecomment-7896272000)
+can depend on later observations. They entered only this check after
+scoring. We did not interpolate A's position to either endpoint or
+measure the sound path. The estimates cannot establish arrival, a missed
+cue or hearing. A separate calculation using elapsed times, unit vectors
+and the saved original errors reproduced the exclusions and scores.
 
 ## Coverage, timing and correction
 

@@ -4254,3 +4254,19 @@ lists every primary exclusion or the B, P and A keys, A lead and B bin
 offset in ms, observed recovery, cue, forecasts and squared errors.
 Search for `case sw17_182a_27` and `direct drop b` to check the
 influential pursuit.
+
+For the optional [arrival check](../theories/failed/buzz-rebound.md#could-the-cue-have-arrived-in-time),
+keep the same ZIP and download the pinned [S299R](../SOURCES.md#s299r-regular-search-trains)
+CSV. The script checks its hash. It stops if either start lacks a
+unique position. It prints no coordinates.
+
+```sh
+curl -fLsS 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$D/positions.csv"
+python3 -I experiments/buzz_rebound.py "$D/feed.zip" --test --s299r "$D/positions.csv"
+```
+
+Expect 71 and 114 position pairs. B's eighth full bin ends 4.01–4.41 s
+after onset. At 1.50 km/s, the eighth-bin check omits 0 and 2 cases.
+July 5 context and planned errors are 14.572143 and 31.850780 Hz².
+The whole-buzz check omits 1 and 6. The script also prints counts at
+1.40 and 1.55 km/s. The original scores remain in the output.

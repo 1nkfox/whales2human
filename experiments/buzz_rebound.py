@@ -344,12 +344,70 @@ def influence(rows):
     print("no zero toward A", direct_errors(positive)[0])
 
 
+def read_positions(path):
+    """Match S299R buzz starts on the same millisecond clock as S101B."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (
+            "6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d"):
+        raise ValueError("Expected S299R Supplement_data.csv at e454459")
+    positions = defaultdict(set)
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            tag = r["ind"]
+            if tag not in START or not tag.startswith("sw17") or r["label"] != "BUZZ":
+                continue
+            t = START[tag]*1000 + round(float(r["sfromtot"])*1000)
+            point = tuple(math.radians(number(r[k])) for k in ("Lat_whale", "Lon_whale"))
+            if all(map(math.isfinite, point)):
+                positions[tag, t].add(point)
+    return positions
+
+
+def arrival_check(rows, positions, day):
+    """Rescore fixed forecasts. Never use modeled positions to predict."""
+    def point(mark):
+        matches = positions[mark.tag, mark.start]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous S299R position for {mark.key}")
+        return next(iter(matches))
+
+    distances = []
+    for r in rows:
+        lat1, lon1 = point(r.case.a)
+        lat2, lon2 = point(r.case.b)
+        h = (math.sin((lat1-lat2)/2)**2
+             + math.cos(lat1)*math.cos(lat2)*math.sin((lon1-lon2)/2)**2)
+        distances.append(2*6371*math.asin(math.sqrt(h)))
+    offsets = [r.case.b.offset for r in rows]
+    print(day, "matched pairs", len(distances), "B eighth bin ends ms",
+          4000+min(offsets), 4000+max(offsets))
+    for endpoint in ("eighth", "whole"):
+        for speed in (1.40, 1.50, 1.55):
+            keep = []
+            for r, km in zip(rows, distances):
+                a, b = r.case.a, r.case.b
+                end = a.start+a.offset+4000 if endpoint == "eighth" else a.end
+                lead = (b.start-end)/1000
+                if lead >= km/speed:
+                    keep.append(r)
+                elif speed == 1.50:
+                    print("omit", endpoint, a.key, b.key, "lead and travel s",
+                          f"{lead:.3f}", f"{km/speed:.3f}")
+            print(day, endpoint, speed, "omitted", len(rows)-len(keep))
+            if speed == 1.50:
+                report("arrival sensitivity", keep)
+                print("toward A", direct_errors(keep)[0])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--test", action="store_true")
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--s299r", type=Path, help="Optional S299R CSV for the timing check")
     args = parser.parse_args()
+    if args.s299r and not args.test:
+        parser.error("--s299r requires --test")
+    positions = read_positions(args.s299r) if args.s299r else None
     if hashlib.sha256(args.archive.read_bytes()).hexdigest() != SHA:
         parser.error("Expected S101B Data Sheet 1")
     for day in WINDOW:
@@ -364,6 +422,8 @@ def main():
         checks(rows, marks)
         bound(rows)
         if day != "199":
+            if positions is not None:
+                arrival_check(rows, positions, day)
             rotations(rows)
             drops = [bound([r for r in rows if r.case.a.key != k], False)
                      for k in sorted({r.case.a.key for r in rows})]
