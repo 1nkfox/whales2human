@@ -56,3 +56,12 @@ Check every assignment is declining in aggregate at 8 by summing
 maximum slopes. Report the range of observed joins and excesses over
 expected across assignments too. These are measurement sensitivities,
 not new predictions. No new cues or cutoffs.
+
+## Freeze before the later panel
+
+The unaltered development marks gave a fitted multiplier of
+**1.48267422** (+0.00544464 nats). Apply the unrounded value.
+It is estimated on development data and cannot replace the planned
+factor of two. On development, even choosing both the timing and
+multiplier after scoring gives at most 0.005746 at 15 ms and
+0.006294 at 30 ms.

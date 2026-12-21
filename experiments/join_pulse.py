@@ -145,13 +145,16 @@ def score(group, starts, moved=(), mode="past", cases=None):
     return total
 
 
-def extreme(group, starts, width):
+def assignments(group, width):
     ids = [b.line for b in group if b.distance <= width * MS]
     if len(ids) > 16:
         raise ValueError("Use the plan's termwise bound for a larger panel")
-    choices = (set(itertools.compress(ids, bits))
-               for bits in itertools.product((0, 1), repeat=len(ids)))
-    values = [(score(group, starts, move), sorted(move)) for move in choices]
+    for bits in itertools.product((0, 1), repeat=len(ids)):
+        yield set(itertools.compress(ids, bits))
+
+
+def extreme(group, starts, width):
+    values = [(score(group, starts, move), sorted(move)) for move in assignments(group, width)]
     return min(values), max(values)
 
 def analyze(tag, rows, unsafe, rng, show):
@@ -230,10 +233,77 @@ def report(tags, calls, unsafe, show):
         print(k, "bootstrap 95%", round(boot[249], 7), round(boot[9749], 7))
 
 
+def calibration(tags, calls, unsafe, beta=None):
+    """After development only. Try a lighter multiplier, keeping doubling primary."""
+    import numpy as np
+
+    def scenarios(group, starts, width):
+        for moved in assignments(group, width):
+            cases = []
+            score(group, starts, moved, cases=cases)
+            yield sum(y for _, y, *_ in cases), np.array([h/k for _, _, h, k, _ in cases])
+
+    def gain(b, y, p):
+        return b*y - np.log1p(np.expm1(np.asarray(b)[..., None]) * p).sum(axis=-1)
+
+    def slope(b, y, p):
+        return y - (p / (p + (1-p)*math.exp(-b))).sum()
+
+    panels = {}
+    for tag in tags:
+        panel = blocks([r for r in calls if r.tag == tag], unsafe, Counter())
+        groups = [(v, a) for _, _, a, vs in panel for v in vs]
+        if groups:
+            panels[tag] = groups
+    data = {tag: [next(scenarios(v, a, 0)) for v, a in groups]
+            for tag, groups in panels.items()}
+
+    def by_date(fn, b):
+        return [sum(fn(b, y, p) for y, p in rows) / sum(len(p) for y, p in rows)
+                for rows in data.values()]
+
+    if beta is None:
+        left, right = 0., 8.
+        for _ in range(55):
+            mid = (left + right)/2
+            if fmean(by_date(slope, mid)) > 0:
+                left = mid
+            else:
+                right = mid
+        beta = left
+    gains = by_date(gain, beta)
+    print("Multiplier", round(math.exp(beta), 8), "mean gain", round(fmean(gains), 8),
+          dict(zip(panels, map(float, np.round(gains, 8)))))
+    for width in (15, 30):
+        grid = np.linspace(0, 8, 4001)
+        best, tail = np.zeros_like(grid), 0.
+        for tag, groups in panels.items():
+            weight = 1 / (len(panels) * sum(len(v) for v, _ in groups))
+            limits = np.zeros((2, 2))
+            for v, a in groups:
+                choices = list(scenarios(v, a, width))
+                counts = np.array([(y, y-p.sum()) for y, p in choices])
+                limits += [counts.min(axis=0), counts.max(axis=0)]
+                if tags == DEV:
+                    curves = (gain(grid, y, p) for y, p in choices)
+                    # Use one free start assignment per group but a common multiplier.
+                    best += weight * np.maximum.reduce(list(curves))
+                    tail += weight * max(slope(8, y, p) for y, p in choices)
+            print(tag, width, "O and O-E min/max", limits.round(5).tolist())
+        if tags == DEV:
+            if tail >= 0:
+                raise ValueError("Need a larger upper endpoint")
+            print(width, "best grid multiplier", round(math.exp(grid[best.argmax()]), 6),
+                  "gain", round(best.max(), 9), "plus at most", .002**2/32,
+                  "slope at 8 at most", round(tail, 6))
+    return beta
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--calibrate", action="store_true", help="post hoc sensitivity (NumPy)")
     parser.add_argument("--panel", choices=("dev", "later", "both"), default="both")
     args = parser.parse_args()
     calls, unsafe = inventory(read(args.root))
@@ -242,3 +312,7 @@ if __name__ == "__main__":
         report(DEV, calls, unsafe, args.cases)
     if args.panel != "dev":
         report(LATER, calls, unsafe, args.cases)
+    if args.calibrate:
+        fitted = calibration(DEV, calls, unsafe)
+        if args.panel != "dev":
+            calibration(LATER, calls, unsafe, fitted)
