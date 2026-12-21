@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-507 Norwegian shared runs
+
+[Result and derivation](../theories/failed/shared-span.md) ·
+[matching plan and control correction](shared-span-plan.md) ·
+[full-series plan and exclusions](shared-band-plan.md).
+Use the `clall.txt` link under Related Files in
+[Marques's supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69).
+Keep it outside the repository in directory `D`. The scripts
+check [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+by SHA-256. Check the corrected 241 and 248 centers against
+[S164F](../SOURCES.md#s164f-double-deployments) Table 3.8.
+No manual selection. Tested in a fresh Python 3.14.6 environment.
+
+```sh
+python3 -m pip install numpy==2.5.5
+python3 -I experiments/shared_span.py D/clall.txt
+python3 -I experiments/shared_band.py D/clall.txt
+```
+
+[Matching](shared_span.py) prints both the original abstention
+(6594 s, no control runs) and the corrected comparison (6586 s,
+995 control runs). Expect 86 runs on 241 and 1674.50 m at 10 ppm.
+Add `--details` for all filtered-list ranks and lags.
+[Feasibility](shared_band.py) checks a constructed emitter switch
+and 512 comparisons with exhaustive signs. Add `--details` to
+print feasible clock corrections. At 50 ppm expect 1318.57 m,
+one of 3655 two-run deletions and one of 86 sliding hours giving
+933.47 m. Twelve matching gaps give 975.68 m. The printed pass
+for the full series precedes the failed two-run challenge.
