@@ -65,3 +65,31 @@ It is estimated on development data and cannot replace the planned
 factor of two. On development, even choosing both the timing and
 multiplier after scoring gives at most 0.005746 at 15 ms and
 0.006294 at 30 ms.
+
+## After the later scores and the two template tests
+
+[7e49e1b](https://github.com/Waland2/whales2human/commit/7e49e1b3)
+gave +0.039356 for doubling and +0.024750 for the development fit
+on the separate seven dates. [a4701f5](https://github.com/Waland2/whales2human/commit/a4701f5f)
+favored A at 43 and abstained at 141 (0/10 mixtures detected).
+Two limits warrant retrospective checks. No new forecasting rule.
+
+1. Could even the *whole* B call have A's pulse signature? As a source
+   sensitivity, rebuild comparisons on surviving pauses only. For each
+   call use the median of at least three positive IPI1–40 values other
+   than 65535, on the [#403](../theories/failed/size-reply.md) grids.
+   Require ≥10 safe A medians on that tag and B's return median more
+   than 0.10 ms from their median, following #548's band. Then require
+   its previous call also be far and both B medians within 0.05 ms,
+   following [#176](../theories/current/alternating-voices.md). Report
+   lost support against the same five-date and 40-change floors. These
+   checks use future marks, and cannot prove identity.
+2. A strong A pulse can conceal B. Can we predict channel 2 from
+   channel 1 as on other A pulses? In the same windows, fit a complex
+   gain per Fourier bin on A alone (Hann, ridge 0.001 times the maximum
+   summed channel-1 power). Compare residual RMS at B1 with the range
+   on held-out A pulses. Test sensitivity by adding the B exemplars to
+   each held-out A at −0.2, 0 and +0.2 ms, zero padding, at full
+   and half amplitude. Count mixtures above the largest A-only error.
+   This checks masking in these snippets, with no claim that excess
+   energy identifies its source. Keep the original abstention.
