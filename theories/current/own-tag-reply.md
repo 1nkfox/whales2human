@@ -84,6 +84,14 @@ The maintainer asked the plan's owner, before scoring, to leave both copies of d
 - **Single tag, comparison 2, 0.25–2 s:** 7 against 5.32 (1.32).
 - **Missed marks:** 3 of 5 overlapped against 27 of 32 not overlapped. The difference is 0.24, but its interval is withheld (56 undefined draws). The first implementation prints "masking not shown" and the second "undetermined".
 
+### Related evidence from review
+
+@abarsegov checked the run with his own code (his numbers, not recomputed here):
+
+- **sw133a has no clock in either source** ([comment](https://github.com/DenisSergeevitch/whales2human/pull/979#issuecomment-7920654214)). `TagOnTime` is blank on all 52 sw133a rows in the original `Shane_Annotations.xlsx` and in S19A, and the two May 12 S06 files hold no absolute time. He found no documented basis to put sw133a/b through the ±60 s gate.
+- **Resolving double credits does not rescue a second development date** ([comment](https://github.com/DenisSergeevitch/whales2human/pull/979#issuecomment-7922394572), [results](https://github.com/abarsegov/whales2human/blob/0f09c6c2342ac3ff98caef574a0f20b236a9ac8a/experiments/credited-calls-results.md)). On 31 March 2015, with the one-hour clock adjustment, all 6,561 ways to give each of eight conflicting calls to A, B or neither give at most seven anchors (ten needed). On 29 April 2014, corrections of up to three credits reach at most seven.
+- **The F04 O/E depends on the six disputed credits.** Giving each to exactly one wearer (64 assignments) spans O/E 0.893–1.059 with the published instrument, and 0.871–1.087 when anchors, clocks and travel are rebuilt each time. O stays 9 across all 4,096 patterns that also allow neither or both.
+
 ## Checks
 
 - **Order of work.**
