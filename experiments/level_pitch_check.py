@@ -78,14 +78,18 @@ def check(root, report):
                    for value, j in [(h, 9), (q, 10), (y, 12)]), (a, b)
         r, s, z = predict(b, a)
         e, f = abs(h-y), abs(q-y)
-        by_day[records[a][0][:3]].append((e, f, max(e-f, abs(r-z)-abs(s-z))))
+        # Right derivative of |h-y| - |(1-k)h-y| on cued rows.
+        slope = (h if h > y else -h) if q != h else 0
+        reverse = (r if r > z else -r) if s != r else 0
+        by_day[records[a][0][:3]].append((e, f, max(e-f, abs(r-z)-abs(s-z)),
+                                         slope, max(slope, reverse)))
     assert by_day
     result = []
     for day, rows in by_day.items():
         scores = list(map(mean, zip(*rows)))
         print(day, len(rows), *scores)
         result.append(scores)
-    print("history updated best-role-gain", *map(mean, zip(*result)))
+    print("history updated best-role-gain slope best-role-slope", *map(mean, zip(*result)))
 
 
 if __name__ == "__main__":
