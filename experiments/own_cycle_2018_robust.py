@@ -1,10 +1,11 @@
-"""Usage: python3 -I experiments/own_cycle_2018_robust.py DATA_DIR [--gate | --test]
+"""Usage: python3 -I experiments/own_cycle_2018_robust.py DATA_DIR [--gate | --test | --posthoc]
 
 Do faint codas or the wearer's previous gap explain the 2018 own-cycle residual (T-888)?
 See own-cycle-2018-robust-plan.md. DATA_DIR holds S04/*.xls and S04/*.flac, t465/own_cycle.py from
 #465 at 82356744, and t738/own_cycle_2018.py from #738 at b9d73c0a with inputs.sha256 and
 sensor-shape.sha256 beside it. Both code files are checked by SHA-256 and imported unchanged.
-Requires NumPy, SciPy, soundfile and xlrd. Nothing is written.
+Requires NumPy, SciPy, soundfile and xlrd. Nothing is written. --posthoc (added after scoring, following
+review, not in the plan) scores the primary dataset under each of the four strata, to attribute Arm B's shift.
 """
 
 import argparse
@@ -227,7 +228,7 @@ def score(m, oc, name, d, ivs, local):
     return dict(reading=reading, O=O, D=D, rs=rs)
 
 
-def run(m, oc, data, gate_only):
+def run(m, oc, data, gate_only, posthoc=False):
     rows, sample, clip_of = m.worksheets(oc, data / "S04")
     flagged = oc.flag_duplicates(rows, m.DATES)
     entries = Path(__file__).with_name("may-audio.sha256").read_text().split()
@@ -317,6 +318,15 @@ def run(m, oc, data, gate_only):
                           for k in range(4)))
     if gate_only:
         return
+    if posthoc:
+        print("== POST HOC (added after scoring, following review; not in the plan): primary dataset, four strata")
+        lv = strata["primary"]
+        score(m, oc, "strata tag (the primary)", base, base["ivs"], False)
+        score(m, oc, "strata tag x previous-gap level", base, [dict(v, cl=x) for v, x in zip(base["ivs"], lv)], True)
+        score(m, oc, "strata tag x activity cluster", base, base["ivs"], True)
+        score(m, oc, "strata tag x activity cluster x previous-gap level (Arm B)", base,
+              [dict(v, cl=(v["cl"], x)) for v, x in zip(base["ivs"], lv)], True)
+        return
 
     print("== validated faint codas: recording, first pick (s), clicks, span (s), level / T_w")
     for g in sorted(validated, key=lambda g: (g["tag"], g["clip"], g["idx"][0])):
@@ -389,11 +399,12 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--gate", action="store_true")
     mode.add_argument("--test", action="store_true")
+    mode.add_argument("--posthoc", action="store_true")
     args = parser.parse_args()
     if args.test:
         return self_test()
     m, oc = load(args.data_dir)
-    run(m, oc, args.data_dir, args.gate)
+    run(m, oc, args.data_dir, args.gate, args.posthoc)
 
 
 if __name__ == "__main__":

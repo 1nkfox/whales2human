@@ -4248,6 +4248,7 @@ P="$D/robust-env/bin/python"
 "$P" -I experiments/own_cycle_2018_robust.py --test
 "$P" -I experiments/own_cycle_2018_robust.py "$D" --gate
 "$P" -I experiments/own_cycle_2018_robust.py "$D"
+"$P" -I experiments/own_cycle_2018_robust.py "$D" --posthoc
 "$P" -I experiments/own_cycle_2018_robust_check.py --test
 "$P" -I experiments/own_cycle_2018_robust_check.py "$D" --gate
 "$P" -I experiments/own_cycle_2018_robust_check.py "$D"
@@ -4257,5 +4258,6 @@ If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (
 
 - **`--gate`.** Expect 3,376 picks, 551 unmarked picks and 42 groups: 3 loud and 39 faint, 0 echoes and 8 validated. It also prints 215 of 241 annotated other-voice codas coda-like and 1 an echo, previous-gap cuts of 3.100333 and 4.334194 s, and Arm A at 244 intervals, 234 events and E_rot 57.679359.
 - **Scored run.** The primary reproduces T-738 (HR 0.676369). Arm A gives O 32, E_own 40.633420 and HR 0.676390 (clip jackknife 0.434752 to 1.052331), with p_lower 0.0080. Arm B gives HR 0.590942 (0.331687 to 1.052836) with p_lower 0.0060, and A + B gives HR 0.589107. Every verdict is "supported (waiting)", and the last line reads "OVERALL: the 2018 residual survives both explanations". The scored run also lists the 8 validated faint codas with their times.
+- **`--posthoc`** (added after scoring, following review; not in the plan). Fits the primary dataset under strata tag, tag × previous-gap level, tag × activity cluster and tag × cluster × level: HR 0.676369, 0.726383, 0.565838 and 0.590942, with 220, 176, 141 and 81 starts keeping a cue contrast. It takes about 1 min. Output in [the checks file](own-cycle-2018-robust-checks.md#post-hoc-strata-verbatim).
 
-The recount prints the same numbers. No manual steps.
+The recount prints the same numbers for the frozen modes; it has no post hoc mode. No manual steps.
