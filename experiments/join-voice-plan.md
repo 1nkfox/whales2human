@@ -36,3 +36,28 @@ This guard uses no return pulse or target selection beyond #548's
 original exclusions. Recompute the counts from scratch independently.
 No significance claim, independent replication or test of a hazard
 coefficient. Same files, units and limits as in the first plan.
+
+## Disjoint alternatives on common support
+
+Additional guard after seeing the third pool (275 vs 195.86,
+144 singletons) and clean origins (near 27 vs 19.52, far 45 vs
+45.84). Smaller risk sets can move the expectation toward the
+observation mechanically, since it counts itself. A row can
+also be the end of one transition and the start of the next.
+Check this before interpreting any apparent attenuation.
+
+Keep the same events and exposure rules. At each wait u remove
+from each risk set the event's own interval and any other interval
+whose closed span from prior onset through E + u intersects that
+of the event on that tag. Hold the events fixed to those with at
+least one remaining same-voice same-prior alternative. Include
+constant exposure sets. Compare tag, voice and voice-plus-prior
+expectations after these exclusions on exactly that support.
+Repeat for the clean panel using only its eligible pools. Report
+dropped events and observed counts, sizes, by-band and date
+contributions. Predict smaller positive excess in both known prior
+bands in the full panel with voice-plus-prior than tag alone, on
+common support, robust in sign to dropping any one date. Require
+at least three dates with a donor per band or abstain. Otherwise
+fail this robustness prediction. Descriptive follow-up only.
+Overlapping use across different comparisons can still occur.
