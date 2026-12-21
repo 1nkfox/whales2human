@@ -166,4 +166,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
 
+*Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
+
 *Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
