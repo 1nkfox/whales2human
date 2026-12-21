@@ -4291,3 +4291,22 @@ Case rows give date, recording, P/A/B row numbers, cue, outcome,
 switchability and losses from history, augmented model, training
 prevalence and substitution. Singleton dates have no substitute.
 Gain rows give the average reduction, 95% date interval and omission range.
+
+## Ordinary wearer openings
+
+[Plan](fourth-cross-audit-plan.md) · [Results](../theories/current/fourth-cross.md#ordinary-wearer-openings)
+
+Use A, D, NumPy and xlrd from T-887 above.
+
+```sh
+python3 -IB experiments/fourth_library.py "$A" "$D"
+```
+
+Expect 817 library calls and 72 earlier test rows. The four losses
+on each date are library alone, previous cue model, history plus
+library, then all three. Miss lines locate the greatest increase
+from adding A on each date. The two summary gain rows give wins,
+mean, 95% date interval and omission range versus the library and
+versus the model withholding the cue. Two readers reconstruct the
+library. Scalar distances check each selected row, and a separate
+penalized least-squares fit checks the ridge predictions.

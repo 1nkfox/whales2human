@@ -281,3 +281,52 @@ maximum. The 30-case and eight-per-class floors fail. Additional
 independently credited returns across dates, especially positives with
 different possible cues, are needed before interpreting either forecast.
 These views do not establish separate encounters or hearing.
+
+## Ordinary wearer openings
+
+**Open.** The [next comparison](https://github.com/weals-theater/whales2human/commit/5564a0e129bb636cdbca065086c187c52e1c0d26)
+asks if the first two intervals of the wearer's return already suggest
+a familiar ending. At B's third mark, find the closest opening on each
+training date and use its third interval. The match uses Euclidean
+distance between the first two log gaps. Each date contributes one
+binary vote against the current threshold, with ties going to the
+earlier CSV line.
+
+From 2,002 entries in eligible recordings on the 11 selected S19A
+tags, 817 wearer calls passed the [library rules](../../experiments/fourth-cross-audit-plan.md).
+A training row cannot borrow its own date or the evaluation date.
+Thus each earlier test has 10 votes, its fit rows nine. Each May test
+has 11 votes, its fit rows ten. All dates have been used previously.
+The rates below are equal-date Brier losses for the library alone,
+previous history plus cue, history plus library and finally all three.
+
+| Threshold | Sample | Events / cases | Library | Prior cue | History + library | With cue |
+|---|---|---:|---:|---:|---:|---:|
+| P median | Earlier | 8 / 72 | .085174 | .072879 | .074242 | .067676 |
+| P median | May 20 | 1 / 17 | .155566 | .085850 | .069798 | .075906 |
+| P median | May 23 | 1 / 16 | .029959 | .016444 | .004614 | .011076 |
+| Maximum of B's first two | Earlier | 3 / 72 | .031326 | .057780 | .034053 | .034032 |
+| Maximum of B's first two | May 20 | 0 / 17 | .007778 | .018977 | .006621 | .006468 |
+| Maximum of B's first two | May 23 | 0 / 16 | .014463 | .048462 | .016171 | .015187 |
+
+For the median, adding A's indicator to history and library helped
+on eight earlier dates. Gain was .006566 (95% date interval −.000867
+to +.014923, omissions +.003467 to +.008217). The gain over the
+library alone was .017498 (−.014677 to +.051097). Results on disjoint
+earlier triples were .079362 to .068610. Both May losses still rose
+on disjoint triples. In sw140a_Coda_3, rows 13–15, the only May 20
+crossing cost .622230 versus .394672 without the indicator.
+
+For the [strict maximum](https://github.com/DenisSergeevitch/whales2human/pull/894),
+the added term helped on four dates. Gain was .000021 (−.001010
+to +.001294, omissions −.000486 to +.000294). The library alone
+beat all three together by .002706, with the latter's gain interval
+−.044451 to +.031737. On disjoint earlier triples loss rose from
+.044872 to .045034. Rows 1876–1878 had no maximum, costing .022611
+versus .002403 without the cue.
+
+Resampling the 11 fixed date scores cannot supply missing events.
+The median still has only one event per May day. Maxima miss the
+eight-per-class floor. More independently assigned positive returns
+across new dates are needed. The library pools calls from different
+wearers and shared contexts. These tests cannot identify a listener.
