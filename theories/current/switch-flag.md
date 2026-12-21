@@ -10,6 +10,7 @@ that day. One repeat breaks perfect specificity against the labels.
 The planned comparison across days is inconclusive. Independent
 biological validation is still open.
 
+[Review checks](#what-changes-after-the-review) ·
 [First plan](../../experiments/switch-flag-plan.md) ·
 [Later checks](../../experiments/switch-flag-checks.md) ·
 [Reproduce](../../experiments/README.md#speaker-change-on-two-recorders)
@@ -142,6 +143,95 @@ SS overall and 11/14 primary SS. The denominators happen to match,
 but the sets differ. The sole full-call RR flag appeared at the end
 only. The opening RR flag was on 3438/3533 → 3439/3534. Two-field
 medians are noisier, and the fields share calls and recording paths.
+
+## What changes after the review?
+
+[@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/497#pullrequestreview-6437218924)
+reproduced the result, disclosed prior work on [IPI rules in #71](https://github.com/DenisSergeevitch/whales2human/pull/71)
+and asked whether short intervals favored one recorder.
+We followed this [exploratory plan](../../experiments/switch-flag-review-plan.md)
+on the same S01 and S19A records. The [separate replay](https://github.com/DenisSergeevitch/whales2human/pull/497#issuecomment-7906807602)
+also agrees on the screen, threshold reversal and numerical edges.
+
+### Short intervals
+
+Drop a transition if any of its four medians is below 2 ms.
+Keep the original neighbors and strict 0.10 ms rule. This removes
+two switches and four repeats from the primary sample and ten switches
+and four repeats from all pairs. The low medians are on S01 lines 2181,
+2459, 2724, 2726, 2728, 2734, 3548, 3550 and 3554. A short median
+could reflect the pulse chosen for measurement. It cannot establish
+a recording error by itself.
+
+Each triple gives **joint, A, B**. Pooled J uses every pair. The
+planned J gives equal weight to dates with both switches and repeats.
+Only March 31 qualifies in the primary sample, with 29 repeats before
+and after screening. Three dates qualify in the full sample.
+
+| Sample | Switch flags | Repeat flags | Pooled J | Planned J |
+| --- | --- | --- | --- | --- |
+| Primary | 14, 17, 15 of 18 | 1, 2, 6 of 75 | .764, .918, .753 | .743, .910, .799 |
+| Primary ≥2 ms | 13, 15, 14 of 16 | 1, 2, 2 of 71 | .798, .909, .847 | .778, .903, .841 |
+| All | 22, 34, 36 of 40 | 1, 5, 7 of 125 | .542, .810, .844 | .690, .845, .885 |
+| All ≥2 ms | 21, 24, 27 of 30 | 1, 5, 3 of 121 | .692, .759, .875 | .768, .787, .913 |
+
+On April 1, A loses eight switch hits and joint loses none. On April
+29, B loses four false flags. Joint still trails both by planned J.
+On the screened full sample, omitting March 31 puts joint ahead of
+A (.750 vs .728) but behind B (.947). The primary sample still fails
+the two-date requirement.
+
+### Thresholds and precision
+
+[All 31 cutoffs in each of four samples](../../experiments/switch-flag-grid.tsv)
+show how the comparison changes. Here are selected unscreened primary
+results. At 0.04 ms we reproduce the review. At 0.05 ms two fewer
+repeats trigger the flag, giving the highest pooled joint J on this
+grid. Joint beats both single tags by planned J through 0.05 ms and
+trails both at 0.06 ms. We retain 0.10 ms. Choosing a new threshold
+on this day would require a fresh test.
+
+| Strict cutoff (ms) | Joint SS | Joint RR | Pooled joint J | Planned J, joint / A / B |
+| ---: | ---: | ---: | ---: | --- |
+| 0.04 | 17/18 | 5/75 | .878 | .841 / .759 / .655 |
+| 0.05 | 17/18 | 3/75 | .904 | .910 / .862 / .793 |
+| 0.06 | 15/18 | 3/75 | .793 | .799 / .897 / .820 |
+| 0.10 | 14/18 | 1/75 | .764 | .743 / .910 / .799 |
+| 0.12 | 14/18 | 0/75 | .778 | .778 / .910 / .833 |
+| 0.24 | 0/18 | 0/75 | .000 | .000 / .389 / .222 |
+
+Two separate choices affect the repeat count.
+
+- **Arithmetic.** At RR 3493/3587 → 3494/3588, A changes by exactly
+  +0.1000000 ms and B by +0.1083333 ms. Unrounded binary subtraction
+  on A gives +0.10000000000000009, adding an A and a joint flag. At
+  2153/2438 → 2154/2439, −0.100 on A also crosses the cutoff in
+  binary arithmetic, affecting only A. The exact join with binary
+  arithmetic yields 2/75 primary and 2/125 full joint repeat flags.
+- **Joining.** One S01 gap on line 2544 is 0.1942329 s, compared
+  with 0.1942328999999999 s in S19A. Allowing up to 0.000001 s per
+  gap restores 2255/2543 → 2256/2544 → 2257/2545. Both added pairs
+  are unflagged RR with two old endpoints. This gives 167 scored,
+  1/127 full joint RR flags with decimals and 2/127 with binary
+  arithmetic. Neither addition enters the primary sample.
+
+### How much evidence rests on one day?
+
+The original RR flag at 2251/2539 → 2252/2540 survives the 2 ms
+screen. B clears the threshold by only **0.0166667 ms**. The change in
+median B-minus-A arrival lag across clicks is −0.0969 ms, close to
+the first-click change of −0.1000 ms. Keep SS with absolute median
+lag change above 0.3 ms and RR at or below 0.2 ms. Joint flags 9/12
+and 1/48 (pooled J .729, March 31 J .700). This subset uses the
+labels to select cases, so it cannot validate the labels.
+
+All 18 primary switches share tag pair 090a–090b and 35 distinct
+codas. Split all retained links on that tag pair at gaps over 120 s
+between A starts. Seven groups contribute primary pairs on March 31
+and six contain switches. Dropping each contributing group in turn,
+joint J minus A ranges from −.273 to −.067 and joint minus B from
+−.091 to 0. After screening the ranges are −.222 to 0 and −.111 to 0.
+Shared calls within groups and one shared date limit the comparison.
 
 ## Coverage and independence
 

@@ -66,7 +66,7 @@ def adjacent(raw):
     return successor
 
 
-def join(root, raw, links):
+def join(root, raw, links, *, gap_tolerance=D(0)):
     path = root / "S19A/roles.csv"
     if sha256(path.read_bytes()).hexdigest() != ipi.S19A:
         raise ValueError("Wrong S19A version")
@@ -81,7 +81,8 @@ def join(root, raw, links):
             losses["missing" if not hits else "multiple"] += 1
         elif int(hits[0]["nClicks"]) != int(r["nClicks"]):
             losses["count"] += 1
-        elif ipi.intervals(r) != ipi.intervals(hits[0]):
+        elif any(abs(a - b) > gap_tolerance for a, b in
+                 zip(ipi.intervals(r), ipi.intervals(hits[0]), strict=True)):
             losses["gap"] += 1
         else:
             fields = [D(hits[0][f"IPI{k}"] or "0") for k in range(1, 41)]

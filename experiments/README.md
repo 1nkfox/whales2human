@@ -4259,3 +4259,24 @@ gap error per coda in ms and flag. An SS with 0 or RR with 1 is an
 error against the recorded roles. NA means unmeasurable. RS and SR
 are unscored. See the [first plan](switch-flag-plan.md) and
 [follow-ups](switch-flag-checks.md).
+
+### Switch flag after review
+
+[Plan](switch-flag-review-plan.md) · [Results](../theories/current/switch-flag.md#what-changes-after-the-review) ·
+[Threshold table](switch-flag-grid.tsv). Reuse the two pinned inputs above.
+
+~~~sh
+OUT=$(mktemp -d)
+python3 -I experiments/switch_review.py "$D" --grid "$OUT/grid.tsv"
+cmp "$OUT/grid.tsv" experiments/switch-flag-grid.tsv
+~~~
+
+Each SS or RR vector gives the total, joint flags, A flags and B flags.
+Expect 13/16 vs 1/71 primary and 21/30 vs 1/121 overall with all four
+medians ≥2 ms. The script prints exclusions, daily counts at 0.10 ms,
+group omissions, lag and precision checks. The optional new TSV contains
+124 rows, one per sample, screen and cutoff. J equals the fraction of
+switches flagged minus the fraction of repeats flagged. Compare pooled
+rates with the mean J over dates having both classes. An independent
+implementation rebuilt the links from both CSVs and matched all 372
+rule comparisons to the precision shown.
