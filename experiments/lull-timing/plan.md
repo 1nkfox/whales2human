@@ -243,3 +243,18 @@ Also enumerate all six-date bootstrap draws as a numerical check,
 including for the mean over the full cycle. Keep fits fixed.
 This follows the first sweep. A passing interval would show how
 sensitive the procedure is, without promoting a chosen origin.
+
+### Remove the random seed from the later challenge
+
+At [dfe61be](https://github.com/Waland2/whales2human/commit/dfe61bebfa5b68aed43318c2594f89d4ecba86ca)
+no offset passed. Across the later panel the smallest shift count
+was 167/999 and the highest lower bootstrap endpoint was negative.
+Can the random shifts have missed a passing offset? At every later
+offset, lower-bound the fraction of **all** independent within-REC
+circular shifts that strictly improve on the true timing. Include
+identity shifts. Sum the contributions of the excerpts, rounding
+each down to .00001 of Brier saving. Count only positive totals.
+The bound must exceed .05 everywhere to rule this out. Cross-check
+against direct sums without rounding. The unequal-step argument
+then applies at each fixed offset. No claim about other predictors,
+separate clocks for different files or other whales.
