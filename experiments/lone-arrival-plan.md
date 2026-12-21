@@ -103,3 +103,22 @@ to formula or eligibility. Also report an identity-free comparison
 between one mark of any rank and the first-mark flag, and the total
 number of cases in which the first-mark flag has A2 already marked
 by B2. These are diagnostics, never filters for scoring.
+
+## After both checks
+
+Later 148, six of 17 helped, .05504386 to .05555937.
+May 194, 16 of 18 helped, .06776249 to .06738382. Tail .170.
+Median alone is much better on these 18 (.00084457). Post hoc
+check for baseline bias by adding the same .03 to each of Last,
+median and Own. Compute the best possible saving from any
+nonnegative constant on flagged rows per panel using squared
+loss. No new rule search.
+
+Check those 18 flags against the seven original S04 mono FLACs,
+already used in prior research. At A1, B1 and B2 require the
+peak absolute first difference within 2 ms of each annotated
+time to exceed every peak at ±20, ±40 and ±60 ms (same width).
+Report separately A2 in the first interval, and how often the
+two annotated IPI values differ by ≥.2 ms. Neither a sharp peak
+nor separate IPI summaries identify two individuals. Do not
+change any forecast or eligibility.
