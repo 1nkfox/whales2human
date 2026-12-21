@@ -157,31 +157,36 @@ def rhythm_state(t, s):
     marks = up[i0:i1]
     if len(marks) < 4:
         return "no rhythm", None
-    iv = np.diff(marks) / float(fs)
-    P, cv = float(np.median(iv)), float(np.std(iv) / np.mean(iv))
-    if not (3 <= P <= 10 and cv <= 0.25):
+    iv = [Fraction(int(b - a)) / fs for a, b in zip(marks[:-1], marks[1:])]
+    srt = sorted(iv)
+    h = len(srt) // 2
+    Pq = srt[h] if len(srt) % 2 else (srt[h - 1] + srt[h]) / 2  # exact median
+    P = float(Pq)
+    ivf = np.array([float(x) for x in iv])
+    cv = float(np.std(ivf) / np.mean(ivf))
+    if not (3 <= Pq <= 10 and cv <= 0.25):
         return "irregular rhythm", None
     amp = float(np.sqrt(np.mean(y[seg] ** 2)))
     if amp < math.radians(1.0):
         return "weak rhythm", None
-    c = marks[-1] / float(fs)
-    tf = float(t)
-    if c < tf - 1.5 * P:
+    cq = Fraction(int(marks[-1])) / fs
+    tq = Fraction(t)
+    if cq < tq - Fraction(3, 2) * Pq:
         return "rhythm already interrupted", None
-    m = math.floor((tf - c) / P) + 1
-    F = c + m * P
-    f = dict(k=k, P=P, F=F, depth=float(p[k]),
+    m = math.floor((tq - cq) / Pq) + 1          # smallest m >= 1 with c + m P > t, exact
+    Fq = cq + m * Pq
+    f = dict(k=k, P=P, F=float(Fq), Fq=Fq, Pq=Pq, depth=float(p[k]),
              depth_rate=float((p[k] - p[k - w10]) / 10),
              pitch_deg=float(np.degrees(np.mean(pitch[k - w10 + 1:k + 1]))),
              logP=math.log(P), cv=cv, amp_deg=math.degrees(amp),
-             phase=(tf - c) / P)
+             phase=float((tq - cq) / Pq))
     return None, f
 
 
 def outcome(f, s):
     fs, up, p, pitch = s["fs"], s["up"], s["p"], s["pitch"]
     k, F, P = f["k"], f["F"], f["P"]
-    last = math.floor((F + 0.5 * P) * float(fs))
+    last = math.floor((f["Fq"] + f["Pq"] / 2) * fs)
     if last >= len(p) or not (np.all(np.isfinite(p[k + 1:last + 1])) and
                               np.all(np.isfinite(pitch[k + 1:last + 1]))):
         return None, None
@@ -313,9 +318,9 @@ def build(root, hashes, rows, tagdate, flagged, restrict_spans=False):
             cue_count[tag]["retained"] += 1
             f.update(tag=tag, date=date, cue=1, line=r["line"], rec=r["rec"])
             cases.append(f)
-            tp = r["start"] - Fraction(str(round(1.5 * f["P"], 6))) - Fraction(1, 10)
+            tp = r["start"] - Fraction(3, 2) * f["Pq"] - Fraction(1, 10)
             pr, pf = evaluate(tp, "placebo", s, tr, flagged)
-            if pr is None and pf["F"] + 0.5 * pf["P"] >= float(r["start"]):
+            if pr is None and pf["Fq"] + pf["Pq"] / 2 >= r["start"]:
                 pr = "placebo window overlaps cue"
             placebo.append(dict(line=r["line"], date=date, tag=tag, Y=f["Y"],
                                 reason=pr, Yp=None if pr else pf["Y"]))
@@ -595,12 +600,52 @@ def report_counts(title, counts, reasons):
     return total
 
 
+def direction(c):
+    if c["depth_rate"] > 0.3:
+        return "descending"
+    if c["depth_rate"] < -0.3:
+        return "ascending"
+    return "level"
+
+
+def details(cases):
+    """Post hoc, after scoring: case list and rates by vertical direction."""
+    print("\nDETAILS (post hoc, not part of the verdict)")
+    print("  tag date S19A_line t0_s depth_m rate_m_s pitch_deg P_s phase codas30 Y R")
+    for c in cases:
+        if c["cue"]:
+            print(f"  {c['tag']} {c['date']} {c['line']} {c['t']:.4f} {c['depth']:.1f} "
+                  f"{c['depth_rate']:+.2f} {c['pitch_deg']:+.1f} {c['P']:.2f} {c['phase']:.2f} "
+                  f"{c['n_codas30']} {c['Y']} {c['R']:+.2f}")
+    for label, group in (("development", [c for c in cases if c["date"] in DEV_DATES]),
+                         ("later", [c for c in cases if c["date"] not in DEV_DATES])):
+        for dname in ("descending", "level", "ascending"):
+            g = [c for c in group if direction(c) == dname]
+            cu = [c["Y"] for c in g if c["cue"]]
+            co = [c["Y"] for c in g if not c["cue"]]
+            print(f"  {label} {dname} (rate >0.3 / |rate|<=0.3 / < -0.3 m/s): cues delayed "
+                  f"{sum(cu)}/{len(cu)}, controls {sum(co)}/{len(co)} = "
+                  f"{(sum(co) / len(co)) if co else float('nan'):.3f}")
+    tags = sorted({c["tag"] for c in cases if c["cue"]})
+    for tag in tags:
+        t = sorted(c["t"] for c in cases if c["cue"] and c["tag"] == tag)
+        groups = [[t[0]]]
+        for x in t[1:]:
+            (groups[-1].append(x) if x - groups[-1][-1] <= 600 else groups.append([x]))
+        dly = [sum(c["Y"] for c in cases if c["cue"] and c["tag"] == tag and g[0] <= c["t"] <= g[-1])
+               for g in groups]
+        print(f"  {tag}: {len(t)} cues in {len(groups)} episodes (gaps > 600 s); delayed per episode "
+              + " ".join(f"{d}/{len(g)}" for d, g in zip(dly, groups)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--perms", type=int, default=1000)
     ap.add_argument("--cases")
+    ap.add_argument("--details", action="store_true",
+                    help="post hoc: list retained cues and delay rates by vertical direction")
     args = ap.parse_args()
     root = Path(args.root)
     hashes = manifest()
@@ -626,6 +671,8 @@ def main():
                             c["Y"], f"{c['R']:.6f}"] + [f"{c[x]:.9f}" for x in FEATURES])
     dev = [c for c in cases if c["date"] in DEV_DATES]
     later = [c for c in cases if c["date"] not in DEV_DATES]
+    if args.details:
+        details(cases)
     print("\nPer date (development first): cues, controls, delayed share cue / control")
     for d in sorted({c["date"] for c in cases}, key=lambda d: (d not in DEV_DATES, d)):
         g = [c for c in cases if c["date"] == d]
@@ -639,13 +686,13 @@ def main():
     print(f"\nPRIMARY (development dates) verdict: {v}")
     if res:
         for d, x in res["folds"].items():
-            print(f"  fold {d}: rows {x['n']} cues {x['cues']} Brier gain {x['gain']:+.6f} "
+            print(f"  fold {d}: rows {x['n']} cues {x['cues']} Brier gain {x['gain']:+.9f} "
                   f"cue coef {x['coef']:+.4f} excess delays {x['excess']:+.4f}")
-        print(f"  mean gain {res['gain']:+.7f}; positive {res['pos']}/{len(res['folds'])}; "
+        print(f"  mean gain {res['gain']:+.10f}; positive {res['pos']}/{len(res['folds'])}; "
               f"cue coef > 0 in every fold: {res['coef_all']}")
         lo, hi = bootstrap_mh(dev)
         print(f"  MH risk difference (by tag) {res['rd']:+.4f}, date bootstrap 95% [{lo:+.4f}, {hi:+.4f}]")
-        print(f"  dominant date {res['dom']} dropped and refit: mean gain {res['dgain']:+.7f}, "
+        print(f"  dominant date {res['dom']} dropped and refit: mean gain {res['dgain']:+.10f}, "
               f"coef > 0 every fold {res['dcoef']}")
         for d, x in res["dfolds"].items():
             print(f"    fold {d}: gain {x['gain']:+.6f} coef {x['coef']:+.4f}")
@@ -654,9 +701,9 @@ def main():
     print("\nSECONDARY (not part of the verdict)")
     tr = transfer(cases, list(DEV_DATES), sorted({c['date'] for c in later}))
     for d, x in tr.items():
-        print(f"  later {d}: rows {x['n']} cues {x['cues']} gain {x['gain']:+.6f} excess {x['excess']:+.4f}")
+        print(f"  later {d}: rows {x['n']} cues {x['cues']} gain {x['gain']:+.9f} excess {x['excess']:+.4f}")
     if tr:
-        print(f"  later dates mean gain {np.mean([x['gain'] for x in tr.values()]):+.7f}, "
+        print(f"  later dates mean gain {np.mean([x['gain'] for x in tr.values()]):+.10f}, "
               f"positive {sum(x['gain'] > 0 for x in tr.values())}/{len(tr)}, "
               f"MH RD {mh_rd(later):+.4f}")
     pc = Counter(p["reason"] or "scored" for p in placebo)
