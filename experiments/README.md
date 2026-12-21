@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T03 · A 100 ms silence timer lost to counting on Pacific dates
+
+[Plan](pause-lead-plan.md) · [Method](pause_lead.py) · [Results](../theories/failed/pause-lead.md) · @AlexVolkov31 · [#511](https://github.com/DenisSergeevitch/whales2human/pull/511)
+
+Python 3.12 and xlrd 2.0.2. Use the [W01 inputs](README.md#other-recordings), including all 27 May spreadsheets. The reader verifies [versions](inputs.sha256). Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/pause_lead.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv" "$D/S04" "$D/S05/Haifa_annotations.csv"
+```
+
+Timer vs completed gap vs count, Dominica 45/115 vs 47/115 vs 18/115, Pacific 65/354 vs 63/354 vs 137/354. Timer lost to the completed gap with dates weighted equally in both. Retire this transfer rule. Seek independent boundaries and actual listener timing.
