@@ -468,12 +468,12 @@ def main():
     ap.add_argument("root", nargs="?")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--cases")
-    a = ap.parse_args()
-    if a.test:
+    args = ap.parse_args()
+    if args.test:
         self_test()
-    if not a.root:
+    if not args.root:
         return
-    rows, tagdate = load(Path(a.root), manifest())
+    rows, tagdate = load(Path(args.root), manifest())
     flagged = flag_duplicates(rows)
     table, cases = select(rows, flagged)
     _, nodup = select(rows, set())
@@ -536,9 +536,9 @@ def main():
                              or (g["p"] is not None and g["p"] > 0.05))
     verdict = "supported" if g["supported"] else ("refuted" if refuted else "inconclusive")
     print(f"\nVerdict: {verdict}")
-    if a.cases:
-        with open(a.cases, "w", newline="") as f:
-            w = csv.writer(f, delimiter="\t")
+    if args.cases:
+        with open(args.cases, "w", newline="") as f:
+            w = csv.writer(f, delimiter="\t", lineterminator="\n")
             w.writerow(["tag", "line", "date", "n", "cue", "plac", "base_line", "y"])
             for c in cases:
                 w.writerow([c["tag"], c["line"], c["date"], c["n"], c["cue"], c["plac"],

@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-21 | @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) | [T-PRNUM](theories/failed/overlap-tempo.md) | Reuse [S19A](#s19a-retagged-deployment) Assayag et al. (`Tag`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `Focal`, `codaNUM2018`) to rebuild click times, wearer labels, coda tempo and the cross-view duplicate flags. Reuse [S01](#s01-dominica-dialogues) Sharma et al. `DominicaCodas.csv`, `Date` column only, to date each tag. Hashes in [overlap-tempo.sha256](experiments/overlap-tempo.sha256). No new external material. No rows redistributed. |
 | 2026-12-20 | @YuryFilipovich · [PR #306](https://github.com/DenisSergeevitch/whales2human/pull/306) | [W01 order-preserving sensitivity](discoveries/closing-gap-order.md) | Reuse [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) as pinned by W01. Preserve first eight gaps and rotate the annotated suffix for comparison; no new audio, annotations or source files redistributed. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
 | 2026-12-20 | @DenisSergeevitch · launch | [W02](discoveries/dive.md), [F02](theories/failed/descent-command.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Roles, onset times, depth and pitch |
@@ -162,6 +163,8 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 - The paper carries CC BY 4.0. We found no standalone license in this code repository at that revision. We link to its files and do not bundle them. The replay scripts use the seven development dates in [the methods](experiments/README.md#which-recordings-count). F04 preserves the original one-time score on six later dates.
 
 - [T01](theories/current/one-minute-departure.md) reuses the spent F04 dates. The [Zenodo copy](https://doi.org/10.5281/zenodo.10817697) lists CC BY 4.0 and has the same dialogue CSV checksum.
+
+[T-PRNUM](theories/failed/overlap-tempo.md) reads only `codaNUM2018` and `Date` from `DominicaCodas.csv` to date each S19A tag by the most common date of its codas.
 
 ## S02 Pacific codas
 
@@ -455,6 +458,8 @@ for coda number, focal flag and wearer name. No tables redistributed.
 [T-53](https://github.com/DenisSergeevitch/whales2human/pull/53) also uses sw106a, sw114b, sw119b, sw061b, sw078a, sw085a and sw090b, plus sw106b, sw119a, sw078c and sw090a in the alternate selection. Require a unique non-focal match by tag, onset and four gaps within 1 ms before the coverage, depth and spacing screens. This check adds no independent observations.
 
 [T-92](theories/failed/context.md) checks S01 assignments on 106a, 114b, 119a, 061b, 078a, 085a and 090a using Tag, REC, TsTo, Whale, Focal, nClicks and the first two inter-click intervals. These are the same recordings as S01. Additional same-day tag views screen for duplicate credits. For the 12 April 2016 transfer, sw103a supplies the starts, roles and full interval sequences within each REC. The scripts ignore supplied pairs and histories and use the same pinned CSV as T-58. The repository README mentions MIT, while the linked license gives Apache 2.0. Separate data terms remain unclear. No table is redistributed.
+
+[T-PRNUM](theories/failed/overlap-tempo.md) uses `Tag`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `Focal` and `codaNUM2018` on every tag. It rebuilds click times in exact decimal arithmetic, stops at the first non-positive gap and treats rows with more than 40 clicks as having an unknown end. It compares each wearer coda's mean gap with the wearer's latest same-count coda. A wearer coda is flagged together with any same-date row on another tag with the same click count and every gap within 2 ms. Any case whose target or history contains a flagged row is blocked.
 
 ## S58B Spectral labels
 

@@ -1,0 +1,132 @@
+# T-PRNUM · Starting into another whale's clicks did not slow the wearer's coda
+
+@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+[frozen plan](../../experiments/overlap-tempo-plan.md) ·
+[scorer](../../experiments/overlap_tempo.py) ·
+[checker](../../experiments/overlap_tempo_check.py) · parent
+[T02 shared rhythm](../current/shared-rhythm.md) · closest earlier test
+[#328](https://github.com/DenisSergeevitch/whales2human/pull/328)
+
+**Verdict: failed (refuted under the frozen gates).** Sometimes a tagged
+sperm whale started a coda within half a second of another whale's
+click. Its coda was then **+0.90%** slower than its own previous coda with
+the same number of clicks, compared with codas that had no other-voice
+click annotated in that half second. The 95% date-bootstrap interval was
+−0.87% to +3.83%. Adding the cue made held-out forecasts worse
+(gain −3.86 × 10⁻⁵ in squared log tempo). The within-tag permutation gave
+p = 0.13. A synthetic 5% slowdown passed the same gates in 18 of 20
+trials, so the test could have detected a 5% slowdown. The observed
+effect points in the predicted direction, but its interval excludes a 5%
+slowdown. Effects of a few percent either way remain possible.
+
+## The question
+
+A recipient's next vocal move is the tempo of its own coda. We asked
+whether that tempo depends on another whale's clicking at the moment the
+recipient starts (t0 = its first click).
+
+- **Recipient:** the tag wearer (`Focal` = 1 on its own tag, [S19A](../../SOURCES.md#s19a-retagged-deployment)).
+- **Cue:** a non-wearer coda that began before t0 has a click in
+  `[t0 − 0.5 s, t0]`. Only marks at or before t0 are used. The comparison
+  group has **no annotated other-voice click in the 0.5 s**. That does not
+  mean the water was silent.
+- **Outcome:** `y = ln(mean gap of the target) − ln(mean gap of the
+  wearer's latest same-count coda that ended in the previous 60 s)`.
+- **Prediction:** slower (y larger) after the cue, as in the "repair"
+  idea of #328.
+- **Rival:** shared bout context. A placebo marks another voice's
+  clicking 3.0–3.5 s before t0, using only marks up to t0 − 3 s.
+
+## Who was scored
+
+Cases are wearer codas, not animals. All 1,423 wearer rows on 22 labelled
+tags (14 dates) were candidates. `sw133b` has no wearer labels. Every
+candidate is counted once:
+
+| Reason | Cases |
+| --- | ---: |
+| target end unknown (over 40 clicks or a non-positive gap) | 2 |
+| too few clicks (< 3) | 0 |
+| duplicate in target (cross-view flag) | 281 |
+| wearer already calling at t0 | 17 |
+| no recent own baseline | 219 |
+| cue or placebo unknown (unknown-end row) | 48 |
+| duplicate in history | 30 |
+| **retained** | **826** |
+| total | 1,423 |
+
+The cross-view duplicate rule flagged 457 rows. A wearer coda matches a
+row on another same-day tag when it has the same click count and every
+gap is within 2 ms. Both rows are flagged. The rule removed **271
+cases**, 55 of them cue cases, that would otherwise have been retained.
+Two selection steps look past t0. Both are stated in the plan. The
+duplicate rule compares the target's full gaps. "Wearer already calling"
+(17 cases) excludes a target that starts while an earlier wearer coda
+still has clicks after t0. Of the 826 retained cases, 253 are cue cases. **124 of them (49%) come
+from one tag, sw061b (2015-03-02)**. Dates come from the S01 `Date`
+column of each tag's codas.
+
+## Result beside the comparison
+
+| | Value |
+| --- | --- |
+| Δ = mean y (cue) − mean y (no annotated click) | +0.008986 (+0.90%) |
+| date bootstrap 95% | −0.87% to +3.83% |
+| cue coefficient, all dates (M1) | +0.008986; positive in 14 of 14 folds (G1 pass) |
+| held-out MSE, own tempo only (M0) | 0.01654027 |
+| held-out MSE, + cue (M1) | 0.01657887 (gain −3.86 × 10⁻⁵, G2 fail) |
+| dates with ≥ 3 cue cases improved | 7 of 11 |
+| within-tag permutation p (10,000) | 0.1306 (G3 fail) |
+| placebo only (Mp) vs placebo + cue (M2) | 0.01657470 vs 0.01662394 (gain −4.92 × 10⁻⁵, G4 fail) |
+| without 2015-03-02 (dropped from training and testing) | gain −6.48 × 10⁻⁵, b +0.0159 (G5 fail) |
+| power: +5% planted on within-tag shuffled tempo | 90% pass G1–G3 and G5 |
+| reverse: −5% planted | 0% pass; "supported" 0 of 20 |
+
+Per tag (mean tempo change, cue vs no annotated click). The scatter is
+large and the signs disagree: sw100b +15.13% vs +1.89% (13 cue cases),
+sw085a +2.66% vs +0.96% (33), sw061b +0.91% vs +0.74% (124), sw078a
+−1.72% vs +1.50% (18), sw106b −9.92% vs −1.33% (7). The full table by
+date and tag is printed by the scorer.
+
+## What this does and does not show
+
+- In this annotation, starting next to another whale's clicks does not
+  predict a slower coda by the tag wearer beyond its own recent tempo.
+  The planned 5% effect is outside the date interval.
+- **Overlap annotation is the main limitation.** In 220 of the 253 cue
+  cases another voice also has a click inside the target coda. A misplaced
+  or missing click under an overlap changes exactly the gaps we measured.
+  We could not check the audio. Because the outcome compares codas with
+  the same count, a dropped or added click would move the case to another
+  baseline or exclude it rather than stretch its tempo. We did not check
+  how often that happens.
+- The comparison group may contain unannotated clicks. That would dilute
+  a real difference and cannot create one.
+- A placebo comparison can only be *consistent with* shared context. It
+  cannot identify why tempo varies. Nothing here shows that the wearer
+  heard the other whale.
+- The tags overlap S01 recordings and every earlier S19A study, so this
+  is not an independent encounter sample. The result is exploratory.
+
+## Independent check
+
+A separate agent wrote [`overlap_tempo_check.py`](../../experiments/overlap_tempo_check.py)
+from the plan alone, without reading the scorer. It has its own
+`Decimal` parser and fits the same least-squares models in closed form:
+group means for M1 and Mp, Cramer's rule for M2. Its 826-row case table
+is byte-identical to the scorer's. Every reason count, Δ, the fold
+coefficients, the four held-out MSEs, both gains and the G5 refit agree
+to 15 decimals. The difference is below 1e-15. It omits the random parts
+(permutation, bootstrap and power). Same analyst and same data, so this
+checks the calculation, not the biology.
+
+## Reproduce
+
+See [experiments/README.md](../../experiments/README.md#overlap-and-the-wearers-tempo).
+
+## Next test
+
+Use recordings with audio-verified click marks in overlaps, or multi-tag
+deployments where the wearer's clicks can be separated by level and
+direct path. Freeze the same outcome and require at least 100 cue cases
+from five or more wearers so that no single tag supplies half.
