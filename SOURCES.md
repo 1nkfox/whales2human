@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps. [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. No source rows included. |
+| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps. [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. For 5R1 use S19A on all tags, [S58B](#s58b-spectral-labels) to check focal name, type and duration, IPI1–5 and [S182C](#s182c-click-spectra) for pulse and spectral ranks. [S785B](#s785b-dominica-roster) checks the roster. S24G supplies equipment groups and count checks. Screened [S785Q](#s785q-reconstructed-labels) for label provenance. No source rows included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -411,6 +411,14 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 ## S24G Identity cues
 
 **Shane Gero, Hal Whitehead and Luke Rendell**. [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372), *Royal Society Open Science* 3: 150372 (2016), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Field recordings by the Dominica Sperm Whale Project. [T-189](theories/failed/identity-reply.md) cites the paper's identification of 1+1+3 as the EC1 clan identity coda as the premise of the test. No data, figures or code from the paper are used. It is also cited for context under [S82R](#s82r-recording-identifiers).
+
+[T-785](theories/failed/duet.md) checked the recording systems and
+attribution methods in the [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC4736920.1/rsos150372supp1.docx)
+(PMC4736920.1, SHA-256 `f4d190f76daeb71f4dce4dafe83b3bd1fc0b9ee2654453560f5b4b520db76736`).
+Tables S4 and S5 cross-check annual 5R1 totals and ID codes. The
+same authors' [Dryad release](https://datadryad.org/dataset/doi%3A10.5061/dryad.ck4h0)
+of 9 December 2015 lists the interval workbook for this study.
+Metadata only, original archive terms apply. No workbook reused.
 
 [T-90](theories/failed/alignment.md) audits roles on the same six tags as
 [T-49](theories/current/convergence.md). These are sw119a/b (29 April 2014),
@@ -1082,6 +1090,25 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S785B Dominica roster
+
+**Wilfried A. M. Beslin**. [Measuring inter-pulse intervals in sperm whale clicks: development of an automatic method and its potential for identifying eastern Caribbean social units](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/c7fba7d2-0250-4926-a171-5425d6d3a358/content#page=128),
+Dalhousie University MSc thesis, August 2018, Appendix C, Table C.1.
+Copyright W. A. M. Beslin, 2018. Photo-identifications off Dominica
+during February–April 2015. [T-785](theories/failed/duet.md) checked
+ID codes and compared the historical F and U libraries to the FU
+grouping and the intersection with that season's roster. A season
+is not a list of callers at an event. No table or audio redistributed.
+
+## S785Q Reconstructed labels
+
+**João Victor Quintanilha, Emma Virnelli and Shuo Zhang**.
+[Dual-Channel Contrastive Encoding of Sperm Whale Coda](https://arxiv.org/html/2610.29101v1#S4.SS1),
+arXiv:2610.29101v1 (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[T-785](theories/failed/duet.md) checked §4.1 for the origin of the
+caller labels on [S07](#s07-wham-clips). Methods only. No reconstructed
+labels, models, data or code imported.
 
 ## Adding credit
 

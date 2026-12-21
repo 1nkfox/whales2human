@@ -6,6 +6,10 @@ tag wearer's old rhythm, increasing the predicted chance of that whale
 calling next helped on two early dates together but hurt on three later
 dates together. Retire this rule for the common 1+1+3 pattern.
 
+The [5R1 follow-up](#can-5r1-name-a-returning-caller-or-reject-a-stranger)
+named the caller on two of four return visits. The only outsider
+was rejected with one list of candidates and misnamed with another.
+
 T-785 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785)
 · @Waland2 with OpenAI Codex · exploratory reanalysis ·
 [Plan and decisions](../../experiments/duet-plan.md) ·
@@ -184,7 +188,153 @@ every assignment, then decimal times and a separate Newton fit to
 check every tag decision. All four probabilities on each of 79 turns
 agreed within .00000012. This checks arithmetic on reused observations.
 
-**Next test.** Record multiple returning pairs across days with independent
-locations and continuous coverage. Identify each source blind to its rhythm.
-Require both vote signs within the same bout and compare the same
-recipient's next starts at similar calling pace and movement.
+## Can 5R1 name a returning caller or reject a stranger?
+
+**Only two of four returns were named correctly.** The single correct
+rejection disappeared when we changed which three historical callers
+could be chosen. Retire this library rule. The original three successes
+above are still one pair. Neither member of that pair supplied a
+qualifying tag query.
+
+We asked a different question after seeing those successes. At the
+end of a deployment, given the social unit and a group of 5R1s credited
+to one whale, can we give its historical ID or say unknown? This
+[follow-up](../../experiments/duet-plan.md#5r1-follow-up-before-scoring--2026-12-21)
+is exploratory. Using a group already sorted by caller helps the rule.
+
+Use the same [S82R](../../SOURCES.md#s82r-recording-identifiers) veto.
+Of 291 historical 5R1s, one belonged to an ID with fewer than three
+calls. Average calls within each date then dates equally for each of
+12 IDs. For every ID with multiple dates, measure how far each day
+lies from its other days. Set the cutoff at the 24th of 31 distances
+(75th percentile). Use the nearest ID within .141191 for relative
+spacing or .033470 for log duration, rejecting ties. The later tags
+never set these cutoffs.
+
+Screen all 23 [S19A](../../SOURCES.md#s19a-retagged-deployment) views
+on 14 dates. Of 247 focal 5R1s, 53 had competing credits on another
+tag, five failed the release buffer and three failed the
+[S58B](../../SOURCES.md#s58b-spectral-labels) check on coda number,
+name, focal status, type and duration. This left 186 calls on 11 tags
+over nine dates. Six tags had no qualifying same-unit library. Only
+five had at least two candidates. The 61 calls gave five decisions
+on five dates. A dash means the rule abstained.
+
+| Date · tag | Unit · credited ID | Calls | Nearest by spacing (distance) | Accepted | True name removed | Duration accepted |
+| --- | --- | ---: | --- | --- | --- | --- |
+| 2014-04-24 · 114b | J · Jocasta 5987 | 7 | 5987 (.151314) | — | — | 5987 |
+| 2015-03-19 · 078c | F · Tweak 6070 | 7 | 5727 (.176115) | — | already absent | 5563 |
+| 2015-03-31 · 090a | F · Pinchy 5560 | 20 | 5560 (.024687) | 5560 | 5563 | 5727 |
+| 2015-04-10 · 100b | J · Sophocles 5979 | 9 | 5979 (.048346) | 5979 | — | — |
+| 2016-05-12 · 133a | J · Jocasta 5987 | 18 | 5979 (.098047) | 5979 | 5979 | 5979 |
+
+**Changing the cutoff cannot rescue this rule.** The plan required
+three correct returns, rejection of the outsider and at most one false
+name when the right answer was removed. Reaching three requires
+accepting 114b at .151314. By then three wrong alternatives already
+qualify without the true name, at .038394, .144162 and .098047 on
+090a, 100b and 133a. Even separate cutoffs for F and J would leave
+both J errors. Forcing a choice gave 3/4 correct vs 2/4 by duration.
+
+At the fixed cutoffs, duration got one return right, rejected no
+outsider and supplied 3/4 false names after removal. Averaging return
+accuracy and outsider rejection gave 75% vs 12.5%. **One whale
+determines half this score.** Four of 12 whole-name permutations
+within F and J did as well for spacing, all 12 for duration. Omit one
+test day and spacing gives 66.7–83.3% or becomes undefined without
+Tweak. Weight the three returning individuals equally and their
+accuracy is 66.7% vs 16.7%. At the single-call level spacing gave 20
+right, 15 wrong and 19 unknown on 54 returns vs 16, 22 and 16.
+It misnamed 2/7 outsider calls vs 4/7. These calls share encounters.
+
+### A different list of three names changes the answer
+
+In [Beslin's 2015 photo-ID roster](../../SOURCES.md#s785b-dominica-roster),
+F and U were grouped together. This suggested a **post hoc** check.
+The original F library was 5560, 5563, 5727. Pooling all six historical
+F and U names misidentified Tweak as 6035 (.111316). That ID does
+not appear on the season roster. Restrict the pool to the three
+historic candidates on that roster (5560, 5562, 6058) and spacing
+still misidentifies Tweak, now as Canopener 6058 (.125515). Pinchy
+stays correct under both changes. Season membership does not say who
+was present at any one call.
+
+### Do the signatures travel between recording systems?
+
+The [field supplement](../../SOURCES.md#s24g-identity-cues) documents
+the same LOGGER / AQ-4 setup in 2008 and 2010, the two seasons of
+the original 3/3. Tables S4 and S5 also agree with our yearly counts
+for Jocasta (6, 12, 15) and Pinchy (29, 10, 6, 10). Those cross-checks
+do not independently locate the caller.
+
+Only Sophocles and Jocasta had three or more calls each on two
+historical setups and later tags. In that order the counts were
+10 and 6 on H4 / C55 (2007 and 2009), 13 and 27 on LOGGER / AQ-4,
+then 9 and 25 on tags. Compare the two assignments of date-averaged
+profiles **post hoc**. Spacing swapped the IDs from H4 to LOGGER
+and from H4 to tags, keeping them from LOGGER to tags. Duration kept
+all three. Dates, callers' circumstances and equipment change together.
+This loses the original shared-recording control and cannot isolate
+a microphone effect.
+
+Giving each tag excerpt equal weight left all five spacing decisions
+unchanged. Dropping each of 24 historical dates and recalibrating
+never changed the Pinchy, Sophocles or Tweak decisions. The 2014
+Jocasta abstention changed twice, once to each name. Her 2016 error
+became correct only without 31 January 2009.
+
+The [#166 timing check](remote-voice.md) found 13 matches on 31 March 2015
+for Pinchy (090a to 090b), seven under the tighter check. Both views
+picked Pinchy on both subsets. No other test day supplied a match.
+Matching on the same four gaps already selects for agreement.
+At ±2 ms per gap, five of 16 extreme profiles changed to 5563.
+At ±.2 ms on the seven close matches, none could change. Even on
+all 13, keeping changes within each call's observed largest gap
+discrepancy **forces agreement** with fixed links. The possible
+mean log gaps lie in a four-dimensional box. Centering is linear,
+squared distance to 5560 is convex and its difference from each
+competitor's squared distance is affine. All corners favor 5560
+within .028632 of it, well inside the cutoff, so the whole box does.
+Two receivers of these same calls give no independent confirmation.
+
+### Do pulse intervals and spectra help?
+
+The historical library lacks matched spectra. On the 11 eligible
+tags alone, compare each returning whale to the most recent strictly
+earlier tag for each candidate, across units. All 186 calls had
+[S19A](../../SOURCES.md#s19a-retagged-deployment) within-click pulse
+intervals and [S182C](../../SOURCES.md#s182c-click-spectra) spectra.
+Add the three distance ranks with equal weight.
+
+- TBB (097a vs 091a, six days apart) ranked first on each measure
+  among eight candidates.
+- Jocasta (133a vs 114b, 749 days apart) ranked second by spacing,
+  first by pulse interval and third by spectrum among nine.
+  Spacing alone chose 5560 and spectra alone chose 5586.
+
+Combined ranks and pulse intervals alone tied at **2/2**. There
+were fewer than three returning callers on three test dates.
+Acoustic attribution can itself use pulse intervals. The added
+value of combining channels remains unresolved.
+
+**No 5R1 next-turn score.** Even before the later exclusions, zero
+dates combined an incoming 5R1 with a wearer in a historical 5R1
+pair sharing a recording. Three were required. The original 79
+turns above remain the behavioral test.
+
+Codex independently rebuilt the five decisions and 61 single-call
+results from XML and decimal times in the [recount](../../experiments/duet_check.py).
+Separate checks of reciprocal matches, the corners, channel ranks and
+system assignments agreed. This reuses the same field observations.
+
+The [Dryad listing](../../SOURCES.md#s24g-identity-cues) describes
+the interval data from the same study. [Quintanilha et al.](../../SOURCES.md#s785q-reconstructed-labels)
+reconstructed clip labels by index from the earlier catalogue.
+Neither provides an independent location for these tag calls.
+
+**Next test.** Seek continuous, independently localized recordings
+with several returning pairs and unfamiliar callers from the same
+units on different receivers. Assign sources blind to rhythm and
+pulse spacing. Freeze the eligible roster before testing. For turns,
+require both vote signs within bouts and compare the same recipient's
+next starts at similar calling pace and movement.

@@ -4289,3 +4289,41 @@ assignments and all single-call and turn decisions on those same inputs.
   for spacing and 163/414 for duration. Row 3404 alone reverses the
   spacing gain when omitted. The upper bound on the saving across
   common nonnegative weights is .001759 rounded upward.
+
+### 5R1 transfer
+
+For the [5R1 analysis](duet_5r1.py), keep the environment, directory
+and `decisions.txt` above. Add two tables, [Beguš et al., S58B](../SOURCES.md#s58b-spectral-labels)
+and [Beguš and Sprouse, S182C](../SOURCES.md#s182c-click-spectra).
+The scorer verifies their SHA-256 digests and those of the first
+three inputs above. The 5R1 scorer alone needs no pressure files.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
+python3 -I experiments/duet_5r1.py "$D" --details > "$D/fives.txt"
+python3 -I experiments/duet_check.py "$D" "$D/decisions.txt" --fives "$D/fives.txt"
+```
+
+- `enroll` lists S82R coda numbers by date and ID. Expect 290 calls
+  on 12 IDs and acceptance radii .14119122 and .03347020. `test`
+  shows the nearest, accepted and withheld-name decisions in order.
+  Mode 0 uses spacing and 1 uses duration. `calls` lists S19A row
+  numbers and single-call decisions. Expect 2/4 vs 1/4 correct returns,
+  1/1 vs 0/1 rejections and 2/4 vs 3/4 false names after removal.
+  The independent XML and decimal check should print `5R1 verified`.
+- `links` gives wearer row, second receiver row and tighter match flag
+  using the [T-166 clock check](remote_voice.py). Expect 13 links
+  on 090a alone, seven tight. `box` perturbs every gap up and down
+  by the tolerance or that call's largest observed discrepancy. Expect
+  five changes among 16 corners at 2 ms and none at the observed sizes.
+- `system pair` gives swapped minus recorded cost. For 5979/5987
+  spacing gives −.021980, −.031361 and +.049323, duration all positive.
+  `pooled FU` and `season FU` name 6035 and 6058 for 078c under spacing.
+  The season groups and IDs are transcribed in `field_checks` from
+  [S24G](../SOURCES.md#s24g-identity-cues) and [S785B](../SOURCES.md#s785b-dominica-roster).
+  No manual selection at replay time.
+- `tag-only` gives the latest reference, winners and true caller's
+  ranks for mean relative spacing, median pulse spacing per call and
+  mean log spectrum centered per click over 1–<10 kHz. Expect ranks
+  1/1/1 and 2/1/3. Equal rank sums and pulses alone both get 2/2.
