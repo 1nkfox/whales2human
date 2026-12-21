@@ -38,3 +38,12 @@ Show pair omissions, raw rates, exclusions, individual errors and
 first continuous baseline sensitivity. Independently reconstruct
 labels and score. Next seek synchronized arrivals and prey tracks.
 Run python3 -I experiments/far_edge.py D with #179 transfer file.
+
+## After scoring
+
+T-906 failed on pairs 1 and 8, despite a .000154 average gain.
+The last B minute ends after the cue. To distinguish motion already
+underway before the cue window, also inspect B's last complete minute
+ending by the start of A's cue minute, oriented by the same fixed
+direction as the endpoint. Report the fixed predictions after removing
+positive prior changes. This descriptive check cannot rescue the rule.
