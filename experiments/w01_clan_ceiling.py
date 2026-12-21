@@ -3,8 +3,8 @@
 Synthesizes #46 (W01 within clans) and #184 (pooled Pacific length decomposition).
 For each Pacific clan, decompose the W01 matched advantage by the forecast's length
 class (<=11 ceiling-trivial vs >=12 could-fail), keeping the launch matching (same
-clan, same date). Tests whether PALI's advantage is entirely the counting ceiling
-while SH carries a genuine long-coda signal.
+clan, same date). Reports the length split of each clan's matched rows. The
+frozen point-estimate labels are not a causal claim.
 
 Caller-association timing only; S02 has no identity; no recipient claim. Every S02
 date was already used by launch and #46, so this is an exploratory reanalysis.

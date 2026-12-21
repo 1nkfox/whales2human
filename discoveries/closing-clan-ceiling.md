@@ -71,15 +71,16 @@ gate label is a point-estimate rule; the interval keeps the uncertainty visible.
 ## Robustness (descriptive; frozen gates unchanged)
 
 - **Matching sensitivity** (elapsed 50–200 ms, pace 5–20 ms): PALI long O−E stays
-  ≈0 at launch tolerances (0.00) and only +0.5…+1.83 at the loosest; SH long stays
-  **+3.5…+6.7**. These are the same matched cases under nearby tolerances.
+  ≈0 at launch tolerances (0.00) and only +0.5…+1.83 at the loosest. Across the
+  full grid SH long O−E runs **+1.00 to +6.67**. The matched count also changes,
+  so these are nearby tolerances, not the same matched cases.
 - **Independent recount** (`w01_clan_ceiling_check.py`, separate implementation)
   agrees on all 26 decisive counts, including the #46 per-clan totals and the #184
   pooled guard.
 
 ## What this changes, and what it does not
 
-- **Qualifies #46's "dialect-specific" label with a length split.** On these
+- **Describes #46's matched rows by forecast length.** On these
   matched cases, PALI long is 9/9 vs 9.00 and SH long is 5/9 vs 1.00. Splitting
   the observed totals by length does not establish what caused the difference
   between clans. A mechanism claim would need clans compared under a common
