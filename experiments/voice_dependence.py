@@ -193,18 +193,18 @@ def p_upper(values, seed: int = SEED) -> float:
     return (hits + 1) / (FLIPS + 1)
 
 
-def plant(exchanges, kind: str, q: float, rng: random.Random, base=None):
+def plant(exchanges, kind: str, q: float, rng: random.Random, aligned_already: bool = False):
     """A world with no cross-role alignment, plus a planted dependence of size q.
 
     Every pair of roles is first displaced by 20-60 s and wrapped (skipped when
-    `base` says the streams are unaligned already). Then, for each coda of
+    `aligned_already` says the streams carry no alignment to remove). Then, for each coda of
     the busiest role, with probability q the second-busiest role's next coda is
     either moved to start 0.5-1.5 s after that coda ends ("reply") or given its
     click count and duration ("copy").
     """
     world = {}
     for key, (date, streams) in exchanges.items():
-        base = dict(streams) if base is not None else twin(streams, (20.0, 60.0), rng)
+        base = dict(streams) if aligned_already else twin(streams, (20.0, 60.0), rng)
         order = sorted(base, key=lambda r: (-len(base[r]), r))
         lead, follow = base[order[0]], list(base[order[1]])
         for on, dur, n in lead:
@@ -254,8 +254,8 @@ def self_test() -> bool:
     rng = random.Random(5)
     flat = synthetic(rng, 49, "flat")
     worlds = (("independent voices", flat, "quiet"),
-              ("planted reply, q 0.3", plant(flat, "reply", 0.3, rng, base=flat), "loud"),
-              ("planted copy, q 0.3", plant(flat, "copy", 0.3, rng, base=flat), "loud"),
+              ("planted reply, q 0.3", plant(flat, "reply", 0.3, rng, aligned_already=True), "loud"),
+              ("planted copy, q 0.3", plant(flat, "copy", 0.3, rng, aligned_already=True), "loud"),
               ("shared 30 s bouts only", synthetic(rng, 49, "bouts"), "bouts"))
     ok = True
     print("self-test on synthetic streams (mean held-out score; 0 is chance)")
