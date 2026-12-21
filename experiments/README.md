@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Triplet
+
+[T-754 · Triplets at both ends](../theories/failed/triplet.md) · [plan](triplet-plan.md) · [script](triplet.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/triplet.py "$D" --rows
+```
+
+Expect 3,395 Pacific rows with primary H1–H3 scores .17597980, .29962130 and .34969034. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
