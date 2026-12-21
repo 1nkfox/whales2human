@@ -21,6 +21,7 @@ I, J = np.triu_indices(4, 1)
 class View:
     lag: np.ndarray
     direct: np.ndarray
+    long: np.ndarray
     similarity: np.ndarray
     level: np.ndarray
     flags: str
@@ -94,7 +95,7 @@ def shape(x, y):
 
 
 def features(audio, ticks, other):
-    lags, snippets, levels = [], [], []
+    lags, snippets, longer, levels = [], [], [], []
     seen, flags = set(), set()
     for t in ticks[:4]:
         if t < 20*MS or t+12*MS >= len(audio):
@@ -113,6 +114,7 @@ def features(audio, ticks, other):
             flags.add('N')
         x = audio[pos-120:pos+600]
         x = normalize(x-x.mean())
+        longer.append(x)
         autocorr = np.correlate(x, x, 'full')[719+120:719+480]
         lags.append(normalize(abs(autocorr).reshape(60, 6).max(axis=1)))
         z = audio[pos-60:pos+61]
@@ -121,7 +123,7 @@ def features(audio, ticks, other):
     within = np.zeros((4, 4))
     for i, j in zip(I, J):
         within[i, j] = within[j, i] = shape(snippets[i], snippets[j])
-    return View(np.array(lags), np.array(snippets), within, levels-np.mean(levels),
+    return View(np.array(lags), np.array(snippets), np.array(longer), within, levels-np.mean(levels),
                 ''.join(sorted(flags)))
 
 
@@ -160,7 +162,60 @@ def summarize(label, records):
         print(' exact after deletion min', *remaining.min(axis=0), 'max', *remaining.max(axis=0))
 
 
-def run(root, calls, hashes):
+
+def path_score(a, b):
+    """Compare A_i * B_j to A_j * B_i for every proposed assignment."""
+    conv = np.array([[normalize(np.convolve(x, y)) for y in b] for x in a])
+    values = np.zeros(24)
+    for i, j in zip(I, J):
+        # For p assigning A to B indices, compare products (i,p[j]), (j,p[i]).
+        sims = np.zeros((4, 4))
+        for u, v in permutations(range(4), 2):
+            sims[u, v] = abs(np.correlate(np.pad(conv[i, v], 15), conv[j, u], 'valid')).max()
+        values += sims[PERM[:, i], PERM[:, j]]
+    ranks = sum(values >= values[0]-1e-9)
+    best = values.argmax()
+    fixed = sum(PERM[best] == PERM[0]) if sum(values >= values[best]-1e-9) == 1 else 0
+    return ranks, fixed, values[0]-max(values[1:]), values[0]
+
+
+def path_checks(pairs):
+    response = np.zeros(43)
+    response[[0, 12, 42]] = [1., -.5, .3]
+    for kind in ['direct', 'long']:
+        records = [(getattr(a, kind), getattr(b, kind)) for x, y, a, b in pairs]
+        scores = []
+        full, crop = [], []
+        for (x, y, a, b), (left, right) in zip(pairs, records):
+            z = path_score(left, right)
+            print('path', kind, x[1], y[1], 'rank positions margin',
+                  z[0], z[1], round(z[2], 7))
+            scores.append(z)
+            synthetic = np.array([np.convolve(q, response) for q in left])
+            full.append(path_score(left, synthetic))
+            crop.append(path_score(left, synthetic[:, :-42]))
+        print('synthetic', kind, 'full, cropped, max absolute deviation of full sum from six',
+              sum(z[0] == 1 for z in full), sum(z[0] == 1 for z in crop),
+              max(abs(z[-1]-6) for z in full))
+        masks = {'all': [True]*len(pairs),
+                 'unclipped': ['C' not in a.flags+b.flags for _, _, a, b in pairs],
+                 'omit #485': [not (x[0] == 'sw140a_Coda_15' and x[1] in (7, 13))
+                               for x, _, _, _ in pairs]}
+        for label, mask in masks.items():
+            rows = [z for z, take in zip(scores, mask) if take]
+            if not rows:
+                continue
+            active = [p for p, take in zip(records, mask) if take]
+            control = [sum(path_score(a, active[(i+k) % len(active)][1])[0] == 1
+                           for i, (a, _) in enumerate(active))
+                       for k in range(1, len(active))]
+            print('path result', kind, label, 'n exact positions', len(rows),
+                  sum(z[0] == 1 for z in rows), sum(z[1] for z in rows),
+                  'median rank', median(z[0] for z in rows),
+                  'rotation hits', *control)
+
+
+def run(root, calls, hashes, primary=False):
     pooled = []
     for window, pairs in links(calls):
         views = {}
@@ -175,7 +230,7 @@ def run(root, calls, hashes):
                     views[key] = features(audio, calls[key], other)
                 except ValueError as ex:
                     print('abstain', key, ex)
-        records = []
+        records, path_data = [], []
         for x, y in pairs:
             if x not in views or y not in views:
                 continue
@@ -185,9 +240,12 @@ def run(root, calls, hashes):
             print('rows', x[1], y[1], a.flags or '-', b.flags or '-', order,
                   'ranks', *ranks, 'positions', *right)
             records.append((a, b))
+            path_data.append((x, y, a, b))
         summarize('window', records)
         summarize('unclipped', [(a, b) for a, b in records if 'C' not in a.flags+b.flags])
         summarize('strict', [(a, b) for a, b in records if not (a.flags+b.flags)])
+        if primary and path_data:
+            path_checks(path_data)
         pooled.extend(records)
     if pooled:
         h = np.array([score(a, b)[0] == 1 for a, b in pooled])
@@ -206,6 +264,6 @@ if __name__ == '__main__':
     calls = sheets(root, hashes)
     print('columns: lag, direct, relative shape, level')
     print('primary')
-    run(root, calls, hashes)
+    run(root, calls, hashes, primary=True)
     print('seven sheets only')
     run(root, {k: v for k, v in calls.items() if k[0]+'.xls' in short}, hashes)

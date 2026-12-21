@@ -44,3 +44,23 @@ unaltered recorded clicks for the field test. Remove a15 rows 7
 and 13, which touch the two intervals in #485, as an additional
 check. Separate checks cannot establish that all paths were direct.
 The result concerns pairing measurements, not animal identity.
+
+## Why the two windows might differ
+
+The short convolution test gave 0/9 and 0/10. The 12 ms version
+gave 4/9 and 0/10. After removing clipping it gave 3/4 and 0/7.
+The full-tail synthetic checks recovered all orders. These are
+now known results. Earlier research (#202, #534) documents the
+problem of conflicting focal labels in these clips.
+
+Before inspecting outcomes conditional on roles, stratify each
+window by the ordered pair of sheet Focal flags (00, 01, 10, 11).
+Neither use these flags for fitting nor treat them as confirmed
+roles. Show both lag and long convolution exact counts by stratum.
+Within a stratum with at least two real links, pair every A with
+each other B, preserving the ordered role labels and all four
+positions. Compare the exact-order rate with the average rate
+for those false pairs. Show what survives if a single focal
+credit is required. If the two windows lack comparable roles,
+the window difference cannot separate the assignment problem
+from a change in recording conditions.
