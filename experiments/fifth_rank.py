@@ -110,6 +110,7 @@ def motion(mat, time):
 @dataclass
 class Case:
     line: int
+    rec: str
     linked: bool
     rank: float
     x: np.ndarray  # two rows for the actual and earlier clocks
@@ -181,7 +182,7 @@ def select(root, lib, rows, tag):
         recent = [o for t, o in starts if onset - 12 <= t < onset]
         sound, u = acoustic(lib, gaps)
         x = np.array([h + [len(recent), sum(recent)] + sound for h, _ in clocks])
-        kept.append(Case(i, linked, u, x, np.array([y for _, y in clocks])))
+        kept.append(Case(i, rows[i-2]["REC"], linked, u, x, np.array([y for _, y in clocks])))
     assert len(calls) == sum(counts.values()) + len(kept)
     print(date, tag, len(calls), *(counts[k] for k in
           "role prefix rival release missing steep close".split()), len(kept))
@@ -242,6 +243,21 @@ def gain(loss):
     return 100 * (1 - loss[..., 2] / loss[..., 1])
 
 
+def displaced(cases, fit):
+    """Mean over all cyclic positions of the correction within each REC."""
+    by_rec = defaultdict(list)
+    for j, case in enumerate(cases):
+        by_rec[case.rec].append(j)
+    loss = np.empty(len(cases))
+    for indices in by_rec.values():
+        error = fit.y[indices] - fit.h[indices]
+        step = fit.plus[indices] - fit.h[indices]
+        # Each step visits each target once, with its second moment preserved.
+        loss[indices] = (error - step.mean())**2 + step.var()
+    movable = sum(len(v) for v in by_rec.values() if len(v) > 1)
+    return len(by_rec), movable, loss.mean()
+
+
 def report(name, data, fits, earlier, refit, details):
     tags = list(fits)
     groups = np.array([v.losses() for v in fits.values()])
@@ -267,6 +283,9 @@ def report(name, data, fits, earlier, refit, details):
     omit = gain((groups.sum(axis=0) - groups) / (len(groups) - 1))
     wins = sum(groups[:, 2] < groups[:, 1])
     print("prior H H+rank rotated", *(f"{v:.8f}" for v in mean[:4]))
+    rec, movable, loss = np.array([displaced(data[t], fits[t]) for t in tags]).T
+    print("segments movable rotated loss difference", int(rec.sum()), int(movable.sum()),
+          loss.mean(), loss.mean() - mean[2])
     print("gain %", gain(mean), "wins", wins, "95% bootstrap", np.quantile(gain(boot), [.025, .975]))
     print("omit", dict(zip(tags, map(float, omit))))
     # For slope b the loss is H - 2*b*cross + b*b*square.
