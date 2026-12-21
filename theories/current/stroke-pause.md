@@ -507,9 +507,21 @@ plan rule p is 0.013, see the
 
 ## Next test
 
-Freeze this rule and one added restriction: listeners that are
-**descending or level**, excluding ascents above 100 m. Test it on new
-tags where each coda's caller and the tag clock are verified against the
-sound file, and validate stroke marks against accelerometer strokes. The
-current data cannot separate a listening pause from an ascent glide.
-Only 41 of the 95 development cues come from tags other than `sw061b`.
+Freeze the plan rule unchanged, for listeners in every direction, and
+test it on new tags where each coda's caller and the tag clock are
+verified against the sound file. Use dives as the unit of uncertainty
+beside cue cases, and validate stroke marks against accelerometer
+strokes. The current data cannot separate a listening pause from
+behaviour specific to one whale in one dive. Only 41 of the 95
+development cues come from tags other than `sw061b`.
+
+A restriction to **descending or level** listeners may be scored only as
+a labelled secondary, because it has **already been seen** on the
+development data: 6/47 cues delayed against 506/8,581 controls (5.9%,
+MH +0.068), and 2/21 (MH +0.044) without `sw061b` (post hoc
+[diagnostics](#post-hoc-diagnostics-after-the-second-review)). The excess
+is not confined to ascents, so the restriction is no longer motivated by
+the ascent rival. *Earlier version* of this section proposed freezing
+the rule with that restriction ("listeners that are descending or level,
+excluding ascents above 100 m") as the next test, without saying that it
+had been examined.
