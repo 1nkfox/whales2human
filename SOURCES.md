@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @weals-theater · [#506](https://github.com/DenisSergeevitch/whales2human/pull/506) | [T-506](theories/current/rhythm-return.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment) REC, Whale, TsTo, nClicks, ICIs and Duration for returns and interval checks on the 13 single-tag streams of PR 131. Other S01 tags for clock matching only. Shared DSWP recordings plus S19A sw103a. Inspect [S07](#s07-wham-clips) and [S506M](#s506m-mauritius-transcripts) for coverage only. No data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1081,6 +1082,19 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S506M Mauritius transcripts
+
+**José Coch, Lara Berkenbaum and Olivier Adam** (2024).
+[Text mining and sperm whale communication](https://www.egc.asso.fr/wp-content/uploads/egc2024_atelier_TextMine.pdf#page=28)
+(title translated), EGC 2024, Atelier TextMine, section 3, printed
+p. 20 (PDF p. 28). Longitude 181 fieldwork in 2013–2019 for
+Maubidick with Un Océan de Vie. The study describes 138 exchanges
+and 1,622 codas. Participants can be known while the single audio
+channel prevents assigning each sequence to a caller.
+[T-506](theories/current/rhythm-return.md) checked coverage only on
+21 December 2026. No separate reuse terms identified. No transcripts
+or other content redistributed.
 
 ## Adding credit
 

@@ -4229,3 +4229,34 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Rhythm after a return
+
+[T-506](../theories/current/rhythm-return.md) compares A's opening
+pace after another marked role re-enters with A's own previous pace.
+See the [plan](rhythm-return-plan.md) and
+[diagnostics added after scoring](rhythm-return-checks.md).
+Use Python 3.11+ and the standard library from the checkout root.
+The script checks the SHA-256 hashes in [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment). Skip the downloads
+if the pinned files are already present.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/rhythm_return.py "$D" --details
+~~~
+
+Expect eight development returns on four dates, equal-date gain
++.018114, three matches on one date, and four later returns with
+−.013945. On the same six development histories the score changes
+from +.010360 to −.016549. The catalogue has 2,989 eligible pairs
+and 21 single extra intervals, six affecting opening pace.
+
+With `--details`, `target` lists candidate runs by date and length,
+`path` gives each return's lines, spans in ms, log step, reduction
+in distance to the initial span and reduction in forecast error.
+`extra gap` gives S01 and S19A lines, interval position and times in
+microseconds. Header = line 1 in both inputs. No manual scoring.

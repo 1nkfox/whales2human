@@ -21,6 +21,7 @@ HORIZON = 8 * SECOND
 
 
 def ns(s):
+    # Preserve fractional nanoseconds for the exact cross-table check.
     return Decimal(s) * SECOND
 
 
@@ -31,11 +32,12 @@ class Call:
     role: str
     t: Decimal
     gaps: tuple
-    truncated: Decimal | None = None
+    duration: Decimal
+    truncated: bool
 
     @property
     def end(self):
-        return self.t + (self.truncated if self.truncated is not None else sum(self.gaps))
+        return self.t + (self.duration if self.truncated else sum(self.gaps))
 
     @property
     def span(self):
@@ -56,11 +58,11 @@ def load(root, alternate=False, details=False):
     with path.open(newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             n = int(r["nClicks"])
-            short = ns(r["Duration"]) if alternate and n > 41 else None
-            gaps = () if short is not None else tuple(ns(r[f"ICI{j}"]) for j in range(1, n))
+            short = alternate and n > 41
+            gaps = () if short else tuple(ns(r[f"ICI{j}"]) for j in range(1, n))
             if details and i == (883 if alternate else 893):
                 print("sum minus duration in us", i, (sum(gaps)-ns(r["Duration"]))/1000)
-            yield Call(i, r["REC"], r["Whale"], ns(r["TsTo"]), gaps, short)
+            yield Call(i, r["REC"], r["Whale"], ns(r["TsTo"]), gaps, ns(r["Duration"]), short)
 
 
 @dataclass(frozen=True)
@@ -110,6 +112,8 @@ def select(calls, dates, mode="strict"):
             if first.role == anchor.role:
                 continue
             # Each immediate role change is an opportunity to start a history.
+            # In hide mode keep the intervening B for eligibility, but
+            # score as though it were absent in the first A-to-A gap.
             for k in ([1] if mode == "hide" else range(3)):
                 def add(reason):
                     losses[k, reason] += 1
@@ -339,6 +343,44 @@ def retag(alt, dates, original, details):
     alignment(original, ret, alt, details)
 
 
+def catalogue(s01, s19, details):
+    """One-to-one tag/onset joins, ignoring section names for diagnosis only."""
+    def group(calls):
+        index = defaultdict(list)
+        for c in calls:
+            index[c.rec[:6], c.t].append(c)
+        return index
+
+    a, b = group(s01), group(s19)
+    counts = Counter()
+    for key, rows in a.items():
+        matches = b.get(key, [])
+        if len(rows) != 1 or len(matches) != 1:
+            counts["no unique join"] += len(rows)
+            continue
+        x, y = rows[0], matches[0]
+        if any(len(c.gaps) < 2 or min(c.gaps) <= 0 for c in (x, y)):
+            counts["invalid"] += 1
+            continue
+        counts["eligible"] += 1
+        counts["span differs"] += x.span != y.span
+        if len(y.gaps) != len(x.gaps)+1:
+            continue
+        where = [i for i in range(len(y.gaps)) if y.gaps[:i]+y.gaps[i+1:] == x.gaps]
+        if len(where) == 1:
+            j = where[0]
+            counts["one extra"] += 1
+            residual = x.duration-sum(x.gaps)
+            agrees = abs(y.gaps[j]-residual) <= 100  # 0.1 microsecond
+            counts["residual"] += agrees
+            counts["early"] += j < 2
+            counts["early residual"] += j < 2 and agrees
+            if details:
+                print("extra gap", x.row, y.row, "position", j+1, "us",
+                      y.gaps[j]/1000, "residual us", residual/1000)
+    print("catalogue", dict(counts))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
@@ -348,6 +390,7 @@ def main():
     alt = list(load(args.root, True, args.details))
     for name, dates in (("development", cal.DEV), ("spent", cal.LATER)):
         print(name)
+        catalogue([c for c in raw.values() if c.rec[2:6] in dates], alt, args.details)
         runs = select(raw.values(), dates)
         for k in range(3):
             for back in (False, True):
@@ -358,6 +401,7 @@ def main():
                         print("target", r.day, k, "B" if r.b else "N", *[c.row for c in r.rows],
                               "gain", fmt(r.error()[2]), "recovery", fmt(r.d(-2)-r.d(-1)))
         back = [r for r in runs if r.b and r.k]
+        print("B reentries by k", dict(Counter(r.k for r in back)))
         forecast("reentry", back, True)
         movement("reentry", back)
         forecast("N", [r for r in runs if not r.b and r.k], True)
@@ -372,6 +416,10 @@ def main():
             forecast("overlap initial/return "+str(key), subset)
         forecast("hidden", select(raw.values(), dates, "hide"))
         matched = list(match(runs, args.details))
+        if len(back) < 10 or len({r.day for r in back}) < 3:
+            print("forecast support below plan minimum")
+        if len(matched) < 10 or len({b.day for b, n in matched}) < 3:
+            print("matched support below plan minimum")
         by_day("matched gain", [(b.day, b.error()[2]-n.error()[2]) for b, n in matched], True)
         by_day("prior recovery", [(b.day, b.d(-3)-b.d(-2)-n.d(-3)+n.d(-2))
                                   for b, n in matched])
