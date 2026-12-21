@@ -4229,3 +4229,40 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Click avoidance
+
+[T-PRNUM](../theories/current/click-avoidance.md) follows the
+[frozen plan](click-avoid-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against
+[click-avoid.sha256](click-avoid.sha256) with paths relative to `$D`. It
+needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/click_avoid.py "$D" --test --cases scorer.tsv
+python3 -I experiments/click_avoid.py "$D" --posthoc
+python3 -I experiments/click_avoid_check.py "$D" --cases check.tsv
+cmp scorer.tsv check.tsv
+~~~
+
+The first command takes about 10 s and prints `self-tests passed`.
+Then it reports 5,275 candidate wearer clicks: 58 with unknown clicks,
+889 duplicate in target, 126 duplicate in history, 0 echo, 36 with a
+second wearer row running, 50 with unknown other-voice clicks and
+**4,116 retained** (reconciled True). The duplicate rule removed 1,015
+opportunities, 34 of them near collisions. Of the 123 near collisions
+(77 with `x > 0`, 46 with `x < 0`), 62 come from sw061b. The output
+continues with the mean clipped outcome by side, date and tag, and the
+all-date `x` coefficient −0.503657, positive in 0 of 14 folds. Held-out
+MSE is M0 346.3394082168 and M1 346.1100311343 (gain +2.2938e-01).
+Three of four eligible dates improve. The sign-flip p is 0.9681.
+Without 2015-03-02 the gain is +3.6046e-02 and the coefficient −0.473073.
+The gates are G1 fail, G2 pass, G3 fail and G4 fail. Power is 5% of 20,
+and the reverse case is supported in 0 of 20. Then come the four planned
+sensitivity lines, ending `Verdict: inconclusive`. `--posthoc` prints
+the attraction tail (p = 0.0320), the raw coefficient (−5.046 ms per
+unit `x`), the shared-click screen (13 of 123) and the 12 nearest cases.
+The checker prints the same counts, MSEs, coefficients, S = −194.744598
+and the G4 refit, and `cmp` reports no difference. No manual steps.
