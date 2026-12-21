@@ -91,5 +91,12 @@ Only sw103a lost votes, 47 to zero. It is the sole tag on 12 April
 2016 and contributes zero observations either way. No receiver
 changed across 14 dates. The same 832 rows on 12 dates and all
 reported losses survived, including 794 retained after trimming.
-Two synthetic tests check a false winner and a tie after removing
-sentinels. The replay now reports the old vs new selections.
+The checker reports changes in receiver selection. Two synthetic
+tests check a false winner and a tie after removing unknown IDs.
+
+A third test exposed a separate discrepancy. When a duplicate
+veto left just one eligible row on a date, the checker discarded
+that row. The plan sets no two-row minimum. Both programs now keep
+the row. In S19A two dates contribute zero rows and the other 12
+contribute at least 15 each before trimming. We compared the CSV
+line numbers before and after both fixes. All 832 matched.

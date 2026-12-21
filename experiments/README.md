@@ -4254,4 +4254,6 @@ each date before refitting.
 
 After the [receiver-ranking review](https://github.com/DenisSergeevitch/whales2human/pull/853#discussion_r5002091029)
 the checker reports 47 sentinel rows on sw103a and no changed
-receiver in 14 dates. The two synthetic tests require no CSV.
+receiver in 14 dates. Three synthetic tests require no CSV. They
+check a false winner, a tie and a date with one eligible row after
+the cross-tag duplicate check.

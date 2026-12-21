@@ -21,16 +21,21 @@ def select_tag(group, tags):
 def read(path):
     if sha256(path.read_bytes()).hexdigest() != '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856':
         raise ValueError(path)
-    tags = defaultdict(list)
     with path.open(encoding='utf-8-sig') as f:
-        for i,r in enumerate(csv.DictReader(f),2):
-            t = r['Tag']
-            n = int(r['nClicks'])
-            v = [round(float(r[f'ICI{j}'] or 0)*1e7) for j in range(1,min(41,n))]
-            if not 3<=n<=41 or min(v)<=0:
-                v = []
-            focal = r['Focal']=='1.0' and r['Whale']=='1' and int(r['IDN'])>0
-            tags[t].append((i,r,v,focal))
+        yield from select_rows(csv.DictReader(f))
+
+
+def select_rows(records):
+    tags = defaultdict(list)
+    for i,r in enumerate(records,2):
+        t = r['Tag']
+        n = int(r['nClicks'])
+        v = [round(float(r[f'ICI{j}'] or 0)*1e7) for j in range(1,min(41,n))]
+        if not 3<=n<=41 or min(v)<=0:
+            v = []
+        focal = r['Focal']=='1.0' and r['Whale']=='1' and int(r['IDN'])>0
+        tags[t].append((i,r,v,focal))
+
     for day in sorted({t[:5] for t in tags}):
         group = sorted(t for t in tags if t[:5]==day)
         tag = select_tag(group, tags)

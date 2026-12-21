@@ -31,22 +31,26 @@ def observations(path):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856":
         raise ValueError("Expected S19A retag.csv")
-    by_day = defaultdict(lambda: defaultdict(list))
     with path.open(encoding="utf-8-sig", newline="") as f:
-        for line, rec in enumerate(csv.DictReader(f), 2):
-            n = int(rec["nClicks"])
-            gaps = ()
-            if 3 <= n <= 41:
-                spans = tuple(ticks(rec[f"ICI{j}"]) for j in range(1, n))
-                if all(x > 0 for x in spans):
-                    gaps = spans
-            wearer = (rec["Whale"] == "1" and rec["Focal"] == "1.0"
-                      and int(rec["IDN"]) > 0)
-            day, month, year = rec["Date"].split("-")
-            month = {"מרץ": "03", "מאי": "05"}.get(month, month)
-            stamp = date(int(year), int(month), int(day))
-            assert stamp.timetuple().tm_yday == int(rec["Tag"][2:5])
-            by_day[stamp][rec["Tag"]].append((line, rec, wearer, gaps))
+        return select_rows(csv.DictReader(f))
+
+
+def select_rows(records):
+    by_day = defaultdict(lambda: defaultdict(list))
+    for line, rec in enumerate(records, 2):
+        n = int(rec["nClicks"])
+        gaps = ()
+        if 3 <= n <= 41:
+            spans = tuple(ticks(rec[f"ICI{j}"]) for j in range(1, n))
+            if all(x > 0 for x in spans):
+                gaps = spans
+        wearer = (rec["Whale"] == "1" and rec["Focal"] == "1.0"
+                  and int(rec["IDN"]) > 0)
+        day, month, year = rec["Date"].split("-")
+        month = {"מרץ": "03", "מאי": "05"}.get(month, month)
+        stamp = date(int(year), int(month), int(day))
+        assert stamp.timetuple().tm_yday == int(rec["Tag"][2:5])
+        by_day[stamp][rec["Tag"]].append((line, rec, wearer, gaps))
 
     selected = {}
     changes, revised_counts = [], []
@@ -88,8 +92,7 @@ def observations(path):
                     continue
                 chosen.append((tag, line, gaps, ipi))
         selected[tag] = len(chosen)
-        if len(chosen) > 1:
-            cases.extend(chosen)
+        cases.extend(chosen)
     print("sentinel rows by tag", dict(Counter(revised_counts)),
           "changed receivers", changes, "over", len(by_day), "dates")
     print("selected and eligible", sorted(selected.items()))
