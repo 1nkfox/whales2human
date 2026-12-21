@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Offset site
+
+[T-702 · Locate a displaced click](../theories/failed/offset-site.md) · [plan](offset-site-plan.md) · [script](offset_site.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/offset_site.py "$D" --rows
+```
+
+Expect Pacific 8 ms accuracies 0.65528308, 0.62317152 and 0.62767009, with 30, 115 and 6 ties. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
