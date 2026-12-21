@@ -172,7 +172,7 @@ def score(name, edges):
                   *(round(float(mean(c)), 5) for c in zip(*keep)))
 
 
-def deletions(edges, values):
+def deletions(edges, values, details):
     counts = Counter()
     for e in edges:
         if not e.decisions()[0]:
@@ -185,8 +185,64 @@ def deletions(edges, values):
                     outcomes.add("loss")
                 elif not flag(*dif):
                     outcomes.add("reversal")
+                    if details:
+                        print("removed", *e.ids, "coda", side+1, "field", k, "change", *dif)
         counts[e.label, tuple(sorted(outcomes))] += 1
     print("flag deletion outcomes", dict(counts))
+
+
+def pattern(a, b):
+    if abs(a) > CUT and abs(b) > CUT:
+        return "same" if flag(a, b) else "opposed"
+    return "A" if abs(a) > CUT else "B" if abs(b) > CUT else "neither"
+
+
+def subsets(raw, kept, values, scored, details):
+    """Exploratory checks specified in switch-flag-checks.md."""
+    for method in ("ends", "odd-even"):
+        halves, counts = {}, defaultdict(Counter)
+        for link in sorted(kept):
+            n = int(raw[link[0]]["nClicks"])
+            count = counts[DATES[raw[link[0]]["REC"][2:5]]]
+            if n < 6:
+                count["short"] += 1
+                continue
+            spans = ((1, 2, 3), (n-2, n-1, n)) if method == "ends" else ((1, 3, 5), (2, 4, 6))
+            try:
+                left, right = [tuple(median(values[i][k] for k in span) for i in link)
+                               for span in spans]
+            except KeyError:
+                count["missing"] += 1
+                continue
+            halves[link] = (left, right)
+            change = tuple(y-x for x, y in zip(left, right))
+            count["tested"] += 1
+            if flag(*change):
+                count["flags"] += 1
+                if details:
+                    print("within", method, *link, *change)
+        for day, count in sorted(counts.items()):
+            print(method, day, dict(count))
+        print(method, "all", dict(sum(counts.values(), Counter())))
+        if method == "ends":
+            outcomes = Counter()
+            for e in scored:
+                try:
+                    first, second = halves[e.ids[:2]], halves[e.ids[2:]]
+                except KeyError:
+                    outcomes[e.label, "missing"] += 1
+                    continue
+                a, b = [tuple(y-x for x, y in zip(u, v)) for u, v in zip(first, second)]
+                status = "no opening flag"
+                if flag(*a):
+                    status = "confirmed" if flag(*b) and a[0]*b[0] > 0 else "not confirmed"
+                outcomes[e.label, status] += 1
+            print("first vs last", dict(outcomes))
+    late = {2724, 2726, 2728, 2730, 2734}
+    other = [e for e in scored if not late.intersection(e.ids[::2])]
+    for name, sample in (("primary", [e for e in scored if e.old < 2]),
+                         ("all", scored), ("omit late", other)):
+        print(name, "directions", dict(Counter((e.label, pattern(*e.difference)) for e in sample)))
 
 
 def main():
@@ -202,11 +258,12 @@ def main():
     primary = [e for e in scored if e.old < 2]
     for name, group in (("primary", primary), ("all", scored)):
         score(name, group)
-        deletions(group, values)
+        deletions(group, values, args.details and name == "all")
         score(name+" no double", [e for e in group if not e.double])
         score(name+" disjoint", list(disjoint(group)))
     for n in range(3):
         score(f"old endpoints {n}", [e for e in scored if e.old == n])
+    subsets(raw, kept, values, scored, args.details)
     if args.details:
         for e in edges:
             err = [max(abs(a-b) for a, b in zip(ipi.intervals(raw[i]), ipi.intervals(raw[j])))

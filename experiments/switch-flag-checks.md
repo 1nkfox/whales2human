@@ -28,3 +28,24 @@ positions available in both calls and on both tags, compare first
 three to first three and last three to last three. Report same-sign
 repeat of any opening flag separately for SS and RR. Report missing
 coverage. This cannot tune the original decision or supply new dates.
+
+## Short-coda follow-up after checking coverage
+
+The six-click requirement left 24 within-coda checks, no flags, and
+only seven RR and **no** SS for the boundary comparison. To diagnose
+whether evidence is confined to part of shorter calls, use the first
+two and last two fields in codas with at least four clicks. This uses
+the two-field idea from [PR 192](../theories/failed/pulse-repeat.md).
+It is a different, noisier estimator, not a rescue of the primary test.
+Leave 0.10 ms and the shared direction fixed. No overlap in the fields.
+Report the within-coda control, count opening flags and how many
+persist at the end with the same sign, by SS/RR for all and the primary
+subset. Also show how often both parts agree with a full-coda flag,
+on its original annotated class. No more field splits.
+
+For the single unexpected RR, report the change in start-time offset
+between tags (B minus A) and the range of offsets across the aligned
+clicks of each coda. Compare with all primary SS and RR via median
+absolute change in start offset. These are diagnostics for path and
+timing changes only. Two unsynchronized tags, uncertain direct paths
+and possible source movement do not identify a whale.
