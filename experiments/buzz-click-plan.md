@@ -35,3 +35,35 @@ This is an exploratory data audit.
    across gaps. Keep the [arrival and reversal test](buzz-slowing-plan.md)
    unchanged. No scoring unless audio coverage, identity, direct train
    arrival and continuous pressure are independently established.
+
+## Can the few five-minute spans even contain a forecast?
+
+The four requested pairs fail depth coverage. I have seen the longest
+spans and some match counts, including matches after reversing gaps.
+Five tags in the initial prefix grouping reach 300 s somewhere, one
+with three such spans. No depths or turn counts inspected in those
+spans. These are observations at click times. No independent pressure
+coverage, caller identity or raw audio is assumed.
+
+As an optimistic diagnostic allow the finite per-click depths at
+their printed times, retaining only distinct time positions. Flag
+conflicts at a repeated time and abstain there. For every click t
+with the full 300 s bracket inside one span, round each earlier
+boundary and the two later boundaries down to the last depth as in
+[the prior work](buzz-braking-plan.md). Apply the unchanged
+[movement and turn criteria](buzz-turn-plan.md#freeze-the-direction-before-the-turn)
+through the final 15 s. Count decisions, eligible and outcomes by
+span. Require an eligible window before treating any tag as a lead.
+Neither a hit nor a miss in this check is a response score.
+
+Challenge the day grouping. Compare the split by dropping the final
+letter with year and day digits including any longer suffixes. In
+particular the separate author list distinguishes sw16_134a (Norway)
+from sw16_134ad (Dominica). Do not assign a country to an ambiguous
+tag or count combinations as verified encounters. Report any extra
+pair. For the priority dates check whether matches survive holding
+the start offset to ±60 s about the published estimate. Also check
+the 2021 Azores and 2018 Dominica offsets reported in #429. Count
+both 10- and 20-click runs and reversed runs under the 100 ms gap
+definition. These clocks may themselves be based on shared marks.
+Exclude none of the original failures.
