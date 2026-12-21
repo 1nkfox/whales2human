@@ -83,3 +83,70 @@ No raw data in the checkout. Command target from its root with Python
 3.12, NumPy, SciPy, xlrd and FFmpeg is the scripts in this directory with
 an external input and output directory. Record hashes, full replay and
 intermediate counts. No test of species-wide behavior or receiver intent.
+
+## Signal rules before measuring (after 7703da7c)
+
+We have verified 30 S06 files. The archive index and earlier #85, #202
+and #485 results are known. No new eligibility or pulse scores yet.
+
+Use a 4th-order 2–20 kHz Butterworth bandpass, forward and reverse.
+Our estimator takes the largest absolute unnormalized autocorrelation
+at 1–10 ms inclusive on a symmetric ±12 ms segment around the local
+peak. Earliest lag wins ties. No overlap-count normalization. A secondary
+estimator uses ±6 ms for the segment with the same lag search. The
+shorter window cannot include both leading peaks separated by >7 ms
+when the target is centered. It can still contain a long lag. This
+window test deliberately challenges the interpretation as a robust
+pulse measurement. The publication's original pulse picker is unknown.
+
+S06. Filter at native rate then take every fourth sample (72 kHz).
+Detect 0.25 ms RMS peaks ≥8 times channel median, ≥2 ms apart and
+≥100 ms from boundaries. Snap to largest magnitude within ±0.15 ms.
+Link sensor 3 to each of 4 and 5 by reciprocal best absolute normalized
+waveform correlation ≥.75 over ±0.5 ms, allowing ±0.2 ms of jitter
+with zero padding. Require both matches within 55 ms. Repeat with
+sensors 4 and 5 timestamps artificially delayed by 500 ms. For each
+pair of triples with close and distant sides, take the smallest
+qualifying separation and the largest distant one, ties by sensor
+number. Orient to the first arrival on the close side and also
+check the second. Count other matched arrivals within 30 ms of
+either on the distant side as possible interference. A stronger
+screen requires each triple's span ≤55 ms, at least two other triples
+separated from it by 30 ms to 3 s supporting its two relative delays
+to 1 ms, no third matched event within 30 ms on the far side, and
+different delay patterns. Check for plausible echo alternatives.
+Without direct-path localization even this is a signal comparison only.
+Report counts through all gates including any overlaps lost. Do not
+choose cases by the height of the pulse-spacing peak.
+
+S04. Use 60 kHz PCM and snap within ±0.5 ms of each worksheet mark
+independently. Require 60 ms from edges and the peak ≥8 times median
+absolute amplitude over ±50 ms on both tags. Keep only links with a
+maximum deviation from the median between-tag delay ≤1 ms across
+the coda. Report clipping (any sample at ≥.999 full scale within
+±12 ms) and repeat excluding clipped target or donor pairs. For each
+isolated target sort the other eligible codas cyclically by worksheet
+row within the same pair of recordings. Select the first, then its
+first eligible isolated click. Also repeat with the last eligible coda
+and last eligible click. Do not infer the donor came from another whale.
+
+Mix a ±6 ms donor centered on its local peak and tapered at the outer
+1 ms, into a copy of the target recording. Scale peak magnitudes to
+1:1, no clipping after addition. Compare placements of ±2.5, 3.5, …,
+9.5 ms to controls at ±32.5 through 39.5 ms. Distant superpositions
+lie outside the estimator by design. Confirm agreement with the clean
+baseline. Run both receivers in turn with the other untouched, and
+reverse which receiver gets the earlier donor. Score the increase in
+the fraction of picks above 7 ms on the mixed side relative to clean,
+averaging both receiver assignments, offsets and clicks within coda,
+then equally across codas. The symmetric crossover cancels any fixed
+difference between receivers. Report changes on each tag, both files,
+leave-one-coda-out, and within each lag. Test a half and double peak
+ratio, a shorter window and a time-reversed donor at the same peak.
+Report how often a new long pick lies within 0.10 ms of the imposed lag.
+With ≥10 codas across both file pairs, a ≥10 point gain positive in
+both pairs and both receivers and after each omission supports a
+susceptibility of this estimator at matched levels. A nonpositive
+gain with that coverage fails the controlled prediction. Otherwise
+inconclusive. Report failures of transfer between settings. All
+mixtures are interventions on recorded signals from one date.
