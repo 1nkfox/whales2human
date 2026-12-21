@@ -1,0 +1,97 @@
+# T-300 · Can the mark choose between two moments on the same whale?
+
+21 December 2026 UTC · @lazarevtill with OpenAI Codex
+
+The [previous grid](../theories/failed/buzz-grid.md) found lower
+error for a general increase than for marks alone on the May calf.
+We know these examples. No new date is reserved on those records.
+Freeze this different, exploratory test before scoring it.
+
+## Look for an actual arrival
+
+Check all PRs after #422 and each of the seven [same-day pairs](../SOURCES.md#s300g-search-for-paired-recordings)
+against original sources. I have already seen the Atlantic cruise
+table and some conflicting Gulf dates. Check other leads including
+the Azores. Keep durations, common time on animals and pulse matches
+separate. Accept a new encounter only with an identified feeding
+train on A matched on B, verified direct arrival in B's clock,
+resolved competitors, covered control audio and uninterrupted
+pressure at intervals ≤3 s over [t−240,t+60]. Apply the
+[original forecast](buzz-slowing-plan.md) once per untouched
+qualified date. A depth-profile listing or overlap alone cannot pass.
+
+## Thirty comparisons at fixed odds within the same recipient
+
+If no new arrival qualifies, test the mark proxy. Use [Travel](buzz-grid-plan.md)
+alarms, including the first eligible tick and then 60 s spacing per
+whale. Require both guarded minutes before and at the decision, with
+unchanged date coverage and pressure checks. No fitted parameters.
+Compare two alarms on the same whale going the same way on the same
+date. Each has its own risk assigned at the alarm. For evaluation only,
+given that exactly one reversed, what probability did the forecast
+assign to the right one? This cancels any common odds increase for
+the whale, direction or date. It cannot control a changing prey patch.
+
+Cross two outcomes with three mark definitions and five movement
+scores in that order, last index fastest.
+
+1. **Turn** uses the original 60 s reversal. **Cross** additionally
+   requires B to move ≥3 m farther in its prior direction after t,
+   then end ≥3 m on the other side of its depth at t. This rejects
+   a turn already at its extreme or a temporary pause. Use every
+   depth sample, positive down.
+2. **Earlier** uses [t−180,t−120) and **Later** [t−120,t−60).
+   **Stable** uses Earlier but requires the exact set of marked
+   other tags to agree at every integer shift from −20 through +20 s.
+   Leave out two marked companions, unknown coverage and unstable
+   decisions. Keep marked and blank moments, including same-label
+   comparisons. These are the same imperfect mark streams. A blank
+   does not prove silence.
+3. Define v as absolute mean speed in the last minute, u in the
+   preceding minute and w as the final 15 s progress in the previous
+   travel direction divided by 15. All three are positive by design.
+   Let b = log(v/w). Each score below is a log relative risk on the
+   odds scale. A larger score predicts a turn.
+   - **Brake** uses b.
+   - **Two** uses b + log(u/v), comparing to the earlier pace.
+   - **Curve** adds to b the difference between the first and last
+     30 s signed speeds divided by v.
+   - **Stop** adds to b the fraction of final 15 s spent making no
+     forward progress. Use five consecutive 3 s net changes to keep
+     sensor rates comparable.
+   - **Trace** adds to b the difference of the two 30 s slopes
+     fitted by least squares to 3 s samples, divided by v.
+     Use the same 3 s grid ending at t and floor sample times.
+
+For each score, multiply odds by 1.5 only on marked alarms, fixed as
+before. For a turn i and non-turn j the conditional probability is
+logistic(score_i − score_j). Compare negative natural log probability
+on all pairs, then separately on opposite labels. Give every scored
+turn and marked decision. Count unique turns, hit and missed turns,
+comparisons and exclusions. Average within date then equally over dates
+with comparisons. Pair counts are dependent. There is no train/test
+reuse of a fitted model and no inference from independent pairs.
+
+## Try to disprove it
+
+Keep the movement distribution. Rotate all mark streams jointly by
+each nonzero multiple of 60 s in the date span, wrapping at boundaries,
+recomputing exclusions. Report fractions matching or improving the
+observed saving. Repeat on pairs ≥300 s apart, pairs from the same
+continuous excursion at ≥100 m, and with each recipient or date
+removed in turn. Use only common eligible opportunities within each
+comparison. Also report the equal-date gain after removing May alarms
+within 300 s of 2728, 4980, 11935 and 15240 s. No imputing an empty
+date as zero.
+
+At least three distinct marked turns on at least two dates must face
+an unmarked non-turn in the same direction to support a verdict.
+With support, nonpositive mean saving defeats the rule. A candidate
+needs ≥.01 nats saved per pair, positive after every date omission,
+positive for disjoint histories, and a strictly better saving than
+95% of rotations on each contributing date. Otherwise inconclusive.
+Record every pass, no tuning or selection. Verify the paired scores
+by a second calculation. Stop without claiming replication.
+
+Replay from the root using the pinned environment and files with
+`python -m experiments.buzz_choice GULF DOMINICA --cases`.
