@@ -4292,3 +4292,29 @@ For panel lines 0 and 1 mean absolute and energy. True treats
 shifted rivals as missing. Compare the last eight panels of
 repeat.log with independently.log. Expect ten overlapping pairs,
 139 and 136 retained rows, 17 shifted rivals in each reduced panel.
+
+## Forecasts at native peak times
+
+[T-986 plan](remote-peaks-forecast-plan.md) · [Report](../theories/current/remote-peaks.md#forecasts-at-native-peak-times)
+
+Python 3.11+, NumPy and xlrd. Supply [S01](../SOURCES.md#s01-dominica-dialogues)
+DominicaCodas.csv, [S02](../SOURCES.md#s02-pacific-codas)
+pacific_coda_data.csv v2, then [S62R](../SOURCES.md#s62r-remote-codas)
+Remote containing all 33 XLS files and WAVs in the
+[manifest](paired-opening.sha256). Keep the 12 earlier sheets
+in one directory. If supplying the other 21 separately, append
+their directory as the fourth argument. Original terms apply.
+
+```sh
+python3 -IB experiments/remote_peaks_forecast.py "$DOMINICA" "$PACIFIC" "$REMOTE"
+```
+
+Verify 20 dated and 136 additional rows, two stereo views of row
+91, and missing peak A at mark 7 of CETI23-070 row 7. For S02
+training and energy picks E expect Unique losses .306197 vs
+.207143 and .234484 vs .204529. Columns are model, nearest,
+history and prior. The script also prints per-day losses, worst
+relative misses, omitted-file gain ranges, a second training
+source and direct and common rounding rates. The two checks
+of the ridge probabilities and all clock offsets run inline.
+The S120 name lookup follows the earlier remote waveform test.

@@ -7,6 +7,8 @@ T-986 · [#986](https://github.com/DenisSergeevitch/whales2human/pull/986)
 · [Replay](../../experiments/README.md#remote-waveform-peaks)
 · [Code](../../experiments/remote_peaks.py)
 
+[Native peak forecasts](#forecasts-at-native-peak-times) still lose to nearest openings on the unique assignment task in both panels.
+
 **Update.** [In the additional files](#retiming-the-additional-worksheets),
 rounding changes the count in 4 or 5 of 136 rows after filtering.
 
@@ -248,3 +250,116 @@ reader also passed synthetic boundary checks. A shifted rival can
 be another sound, a reflection or a different part of the same
 event. Neither peak rule establishes caller or path. A prospective
 check needs independent dates with finer timing and localization.
+
+## Forecasts at native peak times
+
+[Plan](../../experiments/remote-peaks-forecast-plan.md)
+· [Reproduce](../../experiments/README.md#forecasts-at-native-peak-times)
+· [Code](../../experiments/remote_peaks_forecast.py)
+
+**Similar openings still beat the model at forecasting a unique
+assignment.** This holds with both peak rules in both panels.
+The two merger flags have far fewer examples. Their apparent
+advantages depend on the training archive and competing peaks.
+
+### What was scored
+
+Replay [T-993](https://github.com/DenisSergeevitch/whales2human/pull/993)
+on the first three gaps conditional on seven marked clicks. The
+targets concern gaps 4 to 6 of the same row. Unique asks whether
+one permutation of the first three duration shares minimizes
+absolute distance to the last three. Its cue is the minimum
+separation between two opening shares. Both and Tolerance use
+the corresponding opening flags to forecast the ending criteria
+defined above. The fourth click contributes to both halves.
+This tests a timing representation. It cannot distinguish vocal
+production from propagation, mark selection or a shared timing error.
+
+Train on [S02](../../SOURCES.md#s02-pacific-codas) separately
+from [S01](../../SOURCES.md#s01-dominica-dialogues) with at least
+two eligible rows a day. Respectively 6,485 calls on 206 dates
+and 961 on 63. As in T-993, fit linear ridge with penalty 10 and
+training standardization. Clip to [0,1]. History has opening log
+gaps and total, shares, ordered shares and comparison signs.
+For Unique add squares and pairwise share distances to history.
+Nearest takes one example per training date by Euclidean distance
+in three log gaps. Recompute Unique using each test opening
+against the donor ending. Prior is the training event fraction.
+
+Keep the earlier dated and additional overlap-filtered S62R
+panels separate. No pooling with the two singletons below.
+Equal dates for the first, equal rows for the second.
+Brier loss, lower is better. S02 training, original worksheets
+then peak rules A and E, with the earlier selection unchanged.
+
+| Panel | Target | Times | Positives | Model | Nearest | History | Prior |
+|---|---|---|---:|---:|---:|---:|---:|
+| 136 additional | Unique | sheet | 62 | 0.235823 | 0.196925 | 0.253753 | 0.272531 |
+| 136 additional | Both | sheet | 9 | 0.055260 | 0.064810 | 0.055780 | 0.065586 |
+| 136 additional | Tolerance | sheet | 11 | 0.068775 | 0.078976 | 0.069082 | 0.079831 |
+| 136 additional | Unique | A | 69 | 0.239337 | 0.209004 | 0.259110 | 0.260967 |
+| 136 additional | Both | A | 9 | 0.055189 | 0.064810 | 0.055702 | 0.065586 |
+| 136 additional | Tolerance | A | 11 | 0.068658 | 0.078976 | 0.068928 | 0.079831 |
+| 136 additional | Unique | E | 70 | 0.234484 | 0.204529 | 0.256159 | 0.259315 |
+| 136 additional | Both | E | 9 | 0.055183 | 0.064810 | 0.055697 | 0.065586 |
+| 136 additional | Tolerance | E | 11 | 0.068650 | 0.078976 | 0.068922 | 0.079831 |
+| 20 dated | Unique | sheet | 7 | 0.291794 | 0.206509 | 0.332060 | 0.292790 |
+| 20 dated | Both | sheet | 4 | 0.094202 | 0.133331 | 0.096383 | 0.135895 |
+| 20 dated | Tolerance | sheet | 4 | 0.089654 | 0.132679 | 0.091482 | 0.135328 |
+| 20 dated | Unique | A | 9 | 0.315521 | 0.240839 | 0.364706 | 0.275137 |
+| 20 dated | Both | A | 4 | 0.094118 | 0.133331 | 0.096294 | 0.135895 |
+| 20 dated | Tolerance | A | 4 | 0.089402 | 0.132680 | 0.091196 | 0.135328 |
+| 20 dated | Unique | E | 7 | 0.306197 | 0.207143 | 0.357644 | 0.304023 |
+| 20 dated | Both | E | 4 | 0.094048 | 0.133331 | 0.096231 | 0.135895 |
+| 20 dated | Tolerance | E | 4 | 0.089399 | 0.132680 | 0.091243 | 0.135328 |
+
+The model for Unique ranks second on the dated worksheet but
+third under A and E. For CETI23-232 row 4 it gives probability
+1 under E even though more than one permutation minimizes cost.
+Nearest gives .510. After any one file is omitted, nearest
+still beats the model under E by .060–.144 on dated rows and
+.016–.036 on the additional rows.
+
+With E the training source matters for Both. Changing to S01
+reverses the small gain over history in both panels (.131993
+vs .131878 and .064581 vs .064469). S01 has only one positive
+training example. The test opening Both flag varies in just one
+of 20 and five of 136 rows relative to the mode. Both and
+Tolerance have only four positives each on the five dates.
+
+A complete train 17 ms away under either rule makes five dated
+and 17 additional rows suspect. Without those 17, Tolerance
+under E loses to history .075540 vs .075240. Omitting one file
+at a time from 136 gives gains over history of −.000239 to
++.000585. The reversal also occurs with A. In the same 119
+retained rows, direct rounding changes maxima in 4 (A) or 3
+(E), common rounding in 444 or 432 of 11,424 offset cells.
+None change on the five dates under either clock. A cell is
+a clock position for a row, not an additional observation.
+
+### Two files excluded from the earlier forecast
+
+Of 91 CETI22-027 rows only row 91 qualifies. The two channels
+differ in all seven waveform windows but give identical peak
+times within each detector. Both peak rules and the worksheet
+give three negative targets. For Unique the E model assigns
+about .811, nearest .534. Losses .657605 and .285135.
+Count this as one example, with unverified date.
+
+Of seven CETI23-070 rows only row 7 qualifies, on 1 March by
+the earlier S120 lookup. A misses the seventh mark. The sheet
+and E give Unique only. Under E the model beats nearest for
+Unique (.053962 vs .115468). Neither singleton has a complete
+shifted rival or any change in maxima on available views.
+An unavailable view is kept missing. Neither adds an eligible
+date with at least two calls.
+
+The 20 calls fall below 30 and the 136 have no verified dates.
+The training and test code reproduces T-993 features. A separate
+least squares solver checked the fitted probabilities. The
+T-986 checks compare peak pickers, integer labels and all 96
+offsets by two calculations. For this run we verified full WAV
+hashes at extraction and reused the local sample windows. The
+published script reads original files directly. We need new
+dated recordings with variation across at least five dates
+before interpreting a gain as transfer across encounters.
