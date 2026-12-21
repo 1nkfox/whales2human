@@ -109,7 +109,7 @@ class Session:
     profiles: dict
 
 
-def sessions(marks, kind, tolerance):
+def historical_sections(marks, kind, tolerance):
     bad = set()
     for keys in grouped(marks, lambda k: marks[k][0]).values():
         for i, j in combinations(keys, 2):
@@ -131,6 +131,11 @@ def sessions(marks, kind, tolerance):
                 count["retained"] += 1
             else:
                 count["other_type"] += 1
+    return sections, count
+
+
+def sessions(marks, kind, tolerance):
+    sections, count = historical_sections(marks, kind, tolerance)
     chosen = {}
     for (day, unit, rec), keys in sections.items():
         roster = tuple(sorted(keys))
