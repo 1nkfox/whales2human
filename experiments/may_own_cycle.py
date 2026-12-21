@@ -579,6 +579,9 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None):
     out(f"  without w: beta_cue {bnw[0]:.8f} (HR {math.exp(bnw[0]):.8f}), gain vs (a) {gnw:.8f}")
     out(f"  without {dom} (refitted): beta_cue {b_nodom:.8f}, events {len(D_nodom)}, "
         f"O {observed(D_nodom)}, E_own {e_own(D_nodom):.8f}")
+    g_nd, per_nd = heldout(D_nodom)
+    out(f"  post hoc (added after the first scored run): held-out gain without {dom} {g_nd:.8f}; "
+        + "; ".join(f"{d}: n {n}, {g:.8f}" for d, (n, g) in sorted(per_nd.items())))
     prep2, acc2 = prepare(sheets, dup_rule="wearer")
     ivs2, why2, ctx2 = build(prep2)
     D2 = make_design(ivs2, ctx2)
