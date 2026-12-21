@@ -132,3 +132,15 @@ to every synthetic bearing, period 300 s with zero phase at time
 zero. This is a hypothetical shared measurement disturbance. Do
 not estimate a real heading change from it. Check once with the
 fixed parameters, including an unfavorable result.
+
+## Two apparent misses
+
+With the frozen journal criterion 76 of 78 target centers have
+support, missing green j=14 and 33. Those centers are medians,
+which can bridge an empty space between separated runs. Before
+changing the comparison, retain both misses. As a diagnostic find
+the nearest actual green column to each of the two target median
+times within its bin, taking the earlier tie. Check agreement
+there under the original 3 s, 3° and three-column criterion and
+report what happens excluding both cases. This cannot create
+new observations.
