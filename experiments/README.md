@@ -4229,3 +4229,13 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Which timing signs follow from the late windows?
+
+For [T02](../theories/current/lead-window-bounds.md), the [replay](lead-window-bounds.md)
+keeps the original late flags on S19A and May S04 while varying exact
+onset times. The part near a later wearer start must have a shortage
+on 15 of 16 dates. The remaining date gives zero. This also happens
+in May with 19 late starts against 16.93 expected. The signs alone
+cannot settle why whales call. Includes exact bounds, small synthetic
+checks and the clock and coverage sensitivities.
