@@ -87,3 +87,25 @@ in support, and distinguish measurement checks from replication.
 Publish code and summary only. Planned run from the project root
 with the report in an external directory D, Python and a PDF reader,
 `python3 -I experiments/spanish_bearing.py "$D/coda.pdf"`.
+
+## After scoring the plotted circles
+
+Of 14 issues, only eight can be scored, all on the same pair.
+Paired saved .275230° over H (seven wins) and lost .110304° to
+Extra B (six losses). The verdict is insufficient. Neither the
+±2 s checks nor the line coordinates rescue the central comparison.
+Each marker is printed .12 or .24 pt to the right of a vertex.
+Retain the original screen and results.
+
+The horizontal grid looks coarse compared with 15 s. For a coverage
+diagnostic vary the minimum number of columns to two and three
+instead of four everywhere (including in crowd checks). At each
+setting show the entire 15 s bin-origin cycle at integer seconds
+from −7 to +7, with the original endpoints (only timestamps in
+[0,3300) after offset). Show how many of the 15 choices beat Extra B
+and how many pass the two .10° thresholds and coverage screen at
+once. Dependence on the bin origin would weaken the transfer.
+There is no selection of a preferred origin or support rule here.
+Also enumerate all within-track nonzero rotations for the primary
+and check the score from the outlined circles using a separate PDF
+reader. These checks are descriptive.
