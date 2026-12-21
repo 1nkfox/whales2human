@@ -124,10 +124,29 @@ def sample(views, outdir):
           + ", ".join(f"{'/'.join(k)} {pop[k]}" for k in sorted(pop)))
 
 
-def verdict(reading, audio, table):
-    if reading is None:
+def parse_reading(text):
+    """'3.12' -> (3.12, 3.12); '3.0-3.4' -> (3.0, 3.4); 'ambiguous' or '' -> None."""
+    text = text.strip()
+    if text in ("", "ambiguous"):
+        return None
+    if "-" in text:
+        lo, hi = (float(x) for x in text.split("-"))
+        return (lo, hi)
+    v = float(text)
+    return (v, v)
+
+
+def right(value, rng):
+    lo, hi = rng
+    if lo == hi:
+        return abs(value - lo) <= max(0.08, 0.03 * lo)
+    return lo - 0.03 <= value <= hi + 0.03
+
+
+def verdict(rng, audio, table):
+    if rng is None:
         return "ambiguous"
-    ok = lambda v: abs(v - reading) <= max(0.08, 0.03 * reading)
+    ok = lambda v: right(v, rng)
     a, t = ok(audio), ok(table)
     return {(True, True): "both right", (True, False): "table wrong", (False, True): "audio wrong",
             (False, False): "both wrong"}[(a, t)]
@@ -140,12 +159,12 @@ def score(views, outdir):
     pop = {(r["source"], r["focal"], r["size"]): int(r["n"]) for r in csv.DictReader(open(out / "population.csv"))}
     res = []
     for c, k in sorted(key.items()):
-        rd = reads[c]["reading"].strip()
-        reading = None if rd in ("", "ambiguous") else float(rd)
+        rng = parse_reading(reads[c]["reading"])
+        reading = None if rng is None else round((rng[0] + rng[1]) / 2, 4)
         a, t = float(k["audio"]), float(k["table"])
-        v = verdict(reading, a, t)
-        tkind = kind(reading, t) if reading is not None else "?"
-        akind = kind(reading, a) if reading is not None else "?"
+        v = verdict(rng, a, t)
+        tkind = ("match" if right(t, rng) else kind(reading, t)) if rng is not None else "?"
+        akind = ("match" if right(a, rng) else kind(reading, a)) if rng is not None else "?"
         res.append(dict(case=c, source=k["source"], focal=k["focal"], size=k["size"], conf=k["conf"], audio=a,
                         table=t, reading=reading, verdict=v, table_kind=tkind, audio_kind=akind))
     print("## Blind adjudication: per case")
@@ -169,28 +188,35 @@ def score(views, outdir):
                 print(f"  focal={f} {src}: {len(g)} cases; table wrong {c['table wrong']}, audio wrong {c['audio wrong']}, "
                       f"both wrong {c['both wrong']}, both right {c['both right']}, ambiguous {c['ambiguous']}; "
                       f"audio right among decisive {c['table wrong']}/{dec}")
-    print("\n## Estimated table error rate (|reading - table| beyond tolerance), stratum-weighted")
-    for src in ("S07", "S04"):
-        for f in ("1", "0"):
-            total = sum(n for (s, ff, z), n in pop.items() if s == src and ff == f)
-            if not total:
-                continue
-            est, lo_, hi_ = 0.0, 0.0, 0.0
-            parts = []
-            for z in ("control", "agree", "small", "large"):
-                n = pop.get((src, f, z), 0)
-                g = [r for r in res if (r["source"], r["focal"], r["size"]) == (src, f, z) and r["reading"] is not None]
-                if z == "agree":
-                    g = [r for r in res if (r["source"], r["focal"], r["size"]) == (src, f, "control") and r["reading"] is not None]
-                k = sum(r["table_kind"] != "match" for r in g)
-                p = k / len(g) if g else (0.0 if z in ("control", "agree") else float("nan"))
-                lo, hi = wilson(k, len(g)) if g else ((0.0, 0.0) if z in ("control", "agree") else (0.0, 1.0))
-                est += n * p
-                lo_ += n * lo
-                hi_ += n * hi
-                parts.append(f"{z} {k}/{len(g)} of pop {n}")
-            print(f"  {src} focal={f}: {est / total:.1%} (bounds from stratum Wilson limits {lo_ / total:.1%}–{hi_ / total:.1%}); "
-                  + "; ".join(parts))
+    print("\n## Estimated error rates, stratum-weighted over views with both values")
+    print("  Agreement strata (|d| <= 0.10 ms) count as right for both sides: all 8 sampled controls were.")
+    print("  Ambiguous readings are left out of their stratum's denominator. Bounds use stratum Wilson limits.")
+    for side in ("table", "audio"):
+        for src in ("S07", "S04"):
+            for f in ("1", "0"):
+                total = sum(n for (s_, ff, z), n in pop.items() if s_ == src and ff == f)
+                if not total:
+                    continue
+                est = lo_ = hi_ = 0.0
+                parts, kinds_w = [], Counter()
+                for z in ("small", "large"):
+                    n = pop.get((src, f, z), 0)
+                    if not n:
+                        continue
+                    g = [r for r in res if (r["source"], r["focal"], r["size"]) == (src, f, z) and r["reading"] is not None]
+                    k = sum(r[side + "_kind"] != "match" for r in g)
+                    lo, hi = wilson(k, len(g)) if g else (0.0, 1.0)
+                    p_ = k / len(g) if g else float("nan")
+                    est += n * p_
+                    lo_ += n * lo
+                    hi_ += n * hi
+                    for r in g:
+                        if r[side + "_kind"] != "match":
+                            kinds_w[r[side + "_kind"]] += n / len(g)
+                    parts.append(f"{z} {k}/{len(g)} decided of pop {n}")
+                kw = ", ".join(f"{k} {v / total:.1%}" for k, v in sorted(kinds_w.items()))
+                print(f"  {side} {src} focal={f}: {est / total:.1%} of {total} views "
+                      f"(bounds {lo_ / total:.1%}-{hi_ / total:.1%}); {'; '.join(parts)}; by kind: {kw}")
     kinds = Counter((r["focal"], r["table_kind"]) for r in res if r["reading"] is not None and r["table_kind"] != "match")
     print("\n## Kinds of table error among adjudicated cases:", dict(kinds))
     akinds = Counter((r["focal"], r["audio_kind"]) for r in res if r["reading"] is not None and r["audio_kind"] != "match")
