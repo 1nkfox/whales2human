@@ -11,6 +11,8 @@ Exploratory analysis by @yes-i-like-pina-coladas with Codex. The Dominica Sperm 
 
 The more general delay prediction failed. Extrapolating the delay from the first three clicks gave 9 of 22 later tag positions above threshold. A constant delay gave 17. Each of 11 click positions appears twice. Neither these paired views nor different measurements of the same signal multiply the evidence.
 
+A [background check](../../experiments/receiver-wave-review.md#background-depends-on-the-candidate) following [#517](https://github.com/weals-theater/whales2human/blob/6ce2229da49e7a73f93d076de7cbbf7a1c01471c/theories/failed/fifth-spectrum.md#a-nearby-pulse-counted-as-background) shows why a signal threshold alone cannot resolve the fifth click. A neighboring pulse dominates the earlier candidate's background. At the worksheet time the earlier candidate itself falls in the background. Keep both candidates for independent review.
+
 ## What would distinguish a second source?
 
 Have independent annotators mark both recordings with the predictions and old labels hidden. Check which fifth pulse continues the preceding four on both receivers. Compare the repeated series against independently measured source locations, depth and surface geometry on new encounters. A second localized source moving independently of the first, or a lag inconsistent with the proposed path, would count against a simple delayed copy. Require independent credit before treating a second train as a reply.
