@@ -316,6 +316,10 @@ A second automated review (three findings) followed.
   - same-cluster risk sets: 0.566 (0.35–0.90);
   - the own pause's share: 68%, left undetermined by a clip bootstrap;
   - a clip jackknife for the primary: 0.43–1.06.
+- **Two remaining alternatives in [#888](https://github.com/DenisSergeevitch/whales2human/pull/888)** (@lemonleks, plan frozen before scoring, independent recount matched).
+  - Faint unmarked codas: 8 of 39 faint groups pass an echo screen and a rhythm screen. With them added, HR stays at 0.676 (p 0.008).
+  - The wearer's previous gap: strata by tag × cluster × previous-gap tercile give 0.591 (p 0.006). On S19A the same strata moved #465's residual to 0.89.
+  - Both still pass T-465's gates. The clip jackknife intervals still include 1, and under the strata only 81 of 234 starts keep a cue contrast.
 
 ## Reproduce
 
