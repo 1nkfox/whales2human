@@ -1,0 +1,37 @@
+# T-1000 · Implementation choices and audit trail
+
+[Plan c9c0910](https://github.com/Waland2/whales2human/commit/c9c0910dbf4b47f2e83d27f7d48161deef0a1483)
+· [PR #1000](https://github.com/DenisSergeevitch/whales2human/pull/1000)
+
+## Before either score
+
+The two named pairs' later marks still fall in the same second by direct
+inspection. Four WAV headers agree with their proposed durations. Input
+checks found missing intervals, including line 396. Use the later of
+reported and reconstructed ends for blocking incomplete rows only.
+Use original gap precision for the 2 ms match. Screen unsafe intersections
+tag-wide. The ±15/30 ms checks also search tag-wide. For the recent
+activity strata count earlier starts in the block, including only safe
+rows. For the lead placebo use (t, t + 1 s]. Each date is one tag. Keep
+even dates with no varying cue if there are scoreable returns. Re-seed
+per panel and use one common shift per block for all voices.
+
+For the stereo comparison use A's click nearest B1 as the anchor. Learn
+A exemplars from the same offset on its other clicks and B exemplars
+from B2 onward. Omit exemplars within 2 ms of a competing marked click.
+Check shared samples around the crop-implied offset (±1 ms). Use B's
+clip for B and A's for A. At each center take the largest summed absolute
+amplitude within ±0.5 ms. Compare the two channels together by normalized
+dot product (zero outside the window). Vote B only if its best score
+exceeds A's. Compare a parabolically interpolated cross-channel delay
+to the train medians, requiring ≤2 µs to the winner and >4 µs to the
+other for a directional call, borrowing the scales from #914.
+
+Hold out each A exemplar, then add each later B exemplar to that A
+peak-to-peak without amplitude scaling. Hide both exemplars used for
+the mixture from the template banks. Use the **correlation** vote for
+these controls. Require ≥2 exemplars per bank and ≥80% correct both
+for A alone and for A+B to interpret a directional template choice as
+distinguishing a mixture. These are sensitivity checks on these clips,
+not independent trials or a limit on fainter arrivals. An A-like pulse
+alone never establishes a missing B. Keep both starts in the bounds.
