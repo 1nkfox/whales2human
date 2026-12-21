@@ -996,3 +996,15 @@ inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 118
 == Per-coda IPI, scorer against the independent recount (added after an internal review before merging; the plan requires agreement within 0.001 ms)
   codas 1184; IPI from both 1184, from one only 0; max |difference| 8.882e-16 ms; over 0.001 ms 0; same reliable flag 1184
 ```
+
+## Addendum E, written after the review checks and before running it: are the inserted groups echoes?
+
+The `--insert` sensitivity treats the 25 listener-like unannotated groups as missed codas of the listener. An echo of an annotated coda would carry its click pattern, delayed. If the source coda is the listener's own, the echo would also carry the listener's pulse interval. E asks how many of the 25 are such replicas.
+
+- **Replica rule.** A candidate is a replica if its pick gaps match the gaps of an annotated coda of any voice that started 0.01–3.0 s earlier. At least 3 consecutive gaps must each agree within 2 ms at a single alignment; the candidate may match a contiguous part of the source's gaps.
+- **Printout.** For each candidate:
+  - recording, start, bin, number of picks and IPI;
+  - the latest annotated end before it, with that coda's voice role for the listener;
+  - replica or not, with the source row and delay if it is one.
+- **Re-run.** The `--insert` primary block, with only the non-replica candidates added.
+- **Reading (reported only, frozen verdict unchanged).** Say at least half of the candidates in the cue window, (0, 2] after an end, are replicas. Then the page reports the non-replica insertion as the main missed-coda sensitivity. Otherwise it keeps the full insertion.
