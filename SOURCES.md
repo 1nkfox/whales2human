@@ -113,6 +113,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @PureTuber [#336](https://github.com/DenisSergeevitch/whales2human/pull/336) | [T-336 Pitch motion](theories/failed/three-click-pitch.md) | Reuse [S19A](#s19a-retagged-deployment) as [SP1](#sp1-retagged-openings) · Three-click timing, focal flags, wearer grouping and pulse-spacing audit. Reuse [S01](#s01-dominica-dialogues) for a role and competing-mark check and [S06](#s06-depth-and-posture) for prior movement and ten-second pitch windows, adding 103a. [SP2](#sp2-swimming-gaits) · Motivation. [SP3](#sp3-attribution-methods) · Attribution methods. |
 | 2026-12-20 | @vezmenov · [PR #136](https://github.com/DenisSergeevitch/whales2human/pull/136) | [spectral](experiments/README.md#spectral-entry-test) T-58 and [paired](experiments/README.md#paired-opening-test) T02 | [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings), [S05](#s05-birth-encounter), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment), [S58B](#s58b-spectral-labels), [S62R](#s62r-remote-codas) · Replay [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) and [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) to verify command order and outputs. No new data or external material. |
 | 2026-12-20 | @vezmenov · [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332) | [T01](theories/current/calf-stay.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment), [S-T18](#s-t18-tag-wearers). Recheck [#325](https://github.com/DenisSergeevitch/whales2human/pull/325) with prior posture and depth. Check arrival evidence and the May 12 2016 deployments. [17 input hashes](experiments/calf-stay.sha256). |
+| 2026-12-20 | @vezmenov · [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157) | [T-95](theories/failed/shared-foraging.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Check a common two-hour shift using [S148M](#s148m-norwegian-minute-records) and compare the two depth fields. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @khakhulin · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) | [T02 · Delayed starts](theories/failed/recipient-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues on 106a, 114b, 119a, 061b, 078a, 085a and 090a for grouped training. Reuse [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch sheets as in [T-213](theories/failed/next-turn.md). Reconstruct local starts and ends, match elapsed time, rotate streams and score quarter-second forecasts. No raw data added. |
 | 2026-12-20 | @vezmenov · [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361) | [W03](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) | Recheck Jacobs et al. [S06](#s06-depth-and-posture) methods and 30 deployment 1 WAVs. Correct the #43 sediment attribution and compare speed assumptions for the same matches. |
@@ -157,6 +158,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 wearer split](theories/failed/identity-reply.md#what-this-cannot-exclude) | Post hoc review correction. Reuse [S19A](#s19a-retagged-deployment) `Tag`, `Whale`, `nClicks` and intervals on **all** tag views, including the alternate views 106b, 114a, 119a, 078b, 078c, 090a, 091a, 100a and 133a, only to flag role-1 rows with equal length and all gaps within 2 ms across tags on a date. The method follows [latest-gap](theories/failed/latest-gap.md#checking-both-tags) ([#21](https://github.com/DenisSergeevitch/whales2human/pull/21)). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 exclusion rule](theories/failed/identity-reply.md#exclusions-reconciled) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns and rows as the T-189 row above, rerun with the plan's step-3 exclusion rule as a sensitivity and with the extra conservative screen counted separately. No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
+| 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -616,6 +618,10 @@ of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
 
+Table 1 labels its times UTC. The [T-101 timing check](https://github.com/vezmenov/whales2human/blob/a6a3c5b2a82abeee8936721cea48c3012c65f351/SOURCES.md#s101c-clock-comparison)
+verifies the discrepancy found in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+These are relative clock labels for T-95.
+
 ## S101B Buzz tables
 
 Saana Isojunno and Patrick J. O. Miller,
@@ -757,6 +763,10 @@ exposure measurements. See [When the noise goes on](https://doi.org/10.1242/jeb.
   SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
 - [Field definitions](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt),
   SHA-256 `8606fbf638d88f5d49b99e3ed9c5ddeda60530c1aabe3a26ef2734bbcf49b1bd`.
+
+Use mtab columns Tag_ID, Start_UTC, sfromtot, depth_first, depth_mean
+and availability of nBUZZ for sw05_199a/b/c. Reconstruct origins
+and compare S23 depths under two joins. No source data redistributed.
 
 [T-216](theories/failed/regular-time.md) uses mtab row names,
 Tag_ID, Start_UTC, sfromtot, Session, depth_first, depth_mean,
@@ -1068,6 +1078,11 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 ## S81D Dolphin response time
 
 **Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) cites the [published abstract](https://pubmed.ncbi.nlm.nih.gov/21361463/) for the range of mean tone-response times of the fastest of three trained bottlenose dolphins. No threshold for sperm whales was taken from this work. No data, figures or code were reused.
+## S91G Pulse interval size
+
+**Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
+
+[T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
 
 ## Adding credit
 
