@@ -4291,3 +4291,23 @@ each collection. The check compares all 52 mean losses to the printed
 nine decimals using separate record readers, assignment masks and a
 dual ridge fit. The worst rows give excess loss, case, date, outcome
 and the two losses. Resampling covers scored dates without refitting.
+
+## Minority timing with nested date selection
+
+[T-886 plan](sixth-code-audit-plan.md) · [Results](../theories/current/sixth-code.md#selecting-a-rival-inside-training)
+
+Reuse G, D and the same checked S03, S58B and S19A files from
+the sixth-label transfer. Run with Python and NumPy.
+
+```sh
+python3 -IB experiments/sixth_nested.py "$G" "$D"
+```
+
+The two readers traverse Dominica in different orders. Match by
+prefix and the four log gaps rounded to ten decimals, require
+unique keys and check date partitions, labels and full history.
+The second solver checks all inner and outer predictions on the
+same design matrices with augmented least squares. Date lines show
+n, events, assignment, original, selected and history loss. Expect
+16 selections of 1243 and one of 3241 on S03. The worst lines
+include the excess, date, file line, event and three losses.

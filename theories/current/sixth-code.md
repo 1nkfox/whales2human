@@ -3,7 +3,9 @@
 T-886 · [#886](https://github.com/DenisSergeevitch/whales2human/pull/886)
 · @weals-theater with OpenAI Codex · 21 December 2026 · exploratory
 
-**Retire the longest-gap rule. Keep the minority question open.**
+**Update.** [Nested selection](#selecting-a-rival-inside-training) defeats the original alignment. The general timing question remains open.
+
+**Initial result.** Retire the longest-gap rule. Keep the minority question open.
 Once the model knew the exact five-letter prefix and gap positions,
 a label change across the longest gap made the forecast worse. The
 mean gap before the minority letter helped by 0.35% against that
@@ -212,3 +214,44 @@ orders on new dates with at least four outcomes per class, labels
 derived from truncated recordings and independent source assignments.
 The catalogue alone cannot establish availability at mark five or
 what any animal heard.
+
+## Selecting a rival inside training
+
+**Retire the advantage of the actual gap assignment.** Previously
+1243 had won after looking at all 24 assignments. Could that advantage
+survive choosing a competitor without the test date? Under the
+[frozen rule](https://github.com/weals-theater/whales2human/commit/cd343048702675449f97b23048865c01149fdb62)
+it did. The broader question of timing beyond history stays open.
+
+At mark five, predict the rarer prefix letter at six on the same
+eligible records as above. On each outer Galápagos split, select
+one of 23 alternative cue assignments by withholding each of the 16
+training dates in turn. Refit on all 16 and score the omitted date.
+History always retains the actual order. The gap order 1243, which
+exchanges the last two gaps in the cue, won selection 16 times.
+For 30 April, the selection was 3241. That alternative lost .220829
+versus .179558 with the original. For Dominica, select once using
+all 17 Galápagos dates. The same assignment 1243 applies throughout.
+
+| Test | Events / cases | Dates | History | Original | Selected | Original wins vs selected |
+|---|---:|---:|---:|---:|---:|---:|
+| Galápagos | 35 / 91 | 17 | .198330 | .197639 | .195245 | 7 |
+| Dominica | 5 / 12 | 4 | .290901 | .275700 | .268987 | 1 |
+
+Lower equal-date Brier loss wins. The gain of original over selected
+was −.002394 in Galápagos. With 9,999 resamples of fixed date scores,
+the central 95% interval was −.009110 to +.005353. Omitting each date
+gave −.005123 to −.001200. On 22 March 2023 line 483, a minority
+return, the original incurred .529905 against .356594. In Dominica
+the mean gain was −.006713 (interval −.026610 to +.011672, omissions
+−.015285 to +.002866). On line 1161 in codasp.csv the original lost
+.811513 against .754608 on another return.
+
+The original lost to a predeclared comparison on the supported
+Galápagos panel despite beating history. Dominica fell short of 20
+cases and five dates. The interval permits a reversal. All dates
+and the original ranking informed the decision to test selection,
+and the inner comparisons share training data. No particular substitute
+order is confirmed. To distinguish timing from assignment effects,
+freeze both rules before collecting fresh dates, and generate labels
+from truncated audio. [Commands](../../experiments/README.md#minority-timing-with-nested-date-selection).
