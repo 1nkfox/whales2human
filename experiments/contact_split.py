@@ -346,13 +346,14 @@ def clock(trials, rec, delay):
 
 def hindsight(trials, rec):
     """Allow every time its own outcome-optimal sex adjustment, irrespective of cue."""
-    scores = {}
+    scores, gains = {}, {}
     for z in trials:
         row = errors(z, True)
         # Gain at d is 2*r*d - d**2. Recover r from the value at d=.10.
         r = (gain(row) + .01)/.2
         d = min(.15, max(0, r))
         scores[z.t] = (row[0]-2*r*d+d*d, row[6])
+        gains[z.t] = row[0]-row[6], gain(row)
 
     def compare(times):
         return tuple(map(fmean, zip(*(scores[t] for t in sorted(times)))))
@@ -367,17 +368,27 @@ def hindsight(trials, rec):
         seen = set()
         for s, _ in offsets(trials, one, 65):
             cover = frozenset(z.t for z in trials if a+s <= (z.t-70)*NS and (z.t-65)*NS <= b+s)
-            hits = frozenset(z.t for z, _, _ in match(trials, one, shift=s))
-            seen.add((cover, hits))
+            cases = match(trials, one, shift=s)
+            hits = frozenset(z.t for z, _, _ in cases)
+            split = frozenset(z.t for z, _, c in cases if c.split)
+            seen.add((cover, hits, split))
         return seen
 
     first, second = map(patterns, ORIGIN)
-    samples = {(h | j) - (a & b) for (a, h), (b, j) in product(first, second)}
+    samples = {}
+    fixed = []
+    for (a, h, s), (b, j, v) in product(first, second):
+        times = (h | j) - (a & b)
+        if times not in samples:
+            samples[times] = sum(gains[t][0] for t in times)
+        saved = sum(gains[t][1] for t in (s | v) - (a & b))
+        fixed.append((samples[times] - saved)/len(times))
     diff = [(best - persist, len(times)) for times in samples if len(times) >= 12
             for best, persist in [compare(times)]]
     print("independent clocks: file patterns, sets, >=12, sizes, excess range",
           len(first), len(second), len(samples), len(diff),
           (min(map(len, samples)), max(map(len, samples))), min(diff), max(diff))
+    print("fixed rule excess range", min(fixed), max(fixed))
 
 
 def main():
@@ -399,8 +410,13 @@ def main():
             diagnostics(cases, video)
         clock(trials, rec, delay)
     hindsight(trials, rec)
+    nominal = {z.t: gain(errors(z, c.split)) for z, _, c in match(trials, rec)}
     for target in ("first", "last"):
-        summary(target+" follow-up", match(grid(video, target), rec))
+        alt = match(grid(video, target), rec)
+        summary(target+" follow-up", alt)
+        other = {z.t: gain(errors(z, c.split)) for z, _, c in alt}
+        print("changed gains", [(t, nominal.get(t), other.get(t)) for t in sorted(nominal.keys() | other.keys())
+                                if abs(nominal.get(t, 0)-other.get(t, 0)) > 1e-12])
 
 
 if __name__ == "__main__":

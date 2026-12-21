@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from fractions import Fraction as Q
 from itertools import product
+from math import lcm
 from pathlib import Path
 from statistics import mean
 
@@ -87,6 +88,63 @@ def read_book(path):
     return starts, marks
 
 
+def check_clocks(frames, audio):
+    """Sweep shift intervals in half-ns. At a shared boundary check both endpoints."""
+    ns = 10**9
+    starts, marks = audio
+
+    def patterns(k):
+        edits = defaultdict(list)
+
+        def interval(t, low, high, status):
+            low, high = max(low, -120*ns), min(high, 120*ns)
+            if low <= high:
+                edits[low].append((t, status))
+                edits[high+1].append((t, -status))
+
+        # A fifth click wins from just after the later click leaves until
+        # this one leaves. The left edge of the forecast window is open.
+        calls = sorted((round(xs[4]*ns), line, min(g[:2]) >= 1.5*max(g[2:]))
+                       for line, xs, g in marks[k] if len(xs) >= 5)
+        for t in frames:
+            hi = (t-65)*ns
+            lo = hi-5*ns
+            start, stop = 2*(hi-round(max(starts[k])*ns)), 2*(lo-round(min(starts[k])*ns))
+            interval(t, start, stop, 1)  # 1 covered, 2 other, 3 split
+            later = hi+120*ns
+            for x, _, split in reversed(calls):
+                first = 2*max(lo-x, hi-later)+1
+                interval(t, max(first, start), min(2*(hi-x), stop), 1+split)
+                later = x
+        state, out = defaultdict(int), defaultdict(set)
+        for shift in sorted(edits):
+            if shift > 120*ns:
+                break
+            for t, delta in edits[shift]:
+                state[t] += delta
+            covered = frozenset(t for t in frames if state[t])
+            out[covered].add(tuple((t, state[t]-2) for t in frames if state[t] >= 2))
+        return out
+
+    scale = lcm(*(v.denominator for row in frames.values() for v in row))
+    cost = {t: [int(v*scale) for v in row] for t, row in frames.items()}
+
+    def partial(group, exclude):
+        totals = set()
+        for choices in group:
+            vals = [cost[t][flag] for t, flag in choices if t not in exclude]
+            totals.add((sum(vals), len(vals)))
+        return totals
+
+    left, right = map(patterns, sorted(starts))
+    differences = []
+    for a, b in product(left, right):
+        for (x, n), (y, m) in product(partial(left[a], b), partial(right[b], a)):
+            differences.append(Q(x+y, scale*(m+n)))
+    print("independent patterns", sum(map(len, left.values())), sum(map(len, right.values())),
+          "excess vs persistence", float(min(differences)), float(max(differences)))
+
+
 def check(path, video, audio, delay):
     report = path.read_text(encoding="utf-8").split(f"delay {delay} excluded")[1].split("times, rows, split")[0]
     reported = [line.split() for line in report.splitlines() if line.startswith(("case ", "whale "))]
@@ -95,6 +153,7 @@ def check(path, video, audio, delay):
     require(len(entries)+len(whales) == len(reported), "duplicate entries")
     starts, marks = audio
     losses, grouped = [], defaultdict(list)
+    frames = {}
     for t in range(1420, 2070, 5):
         stamps = [min(video, key=lambda v: abs(v-u)) for u in (t-8, t-3, t+5)]
         if any(abs(v-u) > 1 for v, u in zip(stamps, (t-8, t-3, t+5))):
@@ -104,6 +163,17 @@ def check(path, video, audio, delay):
         targets = prior & y.keys()
         if "Allan" not in targets or len(targets) < 3:
             continue
+        group = Q(sum(b[w] for w in prior), len(prior))
+        if delay == 65:
+            # Excess squared loss over firmer persistence, by split status.
+            def excess(w, flag):
+                update = Q(-flag if w == "Allan" else flag, 10)
+                last = Q(2*b[w]-1, 10)
+                residual = (1 + a[w] + b[w]*2 + group)/6 - y[w]
+                return (update-last)*(2*residual+update+last)
+
+            frames[t] = [(excess("Allan", i) + mean(excess(w, i) for w in targets-{"Allan"}))/2
+                         for i in (0, 1)]
         high = t - delay
         files = [k for k, v in starts.items() if min(v) <= high-5 and max(v) >= high]
         if len(files) != 1:
@@ -122,7 +192,6 @@ def check(path, video, audio, delay):
                 (int(k[-3:]), line, split, conflict) and abs(float(v[4])-t+fifth)<1e-8
                 and all(abs(float(u)-s)<.001 for u,s in zip(v[7:10], stamps)), f"cue {t}")
         total = [Q(0)]*5
-        group = Q(sum(b[w] for w in prior), len(prior))
         for w in targets:
             weight = Q(1, 2 if w == "Allan" else 2*(len(targets)-1))
             p = (1 + a[w] + b[w]*2 + group)/6
@@ -145,6 +214,8 @@ def check(path, video, audio, delay):
         null.append([sum(group[j][1] for j in range(n) if group[j-i][0]) for i in range(n)])
     shifts = list(product(*null))
     print("rotations", sum(sum(v) >= (scores[0]-scores[1])*len(losses) for v in shifts), len(shifts))
+    if delay == 65:
+        check_clocks(frames, audio)
 
 
 def main():
