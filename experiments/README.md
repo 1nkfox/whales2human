@@ -4229,3 +4229,20 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## W04 equal alarm counts
+
+[Plan](fourth-budget-plan.md) · [Result](../theories/failed/fourth-budget.md).
+Use the unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
+from [Start with one file](#start-with-one-file). Python standard library only.
+
+```sh
+python3 -I experiments/fourth_budget.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect `total 362 42 56 26 28 28 28 9 17.2800`. In order these
+are eligible calls, sevens, alarms per rule, sharp hits, short-gap
+hits, least and most short-gap hits under ties, replacements and
+mean shifted hits. Add `--details` for CSV line numbers and the
+two predictions and outcome (1 means seven predicted or observed)
+on every error or disagreement. No manual relabeling.
