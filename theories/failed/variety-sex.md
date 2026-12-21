@@ -37,6 +37,15 @@ Conversely, assigning eight entirely new types on March 19 gives at most
 excluded rows explains this switch. Sampling different activities or
 misattributing retained calls still could.
 
+**What distinction matters?** Count clicks alone and the switch goes
+away (.268 → .333). [After seeing the counts](https://github.com/Waland2/whales2human/commit/684999b3267d0cdd487385a6b4442d7509645248),
+we split just the five-click calls by whether the second click came
+within 180 ms, the pace rule used below. On March 19 none of 52
+five-click calls opened quickly. On March 31, 13 did and 13 did
+not. That split alone adds 13 × 13 = 169 different pairs, moving
+165/496 to 334/496. Even [without using the catalogue's type or NOISE labels](https://github.com/Waland2/whales2human/commit/5548039d63237fdc3d32bba3264472490c5efdd2),
+the timing split puts Fork at .420, .413 and .673 on the three dates.
+
 These [post hoc bounds](https://github.com/Waland2/whales2human/commit/b2cec874ad7ea84c63932607a77a0effb713bbf3)
 and the middle date followed the two-date check. Count Fork once.
 [Tønnesen et al., S196T](../../SOURCES.md#s196t-tag-inventory) identify
@@ -136,6 +145,9 @@ had nearby peaks. The same adjustment helped on **819 → 857**, cutting
   in either role. Relative to fixed the result flips without February 3.
   Using only the first turn per fragment gave .149624 vs H .076686.
   Equal turns gave .150096 vs .113282. S82R variety gave .149420.
+  Using counts alone gave .189008, splitting fives by pace .154079
+  and including untyped histories in that split .146712 on the
+  same turns. Corresponding male ranks were 7, 10 and 10 out of 13.
 * Follow high variety more instead, error .121908. Move halfway only
   for known females, .194385, or only adults, .191324. Use A's earlier
   rate at fixed weight, .108118. Rotate X within caller and date.
@@ -175,7 +187,7 @@ fragments found no more four-peak turns, even searching all shifts
 from −300 to +300 ms in 1 ms steps on the scored fragments themselves.
 
 The [field assignments](../../SOURCES.md#s82r-recording-identifiers)
-use photo IDs and pulses within clicks. We lack event-level tracks.
+can use photo IDs and pulses within clicks. We lack event-level tracks.
 A peak can be a different caller or an echo. A missing peak is ambiguous.
 Clip selection uses eventual duration. The forecast is retrospective
 given these links and published types. We cannot establish an arrival

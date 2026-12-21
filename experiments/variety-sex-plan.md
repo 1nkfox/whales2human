@@ -243,3 +243,7 @@ is using the catalogue's NOISE exclusion. Repeat the same split on
 the 42 opportunities fixed, and on the tag rows that pass credit and
 matching even when untyped. This removes type labels from D entirely.
 The historical panel still conditions on the original eligibility.
+
+Including untyped histories gave 10/13 and .146712. Fork scored .420,
+.413 and .673 on the three dates with this label-free distinction.
+The verdicts stand.

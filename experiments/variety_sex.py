@@ -95,6 +95,10 @@ def diversity(types):
     return 1 - sum(comb(v, 2) for v in Counter(types).values()) / comb(n, 2)
 
 
+def split_five(n, quick):
+    return "5q" if n == 5 and quick else str(n)
+
+
 def marker_scores(calls, field="kind", draws=2):
     out = {}
     for i, series in group(calls, lambda c: c.who).items():
@@ -331,10 +335,13 @@ def audit(rows, calls):
         print("oracle without", day, scores(sub)[0], monotone(sub, weights(sub), False))
     print("equal turns", *map(fmean, zip(*(t.errors() for t in rows))))
     print("first per fragment", *scores([g[0] for g in group(rows, lambda t: t.fragment).values()]))
+    def opening(c):
+        return split_five(len(c.gaps)+1, c.quick)
+
     for label, category in [("alternative types", lambda c: c.other),
-                            ("count", lambda c: len(c.gaps)+1 if c.kind else None),
-                            ("split five", lambda c: (len(c.gaps)+1, len(c.gaps) == 4 and c.quick)
-                             if c.kind else None)]:
+                            ("count", lambda c: str(len(c.gaps)+1) if c.kind else ""),
+                            ("split five", lambda c: opening(c) if c.kind else ""),
+                            ("all openings", opening)]:
         alt = []
         recoded = [replace(c, kind=category(c)) for c in calls]
         for t in rows:
@@ -405,7 +412,8 @@ def tags(d):
             for j in range(1, int(a["nClicks"])))
 
     for (day, i), label in roster.items():
-        reasons, kinds, strict, openings = Counter(), [], [], []
+        reasons = Counter()
+        kinds, strict, openings, untyped = [], [], [], []
         for r in tagged:
             if (r["Date"][:2], r["IDN"]) != (day, i):
                 continue
@@ -423,10 +431,11 @@ def tags(d):
                 reasons["mismatch"] += 1
             elif "NOISE" in r["CodaType"]:
                 reasons["untyped"] += 1
+                untyped.append(split_five(int(r["nClicks"]), float(r["ICI1"]) <= .180))
             else:
                 kinds.append(r["CodaType"])
                 n = int(r["nClicks"])
-                openings.append((n, n == 5 and float(r["ICI1"]) <= .180))
+                openings.append(split_five(n, float(r["ICI1"]) <= .180))
                 t = float(s["TsTo"])
                 same = [o for o in dialogue[s["Tag"]] if abs(t-float(o["TsTo"])) <= .001 and match(r, o, 1)]
                 if (len(same) == 1 and same[0]["Whale"] == "1"
@@ -439,8 +448,9 @@ def tags(d):
         print("tag", day, i, dict(reasons), "typed", len(kinds), dif, len(pairs), "D", value)
         print("strict", day, i, len(strict), diversity(strict) if len(strict) >= 10 else None)
         if len(kinds) >= 10:
-            print("count and split five", day, i, diversity([n for n, _ in openings]),
-                  diversity(openings), "quick fives", openings.count((5, True)))
+            print("count and split five", day, i, diversity([x.rstrip("q") for x in openings]),
+                  diversity(openings), "quick fives", openings.count("5q"),
+                  "including untyped", diversity(openings+untyped))
         if i == "5151":
             # Extreme completions put all missing calls in the largest type or each in a new one.
             n = reasons.total()
@@ -490,11 +500,13 @@ if __name__ == "__main__":
     parser.add_argument("--audit", action="store_true", help="post hoc checks on the full panel")
     parser.add_argument("--tags", action="store_true", help="additional March 2015 check")
     args = parser.parse_args()
+    if args.audit and not args.all:
+        parser.error("--audit requires --all")
     data, good = load(args.folder, args.all)
     marker(good, args.details)
     panel = turns(args.folder, data, good)
     report(panel, args.details)
-    if args.audit and args.all:
+    if args.audit:
         stability(good)
         audit(panel, good)
     if args.tags:
