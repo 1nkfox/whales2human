@@ -3920,7 +3920,7 @@ differences are integer nanoseconds. Negative gain marks a worse update.
 [T-325 report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
 [script](paired_stay.py) · [independent check](paired_stay_check.py)
 
-Keep the [S01 CSVs](#start-with-one-file) (`sperm-whale-dialogues.csv` and `DominicaCodas.csv`) in `$D/S01`. Put the [S19A table](../SOURCES.md#s19a-retagged-deployment) in `$D/S19A`. From [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture), download these 13 `prh10.mat` files manually to `$D/S06`: 106a, 106b, 119a, 119b (`sw14_`), and 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b (`sw15_`). Both scripts verify every input against [inputs.sha256](inputs.sha256). No manual steps. Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
+Keep the [S01 CSVs](#start-with-one-file) (`sperm-whale-dialogues.csv` and `DominicaCodas.csv`) in `$D/S01`. Put the [S19A table](../SOURCES.md#s19a-retagged-deployment) in `$D/S19A`. From [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture), download these 13 `prh10.mat` files manually to `$D/S06`: 106a, 106b, 119a, 119b (`sw14_`), and 078a, 078b, 078c, 090a, 090b, 091a, 091b, 100a, 100b (`sw15_`). Both scripts verify every input against [inputs.sha256](inputs.sha256). Apart from that download, there are no manual steps. Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2.
 
 ```sh
 python3 -m venv "$D/stay-env"
