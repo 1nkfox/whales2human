@@ -4,7 +4,7 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from datetime import date, timedelta
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from math import ceil, dist
 from pathlib import Path
 from runpy import run_path
@@ -210,12 +210,22 @@ def box(pairs, tolerance, refs, radius):
     # Centering is linear. Squared distance is convex, and the difference
     # between two squared distances is affine, so checking 16 corners suffices.
     gaps = np.array([a.gaps for a, _ in pairs])
-    corners = []
+    if tolerance is None:
+        widths = np.max(abs(gaps-np.array([b.gaps for _, b in pairs])), axis=1)[:, None]
+        label = "observed per call"
+    else:
+        widths = tolerance
+        label = str(tolerance/MS)+" ms"
+    corners, margins, nearest = [], [], []
     for signs in product((-1, 1), repeat=4):
-        x = np.log((gaps+tolerance*np.array(signs))/S).mean(axis=0)
+        x = np.log((gaps+widths*np.array(signs))/S).mean(axis=0)
         ds = decisions(np.r_[x-x.mean(), 0.0], refs, 0)
         corners.append(choose(ds, radius))
-    print("box tolerance ms", tolerance/MS, "corner labels", dict(Counter(corners)))
+        a, b = sorted(ds.values())[:2]
+        nearest.append(a)
+        margins.append(b*b-a*a)
+    print("box", label, "corner labels", dict(Counter(corners)), "max nearest", max(nearest),
+          "min squared margin", min(margins))
 
 
 def receivers(selected, clean, labels, lib, cutoff, all_calls, details):
@@ -231,10 +241,41 @@ def receivers(selected, clean, labels, lib, cutoff, all_calls, details):
             subset = [(f, c) for f, c, tight in links if tight or not strict]
             if len(subset) >= 3:
                 box(subset, MS//5 if strict else 2*MS, lib[unit], cutoff[0])
+                box(subset, None, lib[unit], cutoff[0])
                 for view in (0, 1):
                     x = np.mean([vector(pair[view].gaps) for pair in subset], axis=0)
                     ds = decisions(x, lib[unit], 0)
                     print("strict", strict, "view", view, t, who, choose(ds), choose(ds, cutoff[0]), ds)
+
+
+def field_checks(selected, clean, labels, marks, sections, lib, cutoff):
+    # Nominal systems by season in the S24G supplement. No serial numbers.
+    systems = {2005: "Fostex", 2007: "H4", 2008: "LOGGER", 2009: "H4", 2010: "LOGGER"}
+    samples = defaultdict(lambda: defaultdict(list))
+    for (d, unit, rec), groups in sections.items():
+        for w, keys in groups.items():
+            samples[unit, w, systems[d.year]][d].extend(vector(marks[k][-1]) for k in keys)
+    for t in selected:
+        d, unit, w = labels[t]
+        xs = [vector(c.gaps) for c in clean[t]]
+        samples[unit, w, "tag"][d].extend(xs)
+        if unit == "F":
+            for mode, radius in enumerate(cutoff):
+                ds = decisions(np.mean(xs, axis=0), {**lib["F"], **lib["U"]}, mode)
+                print("pooled FU", t, mode, "nearest", choose(ds), "accepted", choose(ds, radius),
+                      "without true", choose({k: v for k, v in ds.items() if k != w}, radius))
+    means = defaultdict(dict)
+    for (unit, w, system), days in samples.items():
+        if sum(map(len, days.values())) >= 3:
+            means[unit, w][system] = np.mean([np.mean(x, axis=0) for x in days.values()], axis=0)
+    for (u, a), (v, b) in combinations(sorted(means), 2):
+        x, y = means[u, a], means[v, b]
+        common = sorted(x.keys() & y.keys())
+        if u == v and "tag" in common and len(common) >= 3:
+            for i, j in combinations(common, 2):
+                # Cost of swapping the names minus cost of keeping them.
+                margin = 2*(x[i]-y[i])*(x[j]-y[j])
+                print("system pair", u, a, b, i, j, "spacing, duration", sum(margin[:-1]), margin[-1])
 
 
 def channels(root, clean, labels, data):
@@ -270,7 +311,7 @@ def channels(root, clean, labels, data):
             ranks = rankdata(ds, axis=0)
             winners = [choose(dict(zip(candidates, x))) for x in (*ds.T, ranks.sum(axis=1))]
             print("tag-only", d, t, w, "reference", prior[w], "candidates", len(prior),
-                  "spacing, pulse, spectrum, combined", *winners)
+                  "spacing, pulse, spectrum, combined", *winners, "true ranks", ranks[candidates.index(w)])
         for t in group:
             prior[labels[t][2]] = t
 
@@ -288,4 +329,5 @@ if __name__ == "__main__":
     chosen = transfer(sample, credits, library, radii, args.details)
     sensitivity(chosen, sample, credits, library, radii, marks, sections)
     receivers(chosen, sample, credits, library, radii, calls, args.details)
+    field_checks(chosen, sample, credits, marks, sections, library, radii)
     channels(args.root, sample, credits, table)
