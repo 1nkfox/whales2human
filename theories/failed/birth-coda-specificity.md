@@ -32,7 +32,7 @@ The two-minute buffer retained 5,004 calls. One- and three-minute buffers retain
 
 ### Additional clock sensitivity after review
 
-The observed fluke emergence at 11:12:45 appears to fall in an audio gap. No coda is assigned to that instant. After review (plan c69fabd), we kept the two-minute exclusions and allowed each early file start to vary from the earlier of two estimates minus 30 seconds to the later plus 30 seconds. The alternative readings use Fig. 6 gap shading and the supplementary Fig. S4 for 282. Relative seconds for 277–283 and 285 are −3070, −1758, −320, 485, 818, 1185, 1618 and 2332. These are scenario inputs with no second-level validation.
+The observed fluke emergence at 11:12:45 appears to fall in an audio gap. No coda is assigned to that instant. After review (local pre-PR plan commit `c69fabd`), we kept the two-minute exclusions and allowed each early file start to vary from the earlier of two estimates minus 30 seconds to the later plus 30 seconds. The alternative readings use Fig. 6 gap shading and the supplementary Fig. S4 for 282. Relative seconds for 277–283 and 285 are −3070, −1758, −320, 485, 818, 1185, 1618 and 2332. These are scenario inputs with no second-level validation.
 
 Between 600 and 633 calls could qualify for delivery. Giving every feature all its possible hits and dividing by only the guaranteed denominator overstates its attainable sensitivity. Even this upper bound yields at most **2.95% modeled delivery PPV** at 1% prevalence among potentially supported rules. The minimum comparison flag rate remains 6.86%. No timing-dependent phase passes, even allowing calls within one file to move independently. The later file groups remain fixed. This sensitivity does not resolve unknown common clock errors.
 
@@ -48,7 +48,7 @@ Between 600 and 633 calls could qualify for delivery. Giving every feature all i
 
 ## Reproduction and credit
 
-Run from the repository root with Python 3.11+ and the original files under `$HOME/whales2human-inputs/S01` and `$HOME/whales2human-inputs/S05`, passing an explicit `--out` path outside the checkout so no derived CSV is written into the git tree. Local plan commits 1739634 and e65910e preceded feature scoring; an independent local Decimal-arithmetic check also verified the decisive counts during development.
+Run from the repository root with Python 3.11+ and the original files under `$HOME/whales2human-inputs/S01` and `$HOME/whales2human-inputs/S05`, passing an explicit `--out` path outside the checkout so no derived CSV is written into the git tree. Local pre-PR plan commits `1739634` and `e65910e` (not in this branch) preceded feature scoring; the script committed in this branch is `experiments/birth_specificity.py` (originally named `castra2_word_specificity.py` in the pre-PR plan), and an independent local Decimal-arithmetic check also verified the decisive counts during development.
 
 ```sh
 python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /tmp/birth_coda_specificity_760.csv
