@@ -299,6 +299,27 @@ For [T02](theories/current/array-pace.md) we used the archive’s recording over
 
 [T-202](theories/failed/sensor-shape.md) takes A1–A3 in the same [bottom files](experiments/bottom-pressure.sha256) starting at 22:00 UTC on 19 and 21 December 2023, from seconds 300 and 0 respectively. We reuse the [#70 detector](experiments/bottom_pressure.py) for timing and remeasure spectral shape from raw 200 kHz samples, counting each pair once. No waveform or location data included.
 
+[T-1045](theories/current/missed-click.md) reuses this release
+([version 1.0](https://doi.org/10.3929/ethz-b-000722140), CC BY 4.0)
+and the overview identified under #70. We used its Recordings sheet
+for sample selection, the [guide](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/WhaleSonic_Data_README.md)
+for coverage, the bottom channel layout (SHA-256
+`3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744`)
+and the same nominal speed as #834 from `bottom_hydrophones.yaml`
+(`7bb04fd3759ca1def67baaa49d4bcc43a0a41756ec34e595145c6fff6bf43e4a`).
+[FLAC manifest](experiments/missed-click.sha256) ? [selection and windows](experiments/missed-click-plan.md).
+All seven channels. We filtered pressure, matched paths, tested a
+detector by restoring or removing peaks and checked timing on four
+held-out receivers. These assignments and forecasts are reanalysis.
+No recordings or locations included.
+
+Credit @vezmenov for the [#70 detector](experiments/bottom_pressure.py)
+and @Waland2 for the [#834 example, rule and trial table](https://github.com/Waland2/whales2human/tree/9492c5426ca5460dea9ee097b3a5c3bbf07339cb/experiments).
+We recomputed forecast losses from `path-profile.csv` (SHA-256
+`66dc8c3d290f0980b163528942b17bbab0702723dfb10e6cafa7f5e75417f1d3`).
+Used @9yocat-rgb's [#411 manifest](https://github.com/9yocat-rgb/whales2human/blob/af912e15d19bada60e3f3f2fbbc683c2b044c548/experiments/repeated-wait/inputs.sha256)
+only to check overlap. Project analyses under the repository license.
+
 ## S10 Crow study
 
 **Maddie Cusimano, Benjamin Hoffman, Carlos Guzón-García and colleagues**. [Repertoire-behavior mapping reveals signal functions in cooperatively breeding crows](https://sciety.org/articles/activity/10.64898/2026.04.02.715916), [preprint](https://doi.org/10.64898/2026.04.02.715916) (2026). The inspiration for F01 was pairing a vocal signal with an independently measured action. We designed the whale-specific rhythm test. No crow data, figures or code were used.
