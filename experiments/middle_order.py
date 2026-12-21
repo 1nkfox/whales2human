@@ -25,6 +25,7 @@ class Call(NamedTuple):
     line: int
     region: str
     interior: tuple
+    kind: str
 
 
 def load(folder, source):
@@ -72,7 +73,8 @@ def load(folder, source):
             if min(interior) < F(15, 1000):
                 counts[f"{n} short gap"] += 1
                 continue
-            kept[n].append(Call(day.isoformat(), i, r.get("loc", source), interior))
+            kept[n].append(Call(day.isoformat(), i, r.get("loc", source), interior,
+                                r.get("coda_type", "")))
     print(source, dict(counts), "kept", {n: len(v) for n, v in kept.items()})
     return kept
 
@@ -156,10 +158,64 @@ def level(g):
     return 20 * max(g[0], g[3]) <= 21 * min(g[0], g[3])
 
 
+def review(training, test, signs):
+    """Post hoc checks requested in #607. No changes to the trained signs."""
+    from math import lcm
+
+    by_day, total = scores(training, signs)
+    panel, _ = scores(test, signs)
+    if (len(training), len(by_day), len(test), len(panel), signs) != (
+        320, 43, 2360, 195, (-1, 1)
+    ):
+        raise ValueError("Unexpected seven-click panels")
+    # Scale each day's excess of positive over negative votes to integers.
+    # Exact halves in a bootstrap draw choose the positive sign.
+    diff = [2 * y - 1 for _, y in by_day.values()]
+    scale = lcm(*(d.denominator for d in diff))
+    excess = [int(scale * d) for d in diff]
+    rng = random.Random(73)
+    keep = sum(sum(rng.choices(excess, k=len(diff))) >= 0 for _ in range(10000))
+    print("training positive trend after date deletion",
+          sum(sum(excess) >= x for x in excess), "of", len(diff),
+          "bootstrap", keep, "of 10000")
+    alt = 1 if total[1][2] >= total[1][0] else -1
+    days, counts = scores(test, (signs[0], alt))
+    print("row-trained trend sign", alt, "S02 date and row scores",
+          float(averages(days)[1]), (counts[1][2] + counts[1][1] / 2) / len(test))
+
+    groups = defaultdict(list)
+    for row in test:
+        groups[row.kind].append(row)
+    print("type label rows dates positive tied negative row-mean date-mean")
+    for kind, rows in sorted(groups.items()):
+        days, counts = scores(rows, signs)
+        c = counts[1]
+        print("type", kind or "(empty)", len(rows), len(days), c[2], c[1], c[0],
+              (c[2] + c[1] / 2) / len(rows), float(averages(days)[1]))
+
+    for ms in (F(1, 2), F(2), F(5)):
+        e = ms / 1000
+        stable = [[], []]
+        for row in test:
+            a, b, c, d = row.interior
+            low = (a-e) * (c-e)**3 - (d+e) * (b+e)**3, d-a-2*e
+            high = (a+e) * (c+e)**3 - (d-e) * (b-e)**3, d-a+2*e
+            for j in (0, 1):
+                if low[j] > 0 or high[j] < 0:
+                    stable[j].append(row)
+        for j, rule in enumerate(("shape", "trend")):
+            days, _ = scores(stable[j], signs)
+            ties = sum(votes(r.interior)[j] == 0 for r in test)
+            print("stable", rule, float(ms), "ms rows dates", len(stable[j]), len(days),
+                  "score", float(averages(days)[j]) if days else "NA",
+                  "ties", ties, "unstable nonzero", len(test) - len(stable[j]) - ties)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--rows", action="store_true", help="include CSV lines and both decisions")
+    parser.add_argument("--review", action="store_true", help="replay post hoc checks")
     args = parser.parse_args()
     training = load(args.folder, "S01")
     signs = train(training[7])
@@ -170,6 +226,8 @@ def main():
         show(source + " seven", rows, signs, True, args.rows)
         show(source + " near-level", [r for r in rows if level(r.interior)], signs)
         if source == "S02":
+            if args.review:
+                review(training[7], rows, signs)
             show("S02 outside GAL", [r for r in rows if r.region != "GAL"], signs)
         show(source + " nine", data[9], signs, details=args.rows)
 

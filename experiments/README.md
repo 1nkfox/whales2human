@@ -4252,3 +4252,15 @@ interiors give 2,360 rows, 195 dates and scores of 0.517470 and
 The second command lists each retained seven- and nine-click example
 with date, CSV line (header = 1) and both outcomes in that order.
 Each tie is half a point. No manual choices.
+
+The [review checks](middle-order-review.md) use the same three files
+and Python standard library. Tested on Python 3.14.6.
+
+```sh
+python3 -I experiments/middle_order.py "$D" --review
+```
+
+Expect 9,064 of 10,000 S01 date draws with positive trend, .234159
+on S02 dates after choosing the sign by S01 row, all 15 S02 types
+and six stability summaries. Shape scores .521081 and .509844 on
+votes stable to ±2 and ±5 ms respectively. No primary score changes.

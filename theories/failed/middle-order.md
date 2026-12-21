@@ -3,10 +3,13 @@
 Hide the first and last gaps. Show someone the four remaining gaps in
 their recorded order and in reverse. Which one ran forward?
 
-**Choosing the direction in which the gaps grew longer overall scored
-76.58% in the main Pacific archive.** A rule based on the change in the
-middle relative to that trend scored 51.75%. Both scores give equal
-weight to each recording date. The second rule failed its transfer test.
+**After adjusting for smooth tempo drift, interior shape failed to
+distinguish forward from reversed seven-click codas. It scored 51.75%
+on Pacific dates against a 55% minimum.** Net gap change, a rival with
+no pass rule, scored 76.58%. Choosing its direction by training row
+instead of training date gives 23.42% on those same Pacific dates.
+Its score varies sharply by coda type and falls to 52.41% when the two
+retained outer gaps are within a factor of 1.05.
 
 ## A case where they disagree
 
@@ -70,9 +73,12 @@ trend. Excluding the largest date (7 November 2000, 130 rows) left
 51.78% versus 76.63%. A paired date bootstrap gives descriptive 95%
 intervals of 47.70–55.65% for shape and −29.75 to −20.23 percentage
 points for shape minus trend. We added the trend interval after
-scoring (72.66–80.25%). Sample 195 dates with replacement 10,000
-times, seed 73, and use sorted draws 250 and 9,750. This conditions
-on the chosen signs. Animals and recording practices can recur.
+scoring (72.66–80.25%). Python's `random.Random(73).choices` draws
+195 paired scores with replacement from dates sorted chronologically
+in each of 10,000 draws. Take positions 250 and 9,750 after sorting
+each set of estimates, counting from one. These intervals condition
+on both signs. They omit uncertainty in choosing the signs on S01.
+Animals and recording practices can recur.
 
 ### Why the choice of unit matters
 
@@ -94,17 +100,78 @@ The trend result depends on how the training archive is weighted.
 | S02 nine, gaps 3 through 6 | 930 | 153 | 53.38% | 77.40% |
 | S03 nine, gaps 3 through 6 | 24 | 9 | 43.52% | 62.96% |
 
-The simple comparison still works on S02 after discarding two gaps
-at either end of longer calls. Its advantage shrinks when the two
-retained outer gaps are nearly equal. That restriction leaves only
+On nine-click Pacific rows trend still scores 77.40% after discarding
+two gaps at each end. Its advantage on seven-click rows shrinks when
+the two retained outer gaps are nearly equal. That restriction leaves only
 two S03 rows. The replay lists every date in the main comparison.
+
+## What the rival is reading
+
+After [@siriusfreak’s independent S01 and S02 recount](https://github.com/DenisSergeevitch/whales2human/pull/607#pullrequestreview-6439815085)
+we [planned a reproduction of the review checks](https://github.com/weals-theater/whales2human/commit/a64a4f247c28a8bd8a1108c7d435236ed383f06f).
+The review already gave examples and scores. These checks are retrospective.
+
+The positive trend sign survives all 43 single-date omissions in
+training and 9,064 of 10,000 S01 date resamples with the same method
+and a fresh seed of 73. But only 100 of 320 training rows lengthen.
+The resulting row-trained sign scores 23.42% by S02 date and 30.61%
+by S02 row.
+
+For type 715, all 165 interiors lengthen from *a* to *d*. For 711,
+only three of 136 do. Nine of the 14 types with at least 20 examples
+have a row majority for lengthening. Type 78 changes sides with the
+weighting and spans only four dates. Here are all 14, with half credit
+for ties and dates averaged within type. The omitted type 75 has one
+vote each way on two dates.
+
+| S02 type | Rows | Dates | Longer / tied / shorter | By row | By date |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 71 | 565 | 76 | 472 / 9 / 84 | 84.34% | 80.37% |
+| 72 | 145 | 71 | 128 / 1 / 16 | 88.62% | 91.03% |
+| 73 | 215 | 30 | 123 / 0 / 92 | 57.21% | 58.50% |
+| 74 | 264 | 43 | 98 / 10 / 156 | 39.02% | 38.33% |
+| 76 | 80 | 54 | 32 / 1 / 47 | 40.62% | 48.30% |
+| 77 | 173 | 57 | 157 / 0 / 16 | 90.75% | 83.39% |
+| 78 | 57 | 4 | 26 / 1 / 30 | 46.49% | 61.56% |
+| 79 | 244 | 69 | 210 / 4 / 30 | 86.89% | 79.65% |
+| 710 | 100 | 18 | 99 / 0 / 1 | 99.00% | 94.44% |
+| 711 | 136 | 13 | 3 / 0 / 133 | 2.21% | 8.62% |
+| 712 | 119 | 21 | 14 / 3 / 102 | 13.03% | 26.53% |
+| 713 | 40 | 4 | 40 / 0 / 0 | 100.00% | 100.00% |
+| 714 | 55 | 13 | 55 / 0 / 0 | 100.00% | 100.00% |
+| 715 | 165 | 37 | 165 / 0 / 0 | 100.00% | 100.00% |
+
+The type mix matters for the overall score. A type label can itself
+reflect these intervals. No label entered either rule. Dates overlap
+across types, so the last column cannot be averaged to recover 76.58%.
+
+### Could small errors explain the shape result?
+
+Vary each of the four gaps independently up or down within a given
+tolerance. Keep only rows where the vote stays strictly on one side
+of a tie. At ±0.5 ms this drops 233 shape votes (three exact ties and
+230 other rows) and 98 trend votes (29 ties and 69 others). Holding
+the original signs fixed gives the following date means. Each rule
+has its own retained sample.
+
+| Gap tolerance | Shape rows / dates | Shape | Trend rows / dates | Trend |
+| --- | ---: | ---: | ---: | ---: |
+| ±0.5 ms | 2,127 / 190 | 52.32% | 2,262 / 195 | 76.92% |
+| ±2 ms | 1,455 / 183 | 52.11% | 2,056 / 194 | 77.82% |
+| ±5 ms | 789 / 153 | 50.98% | 1,647 / 191 | 80.26% |
+
+Even votes robust to ±5 ms miss the shape target. These bounds describe
+a selected subset. We do not know the actual timing errors. A separate
+implementation evaluated all 16 corners per row and matched the counts
+and scores at each tolerance, the type table and both training checks.
 
 ## Coverage and limits
 
 - S01 has 8,719 rows. We excluded 3,789 outside 2005–2012, 4,477
   other lengths and one seven-click row with a short interior gap.
-- S02 has 24,237 rows. We excluded 37 incomplete or conflicting dates,
-  20,898 other lengths, nine seven-click and three nine-click rows
+- S02 has 24,237 rows. We excluded 37 rows with incomplete or conflicting
+  dates (36 year-only entries and one year mismatch, two seven-click
+  rows in total), 20,898 other lengths, nine seven-click and three nine-click rows
   with short interior gaps. S03 has 687 rows, 615 of other lengths.
   No repeated catalogue keys or same-date full interval copies among
   the selected lengths. The archives were scored separately.
