@@ -4294,3 +4294,23 @@ March links before fitting and leaves 69 returns (39.333 vs 30.112 ms).
   all 610 primary feature vectors and two main probabilities, 125
   pair decisions and 81 returns. This checks computation on the same
   recordings. No independent human caller validation.
+
+**May cross-tag check after review.** Optionally add the three omitted
+`sw140b_Coda_19.xls`, `sw140b_Coda_21.xls` and `sw140b_Coda_26.xls`
+worksheets to `$D/S04` ([hashes](sensor-shape.sha256)). No extra audio
+needed. They never enter the prediction sample.
+
+```sh
+"$P" -I experiments/focal_band.py "$D" --cross-tag
+```
+
+For every equal-count May 20 pair across tags require every gap to
+agree within 2 ms, without using roles or a clock offset. Each 140b row
+has at most one 140a neighbor. Each `cluster` uses that 140a file/row
+key and lists the matching 140b rows. Expect 25 links in 22 groups with
+one scored view each. Each `omit` line refits the classifiers, rematches
+the level pairs and excludes any triple touching a removed row without
+bridging the gap. All 22 groups removed gives −.019603 bits on 588 views
+and unchanged pace errors. Dropping the entire 140a or 140b tag gives
++.308642 or −.067051 bits. Allow a few units in the last decimal for
+optimizer differences.

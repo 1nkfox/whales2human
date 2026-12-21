@@ -441,7 +441,8 @@ def cross_tag(records, root):
         keep = [[c for c in seq if c.key not in omit] for seq in records.values()]
         calls = [c for seq in keep for c in seq if c.x]
         x, y, days, scores, bits = held_out(calls)
-        losses = np.mean([bits[days == d].mean(0) for d in DAYS], axis=0)
+        per_day = np.array([bits[days == d].mean(0) for d in DAYS])
+        losses = per_day.mean(0)
         choices = {c.key: s[1] < 0 for c, s in zip(calls, scores, strict=True)}
         votes = [.5+.5*np.sign((a.focal-b.focal)*(a.x[4]-b.x[4]))
                  for seq in keep for a, b in pairs(seq)]
@@ -454,6 +455,11 @@ def cross_tag(records, root):
         mae = np.mean([np.mean(errors[d], axis=0) for d in DAYS], axis=0)
         print("omit", label, len(x), fmt([losses[0]-losses[1]]), sum(votes), len(votes),
               sum(map(len, errors.values())), fmt(mae))
+        if label.startswith("all-"):
+            for d, loss in zip(DAYS, per_day, strict=True):
+                print(label, d, "n/focal", sum(days == d), sum(y[days == d]),
+                      "level +band bits", fmt(loss[:2]), "returns", len(errors[d]),
+                      "combined hold", fmt(np.mean(errors[d], axis=0)))
 
     linked = set()
     for key, others in sorted(links.items()):
@@ -466,6 +472,7 @@ def cross_tag(records, root):
         linked.update(group)
     refit("all-linked", linked)
     refit("all-140a", {c.key for c in left})
+    refit("all-140b", {c.key for c in right})
 
 
 def fmt(v):

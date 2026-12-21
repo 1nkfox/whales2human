@@ -109,7 +109,7 @@ preceding B, four ended the list and 49 had another next role. Of 125
 triples, four lacked a usable cue, two exceeded 10 s between starts, four
 had an unfinished prior gap and 34 returns started by 100 ms after A2.
 The 81 scored triples came from 19 recording segments and used 205
-distinct calls. Some returns also served as the next triple's history.
+distinct annotation rows. Some returns also served as the next triple's history.
 No missing mark counts as silence.
 
 | Date | Returns | Repeat B | Combined | Always move | Level only | Rotate A gaps |
@@ -148,6 +148,34 @@ rows had interior zero gaps, including one of the 29. Excluding all
 31 links left 579 onsets and a .00056 bit saving. The ratio won 19/59 label pairs and 24/51 delay pairs.
 March alone now improved by 0.67 ms on 13 returns. Over all 69 returns
 the combined rule still lost, 39.33 vs 30.11 ms.
+
+## Can the same coda vote twice?
+
+[Review by @RenatBogdanov](https://github.com/DenisSergeevitch/whales2human/pull/787#discussion_r5001387846)
+prompted a post hoc check. The unit is a **marked onset on a tag**.
+The original [manifest](../../experiments/inputs.sha256) excludes
+sw140b 19, 21 and 26. Reading those sheets for timing only recovers
+the [T-202](sensor-shape.md) and [#749](https://github.com/DenisSergeevitch/whales2human/pull/749)
+links. Nine connect 140a 15 with 140b 19 and 13 connect 140a 16 with
+140b 21. Three of those 140a rows also match an unlabelled or disputed
+row in the primary inventory. We counted even these possible coincidences.
+Of **22 groups, all had one scored view and none had two**.
+
+- Delete one group at a time and refit. The saving ranges from .00204 to
+  .00607 bits. Each deletion leaves 19/66 ratio wins and the same pace
+  errors. Drop all groups together and the saving becomes −.01960 bits
+  on 588 views. Rematching gives 19/65. The same 81 returns remain.
+- To cover missed links, drop all of sw140a. The gain rises to **+.30864**
+  bits, positive on each date. Most comes from May 23, where both models
+  now predict very poorly (9.089 to 8.364 bits, versus 1 for equal odds).
+  Only 18/63 pairs favor the proposed ratio. Moving still loses on 72
+  returns, 34.87 vs 27.94 ms.
+- After seeing that gain, drop sw140b instead. The gain flips to **−.06705**
+  bits. Moving loses 31.60 vs 19.41 ms on 58 returns, with only nine on
+  May 20. Receiver selection matters. The timing screen cannot guarantee
+  unique emissions when the tags have different or missing marks.
+
+## Next test
 
 Retire this rule. The next test needs new paired tags and an independent
 array to establish direct arrivals and caller positions without loudness.
