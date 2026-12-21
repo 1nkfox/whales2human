@@ -1,0 +1,251 @@
+# Plan · Caller labels from arrival time on two simultaneous tags
+
+Frozen before any click was detected in the audio for this question
+and before any physics label was compared with a focal flag, a level
+or a tool output. Owner: @egbred. Agent: Claude Opus 5.5 wrote this
+plan, will implement it and score once. Track ID `[NEW]` until a PR
+number exists. Follows [Caller from tag audio](../theories/current/caller-audio.md),
+whose wearer labels turned out to be loudness labels.
+
+## Question
+
+Can arrival-time physics on two tags worn at the same time give caller
+labels that do not depend on loudness? If so:
+
+1. Are the annotators' `Focal` (wearer) labels right?
+2. Does "loudest on this tag = this tag's wearer" hold?
+3. How do the caller-from-audio tool and its cues (level, audio IPI,
+   spectral centroid) and the table-IPI rule (T-71) score against
+   physics labels instead of annotator labels?
+
+This is a measurement of who made a sound. It says nothing about who
+heard it.
+
+## Physics
+
+Whale A wears tag a, whale B wears tag b. A click made at source s
+reaches tag a at `T + |s − a|/c` and tag b at `T + |s − b|/c` on the
+true clock. Each tag adds its own clock, so the recorded difference is
+
+`Δ = t_b − t_a = off(t) + (|s − b| − |s − a|) / c`.
+
+`off(t)` is the clock offset between the two clips and changes slowly
+with drift. Write `u = Δ − off(t)`.
+
+- `u > 0` means the source was nearer tag a than tag b in path length;
+  `u < 0` nearer tag b. This holds for any source and needs no label.
+- By the triangle inequality `|u| ≤ |a − b| / c`. A wearer's own clicks
+  are produced in its nose a few metres from its own tag, so they sit
+  near the extreme `+` (A) or `−` (B). A third whale lies between,
+  unless it is roughly in line beyond one tag.
+- If the two whales are close, both extremes approach zero and labels
+  become ambiguous. The abstention band below handles this.
+
+So the label-free label is the **side**: a source is on a's side or on
+b's side of the perpendicular bisector of the two tags. A focal flag on
+tag a for a source on b's side is physically impossible (barring a
+geometry where A's head is nearer B's tag than its own, which the
+abstention margin is meant to absorb). A source on a's side may still
+be a third whale; "own side" is necessary for a wearer, not sufficient.
+
+## Data
+
+[S04](../SOURCES.md#s04-may-recordings), Gubnitsky et al., 20 May 2018:
+sw140a clips 2, 3, 15, 16 and all 17 sw140b clips (60 kHz mono FLAC,
+byte-identical to the existing manifests) and their first-sheet
+worksheets (`Coda size`, `Focal`, `Intensity`, `IPI [ms]`, `ToA`).
+Clip start times are not given; clips are aligned only by their content.
+
+- **Which pairs overlap.** Search all 4 × 17 a/b clip pairs (and, as an
+  inventory, a/a and b/b pairs) by cross-correlating detected click
+  trains over all lags. Known from T-202: a15/b19 (≈ +1.19 s) and
+  a16/b21 (≈ −18.28 s). The launch inventory also calls b26 an
+  overlapping view; T-202 found no link for it.
+- sw143a (23 May) is the only tag that day: no pair. The S07 120 kHz
+  stereo block is sw061b only (2 March 2015); 061a/061c and the 2015
+  two-tag pairs (090a/b, 091a/b, 119a/b) have no public audio
+  ([caller-audio inventory](../theories/current/caller-audio.md#which-public-audio-can-be-joined-to-labels)).
+  This plan records that inventory; it downloads nothing new.
+
+## Method
+
+### 1 · Clicks (both clips of a pair, no labels)
+
+- Band-pass 2–24 kHz, 4th-order Butterworth, zero phase (as
+  `caller_audio.py`). Envelope `|hilbert|`, 0.2 ms moving average.
+- Noise per 1 s block = median envelope. Candidate peak: local maximum
+  ≥ 8× block noise. Peaks within 10 ms merge into one click cluster
+  (multi-pulse structure, P0–P3 at ≈ 3.3 ms).
+- **Click time = onset**: the earliest sample in [cluster peak − 12 ms,
+  peak] at which the envelope reaches max(6× noise, 0.05× cluster peak).
+  This targets the first arrival (P0) on both tags.
+- Per click: peak level (dB re full scale, band-passed), clipping flag
+  (any raw |sample| ≥ 0.999 within ±5 ms of the peak).
+
+### 2 · Overlap and coarse offset
+
+Click times binned at 5 ms, each bin smoothed ±10 ms, FFT
+cross-correlation over all lags. A pair overlaps if the best lag has
+≥ 20 coincidences and ≥ 3× the 99.9th percentile of lags more than 5 s
+away. Coarse offset `τ0` = best lag.
+
+### 3 · Matching the same click on both tags
+
+- Candidates: a-click i, b-click j with `|t_b − t_a − τ0| ≤ 40 ms`
+  (path difference ≤ 60 m).
+- Support of a candidate = number of other candidates within ±3 s on
+  a's clock whose Δ is within 0.3 ms of its own (the same source moves
+  little in 3 s; a wrong pairing has a random Δ in a 80 ms span).
+  Accept candidates with support ≥ 3 (≥ 4 consistent clicks).
+- Conflicts: each click used once, highest support first.
+- **Tracks**: accepted pairs linked when within 3 s and 0.3 ms;
+  connected components. **Trains**: pieces of one track with no gap
+  over 2 s; at least 4 clicks.
+- **Echo screen**: on one tag, a train whose clicks all follow another
+  train's clicks by the same lag (0.5–40 ms, ±0.2 ms) with the same
+  count is a multipath copy and is dropped.
+- **Pulse slip**: if a track splits into two Δ levels separated by the
+  local audio IPI (±0.3 ms) for the same clicks, keep the smaller |u|
+  (the far tag picked P1 instead of P0). Count these.
+
+### 4 · Clock offset and drift, label-free
+
+- Windows of 20 s, step 5 s, on a's clock. Take the median Δ of each
+  train piece in the window. Sort, split at gaps > 0.5 ms; clusters
+  with ≥ 8 clicks are supported. If the highest and lowest supported
+  clusters differ by ≥ 1.0 ms, the window midpoint is their mean
+  (**mode midpoint**). Otherwise the window gives no midpoint.
+- `off(t)`: Theil–Sen line through the window midpoints, per clip pair.
+  Uncertainty `σ_off(t)`: bootstrap over windows (500 resamples).
+- **Label-free checks.** (a) Both clip pairs share the same two tag
+  clocks, so their drift slopes (ppm) should agree within uncertainty.
+  (b) Residuals of midpoints about the line.
+- Sensitivity (reported, not used for the verdict): percentile
+  midpoint (mean of the 5th and 95th percentile of click Δ per window)
+  and a quadratic fit.
+
+No focal flag, intensity, level or IPI enters steps 1–4.
+
+### 5 · Physics label per unit
+
+Units: (i) **annotated view**: one worksheet row whose marks are matched
+to detected clicks on its own tag (onset within 3 ms of `ToA`) that have
+an accepted partner on the other tag; needs ≥ 3 such clicks.
+(ii) **train**: a detected train (annotated or not). One call heard on
+both tags gives two annotated views and one train; counts are reported
+per view and per call (train).
+
+`u` = median over the unit's matched clicks of `Δ − off(t)`.
+`σ = sqrt(σ_off² + (1.4826·MAD/√n)²)`. **Abstain** when
+`|u| < max(3σ, 0.5 ms)` (0.5 ms ≈ 0.75 m of path, a body-geometry
+margin). Otherwise side = a if `u > 0`, b if `u < 0`. For an annotated
+view on tag X: **own side** if side = X, **other side** otherwise.
+Secondary: **extreme band**: `|u| ≥ 0.7 × h(t)`, h(t) the half
+separation of the extreme supported clusters in the window.
+
+## Scores (frozen)
+
+All per clip pair and pooled; counts at click, view, call and clip-pair
+level; Wilson 95 % intervals (descriptive, units are correlated).
+
+**S1 · Focal flags vs physics.** Table of `Focal` (1/0) × (own side,
+other side, abstain) per tag and window. Primary statistic: the
+**contradiction rate** `H = #(Focal = 1, other side) / #(Focal = 1, decided)`.
+
+- *Consistent*: H ≤ 5 % with ≥ 20 decided focal views spanning both
+  windows.
+- *Contradicted*: H ≥ 15 % with the lower Wilson bound > 5 %.
+- *Inconclusive*: otherwise, or fewer than 20 decided focal views.
+
+Also reported: own-side rate among `Focal = 0` views, and among focal
+own-side views the share in the extreme band.
+
+**S2 · Loudest = wearer.** For trains and annotated views: level
+relative to the tag's label-free reference (`f1`, as in
+caller-audio: 75th-percentile reference of all its clicks in the
+overlap clip). "Loud on X" = `f1 ≥ −3 dB`. Statistic: the contradiction
+rate among loud units, `H_L = #(loud on X, other side of X) / #(loud on
+X, decided)`, and AUC of `f1` for own side vs other side. Same decision
+thresholds as S1 (*holds* ≤ 5 %, *fails* ≥ 15 % with lower bound > 5 %).
+Relative level between tags (`f1_a − f1_b`) vs side is reported but is
+not a test of the wearer rule (any nearer source is louder).
+
+**S3 · Tool and cues vs physics** (annotated views with a side): the
+caller-from-audio tool exactly as frozen there, with the 20 May
+predictions from its leave-one-date-out fit (trained on 2015-03-02 and
+2018-05-23 only); its decisions (wearer if P ≥ 0.8, other if P ≤ 0.2,
+else abstain) against physics own side (positive) / other side
+(negative). Also B3 level-only, B2 audio IPI only, B1 table IPI
+(T-71), and the `Focal` flag. Report balanced accuracy, hard errors
+(says wearer, physics other side) and AUC for each continuous cue
+(`f1`, `f2`, `f3`). Per window.
+
+## Controls
+
+- **K1 · Rhythm-preserving decoy match.** Shift all b clicks by
+  ±0.73, ±1.71, ±3.29 s and redo steps 3–5. Accepted matches should fall
+  by ≥ 90 %; any decoy labels are reported.
+- **K2 · Broken link.** Within each window, rotate the sequence of
+  physics labels among time-ordered annotated views (all non-zero
+  cyclic shifts) and recompute the S1 own-side rate. Preserves label
+  counts and calling rhythm; breaks the click-to-label link. Report the
+  observed rank.
+- **K3 · Wrong offset.** Move `off(t)` by ±h (the median half
+  separation) and recompute S1. Shows how much the verdict depends on
+  the offset (expected to collapse to one side).
+- **K4 · Synthetic.** Two sources with known geometry, drift 30 ppm,
+  P0/P1 structure and a weaker far-tag P0: steps 1–5 must recover the
+  drift within 5 ppm and the sides with ≥ 95 % accuracy.
+
+## Recount
+
+The decisive counts (S1 and S2 tables) are recounted by a separately
+written script that does not reuse the detector: it measures Δ for each
+annotated mark by cross-correlating band-passed envelopes on the two
+tags (±40 ms around the coarse offset), fits the clock as the
+percentile midpoint with a quadratic, and applies the same side rule.
+Agreement of labels is reported; disagreements are listed by row
+locator.
+
+## Guards
+
+Two windows on one date are not independent encounters; no held-out
+date exists. Clipped clicks: results with and without them. Overlapping
+sources: units whose clicks scatter (large MAD) abstain via σ. Echoes:
+screen above. Sound speed 1500 m/s for path conversions only; labels
+use time.
+
+## Strongest rivals
+
+- **Collinear third whale.** A non-tagged whale in line beyond tag a
+  sits at a's extreme. Own side cannot separate it from A; only the
+  other-side contradictions are decisive. The extreme-band share is
+  descriptive.
+- **Wrong offset.** If the midpoint is between A and a third whale
+  instead of A and B, sides shift. The drift-slope agreement across
+  the two clip pairs, the residual scatter and K3 test this.
+- **Pulse picks.** A far tag can time P1 instead of P0. This moves u
+  outward on both sides and does not change a side, but it biases the
+  midpoint if only one side slips. Pulse-slip counts are reported.
+
+## What has already been seen
+
+Wave 0 (`caller-audio`): 22 rhythm links on a15/b19 and a16/b21, their
+offsets relative to the window median (−5.15 to +3.14 ms), the louder
+tag for each and the focal credits; "louder-tag = earlier-arrival" in
+9/9 links of a15/b19 and 6/13 of a16/b21 (nearest-neighbour rule,
+no drift model). T-202, T-389 and T-81 report the same 22 links, a
+71,443-sample offset for a15/b19, clipping in many loud clicks and the
+leading-mark problem. The worksheet focal counts per tag are known. No
+click detection beyond annotated marks has been run on these clips. The
+22 links are therefore **exploratory** here; everything else (other
+annotated rows, unannotated trains, drift) is new measurement on reused
+recordings, not a new encounter.
+
+## Stopping rule
+
+Stop with (a) a verdict on S1–S3 that survives K1–K4 and the recount,
+(b) a counterexample (e.g., focal views clearly on the other side,
+recounted from source locators), or (c) an evidence gap stated
+precisely (e.g., too few decided units because the two whales stayed
+within the abstention band, or no window with two supported clusters).
