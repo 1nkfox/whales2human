@@ -345,6 +345,9 @@ def main():
     evaluate(cases, args.later, "early")
     print("without 119b and 090b")
     evaluate([a for a in cases if a.call.tag not in ("119b", "090b")], args.later)
+    print("post hoc: omit compass flags from #429")
+    flagged = {"106b", "114b", "119b", "134a"}
+    evaluate([a for a in cases if a.call.tag not in flagged], args.later)
 
 
 if __name__ == "__main__":

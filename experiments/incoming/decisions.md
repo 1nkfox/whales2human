@@ -80,3 +80,9 @@ As an additional sensitivity, use the whole list flagged in
 Omit 114b, 119b and 134a and refit (106b was never selected).
 This leaves only two well-supported later dates. Report the comparison
 without transferring the primary support claim to it.
+
+The compass omission raised incoming error .41% and .43%. The second
+implementation reproduced all 984 and 198 forecasts within 4e−12 in log
+units. A separate recount checked the 37 paired links, the shifted
+offsets and the upper bounds for a fixed cut. The code added after the
+freeze prints extra checks and leaves the primary forecasts intact.

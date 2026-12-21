@@ -46,23 +46,33 @@ def links(candidates, shift):
     return [(i, j) for i, j in pairs if used[i] == used[j] == 1]
 
 
-def paired(table, forecasts):
+def paired(table, forecasts, later):
     if hashlib.sha256(table.read_bytes()).hexdigest() != (
         "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
     ):
         raise ValueError("Check retag.csv")
     calls, marks = defaultdict(list), defaultdict(list)
     days = {tag[:3] for tag in PAIRS}
+    starts, durations = defaultdict(list), {}
     with table.open(newline="", encoding="utf-8-sig") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             tag = r["Tag"][2:]
-            if tag[:3] not in days:
-                continue
             t = Decimal(r["TsTo"])
             gaps = [Decimal(r[f"ICI{k}"] or 0) for k in range(1, 41)]
+            starts[tag].append(t)
+            durations[i] = tag, t, sum(gaps)
+            if tag[:3] not in days:
+                continue
             marks[tag].extend((z, i) for z in accumulate(filter(bool, gaps), initial=t))
             n = int(r["nClicks"])
             calls[tag].append((i, t, gaps[:n-1], r["Focal"] == "1.0", n))
+
+    for panel in (forecasts, later):
+        events = [durations[i] for i in panel]
+        print("incoming lasting beyond issue", sum(span > 1 for _, _, span in events),
+              "beyond +2", sum(span > 2 for _, _, span in events),
+              "another onset in (+1,+4]", sum(any(1 < u-t <= 4 for u in starts[tag])
+                                              for tag, t, _ in events))
 
     def similar(x, y):
         return x[4] == y[4] and all(abs(a-b) <= TOL for a, b in zip(x[2], y[2]))
@@ -96,5 +106,5 @@ def paired(table, forecasts):
 
 if __name__ == "__main__":
     dev = report(Path(sys.argv[2]))
-    report(Path(sys.argv[3]))
-    paired(Path(sys.argv[1]) / "retag.csv", dev)
+    test = report(Path(sys.argv[3]))
+    paired(Path(sys.argv[1]) / "retag.csv", dev, test)
