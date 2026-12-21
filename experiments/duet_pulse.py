@@ -56,6 +56,34 @@ def annual(page):
     return output
 
 
+def methods(table):
+    # Table II. Each method has a median, mode and IQR in that order.
+    rows = re.findall(r"^(?:Towed |Tag )?#(\d) ((?:\d\.\d\d ){8}\d\.\d\d)", table.extract_text(), re.M)
+    assert "".join(w for w, _ in rows) == "123456789"*2
+    values = np.array([[micro(v) for v in row.split()] for _, row in rows]).reshape(2, 9, 9)
+    off = ~np.eye(9, dtype=bool)
+    for j in (0, 1, 3, 4, 6, 7):
+        ref, query = values[:, :, j]
+        distances = abs(np.subtract.outer(query, ref))
+        hits = distances.diagonal() <= LIMIT
+        rejected = distances > LIMIT
+        proximity = abs(np.subtract.outer(ref, ref)).astype(float)
+        np.fill_diagonal(proximity, np.inf)
+        rivals = proximity == proximity.min(axis=1, keepdims=True)
+        if j == 0:
+            fixed = rivals
+
+        def score(mask):
+            return ((mask & rejected).sum(axis=1)/mask.sum(axis=1)).sum()
+
+        cut = sorted(distances.diagonal())[6]
+        print("Table II column", j+1, "same", hits.sum(), "different", rejected[off].sum(),
+              "rivals own and fixed", score(rivals), score(fixed),
+              "unique", (hits & (rejected | ~off).all(axis=1)).sum(),
+              "max different at seven hits", (distances[off] > cut).sum())
+    return {str(i+1): (int(a), int(b)) for i, (a, b) in enumerate(values[:, :, 0].T)}
+
+
 def dominica(root):
     with checked(root, "bottcher2018.pdf", [4, 5, 6, 7]) as pdf:
         counts, table, sync, graph = pdf.pages
@@ -63,10 +91,7 @@ def dominica(root):
         assert len(rows) == 9
         print("Table I towed recordings, clicks, tag dives, clicks",
               *(sum(int(r[j]) for r in rows) for j in (1, 2, 4, 5)))
-        matches = re.findall(r"^(?:Towed |Tag )?#(\d) (\d\.\d\d) ", table.extract_text(), re.M)
-        assert "".join(w for w, _ in matches) == "123456789"*2
-        towed = {w: micro(v) for w, v in matches[:9]}
-        tag = {w: micro(v) for w, v in matches[9:]}
+        pooled = methods(table)
         both = re.findall(r"^Whale#(\d) Soundtrap (\d\.\d\d) .*?\nTag (\d\.\d\d) ",
                           sync.crop((33, 620, 305, 754)).extract_text(), re.M)
         assert [w for w, a, b in both] == ["4", "5"]
@@ -78,9 +103,9 @@ def dominica(root):
     for w, values in years.items():
         pre = max(y for y in values if y < 2014)
         print("Fig. 4", w, "years", *values, "to tag from", pre)
-        earlier[w] = values[pre], tag[w]
+        earlier[w] = values[pre], pooled[w][1]
         repeat[w] = values[min(values)], values[max(values)]
-    return earlier, {w: (towed[w], tag[w]) for w in tag}, repeat
+    return earlier, pooled, repeat
 
 
 def calendar(times):
