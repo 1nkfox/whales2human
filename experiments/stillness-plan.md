@@ -50,9 +50,9 @@ inside an average over 173. We have seen no other result on the rest.
 - **Matched moments, prediction 1.** On the same tag, 5 to 60 s before or
   after the call, in whole seconds, nearest first. No non-wearer coda starts
   within 2 s of the moment and no wearer coda starts in the next 4 s. Depth is
-  within 5 m or 25%. The vertical direction is the same. The log rotation rate over the previous
-  5 s **and** over the previous 2 s each lies within .3 of the call's, about
-  35%. Moments are at least 2 s apart. Keep up to eight and need three.
+  within 5 m or 25%. The vertical direction is the same. The log rotation rate
+  over the previous 5 s **and** over the previous 2 s each lies within .3 of
+  the call's, about 35%. Moments are at least 2 s apart. Keep up to eight and need three.
 - **Matched calls, prediction 2.** Here all non-wearer codas can serve, also
   those behind the lead. The voice is the median pulse interval inside the
   clicks (`IPI`), which reflects body size. The previous non-wearer coda ended
@@ -191,3 +191,31 @@ calls and does not show how calls differ from moments without one.
 With the call times slid against the movement, prediction 3 averaged 50.5%
 over 120 runs and never passed *p* ≤ .025. It leans slightly against the
 claim.
+
+## Notes after the recount
+
+Added on 2026-12-21 after a second implementation, written from this page
+alone, found the same 302, 212 and 297 calls and the same scores. No rule or
+number above changed. The recount showed what this page leaves open.
+
+- *Prior rotation rate* has two definitions here. Over 5 s it is the mean of
+  five one-second logs, the baseline of the measure. Over 2 s it is the log of
+  1° plus the net turn over the 2 s, per second. The page should have said so,
+  because other readings give prediction 1 a score of 47.2% (*p* = .037) or
+  47.3% (*p* = .061). They give prediction 3 41.3% and 42.2%, and it passes.
+- *About 35%* applies to 1° plus the rate, not to the rate.
+- "This is the measure behind the lead" is not exact. The lead subtracted the
+  same measure 8 s earlier as well. That is why its movement before the call
+  could move the score, and why this one is matched instead.
+- "No coda arrived" means that no non-wearer coda starts within 2 s of the
+  moment. One may start later, also during the scored seconds.
+- In prediction 2, calls whose previous coda is still sounding are left out,
+  the wait runs from the end of that coda, matched calls lie 2 s apart, and
+  implausible pulse intervals were not removed. Removing them, or rounding
+  exact .10 ms differences the other way, leaves the prediction failed.
+- Calls may share matched moments. 1,542 of the 1,653 are different.
+- Prediction 3 is separate in its calls, not in its matched moments. About 40%
+  of them lie within a second of one that prediction 1 used. Its section
+  should have said so.
+- Fork links three dates and Laius, Soph, Jocasta and TBB link others. One of
+  the seven groups hangs on tag 114a, which has no scored call.

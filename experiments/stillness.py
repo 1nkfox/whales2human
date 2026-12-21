@@ -4,6 +4,7 @@ Plan: stillness-plan.md. Same inputs as heard_call.py.
   stillness.py D --calibrate   planted stillness at moments without the cue
   stillness.py D --slide 1 24  false alarms with the call times slid against the movement
   stillness.py D               score the real calls
+  stillness.py D --followup    attacks chosen after the scores, on the calls of predictions 1 and 3 together
 """
 import argparse
 import copy
@@ -26,15 +27,23 @@ SAME, OTHER, RECENT = .05, .10, 15                # ms between pulse intervals, 
 
 class Tag:
     """Coda times by voice and the movement needed for matching, for one tag."""
+    silent = (0, 4)                               # no wearer coda may start here, in seconds from a call or moment
+    burst = np.inf                                # largest difference in log rotation over the last second
+    clear = CLEAR                                 # seconds free of other whales' codas after a moment
+    spent = np.array([-np.inf])                   # moments that may not serve again
 
     def __init__(self, date, calls, x, pulse):
         self.date, self.x = date, x
         self.calls = [(s, e, v, row) for s, e, v, n, row, _ in calls if n >= 3]
         self.start = {v: np.array([c[0] for c in calls if c[2] == v]) for v in ("other", "wearer")}
         self.pulse = pulse
-        self.two, one = self.rotation(2), self.rotation(1)
+        self.measure()
+
+    def measure(self):
+        x = self.x
+        self.two, self.one = self.rotation(2), self.rotation(1)
         self.five, speed = np.full(len(x), np.nan), np.full(len(x), np.nan)
-        self.five[50:] = np.mean([one[50 - 10 * j:len(x) - 10 * j] for j in range(5)], 0)
+        self.five[50:] = np.mean([self.one[50 - 10 * j:len(x) - 10 * j] for j in range(5)], 0)
         speed[50:] = (x[50:, 0] - x[:-50, 0]) / 5
         self.way = np.sign(speed) * (np.abs(speed) > .3)
 
@@ -52,6 +61,10 @@ class Tag:
         c = self.start[voice]
         return ((c >= a) & (c <= b)).any()
 
+    def talks(self, t, own=False):
+        a, b = self.silent
+        return self.calls_in("wearer", t + (max(a, .1) if own else a), t + b)      # its own coda is time zero
+
     def matched(self, s, moments, like):
         """Moments at which the wearer was as deep, moving the same way and rotating as much just before."""
         k, kept = int(10 * s), []
@@ -60,7 +73,7 @@ class Tag:
             if self.covered(t) and self.way[q] == self.way[k] and \
                     abs(self.x[q, 0] - self.x[k, 0]) <= max(5, .25 * self.x[k, 0]) and \
                     abs(self.five[q] - self.five[k]) <= like and abs(self.two[q] - self.two[k]) <= like and \
-                    not self.calls_in("wearer", t, t + 4) and all(abs(q - m) >= 10 * APART for m in kept):
+                    abs(self.one[q] - self.one[k]) <= self.burst and not self.talks(t) and all(abs(q - m) >= 10 * APART for m in kept):
                 kept.append(q)
                 if len(kept) == MOST:
                     break
@@ -68,12 +81,15 @@ class Tag:
 
 
 def read(root):
-    pulse, names = {}, {}
+    pulse, names, codas = {}, {}, {}
     with (root / "S19A/retag.csv").open(newline="") as stream:
         for row, r in enumerate(csv.DictReader(stream), 2):
             v = [float(r[k]) for k in r if k.startswith("IPI") and r[k] not in ("", "nan", "NaN")]
             v = [i for i in v if i > 0]
             pulse[row] = np.median(v) if v else np.nan
+            n = min(int(r["nClicks"]), 41)
+            if n >= 3:
+                codas.setdefault(r["Tag"][2:], []).append((float(r["TsTo"]), sum(float(r[f"ICI{k}"]) for k in range(1, n)), n, row))
             if r["Focal"] == "1.0":
                 names.setdefault(r["Tag"][2:], Counter())[r["Name"]] += 1
     tags = h.load(root)
@@ -83,7 +99,7 @@ def read(root):
     tags = {t: Tag(date, calls, x, pulse) for t, (date, calls, x) in tags.items() if len(x) > 200}
     for t, tag in tags.items():
         tag.whale = names[t].most_common(1)[0][0] if t in names else t
-    return tags, spent
+    return tags, spent, codas
 
 
 def linked(tags):
@@ -107,7 +123,8 @@ def moments(tag, name, spent, shift=0, done=()):
             away = np.abs(spent - s).min() if len(spent) else np.inf
             if name == "own" or (away == 0 if name == "lead" else away >= 13) and (len(done) == 0 or np.abs(done - s).min() >= 4):
                 z = s + shift
-                yield z, row, (t for j in range(5, reach + 1) for t in (z - j, z + j) if np.abs(same - t).min() > CLEAR)
+                yield z, row, (t for j in range(5, reach + 1) for t in (z - j, z + j) if np.abs(same - t).min() > CLEAR
+                              and not ((same > t) & (same < t + tag.clear)).any() and np.abs(tag.spent - t).min() > 4)
     else:
         kinds = []
         for before, now in zip(calls, calls[1:]):
@@ -128,7 +145,7 @@ def select(tags, spent, name, shift=0, done=None):
         last = -np.inf
         for s, row, options in moments(tag, name, np.array(spent.get(label, [])), shift, np.array((done or {}).get(label, []))):
             tally["calls"] += 1
-            if tag.calls_in("wearer", s + .1 * (name == "own"), s + 4):      # its own coda is time zero
+            if tag.talks(s, name == "own"):
                 tally["wearer calls within 4 s"] += 1
             elif s < last + 4:
                 tally["overlaps previous"] += 1
@@ -208,6 +225,126 @@ def calibrate(sets, group, runs=400):
                   np.mean(found, 0).round(3), f"mean share {np.mean(mean):.3f}")
 
 
+def tell(name, sets, group, u=None):
+    dates = np.array([s["date"] for s in sets])
+    u = np.array([share(s["after"][0], s["after"][1:]) for s in sets]) if u is None else u
+    rest = dates != Counter(dates).most_common(1)[0][0]
+    p = p_lower(u[:, 1], dates), p_lower(u[rest, 1], dates[rest]), p_lower(u[:, 1], np.array([group[d] for d in dates]))
+    print(f"  {name:58} n={len(u):4} " + " ".join(f"{m:.3f}" for m in u.mean(0)) + "  p={:.4f} {:.4f} {:.4f}".format(*p), flush=True)
+
+
+def followup(tags, spent, codas):
+    """Attacks chosen after the scores. None has a vote."""
+    group = linked(tags)
+
+    def both(tags, shift=0):
+        first = select(tags, spent, "fresh", shift)[0]
+        return first, select(tags, spent, "rest", shift, times(tags, spent))[0]
+
+    def changed(silent=None, compass=True, leave=(), burst=np.inf):
+        out = {}
+        for label, tag in tags.items():
+            if label not in leave:
+                out[label] = new = copy.copy(tag)
+                new.silent, new.burst = silent or tag.silent, burst
+                if not compass:
+                    new.x = tag.x.copy()
+                    new.x[:, 3] = 0
+                    new.measure()
+        return out
+    print("share outranked at 0-2, 2-4, 4-6, 6-8 s, then p at 2-4 s by date, without the largest date, by linked dates")
+    first, second = both(tags)
+    sets = first + second
+    tell("predictions 1 and 3 together", sets, group)
+    rate = [np.exp(s["after"][:, 1] + s["five"]) - 1 for s in sets]
+    print(f"  median rotation at 2-4 s: calls {np.median([v[0] for v in rate]):.2f}, "
+          f"matched moments {np.median([np.median(v[1:]) for v in rate]):.2f} degrees per second")
+
+    def since(s, a, b):
+        return tags[s["tag"]].calls_in("wearer", s["s"] + a, s["s"] + b)
+    print("the comparison moments")
+    used = {}
+    for s in first:
+        used.setdefault(s["tag"], []).extend(s["at"][1:] / 10)
+    near = [min(np.abs(np.array(used.get(s["tag"], [np.inf])) - t)) <= 1 for s in second for t in s["at"][1:] / 10]
+    print(f"  prediction 3, moments within 1 s of one used in prediction 1: {np.mean(near):.0%}")
+    fresh = changed()
+    for label, tag in fresh.items():
+        tag.spent = np.array(used.get(label, [-np.inf]))
+    tell("prediction 3 without moments within 4 s of those", select(fresh, spent, "rest", 0, times(tags, spent))[0], group)
+    bare = changed()
+    for tag in bare.values():
+        tag.clear = 4
+    one, two = both(bare)
+    tell("no other whale's coda in the 4 s after a moment", one + two, group)
+    tell("  prediction 1 alone", one, group)
+    tell("  prediction 3 alone", two, group)
+    print("the wearer's own codas")
+    for label, silent in (("no rule about wearer codas, calls and moments", (1, 0)), ("no wearer coda from 8 s before to 4 s after, both", (-8, 4))):
+        one, two = both(changed(silent))
+        tell(label, one + two, group)
+        tell("  prediction 1 alone", one, group)
+        tell("  prediction 3 alone", two, group)
+        if silent == (1, 0):
+            tell("  answered within 4 s", [s for s in one + two if since(s, 0, 4)], group)
+            tell("  not answered within 4 s", [s for s in one + two if not since(s, 0, 4)], group)
+    tell("as scored, wearer coda in the 8 s before", [s for s in sets if since(s, -8, 0)], group)
+    tell("as scored, none in the 8 s before", [s for s in sets if not since(s, -8, 0)], group)
+    playing = [[any(s <= t <= e for s, e, v, _ in tags[k["tag"]].calls if v == "wearer") for t in k["at"] / 10] for k in sets]
+    print(f"  the wearer is in the middle of its own coda: calls {np.mean([v[0] for v in playing]):.1%}, "
+          f"matched moments {np.mean(sum((v[1:] for v in playing), [])):.1%}")
+    later = [[tags[k["tag"]].calls_in("other", t + 2, t + 4) for t in k["at"] / 10] for k in sets]
+    print(f"  another whale's coda starts 2 to 4 s later: calls {np.mean([v[0] for v in later]):.1%}, "
+          f"matched moments {np.mean(sum((v[1:] for v in later), [])):.1%}")
+    print("the burst of rotation around the call")
+    tell("last second matched too, within .3", sum(both(changed(burst=.3)), []), group)
+    print("leaving out one whale")
+    whales = {t.whale for t in tags.values()}
+    left = {w: [s for s in sets if tags[s["tag"]].whale != w] for w in whales}
+    worst = max(whales, key=lambda w: np.mean([share(s["after"][0, 1], s["after"][1:, 1]) for s in left[w]]))
+    tell(f"highest score, without {worst.title()}", left[worst], group)
+    print("the compass")
+    tell("without the four tags with an unstable compass", sum(both(changed(leave=h.COMPASS)), []), group)
+    tell("rotation from pitch and roll only", sum(both(changed(compass=False)), []), group)
+    print("codas marked on a partner tag and not on the wearer's")
+    for name in ("fresh", "rest"):
+        out = []
+        for a, tag in tags.items():
+            for b in codas:
+                if a == b or a[:3] != b[:3]:
+                    continue
+                d = np.array([y[0] - x[0] for x in codas[a] for y in codas[b] if x[2] == y[2] and abs(x[1] - y[1]) < .004])
+                near = (np.abs(d[:, None] - d) < .3).sum(1) if len(d) else np.zeros(1)
+                if near.max() < 5:
+                    continue
+                clock = np.median(d[np.abs(d - d[near.argmax()]) < .3])
+                mine = np.array([c[0] for c in codas[a]])
+                far = [(c[0] - clock, c[0] - clock + c[1], "other", c[3]) for c in codas[b]
+                       if np.abs(mine - c[0] + clock).min() > 1 and 0 < c[0] - clock < len(tag.x) / 10]
+                new = copy.copy(tag)
+                new.calls = sorted(far)
+                new.start = dict(tag.start, other=np.sort(np.append(tag.start["other"], [c[0] for c in far])))
+                out += select({a: new}, {}, name)[0]
+        tell(f"matched as in prediction {1 if name == 'fresh' else 3}", out, group)
+    pairs = {s["tag"] for s in out}
+    tell("heard calls on the same tags, 1 and 3", [s for s in sets if s["tag"] in pairs], group)
+    print("second by second, calls against their matched moments")
+    one = {label: tag.one for label, tag in tags.items()}
+    for end in range(-4, 11):
+        out = []
+        for s in sets:
+            at = s["at"] + 10 * end
+            v = np.where((at >= 0) & (at < len(one[s["tag"]])), one[s["tag"]][np.clip(at, 0, len(one[s["tag"]]) - 1)], np.nan)
+            v = np.r_[v[0], v[1:][np.isfinite(v[1:])]]
+            out.append(share(v[0], v[1:]) if np.isfinite(v[0]) and len(v) > 1 else np.nan)
+        print(f"  {end - 1:+} to {end:+} s {np.nanmean(out):.3f}")
+    print("time zero moved, share at 2-4 s for predictions 1 and 3")
+    for shift in range(-20, 21):
+        a, b = (np.mean([share(s["after"][0, 1], s["after"][1:, 1]) for s in k]) for k in
+                (select(tags, spent, "fresh", shift)[0], select(tags, spent, "rest", shift, times(tags, spent))[0]))
+        print(f"  {shift:+} s {a:.4f} {b:.4f}", flush=True)
+
+
 def slide(tags, spent, seed, runs):
     """Score whole call sequences slid by a random time within each record: real bunching, no meaning."""
     rng = np.random.default_rng(seed)
@@ -236,9 +373,12 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--calibrate", action="store_true")
     parser.add_argument("--slide", type=int, nargs=2, metavar=("SEED", "RUNS"))
+    parser.add_argument("--followup", action="store_true")
     parser.add_argument("--only", nargs="+", choices=RULES)
     args = parser.parse_args()
-    tags, spent = read(args.root)
+    tags, spent, codas = read(args.root)
+    if args.followup:
+        return followup(tags, spent, codas)
     if args.slide:
         return slide(tags, spent, *args.slide)
     group = linked(tags)

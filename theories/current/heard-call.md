@@ -1,8 +1,8 @@
 # Can a whale's movement reveal that it just heard a call?
 
-**A listening whale's movement stood out before a companion's call at least as clearly as after it.** Whales wearing a tag swung and rolled more around the time a companion called than at similar moments without a call. That was already so in the eight seconds *before* the first click, and it mostly disappears when calls are compared only with moments less than a minute away. Calls falling in restless spells explain this better than a response does. By our frozen rule the test is **inconclusive**.
+**A listening whale's movement stood out before a companion's call at least as clearly as after it.** Whales wearing a tag swung and rolled more around the time a companion called than at similar moments without a call. That was already so in the eight seconds *before* the first click. Calls falling in restless spells explain this better than a response does. By our frozen rule the test is **inconclusive**. Most of the pattern comes from **two of the 14 dates**.
 
-**One lead remains.** In the main sample something did change at the call: listeners rotated less 2 to 4 s after it. The change faded after eight seconds of silence and against nearby moments, so we do not claim a response.
+**Corrected.** An earlier version said that listeners rotated less 2 to 4 s after a call. That was wrong. They rotated *more* than at the comparison moments then too, with a brief dip inside a restless spell. We tested that dip on [other calls, where it appeared again](stillness.md).
 
 2026-12-21 · exploratory · @lazarevtill with Claude Code (Claude Opus 5.5) · [T-429](https://github.com/DenisSergeevitch/whales2human/pull/429) · [T01](dive-intention.md) · [plan](../../experiments/heard-call-plan.md) · [replay](../../experiments/README.md#heard-call)
 
@@ -12,10 +12,10 @@ Sperm whales exchange *codas*, short patterns of clicks. Earlier listener tests 
 
 We asked the reverse. Given only the tag wearer's movement, can we pick the moment a companion's coda reached its tag out of similar moments with no marked coda? Any consistent change within eight seconds would help, whether a turn, roll, tilt, climb or burst of effort. The same score computed on the eight seconds **before** the call shows how much was already under way.
 
-- **Calls.** 131 codas from another whale, after at least 3 s without a marked coda. The wearer made no marked coda in the next 8 s.
-- **Comparisons.** 603 moments on the same tags, 13 to 600 s away (median 80 s, 250 of them within a minute), at a similar depth and with the same vertical direction. Each call has two to eight.
+- **Calls.** 131 codas from another whale, after at least 3 s without a marked coda. The wearer made no marked coda in the next 8 s. Eleven codas count twice, once for each of two listeners, so there are 120 different codas and 14 different listeners.
+- **Comparisons.** 603 moments on the same tags, 13 to 600 s away (median 80 s, 250 of them within a minute), at a similar depth and with the same vertical direction. Each call has two to eight. *No* whale's coda is marked in the 8 s after a comparison moment, while another one follows 68% of the calls. The two are not treated alike after time zero.
 - **Score.** On each of 24 movement measures, how often does the call outrank its own comparisons? Guessing gives 50%. The test takes the measure furthest from 50% and compares it with 9,999 random choices of "the call", so the *p* value already allows for looking at 24 measures. Nothing is fitted.
-- **Sensitivity.** Before scoring we planted artificial responses at moments without a call. If half of the listeners turned 30° the test would notice in 99.8% of studies, and if half doubled their vigour, in 90.2%. False alarms came at 4.8%. Answers from fewer than about a third of listeners would be missed.
+- **Sensitivity.** Before scoring we planted artificial responses at moments without a call. If half of the listeners turned 30° the test would notice in 99.8% of studies, and if half doubled their vigour, in 90.2%. False alarms came at 4.8% by construction, because the limit comes from the same shuffling. A 30° turn has to come from about 30% of listeners to be noticed in 80% of studies, a 20° turn from 40% and a doubled vigour from half.
 
 ## What happened
 
@@ -36,14 +36,16 @@ We chose these checks **after** seeing the score. They have no vote.
 
 **Do a few exchanges carry the result?** Partly. Calls bunch together, and three on tag 119a came within 33 seconds. One restless spell can then count several times. Keeping all calls of a tag together gives *p* = .045 after the call and .007 before. Keeping whole dates together, the fairest unit here, gives ***p* = .099 after and .042 before**. The pattern after the call no longer passes, and the one before it barely does. Our frozen test should have done this. The test by date is not blind: it would notice a 30° turn by half of the listeners in 98% of studies and a doubled vigour in 84%, with 5.1% false alarms.
 
-**Is it the moment or the minute?** Mostly the minute. @vezmenov rebuilt our sets from the raw files and [split the comparisons by distance in time](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7898856670). Our code gives the same numbers. On the 63 calls that have both kinds, the swing of the body axis scored close to chance against moments within 60 s and far above it against later or earlier ones.
+**Do a few dates carry it?** Yes. We left out one date at a time, which hid this. A later review left out two. On 19 and 31 March 2015 (56 calls) swing scored 71.5% after and 73.9% before. On the **other 12 dates** (75 calls) it scored 54.2% and 52.4%, and the test does not pass, with *p* = .17 after and .27 before. The review picked the worst pair of dates after looking. Whales also return on several dates. One listener, Fork, supplied 51 of the 131 calls.
 
-| Compared with moments | Swing before the call | Swing after the call | Change in rotation at 2 to 4 s |
+**Is it the moment or the minute?** Before the call, the minute. After it, unclear. @vezmenov rebuilt our sets from the raw files and [split the comparisons by distance in time](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7898856670). Our code gives the same numbers. On the 63 calls that have both kinds, the swing of the body axis scored close to chance against moments within 60 s and far above it against later or earlier ones.
+
+| Compared with moments | Swing before the call | Swing after the call | [Published change](#trying-to-break-it) in rotation at 2 to 4 s |
 | --- | ---: | ---: | ---: |
 | within 60 s | 54.3% | 55.0% | 44.9% |
 | further away | 69.2% | 63.7% | 34.2% |
 
-After 8 s of silence (36 calls) the swing was at chance against near moments, 51.9% before and 50.9% after, and 68.6% both times against further ones. A call marks a restless spell that lasts longer than the call. Nearby moments could also share a slow response, so this does not rule one out.
+After 8 s of silence (36 calls) the swing was at chance against near moments, 51.9% before and 50.9% after, and 68.6% both times against further ones. A call marks a restless spell that lasts longer than the call. Nearby moments could also share a slow response, so this does not rule one out. The gap between further and nearer moments is clear before the call, +14.9 points [+4.0, +23.1], and not after it, +8.7 [−8.7, +18.8].
 
 **Were earlier calls the cause?** Partly possible in the main sample. Another whale's coda fell in the 8 s before 45% of calls and only 6% of comparisons. So we demanded silence first.
 
@@ -59,15 +61,20 @@ The last column is **not a limit on real responses**. We added turns on top of w
 
 **When is the signal strongest?** At no particular time. Over 8 s windows from 24 s before to 24 s after the call, the swing scored 57% to 62%. That looks like a restless period, not an answer.
 
-**Does anything change at the call?** In the main sample, yes. We scored the difference between after and before.
+**Does anything change at the call?** We first said yes, and that was too strong. We scored the difference between after and before. By whole dates it gave *p* = **.036** after 3 s of silence, .19 after 8 s and .50 after 13 s. A later review found two problems.
 
-| Marked silence before | *p*, calls independent | *p*, whole dates | Change in rotation at 2 to 4 s (chance 50%) |
-| --- | ---: | ---: | ---: |
-| 3 s | .005 | **.036** | 38.4% |
-| 8 s | .021 | .19 | 42.7% |
-| 13 s | .27 | .50 | 41.4% |
+- **It is not special to the call.** With the clock moved, the same test gives *p* ≤ .05 at 9 of 20 other times between −20 and +20 s, some of them entirely before the call. Calls are simply more variable than their comparisons.
+- **The leading measure hardly looks after the call.** It was *less* rotation at 2 to 4 s, scoring 38.4%. But it subtracts two earlier changes, and three of its four terms come from before the call.
 
-With 3 s of silence the leading change is *less* rotation 2 to 4 s after the call. It could be a whale holding still to listen. It could also be the end of a movement tied to an earlier coda, or a restless spell dying down. Two results favour the duller readings. The change is not clear once 8 s of silence come first, and it is much weaker against moments within a minute. Neither settles it. After 8 s of silence the test by date would notice a doubled vigour in half of the listeners in only 46% of studies. This is a lead for new recordings, not a finding.
+| Rotation, 131 calls | Score (chance 50%) | *p*, whole dates |
+| --- | ---: | ---: |
+| The published change | 38.4% | .005 |
+| The same **without anything after the call** | **32.4%** | .027 |
+| In the 5 s before the call | 67.2% | .010 |
+| 2 to 4 s after the call | **59.9%** | .11 |
+| 2 to 4 s, against the other six seconds after the call | 42.0% | .007 |
+
+So listeners rotated more than usual before the call, most of all 2 to 4 s before it, and still more than usual 2 to 4 s after it. What is left is a short dip against the seconds around it. After 8 s of silence that dip scores 45.4% (*p* = .24). We chose it after looking, so we [tested it on other calls](stillness.md), with moments matched on the movement before.
 
 **Whales' own calls.** Around the wearer's own codas the pattern is the same and stronger, 66.7% after and 68.4% before. Calling and hearing calls both go with rolling and turning.
 
@@ -88,8 +95,8 @@ The first two were restless before the call, though the first is set mostly agai
 ## What this does and does not show
 
 - **Reused recordings.** All 14 dates had been studied here before, including the six of [F04](../failed/dive-state.md). This is no replication, and it moves no [discovery](../../README.md#discoveries-so-far).
-- **Hearing is assumed.** The clicks reached the listener's tag. We cannot show that the whale attended to them. We rely on the published credits for who called.
-- **Silence is not documented.** It means no *marked* coda. Only **22 of the 603** comparison moments, and 13 of 345 with 8 s of silence, fall between the first and last marked coda of any recording on their tag. For the rest the table does not show that anyone checked the audio. @vezmenov raised this. Unmarked codas at comparison moments would hide a response, and unmarked codas before a call could explain the movement before it.
+- **Hearing is assumed.** The clicks reached the listener's tag. We cannot show that the whale attended to them. We rely on the published credits for who called, and some are wrong. On three tag pairs, 52 codas are credited to *both* wearers.
+- **Silence is not documented.** It means no *marked* coda. Only **22 of the 603** comparison moments, and 13 of 345 with 8 s of silence, fall between the first and last marked coda of any excerpt (`REC`) on their tag. These excerpts are short, 27 s in the middle case, so few quiet moments could. For the rest the table does not show that anyone checked the audio. @vezmenov raised this. Unmarked codas at comparison moments would hide a response, and unmarked codas before a call could explain the movement before it.
 - **Two flaws in our plan.** It treated calls as independent. The planted responses were independent too, so none of our sensitivity figures shows what real bunching does. And net swing and roll are amounts, not changes, so a restless period raises them as much as a response does. The before-call score and the gains above handle this. A new test should score the change directly and count dates, not calls.
 - **Scope.** Isolated calls only, eight seconds only, movement only. Replies in sound and slower responses are not tested. Animals off Dominica, 2014 to 2016.
 
@@ -97,7 +104,7 @@ A [second program](../../experiments/heard_call_check.py), written by another ag
 
 ## The next decisive test
 
-Record both whales at once, with tags and continuous audio, on new dates. Match each call to moments **within a minute** when the **listener was already moving the same way**, and score only the change across the call. Name the first prediction now: less rotation 2 to 4 s after the call. Then check whether the caller was restless too.
+Record both whales at once, with tags and continuous audio, on new dates. Match each call to moments **within a minute** when the **listener was already moving the same way**, so that only movement after the call can count. The first prediction is [less rotation 2 to 4 s after the call](stillness.md#the-next-decisive-test). Then check whether the caller was restless too.
 
 - If the listener's movement changes at the call and not before, and does not change when the caller moves the same way in silence, the call matters.
 - If both whales become restless together before the call, the shared situation is enough.

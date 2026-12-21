@@ -254,6 +254,15 @@ that and have no vote. They ask what the movement before the call is.
     last marked coda of a recording (`REC`) on the same tag. Outside such a
     span, the table does not document that the audio was checked.
 
+13. **A review after publication.** A separate agent was asked to break the
+    result. Its main points are replayed by `--review`. The change at the call
+    of checks 9 to 11 subtracts two earlier changes, so three of its four terms
+    come from before the call. With the clock moved, the test of that change
+    also passes at 9 of 20 other times. Most of the raised swing comes from two
+    dates. Calls and comparison moments follow different rules after time zero,
+    because a call may be followed by another whale's coda. The page is
+    corrected, and [stillness-plan.md](stillness-plan.md) tests what is left.
+
 ## Notes after the recount
 
 Added on 2026-12-21 after a second implementation, written from this page
