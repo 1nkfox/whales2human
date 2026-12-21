@@ -37,6 +37,8 @@ At the same click number, take up to three similar calls from the same date and 
 
 The Pacific comparison shrinks to **86.3% versus 70.8%** when all 28 matched dates count equally. Nine dates favored the forecast, eighteen tied and one favored the peers. No separate Galápagos call met the matching conditions. The raw fraction includes many calls that were short enough to succeed at click nine regardless of their gaps.
 
+A [timing stress test](../theories/current/pivot-stress.md) moved at most one interior click by 1 ms on each of those 28 dates. Rebuilding the matches left 11.29 percentage points of the 15.53-point advantage, counting any lost date as zero. A single change to a reused comparison call could affect six forecasts. This checks the same table under simulated errors.
+
 We can forecast how the annotation ends. Consistent rules for cutting a recording into calls could help generate the result. A tenth of a second is a useful threshold to test. We have no evidence for a strict biological boundary or a word meaning “finished.”
 
 [Rejoining rows](../theories/current/moved-boundary.md) less than 600 ms apart left the Dominica gain over peers at +18.33, from +19.33. The planned check on that test could not pass as written, so it gives no verdict. The birth labels count overlapping calls, so they cannot show one caller continuing.

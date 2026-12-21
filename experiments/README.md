@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## One click per Pacific date
+
+[T-691 plan](pivot-stress-plan.md) · [Report](../theories/current/pivot-stress.md).
+Put the original [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+CSV in an external `$D/S02`. Python 3.14.6 standard library tested.
+The first program uses [closing.py](closing.py), the second reads
+the CSV directly. Both check SHA-256. Keep the same Python version
+for floating sums near comparison boundaries.
+
+```sh
+python3 -IB experiments/pivot_stress.py "$D/S02/pacific_coda_data.csv" --details
+python3 -IB experiments/pivot_stress_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 12,154 moves on 28 dates. Equal-date gain .155271, minimum
+.119557 for one move overall and .112885 for up to one per date.
+Twenty moves affect another row, with a maximum of six rows.
