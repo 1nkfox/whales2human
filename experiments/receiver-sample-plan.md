@@ -91,3 +91,37 @@ Run `python3 -I experiments/receiver_sample.py "$D" --details` with
 [the parent inputs](README.md#vowel-and-movement). Print row IDs,
 exclusions, timing failures, depth errors, dates and controls. Check
 the decisive rows and scores with separate code before submission.
+
+## After primary scoring · does the 100 ms grid hide a difference?
+
+[Primary code](https://github.com/weals-theater/whales2human/commit/c618bdf4ebd73c3d10654321f78b7d3e1eda761f).
+Of 104 common cases, recent scored 103, direction 101. Seventeen
+switched histories gave only two different sample predictions. The
+comparison lacks support. Carrying prior movement beat both ridge
+models in the equal-date mean (1.1712 vs 2.5019 and 2.8410 m²).
+Keep the main result fixed. The following diagnostics are post hoc.
+
+- On the 104 cases, allow the origin of the 10 Hz sample grid to vary
+  through a whole period independently per B recorder, held constant
+  for all its cases. Add the same phase to that recorder's reference
+  and all four estimates before flooring (times rounded to nearest ns).
+  Enumerate changes, including phase zero. Report attainable min/max
+  numbers of differing direction vs recent samples, bounds on the
+  equal-date hit-rate gain and the mean over a uniform phase per tag.
+  Test whether **any** origins allow the planned ten differences or
+  +5 points. Also bound recent minus prefix median. No refitting
+  or retiming pressure. A grid perturbation is not a sensor correction.
+- Is the 30 s drop just selection? Count exact hits at both guards on
+  their common rows. Also remove the two current coda rows from the
+  full clock used to cut the 3 s histories. Freeze reference eligibility
+  and parent roles. Count missing offsets and changed donor rows or
+  predicted indices. Remaining history gates are still retrospective.
+- Is the label useful with a stronger movement baseline? Use the same
+  common and spaced dates and fixed targets. Predict persistence errors
+  (next minus previous 10 s displacement) with a train-only intercept
+  or separate mean by hand label, falling back to the intercept for
+  missing labels. Compare both to unadjusted persistence under the same
+  held-date squared error. Expect no consistent gain over both. Report
+  held dates and omit each date altogether and refit. A benefit
+  everywhere would challenge that expectation. No rescue of the primary
+  result. Run the original command with `--checks`.
