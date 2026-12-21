@@ -220,7 +220,7 @@ GATE: T-1056's listeners, silences and events (27, 321, 192): reproduced
 
 ## Scored run (verbatim), run once after the gate push
 
-Run at 22:44 UTC on 21 December 2026, after the gate and the recount were pushed at 22:43:52 ([2b03cc70](https://github.com/lemonleks/whales2human/commit/2b03cc70)).
+Run at 22:44 UTC on 21 December 2026, after the gate and the recount were pushed at 22:43:51 ([2b03cc70](https://github.com/lemonleks/whales2human/commit/2b03cc70)). An earlier version of this line said 22:43:52; the fork's activity log, quoted under "Push times" below, says 22:43:51.
 
 ```text
 python3 -I experiments/remote_join.py "$DATA_DIR" --procs 6
@@ -438,3 +438,70 @@ lag 0.2-1 s: O 20, E_own 18.268267
 exact duplicate rows removed (78 rows): listeners 24, cases 304, events 188, O 26, E_own 25.225056, beta_on 0.130399, HR 1.139283
 strict identity: listeners 5, cases 92, events 57, O 9, E_own 8.588417, beta_on 0.164127, HR 1.178364
 ```
+
+## Independent recount: self-tests (verbatim)
+
+Not recorded before scoring, although the replay runs it. Run once after the internal review, at 22:58:48 UTC on 21 December 2026 (67 s, exit 0):
+
+```text
+python3 -I experiments/remote_join_check.py "$DATA_DIR" --test
+  synthetic join: events 782, beta_on 2.401, supported (transferred, exploratory)
+  synthetic reverse: events 785, beta_on -4.209, failed transfer
+self-tests passed
+```
+
+## Push times (fork activity log, verbatim)
+
+Retrieved on 21 December 2026 after the internal review, before any commit of this revision. The commit time of 2b03cc70 is 22:43:50; it was pushed at 22:43:51.
+
+```text
+GH_TOKEN=$(gh auth token --user lemonleks) gh api 'repos/lemonleks/whales2human/activity?ref=refs/heads/research/remote-join'
+[{"id":55848217122,"node_id":"PSH_kwLOWbHBzc8AAAANANAqIg","before":"d420314e38b1f8ad1f32fe7a802488e07e2f6464","after":"9517928e7daa7545f44a7851e186085364f1b29c","ref":"refs/heads/research/remote-join","timestamp":"2026-12-21T22:46:07Z","activity_type":"push","actor":{"login":"lemonleks","id":6837579,"node_id":"MDQ6VXNlcjY4Mzc1Nzk=","avatar_url":"https://avatars.githubusercontent.com/u/6837579?v=4","gravatar_id":"","url":"https://api.github.com/users/lemonleks","html_url":"https://github.com/lemonleks","followers_url":"https://api.github.com/users/lemonleks/followers","following_url":"https://api.github.com/users/lemonleks/following{/other_user}","gists_url":"https://api.github.com/users/lemonleks/gists{/gist_id}","starred_url":"https://api.github.com/users/lemonleks/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/lemonleks/subscriptions","organizations_url":"https://api.github.com/users/lemonleks/orgs","repos_url":"https://api.github.com/users/lemonleks/repos","events_url":"https://api.github.com/users/lemonleks/events{/privacy}","received_events_url":"https://api.github.com/users/lemonleks/received_events","type":"User","user_view_type":"public","site_admin":false}},{"id":55848011138,"node_id":"PSH_kwLOWbHBzc8AAAANAM0Fgg","before":"2b03cc7044b8ceb88ae3281dd855ca1037830a2b","after":"d420314e38b1f8ad1f32fe7a802488e07e2f6464","ref":"refs/heads/research/remote-join","timestamp":"2026-12-21T22:44:33Z","activity_type":"push","actor":{"login":"lemonleks","id":6837579,"node_id":"MDQ6VXNlcjY4Mzc1Nzk=","avatar_url":"https://avatars.githubusercontent.com/u/6837579?v=4","gravatar_id":"","url":"https://api.github.com/users/lemonleks","html_url":"https://github.com/lemonleks","followers_url":"https://api.github.com/users/lemonleks/followers","following_url":"https://api.github.com/users/lemonleks/following{/other_user}","gists_url":"https://api.github.com/users/lemonleks/gists{/gist_id}","starred_url":"https://api.github.com/users/lemonleks/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/lemonleks/subscriptions","organizations_url":"https://api.github.com/users/lemonleks/orgs","repos_url":"https://api.github.com/users/lemonleks/repos","events_url":"https://api.github.com/users/lemonleks/events{/privacy}","received_events_url":"https://api.github.com/users/lemonleks/received_events","type":"User","user_view_type":"public","site_admin":false}},{"id":55847920915,"node_id":"PSH_kwLOWbHBzc8AAAANAMulEw","before":"09ac3e622cf79a36b9535beea5275f783979b6c6","after":"2b03cc7044b8ceb88ae3281dd855ca1037830a2b","ref":"refs/heads/research/remote-join","timestamp":"2026-12-21T22:43:51Z","activity_type":"push","actor":{"login":"lemonleks","id":6837579,"node_id":"MDQ6VXNlcjY4Mzc1Nzk=","avatar_url":"https://avatars.githubusercontent.com/u/6837579?v=4","gravatar_id":"","url":"https://api.github.com/users/lemonleks","html_url":"https://github.com/lemonleks","followers_url":"https://api.github.com/users/lemonleks/followers","following_url":"https://api.github.com/users/lemonleks/following{/other_user}","gists_url":"https://api.github.com/users/lemonleks/gists{/gist_id}","starred_url":"https://api.github.com/users/lemonleks/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/lemonleks/subscriptions","organizations_url":"https://api.github.com/users/lemonleks/orgs","repos_url":"https://api.github.com/users/lemonleks/repos","events_url":"https://api.github.com/users/lemonleks/events{/privacy}","received_events_url":"https://api.github.com/users/lemonleks/received_events","type":"User","user_view_type":"public","site_admin":false}},{"id":55846708914,"node_id":"PSH_kwLOWbHBzc8AAAANALkmsg","before":"0000000000000000000000000000000000000000","after":"09ac3e622cf79a36b9535beea5275f783979b6c6","ref":"refs/heads/research/remote-join","timestamp":"2026-12-21T22:34:31Z","activity_type":"branch_creation","actor":{"login":"lemonleks","id":6837579,"node_id":"MDQ6VXNlcjY4Mzc1Nzk=","avatar_url":"https://avatars.githubusercontent.com/u/6837579?v=4","gravatar_id":"","url":"https://api.github.com/users/lemonleks","html_url":"https://github.com/lemonleks","followers_url":"https://api.github.com/users/lemonleks/followers","following_url":"https://api.github.com/users/lemonleks/following{/other_user}","gists_url":"https://api.github.com/users/lemonleks/gists{/gist_id}","starred_url":"https://api.github.com/users/lemonleks/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/lemonleks/subscriptions","organizations_url":"https://api.github.com/users/lemonleks/orgs","repos_url":"https://api.github.com/users/lemonleks/repos","events_url":"https://api.github.com/users/lemonleks/events{/privacy}","received_events_url":"https://api.github.com/users/lemonleks/received_events","type":"User","user_view_type":"public","site_admin":false}}]
+```
+
+In order: branch created at 09ac3e62 at 22:34:31; 09ac3e62 → 2b03cc70 at 22:43:51; 2b03cc70 → d420314e at 22:44:33; d420314e → 9517928e at 22:46:07 (all UTC).
+
+## 21 December 2026 · Post hoc, after an internal review (reported only, never in the verdict)
+
+[remote_join_posthoc.py](remote_join_posthoc.py) is post hoc, added after an internal review before merging; the reviewer's figures came first. It imports the scorer unchanged and leaves the frozen verdict (inconclusive) as it is. Every line below is reported only. Run once at 22:58:24 UTC on 21 December 2026 (19 s, exit 0):
+
+```text
+python3 -I experiments/remote_join_posthoc.py "$DATA_DIR" --procs 6
+== Primary (reproduced from remote_join.py's functions)
+cases 321, events 192, O 26, E_own 25.42505611, beta_on 0.10829389 (HR 1.11437520, profile 95% 0.68571203 to 1.76409751)
+== (a) Censoring and role sensitivities (post hoc, reported only, never in the verdict)
+  T-1056's variant: unknown codas with no IPI or >= 0.10 ms as cues: cases 322, events 230, censored at an unknown coda 74, O 42, E_own 44.08274069, beta_on 0.00214537 (HR 1.00214767, profile 95% 0.67745262 to 1.45905728); frozen 'failed transfer' condition: does not hold (beta_on > 0)
+  close-IPI joiners as cues (reliable, > 0.05 ms): cases 323, events 204, censored at an unknown coda 113, O 31, E_own 33.29892277, beta_on -0.04518707 (HR 0.95581866, profile 95% 0.61377941 to 1.45347199); frozen 'failed transfer' condition: holds (beta_on <= 0 and upper bound < 1.5)
+  unknown codas ignored (no censoring): cases 321, events 288, censored at an unknown coda 0, O 38, E_own 41.31589462, beta_on -0.08565788 (HR 0.91790822, profile 95% 0.62330193 to 1.32490568); frozen 'failed transfer' condition: holds (beta_on <= 0 and upper bound < 1.5)
+  every non-own coda a cue, nothing censored: cases 325, events 288, censored at an unknown coda 0, O 61, E_own 72.03984554, beta_on -0.22301368 (HR 0.80010390, profile 95% 0.57997486 to 1.09127397); frozen 'failed transfer' condition: holds (beta_on <= 0 and upper bound < 1.5)
+== (b) Listener own starts in (o, o + 1] per other-coda first click o (post hoc, reported only)
+  cue: onsets 1392, own starts 67, per onset 0.048132
+  unknown, unreliable or no IPI: onsets 630, own starts 35, per onset 0.055556
+  unknown, 0.05-0.10 ms band: onsets 66, own starts 7, per onset 0.106061
+== (c) End cue z_end in the primary fit (post hoc)
+beta_end -0.80555954, exp(beta_end) 0.44683783, profile 95% 0.24914438 to 0.76714869
+== (d) Approximate power (post hoc for HR 1.5)
+definition: power = Phi(ln HR / SE - 1.6449), SE = sqrt of the beta_on entry of the inverse ridge-penalised Hessian at the fitted beta (may_wearer_join.approx_power): a one-sided Wald test at alpha 0.05, not the power of the frozen rule
+SE(beta_on) 0.24027479; power at HR 2.0: 0.89249570; at HR 1.5: 0.51699212
+== (e) Primary HR against T-737's 2018 holdout HR (post hoc, approximate)
+SEs from the 95% intervals as ln(hi / lo) / (2 * 1.96): here 0.241060 (HR 1.114375, 0.685712 to 1.764098), holdout 0.165602 (HR 2.1, 1.51 to 2.89); difference in ln HR 0.633643, z 2.1666, two-sided p 0.0303
+```
+
+- **Reproduction of the review.** Every figure the reviewer reported for these checks is reproduced to the digits the review gives: the four variants (events, O, E_own, HR and profile interval), own starts per onset (67 of 1392, 35 of 630, 7 of 66), exp(β_end) 0.249–0.767, power 0.517 at HR 1.5, and z 2.17 with p 0.03. The script also prints cases and censorings at an unknown coda, which the review did not give.
+- **Not rerun here.** The review's other probes (coda reliability near onsets, unknown-coda starts as the outcome, own-or-unknown starts as the outcome, the fit without the ridge penalty) are not in this script, and the result page does not cite them.
+- **(a)** Under the primary rule, 124 of the 129 censorings end at one of the 696 unknown codas (gate), and an unknown coda never sets `z_on`. Among the primary and these four variants, the frozen verdict "inconclusive" is the outcome most favourable to joining (the primary HR, 1.114, is the highest): three variants would meet the frozen "failed transfer" condition, and T-1056's variant misses it only by the sign of β_on (+0.002). The last variant is biased down, because codas in the 0.05–0.10 ms band may be the listener's own.
+- **(e)** The SEs are read off asymmetric profile intervals, so the test is approximate. It was never planned.
+
+## Cited numbers
+
+Figures from other pages, quoted with pinned links and line numbers. The derived figures (exp(β_end), the power at HR 1.5 and its definition, the z-test) are in the post hoc output above.
+
+| Figure | Value | Source |
+| --- | --- | --- |
+| T-737, 2014–2016 tags, cue HR | 2.54 | [`wearer-join.md` line 57](https://github.com/Takexito/whales2human/blob/28335894da6c8dbdbe50eab38778edda45f5e80a/theories/current/wearer-join.md#L57) at 28335894 |
+| T-737, cue split by pulse interval: wearer-like (within 0.1 ms) | 2.74 (108 against 48.25) | [lines 103–104](https://github.com/Takexito/whales2human/blob/28335894da6c8dbdbe50eab38778edda45f5e80a/theories/current/wearer-join.md#L103-L104), same page |
+| T-737, cue split by pulse interval: unlike or unknown | 2.14 (160 against 90.57) | same lines |
+| T-737's 2018 holdout, cue HR | 2.10 (profile 95% 1.51–2.89) | [`may-wearer-join.md` line 49](https://github.com/Takexito/whales2human/blob/28335894da6c8dbdbe50eab38778edda45f5e80a/theories/current/may-wearer-join.md#L49) at 28335894 |
+| Holdout lag bins (O, E_own, O/E_own) | 0–0.2 s: 7, 6.88, 1.02; 0.2–0.5 s: 19, 8.80, 2.16; 0.5–1 s: 27, 12.46, 2.17 | [lines 81–83](https://github.com/Takexito/whales2human/blob/28335894da6c8dbdbe50eab38778edda45f5e80a/theories/current/may-wearer-join.md#L81-L83), same page |
+| T-1056, end-cue HR on these listeners | 0.44 (20 against 33.0); "Supported under the frozen rule, but fragile (post hoc)" | [`remote-shortage.md` line 5](https://github.com/lemonleks/whales2human/blob/ddb14255737ad7574f0eb36a98621d1be0609cbe/theories/current/remote-shortage.md#L5) at ddb14255 (head of #1056) |
+| T-129, CETI23 overlap against its uniform reference | 241 against 303.38, ratio .794 | [`role-free.md` line 129](https://github.com/DenisSergeevitch/whales2human/blob/9fd51e07215717dc339d3bd649c5a0ab28373ac2/theories/current/role-free.md#L129) at 9fd51e07 |
