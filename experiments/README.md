@@ -1448,6 +1448,7 @@ python3 -I experiments/overlap_boundaries.py "$D" --labels
 python3 -I experiments/overlap_boundaries.py "$D" --groups
 python3 -I experiments/overlap_boundaries.py "$D" --interactions
 python3 -I experiments/overlap_boundaries.py "$D" --higher
+python3 -I experiments/overlap_boundaries.py "$D" --third
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1517,6 +1518,16 @@ are `nonlinear` and `via_E`. The same remainder is `third` plus `fourth`.
 Scores refer to all included groups joined. The last three columns
 count layouts, direct ratios above one and changes of side from the
 pair fit across all layouts. Expect 48, 0 and 0 per table.
+
+Use `--third` or JSON `third_group` for the [12 additions per table](../theories/current/overlap-boundaries.md#why-do-ten-of-twelve-additions-cross-one).
+Keep all included groups joined, still omitting sw061b and the flagged
+23 clicks. `gained_S19A_ids` lists new A → B events by S19A row number
+on either clock. `lost` counts events removed. Read `margin0` and
+`margin1` as O − E before and after.
+`R_O_only` holds E fixed, `R_E_only` holds O fixed and `R1` uses both
+new values. `delta_E_new_start` and `delta_E_new_interval` sum to
+`delta_E`. Compare O1 to E0 plus either component. Expect ten downward
+crossings, six with O unchanged and four with O up by one.
 
 ## Overlap without roles
 

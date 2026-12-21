@@ -296,12 +296,42 @@ The four triple terms contribute about 3.864 millionths together and
 the fourth-order term just 0.01645 millionths. All 48 layouts stay
 below one by either calculation.
 
-**Changing coverage can still cross one.** With each group joined,
-adding a third group takes the ratio below one in 10 of 12 additions
-per table. Only 1340 + 1753 already starts below one. Adding the
-fourth group never changes sides. For example, adding 1347 to
-1376 + 1753 takes O from 81 to 82 while E rises from 80.994 to 82.628,
-moving the ratio from 1.00007 to 0.99240 on S19A times.
+### Why do ten of twelve additions cross one?
+
+Keep every included group joined and add a third group to each pair.
+**No overlap disappears.** Six crossings have no new overlap and
+four have one. Adding 1340 or 1753 adds no event. Adding 1347 gives
+1346 → 1347 and adding 1376 gives 1376 → 1377 in S19A row IDs.
+The same events recur because the twelve comparisons reuse six
+pairs and four triples on the same recordings.
+
+The margin O − E is positive exactly when O/E exceeds one. Each
+addition changes it by ΔO − ΔE. Holding O fixed and updating only E
+reproduces the same ten crossings. Updating only O gives none.
+Each option lists the added group followed by (ΔO, ΔE). Both tables
+agree at this precision.
+
+| Starting pair | O − E before | First option | Second option |
+|---|---:|---|---|
+| 1340 + 1347 | +0.258 | 1376 (+1, +1.739) | 1753 (0, +1.410) |
+| 1340 + 1376 | +0.184 | 1347 (+1, +1.666) | 1753 (0, +1.410) |
+| 1347 + 1376 | +0.783 | 1340 (0, +1.265) | 1753 (0, +1.410) |
+| 1347 + 1753 | +0.078 | 1340 (0, +1.231) | 1376 (+1, +1.706) |
+| 1376 + 1753 | +0.006 | 1340 (0, +1.232) | 1347 (+1, +1.633) |
+| 1340 + 1753 | −0.527 | 1347 (+1, +1.626) | 1376 (+1, +1.699) |
+
+**Both exceptions start below one.** With 1340 + 1753 the count is
+80 against 80.527. Either addition raises O to 81, enough to exceed
+the old E. But the new E is 82.153 or 82.226. Both ratios fall further.
+Adding the fourth group never changes sides.
+
+In the affected REC, let n and D be the previous row count and summed
+duration, d the added row's duration and L the unchanged span. The
+new start can land in an old interval (D/L expected pairs). Old starts
+can land in the new interval (nd/L). Together these give ΔE. Keeping
+the actual new O, the nd/L term alone would account for all ten
+crossings and D/L alone for four. These are arithmetic comparisons
+within the original reference.
 
 ## Limits
 

@@ -134,7 +134,8 @@ def score(rows):
     exact_E = Fraction(sum(durations) * (n-1)) / Fraction(span)
     return dict(rows=n, opportunities=sum(weights), events=events, O=len(events),
                 E=float(sum(w*d for w, d in zip(weights, durations))/span),
-                all_O=len(inside), all_E=float(exact_E), exact_E=exact_E)
+                all_O=len(inside), all_E=float(exact_E), exact_E=exact_E, span=span,
+                all_events={(a.row, b.row) for a, b in inside})
 
 
 def layouts(a, b, rec):
@@ -187,7 +188,9 @@ def layouts(a, b, rec):
         check = score(direct)
         mapped = native["events"] if side == "S01" else sorted(
             (names[i], names[j]) for i, j in native["events"])
-        assert check == dict(native, events=mapped)
+        all_mapped = native["all_events"] if side == "S01" else {
+            (names[i], names[j]) for i, j in native["all_events"]}
+        assert check == dict(native, events=mapped, all_events=all_mapped)
         result[side] = masks[("absent",) * len(joins)], masks
     return result, names, audit
 
@@ -245,6 +248,40 @@ def group_rows(cases, audit, keys):
             records = group_records(cases, audit, s, choice)
             columns = {f"g{k}": state for k, state in choice.items()}
             yield dict(table=s, omitted=GROUP_OMIT, **columns, **pool(records))
+
+
+def third_group(cases, audit, keys, names):
+    """Add one joined row to a joined pair on the same four recordings."""
+    recs = [r for r in RECS if r != GROUP_OMIT]
+    for s in FILES:
+        for pair in combinations(keys, 2):
+            choice = dict.fromkeys(pair, "joined")
+            before = group_records(cases, audit, s, choice)
+            o = sum(v["all_O"] for v in before)
+            e = sum(v["exact_E"] for v in before)
+            for k in keys:
+                if k in pair:
+                    continue
+                after = group_records(cases, audit, s, choice | {k: "joined"})
+                # Only the REC containing k can gain a new interval or start.
+                (r, old, new), = [(r, x, y) for r, x, y in zip(recs, before, after)
+                                  if x != y]
+                assert new["rows"] == old["rows"] + 1 and new["span"] == old["span"]
+                gained = new["all_events"] - old["all_events"]
+                lost = old["all_events"] - new["all_events"]
+                ids = "|".join(f"{names[r][i]}->{names[r][j]}" for i, j in sorted(gained))
+                do = len(gained) - len(lost)
+                de = new["exact_E"] - old["exact_E"]
+                start = old["exact_E"] / (old["rows"] - 1)  # D/L at fixed span
+                yield dict(table=s, pair="+".join(map(str, pair)), added=k,
+                           REC=r, gained_S19A_ids=ids, lost=len(lost),
+                           O0=o, O1=o+do, delta_O=do, E0=float(e), E1=float(e+de),
+                           delta_E=float(de), delta_E_new_start=float(start),
+                           delta_E_new_interval=float(de-start),
+                           margin0=float(o-e), margin1=float(o+do-e-de),
+                           R0=float(o/e), R_O_only=float((o+do)/e),
+                           R_E_only=float(o/(e+de)), R1=float((o+do)/(e+de)),
+                           crosses_down=o > e and o+do < e+de)
 
 
 def interactions(cases, audit, keys):
@@ -362,14 +399,15 @@ def analyze(root):
     supported = all(v["contributing"] >= (3 if omit == "none" else 2)
                     and v["E"] >= (5 if omit == "none" else 0) and v["ratio"] > 1
                     for scores in endpoints.values() for omit, v in scores.items())
-    # Keep exact fractions internal and retain the original per-REC JSON schema.
-    per_record = {s: {r: {k: v for k, v in row.items() if k != "exact_E"}
+    # Retain the original per-REC JSON schema.
+    per_record = {s: {r: {k: v for k, v in row.items() if k not in ("exact_E", "span", "all_events")}
                       for r, row in records.items()} for s, records in native.items()}
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
                 per_record=per_record, labels=list(label_rows(cases, native)),
                 groups_without_061=list(group_rows(cases, audit, keys)),
                 interactions=list(interactions(cases, audit, keys)),
                 higher_order=list(higher_order(cases, audit, keys)),
+                third_group=list(third_group(cases, audit, keys, names)),
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -406,6 +444,8 @@ if __name__ == "__main__":
                       help="write CSV separating expectation and ratio effects for six pairs")
     mode.add_argument("--higher", dest="csv_key", action="store_const", const="higher_order",
                       help="check pairwise reconstruction for triples and all four groups")
+    mode.add_argument("--third", dest="csv_key", action="store_const", const="third_group",
+                      help="separate observed and expected changes on adding a third joined group")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:
