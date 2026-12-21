@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @vezmenov · [PR #470](https://github.com/DenisSergeevitch/whales2human/pull/470) | [T02 / #470](theories/current/monterey-overlap.md) | [S470M](#s470m-monterey-recordings), [S470O](#s470o-monterey-catalogue). Rank UTC minutes from Oestreich et al., extract MBARI ranges and compare recovery of the same original marks after mixing consecutive months. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1035,6 +1036,31 @@ and [S19A](#s19a-retagged-deployment).
   SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`.
   Vachon et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   No source tables or figures redistributed.
+
+## S470M Monterey recordings
+
+Monterey Bay Aquarium Research Institute (MBARI), Ocean Soundscape
+Team. Pacific Ocean Sound Recordings was accessed on 2026-12-21 from
+[https://registry.opendata.aws/pacific-sound](https://registry.opendata.aws/pacific-sound/).
+MARS icListen 256 kHz archive, 2015–2022, CC BY 4.0.
+[Object keys, byte offsets and excerpt hashes](experiments/monterey.sha256).
+Extracted 30 s from each of 89 monthly selections, filtered, decimated
+and mixed pairs on different dates. No recordings redistributed.
+See also @crimeacs in [#296](https://github.com/DenisSergeevitch/whales2human/pull/296)
+for an earlier use of the archive with different cuts and detector.
+
+## S470O Monterey catalogue
+
+William K. Oestreich, Kelly J. Benoit-Bird, Briana Abrahms, Tetyana
+Margolina, John E. Joseph, Yanwu Zhang, Carlos A. Rueda and John P.
+Ryan (2024). [Evidence for seasonal migration by a cryptic top predator
+of the deep sea](https://doi.org/10.1186/s40462-024-00500-x).
+[Automatic detections](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/clicks_soldeg.csv),
+SHA-256 `7c57ec6b599ea4409b9076fd798ace28fcb9fa067e61e8091e1a55955dd14904`.
+Repository MIT, copyright 2023 Will Oestreich. Counted 770,517
+candidate marks by minute for sampling only. See their
+[processing](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/code/1_processing/presence.R).
+The original recordings retain the separate S470M terms.
 
 ## S358G Unit labels
 
