@@ -58,3 +58,7 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+The [two-clock power check](phase-clock.md) asks a different question
+after the second click. On seven reused dates, the two periods limit a
+test of which cycle contains the next wearer start.

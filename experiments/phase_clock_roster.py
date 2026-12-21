@@ -165,14 +165,14 @@ def retain(issues,spaced):
     return selected
 
 
-def census(root,mode,flow=None):
+def census(root,mode,flow=None,alternates=False):
     if not __debug__ or mode not in COUNTS:
         raise ValueError("Require assertions and all, spaced or delay")
     data = load(root)
     dup,shared = conflicts(data)
     assert (len(dup),len(shared))==(109,10)
     result,counts = [],{}
-    for day in LATER:
+    for day in (("091a","100a","133b") if alternates else LATER):
         # No selected tag needs a release truncation or a REC repair.
         parts = defaultdict(list)
         for c in data[day]:
@@ -186,7 +186,8 @@ def census(root,mode,flow=None):
         pairs = [p for p in selected if p is not None]
         result.extend(pairs)
         counts[day] = (len(issues),len(selected),len(pairs))
-    assert tuple(map(sum,zip(*counts.values())))==COUNTS[mode]
+    if not alternates:
+        assert tuple(map(sum,zip(*counts.values())))==COUNTS[mode]
     return result,counts
 
 

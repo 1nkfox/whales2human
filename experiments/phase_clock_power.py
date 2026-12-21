@@ -82,7 +82,7 @@ def power_cap(limit):
     return high
 
 
-def report(rows, toward):
+def report(rows, toward, extra):
     def clocks(r):
         if toward=="B":
             return r.a_period,r.period,r.age
@@ -97,6 +97,14 @@ def report(rows, toward):
         assert type(total) is F
         out[key] = dict(nats_up=ceil(total*10**6)/10**6,
                         power_per_thousand=power_cap(total))
+    # Post hoc sensitivity. Maximize separately by date over recorder choices.
+    totals = {}
+    for r in rows+extra:
+        simple = envelope(*clocks(r))[-1]
+        totals[r.day] = totals.get(r.day,F(0))+simple**2/32
+    dates = {d[:3] for d in totals}
+    total = sum(max(v for d,v in totals.items() if d[:3]==day) for day in dates)
+    out["max_one_view_simple"] = ceil(total*10**6)/10**6
     return out
 
 
@@ -129,8 +137,9 @@ if __name__=="__main__":
         test()
     else:
         folder = Path(__file__).parent
-        roster = runpy.run_path(str(folder/"phase_clock_roster.py"))["roster"]
+        census = runpy.run_path(str(folder/"phase_clock_roster.py"))["census"]
         for mode in ("all","spaced","delay"):
-            rows = roster(Path(sys.argv[1]),mode)
+            rows,_ = census(Path(sys.argv[1]),mode)
+            extra,_ = census(Path(sys.argv[1]),mode,alternates=True)
             for direction in ("B","A"):
-                print(json.dumps(dict(mode=mode,**report(rows,direction))))
+                print(json.dumps(dict(mode=mode,**report(rows,direction,extra))))
