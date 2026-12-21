@@ -1,0 +1,155 @@
+"""T-931. Integrate the frozen timing rule over every shared grid origin."""
+import argparse
+import csv
+import sys
+from collections import Counter, defaultdict
+from decimal import Decimal
+from math import gcd
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import score
+
+T = 20_000  # per second. Even indices are 0.1 ms boundaries, odd ones are midpoints.
+END = 2*T
+
+
+def boundaries(marks, fs):
+    # An integer-second endpoint can change sensor index every .10 or .04 s.
+    cuts = set(range(0, END, gcd(T, round(T/fs))))
+    for mark in marks:
+        tick = int(mark.time*T)
+        if tick % 2 or tick != mark.time*T:
+            raise ValueError("Need finer time units")
+        # Modulo two seconds, +2.5 and +12.5 have the same residue as +.5.
+        for delay in (0, T//2, 3*T//2):
+            b = (tick+delay) % END
+            cuts.update([b, b+1])  # allow different answers at and just after a tie
+    return sorted(cuts | {END})
+
+
+def changes(root, tags, calls):
+    updates = defaultdict(dict)
+    lines, flow = set(), Counter()
+    for tag in tags:
+        sensor = score.sensors(root, tag)
+        cuts = boundaries(calls[tag], sensor[0])
+        angles, counts, seen = {}, [], set()
+        previous = None
+        for a, b in zip(cuts, cuts[1:]):
+            excluded = Counter()
+            day = score.trials(tag, calls, sensor, {}, Decimal(a)/T,
+                               angle_cache=angles, flow=excluded)
+            # Count midpoints in [a,b). Exact boundaries have zero duration.
+            for reason, n in excluded.items():
+                flow[reason] += n*(b//2-a//2)
+            counts.append(len(day))
+            seen.update(r.call.line for r in day)
+            # Only the scored inputs enter the fits, losses and shift means.
+            key = [(r.call.line, r.sign, r.features, r.net[6], r.net[8]) for r in day]
+            if key != previous:
+                updates[a][tag] = day
+                previous = key
+        print(tag, "scored", min(counts), max(counts), "unique", len(seen),
+              sorted(seen) if tag == "103a" else "")
+        lines.update(seen)
+    print("distinct lines", len(lines), "mean exclusions",
+          {k: n/T for k, n in flow.items()})
+    return updates
+
+
+def metrics(train, rows, tags):
+    dates = np.array([r.tag for r in rows])
+    w = score.weights(dates)
+    y = score.outcome(rows)
+    s = np.array([r.sign for r in rows])
+    # All later dates have exactly the same training set.
+    fit = score.predict if tags == score.DEV else score.ridge
+    p, motion = (fit(train, rows, width) for width in (15, 10))
+    e = y-p
+    gain = e**2-(e-.05*s)**2
+    history = w @ (e**2)
+    simple = w @ ((y-motion)**2)
+    coin = w @ ((y-.5)**2)
+    rec = np.unique([r.call.rec for r in rows], return_inverse=True)[1]
+    rotated = np.bincount(rec, weights=s)/np.bincount(rec)
+    best = 0.
+    for sign in (-1, 1):
+        mask = s == sign
+        mass = w[mask].sum()
+        if mass:
+            best += mass*score.ceiling(sign*(w[mask] @ e[mask])/mass)
+    daily = {t: gain[dates == t].mean() for t in tags if t in dates}
+    omit = {t: (sum(daily.values())-daily.get(t, 0))/(len(daily)-(t in daily)) for t in tags}
+    early = (s == 1).sum()
+    mixed = len(set(dates[s == 1]) & set(dates[s == -1]))
+    return dict(n=len(y), early=early, late=len(y)-early, mixed=mixed,
+                history=history, timed=history-w@gain, gain=w@gain,
+                motion=simple, coin=coin, shifted=.1*w@(rotated[rec]*e)-.0025,
+                on_motion=.1*w@(s*(y-motion))-.0025, best=best,
+                **{"omit_"+t: v for t, v in omit.items()})
+
+
+def report(panel, tags, results, table):
+    values = {k: np.empty(END) for k in next(iter(results.values()))}
+    edges = [*results, END]
+    for a, b in zip(edges, edges[1:]):
+        row = results[a]
+        if table:
+            table.writerow(dict(panel=panel, start_tick=a, stop_tick=b, **row))
+        for k, v in row.items():
+            values[k][a:b] = v
+    print(panel, "mean over time, min and max including boundaries, even, odd")
+    for k, x in values.items():
+        print(k, *(f"{v:.9f}" for v in (x[1::2].mean(), x.min(), x.max(), x[0], x[T])))
+    good = ((values["n"] >= 80) & (values["early"] >= 25)
+            & (values["late"] >= 25) & (values["mixed"] >= 4))
+    target = values["gain"] >= .002
+    cheaper = np.minimum(values["motion"], values["coin"])
+    beats = values["timed"] < cheaper
+    stable = np.minimum.reduce([values["omit_"+t] for t in tags]) > 0
+    margin = cheaper - (values["history"]-values["best"])
+    possible = (values["best"] >= .002) & (margin > 0)
+    print("best margin over simpler controls", margin.max())
+    return dict(support=good, positive=good & (values["gain"] > 0),
+                target=good & target, controls=good & target & beats,
+                stable=good & target & beats & stable, oracle=good & possible)
+
+
+def main(root, output):
+    groups = {"dev": score.DEV, "later": score.LATER}
+    calls = score.read_calls(root, score.DEV+score.LATER)
+    events = {k: changes(root, tags, calls) for k, tags in groups.items()}
+    current, results = {}, {"dev": {}, "later": {}}
+    for a in sorted(events["dev"].keys() | events["later"].keys()):
+        for updates in events.values():
+            current.update(updates.get(a, {}))
+        train = [r for t in score.DEV for r in current[t]]
+        if a in events["dev"]:
+            results["dev"][a] = metrics(train, train, score.DEV)
+        later = [r for t in score.LATER for r in current[t]]
+        results["later"][a] = metrics(train, later, score.LATER)
+    table = None
+    if output:
+        columns = list(results["dev"][0] | results["later"][0])
+        table = csv.DictWriter(output, ["panel", "start_tick", "stop_tick", *columns])
+        table.writeheader()
+    dev, later = (report(k, tags, results[k], table) for k, tags in groups.items())
+    print("out of", T, "midpoints and", T, "boundaries, dev / later / both")
+    for key in dev:
+        print(key, *((x[1::2].sum().item(), x[::2].sum().item())
+                     for x in (dev[key], later[key], dev[key] & later[key])))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("root", type=Path)
+    ap.add_argument("--table", type=Path)
+    args = ap.parse_args()
+    if args.table:
+        with args.table.open("w", encoding="utf-8", newline="") as out:
+            main(args.root, out)
+    else:
+        main(args.root, None)
