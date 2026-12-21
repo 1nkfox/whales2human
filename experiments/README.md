@@ -4229,3 +4229,11 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Recording hours for overlapping endings
+
+[T-50 design check](../theories/current/offset-effort.md) ·
+[Plan, inputs and commands](offset-effort/README.md). Reuse S01 and S19A.
+The original forecasts are 3.555 ms apart by date, short of the 5 ms
+target even under perfect endpoint alignment. The simulation compares
+one, two and four recorded hours per visit, including empty visits.
