@@ -587,6 +587,35 @@ and one on neither.
   all marks by −20 or +20 s gave 11 or 37 eligible windows for that
   same event, again without a turn. The caller remains unknown.
 
+### A one-second record failed the Gulf clock check
+
+The [254c profile](../../SOURCES.md#second-by-second-depth-on-254c)
+has 42,289 consecutive seconds. Could we use it to revisit the
+middle whale's turn at minute 823? Following @weals-theater's
+[#1020](https://github.com/DenisSergeevitch/whales2human/pull/1020),
+compare it with the first 5,851 plotted depths on C. Split after
+2,925 readings. In each half require median absolute disagreement
+≤5 m and 90th percentile ≤15 m. C beat A and B on median error
+every time. **None of the three alignments passed.**
+
+| Origin of the numerical series | Depth correction | Early median / 90th (m) | Late median / 90th (m) |
+| --- | ---: | ---: | ---: |
+| 10:34 local | None | 17.50 / 26.00 | 18.90 / 29.34 |
+| 32 s later, best median on first half | None | 13.12 / 28.16 | 15.94 / 31.98 |
+| 15 s later, after the first two failed | −14.76 m | 2.93 / 12.80 | 5.24 / 12.81 |
+
+The last row transferred the correction for C from
+[#996](https://github.com/DenisSergeevitch/whales2human/pull/996)
+and [#344](https://github.com/DenisSergeevitch/whales2human/pull/344).
+Two different pairs of readers agreed on the late median to within
+.001 m. We did not score turns on this series. The result concerns
+agreement between two depth products that may share measurements.
+It cannot establish which clock or depth is correct. The original
+informative pair after controlling for slowing was on the bottom
+whale, a different recipient.
+[Plan](../../experiments/buzz-slowing-plan.md#the-gulf-middle-whale-at-one-second)
+· [Replay](../../experiments/README.md#one-second-gulf-clock-check).
+
 ### Could the matching algorithm have hidden a benefit?
 
 Enumerate **all** allowable pairs with different outcomes, even if

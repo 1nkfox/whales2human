@@ -4350,6 +4350,23 @@ R time-class warnings as above. No manual case selection.
   are research assumptions. The code checks hashes, counts and
   calibration. These cannot confirm who heard a buzz.
 
+### One-second Gulf clock check
+
+[Result](../theories/failed/buzz-level.md#a-one-second-record-failed-the-gulf-clock-check)
+· [Plan](https://github.com/lazarevtill/whales2human/commit/f5b51a80516753fba993a7dc480a3a4ec2e68760)
+· [Later correction test](https://github.com/lazarevtill/whales2human/commit/904c3a3827e575f34569396bea439aa61edcc9d0).
+Use the environment and two PDFs from [Reversals during vertical travel](#reversals-during-vertical-travel).
+
+```sh
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/TiagoAMarques/DeepDiverCueRates/9b41514eee37fac4e6d271cb870746800523cd35/data_article_cue_rate_depth_profile_sw02_254c.rda' -o "$G/254c.rda"
+"$P" -m experiments.buzz_second "$G" "$G/254c.rda"
+```
+
+A sample index adjustment of −32 s means an origin 32 s later.
+Expect three false acceptance flags and late median errors of
+18.90, 15.94 and 5.24 m in the second readers' output (pypdf and
+rdata, after PyMuPDF and pyreadr).
+
 ### Buzzes beyond prior slowing
 
 [Report](../theories/failed/buzz-level.md#does-the-buzz-add-anything-beyond-prior-slowing)
