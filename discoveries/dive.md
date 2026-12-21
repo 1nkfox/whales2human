@@ -39,7 +39,7 @@ Across the 18 trips, sound and movement disagreed six times. Movement was right 
 
 The later sample leans on 1 April 2015 (7 of 18 trips). On that date, two pairs of trips by the two tagged whales are the same descents, 13 s and 49 s apart. The later dates had been used for [F04](../theories/failed/dive-state.md) and other questions, but not for this outcome. The [date rules](../experiments/README.md#which-recordings-count) treat them as already scored, so whether they count as unseen for this outcome is for review to decide.
 
-[Plan](../experiments/w02-later-plan.md) · [replay](../experiments/README.md#w02-on-the-later-dates) · @aklto · PR pending (local branch `w02-later-dates`).
+[Plan](../experiments/w02-later-plan.md) · [replay](../experiments/README.md#w02-on-the-later-dates) · @aklto · [#876](https://github.com/DenisSergeevitch/whales2human/pull/876).
 
 ## How we read the tag
 
