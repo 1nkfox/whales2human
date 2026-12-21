@@ -12,9 +12,15 @@ refitting made the forecast slightly worse. The permutation gate now
 passes (p 0.013), but two other gates still fail, so the verdict does not
 change. *Earlier version* (zero-interval rule, see the
 [correction](#correction-coda-end-unknown-only-above-40-clicks)): 14 of 91,
-51 and 11 on `sw061b`, 3 of 40 without it, p 0.053. The pattern fits a pause in
-swimming while listening. It fits shared ascent behaviour on one whale
-equally well.
+51 and 11 on `sw061b`, 3 of 40 without it, p 0.053. The excess is
+concentrated in one tag and one dive: 12 of the 15 delays are on
+`sw061b`, 6 of them in a single dive. Post hoc, it is not confined to
+ascents. It appears in descending, level and rising listeners and at
+every depth band ([diagnostics](#post-hoc-diagnostics-after-the-second-review)).
+So the main rival is that one whale in one dive and social context
+behaved differently, not an ascent glide. *Earlier wording*: "The pattern
+fits a pause in swimming while listening. It fits shared ascent
+behaviour on one whale equally well."
 
 [Plan before scoring](../../experiments/stroke-pause-plan.md) ·
 [Code](../../experiments/stroke_pause.py) ·
@@ -130,6 +136,12 @@ delayed versus 7.4% of rising controls, level 2/13 versus 6.5%,
 descending 4/34 versus 5.6% (earlier version 8/47, 2/12, 4/32). The
 added delay (S19A line 156, 6,945.94 s) came at 642 m while the listener
 rose at 1.37 m/s, so it also falls in the rising group.
+Stratified by tag, the excess is positive in all three directions,
+largest in rising listeners but not confined to them (see the
+[diagnostics](#post-hoc-diagnostics-after-the-second-review)). An ascent
+glide therefore cannot explain the descending and level delays. *Earlier
+wording* of this paragraph presented ascent as an equally good
+explanation.
 
 Cases that went against the prediction include all nine cues on
 2014-04-24 (`sw114b`) and all twelve on 2015-04-10 (`sw100a`, `sw100b`).
@@ -202,6 +214,38 @@ cases (88 in history, including flagged cues, and 10 in the target
 window) and 42 control moments (24 and 18). The target-window block is
 the only rule that looks past the prediction moment, and it is counted
 separately.
+
+## Post hoc diagnostics after the second review
+
+A second review of [#426](https://github.com/DenisSergeevitch/whales2human/pull/426)
+by @siriusfreak (independent code, earlier zero-interval rule) argued that
+the excess reflects concentration in one tag and one dive rather than
+ascent. We checked each claim with our own code under the plan rule
+(`--diagnostics` in both scripts; the checker repeats every line except
+the random dive bootstrap). These checks were chosen after seeing the
+outcomes. They are **post hoc**, descriptive and outside the verdict.
+
+**Direction and depth.** MH risk difference by tag, development:
+
+| Group (at t0) | Cues delayed | Controls delayed | MH RD |
+| --- | ---: | ---: | ---: |
+| Descending (depth rate > 0.3 m/s) | 4/34 | 310/5,557 (5.6%) | +0.060 |
+| Level | 2/13 | 196/3,024 (6.5%) | +0.086 |
+| Ascending (< −0.3 m/s) | 9/48 | 319/4,309 (7.4%) | +0.115 |
+| 20–100 m | 6/52 | 38/583 (6.5%) | +0.039 |
+| 100–300 m | 8/40 | 64/1,182 (5.4%) | +0.144 |
+| ≥ 300 m | 1/3 | 723/11,125 (6.5%) | +0.268 |
+
+Matching each cue to controls on the same tag, in the same direction and
+within 25 m of depth: 88 cues have a match (7 do not); 14 were delayed
+against 10.79 expected. `sw061b` alone gives 11 against 4.95. Without
+`sw061b` the other 38 matched cues give 3 against 5.84, fewer than
+expected. Stratified by tag × direction × 25 m bin: 13 against 9.92 on
+82 cues, MH +0.087. Our matched expectation is larger than the
+reviewer's (12 against 5.24 under the earlier rule), because many
+matched control sets are small and some contain delayed rising
+controls. Both counts agree on the point that matters: the excess
+survives matching on direction and depth, and it sits on `sw061b`.
 
 ## What this cannot show
 
