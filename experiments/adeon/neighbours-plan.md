@@ -13,7 +13,7 @@ whales or annotated codas. Here the recipients are wild, untagged and numerous.
 ## Recordings
 
 [ADEON](https://doi.org/10.25921/0ysj-0c90) seafloor landers off the south-eastern United States, four synchronous
-hydrophones, 16 kHz. No pull request has used them. Development data are the 2018-2019 deployment
+hydrophones, 16 kHz. No pull request has used them (wrong, see the second change after the freeze). Development data are the 2018-2019 deployment
 BLE AMAR384 only. The test uses the 2019-2020 deployments BLE AMAR705, SAV AMAR679, WIL AMAR532, HAT AMAR378,
 CHB AMAR706, JAX AMAR495 and VAC AMAR510 (October 2019 on), other seasons of the same seafloor sites. Only their file names and
 sizes have been listed.
@@ -72,3 +72,9 @@ milliseconds, which is why test 1b does not use positions. A null result bounds 
 - 2026-12-21, before any test recording gave a click table. The 45 s screen assumed 540 s files. The first file of the hour lasts 297 s in
   BLE AMAR705, so the request was cut short and 9,607 of 9,617 hours failed to decode. `load()` now reads the length from the file header.
   No threshold, selection rule or test changed.
+- 2026-12-21, still before any test deployment gave a click table or a score. The recordings are not untouched by the project.
+  [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh, published hours earlier, scored 26 ADEON files of nine minutes. It asked
+  whether a listener's direction bends after a neighbour accelerates or pauses, and found no reliable bend. Of those files 15 belong to this
+  test (seven of BLE AMAR705, eight of SAV AMAR679). A later reanalysis of the same files found no gain in forecasting the listener's click count.
+  I learned of both after freezing this plan. No rule here came from them. The pooled result will also be reported without these 15 files,
+  and #1060 has priority for the first recipient test on ADEON.
