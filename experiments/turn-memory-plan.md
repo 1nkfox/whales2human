@@ -37,3 +37,12 @@ total hits. The product distribution is a reference under independent
 segment rearrangements only. Too few variable dates is inconclusive.
 Otherwise retire on a missed criterion. Recheck disjoint triples
 starting at segment start and break at four seconds as sensitivities.
+
+## Date correction before scoring
+
+The T-297 join by exact recording and rounded time stopped on
+133a with no matched date. The [documented time change](../theories/failed/recipient-pace.md)
+affects this tag. All 52 S01 rows use REC values present under
+sw133a in S19A, all dated 12 May 2016. Check this fallback by REC
+only for 133a, retaining S01 times for all interval calculations.
+No role scores had been computed. The lexically first view is 133a.
