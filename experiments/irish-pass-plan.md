@@ -89,3 +89,28 @@ Pillow and a PDF reader. Planned command
 `python3 -m experiments.irish_pass "$D"`. Print screen counts,
 forecast and outcome locators, errors and controls. Publish original
 code and summaries only.
+
+## Axis and color calibration before any scores
+
+In the report the x ticks are 69 and 1331 for 0 and 1200 s.
+Rows 61 and 427 mark 0 and 180 degrees. Restrict to that rectangle.
+Pillow HSV byte hue centers from visible patches are blue 138,
+green 85, navy 170, orange 21, pink 233, red 0, teal 118, yellow 42.
+Require circular distance ≤8, saturation ≥80, value ≥75. Require
+three such pixels per column. Ignore columns with height range >18
+pixels for a color. For sensitivity tighten to ±5, saturation ≥100,
+then loosen to ±9, ≥60. Ignore unsaturated ring pixels in every case.
+Reject a current pair if either current bin has a second track
+within 5° of its median. The later 5° target screen is retrospective.
+For the journal check reverse vertical pixel order, x 118–2028,
+y 100–650. At each target time look within 3 s and 3° of the report
+mark for grayscale below 246. Require at least three columns. Compare
+to ±60, ±120 s shifts at fixed bearing on common support.
+
+Index bins 0–79. Predict j+2 for j=8…77. The synthetic control
+fits a straight line in cotangent per color using all valid bin
+centers, generates stationary tracks with those lines at the centers
+and applies the same method to the actual bin mask. It is a geometry
+check only. As a sensitivity to uneven timing, evaluate the same
+frozen lines at the actual target median time after scoring. This
+uses later data and is not the main forecast.
