@@ -135,6 +135,8 @@ statistics, so it shows what the frozen rule would have said.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Primary (corrected) | 234 | 31 / 39.77 | 0.676 (0.451–0.985) | 0.006 | +0.0072 (+0.0111, +0.0024) | 0.648 / 0.745 | supported |
 | Without sw140b/27 and sw143a/8 (uncertain assignments) | 191 | 25 / 30.17 | 0.702 (0.446–1.069) | 0.008 | +0.0040 (+0.0083, −0.0012) | 0.649 / 0.816 | supported |
+| IPI-near non-wearer rows removed as cues (89 of 241) | 234 | 20 / 28.63 | 0.551 (0.335–0.869) | 0.006 | +0.0041 (+0.0142, −0.0082) | 0.482 / 0.772 | supported |
+| IPI-near non-wearer rows alone as cues | 234 | 12 / 11.37 | 1.032 (0.557–1.761) | 0.506 | −0.0042 (−0.0030, −0.0056) | 1.310 / 0.817 | evidence gap (E_own < 20) |
 
 **Uncertain-assignment sheets (review finding 2).** Earlier S04 methods (#42 and
 [T-88](../../experiments/third-click-transfer-plan.md)) left out sw140b clip 27 and
@@ -147,6 +149,30 @@ cases and covariates; they are still read for the duplicate screen. It removes
 estimate is weaker: the model-based interval now includes 1, and the 23 May
 held-out gain turns slightly negative (the pooled gain stays positive). We did
 not resolve the assignments in these sheets from audio.
+
+**IPI-near cues.** On the 2014–2016 tags, a reviewer of #465 found that the
+residual largely disappeared (HR 0.78 → 0.95) when non-wearer codas whose IPI lay
+within 0.10 ms of the wearer's signature were removed as cues (the
+[#71](https://github.com/DenisSergeevitch/whales2human/pull/71) band; credit in
+[SOURCES](../../SOURCES.md)). Such codas may be the wearer's own, an echo or a
+close relative of its voice. S04 stores one `IPI [ms]` value per coda (two
+decimals). Post hoc, a retained non-wearer coda is *IPI-near* when its IPI is
+within 0.10 ms (inclusive, exact decimals) of the median IPI of the wearer's
+latest five finished codas in the same sheet (last click no later than this
+coda's last click). A coda with no earlier wearer coda is not classified. 89 of
+241 retained non-wearer codas are IPI-near. They are removed from the
+non-wearer stream (cue, background count and rotation), or the stream is reduced
+to them alone.
+
+Here the pattern of #465 **does not recur**. Without the IPI-near codas the HR is
+0.55 (O 20 vs E_own 28.6), lower rather than closer to 1. With IPI-near codas
+alone it is 1.03 (O 12 vs E_own 11.4, interval 0.56–1.76), with no residual. The
+removal is not distinguishable from thinning at random: removing the same number
+of retained non-wearer codas per sheet at random (200 seeded draws) gives a median
+HR of 0.67 (2.5–97.5%: 0.52–0.88), and 91.5% of draws give an HR at least as high
+as 0.55. So on these tags the residual is not carried by codas that resemble the
+wearer's own IPI. The IPI-near subset is small (12 cue events), and S04 gives one
+IPI per coda, so this cannot exclude other echo or own-voice contamination.
 
 ## Accounting
 
@@ -231,6 +257,10 @@ frozen plan is unchanged; these are recorded here.
    as a labelled sensitivity [above](#post-hoc-sensitivities-after-review-labelled-no-gate).
    It weakens the result (interval includes 1, 23 May gain −0.0012) without
    reversing the direction.
+3. **Post hoc sensitivity: IPI-near cues** (requested with the review, following
+   the #465 review). Not in the plan; reported above. It does not weaken the
+   result: removing IPI-near cues gives HR 0.55, inside the range of matched
+   random removals, and IPI-near cues alone show no residual.
 
 ## Reproduce
 

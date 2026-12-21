@@ -114,6 +114,7 @@ def load_s04(root, screen_views=True):
         for j in range(1, sh.nrows):
             v = sh.row_values(j)
             rows.append(dict(line=j + 1, size=v[0], focal=v[1],
+                             ipi=(F(round(v[3] * 100), 100) if v[3] != "" else None),
                              times=[F(t) for t in v[4:] if t != ""]))
         tag = path.stem.split("_")[0]
         sheets.append(dict(stem=path.stem, tag=tag, screen_only=screen_only,
@@ -144,7 +145,7 @@ def prepare(sheets, dup_rule="any"):
         for r in s["rows"]:
             t = sorted(r["times"])
             unknown = (len(t) < 2 or r["size"] != len(t))
-            rows.append(dict(line=r["line"], size=r["size"],
+            rows.append(dict(line=r["line"], size=r["size"], ipi=r.get("ipi"),
                              focal=(int(r["focal"]) if roles else None),
                              times=t, first=t[0] if t else None,
                              last=t[-1] if t else None, unknown=unknown,
@@ -501,6 +502,32 @@ def verdict(n_ev, eown, oe_rot, beta, p_lower, p_upper, gain, per_date_beta, ci_
 # ---------------------------------------------------------------- post hoc sensitivities (review)
 
 UNCERTAIN = ("sw140b_Coda_27", "sw143a_Coda_8")   # omitted in #42 / #88 for uncertain assignments
+IPI_NEAR = F(1, 10)                                 # #71 / T-403 band, ms
+RANDOM_DRAWS = 200
+
+
+def ipi_near(prep):
+    """{(stem, line)} of retained non-wearer rows whose IPI lies within 0.10 ms of the
+    wearer signature: median IPI of the wearer's latest five finished codas
+    (last click <= this row's last click) in the same sheet. No earlier wearer
+    coda: not classified (never near)."""
+    near = set()
+    for s in prep:
+        if not s["roles"] or s["screen_only"]:
+            continue
+        wear = sorted((r for r in s["rows"] if r["focal"] == 1 and not r["unknown"]
+                       and r["ipi"] is not None), key=lambda r: (r["last"], r["line"]))
+        oth, _ = cov_rows(s)
+        for r in oth:
+            prev = [w["ipi"] for w in wear if w["last"] <= r["last"]][-5:]
+            if not prev or r["ipi"] is None:
+                continue
+            v = sorted(prev)
+            k = len(v)
+            med = v[k // 2] if k % 2 else (v[k // 2 - 1] + v[k // 2]) / 2
+            if abs(r["ipi"] - med) <= IPI_NEAR:
+                near.add((s["stem"], r["line"]))
+    return near
 
 
 def variant(sheets, label, R, out=print, drop=(), remove=None):
@@ -546,6 +573,33 @@ def variant(sheets, label, R, out=print, drop=(), remove=None):
            if R > 0 else ", rotations 0") + f"; frozen rule would give: {v}")
     return dict(beta=b[0], O=O, Eown=Eo, gain=gain, per_date=pd, verdict=v, n_oth=n_oth,
                 p_lower=p_lower)
+
+
+def random_removal(sheets, near, draws=RANDOM_DRAWS, seed=SEED, out=print):
+    """Matched comparison for the IPI-near removal: in each sheet remove as many
+    retained non-wearer rows as were IPI-near there, chosen at random among all its
+    retained non-wearer rows. Point estimates only (no rotation)."""
+    prep, _ = prepare(sheets)
+    pool = {}
+    for s in prep:
+        if s["roles"] and not s["screen_only"]:
+            pool[s["stem"]] = sorted(r["line"] for r in cov_rows(s)[0])
+    k = Counter(stem for stem, _ in near)
+    rng = random.Random(seed)
+    hrs, Os = [], []
+    for _ in range(draws):
+        rem = {(stem, ln) for stem in sorted(k) for ln in rng.sample(pool[stem], k[stem])}
+        p2, _ = prepare(sheets)
+        for s in p2:
+            for r in s["rows"]:
+                if (s["stem"], r["line"]) in rem:
+                    r["screen"] = "random"
+        ivs, _, ctx = build(p2)
+        D = make_design(ivs, ctx)
+        hrs.append(math.exp(fit(D, FULL)[0]))
+        Os.append(observed(D))
+    hs = sorted(hrs)
+    return hs, Os
 
 
 # ---------------------------------------------------------------- analysis
@@ -673,6 +727,22 @@ def analyse(sheets, R=ROTATIONS, out=print, cases=None, sens_rot=None):
         out(f"  review finding 2: sheets {', '.join(UNCERTAIN)} left out of cases and covariates "
             "(still read for the duplicate screen)")
         variant(sheets, "without uncertain-assignment sheets", sens_rot, out, drop=UNCERTAIN)
+        prep0, _ = prepare(sheets)
+        near = ipi_near(prep0)
+        oth_all = {(s["stem"], r["line"]) for s in prep0 if s["roles"] and not s["screen_only"]
+                   for r in cov_rows(s)[0]}
+        out(f"  IPI-near (#71 rule, within 0.10 ms of the wearer's latest-five median IPI): "
+            f"{len(near)} of {len(oth_all)} retained non-wearer rows; by sheet "
+            + ", ".join(f"{k} {v}" for k, v in sorted(Counter(st for st, _ in near).items())))
+        r_rm = variant(sheets, "IPI-near rows removed as cues", sens_rot, out, remove=near)
+        variant(sheets, "IPI-near rows alone as cues", sens_rot, out, remove=oth_all - near)
+        hs, Os = random_removal(sheets, near, out=out)
+        q = lambda f: hs[min(len(hs) - 1, int(f * len(hs)))]
+        hr_rm = math.exp(r_rm["beta"])
+        out(f"  matched random removal ({len(hs)} draws, same count per sheet): HR median {q(0.5):.8f}, "
+            f"2.5% {q(0.025):.8f}, 97.5% {q(0.975):.8f}, mean O {sum(Os) / len(Os):.4f}; "
+            f"share of draws with HR >= IPI-near-removed HR {hr_rm:.8f}: "
+            f"{sum(h >= hr_rm for h in hs) / len(hs):.4f}")
     if any(s.get("screen_only") for s in sheets):
         old = [s for s in sheets if not s.get("screen_only")]
         po, _ = prepare(old)
@@ -786,6 +856,21 @@ def self_test():
           "screen-only view supplies no case, covariate, draw or candidate")
     prep, acc = prepare([dict(s, screen_only=False) for s in sh[:1]])
     check(acc["flagged_rows"] == 0, "without the screen-only view the conflict is invisible")
+    # post hoc IPI-near classifier: latest five finished wearer codas, 0.10 ms inclusive
+    def irow(line, focal, t0, ipi, n=5, gap="0.2"):
+        r = srow(line, focal, t0, n=n, gap=gap)
+        r["ipi"] = F(ipi)
+        return r
+    rows = [irow(2, 0, "0", "3.20", n=4, gap="0.3")]                 # before any wearer coda
+    rows += [irow(3 + k, 1, str(10 * k + 5), ipi) for k, ipi in
+             enumerate(["9.00", "3.10", "3.20", "3.30", "3.20", "3.40"])]
+    rows += [irow(20, 0, "70", "3.29", n=4, gap="0.3"),                # latest-five median 3.20 -> near
+             irow(21, 0, "75", "3.31", n=4, gap="0.3"),                # 0.11 away -> not near
+             irow(22, 0, "33", "3.30", n=4, gap="0.3")]                # 3 finished, median 3.20, edge
+    prep, _ = prepare([dict(stem="sw900a_Coda_1", tag="sw900a", date="2030-01-01", rows=rows)])
+    near = ipi_near(prep)
+    check(near == {("sw900a_Coda_1", 20), ("sw900a_Coda_1", 22)},
+          f"IPI-near uses only finished wearer codas and the 0.10 ms band ({sorted(near)})")
     # unknown-end W, origin blocked, own overlap
     ivs, why, _ = one([srow(2, 1, "0", size=6), srow(3, 1, "10")])
     check(why["unknown end"] == 1, "unknown-end W excluded")

@@ -180,7 +180,9 @@ def read_sheets(root, repo, screen_views=True):
                 if c.ctype != xlrd.XL_CELL_NUMBER:
                     sys.exit("non-numeric click cell in %s line %d" % (name, i + 1))
                 times.append(Fraction(c.value))
-            rows.append({"line": i + 1, "size": size, "focal": focal, "ftimes": times})
+            ic = cells[3]
+            ipi = Fraction(round(ic.value * 100), 100) if ic.ctype == xlrd.XL_CELL_NUMBER else None
+            rows.append({"line": i + 1, "size": size, "focal": focal, "ftimes": times, "ipi": ipi})
         tag = name.split("_")[0]
         doy = int(tag[2:5])
         date = datetime.date(2018, 1, 1) + datetime.timedelta(days=doy - 1)
@@ -791,6 +793,30 @@ def main():
     for si in range(len(sheets)):
         if sheets[si]["name"] in uncertain:
             sheets[si]["screen_only"] = False
+
+    # IPI-near (#71 band): |IPI - median IPI of the wearer's latest five finished codas| <= 0.10 ms
+    near = set()
+    for si, lst in cov.nw.items():
+        rows = sheets[si]["rows"]
+        wr = sorted((r["last"], r["line"], r["ipi"]) for r in rows
+                    if r["wearer"] and not r["unk"] and r["ipi"] is not None)
+        for ri in lst:
+            r = rows[ri]
+            prev = [ip for last, _, ip in wr if last <= r["last"]][-5:]
+            if not prev or r["ipi"] is None:
+                continue
+            prev.sort()
+            k = len(prev)
+            med = prev[k // 2] if k % 2 else (prev[k // 2 - 1] + prev[k // 2]) / 2
+            if abs(r["ipi"] - med) <= Fraction(1, 10):
+                near.add((si, ri))
+    print("IPI-near retained non-wearer rows: %d of %d" % (len(near), sum(len(v) for v in cov.nw.values())))
+    keep_nw = cov.nw
+    cov.nw = {si: [ri for ri in lst if (si, ri) not in near] for si, lst in keep_nw.items()}
+    analyse("IPI-near removed", cases, cov, cov.nw_lasts())
+    cov.nw = {si: [ri for ri in lst if (si, ri) in near] for si, lst in keep_nw.items()}
+    analyse("IPI-near alone", cases, cov, cov.nw_lasts())
+    cov.nw = keep_nw
 
     print("\n=== verdict ===")
     if len(D) < 100 or Eo < 20:
