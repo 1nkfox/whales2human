@@ -4,9 +4,9 @@ import csv
 import hashlib
 from bisect import bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
-from itertools import accumulate, combinations, pairwise
+from itertools import combinations, pairwise
 from pathlib import Path
 
 import numpy as np
@@ -75,7 +75,10 @@ def read_calls(root, later):
 
     import xlrd
     # The second manifest adds the three 140b duplicate views for screening.
-    for name in sorted({Path(k).name for k in HASH if k.endswith(".xls") and "Coda_" in k}):
+    sheets = {Path(k).name for k in HASH if k.endswith(".xls") and "Coda_" in k}
+    if len(sheets) != 30:
+        raise ValueError("Check S04 inventory against the 27 launch sheets and three duplicate views")
+    for name in sorted(sheets):
         sheet = xlrd.open_workbook(str(checked(root, "S04/" + name))).sheet_by_index(0)
         if not set(sheet.col_values(1)[1:]) <= {0, 1}:
             print("no labels", name, sheet.nrows - 1)
@@ -196,7 +199,6 @@ def build(calls):
 
 
 def with_motion(root, dev):
-    from dataclasses import replace
     from scipy.io import loadmat
 
     for tag in DEV:
@@ -215,6 +217,7 @@ def with_motion(root, dev):
                 continue
             extra = (*trace[i], *(trace[i]-trace[i-50]))
             yield replace(z, h=z.h + extra)
+
 
 def ridge(train, test, width):
     h = np.array([z.h[:width] for z in train + test], float)
@@ -235,8 +238,8 @@ def predict(dev, cases):
         train = [z for z in dev if z.date != day]
         test = [z for z in cases if z.date == day]
         mean, expected = ridge(train, test, len(test[0].h)).T
-        out[dates == day] = np.column_stack((ridge(train, test, 9)[:, 0],
-                                             mean, [z.x for z in test]-expected))
+        residual = np.array([z.x for z in test]) - expected
+        out[dates == day] = np.column_stack((ridge(train, test, 9)[:, 0], mean, residual))
     return out.T
 
 
@@ -284,7 +287,7 @@ def omissions(dev, cases, label):
         train = [z for z in dev if z.date != day]
         keep = [z for z in cases if z.date != day]
         _, mean, r = predict(train, keep)
-        diff = 2*([z.y for z in keep]-mean)*r-r*r
+        diff = 2*(np.array([z.y for z in keep])-mean)*r-r*r
         dates = np.array([z.date for z in keep])
         gain = np.mean([np.mean(diff[dates == d]) for d in sorted(set(dates))])
         print(label, "omit", day, len(keep), f"{gain:.8f}")
