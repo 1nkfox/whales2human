@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Steady pulses and reply
 
-[T-PRNUM](../theories/failed/ipi-clarity.md) follows the
+[T-685](../theories/failed/ipi-clarity.md) follows the
 [frozen plan](ipi-clarity-plan.md). It uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the `Date` column
 of [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against

@@ -1,4 +1,4 @@
-# T-PRNUM · Does a coda with steady pulse spacing draw the tag wearer's next coda sooner?
+# T-685 · Does a coda with steady pulse spacing draw the tag wearer's next coda sooner?
 
 **Verdict: refuted as frozen (exploratory, reused recordings).** Each click carries a
 train of pulses. Seen near the axis of the head, the interval between them (IPI) is
@@ -17,7 +17,7 @@ the first scored version read that code as a real interval
 (0.80–1.05), p_upper 0.84 and a held-out gain of −0.00007 nats. The verdict did not
 change.
 
-Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+Owner @Takexito · [#685](https://github.com/DenisSergeevitch/whales2human/pull/685) ·
 [frozen plan](../../experiments/ipi-clarity-plan.md) ·
 [scorer](../../experiments/ipi_clarity.py) · [checker](../../experiments/ipi_clarity_check.py)
 
