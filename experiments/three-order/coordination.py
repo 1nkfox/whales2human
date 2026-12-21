@@ -149,7 +149,8 @@ def controls(rows, rng, method):
         order = np.argsort(ts,axis=1,kind='stable')
         data = (np.take_along_axis(x,order,axis=1) for x in (ts,ws,rs,ns))
         ok,same,close = windows(*data)
-        results.extend(zip(ok.sum(1),same.sum(1),close.sum(1),[runs(x)[1] for x in same]))
+        clusters, longest = zip(*(runs(x) for x in same))
+        results.extend(zip(ok.sum(1), same.sum(1), close.sum(1), longest, clusters))
     return np.array(results)
 
 
@@ -187,6 +188,7 @@ def receivers(views, selected, out):
 def main(folder,out):
     summary,ledger,nulls = [],[],[]
     rng = np.random.default_rng(826)
+    pooled = np.zeros((N, 2), dtype=np.int64)
     for src,views in read_views(folder):
         for tag,q in sorted(views.items()):
             split = 'dev' if tag in DEV else 'transfer' if tag=='sw103a' else 'inventory'
@@ -221,10 +223,14 @@ def main(folder,out):
                 print(tag, 'eligible, repeat, close, longest', *observed)
                 for method in ('pace','labels'):
                     samples = controls(q,rng,method)
-                    for key,v,draws in zip(('eligible','repeat','close','longest'),observed,samples.T):
+                    # Post-review summaries reuse the existing draws, with no new RNG calls.
+                    if split == 'dev' and method == 'pace':
+                        pooled += samples[:, [1, 4]]
+                    for key,v,draws in zip(('eligible','repeat','close','longest'),observed,samples[:, :4].T):
                         lo,hi = np.quantile(draws,[.025,.975],method='inverted_cdf')
                         nulls.append((tag,method,key,v,round(draws.mean(),4),lo,hi,
                                       (1+sum(draws>=v))/(N+1)))
+    write(out, 'pace_draws.csv', 'repeat clusters', pooled)
     write(out,'summary.csv','source split tag rows eligible repeat close longest clusters close_clusters '
           'unique_starts recordings',summary)
     write(out,'motifs.csv','source tag REC lines roles starts_s returns_s spread_pct close overlap_pairs '

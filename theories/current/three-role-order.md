@@ -1,6 +1,8 @@
-# Can three callers keep the same order by keeping their own pace?
+# How sensitive are three-role repeats to missing calls and ordinary pacing?
 
-**The longest run keeps an A–B–C repeat after any single insertion. Yet hiding just one overlapping coda elsewhere creates four repeats.** Both examples occurred on March 2, 2015. The observed runs also fall within the range produced by reordering each role’s own intervals.
+**Of 2,462 single deletions, 2,428 created no new repeat.** Of the 34 that did, 24 created one, seven created two, two created three and one created four. In total 48 windows appeared and 294 disappeared across the separate deletions. The four-window case is the maximum. The longest observed run retained an original A–B–C repeat after any single insertion.
+
+Only one of 46 measurable repeats passed the within-click pulse check. The pace comparison has little ability to detect modest effects, and 44 of 49 repeats come from the same tag on one day. The observations cannot settle whether three distinct whales coordinated.
 
 Exploratory T02 check by @yes-i-like-pina-coladas with Codex. [Timing controls](../../experiments/three-order/coordination-plan.md) · [Omission plan](../../experiments/three-order/missing-voices-plan.md) · [Replay](../../experiments/three-order/README.md). We knew the observed counts before specifying the pace control and saw the long runs before testing omissions. This is a retrospective check of tag annotations. Nothing here verifies three identified speakers, the separate May 2008 audio candidate or coordinated behavior.
 
@@ -14,7 +16,7 @@ separately tests a selection problem in forecasting descent.
 
 ## Remove one marked series
 
-Consider S19A sw061b00, March 2, 2015, lines 558–567 (header is one).
+For the single four-window case, consider S19A sw061b00, March 2, 2015, lines 558–567 (header is one).
 The fifth start, line 562, overlaps both adjacent series by duration.
 Map local roles 2, 3 and 1 to A, B and C for this example.
 
@@ -91,13 +93,27 @@ intervals cannot be reordered supply little information.
 | 19 Mar 2015 · 078a | 43 | 5 | 2 | 2.3 (0–7) | 8 / 0–11 |
 | Other five development dates | 118 | 0 | 0 | 0 (0–0) | 0 / 0–0 |
 
-Over 1,999 reorderings, the plus-one upper tails for the two exact
-counts are .0855 and .145. For close timing they are .1655 and .098,
-for longest runs .2235 and .2345. Shuffling labels at fixed times
+Over 1,999 reorderings the estimated plus-one upper tails are approximately
+.086 and .145 for exact counts, .166 and .098 for close timing, and .224
+and .235 for longest runs. Shuffling labels at fixed times
 within REC gives only 1.59 and 0.09 expected exact repeats. That
 comparison destroys each role's own timing. The pace control varies the
 number eligible too. The controls are descriptive, with no adjustment
 for the initial search, activity changes or dependence across windows.
+
+### What could this comparison detect?
+
+Following [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/490#pullrequestreview-6436984601), we pooled the seven development views **within each existing draw**. This additional check is exploratory. The windows remain dependent. Counting clusters joins windows that share any start, including chains of overlaps.
+
+- The 49 repeats compare with a simulated mean of 35.32 (SD 7.89, approximate upper tail .058). The 17 clusters compare with 13.52 (SD 2.16, approximate upper tail .085). Fifteen clusters come from 061b.
+- With a one-sided 5% cutoff, the first counts to cross the simulated threshold are 50 windows or 18 clusters. In a simple sensitivity exercise, adding a fixed integer to every simulated count takes **22 extra windows** or **six extra clusters** to reach 80% detection. The observed differences from the means were about 14 and 3.5. We cannot exclude a smaller effect.
+- These are separate count-shift benchmarks under a fixed reference distribution. They are not estimates of biological power or the number of new encounters needed. Actual coordination could change variance, cluster size and eligibility. The thresholds depend on the simulation and its assumptions. See the [calculation](../../experiments/three-order/README.md#checks-after-review).
+
+The pace control asks whether ordering is unusual **given each role's local activity periods and interval distribution**. It preserves the timing of block boundaries and thus some between-role timing. On 061b, 23 of the 123 distinct starts in repeats are fixed endpoints. Even other starts may barely move. Shifting entire activity blocks would also disrupt the timing of shared activity. The reviewer's exploratory shifts of up to 30 and 60 seconds gave different tails. We did not reproduce those alternatives or choose between them by the resulting tail.
+
+The key `sw061b00` covers 838 of 1,270 S19A marks on 061b. Those 838 have the same shortened key in S82R when joined by coda ID. The full workbook has two additional 061b rows, one with that key. Removing the same-REC filter within each tag leaves the observed repeat windows unchanged. The key can still change which gaps the pace control can exchange.
+
+### Are the roles distinguishable?
 
 The **49 windows share 138 starts in 17 clusters**. Thirteen close
 windows form six clusters. All 49 have overlapping calls, 21 have
@@ -108,6 +124,10 @@ one passes the [stability and separation test](../../experiments/three-order/REA
 applied to the paired roles. It is lines 327–332 with 20.1% return
 spread. None of the 13 close windows passes. Off-axis reception and
 overlapping marks can defeat this diagnostic.
+
+Of the 46 measurable windows, only **17** have stable inter-pulse intervals within all three roles (two measurements per role within 0.15 ms). In **18**, at least two role medians are within 0.15 ms of one another. These counts can overlap. In 18 of all 49 windows the six marks even share the same S19A type, `1+1+3`. These are warnings about possible attribution errors. They cannot establish that two labels represent the same animal.
+
+Across the 14-start run, the medians of available per-coda pulse estimates are 3.054, 2.517 and 2.717 ms for roles 1, 2 and 3 (5, 5 and 3 usable codas respectively). The 0.200 ms difference between roles 2 and 3 falls below the 0.30 ms separation requirement. All four marks for role 3 carry type `4R2`. Row 587 has two out-of-range values and fails the three-valid-measurement rule. A type-specific cue could influence attribution.
 
 The longest run is **2–1–3 four times, then 2–1** (S19A 585–598,
 15,655.1602–15,672.8881 s, sw061b00). Inside it, lines 592–597
