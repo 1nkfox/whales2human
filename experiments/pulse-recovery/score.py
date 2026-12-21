@@ -137,9 +137,21 @@ def probes(x, center, bank, a, gain, details):
         return stats
 
     donors = np.rint(np.array(bank) * gain).astype(np.int32)
+    example = None
     for lag in range(225, 1000, 50):
         left, already_l, clip_l = insert(x, center - lag * MS, donors)
         right, already_r, clip_r = insert(x, center + lag * MS, donors)
+        if details and example is None and not already_r and np.any(left & ~right):
+            i = int(np.flatnonzero(left & ~right)[0])
+            offsets = []
+            for site in (center - lag * MS, center + lag * MS):
+                local = x[site - 25 * MS - 1 : site + 25 * MS + 1].copy()
+                local[20 * MS + 1 : 30 * MS + 2] += donors[i]
+                if local.min() < -32768 or local.max() > 32767:
+                    break
+                offsets.append(int(abs(np.diff(local)).argmax() - 25 * MS))
+            if len(offsets) == 2 and abs(offsets[1]) > 5 * MS:
+                example = (lag, details[1][i], offsets)
         stats.update(
             trials=len(bank),
             pre=int(left.sum()),
@@ -164,12 +176,16 @@ def probes(x, center, bank, a, gain, details):
     if details:
         print(
             "probe",
-            details,
+            details[0],
             *(
                 stats[k]
                 for k in ("all_before", "all_after", "pre", "post", "trials", "expected")
             ),
         )
+        if example:
+            print(
+                "example B row", details[0], "lag ms, A row, peak offsets in samples", example
+            )
     return stats
 
 
@@ -195,7 +211,16 @@ def assay(x, calls, a, b, details):
         if not EDGE <= m.t <= len(x) - EDGE:
             continue
         eligible = {t: p for t, p in bank.items() if abs(t - m.t) > EDGE}
-        out["full"].update(probes(x, m.t, list(eligible.values()), a, 1, details and m.row))
+        out["full"].update(
+            probes(
+                x,
+                m.t,
+                list(eligible.values()),
+                a,
+                1,
+                details and (m.row, [v.row for v in a if v.t in eligible]),
+            )
+        )
         out["half"].update(probes(x, m.t, list(eligible.values()), a, 0.5, False))
         shifted = m.t + 2000 * MS
         if shifted <= len(x) - EDGE:
@@ -266,6 +291,10 @@ def score(groups, details):
             flags=sum(w.cue for w in group),
             warned=sum(w.cue and w.hit for w in group),
         )
+        if details:
+            for w in group:
+                if w.cue != w.hit:
+                    print("miss" if w.hit else "false flag", w.row, step)
         if not 0 < k < len(group):
             continue
         totals["sets"] += 1

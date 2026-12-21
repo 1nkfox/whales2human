@@ -37,3 +37,16 @@ at each click in the simultaneous mixture, including any effects on the
 noise window. This is retrospective context and never enters the forecast.
 No independent evidence, change of decision, retuning or new hypothesis
 test. The aim is to find where an inference from single peaks breaks.
+
+### Follow-up on clipping
+
+The independent calculation matched all 11 clips. The before advantage
+shrank for a two-of-three rule and reversed on May 23 away from B marks.
+A worked example (sw140a 2, B row 4, A row 3, 475 ms) showed an existing
+full-scale sample. The primary counts of clipping describe saturation
+introduced by addition, not existing clipping. Before examining the result,
+add one paired exclusion inspired by #389. Exclude both sides if the
+original donor cut, either original ±25 ms search or either mixture
+reaches 0.999 of full scale in absolute value. Keep the detector, level
+and times unchanged. Report the cost in support and the residual gap.
+Dropping loud windows changes which backgrounds count.
