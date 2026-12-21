@@ -1,4 +1,4 @@
-"""T-785. Same or different whale within one year, Dickson (2020)."""
+"""T-785. Short returns in Dickson (2020) and Bøttcher et al. (2018)."""
 import argparse
 import hashlib
 from collections import Counter, defaultdict
@@ -292,8 +292,62 @@ def frontier(points, e, target):
     return states[0], *costs
 
 
+def pair_credit(query, own, others):
+    d = abs(query-own)
+    rivals = [abs(query-r) for r in others]
+    slots = max(0, 2-sum(gap < d for gap in rivals))
+    return min(1, slots/(1+rivals.count(d)))
+
+
+def shortlists(tests, choices, old=None):
+    # All visits first, then known returns with at least three names.
+    rows, hits = [], 0
+    for q, refs in tests:
+        other = [r for r in refs if r.name != q.name]
+        if len(other) == len(refs):
+            continue
+        own, = [r for r in refs if r.name == q.name]
+        credit = pair_credit(q.ipi, own.ipi, [r.ipi for r in other])
+        hits += credit
+        if len(other) < 2:
+            continue
+        close = min(distance(own, r) for r in other) <= LIMIT
+        safe = sorted(distance(q, r) for r in other)[1] > distance(q, own)+40
+        draws = product(*(choices(q, r) for r in [q, own, *other]))
+        single = fmean(pair_credit(a, b, c) for a, b, *c in draws)
+        rates = credit, 2/len(refs), safe, single
+        if old:
+            rates += pair_credit(q.ipi, old[q.name].ipi, [old[r.name].ipi for r in other]),
+        rows.append((q, {r.name for r in refs}, close, rates))
+        if credit < 1:
+            print("pair miss", q.t, q.label(), credit)
+    print("two nearest, all queries", hits, "/", len(tests))
+    ids = sorted(set.union(*(names for _, names, _, _ in rows)))
+
+    def summarize(items, equal_groups):
+        if not equal_groups:
+            return average(v for q, v in items)
+        groups = defaultdict(list)
+        for q, v in items:
+            groups[(0 if old else q.t), q.name].append(v)
+        years = defaultdict(list)
+        for (yr, w), group in groups.items():
+            years[yr].append(average(group))
+        return average(average(values) for values in years.values())
+
+    print("pairs: nearest, random, guaranteed, single", "older" if old else "")
+    for close in (True, False):
+        values = [v for _, _, near, v in rows if near == close]
+        print("near rival", close, len(values), fmt(average(values)))
+    for equal_groups in (False, True):
+        best = max(summarize([(q, (sum(order.index(w) < order.index(q.name) for w in names) < 2,))
+                              for q, names, _, _ in rows], equal_groups)[0] for order in permutations(ids))
+        value = summarize([(q, v) for q, _, _, v in rows], equal_groups)
+        print("pair equal groups", equal_groups, len(rows), fmt(value), "best order", best)
+
+
 def confidence(tests):
-    full, masked, shortlist = [], [], []
+    full, masked = [], []
     for q, refs in tests:
         if not refs:
             continue
@@ -302,10 +356,6 @@ def confidence(tests):
         full.append((own, rivals))
         if own != float("inf") and rivals:
             masked.append((float("inf"), rivals))
-            if len(rivals) >= 2:
-                spare = max(0, 2-sum(d < own for d in rivals))
-                shortlist.append((min(1, spare/(1+rivals.count(own))), 2/len(refs)))
-    print("top two or random", sum(x for x, _ in shortlist), "/", len(shortlist), average(shortlist))
     for min_size in (1, 2):
         for hide in (False, True):
             cases = [(d, r) for d, r in full+(masked if hide else [])
@@ -325,7 +375,7 @@ def confidence(tests):
                       *frontier(cases, e, returns))
 
 
-def open_test(histories, origins, trials, details, blind=False):
+def open_test(histories, origins, trials, details, marks, old, blind=False):
     # Independent of the query pulse. Use dates only. Observations from
     # the same ID share the time origin, so compare elapsed times directly.
     visits = [v for w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
@@ -369,6 +419,7 @@ def open_test(histories, origins, trials, details, blind=False):
     for keys, n in sorted(counts.items()):
         print("present, candidates (2=2+), nearest, unique, count", *keys, n)
     confidence(tests)
+    shortlists(tests, lambda q, r: marks[r], old)
 
 
 def recordings(folder):
@@ -491,6 +542,14 @@ def towed(folder, details):
     print("best fixed preference", best)
     confidence(tests)
 
+    def choices(q, r):
+        if q == r:
+            return [q.ipi]
+        return [v.ipi for v in by_year[q.t][r.name] if v != q]
+
+    by_year = dict(zip(years, rosters, strict=True))
+    shortlists(tests, choices)
+
 
 def main(folder, details):
     path = folder/"dickson2020.pdf"
@@ -517,7 +576,7 @@ def main(folder, details):
                     print("omit discrepant IDs, coverage only", len(subset), fmt(rates(subset)))
                     if library:
                         for blind in (False, True):
-                            open_test(histories, origins, trials, details, blind)
+                            open_test(histories, origins, trials, details, marks, old, blind)
 
 
 if __name__ == "__main__":
