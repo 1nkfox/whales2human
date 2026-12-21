@@ -16,7 +16,7 @@ BANDS = Q * np.array([0, 1, 2, 4, 8, 16])
 RETAG = 'dswp-2014-2016-retagged-maor-2025.csv'
 
 
-def recordings(folder, later):
+def recordings(folder, later, earlier=EARLY):
     pins = {path: sha for sha, path in (line.split() for line in
             Path(__file__).with_name('inputs.sha256').read_text().splitlines())}
     pins[RETAG] = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
@@ -35,7 +35,7 @@ def recordings(folder, later):
         with checked(name).open(encoding='utf-8-sig', newline='') as src:
             for i, row in enumerate(csv.DictReader(src), 2):
                 day = row.get('Tag', row['REC'][:6])[2:]
-                if day not in (('103a',) if name == RETAG else EARLY):
+                if day not in (('103a',) if name == RETAG else earlier):
                     continue
                 times = [ns(row['TsTo'])]
                 for j in range(1, int(row['nClicks'])):
