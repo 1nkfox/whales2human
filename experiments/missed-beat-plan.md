@@ -162,3 +162,39 @@ from A instead of B, and (iv) the improved B model without depth or
 speed. For A count completed waits only through its last pre-B mark.
 Report all four. If any simpler comparison wins, retain that limit.
 No other model choices or adjustments before scoring all five dates.
+
+## After the paired transfer · 6b9cea0c
+
+The cue missed (.00033128 nats across 879 targets) and the improved
+version lost .00004183. On transfer, previous gaps cut B loss from
+.20599392 to .18023012 with occupied seconds, but removing depth and
+speed gave .17420400. Do not refit, tune or change that result.
+The same-animal screen removed 147/147, no flanked control holes.
+The three additional Norway dates had no matched flanks.
+
+**One distinct validation.** Does a tag's own rate of returning on
+beat two help beyond recent rhythm alone in *other* regions? This
+addresses what the baseline learnt. No partner or social test here.
+Inspected the published list and tag counts only for these groups.
+Use the lexicographically first tag per deployment date (first eight
+characters) of ListOfTagsUsed.txt in the other four regions, 34
+potential dates. Freeze the fitted Dominica models on the original
+screened rows. Apply identical B history, depth availability and
+overdue conditions with no A eligibility requirement. No substitution
+for an empty date. Score every eligible target once, average within
+date, across dates in region, then across regions. Show regional
+counts, missed cases, win signs and all one-region deletions.
+Compare log loss of occupied B rhythm without depth/speed versus
+the same plus B's previous gap odds. Require at least .001 nat saved
+and improvement on three of four regions and every one-region
+deletion, with at least three usable dates per region. Separately
+require the combined model to beat the direct smoothed fraction and
+the constant to claim its complexity helps. Include depth/speed
+versions and raw-count B for comparison. Report early vs late by
+whether at least 20 prior delays are complete. No further changes.
+
+This is a new use of separate recordings within the same archive.
+It cannot distinguish animal learning from marking practice.
+All eleven paired dates remain exploratory. Independent code will
+check results including the unpaired extension. Single-tag validation
+does not count toward listener evidence.
