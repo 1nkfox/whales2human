@@ -104,3 +104,57 @@ dates, separately. No training on reserve. Recount decisive cases
 independently. Planned replay from root with a hashed audio directory
 is `python -I experiments/missed_click.py DIR` followed by a
 summary of per-file results and every attempted repair.
+
+
+## Development log and pre-reserve checks
+
+[Original plan](https://github.com/Waland2/whales2human/commit/8054276d8d46becc6d891b9b3fdf8e01f24ecc01)
+· [first implementation](https://github.com/Waland2/whales2human/commit/d7b4b3c)
+· [T-1045](https://github.com/DenisSergeevitch/whales2human/pull/1045).
+
+December 19 at 22:00 reproduced 18 pairs, 15 scores, A saving
+.02400, .01067 with the B2-supported substitution, −.00267 with
+both waveform alternatives. Across all B, 16 pauses, six single
+restorations, two with extra support. One of those has **two**
+witnesses but misses a pairwise propagation bound at nominal clocks.
+Keep every result and require separate reporting of physical fit.
+Also replay the next development file (22:10) to cover all #834
+examples. Only the first excerpt scored so far. No reserve outcomes.
+
+Fix these details before testing. Show the first unmodified return
+in the tracker, counting missing tracks separately. For each
+corroborated repair check the six pulses against the nominal
+1,469 m/s common-point model and the full fixed-clock grid of
+#834. Also show what survives requiring ≤1 ms timing residual and
+correlation ≥.70 on the same withheld receiver. Neither diagnostic
+chooses the primary correction. Treat the 20 false-target probes as
+one mean per event. Report their union over exactly the same aligned
+sensors. Take the equal-date mean of (hits minus mean decoy hits)
+divided by **all** pauses on that date. Use 10,000 date resamples,
+percentiles, seed 1045. Rotate A indicators inside each file of
+scored pairs, 9,999 draws plus observed or exact if ≤10,000 rotations.
+
+The initial control code counted filtered proposals and did not
+actually remove an input from tracking. Replace it with this
+challenge. In each 30 s bin take the first eligible B with two
+more extensions each within 10% of its median and combined ≤2 s.
+Remove click five on A2 alone from the primary detector. Rerun.
+Count cases in which the original history now skips to six.
+Regardless of replay, ask if the relaxed timing and waveform search
+recovers exactly five from the forced gap. Count unique wrong
+A2 proposals too. Repeat after erasing the known A2 peak even
+from the relaxed list. No strength or replay veto for this
+false-proposal check. Independently test the true fifth click
+and displaced guesses on the withheld receivers. The 22:00 excerpt
+gave eight doubled intervals in eight deletions and only three
+exact proposals, none after erasure. A negative search is weak
+evidence. This measures performance on already tracked marks.
+
+**Separate sensitivity to receiver geometry.** To challenge receiver
+selection, repeat the same protocol from B3/B1/B2 in that order
+(their nominal travel limits fit the three #70 search windows).
+Withhold C/A1/A2/A3. Keep C out of both searches. Never pool the
+views, count them as new dates, or promote this secondary result
+if the primary test fails. Also show pairs with A preceding B4 on
+all three microphones and B's own pace already stable (every prior
+gap within 5% of its median). No tuning of thresholds or alarms.

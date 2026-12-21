@@ -140,10 +140,8 @@ def search(f, r, loose, original, hide=None):
     return hits
 
 
-def replay(r, channels, ch, peak):
-    """Hold all other peaks fixed. Check the exact histories and first extensions."""
-    changed = channels.copy()
-    changed[ch] = sorted([*channels[ch], peak], key=lambda p: p.t)
+def replay(r, changed):
+    """Check the exact histories and first extensions after a one-peak edit."""
     seen = False
     after = {}
     for t, k, active in bp.tracks(changed, Counter()):
@@ -183,7 +181,9 @@ def repair(r, f, channels, loose, original):
         return "early"
     if "a" in r and any(i >= j for i, j in zip(r["ahist"][-1], tri)):
         return "order"
-    r.update(replay(r, channels, ch, p))
+    changed = channels.copy()
+    changed[ch] = sorted([*channels[ch], p], key=lambda q: q.t)
+    r.update(replay(r, changed))
     if r["same_history"] and r["new_b"] == tri and r["same_a"]:
         return "restored"
     return "track_change"
@@ -234,7 +234,7 @@ def witness(f, r, target, other, start):
     return checks
 
 
-def controls(rows, f, loose, primary, other, start):
+def controls(rows, f, loose, primary, channels, other, start):
     """Hide one A2 mark from discovery, then erase it from relaxed candidates as well."""
     used, out = set(), []
     for r in rows:
@@ -249,12 +249,19 @@ def controls(rows, f, loose, primary, other, start):
         used.add(slot)
         trial = dict(r, gap=total, end=end)
         h = search(f, trial, loose, primary, hide=target[1])[0]
-        # Simulate a single dropout. The true mark is not suppressed in the audio.
-        accepted = [v["tri"] for v in h if v["missing"] == [1] and
-                    (v["tri"][1] == target[1] or
-                     (loose[1][v["tri"][1]].ratio >= 2.8 and loose[1][v["tri"][1]].stronger))]
-        erased = [v for v in accepted if v[1] != target[1]]
-        out.append(dict(t=r["t"], target=target, proposed=accepted, erased=erased,
+        # Count any unique guess, even one that would fail the replay/strength gates.
+        def guess(hits):
+            if len(hits) == 1 and hits[0]["missing"] == [1]:
+                return hits[0]["tri"]
+            return None
+
+        erased = guess([v for v in h if v["tri"][1] != target[1]])
+        corrupted = channels.copy()
+        corrupted[1] = [p for p in channels[1] if p.t != target[1]]
+        test = replay(r, corrupted)
+        doubled = test["same_history"] and test["new_b"] == end
+        out.append(dict(t=r["t"], target=target, proposed=guess(h), erased=erased,
+                        doubled=doubled, second=end,
                         witness=witness(f, trial, target[0], other, start)))
     return out
 
@@ -276,7 +283,7 @@ def score(path, start, peaks):
             if "repair" in r:
                 target = r["hits"][0]["tri"][0] if r["hits"] else r["t"]+r["m"]
                 r["witness"] = witness(f, r, target, other, start)
-        hidden = controls(rows, f, loose, orig, other, start)
+        hidden = controls(rows, f, loose, orig, primary[:3], other, start)
     return dict(file=path.name, start=start, primary=list(map(len, primary)),
                 relaxed=list(map(len, peaks)), counts=counts, rows=rows, controls=hidden)
 
