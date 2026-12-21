@@ -127,3 +127,17 @@ controls. Requiring corroboration reduces these to 7 versus 37.
 Mean gain falls from +.01075 to −.03330 nats. All seven joint
 delays are on 061b. This fails on development given adequate later
 coverage. Keep rules and all controls unchanged for later tags.
+
+## After later evaluation
+
+At the same frozen settings the later panel has 23 matches on six
+dates with seven informative sets. One joint delay among cues versus
+six among 115 matched controls, gain −.0015265. The size requirement
+holds and the rule fails. Check exact crossings independently on
+all retained end-time and half-second cues and all their matched
+controls. As a sensitivity to phase disagreement, keep the same
+deadlines for pitch and shift only the magnetic deadline earlier
+or later by a tenth of a pitch period, keeping sets fixed. Also
+recompute scores counting a grid control no more than once per tag,
+taking sets in time order and skipping a whole set on any reuse.
+These checks cannot reverse the verdict.
