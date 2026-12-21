@@ -1,6 +1,6 @@
 # Does the past-only buzz-rate design detect the 2019 sonar response?
 
-`[NEW]` until a PR number exists · @gulldan with Claude · 21 December 2026 UTC · **exploratory**
+T-478 · [#478](https://github.com/DenisSergeevitch/whales2human/pull/478) · @gulldan with Claude · 21 December 2026 UTC · **exploratory**
 
 Written and committed before any buzz count during, before or after a
 2019 exposure session was computed here.

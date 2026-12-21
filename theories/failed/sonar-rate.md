@@ -1,6 +1,6 @@
 # Does the past-only buzz-rate design detect the 2019 sonar response?
 
-NEW · PR pending · @gulldan with Claude · 2026-12-21 · exploratory, reused records
+T-478 · [#478](https://github.com/DenisSergeevitch/whales2human/pull/478) · @gulldan with Claude · 2026-12-21 · exploratory, reused records
 
 **No. With full coverage the design saw no reduction, and a placebo test
 shows why.** The open [#449](https://github.com/DenisSergeevitch/whales2human/pull/449)
