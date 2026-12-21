@@ -330,3 +330,90 @@ The median still has only one event per May day. Maxima miss the
 eight-per-class floor. More independently assigned positive returns
 across new dates are needed. The library pools calls from different
 wearers and shared contexts. These tests cannot identify a listener.
+
+## Holding the opening fixed
+
+**Retire the positive position term for median crossing. Keep the two
+original forecasts open.** The [plan](https://github.com/weals-theater/whales2human/commit/5c7441b154324a152eec803dd4962a0315245def)
+asked whether knowing *which* gap came third helped after keeping
+the opening and the unordered ending. Here an ending includes gap
+three and all later gaps of the intervening call A. Short endings
+or unanimous flags give no way to distinguish order.
+
+Use the [same library](#ordinary-wearer-openings), previous call P,
+intervening call A and wearer return B. Hold A's first two gaps fixed.
+The fraction is the share of A's ending above the median of P's
+first three gaps. The position term is the observed third-gap flag
+minus that fraction. It is zero when no rearrangement can change
+the flag. For [strict maxima](https://github.com/DenisSergeevitch/whales2human/pull/894),
+compare A's gaps with the larger of A's first two and B's third with
+the larger of B's first two. Always condition on B reaching mark four.
+
+The columns give equal-date Brier loss for history and library alone,
+adding the third-gap flag alone, adding the fraction alone, and adding
+the fraction **and** the position term. All dates are reused.
+
+| Threshold | Sample | Events / cases | History + library | Flag | Fraction | Both |
+|---|---|---:|---:|---:|---:|---:|
+| Median | Earlier | 8 / 72 | .074242 | .067676 | .064958 | .062699 |
+| Median | Disjoint earlier | 8 / 54 | .079362 | .068610 | .064534 | .063887 |
+| Median | May 20 | 1 / 17 | .069798 | .075906 | .077508 | .077101 |
+| Median | May 23 | 1 / 16 | .004614 | .011076 | .014811 | .015085 |
+| Maximum | Earlier | 3 / 72 | .034053 | .034032 | .034763 | .034514 |
+| Maximum | Disjoint earlier | 3 / 54 | .044872 | .045034 | .045717 | .045782 |
+| Maximum | May 20 | 0 / 17 | .006621 | .006468 | .006976 | .006338 |
+| Maximum | May 23 | 0 / 16 | .016171 | .015187 | .015691 | .015118 |
+
+### Where could position make a difference?
+
+Only three [S19A](../../SOURCES.md#s19a-retagged-deployment) triples
+could change the median flag. Row numbers include the CSV header.
+The position term increased loss on one of these cases.
+
+| P, A, B rows | B crossed | A flag | Fraction | Fraction loss | Both |
+|---|---:|---:|---:|---:|---:|
+| 3295–3297 | 1 | 0 | 1/6 | .242182 | .138339 |
+| 3326–3328 | 0 | 0 | 1/6 | .000003 | .012420 |
+| 1748–1750 | 0 | 1 | 1/2 | .123563 | .013326 |
+
+Two of the three remained when no row could recur, one positive.
+Neither [May date](../../SOURCES.md#s04-may-recordings) had even
+one changeable median flag. Fits can still differ on such cases
+because the other coefficients change when the model is refitted.
+For example, on rows 2843–2845 there was no crossing and both cues
+were zero, yet loss rose from .101991 to .191725.
+
+For the maximum, six earlier triples could change the flag, at A
+rows 1749, 1879, 1881, 2079, 3912 and 3914. Four remained on disjoint
+rows. In May the five possibilities were rows 4, 6, 8 and 30 in
+sw140b_Coda_25 and row 23 in sw143a_Coda_7. **None of the eleven
+had a maximum in B.** On rows 3911–3913 loss rose from .000148 to
+.004963. The [replay](../../experiments/README.md#holding-the-opening-fixed)
+prints every affected case and the largest deterioration per date.
+
+### Can the sign and gains survive?
+
+On the eleven earlier dates the gains below compare the last model
+with each named baseline. Intervals resample those fixed date scores
+9,999 times. Omission ranges drop each scored date in turn.
+
+| Threshold | Baseline | Wins | Mean gain | 95% interval | Omission range |
+|---|---|---:|---:|---:|---:|
+| Median | History + library | 7 | .011543 | −.001406 to .028624 | .004639 to .014123 |
+| Median | Fraction | 5 | .002259 | −.003722 to .008459 | .000054 to .004457 |
+| Maximum | History + library | 3 | −.000460 | −.001536 to .000699 | −.000883 to −.000141 |
+| Maximum | Fraction | 7 | .000249 | −.000568 to .001118 | −.000083 to .000550 |
+
+The earlier median task reached the eight-per-class floor. Its
+standardized position slope averaged −.040848 and was negative in
+all eleven fits. It also stayed negative on disjoint triples
+(mean −.060945). That defeats the predicted positive increment under
+this specification. The maximum slope was positive (.006926), but
+only three positive outcomes were available. Its loss rose against
+the fraction on disjoint triples.
+
+Neither task supplies five changeable cases per class. No sign here
+establishes a preferred position or a reversal in the animals'
+behaviour. A decisive test needs more positive and negative returns
+on independent dates with mixed endings in A, plus evidence of who
+made and could hear each call.

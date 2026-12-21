@@ -4310,3 +4310,28 @@ mean, 95% date interval and omission range versus the library and
 versus the model withholding the cue. Two readers reconstruct the
 library. Scalar distances check each selected row, and a separate
 penalized least-squares fit checks the ridge predictions.
+
+## Holding the opening fixed
+
+[Plan](fourth-cross-tail-plan.md) · [Results](../theories/current/fourth-cross.md#holding-the-opening-fixed)
+
+Use A, D, NumPy and xlrd as for [ordinary wearer openings](#ordinary-wearer-openings).
+
+```sh
+python3 -IB experiments/fourth_tail.py "$A" "$D"
+```
+
+The day rows show cases, events, changeable flags, events among
+those flags, four losses and the standardized position coefficient.
+Losses use history plus library alone, then with the original flag,
+with the ending fraction, and with the fraction and position term.
+Each switch row gives the recording, P, A and B lines, outcome,
+flag, fraction and losses. A miss marks the largest loss increase
+over fraction alone on that date, including ties. Gain rows report
+wins, mean gain, 95% date interval and the two omission limits.
+
+Expect three changeable median flags and six changeable maximum
+flags among 72 earlier cases. A separate decimal reader checks the
+sample, rotates each ending and compares every binary flag and
+fraction. Augmented least squares in original units verifies every
+held-out prediction and final standardized coefficient to 1e−10.
