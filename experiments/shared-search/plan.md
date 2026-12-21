@@ -101,3 +101,34 @@ equal-role mean is descriptive. Require the lower bound to beat the
 earlier upper bounds for a candidate. No ranking by later turn.
 Synthetic sequences checked ties, competing matches and a planted 5°
 turn before inspecting any movement on the selected tags.
+
+## Development decision and checks before April
+
+[Frozen program](https://github.com/Waland2/whales2human/commit/223363ecdbf48d82d2821a9e26dbbb4eaabf4388).
+158 decisions in ten bouts, three dates. Gain ranged from −1.530154°
+to +0.733381° against history. **Inconclusive** because the interval
+straddles +0.5°. Best with one caller per bout +0.110076°. Even the
+flexible maximum against persistence was +0.339754°. Early by 30 s
+gave a higher upper bound (+0.910663° vs history). Keep this verdict.
+
+Additional descriptive checks chosen after those results, before
+scoring 091. Apply the unchanged main test to 091 separately.
+
+1. How many within-bout caller changes are needed to reach 0.5°?
+   Optimize the weighted sum for every switch budget. Then require
+   every qualifying eight, including those skipped for spacing, to
+   be from one source each. Prefixes sharing a marked click then need
+   the same source. Optimize within those connected sets. A real switch
+   inside an unscored prefix can defeat this restriction.
+2. Separately test a necessary condition for a switch using the delay
+   between each retained eighth pair and the vertical gap at those
+   two local marks. In a direct-path scenario put the source ≤12 m
+   from its tag, use 1,500 m/s and allow 5 m error in the depth gap,
+   2 ms in each measured delay and 50 ppm relative drift. These are
+   sensitivity settings, not measured bounds. Check adjacent decisions
+   in each bout and count transitions ruled out. Do not infer identity
+   from a feasible assignment. Check click depths against sensor depths.
+3. Recount with alternative math and locate misses under both roles.
+   Check all single-bout deletions and the earlier turn among gains.
+   Neither assignments chosen in hindsight nor revised assumptions
+   are operational predictions.
