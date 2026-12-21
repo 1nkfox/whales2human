@@ -121,3 +121,10 @@ minute bound. Report missing coverage, any clock disagreement and
 whether these extra depths could check the last 15 s. Do not infer
 silence, interpolate gaps or change any labels. These are retrospective
 checks on selected events.
+
+Both minutes contain multiple starts on B. To guard against a
+selected anecdote, count all 186b comparison minutes with any
+and with multiple own starts. Also check the unmarked comparison
+pool matched on B's direction, report missing flags, and locate
+the strongest observed short-bin retreat within each positive
+minute. Keep these simultaneous labels out of every forecast.
