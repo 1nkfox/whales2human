@@ -37,3 +37,22 @@ What I know of the test deployments: the course, formation and click-timing scor
 ## Limits known in advance
 
 Mean and spread of depth are taken from the same deployment that is scored, which pulls correlations slightly down. Echoes are paired on 60 to 90% of clicks. A whale near the surface or far away is seldom seen.
+
+## Result on three of the seven deployments, 2026-12-21
+
+BLE AMAR705, SAV AMAR679 and WIL AMAR532, scored once with the code of commit f7ca0487.
+
+| Part | Result | Verdict |
+| --- | --- | --- |
+| 1 | +0.355 (0.146 to 0.798), 1,813 pair-minutes on 29 station-days. Range removed +0.186 (0.040 to 0.526) | met |
+| 2 | 2-4 h +0.044, 4-12 h +0.017 | met |
+| 3a | +0.098 (-0.060 to 0.310) | **not met**, the interval leaves ±0.2 |
+| 3b | +0.123 (0.054 to 0.239), 654 forecasts on 16 station-days. Frozen forecast gains 1.7% (0.7 to 3.1) | met |
+
+## Added after that score
+
+Part 4 of the output asks whether the depth of whales in **earlier** recordings (up to 1.5 h before) explains part 3b. It does not: neighbours given earlier depth +0.148 (0.074 to 0.261).
+In development +0.090 (-0.013 to 0.157). My first version also looked at later recordings. It made the neighbours look useless and was wrong, because a later recording contains the same whale after its move.
+
+**Frozen for HAT AMAR378, JAX AMAR495, VAC AMAR510 and CHB AMAR706**, for which no track exists at this commit: the partial correlation of part 3b, given earlier depth, is above 0. It fails if the 95% interval includes 0.
+Fewer than 100 forecasts or 10 station-days is no verdict.

@@ -114,7 +114,7 @@ def apart_in_time(files, scale):
 def forecasts(files):
     """own features, next rate, mean rate and mean depth of the neighbours in the last minute"""
     rows = []
-    for f in files:
+    for f, layer in zip(files, earlier_depth(files)):
         for t in np.arange(2 * PAST, STEP * len(f["v"][0]) - NEXT + 1, 60):
             last = [move(x, t - PAST, t) for x in f["whales"]]
             for b, x in enumerate(f["whales"]):
@@ -123,8 +123,18 @@ def forecasts(files):
                 if near and np.isfinite([last[b][0], before[0], after[0]]).all():
                     d = last[b][1]
                     rows.append((f["day"], 1, last[b][0], before[0], d / 500, min(d, 300) / 300, (d / 500) ** 2, after[0],
-                                 np.mean([q[0] for q in near]), (np.mean([q[1] for q in near]) - d) / 500))
-    return np.array([r[0] for r in rows]), np.array([r[1:] for r in rows], float).reshape(-1, 9)
+                                 np.mean([q[0] for q in near]), (np.mean([q[1] for q in near]) - d) / 500, (layer - d) / 500))
+    return np.array([r[0] for r in rows]), np.array([r[1:] for r in rows], float).reshape(-1, 10)
+
+
+def earlier_depth(files):
+    """For each file, the mean depth of whales in recordings of the same site up to 1.5 h before. Never later ones, which hold the same whale after its move."""
+    mean = [np.nanmean(d) if np.isfinite(d := [m[1] for w in f["minutes"] for m in w]).any() else np.nan for f in files]
+    out = []
+    for f in files:
+        d = [m for m, g in zip(mean, files) if g["station"] == f["station"] and 0 < f["hour"] - g["hour"] <= 1.5 and np.isfinite(m)]
+        out.append(np.mean(d) if d else np.nan)
+    return out
 
 
 def main():
@@ -158,7 +168,7 @@ def main():
         line(f"{lo}-{hi} h", day[m], z[m, 1], np.ones(m.sum()))
     print("3 forecast of the next 2 min of vertical movement")
     day, z = forecasts(files)
-    x, y, extra = z[:, :6], z[:, 6], z[:, 7:]
+    x, y, extra, layer = z[:, :6], z[:, 6], z[:, 7:9], z[:, 9]
     own, full = OWN, NEIGHBOUR
     if a.fit:
         own = np.linalg.lstsq(x, y, rcond=None)[0]
@@ -171,6 +181,12 @@ def main():
     for name, q in zip(("neighbours' rate", "neighbours' relative depth"), extra.T):
         q = q - x @ np.linalg.lstsq(x, q, rcond=None)[0]
         line(f"partial r, {name}", day, rest * q, np.full(len(q), rest.std() * q.std()))
+    print("4 the same with the depth of whales in earlier recordings, up to 1.5 h before")
+    m = np.isfinite(layer)
+    for name, base, q in (("earlier depth", x, layer), ("neighbours' depth, given earlier", np.c_[x, np.where(m, layer, 0)], extra[:, 1])):
+        a, b, c = base[m], y[m], q[m]
+        r, q = (v - a @ np.linalg.lstsq(a, v, rcond=None)[0] for v in (b, c))
+        line(f"partial r, {name}", day[m], r * q, np.full(m.sum(), r.std() * q.std()))
 
 
 if __name__ == "__main__":
