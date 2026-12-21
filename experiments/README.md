@@ -4229,3 +4229,15 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-1047 · Sorting the four gaps preserved all 12 Caribbean unit classifications
+
+[Plan](unit-order-plan.md) · [Method](unit_order.py) · [Results](../theories/failed/unit-order.md) · @AlexVolkov31 · [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047)
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues). Python 3.12 standard library, pinned input hashes. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/unit_order.py "$D/S01/DominicaCodas.csv"
+```
+
+Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 36/66. Retire the added-order prediction. Test an independent EC2 collection with non-acoustic labels.
