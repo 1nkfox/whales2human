@@ -4260,3 +4260,26 @@ python3 -I experiments/trio_stitch.py "$D" --out "$D/turn-native.wav"
 ```
 
 Expect 149 forward and zero reversed links. Files 1362 and 1382 share 4,621 frames. The optional reconstruction keeps both channels at 120 kHz, including surrounding audio. See [source credits](../SOURCES.md#s07-wham-clips) before sharing excerpts.
+
+## Caller transfer
+
+[T02 report](../theories/failed/caller-transfer.md) · [Plan](caller-transfer-plan.md) · [Follow-up](caller-transfer-followup.md)
+
+Use the two CSV files and output from [Two recent roles](#two-recent-roles). With CPython 3.12.12, NumPy 2.5.5 and SciPy 1.18.1, from the checkout root, keep all downloaded files and predictions outside the tree. Inputs and attribution in [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment), [S58B](../SOURCES.md#s58b-spectral-labels), [S182C](../SOURCES.md#s182c-click-spectra) and [S82R](../SOURCES.md#s82r-recording-identifiers).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S58B" "$D/S182C" "$D/voice"
+curl -fsSL 'https://osf.io/download/8jmp7/' -o "$D/S58B/codamd.csv"
+curl -fsSL 'https://osf.io/download/eqvt5/' -o "$D/S182C/clickspec.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv' -o "$D/S01/DominicaCodas.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx' -o "$D/voice/Results.xlsx"
+python3 -I experiments/trio_replies.py "$D" --details > "$D/trio.txt"
+python3 -I experiments/caller_transfer.py "$D" --out "$D/identification.csv"
+python3 -I experiments/caller_replies.py "$D" "$D/trio.txt" --details
+python3 -I experiments/caller_check.py "$D" "$D/trio.txt" "$D/identification.csv"
+python3 -I experiments/caller_retrieval.py "$D"
+python3 -I experiments/caller_history.py "$D" --details
+```
+
+Add `--listen` to caller_retrieval.py after the optional [S07](../SOURCES.md#s07-wham-clips) download above. Expect 88 eligible audio links, one deployment. Without audio expect 65/91 in-gallery choices, 2/91 gated hits and 54/139 false accepts. The caller check recomputes all 230 combined blocks using separate scalar calculations. It takes the prior issued locators as given and checks 20 acoustic cases and 13 vs 9 wins using rational times. Use trio_check.py above to regenerate the original decision and probability audit. The extended output starts each acoustic case with match, REC, four S01 line numbers, local outcome, shape choice, acoustic decision, four S19A line numbers, four median IPIs in ms and two audit statuses (agreement only meaningful for original B/C). Historical scoring yields 199 and 507 cases. The S82R workbook reader uses the pinned first sheet and makes no network requests.

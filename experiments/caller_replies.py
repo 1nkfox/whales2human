@@ -167,6 +167,32 @@ def report(sample, mapping, detail):
                   *(a for a,_ in dest),*(b for _,b in dest),r["old"],r["new"])
 
 
+def robustness(sample,mapping,data):
+    source = rows(data/"S19A/retagged.csv",S19A)
+    for strict in (False,True):
+        alt = {}
+        for line,(i,_) in mapping.items():
+            values = [D(source[i][f"IPI{k}"] or "0") for k in range(1,6 if strict else 41)]
+            good = [p for p in values if p.is_finite() and 1 <= p <= 7]
+            if len(good)<3:
+                continue
+            m = median(good)
+            if strict and median(abs(p-m) for p in good)>D(".05"):
+                continue
+            alt[line] = (i,m)
+        for r in sample:
+            r["limited"] = assign(r["ids"],alt)
+        compare("1-7 ms"+(" first five and MAD" if strict else ""),sample,"limited")
+    seen = set()
+    distinct = []
+    for r in sample:
+        if r["acoustic"] in BC and seen.isdisjoint(r["ids"]):
+            distinct.append(r)
+            seen.update(r["ids"])
+    compare("disjoint rows",distinct,"acoustic")
+    compare("omit 061",[r for r in sample if r["day"]!="061"],"acoustic")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data",type=Path)
@@ -177,6 +203,8 @@ def main():
     for panel in ("dev","spent"):
         sample = trials(args.log,panel,exact,mapping)
         report(sample,mapping,args.details)
+        if panel=="dev":
+            robustness(sample,mapping,args.data)
 
 
 if __name__ == "__main__":
