@@ -317,10 +317,13 @@ def cost(y, z):
     return max(0., z) - y*z + log1p(exp(-abs(z)))
 
 
-def fit(rows, width, ridge=1.):
+def fit(rows, width, ridge=1., mass=None):
     """Two copies per full-weight tick. Return tick effects, coefficients, gradient."""
     assert ridge > 0
     penalty = 2*ridge
+    if mass is None:
+        mass = [1.]*len(rows)
+    assert len(rows) == len(mass) and min(mass) > 0
     x = [(1.,) + r.x[:width] for r in rows]
     y = [r.y for r in rows]
     h = [r.h-1 for r in rows]
@@ -332,7 +335,7 @@ def fit(rows, width, ridge=1.):
 
     def objective(a, b):
         z = [a[j] + sumprod(row, b) for row, j in zip(x, h)]
-        return z, fsum(map(cost, y, z)) + ridge*(sumprod(b[1:], b[1:]) + sumprod(a, a))
+        return z, sumprod(mass, map(cost, y, z)) + ridge*(sumprod(b[1:], b[1:]) + sumprod(a, a))
 
     def totals(v):
         return [fsum(v[i] for i in group) for group in by_tick]
@@ -340,8 +343,8 @@ def fit(rows, width, ridge=1.):
     z, old = objective(a, b)
     for _ in range(50):
         p = [1/(1+exp(-v)) if v >= 0 else exp(v)/(1+exp(v)) for v in z]
-        e = [v-q for v, q in zip(y, p)]
-        w = [q*(1-q) for q in p]
+        e = [m*(v-q) for m, v, q in zip(mass, y, p)]
+        w = [m*q*(1-q) for m, q in zip(mass, p)]
         rhs = [u - penalty*v for u, v in zip(totals(e), a)]
         g = [sumprod(col, e) - (penalty*b[k] if k else 0.) for k, col in enumerate(cols)]
         error = max(map(abs, rhs+g))
