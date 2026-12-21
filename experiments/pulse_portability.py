@@ -200,8 +200,8 @@ def analyze(data, pulses, details=False, series=None):
             print('H4', a.line, b.line, [r.line for r in prior], origin+other, fmt([base, m(a), m(b)]))
     if series:
         contacts(first, pulses, directed)
-        rotations(probes, med, series)
-        rotations(probes, med, series, True)
+        rotations(probes, med, series, details=details)
+        rotations(probes, med, series, True, details)
     print('H4 total', dict(counts))
     for d, z in sorted(dates.items()):
         print('H4 date', d, dict(z))
@@ -229,7 +229,43 @@ def contacts(first, pulses, directed):
                   'medians', fmt(map(median, zip(*trials))))
 
 
-def rotations(probes, med, series, swap=False):
+def cell_support(groups, swap, details):
+    """Post-review audit. Keep the existing order and each decision's own base."""
+    summary = defaultdict(Counter)
+    for rows in groups.values():
+        n = len(rows)
+        if n < 2:
+            continue
+        day = rows[0][4]
+        assert all(r[4] == day for r in rows)
+        minus = sum(r[1] == '-' for r in rows)
+        kind = 'mixed' if 0 < minus < n else 'one'
+        bases = len({r[2] for r in rows})
+        hit = [[int(tag(q[3]-r[2]) == r[1]) for q in rows] for r in rows]
+        totals = [sum(hit[i][(i+k) % n] for i in range(n)) for k in range(n)]
+        moved = len(set(totals)) > 1
+        # A matrix with zero rectangular differences is row effect + column
+        # effect. Its diagonal sum is invariant to every column permutation.
+        variable = any(hit[i][j]+hit[0][0] != hit[i][0]+hit[0][j]
+                       for i in range(1, n) for j in range(1, n))
+        assert variable or not moved
+        expected = F(sum(totals[1:]), n-1)
+        for group in ('all', day):
+            for name in ('either', kind):
+                summary[group, name].update(cells=1, trials=n, minus=minus, plus=n-minus,
+                                            same=totals[0], rotated=expected,
+                                            bases=int(bases>1), shift=int(moved),
+                                            shift_rows=n*int(moved), perm=int(variable),
+                                            perm_rows=n*int(variable))
+        if details:
+            print('H4 cell', swap, day, kind, 'lines', [r[5:] for r in rows],
+                  'minus plus bases', minus, n-minus, bases, 'totals', totals,
+                  'any permutation changes total', variable)
+    for (group, name), z in sorted(summary.items()):
+        print('H4 support', swap, group, name, dict(z), 'gain', z['same']-z['rotated'])
+
+
+def rotations(probes, med, series, swap=False, details=False):
     groups = defaultdict(list)
     credits = defaultdict(Counter)
     extremes = Counter()
@@ -253,7 +289,7 @@ def rotations(probes, med, series, swap=False):
         if other != '0' and other != origin:
             extremes['reversals'] += 1
             extremes['extreme median'] += any(not 2 <= med[z.line] <= 5 for z in (a, b))
-        groups[a.tag, b.tag, a.rec, b.rec].append((a.start, origin, base, med[b.line]))
+        groups[a.tag, b.tag, a.rec, b.rec].append((a.start, origin, base, med[b.line], a.day, a.line, b.line))
     counts = Counter()
     for g in groups.values():
         g.sort()
@@ -261,12 +297,13 @@ def rotations(probes, med, series, swap=False):
             counts['single'] += 1
             continue
         counts['cells'] += 1
-        for i, (t, y, base, pulse) in enumerate(g):
+        for i, (t, y, base, pulse, *_) in enumerate(g):
             counts['trials'] += 1
             counts['same'] += tag(pulse-base)==y
-            counts['rotated'] += mean(tag(p-base)==y for j, (_, _, _, p) in enumerate(g) if i!=j)
+            counts['rotated'] += mean(tag(p-base)==y for j, (_, _, _, p, *_) in enumerate(g) if i!=j)
     print('H4 reversal checks', swap, dict(extremes))
     print('H4 swap', swap, [(c, dict(z)) for c, z in credits.items()], dict(counts))
+    cell_support(groups, swap, details)
 
 
 def main():

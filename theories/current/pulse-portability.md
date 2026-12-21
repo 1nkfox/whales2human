@@ -114,6 +114,61 @@ ms units reproduced the three date averages and H4 table. No exclusions
 changed. Wrong links, echo selection and uncertain wearer labels remain.
 H4 gives little evidence that the exact series is needed.
 
+## Which substitutions can change the answer?
+
+[Review by @egbred](https://github.com/DenisSergeevitch/whales2human/pull/768#issuecomment-7914093023)
+· [post hoc plan](https://github.com/weals-theater/whales2human/blob/5d1f91ca6283170704a2259693eb9e1ddda192b4/experiments/pulse-portability-cells.md).
+The related [#747](https://github.com/DenisSergeevitch/whales2human/pull/747)
+compares credits in bouts. Here a cell fixes the ordered tag pair and
+both REC excerpts. Its signs describe the origin pulse relative to the
+five-row reference. A sign is not an animal ID.
+
+Only **37 of 139** decisions had both signs represented in their cell.
+Even then, assigning pulses differently need not change the total hits.
+
+| Origin signs per cell | Cells | Below / above | Actual | Mean after shifts | Cells with a variable total (decisions) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One | 27 | 69 / 33 | 92/102 | 91.50 | 1 (5) |
+| Both | 4 | 20 / 17 | 28/37 | 25.93 | 2 (21) |
+| Either | 31 | 89 / 50 | 120/139 | 117.43 | 3 (26) |
+
+On 28 cells covering 113 decisions, **every** local permutation yields
+99 hits in total. That leaves only 26 decisions in cells where the
+count can move (21 hits against 18.43). This subset was identified from
+the measurements themselves. It is a diagnostic, without a new success
+criterion. A fixed count does not guarantee the same rows are correct.
+
+To check all permutations without enumerating them, form a matrix of
+hits. Entry i,j scores donor j against decision i and i's reference.
+If all rectangles have equal diagonal sums, the entries have the form
+row effect plus column effect, so every assignment has the same sum.
+A single nonzero difference gives two assignments with different totals
+by swapping the two affected columns. Testing rectangles through the
+first row and first column suffices. The three variable cells also
+changed under ordinary circular shifts. An independent integer-grid
+reconstruction verified the counts and checked minimum and maximum
+assignment sums with a separate optimization routine.
+
+Ten one-sign cells had multiple references. Only the one starting at
+lines 2243/2530 could change its total. All five decisions were below
+their references, yet the two different reference values allowed four
+or five hits. Conversely, the mixed cell starting at 2463/2176 with ten
+above and one below gave ten hits for every possible pairing.
+
+| Date | Both-sign decisions / all | Actual | Mean after shifts | Decisions in variable cells |
+| --- | ---: | ---: | ---: | ---: |
+| 29 April 2014 | 13/20 | 18 | 17.50 | 13 |
+| 19 March 2015 | 0/3 | 3 | 3.00 | 0 |
+| 31 March 2015 | 19/94 | 80 | 77.93 | 13 |
+| 1 April 2015 | 5/22 | 19 | 19.00 | 0 |
+
+Only two recording dates contribute to the 2.57 extra hits. In the
+reverse-origin check on doubly nonfocal links, three singletons drop out.
+Three of nine remaining cells had both signs (20 decisions, 10 hits vs
+9.33), six had one sign (36 decisions, 24 vs 24). Only one four-decision
+cell could change its total. The original conditional H4 pass stands.
+It is weak evidence for an event-specific correspondence.
+
 ## Scope and credit
 
 [S19A](../../SOURCES.md#s19a-retagged-deployment), retagged table by Assayag, Gero, Paradise and Diamant (2026),
