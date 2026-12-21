@@ -307,6 +307,16 @@ only delayed cue with a phase above one cycle at t0. Without it the
 development count would be 14/95; we do not drop it, because the plan
 has no such rule.
 
+**Pause or faint stroke?** We band-passed the whale-frame z acceleration
+(`Aw`, third column) with the same causal 0.10–0.35 Hz filter and looked
+for an upward zero crossing in each cue's outcome window. Delayed cues
+had one in 6 of 15 cases, non-delayed cues in 70 of 80. So in about
+three of five delayed cases the accelerometer also shows no stroke-band
+crossing, but in 6 of 15 it does, which may be a stroke too faint to
+move pitch across zero. This crossing is not a validated stroke detector
+(the reviewer reported 7/14 and 69/77 under the earlier rule). Proper
+accelerometer stroke detection remains the next step.
+
 ## What this cannot show
 
 - **Clock alignment.** Sound times (S19A `TsTo`) and sensor samples were
@@ -318,7 +328,10 @@ has no such rule.
 - **What a stroke mark is.** A mark is an upward zero crossing of
   band-passed pitch (0.10–0.35 Hz). It was not validated against
   accelerometer stroke detection. Turns and posture changes can create or
-  hide marks.
+  hide marks. Post hoc, 6 of the 15 delayed cues still show a stroke-band
+  crossing in the z acceleration during the outcome window
+  ([diagnostics](#post-hoc-diagnostics-after-the-second-review)), so some
+  "delays" may be faint strokes rather than pauses.
 - **Independence.** The unit counted is a cue case (one retained coda
   end), not a listener. The 95 development cue cases come from 9 tag
   deployments on 6 dates: `sw061b` 54, `sw090b` 10, `sw090a` 9, `sw114b` 9,
