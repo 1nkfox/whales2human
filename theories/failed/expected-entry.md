@@ -8,8 +8,7 @@ the forecast slightly worse after accounting for earlier behavior and
 giving each date equal weight.
 
 The cue helped on both May 2018 dates, with 9/17 quick returns after
-a marked start and 5/33 after a blank.
-But in **eight of the nine** quick returns after a marked start, the
+a marked start and 5/33 after a blank. In **eight of the nine** quick returns after a marked start, the
 wearer's first click reached the recorder **before the other voice's
 third click**. If the assignments and direct arrivals are right and
 arrival order at the tag reflects order at the wearer, waiting for that
@@ -60,8 +59,8 @@ May models use timing alone. No recording date crosses a split.
 | S19A later | 0/4 | 5/23 | .380414 | .387623 | −.007209 | −.008732 to −.005145 |
 | [S04](../../SOURCES.md#s04-may-recordings) May | 9/17 | 5/33 | .530061 | .519938 | +.010123 | +.007777 to +.012468 |
 
-The plan required a saving of .005 in both S19A samples. The fitted effect was
-positive in every development fold. Only four development dates had
+The plan required a saving of .005 in both S19A samples. The fitted
+effect was positive in every development fold. Only four development dates had
 both slot types. The later comparison missed the floor of 20 marked
 slots and three dates with both types. Its result is inconclusive.
 The May gain is a secondary result. All dates have been studied before.
@@ -105,15 +104,17 @@ The May gain is a secondary result. All dates have been studied before.
 
 | Timely B starts after marked A | A click 2 by forecast | Click 3 by forecast | Click 3 + 100 ms by forecast | Click 3 + 100 ms before B |
 | --- | ---: | ---: | ---: | ---: |
-| 13 development | 7 | 1 | 0 | 1 |
-| 9 May | 5 | 1 | 1 | 1 |
+| Development (13) | 7 | 1 | 0 | 1 |
+| May 2018 (9) | 5 | 1 | 1 | 1 |
 
-The 100 ms is an assumed reporting delay. Even allowing zero delay,
+The 100 ms is an assumed reporting delay. This tests when the cue
+might be available to a detector. We do not know how long a whale needs. Even allowing zero delay,
 B preceded click three in 10/13 development cases by 49–378 ms and
 8/9 May cases by 54–399 ms. This describes the selected quick starts.
 It cannot establish why the starts were close.
 
-In May the strongest improvement was in 143a clip 7. Row 11 raised
+Four of the five quick marked pairs on May 23 came from 143a clip 7.
+In the largest May gain, row 11 raised
 the probability from 9.5% to 10.9% and row 10 started in time. Its
 first click preceded row 11's third by 129 ms. In 143a clip 5, row 6's
 third preceded row 7 by 623 ms. Local peaks near both marks confirm
@@ -176,8 +177,8 @@ of an onset, nonpositive gaps and unusable counts. These retrospective
 checks can use later annotations. They never replace a rejected target
 with a more convenient one. Overlapping histories and repeated targets
 remain. Codex wrote the plan, scorer and [independent calculation](../../experiments/expected_entry_check.py).
-The second implementation recovered all 284 trials and matched probabilities and gains within
-0.000001 on the same observations.
+The second implementation recovered all 284 trials and matched
+probabilities and gains within 0.000001 on the same observations.
 
 **Next test.** Set the same clocks on new continuously recorded tag pairs.
 Verify the two senders independently of timing, record when the first

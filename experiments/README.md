@@ -4245,13 +4245,13 @@ Prepare these inputs manually from the original teams.
   at revision `aab40e2b` as `$D/retag.csv`. The download below requests
   the original bytes.
 - In `$D/S06` place 13 [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
-  files named `swYY_TAGprh10.mat`. Use 14 for 106a 114b 119b,
+  files. For the 12 named `swYY_TAGprh10.mat`, use 14 for 106a 114b 119b,
   15 for 061b 078a 085a 090b 091b 097a 100b and 16 for 103a 115b.
   The remaining file is `sw16_134aprh13.mat`.
 - In `$D/S04` place the [27 launch worksheets](#other-recordings) plus
   sw140b numbers 19, 21 and 26 for competing credits. Use the first sheet
   of the [Gubnitsky et al. originals](../SOURCES.md#s04-may-recordings).
-  For `--audio`, add the [FLACs](may-audio.sha256) with matching stems
+  For `--audio`, add the [FLACs](early-audio.sha256) with matching stems
   for sw140a number 2, sw140b numbers 11 and 25, sw143a numbers 5 and 7.
   No manual scoring or audio edits.
 
@@ -4281,3 +4281,6 @@ three clicks and three plus 100 ms by issue, and the latter before
 the next B. Rows start at 1 including the header. `gate` gives
 sequential exclusions. In each score line the hit count after the
 flagged hits covers **both** marked and blank slots.
+
+For Windows PowerShell 5, use `| Set-Content -Encoding utf8 "$D/slots.txt"`
+in place of the shell redirection so the checker reads UTF-8.
