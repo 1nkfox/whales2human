@@ -74,3 +74,18 @@ for the two May dates separately. Keep every date together.
    Compare the actual update against each shifted cue. Require a
    larger gain than both and positive gain in the matched subset.
    Recount the contrasts and losses with a separate implementation.
+
+## Implementation conventions before scoring
+
+Use integer nanoseconds. Compare May tags for disputed credit before
+dropping the two disputed sheets. Within a recording use all marked B
+clicks through the tick for the activity flag. A one-click call has
+no release. Only clean releases count for the shifted indicators,
+on exactly the primary bins. The tighter match fixes each of the
+three baseline flags. Divide all gains by the number of comparable
+hits including tied exposures, with no hit contribution from a tick
+lacking controls. Count support dates with at least one differing
+exposure. For the deletion, remove the recording contributing most
+comparable hits per panel, ties alphabetical. Report dates with no
+comparisons. One-sided sign flips use date mean savings. The primary
+test has no role or timing fit. Run development before later dates.
