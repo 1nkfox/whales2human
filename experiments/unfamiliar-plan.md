@@ -151,3 +151,42 @@ witness calls and checking the previous cutoffs. Repeat with the
 two typing checks and with 3 March 2010 removed. The result
 cannot rule out type-specific rules, other features, voting
 across calls or new data. No significance tests on fitted cutoffs.
+
+## After a5180b92 · independent population, one matched challenge
+
+The oracle added five points, all on 3 March. The archive search
+has turned up a smaller, different test. I inspected the visible
+colors, identities, call counts and shapes in two Mauritius panels
+before this decision. Similarity is visible. No fitted scores.
+This is an exploratory counterexample search. It does **not** count
+as more 30-day trials.
+
+- Freeze enrollment at the 18 May 2023 GX011645 panel (Université
+  de Toulon, Delphine and Chesna). On 20 May GX011684 (Giraudet
+  and Besnehard, slides 15–16), does a call match returning
+  Delphine while rejecting Caroline, the other partner absent from
+  that one enrollment panel? Caroline was also recorded on 19 May.
+  That graph lacks an adequate interval axis. She is new only to
+  this gallery. Never use interpulse intervals for matching here.
+  They were used to assign the names. The teams may have used
+  timing to separate calls. No independent verification of names.
+- Compare only **isolated** codas with no other overlapping
+  annotated coda. Exclude both sides of overlaps, clipped panels,
+  repeated edge copies and the unresolved #725. Require the same
+  click count as Delphine's eight-click references and both
+  speakers in the query cluster (8.7). Expect Delphine #710,
+  713, 718, 719 and Caroline #723, 724. Graph cluster numbers
+  need not transfer across editions. Use Delphine's isolated
+  eight-click codas to build one mean reference. Show a second
+  result admitting Chesna's isolated eight-click references too.
+  Compare spacing, duration and both at .10, plus accepting
+  every eight-click call. Success here requires all four Delphine
+  decisions correct and both Caroline calls rejected. Report
+  ordering too, including whether any common cutoff works.
+- Extract the bottom-axis interval markers from original resolution,
+  check their number and the duration against the top-axis span.
+  Check ±1 and ±2 vertical pixels per interval on both dates.
+  Use conservative bounds and mark uncertain outcomes. Drop
+  references one at a time. Keep the source materials external.
+  One encounter with a changed partner, no independent listener
+  test or estimate of population performance.
