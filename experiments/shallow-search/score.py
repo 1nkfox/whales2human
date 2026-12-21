@@ -227,7 +227,7 @@ def predict(rows, april=False, verbose=False, simple=False, writer=None, shift=0
                              r.gaps, r.median, r.crossing, p[j], q[j], f[j],
                              base[j]-plus[j], r.prior])
     if verbose:
-        for m in groups + [np.ones(len(target), dtype=bool)]:
+        for m in groups + ([np.ones(len(target), dtype=bool)] if len(groups) > 1 else []):
             idx = target[m]
             wins = np.sum(plus[m] < base[m])
             unique = {(rows[i].b, rows[i].crossing) for i in idx if y[i]}

@@ -193,6 +193,10 @@ def main(root, early, later):
             rotations(dev, targets)
     gains = list(map(saving, grids))
     print("development", gains[0], "positive origins", sum(g > 0 for g in gains), "of 60")
+    retained = [e for e in dev if e.b != "061c"]
+    print("exclude 061c as recipient", len(retained), saving(retained))
+    print("also omit 078c at 24465.4", saving(
+        [e for e in retained if (e.b, e.tick) != ("078c", 244654)]))
     for key in sorted({(e.b, e.tick) for e in dev if e.tick}):
         reduced = [e for e in dev if (e.b, e.tick) != key]
         if saving(reduced) <= 0:

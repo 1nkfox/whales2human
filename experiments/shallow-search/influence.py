@@ -1,6 +1,7 @@
-"""Post hoc T-509 checks on development only. Keep the minute rule fixed."""
+"""Post hoc T-509 checks on development and the saved April table."""
 import csv
 import sys
+from collections import Counter
 from contextlib import redirect_stdout
 from itertools import product
 from pathlib import Path
@@ -55,6 +56,21 @@ def april_check(table):
           "/", len(losses), "always slower", np.mean((score.update(p, q, 0)-y)**2))
 
 
+def coverage(tags, rows):
+    last = {b: np.flatnonzero(tag.p > 30)[-1]/10 for b, tag in tags.items()}
+    print("after last >30 m", Counter(r.b for r in rows if r.sec > last[r.b]))
+    tail = tags["061c"].p[22560*10:22920*10+1]
+    print("061c last >30 m, last click, pressure limits during warnings",
+          last["061c"], tags["061c"].t[-1]/score.NS, tail.min(), tail.max())
+    keep = [r for r in rows if r.b != "061c"]
+    print("without 061c as recipient", len(keep))
+    score.predict(keep, verbose=True)
+    delete_crossings(keep)
+    flat = [r for r in rows if np.ptp(tags[r.b].p[r.sec*10-300:r.sec*10+1]) <= .25]
+    print("low depth range by recipient", Counter(r.b for r in flat))
+    score.predict([r for r in rows if r not in flat])
+
+
 def main(root):
     tags = score.inputs(root, score.DEV)
     savings = []
@@ -62,6 +78,8 @@ def main(root):
         with redirect_stdout(None):
             rows = [r for pair in score.DEV for r in score.opportunities(tags, pair, phase)]
         if phase == 0:
+            coverage(tags, rows)
+            print("all recipients")
             delete_crossings(rows)
             print("origin, windows, distinct departures, saving, spaced windows, spaced saving")
         sub = list(score.spaced(rows))
