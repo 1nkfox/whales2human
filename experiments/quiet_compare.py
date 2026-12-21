@@ -121,7 +121,7 @@ def build(signals,other,xls):
     return df
 
 
-def match(df,exposed,control,db=4,lag=None):
+def match(df,exposed,control,db=4,lag=None,snr=None):
     pairs = []
     for rec,g in df.groupby("rec"):
         a,b = g[exposed.loc[g.index]],g[control.loc[g.index]]
@@ -134,6 +134,8 @@ def match(df,exposed,control,db=4,lag=None):
         allowed = (level<=db)&(count<=1)&(duration<=math.log(2))
         if lag is not None:
             allowed &= diff("ipi")<=lag
+        if snr is not None:
+            allowed &= diff("snr")<=snr
         cost = level/4+count+duration+np.minimum(1,time/30)
         i,j = linear_sum_assignment(np.where(allowed,cost,1e7))
         pairs.extend((a.index[u],b.index[v]) for u,v in zip(i,j) if allowed[u,v])
