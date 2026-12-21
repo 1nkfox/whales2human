@@ -4,6 +4,8 @@
 
 **The frozen reading is "structure beyond the co-onset count", and that reading claims too much.** A voice that starts with another and then just keeps its own rhythm produces the same hole and the same rebound, and passes the same test. That shadow reproduces the shape and most of the depth. Whether the rest is a second dependence is the open question.
 
+**Corrected after review: 6 of the 47 recordings are second-tag views of the same exchange.** Counting each exchange once leaves 41, and nothing above changes in kind: the test separates 38 to 40 of 41, on 6 or 7 of 7 dates, with the same ratios. [Details](#correction-after-review).
+
 Exploratory · [plan](../../experiments/voice-dependence-plan.md) frozen in `3fa6c4b`, scorer in `9f1c039`, both before any of these statistics existed on S01 · @sergey-nechaev · [#1027](https://github.com/DenisSergeevitch/whales2human/pull/1027)
 
 ## Why one test
@@ -97,6 +99,25 @@ The first scored run printed a planted table in which every cell was detected, i
 - #929 reports a shortage of 0.79 and a return of 1.26 **after** modelling the wearer's own cycle. That is the right kind of control for this shadow, and its figures are much closer to 1 than the raw 0.43–0.66 and 1.38 here, as a mostly-shadow raw pattern predicts. Nothing here contradicts it.
 - No discovery changes and no progress-bar check moves on a timing correlation.
 
+## Correction after review
+
+**Each exchange counted once.** [@siriusfreak's review of T-1002](https://github.com/DenisSergeevitch/whales2human/pull/1002#pullrequestreview-6446454990) found recordings on these dates that are the same codas on two tags at a constant clock offset. Six such pairs are among the 47 here: five on 31 March 2015 (090a and 090b, offset −1449.65 to −1449.80 s) and one on 29 April 2014 (119a and 119b, −1870.16 s), with 165 of 166 onsets matching within 0.1 s. Counting both breaks [the rule on duplicate views](../../experiments/README.md#which-recordings-count). The frozen numbers above stay as first reported; over all 64 ways of keeping one view per exchange ([script](../../experiments/voice_dependence_review.py)):
+
+| | First report, 47 recordings | One view per exchange, 41 |
+| --- | --- | --- |
+| Primary, 2–10 s copies | 45 of 47 positive, p 0.0001 | 38–39 of 41, p 0.0001 |
+| Primary, 0.5–2 s copies | 46 of 47, p 0.0001 | 39–40 of 41, p 0.0001 |
+| Dates with a positive mean | 7 of 7 | 6–7 of 7 |
+| Marks alone, 0.5–2 s copies | p 0.34 | p 0.09 to 0.62 |
+| Marks alone, 2–10 s copies | p 0.035 | p 0.039 to 0.087 |
+| Starts under 0.5 s apart | 1.98× (2.39× tight) | 1.91–1.94× (2.28–2.30× tight) |
+| Starts 1–3 s apart | 0.56–0.62× | 0.56–0.64× |
+| Starts 3–4 s apart | 1.39× | 1.37–1.38× |
+
+The reading and the shape are unchanged. The post hoc shadow comparison was run on the 47 and was not repeated.
+
+**What the co-onset control does not test.** [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1027#issuecomment-7924021771) showed that the sign of the pooled co-onset excess is fixed by the start times alone. Of the 453 pairs of starts under half a second apart, 441 are codas that overlap in time, so they must carry different labels whoever called them. For every labelling that respects that, the expected count in copies displaced by 0.5–2 s is below 388.2. The excess therefore says the pooled stream holds more near-simultaneous starts than displacement can produce; it does not check the role labels or each role's rhythm. Its size, and the 17-feature score, still depend on them.
+
 ## What a decisive test needs
 
 1. **A stated rival, before the data.** Each voice's start hazard given the time since **its own** last start, plus one term for starting with another voice. Whatever the other voice's timing adds beyond that is the remainder; the shadow is absorbed by construction.
@@ -112,8 +133,9 @@ D="$HOME/whales2human-inputs"
 python3 -I experiments/voice_dependence.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --power
 python3 -I experiments/voice_dependence_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/voice_dependence.py --calibrate
+python3 -I experiments/voice_dependence_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Fixed seeds, standard library only; about one, one and a half, and two minutes.
+Fixed seeds, standard library only; about one, one and a half, two, and two minutes. The last command was written after review and rescores every way of keeping one view per exchange.
 
 [Plan](../../experiments/voice-dependence-plan.md) · [Replay](../../experiments/README.md#dependence-between-voices) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s01-dominica-dialogues)
