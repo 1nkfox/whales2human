@@ -1,0 +1,157 @@
+# Does the tag wearer start into another whale's coda beyond its own calling cycle?
+
+[T-PRNUM · #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · parent [T02 shared rhythm](shared-rhythm.md) · @OWNER · 2026-12-21 · exploratory, reused recordings
+
+**Supported as frozen (exploratory).** The tag wearer is the whale carrying the recording tag, so its own codas are the best-annotated events in the file. Compare moments at the same time since the wearer's own last coda ended. In the second after another voice's coda begins, the wearer starts a coda about **2.5×** as often as at other moments (hazard ratio 2.54, date jackknife 2.24–2.87). The comparison model also accounts for:
+
+- the shortage of wearer starts just after another coda **ends**;
+- recent calling by other voices;
+- the wearer's own recent calling.
+
+Our [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) found the same kind of excess with the roles swapped: other voices starting into the wearer's codas. Overlap on these tags therefore runs both ways. That is consistent with a shared habit of starting into a coda that has just begun.
+
+Two qualifications matter more than the hazard ratio:
+
+1. **Much of the excess is too fast to be a reply to a heard click.** In a post hoc breakdown, wearer starts within 0.2 s of another voice's first click occur 2.1× as often as expected at equal elapsed time. Travel time plus any reaction time makes a reply to that click implausible at that speed. So the timing shows coordination or shared anticipation, not a reaction.
+2. **The recordings are reused**, and other voices are only partly annotated (below).
+
+[Plan](../../experiments/wearer-join-plan.md) · [Scorer](../../experiments/wearer_join.py) · [Checker](../../experiments/wearer_join_check.py) · [Replay](../../experiments/README.md#wearer-joining-beyond-its-own-cycle)
+
+## Question
+
+At time t the wearer is silent: its last coda has ended and its next one has not started. Has another annotated voice's coda begun in (t − 1, t]? H_join predicts that the wearer is then more likely to start (hazard ratio > 1). H_own predicts no difference once the wearer's own calling cycle and the surrounding activity are accounted for. A ratio below 1 is not support.
+
+Why the mirror of #548 is worth testing: in #548 the recipients were unidentified non-wearer tracks. A later review found that the excess sat mostly in "other" codas carrying the wearer's pulse interval, which raises the possibility of an assignment artifact. Here the recipient is the identified wearer (`Focal` = 1).
+
+## Data and cohort
+
+- [S19A](../../SOURCES.md#s19a-retagged-deployment): Assayag, Gero, Paradise and Diamant (2026), retagged table of Dominica Sperm Whale Project tags from 2014–2016.
+- [S01](../../SOURCES.md#s01-dominica-dialogues): Sharma et al. (2024), `DominicaCodas.csv`. Only `Date` is used, to date each tag. Tags sw115b, sw133b and sw134a come out in 2016.
+- Click times are exact. Rows with more than 40 clicks have an unknown end and are never padded with zero gaps.
+
+**Cross-view duplicates.** A wearer coda that appears on another tag of the same day (equal click count, every gap within 2 ms) is flagged, along with its copy. This flagged 457 rows, 281 of them wearer rows. An interval whose origin or 60 s history touches a flagged row is excluded. The rule removes **363** candidate intervals. Without it, 1,342 intervals would be retained instead of 1,002. A flagged row starting during follow-up, including a flagged next wearer coda, censors the interval at that row's start (5 intervals). Eligibility uses only marks available at the origin.
+
+**Reconciliation of candidate wearer rows (1,580):**
+
+| Outcome | Rows |
+| --- | ---: |
+| No wearer labels (sw133b, unlabelled rows) | 157 |
+| Unknown end (more than 40 clicks) | 2 |
+| Duplicate flag | 363 |
+| Own overlap | 0 |
+| Origin inside an unknown-end other coda's blocked span | 6 |
+| No follow-up | 50 |
+| **Retained** | **1,002** |
+
+Of the retained intervals, 959 end in an annotated wearer start (events) and 43 are censored. Follow-up stops at the end of each activity cluster, because a stretch with no annotated coda is not silence.
+
+These counts are cases, not animals. 20 tags on 14 dates contribute. The dominant tag, sw061b (2015-03-02), holds **378 of 959 events and 135 of 262 cue events**.
+
+## Result
+
+| Quantity | Value |
+| --- | ---: |
+| Wearer starts with another voice's first click in the last second (O) | **262** of 959 |
+| Expected at equal own elapsed time, same tag (E_own) | 135.90 (O/E_own **1.93**) |
+| Expected under 499 within-cluster rotations of the other voices (E_rot) | 153.10 (O/E_rot **1.71**) |
+| Hazard ratio, cue (β_on = +0.9314) | **2.54** |
+| Date jackknife 95% CI | 2.24–2.87 |
+| Rotation p_upper (predicted direction) | 0.002 (0 of 499 rotations at or above) |
+| Held-out gain, leave one date out | **+0.0654 nats per start**, positive on **11 of 12** scored dates |
+| Without 2015-03-02 / sw061b, removed from training and refitted | HR 2.52 |
+| Approximate power at HR 2.0 | 1.00 |
+
+The rotated β is centred at +0.07, not 0, so the rotation p is the fairer comparison. The other coefficients in the full model:
+
+| Covariate | β | HR |
+| --- | ---: | ---: |
+| Another coda ended in the last 2 s (the #465 shortage) | −0.265 | 0.77 |
+| Other-voice ends, 2–60 s ago (log count) | −0.216 | |
+| Other-voice onsets, 1–60 s ago (log count) | +0.322 | |
+| Wearer's own ends in the last 60 s (log count) | −0.237 | |
+
+Every frozen support condition holds. The verdict is **supported**.
+
+### By date (intervals, events, O, E_own)
+
+| Date | Intervals | Events | O | E_own | Held-out gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 77 | 73 | 14 | 5.87 | +0.0712 |
+| 2014-04-24 | 24 | 23 | 0 | 1.24 | **−0.0715** |
+| 2014-04-29 | 4 | 2 | 0 | 0.00 | not scored |
+| 2015-03-02 | 393 | 378 | 135 | 68.59 | +0.0869 |
+| 2015-03-19 | 61 | 60 | 11 | 7.79 | +0.0106 |
+| 2015-03-26 | 189 | 184 | 36 | 19.43 | +0.0273 |
+| 2015-03-31 | 60 | 59 | 9 | 6.84 | +0.0074 |
+| 2015-04-01 | 23 | 21 | 11 | 5.28 | +0.1865 |
+| 2015-04-07 | 15 | 13 | 7 | 3.38 | +0.2090 |
+| 2015-04-10 | 71 | 67 | 16 | 6.57 | +0.0869 |
+| 2016-04-12 | 42 | 40 | 10 | 4.18 | +0.0898 |
+| 2016-04-24 | 7 | 6 | 1 | 0.64 | not scored |
+| 2016-05-12 | 19 | 18 | 5 | 2.50 | +0.0974 |
+| 2016-05-13 | 17 | 15 | 7 | 3.60 | +0.1437 |
+
+**Counterexample:** on 2014-04-24 (sw114b), 0 of 23 wearer starts followed another onset (1.24 expected), and the held-out gain is negative. O exceeds E_own on the other 12 dates that have any expected count. The per-tag table is in the [replay output](../../experiments/README.md#wearer-joining-beyond-its-own-cycle).
+
+### Sensitivity (frozen in the plan, not used for the verdict)
+
+| Change | HR | O | E_own |
+| --- | ---: | ---: | ---: |
+| Cue first click 0.2–1 s old (drops near-coincident starts) | 2.21 | 183 | 99.21 |
+| Without sw061b | 2.52 | 127 | 67.31 |
+| Drop 154 cue rows sharing a click within 1 ms with a wearer click | 1.99 | 211 | 126.23 |
+| Cue split by pulse interval: wearer-like (within 0.1 ms) | 2.74 | 108 | 48.25 |
+| Cue split by pulse interval: unlike or unknown | 2.14 | 160 | 90.57 |
+
+The excess survives in other codas whose pulse interval differs from the wearer's. Those are probably different animals, although IPI scatter within one caller is large, so an IPI difference does not prove a different whale. In #548 the excess was concentrated in wearer-like rows. Here it is not, which makes a simple self-assignment artifact less likely as the whole explanation.
+
+### Post hoc: how soon after the onset (`--posthoc`)
+
+The table counts events with an other-voice first click of the given age at the event time, at equal own elapsed time. This breakdown was added after scoring.
+
+| Age of the other coda's first click | O | E_own | O/E_own |
+| --- | ---: | ---: | ---: |
+| 0–0.2 s | 82 | 38.47 | 2.13 |
+| 0.2–0.5 s | 81 | 44.66 | 1.81 |
+| 0.5–1 s | 106 | 56.36 | 1.88 |
+| 1–2 s | 69 | 80.64 | 0.86 |
+| 2–3 s | 61 | 89.47 | 0.68 |
+
+The excess is flat across the first second and turns into a shortage after about one coda length, when the other coda is ending. That matches the #465 shortage after ends. The fastest bin is not smaller than the others. A reaction to a heard first click predicts a delayed rise, so this pattern does not show one.
+
+## Independent check
+
+A separate agent received only the frozen plan and wrote [`wearer_join_check.py`](../../experiments/wearer_join_check.py) without reading the scorer. It uses the same model, objective, penalty, covariates, rotation seed and draw order, but its own parser, brute-force risk sets and loops. The checker and the scorer agree on every printed number:
+
+- the candidate reconciliation;
+- the 363 duplicate exclusions and 5 flag censorings;
+- all events, O, E_own and E_rot, including the per-date and per-tag tables;
+- all nine coefficients, which match to 10 decimals;
+- held-out gains to 8 decimals;
+- the jackknife, power, the dominant-date refit and the rotation p;
+- all four sensitivity analyses;
+- the verdict.
+
+The two per-interval tables agree on all 1,002 intervals (origin line, E, follow-up length, event). There are two differences, and neither changes a case:
+
+- The checker counts 455 flagged rows, the scorer 457. The two extra rows are sw119a line 3513 (wearer) and sw119b line 3608. Their four gaps agree within 2 ms. Line 3608 also carries a stray `6.95` in its `ICI40` column, beyond its five clicks. The scorer compares only the coda's own gaps; the checker compares all 40 columns. Neither row touches a retained interval.
+- For censored intervals, the checker's target column gives the next wearer row, while the scorer writes `None`.
+
+This is a calculation check on the same data, not a replication.
+
+## What this does and does not show
+
+- **Consistent with** two-way overlap. Each whale starts into a coda that has just begun more often than its own rhythm and the surrounding activity predict. It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s, faster than a reply to a heard click.
+- **Strongest limitation: annotation coverage of other voices.**
+  - Non-wearer codas are partly annotated.
+  - Annotators may mark other voices more completely near the wearer's own codas, which could raise O.
+  - Overlapping trains may be split or assigned differently.
+  - The shared-click screen and the pulse-interval split reduce, but do not exclude, these explanations.
+- **What enters at time t:** the cue uses only the first click of the other coda, which has arrived by t. None of that coda's later clicks, its click count or its end is used. The self-tests check that changing clicks after t leaves every covariate unchanged. All other covariates use only codas that have ended by t. One exception: a flag is decided from a row's full gaps. Censoring at a flagged row's start therefore uses that row's later clicks. It affects 5 of 1,002 intervals.
+- **Shared triggers:** both whales could start in response to a third sound or event that the model does not see.
+- **Reused recordings:** the same DSWP tags were used by #104, #465, #548 and many others. This is exploratory, not a replication. Several whales were tagged more than once.
+
+## Next decisive test
+
+- Freeze this model and the #548 model together on recordings not used before, with complete annotation of non-wearer codas checked from audio.
+- On localized pairs, separate onsets the wearer could already have heard from those it could not. A reaction predicts an excess only for heard onsets. Shared anticipation predicts both.

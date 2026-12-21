@@ -4229,3 +4229,74 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Wearer joining beyond its own cycle
+
+[T-PRNUM](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).
+
+```sh
+python3 -I experiments/wearer_join.py --test                       # synthetic self-tests, about 2 min
+python3 -I experiments/wearer_join.py "$D" --procs 2 --cases scorer.tsv   # primary, 499 rotations
+python3 -I experiments/wearer_join.py "$D" --posthoc               # post hoc onset-age table
+python3 -I experiments/wearer_join_check.py "$D" --procs 3 --cases check.tsv  # independent check
+```
+
+The primary run takes about 1,000 CPU seconds for the rotations. Expected output, primary:
+
+- Tag dates come from S01. sw115b is 2016-04-24, sw133b is 2016-05-12 and sw134a is 2016-05-13.
+- `duplicate-flagged rows: 457 (wearer 281)`.
+- Candidate wearer rows 1,580 = focal unknown 157 + unknown end 2 + duplicate flag 363 + own overlap 0 + origin blocked 6 + no follow-up 50 + retained 1,002.
+- The duplicate rule excludes 363 intervals and censors 5 retained ones. Without it, 1,342 would be retained.
+- 959 events, 43 censored.
+- Dominant tag sw061b: 378 of 959 events, 135 of 262 cue events.
+- Full β (z_on, z_end, a, b, w) = 0.931412, −0.264517, −0.215795, 0.322005, −0.236867. HR cue 2.5381.
+- Base β = −0.270359, 0.055060, 0.128621, −0.213043.
+- Held-out gain 0.06543156 nats per event. The only negative scored date is 2014-04-24 (−0.07152424).
+- Jackknife SE 0.062694, HR 95% CI 2.2446 to 2.8699. Power at HR 2.0: 1.000.
+- Without 2015-03-02: β 0.926212 (HR 2.5249).
+- Rotations 499: E_rot 153.1002, rotated β median 0.075940, mean 0.071621. p_upper 0.0020, p_lower 1.0000.
+- O 262, E_own 135.9031 (1.9278), O/E_rot 1.7113. `VERDICT: supported`.
+- Sensitivity:
+  - Cue first click 0.2–1 s old: HR 2.2144 (O 183, E_own 99.2112).
+  - Without sw061b: HR 2.5249 (O 127, E_own 67.3105).
+  - Shared-click screen, 154 rows dropped: HR 1.9879 (O 211, E_own 126.2348).
+  - Pulse-interval split, other rows like 862, unlike 1,487, unknown 4: HR like 2.7410 (O 108, E_own 48.2504), HR unlike/unknown 2.1350 (O 160, E_own 90.5714).
+
+Per tag (intervals, events, O, E_own):
+
+| Tag | Values |
+| --- | --- |
+| sw061b | 393, 378, 135, 68.5926 |
+| sw078a | 42, 41, 9, 7.3188 |
+| sw078b | 7, 7, 0, 0 |
+| sw078c | 12, 12, 2, 0.4687 |
+| sw085a | 189, 184, 36, 19.4303 |
+| sw090a | 47, 47, 7, 4.7486 |
+| sw090b | 13, 12, 2, 2.0899 |
+| sw091a | 18, 17, 10, 3.9161 |
+| sw091b | 5, 4, 1, 1.3667 |
+| sw097a | 15, 13, 7, 3.3753 |
+| sw100a | 22, 20, 2, 0.7505 |
+| sw100b | 49, 47, 14, 5.8197 |
+| sw103a | 42, 40, 10, 4.1824 |
+| sw106a | 46, 44, 6, 3.1769 |
+| sw106b | 31, 29, 8, 2.6890 |
+| sw114b | 24, 23, 0, 1.2365 |
+| sw115b | 7, 6, 1, 0.6429 |
+| sw119a | 4, 2, 0, 0 |
+| sw133a | 19, 18, 5, 2.4981 |
+| sw134a | 17, 15, 7, 3.6003 |
+
+Per-date values are on the [result page](../theories/current/wearer-join.md#by-date-intervals-events-o-e_own).
+
+`--posthoc` (added after scoring) gives O / E_own by the age of the other coda's first click:
+
+| Age | O | E_own |
+| --- | ---: | ---: |
+| [0, 0.2) s | 82 | 38.4666 |
+| [0.2, 0.5) s | 81 | 44.6615 |
+| [0.5, 1) s | 106 | 56.3622 |
+| [1, 2) s | 69 | 80.6356 |
+| [2, 3) s | 61 | 89.4743 |
+
+The checker prints the same numbers (coefficients to 10 decimals). It counts 455 flagged rows (wearer 280) instead of 457, because it also compares the padding columns beyond a coda's own gaps (sw119b line 3608 has a stray `ICI40`). Every case and score is unchanged. Its `--rotations 0` run prints `p unknown` and `VERDICT: inconclusive`. No manual steps.
