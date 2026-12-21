@@ -49,3 +49,17 @@ are separate from Norway but already studied for other questions.
    only on the original early Norway sample. No pooling with the Norwegian
    test, retuning, independent-minute inference or biological verdict from
    figures. If a direction or period has no contrasts, retain that failure.
+
+## Extension after the pressure census
+
+The nominal grid gave 147 possible decisions and 33 retreats. Only 37/147
+fall between anchors. The click table yielded no five-gap runs below 50 ms.
+Before looking at intermediate pressure samples, repeat the earlier
+[Norwegian 3 m in 15 s check](buzz-vertical-retreat-audit.md) on these
+same decisions. This is an exploratory coverage diagnostic. Has B already
+moved outward just before the forecast? Report the same movement in the
+15 s ending at cue **start** (120 s earlier) separately. Sign both with
+the original side. Give counts for both outcomes by date, remaining
+support, all 180 grids, sensitivity at 5 m and with the interval ending
+3 s earlier to avoid sharing a sample with the outcome. Use the same
+unmodified pressure series. No acoustic inference or additional forecast.
