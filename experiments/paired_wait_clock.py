@@ -37,7 +37,7 @@ def fits(days, affected):
     return dict(mean=mean, days=scores)
 
 
-def run(root, grid):
+def run(root, mode):
     calls = base["annotations"](root)
     known = {c.line:c for group in calls.values() for c in group}
     days, halves = {}, set()
@@ -51,8 +51,17 @@ def run(root, grid):
     assert len(halves) == 78
     assert sum(map(len, days.values())) == 4844
     reference = days[april]
-    for x in [None, *(range(1128) if grid else (0, 281, 563, 845, 1127))]:
-        delta = {A:0, B:0} if x is None else {A:x, B:x-1127}
+    if mode == "omit":
+        del days[april]
+        left = fits(days, set())
+        right = fits(days, halves)
+        assert abs(left["mean"]["cross"] + .110228) < 5e-7
+        yield dict(unit=left, half=right)
+        return
+    gap = 1123 if mode == "alternate" else 1127
+    samples = (0, 281, 563, 845, 1127) if mode == "check" else range(gap+1)
+    for x in [None, *samples]:
+        delta = {A:0, B:0} if x is None else {A:x, B:x-gap}
         days[april] = [shift(row, known, levels, delta) for row in reference]
         if x is None:
             assert days[april] == reference
@@ -66,7 +75,7 @@ def run(root, grid):
 
 
 if __name__ == "__main__":
-    if not __debug__ or len(sys.argv) != 3 or sys.argv[2] not in ("check", "grid"):
-        raise SystemExit("Require assertions and DATA check|grid")
-    for result in run(Path(sys.argv[1]), sys.argv[2] == "grid"):
+    if not __debug__ or len(sys.argv) != 3 or sys.argv[2] not in ("check", "grid", "alternate", "omit"):
+        raise SystemExit("Require assertions and DATA check|grid|alternate|omit")
+    for result in run(Path(sys.argv[1]), sys.argv[2]):
         print(json.dumps(result, allow_nan=False), flush=True)
