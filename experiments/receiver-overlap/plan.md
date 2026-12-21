@@ -188,3 +188,36 @@ Neither archive supplies a qualifying natural test. Preserve that limit.
    For S19A check whether the zero count survives relaxing the timing
    screen to three clicks with no uniqueness or clock gate. This is
    coverage only. No new claim on the same recordings.
+
+## Multi-date transfer before looking at Norway outcomes
+
+After seeing the Dominica scores and #29's pulse and forecast counts,
+check all 16 paired minutes from six dates in the [S09 manifest](../array-pace.sha256).
+WhaleSonic reports sperm whale activity, with other species possible.
+These are array detections, not verified codas. The earlier team used
+these minutes to forecast pace. We have not matched them for overlap or
+examined pulse intervals. Retain the same natural coverage and failure
+rules. Do not pool archives. Count every unavailable recording.
+
+Use the four-sensor direction method from [#29](../../theories/current/array-pace.md).
+On both buoys use 30-sample RMS in the 3–20 kHz band on Tetra-A, 3.5
+times the preceding half-second median, three other channels matching
+within 32 samples over 2.4 ms with correlation ≥.60 and centered delay
+norm 16–22 samples. Change the peak exclusion radius to 2 ms to retain
+the close window. Merge within 40 ms on directions within four centered
+samples, earliest first. Use directions and times alone to link across
+buoys, independently of the pulse outcome.
+
+For each possible link ≤850 ms apart, require ≥3 *other* matched events
+in the same direction (within four samples on each buoy) within ±3 s,
+excluding ±40 ms, with relative offsets within 4 ms of this link.
+Require reciprocal uniqueness. Check a decoy with support displaced
+by +50 ms. Seek two linked events meeting the original timing contrast
+and separated by ≥10 centered direction samples on both buoys. All
+other detected arrivals on the far side must be ≥30 ms from each.
+Use the earlier close event as target, first eligible pair in close
+time order for any reused event. Score the same ±12 and ±6 ms impulse
+estimators at Tetra-A peaks (largest magnitude within ±0.5 ms using
+the zero-phase scoring filter). Also report the count relaxing to two
+supporting events. These settings are retrospective and do not resolve
+echoes. Keep the primary results even if transfer has zero cases.
