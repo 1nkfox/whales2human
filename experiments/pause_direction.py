@@ -117,7 +117,7 @@ class Trial:
     r: Mark
     history: tuple
     sign: int
-    intervening: bool
+    intervening: tuple
 
     @property
     def wait(self):
@@ -194,7 +194,8 @@ def select(marks, allow_tiny=False):
                 else:
                     a, b = n.gaps[0], n.gaps[-1]
                     rows.append(Trial(w, n, r, history(seq[:i], w, n),
-                                      int(b > a)-int(b < a), j > i+1))
+                                      int(b > a)-int(b < a),
+                                      tuple(q.row for q in seq[i+1:j])))
     assert len({s.r for s in rows}) == len(rows)
     if not allow_tiny:
         print('complete N after gap guards', len(eligible), 'exact mixed keys',
@@ -261,10 +262,14 @@ def bounds(rows, details):
     for diff, a, b, p, m in candidates(rows):
         close = diff <= D('.5')
         clean = p.n.t >= p.w.end and m.n.t >= m.w.end
-        for kind, include in enumerate((close, clean and close, clean)):
+        direct = clean and close and not p.intervening and not m.intervening
+        if details and clean and close:
+            print('separated', p.key, m.key, 'intervening rows',
+                  p.intervening, m.intervening, 'R rows', p.r.row, m.r.row)
+        for kind, include in enumerate((close, clean and close, clean, direct)):
             if include:
                 graphs[kind, p.n.day].append((a, b))
-    for k, label in enumerate(['original', 'separated', 'separated-no-elapsed']):
+    for k, label in enumerate(['original', 'separated', 'separated-no-elapsed', 'direct-only']):
         total = links = 0
         by_day = {}
         for day in sorted({s.n.day for s in rows}):
