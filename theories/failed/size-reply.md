@@ -220,7 +220,7 @@ another non-wearer start within 3 s after 10/41 larger-caller cues and
   caller. The table cannot separate interleaved callers from off-axis
   distortion of a single caller's IPI. It therefore cannot show that a
   non-wearer's class is stable from one coda to the next.
-- **Table errors (added by [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)).**
+- **Table errors (added by [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)).**
   A blind check against tag audio found about 22.5 % of S19A pulse
   intervals of other whales' codas wrong, measured on sw061b, often by
   half ([audit](../current/audio-ipi.md)). Re-running this scorer with

@@ -1,6 +1,6 @@
 # Can the published pulse intervals of other whales' codas be trusted?
 
-[NEW] · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · audit of reused recordings and tables
+[T-748] · [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) · @egbred · 2026-12-21 · audit of reused recordings and tables
 
 Detail page of the [tag audio audit](caller-audio.md), which also checks
 the caller labels. This page holds the IPI estimator, the blind
@@ -129,7 +129,7 @@ view is off by more than 25 % on only 2/68 and 4/48.
 
 | Finding | Published | Under the error profile | Reading |
 | --- | --- | --- | --- |
-| [Pair voice](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | near view only 41/55, 13/13 (42/55 in floating point; one view sits exactly at the midpoint); far view only 33/55, 13/13, mixed (38/55 if the five midpoint views count); consistent links only 34/47; random far-view errors: two voices in 165/200 draws at 22.5 %, 117/200 at 31.6 % (first-sample rate) | sensitive by the frozen rule (35/200 draws change; far view alone mixed); near view alone keeps two voices |
+| [Pair voice](https://github.com/DenisSergeevitch/whales2human/pull/747), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | near view only 41/55, 13/13 (42/55 in floating point; one view sits exactly at the midpoint); far view only 33/55, 13/13, mixed (38/55 if the five midpoint views count); consistent links only 34/47; random far-view errors: two voices in 165/200 draws at 22.5 %, 117/200 at 31.6 % (first-sample rate) | sensitive by the frozen rule (35/200 draws change; far view alone mixed); near view alone keeps two voices |
 | Pair voice, 1 Apr 2015, 091a/b | two voices; 24/24, 19/24 | near only 24/24, 24/24; far only at the 2/3 bar (16/24); random errors two voices 165/200, 88/200 | sensitive by the frozen rule (35/200 draws change); near view alone keeps two voices; far view only at the 2/3 bar |
 | [Alternating voices](alternating-voices.md) | A-B-A-B 17/75, alternatives 0 | A-B-A-B median 10/75, alternatives 0 in every draw | grouping verdict holds |
 | Alternating voices, "36 disagreed within a role" | 36/75 | if every window were truly consistent, about 32 of 75 would still contain a wrong non-wearer value | not evidence against the roles |

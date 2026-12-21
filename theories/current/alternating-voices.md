@@ -2,7 +2,7 @@
 
 **In 17 of 75 comparable sequences the pulse intervals supported A-B-A-B. Neither other pairing passed in any of the 75.** In 36 sequences a repeated role had widely different pulse intervals. In 22 more the pattern was unresolved. The comparison favors the recorded grouping, but individual identities remain open.
 
-**Table errors (added by [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)).** A blind check against tag audio found about 22.5 % of S19A pulse intervals of other whales' codas wrong, measured on sw061b ([audit](audio-ipi.md)). At that rate about 32 of these 75 windows would contain at least one wrong value even if every role were consistent, so most of the 36 disagreements could come from table errors alone and are not evidence against the grouping. With values perturbed by that error profile, A-B-A-B keeps a median of 10 of 75 and neither other pairing passes in any draw.
+**Table errors (added by [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)).** A blind check against tag audio found about 22.5 % of S19A pulse intervals of other whales' codas wrong, measured on sw061b ([audit](audio-ipi.md)). At that rate about 32 of these 75 windows would contain at least one wrong value even if every role were consistent, so most of the 36 disagreements could come from table errors alone and are not evidence against the grouping. With values perturbed by that error profile, A-B-A-B keeps a median of 10 of 75 and neither other pairing passes in any draw.
 
 ## What the microphone can tell us
 

@@ -1,6 +1,6 @@
 # Checked against tag audio, how reliable are the caller labels and the published pulse intervals?
 
-[NEW] · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · audit of reused recordings and tables
+[T-748] · [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) · @egbred · 2026-12-21 · audit of reused recordings and tables
 
 Many listener and attribution tests here take two things from the
 tables as given: which coda the tag wearer made (the focal or role-1
@@ -221,7 +221,7 @@ IPIs perturbed with the measured error profile
 - **Non-wearer table IPIs are not a voice on their own.** Expect about one
   in five S19A values to be wrong, often by half. Keep a value only where
   two receivers agree, or where it is the wearer's own view.
-- **Pair voice ([#PR-T297](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297)).**
+- **Pair voice ([#747](https://github.com/DenisSergeevitch/whales2human/pull/747)).**
   By this audit's frozen rule both two-voice verdicts are sensitive: they
   change in 35 of 200 draws on each day (17.5 %, above the 10 % bar), and
   on 31 March the far view alone reads mixed (33/55). Using only each

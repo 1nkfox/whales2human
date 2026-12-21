@@ -4337,7 +4337,7 @@ python3 -I experiments/audio_ipi_check.py "$O" "$Q"
 python3 -I experiments/audio_ipi_bound_t176.py --s01 "$D/S01/sperm-whale-dialogues.csv" \
   --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 python3 -I experiments/audio_ipi_bound_t403.py --data "$D"
-python3 -I experiments/audio_ipi_bound_t297.py --code <main or #PR-T297 checkout>/experiments --data "$D"
+python3 -I experiments/audio_ipi_bound_t297.py --code <main or #747 checkout>/experiments --data "$D"
 ```
 
 Expect, from the self-test: clean confident codas at SNR ≥ 15 dB
@@ -4365,7 +4365,7 @@ unchanged. At rate 0.225 they print: A-B-A-B supported median `10` of
 75 with both alternatives `0`; larger-group difference median `-0.115`;
 pair-voice two voices in `165/200` draws for 090a/b and 091a/b. The
 pair-voice bound needs `--code` pointing at the `experiments/` of
-[#PR-T297](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297)
+[#747](https://github.com/DenisSergeevitch/whales2human/pull/747)
 (or of main once it is merged); at its final head it reproduces `165/200`
 on both days. For 31 March it prints 42/55 (near view only) and 38/55
 (far view only), because its floating-point comparison counts views
