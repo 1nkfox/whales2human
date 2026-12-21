@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import fmean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from join_pulse import DEV, LATER, MS, S, blocks, extreme, inventory, read, score
+from join_pulse import DEV, LATER, MS, S, assignments, blocks, extreme, inventory, read, score
 
 
 def counterparts(matches):
@@ -201,6 +201,38 @@ def inspect_example(rows, linked):
               min(abs(old-cue), abs(new-cue)) > 12)
 
 
+def rescue(tags, relaxed):
+    """Development only. Maximize mean gain for each exact number of changed marks."""
+    for earlier in (False, True):
+        best = {0: (0., [])}
+        for tag in DEV:
+            marks = [t for c in tags[tag] if c.focal == "1.0" for t in c.clicks]
+            groups = [(v, a) for _, _, a, vs in blocks(tags[tag], relaxed, Counter()) for v in vs]
+            weight = 1 / (len(DEV) * sum(len(v) for v, _ in groups))
+            for group, starts in groups:
+                allowed = {p.line for p in group if not earlier or
+                           any(0 < p.origin+p.first-t <= 30*MS for t in marks)}
+                update = {}
+                for moved in assignments(group, 30):
+                    if not moved <= allowed:
+                        continue
+                    gain = score(group, starts, moved)*weight
+                    for n, (g, ids) in best.items():
+                        k = n + len(moved)
+                        if k not in update or g+gain > update[k][0]:
+                            update[k] = g+gain, ids+sorted(moved)
+                best = update
+        print("30 ms", "earlier A only" if earlier else "either side",
+              "eligible", max(best), "all moved", round(best[max(best)][0], 8),
+              "ceiling", round(max(best.values())[0], 8))
+        k = min((k for k in best if best[k][0] >= .005), default=None)
+        if k is None:
+            print("Target unreachable")
+        else:
+            print("Minimum moves", k, "previous best", round(best[k-1][0], 8),
+                  "gain", round(best[k][0], 8), "lines", best[k][1])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -222,6 +254,7 @@ def main():
         print("Panel", panel)
         report(panel, tags, unsafe, linked, own, args.cases)
     inspect_example(rows, linked)
+    rescue(tags, unsafe - linked.keys())
 
 
 if __name__ == "__main__":
