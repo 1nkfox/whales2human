@@ -4255,3 +4255,12 @@ give cutoff, S19A row, A and B tags, original zero-based B sample,
 match count, offset in seconds, sample shift and strict rescreen result.
 Loss lines give comparison, row and both squared errors (baseline then
 category). Omit --rows for summaries. No manual scoring.
+
+Append `--review` for post-review diagnostics. Expect 66 crossings
+versus 68.1 under uniform phase, maximum shift 89.8 ms and +5.65 ppm
+on March 31. With NumPy default_rng(596), retain the observed number
+per date without replacement on the full clock for 999 refits. Then
+run 999 permutations within date and exact guy_coda_type for 178 rows
+and another 999 for 139, sharing each shuffle across clocks. Refit all
+held-date models each time. Expect 145 and 224 savings at least as
+large as observed on 178 rows, 229 and 257 on 139 (full then earlier).
