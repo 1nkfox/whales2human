@@ -118,3 +118,17 @@ the true loss, leaving singletons fixed. Positive difference favors
 the real pairing. This check need not preserve the relation between the
 correction and the individual opening. It cannot rescue the prediction.
 Apply once alongside the unchanged forecast on the later panel.
+
+## After the later score
+
+The locked replay `cd1fb166` gave .91782118 → .95522486 on 68
+later cases over five dates (−4.075%, one win, best nonnegative weight
+zero). Mean displaced loss was .62378064 early and .93781016 later.
+Retire the forecast. No decision threshold or fitting change.
+
+Only three cases supply two fifths of the later date weight. As a
+post hoc influence check, tabulate the same predictions with equal
+weight per case and after removing **both** dates with at most two cases
+in the later panel. Report the corresponding best possible gains too.
+Inspect pitch during follow-up for unstable roll readings. This is
+an outcome audit, never a selection rule for a live forecast.
