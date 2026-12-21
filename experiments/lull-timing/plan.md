@@ -151,3 +151,22 @@ against .47445 mirrored, missing .55. Retire the secondary prediction.
 No change to either test. A separate clock walk, explicit matrices and
 augmented least squares reproduced all 278 primary rows and both net
 votes per aligned row. Freeze both programs for the later replay.
+
+## After the single later score
+
+At [c03e8d2](https://github.com/Waland2/whales2human/commit/c03e8d2d00066256c2d4bb469286bdf8f7bc4b17),
+128 later cases saved .002199, above .002. The earlier-movement
+model alone did better, 697/999 rotations matched or beat this
+saving, and the one case on 103a changed the sign. **Unresolved**
+by the original rule. The 126 onset-aligned cases scored .52862
+versus .59387 beforehand. This secondary prediction failed again.
+Both primary and aligned net calculations matched the independent
+check. The six later dates are spent.
+
+Post hoc, use the saved decisions to separate the exact average gain
+under rotations from the part that needs timing within a recording.
+Show how changing either step size affects that difference and bound
+the best gain on dates containing both timings, with fits held fixed.
+Check equal call weights and leave out each later line in turn. Inspect
+the single 103a case relative to the grid and the neighbouring marks.
+Do not replace the primary score. No further decision rules.
