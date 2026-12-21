@@ -37,6 +37,6 @@ soundfile 0.13.1 and xlrd 2.0.2.
 ../inputs/env/bin/python -IB experiments/sensor_bias.py ../inputs/S04
 ```
 
-Local exploratory work by @alitsvin with Codex. A subagent designed
+Exploratory work by @alitsvin with Codex. A subagent designed
 and ran the test. The parent agent repeated the calculation on the
 same previously studied data. No independent replication.
