@@ -6,6 +6,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from decimal import Decimal
 from itertools import accumulate, product
+from math import prod
 from pathlib import Path
 from statistics import fmean
 from typing import NamedTuple
@@ -172,7 +173,9 @@ def errors(obs, split, omit=None):
         if w == omit:
             continue
         delta = -.1 if w == "Allan" else .1
-        forecasts = h, h + delta*split, h + .1*split, h + delta, last, h - delta*split
+        persist = .1 if last else -.1
+        forecasts = (h, h + delta*split, h + .1*split, h + delta, last, h - delta*split,
+                     h + persist, h + persist*split)
         by_sex[w == "Allan"].append(tuple((p-y)**2 for p in forecasts))
     group_means = [tuple(map(fmean, zip(*rows))) for rows in by_sex.values()]
     return tuple(map(fmean, zip(*group_means)))
@@ -204,17 +207,37 @@ def summary(label, cases, details=False):
                       f"{(h-y)**2:.10f} {(p-y)**2:.10f}")
     print(label, "times, rows, split, whale-times", len(cases), len({c.cue.line for c in cases}),
           len(changed), sum(len(c.obs.whales) for c in cases))
-    print("H sex all-up always-sex last reverse", *(f"{fmean(v):.7f}" for v in zip(*scores)))
+    print("H sex all-up always-sex last reverse persist persist-split",
+          *(f"{fmean(v):.7f}" for v in zip(*scores)))
     print("better worse tie", sum(v > 1e-12 for v in changed), sum(v < -1e-12 for v in changed),
           len(scores) - sum(abs(v) > 1e-12 for v in changed),
           "gain, bounds", *(f"{v:.7f}" for v in (fmean(map(gain, scores)), *map(fmean, zip(*bounds)))))
+    print("better/worse for every omission", sum(a>1e-12 for a,b in bounds),
+          sum(b < -1e-12 for a,b in bounds))
+
+
+def rotate(cases, condition):
+    groups = defaultdict(list)
+    for z, k, c in cases:
+        groups[k, z.whales["Allan"][:2] if condition else ()].append(
+            (c.split, gain(errors(z, True))))
+    rotations = []
+    for rows in groups.values():
+        split, gains = zip(*rows)
+        rotations.append([sum(g for flag, g in zip(split[i:]+split[:i], gains) if flag)
+                          for i in range(len(rows))])
+    actual = sum(r[0] for r in rotations)
+    tail = sum(sum(x) >= actual-1e-12 for x in product(*rotations))
+    print("state-conditioned" if condition else "within file", "rotations at least as good",
+          tail, "/", prod(map(len, rotations)))
 
 
 def diagnostics(cases, video):
-    by_file, by_whale = defaultdict(list), defaultdict(list)
+    by_whale, states = defaultdict(list), Counter()
     flags, residuals = [], []
+    equal_times, pooled = [], []
     for z, k, c in cases:
-        by_file[k].append((c.split, gain(errors(z, True))))
+        per_time = []
         before = [min(video, key=lambda v: abs(v-t)) for t in (z.t-143, z.t-138)]
         ok = (abs(before[0]-z.t+143) <= 1 and abs(before[1]-z.t+138) <= 1
               and before[1] < c.first/NS - 60)
@@ -223,6 +246,10 @@ def diagnostics(cases, video):
             sign = -1 if w == "Allan" else 1
             delta = sign*.1*c.split
             scores = (c.split, y, (h-y)**2, (h+delta-y)**2)
+            per_time.append(scores[2:])
+            if c.split:
+                states[w == "Allan", last, y] += 1
+                states["changed decision"] += ((h >= .5) != (h+delta >= .5))
             by_whale[w].append(scores)
             for name, keep in [("new", last == 0), ("stable", e == last),
                                ("pre-stable", ok and None not in old and old[0] == old[1]),
@@ -236,6 +263,11 @@ def diagnostics(cases, video):
             female = fmean(y-h for w, (_, _, y, h) in z.whales.items() if w != "Allan")
             residuals.append((female - (male[2] - male[3]))/2)
         flags.append(gain(errors(z, c.split)))
+        equal_times.append(tuple(map(fmean, zip(*per_time))))
+        pooled.extend(per_time)
+    for label, pairs in [("equal per time", equal_times), ("pooled", pooled)]:
+        print(label, "H sex", *map(fmean, zip(*pairs)))
+    print("after split (male, last, actual)", dict(states))
     print("pooled subsets: n, split, contacts, H, sex, better, worse")
     for name, rows in by_whale.items():
         split, y, h, sex = zip(*rows)
@@ -244,19 +276,14 @@ def diagnostics(cases, video):
     # Average saving over split cases is 2 * delta * mean signed residual - delta**2.
     best = max(0, min(.15, fmean(residuals))) if residuals else 0
     print("optimal adjustment, saving", best, sum(2*best*r-best**2 for r in residuals)/len(cases))
-    for k in by_file:
+    for k in sorted({x.file for x in cases}):
         summary(str(k), [x for x in cases if x.file == k])
     for m in sorted({x.obs.t//60 for x in cases}):
         keep = [g for x, g in zip(cases, flags) if x.obs.t//60 != m]
         if keep:
             print("omit minute", m, "gain", round(fmean(keep), 7))
-    rotations = []
-    for rows in by_file.values():
-        split, gains = zip(*rows)
-        rotations.append([sum(g for flag, g in zip(split[i:]+split[:i], gains) if flag)
-                          for i in range(len(rows))])
-    null = [sum(v) for v in product(*rotations)]
-    print("rotations at least as good", sum(x >= sum(flags)-1e-12 for x in null), "/", len(null))
+    rotate(cases, False)
+    rotate(cases, True)
     # Swap the male label with one female, only where both are observed.
     for w in KNOWN:
         if w == "Allan":
@@ -282,18 +309,32 @@ def clock(trials, rec, delay=65):
             edges.extend(right-c.fifth-d for c in cues for d in (0, 5*NS))
             limits.update(v for v in edges if abs(v) < 60*NS)
     edges = sorted(limits)
-    shifts = edges + [(a+b)/2 for a, b in zip(edges, edges[1:])]
-    values = {z.t: gain(errors(z, True)) for z in trials}
-    gains = []
-    for shift in shifts:
+    shifts = [(x, 0) for x in edges] + [((a+b)/2, b-a) for a, b in zip(edges, edges[1:])]
+    values = {}
+    for z in trials:
+        base = gain(errors(z, True))
+        drops = [gain(errors(z, True, w)) for w in z.whales]
+        female = gain(errors(z, True, "Allan"))
+        values[z.t] = base, female, 2*base-female, min([base, *drops])
+    gains, passed, lengths = [], Counter(), Counter()
+    for shift, length in shifts:
         sample = match(trials, rec, delay, shift)
         split = [values[z.t] for z, _, c in sample if c.split]
         n = len(sample)
         if n >= 12 and 5 <= len(split) <= n-5:
-            gains.append((sum(split)/n, n, shift/NS))
+            total, female, male, worst = [sum(v)/n for v in zip(*split)]
+            gains.append((total, n, shift/NS))
+            for test, ok in [("positive", total > 1e-12), ("target", total >= .005-1e-12),
+                             ("target+both", total >= .005-1e-12 and min(female, male)>1e-12),
+                             ("target+both+caller", total >= .005-1e-12
+                              and min(female, male, worst)>1e-12)]:
+                passed[test] += ok
+                lengths[test] += ok*length
     print("clock", delay, "supported/total", len(gains), len(shifts))
     if gains:
         print("gain n shift min/max", min(gains), max(gains))
+        print("checks and seconds", [(name, passed[name], length/NS)
+                                     for name, length in lengths.items()])
 
 
 def main():
