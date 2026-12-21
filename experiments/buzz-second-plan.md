@@ -82,3 +82,10 @@ with each ±5 s shift of btab starts relative to mtab separately,
 refitting on matching 2005 settings. Report retained pairs and rows.
 Check the primary join and scores independently. Replay with
 `python3 -IB experiments/buzz_second.py S148M.Rd S101B.zip --details`.
+
+Implementation note before scoring (21 December). Boundaries mean
+the scheduled 60 s grid. A missing scheduled boundary disqualifies
+the trial. Never carry a stale last row forward after A stops.
+Use whole deployment groups including 199 across midnight. Both
+start and end of a B opportunity must be present. The denominators
+begin at all B rows, including the last, to expose missing follow-up.
