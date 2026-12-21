@@ -276,6 +276,12 @@ and seven sole errors on 13 outsiders. See the [extraction checks](../../experim
 The two populations have different methods, horizons and sampling.
 The scores are exploratory and should stay separate.
 
+A [separate turn test](unfamiliar.md#who-started-the-next-coda)
+uses the pulse estimates from another tag and keeps the reference
+list strictly earlier. All six correct pulse matches concerned
+one pair on one date. We still need independent assignments of
+returning and missing names on the same receiver.
+
 **Next decisive test.** Freeze a roster before a new encounter,
 using exact recording times, recent independent photographs and
 positions on synchronized receivers. Include similar-sized

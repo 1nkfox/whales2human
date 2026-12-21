@@ -17,6 +17,11 @@ earlier profiles also accepted a wrong name.
 right on 17 of 20 New Zealand returns. Only eight were unique
 matches, and six other whales each got a single wrong name.
 
+In a [separate test on 60 incoming calls](unfamiliar.md) a second
+tag let us check the apparent caller. All nine pulse matches
+preceding a wearer turn pointed to the wrong name. Removing the
+real name preserved the improvement in forecast error.
+
 T-785 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785)
 · @Waland2 with OpenAI Codex · exploratory reanalysis ·
 [Plan and decisions](../../experiments/duet-plan.md) ·
@@ -145,6 +150,12 @@ groups the supplied count forced abstention. With equal recording
 weights within date, then equal dates, duration scored **28.3%
 vs 29.9% uniform**, well below 75%. Spacing scored 44.0% (11/27).
 [Every assignment and baseline can be replayed](../../experiments/README.md#recordings-within-30-days).
+
+Here “unavailable” applies to the **1+1+3** reference list.
+[Checking every coda type](unfamiliar.md#does-an-unfamiliar-rhythm-mean-the-caller-is-missing)
+showed that six of the seven groups had another type on file
+one or ten days earlier. Only one lacked a recent label across
+all types. The type-specific assignments above are unchanged.
 
 Letting each group take a name independently gives spacing 16/27
 (60.4% with date weights), duration 11/27 (36.6%). Uniform gives
