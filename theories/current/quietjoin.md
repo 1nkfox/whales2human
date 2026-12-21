@@ -899,3 +899,76 @@ arrivals, overlapping sounds or varying placement could defeat this
 test. We cannot certify the older signals either. Keep the earlier
 March placements unverified, seek original synchronized sw090a and
 sw090b channels and do not change any caller or encounter count.
+
+## Which clips share a recording?
+
+**Clip 493 starts 0.960167 s after the start of 481 on their shared
+waveform. This gives a relative clock only.** The [plan](https://github.com/weals-theater/whales2human/commit/0887cf9546e62d444b55682af698021fd197d606)
+tested whether the ends of two known links contradicted the proposed
+[2010 sequence](#a-sequence-from-february-2010). The links themselves
+were already known.
+
+In [Paradise et al. S07](../../SOURCES.md#s07-wham-clips) both
+pairs share a single exact overlap of at least 50 ms. Every sample
+on both channels agrees. The signed offset is the second start
+minus the first, at 48,000 stereo frames per second.
+
+| First / second | Offset in frames | Shared frames | Shared seconds |
+|---|---:|---:|---:|
+| 481 / 493 | +46,088 | 62,292 | 1.297750 |
+| 476 / 491 | −64,368 | 31,906 | .664708 |
+
+Clip 491 starts **before** 476. Treating the file numbers as
+chronological would therefore be unsafe. Clip 494 has no such
+overlap in the other 845 files with the same rate and channel
+count. This test can miss edited copies, isolated calls and gaps
+between cuts from the same stream.
+
+### What do the catalogue entries predict?
+
+Keep [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues)
+number equal to file number plus 824 and predict one second plus
+the listed duration. All 12 additional files 476–487 pass the
+two-frame tolerance. File 481 has the largest absolute error,
++0.8 frame. File 476 is short by 0.4 frame. Together with the
+earlier twelve, the block 476–499 corresponds in **length** to
+entries 1300–1323, all dated 12 February 2010.
+
+Now use [Vachon et al. S28V](../../SOURCES.md#s28v-caribbean-repertoires)
+FULL, which has 220 entries across seven REC labels on that date.
+Require equal dates, equal click counts and agreement at every gap
+within 150 µs. Each proposed S01 entry maps to one row in FULL,
+lines 4819–4842 in order. This also holds at 1 ms. Both shared
+pairs pass the planned agreement rule. All 24 carry the label
+`DOM20100212_0010and011combined_processed441-PIN-TWE-FIN-TT`.
+
+**Every one of the 276 possible pairs passes that same label
+check.** It cannot distinguish the two real overlaps from any
+other pairing in this block. The label itself suggests combined
+material. We have no documented conversion from its name to a
+timing correction and used the WAV sample rate throughout.
+
+### How specific are the March labels?
+
+On 31 March 2015 FULL has 646 entries across 45 labels. The
+same two gap tolerances give the same results for each proposal.
+
+| File | Proposed S01 number | FULL lines | REC |
+|---|---:|---|---|
+| 493 | 7107 | 9210, 9482 | `sw090a004_29065`, `sw090b004_27614` |
+| 494 | 7263 | 9351 | `sw090b001_3663` |
+
+The first join is ambiguous. Those two labels already occur on
+opposite tags in the [March overlap search](#could-wham-locate-the-march-overlaps).
+The second join is unique at this tolerance but lacks a shared
+waveform partner. The workbook supplies labels for proposed codas,
+without a key tying any numbered WAV to a tag. Several catalogues
+can reuse Dominica Sperm Whale Project annotations.
+
+The [earlier power failures](#can-neighboring-files-fix-the-timing)
+stand. The [replay](../../experiments/README.md#which-clips-share-a-recording)
+supports a longer sequence of lengths and two relative offsets.
+It adds no absolute date for either clip, no wearer assignment
+and no encounter. The decisive missing items remain the original
+stereo sw090a and sw090b streams with their clock references or
+a source-to-clip manifest tied to those clocks.

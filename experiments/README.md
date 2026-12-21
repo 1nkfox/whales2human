@@ -4513,3 +4513,28 @@ agreement guard of 1e−8 failed on a control score of 18.31571531
 versus 18.31571529. We allowed 1e−6 between the two floating-point
 implementations and repeated all scores. Rank ties still use 1e−10.
 Both implementations must return identical ranks.
+
+## Which clips share a recording?
+
+[Plan](quietjoin-tail-plan.md) · [Results](../theories/current/quietjoin.md#which-clips-share-a-recording)
+
+Use C, W and the Python environment from [competing crop placements](#competing-crop-placements).
+Set V to the original [S28V workbook](../SOURCES.md#s28v-caribbean-repertoires)
+`rsos211737_si_002.xlsx`. Its digest, the S01 digest and the S07
+ordered digest are checked before the corresponding joins.
+
+```sh
+python3 -IB experiments/quietjoin_tail.py "$C" "$W" "$V"
+```
+
+The sample lines show file numbers, sample rate, frame counts,
+T02 relative start and all exact (offset, length) pairs found by
+searching both starts as byte strings on frame boundaries. Require
+at least 50 ms, 16 distinct left-channel values and full agreement
+on both channels. Expect offsets +46088 and −64368 and no partner
+for 494. Length lines show signed frame errors and hits. The lookup
+lines compare Decimal and floating-point joins, listing tolerances
+in microseconds, S01 numbers and FULL lines with REC. Expect one
+row per historical number and 276 of 276 pairs sharing a label at
+each tolerance. Summary keys 0, 1 and 2 mean zero, one and multiple
+rows per historical query. Empty categories are omitted.
