@@ -91,7 +91,7 @@ def rhythm(t):
 
 
 def shared(a, b, t):
-    """First and last time occupied by both five-mark runs, near decision t."""
+    """Return the past-only flag through the last B mark and a retrospective ±30 s flag."""
     ia, ib = np.searchsorted(a, [t - 30 * S, t + 30 * S + 1])
     ja, jb = np.searchsorted(b, [t - 30 * S, t + 30 * S + 1])
     a, b = a[ia:ib], b[ja:jb]
@@ -220,15 +220,23 @@ def select(a, b, pa, pb):
     keep("priorA", (j >= 5) & (pa[j] > 0) & (2 * (b.t[i] - a.t[j]) <= 3 * pa[j]))
     j = a.t.searchsorted(b.t[i], "right") - 1
     keep("depthA", np.isfinite(a.depth[j] + a.depth[j - 5]))
-    keep("edgeA", 5 * (a.t[-1] - b.t[i] + 100 * MS) >= 8 * pb[i])
-    t, p = b.t[i], pb[i]
-    j = a.t.searchsorted(t, "right") - 1
+    # History and copy screen stop at the last B mark, not the later issue.
+    # Issue is last B + 1.6 P. Require coverage to issue minus 100 ms
+    # (ceiling for the coverage endpoint, floor for observable marks).
+    keep("edgeA", a.t[-1] >= b.t[i] + (8 * pb[i] + 4) // 5 - 100 * MS)
+    anchor, p = b.t[i], pb[i]
+    j = a.t.searchsorted(anchor, "right") - 1
+    cutoff = anchor + (8 * p) // 5 - 100 * MS
+    # The latest possible predictive input is the right edge of the cue.
+    # Even for P = 250 ms it is available by the inclusive cutoff.
+    if np.any((a.t[j] > anchor) | (anchor + (6 * p) // 5 > cutoff)):
+        raise ValueError("A history or cue exceeds its information boundary")
     q = pa[j]
-    age = t - a.t[j]
+    age = anchor - a.t[j]
 
     def hit(center):
-        lo = t + (center * p - p + 4) // 5
-        hi = t + (center * p + p) // 5
+        lo = anchor + (center * p - p + 4) // 5
+        hi = anchor + (center * p + p) // 5
         return a.t.searchsorted(hi, "right") > a.t.searchsorted(lo)
 
     # Does continuing A's pace predict any A event inside the B band?
@@ -236,25 +244,25 @@ def select(a, b, pa, pb):
     proj = 5 * (first * q - age) <= 6 * p
     x = np.column_stack(
         (
-            features(b.t, b.depth, i, p, t),
-            features(a.t, a.depth, j, q, t),
+            features(b.t, b.depth, i, p, anchor),
+            features(a.t, a.depth, j, q, anchor),
             abs(a.depth[j] - b.depth[i]),
             age / q,
             proj,
             hit(-5),
             hit(5),
-            a.t.searchsorted(t - 10 * S + 6 * p // 5, "right")
-            > a.t.searchsorted(t - 10 * S + (4 * p + 4) // 5),
-            active(b.t, t),
-            active(a.t, t),
+            a.t.searchsorted(anchor - 10 * S + 6 * p // 5, "right")
+            > a.t.searchsorted(anchor - 10 * S + (4 * p + 4) // 5),
+            active(b.t, anchor),
+            active(a.t, anchor),
             previous(b.t, pb)[i],
             previous(a.t, pa)[j],
         )
     )
-    y = 5 * abs(b.t[i + 1] - t - 2 * p) <= p
-    flags = np.array([shared(a.t, b.t, u) for u in t], bool).reshape(-1, 2)
+    y = 5 * abs(b.t[i + 1] - anchor - 2 * p) <= p
+    flags = np.array([shared(a.t, b.t, u) for u in anchor], bool).reshape(-1, 2)
     stats["prior_shared"] = int(flags[:, 0].sum())
-    stats["kept"] = len(t) - stats["prior_shared"]
+    stats["kept"] = len(anchor) - stats["prior_shared"]
     assert sum(stats.values()) == len(b.t)
     return stats, Cases(b.row[i], y, x, flags)
 

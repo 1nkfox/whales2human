@@ -204,13 +204,18 @@ def rebuild(streams):
                         links.append(
                             " ".join(map(str, (b.ix[i], first + last, sec, *match)))
                         )
-            t = b.t[i]
-            j = upper(a.t, t) - 1
+            last_b = b.t[i]
+            # Compare fifths of a nanosecond to avoid rounding the issue.
+            issue5 = 5 * last_b + 8 * p
+            deadline5 = issue5 - NS // 2
+            j = upper(a.t, last_b) - 1
             q = regular(a.t, j)
-            if not q or 2 * (t - a.t[j]) > 3 * q or (a.t[-1] - t) * 5 < 8 * p - NS // 2:
+            if not q or 2 * (last_b - a.t[j]) > 3 * q or 5 * a.t[-1] < deadline5:
                 continue
-            x, o, r = b.measure(i, p, t)
-            h, v, w = a.measure(j, q, t)
+            if a.t[j] > last_b or 5 * last_b + 6 * p > deadline5:
+                raise ValueError("A mark would be too late")
+            x, o, r = b.measure(i, p, last_b)
+            h, v, w = a.measure(j, q, last_b)
             if not all(map(math.isfinite, x + h)):
                 continue
 
@@ -218,20 +223,20 @@ def rebuild(streams):
                 k = lower(a.t, mid - p // 5)
                 return k < len(a.t) and abs(a.t[k] - mid) <= p // 5
 
-            proj = any(abs(a.t[j] + n * q - t - p) <= p // 5 for n in range(1, 12))
+            proj = any(abs(a.t[j] + n * q - last_b - p) <= p // 5 for n in range(1, 12))
             cases.append(
                 [
                     b.ix[i],
                     y,
-                    *copies(a.t, b.t, t),
+                    *copies(a.t, b.t, last_b),
                     *x,
                     *h,
                     abs(x[8] - h[8]),
-                    (t - a.t[j]) / q,
+                    (last_b - a.t[j]) / q,
                     proj,
-                    hit(t - p),
-                    hit(t + p),
-                    hit(t + p - 10 * NS),
+                    hit(last_b - p),
+                    hit(last_b + p),
+                    hit(last_b + p - 10 * NS),
                     o,
                     v,
                     r,

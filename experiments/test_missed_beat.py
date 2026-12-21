@@ -90,6 +90,29 @@ class Tests(unittest.TestCase):
             self.assertEqual(cases(a, b).x[0, 24], hit)
         self.assertEqual(len(cases(np.arange(7) * S, b).key), 0)
 
+    def test_shortest_period_cutoff(self):
+        # At P = 250 ms the last B + 300 ms is both the cue edge
+        # and issue minus 100 ms. Hold coverage fixed while perturbing A.
+        p = S // 4
+        past = np.arange(6) * p
+        last = past[-1]
+        b = np.r_[past, last + 2 * p]
+        cut = last + 300_000_000
+        issue = last + 400_000_000
+        # Keep history distinct from B, including its shared-copy check.
+        history = last - np.arange(5, -1, -1) * 300_000_000
+        at_edge = cases(np.r_[history, cut], b)
+        self.assertEqual(at_edge.key.tolist(), [5])
+        self.assertTrue(at_edge.x[0, 24])
+        self.assertEqual(cases(np.r_[history, cut - 1], b).key.size, 0)
+        clean = cases(np.r_[history, issue + 1], b)
+        self.assertFalse(clean.x[0, 24])
+        for tick in (cut + 1, issue - 1, issue):
+            extra = cases(np.r_[history, tick, issue + 1], b)
+            np.testing.assert_array_equal(clean.key, extra.key)
+            np.testing.assert_array_equal(clean.x, extra.x)
+            np.testing.assert_array_equal(clean.mask[:, 0], extra.mask[:, 0])
+
     def test_future(self):
         b = np.arange(20) * S
         a = b.copy()

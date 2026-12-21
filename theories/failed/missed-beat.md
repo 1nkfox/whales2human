@@ -33,6 +33,22 @@ before 1.8 P as a miss. A's cue spans 0.8–1.2 P. Require at least
 100 ms between the latest allowed A information and issue. The test
 conditions on B being late and cannot tell us why it was late.
 
+**[Review check](https://github.com/DenisSergeevitch/whales2human/pull/832#discussion_r5002030991).**
+In the plan, t is the issue time. In the original code the local variable
+`t` was B's last mark, now called `anchor` in the scorer and `last_b`
+in the independent check. A's eligibility history, depth, counts, occupied
+seconds and primary copy screen end there, at least 400 ms before issue.
+The cue ends 0.4 P before issue, at least 100 ms. The list must extend
+through issue minus 100 ms for coverage. The ±30 s copy check is a
+retrospective sensitivity analysis only.
+
+At the minimum P of 250 ms, a mark 300 ms after B is just admissible.
+The new test changes A in the next 100 ms through issue while holding
+coverage fixed. No predictive input changes. The two implementations now
+check the bounds explicitly. Replaying against `9e8022e` changed zero
+eligible targets and zero scores. All 106 private detail files matched
+byte for byte, including the 879 transfer decisions. No rule changed.
+
 The immediate timing test in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
 excluded long gaps and found copies of whole trains in both lists.
 [#775](https://github.com/DenisSergeevitch/whales2human/pull/775)

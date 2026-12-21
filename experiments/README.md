@@ -4253,7 +4253,8 @@ python3 -I experiments/missed_beat.py "$D/clall.txt" --list "$D/ListOfTagsUsed.t
 python3 -I experiments/missed_beat_check.py "$D/clall.txt" "$D/ListOfTagsUsed.txt" "$D/check"
 ```
 
-Expect six synthetic tests. In the first fit the cue saves .00005334
+Expect seven synthetic tests, including the inclusive 100 ms cutoff
+at the shortest allowed period. In the first fit the cue saves .00005334
 nats on Dominica. The full run reports .00033128 elsewhere and
 −.00004183 with the improved history. The control on one animal has
 zero retained forecasts. Look for 13 flanking links, including two
