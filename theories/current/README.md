@@ -22,6 +22,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
 | [T-865 · Lead placebo for wearer joining](lead-placebo.md) | A new annotated tag collection, to freeze onsets 0.2–1 s before the wearer's start against onsets after it. S19A favoured heard onsets (1.57); May 2018 was inconclusive (1.76, 0.82–3.69). |
+| [T-889 · Content of a heard onset](content-match.md) | A much larger tag collection. Matching and non-matching heard onsets raised the start hazard alike (1.10, 0.53–2.27). |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
