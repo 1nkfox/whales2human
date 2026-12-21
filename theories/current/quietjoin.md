@@ -780,3 +780,122 @@ includes other recording systems and lacks per-file provenance.
 Neither the rates nor the failed comparison can rule out another
 recording of the same event. No date, caller credit or encounter
 has been added.
+
+## Are clips 493 and 494 centred on the proposed March calls?
+
+**The observed file lengths disagree with that placement.** A different
+catalogue sequence describes the lengths of the two files and all ten
+immediate neighbors. The competing acoustic test at 0.5 s also failed.
+This follow-up uses [Sharma et al. S01 DominicaCodas.csv](../../SOURCES.md#s01-dominica-dialogues),
+[Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment) and the full
+[Paradise et al. S07 archive](../../SOURCES.md#s07-wham-clips), all based
+on Dominica Sperm Whale Project recordings.
+
+### Which cuts reproduce the planned crop?
+
+[First plan](https://github.com/weals-theater/whales2human/commit/ccad1102943a1394ba5ea978e2a7bf6f81bf7b3e)
+· [Replay](../../experiments/README.md#competing-crop-placements)
+
+Count a half-second margin on each side and allow two samples
+of error in the resulting length. The coda numbers and gaps for
+both proposals agree with S19A. Signed error is file duration less
+one second and the proposed coda duration.
+
+| Clip | Proposed coda | Call duration, s | File duration, s | Error, ms | Pooled power check |
+|---|---:|---:|---:|---:|---|
+| 493 | 7107 | .901600 | 2.164708 | +263.108 | Fail |
+| 494 | 7263 | 1.276763 | 2.222500 | −54.263 | Fail |
+| 1258 | 4985 | .393050 | 1.393050 | 0 | Pass |
+| 1260 | 4987 | .309833 | 1.309825 | −.008 | Pass |
+
+Even bypassing length, neither March proposal passed on either
+channel. Both controls passed on each. The [T02 test](../../experiments/recipient/wham.py)
+requires power at least 100 times the median within 2 ms of each
+expected mark, with peak timing errors spanning at most 1 ms.
+Apply it after summing powers across channels. Reject a fit when
+reversal or a cyclic shift of its intervals also passes. Require
+one retained file per entry and one retained entry per file.
+
+Of 8,719 S01 entries, 936 fell outside five to ten clicks and five
+failed the gap or duration check. This left 4,380 early and 3,398
+later entries, including 602 on 31 March 2015. Counts are file and
+catalogue entry pairs across 1,501 files. No March 31 pair passed
+the pooled test, even with extra allowance for rounded durations.
+
+| Length allowance | Length fits | March 31 length fits | Pooled | After decoys | Unique |
+|---|---:|---:|---:|---:|---:|
+| Two samples | 2,211 | 52 | 347 | 345 | 345 |
+| Plus 0.5 ms | 14,244 | 785 | 374 | 371 | 328 |
+
+Summing gaps in place of the reported duration removed one length
+fit under the first rule and preserved all other counts. Of the
+345 strict leads, 196 were at 44.1 kHz on eight dates in 2005,
+22 at 96 kHz on 15 February 2007 and 127 at 120 kHz on 2 March 2015.
+There were **zero at 48 kHz**, the rate of both disputed clips.
+The lack of a power match at that rate has unknown sensitivity.
+
+### A sequence from February 2010
+
+Two length-only matches for 493 were 1317 and 1337, and for
+494 they were 788 and 1318. The consecutive pair 1317 and 1318
+suggested a candidate sequence before the [second plan](https://github.com/weals-theater/whales2human/commit/e52f336792698231ead01362dd8ea34f4abe1838).
+Holding the ID difference at 824, we predicted the durations of
+488–492 and 495–499. All ten were within two samples. Of 9,837
+other complete forward and backward alignments in the older table,
+none matched more than one neighbor. All twelve entries in that
+sequence carry the date 12 February 2010. This is a check of the
+catalogue order and crop lengths only.
+
+For each proposed call fix its endpoints. Compare the actual gap
+order with every permutation using mean log power at interior
+marks relative to median power. Larger is better. The table gives
+the number of assignments as good or better, counting the original
+and ties within 1e−10. The origin here remains 0.5 s.
+
+| File and candidate | Assignments | Pooled rank | Channel 1 | Channel 2 |
+|---|---:|---:|---:|---:|
+| 493, 1317 | 720 | 606 | 569 | 522 |
+| 494, 1318 | 720 | 291 | 279 | 295 |
+| 493, 7107 | 24 | 2 | 2 | 4 |
+| 494, 7263 | 24 | 14 | 14 | 12 |
+| 1258, 4985 | 40,320 | 20 | 20 | 20 |
+| 1260, 4987 | 24 | 1 | 1 | 1 |
+
+Both older candidates missed the top 1% gate. Ranks across different
+click counts and durations are descriptive. The second plan described
+both controls as five-click records. Coda 4985 actually has nine.
+The full result above retains all nine clicks.
+
+### Can neighboring files fix the timing?
+
+[Third plan](https://github.com/weals-theater/whales2human/commit/0a368bed4a1014cbc2a3d1639a01a93e37c2a1b8).
+Without using 493 or 494, fit one common onset on the ten neighbors
+by scanning 0.002 to 0.998 s at 0.1 ms steps. Average the log scores
+over all marks in a file, then across files. No two of these twelve
+clips share a [T02 waveform group](../../experiments/recipient/clips.py),
+though 493 does share audio with 481. This check can miss edited
+copies. Ten clips do not supply ten independent encounters.
+
+The common onset was .1602 s. Under single-neighbor omission seven
+fits retained it. Removing 488, 490 or 498 gave .8379, .8802 or
+.0337 s respectively. Keep each of these times fixed when evaluating
+the two queries. The first-five-only check on both known controls
+at the original .5 s origin ranked first of 24.
+
+| Assumed origin | Pooled rank for 493, 1317 | Pooled rank for 494, 1318 |
+|---|---:|---:|
+| .1602 s | 386 / 720 | 105 / 720 |
+| .8379 s | 352 / 720 | 152 / 720 |
+| .8802 s | 115 / 720 | 210 / 720 |
+| .0337 s | 451 / 720 | 10 / 720 |
+
+**Provenance.** The file lengths and ordering fit the 2010 catalogue
+segment exactly within the crop tolerance. The 2015 proposals fail
+that same crop rule. We still lack a documented link between WAV IDs,
+original recordings and their clocks.
+
+**Signal.** No common offset passed the top 1% requirement. Weak
+arrivals, overlapping sounds or varying placement could defeat this
+test. We cannot certify the older signals either. Keep the earlier
+March placements unverified, seek original synchronized sw090a and
+sw090b channels and do not change any caller or encounter count.

@@ -4481,3 +4481,35 @@ Expect both controls to rank first before and after resampling,
 the same first five labels. Clip 494 has no reference for 7263.
 Direct Fourier sums and an equivalent distance calculation must
 agree within 1e−10 per click, with identical ranks.
+
+## Competing crop placements
+
+T-789 · [Edges](quietjoin-audit-plan.md) · [Neighbor plan](quietjoin-rival-plan.md)
+· [Offset plan](quietjoin-offset-plan.md) · [Results](../theories/current/quietjoin.md#are-clips-493-and-494-centred-on-the-proposed-march-calls)
+
+Set C to the original [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues),
+A to the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment),
+and W to the [S07 directory](../SOURCES.md#s07-wham-clips) containing
+1.wav through 1501.wav. Python 3.14 with NumPy 2.5.5 and SciPy 1.18.1.
+Run with the repository's recipient modules alongside the scripts.
+
+```sh
+python3 -IB experiments/quietjoin_edges.py "$C" "$A" "$W"
+python3 -IB experiments/quietjoin_rival.py "$C" "$W"
+python3 -IB experiments/quietjoin_offset.py "$C" "$W"
+```
+
+Expect 345 unique placements under the two-sample allowance, none
+for 31 March. The sequence check prints ten matches. Each rank tuple
+shows the number of permutations, rank and mean score. Columns give
+pooled power, channel one and channel two. Use log(1 + peak power
+divided by median power plus machine epsilon in the denominator).
+The shared origin .1602 s gives pooled ranks 386 and 105 of 720.
+
+Integer timing and floating-point duration checks agree. Direct
+moving averages check the filtered energy. Explicit windows check
+each neighboring curve. In the permutation check the first numerical
+agreement guard of 1e−8 failed on a control score of 18.31571531
+versus 18.31571529. We allowed 1e−6 between the two floating-point
+implementations and repeated all scores. Rank ties still use 1e−10.
+Both implementations must return identical ranks.
