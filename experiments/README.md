@@ -91,6 +91,26 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+### W02 measurement check
+
+[Two March 31 disagreements](../discoveries/dive-measurement.md) ·
+[Plan](w02-measurement-plan.md) · [Replay](w02_measurement.py)
+
+Use the same S01 and 12 S06 files as above. Put the
+[S19A CSV](../SOURCES.md#s19a-retagged-deployment) at
+`$D/retagged/codas.csv` and [S81A](../SOURCES.md#s81a-april-annotations)
+at `$D/S81A/Shane_Annotations.xlsx`. The script checks SHA-256 before use.
+Tested with Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1 and openpyxl 3.1.5.
+
+```sh
+.venv/bin/python -m pip install openpyxl==3.1.5
+.venv/bin/python -IB experiments/w02_measurement.py "$D"
+```
+
+Expect all 45 decisions reproduced, 21 shifts with no changes, second
+starts at S01 rows 2184 and 2264, and 43 speed versus 42 sound hits.
+Only the conditional switches change individual scores.
+
 ## Calibrate a rare-event decision rule
 
 [F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.

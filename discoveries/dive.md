@@ -22,6 +22,12 @@ A second forecast asks only whether the tag was already descending at least 0.9 
 
 These are the trips a critic should examine first. A large raw association leaves little information about whether the sound adds anything once the animal's motion is known.
 
+A [measurement check](dive-measurement.md) found likely second views of
+both March 31 calls from neighboring start times. The opening closer to
+the sound cutoff measured 507.15 and 511.19 ms. Both views gave the same
+forecast. Shifting the pressure clock by up to ten samples in either
+direction kept both movement forecasts. Physical error remains unknown.
+
 ## How we read the tag
 
 - Use the development dates and usable tag-wearer assignments with at least five clicks. Exclude ambiguous duplicate assignments and conflicting click times. An excursion runs between sustained visits to the shallow band. Require at least 20 minutes plus five seconds of future coverage.
