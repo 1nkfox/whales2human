@@ -48,3 +48,14 @@ results, deletion range, sign reversal, ±20 s A clock shifts with
 fixed models, reverse trio, and an independent count and score check.
 Run python3 -I experiments/search_pitch.py PATH_TO_RD --cases for
 source row IDs, forecasts and every miss. Stop after these challenges.
+
+## Post-score diagnostic, 2026-12-21
+
+On 691 rows F saved 0.00004694 vs C but lost to H in every group.
+Could we have picked the wrong size of correction? Hold the forecasts
+and cases fixed. Find the minimum MSE of max(0, raw C − w × r/60)
+over every real w separately per deployment, allowing hindsight and
+either sign. Use all breakpoints and the stationary point in each
+interval. Compare that optimistic lower bound with H. Also remove
+individual decisions without refitting to check the influence of a
+single outcome. These diagnostics cannot upgrade the original verdict.
