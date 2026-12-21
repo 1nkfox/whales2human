@@ -87,3 +87,45 @@ date omissions positive, a one-sided whole-date sign flip tail
 robustness to the above controls to consider a predictive candidate.
 Otherwise inconclusive. No biological claim absent independent
 evidence of distinct sources and direct arrivals.
+
+## Detection decisions before assigning triples
+
+[#456](https://github.com/DenisSergeevitch/whales2human/pull/456).
+All 156 FLACs are distinct by SHA-256. A pair of cuts from
+90065 overlaps by .938 s according to CU. Omit the first 2 s
+of **every** cut for noise estimation. The three 160 kHz SR
+values in the second 84018 group conflict with its file rates.
+Use the 40 kHz headers common to all four and check duration.
+
+Causal fourth-order 2 kHz high pass, trailing 20-sample RMS,
+strictly above six times the median in the preceding complete
+two-second block. Local maximum on ±10 ms. For each channel 1
+triple require a unique match per other channel within ±75 ms
+of each reference time, with max minus min delay ≤2 ms in that
+channel. Use median delays as the path. Reject intervening
+reference marks matching all three medians within 2 ms and
+reject more than one eligible triple ending at one mark.
+Use peak times as measured. Require the latest qualifying A
+triple to be disjoint on each channel. Compare delays by their
+absolute differences. Require A3 strictly after B1.
+
+Issue at B3 +85 ms on channel 1, allowing for the full lag
+search and peak decision. Require coverage to B3 +535 ms.
+Scan forward to 450 ms for a reference peak matching all three
+B delays within 2 ms, still within ±75 ms. Take the first match.
+If earlier than 60 ms or by issue, count and exclude. If on
+another channel the fourth arrival is already past at issue,
+flag and repeat without those cases. A receiver could have
+information earlier still. All forecasts floored at elapsed
+time 85 ms. Fit the median pace from B histories in scored
+development cases. Choose the best pooled development MAE among
+B mean, last and half-trend. Compute the same errors at each
+date, including dates below support. Compare the mean saving
+on eligible dates to rotations of A gaps independently by cut
+among scored B histories with 999 draws. The intact-order
+rotation can include zero shift. Include singleton counts.
+Displace detected peak lists on channels 2, 3 and 4 by +1,
++3 and +7 s around each cut as a false-match check. Check
+for earlier four-channel matches with weaker peaks at three
+times background in the same lag window. These are diagnostic
+and do not remove misses from the primary score.
