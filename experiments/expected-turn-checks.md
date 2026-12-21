@@ -82,3 +82,28 @@ under the buffers. None failed only for follow-up. The primary CSV is
 still byte-identical. Freeze this code and the original decision rule.
 Treat 097a, 100b and 103a as already used in other work even before this
 comparison. There is no prospective replication panel.
+
+## Later result at 59670724
+
+67 marks / 126 slots. Repeating the latest rate scored .203086089,
+history .150237919 and adding the mark .150059241. The 0.119% saving
+passes the planned positive-gain check. All three dates have both classes.
+The earlier outcome worsened by .000085. The closer pre-band outcome
+improved by .001108, more than the primary saving. The direction reverses
+without 103a, on disjoint lines, after a 20 ms screen, excluding pulse-near
+lines, or given richer bout context. No thresholds changed.
+
+Post hoc decomposition of the CSV exposed a problem. In the 67 marked
+returns, adding the cue lost on **every** later date. There were 30 wins.
+Unmarked opportunities contributed all the net gain. Excluding one slot
+at a time reversed the later gain in 25 cases. These are diagnostics of the
+two frozen predictions, not evidence that a call never matters.
+
+One last check on these spent data. Report that decomposition from the
+scorer and distinguish changing the fitted history from changing just
+the cue. Replace the cue at prediction by the training proportion in the
+same fitted model. Also end movement history at the left edge of the
+band instead of the decision, keeping both models' targets, slots and
+acoustic histories fixed. Higher rotation through decision on marked
+slots on all ten dates might have created a forecast correction specific
+to that history. No new test sample remains.
