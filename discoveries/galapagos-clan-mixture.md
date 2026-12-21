@@ -7,11 +7,10 @@ GAL clans (1978–2014) and [S03](../SOURCES.md#s03-galapagos-codas) (2023).
 
 ## One sentence
 
-Although S03's summary statistics lie within the S02 clan *envelope* (#201), its
-**full coda-length distribution is not well explained by any non-negative mixture of
-the seven S02 clan distributions** (best-fit total-variation distance 0.141,
-chi-square 67.7): clan composition alone is insufficient, pointing to annotation
-convention, a distinct repertoire, or era change beyond clan mix.
+At the seven-clan likelihood fit, the total-variation distance from S03 is
+**0.141**. Minimizing TV directly gives **0.113**, still above 0.10. These
+numbers describe mixtures of the seven fixed empirical S02 clan distributions.
+They do not cover every possible population mixture.
 
 ## Why this matters
 
@@ -45,18 +44,23 @@ hearing or meaning claimed**. Reanalysis, not replication.
 | FP | 0.018 |
 | REG | 0.000 |
 
-**TV = 0.14076**, chi-square = 67.73 (15 bins). Best single clan (SH) TV = 0.210;
-pooled S02 GAL TV = 0.246. The mixture improves on any single clan but remains a poor
-fit. 30 random restarts confirm the global optimum; the independent implementation
-(separate EM, non-degenerate start) agrees to ~1e-4 (TV 0.14071, chi-square 67.68).
+**TV at the likelihood fit = 0.14076**, chi-square = 67.73 (15 bins). Best single
+clan (SH) TV = 0.210; pooled S02 GAL TV = 0.246. The likelihood mixture improves
+on any single clan. 30 random restarts confirm the likelihood optimum; the
+independent implementation agrees to ~1e-4 (TV 0.14071, chi-square 67.68).
+Minimizing TV directly, rather than likelihood, gives **0.11334**, still above
+0.10. That second number is a sensitivity on the same seven empirical
+distributions.
 
 ### Frozen verdict: clan mix insufficient
 
-The frozen gate calls TV > 0.10 (or parametric p < 0.01) **insufficient**. TV 0.141
-exceeds 0.10; the parametric-bootstrap chi-square p = **0.0033** (300 draws); the
-date-bootstrap TV 95% interval is **[0.083, 0.217]** (300 refits), well above the 0.05
-sufficiency threshold. **Clan composition alone does not explain S03's length
-distribution.**
+The frozen gate calls TV > 0.10 (or parametric p < 0.01) **insufficient**. TV at
+the likelihood fit is 0.141. The parametric-bootstrap chi-square p = **0.0033**
+(300 draws) treats calls as independent multinomial draws. The date-bootstrap TV
+95% interval is **[0.083, 0.217]** (300 refits); that resampling keeps the S02
+clan distributions fixed and resamples only S03 dates. These limits belong with
+the interval and the p-value. The comparison concerns these seven fixed empirical
+distributions, not every possible population mixture.
 
 ### Where the misfit lives
 
@@ -66,10 +70,9 @@ reproduces S03's flat 4–5 peak and thin 3-click shoulder simultaneously.
 
 ## What this changes, and what it does not
 
-- **Qualifies #201.** The envelope check passed, but the full-distribution mixture
-  test fails. "Within the clan envelope" is not the same as "explained by clan mix".
-  #201's structural observation (stable short-coda signature, similar W01 ceiling
-  pool) stands; its "consistent with clan mix" interpretation is weakened.
+- **Qualifies #201.** Three marginal ranges are not a full-distribution fit. At
+  the likelihood fit, TV is 0.141; a direct TV minimum is 0.113. Both sit above
+  0.10 for mixtures of these seven empirical distributions.
 - **Does not identify the cause.** The misfit is consistent with (a) Beguš automated
   annotation splitting/merging codas differently from Hersh ([T03](../theories/current/endings.md)),
   (b) a Galápagos repertoire/clan not represented among the seven S02 clans, or
@@ -98,7 +101,10 @@ python3 -I experiments/galapagos_clan_mixture_check.py --pacific "$D/S02/pacific
     --galapagos "$D/S03/codasp.galapagos.20260423.csv"
 ```
 
-The first prints the weights, `TV distance = 0.14076`, chi-square ≈ 67.73,
-parametric-bootstrap p = 0.0033, date-bootstrap TV 95% CI [0.083, 0.217] and
-`PRIMARY verdict: clan mix insufficient`. The second (separate EM, non-degenerate
-start) prints TV 0.14071 (agrees to ~1e-4) and asserts the clan sizes.
+The first prints the weights, `TV distance = 0.14076` at the likelihood fit,
+chi-square ≈ 67.73, parametric-bootstrap p = 0.0033, date-bootstrap TV 95% CI
+[0.083, 0.217] and `PRIMARY verdict: clan mix insufficient`. The p-value treats
+calls as independent; the date interval keeps S02 fixed. The second (separate EM,
+non-degenerate start) prints TV 0.14071 (agrees to ~1e-4) and asserts the clan
+sizes. A direct TV minimization on the same seven empirical distributions gives
+0.11334.
