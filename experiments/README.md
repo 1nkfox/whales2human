@@ -4064,7 +4064,7 @@ Expect **319** calls in **41** recordings and **526** qualifying pairs, with **3
 - The script checks [the counts per recording](role-arrival-recordings.csv). `--write` regenerates them. `max_contrast_ms` is the largest contrast among qualifying pairs.
 - `--pairs FILE` writes every qualifying pair as tags, recordings, row on A and B of the earlier and the later call, contrast in units of 0.1 ms, and `different`, `same` or `mixed`. Keep that file outside the checkout. An independent implementation matched all 526 lines.
 - The shuffle uses a fixed seed, so p values repeat exactly. With labels rotated instead of shuffled expect p = 0.0145 by draws and **2024 of 135240** alignments by exact count, p = 0.0150.
-- The last two blocks were added after the planned count. With a 0.5 ms contrast expect 57/134 against 36/219. With the [tag motion allowance](../theories/current/role-arrival.md#the-rule-had-no-allowance-for-tag-motion) of 2 ms plus 6 ms per second expect **1/162** against 0/344, rows 2720/2790 and 2721/2791.
+- The last three blocks were added after the planned count. The final one lists the arrival difference by label where there is contrast. For `sw091a003_15145` expect 8 calls at −196.2 ms within 0.6 ms and 7 at −201.0 ms, six of them within 0.6 ms. For role 1 on A against role 1 on B expect the later arrival on B in **57/58** pairs on 2015-04-01, with one tie listed. With a 0.5 ms contrast expect 57/134 against 36/219. With the [tag motion allowance](../theories/current/role-arrival.md#the-rule-had-no-allowance-for-tag-motion) of 2 ms plus 6 ms per second expect **1/162** against 0/344, rows 2720/2790 and 2721/2791.
 
 ## Approaching the other opening
 

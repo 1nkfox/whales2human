@@ -320,6 +320,40 @@ def planned_checks(path, recordings, items):
                       f"{(beyond - SEPARATED) / 10:.1f} ms beyond the allowance")
 
 
+def label_groups(items):
+    """Arrival difference by label where there is contrast, and its sign for calls credited to opposite wearers."""
+    print("Added after the planned count, at the maintainer's request: arrival difference by label")
+    for item in items:
+        if not item["informative"]:
+            continue
+        calls = item["calls"]
+        paired = {k for i, j, _, _ in item["pairs"] for k in (i, j)}
+        starts, joined = [c["t_a"] for c in calls], [calls[k]["t_a"] for k in paired]
+        print(f"  {item['key'][0]} {item['key'][3]}: {len(calls)} calls over {max(starts) - min(starts):.1f} s, "
+              f"{len(paired)} of them in a qualifying pair over {max(joined) - min(joined):.1f} s")
+        for label in sorted(set(item["labels"])):
+            every = [c["d"] * 1e3 for c in calls if c["label"] == label]
+            inside = [c["d"] * 1e3 for k, c in enumerate(calls) if c["label"] == label and k in paired]
+            print(f"    role {label[0]} on A and {label[1]} on B: {len(every)} calls, median {median(every):+.1f} ms, "
+                  f"range {max(every) - min(every):.1f} ms | in pairs {len(inside)}, "
+                  f"range {max(inside, default=0) - min(inside, default=0):.1f} ms")
+    signs, contrast = defaultdict(lambda: [0, 0]), [0, 0]
+    for item in items:
+        for i, j, _, _ in item["pairs"]:
+            first, second = sorted((item["calls"][i], item["calls"][j]), key=lambda c: c["label"][0] != "1")
+            if not (first["label"][0] == "1" != first["label"][1] and second["label"][1] == "1" != second["label"][0]):
+                continue
+            later = first["d"] > second["d"]
+            for count in (signs[item["key"][0]], contrast) if item["informative"] else (signs[item["key"][0]],):
+                count[0] += later
+                count[1] += 1
+            if not later:
+                print(f"  not later on B: {item['key'][0]} rows {first['row_a']}/{first['row_b']} (role 1 on A) and "
+                      f"{second['row_a']}/{second['row_b']} (role 1 on B), {(first['d'] - second['d']) * 1e3:+.1f} ms")
+    print("  role 1 on A only against role 1 on B only, A's wearer expected later on B: "
+          + ", ".join(f"{date} {good}/{total}" for date, (good, total) in sorted(signs.items()))
+          + f" | in recordings with contrast {contrast[0]}/{contrast[1]}")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dialogues", type=Path)
@@ -330,6 +364,7 @@ if __name__ == "__main__":
     shared = shared_calls(args.dialogues)
     scored_items = report(shared)
     planned_checks(args.dialogues, shared, scored_items)
+    label_groups(scored_items)
     table = [dict(zip(FIELDS, map(str, (
         *item["key"], len(item["calls"]), len(item["pairs"]),
         *(item["count"][k + tail] for k in ("different", "same", "mixed") for tail in ("", "_separated")),
