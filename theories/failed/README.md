@@ -64,6 +64,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-372 Trio activity](trio-effort.md) | Nearer in depth ranked correctly 44/96 times after a feeding mark vs 53/96 controls. | Measure arrival and range to both companions on new days. |
 | [T-52 · Uneven spacing carries over to the next voice](regularity.md) | The added measurement increased error on four of six dates. | Compare with simple repetition and bound how much a correction toward the other voice could save. |
 | [T01 · Fast openings forecast the wearer's pitch over five seconds](recipient-pitch.md) | Gain 0.239° vs 0.25° required. Unchanged pitch did better. Half of local shifts did as well. | A lower pitch can still be nose up. Check both endpoints. |
+| [T-51 · Two close starts predict a third role next](thirdvoice.md) | Adding a 250 ms cutoff raised date-averaged error from 0.164423 to 0.166424. | Account for recent outside participation, continuous delay and who is still clicking. |
 | [T-384 Third gap](third-gap.md) | The other third gap raised error from 26.572 to 27.148 ms. Even selecting time margin and weight in hindsight saved at most 0.787 ms. | Verify caller assignments on new paired openings. |
 | [T-325 · Paired stay-down](paired-stay.md) | After 8 fast openings by an identified caller, the other tagged whale stayed down 8 times. Its own descent already explained 10 of 12 cases (stratified p = 0.25). | Find recipients that are not yet descending when the call arrives. |
 
