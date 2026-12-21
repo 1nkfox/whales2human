@@ -31,8 +31,8 @@ def shallow(p, pitch, j):
         return False
     for k in (j, j-250):
         angle = pitch[k-9:k+1].mean()
-        rise = np.median(p[k-9:k+1])-np.median(p[k-59:k-49])
-        if not np.isfinite(angle) or angle < -5 or rise >= 1:
+        increase = np.median(p[k-9:k+1])-np.median(p[k-59:k-49])
+        if not np.isfinite(angle) or angle < -5 or increase >= 1:
             return False
     return True
 
@@ -98,12 +98,15 @@ def audit(tag, p, pitch, acc, depth, seconds):
     horizon = 10*seconds
     cut = 10*(min(len(p)//10, FLAG.get(tag, len(p)//10))-30)
     ticks = [j for j in range(6000, len(p), 600) if shallow(p, pitch, j)]
-    n = flat = missing = 0
+    n = flat = missing = short = 0
     by_crossing = defaultdict(list)
     positive = []
     for j in ticks:
-        if j+horizon+100 >= cut:
+        if j >= cut:
             break
+        if j+horizon+100 >= cut:
+            short += 1
+            continue
         i = crossing(p, j, depth, horizon)
         if i is None:
             missing += 1
@@ -114,7 +117,7 @@ def audit(tag, p, pitch, acc, depth, seconds):
         if i:
             by_crossing[i].append((j, span))
             positive.append(j)
-    counts = Counter(eligible=n, missing=missing, flat=flat, positive=len(positive),
+    counts = Counter(eligible=n, missing=missing, short=short, flat=flat, positive=len(positive),
                      crossings=len(by_crossing))
     for i, warnings in by_crossing.items():
         low = [(j/10, float(s)) for j, s in warnings if s <= .25]
@@ -148,6 +151,11 @@ def main(root):
                 print('date', depth, day, dict(counts))
                 total.update(counts)
         print('total', depth, dict(total))
+        for (d, day), removed in sorted(summary.items()):
+            if d == depth:
+                left = total-removed
+                print('omit date', depth, day, 'first flat / crossings', left['first_flat'], left['crossings'])
+    print('W02 support', sum(map(len, ranks.values())), 'tags', len(ranks), 'dates')
     print('order A / pressure range / pitch / A last minute')
     days = {day: np.mean(rows, axis=0) for day, rows in ranks.items()}
     for day, values in days.items():
