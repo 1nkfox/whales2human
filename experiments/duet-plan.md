@@ -417,3 +417,33 @@ Two final ways to favor the rule, after seeing these results.
    Report the best possible rejection of all and of close alternatives,
    separately. Check how much graph uncertainty could change it.
    No fitted threshold, new prediction or change of pass conditions.
+
+### Can a recent confirmed measurement keep a returning whale?
+
+The equipment and rounding challenges still miss the requirements.
+Giving both measurements and elapsed years their rounding allowances
+raised the New Zealand ceiling to 702/992 at 24 hits. A shared tag
+offset with reading allowances can reject at most 4/6 close rivals.
+
+**Exploratory timing check.** Table 2.1 jumps from the first visit
+to the last. Miller Fig. 2.3 plots six-month means between them for
+nine longer histories. I saw the ID labels, counts and relative times
+and know both endpoints. I have not extracted or viewed the interior
+IPI values. Keep the .20 ms threshold. On each interior point from
+the third onward, compare to the most recent confirmed mean vs the
+first. The second has identical references so tabulate separately.
+Show the already exposed last points separately too. Average first
+over opportunities within a whale, then over whales. Require ≥75%
+accepted, ≥.10 gain, and a positive gain after each ID deletion.
+Show sensitivity at ±.01 ms on each reading, and how acceptance
+varies for adjacent gaps of ≤1, >1 through 3 and >3 years. No
+adjustment of growth. A whale has to be reidentified independently
+before its reference can update. These are genuine comparisons only.
+No negatives fabricated by aligning relative years across animals.
+
+Read the vertices of the mean lines, ignoring crosses and fitted
+growth curves. Check label order and agreement with Table 2.1.
+Report missing or inconsistent observations. Another thesis by
+Growcott plots overlapping New Zealand histories. Check for calendar
+dates before considering any between-whale calendar comparisons.
+Never count duplicate records as new evidence.
