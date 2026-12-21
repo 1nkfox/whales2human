@@ -133,8 +133,11 @@ def describe(day, events, funnel, offset, details):
     return score, len(omit), min(omit.values())
 
 
-def main(path, details):
-    series = read(path)
+def trial(series, details, corrected):
+    print("corrected control" if corrected else "original control")
+    if corrected:
+        CENTERS[248] = 6586
+        START[248] = 4*3600+33*60+54
     scores = {}
     ok = True
     for day, (x, y) in series.items():
@@ -151,6 +154,8 @@ def main(path, details):
     else:
         print("passes" if min(target, removed) >= 1000 else "fails",
               "full bound reaches 2000 m", target >= 2000)
+    if not corrected:
+        return
     x, y = series[241]
     for n, center, radius in [(12, 4230*S, 5*S), (8, 4230*S+11*S//100, 5*S//2)]:
         print("sensitivity gaps, center, radius", n, center/S, radius/S)
@@ -162,4 +167,6 @@ if __name__ == "__main__":
     parser.add_argument("input", type=Path)
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
-    main(args.input, args.details)
+    series = read(args.input)
+    for corrected in (False, True):
+        trial(series, args.details, corrected)
