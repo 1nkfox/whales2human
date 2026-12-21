@@ -44,7 +44,9 @@
 
 ## What this means for T-929
 
-T-929's shape is an association across the pooled dates: dip, then excess, with withheld starts returning. As a forecast of a date the model has not seen, it adds at most a few thousandths of a nat per start, less than the scatter between dates. Within an activity cluster it adds nothing. The pattern may be real but small and variable between dates. Or part of it may come from differences between clusters, which a per-tag baseline does not remove. These recordings cannot separate the two.
+T-929's shape is an association across the pooled dates: dip, then excess, with withheld starts returning. As a forecast of a date the model has not seen, it adds at most a few thousandths of a nat per start, less than the scatter between dates. Within an activity cluster it adds nothing.
+
+That is not because the shape is only a difference between clusters. Written after this result, [T-929's post hoc refit](https://github.com/DenisSergeevitch/whales2human/pull/929) uses same-cluster risk sets on all dates. It keeps the shape: 0.73 at 0.25–2 s and 1.18 at 2–4 s, catch-up fraction 0.88 (date jackknife 0.10 to 1.65). So the shape is present within clusters but small and variable between dates. It does not forecast one date from the others, especially where each start has few or no silences to be compared with (73 have none).
 
 ## Limits
 
