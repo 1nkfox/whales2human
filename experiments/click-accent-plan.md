@@ -29,3 +29,10 @@ individual contrary examples and deletion ranges, independently recompute
 slopes. Replay with python3 -IB experiments/click_accent.py "$D"
 using inputs.sha256 and may-audio.sha256. Seek independent paired
 receivers and new dates before interpreting a surviving association.
+
+## Supplemental inventory check after the primary score
+
+I overlooked 143a 6 in the directory. Preserve the 16-clip results
+(1.799 and 1.056 ms/kHz, both unstable to clip deletion). Add 143a 6
+only as a sensitivity on 23 May under exactly the same rules. Recount
+next gaps at most 20 ms and audit cross-recorder duplicate intervals.
