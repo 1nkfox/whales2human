@@ -116,7 +116,7 @@ def blocks(rows, unsafe, why):
                     why["unsafe"] += 1
                 else:
                     recent = [r for r in safe if a.start - 10*S <= r.start < a.start]
-                    history = (any(r.role == b.role for r in recent),
+                    history = (any(r.focal == "0.0" and r.role == b.role for r in recent),
                                any(r.focal == "1.0" for r in recent))
                     dist = min((abs(t - b.start) for t in marks), default=math.inf)
                     voices[b.role].append(Pause(a.line, b.line, a.end, b.start - a.end,
@@ -311,6 +311,29 @@ def calibration(tags, calls, unsafe, beta=None):
     return beta
 
 
+def pulse_medians(rows, selected, unsafe):
+    """Require three positive, measured intervals between pulses on the tag's grid."""
+    from fractions import Fraction
+    from statistics import median
+
+    grid = 125 if selected[0].tag in ("115b", "133b", "134a") else 120
+    medians = {}
+    for c in selected:
+        if c.line in unsafe:
+            continue
+        ticks = []
+        for j in range(1, 41):
+            x = Fraction(rows[c.line-2][f"IPI{j}"] or "0")
+            if x > 0 and x != 65535:
+                value = Fraction(round(grid*x), grid)
+                if abs(x-value) > Fraction(1, 100000):
+                    raise ValueError(f"Off-grid IPI on line {c.line}")
+                ticks.append(value)
+        if len(ticks) >= 3:
+            medians[c.line] = median(ticks)
+    return medians
+
+
 def source_check(tags, rows, calls, unsafe):
     """Post hoc only. The return's measured IPI is unavailable to a forecaster."""
     from fractions import Fraction
@@ -336,21 +359,7 @@ def source_check(tags, rows, calls, unsafe):
             for group in voices:
                 score(group, starts, cases=cases)
         record("no short gaps", cases)
-        grid = 125 if tag in ("115b", "133b", "134a") else 120
-        medians = {}
-        for c in selected:
-            if c.line in unsafe:
-                continue
-            ticks = []
-            for j in range(1, 41):
-                x = Fraction(rows[c.line-2][f"IPI{j}"] or "0")
-                if x > 0 and x != 65535:
-                    value = Fraction(round(grid*x), grid)
-                    if abs(x-value) > Fraction(1, 100000):
-                        raise ValueError(f"Off-grid IPI on line {c.line}")
-                    ticks.append(value)
-            if len(ticks) >= 3:
-                medians[c.line] = median(ticks)
+        medians = pulse_medians(rows, selected, unsafe)
         reference = [medians[c.line] for c in selected
                      if c.focal == "1.0" and c.line in medians]
         if len(reference) < 10:
@@ -371,6 +380,67 @@ def source_check(tags, rows, calls, unsafe):
         n, changed, gains = zip(*group)
         print(label, "n changed varying dates total dates gain", sum(n), sum(changed),
               sum(x > 0 for x in changed), len(n), round(fmean(gains), 7))
+
+
+def order_check(tags, rows, calls, unsafe):
+    """Post hoc timing diagnostic. Never use the later starts for prediction."""
+    from fractions import Fraction
+    from statistics import stdev
+
+    # Inclusive integer endpoints. Ignore simultaneous starts in both directions.
+    bands = [("under 50", 1, 50*MS-1), ("50 to <200", 50*MS, 200*MS-1),
+             ("200 to 1000", 200*MS, S), ("under 200", 1, 200*MS-1),
+             ("full", 1, S), ("over 1000 to 2000", S+1, 2*S)]
+    data, overlap = defaultdict(lambda: defaultdict(list)), Counter()
+    near = known = 0
+    for tag in tags:
+        selected = [r for r in calls if r.tag == tag]
+        ipi = pulse_medians(rows, selected, unsafe)
+        by_start = {c.start: c for c in selected if c.focal == "1.0"}
+        for _, _, starts, voices in blocks(selected, unsafe, Counter()):
+            for group in voices:
+                for b in group:
+                    d = b.first
+                    # Put the actual returning pause first.
+                    risk = [b] + [p for p in group if p != b and p.first >= d]
+                    lags = [[p.origin+d-a for a in starts if a > p.origin
+                             and abs(p.origin+d-a) <= 2*S] for p in risk]
+                    for sign, direction in [(1, "before"), (-1, "after")]:
+                        same = [[sign*t for t in ts if sign*t > 0] for ts in lags]
+                        overlap[direction] += sum(sum(t <= S for t in ts) > 1 for ts in same)
+                        for name, lo, hi in bands:
+                            cue_here = [any(lo <= t <= hi for t in ts) for ts in same]
+                            y, p = int(cue_here[0]), sum(cue_here)/len(risk)
+                            term = y, p, math.log1p(y)-math.log1p(p)
+                            data[direction, name][tag].append(term)
+                            if (name == "under 200" and d > 200*MS) or (name == "200 to 1000" and d > S):
+                                data[direction, name+" full room"][tag].append(term)
+                    recent = [t for t in lags[0] if 0 < t <= S]
+                    if recent:
+                        a = by_start[b.origin+d-min(recent)]
+                        if a.line in ipi and b.line in ipi:
+                            known += 1
+                            near += abs(ipi[a.line]-ipi[b.line]) <= Fraction(1, 10)
+                            if b.line == 3190:
+                                print("A and B pulse intervals at", a.line, b.line,
+                                      *(round(float(ipi[j]), 6) for j in (a.line, b.line)))
+    print("Risk queries with multiple A starts in one second", dict(overlap))
+    print("B within 0.10 ms of preceding A / measured joins", near, known)
+    for (direction, band), dates in data.items():
+        all_rows = [r for terms in dates.values() for r in terms]
+        y, p, _ = zip(*all_rows)
+        gains = {k: fmean(term[2] for term in v) for k, v in dates.items()}
+        mean = fmean(gains.values())
+        print(direction, band, "ms, n O E gain", len(y), sum(y), round(sum(p), 5), round(mean, 7))
+        if direction == "before" and band in ("full", "200 to 1000"):
+            # Two-sided 95% Student interval, 6 df. Illustrative with reused dates.
+            if len(gains) != 7:
+                raise ValueError("Need seven dates for this critical value")
+            half = 2.446911851 * stdev(gains.values()) / math.sqrt(7)
+            print("t95", round(mean-half, 7), round(mean+half, 7))
+            if "133a" in gains:
+                print("Omit both May 2016 dates", round(fmean(
+                    v for k, v in gains.items() if k not in ("133a", "134a")), 7))
 
 
 def self_test():
@@ -395,6 +465,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--cases", action="store_true")
+    parser.add_argument("--order", action="store_true", help="compare both orders after scoring")
     parser.add_argument("--calibrate", action="store_true", help="post hoc sensitivity (NumPy)")
     parser.add_argument("--panel", choices=("dev", "later", "both"), default="both")
     args = parser.parse_args()
@@ -405,9 +476,13 @@ if __name__ == "__main__":
     if args.panel != "later":
         report(DEV, calls, unsafe, args.cases)
         source_check(DEV, rows, calls, unsafe)
+        if args.order:
+            order_check(DEV, rows, calls, unsafe)
     if args.panel != "dev":
         report(LATER, calls, unsafe, args.cases)
         source_check(LATER, rows, calls, unsafe)
+        if args.order:
+            order_check(LATER, rows, calls, unsafe)
     if args.calibrate:
         fitted = calibration(DEV, calls, unsafe)
         if args.panel != "dev":
