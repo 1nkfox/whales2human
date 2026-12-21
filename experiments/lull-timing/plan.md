@@ -105,3 +105,39 @@ Check date and recipient reuse by focal IDN, including a training
 exclusion for returning wearers. Unassigned codes cannot verify identity.
 Also bound separate nonnegative adjustments up to .10 for early and
 late calls. All thresholds, data and decision rules above remain fixed.
+
+## After development, before any later movement scores
+
+[First scorer](https://github.com/Waland2/whales2human/commit/bfea458b1afab0d7f92dc551734af731509f9e05).
+Across 278 calls on six dates the gain was .004665 (.296417 to
+.291752). Even .50 was better (.250000), 219/999 rotations did at
+least as well, and dropping ten cases on 078a reversed the gain.
+The odd grid lost .005780 on 271 calls. The main test stays unchanged.
+
+**What moved with the grid?** Check the same source lines surviving
+both schedules separately. An early call on one must be late on the
+other. Compare how often each clock points to the quieter window.
+Also average the two Brier savings on the common set. This is a
+retrospective check, never a filter for the main forecasts.
+
+**Remove the grid.** Issue at the third mark of the same kind of
+opening (gaps ≥10 ms, sum ≤0.5 s), waiting until at least 50 ms from
+onset t to check competing starts within 50 ms. No bin, no later
+start exclusion. Take the first then skip onsets less than 4 s
+from the last scheduled one. Use the same tags, dates and release
+guards, finite history from t−5 and follow-up through t+5.
+Use the last sample at or before each endpoint relative to t.
+
+Compare both halves of the predicted lull to their outer neighbours
+two seconds away. Let R(j) be net rotation in [t+j, t+j+1]. Score
+half a point each for R(2) < R(4) and R(3) < R(1), half credit
+for ties. A steady rise or fall gives exactly .5. Mirror around t
+for the earlier control, substituting R(−j−1) for R(j). Each
+opening gets one score. A localized lull should score ≥.55 on
+average by date and beat the mirror by ≥.05 on both panels. Require
+≥80 cases and ≥4 dates in each panel. Missing a point target with
+support retires this secondary prediction. To be promising also
+require positive date-deletion margins over the mirror and a positive
+paired date bootstrap lower endpoint. Repeat on accumulated travel.
+Keep this diagnostic separate, even if it disagrees with the main test.
+It was prompted by the development grid reversal. No new encounters.
