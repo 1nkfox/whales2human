@@ -116,3 +116,20 @@ date of a repeated wearer from training in the identity check. The April
 clock challenges reselect at each offset. The planted effect adds
 log(1.1) × cue / log(2) to all targets before refitting. It tests the
 design at a known scale, without changing history. No manual exclusions.
+
+## Development decision before April
+
+[Scorer freeze](https://github.com/ormeilu/whales2human/commit/3f56896a064b7907183aacf4df9208835c58b2e9).
+The copy test fixture initially expected one wide match. Four are possible
+(two starts on each side). Fixed that expectation before any scoring.
+The independent reconstruction matches 5,726 rows. Context .18017968,
+plus .18024424. Retire on the primary score despite three small date
+wins and four positive coefficients. Removing 061 flips the sign. Even
+the planted rise saved only .17834%, below the 1% candidate threshold.
+
+Keep the April run unchanged. For diagnosis after looking at development,
+remove each 10-minute block of test errors in turn (both directions,
+fixed predictions). Also compute the best possible saving if an analyst
+could multiply all fitted adjustments by one nonnegative number chosen
+after seeing the targets. Report the spread of actual cue sizes to put
+the planted change in context. These checks do not select a new forecast.
