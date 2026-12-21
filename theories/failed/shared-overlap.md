@@ -8,8 +8,10 @@
 
 A tag on a sperm whale records the wearer's own codas loudly, plus the codas of other whales nearby.
 Earlier work ([#104](https://github.com/DenisSergeevitch/whales2human/pull/104)) found that a second
-whale often starts a coda *while* the first is still calling, more often than chance. If true, whales
-overlap on purpose (chorus) rather than strictly taking turns. But an annotation artefact could
+whale often starts a coda *while* the first is still calling, more often than chance. If that is real,
+whales do not strictly take turns; it would not by itself say whether they join a call on purpose or
+simply call in the same busy stretch. (Earlier version of this sentence: "If true, whales overlap on
+purpose (chorus) rather than strictly taking turns.") But an annotation artefact could
 produce the same pattern: some rows marked as "another whale" may really be the wearer's own clicks
 labelled a second time. Such a row would start inside the wearer's coda by construction.
 
@@ -18,7 +20,10 @@ tags, other voices started inside the wearer's codas **313 times against 179.2 e
 Removing every row that shares at least two clicks (within 1 ms) with a wearer coda, or copies one,
 removed only **4.7%** of that excess. The excess remains **1.72×** (304 vs 176.5) among other-voice rows
 whose clicks are independent of the wearer's. So the double-annotation explanation fails, and the
-excess is **consistent with** genuine overlap by other whales. It does not show why they overlap, or
+excess is **consistent with** genuine overlap by other whales. This result refutes only the
+shared-click explanation. Much of the excess is already present when onsets are moved by just 2 s
+(post hoc, below), so other voices clustering around an ongoing exchange and deliberately joining a
+coda in progress both remain compatible with these counts. It does not show why they overlap, or
 that the wearer heard them.
 
 ## Question and prediction
