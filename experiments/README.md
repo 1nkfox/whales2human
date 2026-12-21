@@ -1573,6 +1573,14 @@ distance to get `to_equality_ms`. A negative value means E already
 passed 83 before the gain. Verify the next boundary with
 `next_after_gain_ms`. Expect three positive margins per table.
 
+For [the net gain to 84](../theories/current/overlap-boundaries.md#does-the-84th-overlap-take-the-ratio-back-above-one)
+use the same `--triple-edges` rows. `contact_84_ms` is the total extension
+to contact. `event_84` enters just beyond it. `E_at_84`, `margin_84`
+and `R_after_84` give E, 84 − E and 84/E in that limit. Expect three
+positive margins per table. Compare `E84_ms` (where E reaches 84)
+with `contact_85_ms` and check the actual count `O_at_E84`.
+`ties_84_ms` lists isolated dips to 83 before the 85th event.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).

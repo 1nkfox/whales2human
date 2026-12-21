@@ -467,6 +467,36 @@ briefly disagree (1.000000168 on S01, 0.999999780 on S19A). At 1135 ms
 both are below one. These hypothetical extensions are far outside the
 match tolerance.
 
+### Does the 84th overlap take the ratio back above one?
+
+**Yes on the same three edges on both clocks.** Keep extending one
+edge from its original position. Skip reversals when counting net gains.
+At each contact below O is still 83 and the full all-start ratio is
+below one. The new event counts strictly beyond contact.
+
+| Edge extended | Contact for 84 in ms (S01 / S19A) | New event | E at contact | Ratio just beyond |
+|---|---:|---|---:|---:|
+| 1376 start | 1292.5597 / 1292.5597 | 1374 → 1376 | 83.072 | **1.01117** |
+| 1347 end | 3071.6930 / 3071.6906 | 1347 → 1349 | 83.885 | **1.00137** |
+| 1376 end | 3118.5286 / 3118.4708 | 1376 → 1379 | 83.907 | **1.00111** |
+| 1340 end | 4111.8754 / 4111.8750 | 1340 → 1342 | 84.360 | 0.99573 |
+| 1347 start | 5374.0583 / 5374.0583 | 1344 → 1347 | 84.937 | 0.98897 |
+| 1340 start | 7337.0750 / 7337.0750 | 1338 → 1340 | 85.834 | 0.97863 |
+
+The same slope puts **E = 84 at 3323.089552 / 3323.019013 ms**.
+Only the two later ends of 1347 and 1376 have exactly 84 events
+there. Their ratios return to one and then fall below it. For both
+edges of 1340 and the earlier start of 1347, O is still 83 there.
+
+**The earlier start of 1376 behaves differently.** From just past
+1292.5597 through 2617.2818 ms, O is 84 and the ratio exceeds one
+except at exactly 2153.4 and 2479.1 ms. At those two ties with 1375
+and 1374, respectively, O dips to 83 and the ratio falls below one.
+Immediately past each tie the event returns in reverse. Strictly past
+2617.2818 and 2651.0213 ms, starts inside 1372 and 1373 bring O to
+85 and then 86. At E = 84 the actual ratio is 86/84, still above one.
+These movements are hypothetical. The observed triple still has 82 events.
+
 ## Limits
 
 This compares segmentation within recorders, unlike the cross-tag

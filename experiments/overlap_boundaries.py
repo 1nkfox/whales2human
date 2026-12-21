@@ -376,7 +376,18 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
         hit, following = outward[:2]
 
         def at(h):
-            return events(x[0]-h, x[-1]) if left else events(x[0], x[-1]+h)
+            # A ratio can reach one between finite-decimal event boundaries.
+            if left:
+                return events(Fraction(x[0])-Fraction(h), x[-1])
+            return events(x[0], Fraction(x[-1])+Fraction(h))
+
+        def first_gain(target):
+            # Equal starts can reverse a pair without a net gain.
+            a, b = next((a, b) for a, b in pairwise(outward)
+                        if fixed + len(at((a+b)/2)) == target)
+            gained = set(at((a+b)/2)) - set(at(a))
+            assert fixed + len(at(a)) == target-1 and len(gained) == 1
+            return a, b, ids(gained)
 
         # The midpoint gives the event set just beyond contact, with no epsilon.
         after = at((hit+following)/2)
@@ -385,16 +396,20 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
         # At the new count the full ratio can return to one before the next event.
         back = (post-e)/rate
         returns = h < back < following
-        # A reversal can precede the first net gain (earlier start of 1347).
-        gain, stop = next((a, b) for a, b in pairwise(outward)
-                          if fixed + len(at((a+b)/2)) == o+1)
-        assert (x[0]-stop >= min(t[0] for t in others.values()) if left
-                else x[-1]+stop <= max(t[-1] for t in others.values()))
-        gained = set(at((gain+stop)/2)) - set(at(gain))
-        assert fixed + len(at(gain)) == o and len(gained) == 1
+        gain, stop, event83 = first_gain(83)
+        gain84, _, event84 = first_gain(84)
+        gain85, _, _ = first_gain(85)
         growth = rate * Fraction(gain)
         limit83 = (o+1-e)/rate
         assert o == 82 and limit83 < stop
+        limit84 = (84-e)/rate
+        room = (x[0]-min(t[0] for t in others.values()) if left
+                else max(t[-1] for t in others.values())-x[-1])
+        assert gain < gain84 < gain85 <= room and limit84 <= room
+        expected84 = e + rate*Fraction(gain84)
+        # Check the actual count at E=84 and at each tied start before 85.
+        ties = [a for a in outward if gain84 < a < gain85 and fixed+len(at(a)) < 84]
+        at_limit = fixed + len(at(limit84))
         yield dict(table=s, group=k, edge=side, delta_end_ms=float(delta),
                    duration_ms=float(x[-1]-x[0]), O=o, interval_cut_ms=float(cut),
                    order_limit_ms=float(limit), cut_reachable=cut < limit,
@@ -404,11 +419,16 @@ def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
                    R_full_beyond=float(post/(e+rate*h)),
                    full_return_ms=float(back) if returns else None,
                    window_ms=float(back-h) if returns else None,
-                   gain_event=ids(gained), gain_contact_ms=float(gain),
+                   gain_event=event83, gain_contact_ms=float(gain),
                    E_initial=float(e), delta_E_at_gain=float(growth),
                    E_at_gain=float(e+growth), margin_83=float(o+1-e-growth),
                    equality_83_ms=float(limit83), to_equality_ms=float(limit83-Fraction(gain)),
-                   next_after_gain_ms=float(stop))
+                   next_after_gain_ms=float(stop),
+                   event_84=event84, contact_84_ms=float(gain84),
+                   E_at_84=float(expected84), margin_84=float(84-expected84),
+                   R_after_84=float(84/expected84), E84_ms=float(limit84),
+                   O_at_E84=at_limit, ties_84_ms="|".join(str(float(a)) for a in ties),
+                   contact_85_ms=float(gain85))
 
 
 def interactions(cases, audit, keys):
