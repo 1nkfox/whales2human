@@ -2,7 +2,12 @@
 
 T-495 · [#495](https://github.com/DenisSergeevitch/whales2human/pull/495) · @zelibobi4 with OpenAI Codex · 2026-12-21 · exploratory
 
-**Inconclusive.** The second whale beat its own previous three minutes'
+**The 2019 result was inconclusive and depended heavily on one direction.**
+The [separate 2005 and 2017 test](../failed/stroke-transfer.md) lost on
+all three groups. Retire this forecast. Whether confirmed arrivals
+predict individual stroke timing remains open.
+
+**Original 2019 analysis.** The second whale beat its own previous three minutes'
 highest tail-stroke count in **25 of 122** minutes after a new feeding
 buzz on the other tag (20.5%), versus **235 of 1,372** comparison minutes
 (17.1%). The forecast improved on three of four pairs, but saved **0.52%**
@@ -131,3 +136,31 @@ On new pairs measure the actual arrival on B and stroke times on a
 synchronized clock. Match depth, prey layer and prior effort, keep a
 complete pre-arrival control and test the frozen rule once. The existing
 records cannot distinguish a response from shared conditions.
+
+## Direction check after review
+
+[@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/495#pullrequestreview-6436539815)
+reproduced the primary scores and identified a dependence on 259a→259b.
+We checked all eight directions after seeing the review. Those 60
+decisions include 4/11 highs after starts vs 2/49 after zeros. Their
+mean saving was +.011944, compared with −.001034 in the reverse direction.
+Deleting 259a→259b left +.000493 with fixed fits. Refitting left
+**+.000345** vs +.002216 originally, an 84% reduction. The pair gains
+were −.001144, +.000985, +.002571 and −.001034. Only two improved.
+This post hoc subset would miss the original three-win rule. It does
+not change the original verdict. The other seven refit deletions left
++.001392 to +.003976.
+
+The 1,999 rotations include identity shifts in each direction-hour block.
+Without 259a→259b, 514 shifts matched or beat the fixed-fit saving vs
+53 originally. Weighting all original decisions equally gave +.001240
+(.270%). At −10 s the refitted saving was −.001703 on 1,491 decisions.
+Lag is constant within direction and may act as a direction label.
+
+Our exact direction scores differ from the review (+.012196 and −.001677,
+refit deletion +.000236, pooled +.001309). We could not identify the cause.
+A separate [BFGS fit from row names](../../experiments/stroke_refit.py)
+agreed with the branch calculations within 1e-6. Both analyses find a fragile
+gain. The first public plan was uploaded after local scoring, so the 2019
+result remains exploratory. The [transfer plan](../../experiments/stroke-transfer-plan.md)
+was public before evaluating the earlier deployments.
