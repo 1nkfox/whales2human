@@ -4377,3 +4377,12 @@ E_own 110.9788, O/E_own 1.2525, beta 0.319522, HR 1.3765, jackknife SE
 0.250798, HR 95% CI 0.8419 to 2.2504`. The checker prints the same frozen-cohort
 fit, `O=275 E_own=180.748088 beta_z=0.600111 HR=1.822321 jackknife
 SE=0.230436 HR CI=[1.160043, 2.862699]`.
+
+After the post hoc review checks were added, every command above was re-run
+on the final scripts. The commands were the self-tests, the full 499-rotation
+scorer run, `--posthoc`, `--posthoc-target`, the full checker, and both new
+modes on scorer and checker. All frozen and earlier post hoc lines are
+unchanged, including `VERDICT: supported` and identical case tables on all
+1,774 intervals. The new modes do not touch the frozen run. The scorer
+self-tests now also cover the coda-IPI reader (0, 65535 and blanks skipped)
+and the removal helper.
