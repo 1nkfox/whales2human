@@ -160,3 +160,21 @@ no future pressure but its threshold was chosen after inspection.
 Repeat the single-crossing challenge on the rescore without 061c as
 recipient. Keep the original scores, the separate field screen and
 the April replay intact.
+
+Without those seven cases, Brier was .197501 → .198863 across 61.
+The low-range exclusion removed 17 cases and lost .008992. I looked
+at the final ascents in 600 s blocks, then measured the last 300 s
+ending at the last >30 m sample on every tag, including after possible
+release. This is a descriptive check on the 061c concern. It does
+not establish a release time or affect any forecast.
+
+## Can changing the odds multiplier alone rescue this rule?
+
+After the observed errors, bound the best possible development saving
+for any common odds multiplier ≥1 in place of 2. Hold the baseline,
+fast cutoff, neighbors and expected fast proportion fixed. Do this on
+the original grid with and without 061c as recipient. Use monotonicity
+of each individual loss between successive settings to cover the entire
+range, including the limit at infinity. Check the original .005 minimum.
+This deliberately allows hindsight and only measures what could fit
+these decisions. Keep the April replay and the primary verdict fixed.

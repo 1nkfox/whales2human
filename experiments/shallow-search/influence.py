@@ -7,6 +7,7 @@ from itertools import product
 from pathlib import Path
 
 import numpy as np
+from scipy.io import loadmat
 
 sys.path.insert(0, str(Path(__file__).parent.resolve()))
 import score
@@ -71,7 +72,27 @@ def coverage(tags, rows):
     score.predict([r for r in rows if r not in flat])
 
 
+def last_ascent(root):
+    """Descriptive only. Read beyond the scoring guards, including after release flags."""
+    print("last >30 m: tag, second, inside W02 exclusion, rise m/s, pitch SD, heading cycles")
+    for name in sorted(score.PINS):
+        if not name.startswith("S06/"):
+            continue
+        k = Path(name).stem[5:9]
+        data = loadmat(score.checked(root, name), variable_names=["p", "pitch", "head"],
+                       squeeze_me=True)
+        p = data["p"]
+        end = np.flatnonzero(p > 30)[-1]
+        start = end - 3000
+        period = slice(start, end+1)
+        head = np.unwrap(data["head"][period])
+        print(k, end/10, start >= score.STOP.get(k, np.inf)*10,
+              round((p[start]-p[end])/300, 3), round(np.degrees(data["pitch"][period]).std(), 3),
+              round((head[-1]-head[0])/(2*np.pi), 2))
+
+
 def main(root):
+    last_ascent(root)
     tags = score.inputs(root, score.DEV)
     savings = []
     for phase in range(60):

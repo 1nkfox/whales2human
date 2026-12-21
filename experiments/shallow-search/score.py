@@ -175,7 +175,8 @@ def opportunities(tags, pair, phase=0):
     counts["kept"] = len(cases)
     assert 2*counts["grid"] == sum(counts.values())
     print(pair, dict(counts), "marks", len(errors), "median/max |z-p|",
-          np.median(errors) if errors else None, max(errors, default=None))
+          np.median(errors) if errors else None, max(errors, default=None),
+          "over 2 m", sum(e > 2 for e in errors))
     return cases
 
 
@@ -236,7 +237,9 @@ def predict(rows, april=False, verbose=False, simple=False, writer=None, shift=0
                   "Brier", base[m].mean(), plus[m].mean())
             for flag in [1, 0]:
                 ids = idx[z[idx] == flag]
+                reached = {(rows[i].b, rows[i].crossing) for i in ids if y[i]}
                 print("  fast" if flag else "  slower", y[ids].sum(), "/", len(ids),
+                      "distinct", len(reached), "gaps", sum(rows[i].gaps for i in ids),
                       "prior change", np.mean([rows[i].prior for i in ids]) if len(ids) else "-")
         if not april:
             rng = np.random.default_rng(509)
