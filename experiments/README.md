@@ -4257,6 +4257,7 @@ P="$D/cu-env/bin/python"
 "$P" -I experiments/catch_up_check.py "$D"
 "$P" -I experiments/catch_up_rivals.py "$D"
 "$P" -I experiments/catch_up_posthoc.py "$D"
+"$P" -I experiments/catch_up_posthoc.py "$D" --per-tag
 ```
 
 If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` and `https://github.com/lemonleks/whales2human`). Tested with Python 3.13.3 and xlrd 2.0.2.
@@ -4270,7 +4271,10 @@ If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (
   - rotation p_lower(b1) 0.0020, p_upper(b2) 0.0220;
   - "VERDICT: withheld starts return".
 - **The recount** takes about 3 minutes and prints the same numbers, together with the profile (3–3.5 s HR 1.545984, 3.5–4 s 1.736509).
-- **`catch_up_rivals.py`** (post hoc) takes about 40 s. It prints three seeds for each of the shared-tempo, foresight, unmarked and mislabelled worlds. Only the foresight world gives C above 0.5 (1.234–1.260).
-- **`catch_up_posthoc.py`** (post hoc) takes about 25 s. It refits the frozen model with same-cluster risk sets: b1 HR 0.725278, b2 HR 1.176933, C 0.875938 (date jackknife 0.099758 to 1.652118). The tag version prints the frozen numbers again.
+- **`catch_up_rivals.py`** (post hoc) takes about 40 s. It prints three seeds for each of the shared-tempo, foresight, unmarked and mislabelled worlds. Only the foresight world gives C above 0.5 (1.234–1.260); its band hazard ratios (b1 0.014–0.017, b2 4.183–4.604) are far from the observed ones.
+- **`catch_up_posthoc.py`** (post hoc) takes about 25 s. It refits the frozen model with same-cluster risk sets: b1 HR 0.725278 (date jackknife 0.496161 to 1.060197), b2 HR 1.176933 (0.924002 to 1.499099), C 0.875938 (0.099758 to 1.652118). The tag version prints the frozen numbers again.
+- **`catch_up_posthoc.py --per-tag`** (post hoc, added after review) takes about 4 s. Per tag it prints its date, its starts, its part of the pooled O − E* and the frozen model fitted on that tag alone. Expect sw061b (2015-03-02) with 378 starts, alone b1 HR 0.798, b2 HR 1.018 and C 0.22, and "sum over tags: O-E* b1 -35.46, b2 +44.24".
+
+All recorded outputs are in [catch-up-checks.md](catch-up-checks.md#added-after-scoring-following-review-21-december-2026).
 
 No manual steps.
