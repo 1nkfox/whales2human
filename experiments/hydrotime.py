@@ -250,11 +250,49 @@ def score(data, tags, details):
         print('H'+str(j+1), fmt([gain.mean(), min(omit), max(omit)]), int(sum(gain>0)))
 
 
+def sensitivity(data):
+    """Omit a development date everywhere, including training standardization."""
+    def evaluate(training, tests):
+        results = []
+        varying = np.zeros(3)
+        total = 0
+        for tag in tests:
+            train = stack([x for k in training if k != tag for _, x in data[k]])
+            blocks = [x for _, x in data[tag]]
+            test = stack(blocks)
+            total += len(blocks)
+            varying += sum(np.ptp(x[:, [11, 23, 12]], axis=0) > 0 for x in blocks)
+            full, slopes = conditional(train, test)
+            delayed, _ = conditional(train, test, audit=2)
+            h3 = conditional(train, test, omit=2)[0] - full
+            lag = conditional(train, test, omit=2, audit=2)[0] - delayed
+            h4 = conditional(train, test, omit=3)[0] - full
+            results.append([h3.mean(), lag.mean(), h4.mean(), slopes[-2] < 0])
+        if len(tests) < 3 or total < 20 or min(varying) < 10:
+            raise ValueError("insufficient date deletion support")
+        return np.array(results)
+
+    def report(label, scores):
+        gains = scores[:, :3].mean(axis=0)
+        print('refit', label, fmt(gains), 'negative H3', int(scores[:, 3].sum()), 'of', len(scores))
+
+    print('refit order: H3 H3_lag1 H4')
+    original = evaluate(DEV, DEV)
+    report('all dev', original)
+    report('all later', evaluate(DEV, LATER))
+    for i, removed in enumerate(DEV):
+        keep = DEV[:i]+DEV[i+1:]
+        report(removed+' score_only', np.delete(original, i, axis=0))
+        report(removed+' dev', evaluate(keep, keep))
+        report(removed+' later', evaluate(keep, LATER))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('table', type=Path)
     ap.add_argument('root', type=Path)
     ap.add_argument('--details', action='store_true')
+    ap.add_argument('--refits', action='store_true')
     args = ap.parse_args()
     rows = read(args.table)
     data = {}
@@ -267,6 +305,8 @@ def main():
             maximum = max(maximum, uses)
         print('selection', dict(counts), 'max_reuse', maximum)
         score(data, tags, args.details)
+    if args.refits:
+        sensitivity(data)
 
 
 if __name__ == '__main__':
