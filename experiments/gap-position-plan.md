@@ -42,3 +42,16 @@ on nonpositive context gain with at least 50 targets on five dates,
 otherwise inconclusive if gates missed. Recount cases separately.
 Run python3 -I experiments/gap_position.py CSV for source lines, misses
 and paired losses. No new encounters or verified reception claimed.
+
+## Post hoc audit after the negative result
+
+The original context omitted available wearer motion. Keep the original
+decision and scores. Refit both models on identical covered returns with
+and without Jacobs et al. [S06](../SOURCES.md#s06-depth-and-posture) v2
+depth and pitch, plus their changes over five seconds. Use median
+five-sample windows at 10 Hz ending one and six seconds before A starts
+on the S01 file clock. Require a finite intervening trace. Use the
+original folds, score and controls. Repeat without the archive dispute
+screen because it can affect availability of the older history feature.
+Separate exclusion counts and check the minimum lead over the next
+marked start. This audit cannot supply replication or rescue the rule.
