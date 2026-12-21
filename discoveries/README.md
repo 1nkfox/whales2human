@@ -4,10 +4,11 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 
 | Record | Prediction | Status | What you can inspect |
 | --- | --- | --- | --- |
-| [W01](closing.md) | How soon a rapid sequence ends | Transferred across collections | Raw annotation replay, same-date controls, abstentions |
+| [W01](closing.md) | How soon a rapid sequence ends | Transferred across collections | Raw annotation replay, same-date controls, abstentions; [order-preserving sensitivity check](closing-gap-order.md) |
 | [W02](dive.md) | How long the caller stays submerged | Exploratory, seven dates | All 45 decisions, movement comparison and original sensor replay for the selected events |
 | [W03](paired-starts.md) | When two voices can start a different rhythm | A timing bound in selected cases | 19 derived pairs, an exception and rotations within recordings |
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
-| [W04 birth robustness](fourth-click-birth-robust.md) | Whether the Caribbean advantage survives leaving out the birth encounter | Robustness (T-197), reanalysis | Excluding-birth matched score with bootstrap, manual-vs-automatic effect, raw birth check |
+| [Pulse spacing](pulse-views.md) | Whether two tags registered the same change | A measurement counterexample | Two-tag matching, [competing peaks](pulse-views.md#two-possible-delays-in-one-click), [sound paths](../experiments/pulse-path.md) and [five-second forecasts](../theories/failed/pulse-turn-5s.md) |
+| [W04 birth exclusion](fourth-click-birth-robust.md) | Whether the Caribbean W04 advantage depends on the birth encounter | Qualification (T-197), reanalysis | Birth-exclusion counts, two annotation estimates, strict 160 ms boundary |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.

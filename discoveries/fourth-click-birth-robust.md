@@ -9,10 +9,12 @@ ranking reverses at birth), [#28](https://github.com/DenisSergeevitch/whales2hum
 
 ## One sentence
 
-The Caribbean W04 fourth-click advantage is **not an artifact of the single birth
-encounter or of its automatic annotation**: excluding birth it stays clearly
-positive (matched 38/78 vs 10.33 expected), and the per-case matched advantage is
-similar under manual (Dominica dev +0.354) and automatic (birth +0.397) annotation.
+Leaving out the birth encounter, the Caribbean matched result is **38/78 vs
+10.33**. The per-case matched advantage is **+0.354** on the manually annotated
+Dominica development rows and **+0.397** on the automatically annotated birth
+rows. Those are two estimates from different encounters. Whether annotation
+inflates the effect stays open unless the same recordings are scored under both
+methods.
 
 ## Why this matters
 
@@ -52,12 +54,14 @@ Caribbean excluding birth: matched 38/78 vs 10.33 (O−E **+27.67**), bootstrap 
 (Dominica 2015-03-02), 8 dates up / 1 down. The advantage is spread across Dominica
 dev, May and historical 2005–2012 — not concentrated in the birth encounter.
 
-### Manual vs automatic annotation give similar effects
+### Two observed annotation estimates
 
 Per-case matched advantage: Dominica dev (manual) **+0.354**, birth (automatic)
-**+0.397** — both ≥ 0.30 and within 0.05 of each other. The automatic annotator does
-not inflate the W04 effect. (Birth alone is one date, so its own gate is
-inconclusive; the comparison is descriptive.)
+**+0.397**. Different encounters received different annotation methods, so these
+two numbers do not show that the automatic annotator does not inflate the effect.
+Inflation stays open unless the same recordings are scored under both methods.
+Birth alone is one date, so its own gate is inconclusive; the comparison is
+descriptive.
 
 ### Independent raw birth check
 
@@ -72,9 +76,9 @@ independent verification flagged the unverified cause.)
 
 ## What this changes, and what it does not
 
-- **Confirms W04's robustness.** The Caribbean advantage is not birth-driven and not
-  an automatic-annotation artifact. This addresses the caveat on the W04 page and
-  complements #86's descriptive partitions with a scored exclusion and uncertainty.
+- **Keeps the birth-exclusion result.** Without the birth encounter the Caribbean
+  matched result is 38/78 vs 10.33. The manual and automatic per-case estimates
+  are +0.354 and +0.397 on different encounters. Annotation inflation stays open.
 - **Does not change W04.** All launch counts are reproduced exactly (Caribbean
   51/107, matched 48/99 vs 12). No new discovery; no recipient, word or translation
   claimed.
@@ -100,6 +104,7 @@ python3 -I experiments/w04_birth_robust_check.py --birth "$D/S05/Haifa_annotatio
 ```
 
 The first prints `launch Caribbean guard PASS`, Caribbean excluding birth `matched
-38/78 vs 10.3333` / `robust (passes gate)`, and `Manual-vs-automatic ...
-similar=True`. The second prints `OK: independent recount agrees on every decisive
-count.`
+38/78 vs 10.3333` / `robust (passes gate)`, and the two per-case estimates. The
+`similar=True` flag is a descriptive comparison of those two encounters, not a
+test of annotation inflation. The second prints `OK: independent recount agrees
+on every decisive count.`

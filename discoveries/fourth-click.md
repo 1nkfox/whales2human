@@ -20,7 +20,7 @@ For each sharp case, find up to three mild calls from the same date and collecti
 
 ## How the conclusion could change
 
-The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven. A [robustness check](fourth-click-birth-robust.md) (T-197, [PR #197](https://github.com/DenisSergeevitch/whales2human/pull/197)) finds the Caribbean advantage survives leaving out the birth encounter (matched 38/78 vs 10.33) and is similar under manual and automatic annotation.
+The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven. A [robustness check](fourth-click-birth-robust.md) (T-197, [PR #197](https://github.com/DenisSergeevitch/whales2human/pull/197)) finds that leaving out the birth encounter leaves the Caribbean matched result at 38/78 vs 10.33. The manual Dominica development estimate is +0.354 and the automatic birth estimate is +0.397; those encounters used different annotation methods, so inflation stays open.
 
 The development sample excludes disputed duplicate assignments. Row 110 uses a nine-click reconstruction from [WhAM clip 1301](../SOURCES.md#s07-wham-clips). We left out the May file that inspired this comparison, `sw143a_Coda_8`. Later checks suggested at least one apparent seven could combine two shorter calls. We retain the original score and flag the ambiguity.
 
