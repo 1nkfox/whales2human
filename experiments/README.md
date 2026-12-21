@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Study T-724 older templates
+
+[T-724](../theories/current/older-templates.md) · [Plan](older-templates-plan.md)
+
+Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
+Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers), [S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/older_templates.py "$D/newCoverage/S82R/Results.xlsx" "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 3,264 reference rows, 16 earlier disputes and nine later.
+Case lines give date, S19A CSV line (header is 1), G, D, D wins on
+four gaps, duration and normalized gaps, then nearest of all five.
+Omissions show one target date at a time. The last checks show the
+all-tag support ceiling and the later tally without each library year.
