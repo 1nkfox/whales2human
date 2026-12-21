@@ -295,6 +295,8 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## Paired starts
 
+Run `python3 -I experiments/regular_deadline.py` for the [deadline test](../theories/failed/regular-deadline.md). Expect 3/3 compatible at onset, 1/3 at 200 ms and 0/3 at click two.
+
 ```sh
 python3 -I experiments/paired_starts.py
 ```

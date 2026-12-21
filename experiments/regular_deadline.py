@@ -1,4 +1,6 @@
 """Replay W03's three selected switches in tenths of a millisecond."""
+import csv
+from pathlib import Path
 from fractions import Fraction
 
 # Date, local tracks, B arrival, A second arrival relative to A onset
@@ -39,3 +41,18 @@ for _, _, start, _ in events:
     assert (start < witness[0]) == (start < deadline)
     if start >= deadline:
         assert start + 3 * Fraction(2*start, 3) > 6000
+
+# Check printed inputs against the full W03 ledger at its own precision.
+with Path(__file__).with_name("paired-starts.csv").open(newline="") as source:
+    rows = list(csv.DictReader(source))
+assert len(rows) == 19 and len({r["recording"] for r in rows}) == 5
+joint = [r for r in rows if r["both_split"] == "1"]
+assert len(joint) == len(events)
+for row in joint:
+    lag = Fraction(row["lag_ms"])
+    second = lag - Fraction(row["margin_ms"])
+    key = row["earlier"] + "/" + row["later"]
+    assert lag <= 250
+    assert (row["date"], key, round(10*lag), round(10*second)) in events
+    print(key, "unrounded deadline margin (ms)", float(lag - 200))
+assert sum(Fraction(r["lag_ms"]) < 200 for r in joint) == 2

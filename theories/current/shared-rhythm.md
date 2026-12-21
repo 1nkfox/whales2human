@@ -58,3 +58,5 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+@ignatnikitenko ([#491](https://github.com/DenisSergeevitch/whales2human/pull/491)) found [two starts before the 200 ms deadline](../failed/regular-deadline.md) assuming direct paths. Test shorter expectations against B’s own rhythm on new dates.
