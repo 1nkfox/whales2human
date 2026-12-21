@@ -4229,3 +4229,54 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Turn path
+
+[T-429 · #453](../theories/current/turn-path.md) · [plan](turn-path-plan.md)
+· [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S06 v2](../SOURCES.md#s06-depth-and-posture). Run from the repository
+root. Python 3.14.6 with NumPy 2.5.5 and SciPy 1.18.1 was used. D is a
+fresh external directory. To use existing files, skip the downloads.
+The full ZIP is about 3 GB. The 12 selected members also work when
+extracted individually. No manual labelling or clock fitting is needed.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+```
+
+Both programs verify the table and [MAT hashes](translator/sensors.sha256).
+The second reads the inputs independently and uses a quaternion chord
+distance. The original and corrected cases should agree **between
+programs** in each run. Output files go in the external directory.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -IB experiments/turn_path.py "$D" --cases "$D/first.tsv"
+"$P" -IB experiments/turn_path_check.py "$D" --cases "$D/check.tsv"
+cmp "$D/first.tsv" "$D/check.tsv"
+"$P" -IB experiments/turn_path.py "$D" --reverse-pitch --diagnostics --cases "$D/corrected.tsv"
+"$P" -IB experiments/turn_path_check.py "$D" --reverse-pitch --cases "$D/repeat.tsv"
+cmp "$D/corrected.tsv" "$D/repeat.tsv"
+```
+
+Expect 769 rows across 11 dates in each file. In order the fields are
+CSV line (header 1), tag, sample index, five comparison lags in seconds
+at the mark and five at the earlier control (each comma separated),
+then observed and predicted L, observed and predicted D in degrees/s,
+first at the mark and then at the control. Predictions are before the
+10% reduction. The first run prints `retire` (140/2048). The corrected
+run prints `candidate` (13/2048), a diagnostic on the same cases.
+The extra output checks both sensor conventions on all 12 files and
+rebuilds the history for the later forecasts. At +6, +12 and +18 s
+all three gains are negative. A separate check at seven offsets keeps
+767 common cases. No test here establishes hearing.

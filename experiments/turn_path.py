@@ -220,6 +220,79 @@ def show(series, names):
           and tail(delta) <= .05 else "retire")
 
 
+def diagnostics(root, series):
+    """Additional checks. Input series already uses the #429 sign."""
+    data = list(calls(root/"S19A/retag.csv"))
+    daily, seven, center = [], [], []
+    total = 0
+    for short in TAGS:
+        tag = "sw" + short
+        x = sensors(root, tag)
+        x[:, 2] *= -1
+        name = next(n for h, n in map(str.split, PINS.read_text().splitlines())
+                    if n[5:9] == short)
+        fields = loadmat(root/"S06"/name, variable_names=["Aw", "Mw"])
+        a, m = (fields[k][:len(x):10] for k in ("Aw", "Mw"))
+        z = x[::10, 1:]
+        ok = np.isfinite(np.column_stack([z, a, m])).all(1)
+        ok &= (np.linalg.norm(a, axis=1) > 0) & (np.linalg.norm(m, axis=1) > 0)
+        check = []
+        for sign in (-1, 1):  # x already has negative pitch
+            transform = Rotation.from_euler("ZYX", z[ok]*[1, sign, 1])
+            aw, mw = (transform.apply(v[ok]/np.linalg.norm(v[ok], axis=1)[:, None])
+                      for v in (a, m))
+            check.extend([np.median(np.linalg.norm(aw-[0, 0, 1], axis=1)),
+                          np.median(abs(mw[:, 1]))])
+        print(tag, "field rows", ok.sum(), "Aw Mw original then reversed", *np.round(check, 8))
+        if tag not in series:
+            continue
+        same = {a.line: a for a in data if a.tag == tag}
+        starts = [np.array(sorted(a.t for a in same.values() if a.voice == v), dtype=np.int64)
+                  for v in ("1.0", "0.0")]
+        original_frame = x*[1, 1, -1, 1]
+        scored, full, side = [], [], []
+        for line, original in series[tag]:
+            k = same[line].t // TICK
+            shifts = [forecast(x, k+t, starts) for t in (60, 120, 180)]
+            if None in shifts:
+                continue
+            parts = [original[1], original[0]] + [s[1] for s in shifts]
+            g = [gains(p[0, 0], p[1, 0]) for p in parts]
+            scored.append(g)
+            # After the independent comment on #453, repeat both signs
+            # with three origins on each side. Use only common support.
+            origins = (k-180, k-120, k-60, k, k+60, k+120, k+180)
+            first, revised = [], []
+            for sensors_in_frame, store in ((original_frame, first), (x, revised)):
+                for origin in origins:
+                    result = forecast(sensors_in_frame, origin, starts)
+                    if result is None:
+                        store.append(np.nan)
+                        continue
+                    actual, base = result[1][:2, 0]
+                    store.append(gains(actual, base))
+            side.append(first[2:5])
+            if np.isfinite([first, revised]).all():
+                full.append([first, revised])
+        print(tag, "common", len(scored), "of", len(series[tag]))
+        if scored:
+            daily.append(np.mean(scored, axis=0))
+            center.append(np.mean(side, axis=0))
+        if full:
+            seven.append(np.mean(full, axis=0))
+            total += len(full)
+    result = np.mean(daily, axis=0)
+    print("L gain at -6 0 6 12 18 seconds", *np.round(result, 9))
+    print("minus early", *np.round(result[1:]-result[0], 9))
+    c = np.array(center)
+    margin = c[:, 1] - (c[:, 0]+c[:, 2])/2
+    print("original -6 0 6", *np.round(c.mean(0), 9), "center over sides", sum(margin > 0))
+    print("original center minus sides without 119a", round(np.mean(
+        [v for tag, v in zip(series, margin) if tag != "sw119a"]), 9))
+    for name, profile in zip(("original", "corrected"), np.mean(seven, axis=0)):
+        print("common seven", name, total, "from -18 to 18", *np.round(profile, 9))
+
+
 def test():
     x = np.zeros((2, 21, 3))
     x[0, :, 0] = np.deg2rad(np.interp(np.arange(21), [0, 10, 20], [0, 20, 0]))
@@ -241,6 +314,13 @@ if __name__ == "__main__":
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--reverse-pitch", action="store_true",
                         help="Additional run in the angle convention of #429")
+    parser.add_argument("--diagnostics", action="store_true",
+                        help="Check sensor conventions and shifted forecasts with #429 pitch")
     args = parser.parse_args()
+    if args.diagnostics and not args.reverse_pitch:
+        parser.error("--diagnostics requires --reverse-pitch")
     test()
-    show(*collect(args.root, args.cases, args.reverse_pitch))
+    series, names = collect(args.root, args.cases, args.reverse_pitch)
+    show(series, names)
+    if args.diagnostics:
+        diagnostics(args.root, series)

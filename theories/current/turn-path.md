@@ -1,0 +1,141 @@
+# Did the whale move less between the two measurements?
+
+T-429 · [#453](https://github.com/DenisSergeevitch/whales2human/pull/453) · @weals-theater with OpenAI Codex · 21 December 2026 UTC · exploratory
+
+A whale can turn 20° and come back. The angle between the two end
+positions is zero, yet it travelled through 40°. [#13](../failed/recipient-turn.md)
+flagged this problem. [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+reported a dip in the end-to-end angle 2–4 seconds after a companion's
+coda, with a dip before the call too. [#436](https://github.com/DenisSergeevitch/whales2human/pull/436)
+checked the body axis over eight seconds.
+
+**A shorter path remains plausible, but the first forecast failed.**
+The first calculation misread the sign of pitch. Correcting it improved
+the average forecast on these same recordings. The gain came from five
+of eleven dates and disappeared on the later dates as a group. Recheck
+on new encounters before interpreting this as a response.
+
+## A forecast at the first click
+
+Take a series marked on the wearer's tag as coming from another voice.
+Predict how far the wearer will turn in seconds 2–4. Sum the four
+shortest 3D rotations at half-second steps and divide by two to get L
+in degrees per second. D uses only the endpoints. L−D also picks up
+curvature and noise. It cannot count reversals.
+
+For the [planned test](https://github.com/weals-theater/whales2human/blob/a7fc46766eaa6be17570dd6b3d043d96ae114194/experiments/turn-path-plan.md),
+find five earlier moments on that tag matched for depth, change in depth,
+both rotation measures and recent calls. Take the median of their
+outcomes. Predict 10% less at the call. Compare squared errors on
+log(1 + rate), giving each date equal weight. Positive gain favors the
+cut. Shift the entire forecast back six seconds to test whether the same
+rule helps *before* the mark. That comparison uses the future mark to
+select the moment. Its target is part of the main forecast's history,
+and the selection rules exclude recent nonwearer starts. These windows
+are dependent and differ in more than the presence of a call.
+
+## A sign error changes the answer
+
+The [first scorer](https://github.com/weals-theater/whales2human/blob/9bd67657a437dfebc8e39fe62dfe04d64325f7fc/experiments/turn_path.py)
+read the file angles directly as ZYX rotations. The gain fell to
+−0.001062 when we left out the four cases on 29 April 2014. The contrast
+with the earlier window also missed the planned 0.05 cutoff. **Retire
+this first calculation.**
+
+During independent review we noticed that [the quaternion in #429](https://github.com/lazarevtill/whales2human/blob/d970f9a3c029824d70811a2dbc44ef24b56a4bb5/experiments/heard_call.py#L126-L140)
+uses ZYX(head, −pitch, roll). We repeated the selection of neighbors
+and the score with this convention. After seeing both scores we
+[specified a sensor check](https://github.com/weals-theater/whales2human/blob/8ba65269c44f7f8ae01e5e23da7c80e7f957da77/experiments/turn-path-plan.md#additional-checks-recorded-after-the-primary-score).
+It uses no calls. Rotate the normalized acceleration and magnetic
+vectors Aw and Mw out of the animal frame once per second.
+Across 383,451 complete samples, all 12 tags favor reversing pitch.
+The per-tag median distance of Aw from vertical fell from 0.456–1.714
+to below 0.000001. The median absolute east component of Mw fell from
+0.101–0.268 to below 0.000001. This is internal consistency. The angles
+can derive from these very sensors. It cannot validate the compass
+or show that the tag followed the body perfectly.
+
+| Angle convention | History loss | With cut | Gain | Earlier gain | Difference | One-sided date sign tail |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First | 0.510103 | 0.504632 | +0.005471 | −0.013714 | +0.019185 | 140/2,048 |
+| Corrected, same cases | 0.296481 | 0.287974 | +0.008507 | −0.007686 | +0.016193 | 13/2,048 |
+
+Compare forecasts **within** a row. Changing coordinates changes the
+target. For each row flip the sign of each date's gain difference in all
+possible ways. The tail is a symmetry reference. The corrected row
+clears the numerical gates only on reanalysis. It cannot replace the
+first result. The same cases and much of the same history recur.
+
+## Try to break the corrected result
+
+- **Use the last two seconds instead.** Repeating the previous path rate
+  beat both matched forecasts at 0.268390. Cutting that simpler forecast
+  by 10% gave 0.264582. A downward adjustment can also correct ordinary
+  regression toward typical speed.
+- **Look inside the turn.** Mean L minus its forecast was −0.287°/s.
+  For D it was +0.115°/s and for excess path +0.035°/s. Each has its own
+  median reference. The first convention gave +1.840°/s for L. On a
+  log scale a forecast can improve even when the raw average rises.
+  Corrected D gain was +0.004956. L gains at 0.1 and 1 s steps were
+  +0.006065 and +0.007851. Dropping heading when measuring the path
+  but keeping the neighbors gave +0.007706. Noise can inflate fine steps.
+- **Move the clock.** After scoring, on all 769 cases, restarting the
+  forecast 6, 12 and 18 seconds later gave −0.009111, −0.012868 and
+  −0.012184. Other calls can occur at those times. We also reproduced
+  [@vezmenov’s independent timing check](https://github.com/DenisSergeevitch/whales2human/pull/453#issuecomment-7900762733)
+  on the original coordinates. The middle gain exceeded the average at
+  ±6 s on 9 of 11 dates. Restricting both conventions to 767 cases with
+  all seven offsets from −18 to +18 s in 6 s steps, only zero gave
+  positive gains (+0.005033 original, +0.008153 corrected). These
+  post hoc checks describe timing. They do not identify a cause.
+- **Remove dates.** Corrected gain ranged from +0.003050 to +0.013649
+  and the contrast from +0.008247 to +0.020352. Removing the largest
+  date left +0.008426. Give the same sign to repeated wearers FORK
+  and TBB within each name and the tail becomes 2/512. One wearer is
+  unidentified. Removing either repeated wearer left a positive gain.
+- **Separate the dates.** Six of seven development dates supplied 618
+  cases, mean gain +0.016100. The other five scored dates gave −0.000604
+  on 151 cases. April 2015 and later had been examined previously.
+  None of these are fresh tests.
+
+| Tag | Cases | Corrected gain | Earlier gain |
+| --- | ---: | ---: | ---: |
+| 106a | 12 | +0.023649 | +0.020545 |
+| 114a | 0 | — | — |
+| 119a | 4 | +0.063078 | −0.032581 |
+| 061b | 321 | +0.009325 | −0.000411 |
+| 078a | 64 | −0.007173 | −0.014897 |
+| 085a | 154 | −0.007415 | −0.010927 |
+| 090a | 63 | +0.015138 | −0.008344 |
+| 091a | 27 | +0.057352 | +0.046928 |
+| 097a | 21 | −0.003927 | +0.007416 |
+| 100a | 15 | −0.042904 | −0.056314 |
+| 103a | 61 | −0.006644 | −0.024096 |
+| 115b | 27 | −0.006897 | −0.011867 |
+
+Line 3508 of the retagged CSV, counting the header as 1, shows why
+the small date matters. The corrected forecast fell from 14.417 to
+12.975°/s against 4.777. On line 3559 it fell from 3.715 to 3.343
+against 5.203, making the miss worse.
+
+## Coverage and next test
+
+[Assayag, Gero, Paradise and Diamant, DSWP S19A](../../SOURCES.md#s19a-retagged-deployment)
+supply the annotations. [Jacobs and colleagues, S06 v2](../../SOURCES.md#s06-depth-and-posture)
+supply pressure and posture. We used one tag per date, the first
+alphabetically in the sensor list, omitting days 133 and 134 for clock
+and compass concerns. Of 1,724 starts credited to nonwearers, exclude
+5 ties, 804 after a recent start, 7 with invalid intervals, 115 matching
+another tag and 24 without full coverage. No other exclusion was needed.
+Tag 114a had no such start. We did not remove calls followed by an answer.
+
+The 10 Hz window starts less than 0.1 s early. The forecasts use past
+values, but full series enter the duplicate screen and follow-up coverage
+is required. A missing mark cannot establish silence. Calls, echoes and
+credits can be confused. A shared activity cycle can affect caller and
+wearer. These are different cases and controls from #429.
+
+[Replay both calculations](../../experiments/README.md#turn-path).
+On new, continuously monitored pairs, identify the caller independently,
+fix the angle convention before scoring and compare against an equally
+calibrated persistence forecast at calls and at nearby non-call moments.
