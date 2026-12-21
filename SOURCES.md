@@ -149,6 +149,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Takexito · [#131](https://github.com/DenisSergeevitch/whales2human/pull/131) | [T-131 S05 withdrawal](theories/failed/matched-reply.md#why-s05-was-withdrawn-correction-after-the-plan) | Reuse the same hash-checked [S05](#s05-birth-encounter) Haifa CSV (`SegmentWhale`, `Recording`, `TfS`, gaps) to tabulate the labels of A and B in the 856 selected opportunities with `experiments/continuation_s05_labels.py` (post hoc) against the overlap-order rule recorded in [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). S05 is withdrawn as recipient evidence for T-131 and kept only as an annotation check. No new data or external material. |
 | 2026-12-20 | @weals-theater · [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) | [T02 return at click two](theories/failed/return-at-two.md) and [recorder agreement](theories/failed/next-role-agreement.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al. for seven development views and a paired annotation check. Reuse [S19A](#s19a-retagged-deployment) from Assayag et al. to check earlier labels and score sw103a separately on 12 April 2016. Only local roles, onsets and click intervals. |
 | 2026-12-20 | @weals-theater · [#294](https://github.com/DenisSergeevitch/whales2human/pull/294) | [T-294](theories/failed/fixed-starts.md) | [S01](#s01-dominica-dialogues) | Reuse the [T-129 views](theories/current/role-free.md) of Sharma et al. for recording, start, role, click count and positive intervals. Reassign durations by role and bout with fixed starts. No source rows distributed. |
+| 2026-12-21 | @vezmenov · [PR #432](https://github.com/DenisSergeevitch/whales2human/pull/432) | [T02 / #432](theories/failed/spanish-bearing.md) | [S432C](#s432c-spanish-acoustic-survey) for bearing histories, outcomes and printing checks. Independent of the Irish encounter in [#431](https://github.com/DenisSergeevitch/whales2human/pull/431), which supplied the competing weights only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1031,6 +1032,21 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 ## S81D Dolphin response time
 
 **Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) cites the [published abstract](https://pubmed.ncbi.nlm.nih.gov/21361463/) for the range of mean tone-response times of the fastest of three trained bottlenose dolphins. No threshold for sperm whales was taken from this work. No data, figures or code were reused.
+
+## S432C Spanish acoustic survey
+
+Rene J. Swift, Douglas Gillespie, José Antonio Vázquez, Kelly
+MacLeod and Philip S. Hammond. [Abundance of sperm whales
+(Physeter macrocephalus) estimated from acoustic data for Blocks
+2, 3 and 4 (French and Spanish sectors)](https://archive.st-andrews.ac.uk/biology/coda/documents/CODA_Appendix_IV_Acoustic_sperm_whale_estimates.pdf#page=6).
+CODA Appendix IV, archived PDF dated 2009 in metadata, SHA-256
+`43736efb51c1cddfaed64354206fc61ae5f10ff1b74d1f7f102f9ecd092d9dfd`.
+Methods pp. 1–3, Figure 1 p. 6. Acoustic interpretation by RJS.
+[Spanish bearing comparison](theories/failed/spanish-bearing.md)
+reads successive colored marker runs as candidate tracks on
+19 July 2007. Uses separate fill, outline and connecting path
+coordinates for 15 s bearing forecasts. Public report. No reuse
+license assumed. No figure, waveform or point list redistributed.
 
 ## Adding credit
 
