@@ -113,6 +113,8 @@ def load(root, hashes, recover=False):
                            dates.get(r["codaNUM2018"]),
                            r["Duration"] if recover else None)
             row["sclan"] = clans.get(r["codaNUM2018"])
+            row["stored"] = [Fraction(r[f"ICI{j}"]) for j in range(1, 41)]   # all 40 stored gaps
+            row["rec"] = r["REC"].split("_")[0]          # recording section (post hoc diagnostics)
             row["duration"] = Fraction(r["Duration"])
             rows.append(row)
     tagdate, tagclan = {}, {}
@@ -130,9 +132,12 @@ def load(root, hashes, recover=False):
     return rows, tagdate, tagclan
 
 
-def flag_duplicates(rows):
+def flag_duplicates(rows, literal=False):
     """A wearer row matched (same click count, every stored gap within
-    2 ms) on another tag of the same date flags both rows."""
+    2 ms) on another tag of the same date flags both rows. "Every stored
+    gap" means the first n - 1 gaps (the ones that belong to the coda).
+    `literal` = True (post hoc wording check, review 5) compares all 40
+    stored ICI columns instead."""
     by_date = defaultdict(list)
     for r in rows:
         if r["tdate"]:
@@ -145,7 +150,8 @@ def flag_duplicates(rows):
             for b in group:
                 if b["tag"] == a["tag"] or b["n"] != a["n"] or len(b["gaps"]) != len(a["gaps"]):
                     continue
-                if all(abs(x - y) <= TOL for x, y in zip(a["gaps"], b["gaps"])):
+                ga, gb = (a["stored"], b["stored"]) if literal else (a["gaps"], b["gaps"])
+                if all(abs(x - y) <= TOL for x, y in zip(ga, gb)):
                     flagged.add(a["line"])
                     flagged.add(b["line"])
     return flagged
@@ -471,6 +477,28 @@ def diagnostic(rows, cases):
               f"pairs {len(pairs)}; most labels calling at one instant {most}")
 
 
+def wording_check(rows, flagged):
+    """Post hoc (review 5, @siriusfreak): the plan's duplicate rule says
+    "every stored gap"; the scorer compares the first n - 1 gaps. List rows
+    with a non-zero stored ICI beyond gap n - 1 and the effect of reading
+    the rule literally (all 40 stored ICI columns)."""
+    stray = [r for r in rows if any(g != 0 for g in r["stored"][r["n"] - 1:])]
+    lit = flag_duplicates(rows, literal=True)
+    t1, c1 = select(rows, flagged)
+    t2, c2 = select(rows, lit)
+    a, b = sum(t1.values(), Counter()), sum(t2.values(), Counter())
+    print("\n=== Post hoc wording check (review 5, @siriusfreak): duplicate rule on the "
+          "first n-1 gaps vs all 40 stored ICI columns ===")
+    print("Rows with a non-zero stored ICI beyond gap n-1 (file line, tag, n): "
+          + "; ".join(f"{r['line']} {r['tag']} {r['n']}" for r in stray))
+    print(f"Flagged rows: first n-1 gaps {len(flagged)}, all 40 columns {len(lit)}; "
+          f"rows that change: {', '.join(map(str, sorted(flagged ^ lit)))}")
+    print("Exclusion counts that change: " + "; ".join(
+        f"{k} {a[k]} -> {b[k]}" for k in REASONS if a[k] != b[k]))
+    same = sorted(c["line"] for c in c1) == sorted(c["line"] for c in c2)
+    print(f"Retained cases identical: {same}")
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -684,6 +712,7 @@ def main():
     verdict, cases = report(rows, flagged, tagdate, tagclan, None)
     print(f"\nVerdict: {verdict}")
     diagnostic(rows, cases)
+    wording_check(rows, flagged)
     print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
     sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
     print(f"\nSensitivity verdict: {sverdict}")

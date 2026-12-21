@@ -238,6 +238,30 @@ measures distinct labels in turn, not a concurrently calling audience.
 
 **The verdict is unchanged: inconclusive.** No earlier number changed.
 
+## Review 5: independent recount by @siriusfreak (2026-12-21)
+
+A third-party review on #446 by @siriusfreak recounted the analysis from
+the frozen plan with their own code. They reproduced the primary funnel,
+the outcome table, both log losses to 10 decimals, the gates and every
+sensitivity. We checked each of their further points with our own code.
+The plan file is unchanged. Every addition below is **post hoc** and
+labelled as such in the scorer output.
+
+### Wording of the duplicate rule (clarification, no number changes)
+
+- The plan says a duplicate needs "every stored gap within 2 ms". Both
+  scripts compare the **first n − 1 gaps**, the ones that belong to the
+  coda. Read the plan's phrase as "the first n − 1 gaps".
+- S19A file line 3608 (sw119b, 5 clicks) carries a stray `ICI40 = 6.95`
+  beyond its four real gaps. It is the only row with all first n − 1 gaps
+  positive and a non-zero stored value after them. The other 11 such rows
+  are the zero-gap rows of review revision point 3.
+- Read literally (all 40 stored columns compared), the rule flags 455
+  rows instead of 457 (lines 3513 and 3608 drop out). One case moves from
+  "duplicate in target" (281 → 280) to "duplicate in history" (77 → 78).
+  The 579 retained cases and every statistic are unchanged. The scorer
+  prints this as a post hoc wording check.
+
 ## Correction after the first run
 
 The scorer was committed before it touched the data and run once. The
