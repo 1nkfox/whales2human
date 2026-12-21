@@ -66,3 +66,21 @@ scale within each panel. Do not select by the future trajectory.
   `python -I experiments/sparring_pull.py paper.pdf --rows`. Check the
   primary cases and scores by an independent reconstruction. Seek new
   encounters with precise, independently localized clicks if unresolved.
+
+## Diagnostic after the first score
+
+The frozen quarter step lost 16.715 ms in scene 8 but saved 8.828 ms
+after the proximity screen. The row-by-row bound still permits a 6.758 ms
+saving. Keep the primary result. Before the follow-up, specify two checks.
+
+1. Give each direction half the weight, then separate the clear and
+   close cases by recipient. Compare giving each distinct A endpoint
+   one vote within recipient. Check deletion of each contiguous block
+   of four B anchor indices in turn to expose influential target runs.
+2. Keep the same cases but enforce one displacement per plotted mark.
+   For an upper bound on the quarter-step saving, bound each absolute
+   baseline residual above by its secant over the rounding interval and
+   each absolute adjusted residual below by its signed value using the
+   plotted sign. Sum coefficients by mark before maximizing over its
+   half-pixel displacement. This can rule out a rescue by rounding
+   without asserting that any extreme is attainable.
