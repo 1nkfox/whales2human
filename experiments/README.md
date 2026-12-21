@@ -4229,3 +4229,27 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## All training endings
+
+[T-963 plan](foreign-endings-plan.md) · [Report](../theories/current/foreign-endings.md)
+
+Use [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues) for D,
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas) for P,
+[S782M Mediterranean analyzed CSV](../SOURCES.md#s782m-mediterranean-dialects)
+for M and [S03 Galápagos](../SOURCES.md#s03-galapagos-codas) for G.
+Keep original files outside Git. Inputs checked by SHA-256. Tested
+with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/foreign_endings.py "$D" "$P" "$M" "$G" --dates
+python3 -IB experiments/foreign_endings_check.py "$D" "$P" "$M" "$G"
+```
+
+Each mean gives support, standardized slope and Brier scores for
+history, with spacing, all training endings weighted equally by
+date and all training endings weighted equally by call. Gain rows
+give control loss minus augmented loss, 95% limits, omission range
+and number of dates won. Misses identify the largest deterioration
+by archive date and line including the header. Expect S02 to S03
+.162507 against .215687, decision open, and 5,757,360 pairs checked.
