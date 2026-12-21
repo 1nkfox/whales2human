@@ -286,3 +286,29 @@ No reserve test. Use the four candidate triples already reported by
 
 This diagnoses the detector on selected examples. Never adjust a
 prediction or substitute a new headline score.
+
+## Do the four arrival times fit a common point?
+
+Both extra-receiver examples pass pairwise travel bounds. The
+smallest margin is .72 ms, less than the reported 2.5–6.6 ms
+UTC timing RMS. The separate search of the April Dominica array
+also raised the issue of fixed clock offsets. A stronger diagnostic
+on **only** the two already disputed development series follows.
+The frozen reserve run is underway. No change to any score.
+
+Use the four observed times for each of the six pulses (history,
+candidate, later return). At the nominal 1,469 m/s and layout in
+`channels.yaml`, do the three differences to A1 admit any common
+point in 3D with straight rays? Eliminate the point to get a
+quadratic in the range to A1. Check all nonnegative solutions by
+direct substitution. Report all six results. Even an above-water
+or otherwise unrealistic point counts in this necessary test.
+
+As a sensitivity, shift each of the three other clocks relative to
+A1 by whole milliseconds from −7 to +7, keeping the same shifts
+for all six pulses on that date. Count settings admitting solutions
+for all six. Report the smallest maximum shift on that grid, if
+any. This is a scale comparison, neither a clock estimate nor an
+error bound. Each pulse may have a different position. No inference
+of depth, animal identity or motion. Do not adjust the recorded
+times or rerun the forecasts on corrected times.
