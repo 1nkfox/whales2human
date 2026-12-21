@@ -144,3 +144,62 @@ additional losses of **known** pairs, keeping scheduled groups and
 the original visit denominators. It cannot correct unknown eligibility
 or entire missed visits. Infeasible archive effects are marked
 unreachable. Full CSVs include the seeds and simulation counts.
+
+## If the groups with no pairs differ
+
+[Post hoc plan and chronology](yield.md) · [code](selection.py)
+· [group mix and error](selection.csv) · [crossings](selection-cuts.csv)
+
+From the root, with the same dependencies and an empty temporary O.
+
+```sh
+P=experiments/closing-support
+O=$(mktemp -d)
+python3 -IB "$P/selection.py" "$O"
+diff -u "$P/selection.csv" "$O/selection.csv"
+diff -u "$P/selection-cuts.csv" "$O/selection-cuts.csv"
+```
+
+The target here is each group's expected signed difference if sampled
+repeatedly, averaged over **all** groups. The estimator remains the
+unadjusted average over groups contributing at least one pair. Hold
+fixed the recording, count, loss and sign model above. Vary only
+the conditional mean with the group rate R, exponential with mean one.
+At a fixed rate, the chance of at least one pair in m attempts is
+
+`1 − (1 − q + q exp(−λR))^m`,
+
+where q is visit survival and λ is live time times pair retention.
+The joint probability of contributing with R above t is
+`exp(−t) − E[exp(−(1+Jλ)t)/(1+Jλ)]` for J binomial(m,q).
+Call the value at t=0 p. Dividing the value at t=log(2) by p gives
+the high-yield share b among contributors. Numerical integration
+checks both terms. In the CSV, zero_high and zero_low use +100
+and −100 ms with the larger mean respectively above or below the
+median. hundred_high and hundred_low use +150 and +50 ms.
+
+For the ±d split with d in seconds, let v=.625u−d² be pair variance,
+w=s²((.75u)²−d²) the conditional group covariance, u the unequal
+fraction and s the shared-sign probability. Here v and w are the
+same on either side of the split. Given active visit sizes N₁,…,Nⱼ,
+a group average has variance w+(v−w) sum(1/Nᵢ)/j². The expectation
+of this term for contributors is V, evaluated by the integrated
+Poisson moments in [summary.py](summary.py). With G scheduled groups
+and K binomial(G,p), the sampling variance given nonempty data is
+
+`E[1/K | K>0] × (V + d² − bias²)`, with `bias=(2b−1)d`.
+
+Adding bias² gives mean squared error around the population zero.
+No test or minimum-support filter is applied. Squared error is affine
+in d², so intersecting the three lines gives all pairwise crossings.
+The 1 vs 4 hour crossing never minimizes error because 2 hours is
+better there. In the last two columns of selection.csv, use d in
+milliseconds to get squared milliseconds. A separate 10,000-study
+check at d=100 ms draws every pair explicitly. It reproduces the
+six analytic root mean squared errors within 0.4 ms.
+
+These crossings depend on the imposed split, estimator, error measure
+and effort. They do not measure how different any actual social groups
+are. Latent long-run contrast is not identified for a group with no
+observations. A test about contributors can correctly reject its own
+zero even while the all-group mean is zero.

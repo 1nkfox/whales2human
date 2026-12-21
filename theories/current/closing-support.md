@@ -191,6 +191,26 @@ known additional losses produced no such errors in those replications.
 It may be uninformative. Missing opportunities of unknown number
 remain unresolved.
 
+**Groups with no pair can change the answer.** The previous tests
+describe contributors. In a [post hoc stress](../../experiments/closing-support/yield.md),
+suppose the higher-yield half of groups has a +100 ms effect,
+the other half −100 ms. The all-group mean is zero. Under the same
+conservative 768 h model, the higher-yield half makes up 76.8%,
+70.0% and 62.7% of contributors at 1, 2 and 4 hours. Their combined
+means are +53.54, +40.00 and +25.36 ms. Reversing the association
+reverses the sign. With +50 ms in the more productive half and
++150 ms elsewhere, the true 100 ms becomes 73.23, 80.00 and 87.32 ms.
+
+For the synthetic ±100 ms case, standard deviation around the
+contributor mean grows from 24.73 to 29.47 ms as visits lengthen.
+But root mean squared error around the **all-group zero** falls
+from 58.97 to 47.78 to 38.88 ms. For the wider family ±d, the best
+duration for that error switches from 1 to 2 hours at d=20.80 ms
+and from 2 to 4 at d=40.67 ms. The optimistic crossings are 11.90
+and 28.20 ms. [Derivation and checks](../../experiments/closing-support/README.md#if-the-groups-with-no-pairs-differ).
+These are hypothetical sensitivities. Keep a denominator of **all**
+attempted groups and plan independent follow-up of low-yield groups.
+
 **Next test.** On fresh passive encounters, log full exposure, setup,
 social identity, opportunity losses by side, observed non-tie rates
 and within-group dependence. Verify separate callers, echoes, timing
