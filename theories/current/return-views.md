@@ -1,0 +1,140 @@
+# Which return is the forecast about?
+
+T-606 · [#606](https://github.com/DenisSergeevitch/whales2human/pull/606) · @weals-theater with OpenAI Codex · 2026-12-21 · [Shared rhythm](shared-rhythm.md)
+
+**Both tags agree on the two-second deadline in 34 of 34 cases
+with two observed targets.** Another 34 cases have only a candidate
+on the caller's tag. In 17 of those, the candidate itself matches a
+mark on the second tag, but **neither** tag credits the call to its
+wearer. All 17 come from one date.
+
+That distinction matters when defining the outcome. The next voice on
+the caller's recorder can give a precise time without identifying a
+particular recipient. Keep the two-target question open. The planned
+contradiction with both returns observed did not occur.
+
+## One reply time, two nonfocal marks
+
+On 31 March 2015, read these [S19A](../../SOURCES.md#s19a-retagged-deployment)
+CSV rows, counting the header as row 1. A is sw090a and B is sw090b.
+
+| Recorder | Cue row, role | Next candidate row, role | Elapsed from cue |
+| --- | --- | --- | ---: |
+| A | 2195, focal | 2196, nonfocal | 1.4287 s |
+| B | 2482, nonfocal | 2483, nonfocal | 1.4287 s |
+
+The largest cross-tag gap difference is 0.0495 ms for the cue and
+0.1844 ms for the candidate. On A, following the previous nonfocal
+voice number also selects row 2196. On B, row 2483 is not a focal
+return. All 44 marks of that B excerpt are nonfocal. There are marks
+beyond eight seconds and another alignment anchor. We cannot tell
+whether B called, whether a third animal made the sound or whether
+a label is wrong.
+
+## Match the cue first
+
+[Plan](../../experiments/return-views-plan.md) · [Replay](../../experiments/README.md#return-deadlines-on-two-tags)
+· Assayag, Gero, Paradise and Diamant (2026), retagged Dominica
+Sperm Whale Project annotations. All dates have prior uses. No model
+training or independent replication.
+
+[#303](https://github.com/DenisSergeevitch/whales2human/pull/303)
+followed a continuing call.
+[#497](https://github.com/DenisSergeevitch/whales2human/pull/497)
+and [#534](https://github.com/DenisSergeevitch/whales2human/pull/534)
+studied switches in pairs of linked calls.
+[#469](https://github.com/DenisSergeevitch/whales2human/pull/469)
+compared pause warnings for the same targets. Here the clocks
+independently select their outcomes after a shared cue.
+
+1. Across 3,933 marks on 23 tag streams on 14 dates, 3,863 have
+   at least four clicks and complete positive intervals. Link equal
+   counts across tags on one date with each gap within 2 ms. Require
+   uniqueness both ways within the tag pair before looking at roles.
+   There are 308 reciprocal links. Exclude a source with any competing
+   focal credit under the same gap rule (109 such marks overall).
+2. Of 142 links focal on A and nonfocal on B, 128 have a previous
+   reciprocal link within 60 s on both clocks with offset agreeing
+   within 100 ms. Shifting that offset by ±5 s gives 0/142 either
+   way. No cue has two qualifying partners. This screens accidental
+   matches. Unknown clock offsets and propagation remain confounded.
+3. At the cue onset, ask whether the next marked return starts by
+   two seconds, conditional on an observed start within eight. On A
+   take the very next nonfocal onset. On B take the next focal onset.
+   Full cue patterns are used retrospectively for alignment. Targets
+   need not match. Waits use local starts only. Tied or unknown starts
+   that would change selection force abstention.
+
+| Date | Cues | Both targets | By 2 s on both | A only | B only | Neither scorable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-29 | 19 | 6 | 3 | 0 | 0 | 13 |
+| 2015-03-19 | 5 | 0 | 0 | 3 | 0 | 2 |
+| 2015-03-31 | 71 | 3 | 2 | 31 | 0 | 37 |
+| 2015-04-01 | 33 | 25 | 11 | 0 | 0 | 8 |
+| Total | 128 | 34 | 16 | 34 | 0 | 60 |
+
+The last column includes an exact tie at A rows 2266/2267.
+The 34 paired cues contain 170 clicks and lead to 30 distinct
+target rows on each side. A disagreement at least 100 ms from
+the deadline on both sides would have refuted robust agreement.
+There is none even without that margin. Requiring the target and
+cue within one REC per recorder, no competing B target credit and
+a later alignment anchor leaves 31/31 agreements. Dropping 1 April
+leaves only nine paired cases.
+
+For any single predicted wait shared by the two views, the average
+of its two absolute errors is at least half the absolute separation
+of their observed waits. That lower bound averages 0.893 ms here
+(0.672–1.004 ms omitting one date). The maximum separation is
+5.2 ms. The clock agreement is much stronger than pattern agreement.
+Only 17/34 targets meet the reciprocal link rule. Restricting the
+uniqueness search to ±100 ms around the expected local time recovers
+eight more ambiguous links. Nine still fail the pattern rule.
+
+## What selecting paired targets conceals
+
+[Additional checks after scoring](../../experiments/return-views-checks.md).
+Among the 34 A-only returns (30 distinct targets), 17 meet the
+two-second deadline. Another count of 17, including 11 of those
+early cases, links to a nonfocal B mark (15 distinct marks). Neither
+5 s shift matches any of them. All these links come from 31 March,
+in seven B cue excerpts with no focal mark. Eight early cases have
+both a later anchor and a mark in the same B excerpt at least eight
+seconds past the cue. This is evidence of recorded activity, not
+continuous coverage.
+
+Following the most recent nonfocal number within 15 s on A keeps
+32/34 of the A-only targets, including **all 17** nonfocal links.
+It keeps the same target in all 30 paired cases where that comparison
+is possible. A [local number](partner-switch.md) cannot certify which
+whale made the sound.
+
+## Could the earlier pace predict the deadline?
+
+Using the two prior starts of the selected class in 15 s on each
+recorder, repeat the last interval. Predict early if the projected
+start falls by the deadline, including overdue projections. The two
+forecasts agree on all 39 shared histories before requiring returns.
+Only 29 have two targets. Each recorder gets 25 right, versus 13
+for always early and 16 for always late. Following the previous local
+number gives the same counts. At cue rows 3606/3511 both clocks
+predict early, but the selected starts at 3608/3513 are 4.8451 and
+4.8445 s away.
+
+Post hoc, a four-second period from the last start gets **26/29**.
+Rotating previous periods one place within date and direction while
+holding elapsed time fixed gets 25/29. Restricting to the first cue
+per distinct B target gives 23/26 for all three methods. Removing
+disputed credits in B's two prior marks or target gives 24/27 for
+the observed period, 25/27 for four seconds and 24/27 for rotation.
+The repeated histories supply little evidence that the exact period
+matters. This tests neither hearing nor a reaction to A.
+
+Codex wrote the analysis and rechecked it from integer onset times,
+pairwise maximum gap differences and binary search on each role's
+timeline. After explicitly handling the tied start, the second
+calculation agreed on all 34 pairs of targets, 17 nonfocal links,
+eight early examples with both guards and forecast totals. A decisive
+test needs independently localized callers and complete recording
+coverage on new dates, including intervals where no focal return
+was marked.

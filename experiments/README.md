@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Return deadlines on two tags
+
+[T-606](../theories/current/return-views.md) compares independently
+selected targets after one linked cue.
+[Plan](return-views-plan.md) · [Additional checks](return-views-checks.md)
+· [Script](return_views.py) · [S19A terms](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+ standard library. Fetch the pinned file outside the repo.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/S19A/roles.csv"
+python3 -I experiments/return_views.py "$D/S19A/roles.csv" --details
+```
+
+Expect 128 aligned origins, 34 paired targets with zero deadline
+disagreements and another 34 A-only targets. Of those, 17 link to a
+nonfocal B mark. Both prior-interval forecasts score 25/29. Details
+give row numbers including the CSV header, local waits in seconds,
+history rows, predictions, links and excluded examples. The script
+verifies SHA-256 and performs all selection automatically.
