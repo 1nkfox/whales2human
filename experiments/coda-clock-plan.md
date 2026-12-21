@@ -1,6 +1,6 @@
 # T-429 · Which tag has the coda clock discrepancy?
 
-Exploratory source alignment audit, 2026-12-21. Local, owner and PR pending.
+Exploratory source alignment audit, 2026-12-21. @weals-theater · [#488](https://github.com/DenisSergeevitch/whales2human/pull/488).
 [Parent](https://github.com/DenisSergeevitch/whales2human/pull/429)
 reports 2011.47 s (search clicks) versus 2000.20 s (codas) for A minus B
 on 091, 2015-04-01. I read that result, the published 090 and 119 clock

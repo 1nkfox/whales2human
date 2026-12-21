@@ -4,7 +4,7 @@ import csv
 import hashlib
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
-from decimal import Decimal as D
+from decimal import Decimal as D, ROUND_FLOOR
 from itertools import accumulate
 from math import isfinite
 from pathlib import Path
@@ -144,7 +144,7 @@ def vertical(root):
     a, b = (PARENT["load_depth"](root, "091"+side) for side in "ab")
 
     def depth(trace, time, shift):
-        tick = int((D(str(time))+shift)*10 // 1)
+        tick = int(((D(str(time))+shift)*10).to_integral_value(rounding=ROUND_FLOOR))
         if tick < 0 or tick >= len(trace) or not isfinite(trace[tick]):
             return None
         return float(trace[tick])
@@ -153,6 +153,16 @@ def vertical(root):
         for x in episode:
             za, zb = depth(a, x["ta"], sa), depth(b, x["tb"], sb)
             yield None if None in (za, zb) else abs(za-zb)
+
+    def transitions(x):
+        cuts = {D(0), DELTA}
+        for t in (D(str(x["ta"])), D(str(x["tb"])) - DELTA):
+            # Right-continuous floor sampling, fixed to 10 Hz by the reader.
+            k = int(t*10)+1
+            while k/D(10) <= t+DELTA:
+                cuts.add(k/D(10) - t)
+                k += 1
+        return cuts
 
     for episode in PARENT["bouts"](links["091a", "091b"]):
         original = PARENT["score"](episode)
@@ -175,6 +185,23 @@ def vertical(root):
                   "missing" if None in (dist[0], dist[-1]) else
                   "%.6f %.6f %+.6f" % (dist[0], dist[-1], dist[-1]-dist[0]),
                   "moved/valid", moved, len(valid))
+
+        # Post hoc sensitivity. A different offset split for each row is
+        # permitted when taking the worst single-row difference.
+        deviations = []
+        for x, old in zip(episode, base):
+            for u in transitions(x):
+                new = next(gaps([x], u, u-DELTA))
+                if None in (old, new):
+                    raise ValueError("incomplete split sensitivity")
+                deviations.append((abs(new-old), x["ra"], x["rb"], u))
+        ends = [episode[0], episode[-1]]
+        changes = []
+        for u in transitions(ends[0]) | transitions(ends[1]):
+            first, last = gaps(ends, u, u-DELTA)
+            changes.append((last-first, u))
+        print("  split: min deviation, rows, x", *min(deviations))
+        print("  split: change range", min(changes), max(changes))
 
 
 def main(root, details):

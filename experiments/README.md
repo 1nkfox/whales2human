@@ -4229,3 +4229,39 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## April coda clock
+
+[T-429 report](../theories/current/coda-clock.md) · [Plan](coda-clock-plan.md) · [Post hoc checks](coda-clock-check.md)
+
+Use an external directory `D` and Python 3.11 or newer. The replay used
+Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1. Place these four files
+manually under `D`, preserving their names.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) at `7228c8e` supplies
+  `S01/sperm-whale-dialogues.csv`.
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 supplies
+  `S06/sw15_091aprh10.mat` and `S06/sw15_091bprh10.mat`.
+- [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+  supplies `S429C/clall.txt`. Use the file link under “Related Files” in
+  the [pinned supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
+  No R code needs to run.
+
+From the repository root with `D` set, run
+
+```sh
+python3 -m venv "$D/clock-env"
+"$D/clock-env/bin/python" -m pip install numpy scipy
+"$D/clock-env/bin/python" -I experiments/coda_clock.py "$D" --details
+```
+
+The [script](coda_clock.py) verifies the S429C hash and uses
+[pair_range.py](pair_range.py) with [its existing hashes](pair-range.sha256)
+for S01 and S06. It runs the exact and double-use fixtures automatically.
+No other manual steps. Expect `controls False one-tag test abstain`.
+The main counts and decoys are zero on all six tags. The unrestricted
+3 ms search also gives zero on each tag. At 5 ms only 090a and 090b give
+any rows (two and one). For the 15 and 33 links in the two April bouts,
+each proposed shift gives 15/15 and 33/33 gaps changed by at least 1 m.
+The split check gives minima of 7.4524 and 7.2852 m for the absolute
+difference from the unshifted gap.
