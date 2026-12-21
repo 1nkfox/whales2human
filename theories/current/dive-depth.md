@@ -1,6 +1,6 @@
-# T-PRNUM · Do other whales' codas at the surface predict how deep the listener dives next?
+# T-428 · Do other whales' codas at the surface predict how deep the listener dives next?
 
-Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent [T01 dive intentions](dive-intention.md) · [Frozen plan](../../experiments/dive-depth-plan.md) · [Scorer](../../experiments/dive_depth.py) · [Independent check](../../experiments/dive_depth_check.py)
+Owner @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · Parent [T01 dive intentions](dive-intention.md) · [Frozen plan](../../experiments/dive-depth-plan.md) · [Scorer](../../experiments/dive_depth.py) · [Independent check](../../experiments/dive_depth_check.py)
 
 **Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 43.9 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +103 m²). Only 4 of the 7 dives were deeper than forecast, 5 of the 7 came from one whale on one date, and the sign reverses when two more cue dives are allowed in. The question remains open. These recordings are too thin to answer it.
 

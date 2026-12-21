@@ -3562,7 +3562,7 @@ joint prediction still fails.
 
 ## Surface codas and the next dive's depth
 
-[T-PRNUM](../theories/current/dive-depth.md) · @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](dive-depth-plan.md)
+[T-428](../theories/current/dive-depth.md) · @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · [Plan](dive-depth-plan.md)
 
 Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/` and the 21 [S06](../SOURCES.md#s06-depth-and-posture) `prh` files under `$D/S06/`. Both scripts refuse files that do not match [dive-depth.sha256](dive-depth.sha256). Tested with Python 3.12, NumPy 2.2.2 and SciPy 1.15.2. No manual steps.
 
