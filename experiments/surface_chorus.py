@@ -135,19 +135,33 @@ class Track:
         return self.last_shallow[self.cross[k] - 1]
 
 
-def load_calls(root):
+def load_calls(root, across=False):
+    """Codas per tag as sorted (start, duration, focal, S19A line).
+
+    Duplicates (plan: same tag, start within 10 ms): rows are sorted by start
+    within one tag and one Focal class, and a row whose start is within 0.010 s
+    of the last kept row is dropped. Corrected in review: the first version
+    binned round(start * 100) across classes, which kept pairs 7.5 ms apart and
+    merged focal with non-focal rows. across=True is a sensitivity reading that
+    applies the same rule to both classes together (earlier file line kept).
+    """
     rows = list(csv.DictReader(verified(root / S19A[0], S19A[1]).decode("utf-8-sig").splitlines()))
-    calls, seen = {}, set()
+    groups = {}
     for n, r in enumerate(rows, start=2):  # file line, header is line 1
         tag, focal = r["Tag"], r["Focal"]
         if focal not in ("1.0", "0.0"):
             continue
-        start = float(r["TsTo"])
-        key = (tag, round(start * 100))
-        if key in seen:
-            continue
-        seen.add(key)
-        calls.setdefault(tag, []).append((start, float(r["Duration"]), focal == "1.0", n))
+        key = tag if across else (tag, focal)
+        groups.setdefault(key, []).append((float(r["TsTo"]), n, float(r["Duration"]), focal == "1.0"))
+    calls = {}
+    for key, seq in groups.items():
+        kept = []
+        for start, n, dur, focal in sorted(seq):
+            if kept and start - kept[-1][0] <= 0.010:
+                continue
+            kept.append((start, n, dur, focal))
+        tag = key if across else key[0]
+        calls.setdefault(tag, []).extend((start, dur, focal, n) for start, n, dur, focal in kept)
     for v in calls.values():
         v.sort()
     return calls
@@ -276,20 +290,36 @@ def score(rows, beta, cue):
 
 
 def lodo(rows, cue):
-    """Leave one development date out. Returns {date: (m0, m1, coef)}."""
+    """Leave one development date out. Returns {date: (m0, m1, coef)}.
+
+    Every fold is fitted and keeps its cue coefficient. A held-out date with no
+    eligible anchors has m0 = m1 = None and is left out of the date mean and the
+    win count only (corrected in review: empty folds used to be dropped, which
+    made the 6/7 sign gate unreachable).
+    """
     out = {}
     for date in sorted(set(DEV.values())):
         train = [a for a in rows if DEV[a["tag"]] != date]
         test = [a for a in rows if DEV[a["tag"]] == date]
-        if not test:
-            continue
         b0, b1 = fit(train, None), fit(train, cue)
-        out[date] = (score(test, b0, None), score(test, b1, cue), b1[-1])
+        if test:
+            out[date] = (score(test, b0, None), score(test, b1, cue), b1[-1])
+        else:
+            out[date] = (None, None, b1[-1])
     return out
 
 
+def scored(res):
+    return [(m0, m1, c) for m0, m1, c in res.values() if m0 is not None]
+
+
 def gain(res):
-    return sum(m0 - m1 for m0, m1, _ in res.values()) / len(res)
+    s = scored(res)
+    return sum(m0 - m1 for m0, m1, _ in s) / len(s)
+
+
+def wins(res):
+    return sum(m0 > m1 for m0, m1, _ in scored(res))
 
 
 def show(label, res, rows=None):
@@ -298,14 +328,18 @@ def show(label, res, rows=None):
         print("anchors (C=1/C=0) and surface intervals by date: " + "; ".join(
             f"{d} {sum(a['c'] == 1 for a in rows if DEV[a['tag']] == d)}/"
             f"{sum(a['c'] == 0 for a in rows if DEV[a['tag']] == d)} in "
-            f"{len({a['interval'] for a in rows if DEV[a['tag']] == d})}" for d in res))
+            f"{len({a['interval'] for a in rows if DEV[a['tag']] == d})}" for d in res
+            if res[d][0] is not None))
     print("date        M0 MAE    M1 MAE    gain       cue coef")
     for date, (m0, m1, c) in res.items():
-        print(f"{date}  {m0:.6f}  {m1:.6f}  {m0 - m1:+.6f}  {c:+.6f}")
-    print(f"date mean M0 = {sum(r[0] for r in res.values()) / len(res):.6f}, "
-          f"M1 = {sum(r[1] for r in res.values()) / len(res):.6f}")
-    print(f"date mean gain G = {gain(res):+.6f}; M1 better on "
-          f"{sum(m0 > m1 for m0, m1, _ in res.values())}/{len(res)} dates; "
+        if m0 is None:
+            print(f"{date}  no eligible anchors (fitted, not scored)  {c:+.6f}")
+        else:
+            print(f"{date}  {m0:.6f}  {m1:.6f}  {m0 - m1:+.6f}  {c:+.6f}")
+    s = scored(res)
+    print(f"date mean M0 = {sum(r[0] for r in s) / len(s):.6f}, "
+          f"M1 = {sum(r[1] for r in s) / len(s):.6f} over {len(s)} scored dates")
+    print(f"date mean gain G = {gain(res):+.6f}; M1 better on {wins(res)}/{len(s)} scored dates; "
           f"coefficient < 0 in {sum(c < 0 for *_, c in res.values())}/{len(res)} folds")
 
 
@@ -314,11 +348,13 @@ def main():
     ap.add_argument("root", type=Path)
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--shifts", type=int, default=1000)
+    ap.add_argument("--dedupe-across-classes", action="store_true",
+                    help="sensitivity: apply the 10 ms duplicate rule across Focal classes")
     args = ap.parse_args()
     root = args.root.resolve()
     if root.is_relative_to(HERE.parent):
         ap.error("keep inputs outside the repository")
-    calls = load_calls(root)
+    calls = load_calls(root, args.dedupe_across_classes)
     rows, spans, others, tracks = {}, {}, {}, {}
     print("tag     date        file                 focal  <10m-fail  no-30m  censored  eligible  intervals  C=1  C=0")
     totals = {}
@@ -395,6 +431,8 @@ def main():
         print(f"{date}  n={len(test):3d} C=1:{sum(a['c'] == 1 for a in test):3d}  "
               f"M0 {m0:.6f}  M1 {m1:.6f}  gain {m0 - m1:+.6f}")
     if lat:
+        print(f"later date mean M0 = {sum(r[0] for r in lat.values()) / len(lat):.6f}, "
+              f"M1 = {sum(r[1] for r in lat.values()) / len(lat):.6f}")
         print(f"later date mean gain = {gain(lat):+.6f}; M1 better on "
               f"{sum(m0 > m1 for m0, m1, _ in lat.values())}/{len(lat)} dates")
 
@@ -427,7 +465,7 @@ def main():
     sign = -1 if sum(c < 0 for c in coef) >= sum(c > 0 for c in coef) else 1
     checks = {
         "G >= 0.03": G >= .03,
-        "M1 better on >= 5/7 dates": sum(m0 > m1 for m0, m1, _ in primary.values()) >= 5,
+        "M1 better on >= 5/7 dates": wins(primary) >= 5,
         "same coefficient sign in >= 6/7 folds": max(sum(c < 0 for c in coef), sum(c > 0 for c in coef)) >= 6,
         "shift p <= 0.05": bool(args.shifts) and hits / args.shifts <= .05,
         "placebo gain <= G/2": gain(plac) <= G / 2,
