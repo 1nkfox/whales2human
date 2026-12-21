@@ -27,16 +27,18 @@ def mean(rows):
     return tuple(map(fmean, zip(*rows)))
 
 
-def pairs(tests, vectors, details):
+def pairs(tests, vectors, details, eligible):
     def weeks(t):
         return (t[2].day-t[1].day).days
 
+    sample = [t for t in tests if weeks(t) <= 30]
     for lo, hi in [(1, 7), (8, 30), (31, float("inf")), (1, 30)]:
-        sample = [t for t in tests if lo <= weeks(t) <= hi]
-        dates = grouped(sample, lambda t: t[2].day)
-        print("days", lo, hi, "comparisons, pairs, dates", len(sample), len({p for p, _, _ in sample}),
-              len(dates), "spacing and duration hits", *(sum(base["point"](*t, m) for t in sample) for m in (0, 1)))
-    # The last sample is 1-30 days. Permute complete dated rosters.
+        rows = [t for t in tests if lo <= weeks(t) <= hi]
+        print("days", lo, hi, "comparisons, pairs, dates", len(rows), len({p for p, _, _ in rows}),
+              len({b.day for _, _, b in rows}), "spacing and duration hits",
+              *(sum(base["point"](*t, m) for t in rows) for m in (0, 1)))
+    dates = grouped(sample, lambda t: t[2].day)
+    # Permute complete dated rosters.
     blocks = sorted({s.block for _, a, b in sample for s in (a, b)})
     choices = [[dict(zip(r, p)) for p in permutations(r)] for _, _, r in blocks]
     n = tail = 0
@@ -45,6 +47,12 @@ def pairs(tests, vectors, details):
         tail += all(base["point"](*t, 1, rename) == 1 for t in sample)
         n += 1
     print("duration perfect under relabeling", tail, "/", n)
+    recent = {(d, u): refs for d, u, _, _, refs in eligible}
+    for p, old, target in sample:
+        refs = recent[target.day, target.block[1]]
+        updated = base["Session"](old.day, old.block, old.keys, refs)
+        print("latest per name, spacing and duration", target.day, p,
+              *(base["point"](p, updated, target, m) for m in (0, 1)))
 
     def assess(pair, before, after, mode):
         library = {w: before.profiles[w][mode] for w in pair}
@@ -75,7 +83,8 @@ def records(sections, vectors):
     def profile(keys):
         return tuple(mean(vectors[k][m] for k in keys) for m in (0, 1))
 
-    for (date, unit, rec), groups in sorted(sections.items()):
+    controls = []
+    for (date, unit, _), groups in sorted(sections.items()):
         history = defaultdict(lambda: defaultdict(list))
         for (past, other, _), observed in sections.items():
             if unit == other and 1 <= (date-past).days <= 30:
@@ -84,7 +93,15 @@ def records(sections, vectors):
         if len(history) >= 2:
             refs = {w: profile(rows[max(rows)]) for w, rows in history.items()}
             queries = {w: profile(keys) for w, keys in groups.items()}
+            truth = groups.keys() & refs.keys()
+            if truth:
+                def success(scores):
+                    leaders = {w for w in scores if scores[w] == max(scores.values())}
+                    return len(truth & leaders)/len(truth)/len(leaders)
+                controls.append((date, (success({w: max(g) for w, g in history.items()}),
+                                        success({w: sum(map(len, g.values())) for w, g in history.items()}))))
             yield date, unit, min(map(min, groups.values())), queries, refs
+    print("most recent, most calls", *summarize(controls))
 
 
 def match(queries, refs, k, mode, rule):
@@ -127,11 +144,12 @@ def compare(tests, mode, rule, details):
     for day, unit, key, q, refs in tests:
         truth = q.keys() & refs.keys()
         k = len(truth)
-        if rule == "roster":
+        if rule in ("roster", "remove"):
             if k < 2:
                 continue
             q = {w: q[w] for w in sorted(truth)}
-            refs = {w: refs[w] for w in q}
+            if rule == "roster":
+                refs = {w: refs[w] for w in q}
         guesses = match(q, refs, k, mode, rule)
         absent = q.keys()-truth
         hits = fmean(sum(p.get(w) == w for w in truth) for p in guesses)
@@ -172,14 +190,22 @@ def main(root, details):
     vectors = {k: features(row[-1]) for k, row in marks.items()}
     for kind in (base["MAIN"], "5R1"):
         _, tests = base["sessions"](marks, kind, 2*base["MS"])
-        pairs(tests, vectors, details)
         sections, _ = base["historical_sections"](marks, kind, 2*base["MS"])
         eligible = list(records(sections, vectors))
+        pairs(tests, vectors, details, eligible)
         print("recordings", len(eligible), "/", len(sections), "mode 0 spacing, 1 duration")
         preference(eligible)
-        for rule in ("roster", "count", "alone"):
+        for rule in ("roster", "remove", "count", "alone"):
             for mode in (0, 1):
                 compare(eligible, mode, rule, details)
+        print("same recordings with two or more returning groups")
+        shared = [t for t in eligible if len(t[3].keys() & t[4].keys()) >= 2]
+        for mode in (0, 1):
+            for rule in ("count", "alone"):
+                compare(shared, mode, rule, False)
+            for unit, group in grouped(eligible, lambda t: t[1]).items():
+                print("unit", unit)
+                compare(group, mode, "alone", False)
 
 
 if __name__ == "__main__":
