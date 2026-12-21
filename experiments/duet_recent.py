@@ -69,7 +69,7 @@ def read_panels(page, tables):
     return histories, marks, endpoints
 
 
-def calendar(page, histories, allowance):
+def calendar(page, histories, allowance, strict=False):
     # Fig. 4.4. Intersect the ranges of shifts supported by all
     # photo-ID bars. No lengths or pulses enter the alignment.
     ticks = [l["x0"] for l in page.lines if l["top"] > 600 and l["width"] == 0]
@@ -92,7 +92,7 @@ def calendar(page, histories, allowance):
         left, right = sorted(year(s["x0"]) for s in page.curves if same_row(s) and s["width"] < 1)
         span = seq[-1].t/100
         starts = [left, year(bar["x0"]), right-span, year(bar["x1"])-span]
-        if w not in IDS and max(starts)-min(starts) > .20:
+        if (strict or w not in IDS) and max(starts)-min(starts) > .20:
             print("inconsistent dates", w, round(max(starts)-min(starts), 3))
             continue
         feasible = [(min(starts)-.10, max(starts)+.10)]
@@ -202,6 +202,10 @@ def report(trials, origins, old, details=False):
                   "own then alternatives, signed gaps us",
                   *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
     print("queries", len(trials), "returners", len(people), "alternatives", sum(len(r)-1 for _, r in trials))
+    reused = Counter(r for q, refs in trials for r in refs)
+    print("distinct references, also queries, most uses, same season",
+          len(reused), len(set(reused) & {q for q, _ in trials}), max(reused.values()),
+          sum(season(q, origins) == season(r, origins) for q, refs in trials for r in refs))
     print("rates: same different hard unique wrong-if-removed nearest uniform")
     actual = rates(trials)
     print("recent", fmt(actual))
@@ -407,6 +411,27 @@ def latest(q, visits, origins, blind=False):
         if eligible:
             previous[r.name] = r  # ascending time per name
     return list(previous.values())
+
+
+def possible_rivals(trials, histories, origins, details):
+    # Deliberately include the most confusing mark from any possibly
+    # eligible period per rival. Their dates need not be jointly feasible.
+    visits = [v for w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
+    margins = {}
+    for q, refs in trials:
+        if len(refs) < 3:
+            continue
+        u, v = windows(q, origins)
+        best = {}
+        for r in visits:
+            a, b = windows(r, origins)
+            if r.name != q.name and a < v and u-b <= 1:
+                best[r.name] = min(distance(q, r), best.get(r.name, float("inf")))
+        margins[q.label()] = sorted(best.values())[1]-distance(q, refs[0])
+    print("possible rivals, IDs", len(origins), "guaranteed two", sum(m > 0 for m in margins.values()),
+          "with reading error", sum(m > 40 for m in margins.values()), "/", len(margins))
+    if details:
+        print("small margins", {key: m for key, m in margins.items() if m <= 40})
 
 
 def outsiders(histories, extra, origins, details, blind):
@@ -646,6 +671,14 @@ def main(folder, details):
             all_dates = origins | calendar(timeline, endpoints, allowance)
             for blind in (False, True):
                 outsiders(histories, endpoints, all_dates, details and not blind, blind)
+            if allowance == .10:
+                for dates in (origins, all_dates):
+                    possible_rivals(trials, histories | endpoints, dates, details)
+                print("strict date agreement, coverage audit")
+                subset = calendar(timeline, histories, allowance, strict=True)
+                cases(histories, subset, False)
+                outsiders(histories, endpoints, {w: o for w, o in all_dates.items()
+                                                if w in subset or w in endpoints}, False, False)
 
 
 if __name__ == "__main__":
