@@ -94,11 +94,22 @@ def nearest(t, times):
 
 def depth_summary(a, b):
     clock = np.array([s.time for s in b])
-    pairs = [(s, b[nearest(s.time, clock)]) for s in a]
+    pairs = []
+    for sample in a:
+        j = nearest(sample.time, clock)
+        if j is None:
+            raise ValueError(f'No unique nearest reading for {sample.row}')
+        pairs.append((sample, b[j]))
     gap = [abs(x.depth-y.depth) for x, y in pairs]
     print('nearest readings', len(gap), 'reuse', len(gap)-len({y.row for _, y in pairs}),
           'equal', gap.count(0), 'median gap', round(median(gap), 4))
     sync = [(x, y) for x, y in pairs if x.time == y.time]
+    print('shared depth values', len({s.depth for s in a} & {s.depth for s in b}))
+    for j, (x, y) in enumerate(sync):
+        if (x.depth <= 10) != (y.depth <= 10):
+            print('10 m conflict and neighbors, row pair and rounded depths')
+            for u, v in sync[max(j-1, 0):j+2]:
+                print(u.row, v.row, round(u.depth, 3), round(v.depth, 3))
     for threshold in (10, 5, 20):
         opposite = [(x.row, y.row) for x, y in sync
                     if (x.depth <= threshold) != (y.depth <= threshold)]
@@ -133,9 +144,24 @@ def direction(label, events, other, used):
     print(label, 'hits at 0,-1,+1,-5,+5 minutes', hits, 'misses at zero', misses)
 
 
+def offset_window(first, second):
+    """Open interval of shifts added to second that permit a common instant."""
+    return first[0]-second[1], first[1]-second[0]
+
+
+def report_offsets(label, windows):
+    if not windows:
+        print(label, 'no matched brackets')
+        return
+    lo = max(x for x, _ in windows)
+    hi = min(y for _, y in windows)
+    print(label, 'open offset bounds (s)', lo/10, hi/10,
+          'admissible at -1,0,1 s', [lo < offset < hi for offset in (-10, 0, 10)])
+
+
 def pair_rows(name, threshold, a, b):
     forward, back = matches(a, b), matches(b, a)
-    rows = []
+    rows, windows = [], []
     for x in a:
         y = forward.get(x.row)
         if y is None or back.get(y.row) != x or not (x.interior or y.interior):
@@ -143,6 +169,9 @@ def pair_rows(name, threshold, a, b):
         if min(len(x.shallow), len(y.shallow)) != HORIZON:
             raise ValueError('Incomplete follow-up despite margin')
         entry = compatible(x.time, y.time)
+        windows.append(offset_window((x.time-MINUTE, x.time), (y.time-MINUTE, y.time)))
+        if not (x.returned or y.returned):
+            windows.append(offset_window(x.departure, y.departure))
         exit_ok = None
         if entry and not (x.returned or y.returned):
             left, right = x.departure, y.departure
@@ -154,7 +183,7 @@ def pair_rows(name, threshold, a, b):
                          return_a=int(x.returned), return_b=int(y.returned), exit_ok=exit_ok))
     direction('a', a, b, {r['a'] for r in rows})
     direction('b', b, a, {r['b'] for r in rows})
-    return rows
+    return rows, windows
 
 
 def summary(label, rows):
@@ -195,10 +224,14 @@ def main():
         print('deployment', name, 'overlap seconds', (high-low)/10, 'samples', len(a), len(b))
         depth_summary(a, b)
         depth_summary(b, a)
+        all_windows = []
         for threshold in (10, 5, 20):
             print('deployment', name, 'limit', threshold)
-            rows = pair_rows(name, threshold, list(detect(a, low, high, threshold)),
-                             list(detect(b, low, high, threshold)))
+            rows, windows = pair_rows(name, threshold,
+                                      list(detect(a, low, high, threshold)),
+                                      list(detect(b, low, high, threshold)))
+            report_offsets(threshold, windows)
+            all_windows.extend(windows)
             summary('main', rows)
             summary('both interior', [r for r in rows if r['inside_a'] and r['inside_b']])
             print('rows a b offset_s entry counts_a_b returns_a_b exit')
@@ -206,6 +239,7 @@ def main():
                 print(*(r[k] for k in ('a', 'b', 'seconds', 'entry', 'count_a', 'count_b',
                                       'return_a', 'return_b', 'exit_ok')))
             results.extend(rows)
+        report_offsets('across limits', all_windows)
     if args.details and results:
         with args.details.open('x', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=results[0], delimiter='\t')
