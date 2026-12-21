@@ -26,6 +26,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
+| [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 | [T-417 · Quiet-wearer recruitment](quiet-recruit.md) | Tags annotated continuously for all voices while the wearer is quiet, on three or more dates. Here only two dates qualified, and one tag's recording sections held 5,666 of 6,343 grid points (8,977 of 9,654 before the post hoc section correction). Starts after fresh and older codas were raised by similar ratios. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
