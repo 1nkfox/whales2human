@@ -29,6 +29,23 @@ STEREO_LINES = range(2, 220)   # S19A physical lines (header = 1) joined to clip
 CLIPS = [c for c in range(1204, 1423) if c != 1390]
 
 
+# ---------------------------------------------------------------- inputs
+
+def verify(D):
+    """Check S19A and the stereo clips against stereo-caller-label.sha256 (added after scoring)."""
+    import hashlib
+    man = Path(__file__).with_name("stereo-caller-label.sha256")
+    bad = []
+    for ln in man.read_text().splitlines():
+        h, name = ln.split(maxsplit=1)
+        f = Path(D) / name
+        if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != h:
+            bad.append(name)
+    if bad:
+        raise SystemExit(f"input check failed for {len(bad)} files, e.g. {bad[:3]}")
+    print(f"inputs verified: {len(man.read_text().splitlines())} files")
+
+
 # ---------------------------------------------------------------- table
 
 def num(s):
@@ -351,7 +368,7 @@ def run(D, draws, details):
         saved = {c["line"]: c["delay"] for c in codas}
         Rs, rhos = [], []
         for _ in range(199):
-            for rec in set(c["rec"] for c in sub):
+            for rec in sorted(set(c["rec"] for c in sub)):
                 m = [c for c in sub if c["rec"] == rec and saved[c["line"]] is not None]
                 perm = rng.permutation([saved[c["line"]] for c in m])
                 for c, d in zip(m, perm):
@@ -533,6 +550,7 @@ def main():
         sys.exit(0 if self_test() else 1)
     if not a.D:
         ap.error("data folder required")
+    verify(a.D)
     if a.feasibility:
         feasibility(a.D)
         return

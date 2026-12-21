@@ -4229,3 +4229,61 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Stereo caller label
+
+[Page](../theories/current/stereo-caller-label.md) · [plan](stereo-caller-label-plan.md) ·
+[script](stereo_caller_label.py) · [check](stereo_caller_label_check.py).
+Put [S19A](../SOURCES.md#s19a-retagged-deployment) at `aab40e2` in
+`$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and the 219 stereo
+[S07](../SOURCES.md#s07-wham-clips) clips `1204.wav` … `1422.wav` from
+[WhAM a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+in `$D/S07/` (the inventory digest of all 1,501 files is in the S07
+ledger entry). The script checks that every clip is 120 kHz stereo and
+that its length matches its joined row. Python 3.10 with NumPy 2.2.6,
+SciPy 1.15.3 and soundfile 0.14.0.
+
+```sh
+P=.venv/bin/python
+"$P" -I experiments/stereo_caller_label.py --self-test
+"$P" -I experiments/stereo_caller_label.py "$D" --feasibility
+"$P" -I experiments/stereo_caller_label.py "$D" --details
+"$P" -I experiments/stereo_caller_label_check.py "$D"
+"$P" -I experiments/stereo_caller_label.py "$D" --posthoc-track
+```
+
+- `--self-test` scores three synthetic tags: a planted two-source join
+  (`survives`), a planted one-whale split (`explained by possible
+  same-source pairs`) and no link (`uninformative`). It also checks the
+  label classes and a one-sample delay.
+- `--feasibility` reproduces the numbers the plan quotes from before it
+  was frozen:
+  - key events on all of sw061b and in the stereo block: J737 `137` / `37`,
+    J548 `113` / `18`, #465-style `83` / `6`;
+  - `1,272` of `1,310` clicks accepted;
+  - within-coda MAD median `0.26` µs and split halves 95th percentile
+    `0.59` µs;
+  - 54 overlapping trains with median |Δ| `13.22` µs, `53/54` above,
+    AUC `0.986`.
+- The default run takes about 40 s and prints the frozen result:
+  - J737: key pairs `31` two / `3` same / `2` unresolved / `1` unmeasured,
+    table `37` vs `15.25`, two-source `31` vs `11.83`, ρ `1.136`,
+    leave-one-REC-out ρ `1.039`–`1.333`, **`VERDICT J737: survives`**;
+  - J548: 18 key pairs, **`evidence gap`**;
+  - the reported controls (cut-offs 3 and 6 µs, unresolved as two,
+    delay shuffle R_s median `2.440`; `2.406` in the first scored run,
+    before the REC iteration order was made deterministic);
+  - with `--details`, every key pair by S19A line.
+- The check (about 2 minutes) prints O `37`/`31` and `18`/`14`, exact E
+  `15.30`/`12.06` and `14.35`/`11.38`, and the same class counts.
+- `--posthoc-track` is post hoc and descriptive.
+- Every data run first checks S19A and the 219 clips against
+  [stereo-caller-label.sha256](stereo-caller-label.sha256) and prints
+  `inputs verified: 220 files`.
+- Output SHA-256 prefixes:
+  - `--self-test`: `fb22373096e9a5a3`
+  - `--feasibility`: `47364612b27fbcc1`
+  - `--details`: `97a22ae5669e6495` (identical under different `PYTHONHASHSEED`)
+  - check: `13928174580b4f2a`
+  - `--posthoc-track`: `41a905761e1407d7`
+- No manual steps.

@@ -23,6 +23,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
+| [NEW · Stereo caller label](stereo-caller-label.md) | Longer continuous stereo tag audio (with the wearer's usual clicks) to score #548 and #737 under a direction label on more than one date. On the 2-hour stereo subset of sw061b, 31 of 36 #737 key pairs are two sources and the raw excess survives; #548, #465 and #516/#738 lack coverage. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
