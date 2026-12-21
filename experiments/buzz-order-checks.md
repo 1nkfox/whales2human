@@ -52,3 +52,9 @@ fits). Also apply the same order update to the B-only probability on
 all original decisions, retaining q from the context model. This
 distinguishes a poor context forecast from a poor timing adjustment.
 These checks use spent data and cannot change the primary verdict.
+
+On the first baseline runs the order forecast lost to B alone,
+.159236 vs .153060, despite saving .001671 over context on average.
+On the original decisions updating B directly saved −.000403,
+−.002449, +.001507 and +.004476 in pair order. Stop here. Neither
+check resolves missing arrival times or supplies new encounters.

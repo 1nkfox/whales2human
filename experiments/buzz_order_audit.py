@@ -35,8 +35,26 @@ def reuse(group, rows, gain):
         print("gap", group, "01" if flag else "10", y[k].sum(), "/", k.sum())
 
 
+def first_run(tags, group, rows):
+    # Histories already require complete baseline. Check the last bin used on each tag.
+    ends = {}
+    for name in base.LATE[group]:
+        tag = tags[name]
+        start = np.flatnonzero(tag.base)[0]
+        ends[name] = tag.t[start] + study.MINUTE * np.cumprod(tag.base[start:]).sum()
+    return [r for r in rows if r.start + 2*study.MINUTE <= ends[r.a] and r.t < ends[r.b]]
+
+
+def own_check(train, group, rows, x, y, q):
+    own = base.logistic(base.forecast(train, rows, "own", "y"))
+    update = own + .5 * own * (1-own) * (x-q)
+    saved = ((y-own)**2 - (y-update)**2).mean()
+    print("own gain", group, saved)
+
+
 def sensitivity(tags, train, offset, original):
-    scores = []
+    scores, initial = [], {}
+    rng = np.random.default_rng(701)
     for g, names in base.LATE.items():
         b = names[1]
         moved = replace(tags[b], t=tags[b].t + offset*10)
@@ -52,9 +70,14 @@ def sensitivity(tags, train, offset, original):
               len(keys)-common, gain.mean())
         if offset == 0:
             reuse(g, rows, gain)
+            own_check(train, g, rows, x, y, q)
+            print("first baseline", g)
+            initial[g] = study.report(g, train, first_run(tags, g, rows), rng, False)
     saved, a, b = np.mean(scores, axis=0)
     print("equal", offset, saved)
     if offset == 0:
+        print("first baseline only, exploratory")
+        study.summarize(initial)
         _, slope, curvature = scores[0]  # 241 must improve
         limit = slope/curvature
         w = np.clip(a/(2*b), 0, min(1., limit))
