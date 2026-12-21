@@ -640,6 +640,17 @@ def analyse(rows, spec, R=ROTATIONS, out=print, steps_file=None, jobs=1, extras=
         b2 = raw_coef(fit(st2, FULL), FULL, "z")
         out(f"Sensitivity {label}: {len(st2)} transitions, {sum(s['z'] for s in st2)} cue, "
             f"OR {math.exp(b2):.4f}")
+    out("Post hoc (after scoring, not in the plan): odds ratio of z with subsets of the base")
+    for label, names in (("z alone", ("z",)), ("z + lgap", ("lgap", "z")),
+                         ("z + base without lgap", tuple(f for f in BASE if f != "lgap") + ("z",)),
+                         ("z + lgap + k2 + logk", ("lgap", "k2", "logk", "z")),
+                         ("z + own + own_na", ("own", "own_na", "z")),
+                         ("z + sw", ("sw", "z")),
+                         ("z + prev_i", ("prev_i", "z")),
+                         ("z + act", ("act", "z")),
+                         ("z + cprev + proj", ("cprev", "proj", "z")),
+                         ("z + base without own, own_na", tuple(f for f in BASE if f not in ("own", "own_na")) + ("z",))):
+        out(f"  {label}: OR {math.exp(raw_coef(fit(steps, names), names, 'z')):.4f}")
     out("Per tag: tag, transitions, cue, change rate cue | no cue")
     for t in sorted({s["tag"] for s in steps}):
         st = [s for s in steps if s["tag"] == t]
