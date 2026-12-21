@@ -107,3 +107,23 @@ a raw pair count by giving every pair equal weight after transfer.
 Also check the maximum possible average gain over a single shared
 positive multiplier for recency, holding the baseline fixed. This
 is a post hoc upper bound. Verify the optimum independently.
+
+## After both transfer panels
+
+At 2b9425bf later 43 hits, gain +.006970 but just two hits with
+different exposures. May 144 hits, gain −.000297 and +.005342
+after matching all three baseline flags. No new rule proposed.
+
+The early `sw061b00` key covers 838 rows with eleven breaks over
+30 s. As @Waland2 reported in [#366](../theories/failed/local-turn.md),
+it pools three S01 sections. Before interpreting the within-recording
+comparison, link these rows to [S01](../SOURCES.md#s01-dominica-dialogues)
+by tag and onset within 0.1 ms, then rerun the early panel with
+separate sections. Keep the original result. Also split every
+recording at consecutive annotated onset gaps over 30 s to see if
+very long waits are driving the comparison. Never carry B history
+or A activity across these breaks. In the tight comparison report
+how many hits actually have differing exposures. Check the full
+curve for the update factor from 1 to infinity as well as a raw
+pair average on the section-corrected data. Verify the optimum
+using the derivative and a separate direct search.
