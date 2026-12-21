@@ -108,3 +108,26 @@ without refitting. Score the unchanged predictions on the unclipped
 subset. For disjoint pairs sort edges within each recording by absolute
 RMS difference, then smaller and larger source row. Report all misses
 by row. A fixed 100 ms margin after A2 concerns the recorder clock only.
+
+## Checks after the first score
+
+At [d063195](https://github.com/Waland2/whales2human/commit/d06319504f668a080bdfcaf2961ccedc8575f7d3)
+the ratio won 19/66 label pairs and 28/59 delay comparisons. The added
+feature saved .00477 bits on 610 onsets but lost on both May dates.
+Across 81 returns the quarter step with the classifier missed by
+37.65 ms against 25.54 ms for holding. Both predictions failed.
+
+Could a different source decision save that quarter step? Compute an
+upper bound on the same triples. Even knowing each answer, choose the
+better of holding or moving one quarter. Compare the attainable gain per
+date and on average to the original 5 ms, retaining all failures. Show
+the influence of removing one recording on this bound. No new forecast.
+
+Also diagnose the weak absolute level model across recorders using the
+fraction of within-recording opposite-label comparisons won by peak,
+RMS and band ratio (no fitting). Check the matched pairs with both
+members unclipped, and test whether the **labels** themselves favor
+stable stereo delay in the opposite-label pairs with all five usable
+clicks. Report data support and the influence of individual recordings.
+These are post hoc diagnostics on the same data, never replacements
+for the original test.
