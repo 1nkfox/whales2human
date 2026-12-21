@@ -67,7 +67,7 @@ class Trial(NamedTuple):
     whales: dict  # E, L, outcome, H
 
 
-def grid(video):
+def grid(video, target="nearest"):
     times = list(video)
 
     def at(t):
@@ -77,7 +77,10 @@ def grid(video):
     counts, missing = Counter(), Counter()
     result = []
     for t in range(5 * (int(times[0]) // 5 + 1), int(times[-1]) + 1, 5):
-        stamps = tuple(at(t + dt) for dt in (-8, -3, 5))
+        follow = [s for s in times if abs(s - t - 5) <= 1]
+        outcome = {"first": min(follow, default=None), "last": max(follow, default=None),
+                   "nearest": at(t+5)}[target]
+        stamps = at(t-8), at(t-3), outcome
         early, last, future = (video.get(s, {}) for s in stamps)
         past = [w for w in KNOWN if w in early and w in last]
         seen = [w for w in past if w in future]
@@ -299,7 +302,7 @@ def diagnostics(cases, video):
             print("swap", w, len(same), round(fmean(same), 7), round(fmean(swapped), 7))
 
 
-def clock(trials, rec, delay=65):
+def offsets(trials, rec, delay):
     """Evaluate boundaries and interiors. Shifts are integer or half-integer ns."""
     limits = {-60*NS, 60*NS}
     for a, b, cues in rec.values():
@@ -309,7 +312,11 @@ def clock(trials, rec, delay=65):
             edges.extend(right-c.fifth-d for c in cues for d in (0, 5*NS))
             limits.update(v for v in edges if abs(v) < 60*NS)
     edges = sorted(limits)
-    shifts = [(x, 0) for x in edges] + [((a+b)/2, b-a) for a, b in zip(edges, edges[1:])]
+    return [(x, 0) for x in edges] + [((a+b)/2, b-a) for a, b in zip(edges, edges[1:])]
+
+
+def clock(trials, rec, delay):
+    shifts = offsets(trials, rec, delay)
     values = {}
     for z in trials:
         base = gain(errors(z, True))
@@ -337,6 +344,42 @@ def clock(trials, rec, delay=65):
                                      for name, length in lengths.items()])
 
 
+def hindsight(trials, rec):
+    """Allow every time its own outcome-optimal sex adjustment, irrespective of cue."""
+    scores = {}
+    for z in trials:
+        row = errors(z, True)
+        # Gain at d is 2*r*d - d**2. Recover r from the value at d=.10.
+        r = (gain(row) + .01)/.2
+        d = min(.15, max(0, r))
+        scores[z.t] = (row[0]-2*r*d+d*d, row[6])
+
+    def compare(times):
+        return tuple(map(fmean, zip(*(scores[t] for t in sorted(times)))))
+
+    print("best per time vs persistence", compare([z.t for z, _, _ in match(trials, rec)]))
+
+    # Each file can cover a window without supplying a fifth click. Remove
+    # doubly covered times even if only one of the two files has a cue there.
+    def patterns(k):
+        a, b, _ = rec[k]
+        one = {k: rec[k]}
+        seen = set()
+        for s, _ in offsets(trials, one, 65):
+            cover = frozenset(z.t for z in trials if a+s <= (z.t-70)*NS and (z.t-65)*NS <= b+s)
+            hits = frozenset(z.t for z, _, _ in match(trials, one, shift=s))
+            seen.add((cover, hits))
+        return seen
+
+    first, second = map(patterns, ORIGIN)
+    samples = {(h | j) - (a & b) for (a, h), (b, j) in product(first, second)}
+    diff = [(best - persist, len(times)) for times in samples if len(times) >= 12
+            for best, persist in [compare(times)]]
+    print("independent clocks: file patterns, sets, >=12, sizes, excess range",
+          len(first), len(second), len(samples), len(diff),
+          (min(map(len, samples)), max(map(len, samples))), min(diff), max(diff))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paper", type=Path)
@@ -355,6 +398,9 @@ def main():
         if delay == 65 and cases:
             diagnostics(cases, video)
         clock(trials, rec, delay)
+    hindsight(trials, rec)
+    for target in ("first", "last"):
+        summary(target+" follow-up", match(grid(video, target), rec))
 
 
 if __name__ == "__main__":
