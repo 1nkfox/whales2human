@@ -4229,3 +4229,38 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sound travel
+
+[Result](../theories/failed/sound-travel.md) · [Plan](sound-travel-plan.md) ·
+[Additional checks](sound-travel-checks.md) · [Credit and terms](../SOURCES.md#s299r-regular-search-trains)
+
+Run at the root in Python 3.12 with NumPy 2.3.5. No manual annotation.
+The script checks the original bytes. Keep all raw data and details outside the checkout.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$D/trains.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install numpy==2.3.5
+"$P" -IB experiments/test_sound_travel.py
+OPENBLAS_NUM_THREADS=1 "$P" -IB experiments/sound_travel.py "$D/trains.csv" --details "$D/details.csv" > "$D/scores.json"
+```
+
+Expect ten tests. For 182 and 186, primary forecast hits 0/243 and
+3/428, expanded 10/271 and 49/568. In primary → chains → tests → all,
+sum_1 is 21/87 and 166/211. Gains compare with the context forecast,
+positive for improvement. The optional new CSV records the run label,
+chain keys, gaps in seconds, chords in metres, nominal leg failure,
+bounded and total failure at 1 km. Grid records give B suffix, UTC ms
+from first midnight, B key, new-start flag, own and contextual probabilities
+then warnings in CLOCKS order. Split runs at their labels. For grids the
+two deployments occur in 182,186 order and each begins with B suffix b,
+then a. Within each rotation run seed 2112 is shared in that order,
+b then a by increasing UTC hour. Injections use seed 2113.
+
+OpenAI Codex planned and implemented this analysis for @eugeneasib.
+Separate code using decimal timestamps, the half-angle chord identity
+and SciPy optimization reproduced the counts and forecast losses.
+This checks computation on the same two overnight records.
