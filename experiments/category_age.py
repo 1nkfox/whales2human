@@ -77,7 +77,7 @@ def run(root):
     for name in ("all", "spaced", "strict", "spaced_strict"):
         rows = [r for r in all_rows if ("spaced" not in name or r["spaced"])
                 and ("strict" not in name or r["covered"] and not r["conflict"])]
-        for fields in (["tags"], ["tags", "rhythm"], ["tags", "rhythm", "age"]):
+        for fields in (["tags"], ["tags", "age"], ["tags", "rhythm"], ["tags", "rhythm", "age"]):
             answer = design(rows, fields)
             print(json.dumps(dict(rule=name, fields=fields, **answer), allow_nan=False))
 
