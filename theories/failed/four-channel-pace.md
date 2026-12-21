@@ -48,7 +48,11 @@ these are seven independent social groups.
   the four 40 kHz headers. Durations support the headers. The
   duration field for 90046007 differs from the audio by 10 s.
   Its cut endpoints agree with the audio. Neither group supplies
-  a score at either threshold. Discarding the initial two seconds
+  a score at either threshold. For 9006500C the file and duration
+  field agree but the cut endpoints span nine seconds less. I used
+  the file clock. It supplies one weaker prior case, no strong
+  case. Its neighboring cuts are over nine seconds away on
+  either reading. Discarding the initial two seconds
   also removes a .938 s intersection between cuts on tape 90065.
   This cannot exclude repeats elsewhere across tapes.
 
