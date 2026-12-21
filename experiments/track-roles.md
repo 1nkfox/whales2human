@@ -2,9 +2,9 @@
 
 [T02 · Shared rhythm](../theories/current/shared-rhythm.md) · @ZabelinK with OpenAI Codex · exploratory · 21 December 2026
 
-**The original fit won on average even when we gave the single category to whichever track hurt it most in each recording section.** This is a limit on the interpretation of one forecast. We can predict some of the association between delay and the next recorded role without consistently singling out the wearer at evaluation. This does not tell us who heard a call.
+**With the original training labels and clock fixed, the broader-band penalty beat the fine-only penalty on average for every allowed evaluation assignment.** This is a limit on the interpretation of one forecast. We can predict some of the association between delay and the next recorded role without consistently singling out the wearer at evaluation. This does not tell us who heard a call.
 
-On seven reused dates, the improvement was **.010900 nats per occupied cell** using recorded roles. Its worst attainable value was **+.002916**. All 59 rapid transitions in sections with two eligible choices switched roles either way. In the sections with three choices, even the best contribution to that seven-date score was negative. The overall sign can also reverse after retraining or changing the clocks separately.
+On seven reused dates, the improvement was **.010900 nats per occupied cell** using recorded roles. Its worst attainable value was **+.002916**. All 59 rapid transitions in sections with two eligible choices switched roles either way. In the sections with three choices, even the best contribution to that seven-date score was negative. With adverse evaluation choices, the overall sign can reverse after changing training labels or moving the clocks separately.
 
 ## What changes
 
@@ -64,6 +64,15 @@ Swapping two eligible numbers exchanges A and B while preserving mixed cells. It
 
 End and mixed counts describe recorded choices. Refit for the wider grid. The alternate view replaces two tags on the same dates. It has 23 fixed, 19 two-choice and eight three-choice sections. That gives 3,439,853,568 assignments compared with 1,146,617,856 on the primary view.
 
+**Exclude conflicting credits.** The [credit check](track-credit-plan.md) applies the [duplicate rule](README.md#which-recordings-count) conservatively before any wearer interpretation. The original calculation perturbs all annotation labels, including disputed ones. Across all tags before truncation, drop both rows of every same-date cross-tag match with equal click count, every stored gap within 2 ms and either row marked focal. This flags 457 of 3,933 rows, also removing consistent alternative views and possible chance rhythm matches. Rebuild sections, choices and fits at 100 ms. There are now 2,210 development starts in 90 sections giving 2,170 issues. No physical caller assignment is inferred even after this screen.
+
+| Screened view | Starts / sections | Issues | End / mixed destinations | Recorded | Minimum | Uniform mean | Maximum | Worst six dates |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Later | 414 / 47 | 406 | 55 / 7 | .012745 | .003855 | .009848 | .015771 | .001540 |
+| Alternate | 542 / 47 | 526 | 56 / 12 | .010526 | .002745 | .008266 | .013949 | .000244 |
+
+After screening, 49/49 rapid links in the 16 two-choice sections on the later view still switch. April 24 still loses even at its best (−.004007). The next two sensitivities return to **all annotation labels** to stress the original calculation.
+
 **Move the test grid only.** Keep the original 100 ms development fit. A section's occupied pattern changes only at an onset residue modulo 100 ms. Evaluate zero and each distinct residue, 392 origins on the later view and 479 on the alternate. With one common origin and adverse assignments, minima are +.002110 and +.002131. Also omitting a date leaves just +.000023 and +.000035. Allow a separate origin per section and the minima are +.000046 and **−.000119**, falling to −.001845 and −.002038 after an omission. The [clock check](track_clock.py) combines attainable counts within each date, keeping the lowest and highest gain sums at each issue count before dividing. Separate shifts measure sensitivity. Their distribution is unknown.
 
 **Change development labels too.** The [extension](track-refit-plan.md) follows 199 previously seen uniform draws, independent by section and coupled for unchanged recordings in the two evaluation views. Refit all stages on each development draw. Every paired draw gained on both panels, including each omission, and each fitted rule gained on average across uniform evaluation choices. But allowing adverse evaluation choices gives losses for **4/199** fits on the later view and **9/199** on the alternate. Trial 25, counting from zero, permits −.001821 and −.002383. Allowing one date omission yields losses in 50 and 77 fits respectively. These are counts in the sampled fits. Only the evaluation assignments within each fit have been exhausted.
@@ -86,16 +95,17 @@ CPython 3.13, standard library only, assertions on. Set `D` to an external input
 Use the tags and truncation times in the [plan](track-plan.md). Restore 061b before truncation following [#366](https://github.com/DenisSergeevitch/whales2human/pull/366). Of 2,424 earlier rows, 59 fall outside the limits, leaving 2,365 starts in 97 sections, 2,323 occupied issues at 100 ms. All 483 later and 618 alternate rows enter, in 50 sections each. No additional unassigned exclusions or abstentions. Forecasts use the supplied marks without independent source validation.
 
 ```sh
-for s in input fit roles clock refit
+for s in input fit roles credit clock refit
 do
   python3 -I "experiments/track_$s.py" --test
 done
 python3 -I experiments/track_input.py "$D"
 python3 -I experiments/track_roles.py "$D"
+python3 -I experiments/track_credit.py "$D"
 python3 -I experiments/track_clock.py "$D"
 python3 -I experiments/track_refit.py "$D" 1
 # Full extension, 199 draws
 python3 -I experiments/track_refit.py "$D"
 ```
 
-Expect three roster lines, four fixed-grid summaries and two clock summaries. The short refit is a smoke test. The complete extension prints 199 trial lines and two summaries. Daily scores in `days` and `daily` are sums. Divide by the respective issue counts to get date means. All signs and ranges above use date means. Codex wrote the scripts and report for @ZabelinK. Checks included a second roster reconstruction, a separate fit implementation, explicit enumeration of date assignments and an independent calculation for varying issue counts. No manual outcome choices.
+Expect three roster lines, four fixed-grid summaries, four credit check counts followed by two screened summaries and two clock summaries. The short refit is a smoke test. The complete extension prints 199 trial lines and two summaries. Daily scores in `days` and `daily` are sums. Divide by the respective issue counts to get date means. All signs and ranges above use date means. Codex wrote the scripts and report for @ZabelinK. Checks included a second roster reconstruction, a separate fit implementation, explicit enumeration of date assignments and an independent calculation for varying issue counts. No manual outcome choices.
