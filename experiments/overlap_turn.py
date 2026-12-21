@@ -12,6 +12,7 @@ from array import array
 from collections import Counter, defaultdict
 import csv
 from dataclasses import dataclass
+from decimal import Decimal
 from hashlib import sha256
 import math
 from pathlib import Path
@@ -84,10 +85,10 @@ class CodaRow:
     rec: str
     focal: int | None    # 1, 0, or None if blank
     whale: int | None
-    tsto: float
+    tsto: Decimal
     nclicks: int
-    icis: tuple[float, ...]
-    clicks: tuple[float, ...]
+    icis: tuple[Decimal, ...]
+    clicks: tuple[Decimal, ...]
     ipi_med: float | None
     valid: bool
 
@@ -95,7 +96,7 @@ class CodaRow:
 @dataclass(frozen=True)
 class TagSensor:
     tag: str
-    fs: float
+    fs: Decimal
     n1: int
     end_idx: int         # exclusive upper index after release/tail margin
     p: array
@@ -187,7 +188,7 @@ def load_sensor(root: Path, tag: str) -> TagSensor:
     fs_vals = list(found.pop("fs"))
     if len(fs_vals) != 1 or fs_vals[0] not in (10.0, 12.5):
         raise ValueError(f"{mat_name}: unexpected fs={fs_vals}")
-    fs = float(fs_vals[0])
+    fs = Decimal("10") if fs_vals[0] == 10.0 else Decimal("12.5")
     n1 = int(fs)  # 10 at 10 Hz, 12 at 12.5 Hz
     p = array("d", found["p"])
     pitch = array("d", found["pitch"])
@@ -202,9 +203,9 @@ def load_sensor(root: Path, tag: str) -> TagSensor:
         raise ValueError(f"{mat_name}: orientation not in radians (max_p={max_p}, max_h={max_h})")
     p[0] = p[1]
     if tag in W02_RELEASE:
-        end_idx = min(len(p), int(math.floor(fs * (W02_RELEASE[tag] - 30.0))))
+        end_idx = min(len(p), int(math.floor(fs * (Decimal(W02_RELEASE[tag]) - Decimal("30")))))
     else:
-        end_idx = max(0, len(p) - int(math.ceil(fs * 30.0)))
+        end_idx = max(0, len(p) - int(math.ceil(float(fs) * 30.0)))
     return TagSensor(tag=tag, fs=fs, n1=n1, end_idx=end_idx, p=p, pitch=pitch, head=head)
 
 
@@ -234,34 +235,34 @@ def load_s19a(root: Path) -> list[CodaRow]:
         w_raw = row["Whale"].strip()
         whale = int(float(w_raw)) if w_raw else None
         try:
-            tsto = float(row["TsTo"])
-            nclicks = int(float(row["nClicks"]))
-            valid = math.isfinite(tsto) and nclicks >= 3
-        except (ValueError, TypeError):
-            tsto, nclicks, valid = math.nan, 0, False
-        icis_list: list[float] = []
+            tsto = Decimal(row["TsTo"].strip())
+            nclicks = int(Decimal(row["nClicks"].strip()))
+            valid = tsto.is_finite() and nclicks >= 3
+        except Exception:
+            tsto, nclicks, valid = Decimal("0"), 0, False
+        icis_list: list[Decimal] = []
         if valid:
             n_gaps = min(nclicks - 1, 40)
             for k in range(1, n_gaps + 1):
                 s = row[f"ICI{k}"].strip()
                 try:
-                    g = float(s)
-                except ValueError:
+                    g = Decimal(s)
+                except Exception:
                     valid = False
                     break
-                if not math.isfinite(g) or g <= 0.0:
+                if not g.is_finite() or g <= 0:
                     valid = False
                     break
                 icis_list.append(g)
             if len(icis_list) < 2:
                 valid = False
-        clicks_list: list[float] = []
+        clicks_list: list[Decimal] = []
         if valid:
-            clicks_list.append(tsto)
-            acc = [tsto]
+            cur = tsto
+            clicks_list.append(cur)
             for g in icis_list:
-                acc.append(g)
-                clicks_list.append(math.fsum(acc))
+                cur += g
+                clicks_list.append(cur)
         ipis = []
         for k in range(1, 41):
             s = row.get(f"IPI{k}", "").strip()
@@ -299,20 +300,20 @@ def find_disputed_wearer_rows(rows: list[CodaRow]) -> tuple[set[int], dict[str, 
                 by_n2: dict[int, list[CodaRow]] = defaultdict(list)
                 for r2 in l2:
                     by_n2[len(r2.icis)].append(r2)
-                cands: list[tuple[CodaRow, CodaRow, float]] = []
+                cands: list[tuple[CodaRow, CodaRow, Decimal]] = []
                 for r1 in l1:
                     m = len(r1.icis)
                     for r2 in by_n2.get(m, ()):
                         if r1.nclicks != r2.nclicks:
                             continue
-                        if all(abs(g1 - g2) <= 0.002 for g1, g2 in zip(r1.icis, r2.icis)):
+                        if all(abs(g1 - g2) <= Decimal("0.002") for g1, g2 in zip(r1.icis, r2.icis)):
                             cands.append((r1, r2, r2.tsto - r1.tsto))
                 if not cands:
                     continue
-                bin_counts = Counter(round(d) for _, _, d in cands)
+                bin_counts = Counter(round(float(d)) for _, _, d in cands)
                 modal_bin, modal_n = bin_counts.most_common(1)[0]
                 if modal_n >= 5:
-                    kept = [(r1, r2) for r1, r2, d in cands if abs(d - modal_bin) <= 1.5]
+                    kept = [(r1, r2) for r1, r2, d in cands if abs(d - Decimal(modal_bin)) <= Decimal("1.5")]
                 else:
                     kept = [(r1, r2) for r1, r2, _ in cands]
                 both_f1 = 0
@@ -325,7 +326,7 @@ def find_disputed_wearer_rows(rows: list[CodaRow]) -> tuple[set[int], dict[str, 
     return disputed, pair_counts
 
 
-def trailing_axis(sensor: TagSensor, t: float) -> tuple[float, float, float] | None:
+def trailing_axis(sensor: TagSensor, t: Decimal) -> tuple[float, float, float] | None:
     i = int(math.floor(sensor.fs * t))
     start = i - sensor.n1 + 1
     if start < 0 or i >= sensor.end_idx:
@@ -348,7 +349,7 @@ def trailing_axis(sensor: TagSensor, t: float) -> tuple[float, float, float] | N
     return (sx / norm, sy / norm, sz / norm)
 
 
-def trailing_depth_pitch(sensor: TagSensor, t: float) -> tuple[float, float] | None:
+def trailing_depth_pitch(sensor: TagSensor, t: Decimal) -> tuple[float, float] | None:
     i = int(math.floor(sensor.fs * t))
     start = i - sensor.n1 + 1
     if start < 0 or i >= sensor.end_idx:
@@ -386,13 +387,21 @@ def extract_tag_cases(
     for r in tag_rows:
         by_rec[r.rec].append(r)
     for rec_rows in by_rec.values():
-        rec_rows.sort(key=lambda r: (r.tsto if math.isfinite(r.tsto) else float("inf"), r.row_id))
+        rec_rows.sort(key=lambda r: (r.tsto, r.row_id))
+
+    d002 = Decimal("0.002")
+    d010 = Decimal("0.010")
+    d05 = Decimal("0.5")
+    d1 = Decimal("1")
+    d5 = Decimal("5")
+    d6 = Decimal("6")
+    d15 = Decimal("15")
 
     counts = Counter()
     counts["all_rows"] = len(tag_rows)
     counts["blank_focal_rows"] = sum(1 for r in tag_rows if r.focal is None)
 
-    eligible: list[AnchorCase] = []
+    eligible: list[tuple[Decimal, AnchorCase]] = []
     for rec, rec_rows in sorted(by_rec.items()):
         for r in rec_rows:
             if r.focal != 1:
@@ -405,24 +414,24 @@ def extract_tag_cases(
                 counts["excl_disputed_credit"] += 1
                 continue
             t_b1 = r.tsto
-            t_pred = t_b1 + 1.0
+            t_pred = t_b1 + d1
             # Sensor coverage over [t_b1 - 6.0, t_pred + 5.0].
-            if t_b1 - 6.0 < 0.0:
+            if t_b1 - d6 < 0:
                 counts["excl_coverage"] += 1
                 continue
-            u_pre5 = trailing_axis(sensor, t_b1 - 5.0)
+            u_pre5 = trailing_axis(sensor, t_b1 - d5)
             u_b1 = trailing_axis(sensor, t_b1)
             u_pred = trailing_axis(sensor, t_pred)
-            u_post5 = trailing_axis(sensor, t_pred + 5.0)
+            u_post5 = trailing_axis(sensor, t_pred + d5)
             dp_pred = trailing_depth_pitch(sensor, t_pred)
-            dp_pred5 = trailing_depth_pitch(sensor, t_pred - 5.0)
+            dp_pred5 = trailing_depth_pitch(sensor, t_pred - d5)
             if None in (u_pre5, u_b1, u_pred, u_post5, dp_pred, dp_pred5):
                 counts["excl_coverage"] += 1
                 continue
             path_max_deg = 0.0
             path_ok = True
             for m in range(1, 11):
-                um = trailing_axis(sensor, t_b1 - 0.5 * m)
+                um = trailing_axis(sensor, t_b1 - d05 * Decimal(m))
                 if um is None:
                     path_ok = False
                     break
@@ -440,44 +449,44 @@ def extract_tag_cases(
             ambiguous = False
             clean_entries: list[CodaRow] = []
             flagged_echo = False
-            b_clicks_obs = [c for c in r.clicks if c <= t_pred + 1e-12]
+            b_clicks_obs = [c for c in r.clicks if c <= t_pred]
 
             for o in rec_rows:
                 if o.row_id == r.row_id or not o.valid:
                     continue
                 dt = o.tsto - t_b1
-                if dt < -15.0:
+                if dt < -d15:
                     # Still check if a long prior non-wearer coda is clicking into [t_b1, t_pred].
                     if o.focal == 0 and o.clicks and o.clicks[-1] >= t_b1:
                         if any(t_b1 <= c <= t_pred for c in o.clicks):
                             prior_a_clicking = 1.0
                     continue
-                if dt > 1.0:
+                if dt > d1:
                     break
-                if -15.0 <= dt <= -0.010:
+                if -d15 <= dt <= -d010:
                     if o.focal == 0:
                         other_15s += 1
                         if any(t_b1 <= c <= t_pred for c in o.clicks):
                             prior_a_clicking = 1.0
                     elif o.focal == 1:
                         wearer_15s += 1
-                elif -0.010 < dt < 0.010:
+                elif -d010 < dt < d010:
                     if o.focal == 0 or o.focal is None:
                         ambiguous = True
-                elif 0.010 <= dt <= 1.0:
+                elif d010 <= dt <= d1:
                     if o.focal is None:
                         ambiguous = True
                     elif o.focal == 0:
-                        a_clicks_obs = [c for c in o.clicks if c <= t_pred + 1e-12]
+                        a_clicks_obs = [c for c in o.clicks if c <= t_pred]
                         shared = sum(
                             1 for ca in a_clicks_obs
-                            if any(abs(ca - cb) <= 0.002 for cb in b_clicks_obs)
+                            if any(abs(ca - cb) <= d002 for cb in b_clicks_obs)
                         )
                         same_gaps = False
                         if len(a_clicks_obs) >= 3 and len(a_clicks_obs) == len(b_clicks_obs):
                             ag = [a_clicks_obs[i + 1] - a_clicks_obs[i] for i in range(len(a_clicks_obs) - 1)]
                             bg = [b_clicks_obs[i + 1] - b_clicks_obs[i] for i in range(len(b_clicks_obs) - 1)]
-                            same_gaps = all(abs(x - y) <= 0.002 for x, y in zip(ag, bg))
+                            same_gaps = all(abs(x - y) <= d002 for x, y in zip(ag, bg))
                         if shared >= 2 or same_gaps:
                             flagged_echo = True
                         else:
@@ -515,28 +524,28 @@ def extract_tag_cases(
                 float(wearer_15s),
                 prior_a_clicking,
             )
-            eligible.append(AnchorCase(
+            eligible.append((t_b1, AnchorCase(
                 tag=tag, date=r.date, rec=rec, row_id=r.row_id,
-                t_b1=t_b1, t_pred=t_pred, cue=cue,
+                t_b1=float(t_b1), t_pred=float(t_pred), cue=cue,
                 cue_row_id=first_entry.row_id if first_entry else None,
-                cue_lag_s=(first_entry.tsto - t_b1) if first_entry else None,
+                cue_lag_s=float(first_entry.tsto - t_b1) if first_entry else None,
                 ipi_diff_ms=ipi_diff,
                 y_post=math.log1p(theta_post), theta_post=theta_post,
                 y_pre=math.log1p(theta_pre), theta_pre=theta_pre,
                 theta_during=theta_during, features=feats,
-            ))
+            )))
 
-    eligible.sort(key=lambda c: (c.t_b1, c.row_id))
+    eligible.sort(key=lambda item: (item[0], item[1].row_id))
     if not apply_spacing:
         counts["kept"] = len(eligible)
-        return eligible, counts
+        return [c for _, c in eligible], counts
 
     spaced: list[AnchorCase] = []
-    last_t = -1e18
-    for c in eligible:
-        if c.t_b1 >= last_t + 5.0 - 1e-12:
+    last_t: Decimal | None = None
+    for t_b1_dec, c in eligible:
+        if last_t is None or t_b1_dec >= last_t + d5:
             spaced.append(c)
-            last_t = c.t_b1
+            last_t = t_b1_dec
         else:
             counts["excl_spacing_5s"] += 1
     counts["kept"] = len(spaced)
@@ -783,46 +792,46 @@ def cyclic_rotation_test(
     return p_rot, mean_g, p95
 
 
-def check_s01_agreement(root: Path, dev_cases: list[AnchorCase]) -> dict:
-    """Compare S19A Focal=1 anchors against S01 Whale=1 on the seven dev dates."""
+def check_s01_agreement(root: Path, dev_cases: list[AnchorCase], rows_by_id: dict[int, CodaRow]) -> dict:
+    """Compare S19A Focal=1 anchors and cue=1 entries against S01 Whale on dev dates."""
     s01_path = root / "S01" / "sperm-whale-dialogues.csv"
     if not s01_path.exists():
         return {"available": False}
     raw = check_sha(s01_path, SHA_S01)
-    by_rec: dict[str, list[tuple[float, int, int, tuple[float, ...]]]] = defaultdict(list)
+    by_tag: dict[str, list[tuple[Decimal, int]]] = defaultdict(list)
     reader = csv.DictReader(raw.decode("utf-8-sig").splitlines())
     for row in reader:
-        rec = row["REC"].strip()
+        tag = row["REC"].strip()[:6]
         try:
-            tsto = float(row["TsTo"])
-            nc = int(float(row["nClicks"]))
-            wh = int(float(row["Whale"]))
-        except (ValueError, TypeError):
+            tsto = Decimal(row["TsTo"].strip())
+            wh = int(Decimal(row["Whale"].strip()))
+        except Exception:
             continue
-        gaps = []
-        for k in range(1, min(nc, 29)):
-            s = row.get(f"ICI{k}", "").strip()
-            if s:
-                try:
-                    gaps.append(float(s))
-                except ValueError:
-                    break
-        by_rec[rec].append((tsto, nc, wh, tuple(gaps)))
+        by_tag[tag].append((tsto, wh))
 
-    matched = 0
-    role1 = 0
-    role_other = 0
-    unmatched = 0
+    d002 = Decimal("0.002")
+    matched = role1 = role_other = unmatched = 0
+    cue_matched = cue_non1 = cue_role1 = 0
     for c in dev_cases:
-        cands = [x for x in by_rec.get(c.rec, ()) if abs(x[0] - c.t_b1) <= 0.002]
-        if len(cands) == 1:
+        ar = rows_by_id[c.row_id]
+        cands = [w for ts, w in by_tag.get(c.tag, ()) if abs(ts - ar.tsto) <= d002]
+        if cands:
             matched += 1
-            if cands[0][2] == 1:
+            if all(w == 1 for w in cands):
                 role1 += 1
             else:
                 role_other += 1
         else:
             unmatched += 1
+        if c.cue == 1 and c.cue_row_id is not None:
+            cr = rows_by_id[c.cue_row_id]
+            cc = [w for ts, w in by_tag.get(c.tag, ()) if abs(ts - cr.tsto) <= d002]
+            if cc:
+                cue_matched += 1
+                if all(w != 1 for w in cc):
+                    cue_non1 += 1
+                else:
+                    cue_role1 += 1
     return {
         "available": True,
         "total": len(dev_cases),
@@ -830,6 +839,10 @@ def check_s01_agreement(root: Path, dev_cases: list[AnchorCase]) -> dict:
         "role1": role1,
         "role_other": role_other,
         "unmatched": unmatched,
+        "cue_total": sum(c.cue for c in dev_cases),
+        "cue_matched": cue_matched,
+        "cue_non1": cue_non1,
+        "cue_role1": cue_role1,
     }
 
 
@@ -845,7 +858,7 @@ def run_selftest() -> None:
     print(f"[PASS] Linear solver accuracy: max err = {err:.2e}")
 
     # 2. Zero future leakage check on sensor extraction.
-    fs = 10.0
+    fs = Decimal("10")
     n_samp = 2000
     rng = random.Random(42)
     p = array("d", [5.0 + 0.001 * i for i in range(n_samp)])
@@ -859,10 +872,14 @@ def run_selftest() -> None:
         pitch2[k] += 0.9
         head2[k] += 1.2
     s_pert = TagSensor("sw_syn", fs, 10, n_samp - 300, p2, pitch2, head2)
+    d = Decimal
     syn_rows = [
-        CodaRow(2, "sw_syn", "2099-01-01", "rec1", 0, 2, 45.0, 5, (0.2, 0.2, 0.2, 0.2), (45.0, 45.2, 45.4, 45.6, 45.8), 3.0, True),
-        CodaRow(3, "sw_syn", "2099-01-01", "rec1", 1, 1, 50.0, 5, (0.2, 0.2, 0.2, 0.2), (50.0, 50.2, 50.4, 50.6, 50.8), 4.0, True),
-        CodaRow(4, "sw_syn", "2099-01-01", "rec1", 0, 2, 50.3, 5, (0.15, 0.15, 0.15, 0.15), (50.3, 50.45, 50.6, 50.75, 50.9), 3.0, True),
+        CodaRow(2, "sw_syn", "2099-01-01", "rec1", 0, 2, d("45.0"), 5, (d("0.2"),) * 4,
+                (d("45.0"), d("45.2"), d("45.4"), d("45.6"), d("45.8")), 3.0, True),
+        CodaRow(3, "sw_syn", "2099-01-01", "rec1", 1, 1, d("50.0"), 5, (d("0.2"),) * 4,
+                (d("50.0"), d("50.2"), d("50.4"), d("50.6"), d("50.8")), 4.0, True),
+        CodaRow(4, "sw_syn", "2099-01-01", "rec1", 0, 2, d("50.3"), 5, (d("0.15"),) * 4,
+                (d("50.3"), d("50.45"), d("50.6"), d("50.75"), d("50.9")), 3.0, True),
     ]
     c_clean, _ = extract_tag_cases("sw_syn", syn_rows, s_clean, set())
     c_pert, _ = extract_tag_cases("sw_syn", syn_rows, s_pert, set())
@@ -1002,10 +1019,13 @@ def main() -> None:
     print(f"\nSupport check: mixed_dates(>=[3,3])={mixed_dates}/7 (need >=4), cue1={tot_c1} (>=30), cue0={tot_c0} (>=30) -> {'PASS' if support_ok else 'UNDERPOWERED'}")
 
     # S01 cross-check.
-    s01_chk = check_s01_agreement(root, dev_cases)
+    rows_by_id = {r.row_id: r for r in rows}
+    s01_chk = check_s01_agreement(root, dev_cases, rows_by_id)
     if s01_chk.get("available"):
         print(f"S01 role check on dev anchors: matched={s01_chk['matched']}/{s01_chk['total']}, "
               f"S01_Whale=1: {s01_chk['role1']}, S01_Whale!=1: {s01_chk['role_other']}, unmatched: {s01_chk['unmatched']}")
+        print(f"S01 role check on dev cue=1 A_rows: matched={s01_chk['cue_matched']}/{s01_chk['cue_total']}, "
+              f"S01_Whale!=1: {s01_chk['cue_non1']}, S01_Whale==1: {s01_chk['cue_role1']}")
 
     # Raw turn summaries (descriptive).
     for label, subset in [("cue=1 (overlap entry)", [c for c in dev_cases if c.cue == 1]),
