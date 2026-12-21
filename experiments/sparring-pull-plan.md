@@ -84,3 +84,10 @@ saving. Keep the primary result. Before the follow-up, specify two checks.
    plotted sign. Sum coefficients by mark before maximizing over its
    half-pixel displacement. This can rule out a rescue by rounding
    without asserting that any extreme is attainable.
+
+The shared bound capped the scene 8 saving at −2.064 ms. It holds
+membership fixed. To challenge that assumption, delete one stem within
+one column of the opposite color at a time in each primary scene.
+Try either color, recompute both directions from scratch, count losses
+of support and report the full range of savings. This post hoc check
+cannot recover missed clicks or certify assignments.

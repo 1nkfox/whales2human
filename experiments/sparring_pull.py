@@ -25,7 +25,7 @@ def cases(a, b, pixel, label, details):
     excluded = Counter()
     free = 0
     for j, now in enumerate(b):
-        ages = (now-a)*pixel
+        ages = (now-a[a < now])*pixel
         recent = np.flatnonzero(ages >= 100)
         if not history(b, j, pixel):
             excluded["B history"] += 1
@@ -45,15 +45,58 @@ def cases(a, b, pixel, label, details):
             if separate:
                 free = j+4
             clear = min(abs(b[j-4:j+1]-a[i])) > 1
-            rows.append((own, other, target, prior, separate, clear, i))
+            rows.append((own, other, target, prior, separate, clear, i, j))
             if details:
                 update = (other-own)/4
                 values = (own, other, target, own+update,
                           abs(target-own), abs(target-own-update))
                 print("case", label, j+1, i+1, *(f"{v*pixel/4:.6f}" for v in values))
     print("screen", label, len(b), dict(excluded), "kept", len(rows),
-          "distinct A ends", len({row[-1] for row in rows}))
-    return np.array(rows)[:, :6]
+          "distinct A ends", len({row[6] for row in rows}))
+    return np.array(rows)
+
+
+def diagnostics(parts, unit):
+    """Post hoc. A mark reused in any role gets one common timing error."""
+    slopes = Counter()
+    intercept = 0
+    by_direction, by_cue, deletions = [], [], []
+    for role, rows in enumerate(parts):
+        b, a, y, _, _, clear, i, j = rows.T
+        r = y-b
+        adjusted = r-(a-b)/4
+        gains = (abs(r)-abs(adjusted))*unit
+        by_direction.append(gains.mean())
+        by_cue.append(np.mean([gains[i == k].mean() for k in set(i)]))
+        for flag in (1, 0):
+            subset = gains[clear == flag]
+            if len(subset):
+                print(("Ali", "Daren")[role], "clear" if flag else "close",
+                      len(subset), "saved", subset.mean())
+        # A target interval can occur at up to four successive issue marks.
+        other = parts[1-role]
+        ob, oa, oy = other[:, :3].T
+        other_gain = (abs(oy-ob)-abs(oy-ob-(oa-ob)/4)).sum()*unit
+        for start in range(int(j.min())-3, int(j.max())+1):
+            keep = (j < start) | (j >= start+4)
+            deletions.append((gains[keep].sum()+other_gain)/(keep.sum()+len(other)))
+
+        # |r+e| <= c + m*e for |e| <= 2. Subtract a supporting line
+        # for |adjusted + e - (delta_a - delta_b)/4|.
+        m = (abs(r+2)-abs(r-2))/4
+        s = np.sign(adjusted)
+        intercept += ((abs(r+2)+abs(r-2))/2-abs(adjusted)).sum()
+        for x, z, u, v in zip(i, j, m-s, s/4):
+            # u*(delta_y - delta_b) + v*(delta_a - delta_b)
+            slopes[role, z+4] += u
+            slopes[role, z] -= 2*u+v
+            slopes[role, z-4] += u+v
+            slopes[1-role, x] += v
+            slopes[1-role, x-4] -= v
+    n = sum(map(len, parts))
+    print("equal directions", np.mean(by_direction), "equal cues then directions",
+          np.mean(by_cue), "delete four", min(deletions), max(deletions))
+    print("shared quarter upper", (intercept+sum(map(abs, slopes.values()))/2)*unit/n)
 
 
 def ceiling(r, d, radius):
@@ -81,7 +124,7 @@ def ceiling(r, d, radius):
 
 
 def scores(label, rows, unit):
-    b, a, y, old, _, _ = rows.T
+    b, a, y = rows[:, :3].T
     errors = abs(np.array([b, b+(a-b)/4])-y)
     gain = errors[0]-errors[1]
     result = errors.mean(axis=1)*unit
@@ -107,12 +150,13 @@ def scene(tracks, number, details):
 
     rows = np.vstack(parts)
     base = scores(f"scene {number}", rows, unit)
-    b, a, y, old, separate, clear = rows.T
+    b, a, y, old, separate, clear = rows[:, :6].T
     for key, keep in [("disjoint", separate == 1), ("clear", clear == 1),
                       ("not closing", (b-old)*(a-b) <= 0), ("eight", np.isfinite(old))]:
         if keep.any():
             scores(key, rows[keep], unit)
     print("eight-gap MAE", np.nanmean(abs(y-(b+old)/2))*unit)
+    diagnostics(parts, unit)
     for radius in (0, 2):
         weight, gain, quarter = ceiling(y-b, a-b, radius)
         print(f"radius {radius} weight {weight:.6f} max saving {unit*gain:.6f}",
