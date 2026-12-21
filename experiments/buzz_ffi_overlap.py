@@ -127,9 +127,13 @@ def local(table, path):
 
 def same_whale(m, ticks):
     """Measurement control only. 248a and b were on the same whale."""
-    a, b = [m[m.ind == "sw19_248"+k].set_index("datetime") for k in "ab"]
-    joined = a.join(b, lsuffix="_a", rsuffix="_b", how="inner").dropna(
-        subset=["depth_first_a", "depth_first_b", "BUZZ_pres_a", "BUZZ_pres_b"])
+    def valid(k, length):
+        g = m[m.ind == "sw19_248"+k].set_index("datetime").sort_index()
+        assert (np.diff(g.index.to_numpy()) == np.timedelta64(60, "s")).all()
+        keep = g.depth_first.notna() & g.BUZZ_pres.isin([0, 1])
+        return g.loc[keep.rolling(length).sum() == length, ["BUZZ_pres", "depth_first"]].add_suffix("_"+k)
+
+    joined = valid("a", 3).join(valid("b", 2), how="inner")
     np.testing.assert_array_equal(joined.BUZZ_pres_a, joined.BUZZ_pres_b)
     positive = joined.BUZZ_pres_a.to_numpy() > 0
     assert (len(joined), sum(positive)) == (558, 230)

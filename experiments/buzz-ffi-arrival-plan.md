@@ -95,3 +95,8 @@ those with any detection on B nearby too. Repeat at 60.002001 s.
 Verify by separate enumeration. If the two lists lack nearby rapid
 windows even when other detections are present, timing precision
 alone cannot account for the failures. No change to the forecasts.
+
+The first calendar join stopped at the support assertion. Requiring
+only current data gave 560 rows (230 positive). Restore the cited
+comparison's prior coverage, two preceding rows on a and one on b,
+before scoring any rapid windows. Keep the 560 count separate.
