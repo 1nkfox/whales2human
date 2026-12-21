@@ -4229,3 +4229,32 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Hidden marks across archives
+
+[T-1005 report](../theories/current/held-marks.md)
+· [Plan](held-marks-plan.md)
+· [Source terms](../SOURCES.md)
+
+Use Python 3.11 or later and NumPy. Supply paths to original files
+in order D = S01 DominicaCodas.csv, P = S02 pacific_coda_data.csv
+v2, M = S782M data_MedSpermWhales_AnalysedCodas.csv, G = S03
+codasp.galapagos.20260423.csv, C = S28V rsos211737_si_002.xlsx
+and R = S19A retagged CSV. The scripts check SHA-256 and require
+assertions. No local input edits or downloads by the scripts.
+
+```sh
+python3 -IB experiments/held_marks.py "$D" "$P" "$M" "$G" "$C" "$R"
+python3 -IB experiments/held_marks_check.py "$D" "$P" "$M" "$G" "$C" "$R"
+```
+
+Use --dates on the first command for each date. Expect 464,
+132 and 1,609 calls, then 405 tagged rows and 154 in the subset.
+Test lines give accuracy, gain, lower limit, omission range, central
+gain and gains at clicks 2–6. Loss lines give slope then Brier
+for history, augmented, rate and matched opening. Two extra donor
+diagnostics use total duration and all endings. Clock lines give
+two means, both lower and upper limits and omission minima.
+The independent check verifies 3,354 tagged forecasts, 540 clock
+calculations with the subset counted again and 66,180 omission
+scores including uncollapsed copies, all five slots and control.
