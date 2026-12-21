@@ -333,6 +333,13 @@ def run(D, draws, details):
                 v = "inconclusive (guard: dominant REC)"
         clusters(codas)
         print(f"VERDICT {effect}: {v}")
+        if details:
+            print("-- key pairs: target line, cue line, cue lag s, delays us, |d|, class, shared clicks")
+            for b, c, k in sorted(kp, key=lambda x: x[0]["line"]):
+                dd = abs(b["delay"] - c["delay"]) if k != "unmeasured" else float("nan")
+                print(f"  {b['line']} <- {c['line']} lag {b['start']-c['start']:.3f} "
+                      f"{c['delay'] if c['delay'] is None else round(c['delay'],2)} / "
+                      f"{b['delay'] if b['delay'] is None else round(b['delay'],2)} |d| {dd:.2f} {k} shared {shared_clicks(c,b)}")
         if ncl < 20:
             continue
         print("-- reported controls (do not change the verdict)")
@@ -356,13 +363,6 @@ def run(D, draws, details):
             c["delay"] = saved[c["line"]]
         print(f"  delay shuffle within REC (199): R_s median {np.median(Rs):.3f} "
               f"(5-95% {np.percentile(Rs,5):.3f}-{np.percentile(Rs,95):.3f}); rho median {np.median(rhos):.3f}")
-        if details:
-            print("-- key pairs: target line, cue line, cue lag s, delays us, |d|, class, shared clicks")
-            for b, c, k in sorted(kp, key=lambda x: x[0]["line"]):
-                dd = abs(b["delay"] - c["delay"]) if k != "unmeasured" else float("nan")
-                print(f"  {b['line']} <- {c['line']} lag {b['start']-c['start']:.3f} "
-                      f"{c['delay'] if c['delay'] is None else round(c['delay'],2)} / "
-                      f"{b['delay'] if b['delay'] is None else round(b['delay'],2)} |d| {dd:.2f} {k} shared {shared_clicks(c,b)}")
 
 
 # ---------------------------------------------------------------- self-test
