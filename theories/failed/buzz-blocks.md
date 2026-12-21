@@ -5,7 +5,8 @@ same turn.** On one clock the adult mark improved the prediction.
 On the next it fell outside the window. All 15 scores that cleared
 our improvement threshold involved one May calf turn. None of
 the 300 tests had enough marked turns and marked opportunities
-together to pass the evidence rule.
+together to pass the evidence rule. A [later check](#why-no-clock-choice-can-pass)
+shows why changing clocks cannot rescue this test.
 
 These are **300 sensitivity tests on three previously studied
 dates**. No new arrival was verified. The [recording audit](../../SOURCES.md#s300d-atlantic-archives-and-azores-tags)
@@ -156,6 +157,54 @@ Second, allow each date its own cut for counting support. Of
 opportunities and marked turns. This is a census of scheduling
 choices. It provides no new observations or scores. Choosing
 one after seeing the turns would make the support test circular.
+
+## Why no clock choice can pass
+
+**The April calf rules out all one million schedules under the
+existing test.** Even the 17,017 schedules with enough observations
+cannot clear the timing control. We can show this without fitting
+any new models. This [follow-up check](../../experiments/buzz-bound-plan.md)
+was planned after the 300 scores.
+
+On 24 April, [six clusters of adult feeding clicks](../../SOURCES.md#s300r-receiver-search)
+appear on calf A's recorder. Among the 639 eligible three-second
+times, 11 had a cluster in the prior window. Ten forecasts ended
+in a reversal. **None did both.** Increasing the predicted chance
+of turning only on marked windows can only leave April error
+unchanged or make it worse. This holds for any starting probability
+based on prior slowing, even if the other dates use different clocks.
+
+The [test set in advance](../../experiments/buzz-blocks-plan.md#falsification-and-stopping)
+also requires the real timing to beat over 95% of shifted versions
+on every scored date. Here is what limits that comparison.
+
+1. April always contributes 3–9 forecasts. Each looks for a mark
+   in a 60 s window starting three minutes before the forecast.
+2. Shift the six clusters together by 60, 120, …, 16,740 s around
+   the 16,793 s record. Each cluster can land in a given half-open
+   window at most once. Even the gap around the end between the
+   last and first shifted positions is 113 s.
+3. At most 6 × 9 = 54 of 279 shifts can touch any window.
+   **At least 225 shifts leave the forecast unchanged.** They
+   all tie or beat the observed update. At most 54 could lose
+   to it. The rule requires at least 266. Direct enumeration
+   found 227–261 empty shifts, depending on the cut.
+
+**Could the three-second grid have hidden a turn?** Checking every
+tenth of a second on this calf gives 19,171 eligible times. The
+291 turning windows come from just two runs of forecast times,
+2084.4–2092.1 and 11017.1–11038.3 s. At the nearest approach, the
+window ends at 1972.1 s and the first cluster begins near 2822.7 s.
+Even placing each marker anywhere in its visible cluster and allowing
+another 20 s of timing error leaves a gap of over 830 s. Every one
+of the 3,000 native offsets still has 3–9 decisions.
+
+This rules out rescuing this upward adjustment by changing the
+clock or the fitted movement probabilities. It cannot rule out a
+response to an unmarked train, a different lag or a different
+whale. Empty means no plotted mark. The [recording check](../../SOURCES.md#s300v-what-can-be-verified)
+did not establish caller identity and direct arrival on a new pair.
+[Reproduce the bound](../../experiments/README.md#checking-every-clock).
 
 **Stop here.** Changing clocks on these plots cannot verify what
 reached B. The [Atlantic source check](../../SOURCES.md#s300d-atlantic-archives-and-azores-tags)

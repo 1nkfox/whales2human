@@ -144,6 +144,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#420](https://github.com/DenisSergeevitch/whales2human/pull/420) | [Return competition](theories/failed/return-competition.md) | Reuse [S01](#s01-dominica-dialogues) Sharma et al., Project CETI and DSWP 7228c8e on seven development dates and [S19A](#s19a-retagged-deployment) Assayag et al., DSWP aab40e2 on sw103a separately. Rebuild #381 from REC, local labels, starts and intervals. Sum gaps for end times. No downloads included. |
 | 2026-12-20 | @Takexito · [#161](https://github.com/DenisSergeevitch/whales2human/pull/161) | [T-161](theories/failed/turn-length.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development dates (one tag per date) and the [S05](#s05-birth-encounter) Haifa annotations from W01. Segment codas into runs per local role, count closed runs and forecast the next run length. Also credits the research loop [S12](#s12-autoresearch). No new data or external material. Review corrections in the same PR (end-time eligibility check, date-level bootstraps, geometric-mean wording) reuse the same S01/S05 subsets and cite no new literature or external material. A post hoc label audit reuses [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) (Tag, REC, TsTo, click intervals, Focal and IDN only) on the seven development tags and their simultaneous tags, to find codas credited to two different wearers (found on 2014-04-29 and 2015-03-31). The same audit applies the overlap rule from [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) to the same S05 annotations (`Recording`, `SegmentWhale`, `TfS`, click intervals) and credits that PR for the rule. No new data. |
 | 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. [S300P](#s300p-paired-recording-search) screens releases and uses the same figures and pressure tracks for all 60 minute origins. [S300B](#s300b-slowing-and-buzz-timing) uses these records and the two calves’ pitch for a pressure-triggered forecast, timing and rank checks. [S300G](#s300g-search-for-paired-recordings) checks the Azores and other catalogs and reuses the pressures including 133a for 30 movement and timing comparisons. [S300C](#s300c-which-tags-overlapped) checks overlap of the seven pairs, Azores coverage and 30 conditional turn comparisons on the same pressure records. [S300D](#s300d-atlantic-archives-and-azores-tags) checks the two Atlantic pairs, Azores releases and three movement forecasts over 100 non-overlapping schedules. |
+| 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass) | [S300V](#s300v-what-can-be-verified) checks the timing control on every April pressure tick, the Delaware profile links, Azores figures and later submissions. Replayed the existing scores. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1629,6 +1630,60 @@ either group on 21 December UTC.
 
 These are limited metadata checks. Unindexed data may still exist.
 No archive requests or messages sent.
+
+## S300V What can be verified
+
+[T-300 timing limit](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass),
+21 December 2026 UTC. Use the six adult clusters on calf A's recorder
+from Tønnesen et al. (2018), Figures 1c and 3m–p, and the full
+10 Hz sw16_115a pressure from Jacobs et al. (2024), Dominica Sperm
+Whale Project. [S300R](#s300r-receiver-search) gives the credits,
+versions, terms and checksums. Count eligible turns and empty timing
+controls from these inputs. All earlier replays use the same data
+and terms as the corresponding T-300 entries above. The following
+are metadata and publication checks only. No new data distributed.
+
+- Reviewed descriptions and changed files of all submissions after
+  #424 through #431 in the [all-state list](https://api.github.com/repos/DenisSergeevitch/whales2human/pulls?state=all&sort=created&direction=desc&per_page=100).
+  #425 concerns call timing. #426–429 examine social calls and tag
+  movement, #430 file checksums and #431 Irish tow bearings.
+  None provides paired feeding arrivals with pressure. No code from
+  these PRs was executed.
+- **Delaware.** In Mark Johnson's WHOAS depth catalog, look beyond
+  the primary link. [OpenAlex title query](https://api.openalex.org/works?filter=title.search:Physeter%20macrocephalus%20North%20Atlantic%20Delaware&per_page=100)
+  gives seven records. Compare the 16 and 25 July 2003 dates and
+  tag serials with [Table 2 of the field report](#where-the-original-atlantic-material-went).
+  Both [197a](https://hdl.handle.net/1912/2399) and
+  [206a](https://hdl.handle.net/1912/2403) describe one 1 Hz depth
+  channel from serial 202. The [197a metadata](https://api.openalex.org/works/W2260199690)
+  also lists [sw03_197bdepth.txt](https://darchive.mblwhoilibrary.org/bitstream/1912/2411/1/sw03_197bdepth.txt)
+  under 1912/2411. The letter conflicts with the title and the
+  second tag was serial 209. The library returned a human verification
+  page. File content and rights remain unverified. Keep this lead
+  separate from the confirmed titles. No corresponding 206c link
+  appeared in the [206a record](https://api.openalex.org/works/W7209741138).
+  Even a correct second depth file would lack evidence of arrival.
+- **Azores.** Rechecked Oliveira et al. (2016), [S300D](#a-separate-azores-pair).
+  The discussion reports sightings of 222a and 222b together over
+  several years. Figure 2 places each wearer's own buzzes on an
+  elapsed-time axis. Figure 1 distinguishes nearby codas. Neither
+  supplies an arrival of the same feeding sequence on the other
+  whale. The [OpenAlex search](https://api.openalex.org/works?search=%22pm10_222a%22%20OR%20%22pm10_222b%22)
+  returned only the article. No raw audio located.
+- **Additional index.** [OpenAIRE Graph v2](https://api.openaire.eu/graph/v2/researchProducts?type=dataset&search=sperm%20whale%20DTAG&pageSize=100),
+  type=dataset, pageSize=100. Each separate search for pm10_222a,
+  pm10_222b, sw03_197a, sw03_197b, sw03_206a, sw03_206c, sw16_115a
+  and sw16_115b gave zero results. Broader searches included
+  “sperm whale Azores” (8), “sperm whale DTAG” (3), “SWSS sperm
+  whale” (18) and “sperm whale Dominica clicks” (3). Counts are
+  index records, including duplicates. Guy Gubnitsky's
+  [Dominica dataset](https://doi.org/10.21227/078x-0h20) (2024)
+  uses a hydrophone deployed at 20 m in 2023. Trevor Joyce et al.,
+  [Bahamas diving data](https://doi.org/10.5061/dryad.14v89) (2018)
+  describe satellite tag summaries. Neither description identifies
+  paired raw audio and pressure. Search results can change. No
+  inference of nonexistence or permission to redistribute files.
+
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.

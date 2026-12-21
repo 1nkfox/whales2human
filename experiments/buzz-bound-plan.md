@@ -61,3 +61,44 @@ gap and the bound. Also use the last visible dot of each cluster
 as a possible end, so that any point in a train could serve as its
 single marker. If any native phase escapes, report it and confine
 the bound to the original grid. No new forecast or model selection.
+
+## Decision
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/1d68cd07b2822efab21777cad5b665e03a62f1a3)
+· [Three-second check](https://github.com/lazarevtill/whales2human/commit/87b8f06a061b8807b210e676ae7249eeb78a1bcb)
+· [Native-rate challenge](https://github.com/lazarevtill/whales2human/commit/ea1fb5ebde3917137969aa34ea3be404f4064a8d)
+· [Code before recount](https://github.com/lazarevtill/whales2human/commit/0ff2ed773d7f9970d2ef31bbc5470e968558f7d3)
+· [Result and limits](../theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass)
+· [Replay](README.md#checking-every-clock).
+
+Stop the schedule search. April forces at least 225 of 279 controls
+to tie or beat a mark-only increase, independent of the trained
+probabilities. All 300 earlier scores remain inconclusive. The
+native-rate check found the same limit. We added a display of
+contiguous runs after seeing the number of overlapping windows.
+
+The [verifier](buzz_bound.py) shares the original PDF reader and
+source hashes. It rebuilds eligibility and outcomes from the MAT
+pressure, checks each original April case and shifts the six marks
+forward instead of looking backward from the window. A separate
+calculation used centred moving maxima over 151 and 601 pressure
+samples in each direction, testing the window ending at i and
+starting at i respectively. It also counted the occupied shifts
+from the first multiple of 60 in each mark-to-window time interval
+and its wraparound copy. The [alternate PDF read](buzz-blocks-plan.md#decisions)
+gave a nearest first-dot gap of 850.564 s instead of 850.578 s.
+The two calculations agree on the 19,171 times, 291 turning windows,
+two runs, 3–9 decisions per cut and 227–261 empty rotations on
+the original grid. The separation is far larger than the difference
+between the two readings. Neither reading measures an arrival.
+
+Two clean exports used Python 3.13.13 and the pinned packages from
+[the reversal replay](README.md#reversals-during-vertical-travel).
+The second used fresh copies of all twelve inputs in the level,
+arrival, reversal and slowing download blocks. Each matched the
+saved bytes. The LATTE download needed a longer timeout. Replaying
+the nine analyses in README order (level through blocks) reproduced
+their previous final case or result logs byte for byte, including
+the 300-row ledger. The separate level, turn, choice, block and
+clock checks passed. This verifies the calculation on existing
+records. It provides no new encounter.

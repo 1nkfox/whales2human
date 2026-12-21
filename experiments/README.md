@@ -4331,3 +4331,25 @@ fitted probabilities.
   saving after omitting one May neighborhood, universal saving
   and the date omission range. The final fields give support
   and verdict. Use unrounded JSON to audit decisions.
+
+### Checking every clock
+
+[T-300 bound](../theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass)
+· [Plan and independent calculation](buzz-bound-plan.md)
+· [Source audit](../SOURCES.md#s300v-what-can-be-verified).
+Run after [Disjoint five-minute windows](#disjoint-five-minute-windows)
+with the same P, D and G. Use the complete case log. No additional
+download or fitted probability is required.
+
+```sh
+"$P" -m experiments.buzz_bound "$D" < "$G/blocks.log"
+```
+
+Expect 639 April opportunities, ten turning windows and 11 marked
+windows with no intersection. Across 100 offsets, 227–261 of 279
+rotations leave every window blank. At 10 Hz, expect 19,171 eligible
+ticks and 291 overlapping turning windows in two runs. Each of the
+3,000 offsets gives 3–9 decisions. The nearest cluster misses a cue
+window by about 851 s. The count alone guarantees at least 225 empty
+shifts. The verifier checks the original 300 April case sets and
+compares that bound to the recorded control counts.
