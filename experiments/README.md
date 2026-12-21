@@ -1737,6 +1737,47 @@ time since shallow and peak depth alone and each with speed.
 Expect 12, 10, 10, 10, 8, 10, 12, 11, 12. Path shortfalls in ms are
 at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 
+## Shared continuation errors
+
+[Result](../theories/failed/shared-error.md) · [Plan and revisions](shared-error-plan.md)
+· [Scorer](shared_error.py) · [Independent check](shared_error_check.py)
+
+Run from the root with Python 3.14.8 and D set to a new external
+directory. Put the 27 [May worksheets](#other-recordings) in
+`$D/S04`. Get [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) as below. The
+scorer verifies [dialogue and May](inputs.sha256) and
+[retagged](paired-opening.sha256) hashes.
+
+```sh
+mkdir -p "$D/S01"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2
+"$P" -I experiments/shared_error.py "$D" > "$D/dev.log"
+"$P" -I experiments/shared_error_check.py "$D" "$D/dev.log"
+"$P" -I experiments/shared_error.py "$D" --later > "$D/all.log"
+"$P" -I experiments/shared_error_check.py "$D" "$D/all.log" --later
+grep -E '^(flow|score|reverse|controls|repeat)' "$D/all.log"
+```
+
+Case gives sample, day, REC or sheet, B, A and previous B lines
+(0 if missing), target collision, absolute pulse spacing difference
+(−1 if missing), B gap two, capped gap, nearest estimate, prior B
+error, own forecast, A error and observed mean, all times in ms.
+Flow gives the cap and exclusions. Score gives n, wins, losses,
+absolute errors for gap two, capped, nearest, own and updated,
+then saving and monotone ceiling. Reverse gives opposite saving
+and ceiling, both directions by case and own gain over nearest.
+Repeat gives the double own error score, its loss minus updated
+loss and total primary saving. Controls gives sign tail counts,
+recordings, movable groups, rotation tail counts and mean shifted
+loss. Check 297, 48, 56 scored cases and ceilings .097620, 3.720143,
+1.394529 ms. The second program checks both directions from scratch.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
