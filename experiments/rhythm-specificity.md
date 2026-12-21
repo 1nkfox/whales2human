@@ -1,9 +1,11 @@
 # The current prefix won one of four comparisons against the previous one
 
-Local exploratory [T02](../theories/current/shared-rhythm.md) follow-up,
-2026-12-21, @alitsvin with Codex. [Plan a56e8573](rhythm-specificity-plan.md).
-Codex chose the test, implemented it and checked the scores from original
-decimal intervals. No PR number assigned.
+T-781 exploratory [T02](../theories/current/shared-rhythm.md) follow-up,
+2026-12-21, @alitsvin with Codex. [Plan fc2c85a9](rhythm-specificity-plan.md).
+A Codex subagent implemented the test and checked scores from original
+decimal intervals. The parent agent replayed the analysis. The plan was
+committed before scoring in a separate worktree and copied here with
+the results. This is a follow-up on previously examined recordings.
 
 [PR #781](https://github.com/DenisSergeevitch/whales2human/pull/781)
 found that an even reference matched the apparent improvement from

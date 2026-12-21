@@ -95,6 +95,16 @@ This comparison lacks enough contrasts. Seek separate tags with
 confirmed arrivals and many cases where actual and even choose
 different templates before testing another partner effect.
 
+## Does the latest opening add information beyond an earlier one?
+
+The [follow-up and replay](../../experiments/rhythm-specificity.md)
+compared the current cue with a previous opening by the same local
+role. Before screening for competing marks, the current cue scored
+better on 88 trials. After screening, only 17 remained across four
+dates. The two forecasts differed four times and the current cue won
+once. No date reached the planned minimum of five contrasts against
+each substitute. The comparison is inconclusive.
+
 ## Replay
 
 From the repository root use Python 3.11 and an external input
