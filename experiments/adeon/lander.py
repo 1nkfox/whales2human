@@ -44,7 +44,11 @@ def fetch(name, last=None, tries=4):
 def load(name, seconds=None, size=None):
     """float32 array (4, n). With seconds, only the first part of the file is requested."""
     import soundfile as sf
-    last = int(size * seconds / 540 * 1.25) + 20000 if seconds else None
+    last = None
+    if seconds:
+        head = fetch(name, 41)                                               # FLAC stream header holds the length
+        frames = int.from_bytes(head[21:26], "big") & ((1 << 36) - 1)
+        last = int(size * seconds * FS / max(frames, seconds * FS) * 1.4) + 50000
     with sf.SoundFile(io.BytesIO(fetch(name, last))) as f:
         if f.samplerate != FS or f.channels != 4:
             raise ValueError(f"unexpected format {f.samplerate} Hz, {f.channels} channels")

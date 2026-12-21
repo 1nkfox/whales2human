@@ -66,3 +66,9 @@ Three positive leads on the same data were artefacts. They shaped the method:
 Tests cover usual clicks of foraging whales over seconds to a minute. They say nothing about codas, about surface behaviour, or
 about minutes to hours. Whales closer than about 3 to 5 degrees are not separated, so the closest pairs are under-represented. Range errors blur test 1 by tens of
 milliseconds, which is why test 1b does not use positions. A null result bounds an average response. A rare or individual one could remain.
+
+## Changes after the freeze
+
+- 2026-12-21, before any test recording gave a click table. The 45 s screen assumed 540 s files. The first file of the hour lasts 297 s in
+  BLE AMAR705, so the request was cut short and 9,607 of 9,617 hours failed to decode. `load()` now reads the length from the file header.
+  No threshold, selection rule or test changed.
