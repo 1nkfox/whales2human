@@ -4267,7 +4267,11 @@ accuracy is `0.952`, `0.900` and `0.883`, with abstention `31.1%`,
 `16.4%` and `6.4%`; forced, it is `0.888`, `0.849` and `0.873`. The
 table-IPI baseline gives `0.770`, `0.684` and `0.716`, and level only
 gives `0.883`, `0.861` and `0.864`. Table audit: S07 focal `91.9%` and
-non-focal `64.8%` within 0.10 ms; S04 `84.0%` and `53.1%`.
+non-focal `64.8%` within 0.10 ms; S04 `84.0%` and `53.1%`. These values
+were scored before the review fix to the peak height in `parabolic()`
+(`64229fbd`). Every output in this section is byte-identical after it,
+because no click crosses the 0.2 IPI cutoff. `--out` writes `views.csv`
+with SHA-256 `947bf8b203377adc1b340175297827ab43ca4e42fabef5574c9541db2c27dd9a`.
 
 `--exploratory` adds the post-score checks:
 - the stereo rule (balanced accuracy `0.615`, threshold `13.85` µs);

@@ -214,3 +214,12 @@ The primary numbers are identical before and after these changes.
 Frozen verdict: **inconclusive**, because abstention on 2015-03-02 was
 31.1 % (limit 30 %); every other pass condition held. The S07 join
 control at +30 ms passed 24 of 189 clips, more than the plan expected.
+
+Correction after PR review (2026-12-21): `parabolic()` returned the
+peak height as b − (a − c)² / (4(a − 2b + c)), twice the parabolic
+correction; the vertex is b − (a − c)² / (8(a − 2b + c)). The height
+gates a click IPI at `IPI_MIN_R` = 0.2; the position was right. Fixed
+in `64229fbd`. No located click crosses the gate (0 of 4,939 S04, 0 of
+1,321 S07 on the 218-clip join), so the primary, exploratory and post
+hoc outputs and `--out` views.csv are byte-identical before and after
+the fix, and the frozen verdict is unchanged.

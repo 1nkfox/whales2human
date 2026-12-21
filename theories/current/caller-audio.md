@@ -113,6 +113,16 @@ on two of three. The fitted weights put almost all the load on level
 (standardized weight 3.3–3.7), little on IPI distance (−0.3 to −1.2) and
 almost none on centroid (|w| ≤ 0.17).
 
+**Correction after review.** The frozen score used a peak helper that
+subtracted twice the parabolic correction from the autocorrelation peak
+height (the peak position was right). That height decides whether a
+click gets an IPI (≥ 0.2). Fixed in `64229fbd`. No click changes side
+of the cutoff: 0 of 4,939 S04 clicks and 0 of 1,321 S07 clicks (all
+218 joined views); where the gate applies, the corrected heights are
+at most 0.005 lower. Every number on this page and the frozen verdict
+(inconclusive) are unchanged; the replay output is byte-identical before
+and after the fix.
+
 ### Checks added after the score
 
 None of these can change the frozen verdict.
