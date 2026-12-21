@@ -51,3 +51,21 @@ or behavioral targets. No regular-depth comparisons or click counts
 at the marked arrivals inspected before this note. Keep all original
 counts and the failed timing prediction. Run
 `python3 -I experiments/echo_audit.py D` and check independently.
+
+## Missing regular clicks
+
+The first audit stopped after dives 1 and 2 (median depth differences
+3.056 and 2.924 m, 242 of 244 reference cues recovered by geometry).
+Dive 17 has no CLreg times and one placeholder depth. Keep the equal
+length check for every nonempty regular series. Count no regular
+comparisons for this empty series. Retain its surface cues in the
+separate arrival check. No truncation or pairing of unmatched arrays.
+
+The first two recovery counts suggest that always going back one more
+click could do well. Add a post hoc upper benchmark on the same
+arrivals, letting one **fixed** backward rank win in hindsight over
+the whole panel. Rank 1 is most recent, rank 2 next most recent and
+so on. A hit uses the same 1 ms tolerance. Use equal dive weights,
+shortest rank on a tie. Recompute the best rank at every deletion.
+Report if geometry beats this stronger comparator without changing
+the original rule. Do not infer independent validation from the lead.
