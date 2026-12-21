@@ -636,7 +636,7 @@ def s2_views(views, vcsv, title):
 
 
 # fit_logistic and predict are copied unchanged from experiments/caller_audio.py
-# (the caller-from-audio scorer, #PR-AUDIT) so that this script imports nothing
+# (the caller-from-audio scorer, #748) so that this script imports nothing
 # from another branch; S3 needs them for its level-only model.
 
 def fit_logistic(X, y, lam=LAMBDA):
@@ -792,7 +792,7 @@ def score(results, folder, views_csv):
         s2_views(views, vcsv, "(primary)")
     else:
         print("\n## S2 (annotated views) and S3 skipped: they need the per-view features written by "
-              "caller_audio.py --out (#PR-AUDIT); pass --views")
+              "caller_audio.py --out (#748); pass --views")
     dec = [v for v in views if v.get("own") is not None]
     bad = [v for v in dec if (v["rel"] > 0) != (v["side"] == "a")]
     print(f"  annotated views: louder tag by raw relative level (a - b) disagrees with arrival side in {rate(len(bad), len(dec))}")
@@ -1028,7 +1028,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--s04")
     ap.add_argument("--stage", choices=("inventory", "clock", "score", "recheck"), default="clock")
-    ap.add_argument("--views", help="views.csv written by caller_audio.py --out (#PR-AUDIT); "
+    ap.add_argument("--views", help="views.csv written by caller_audio.py --out (#748); "
                     "needed only for S2 on annotated views and S3")
     ap.add_argument("--out", help="folder for per-click tables (outside the repository)")
     ap.add_argument("--skip-verify", action="store_true")

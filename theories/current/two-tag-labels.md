@@ -1,6 +1,6 @@
 # Can arrival time on two tags label the caller without loudness?
 
-[NEW] · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · reanalysis of reused recordings · evidence gap
+[T-749] · [#749](https://github.com/DenisSergeevitch/whales2human/pull/749) · @egbred · 2026-12-21 · reanalysis of reused recordings · evidence gap
 
 **Not on the public recordings, and we can say why.** The only public
 audio from two whales tagged at once is two overlapping clip pairs from
@@ -30,7 +30,7 @@ exchanged:
 Every frozen test is **inconclusive**: the focal flags (S1, 4 decided
 focal views in one window, 20 needed across both), the "loudest =
 wearer" rule (S2, 4 and 2 decided loud trains, 10 needed) and the
-[caller-from-audio tool](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)
+[caller-from-audio tool](https://github.com/DenisSergeevitch/whales2human/pull/748)
 (S3, 8 decided views, not scorable). This is an evidence gap, not a
 negative result about the labels. [What data would settle it](#what-would-settle-it).
 
@@ -180,7 +180,7 @@ larger than what movement, body geometry or one pulse slip produces.
 ## Exploratory: pulse intervals
 
 Audio pulse intervals measured with the caller-from-audio estimator
-([#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT))
+([#748](https://github.com/DenisSergeevitch/whales2human/pull/748))
 point the same way (already seen before this plan, descriptive only):
 calls credited to A only read 3.30 and 3.25 ms in the two windows,
 calls credited to B only 3.36 and 3.33 ms, and for most of these calls

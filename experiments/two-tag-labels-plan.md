@@ -4,7 +4,7 @@ Frozen before any click was detected in the audio for this question
 and before any physics label was compared with a focal flag, a level
 or a tool output. Owner: @egbred. Agent: Claude Opus 5.5 wrote this
 plan, will implement it and score once. Track ID `[NEW]` until a PR
-number exists. Follows [Caller from tag audio](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT),
+number exists. Follows [Caller from tag audio](https://github.com/DenisSergeevitch/whales2human/pull/748),
 whose wearer labels turned out to be loudness labels.
 
 ## Question
@@ -64,7 +64,7 @@ Clip start times are not given; clips are aligned only by their content.
 - sw143a (23 May) is the only tag that day: no pair. The S07 120 kHz
   stereo block is sw061b only (2 March 2015); 061a/061c and the 2015
   two-tag pairs (090a/b, 091a/b, 119a/b) have no public audio
-  ([caller-audio inventory](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)).
+  ([caller-audio inventory](https://github.com/DenisSergeevitch/whales2human/pull/748)).
   This plan records that inventory; it downloads nothing new.
 
 ## Method
