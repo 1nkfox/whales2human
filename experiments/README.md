@@ -4249,3 +4249,10 @@ tags, zero-based outcome start, fast flag, prior speeds A and B,
 B target and three absolute errors (B, always, fast only) in m/s.
 Rotation True preserves prior descent state. Bound True limits the
 adjustment to fast calls. Omit --rows for summaries. No manual steps.
+
+Review checks print per-link errors in the same order, the March 31
+speed trigger (.08057 m/s), and speed bands with lower bound, upper
+bound, fast flag, n, saving and wins. The March 19 opening supplies
+83.3% of the equal-date saving over B alone. Starting overlap checks
+at the first sample used by the outcome median retains 64 links if
+touching is allowed and 63 if no target sample can recur.

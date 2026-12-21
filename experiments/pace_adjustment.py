@@ -132,6 +132,46 @@ def surface(cases, traces):
             print("March 19", *c.rows, traces[c.b][0, c.k-5], capped(c, 0), capped(c, .5))
 
 
+def review(cases):
+    """Post-review diagnostics on the original links, without fitting."""
+    for label, subset in (("all", cases), ("fast", [c for c in cases if c.fast]),
+                          ("slow", [c for c in cases if not c.fast])):
+        print("per link", label, len(subset), mean(c.error(0) for c in subset),
+              mean(c.error(.5) for c in subset), mean(c.error(.5*c.fast) for c in subset))
+    march = [c for c in cases if c.b.startswith("090")]
+    print("March 31 speed trigger", mean(c.error(.5*(c.prior_b >= .9)) for c in march))
+    for lo, hi in ((-float("inf"), -.3), (-.3, .3), (.3, .9), (.9, float("inf"))):
+        for fast in (True, False):
+            part = [c for c in march if lo <= c.prior_b < hi and c.fast == fast]
+            if part:
+                print("March 31", lo, hi, fast, len(part),
+                      mean(c.error(0)-c.error(.5) for c in part),
+                      sum(c.error(.5) < c.error(0) for c in part))
+    gain = score(cases, lambda c: c.error(0)-c.error(.5*c.fast))
+    shallow = score(cases, lambda c: (c.error(0)-c.error(.5*c.fast))
+                    if c.b.startswith("078") else 0.)
+    print("March 19 gain, share, remainder, slow contribution vs always",
+          shallow, shallow/gain, gain-shallow,
+          score(cases, lambda c: (c.error(.5)-c.error(.5*c.fast))
+                if c.b.startswith("078") else 0.))
+
+
+def overlap_check(cases, margin, label):
+    # k is fifth+5. Margins 0 and 4 allow touching, 5 bars shared samples.
+    disjoint = []
+    overlaps = 0
+    for block in groups(cases, lambda c: c.b):
+        previous = last = -1
+        for c in sorted(block, key=lambda x: (x.k, x.rows)):
+            overlaps += c.k-margin < previous
+            previous = c.k+50
+            if c.k-margin >= last:
+                disjoint.append(c)
+                last = c.k+50
+    print("overlap with previous", overlaps)
+    report(label, disjoint)
+
+
 def run(root, details):
     calls, contested = paired.read_calls(root)
     links, _ = paired.link(calls, contested, .002)
@@ -161,22 +201,14 @@ def run(root, details):
         report("fast" if fast else "slow", [c for c in cases if c.fast == fast])
     for shift in samples:
         report("common"+str(shift), [c for c in samples[shift] if c.rows in common])
-    disjoint = []
-    overlaps = 0
-    for block in groups(cases, lambda c: c.b):
-        previous = last = -1
-        for c in sorted(block, key=lambda x: (x.k, x.rows)):
-            overlaps += c.k < previous
-            previous = c.k+50
-            if c.k >= last:
-                disjoint.append(c)
-                last = c.k+50
-    print("overlap with previous", overlaps)
-    report("disjoint", disjoint)
+    overlap_check(cases, 0, "disjoint")
     surface(cases, traces)
     for flag in (False, True):
         rotation(cases, flag)
         bound(cases, flag)
+    review(cases)
+    overlap_check(cases, 4, "median endpoints")
+    overlap_check(cases, 5, "no shared target samples")
 
 
 if __name__ == "__main__":

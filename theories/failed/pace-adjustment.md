@@ -1,4 +1,4 @@
-# A speed forecast improved even with the fast clicks moved
+# Matching the caller's speed after fast clicks did no better than shuffled labels
 
 [T-599](https://github.com/DenisSergeevitch/whales2human/pull/599)
 · @TeaOwl with Codex · 2026-12-21 · exploratory ·
@@ -9,8 +9,17 @@ the other whale would move vertically at a speed halfway between the
 two animals' earlier speeds. Otherwise we kept its own speed. This cut
 mean absolute error from 0.08632 to 0.07277 m/s. But moving the fast
 labels along each pair's sequence gave 0.07269 m/s on average. One
-near-surface call carried most of the apparent improvement and its
-label could never move in that comparison.
+near-surface call supplied 83% of the improvement over B alone and
+its label could never move. On the other fast date every fast link
+occurred during a descent by B. Shared descent can explain the gain.
+
+[Review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/599#pullrequestreview-6440231752)
+prompted the breakdowns below. [#612](https://github.com/DenisSergeevitch/whales2human/pull/612)
+reuses these 97 links, prior speeds, B outcomes and within-direction
+rotations, including the March 19 singleton. Its plan disclosed these
+scores. Across links, B's gain from always using the midpoint and
+the B-minus-A gain D in #612 correlate at r = .772. D includes B's
+gain by definition. The two analyses do not constitute replication.
 
 ## Which whale moved?
 
@@ -47,7 +56,8 @@ marks. The other 97 agreed on tempo and had coverage in both tests.
 
 Mean absolute error in m/s. The last column counts improvements over
 carrying B's speed forward among fast openings. Slow predictions stay
-unchanged under the conditional rule.
+unchanged under the conditional rule. Fast only and Slow only give
+equal weight to dates containing that tempo, two and three respectively.
 
 | Date | Links | Fast | B alone | Always midpoint | Midpoint if fast | Fast wins |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -63,10 +73,55 @@ average and helped against B alone on both fast dates. On March 31,
 however, using both whales' speeds regardless of tempo did better.
 Deleting dates in table order leaves savings against B of .02033,
 .00339 and .01694. Against always using the midpoint these become
-.03501, −.00383 and .04148. Forty-one targets overlapped the previous
-one on that tag. Greedily keeping 68 nonoverlapping intervals (20 fast)
-gave .11770, .09833 and .09295, only .00539 better than always using
-the midpoint. Histories and boundary samples can still overlap.
+.03501, −.00383 and .04148.
+
+### How weighting changes the ranking
+
+Giving each link equal weight reverses the order of the two midpoint
+rules. March 19's three slow links alone contribute +.02677 m/s of the
+conditional rule's .02422 equal-date advantage over always using the
+midpoint. The other dates partly offset that saving. The equal-date
+score remains the planned comparison.
+
+| Per link | B alone | Always midpoint | Midpoint if fast |
+| --- | ---: | ---: | ---: |
+| All 97 | .07926 | .06906 | .07282 |
+| Fast 25 | .09518 | .07022 | .07022 |
+| Slow 72 | .07373 | .06865 | .07373 |
+
+### March 31 by B's earlier downward speed
+
+Savings are B-alone error minus always-midpoint error, in m/s.
+Intervals include the lower bound and exclude the upper bound.
+Wins count links with a strictly smaller midpoint error.
+
+| Prior speed (m/s) | Tempo | Links | Mean saving | Wins |
+| --- | --- | ---: | ---: | ---: |
+| Below −.3 | Slow | 12 | −.01550 | 3 |
+| −.3 to .3 | Slow | 30 | +.02378 | 19 |
+| .3 to .9 | Slow | 2 | +.06079 | 2 |
+| At least .9 | Slow | 4 | +.02328 | 2 |
+| At least .9 | Fast | 24 | +.02035 | 18 |
+
+The midpoint also helped slow openings during descent. Only the
+ascending group lost on average. The [planned speed check](../../experiments/pace-adjustment-check.md)
+uses the midpoint when B is descending at least .9 m/s, regardless
+of clicks. It scored .083629 across dates and .08057 on March 31
+against .08864 from B alone. The four slow links in the fastest
+descent band give little leverage to separate tempo from motion.
+
+### Which targets overlap?
+
+For each B tag, compare successive starts, then greedily retain
+the earliest interval that clears the last retained end. With f
+the fifth-click sample, the original endpoints f+5 through f+55
+allow touching. Forty-one overlap their predecessor. The 68 retained
+(20 fast) score .11770, .09833 and .09295 in table order, a .00539
+margin over always using the midpoint. Including the first median's
+support from f+1 and allowing touching gives 50 overlaps, 64 retained
+(18 fast) and a .00365 margin. Prohibiting even one shared target
+sample gives 53 overlaps, 63 retained (17 fast) and a .00345 margin.
+Earlier speed histories can still overlap.
 
 The six fast losses were S01 rows 2477/2189, 2103/2389, 2111/2397,
 2113/2399, 2115/2400 and 2307/2604 (A/B). At 2477/2189, A and B
@@ -85,7 +140,9 @@ had movable labels, 24 fast among 72. The mean rotated error .072688
 beat the actual .072765. This fails the planned requirement to beat
 the rotation mean. Preserving B's prior descent state (at least .9 m/s
 or below) left just 13 movable positions including nine fast, all
-090b to 090a. That mean was .072985, slightly worse than observed.
+090b to 090a. That mean was .072985, only .00022 worse than observed.
+The two-fast-date requirement was met by one fast link on March 19
+and 24 on March 31. Only March 31 tests timing through rotation.
 
 [Additional checks after scoring](../../experiments/pace-adjustment-check.md)
 enumerated combinations of shifts across mixed groups. Respectively
@@ -111,8 +168,11 @@ B subsequently rose at .066. The midpoint cut error from .381 to
 .245 m/s. But at click five B was just 1.014 m deep. Holding that
 depth through the half-second delay and limiting forecast rises to
 the surface capped both predictions at .203 m/s upward. Both errors
-became .137. Applying that check throughout reduced the advantage over
-B alone to .00226 (.06522 vs .06296, always midpoint .08737).
+became .137. At its original weight of 1/12 this link supplies
+.011295 of the .013556 m/s saving over B alone (83.3%). Setting
+its gain to zero without reweighting leaves .002261, below .01.
+Applying the cap throughout gives B alone .06522, midpoint if fast
+.06296 and always midpoint .08737 m/s.
 Pressure offsets and motion in the delay make this a sensitivity check.
 
 Role 1 is a provisional wearer credit. The matching bin uses whole
