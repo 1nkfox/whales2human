@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Time since the preceding mark
+
+[T-924](../theories/failed/mark-spacing.md) · Download the [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals) outside the checkout. Run `python3 -I experiments/mark_spacing.py /path/to/IPI_dataset.xlsx` with NumPy. Expect 42,569 flagged among 46,060 later marks and 8/22 daily wins. Add `--misses` for row locators or `--mode binary` and `--mode guard` separately for the two numerical checks. No manual decisions.
