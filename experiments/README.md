@@ -4229,3 +4229,16 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## May own-cycle shortage
+
+[T-PRNUM](../theories/current/may-own-cycle.md) · [plan](may-own-cycle-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not used). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`, both hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
+
+```sh
+"$D/s04-env/bin/python" -I experiments/may_own_cycle.py --test                  # synthetic self-tests, about 30 s
+"$D/s04-env/bin/python" -I experiments/may_own_cycle.py "$D" --rotations 0      # everything except the rotation null, about 10 s
+"$D/s04-env/bin/python" -I experiments/may_own_cycle.py "$D"                    # frozen score with 499 rotations, a few minutes
+"$D/s04-env/bin/python" -I experiments/may_own_cycle_check.py "$D"              # independent check
+```
+
+Expected: 27 sheets, 8 without roles (243 rows), 758 rows, 0 unknown-end rows, 2 flagged rows, 241 non-wearer rows kept (0 shared, 0 echo). Candidates: focal unknown 243, unknown end 0, duplicate flag 1, own overlap 1, origin blocked 0, no follow-up 14, retained 258; total 517 = 274 + 243. The duplicate rule excluded 1 case and censored 1. Intervals 258, events 248, O 31, E_own 42.15903626. 20 May: 152, 143, 21, 29.63679734. 23 May: 106, 105, 10, 12.52223892. sw140a 36, 33, 0, 5.52423038. sw140b 116, 110, 21, 24.11256696. Full β (z, a, w) = −0.44588886, 0.36449417, −0.49290915 (HR 0.64025492). Held-out gain 0.00919803 (20 May 0.01406152, 23 May 0.00257442). β_cue on 20 May alone −0.50499415, on 23 May alone −0.29417530. Without sw140b −0.65876495, with post hoc gain −0.02834644. Profile HR 0.42869420–0.92880700. Approximate power 0.35138106. Rotations: E_rot 60.87174349, O/E_rot 0.50926749, p_lower 0.002, p_upper 1.000. Verdict: supported (transferred, exploratory). The checker prints the same values. Its default rotation draw order also covers the 8 unlabelled sheets, which gives E_rot 60.98997996. Its "role sheets only" diagnostic line reproduces the scorer exactly. No manual steps.
