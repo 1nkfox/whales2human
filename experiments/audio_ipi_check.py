@@ -7,6 +7,7 @@ adjudication confusion, stratum-weighted table and waveform error rates and
 the frozen decision rules of audio-ipi-plan.md.
 
     python3 -I experiments/audio_ipi_check.py "$O"     # folder with views.csv, synthetic.csv, adjudication/
+    python3 -I experiments/audio_ipi_check.py "$O" "$Q"  # also the census on the sequence join ($Q: views.csv, census/)
 """
 import csv
 import sys
@@ -129,7 +130,50 @@ def main(folder):
     print(f"  replacement rule: (a) synthetic {a}, (b) confident right {k}/{len(conf_dec)} {b}, "
           f"(c) coverage {', '.join(f'{s} {x:.1%}' for s, x in cov.items())} {c} -> "
           + ("replacement" if a and b and c else "screen only" if b else "neither replacement nor validated screen"))
+    return verdicts
+
+
+def census(folder, seq):
+    """Recount the S07 non-focal census on the sequence join and redo the frozen trust rule with it."""
+    folder, seq = Path(folder), Path(seq)
+    sv = [v for v in rows(seq / "views.csv") if v["source"] == "S07" and v["focal"] == "0" and v["ipi"] and v["table_ipi"]]
+    gap = {v["key"]: abs(float(v["ipi"]) - float(v["table_ipi"])) for v in sv}
+    n_large = sum(d > 0.25 for d in gap.values())
+    n_small = sum(0.10 < d <= 0.25 for d in gap.values())
+    judged = []
+    for sub in (folder / "adjudication", seq / "census"):
+        rd = {r["case"]: r["reading"].strip() for r in rows(sub / "readings.csv")}
+        for k in rows(sub / "key.csv"):
+            if k["source"] == "S07" and k["focal"] == "0":
+                judged.append((k, rd[k["case"]]))
+    large = [(k, r) for k, r in judged if k["key"] in gap and gap[k["key"]] > 0.25]
+    small = [(k, r) for k, r in judged if k["size"] == "small" and not (k["key"] in gap and gap[k["key"]] > 0.25)]
+    assert len({k["key"] for k, _ in large}) == n_large, "census incomplete"
+    print(f"\n## Census recount: S07 non-focal on the sequence join, {len(sv)} views with both values, "
+          f"{n_large} with |d| > 0.25 ms (all judged), {n_small} with 0.10-0.25 ms")
+    out = {}
+    for side, idx in (("table", "table"), ("audio", "audio")):
+        est = Fraction(0)
+        low = 0.0
+        for group, n in ((large, n_large), (small, n_small)):
+            ok = [within(float(k[idx]), r) for k, r in group]
+            ok = [x for x in ok if x is not None]
+            bad = sum(not x for x in ok)
+            est += Fraction(n * bad, len(ok))
+            low += n * wilson_low(bad, len(ok))
+        out[side] = (float(est / len(sv)), low / len(sv))
+        print(f"  {side}: {float(est / len(sv)):.1%} (Wilson-floor {low / len(sv):.1%})")
+    dec = [(k, r) for k, r in large if k["conf"] == "confident" and within(float(k["table"]), r) is not None
+           and within(float(k["table"]), r) != within(float(k["audio"]), r)]
+    print(f"  confident audio right among decisive census cases: "
+          f"{sum(bool(within(float(k['audio']), r)) for k, r in dec)}/{len(dec)}")
+    return out["table"]
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    v = main(sys.argv[1])
+    if len(sys.argv) > 2:
+        v["S07"] = census(sys.argv[1], sys.argv[2])
+        trust = ("not trustworthy" if any(r >= .20 and lo > .10 for r, lo in v.values())
+                 else "trustworthy" if all(r <= .10 for r, _ in v.values()) else "inconclusive")
+        print(f"  frozen rule with the census for S07 and the sample for S04: {trust}")

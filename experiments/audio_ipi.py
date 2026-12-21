@@ -317,31 +317,55 @@ def _count(seq):
 
 # ---------------------------------------------------------------- real data
 
+def sequence_map(folder, rows):
+    """Clips 1204-1422 in order = S19A lines 2-219 ordered by (REC first appearance, Whale, line),
+    with one clip lacking a row (found as the clip whose length breaks the chain). Each pair is
+    checked against Duration within two samples (clip length = Duration + 1 s of padding)."""
+    import soundfile as sf
+    first = {}
+    for i, r in enumerate(rows[:218]):
+        first.setdefault(r["REC"], i)
+    order = sorted(range(2, 220), key=lambda ln: (first[rows[ln - 2]["REC"]], int(rows[ln - 2]["Whale"]), ln))
+    pairs, j = [], 0
+    for c in range(1204, 1423):
+        info = sf.info(Path(folder) / f"{c}.wav")
+        ok = j < len(order) and abs(info.frames / info.samplerate - 1.0
+                                    - float(rows[order[j] - 2]["Duration"])) <= 2.0 / info.samplerate
+        pairs.append((c, order[j] if ok else None))
+        j += ok
+    if j != len(order) or sum(ln is None for _, ln in pairs) != 1:
+        raise SystemExit("S07 sequence join does not hold")
+    return pairs
+
+
 def map_s07(folder, rows, mapfile):
-    """S07 views from a clip -> S19A line map (header = line 1); each entry re-verified by length."""
+    """S07 views from a clip -> S19A line map (header = line 1; 'sequence' builds it); each entry re-verified by length."""
     import soundfile as sf
     views, bad = [], 0
-    with open(mapfile, newline="") as f:
-        for m in csv.DictReader(f):
-            if not m.get("s19a_line"):
-                continue
-            c, line = int(m["clip"]), int(m["s19a_line"])
-            r = rows[line - 2]
-            path = Path(folder) / f"{c}.wav"
-            info = sf.info(path)
-            if abs(info.frames / info.samplerate - 1.0 - float(r["Duration"])) > 2.0 / info.samplerate:
-                bad += 1
-                continue
-            n = int(r["nClicks"])
-            gaps = [float(r[f"ICI{k}"]) for k in range(1, min(n, 41))]
-            ipis = [float(r[f"IPI{k}"]) for k in range(1, min(n, 40) + 1)]
-            ipis = [x if 0 < x < 100 else None for x in ipis]
-            valid = [x for x in ipis if x is not None]
-            views.append(dict(tag=r["Tag"], date="2015-03-02", file=path, key=f"S19A:{line}:clip{c}",
-                              focal=int(float(r["Focal"])) if r["Focal"] not in ("", None) else None,
-                              size=n, table_ipi=float(np.median(valid)) if valid else None,
-                              clicks=list(0.5 + np.cumsum([0.0] + gaps)), click_ipi=ipis, rec=r["REC"],
-                              source="S07"))
+    if mapfile == "sequence":
+        pairs = sequence_map(folder, rows)
+    else:
+        with open(mapfile, newline="") as f:
+            pairs = [(int(m["clip"]), int(m["s19a_line"]) if m.get("s19a_line") else None) for m in csv.DictReader(f)]
+    for c, line in pairs:
+        if line is None:
+            continue
+        r = rows[line - 2]
+        path = Path(folder) / f"{c}.wav"
+        info = sf.info(path)
+        if abs(info.frames / info.samplerate - 1.0 - float(r["Duration"])) > 2.0 / info.samplerate:
+            bad += 1
+            continue
+        n = int(r["nClicks"])
+        gaps = [float(r[f"ICI{k}"]) for k in range(1, min(n, 41))]
+        ipis = [float(r[f"IPI{k}"]) for k in range(1, min(n, 40) + 1)]
+        ipis = [x if 0 < x < 100 else None for x in ipis]
+        valid = [x for x in ipis if x is not None]
+        views.append(dict(tag=r["Tag"], date="2015-03-02", file=path, key=f"S19A:{line}:clip{c}",
+                          focal=int(float(r["Focal"])) if r["Focal"] not in ("", None) else None,
+                          size=n, table_ipi=float(np.median(valid)) if valid else None,
+                          clicks=list(0.5 + np.cumsum([0.0] + gaps)), click_ipi=ipis, rec=r["REC"],
+                          source="S07"))
     if bad:
         raise SystemExit(f"S07 map: {bad} entries fail the length check")
     return views
@@ -429,7 +453,7 @@ def main():
     ap.add_argument("--s19a")
     ap.add_argument("--out", help="folder for per-view output (outside the repository)")
     ap.add_argument("--self-test", action="store_true")
-    ap.add_argument("--s07-map", help="clip,s19a_line CSV for the stereo clips (sequence join); default: duration join + click check")
+    ap.add_argument("--s07-map", help="'sequence' (sequence join of the 218 stereo clips) or a clip,s19a_line CSV; default: duration join + click check")
     ap.add_argument("--unflagged-only", action="store_true",
                     help="development mode: measure only the S04 rows with an empty focal column")
     a = ap.parse_args()

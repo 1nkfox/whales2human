@@ -3,6 +3,9 @@
     python -I experiments/audio_ipi_audit.py compare "$O/views.csv"
     python -I experiments/audio_ipi_audit.py sample  "$O/views.csv" "$O/adjudication"   # writes cases.csv + key.csv
     python -I experiments/audio_ipi_audit.py score   "$O/views.csv" "$O/adjudication"   # needs readings.csv
+    # census of the sw061b non-focal |d| > 0.25 ms views on the sequence join (plan addendum):
+    python -I experiments/audio_ipi_audit.py census-sample "$Q/views.csv" "$O/adjudication" "$Q/census"
+    python -I experiments/audio_ipi_audit.py census        "$Q/views.csv" "$O/adjudication" "$Q/census"
 
 No audio is read. Outputs stay in the given folder (outside the repository).
 """
@@ -227,8 +230,100 @@ def score(views, outdir):
         w.writerows(res)
 
 
+def _large_s07_nonfocal(views):
+    out = []
+    for v in csv.DictReader(open(views, newline="")):
+        if v["source"] == "S07" and v["focal"] == "0" and v["ipi"] and v["table_ipi"] \
+                and abs(float(v["ipi"]) - float(v["table_ipi"])) > 0.25:
+            out.append(v)
+    return out
+
+
+def census_sample(views, first, outdir):
+    """Every S07 non-focal view with |d| > 0.25 ms not already in the first sample, coded from 101."""
+    done = {r["key"] for r in csv.DictReader(open(Path(first) / "key.csv", newline=""))}
+    todo = sorted((v for v in _large_s07_nonfocal(views) if v["key"] not in done), key=lambda v: v["key"])
+    random.Random(20261222).shuffle(todo)
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "cases.csv", "w") as f:
+        f.write("case,key\n")
+        for i, v in enumerate(todo, 101):
+            f.write(f"{i},{v['key']}\n")
+    with open(out / "key.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(("case", "key", "source", "focal", "size", "conf", "audio", "table"))
+        for i, v in enumerate(todo, 101):
+            w.writerow((i, v["key"], "S07", "0", "large", v["conf"], f"{float(v['ipi']):.4f}",
+                        f"{float(v['table_ipi']):.4f}"))
+    print(f"{len(todo)} census cases")
+
+
+def census(views, first, outdir):
+    """Score the census with the frozen rules and re-estimate the S07 non-focal error rates on this join."""
+    keep = {v["key"] for v in _large_s07_nonfocal(views)}
+    res = []
+    out = Path(outdir)
+    reads = {r["case"]: r["reading"] for r in csv.DictReader(open(out / "readings.csv", newline=""))}
+    for k in csv.DictReader(open(out / "key.csv", newline="")):
+        res.append((k, reads[k["case"]]))
+    fr = {r["case"]: r["reading"] for r in csv.DictReader(open(Path(first) / "readings.csv", newline=""))}
+    small = []
+    for k in csv.DictReader(open(Path(first) / "key.csv", newline="")):
+        if k["source"] == "S07" and k["focal"] == "0":
+            if k["key"] in keep:
+                res.append((k, fr[k["case"]]))
+            elif k["size"] == "small":
+                small.append((k, fr[k["case"]]))
+    if len(res) != len(keep):
+        raise SystemExit("census does not cover the stratum")
+
+    def tally(group, label):
+        c, kinds = Counter(), Counter()
+        for k, reading in group:
+            rng = parse_reading(reading)
+            a, t = float(k["audio"]), float(k["table"])
+            v = verdict(rng, a, t)
+            c[v] += 1
+            c[f"{v} | {k['conf']}"] += 1
+            if v in ("table wrong", "both wrong"):
+                kinds["table " + kind((rng[0] + rng[1]) / 2, t)] += 1
+            if v in ("audio wrong", "both wrong"):
+                kinds["audio " + kind((rng[0] + rng[1]) / 2, a)] += 1
+        print(f"  {label}: {len(group)} views; " + ", ".join(f"{x} {c[x]}" for x in
+              ("table wrong", "audio wrong", "both wrong", "both right", "ambiguous")))
+        print(f"    confident audio: right among decisive {c['table wrong | confident']}/"
+              f"{c['table wrong | confident'] + c['audio wrong | confident']}; error kinds {dict(sorted(kinds.items()))}")
+        return c
+
+    print("## Census of S07 non-focal views with |d| > 0.25 ms (first-sample cases included)")
+    big = tally(res, "large stratum")
+    sm = tally(small, "small stratum (first sample)")
+    pop = Counter()
+    for v in csv.DictReader(open(views, newline="")):
+        if v["source"] == "S07" and v["focal"] == "0" and v["ipi"] and v["table_ipi"]:
+            d = abs(float(v["ipi"]) - float(v["table_ipi"]))
+            pop["agree" if d <= 0.10 else "small" if d <= 0.25 else "large"] += 1
+    total = sum(pop.values())
+    print(f"\n## S07 non-focal error rates on this join ({total} views with both values: {dict(pop)})")
+    for side, wrong in (("table", ("table wrong", "both wrong")), ("audio", ("audio wrong", "both wrong"))):
+        est = lo = hi = 0.0
+        for c, n in ((big, pop["large"]), (sm, pop["small"])):
+            m = sum(c[x] for x in ("table wrong", "audio wrong", "both wrong", "both right"))
+            k = sum(c[x] for x in wrong)
+            l_, h_ = wilson(k, m)
+            est += n / total * k / m
+            lo += n / total * l_
+            hi += n / total * h_
+        print(f"  {side}: {est:.1%} (stratum Wilson bounds {lo:.1%}-{hi:.1%})")
+
+
 if __name__ == "__main__":
     cmd, views = sys.argv[1], sys.argv[2]
+    if cmd == "census-sample":
+        census_sample(views, sys.argv[3], sys.argv[4])
+    elif cmd == "census":
+        census(views, sys.argv[3], sys.argv[4])
     if cmd == "compare":
         compare(views)
     elif cmd == "sample":
