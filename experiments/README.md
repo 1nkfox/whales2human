@@ -4286,3 +4286,5 @@ Expect `Verified 186 returns` and differences under 0.000001 ms. The
 checker also prints prior cycles for paired examples, pulse comparisons,
 catalogue and length checks and ranges after dropping one date at a time.
 With three catalogue matches the EC1 savings are +2.33 and −15.96 ms.
+On triples with agreement between S01 dialogue and S19A annotations,
+expect 141 and 38 returns with savings of −9.68 and −15.25 ms.

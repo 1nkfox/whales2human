@@ -226,6 +226,10 @@ def audit(root, views, listed, data):
     raw = read(root, "retag.csv")
     marks, bad = load(root, views, "retag.csv")
     by_line = {m.line: m for m in marks}
+    original, _ = load(root, views, "S01/sperm-whale-dialogues.csv")
+    by_tag = defaultdict(list)
+    for mark in original:
+        by_tag[mark.tag].append(mark)
     catalog = {}
     for r in read(root, "S01/DominicaCodas.csv"):
         day = datetime.strptime(r["Date"].replace("-", "/"), "%d/%m/%Y").date()
@@ -237,6 +241,20 @@ def audit(root, views, listed, data):
         expected = day, "EC2" if tag == "103a" else "EC1"
         return all(catalog.get(raw[i-2]["codaNUM2018"]) == expected for i in rows)
 
+    def agrees(m):
+        matches = [o for o in by_tag[m.tag] if abs(o.time-m.time) <= 100_000]
+        if len(matches) == 1:
+            other = matches[0]
+            if (other.valid and m.focal == other.focal and len(m.gaps) == len(other.gaps)
+                    and all(abs(a-b) <= TOL for a, b in zip(m.gaps, other.gaps))):
+                return True
+        print("Release difference", m.tag, "S19A row, clicks", m.line, len(m.clicks),
+              "S01 rows, clicks", [(o.line, len(o.clicks)) for o in matches])
+        return False
+
+    used = sorted({line for key in listed for line in key[1:]})
+    agreement = {line: agrees(by_line[line]) for line in used}
+
     def peer(c, q):
         return (len(c.gaps) >= 3 and q.valid and q.tag != c.tag and q.tag[:3] == c.tag[:3]
                 and len(q.gaps) == len(c.gaps)
@@ -244,7 +262,7 @@ def audit(root, views, listed, data):
 
     for split in (EARLY, LATE, ["103a"]):
         outcome, scores, kept = Counter(), defaultdict(list), defaultdict(list)
-        checks = {key: defaultdict(list) for key in ("catalogue", "both B >=4")}
+        checks = {key: defaultdict(list) for key in ("catalogue", "both B >=4", "releases agree")}
         for (tag, prev, cue, target), values in listed.items():
             if tag not in split:
                 continue
@@ -259,6 +277,8 @@ def audit(root, views, listed, data):
                       "cue label", labeled(tag, [cue]), "saved (ms)", round(saved, 5))
             if min(len(p.clicks), len(b.clicks)) >= 4:
                 checks["both B >=4"][tag].append(err)
+            if agreement[prev] and agreement[cue] and agreement[target]:
+                checks["releases agree"][tag].append(err)
             ip, ia, ib = [pulse(raw[i-2]) for i in (prev, cue, target)]
             if None in (ip, ia, ib):
                 reason = "missing"

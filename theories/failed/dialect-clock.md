@@ -243,6 +243,31 @@ buffers on development tags. We have no equivalent flags for later
 tags. Annotation, whole-call quality and follow-up are retrospective.
 Missing marks cannot establish silence or the probability of a reply.
 
+## Did the two releases mark the same clicks?
+
+Five calls in six development exchanges have different click counts.
+Here are the row pairs in S19A / S01 dialogues, both with header 1.
+The primary score always uses S19A.
+
+| Tag | Rows | Clicks | Affected role |
+| --- | --- | --- | --- |
+| 106a | 3228 / 3132 | 23 / 9 | A |
+| 114b | 3415 / 3321 | 6 / 5 | Returning B and next anchor B |
+| 119b | 3608 / 3514 | 5 / 6 | A |
+| 061b | 1238 / 1251 | 10 / 5 | Previous B |
+| 085a | 1882 / 1913 | 11 / 5 | Returning B |
+
+For example, S19A 3415 has a third gap of only 3.9 μs. On 119b the
+first two gaps agree, but S01 adds a final gap of 6.95 s. This is
+also the only 119b exchange, so the paired match there depends on
+which release we use. [After seeing these differences](../../experiments/dialect-clock-plan.md#quality-check-after-writing-the-report)
+we kept only triples with unique same-tag onset matches within 0.1 ms,
+equal wearer status and counts and every gap within 2 ms.
+On 141 returns over six dates error still rose (1,248.29 → 1,257.96 ms).
+All 38 later triples agreed. The EC2 day is absent from the S01 dialogues.
+This audit leaves training and earlier histories as scored. The two
+releases share recordings and do not independently verify boundaries.
+
 ## Could these be the same whale?
 
 Only two development cues and six later had one matching, undisputed
