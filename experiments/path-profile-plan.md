@@ -137,3 +137,8 @@ near-full-scale window in every pair. No change to scoring or cutoffs.
 - Check the actual calculations from raw samples with an independent
   [reader](path_profile_check.py) given source ticks. List every
   trial in JSON with `--details`. No re-selection by this check.
+- Before bottom scoring, also check whether the marked WAV can
+  support individual bottom **pairs**. Use #87's offset of 438.14030 s
+  into Dec 19 22:10 and #70's ±5 s search. Require full search coverage,
+  one alignment per history at the last mark with all four box centers
+  agreeing within 4 ms, and disjoint marks. A screen only.

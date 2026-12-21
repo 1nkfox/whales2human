@@ -348,6 +348,38 @@ def report(rows):
             forecast(g)
 
 
+def overlap(root, rows, details):
+    """Can two bottom histories also be located in the human-marked interval?"""
+    # #87 clock. From 22:10 file start to WAV sample 0, in 100 kHz ticks.
+    offset = (1310-887)*buoy.RATE+buoy.START
+    with (root/buoy.TASKS[0]).open(encoding="utf-8-sig") as src:
+        stamps = sorted(round((float(r["onset"])+float(r["offset"]))*buoy.RATE/2)
+                        for r in csv.DictReader(src) if r["species"] == "sperm whale")
+
+    def locate(v):
+        found = []
+        for a in buoy.window(stamps, v[-1], 5*buoy.RATE):
+            hits = [buoy.window(stamps, p+a-v[-1], 4*buoy.MS) for p in v]
+            if all(len(h) == 1 for h in hits):
+                found.append([h[0] for h in hits])
+        return found
+
+    counts = Counter()
+    for r in rows:
+        if r["file"] != "2023-12-19--22-10-00.flac":
+            continue
+        counts["file"] += 1
+        v = [2*t-offset for t in r["ticks"][0]]
+        if min(v) < 5*buoy.RATE:
+            continue
+        counts["covered"] += 1
+        a, b = locate(v[:4]), locate(v[4:])
+        if len(a) == len(b) == 1 and set(a[0]).isdisjoint(b[0]):
+            counts["matched"] += 1
+        if details:
+            print("overlap", r["t"], "A/B possible alignments", len(a), len(b))
+    print("bottom to species marks", dict(counts))
+
 def run(root, mode, details):
     if mode in ("tags", "dev"):
         tag_check(root)
@@ -381,6 +413,8 @@ def run(root, mode, details):
             if details:
                 print("trial", json.dumps(r, separators=(",", ":")))
         rows.extend(trials)
+    if mode == "dev":
+        overlap(root, rows, details)
     report(rows)
 
 
