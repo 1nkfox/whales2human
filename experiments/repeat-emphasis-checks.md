@@ -67,3 +67,20 @@ remain about interpretation. These use the same data throughout.
    and past the latter by at least 100 ms, using receiver time.
    Show each line and margin. This checks availability of this
    timing contrast only. It does not reconstruct emission times.
+
+## One last challenge to a simpler explanation
+
+Without either closing shape the mean Brier error was .18641562
+and .17050430. With just the current closing shape it was .17297241
+and .16188553. Adding the earlier shape as a second predictor
+worsened development by .00372589 and helped later by .00111526.
+The four starts during the gap all preceded the unchanged-shape
+deadline. The original positive forecast stays retired.
+
+Before computing robustness of that simpler benchmark, reuse the
+same fitted-model definitions and all existing primary, disjoint,
+no-March-2, offset, S19A and stable-prefix subsets. Contrast Y only
+against neither, report slope direction and per-date omissions.
+This is a post hoc challenge on already scored outcomes. No new
+thresholds or selection. Stop here regardless of direction. An
+independent collection is needed for any new predictive claim.

@@ -77,6 +77,11 @@ class Trial:
         return (self.y.rec[:6], *(c.t for c in (self.b, self.x, self.y, self.z)))
 
     def features(self, mode):
+        if mode == 'neither':
+            return self.history
+        if mode in ('Y', 'XY', 'Ye'):
+            y = log(self.y.q())
+            return self.history + {'Y': (y,), 'XY': (log(self.x.q()), y), 'Ye': (y, self.e)}[mode]
         h = self.history + (log(self.x.q(mode.startswith('first'))),)
         if mode.endswith('history'):
             return h
@@ -137,6 +142,12 @@ def select(calls, dates, offset=False, details=False):
                     early['by landmark'] += 1
                     early['by final'] += int(z.t <= y.end)
                     early['by penultimate'] += int(z.t <= y.end-y.gaps[-1])
+                    if details and phase == 2:
+                        elapsed = z.t-penult
+                        expected = x.q()*(y.duration-y.gaps[-1])/(len(y.gaps)-1)
+                        print('inside', x.row, y.row, z.row, 'elapsed vs expected ms',
+                              fmt(elapsed*1000), fmt(expected*1000), 'vs +10% margin ms',
+                              fmt((elapsed-D('1.1')*expected)*1000))
                     if details:
                         print('earlyB', day, b.row, x.row, y.row, z.row,
                               'ms before penultimate, last', float((penult-z.t)*1000),
@@ -152,7 +163,7 @@ def select(calls, dates, offset=False, details=False):
     return cases
 
 
-def fit(train, test, mode):
+def fit(train, test, mode, carry=False):
     a = np.array([r.features(mode) for r in train])
     y = np.array([r.hit for r in train])
     mu, sd = a.mean(0), a.std(0)
@@ -166,6 +177,15 @@ def fit(train, test, mode):
     w = np.zeros(x.shape[1])
     ridge = np.eye(len(w))
     ridge[0, 0] = 0
+    if carry:
+        # [standardized X, standardized e] = [standardized X, standardized Y] @ T
+        # so coefficients in the latter design are T times the former.
+        assert mode == 'XY'
+        se = np.std([r.e for r in train])
+        t = np.eye(len(w))
+        t[-2:, -1] = [-sd[-2]/se, sd[-1]/se]
+        inv = np.linalg.inv(t)
+        ridge = inv.T @ ridge @ inv
     for _ in range(80):
         p = 1/(1+np.exp(-(x @ w)))
         grad = x.T @ (p-y) + ridge @ w
@@ -310,6 +330,26 @@ def compare(rows, alt, calls, details):
           sum(a[k].features('last') != b[k].features('last') for k in shared))
 
 
+def shape_check(rows, train):
+    modes = ('neither', 'history', 'Y', 'XY', 'Ye', 'last')
+    stats = []
+    print('shape comparison', *modes)
+    for day in sorted({r.day for r in rows}):
+        tr = [r for r in rows if r.day != day] if train is None else train
+        test = [r for r in rows if r.day == day]
+        y = np.array([r.hit for r in test])
+        fits = [fit(tr, test, mode) for mode in modes]
+        carried, _ = fit(tr, test, 'XY', carry=True)
+        gap = np.max(abs(carried-fits[-1][0]))
+        if gap > 1e-8:
+            raise ArithmeticError('coordinate check failed')
+        errors = [np.mean((p-y)**2) for p, _ in fits]
+        stats.append(errors)
+        print('shapes', day, *map(fmt, errors), 'Ye slope', fmt(fits[-2][1]),
+              'max difference < 1e-8')
+    print('shapes mean', *map(fmt, np.mean(stats, axis=0)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root', type=Path)
@@ -342,6 +382,7 @@ def main():
         for label, group in groups.items():
             print(label)
             score(group, dev_fits.get(label), args.details and label == 'primary', label == 'first')
+        shape_check(rows, dev_fits.get('primary'))
         if split == 'development':
             dev_fits = groups
     if args.later:
