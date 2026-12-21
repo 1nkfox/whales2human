@@ -63,6 +63,16 @@ Seventeen episodes had fewer than 20 reference minutes; two additional
 record-start episodes had unobservable transitions. No threshold was
 relaxed after seeing the result.
 
+A [review coverage audit](https://github.com/DenisSergeevitch/whales2human/pull/449#issuecomment-7900232959)
+found a stronger structural limit. The 31 observable exposure starts
+include 16 on sw05_199a/b/c, whose pinned records contain **zero
+Baseline rows anywhere**. Thus at most **15 of 31** starts could score
+under this reference rule, making the frozen floor of 20 unreachable on
+this file even with perfect outcomes. I independently recounted the
+labels and runs and added the ceiling to both replays. The gate remains
+unchanged: this dataset cannot deliver a pass, and the result cannot
+estimate the model's sensitivity on a richer dataset.
+
 | Primary result | Periods | Tags | O | E | O/E | Sign-flip p | 95% tag bootstrap |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Exposures | 14 | 6 | 37 | 69.713873 | 0.530741 | 0.031250 | 0.436948–0.701449 |
@@ -89,6 +99,7 @@ The [episode aggregates](../../experiments/positive-rate-episodes.tsv)
 contain no source minute series.
 
 The model cannot be carried into coda tests as a validated positive
-control. A future design needs more eligible periods and adequate
-controls under rules frozen before its outcomes; lowering this run's
-coverage floor would not provide that evidence.
+control. A future design needs a dataset or reference rule with at
+least 20 genuinely eligible periods and adequate controls under rules
+frozen before its outcomes; lowering this run's unreachable coverage
+floor would not provide that evidence.

@@ -2820,13 +2820,15 @@ Expect 14 of 31 exposure episodes on six tags, O 37, E 69.713873,
 O/E 0.530741, sign-flip p 0.031250 and tag-bootstrap 95% interval
 0.436948–0.701449. Controls score four episodes on four tags, O/E
 0.663239 and p 0.437500. The required coverage was 20, so the verdict
-is **INCONCLUSIVE_FOR_COVERAGE**, not a pass. The 120-minute and
-prior-state sensitivities score five and eight episodes and have no
-vote. Both implementations reproduce all 37 episode aggregates and
-all scores. The checker has a header and descriptive exclusion text;
-the primary TSV uses short exclusion codes and zeros for unavailable
-reference fields. Sixteen primary boundary assertions and independent
-self-tests pass.
+is **INCONCLUSIVE_FOR_COVERAGE**, not a pass. Both replays also print
+`COVERAGE_CEILING 15/31`: 16 of the 31 starts are on sw05_199a/b/c,
+which have no Baseline rows, so the 20-period gate is unreachable on
+this file. The 120-minute and prior-state sensitivities score five and
+eight episodes and have no vote. Both implementations reproduce all 37
+episode aggregates and all scores. The checker has a header and
+descriptive exclusion text; the primary TSV uses short exclusion codes
+and zeros for unavailable reference fields. Seventeen primary boundary
+assertions and independent self-tests pass.
 
 ## Type switching
 

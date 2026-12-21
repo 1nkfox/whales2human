@@ -287,6 +287,16 @@ def meets_effect(summary):
             and summary["p"] is not None and summary["p"] < 0.05)
 
 
+def exposure_coverage_ceiling(rows):
+    index = build_index(rows)
+    baseline_tags = {row.tag for row in rows if row.experiment == "Baseline"}
+    starts = [episode for episode in make_episodes(rows)
+              if episode.kind == "exposure"
+              and preceding_five(index, episode.tag, episode.start) is not None]
+    zero_baseline = sum(episode.tag not in baseline_tags for episode in starts)
+    return len(starts), zero_baseline, len(starts) - zero_baseline
+
+
 def verdict(exposure, control):
     coverage = (len(exposure["episodes"]) >= COVERAGE_EPISODES
                 and len(exposure["by_tag"]) >= COVERAGE_TAGS)
@@ -304,12 +314,16 @@ def verdict(exposure, control):
     return "not sensitive enough at this sample"
 
 
-def print_analysis(label, episodes, out):
+def print_analysis(label, episodes, out, coverage_ceiling=None):
     exposure = summarize(episodes, "exposure")
     control = summarize(episodes, "control")
     print(f"===== {label} =====", file=out)
     print_group("exposure", exposure, out)
     print_group("control", control, out)
+    if coverage_ceiling is not None:
+        observable, zero_baseline, structural_max = coverage_ceiling
+        print(f"COVERAGE_CEILING {structural_max}/{observable} "
+              f"({zero_baseline} starts on zero-Baseline tags)", file=out)
     print(f"verdict\t{verdict(exposure, control)}", file=out)
     if len(control["by_tag"]) < COVERAGE_TAGS:
         print("control_limitation\ttoo few control tags to exclude confounding reliably", file=out)
@@ -365,6 +379,11 @@ def self_test():
     assert future_episode.baseline_n == 0
     assert future_episode.exclusion == "fewer than 20 reference minutes"
 
+    # Starts on tags with no Baseline anywhere reduce the structural ceiling.
+    no_baseline = [row("new", second, experiment="Pre") for second in range(0, 360, 60)]
+    no_baseline += [row("new", 360, experiment="SON 05")]
+    assert exposure_coverage_ceiling(rows + no_baseline) == (2, 1, 1)
+
     # Prior state is part of both episode and reference strata.
     state_rows = [row("w", second, buzz=0, state="1") for second in range(0, 1500, 60)]
     state_rows += [row("w", 1500, experiment="SON 05", state="1")]
@@ -402,7 +421,8 @@ def main(argv=None):
     primary = score_episodes(rows)
     if args.episodes:
         emit_episodes(primary, sys.stdout)
-    print_analysis("primary", primary, sys.stderr)
+    print_analysis("primary", primary, sys.stderr,
+                   coverage_ceiling=exposure_coverage_ceiling(rows))
     for mode, label in (("recent", "sensitivity: 120-minute reference"),
                         ("state", "sensitivity: prior-state stratum")):
         print_analysis(label, score_episodes(rows, mode=mode), sys.stderr)

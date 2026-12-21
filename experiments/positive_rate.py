@@ -125,6 +125,13 @@ def build_episodes(tags, mode='primary'):
     return sorted(out, key=lambda e: (e.tag, e.start, e.line))
 
 
+def coverage_ceiling(tags, episodes):
+    starts = [e for e in episodes if e.label in EXPOSURES and e.exclusion != 'unobservable_start']
+    supported = {tag for tag, rows in tags.items() if any(r.label == 'Baseline' for r in rows)}
+    possible = sum(e.tag in supported for e in starts)
+    return len(starts), possible, len(starts)-possible
+
+
 def quantile(values, q):
     values = sorted(values)
     position = (len(values)-1)*q
@@ -209,6 +216,8 @@ def run(path, episodes_out=False, log=sys.stderr):
             print(ep.tsv())
     exposure = score(primary, EXPOSURES)
     control = score(primary, CONTROLS)
+    total, possible, zero_baseline = coverage_ceiling(tags, primary)
+    print(f'COVERAGE_CEILING {possible}/{total}; zero-baseline starts={zero_baseline}', file=log)
     report_score('EXPOSURE', exposure, log)
     report_score('CONTROL', control, log)
     print('VERDICT', verdict(exposure, control), file=log)

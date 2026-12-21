@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from positive_rate import Episode, Row, activity, build_episodes, complete, score
+from positive_rate import Episode, Row, activity, build_episodes, complete, coverage_ceiling, score
 
 
 def rows(n, labels=None, buzz=0):
@@ -46,4 +46,7 @@ def case(tag):
                    stratum='0', baseline_n=20, baseline_b=10, observed=0, expected=Fraction(1))
 result = score([case('A'), case('B')], ('MFAS',), bootstrap=False)
 assert result['p'] == .25 and result['O'] == 0 and result['E'] == 2
-print('positive_rate: 16 synthetic boundary assertions passed')
+zero_baseline = [Row(2, 'T', 0, 0, '1', 'MFAS'), Row(3, 'T', 60, 0, '1', 'post MFAS'),
+                 Row(4, 'T', 120, 0, '1', 'MFAS')]
+assert coverage_ceiling({'T': zero_baseline}, build_episodes({'T': zero_baseline})) == (1, 0, 1)
+print('positive_rate: 17 synthetic boundary assertions passed')
