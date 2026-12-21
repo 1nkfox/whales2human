@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## May deadline
+
+[T-558](../theories/failed/may-deadline.md) searches the waveform for
+the May W03 arrivals. Download the original `sw140b_Coda_27.xls` and
+[`sw140b_Coda_27.flac`](https://drive.google.com/file/d/100uy-rz8kU4stwzJn_4RIP_8gvtn1qgp/view)
+from Gubnitsky et al. [S04](../SOURCES.md#s04-may-recordings) into
+`$D/S04` outside the repository. Set `D` to the parent of that folder.
+The script checks [worksheet](inputs.sha256) and [audio](may-audio.sha256)
+hashes and reads the six May rows in [paired-starts.csv](paired-starts.csv).
+Tested on Python 3.12.16 with FFmpeg 7.1.6 on PATH and these packages
+in an isolated environment.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.1
+python3 -I experiments/may_deadline.py "$D" --details
+python3 -I experiments/may_deadline.py "$D" --raw
+```
+
+Expect 84 rows, 464 marks and 29,038,675 samples. For A6/b6 at shift
+0, expect 0 worksheet matches and 2 audio locations, 0 unclipped
+at ±2 ms. The full scan gives 1,337 peaks, no linked chains and
+0 / 0 / 20 triples at ±0.5 / 2 / 5 ms. After grouping peaks expect
+5 viable blocks and 7 partitions. Two partitions in block 53
+match at 5 ms with lags of 11,525 samples, versus none at the
+displaced targets. Times and block indices start at zero. NA means
+the strict ordering already fails. The second command reproduces
+the abandoned detector only (35,230 peaks, 2,957 triples), without
+attempting its unfinished completions. No manual scoring. Original
+W03 track assignments remain unverified.

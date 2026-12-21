@@ -7,7 +7,7 @@ from decimal import Decimal
 from hashlib import file_digest
 from pathlib import Path
 from bisect import bisect_left, bisect_right
-from itertools import product
+from itertools import combinations, product
 
 import numpy as np
 import xlrd
@@ -81,6 +81,10 @@ def locate(times, offsets):
     return origins, errors, nearest
 
 
+def safe(samples):
+    return (samples-1)//2 if samples > 0 else 'NA'
+
+
 def describe(origin, near, offsets, labels, audio):
     print('  origin', origin, 'nearest row.click',
           *['/'.join(labels[t]) for t in near], 'samples', *near)
@@ -92,8 +96,7 @@ def describe(origin, near, offsets, labels, audio):
               bool(min(r) >= 5 and min(a) >= .01 and not any(clip)))
         print('  lag and lead (samples)', lag, lead, 'ms', round(lag/MS, 6),
               round(lead/MS, 6), 'safe errors (samples)',
-              (200*MS-lag-1)//2 if lag < 200*MS else 'NA',
-              (lead-1)//2 if lead > 0 else 'NA')
+              safe(200*MS-lag), safe(lead))
 
 
 def audit(name, offsets, labels, audio):
@@ -120,6 +123,10 @@ def audit(name, offsets, labels, audio):
             print('  width', width, 'locations, unclipped locations, best minimum ratio',
                   len(list(clusters(hits))), len(list(clusters(hits[~clipped]))),
                   round(ratio[valid].max(initial=0.), 3))
+            if name == 'A6/b6' and shift == 0:
+                for group in clusters(hits):
+                    print('  waveform origins (sample, clipping flag)',
+                          [(int(hits[i]), bool(clipped[i])) for i in group])
         if shift == 0:
             for group in groups:
                 i = min(group, key=lambda j: (errors[j].max(), errors[j].sum(), origins[j]))
@@ -129,8 +136,30 @@ def audit(name, offsets, labels, audio):
                     print('  incomplete audio at', origins[i])
 
 
-def independent(audio, center=True):
-    base = float(np.median(audio)) if center else 0
+def raw_peaks(audio):
+    """Reproduce the failed first pass, including its distance prefilter."""
+    from scipy.signal import find_peaks
+    magnitude = abs(audio)
+    # Fast prefilter. Verify exact rules against the original waveform.
+    _, info = find_peaks(magnitude, height=.01, distance=301, plateau_size=True)
+    result = []
+    for i in info['left_edges']:
+        if i < 1200 or i+300 >= len(audio):
+            continue
+        if magnitude[i-300:i+301].argmax() != 300:
+            continue
+        if magnitude[i-120:i+121].max() >= .999:
+            continue
+        sd = audio[i-1200:i-300].std()
+        if sd and magnitude[i] >= 5*sd:
+            result.append(int(i))
+    print('raw peaks', len(result))
+    return result
+
+
+def independent(audio):
+    """Center amplitudes, then scan in overlapping chunks to limit memory."""
+    base = float(np.median(audio))
     result = []
     for start in range(0, len(audio), 1000000):
         left = max(0, start-300)
@@ -183,23 +212,24 @@ def search(ts, name, offsets, details):
     print(name)
     for shift in (0, -40, -20, 20, 40):
         d, h = int(offsets[1])+MS*shift, int(offsets[2])
-        hits = [list(triplets(ts, d, h, tol)) for tol in (30,120,300)]
-        print('  shift', shift, 'triple counts', *map(len,hits))
+        hits = [list(triplets(ts, d, h, tol)) for tol in (30, 120, 300)]
+        print('  shift', shift, 'triple counts', *map(len, hits))
         if name == 'A6/b6':
             pairs = clean = 0
             for x, y, z in hits[1]:
                 if shift == 0 and details:
-                    print('   candidate', x,y,z, 'lag and lead (samples)', y-x,z-y)
+                    print('   candidate', x, y, z, 'lag and lead (samples)', y-x, z-y)
                 for a, b in full(ts, x, y, z):
-                    extra = len(between(ts, x, max(a[-1],b[-1]))) - 10
+                    extra = len(between(ts, x, max(a[-1], b[-1]))) - 10
                     pairs += 1
                     clean += extra == 0
                     if shift == 0 and details:
-                        print('   tracks', a,b,'extra',extra)
-            print('  full pairs and no-extra counts',pairs,clean)
+                        print('   tracks', a, b, 'extra', extra)
+            print('  full pairs and no-extra counts', pairs, clean)
 
 
 def chains(ts):
+    n = 0
     hits = {}
     for name, (_, d, h) in triples():
         hits[name] = list(triplets(ts, int(d), int(h), TOL))
@@ -207,27 +237,76 @@ def chains(ts):
         for y2, p, q in hits['A4/b5']:
             for p2, r, s in hits['b5/A5']:
                 if y == y2 and p == p2 and len({x, y, z, p, q, r, s}) == 7:
+                    n += 1
                     print('chain', x, y, z, p, q, r, s)
                     for a, b, c in hits['A6/b6']:
                         if 0 < a-r <= 960000 and 0 < b-p <= 960000:
                             print('within 16 s', a, b, c)
+    print('linked chains', n)
+
+
+def blocks(ts, audio, labels):
+    mag = abs(audio-np.median(audio))
+    cuts = np.flatnonzero(np.diff(ts) > 10*MS)+1
+    groups = {int(g[mag[g].argmax()]): g.tolist() for g in np.split(ts, cuts)}
+    reduced = list(groups)
+    print('collapsed peaks, blocks', len(reduced), len(reduced)-9)
+    d, h = dict(triples())['A6/b6'][1:]
+    counts = {shift: 0 for shift in (0, -40, -20, 20, 40)}
+
+    viable = set()
+    n = 0
+
+    def split(t):
+        a, b, c, e = np.diff(t)
+        return (200*MS <= a <= 320*MS and 200*MS <= b <= 320*MS
+                and 100*MS <= c <= 200*MS and 100*MS <= e <= 200*MS
+                and 5*(a+b) >= 7*(c+e))
+
+    for i in range(len(reduced)-9):
+        span = reduced[i:i+10]
+        for slots in combinations(range(1, 10), 4):
+            a = [span[0]] + [span[j] for j in slots]
+            if not split(a):
+                continue
+            b = [v for v in span if v not in a]
+            if not split(b):
+                continue
+            lag, lead = b[0]-a[0], a[1]-b[0]
+            viable.add(i)
+            n += 1
+            print('partition', i, a, b, 'lag and lead', lag, lead)
+            for shift in counts:
+                if abs(lag-d-shift*MS) <= 5*MS and abs(a[1]-a[0]-h) <= 5*MS:
+                    counts[shift] += 1
+                    if shift == 0:
+                        print('  peak groups', [groups[j] for j in span])
+                        print('  safe errors in samples', safe(200*MS-lag), safe(lead))
+                        for group in (a, b):
+                            nearest = min((abs(u-v), u, v) for u in group for v in labels)
+                            print('  level range', *np.round([min(mag[group]), max(mag[group])], 6),
+                                  'nearest mark (distance, peak, mark)', nearest)
+    print('viable blocks, partitions', len(viable), n)
+    print('5 ms partitions by displacement', counts)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root', type=Path)
     p.add_argument('--details', action='store_true')
-    p.add_argument('--raw', action='store_true')
+    p.add_argument('--raw', action='store_true',
+                   help='only repeat the abandoned raw peak and triplet counts')
     args = p.parse_args()
     labels, audio = load(args.root)
     if args.raw:
-        ts = independent(audio, False)
+        ts = raw_peaks(audio)
         d, h = dict(triples())['A6/b6'][1:]
         print('raw triplets only', len(list(triplets(ts, int(d), int(h), TOL))))
         return
     for name, offsets in triples():
         audit(name, offsets, labels, audio)
     ts = independent(audio)
+    blocks(ts, audio, labels)
     chains(ts)
     for name, offsets in triples():
         search(ts, name, offsets, args.details)
