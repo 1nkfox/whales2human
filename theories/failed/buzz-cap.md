@@ -155,3 +155,37 @@ A second implementation using rational time and interval assignments
 agreed on all 28 primary tag counts and all six summaries. The exact
 bound never exceeded the known count. This exploratory check does
 not address clock drift, detector error or unlisted buzzes.
+
+## Post hoc check on one Azores tag
+
+**Moving both synthetic clocks together changed the lower bound from
+4/19 to 13/16** even with their separation fixed at 35.2 s. These
+are the smallest and largest fractions over integer shifts of the
+common origin, at +28 s and +53 s. Which bins contain multiple starts
+also changes with the origin.
+
+We added this sensitivity check after seeing the earlier result.
+[Tønnesen et al., S744A](https://github.com/weals-theater/whales2human/blob/f7f3fa6690376b043b9e5a75760b8270ba009753/SOURCES.md#s744a-azores-click-trains)
+provide a separate event list from a single tag, sw17_196a, already
+used in [#744](https://github.com/DenisSergeevitch/whales2human/pull/744).
+Of 27 dives, 26 had listed buzz starts. All 108 starts agreed within
+0.1 microsecond with the first listed click of the corresponding
+train. This is an internal consistency check. We used the supplied
+elapsed times directly across dives, without a time-zone or tag-on
+correction. No second instrument was observed.
+
+| Relative offset at the supplied origin | Known multiple bins | Forced minimum |
+| --- | ---: | ---: |
+| 35.2 s | 17 | 10 |
+| 0 s | 18 | 0 |
+| 10 s | 18 | 7 |
+| 20 s | 18 | 7 |
+| 30 s | 16 | 9 |
+
+At 35.2 s the minimum reached half the known count at 51 of 60
+common origins from 0 through 59 s. These readings reuse the same
+108 starts. A run count from the start field and interval assignment
+from the first clicks agreed throughout. The 10/17 result at zero
+common shift cannot reverse the earlier failure on 28 Norwegian
+records, estimate the true number of multiple bins on 250 or validate
+two physical recorders.

@@ -4270,3 +4270,21 @@ python3 -IB experiments/buzz_cap_inventory.py "$D/buzz.zip" "$D/Manuscript_mtab_
 
 Expect 28 S101B tag IDs also in S148M, zero in S160W and no S160W
 rows for 253a or 255a.
+
+### Post hoc phase check on the Azores tag
+
+Use Tønnesen's [Dryad release](https://doi.org/10.5061/dryad.tqjq2bvwg),
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/), mirrored
+on [Zenodo](https://zenodo.org/records/3981161). This is the same
+[S744A record](https://github.com/weals-theater/whales2human/blob/f7f3fa6690376b043b9e5a75760b8270ba009753/SOURCES.md#s744a-azores-click-trains)
+as in #744. Use the NumPy and SciPy environment above. The script
+checks SHA-256 and imports the two replay methods from this directory.
+
+```sh
+curl -fLsS 'https://zenodo.org/records/3981161/files/sw17_196a_data.mat?download=1' -o "$D/sw17_196a_data.mat"
+python3 -IB experiments/buzz_cap_azores.py "$D/sw17_196a_data.mat"
+```
+
+Expect 108 starts in 26 of 27 dives, 10 forced multiple bins out
+of 17 at 35.2 s, and fractions from 4/19 to 13/16 over 60 shifts
+of the common origin. Both methods must agree on every shift.
