@@ -4,7 +4,8 @@
 swimming steadily at depth, the listener's next tail stroke was late by
 more than half a cycle in **15 of 95 cue cases** (coda ends, not
 animals: 54 of the 95 cases and 12 of the 15 delays come from one tag
-wearer, `sw061b`). At comparable moments with
+wearer, `sw061b`; the 95 cases come from 23 dives and the 15 delays from
+9 dives). At comparable moments with
 no annotated coda it was late in **825 of 12,890** (6.4%). One recording
 date carries the difference. Without it, codas were followed by a late
 stroke in **3 of 41** cases (7.3%) against 6.4%. Dropping that date and
@@ -247,6 +248,26 @@ matched control sets are small and some contain delayed rising
 controls. Both counts agree on the point that matters: the excess
 survives matching on direction and depth, and it sits on `sw061b`.
 
+**Units: tags, episodes and dives.** A dive here is a run of samples at
+10 m or deeper (5 m and 20 m give the same counts); an episode is a run
+of cues on one tag with gaps of at most 600 s. The 95 development cue
+cases come from 9 tags, 26 episodes (31 with 120 s gaps) and 23 dives.
+The 15 delays come from 3 tags, 9 episodes and 9 dives. One `sw061b`
+dive (cues at 15,517–16,220 s) holds 15 cues and 6 delays; no other dive holds
+more than 2. Without `sw061b`: 41 cue cases, 15 episodes, 15 dives, and
+3 delays in 3 dives.
+
+**Dive bootstrap.** Resampling the 100 development dives that hold a
+retained case (cues or controls; 2000 draws, seed 20261221) and
+recomputing the tag-stratified risk difference gives +0.093, 95% +0.008
+to +0.173. Without `sw061b` it gives +0.017, 95% −0.060 to +0.113 (91
+dives). The reviewer reported −0.006 to +0.188 under the earlier rule
+with their own dive definition. This interval treats dives as
+independent although the dives of one tag share one whale and one day.
+The plan's declared uncertainty is the date bootstrap (−0.032 to
++0.141), and the verdict comes from the frozen gates. Neither interval
+changes the verdict.
+
 ## What this cannot show
 
 - **Clock alignment.** Sound times (S19A `TsTo`) and sensor samples were
@@ -263,7 +284,10 @@ survives matching on direction and depth, and it sits on `sw061b`.
   end), not a listener. The 95 development cue cases come from 9 tag
   deployments on 6 dates: `sw061b` 54, `sw090b` 10, `sw090a` 9, `sw114b` 9,
   `sw085a` 4, `sw106a` 3, `sw119b` 3, `sw106b` 2, `sw119a` 1 (earlier
-  version 91, with `sw061b` 51 and `sw119b` 2). We did not
+  version 91, with `sw061b` 51 and `sw119b` 2). In larger units
+  (post hoc): 26 calling episodes and 23 dives; the 15 delays fall in 9
+  episodes and 9 dives, 6 of them in one `sw061b` dive
+  ([units](#post-hoc-diagnostics-after-the-second-review)). We did not
   establish how many distinct animals wore these tags. Cues within one episode share a dive and a social
   context. The date bootstrap and leave-one-date-out scoring treat dates
   as units, but 6 of 6 scored development dates are few. *Earlier
