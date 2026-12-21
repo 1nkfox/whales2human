@@ -311,6 +311,45 @@ def pace(records, scores, details):
         print("equal dates", fmt(m), fmt(m[1:]-m[0]))
 
 
+def challenge(records):
+    """Post hoc. Even a perfect choice between the two actions has a ceiling."""
+    wins, gain, clear, stable = [], [], [], []
+    for rec, seq in records.items():
+        data = [c for c in seq if c.x]
+        for a, b in combinations(data, 2):
+            if a.focal != b.focal:
+                wins.append((a.day, [.5+.5*np.sign((a.focal-b.focal)*(a.x[j]-b.x[j]))
+                                     for j in (0, 1, 4)]))
+        for a, b in pairs(seq):
+            if not a.x[3] and not b.x[3]:
+                clear.append((a.day, (a.focal-b.focal)*(a.x[4]-b.x[4]) > 0))
+        for a, b in pairs([c for c in seq if c.delay_sd is not None]):
+            stable.append(.5+.5*np.sign((a.focal-b.focal)*(b.delay_sd-a.delay_sd)))
+        for b, a, n in triples(seq, Counter()):
+            hold = abs(n.gap-b.gap)
+            step = abs(n.gap-(.75*b.gap+.25*a.gap))
+            gain.append((a.day, rec, a.row, 1000*(hold-step)))
+
+    print("post hoc: stable delay favors focal", sum(stable), "/", len(stable))
+    for day in DAYS:
+        ranks = [v for d, v in wins if d == day]
+        u = [v for d, v in clear if d == day]
+        print(day, "within-file wins peak rms band", np.sum(ranks, axis=0), "/", len(ranks),
+              "unclipped band", sum(u), "/", len(u))
+        g = [s for d, _, _, s in gain if d == day]
+        print(day, "better steps", sum(s > 0 for s in g), "/", len(g),
+              "ceiling ms", fmt([np.maximum(g, 0).mean()]))
+
+    def ceiling(drop):
+        return np.mean([np.mean([max(0, s) for d, rec, _, s in gain if d == day and rec != drop])
+                        for day in DAYS])
+
+    omissions = [(ceiling(rec), rec) for rec in sorted({r for _, r, _, _ in gain})]
+    print("equal-date ceiling", round(ceiling(None), 6), "delete recording",
+          len(omissions), min(omissions), max(omissions))
+    print("largest saving", max(gain, key=lambda case: case[-1]))
+
+
 def fmt(v):
     return " ".join(f"{x:.6f}" for x in v)
 
@@ -336,6 +375,7 @@ def main():
         scores = classify([c for seq in groups.values() for c in seq if c.x], details)
         matched(groups, details)
         pace(groups, scores, details)
+    challenge(records)
 
 
 if __name__ == "__main__":
