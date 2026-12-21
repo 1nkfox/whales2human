@@ -46,3 +46,18 @@ threshold changes or inference from failed clocks. Count shared
 pattern hits on marked turn minutes independently by exhaustively
 checking potential offsets in each bin. Verify marked turn counts
 both ways, including reversed timings and the wider controls.
+
+## One apparent match
+
+The alternative clocks recovered 182a. One marked turn on that
+pair (B row 19661, A row 20867) has a 20-click pattern in a ±5 s
+window, also in reverse. The unmarked case 20874 has a match too.
+No such forward hit for the seven marked turns on 255 and 259.
+For 19661 check every possible diagonal sequence within ±5 s,
+including sign of B minus A on the working clock. Determine the
+longest run with ≤100 ms gaps, between-gap differences ≤2 ms and
+a common ±2 ms residual. Compare actual vs reversed B interval
+patterns for the 20-click windows. Show range of allowable offsets.
+Test distinctiveness using ±2 to ±20 minute shifts in 2-minute steps
+on the receiving clock as in S300T. Check the original 2017 start
+annotation. No attribution without waveform, path, coverage and drift.
