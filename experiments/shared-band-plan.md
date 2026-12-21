@@ -54,3 +54,17 @@ by the most abrupt adjacent step in the specific 50 ppm folded-lag
 witness after allowing 30 m per event. This describes one witness
 only. No maximum speed imposed or inferred. All checks retrospective
 on the same two deployments.
+
+## Does splitting at UTC hour boundaries hide a single episode?
+
+Only deleting 74 and 75 jointly among 3655 pairs let the width
+fall below 1 km. These runs are consecutive but in different
+UTC hours. Their spacing has not been checked here. Keep all
+earlier scores. On the same 86 runs at 50 ppm, move an exclusion
+window of exactly 3600 A seconds to start at each run in turn.
+Use half-open intervals. Report the smallest remaining width,
+which window achieves it and the time between 74 and 75. Expect
+at least one omission to break 1000 m, otherwise reject that
+prediction. A window starting between events cannot remove more
+than the window starting at the next event. This is a worst-case
+check on spent data, not another encounter.
