@@ -4255,3 +4255,16 @@ python3 -I bahamas.py "$HOME/whales2human-inputs/monaco"
 ```
 
 Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, and a rank score of -0.185. No step needs a manual decision.
+
+## Side by side
+
+[Side by side](../discoveries/side-by-side.md) uses the tracks made for the [shared course](#shared-course).
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+python3 formation.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+python3 figures.py ranks formation-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+```
+
+Expect 778 pair-minutes on 26 station-days, a score of -0.504 (-0.614 to -0.272) and random courses at -0.014, sd 0.137. [Every station-day](adeon/formation-days.csv).
