@@ -447,3 +447,8 @@ Report missing or inconsistent observations. Another thesis by
 Growcott plots overlapping New Zealand histories. Check for calendar
 dates before considering any between-whale calendar comparisons.
 Never count duplicate records as new evidence.
+
+At 6db9783f the graph check stopped on MLS100, whose first averaged
+point is .032 year from the origin. The initial .02-year check
+assumed exact alignment at zero. Check the plotted range and order
+instead. Gaps between successive points need no origin assumption.

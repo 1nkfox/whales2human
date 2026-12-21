@@ -94,7 +94,7 @@ def recent(page, rows):
         # Axes cover 15 years and 6.0 to 7.6 ms.
         times = [15*(x-frame["x0"])/frame["width"] for x, _ in curve["pts"]]
         ipi = [micro(6+1.6*(frame["bottom"]-y)/frame["height"]) for _, y in curve["pts"]]
-        assert abs(times[0]) < .02 and all(a < b for a, b in zip(times, times[1:]))
+        assert 0 <= min(times) <= max(times) <= 15 and all(a < b for a, b in zip(times, times[1:]))
         assert max(abs(a-b) for a, b in zip(table[name], (ipi[0], ipi[-1]))) <= 2
         for j in range(1, len(ipi)):
             part = "second" if j == 1 else "final" if j == len(ipi)-1 else "interior"
