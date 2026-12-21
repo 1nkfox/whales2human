@@ -38,60 +38,51 @@ implies W > 4b.
 
 ### A comparison function
 
-Let Φ be the standard normal CDF and Q = 1 − Φ(x). Use the
-normal Stein equation for the upper tail. Here are the details
-so no approximation constant is needed.
+Use a shifted solution of the normal Stein equation at zero. Define
 
-    I(w) = ∫₀^∞ exp(wt − t²/2) dt = √(2π) exp(w²/2) Φ(w)
-    f(w) = −Q I(w)          if w ≤ x
-           −Φ(x) I(−w)     if w > x
-    g(w) = w f(w)
+    f(w) = −½ ∫₀^∞ exp(−|w|t − t²/2) dt,      g(w) = w f(w).
 
-The pieces agree at x. The function f is absolutely continuous on
-every finite interval. Integration by parts gives I′(w) = 1 + w I(w)
-and hence, away from x,
+The function f is absolutely continuous on every finite interval.
+For w ≠ 0 integration by parts gives
 
-    f′(w) = g(w) + 1{w > x} − Q.
+    f′(w) = g(w) + 1{w > 0} − ½.
 
-Also g is decreasing and 2-Lipschitz. In fact on the left
-g′(w) = −Q I″(w) and on the right g′(w) = −Φ(x) I″(−w).
-The second derivative of I is positive and increasing by its integral.
-On the right the magnitude is at most I″(0) = √(π/2). On the left
-use Q I(x) = Φ(x) I(−x) ≤ Φ(x) √(π/2) to get
+Also g is 2/3-Lipschitz. By parts again
 
-    Q I″(x) = (1 + x²) Q I(x) + x Q
-            ≤ (1 + x²) √(π/2) Φ(x) + x Q < 2,
+    g′(w) = −½ ∫₀^∞ t² exp(−|w|t − t²/2) dt,
 
-a weighted average of two numbers below 2 since 0 < x < 3/4.
+including its continuous extension at zero. Its magnitude is at
+most √(π/8) < 2/3.
 
 ### An independent replacement
 
-Independence and centering give E[Xᵢ f(Wᵢ)] = 0, so
+Independence and centering give E[Xᵢ f(Wᵢ − x)] = 0. Hence
 
-    E[g(W)] = Σ E[Xᵢ² ∫₀¹ f′(Wᵢ + tXᵢ) dt].
+    E[g(W − x)] + x E[f(W − x)]
+        = E[W f(W − x)]
+        = Σ E[Xᵢ² ∫₀¹ f′(Wᵢ + tXᵢ − x) dt].
 
 For each i take an independent copy Xᵢ* and write W* = Wᵢ + Xᵢ*.
 This has the law of W and is independent of Xᵢ. The integration
-point is within b of W* since tXᵢ and Xᵢ* belong to the same
-interval [−a,c] with a,c ≥ 0 and a + c ≤ b. Thus the integrand
-is at least
+point is within b of W* − x since tXᵢ and Xᵢ* belong to the same
+interval for 0 ≤ t ≤ 1. Thus the integrand is at least
 
-    g(W*) − 2 max(0,tXᵢ − Xᵢ*) + 1{W* > x + b} − Q
+    g(W* − x) − (2/3)b + 1{W* > x + b} − ½
 
 almost everywhere whenever Xᵢ ≠ 0. Zero increments contribute zero.
-The one-sided error uses monotonicity of g. Crucially,
+Multiplying by Xᵢ², averaging and summing cancels the g terms and gives
 
-    max(0,tXᵢ − Xᵢ*) ≤ t(c − Xᵢ*) + (1 − t)a.
+    P(W > x + b) ≤ ½ + (2/3)b + x E[f(W − x)].
 
-The right side is nonnegative and dominates the difference.
-Its integral averaged over the copy, conditional on Xᵢ, is
-(c + a)/2 ≤ b/2. After multiplying by Xᵢ² and summing we have
+Since E|W − x| ≤ √(1 + x²) ≤ 5/4, integrate only up to one and
+use Jensen's inequality on the exponential, then t² ≤ t, to get
 
-    E[g(W)] ≥ E[g(W)] − b + P(W > x + b) − Q.
+    −E[f(W − x)] ≥ ½ ∫₀¹ exp(−7t/4) dt
+                 = (2/7)(1 − exp(−7/4)) > 2/9.
 
-Finally Φ(x) − 1/2 ≥ x(1 − x²/6)/√(2π) > x/3 = b, by integrating
-exp(−t²/2) ≥ 1 − t²/2 up to x < 3/4. Therefore
-P(W > x + b) ≤ Q + b < 1/2. This completes the proof.
+The strict inequality follows already from the cubic expansion of
+exp(7/4) with positive remainder. As x = 3b, this gives
+P(W > x + b) < 1/2. No continuity assumption on the data was needed.
 
 ## Limits and sharpness
 
