@@ -159,3 +159,54 @@ byte-identical. The method check still fails only on a "one voice" reading
 of 091a–091b, which is now harder to obtain. The second implementation does
 not run the bootstrap; where the old rule 3 would hold it prints the
 inconclusive label and defers to `pair_voice.py`.
+
+## Neighbour control after #768 (2026-12-21, before running it)
+
+Added after all verdicts and the per-link `--details` lines were known, so
+this control is post hoc. Its rule is fixed here before its numbers were
+computed. Open [#768](https://github.com/DenisSergeevitch/whales2human/pull/768)
+found that a second receiver's pulse decision is preserved almost as often
+when the coda is replaced by another linked coda from the same excerpts
+(120/139 against 117.43). If that holds here, agreement with the credited
+wearer may show which whale dominated a stretch of time, not who made each
+credited coda.
+
+- **Substitution.** For every valid link of 090a–090b and 091a–091b, keep its
+  credit and the same-day signatures, and replace its link IPI by the link
+  IPI of each other valid directed link of the same pair in the same T-297
+  bout (gaps ≤ 120 s), one at a time. Its substituted agreement is the share
+  of those substitutes that lie nearer the credited wearer (ties at the
+  midpoint count as disagreement). This equals the mean over all nonzero
+  rotations in time order within the bout, as in #768. A link alone in its
+  bout cannot be substituted and is listed.
+- **Statistics.** Actual agreement count A and expected substituted count S
+  on the substitutable links, gain (A − S)/n in percentage points, per credit
+  and pooled. Within-bout permutation: shuffle link IPIs within bouts with
+  credits fixed, 20,000 draws, `random.Random(0)`, one-sided p for a pooled
+  agreement count ≥ A. Also the share of those draws in which both
+  agreements are ≥ 2/3 and Δ·sign(E) ≥ |E|/2 (the frozen two-voice
+  conditions other than p).
+- **Informative links.** Links whose bout holds at least one valid link of
+  the other credit. Only these can separate the credited coda from the
+  credit that dominates its bout.
+- **Decision per pair.**
+  1. Fewer than 10 informative links, or fewer than 3 of either credit:
+     **bout-level only**. The day's agreement shows which wearer's IPI
+     dominated each bout, not that each credited coda carries it.
+  2. Otherwise, gain on informative links ≥ 20 points and permutation
+     p ≤ 0.01: **coda-specific**.
+  3. Otherwise, gain on informative links < 5 points: **bout-level only**.
+  4. Otherwise: **weak coda-specific evidence**.
+- **Reported, not deciding.** Adjacent links only (previous and next valid
+  link in the bout); same REC pair on both tags instead of the bout; near
+  views only (each substitute's view on the tested link's credited tag);
+  views beyond ±25% of the signatures' mean dropped; and the pool widened by
+  T-297's links credited to neither wearer (third voices) within the bout's
+  time span. 119a–119b is reported descriptively (no frozen contrast).
+- **Known before freezing.** Bout structure from T-297 and the review round:
+  on 31 March FORK's credits sit in one pure bout plus one coda in the only
+  mixed bout (one FORK and three PINCHY links). Rule 1 will therefore apply
+  to 31 March whatever the IPIs show. On 1 April both bouts are mixed.
+- The default output and `--checks` stay byte-identical. The control runs
+  in a separate script, `pair_voice_neighbours.py`, and is recounted
+  separately from the `--details` and `--checks` lines.
