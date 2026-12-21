@@ -4267,7 +4267,13 @@ events, O, E_own) shown on the result page. The dominant tag sw061b holds
 
 The sensitivity lines are: window (0.25, 2] HR 0.6788 (O 105, E_own
 137.5781); without sw061b HR 0.7219 on 581 events; without the
-own-activity covariate HR 0.7922.
+own-activity covariate HR 0.7922. Post hoc, after review (same intervals, risk
+sets limited to the same tag and the same 30 s activity cluster):
+`POST HOC same-cluster risk sets: events 959, with a competitor 904, with a cue
+contrast 548; O 135, E_own 160.258383; beta -0.302398, HR 0.739044; held-out
+gain -0.00118969 nats/event, positive on 7 of 12 scored dates`, with 2015-03-02
+at −0.013207. The checker prints the same line (`gain -0.00118969 positive
+7/12`).
 
 The checker prints the same counts, coefficients, gains, jackknife and
 rotation statistics to 6 decimals (mean rotated beta 0.074323). It

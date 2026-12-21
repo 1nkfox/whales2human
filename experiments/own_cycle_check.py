@@ -257,7 +257,7 @@ def build(rows, tagdate, D):
                 continue
             reasons["retained"] += 1
             intervals.append(dict(tag=tag, date=td.date, line=W.line, E=E, fu=fend - E,
-                                  event=(kind == "event"), tline=(Wn.line if Wn else None),
+                                  event=(kind == "event"), cl=W.cluster, tline=(Wn.line if Wn else None),
                                   tstart=(Wn.s if Wn else None)))
     return intervals, reasons, tags
 
@@ -283,12 +283,14 @@ def other_ends_rot(td, offsets):
     return ends
 
 
-def make_data(intervals, tags, oends, D, cue_lo=0, keep=None):
+def make_data(intervals, tags, oends, D, cue_lo=0, keep=None, local=False):
     """Per event: (stratum, date, x_event, [(x, count)], z_event_risk_mean).
 
     keep: tuple of covariate names out of ('z','a','w').  Returns list of events, each with
     full raw (z, n, m) vectors; model matrices are formed later.
-    cue window (t-2, t-cue_lo]."""
+    cue window (t-2, t-cue_lo].
+    local (post hoc, after review): risk sets keep only intervals of the same
+    tag and the same activity cluster; covariates and strata are unchanged."""
     S2, S60 = 2 * D, 60 * D
     lo_cue = cue_lo
     bystr = collections.defaultdict(list)
@@ -308,7 +310,7 @@ def make_data(intervals, tags, oends, D, cue_lo=0, keep=None):
             cnt = collections.Counter()
             xi = None
             for j in ivs:
-                if j["fu"] < ei:
+                if j["fu"] < ei or (local and j["cl"] != iv["cl"]):
                     continue
                 t = j["E"] + ei
                 z = 1 if br(oe, t - lo_cue) - br(oe, t - S2) > 0 else 0
@@ -575,6 +577,19 @@ def main():
     r3 = analyse(events, ("z", "a"), ("a",))
     print("  (z, a) without w: beta_cue %s HR %s beta_a %s gain vs (a) %s" % (
         fmt(r3["beta"][0]), fmt(math.exp(r3["beta"][0])), fmt(r3["beta"][1]), fmt(r3["gain"])))
+
+    evl = make_data(intervals, tags, oobs, D, local=True)
+    rl = analyse(evl)
+    ol, el = O_Eown(evl)
+    scl = [g for n, g in rl["per"].values() if n >= 10]
+    print("  POST HOC same-cluster risk sets: events %d competitor %d cue-contrast %d "
+          "O %d E_own %s beta_cue %s HR %s gain %.8f positive %d/%d scored dates" % (
+              len(evl), sum(1 for e in evl if sum(c for _, c in e[3]) > 1),
+              sum(1 for e in evl if len({k[0] for k, _ in e[3]}) > 1), ol, fmt(el),
+              fmt(rl["beta"][0]), fmt(math.exp(rl["beta"][0])), rl["gain"],
+              sum(1 for g in scl if g > 0), len(scl)))
+    for d, (n, g) in sorted(rl["per"].items()):
+        print("    date %s events %d gain %s" % (d, n, fmt(g)))
 
     print("== interpretation notes")
     for i, n in enumerate(NOTES, 1):

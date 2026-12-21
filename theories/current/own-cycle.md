@@ -21,6 +21,14 @@ alone cannot show who adjusts: another whale could equally time its codas to end
 wearer is about to stay quiet. The gain as a forecast is tiny: **+0.0014 nats per start**
 on held-out dates, positive on 7 of 12 scored dates.
 
+**After review (post hoc):** the shortage persists, but the forecast gain depends on how local
+the comparison is. When each start is compared only with intervals from the **same activity
+cluster** on the same tag, the hazard ratio is 0.74, and the held-out gain turns **negative
+(−0.0012 nats per start)**. It is −0.013 on the dominant date 2015-03-02, and 7 of 12 scored
+dates stay positive. The frozen verdict below is unchanged. The positive forecast value it
+records does not survive this more local comparison
+([details](#post-hoc-control-after-review-same-cluster-risk-sets)).
+
 @Takexito · [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) ·
 [plan, frozen before scoring](../../experiments/own-cycle-plan.md) ·
 [scorer](../../experiments/own_cycle.py) · [independent checker](../../experiments/own_cycle_check.py) ·
@@ -117,6 +125,34 @@ rule), with the same 959 starts and 135 cue starts. E_own is 157.46, HR 0.782 (j
 0.634–0.963), rotation p 0.002, held-out gain +0.001431. Without 2015-03-02 the HR is 0.723.
 The verdict is still **supported**. The frozen numbers above are unchanged.
 
+## Post hoc control after review: same-cluster risk sets
+
+Suggested by @vezmenov in review of #465 (not in the frozen plan, so not used for the
+verdict). The frozen risk set for a start holds every interval on the same tag that is still
+followed at the same elapsed time, which can include intervals from activity clusters many
+minutes or hours away. This control keeps the same 996 intervals, clocks, covariates, λ = 1
+and leave-one-date-out folds. Only the risk sets change: for each start, the comparison
+intervals must come from the same tag **and the same 30 s activity cluster** and still be
+followed at that elapsed time. The 60 s covariate lookups stay as defined on the tag.
+
+Of the 959 starts, 904 have at least one competitor and 548 have a cue contrast (some
+interval in the set differs from the others in z). O is 135 against E_own 160.26 (0.84×), and the
+fitted hazard ratio is **0.739** (frozen 0.781). The held-out gain is **−0.00119 nats per
+start** (frozen +0.00144), positive on 7 of 12 scored dates. The 378 starts of 2015-03-02 give
+−0.0132. The mean over the other 581 held-out starts is +0.0066, but that is the same folds
+summed differently, not a refit without that date.
+
+| Risk set | O | E_own | Hazard ratio | Held-out gain (nats/start) | Scored dates > 0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Frozen: same tag | 135 | 157.54 | 0.781 | +0.00144 | 7 of 12 |
+| Post hoc: same tag and cluster | 135 | 160.26 | 0.739 | −0.00119 | 7 of 12 |
+
+Reading: within the wearer's own cycle, the shortage after another coda's end does not depend
+on how local the comparison is. The small positive forecast gain does: smaller, local risk sets
+pose a different prediction task, and there the cue does not help on held-out dates overall.
+Rotation p and the jackknife were not recomputed for this control. Both scripts print it
+(`POST HOC same-cluster risk sets`) and agree to every printed digit.
+
 ## Limits
 
 - **Reused recordings.** These tags have been studied many times, including by #104 and
@@ -131,7 +167,8 @@ The verdict is still **supported**. The frozen numbers above are unchanged.
 - **Source of the cue.** An "other-voice end" is an annotated non-wearer coda on the
   wearer's tag. The wearer need not have heard that coda as marked.
 - **Small forecast value.** The cue reorders risk within the wearer's own cycle by only
-  0.0014 nats per start, and the dominant date gains nothing (−0.00005).
+  0.0014 nats per start, and the dominant date gains nothing (−0.00005). With same-cluster
+  risk sets (post hoc) the gain is negative (−0.0012), so we do not claim forecast value.
 
 ## Next test
 

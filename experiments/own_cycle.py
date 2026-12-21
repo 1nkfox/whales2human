@@ -215,7 +215,7 @@ def build(rows, tdate, flagged=None, censor_flags=False):
             else:
                 why["retained"] += 1
                 ivs.append(dict(tag=tag, date=tdate[tag], line=W["line"], E=E,
-                                L=stop - E, event=event,
+                                L=stop - E, event=event, cl=cl_of[W["line"]],
                                 target=nxt["line"] if event else None))
     return ivs, why, ctx
 
@@ -244,11 +244,14 @@ def covariates(t, oth, own, cue=CUE, lo_cue=0):
     return z, a, w
 
 
-def risk_sets(ivs):
-    """For each event: (event index, [indices at risk], elapsed)."""
+def risk_sets(ivs, local=False):
+    """For each event: (event index, [indices at risk], elapsed).
+
+    local (post hoc sensitivity after review, not in the plan): the risk set
+    keeps only intervals of the same tag AND the same 30 s activity cluster."""
     by_tag = defaultdict(list)
     for i, v in enumerate(ivs):
-        by_tag[v["tag"]].append(i)
+        by_tag[(v["tag"], v["cl"]) if local else v["tag"]].append(i)
     out = []
     for tag in sorted(by_tag):
         idx = by_tag[tag]
@@ -504,6 +507,21 @@ def analyse(rows, R=ROTATIONS, out=print, cases=None, censor_flags=False):
         f"O {observed(Dn)}, E_own {e_own(Dn):.4f}")
     b = fit(D, (0, 1))
     out(f"without own-activity covariate: beta {b[0]:.6f}, HR {math.exp(b[0]):.4f}")
+    # POST HOC (after review of #465): same intervals, covariates, lambda and
+    # folds; risk sets restricted to the same tag and same activity cluster.
+    rsl = risk_sets(ivs, local=True)
+    Dl = design(ivs, rsl, oth, own)
+    n_comp = sum(1 for _, X, _ in Dl if len(X) > 1)
+    n_contrast = sum(1 for _, X, _ in Dl if len({x[0] for x in X}) > 1)
+    bl = fit(Dl, FULL)
+    gl, perl = heldout(Dl)
+    scl = [g for n, g in perl.values() if n >= 10]
+    out(f"POST HOC same-cluster risk sets: events {len(Dl)}, with a competitor {n_comp}, "
+        f"with a cue contrast {n_contrast}; O {observed(Dl)}, E_own {e_own(Dl):.6f}; "
+        f"beta {bl[0]:.6f}, HR {math.exp(bl[0]):.6f}; held-out gain {gl:.8f} nats/event, "
+        f"positive on {sum(1 for g in scl if g > 0)} of {len(scl)} scored dates")
+    for d, (n, g) in perl.items():
+        out(f"   {d}: events {n}, gain {g:.6f}{'' if n >= 10 else ' (not scored)'}")
     if cases:
         with open(cases, "w") as f:
             f.write("tag\tdate\tline\tE_s\tfollowup_s\tevent\ttarget\tcue_at_event\n")
@@ -610,6 +628,11 @@ def self_test():
     iv3, w3, _ = build(rows3, tag_dates(rows3))
     v = [x for x in iv3 if x["line"] == 2][0]
     assert not v["event"] and v["E"] + v["L"] == rows3[2]["last"], v
+    # post hoc local risk sets: only the same tag and the same activity cluster
+    ivl = [dict(tag="A", cl=0, L=5, event=True), dict(tag="A", cl=0, L=9, event=False),
+           dict(tag="A", cl=1, L=7, event=True), dict(tag="B", cl=0, L=8, event=True)]
+    assert [R for _, R, _ in risk_sets(ivl)] == [[0, 1, 2], [1, 2], [3]]
+    assert [R for _, R, _ in risk_sets(ivl, local=True)] == [[0, 1], [2], [3]]
     # Newton fit vs grid optimum
     Dx = [("d", [(1, 0.0, 0.0), (0, 0.5, 0.0), (0, 0.0, 0.3)], 1),
           ("d", [(0, 0.2, 0.0), (1, 0.0, 0.1)], 0),
