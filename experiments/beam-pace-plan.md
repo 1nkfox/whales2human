@@ -82,3 +82,45 @@ returns. No inference of silence. Score absolute error in ms.
   Failure with support retires the rule. Insufficient coverage
   leaves it inconclusive. Show the largest group's influence,
   an independent recount, native checks and all failed attempts.
+
+## Detector commitment
+
+In the first 300 s at Bleik, 1,873 first-channel peaks at 4×
+the previous second's RMS median, with 15 ms suppression and
+2.5–18 kHz filtering. At ≥.65 absolute correlation, .10 lead and
+3× on the second sensor, 216 passed. 171 were at lag zero,
+191 with negative correlation. Trying 4–16 and 1–8 kHz gave
+181 and 269, both dominated by zero lag too. A .60 cutoff
+and .05 margin in the original band gave 434 of which 262
+were at zero. These could be interference. Use .65 and .10,
+excluding exact zero lag for this recorder. Keep both signs,
+requiring consistent polarity for each train. Use ±150 samples,
+a 52-sample reference and at most five samples drift per
+click. No claim of calibrated spacing. Process in 60 s units
+with a 1 s pad either side if available. Ignore the first
+second per recording or split for level calibration.
+
+Use the reviewed #421 detector for BOMBYX (5×, 3×, positive
+.65, .10 margin, ±66 samples, 60-sample reference). Search
+all lags, including the single-whale example, without fixing
+centers. Calibrate using seconds 0–20. Score from second 20.
+For CCES use #415's causal bandpass after conversion to 96 kHz,
+previous quarter second as reference, 18× and 10× in power,
+.78 absolute correlation, .05 margin, half-pulse witness, 16
+sample tracking and 9.1 m limit. In every set take 20 ms
+refractory time in the same lag gate. Require a minimum
+cross-path separation of 3 tracking radii at every pairing.
+Never merge competing histories. Each cross-path pulse pair
+must be ≥30 ms apart, with the additional fixed and moving
+copy vetoes of #415. Exclude clipped waveform windows from
+histories. Report clipped returns among unresolved cases.
+The last 1.55 s cannot supply B anchors. Exclude returns
+already underway at issue and require unambiguous continuity
+of lag and correlation sign to score. Compare to the same
+cases before requiring distinct autocorrelation peaks, keeping
+the most recent timing-qualified A fixed. Use Gaussian
+smoothing σ=26 µs for autocorrelations, .4 ms RMS centered
+on each arrival (19 samples on CCES as in #415), dB relative
+to full scale. Check relative lags at native rate with a
+zero-phase 6–18 kHz filter, tolerance 25 µs. No threshold
+selected on a forecast.
