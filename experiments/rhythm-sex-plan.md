@@ -142,3 +142,31 @@ five-sample medians ending 1 s before A (floor to 10 Hz) from
 [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture). This
 secondary comparison has no bearing on the primary verdict. No spent
 launch dates or additional fitting of the sex rule.
+
+## After tags, before explanatory checks
+
+[Tag freeze](https://github.com/Waland2/whales2human/commit/332a80b5f5bc385f4afa0d36fbc08d61f91600c7).
+The rule lost on all five scoring dates. On 143 forecasts 16.812438
+vs H 13.228665 ms. On 43 with movement analogues, 21.321309 vs
+23.853998 but always updating gave 17.556063. The ordinary rotation
+tail was only 20/10000 on tags. Check why this and the loss can coexist.
+These are post hoc diagnostics on the same dates.
+
+* Restrict shifts to the same recording and local role, then also the
+  same side of 180 ms for each of A's first two gaps (pace cutoff
+  from [T-82](../theories/failed/later-repertoire.md)). Count movable
+  trials. Also replace A's actual third gap with the 2005 median
+  conditional on its first two in both the vote and the copy. Check
+  the original H on the identical 43 cases. No new selection rule.
+* Drop any B sharing both of its first gaps within 2 ms with an
+  alternate tag wearer that date, regardless of length. Screen possible
+  echoes by dropping A and B with both opening gaps matching within
+  2 ms. Check cases with any other mark near B4 across REC boundaries.
+* Separate marker ranking from calibration. Report the best U accuracy
+  over every cutoff along the fitted direction, in hindsight. Compare
+  U within recording and by broad stage. Check the two repeat females
+  in historical and tagged observations (Fork and Pinchy) and whether
+  the same rhythm label dominates across dates. Verify the numerical
+  bound for arbitrary decisions to copy against the baseline. A useful
+  future sample needs more than two dates and multiple young whales
+  of both sexes with independent localizations.
