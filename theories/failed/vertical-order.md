@@ -131,3 +131,12 @@ All analyses use one date. The next test needs verified channel mapping,
 timing calibration and independent direct-path assignments before testing
 [shared rhythm](../current/shared-rhythm.md) or an arrival reversal
 like [F01](rapid-invitation.md).
+
+*Later evidence, 2026-12-21 ([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)).*
+On the same 30 files, [array identity](../current/array-identity.md#relation-to-the-earlier-array-test)
+found two interleaved sources whose lags agree within 1 ms on channels
+1 and 5 but differ by 10.20 ms on channel 4. A straight array cannot
+produce that for distant sources, and constant clock offsets cancel in
+the comparison, so hydrophones that were not collinear are a candidate
+explanation for the impossible spans above.
+The counts and the verdict on this page are unchanged.

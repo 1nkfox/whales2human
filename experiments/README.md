@@ -4272,8 +4272,24 @@ IPIs agree within 0.1 ms, then prints pooled IPIs (for example
 `dev-80` 2.428 ms, `dev-81` 2.985 ms) and permutation p values per
 pair. R2: 2,259 and 2,419 quality clicks, 28 and 36 sources, 50 and 36
 eligible pairs, 4 and 1 meeting the frozen rule (all involving a source
-read at 1.59–1.72 ms). For the R2 recount, keep only the sources of
-interest in a copy of `clicks-r2.csv` and list the pairs in the matching
-`-pairs.csv` (columns `a,b,overlap,echo,kind`). Click locators in
-`--details` and dumps are file number and 96 kHz sample index of the
-channel-3 peak. No manual steps.
+read at 1.59–1.72 ms). The recount of the decisive R2 sources keeps
+their clicks and lists the nine pairs in the matching `-pairs.csv`
+(the source labels are those the R2 run prints):
+
+```sh
+awk -F, 'NR == 1 || $1 ~ /^(dev-(61|63|68|72)|eval-(0|7|10|17|59|64))$/' \
+  "$O/clicks-r2.csv" > "$O/clicks-r2dec.csv"
+printf '%s\n' a,b,overlap,echo,kind dev-61,dev-63,0,0,decisive dev-61,dev-72,0,0,decisive \
+  dev-63,dev-68,0,0,decisive dev-68,dev-72,0,0,decisive eval-59,eval-64,0,0,decisive \
+  eval-0,eval-7,0,0,decisive eval-0,eval-17,0,0,decisive eval-10,eval-17,0,0,decisive \
+  eval-7,eval-10,0,0,decisive > "$O/clicks-r2dec-pairs.csv"
+"$P" -I experiments/array_identity_check.py "$D" "$O/clicks-r2dec.csv" --all
+```
+
+Expect 1,112 clicks in ten sources, pooled IPIs `eval-0` 2.872, `eval-7`
+2.403, `eval-10` 2.885 and `eval-17` 2.384 ms, and permutation p 0.0010
+within 10 s bins for the four evaluation pairs `eval-0/7`, `0/17`,
+`10/17` and `7/10`. The choice of these sources was made after the
+evaluation score. Click locators in `--details` and dumps are file
+number and 96 kHz sample index of the channel-3 peak. No other manual
+steps.
