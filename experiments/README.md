@@ -4237,7 +4237,8 @@ Counts the vocal listener opportunities the S01 annotations contain, before any 
 ```sh
 D="$HOME/whales2human-inputs"
 python3 -I experiments/listener_ceiling.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/listener_ceiling_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Expect **3,463** cue-listener pairs on the seven development dates at m = 2, H = 10 s, from **2,018** distinct cue codas; a pooled MDRR of **1.13×**; one recording supplying **51%** of all pairs; and, at the recording-date unit, **7 of 7** dates required to reach p < 0.05. See the [argument](listener-ceiling.md) and the [frozen plan](listener-ceiling-plan.md).
+The second command was written after review: it finds **14 pairs** of recordings that are two views of one exchange and recounts **3,242 to 3,300** pairs with one view each, pooled MDRR still **1.13×**. From the first, expect **3,463** cue-listener pairs on the seven development dates at m = 2, H = 10 s, from **2,018** distinct cue codas; a pooled MDRR of **1.13×**; one recording supplying **51%** of all pairs; and, at the recording-date unit, **7 of 7** dates required to reach p < 0.05. See the [argument](listener-ceiling.md) and the [frozen plan](listener-ceiling-plan.md).
 
