@@ -114,3 +114,38 @@ allowance at each inner edge, the two side bands have half-width
 Report all links locally and require all matched views of a target
 to support a central hit for credit. Compare ±120 s separately.
 Check again with all dates of a region given equal weight.
+
+## After Dominica only · dcd5307a
+
+The cue saved .00005334 nats (three of six dates). B history
+lost .43496564 versus .39156402 for the constant. On sw18_140
+the 30 s B counts reached 368 compared with at most 82 elsewhere.
+The most confident wrong B predictions cost more than nine nats.
+#429 warns that some tags include rapid buzzes and some do not.
+Three of eight directed links had a central mark. Two pairs of
+empty gaps were each counted in both directions. Keep the original
+scores. Add three checks before opening the transfer panel.
+
+1. Replace both counts by occupied seconds in the last 30 s, bins
+   right closed at last B. Keep every other setting and repeat the
+   primary models. Then add to B a fixed history feature, log of
+   (1 + earlier doubles) / (5 + other earlier long gaps). Use only
+   finished, once-per-B gaps following the regular histories that
+   met the delay criterion, regardless of A. No fitting on test dates.
+   This could learn each stream's omission rate. Test each addition
+   against the previous B forecast. Require at least .001 nat
+   improvement in each panel, positive after leaving out any transfer
+   date, and beat the constant for the combined alternative. Test A
+   against this stronger specification with the original guardrails.
+   These are secondary comparisons. No threshold changes.
+2. For S429C transfer beyond #429, check within-tag elapsed time
+   and depth against S101B (Data Sheet 1 at the ledger hash).
+   Compare mean depth during published buzz intervals to average
+   listed depth inside them, using intervals also occupied on
+   ±60 s shifts. Report absolute median differences and gaps by
+   device. Also test swapping devices within date at aligned times
+   wherever possible. These are corroborating products from the
+   same deployments. They cannot certify synchronization.
+3. Preserve directed counts but collapse reciprocal empty-gap links
+   by their endpoints for the measurement interpretation. Report
+   dates independently. A double gap can be recorded on both sides.
