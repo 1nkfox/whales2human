@@ -11,8 +11,15 @@ first choices right. A second window had only three usable links.
 
 [Earlier work](sensor-shape.md) found that the same click could look
 very different on two tags. A stable recording filter could leave a
-shared spectral change within the series. Alternatively angle, echo,
-clipping or overlap could change which pulse each device captures.
+shared spectral change within the series. [T-215](spectral-change.md#can-two-tags-match-the-same-event)
+already tested that idea on these recordings. Changes between clicks
+one, two and three favored the timing links over a swap in three of
+four role-selected pairs. Without roles, both the original and reversed
+order won six of ten. Here we compare a fifth click against the opening
+mean, rank all candidates in a window without roles and withhold both
+endings from linkage. In either test, angle, echoes, clipping or
+overlap could change which pulse each device captures.
+
 [#513](https://github.com/DenisSergeevitch/whales2human/pull/513)
 checked **timing** in the S01 tables. Here we test a different cue on
 [S04 audio and worksheets](../../SOURCES.md#s04-may-recordings) from
