@@ -78,3 +78,27 @@ in the chronologically ordered list of full unmasked hours
 within each deployment, including zero and wrapping across
 gaps. Time reversal uses a separate fit. Report the first slow
 onset in each shared hour and any overlap as separate checks.
+
+## After scoring the hourly rule
+
+The rule cleared its numerical gates. Three breaks in four
+warnings, .566594 to .463027, rotation tail .002. But all
+three had B ending before A. None of five joint hours had any
+positive intersection. Backward scoring also gained .047770.
+There are zero instances of the proposed order with active B.
+
+Post hoc, reconstitute the hours independently from the interval
+lists, cross-check the 266 marks against the separately published
+AllDetections_wGPS.csv and report the gap between signals. Test
+how much of the gain survives giving the baseline an indicator
+of regular activity in the last five minutes of H, and separately
+in minutes 50–55. Truncate intervals at issue before constructing
+this indicator. No use of exact end times of ongoing intervals.
+Use the same Laplace smoothing, allowing an empty training cell
+to give .5. For each of the four warned drifters move the single
+warning to each eligible regular hour on that drifter in turn.
+Compute the exact fraction of joint placements with at least as
+much total gain for each baseline and repeat restricting to the
+same recency state. This preserves the number of placements with
+B present. With released encounter intervals this is an offline
+rival, potentially informed by later annotation decisions.
