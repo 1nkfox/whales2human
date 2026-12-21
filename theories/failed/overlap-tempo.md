@@ -90,6 +90,22 @@ forecast made at t0 alone. Of the 826 retained cases, 253 are cue cases. **124 o
 from one tag, sw061b (2015-03-02)**. Dates come from the S01 `Date`
 column of each tag's codas.
 
+## Prior work
+
+The frozen plan lists the repository PRs it checked (#328, #42, #177,
+#319, #104 and others). It did not cite the published study of overlap
+itself. *Added after review by [@siriusfreak](https://github.com/siriusfreak):*
+
+- **Schulz, Whitehead, Gero and Rendell (2008)**, [Overlapping and matching
+  of codas in vocal interactions between sperm whales](https://doi.org/10.1016/j.anbehav.2008.07.032)
+  ([S131S](../../SOURCES.md#s131s-coda-matching-study)). This is the
+  published analysis of coda overlapping and matching in Dominica
+  exchanges, and it discusses their communicative function. It is
+  background only. The "repair" slowdown tested here is our hypothesis,
+  not a claim of the authors. They treat overlapping as a regular part of
+  exchanges. The plan's premise, that a whale adjusts its timing to avoid
+  mixing clicks, does not come from their work.
+
 ## Plan clarifications
 
 Added after review by [@siriusfreak](https://github.com/siriusfreak) on

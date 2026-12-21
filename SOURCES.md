@@ -568,6 +568,8 @@ comparison is our reanalysis.
 
 **Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell**. [Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032), *Animal Behaviour* 76(6): 1977–1988 (2008). Published journal version; no file was downloaded, so there is no checksum. Field recordings off Dominica by the authors' team. [T-131](theories/failed/matched-reply.md) cites the paper only to motivate the expected direction in its [frozen plan](experiments/continuation-plan.md): that a reply copying the previous coda might sustain an exchange. That direction is our hypothesis, not the authors' claim. None of their data, figures or text are reused. Publisher copyright applies; link only. DOI, authors, volume and pages checked against Crossref on 2026-12-20.
 
+[T-435](theories/failed/overlap-tempo.md) cites the paper in its [prior-work section](theories/failed/overlap-tempo.md#prior-work) as the published study of coda overlapping in Dominica exchanges. The citation was added after review by @siriusfreak. That section credits it as context only. The "repair" slowdown tested in T-435 is our hypothesis, not the authors' claim. None of their data, figures or text are reused. Publisher copyright applies; link only.
+
 For [T-204](theories/failed/regional-rhythm.md) we used the published
 2016 Gero, Whitehead and Rendell article above for the 1+1+3 comparison
 ([CC BY 4.0](https://research-portal.st-andrews.ac.uk/en/publications/individual-unit-and-vocal-clan-level-identity-cues-in-sperm-whale/)).
