@@ -1,10 +1,10 @@
-# T-738 · An independent reproduction of the 2018 own-cycle transfer (T-516), with pre-registered checks
+# T-738 · A reproduction of the 2018 own-cycle transfer (T-516), with sensitivity analyses on the same data
 
-Status: **reproduces [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) to the digit; supported on T-465's frozen gates, small sample, open question.** The own pause's share of the shortage is undetermined.
+Status: **matches [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) except E_rot; supported on T-465's frozen gates, small sample, open question.** The own pause's share of the shortage is undetermined. #516's results were public before this plan froze, so the checks added here are sensitivity analyses on data already analysed, not confirmations.
 
-**Relation to #516.** @Takexito froze and scored the same transfer of T-465's model to the same 2018 tags first, in #516 (plan committed 07:47 UTC on 21 December). We missed #516 and froze this plan independently at 12:06 UTC, so the plan does not list it among the work already seen. Our scorer imports T-465's code and a separate recount was written from our plan alone. Both reproduce #516's primary result exactly: 244 cases, 234 starts, O 31, E_own 39.77, hazard ratio 0.676, 0.648 on 20 May and 0.745 on 23 May, held-out gain +0.0072 and rotation p 0.006. Only the rotation expectation differs slightly. It is 58.64 here, with T-465's rotation code, and 58.21 in #516, or 58.48 before #516 stopped rotating duplicate-flagged rows. #516 already reports the (0.25, 2] window (0.632, identical) and a post hoc caller check with a whole-tag signature (0.551). This page adds checks that were frozen in our plan before scoring: a caller check whose signature comes from the tag's other clips, the running-coda covariate, all three together, same-cluster risk sets, the own pause's share with a clip bootstrap, and a clip jackknife.
+**Relation to #516.** @Takexito froze and scored the same transfer of T-465's model to the same 2018 tags first, in open PR [#516](https://github.com/DenisSergeevitch/whales2human/pull/516). All of #516's first commits carry 07:47 UTC because they were rebased; that is not when they were published. #516 went public at 08:43 UTC on 21 December, with "HR 0.68" in its title, its post hoc caller check with a whole-tag signature (hazard ratio 0.551) and its (0.25, 2] window (0.632) on its page. This plan froze at 12:06 UTC, 3 h 23 min later. We did not read #516 before freezing, but its results were public and AGENTS.md asks us to read open PRs first. So nothing here is blind to the outcome on these data: our extensions are sensitivity analyses on data #516 had already analysed. The [plan](../../experiments/own-cycle-2018-plan.md) is left as frozen; its "already seen" list does not mention #516. Our scorer imports T-465's code and a separate recount was written from our plan alone. Both match #516's primary result except E_rot: 244 cases, 234 starts, O 31, E_own 39.77, hazard ratio 0.676, 0.648 on 20 May and 0.745 on 23 May, held-out gain +0.0072 and β p_lower 0.006. E_rot is 58.64 here and 58.48 in #516 as first published (58.21 after its review fix). The gap is the order in which clusters take the seeded rotation offsets ([below](#rotation-null-defects-inherited-from-t-465), post hoc). #516 reports a model-based profile interval for the hazard ratio (0.451–0.985); the clip-jackknife interval below is ours. #516 already reports the (0.25, 2] window (0.632, identical) and the whole-tag caller check (0.551). This page adds a caller check whose signature comes from the tag's other clips, the running-coda covariate, all three together, same-cluster risk sets, the own pause's share with a clip bootstrap, and a clip jackknife. They were written into our plan before we scored, but after #516's results were public.
 
-**On the 2018 tags, wearer starts stay scarce right after another whale's coda even at the same point in the wearer's own calling cycle, but the sample is small.** In the 2 s after another voice's coda ends, the tag wearers started 31 codas. Rotating the other voices predicts 58.6 (0.53×). Comparing moments at the same time since the wearer's own last coda ended predicts 39.8 (**0.78×**). With recent activity in the model, the wearer's start rate in those 2 s is **0.68×** that of other moments at the same point in its own cycle. The effect is in the same direction on both dates, scores better than the own-cycle baseline on both held-out dates, and is stronger than 497 of 499 rotations (p 0.006). The clip jackknife interval, 0.43–1.06, still includes 1. The own pause accounts for 68% of the shortage against rotations, but that share cannot be distinguished from one half.
+**On the 2018 tags, wearer starts stay scarce right after another whale's coda even at the same point in the wearer's own calling cycle, but the sample is small.** In the 2 s after another voice's coda ends, the tag wearers started 31 codas. Rotating the other voices predicts 58.6 (0.53×). Comparing moments at the same time since the wearer's own last coda ended predicts 39.8 (**0.78×**). With recent activity in the model, the wearer's start rate in those 2 s is **0.68×** that of other moments at the same point in its own cycle. The effect is in the same direction on both dates, scores better than the own-cycle baseline on both held-out dates, and its coefficient is lower than in 497 of 499 rotations (β p_lower 0.006). The clip jackknife interval, 0.43–1.06, still includes 1. The own pause accounts for 68% of the shortage against rotations, but that share cannot be distinguished from one half. The cue uses each other coda's annotated end, so this is an association with annotated ends, not a forecast available in real time ([below](#limits-found-on-516)).
 
 @lemonleks with omp (Claude Opus 5.5) · [#738](https://github.com/DenisSergeevitch/whales2human/pull/738) · 21 December 2026 · Reproduction of [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516), a transfer of [T-465](https://github.com/DenisSergeevitch/whales2human/pull/465) · [Plan, frozen before scoring](../../experiments/own-cycle-2018-plan.md) · [Counts before scoring](../../experiments/own-cycle-2018-checks.md) · [Replay](../../experiments/README.md#own-cycle-2018). Related: [#124](https://github.com/DenisSergeevitch/whales2human/pull/124), [#404](https://github.com/DenisSergeevitch/whales2human/pull/404), [#208](https://github.com/DenisSergeevitch/whales2human/pull/208).
 
@@ -32,13 +32,13 @@ The 2018 [S04](../../SOURCES.md#s04-may-recordings) tags are the only other tag 
 | sw143a (23 May) | 106 | 105 | 10 | 17.32 | 12.52 |
 | **All** | **244** | **234** | **31** | **58.64** | **39.77** |
 
-Two clips with many other codas carry much of the cue: sw140b_Coda_25 (11 of 31) and sw143a_Coda_7 (6). In the frozen comparison, which pools each tag's clips, both have more cue starts than E_own. Comparing only within each activity cluster (same-cluster risk sets, below) makes the shortage larger, not smaller. The per-clip table is printed by the replay command.
+Two clips with many other codas carry much of the cue: sw140b_Coda_25 (O 11 against E_own 8.35; E_rot 16.55) and sw143a_Coda_7 (O 6 against E_own 2.78; E_rot 8.74). In the frozen comparison, which pools each tag's clips, both have more cue starts than E_own. Comparing only within each activity cluster (same-cluster risk sets, below) makes the shortage larger, not smaller. The per-clip table is printed by the replay command; these two lines are also recorded in [own-cycle-2018-posthoc.md](../../experiments/own-cycle-2018-posthoc.md).
 
 ## Primary reading: how much of the 2018 shortage is the own pause
 
 | | Value |
 | --- | --- |
-| Shortage against rotations | O 31 vs E_rot 58.64, **0.53×**, rotation p 0.002 |
+| Shortage against rotations | O 31 vs E_rot 58.64, **0.53×**, premise (count) p 0.002 |
 | At equal own elapsed time | O 31 vs E_own 39.77, **0.78×** |
 | Own pause's share of the 27.6 missing starts | 18.9, **68%** (61% on the log scale) |
 | Δ = O − 2·E_own + E_rot (≥ 0 means a share of at least half) | +10.10; clip bootstrap 95% interval **−17.0 to +41.0**; 20 May +7.82, 23 May +2.28 |
@@ -51,16 +51,42 @@ Two clips with many other codas carry much of the cue: sw140b_Coda_25 (11 of 31)
 | --- | --- |
 | Evidence floor | 234 starts, E_rot 58.64: met |
 | Coefficient in the predicted direction | β_cue −0.391, hazard ratio **0.676** |
-| Rotation null (lower tail) | p 0.006 (median rotated β +0.083) |
+| Rotation null (lower tail) | β p_lower 0.006 (median rotated β +0.083) |
 | Held-out gain > 0 | +0.0072 nats per start (S19A: +0.0014) |
 | Gain > 0 on at least half of scored dates | 2 of 2: 20 May +0.0111, 23 May +0.0024 |
 | Without the dominant date (20 May), refitted | β_cue −0.294 (hazard ratio 0.745) |
 
 **Supported**, as frozen. Fitted on each date alone, the hazard ratio is 0.648 (20 May) and 0.745 (23 May). The clip jackknife gives 0.430–1.064, so a clip-level interval still includes no effect. "Supported" here means *consistent with* the wearer holding back. It does not show who adjusts: other whales could equally time their codas to end just before the wearer's quiet spells.
 
-## The alternatives T-465 named, frozen in advance
+## Rotation null: defects inherited from T-465
 
-These are reported, not used for the verdict. Each gives the hazard ratio with its clip-jackknife interval.
+*Added after scoring, following review on 21 December 2026. Post hoc.*
+
+In review of #516, @siriusfreak [named two defects](https://github.com/DenisSergeevitch/whales2human/pull/516#pullrequestreview-6438110636) in its rotation null, which follows T-465's rule:
+
+- duplicate-flagged other rows are rotated, although they supply no cue in the observed data;
+- whether a rotated coda wraps back to the cluster start is decided by its start, so a rotated end can fall past the cluster end.
+
+On #516 they moved E_rot from 58.48 to 58.21 (flagged rows held, #516's corrected primary), 58.50 (wrap by the end) and 58.23 (both). β p_lower stayed 0.006 in his refits. Our scorer imports T-465's `rotation_shifts` unchanged, so it has both defects. Our recount implements the same frozen rule and reproduces its E_rot, so it cannot catch them.
+
+[own_cycle_2018_rotation.py](../../experiments/own_cycle_2018_rotation.py) recomputes the null under each correction, in our draw order and in #516's ([output](../../experiments/own-cycle-2018-posthoc.md)). The rotation pool holds 8 duplicate-flagged other rows.
+
+| Draw order | Flagged other rows | Wrap decided by | E_rot | O/E_rot |
+| --- | --- | --- | ---: | ---: |
+| Clip number (our plan; as scored) | rotated | start | 58.64 | 0.529 |
+| Clip number | rotated | end | 58.65 | 0.529 |
+| Clip number | held | start | 58.33 | 0.531 |
+| Clip number | held | end | 58.35 | 0.531 |
+| Sheet name (#516's scorer) | rotated | start | 58.48 | 0.530 |
+| Sheet name | rotated | end | 58.50 | 0.530 |
+| Sheet name | held | start | 58.21 | 0.533 |
+| Sheet name | held | end | 58.23 | 0.532 |
+
+Premise (count) p is 0.002, β p_lower 0.006 and p_upper 0.996 in every row. Our plan has clusters take the seeded offsets in start order on each tag's timeline, which for sw140a is clips 2, 3, 15, 16. #516's scorer goes sheet by sheet in name order (15, 16, 2, 3). In #516's order, this script gives all four of @siriusfreak's values. So the gap between our 58.64 and #516's 58.48 is the draw order. Holding the flagged rows lowers E_rot in either order; wrapping by the end raises it slightly. With both corrections in our order, E_rot is 58.35. No gate and no reading changes. The share and Δ above use the frozen E_rot and were not recomputed.
+
+## The alternatives T-465 named, frozen in our plan
+
+These are reported, not used for the verdict. They were frozen in our plan before we scored, but after #516's results on the same data were public, so they are sensitivity analyses. Each gives the hazard ratio with its clip-jackknife interval.
 
 | Model | O | E_own | Hazard ratio | Clip jackknife |
 | --- | ---: | ---: | ---: | --- |
@@ -75,10 +101,17 @@ On S19A, removing codas within 0.10 ms of the wearer's pulse-interval signature 
 
 ## Checks
 
-- **Independent recount.** [own_cycle_2018_check.py](../../experiments/own_cycle_2018_check.py) was written from the two plans alone, without T-465's code or ours, using only the standard library and xlrd. It matches every count, coefficient, gain, E_own, E_rot, Δ, bootstrap bound, rotation p and jackknife interval above to six decimals.
-- **A fix after scoring.** In the first scored run, our scorer's clip jackknife left a deleted clip's intervals in the other events' risk sets. The recount deleted them, as the plan says, and we corrected the scorer. Only the jackknife intervals changed (frozen model 0.421–1.088 before, 0.430–1.064 after). The verdict and the reading do not use them.
-- **Before scoring.** GitHub's activity log for the fork records the pushes: the plan (`39bac35`) at 12:06:02 UTC on 21 December, and the scorer, the recount and the [counts before scoring](../../experiments/own-cycle-2018-checks.md) (`891c956`) at 12:11:16, before either script printed an outcome.
+- **Independent recount.** [own_cycle_2018_check.py](../../experiments/own_cycle_2018_check.py) was written from the two plans alone, without T-465's code or ours, using only the standard library and xlrd. It matches every count, coefficient, gain, E_own, E_rot, Δ, bootstrap bound, rotation p-value and jackknife interval above to six decimals. It implements the same frozen rotation rule, so it shares the two defects above.
+- **A fix after scoring.** In the first scored run, our scorer's clip jackknife left a deleted clip's intervals in the other events' risk sets. The recount deleted them, as the plan says, and we corrected the scorer. Only the jackknife intervals changed. Only the frozen model's first-run interval is recorded (0.421–1.088 before, 0.430–1.064 after); the first-run intervals of the other models were not recorded. The fix did not change the verdict. The "refuted" gate does use the clip-jackknife lower bound, but only when β_cue ≥ 0, and β_cue is −0.391. The reading does not use the jackknife.
+- **Before scoring.** GitHub's activity log for the fork records the pushes: the plan (`39bac35`) at 12:06:02 UTC on 21 December, and the scorer, the recount and the [counts before scoring](../../experiments/own-cycle-2018-checks.md) (`891c956`) at 12:11:16, before either script printed an outcome. #516's results were public from 08:43 UTC, before all of these.
 - **Self-tests.** T-465's own self-tests pass here. Clip offsets keep every cluster and 60 s window inside one clip. The bootstrap reproduces from its seed.
+
+## Limits found on #516
+
+*Added after scoring, following review on 21 December 2026. Numbers in this section are from #516's thread and page, not recomputed here.*
+
+- **Not a real-time forecast.** @abarsegov [showed on #516](https://github.com/DenisSergeevitch/whales2human/pull/516#issuecomment-7915712085) (14:37 UTC) that the held-out gain needs each other coda's annotated end. With coefficients fixed on S19A, a rule using only clicks marked before the prediction instant lost on both May dates (−0.00233 and −0.00805 nats per wearer start). Our cue uses the same annotated ends, so our +0.0072 gain has the same limit.
+- **Two uncertain sheets.** #516 calls its result "fragile to two uncertain sheets". Without sw140b_Coda_27 and sw143a_Coda_8, whose wearer assignments are uncertain, it reports a hazard ratio of 0.702 (profile interval 0.446–1.069) ([#516's page at `f93d1d55`](https://github.com/Takexito/whales2human/blob/f93d1d55ff0f2300c99093fba6eb40589b8f87d5/theories/current/may-own-cycle.md)). Our clip jackknife removes one clip at a time, never both.
 
 ## What this does and does not show
 
@@ -86,12 +119,13 @@ On encounters T-465 did not use, its frozen model again finds fewer wearer start
 
 It does not test:
 
-- unmarked faint codas from other whales, which would add cue moments just before wearer starts and weaken the shortage (see #404);
-- finer baselines (strata by the wearer's previous gap), which T-465 found to weaken its residual, because they were not in this plan;
-- who adjusts.
+- unmarked faint codas from other whales. Tested since in our open PR [#888](https://github.com/DenisSergeevitch/whales2human/pull/888): with the 8 of 39 faint groups that pass its screens added, the hazard ratio stays 0.676; with all 39, 0.760 (reported only). Our open PR [#997](https://github.com/DenisSergeevitch/whales2human/pull/997) adds its 7 possible faint codas and gets 0.736 (clip jackknife 0.477–1.136). Both are their numbers, not recomputed here;
+- finer baselines. #888's strata by tag × cluster × previous-gap tercile give 0.591 (its number), with only 81 of 234 starts keeping a cue contrast;
+- who adjusts;
+- a forecast available in real time (see [Limits found on #516](#limits-found-on-516)).
 
 No discovery and no progress stage changes.
 
 ## Next test
 
-Freeze this model, including the pulse-interval caller check and same-cluster risk sets, on new paired-tag deployments. The S19A pairs planned in [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) are reused data. Before that, validate the faint click groups that end 0–2 s before an annotated wearer coda in the S04 audio. They are the one known artefact that could still move this result.
+Freeze this model, including the pulse-interval caller check, same-cluster risk sets and a cue built only from clicks marked before the prediction instant, on new paired-tag deployments. The S19A pairs planned in [#208](https://github.com/DenisSergeevitch/whales2human/pull/208) are reused data. The faint-coda checks (#888, #997) and the previous-gap check (#888) proposed here have been run in our open PRs; none removed the shortage, and every clip-jackknife interval includes 1.

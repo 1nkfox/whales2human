@@ -432,7 +432,7 @@ def score(rows, flags, intervals, events, risks, worn, rotated, counts, hits):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('root', nargs='?', default=Path.home() / 'whales2human-inputs', type=Path)
+    parser.add_argument('root', type=Path)
     parser.add_argument('--gate', action='store_true')
     args = parser.parse_args()
 

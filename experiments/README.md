@@ -4248,6 +4248,9 @@ P="$D/cycle-env/bin/python"
 "$P" -I experiments/own_cycle_2018.py "$D"
 "$P" -I experiments/own_cycle_2018_check.py "$D" --gate
 "$P" -I experiments/own_cycle_2018_check.py "$D"
+"$P" -I experiments/own_cycle_2018_rotation.py "$D"
 ```
 
 If #465 has moved on, fetch the commit by its hash from @Takexito's fork (`git fetch https://github.com/Takexito/whales2human 82356744f9dd2a83442171f62051976493ed624e`). Tested with Python 3.13.3 and xlrd 2.0.2. `--test` also runs T-465's self-tests (about 30 s); the scored run takes about 35 s and the recount about 20 s. Expect 244 intervals, 234 wearer starts and E_rot 58.635271 from `--gate`. The scored run gives O 31, E_own 39.769790, own-clock share 0.682660 and Δ 10.095690, with a clip bootstrap interval of −17.019954 to 40.985274 and the reading "share undetermined". It also gives a hazard ratio of 0.676369 (clip jackknife 0.430143 to 1.063541), held-out gain 0.007197, p_lower 0.0060 and the verdict "supported (waiting)". The recount prints the same numbers, plus one line per event. No manual steps.
+
+Added after scoring, following review (post hoc): `own_cycle_2018_rotation.py` recomputes the rotation null with duplicate-flagged other rows held, with wrapping decided by the rotated end, and in #516's draw order (about 4 min). Its first row reproduces E_rot 58.635271; the full expected output is in [own-cycle-2018-posthoc.md](own-cycle-2018-posthoc.md).
