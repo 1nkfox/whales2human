@@ -4232,7 +4232,7 @@ depth separations. No manual steps.
 
 ## Vowel switch after another voice
 
-[T-PRNUM](../theories/current/vowel-switch.md) · @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [Plan](vowel-switch-plan.md)
+[T-445](../theories/current/vowel-switch.md) · @Takexito · [#445](https://github.com/DenisSergeevitch/whales2human/pull/445) · [Plan](vowel-switch-plan.md)
 
 Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`, [S58B](../SOURCES.md#s58b-spectral-labels) `codamd.csv` and `codasp.csv` at `$D/S58B/`, and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [vowel-switch.sha256](vowel-switch.sha256). Standard library only (tested with Python 3.12). No manual steps. The scorer takes about 30 s, the checker about 2 s.
 

@@ -1,6 +1,6 @@
 # Does another whale's coda in between make the tag wearer switch its vowel?
 
-[T-PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @OWNER · 2026-12-21 · exploratory · **inconclusive**
+[T-445](https://github.com/DenisSergeevitch/whales2human/pull/445) · @Takexito · 2026-12-21 · exploratory · **inconclusive**
 
 **Short answer: we could not tell.** The tag wearer almost never changed
 its coda vowel from one coda to the next: 30 switches in 498 cases (6%).
