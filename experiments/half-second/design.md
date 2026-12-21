@@ -26,3 +26,16 @@
   REC including zero. Count strict wins with tolerance 1e-12 bits.
   Apply the stricter subset to the same forecasts without refitting.
   These checks describe sensitivity within previously studied records.
+
+## After both scores
+
+The primary result beat 837/999 rotations. Keep that failure of the
+95% guard and all original scores. The detailed table also shows that
+113/146 early cues and 42/110 late cues came at the first tick. Only
+3/155 first ticks had a return. A whole-recording shift can break this
+relation to B's elapsed time. As a *post hoc* diagnostic, count records
+with both labels, then count cells with both labels and both outcomes
+when requiring the **same REC and k**. Compute the mean gain over all
+reassignments preserving each such cell's late count, leaving pure
+cells fixed and using the saved forecasts. Report how much of the
+original gain survives in expectation. No new forecast or threshold.
