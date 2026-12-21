@@ -28,6 +28,7 @@ class Estimate:
     edge: int
     estimate: int
     crossing: bool
+    end_utc: int
     count: int = 0
     target: int | None = None
     line: int | None = None
@@ -72,7 +73,8 @@ def candidates(path):
                 cross = ms(raw_b[j+1]) > 0
                 totals["cross" if cross else "contained"] += 1
                 estimates.append(Estimate(tag, int(g.index[j]), edges[j],
-                                          STEP-ms(raw_b[j]), cross))
+                                          STEP-ms(raw_b[j]), cross,
+                                          ms(g.Start_UTC.iloc[j+1])+STEP))
     for year, count in sorted(counts.items()):
         print("selection", year, dict(count))
     return estimates
@@ -117,6 +119,11 @@ def assess(label, rows, typical):
           "median midpoint hits", sum(q.hit(typical) for q in rows),
           sum(q.hit(STEP//2) for q in rows),
           "matched mean median ms", *([round(mean(errors), 3), median(errors)] if errors else []))
+    print("exact", sum(q.hit(q.estimate, 0) for q in rows))
+    if label == "contained" and errors:
+        bad = max((q for q in rows if q.count == 1), key=lambda q: abs(q.estimate-q.target))
+        print("control worst tag row line guess actual ms",
+              bad.tag, bad.row, bad.line, bad.estimate, bad.target)
     if label == "contained":
         return
     spaced, last = [], {}
@@ -150,11 +157,42 @@ def assess(label, rows, typical):
               worst.tag, worst.row, worst.line, worst.estimate, worst.target)
 
 
+def overlap(rows, path):
+    """Read only primary keys, clocks and line locators from T-878."""
+    events = {(q.tag, q.row): q for q in rows if q.crossing}
+    seen = set()
+    counts = defaultdict(Counter)
+    with path.open() as f:
+        if f.readline().strip() != "guard shift ms 60000 0":
+            raise ValueError("Expected original T-878 --details output")
+        for line in f:
+            if line.startswith("guard shift"):
+                break
+            if not line.startswith("row 1"):
+                continue
+            _, a, b, t, index, _, source, *_ = line.split()
+            key = "sw17_"+a, int(index)
+            assert key not in seen and a[:3] == b[:3] and a != b
+            seen.add(key)
+            tally = counts[a[:3]]
+            tally["cases"] += 1
+            if key in events:
+                q = events[key]
+                tally["crossings"] += 1
+                tally["by t"] += int(q.end_utc <= int(t))
+                tally["same line"] += int(q.line == int(source))
+    if len(seen) != 190:
+        raise ValueError("Need all 190 primary T-878 test rows")
+    for day in sorted(counts):
+        print("T-878", day, dict(counts[day]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("minutes", type=Path)
     ap.add_argument("buzz", type=Path)
     ap.add_argument("--details", action="store_true")
+    ap.add_argument("--depth", type=Path, help="Optional original T-878 --details output")
     args = ap.parse_args()
     rows = candidates(args.minutes)
     attach(rows, args.buzz)
@@ -166,6 +204,8 @@ def main():
         print("period", year)
         assess("cross", [q for q in sample if q.crossing], typical)
         assess("contained", [q for q in sample if not q.crossing], typical)
+    if args.depth:
+        overlap(rows, args.depth)
     if args.details:
         print("row tag R_row crossing guess_ms target_ms csv_line n_targets shifted_hit")
         for q in rows:
