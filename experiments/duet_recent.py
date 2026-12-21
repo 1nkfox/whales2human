@@ -69,7 +69,7 @@ def read_panels(page, tables):
     return histories, marks, endpoints
 
 
-def calendar(page, histories, allowance, strict=False):
+def calendar(page, histories, allowance, strict=False, fractions=None):
     # Fig. 4.4. Intersect the ranges of shifts supported by all
     # photo-ID bars. No lengths or pulses enter the alignment.
     ticks = [l["x0"] for l in page.lines if l["top"] > 600 and l["width"] == 0]
@@ -101,7 +101,12 @@ def calendar(page, histories, allowance, strict=False):
                              for lo, hi in feasible for a, b in photos]
             feasible = [(a, b) for a, b in intersections if a <= b]
         if feasible:
-            origins[w] = min(a for a, b in feasible), max(b for a, b in feasible)
+            lo, hi = min(a for a, b in feasible), max(b for a, b in feasible)
+            if fractions is not None:
+                point = lo+(hi-lo)*fractions.get(w, .5)
+                assert any(a <= point <= b for a, b in feasible)
+                lo = hi = point
+            origins[w] = lo, hi
         else:
             print("no photo alignment", w)
     return origins
@@ -434,6 +439,31 @@ def possible_rivals(trials, histories, origins, details):
         print("small margins", {key: m for key, m in margins.items() if m <= 40})
 
 
+def one_calendar(page, histories, trials, details):
+    # A certificate found in hindsight. Check the photo intersections
+    # again, since an interior point of their hull might lie in a gap.
+    fractions = {"HL250": .625, "HL140": .625, "LNL160": .125, "MLN230": .8, "NN70": .8}
+    dates = calendar(page, histories, .10, fractions=fractions)
+    visits = [v for w in dates for v in histories[w] if windows(v, dates)[0] >= 2014]
+    missed = []
+    total = 0
+    for q, refs in trials:
+        if len(refs) < 3:
+            continue
+        total += 1
+        roster = latest(q, visits, dates)
+        assert refs[0] in roster
+        better = sorted((distance(q, r), r) for r in roster if distance(q, r) < distance(q, refs[0]))
+        if len(better) >= 2:
+            missed.append(q.label())
+            ages = [windows(q, dates)[0]-windows(r, dates)[0] for _, r in better[:2]]
+            assert all(.01 <= age <= .99 for age in ages)
+            if details:
+                print("calendar miss", q.label(), "own", distance(q, refs[0]), "closer",
+                      *(f"{r.label()}={gap}" for gap, r in better[:2]), "ages", fmt(ages))
+    print("one calendar, off list", len(missed), "/", total, missed)
+
+
 def outsiders(histories, extra, origins, details, blind):
     main = [v for w in histories if w in origins for v in histories[w] if windows(v, origins)[0] >= 2014]
     more = [v for w in extra if w in origins for v in extra[w] if windows(v, origins)[0] >= 2014]
@@ -674,6 +704,8 @@ def main(folder, details):
             if allowance == .10:
                 for dates in (origins, all_dates):
                     possible_rivals(trials, histories | endpoints, dates, details)
+                one_calendar(timeline, {w: seq for w, seq in (histories | endpoints).items()
+                                        if w in all_dates}, trials, details)
                 print("strict date agreement, coverage audit")
                 subset = calendar(timeline, histories, allowance, strict=True)
                 cases(histories, subset, False)
