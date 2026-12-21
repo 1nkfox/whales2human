@@ -1,0 +1,211 @@
+"""Table-vs-waveform IPI audit (Parts 2 and 3 of audio-ipi-plan.md), from audio_ipi.py's views.csv.
+
+    python -I experiments/audio_ipi_audit.py compare "$O/views.csv"
+    python -I experiments/audio_ipi_audit.py sample  "$O/views.csv" "$O/adjudication"   # writes cases.csv + key.csv
+    python -I experiments/audio_ipi_audit.py score   "$O/views.csv" "$O/adjudication"   # needs readings.csv
+
+No audio is read. Outputs stay in the given folder (outside the repository).
+"""
+import csv
+import math
+import random
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+SEED = 20261221
+PER_STRATUM, PER_CONTROL = 6, 2
+
+
+def load(path):
+    rows = []
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["focal"] not in ("0", "1") or not r["ipi"] or not r["table_ipi"]:
+                continue
+            r["a"], r["t"] = float(r["ipi"]), float(r["table_ipi"])
+            r["d"] = r["a"] - r["t"]
+            rows.append(r)
+    return rows
+
+
+def stratum(r):
+    d = abs(r["d"])
+    size = "control" if d <= 0.03 else "agree" if d <= 0.10 else "small" if d <= 0.25 else "large"
+    return (r["source"], r["focal"], size)
+
+
+def kind(a, t):
+    """Shape of a disagreement between two readings a (taken as right) and t."""
+    r = t / a
+    if abs(t - a) <= max(0.08, 0.03 * a):
+        return "match"
+    if abs(r - 0.5) <= 0.06:
+        return "half"
+    if abs(r - 2) <= 0.12:
+        return "double"
+    if abs(t - a) <= 0.25:
+        return "small"
+    return "other"
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (c - h, c + h)
+
+
+def compare(views):
+    rows = load(views)
+    print("## Agreement of the waveform IPI with the table (exploratory: wave 0 saw the prototype's version)")
+    print("source focal conf        n  |d|<=.03  <=.10  .10-.25  >.25 (half/double/other by audio as reference)  median d (|d|<=.10)")
+    for src in ("S07", "S04"):
+        for f in ("1", "0"):
+            for conf in ("confident", "low", "all"):
+                g = [r for r in rows if r["source"] == src and r["focal"] == f and (conf == "all" or r["conf"] == conf)]
+                if not g:
+                    continue
+                n = len(g)
+                a3 = sum(abs(r["d"]) <= .03 for r in g)
+                a10 = sum(abs(r["d"]) <= .10 for r in g)
+                sm = sum(.10 < abs(r["d"]) <= .25 for r in g)
+                lg = [kind(r["a"], r["t"]) for r in g if abs(r["d"]) > .25]
+                c = Counter(lg)
+                ds = sorted(r["d"] for r in g if abs(r["d"]) <= .10)
+                med = ds[len(ds) // 2] if ds else float("nan")
+                print(f"{src}   {f}     {conf:10s} {n:4d}  {a3 / n:6.1%}  {a10 / n:6.1%}  {sm:5d}  {len(lg):4d} "
+                      f"(half {c['half']}, double {c['double']}, other {c['other'] + c['small'] + c['match']})  {med:+.4f}")
+    big = [r for r in rows if abs(r["d"]) > .25]
+    print("\n## Ratio table/audio among |d| > 0.25 ms, by source and focal flag")
+    for src in ("S07", "S04"):
+        for f in ("1", "0"):
+            rs = sorted(round(r["t"] / r["a"], 2) for r in big if r["source"] == src and r["focal"] == f)
+            if rs:
+                print(f"  {src} focal={f}: {len(rs)} ratios {rs}")
+
+
+def sample(views, outdir):
+    rows = load(views)
+    by = defaultdict(list)
+    for r in rows:
+        by[stratum(r)].append(r)
+    rng = random.Random(SEED)
+    picked = []
+    for key in sorted(by):
+        if key[2] == "agree":
+            continue
+        g = sorted(by[key], key=lambda r: r["key"])
+        k = PER_CONTROL if key[2] == "control" else PER_STRATUM
+        picked += [(key, r) for r in rng.sample(g, min(k, len(g)))]
+    rng.shuffle(picked)
+    out = Path(outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "cases.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(("case", "key"))
+        for i, (_, r) in enumerate(picked, 1):
+            w.writerow((i, r["key"]))
+    with open(out / "key.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(("case", "key", "source", "focal", "size", "conf", "audio", "table"))
+        for i, (s, r) in enumerate(picked, 1):
+            w.writerow((i, r["key"], s[0], s[1], s[2], r["conf"], f"{r['a']:.4f}", f"{r['t']:.4f}"))
+    pop = Counter(stratum(r) for r in rows)
+    with open(out / "population.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(("source", "focal", "size", "n"))
+        for k in sorted(pop):
+            w.writerow((*k, pop[k]))
+    print(f"sampled {len(picked)} cases from {len(rows)} labelled views; strata: "
+          + ", ".join(f"{'/'.join(k)} {pop[k]}" for k in sorted(pop)))
+
+
+def verdict(reading, audio, table):
+    if reading is None:
+        return "ambiguous"
+    ok = lambda v: abs(v - reading) <= max(0.08, 0.03 * reading)
+    a, t = ok(audio), ok(table)
+    return {(True, True): "both right", (True, False): "table wrong", (False, True): "audio wrong",
+            (False, False): "both wrong"}[(a, t)]
+
+
+def score(views, outdir):
+    out = Path(outdir)
+    key = {int(r["case"]): r for r in csv.DictReader(open(out / "key.csv", newline=""))}
+    reads = {int(r["case"]): r for r in csv.DictReader(open(out / "readings.csv", newline=""))}
+    pop = {(r["source"], r["focal"], r["size"]): int(r["n"]) for r in csv.DictReader(open(out / "population.csv"))}
+    res = []
+    for c, k in sorted(key.items()):
+        rd = reads[c]["reading"].strip()
+        reading = None if rd in ("", "ambiguous") else float(rd)
+        a, t = float(k["audio"]), float(k["table"])
+        v = verdict(reading, a, t)
+        tkind = kind(reading, t) if reading is not None else "?"
+        akind = kind(reading, a) if reading is not None else "?"
+        res.append(dict(case=c, source=k["source"], focal=k["focal"], size=k["size"], conf=k["conf"], audio=a,
+                        table=t, reading=reading, verdict=v, table_kind=tkind, audio_kind=akind))
+    print("## Blind adjudication: per case")
+    for r in res:
+        print(f"  case {r['case']:3d} {r['source']} focal={r['focal']} {r['size']:7s} {r['conf']:9s} "
+              f"audio {r['audio']:.3f} table {r['table']:.3f} reading {r['reading']} -> {r['verdict']}"
+              f" (table {r['table_kind']}, audio {r['audio_kind']})")
+    print("\n## Confusion by stratum (cases)")
+    strata = sorted({(r["source"], r["focal"], r["size"]) for r in res})
+    for s in strata:
+        g = [r for r in res if (r["source"], r["focal"], r["size"]) == s]
+        c = Counter(r["verdict"] for r in g)
+        print(f"  {'/'.join(s):18s} n={len(g):2d} pop={pop.get(s, 0):4d}  " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())))
+    print("\n## Totals over disagreement strata (|d| > 0.10 ms)")
+    for f in ("1", "0"):
+        for src in ("S07", "S04", "both"):
+            g = [r for r in res if r["focal"] == f and r["size"] in ("small", "large") and src in (r["source"], "both")]
+            if g:
+                c = Counter(r["verdict"] for r in g)
+                dec = c["table wrong"] + c["audio wrong"]
+                print(f"  focal={f} {src}: {len(g)} cases; table wrong {c['table wrong']}, audio wrong {c['audio wrong']}, "
+                      f"both wrong {c['both wrong']}, both right {c['both right']}, ambiguous {c['ambiguous']}; "
+                      f"audio right among decisive {c['table wrong']}/{dec}")
+    print("\n## Estimated table error rate (|reading - table| beyond tolerance), stratum-weighted")
+    for src in ("S07", "S04"):
+        for f in ("1", "0"):
+            total = sum(n for (s, ff, z), n in pop.items() if s == src and ff == f)
+            if not total:
+                continue
+            est, lo_, hi_ = 0.0, 0.0, 0.0
+            parts = []
+            for z in ("control", "agree", "small", "large"):
+                n = pop.get((src, f, z), 0)
+                g = [r for r in res if (r["source"], r["focal"], r["size"]) == (src, f, z) and r["reading"] is not None]
+                if z == "agree":
+                    g = [r for r in res if (r["source"], r["focal"], r["size"]) == (src, f, "control") and r["reading"] is not None]
+                k = sum(r["table_kind"] != "match" for r in g)
+                p = k / len(g) if g else (0.0 if z in ("control", "agree") else float("nan"))
+                lo, hi = wilson(k, len(g)) if g else ((0.0, 0.0) if z in ("control", "agree") else (0.0, 1.0))
+                est += n * p
+                lo_ += n * lo
+                hi_ += n * hi
+                parts.append(f"{z} {k}/{len(g)} of pop {n}")
+            print(f"  {src} focal={f}: {est / total:.1%} (bounds from stratum Wilson limits {lo_ / total:.1%}–{hi_ / total:.1%}); "
+                  + "; ".join(parts))
+    kinds = Counter((r["focal"], r["table_kind"]) for r in res if r["reading"] is not None and r["table_kind"] != "match")
+    print("\n## Kinds of table error among adjudicated cases:", dict(kinds))
+    akinds = Counter((r["focal"], r["audio_kind"]) for r in res if r["reading"] is not None and r["audio_kind"] != "match")
+    print("## Kinds of audio error among adjudicated cases:", dict(akinds))
+    with open(out / "scored.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(res[0]))
+        w.writeheader()
+        w.writerows(res)
+
+
+if __name__ == "__main__":
+    cmd, views = sys.argv[1], sys.argv[2]
+    if cmd == "compare":
+        compare(views)
+    elif cmd == "sample":
+        sample(views, sys.argv[3])
+    elif cmd == "score":
+        score(views, sys.argv[3])
