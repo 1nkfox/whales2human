@@ -108,6 +108,29 @@ Switch share by date and tag (switches / cases):
 | 2016-05-13 | sw134a | 1/7 | 0/3 |
 | **all** | | **14/250 (5.6%)** | **16/248 (6.5%)** |
 
+**Per-date switch counts** *(post hoc, added after review by @siriusfreak)*.
+The pooled figures rest on very few events, and one date carries over a
+third of them:
+
+| Date | Cases | Switches, `heard = 1` | Switches, `heard = 0` | Share of all 30 switches |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 30 | 1/7 | 1/23 | 2 |
+| 2014-04-24 | 24 | 0/13 | 0/11 | 0 |
+| 2015-03-02 | 176 | 2/91 | 4/85 | 6 |
+| 2015-03-19 | 42 | 2/21 | 0/21 | 2 |
+| 2015-03-26 | 113 | 3/60 | 4/53 | 7 |
+| **2015-03-31** | 46 | **7/18** | **4/28** | **11** |
+| 2015-04-01 | 6 | 0/3 | 0/3 | 0 |
+| 2015-04-07 | 7 | 0/7 | — | 0 |
+| 2015-04-10 | 26 | 1/12 | 0/14 | 1 |
+| 2016-04-24 | 5 | 0/5 | — | 0 |
+| 2016-05-12 | 13 | 0/8 | 0/5 | 0 |
+| 2016-05-13 | 10 | 0/3 | 1/7 | 1 |
+
+Six of the twelve dates have no switch at all. Without 2015-03-31
+(sw090a/b), the pooled split is 9/230 (3.9%) with the cue vs 10/222 (4.5%)
+without it.
+
 The base model is a ridge logistic regression (λ = 1, standardised on
 training dates). It uses the wearer's previous vowel, its share of *i* in
 the last 120 s, whether its previous coda had switched, ln of the pause,

@@ -627,6 +627,18 @@ def all_columns_flags(root, hashes, rows):
     return flagged, stray
 
 
+def per_date_switches(cases):
+    """Per-date switch counts beside the pooled figures."""
+    out = []
+    tot = sum(c["y"] for c in cases)
+    for d in sorted({c["date"] for c in cases}):
+        sub = [c for c in cases if c["date"] == d]
+        cells = [(sum(c["y"] for c in sub if c[CUE] == k), sum(1 for c in sub if c[CUE] == k))
+                 for k in (1, 0)]
+        out.append((d, len(sub), cells, sum(c["y"] for c in sub), tot))
+    return out
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -736,6 +748,15 @@ def main():
           f"{', '.join(str(x) for x in sorted(fl40 ^ flagged))}); rows with non-zero gaps "
           f"beyond their click count {len(stray)}; retained cases under the all-column rule "
           f"{len(c40)}, same case list {[c['line'] for c in c40] == [c['line'] for c in cases]}")
+    print("Per-date switches (heard = 1 | heard = 0 | all switches, share of the pooled switches)")
+    for d, n, cells, sw, tot in per_date_switches(cases):
+        print(f"  {d} n {n:4d}  {cells[0][0]:2d}/{cells[0][1]:<4d}| {cells[1][0]:2d}/{cells[1][1]:<4d}| "
+              f"{sw:2d} of {tot}")
+    top = max(per_date_switches(cases), key=lambda r: r[3])[0]
+    rest = [c for c in cases if c["date"] != top]
+    print(f"  without {top} (most switches): heard = 1 "
+          f"{sum(c['y'] for c in rest if c[CUE])}/{sum(c[CUE] for c in rest)}, heard = 0 "
+          f"{sum(c['y'] for c in rest if not c[CUE])}/{sum(1 - c[CUE] for c in rest)}")
     print(f"\nVerdict: {verdict}")
     if args.cases:
         with open(args.cases, "w", newline="") as f:
