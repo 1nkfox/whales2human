@@ -107,3 +107,33 @@ fits can use different paths. We have not scored the following checks.
   the primary result unchanged. No inference beyond the one date.
 
 Replay with `--challenge`. Check the constraints independently.
+
+## What extra measurement could distinguish the readings?
+
+**After seeing the common fit.** On the 32 events together both roles
+pass at e = 0.324999 ms with C and D fixed. Some D values in that
+witness are close to zero, and the latent true lag can change with
+the source. This motivates two further diagnostics on the same date.
+
+1. Keep the *same* true signed travel lag per observation under either
+   role. At a target the two allowed travel-lag intervals intersect
+   exactly when D ≤ 2r/c. Indeed the shared lag must be within
+   [−D,D] and [D−2r/c,2r/c−D]. Requiring both observed-lag
+   inequalities already ensures a measurement within e of that
+   intersection when it exists. Add D ≤ 2r/c at the targets.
+   Under the primary bounds across all 32 events, find the minimum
+   common e and the largest lower bound on separation at all targets
+   at e ≤ 1 ms. Give a shared signed lag for each target if possible.
+   Failure to fit does not change the previous weaker result.
+2. What *independent* lower bound at one target would exclude that
+   B assignment even with all other targets left free? Maximize D at
+   that target across the whole date with every reference as A, all
+   other targets free and e at most the stated budget. Repeat for
+   every target under primary, no-depth, point and wide assumptions.
+   Compare with A at that same target to see whether the upper bound
+   is informative. State infeasibility or lack of an upper bound
+   explicitly. Check finite maxima with the inequalities from a single
+   reference and verify primal residuals. Use `--bounds` and report
+   every result. Fixed date, no new hypothesis or empirical separation
+   threshold. These are conditional bounds on distances between
+   receivers at their respective arrival times, not positions of whales.
