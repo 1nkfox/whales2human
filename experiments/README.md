@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Sparring clock resolution
+
+[T-678 plan](sparring-clock-plan.md) · [Report](../theories/current/sparring-clock.md).
+Download the [S130 v1 PDF](../SOURCES.md#s130-mauritius-sparring)
+to `$D/berkenbaum.pdf` outside the checkout. Both programs verify
+its digest and stem counts via [sparring_tempo.py](sparring_tempo.py).
+Tested with Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1 and pypdf 7.4.2.
+
+```sh
+python3 -IB experiments/sparring_clock.py "$D/berkenbaum.pdf" --details
+python3 -IB experiments/sparring_clock_check.py "$D/berkenbaum.pdf"
+```
+
+The independent projection formulas and vectorized recount use the
+same stems. Expect no changed choices, 4/7 and 2/2 correct after
+rounding checks. Near/far counts 23/6 and 0/2. Brier loss rises
+.044537 → .063575 in scene 3. Neither scene settles the two rules.
