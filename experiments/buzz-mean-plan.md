@@ -128,3 +128,49 @@ and with multiple own starts. Also check the unmarked comparison
 pool matched on B's direction, report missing flags, and locate
 the strongest observed short-bin retreat within each positive
 minute. Keep these simultaneous labels out of every forecast.
+
+## Record of decisions
+
+[Plan](https://github.com/lazarevtill/whales2human/commit/7d097840779577f5e81ef85980d6571bd7531aaf)
+· [Chart reader](https://github.com/lazarevtill/whales2human/commit/7d93375c1b82d532e1c3853360b6fb1f1a6db1a4)
+· [First comparison](https://github.com/lazarevtill/whales2human/commit/5f4e80a525c121530d7f2ee5e7a503849c486447)
+· [Unfitted check plan](https://github.com/lazarevtill/whales2human/commit/c5b048e24d48eb399c9cc69f8d317197c7675e57)
+· [Comparisons](https://github.com/lazarevtill/whales2human/commit/7ab03c8047a46c4dbb9166d258cfa52334429a5c)
+· [Check the two cases](https://github.com/lazarevtill/whales2human/commit/45c494d477b583ab8a68283d276fab367fb3d015)
+· [Independent implementation](https://github.com/lazarevtill/whales2human/commit/6e56903d7f86d5a7d9c6f9cf75fd3f90b8cb2b29)
+· [Own-start denominator](https://github.com/lazarevtill/whales2human/commit/010de53699f99d9c2bb67d0518e42bec041f872b)
+· [Results](../theories/failed/buzz-mean.md).
+
+No qualifying arrival. The mean rule caught 27 of 173 turns and
+missed the rest on the prior continuous records. The two Norwegian
+positives were both on 186b. A date-held-out fit must abstain on that
+date. On the remaining 376, loss rose .004612 to .004642. The
+conditional comparison lost .2550 to .3623 on 12 pairs sharing two
+events. Inconclusive. Stop without relaxing the support requirements.
+
+The [independent code](buzz_mean_check.py) matches forward from the
+other whale's boundary, rearranges the depth inequalities and solves
+the score equations separately. The same S148M means supply both
+calculations. The 621 joins, two events and 376 sets of probabilities
+and log losses agree to 1e−8 or better. An independent CSV read with
+times rounded to integer milliseconds agrees on both zero-start
+windows, both own counts and the deepest half-second bins. The
+two acoustic tables are partly derived from the same observations.
+
+[Chart check](buzz_profile.py). The calibrated image had three blank
+columns of 1,793. The 199c decoy fits part of the initial descent
+better than any of the three candidates but is 311 m off on average
+during validation. Another 199c start at 18808 s gives early error
+56.518 m. Best full-window errors for 196a, 199a, 199b and 199c
+are 762.175, 322.518, 85.057 and 164.671 m. The photograph of 199b
+cannot establish the trace's identity. A separate read with pypdf,
+channel spread above 72 instead of 50, pixel means instead of medians
+and minute windows grouped by second again selected 199c, at 6747 s
+rather than 6749 s, with errors 27.934 and 334.457 m. Reject both.
+Neither search tests times missing from the minute archive.
+
+The first clean replay stopped at the PDF checksum. Three downloads
+had different creation timestamps, identical article text and
+identical Figure 1 JPEGs. The [replay fix](https://github.com/lazarevtill/whales2human/commit/24b0c066373324db4725998919f3a49d23ac51bc)
+checks the extracted image bytes before measuring the plot. Both
+hashes are in [S300M](../SOURCES.md#s300m-deep-dive-and-minute-means).

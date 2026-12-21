@@ -157,6 +157,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md) | Reuse [S148M](#s148m-norwegian-minute-records) (199a/b, 182a/b, 186a/b) and [S160W](#s160w-norway-2019-paired-tags) (241a/b, 244a/245a, 255b/c, 259a/b) for baseline windows, minute clocks, first depths, strokes and buzz starts. Fit on the former and score small net depth changes on the latter. [S95T](#s95t-norway-deployment-clocks) for field context, [S101T](#s101t-paired-tag-times) for 2017 cutoffs and [S164F](#s164f-double-deployments) via [#164](theories/failed/two-tags.md) for exclusions. [S300R](#s300r-receiver-search) reuses [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) for the Dominica receiver, clock and within-minute movement checks. For [turns](theories/failed/buzz-level.md#does-the-other-whale-reverse-direction) reuse those pressure records and marks, both Norwegian inputs for net reversals, [S174G](#s174g-gulf-trio) for candidate creaks, exposure and alignment, and [S300L](#s300l-gulf-depth-series) for three-second depths and matched comparisons. [S300A](#s300a-buzz-arrival-audit) compares the 3S labels to [S101B](#s101b-buzz-tables) and checks the same Gulf and Dominica decisions against pre-cue slowing. [S300P](#s300p-paired-recording-search) screens releases and uses the same figures and pressure tracks for all 60 minute origins. [S300B](#s300b-slowing-and-buzz-timing) uses these records and the two calves’ pitch for a pressure-triggered forecast, timing and rank checks. [S300G](#s300g-search-for-paired-recordings) checks the Azores and other catalogs and reuses the pressures including 133a for 30 movement and timing comparisons. [S300C](#s300c-which-tags-overlapped) checks overlap of the seven pairs, Azores coverage and 30 conditional turn comparisons on the same pressure records. [S300D](#s300d-atlantic-archives-and-azores-tags) checks the two Atlantic pairs, Azores releases and three movement forecasts over 100 non-overlapping schedules. |
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass) | [S300V](#s300v-what-can-be-verified) checks the timing control on every April pressure tick, the Delaware profile links, Azores figures and later submissions. Replayed the existing scores. |
+| 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-mean.md) | [S300M](#s300m-deep-dive-and-minute-means) checks new submissions, Delaware tags and Azores catalogs. Bound turns from Norwegian minute means and check short depth bins and own buzzes. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1702,6 +1703,96 @@ are metadata and publication checks only. No new data distributed.
   describe satellite tag summaries. Neither description identifies
   paired raw audio and pressure. Search results can change. No
   inference of nonexistence or permission to redistribute files.
+
+## S300M Deep dive and minute means
+
+[T-300 retest](theories/failed/buzz-mean.md), 21 December 2026 UTC.
+The forecast uses only [S148M](#s148m-norwegian-minute-records)
+and its [variable definitions and checksum](#s101c-clock-comparison).
+Credit Saana Isojunno, the Norway and 3S field teams. Reuse the
+existing baseline rows, adding depth_mean to check within-minute
+slowing and bound the retreat. Check the two outcomes against
+[S101B](#s101b-buzz-tables), Isojunno and Miller's audit and
+half-second bins, and [S300A](#s300a-buzz-arrival-audit),
+the MaskingIndicators train intervals. Use recording origins
+from S148M. A zero start count cannot show a silent interval.
+
+The separate comparison of mean and continuous outcomes reuses the
+Gulf and Dominica pressure traces, assignments, code and terms in
+[S300D](#s300d-atlantic-archives-and-azores-tags). Credit Johnson,
+SWSS, WHOI, Marques and Thomas, the Dominica Sperm Whale Project,
+Jacobs et al. and Tønnesen et al. No original rows, plotted traces
+or recordings included. All search results below were used for
+coverage only, except the separate chart identification test.
+
+### A second analysis of Delaware tags
+
+A. Fais, M. Johnson, M. Wilson, N. Aguilar de Soto and P. T. Madsen
+(2016), [Sperm whale predator-prey interactions involve chasing and
+buzzing, but no acoustic stunning](https://doi.org/10.1038/srep28562),
+Scientific Reports 6, 28562, CC BY 4.0 subject to the article's
+third-party exceptions. Credit Madsen and Johnson for fieldwork and
+Fais for analysis. [SDU copy](https://findresearcher.sdu.dk/ws/files/124271291/Sperm_whale_predator_prey_interactions_involve_chasing_and_buzzing_but_no_acoustic_stunning.pdf).
+Original PDF SHA-256
+`ca55e7c1d76b68893bc0ff7d05c974740c4c616053a6bd8d60f94f00c37584fb`.
+The repository generates a timestamp and cover. The reader verifies
+the extracted Figure 1 JPEG, SHA-256
+`0d4a99c271ac41482e0aae71e8e44c9f18966a7ae8004165e123d16c4533d8f7`.
+
+- Table 1 and Methods describe three 2003 North Atlantic deployments
+  with 96 kHz audio and 50 Hz sensors. Compare with the [cruise
+  table](#where-the-original-atlantic-material-went). 201b, 202a
+  and 206a have 56, 17 and 103 buzzes, with 48, 16 and 89 analyzed.
+  These authors grouped some interrupted sequences and filtered
+  events for analysis. The tag codes, dates and durations support
+  a link to the cruise. The table lists no 197a/b or 206c and
+  gives no per-buzz arrivals. For 206a its 3 h 47 min and five
+  foraging dives use a different dive definition from the cruise's
+  four complete deep dives. Do not transfer counts to the overlap.
+- Panel A photographs 199b in Norway. For panel B, the caption
+  identifies only a northern male. [Early and late depth matching](experiments/buzz-mean-plan.md#record-of-decisions)
+  to 196a, 199a, 199b and 199c from S148M failed. The best early
+  fit was the decoy, 199c, whose 54 minute bins contain 33 assigned
+  starts. That count cannot identify the plot. No chart-derived
+  turn scored.
+- Rechecked WHOAS [16 July](https://api.openalex.org/works/W2260199690)
+  and [25 July](https://api.openalex.org/works/W7209741138) metadata.
+  The [1912/2411 lead](https://hdl.handle.net/1912/2411) still
+  returned a human verification page. Keep the [filename conflict](#s300v-what-can-be-verified)
+  unresolved. The [WHOI lab](https://www2.whoi.edu/site/marinemammalbehaviorlab/dtag/)
+  describes synchronous sensing on a tag. That does not align two tags.
+
+### Azores and other collections
+
+- Cláudia Oliveira, [Behavioural ecology of the sperm whale in the
+  North Atlantic Ocean](https://hdl.handle.net/10400.3/3354), University
+  of the Azores thesis, indexed 2015. The [OpenAlex record](https://api.openalex.org/works/W2241369316)
+  links a PDF and [CORE](https://api.core.ac.uk/v3/outputs/61445435)
+  catalogs the document. The repository presented a verification
+  page. I could not check all appendices. No paired WAV release
+  identified. The [DETEKT files](https://zenodo.org/api/records/24692390/files)
+  and [versions](https://zenodo.org/api/records/24692390/versions)
+  again list one version and one PDF, no raw recordings. See
+  [S300D](#a-separate-azores-pair) for the distinct projects.
+- [DataONE](https://cn.dataone.org/cn/v2/query/solr/) query
+  `formatType:METADATA AND ("sw03_197b")`, replacing the ID in
+  turn with sw03_197a, sw03_206a, sw03_206c, pm10_222a and pm10_222b,
+  gave zero records each. Replacing the quoted ID with
+  `"sperm whale" AND "Azores"` or `"sperm whale" AND "DTAG"`
+  gave four and six metadata records including duplicates, dive
+  summaries, sightings or studies already screened. No qualifying
+  data identified. [Harvard Dataverse](https://dataverse.harvard.edu/api/search?type=dataset&q=%22sperm%20whale%22)
+  returned three datasets for “sperm whale” and four for
+  “Physeter macrocephalus”, including birth video, contaminants
+  and Adriatic monitoring. The [Portuguese data catalog](https://dados.gov.pt/api/1/datasets/?q=cachalote)
+  returned zero datasets for each of cachalote, DTAG and pm10_222.
+  These checks concern public indexing only. No raw data licence assumed.
+- Reviewed every [submission after #431](https://api.github.com/repos/DenisSergeevitch/whales2human/pulls?state=all&sort=created&direction=desc&per_page=100)
+  through #436, including descriptions and changed files.
+  #432 is a Spanish tow and #433 a Hawaiian hydrophone timing test.
+  #434 is an issue. #435 examines overlapping codas. [#436](https://github.com/DenisSergeevitch/whales2human/pull/436)
+  tests body movement after the same coda appears on two tags.
+  None supplies paired feeding arrivals. No external PR code run.
 
 ## Adding credit
 

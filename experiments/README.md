@@ -4493,3 +4493,39 @@ ticks and 291 overlapping turning windows in two runs. Each of the
 window by about 851 s. The count alone guarantees at least 225 empty
 shifts. The verifier checks the original 300 April case sets and
 compares that bound to the recorded control counts.
+
+### Retreats inside a minute
+
+[T-300 report](../theories/failed/buzz-mean.md)
+· [Plan and decisions](buzz-mean-plan.md)
+· [S300M](../SOURCES.md#s300m-deep-dive-and-minute-means).
+From the root, use the same Python 3.13 environment P, directories
+N, D and G as in [Reversals during vertical travel](#reversals-during-vertical-travel),
+U from [Buzzes beyond prior slowing](#buzzes-beyond-prior-slowing)
+and the full blocks.log from [Disjoint five-minute windows](#disjoint-five-minute-windows).
+Keep the PDF and logs outside the repo.
+
+```sh
+"$P" -m experiments.buzz_mean "$N/Manuscript_mtab_etab.Rd" "$G" "$D" "$G/blocks.log" --cases > "$G/mean.log"
+grep -E '^(mean,|witness|matched|abstain|all cases|first cases|movable)' "$G/mean.log"
+"$P" -m experiments.buzz_mean_check "$N/Manuscript_mtab_etab.Rd" "$U" "$G/mean.log"
+curl -fsSL --retry 3 'https://findresearcher.sdu.dk/ws/files/124271291/Sperm_whale_predator_prey_interactions_involve_chasing_and_buzzing_but_no_acoustic_stunning.pdf' -o "$G/fais.pdf"
+"$P" -m experiments.buzz_profile "$G/fais.pdf" "$N/Manuscript_mtab_etab.Rd"
+```
+
+Expect 27 detections among 173 continuous turning windows, two
+Norwegian positives on 186b and 245 abstentions on that date.
+The independent join recovers 621 decisions and checks 376 forecasts.
+The 12 unequal pairs have conditional errors .2550 and .3623.
+The chart fails identification, with 199c at 6749 s giving mean
+absolute errors of 27.901 and 311.330 m. Inspect Figure 1B, article
+page 3. The reader fixes the ticks and masks for this PDF only.
+
+The lines starting with `matched` give B, decisions, marked,
+positives, marked positives, all pairs, unequal pairs, distinct
+positive minutes, maximum pairs without reused endpoints and the
+mean outcome on the marked side followed by the two Brier errors.
+Each `edge` lists B, marked and zero-start rows, marked outcome and
+both probabilities. The CSV after CASES includes every fitted test
+decision. The separate witness lines include positive cases even if
+no fit was possible. Row numbers count from one in S148M.
