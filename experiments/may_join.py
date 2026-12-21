@@ -413,19 +413,43 @@ def matched_placebo(clips):
             "r_local": F(real) / el if el else None}
 
 
+def float_distribution(on, Wl, L):
+    """clip_distribution in floats, for planted streams (positions relative
+    to S0, windows relative to S0). Same event sweep."""
+    events = {}
+    base = 0
+    for p in on:
+        for a, b in Wl:
+            lo, hi = (a - p) % L, (b - p) % L
+            if hi > lo:
+                events[lo] = events.get(lo, 0) + 1
+                events[hi] = events.get(hi, 0) - 1
+            else:
+                base += 1
+                events[hi] = events.get(hi, 0) - 1
+                events[lo] = events.get(lo, 0) + 1
+    dist = [0.0] * (len(on) + 1)
+    cur, prev = base, 0.0
+    for u in sorted(events):
+        if u > prev:
+            dist[cur] += (u - prev) / L
+        cur += events[u]
+        prev = u
+    if L > prev:
+        dist[cur] += (L - prev) / L
+    return dist
+
+
 def power(clips, res, draws=POWER_DRAWS, seed=SEED):
+    """P(p_upper <= 0.05) under the planted ratio. Each draw builds the
+    planted onset positions and applies the actual rotation test to them:
+    the null is recomputed for every draw (review correction; the first
+    version reused the observed stream's null). Counts use the same random
+    stream as before; planted positions use a second stream (seed + 1)."""
     if res["p_upper"] is None:
         return None
     rng = random.Random(seed)
-    null = res["null"]
-    tail = {}
-    acc = F(0)
-    for t in sorted(null, reverse=True):
-        acc += null[t]
-        tail[t] = acc
-    def p_of(t):
-        ks = [k for k in tail if k >= t]
-        return tail[min(ks)] if ks else F(0)
+    rng_pos = random.Random(seed + 1)
     prepared = []
     for stem in sorted(clips):
         c = clips[stem]
@@ -437,17 +461,38 @@ def power(clips, res, draws=POWER_DRAWS, seed=SEED):
         mw = measure(W)
         q = min(1.0, float((PLANT_RATIO - 1) * mw / (L - mw)))
         Wl = [(float(a - c["S0"]), float(b - c["S0"])) for a, b in W]
-        prepared.append((on, Wl, float(L), q))
+        prepared.append((on, Wl, float(L), q, float(mw)))
     hits = 0
     for _ in range(draws):
         t = 0
-        for on, Wl, L, q in prepared:
+        total = [1.0]
+        for on, Wl, L, q, mw in prepared:
             u = rng.random() * L
+            planted = []
             for p in on:
                 y = (p + u) % L
-                if any(a < y <= b for a, b in Wl) or rng.random() < q:
+                if any(a < y <= b for a, b in Wl):
                     t += 1
-        if p_of(t) <= F(5, 100):
+                elif rng.random() < q:
+                    t += 1
+                    v = rng_pos.random() * mw
+                    for a, b in Wl:
+                        if v < b - a:
+                            y = b - v      # in (a, b]
+                            break
+                        v -= b - a
+                    else:
+                        y = Wl[-1][1]
+                planted.append(y)
+            d = float_distribution(planted, Wl, L)
+            new = [0.0] * (len(total) + len(d) - 1)
+            for i, x in enumerate(total):
+                if x:
+                    for j, z in enumerate(d):
+                        if z:
+                            new[i + j] += x * z
+            total = new
+        if sum(total[t:]) <= 0.05:
             hits += 1
     return hits / draws
 
@@ -785,6 +830,20 @@ def selftest():
           F(naive_o) / naive_e > 1)
     check("matched placebo uses only the fully covered cue and gives R_local 1",
           mp["cues"] == 1 and mp["r_local"] == 1)
+    # power recomputes the rotation null for each planted draw: ten evenly
+    # spaced onsets and one 1 s window in a 10 s clip. Reusing the observed
+    # null gives about 0.56; the actual test on planted streams about 0.06.
+    tc = {"sw906a_Coda_1": {"tag": "sw906a", "date": "d10", "S0": F(0), "S1": F(10),
+                            "wearer": [dict(_row(2, 1, [F(2), F("2.001")]), flag=False)],
+                            "other": [_row(3 + k, 0, [F(k) + F(1, 2), F(k) + F(3, 4)])
+                                      for k in range(10)]}}
+    tr = score(tc)
+    tp = power(tc, tr)
+    check(f"power uses the planted stream's own null (toy {tp:.3f})", 0.02 < tp < 0.12)
+    fd = float_distribution([1.0, 4.5, 7.0], [(2.0, 3.0), (6.0, 6.5)], 10.0)
+    ed = clip_distribution(on, Wg, F(0), F(10))
+    check("float distribution matches the exact sweep",
+          all(abs(fd[k2] - float(ed.get(k2, 0))) < 1e-12 for k2 in range(len(fd))))
     # post hoc disputed-sheet sensitivity drops those sheets from scoring
     dsh = sheets_from({"sw140b_Coda_27": ("d8", [_row(2, 1, _coda(10)), _row(3, 0, _coda("10.5", 3))]),
                        "sw140a_Coda_1": ("d8", [_row(2, 1, _coda(40, 4, "0.3")), _row(3, 0, _coda("40.5", 3))])})

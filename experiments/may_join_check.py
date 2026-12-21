@@ -371,35 +371,78 @@ def placebo_matched(clips):
 
 
 # ---------------------------------------------------------------- power
-def power(clips, null_dist):
-    tail = {}
-    acc = F(0)
-    for k in sorted(null_dist, reverse=True):
-        acc += null_dist[k]
-        tail[k] = acc
-    def p_ge(t):
-        ks = [k for k in tail if k >= t]
-        return tail[min(ks)] if ks else F(0)
+def fdist(xs, W, L):
+    """Rotation count distribution in floats for one planted clip
+    (coordinates relative to S0): +1/-1 events at entry and exit of each
+    onset-window pair, swept over u in [0, L)."""
+    ev = []
+    start = 0
+    for x in xs:
+        for a, b in W:
+            e_in, e_out = (a - x) % L, (b - x) % L
+            ev.append((e_in, 1))
+            ev.append((e_out, -1))
+            if e_out < e_in:
+                start += 1
+    ev.sort()
+    out = [0.0] * (len(xs) + 1)
+    cur, last = start, 0.0
+    i = 0
+    while i < len(ev):
+        u = ev[i][0]
+        out[cur] += (u - last) / L
+        while i < len(ev) and ev[i][0] == u:
+            cur += ev[i][1]
+            i += 1
+        last = u
+    out[cur] += (L - last) / L
+    return out
+
+
+def power(clips, null_dist=None):
+    """Review correction: the rotation null is rebuilt from each planted
+    draw's onset positions (the test the plan names), not taken from the
+    observed stream. Planted positions come from Random(SEED + 1)."""
     rng = random.Random(SEED)
+    rpos = random.Random(SEED + 1)
     info = [c for c in clips if c["N"] > 0 and c["Wlen"] > 0]
     for c in info:
-        c["fW"] = [(float(a), float(b)) for a, b in c["W"]]
-        c["fxs"] = sorted(float(x) for x in c["xs"])
         c["fS0"], c["fL"] = float(c["S0"]), float(c["L"])
+        c["rW"] = [(float(a) - c["fS0"], float(b) - c["fS0"]) for a, b in c["W"]]
+        c["rxs"] = sorted(float(x) - c["fS0"] for x in c["xs"])
         wl = float(c["Wlen"])
+        c["fWlen"] = wl
         c["q"] = min(1.0, (RATIO - 1) * wl / (c["fL"] - wl))
     hits = 0
     for _ in range(DRAWS):
         t = 0
+        tot = [1.0]
         for c in info:
-            u = rng.random() * c["fL"]
-            for x in c["fxs"]:
-                y = c["fS0"] + ((x - c["fS0"] + u) % c["fL"])
-                if any(a < y <= b for a, b in c["fW"]):
+            L = c["fL"]
+            u = rng.random() * L
+            ys = []
+            for x in c["rxs"]:
+                y = (x + u) % L
+                if any(a < y <= b for a, b in c["rW"]):
                     t += 1
                 elif rng.random() < c["q"]:
                     t += 1
-        if p_ge(t) <= F(5, 100):
+                    v = rpos.random() * c["fWlen"]
+                    for a, b in c["rW"]:
+                        if v < b - a:
+                            y = b - v
+                            break
+                        v -= b - a
+                    else:
+                        y = c["rW"][-1][1]
+                ys.append(y)
+            d = fdist(ys, c["rW"], L)
+            nt = [0.0] * (len(tot) + len(d) - 1)
+            for i, pa in enumerate(tot):
+                for j, pb in enumerate(d):
+                    nt[i + j] += pa * pb
+            tot = nt
+        if sum(tot[t:]) <= 0.05:
             hits += 1
     return hits / DRAWS
 
@@ -462,6 +505,9 @@ def selftests():
     assert len(cl) == 1 and ac["rows"] == 2
     cl, ac = build(sh)
     assert not cl[0]["wearers"][0]["flag"]
+    # float planted-null sweep agrees with the exact distribution
+    fx = fdist([1.0, 5.0, 3.5], [(2.0, 3.0)], 10.0)
+    assert all(abs(fx[k] - float(d.get(k, 0))) < 1e-12 for k in range(len(fx)))
     print("self-tests: ok")
 
 

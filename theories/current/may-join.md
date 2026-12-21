@@ -39,6 +39,9 @@ sw140a and sw140b on 20 May 2018, and sw143a on 23 May 2018.
 
 ## Result
 
+Values after the four review corrections of #493. The first published
+values and each change are listed under "Corrections after review" below.
+
 | | Onsets in window (O) | Expected (E) | O / E | Exact p (O or more) |
 | --- | ---: | ---: | ---: | ---: |
 | **Pooled, 15 informative clips** | **45** | **32.13** | **1.40** | **0.021** |
@@ -69,7 +72,8 @@ inconclusive.**
   explaining part of the excess. It does not identify a cause.
 - If the true ratio were 1.78×, only **3.4%** of planted draws gave 45 or
   fewer (2.9% before the wearer-credit correction). The May excess is therefore smaller than the S19A estimate.
-- 23 May alone had power 0.58 at 1.78× (20 May alone 0.96). That date is too small to show
+- 23 May alone had power 0.65 at 1.78× (20 May alone 0.95; earlier
+  version 0.58 and 0.96, before the power correction below). That date is too small to show
   a reversal on its own.
 
 ### Corrections after review (#493)
@@ -117,6 +121,18 @@ Earlier published numbers stay here. Each correction is a separate commit.
    22], E_local 29.25, **R_local 1.368**. It stays above 1, and as before
    the −5 s and +3 s shifts reach or pass the real count, so the local
    comparison still does not separate onset locking from shared activity.
+4. **Power under the planted ratio (implementation correction).** The plan
+   defines power as the chance that the test reaches p ≤ 0.05 on planted
+   data. The first scorer and the checker took p from the observed stream's
+   rotation null, although planting moves onsets and changes that null
+   (a 10 s toy clip with ten evenly spaced onsets and one window gives
+   0.56 that way, 0.08 with the actual test). Both scripts now rebuild each
+   draw's planted onset positions and recompute its rotation null (floating
+   point, checked against the exact sweep). On the May data the pooled
+   power is unchanged at **0.987** (1,973 of 2,000 draws either way), so the
+   failure gate is unaffected: power ≥ 0.80, but p 0.021 ≤ 0.05. Post hoc
+   per-date power: 20 May 0.956 → 0.954, 23 May 0.579 → 0.650.
+   Disputed-sheet sensitivity power 0.985 (unchanged).
 
 ### Correction during the check
 
@@ -157,8 +173,9 @@ scorer's event sweep, with the same estimand and the same exact Fractions.
 It reproduces every accounting count and every per-clip N, |W|, L, O and E.
 It also reproduces the per-tag, per-date and pooled O, E, R and exact p
 (identical rational values, printed to six decimals), the dominant-tag drop,
-the power (0.991, same seed and draw order), both secondaries and the
-verdict. The only disagreement was the placebo edge bug above, now fixed in
+the power (0.991 first, 0.987 after the corrections; same seed and draw order), both secondaries and the
+verdict. After review both scripts were corrected and extended in the same
+way, each in its own code; they agree on every corrected and post hoc number. The only disagreement was the placebo edge bug above, now fixed in
 the scorer. The checker does not repeat the S19A date-convention check or
 the planted join and avoidance self-tests, which only the scorer runs. This
 checks the calculation on the same data, not the biology.
