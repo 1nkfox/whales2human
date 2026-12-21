@@ -4252,3 +4252,26 @@ abstain), 4,893 retained steps with 983 stops and 908 cue steps in 260 codas.
 −0.00010450 nats per step, rotation p_pred 0.410 and p_rev 0.595, verdict
 **inconclusive**. The scorer prints the per-date and per-tag table on the result
 page, and the checker reproduces every number above. No manual steps.
+
+Post hoc review diagnostics (exploratory, after the recount by @siriusfreak;
+they reuse the scorer's step table and the frozen rotation draws and do not
+change the verdict). Each part takes 1–3 minutes; run them in parallel if you like:
+
+```sh
+python3 -I experiments/prolong_review.py "$D" --rotations 199 --part two
+python3 -I experiments/prolong_review.py "$D" --rotations 199 --part delay
+python3 -I experiments/prolong_review.py "$D" --rotations 199 --part split
+python3 -I experiments/prolong_review.py "$D" --rotations 0 --part ladder,power
+```
+
+Expect: 2-click cue 549 cue steps, OR 1.400 (jackknife 1.054–1.859), rotation
+mean β +0.041, p_pred 0.890, p_rev 0.115. First entries: 260 codas, median
+delay 0.317 s, 81/260 < 0.2 s, 187/260 < 0.5 s, 700 early cue steps
+(rotation mean 332.7), 115/259 same voice by the #71 rule (δ 0.05 ms). Split:
+early OR 1.386 (1.056–1.820), late 0.425 (0.248–0.728), rotation p 0.190
+(early, two-sided) and p_pred 0.005 (late); without `lg`, `lr` 1.611 / 0.803;
+pre-entry gap percentile 0.31 / 0.81; type × click 1.280 / 0.553; within
+1+1+3 0.951 / 0.962. Ladder: 1.391, 1.142, 0.911, 0.934, without `lg` 1.319,
+without `lg`, `lr` 1.277, tag fixed effects 0.961, click × previous length
+0.934. Power: SE 0.1393, detectable OR 0.677 / 1.477, refutation rule fires
+with probability 0.50 under OR 1.
