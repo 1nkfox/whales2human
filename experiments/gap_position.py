@@ -50,8 +50,10 @@ def opportunities(rows, bad):
             elif times[p.start] > 1 or times[a.start] > 1 or (
                     i+1 < len(seq) and seq[i+1].start <= t):
                 counts['competition'] += 1
-            elif t >= flag or p.row in bad:
-                counts['credit'] += 1
+            elif t >= flag:
+                counts['release'] += 1
+            elif p.row in bad:
+                counts['prior_disputed'] += 1
             elif min(len(a.gaps), len(p.gaps)) < 2 or copy(a, p):
                 counts['short_or_copy'] += 1
             else:
@@ -66,10 +68,16 @@ def opportunities(rows, bad):
             b = next((c for c in seq[i+1:] if c.role == 1), None)
             if not b or b.start > t+10:
                 counts['missing'] += 1
-            elif times[b.start] > 1 or b.end >= flag or b.row in bad:
-                counts['ambiguous'] += 1
-            elif len(b.gaps) < 2 or copy(a, b):
-                counts['unusable'] += 1
+            elif times[b.start] > 1:
+                counts['target_tie'] += 1
+            elif b.end >= flag:
+                counts['target_release'] += 1
+            elif b.row in bad:
+                counts['target_disputed'] += 1
+            elif len(b.gaps) < 2:
+                counts['target_short'] += 1
+            elif copy(a, b):
+                counts['target_copy'] += 1
             else:
                 clear = all(sorted(c.gaps)[-1]-sorted(c.gaps)[-2] > D('.010')
                             for c in (p, a, b))
