@@ -4,12 +4,25 @@ T02 · [#864](https://github.com/DenisSergeevitch/whales2human/pull/864) ·
 @yes-i-like-pina-coladas with Codex · [Frozen plan](../../experiments/audible-start/plan.md)
 · [Replay and inputs](../../experiments/audible-start/README.md)
 
-**The timing association reproduced. Our audio forecast failed.** In May
-2018 the tagged whale often began a coda within a second of a series
-credited to another whale. When we had to pick the opening out of the
-sound ourselves, the forecast got worse on May 20 and improved slightly
-on May 23. Giving the model the published opening marks helped on both
-days. Those marks can depend on sounds that arrive after the forecast.
+**We recomputed the May hazard ratio of 2.10. Transfer to May 23
+was inconclusive and the audio forecast failed.** The tag wearer often
+started within a second of a series credited to another whale. A detector
+using sound alone to find the opening made the forecast worse on May 20
+and slightly better on May 23.
+
+**Does the opening add anything beyond ordinary clicks?** Giving the
+model the published opening marks helped on both days. Once both models
+knew whether *any* other-role click occurred in the same band, the extra
+gain from the opening fell from +3.004 to **+0.797** on May 20 and from
++0.983 to **−0.967** on May 23, in nats per 1,000 forecasts. That fails
+the two-date rule even with perfect access to the labels. Both labels
+are retrospective. The detector's failure alone cannot settle the
+association seen in the worksheets.
+
+[Independent recount by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/864#pullrequestreview-6443840807)
+and [our follow-up](../../experiments/audible-start/stability.py).
+The commit history records the order of the plan and scorer but cannot
+verify when scoring happened. All tests are exploratory on reused dates.
 
 ## Checking the original comparison
 
@@ -30,7 +43,8 @@ positive when including the onset helped. Each day trains the other.
 | Full screen, omit 143a clip 8 | 215 | 45 / 25.21 | 1.96 | +0.02432 | −0.01722 |
 | Full screen, omit both | 191 | 44 / 22.60 | 2.24 | +0.03388 | −0.03480 |
 
-The original pooled gain was +0.027459 per start. Of 274 wearer rows,
+Pooled gains per start in row order were +0.027459, +0.028586,
++0.028743, +0.031522, +0.007708 and +0.002954. Of 274 wearer rows,
 one conflicted, one overlapped the next and 14 lacked follow-up. Ten
 of 258 intervals were censored. Eight sheets with 243 rows lacked
 usable roles. For the full screen we checked sw140b clips 19, 21 and 26
@@ -40,13 +54,21 @@ least one wearer credit, flagged 21 launch rows including the original
 two. Requiring both tags to credit their wearers recovers the nine
 disputed rows in 140a clips 15 and 16 reported in
 [#794](https://github.com/DenisSergeevitch/whales2human/pull/794).
+That stricter rule also clears both launch flags, 140a/16 line 21 and
+140b/27 line 58. Only one tag credits its wearer in that pair.
 Neither rule establishes the true caller.
 
-The two individual omissions and double-credit restriction are follow-ups.
-Dropping either of the disputed clips from the full screen flips the weak
-May 23 gain. Removing 140b/27 changes the training data for that day.
-The HR stays above one throughout. The original association and the
-ability to forecast another date are separate questions.
+**The May 23 gain is consistent with zero.** For the original screen,
+the reviewer reports a fixed-fit worksheet bootstrap interval of
+−0.057 to +0.060 around +0.0042 nats/start. We rebuilt the competing
+credits and risk sets and refit both models after dropping each of 19
+eligible sheets in turn. Five deletions reversed the May 23 gain
+(140a/16, 140b/25, 140b/27, 143a/5, 143a/8), with a range across all
+deletions of −0.0296 to +0.0139. May 20 stayed positive (+0.0233 to
++0.0662) and the hazard ratio ranged from 1.82 to 2.50. With all 30
+sheets for screening, three deletions reversed May 23 (140b/25,
+140b/27 and 143a/8). Dropping a May 20 sheet changes training for
+May 23. These deletion and double-credit checks are post hoc.
 
 ## Forecasting without the incoming label
 
@@ -90,8 +112,9 @@ from 5.63% to 3.42%. In 143a clip 4 at 24.2 s it helped, raising
   preparation to call.
 * On clocks with room for a mirrored future window, the earlier marked
   opening gained +3.010 and +1.026. A **later** opening still gained
-  +1.117 and +0.163. That offline control is compatible with shared
-  activity or timing in either direction.
+  +1.117 and +0.163, about 37% and 16% of the earlier gains. These
+  smaller gains leave room for shared activity or two-way timing.
+  They do not measure a causal fraction.
 
 ## Was there a pulse at the mark?
 
@@ -105,9 +128,11 @@ transient can also be another click or an echo. The delayed copies
 considered in [#485](https://github.com/DenisSergeevitch/whales2human/pull/485)
 make source attribution particularly uncertain.
 
-Across all eligible frames detector AUC was 0.974 and 0.994. Most
-frames have no opening. Taking as many highest-ranked frames as there
-were marked other openings recovered just 21/128 and 4/43 exactly.
+Across all eligible frames detector AUC was 0.974 and 0.994. Only
+128/103,727 (0.12%) and 43/94,242 (0.046%) frames contained a marked
+other opening. Taking as many highest-ranked frames as there
+were marked other openings gave precision of just 21/128 (16%) and
+4/43 (9%) for the exact frame.
 
 [After seeing the scores](../../experiments/audible-start/challenges.md)
 we compared click one directly with click two from the same series.
@@ -120,12 +145,9 @@ present. Ranking all clocks and taking the same number at the top
 found openings in only 88/206 and 32/91. These counts use known
 prevalence for diagnosis.
 
-One more check gave both models a retrospective label for **any**
-other-role click in the band. Adding the marked opening then gained
-+0.797 and −0.967. Adding the audio score gained −0.525 and +0.026.
-Even restricting the maximum score to marked openings (zero elsewhere)
-gave −0.230 and −0.003. Whether ordinary activity is already known
-matters for what the opening adds.
+With the any-click control above, adding the audio score gained
+−0.525 and +0.026. Restricting the maximum score to marked openings
+(zero elsewhere) gave −0.230 and −0.003.
 
 ## Decision
 

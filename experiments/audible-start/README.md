@@ -39,6 +39,7 @@ P=experiments/audible-start
 "$PY" -I "$P/run.py" "$D" "$D/clocks.csv"
 "$PY" -I "$P/check.py" "$D" "$D/clocks.csv"
 "$PY" -I "$P/challenge.py" "$D"
+"$PY" -I "$P/stability.py" "$D"
 ```
 
 * [run.py](run.py) prints the annotated comparisons, waveform controls,
@@ -53,7 +54,16 @@ P=experiments/audible-start
   from each prior start using Decimal, worksheet column five and ffprobe,
   checks every target and recomputes gains from probabilities. Expect
   2,648 clocks / 107 starts / −0.44133 and 2,108 / 69 / +0.12279.
-  This checks alignment and scoring, not an independent model fit.
+  Allow an absolute difference of 0.00005 nats per 1,000 forecasts
+  in each audio gain for optimizer stopping differences across systems.
+  The clock and outcome checks remain exact.
+* [stability.py](stability.py) repeats the post-review single-sheet
+  deletions. For each of 19 role-labelled launch sheets in turn,
+  recompute flags, risk sets, the pooled HR and both cross-date fits.
+  Keep alternate views for flags only in the second screen. Expect
+  0 and 5 nonpositive gains on May 20 and 23 for launch, then 0 and 3
+  for the full screen. The bootstrap interval in the report is from
+  [the independent review](https://github.com/DenisSergeevitch/whales2human/pull/864#pullrequestreview-6443840807).
 * [challenge.py](challenge.py) checks prefix invariance at one cutoff per
   file, first vs second frames (95 and 40 first wins), and what survives
   knowing any other click occurred (marked gains +0.797 and −0.967).
