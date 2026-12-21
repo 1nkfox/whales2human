@@ -204,3 +204,15 @@ The two files have 48 pairs, none yet corroborated by two extra
 sensors. Also count whether the same unusual-click alarm repeats on
 A2 and A3. This is a diagnostic of receiver dependence after the
 first two development files. Never use agreement to change a score.
+
+## Freeze for the reserved dates
+
+On [both development dates](https://github.com/Waland2/whales2human/commit/ab21317850e30ea02a8002934e84a5afcd72fd75),
+profile 48/64 vs 55/64 level and 55/64 combined. Forecast Brier
+.17750 vs .18339, but B's own flag gave .17512 and substituting
+waveform alternatives reversed the gain. The A3 and A1 profile
+controls looked stronger (59 and 62). Add A3's own level comparison
+and print paired uncertainty for both receiver checks. These are
+secondary diagnostics. No receiver selection or change to the tests.
+The reserve inputs are still downloading. File names, groups and
+all decisions stay as planned.

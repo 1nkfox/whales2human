@@ -76,12 +76,15 @@ def assign(data):
         template = data[i, :, :3, w, 1:].mean(axis=1)
         return credit(data[0, :, 3, w, 1:], template)
 
+    other = {}
+    if len(x) > 2:
+        other = dict(third=shape(2), third_db=credit(q[:, 0], np.median(x[2, :, :3, 0], axis=1)))
     return dict(profile=shape(1), level=level,
                 combined=shape(1) if small_ref or small_q else level,
                 within=shape(0), local=local, same=credit(q[:, 1:], x[1, :, 3, 1:]),
                 blank=shape(1, 1), ref3=int(small_ref), query3=int(small_q),
                 flag=unusual(x[0, 0, :, 1:]), own=unusual(x[0, 1, :, 1:]),
-                loud=unusual(x[0, 0, :, 0]), **({"third": shape(2)} if len(x) > 2 else {}))
+                loud=unusual(x[0, 0, :, 0]), **other)
 
 
 def separated(times, ms, width=24):
@@ -355,7 +358,7 @@ def check_hidden(channels, rows, f, primary):
 
 
 def scores(rows):
-    names = ("profile", "level", "combined", "within", "same", "blank", "third", "local")
+    names = ("profile", "level", "combined", "within", "same", "blank", "third", "local", "third_db")
     accuracy = np.array([[r[k] for k in names] for r in rows])
     print("pairs", len(rows), "wins", dict(zip(names, accuracy.sum(axis=0).tolist())),
           "profile alone/level alone", int(sum(accuracy[:, 0] > accuracy[:, 1])),
@@ -428,9 +431,11 @@ def report(rows):
                 actual += .2*(np.array([0, 1])-r["base"])-.01
         bounds.append(actual/len(day))
     a = np.array(a)
-    print("equal dates profile level combined within same blank third local", a.mean(axis=0).round(6))
+    print("equal dates profile level combined within same blank third local third_db", a.mean(axis=0).round(6))
     uncertainty("profile", a[:, 0]-a[:, 1])
     uncertainty("combined", a[:, 2]-a[:, 1])
+    uncertainty("within A1", a[:, 3]-a[:, 7])
+    uncertainty("from A3", a[:, 6]-a[:, 8])
     for key in ("past", "ref3", "query3", "either3", "both3", "fresh", "strict", "isolated", "one", "clean"):
         g = [r for r in rows if r[key]]
         if g:
