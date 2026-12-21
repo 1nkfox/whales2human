@@ -2202,9 +2202,9 @@ The 2019 log loss goes from .412978 to .402993 on 411 decisions
 with 51 starts. Expect 21/999 shifts matching or beating the observed
 saving, a gain on one of four pairs and the final line `RETIRE`.
 
-## Support for two actions together
+## T02 · Turn and call
 
-[Rebuild the five-date roster and conditional tables](section-support.md) with the [S19A annotations](../SOURCES.md#s19a-retagged-deployment). None of 15 recording sections contains all four pulse and start combinations.
+[Rebuild the five-date roster and conditional tables](section-support.md) with the [S19A annotations](../SOURCES.md#s19a-retagged-deployment). None of 15 recording sections contains all four pulse and start combinations. The [failed forecast](../theories/failed/section-support.md) includes its own optional sensor replay.
 
 ## Return clock
 

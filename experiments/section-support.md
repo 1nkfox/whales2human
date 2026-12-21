@@ -1,6 +1,19 @@
-# Testing an association within sections
+# T02 · Turn and call
 
-[Question](../theories/current/section-support.md) ·
+**Under the exact test holding all three pairwise tables fixed within
+each section, none of 15 sections can test the interaction for this
+pulse rule.** Six-second spacing leaves 65 decisions and 12 marked
+starts. Even freeing both the cue and movement labels, the best possible
+power at 5% size for a threefold interaction is 9% on this schedule.
+
+This is a counting check for researchers deciding whether to extract
+movement features. It says nothing about whether a whale heard a call.
+Shared activity can change across sections. Pooling sections changes
+the question.
+
+@ZabelinK with OpenAI Codex · exploratory methods note · 2026-12-21 ·
+[Failed forecast and scores](../theories/failed/section-support.md) ·
+[Shared rhythm](../theories/current/shared-rhythm.md) ·
 [Plan](section-support-plan.md) · [Roster](section_roster.py) ·
 [Exact calculation](section_limit.py)
 
@@ -59,6 +72,33 @@ in either roster. A full table is necessary and may still be insufficient
 for a specific M. Removing cases without replacement or splitting a
 section cannot fill an empty cell.
 
+## How much is determined by the section sizes?
+
+A complete table needs both cue values among starts and among non-starts.
+With spacing, seven sections have no starts, five have just one, two
+have only starts with at least two cases, and only one has at least
+two of each outcome. That last section, on 115b, has just one variable
+opening. No allocation of the 12 starts respecting the section totals
+could give a complete table.
+
+With all 104 decisions the corresponding counts are 7, 4, 2 and 2.
+On 115b the section with three starts among seven issues still has only
+one variable opening. On 100b the other eligible section has three
+variable and two steady openings. Both starts are in the steady group.
+If those two flags were assigned uniformly among the five openings,
+splitting them between cues has probability 3 × 2 / 10 = .6. The chance
+of no complete section would be .4 on the full roster and 1 after
+spacing. This hypothetical allocation illustrates scarcity. It is not
+a randomization test of whale behavior.
+
+We emphasize spacing following [@siriusfreak’s review](https://github.com/DenisSergeevitch/whales2human/pull/849#pullrequestreview-6444121790).
+The four-second start windows overlap for 22 pairs of decisions in the
+same section on the full roster. Only one such pair is in a section
+with at least two starts and two non-starts (115b at about 69.90 and
+73.63 seconds). No overlapping pair has two positive flags. Spacing
+removes overlap between the forward windows. Earlier histories can
+still overlap, and exchangeability does not follow from spacing.
+
 ## Proof and an optimistic limit
 
 Fix the X,W table in a section. In each of its four cells, count how
@@ -89,10 +129,28 @@ likelihood ratio increases with the total, no size .05 conditional
 test has greater power against that alternative. Take the maximum over
 all possible margins. Reversing M gives the same bound for 1/R.
 
-| R | All | Spaced |
+| R | Spaced | All |
 |---|---:|---:|
-| 3 | 61/300 | 9/100 |
-| 9 | 543/1100 | 27/220 |
+| 3 | 9/100 (9%) | 61/300 (about 20.33%) |
+| 9 | 27/220 | 543/1100 |
+
+For a prespecified direction write r = max(R, 1/R). The maximizing
+null counts, after removing constants and common factors, are (2,1)
+when spaced and (12,8,1) for all. The spaced test takes 3/20 of the
+upper atom. The full test takes the top atom and 1/160 of the middle
+atom. The maximum power functions are
+
+    Spaced    3r / [20(r+2)]
+    All       r(20r+1) / [20(r+2)(r+6)]
+
+The checker compares each candidate with every other attainable
+histogram. After clearing positive denominators and writing r = 1+x,
+the winning power minus each rival has a numerator with nonnegative
+coefficients. Thus the formulas hold for every x ≥ 0. With spacing,
+power stays strictly below 15% for finite r, reaching 25/167 at
+r = 1,000. For all cases the optimistic maximum reaches 80% only at
+r = (127 + √19201)/8 ≈ 33.196. These are bounds under the specified
+table model, including its independence assumptions.
 
 With X as observed, the conditional statistic is constant. A randomized
 test can achieve 5% power by chance alone. These limits concern a single
@@ -105,6 +163,8 @@ cells remain. Replaying a calculation does not add encounters.
 
 * [#685](https://github.com/DenisSergeevitch/whales2human/pull/685)
   by @Takexito supplied the pulse rule and invalid-code correction.
+  The proposal was still open at review. Its .09 ms cutoff was chosen
+  after inspecting pulse spacings, so it remains exploratory.
   [#688](https://github.com/DenisSergeevitch/whales2human/pull/688)
   by @ormeilu motivated the date panel and movement comparison.
 * @weals-theater examined [click three and depth](https://github.com/DenisSergeevitch/whales2human/pull/732),
@@ -140,4 +200,6 @@ steady no start, steady start). The two roster digests start with
 1df319b6 and 82f13416. Independent code using a separate onset reader
 matched both rosters. A second calculation using products of binomial
 coefficients reproduced all four power fractions. No manual labels
-or model fitting are required.
+or model fitting are required for the counting check. The limit script
+prints the spaced result first. The separate optional sensor replay is
+linked from the failed forecast.

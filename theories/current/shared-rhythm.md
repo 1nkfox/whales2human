@@ -10,7 +10,7 @@ A [five-click forecast](../failed/recipient-pace.md) on the Dominica development
 
 The [two-tag check](../failed/recipient-pace.md#can-we-check-who-made-all-three-calls) found five candidate turns within 22 seconds on 2015-04-01. The two animals were already descending. A new test needs multiple encounters and motion history for both animals.
 
-A [check of two actions together](section-support.md) asks what can be learned about a turn followed by a call when activity differs between recording sections.
+The [turn and call forecast](../failed/section-support.md) lost on four of five later dates. A [methods note](../../experiments/section-support.md) checks whether an association can be tested within sections.
 
 ## Proposed test
 
