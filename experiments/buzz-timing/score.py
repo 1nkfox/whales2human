@@ -156,11 +156,13 @@ def evaluate(group, train, primary, other, rng, details):
     deleted = [g[block != k].mean() for k in np.unique(block)]
     null, runs, fixed = rotations(primary, r, error, rng)
     linear, quadratic = 2*np.mean(error*r), np.mean(r*r)
+    flat_linear = 2*np.mean(y*r)
+    print("zero update", group, "gain", WEIGHT*flat_linear - WEIGHT**2*quadratic)
     odd = gain[cut:].mean()
     print("control", group, "odd", len(other), odd, "runs/singletons", runs, fixed,
           "linear/quadratic", linear, quadratic)
     enough = np.ptp(x) == 1 and set(y) >= {-1, 1}
-    return scores, [cut, np.count_nonzero(y), enough], [odd, no_start, linear, quadratic], deleted, null
+    return scores, [cut, np.count_nonzero(y), enough], [odd, no_start, linear, quadratic, flat_linear], deleted, null
 
 
 def summarize(results, dev):
@@ -170,7 +172,10 @@ def summarize(results, dev):
     gains = np.array([v[2]-v[3] for v in scores])
     mean = gains.mean()
     n, mixed, usable = np.sum(counts, axis=0)
-    odd, no_start, linear, quadratic = np.mean(checks, axis=0)
+    odd, no_start, linear, quadratic, flat_linear = np.mean(checks, axis=0)
+    flat_best = max(0., flat_linear)/(2*quadratic)
+    print("zero diagnostic", "gain", WEIGHT*flat_linear - WEIGHT**2*quadratic,
+          "best/gain", flat_best, flat_best**2*quadratic)
     best = max(0., linear) / (2 * quadratic)
     omit = (gains.sum() - gains)/(k-1)
     boot = np.mean(list(itertools.product(gains, repeat=k)), axis=1)
