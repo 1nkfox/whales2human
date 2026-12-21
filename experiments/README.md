@@ -4353,18 +4353,22 @@ non-wearer table error `31.6%` (S07, first sample) and `36.7%` (S04);
 waveform `16.9%`. [audio_ipi_check.py](audio_ipi_check.py) is a
 separate standard-library recount of coverage, agreement, confusion,
 weighted rates and both frozen decisions, and must print "not
-trustworthy" and "neither replacement nor validated screen". The
-`clipping` prints the share of located clicks the estimator flags as
-clipped (|x| ≥ 0.995 or a flat top; a looser flag than the 0.999 rule in
-`caller_audio.py`): wearer clicks `66.7%` on sw140a, `21.5%` on sw140b,
-`70.5%` on sw143a and `1.6%` on sw061b. The
-bound scripts import the published T-176, T-403 and pair-voice code
-unchanged and print, at rate 0.225: A-B-A-B supported median `10`
-of 75 with both alternatives `0`; larger-group difference median
-`-0.115`; pair-voice two voices in `165/200` draws for 090a/b and
-091a/b. The pair-voice bound needs a checkout of
+trustworthy" and "neither replacement nor validated screen".
+
+`clipping` prints the share of located clicks that the estimator flags
+as clipped (|x| ≥ 0.995 or a flat top). This flag is looser than the
+0.999 rule in `caller_audio.py`. Wearer clicks: `66.7%` on sw140a,
+`21.5%` on sw140b, `70.5%` on sw143a and `1.6%` on sw061b.
+
+The bound scripts import the published T-176, T-403 and pair-voice code
+unchanged. At rate 0.225 they print: A-B-A-B supported median `10` of
+75 with both alternatives `0`; larger-group difference median `-0.115`;
+pair-voice two voices in `165/200` draws for 090a/b and 091a/b. The
+pair-voice bound needs a checkout of
 [#PR-T297](https://github.com/DenisSergeevitch/whales2human/pull/PR-T297)
-for `--code`. The `score` and `census` steps need the blind readings:
-with your own readings the numbers will differ, and with ours (not
-published) they reproduce exactly. The readings and per-view values are not committed: S19A and S04
-carry no dataset licence, so only aggregates are published.
+for `--code`.
+
+The `score` and `census` steps need the blind readings. With your own
+readings the numbers will differ; with ours they reproduce exactly. The
+readings and per-view values are not committed: S19A and S04 carry no
+dataset licence, so only aggregates are published.
