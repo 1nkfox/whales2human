@@ -25,6 +25,7 @@ SEED = 20261221
 TOL = Fraction(2, 1000)        # duplicate rule: every gap within 2 ms
 WIN = Fraction(60)             # feature window [t0 - 60, t0]
 HIST = Fraction(120)           # rows started in [t0 - 120, t0) form the history
+REACH = Fraction(10)           # post hoc sensitivity: an unknown end lies <= 10 s after the first click
 CAP = 3
 LAM = 1.0
 SHUFFLES, POWER_REPS, POWER_SHUF = 10000, 20, 500
@@ -92,6 +93,7 @@ def load(root, hashes):
                            r["Whale"].strip(), r["guy_coda_type"].strip(),
                            dates.get(r["codaNUM2018"]))
             row["sclan"] = clans.get(r["codaNUM2018"])
+            row["duration"] = Fraction(r["Duration"])
             rows.append(row)
     tagdate, tagclan = {}, {}
     for t in sorted({r["tag"] for r in rows}):
@@ -103,6 +105,8 @@ def load(root, hashes):
         r["tdate"], r["clan"] = tagdate[r["tag"]], tagclan[r["tag"]]
     longest = max(r["clicks"][-1] - r["start"] for r in rows)
     assert longest < WIN, longest
+    # the REACH sensitivity needs every stored Duration (3.453 s at most) below REACH
+    assert max(r["duration"] for r in rows) < REACH
     return rows, tagdate, tagclan
 
 
@@ -139,13 +143,16 @@ class Tag(list):
         return self[bisect.bisect_left(self.starts, lo):bisect.bisect_left(self.starts, hi)]
 
 
-def evaluate(x, tag, flagged, lookback=None):
+def evaluate(x, tag, flagged, lookback=None, reach=None):
     """(reason, None) or ("retained", case dict) for one wearer row.
 
     Step 3 follows the plan text: any wearer row that started before t0
     (no time limit) whose last click is after t0 or unknown. `lookback`
     = 120 reproduces the first run, which only checked rows started in
-    [t0 - 120, t0); it is kept as a labelled sensitivity analysis."""
+    [t0 - 120, t0); it is kept as a labelled sensitivity analysis.
+    `reach` (post hoc sensitivity, not in the plan) bounds an unknown end
+    at first click + reach: such a wearer row then blocks only if
+    t0 - start <= reach. Steps 4-6 are unchanged."""
     if x["clan"] != "EC1":
         return "not EC1 tag", None
     if x["line"] in flagged:
@@ -154,7 +161,12 @@ def evaluate(x, tag, flagged, lookback=None):
     earlier = [r for r in tag.started(t0 - HIST, t0) if r is not x]
     before = tag.started(t0 - lookback, t0) if lookback else tag[:bisect.bisect_left(tag.starts, t0)]
     for w in before:
-        if w is not x and w["focal"] == 1 and (w["end"] is None or w["end"] > t0):
+        if w is x or w["focal"] != 1:
+            continue
+        if w["end"] is None:
+            if reach is None or t0 - w["start"] <= reach:
+                return "wearer already calling", None
+        elif w["end"] > t0:
             return "wearer already calling", None
     own = [w for w in earlier if w["focal"] == 1 and w["end"] is not None
            and t0 - WIN <= w["end"] <= t0]
@@ -177,7 +189,7 @@ def evaluate(x, tag, flagged, lookback=None):
     return "retained", case
 
 
-def select(rows, flagged, lookback=None):
+def select(rows, flagged, lookback=None, reach=None):
     tags = defaultdict(list)
     for r in rows:
         tags[r["tag"]].append(r)
@@ -188,7 +200,7 @@ def select(rows, flagged, lookback=None):
         for x in tags[t]:
             if x["focal"] != 1:
                 continue
-            reason, case = evaluate(x, tags[t], flagged, lookback)
+            reason, case = evaluate(x, tags[t], flagged, lookback, reach)
             table[t][reason] += 1
             if case:
                 cases.append(case)
@@ -417,6 +429,14 @@ def self_test():
     old = make_row(12, "t", 41, ["0.1"] * 40, "-500", W, "1")
     assert evaluate(tgt, setup([old, own, tgt]), set())[0] == "wearer already calling"
     assert evaluate(tgt, setup([old, own, tgt]), set(), 120)[0] == "retained"
+    # REACH sensitivity: an unknown-end wearer row blocks only within 10 s of its first click
+    assert evaluate(tgt, setup([old, own, tgt]), set(), None, REACH)[0] == "retained"
+    near = make_row(13, "t", 41, ["0.01"] * 40, "10", W, "1")              # t0 - start = 10
+    assert evaluate(tgt, setup([own, near, tgt]), set(), None, REACH)[0] == "wearer already calling"
+    nearer = make_row(13, "t", 41, ["0.01"] * 40, "9.999", W, "1")        # 10.001 s before t0
+    assert evaluate(tgt, setup([own, nearer, tgt]), set(), None, REACH)[0] == "feature unknown"
+    # ...and a known end after t0 still blocks under REACH
+    assert evaluate(tgt, setup([own, lw, tgt]), set(), None, REACH)[0] == "wearer already calling"
     # own coda must end in the window
     far = make_row(1, "t", 5, ["0.2"] * 4, "-45", W, "1", IDENTITY)       # ends -44.2
     assert evaluate(tgt, setup([far, tgt]), set())[0] == "no recent own coda"
@@ -464,9 +484,9 @@ def self_test():
 
 # ---------------------------------------------------------------- main
 
-def report(rows, flagged, tagdate, tagclan, lookback):
-    table, cases = select(rows, flagged, lookback)
-    _, nodup = select(rows, set(), lookback)
+def report(rows, flagged, tagdate, tagclan, lookback, reach=None):
+    table, cases = select(rows, flagged, lookback, reach)
+    _, nodup = select(rows, set(), lookback, reach)
     kept = {c["line"] for c in cases}
     removed = [c for c in nodup if c["line"] not in kept]
     print("\nCandidates (wearer rows) by tag and first failing reason")
@@ -557,15 +577,23 @@ def main():
     print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
     sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
     print(f"\nSensitivity verdict: {sverdict}")
+    print("\n=== Post hoc sensitivity (review): an unknown end is bounded at first click + 10 s ===")
+    rverdict, rcases = report(rows, flagged, tagdate, tagclan, None, REACH)
+    print(f"\nREACH sensitivity verdict: {rverdict}")
     if args.cases:
-        with open(args.cases, "w", newline="") as f:
-            w = csv.writer(f, delimiter="\t", lineterminator="\n")
-            w.writerow(["tag", "line", "date", "voices", "own_prev", "own_frac", "oth_log",
-                        "oth_frac", "y"])
-            for c in sorted(cases, key=lambda c: (c["tag"], c["line"])):
-                w.writerow([c["tag"], c["line"], c["date"], c["voices"], c["own_prev"],
-                            f"{c['own_frac']:.12f}", f"{c['oth_log']:.12f}",
-                            f"{c['oth_frac']:.12f}", c["y"]])
+        write_cases(args.cases, cases)
+        write_cases(args.cases + ".reach10", rcases)
+
+
+def write_cases(path, cases):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        w.writerow(["tag", "line", "date", "voices", "own_prev", "own_frac", "oth_log",
+                    "oth_frac", "y"])
+        for c in sorted(cases, key=lambda c: (c["tag"], c["line"])):
+            w.writerow([c["tag"], c["line"], c["date"], c["voices"], c["own_prev"],
+                        f"{c['own_frac']:.12f}", f"{c['oth_log']:.12f}",
+                        f"{c['oth_frac']:.12f}", c["y"]])
 
 
 if __name__ == "__main__":

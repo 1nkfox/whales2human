@@ -2,7 +2,11 @@
 
 Written from the plan text only (own parser, selection loop and solver).
 Standard library only. Usage:
-    python3 -I experiments/audience_identity_check.py INPUT_DIR [--cases FILE]
+    python3 -I experiments/audience_identity_check.py INPUT_DIR [--cases FILE] [--reach S]
+
+--reach S is a post hoc sensitivity added after review (not in the plan):
+an unknown-end wearer row counts as "wearer already calling" only while
+t0 - its first click <= S seconds (the repository's REACH = 10 s).
 """
 import csv
 import hashlib
@@ -115,7 +119,14 @@ def flag_duplicates(rows, meta):
     return flags
 
 
-def select(rows, meta, flags, use_flags=True):
+def still_calling(o, t0, reach):
+    """Plan step 3 for one earlier wearer row o."""
+    if not o["known"]:
+        return reach is None or t0 - o["t0"] <= reach
+    return o["last"] > t0
+
+
+def select(rows, meta, flags, use_flags=True, reach=None):
     """Return list of (row index, reason, features-or-None) for every candidate."""
     tags = defaultdict(list)
     for i, r in enumerate(rows):
@@ -134,7 +145,7 @@ def select(rows, meta, flags, use_flags=True):
                 reason = REASONS[0]
             elif use_flags and i in flags:
                 reason = REASONS[1]
-            elif any(o["wearer"] and o["t0"] < t0 and (not o["known"] or o["last"] > t0)
+            elif any(o["wearer"] and o["t0"] < t0 and still_calling(o, t0, reach)
                      for o in others):
                 reason = REASONS[2]
             elif not any(o["wearer"] and o["known"] and lo60 <= o["last"] <= t0
@@ -281,6 +292,17 @@ def evaluate(cases, label):
     return m0 - m1, b1
 
 
+def selftest():
+    """REACH bound: unknown end blocks within reach of its first click, not after."""
+    unk = dict(known=False, t0=Decimal(0), last=Decimal(1))
+    assert still_calling(unk, Decimal(500), None)
+    assert still_calling(unk, Decimal(10), Decimal(10))
+    assert not still_calling(unk, Decimal("10.001"), Decimal(10))
+    kn = dict(known=True, t0=Decimal(0), last=Decimal(2))
+    assert still_calling(kn, Decimal("1.5"), Decimal(10))
+    assert not still_calling(kn, Decimal(2), None)
+
+
 def main(argv):
     args = argv[1:]
     cases_file = None
@@ -288,15 +310,23 @@ def main(argv):
         k = args.index("--cases")
         cases_file = args[k + 1]
         del args[k:k + 2]
+    reach = None
+    if "--reach" in args:
+        k = args.index("--reach")
+        reach = Decimal(args[k + 1])
+        del args[k:k + 2]
     if len(args) != 1:
         sys.exit(__doc__)
+    selftest()
     root = Path(args[0])
     verify(root)
     s01, rows = load(root)
     meta = tag_meta(s01, rows)
     flags = flag_duplicates(rows, meta)
-    sel = select(rows, meta, flags)
-    sel_nf = select(rows, meta, flags, use_flags=False)
+    if reach is not None:
+        print(f"POST HOC SENSITIVITY: unknown wearer ends bounded at first click + {reach} s")
+    sel = select(rows, meta, flags, reach=reach)
+    sel_nf = select(rows, meta, flags, use_flags=False, reach=reach)
 
     print("tag     date        clan  " + "  ".join(f"{r[:12]:>12}" for r in REASONS)
           + "  candidates")

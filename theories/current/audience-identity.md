@@ -71,7 +71,9 @@ history + **579 retained** (the scorer prints this by tag).
   stored). Every later sw061b coda is therefore excluded. Our first run
   used a 120 s limit that the plan does not state. The independent
   checker found the difference (see [the correction](#correction-after-the-first-run)).
-  Both versions are reported.
+  Both versions are reported. After review, a third reading bounds an
+  unknown end at the coda's first click + 10 s, the repository's REACH
+  convention (post hoc, see [review revision](#review-revision-2026-12-21)).
 - Retained: 579 cases, 355 of them 1+1+3. By `voices`: 0: 78, 1: 418,
   2: 74, 3: 9. The dominant tag for `voices ≥ 2` is **sw100b, with 25 of
   83 such cases**.
@@ -129,6 +131,32 @@ was 10%, so this version is also inconclusive. Here the dominant tag is
 sw061b, with 100 of the 177 cases that have two or more voices. Without
 its date the coefficient stays positive (+0.069), but held-out forecasts
 still get worse.
+
+**Post hoc sensitivity after review: an unknown end bounded at first
+click + 10 s (812 cases).** The repository's REACH convention (from
+[#403](https://github.com/DenisSergeevitch/whales2human/pull/403)) treats
+a coda with an unknown end as finished 10 s after its first click. The
+longest stored S19A `Duration` is 3.453 s, and both scripts assert that
+every stored `Duration` is below 10 s. Under this bound, only 4 sw061b
+cases are "wearer already calling". Every case within 120 s of the two
+unknown-end rows still abstains as "feature unknown" (plan step 5), so
+the retained cases are **the same 812 as under the 120 s rule**. All
+numbers are identical: gain −0.00176, coefficient +0.132 (13 of 13
+folds), p = 0.379, power 10%. **Inconclusive.**
+
+## Review revision (2026-12-21)
+
+A pre-publication review raised three points. We checked each against
+the frozen plan, which stays unchanged. None of them changes the
+primary analysis or the verdict.
+
+1. **Unknown coda ends on sw061b (315 cases).** Plan step 3 says "its
+   last click is after t0 **or unknown**", with no time limit. Excluding
+   these cases is the plan as written, not an implementation bug, so the
+   primary stays at 579 cases. The REACH = 10 s bound is added to both
+   scripts as a labelled **post hoc** sensitivity, with self-tests.
+   Result above: 812 cases, inconclusive. It is the same case set as the
+   first run's 120 s rule.
 
 ## Correction after the first run
 
