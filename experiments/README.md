@@ -4251,3 +4251,26 @@ minority. The first script includes the original screen baselines,
 per-date errors and counterexamples. The separate checker fits in
 original units with a diagonal penalty and verifies exact duplicates
 are absent among complete label and interval records.
+
+## Sixth label transfer
+
+[Plan](sixth-transfer-plan.md) · [T-886 transfer](../theories/current/sixth-code.md#dominica-transfer-has-twelve-calls-on-four-dates)
+
+Set G to the original [S03](../SOURCES.md#s03-galapagos-codas)
+codasp.galapagos.20260423.csv. Under an external directory D put
+[S58B](../SOURCES.md#s58b-spectral-labels) files S58B/codasp.csv
+and S58B/codamd.csv and the [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV as S19A/retag.csv. Each reader verifies its inputs. Use the
+earlier scripts beside these two. Tested with Python 3.14 and NumPy
+2.5.5, with no model files or manual labels to assign.
+
+```sh
+python3 -IB experiments/sixth_transfer.py "$G" "$D"
+python3 -IB experiments/sixth_transfer_check.py "$G" "$D"
+```
+
+Expect 14 eligible cases on six dates and 12 retained on four.
+The full rows print added, history, prefix and rotation losses
+(.275700, .290901, .271084 and .276905). The donor rows give
+added and substituted loss (.281878 vs .323595, 11 cases). Both
+readers also repeat these comparisons omitting FORK.

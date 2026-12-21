@@ -28,6 +28,6 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
-| [T-886 · Sixth automatic label](sixth-code.md) | Test independently assigned prefixes on fresh audio. Longer gaps before the minority letter cut Brier by 0.35% against stronger history and lost to the prefix rate on later dates. Retire the longest-gap rule. |
+| [T-886 · Sixth automatic label](sixth-code.md) | Seek mixed prefixes assigned from truncated audio on more dates. In Dominica only 12 cases qualified. Timing lost to the prefix rate .275700 vs .271084. Retire the longest-gap rule. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -8,7 +8,7 @@ Once the model knew the exact five-letter prefix and gap positions,
 a label change across the longest gap made the forecast worse. The
 mean gap before the minority letter helped by 0.35% against that
 richer history, below the 1% requirement. Omitting 1 May erased
-the advantage. These are automatic labels in one archive.
+the advantage. The initial screen used one archive. [The transfer](#dominica-transfer-has-twelve-calls-on-four-dates) added 12 Dominica cases, below the support threshold.
 
 [Plan before stronger comparisons](https://github.com/weals-theater/whales2human/commit/a243b90b45dfd47c7ea541f816a200aa038aad28)
 · [First 50 questions](https://github.com/weals-theater/whales2human/tree/92849d7544da059ff29b9086e06ce9f4912a5601/experiments/cue-tests)
@@ -105,3 +105,67 @@ catalogue prediction only. It identifies no listener, behavior or
 auditory distinction. The next test needs independent recordings
 with the first five codes assigned from truncated audio by a fixed
 classifier before the sixth mark is revealed.
+
+## Dominica transfer has twelve calls on four dates
+
+**Still open.** There were five returns to the minority letter.
+Timing beat the richer history but lost to the smoothed frequency
+of the outcome for the first five letters. Twelve cases on four dates
+fell short of the planned minimum of 20 on five. No threshold was
+relaxed. The earlier switch rule remains retired.
+
+[Transfer plan before scoring](https://github.com/weals-theater/whales2human/commit/45c2f03749b7343b29cfddb79d347ffb0ce61463)
+· [Commands](../../experiments/README.md#sixth-label-transfer).
+This is a new recording set for this outcome. The archive was
+already used for other questions, including #58 and #597.
+The screening results above are unchanged.
+
+Train once on the original 91 [S03](../../SOURCES.md#s03-galapagos-codas)
+cases with no Dominica calibration. After mark five the target is
+the minority label returning at mark six, conditional on six marks.
+Join Beguš et al.'s [S58B](../../SOURCES.md#s58b-spectral-labels)
+automatic strings and coda metadata by unique number to Assayag et al.'s
+[S19A](../../SOURCES.md#s19a-retagged-deployment) timestamps, gaps and
+wearer credits. Both tables use Dominica Sperm Whale Project recordings.
+An independently recorded population does not establish that labels
+were generated before the sixth click or from independent algorithms.
+
+Of 1,375 automatic rows, 153 had six or more binary letters. Role
+and recording requirements excluded 25. Names disagreed on four
+more. Another tag with a matching focal sequence excluded four.
+Matching requires equal length and all intervals within 2 ms.
+We checked the declared count and summed intervals against S58B
+duration within 1 ms. Of the remaining 120, only 14 had a minority
+letter arriving in positions two through five. Dropping two dates
+with one case each left these four days.
+
+| Date | Cases | Events | History | Added timing | Prefix rate | Rotation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 April 2014 | 2 | 1 | .769939 | .704459 | .505069 | .721550 |
+| 19 March 2015 | 4 | 2 | .123856 | .130340 | .189446 | .126349 |
+| 26 March 2015 | 4 | 2 | .170077 | .179688 | .235177 | .173126 |
+| 31 March 2015 | 2 | 0 | .099732 | .088314 | .154643 | .086596 |
+| Equal-date Brier | 12 | 5 | .290901 | .275700 | .271084 | .276905 |
+
+The timing feature averages the log gaps before the minority letter.
+The history already includes prefix and switch indicators. History
+minus added loss ranged from −.001559 to +.023471 on date omissions.
+On line 595 of codasp.csv (header included) the minority returned.
+Adding timing raised the loss from .223388 to .249635.
+
+A separate control kept the history fixed and substituted each S03
+timing feature with the same five-letter prefix. Average losses over
+donors within each test row, then over rows within date and across
+dates. One unseen prefix required abstention. On the other 11 cases
+the added loss was .281878 versus .323595 with donors. Donors come
+from a different recording set, so timing distributions may differ
+even within a prefix.
+
+FORK supplied eight cases. Dropping that wearer left four rows on
+three dates within the original panel. Added timing scored .286500,
+history .302120, prefix .249755 and rotation .294270. The donor
+comparison on these four gave .321858. A separate decimal join and
+raw-scale least-squares fit reproduced all 12 aggregate values to
+nine decimal places. More mixed openings from additional wearers
+and dates, classified from truncated audio, are needed. No inference
+about perception or a recipient follows from this small panel.
