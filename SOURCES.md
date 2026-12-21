@@ -1195,13 +1195,14 @@ summaries are our work. Other records below used for screening only.
 
 Checked titles, descriptions and file lists across all states
 in the [PR inventory](https://api.github.com/repos/DenisSergeevitch/whales2human/pulls?state=all&sort=created&direction=desc&per_page=100)
-after #416 through #421. [#417](https://github.com/DenisSergeevitch/whales2human/pull/417)
+after #416 through #422. [#417](https://github.com/DenisSergeevitch/whales2human/pull/417)
 concerns coda recruitment. [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
 repairs a replay. [#419](https://github.com/DenisSergeevitch/whales2human/pull/419)
 corrects wording. [#420](https://github.com/DenisSergeevitch/whales2human/pull/420)
 checks return timing. [#421](https://github.com/DenisSergeevitch/whales2human/pull/421)
 by @GusevV1987 studies two Mediterranean BOMBYX clips. These are
-separate from the Azores equipment. No eligible pair identified.
+separate from the Azores equipment. [#422](https://github.com/DenisSergeevitch/whales2human/pull/422)
+compares coda lengths. No eligible pair identified.
 No external PR code executed.
 
 ### Where the Azores trail leads
