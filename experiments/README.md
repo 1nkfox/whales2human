@@ -3559,3 +3559,14 @@ The checker reports these increases as negative gains.
 A [post hoc check](context-role-diagnostic.md) drops one scored date at a
 time. The small role gain changes sign on development. The original
 joint prediction still fails.
+## Stroke pause after a coda
+
+[T-PRNUM](../theories/current/stroke-pause.md) · [plan](stroke-pause-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv`, [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (only `Date`) and 21 [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files, saved as `$D/S19A/`, `$D/S01/` and `$D/S06/`. [stroke-pause.sha256](stroke-pause.sha256) lists every file. Both scripts verify the hashes. `sw16_103aprh10.mat` is not used. Tested with Python 3.12, NumPy 2 and SciPy 1.15+. SciPy reads the MAT files and supplies the Butterworth coefficients. The checker uses no NumPy code of its own.
+
+```sh
+python -I experiments/stroke_pause.py "$D" --test     # look-ahead, selection, floor and direction self-tests, about 10 s
+python -I experiments/stroke_pause.py "$D" --details  # primary, 1000 permutations, about 2 min; --details adds the post hoc case list
+python -I experiments/stroke_pause_check.py "$D" --cases checker.tsv   # independent recount, pure-Python model, several minutes
+```
+
+Expected (primary): 457 duplicate-flagged rows. Cue candidates 2,510 = 122 retained + 2,388 excluded with reasons (the exclusion counts on the [result page](../theories/current/stroke-pause.md#counts-and-exclusions)). Controls 67,837 = 20,012 retained + 47,825 excluded. Duplicates remove 88 + 10 cue cases and 24 + 18 controls. Development: 14/91 cues and 825/12,890 controls delayed. Fold gains −0.000024657, −0.000161758, +0.000002855, +0.000435840, −0.000119946 and +0.000087982. Mean +0.0000367195 (3/6 positive). Cue coefficient positive in 6/6 folds. MH by tag +0.0888 (date bootstrap 95% −0.0319 to +0.1380). Dropping 2015-03-02 and refitting gives −0.0000247751. Permutation p 0.053. `PRIMARY (development dates) verdict: inconclusive`. Later dates mean +0.0004841990 (1/6 positive), MH +0.0112. Placebo pairs 59 (8 cue-only, 3 before-only). Annotated-span controls 247, mean −0.0050933, MH +0.1469. Passing `--cases` to both scripts writes the 20,134 cases. Their labels match, and the checker prints the same fold, dominant-date and later-date gains to nine decimals.

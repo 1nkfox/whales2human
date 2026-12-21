@@ -626,6 +626,13 @@ def details(cases):
             print(f"  {label} {dname} (rate >0.3 / |rate|<=0.3 / < -0.3 m/s): cues delayed "
                   f"{sum(cu)}/{len(cu)}, controls {sum(co)}/{len(co)} = "
                   f"{(sum(co) / len(co)) if co else float('nan'):.3f}")
+    dev = [c for c in cases if c["date"] in DEV_DATES]
+    top = Counter(c["tag"] for c in dev if c["cue"]).most_common(1)[0][0]
+    rest = [c for c in dev if c["tag"] != top]
+    cu = [c["Y"] for c in rest if c["cue"]]
+    co = [c["Y"] for c in rest if not c["cue"]]
+    print(f"  development without tag {top}: cues delayed {sum(cu)}/{len(cu)}, "
+          f"controls {sum(co)}/{len(co)} = {sum(co) / len(co):.4f}")
     tags = sorted({c["tag"] for c in cases if c["cue"]})
     for tag in tags:
         t = sorted(c["t"] for c in cases if c["cue"] and c["tag"] == tag)
