@@ -2,7 +2,7 @@
 
 Owner @Takexito · [#428](https://github.com/DenisSergeevitch/whales2human/pull/428) · Parent [T01 dive intentions](dive-intention.md) · [Frozen plan](../../experiments/dive-depth-plan.md) · [Scorer](../../experiments/dive_depth.py) · [Independent check](../../experiments/dive_depth_check.py)
 
-**Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 43.9 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +103 m²). Only 4 of the 7 dives were deeper than forecast, 5 of the 7 came from one whale on one date, and the sign reverses when two more cue dives are allowed in. The question remains open. These recordings are too thin to answer it.
+**Status: inconclusive, exploratory.** Seven development dives came after annotated codas from other whales, and they went 47.7 m deeper on average than the listener's own history predicted. Adding the cue still made the held-out forecast worse (MSE +74 m²; earlier version, before 114a was pinned: 43.9 m and +103 m²). Only 4 of the 7 dives were deeper than forecast, 5 of the 7 came from one whale on one date, and the sign reverses when two more cue dives are allowed in. The question remains open. These recordings are too thin to answer it.
 
 ## The question
 
@@ -17,20 +17,25 @@ The plan was committed before the scorer existed. It is **exploratory**. All rec
 
 ## Who qualified
 
-The 22 tags with an S06 sensor file had 159 candidate descents past 100 m. Tag 114a has no sensor file. After review the S06 file for 103a (2016-04-12, a spent later date) was added to the pinned set. It adds 7 candidates and 5 retained dives on a later date. The development cohort is unchanged. Earlier version, without 103a: 21 tags, 152 candidates, 5 at record start, 9 sensor glitches and 95 retained.
+All 23 tags had an S06 sensor file, giving 165 candidate descents past 100 m. Two files were added to the pinned set after review. Both additions are post hoc, and both apply the frozen rules unchanged.
+
+- **114a** (2014-04-24, a development date), `sw14_114aprh10.mat`, SHA-256 `f01720a1…6d51`. An earlier version of this page said "Tag 114a has no sensor file." That was wrong. The file is part of S06 v2, and sw114a has wearer (`Focal` = 1) rows on 2014-04-24. It was left out only because the file was never pinned. It adds 6 candidates: 4 retained development dives (none with a cue), 1 sensor glitch and 1 with no previous dive.
+- **103a** (2016-04-12, a spent later date). It adds 7 candidates and 5 retained dives on a later date. It does not enter the development cohort.
+
+Earlier versions: with 103a but without 114a, 22 tags, 159 candidates, 10 sensor glitches, 14 with no previous dive and 100 retained. Without either file, 21 tags, 152 candidates, 5 at record start, 9 sensor glitches and 95 retained.
 
 | Reason | Dives |
 | --- | ---: |
 | tag without wearer label (133b) | 10 |
 | starts at record start | 6 |
-| sensor glitch (non-finite, a jump of more than 10 m per sample, or deeper than 2,000 m) | 10 |
+| sensor glitch (non-finite, a jump of more than 10 m per sample, or deeper than 2,000 m) | 11 |
 | dive incomplete | 1 |
-| no previous dive | 14 |
+| no previous dive | 15 |
 | coda end unknown (a row in the interval with more than 40 clicks or a zero stored gap) | 4 |
 | duplicate in history | 10 |
 | duplicate in target | 4 |
-| **retained** | **100** |
-| total | 159 |
+| **retained** | **104** |
+| total | 165 |
 
 **Cross-view duplicates.** 457 S19A rows are flagged: a wearer coda with the same click count and every gap within 2 ms on another tag of the same date, flagged on both tags. The flags removed **14 dives**: 10 whose surface interval contained a flagged row and 4 with a flagged row during the dive. The second check looks past t0. The maintainer's duplicate rule requires it, and a sensitivity run without it is reported below.
 
@@ -39,7 +44,7 @@ Most coda-rich surface intervals were lost for structural reasons. `--details` l
 | Development date | Retained dives | After ≥ 1 annotated non-wearer coda | Median depth, cue dives | Median depth, others | Tags |
 | --- | ---: | ---: | ---: | ---: | --- |
 | 2014-04-16 | 11 | 0 | – | 597 m | 106a, 106b |
-| 2014-04-24 | 6 | 1 | 873 m | 693 m | 114b |
+| 2014-04-24 | 10 | 1 | 873 m | 675 m | 114a, 114b |
 | 2014-04-29 | 15 | 0 | – | 861 m | 119a, 119b |
 | 2015-03-02 | 6 | 5 | 776 m | 480 m | 061b |
 | 2015-03-19 | 16 | 0 | – | 780 m | 078a, 078b, 078c |
@@ -52,36 +57,42 @@ The later, spent dates add 37 dives (2015-04-01, 2015-04-07, 2015-04-10, 2016-04
 
 | Gate (predicted direction: deeper) | Observed | Pass |
 | --- | --- | :---: |
-| G1 pooled held-out MSE gain > 0 | −103.20 m² (baseline 25,809.44, with cue 25,912.64; MAE 117.95 vs 118.51 m) | no |
-| G2 cue coefficient > 0 in ≥ 5/7 folds and cue-dive residual > 0 | 7/7 folds; mean baseline residual +43.93 m on 7 cue dives (−10.44 m on 56 others) | yes |
-| G3 drop 2015-03-02 from training and test, refit | +1,438.03 m² (2 cue dives left) | yes |
+| G1 pooled held-out MSE gain > 0 | −74.22 m² (baseline 24,485.85, with cue 24,560.07; MAE 115.50 vs 116.11 m) | no |
+| G2 cue coefficient > 0 in ≥ 5/7 folds and cue-dive residual > 0 | 7/7 folds; mean baseline residual +47.68 m on 7 cue dives (−9.01 m on 60 others) | yes |
+| G3 drop 2015-03-02 from training and test, refit | +1,428.08 m² (2 cue dives left) | yes |
 | G4 gain > 0 on ≥ half the test dates with cue dives | 2 of 3 | yes |
 
-**Verdict: inconclusive.** G1 failed, but the residual and coefficients point the predicted way, so the refutation rule does not apply. The date-cluster bootstrap 95% interval for the cue-minus-other residual is −2.88 to +203.07 m. Fifty of 2,000 draws had no cue dive and were skipped.
+Earlier version, before 114a was pinned (63 development dives): G1 −103.20 m² (25,809.44 vs 25,912.64; MAE 117.95 vs 118.51 m), G2 7/7 folds and +43.93 m on 7 cue dives (−10.44 m on 56 others), G3 +1,438.03 m², G4 2 of 3. Every gate has the same pass or fail as before.
+
+**Verdict: inconclusive.** G1 failed, but the residual and coefficients point the predicted way, so the refutation rule does not apply. The date-cluster bootstrap 95% interval for the cue-minus-other residual is −1.57 to +185.58 m (earlier version −2.88 to +203.07 m). Fifty of 2,000 draws had no cue dive and were skipped.
 
 The seven cue dives, with depth in m and the baseline forecast in brackets:
 
 | Date | Tag | Non-wearer / own codas | Previous max | Dive max (forecast) |
 | --- | --- | ---: | ---: | ---: |
 | 2014-04-24 | 114b | 5 / 1 | 862 | 873 (759) |
-| 2015-03-02 | 061b | 8 / 1 | 1,024 | 902 (915) |
-| 2015-03-02 | 061b | 14 / 13 | 902 | 723 (912) |
-| 2015-03-02 | 061b | 173 / 77 | 174 | **137** (528) |
-| 2015-03-02 | 061b | 31 / 9 | 137 | 776 (444) |
-| 2015-03-02 | 061b | 1 / 4 | 776 | 1,049 (785) |
-| 2015-03-26 | 085a | 40 / 41 | 830 | 815 (625) |
+| 2015-03-02 | 061b | 8 / 1 | 1,024 | 902 (916) |
+| 2015-03-02 | 061b | 14 / 13 | 902 | 723 (909) |
+| 2015-03-02 | 061b | 173 / 77 | 174 | **137** (511) |
+| 2015-03-02 | 061b | 31 / 9 | 137 | 776 (427) |
+| 2015-03-02 | 061b | 1 / 4 | 776 | 1,049 (781) |
+| 2015-03-26 | 085a | 40 / 41 | 830 | 815 (638) |
 
-The largest counterexample is the dive after the richest bout, 173 non-wearer codas on 061b, which reached only 137 m. The largest positive residual (+333 m) is the next dive, which followed that 137 m dive. A return to the whale's usual foraging depth, which a baseline built on the last dive cannot anticipate, explains it as well as a response to the 31 codas does.
+The cue dives are the same seven as before 114a was pinned. Only the forecasts moved (earlier: 759, 915, 912, 528, 444, 785, 625).
+
+The largest counterexample is the dive after the richest bout, 173 non-wearer codas on 061b, which reached only 137 m. The largest positive residual (+350 m; earlier version +333 m) is the next dive, which followed that 137 m dive. A return to the whale's usual foraging depth, which a baseline built on the last dive cannot anticipate, explains it as well as a response to the 31 codas does.
 
 ## Challenges (reported, not gates)
 
+Values are with 114a pinned. The earlier version, before 114a, is in brackets.
+
 | Check | Gain (m²) | Cue-dive residual | Reading |
 | --- | ---: | ---: | --- |
-| Binary cue (n ≥ 1) | −1,424.17 | +43.93 m (7) | worse than the count |
-| Only intervals with at least one annotated coda of any role | +27,381.00 | +14.87 m (7) | only 8 development dives on 3 dates. Dropping 2015-03-02 leaves one dive per date, and that refit is degenerate (gain 0) |
-| Without the target-window duplicate block | −1,996.05 | **−24.91 m (9)** | the two re-admitted cue dives (2015-03-31, 090a and 090b, late in their records) were shallow. The sign reverses (frozen rule: refuted) |
-| Placebo: non-wearer codas after the dive | −2,340.09 | +17.73 m (10) | coefficients positive in 6/7 folds, as for the real cue. This is consistent with a behavioural-state explanation. It does not identify one |
-| Later dates, train on all development dates (spent) | +356.22 | +51.82 m (4) | MSE 7,633.30 → 7,277.08 m². Adding 103a after review is post hoc. Its two cue dives (10 other / 7 own codas, 893.97 m; 17 / 6, 814.93 m) were deeper than forecast. These are four dives on three dates, all of them spent. Earlier version, without 103a: +226.22 m², −15.91 m on 2 cue dives, opposite sign |
+| Binary cue (n ≥ 1) | −1,251.37 (−1,424.17) | +47.68 m (7) (+43.93) | worse than the count |
+| Only intervals with at least one annotated coda of any role | +27,381.00 (unchanged) | +14.87 m (7) (unchanged) | only 8 development dives on 3 dates. Dropping 2015-03-02 leaves one dive per date, and that refit is degenerate (gain 0) |
+| Without the target-window duplicate block | −2,112.81 (−1,996.05) | **−20.79 m (9)** (−24.91) | the two re-admitted cue dives (2015-03-31, 090a and 090b, late in their records) were shallow. The sign reverses (frozen rule: refuted) |
+| Placebo: non-wearer codas after the dive | −2,169.78 (−2,340.09) | +23.33 m (10) (+17.73) | coefficients positive in 6/7 folds, as for the real cue. This is consistent with a behavioural-state explanation. It does not identify one |
+| Later dates, train on all development dates (spent) | +339.84 (+356.22) | +48.75 m (4) (+51.82) | MSE 7,593.98 → 7,254.13 m² (earlier 7,633.30 → 7,277.08). Adding 103a after review is post hoc. Its two cue dives (10 other / 7 own codas, 893.97 m; 17 / 6, 814.93 m) were deeper than forecast. These are four dives on three dates, all of them spent. Without 103a: +197.48 m² on 32 dives (earlier version, before 114a: +226.22 m², −15.91 m on 2 cue dives, opposite sign) |
 
 ## Post hoc: recovered coda ends
 
@@ -89,15 +100,17 @@ This check was added after [@vezmenov](https://github.com/vezmenov)'s review on 
 
 | Variant | Development dives | Cue dives | G1 gain (m²) | Cue-dive residual | G3 without 2015-03-02 (m²) | Verdict under the gates |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Frozen rule (primary) | 63 | 7 | −103.20 | +43.93 m | +1,438.03 | inconclusive |
-| Positive gaps where their sum equals `Duration` | 65 | 9 | **+192.28** | +62.85 m | **−186.13** | inconclusive (G3 fails) |
-| `TsTo + Duration` for every unknown end | 67 | 11 | −81.21 | +43.89 m | −163.36 | inconclusive (G1, G3 fail) |
+| Frozen rule (primary) | 67 | 7 | −74.22 | +47.68 m | +1,428.08 | inconclusive |
+| Positive gaps where their sum equals `Duration` | 69 | 9 | **+200.13** | +64.58 m | **−168.80** | inconclusive (G3 fails) |
+| `TsTo + Duration` for every unknown end | 71 | 11 | −58.26 | +45.54 m | −145.39 | inconclusive (G1, G3 fail) |
+
+Earlier version, before 114a was pinned: 63 / 65 / 67 development dives; G1 −103.20 / +192.28 / −81.21 m²; cue-dive residual +43.93 / +62.85 / +43.89 m; G3 +1,438.03 / −186.13 / −163.36 m². Under recovery G4 is now 2 of 4 test dates (earlier 3 of 4). It still passes.
 
 Recovery admits two dives, both after coda-rich intervals. On 2014-04-16, 106b's dive at t0 = 27,642.5 s followed 33 other / 30 own codas and reached 493.23 m. On 2015-03-02, 061b's dive at t0 = 4,324.6 s followed 21 other / 24 own codas and reached 1,023.71 m. The 061b dive at 15,605.6 s stays blocked by row 396, and 085a's dive at 10,504.8 s stays blocked by row 1802. Filling every end from `Duration` adds those two dives as well (148 / 86 codas, 173.73 m, and 57 / 53 codas, 608.95 m). Under recovery, G1 turns positive and G3 turns negative. Neither variant passes every gate, so **the verdict does not change**. The pooled gain still depends on the 2015-03-02 whale.
 
 ## Independent check
 
-[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 159 dispositions and all 104 retained or target-blocked cases (earlier version: 152 and 99) (tag, dive, date, counts, every feature, outcome and both predictions). The largest difference at six printed decimals is 0. Its pooled gain is −103.202292 m², the same as the scorer's, and its later-date gain is +356.223835 m². It also recomputes the post hoc recovered-end variants with its own `Decimal` arithmetic (G1 +192.276957 and G3 −186.128261 m² on 65 dives; G1 −81.207992 and G3 −163.359022 m² on 67).
+[dive_depth_check.py](../../experiments/dive_depth_check.py) was written from the plan without importing the scorer. It has its own CSV reader with `Decimal` coda ends, a vectorized dive search, its own duplicate rule and a plain-Python Gaussian elimination for the same ridge objective and standardization. It reproduces all 165 dispositions and all 108 retained or target-blocked cases (earlier versions: 159 and 104 before 114a, 152 and 99 before 103a) (tag, dive, date, counts, every feature, outcome and both predictions). The `--cases` tables of the two programs are identical apart from the scorer's extra `t0` column. Its pooled gain is −74.220200 m², the same as the scorer's, and its later-date gain is +339.840465 m² (earlier version −103.202292 and +356.223835). It also recomputes the post hoc recovered-end variants with its own `Decimal` arithmetic (G1 +200.127460 and G3 −168.797857 m² on 69 dives; G1 −58.256424 and G3 −145.388774 m² on 71; earlier version +192.276957 / −186.128261 on 65 and −81.207992 / −163.359022 on 67).
 
 ## What this cannot show
 

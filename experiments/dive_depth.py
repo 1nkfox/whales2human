@@ -546,7 +546,7 @@ def report_counts(counts, cases):
     assert sum(tot[k] for k in REASONS) == cand
     print(f"  reconciled: {' + '.join(str(tot[k]) for k in REASONS)} = {cand}")
     nos = sorted(t for t in counts if counts[t].get("_tag_no_sensor"))
-    print(f"  tags without a sensor file (no dives can be formed): {', '.join(nos)}")
+    print(f"  tags without a sensor file (no dives can be formed): {', '.join(nos) or 'none'}")
     print("Per tag (retained / candidates):")
     for tag in sorted(counts):
         c = counts[tag]
