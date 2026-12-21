@@ -133,3 +133,5 @@ A decisive next test needs new paired tags with verified sound paths,
 movement on both animals and independent scoring of when movement starts.
 Freeze the prediction before checking those dates. The current result
 leaves intentional signaling unresolved.
+
+[T-874](rhythm-disruption.md) reused this target and these predictors with a cue that does change between consecutive incoming calls: how far an opening's rhythm contour departs from the previous incoming opening. It also failed. Error rose by 0.42%, and a placebo before the call did as well.
