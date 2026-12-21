@@ -1,10 +1,10 @@
-# Counting two views of a wait in training
+# How training weights affect the comparison in #469
 
 T02 · @ZabelinK with OpenAI Codex · exploratory sensitivity analysis · 2026-12-21
 
-On four dates, a model using both tags and a short warning barely beat an own-history forecast. Give matching origins half weight on each device **only while fitting** and the average ranking flips. The same 337 test waits keep the same marks, outcomes and scoring weights. Only one date changes winner. Applying the warning improves each fitted model on average.
+The small two-tag advantage in [@vezmenov’s #469](https://github.com/DenisSergeevitch/whales2human/pull/469) falls **within the variation from ordinary training choices**. On four reused dates, the average moves from +.000323 to −.007849 nats per wait when both views of 39 paired calls get half training weight. Restoring total training mass gives −.009518. Applying just the average weight by date gives −.005924. The sign change is not specific to double credit. With double the ridge penalty the comparison stays positive.
 
-This extends [@vezmenov’s #469 and its review](https://github.com/DenisSergeevitch/whales2human/pull/469). That work already failed the .001 nats per wait target and found sensitivity to exclusions. Here neither a changed evaluation sample nor removal of a single training case is necessary. A change in the training mix suffices. So do many arbitrary changes to weights. The evidence supports a sensitivity of the comparison. It cannot say which wearer produced a call.
+This experiments note follows #469 and its review. Its .001 target was missed before these checks. All 337 test waits keep the same marks, outcomes and scoring weights in the main comparison. Only one date changes winner. The warning still improves both models on average.
 
 ## Four forecasts, one test set
 
@@ -31,7 +31,30 @@ Both O and F+ improve on average, by .015589 and .007417. Only March 19 improves
 
 Use [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) device offsets. In a role-blind graph between the two recordings, require the second clicks within 100 ms and each of the next three gaps within 1 ms. Check the second-click offset against the median of at least four unique matches more than 30 s away on both devices, allowing 100 ms. At eligible decisions require a unique match in both directions among calls with the fifth click visible. Both linked openings must have wearer credit. All 78 directed members have their match at their first eligible decision. The other 259 waits keep unit weight. The coverage and distant anchors use the archive, so this is a retrospective audit.
 
-Only **after** assigning weights check the next starts. All 39 pairs have matching next calls and the same elapsed hit bin. All 78 affected directed waits have a scored start, so the weights also change the contribution of recorded hits. In 32 cases the matched targets are also paired origins. This is strong dependence in the recorded labels. Two wearers may be credited for the same signal, or two calls may be very alike. Matching cannot adjudicate that. No assumption of identical sensor values or predictions on the two devices.
+Only **after** assigning weights check the next starts. All 39 pairs have matching next calls and the same elapsed hit bin. All 78 affected directed waits have a scored start, so the weights also change the contribution of recorded hits. In 32 cases the matched targets are also paired origins. This is strong dependence in the recorded labels. All paired origins also agree in click count. Starts align within 49.4 ms on these clocks and the first gaps agree within .4416 ms, although the gap comparison uses only gaps two through four. This strongly suggests two recordings of one signal per pair. Caller credit remains unresolved. Under equal prior weight for which of the two views to keep, the half-weight training objective equals the average objective over those choices. Its fitted coefficients need not be the average of separate fits. No assumption of identical sensor values or predictions on the two devices.
+
+## Is the sign change specific to double credit?
+
+**No.** [@siriusfreak's independent review](https://github.com/DenisSergeevitch/whales2human/pull/939#pullrequestreview-6446283550) reproduced the earlier checks and suggested comparing other training conventions and **unpaired** exclusions. We added the following [post hoc controls](paired-wait-base-plan.md). The reviewer had already found that changing the base alone could switch the sign. We specify a training-only scale, so some values differ slightly from the review.
+
+Keep the test scores fixed. Each training decision starts with weight 1, or divide by decisions in its wait, decisions on its date, or waits on its date. The last choice mirrors the relative weights in the test score. In each fold scale these initial weights to sum to the original number of **training** decisions. Then halve only the paired training weights. Also show the result of restoring the total training decision mass across all training dates after halving. Two more checks change only the original ridge coefficient before applying these operations.
+
+| Training base | Original O − F+ | Pairs halved | Halved and total mass restored |
+|---|---:|---:|---:|
+| Decision | +.000323 | −.007849 | −.009518 |
+| Wait | −.006757 | −.017641 | −.020351 |
+| Date | +.007794 | −.000324 | −.001811 |
+| Mirror scoring | +.005764 | −.001857 | −.003250 |
+| Decision, half ridge | −.006725 | −.016394 | −.017829 |
+| Decision, double ridge | +.008035 | +.001634 | +.000002 |
+
+The change is downward in all six rows. In three it changes the winner. The others include losses from the outset and a win that remains a win. Halving all training weights would be equivalent to doubling the ridge coefficient. Only changing the 78 waits also changes the composition of training. An independent implementation with a profiled intercept and Cholesky solve verified these comparisons.
+
+**Leave every paired case alone.** Instead drop a uniform sample of unpaired training waits without replacement on each date, matching the total paired weight lost in waits. This means dropping 32 of just 34 unpaired waits on April 29, none on March 19, two on March 31 and five on April 1. We cannot put 64 different unpaired halves on April 29. Draw once per date per repetition and share the draw across fits. All test cases and all features stay unchanged.
+
+In 999 draws, **964** give a negative gain and 688 give a gain no higher than the paired −.007849. The median is −.010380. Now rescale each date to its original total training decision mass in both experiments. Half-weighting pairs gives −.002909. Unpaired exclusions have median −.005542, with 839 negative and 684 at or below −.002909. This restored comparison removes the between-date change in decision mass. It does not undo changes within dates.
+
+These are large reweightings, with different wait lengths and outcomes. They show how sensitive the ranking is to the dates and training objective. They do not measure the probability of the original effect under a randomized experiment.
 
 ## Controls on the training mix
 
@@ -41,7 +64,7 @@ Only **after** assigning weights check the next starts. All 39 pairs have matchi
 
 ### Could arbitrary weights do this?
 
-In 4,999 draws, reassign the same number of half weights without replacement per physical tag and date. **4,881** reverse the ranking and **1,762** reduce O − F+ by at least the observed .008172. Further matching on decision count and whether a start was scored gives **4,998** reversals and **66** reductions that large. The tighter rule can replace at most 28 of 78 at once and retains 57.93 on average. The tag-only control can replace 48 and retains 43.36 on average. Neither is a test of exchangeability. The second explicitly uses training outcomes. Reversing the ranking is common. The size of the change depends on what the control preserves.
+These earlier controls often reuse many of the actual paired waits. In 4,999 draws, reassign the same number of half weights without replacement per physical tag and date. **4,881** reverse the ranking and **1,762** reduce O − F+ by at least the observed .008172. Further matching on decision count and whether a start was scored gives **4,998** reversals and **66** reductions that large. The tighter rule can replace at most 28 of 78 at once and retains 57.93 on average. The tag-only control can replace 48 and retains 43.36 on average. Neither is a test of exchangeability. The second explicitly uses training outcomes. Reversing the ranking is common. The size of the change depends on what the control preserves.
 
 ### Dependence and uncertainty
 
@@ -103,7 +126,10 @@ python3.13 -I -B experiments/paired_wait_clock.py "$D" check > "$OUT/check.jsonl
 python3.13 -I -B experiments/paired_wait_clock.py "$D" grid > "$OUT/grid.jsonl"
 python3.13 -I -B experiments/paired_wait_clock.py "$D" alternate > "$OUT/alternate.jsonl"
 python3.13 -I -B experiments/paired_wait_clock.py "$D" omit > "$OUT/omit.jsonl"
+python3.13 -I -B experiments/paired_wait_base.py "$D" > "$OUT/base.jsonl"
+python3.13 -I -B experiments/paired_wait_base.py "$D" 0 1000 > "$OUT/unpaired.jsonl"
+python3.13 -I -B experiments/paired_wait_base.py summary "$OUT/unpaired.jsonl"
 wc -l "$OUT"/*.jsonl
 ```
 
-Expect a synthetic pass and 79 primary records including four censuses and 15 mean rows. Check `original` and `train_half`. The [control runs](paired_wait_controls.py) take several CPU hours. Expect 91 rows for mix, four for delete, two per randomized run. In mix the five values are O loss, F loss, O − O+, F − F+ and O − F+ in that order. The [clock comparison](paired_wait_clock.py) gives six rows for check or 1,129 for grid, each including the original. Alternate gives 1,125 rows and omit gives one. The primary program expands integer copies. Controls use equivalent multiplicities. Separate calculations checked the matching, the fitting equations, the control summaries and five shifted allocations plus the original. These recordings were used repeatedly. No biological replication or listener identification follows.
+The [review extension](paired_wait_base.py) adds seven base rows including the matching checks, 1,000 unpaired rows including reference draw 0 and two summaries. Expect a synthetic pass and 79 primary records including four censuses and 15 mean rows. Check `original` and `train_half`. The [control runs](paired_wait_controls.py) take several CPU hours. Expect 91 rows for mix, four for delete, two per randomized run. In mix the five values are O loss, F loss, O − O+, F − F+ and O − F+ in that order. The [clock comparison](paired_wait_clock.py) gives six rows for check or 1,129 for grid, each including the original. Alternate gives 1,125 rows and omit gives one. The primary program expands integer copies. Controls use equivalent multiplicities. Separate calculations checked the matching, the fitting equations, the control summaries and five shifted allocations plus the original. These recordings were used repeatedly. No biological replication or listener identification follows.

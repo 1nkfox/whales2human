@@ -4236,4 +4236,5 @@ The [paired-wait comparison](paired-wait.md) replays #469 on four dates.
 Check the training and test weights separately with the commands
 and control loop there. Using the original clocks, the full forecast with
 warning goes from .000323 ahead to .007849 behind own history on the
-same 337 waits. Keep the [failed prediction](../theories/failed/paired-wait.md).
+same 337 waits. This note on [#469](https://github.com/DenisSergeevitch/whales2human/pull/469)
+finds the sign also changes with date weighting or the penalty alone.
