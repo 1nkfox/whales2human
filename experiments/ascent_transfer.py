@@ -57,11 +57,12 @@ def ascents(tag, p, pitch, acc):
     print('cycles', tag, dict(flow))
 
 
-def report(rows, col):
+def report(rows, col, extra=False):
     """A mean for each tag, then a mean for each date, separately by label."""
     terminals = {t: x[col] for t, kind, _, x in rows if kind == 'proxy'}
     rates = defaultdict(lambda: defaultdict(list))
-    for date in sorted({t[:3] for t, *_ in rows}):
+    nearest = []
+    for date in sorted({t[:3] for t, *_ in rows if (t in EXTRA) == extra}):
         train = {t: x for t, x in terminals.items() if t[:3] != date}
         if len({t[:3] for t in train}) < 3:
             print('insufficient training dates', date)
@@ -73,8 +74,14 @@ def report(rows, col):
                 flags = (x[col] <= limit).astype(int)
                 print(kind, tag, i/10, *x[col], 'flags', *flags)
                 rates[kind][tag].append(flags)
+                if kind == 'control':
+                    nearest.append((tag, i/10, x[col]/limit))
+    for j, name in enumerate(('acceleration', 'pitch', 'speed')):
+        if nearest:
+            tag, time, ratios = min(nearest, key=lambda z: z[2][j])
+            print('nearest', name, tag, time, ratios[j])
     scores = {}
-    for kind in ('proxy', 'control', 'disputed'):
+    for kind in (('control',) if extra else ('proxy', 'control', 'disputed')):
         table = rates[kind]
         if not table:
             print('no rows', kind)
@@ -87,17 +94,42 @@ def report(rows, col):
         scores[kind] = {d: np.mean(v, axis=0) for d, v in dates.items()}
         print('raw', kind, len(values), 'tags', len(table), 'dates', len(dates),
               'flagged', *values.sum(axis=0))
+    if extra:
+        print('any loss', bool(values.any()), 'support', len(values) >= 10 and len(dates) >= 3)
+        return
     days = sorted(set(scores['proxy']) | set(scores['control']))
+    enough = (len(rates['proxy']) >= 5 and len(scores['proxy']) >= 4
+              and len(nearest) >= 20 and len(scores['control']) >= 4)
+    wins = bool(scores['disputed']['061'][0])
     for skip in [None, *days]:
         hit, loss = [np.mean([v for d, v in scores[k].items() if d != skip], axis=0)
                      for k in ('proxy', 'control')]
         print('omit', skip, 'hit', *hit, 'loss', *loss, 'difference', *(hit-loss))
+        a, pitch, speed = hit-loss
+        wins &= (a >= 0.80 and a-max(pitch, speed) >= 0.05 if skip is None
+                 else a > max(pitch, speed))
+    print('support', enough, 'never flag', 0, 'advantage', wins if enough else 'inconclusive')
+
+
+EXTRA = {'097a', '100a', '100b', '103a', '115b', '133a'}
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data', type=Path)
-    rows = [row for record in records(parser.parse_args().data) for row in ascents(*record)]
+    parser.add_argument('--extra', action='store_true', help='also check six other 10 Hz tags')
+    args = parser.parse_args()
+    rows = [row for record in records(args.data) for row in ascents(*record)]
+    if args.extra:
+        src = Path(__file__).parent / 'recipient' / 'inputs.sha256'
+        pins = [line for line in src.read_text().splitlines()
+                if line.endswith('prh10.mat') and Path(line.split()[1]).stem[5:9] in EXTRA]
+        assert {Path(line.split()[1]).stem[5:9] for line in pins} == EXTRA
+        assert not {tag[:3] for tag in EXTRA} & {t[:3] for t, *_ in rows}
+        rows.extend(row for record in records(args.data, pins) for row in ascents(*record))
     for col, seconds in enumerate((300, 60)):
         print('seconds', seconds, 'acceleration, pitch, vertical speed')
         report(rows, col)
+        if args.extra:
+            print('additional controls')
+            report(rows, col, extra=True)

@@ -12,8 +12,10 @@ FLAG = {'061b': 26830, '078a': 35600, '085a': 34260, '090b': 32485,
         '106a': 30655, '106b': 32175, '114b': 23390, '119a': 33470, '119b': 31620}
 
 
-def records(root):
-    for line in Path(__file__).with_name('last-ascent.sha256').read_text().splitlines():
+def records(root, pins=None):
+    if pins is None:
+        pins = Path(__file__).with_name('last-ascent.sha256').read_text().splitlines()
+    for line in pins:
         digest, rel = line.split()
         path = root/rel
         with path.open('rb') as f:

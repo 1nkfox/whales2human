@@ -119,3 +119,82 @@ so the filtered forecast score cannot isolate the effect of a loose
 tag. Lack of a later dive does not demonstrate release. A release
 log or a second view of the attachment is needed before interpreting
 these observations as behavior of a known recipient.
+
+## Can a steady ascent screen transfer across dates?
+
+**Acceleration failed to beat pitch.** There is a useful distinction
+between the last 30 seconds at the surface and the five minutes of
+motion on the way up. In the latter window, even a simple measure
+of steady vertical speed flagged the disputed 061c ascent and spared
+all 94 controls. The tags cannot establish their own attachment
+status. This result identifies a segment worth checking against a log.
+
+[Plan after seeing the three-tag result](https://github.com/weals-theater/whales2human/commit/c98efdc984e07f58782e2e02a51cc3ae4b8d4d52).
+Keep the original test above. Here remove the surface motion filter.
+From the first depth ≥100 m take the first return to ≤10 m. Start a
+new cycle only at the next ≥100 m. End the motion window at the last
+sample deeper than 30 m before that return. Require 300 s of history
+in the cycle. A control must then reach 100 m again and remain deeper
+than 20 m for 10 s before the original cut. For W02 use the full-file
+last ascent with a window wholly after the suspected release flag.
+Use 061c as a separate, previously examined case.
+
+Of 111 cycles on 14 tags, three had short history and four endings
+had no label. There were no missing-data losses. All nine W02 proxies
+qualified on seven dates. Controls span eight dates. Their label
+requires a future dive, so this is a retrospective comparison.
+
+Take the largest W02 terminal value from **other dates** as the
+cutoff for each measure. Flag values at or below it. Use the same
+acceleration spread and pitch SD as above and the SD of vertical
+speed over consecutive 10 s intervals. Score the fraction of W02
+proxies flagged minus the fraction of controls lost. For each
+component average within tag, then within date, then across dates
+with that label. Never flagging scores zero.
+
+| Window and measure | Proxy hits | Miss | Controls lost | Score | Omit one scoring date |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 300 s acceleration | 8/9 | 106a | 0/94 | .929 | .917–1 |
+| 300 s pitch | 8/9 | 106a | 0/94 | .929 | .917–1 |
+| 300 s vertical speed | 8/9 | 090b | 0/94 | .857 | .833–1 |
+| 60 s acceleration | 8/9 | 085a | 0/94 | .857 | .833–1 |
+| 60 s pitch | 8/9 | 085a | 0/94 | .857 | .833–1 |
+| 60 s vertical speed | 8/9 | 106b | 0/94 | .929 | .917–1 |
+
+All support requirements passed. At 300 s acceleration missed the
+required .05 lead over pitch. Omitting 090 from scoring reverses its
+lead over speed (.917 vs 1) with unchanged cutoffs. The 60 s check
+recalibrates each measure on the same cycles. Both durations flag
+061c on all measures. At 300 s its values were .01335 in tag units,
+.598° and .00349 m/s, against .01448, .690° and .01274 m/s.
+Neither 061b nor 061c contributed to those cutoffs.
+
+**Why 8/9 is weak evidence.** Only a date containing the global
+maximum can incur a miss under this rule. Date 106 has two proxies
+and 090 has one, explaining the entire 300 s score difference.
+The controls tell us more about what the screen might discard.
+
+[Further challenge after observing 0/94](https://github.com/weals-theater/whales2human/commit/469499afbc451b5cc297c28d912de08fe77cc525).
+Apply the unchanged cutoffs to six other 10 Hz tags in the recipient
+manifest on disjoint dates. From 34 cycles exclude two short windows
+and six unlabelled endings. There were six controls on 097a, two on
+100a, seven on 100b, five on 103a, none on 115b and six on 133a.
+All measures spared **26/26 controls on four dates** at both window
+lengths. Each cell below shows the smallest control value divided by
+its applicable cutoff. A value at or below one would flag a control.
+
+| Controls | Acceleration | Pitch | Vertical speed |
+| --- | ---: | ---: | ---: |
+| Original, 300 s | 4.39 | 2.76 | 2.90 |
+| Additional, 300 s | 4.34 | 4.06 | 7.17 |
+| Original, 60 s | 3.32 | 2.78 | 2.89 |
+| Additional, 60 s | 3.70 | 3.04 | 11.12 |
+
+The closest additional 300 s pitch case was 133a at 9,830.6 s.
+An independent implementation checked the cycle counts and scores.
+The additional controls come from the same archive. They test
+specificity only on repeated deep dives. A shallow animal that
+remains still or a final ascent without another dive is outside
+this control set. W02 proxies may depend on the same sensor traces.
+We cannot estimate true detachment sensitivity, infer a release
+time, or use these results to relabel the seven 061c forecasts.

@@ -4237,10 +4237,12 @@ problem in [#509](https://github.com/DenisSergeevitch/whales2human/pull/509).
 Use Python 3.12+ (tested with 3.14.6) and a data directory outside the
 checkout. Save the 14 [S06 v2](../SOURCES.md#s06-depth-and-posture)
 files in `DATA/S06` with the exact names in [last-ascent.sha256](last-ascent.sha256).
-For the last command also save `clall.txt` from Related Files in
+For the grid script also save `clall.txt` from Related Files in
 [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as
 `DATA/S429C/clall.txt`. The scripts verify the original files.
-No manual interpretation of the traces is required.
+For the optional `--extra` challenge also include the six 10 Hz
+[recipient files](recipient/inputs.sha256) for 097a, 100a, 100b,
+103a, 115b and 133a. No manual reading of the traces is required.
 
 ```sh
 D=$(mktemp -d)
@@ -4248,9 +4250,10 @@ python3 -m venv "$D/env"
 "$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
 "$D/env/bin/python" -I experiments/last_ascent.py DATA
 "$D/env/bin/python" -I experiments/ascent_grid.py DATA
+"$D/env/bin/python" -I experiments/ascent_transfer.py DATA --extra
 ```
 
-The [plan](last-ascent-plan.md) specifies both comparisons. Expect
+The [plan](last-ascent-plan.md) records the comparisons in order. Expect
 26/89 and 15/93 flat first warnings for 30 m and 100 m. Three W02
 tags qualify. The 061c terminal ranks in order of acceleration,
 pressure, pitch and shorter acceleration are 1, 0, 1, 1. The second
@@ -4259,3 +4262,9 @@ crossings. The flat rule removes four positive warnings in each
 sample, including every warning for one crossing per sample. A zero
 in a crossing field denotes no qualifying observation. All times
 are file seconds on the indicated recipient tag.
+
+The third script drops the shallow motion selection for a separate
+retrospective comparison. Expect 8/9 W02 proxies and 0/94 controls
+flagged by each measure at both durations. The disputed case is
+flagged. Acceleration ties pitch and fails its advantage criterion.
+With `--extra`, expect 0/26 further controls flagged on four dates.
