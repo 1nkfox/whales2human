@@ -726,3 +726,42 @@ weighting. If using single recordings loses the advantage over
 the best order in either population, set aside the shortlist too.
 Even if it holds, treat this only as a way to prioritize independent
 verification. No new observations or listener labels in this step.
+
+### What if other whales actually measured there are in the way?
+
+**Post hoc after c36adbe4.** Single-recording two-name lists kept
+94.44% in New Zealand and 90.75% in Dominica (equal years then IDs),
+above their best fixed orders. But the six Kaikōura histories were
+selected for long follow-up. Test the existing rules on *different
+animals* in the same source. I have seen some endpoint values while
+checking Table 4.1, the graph and older material. I checked time
+coverage for all 37 IDs, including some disagreements between table
+and plot. No comparisons with these 31 other animals scored yet.
+
+1. Read each remaining ID's two printed pulse intervals only. Require
+   agreement on dates. Compute the four start estimates as before
+   using the tabulated span. Exclude when their range exceeds .20 yr
+   (no common start within .10 of each). Otherwise use the same
+   conservative outer range and photo filter (.10 yr), now at
+   the two endpoints only. Repeat with .05 and .20 yr for photos.
+   No guessing intermediate dates or unreported measurements.
+2. For each extra whale, query **once**, at its first tabulated
+   endpoint demonstrably from 2014 onward. Compare with the six
+   original histories using the same preceding one-year library.
+   The correct ID is always absent. Include empty libraries in
+   coverage only. Count and list every false naming by nearest
+   and unique within .20 ms. Would even a unique match reject 75%
+   of these outsiders? Require at least four with nonempty libraries.
+   These are other photo-IDs, not evidence for a stranger to the group.
+3. Reverse roles. Add every qualifying recent endpoint as a
+   competitor in the one-year library for the original 35 visits,
+   keeping the latest qualifying observation for each whale.
+   Keep all previous eligibility rules. Count displaced names,
+   changes to the two-name list on the original 18 tests, and
+   changes to errors with and without the true name available.
+   Show pulse differences and roster sizes with and without the
+   extra candidates. Test whether at least 75% of the original
+   18 still have the correct whale on the list. Repeat using the
+   independent date uncertainty for the true ID. Use no hindsight
+   cutoffs. These endpoint measurements can represent a single
+   recording. A partial list cannot recreate field conditions.
