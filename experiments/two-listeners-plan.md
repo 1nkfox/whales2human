@@ -75,3 +75,14 @@ Use [S06](../SOURCES.md#s06-depth-and-posture) to describe earlier movement
 and check [S07](../SOURCES.md#s07-wham-clips) for available audio by clip
 length. These checks cannot add an independent encounter. Recount the
 selection, starts and competing marks by a separate calculation.
+
+## Public replay check added after the original results
+
+While porting the inventory we noticed an extra input restriction in
+the original implementation. It only used patterns whose gaps are exact
+integer nanoseconds. This condition was absent from the written plan.
+Keep that run visible and rerun the entire selection with every positive
+decimal gap as stored. Report the rows gained or lost and both outcomes,
+including the four-versus-five check. Do not select a preferred result
+by its score. This check is retrospective. The same 2 ms and 100 ms
+tolerances apply in both runs.
