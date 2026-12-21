@@ -120,6 +120,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @sgordeychuk · [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107) | [T03](theories/current/moved-boundary.md) | Reuse [S01](#s01-dominica-dialogues) roles, starts and gaps on the seven development dates and [S05](#s05-birth-encounter) recordings, overlap labels, starts and gaps from the [W01 inputs](experiments/README.md#other-recordings) to rejoin neighboring rows. Aggregates and row numbers only. No new data. |
 | 2026-12-20 | @weals-theater · [#52](https://github.com/DenisSergeevitch/whales2human/pull/52) | [T-52 uneven spacing](theories/failed/regularity.md) | Reuse [W02](discoveries/dive.md) inputs [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) for four-gap variation, role histories, depth and pitch. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw106a, sw114b, sw119a, sw061b, sw078a, sw085a and sw090a. Check the focal, non-focal and focal sequence after scoring by tag, onset and four gaps within 2 ms. No scored triple came from sw114b. All three labels matched in 74 of 78 triples. |
 | 2026-12-20 | @weals-theater · [#30](https://github.com/DenisSergeevitch/whales2human/pull/30) | [T01 pitch](theories/failed/recipient-pitch.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from [W02](discoveries/dive.md) for non-wearer openings, activity, pressure and 5 s recipient pitch change. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw061b, sw078a, sw085a and sw090a. Check the non-focal label on 42 primary openings by tag, start and first four gaps within 2 ms. This audit does not select events. |
+| 2026-12-21 | @vezmenov · [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415) | [T02 / #415](theories/failed/late-arrivals.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · 39 PASCAL and 117 CCES stereo recordings, Pm times and survey geometry. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -910,6 +911,73 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S285P PASCAL recordings
+
+**NOAA Southwest Fisheries Science Center** (2025). [Passive Acoustics
+Survey of Cetacean Abundance Levels (PASCAL-2016) Raw Audio](https://doi.org/10.25921/nbme-wn64).
+NOAA National Centers for Environmental Information. Accessed 20 December
+2026. Principal investigator Shannon Rankin. Use the
+[public collection under NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-PASCAL_Raw_Audio.xml).
+[Station, file, generation, size and SHA-256](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/experiments/pascal-files.sha256)
+for 21 stereo recordings from August and September 2016.
+[T02](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/theories/current/pascal-directions.md) measures relative
+arrival times, including independent comparisons at native rate.
+
+[Late arrivals](theories/failed/late-arrivals.md) adds
+[39 recordings](experiments/late-arrivals.sha256) for 13
+September dates under the same terms.
+
+**Jennifer L. Keating, Jay Barlow, Emily T. Griffiths and Jeffrey E.
+Moore** (2018). [PASCAL-2016 final report](https://www.boem.gov/sites/default/files/environmental-stewardship/Environmental-Studies/Pacific-Region/Studies/BOEM-2018-025.pdf),
+OCS Study BOEM 2018-025, SHA-256
+`4a1e5653c007b4d82b3e71a2fc228ed052a252ab9210cabae91a55f8d1312adb`.
+Credit the DASBR crews and reviewers. Sections 2.1, 2.3, 3.1 and
+discussion of multipath on pp. 20–21 inform geometry, screening
+and limitations. US government report, no separate license assumed.
+No audio, locations or report content redistributed.
+
+## S285A Adrift markers
+
+**S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
+A. Simonis** (2024). [Final Report for Adrift in the California
+Current Survey](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9),
+OCS Study BOEM 2024-047 per the compendium citation.
+[CC0 1.0](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/LICENSE).
+AllDetections_wGPS.csv SHA-256
+`4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386`.
+In [#285](https://github.com/DenisSergeevitch/whales2human/pull/285) use UTC, species and DriftName only, PASCAL Pm rows for
+[selection and subsequent clock checks](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/experiments/pascal_check.py).
+Thanks to @GusevV1987 for the compendium lead in
+[#279](https://github.com/DenisSergeevitch/whales2human/pull/279),
+which uses a separate 2018 survey. No original table included.
+
+In [#415](https://github.com/DenisSergeevitch/whales2human/pull/415)
+use those same fields for the PASCAL and CCES activity screen
+and subsequent marker checks.
+
+## S279A California Current audio
+
+**NOAA Southwest Fisheries Science Center** (2025).
+[California Current Ecosystems Survey - Passive Acoustics Survey Raw Audio](https://doi.org/10.25921/dyh7-sb91).
+NOAA National Centers for Environmental Information. Accessed
+20 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[117 further recordings](experiments/late-cces.sha256) for
+[late arrivals](theories/failed/late-arrivals.md), disjoint in
+file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+## S279R California Current field methods
+
+**Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon
+Rankin, Jorge Urbán, Lorenzo Rojas-Bracho and Jeffrey E. Moore**
+(2020). [Passive Acoustic Survey of Deep-Diving Odontocetes in the California Current Ecosystem 2018](https://doi.org/10.25923/w5xx-jz73).
+NOAA-TM-NMFS-SWFSC-630. [PDF](https://repository.library.noaa.gov/view/noaa/27223/noaa_27223_DS1.pdf)
+SHA-256 `b05bd19882a042c6ab646a7ad4269685438bdc2b12e525205e8737ef7d82bad0`.
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and declination screen in [late arrivals](theories/failed/late-arrivals.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
 
 ## Adding credit
 

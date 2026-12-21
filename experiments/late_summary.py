@@ -11,8 +11,11 @@ from .late_audio import CC_USED
 
 def summarize(root, sample):
     totals, count = defaultdict(Counter), Counter()
+    bounds = {}
     for line in (root/(sample+'.log')).read_text().splitlines():
         p = line.split()
+        if p[:2] == ['date', '1']:
+            bounds[int(p[2])] = [float(x) for x in p[-2:]]
         if p[0] == 'audio':
             q = totals[day(p[1])]
             q.update(files=1, peaks=int(p[4]), stereo=int(p[5]))
@@ -45,9 +48,17 @@ def summarize(root, sample):
     assert len(rows) == count['scored']
     if not rows:
         return
-    used = {day(f) for f in CC_USED}
+    # #279 included 12 November on a different drift in the pilot.
+    used = {day(f) for f in CC_USED} | {20181011, 20181019, 20181112}
+    supported = {t for t, r in totals.items() if 10 <= r['warnings'] <= r['scored']-10}
+    if supported:
+        print('supported dates, bounds from printed endpoints', sorted(supported),
+              np.round(np.mean([bounds[d] for d in sorted(supported)], axis=0), 4))
+    print('events pooled', np.mean([[float(p[i]) for i in [13, 14, 15, 16]]
+                                     for p in rows], axis=0).round(6))
     tested = {
         'all': lambda p: True,
+        'supported': lambda p: day(p[1]) in supported,
         'native': lambda p: int(p[4]),
         'strong': lambda p: int(p[5]),
         'cue': lambda p: int(p[6]),
@@ -59,6 +70,7 @@ def summarize(root, sample):
     if sample == 'cces':
         tested['steep'] = lambda p: int(p[17])
         tested['steep native both'] = lambda p: all(int(p[k]) for k in (4, 6, 7, 17))
+        tested['other dates on drifts 4 and 17'] = lambda p: day(p[1]) not in {day(f) for f in CC_USED}
         tested['other dates'] = lambda p: day(p[1]) not in used
     for label, yes in tested.items():
         subset = [p for p in rows if yes(p)]
