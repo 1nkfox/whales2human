@@ -77,3 +77,27 @@ Run `python3 -I experiments/fractional_crops.py "$D" --details` with
 [#126 inputs](README.md#coda-and-first-click-clocks). Print coverage,
 fit, check, best rival, ceiling and individual missed and winning marks
 for matched names. Independently recompute key counts from the files.
+
+## After the millisecond results · continuous ceiling
+
+[Primary implementation](https://github.com/weals-theater/whales2human/commit/d2a59d4f1b4e3789bf811f8ce99e9f5cc2a22c2b).
+The eleven had zero half-win pairs in 1,115,180 eligible grid points.
+Only 225 passed. All twelve planted controls recovered. No wrong name
+passed, though 82/132 selected fits won at least half the even marks.
+The original decision stands. This additional test is exploratory.
+
+Could any **real** constant offset of either sign meet the two half-win
+requirements between grid points? For each of the eleven pairs maximize
+the smaller of the two win fractions over all offsets with ≥10 marks of
+each parity. Expect it to stay below 1/2. A single value ≥1/2 defeats
+this stronger exclusion. Ignore the odd rival lead and all other guards
+to favor recovery. This uses the answers throughout, never picks a clock
+for future scoring and carries the same limitations as above.
+
+Use the original ns TOAs, exact coverage boundaries and nearest sample
+(ties to even). Enumerate changes in support and center wins including
+endpoint-only states. Keep one witness for each maximum, report both
+counts and directly recheck its windows. Require the same procedure to
+allow at least 1/2 on 225 (check the interval from 19.98 to 20.02 s
+including endpoints as a positive control). Independently check the
+exclusion. Run the same command with `--continuous`.
