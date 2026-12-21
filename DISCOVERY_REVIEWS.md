@@ -216,4 +216,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #388](https://github.com/DenisSergeevitch/whales2human/pull/388). No discovery changed. [A first incoming voice change](theories/failed/first-voice.md) lost on development even restoring 11 gap vectors. No later recording contained both categories.*
 
+*Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
+
 *Reviewed 2026-12-20 in [#325](https://github.com/DenisSergeevitch/whales2human/pull/325). No discovery changed. In [12 paired-tag cases](theories/failed/paired-stay.md), the second whale stayed down after all 8 fast openings by the first whale. Its own earlier descent already explained 10, and the stratified test gave p = 0.25. W02's caller rule gave 9 of 10 on four later tags (p = 0.111). This is short of the planned threshold but does not contradict [W02](discoveries/dive.md).*
