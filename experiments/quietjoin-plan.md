@@ -57,3 +57,46 @@ fewer than 5% of joint draws as good, positive gains after every
 panel deletion and on all seven alternate grids with four panels,
 and a positive 2.5th percentile of jittered differences. Otherwise
 leave open. No population interval or inference about hearing.
+
+## Transfer planned separately after the Mauritius result
+
+21 December 2026 · T-789 · @weals-theater with OpenAI Codex
+
+Test whether the same reduction appears in annotated Dominica **codas**.
+The two tracks are local wearer and other roles. These are new encounters
+relative to Mauritius, in a different context. The [S19A](../SOURCES.md#s19a-retagged-deployment)
+dates have been used for other questions. Treat all as exploratory.
+No new gap scores seen. No response forecast or inference from missing
+marks. S19A SHA-256 17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856.
+
+Use one tag per date with most valid focal calls, breaking ties by
+tag name. Keep REC separate, exclude malformed REC without underscore.
+Reconstruct starts plus positive gaps for 3–41 clicks. Veto invalid
+or duplicate starts in a window and conflicting cross-tag credit
+(same count, each interval differing by less than 2 ms on that date).
+Take full [2k, 2k+2) windows in native TsTo inside first to last
+marked click of REC. Exactly two contributing codas, one with
+Whale=1, Focal=1 and IDN>0, the other Whale=2, Focal=0 and IDN=0,
+at least three marks each and no other marked coda.
+
+Use the same maximum internal pooled gap, exact fixed-endpoint gap
+rotations, 9,999 joint draws and reversal comparison as above. Average
+within date then across dates. Retire a nonpositive reduction with
+at least 12 windows and four dates. Advance a descriptive candidate
+only for at least 5% reduction with that support, lower tail below
+5%, positive reversal, every date deletion and all seven shifted
+grids positive. Otherwise inconclusive. Audit dates and examples
+independently. Report a sensitivity with overlapping marked spans,
+one with at least three pulse measurements per coda separated by
+at least 0.1 ms in median and one with opposite focal credits for
+both codas on another tag and distinct wearer IDs where available.
+In this last check seek unique matches of four or more clicks with
+all intervals within 1 ms, at least five supporting the same rounded
+clock offset, both within 1.5 s of that offset. This tests source
+ambiguity. Another recorder adds no encounter. Shared tempo changes,
+gaps between codas, missing marks and timing-based classification
+could all create a difference even if neither whale adjusts.
+
+Use 1–10 ms as the valid IPI range on full codas. Also report a
+9,999-draw date bootstrap and 199 perturbations of starts by uniform
+±50 microseconds to check sensitivity to the time grid.
