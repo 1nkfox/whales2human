@@ -355,17 +355,29 @@ def shortlists(tests, choices, old=None):
         print("pair equal groups", equal_groups, len(rows), fmt(value), "best order", best)
 
 
-def confidence(tests):
-    full, masked = [], []
+def confidence(tests, details=False, mixed=False):
+    full, masked, keys = [], [], []
     for q, refs in tests:
         if not refs:
             continue
         own = next((distance(q, r) for r in refs if r.name == q.name), float("inf"))
         rivals = [distance(q, r) for r in refs if r.name != q.name]
         full.append((own, rivals))
+        keys.append((q.t, q.label()))
         if own != float("inf") and rivals:
             masked.append((float("inf"), rivals))
-    for min_size in (1, 2):
+    if details:
+        hits = [(d, min(r, default=float("inf"))) for d, r in full if d < min(r, default=float("inf"))]
+        for key, (d, r) in zip(keys, full):
+            for hide in (False, True):
+                if hide and d == float("inf"):
+                    continue
+                a, b = sorted([float("inf") if hide else d, *r, float("inf")])[:2]
+                if a < b and (hide or a < d):
+                    forced = sum(a <= x and b >= y for x, y in hits)
+                    if forced:
+                        print("false name", *key, "masked", hide, a, b, "blocks", forced, "/", len(hits))
+    for min_size in ((1,) if mixed else (1, 2)):
         for hide in (False, True):
             cases = [(d, r) for d, r in full+(masked if hide else [])
                      if len(r)+int(d < float("inf")) >= min_size]
@@ -402,15 +414,16 @@ def outsiders(histories, extra, origins, details, blind):
     more = [v for w in extra if w in origins for v in extra[w] if windows(v, origins)[0] >= 2014]
     # One independent name per query, no enrolment from the extra whales.
     first = {v.name: v for v in reversed(more)}
-    wrong = Counter()
-    for q in first.values():
-        refs = latest(q, main, origins)
-        a, b = choose(q, refs)
-        wrong[bool(refs), a is not None, b is not None] += 1
-        if details:
-            print("outsider", q.label(), "nearest and unique", a, b,
-                  *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
-    print("extra endpoints", len(more), "new IDs", len(first), "nonempty, nearest error, unique error", wrong)
+    probes = [(q, latest(q, main, origins)) for q in first.values()]
+    if not blind:
+        wrong = Counter()
+        for q, refs in probes:
+            a, b = choose(q, refs)
+            wrong[bool(refs), a is not None, b is not None] += 1
+            if details:
+                print("outsider", q.label(), "nearest and unique", a, b,
+                      *(f"{r.label()}={q.ipi-r.ipi}" for r in refs))
+        print("extra endpoints", len(more), "new IDs", len(first), "nonempty, nearest error, unique error", wrong)
 
     def outcome(q, names):
         return tuple("skip" if w is None else "ok" if w == q.name else "wrong" for w in names)
@@ -418,6 +431,7 @@ def outsiders(histories, extra, origins, details, blind):
     counts, pairs, sizes = Counter(), [], []
     for q in main:
         old = latest(q, main, origins, blind)
+        probes.append((q, old))
         new = latest(q, more, origins)
         before, after = choose(q, old), choose(q, old+new)
         own = next((r for r in old if r.name == q.name), None)
@@ -432,6 +446,8 @@ def outsiders(histories, extra, origins, details, blind):
     print("enlarged blind", blind, "total sizes", *map(sum, zip(*sizes)),
           "top two", *map(sum, zip(*pairs)), "/", len(pairs))
     print("enlarged present, nearest, unique", counts)
+    print("original library including outsider queries, blind", blind)
+    confidence(probes, details, mixed=True)
 
 
 def open_test(histories, origins, trials, details, marks, old, blind=False):
@@ -468,7 +484,7 @@ def open_test(histories, origins, trials, details, marks, old, blind=False):
     print("most recent name credit", sum(most_recent), "/", len(most_recent))
     for keys, n in sorted(counts.items()):
         print("present, candidates (2=2+), nearest, unique, count", *keys, n)
-    confidence(tests)
+    confidence(tests, details and not blind)
     shortlists(tests, lambda q, r: marks[r], old)
 
 
@@ -590,7 +606,7 @@ def towed(folder, details):
     best = max(fmean(fmean(order.index(w) == min(map(order.index, group)) for w in group if len(group[w]) > 1)
                      for group in rosters) for order in permutations(ids))
     print("best fixed preference", best)
-    confidence(tests)
+    confidence(tests, details)
 
     def choices(q, r):
         if q == r:
