@@ -99,7 +99,7 @@ def coverage(full, both, name):
     return ff, cc, training, testing
 
 
-def sensitivities(rows):
+def sensitivities(rows, exhaustive):
     lab = labels(rows)
     diff = np.flatnonzero(lab[:, 0] != lab[:, 1])
     print("disagreements", [rows[i]["row"] for i in diff])
@@ -107,19 +107,20 @@ def sensitivities(rows):
     print("agreement only", len(agree))
     if len({r["date"] for r in agree}) >= 2:
         score(agree, labels(agree)[:, 0], report="agree")
-    if len(diff) <= 16:
-        gains = []
-        for assignment in itertools.product((0, 1), repeat=len(diff)):
-            cue = lab[:, 0].copy()
-            cue[diff] = assignment
-            gains.append(score(rows, cue)[0])
-        print("all resolutions", len(gains), "range", min(gains), max(gains),
-              "positive", sum(g > 0 for g in gains))
-    else:
+    if len(diff) > 16:
         for i in diff:
             flipped = lab.copy()
             flipped[i] = lab[i, ::-1]
             print("flip", rows[i]["row"], *(score(rows, q)[0] for q in flipped.T))
+    if len(diff) <= 16 or exhaustive:
+        results = []
+        for assignment in itertools.product((0, 1), repeat=len(diff)):
+            cue = lab[:, 0].copy()
+            cue[diff] = assignment
+            results.append(score(rows, cue))
+        gains, wins = zip(*results)
+        print("all resolutions", len(gains), "range", min(gains), max(gains),
+              "positive", sum(g > 0 for g in gains), "dates won", Counter(wins))
 
     def remove(indices):
         keep = [r for i, r in enumerate(rows) if i not in indices]
@@ -129,6 +130,8 @@ def sensitivities(rows):
     for d in sorted(days):
         gain = remove({i for i, r in enumerate(rows) if r["date"] == d})
         print("omit", d, *gain)
+        keep = [r for r in rows if r["date"] != d]
+        print("bounded", *(score(keep, q, clip=True)[0] for q in labels(keep).T))
         if d == days.most_common(1)[0][0]:
             dominant = gain
     gains = []
@@ -137,6 +140,27 @@ def sensitivities(rows):
         print("omit directed exchange starting row", rows[ex[0]]["row"], len(ex), *gains[-1])
     print("exchange omissions min/max", np.min(gains, axis=0), np.max(gains, axis=0))
     return dominant
+
+
+def leverage(root, hand, both):
+    common = set(map(key, both))
+    mask = np.array([key(c) in common for c in hand])
+    q = np.array([c["cue"] for c in hand])
+    codas, _ = parent.load(root)
+    by_row = {c.row: c for calls in codas.values() for c in calls}
+    auto = parent.labels(root, True)
+    omitted, restored, reasons = {}, {}, Counter()
+    for i in np.flatnonzero(~mask):
+        row = hand[i]["row"]
+        reasons[auto.get(by_row[row].num, (None,))[0]] += 1
+        one = np.arange(len(hand)) == i
+        omitted[row] = score(hand, q, train=~one, test=mask)[0]
+        restored[row] = score(hand, q, train=mask | one, test=mask)[0]
+    print("automatic readings on hand-only cases", reasons)
+    for action, values in (("omit", omitted), ("restore", restored)):
+        print(action, "one training row: positive", sum(v > 0 for v in values.values()),
+              "min/max (row, gain)", *[(k, values[k]) for k in
+                                        (min(values, key=values.get), max(values, key=values.get))])
 
 
 def rotations(rows, observed):
@@ -257,6 +281,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--exhaustive", action="store_true", help="also refit all 2^17 resolutions")
     args = parser.parse_args()
     hand = parent.build(args.root)
     auto = parent.build(args.root, auto=True)
@@ -281,7 +306,8 @@ def main():
     gains, wins = np.array(results).T
     np.testing.assert_allclose(gains, [hc, ac], atol=1e-8)
     print("auto minus hand: total, training, test, relabel", af-hf, ht-at, he-ae, ac-hc)
-    omissions = sensitivities(rows)
+    leverage(args.root, hand, rows)
+    omissions = sensitivities(rows, args.exhaustive)
     cutoff = rotations(rows, gains)
     timing(args.root, rows)
     verdict = "inconclusive"
