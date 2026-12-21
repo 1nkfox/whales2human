@@ -39,3 +39,9 @@
    with three improving pairs and the number reaching 1% at .10 and
    at their best weight. Show the odd result without 259 and the mean
    of both grid scores. No selection of a replacement grid or refit.
+7. All 256 starting choices failed to improve three pairs at .10,
+   though four reached 1% on average. Seventeen could reach 1% with
+   a different weight. As a final post hoc check, bound the best
+   gain consistent with helping three pairs when allowing **both**
+   changes at once. These are sensitivity calculations on fixed
+   forecasts. No new observations or threshold changes.
