@@ -189,3 +189,5 @@ wearer's ongoing angular velocity, with the same check before arrival.
 
 [Replay and checks](../../experiments/README.md#recipient-turns) ·
 [Log](../../LOG.md#contributions) · [PR #13](https://github.com/DenisSergeevitch/whales2human/pull/13)
+
+[T-835](../current/previous-cue.md) found that only 9 of the 207 forecasts with an incoming opening in the previous 10 s had a different tempo from it. The rotations produce about 51. This test therefore could not separate a response to the current call from a persistent acoustic state ([PR #835](https://github.com/DenisSergeevitch/whales2human/pull/835)).
