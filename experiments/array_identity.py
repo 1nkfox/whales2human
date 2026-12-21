@@ -174,7 +174,8 @@ def candidates(env):
 
 
 def process(job):
-    n, path, cache = job
+    n, path, cache, deep = job
+    match = (2, 3) if deep else (0, 2, 3)          # R2 (post hoc): channels 4 and 5 only
     dst = Path(cache) / f"file{n:03d}.npz"
     if dst.exists():
         return n, str(dst)
@@ -182,9 +183,7 @@ def process(job):
     rows, fails = [], {"weak": 0, "ambiguous": 0, "closure": 0}
     for p, snr in candidates(env):
         lags, rhos, ok = {REF: 0.0}, {}, True
-        for c in range(4):
-            if c == REF:
-                continue
+        for c in match:
             r = env_lag(env, REF, c, p)
             if r is None or r[1] < RHO_MIN:
                 fails["weak"] += 1
@@ -199,7 +198,7 @@ def process(job):
             continue
         # closure among channels 1, 4, 5 (indices 0, 2, 3)
         closed = True
-        for a, b in ((0, 2), (0, 3), (2, 3)):
+        for a, b in [ab for ab in ((0, 2), (0, 3), (2, 3)) if set(ab) <= set(match)]:
             pa = p + int(round(lags[a] * FS))
             r = env_lag(env, a, b, pa)
             if r is None or abs(r[0] - (lags[b] - lags[a])) > CLOSURE:
@@ -208,13 +207,12 @@ def process(job):
         if not closed:
             fails["closure"] += 1
             continue
-        wl, ws = np.zeros(4), np.zeros(4)
-        ws[REF] = 1.0
-        for c in range(4):
-            if c != REF:
-                wl[c], ws[c] = wave_refine(flt, REF, c, p, lags[c])
-        ipis, ipr, rl = np.full(4, np.nan), np.zeros(4), np.zeros(4)
-        for c in range(4):
+        wl, ws = np.full(4, np.nan), np.zeros(4)
+        wl[REF], ws[REF] = 0.0, 1.0
+        for c in match:
+            wl[c], ws[c] = wave_refine(flt, REF, c, p, lags[c])
+        ipis, ipr, rl = np.full(4, np.nan), np.zeros(4), np.full(4, np.nan)
+        for c in (REF,) + match:
             q = p + int(round(wl[c] * FS))
             seg = flt[q - int(0.0005 * FS):q + int(0.0005 * FS) + 1, c]
             rl[c] = 20 * math.log10(max(seg.max() - seg.min(), 1e-12))
@@ -222,7 +220,7 @@ def process(job):
             ipr[c] = r
             if v is not None:
                 ipis[c] = v
-        rows.append(np.concatenate([[n, p, snr], [lags[c] for c in range(4)], wl, ws,
+        rows.append(np.concatenate([[n, p, snr], [lags.get(c, np.nan) for c in range(4)], wl, ws,
                                     [rhos.get(c, 1.0) for c in range(4)], ipis, ipr, rl]))
     ncand = len(candidates(env))
     arr = np.array(rows) if rows else np.zeros((0, 31))
@@ -416,15 +414,21 @@ def main():
     ap.add_argument("--no-hash", action="store_true")
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--frozen-ipi", action="store_true", help="also report R1 with the original 3-of-4 IPI rule")
+    ap.add_argument("--explore", action="store_true", help="exploratory pairs: 0.5-2 ms apart, and >= 5 valid IPIs")
+    ap.add_argument("--dump", default=None, help="write click locators of R1 sources (CSV, outside the repository)")
+    ap.add_argument("--deep-only", action="store_true", help="R2 post hoc: match channels 4 and 5 only (use a separate cache)")
     ap.add_argument("--assignment", default=None, help="comma list of depths for channels 1,3,4,5 (skip choice)")
     ap.add_argument("--offsets", default=None, help="fixed offsets in ms for channels 1,4,5 (skip fitting)")
     a = ap.parse_args()
+    global DUMP
+    if a.dump:
+        DUMP = []
     os.makedirs(a.cache, exist_ok=True)
     nums = {"dev": list(DEV), "eval": list(EVAL), "all": list(DEV) + list(EVAL)}[a.files]
     files = inputs(a.folder, nums, check=not a.no_hash)
     print(f"inputs {len(files)} files, SHA-256 {'skipped' if a.no_hash else 'ok'}", flush=True)
     with Pool(a.jobs) as pool:
-        for n, _ in pool.imap_unordered(process, [(n, str(p), a.cache) for n, p in files]):
+        for n, _ in pool.imap_unordered(process, [(n, str(p), a.cache, a.deep_only) for n, p in files]):
             pass
     dev_n = [n for n in nums if n in DEV]
     ev_n = [n for n in nums if n in EVAL]
@@ -436,6 +440,15 @@ def main():
         c = np.array([x[1:] for x in cov]).sum(0)
         print(f"[{label}] files {len(group)} candidates {c[0]} weak {c[1]} ambiguous {c[2]} closure-fail {c[3]} quality {c[4]}")
         results[label] = rows
+    if a.deep_only:
+        global RAW
+        RAW = (4, 5)
+        print("R2 (post hoc, after evaluation): channels 3, 4, 5 only; identity from the lags of 4 and 5")
+        for label, rows in results.items():
+            report_lag(label, rows, a.details, tag="R2")
+            report_lag(label, rows, False, sep=(0.5e-3, SEP_MIN), tag="R2 close")
+        write_dump(a.dump)
+        return
     # ---- channel depths (development only)
     if a.assignment:
         perm = tuple(float(v) for v in a.assignment.split(","))
@@ -476,9 +489,26 @@ def main():
     for label, rows in results.items():
         report(label, rows, perm, sigma, a.details)
         report_lag(label, rows, a.details)
+        if a.explore:
+            report_lag(label, rows, False, sep=(0.5e-3, SEP_MIN), tag="EXPLORATORY close")
+            report_lag(label, rows, False, min_n=5, tag="EXPLORATORY n>=5")
         if a.frozen_ipi:
             print(f"[{label}] sensitivity: frozen IPI rule (3 of 4 channels)")
             report_lag(label, rows, False, frozen_ipi=True)
+    write_dump(a.dump)
+
+
+def write_dump(path):
+    if not path:
+        return
+    import csv
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(DUMP[0]))
+        w.writeheader()
+        w.writerows(DUMP)
+    with open(path.replace(".csv", "-pairs.csv"), "w") as f:
+        f.write("a,b,overlap,echo,kind\n" + "".join(f"{x},{y},{o:.1f},{int(e)},{k}\n" for x, y, o, e, k in PAIRS))
+    print(f"dumped {len(DUMP)} source clicks and {len(PAIRS)} simultaneous pairs")
 
 
 def report(label, rows, perm, sigma, details):
@@ -556,6 +586,7 @@ def report(label, rows, perm, sigma, details):
 
 # ---------------------------------------------------------------- revision R1: geometry-free identity
 
+DUMP, PAIRS = None, []
 LINK_GAP, LINK_LAG = 15.0, 0.6e-3
 SAME, DIFF = 1.0e-3, 3.0e-3
 SEP_MIN = 2.0e-3
@@ -570,8 +601,11 @@ def click_ipi_deep(rows):
     return np.where(agree >= 2, med, np.nan)
 
 
+RAW = (1, 4, 5)
+
+
 def raw_lags(rows):
-    return np.stack([rows[:, IX[f"lag{c}"]] for c in (1, 4, 5)], 1)  # channels 1, 4, 5 relative to 3 (s)
+    return np.stack([rows[:, IX[f"lag{c}"]] for c in RAW], 1)  # lags relative to channel 3 (s)
 
 
 def tracks_lag(t, L):
@@ -607,7 +641,7 @@ def echo_suspect(ti, tj):
     return False
 
 
-def report_lag(label, rows, details, seed=7, frozen_ipi=False):
+def report_lag(label, rows, details, seed=7, frozen_ipi=False, sep=(SEP_MIN, 1.0), min_n=10, tag="R1"):
     t = (rows[:, IX["file"]] - 1) * 60 + rows[:, IX["p"]] / FS
     L = raw_lags(rows)
     lab = tracks_lag(t, L)
@@ -615,7 +649,7 @@ def report_lag(label, rows, details, seed=7, frozen_ipi=False):
     rl = rows[:, IX["rl3"]]
     srcs = [k for k in np.unique(lab) if (lab == k).sum() >= 10]
     insrc = np.isin(lab, srcs)
-    print(f"[{label}] R1 lag-vector tracks {len(np.unique(lab))}, sources (>=10 clicks) {len(srcs)} holding {insrc.sum()}/{len(rows)} clicks; "
+    print(f"[{label}] {tag} lag-vector tracks {len(np.unique(lab))}, sources (>=10 clicks) {len(srcs)} holding {insrc.sum()}/{len(rows)} clicks; "
           f"channel-invariant IPI on {np.isfinite(ipi[insrc]).sum()} of them")
     info = {}
     for k in srcs:
@@ -626,13 +660,13 @@ def report_lag(label, rows, details, seed=7, frozen_ipi=False):
                        rl=np.median(rl[m]), times=np.sort(t[m]))
         if details:
             s = info[k]
-            print(f"  source {label}-{k}: t {s['t0']:.1f}-{s['t1']:.1f} s n {s['n']} lags ch1/4/5 "
-                  f"{1000 * s['lag'][0]:.2f}/{1000 * s['lag'][1]:.2f}/{1000 * s['lag'][2]:.2f} ms (sd {1000 * s['sd'].max():.2f}) "
+            print(f"  source {label}-{k}: t {s['t0']:.1f}-{s['t1']:.1f} s n {s['n']} lags ch{'/'.join(str(c) for c in RAW)} "
+                  f"{'/'.join(f'{1000 * v:.2f}' for v in s['lag'])} ms (sd {1000 * s['sd'].max():.2f}) "
                   f"IPI {1000 * s['ipi']:.3f} (n {s['nipi']}, IQR {1000 * s['ipiqr']:.3f}) RL {s['rl']:.1f}")
     # collinearity: two sources with the same lags on two channels must agree on the third for any straight array
     viol = {0: 0, 1: 0, 2: 0}
     worst = None
-    for i, j in itertools.combinations(srcs, 2):
+    for i, j in (itertools.combinations(srcs, 2) if L.shape[1] == 3 else []):
         d = np.abs(info[i]["lag"] - info[j]["lag"])
         for c in range(3):
             o = [x for x in range(3) if x != c]
@@ -650,11 +684,21 @@ def report_lag(label, rows, details, seed=7, frozen_ipi=False):
     for i, j in itertools.combinations(srcs, 2):
         ov = min(info[i]["t1"], info[j]["t1"]) - max(info[i]["t0"], info[j]["t0"])
         if ov >= 10:
-            if np.abs(info[i]["lag"] - info[j]["lag"]).max() >= SEP_MIN:
+            if sep[0] <= np.abs(info[i]["lag"] - info[j]["lag"]).max() < sep[1]:
                 pairs.append((i, j, ov, echo_suspect(info[i]["times"], info[j]["times"])))
-    print(f"[{label}] simultaneous source pairs (overlap >= 10 s, lag separation >= 2 ms): {len(pairs)}, "
-          f"echo-suspect {sum(p[3] for p in pairs)}")
+    print(f"[{label}] {tag} simultaneous source pairs (overlap >= 10 s, lag separation {1000 * sep[0]:.1f}-{1000 * sep[1]:.0f} ms): "
+          f"{len(pairs)}, echo-suspect {sum(p[3] for p in pairs)}")
     rng = np.random.default_rng(seed)
+    if DUMP is not None and (tag.startswith("EXPLORATORY close") or tag == "R2 close"):
+        for i, j, ov, echo in pairs:
+            PAIRS.append((f"{label}-{i}", f"{label}-{j}", ov, echo, "close"))
+    if DUMP is not None and tag in ("R1", "R2") and not frozen_ipi:
+        for k in np.flatnonzero(np.isin(lab, srcs)):
+            DUMP.append(dict(source=f"{label}-{lab[k]}", file=int(rows[k, IX["file"]]), p=int(rows[k, IX["p"]]), t=f"{t[k]:.4f}",
+                             lag1=f"{rows[k, IX['lag1']]:.7f}", lag4=f"{rows[k, IX['lag4']]:.7f}", lag5=f"{rows[k, IX['lag5']]:.7f}",
+                             ipi="" if not np.isfinite(ipi[k]) else f"{ipi[k]:.7f}", rl3=f"{rl[k]:.2f}"))
+        for i, j, ov, echo in pairs:
+            PAIRS.append((f"{label}-{i}", f"{label}-{j}", ov, echo, "primary"))
     out = []
     for i, j, ov, echo in pairs:
         a_i, a_j = lab == i, lab == j
@@ -662,7 +706,7 @@ def report_lag(label, rows, details, seed=7, frozen_ipi=False):
         sep = np.abs(info[i]["lag"] - info[j]["lag"]).max()
         line = f"  pair {label}-{i}/{j} overlap {ov:.0f} s lag separation {1000 * sep:.2f} ms echo {int(echo)} | AUC RL {auc(rl[a_i], rl[a_j]):.3f}"
         res = dict(i=i, j=j, echo=echo, sep=sep, n=(int(mi.sum()), int(mj.sum())))
-        if mi.sum() >= 10 and mj.sum() >= 10:
+        if mi.sum() >= min_n and mj.sum() >= min_n:
             d = np.median(ipi[mi]) - np.median(ipi[mj])
             p = mannwhitney(ipi[mi], ipi[mj])
             idx = np.flatnonzero(mi | mj)
@@ -682,14 +726,14 @@ def report_lag(label, rows, details, seed=7, frozen_ipi=False):
             line += (f" AUC IPI {res['auc_ipi']:.3f} | IPI {1000 * np.median(ipi[mi]):.3f} vs {1000 * np.median(ipi[mj]):.3f} ms "
                      f"(n {mi.sum()}/{mj.sum()}, IQR max {1000 * iqr:.3f}) diff {1000 * d:+.3f} MW p {p:.2g} perm p {pp:.4f}")
         else:
-            line += f" | IPI n {mi.sum()}/{mj.sum()} (<10)"
+            line += f" | IPI n {mi.sum()}/{mj.sum()} (<{min_n})"
         out.append(res)
         print(line)
     elig = [r for r in out if "d" in r and not r["echo"]]
     sup = [r for r in elig if abs(r["d"]) >= 0.15e-3 and r["p"] < 0.01 and r["pp"] < 0.05 and r["iqr"] <= 0.15e-3]
     neg = elig and all(abs(r["d"]) < 0.10e-3 for r in elig)
     verdict = "supported" if sup else ("not separated" if neg else ("no eligible pair" if not elig else "inconclusive"))
-    print(f"[{label}] R1 IPI-follows-position: eligible pairs {len(elig)}, meeting support rule {len(sup)} -> {verdict}")
+    print(f"[{label}] {tag} IPI-follows-position: eligible pairs {len(elig)}, meeting support rule {len(sup)} -> {verdict}")
     return lab, info, out
 
 
