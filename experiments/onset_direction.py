@@ -422,6 +422,54 @@ def summary(mode, events, flow, details):
     print("direction prediction", "passes" if passed else "fails")
 
 
+def crossed(name, restored, kept):
+    """Change the comparison set at test time without moving the fitted slopes."""
+    assert all(
+        v == w and np.array_equal(z, y)
+        for (_, v, z, _), (_, w, y, _) in zip(restored, kept, strict=True)
+    )
+    dates = np.array([e[0] for e in kept])
+    for train_label, training in [("all", restored), ("isolated", kept)]:
+        delta = np.zeros((2, len(kept)))
+        for d in sorted(set(dates)):
+            learn = [e for e in training if e[0] != d]
+            for flag in (0, 1):
+                cols = [*range(2, len(kept[0][2])), flag]
+                beta = Risk(learn, cols).fit()
+                for j, panel in enumerate((restored, kept)):
+                    test = [e for e in panel if e[0] == d]
+                    delta[j, dates == d] += (1 - 2 * flag) * Risk(
+                        test, cols
+                    ).likelihood(beta)
+        switches = np.flatnonzero(delta.prod(axis=0) < 0)
+        print(
+            "cross",
+            name,
+            "trained",
+            train_label,
+            "tested all then isolated",
+            *delta.mean(axis=1),
+            "switches",
+            len(switches),
+        )
+        if len(switches):
+            k = switches[np.argmax(abs(delta[0, switches] - delta[1, switches]))]
+            d, v, z, r = kept[k]
+            print(
+                "switch",
+                d,
+                v.origin.line,
+                v.target,
+                "sizes",
+                len(restored[k][3]),
+                len(r),
+                "flags",
+                *z[:2],
+                "differences",
+                *delta[:, k],
+            )
+
+
 def isolation(tags, dates, flags, details):
     """Post hoc check. Keep all controls for a matched baseline on the selected cases."""
     observed = np.zeros(3)
@@ -532,6 +580,8 @@ def isolation(tags, dates, flags, details):
                 print(label, "insufficient dates")
                 continue
             summary(label, group, Counter(), details)
+        if len({e[0] for e in kept}) >= 2:
+            crossed(name, raw, kept)
 
 
 def run(root, details, isolate):
