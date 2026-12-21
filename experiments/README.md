@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Matching fifth peaks
+
+[T-1009 plan](fifth-owner-plan.md)
+· [Report](../theories/failed/fifth-owner.md)
+
+Use Python 3.10+ with NumPy, SciPy, SoundFile and xlrd.
+Obtain the 27 [S04](../SOURCES.md#s04-may-recordings) sheet and
+audio pairs under D/S04. Verify against [inputs](inputs.sha256)
+and [may-audio](may-audio.sha256). Both commands check hashes.
+
+```sh
+python3 -IB experiments/fifth_owner.py "$D"
+python3 -IB experiments/fifth_owner_check.py "$D"
+```
+
+Expect 103 and 52 pairs. Pair fields give May day, file, flag,
+two sheet rows, any PCM rail, then doubled scores in plan order
+for four-click and fourth-only matching, and the doubled energy
+score. File lines give primary, fourth-only and energy accuracy.
+Test fields give the same three followed by four triplets of
+gains versus fourth, energy and chance. These triplets describe
+the mean, worst omission, lower bootstrap quantile and no-rail
+mean. Expect 100 and 49 correct primary matches and 100 and
+52 fourth-only before weighting. The second run reuses the
+file inventory and checks the primary with a separate calculation.
