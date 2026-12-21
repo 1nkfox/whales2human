@@ -97,3 +97,21 @@ Run `python -I experiments/pulse-recovery/score.py DATA` with the
 waveform recovery and forecast gains by a separate implementation from
 source. Preserve failures. A successful forecast would still require
 independent source assignment and unseen encounters to address T02.
+
+### Implementation notes before scoring
+
+The 30-sheet eligibility check found nine pairs of conflicting wearer
+credits, removing sw140a 15 and 16. There are 11 remaining files. A data
+check also found two overlapping B rows (sw140b 25 rows 52 and 54). A
+blanket assertion of non-overlap would have failed. Keep every B onset
+as planned. Check the quiet restriction against all earlier B clicks.
+Report the existing whole-file deletion for this ambiguous case.
+
+Use the difference at sample i against i−1. Resolve ties at the earliest
+sample. Round the tapered pulse to the nearest integer after applying
+gain, then add. Use the same donors for the +2 s check and its unshifted
+reference, excluding donors too close to either center. "Previous 0.8 s"
+means age in (0,0.8]. No role assignment uses recovery. Assay donors may
+be later in the same file and never enter the forecast. The primary set
+requires a complete forecast bin and the symmetric edge allowance at
+issue. Include the first sample at 1.2 s only if B has not restarted.
