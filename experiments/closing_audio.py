@@ -235,24 +235,35 @@ def differences(channels):
     return pair
 
 
-def detect(signal, cutoff, times):
+def peaks(signal, times):
     radius = FS//1000
-    residuals, above = [], []
+    selected = []
     for t in times:
         pos = frames(t)
         if pos-radius < 1 or pos+radius >= len(signal):
-            return False, "outside"
-        peak = max(range(pos-radius, pos+radius+1), key=signal.__getitem__)
-        residuals.append(peak-pos)
-        above.append(signal[peak] >= cutoff > 0)
+            return None
+        selected.append(max(range(pos-radius, pos+radius+1), key=signal.__getitem__))
+    return selected
+
+
+def detect(signal, cutoff, times):
+    selected = peaks(signal, times)
+    if selected is None:
+        return False, "outside"
+    residuals = [p-frames(t) for p, t in zip(selected, times)]
+    above = [signal[p] >= cutoff > 0 for p in selected]
     span = max(residuals)-min(residuals)
-    return all(above) and span <= radius, f"{sum(above)}/{span}"
+    return all(above) and span <= FS//1000, f"{sum(above)}/{span}"
+
+
+def reverse(times):
+    return [times[0]+times[-1]-t for t in reversed(times)]
 
 
 def timing(data, c, start):
     times = [start+t for t in c.relative]
     tests = [[t+ms*1000000 for t in times] for ms in (0, -50, -25, 25, 50)]
-    tests.append([times[0]+times[-1]-t for t in reversed(times)])
+    tests.append(reverse(times))
     passed, summary = [], []
     for test in tests:
         checks = [detect(signal, cutoff, test) for signal, cutoff in data]
@@ -339,12 +350,16 @@ def score(i, label, core, group):
     return value
 
 
+def projected(calls, c, a, length):
+    b = a+round(Decimal(length)*S/FS)
+    return [r for r in calls if r.tag == c.tag and r.role != c.role and r.n >= 4
+            and len(r.gaps) == r.n-1 and min(r.gaps) > 0 and a+5000000 <= r.start
+            and r.start+sum(r.gaps)+5000000 <= b]
+
+
 def contrast(i, channels, data, c, k, start, calls):
     a = c.start-start
-    b = a+round(Decimal(len(channels[0]))*S/FS)
-    rivals = [r for r in calls if r.tag == c.tag and r.role != c.role and r.n >= 4
-              and len(r.gaps) == r.n-1 and min(r.gaps) > 0 and a+5000000 <= r.start
-              and r.start+sum(r.gaps)+5000000 <= b]
+    rivals = projected(calls, c, a, len(channels[0]))
     marks = [r.start+t for r in rivals for t in r.relative]
     own = [c.start+t for t in c.relative]
     values, clean = signature(i, channels, data, c, start, marks)
@@ -392,6 +407,57 @@ def diagnostic(d, files, sizes, hashes, s01, calls, roster, provisional):
             contrast(i, channels, data, c, k, start, calls)
 
 
+def compare_peaks(i, data, c, start, group):
+    times = [start+t for t in c.relative]
+    decoy = [t+25000000 for t in times] if group == "shift" else reverse(times)
+    delta = [frames(b)-frames(a) for a, b in zip(times, decoy)]
+    flags = timing(data, c, start)[1]
+    print("centers", i, group, c.line, flags, *delta)
+    for channel, (x, _) in enumerate(data, 1):
+        a, b = peaks(x, times), peaks(x, decoy)
+        if a is None or b is None:
+            raise ValueError(f"Outside clip {i}, line {c.line}")
+        same = [p == q for p, q in zip(a, b)]
+        print("reuse", i, c.line, channel, len(a), sum(same), sum(same[1:-1]),
+              ",".join(map(str, a)), ",".join(map(str, b)))
+
+
+def layouts(calls):
+    # One recorder per date. Count timing feasibility, without audio or thresholds on level.
+    tags = "106a 114b 119a 061b 078a 085a 090a".split()
+    counts = {tag: Counter() for tag in tags}
+    for c in calls:
+        if c.tag not in counts:
+            continue
+        row = counts[c.tag]
+        if c.n < 4:
+            row["short"] += 1
+        elif len(c.gaps) != c.n-1 or min(c.gaps) <= 0:
+            row["missing"] += 1
+        elif min(c.gaps) < 15000000:
+            row["tight"] += 1
+        else:
+            t = [S//2+x for x in c.relative]
+            d = [frames(b)-frames(a) for a, b in zip(t, reverse(t))]
+            width = max(d)-min(d)
+            group = "four" if c.n == 4 else "long"
+            row[group] += 1
+            row[group, "perfect"] += width <= FS//1000
+            row[group, "possible"] += width <= 2*(FS//1000)
+            print("layout", c.line, c.tag, c.n, width)
+
+    def show(label, row):
+        print("counts", label, row["short"], row["missing"], row["tight"],
+              *(x for g in ("four", "long") for x in
+                (row[g], row[g, "perfect"], row[g, "possible"])))
+
+    total = sum(counts.values(), Counter())
+    show("all", total)
+    for tag, row in counts.items():
+        show(tag, row)
+        show("omit-"+tag, total-row)
+
+
 def main(args):
     d = args.data
     path = d / "S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -405,10 +471,22 @@ def main(args):
     roster = events(calls)
     whole, partial = options(calls, sizes, index, roster)
     files = choose(roster, sizes, whole, partial)
-    if args.audio or args.contrast:
+    if args.audio or args.contrast or args.reversal:
         provisional, _ = recover(d / "S07", files, sizes, hashes, index, s01, calls, whole, roster)
         if args.contrast:
             diagnostic(d / "S07", files, sizes, hashes, s01, calls, roster, provisional)
+        if args.reversal:
+            for line, (i, start) in provisional.items():
+                channels = pcm(d / f"S07/{i}.wav", sizes[i], hashes[i])
+                data = differences(channels)
+                c = roster[line][0]
+                compare_peaks(i, data, c, start, "focal")
+                a = c.start-start
+                for r in projected(calls, c, a, len(channels[0])):
+                    compare_peaks(i, data, r, r.start-a, "other")
+            control = differences(pcm(d / "S07/1219.wav", sizes[1219], hashes[1219]))
+            compare_peaks(1219, control, s01[28], S//2, "shift")
+            layouts(calls)
 
 
 if __name__ == "__main__":
@@ -416,4 +494,5 @@ if __name__ == "__main__":
     parser.add_argument("data", type=Path)
     parser.add_argument("--audio", action="store_true")
     parser.add_argument("--contrast", action="store_true", help="Include conditional diagnostics")
+    parser.add_argument("--reversal", action="store_true", help="Trace decoy peaks and timing bounds")
     main(parser.parse_args())
