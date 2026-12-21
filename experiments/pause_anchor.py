@@ -4,6 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
+from fractions import Fraction
 from hashlib import sha256
 from itertools import accumulate
 from pathlib import Path
@@ -199,6 +200,42 @@ def report(trials):
     print('rotatable real shifted', len(real), equal_date(real), equal_date(shifted))
 
 
+def frontier(panels):
+    # Integer times divided as fractions, including crossings between panels.
+    weights = {Fraction(0), Fraction(1)}
+    groups = []
+    for trials in panels:
+        by_tag = defaultdict(list)
+        for q in trials:
+            if 'primary' not in q.flags:
+                continue
+            raw, change, y = q.aux[:3]
+            x = clip(raw+change)-clip(raw)
+            z = y-clip(raw)
+            w = Fraction(z, x)
+            if 0 < w < 1:
+                weights.add(w)
+            by_tag[q.day].append((x, z))
+        groups.append(by_tag)
+
+    def gain(panel, w):
+        return mean(mean(abs(z)-abs(z-w*x) for x, z in rows)
+                    for rows in panel.values())/MS
+
+    def difference(w):
+        return gain(groups[0], w)-gain(groups[1], w)
+
+    corners = sorted(weights)
+    for lo, hi in zip(corners, corners[1:]):
+        u, v = difference(lo), difference(hi)
+        if u*v < 0:
+            weights.add(lo+(hi-lo)*u/(u-v))
+    for label, panels in [('development', groups[:1]), ('later', groups[1:]), ('both', groups)]:
+        best, neg = max((min(gain(g, w) for g in panels), -w) for w in weights)
+        print('post hoc', label, 'best weight, saving ms', round(float(-neg), 8),
+              round(float(best), 8))
+
+
 def panel(path, tags, details):
     data, crowded = read(path, tags)
     counts, trials = Counter(), []
@@ -223,6 +260,7 @@ def panel(path, tags, details):
         for q in trials:
             print('rows', *(r.line for r in q.rows), 'stats', *(round(x, 8) for x in q.stats),
                   'flags', *q.flags)
+    return trials
 
 
 if __name__ == '__main__':
@@ -232,5 +270,5 @@ if __name__ == '__main__':
     opts = parser.parse_args()
     if sha256(opts.path.read_bytes()).hexdigest() != PIN:
         raise ValueError('Check S19A file version')
-    for group in (DEV, LATER):
-        panel(opts.path, group, opts.details)
+    first, second = [panel(opts.path, group, opts.details) for group in (DEV, LATER)]
+    frontier([first, second])
