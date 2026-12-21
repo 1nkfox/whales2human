@@ -44,9 +44,9 @@ def bands(age, edges):
     return [(age >= lo) & (age < hi) for lo, hi in zip(edges, edges[1:])]
 
 
-def age(t, points):
+def age(t, points, cutoff):
     seen = np.sort(np.r_[-np.inf, points])
-    return t - seen[np.searchsorted(seen, t, "left")-1]
+    return t - seen[np.searchsorted(seen, cutoff, "left")-1]
 
 
 def visible(t, starts, rows):
@@ -85,14 +85,18 @@ def evidence(t, target, rows):
     return active, late, unknown, line, next_mark
 
 
-def designs(base, records, opps, bf, rng=None):
+def designs(base, records, opps, bf, rng=None, delay=0.):
     """Group ticks by recording in the original order. Never move B."""
     by_rec = {}
     for p in opps:
         by_rec.setdefault(p["key"], []).append(p)
     full = rng is None
-    out = {k: [] for k in (["M1", "Prefix", "Start", "Click", "P500", "P600", "M2"]
-                           if full else ["M1", "Prefix"])}
+    names = ["M1", "Prefix"]
+    if full:
+        names.append("Start")
+        if not delay:
+            names.extend(["Click", "P500", "P600", "M2"])
+    out = {k: [] for k in names}
     checks = []
     for key, rec in records.items():
         rows = rec["a"]
@@ -106,13 +110,16 @@ def designs(base, records, opps, bf, rng=None):
         ps = by_rec[key]
         t = np.concatenate([p["t"] for p in ps])
         ordered = np.sort(s)
-        n = np.searchsorted(ordered, t) - np.searchsorted(ordered, t-30.)
+        cutoff = t-delay
+        n = np.searchsorted(ordered, cutoff) - np.searchsorted(ordered, t-30.)
         out["M1"].append(np.column_stack([np.log1p(n), n == 0]))
-        last = visible(t, s, rows)
+        last = visible(cutoff, s, rows)
         current = prefix(t, last, .25)
         out["Prefix"].append(current)
         if full:
-            out["Start"].append(np.column_stack(bands(age(t, s), TIME)))
+            out["Start"].append(np.column_stack(bands(age(t, s, cutoff), TIME)))
+            if delay:
+                continue
             most_recent = np.max(last, axis=0, initial=-np.inf)
             out["Click"].append(np.column_stack(bands(t-most_recent, TIME)))
             for k in ("P500", "P600"):
@@ -131,7 +138,7 @@ def designs(base, records, opps, bf, rng=None):
     x.update({k: np.column_stack([slow, np.vstack(v)]) for k, v in out.items()})
     if full:
         x["M0"] = bf
-    return x, np.vstack(checks) if full else None
+    return x, np.vstack(checks) if checks else None
 
 
 def opportunities(base, rows, mode, dev):
@@ -213,6 +220,27 @@ def report(scores, dates, ticks, group, tests, y, checks, gid, opps, details):
     return values
 
 
+def sensitivity(base, x, h, y, dates, ticks, first, last, train, delayed):
+    """Delete a whole date before fitting. The detection margin uses the full split."""
+    def contrast(label, a, kept):
+        ins = train & np.isin(ticks, kept)
+        panel = {k: a[k] for k in ("Prefix", "M1", "M0", "Start")}
+        folds = [(ins & (ticks != d), ticks == d) for d in kept] + [(ins, ~train)]
+        # predict expects every test row to be populated, so subset to the retained data.
+        ok = ins | ~train
+        scores = predict(base, {k: v[ok] for k, v in panel.items()}, h[ok], y[ok],
+                         [(tr[ok], te[ok]) for tr, te in folds])
+        for tag, group in (("dev", kept), ("reuse", last)):
+            diffs = [means(scores["Prefix"]-scores[k], ticks[ok], dates, group).mean()
+                     for k in ("M1", "M0", "Start")]
+            print(label, tag, *(f"{v:+.6f}" for v in diffs))
+
+    print("sensitivity Prefix vs M1 M0 Start")
+    for day in first:
+        contrast("refit-"+day, x, [d for d in first if d != day])
+    contrast("delay100", delayed, first)
+
+
 def run(base, rows, mode, args):
     dev, recs = opportunities(base, rows, mode, True)
     reuse, later = opportunities(base, rows, mode, False)
@@ -237,6 +265,9 @@ def run(base, rows, mode, args):
     ref = panels[0]["M2"].mean()
     if mode == "all" and abs(ref-.0219) > .001:
         raise ValueError("Different parent timing score")
+    if mode == "all":
+        delayed, _ = designs(base, {**recs, **later}, opps, bf, delay=.1)
+        sensitivity(base, x, h, y, dates, ticks, first, last, train, delayed)
     if mode != "all" or not args.nulls:
         return
     rng = np.random.default_rng(86636)
