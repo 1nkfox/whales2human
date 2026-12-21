@@ -63,3 +63,31 @@ for name, m in maps.items():
         print(f"{blk:13s} pairs {s['pairs']:4d}  same date {s['same_date']:4d}  "
               f"order consistent {s['order_ok']}/{s['ordered']}  |row gap| median {med} "
               f"<=3: {sum(x <= 3 for x in g)}  b starts inside a's coda: {s['b_starts_inside_a']}")
+
+# Null for 'same date': replace one member of each pair by the clip at the same
+# clip-number distance on a random side (same block), 1,000 draws, seed 3.
+import random
+print("== same-date null (map under test)")
+rng = random.Random(3)
+for blk in ("44.1k mono", "44.1k stereo", "48k", "96k"):
+    q = [(int(p["a"]), int(p["b"])) for p in pairs
+         if int(p["a"]) in jm and int(p["b"]) in jm and block(int(p["a"]), inv) == blk]
+    if not q:
+        continue
+    obs = sum(dc[jm[a]]["date"] == dc[jm[b]]["date"] for a, b in q)
+    sims = []
+    for _ in range(1000):
+        s = 0
+        for a, b in q:
+            g = b - a
+            opts = [x for x in (a + g, a - g, b + g, b - g) if x != b and x in jm and block(x, inv) == blk]
+            if not opts:
+                s += 1
+                continue
+            u = rng.choice(opts)
+            ref = a if u in (a + g, a - g) else b
+            s += dc[jm[ref]]["date"] == dc[jm[u]]["date"]
+        sims.append(s)
+    sims.sort()
+    print(f"{blk:13s} pairs {len(q)} same date {obs}; null mean {sum(sims) / len(sims):.1f}, "
+          f"95th pct {sims[949]}, max {sims[-1]}, P(null >= obs) = {(1 + sum(v >= obs for v in sims)) / 1001:.4f}")
