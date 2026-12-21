@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Click vowel after an incoming click
+
+[T-PRNUM](../theories/failed/click-vowel.md) follows the
+[frozen plan](click-vowel-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table, the per-click vowel
+strings in [S58B](../SOURCES.md#s58b-spectral-labels) `codasp.csv` (`codamd.csv` is
+hash-checked only) and only the `Date` column of
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, all checked against
+[click-vowel.sha256](click-vowel.sha256) with paths relative to `$D`. It needs Python
+3.11+ and the standard library only.
+
+```sh
+python3 -I experiments/click_vowel.py --test
+python3 -I experiments/click_vowel.py "$D" --rotations 199 --jobs 3 --steps /tmp/click-vowel-steps.csv
+python3 -I experiments/click_vowel_check.py "$D" --rotations 199
+```
+
+Expect 1,375 S58B codas (6 without a unique S19A row, 1 unknown end, 11 string-length
+mismatches, 281 cross-view flagged targets, 1,076 retained), 4,567 transitions (782
+history-blocked, 1 abstained for unstored other clicks, 3,784 retained) with 315 label
+changes and 956 cue transitions (98 changes). β_z −0.0542057921 (odds ratio 0.947, date
+jackknife 0.747–1.201), held-out gain −0.0001362481 nats per transition, 3/7 scored dates
+positive, rotation p_upper 0.420 and p_lower 0.585, verdict **refuted**. The scorer prints
+the per-date, per-tag, audit, placebo and sensitivity tables on the result page. The
+scorer runs in about 90 s with three processes. No manual steps.
