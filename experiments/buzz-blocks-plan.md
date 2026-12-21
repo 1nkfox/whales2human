@@ -95,3 +95,25 @@ verify cases and scores and stop with the recording gap.
 
 Replay from the checkout with the pinned environment and
 `python -m experiments.buzz_blocks GULF DOMINICA --cases`.
+
+## Two diagnostics after inspecting the 300 scores
+
+Fifteen apparent gains reached .01, all in five neighboring cuts
+with a single May decision at the same plotted turn. Even where
+two dates had marked turns, fewer than ten decisions carried a mark.
+Keep the original verdicts. Before computing either diagnostic:
+
+- Remove just the May windows sharing time with the example at
+  2728 s (absolute start difference <300 s). Keep predictions fixed,
+  omit empty dates and recount gains reaching .01. Check the mark
+  columns directly at the last favorable cut and the next tick.
+- A shared phase across dates could suppress support artificially.
+  Count all 100³ combinations of separately chosen date cuts that
+  could meet the two minimum counts. Count opportunities only.
+  This does not fit models to any new combination, select a phase
+  or treat those combinations as new experiments. The earlier
+  best/worst bounds combine observed date contributions with
+  predictions frozen, not refits at independently shifted origins.
+
+These checks diagnose leverage and the design. They cannot promote
+a forecast. The 300 fixed tests remain the only scored passes.
