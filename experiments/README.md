@@ -4229,3 +4229,7 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Recorded participant mix
+
+[T-857 method and results](../theories/failed/recording-mix.md) · With D pointing to [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers) run `python3 -I experiments/recording_mix.py "$D/DominicaCodas.csv" "$D/Results.xlsx"` then `python3 -I experiments/mix_pairs.py "$D/DominicaCodas.csv" "$D/Results.xlsx"`. Expect 6,756/9,469 matches and a date-weighted residual of 1.89 points.
