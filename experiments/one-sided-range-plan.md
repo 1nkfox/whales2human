@@ -137,3 +137,72 @@ the source. This motivates two further diagnostics on the same date.
    every result. Fixed date, no new hypothesis or empirical separation
    threshold. These are conditional bounds on distances between
    receivers at their respective arrival times, not positions of whales.
+
+## Additional challenge for #774 · 21 December 2026
+
+Can the **other sounds already on these recorders** force a larger
+separation at any of the 15 targets than a B credit allows? This is
+a retrospective attack on [our result at 25dc5bd](https://github.com/weals-theater/whales2human/commit/25dc5bd58aacfad67e91f167ca222f7022ac8964).
+Those targets, credits and upper bounds are known. No lower bounds
+or eligibility counts from disjoint arrivals have been scored for
+this check. Unlike #489 (a global peak) or #726 (nearby credits),
+use no caller labels for these extra arrivals. They can still share
+the same annotations, times, animals, clock and paths. One date, no
+training, new encounters, prospective prediction or known recipient.
+
+### Freeze the outside evidence
+
+Rebuild the original 32 pairs. On sw090a and b match complete calls
+using the same equal count ≥4 and all gaps within 2 ms. Require
+reciprocal uniqueness **before** dropping any rows. Drop all 32
+original pairs. Reject another pair if any recorded click coincides
+within 2 ms inclusive with any other row on that recorder. Flag such
+collisions on original targets separately. Use all available click
+prefixes for this check, including short series. Use a candidate
+within 60 s on both clocks of a target in the same pair of REC labels.
+Require a second surviving nonoriginal match in that REC pair within
+60 s of the candidate on both clocks and within 100 ms of its signed
+lag. Neither match needs any specific role. Require finite depth at
+both arrivals and remain before the original release cutoff.
+
+### Direction and decision
+
+Keep the first-click times and all primary assumptions above. For
+each target k, ask how small the separation at its times can be using
+the other links alone. Do **not** use its lag constraint, target
+pressure or the original credits for this lower bound. Compare with
+depth alone and with the original all-reference B maximum U_k.
+With no eligible support report zero external floor and abstain.
+With fewer than two witnesses there is no pairwise acoustic floor.
+
+Let K_ij and M_ij denote the allowed changes of clock and separation
+in travel ms from the original plan. With corrected vertical floor
+z_i in ms, take the maximum of zero, all z_i − M_ik and all
+(|y_i−y_j| − 2e − K_ij − M_ik − M_jk)/2 on distinct witnesses.
+Multiply by 1.5 to compare metres. Expect no lower bound above U_k.
+A single strict excess >0.000001 m with a feasible free fit falsifies
+that prediction in the stated model. Count cases with two witnesses
+and those with any tightening over the target depth. No claim of a
+population frequency or biological replication.
+
+Also compare A, B and free for each target with the new witnesses
+and **no original references**, now allowing use of the target lag.
+For B compare y_k−y_i with 2r/c+2e+K_ik+M_ik, reverse the lag
+difference for A. Verify against the original linear program. Finally
+add these free witnesses to all 32 original links, keeping original
+A references, other targets free. Test each endpoint separately and
+remeasure U_k. A failed free fit is an inconsistency, not a role
+exclusion. Separate simultaneous all-B and all-A fits per original
+block with all retained witnesses for its targets.
+
+Repeat using all otherwise eligible matches without requiring the
+second match, then only pairs whose entire call spans are disjoint
+from every original call on both tags. Repeat the primary test under
+the wide budget and with the last marked clicks replacing witness
+first clicks (same membership). Drop any one connected group of
+witnesses whose closed call spans intersect on either tag. Record
+the strongest counterexample. Separate sensitivity results from
+the first test. A copied mark, wrong link or indirect path can break
+the model even with entirely different rows. Check a constructed
+case where disjoint links would suffice, independently reconstruct
+the matches and verify extrema. Commands will be in experiments/README.md.
