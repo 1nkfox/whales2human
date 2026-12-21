@@ -79,3 +79,26 @@ Run with Python 3.12+, NumPy and SciPy from the root. Use
 `python3 -I experiments/companion_links.py DATA` on original files
 in DATA/S01 and DATA/S06. Independently recount the decisive
 date and clock checks. Preserve both old and new results.
+
+## Challenge after recovering none of the seven
+
+All seven raw comparisons crossed dates. H8 reproduced and 66
+nearest-context rows had directed #297 links. No matched B was
+level, including both April clock alternatives. Two checks before
+concluding that coverage is inadequate follow. These use the same
+data, without changing the original verdict or support criterion.
+
+1. Check the dates of the 14 rows directly using the S19A
+   crosswalk (REC, onset rounded to 1 ms, count), then S01
+   DominicaCodas.csv by codaNUM2018 as in #297. Abstain on missing
+   or conflicting keys. Report all disagreements with the tag dates.
+   These are related annotations, not a second biological source.
+2. A full rhythm match could exclude a regularity-dependent set
+   of calls. Replace only the link set with the locked four-click
+   pairs of [#513](https://github.com/weals-theater/whales2human/commit/384559913d63eaf97315c53895e93780f2dd9e54),
+   verifying the published ID digest. Apply the same opposite wearer
+   labels afterwards. Keep a short B if linked, flag missing and
+   disagreeing B regularity separately. Compare the same date cells
+   and the same level-B requirement on native onsets. Give the number
+   shared with #297 and report link losses and additions. Four-click
+   selection still uses three gaps of the measured shape.
