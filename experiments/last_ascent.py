@@ -12,7 +12,7 @@ FLAG = {'061b': 26830, '078a': 35600, '085a': 34260, '090b': 32485,
         '106a': 30655, '106b': 32175, '114b': 23390, '119a': 33470, '119b': 31620}
 
 
-def records(root, pins=None):
+def records(root, pins=None, extra_fields=()):
     if pins is None:
         pins = Path(__file__).with_name('last-ascent.sha256').read_text().splitlines()
     for line in pins:
@@ -21,10 +21,11 @@ def records(root, pins=None):
         with path.open('rb') as f:
             if hashlib.file_digest(f, 'sha256').hexdigest() != digest:
                 raise ValueError(path.name)
-        m = loadmat(path, squeeze_me=True, variable_names=['fs', 'p', 'pitch', 'A'])
+        m = loadmat(path, squeeze_me=True, variable_names=['fs', 'p', 'pitch', 'A', *extra_fields])
         if m['fs'] != 10 or m['A'].shape != (len(m['p']), 3):
             raise ValueError('expected 10 Hz triaxial acceleration')
-        yield path.stem[5:9], m['p'], np.degrees(m['pitch']), m['A']
+        yield (path.stem[5:9], m['p'], np.degrees(m['pitch']), m['A'],
+               *(m[name] for name in extra_fields))
 
 
 def shallow(p, pitch, j):

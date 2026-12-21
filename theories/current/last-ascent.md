@@ -198,3 +198,45 @@ remains still or a final ascent without another dive is outside
 this control set. W02 proxies may depend on the same sensor traces.
 We cannot estimate true detachment sensitivity, infer a release
 time, or use these results to relabel the seven 061c forecasts.
+
+## Does the magnetic vector also turn?
+
+[In #509](https://github.com/Waland2/whales2human/blob/ec87e784771ac92645f314f6af04aee2b113fd36/experiments/shallow-search/README.md#was-the-tag-still-attached)
+the disputed 061c ascent had 14.85 turns of unwrapped heading.
+We knew this value when specifying the [measurement check](https://github.com/weals-theater/whales2human/commit/dc972a168cacc21cf41a1135c1621ef2f918cee6).
+Does the effect depend on converting the axes to the animal frame
+or unwrapping the published angle?
+
+**The magnetic vector winds 14.85386 times** about the mean
+acceleration direction in the 300 seconds ending at 22,434 s.
+The published heading gives 14.85309 turns in the opposite
+convention. We compare magnitudes. The difference is 0.00078 turns.
+Each minute has the same direction, with 2.83, 2.96, 3.11, 2.95
+and 3.00 turns. Taking every tenth sample preserves the count to
+eight decimal places. An independent calculation using two fixed
+axes in the projection plane reproduces the result.
+
+Use stored [S06](../../SOURCES.md#s06-depth-and-posture) A and M
+in the tag frame as described in [S18](../../SOURCES.md#s18-tag-fields).
+Project M perpendicular to mean A and sum signed angles between
+successive projections. The smallest projected fraction is .768
+and the largest step is 3.46°. No A direction deviates by more
+than 10° from the mean. The field measurements themselves carry
+the pattern, so a discontinuity in the reported heading alone
+cannot account for it.
+
+The same stringent test requires at least ten turns, at least one
+each minute in the same direction, agreement within half a turn
+and stability under decimation within a tenth. Of nine measurable
+W02 terminal ascents only 106b passes (19.69 turns). On the same
+date 106a has 1.89. Of 94 original and 26 additional controls only
+two and one respectively pass the measurement gates. Seven first
+fail the projection gate and 110 the tilt gate. The three measurable
+controls show at most 0.103 net turns in magnitude, including 0.029
+on 061c at 6,384.1 s.
+
+**117 abstentions cannot count as negative controls.** A stable
+axis is a strong selection criterion. The heading uses related
+sensors, so agreement cannot distinguish tag slip, a free instrument,
+animal motion or a changing field. The seven forecasts remain one
+episode of uncertain attachment.

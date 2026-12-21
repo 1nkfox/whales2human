@@ -4268,3 +4268,12 @@ retrospective comparison. Expect 8/9 W02 proxies and 0/94 controls
 flagged by each measure at both durations. The disputed case is
 flagged. Acceleration ties pitch and fails its advantage criterion.
 With `--extra`, expect 0/26 further controls flagged on four dates.
+
+To check the heading reported in #509, use the same 20 MAT files
+as the extended transfer check. Run
+`python3 -I experiments/ascent_turns.py DATA` in the same environment.
+The script uses the same anchors, verifies the hashes and prints
+measurements and exclusions by date. Expect 14.85386 absolute magnetic
+turns vs 14.85309 from heading on 061c. Only 106b also passes among
+the nine W02 proxies. The measurable controls number 2/94 and 1/26.
+Gate reasons are shown in order of first failure.

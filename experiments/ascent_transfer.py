@@ -114,6 +114,14 @@ def report(rows, col, extra=False):
 EXTRA = {'097a', '100a', '100b', '103a', '115b', '133a'}
 
 
+def extra_pins():
+    src = Path(__file__).parent / 'recipient' / 'inputs.sha256'
+    pins = [line for line in src.read_text().splitlines()
+            if line.endswith('prh10.mat') and Path(line.split()[1]).stem[5:9] in EXTRA]
+    assert {Path(line.split()[1]).stem[5:9] for line in pins} == EXTRA
+    return pins
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data', type=Path)
@@ -121,12 +129,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     rows = [row for record in records(args.data) for row in ascents(*record)]
     if args.extra:
-        src = Path(__file__).parent / 'recipient' / 'inputs.sha256'
-        pins = [line for line in src.read_text().splitlines()
-                if line.endswith('prh10.mat') and Path(line.split()[1]).stem[5:9] in EXTRA]
-        assert {Path(line.split()[1]).stem[5:9] for line in pins} == EXTRA
         assert not {tag[:3] for tag in EXTRA} & {t[:3] for t, *_ in rows}
-        rows.extend(row for record in records(args.data, pins) for row in ascents(*record))
+        rows.extend(row for record in records(args.data, extra_pins()) for row in ascents(*record))
     for col, seconds in enumerate((300, 60)):
         print('seconds', seconds, 'acceleration, pitch, vertical speed')
         report(rows, col)
