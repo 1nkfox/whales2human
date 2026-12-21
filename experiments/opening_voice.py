@@ -112,7 +112,7 @@ def quartet(calls, snippets_by_call, minimum):
     print()
     for j in (0, 1):
         if min(len(data[z]) for z in (j, 2, 3)) < minimum:
-            print("H", j+1, "abstain")
+            print(f"H{j+1} abstain")
             continue
         q, r = (matrix(data[j], data[k]) for k in (2, 3))
         # Remove the same history click from both comparisons, or one template click.
@@ -150,9 +150,11 @@ def transfer(pairs, labels, clips):
     for p in pairs:
         print(p[0].file, p[0].row, p[1].row, refs[p], *classify(p, refs))
     for i, group in enumerate(singles):
-        majority = Counter(refs[p] for p in singles[1-i]).most_common(1)[0][0]
+        # Earlier output broke 2:2 in row order (b). Display both tied baselines.
+        freq = Counter(refs[p] for p in singles[1-i])
+        majority = {s: sum(refs[p] == s for p in group) for s in freq if freq[s] == max(freq.values())}
         print(windows[i], "proxies", dict(Counter(refs[p] for p in group)),
-              "other-window majority", majority, sum(refs[p] == majority for p in group))
+              "other-window majority hits", majority)
 
     def outcomes(mapping):
         result = Counter()

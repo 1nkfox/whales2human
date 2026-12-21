@@ -4230,4 +4230,4 @@ of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
 
-[T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven paired S04 clips and worksheets.
+[T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.

@@ -130,12 +130,66 @@ def audit(audio, rows, flags, pairs):
         print(f"{x[1]}/{y[1]} {x[2]}/{y[2]} {states[p]} {offsets[p]:+.4f}",
               low < offsets[p] < high, f"{clean[p]:+.4f}" if p in clean else "skip",
               ("-", "b", "a", "+")[2*pred[x]+pred[y]])
-    for z, gain in [(offsets, 0), (offsets, -6), (offsets, 6), (clean, 0)]:
+    # Concrete counterexamples selected AFTER computing the interval.
+    for z, gain in [(offsets, 0), (offsets, -1.35), (offsets, -2),
+                    (offsets, -6), (offsets, 6), (clean, 0)]:
         votes = {p: ("a" if t < gain else "b" if t > gain else "?") for p, t in z.items()}
         print("gain", gain, "clean" if z is clean else "all",
-              "".join(votes.get(p, "?") for p in pairs), "correct singles",
+              "".join(votes.get(p, "?") for p in pairs), "H1 H2 Q R",
+              "".join(votes.get(p, "?") for p in pairs if p[0][1] == 16 and 17 <= p[0][2] <= 20),
+              "correct singles",
               sum(votes.get(p) == states[p] for p in pairs if states[p] in "ab"),
               "of", sum(states[p] in "ab" and votes[p] != "?" for p in votes))
+
+
+def pulse_audit(audio, rows, pairs, clean):
+    """Lag in samples, with 60 samples per millisecond. Keep the original denominator."""
+    stats, stable = Counter(), {}
+    for c in (c for p in pairs for c in p):
+        trace = audio[c[:2]]
+        others = [t for d in rows if d[:2] == c[:2] and d != c for t in rows[d]]
+        lags = []
+        for t in rows[c]:
+            if t < 120 or t+600 > len(trace) or any(abs(u-t) <= 720 for u in others):
+                stats["edge/competing"] += 1
+                continue
+            x = trace[t-120:t+600].astype(float)
+            if clean and np.max(np.abs(x)) >= .99*32768:
+                stats["near_limit"] += 1
+                continue
+            x -= x.mean()
+            ac = np.abs(np.correlate(x, x, "full")[719:])
+            k = 60+int(ac[60:421].argmax())
+            if ac[0] and ac[k] >= .10*ac[0]:
+                lags.append(k)
+                stats["kept"] += 1
+            else:
+                stats["weak"] += 1
+        if len(lags) >= 3 and sum(abs(k-median(lags)) <= 6 for k in lags) >= .75*len(rows[c]):
+            stable[c] = median(lags)
+        if (c[1] == 16 and 17 <= c[2] <= 20) or (c[1] == 21 and 13 <= c[2] <= 16):
+            print(c, "lag samples", lags, "stable", stable.get(c))
+    print("pulse check", "clean" if clean else "all", dict(stats), len(stable), "stable views")
+
+    def agree(a, b):
+        return a in stable and b in stable and abs(stable[a]-stable[b]) <= 6
+
+    for window in (15, 16):
+        # Rotate complete series in row order. No mixing of the two windows.
+        group = [p for p in pairs if p[0][1] == window]
+        shifts = [sum(agree(p[0], group[i-s][1]) for i, p in enumerate(group))
+                  for s in range(len(group))]
+        print(window, "actual then rotations", shifts, "agreeing rows",
+              [(x[2], y[2]) for x, y in group if agree(x, y)])
+    h1, h2, q, r = [p for p in pairs if p[0][1] == 16 and 17 <= p[0][2] <= 20]
+    for h in (h1, h2):
+        result = "abstain"
+        if all(agree(*p) for p in [h, q, r]):
+            for name, match, other in [("Q", q, r), ("R", r, q)]:
+                if all(abs(stable[i]-stable[j]) <= 6 and abs(stable[i]-stable[k]) >= 12
+                       for i, j, k in zip(h, match, other)):
+                    result = name
+        print("history", h[0][2], result)
 
 
 if __name__ == "__main__":
@@ -143,3 +197,5 @@ if __name__ == "__main__":
     pairs = relink(rows)
     verify_shape(audio, rows, pairs)
     audit(audio, rows, flags, pairs)
+    for clean in (False, True):
+        pulse_audit(audio, rows, pairs, clean)

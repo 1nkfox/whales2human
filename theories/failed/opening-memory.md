@@ -117,6 +117,9 @@ diagnostic empty. Even relaxing verification, neither changed the prediction.
   rows 17–20 matches with only 1.17 ms spread in clock offsets. Both
   tags claim **both history calls**, despite reciprocal credits on the
   cue and return. Timing cannot settle this [source problem](../current/pair-range.md).
+  The [raw audio audit](opening-voice.md) found three possible histories
+  with identical agreement on the 11 single credits. Both disputed
+  calls remain unassigned.
   The strongest first difference 10–400 ms after the last cue mark
   was 397.25 times the baseline at +12.92 ms. This could be a reflection
   or another pulse. All three May timers exceeded the 12-fold veto
