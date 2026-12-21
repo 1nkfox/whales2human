@@ -4229,3 +4229,13 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Five-click reference distances
+
+[T-841 results](../theories/current/five-distances.md) · Download the pinned [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) outside the checkout. Python 3.11+, standard library only.
+
+```sh
+python3 -I experiments/five_distances.py "$D/S01/DominicaCodas.csv"
+```
+
+Expect 2,079 targets on 54 dates, 30.32 ms split vs 47.02 latest, 43.90 coin and 29.64 pooled. The substitution comparison covers 47 dates. Lines give donor choices, losses by unit-day and date, and deletion checks. No manual steps beyond obtaining the input.
