@@ -109,3 +109,21 @@ durations need not be release times. Keep W02 cutoffs in the primary test.
 The study reports the same individual on 078/090 and another on 119/091.
 Exclude the other date with a known repeat from training as a second sensitivity.
 No changes to the decision rule.
+
+## Development decision and further challenges
+
+[Frozen code](https://github.com/Waland2/whales2human/commit/617a70e93ebf75c3a7bcbded5deee0a340421968)
+gave 14/37 versus 9/31 on four dates. Brier .196688 → .194972,
+saving .001716, below .005. Deleting a date gave −.003782 to +.005326.
+77/999 rotations did as well. The 29 spaced forecasts lost .008697.
+Inconclusive even before April. Keep all forecasts and the original rule.
+
+Three adjacent forecasts on 078c before the same 24,465.4 s crossing
+look unusually influential. Post hoc on development only, remove each
+distinct departure in turn, excluding all its successful windows from
+training and evaluation, and report separately the result with other
+forecasts held fixed. This tests influence, with outcome-dependent
+selection. Also refit at all 60 whole-second origins of the minute
+grid, applied to all dates together. Check the full and spaced samples.
+These reuse the same dives. Do not choose a preferred grid.
+Score April only by the frozen replay protocol.
