@@ -83,3 +83,25 @@ then replace `dev` with `later`. Verify SHA-256 against the repo
 inventories. Report decisions and misses by CSV line, abstentions,
 losses, controls and counterexamples. Rebuild the main result with
 a separate implementation. Preserve any changes and failed versions.
+
+## Implementation choices before joining sensors to calls
+
+[T-931](https://github.com/DenisSergeevitch/whales2human/pull/931).
+Use all starts on a tag for competition and counts. Rotate signs only
+within each REC, including identity shifts, and bootstrap 20,000
+whole-date samples. Count any forecast as scheduled before checking
+follow-up. Use the angular distance over the second ending at g−3
+versus the preceding second to flag slowing before the bin. Compare
+unadjusted votes for earlier windows. As a sensitivity check on these
+same decisions, shorten the net angle in the predicted quieter window
+by 30% for every case, leaving history forecasts fixed. Recount
+flipped votes and score again. This is a synthetic outcome check.
+
+In a retrospective assignment audit require a unique modal nearest
+second of cross-tag time differences with at least five one-to-one
+matches (each of gaps 1–4 within 2 ms) and no alternative in that
+bin for either call. Report blank or competing credits separately.
+Check date and recipient reuse by focal IDN, including a training
+exclusion for returning wearers. Unassigned codes cannot verify identity.
+Also bound separate nonnegative adjustments up to .10 for early and
+late calls. All thresholds, data and decision rules above remain fixed.
