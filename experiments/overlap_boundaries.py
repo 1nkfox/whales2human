@@ -293,7 +293,7 @@ def third_group(cases, audit, keys, names):
 
 
 def edge_rows(a, b, cases, audit, names):
-    """Outer clicks of joined 1340, with 1347 and 1376 already present."""
+    """Compare outer clicks in the joined 1340 + 1347 + 1376 triple."""
     pairs, groups_end, local = {}, {}, {}
     rec, = [r for r in RECS if 1340 in audit[r]["confirmed"]]
     for r, mapping in names.items():
@@ -312,35 +312,89 @@ def edge_rows(a, b, cases, audit, names):
                 local[j] = dict(S01=x, S19A=y)
 
     kept = [v for (r, j), v in pairs.items() if r != GROUP_OMIT]
-    assert set(audit[rec]["confirmed"]) == {1340, 1347, 1376}
+    triple = sorted(audit[rec]["confirmed"])
+    assert triple == [1340, 1347, 1376]
+    original, details = [], []
     for s in FILES:
-        old = group_records(cases, audit, s, {1347: "joined", 1376: "joined"})
-        o = sum(v["all_O"] for v in old)
-        e = sum(v["exact_E"] for v in old)
-        x = local[1340][s]
-        others = {j: item[s] for j, item in local.items() if j != 1340}
-        # Neither version of 1340 touches an old interval on either clock.
-        for z in local[1340].values():
-            assert all(t[-1] < z[0] or t[0] > z[-1] for t in others.values())
-        end, left = max((t[-1], j) for j, t in others.items() if t[-1] < x[0])
-        start, right = min((t[0], j) for j, t in others.items() if t[0] > x[-1])
-        n = len(others)
-        span = max(t[-1] for t in others.values()) - min(t[0] for t in others.values())
-        rate = Fraction(n) / Fraction(span)  # expected starts per ms
-        d = Fraction(x[-1] - x[0])
-        mean = Fraction(sum(t[-1]-t[0] for t in others.values())) / n
-        cut = d - (o-e)/rate  # full E also includes rate times the old mean
-        first, last = x[1]-x[0], x[-1]-x[-2]
-        assert 0 < cut < min(first, last) and cut + mean > first + last
-        yield dict(table=s, REC=rec, pairs=len(pairs), kept=len(kept),
-                   max_pair_end_ms=float(max(pairs.values())), max_kept_end_ms=float(max(kept)),
-                   **{f"end_delta_{j}_ms": float(v) for j, v in sorted(groups_end.items())},
-                   duration_ms=float(d), O=o, E0=float(e), n=n, span_ms=float(span),
-                   interval_cut_ms=float(cut), full_cut_ms=float(cut+mean),
-                   R_full_at_interval_cut=float(o/(o+rate*mean)),
-                   first_gap_ms=float(first), last_gap_ms=float(last),
-                   left=left, earlier_ms=float(x[0]-end),
-                   right=right, later_ms=float(start-x[-1]))
+        joint = group_records(cases, audit, s, dict.fromkeys(triple, "joined"))
+        o = sum(v["all_O"] for v in joint)
+        e = sum(v["exact_E"] for v in joint)
+        for k in triple:
+            choice = {j: "joined" for j in triple if j != k}
+            old = group_records(cases, audit, s, choice)
+            e0 = sum(v["exact_E"] for v in old)
+            x = local[k][s]
+            others = {j: item[s] for j, item in local.items() if j != k}
+            for z in local[k].values():
+                assert z[0] == x[0] and not any(
+                    min(z[-1], x[-1]) <= t[0] <= max(z[-1], x[-1]) for t in others.values())
+            n = len(others)
+            span = max(t[-1] for t in others.values()) - min(t[0] for t in others.values())
+            rate = Fraction(n) / Fraction(span)
+            d = Fraction(x[-1] - x[0])
+            cut = d - (o-e0)/rate
+            full = (e-o)/rate
+            first, last = x[1]-x[0], x[-1]-x[-2]
+            assert 0 < cut < full and full > first + last
+            details.extend(edge_contacts(s, k, x, others, groups_end[k], o, e, rate, cut, full))
+            if k == 1340:  # Preserve the original --edges columns.
+                end, left = max((t[-1], j) for j, t in others.items() if t[-1] < x[0])
+                start, right = min((t[0], j) for j, t in others.items() if t[0] > x[-1])
+                original.append(dict(table=s, REC=rec, pairs=len(pairs), kept=len(kept),
+                    max_pair_end_ms=float(max(pairs.values())), max_kept_end_ms=float(max(kept)),
+                    **{f"end_delta_{j}_ms": float(v) for j, v in sorted(groups_end.items())},
+                    duration_ms=float(d), O=o, E0=float(e0), n=n, span_ms=float(span),
+                    interval_cut_ms=float(cut), full_cut_ms=float(full),
+                    R_full_at_interval_cut=float(o/(e-rate*cut)),
+                    first_gap_ms=float(first), last_gap_ms=float(last),
+                    left=left, earlier_ms=float(x[0]-end),
+                    right=right, later_ms=float(start-x[-1])))
+    return original, details
+
+
+def edge_contacts(s, k, x, others, delta, o, e, rate, cut, full):
+    """First change at either edge, including strict ties and the open interval after."""
+    def events(lo, hi):
+        incoming = {(j, k) for j, t in others.items() if t[0] < lo < t[-1]}
+        outgoing = {(k, j) for j, t in others.items() if lo < t[0] < hi}
+        return sorted(incoming | outgoing)
+
+    def ids(pairs):
+        return "|".join(f"{i}->{j}" for i, j in pairs)
+
+    before = events(x[0], x[-1])
+    fixed = o - len(before)
+    for side in ("start", "end"):
+        left = side == "start"
+        limit = x[1]-x[0] if left else x[-1]-x[-2]
+        # Signed travel, positive outward. The start can change either direction
+        # of an event. Only other starts matter when moving the end.
+        points = ({x[0]-p for t in others.values() for p in (t[0], t[-1])} if left
+                  else {t[0]-x[-1] for t in others.values()})
+        assert not any(-limit < h <= 0 for h in points)  # O fixed until click order fails
+        hit, following = sorted(h for h in points if h > 0)[:2]
+        assert (x[0]-following >= min(t[0] for t in others.values()) if left
+                else x[-1]+following <= max(t[-1] for t in others.values()))
+
+        def at(h):
+            return events(x[0]-h, x[-1]) if left else events(x[0], x[-1]+h)
+
+        # The midpoint gives the event set just beyond contact, with no epsilon.
+        after = at((hit+following)/2)
+        post = fixed + len(after)
+        h = Fraction(hit)
+        # At the new count the full ratio can return to one before the next event.
+        back = (post-e)/rate
+        returns = h < back < following
+        yield dict(table=s, group=k, edge=side, delta_end_ms=float(delta),
+                   duration_ms=float(x[-1]-x[0]), O=o, interval_cut_ms=float(cut),
+                   order_limit_ms=float(limit), cut_reachable=cut < limit,
+                   full_cut_ms=float(full), contact_ms=float(hit), O_contact=fixed+len(at(hit)),
+                   O_beyond=post, before=ids(before), beyond=ids(after),
+                   R_interval_beyond=float(post/(o+rate*(cut+h))),
+                   R_full_beyond=float(post/(e+rate*h)),
+                   full_return_ms=float(back) if returns else None,
+                   window_ms=float(back-h) if returns else None)
 
 
 def interactions(cases, audit, keys):
@@ -461,13 +515,14 @@ def analyze(root):
     # Retain the original per-REC JSON schema.
     per_record = {s: {r: {k: v for k, v in row.items() if k not in ("exact_E", "span", "all_events")}
                       for r, row in records.items()} for s, records in native.items()}
+    original, triple = edge_rows(a, b, cases, audit, names)
     return dict(audit=audit, invalid=[bad_a, bad_b], primary=primary, endpoints=endpoints,
                 per_record=per_record, labels=list(label_rows(cases, native)),
                 groups_without_061=list(group_rows(cases, audit, keys)),
                 interactions=list(interactions(cases, audit, keys)),
                 higher_order=list(higher_order(cases, audit, keys)),
                 third_group=list(third_group(cases, audit, keys, names)),
-                edges_1340=list(edge_rows(a, b, cases, audit, names)),
+                edges_1340=original, triple_edges=triple,
                 stable_excess=supported, events=ledger, variants=table)
 
 
@@ -508,6 +563,8 @@ if __name__ == "__main__":
                       help="separate observed and expected changes on adding a third joined group")
     mode.add_argument("--edges", dest="csv_key", action="store_const", const="edges_1340",
                       help="compare measured outer clicks, equality and first event changes for 1340")
+    mode.add_argument("--triple-edges", dest="csv_key", action="store_const", const="triple_edges",
+                      help="compare the three joined groups at the first change in overlap")
     args = cli.parse_args()
     result = analyze(args.root)
     if args.json:

@@ -1450,6 +1450,7 @@ python3 -I experiments/overlap_boundaries.py "$D" --interactions
 python3 -I experiments/overlap_boundaries.py "$D" --higher
 python3 -I experiments/overlap_boundaries.py "$D" --third
 python3 -I experiments/overlap_boundaries.py "$D" --edges
+python3 -I experiments/overlap_boundaries.py "$D" --triple-edges
 ```
 
 Expect 324 pairs and 126 interior starts per table, then 128 and 129
@@ -1551,6 +1552,17 @@ in S19A row IDs. Only a move strictly beyond contact adds an event.
 For the ratio just past contact at distance h, divide O + 1 by
 E0 + n(d + h)/L for duration alone, or by E1 + nh/L for the full
 ratio. Use d and L in ms and E1 from the corresponding `--third` row.
+
+Use `--triple-edges` or JSON `triple_edges` for [all three groups](../theories/current/overlap-boundaries.md#what-changes-first-for-1347-and-1376).
+Expect one row per table, group and outer click. For shortening,
+`cut_reachable` checks whether duration-only equality precedes collision
+with the next click inward. It does not test eligibility for matching.
+For extension, `contact_ms` is the distance to the first event boundary.
+Compare `O_contact` at equality to `O_beyond` just past it. The event lists
+`before` and `beyond` use S19A row IDs and show only pairs involving the
+moving group. Ratios use the limit just past contact. Where the full ratio
+rises above one, `full_return_ms` is the total extension to equality and
+`window_ms` is the distance from contact to that point.
 
 ## Overlap without roles
 

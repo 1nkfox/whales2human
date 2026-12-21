@@ -398,6 +398,48 @@ and stays below one on the right (0.99373). The full ratio stays
 below one in both cases. These hypothetical moves locate the
 thresholds. They do not change the 2 ms match rule or the sample.
 
+### What changes first for 1347 and 1376?
+
+Keep the same joined triple. Treat each group in turn as the third
+addition. Both starts agree across tables. S19A puts the last click
+**later** by 0.0024 ms for 1347 and 0.0578 ms for 1376. Swapping either
+group's times alone keeps all 82 events and both ratios below one.
+
+**Shorten one edge.** Duration alone reaches equality at the amounts
+below. O stays 82 throughout the range allowed by click order. The
+full ratio would need the same 1054.13 / 1054.20 ms shortening as for
+1340, beyond even the sum of the two outer gaps for either group.
+
+| Group | To equality in ms, S01 / S19A | First / last gap in ms | Which edge can reach it? |
+|---|---:|---:|---|
+| 1347 | 38.8426 / 38.9121 | 23.3250 / 168.3750 | End only |
+| 1376 | 41.4872 / 41.5576 | 365.8748 / 156.2061 | Either |
+
+The 41.32 ms gap near 1377 is measured from the end of the **first
+piece** of 1376. It is internal to the joined row. Splitting only
+1376 reverses the event and keeps O at 82. Splitting only 1347
+preserves the event. The respective full ratios are 0.99216 and 0.99116.
+
+**Extend one edge.** Three moves add an event strictly past contact.
+O jumps from 82 to 83 and both ratios cross above one together.
+The exception is the start of 1347. At equal starts, 1346 → 1347
+disappears and O falls to 81. Immediately beyond, 1347 → 1346 brings
+O back to 82. Both ratios stay below one.
+
+| Moving edge | Contact in ms, S01 / S19A | Event just beyond | Full ratio just beyond |
+|---|---:|---|---:|
+| 1347 earlier start | 251.1000 / 251.1000 | 1347 → 1346 replaces the reverse | 0.99278 |
+| 1347 later end | 303.3930 / 303.3906 | +1347 → 1348 | 1.00460 |
+| 1376 earlier start | 1103.3269 / 1103.3269 | +1375 → 1376 | 1.00017 |
+| 1376 later end | 1062.5286 / 1062.4708 | +1376 → 1378 | 1.00040 |
+
+At 83 events the full ratio returns to one after **1134.4805 /
+1134.4100 ms of total extension**, before another event changes.
+All three paths have the same initial E and slope n/L. The narrowest
+range above one is for the earlier start of 1376, just 31.15 / 31.08 ms
+past contact. All these movements are hypothetical and far outside
+the match tolerance.
+
 ## Limits
 
 This compares segmentation within recorders, unlike the cross-tag
