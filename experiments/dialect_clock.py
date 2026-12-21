@@ -299,7 +299,7 @@ def predict(training, testing=None, owners=None):
     return forecasts
 
 
-def diagnostics(training, testing, ec1):
+def diagnostics(training, testing, ec1, forecasts):
     """Pre-replay challenges, chosen after seeing development scores."""
     data = training if testing is None else testing
     if not data:
@@ -314,7 +314,16 @@ def diagnostics(training, testing, ec1):
     med = {tag: np.median([q.delay for q in training if q.tag != tag])
            for tag in {r.tag for r in data}}
     simple = np.array([[med[r.tag], med[r.tag] if r.x[3] else r.x[2]-r.x[0]] for r in data])
-    print("B median, cycle MAE", np.round(error(y, simple, w), 5))
+    correction = forecasts[:, 1]-forecasts[:, 0]
+    cycle = np.column_stack([simple, simple[:, 1]+correction])
+    print("B median, cycle, cycle with EC1 MAE", np.round(error(y, cycle, w), 5))
+    available = np.array([not r.x[3] for r in data])
+    subset = [r for r in data if not r.x[3]]
+    if subset:
+        print("No fallback", len(subset), "dates", len({r.tag for r in subset}),
+              np.round(error(y[available], cycle[available], weights(subset)), 5))
+    else:
+        print("No fallback", 0)
 
     def hindsight(events):
         if events is not None:
@@ -450,8 +459,9 @@ def main():
     refs, labels = references(args.root)
     print("Development")
     dev, owners = trials(args.root, DEV, refs, labels, args.details)
-    report(dev, predict(dev), args.details)
-    diagnostics(dev, None, refs[0])
+    development = predict(dev)
+    report(dev, development, args.details)
+    diagnostics(dev, None, refs[0], development)
     for key in [*DEV, "same wearer"]:
         subset = [r for r in dev if r.tag != key]
         pred = predict(subset, owners=owners if key == "same wearer" else None)
@@ -462,8 +472,9 @@ def main():
         for tags in (SPENT, OTHER):
             print("Spent replay" if tags is SPENT else "EC2 context, descriptive only")
             test, _ = trials(args.root, tags, refs, labels, args.details)
-            report(test, predict(dev, test), args.details)
-            diagnostics(dev, test, refs[0])
+            replay = predict(dev, test)
+            report(test, replay, args.details)
+            diagnostics(dev, test, refs[0], replay)
 
 
 if __name__ == "__main__":
