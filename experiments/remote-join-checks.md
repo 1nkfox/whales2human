@@ -525,3 +525,66 @@ Remote annotators may miss codas that overlap another coda. A missed joiner woul
   - Add the listener-like candidates to their listener's timeline as own codas, with the same functions as T-1056's `--insert`, and refit T-737's model unchanged.
   - Print events, O, E_own, HR with the profile interval, and p_upper over 499 rotations.
   - Reading: if HR with insertion is at least 1.5, missed overlapping codas could hide a joining excess of the tag size, and the page says so. Otherwise the remote null survives this check.
+
+## Addendum J1 output (verbatim)
+
+[remote_join_posthoc.py](remote_join_posthoc.py) `--overlaps`, added after the addendum above was committed (ccee680a) and before it ran. The pick and grouping parameters and the insertion through T-1056's `coda()` and `role()` are copied from T-1056's `remote_shortage_posthoc.py` at f1ae7d8a (C2, C3 and `--insert`); the scorer and T-737's model are imported unchanged. Its self-test (a synthetic 3.0 ms train overlapping a quieter annotated 4.0 ms coda is found and is listener-like only for a 3.02 ms listener; picks within 3 ms of annotated clicks and picks outside every span are dropped) passed before the run:
+
+```text
+python3 -I experiments/remote_join_posthoc.py "$DATA_DIR" --test
+remote_join_posthoc self-tests passed
+```
+
+Run once at 23:15:19 UTC on 21 December 2026 (37 s, exit 0):
+
+```text
+python3 -I experiments/remote_join_posthoc.py "$DATA_DIR" --overlaps --procs 6
+== Primary (reproduced from remote_join.py's functions)
+cases 321, events 192, O 26, E_own 25.42505611, beta_on 0.10829389 (HR 1.11437520, profile 95% 0.68571203 to 1.76409751)
+== Addendum J1 (written before it ran; post hoc, reported only, never in the verdict): click groups overlapping annotated codas in the 16 recordings with a listener. Picks: T-1056's C2 (+-2 ms running maximum, >= 30 ms apart, above the 10th percentile of annotated clicks' levels); dropped within 3 ms of an annotated click; kept inside an annotated span (first click to last click + 0.5 s); groups at gaps <= 0.7 s, 3-15 picks, <= 3.0 s. Listener-like: T-1056's estimator, >= 4 picks, agreement >= 0.6, within 0.05 ms of a listener centre
+  CETI22-027: picks 605, candidates 1, listener-like 0
+  CETI23-037: picks 292, candidates 8, listener-like 0
+  CETI23-109: picks 304, candidates 11, listener-like 0
+  CETI23-157: picks 154, candidates 1, listener-like 0
+  CETI23-164: picks 114, candidates 2, listener-like 0
+  CETI23-184: picks 77, candidates 0, listener-like 0
+  CETI23-203: picks 724, candidates 22, listener-like 3
+    at 82.902 s: picks 4, IPI 3.1519 ms, listener 3.122; 0.420 s after the latest cue onset of that listener
+    at 103.522 s: picks 5, IPI 3.1300 ms, listener 3.122; 7.960 s after the latest cue onset of that listener
+    at 151.305 s: picks 7, IPI 3.1329 ms, listener 3.122; 4.656 s after the latest cue onset of that listener
+  CETI23-203b: picks 289, candidates 7, listener-like 0
+  CETI23-205: picks 97, candidates 1, listener-like 0
+  CETI23-213: picks 145, candidates 4, listener-like 0
+  CETI23-222: picks 1862, candidates 51, listener-like 6
+    at 10.780 s: picks 5, IPI 1.8138 ms, listener 1.825; 8.070 s after the latest cue onset of that listener
+    at 17.495 s: picks 6, IPI 1.8040 ms, listener 1.825; 0.404 s after the latest cue onset of that listener
+    at 29.426 s: picks 4, IPI 1.8623 ms, listener 1.825; 0.823 s after the latest cue onset of that listener
+    at 147.256 s: picks 6, IPI 3.4826 ms, listener 3.491; 0.261 s after the latest cue onset of that listener
+    at 152.260 s: picks 7, IPI 1.8331 ms, listener 1.825; 0.142 s after the latest cue onset of that listener
+    at 161.668 s: picks 6, IPI 1.8205 ms, listener 1.825; 0.111 s after the latest cue onset of that listener
+  CETI23-223: picks 2205, candidates 56, listener-like 3
+    at 8.593 s: picks 6, IPI 2.8701 ms, listener 2.867; no earlier cue onset
+    at 16.548 s: picks 6, IPI 2.8812 ms, listener 2.867; 4.316 s after the latest cue onset of that listener
+    at 238.874 s: picks 4, IPI 2.8973 ms, listener 2.867; 2.872 s after the latest cue onset of that listener
+  CETI23-224: picks 379, candidates 12, listener-like 5
+    at 49.270 s: picks 10, IPI 3.2853 ms, listener 3.269; 0.159 s after the latest cue onset of that listener
+    at 53.569 s: picks 11, IPI 3.2266 ms, listener 3.269; 4.459 s after the latest cue onset of that listener
+    at 60.808 s: picks 6, IPI 2.8537 ms, listener 2.884; 0.967 s after the latest cue onset of that listener
+    at 67.456 s: picks 4, IPI 2.7305 ms, listener 2.712; 0.121 s after the latest cue onset of that listener
+    at 75.984 s: picks 5, IPI 2.7301 ms, listener 2.712; 2.062 s after the latest cue onset of that listener
+  CETI23-225: picks 352, candidates 6, listener-like 1
+    at 32.714 s: picks 5, IPI 3.4940 ms, listener 3.481; 1.639 s after the latest cue onset of that listener
+  CETI23-232: picks 52, candidates 0, listener-like 0
+  CETI23-239: picks 201, candidates 2, listener-like 0
+  all: picks 7852, candidates 184, listener-like 18; listener-like starting within 1 s after a cue first click of their listener 9, within 0.2 s 4
+== J1 insertion: the 18 listener-like candidates added to their recordings' codas through T-1056's coda() and role() (as its --insert); listener rows taking them: own 18, cue 40; own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 75, origin blocked 0, no follow-up 10, retained 333; cases 333, events 200, censored 60 s 1, cluster end 4, unknown coda 128
+O 30, E_own 28.96480519, beta_on 0.16889353 (HR 1.18399408, profile 95% 0.74578595 to 1.83922923); rotations 499: E_rot 31.42084168, p_upper 0.246000, p_lower 0.756000
+READING J1 (reported only; the frozen verdict stays inconclusive): HR with insertion 1.183994 is below 1.5, so the remote null survives this check
+```
+
+Choices where the addendum is silent, fixed before the run:
+
+1. **Insertion for every listener of the recording.** As in T-1056's `--insert`, a candidate is added to its recording's codas and `role()` decides per listener: own for the listener whose centre it matches (18 rows), and a cue (40 rows) or unknown for the other listeners of that recording. Listeners still come from the annotated codas alone.
+2. **"Within 1 s after the first click of a cue coda."** The latest cue first click o of that listener before the candidate's first pick s, with s − o ≤ 1 s (≤ 0.2 s for the second count), as `z_on`'s (t − 1, t].
+
+**Reading J1 (reported only).** With the 18 listener-like overlap candidates inserted as codas, HR is 1.184 (profile 0.746–1.839), O 30 against E_own 28.96, p_upper 0.246. That is below 1.5, so the remote null survives this check. The check sees only overlapping codas whose clicks the detector separates from annotated clicks (more than 3 ms apart); 9 of the 18 start within 1 s after a cue onset of their listener and 4 within 0.2 s. The frozen verdict stays inconclusive.

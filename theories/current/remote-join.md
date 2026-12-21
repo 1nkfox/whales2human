@@ -62,6 +62,7 @@ These checks were added after scoring, once an internal review had raised them, 
 
   So "inconclusive" is the outcome most favourable to joining among these choices. The last row is biased down, because codas in the 0.05–0.10 ms band may be the listener's own.
 - **Do unknown codas hide joiners?** The listener's own starts in the second after another coda's first click are 0.048 per cue onset (67 of 1,392), 0.056 per unknown onset with an unreliable or missing pulse interval (35 of 630) and 0.106 per unknown onset in the 0.05–0.10 ms band (7 of 66).
+- **Missed overlapping codas ([Addendum J1](../../experiments/remote-join-checks.md#addendum-j1-output-verbatim), written before it ran).** In the 16 recordings with a listener, T-1056's click detector, with picks within 3 ms of an annotated click dropped, finds 184 unannotated click groups starting inside annotated codas (first click to 0.5 s after the last); 18 carry a listener's pulse interval, and 9 of those start within 1 s after a cue onset of that listener (4 within 0.2 s). With the 18 inserted as codas, HR is 1.184 (profile 0.746–1.839), O 30 against E_own 28.96, p_upper 0.246 over 499 rotations. That is below 1.5, so the remote null survives this check. It sees only overlapping clicks the detector separates from annotated ones, so missed overlaps are not excluded as a whole.
 
 ## Checks
 
