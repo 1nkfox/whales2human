@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
+| 2026-12-21 | @GusevV1987 · [#958](https://github.com/DenisSergeevitch/whales2human/pull/958) | [T-958](theories/failed/azores-strokes.md) | [S300Z](#s300z-azores-overlap-and-short-depth-bins). Reuse the two overlaps and UTC axes from [#300](https://github.com/DenisSergeevitch/whales2human/pull/300). Read the published acoustic and stroke marks, compare depth paths and check time origins. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1081,6 +1082,36 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Jonathan C. D. Gordon**. Evaluation of a method for determining the length of sperm whales (*Physeter catodon*) from their vocalizations. *Journal of Zoology* 224(2): 301–314 (1991). [doi:10.1111/j.1469-7998.1991.tb04807.x](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x). Publisher copyright; metadata checked through Crossref. No data, figures or text reused.
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
+
+## S300Z Azores overlap and short depth bins
+
+Reuse the [source record from @lazarevtill’s #300](https://github.com/lazarevtill/whales2human/blob/4a8d5b6c6e00c2a6960b257f9681265624a39d19/SOURCES.md#s300z-azores-overlap-and-short-depth-bins).
+[T-958](theories/failed/azores-strokes.md) adds the stroke drawing
+to that use. Both theses are publicly readable. We found no separate
+data license. Link to the originals. No PDF, artwork, coordinates or
+extracted time series are redistributed.
+
+- Cláudia Inês Botelho de Oliveira, [Behavioural ecology of the sperm
+  whale (Physeter macrocephalus) in the North Atlantic Ocean](https://hdl.handle.net/10400.3/3354),
+  Universidade dos Açores, PhD thesis, 2014. [June title-page version](https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content),
+  SHA-256 `867a0e4d11e59f46eb615aef2b4c0119301a97ecd41f29ed50b175bfca5013b4`.
+  Credit the Azores field and DTAG teams named in the acknowledgements
+  for collection, Oliveira for the analysis and plotted assignments,
+  and Mark Johnson for the spectrogram tool. Chapter II, pp. 23–25
+  and 28–30, gives methods, summaries, deployment durations and UTC
+  axes. On pm10_222a/b and pm10_228a/b we read the usual-click lines,
+  buzz and coda marks of Figure II.1 (p. 30), stroke fills of Figure
+  II.6 (p. 34) and both depth paths. We used these to form four-minute
+  counts, history features, clock checks and forecast errors.
+  Chapter III, Tables III.I and III.II (pp. 45 and 49), lists coda
+  deployments and totals. We checked coverage against the plot.
+- Sarah Kather, [Analysis of sperm whale (Physeter macrocephalus)
+  vocalisations in the Azores: coda repertoires and their behavioural
+  context](https://hdl.handle.net/10400.3/6754), Universidade dos Açores,
+  master's thesis, 2022. [Repository PDF](https://repositorio.uac.pt/server/api/core/bitstreams/b2df2f81-3d08-4acd-9002-11a39def1ef4/content),
+  SHA-256 `870c5296de7fb63a29f6a82fc55918e14f1db891b726f255e59455c84b5431e2`.
+  Table 2 (p. 23) is an adapted tag inventory. We checked its coverage
+  of the start times. It provides no start for 228b or independent clock.
 
 ## Adding credit
 
