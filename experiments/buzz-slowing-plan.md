@@ -174,3 +174,16 @@ profile at the plotted times to separate resolution from alignment.
 Keep the requirement for ten informative pairs. Check the labels
 independently from the original timestamps. A clock fit within
 one encounter cannot establish independent replication.
+
+### After both clocks failed
+
+No movement scored. Zero correction and the early optimum (sample
+index −32 s) both missed the 5 m median limit in both halves.
+[#996](https://github.com/DenisSergeevitch/whales2human/pull/996)
+reports a fixed correction for C from a separate click table and
+the #344 plot comparison. This is overlapping evidence. Test only
+that specific transfer, adding 15 s to the origin and subtracting
+14.76 m from depth. Keep the same gates. No further clock fitting.
+If it passes, repeat the planned checks as sensitivity only. Also
+retain raw depths on that clock to show the effect of moving the
+100 m eligibility threshold. No choice between results.
