@@ -196,3 +196,17 @@ update to repeating the last two seconds instead of H, and compute
 the best possible H adjustment's margin over repeat. Apply these
 diagnostics to the same data on all panels. Do not change the
 primary outcome, rule or verdict. No unexamined dates remain.
+
+## Check log
+
+[15a6ad7](https://github.com/Waland2/whales2human/commit/15a6ad7a8a9284eea56d5f47140f6061b8deaf25)
+gave .434415, .349083 and .499519 carrying the first adjustment.
+This beats updating it on every call in each sample. Updating
+persistence helped early and on 103a but hurt on the later EC1 dates.
+The best H update on 103a still missed the first-adjustment score.
+
+In the first output, “refit without 100b” removes the largest *test*
+date, so only the set being scored changes (saving −.006752).
+Keep that deletion and also remove 061b, the largest *training* date,
+when fitting for each replay. This is a sensitivity check after the
+scores were known. Preserve the original decisions and every case.
