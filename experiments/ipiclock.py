@@ -96,6 +96,34 @@ def summarize(label, values, details):
         print("omit min", fmt(omit.min(axis=0)), "max", fmt(omit.max(axis=0)))
 
 
+def followup(data):
+    """Post-score diagnostics for cross-sheet and near-only matches."""
+    from itertools import combinations
+    stats = defaultdict(lambda: np.zeros(4, dtype=int))
+    for (k, a), (m, b) in combinations(data.items(), 2):
+        if k[0] == m[0] or k[1] != m[1]:
+            continue
+        _, i, j = np.intersect1d(a[:, 0], b[:, 0], return_indices=True)
+        joint = (a[i, 1:] == b[j, 1:]).all(axis=1).sum()
+        stats[k[-1].strip() == m[-1].strip()] += [1, int(len(i) > 0), len(i), joint]
+        if len(i):
+            print("cross hit", k[:3], m[:3], len(i), joint)
+    for eq, result in stats.items():
+        print("cross sheet, trimmed equal", eq, "pairs/with hits/hits/joint", result)
+    for (s, d, kind, n), f in data.items():
+        if (s, d, kind) != ("J", "2016-05-13", FIRST) or (s, d, SYS, n) not in data:
+            continue
+        y = data[s, d, SYS, n]
+        if len(np.intersect1d(y[:, 0], f[:, 0])):
+            continue
+        diff = (f[:, None, 0] - y[None, :, 0]) * 1e6
+        near = diff[abs(diff) <= 1000.00001]
+        assert len(near) == tolerant(f[:, 0], y[:, 0])[0]
+        print("near-only first minus systematic, microseconds", fmt(np.sort(near)))
+        print("within 50, 100, 250, 500 us",
+              *(int((abs(near) <= t+.00001).sum()) for t in (50, 100, 250, 500)))
+
+
 def main():
     raw, details = load()
     data = {key: unique(rows) for key, rows in raw.items()}
@@ -170,6 +198,7 @@ def main():
                 print("different sheet, trimmed name", d, s, u, kind, len(x), len(y),
                       len(np.intersect1d(x[:, 0], y[:, 0])), *tolerant(y[:, 0], x[:, 0]))
                 overlap(y, x)
+    followup(data)
 
 
 if __name__ == "__main__":
