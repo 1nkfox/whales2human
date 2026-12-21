@@ -4229,3 +4229,33 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Timing a hidden click
+
+[T-1008 report](../theories/current/hidden-time.md)
+· [Initial plan](hidden-time-plan.md)
+· [Additional plan](hidden-time-transfer-plan.md)
+· [Source terms](../SOURCES.md)
+
+Use Python 3.11+, NumPy and SciPy. Supply original files
+D = S01 DominicaCodas.csv, P = S02 pacific_coda_data.csv
+version 2, M = S782M data_MedSpermWhales_AnalysedCodas.csv,
+G = S03 codasp.galapagos.20260423.csv and C = S28V
+rsos211737_si_002.xlsx. Both stages check file hashes.
+Keep assertions enabled. No input changes are needed.
+
+```sh
+python3 -IB experiments/hidden_time.py "$D" "$P"
+python3 -IB experiments/hidden_time_check.py "$D" "$P"
+python3 -IB experiments/hidden_time_transfer.py "$D" "$P" "$M" "$G" "$C"
+```
+
+Expect 931 and 6,485 calls, then 2,214 without GAL or unknown
+locations, 179,537 checked timing trials and 112,455 more on the
+external panels. Each test line gives fractional errors for donor,
+midpoint, prior and rotated controls. Then for the three controls
+give mean reductions, smallest date omission gains, lower limits
+and finally all four errors in ms. Miss lines show the largest
+relative loss to midpoint, CSV line or workbook row including
+header, true fraction and the four estimates. Add --dates to the
+first or third command for separate date scores.
