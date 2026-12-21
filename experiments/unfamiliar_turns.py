@@ -2,12 +2,15 @@
 import argparse
 import runpy
 from collections import Counter, defaultdict
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
 from hashlib import file_digest
 from itertools import accumulate, combinations, product
 from math import log, prod
 from pathlib import Path
 from random import Random
-from statistics import fmean
+from statistics import fmean, median
 from typing import NamedTuple
 
 import numpy as np
@@ -137,6 +140,34 @@ class Forecast(NamedTuple):
     removed: int
 
 
+def rounding_check(credit, paired, raw, turns):
+    def pulse(c):
+        if c.three is None:
+            return None
+        return median(Decimal(raw[c.row][f"IPI{j}"])*1000000 for j in (1, 2, 3))
+
+    exact = {d: [replace(c, three=pulse(c)) for c in rows] for d, rows in credit.items()}
+    for label, refs, bound in (("printed", exact, 50000), ("minus ns", credit, 49999),
+                               ("plus ns", credit, 50001)):
+        changed = []
+        for t in turns:
+            q, f, _ = paired[t.row]
+            day = date.fromisoformat(t.day)
+            prior = R["enroll"](refs, [d for d in refs if 1 <= (day-d).days <= 30])
+            prior.pop(raw[t.row]["Name"], None)
+            value = pulse(q) if refs is exact else q.three
+            dist = sorted((abs(value-v), name) for name, v in prior.items())
+            best, name = dist[0]
+            vote = 1 if best <= bound else -1
+            strict = 1 if vote == 1 and (len(dist) == 1 or dist[1][0] >= 100000) else -1
+            if vote != t.vote or strict != t.strict:
+                print("changed", label, t.row, best, "vote, strict", vote, strict)
+            match = "none" if vote < 0 else ("correct" if name == f.name else "wrong")
+            removed = 1 if any(z <= bound and w != f.name for z, w in dist) else -1
+            changed.append(t._replace(vote=vote, strict=strict, match=match, removed=removed))
+        yield label, changed
+
+
 def forecasts(root):
     raw = dict(R["read"](root, R["CALLS"]))
     calls, flow = R["load"](root, True)
@@ -193,7 +224,7 @@ def forecasts(root):
     focal = [md[raw[t.outcome]["codaNUM2018"]] for t in turns if t.y]
     assert all(r["focal"] == "True" for r in focal)
     print("focal endpoints, missing names", len(focal), sum(not r["whale"] for r in focal))
-    return turns, [t for t in turns if t.outcome in events]
+    return turns, [t for t in turns if t.outcome in events], rounding_check(credit, paired, raw, turns)
 
 
 def loss(t, shift):
@@ -248,7 +279,7 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
-    turns, paired_next = forecasts(args.root)
+    turns, paired_next, precision = forecasts(args.root)
     if args.details:
         for t in turns:
             print("turn", t.day, t.tag, t.row, t.twin, t.outcome, t.delay, t.y, t.vote, t.strict, t.tight,
@@ -258,3 +289,5 @@ if __name__ == "__main__":
     score([t for t in turns if t.tight], "tight")
     score([t for t in turns if t.delay >= S], "one-second lead")
     score(paired_next, "paired next")
+    for name, sample in precision:
+        score(sample, name)
