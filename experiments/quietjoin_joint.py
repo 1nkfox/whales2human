@@ -73,6 +73,7 @@ def main(root):
     total = Counter()
     results = defaultdict(list)
     controls = []
+    rates = defaultdict(set)
     for n in range(1,1502):
         fs,x = wham.pcm(wav,n)
         if x.shape[1]!=2:
@@ -92,6 +93,7 @@ def main(root):
                     continue
                 hits = scan[-1]
                 total[label]+=len(hits)
+            rates[fs].add(n)
             lag,orders = patterns[label]
             for k,other in enumerate(orders):
                 distinct,covered,match,best,count = joint(data,fs,g,lag,other,hits)
@@ -101,6 +103,7 @@ def main(root):
                         controls.append(bool(match and main_pass and distinct>=4))
                 else:
                     results[label,k].append((n,covered,match if distinct>=4 else 0,best,count))
+    print('lead and control clips by Hz',[(f,sorted(ids)) for f,ids in sorted(rates.items())])
     print('trials',total,'controls',controls)
     assert total==Counter(a5=904,b5=1254,preA=1203,preB=1194)
     for label in source:

@@ -4693,3 +4693,4 @@ weakest ratio and most passing marks. Order 0 is original,
 Expect both fixed controls true. In the four nonempty forward
 searches 904, 1,254, 1,203 and 1,191 starts have full coverage.
 No joint hits. All specific flags are false.
+The format audit after #1011 reports nine files at 120000 Hz.

@@ -1408,3 +1408,15 @@ It cannot exclude quiet or truncated neighbours, mono files,
 timing errors or different processing. The control does not
 calibrate sensitivity across tags. We still need the dated
 native stereo recordings and original clock references.
+
+### Which recording formats supplied these leads?
+
+After scoring, @egbred's [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011) flagged problems
+with catalogue joins for 48 kHz and 44.1 kHz stereo clips.
+We checked each file contributing a passing primary start or
+a fixed control in this joint test. All nine use 120 kHz
+(1210, 1306, 1367, 1368, 1369, 1392, 1395, 1396 and 1404).
+We verified the rates again from the WAV headers. Excluding
+the flagged formats would not remove any of these starts.
+This comparison does not date the 120 kHz clips or validate
+the earlier 48 kHz length candidates 1494 and 1499.
