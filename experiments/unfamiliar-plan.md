@@ -88,3 +88,45 @@ with and without a prior entry on multiple dates, a tracked listener,
 audible time order and baselines using its own recent activity.
 Check availability before claiming anything about behavior.
 A separate agent is screening other archives for independent labels.
+
+## After a5c60508 · could the timing failure be a labeling issue?
+
+The alarm caught 16/16 recordings with a missing name and falsely
+flagged 26/32 others. Type absence alone gave 11/16 and 9/32.
+On the nine mixed recordings the combined within-record score was
+.60 vs .725 for type. The upper limit with a hindsight cutoff on
+supported calls alone was .458 specificity at .75 sensitivity.
+Two very large gaps on 3 March 2010 drive the high-cutoff result.
+
+**Source check.** I looked up the catalog codes on those keys.
+One was 699, also used elsewhere. [S01](../SOURCES.md#s01-dominica-dialogues)
+marks all 36 named 699 codas as 6-NOISE and 38 named S82R 1+1+3
+as 5-NOISE. Other calls switch the other way. NOISE here is a
+clustering label. ID, unit, n and gaps agreed on all 1619 labeled
+keys in a first check. Recheck dates too. Swap only the typing to
+S01 CodaType, omit its NOISE, keep membership on all named entries.
+Also require both sources to retain a call and use S82R type.
+Show coverage and both scores again. Preserve the first result.
+
+**Challenge to the primary alarm, post hoc.** One unusual coda in
+a long recording could make the whole recording look new.
+
+- Measure how often flags in a mixed recording point to a returning
+  caller or miss the absent caller. Compare calls without shared
+  types to those with support. Count outsider labels that were
+  previously recorded before the 30-day window. Reclassify the
+  1+1+3 absences of [T-785](https://github.com/DenisSergeevitch/whales2human/pull/785)
+  against all types, preserving the old calendar and same-unit rule.
+- On the original REC outcomes, give each recording the same
+  exposure by averaging over a single uniformly drawn coda. Repeat
+  with three uniformly drawn without replacement, or all when fewer.
+  Keep the original truth about the whole recording even if a
+  draw omits its only outsider. Compare against type absence alone.
+  Also score the fraction flagged as a continuous ranking across
+  recordings. A balanced pair comparison weights dates equally in
+  each class, then recordings within date. Ties half.
+- Test removal of the entire 3 March 2010 date and inspect the role
+  of repeated ID-days. Compare future-free prior type coverage and
+  acoustic novelty on all three screens. Contrast an outsider with a
+  returner of the *same type in the same recording*. Do not treat
+  days with one class or group-level repeats as independent evidence.
