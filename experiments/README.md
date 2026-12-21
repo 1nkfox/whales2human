@@ -4252,7 +4252,7 @@ do
 done
 python3 -m venv "$D/venv"
 "$D/venv/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
-"$D/venv/bin/python" -I experiments/join_pulse.py "$D" --calibrate --cases > "$D/joins.txt"
+"$D/venv/bin/python" -I experiments/join_pulse.py "$D" --calibrate --order --cases > "$D/joins.txt"
 "$D/venv/bin/python" -I experiments/join_views.py "$D" --cases > "$D/views.txt"
 "$D/venv/bin/python" -I experiments/join_audio.py "$D"
 ```
@@ -4272,6 +4272,13 @@ the recordings. Do not commit the inputs or case listings.
   development only. Every `case` line gives tag, prior and next CSV line
   (header = 1), both pauses and nearest A mark distance in ms, cue,
   cued and total pauses at risk and gain. Negative gains are misses.
+- `--order` adds the [post-review comparison](join-pulse-checks.md#after-the-independent-review).
+  The output labels A's start before or after B. At 200–1,000 ms
+  expect 147 vs 112.42556 with A first on development, then
+  28 vs 15.60840 later. With B first expect 139 vs 134.66734
+  and 20 vs 29.38801. “Full room” means enough time since B
+  finished for the entire lead window. The later t interval for
+  the original rule is −.00285 to +.08156.
 - [Two tags](join_views.py) uses just retag.csv and the standard library.
   It prints the offset checks, all paired pauses on each local clock and
   the timing bounds. With `--cases` it also lists each link and all

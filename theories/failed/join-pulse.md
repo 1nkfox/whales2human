@@ -11,13 +11,15 @@ second after the tagged whale starts a coda.** On seven development
 dates it gained **0.0022** nats per return against a required **0.005**.
 Matching recent activity turned that into a loss of **0.0069**.
 
-There is a timing pattern worth explaining. On seven other dates,
+We reproduced a timing pattern on seven previously studied dates.
 **46 of 301** marked returns followed a tagged whale's start within a
 second, against **26.93 expected** at the same point in the returning
 voice's own pause. The gain was **0.0394**. Even allowing every first
 mark within 15 ms of a tagged whale's click to move to the second mark
-left at least **17.67 excess joins**. But checking both calls for a
-consistent, distinct voice left only **12** informative comparisons.
+left at least **17.67 excess joins**. [Most of the excess](#which-voice-started-first)
+came at leads of 0.2–1 s, where the development gain was just
+**0.0004**. Checking both calls for a consistent, distinct voice
+left only **12** informative comparisons.
 In a separate [two-tag check](#one-informative-comparison-on-two-clocks)
 only **one of 51** pauses changed the forecast. We cannot establish
 that the same animal returned or heard a cue. [Two further dates](#two-more-dates-with-a-weaker-voice-label)
@@ -68,7 +70,11 @@ zero gain. Count each return once. Weight dates equally for the score.
 Dominica Sperm Whale Project. One scoring tag per date. The last
 seven dates include [six already scored dates](../../experiments/README.md#which-recordings-count)
 and 103a. All recordings have been studied. We held the later panel
-apart for this reanalysis. It offers no independent confirmation.
+apart for this reanalysis. This reproduces a timing pattern on spent
+dates also analyzed in [#548](https://github.com/DenisSergeevitch/whales2human/pull/548),
+[#552](https://github.com/DenisSergeevitch/whales2human/pull/552) and
+[#564](https://github.com/DenisSergeevitch/whales2human/pull/564).
+Their eligibility rules differ. There is no independent confirmation.
 
 | Date | Tag | Returns | Joins | Expected | Helped / hurt | Gain | Range at 15 ms |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -100,21 +106,29 @@ and from 1.3780 to 1.3387 later.
 | Check | Development | Later |
 | --- | ---: | ---: |
 | 95% range from resampling dates | −.0254 to +.0263 | +.0129 to +.0749 |
+| Illustrative 95% t interval over seven dates | −.0334 to +.0377 | −.0029 to +.0816 |
 | Omit each date in turn | −.0056 to +.0144 | +.0236 to +.0483 |
 | Omit largest by count (061b, 100b) | +.0017 | +.0415 |
 | Circular shifts doing at least as well | 56 / 999 | 0 / 999 |
+| Mean gain after those shifts | −.01297 | −.01095 |
 | Require 0.2–1 s lead | +.0004 | +.0207 |
 | Look **ahead** one second for A instead | −.0109 | −.0275 |
 | Also match recent activity | −.0069 | +.0298 |
 
 Removing 16 April 2014 or 26 March 2015 reversed the development
 gain. The large later score on 12 May 2016 rests on just eight
-changed forecasts. Removing that date still left +.0236. The ranges
-describe seven dates each, with possible repeat animals. Shifting
-the wearer's train within each block preserves its cyclic spacing
-but can break common activity changes. It is a diagnostic, not a
-randomized experiment. The activity comparison also matches whether
-A and B each started in the ten seconds before B's prior call.
+changed forecasts. Removing that date still left +.0236. Removing
+both 12 and 13 May 2016 left +.02239. The t interval added after
+review spans zero even on the later panel. Both uncertainty estimates
+use just seven date means and assume independent dates despite possible
+repeat animals. They do not account for reuse of these recordings.
+
+Shifting the wearer's train within each block preserves its cyclic
+spacing but can break common activity changes. The shift counts rank
+the observed gain against these particular rotations. A misplaced
+doubling can cost log score, so the center of the shifted scores can
+fall below zero. The activity comparison also matches whether A and
+B each started in the ten seconds before B's prior call.
 
 **Could an extra pulse create the excess?** A click can contain
 several pulses. For every B opening within ±15 ms of any A click,
@@ -140,6 +154,41 @@ outside this test.
   multiplier ≥1 and the timing assignments with hindsight on development
   yields at most +.005746 at 15 ms. This describes how close the
   threshold was. It does not replace the failed prediction.
+
+## Which voice started first?
+
+After [independent review](https://github.com/DenisSergeevitch/whales2human/pull/1000#pullrequestreview-6446614623)
+we split the original comparisons by order at the recorder. Each cell
+gives observed vs expected starts by A, comparing B's pauses at the
+same elapsed time. The first two bands exclude their upper endpoints.
+Exact ties never count. No queried pause had more than one A start in
+either one-second window, so the counts add within each direction.
+
+| Separation | Development A first | Development B first | Later A first | Later B first |
+| --- | ---: | ---: | ---: | ---: |
+| Under 50 ms | 9 vs 10.84 | 15 vs 8.76 | 4 vs 2.78 | 5 vs 2.49 |
+| 50 to under 200 ms | 47 vs 27.67 | 39 vs 26.02 | 14 vs 8.55 | 15 vs 12.06 |
+| 200 to 1,000 ms | 147 vs 112.43 | 139 vs 134.67 | 28 vs 15.61 | 20 vs 29.39 |
+
+**Below 200 ms both orders have an excess** on both panels. Later,
+A led in 18 vs 11.32 expected and followed in 20 vs 14.55. About
+**65%** of the later one-second excess with A first (12.39 of 19.07)
+comes from **200–1,000 ms**. In that band the reverse order was
+less common than expected on the later dates. The gain for forecasting
+with this lead was +.00038 on
+development (t interval −.0263 to +.0270) and +.02072 later
+(+.0016 to +.0398). Requiring more than a second of elapsed time
+so that the whole lead window fits after B's prior call leaves 1,231
+and 301 returns with gains +.00005 and +.02072.
+
+The look-ahead check is a **turn-taking diagnostic**. The next
+second can overlap the coda B just began. It cannot give a fair
+control for every cause of A's earlier activity. In a separate
+window 1–2 s after B, A starts are also scarce (65 vs 110.20 and
+4 vs 14.35). [#564](https://github.com/DenisSergeevitch/whales2human/pull/564)
+compares the orders among close starts. The asymmetry here is
+descriptive and cannot show a response. A test specifically of the
+longer lead needs a new plan and independent encounters.
 
 ## Two apparent starts under the microscope
 
@@ -193,6 +242,14 @@ issue the original forecast.
 | B pulse spacing differs from A by >0.10 ms | 783 / 404 / −.0005 | 148 / 34 / +.0394 |
 | Also require the previous B to differ from A and match B within 0.05 ms | 329 / 100 / −.0169 | 75 / 12 / +.0479 |
 | Separately, flag any positive gap under 15 ms between clicks | 1,177 / 681 / −.0049 | 292 / 65 / +.0422 |
+
+The 10.8 ms join on lines 3189→3190 has different click intervals
+in the two codas (first gap difference 35.75 ms), but the median
+pulse spacings **within** clicks are close (3.067 vs 2.975 ms).
+Comparing B directly with the preceding A coda after review, 93/202
+measured development joins and 16/43 later joins were within 0.10 ms
+([exact boundary cases](../../experiments/join-pulse-checks.md#review-decisions)).
+The table above uses the tag's usual A spacing for its reference.
 
 The pulse checks lack enough A measurements on 119b and 115b.
 The stricter comparison has informative forecasts on six development
@@ -283,9 +340,9 @@ identified whale responded.
 
 ## Two more dates with a weaker voice label
 
-On [20 and 23 May 2018](../../SOURCES.md#s04-may-recordings),
-[Gubnitsky et al.](https://doi.org/10.1038/s41598-025-97009-z)
-give a single label for non-wearers. A pause can begin with one
+For this post hoc test on [20 and 23 May 2018](../../SOURCES.md#s04-may-recordings),
+we used [Gubnitsky et al.'s](https://doi.org/10.1038/s41598-025-97009-z)
+single label for non-wearers. A pause can begin with one
 whale and end with another. The [frozen May test](../../experiments/join-pulse-checks.md#before-looking-at-may-scores)
 therefore asks about the **next marked non-wearer start**. These
 are different recordings, already used in other studies including
@@ -352,7 +409,12 @@ rebuild of the two-tag audit matched all 143 links, 1,679 expanded
 returns, 51 shared pauses and the single changing comparison. Computing
 the best scores separately by date and then combining them recovered
 the nine-change minimum and the earlier-click ceiling. These checks
-reuse the recordings.
+reuse the recordings. [@siriusfreak with Claude](https://github.com/DenisSergeevitch/whales2human/pull/1000#pullrequestreview-6446614623)
+independently reproduced the original timing and audio findings.
+That review did not cover the paired or May analyses. We also
+restricted the B activity flag to other non-wearer calls as planned.
+The [correction and boundary checks](../../experiments/join-pulse-checks.md#review-decisions)
+leave the original scores unchanged.
 
 **Next test.** On new, continuously recorded pairs, assign each
 animal from its own tag and time A's first arrival at B. Have an

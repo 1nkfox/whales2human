@@ -304,3 +304,30 @@ results. It changes no decision. No claims of independent dates.
   with the most recent qualifying A in the same pause, within 0.10 ms.
   Check gaps and pulse intervals in the 10.8 ms example. Verify the
   timing decomposition separately from the source.
+
+### Review decisions
+
+The [recount](https://github.com/Waland2/whales2human/commit/89fc00536f1936a3923f9771c7a22d882737ce85)
+and separate SQL and matrix check agree. The [order table](../theories/failed/join-pulse.md#which-voice-started-first)
+reports the concentrations and the below-target development gain for
+200–1,000 ms. Label the later panel a reproduction on spent dates.
+Show the two uncertainty estimates, shift means and joint omission.
+A look ahead of 1–2 s is a separate diagnostic outside the original
+one-second window. Correcting the previous B activity flag left all
+four scripts' original outputs byte-identical.
+
+Two review counts depend on boundaries. These alternative calculations
+reproduce the counts without assuming how the reviewer implemented them.
+
+- We get 54 vs 34.78242 on development with A strictly less than 200 ms
+  **after** B. Line 2294 starts exactly 200 ms after 2293. Counting it
+  here instead of in the next band gives 55 vs 34.94908, adding 1/6
+  to the expectation. No other query sits on that edge.
+- Exact pulse medians put 93/202 development joins within 0.10 ms
+  (89 strictly inside). Lines 66→67, 251→252, 733→734 and 1705→1706
+  sit on the edge. Taking the medians of the raw CSV values as binary
+  floats and subtracting before comparison instead gives the review's
+  90/202. Three of those four differences become 0.10000000000000009.
+  Later the result is 16/43 either way. This compares B to the actual
+  preceding cue. The original voice screen instead uses the median
+  over the tag's safe wearer calls.
