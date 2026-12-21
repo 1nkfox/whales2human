@@ -137,3 +137,21 @@ exploratory checks. No threshold search or change to the primary rule.
 The S148M file and field descriptions have been verified by hash.
 Earlier published summaries were known. No new numerical results from
 those encounters have been examined for this test.
+
+## Separate encounters and final measurement checks
+
+[Transfer freeze](https://github.com/gulldan/whales2human/commit/74cb5617ac876d0151721e620a18c208a93323a1).
+The 584 earlier opportunities gave .14163841 for B, .14582424 for both
+and .14580504 with the cue. The ceiling .00088920 falls short of .001.
+The local check gave 5 joint positives versus 5.3833 expected, after 56
+versus 50.4690 in 2019. The B-only adjustment saved .00082393 and
+.00012191 respectively in 2019 and earlier. Retain both failures.
+The 1,097 original ledger lines were identical on replay.
+
+The separate calculation in check.py matched all 1,681 assignments,
+probabilities and savings within 0.000001 and both ceilings at eight
+decimals. Two post hoc coverage checks remain. On S148M count positive
+or missing BUZZ_prop in B's previous minute despite no new start.
+On S160W retain only forecasts within both tags' first uninterrupted
+baseline runs, since the full mask admits later observations. Report the
+same scores without refitting. Neither check changes the decision.

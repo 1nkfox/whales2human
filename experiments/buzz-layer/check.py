@@ -1,0 +1,200 @@
+# /// script
+# requires-python = ">=3.13,<3.14"
+# dependencies = ["numpy==2.5.5", "pandas==3.1.2", "rdata==1.1.0", "xarray==2026.12.0"]
+# ///
+"""Rebuild the detailed T-442 ledger from A's clock and integrate a separate bound."""
+
+import hashlib
+import sys
+import warnings
+from bisect import bisect_left
+from itertools import permutations
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import rdata
+
+
+def source(path, digest):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError(path.name)
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", 'Missing constructor for R class "POSIX')
+        return rdata.read_rda(path)
+
+
+def series(table, name):
+    part = table[table.ind.str.endswith("_" + name)].sort_values("datetime")
+    assert (part.datetime.diff().dropna() == 60).all()
+    return part.reset_index(names="row")
+
+
+def inputs(h, end, caller):
+    if end < 5 or end >= len(h):
+        return
+    past = h.iloc[end - 5 : end]
+    if not past.use.all() or past[["mark", "stroke"]].isna().any().any():
+        return
+    z = h.depth_first.iloc[end - 5 : end + 1].to_numpy(float)
+    if not np.isfinite(z).all():
+        return
+    travel = np.diff(z)
+    flags = past.mark.to_list()
+    if caller:
+        flags.pop()
+    return [
+        *flags,
+        past.stroke.mean(),
+        past.stroke.iat[-1],
+        sum(abs(travel)),
+        sum(travel),
+        abs(travel[4]),
+        travel[3],
+        travel[4],
+        np.log(max(z[-1], 1)),
+        z[-1],
+    ]
+
+
+def recount(table, pairs):
+    for pair, names in pairs.items():
+        for a, b in permutations(names):
+            first, second = series(table, a), series(table, b)
+            clock = second.datetime.to_numpy()
+            for j in range(4, len(first) - 1):
+                t = first.datetime.iat[j]
+                i = bisect_left(clock, t + 90)
+                if i < 5 or i >= len(clock) or clock[i] >= t + 150:
+                    continue
+                if first.depth_first.iat[j] < 100 or second.depth_first.iat[i] < 100:
+                    continue
+                if (
+                    not second.use.iat[i]
+                    or second.mark.iat[i - 1] != 0
+                    or pd.isna(second.mark.iat[i])
+                ):
+                    continue
+                left, right = inputs(first, j + 1, True), inputs(second, i, False)
+                if left is None or right is None:
+                    continue
+                lag = round(clock[i] - t - 60, 1)
+                fraction = (lag - 30) / 60
+                depth = (
+                    fraction * second.depth_first.iat[i - 2]
+                    + (1 - fraction) * second.depth_first.iat[i - 1]
+                )
+                gap = abs(depth - first.depth_first.iloc[j : j + 2].mean())
+                strict = sum(second.mark.iloc[i - 3 : i]) == 0
+                yield (
+                    pair,
+                    a,
+                    first.row.iat[j],
+                    b,
+                    second.row.iat[i],
+                    lag,
+                    gap,
+                    first.mark.iat[j],
+                    second.mark.iat[i],
+                    strict,
+                    right,
+                    right + left + [gap, lag, 1 / (1 + gap / 100)],
+                )
+
+
+def refit(train, test, feature, target):
+    design = np.array(train[feature].tolist())
+    mu, sigma = design.mean(axis=0), design.std(axis=0)
+    sigma[sigma == 0] = 1
+    x = np.column_stack([np.ones(len(train)), (design - mu) / sigma])
+    beta = np.zeros(x.shape[1])
+    penalty = np.diag([0] + [10] * (len(beta) - 1))
+    for _ in range(60):
+        prob = 1 / (1 + np.exp(-(x @ beta)))
+        hessian = x.T @ ((prob * (1 - prob))[:, None] * x) + penalty
+        step = np.linalg.solve(hessian, x.T @ (train[target].to_numpy() - prob) - penalty @ beta)
+        beta += step
+        if max(abs(step)) < 1e-11:
+            break
+    else:
+        raise ArithmeticError("No convergence")
+    eta = beta[0] + (np.stack(test[feature]) - mu) / sigma @ beta[1:]
+    return 1 / (1 + np.exp(-eta))
+
+
+def bound(panel):
+    # At weight level t the included gaps must form a prefix.
+    # Integrate the highest line 2*(U - t*V), including the empty prefix.
+    r = panel.p * (1 - panel.p) * (panel.x - panel.q)
+    mass = 1 / (panel.groupby("pair").y.transform("size") * panel.pair.nunique())
+    terms = pd.DataFrame({"u": r * (panel.y - panel.p) * mass, "v": r * r * mass})
+    prefixes = terms.groupby(panel.gap).sum().cumsum()
+    u, v = np.vstack([[0.0, 0.0], prefixes]).T
+    total = 0
+    for i in range(len(u)):
+        lo = max(0, np.max((u[i + 1 :] - u[i]) / (v[i + 1 :] - v[i]), initial=0))
+        hi = min(1, np.min((u[i] - u[:i]) / (v[i] - v[:i]), initial=1))
+        if hi > lo:
+            total += (hi - lo) * (2 * u[i] - (hi + lo) * v[i])
+    return total
+
+
+def verify(folder, output):
+    study = source(
+        folder / "Supplementary_data.Rdata",
+        "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8",
+    )
+    m = study["mtab"]
+    main = m.assign(use=study["fitBool_baseline"], mark=m.BUZZ_pres, stroke=m.fluken)
+    early = source(
+        folder / "Manuscript_mtab_etab.Rd",
+        "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb",
+    )["mtab"]
+    early = early.assign(
+        ind=early.Tag_ID,
+        datetime=early.Start_UTC,
+        use=early.Session == "Baseline",
+        mark=(early.nBUZZ > 0).astype(float).where(early.nBUZZ.notna()),
+        stroke=early.fl_rate,
+    )
+    groups = {
+        241: ("241a", "241b"),
+        245: ("244a", "245a"),
+        255: ("255b", "255c"),
+        259: ("259a", "259b"),
+    }
+    transfer = {n: (f"{n}a", f"{n}b") for n in [199, 182, 186]}
+    rows = [*recount(main, groups), *recount(early, transfer)]
+    keys = "pair a ar b br".split()
+    f = pd.DataFrame(rows, columns=keys + "lag gap x y strict own both".split())
+    primary = f.pair.isin(groups)
+    for mask in [*(f.pair == group for group in groups), ~primary]:
+        train, test = f[primary & ~mask], f[mask]
+        for out, features, target in [
+            ("p", "both", "y"),
+            ("q", "both", "x"),
+            ("history", "own", "y"),
+        ]:
+            f.loc[mask, out] = refit(train, test, features, target)
+    change = f.p * (1 - f.p) * (f.x - f.q)
+    f["cue"] = f.p + change * 50 / (100 + f.gap)
+    f["constant"] = f.p + change / 4
+    f["reverse"] = f.p - change * 50 / (100 + f.gap)
+    f["saved"] = (f.cue - f.p) * (2 * f.y - f.cue - f.p)
+
+    ledger = pd.read_csv(output, sep=" ")
+    checked = f.merge(ledger, on=keys, validate="one_to_one", suffixes=("", "_reported"))
+    assert len(checked) == len(f) == len(ledger)
+    for col in ledger.columns.drop(keys):
+        np.testing.assert_allclose(checked[col], checked[col + "_reported"], atol=1e-6, rtol=0)
+    for selected in (primary, ~primary):
+        panel = f[selected]
+        saved = panel.groupby("pair").saved.mean().mean()
+        print(
+            f"Verified {len(panel)} rows, {int(panel.y.sum())} starts, "
+            f"saving {saved:+.8f}, ceiling {bound(panel):.8f}"
+        )
+
+
+if __name__ == "__main__":
+    verify(Path(sys.argv[1]), sys.argv[2])
