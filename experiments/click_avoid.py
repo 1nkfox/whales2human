@@ -4,6 +4,9 @@ Implements experiments/click-avoid-plan.md. Standard library only:
 
     python3 -I experiments/click_avoid.py "$D" [--test] [--cases FILE]
     python3 -I experiments/click_avoid.py --test
+    python3 -I experiments/click_avoid.py "$D" --posthoc
+
+`--posthoc` prints the checks added after scoring (not in the frozen plan).
 
 D holds S01/DominicaCodas.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv,
 checked against experiments/click-avoid.sha256.
@@ -576,6 +579,69 @@ def self_test():
     print("self-tests passed")
 
 
+# ---------------------------------------------------------------- post hoc (added after scoring)
+
+SHARE = Fraction(1, 1000)
+
+
+def shared_clicks(a, b, t0):
+    """Clicks of row b at or before t0 lying within 1 ms of a click of row a
+    at or before t0 (the same clicks annotated under two roles)."""
+    mine = a["clicks"][:bisect.bisect_right(a["clicks"], t0)]
+    n = 0
+    for c in b["clicks"]:
+        if c > t0:
+            break
+        i = bisect.bisect_left(mine, c - SHARE)
+        if i < len(mine) and mine[i] <= c + SHARE:
+            n += 1
+    return n
+
+
+def posthoc(rows, cases, ys, flips):
+    """Not in the frozen plan. (1) The opposite (attraction) tail of the
+    same coda sign-flip null, with the same draws as G3. (2) The raw-scale
+    x coefficient. (3) The gates after removing near opportunities whose
+    cue row shares two or more earlier clicks with the wearer row."""
+    print("\nPost hoc checks (added after scoring; not gates, not in the plan)")
+    mo = Moments(cases, ys)
+    w, mean, sd = fit_m(mo, len(BASE))
+    a, b = raw_coef(w, mean, sd)
+    per = defaultdict(float)
+    for c, y in zip(cases, ys):
+        per[(c["tag"], c["line"])] += (y - predict(c, a, b, BASE)) * c[CUE]
+    vals = [per[k] for k in sorted(per)]
+    obs = sum(vals)
+    rng = random.Random(SEED)
+    lo = sum(sum(v if rng.random() < 0.5 else -v for v in vals) <= obs + 1e-9
+             for _ in range(flips))
+    print(f"P1. attraction tail of the same null: p = {(1 + lo) / (1 + flips):.4f} "
+          f"({flips} draws; the plan's one-sided test is the avoidance tail)")
+    w1, _, s1 = fit_m(mo, len(MODELS["M1"]))
+    print(f"P2. all-date x coefficient on the raw scale: {w1[-1] / s1[-1]:+.3f} ms per unit x "
+          f"(x = 1: other click projected exactly on the wearer's forecast, from the early side)")
+    byline = {r["line"]: r for r in rows}
+    near = [c for c in cases if c["near"] > 0]
+    sh = [c for c in near if shared_clicks(byline[c["line"]], byline[c["cue_line"]], c["t0"]) >= 2]
+    print(f"P3. near opportunities whose cue row shares >= 2 earlier clicks (within 1 ms) with "
+          f"the wearer row: {len(sh)} of {len(near)} ("
+          + ", ".join(f"{t} {n}" for t, n in sorted(Counter(c['tag'] for c in sh).items())) + ")")
+    print(f"    |delta| < 1 ms: {sum(abs(c['delta']) < SHARE for c in near)} of {len(near)}")
+    drop = {(c["line"], c["k"]) for c in sh}
+    keep = [c for c in cases if (c["line"], c["k"]) not in drop]
+    g = gates(keep, [c["y"] for c in keep], flips, random.Random(SEED))
+    pos, neg = side_means(keep)
+    print(f"    without them: n {len(keep)}, near > 0 {sum(c['near'] > 0 for c in keep)}; mean y "
+          f"x>0 {pos}, x<0 {neg}; gain {g['gain']:+.4e}; x coefficient {g['b_all']:+.6f}, "
+          f"> 0 in {sum(v > 0 for v in g['fold_b'].values())} of {len(g['fold_b'])} folds; "
+          f"avoidance p {g['p']:.4f}; without {g['dom_date']}: gain {g['gain4']:+.4e}, "
+          f"x coefficient {g['b4']:+.6f}")
+    print("P4. the 12 nearest projections (tag, CSV line, click k, date, delta ms, x, y ms, cue line)")
+    for c in sorted(near, key=lambda c: (-c["near"], c["tag"], c["line"], c["k"]))[:12]:
+        print(f"    {c['tag']} {c['line']} {c['k']} {c['date']} {1000 * float(c['delta']):+.2f} "
+              f"{c['x']:+.2f} {c['y']:+.2f} {c['cue_line']}")
+
+
 # ---------------------------------------------------------------- report
 
 def side_means(cases):
@@ -601,6 +667,7 @@ def main():
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--cases")
     ap.add_argument("--flips", type=int, default=FLIPS)
+    ap.add_argument("--posthoc", action="store_true")
     args = ap.parse_args()
     if args.test:
         self_test()
@@ -634,6 +701,9 @@ def main():
     print(f"\nDuplicate rule removed {len(removed)} opportunities that would otherwise be "
           f"retained ({sum(c['near'] > 0 for c in removed)} with near > 0)")
     ys = [c["y"] for c in cases]
+    if args.posthoc:
+        posthoc(rows, cases, ys, args.flips)
+        return
     ncoda = len({(c["tag"], c["line"]) for c in cases})
     nnear = sum(c["near"] > 0 for c in cases)
     print(f"\nRetained opportunities {len(cases)} in {ncoda} wearer codas on "
