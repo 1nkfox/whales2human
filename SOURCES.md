@@ -138,6 +138,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 timing and forecast](theories/current/two-tag-order.md) | Reused [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md) for two-tag timing, the [corrected lag comparison](theories/current/two-tag-order.md#correcting-the-chance-comparison), [37 derived pairs](experiments/two-tag-starts.csv), local roles and forecast errors. [S19A](#s19a-retagged-deployment) supplies a pulse-spacing check on the same recordings and one extra date for a separate forecast. [S81O](#s81o-coda-overlap-study) motivates the timing question and [S81D](#s81d-dolphin-response-time) gives a cross-species comparison only. |
 | 2026-12-21 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 first mark](theories/current/two-tag-order.md#can-we-check-the-first-click-on-audio) | Join [S81A](#s81a-april-annotations) to [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) by coda number and timing. Reuse [S2B](#s2b-click-spectra) focal spectra for 7622, 7693 and same-tag five-click comparisons, [S06](#s06-depth-and-posture) file inventory only, [S07](#s07-wham-clips) all channels for peak search and [S04](#s04-may-recordings) seven May 20 recording/sheet pairs from [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) for order, first-mark projection and peak controls. |
 | 2026-12-20 | @weals-theater · [#230](https://github.com/DenisSergeevitch/whales2human/pull/230) | [T02 opening span and shape](theories/failed/approach-three.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al. for seven development views and [S19A](#s19a-retagged-deployment) from Assayag et al. for sw103a. Reuse 17 of 27 [S04](#s04-may-recordings) first sheets from Gubnitsky et al. for two May dates. Reconstruct opening gaps, recent starts, onsets by role and competing marks for 827 conditional next-role forecasts. |
+| 2026-12-21 | @vezmenov · [PR #427](https://github.com/DenisSergeevitch/whales2human/pull/427) | [T-426 / #427](theories/failed/second-sensor.md) | [S19A](#s19a-retagged-deployment) for wearer status, duplicate checks and coda end times. [S06](#s06-depth-and-posture) v2 for pressure, pitch and magnetic vectors on 21 tags to reconstruct and test cycles after [#426](https://github.com/DenisSergeevitch/whales2human/pull/426). [S427J](#s427j-tag-coordinates) for field convention. No sensor files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1002,6 +1003,18 @@ intervals come from S28V, S01 or S19A.
 ## S81D Dolphin response time
 
 **Sam H. Ridgway**. [Neural time and movement time in choice of whistle or pulse burst responses to different auditory stimuli by dolphins](https://doi.org/10.1121/1.3523431), *Journal of the Acoustical Society of America* 129, 1073–1080 (2011). The [two-tag check](theories/current/two-tag-order.md) cites the [published abstract](https://pubmed.ncbi.nlm.nih.gov/21361463/) for the range of mean tone-response times of the fastest of three trained bottlenose dolphins. No threshold for sperm whales was taken from this work. No data, figures or code were reused.
+
+## S427J Tag coordinates
+
+**Mark Johnson**, Sea Mammal Research Unit, University of St Andrews
+(2013). [Calibrating DTAG-3 sensor data](https://soundtags.wp.st-andrews.ac.uk/files/2013/03/d3tag2whale.pdf).
+February 2013, pages 2–3, SHA-256
+`c427e54437189935fc6d89f4798a94782ebc38a514901791320a5d5f7f9217fe`.
+[Second sensor](theories/failed/second-sensor.md) follows the
+M and Mw naming convention for tag and animal coordinates.
+This describes conventions, without certifying the calibration
+of any particular device. Public manual, no reuse license assumed.
+No manual or software included.
 
 ## Adding credit
 
