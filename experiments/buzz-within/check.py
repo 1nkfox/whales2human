@@ -171,8 +171,6 @@ def profile(base, own, residual, y):
 def timing(test, own, residual, y):
     """Mean loss across rotations. Each position sees every residual once."""
     runs = []
-    index = {b: {int(v): k for k, v in enumerate(r.row)} for b, r in tags.items()
-             if b in {key[0] for key in test}}
     for b, row, a, _ in test:
         i = start = index[b][row]
         t = tags[b]
@@ -193,7 +191,8 @@ def timing(test, own, residual, y):
     return result
 
 
-profiles, rotations = [], []
+index = {b: {int(v): k for k, v in enumerate(r.row)} for b, r in tags.items()}
+profiles, rotations, fixed_q = [], [], []
 for guard in [30, 90]:
     raw = [s for s in lines if s and s[0] == "row" and float(s[2]) == guard]
     by_key = {(s[5], int(s[6]), s[3], int(s[4])): s[7:] for s in raw}
@@ -216,6 +215,16 @@ for guard in [30, 90]:
             profiles.append(values)
             rotations.append(timing(test, own, x-q, y))
             print("rotated B+cue run/offset 0..4", *rotations[-1])
+            fixed_q.append(timing(test, own-np.log(1.5)*q, x, y))
+            print("rotated X alone run/offset 0..4", *fixed_q[-1])
+            first = reader["first_run"]
+            initial = np.array([first(tags[a], index[a][ra]) and first(tags[b], index[b][rb])
+                                for b, rb, a, ra in test])
+            for label, keep in [("initial", initial), ("later", ~initial)]:
+                if keep.any():
+                    print(label, keep.sum(), "B/context/cue",
+                          *(np.logaddexp(0, (1-2*y[keep])*v[keep]).mean() for v in (own, base, cue)))
     print("verified", guard, len(raw), "forecasts")
 print("mean slope and losses", *np.mean(profiles, axis=0)[[0, 2, 3, 4]])
 print("mean rotated losses", *np.mean(rotations, axis=0))
+print("mean rotated X alone", *np.mean(fixed_q, axis=0))

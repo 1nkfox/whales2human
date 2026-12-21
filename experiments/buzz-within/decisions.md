@@ -80,3 +80,11 @@ in the same blocks. This deliberately breaks links between X and its
 own history. Also split the planned 2019 scores by whether both tags
 are still in their first uninterrupted baseline, as in T-368. This
 screens possible exposure carryover. No further fitting.
+With q fixed, moving X gave .476493 within runs and .473655–.474985
+within blocks. The planned forecast still lost to B on all four
+initial subsets. On 241 the losses were .435159 vs .428375 initially
+and .580343 vs .575584 later. On 244a/245a they were .442128 vs
+.430677 initially and .486883 vs .479502 later. The other two pairs
+contributed only initial rows. The first baseline is evaluated at A's
+cue minute and B's target minute. A contiguous mask is an imperfect
+proxy for exposure history.
