@@ -111,6 +111,17 @@ each is within 120 samples of the winner at −13. This changes no count.
 The two decoders agree on the complete offset sets and exclusions for
 all 515 known-role rows. No threshold, pair or click was replaced.
 
+## Would an injected echo be visible?
+
+[Adding a known delayed copy](../../experiments/may-arrival-echo.md)
+to the original audio gave a direct sensitivity check on the 52
+unresolved pairs. Fifteen remain excluded by the collision rule.
+At 5 ms the unchanged method recovered the exact separation in **4/37**
+testable pairs at 80% amplitude and **11/37** at equal amplitude.
+At equal amplitude another 12 showed that spacing on one row but
+failed on the partner. No wrong grid delay matched exactly. A missing
+rival cannot rule out a reflection. The original 1/53 count stands.
+
 ## Let every mark move, even where no rival passed
 
 Use the 27 original worksheets. Exclude 243 rows from files with missing

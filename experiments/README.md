@@ -4289,3 +4289,39 @@ cross-products to test strict inequality. A listed mark fell in the
 displaced first search in 13/604 controls on 20 May, including 2/30
 passing controls, and 6/338 on 23 May, where none passed. The floor
 control has no such mark. All controls were retained.
+
+### May arrival echo
+
+[Delayed-copy experiment](may-arrival-echo.md) · [Plan](may-arrival-echo-plan.md).
+Use the same 57 input files and dependencies as [above](#may-arrival-order).
+The detector and checker each run their synthetic tests first. The
+programs perform all mixing in memory. Only derived tables are saved.
+
+```sh
+T=$(mktemp -d)
+python3 -I experiments/may_arrival_echo.py "$D" --tsv "$T/cases.tsv" --picks "$T/a.tsv"
+python3 -I experiments/may_arrival_echo_check.py "$D" --picks "$T/b.tsv"
+LC_ALL=C sort "$T/a.tsv" > "$T/a.sorted"
+LC_ALL=C sort "$T/b.tsv" > "$T/b.sorted"
+cmp "$T/a.sorted" "$T/b.sorted"
+```
+
+Expect the same 2,100 rows of file, sheet row, delay in samples, signed
+gain in tenths, best offset and score, rival offset and score (12 decimals).
+These are 84 isolated rows of the 104, including isolated partners of
+excluded rows, each at 24 settings plus the unmixed signal. The case
+table contains all 52 pairs per condition. Role 0 denotes the other
+voice, 1 the wearer. A class change means any accepted combination
+moves the sign or either timing flag in the mixture. The final
+incomplete_exact column in both console summaries is a post-score
+diagnostic for one-sided hits without a qualifying partner.
+
+At 300 samples, gains 8 and 10 yield 4 and 11 exact pair hits plus
+one near miss each. The checker uses FFmpeg, independent interval
+selection and direct convolution. The two implementations agree across
+all 25 conditions. Before scoring, a synthetic check at exactly 120
+samples was corrected to expect that the adjacent 121-sample window
+can still pass. The checker separated its no-wrap fixture from its
+ideal energy test. When adding the one-sided diagnostic we corrected
+the checker's accounting to keep it out of the 52-pair sum. No scoring
+rule changed. All picks and original case outputs remained identical.

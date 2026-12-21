@@ -112,7 +112,7 @@ def run(folder, output, details):
     requested = {c for p in pairs for c in p if c in data}
     tsv = []
     print("D gain10 | ordered counts: excluded none other near-only exact | exact by delay",
-          "| role hits (other wearer) | anchored available | May23 best/169 decoy/338")
+          "| role hits (other wearer) | anchored available | May23 best/169 decoy/338 | incomplete_exact")
     for d, g in GRID:
         select, guard = {}, Counter()
         for c in sorted(requested | held, key=lambda c: (c.file, c.line)):
@@ -131,6 +131,10 @@ def run(folder, output, details):
             if group(p) != "collision":
                 choices = [select[c] for c in p]
                 label = outcome(choices, d or 300)
+                # Post-score diagnostic kept separate from accepted pairs.
+                if not all(choices):
+                    hits["incomplete_exact"] += any(
+                        len(v) == 2 and abs(v[0]-v[-1]) == d for v in choices)
                 for target in DELAYS:
                     exact[target] += outcome(choices, target) == "exact"
                 if label == "exact":
@@ -147,7 +151,7 @@ def run(folder, output, details):
         assert sum(count.values()) == 52 and count["excluded"] == 15
         print(d, g, "|", *(count[k] for k in ["excluded", "none", "other", "near", "exact"]),
               "|", *(exact[k] for k in DELAYS), "|", hits[0], hits[1], "|", hits["anchored"],
-              hits["available"], "|", guard["best"], guard["decoy"])
+              hits["available"], "|", guard["best"], guard["decoy"], "|", hits["incomplete_exact"])
         if details or (d == 300 and g in (8, 10)):
             print(dict(split))
     if output:

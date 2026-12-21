@@ -139,7 +139,7 @@ def score(groups, results, guard, details, pick_file):
                           'anchored_roles', 'wrong_delays', 'class_change'])
     print('D gain10 day blocked incomplete single exact near_only other | '
           'other_exact wearer_exact both_exact anchored_pairs wrong_D:pair_counts '
-          '| guard_best guard_decoys guard_ok n_challenged')
+          '| guard_best guard_decoys guard_ok n_challenged | incomplete_exact')
     for (d, g), calls in results.items():
         if pick_file:
             for r in sorted(ids & set(calls), key=lambda q: (q.file, q.line)):
@@ -153,6 +153,10 @@ def score(groups, results, guard, details, pick_file):
                 choices = [accepted(calls.get(r, [])) for r in (a, b)]
                 state = 'blocked' if group == 'blocked' else outcome(choices, d)
                 counts[state] += 1
+                # Post-score loss accounting only. No credit without the partner.
+                if state == 'incomplete':
+                    counts['incomplete_exact'] += any(
+                        len(v) == 2 and v[1]-v[0] == d for v in choices)
                 exact, anchored, wrong, flip = [], [], [], ''
                 if state in ('exact', 'near', 'other'):
                     for r, offsets in zip((a, b), choices):
@@ -189,7 +193,7 @@ def score(groups, results, guard, details, pick_file):
                   'exact', 'near', 'other')), '|', counts['cue'], counts['wearer'],
                   counts['both'], counts['anchor'],
                   *(f'{z}:{counts[z]}' for z in DELAYS if z != d), '|',
-                  c['best'], c['decoy'], c['decoy'] < 2*c['best'], n)
+                  c['best'], c['decoy'], c['decoy'] < 2*c['best'], n, '|', counts['incomplete_exact'])
 
 
 def writer(stack, path):
