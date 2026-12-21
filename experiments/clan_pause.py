@@ -17,6 +17,7 @@ from scipy.spatial.distance import cdist
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # also under python -I
 from local_turn import MS, S, VIEWS, disputed, parse, rows, similar
+import pair_range
 
 EARLY = "106a 114b 119b 061b 078a 085a 090b".split()
 LATE = "091b 097a 100b 115b 133b 134a".split()
@@ -246,12 +247,14 @@ def weights(tags):
     return np.array([1/(len(sizes)*sizes[t]) for t in tags])
 
 
-def predict(X, y, tags, panel, omit=None):
+def predict(X, y, tags, panel, omit=None, names=None):
     """Leave out the entire test day. Later days never enter a fit."""
     pred = np.full(len(tags), np.nan)
     for tag in np.unique(tags[panel]):
         test = tags == tag
         train = np.isin(tags, EARLY) & ~test & (tags != omit)
+        if names:
+            train &= np.array([names[t] != names[tag] for t in tags])
         w = weights(tags[train])
         mu = w @ X[train]
         sd = np.sqrt(w @ ((X[train]-mu)**2))
@@ -264,7 +267,35 @@ def predict(X, y, tags, panel, omit=None):
     return pred[panel]
 
 
-def score(data, p, sim, mask, views, details):
+def linked(root, tags):
+    """Count corroborating views, never a second outcome. Use T-297 as released."""
+    days = {t[:3] for t in tags}
+    old = [r for r in pair_range.read(root) if r["tag"][:3] in days]
+    pairs, _, marks = pair_range.link(old)
+    links, _ = pair_range.direct(pairs, marks)
+    directed = Counter(l["rb"] if l["s"] == 1 else l["ra"]
+                       for group in links.values() for l in group)
+    names, verified, two = {}, set(), set()
+    for i, r in rows(root, "retag.csv"):
+        tag = r["Tag"][2:]
+        if tag not in tags:
+            continue
+        if r["Focal"] == "1.0":
+            if names.setdefault(tag, r["Name"]) != r["Name"]:
+                raise ValueError("Multiple wearer labels")
+        elif r["Focal"] == "0.0" and int(r["nClicks"]) >= 4:
+            c = parse(i, r, False)
+            match = [a for a in old if a["tag"] == tag and not a["wearer"]
+                     and abs(a["t"]*S-c.start) <= MS/10
+                     and similar(tuple(round(g*S) for g in a["gaps"][:3]), c.gaps[:3])]
+            if len(match) == 1:
+                verified.add(i)
+                if directed[match[0]["row"]] == 1:
+                    two.add(i)
+    return names, verified, two
+
+
+def score(root, data, p, sim, mask, views, details):
     tags = np.array([e.tag for e in data])
     panel = np.isin(tags, views)
     X = np.column_stack(([e.history for e in data], p[:, 0]))
@@ -330,7 +361,7 @@ def score(data, p, sim, mask, views, details):
           w @ delta-exact, sum(draws >= w @ delta-1e-14))
 
     # Replace the two EC2 units. Keep H and the test-day sign fixed.
-    decoys = []
+    decoys, scaled = [], []
     for pair in combinations(range(len(mask)), 2):
         alt = np.isin(np.arange(len(mask)), pair)
         if np.array_equal(alt, mask):
@@ -338,8 +369,32 @@ def score(data, p, sim, mask, views, details):
         q = support(sim[panel], alt)
         z = (q[:, 1]-q[:, 0])*np.where(t == EC2, -1, 1)
         decoys.append(w @ (loss-(Y-pred+STEP*z)**2))
+        z *= np.sqrt((w @ x**2)/(w @ z**2))
+        scaled.append(w @ (loss-(Y-pred+STEP*z)**2))
     print("alternative pairs at least as good", sum(v >= w @ delta-1e-14 for v in decoys),
-          "of", len(decoys))
+          "of", len(decoys), "equal RMS", sum(v >= w @ delta-1e-14 for v in scaled))
+
+    # The following diagnostics were planned after seeing the development loss.
+    centered = x.copy()
+    for r in np.unique(rec):
+        centered[rec == r] -= x[rec == r].mean()
+    cross = w @ (centered*(pred-Y))
+    ss = w @ centered**2
+    print("centered saving, ceiling", 2*STEP*cross-STEP**2*ss, max(0, cross)**2/ss if ss else 0)
+    names, verified, two = linked(root, set(tags))
+    h = predict(X, y, tags, panel, names=names)
+    print("hold out wearer", w @ (Y-h)**2, w @ (Y-h+STEP*x)**2)
+    for check, ids in [("S01 match", verified), ("second tag", two)]:
+        j = np.array([e.line in ids for e in rows])
+        if j.any():
+            print(check, sum(j), "saving", weights(t[j]) @ delta[j])
+            for day in np.unique(t[j]):
+                keep = j & (t == day)
+                print(check, day, sum(keep), loss[keep].mean(), (loss-delta)[keep].mean())
+            if details and check == "second tag":
+                print("linked rows", *(e.line for e in rows if e.line in two))
+        else:
+            print(check, 0)
 
 
 def main():
@@ -361,7 +416,7 @@ def main():
         p = support(sim, mask)
         flip = np.array([e.tag == EC2 for e in data])
         p[flip] = 1-p[flip]
-        score(data, p, sim, mask, views, args.details)
+        score(args.root, data, p, sim, mask, views, args.details)
 
 
 if __name__ == "__main__":
