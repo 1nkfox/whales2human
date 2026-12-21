@@ -31,7 +31,9 @@ sw140a and sw140b on 20 May 2018, and sw143a on 23 May 2018.
   ±2, ±3, ±4 or ±5 s. This compares the cue with nearby moments of similar
   activity.
 - **Screens:** cross-view duplicate wearer codas (same day, other tag,
-  equal click count, every gap within 2 ms) block their window. Non-wearer
+  equal click count, every gap within 2 ms) block their window. The
+  omitted same-day views sw140b 19, 21 and 26 are read for this screen
+  only (correction after review, below); they are never scored. Non-wearer
   rows that share clicks with a wearer coda or copy it as a possible echo
   are removed. Sheets without role labels are excluded.
 
@@ -39,18 +41,18 @@ sw140a and sw140b on 20 May 2018, and sw143a on 23 May 2018.
 
 | | Onsets in window (O) | Expected (E) | O / E | Exact p (O or more) |
 | --- | ---: | ---: | ---: | ---: |
-| **Pooled, 15 informative clips** | **45** | **32.74** | **1.37** | **0.027** |
-| 20 May 2018 (sw140a + sw140b) | 38 | 23.58 | 1.61 | 0.005 |
+| **Pooled, 15 informative clips** | **45** | **32.13** | **1.40** | **0.021** |
+| 20 May 2018 (sw140a + sw140b) | 38 | 22.97 | 1.65 | 0.003 |
 | 23 May 2018 (sw143a) | 7 | 9.16 | **0.76** | 0.80 |
-| sw140a | 13 | 4.56 | 2.85 | 0.003 |
+| sw140a | 13 | 3.95 | 3.29 | 0.001 |
 | sw140b (most non-wearer rows, 137 of 241) | 25 | 19.02 | 1.31 | 0.106 |
-| Without sw140b | 20 | 13.72 | 1.46 | 0.078 |
+| Without sw140b | 20 | 13.11 | 1.53 | 0.057 |
 | Local placebo mean (8 shifts) | 31.75 | | 1.42 (O / placebo) | |
-| Inside the wearer coda (secondary, #104 style) | 39 | 33.52 | 1.16 | 0.200 |
-| Possible wearer rows removed by IPI (secondary) | 28 | 18.89 | 1.48 | 0.028 |
+| Inside the wearer coda (secondary, #104 style) | 39 | 33.06 | 1.18 | 0.179 |
+| Possible wearer rows removed by IPI (secondary) | 28 | 18.47 | 1.52 | 0.022 |
 
 Power to reach p ≤ 0.05 if the true ratio were the S19A value of 1.78×
-was **0.99**. The frozen gates needed O/E ≥ 1.25, p ≤ 0.05, O/E > 1 on
+was **0.99** (0.987). The frozen gates needed O/E ≥ 1.25, p ≤ 0.05, O/E > 1 on
 **each** date, O/E > 1 without the dominant tag and O/E above the
 local placebo. The pooled size and p passed. 23 May went the other way
 (0.76), so the gate failed. A deficit that small is not significant
@@ -65,10 +67,30 @@ inconclusive.**
   real windows. Even so, the observed count is not clearly above nearby
   moments. That pattern is **consistent with** shared calling activity
   explaining part of the excess. It does not identify a cause.
-- If the true ratio were 1.78×, only **2.9%** of planted draws gave 45 or
-  fewer. The May excess is therefore smaller than the S19A estimate.
-- 23 May alone had power 0.58 at 1.78×. That date is too small to show
+- If the true ratio were 1.78×, only **3.4%** of planted draws gave 45 or
+  fewer (2.9% before the wearer-credit correction). The May excess is therefore smaller than the S19A estimate.
+- 23 May alone had power 0.58 at 1.78× (20 May alone 0.96). That date is too small to show
   a reversal on its own.
+
+### Corrections after review (#493)
+
+Earlier published numbers stay here. Each correction is a separate commit.
+
+1. **Disputed wearer credits from the omitted views (implementation
+   correction).** The launch manifest leaves out sw140b 19, 21 and 26, so the
+   first scorer never compared sw140a wearer codas with them. [T-202](../failed/sensor-shape.md)
+   had already found nine codas in a15/b19 and a16/b21 credited to **both**
+   wearers. The repository duplicate rule ([experiments/README](../../experiments/README.md#which-recordings-count))
+   requires a wearer-credit study to exclude disputed credits, and the plan's
+   screen covers all clips of the date. The three views are now read for the
+   screen only, under their existing [sensor-shape.sha256](../../experiments/sensor-shape.sha256)
+   checksums. **9 sw140a wearer rows** (3 in clip 15, 6 in clip 16) are now
+   blocked. None of their windows held a non-wearer onset, so O stays 45 and
+   |W| shrinks. Earlier version → now: pooled E 32.74 → 32.13, R 1.374 →
+   1.400, p 0.0270 → 0.0209; 20 May 1.611 → 1.654; sw140a 2.852 → 3.294;
+   without sw140b 1.458 (p 0.078) → 1.526 (p 0.057); inside-coda 1.164 →
+   1.180; IPI 1.482 → 1.516; power 0.991 → 0.987. Placebo counts and 23 May
+   unchanged. The verdict stays inconclusive.
 
 ### Correction during the check
 
@@ -85,11 +107,13 @@ No gate or verdict changed.
 27 worksheets: 8 have blank role labels (all sw140b: 7, 8, 28, 30, 31, 33,
 36, 38) and are excluded. That leaves 19 sheets with 515 rows (243 rows
 fell in the excluded sheets; 758 total). No row had a click-count
-mismatch. 274 wearer onsets (cases): 274 used, **0 removed by the
-cross-view duplicate rule** (no sw140a wearer coda matched an sw140b wearer
-coda). The closest equal-count pair differs by at most 2.167 ms per gap
-(found by the checker, printed by `--posthoc`), just over the 2 ms limit, so this count depends on the
-threshold. sw143a has no partner tag that day. 241 non-wearer rows: 0 removed
+mismatch. 274 wearer onsets (cases): 265 used, **9 blocked by the
+cross-view duplicate rule**, all sw140a rows matching a wearer row in the
+screening-only views sw140b 19 and 21 (55 wearer rows read in the three
+views). Among the scored sheets alone no sw140a wearer coda matched an sw140b
+wearer coda; the closest equal-count pair there differs by at most 2.167 ms
+per gap (printed by `--posthoc`), just over the 2 ms limit. (Earlier version: 274 used,
+0 blocked, because the omitted views were not read.) sw143a has no partner tag that day. 241 non-wearer rows: 0 removed
 as shared clicks and 0 as echo copies, so 241 were kept. Four clips have no non-wearer rows
 and contribute nothing (sw140b 14, sw143a 1, 6, 9). Totals reconcile in
 the scorer output. Of the 45 cue-window onsets, **38 come from 20 May**

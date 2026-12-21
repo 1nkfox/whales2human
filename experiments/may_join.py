@@ -57,14 +57,34 @@ def check_date_convention(s19a):
     return len(seen)
 
 
-def load_s04(root):
+def _manifest(name, prefix=""):
+    """(sha, relative path) of every S04 worksheet in a checksum file."""
+    out = []
+    for line in Path(__file__).with_name(name).read_text().splitlines():
+        sha, rel = line.split()
+        rel = prefix + rel
+        if rel.startswith("S04/") and rel.endswith(".xls"):
+            out.append((sha, rel))
+    return out
+
+
+def load_s04(root, screen_only=False):
+    """Scored sheets come from inputs.sha256. With screen_only=True, load
+    instead the omitted same-day views (sw140b 19, 21, 26) under their
+    existing sensor-shape.sha256 checksums. They are used only by the
+    cross-view wearer-credit screen, never scored (implementation
+    correction after review: the duplicate rule must see every view)."""
     import xlrd
     sheets = {}
     root = Path(root)
-    for line in Path(__file__).with_name("inputs.sha256").read_text().splitlines():
-        sha, name = line.split()
-        if not name.startswith("S04/"):
-            continue
+    scored = _manifest("inputs.sha256")
+    if screen_only:
+        have = {rel for _, rel in scored}
+        todo = [x for x in _manifest("sensor-shape.sha256", "S04/")
+                if x[1] not in have]
+    else:
+        todo = scored
+    for sha, name in todo:
         path = root / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
             raise SystemExit(f"checksum mismatch: {name}")
@@ -140,9 +160,24 @@ def same_coda(t1, t2):
     return all(abs(a - b) <= GAP_TOL for a, b in zip(gaps(t1), gaps(t2)))
 
 
-def select(sheets):
+def screen_views(sheets):
+    """Wearer rows of screening-only views (valid rows only)."""
+    views = {}
+    for stem in sorted(sheets):
+        s = sheets[stem]
+        views[stem] = {"tag": s["tag"], "date": s["date"],
+                       "wearer": [dict(r, times=sorted(r["times"]), flag=False)
+                                  for r in s["rows"]
+                                  if r["focal"] == 1 and r["size"] == len(r["times"])
+                                  and len(r["times"]) >= 2]}
+    return views
+
+
+def select(sheets, screen=None):
     """Apply sheet, row and screen rules. Returns per-clip records and an
-    accounting dict. Uses only the annotations; no outcome counts."""
+    accounting dict. Uses only the annotations; no outcome counts.
+    `screen` holds screening-only views (from screen_views): their wearer
+    rows can flag scored wearer rows but are never scored themselves."""
     acc = {"sheets": len(sheets), "sheet_no_roles": 0, "rows_total": 0,
            "rows_in_no_role_sheets": 0, "rows_size_mismatch": 0,
            "wearer_rows": 0, "wearer_flagged": 0, "other_rows": 0,
@@ -182,6 +217,18 @@ def select(sheets):
             for ra in ca["wearer"]:
                 for rb in cb["wearer"]:
                     if same_coda(ra["times"], rb["times"]):
+                        ra["flag"] = rb["flag"] = True
+    acc["screen_views"] = len(screen or {})
+    acc["screen_view_wearer_rows"] = sum(len(v["wearer"]) for v in (screen or {}).values())
+    acc["wearer_flagged_by_screen_views"] = 0
+    for v in (screen or {}).values():
+        for c in clips.values():
+            if c["date"] != v["date"] or c["tag"] == v["tag"]:
+                continue
+            for ra in c["wearer"]:
+                for rb in v["wearer"]:
+                    if same_coda(ra["times"], rb["times"]):
+                        acc["wearer_flagged_by_screen_views"] += not ra["flag"]
                         ra["flag"] = rb["flag"] = True
     # non-wearer screens
     for c in clips.values():
@@ -445,8 +492,8 @@ def verdict(res, by_date, drop_dom, r_local, pw):
     return "inconclusive"
 
 
-def analyze(sheets, do_power=True):
-    clips, acc = select(sheets)
+def analyze(sheets, do_power=True, screen=None):
+    clips, acc = select(sheets, screen)
     res = score(clips)
     dates = sorted({c["date"] for c in clips.values()})
     by_date = {d: score(clips, only=lambda c, d=d: c["date"] == d)["R"]
@@ -583,6 +630,17 @@ def selftest():
     check("flagged window is blocked", not inside(F("30.4"), Wa))
     check("a later flagged row does not block an earlier window",
           inside(F("10.5"), Wa))
+    # a screening-only view flags a scored wearer row but is not scored
+    sv = screen_views(sheets_from({"sw900b_Coda_9": ("d1", [
+        _row(2, 1, [t + 7 for t in _coda(10)]), _row(3, 0, _coda(60))])}))
+    clips_s, acc_s = select(sh, sv)
+    check("screening-only view flags the matching scored wearer row",
+          clips_s["sw900a_Coda_1"]["wearer"][0]["flag"]
+          and acc_s["wearer_flagged_by_screen_views"] == 1)
+    check("screening-only view is not scored", "sw900b_Coda_9" not in clips_s
+          and reconcile(acc_s))
+    check("without the view the same row stays unflagged",
+          not ca["wearer"][0]["flag"])
     # shared-click and echo screens
     sh2 = sheets_from({"sw901a_Coda_1": ("d2", [
         _row(2, 1, _coda(10)),
@@ -664,7 +722,7 @@ def main():
     n = check_date_convention(root / "S19A" / "dswp-2014-2016-retagged-maor-2025.csv")
     print(f"date convention checked on {n} S19A tags; sw140 = "
           f"{tag_date('sw140a', 2018)}, sw143 = {tag_date('sw143a', 2018)}")
-    out = analyze(load_s04(root))
+    out = analyze(load_s04(root), screen=screen_views(load_s04(root, screen_only=True)))
     report(out, details=a.details)
     if a.posthoc:
         posthoc(out)

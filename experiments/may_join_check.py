@@ -22,6 +22,9 @@ if len(sys.argv) < 2:
     sys.exit("usage: may_join_check.py D  (folder holding S04/*.xls)")
 D = sys.argv[1]
 MANIFEST = os.path.join(HERE, "inputs.sha256")
+# Review correction: the omitted same-day views are read for the cross-view
+# wearer-credit screen only, under their existing checksums.
+SCREEN_MANIFEST = os.path.join(HERE, "sensor-shape.sha256")
 EXCLUDED = {"sw140b_Coda_19", "sw140b_Coda_21", "sw140b_Coda_26"}
 ONE = F(1)
 MS1 = F(1, 1000)
@@ -77,6 +80,37 @@ def load():
         sheets.append(dict(stem=stem, tag=tag, date=date, rows=rows))
     sheets.sort(key=lambda s: s["stem"])
     return sheets
+
+
+def load_screen_views():
+    """sw140b 19, 21, 26: wearer rows with complete click lists, for the
+    cross-view duplicate screen only. Never scored."""
+    views = []
+    with open(SCREEN_MANIFEST) as fh:
+        for line in fh:
+            digest, name = line.split()
+            stem = name[:-4]
+            if not name.endswith(".xls") or stem not in EXCLUDED:
+                continue
+            path = os.path.join(D, "S04", name)
+            with open(path, "rb") as f2:
+                if hashlib.sha256(f2.read()).hexdigest() != digest:
+                    sys.exit("SHA-256 mismatch: " + name)
+            sh = xlrd.open_workbook(path).sheet_by_index(0)
+            wearers = []
+            for r in range(1, sh.nrows):
+                vals = sh.row_values(r)
+                if sh.cell_type(r, 1) != xlrd.XL_CELL_NUMBER or vals[1] != 1.0:
+                    continue
+                ts = sorted(F(vals[c]) for c in range(4, sh.ncols)
+                            if sh.cell_type(r, c) == xlrd.XL_CELL_NUMBER)
+                if len(ts) >= 2 and vals[0] == len(ts):
+                    wearers.append(dict(times=ts))
+            tag = stem.split("_Coda")[0]
+            date = datetime.date(YEAR, 1, 1) + datetime.timedelta(days=int(tag[2:5]) - 1)
+            views.append(dict(stem=stem, tag=tag, date=date, wearers=wearers))
+    assert len(views) == 3, len(views)
+    return views
 
 
 # ---------------------------------------------------------------- intervals
@@ -195,9 +229,11 @@ def tails(dist, O):
 
 
 # ---------------------------------------------------------------- build clips
-def build(sheets):
+def build(sheets, screen_views=()):
     acc = dict(sheets=len(sheets), noroles=0, rows=0, blank_rows=0, rows_noroles=0,
-               mismatch=0, wearer=0, flagged=0, other=0, shared=0, echo=0, kept=0)
+               mismatch=0, wearer=0, flagged=0, other=0, shared=0, echo=0, kept=0,
+               screen_views=len(screen_views),
+               screen_wearers=sum(len(v["wearers"]) for v in screen_views))
     clips = []
     for s in sheets:
         rows = s["rows"]
@@ -234,6 +270,13 @@ def build(sheets):
                     if same_shape(w1["times"], w2["times"]):
                         w1["flag"] = True
                         w2["flag"] = True
+    for v in screen_views:
+        for c in clips:
+            if c["date"] != v["date"] or c["tag"] == v["tag"]:
+                continue
+            for w1 in c["wearers"]:
+                if any(same_shape(w1["times"], w2["times"]) for w2 in v["wearers"]):
+                    w1["flag"] = True
     for c in clips:
         kept = []
         c["n_shared"] = c["n_echo"] = 0
@@ -383,6 +426,18 @@ def selftests():
     # no informative clip -> p unknown
     g = score([dict(xs=[], W=W, S0=S0, L=S1 - S0)])
     assert g["up"] is None
+    # a screening-only view flags a matching wearer on another tag that day
+    day = datetime.date(2018, 5, 20)
+    sh = [dict(stem="sw900a_Coda_1", tag="sw900a", date=day, rows=[
+        dict(idx=1, size=3.0, focal=1.0, ipi=3.0, times=[F(1), F("1.2"), F("1.5")], blank=False),
+        dict(idx=2, size=2.0, focal=0.0, ipi=3.0, times=[F(5), F("5.3")], blank=False)])]
+    view = [dict(stem="sw900b_Coda_1", tag="sw900b", date=day,
+                 wearers=[dict(times=[F(9), F("9.2"), F("9.5")])])]
+    cl, ac = build(sh, view)
+    assert cl[0]["wearers"][0]["flag"] and ac["flagged"] == 1
+    assert len(cl) == 1 and ac["rows"] == 2
+    cl, ac = build(sh)
+    assert not cl[0]["wearers"][0]["flag"]
     print("self-tests: ok")
 
 
@@ -406,10 +461,10 @@ def verdict(R, up, lo, dateR, R_wo, R_local, pw):
 def main():
     selftests()
     sheets = load()
-    clips, acc = build(sheets)
+    clips, acc = build(sheets, load_screen_views())
     print("== accounting ==")
     for k in ["sheets", "noroles", "rows", "blank_rows", "rows_noroles", "mismatch", "wearer",
-              "flagged", "other", "shared", "echo", "kept"]:
+              "flagged", "other", "shared", "echo", "kept", "screen_views", "screen_wearers"]:
         print(f"  {k:13s} {acc[k]}")
     ok_rows = acc["rows"] == acc["rows_noroles"] + acc["mismatch"] + acc["wearer"] + acc["other"]
     ok_oth = acc["other"] == acc["shared"] + acc["echo"] + acc["kept"]

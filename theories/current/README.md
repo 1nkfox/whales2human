@@ -21,7 +21,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
-| [T-493 · Joining at the onset, May 2018](may-join.md) | On independent 2018 tags, non-wearer onsets in the first second after a wearer onset were 1.37× the rotation expectation (45 vs 32.7, p 0.027), but 23 May went the other way (0.76×). Needs a third set of voice-separated encounters. |
+| [T-493 · Joining at the onset, May 2018](may-join.md) | On independent 2018 tags, non-wearer onsets in the first second after a wearer onset were 1.40× the rotation expectation (45 vs 32.1, p 0.021; first published 1.37×), but 23 May went the other way (0.76×). Needs a third set of voice-separated encounters. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
