@@ -1,0 +1,68 @@
+# Does one voice miss its expected pace in the same direction as another?
+
+@vezmenov · [T02](../theories/current/shared-rhythm.md) · 2026-12-21
+
+At the wearer's third click B3, predict the mean of B's next two
+gaps conditional on reaching click five. A slower than expected
+continuation on the latest other voice A may anticipate B slowing
+too. Two long gaps can routinely precede short ones. Predict that
+shape first and ask whether A's **remaining error** helps after
+also accounting for the wearer's own recent error.
+
+[#44](https://github.com/DenisSergeevitch/whales2human/pull/44)
+by @ilyakaznacheev supplied the outcome. My [archive check](https://github.com/DenisSergeevitch/whales2human/pull/44#issuecomment-7901825188)
+suggested capping the second gap at the training median. That worked
+on Watkins but lost to persistence on the Balearic sample. Use it as
+a comparator. [#384](../theories/failed/third-gap.md) and
+[#387](https://github.com/DenisSergeevitch/whales2human/pull/387)
+by @TeaOwl used A4 and predicted a single gap. Here require A5 and
+test a family of monotone corrections. Previously studied recordings
+and exposed outcomes. Exploratory, no independent replication.
+
+## Rule before scoring
+
+- Build the #44 training sample from Sharma et al.
+  [S01](../SOURCES.md#s01-dominica-dialogues) on the seven development
+  dates. Densest tag per day, alphabetical ties. Use all valid first
+  four gaps given five or more clicks. Leave the entire scoring date
+  out, including other microphones. Transfer uses all seven.
+- Predict the mean of gaps three and four with the median outcome
+  among 25 nearest first-two-gap prefixes (absolute distances summed,
+  tie by source line). Error here means observed minus this estimate
+  in ms. Also compare to repeating gap two, min(gap two, date-balanced
+  training outcome median) and nearest prefixes alone.
+- Score B on Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+  on the seven development dates (#384 tags). Then separately on the
+  remaining S19A dates, first tag alphabetically with wearer marks,
+  and Gubnitsky et al. [S04](../SOURCES.md#s04-may-recordings) May
+  2018 sheets with binary roles except sw140b 27 and sw143a 8 as
+  in [#448](https://github.com/DenisSergeevitch/whales2human/pull/448).
+  Do not count duplicate views. Keep both May dates separate from
+  fitting. Use input hashes in inputs.sha256 and paired-opening.sha256.
+- Focal B, closest nonfocal start A strictly before B1 within 5 s
+  on the same REC or sheet. A can pool animals. No fallback A.
+  Use A's first five marks only if A5 is ≥100 ms before B3.
+  Reject disputed wearer prefixes (same first two gaps to 2 ms
+  on another tag that day), tied starts and competing marks within
+  2 ms of used clicks up to issue. Reject overlapping wearer starts.
+  Forecast before evaluating B4 and B5. Report unknown outcomes,
+  B target collisions and pulse-spacing differences where available.
+- Own baseline = nearest prediction plus 1/4 of the most recent
+  usable previous B error within 30 s, with its fifth mark before
+  B1 (zero adjustment if unavailable). Add 1/4 of A's error to it.
+  Clip each adjustment separately to ±20 ms. Floor the baseline
+  at 20 ms so the update cannot go negative.
+- On scored updates compare absolute error averaged within date then
+  equally over dates. Require ≥1 ms gain over own baseline and beat
+  all three simpler comparators on development and both transfer
+  panels. Require positive gain dropping any one scoring date and
+  beat at least 95% of 999 random circular shifts of A errors within
+  REC or sheet. Report group support, omissions, sign flips, misses
+  and positive cases. Less than 20 scored updates on two or more
+  dates per panel leaves that panel inconclusive.
+- How hard is failure here? Bound the best possible saving if one
+  knows the outcomes and can choose **any** nondecreasing function
+  of A error preserving its sign, bounded by 20 ms in either
+  direction, zero at zero. This is a ceiling for one panel with a
+  fixed baseline. No rule learned from that ceiling will be tested
+  as a forecast. Check with an independent calculation.
