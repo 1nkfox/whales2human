@@ -198,6 +198,46 @@ No reading passes G2, G3 or G4, and none reaches the 80% power that
 negative. The verdict does not change. For each reading, the
 scorer's and checker's case tables are byte-identical.
 
+## Post hoc diagnostic: how much within-tag contrast is there? (third-party review)
+
+Added after a third-party review comment on #446 by @vezmenov, who
+independently reproduced the 457 flags, the 579 retained cases and the
+per-level counts. This section is **post hoc** and descriptive. It fits no
+model and changes no gate, case or number above. The scorer prints it right
+after the primary verdict, and we recomputed every count with our own code.
+
+**Exact matching on the base predictors.** We grouped the 579 primary cases
+by tag and the exact values of the four base predictors: the last own coda
+being 1+1+3, the wearer's 1+1+3 share as a reduced fraction, the number of
+other-voice codas (before the log) and the number of those that are 1+1+3
+(equivalent to their share given the count). That gives 364 strata.
+`voices` varies in only **7 strata (19 cases)**, three on sw078a and four on
+sw106a. Both `voices` and the outcome vary in only **1 stratum (4 cases)**.
+These are sw078a file lines 1439, 1441, 1444 and 1445 (header = line 1),
+with own share 1, eight other codas and six of them 1+1+3. The two-voice
+case is 1+1+3, and so are two of the three one-voice cases. The four sw106a
+strata are all non-1+1+3 at 1, 2 and 3 voices. The other two sw078a strata
+are all 1+1+3. Exact matching is strict, but it shows that the fitted
+`voices` contrast comes almost entirely from pooling across histories that
+differ in other ways. It adds no within-tag support for the hypothesis.
+
+**Distinct labels versus concurrent calling.** `voices` counts distinct
+labels, and the codas need not overlap in time. Using half-open
+[first click, last click) intervals on the same completed other-voice codas:
+
+| Histories | Cases | Two labels overlap in time | 1+1+3 with overlap | 1+1+3 without overlap | Distinct overlapping row pairs | Most labels calling at one instant |
+| --- | --- | --- | --- | --- | --- | --- |
+| `voices` = 2 | 74 | 25 | 20/25 | 43/49 | 11 | 2 |
+| `voices` = 3 | 9 | 8 | 0/8 | 0/1 | 3 | 2 |
+
+So only 25 of the 74 two-label histories show two labels calling at once,
+and those 25 reuse 11 overlapping row pairs. No three-label history needs
+three simultaneous sources by this timing check. This does not invalidate
+the label count, which the plan defined. It does mean that `voices` mostly
+measures distinct labels in turn, not a concurrently calling audience.
+
+**The verdict is unchanged: inconclusive.** No earlier number changed.
+
 ## Correction after the first run
 
 The scorer was committed before it touched the data and run once. The
@@ -243,3 +283,11 @@ than the bout itself, such as a second social unit joining or leaving.
 These should come from at least five EC1 wearers. Freeze the same model
 and gates and require at least 200 cases with two or more voices, with
 no tag supplying more than a third of them.
+
+Following the third-party review above (@vezmenov), the next sample
+should also require **within-recording contrasts at comparable call
+counts**: cases on the same tag where `voices` differs while the number
+of other-voice codas and their 1+1+3 share are matched. Report how many
+exactly matched strata vary in `voices` and in the outcome. It should
+also report concurrent calling (overlapping intervals) separately from
+distinct labels.

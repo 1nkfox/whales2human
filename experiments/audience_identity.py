@@ -398,6 +398,79 @@ def power(cases, ys, sign, rng):
     return passes / POWER_REPS, supported
 
 
+# ---------------------------------------------------------------- post hoc diagnostic
+
+def overlaps(a, b):
+    """Half-open [first click, last click) intervals intersect."""
+    return a["start"] < b["end"] and b["start"] < a["end"]
+
+
+def max_simultaneous(codas):
+    """Most distinct labels whose [first, last) intervals share an instant."""
+    best = 0
+    for p in codas:
+        t = p["start"]
+        best = max(best, len({q["whale"] for q in codas if q["start"] <= t < q["end"]}))
+    return best
+
+
+def diagnostic(rows, cases):
+    """Post hoc (third-party review of #446, @vezmenov; not in the plan).
+    1. Group cases by tag and the exact base predictors (own_prev, own
+       1+1+3 share as a fraction, other-coda count, other 1+1+3 count) and
+       count strata where `voices` varies, and where y varies as well.
+    2. Among voices = 2 and voices = 3 histories, how many have two codas
+       of different labels overlapping on [first, last), and whether any
+       instant has three labels calling at once."""
+    tags = defaultdict(list)
+    for r in rows:
+        tags[r["tag"]].append(r)
+    tags = {t: Tag(v) for t, v in tags.items()}
+    byline = {r["line"]: r for r in rows}
+    strata, oth_of = defaultdict(list), {}
+    for c in cases:
+        x = byline[c["line"]]
+        t0 = x["start"]
+        earlier = [r for r in tags[c["tag"]].started(t0 - HIST, t0) if r is not x]
+        own = [w for w in earlier if w["focal"] == 1 and w["end"] is not None
+               and t0 - WIN <= w["end"] <= t0]
+        oth = [r for r in earlier if r["focal"] == 0 and r["end"] is not None
+               and t0 - WIN <= r["end"] <= t0]
+        assert min(len({r["whale"] for r in oth}), CAP) == c["voices"]
+        oth_of[c["line"]] = oth
+        key = (c["tag"], c["own_prev"],
+               Fraction(sum(w["ctype"] == IDENTITY for w in own), len(own)),
+               len(oth), sum(r["ctype"] == IDENTITY for r in oth))
+        strata[key].append(c)
+    var = {k: v for k, v in strata.items() if len({c["voices"] for c in v}) > 1}
+    both = {k: v for k, v in var.items() if len({c["y"] for c in v}) > 1}
+    print("\n=== Post hoc diagnostic (third-party review, @vezmenov): within-tag support "
+          "and concurrent calling ===")
+    print(f"Exact strata (tag, own_prev, own share, other codas, other 1+1+3): {len(strata)}; "
+          f"voices varies in {len(var)} strata / {sum(map(len, var.values()))} cases; "
+          f"voices and outcome both vary in {len(both)} / {sum(map(len, both.values()))}")
+    for k in sorted(var, key=lambda k: min(c["line"] for c in var[k])):
+        v = sorted(var[k], key=lambda c: c["line"])
+        print(f"  {k[0]} own_prev {k[1]} own share {k[2]} other {k[3]} (1+1+3 {k[4]}): "
+              + ", ".join(f"line {c['line']} v{c['voices']} y{c['y']}" for c in v))
+    for lev in (2, 3):
+        sub = [c for c in cases if c["voices"] == lev]
+        hit, pairs, most = [], set(), 0
+        for c in sub:
+            o = oth_of[c["line"]]
+            ps = {tuple(sorted((a["line"], b["line"]))) for i, a in enumerate(o)
+                  for b in o[i + 1:] if a["whale"] != b["whale"] and overlaps(a, b)}
+            if ps:
+                hit.append(c)
+                pairs |= ps
+            most = max(most, max_simultaneous(o))
+        rest = [c for c in sub if c not in hit]
+        print(f"voices = {lev}: {len(sub)} cases; two labels overlap in {len(hit)} "
+              f"(1+1+3 {sum(c['y'] for c in hit)}/{len(hit)}), no overlap in {len(rest)} "
+              f"(1+1+3 {sum(c['y'] for c in rest)}/{len(rest)}); distinct overlapping row "
+              f"pairs {len(pairs)}; most labels calling at one instant {most}")
+
+
 # ---------------------------------------------------------------- self-tests
 
 def self_test():
@@ -509,6 +582,12 @@ def self_test():
     assert not g["G1"] and not g["G3"] and not g["supported"]
     g = gates(cases, ys, 0, random.Random(2))
     assert g["p"] is None and not g["supported"]
+    # post hoc diagnostic: half-open overlap and simultaneous labels
+    p = make_row(40, "t", 3, ["0.5", "0.5"], "0", O, "2")                # [0, 1)
+    q = make_row(41, "t", 3, ["0.5", "0.5"], "1", O, "3")                # [1, 2): touches only
+    r3 = make_row(42, "t", 3, ["0.5", "0.5"], "0.5", O, "4")             # [0.5, 1.5)
+    assert not overlaps(p, q) and overlaps(p, r3) and overlaps(q, r3)
+    assert max_simultaneous([p, q]) == 1 and max_simultaneous([p, q, r3]) == 2
     print("self-tests passed")
 
 
@@ -604,6 +683,7 @@ def main():
     print("\n=== Primary analysis (plan step 3 as written: no time limit) ===")
     verdict, cases = report(rows, flagged, tagdate, tagclan, None)
     print(f"\nVerdict: {verdict}")
+    diagnostic(rows, cases)
     print("\n=== Sensitivity (first run's step 3: only wearer rows started in the last 120 s) ===")
     sverdict, _ = report(rows, flagged, tagdate, tagclan, 120)
     print(f"\nSensitivity verdict: {sverdict}")
