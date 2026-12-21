@@ -4229,3 +4229,29 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Shared course
+
+[Shared course](../discoveries/shared-course.md) needs Python 3.11, numpy, scipy, numba, soundfile and matplotlib. Selecting, reading and tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take a minute.
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+mkdir -p "$D"
+python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # then sav/... and wil/..., see SOURCES
+python3 scan.py screen "$D/ble705"
+python3 scan.py detect "$D/ble705"
+python3 scan.py track "$D/ble705" "$D/ble705.pkl"
+python3 heading.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+python3 figures.py days heading-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+```
+
+Expect 2,817 pair-windows on 30 station-days, common velocity +0.1654 (0.0445 to 0.2495) and a forecast gain of 0.0699 (0.0288 to 0.0942). [Every station-day](adeon/heading-days.csv).
+
+The Bahamas test takes a minute. Download the 24 files listed in [bahamas.sha256](adeon/bahamas.sha256) from the [archive](../SOURCES.md#smonaco-bahamas-workshop-recordings).
+
+```sh
+python3 -I bahamas.py "$HOME/whales2human-inputs/monaco"
+```
+
+Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, and a rank score of -0.185. No step needs a manual decision.
