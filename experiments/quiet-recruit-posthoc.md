@@ -83,3 +83,28 @@ the frozen primary or its verdict (**evidence gap**).
    `p` at index floor(10 t), zero based. This is the nominal tag clock: S19A `TsTo` is
    taken as seconds since the start of the pressure record, and no clock
    offset is checked. Count points with |p| > 500 m.
+
+## E. Section correction of `sw061b00` (post hoc, after review)
+
+Added on 2026-12-21 after an automated review of #417, **after** every
+output above had been seen. S19A `sw061b00` is a known truncated `REC`
+label (see the record correction in
+[local-turn](../theories/failed/local-turn.md) and `local_turn.py`). Its
+838 rows belong to three S01 sections, `sw061b002`, `sw061b003` and
+`sw061b004`, with breaks over 600 s between them. The frozen plan defines
+a stream as one tag and one `REC`, and nothing may cross a `REC` boundary.
+Treating the truncated label as one stream put 3,312 retained grid points
+inside the breaks. Their outcomes there came from marks in a later
+section.
+
+- Rule: before any grid is built, each S19A row labelled `sw061b00` takes
+  the single S01 `sperm-whale-dialogues.csv` `REC` with the same tag and
+  an exactly equal decimal `TsTo`. A missing or ambiguous match stops the
+  run. All 838 rows map: 74, 724 and 40.
+- This is the corrected primary for the scorer, the checker and sections
+  A–D. The raw-label run stays available as `--as-released` and is
+  reported as the earlier version.
+- Nothing else changes: no window, threshold, feature, model, gate, seed
+  or minimum-data rule. The verdict is read from the frozen gates
+  unchanged. It remains an **evidence gap**.
+- The plan file is not edited. This section records the deviation.

@@ -4,8 +4,12 @@ Descriptive only, added after the PR #417 review (checks proposed by
 @vezmenov). Section D of experiments/quiet-recruit-posthoc.md. Cannot change
 the frozen primary or its verdict (evidence gap). Needs NumPy, SciPy and the
 scorer in the same folder.
-    python -I experiments/quiet_recruit_coverage.py "$D"
+    python -I experiments/quiet_recruit_coverage.py "$D" [--as-released]
     python -I experiments/quiet_recruit_coverage.py --self-test
+D1 compares the raw-label grid with the grid split into S01 sections. D2 and
+D3 use the corrected grid (sw061b00 split into its S01 sections, now the
+scorer's default); --as-released runs them on the raw-label grid (earlier
+version).
 """
 import argparse
 import csv
@@ -107,26 +111,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root", nargs="?")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--as-released", action="store_true")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
     import numpy as np
     from scipy.io import loadmat
 
-    codas, tagdate = q.load(a.root)
-    q.flag_duplicates(codas, tagdate)
-    pts = [p for p in q.build(codas, tagdate) if p["reason"] is None and p["tag"] == TAG]
+    raw_codas, tagdate = q.load(a.root, True)
+    q.flag_duplicates(raw_codas, tagdate)
+    raw = [p for p in q.build(raw_codas, tagdate) if p["reason"] is None and p["tag"] == TAG]
+    if a.as_released:
+        codas, pts = raw_codas, raw
+    else:
+        codas, _ = q.load(a.root, False)
+        q.flag_duplicates(codas, tagdate)
+        pts = [p for p in q.build(codas, tagdate) if p["reason"] is None and p["tag"] == TAG]
+    grid = "raw-label grid (earlier version)" if a.as_released else "corrected grid"
     print(f"# Post-hoc coverage checks on {TAG} (descriptive; frozen verdict unchanged)")
-    print(f"Original grid: {len(pts)} retained points; {fmt(counts(pts))}")
+    print(f"Raw-label grid: {len(raw)} retained points; {fmt(counts(raw))}")
 
     # D1. S01 labels inside the long S19A stream
     with checked(a.root, DIALOGUES).open(encoding="utf-8-sig", newline="") as f:
         s01 = [(r["REC"], r["TsTo"]) for r in csv.DictReader(f) if r["REC"].startswith(TAG)]
-    s19 = []
-    with q.checked(a.root, q.S19A).open(encoding="utf-8-sig", newline="") as f:
-        for row, r in enumerate(csv.DictReader(f), 2):
-            if r["Tag"] == TAG and r["REC"] == LONG:
-                s19.append((row, r["Tag"], r["TsTo"]))
+    s19 = [(c.row, c.tag, c.ts) for c in raw_codas if c.tag == TAG and c.label == LONG]
     m, bad = label_map(s01, s19)
     print(f"\n## D1. S01 REC labels for the {len(s19)} S19A rows of {LONG} "
           f"(tag + exact decimal TsTo)")
@@ -138,25 +146,32 @@ def main():
         v = spans[lab]
         print(f"{lab}: S19A lines {min(v)}-{max(v)} (header = 1), {len(v)} rows, "
               f"contiguous {max(v) - min(v) + 1 == len(v)}")
-    for c in codas:
+    for c in raw_codas:
         if c.row in m:
             c.rec = m[c.row]
-    p2 = [p for p in q.build(codas, tagdate) if p["reason"] is None and p["tag"] == TAG]
+    p2 = [p for p in q.build(raw_codas, tagdate) if p["reason"] is None and p["tag"] == TAG]
+    for c in raw_codas:        # back to the S19A labels
+        c.rec = c.label
     by = Counter(p["rec"] for p in p2)
     for lab in sorted(spans):
         print(f"grid restarted at first + 30 s inside {lab}: {by.get(lab, 0)} retained")
     other = sum(v for k, v in by.items() if k not in spans)
     print(f"other {TAG} labels: {other} retained; tag total {len(p2)}; {fmt(counts(p2))}")
-    for c in codas:            # restore the S19A labels for the remaining checks
-        if c.row in m:
-            c.rec = LONG
+    sec = {lab: (min(c.start for c in raw_codas if c.row in v),
+                 max(c.start for c in raw_codas if c.row in v))
+           for lab, v in ((lab, set(v)) for lab, v in spans.items())}
+    gap = [p for p in raw if p["rec"] == LONG
+           and not any(lo <= p["t"] <= hi for lo, hi in sec.values())]
+    print(f"raw-label points between S01 sections: {len(gap)} "
+          f"(y=0 {sum(p['y'] == 0 for p in gap)}, y=1 {sum(p['y'] == 1 for p in gap)})")
+    print(f"\nD2 and D3 below use the {grid}: {len(pts)} points; {fmt(counts(pts))}")
 
     # D2. Recent annotation activity on the original grid
     starts = defaultdict(list)
     for c in codas:
         starts[c.tag, c.rec].append(c.start)
     far = sum(far_from_both(p, starts[p["tag"], p["rec"]]) for p in pts)
-    print(f"\n## D2. Recent annotation activity (original grid)")
+    print(f"\n## D2. Recent annotation activity ({grid})")
     print(f"points more than 30 s from both adjacent annotated starts: {far}/{len(pts)}")
     for w in WINDOWS:
         k = [p for p in pts if recent_start(p, starts[p["tag"], p["rec"]], w)]
@@ -172,7 +187,7 @@ def main():
         sys.exit("grid runs past the pressure record")
     deep = [p for p in pts if abs(depth_at(pr, p["t"])) > DEEP]
     shallow = [p for p in pts if abs(depth_at(pr, p["t"])) <= DEEP]
-    print(f"\n## D3. Depth at t (|p| > {DEEP:.0f} m, p[floor(10 t)], nominal tag clock)")
+    print(f"\n## D3. Depth at t (|p| > {DEEP:.0f} m, p[floor(10 t)], nominal tag clock, {grid})")
     print(f"deep points: {len(deep)}/{len(pts)}; {fmt(counts(deep))}")
     print(f"points at or above {DEEP:.0f} m: {len(shallow)}; {fmt(counts(shallow))}")
 

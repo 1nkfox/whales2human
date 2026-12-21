@@ -2,7 +2,10 @@
 
 Implements experiments/quiet-recruit-posthoc.md. Exploratory; cannot change
 the frozen verdict. Needs NumPy and the scorer in the same folder.
-    python -I experiments/quiet_recruit_posthoc.py "$D" [--rotations 1000]
+    python -I experiments/quiet_recruit_posthoc.py "$D" [--rotations 1000] [--as-released]
+By default the S19A label sw061b00 is split into its S01 sections first (post
+hoc correction, see quiet_recruit.py); --as-released keeps the raw label
+(earlier version).
 """
 import argparse
 import csv
@@ -73,8 +76,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--rotations", type=int, default=1000)
+    ap.add_argument("--as-released", action="store_true")
     a = ap.parse_args()
-    codas, tagdate = q.load(a.root)
+    codas, tagdate = q.load(a.root, a.as_released)
     q.flag_duplicates(codas, tagdate)
     pts = [p for p in q.build(codas, tagdate) if p["reason"] is None and p["date"] == DATE]
     pts.sort(key=lambda p: (p["tag"], p["rec"], p["k"]))
@@ -95,8 +99,10 @@ def main():
     long_ = sorted(f"{t}/{r}" for (t, r), v in spans.items() if max(v) - min(v) > 600)
     print(f"REC labels on all tags: {len(spans)}; spanning more than 600 s: {long_}")
     allkept = [p for p in q.build(codas, tagdate) if p["reason"] is None]
-    print(f"share of all retained points (every date) in stream sw061b00: "
-          f"{sum(p['rec'] == 'sw061b00' for p in allkept)}/{len(allkept)}")
+    from_long = {c.rec for c in codas if c.label == "sw061b00"}
+    print(f"share of all retained points (every date) in S19A label sw061b00 "
+          f"(streams {sorted(from_long)}): "
+          f"{sum(p['rec'] in from_long for p in allkept)}/{len(allkept)}")
 
     # A. leave-one-REC-out
     b0 = file_scores(pts, None)

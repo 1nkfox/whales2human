@@ -4,10 +4,17 @@ Written from the plan alone, without importing the scorer. Pure standard
 library: own CSV handling, interval logic and ridge-logistic Newton solver.
 Rotation null and bootstrap are not repeated here.
 
-Usage: python3 -I experiments/quiet_recruit_check.py DATA_DIR [--dump FILE]
+Usage: python3 -I experiments/quiet_recruit_check.py DATA_DIR [--dump FILE] [--as-released]
+
+Post hoc correction (PR #417 review), written here from the rule text and not
+copied from the scorer: every S19A row whose REC is the truncated label
+sw061b00 takes the one S01 sperm-whale-dialogues.csv REC on the same tag
+whose TsTo is the same decimal number. No match or several matches stop the
+run. --as-released skips this step (the earlier, first-scored version).
 """
 
 import csv
+import decimal
 import hashlib
 import math
 import os
@@ -16,6 +23,9 @@ from collections import Counter, defaultdict
 
 S19A = os.path.join("S19A", "dswp-2014-2016-retagged-maor-2025.csv")
 S01 = os.path.join("S01", "DominicaCodas.csv")
+DIALOGUES = os.path.join("S01", "sperm-whale-dialogues.csv")
+DIALOGUES_SHA = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+BROKEN_REC = "sw061b00"
 SHA = {
     S19A: "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856",
     S01: "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45",
@@ -69,7 +79,39 @@ def read_rows(path):
 
 class Row:
     __slots__ = ("idx", "tag", "rec", "start", "nclicks", "gaps", "end",
-                 "focal", "code", "dup")
+                 "focal", "code", "dup", "ts")
+
+
+def split_broken_rec(rows, dialogue_rows):
+    """dialogue_rows: (REC, TsTo string) pairs from S01. Relabel each row of
+    BROKEN_REC in place with the only dialogue REC that belongs to the same
+    tag and has an equal decimal TsTo. Returns {new REC: row count}."""
+    index = {}
+    for rec, ts in dialogue_rows:
+        try:
+            key = decimal.Decimal(ts.strip())
+        except decimal.InvalidOperation:
+            continue
+        index.setdefault(key, set()).add(rec)
+    out = Counter()
+    for x in rows:
+        if x.rec != BROKEN_REC:
+            continue
+        cands = [r for r in index.get(decimal.Decimal(x.ts.strip()), ())
+                 if r.startswith(x.tag)]
+        if len(cands) != 1:
+            sys.exit("row %d (%s %s): %d S01 candidates" % (x.idx, x.tag, x.ts, len(cands)))
+        x.rec = cands[0]
+        out[x.rec] += 1
+    return dict(out)
+
+
+def restore_from_s01(data_dir, rows):
+    path = os.path.join(data_dir, DIALOGUES)
+    if sha256(path) != DIALOGUES_SHA:
+        sys.exit("SHA-256 mismatch for %s" % DIALOGUES)
+    pairs = [(r["REC"].strip(), r["TsTo"]) for r in read_rows(path)]
+    return split_broken_rec(rows, pairs)
 
 
 def load(data_dir):
@@ -88,7 +130,8 @@ def load(data_dir):
         x.idx = i
         x.tag = (r.get("Tag") or "").strip()
         x.rec = (r.get("REC") or "").strip()
-        x.start = num(r.get("TsTo"))
+        x.ts = r.get("TsTo") or ""
+        x.start = num(x.ts)
         nc = num(r.get("nClicks"))
         x.nclicks = nc
         gaps = []
@@ -353,9 +396,20 @@ def main(argv):
         i = args.index("--dump")
         dump = args[i + 1]
         del args[i:i + 2]
+    as_released = "--as-released" in args
+    if as_released:
+        args.remove("--as-released")
+    if args == ["--self-test"]:
+        return self_test()
     if len(args) != 1:
         sys.exit(__doc__)
     rows, tag_date = load(args[0])
+    if as_released:
+        print("REC labels as released (earlier version)")
+    else:
+        moved = restore_from_s01(args[0], rows)
+        print("sw061b00 split by S01 sections: " +
+              ", ".join("%s=%d" % kv for kv in sorted(moved.items())))
     flag_duplicates(rows, tag_date)
     points = build_grid(rows, tag_date)
 
@@ -433,6 +487,27 @@ def main(argv):
                             "" if fe is None else fe["old"]] +
                            (["", "", "", ""] if fe is None else [repr(v) for v in fe["x"]]))
         print("dump written: %d points" % len(points))
+
+
+def self_test():
+    def row(i, tag, rec, ts, focal="0.0"):
+        x = Row()
+        x.idx, x.tag, x.rec, x.ts, x.start = i, tag, rec, ts, float(ts)
+        x.nclicks, x.gaps, x.focal, x.code, x.dup = 5.0, [0.2] * 4, focal, "", False
+        x.end = x.start + 0.8
+        return x
+    pairs = [("sw061b002", "50.0"), ("sw061b002", "80.125"), ("sw061b003", "1000"),
+             ("sw061b003", "1040.5"), ("sw070a002", "50.0")]
+    rs = [row(0, "sw061b", BROKEN_REC, "50"), row(1, "sw061b", BROKEN_REC, "80.1250"),
+          row(2, "sw061b", BROKEN_REC, "1000.0", "1.0"), row(3, "sw061b", BROKEN_REC, "1040.50"),
+          row(4, "sw061b", "sw061b001_7", "50.0")]
+    before = build_grid(rs, {"sw061b": "d"})
+    assert any(p["reason"] == "" and p["y"] == 0 and 81 < p["t"] < 999 for p in before)
+    assert split_broken_rec(rs, pairs) == {"sw061b002": 2, "sw061b003": 2}
+    assert [x.rec for x in rs] == ["sw061b002"] * 2 + ["sw061b003"] * 2 + ["sw061b001_7"]
+    after = build_grid(rs, {"sw061b": "d"})
+    assert not any(80.125 < p["t"] < 1000 for p in after)
+    print("checker self-test passed")
 
 
 if __name__ == "__main__":
