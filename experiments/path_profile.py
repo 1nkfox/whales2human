@@ -119,6 +119,22 @@ def views(f, times, sensors, step):
     return np.stack(signals).reshape(len(sensors), 2, 4, 2, -1), clipped
 
 
+def marked_return(table, t, a, b):
+    if t > 270*buoy.RATE-2500*buoy.MS:
+        return "edge", 0
+    m = sorted(v.t-u.t for u, v in zip(b, b[1:]))[1]
+    for s, options in table.items():
+        if t < s <= t+2*buoy.RATE:
+            fits = [p for p in options if max(abs(p.x-b[-1].x), abs(p.y-b[-1].y)) <= buoy.TOL]
+            if not fits:
+                continue
+            if (len(fits) != 1 or s-t <= 250*buoy.MS or
+                    min(v-u for u, v in zip(a[-1].times(), fits[0].times())) <= 0):
+                return "unverified", s-t
+            return ("break" if 10*abs(s-t-m) > m else "regular"), s-t
+    return "missing", 0
+
+
 def buoy_check(root, details):
     hashes = tags.manifest("close-lead.sha256")
     for f in (buoy.WAV, *buoy.TASKS):
@@ -143,7 +159,7 @@ def buoy_check(root, details):
             print(task, "boxes, multiple, distinct peaks", len(boxes),
                   sum(len(v) > 1 for v in hits), len(marked[-1]))
         bounds = [v*ms for v in buoy.LIMITS[0]]
-        count, used = Counter(), set()
+        count, used, history = Counter(), set(), set()
         table = buoy.triples([sorted(marked[0]), *channels[1:3]], bounds)
         paths = buoy.histories(table, 4, count)
         print("buoy peaks BCDA", list(map(len, channels)), "four-click histories", len(paths))
@@ -168,8 +184,16 @@ def buoy_check(root, details):
             r = assign(data)
             count.update(pairs=1, also_task2=int(check), fourth=int(fourth),
                          profile=r["profile"], level=r["level"], combined=r["combined"])
+            fresh = history.isdisjoint(times[0])
+            if fresh:
+                history.update(times[0])
+                count.update(fresh=1, fresh_profile=r["profile"], fresh_level=r["level"])
+            outcome, gap = marked_return(table, t, a, b)
+            count[("flag " if r["flag"] else "no flag ")+outcome] += 1
             if details:
-                print("buoy", times, "task2", check, "fourth offsets", da, db, "clip", clip, r)
+                r.update(ticks=times, task2=check, fourth_offsets=[da, db], clipped=clip,
+                         fresh=fresh, outcome=outcome, gap=gap)
+                print("buoy", json.dumps(r, separators=(",", ":")))
         print("buoy check", dict(count))
 
 

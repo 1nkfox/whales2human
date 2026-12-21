@@ -142,3 +142,18 @@ near-full-scale window in every pair. No change to scoring or cutoffs.
   into Dec 19 22:10 and #70's ±5 s search. Require full search coverage,
   one alignment per history at the last mark with all four box centers
   agreeing within 4 ms, and disjoint marks. A screen only.
+
+## After observing the development buoy matches
+
+At [d84d238](https://github.com/Waland2/whales2human/commit/d84d23814c1d2480cd7eb5d3027ed4393c9287c5)
+the marked WAV gave 12/13 vs 11/13 by level. This is one stretch.
+Five pairs have disjoint eight-click histories (5 vs 4). Two flags,
+one near the edge. The original buoy check stopped at classification.
+Also list breaks on these marked histories as a descriptive check.
+Some later clicks are already in the histories. No withheld inference.
+Require 2.5 s left in the analyzed 270 seconds. Use the first
+delay-compatible marked return within 2 s, with #87's ±4 ms on both
+delays, unique at that time and the same order and break rules as on
+the bottom. Do not pool, impute a missing return or apply a bottom
+noise calibration to buoys. Publish the disjoint check and verify
+profile decisions from the WAV separately.

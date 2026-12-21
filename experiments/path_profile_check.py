@@ -98,6 +98,14 @@ def main(root, log):
         return
     files, pairs, errors = [defaultdict(list) for _ in range(3)]
     for line in log.read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("buoy {"):
+            r = json.loads(line[5:])
+            wav = root/"2023-12-19--22-10-13--fully_annotated_clip.wav"
+            with sf.SoundFile(wav) as f:
+                x = np.array([[extract(f, t, ch+1) for t in r["ticks"][ch]]
+                              for ch in range(2)]).reshape(2, 2, 4, -1)
+            assert identify(x) == (r["profile"], r["level"], r["combined"])
+            print("buoy", r["ticks"][0][-1], identify(x))
         if line.startswith("trial "):
             r = json.loads(line[6:])
             files[r["file"]].append(r)
