@@ -128,3 +128,67 @@ distinguish the rules.
 The Pacific comparison extends the reconstruction result. It leaves
 the source of the rhythm unresolved. A blind boundary annotation
 including disagreements and calls without long gaps would be informative.
+
+## Does ordering alone guarantee the cut?
+
+It does for only 35 of the 117 smooth cuts and 52 of the 117 largest
+drops. Yet moderate distortions preserve **all 117**. This exploratory
+diagnostic followed the Pacific comparison. Selection and the W01
+threshold stay fixed. Only the scale used to compare cuts changes.
+
+Each cell counts unique correct cuts for **drop / smooth**. Rank assigns
+consecutive integers to distinct values of gap eight and the suffix.
+Negative reciprocal preserves order and measures changes of click rate
+in magnitude. Log comparisons use exact ratios.
+
+| Scale | Dominica 70 | Later 16 | Pacific 31 |
+|---|---:|---:|---:|
+| Gap duration | 70 / 70 | 16 / 16 | 31 / 31 |
+| Log duration | 69 / 69 | 16 / 16 | 31 / 31 |
+| Negative reciprocal | 68 / 69 | 15 / 14 | 31 / 30 |
+| Rank | 68 / 64 | 14 / 14 | 31 / 27 |
+| Every strictly increasing scale | 22 / 15 | 5 / 2 | 25 / 18 |
+
+On S01 CSV line 3219, 16 April 2014, log drop picks rotation 9
+and log smooth picks 10, counting from zero. The untransformed rules
+both pick zero. On S02 line 20437, 11 October 2007, negative reciprocal
+changes the smooth choice to 9 while drop stays at zero. No drop
+or smooth rule has a guaranteed win on every scale on any of the
+three panels, even after removing one date.
+
+For a cut between a and b and predecessor p (gap eight), maximize a−b
+or |a−b|−|p−b|. Split each score into contributions at every threshold
+between distinct levels. The score on the binary values above each
+threshold is multiplied by the positive spacing between levels on the
+chosen scale. At each threshold splitting the suffix, the circle has
+both binary transitions. Drop prefers 1 to 0. Smooth prefers 1 to 0
+when p is low and 0 to 1 when p is high. Thresholds outside the suffix
+give no contrast. A competitor winning at any threshold can win overall
+by stretching that spacing alone.
+
+Thus a universally unique drop requires and suffices to have a unique
+maximum-to-minimum edge at the recorded cut. Smooth also requires p at
+or below the minimum, or the opposite edge with p at or above the
+maximum. With p strictly inside the range no single edge can change
+direction. All 117 cases have p below the suffix maximum by selection.
+Of 52 cuts meeting the drop condition, only 35 satisfy the extra test.
+
+How far from linear must a scale be to admit another cut?
+For each rival sum the positive contributions to the original winning
+margin as P and the magnitudes of the negative contributions as N.
+If adjacent slopes on the original durations range from 1 to K, the
+smallest possible margin is P−KN. Stretch exactly the adverse steps
+by K. A tie first becomes possible at P/N (infinity when N is zero).
+The minimum across rivals and calls for each panel is:
+
+| Rule | Dominica | Later | Pacific |
+|---|---:|---:|---:|
+| Drop | 190441/77040 | 42309/13132 | 55/6 |
+| Smooth | 77750/27703 | 1105469/281036 | 11/4 |
+
+A twofold ratio of steepest to shallowest slope cannot create even
+one tie. This illustrative limit has no physiological calibration.
+Outside the universal subset counterexamples may require different
+scales for different calls. Independent full path sums over binary
+thresholds agreed with the edge calculation. All scores use complete
+suffixes and the same 27 dates. No further encounter was added.
