@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import fmean
 
 import numpy as np
+from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, lfilter
 import soundfile as sf
 import xlrd
@@ -81,6 +82,34 @@ def check_interior(f, anchor, gap):
           "movement to stronger peak (ms)", np.array(movement)/50)
 
 
+def check_state(f, marks, file):
+    """Rebuild B's activity and signal quality with data only through decision time."""
+    t = marks[0, -1]
+    origin = (300 if file == "2023-12-19--22-00-00.flac" else 0)*50000
+    start = max(origin, min(t-162000, np.min(marks)-61000))
+    f.seek(4*start)
+    x = f.read(4*(t+12500-start), dtype="float32")[:, :3]
+    b, a = butter(4, [4000, 20000], fs=200000, btype="band")
+    weak = False
+    for ch, row in enumerate(marks):
+        y = lfilter(b, a, x[:, ch])[::4]
+        rms = np.sqrt(np.convolve(y*y, np.ones(25)/25, "same"))
+
+        def ratio(i):
+            begin = (i-50013)//5000*5000-start
+            return rms[i-start]/np.median(rms[begin:begin+50000])
+
+        for j in row:
+            assert ratio(j) >= 2.8
+            assert np.argmax(rms[j-start-1250:j-start+1251]) == 1250
+        weak |= ratio(row[-1]) < 5
+        if ch == 0:
+            loc = np.flatnonzero(maximum_filter1d(rms, 2501) == rms)+start
+            past = loc[(loc >= max(t-100000, origin+55000)) & (loc < t)]
+            busy = sum(ratio(i) >= 2.8 for i in past) >= 6
+    return int(busy), int(weak)
+
+
 def check_row(f, r):
     marks = np.array(r["ticks"])
     assert np.diff(np.sort(marks), axis=1).min() >= 1200
@@ -102,7 +131,9 @@ def check_row(f, r):
     gaps = np.diff(marks[0, 4:])
     m = sorted(gaps)[1]
     assert m == r["m"]
-    base = (1 + int(r["busy"]) + int(r["weak"]) + int(20*max(abs(gaps-m)) > m))/10
+    busy, weak = check_state(f, marks, r["file"])
+    assert (busy, weak) == (r["busy"], r["weak"])
+    base = (1+busy+weak+int(20*max(abs(gaps-m)) > m))/10
     assert abs(base-r["base"]) < 1e-10
     if "follow" not in r:
         assert r["status"] == "missing"

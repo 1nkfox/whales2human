@@ -199,3 +199,8 @@ ms) and ≥12 ms difference between the trains' final delays across
 those sensors. Compare disjoint windows centered 10 s earlier and
 later with identical coverage. Require room for all three searches.
 Failure to match cannot show absence.
+
+The two files have 48 pairs, none yet corroborated by two extra
+sensors. Also count whether the same unusual-click alarm repeats on
+A2 and A3. This is a diagnostic of receiver dependence after the
+first two development files. Never use agreement to change a score.

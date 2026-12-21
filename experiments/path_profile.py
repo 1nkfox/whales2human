@@ -314,6 +314,7 @@ def issue(channels, f, count):
                  one=len(choices) == 1, fresh=fresh, strict=strict_delays(a, b),
                  ordered=all(i < j for i, j in zip(a[-1].times, b[-1].times)),
                  isolated=separated(times, MS, 54),
+                 repeat=[unusual(z[0, :, 0, 1:]) for z in data[1:]],
                  past=max(times[1][i] for i in (0, 1, 2, 4, 5, 6))+24*MS <= s,
                  **assign(data),
                  status="missing", gap=0, hidden=False)
@@ -415,6 +416,8 @@ def report(rows):
         print(d, "paths", len(ids), "unverified flagged",
               sum(r["flag"] for r in day if r["status"] != "ok"))
         a.append(scores(day))
+        print("A1 flags repeated on 0,1,2 other receivers",
+              np.bincount([sum(r["repeat"]) for r in day if r["flag"]], minlength=3))
         verified = [r for r in day if r["status"] == "ok"]
         actual = np.zeros(2)
         if verified:
