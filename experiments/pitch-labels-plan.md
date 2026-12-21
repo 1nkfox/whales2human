@@ -89,3 +89,21 @@ diagnostic. Also count any windows crossing the W02 buffers in
 zero) per pair and rhythm, applied jointly to both readings in time
 order. Report coefficient signs. These checks leave the decision
 rule unchanged.
+
+## After scoring · stress tests only
+
+[First implementation](https://github.com/Waland2/whales2human/commit/f6a35999)
+gave 172 shared cases, −3.470199 and −10.804921 deg². Both fail.
+All planned single flips still lost. There are 17 disagreements, one
+above the enumeration limit. Keep that result and additionally check
+all 131,072 resolutions now that the cost is known. Count positive
+scores, the range and best number of winning dates. These are bounds
+conditional on the other 155 labels, never prospective forecasts.
+
+The hand score reverses even when only training coverage changes.
+To locate leverage, drop each of the 34 hand-only rows in turn from
+training on the full hand sample, leaving the common test cases fixed.
+Also restore each alone to common training. Check why two date deletions
+give extreme losses, including bounded predictions. Show how many
+hand-only calls have a '?' automatic category. No new eligibility
+rules or predictions.
