@@ -230,7 +230,7 @@ def extra_annotations(root):
     """Only deployment-level wearer grouping on the seven original dates."""
     wearers = defaultdict(set)
     calls, rec = [], {}
-    path = checked(root, "S13A/dswp-2014-2016-retagged-maor-2025.csv")
+    path = checked(root, "retag.csv")
     with path.open(newline="", encoding="utf-8-sig") as stream:
         for row, r in enumerate(csv.DictReader(stream), 2):
             tag = r["Tag"].removeprefix("sw")

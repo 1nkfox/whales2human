@@ -130,7 +130,7 @@ case each. The slow coefficient became positive in six of seven fits,
 but was negative when March 2 was left out. The sign is sensitive to
 which earlier movements are included. The gain still falls short of 1°.
 
-The [Assayag et al. table (S13A)](../../SOURCES.md#s13a-retagged-dialogues)
+The [Assayag et al. table (S19A)](../../SOURCES.md#s19a-retagged-deployment)
 also gives the same wearer ID for March 19 and 26. Holding out those dates
 together and each other wearer separately on the original 310 cases
 gave 7.064° from history versus 7.322° with tempo, weighting dates equally.
@@ -139,13 +139,13 @@ gave 7.064° from history versus 7.322° with tempo, weighting dates equally.
 
 **Inconclusive.** We froze the [implementation](https://github.com/KarimovDev/whales2human/commit/b597f7285aed5a9840276738dd3180953b6a8c37)
 and fit the original models on all 310 forecasts. On 12 April 2016,
-[S13A](../../SOURCES.md#s13a-retagged-dialogues) supplied 134 series
+[S19A](../../SOURCES.md#s19a-retagged-deployment) supplied 134 series
 (659 marks) and [S06](../../SOURCES.md#s06-depth-and-posture) supplied
 the sw103a sensor trace. Set aside 47 wearer series and 38 short incoming
 series. Among 49 remaining, 15 had competing marks and 13 overlapped
 an earlier forecast. None failed the gap or coverage checks.
 
-All **21** scored openings were slow. The only fast candidate, S13A
+All **21** scored openings were slow. The only fast candidate, S19A
 row 3115, reached click five 9.812911 s after row 3113. We kept the
 ten-second lockout. Even including that case would miss the planned
 minimum of three per tempo. The label check required a non-focal mark

@@ -51,7 +51,8 @@ deployment is separate from our training data but already used by others.
 2. **Transfer the original models.** Fit the unchanged [plan](turn-plan.md)
    on all 310 S01 forecasts. Freeze the implementation before scoring the
    [Assayag et al. table](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
-   (S13A, sw103a only for new calls) with S06 v2 on 12 April 2016.
+   ([S19A](../SOURCES.md#s19a-retagged-deployment), sw103a only for new calls)
+   with S06 v2 on 12 April 2016.
    Require role >1, Focal 0 and IDN 0 for incoming calls. Use all marks
    for conflict screening. Same prediction time, coverage, activity
    counts, exclusions and ten-second turn as before. No F04 dates.
