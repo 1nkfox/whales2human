@@ -162,3 +162,16 @@ first two gaps, preserving duration. Second, compare gating by sex
 with updating everyone under the same factor-of-two pace restriction.
 Check the influence of the four March forecasts and of dropping all
 the stage disagreements. These are diagnostics chosen after scoring.
+
+## Audit log
+
+[Timing search](https://github.com/Waland2/whales2human/commit/a658f2de585c8f8fe74cffadd898d7a059d5a924)
+gave 13/18 early and 0/37 later against 6 and 0 in reverse.
+Within a factor of two the sex rule gave 48.598606 ms, everyone
+47.530364. The sole mixed pair in March prompted a single-decision
+deletion check. The two unconnected anonymous groups prompted an
+optional archive-wide search for exact shared audio. Also verify
+aggregate errors with rational arithmetic, and use exact sample
+window endpoints for the peak check (no flags changed). These checks
+leave the original 55 cases and all predictions intact. See the
+[report](../theories/failed/sex-turn.md) for the limits on interpretation.

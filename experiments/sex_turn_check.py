@@ -38,7 +38,11 @@ def records(folder, years):
 
 def links(folder, years):
     groups = defaultdict(dict)
-    with (folder / "borrow-links.csv").open() as f:
+    index = folder / "borrow-links.csv"
+    if hashlib.sha256(index.read_bytes()).hexdigest() != (
+            "75e311fa035b751639f2c059e75b8bceae54cd90f30a138d79abc33cc378a466"):
+        raise ValueError("Check the #486 index revision")
+    with index.open() as f:
         for r in csv.DictReader(f):
             key = int(r["key"])
             if r["clip"] and (key in (1, 4, 10, 11) or (2010 in years and key in (2, 3, 9))):
@@ -71,6 +75,42 @@ def align(clips, unit, rate):
     return {i: Fraction(t*1000, rate) for i, t in start.items()}
 
 
+def archive(folder, groups, scored):
+    """Look for a missing or differently grouped view touching a scored fragment."""
+    audio, starts = {}, defaultdict(list)
+    digest = hashlib.sha256()
+    for i in range(1, 1502):
+        path = folder / "S07" / f"{i}.wav"
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+        with wave.open(str(path)) as f:
+            rate, size = f.getframerate(), f.getnchannels()*f.getsampwidth()
+            x = f.readframes(f.getnframes())
+        audio[i] = rate, size, x
+        # A 10 ms overlap includes a point on the other file's 5 ms grid.
+        for p in range(0, (rate//200)*size, size):
+            key = x[p:p+8*size]
+            if len(set(key)) >= 4:  # ignore flat padding
+                starts[rate, size, key].append((i, p))
+    assert digest.hexdigest() == "69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea"
+    label = {clip: g for g in scored for clip in groups[g].values()}
+    edges = defaultdict(set)
+    for i, (rate, size, x) in audio.items():
+        for t in range(0, len(x)-8*size+1, (rate//200)*size):
+            for j, p in starts.get((rate, size, x[t:t+8*size]), ()):
+                offset = t-p
+                if i == j or offset < 0:
+                    continue
+                y = audio[j][2]
+                n = min(len(y), len(x)-offset)
+                if n >= rate//100*size and x[offset:offset+n] == y[:n] and len(set(y[:n])) >= 16:
+                    edges[i].add(j)
+                    edges[j].add(i)
+                    assert label.get(i) == label.get(j), (i, j)
+    print("Scored groups without an outside match", len(scored))
+    for a, b in [(577, 678), (634, 636)]:
+        print("Shared neighbors", a, b, sorted(edges[a] & edges[b]))
+
+
 def peaks(raw, channels, rate, gaps):
     x = array("h", raw)
     if sys.byteorder != "little":
@@ -80,9 +120,10 @@ def peaks(raw, channels, rate, gaps):
     for t in itertools.accumulate(gaps[:2], initial=500):
         heights = []
         for shift in range(-150, 151, 15):
-            c = (t+shift)*rate/1000
+            c = Fraction((t+shift)*rate, 1000)
+            radius = Fraction(rate, 500)
             heights.append(max(abs(x[m]-x[m-1])
-                               for m in range(math.ceil(c-rate/500), math.floor(c+rate/500)+1)))
+                               for m in range(math.ceil(c-radius), math.floor(c+radius)+1)))
         out.append([sum(y < h for y in heights) >= 19 and
                     h > 3*statistics.median(heights[:k]+heights[k+1:])
                     for k, h in enumerate(heights)])
@@ -125,7 +166,7 @@ def rebuild(folder, years, groups):
     eligible = {i for i in ids if ids[i] in roster}
     bad = {i for i in eligible for j in eligible
            if ids[i] != ids[j] and dates[i] == dates[j] and len(gaps[i]) == len(gaps[j]) >= 3
-           and max(map(lambda x, y: abs(x-y), gaps[i], gaps[j])) <= 2}
+           and all(abs(x-y) <= 2 for x, y in zip(gaps[i], gaps[j]))}
     eligible -= bad
     cases, support, spans, digests, possible = {}, {}, Counter(), {}, {}
     for group, mapping in groups.items():
@@ -175,7 +216,7 @@ def rebuild(folder, years, groups):
             d = first * (ratio-1)/(2*ratio+2)
             forecasts = (first, first+d*same, first+d, first+d*(not same),
                          first+d*stage, base, max(0, base+d*same))
-            cases[a, b] = (group, dates[b], target, forecasts)
+            cases[a, b] = (group, dates[b], target, forecasts, ids[a], ids[b], begin[b]-clicks[a][2])
             marks = peaks(raw[a], channels, rate, gaps[a])+peaks(raw[b], channels, rate, gaps[b])
             support[a, b] = list(zip(*marks))
             possible[a, b] = rescue(raw, rate, channels, a, b, gaps)
@@ -192,12 +233,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--all", action="store_true")
+    p.add_argument("--archive", action="store_true", help="audit all 1,501 S07 files")
     p.add_argument("--list", action="store_true", help="print required WAV numbers and exit")
     args = p.parse_args()
     years = [2005, 2010] if args.all else [2005]
     groups = links(args.folder, years)
     if args.list:
-        print(*sorted(c for m in groups.values() for c in m.values()), sep="\n")
+        clips = sorted(c for m in groups.values() for c in m.values())
+        print(*(range(1, 1502) if args.archive else clips), sep="\n")
         return
     if not __debug__:
         raise RuntimeError("Run without -O so checks are enabled")
@@ -210,12 +253,20 @@ def main():
     assert len(cases) == len(rows)
     for t in rows:
         key = t.a.key, t.b.key
-        group, date, y, preds = cases[key]
+        group, date, y, preds, a, b, lead = cases[key]
+        assert (t.a.whale, t.b.whale) == (a, b) and abs(lead*1_000_000 - t.lead) <= 1
         assert t.group == group and str(date) == t.b.day and y*1_000_000 == t.b.gaps[1]
         assert max(abs(x - f/1e6) for x, f in zip(preds, t.forecasts())) < 1e-8
         print(date, group, *key, "".join(str(int(v)) for v in tests[key][10]),
               "any shift, reversed", *possible[key])
     print("verified", len(cases), "forecasts")
+    losses = defaultdict(list)
+    for _, day, y, preds, *_ in cases.values():
+        losses[day].append([abs(f-y) for f in preds])
+    by_day = [list(map(statistics.mean, zip(*v))) for v in losses.values()]
+    means = [statistics.mean(col) for col in zip(*by_day)]
+    assert all(abs(x-y) < 1e-8 for x, y in zip(means, primary.scores(rows)))
+    print("workbook MAE", *(f"{float(x):.6f}" for x in means))
     for day in sorted({t.b.day for t in rows}):
         sample = [t for t in rows if t.b.day == day]
         grids = [tests[t.a.key, t.b.key] for t in sample]
@@ -226,6 +277,8 @@ def main():
             print(day, n, "marks", len(good), "/", len(sample), "shifted", shifted, "/", 20*len(sample))
     for n in (5, 6):
         primary.report(f"supported {n}", [t for t in rows if all(tests[t.a.key, t.b.key][10][:n])])
+    if args.archive:
+        archive(args.folder, groups, {t.group for t in rows})
 
 
 if __name__ == "__main__":

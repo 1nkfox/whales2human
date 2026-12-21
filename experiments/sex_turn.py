@@ -169,7 +169,7 @@ def numbers(seq):
 
 
 def report(label, rows):
-    print(label, len(rows), sum(t.same for t in rows), numbers(scores(rows)))
+    print(label, len(rows), sum(t.same for t in rows), numbers(scores(rows)) or "unavailable")
 
 
 def challenges(rows):
@@ -177,11 +177,15 @@ def challenges(rows):
         return
     report("earlier than B1", [t for t in rows if t.lead >= 100*MS])
     report("clear B3", [t for t in rows if not t.clash])
-    report("sex != stage", [t for t in rows if "6058" in (t.a.whale, t.b.whale)])
-    report("sex == stage", [t for t in rows if "6058" not in (t.a.whale, t.b.whale)])
-    report("omit March 2010", [t for t in rows if t.b.day != "2010-03-04"])
+    if any(t.b.day.startswith("2010") for t in rows):
+        # Canopener is the only younger female, so these pairs separate the two rules.
+        report("sex != stage", [t for t in rows if "6058" in (t.a.whale, t.b.whale)])
+        report("sex == stage", [t for t in rows if "6058" not in (t.a.whale, t.b.whale)])
+        report("omit March 2010", [t for t in rows if t.b.day != "2010-03-04"])
+        report("omit 1609 -> 1681", [t for t in rows if (t.a.key, t.b.key) != (1609, 1681)])
     print("history fallback", sum(t.used < 5 for t in rows))
     for field, ids in [("day", lambda t: {t.b.day}), ("group", lambda t: {t.group}),
+                       ("decision", lambda t: {t.b.key}),
                        ("whale", lambda t: {t.a.whale, t.b.whale})]:
         drop = []
         for key in sorted(set.union(*(ids(t) for t in rows))):
@@ -203,20 +207,20 @@ def challenges(rows):
     best = min((sum(v*abs(x-m*y)/MS for v, x, y in zip(w, residuals, slope)), m)
                for m in points)
     print("oracle error, multiplier, saving", numbers([*best, r-best[0]]))
-    print("equal-case repeat, sex, all", numbers(fmean(c) for c in
-          list(zip(*(t.errors() for t in rows)))[:3]))
+    columns = list(zip(*(t.errors() for t in rows)))
+    print("equal-case repeat, sex, all", numbers(fmean(c) for c in columns[:3]))
 
     # Secondary pace control. A filter can remove breakpoints but adds none.
     ratios = [max(t.a.gaps[0], t.b.gaps[0])/min(t.a.gaps[0], t.b.gaps[0]) for t in rows]
 
-    def filtered(limit, m):
+    def filtered(limit, m, deltas=slope):
         return sum(v*abs(x - (m*y if z <= limit else 0))/MS
-                   for v, x, y, z in zip(w, residuals, slope, ratios))
+                   for v, x, y, z in zip(w, residuals, deltas, ratios))
 
     print("factor two n same, loss", sum(t.same and z <= 2 for t, z in zip(rows, ratios)),
           numbers([filtered(2, 1)]))
-    print("factor two everyone", numbers([sum(v*abs(x - (t.b.gaps[0]*c/2 if z <= 2 else 0))/MS
-          for v, x, t, c, z in zip(w, residuals, rows, changes, ratios))]))
+    everyone = [t.b.gaps[0]*t.change/2 for t in rows]
+    print("factor two everyone", numbers([filtered(2, 1, everyone)]))
     low = min(filtered(z, m) for z in set(ratios) | {1} for m in points)
     print("oracle ratio + multiplier error, saving", numbers([low, r-low]))
 
@@ -243,6 +247,10 @@ def main():
     p.add_argument("--details", action="store_true")
     args = p.parse_args()
     rows = select(inputs(args.folder, args.all))
+    print("scored groups, codas, whales, unordered pairs",
+          len({t.group for t in rows}), len({c.key for t in rows for c in (t.a, t.b)}),
+          len({c.whale for t in rows for c in (t.a, t.b)}),
+          len({frozenset((t.a.whale, t.b.whale)) for t in rows}))
     print("sample n same", *LABELS, "(MAE in ms)")
     for day in sorted({t.b.day for t in rows}):
         report(day, [t for t in rows if t.b.day == day])
@@ -258,8 +266,10 @@ def main():
         print("same, mixed coverage (n, dates)", [
             (sum(t.same == v for t in sample), len({t.b.day for t in sample if t.same == v}))
             for v in (True, False)])
-        print("sex vs repeat", dict(Counter("win" if s < r else "loss" if s > r else "tie"
-                                           for r, s, *_ in (t.errors() for t in sample))))
+        for ref in [0, 2, 4]:
+            delta = [t.errors()[1]-t.errors()[ref] for t in sample]
+            print("sex vs", LABELS[ref], "wins ties losses",
+                  sum(x < 0 for x in delta), delta.count(0), sum(x > 0 for x in delta))
         challenges(sample)
     if args.details:
         print("group A B ID_A ID_B A3_to_B1_ms clash history_n observed_ms forecasts_ms errors_ms")
