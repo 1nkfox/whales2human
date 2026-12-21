@@ -156,8 +156,12 @@ def clusters(group):
     return [(c[0], c[1], c[2]) for c in out]
 
 
-def build(rows, tdate, flagged):
-    """Return (intervals, reasons Counter, per-tag context, duplicate-rule stats)."""
+def build(rows, tdate, flagged, censor_target=False):
+    """Return (intervals, reasons Counter, per-tag context, duplicate-rule stats).
+
+    censor_target (post hoc, after self-review; not the frozen rule): a flagged
+    target B is not used to exclude the interval, which would select on a mark
+    after the prediction time; follow-up is censored at B's start instead."""
     by_tag = defaultdict(list)
     for r in rows:
         by_tag[r["tag"]].append(r)
@@ -204,6 +208,8 @@ def build(rows, tdate, flagged):
                 origin_blocked = any(s <= E < e for s, e in blocks)
                 hist_flag = any(fs <= E and fe >= E - HORIZON for fs, fe in flag_rows)
                 target_flag = B is not None and B["line"] in flagged and B["start"] <= stop
+                if censor_target and target_flag:
+                    target_flag, event, flag_cut = False, False, True
                 if A["line"] in flagged or target_flag or hist_flag:
                     why["duplicate flag"] += 1
                 elif B is not None and B["start"] <= E:
@@ -481,14 +487,17 @@ def posthoc_report(D, rs, ivs, out):
     out(f"POST HOC other tags: O {observed(Dr)}, E_own {e_own(Dr):.4f}")
 
 
-def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False):
+def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False,
+            censor_target=False):
     tdate = tag_dates(rows)
     for t in ("sw115b", "sw133b", "sw134a"):
         if t in tdate and tdate[t] and not tdate[t].startswith("2016"):
             raise ValueError(f"{t} date {tdate[t]} not in 2016")
     flagged = flag_duplicates(rows, tdate)
     ivs0, why0, _, _ = build(rows, tdate, set())
-    ivs, why, ctx, dup = build(rows, tdate, flagged)
+    ivs, why, ctx, dup = build(rows, tdate, flagged, censor_target)
+    if censor_target:
+        out("POST HOC: a flagged target censors follow-up at its start instead of excluding")
     n_cand = sum(1 for r in rows if r["focal"] != 1)
     out(f"tag dates: {tdate}")
     out(f"duplicate-flagged rows: {len(flagged)}")
@@ -706,6 +715,9 @@ def self_test():
     iv5, w5, _, _ = build(rows5, t5, set())
     v = [x for x in iv5 if x["line"] == 2][0]
     assert v["event"] and v["target"] == 3
+    iv5, w5, _, _ = build(rows5, t5, f5, censor_target=True)
+    v = [x for x in iv5 if x["line"] == 2][0]
+    assert not v["event"] and v["E"] + v["L"] == rows5[1]["start"] and w5["duplicate flag"] == 1
     # unknown-end wearer row censors follow-up at its last known click
     rows3 = [synth_row(2, "A", 0, [0.1], 0, D), synth_row(3, "A", 9, [0.1], 0, D),
              synth_row(4, "A", 3, [0.1] * 41, 1, D, "1")]
@@ -754,6 +766,8 @@ def main():
     ap.add_argument("--cases")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--posthoc-target", action="store_true",
+                    help="post hoc: a flagged target censors instead of excluding")
     ap.add_argument("--posthoc", action="store_true",
                     help="post hoc: also fit the dominant tag sw061b alone")
     a = ap.parse_args()
@@ -763,7 +777,8 @@ def main():
     if not a.root:
         sys.exit("give the input directory D")
     rows = load(Path(a.root), manifest())
-    analyse(rows, a.rotations, cases=a.cases, jobs=a.jobs, posthoc=a.posthoc)
+    analyse(rows, a.rotations, cases=a.cases, jobs=a.jobs, posthoc=a.posthoc,
+            censor_target=a.posthoc_target)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,192 @@
+# T-PRNUM · Do other voices start into the tag wearer's codas beyond their own calling cycle?
+
+Status: **supported on reused recordings (exploratory).** This is an open question, not a
+discovery.
+
+**Other whales start a coda in the first second of a tag wearer's coda about twice as often
+as their own calling rhythm predicts.** Earlier work found that other voices start inside
+an ongoing coda more often than rotated trains predict
+([#104](https://github.com/DenisSergeevitch/whales2human/pull/104): 1.77×, about 1.4× within
+bouts). One explanation needs no reaction at all. Each other voice could simply call on its
+own schedule, with the wearer's codas happening to fall where those schedules come due. On
+the S19A tags, **275** other-voice coda starts came within 1 s after a wearer coda onset.
+Rotating the wearer's codas gives **154.1** expected (1.78×). Comparing moments at the
+**same time since that voice's own last coda ended** gives **156.3** expected (1.76×). So the
+voices' own pauses explain almost none of the excess. With the wearer's recent calling and
+ending, and other voices' activity, in the model, the start rate in that second is
+**2.04×** the rate at other moments of the same own cycle. The date jackknife 95% interval
+is 1.18–3.50. None of 499 rotations gave a coefficient as high (p 0.002).
+
+The pattern is **consistent with** other whales joining a coda that has just begun. Timing
+alone cannot show that the joiner heard the onset, or who coordinated. As a forecast it is
+uneven. The held-out gain is **+0.0115 nats per start**, positive on only 7 of 13 scored
+dates. The dominant date loses (−0.0198).
+
+@OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) ·
+[plan, frozen before scoring](../../experiments/join-cycle-plan.md) ·
+[scorer](../../experiments/join_cycle.py) · [independent checker](../../experiments/join_cycle_check.py) ·
+[how to reproduce](../../experiments/README.md#joining-beyond-the-own-cycle). Parent:
+[T02 shared rhythm](shared-rhythm.md). Related: #104, #124, #129, #319, #359, #416, #457.
+
+## Why the comparison matters
+
+A rotation shifts the wearer's train against the others. It breaks every alignment, including
+ones that neither whale produced in reaction to the other. If other voices call on a regular
+cycle and the wearer tends to start where those cycles come due, rotation shows an "excess"
+of joining with no reaction behind it. Here each other voice (a local role on one tag and
+recording) is the recipient. Its clock is the time since its own last coda **ended**. The
+model leaves that baseline free on each tag. The cue is a wearer coda onset in the last
+second. Only the first click of that coda needs to have been heard, so no feature looks
+ahead. [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) applied
+own-timing matching to the delayed peak after an end, not to starts inside a coda.
+
+## The test
+
+- **Data.** [S19A](../../SOURCES.md#s19a-retagged-deployment) retagged table, 23 tag views.
+  Dates come only from the `Date` column of [S01](../../SOURCES.md#s01-dominica-dialogues)
+  `DominicaCodas.csv`, joined on `codaNUM2018`. sw115b, sw133b and sw134a are in 2016.
+- **Case.** An other-voice silence interval runs from the end of a non-wearer coda
+  (`Focal` = 0) to the same voice's next coda start, followed for at most 60 s. Voice =
+  (Tag, REC, Whale). Follow-up is censored at the end of the activity cluster (30 s gap
+  rule), because no annotated start is not the same as silence. It is also censored where a
+  wearer coda of unknown end (more than 40 clicks) might still be running, and at the start
+  of any duplicate-flagged row.
+- **Cue at time t.** An unflagged wearer coda started in (t − 1, t].
+- **Rivals in the model.** Each tag has its own free baseline over the voice's own elapsed
+  time. Covariates:
+  - a wearer coda ended in (t − 2, t] (the known post-coda shortage);
+  - wearer onsets in (t − 60, t − 1];
+  - onsets of other voices (not this one) in (t − 60, t];
+  - another voice's onset in (t − 1, t].
+  Ends count only once they have happened.
+- **Model.** Stratified proportional hazards, ridge λ = 1, leave-one-date-out scoring and a
+  date jackknife. The null is 499 seeded within-cluster rotations of the wearer's codas.
+- **Cross-view duplicates.** Wearer codas that also appear on another tag of the same day
+  (same click count, every gap within 2 ms) are flagged on both sides: 457 rows.
+  - An interval is excluded if its origin or target row is flagged, or if a flagged row
+    touches the 60 s before the origin: **509 intervals** (retained would otherwise be
+    2,259).
+  - A flagged row that starts later censors follow-up at its start (20 intervals).
+
+## Counts
+
+There are 2,510 candidate non-wearer rows:
+
+- 157 on sw133b, which has no wearer labels;
+- 12 of unknown end;
+- 509 removed by the duplicate rule;
+- 0 own overlaps;
+- 1 ending inside an unknown-end wearer coda;
+- 57 with no follow-up before the cluster ended;
+- **1,774 retained** (sum 2,510).
+
+The retained intervals belong to 177 voices on 21 tags. 1,617 end in an annotated start of
+the same voice (events), and 157 are censored.
+
+| Date | Tags | Intervals | Starts | Starts within 1 s of a wearer onset (O) | Expected at equal own elapsed time (E_own) | Held-out gain (nats/start) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2014-04-16 | sw106a, sw106b | 82 | 71 | 24 | 8.31 | +0.1295 |
+| 2014-04-24 | sw114b | 20 | 19 | 5 | 3.60 | −0.0053 |
+| 2014-04-29 | sw119a, sw119b | 8 | 6 | 0 | 0.00 | (not scored) |
+| 2015-03-02 | sw061b | 845 | 791 | 112 | 71.03 | −0.0198 |
+| 2015-03-19 | sw078a, b, c | 85 | 73 | 6 | 6.54 | −0.0284 |
+| 2015-03-26 | sw085a | 219 | 201 | 62 | 29.69 | +0.0747 |
+| 2015-03-31 | sw090a, sw090b | 163 | 138 | 10 | 8.93 | −0.0057 |
+| 2015-04-01 | sw091a, sw091b | 45 | 40 | 4 | 3.70 | −0.0331 |
+| 2015-04-07 | sw097a | 26 | 25 | 4 | 3.92 | −0.0257 |
+| 2015-04-10 | sw100a, sw100b | 121 | 111 | 23 | 11.08 | +0.0546 |
+| 2016-04-12 | sw103a | 83 | 72 | 13 | 5.02 | +0.0663 |
+| 2016-04-24 | sw115b | 37 | 34 | 2 | 1.21 | +0.0091 |
+| 2016-05-12 | sw133a | 19 | 17 | 7 | 1.51 | +0.2020 |
+| 2016-05-13 | sw134a | 21 | 19 | 3 | 1.80 | +0.0234 |
+| **All** | 21 tags | **1,774** | **1,617** | **275** | **156.35** | **+0.0115** |
+
+The counts are cases, not animals. **The dominant tag sw061b (one whale, one date) holds 791
+of 1,617 starts and 112 of 275 cue starts.** O exceeds E_own on 12 of the 13 dates with any
+expected count. The exception is 2015-03-19 (6 vs 6.54). Several whales were tagged more than once (for example FORK on sw078a, sw085a and
+sw090b), so tags are not independent animals. The per-tag table is printed by the replay
+command.
+
+## Verdict against the frozen gates
+
+| Gate | Result |
+| --- | --- |
+| Premise: excess against rotations | O/E_rot 1.784 (275 vs 154.13) |
+| Coefficient in the predicted direction | β_cue = +0.7116, hazard ratio 2.037 |
+| Rotation null (upper tail) | p 0.002 (0 of 499 rotations ≥ observed; median rotated β −0.019) |
+| Held-out gain > 0 | +0.011534 nats per start |
+| Gain > 0 on at least half of scored dates | 7 of 13 (narrowly) |
+| Without the dominant date, removed from training and refitted | β_cue = +0.9772 (HR 2.657) |
+
+**Supported**, as frozen. Date jackknife: SE 0.277, hazard ratio 1.18–3.50. The other
+fitted coefficients were:
+
+- a wearer coda ended in the last 2 s: −0.420;
+- wearer activity: −0.098;
+- other voices' activity: −0.066;
+- another voice's onset in the last second: **+0.296** (HR 1.34).
+
+So voices also start more often just after a third voice's onset. Joining is not specific to
+the tag wearer.
+
+Sensitivity (not used for the verdict):
+
+| Change | HR | O vs E_own |
+| --- | ---: | --- |
+| Cue window 0.5 s | 2.436 | 200 vs 92.99 |
+| Cue window 2 s | 1.799 | 346 vs 263.64 |
+| Clock from the voice's own last start (delayed entry) | 2.026 | 275 vs 157.33 |
+| Censor the 110 starts whose coda shares a click within 1 ms with a wearer click (possible double annotation, compare #457) | 1.775 | 224 vs 144.52 |
+| Without sw061b (same as without its date) | 2.657 | 163 vs 85.32 |
+
+## Post hoc check
+
+The dominant date lost on held-out scoring, so after scoring we fitted sw061b alone
+(`--posthoc`). Its own coefficient is positive: HR **1.66** on 791 starts (O 112 vs E_own
+71.0). The other tags together give O 163 vs E_own 85.3. The held-out loss on that date is
+therefore consistent with a smaller effect there, not one of opposite sign. Trained on the other dates,
+the model predicts a stronger effect (HR 2.66) than sw061b shows. This is a post hoc
+reading and does not change the frozen verdict.
+
+
+## Post hoc check of the duplicate rule (self-review)
+
+The frozen rule also excluded an interval when its **target** row (the voice's next coda)
+was duplicate-flagged. That uses a mark from after the prediction time to choose the cohort.
+Under a post hoc rule (`--posthoc-target`), a flagged target instead censors follow-up at
+its start. The result: 1,779 intervals are retained (5 more, all censored; 504 excluded and
+25 censored by the duplicate rule), with the same 1,617 starts and 275 cue starts. E_own is
+156.12. HR is 2.042 (jackknife 1.18–3.52), rotation p 0.002 with E_rot 154.13, and held-out
+gain +0.011507, positive on 7 of 13 dates. Without 2015-03-02 the HR is 2.669. The verdict is
+still **supported**. The frozen numbers above are unchanged.
+
+## Limits
+
+- **Reused recordings.** These tags have been studied many times, including by #104 and
+  #457. This is a new test on old data, not a replication.
+- **Who coordinates.** A 2× rate at equal own elapsed time is what joining in response to an
+  onset would produce. It is also what a wearer would produce if it anticipated another
+  whale's start from cues other than that whale's own pause length. Timing cannot separate
+  the two. A common trigger acting within a second on both whales is also not excluded.
+- **Annotation and assignment.** Other voices are annotated local roles, not identified
+  whales. Annotators might mark faint other-voice codas more readily when they overlap a
+  wearer coda, or the wearer's loud clicks might hide them. Either would bias the cue
+  effect. Assigning starts to tracks can itself create overlap ratios
+  ([#129](https://github.com/DenisSergeevitch/whales2human/pull/129)). The shared-click
+  screen removes the most direct form of double annotation (HR 1.78 remains), but not these.
+- **Partial annotation of other voices.** Unannotated codas of a voice lengthen its apparent
+  own cycle. This affects both arms of the comparison but is not measured.
+- **Uneven forecast value.** The gain comes mostly from a few dates (2014-04-16, 2015-03-26,
+  2015-04-10, 2016-04-12, 2016-05-12). Six of 13 scored dates lose, including the dominant
+  one.
+
+## Next test
+
+On recordings not yet used, freeze the same own-cycle model for other voices joining a
+wearer onset. Also check the joined codas from audio, to confirm separate sources and full
+annotation around wearer codas. To test whether the joiner reacts, look for onsets the
+joiner could not yet have heard (start-to-start delay shorter than the travel time on
+localized pairs). Those should show no excess if joining is a reaction. Also test whether
+the joiner's coda matches the type of the coda it joined, as
+[Schulz et al. (2008)](../../SOURCES.md#s81o-coda-overlap-study) reported for overlapping
+codas.

@@ -4229,3 +4229,91 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Joining beyond the own cycle
+
+[T-PRNUM](../theories/current/join-cycle.md) follows the
+[frozen plan](join-cycle-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against [join-cycle.sha256](join-cycle.sha256)
+with paths relative to `$D`. It needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/join_cycle.py --test
+python3 -I experiments/join_cycle.py "$D" --jobs 3 --cases scorer.tsv
+python3 -I experiments/join_cycle_check.py "$D" --cases check.tsv
+~~~
+
+The self-tests take about 50 s and end `self-tests passed`. A data run takes
+about 3 minutes plus the 499 rotations, which took about 25 minutes on three
+processes of a shared 4-core machine. Pass `--rotations 0` for a 3-minute run.
+That leaves p and E_rot unknown, so it ends `VERDICT: evidence gap`. The
+scorer prints the tag dates (sw115b, sw133b, sw134a in 2016) and
+`duplicate-flagged rows: 457`. It then reconciles 2,510 candidate other-voice
+rows:
+
+- focal unknown 157
+- unknown end 12
+- duplicate flag 509
+- own overlap 0
+- origin blocked 1
+- no follow-up 57
+- **retained 1774**
+
+The duplicate rule also censors 20 retained intervals; without it 2,259 would
+be retained. Next come 1,774 intervals of 177 voices, with 1,617 events and
+157 censored. The tables by date and by tag (intervals, events, O, E_own) are
+the ones shown on the result page. The dominant tag sw061b holds 791 of 1,617
+events and 112 of 275 cue events. The model lines follow:
+
+- full fit (z, c, w, o, q) `0.711644, -0.419522, -0.097600, -0.065570,
+  0.296140`, HR cue 2.0373
+- held-out gain `0.011534` nats per event, with per-date gains
+- jackknife SE 0.276537, HR 95% CI 1.1849 to 3.5031
+- without 2015-03-02 (refit), beta cue 0.977210, HR 2.6570
+- `rotations 499: E_rot 154.1283`, median rotated beta −0.019209,
+  p_upper 0.0020, p_lower 1.0000
+- `O 275; E_own 156.3488; O/E_own 1.7589; O/E_rot 1.7842`
+- `VERDICT: supported`
+
+The sensitivity lines give these hazard ratios:
+
+| Change | HR | O | E_own |
+| --- | ---: | ---: | ---: |
+| Cue window 1/2 s | 2.4360 | 200 | 92.9869 |
+| Cue window 2 s | 1.7987 | 346 | 263.6442 |
+| Without sw061b (826 events) | 2.6570 | 163 | 85.3238 |
+| Clock from the voice's own last start | 2.0260 | 275 | 157.3275 |
+| Shared-click screen (110 events censored) | 1.7746 | 224 | 144.5175 |
+
+The checker was written by a separate agent from the plan alone. It runs its
+own self-tests first, then prints the same counts, O, E_own, E_rot
+(154.128257), all five coefficients, held-out gains, jackknife, rotation p and
+verdict to 6 decimals. The two case tables agree on every one of the 1,774
+intervals: origin, voice, E, follow-up, event and cue value. They differ in two
+places, neither of which affects the verdict:
+
+- **`target_line` column.** For 47 censored intervals that have a later row
+  of the same voice, the scorer leaves it blank and the checker gives that
+  row.
+- **Shared-click sensitivity.** The checker also compares against clicks of
+  flagged wearer rows, so it censors 111 events (HR 1.776315) rather than
+  110 (HR 1.7746, β 0.573590).
+
+No manual steps.
+
+Post hoc, after scoring: `join_cycle.py "$D" --rotations 0 --posthoc` adds a
+fit on the dominant tag sw061b alone, which lost on held-out scoring:
+`POST HOC sw061b alone: events 791, beta cue 0.507562, HR 1.6612, O 112,
+E_own 71.0250` and `POST HOC other tags: O 163, E_own 85.3238`. All lines
+before the rotations are the same as in the main run.
+
+Post hoc, after self-review: `join_cycle.py "$D" --jobs 4 --posthoc-target`
+lets a flagged target row censor follow-up at its start instead of excluding
+the interval. It prints duplicate flag 504, retained 1779 (1,617 events, 162
+censored), 25 intervals censored at a flagged row, full fit `0.713694,
+-0.418639, -0.097660, -0.064463, 0.291265`, HR cue 2.0415, gain 0.011507,
+CI 1.1824 to 3.5248, without 2015-03-02 beta 0.981801, `rotations 499:
+E_rot 154.1283`, p_upper 0.0020, `O 275; E_own 156.1163; O/E_own 1.7615;
+O/E_rot 1.7842` and `VERDICT: supported`.
