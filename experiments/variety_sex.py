@@ -1,0 +1,299 @@
+"""T-605. Coda variety within families and another whale's second click."""
+import argparse
+import csv
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from datetime import datetime
+from hashlib import sha256
+from itertools import accumulate, combinations, islice, product
+from math import comb
+from pathlib import Path
+from random import Random
+from statistics import fmean
+
+import openpyxl
+
+# Field facts and version pins in the plan and SOURCES. Times in ns.
+UNIT = {i: u for u, ids in {"F": "5130 5560 5561 5563 5722 5703 5727",
+                            "U": "5151 5562 6058 6035"}.items() for i in ids.split()}
+MALE = {"5703", "5727", "6035"}
+YOUNG = MALE | {"6058"}
+MS = 1_000_000
+
+
+def checked(path, expected):
+    if sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"Wrong SHA-256 for {path.name}")
+    return path
+
+
+def group(items, key):
+    out = defaultdict(list)
+    for i in items:
+        out[key(i)].append(i)
+    return out
+
+
+@dataclass(frozen=True)
+class Call:
+    key: int
+    day: str
+    rec: str
+    who: str
+    gaps: tuple
+    kind: str
+    other: str
+
+    @property
+    def quick(self):
+        return int(self.gaps[0] <= 180*MS)
+
+
+def load(d, full):
+    src = checked(d / "S01/DominicaCodas.csv",
+                  "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")
+    path = checked(d / "Results.xlsx",
+                   "eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29")
+    book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    rows = book["allcodas"].values
+    header = next(rows)
+    calls = {}
+    with src.open(encoding="utf-8-sig") as f:
+        for k, r in enumerate(islice(csv.DictReader(f), 4930), 1):
+            w = dict(zip(header, next(rows)))
+            day = datetime.strptime(r["Date"], "%d/%m/%Y").date()
+            if not full and day.year > 2005:
+                continue
+            who, n = r["IDN"], int(r["nClicks"])
+            assert k == int(r["codaNUM2018"]) == w["codaNUM2018"]
+            assert day == w["Date"].date() and w["REC"] and n == w["nClicks"]
+            assert who == str(w["IDN"]) and w["Unit"] == r["Unit"] == UNIT.get(who, r["Unit"])
+            gaps = tuple(round(float(r[f"ICI{i}"])*1e9) for i in range(1, n))
+            assert gaps[0] == round(w["ICI1"]*1e9) and min(gaps) > 0
+            kind, alt = r["CodaType"], w["ELKI2name"].split()[-1].upper()
+            calls[k] = Call(k, day.isoformat(), w["REC"], who, gaps,
+                            "" if "NOISE" in kind else kind, "" if alt in ("NOISE", "699") else alt)
+    book.close()
+    known = [c for c in calls.values() if c.who in UNIT]
+    bad = set()
+    for block in group(known, lambda c: (c.day, len(c.gaps))).values():
+        for a, b in combinations(block, 2):
+            if a.who != b.who and len(a.gaps) >= 3 and all(
+                    abs(x-y) <= 2*MS for x, y in zip(a.gaps, b.gaps)):
+                bad.update((a.key, b.key))
+    clean = [c for c in known if c.key not in bad]
+    print("historical, roster, disputed, retained, clicks, dates, recordings, untyped",
+          len(calls), len(known), len(bad), len(clean), sum(len(c.gaps)+1 for c in clean),
+          len({c.day for c in clean}), len({c.rec for c in clean}), sum(not c.kind for c in clean))
+    print("disputed keys", sorted(bad))
+    return calls, clean
+
+
+def diversity(types):
+    n = len(types)
+    return 1 - sum(comb(v, 2) for v in Counter(types).values()) / comb(n, 2)
+
+
+def marker_scores(calls, field="kind", draws=2):
+    out = {}
+    for i, series in group(calls, lambda c: c.who).items():
+        kinds = [getattr(c, field) for c in series if getattr(c, field)]
+        n = len(kinds)
+        if n >= 10:
+            out[i] = diversity(kinds) if draws == 2 else sum(
+                1 - comb(n-v, draws)/comb(n, draws) for v in Counter(kinds).values())
+    return out
+
+
+def rank(scores, male=MALE):
+    pairs = [(i, j) for i in scores.keys() & male for j in scores.keys() - male if UNIT[i] == UNIT[j]]
+    return sum(1 if scores[i] > scores[j] else .5 if scores[i] == scores[j] else 0
+               for i, j in pairs), len(pairs)
+
+
+def tail(scores, stage):
+    strata = group(sorted(scores), lambda i: (UNIT[i], stage and i in YOUNG))
+    choices = [combinations(ids, len(set(ids) & MALE)) for ids in strata.values()]
+    observed = rank(scores)[0]
+    draws = [rank(scores, set().union(*parts))[0] for parts in product(*choices)]
+    return sum(x >= observed for x in draws), len(draws)
+
+
+def marker(calls, details):
+    s = marker_scores(calls)
+    daily = {}
+    for i, series in sorted(group(calls, lambda c: c.who).items()):
+        typed = [c for c in series if c.kind]
+        ds = [diversity([c.kind for c in g]) for g in group(typed, lambda c: c.day).values()
+              if len(g) >= 2]
+        if ds:
+            daily[i] = fmean(ds)
+        print("whale", i, UNIT[i], "M" if i in MALE else "F", len(series), len(typed),
+              "D", s.get(i), "days", len(ds), daily.get(i))
+    hit = [fmean((s[i] > .5) == sex for i in s if (i in MALE) == sex) for sex in (True, False)]
+    print("male and female recall, balanced", *hit, fmean(hit))
+    for label, scores in [("primary", s), ("daily", daily), ("other", marker_scores(calls, "other")),
+                          ("richness10", marker_scores(calls, draws=10))]:
+        print(label, "rank", rank(scores), "unit F U",
+              *(rank({i: x for i, x in scores.items() if UNIT[i] == u}) for u in "FU"),
+              "tails", tail(scores, False), tail(scores, True))
+        if details:
+            print(label, sorted(scores.items()))
+    for field in ("who", "day"):
+        for x in sorted({getattr(c, field) for c in calls}):
+            sub = marker_scores([c for c in calls if getattr(c, field) != x])
+            print("omit", field, x, "rank", rank(sub))
+    outcomes = Counter()
+    for (day, rec), g in group([c for c in calls if c.kind], lambda c: (c.day, c.rec)).items():
+        v = {i: diversity([c.kind for c in a]) for i, a in group(g, lambda c: c.who).items() if len(a) >= 2}
+        for m in sorted(v.keys() & MALE):
+            for f in sorted(v.keys() - MALE):
+                if UNIT[m] == UNIT[f]:
+                    outcomes["win" if v[m] > v[f] else "tie" if v[m] == v[f] else "loss"] += 1
+                    if details:
+                        print("shared", day, min(c.key for c in g), m, f, v[m], v[f])
+    print("within recording", dict(outcomes))
+
+
+def rate(calls):
+    return (1 + sum(c.quick for c in calls)) / (2 + len(calls))
+
+
+@dataclass(frozen=True)
+class Turn:
+    fragment: int
+    onset: int
+    a: Call
+    b: Call
+    d: float
+    h: float
+    past: float
+    clash: bool
+    lead: int
+
+    def predict(self):
+        z = self.a.quick - self.h
+        return (self.h, self.h + .25*z, self.h + (1-self.d)*z/2, self.h + self.d*z/2,
+                self.h + .5*z*(self.a.who not in MALE), self.h + .5*z*(self.a.who not in YOUNG),
+                self.h + .25*(self.past-self.h))
+
+    def errors(self):
+        return [(p-self.b.quick)**2 for p in self.predict()]
+
+
+def turns(d, calls, clean):
+    path = checked(d / "borrow-links.csv",
+                   "75e311fa035b751639f2c059e75b8bceae54cd90f30a138d79abc33cc378a466")
+    fragments = defaultdict(list)
+    counts = Counter()
+    with path.open() as f:
+        for r in csv.DictReader(f):
+            k = int(r["uid"])
+            if int(r["key"]) in (1, 2, 3, 4, 9, 10, 11) and k in calls:
+                counts["indexed"] += 1
+                counts["clicks"] += len(calls[k].gaps)+1
+                if not r["clip"]:
+                    counts["unmapped"] += 1
+                else:
+                    fragments[int(r["group"])].append((int(r["relative_ns"]), k))
+    ok = {c.key for c in clean}
+    history = group(clean, lambda c: c.who)
+    out = []
+    for g, members in sorted(fragments.items()):
+        seq = sorted(members)
+        assert len({(calls[k].day, calls[k].rec) for _, k in seq}) == 1
+        starts = Counter(t for t, _ in seq)
+        times = {k: list(accumulate(calls[k].gaps, initial=t)) for t, k in seq}
+        counts["first"] += 1
+        for (ta, i), (tb, j) in zip(seq, seq[1:]):
+            a, b = calls[i], calls[j]
+            lead = tb - times[i][1]
+            if starts[ta] > 1 or starts[tb] > 1:
+                counts["tie"] += 1
+            elif i not in ok or j not in ok or a.who == b.who:
+                counts["credit/same"] += 1
+            elif tb-ta > 2000*MS or lead < 100*MS:
+                counts["timing"] += 1
+            elif any(abs(t-u) <= 2*MS for key, t in ((i, ta), (i, times[i][1]), (j, tb))
+                     for k in times if k != key for u in times[k] if u <= tb):
+                counts["competing"] += 1
+            else:
+                before = [c for c in history[a.who] if c.day < b.day]
+                types = [c.kind for c in before if c.kind]
+                own = [c for c in history[b.who] if c.day < b.day]
+                if len(types) < 10 or not own:
+                    counts["history"] += 1
+                    continue
+                clash = any(abs(t-times[j][1]) <= 2*MS for k in times if k != j for t in times[k])
+                out.append(Turn(g, tb, a, b, diversity(types), rate(own), rate(before), clash, lead))
+    print("screen", dict(counts), "scored", len(out))
+    return out
+
+
+def weights(rows):
+    n = Counter(t.b.day for t in rows)
+    return [1/(len(n)*n[t.b.day]) for t in rows]
+
+
+def scores(rows):
+    w = weights(rows)
+    return [sum(x*y for x, y in zip(w, col)) for col in zip(*(t.errors() for t in rows))]
+
+
+def challenge(rows):
+    # A constant weight with access to the outcomes is an optimistic benchmark.
+    w = weights(rows)
+    x = [t.a.quick-t.h for t in rows]
+    slope = sum(a*b*(t.b.quick-t.h) for a, b, t in zip(w, x, rows))
+    curve = sum(a*b*b for a, b in zip(w, x))
+    best = min(.5, max(0., slope/curve))
+    h, _, obs, *_ = scores(rows)
+    print("best constant w and Brier", best, h - 2*slope*best + curve*best*best)
+    blocks = list(group(range(len(rows)), lambda i: (rows[i].b.day, rows[i].a.who)).values())
+    print("rotation block sizes, distinct X", [(len(b), len({rows[i].a.quick for i in b})) for b in blocks])
+    rng, count = Random(713), 1
+    for _ in range(9999):
+        err = 0.
+        for b in blocks:
+            k = rng.randrange(len(b))
+            for i, j in zip(b, b[k:]+b[:k]):
+                t = rows[i]
+                p = t.h + (1-t.d)*(rows[j].a.quick-t.h)/2
+                err += w[i]*(p-t.b.quick)**2
+        count += err <= obs + 1e-12
+    print("rotation tail", count, "/ 10000")
+
+
+def report(rows, details):
+    print("Brier H fixed variety reverse female adult prior")
+    by_day = group(rows, lambda t: t.b.day)
+    for label, part in [*sorted(by_day.items()), ("2005", [t for t in rows if t.b.day < "2006"]),
+                        ("2010", [t for t in rows if t.b.day >= "2010"]), ("all", rows)]:
+        if part:
+            print(label, len(part), "quick", sum(t.b.quick for t in part),
+                  *(f"{s:.9f}" for s in scores(part)))
+    if not rows:
+        return
+    print("groups", len({t.fragment for t in rows}), "male A", sum(t.a.who in MALE for t in rows),
+          "B2 clashes", sum(t.clash for t in rows))
+    for x in sorted(set(by_day) | {c.who for t in rows for c in (t.a, t.b)}):
+        keep = [t for t in rows if x not in (t.b.day, t.a.who, t.b.who)]
+        if keep:
+            print("without", x, len(keep), *scores(keep)[:3])
+    challenge(rows)
+    if details:
+        print("turn date group A B IDA IDB lead_ms clash D X Y probabilities then losses")
+        for t in rows:
+            print("case", t.b.day, t.fragment, t.a.key, t.b.key, t.a.who, t.b.who, t.lead/MS,
+                  int(t.clash), t.d, t.a.quick, t.b.quick, *t.predict(), *t.errors())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--details", action="store_true")
+    args = parser.parse_args()
+    data, good = load(args.folder, args.all)
+    marker(good, args.details)
+    report(turns(args.folder, data, good), args.details)

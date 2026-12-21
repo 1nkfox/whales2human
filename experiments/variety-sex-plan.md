@@ -94,3 +94,17 @@ Check a quarter step towards A's prior quick rate instead of X.
   exclusions, keys, outcomes, probabilities and losses. Recount from
   explicit pairs and the workbook separately. Next seek localized
   recordings of same-age callers of both sexes with the same B.
+
+## Implementation before 2005
+
+The ten and two minima count calls with a type, including repeats.
+Use ±2 ms inclusive, all roles in the same fragment for competition
+(other than the series being checked), and Laplace smoothing for both
+prior rates. Delete days from marker histories but delete days or
+animals from **scoring** for the forecasts. The half-second nominal
+offset in #486 applies to each clip. In channel one compare peak absolute
+first differences within 2 ms at each mark to 20 displacements at ±15,
+30, …, 150 ms. Require >3 times the control median and strictly above
+at least 19 controls. These are diagnostics only. The deposited types
+and credits are retrospective. The comparison cannot validate a live
+classifier. Development and full results each include a marker recount.
