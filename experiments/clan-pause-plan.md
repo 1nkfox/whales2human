@@ -166,3 +166,15 @@ for development. Log their results before exposing later movement.
    tag marked wearer. Report losses by date with H fixed. Source
    confirmation remains conditional because the annotation may be
    wrong on both tags. No pairing by movement or dialect.
+
+## Freeze for the later dates
+
+[15d0d44](https://github.com/Waland2/whales2human/commit/15d0d4430e4acc61d6d49d780a69e100aaac50df)
+gave centered saving −.002357, zero ceiling, and 50/54 equal-size
+decoys at least as good. Holding out the wearer gave .451717 →
+.471096. All 664 openings matched S01. The 46 second-tag cases
+averaged −.029625 saved with losses on all three dates. A separate
+[calculation](clan_pause_check.py) recovered all rows and predictions
+within 10⁻¹² after fixing the audit reader to skip the column header.
+Freeze both programs unchanged for the later replay. Report all panels
+separately, including any reversal.
