@@ -134,11 +134,61 @@ def score(times, lags, error):
     return flag, bend, limit, excess, curvature
 
 
+def points(a, b):
+    return [(s, 1000*(t-s), f'{a.row}.{i}') for i, (s, t) in enumerate(
+        zip(accumulate(a.gaps, initial=a.t), accumulate(b.gaps, initial=b.t)), 1)]
+
+
+def required(seq):
+    """Error per lag needed to avoid individual pair/triple contradictions."""
+    ordered = sorted(seq)
+    for (s, u, _), (t, v, _) in zip(ordered, ordered[1:]):
+        if s >= t or 1000*s+u >= 1000*t+v:
+            return 'order', (), ()
+    pair = max(((abs(v-u)-6*(t-s)-D('.006')*max(0, v-u))/2, i, j)
+               for (s, u, i), (t, v, j) in combinations(ordered, 2))
+    triple = max(((abs((u-v)*(r-t)+(w-v)*(t-s))/(r-s)-(t-s)*(r-t)/2)/2, i, j, k)
+                 for (s, u, i), (t, v, j), (r, w, k) in combinations(ordered, 3))
+    state = 'fast' if pair[0] > 1 else 'bend' if triple[0] > 1 else 'inside'
+    return state, pair, triple
+
+
+def challenge(name, triples, calls):
+    counts, planted = Counter(), Counter()
+    for tri in triples:
+        t = [a.t for a, b in tri]
+        lags = [lag(z, False) for z in tri]
+        sets = [points(a, b) for a, b in tri]
+        seq = sum(sets, [])
+        state, pair, triple = required(seq)
+        counts[state] += 1
+        original = score(t, lags, 1)[0]
+        lags[1] -= 5
+        planted[score(t, lags, 1)[0]] += 1
+        if state != 'inside' or original == 'low':
+            print('full', tri[1][0].row, state, 'pair', pair, 'triple', triple)
+        if name == 'reply' and original == 'low':
+            print('remove one', dict(Counter(required(seq[:j]+seq[j+1:])[0]
+                                             for j in range(len(seq)))))
+            for group in zip(*sets):
+                result = score([z[0] for z in group], [z[1] for z in group], 1)
+                print('position', *(z[2] for z in group), result[0], *map(float, result[1:]))
+            for row in zip(*tri):
+                same = [c for c in calls if c.tag == row[0].tag and c.day == row[0].day]
+                times = {c: list(accumulate(c.gaps, initial=c.t)) for c in same}
+                distance = min((abs(x-y), c.row, d.row) for c in row for d in same if c != d
+                               for x in times[c] for y in times[d])
+                print('nearest other row, s', row[0].tag, distance, 'incomplete nearby',
+                      [c.row for c in same if not c.gaps and row[0].t-8 <= c.t <= row[-1].t+8])
+    print(name, 'full', dict(counts), 'injected', dict(planted))
+
+
 def run(calls):
     assert score([D(0), D(1), D(2)], [D(0), D(-3), D(0)], 1)[0] == 'low'
     assert score([D(0), D(1), D(2)], [D(0), D(-2), D(0)], 1)[0] == 'inside'
     seen = set()
     for name, triples in brackets(calls):
+        challenge(name, triples, calls)
         used = {tuple(sorted([a.row, b.row])): 1+len(a.gaps) for tri in triples for a, b in tri}
         print(name, 'distinct linked calls, clicks', len(used), sum(used.values()))
         for tri in triples:
