@@ -82,3 +82,75 @@ intervals 244, events 234, censored 10
    sw143a: others 55; reliable 38 other, 109 of 117 wearer; near audio 27, worksheet 28, both 19; audio 0.05 20, 0.15 27; unreliable others 17; wearer strays 7 of 109
    all: others 241; reliable 170 other, 256 of 274 wearer; near audio 125, worksheet 99, both 82; audio 0.05 79, 0.15 134; unreliable others 71; wearer strays 12 of 256
 ```
+
+## Scored run (verbatim), run once after the gate push
+
+Run at 21:48 UTC on 21 December 2026, after the gate and the recount were pushed at 21:47:54 ([52023313](https://github.com/lemonleks/whales2human/commit/52023313)).
+
+```text
+python3 -I experiments/audio_caller_check.py "$DATA_DIR"
+intervals 244, events 234 (T-738's cohort)
+sample rows 515: reliable audio IPI on 426 (170 of 241 other rows)
+== Gate: counts before scoring (band 0.10 ms; signature from the tag's other sample clips, >= 10 codas)
+  sw140a: complete other codas 49, with a reliable audio IPI 42; IPI-near by audio 37, by worksheet 31, by both 28; wearer rows 39, with a reliable audio IPI 37, of them with a signature 37, more than 0.10 ms from it 2
+    sw140a_Coda_2: audio signature 3.2476 ms from 25 codas; worksheet signature 3.2700 ms from 27 codas
+    sw140a_Coda_3: audio signature 3.2449 ms from 32 codas; worksheet signature 3.2700 ms from 34 codas
+    sw140a_Coda_15: audio signature 3.2417 ms from 30 codas; worksheet signature 3.2700 ms from 30 codas
+    sw140a_Coda_16: audio signature 3.2394 ms from 24 codas; worksheet signature 3.2850 ms from 26 codas
+  sw140b: complete other codas 137, with a reliable audio IPI 90; IPI-near by audio 61, by worksheet 40, by both 35; wearer rows 118, with a reliable audio IPI 110, of them with a signature 110, more than 0.10 ms from it 3
+    sw140b_Coda_11: audio signature 3.3513 ms from 92 codas; worksheet signature 3.3500 ms from 100 codas
+    sw140b_Coda_12: audio signature 3.3588 ms from 92 codas; worksheet signature 3.3500 ms from 100 codas
+    sw140b_Coda_13: audio signature 3.3488 ms from 99 codas; worksheet signature 3.3500 ms from 107 codas
+    sw140b_Coda_14: audio signature 3.3486 ms from 100 codas; worksheet signature 3.3400 ms from 108 codas
+    sw140b_Coda_25: audio signature 3.3429 ms from 82 codas; worksheet signature 3.3400 ms from 83 codas
+    sw140b_Coda_27: audio signature 3.3489 ms from 85 codas; worksheet signature 3.3300 ms from 92 codas
+  sw143a: complete other codas 55, with a reliable audio IPI 38; IPI-near by audio 27, by worksheet 28, by both 19; wearer rows 117, with a reliable audio IPI 109, of them with a signature 109, more than 0.10 ms from it 7
+    sw143a_Coda_1: audio signature 3.1223 ms from 102 codas; worksheet signature 3.1600 ms from 109 codas
+    sw143a_Coda_2: audio signature 3.1224 ms from 93 codas; worksheet signature 3.1600 ms from 101 codas
+    sw143a_Coda_3: audio signature 3.1224 ms from 91 codas; worksheet signature 3.1600 ms from 98 codas
+    sw143a_Coda_4: audio signature 3.1243 ms from 105 codas; worksheet signature 3.1600 ms from 113 codas
+    sw143a_Coda_5: audio signature 3.1253 ms from 99 codas; worksheet signature 3.1600 ms from 107 codas
+    sw143a_Coda_6: audio signature 3.1220 ms from 100 codas; worksheet signature 3.1600 ms from 108 codas
+    sw143a_Coda_7: audio signature 3.1252 ms from 86 codas; worksheet signature 3.1600 ms from 91 codas
+    sw143a_Coda_8: audio signature 3.1247 ms from 92 codas; worksheet signature 3.1600 ms from 97 codas
+    sw143a_Coda_9: audio signature 3.1223 ms from 104 codas; worksheet signature 3.1600 ms from 112 codas
+  all: complete other codas 241, with a reliable audio IPI 170; IPI-near by audio 125, by worksheet 99, by both 82; wearer rows 274, with a reliable audio IPI 256, of them with a signature 256, more than 0.10 ms from it 12
+== Primary: audio IPI-near other codas removed from the cue (T-738's variant, clip jackknife)
+  IPI-near other codas removed from the cue, audio IPI: O 23, E_own 22.479974, HR 0.936875 (clip jackknife 0.635473 to 1.381229)
+READING: erased
+== Beside it: T-738's worksheet-IPI caller check, same cohort
+  IPI-near other codas removed from the cue, worksheet IPI: O 20, E_own 27.502119, HR 0.644397 (clip jackknife 0.510207 to 0.813880)
+  reproduces T-738's recorded O 20, E_own 27.50, HR 0.644 (0.510-0.814): yes; same reading rule: survives
+-- reported, never in the reading
+  audio band 0.05 ms: O 25, E_own 29.843115, HR 0.734011 (clip jackknife 0.505550 to 1.065714)
+  audio band 0.15 ms: O 23, E_own 21.626238, HR 0.975787 (clip jackknife 0.640586 to 1.486390)
+  removed with the unreliable: 196 complete other codas
+  audio IPI-near and unreliable other codas removed: O 8, E_own 9.570811, HR 0.810361 (clip jackknife 0.491599 to 1.335815)
+  primary rotations 499: beta cue -0.065206, median rotated beta 0.144044, p_lower 0.1680
+```
+
+## Independent recount: scored run (verbatim)
+
+```text
+python3 -I experiments/audio_caller_check_check.py "$DATA_DIR"
+candidate wearer rows: focal unknown 0, unknown end 0, duplicate flag 17, own overlap 1, origin blocked 0, no follow-up 12, retained 244; sum 274
+intervals 244, events 234, censored 10
+-- per tag: complete other codas; reliable audio IPI (other complete, wearer all); IPI-near by audio / worksheet / both (0.10 ms); audio near at 0.05 / 0.15; unreliable others; wearer rows > 0.10 ms from their own audio signature (of reliable wearer rows with a signature)
+   sw140a audio signatures by clip: 2 3.2476, 3 3.2449, 15 3.2417, 16 3.2394
+   sw140a: others 49; reliable 42 other, 37 of 39 wearer; near audio 37, worksheet 31, both 28; audio 0.05 11, 0.15 42; unreliable others 7; wearer strays 2 of 37
+   sw140b audio signatures by clip: 11 3.3513, 12 3.3588, 13 3.3488, 14 3.3486, 25 3.3429, 27 3.3489
+   sw140b: others 137; reliable 90 other, 110 of 118 wearer; near audio 61, worksheet 40, both 35; audio 0.05 48, 0.15 65; unreliable others 47; wearer strays 3 of 110
+   sw143a audio signatures by clip: 1 3.1223, 2 3.1224, 3 3.1224, 4 3.1243, 5 3.1253, 6 3.1220, 7 3.1252, 8 3.1247, 9 3.1223
+   sw143a: others 55; reliable 38 other, 109 of 117 wearer; near audio 27, worksheet 28, both 19; audio 0.05 20, 0.15 27; unreliable others 17; wearer strays 7 of 109
+   all: others 241; reliable 170 other, 256 of 274 wearer; near audio 125, worksheet 99, both 82; audio 0.05 79, 0.15 134; unreliable others 71; wearer strays 12 of 256
+== Primary: audio IPI-near other codas (0.10 ms) removed from the cue
+  audio 0.10: O 23, E_own 22.479974, HR 0.936875 (clip jackknife 0.635473 to 1.381229); reading erased
+READING: erased
+== T-738's worksheet-IPI caller check, same cohort and rule (comparison)
+  worksheet 0.10: O 20, E_own 27.502119, HR 0.644397 (clip jackknife 0.510207 to 0.813880); reading survives
+-- reported, never in the reading
+  audio 0.05: O 25, E_own 29.843115, HR 0.734011 (clip jackknife 0.505550 to 1.065714); reading weakened
+  audio 0.15: O 23, E_own 21.626238, HR 0.975787 (clip jackknife 0.640586 to 1.486390); reading erased
+  audio 0.10 + unreliable: O 8, E_own 9.570811, HR 0.810361 (clip jackknife 0.491599 to 1.335815); reading weakened
+  primary rotations 499 (far ends rotated, other and own activity as observed): median rotated beta 0.144044, p_lower 0.1680
+```
