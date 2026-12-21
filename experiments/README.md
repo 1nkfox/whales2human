@@ -4229,3 +4229,24 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Stereo window matching
+
+[Local plan](channel-abx-plan.md) · [T02 result and limits](../theories/failed/channel-abx.md).
+Obtain [S07](../SOURCES.md#s07-wham-clips) as in the
+[T-83 instructions](waveforms-report.md#reproduction-and-credit). Set D to an
+external folder containing S07/1.wav through S07/1501.wav. Tested with
+Python 3.12.12, NumPy 2.5.5 and SciPy 1.18.1. Use a fresh output directory.
+
+```sh
+python -I experiments/waveforms.py "$D" --groups > "$D/groups.csv"
+python -I experiments/channel_abx.py "$D" --details > "$D/abx.txt"
+python -I experiments/channel_abx_check.py "$D" "$D/abx.txt"
+python -I experiments/channel_offsets.py "$D" "$D/abx.txt"
+```
+
+Look for 838 → 839 of 906 and 826 → 821 of 896, verdict retire.
+Each case line has the file number, sample rate, five pairs of zero-based
+frames in detector-channel order and per-query correctness for each arm.
+The direct Fourier check uses those anchors. The later offset test should
+give 653, 441, 461 and 645 hits in the first direction. No manual annotation.
