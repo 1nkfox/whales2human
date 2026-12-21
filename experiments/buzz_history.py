@@ -68,6 +68,18 @@ def strata(rows):
 
 
 def report(day, rows, ps, verbose):
+    omitted = [r for r in rows if r not in ps]
+    if verbose:
+        for r in omitted:
+            print('omitted', r.b, r.a, r.age, int(r.cue), int(r.hit))
+    print('missing (cue, end)', Counter((int(r.cue), int(r.hit)) for r in omitted))
+    upper = .36 * sum(r.cue and r.hit for r in omitted)
+    print('full-sample upper bound', (average(ps) * len(ps) + upper) / len(rows))
+    for mixed in (True, False):
+        part = {r: ps[r] for g in strata(ps) if (len({x.cue for x in g}) == 2) == mixed
+                for r in g}
+        print('mixed', mixed, len(part), sum(r.cue for r in part),
+              average(part) if part else None)
     counts = Counter()
     for group in strata(rows):
         for a in group:

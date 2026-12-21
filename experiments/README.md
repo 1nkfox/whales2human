@@ -4229,3 +4229,21 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Buzz history
+
+Use Python 3.11+ standard library from the checkout root. Save Isojunno
+and Miller's [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+unchanged outside the checkout. The T-246 reader checks the archive
+hash and reads only the two CSVs. No manual labels or R objects.
+
+```sh
+python -m experiments.buzz_history ../whales2human-inputs/sheet.zip --rows
+```
+
+[Plan](buzz-history-plan.md) and [results](../theories/failed/buzz-history.md).
+Expect 41, 12 and 20 forecasts in deployment order 199, 182, 186.
+Brier gains round to −.010191, +.000537 and −.020595. Each row gives
+deployment, B and A locators, age in seconds, A age flag, cue, end,
+history numerator over 22 and updated probability. Omitted rows give
+B, A, age, cue and end. Remove `--rows` for summary output.
