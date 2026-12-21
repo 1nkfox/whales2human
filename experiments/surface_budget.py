@@ -28,6 +28,7 @@ class Tag(NamedTuple):
     strokes: np.ndarray
     buzz: np.ndarray
     valid: np.ndarray
+    mask: np.ndarray
 
 
 def inputs(folder):
@@ -54,12 +55,13 @@ def inputs(folder):
                 observed = x[np.isfinite(x)]
                 if np.any(observed < 0) or (transfer and np.any(observed > 1)):
                     raise ValueError(f'Check buzz labels for {label}')
-                use = m.keep.to_numpy(dtype=bool, na_value=False) & np.isfinite(z)
+                mask = m.keep.to_numpy(dtype=bool, na_value=False)
+                use = mask & np.isfinite(z)
                 if group in STOP:
                     stop = datetime.fromisoformat(STOP[group]).replace(tzinfo=UTC)
                     use &= t + 60 <= stop.timestamp()
                 buzz = np.where(np.isfinite(x), (x > 0).astype(float), np.nan)
-                tags[label] = Tag(m.index.to_numpy(), t, z, f, buzz, use)
+                tags[label] = Tag(m.index.to_numpy(), t, z, f, buzz, use, mask)
     return tags
 
 
@@ -221,6 +223,76 @@ def report(label, rows):
     print(label, 'equal group', np.mean(scores, axis=0))
 
 
+def components(tags, rows):
+    """Connected outcome intervals (t, t + 900] on either tag."""
+    def start(r):
+        return tags[r['b']].time[r['index']]
+
+    blocks = []
+    end = -np.inf
+    for r in sorted(rows, key=start):
+        if start(r) >= end:
+            blocks.append([])
+        blocks[-1].append(r)
+        end = start(r)+900
+    return blocks
+
+
+def checks(tags, results):
+    # Additional descriptive checks in surface-budget-checks.md.
+    for group, rows in split(results, 'group').items():
+        blocks = components(tags, rows)
+        print('blocks', group, dict(Counter(map(len, blocks))))
+        if group != '241':
+            continue
+        amount = gains(rows).sum()
+        deleted = []
+        for block in blocks:
+            remaining = (amount-gains(block).sum()) / (len(rows)-len(block))
+            deleted.append(remaining)
+            if remaining * amount < 0:
+                print('sign reversal', [r['row'] for r in block], remaining)
+            if any(r['row'] == 28766 and r['b'] == '241a' for r in block):
+                print('component', [(r['b'], r['row']) for r in block])
+        print('equal block gain', np.mean([gains(b).mean() for b in blocks]),
+              'omit range', min(deleted), max(deleted))
+        r = next(r for r in rows if r['row'] == 28766 and r['b'] == '241a')
+        b, i, a = tags[r['b']], r['index'], tags[r['a']]
+        k = np.flatnonzero(a.row == r['last']).item()+1
+        print('donor', a.row[k-5:k], a.buzz[k-5:k])
+        for other in rows:
+            t = tags[other['b']].time[other['index']]
+            if other['b'] != r['b'] and abs(t-b.time[i]) < 900:
+                print('other start', other['row'], 'offset seconds', t-b.time[i],
+                      'other donor last row', other['last'])
+        for j in range(i+1, min(i+61, len(b.time))):
+            if not b.valid[j]:
+                print('coverage ends before', j-i)
+                break
+            if b.depth[j] > 10 and np.all(b.depth[i+1:j] <= 10):
+                print('next >10', b.row[j], j-i, round(b.depth[j], 2))
+            if b.depth[j] >= 100:
+                print('next >=100', b.row[j], j-i, round(b.depth[j], 2))
+                break
+        else:
+            print('no further >=100 within available follow-up')
+    initial = {}
+    for labels in TEST.values():
+        for tag in labels:
+            a = tags[tag]
+            first = np.flatnonzero(a.mask).min()
+            end = next((i for i in range(first, len(a.mask)) if not a.mask[i]), len(a.mask))
+            initial[tag] = set(a.row[first:end])
+
+    def early(r):
+        b, i = tags[r['b']], r['index']
+        # Both histories and outcome are contiguous and wholly inside valid blocks.
+        return b.row[i] in initial[r['b']] and r['last'] in initial[r['a']]
+
+    report('first block', [r for r in results if early(r)])
+    report('complete dive', [r for r in results if not r['truncated']])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data', type=Path)
@@ -243,15 +315,31 @@ def main():
     primary = split(result, 'group')['241']
     g = gains(primary)
     omit = (g.sum()-g)/(len(g)-1)
-    print('primary rotations', *rotations(primary), 'deletion range', omit.min(), omit.max())
+    tail, total = rotations(primary)
+    print('primary rotations', tail, total, 'deletion range', omit.min(), omit.max())
+    directions = split(primary, 'b')
+    supported = (len(primary) >= 20 and set(directions) == set(TEST['241'])
+                 and all(len(rr) >= 5 and min(column(rr, 'x')) == 0 < max(column(rr, 'x'))
+                         for rr in directions.values()))
+    losses = dict(zip(METHODS, score(primary)))
+    passed = (all(losses['adjusted'] < losses[k] for k in ['constant', 'self', 'joint', 'reverse'])
+              and all(gains(rr).mean() > 0 for rr in directions.values())
+              and min(omit) > 0 and tail/total <= .05)
+    print('decision', ('pass' if passed else 'retire') if supported else 'inconclusive')
+    print('primary better, same, worse', int(sum(g > 0)), int(sum(g == 0)), int(sum(g < 0)))
+    print('test shallow readings', sum(r['y'] for r in result), 'of', 15*len(result))
+    print('test depth windows with all 15 shallow', sum(r['y'] == 15 for r in result))
     for i in (np.argmin(g), np.argmax(g)):
-        print('gain', g[i], primary[i])
+        r = primary[i]
+        print('gain', g[i], r['b'], r['row'], 'X, expected, joint, adjusted, Y',
+              r['x'], r['expected'], r['joint'], r['adjusted'], r['y'])
     print('overlapping outcomes removed', len(test)-len(list(disjoint(test))))
     report('disjoint', list(disjoint(result)))
     for key in TRAIN:
         report('omit '+key, predict([r for r in train if r['group'] != key], test))
     report('swap', predict(select(tags, TRAIN, swap=True), test))
     report('guard 90', predict(select(tags, TRAIN, guard=90), select(tags, TEST, guard=90)))
+    checks(tags, result)
 
 
 if __name__ == '__main__':
