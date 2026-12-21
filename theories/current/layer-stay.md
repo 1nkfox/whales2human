@@ -11,6 +11,10 @@ recent movements and activity, giving the buzz extra weight made the
 average forecast a little worse. It also hurt on all three earlier
 deployments. Only two groups in each test had enough examples to
 meet the [planned minimum](../../experiments/layer-stay-plan.md).
+When we added a third whale from one of those dates, [three overlapping
+forecasts](#one-ascent-three-forecasts) accounted for 94.5% of the net
+gain on 255b/d. With equal weight per episode, the buzz adjustment
+increased average loss on both extra pairs.
 
 ## What was predictable?
 
@@ -186,7 +190,8 @@ and leave the original averages unchanged.
 | 255b/d | 3/10 | 7/19 | .644151 | .634701 | +.009451 |
 | 255c/d | 2/8 | 2/8 | .483814 | .500066 | −.016251 |
 
-**Only one direction improved.** Predicting b from d helped on average
+**Only one direction improved with equal weight per forecast.**
+Predicting b from d helped on average
 (+.030929 over 19 forecasts). Predicting d from b hurt (−.031359 over
 10). Both c → d and d → c lost (−.023950 over 10 and −.003419 over 6).
 At 255d row 43284, the start on 255c row 42820 raised the forecast
@@ -211,7 +216,7 @@ ordered exclusions were 255 and 54 for B history, 604 and 238 for A
 history or timing, 163 and 169 shallow, 268 and 275 outside the band
 and zero for follow-up.
 
-**Two post hoc checks.** Removing each uninterrupted run of eligible
+**Post hoc checks.** Removing each uninterrupted run of eligible
 minutes on one recipient left gains of +.000575 to +.016599 across
 12 runs for b/d and −.020606 to −.008843 across 11 for c/d. Three
 consecutive stays on b (rows 42006–42008) account for most of the
@@ -226,6 +231,67 @@ gave +.011999. For c/d both shifts lost (−.023658 on 20 and −.013638
 on 16). These shifts test dependence on bin assignment. There is no
 measurement here of clock error or of which buzz reached another whale.
 
-The independent implementation matched all 45 additional forecasts.
-This one reused date cannot meet the three-group minimum. The result
-remains **inconclusive**.
+## One ascent, three forecasts
+
+**The ascent was already under way.** On 12 September 2019, 255b rose
+from 1,902 m at 12:27:43 to 1,667 m at 12:31:43 UTC, a rise of 235 m
+before six consecutive minutes with at least one buzz start each on
+255d (12:32–12:38, [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
+rows 43471–43476). Both animals had earlier marks. The 255b tag recorded
+buzz starts in each minute beginning at 12:28:43 through 12:33:43,
+and 255d had starts at 12:29 and 12:30. We can time the climb relative
+to this sequence only.
+
+Why three forecasts? At the six corresponding prediction times, b was
+208, 124, **54, 17, 51** and 76 m deeper than the respective centers.
+Only the three bold offsets passed the 75 m screen. Each forecast came
+103.2 s after the marked minute ended. Times below are rounded to seconds.
+
+| Minute on d (row) | Forecast on b (row) | Center | Stay probability | Two later b rows |
+| --- | --- | ---: | ---: | --- |
+| 12:34 (43473) | 12:36:43 (42006) | 1,301 m | .173 → .201 | 42007, **42008** |
+| 12:35 (43474) | 12:37:43 (42007) | 1,269 m | .438 → .462 | **42008**, **42009** |
+| 12:36 (43475) | 12:38:43 (42008) | 1,228 m | .496 → .526 | **42009**, 42010 |
+
+The slowdown came later in the climb. In successive minutes ending
+at 12:36:43 through 12:40:43, b rose 106.2, 69.4, 6.5, 20.4 and 90.7 m.
+The second and third forecasts already included some slowing in b's
+history. The six checks used **four distinct depths**. Each forecast
+held its own center fixed, but d was also ascending. The last depth
+(1,168 m) was inside the third band and outside the first.
+The record supports one ascent with a brief slowdown. It cannot
+establish three separate reactions, or even that b heard d.
+
+## Equal weight per episode
+
+This [exploratory check](../../experiments/layer-stay-plan.md#episode-weighting-after-inspecting-the-ascent)
+followed inspection of b/d. The three gains summed to .259115 nats
+out of .274068 **net across both directions**. Removing them left
++.000575 per forecast. Replacing just these three by their mean and
+keeping the other 26 at full weight still gave **+.003753**.
+
+Apply one rule to every forecast within each pair. An episode is a
+maximal run of eligible minutes on the same recipient. A skipped
+minute or a change of recipient starts a new run. Include singletons.
+Average each model's log losses within each run, then average those
+means equally. No forecasts, training rows or outcomes change.
+
+| Pair | Forecasts → runs | History loss | With buzz | Gain | Gain using first only | Last only |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 255b/d | 29 → 12 | .593666 | .603914 | **−.010249** | +.014009 | −.012982 |
+| 255c/d | 16 → 11 | .451737 | .467013 | **−.015276** | −.016510 | −.014769 |
+
+**Why did b/d change sign?** Predicting b from d still helped (+.021432),
+but its share fell from 19/29 minutes to 6/12 runs. Predicting d from b
+lost more (−.041929 over six runs). One costly singleton was d row
+43398. A zero on b lowered the probability from .538 to .444 and d
+stayed. Dropping that run alone restored a positive gain (+.006156).
+Omitting each run in turn gave −.019032 to +.006156 on b/d and
+−.020014 to −.004066 on c/d under equal run weights.
+
+The [second implementation](../../experiments/README.md#third-tag-on-12-september-2019)
+matched all 45 forecasts and both episode averages. Episodes can share
+a dive. Neither weighting gives reliable evidence of a response on
+this single reused date. The planned verdict remains **inconclusive**.
+Test new paired encounters with measured buzz arrivals, prey depth
+and movement before arrival. Specify episode boundaries before scoring.

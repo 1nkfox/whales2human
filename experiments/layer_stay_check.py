@@ -133,10 +133,11 @@ def check_episodes(tags, partner, data, losses, text):
     assert (weights > 0).all()
     base, cue = np.average(losses, axis=1, weights=weights)
     print("Equal episodes", len(runs), base, cue, "gain", base - cue)
-    line = next((s for s in text.splitlines() if s.startswith("equal episodes ")), None)
-    if line is None:
+    summaries = [s for s in text.splitlines() if s.startswith("equal episodes ")]
+    if not summaries:
         print("No episode summary to compare in supplied details")
         return
+    line, = summaries
     count, *scores = line.split()[2:]
     assert int(count) == len(runs)
     np.testing.assert_allclose([float(s.split("=")[1]) for s in scores],

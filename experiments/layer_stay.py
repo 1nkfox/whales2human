@@ -232,7 +232,7 @@ def episode_checks(df):
         print(label, len(table), f"base={table.base.mean():.8f}",
               f"cue={table.cue.mean():.8f}", f"gain={table.gain.mean():.8f}")
     for b, rows in means.groupby(grouped.B.first()):
-        print("equal episodes on", b, len(rows), "gain", round(rows.gain.mean(), 8))
+        print("recipient", b, "episodes", len(rows), "gain", round(rows.gain.mean(), 8))
 
 
 def ascent(tracks, df):
@@ -240,6 +240,8 @@ def ascent(tracks, df):
     b, d = tracks["255b"], tracks["255d"]
     focus = df.B.eq("255b") & df.b_row.between(42006, 42008)
     rows = df[focus].sort_values("time")
+    if rows.a_row.tolist() != [43473, 43474, 43475]:
+        raise ValueError("Check 255d cue alignment for the 255b ascent")
     i = np.flatnonzero(b.row == rows.b_row.iloc[0]).item()
     j = np.flatnonzero(d.row == rows.a_row.iloc[0]).item()
     print("255b run gain sum / pair net", rows.gain.sum(), df.gain.sum(),
@@ -250,6 +252,7 @@ def ascent(tracks, df):
     def utc(t):
         return pd.Timestamp(t * 100, unit="ms", tz="UTC").strftime("%H:%M:%S.%f")[:-5]
 
+    # Show ten prior minutes on b and five on d, through b's final check.
     print("255b UTC, row, depth m, rise since previous sample m, buzz in minute starting here")
     for k in range(i-10, i+len(rows)+2):
         print(utc(b.time[k]), b.row[k], round(b.depth[k], 2),

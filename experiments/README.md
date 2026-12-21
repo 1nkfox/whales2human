@@ -4296,3 +4296,24 @@ leaves 20 and 12 cases for b/d, 14 and 13 for c/d. The checker
 reconstructs each cut and the shared recipient counts. The scorer
 also reports omission of consecutive runs and shifts of 255d alone.
 Keep both pair scores separate from the original averages.
+
+The same loop reproduces the [ascent and episode comparison](../theories/current/layer-stay.md#one-ascent-three-forecasts).
+In each output, look for `equal episodes`. Within a pair, consecutive
+eligible minutes on the same recipient form one run, even if the buzz
+flag changes. Expect the following mean log losses and gains in nats.
+
+```text
+equal episodes 12 base=0.59366590 cue=0.60391447 gain=-0.01024857
+equal episodes 11 base=0.45173674 cue=0.46701316 gain=-0.01527642
+```
+
+The scorer averages losses per run, then across runs. The checker walks
+the original minute grid and weights each forecast by the inverse of its
+run length. It checks the run count and both losses and gain within 1e−7.
+The scorer also prints the gain after dropping each run under both
+weightings, first and last forecasts alone and gains by recipient.
+
+In `255b.txt`, the UTC trace shows the approach, marks and check rows.
+Rows 42006–42008 reuse checks 42008 and 42009. Their summed gain is
+.259115 of .274068 net. Giving only these three a combined weight of
+one leaves +.003753. All these comparisons are post hoc.
