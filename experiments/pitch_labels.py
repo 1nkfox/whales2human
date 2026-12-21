@@ -17,12 +17,15 @@ def key(c):
 
 def intersection(hand, auto):
     by_key = {key(c): c for c in auto}
-    both = [c for c in hand if key(c) in by_key]
+    both = []
     assert len(by_key) == len(auto) and len(set(map(key, hand))) == len(hand)
-    for c in both:
+    for c in hand:
+        if key(c) not in by_key:
+            continue
         a = by_key[key(c)]
         assert all(c[k] == a[k] for k in ("date", "t0", "ctype", "x", "y2"))
-        c["auto"] = a["cue"]
+        both.append(dict(c, auto=a["cue"]))
+    assert len({c["row"] for c in both}) == len(both)
     return both
 
 
@@ -64,7 +67,7 @@ def score(rows, cue, *, train=None, test=None, clip=False, report="", details=Fa
     if report:
         print(f"mean {base:.6f} {aug:.6f} {base-aug:+.6f} previous {prev:.6f}",
               f"wins {wins}/{len(losses)}")
-    return base - aug, wins
+    return float(base - aug), int(wins)
 
 
 def labels(rows):
@@ -99,6 +102,51 @@ def coverage(full, both, name):
     return ff, cc, training, testing
 
 
+def bounds(rows, lab, diff):
+    """Refit all disputed bits in batches. Eliminate baseline coefficients first.
+
+    With unpenalized intercept, the raw binary column gets a penalty equal
+    to its training variance. Eliminating the other columns from the ridge
+    normal equations leaves one scalar coefficient per candidate labelling.
+    """
+    x = np.array([c["x"] for c in rows])
+    y = np.array([c["y2"] for c in rows])
+    days = np.array([c["date"] for c in rows])
+    n = 2 ** len(diff)
+    by_day = []
+    for day in sorted(set(days)):
+        tr, te = days != day, days == day
+        sd = x[tr].std(axis=0)
+        z = np.column_stack((np.ones(len(x)), (x-x[tr].mean(axis=0))/np.where(sd, sd, 1)))
+        penalty = np.diag([0.] + [parent.RIDGE]*x.shape[1])
+        fit = np.linalg.solve(z[tr].T @ z[tr] + penalty, z[tr].T)
+        residual = y - z @ (fit @ y[tr])
+        gains = np.empty(n)
+        for start in range(0, n, 1024):
+            ix = np.arange(start, min(n, start+1024))
+            cue = np.tile(lab[:, 0], (len(ix), 1))
+            cue[:, diff] = (ix[:, None] >> np.arange(len(diff))) & 1
+            u = cue[:, tr]
+            projection = u @ fit.T
+            denom = (u*u).sum(1) - (projection * (u @ z[tr])).sum(1)
+            variance = u.var(axis=1)
+            assert np.all(variance > 0)
+            beta = (u @ residual[tr]) / (denom + parent.RIDGE*variance)
+            change = (cue[:, te] - projection @ z[te].T)*beta[:, None]
+            gains[ix] = (residual[te]**2 - (residual[te]-change)**2).mean(1)
+        by_day.append(gains)
+        print(day, "gain range", min(gains), max(gains), "positive", (gains > 0).sum())
+    means = np.mean(by_day, axis=0)
+    wins = (np.array(by_day) > 0).sum(axis=0)
+    print("all resolutions", n, "range", min(means), max(means),
+          "positive", (means > 0).sum(), "dates won", Counter(map(int, wins)))
+    # Direct full-design refits at both endpoints and both extremes.
+    for j in (0, n-1, means.argmin(), means.argmax()):
+        cue = lab[:, 0].copy()
+        cue[diff] = (j >> np.arange(len(diff))) & 1
+        np.testing.assert_allclose(score(rows, cue), (means[j], wins[j]), rtol=0, atol=1e-8)
+
+
 def sensitivities(rows, exhaustive):
     lab = labels(rows)
     diff = np.flatnonzero(lab[:, 0] != lab[:, 1])
@@ -113,14 +161,7 @@ def sensitivities(rows, exhaustive):
             flipped[i] = lab[i, ::-1]
             print("flip", rows[i]["row"], *(score(rows, q)[0] for q in flipped.T))
     if len(diff) <= 16 or exhaustive:
-        results = []
-        for assignment in itertools.product((0, 1), repeat=len(diff)):
-            cue = lab[:, 0].copy()
-            cue[diff] = assignment
-            results.append(score(rows, cue))
-        gains, wins = zip(*results)
-        print("all resolutions", len(gains), "range", min(gains), max(gains),
-              "positive", sum(g > 0 for g in gains), "dates won", Counter(wins))
+        bounds(rows, lab, diff)
 
     def remove(indices):
         keep = [r for i, r in enumerate(rows) if i not in indices]
@@ -132,6 +173,10 @@ def sensitivities(rows, exhaustive):
         print("omit", d, *gain)
         keep = [r for r in rows if r["date"] != d]
         print("bounded", *(score(keep, q, clip=True)[0] for q in labels(keep).T))
+        for day in sorted(set(days) - {d}):
+            train_depth = [r["x"][0] for r in keep if r["date"] != day]
+            test_depth = [r["x"][0] for r in keep if r["date"] == day]
+            print(day, "max B depth train/test", max(train_depth), max(test_depth))
         if d == days.most_common(1)[0][0]:
             dominant = gain
     gains = []
@@ -158,9 +203,9 @@ def leverage(root, hand, both):
         restored[row] = score(hand, q, train=mask | one, test=mask)[0]
     print("automatic readings on hand-only cases", reasons)
     for action, values in (("omit", omitted), ("restore", restored)):
+        extremes = min(values, key=values.get), max(values, key=values.get)
         print(action, "one training row: positive", sum(v > 0 for v in values.values()),
-              "min/max (row, gain)", *[(k, values[k]) for k in
-                                        (min(values, key=values.get), max(values, key=values.get))])
+              "min/max (row, gain)", *[(k, values[k]) for k in extremes])
 
 
 def rotations(rows, observed):
@@ -184,7 +229,7 @@ def rotations(rows, observed):
     return cutoff
 
 
-def timing(root, rows):
+def timing(root, rows, details):
     """Placebo before A starts and second view on B, with both histories rebuilt."""
     codas, dates = parent.load(root)
     flags = parent.flags(codas, dates)
@@ -259,8 +304,12 @@ def timing(root, rows):
         marked.append(new)
         residuals.append(b.end-tb)
         other = [t for w in codas[y] if w != b for t in clicks(w)]
-        if not any(abs(t-s) <= .010 for s in clicks(b) for t in other):
+        competing = any(abs(t-s) <= .010 for s in clicks(b) for t in other)
+        if not competing:
             clear.append(new)
+        if details:
+            print("linked rows A B", a.row, b.row, "end residual (s)", f"{b.end-tb:+.7f}",
+                  "competing mark", competing)
     print("W02 buffer crossings", buffered)
     print("earlier exclusions", lost, "second-view exclusions", missing)
     keep = set(map(key, earlier))
@@ -269,7 +318,8 @@ def timing(root, rows):
     if residuals:
         print("marked minus mapped end seconds min/median/max", min(residuals),
               np.median(residuals), max(residuals))
-    compare(marked, "second-view")
+    print("second-view disagreements", [c["row"] for c in marked if c["cue"] != c["auto"]])
+    compare(marked, "second-view", details=details)
     compare(clear, "no-competing-mark")
 
 
@@ -309,7 +359,7 @@ def main():
     leverage(args.root, hand, rows)
     omissions = sensitivities(rows, args.exhaustive)
     cutoff = rotations(rows, gains)
-    timing(args.root, rows)
+    timing(args.root, rows, args.details)
     verdict = "inconclusive"
     if supported >= 3:
         if min(gains) <= 0:
