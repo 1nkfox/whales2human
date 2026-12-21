@@ -117,3 +117,23 @@ Require ≥6 agreements in each part, ≥80% support on available
 timestamps and better held support than alternative windows
 and other files. Check against the other eight WAVs and the
 second channel. Never use a fitted offset to change a score.
+
+## Development observation before April
+
+Eight March and 28 March supplied 189 and 375 forecasts.
+The rule lost on both. 44.2705 → 44.8363 ms vs 37.0024
+repeating the last interval. Rotation tail .961. Neither
+1 February nor 21 March supplied a pair. Name alone adds
+49 cases on 1 February by ignoring a disagreement between
+observation IDs. Test exactly the planned forecast in April.
+Keep the disputed-key exclusion even if it leaves too little
+to decide a claim about animals.
+
+Audio checks per local block, using 0.4 ms RMS, a 5× median
+threshold and ±10 ms peak suppression. Choose an integer-ms
+file offset maximizing training agreements, then earliest in
+ties. Require the full test window within the reported length.
+For alternate fits exclude offsets within 11 s. Compare the
+chosen held count with the strongest held count on the eight
+other-date clips after separately fitting each of their
+first windows. Also show hits on channel 2 without refitting.
