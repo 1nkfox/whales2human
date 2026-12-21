@@ -4237,7 +4237,8 @@ Scores [T-1002](../theories/failed/sync-buildup.md): cross-role onsets within 0.
 ```sh
 D="$HOME/whales2human-inputs"
 python3 -I experiments/sync_buildup.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/sync_buildup_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Expect the self-test to pass, then **39 exchanges on 7 dates**, ratios **1.93** early and **1.66** late, mean contrast **−0.195** and sign-flip p **0.0295**. `--self-test` runs the synthetic check alone. See the [frozen plan](sync-buildup-plan.md).
+Expect the self-test to pass, then **39 recordings on 7 dates**, ratios **1.93** early and **1.66** late, mean contrast **−0.195** and sign-flip p **0.0295**. `--self-test` runs the synthetic check alone. The second command was written after review: it finds **four pairs** of recordings that are two views of one exchange and prints mean contrast **−0.175 to −0.158** and p **0.0718 to 0.0973** over the 16 ways of keeping one view each, the result without the largest exchange, and the effect of the scorer's role filter. See the [frozen plan](sync-buildup-plan.md).
 

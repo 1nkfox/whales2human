@@ -1,6 +1,8 @@
 # T-1002 · Does synchrony between voices build up during an exchange?
 
-**No. The prediction failed, and the difference ran the other way.** If voices align because they entrain to each other, alignment should be weaker early in an exchange than late. In 39 Dominica exchanges it was **stronger early**: cross-voice onsets within half a second ran at **1.93 times** the rate their rhythms explain in the first half and **1.66 times** in the second. The frozen rule reads this as *decay*. That reading is fragile, it rests on reused dates, and it should be treated as an exploratory pattern, not a finding.
+**No. The prediction failed.** If voices align because they entrain to each other, alignment should be weaker early in an exchange than late. It was not: cross-voice onsets within half a second ran at **1.93 times** the rate their rhythms explain in the first half and **1.66 times** in the second.
+
+**Corrected after review: the opposite pattern is not established either.** The first report counted 39 recordings, and the frozen rule read them as *decay*. Four of those 39 are the same exchange heard on a second tag. With one view per exchange, 35 remain, the difference is no longer significant (p = 0.07 to 0.10), and the frozen rule reads **standing**: an excess in both halves and no reliable difference between them. [What changed](#correction-after-review).
 
 What does hold in both halves is the co-onset excess itself, which [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) reported on another annotation of these recordings.
 
@@ -35,9 +37,43 @@ Mean D = **−0.195** over 39 exchanges; 15 positive, 24 not; sign-flip p = **0.
 | 2015-03-26 | 8 | −0.127 |
 | 2015-03-31 | 10 | −0.473 |
 
-Five of seven dates are negative, and without 2015-03-02 the mean is −0.334 (p = 0.0005). Those are the three conditions the plan set for *decay*, so that is the frozen reading. **Build-up, the prediction under test, is rejected**: it needed a positive mean and got a negative one.
+Five of seven dates are negative, and without 2015-03-02 the mean is −0.334 (p = 0.0005). Those are the three conditions the plan set for *decay*, so that was the frozen reading on 39 views; with one view per exchange it is *standing* ([correction](#correction-after-review)). **Build-up, the prediction under test, is rejected**: it needed a positive mean and got a negative one.
+
+## Correction after review
+
+[@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/1002#pullrequestreview-6446454990) recounted every number independently and found three things the first report got wrong or left out. I recomputed each with [a separate script](../../experiments/sync_buildup_review.py); the frozen numbers above are unchanged and stay on record.
+
+**Two views of one exchange were counted twice.** Four pairs of eligible recordings are the same codas on two tags of one date, at a constant clock offset:
+
+| Recordings | Clock offset | Onsets matching within 0.1 s | D of each view |
+| --- | ---: | ---: | ---: |
+| sw090a001 and sw090b001 | −1449.80 s | 29 of 29 | −0.42, −0.23 |
+| sw090a004 and sw090b004 | −1449.67 s | 44 of 45 | −0.46, −0.58 |
+| sw090a005 and sw090b005 | −1449.65 s | 22 of 22 | −0.36, −0.32 |
+| sw119a001 and sw119b001 | −1870.16 s | 24 of 24 | −0.69, −0.83 |
+
+All eight views are negative, so each of these exchanges voted twice for decay. That breaks [the rule on duplicate views](../../experiments/README.md#which-recordings-count). My own duplicate check looked for one coda credited to two roles inside a recording and could not see this.
+
+| | Exchanges | Mean D | Sign-flip p | Early, late co-onsets | Reading |
+| --- | ---: | ---: | ---: | ---: | --- |
+| First report, both views | 39 | −0.195 | 0.030 | 232, 180 | decay |
+| **One view per exchange, all 16 choices** | **35** | **−0.158 to −0.175** | **0.072 to 0.097** | **216, 173–174** | **standing, 16 of 16** |
+
+Both halves stay above their null (97.5% values 149–153 and 131–132), and five of seven dates stay negative. Build-up is rejected either way.
+
+**A statistic the plan required was missing.** Without the largest exchange (sw061b003, 731 codas, 34% of all co-onsets): mean D −0.198, 23 of 38 negative, p = 0.026, on the 39 views.
+
+**The scorer filtered roles and the plan did not say so.** In each half the scorer dropped roles with fewer than three codas from both the count and the null. The plan's wording counts any pair of different roles. Counting every role gives 237 and 187 co-onsets, mean D −0.220, p = 0.006, so the filter did not favour the reported result, but it should have been stated. The exclusion counts also depend on the order of two checks: as scored, 49 recordings lack two roles with three codas and 5 have a half under 20 s; checking sparseness in either half first gives 52 and 2. The 39 eligible are the same.
+
+Reported by reviewers and not recomputed here:
+
+- **The halves differ in density** ([review](https://github.com/DenisSergeevitch/whales2human/pull/1002#pullrequestreview-6446454990)). Early halves are shorter and denser, and the +0.5 smoothing pulls the sparser late half toward 1. Under equal excess in both halves the expected D is already about −0.02 to −0.05. The synthetic self-test used equal-density halves and could not catch this.
+- **Splitting by time instead of count** gives D −0.10, p = 0.32 (same review).
+- **The annotation-start rival** ([@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1002#issuecomment-7922920932)): only four early co-onsets touch the first annotated half-second; excluding the opening time region removes 38–41% of the contrast; with that cut and 31 March left out, D is about zero.
 
 ## Why the decay reading should not be leaned on
+
+- **It does not survive counting each exchange once.** See the correction above.
 
 - **It depends on one date.** Leaving out 2015-03-31 gives mean D −0.099, p = 0.34, with 15 exchanges positive and 14 not. Leaving out 2014-04-29 or 2015-03-19 gives p ≈ 0.07.
 - **It depends on the window.** At 0.25 s the mean is −0.136 (p = 0.31) and at 1 s it is −0.096 (p = 0.32). Only the pre-set 0.5 s window crosses 0.05. The ratios stay above 1 in both halves at every window (2.10 and 2.00; 1.45 and 1.34).
@@ -65,8 +101,9 @@ Five of seven dates are negative, and without 2015-03-02 the mean is −0.334 (p
 ```sh
 D="$HOME/whales2human-inputs"
 python3 -I experiments/sync_buildup.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/sync_buildup_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Fixed seed, no third-party package, about a minute. Expect 39 exchanges, ratios 1.93 and 1.66, mean D −0.195, sign-flip p 0.0295. `--self-test` runs the synthetic check alone.
+Fixed seed, no third-party package, a few seconds each. Expect 39 recordings, ratios 1.93 and 1.66, mean D −0.195, sign-flip p 0.0295. `--self-test` runs the synthetic check alone. The second command, written after review, lists the four duplicate groups and prints mean D −0.175 to −0.158 and p 0.0718 to 0.0973 over the 16 ways of keeping one view per exchange.
 
 [Plan](../../experiments/sync-buildup-plan.md) · [Replay](../../experiments/README.md#synchrony-build-up) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s01-dominica-dialogues)
