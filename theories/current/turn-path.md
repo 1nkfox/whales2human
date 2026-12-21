@@ -118,6 +118,39 @@ the small date matters. The corrected forecast fell from 14.417 to
 12.975°/s against 4.777. On line 3559 it fell from 3.715 to 3.343
 against 5.203, making the miss worse.
 
+## Which paired arrivals were excluded?
+
+[@vezmenov’s #454](https://github.com/DenisSergeevitch/whales2human/pull/454)
+found that the cut hurt the receiving wearer on paired calls. Its 101 pairs
+include either wearer as recipient. We wanted to know whether removing
+paired arrivals had created the gain here. We kept our original receiver
+on each date and changed only the cross-tag screen. We knew both reports
+before [planning this check](../../experiments/turn-path-screen.md).
+
+**Only 37 of the 115 cross-tag exclusions correspond to #454 recipients on our
+chosen tags.** We recovered 158 links using the [#244 clocks](../failed/vowel-move.md)
+and #454's role and uniqueness rules. After spacing, 101 remained.
+The receiving tag was ours in 4, 0, 14 and 19 cases on 119a, 078a, 090a
+and 091a respectively. The other 64 used the opposite receiver. The
+remaining 78 of our 115 exclusions match intervals across tags without
+qualifying for this paired comparison. They can include mistaken credits.
+
+| Receiver sample | Cases | Corrected gain | Gain less earlier control | Date tail | Five later dates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 769 | +0.008507 | +0.016193 | 13/2,048 | −0.000604 |
+| Restore the 37 paired arrivals | 806 | +0.004914 | +0.012691 | 12/2,048 | −0.004594 |
+| Restore all 115 | 884 | +0.003723 | +0.009837 | 13/2,048 | −0.005242 |
+
+Restoring the 37 reduced the gain by 42%. The prediction that this
+would erase the gain failed. Even the weakest single-date omission left
++0.001613. On 806 cases the matched forecast with the cut scored
+0.258375 against 0.236170 for simply repeating the preceding two seconds.
+With all 884, cutting that simpler forecast gave a small loss (−0.000037
+gain). The first pitch convention failed on all three panels.
+[Two calculations](../../experiments/README.md#which-paired-arrivals-were-excluded)
+agreed on every exported row. These are nested selections on the same
+dates. Only #454 compares caller and recipient at the same event.
+
 ## Coverage and next test
 
 [Assayag, Gero, Paradise and Diamant, DSWP S19A](../../SOURCES.md#s19a-retagged-deployment)

@@ -4280,3 +4280,28 @@ The extra output checks both sensor conventions on all 12 files and
 rebuilds the history for the later forecasts. At +6, +12 and +18 s
 all three gains are negative. A separate check at seven offsets keeps
 767 common cases. No test here establishes hearing.
+
+### Which paired arrivals were excluded?
+
+For the [#454 follow-up](../theories/current/turn-path.md#which-paired-arrivals-were-excluded)
+keep the files above. Unzip four more S06 v2 files from the same archive
+for the timing and coverage checks on the second tag. Only one receiver
+per date contributes to the forecasts.
+
+```sh
+for t in 14_119b 15_078c 15_090b 15_091b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+"$P" -IB experiments/turn_screen.py "$D" --cases "$D/screen.tsv"
+"$P" -IB experiments/turn_screen_check.py "$D" --cases "$D/rescreen.tsv"
+cmp "$D/screen.tsv" "$D/rescreen.tsv"
+```
+
+Each of the 884 rows gives the S19A line, receiver tag and group.
+For each pitch convention (first, then corrected) the next four fields
+are the observed and predicted path rates at the mark and then at −6 s.
+The second program also checks the hashes of both original 769-row case
+tables at six decimal places. Expect 37 paired additions and 78 others.
+Gains with corrected pitch are +0.008507 on the original rows, +0.004914
+including the paired arrivals and +0.003723 on all rows.
