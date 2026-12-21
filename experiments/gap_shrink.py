@@ -29,6 +29,7 @@ def read(path):
 
 
 def sample(tags):
+    positive_first = 0
     for e, (left, right) in PAIRS.items():
         a, b = tags[left], tags[right]
         counts, used, lag = Counter(), set(), Counter()
@@ -55,6 +56,7 @@ def sample(tags):
                 counts["both"] += 1
                 continue
             cue = int(p[1][3])
+            positive_first += int(cue and p is windows[0])
             counts[cue] += 1
             lag[u-t] += 1
             def rates(w):
@@ -64,8 +66,27 @@ def sample(tags):
             X, Y = (w[4][1]-w[3][1] for w in (p, r))
             g, h = features[3], abs(X-Y)
             share = (g-abs(x[1]-Y)+abs(X-y[1])-h)/2
-            yield [e, p[2][0], r[2][0], share, h, *features, cue]
+            other = (g-abs(X-y[1])+abs(x[1]-Y)-h)/2
+            yield [e, p[2][0], r[2][0], share, h, *features, cue, other]
         print(e, len(a), len(b), "unused right", len(b)-len(used), counts, lag)
+    print("positives on first listed tag", positive_first)
+
+
+def contributions(data, other):
+    share, target, gap, cue = data[:, 3], data[:, 4], data[:, 8], data[:, -1]
+    for flag in (1, 0):
+        keep = cue == flag
+        print("flag", flag, "n, narrowed, mean gaps", keep.sum(),
+              (target[keep] < gap[keep]).sum(), gap[keep].mean(), target[keep].mean())
+        if not flag:
+            remainder = gap[keep]-target[keep]-share[keep]
+            print("first by subtraction, positive, above tolerance",
+                  (remainder > 0).sum(), (remainder > 1e-9).sum())
+        for role, values in (("A" if flag else "first", other[keep]),
+                             ("B" if flag else "second", share[keep])):
+            print(role, "positive, near zero, above tolerance, mean",
+                  (values > 0).sum(), (abs(values) <= 1e-9).sum(),
+                  (values > 1e-9).sum(), values.mean())
 
 
 def score(data, cue):
@@ -131,4 +152,7 @@ if __name__ == "__main__":
     parser.add_argument("file", type=Path)
     parser.add_argument("--rows", action="store_true")
     args = parser.parse_args()
-    run(np.array(list(sample(read(args.file))), dtype=float), args.rows)
+    records = np.array(list(sample(read(args.file))), dtype=float)
+    data = records[:, :-1].copy()
+    contributions(data, records[:, -1])
+    run(data, args.rows)

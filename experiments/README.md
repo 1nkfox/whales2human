@@ -4246,4 +4246,7 @@ Expect numeric timestamps (POSIX class warnings), 17,710 archive rows,
 Lag counters use tenths of seconds, second minus first. Cases give group,
 one-based boundary rows (positive tag first, otherwise listed order), flag,
 older, current and future rate gaps, second animal contribution, history
-and augmented absolute errors in m/min. No manual selection.
+and augmented absolute errors in m/min. The post-review summary
+gives contribution counts in both tag orders. For two-zero windows
+the first tag gives 555 positive contributions directly or 559 by
+subtraction, both 549 above 1e-9 m/min. No manual selection.
