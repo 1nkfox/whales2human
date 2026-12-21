@@ -106,7 +106,7 @@ class Test:
                      for x in self.values[1:])
 
 
-def select(seq, bad, counts):
+def select(seq, bad, counts, any_pair=False):
     nt = Counter(r.t for r in seq)
     for b in seq:
         if not b.wearer:
@@ -118,58 +118,88 @@ def select(seq, bad, counts):
         if len(recent) < 2:
             counts['few roles'] += 1
             continue
-        c, a = sorted(recent.values(), key=lambda q: -q.t)[:2]
-        if (not a.other or not c.other or not a.gap or not c.gap
-                or nt[a.t]+nt[c.t]+nt[b.t] > 3 or max(a.marks[1], c.marks[1])+100*MS > b.t):
-            counts['two cues unavailable'] += 1
-            continue
-        earlier_last = a.t+4*a.gap > c.t+4*c.gap
-        counts['H1 before P'] += earlier_last
-        p = next((q for q in reversed(h) if q.role == 1), None)
-        if not p or not p.wearer or not p.end or p.end >= b.t or nt[p.t] > 1:
-            counts['no usable P'] += 1
-            continue
-        if {p.line, b.line} & bad:
-            counts['credit'] += 1
-            continue
-        if not b.end:
-            counts['incomplete target'] += 1
-            continue
-        rows = a, c, p, b
-        flags = ('both_recent',) if a.t > p.t else ('older_cue',)
-        if b.t-p.t <= 5*S:
-            flags += ('recent_P',)
-        counts['eligible'] += 1
-        if earlier_last:
-            stay = log(p.gap/MS)
-            delta = [(log(q.gap/MS)-stay)/4 for q in (a, c)]
-            yield Test('H1', b.t, rows, (log(b.gap/MS), stay, stay+delta[0], stay+delta[1]), flags)
-        if p.n >= 3 and b.n >= 3:
-            counts['H2 long enough'] += 1
-            when = b.t+p.marks[2]-p.t
-            projected = [r.t+i*r.gap for r in (a, c) for i in range(1, 5)
-                         if r.t+i*r.gap > b.t]
-            if projected:
-                counts['H2 future mark'] += 1
-                nearest = min(projected, key=lambda t: (abs(t-when), t))
-                if abs(nearest-when) <= 50*MS:
-                    base = (p.marks[2]-p.marks[1])/MS
-                    delta = 25 if when >= nearest else -25
-                    values = ((b.marks[2]-b.marks[1])/MS, base, base+delta, base-delta)
-                    near = any(abs(t-b.marks[2]) <= 50*MS for r in (a, c) for t in r.marks)
-                    yield Test('H2', b.t, rows, values, flags+('observed_near' if near else 'far',))
+        ordered = sorted(recent.values(), key=lambda q: -q.t)
+        pairs = [(ordered[1], ordered[0])]
+        if any_pair:
+            pairs = [(a, c) for a, c in combinations(h, 2) if a.role != c.role]
+        for a, c in pairs:
+            if (not a.other or not c.other or not a.gap or not c.gap
+                    or nt[a.t]+nt[c.t]+nt[b.t] > 3 or max(a.marks[1], c.marks[1])+100*MS > b.t):
+                counts['two cues unavailable'] += 1
+                continue
+            earlier_last = a.t+4*a.gap > c.t+4*c.gap
+            counts['H1 before P'] += earlier_last
+            p = next((q for q in reversed(h) if q.role == 1), None)
+            if not p or not p.wearer or not p.end or p.end >= b.t or nt[p.t] > 1:
+                counts['no usable P'] += 1
+                continue
+            if {p.line, b.line} & bad:
+                counts['credit'] += 1
+                continue
+            if not b.end:
+                counts['incomplete target'] += 1
+                continue
+            rows = a, c, p, b
+            flags = ('both_recent',) if a.t > p.t else ('older_cue',)
+            if b.t-p.t <= 5*S:
+                flags += ('recent_P',)
+            counts['eligible'] += 1
+            if earlier_last:
+                stay = log(p.gap/MS)
+                delta = [(log(q.gap/MS)-stay)/4 for q in (a, c)]
+                yield Test('H1', b.t, rows, (log(b.gap/MS), stay, stay+delta[0], stay+delta[1]), flags)
+            if p.n >= 3 and b.n >= 3:
+                counts['H2 long enough'] += 1
+                when = b.t+p.marks[2]-p.t
+                projected = [r.t+i*r.gap for r in (a, c) for i in range(1, 5)
+                             if r.t+i*r.gap > b.t]
+                if projected:
+                    counts['H2 future mark'] += 1
+                    nearest = min(projected, key=lambda t: (abs(t-when), t))
+                    if abs(nearest-when) <= 50*MS:
+                        base = (p.marks[2]-p.marks[1])/MS
+                        delta = 25 if when >= nearest else -25
+                        values = ((b.marks[2]-b.marks[1])/MS, base, base+delta, base-delta)
+                        near = any(abs(t-b.marks[2]) <= 50*MS for r in (a, c) for t in r.marks)
+                        yield Test('H2', b.t, rows, values, flags+('observed_near' if near else 'far',))
 
-        prev = [next((q for q in reversed(h) if q.role == r.role and q.t < r.t), None)
-                for r in (a, c)]
-        if not all(q and q.other and nt[q.t] == 1 for q in prev):
-            continue
-        counts['H3 periods'] += 1
-        low, high = sorted((2*r.t-q.t-b.t)/MS for r, q in zip((a, c), prev))
-        duration = (p.end-p.t)/MS
-        if 0 < low < duration:
-            values = (b.end-b.t)/MS, duration, (low+duration)/2, (min(high, duration)+duration)/2
-            occupied = any(b.t < r.t < b.end and r.role in (a.role, c.role) for r in seq)
-            yield Test('H3', b.t, rows+tuple(prev), values, flags+('occupied' if occupied else 'open',))
+            prev = [next((q for q in reversed(h) if q.role == r.role and q.t < r.t), None)
+                    for r in (a, c)]
+            if not all(q and q.other and nt[q.t] == 1 for q in prev):
+                continue
+            counts['H3 periods'] += 1
+            low, high = sorted((2*r.t-q.t-b.t)/MS for r, q in zip((a, c), prev))
+            duration = (p.end-p.t)/MS
+            if 0 < low < duration:
+                values = (b.end-b.t)/MS, duration, (low+duration)/2, (min(high, duration)+duration)/2
+                occupied = any(b.t < r.t < b.end and r.role in (a.role, c.role) for r in seq)
+                yield Test('H3', b.t, rows+tuple(prev), values, flags+('occupied' if occupied else 'open',))
+
+
+def summary(rows):
+    by_tag = defaultdict(list)
+    for day, values in rows:
+        by_tag[day].append(values)
+    if not rows:
+        return (0, 0)
+    return (len(rows), len(by_tag),
+            *(round(mean(mean(row[i] for row in records) for records in by_tag.values()), 7)
+              for i in range(len(rows[0][1]))))
+
+
+def challenge(groups):
+    # Multiple cue assignments at a fixed B. Score only one choice per B.
+    for key in ('H1', 'H2', 'H3'):
+        entries = defaultdict(list)
+        for q in groups[key]:
+            entries[q.day, q.rows[3].line].append(q)
+        panel = []
+        for (tag, _), cases in entries.items():
+            base = cases[0].losses[0]
+            losses = [q.losses[1] for q in cases]
+            panel.append((tag, (base, min(losses), max(losses))))
+        print('any cues', key, 'assignments', len(groups[key]), 'cases dates base best worst',
+              *summary(panel), 'per tag', dict(Counter(d for d, _ in panel)))
 
 
 def metrics(qs):
@@ -184,7 +214,7 @@ def metrics(qs):
 
 def run(path, tags, details):
     streams, contested, close = read(path, tags)
-    groups = defaultdict(list)
+    groups, generous = defaultdict(list), defaultdict(list)
     counts = Counter()
     for seq in streams.values():
         counts['starts'] += len(seq)
@@ -192,9 +222,16 @@ def run(path, tags, details):
         seq.sort(key=lambda r: (r.t, r.line))
         for q in select(seq, contested, counts):
             groups[q.key].append(q)
+        for q in select(seq, contested, Counter(), any_pair=True):
+            generous[q.key].append(q)
     print('panel', tags[0], len(streams), 'recording keys', dict(counts))
     print('cases dates baseline candidate rival saving')
+    for key in ('H1', 'H2', 'H3'):
+        if not groups[key]:
+            print(key, 'no eligible cases')
     for key, qs in sorted(groups.items()):
+        if not qs:
+            continue
         qs.sort(key=lambda q: (q.day, q.time, q.rows[0].line))
         used = set()
         for q in qs:
@@ -217,6 +254,8 @@ def run(path, tags, details):
             for q in qs:
                 print('row', key, *(r.line for r in q.rows), 'values',
                       *(round(x, 8) for x in q.values), 'flags', *q.flags)
+
+    challenge(generous)
 
 
 if __name__ == '__main__':
