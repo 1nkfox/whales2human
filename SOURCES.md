@@ -123,6 +123,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#50](https://github.com/DenisSergeevitch/whales2human/pull/50) | [T-50 overlapping endings](theories/current/offset.md) | Reused [S01](#s01-dominica-dialogues) development roles, starts and summed gaps for overlap, credit screening, endpoint forecasts and local swaps. Reused [S06](#s06-depth-and-posture) pressure for pre-onset depth and speed on seven tags. No new inputs. |
 | 2026-12-20 | @weals-theater · [#51](https://github.com/DenisSergeevitch/whales2human/pull/51) | [T-51](theories/failed/thirdvoice.md) | Reused [S01](#s01-dominica-dialogues) dialogue CSV on seven development dates, one deployment per date. Summed click intervals, counted recent local roles and forecast whether the next marked start fell outside a pair. No new sources or redistributed data. |
 | 2026-12-20 | @weals-theater · [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) | [T-53](theories/failed/resurfacing.md) | Reuse [S01](#s01-dominica-dialogues) starts, roles and intervals and [S06](#s06-depth-and-posture) v2 pressure and pitch for three-minute shallow visits. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw106a, sw114b, sw119b, sw061b, sw078a, sw085a and sw090b, plus sw106b, sw119a, sw078c and sw090a in the alternate selection. Require a unique non-focal match by tag, onset and four gaps within 1 ms before the coverage, depth and spacing screens. |
+| 2026-12-21 | @vezmenov · [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423) | [T02 / #423](theories/current/beam-pace.md) | [S2BM](#s2bm-bombyx), [S382B](#s382b-bleik-stereo), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · Stereo arrival times, waveform structure and level changes in two BOMBYX clips, 95 min at Bleik, 102 new CCES recordings and 117 busier minutes from #415. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -915,6 +916,82 @@ and the EC1 comparison. Published versions, [CC BY 4.0](https://creativecommons.
 Credit the original Dominica teams for field and acoustic attribution.
 Use only the group names and historical contrast for T-358. All scored
 intervals come from S28V, S01 or S19A.
+
+## S2BM BOMBYX
+
+**Marion Poupard, Maxence Ferrari, Paul Best and Hervé Glotin**
+(2022). [Passive acoustic monitoring of sperm whales and anthropogenic noise using stereophonic recordings in the Mediterranean Sea, North West Pelagos Sanctuary](https://doi.org/10.1038/s41598-022-05917-1).
+Scientific Reports. Article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Supplement p. 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+SHA-256 `0c6e6b8fc809540c980573bfeec132754ac637360c231ce7faeb12335d0911f2`.
+[One-whale](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM1_ESM.wav)
+and [two-whale](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM2_ESM.wav)
+examples according to the authors. Stereo PCM16, 50 kHz.
+[Audio pins and measurements](experiments/beam_audio.py).
+Use levels, timing, waveform peaks and stereo delay for
+[level and pace](theories/current/beam-pace.md). No separate WAV
+license found. No redistribution. Thanks to @GusevV1987 for
+the examples and detector design in
+[#421](https://github.com/DenisSergeevitch/whales2human/pull/421).
+
+## S382B Bleik stereo
+
+- **Whalesafari Andenes** (2025), [Audio of orcas harassing sperm whales in Bleik Canyon, northern Norway, on 23-07-2011](https://doi.org/10.17632/98j23jpzfn.2),
+  Mendeley Data v2, 25 March 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Field recording by Whalesafari from M/S Reine. Stereo PCM16,
+  44.1 kHz, `MMSCI-5575_SuppMatA_2011underwateraudio.wav`,
+  SHA-256 `f05fe09a0aaa4d04685f986d94d3483f4cf9e1aa6ed902e1d59ae6ff5fa7f8c4`.
+  Derive timing, relative level and within-click lags on file seconds
+  0–3300 and 6000–8400 for [level and pace](theories/current/beam-pace.md). No audio redistributed.
+- **Mel Cosentino, Emily T. Griffiths, Jade A. van Dam and Ceres H.
+  van Dongen** (2025), [Skittish Males in High Latitudes](https://doi.org/10.1111/mms.70057),
+  *Marine Mammal Science* 41, e70057. Use their 2011 narrative,
+  Figures 2 and 3 captions, autocorrelation method and approximate
+  description of usual clicks to set the analysis windows.
+  No author event table used.
+- **Bjarke Klit Nielsen and Bertel Møhl** (2006),
+  [Hull-mounted hydrophones for passive acoustic detection and tracking of sperm whales](https://doi.org/10.1016/j.apacoust.2006.05.008),
+  *Applied Acoustics* 67, 1175–1186. [Author PDF](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/nielsen_and_mohl_2006.pdf),
+  SHA-256 `8ea2a3d05a85d8c017b97dd34ac8a6beeb3ca0f990acb53bfa4d11a245224eea`.
+  Figure 7 for the vessel's two-receiver context. No transfer of
+  a geometry calibration to 2011. Both articles linked only.
+
+## S285A Adrift markers
+
+**S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
+A. Simonis** (2024). [Final Report for Adrift in the California
+Current Survey](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9),
+OCS Study BOEM 2024-047 per the compendium citation.
+[CC0 1.0](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/LICENSE).
+AllDetections_wGPS.csv SHA-256
+`4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386`.
+Use UTC, species and DriftName to [select](experiments/beam_select.py)
+CCES files. Thanks to @GusevV1987 for the compendium lead
+in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+No table or locations included.
+
+## S279A California Current audio
+
+**NOAA Southwest Fisheries Science Center** (2025).
+[California Current Ecosystems Survey - Passive Acoustics Survey Raw Audio](https://doi.org/10.25921/dyh7-sb91).
+NOAA National Centers for Environmental Information. Accessed
+21 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[102 further recordings](experiments/beam-cces.sha256) and [117 reused recordings](https://github.com/vezmenov/whales2human/blob/f659e155fdd8fe8f9500be3399173cad2dc64ecf/experiments/late-cces.sha256) for
+[level and pace](theories/current/beam-pace.md), disjoint in
+file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+## S279R California Current field methods
+
+**Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon
+Rankin, Jorge Urbán, Lorenzo Rojas-Bracho and Jeffrey E. Moore**
+(2020). [Passive Acoustic Survey of Deep-Diving Odontocetes in the California Current Ecosystem 2018](https://doi.org/10.25923/w5xx-jz73).
+NOAA-TM-NMFS-SWFSC-630. [PDF](https://repository.library.noaa.gov/view/noaa/27223/noaa_27223_DS1.pdf)
+SHA-256 `b05bd19882a042c6ab646a7ad4269685438bdc2b12e525205e8737ef7d82bad0`.
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and travel time limit in [level and pace](theories/current/beam-pace.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
 
 ## Adding credit
 
