@@ -137,3 +137,6 @@ shows that the noise label is strongly tied to depth and vertical speed.
 The guards above do not cover that rival. The [result](../theories/current/ship-noise.md#what-weakens-it)
 names it as the main limitation.
 
+## Change after review
+
+Added 2026-12-21 after the first result and the [automated review](https://github.com/DenisSergeevitch/whales2human/pull/477#discussion_r4997928662). The text above is unchanged. The label rotation now draws every offset, zero included, because the non-zero rule above understates the tail. The script prints both versions and the verdict uses the corrected one. Caller labels are sorted before the seeded surrogates so that a rerun prints the same numbers. See [Changes after review](../theories/current/ship-noise.md#changes-after-review).

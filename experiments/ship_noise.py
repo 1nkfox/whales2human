@@ -129,7 +129,7 @@ def score_bouts(codas, tags, gap=60.0, window=2.0):
             continue
         events = [(c["t"], c["d"], c["who"]) for c in b]
         per = {}
-        for w in who:
+        for w in sorted(who):  # a set's order changes between runs and would change the seeded draws
             mine = [c for c in b if c["who"] == w]
             per[w] = ([c["t"] for c in mine], [c["d"] for c in mine])
         ov, tt = count(events, window)
@@ -173,8 +173,12 @@ def condition(rows, k):
                 own_gap=sum(r["own_gap"] for r in c) / max(1, sum(r["own_n"] for r in c)))
 
 
-def rotation_tails(rows, group, observed):
-    """Rotate the label sequence within each group (bouts in time order)."""
+def rotation_tails(rows, group, observed, lowest=0):
+    """Rotate the label sequence within each group (bouts in time order).
+
+    lowest=0 draws every offset, zero included. lowest=1 is the plan's non-zero rule, which
+    leaves out every joint rotation that keeps a date as observed and so understates the tail.
+    """
     rng = random.Random(SEED + 1)
     groups = defaultdict(list)
     for i, r in enumerate(rows):
@@ -184,7 +188,7 @@ def rotation_tails(rows, group, observed):
         labels = [r["noise"] for r in rows]
         for idx in groups.values():
             if len(idx) > 1:
-                k = rng.randrange(1, len(idx))
+                k = rng.randrange(lowest, len(idx))
                 seq = [rows[i]["noise"] for i in idx]
                 for j, i in enumerate(idx):
                     labels[i] = seq[(j + k) % len(idx)]
@@ -227,8 +231,11 @@ def report(name, codas, tags, group="date", gap=60.0, window=2.0, full=False, de
               f"overlaps {c['ov']} vs {c['eov']:.1f} expected (excess {(c['ov'] - c['eov']) / c['pairs']:+.4f}), "
               f"turns {c['tt']} vs {c['ett']:.1f} (excess {(c['tt'] - c['ett']) / c['pairs']:+.4f})")
     tails = rotation_tails(rows, group, d)
-    print(f"D_overlap {d[0]:+.4f}, tail in predicted direction (lower) {tails[0]:.4f}, opposite {tails[1]:.4f}")
-    print(f"D_turn    {d[1]:+.4f}, tail in predicted direction (higher) {tails[2]:.4f}, opposite {tails[3]:.4f}")
+    planned = rotation_tails(rows, group, d, lowest=1)
+    print(f"D_overlap {d[0]:+.4f}, tail in predicted direction (lower) {tails[0]:.4f}, opposite {tails[1]:.4f}; "
+          f"as planned, non-zero offsets only: {planned[0]:.4f}, {planned[1]:.4f}")
+    print(f"D_turn    {d[1]:+.4f}, tail in predicted direction (higher) {tails[2]:.4f}, opposite {tails[3]:.4f}; "
+          f"as planned, non-zero offsets only: {planned[2]:.4f}, {planned[3]:.4f}")
     if not full:
         return None
     print("skipped bouts:", skipped)

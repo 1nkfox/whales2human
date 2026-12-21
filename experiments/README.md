@@ -4245,8 +4245,10 @@ python3 -I experiments/ship_noise.py "$D/retagged/codas.csv" "$D/S82R/codasp_w_u
 ```
 
 Expect 3,933 rows, 1,369 joined, 1,338 labelled. Quiet 49 bouts and 1,174
-pairs with 336 overlaps vs 242.9 expected and 176 turns vs 337.0. Noise 26
-bouts and 379 pairs with 86 vs 66.7 and 64 vs 91.4. `D_overlap` −0.0284
-with tail 0.1616, `D_turn` +0.0647 with tail 0.1196, verdict inconclusive.
+pairs with 336 overlaps vs 242.3 expected and 176 turns vs 338.3. Noise 26
+bouts and 379 pairs with 86 vs 66.7 and 64 vs 91.4. `D_overlap` −0.0289
+with tail 0.1815 (0.1625 under the plan's non-zero rule), `D_turn` +0.0660
+with tail 0.1463 (0.1202), verdict inconclusive. A rerun prints the same
+numbers.
 Details list each scored bout with tag, REC, start, label and counts. The
 five sensitivity blocks follow. No manual steps.
