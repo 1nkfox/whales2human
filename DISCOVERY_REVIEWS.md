@@ -182,6 +182,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-20 in [#207](https://github.com/DenisSergeevitch/whales2human/pull/207). No discovery changed. The [first-gap replay](experiments/translator/README.md) describes preceding tag motion with a sensitivity check for tag release. W02 evaluates subsequent return time and no recipient response was measured here.*
+
 *Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
 
 *Reviewed 2026-12-21 in a direct maintainer update. No discovery changed. The [translation progress bar](AGENTS.md#the-translation-progress-bar) starts at 7 of 28 checks. Hear and pattern are transferred but unsettled, because [call boundaries](theories/current/endings.md) and callers remain disputed and counting explains part of [W01](discoveries/closing.md). Caller is found only, because [W02](discoveries/dive.md) is exploratory. No check has passed from the listener stage onward.*
@@ -201,5 +203,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
 
 *Reviewed 2026-12-21 in [#420](https://github.com/DenisSergeevitch/whales2human/pull/420). No discovery changed. The [short-lead share](theories/failed/return-competition.md) failed its date-omission rule. The recordings and labels were already used.*
+
+*Reviewed 2026-12-20 in [#161](https://github.com/DenisSergeevitch/whales2human/pull/161). No discovery changed. The [turn-length forecast](theories/failed/turn-length.md) failed: a run of codas by one annotated role did not predict the length of the next annotated role's run on S01 development dates. Roles are tag-local labels, not identified whales.*
 
 *Reviewed 2026-12-20 in [#219](https://github.com/DenisSergeevitch/whales2human/pull/219). No discovery changed. The [T-219 reverse pace test](theories/failed/reverse-pace.md) found that the tag wearer's recent calling pace did not help forecast when another whale would call next. After the review's end check removed one case whose previous coda was still open, the gain was +0.0002 in squared log error on 562 events, positive on 2/6 dates, and 886/1,000 shuffles matched it. The small gain rests on two 2014 dates (36 events), and the wearer's not-yet-heard future pace did better (scored version: +0.002, 809/1,000).*
