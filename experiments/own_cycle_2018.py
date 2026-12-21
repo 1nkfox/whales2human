@@ -106,16 +106,19 @@ def far_ends(oc, ctx, clip_of):
     return out
 
 
-def jackknife(oc, D, labels, which):
-    """Delete-one-clip jackknife SE of the first coefficient, with T-465's formula."""
-    bs = [oc.fit([x for x, k in zip(D, labels) if k != key], which)[0] for key in sorted(set(labels))]
+def jackknife(oc, ivs, clip_of, build, which):
+    """Delete-one-clip jackknife SE of the first coefficient, with T-465's formula. A deleted clip's
+    intervals leave the data entirely, risk sets included, before the refit."""
+    keys = sorted({clip_of[v["line"]] for v in ivs if v["event"]})
+    bs = [oc.fit(build([v for v in ivs if clip_of[v["line"]] != k]), which)[0] for k in keys]
     mean = sum(bs) / len(bs)
     return math.sqrt((len(bs) - 1) / len(bs) * sum((b - mean) ** 2 for b in bs))
 
 
-def report(oc, name, D, labels, which):
+def report(oc, name, ivs, clip_of, build, which):
+    D = build(ivs)
     beta = oc.fit(D, which)[0]
-    se = jackknife(oc, D, labels, which)
+    se = jackknife(oc, ivs, clip_of, build, which)
     print(f"  {name}: O {oc.observed(D)}, E_own {oc.e_own(D):.6f}, HR {math.exp(beta):.6f} "
           f"(clip jackknife {math.exp(beta - 1.96 * se):.6f} to {math.exp(beta + 1.96 * se):.6f})")
 
@@ -217,7 +220,7 @@ def run(oc, data, gate_only):
     print("== Residual verdict (T-465's gates, adapted)")
     beta = oc.fit(D, oc.FULL)
     gain, per = oc.heldout(D)
-    se = jackknife(oc, D, clip, oc.FULL)
+    se = jackknife(oc, ivs, clip_of, lambda iv: oc.design(iv, oc.risk_sets(iv), oth, own), oc.FULL)
     lo_hr, hi_hr = math.exp(beta[0] - 1.96 * se), math.exp(beta[0] + 1.96 * se)
     per_date = {d: oc.fit([x for x in D if x[0] == d], oc.FULL)[0] for d in sorted(set(date))}
     dom = Counter(date).most_common(1)[0][0]
@@ -245,20 +248,27 @@ def run(oc, data, gate_only):
     def base(tag, t):
         return oc.covariates(t, oth[tag], own[tag])[1:]
 
+    def running(tag, t, e):
+        return cue(oth[tag], t, 0), *base(tag, t), oc.running(idx[tag], t)
+
+    def far_cue(tag, t, e):
+        return cue(far[tag], t, 0), *base(tag, t)
+
+    def all_three(tag, t, e):
+        return cue(far[tag], t, lo_cue), *base(tag, t), oc.running(idx[tag], t)
+
+    def diag(fn):
+        return lambda iv: oc.diag_design(iv, oc.risk_sets(iv), fn)
+
     models = (
-        ("cue window (0.25, 2]", oc.design(ivs, rs, oth, own, lo_cue=lo_cue), 3),
-        ("running covariate", oc.diag_design(ivs, rs, lambda tag, t, e: (cue(oth[tag], t, 0), *base(tag, t),
-                                                                         oc.running(idx[tag], t))), 4),
-        ("IPI-near other codas removed from the cue",
-         oc.diag_design(ivs, rs, lambda tag, t, e: (cue(far[tag], t, 0), *base(tag, t))), 3),
-        ("all three", oc.diag_design(ivs, rs, lambda tag, t, e: (cue(far[tag], t, lo_cue), *base(tag, t),
-                                                                 oc.running(idx[tag], t))), 4),
+        ("cue window (0.25, 2]", lambda iv: oc.design(iv, oc.risk_sets(iv), oth, own, lo_cue=lo_cue), 3),
+        ("running covariate", diag(running), 4),
+        ("IPI-near other codas removed from the cue", diag(far_cue), 3),
+        ("all three", diag(all_three), 4),
+        ("same-cluster risk sets", lambda iv: oc.design(iv, oc.risk_sets(iv, local=True), oth, own), 3),
     )
-    for name, Dx, p in models:
-        report(oc, name, Dx, clip, tuple(range(p)))
-    rsl = oc.risk_sets(ivs, local=True)
-    report(oc, "same-cluster risk sets", oc.design(ivs, rsl, oth, own),
-           [clip_of[ivs[i]["line"]] for i, _, _ in rsl], oc.FULL)
+    for name, build, p in models:
+        report(oc, name, ivs, clip_of, build, tuple(range(p)))
 
 
 def self_test(oc):
