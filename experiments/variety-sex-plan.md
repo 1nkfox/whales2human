@@ -341,4 +341,12 @@ mother, the daughter or neither. Keep types and ≥10 calls per whale
 fixed as requirements. Count a change or deletion of a published ID
 as one error and place anonymous calls freely. Minimize errors over
 all allocations by type. Also give the largest D with no credit errors.
-This is a sensitivity on available calls, not an attribution model.
+This bounds sensitivity on the available calls without estimating
+which credits are likely to be wrong.
+
+The free maxima were 24/91 and 1/8. At least six named calls must
+change credit for Fruit Salad, ten for Soursop and ten for both.
+A separate local calculation processed the 30 rows one at a time,
+retaining the least cost per pair of type counts. The 3,089 eligible
+allocations agreed. With one fewer error, the maximum for the target
+whale in each case was 28/57. [Worked example and scope](../theories/failed/variety-sex.md#mother-and-daughter).

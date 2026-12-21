@@ -4238,9 +4238,9 @@ depth separations. No manual steps.
 
 From the repository root with Python 3.11+ (tested on 3.14.6), use a
 directory outside the checkout. The manual decisions are the field
-roster in the plan and the five March tag names in the scorer. No
-manual clock alignment or relabeling is needed. The last two downloads
-below are needed only for `--tags`.
+roster in the plan and the five March and two April tag names in the
+scorer. No manual clock alignment or relabeling is needed. The last
+two downloads below are needed for `--tags` or `--families`.
 
 ```sh
 D="$HOME/whales2human-inputs"
@@ -4291,3 +4291,29 @@ Expect `verified 11 animals and 42 turns`. Four turns pass the peak
 check (A1, A2, B1, B2 in that order), all on 3 February 2005.
 `--audit` scans one common clock offset per recording. No other date
 passes at any scanned offset.
+
+For the [mother and daughter controls](../theories/failed/variety-sex.md#mother-and-daughter)
+use the same environment and directory. Download 79 additional clips
+from the same revision for the independent check.
+
+```sh
+"$P" -I experiments/variety_sex.py "$D" --all --families --details > "$D/families.txt"
+"$P" -I experiments/variety_sex_check.py "$D" --all --families --list > "$D/extra.txt"
+while read -r i; do
+  test -s "$D/S07/$i.wav" || curl -fsSL --retry 3 "$audio/$i.wav" -o "$D/S07/$i.wav" || exit 1
+done < "$D/extra.txt"
+"$P" -I experiments/variety_sex_check.py "$D" --all --families --audit < "$D/families.txt"
+```
+
+Expect `verified 17 animals and 5 turns`. The marker check includes the
+original 11 whales. The turns are J alone. Expect .007912, .048201 and
+.126978, zero with four peaks. The April check starts with dialogue
+wearer rows, finding 227/300 and 383/496 different pairs. The `matched`
+lines give ID, historical size, subsets over .5 and total subsets,
+then windows over .5, total windows, minimum and maximum. The scorer
+counts subsets by accumulating equal pairs by type. The checker
+enumerates type counts directly. For the 2009 credit bound look for
+`minimum credit errors mother, daughter, both 6 10 10`. In both panels
+`recent` identifies B
+and the previous B used in the local pace check. See [field sources
+and uncertainties](../SOURCES.md#s605f-family-records).

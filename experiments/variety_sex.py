@@ -555,9 +555,33 @@ def report(rows, details, families=False):
         local_pace(rows)
 
 
+def credit_bound(data):
+    shared = [c for c in data.values() if c.rec == data[43].rec]
+    assert {c.key for c in shared} == set(range(42, 72))
+    counts = Counter((c.who, c.kind) for c in shared)
+    print("2009 credits", dict(counts))
+    assert counts == {("5720", "4R2"): 12, ("5719", "1+1+3"): 15,
+                      ("0", "4R2"): 1, ("0", "1+1+3"): 2}
+
+    def allocations(total):
+        # The balance goes to neither whale.
+        return [(m, d) for m in range(total+1) for d in range(total-m+1)]
+
+    cases = []
+    for (m4, d4), (m5, d5) in product(allocations(13), allocations(17)):
+        if min(m4+m5, d4+d5) >= 10:
+            # Fill each original owner's slots with her credited calls first.
+            errors = max(0, 12-m4) + max(0, 15-d5)
+            cases.append((errors, m4*m5/comb(m4+m5, 2), d4*d5/comb(d4+d5, 2)))
+    print("free anonymous maxima", *(max(r[i] for r in cases if r[0] == 0) for i in (1, 2)))
+    print("minimum credit errors mother, daughter, both",
+          *(min(r[0] for r in cases if all(r[i] > .5 for i in ids)) for ids in [(1,), (2,), (1, 2)]))
+
+
 def family_test(d, data, original, details):
     """Test the fixed cutoff against female controls, keeping panels separate."""
     extra = select(data, CONTROLS)
+    credit_bound(data)
     calls = original + extra
     roster = UNIT | CONTROLS
     kinds = marker_scores(calls)

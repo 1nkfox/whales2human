@@ -159,7 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 time precision and S05 scope](theories/failed/identity-reply.md#time-precision-and-ties) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns as above. End times are recomputed with `math.fsum` and rounded to 1 ns. S05 `SegmentWhale` is used only for an annotation-consistency check, not as speaker identity, following open PR [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) | [T-403 Size and reply](theories/failed/size-reply.md) | Reuse [S19A](#s19a-retagged-deployment) on all 23 tag views (Tag, REC, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) to rebuild cues, wearer starts, histories and cross-view duplicate flags; `Name`, `Whale` and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, joined by codaNUM2018, to date each tag. New citation of [S91G](#s91g-pulse-interval-size) for the relation between pulse interval and body length; no data from it. Revised after review: `nClicks` against the 40 stored ICI columns marks incomplete gap vectors, and IPI strings are read exactly on their 1/120 ms (1/125 ms on sw115b, sw133b, sw134a) grid; `Duration` is not used. Second review: a non-reply now needs another S19A coda (any role, same Tag and REC) starting within 30 s after the 3 s horizon, and S19A wearer rows flagged as cross-view duplicates are left out of the wearer IPI. No new data or external material in either revision. No tables redistributed; aggregate counts and row numbers only. |
 | 2026-12-20 | @Takexito · [#297](https://github.com/DenisSergeevitch/whales2human/pull/297) | [T-297](theories/current/pair-range.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) to link codas between same-day tags and fit arrival-time differences. Reuse S01 `DominicaCodas.csv` Date via [S19A](#s19a-retagged-deployment) codaNUM2018, matched on REC, TsTo and nClicks, for recording dates only. Reuse [S06](#s06-depth-and-posture) v2 depth `p` at 10 Hz for 078a, 078c, 090a, 090b, 119a and 119b, and add 091a and 091b from the same archive (checksums in `experiments/pair-range.sha256`), for vertical separation only. No source rows, audio or sensor traces distributed. The post-review single-source fixture in `--selftest` is synthetic and uses no external material. |
-| 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. |
+| 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. [S605F](#s605f-family-records) for A and J controls, including sw106a/b and 79 more clips. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1132,6 +1132,40 @@ and 31 March 2015 check, compare S01 assignments and types with
 names and focal roles and [S196T](#s196t-tag-inventory) Table 1.
 Our [replay](experiments/README.md#t-605-coda-variety-and-sex) pins the
 versions. No recordings, catalogues or index distributed.
+
+## S605F Family records
+
+[T-605 follow-up](theories/failed/variety-sex.md#mother-and-daughter)
+on units A and J. [Gero, S27G](#s27g-gero-thesis), pp. 22, 25, 43
+and 83 for names and families. On p. 22 the number 5710 occurs twice
+for different individuals. For Soursop we use 5719 from both
+[S19A](#s19a-retagged-deployment) and **Wilfried A. M. Beslin**
+(2018), *Measuring inter-pulse intervals in sperm whale clicks.
+Development of an automatic method and its potential for identifying
+Eastern Caribbean social units*, Dalhousie University,
+[Table C.1, pp. 117–118](https://dal.scholaris.ca/server/api/core/bitstreams/c7fba7d2-0250-4926-a171-5425d6d3a358/content#page=128).
+SHA-256 `7ae5ee588e4d58b22af9160c1bfbbce8a9eee68eef40f9120bec346975aa7263`.
+Dominica Sperm Whale Project field data. Use the name and ID only.
+Beslin's broad class A includes both sexes. Author copyright.
+
+**Sperm Whales Dominica** ([Susan Bird, Tom Conlin, Pernell Francis
+and team](https://spermwhalesdominica.com/about/)), undated profiles
+of [Soursop](https://spermwhalesdominica.com/whales/soursop-2005/)
+and [Laius](https://spermwhalesdominica.com/whales/laius/), read
+21 December 2026. Use sex and motherhood only. The Soursop profile
+gives 2005 for birth, Gero says before 2005. No precise age used.
+No separate reuse grant established. No profile material copied.
+
+[Konrad, S27K](#s27k-konrad-thesis), Fig. 2.3, §3.2.3 and Table 3.1
+(pp. 35, 53, 58) for mother–offspring links and the inferred sex of
+Oedipus. Table 3.1 associates Oedipus with Jocasta by maternity.
+The two sampled J offspring in the figure are both female. We assume
+the same sampled individuals across chapters. The diagram lacks names.
+For 16 April 2014 use [S01](#s01-dominica-dialogues) and S19A as for
+March, with the [suspected release times](experiments/dive.py) for
+sw106a/b. For historical J use keys 5–8 from [S535L](#s535l-clip-links)
+and 79 more [S07](#s07-wham-clips) WAVs. The checker pins their
+combined digest. Same releases and terms as above.
 
 ## Adding credit
 

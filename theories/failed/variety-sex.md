@@ -6,9 +6,11 @@ T-605 · @Waland2 with OpenAI Codex · [#605](https://github.com/DenisSergeevitc
 
 **Coda variety was an unreliable guide to sex here.** A fixed rule
 put Fork, an adult female, on different sides of its cutoff on two
-recording dates. Giving less varied callers more influence nearly
-doubled the error in predicting another whale's second click. Retire
-that forecast. The broader sex question remains inconclusive.
+recording dates. In a [separate family](#mother-and-daughter), a
+mother and her daughter both crossed it. Giving less varied callers
+more influence nearly doubled the error in predicting another
+whale's second click. Retire that forecast. The broader sex question
+remains inconclusive.
 
 ## The same whale on different days
 
@@ -60,6 +62,51 @@ wearer marks and cutting 30 s before suspected tag release lost no
 further calls. These reannotations share recordings. None of the
 tagged calls entered the second-click test below.
 
+## Mother and daughter
+
+We [added two families](https://github.com/Waland2/whales2human/commit/4229fc24d64bb3d303f5942c7dc495ef9b31ab41)
+after the original test. On 5 February 2009 in a single recording
+([S01](../../SOURCES.md#s01-dominica-dialogues) keys 42–71), every
+call attributed to Fruit Salad was type 4R2. Every call attributed
+to her daughter Soursop was 1+1+3. The two females used different
+types but each had D zero. Five years later the same rule classified
+**both as male**.
+
+| Whale | 2009 typed | 16 April 2014 typed | Different pairs | D in 2014 | Consecutive samples above .5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fruit Salad (5720) | 12 | 25 | 227/300 | .757 | 14/14 of size 12 |
+| Soursop (5719) | 15 | 32 | 383/496 | .772 | 18/18 of size 15 |
+
+From 49 and 34 credited April calls drop three and two untyped calls.
+Before the release screen D was .763 and .772. Requiring the same
+dialogue match and [release screen](../../experiments/dive.py) as for
+Fork removed 21 late calls on the mother's tag. Even counting clicks
+alone gave .757 and .591 on the retained calls.
+
+[After seeing the change](https://github.com/Waland2/whales2human/commit/6d5c18ecce1acd078da7dce1384577670f525f29),
+we took every consecutive window of retained calls in time order,
+including windows spanning sections. Lowest D was .530 and .562.
+Of all possible subsets of those sizes, 5,194,025/5,200,300 and
+565,715,118/565,722,720 exceeded .5. The overlapping selections give
+no independent trials. **Sampling context matters.** Dropping the
+mother's first section (15 calls, D .733) left ten with D .467.
+The daughter's D stayed above .5 dropping any one of five sections.
+Age, equipment, activity and attribution all could differ across years.
+The [field records](../../SOURCES.md#s605f-family-records) disagree
+about Soursop's birth year. We have no exact age match.
+
+**Could the three anonymous calls in 2009 hide the same variety?**
+The recorder caught one more 4R2 and two more 1+1+3. Assigning these freely
+gives D at most .264 for the mother and .125 for the daughter.
+[Allow credit errors too](https://github.com/Waland2/whales2human/commit/bd74278dbc331838acf5dd5328b24475fc34ec82).
+Among all allocations to either whale or neither, keeping at least
+ten calls each, crossing .5 takes at least six of 27 named calls
+changed or removed for the mother, ten for the daughter and ten for
+both together. For example, swap four calls each way and give another
+two of the mother's calls and the anonymous 4R2 to her daughter.
+Their type counts become (6, 4) and (7, 11). Both cross. This bound
+assumes fixed types and cannot account for missing calls.
+
 ## Is the marker specific to sex?
 
 [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)
@@ -101,6 +148,23 @@ Keep 1,153 calls with 6,264 clicks on 30 dates in 53 recordings from
 variety. Repetition within dates matters. For female 5722, only
 1,779/6,562 within-date pairs differ, versus 17,746/31,941 across
 dates. Pooling takes her above the cutoff.
+
+**Additional historical controls.** In families A and J, 407 calls
+from six whales lost two disputed credits (2280, 2295), leaving
+405 calls on nine dates in 21 recordings, 400 typed. The cutoff
+misclassified Jocasta (.618) and Sophocles (.654). Laius (.026),
+Oedipus (.059) and both A whales were below it. The female label for
+Oedipus is [inferred](../../SOURCES.md#s605f-family-records).
+Excluding that whale leaves two errors in five.
+
+Subtract each mother's historical D from her offspring's. Three sons
+gave +.205 (Thumb), −.122 (Scar) and +.222 (Spoon). The daughters
+gave zero (Soursop) and −.559 (Oedipus). Scar scored lower relative
+to his mother than Soursop did to hers. That reversal held with
+[S82R](../../SOURCES.md#s82r-recording-identifiers) types and averaging
+over recordings with at least two typed calls each (−.623 over three
+recordings vs zero in one). The five pairs span four social units.
+They cannot isolate sex from age and family.
 
 ## What did the second whale do next?
 
@@ -165,11 +229,45 @@ had nearby peaks. The same adjustment helped on **819 → 857**, cutting
   agreed. This bound is sample-specific. Without February 3 an optimal
   curve saves .000130 over H, still below the .002 target.
 
+## Same caller, different recipients
+
+The [follow-up](https://github.com/Waland2/whales2human/commit/9e6c5617a532450e0a814d98aebc903a217872ff)
+kept family J separate. Only **five** turns qualified, all on 3 May
+2008 in four fragments. Each time Oedipus opened slowly, with D zero
+on 19 earlier calls. The very same adjustment helped three times with
+Laius and hurt twice with Jocasta, the caller's mother.
+
+| S01 keys A → B | B | Chance of quick from B history | With variety | B's opening |
+| --- | --- | ---: | ---: | ---: |
+| 1935 → 1928, 1937 → 1929, 1938 → 1930 | Laius | .053 | .026 | All slow |
+| 1945 → 1923, 1946 → 1927 | Jocasta | .875 | .438 | Both quick |
+
+For 1945 → 1923, the gaps were 256.2 and 90.4 ms. Brier error on
+the five turns was **.126978 vs .007912 for history and .048201
+for fixed**. The cue never varied, so rotation changed nothing.
+Dropping Oedipus leaves no turns. This is inconclusive even for
+within-sex prediction. It misses the minimum of 12 turns on three
+dates and tells us nothing about differences between sexes.
+
+Of 147 indexed J calls (750 clicks), 68 lacked a clip, 54 started a
+fragment, one failed the credit or distinct-caller screen, seven
+failed timing and 12 lacked history. No B2 clashes. An independent
+recount matched all five turns, but none passed all four peak checks
+below, even scanning shifts. Keep these as annotation examples only.
+
+**Does B's most recent pace help?** A [post hoc check](https://github.com/Waland2/whales2human/commit/703448f21f7174d88bfe7ef9f52b17290b4e0c6e)
+averaged H with B's latest earlier quick indicator if both opening
+clicks had arrived in the same fragment. Only six original turns and
+one J turn allowed this. Across the original 42 turns the new baseline
+gave .067437, fixed .120378 and variety .142415. Variety still lost
+to history dropping each date and on the six turns alone (.287772
+vs .113297). On the five J turns it gave .126874 vs .007497.
+
 ## How much of this can we hear?
 
 The [#486 index](../../SOURCES.md#s535l-clip-links) links the catalogue
 to [Paradise et al., S07](../../SOURCES.md#s07-wham-clips) by duration
-and shared samples. Of 579 rows (3,123 clicks), 64 lacked a mapped
+and shared samples. Of 579 original F/U rows (3,123 clicks), 64 lacked a mapped
 clip and 305 started a fragment. Exclude two ties, 102 same or
 unresolved callers, 48 timing failures, four competing marks and 12
 without history. All remaining B calls had second marks. Eight whales,
