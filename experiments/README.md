@@ -4284,9 +4284,21 @@ every interval, origin, follow-up length, event and cue value. In the
 `target` column the scorer leaves censored intervals blank and the
 checker gives the next wearer row. No manual steps.
 
-Post hoc, after self-review: `own_cycle.py "$D" --posthoc-censor` makes a flagged
-row that starts inside follow-up censor that interval instead of excluding it. It
-prints duplicate flag 370, retained 998 (959 events, 39 censored), full fit
-`-0.246529, 0.180254, -0.205521`, HR cue 0.7815, gain 0.001431, CI 0.6343
-to 0.9629, p_lower 0.0020, `O 135; E_own 157.4576; O/E_own 0.8574; O/E_rot
-0.4607` and `VERDICT: supported`.
+Post hoc, after self-review and review: `own_cycle.py "$D" --posthoc-censor`
+excludes an interval for a flagged row only if W itself is flagged or a flagged
+row starting by E touches [E − 60 s, E]. A flagged row (the target included)
+starting in (E, end of follow-up] censors follow-up at its start, and a flagged
+next wearer row beyond follow-up is ignored. It prints duplicate flag 363, no
+follow-up 50, retained 1002 (959 events, 43 censored), full fit
+`-0.254016, 0.181055, -0.213348`, HR cue 0.7757, gain 0.001496, jackknife CI
+0.6213 to 0.9684, without 2015-03-02 beta cue −0.340805, `rotations 499: E_rot
+293.0220`, p_lower 0.0020, `O 135; E_own 158.3976; O/E_own 0.8523; O/E_rot
+0.4607` and `VERDICT: supported`. Its same-cluster line reads HR 0.730987, gain
+−0.00104934, 8 of 12 dates positive. The checker has no post hoc censor path.
+
+Earlier version of this post hoc path (before review): it still excluded an
+interval whenever the next wearer row was flagged, even if that row lay beyond
+follow-up, which is a look-ahead. It printed duplicate flag 370, retained 998
+(959 events, 39 censored), full fit `-0.246529, 0.180254, -0.205521`, HR cue
+0.7815, gain 0.001431, CI 0.6343 to 0.9629, p_lower 0.0020, `O 135; E_own
+157.4576; O/E_own 0.8574; O/E_rot 0.4607` and `VERDICT: supported`.

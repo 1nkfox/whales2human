@@ -153,8 +153,11 @@ def build(rows, tdate, flagged=None, censor_flags=False):
 
     censor_flags (post hoc, after review of the frozen rule): a flagged row
     blocks the interval only if it touches [E - 60 s, E]; a flagged row that
-    starts later, inside follow-up, censors follow-up at its start instead of
-    excluding the interval, so eligibility uses only marks available at E."""
+    starts later, inside follow-up (start in (E, stop], a flagged target
+    included), censors follow-up at its start instead of excluding the
+    interval, so eligibility uses only marks available at E. A flagged next
+    wearer row that lies beyond follow-up no longer excludes the interval
+    (second post hoc fix, after review of #465)."""
     if flagged is None:
         flagged = flag_duplicates(rows, tdate)
     by_tag = defaultdict(list)
@@ -196,10 +199,13 @@ def build(rows, tdate, flagged=None, censor_flags=False):
                     stop, event = s, False
             origin_blocked = any(s <= E < e for s, e in blocks)
             if censor_flags:
-                dup = (W["line"] in flagged or (nxt is not None and nxt["line"] in flagged)
+                # only marks that start by E can exclude; a flagged row (the
+                # target included) starting in (E, stop] censors at its start,
+                # and a flagged next row beyond follow-up is not looked at
+                dup = (W["line"] in flagged
                        or any(fs <= E and fe >= E - HORIZON for fs, fe in flag_rows))
                 for fs, fe in flag_rows:
-                    if E < fs < stop:
+                    if E < fs <= stop:
                         stop, event = fs, False
             else:
                 dup = (W["line"] in flagged or (nxt is not None and nxt["line"] in flagged)
@@ -622,6 +628,26 @@ def self_test():
     iv4, w4, _ = build(rows4, t4, f4, censor_flags=True)
     v = [x for x in iv4 if x["line"] == 2][0]
     assert not v["event"] and v["E"] + v["L"] == rows4[2]["start"], v
+    # second post hoc fix: a flagged next wearer row beyond follow-up (another
+    # cluster) no longer excludes; a flagged target inside follow-up censors at
+    # its start (exact tie with the target start)
+    rows5 = [synth_row(2, "A", 100, [0.2], 1, D), synth_row(3, "A", 130, [0.1, 0.1], 0, D),
+             synth_row(4, "A", 200, [0.3, 0.3], 1, D), synth_row(5, "B", 200, [0.3, 0.3], 0, D)]
+    t5 = tag_dates(rows5)
+    f5 = flag_duplicates(rows5, t5)
+    assert 4 in f5 and 5 in f5 and 2 not in f5, f5
+    iv5, _, _ = build(rows5, t5, f5)
+    assert not any(v["line"] == 2 for v in iv5)
+    iv5, _, _ = build(rows5, t5, f5, censor_flags=True)
+    v = [x for x in iv5 if x["line"] == 2][0]
+    assert not v["event"] and v["E"] + v["L"] == rows5[1]["last"], v
+    rows6 = [synth_row(2, "A", 100, [0.2], 1, D), synth_row(3, "A", 106, [0.3, 0.3], 1, D),
+             synth_row(4, "B", 106, [0.3, 0.3], 0, D)]
+    t6 = tag_dates(rows6)
+    f6 = flag_duplicates(rows6, t6)
+    iv6, _, _ = build(rows6, t6, f6, censor_flags=True)
+    v = [x for x in iv6 if x["line"] == 2][0]
+    assert not v["event"] and v["target"] is None and v["E"] + v["L"] == rows6[1]["start"], v
     # unknown-end other row censors follow-up at its last known click
     rows3 = [synth_row(2, "A", 0, [0.2], 1, D), synth_row(3, "A", 9, [0.2], 1, D),
              synth_row(4, "A", 3, [0.1] * 41, 0, D)]

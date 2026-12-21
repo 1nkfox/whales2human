@@ -118,12 +118,24 @@ as without its date, HR is 0.722 on 581 starts.
 
 The frozen rule also dropped an interval when a flagged row started **later**, inside its
 follow-up, so it used marks from after the prediction time to choose the cohort. Under a
-post hoc rule (`--posthoc-censor`), a flagged row blocks an interval only if it touches the
-60 s before the origin. A flagged row that starts later censors follow-up at its start.
-The result: 998 intervals are retained (2 more, both censored; 370 removed by the duplicate
-rule), with the same 959 starts and 135 cue starts. E_own is 157.46, HR 0.782 (jackknife
-0.634–0.963), rotation p 0.002, held-out gain +0.001431. Without 2015-03-02 the HR is 0.723.
-The verdict is still **supported**. The frozen numbers above are unchanged.
+post hoc rule (`--posthoc-censor`), a flagged row excludes an interval only if it is W itself
+or starts by the origin and touches the 60 s before it. A flagged row that starts later,
+within follow-up and including a flagged target, censors follow-up at its start. A flagged
+next wearer row that lies beyond follow-up is ignored.
+
+The result: **1,002 intervals** are retained (6 more than frozen, all censored; 363 removed
+by the duplicate rule), with the same 959 starts and 135 cue starts. E_own is 158.40, HR
+**0.776** (jackknife 0.621–0.968), rotation p 0.002, held-out gain **+0.001496**. Without
+2015-03-02 the HR is 0.711. With same-cluster risk sets on this cohort, the HR is 0.731 and the
+gain is −0.00105. The verdict is still **supported**. The frozen numbers above are unchanged.
+
+Earlier version of this check, corrected after review by @vezmenov: it still excluded the
+interval at the origin whenever the **next** wearer row was flagged, even when that row lay
+beyond follow-up (in a later cluster or more than 60 s on). That is a look-ahead. That
+version gave 998 intervals (370 removed), E_own 157.46, HR 0.782 (jackknife 0.634–0.963),
+p 0.002 and gain +0.001431; without 2015-03-02 the HR was 0.723. Whole-call duplicate flags
+remain retrospective in every version: a coda is flagged by matching its full click train
+on another tag.
 
 ## Post hoc control after review: same-cluster risk sets
 
