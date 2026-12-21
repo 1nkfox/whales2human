@@ -4229,3 +4229,22 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## File membership
+
+[T-882 plan](file-vote-plan.md) · [Report](../theories/failed/file-vote.md)
+
+Set M to the original [S782M analysis CSV](https://osf.io/download/hvj6k/).
+Both scripts verify its SHA-256. See [terms and credits](../SOURCES.md#s782m-mediterranean-dialects).
+Use Python 3.14 with NumPy 2.5.5 for the recorded shuffle sequence.
+
+```sh
+python3 -IB experiments/file_vote.py "$M"
+python3 -IB experiments/file_vote_check.py "$M"
+```
+
+Expect 3,528 calls, 16 years and agreement of 59.92%, 60.79%,
+61.47% and 61.56% for pooled, date, file and reshuffled libraries.
+582 of 999 draws matched or beat the real files. The main command
+also prints regional and annual scores, example mistakes by CSV
+line and a post hoc refit without the largest visit.
