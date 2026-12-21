@@ -15,6 +15,20 @@ Owner @OWNER · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/P
 [frozen plan](../../experiments/click-vowel-plan.md) ·
 [scorer](../../experiments/click_vowel.py) · [checker](../../experiments/click_vowel_check.py)
 
+## Independent check
+
+A separate agent wrote [`click_vowel_check.py`](../../experiments/click_vowel_check.py) from
+the frozen plan alone, without reading the scorer. It has its own CSV reader, exact
+times, selection loop, feature code and Newton solver for the **same** penalized logistic
+objective and standardization, and the same rotation draws. It reproduced every count
+(1,375 codas, 4,567 → 3,784 transitions and the flag removals), β_z −0.0542057921 and the
+gain −0.0001362481 to 10 decimals. It also matched every per-date gain, the jackknife
+interval, the dominant-date and guard refits, both rotation p values, the audit, the placebo
+and the sensitivities. The verdict is the same. All 3,784 retained transitions agree
+feature by feature with the scorer's table. This is a second calculation on the same data,
+not a replication. The checker lists 19 points where the plan needed a reading. None
+changed a number.
+
 ## Question and explanations
 
 Beguš and colleagues describe two spectral coda "vowels", *a* and *i*, and changes of
@@ -167,7 +181,7 @@ the published within-coda vowel changes.
 ```sh
 python3 -I experiments/click_vowel.py --test
 python3 -I experiments/click_vowel.py "$D" --rotations 199 --jobs 3 --steps /tmp/click-vowel-steps.csv
-python3 -I experiments/click_vowel_check.py "$D" --rotations 199
+python3 -I experiments/click_vowel_check.py "$D" --rotations 199 --workers 3 --steps /tmp/click-vowel-check.csv
 ```
 
 See [experiments/README.md](../../experiments/README.md#click-vowel-after-an-incoming-click)

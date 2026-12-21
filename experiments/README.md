@@ -4244,7 +4244,7 @@ hash-checked only) and only the `Date` column of
 ```sh
 python3 -I experiments/click_vowel.py --test
 python3 -I experiments/click_vowel.py "$D" --rotations 199 --jobs 3 --steps /tmp/click-vowel-steps.csv
-python3 -I experiments/click_vowel_check.py "$D" --rotations 199
+python3 -I experiments/click_vowel_check.py "$D" --rotations 199 --workers 3 --steps /tmp/click-vowel-check.csv
 ```
 
 Expect 1,375 S58B codas (6 without a unique S19A row, 1 unknown end, 11 string-length
@@ -4254,4 +4254,4 @@ changes and 956 cue transitions (98 changes). β_z −0.0542057921 (odds ratio 0
 jackknife 0.747–1.201), held-out gain −0.0001362481 nats per transition, 3/7 scored dates
 positive, rotation p_upper 0.420 and p_lower 0.585, verdict **refuted**. The scorer prints
 the per-date, per-tag, audit, placebo and sensitivity tables on the result page. The
-scorer runs in about 90 s with three processes. No manual steps.
+scorer runs in about 90 s with three processes. The checker reproduces every number above, and its 3,784 retained rows equal the scorer's step table feature by feature. No manual steps.
