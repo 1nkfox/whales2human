@@ -129,3 +129,61 @@ as t increases. This gives the same attainable bound.
 Even with answers supplied, the best scores were .137311 in 2019 and
 .144935 earlier, above B alone (.132976 and .141638). This bound says
 nothing about a different baseline, a negative weight or other sounds.
+
+## Review checks
+
+[The review plan](https://github.com/gulldan/whales2human/commit/bc464fcbe929af57150d032f80588bcc09be32ff)
+was written **after seeing both panels and the reviewers' numbers**.
+The same `check.py` command prints these diagnostics after verifying
+the original ledger. The primary scorer, splits and verdict are unchanged.
+
+Following [@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/442#issuecomment-7899847400),
+split each row's saving s against the paired forecast into x·s and
+(1−x)·s. Average each over **all** rows in the pair, then across pairs.
+They add to the cue saving. Each column below uses Brier error saved,
+so negative values mean worse predictions. The context column compares
+both histories with B alone. The last two columns describe the original
+midpoint cases whose interpolated gap stays at most 100 m throughout
+A's minute. A dash means no eligible cases.
+
+| Pair | Context | Marked start | Explicit zero | Throughout, x=1 | Throughout, x=0 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 241 | −.00230920 | +.00091660 | −.00018808 | 31/49 | 20/81 |
+| 245 | −.01547378 | −.00082009 | +.00097406 | 1/3 | 1/13 |
+| 255 | −.01246741 | −.00101293 | +.00072130 | — | 0/2 |
+| 259 | +.00209025 | +.00225167 | +.00075114 | 12/15 | 5/9 |
+| **2019** | **−.00704004** | **+.00033381** | **+.00056461** | **44/67** | **26/105** |
+| 199 | −.00422412 | +.00011063 | −.00043063 | 3/16 | 14/113 |
+| 182 | −.01617648 | +.00046573 | −.00032132 | 2/9 | 8/27 |
+| 186 | +.00784310 | +.00003559 | +.00019759 | — | 0/4 |
+| **Earlier** | **−.00418583** | **+.00020398** | **−.00018479** | **5/25** | **22/144** |
+
+Between adjacent depth measurements the signed gap is linear. Its
+absolute maximum occurs at an endpoint, so check both ends of A's
+minute and any B boundary inside it. Of the minutes within 100 m at
+midpoint, 74/246 in 2019 and 20/189 earlier exceeded 100 m elsewhere.
+Among those, B started in 12/25 vs 7/49 and 0/2 vs 1/18 respectively.
+No forecast was removed. The true within-minute depths are unknown.
+
+Following [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/442#pullrequestreview-6434487889),
+we also separated the contribution of the cue from the penalty of
+adding all of A's history. Fit the original penalised logistic model
+to B's inputs with the additions below. Use the same training-only
+scaling and the same splits. Closeness c = 100/(100+d) uses the
+original midpoint gap in metres. Brackets give the range after dropping
+each pair from the mean with predictions fixed.
+
+| Added predictors | Compared with | 2019 saving [range] | Earlier saving [range] |
+| --- | --- | ---: | ---: |
+| x | B | −.000578 [−.000904, −.000123] | −.000478 [−.000710, −.000316] |
+| c | B | −.000060 [−.000091, −.000018] | −.000564 [−.000651, −.000496] |
+| x, c, x·c | B | +.000344 [−.000177, +.001048] | −.000152 [−.000881, +.000221] |
+| x, x·c | B and c | +.000404 [−.000159, +.001138] | +.000412 [−.000336, +.000856] |
+
+The last comparison is positive on both panels. Dropping 259 in
+2019 or 186 earlier reverses its sign. None of the mean gains
+reaches .001. The hindsight bound above applies only to the original
+p and q. Separate tuning of stroke detectors by tag, discussed in
+[#414](https://github.com/DenisSergeevitch/whales2human/pull/414),
+could limit transfer of movement features. These scores cannot identify
+the cause of the context model's poorer performance.

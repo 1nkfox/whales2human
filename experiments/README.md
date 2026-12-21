@@ -4239,4 +4239,5 @@ with uv on [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
 [S148M](../SOURCES.md#s148m-norwegian-minute-records). Expect 314/1,097
 and 99/584 B starts. Both comparisons retire the rule. The two methods
 agree on maximum savings of .00270539 and .00088920 for the fixed
-probabilities and nonincreasing depth weights in [0,1].
+probabilities and nonincreasing depth weights in [0,1]. The checker also
+prints [post hoc review comparisons](buzz-layer/README.md#review-checks).

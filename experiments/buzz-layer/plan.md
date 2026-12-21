@@ -167,7 +167,7 @@ The initial rule stays retired. These are **post hoc**. We have read
 [@vezmenov's recount](https://github.com/DenisSergeevitch/whales2human/pull/442#issuecomment-7899847400)
 and [@siriusfreak's review](https://github.com/DenisSergeevitch/whales2human/pull/442#pullrequestreview-6434487889),
 including their estimates. Keep all dates, forecasts, masks and the
-.001 threshold fixed. No independent confirmation remains here.
+.001 threshold fixed. These checks reuse the original observations.
 
 Clock clarification for the [original scorer](https://github.com/gulldan/whales2human/commit/fe0cc4b25acb24e13db23a2add74f12f98a48dff).
 Call A's cue minute j. A's movement and strokes cover j−4 through j,
@@ -191,3 +191,17 @@ depth at i. The decision precedes any measurement of B's target outcome.
    Use the original held-out pairs and 2019-only transfer training.
    Report pair variation and check with a second solver. No selection
    or change to the primary forecast based on these results.
+
+### Decision history
+
+All times are UTC on 21 December 2026, from the preserved commits.
+
+| Time | Decision |
+| --- | --- |
+| 02:28:12 | [Initial plan](https://github.com/gulldan/whales2human/commit/0f6b8e32fa5aa41f86f96d223f24a08db984cfbf) on previously studied pairs |
+| 02:33:35 | [Scorer fixed](https://github.com/gulldan/whales2human/commit/fe0cc4b25acb24e13db23a2add74f12f98a48dff) before scoring |
+| 02:35:11 | [Retired rule and recorded follow-up plan](https://github.com/gulldan/whales2human/commit/3e6f0a11d38757fd27fbf4b33ee6ab3844fd8458) after the 2019 result |
+| 02:35:53 | [Transfer implementation fixed](https://github.com/gulldan/whales2human/commit/74cb5617ac876d0151721e620a18c208a93323a1) 42 seconds later, before scoring earlier pairs |
+| 02:38:20 | [Recount and post hoc coverage plan](https://github.com/gulldan/whales2human/commit/e387e33fa3e4cda101a62cec6b2888537c4113d8) |
+| 02:45:59 | [Reported both failures and coverage checks](https://github.com/gulldan/whales2human/commit/2258d83aea83a3ff2235b4c615259205197e6bc1) |
+| 03:43:08 | [Post hoc review plan](https://github.com/gulldan/whales2human/commit/bc464fcbe929af57150d032f80588bcc09be32ff) for the [additional comparisons](README.md#review-checks) |

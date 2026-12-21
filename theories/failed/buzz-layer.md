@@ -1,7 +1,12 @@
 # T-442 · Does a feeding buzz help more at similar depths?
 
-**The planned forecast lost to the second whale's own history in both
-samples.** At depth gaps up to 100 m in 2019, the second whale started
+**Weighting one whale's buzz by the depth gap gave no reliable gain
+over the second whale's own history.** On held-out pairs, using both
+histories increased average error. The buzz adjustment recovered a
+small share of that loss. Similar depths can reflect a shared dive phase even
+when the whales are far apart.
+
+At depth gaps up to 100 m in 2019, the second whale started
 a buzz in 56 of 92 forecast minutes after a start on the other tag,
 against 33 of 154 after no start. Moving the cue to nearby minutes
 still gave about 50 matches on average. On three other dates the
@@ -12,7 +17,14 @@ difference between the two start rates shrank from 39 to 4 percentage points.
 · [decisions](../../experiments/buzz-layer/plan.md)
 · [replay and checks](../../experiments/buzz-layer/README.md).
 Exploratory follow-up to [T-95](shared-foraging.md) and [T-368](buzz-direction.md).
-These Norwegian recordings have been studied before.
+
+T-368, #414 and T-442 use the same four 2019 pairs and source records.
+T-368 tested a further A start after recent buzzing (30/258 B starts
+versus 21/153). [#414](https://github.com/DenisSergeevitch/whales2human/pull/414)
+predicted a reversal in B's stroke trend (Brier saving −.000073 against
+its stronger baseline). The eligible minutes differ. Our question is
+whether weighting a buzz by the simultaneous depth gap helps predict
+B's next start.
 
 ## The bet
 
@@ -27,12 +39,13 @@ the next 60 seconds. Use A's latest full minute ending at least 30 seconds
 earlier. A must have been at least 100 m down at its start. The actual
 buffer was 32–88 seconds across the seven pairs.
 
-First predict from B's depth, vertical motion, strokes and recent starts.
-Then include A's movement and earlier starts, the time lag and the depth
-gap. Estimate both depths at the midpoint of A's minute from adjacent
-depth readings. Finally raise the forecast if A started a buzz in that
-minute and lower it otherwise, with a larger change for an unexpected
-mark. The adjustment halves at a 100 m gap.
+First predict from B's depth, vertical motion, strokes and starts in
+the five completed minutes before the forecast. A's five minutes of
+movement **include the cue minute**. The paired model uses A's four
+preceding start flags, the time lag and the depth gap. We estimate
+both depths at the midpoint of A's minute from adjacent readings.
+Finally raise the forecast if A started a buzz in that minute and
+lower it otherwise, with a larger change for an unexpected mark. The adjustment halves at a 100 m gap.
 
 ## What happened
 
@@ -54,18 +67,33 @@ vote in the mean. Both directions and overnight records stay together.
 | **Separate dates** | **18/143** | **81/441** | **.141638** | **.145824** | **.145805** | **+.000019** |
 
 For the [2019 deployments from Wensveen et al.](../../SOURCES.md#s160w-norway-2019-paired-tags),
-we trained on the other three pairs each time. The cue improved 625 forecasts
-and hurt 472. It beat a constant weight (.139567) and helped on three
-pairs including 241. But it missed the .001 target and lost to B alone
-on three pairs. **Retire this rule.** Omitting 259 reduces the saving
+we trained on the other three pairs each time. Adding A's history, lag
+and depth gap raised error by .007040 on average. The cue then saved
+.000898, improving 625 forecasts and hurting 472. It beat a constant
+weight (.139567) and helped on three pairs including 241. It missed
+the .001 target. **Retire this rule.** Omitting 259 reduces the saving
 to .000197. Omitting any other pair leaves .000955 to .001295.
 
 After that failure, we [froze the transfer](https://github.com/gulldan/whales2human/commit/74cb5617ac876d0151721e620a18c208a93323a1)
 and trained on all four 2019 pairs. On [Isojunno's earlier records](../../SOURCES.md#s148m-norwegian-minute-records)
-the cue helped 378 forecasts and hurt 206. The errors it increased
-almost cancelled the savings. Omitting one pair leaves −.000088 to
+the paired model raised error by .004186. The cue recovered .000019,
+helping 378 forecasts and hurting 206. Omitting one pair leaves −.000088 to
 +.000189. Even choosing the depth weights **after seeing all answers**
 cannot beat B alone in either sample for this [family of updates](../../experiments/buzz-layer/README.md#how-much-could-any-depth-weight-save).
+
+## What did a marked start contribute?
+
+In [post hoc checks prompted by review](../../experiments/buzz-layer/README.md#review-checks),
+minutes with a marked A start contributed +.000334 to the 2019 saving.
+Minutes with an explicit zero contributed +.000565. Without 259 the
+marked contribution was **−.000305**. Earlier these contributions
+were +.000204 and −.000185. A zero can occur during an ongoing buzz.
+
+We also let the model learn how to use A's start, depth closeness and
+their interaction directly alongside B's own history. Compared with B
+alone, this saved .000344 in 2019 and cost .000152 on earlier dates.
+The result depends on which pairs are included. Seven pairs leave
+substantial uncertainty about smaller effects.
 
 ## Why the raw split is tempting
 
@@ -74,6 +102,12 @@ Beyond 100 m they were 95/368 against 130/483. On the separate dates
 the corresponding close-depth counts were 5/27 against 23/162.
 One earlier pair (186) supplied just one close-depth cue and no B starts
 in any of its 14 close-depth minutes.
+
+For 74 of the 246 close-depth minutes in 2019, the interpolated gap
+exceeded 100 m somewhere in A's minute. Pair 241 supplied 130 of the
+remaining 172. All six close-depth A starts without a B start in 255
+were among the 74. The midpoint comparison cannot locate the two
+animals at the instant of a click.
 
 In a **post hoc** check, we rotated A's flags among close-depth forecasts
 within the same ten minutes and direction. In 2019 we observed 56 pairs

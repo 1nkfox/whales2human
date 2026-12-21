@@ -58,6 +58,15 @@ def inputs(h, end, caller):
     ]
 
 
+def maximum_gap(a, b, lag):
+    """Largest interpolated gap, with B's decision at time zero (seconds)."""
+    edges = np.array([-lag - 60, -lag])
+    clock = np.array([-180, -120, -60, 0])
+    inside = clock[(clock > edges[0]) & (clock < edges[1])]
+    knots = np.r_[edges, inside]
+    return np.max(np.abs(np.interp(knots, edges, a) - np.interp(knots, clock, b)))
+
+
 def recount(table, pairs):
     for pair, names in pairs.items():
         for a, b in permutations(names):
@@ -86,6 +95,11 @@ def recount(table, pairs):
                     + (1 - fraction) * second.depth_first.iat[i - 1]
                 )
                 gap = abs(depth - first.depth_first.iloc[j : j + 2].mean())
+                largest = maximum_gap(
+                    first.depth_first.iloc[j : j + 2].to_numpy(float),
+                    second.depth_first.iloc[i - 3 : i + 1].to_numpy(float),
+                    lag,
+                )
                 strict = sum(second.mark.iloc[i - 3 : i]) == 0
                 yield (
                     pair,
@@ -95,6 +109,7 @@ def recount(table, pairs):
                     second.row.iat[i],
                     lag,
                     gap,
+                    largest,
                     first.mark.iat[j],
                     second.mark.iat[i],
                     strict,
@@ -169,6 +184,53 @@ def coverage(primary, earlier, main, early):
     subset("No recorded buzz time", clean)
 
 
+def review(f, primary, splits):
+    """Post hoc comparisons on the exact rows verified against the ledger."""
+    assert (f.largest + 1e-6 >= f.gap).all()
+    c = 100 / (100 + f.gap)
+    for name, terms in {
+        "start": [f.x],
+        "depth": [c],
+        "joint": [f.x, c, f.x * c],
+    }.items():
+        design = f.assign(extra=np.column_stack([np.stack(f.own), *terms]).tolist())
+        for mask in splits:
+            f.loc[mask, name] = refit(design[primary & ~mask], design[mask], "extra", "y")
+
+    losses = f[["history", "p", "start", "depth", "joint"]].sub(f.y, axis=0).pow(2)
+    gains = pd.DataFrame(
+        {
+            "context": losses.history - losses.p,
+            "marked": f.x * f.saved,
+            "zero": (1 - f.x) * f.saved,
+            "add_x": losses.history - losses.start,
+            "add_c": losses.history - losses.depth,
+            "add_all": losses.history - losses.joint,
+            "over_c": losses.depth - losses.joint,
+        }
+    )
+    np.testing.assert_allclose(gains.marked + gains.zero, f.saved)
+    for panel in (primary, ~primary):
+        by_pair = gains[panel].groupby(f.pair).mean()
+        omit = (by_pair.sum() - by_pair) / (len(by_pair) - 1)
+        print(by_pair.to_string(float_format="%+.8f"))
+        summary = pd.DataFrame(
+            {"mean": by_pair.mean(), "omit_min": omit.min(), "omit_max": omit.max()}
+        )
+        print(summary.to_string(float_format="%+.8f"))
+        close = f[panel & (f.gap <= 100)]
+        for label, g in [
+            ("throughout", close[close.largest <= 100]),
+            ("crossed", close[close.largest > 100]),
+        ]:
+            print(label, len(g), "B starts / rows by x=1, x=0")
+            for key, rows in [*g.groupby("pair"), ("all", g)]:
+                print(
+                    key,
+                    *(f"{int(rows.y[rows.x == x].sum())}/{(rows.x == x).sum()}" for x in [1, 0]),
+                )
+
+
 def verify(folder, output):
     study = source(
         folder / "Supplementary_data.Rdata",
@@ -196,9 +258,10 @@ def verify(folder, output):
     transfer = {n: (f"{n}a", f"{n}b") for n in [199, 182, 186]}
     rows = [*recount(main, groups), *recount(early, transfer)]
     keys = "pair a ar b br".split()
-    f = pd.DataFrame(rows, columns=keys + "lag gap x y strict own both".split())
+    f = pd.DataFrame(rows, columns=keys + "lag gap largest x y strict own both".split())
     primary = f.pair.isin(groups)
-    for mask in [*(f.pair == group for group in groups), ~primary]:
+    splits = [*(f.pair == group for group in groups), ~primary]
+    for mask in splits:
         train, test = f[primary & ~mask], f[mask]
         for out, features, target in [
             ("p", "both", "y"),
@@ -228,6 +291,7 @@ def verify(folder, output):
             f"saving {saved:+.8f}, ceiling {bound(panel):.8f}"
         )
     coverage(f[primary], f[~primary], main, early)
+    review(f, primary, splits)
 
 
 if __name__ == "__main__":
