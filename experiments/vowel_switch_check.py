@@ -644,6 +644,12 @@ def main():
         print("  post hoc cue coefficient with %s: %+.6f (negative in %d of %d folds)" % (
             "+".join(names), bb[-1], sum(1 for b in cf.values() if b[-1] < 0), len(cf)))
 
+    for hv in (1, 0):
+        gp = sorted(math.exp(c["log_gap"]) for c in cases if c["heard"] == hv)
+        k = len(gp)
+        med = gp[k // 2] if k % 2 else (gp[k // 2 - 1] + gp[k // 2]) / 2
+        print("  post hoc median pause with heard=%d: %.4f s" % (hv, med))
+
     print("\nG4 (drop date %s):" % tag_date[dom_tag])
     rest = [c for c in cases if c["date"] != tag_date[dom_tag]]
     ev4 = evaluate(rest, "g4")

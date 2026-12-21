@@ -823,6 +823,28 @@ def label_reliability(rows, cases):
     return len(both), agree, dis, sw, agreed
 
 
+def pause_check(cases):
+    """Does the cue travel with longer pauses in the eligible sample?"""
+    def quart(v):
+        v = sorted(v)
+        q = [v[int(len(v) * f)] if len(v) * f != int(len(v) * f) else
+             (v[int(len(v) * f) - 1] + v[int(len(v) * f)]) / 2 for f in (0.25, 0.5, 0.75)]
+        return q
+    pauses = {k: [math.exp(c["log_gap"]) for c in cases if c[CUE] == k] for k in (1, 0)}
+    x = [c["log_gap"] for c in cases]
+    h = [c[CUE] for c in cases]
+    mx, mh = mean(x), mean(h)
+    r = (sum((a - mx) * (b - mh) for a, b in zip(x, h))
+         / math.sqrt(sum((a - mx) ** 2 for a in x) * sum((b - mh) ** 2 for b in h)))
+    lg = sorted(x)
+    cut = (lg[len(lg) // 3], lg[2 * len(lg) // 3])
+    tert = [dict(c, tertile=0 if c["log_gap"] < cut[0] else 1 if c["log_gap"] < cut[1] else 2)
+            for c in cases]
+    strata = [table2([c for c in tert if c["tertile"] == k]) for k in range(3)]
+    return ({k: quart(v) for k, v in pauses.items()}, r, mantel_haenszel(tert, "tertile"), strata,
+            mantel_haenszel(cases, "prev_ovl"))
+
+
 def summary(cases, tags, label):
     ys = [c["y"] for c in cases]
     g = gates(cases, ys, 0, random.Random(SEED))
@@ -965,6 +987,12 @@ def main():
           f"and base rate {t[2]}/{t[3]}: "
           + ", ".join(f"OR {k:g} {v:.2f}" for k, v in fp.items())
           + f"; smallest OR with 80% power {min_detectable_or(t[1], t[3], t[2] / t[3]):.2f}")
+    q, r, mh_t, strata, mh_o = pause_check(cases)
+    print(f"Pause (s) quartiles: heard = 1 " + "/".join(f"{v:.2f}" for v in q[1])
+          + ", heard = 0 " + "/".join(f"{v:.2f}" for v in q[0])
+          + f"; correlation of heard with ln pause {r:.3f}; pause-tertile Mantel-Haenszel cue OR "
+          f"{mh_t:.3f} (tertiles " + ", ".join(f"{a}/{n1} vs {b}/{n0}" for a, n1, b, n0 in strata)
+          + f"); stratified by prev_ovl {mh_o:.3f}")
     nb, ag, dis, sw, agreed = label_reliability(rows, cases)
     print(f"Label reliability (exploratory): wearer codas with both labels {nb}, agree {ag}; "
           f"disagreements (hand, automated) "

@@ -166,9 +166,21 @@ section: that sign comes from covariates that share the cue's signal. The
 raw difference (6.5% vs 5.6%) disappears once the pause length and an
 overlapped previous coda are known. Those two base covariates and the
 previous 1+1+3 have the largest positive coefficients (+0.69, +0.47 and
-+0.57). This fits the own-state explanation, in which longer pauses and
-acoustically crowded previous codas go with label changes. It does not
-show that either one causes them.
++0.57).
+
+*Correction after review (post hoc check):* the earlier text read this as
+fitting the own-state explanation, "in which longer pauses and
+acoustically crowded previous codas go with label changes". The plan's
+rival, in which a longer pause gives other voices more time to call and so
+creates a spurious cue effect, is not what the eligible sample shows.
+Cases with an other-voice coda still running at `t0` are excluded, so
+pauses barely differ by cue. Medians are 3.70 s with the cue and 3.61 s
+without, with quartiles 2.99/3.70/5.10 vs 2.98/3.61/4.47 s. The cue's
+correlation with ln pause is 0.14. Stratifying by pause tertile leaves the
+cue OR at 1.11 (raw 1.16). Most of the shift comes from `prev_ovl`
+(stratified OR 0.80). That covariate is itself another voice calling, so
+it does not separate the exchange explanation from own state. Neither
+covariate is shown to cause switches.
 
 ### Post hoc: the cue's sign depends on the covariates
 
