@@ -4229,3 +4229,19 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-592 Cross-year links from timing
+
+[Report](../theories/failed/timing-links.md) · [Plan](timing-links-plan.md)
+
+Use Python 3.13.11, NumPy 2.3.5. Get the pinned inputs from
+[Diamant et al. (2026), S82R](../SOURCES.md#s82r-recording-identifiers).
+Place `Results.xlsx` one directory above the checkout.
+Run from the repository root with assertions enabled.
+
+```sh
+python3.13 -I experiments/timing_links.py ../Results.xlsx
+```
+
+The [script](timing_links.py) checks the source digests and prints aggregate results.
+The rule accepted all four genuine links and all three unfamiliar callers. Balanced accuracy was 50%, the same as always accepting.
