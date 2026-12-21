@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree]
+"""Usage: python3 -I experiments/remote_shortage_posthoc.py DATA_DIR [--test | --c2 | --c3 | --insert | --dates | --overlap | --ipi-agree | --echo]
 
 This script is post hoc, added after scoring; criteria frozen in remote-shortage-posthoc-plan.md before running.
 Checks A, B1, B2, C and D of that plan try to break T-1056's scored result with two rivals: the
@@ -15,7 +15,8 @@ reviewer's figures came first. They are sensitivity analyses with no criterion a
 verdict. --insert adds C3's listener-like groups to the timelines as codas. --dates groups by the recording
 dates documented in S120's IPI_dataset.xlsx (DATA_DIR/S120, checked by SHA-256; needs openpyxl). --overlap
 reports own overlaps per listener and drops listeners. --ipi-agree compares per-coda IPIs with the
-independent recount, remote_shortage_check.py.
+independent recount, remote_shortage_check.py. --echo runs Addendum E (in remote-shortage-checks.md, written
+before it ran): which inserted groups replicate an earlier annotated coda's gaps, and --insert without them.
 """
 
 import argparse
@@ -60,6 +61,9 @@ REVIEWER_DATES = {
     "CETI23-205": "2023-03-13", "CETI23-213": "2023-03-13", "CETI23-222": "2023-03-13", "CETI23-223": "2023-03-13",
     "CETI23-224": "2023-03-13", "CETI23-225": "2023-03-13", "CETI23-232": "2023-03-15", "CETI23-239": "2023-03-15",
 }  # fmt: skip
+# Addendum E (--echo): a replica repeats >= ECHO_RUN consecutive gaps, each within ECHO_TOL s, of an annotated coda
+# that started ECHO_LAG s earlier
+ECHO_LAG, ECHO_TOL, ECHO_RUN = (0.01, 3.0), 0.002, 3
 
 
 def bin_of(age, bins):
@@ -415,14 +419,10 @@ def tail(c, codas):
     )
 
 
-def run_insert(oc, data):
-    recs, *_, names = setup(oc, data)
-    print(
-        "== Insertion, added after an internal review before merging; the reviewer's figures came first. C3's "
-        "listener-like groups in every bin enter the timelines as codas through the scorer's coda() and role(); "
-        f"tail: starts within {TAIL} s after the end of an annotated coda with an IPI within {rs.PRIMARY[2]} ms"
-    )
-    extra, line = {}, 1 + sum(map(len, recs.values()))
+def listener_like(data, recs, names):
+    """--insert and --echo: C3's listener-like groups as codas through the scorer's coda(), with the recording's
+    sorted annotated ends and listener centres."""
+    line = 1 + sum(map(len, recs.values()))
     for name, y, rate, _, groups, ends, _ in detected(data, recs, names, loose):
         centres = [m for m, _ in rs.listeners(recs[name])]
         for g in groups:
@@ -433,18 +433,108 @@ def run_insert(oc, data):
             c = rs.coda(y, rate, secs, name=name, row=None, line=line, times=times)
             assert c["reliable"]
             line += 1
-            extra.setdefault(name, []).append(c)
-            age = age_at(ends, secs[0])
-            print(
-                f"  {name} at {secs[0]:.3f} s: picks {c['n']}, IPI {c['ipi']:.4f} ms (listener "
-                f"{min(centres, key=lambda m: abs(m - c['ipi'])):.3f}), "
-                + ("no earlier annotated end" if age is None else f"{age:.3f} s after the latest annotated end")
-                + f", tail {'yes' if tail(c, recs[name]) else 'no'}"
-            )
+            yield name, c, ends, centres
+
+
+def run_insert(oc, data):
+    recs, *_, names = setup(oc, data)
+    print(
+        "== Insertion, added after an internal review before merging; the reviewer's figures came first. C3's "
+        "listener-like groups in every bin enter the timelines as codas through the scorer's coda() and role(); "
+        f"tail: starts within {TAIL} s after the end of an annotated coda with an IPI within {rs.PRIMARY[2]} ms"
+    )
+    extra = {}
+    for name, c, ends, centres in listener_like(data, recs, names):
+        extra.setdefault(name, []).append(c)
+        secs = [float(t) for t in c["times"]]
+        age = age_at(ends, secs[0])
+        print(
+            f"  {name} at {secs[0]:.3f} s: picks {c['n']}, IPI {c['ipi']:.4f} ms (listener "
+            f"{min(centres, key=lambda m: abs(m - c['ipi'])):.3f}), "
+            + ("no earlier annotated end" if age is None else f"{age:.3f} s after the latest annotated end")
+            + f", tail {'yes' if tail(c, recs[name]) else 'no'}"
+        )
     clean = {n: [c for c in cs if not tail(c, recs[n])] for n, cs in extra.items()}
     for label, add in (("all listener-like groups added", extra), ("tails left out", clean)):
         k = sum(map(len, add.values()))
         primary(oc, f"{label} ({k} groups)", *timelines(oc, recs, never, add))
+
+
+def replica_run(times, src):
+    """--echo: (run, i, j) for the longest run of consecutive gaps of times that each agree within ECHO_TOL with the
+    gaps of src at one alignment; the run starts at click i of times and click j of src."""
+    a = [float(t2 - t1) for t1, t2 in itertools.pairwise(times)]
+    b = [float(t2 - t1) for t1, t2 in itertools.pairwise(src)]
+    best = (0, None, None)
+    for k in range(1 - len(a), len(b)):
+        run = 0
+        for i in range(len(a)):
+            if 0 <= i + k < len(b) and abs(a[i] - b[i + k]) <= ECHO_TOL:
+                run += 1
+                if run > best[0]:
+                    best = (run, i - run + 1, i + k - run + 1)
+            else:
+                run = 0
+    return best
+
+
+def run_echo(oc, data):
+    recs, *_, names = setup(oc, data)
+    print(
+        "== Addendum E: are the inserted groups echoes? A replica repeats >= "
+        f"{ECHO_RUN} consecutive pick gaps, each within {ECHO_TOL * 1000:g} ms, of an annotated coda of any voice that "
+        f"started {ECHO_LAG[0]}-{ECHO_LAG[1]} s earlier. Per candidate: bin, picks, IPI; the latest annotated end "
+        "before it and that coda's role for the listener; replica, source row and delay"
+    )
+    keep, n_bin, n_rep = {}, Counter(), Counter()
+    for name, c, ends, centres in listener_like(data, recs, names):
+        s = float(c["times"][0])
+        centre = min(centres, key=lambda m: abs(m - c["ipi"]))
+        age = age_at(ends, s)
+        b = bin_of(age, C_BINS)
+        where = "outside the bins" if b is None else f"({C_BINS[b][0]}, {C_BINS[b][1]}]"
+        last = max(
+            (o for o in recs[name] if o["times"][-1] <= c["times"][0]), key=lambda o: o["times"][-1], default=None
+        )
+        srcs = [(replica_run(c["times"], o["times"]), o) for o in recs[name]]
+        srcs = [x for x in srcs if ECHO_LAG[0] <= s - float(x[1]["times"][0]) <= ECHO_LAG[1]]
+        (run, i, j), src = max(srcs, key=lambda x: (x[0][0], x[1]["times"][0]), default=((0, None, None), None))
+        rep = run >= ECHO_RUN
+        n_bin[where] += 1
+        n_rep[where] += rep
+        if not rep:
+            keep.setdefault(name, []).append(c)
+        print(
+            f"  {name} at {s:.3f} s: bin {where}, picks {c['n']}, IPI {c['ipi']:.4f} ms (listener {centre:.3f}); "
+            + (
+                "no earlier annotated end"
+                if last is None
+                else f"latest end {age:.3f} s before, sheet row {last['row']}, "
+                f"{rs.role(last, centre, rs.PRIMARY[2])} for the listener"
+            )
+            + (
+                f"; REPLICA of sheet row {src['row']} ({run} gaps), delay "
+                f"{float(c['times'][i] - src['times'][j]):.3f} s"
+                if rep
+                else f"; not a replica (longest run {run} gaps)"
+            )
+        )
+    for where in sorted(n_bin):
+        print(f"  {where}: candidates {n_bin[where]}, replicas {n_rep[where]}")
+    cue = [f"({lo}, {hi}]" for lo, hi in C_BINS[:2]]
+    y, x = sum(n_bin[w] for w in cue), sum(n_rep[w] for w in cue)
+    primary(
+        oc, f"non-replica candidates added ({sum(map(len, keep.values()))} groups)", *timelines(oc, recs, never, keep)
+    )
+    print(
+        f"READING E (reported only; the frozen verdict stays supported): {x} of {y} candidates in the cue window "
+        "(0, 2] are replicas; "
+        + (
+            "at least half, so the page reports the non-replica insertion as the main missed-coda sensitivity"
+            if 2 * x >= y
+            else "fewer than half, so the page keeps the full insertion"
+        )
+    )
 
 
 def s120_dates(path):
@@ -679,6 +769,11 @@ def self_test():
     rows = [{"tag": t, "focal": f, "start": a, "end": b, "line": k} for k, (t, f, a, b) in enumerate(mk)]
     assert overlaps(rows) == ({"L": 4, "M": 1}, {"L": 2, "M": 0})
     assert [at_lag_edge(c) for c in (1.825, 1.86, 4.94, 4.962)] == [True, False, False, True]
+    # Addendum E: a delayed copy of part of a coda's gaps is a replica; a different rhythm is not
+    src = [Fraction(k, 10) for k in (0, 2, 4, 7, 9, 12)]  # gaps 0.2, 0.2, 0.3, 0.2, 0.3 s
+    copy = [t + Fraction(1, 2) + Fraction(1, 1000) * (k % 2) for k, t in enumerate(src[1:])]  # +-1 ms jitter
+    assert replica_run(copy, src) == (4, 0, 1)
+    assert replica_run([Fraction(k, 100) for k in (0, 15, 45, 55, 90)], src)[0] < ECHO_RUN
     print("self-tests passed")
 
 
@@ -691,14 +786,14 @@ def main():
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--c2", action="store_true")
     mode.add_argument("--c3", action="store_true")
-    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree"):
+    for flag in ("--insert", "--dates", "--overlap", "--ipi-agree", "--echo"):
         mode.add_argument(flag, action="store_true")
     args = parser.parse_args()
     if args.test:
         return self_test()
     oc = rs.load_t465(args.data_dir / "t465")
     modes = {"c2": run_c2, "c3": run_c3, "insert": run_insert, "dates": run_dates, "overlap": run_overlap}
-    modes["ipi_agree"] = run_ipi_agree
+    modes["ipi_agree"], modes["echo"] = run_ipi_agree, run_echo
     next((f for k, f in modes.items() if getattr(args, k)), run)(oc, args.data_dir)
 
 

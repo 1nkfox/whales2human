@@ -1008,3 +1008,57 @@ The `--insert` sensitivity treats the 25 listener-like unannotated groups as mis
   - replica or not, with the source row and delay if it is one.
 - **Re-run.** The `--insert` primary block, with only the non-replica candidates added.
 - **Reading (reported only, frozen verdict unchanged).** Say at least half of the candidates in the cue window, (0, 2] after an end, are replicas. Then the page reports the non-replica insertion as the main missed-coda sensitivity. Otherwise it keeps the full insertion.
+
+## Addendum E output (verbatim)
+
+Run at 21:35:24 UTC on 21 December 2026, after the addendum was committed ([e3657821](https://github.com/lemonleks/whales2human/commit/e3657821)). Runtime 21 s. The self-tests ran first, and `--insert` was rerun first to confirm that its output is unchanged after its candidate loop moved into `listener_like()`, which `--echo` shares.
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --test
+self-tests passed
+```
+
+```text
+python3 -I experiments/remote_shortage_posthoc.py "$DATA_DIR" --echo
+inputs: t465/own_cycle.py and the 66 Remote files match their SHA-256; codas 1184; recordings with a listener 16
+== Addendum E: are the inserted groups echoes? A replica repeats >= 3 consecutive pick gaps, each within 2 ms, of an annotated coda of any voice that started 0.01-3.0 s earlier. Per candidate: bin, picks, IPI; the latest annotated end before it and that coda's role for the listener; replica, source row and delay
+  CETI23-109 at 87.499 s: bin (0, 0.25], picks 6, IPI 2.6587 ms (listener 2.693); latest end 0.200 s before, sheet row 5, own for the listener; not a replica (longest run 0 gaps)
+  CETI23-157 at 72.487 s: bin (0.25, 2], picks 5, IPI 3.0891 ms (listener 3.117); latest end 0.791 s before, sheet row 3, own for the listener; not a replica (longest run 0 gaps)
+  CETI23-203b at 39.096 s: bin (0, 0.25], picks 4, IPI 3.1557 ms (listener 3.162); latest end 0.144 s before, sheet row 23, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-213 at 27.846 s: bin (0.25, 2], picks 4, IPI 2.9411 ms (listener 2.901); latest end 0.656 s before, sheet row 16, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-222 at 18.073 s: bin (0, 0.25], picks 5, IPI 1.8053 ms (listener 1.825); latest end 0.087 s before, sheet row 162, own for the listener; not a replica (longest run 1 gaps)
+  CETI23-222 at 29.426 s: bin (0, 0.25], picks 5, IPI 1.8584 ms (listener 1.825); latest end 0.059 s before, sheet row 156, cue for the listener; not a replica (longest run 1 gaps)
+  CETI23-222 at 147.337 s: bin (0, 0.25], picks 4, IPI 3.4827 ms (listener 3.491); latest end 0.078 s before, sheet row 104, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-222 at 152.551 s: bin (0, 0.25], picks 7, IPI 1.8323 ms (listener 1.825); latest end 0.100 s before, sheet row 101, cue for the listener; not a replica (longest run 1 gaps)
+  CETI23-222 at 163.825 s: bin (0, 0.25], picks 8, IPI 1.8579 ms (listener 1.825); latest end 0.102 s before, sheet row 94, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-222 at 182.108 s: bin (0.25, 2], picks 12, IPI 1.7980 ms (listener 1.825); latest end 0.764 s before, sheet row 83, cue for the listener; REPLICA of sheet row 84 (3 gaps), delay 2.875 s
+  CETI23-222 at 215.402 s: bin (0.25, 2], picks 5, IPI 2.1966 ms (listener 2.176); latest end 1.272 s before, sheet row 66, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-222 at 277.818 s: bin (0.25, 2], picks 5, IPI 2.1337 ms (listener 2.176); latest end 0.312 s before, sheet row 46, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 9.184 s: bin (0, 0.25], picks 4, IPI 2.8698 ms (listener 2.867); latest end 0.148 s before, sheet row 204, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 12.943 s: bin (0, 0.25], picks 5, IPI 2.8799 ms (listener 2.867); latest end 0.170 s before, sheet row 201, cue for the listener; not a replica (longest run 1 gaps)
+  CETI23-223 at 17.514 s: bin (0, 0.25], picks 5, IPI 2.8728 ms (listener 2.867); latest end 0.123 s before, sheet row 198, own for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 21.342 s: bin (0, 0.25], picks 5, IPI 2.8889 ms (listener 2.867); latest end 0.066 s before, sheet row 197, own for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 148.611 s: bin (4, 10], picks 5, IPI 2.9169 ms (listener 2.867); latest end 4.419 s before, sheet row 143, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 313.137 s: bin (2, 4], picks 7, IPI 4.5389 ms (listener 4.520); latest end 3.674 s before, sheet row 66, own for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 327.140 s: bin (2, 4], picks 10, IPI 4.9996 ms (listener 4.962); latest end 2.627 s before, sheet row 63, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 347.799 s: bin (2, 4], picks 4, IPI 4.9328 ms (listener 4.962); latest end 2.046 s before, sheet row 57, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-223 at 388.584 s: bin (4, 10], picks 6, IPI 3.5346 ms (listener 3.495); latest end 4.032 s before, sheet row 39, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-224 at 76.026 s: bin (0, 0.25], picks 5, IPI 2.7258 ms (listener 2.712); latest end 0.061 s before, sheet row 18, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-224 at 89.290 s: bin (0.25, 2], picks 4, IPI 3.4162 ms (listener 3.417); latest end 0.342 s before, sheet row 9, cue for the listener; not a replica (longest run 0 gaps)
+  CETI23-225 at 32.886 s: bin (0, 0.25], picks 4, IPI 3.4921 ms (listener 3.481); latest end 0.132 s before, sheet row 40, unknown for the listener; not a replica (longest run 0 gaps)
+  CETI23-225 at 96.566 s: bin (2, 4], picks 7, IPI 3.5193 ms (listener 3.481); latest end 3.624 s before, sheet row 13, own for the listener; not a replica (longest run 0 gaps)
+  (0, 0.25]: candidates 13, replicas 0
+  (0.25, 2]: candidates 6, replicas 1
+  (2, 4]: candidates 4, replicas 0
+  (4, 10]: candidates 2, replicas 0
+== non-replica candidates added (24 groups): listeners 27; own 424, cue 1441, unknown 696
+own codas: focal unknown 0, unknown end 0, duplicate flag 0, own overlap 69, origin blocked 0, no follow-up 10, retained 345; sum 424
+silences 345, events 211, censored 134 (cluster end 4, unknown coda 129, other 1)
+O 30; E_own 42.358910 (O/E_own 0.708234); E_rot 62.282565 (O/E_rot 0.481676)
+full fit beta (cue, other activity, own activity) = -0.606615, -0.237631, 0.134056; HR cue 0.545193; encounter jackknife SE 0.306014, HR 0.299272 to 0.993196
+without the encounter with the most events (CETI23-223, 34 events): beta cue -0.817892
+held-out gain 0.008789 nats/event; CETI22-027: events 31, gain 0.017661, CETI23-109: events 4, gain 0.052526 (not scored), CETI23-157: events 9, gain -0.002514 (not scored), CETI23-164: events 4, gain -0.001565 (not scored), CETI23-184: events 5, gain -0.006393 (not scored), CETI23-203: events 32, gain 0.038653, CETI23-205: events 6, gain 0.000743 (not scored), CETI23-213: events 5, gain 0.001293 (not scored), CETI23-222: events 28, gain -0.023412, CETI23-223: events 34, gain -0.059302, CETI23-224: events 17, gain 0.081164, CETI23-225: events 20, gain 0.057566, CETI23-232: events 8, gain 0.002633 (not scored), CETI23-239: events 8, gain 0.003684 (not scored)
+rotations 499: median rotated beta 0.025779, p_lower 0.0040, p_upper 0.9980
+frozen decision rule applied to this variant (reported only): supported
+READING E (reported only; the frozen verdict stays supported): 1 of 19 candidates in the cue window (0, 2] are replicas; fewer than half, so the page keeps the full insertion
+```
