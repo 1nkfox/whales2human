@@ -385,3 +385,39 @@ matched contrasts or scored the older figure. No new encounters.
   Recount the comparison separately from workbook and waveform
   results, check the figure by direct pairs or a second publication,
   and provide locators for the manual steps. Preserve only summaries.
+
+## After matching, before testing the actual gaps
+
+[Matched comparison](https://github.com/Waland2/whales2human/commit/fedd5de0bd19e4cdeba9fdb49a410190b778c077).
+Five cells on three dates contain 25 turns. All tie. Knife's 12
+turns all opened quickly. Only Pinchy has both sexes after requiring
+four peaks. Check that cell after removing competing B2 marks too.
+I had seen individual gaps for some turns. To challenge coarsening
+at 180 ms, use B's median earlier-date opening interval as H in ms.
+Retain X as A's actual opening interval. Predict B's gap by the same
+fixed and variety steps, and the step halfway for known female callers
+only. Compare mean absolute error on all 42 and on the 25 separately,
+equal turns within date, equal dates, and show the two young callers
+to Knife, date deletions and the four-peak subset. Include within-cell
+median B gaps by A sex. Ask whether variety improves on both history
+and fixed across date deletions. Treat it as a sensitivity only. No
+new selection or replication claim.
+
+Schulz Fig. 3.1 gives 10/10 higher male ranks on seven whales, 8/8
+on the six in 2005 S01, vs 5/8 there. Both males were young. Table
+6.1 appears to list one 5727 call for 020302. S01 has two that day.
+I checked [Antunes Tables 3.1–2](https://hdl.handle.net/10023/827),
+which use Schulz assignments and a different classification. Recount
+both sets of type totals, check margins and document inconsistencies.
+Can subsampling or returning NOISE calls explain the change for 5727?
+Use the most favorable possible subsample at each older sample size,
+assigning every untyped call a new type. Do not assume nested calls.
+
+For 3 February only, I saw the earlier Antunes counts for both A
+whales. If the tables agree on their dominant-type totals, use only
+dated categories strictly before 3 February for D. Bound the effect
+of including any of each caller's undated residual types from Table 3.1.
+Keep all five S01 turns, X, Y and H fixed. Report every possible score
+as a range against H and fixed. This tests sensitivity to different
+annotations and selection, without identifying individual historical
+calls across publications. No replacement of the original forecasts.
