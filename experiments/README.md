@@ -91,6 +91,18 @@ python3 -m venv .venv
 
 We ran the pressure replay with NumPy 2.4.6 and SciPy 1.15.3. It reconstructs the three decisions on all 45 original rows. It replaces the first pressure sample, stops before possible tag release, and requires complete coverage. This run keeps the sample fixed. It cannot test the original caller assignments or independently reselect the excursions. The medians in the report come from the original continuous-time analysis.
 
+## W02 by whale
+
+[Plan, frozen first](w02-whale-plan.md). Groups the 45 [W02 events](dive-events.csv) by the tag wearer's `Name` in [S19A](../SOURCES.md#s19a-retagged-deployment) and exchanges fast (or descending) labels within each whale. Needs only the S19A table (SHA-256 `17b37605…9856`); the check also needs pandas and NumPy.
+
+```sh
+python3 -I experiments/w02_whale.py --retag "$D/S01/retag.csv" --drop-disputed
+python3 -I experiments/w02_whale_check.py --retag "$D/S01/retag.csv"
+python3 -I experiments/w02_whale_posthoc.py --retag "$D/S01/retag.csv"   # post hoc
+```
+
+Expected: 45 events, 12 tags, **10 whales** (FORK 16, ATWOOD 9, PINCHY 9, JOCASTA 3, NALGENE 2, TWEAK 2, four with one). Sound 42 hits, within-whale expected **25.03**, exact p 3.30e-07 (within-tag 26.24, as in `dive.py`). Movement 43 against 24.92. Six informative whales, none below expectation. Largest leave-one-whale-out p 2.36e-04 without FORK. Whale bootstrap of P(away | fast) − P(away | slower) = 0.870, 95% 0.721 to 1.000. Verdict **SPREAD OVER WHALES**. Without rows 2100 and 2152: 40 against 24.04, same verdict. The check enumerates every placement of the labels and agrees on every count; its bootstrap uses another random stream (0.714 and 0.713 at the lower bound). Post hoc: FORK alone p 0.001, PINCHY 0.008, ATWOOD 0.167 (movement 0.040); without those three, 11/11 against 7.67 (p 0.083) for both forecasts.
+
 ## Calibrate a rare-event decision rule
 
 [F05 check and limits](listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass.
