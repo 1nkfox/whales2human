@@ -107,6 +107,19 @@ def trial(x, site, source, inner):
     return int(found is not None and abs(found - target) <= 60), 0
 
 
+def below_limit(x, u, sites, source):
+    limit = 0.999 * 32768
+    if np.max(abs(x[u - 300 : u + 301])) >= limit:
+        return False
+    for v in sites:
+        if (
+            np.max(abs(x[v - 1501 : v + 1501])) >= limit
+            or np.max(abs(x[v - 300 : v + 301] + source)) >= limit
+        ):
+            return False
+    return True
+
+
 def paired(x, a, b, bank):
     counts = Counter()
     b_clicks = np.array([v for c in b for v in c])
@@ -125,10 +138,14 @@ def paired(x, a, b, bank):
                     continue
                 counts["pairs"] += 1
                 counts[stratum] += 1
+                unclipped = below_limit(x, u, sites, source)
+                counts["unclipped"] += int(unclipped)
                 for j, site in enumerate(sites):
                     side = ("pre", "post")[j]
                     ok, _ = trial(x, site, source, False)
                     hits[j] += ok
+                    if unclipped:
+                        counts["unclipped" + side] += ok
                     counts[stratum + side] += ok
                     inside, blocked = trial(x, site, source, True)
                     counts["inner" + side] += inside
