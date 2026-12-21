@@ -1,4 +1,6 @@
-# Do quiet click trains go unmarked more often during overlap?
+# T-579 · Do quiet click trains go unmarked more often during overlap?
+
+[PR #579](https://github.com/DenisSergeevitch/whales2human/pull/579) · [Source use](../SOURCES.md#use-log)
 
 **We could not separate an effect of overlap from the conditions around it.** A search of 33 recordings found a large difference between quiet overlapping trains and all isolated trains. Matching on received level, click count and duration reduced the difference. Giving each recording equal weight reduced it further. When even the isolated train had a louder neighbour within one second, the two groups differed by just one unmarked candidate in each search.
 

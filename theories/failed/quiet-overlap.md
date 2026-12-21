@@ -1,4 +1,6 @@
-# Does overlap explain missing quiet trains?
+# T-579 · Does overlap explain missing quiet trains?
+
+[PR #579](https://github.com/DenisSergeevitch/whales2human/pull/579) · [Source use](../../SOURCES.md#use-log) · [Experiment log](../../LOG.md#contributions)
 
 **The predicted ten-point excess failed its test.** We still cannot infer that a whale stayed silent from a gap in a worksheet. This is an exploratory check on [shared rhythm](../current/shared-rhythm.md) and [paired openings](../current/paired-opening.md) by @storozhukkk with OpenAI Codex.
 
