@@ -155,3 +155,9 @@ and down for Allan. Compare with firmer persistence on the original
 times and check sensitivity to changing eligibility when the two
 recording origins vary independently by up to a minute each. These
 are hindsight bounds for this family of forecasts only.
+
+The [recount](https://github.com/Waland2/whales2human/commit/b09db84562a82e362db3d96d98e16efcb3f8374d)
+found opposite Allan contact marks at 1734.38 and 1735.72 s, both
+within 1 s of the 1735 target. Recheck with the earliest and latest
+eligible follow-up frame for every issue, holding the past fixed.
+Keep the nearest-frame score as primary.
