@@ -4263,7 +4263,20 @@ voices`. `--details` adds one line per link: S01 rows on both tags (header
 time-local signatures. `--checks` prints only post hoc lines: copied-interval
 check, views beyond ±25%, clear calls, other-day signatures, q refitted on
 voice-verified links (+0.11 m on 090, +1.89 m on 091, linear clock), bout
-medians and the within-bout shuffle. The default output has SHA-256
+medians and the within-bout shuffle (090 p 0.24179, 091 p 0.00005). A second
+block, `POST HOC, review round`, follows for each pair with both directions.
+On 090a–090b expect near view only 41/55 (+1 exactly at the midpoint) and
+13/13, far view only 33/55 (+5) and 13/13, both agreements ≥ 2/3 in 81.5%
+of signature bootstraps, 36/55 with both signatures one sample higher, bout ×
+credit units p 1/55 = 0.0182 and bouts as units p 1/10 = 0.1000. Expect an
+a-credit bout-mean residual sd of 1.27 m (all links) and 1.21 m (verified
+links), and q of −2.21 and −2.11 m without FORK's bout rows 2184–2196. The
+block also lists the 17 PINCHY credits nearer FORK with their near views,
+and W02 at 38/41 and 39/41 without its rows 2100, 2152, 2227 and 2266 (read
+from [dive-events.csv](dive-events.csv)). Ties at the midpoint count as
+disagreement, as in the frozen rule. The default output is unchanged and
+has SHA-256
 `44ebddddbb5f42bdf906f651aa4e5ab4d231399427619df5033b04e0c3d45f83` on our
-run. The second implementation prints one table row per pair. Its p values
-come from different shuffles. Every other number must match.
+run. The second implementation prints one table row per pair, with p to
+five decimals. Its p values come from different shuffles (090: 0.00005).
+Every other number must match.

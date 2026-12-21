@@ -2,28 +2,43 @@
 
 [T-297](pair-range.md) follow-up · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · @egbred · 2026-12-21 · exploratory, reused recordings
 
-**Two voices, by the rule frozen in advance.** [T-297](pair-range.md) found
-that codas credited to the two tagged whales reached the two tags with nearly
-the same delay. It could not tell whether that meant a close, stable
-arrangement of two whales or one whale credited to both. We compared the
-pulse spacing inside the clicks (IPI), which depends on head size and is
-measured on each tag's own recording without using arrival times. On
-31 March 2015 the codas credited to PINCHY had a median IPI of
-**3.425 ms**, and those credited to FORK **3.279 ms**. The difference,
-**+0.146 ms**, matches the difference between the two whales' own
-signatures (+0.117 ms). Only 1 of 20,000 random relabellings of the same
-links gave as large a difference. On 1 April 2015 TBB and SAM separated the same
-way (−0.188 ms against −0.192 ms expected), with their codas alternating
-within the same two-minute bouts.
+**Two pulse intervals on 1 April 2015. On 31 March the same reading rests
+on one FORK bout.** [T-297](pair-range.md) found that codas credited to the
+two tagged whales reached the two tags with nearly the same delay. It could
+not tell whether that meant a close, stable arrangement of two whales or one
+whale credited to both. We compared the pulse spacing inside the clicks
+(IPI), which depends on head size and is measured on each tag's own
+recording without using arrival times. By the rule frozen in advance, both
+days gave "two voices".
 
-**So one source did not make the linked codas credited to both whales.**
-On 31 March, the links whose voice agrees with the credit still give a
-two-way path difference of **+0.11 m (se 0.34)** over 7.9 hours. By the
-criterion written in T-297, the explanation of a close, stable arrangement
-stands for that day. On that day 17 of 55 links credited to PINCHY lie
-nearer FORK's same-day signature. Two of them are the W02 rows that
-[T-71](voice-marker.md) had already flagged. The third pair, 29 April 2014, is inconclusive because TBB
-had only one usable coda that day outside the links.
+On 1 April the codas credited to TBB and to SAM alternate within the same
+two bouts. Their links differ by **−0.188 ms**, against −0.192 ms between the
+two whales' own signatures. Shuffling the credits only within bouts never
+reached that difference in 20,000 tries.
+
+On 31 March the codas credited to PINCHY had a median IPI of **3.425 ms**
+and those credited to FORK **3.279 ms**. The difference, +0.146 ms, matches
+the signature difference (+0.117 ms). But 12 of FORK's 13 credits come from
+**one bout of 65 seconds**, and the 13th is a single coda 2.4 hours later.
+Counted by bout, FORK's bout (median 3.281 ms) is the lowest of ten bout
+medians; PINCHY's nine range from 3.388 to 3.463 ms. That ordering has an exact
+one-sided p of **0.10** with bouts as units, or 0.018 if FORK's single
+coda counts as an eleventh unit. In the only bout with both credits, one
+FORK coda against three PINCHY codas, the within-bout shuffle gives p = 0.24.
+The frozen link-level p of 0.0001 treats the 12 codas of one bout as
+independent. It is kept below as the frozen result, but it overstates the
+evidence. Within FORK's bout every coda also reads 3.21–3.30 ms on
+PINCHY's own tag, where 62 of PINCHY's 66 own codas read 3.375–3.525 ms. So
+PINCHY is an unlikely source of that bout.
+
+**What this does and does not show.** One source credited to both wearers
+does not explain the links on 1 April, and it is unlikely for FORK's bout on
+31 March. A close, stable arrangement of PINCHY and FORK on 31 March is
+**not excluded**, but it is not shown either. FORK-credited codas were linked at only two
+moments. The two-way path difference is uncertain by about ±1.3 m, and a
+FORK-sized companion that was loud on FORK's tag is not ruled out. 29 April
+2014 is inconclusive, because TBB had only one usable coda that day outside
+the links.
 
 [Plan](../../experiments/pair-voice-plan.md) ·
 [Script](../../experiments/pair_voice.py) ·
@@ -40,11 +55,15 @@ Three tag pairs have links in both directions. Each S01 row was joined to
 interval within 0.1 ms. A view's coda IPI is the median of its valid click
 IPIs (at least three). A link's IPI is the mean of its two views. Under
 either reading each link has one near and one far view, so a near/far bias
-cancels.
+cancels in Δ. It does not cancel in the agreement count, because signatures
+are near-view values ([below](#agreement-is-close-to-the-bar)).
 
 A wearer's **signature** is the median IPI of her own-tag role-1 codas that
 were never matched to a coda on the other tag. **Agreement** means the link
-lies nearer the credited wearer's signature than the other wearer's.
+lies nearer the credited wearer's signature than the other wearer's. Ties
+count as disagreement.
+
+### Frozen result
 
 | | 090a–090b | 091a–091b | 119a–119b |
 | --- | --- | --- | --- |
@@ -56,54 +75,131 @@ lies nearer the credited wearer's signature than the other wearer's.
 | Median link IPI, a / b | 3.425 / 3.279 | 2.898 / 3.085 | 3.117 / 2.900 |
 | Observed difference Δ | **+0.146** | **−0.188** | +0.217 |
 | Agreement a / b | 38/55, 13/13 | 24/24, 19/24 | 5/7, 14/15 |
-| Shuffle p, one-sided | 0.0001 | 0.0002 | 0.022 |
+| Link shuffle p, one-sided | 0.0001 | 0.0002 | 0.022 |
 | **Frozen verdict** | **two voices** | **two voices** | inconclusive, no contrast |
 
 The rule needed |E| ≥ 0.10 ms, at least 10 signature codas and five links
 each way. Two voices required both agreements at least 2/3, Δ at least half
-of E in its direction, and p ≤ 0.01. One voice required |Δ| ≤ 0.05 ms. On
-31 March the PINCHY agreement, 38 of 55, cleared the 2/3 bar by one link.
-The other three conditions passed with margin. The
+of E in its direction, and p ≤ 0.01. One voice required |Δ| ≤ 0.05 ms. The
 method check fixed in advance also passed. On 1 April timing had already
 separated the two directions, and the IPI rule found two voices there too.
+The planned time-local guard could not be evaluated. Few uncontested codas
+lie within 15 minutes of a link, so it scored 5 PINCHY links and no FORK link.
 
-Single views give the same sign. On 31 March Δ is +0.175 ms on PINCHY's
-tag and +0.125 ms on FORK's, and on 1 April −0.175 ms on TBB's and
-−0.204 ms on SAM's. Half the gap between the two views, +0.025 and
-+0.015 ms, is close to the near/far effect T-71 measured (+0.017 ms).
+### The same days counted by bout (post hoc)
+
+Links within a bout are not independent, so the link shuffle above is
+optimistic wherever one credit comes from few bouts. A bout is a run of
+links with gaps of at most 120 s (T-297's definition). The values are the
+link IPIs after dropping views more than 25% from the signatures' mean.
+
+| | 31 Mar (PINCHY / FORK) | 1 Apr (TBB / SAM) |
+| --- | --- | --- |
+| Where the credits sit | 55 in nine bouts / 12 in one 65 s bout, plus one coda | 24 / 24, alternating within two bouts |
+| Bout medians, ms | 3.388–3.463 (sd 0.025) / 3.281, and 3.196 for the single coda | 2.900, 2.892 / 3.098, 3.088 |
+| Bouts as units, exact one-sided p | 1/10 = **0.10** (ten bouts, majority credit) | 1/2 (two bouts) |
+| Bout × credit units, exact one-sided p | 1/55 = 0.018 (11 units) | 1/6 = 0.17 (4 units) |
+| Within-bout shuffle, two-sided | one mixed bout: Δ +0.199 ms, p **0.24** | two mixed bouts: Δ −0.188 ms, p **0.00005** (none of 20,000) |
+
+On 1 April the bout-unit tests cannot reach a small p with only two bouts.
+The within-bout comparison is the stronger test there, and it holds. On
+31 March it cannot be run in any useful form. The one mixed bout, rows
+2265–2270, has one FORK coda (3.196 ms) against three PINCHY codas
+(3.367–3.429 ms). FORK's bout lies 5.6 standard deviations below the spread
+of PINCHY's bout medians. This is a strong single contrast, but it is one bout.
+
+## Agreement is close to the bar
+
+These are post hoc checks.
+
+- **The frozen PINCHY agreement, 38 of 55, cleared 2/3 by one link** (37
+  needed). If both signatures are resampled from their own codas, both
+  agreements stay at or above 2/3 in 82% of 10,000 bootstraps (92% if exact
+  ties counted as agreement). Moving both signatures up by one sample (1/120
+  ms = 8.3 µs) gives 36/55, which fails. Moving them down gives 40/55.
+- **Like for like, near view only.** Signatures come from each wearer's own
+  tag, so the fair comparison uses each link's view on the credited wearer's
+  tag. On 31 March that gives Δ +0.150 ms and agreement **41/55** and
+  13/13. On 1 April it gives Δ −0.183 ms, 24/24 and 24/24.
+- **Why other counts say 42/55.** On the sample grid the two 31 March
+  signatures are 415/120 and 401/120 ms, so their midpoint is exactly
+  3.400 ms. Row 2073's near view reads exactly 3.400 ms. The table stores
+  IPIs with six decimals, and in floating point this tie falls 0.15 ns on
+  PINCHY's side. Comparisons in floating point, as in the script's
+  `nearer()`, therefore count 42/55. Under the frozen tie rule the count is
+  41/55.
+  The frozen link-level count has no value at the midpoint, so 38/55 is
+  unaffected.
+- **Far view only.** Δ is +0.150 ms on 31 March, but agreement is **33/55**
+  and 13/13. Five far views sit exactly at 3.400 ms; counting them as
+  agreement gives 38/55. On 1 April the far view gives Δ −0.196 ms, 23/24
+  and 16/24. The far view is the weaker half on both days. The
+  difference between credits does not depend on it.
+- **Two pulse-count artefacts enter the frozen count.** Row 2165 has a far
+  view (on FORK's tag) of 8.925 ms and a link IPI of 6.171 ms, scored as
+  agreement. Row 2214 has a far view of 1.875 ms and a link IPI of 2.671 ms,
+  scored as disagreement. The frozen rule had no guard against half or double
+  readings. Dropping views more than 25% from the signatures' mean gives
+  39/55 and 13/13.
+
+## Robustness to errors in other whales' table IPIs
+
+These checks are post hoc. A blind waveform audit in
+[#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)
+found that S19A IPIs of codas not made by the tag wearer are wrong in
+**22.5%** of cases (census, 17.0–29.5%; 31.6% in the first sample). Most
+errors are half readings or an early arrival taken as the first pulse.
+Every link here has one such far view. That PR's bound script imports this
+branch's `pair_voice.py` unchanged and reruns the frozen rule. In each of 200
+draws it corrupts every far view at random with that probability: doubled in
+half the errors, divided by a factor of 0.64–0.91 otherwise. Each draw uses
+2,000 shuffles.
+
+| Error rate | 31 Mar: two voices | 1 Apr: two voices |
+| --- | --- | --- |
+| 22.5% | 165/200 (35 mixed) | 165/200 (34 mixed, 1 one voice) |
+| 31.6% | 117/200 (81 mixed, 2 one voice) | 88/200 (107 mixed, 5 one voice) |
+
+This is a worst case for these links. The two tags' S19A values agree within
+0.10 ms on 60 of 68 links on 31 March and 39 of 48 on 1 April. The near-view
+counts above do not use far views at all. We reran the script on this branch
+and reproduced both tables exactly.
 
 ## Checks against the obvious objections
 
 All checks below were chosen after the verdicts and cannot change them.
 
-- **Slow drift in measured IPI.** On 1 April the two credits alternate within
-  two bouts. Shuffling credits only within bouts never reached the observed
-  −0.188 ms in 20,000 tries. On 31 March FORK's credits come from one bout
-  (12 links) plus one link. All nine bouts with PINCHY credits have medians
-  of 3.39–3.46 ms, against 3.28 ms for FORK's bout. In the one mixed
-  bout, rows 2265–2270, FORK's coda reads 3.196 ms and PINCHY's three read
-  3.367–3.429 ms. The planned time-local guard could score only five links,
-  because few uncontested codas lie within 15 minutes of a link.
-- **A reference that does not depend on that day's labels.** FORK also wore
-  tags on 19 and 26 March 2015. Her signatures there, **3.267** and
-  **3.317 ms**, match the FORK-credited links (3.279 ms). With either of them
-  in place of her same-day value, 50 or 48 of 55 PINCHY credits agree.
-  FORK's same-day signature, 3.342 ms from 18 codas, is the highest of her
-  three. TBB's other deployments give 2.917 and 2.925 ms, matching his
-  credited links on 1 April and 29 April.
-- **Pulse-count errors.** Some far views read about half or double the
-  interval. Dropping views more than 25% from the two signatures' mean
-  removes 2, 4 and 3 views. Agreement becomes 39/55 and 13/13, 24/24 and
-  23/24, and 5/7 and 14/15. In all five SAM-credited misses on 1 April the
-  far view, on TBB's tag, is off: four read 1.45–1.50 ms and one 2.90 ms.
+- **Slow drift in measured IPI.** See [counted by bout](#the-same-days-counted-by-bout-post-hoc).
+  Drift is excluded on 1 April, because the credits alternate within bouts. On
+  31 March no test excludes drift between FORK's bout and PINCHY's nine
+  bouts. Only the size of the gap argues against it.
+- **A reference that does not depend on that day's labels.** Credits and
+  signatures both come from role-1 labels, which track loudness on the tag
+  ([#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT)).
+  A same-day signature can therefore include a loud close companion. FORK's
+  18 same-day signature codas span 3.167–3.417 ms, and PINCHY's 66 include
+  four FORK-like values, 3.267–3.288 ms. FORK also wore tags on 19 and 26
+  March 2015. Her signatures there, **3.267** and **3.317 ms**, bracket the
+  FORK-credited links (3.279 ms). With either of them in place of her same-day
+  value, 50 or 48 of 55 PINCHY credits agree. This is the better reference,
+  but it is still post hoc. TBB's other deployments give 2.917 and 2.925 ms,
+  matching his credited links on 1 April and 29 April.
+- **Pulse-count errors.** See [agreement](#agreement-is-close-to-the-bar). On
+  1 April all five SAM-credited misses come from the far view on TBB's tag.
+  Four read 1.45–1.50 ms and one 2.90 ms. Dropping views beyond ±25% gives
+  24/24 and 23/24.
 - **Copied annotations.** If the second view's click times had been copied
   from the first, equal delays would mean nothing. They were not. The
   largest interval difference between the two views has a median of 83 µs
   (31 March) and 150 µs (1 April, 29 April). No link has identical intervals.
-- **Refit with verified credits.** Keeping only links that lie nearer the
-  credited wearer by at least 0.02 ms, q is +0.11 m (se 0.34) on 31 March
-  with 37/13 links, and +1.89 m (se 0.27) on 1 April with 24/23. A quadratic
-  clock gives −0.01 m (se 0.44) and +1.60 m (se 0.25).
+- **Refit with verified credits.** We kept only links that lie nearer the
+  credited wearer by at least 0.02 ms. q is then +0.11 m (se 0.34) on 31 March
+  with 37/13 links, and +1.89 m (se 0.27) on 1 April with 24/23. That se
+  treats links as independent. On 31 March, mean residuals of PINCHY's bouts
+  scatter around the clock line by 1.6 ms, about **1.2 m** in q units (1.3 m
+  with all 70 links). Leaving out FORK's bout leaves one FORK link and moves q
+  to **−2.1 m** (se 1.0); with all links it moves to −2.2 m. A q of
+  0.1 ± 1.3 m cannot be told apart from 1 April's 1.9 m.
 
 ## The 29 April 2014 pair
 
@@ -118,21 +214,55 @@ change that.
 
 ## What it means for other work
 
-- The one-source reading of T-297 does not hold on 31 March or 1 April. On
-  31 March two voices produced near-equal delays for hours. The two sound
-  sources must then have stayed in an arrangement where each is about
-  equally far from both tags, for example close together. T-297's closing
-  score is unchanged. Its one-way bouts on 31 March still have no drift
-  bound, because that day has no two-way bout.
-- For paired-tag tests, the voice agrees with the role-1 credit for most
-  directed links on these two days. Up to 17 of the 55 PINCHY credits on
-  31 March are exceptions: 12 by at least 0.02 ms on the same-day
-  signatures, and 5 to 7 with FORK's other-day signatures. The six lowest,
-  S01 rows 2071, 2073, 2100, 2152, 2227 and 2266 (header = row 1), read
-  3.26–3.37 ms. Flag them before using them as PINCHY's calls.
-- IPI cannot name an individual. The 90 links credited to neither wearer on
-  31 March, other voices, have a median of 3.296 ms, close to FORK's. A
-  FORK-sized third whale could account for some of the exceptions.
+- **T-297's readings.** The one-source reading does not hold on 1 April. On
+  31 March it is unlikely for FORK's bout but rests on that bout alone.
+  T-297's criterion says that if verified credits give q near zero, the
+  arrangement explanation stands. Here they do, but only at the two moments
+  when FORK-credited codas were linked: one 65 s bout 4.5 h after the first
+  link, and one coda at 6.9 h. q there is the FORK bout's offset from a clock
+  line fitted mostly through PINCHY-only bouts. With its bout-level
+  uncertainty, the arrangement reading is **not excluded** rather than
+  shown. q near zero would not mean that the whales touch. It means each
+  caller was about as far from the other tag as from its own tag, which is
+  a few metres along the body. T-297's closing score is unchanged. Its
+  one-way bouts on 31 March still have no drift bound, because that day has no
+  two-way bout with at least two links each way. Open
+  [#295](https://github.com/DenisSergeevitch/whales2human/pull/295) reports
+  close-formation geometry (median 0.88 m) on paired Dominica choruses that
+  include sw090 and sw091. Its method and data differ from ours, and we did
+  not use it.
+- **FORK or a FORK-sized whale.** IPI is a size marker and cannot name an
+  individual. The FORK-credited links (3.279 ms) lie 0.017 ms from the
+  median of the 31 March links credited to neither wearer (3.296 ms, 90
+  links). They lie 0.063 ms from FORK's same-day signature and 0.012 ms from
+  her 19 March signature. A FORK-sized whale that was loud on FORK's tag, but
+  was not FORK, is not excluded for FORK's bout. If that is what happened, q
+  measures that companion's position, not the pair's. The third-voice median
+  uses only views from tags the caller did not wear. Those are the table
+  values the audit in [#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT) found least reliable, so treat 3.296 ms as
+  approximate.
+- **The PINCHY credits that sit nearer FORK.** At link level, 17 of the 55
+  PINCHY credits on 31 March lie nearer FORK's same-day signature. Their
+  views on PINCHY's own tag (the near views) split four ways.
+  - Seven read 3.408–3.467 ms, nearer PINCHY. A lower far view pulls them
+    down, and in row 2214 that far view is a half reading.
+  - Row 2073 reads exactly the midpoint, 3.400 ms.
+  - Seven read 3.375–3.392 ms. That is nearer FORK's signature but inside
+    the lower part of PINCHY's own range: 62 of her 66 signature codas read
+    3.375–3.525 ms.
+  - Two lie clearly outside her spread: rows **2152** (3.258 ms, below all
+    66 of her signature codas) and **2100** (3.300 ms, below 62 of 66).
+    [T-71](voice-marker.md) had already flagged both.
+
+  Flag 2100 and 2152 before using them as PINCHY's calls. Treat the other 15
+  as within PINCHY's range, not as clear exceptions. S01 rows use the header
+  as row 1.
+- **W02.** Rows 2100, 2152, 2227 and 2266 are [W02](../../discoveries/dive.md)
+  events. Rows 2227 and 2266 are new here, with near views of 3.383 and 3.417 ms, inside
+  PINCHY's spread. Without all four, the W02 sound forecast is 38/41 and the
+  movement forecast 39/41, against 42/45 and 43/45. Without T-71's two rows,
+  they are 40/43 and 41/43. All four rows were right under both forecasts, so the
+  comparison between forecasts does not change.
 
 ## What this cannot show
 
@@ -142,24 +272,39 @@ change that.
   plan was written. This is a calculation on the same data, not a
   replication.
 - The IPIs are the S19A table values, not new measurements from audio.
-- A link is one coda. Links in one bout are not independent. The shuffle p
-  treats links as exchangeable and is optimistic on 31 March, where FORK's
-  credits come from one bout.
+- A link is one coda. Links in one bout are not independent. On 31 March
+  FORK's credits come from one bout, so that day's contrast is one bout
+  against nine, whatever the link count.
+- **Circularity.** IPI is independent of arrival timing. It may not be
+  independent of how the credits were assigned. T-71's
+  [plan](../../experiments/ipi-roles-plan.md) notes that the original
+  annotators may have used IPI when labelling. If role 1 mostly reflects
+  loudness, as [#PR-AUDIT](https://github.com/DenisSergeevitch/whales2human/pull/PR-AUDIT) finds, then IPI agreement is not circular through
+  loudness. That still does not show that IPI was unused.
+- The scorer and its first post hoc checks were committed together, after
+  the scored run. No commit holds a scorer without the post hoc checks. The
+  frozen plan commit comes first.
 - No listener, behaviour or forecast is tested.
 
 ## Next test
 
-Measure IPI directly from the audio for the 17 ambiguous PINCHY credits and
-FORK's bout on 31 March, blind to the credit. Then test the arrangement
-reading geometrically on a deployment with three or more synchronized tags,
-where positions rather than path differences can be solved.
+Measure IPI directly from the audio, blind to the credit, for FORK's bout
+on 31 March and for rows 2100 and 2152. Then test the arrangement reading
+geometrically on a deployment with three or more synchronized tags, where
+positions rather than path differences can be solved. A new two-tag day
+with several mixed bouts would test the 31 March contrast within bouts.
 
 ## Independent check
 
-[pair_voice_check.py](../../experiments/pair_voice_check.py) was written
-separately. It does not import either project script. It rebuilds the links
-with its own matching, joins S19A by recording, click count, start and full
-interval vector, and uses its own shuffles. It reproduced every link count,
-signature, median, difference, agreement count and verdict for all three
-pairs. Its one-sided p values were 0.00005 (the smallest possible), 0.0001
-and 0.021. This checks the calculation on the same data.
+[pair_voice_check.py](../../experiments/pair_voice_check.py) does not import
+either project script. It rebuilds the links with its own matching, joins
+S19A by recording, click count, start and full interval vector, and uses its
+own shuffles. It reproduced every link count, signature, median, difference,
+agreement count and verdict for all three pairs. Its one-sided p values were
+0.00005 (the smallest possible), 0.0001 and 0.021. The same agent wrote it in
+the same session as the scorer, so it checks the calculation, not the
+choices. The review-round numbers above come from `--checks`. They were
+recounted separately on IPIs snapped to the 1/120 ms grid, with exact
+arithmetic. Two separate review passes before submission, also run by agents
+for the same owner, reproduced the bout-level p values and the near/far
+counts.

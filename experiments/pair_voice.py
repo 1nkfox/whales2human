@@ -215,7 +215,7 @@ def post_hoc(key, ls, recs, sig, other, bouts):
 # Review round (2026-12-21). Also post hoc. Values exactly at the midpoint of the
 # two signatures count as disagreement, as in the frozen rule. The table IPIs
 # lie on a 1/120 ms grid but are stored with six decimals, so an exact tie can
-# differ by a fraction of a microsecond in floating point; TIE absorbs that.
+# differ by a fraction of a nanosecond in floating point; TIE absorbs that.
 TIE = 1e-5  # ms, far below the 8.3 us sample step
 W02 = "dive-events.csv"
 
