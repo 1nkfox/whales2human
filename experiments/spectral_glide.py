@@ -146,8 +146,9 @@ def sensors(root, tag):
     return np.array([m[k][:stop] for k in ("p", "pitch", "head")])
 
 
-def movement(c, seq, signals, lag, target):
-    i = c.end // (SEC // 10) - lag*10
+def movement(c, seq, signals, lag, target, shift):
+    # A hypothetical sensor offset changes no timestamp in the mark history.
+    i = (c.end + shift) // (SEC // 10) - lag*10
     depth, pitch, head = signals
     if i < 109 or i+50 >= len(depth) or not np.isfinite(signals[:, i-109:i+51]).all():
         return None
@@ -176,7 +177,7 @@ class Case:
     before: tuple
 
 
-def build(root, rows):
+def build(root, rows, correction):
     calls, meta, clicks = read(root)
     cases = []
     for (x, y), offset in PAIRS.items():
@@ -189,8 +190,10 @@ def build(root, rows):
             a, b, v, overlaps = link
             samples = []
             for lag in (0, 10):
-                src = movement(a, calls[a.tag], traces[a.tag], lag, False)
-                dst = movement(b, calls[b.tag], traces[b.tag], lag, True)
+                src = movement(a, calls[a.tag], traces[a.tag], lag, False,
+                               correction.get(a.tag, 0))
+                dst = movement(b, calls[b.tag], traces[b.tag], lag, True,
+                               correction.get(b.tag, 0))
                 if src is None or dst is None:
                     break
                 xa, xb = src[0], dst[0]
@@ -270,7 +273,7 @@ def report(cases, label, rows=False):
 def windows(cases):
     """Post hoc counts. Use a single local clock per pair, whichever tag called."""
     separated = []
-    for x, y in PAIRS:
+    for (x, y), offset in PAIRS.items():
         links = [(c.a if c.a.tag == x else c.b, c)
                  for c in cases if c.a.tag in (x, y)]
         links.sort(key=lambda t: t[0].end)
@@ -284,7 +287,12 @@ def windows(cases):
             if anchor.end - kept >= 6 * SEC:
                 separated.append(c)
                 kept = anchor.end
-        print("sample", x, len(links), "clicks", clicks, "bouts", bouts)
+        residuals = []
+        for u, c in links:
+            other = c.b if c.a == u else c.a
+            residuals.append(abs((other.start-u.start)/10**6 - offset))
+        print("sample", x, len(links), "clicks", clicks, "bouts", bouts,
+              "max offset residual ms", max(residuals))
     report(separated, "separated")
 
 
@@ -292,11 +300,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("--rows", action="store_true")
+    parser.add_argument("--clock", choices=["091a", "091b"],
+                        help="post hoc #488 alternative: 091a +11.27 s or 091b -11.27 s")
     args = parser.parse_args()
     for line in Path(__file__).with_name("inputs.sha256").read_text().splitlines():
         sha, name = line.split()
         DIGESTS.setdefault(name, sha)
-    cases = build(args.data, args.rows)
+    changes = {"091a": 11_270_000_000, "091b": -11_270_000_000}
+    correction = {args.clock: changes[args.clock]} if args.clock else {}
+    cases = build(args.data, args.rows, correction)
+    if correction:
+        print("sensor offset in ns", correction)
+        report(cases, "clock", args.rows)
+        return
     report(cases, "primary", args.rows)
     windows(cases)
     report(cases, "before")
