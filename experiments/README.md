@@ -4249,4 +4249,6 @@ opportunities and 712 peer opportunities, then 34 scored triggers and
 coefficient positive in 5/5 folds, shuffle *p* 0.937, matched
 peer-minus-trigger **−0.24576**, bound −0.00384, verdict `failed`.
 The checker reprints the same counts, date MAEs and matched sign.
+A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
+It does not change the frozen verdict.
 

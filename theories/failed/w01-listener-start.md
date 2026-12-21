@@ -9,6 +9,12 @@ date: after a closing cue the next start was later, not sooner. **937 of
 1,000** within-recording shuffles did at least as well. A matched
 comparison went the same way. This does not change W01.
 
+A later case audit, written after that score, does not rescue the rule.
+It does narrow the claim. The 34 scored triggers sit in **12** recording
+stretches. Their median trigger click is **18**, not 9. Only **1 of 34**
+scored triggers fired at click nine. Half had no matched peer at the same
+click. The 233 peer rows come from **37** calls.
+
 @Serouce · [#463](https://github.com/DenisSergeevitch/whales2human/pull/463)
 · [Frozen plan](../../experiments/w01-listener-start-plan.md) at `e32a1e03`
 · [Replay](../../experiments/README.md#w01-closing-cue-and-the-next-start).
@@ -105,23 +111,74 @@ four folds stayed **positive** (+0.255 to +0.365). A smaller error with
 the wrong sign is not the planned sooner-start effect, and the primary
 score had already failed.
 
+## Case audit after the score
+
+These checks were not part of the frozen verdict. They ask whether the
+primary score hid a listener effect, or treated repeated clicks as
+independent starts.
+
+**The scored cue is mostly a late slowdown in a long coda.** Of 34
+scored triggers, 33 ended within two further clicks, so W01's ending
+forecast still holds on this subset. The exception is line 1762. Median
+trigger click was 18; peer rows had median click 13. A click-nine-only
+slice left **1** scored trigger and 30 peers, too few to fit.
+
+**Peer rows repeat the same calls.** 233 scored peer rows come from 37
+calls. Twenty-six of those calls contributed at least five scored
+clicks. A post hoc collapse that keeps each trigger and only the last
+scored peer click of each call still lost: equal-date gain **−0.03199**.
+On that collapsed set the trigger coefficient was negative in 4 of 5
+folds, so the frozen positive sign is not a stable description of
+"later starts". The planned direction still failed.
+
+**The planned secondary Brier score also lost.** Using each training
+fold's start-within-2-s rate, then splitting that rate by trigger,
+raised Brier error from 0.36117 to 0.37562.
+
+**Seventeen triggers had no matched peer** at the same date and click.
+Most of those were clicks 16 to 22, where untriggered peers are scarce.
+
+**The short cases are not anticipation.** Line 1365, `sw078a`, is an
+18-click coda whose W01 trigger is the last click, at 3259.521 s. Role 1
+starts at 3259.625 s, 0.104 s later. That is a start after the annotated
+ending. Line 1762, `sw085a`, is the only scored trigger whose next start
+fell before the caller's last click: role 1 starts at 2289.661 s, and
+the 21-click coda ends at 2290.031 s. That call is also the W01 miss,
+with three clicks left after the trigger.
+
+**Several "recipients" are short-coda roles beside a long-coda train.**
+On `sw106a004_30827`, lines 3213 and 3215 are 23-click role-2 calls.
+Role 1 nearby makes 4- and 5-click calls. After line 3213 ends at
+30914.363 s, the next role-1 start is line 3214 at 30920.936 s. The
+7 s latency is the wait until that later short coda, not a start locked
+to the slowdown. Line 3219 on the same stretch is a 25-click call with
+one gap of 0.9 ms; the plan's all-gap 15 ms screen dropped it.
+
+**Fourteen further trigger opportunities were excluded** because the
+chosen other role was still inside a coda at the trigger click. Nine of
+those were on 2015-03-02. The frozen rule treated that as a response
+already underway.
+
 ## Counterexamples
 
 - S01 line 3215, `sw106a`, 2014-04-16: a 23-click role-2 coda triggered
   at click 21. The other role's next annotated start came 7.793 s later.
 - S01 line 410, `sw061b`, 2015-03-02: a 19-click role-1 coda triggered
   at click 18. The next role-2 start came 9.591 s later.
-- S01 line 1365, `sw078a`, 2015-03-19: a trigger at click 18 was
-  followed in 0.104 s. Short cases exist. They did not make the cue
-  beat history.
+- S01 line 1365, `sw078a`, 2015-03-19: a trigger on the last click was
+  followed 0.104 s after the coda ended. Short cases exist. They did
+  not make the cue beat history.
 
 ## What this cannot exclude
 
 Roles are local to a recording. One tag cannot measure travel time.
-Partial annotation can hide a start. The disputed-view screen removed
-both April 2014 tags that might have added dates. A later recording
-with identified callers could still test a different listener endpoint.
-It would not rescue this rule on these dates.
+Partial annotation can hide a start. The 34 triggers are 12 recording
+stretches, not 34 independent encounters. `sw114a` has one dialogue row
+and no W01-eligible call, so 24 April stays empty on the alternate tag
+as well. `sw119a` lost 75 of 95 rows as disputed views and also had no
+eligible call left. A later recording with identified callers could
+still test a different listener endpoint. It would not rescue this rule
+on these dates.
 
 W01 remains a forecast of how soon an annotated rapid sequence ends.
 This test asked a different question: whether that slowdown predicts
