@@ -69,3 +69,29 @@ so on. A hit uses the same 1 ms tolerance. Use equal dive weights,
 shortest rank on a tie. Recompute the best rank at every deletion.
 Report if geometry beats this stronger comparator without changing
 the original rule. Do not infer independent validation from the lead.
+
+## Can the wrong clock recover the same cue?
+
+The replay found 494/503 credited clicks, versus 97 most recent and
+208 at the best fixed rank. But candidate clicks may be so far apart
+that recovering a mark says little about alignment. The regular depths
+also disagreed by around 3 m. Before comparing recoveries across
+alignments, freeze one post hoc challenge. Keep the same 503 first
+knots. Restrict earlier candidates to those with finite interpolated
+depth at **all** three offsets, with the same absolute time test for
+earlier clicks. Use each offset at both candidate and arrival, and the
+same loss, tolerance and ties as before. Report if restriction changes
+zero-shift decisions. Compare the equal-dive fraction correct at zero
+to the better equal-dive fraction at ±11.27 s. Also report changes of
+selected candidate, gains and losses, and the lead after dropping
+each dive. Require a strictly positive lead overall and at each
+deletion to call recovery informative about this clock choice.
+Retain any empty set as a miss for all offsets.
+
+As a separate timing-only comparator, for each arrival choose the
+candidate with delay closest to the delay of the immediately preceding
+retained mark in this dive (order by arrival, cell ID for ties, no
+simultaneous donors). This gives the comparator the prior *label*.
+Use the most recent candidate if no donor. Report its accuracy on
+the same candidate sets. This uses no pressure but needs a continuing
+source of resolved echoes. No changes to the original verdict.
