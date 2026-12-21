@@ -580,3 +580,16 @@ Replay as `python3 -I experiments/duet_recent.py "$D" --details`,
 using the external file `dickson2020.pdf`. Keep this follow-up with
 the failed rules in [#785](https://github.com/DenisSergeevitch/whales2human/pull/785).
 No second PR or alteration of earlier results.
+
+### Source check before scoring short returns
+
+At f229f570 I extracted the twelve endpoints and counts. The circles
+have lengths rounded to centimetres. A separate parser found each
+table endpoint within .006 ms of at least one mark in its first or
+last group. The table is not a list of seasonal averages. Counts and
+spans agree except HL160 (33 plotted vs 36 listed, 18.96 vs 19.01
+years) and HL250 (11 vs 10, 10.04 vs 10.03). Keep the plot as
+planned, report those discrepancies and separately drop both IDs.
+Do not supplement any group with a table value. Also check collapsing
+equal marks within one time to one before averaging. This targets
+overplotting and repeated measurements. Keep the original score.
