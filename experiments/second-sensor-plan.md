@@ -116,3 +116,14 @@ hits for that pool too. Tied issue times use lower S19A line.
 For rotation sort by time on each tag and use one random nonzero
 circular shift per tag per draw. Drop dates with no matches and show
 them explicitly. Use precomputed tag orientation as supplied.
+
+## Development decision before later data
+
+At 15d05cb5 pitch reproduces 14 of 91 on the original end clock.
+Five of the 14 have corroboration, seven have an on-time projected
+crossing and two fail calibration. For the 500 ms rule there are
+54 matched forecasts with 13 pitch delays versus 39 of 270 matched
+controls. Requiring corroboration reduces these to 7 versus 37.
+Mean gain falls from +.01075 to −.03330 nats. All seven joint
+delays are on 061b. This fails on development given adequate later
+coverage. Keep rules and all controls unchanged for later tags.
