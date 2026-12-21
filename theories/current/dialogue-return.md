@@ -4,9 +4,9 @@
 The relative spacing of A's clicks pointed to one earlier B opening
 while their overall pace pointed to the other. The next B opening went
 with the spacing three times, with the pace seven times and with B's
-most recent opening eight times. A separate dense birth recording
-suggests how a seemingly informative partner cue can be nearly matched
-by the recipient's own recent habit.
+most recent opening eight times. In a separate birth recording,
+timing alone reconstructs the labels. Its scores describe the annotations
+and cannot measure a recipient’s behavior.
 
 [PR #355](https://github.com/DenisSergeevitch/whales2human/pull/355) · [T02](shared-rhythm.md) ·
 @ildarshidullin-png with OpenAI Codex. Codex designed the comparisons,
@@ -78,13 +78,20 @@ and either B span simultaneously under the added proximity check.
 | Later | 99.73 | 74.32 | 92.88 | 99.73 | 74.32 | 99.73 | 198.75 | 90.83 |
 | Birth | 127.35 | 113.38 | 137.75 | 134.74 | 109.79 | 129.77 | 133.30 | 118.34 |
 
-## A tempting effect in the birth recording
+## A timing check in the birth recording
 
-All 17 S05 segments cover a single encounter on 8 July 2023. Here
-B denotes a segment-local role, and A can be any other local role.
+All 17 S05 segments cover a single encounter on 8 July 2023.
+After scoring we reproduced the [T-88 correction](../failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test).
+With times rounded to nanoseconds and touching endpoints counted as
+overlap, the timing rule reconstructs all 5,731 `SegmentWhale` labels.
+A and B here refer only to distinct numbers. The original “habit”
+control is a median across openings with the same number. We withdraw
+the interpretation of that median as one animal’s history in S05.
+The S19A tag results and all scores are unchanged.
+
 On 129 disagreements, **tempo scored 80 against shape's 49**.
-Yet choosing the span closest to B's median of up to five recent
-valid openings gave 79 hits, with smaller absolute error (103.67
+Yet choosing the span closest to the median of up to five recent
+valid openings with B’s label gave 79 hits, with smaller absolute error (103.67
 versus 105.20 ms). Repeating the latest gave 59. Counts in the two
 directions were 27 shape versus 37 tempo when shape selected older,
 and 22 versus 43 when shape selected latest.
@@ -92,14 +99,14 @@ and 22 versus 43 when shape selected latest.
 Across all 383 the tempo choice beat habit 242 to 237. On 143
 head-to-head disagreements the split was 74 to 69. The lead remained
 0.5–4.2 percentage points on omitting each recording segment, but
-requiring 250 ms before B returned left an exact tie at 212/342.
+requiring 250 ms before the next B mark left an exact tie at 212/342.
 A one-place tempo rotation gave 227, with 235.09 expected across
 all nonzero cyclic positions within each segment. This diagnostic
 uses later utterances and gives no significance test. Only one
 quadruple met the extra adjacency check. On 53 close matches, shape
 scored 25, tempo 31 and habit 32. On 235 disjoint cases the respective
-accuracies were 55.3%, 60.9% and 60.0%. The contrast between tempo
-and shape alone can overstate how much new information A provides.
+accuracies were 55.3%, 60.9% and 60.0%. These scores cannot test
+whether one whale influenced another.
 
 ## Coverage, roles and uncertainty
 
@@ -150,6 +157,7 @@ verifies the SHA-256 digests.
 
 ```sh
 D=experiments/dialogue-return
+python3 -I experiments/birth_labels.py "$S05"
 python3 -I "$D/return.py" "$S19" --birth "$S05"
 python3 -I "$D/return.py" "$S19" --birth "$S05" --details |
   python3 -I "$D/check.py" "$S19" "$S05"
