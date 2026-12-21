@@ -32,11 +32,12 @@ MATCHING_SPEC: dict[str, Any] = {
     "click_min_sep_ms": 15,
     "coda_min_sep_ms": 120,
     "phasehunter_click_thr": 0.45,
-    "phasehunter_coda_thr": 0.50,
+    "phasehunter_coda_thr": 0.20,
     "phasehunter_coda_presence_thr": 0.50,
     "bermant_click_thr": 0.65,
     "bermant_coda_thr": 0.70,
     "s09_tetra_tol_ms": 2.5,
+    "tkeo_refine_half_ms": 3.5,
 }
 
 
@@ -110,6 +111,10 @@ def score_window_predictions(
     s_errs_ms: list[float] = []
     pos_bins: dict[str, list[float]] = {"early": [], "mid": [], "late": []}
     per_stem: dict[str, dict[str, int]] = {}
+    win_occ_tot = {0: 0, 1: 0}
+    win_occ_hit = {0: 0, 1: 0}
+    distinct_primary: dict[tuple[str, int], dict[str, Any]] = {}
+    has_focal = False
 
     click_tol_s = click_tol_ms / 1000.0
     coda_tol_s = coda_tol_ms / 1000.0
@@ -129,6 +134,34 @@ def score_window_predictions(
         s_fp += sfp
         s_fn += sfn
         s_errs_ms.extend(errs)
+
+        # Optional Focal 0 vs Focal 1 recall breakdown (both window-occurrence and distinct-start denominators)
+        f_list = w.get("truth_starts_focal")
+        if isinstance(f_list, list) and len(f_list) == len(truth_s):
+            has_focal = True
+            used_j: set[int] = set()
+            for p in sorted(pred_s):
+                bj, bd = -1, coda_tol_s + 1.0
+                for j, t in enumerate(truth_s):
+                    if j in used_j:
+                        continue
+                    d = abs(p - t)
+                    if d <= coda_tol_s and d < bd:
+                        bj, bd = j, d
+                if bj >= 0:
+                    used_j.add(bj)
+            c_idx_list = w.get("truth_starts_coda_idx") or list(range(len(truth_s)))
+            win_id = str(w.get("win_id", ""))
+            stem_k = str(w.get("stem", "unknown"))
+            for j, fc_raw in enumerate(f_list):
+                fc = 1 if int(fc_raw) >= 1 else 0
+                hit = j in used_j
+                win_occ_tot[fc] += 1
+                if hit:
+                    win_occ_hit[fc] += 1
+                ci = int(c_idx_list[j])
+                if f"_c{ci:03d}_" in win_id:
+                    distinct_primary[(stem_k, ci)] = {"focal": fc, "hit": hit}
 
         stem = str(w.get("stem", "unknown"))
         sr = per_stem.setdefault(
@@ -163,7 +196,7 @@ def score_window_predictions(
         for stem, r in sorted(per_stem.items())
     }
 
-    return {
+    out_report: dict[str, Any] = {
         "n_windows": len(windows),
         "click_tol_ms": click_tol_ms,
         "coda_tol_ms": coda_tol_ms,
@@ -183,6 +216,36 @@ def score_window_predictions(
         "pos_bias_spread_ms": round(pos_spread, 2),
         "per_stem": stem_summary,
     }
+    if has_focal:
+        wo_f0 = win_occ_hit[0] / max(win_occ_tot[0], 1)
+        wo_f1 = win_occ_hit[1] / max(win_occ_tot[1], 1)
+        out_report["focal_window_occurrence"] = {
+            "focal0_hit": win_occ_hit[0],
+            "focal0_total": win_occ_tot[0],
+            "focal0_recall": round(wo_f0, 4),
+            "focal1_hit": win_occ_hit[1],
+            "focal1_total": win_occ_tot[1],
+            "focal1_recall": round(wo_f1, 4),
+            "abs_gap": round(abs(wo_f1 - wo_f0), 4),
+        }
+        dp_tot = {0: 0, 1: 0}
+        dp_hit = {0: 0, 1: 0}
+        for v in distinct_primary.values():
+            dp_tot[v["focal"]] += 1
+            if v["hit"]:
+                dp_hit[v["focal"]] += 1
+        dp_f0 = dp_hit[0] / max(dp_tot[0], 1)
+        dp_f1 = dp_hit[1] / max(dp_tot[1], 1)
+        out_report["focal_distinct_start_primary"] = {
+            "focal0_hit": dp_hit[0],
+            "focal0_total": dp_tot[0],
+            "focal0_recall": round(dp_f0, 4),
+            "focal1_hit": dp_hit[1],
+            "focal1_total": dp_tot[1],
+            "focal1_recall": round(dp_f1, 4),
+            "abs_gap": round(abs(dp_f1 - dp_f0), 4),
+        }
+    return out_report
 
 
 def predict_envelope_onnx(onnx_path: pathlib.Path, env_npy_path: pathlib.Path) -> dict[str, Any]:
@@ -255,7 +318,7 @@ def run_self_test() -> None:
     assert math.isclose(sc["coda_start_mae_ms"], 3.0, abs_tol=1e-6)
     assert math.isclose(sc["pos_bias_spread_ms"], 2.0, abs_tol=1e-6)
 
-    # 4. Cross-check shipped encounter-disjoint per-window predictions against summary JSON if present
+    # 4. Cross-check shipped v3 & v4 encounter-disjoint per-window predictions against summary JSONs
     pred_path = pathlib.Path(__file__).parent / "phasehunter-coda" / "seed137_per_window_disjoint_sw143a.json"
     res_path = pathlib.Path(__file__).with_name("phasehunter_coda_results.json")
     if pred_path.exists() and res_path.exists():
@@ -263,10 +326,31 @@ def run_self_test() -> None:
         re_scored = score_window_predictions(wins)
         summary = json.loads(res_path.read_text())
         s137 = next(s for s in summary["phasehunter_seeds"] if s["seed"] == 137)["s04_human"]
-        assert re_scored["n_windows"] == s137["n_windows"], "Window count mismatch"
-        assert math.isclose(re_scored["click_f1"], s137["click_f1"], abs_tol=1e-4), "Click F1 mismatch"
-        assert math.isclose(re_scored["coda_start_f1"], s137["coda_start_f1"], abs_tol=1e-4), "Coda-Start F1 mismatch"
-        assert math.isclose(re_scored["coda_start_mae_ms"], s137["coda_start_mae_ms"], abs_tol=0.05), "MAE mismatch"
+        assert re_scored["n_windows"] == s137["n_windows"], "v3 Window count mismatch"
+        assert math.isclose(re_scored["click_f1"], s137["click_f1"], abs_tol=1e-4), "v3 Click F1 mismatch"
+        assert math.isclose(re_scored["coda_start_f1"], s137["coda_start_f1"], abs_tol=1e-4), "v3 Coda-Start F1 mismatch"
+        assert math.isclose(re_scored["coda_start_mae_ms"], s137["coda_start_mae_ms"], abs_tol=0.05), "v3 MAE mismatch"
+
+    v4_pred_path = pathlib.Path(__file__).parent / "phasehunter-coda" / "v4_seed137_per_window_disjoint_sw143a.json"
+    v4_res_path = pathlib.Path(__file__).with_name("phasehunter_coda_v4_results.json")
+    if v4_pred_path.exists() and v4_res_path.exists():
+        wins_v4 = json.loads(v4_pred_path.read_text())
+        re_v4 = score_window_predictions(wins_v4)
+        sum_v4 = json.loads(v4_res_path.read_text())
+        s137_v4 = next(s for s in sum_v4["phasehunter_seeds"] if s["seed"] == 137)["s04_human"]
+        assert re_v4["n_windows"] == s137_v4["n_windows"], "v4 Window count mismatch"
+        assert math.isclose(re_v4["click_f1"], s137_v4["click_f1"], abs_tol=1e-4), "v4 Click F1 mismatch"
+        assert math.isclose(re_v4["coda_start_f1"], s137_v4["coda_start_f1"], abs_tol=1e-4), "v4 Coda-Start F1 mismatch"
+        assert math.isclose(
+            re_v4["focal_distinct_start_primary"]["focal0_recall"],
+            s137_v4["focal_distinct_start_primary"]["focal0_recall"],
+            abs_tol=1e-4,
+        ), "v4 Focal 0 distinct-start recall mismatch"
+        assert math.isclose(
+            re_v4["focal_window_occurrence"]["focal0_recall"],
+            s137_v4["focal_window_occurrence"]["focal0_recall"],
+            abs_tol=1e-4,
+        ), "v4 Focal 0 window-occurrence recall mismatch"
 
     print("phasehunter_eval self-test PASSED")
 
