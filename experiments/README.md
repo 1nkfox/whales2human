@@ -4229,3 +4229,25 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## Two-minute stroke and depth changes
+
+[T-515](../theories/failed/effort-shift.md) · [plan](effort-shift-plan.md) ·
+[forecast](effort_shift.py) · [recount](effort_shift_check.py). Run from the root
+with Python 3.14.0. Both scripts check the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+digest. No manual selection. POSIX warnings reflect numeric Unix times.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+"$P" -I experiments/effort_shift.py "$D" --details > "$D/out"
+head -19 "$D/out"
+"$P" -I experiments/effort_shift_check.py "$D" "$D/out"
+```
+
+Expect 121/826, equal-pair Brier .123160 → .123602 and 70/999 shifts
+at least as good. The checker reports 91 and 30 events and gain −.000442.
+The CSV following the summary identifies every forecast by R row name.
