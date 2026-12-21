@@ -2,8 +2,9 @@
 
 [T-297](pair-range.md) follow-up · [#747](https://github.com/DenisSergeevitch/whales2human/pull/747) · @egbred · 2026-12-21 · exploratory, reused recordings
 
-**Two pulse intervals on 1 April 2015. On 31 March the same reading rests
-on one FORK bout.** [T-297](pair-range.md) found that codas credited to the
+**Two pulse intervals on 1 April 2015, coda by coda. On 31 March they
+separate one FORK bout from nine PINCHY bouts, not individual codas.**
+[T-297](pair-range.md) found that codas credited to the
 two tagged whales reached the two tags with nearly the same delay. It could
 not tell whether that meant a close, stable arrangement of two whales or one
 whale credited to both. We compared the pulse spacing inside the clicks
@@ -14,7 +15,11 @@ days gave "two voices".
 On 1 April the codas credited to TBB and to SAM alternate within the same
 two bouts. Their links differ by **−0.188 ms**, against −0.192 ms between the
 two whales' own signatures. Shuffling the credits only within bouts never
-reached that difference in 20,000 tries.
+reached that difference in 20,000 tries. A post hoc check prompted by
+[#768](https://github.com/DenisSergeevitch/whales2human/pull/768) replaces
+each link's IPI with those of the other links in its bout. That drops agreement with
+the credited wearer from 43 of 48 to 24.5 expected. So on 1 April the IPI
+follows the credited coda, not only the bout.
 
 On 31 March the codas credited to PINCHY had a median IPI of **3.425 ms**
 and those credited to FORK **3.279 ms**. The difference, +0.146 ms, matches
@@ -29,7 +34,11 @@ The frozen link-level p of 0.0001 treats the 12 codas of one bout as
 independent. It is kept below as the frozen result, but it overstates the
 evidence. Within FORK's bout every coda also reads 3.21–3.30 ms on
 PINCHY's own tag, where 62 of PINCHY's 66 own codas read 3.375–3.525 ms. So
-PINCHY is an unlikely source of that bout.
+PINCHY is an unlikely source of that bout. The same substitution leaves
+agreement almost unchanged on this day: 51 of 68 actual, 50.3 expected
+([below](#neighbour-substitution-post-hoc-after-768)). On 31 March the IPI
+therefore shows which wearer dominated each bout. It does not show that each
+credited coda carries its credited wearer's IPI.
 
 **What this does and does not show.** One source credited to both wearers
 does not explain the links on 1 April, and it is unlikely for FORK's bout on
@@ -38,11 +47,17 @@ does not explain the links on 1 April, and it is unlikely for FORK's bout on
 moments. The two-way path difference is uncertain by about ±1.3 m, and a
 FORK-sized companion that was loud on FORK's tag is not ruled out. 29 April
 2014 is inconclusive, because TBB had only one usable coda that day outside
-the links.
+the links. *Scope:* IPI separates only whales whose spacing differs by more
+than about 0.10 ms, and the open [#348](https://github.com/DenisSergeevitch/whales2human/pull/348)
+finds that many companions do not. The wearers here differ by 0.117 ms
+(31 March) and 0.19 ms (1 April). "Two voices" therefore means two sizes
+that match the two wearers. It cannot tell either wearer from a companion of
+the same size.
 
 [Plan](../../experiments/pair-voice-plan.md) ·
 [Script](../../experiments/pair_voice.py) ·
 [Second implementation](../../experiments/pair_voice_check.py) ·
+[Neighbour control](../../experiments/pair_voice_neighbours.py) ·
 [Replay](../../experiments/README.md#pair-voice)
 
 ## What was compared
@@ -111,6 +126,58 @@ The within-bout comparison is the stronger test there, and it holds. On
 2265–2270, has one FORK coda (3.196 ms) against three PINCHY codas
 (3.367–3.429 ms). FORK's bout lies 5.6 standard deviations below the spread
 of PINCHY's bout medians. This is a strong single contrast, but it is one bout.
+
+### Neighbour substitution (post hoc, after #768)
+
+Open [#768](https://github.com/DenisSergeevitch/whales2human/pull/768) tests
+a different question: whether a second receiver preserves a relative pulse
+decision (cue above or below recent wearer codas, #403's measurement
+premise). It found that this decision survives nearly as often when the coda is
+swapped for another linked coda from the same excerpts (120/139 against 117.43
+expected). The same check applies here. If neighbouring codas match the
+credited wearer about as often as the credited coda does, agreement shows
+who dominated that stretch, not who made that coda. We fixed the rule in a
+dated [plan note](../../experiments/pair-voice-plan.md#neighbour-control-after-768-2026-12-21-before-running-it)
+before running it, but after all link values were public, so it is post hoc.
+
+Each link keeps its credit and the same-day signatures. Its link IPI is
+replaced, one at a time, by the link IPI of every other valid link of the
+same pair in the same bout. This equals the mean over all rotations within
+the bout, as in #768. Only links in a bout that holds both credits can
+separate the credited coda from the credit that dominates its bout.
+
+| | 31 Mar (PINCHY / FORK) | 1 Apr (TBB / SAM) |
+| --- | --- | --- |
+| Links in a bout with both credits | 4 of 68 (one bout) | 48 of 48 (two bouts) |
+| Agreement, actual | 51/68 (38/55, 13/13) | 43/48 (24/24, 19/24) |
+| Expected after substitution in the bout | 50.3 (+1.0 points) | 24.5 (+38.5 points) |
+| Previous and next link only | 49.5 | 26.0 |
+| Same recording pair instead of bout | 50.3 against 51/67 (row 2100 has no partner) | 27.2 |
+| Near views only, actual / expected | 54 / 52.7 | 48 / 29.7 |
+| Within-bout permutation, one-sided p, exact (script, 20,000 shuffles) | 0.75 (0.745) | 1.1 × 10⁻⁸ (0.00005) |
+| Frozen two-voice conditions other than p, met after the permutation | 100% of draws | 0.06% of draws |
+| Decision by the plan note | **bout-level only** | **coda-specific** |
+
+On 1 April the IPI tracks the credit coda by coda. In the second bout the
+credits alternate, so the previous and next links mostly carry the other
+credit, and agreement drops by 35 points even then. On 31 March, 64 of the 68
+links sit in bouts with a single credit. There substitution leaves the
+expected agreement exactly unchanged. The one mixed bout has four links,
+below the plan's floor of ten. So the frozen "two voices" on 31 March shows that FORK's credited bout
+and PINCHY's credited bouts carry the two wearers' IPIs. It does not show
+that a given credited coda came from its credited wearer rather than from
+the whale whose IPI dominated that bout. This is the pattern #768 reports,
+51/68 against 50.3 here and 120/139 against 117.43 there.
+29 April 2014 shows the same, 19/22 against 19.1, but has no frozen contrast.
+
+One variant gives a coda-level contrast on 31 March, but not between the two
+wearers. If the pool also holds T-297's links credited to neither wearer in
+the same bout (23 such links in PINCHY's bouts, 22 of them nearer FORK's
+signature), PINCHY's expected agreement falls to 27.3 against her actual 38/55.
+Within her bouts the PINCHY credit thus picks out codas with a higher IPI
+than the uncredited codas around them. This variant does not decide
+anything. It may also reflect how annotators labelled roles (see
+[circularity](#what-this-cannot-show)).
 
 ## Agreement is close to the bar
 
@@ -214,7 +281,9 @@ All checks below were chosen after the verdicts and cannot change them.
   scatter around the clock line by 1.6 ms, about **1.2 m** in q units (1.3 m
   with all 70 links). Leaving out FORK's bout leaves one FORK link and moves q
   to **−2.1 m** (se 1.0); with all links it moves to −2.2 m. A q of
-  0.1 ± 1.3 m cannot be told apart from 1 April's 1.9 m.
+  0.1 ± 1.3 m cannot be told apart from 1 April's 1.9 m. On 31 March this
+  filter selects links in bouts whose IPI fits the credit. It cannot verify
+  single codas there ([neighbour substitution](#neighbour-substitution-post-hoc-after-768)).
 
 ## The 29 April 2014 pair
 
@@ -230,7 +299,8 @@ change that.
 ## What it means for other work
 
 - **T-297's readings.** The one-source reading does not hold on 1 April. On
-  31 March it is unlikely for FORK's bout but rests on that bout alone.
+  31 March it is unlikely for FORK's bout but rests on that bout alone, and
+  the IPI evidence there separates bouts, not codas.
   T-297's criterion says that if verified credits give q near zero, the
   arrangement explanation stands. Here they do, but only at the two moments
   when FORK-credited codas were linked: one 65 s bout 4.5 h after the first
@@ -289,7 +359,14 @@ change that.
 - The IPIs are the S19A table values, not new measurements from audio.
 - A link is one coda. Links in one bout are not independent. On 31 March
   FORK's credits come from one bout, so that day's contrast is one bout
-  against nine, whatever the link count.
+  against nine, whatever the link count. The two credits share only one bout
+  (four links), so the IPI cannot show that a given credited coda came from
+  its credited wearer rather than from the whale that dominated that bout.
+- IPI is a size marker. Whales whose spacing differs by less than about
+  0.10 ms cannot be told apart (open
+  [#348](https://github.com/DenisSergeevitch/whales2human/pull/348)). The
+  wearers differ by 0.117 ms on 31 March, just above that, and 0.19 ms on
+  1 April.
 - **Circularity.** IPI is independent of arrival timing. It may not be
   independent of how the credits were assigned. T-71's
   [plan](../../experiments/ipi-roles-plan.md) notes that the original
@@ -322,4 +399,13 @@ choices. The review-round numbers above come from `--checks`. They were
 recounted separately on IPIs snapped to the 1/120 ms grid, with exact
 arithmetic. Two separate review passes before submission, also run by agents
 for the same owner, reproduced the bout-level p values and the near/far
-counts.
+counts. The neighbour control comes from
+[pair_voice_neighbours.py](../../experiments/pair_voice_neighbours.py). It
+was recounted separately from the printed `--details` and `--checks` lines,
+with exact fractions. The recount used an exact within-bout permutation
+distribution (convolved hypergeometric counts) instead of shuffles. It
+reproduced the actual and expected counts (51 and 50.33, 43 and 24.53),
+the adjacent-link values (49.5 and 26.0) and 29 April (19 and 19.13). Its
+exact p values are 3/4 and 17/1,552,325,775. For the third-voice variant
+only the arithmetic was rechecked (27.33 from per-bout counts). Its link
+set is the third-voice definition in `pair_voice.py`.
