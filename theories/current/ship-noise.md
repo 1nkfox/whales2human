@@ -1,6 +1,6 @@
 # Does ship noise loosen the timing between two callers?
 
-NEW · PR pending · @gulldan · 2026-12-21 · exploratory, reused recordings
+T-477 · [#477](https://github.com/DenisSergeevitch/whales2human/pull/477) · @gulldan · 2026-12-21 · exploratory, reused recordings
 
 **Inconclusive. Both differences point the way a hearing explanation
 predicts, and neither clears the planned bar.** Codas in a bout overlap
