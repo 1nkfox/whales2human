@@ -36,7 +36,7 @@ All in the stricter form, chosen after the score.
 
 Moving one record by 10 minutes still gives +.25, by 30 minutes +.12. They overlap in time and need not leave together.
 
-**Corrected 2026-12-22: this is not dive-by-dive coordination.** The first version of this page read the last chance level as "most of it is shared dives". A stricter follow-up of ours (`stay-in-step`) keeps every start after a rest
+**Corrected 2026-12-22: this is not dive-by-dive coordination.** The first version of this page read the last chance level as "most of it is shared dives". A stricter follow-up, [T-NEW](../failed/stay-in-step.md), keeps every start after a rest
 and puts each whale's own hunts and pauses between rests in another order. That gives +.31, as much as the real +.29. **Starting to hunt together after a rest is enough to explain the score.**
 
 **It is uneven.** By date the correlation runs from .00 on 19 March 2015, where two of four pairs hunt at opposite times (-.37 and -.36), to +.79 on 31 March 2015.
