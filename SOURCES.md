@@ -329,6 +329,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#583](https://github.com/DenisSergeevitch/whales2human/pull/583) | [T-583](theories/failed/contrary-openings.md) | [S19A](#s19a-retagged-deployment) Assayag et al. retagging of Dominica Sperm Whale Project recordings, aab40e2. One tag per date across 14 dates for forecasts, remaining tags for duplicate checks. Use Tag, REC, Whale, TsTo, duration, counts and ICIs to score opposite opening changes, plus Focal and IPIs to audit roles. No original data included. |
 | 2026-12-21 | @weals-theater · [#604](https://github.com/DenisSergeevitch/whales2human/pull/604) | [T-604](theories/failed/missed-beat.md) | [S19A](#s19a-retagged-deployment) Assayag et al., Dominica Sperm Whale Project, aab40e2. Tag, REC, Whale and TsTo for local timing forecasts on one view per date over 14 dates. Focal and IPIs for role checks. Counts and ICIs for duplicate screening across tags. Review checks reuse these local timestamps, roles and REC labels for prior strata, timing overlap, group coverage and loss comparisons. No source tables included. |
 | 2026-12-20 | @weals-theater · [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) | [T-53](theories/failed/resurfacing.md) | Reuse [S01](#s01-dominica-dialogues) starts, roles and intervals and [S06](#s06-depth-and-posture) v2 pressure and pitch for three-minute shallow visits. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on sw106a, sw114b, sw119b, sw061b, sw078a, sw085a and sw090b, plus sw106b, sw119a, sw078c and sw090a in the alternate selection. Require a unique non-focal match by tag, onset and four gaps within 1 ms before the coverage, depth and spacing screens. |
+| 2026-12-21 | @GusevV1987 · [#421](https://github.com/DenisSergeevitch/whales2human/pull/421) | [T02 · BOMBYX](theories/failed/bombyx.md) | [S2BM](#s2bm-bombyx) · Re-detected stereo peaks in both examples, checked arrival reuse on the one-whale control and scored pairs of future gaps on clip 2. |
 | 2026-12-20 | @neurogen-dev · [#207](https://github.com/DenisSergeevitch/whales2human/pull/207) | [T-207](experiments/translator/README.md) | Reuse [S01](#s01-dominica-dialogues) for role and clock counts, [S19A](#s19a-retagged-deployment) for focal marks, timing and conflicts, [S06](#s06-depth-and-posture) for prior motion ([22 hashes](experiments/translator/sensors.sha256)). Apply the [W02 release flags](experiments/dive.py) to S19A onsets. [S207R](#s207r-artifact-audit) documents the earlier S07, S58B and model inputs. |
 | 2026-12-20 | @weals-theater · [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) | [T-84 · Within-coda spacing](theories/failed/syntax.md) | Reused [S01](#s01-dominica-dialogues) DominicaCodas.csv (2005–2012) for training, [S02](#s02-pacific-codas) v2 for Pacific transfer, [S03](#s03-galapagos-codas) and [S05](#s05-birth-encounter) as separate checks. Intervals, source keys and dates for forecasting and duplicate checks, S02 location for sensitivity. No dialogue tags. |
 | 2026-12-21 | @weals-theater · [#560](https://github.com/DenisSergeevitch/whales2human/pull/560) | [T-560](theories/failed/prefix-mix.md) | Reuse [S03](#s03-galapagos-codas), Gašper Beguš, 2026 release of the 2023 Galápagos catalogue. Compare the first three autovpkcodastr symbols, date, first two ICIs and annotated continuation. Inspect whole strings and autovbycoda only for retrospective controls. No data redistributed. |
@@ -6698,6 +6699,25 @@ Use levels, timing, waveform peaks and stereo delay for
 license found. No redistribution. Thanks to @GusevV1987 for
 the examples and detector design in
 [#421](https://github.com/DenisSergeevitch/whales2human/pull/421).
+
+Marion Poupard, Maxence Ferrari, Paul Best and Hervé Glotin,
+[Passive acoustic monitoring of sperm whales and anthropogenic noise using stereophonic recordings in the Mediterranean Sea, North West Pelagos Sanctuary](https://doi.org/10.1038/s41598-022-05917-1),
+*Scientific Reports* 12, 2007 (2022). BOMBYX recordings. Glotin
+designed the sonobuoy and protocol, Osean supplied recorders, and
+Ferrari, Best and Poupard did the original detection and manual
+annotation. See [credits and method](https://pmc.ncbi.nlm.nih.gov/articles/PMC8821711/).
+
+[Supplementary material, page 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+identifies the [first](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM1_ESM.wav)
+and [second](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM2_ESM.wav)
+WAV examples as one and two whales respectively. [File hashes](experiments/bombyx-plan.md).
+Article CC BY 4.0. No separate WAV terms located. Download the originals,
+keep them outside this repository. We measured peaks, delays and two
+successive gaps on those stereo examples only. No original click labels,
+locations, audio or study software included.
+The [independent waveform check by @vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/421#issuecomment-7897338917)
+suggested the within-pulse comparison and competing mark. We
+recomputed both from the original audio.
 
 ## S397G Gulf click classes
 
