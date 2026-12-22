@@ -8,6 +8,8 @@ direct pulse can span at most 52.08 ms. This rules out that
 combination of assignments, timing and direct paths. It does not tell
 us which assumption failed.
 
+*Update, 22 December 2026: [T-1218](../current/vertical-line.md) finds which assumption failed. The hydrophones are about 25 m apart, not 20, and the cable bends. The clocks are in step. On such a cable the path of file 005 is possible.*
+
 We had hoped to test whether a second whale could wait for another's
 first gap, on a different day from [W03](../../discoveries/paired-starts.md).
 Our detector found **no usable pair**. The failed method and the
