@@ -809,6 +809,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @aklto · [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) | [W03 lag check](discoveries/paired-starts.md#does-the-short-lag-pattern-survive-without-the-cutoff) | Reuse the 19 derived opportunities in [paired-starts.csv](experiments/paired-starts.csv), built from [S01](#s01-dominica-dialogues) rows and [S04](#s04-may-recordings) May tracks in [W03](discoveries/paired-starts.md). Recomputed only lag ranks, within-recording reassignments and the earlier call's first gap (`lag_ms − margin_ms`). No new data or external material; no source file was downloaded. |
 | 2026-12-21 | @weals-theater · [#430](https://github.com/DenisSergeevitch/whales2human/pull/430) | [T-244](theories/failed/vowel-move.md) | Correct the [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) input list. Checked Jacobs et al. [S06](#s06-depth-and-posture) v2 hashes against Mendeley metadata and recounted clock matches with [S01](#s01-dominica-dialogues) dates and [S19A](#s19a-retagged-deployment) intervals. The inventory check needed no sensor samples. The subsequent [T-244 replay](experiments/README.md#vowel-and-movement) used ten S06 v2 files and the existing hand and automatic labels from Beguš et al. [S58B](#s58b-spectral-labels). |
 | 2026-12-21 | @weals-theater · [#621](https://github.com/DenisSergeevitch/whales2human/pull/621) | [T-621](theories/failed/azores-buzz-order.md) | [S340A](#s340a-azores-dive-segments) · Use one-minute buzz counts and movement in adjacent segments, training in 2017–18 and evaluating in 2019. |
+| 2026-12-21 | @weals-theater · [#624](https://github.com/DenisSergeevitch/whales2human/pull/624) | [T-624](theories/failed/echo-pace.md) | [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure) · Join last prey and bottom knots to one click later and score interval forecasts. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5341,6 +5342,12 @@ also calls a second tool. Final label selection blind to depth is
 unverified. The [figure script](https://zenodo.org/records/3981161/files/FIG1_forsub_v2.m)
 motivates a whole-second lookup sensitivity. We read these scripts
 without running them.
+
+[T-624](theories/failed/echo-pace.md) uses the two original
+[checksummed files](experiments/echo-pace-plan.md) for cleaned click
+times, potential prey and bottom echo tracks and depth at 25 Hz.
+Timing joins, forecasts and controls are ours. No recordings or
+original data files redistributed.
 
 ## S793R Regularity inputs
 

@@ -24665,6 +24665,32 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Echo delay and click pace
+
+[T-624](../theories/failed/echo-pace.md) · [Plan and checksums](echo-pace-plan.md)
+· [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure).
+Save the two original MATLAB data files from
+[Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg) outside the repository.
+The [Zenodo copy](https://zenodo.org/records/3981161) is also available.
+Set D to that directory. Both scripts verify SHA-256 before reading the
+numeric structures. Tested on Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+for file in sw17_196a_echo.mat sw17_196a_dive.mat
+do
+  curl -fLsS --retry 2 "https://zenodo.org/records/3981161/files/$file?download=1" -o "$D/$file"
+done
+python3 -I experiments/echo_pace.py "$D"
+python3 -I experiments/echo_pace_check.py "$D"
+```
+
+Expect 1,251 potential-prey cases (.01001757 to .01002922) and 655
+bottom cases (.02238651 to .02229869). Rotation numerators are 3503
+and 7902 out of 10000. Append `--cases` to either command for every
+test case by track class, dive and one-based decision click on the
+sorted cleaned list, then target, copy, history and updated log gap.
+The primary adds weighted gain. No manual decisions. Keep cases local.
+
 ## Azores buzz order
 
 Use the command below in this checkout. The plan records the script name before the T-630 filename conflict.
