@@ -2269,3 +2269,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357). No discovery changed. [Dive by dive or only from a common start?](theories/failed/stay-in-step.md) narrows [T-1351](theories/current/hunt-together.md). Six common ends of rests on four of nine dates carry the first-start result. Their own hunts and pauses in another order coincide as much as the real ones (+.31 vs +.29). No dive-by-dive adjustment is shown. No progress check moves.*
 
+*Reviewed 2026-12-22 in [#1478](https://github.com/DenisSergeevitch/whales2human/pull/1478). No discovery changed. [T02 · An opening and the listener’s swim cycle](theories/failed/listener-cycle.md) retires one interaction with the wrong sign on reused dates. Limited opportunities leave the response question open.*
