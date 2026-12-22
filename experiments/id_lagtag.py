@@ -34,7 +34,7 @@ def choose(t, keys, delays, stream):
     return matches[0] if len(matches) == 1 else None
 
 
-def run(src, root, extra=None):
+def run(src, root, extra=None, mode="main"):
     seen = set()
     with (src/'id-twoarrays.csv').open() as f:
         for r in csv.DictReader(f):
@@ -48,19 +48,21 @@ def run(src, root, extra=None):
             dense, sparse = pools(root, r['second'], offset)
             for i,(a,b) in enumerate(zip(x,y)):
                 links = seeds(a,b)
-                if len(links) < 2:
+                if (len(links) != 1 if mode == "single" else len(links) < 2):
                     continue
-                keys = list(links)
-                lags = [links[k][1] for k in keys]
-                popular = max(keys, key=lambda k:links[k][2])
                 streams = {'pooled': np.concatenate(list(b.values()))}
                 for name,p in [('dense',dense), ('sparse',sparse)]:
                     streams[name] = p[(p >= i*20) & (p < i*20+20)]-i*20
                 for t,k in sorted((t,k) for k,v in a.items() for t in v if 12.02 <= t < 16):
+                    if mode == "mask" and k not in links:
+                        continue
+                    keys = [key for key in links if mode != "mask" or key != k]
+                    lags = [links[key][1] for key in keys]
+                    popular = max(keys, key=lambda key:links[key][2])
                     for name,p in streams.items():
                         call = choose(t,keys,lags,p)
                         if extra:
-                            yield from extra(r,i,a,t,k,keys,name,call)
+                            yield from extra(r,i,a,t,k,keys,name,call,split)
                             continue
                         cycle = choose(t,keys,lags[1:]+lags[:1],p)
                         shift = choose(t+.5,keys,lags,p)

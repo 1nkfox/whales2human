@@ -73,3 +73,23 @@ answers. These post-score results reuse the same 408 marks and
 cannot change the primary failure. See [daily counts](id-lagtag-veto.txt).
 With SoundFile installed repeat the replay command replacing
 id_lagtag.py with id_lagtag_gate.py and compare to id-lagtag-veto.txt.
+
+## Removing the answer
+
+An independent calculation reproduced the pooled spectral veto and
+daily baseline counts. On removing the correct seed and recomputing
+both choices for every represented mark, pooled calls fell from
+33/286 without veto to 8/286 with it, dense from 166 to 51 and sparse
+from 37 to 5. All remaining calls are wrong. This changes choice set
+size and tests rejection, not detection of a genuinely new whale.
+
+With just one eligible seed before any masking, other transfer
+windows supplied 327 represented and 380 outside marks. After veto
+the pooled rule got 150/154 right, dense 181/224 and sparse 145/151.
+On screening pairs pooled got 56/56, dense 59/71 and sparse 55/57
+with 82 represented and 162 outside. These are separate windows on
+reused recordings. The singleton task cannot test choice among rivals.
+
+For [masked](id-lagtag-mask.txt) and [singleton](id-lagtag-single.txt)
+counts append mask or single respectively after the data path in
+the gate command. The first column identifies the mode.

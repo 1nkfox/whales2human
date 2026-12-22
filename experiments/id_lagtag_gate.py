@@ -31,7 +31,7 @@ def describe(name,digest,time):
     return np.r_[s-s.mean(),level]
 
 
-def gate(r,i,a,t,k,keys,name,call):
+def gate(r,i,a,t,k,keys,name,call,split):
     def get(time):
         return describe(r['first'],r['first_sha256'],time+i*20)
     early = [np.stack([get(u) for u in a[key] if 2 <= u < 7]) for key in keys]
@@ -52,17 +52,31 @@ def gate(r,i,a,t,k,keys,name,call):
             if name != 'pooled' and rule in ('alone','bounded'):
                 continue
             method = ('local' if rule in ('alone','bounded') else name)+'_'+cue+'_'+rule
+            if mode != 'main':
+                if rule == 'both' and cue == 'spec':
+                    yield split,r['first'].split('.')[1][:8],name,int(k in keys),int(k not in keys),int(call is not None),int(call == k),int(y is not None),int(y == k),int(y is not None and k not in keys)
+                continue
             yield r['first'].split('.')[1][:8],method,int(y is not None),int(y == k),int(y is not None and k not in keys),int(y is not None and k == popular)
 
 
 if __name__ == '__main__':
-    source,replay,folder = map(Path,sys.argv[1:])
+    source,replay,folder = map(Path,sys.argv[1:4])
+    mode = sys.argv[4] if len(sys.argv)>4 else 'main'
+    assert mode in ('main','mask','single')
     sys.path[:0] = [str(Path(__file__).parent),str(source.resolve()),str(replay.resolve())]
     import id_lagtag as test
     import id_twoarrays as old
     import id_relink as relink
     test.old, test.relink = old,relink
-    rows = list(test.run(source,folder,gate))
+    rows = list(test.run(source,folder,gate,mode))
+    if mode != 'main':
+        print('mode split day input known outside timing_calls timing_correct veto_calls veto_correct veto_outside')
+        for sample in sorted({r[0] for r in rows}):
+            for day in ['all'] + sorted({r[1] for r in rows if r[0] == sample}):
+                for name in ('pooled','dense','sparse'):
+                    part = [r[3:] for r in rows if r[0] == sample and day in ('all',r[1]) and r[2] == name]
+                    print(mode,sample,day,name,*np.sum(part,axis=0))
+        sys.exit()
     print('date method calls correct outsider_calls popular_correct')
     for day in ['all']+sorted({r[0] for r in rows}):
         for method in sorted({r[1] for r in rows}):
