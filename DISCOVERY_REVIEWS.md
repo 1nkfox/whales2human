@@ -556,3 +556,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#530](https://github.com/DenisSergeevitch/whales2human/pull/530). No discovery changed. [T02 clarity](theories/current/arrival-level.md) saved 1.15 ms but 21/25 rotations did at least as well. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#533](https://github.com/DenisSergeevitch/whales2human/pull/533). No discovery changed. [T-533](theories/failed/overhang.md) found higher average timing error after shifting the wearer's next start by the other voice's unexpected extra clicks. The two May gains did not beat wearer history.*
+

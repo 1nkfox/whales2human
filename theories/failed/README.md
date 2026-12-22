@@ -193,5 +193,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-521 · Stroke stop](stroke-stop.md) | Neither drop preceded zero stroke detections. Both pairs lost to movement and activity history. |
 | [T-522 · Next feeding minute depth](buzz-step.md) | Buzz depth raised error versus mean depth on three of four pairs. | Verify exact depth at each buzz. |
 | [T-524 · Longest gap position](gap-position.md) | Adding A raised squared error from .103099 to .103997 on 75 returns. | Use new localized pairs. |
+| [T-533 · Extra clicks reset the wearer's pause](overhang.md) | Average error across dates rose for 307 early and 94 later returns. | Both May dates improved against context. Check caller credits and negative duration estimates before interpreting those gains. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -10356,3 +10356,63 @@ without `lg`, `lr` 1.277, tag fixed effects 0.961, click × previous length
 0.934. Power: SE 0.1393, detectable OR 0.677 / 1.477, refutation rule fires
 with probability 0.50 under OR 1.
 
+## Overlapping codas and the next start
+
+[T-533 result](../theories/failed/overhang.md) · [Plan](overhang-plan.md)
+· [Checks and exclusions](overhang-checks.md) · [Scorer](overhang.py)
+· [Audit](overhang_audit.py)
+
+Tested on CPython 3.14.6. Keep all inputs outside the clone. Example
+shell commands from the root for the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table and environment.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S04" "$D/S06"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -m venv "$D/overlap-env"
+P="$D/overlap-env/bin/python"
+"$P" -m pip install numpy==2.5.3 scipy==1.18.1 xlrd==2.0.2 soundfile==0.14.0
+"$P" -I experiments/overhang.py
+```
+
+The last command runs synthetic checks without data. Expect
+`selftest passed`. CPython 3.12.16 with NumPy 2.2.6, SciPy 1.15.3,
+xlrd 2.0.2 and soundfile 0.13.1 produced identical output for both
+programs. Download the originals manually from these archives.
+
+- [S06 v2](../SOURCES.md#s06-depth-and-posture) to `$D/S06`. Use
+  `sw14_106aprh10.mat`, 14_114b, 14_119a, 15_061b, 15_078a, 15_085a
+  and 15_090a with the same prefix and suffix. The [pitch motion
+  loop](#pitch-motion) also extracts these from the full archive.
+- [S04](../SOURCES.md#s04-may-recordings) to `$D/S04`. Download the
+  [27 launch workbooks](#other-recordings) plus sw140b 19, 21 and 26.
+  For the audit download matching FLACs for sw140a 2, 3, 15, 16,
+  sw140b 11, 12, 13, 25, 27 and sw143a 2, 3, 7, 8 only.
+  The programs check [inputs](inputs.sha256), [three extra workbooks](sensor-shape.sha256)
+  and [audio](may-audio.sha256) before reading. No hand matching.
+
+```sh
+"$P" -I experiments/overhang.py "$D" --later --cases > "$D/overhang.txt"
+grep -E 'total|shifts' "$D/overhang.txt"
+"$P" -I experiments/overhang_audit.py "$D" "$D/overhang.txt"
+```
+
+Without `--later` only the earlier data and motion check run.
+The full command prints the following mean squared errors (s²).
+`screened` drops two disputed May sheets without refitting.
+
+| Group | n | B alone | Context | Reset | Shifts at least as good |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| dev | 307 | 2.52154825 | 2.78091388 | 2.83864343 | 358/999 |
+| motion | 301 | 1.67773692 | 1.79422394 | 1.87044339 | |
+| later | 94 | 3.69399498 | 3.82429328 | 3.83502620 | 434/999 |
+| screened | 77 | 3.13139955 | 3.25367633 | 3.24836160 | |
+
+Each `case` lists group, REC or sheet, B anchor, A and next B row
+(header = 1), observed extension and wait in seconds, the three
+forecasts in table order and context minus reset squared error.
+Negative means a worse forecast. Expect `verified 401 audio files 13
+same pattern 0` from the audit. It checks the timings and repeats
+the [sensitivity calculations](overhang-checks.md#post-hoc-checks).
+
