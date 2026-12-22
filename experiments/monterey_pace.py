@@ -8,7 +8,7 @@ trains   finds click trains in every table and in the same number of marks at ra
 gaps     drops clicks from found trains, puts them into other days and finds them again
 score    the readings of the plan
 power    shuffles pace between visits, plants a shared pace and scores again
-test     checks that a partial or changed folder of tables is refused
+test     checks that a partial or changed folder of tables is refused, and the limits on time
 
 Tables after 10 December 2018 are skipped unless --held-out is given, which the plan allows once, after publication.
 """
@@ -24,15 +24,18 @@ from pathlib import Path
 import numpy as np
 from numba import njit
 
-LO, HI, TOL, NMIN = 0.35, 2.5, 0.15, 20
+TICK = 32000  # the tables give times in whole 1/32000 s; every limit on time is compared in these ticks
+LO, HI, TOL, NMIN = 35*TICK//100, 5*TICK//2, 0.15, 20
 STEP, BUSY, HALF = 0.05, 1.0, 0.4  # median change of log gap; other marks per second; gaps with a mark halfway
 LAST = 20181210  # later tables are held out; the visit from 17 December 2018 runs into 2019
-NEAR, FAR = (2, 6), (18, 30)  # hours; two clock hours apart leaves at least one hour between trains
+NEAR, FAR = (2, 6), (18, 30)  # clock hours
+PAUSE = 3600*TICK  # from the last train of one hour to the first of the other, unless the hours are neighbours
 EVEN = 0.005  # s; clicks this close to an even beat over a whole train are a machine's
 SEED = 1218
 
 
 def load(path):
+    """Times of the marks in ticks."""
     t = []
     with (gzip.open if str(path).endswith('gz') else open)(path, 'rt') as f:
         next(f)
@@ -40,12 +43,15 @@ def load(path):
             c = line.split('\t')
             if c[1].startswith('Spectrogram'):
                 t.append(float(c[3]))
-    return np.unique(np.array(t))
+    x = np.array(t)*TICK
+    n = np.rint(x).astype(np.int64)
+    assert (abs(x-n) < 1e-3).all(), f'{path}: a time is not a whole tick'
+    return np.unique(n)
 
 
 @njit(cache=True)
 def chains(t, lo, hi, tol):
-    """Best chain ending in each edge: +1 per click, less (change of log gap / tol)^2."""
+    """Best chain ending in each edge: +1 per click, less (change of log gap / tol)^2, in whole millionths."""
     n = len(t)
     first = np.zeros(n+1, np.int64)
     src = []
@@ -62,7 +68,7 @@ def chains(t, lo, hi, tol):
             i += 1
     first[n] = k
     s = np.array(src, dtype=np.int64)
-    score = np.ones(k)
+    score = np.full(k, 1000000, np.int64)
     prev = np.full(k, -1, np.int64)
     for j in range(n):
         for e in range(first[j], first[j+1]):
@@ -71,7 +77,7 @@ def chains(t, lo, hi, tol):
             for p in range(first[i], first[i+1]):
                 d = (g-np.log(t[i]-t[s[p]]))/tol
                 if abs(d) < 1:
-                    v = score[p]+1-d*d
+                    v = score[p]+1000000-np.int64(np.rint(1e6*d*d))
                     if v > score[e]:
                         score[e] = v
                         prev[e] = p
@@ -105,7 +111,7 @@ def trains(t, nmin=12):
         return []
     first, s, score, prev = chains(t, LO, HI, TOL)
     dst = np.repeat(np.arange(len(t)), np.diff(first))
-    keep = np.flatnonzero(score >= nmin/2)
+    keep = np.flatnonzero(score >= nmin*500000)
     if not len(keep):
         return []
     order = keep[np.argsort(-score[keep], kind='stable')]
@@ -121,22 +127,23 @@ def table(t, runs):
     for x in runs:
         g = np.diff(t[x])
         l = np.log(g)
-        span = t[x[-1]]-t[x[0]]
-        mid = t[x[:-1]]+g/2
-        k = np.clip(np.searchsorted(t, mid), 1, len(t)-1)
+        span = (t[x[-1]]-t[x[0]])/TICK
+        mid = t[x[:-1]]+t[x[1:]]  # twice the middle, so that it is whole
+        k = np.clip(np.searchsorted(2*t, mid), 1, len(t)-1)
         beat = np.arange(len(x))
-        off = t[x]-np.polyval(np.polyfit(beat, t[x]-t[x[0]], 1), beat)-t[x[0]]
-        half = np.minimum(abs(t[k]-mid), abs(t[k-1]-mid)) < .075*g
-        rows.append((t[x[0]], t[x[-1]], len(x), np.median(g), l.std(), np.median(abs(np.diff(l))),
+        own = (t[x]-t[x[0]])/TICK
+        off = own-np.polyval(np.polyfit(beat, own, 1), beat)
+        half = 20*np.minimum(abs(2*t[k]-mid), abs(2*t[k-1]-mid)) < 3*g
+        rows.append((t[x[0]]/TICK, t[x[-1]]/TICK, len(x), np.median(g)/TICK, l.std(), np.median(abs(np.diff(l))),
                      (x[-1]-x[0]+1-len(x))/span, half.mean(), off.std()))
     return np.array(rows).reshape(-1, 9)
 
 
 def redraw(t, rng, block=10.):
     """As many marks per 10 s, at random times."""
-    b = np.floor(t/block)
-    u = np.sort(b*block+rng.random(len(t))*block)
-    return u[np.r_[True, np.diff(u) > .0325]] if len(u) else u
+    b = t//int(block*TICK)
+    u = np.sort(((b+rng.random(len(t)))*block*TICK).astype(np.int64))
+    return u[np.r_[True, np.diff(u) > .0325*TICK]] if len(u) else u
 
 
 def good(r):
@@ -155,9 +162,10 @@ def machines(r):
 
 def stepped(t, rng, block=600.):
     """Every 10 min the clock may be off by whole seconds, -3 to 6, as often as the check of the click table found."""
+    block = int(block*TICK)
     n = int(t[-1]//block)+1 if len(t) else 0
     off = np.where(rng.random(n) < 60/236, rng.choice([-3, -2, -1, 1, 2, 3, 4, 5, 6], n), 0)
-    return np.unique(t+off[(t//block).astype(int)]) if n else t
+    return np.unique(t+off[t//block]*TICK) if n else t
 
 
 def date(path):
@@ -203,29 +211,51 @@ def self_test():
                 else:
                     raise AssertionError('a partial folder was accepted')
     t = np.sort(np.r_[np.arange(40)*.504, 100+np.cumsum(.504*(1+.02*np.random.default_rng(1).standard_normal(40)))])
-    r = table(np.round(t/.008)*.008, trains(np.round(t/.008)*.008))
+    t = np.rint(t/.008).astype(np.int64)*256
+    r = table(t, trains(t))
     assert machines(r[:1]).all() and r[1, 8] > EVEN, r
+    # A train that ends 30 s into the next hour, then one 59.5 min, one tick under 60 min and 60 min later.
+    day = 736000*86400.
+    for wait, kept in ((3570, 0), (3600-1/TICK, 0), (3600, 1)):
+        r = [(day+3500, day+3630, .5), (day+3630+wait, day+3630+wait+60, .5)]
+        r += [(day+d*86400+7300, day+d*86400+7360, .6) for d in (4, 8, 12, 16, 20)]
+        r = np.array([(a, b, 30, g, .02, .02, 0, 0, .1) for a, b, g in r])
+        H = hours(r, np.array([(x, 10) for x in r[:, 0]//3600]))[0]
+        assert len(pairs(H, NEAR)) == kept, wait
+        H[2:, 5] = 20                     # exactly twice as many other marks is not like noise
+        assert not len(pairs(H, NEAR, marks=True))
+        H[2:, 5] = 19
+        assert len(pairs(H, NEAR, marks=True)) == kept
+    t = np.arange(3590, 3611)*TICK        # one train over a full hour: each mark leaves its own hour
+    assert not others(t, [np.arange(21)], [True]).any() and list(others(t, [np.arange(21)], [False])[:2]) == [10, 11]
     print('self-test passed')
+
+
+def others(t, runs, ok):
+    """Marks in each hour of the table that belong to no train that counts."""
+    free = np.ones(len(t), bool)
+    for x, k in zip(runs, ok):
+        free[x] = not k
+    return np.bincount(np.minimum(t[free]//(3600*TICK), 23), minlength=24)
 
 
 def one_day(f):
     d, t = date(f), load(f)
     t0 = dt.date(d//10000, d//100 % 100, d % 100).toordinal()*86400.
     q = redraw(t, np.random.default_rng(d))
-    r = table(t, trains(t))
+    runs = trains(t)
+    r = table(t, runs)
+    rate = others(t, runs, good(r))
     r[:, :2] += t0
     moved = stepped(t, np.random.default_rng(d))
     s = table(moved, trains(moved))
     s[:, :2] += t0
-    own = np.zeros(24)
-    for a, b, n in r[good(r)][:, :3]:
-        own[min(23, int((a-t0)//3600))] += n
-    rate = np.bincount(np.minimum(t//3600, 23).astype(int), minlength=24)-own
     return r, table(q, trains(q)), np.c_[t0/3600+np.arange(24), rate], s
 
 
 def hours(r, rate, guard=True, since=0):
-    """One row per clock hour with a train: visit, hour, median log pace, month, hour of day, log other marks."""
+    """One row per clock hour with a train: visit, hour, median log pace, month, hour of day, other marks,
+    start of the first train and end of the last in ticks."""
     r = r[good(r) & ~(guard & machines(r))]
     r = r[np.argsort(r[:, 0])]
     day = r[:, 0]//86400
@@ -239,7 +269,7 @@ def hours(r, rate, guard=True, since=0):
     for x in np.unique(h):
         k = h == x
         out.append((visit[k][0], x, np.median(np.log(r[k, 3])), dt.date.fromordinal(int(x//24)).month, x % 24,
-                    np.log(max(marks[x], 1))))
+                    max(marks[x], 1), *np.rint([r[k, 0].min()*TICK, r[k, 1].max()*TICK])))
     return np.array(out), r, visit
 
 
@@ -249,15 +279,17 @@ def around(a, b, n):
 
 def pairs(H, lags, band=None, marks=False, fold=False):
     """visit, |difference| in the visit, mean |difference| to other visits, first pace, second pace."""
-    v, h, m, mon, hod, rate = H.T
+    v, h, m, mon, hod, rate, start, end = H.T
     dist = (lambda x: np.minimum(abs(x), abs(abs(x)-np.log(2)))) if fold else abs
     ok = np.ones(len(H), bool) if band is None else (m > np.log(band[0])) & (m < np.log(band[1]))
     out = []
     for i in np.flatnonzero(ok):
         for j in np.flatnonzero(ok & (v == v[i]) & (h-h[i] >= lags[0]) & (h-h[i] <= lags[1])):
+            if lags[0] > 1 and start[j]-end[i] < PAUSE:
+                continue
             c = ok & (v != v[i]) & (around(mon, mon[j], 12) <= 1) & (around(hod, hod[j], 24) <= 1)
             if marks:
-                c &= abs(rate-rate[j]) < np.log(2)
+                c &= (rate < 2*rate[j]) & (rate[j] < 2*rate)
             who = v[c].astype(int)
             if len(set(who)) < 5:
                 continue
@@ -331,9 +363,9 @@ def score(H, steady, unguarded, moved):
 def neighbours(r):
     """Trains starting within 2 min after another ends: how often is one twice as slow?"""
     q = [abs(np.log(r[j, 3]/a[3])) for i, a in enumerate(r) for j in range(i+1, min(i+30, len(r)))
-         if 0 <= r[j, 0]-a[1] <= 120]
-    q = np.exp(np.array(q))
-    n = [int(((q >= a) & (q < a+.2)).sum()) for a in (1.5, 1.7, 1.9, 2.1, 2.3)]
+         if 0 <= np.rint((r[j, 0]-a[1])*TICK) <= 120*TICK]
+    q = np.round(np.exp(np.array(q)), 9)
+    n = [int(((q >= a) & (q < round(a+.2, 9))).sum()) for a in (1.5, 1.7, 1.9, 2.1, 2.3)]
     print(f'{len(q)} neighbours; ratio 1.5, 1.7, 1.9, 2.1, 2.3 (+0.2):', n)
 
 
@@ -357,15 +389,15 @@ def gap_day(args):
     rng = np.random.default_rng(date(f))
     t = load(f)
     r = table(t, trains(t))
-    slots = np.arange(600, 85000, 900.)
+    slots = np.arange(600, 85000, 900)
     for a, b in r[good(r)][:, :2]:
         slots = slots[(slots > b+60) | (slots+400 < a)]
     out, add = [], []
     for s in rng.permutation(slots)[:30]:
         x = donors[rng.integers(len(donors))]
-        x = x[x < 300]
-        out.append((s, s+x[-1], np.median(np.diff(x))))
-        add.append(s+x[lose(len(x), how, q, rng)])
+        x = x[x < 300*TICK]
+        out.append((s, s+x[-1]/TICK, np.median(np.diff(x))/TICK))
+        add.append(s*TICK+x[lose(len(x), how, q, rng)])
     if not add:
         return []
     y = np.unique(np.concatenate([t]+add))

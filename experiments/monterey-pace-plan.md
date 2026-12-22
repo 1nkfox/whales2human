@@ -143,7 +143,7 @@ threshold of the plan changed.
 ## Changes before scoring · 22 December 2026
 
 Made on tables up to 10 December 2018. No later table was opened. Where this section differs from the plan above, it wins.
-Output of the changed program: [monterey-pace-development-2.txt](monterey-pace-development-2.txt).
+Output of the program as changed here: [monterey-pace-development-2.txt](monterey-pace-development-2.txt). The latest is [monterey-pace-development-3.txt](monterey-pace-development-3.txt).
 
 **1. One reservation, two plans.** The [164 visits](https://github.com/DenisSergeevitch/whales2human/pull/1670) from
 17 December 2018 on are shared with [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673), which asks whether
@@ -183,7 +183,7 @@ machines at 0.40, 0.86, 1.06 and 2.0 s. The limit was chosen on these counts. An
 Decay with the guard: larger at 2 to 6 h than a day later in 46 of 67 visits, mean 0.109.
 
 **6. Power** with the guard and the new limit for decay, 110 visits (84 usable), 100 tries each: a shared part of 40% of the
-variance passes the main test in 88% and both tests in 49%; 50% passes in 98% and 74%. With nothing shared the main test passed
+variance passes the main test in 88% (87% after the corrections below) and both tests in 49%; 50% passes in 98% and 74%. With nothing shared the main test passed
 in 2%. So the claim that pace fades by the next day may well stay open even if the main test passes.
 
 ## Changes before scoring: Steps the text left open, now stated · 22 December 2026
@@ -191,21 +191,22 @@ in 2%. So the claim that pace fades by the next day may well stay open even if t
 **Why:** a second scorer, written only from the words above, did not get our digits on the development tables: 7,492 trains
 against 8,798, gain 0.176 in 107 visits against 0.179 in 111, r 0.42 against 0.58. With 40% shared, the verdicts differed in 2 of
 20 planted tries. The held-out test was not run and no held-out table was opened. It listed 12 steps the text leaves open. Here
-they are, as the program has done them since before that comparison. **No choice, number or line of the program changed.** Run again
-from the tables, it gives the same [development output](monterey-pace-development-2.txt), byte for byte. Where the text above can be
-read otherwise, this section wins.
+they are, as the program does them. In two of them the program did not keep to the plan, and we
+[corrected the program](#corrections-of-the-program). All steps were run
+again from the tables: [development output now](monterey-pace-development-3.txt). Where the text above can be read otherwise, this section wins.
 
 ### How marks become trains
 
 *This rule stands on its own and is the same in [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673). Logs are natural.*
 
 1. **Marks.** From one daily table take `Begin Time (s)` of the rows whose `View` starts with "Spectrogram", sorted, each time
-   once. Each table is treated alone.
+   once. Each table is treated alone. All times are whole multiples of 1/32,000 s. Gaps, spans and limits in seconds are compared
+   as whole numbers of that unit.
 2. **Links.** Any earlier mark i and later mark j with 0.35 s ≤ gap ≤ 2.5 s form a link. Marks between them do not matter.
 3. **Chains.** Link (h, i) may be followed by link (i, j) if d = (ln gap(i, j) − ln gap(h, i)) / 0.15 lies strictly between −1 and 1.
-   A chain scores 1 for its first link and 1 − d² for each further one. For every link keep the best chain that ends in it. If
-   two are equal, keep the one whose mark h is earlier.
-4. **From chains to trains.** Sort all links whose best chain scores 6 or more by that score, highest first. Equal scores: the
+   A chain scores 1,000,000 for its first link and 1,000,000 − d² × 1,000,000 for each further one, d² × 1,000,000 rounded to a
+   whole number. For every link keep the best chain that ends in it. If two are equal, keep the one whose mark h is earlier.
+4. **From chains to trains.** Sort all links whose best chain scores 6,000,000 or more by that score, highest first. Equal scores: the
    earlier last mark first, then the earlier mark before it. Go down this list once. Skip a link whose last mark is already in a
    train. Otherwise follow its best chain backwards and stop before the first mark that is already in a train. If 12 or more marks
    were collected, they are a train and are used up. If fewer, they stay free. Scores are not worked out again.
@@ -228,10 +229,10 @@ read otherwise, this section wins.
 | 3. "A mark halfway" | Within 7.5% of the gap from its middle (rule 5). |
 | 4. Pace | Train: median gap. Hour: median of the logs of its trains' paces. With an even number of trains that is the mean of the two middle logs. |
 | 5. Hour and date of a train | The UTC clock hour and date of its first mark. Trains are not joined over midnight. |
-| 6. "At least one hour between the trains" | Not checked. Two hours of a visit are compared when their clock hours differ by 2 to 6 (18 to 30 for decay). So first marks are over an hour apart, but a long train can shorten the pause: in 3 of 3,483 development pairs it is under an hour, 59.5 minutes at the least. |
+| 6. "At least one hour between the trains" | Two hours of a visit are compared when their clock hours differ by 2 to 6 (7 to 12, 18 to 30, 42 to 54 in the other lines) **and** at least 3,600 s lie between the end (last mark) of the latest-ending train of the first hour and the start of the first train of the second. Exactly 3,600 s passes. Only the line for neighbouring hours has no such limit. |
 | 7. Season and time of day | Those of the **second** hour. The first hour is compared with hours of other visits whose calendar month is at most one away from the second hour's (December is next to January, any year) and whose clock hour is at most one away from it (23 is next to 0). |
 | 8. Weight of other visits | For each pair: the mean absolute difference over the hours of each other visit, then the plain mean over those visits. A pair needs hours from 5 or more other visits, or it is dropped. A visit's gain is the plain mean over its pairs, the gain the plain mean over visits. |
-| 9. "Like noise" | Other marks of a clock hour = all marks of the table in that hour, minus the marks of trains that count (rule 5) and began in it. Marks of trains that failed rule 5 stay in, those of machines are taken out. At least 1. Only hours of other visits are used where this number is within a factor of two (strictly) of the **second** hour's. Then step 8 again. |
+| 9. "Like noise" | Other marks of a clock hour = the marks of the table in that hour that belong to no train that counts (rule 5). Each mark goes by its own time. Marks of trains that failed rule 5 stay in, those of machines are taken out. At least 1. Only hours of other visits are used where the larger of this number and the **second** hour's is less than twice the smaller. Exactly twice is out. Then step 8 again. |
 | 10. r | Pearson correlation of the log pace of the first and second hour over all pairs kept in step 8, each pair weighted by 1 / (pairs of its visit). |
 | 11. Order | Trains that count, then machines out, then dates joined into visits (at most two days from one date with a train to the next). |
 | 12. Held out | Trains and visits are made from the held-out tables alone. Visits that began before 1 January 2019 are dropped. Hours of other visits come only from the visits left. |
@@ -241,12 +242,22 @@ line. **Decay** is a visit's gain at 2 to 6 h minus its gain at 18 to 30 h, in v
 sign draws with a sum at least as large as the real one) / 20,001, one-sided, with numpy's `default_rng(1218)`. The lines that
 decide nothing are defined by the program.
 
-### Two places where the program is less neat than it should be
+### Corrections of the program
 
-We say so and leave both as they are.
+Made before anything was scored, so that the program does what the plan says. Development effect of all of them together: 3,480
+pairs instead of 3,483 in the main line, and no change in any printed digit of the score (111 visits, 99 closer, gain 0.179,
+r 0.58) or of the table on missed clicks. Two lines of the power table move by one try in 100: 88% becomes 87% (110 visits, 40%
+shared) and 0% becomes 1% (60 visits, nothing shared).
 
-- **Step 6:** the text above promised an hour between the trains. The program does not check it.
-- **Step 9:** all marks of a train are taken off the hour in which it began, even those after the full hour. This touches 143 of
-  1,920 development hours. Taking each mark off its own hour gives the same line (92 of 108 visits, gain 0.144, r 0.57).
+| What | Before | Now | Development |
+| --- | --- | --- | --- |
+| Step 6, one hour between trains | Promised, not checked | Checked. 59.5 min and 60 min less one unit are refused, 60 min passes (`test`) | 3 of 3,483 pairs dropped (59.5, 59.8 and 59.9 min). Gain 0.17941 before and after |
+| Step 9, other marks | A train's marks all left the hour it began in | Each mark leaves its own hour | Another count in 143 of 1,920 hours. Noise line still 92 of 108 visits, gain 0.144 |
+| Step 9, exactly twice as many marks | Decided by rounding: 89 of 728 such pairs of hours got in | Whole numbers, exactly twice is out | In the same noise line |
+| Limits in seconds (rules 2 and 5) | Floating point | Whole units | No train changed |
+| Equal chain scores (rule 3) | Decided by rounding | Whole millionths | One of 8,798 trains takes another mark; same pace |
+
+The other limits compare logarithms or an SD with a round number. There an exact tie cannot be expected. The nearest development
+train was 0.0000005 from the 0.05 of rule 5, far beyond rounding. No hour's pace lay on a border of the two pace bands.
 
 A new scorer, again written from the words alone, has to give the same digits before the held-out test is run.
