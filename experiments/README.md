@@ -28018,6 +28018,33 @@ and a separate same-year match count and gain. The last check does not
 apply to study 9. Its `forecast` rows give baseline, adjusted probability
 and next-calendar-day outcome for the current companion.
 
+## T-1136 · Calf ascent
+
+[Plan](calf-path-plan.md) · [report](../theories/current/calf-path.md).
+Use an external directory D. Save the [S01 dialogues](../SOURCES.md#s01-dominica-dialogues)
+and [S19A table](../SOURCES.md#s19a-retagged-deployment) as the
+first two names in [calf-stay.sha256](calf-stay.sha256). Put
+sw16_133aprh10.mat and sw16_133bprh13.mat from [S06 v2](../SOURCES.md#s06-depth-and-posture)
+in D alongside them. Fetch only the [219 pinned S07 clips](lead-runs/clips.sha256)
+with the command below. Use curl and Python 3.14 in an isolated
+environment. The first analysis verifies all 223 hashes.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -I experiments/lead-runs/fetch.py "$D" audio
+python3 -I experiments/calf_path.py "$D"
+python3 -I experiments/calf_path_check.py "$D"
+```
+
+Expect ten links twice (full and truncated), zero shifted candidates.
+Each check gives B line, shift in ms, then actual, 15 s and 30 s
+earlier decisions with reference speed and seven rises in metres.
+Nine actual windows qualify, five paired, no brakes. Clip counts give
+original and decoy at four then five peaks. Totals 472/633 and 51/51.
+The second script shares the ten locators and recomputes labels
+and range limits (240.798 and 31.265 m) from the original files.
+No new manual assignments.
+
 
 ## T-1156 Early travel
 

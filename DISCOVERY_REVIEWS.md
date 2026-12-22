@@ -1656,5 +1656,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115). No discovery changed. [T-1115](theories/failed/company-signals.md) found no passing prediction across ten company tests. Daily field records do not establish who heard a call or forecast an individual response.*
 
+*Reviewed 2026-12-22 in [#1136](https://github.com/DenisSergeevitch/whales2human/pull/1136). No discovery changed. [T-1136](theories/current/calf-path.md) could not verify direct arrivals on one reused pair. No braking in five comparable windows or their controls.*
+
 
 *Reviewed 2026-12-22 in [#1156](https://github.com/DenisSergeevitch/whales2human/pull/1156). No discovery changed. [Early travel](theories/failed/early-travel.md) lost to equal travel on the earlier panel. The April check reuses known encounters.*
