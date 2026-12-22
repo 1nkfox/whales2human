@@ -79,14 +79,17 @@ LP). `python3 -I experiments/clan_mixture_gate.py --pacific <S02 csv>
 **Verdict printed by the frozen rule: gate uncalibrated, T-203 qualified.**
 Do not read it at face value (post hoc, after independent review). The verdict
 is decided by held-out 1999, and 865 of 1999's 879 rows are clan SI. Holding it
-out leaves an SI reference of 38 rows, all from 1987; S03 is fit against 903.
-A 38-row SI reference drawn from 1999 itself, with no change between years at
-all, already gives a median TV of 0.126 (90.5% of draws above 0.10). So 1999
-cannot calibrate the gate. Without it, the frozen thresholds read 1 of 6 years
-above 0.10 (2013, 0.107, marginal) and S03's 0.141 above every median, which
-the plan calls *gate supported* for the TV arm. T-203's other arm,
-p < 0.01, fires in most draws of 6 of 7 held-out years and does not separate
-S03. Against the reference without 1999, S03's own TV is 0.085. See
+out leaves an SI reference of 38 rows, all from one 1987 recording date; S03
+is fit against 903. A 38-row SI reference drawn from 1999 itself, with no
+change between years at all, already gives a median TV of 0.126 (90.5% of
+draws above 0.10). So 1999 cannot calibrate the gate. Without it, the frozen
+thresholds read 1 of 6 years above 0.10 (2013, 0.107, marginal) and S03's
+0.141 above every median, which the plan calls *gate supported* for the TV
+arm. T-203's other arm, p < 0.01, fires in most draws of 6 of 7 held-out years
+and does not separate S03; that bears on the weight of T-203's p = 0.0033, not
+on its verdict, which rests on TV. S03's own TV moves with the reference
+(0.110–0.144 against six of the seven reduced references) and falls to 0.085
+only without 1999, when that one date's 38 codas stand for SI. See
 [post hoc, after independent review](#post-hoc-after-independent-review).
 
 *Replaced after independent review:* "One held-out S02 Galápagos year (1999)
@@ -237,7 +240,7 @@ draws (seed 203); it prints the same seven medians as a self-check.
 
 **Why held-out 1999 cannot calibrate the gate.** 1999 is 98% clan SI (865 of
 879 rows; the other 14 are unlabelled). Holding it out leaves 38 SI reference
-rows, all from 1987. The plan's 30-row floor (`MIN_CLAN = 30`) let that
+rows, all from one 1987 date. The plan's 30-row floor (`MIN_CLAN = 30`) let that
 distribution into the fit. A reference-size control draws the thin reference
 from the held-out year itself, so nothing changes between years. The other
 clans come from the other years, as in the primary fit (200 draws each):
@@ -293,13 +296,20 @@ per draw, as in T-203's published run. The smallest possible p is therefore
 | 2014 | 0.0033 | 0.970 | 0.660 | 0.970 |
 | *S03* | *0.0033* (chi-square 67.73) | | | |
 
+The third decimal of the "draws at 0.0033" column varies between runs of the
+same script: a rerun gave 1985 0.640 and 2014 0.665, probably through
+near-ties in the chi-square comparison. The other columns did not change, and
+no claim depends on that column.
+
 The p arm fires in most draws of 6 of 7 held-out years (5 of 6 without 1999;
 1995 only just, with a median of 3/301 = 0.00997). So does T-203's whole gate.
 S03's p = 0.0033 sits at the same floor as five of the seven medians, so it does not
 single S03 out. The test treats codas as independent multinomial draws,
 although codas within a date are correlated; that may be why it fires so often
-at n = 687 (not tested here). T-203's own addendum says its verdict rests on
-the TV arm alone.
+at n = 687 (not tested here). T-203's own
+[addendum](galapagos-clan-mixture-plan.md#addendum-after-scoring-no-gate-change)
+says its verdict is determined by the TV gate alone. So this result lowers the
+weight of T-203's reported p = 0.0033; it does not touch T-203's verdict.
 
 **S03 against each held-out year's reduced reference.** This puts S03 in the
 same position as each held-out year: same reference, same 30-row floor.
@@ -315,11 +325,28 @@ same position as each held-out year: same reference, same 30-row floor.
 | 2014 | 0.12349 | 0.11149 | 0.0033 | SI 0.37, PO 0.23, PALI 0.23 |
 
 S03's TV runs from 0.085 to 0.144 depending on which year leaves the
-reference. Without 1999, its SI reference is 1987's 38 rows, and S03 falls
-below 0.10 on the TV arm (the p arm still fires). That is not a reference-size
-effect: none of 200 random 38-row SI references gets S03 to 0.085 (5–95%
-0.103–0.145). S03 fits 1987's few SI codas much better than 1999's many.
-T-203's TV for S03 therefore rests on 1999 standing for clan SI.
+reference, so its fit moves with the reference in general. It drops to 0.110
+without 1985, a year with no SI rows, and to 0.114 without 1987. Dropping 1999
+is the only removal that takes it below 0.10. Its SI reference is then 1987's
+38 rows, and all 38 come from a single recording date. S03's TV falls to
+0.085 (the p arm still fires). That is not a reference-size effect: none
+of 200 random 38-row SI references gets S03 to 0.085 (5–95% 0.103–0.145). S03
+fits one 1987 date's SI codas much better than 1999's 865 codas from 10 dates.
+Only 1987 and 1999 have SI rows, and the full reference pools both, so this
+cannot tell whether that one date is unusual or SI varies between dates in
+general. T-203's TV for S03 stays above 0.10 against every reduced reference
+except the one where one date's 38 codas stand for clan SI.
+*Replaced after independent review, second round:* "S03 fits 1987's few SI
+codas much better than 1999's many. T-203's TV for S03 therefore rests on 1999
+standing for clan SI."
+
+The date count is not printed by the scripts (it was checked in the second
+round of review). This stdlib line prints
+`SI rows [('1987', 38), ('1999', 865)] dates [('1987', 1), ('1999', 10)]`:
+
+```sh
+python3 -I -c "import csv,sys,collections as C; r=[(x['year'],x['date']) for x in csv.DictReader(open(sys.argv[1],encoding='utf-8-sig')) if x['loc']=='GAL' and x['clan_name']=='SI']; print('SI rows', sorted(C.Counter(y for y,_ in r).items()), 'dates', sorted(C.Counter(y for y,_ in set(r)).items()))" "$D/S02/pacific_coda_data.csv"
+```
 
 **Dates are not matched.** S03 has 23 dates, about 30 codas each. The held-out
 years have 8 (1995), 11 (1999), 13 (1989), 14 (2013), 17 (2014), 22 (1985) and
@@ -346,12 +373,16 @@ and a stdlib csv parser, so its draws are independent of the scorer's.
   years (p < 0.01 in 9, 1, 10, 6, 10, 7 and 9 of 10 draws for 1985, 1987,
   1989, 1995, 1999, 2013 and 2014); S03 p 0.0033.
 
-It does not recount the shared-clan sensitivity, the half-year split or the
-S03 date bootstrap.
+It recounts TV at the EM fit on the draws only. It does not recount the
+TV-minimum medians on the draws (so neither the frozen secondary verdict nor
+the post hoc "0/6 above 0.10 → gate supported" without 1999), the extra seeds,
+the shared-clan sensitivity, the half-year split or the S03 date bootstrap.
 
-**Related work (corrected).** [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192),
-called open in the plan, was merged (49faa9b7b); it compares short and long
-repertoires across 21 Pacific areas, a different question. Not cited before:
+**Related work (corrected).** [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192)
+was open when the plan was written, as the plan says; it was merged
+(49faa9b7b) eight minutes after the plan commit. It compares short and long
+repertoires across 21 Pacific areas, a different question. *Replaced:*
+"called open in the plan, was merged". Not cited before:
 [#1151](https://github.com/DenisSergeevitch/whales2human/pull/1151) (merged,
 726c1afb1) tests whether gap shapes recover known two-group mixtures in
 Dominica S01 and Greek S782M codas. Equal shares beat the method there. It uses
@@ -369,12 +400,15 @@ no Galápagos data and no TV gate, so it does not reach this question.
   uncertainty, so S03 is not shown to be clearly worse than every held-out
   year.
 - **p arm: not calibrated.** p < 0.01 in most draws of 6 of 7 held-out years.
-  T-203's p = 0.0033 does not single S03 out.
-- **T-203's S03 value depends on which year stands for SI.** With 1999's rows
-  out of the reference, S03's TV is 0.085 and the TV arm would not fire. T-203
-  stays qualified for this reason and because of the p arm, not because 0.10
-  fires on ordinary held-out years (apart from 1999, only 2013 crosses it, by
-  under 0.01).
+  T-203's p = 0.0033 does not single S03 out. This lowers the weight of that
+  reported p, not T-203's verdict, which its addendum bases on the TV gate
+  alone.
+- **T-203's S03 value depends on the reference.** Against the seven reduced
+  references S03's TV runs 0.085–0.144 (0.110 without 1985, which has no SI
+  rows). Only without 1999, when SI is 38 codas from a single 1987 date, does
+  it fall below 0.10 so that the TV arm would not fire. T-203's verdict stays
+  qualified for this reason, not because 0.10 fires on ordinary held-out years
+  (apart from 1999, only 2013 crosses it, by under 0.01).
 - **Rival not removed.** Year-to-year drift (which groups were recorded, and
   how), annotation method (S03 is automatic) and era change all remain
   possible. This check separates none of them.
@@ -394,3 +428,10 @@ statement: S03 fits the seven S02 clans about as badly as the worst held-out
 S02 year, and worse than typical held-out years." · "the ranking of S03 (2nd of
 8) is descriptive." These read 1999 at face value and ignored 2013's
 uncertainty (the whole-year TV minimum puts 2013 above S03).
+
+*Replaced after independent review, second round:* "T-203's S03 value depends
+on which year stands for SI. With 1999's rows out of the reference, S03's TV
+is 0.085 and the TV arm would not fire. T-203 stays qualified for this reason
+and because of the p arm". It counted the p arm against the verdict, and it
+left out that 1987's 38 SI codas are one date's and that S03's TV moves with
+other references too.

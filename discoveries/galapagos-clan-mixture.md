@@ -92,20 +92,30 @@ independent review). 1999 is 98% clan SI, so holding it out leaves an SI
 reference of 38 rows, and a 38-row SI reference drawn from 1999 itself already
 gives 0.126 with no change between years. Without 1999, 1 of 6 years is above
 0.10 (2013, marginal) and S03 is above every median, which the frozen
-thresholds call *gate supported* for the TV arm. Two findings qualify this
-page more directly:
+thresholds call *gate supported* for the TV arm; the margin over 2013 is small
+next to S03's date uncertainty. One finding qualifies this page's verdict, and
+one qualifies the weight of its p-value:
 
+- **S03's TV depends on the reference.** Across the seven reduced references
+  it runs 0.085–0.144; it is 0.110 without 1985, a year with no SI rows. Only
+  the reference without 1999 takes it below 0.10 (0.085). SI is then 38 codas
+  from 1987, all recorded on a single date. Random 38-row SI references keep
+  S03 at 0.103–0.145 (5–95%), so the drop is specific to that date's codas,
+  not to the reference size. Only 1987 and 1999 have SI rows.
 - **The p < 0.01 arm does not single out S03.** It fires in most 687-coda
   draws of 6 of the 7 held-out years, and S03's p = 0.0033 is the bootstrap
-  floor that five of their medians also reach.
-- **S03's TV depends on which year stands for SI.** Scored against the
-  reference without 1999 (SI = 38 rows from 1987), S03's TV is 0.085, below
-  0.10. Across the seven reduced references it runs 0.085–0.144. Random 38-row
-  SI references keep it at 0.103–0.145 (5–95%), so the drop is specific to
-  1987's SI codas.
+  floor that five of their medians also reach. This lowers the weight of the
+  reported p = 0.0033, not the verdict, which the
+  [addendum](../experiments/galapagos-clan-mixture-plan.md#addendum-after-scoring-no-gate-change)
+  says is determined by the TV gate alone.
 
 Exploratory; same recordings. Years are not independent encounters, and
 dates per year are not matched to S03's 23.
+
+*Replaced after independent review, second round:* "Two findings qualify this
+page more directly" (the p arm was listed as a reason the verdict is
+qualified) and "S03's TV depends on which year stands for SI. … the drop is
+specific to 1987's SI codas."
 
 *Replaced after independent review:* "Under its frozen rule the 0.10 gate is
 uncalibrated: it also fires on unseen Galápagos years. … Within S03's own
