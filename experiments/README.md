@@ -40097,3 +40097,14 @@ python -I experiments/one_body_check.py ../clall.txt
 
 For unequal rhythms the depth screen retained 0/57 minutes on one whale and 258/305 on two, against accepting all by rhythm alone. Independent binning by ceiling of elapsed time and the second smallest depth difference reproduced both nominal counts.
 
+## Med stop
+
+[Plan](med-stop-plan.md) · [T-1629 · Two-minute warning](../theories/failed/med-stop.md) · Python 3.14.8.
+
+```sh
+python -I experiments/med_stop.py ../clall.txt
+python -I experiments/med_stop_check.py ../clall.txt
+```
+
+Two of six B runs ended against 1.67 expected at the same age. Excess .056 missed the .20 target. The second program starts from each B run on its local clock, searches sorted warnings and recovers six opportunities, two ends and 1.667 expected.
+
