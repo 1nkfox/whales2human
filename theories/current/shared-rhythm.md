@@ -54,6 +54,25 @@ In a [two-tag timing check](../failed/click-order.md), both recorders put click 
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
 
+## Does the cue predict reply tempo?
+
+At the marked reply start, adding the cue's tempo reduced error
+in the predicted log mean gap on all seven development dates in
+[@yesetsissenov's #269](https://github.com/DenisSergeevitch/whales2human/pull/269).
+In 459 of 1,018 pairs another role was already calling when the cue
+started. [@aumkara's #1250](https://github.com/DenisSergeevitch/whales2human/pull/1250)
+[applied the written exclusion](../../experiments/tempo-controls.md)
+to the same [S01](../../SOURCES.md#s01-dominica-dialogues) marks.
+The gain rose from .007488 to .012822, but shuffled cues also
+improved. Six of 1,000 shuffles matched or beat the gain, up from
+zero. The resulting .00699 exceeds the planned .00238 cutoff.
+
+That leaves the test inconclusive. Repeated replies alone cannot
+reverse the mean at fixed predictions. [Earlier voices](../failed/background-tempo.md)
+also failed to improve a separate wearer forecast on later dates.
+The joint change question needs a forecast before the second start,
+with recent tempo and sound arrival checked on new localized pairs.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
