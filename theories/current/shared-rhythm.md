@@ -6,6 +6,25 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
+[Start order at click four](../failed/onset-order.md) also lost to B's
+own rhythm. In 32 of 40 pairs scored in both directions, both series
+shortened their intervals. [Holding dates and opening classes fixed](../../experiments/onset-order/shape.md)
+gave 30.73 expected. Both series followed the W03 split five in 15 of 17
+large joint changes. [Eleven of those 15](../../experiments/onset-order/advance.md)
+already had two split prefixes. In both changes from regular openings
+both tracks stretched their fourth gap. Seek new cases with a stretch
+on just one independently localized track.
+
+[Counting shared repetitions](../../experiments/onset-order/phrase.md)
+gave a timing gain that reversed without March 19. Both switches to
+the other named form occurred on March 26. The same transition had
+one visible prior round in one annotation and six in another.
+
+[After a one-sided change](../../experiments/onset-order/lead.md),
+first matches came once on return one, twice on two and never on
+three. Only five of 17 changes had complete follow-up. Seek localized
+pairs where the first role does not repeat before the match.
+
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
 In [#1089](../failed/reversal.md), the cue improved on B's recent reversal
