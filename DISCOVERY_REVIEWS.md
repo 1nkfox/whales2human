@@ -1857,6 +1857,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1433](https://github.com/DenisSergeevitch/whales2human/pull/1433). No discovery changed. [T-1433](theories/failed/coda-1433.md) Transferring a pair of indices failed to improve label prediction as planned. These are reused catalogue labels.
 
 *Reviewed 2026-12-21 in [#727](https://github.com/DenisSergeevitch/whales2human/pull/727). No discovery changed. [T-727](theories/failed/full-train-window.md) bounds alignment on preselected links without testing a launch endpoint or recipient behavior. No stage check changes.*
+
+2026-12-22 · @weals-theater · [#1432](https://github.com/DenisSergeevitch/whales2human/pull/1432). No discovery changed. [T-1432](theories/failed/coda-1432.md) Full tapered energy matching gave a May 20 tie, retiring the two-click advantage. Phase beat chance and scrambling on both dates. No caller or response identified.
+
 *Reviewed 2026-12-21 in [#745](https://github.com/DenisSergeevitch/whales2human/pull/745). No discovery changed. The [masked spectral label](theories/current/bridgesound.md) test uses both sides of a missing annotation. Order was inconclusive in Galápagos. In Dominica it lost to counting the outer labels, including on the 149 calls with unlike outer labels. Retire the order advantage on transfer. There is no evidence here of a recipient response or a real-time cue.*
 
 2026-12-22 · @weals-theater · [#1431](https://github.com/DenisSergeevitch/whales2human/pull/1431). No discovery changed. [T-1431](theories/failed/coda-1431.md) The cue slightly improved a weaker shared forecast. B alone predicted best on every date. These repeated encounters cannot establish reception.
