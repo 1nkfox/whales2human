@@ -37775,3 +37775,25 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+## W01 previous-coda template against the counting rival
+
+[Result](../theories/current/w01-previous-template.md) · [Plan](w01-previous-template-plan.md) (committed before any fit).
+Inputs: [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv`
+and [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` v2, checked
+against `inputs.sha256` by `closing.py`. Python 3.10+ with NumPy; the checker
+also needs SciPy. No manual steps. S02 row order is taken as recording order
+(an assumption; S02 has no times).
+```sh
+python3 -I experiments/w01_previous_template.py --dominica "$S01" --pacific "$S02"
+python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50
+python3 -I experiments/w01_previous_template_diag.py --dominica "$S01" --pacific "$S02"   # post hoc
+```
+The scorer takes about a minute with 200 placebo draws (`--placebo 0` skips
+them). Expect 115 Dominica and 354 Pacific codas, R2 3.00358 and P 2.89003
+(gain +0.11355, year interval −0.17102 to +0.53163) in A, R2 2.59794 and P
+2.45512 (gain +0.14282, −0.00955 to +0.44503) in B, placebo shares 0.035 and
+0.165, and `INCONCLUSIVE`. The checker prints the same losses and gains to five
+decimals, its own year intervals (−0.17358 to +0.53367, −0.00970 to +0.45172),
+placebo shares 0.040 and 0.180 from 50 draws, and `INCONCLUSIVE`. The diagnostic
+shows 1989 contributing +0.1349 (A) and +0.1193 (B) to the gains.
+
