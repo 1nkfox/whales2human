@@ -128,3 +128,32 @@ Run with Python 3.12 and xlrd 2.0.2, keeping both inputs outside the tree.
 python3 -I experiments/coda-midpoint/score.py "$D/retagged.csv" "$D/S04" --cases
 python3 -I experiments/coda-midpoint/check.py "$D/retagged.csv" "$D/S04"
 ```
+
+## 2026-12-22 input stop, before forming any cases
+
+The completeness check stopped on 14 S19A rows (12 on selected tags).
+A direct column scan also stopped at absent ICI41 for line 396, whose
+declared count is 54. First nonpositive or unavailable gaps occur on
+CSV lines 110, 156, 182, 396, 465, 555, 1637, 1644, 1645, 1802, 2860,
+3313, 3368 and 3641. No forecasts, outcomes or pairings inspected.
+S04 passed. The initial all-complete reading cannot run on this input.
+
+Adopt the [prefix convention](../wearer-join-plan.md) for S19A. Stop
+accumulating at the first nonpositive or absent gap. Keep each start in
+order and every known mark for collision checks. Require the original
+five marks for forecasts and follow-up. For the screened score, after
+follow-up and before checking dual credits, drop any quartet with an
+incomplete row anywhere among its four series, even beyond click five.
+Only complete rows can establish matching full gap trains. Give a
+sensitivity excluding any run containing any incomplete row. Use source
+decimal strings for the CSV and shortest round-trip decimal strings
+for numeric sheet cells. Validate labels, headers and the 14 line numbers.
+The screens never alter which earlier starts were used.
+
+For reproducible reporting test exclusions in order of missing history,
+incomplete earlier five, no intervening A, late or short A, then ties.
+Score the first five by the 2 s limit only on X. A pre-existing move
+is counted if P is strictly nearer A than Q is. Use the same convention
+for wins against both baselines individually. For the shift tail treat
+losses within 1e-12 points as equal. Report the smallest minimizing
+weight in the hindsight check. No change to panels, forecast or verdict.
