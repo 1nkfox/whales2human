@@ -873,9 +873,6 @@ def fit_poly2_logreg_irls(
         grad[1:] = gw
         grad_inf = float(np.max(np.abs(grad)))
         grad_rel = grad_inf / sw_sum
-        if grad_rel < tol:
-            converged = True
-            break
 
         w_diag = sw * np.maximum(p * (1.0 - p), 1e-9)
         H = np.zeros((D + 1, D + 1), dtype=np.float64)
@@ -919,7 +916,7 @@ def fit_poly2_logreg_irls(
         r_new = sw * (p_new - y_f)
         grad_inf = max(abs(float(np.sum(r_new))), float(np.max(np.abs(P.T @ r_new + reg * w))))
         grad_rel = grad_inf / sw_sum
-        if max_step < tol and grad_rel < 1e-6:
+        if max_step < tol and grad_rel < tol:
             converged = True
             break
 
@@ -957,7 +954,7 @@ def fit_logreg_irls(
     y: np.ndarray,
     sample_weights: np.ndarray,
     reg: float = L2_REG,
-    max_iter: int = 50,
+    max_iter: int = IRLS_MAX_ITER,
     tol: float = IRLS_TOL,
 ) -> dict[str, Any]:
     """Fit L2-regularized logistic regression via safeguarded Newton-IRLS.
@@ -1002,9 +999,6 @@ def fit_logreg_irls(
         grad = Xa.T @ (sw * (p - y_f)) + reg_vec * beta
         grad_inf = float(np.max(np.abs(grad)))
         grad_rel = grad_inf / sw_sum
-        if grad_rel < tol:
-            converged = True
-            break
 
         w_diag = sw * np.maximum(p * (1.0 - p), 1e-9)
         H = (Xa * w_diag[:, None]).T @ Xa
@@ -1034,7 +1028,7 @@ def fit_logreg_irls(
         grad_new = Xa.T @ (sw * (p_new - y_f)) + reg_vec * beta
         grad_inf = float(np.max(np.abs(grad_new)))
         grad_rel = grad_inf / sw_sum
-        if max_step < tol and grad_rel < 1e-6:
+        if max_step < tol and grad_rel < tol:
             converged = True
             break
 
@@ -2545,7 +2539,11 @@ def evaluate_cohort(
         aucs = np.array([lodo["metrics_by_date"][m][d]["auc"] for d in eligible_dates], dtype=np.float64)
         briers = np.array([lodo["metrics_by_date"][m][d]["brier"] for d in eligible_dates], dtype=np.float64)
         lls = np.array([lodo["metrics_by_date"][m][d]["logloss"] for d in eligible_dates], dtype=np.float64)
+        fs_m = lodo["fit_stats"][m]
         model_summaries[m] = {
+            "n_converged_folds": fs_m["n_converged_folds"],
+            "max_newton_iters": fs_m["max_iters"],
+            "max_grad_rel": fs_m["max_grad_rel"],
             "ber": summarize_date_values(bers),
             "auc": summarize_date_values(aucs),
             "brier": summarize_date_values(briers),
@@ -4012,21 +4010,19 @@ def run_selftest() -> dict[str, Any]:
         f"poly2 extreme-outlier convergence failed: max_abs_z={max_abs_z_out:.2f}, "
         f"converged={clf_p2_out['converged']}, iters={clf_p2_out['n_iters']}, grad_rel={clf_p2_out['grad_rel']:.3e}"
     )
-    # Safeguarded linear fit_logreg_irls counterexample (w_sum=15.0 extreme outliers that diverged without line search)
-    rng_lin = np.random.default_rng(909)
-    X_lin_out = np.vstack([
-        np.column_stack([rng_lin.normal(-2.5, 0.25, 150), rng_lin.normal(-2.5, 0.25, 150)]),
-        np.column_stack([rng_lin.normal(+2.5, 0.25, 150), rng_lin.normal(+2.5, 0.25, 150)]),
-        np.array([[30.0, 30.0], [-30.0, -30.0]]),
-    ])
+    # Safeguarded linear fit_logreg_irls counterexample (w_sum=15.0; un-backtracked IRLS blows up to obj ~22641,
+    # whereas Armijo backtracking takes alpha=0.5 on step 4 and matches BFGS at obj ~1.4970)
+    U_lin = np.array([[4.0, -3.0], [9.0, 10.0], [-6.0, 9.0]], dtype=np.float64)
+    X_lin_out = np.vstack([np.zeros((3000, 2), dtype=np.float64), U_lin, -U_lin])
     y_lin_out = np.concatenate([
-        np.zeros(150, dtype=np.int64),
-        np.ones(150, dtype=np.int64),
-        np.array([0, 1], dtype=np.int64),
+        np.tile(np.array([0, 1], dtype=np.int64), 1500),
+        np.ones(3, dtype=np.int64),
+        np.zeros(3, dtype=np.int64),
     ])
-    sw_lin_out = np.full(len(y_lin_out), 15.0 / len(y_lin_out), dtype=np.float64)
-    sw_lin_out[-2:] = 2.0
-    sw_lin_out *= 15.0 / float(np.sum(sw_lin_out))
+    sw_lin_out = np.concatenate([
+        np.full(3000, 1.1 / 3000.0, dtype=np.float64),
+        np.tile(np.array([6.15, 0.5, 0.3], dtype=np.float64), 2),
+    ])
     clf_lin_out = fit_logreg_irls(X_lin_out, y_lin_out, sw_lin_out, reg=L2_REG)
     # Cross-check exact optimality against scipy BFGS on standardized features
     Xs_lo = (X_lin_out - clf_lin_out["mu"]) / clf_lin_out["sd"]
@@ -4036,9 +4032,36 @@ def run_selftest() -> dict[str, Any]:
         return float(np.sum(sw_lin_out * (np.logaddexp(0.0, zv) - y_lin_out * zv))) + 0.5 * L2_REG * float(np.dot(b[1:], b[1:]))
     res_bfgs = optimize.minimize(_lin_obj_bfgs, np.zeros(3), method="BFGS")
     obj_irls_lo = _lin_obj_bfgs(clf_lin_out["beta"])
-    assert clf_lin_out["converged"] and clf_lin_out["grad_rel"] < 1e-6 and abs(obj_irls_lo - float(res_bfgs.fun)) < 1e-6, (
-        f"Linear safeguarded IRLS outlier check failed: obj_irls={obj_irls_lo:.6f}, obj_bfgs={res_bfgs.fun:.6f}, "
+    assert (
+        res_bfgs.success
+        and clf_lin_out["converged"]
+        and clf_lin_out["grad_rel"] < IRLS_TOL
+        and abs(obj_irls_lo - float(res_bfgs.fun)) < 1e-6
+    ), (
+        f"Linear safeguarded IRLS outlier check failed: bfgs_ok={res_bfgs.success}, "
+        f"obj_irls={obj_irls_lo:.6f}, obj_bfgs={res_bfgs.fun:.6f}, "
         f"grad_rel={clf_lin_out['grad_rel']:.3e}"
+    )
+
+    # Verify loud RuntimeError on non-convergence (max_iter=1 cannot solve the backtracking counterexample)
+    stall_raised = False
+    try:
+        fit_logreg_irls(X_lin_out, y_lin_out, sw_lin_out, reg=L2_REG, max_iter=1)
+    except RuntimeError:
+        stall_raised = True
+    assert stall_raised, "fit_logreg_irls failed to raise RuntimeError on forced non-convergence"
+
+    # Small-signal 1D fixture: post-step convergence must take the Newton step (BER=0.25, not early-exit beta=0 BER=0.50)
+    x_tiny = np.concatenate([
+        np.tile(np.array([3.0, 3.0, 3.0, 7.0], dtype=np.float64), 50),
+        np.tile(np.array([5.0, 5.0, 5.0, 1.000001], dtype=np.float64), 50),
+    ])[:, None]
+    y_tiny = np.concatenate([np.zeros(200, dtype=np.int64), np.ones(200, dtype=np.int64)])
+    sw_tiny = np.full(len(y_tiny), 15.0 / len(y_tiny), dtype=np.float64)
+    clf_tiny = fit_logreg_irls(x_tiny, y_tiny, sw_tiny, reg=L2_REG)
+    ber_tiny = compute_binary_metrics(y_tiny, predict_logreg(clf_tiny, x_tiny))["ber"]
+    assert clf_tiny["converged"] and clf_tiny["beta"][1] > 0.0 and abs(ber_tiny - 0.25) < 1e-9, (
+        f"Small-signal 1D IRLS regression: ber={ber_tiny:.4f}, beta={clf_tiny['beta']}"
     )
 
     # Guard check: failed calibration (L_eff_m=None) skips post_review_diagnostics cleanly without crashing
@@ -4070,13 +4093,16 @@ def run_selftest() -> dict[str, Any]:
         "outlier_grad_rel": clf_p2_out["grad_rel"],
         "linear_outlier_obj_diff_vs_bfgs": abs(obj_irls_lo - float(res_bfgs.fun)),
         "linear_outlier_iters": clf_lin_out["n_iters"],
+        "linear_stall_runtime_error": stall_raised,
+        "linear_small_signal_ber": ber_tiny,
         "failed_calib_diag_guard": True,
     }
     print(
         f"  [PASS] Pure-NumPy safeguarded linear/poly2 outlier convergence & failed-calib diag guard "
         f"(XOR lin={ber_lin_xor:.4f} -> poly2={ber_p2_xor:.4f}, iters={clf_p2_xor['n_iters']}; "
         f"poly2 outlier max|z|={max_abs_z_out:.1f}, iters={clf_p2_out['n_iters']}; "
-        f"lin outlier w_sum=15 vs BFGS diff={abs(obj_irls_lo - float(res_bfgs.fun)):.2e})",
+        f"lin backtracking w_sum=15 vs BFGS diff={abs(obj_irls_lo - float(res_bfgs.fun)):.2e}, "
+        f"iters={clf_lin_out['n_iters']}, small-sig BER={ber_tiny:.2f})",
         flush=True,
     )
 
