@@ -5431,6 +5431,12 @@ all guesses. A dash means unknown. PTR shifts spectra within
 tags. Read `remove` on enrolled queries only. A missing rate
 or score (`nan`) means a group has no eligible cases.
 
+For the [range correction](../theories/failed/acoustic-id.md) in [#1167](https://github.com/DenisSergeevitch/whales2human/pull/1167), use the first two
+runs without `--complete`. Compare the score column of the `omit` rows
+for names, skipping undefined scores. The development range is
+.5229 (TBB) to .5343 (PINCHY). The replay range is .3516 (SAM)
+to .4567 (LAIUS).
+
 ## Buzzes and tail strokes
 
 [T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·
