@@ -627,6 +627,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#540](https://github.com/DenisSergeevitch/whales2human/pull/540). No discovery changed. The [T-540](theories/current/coda-order.md) forecast uses the same caller on reused dates. Tempo remains a competing explanation and no listener was tested. The progress bar stays unchanged.*
 
+*Reviewed 2026-12-22 in [#1213](https://github.com/DenisSergeevitch/whales2human/pull/1213). No discovery changed. The [H3 comparison](theories/failed/five-click-scaling.md) reuses previously examined dates. Changing call form, rank ties and measurement resolution all affect the test.*
+
 *Reviewed 2026-12-21 in [#541](https://github.com/DenisSergeevitch/whales2human/pull/541). No discovery changed. [T-541](theories/current/companion-links.md) reproduces the single-recorder association at #539 and finds seven cross-date pairings in its separate movement check. A recording-scoped check changed three contexts but preserved the paired sets. W02 concerns the caller and is unchanged.*
 
 *Reviewed 2026-12-21 in [#542](https://github.com/DenisSergeevitch/whales2human/pull/542). No discovery changed. In [T-542](theories/failed/level-duration.md) a signed level adjustment raised duration error on both reused dates, including with a waveform proxy.*
