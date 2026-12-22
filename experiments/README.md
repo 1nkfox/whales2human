@@ -20058,6 +20058,8 @@ ms and a direction score of 0, 0.5 or 1. No manual selection.
 
 ## Receiver class and second annotations
 
+[Related T02 audit · Vessel noise, spectral consistency and paired marks](mark-quality/README.md) · [#1769](https://github.com/DenisSergeevitch/whales2human/pull/1769)
+
 [T-655](../theories/failed/mark-visibility.md) · [Plan](mark-visibility-plan.md) · [Follow-up](mark-visibility-checks.md)
 
 Download the linked [S82R workbook](../SOURCES.md#s82r-recording-identifiers)
@@ -27466,6 +27468,8 @@ derive from S01 and Jacobs et al. S06. See the [ledger](../SOURCES.md).
 No raw recordings, external annotations or sensor traces are redistributed.
 
 ## Joint settling
+
+[Follow-up to #1112 · Matching on recent movement and omitting dates](matched-settling-replay.md) · [#1768](https://github.com/DenisSergeevitch/whales2human/pull/1768)
 
 [T02 · Joint settling](../theories/current/joint-quiet.md) · [Plan](joint-quiet-plan.md)
 
