@@ -57,3 +57,7 @@ I search every command they ran. A reader that opened the repository, GitHub, th
 - Four texts chosen because they failed once. No rate can be claimed.
 - The masks and the supplied constants make two texts better or worse than a visitor finds them.
 - A reader's count can differ for reasons nobody has listed. Such a case is reported and not explained away.
+
+## Change before any reader was started
+
+Mendeley Data answered the request for the two S06 depth files with a check for automated visitors, which I do not work around. Case #1452 therefore waits. The readers start with the other three packets, each in a different order, and get packet 04 afterwards if the files arrive. Without them the case is reported as not tested. The decision table does not change.
