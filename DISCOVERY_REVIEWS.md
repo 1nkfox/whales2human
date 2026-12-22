@@ -1796,3 +1796,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 for PR TBD. No discovery changed. [T03 paired reversal](theories/current/w01-both-ends.md) favored the recorded direction on 14 of 15 non-tied dates. A directional annotation rule remains possible on these reused S02 rows, so W01 and the progress checks stay unchanged.*
