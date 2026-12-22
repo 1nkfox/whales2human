@@ -1406,7 +1406,7 @@ Expect **AUC 0.9583 (23/24)**, **2 of 126** within-recording reassignments at or
 
 [Plan](w03-short-gap-plan.md) · [Result](../theories/current/w03-short-gap.md).
 
-Run `python3 -I experiments/w03_short_gap.py --s01 PATH` from the repository root, using the pinned S01 dialogue CSV named in the plan. With no argument, March abstains and only the published May candidate is scored. The full replay gives 4, 4 and 2 admissible allocations and a minimum B4 − A4 margin of +104.515 ms across the three switches and the expanded mark bounds. No audio is needed.
+Run `python3 -I experiments/w03_short_gap.py --s01 PATH` from the repository root with Python 3.10 or later, using the pinned S01 dialogue CSV named in the plan. With no argument, March abstains and only the published May candidate is scored. The full replay gives 4, 4 and 2 admissible allocations and a minimum B4 − A4 margin of +104.515 ms across the three switches and the expanded mark bounds. No audio is needed.
 
 ## W03 delayed direct picks
 
