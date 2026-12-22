@@ -557,6 +557,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #427](https://github.com/DenisSergeevitch/whales2human/pull/427). No discovery changed. The [magnetic projection](theories/failed/second-sensor.md) also crossed late for five of 14 pitch delays. Both forecasts lost, with limited sensitivity to doubling the odds. No progress check passed.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #256](https://github.com/DenisSergeevitch/whales2human/pull/256). No discovery changed and the progress bar is unchanged. [Does an interrupted whale wait longer before its next coda?](theories/failed/interrupted-yields.md) is retired: corrected gain −0.00030 on 5/7 dates (frozen −0.00011 on 1/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [PR #436](https://github.com/DenisSergeevitch/whales2human/pull/436). No discovery changed. The [paired swing forecast](theories/failed/paired-swing.md) lost to even odds on both the earlier recordings and the April check. No progress check passed.*
 
 *Reviewed 2026-12-21 in [#437](https://github.com/DenisSergeevitch/whales2human/pull/437). No discovery changed. [The masking check](experiments/masked-overlap.md) constrains offline reconstruction on one birth recording day and leaves the original negative transfer result unchanged.*
