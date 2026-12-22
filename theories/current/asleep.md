@@ -79,6 +79,7 @@ Between the first and the second rest of 31 March there was one short exchange o
 
 - Two pairs on two dates carry the result, and they suggested it. The p value describes these dates only.
 - The clock of 10 April comes from written tagging times. It is good to some seconds at best, so the differences of that day may hold a constant error. The clock of 31 March comes from calls heard on both tags.
+- Single differences of a few seconds should be read as "at the same time". Two tags on *one* whale already disagree by 1 to 5 s in their dive times ([#1514](https://github.com/DenisSergeevitch/whales2human/pull/1514)), since each sits in its own place on the body. So nothing can be said about who goes first.
 - One animal with two tags would look like this. It is not the case: within a common rest the two whales turn from head down to head up at times one to four minutes apart, and the table names them PINCHY and FORK. The pair of 10 April is LAIUS and SOPH.
 - FORK wore 090b and also 078a. So three pairs are five whales, and the one that kept step with PINCHY did not keep it with NALGENE twelve days before.
 - **Corrected the same evening.** We first put 078b on the clock of 078a with 1,283 s, as the plan says. The offset from shared clicks is 1,224.22 s ([next_click.py](../../experiments/next_click.py)). The pair had looked 122 and 357 s apart. It stays out of step.
