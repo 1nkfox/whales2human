@@ -31096,6 +31096,19 @@ python3 -I experiments/content_match.py "$D"
 [score] S04 VERDICT: evidence gap
 ```
 
+## Tempo window
+
+[T02 report and replay](../theories/failed/tempo-window.md#replay) · [Initial plan](tempo-window-plan.md) · [Checks](tempo-window-checks.md)
+
+Use S19A and S01 as in the report. With Python 3.11+ and NumPy, set D to the directory containing both source folders.
+
+```sh
+python -I -B experiments/tempo_window.py "$D"
+python -I -B experiments/tempo_window_check.py "$D"
+```
+
+Expect 164 versus 167 development comparisons, 490 and 110 starts and a best constant correction saving .644315% on all primary later starts. The second script uses only S19A and the standard library.
+
 ## Rubato pull
 
 [T-473](../theories/failed/rubato-pull.md) tests the [frozen plan and Revision 1](rubato-plan.md).
