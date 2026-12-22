@@ -10,7 +10,7 @@ We also found two ways in which the test could succeed without any adjustment of
 
 At each B click from the second onward, look back 250 ms. From that point, choose the most recent other-role mark in the preceding 300 ms, endpoints included. Call that row A. Its next mark can arrive in the first 100 ms, in the next 100 ms, or in neither window. The windows end 150 and 50 ms before B's present click. Keep all three possibilities. Never require either row to continue past the forecast.
 
-Both forecasts know the history up to nomination, B's prefix up to now and whether A continued in those two windows. Use 40 similar earlier situations to predict B's next same-row interval in eight bins, or no qualifying mark by 500 ms. The candidate forecast shifts probability toward shorter gaps for unexpectedly early A, and the other way for late A. It leaves the probability of missing a qualifying mark unchanged. No continuation of A means no shift.
+The two main forecasts know the history up to nomination, B's prefix up to now and whether A continued in those two windows. Use 40 similar earlier situations to predict B's next same-row interval in eight bins, or no qualifying mark by 500 ms. The candidate forecast shifts probability toward shorter gaps for unexpectedly early A, and the other way for late A. It leaves the probability of missing a qualifying mark unchanged. No continuation of A means no shift.
 
 The [plan](../../experiments/two-bin-plan.md) preceded the new counts. [#231](within-gap-phase.md) and [#1344](entry-half.md) used divisions of B's gaps. [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513) by @artkruglov pulls the later voice's next interval toward the earlier voice's last available interval during an overlap. A concurrent study [#1534](https://github.com/DenisSergeevitch/whales2human/pull/1534) by the same author measures the amount of subsequent clicking after a surprise gap or overdue click in A. Our clock has fixed exposure and includes endings. We test *relative arrival time conditional on continuation*, even when B began first. [#1394](continuation-time.md) instead used earlier calls to update a prediction of three later waits.
 
@@ -41,11 +41,14 @@ Average natural-log probability gain first within a B call, then across calls on
 | B began before A | −.012309 | −.005021 |
 | Real gain minus gain from 400 ms earlier | −.018882 | +.000959 |
 | Same contrast when both have a continuation | +.023799 | +.020618 |
+| Neutralize disputed B credits after refitting | +.007510 | −.003331 |
 | Remove disputed B credits, refit and rescore | +.007922 | −.003331 |
 | Neutralize near-coincidences within 2 ms | +.006224 | −.003261 |
+| Keep only clean cases at 2 ms | +.005864 | −.003388 |
 | Neutralize near-coincidences within 10 ms | +.008533 | −.003156 |
+| Keep only clean cases at 10 ms | +.000485 | −.003583 |
 
-The disputed-credit and 2 ms and 10 ms comparisons are retrospective. They can use the completed sequence or the next B mark and cannot serve as live forecasts.
+Neutralization returns flagged cases to the masked forecast and leaves their weights in place. The disputed-credit and 2 ms and 10 ms comparisons are retrospective. They can use the completed sequence or the next B mark and cannot serve as live forecasts.
 
 **The favorable subgroup depends on weighting.** All 72 multiple-mark later windows were early. Under the original model and weights, single-continuation cases contributed −.007164 to the later average and multiple cases +.013972. After matching counts, single cases contributed −.005924 later and −.002135 in May. Recomputing the call and date weights for that subset alone gives the positive row above. Pooling decisions in that same subset gives −.019158 and −.005840. These are different questions about the same calls.
 
@@ -53,7 +56,7 @@ The disputed-credit and 2 ms and 10 ms comparisons are retrospective. They can u
 
 Only one B call on 115b qualified. The second mark of line 3465 gave two A marks in the reveal window on line 3464. Estimated probability of early arrival was 31/82. The observed B interval received 7/89 before adjustment. Its probability multiplier was 1 + (2601/7216)/2. The next decision had no qualifying interval, so earned zero improvement. Equal date weights gave the two decisions together +.011836 in the panel average, more than the entire gain. Matching multiple continuations raised the early expectation to 77/82.
 
-Removing this date gives **−.005866**. Only dropping 115b, or its sole contributing recording, turned the weighted later gain negative. The pooled decision mean still gains +.002317 without it. Using the alternate tag on 091, 100 or both preserves the positive full-panel average. The two May days separately lose .004778 and .003351. The alternative May view also loses on average.
+Removing this date gives **−.005866**. Only dropping 115b, or its sole contributing recording, turned the weighted later gain negative. The pooled decision mean still gains +.002317 without it. Using the alternate tag on 091, 100 or both preserves the positive full-panel average. The two May days separately lose .004778 and .003351. The alternative May view loses .000558 on average.
 
 The planned update strength was .5. For a common strength λ between 0 and 1, the gain is a weighted mean of log(1+λr) with r fixed per observation. This is concave. A nonpositive derivative at zero rules out improvement at every positive strength. Exact rational derivatives were negative on **each primary May date** and, after dropping 115b, on **all four** later tag choices. The alternative May panel peaks at only .000158, below the .001 target. The separate date and leverage bounds are retrospective.
 
