@@ -96,7 +96,7 @@ Missed clicks matter less in the Pacific groups than T-1489 found off the Caribb
 
 ## Fixed secondary checks
 
-None can change the reading. Offsets at error rates of 1, 10, 20 and 30%, and the highest of these rates each group still passes. The mirror screen, which removes the longer coda of each matching pair, for extra clicks. A screen for joined codas: the longest gap, 10% above any other, splits the coda into two that each equal another coda of the date. All screens together. The other four groups under every step, since errors could also hide a slope there. A second program without shared code must give the same slopes after the screen before the page is written.
+None can change the reading. Offsets at error rates of 1, 10, 20 and 30%, and the highest of these rates each group still passes. The mirror screen, which removes the longer coda of each matching pair, for extra clicks. A screen for joined codas: the longest gap, 10% above any other, splits the coda into two that each equal another coda of the date. (We tightened this screen after a first version removed 796 codas of the group REG. No slope was looked at.) All screens together. The other four groups under every step, since errors could also hide a slope there. A second program without shared code must give the same slopes after the screen before the page is written.
 
 ## Commands
 
