@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 import csv
 from datetime import datetime
+from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations
 from pathlib import Path
@@ -85,18 +86,20 @@ def draw(cells, rng=None):
     return props
 
 
-def diff(a,b,t,s):
+def diff(a,b,t,s,exact):
+    if exact:
+        return Fraction(a[t]-a[s],a.total())-Fraction(b[t]-b[s],b.total())
     return a[t]/a.total()-a[s]/a.total()-b[t]/b.total()+b[s]/b.total()
 
 
-def select(props,u,a,b,d):
+def select(props,u,a,b,d,exact):
     best = None
     for n in range(3,11):
         A,B = [props.get(((u,d,n),i)) for i in (a,b)]
         if not A or not B:
             continue
         for t,s in combinations(sorted(A.keys()|B.keys()),2):
-            z = diff(A,B,t,s)
+            z = diff(A,B,t,s,exact)
             if z:
                 best = max(best or (0,), (abs(z),n,t,s,z))
     return best
@@ -109,22 +112,22 @@ def survives(C,D,t,s,first):
         for label in counts:
             cases = [C.copy(),D.copy()]
             cases[i][label] -= 1
-            if diff(*cases,t,s)*first<=0:
+            if diff(*cases,t,s,True)*first<=0:
                 return False
     return True
 
 
-def score(props, pairs, later=None):
+def score(props, pairs, later=None, exact=True):
     result = []
     for u,a,b,d,e in pairs:
-        best = select(props,u,a,b,d)
+        best = select(props,u,a,b,d,exact)
         if best is None:
             continue
         _,n,t,s,first = best
         C,D = [props.get(((u,e,n),i)) for i in (a,b)]
         if not C or not D:
             continue
-        value = diff(C,D,t,s)*first
+        value = diff(C,D,t,s,exact)*first
         points = 2 if value>0 else 1 if value==0 else 0
         if later is None:
             result.append(points/2)
@@ -140,7 +143,7 @@ def score(props, pairs, later=None):
         for day in sorted({k[1] for k,i in later if k[0]==u and i==a}):
             P,Q = [later.get(((u,day,n),i)) for i in (a,b)]
             if P and Q:
-                out = diff(P,Q,t,s)*first
+                out = diff(P,Q,t,s,exact)*first
                 print("later",u,a,b,day,n,t,s,P.total(),Q.total(),(out>0)-(out<0),
                       P[t],P[s],Q[t],Q[s])
     return result
@@ -173,9 +176,18 @@ def main(path,retag):
     for order,groups_in_order in [("pilot",dict(sorted(old.items(),key=lambda item:item[0][1]))),
                                   ("file",old)]:
         rng = Random(1218)
-        null = [mean(score(draw(groups_in_order,rng),pairs)) for _ in range(999)]
-        print("permuted",order,len(null),mean(null),
-              sum(s>=mean(z[3] for z in results) for s in null))
+        prior,exact = [],[]
+        target = mean(z[3] for z in results)
+        for j in range(1,1000):
+            same = draw(groups_in_order,rng)
+            prior.append(mean(score(same,pairs,exact=False)))
+            exact.append(mean(score(same,pairs)))
+            if (prior[-1]>=target)!=(exact[-1]>=target):
+                print("crossing",order,j,prior[-1],exact[-1])
+        for method,null in [("float",prior),("fraction",exact)]:
+            print("permuted",order,method,len(null),mean(null),
+                  sum(s>=target for s in null))
+        print("changed",order,sum(x!=y for x,y in zip(prior,exact)))
 
 
 if __name__=="__main__":
