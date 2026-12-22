@@ -5616,7 +5616,9 @@ redistributed.
 
 **Pratyusha Sharma, Shane Gero, Daniela Rus, Antonio Torralba and Jacob Andreas**. [WhaleLM: Finding structure and information in sperm whale vocalizations and behavior with machine learning](https://doi.org/10.1101/2024.10.31.621071), bioRxiv preprint (2024). Not peer reviewed.
 
-[Chorus before a dive](theories/current/chorus-dive.md) tests one statement from it on public tags: exchanges made only of `1+1+3` codas were followed by a dive in 67.35% of cases against 19.61% of others (Fisher odds ratio 8.94). We took the percentages from an automatic account of the full-text page, did not read the supplement and used no data or code from the preprint. The bout rule, the dive rule and the comparison are ours.
+[Chorus before a dive](theories/current/chorus-dive.md) tests one statement from it on public tags: exchanges in which every coda is of the long `1+1+3` type, also written `1+1+3/5` for tempo category 5, were followed by a dive in 67.35% of cases against 19.61% of others. The next sentence of the preprint gives a Fisher test with odds ratio 8.94 for pre-dive call sequences that mostly contain a repeated `1+1+3/5` coda. That is not the test of the two percentages, which give 8.46. Our planned label is wider, any `1+1+3` in [S19A](#s19a-retagged-deployment), and a long-only line is post hoc. We took the wording from an automatic account of the full-text page, rechecked it on 2026-12-22, did not read the supplement and used no data or code from the preprint. The bout rule, the dive rule and the comparison are ours.
+
+bioRxiv lists the preprint under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). We cite two percentages and one test statistic and copy no figure, table or text beyond a five-word phrase. Link only.
 
 ## Adding credit
 

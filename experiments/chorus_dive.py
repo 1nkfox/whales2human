@@ -10,6 +10,8 @@ the count "fewer than 20 all-1+1+3 bouts" refers to the all-bouts sample, and th
 prediction time is the latest coda end in the bout.
 
 Section 3 was added after review and is post hoc: it does not enter the reading.
+The planned label is any `1+1+3` in the table. The preprint's claim is about the long
+`1+1+3` type, which section 3 approximates with a cut on coda duration.
 
 The first launch stopped while reading the coda table, before any depth file was
 opened: some dates spell the month in Hebrew. Only the date parsing was changed.
@@ -33,6 +35,7 @@ DEV = ["sw106a", "sw114b", "sw119b", "sw061b", "sw078a", "sw085a", "sw090b"]
 FLAGS = {"sw061b": 26830, "sw078a": 35600, "sw085a": 34260, "sw090b": 32485,
          "sw106a": 30655, "sw106b": 32175, "sw114b": 23390, "sw119a": 33470, "sw119b": 31620}
 SHALLOW, SEED, RIDGE = 20.0, 113, 1.0
+LONG = 1.075  # s, post hoc: the table has no tempo label, so "long 1+1+3" is cut on Duration
 
 
 MONTHS = {"מרץ": "03", "מאי": "05"}  # the table writes some months in Hebrew (as in ipi_roles.py)
@@ -183,7 +186,9 @@ def build(rows, dates, tags, root, gap=60.0, horizon=900.0, deep=300.0, notes=No
             since = min(60.0, (te - (before[-1] if len(before) else 0.0)) / 60.0)
             if depth[k] >= SHALLOW:
                 since = 0.0
+            shortest = min(d for _, d, _ in b)
             cases.append(dict(tag=tag, date=dates[tag], te=te, n=len(b), y=y, all113=int(share == 1.0),
+                              long113=int(share == 1.0 and shortest >= LONG), shortest=shortest,
                               share=share, depth=float(depth[k]), speed=float(speed), since=since, reach=reach,
                               adrift=bool(y == 0 and te + horizon > last_under)))
     return cases
@@ -197,24 +202,24 @@ def diff(cases, key="all113"):
     return sum(a) / len(a) - sum(b) / len(b), len(a), sum(a), len(b), sum(b)
 
 
-def shuffled(cases, rng):
+def shuffled(cases, rng, key="all113"):
     by = defaultdict(list)
     for i, c in enumerate(cases):
         by[c["tag"]].append(i)
-    lab = np.array([c["all113"] for c in cases])
+    lab = np.array([c[key] for c in cases])
     out = lab.copy()
     for idx in by.values():
         out[idx] = rng.permutation(lab[idx])
     return out
 
 
-def replication(cases, draws=9999):
-    obs = diff(cases)
+def replication(cases, draws=9999, key="all113"):
+    obs = diff(cases, key)
     rng = np.random.default_rng(SEED)
     y = np.array([c["y"] for c in cases])
     hits = 0
     for _ in range(draws):
-        lab = shuffled(cases, rng).astype(bool)
+        lab = shuffled(cases, rng, key).astype(bool)
         if lab.all() or not lab.any():
             continue
         hits += y[lab].mean() - y[~lab].mean() >= obs[0] - 1e-12
@@ -425,6 +430,19 @@ def main():
           f"{len(spread)} with both kinds of bout, difference {min(spread):+.4f} to {max(spread):+.4f}, "
           f"median {np.median(spread):+.4f}, share of choices at or below the planned one "
           f"{np.mean(np.array(spread) <= d_all + 1e-12):.2f}")
+    short = [c for c in cases if c["all113"] and not c["long113"]]
+    assert all(c["all113"] for c in cases if c["long113"])
+    (d, a, ya2, b, yb2), tail = replication(cases, key="long113")
+    print(f"the preprint's label, long 1+1+3 only (every coda at least {LONG} s): all-long-1+1+3 {ya2}/{a}, "
+          f"other {yb2}/{b}, difference {d:+.4f}, within-tag shuffle tail {tail:.4f}")
+    print("  all-1+1+3 bouts moved to other: "
+          + (", ".join(f"{c['tag']} at {c['te']:.0f} s (shortest coda {c['shortest']:.2f} s, "
+                       f"{'dive' if c['y'] else 'no dive'})" for c in short) or "none")
+          + f"; the same bouts for any cut above {max((c['shortest'] for c in short), default=float('nan')):.2f} s "
+          f"and up to {min(c['shortest'] for c in cases if c['long113']):.2f} s")
+    sh = [c for c in cases if c["depth"] < SHALLOW]
+    (d, a, ya2, b, yb2), tail = replication(sh, key="long113")
+    print(f"  shallow: all-long-1+1+3 {ya2}/{a}, other {yb2}/{b}, difference {d:+.4f}, tail {tail:.4f}")
     if details:
         print("\ntag te_s codas dive all113 share depth_m speed_m_s minutes_since_surfacing")
         for c in cases:

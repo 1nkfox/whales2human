@@ -64,4 +64,10 @@ Added 2026-12-21 after the first result and the reviews of [#474](https://github
 - **Post hoc lines**, not used for the reading: a date bootstrap, the power of a one-sided Fisher test, tags whose record never reaches 300 m, bouts whose follow-up runs past the last time the tag was below 20 m, and the spread over every choice of one tag per date. The last one reads the depth files of nine more tags.
 - **Withdrawn** from the result page: a binomial comparison with the published rate, which treated bouts as independent.
 
+Added 2026-12-22 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6453447942). The text above is still unchanged.
+
+- **Source label.** The claim section cites "S-PUB", which is no entry in [SOURCES.md](../SOURCES.md). The preprint's entry is [S-WLM](../SOURCES.md#s-wlm-whalelm-preprint).
+- **Long `1+1+3`.** The claim section says the long `1+1+3` type. The acoustic distinction below it then takes any `guy_coda_type == "1+1+3"`, and the plan did not say that this is wider. The planned label stays as written. The script now also prints a long-only line, post hoc, with a cut of 1.075 s on coda duration chosen after the outcomes were seen.
+- **Odds ratio.** "Fisher odds ratio 8.94, p = 8.2e-7" is not the test of the two percentages. The preprint gives it in the next sentence, on pre-dive call sequences that mostly contain a repeated `1+1+3/5` coda. The two percentages alone give 8.46.
+
 Details are on the [result page](../theories/current/chorus-dive.md#changes-after-review).

@@ -28642,7 +28642,7 @@ done
 python3 -I experiments/chorus_dive.py "$D/retagged/codas.csv" "$D/S06" --details
 ```
 
-Expect 14 tags, four hash notes (097a, 100b, 115b, 134a) and 89 bouts with
+Expect 14 tags, one hash note (134a) and 89 bouts with
 3 outside the record and 1 without follow-up. All bouts: all-`1+1+3` 6/15,
 other 19/70, difference +0.1286, tail 0.1834. Shallow bouts: 5/7 and 16/35,
 +0.2571, tail 0.2440. Leave one date out +0.0410 to +0.3121. Section 2:
@@ -28653,8 +28653,10 @@ bout is known to be over 6/15 and 21/70, +0.1000, tail 0.2200; date
 bootstrap −0.0953 to +0.5692; sw133b never reaches 300 m (max 287 m) and
 without it 6/10 and 19/66; two bouts without real follow-up, without them
 6/14 and 19/69; Fisher power 0.18, 0.69 and 0.85; 384 choices of one tag
-per date with differences +0.0664 to +0.4697 and median +0.2510. Six more
-hash notes appear there (097a, 100a, 100b, 114a, 115b, 134a). With only
+per date with differences +0.0664 to +0.4697 and median +0.2510; long
+`1+1+3` only, every coda at least 1.075 s, 6/13 and 19/72, +0.1976, tail
+0.0859, with the two moved bouts named. The 134a note appears there again.
+The other files that earlier runs reported are now in `inputs.sha256`. With only
 the first 14 files present the planned numbers are the same, and the "all
 tags" and tag-choice lines repeat the main one. Details list each scored
 bout with tag, end time, codas, outcome, label, share and the wearer's

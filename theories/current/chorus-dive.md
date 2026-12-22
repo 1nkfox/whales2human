@@ -5,12 +5,16 @@ T-474 · [#474](https://github.com/DenisSergeevitch/whales2human/pull/474) · @g
 **Inconclusive. The observed difference was smaller than the published one,
 and the public tags hold too few all-`1+1+3` bouts to tell the two apart.**
 [Sharma et al. 2024, a preprint](https://doi.org/10.1101/2024.10.31.621071),
-report a dive after 67.35% of exchanges made only of `1+1+3` codas against
-19.61% of other exchanges. On 14 dates, one tag per date, the tagged whale
+report a dive after 67.35% of exchanges in which every coda is of the long
+`1+1+3` type against 19.61% of other exchanges. The planned test here used
+a [wider label](#the-label-is-wider-than-the-preprints), any `1+1+3`. On 14
+dates, one tag per date, the tagged whale
 started a deep dive within 15 minutes after 6 of 15 all-`1+1+3` bouts (40.0%)
 and after 19 of 70 other bouts (27.1%). Shuffling the labels within each tag
 gave a difference that large in 18% of draws. The plan needed at least 20
-all-`1+1+3` bouts and found 15, so its reading is inconclusive. Checks
+all-`1+1+3` bouts and found 15, so its reading is inconclusive. With the
+long type only, cut post hoc on coda duration, the count is 6 of 13 against
+19 of 72. Checks
 [added after review](#changes-after-review) show how little these counts
 decide: resampling whole dates puts the difference between −0.10 and +0.57,
 and other choices of one tag per date move it from +0.07 to +0.47.
@@ -63,10 +67,40 @@ were scored.
 | Shallow bouts | 5/7 (71.4%) | 16/35 (45.7%) | +0.257 | 0.244 |
 | All bouts, scored once the bout is known to be over (post hoc) | 6/15 (40.0%) | 21/70 (30.0%) | +0.100 | 0.220 |
 | Shallow at that moment (post hoc) | 5/7 (71.4%) | 17/35 (48.6%) | +0.229 | 0.312 |
+| All bouts, long `1+1+3` only (post hoc) | 6/13 (46.2%) | 19/72 (26.4%) | +0.198 | 0.086 |
+| Shallow bouts, long `1+1+3` only (post hoc) | 5/7 (71.4%) | 16/35 (45.7%) | +0.257 | 0.244 |
 
 Leaving one date out moved the all-bouts difference between +0.041 and
 +0.312. Only 6 of 14 dates had any all-`1+1+3` bout, and 5 of the 15 came
 from one tag (sw133b).
+
+## The label is wider than the preprint's
+
+The preprint's two percentages are for exchanges in which every call, from
+the tagged whale and from others, is "of the long 1+1+3 type". It also
+writes that type as `1+1+3/5`, the `1+1+3` rhythm with tempo category 5.
+The [plan](../../experiments/chorus-dive-plan.md) quoted "long" in its
+claim and then defined the test on any coda with `guy_coda_type == "1+1+3"`.
+Neither the plan nor the first versions of this page said that the two
+differ. The table has no tempo label. Its 2,181 `1+1+3` codas last from
+0.54 to 1.69 s and fall into groups near 0.8, 1.0 and 1.25 s.
+
+Thirteen of the 15 all-`1+1+3` bouts have every coda at 1.11 s or longer.
+The other two have every coda at 1.04 s or shorter: sw114b ending at
+4,358 s (five codas, 0.95 to 0.99 s) and sw133b ending at 2,514 s (14
+codas, 0.94 to 1.04 s). Neither was followed by a dive, and both were heard
+below 20 m. Counting a bout as long only if every coda lasts at least
+1.075 s moves those two to "other" and gives 6/13 against 19/72, a
+difference of +0.198 with a within-tag shuffle tail of 0.086. Any cut above
+0.95 s and up to 1.11 s moves the same two bouts. The shallow rows do not
+change.
+
+This line is post hoc. The cut was chosen after the durations and the
+outcomes had been seen, and we do not know where the preprint's tempo
+category 5 begins. Thirteen bouts are still fewer than the 20 the plan
+needs, so the reading stays inconclusive. The
+[maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6453447942)
+raised this and found the same counts.
 
 ## When the forecast starts
 
@@ -151,7 +185,8 @@ range.
   and cannot be followed by a new dive onset. This is the
   [F04](../failed/dive-state.md) pattern.
 - **Against the published rate.** 6 of 15 is 40%, against the published
-  67.35%. 19 of 70 is 27%, against 19.61%. Among shallow bouts 5/7 is
+  67.35%, and 6 of 13 long-only bouts is 46%. 19 of 70 is 27%, against
+  19.61%. Among shallow bouts 5/7 is
   close to the published figure, but other shallow bouts were followed by
   a dive almost half the time. Our bouts are not the preprint's exchanges,
   so this compares sizes and does not test their table.
@@ -171,7 +206,8 @@ range.
 ## What it means
 
 The direction agrees with the preprint and nothing more can be said. With
-the planned tags the gap is 13 points, where the preprint reports 48.
+the planned tags the gap is 13 points, or 20 with the long type only,
+where the preprint reports 48.
 Other choices of tags give 7 to 47 points, and the planned tags include
 one that could not score a dive. So these recordings neither confirm nor
 reject the published size. Whether the gap reflects how long the wearer
@@ -194,11 +230,14 @@ does not move.
 
 ## Changes after review
 
-The verdict and every planned number are unchanged. Two reviews led to the
-changes: the
-[automated review](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6436042264)
-and the
-[independent recount](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6436167421).
+The verdict and every planned number are unchanged. Three reviews led to
+the changes: the
+[automated review](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6436042264),
+the
+[independent recount](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6436167421)
+and, on 2026-12-22, the
+[maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/474#pullrequestreview-6453447942),
+which recomputed the planned result with separate code.
 
 - **Withdrawn: a binomial comparison with the published rate.** The first
   version said that 6 or fewer of 15 has probability 0.027 at the
@@ -218,3 +257,17 @@ and the
   tag choices, the follow-up rule and the way the own-state model is
   fitted. The "all tags" line now runs, since the depth files of all 23
   tags were read.
+- **Corrected on 2026-12-22: the published claim.** This page, the log, the
+  source entry and the discovery review said "exchanges made only of
+  `1+1+3` codas". The preprint says the long `1+1+3` type. All four now say
+  so, the [difference in label](#the-label-is-wider-than-the-preprints) is
+  stated and a long-only line is printed, post hoc.
+- **Corrected on 2026-12-22: the odds ratio.** The plan and the source
+  entry attached "Fisher odds ratio 8.94, p = 8.2e−7" to the two
+  percentages. In the preprint that test stands in the next sentence, on
+  pre-dive call sequences that mostly contain a repeated `1+1+3/5` coda.
+  The two percentages give an odds ratio of 8.46 whatever the counts
+  behind them, so the test is on a table the text does not give.
+- **Corrected on 2026-12-22: the source records.** The preprint's entry
+  now states its licence, and the plan's source label is corrected in its
+  amendment.
