@@ -18,10 +18,12 @@ ok = np.isfinite(step)
 every = np.array([r.score(c[ok], step[ok]) for c in each.T])
 print(f"each clock line by itself: Spearman {every[:, 0].min():+.2f} to {every[:, 0].max():+.2f}, "
       f"{np.mean([r.verdict(*e) != 'no such link shown' for e in every]):.0%} of {len(every)} would pass")
-for half in (900, 2700, 3600):
+for half in (900, 1200, 1500, 2700, 3600):
     r.HALF = half
     s = r.in_step(t, a, b)
-    print(f"{2 * half // 60} minutes of depth instead of 60: Spearman {r.score(far[ok], s[ok])[0]:+.2f}, p {r.score(far[ok], s[ok])[1]:.3f}")
+    for name, use in (("the blocks of the score", ok & np.isfinite(s)), ("every block with that window", np.isfinite(s))):
+        q, p = r.score(far[use], s[use])
+        print(f"{2 * half // 60} minutes of depth instead of 60, {name} ({use.sum()}): Spearman {q:+.2f}, p {p:.3f}  -> {r.verdict(q, p)}")
 r.HALF = 1800
 quiet = ok & np.array([a[2][np.abs(a[0] - w) <= 1800].all() for w in t])
 print(f"{quiet.sum()} blocks in the source's baseline only: Spearman {r.score(far[quiet], step[quiet])[0]:+.2f}, p {r.score(far[quiet], step[quiet])[1]:.3f}")
@@ -48,14 +50,3 @@ for name, use in (("nearer half", ok & near), ("farther half", ok & ~near), ("al
     null = np.array([level(np.roll(zb, s), use) for s in shifts])
     print(f"  {name:12s} {far[use].min():.0f} to {far[use].max():.0f} m  median {level(zb, use):+.2f}, moved {np.median(null):+.2f}, "
           f"as high in {(null >= level(zb, use)).mean():.1%} of {len(shifts)}")
-
-import missed  # noqa: E402  the tolerant rule, from ../click-maker
-
-r.m.breaks = missed.tolerant
-when, away, _, _ = r.ranges(clicks)
-t, each = r.blocks(when, away)
-far, step = np.median(each, 1), r.in_step(t, a, b)
-ok = np.isfinite(step)
-q, p = r.score(far[ok], step[ok])
-print(f"makers named by the tolerant rule: {len(when)} stretches, {ok.sum()} blocks with depth, Spearman {q:+.2f}, p {p:.3f}, "
-      f"range changes by at least {np.ptp(each, axis=0).min():.0f} m")

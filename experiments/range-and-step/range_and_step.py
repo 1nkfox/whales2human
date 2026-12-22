@@ -66,12 +66,12 @@ def blocks(when, away):
 
 
 def in_step(when, a, b):
-    """Correlation of the two depths over the hour around each moment."""
+    """Correlation of the two depths over HALF seconds on each side of each moment, where three quarters of the minutes have both."""
     out = []
     for w in when:
         t = a[0][np.abs(a[0] - w) <= HALF]
         t = t[(t >= b[0][0]) & (t <= b[0][-1])]
-        out.append(np.corrcoef(np.interp(t, a[0], a[1]), np.interp(t, b[0], b[1]))[0, 1] if len(t) >= 45 else np.nan)
+        out.append(np.corrcoef(np.interp(t, a[0], a[1]), np.interp(t, b[0], b[1]))[0, 1] if len(t) >= .75 * 2 * HALF / 60 else np.nan)
     return np.array(out)
 
 
@@ -81,6 +81,7 @@ def rank(x):
 
 def score(far, step):
     """Spearman correlation and one-sided p for 'farther, less in step', against every rotation and mirror image of the ranges."""
+    assert np.isfinite(far).all() and np.isfinite(step).all(), "missing values cannot be ranked"
     r, s, n = rank(far), rank(step), len(far)
     turns = [np.roll(x, k) for x in (r, r[::-1]) for k in range(n)]
     null = np.array([np.corrcoef(x, s)[0, 1] for x in turns])

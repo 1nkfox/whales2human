@@ -24,6 +24,8 @@ A [robustness check](fourth-click-birth-robust.md) (T-197, [PR #197](https://git
 
 The Caribbean result uses many calls from one birth encounter. It is an exploratory comparison after inspecting the collections. The small Pacific advantage after matching is a reason to test local recording and repertoire differences. Most sharp Caribbean examples still stop before seven.
 
+**Is it the same call in both oceans?** [Apparently not](fourth-click-tail-opening.md). The 29 Caribbean sevens with this opening continue in one shared rhythm: 19 from outside the launch set and 10 from the older Dominica row above. Other calls with a closely matched third gap come near it too. The 18 Pacific ones do not, and their late gaps are uneven. This may be why the Pacific score is weak.
+
 The development sample excludes disputed duplicate assignments. Row 110 uses a nine-click reconstruction from [WhAM clip 1301](../SOURCES.md#s07-wham-clips). We left out the May file that inspired this comparison, `sw143a_Coda_8`. Later checks suggested at least one apparent seven could combine two shorter calls. We retain the original score and flag the ambiguity.
 
 **Are the sevens merged calls?** On the Dominica development dates, gaps 4–6 of the 30 sharp sevens [repeat across bouts](fourth-click-tails.md) more closely than merges of real neighboring calls. That makes accidental merging an unlikely main source. It does not exclude selective merging or a longer coda type.
