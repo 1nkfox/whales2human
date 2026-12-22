@@ -1,8 +1,8 @@
-# T-NNNN · Does the accent of a clan change with distance across the Pacific?
+# T-1699 · Does the accent of a clan change with distance across the Pacific?
 
 **Not shown.** Human dialects change from village to village: the farther apart, the more they differ. We asked the same of whale clans, whose members live from Chile to Japan. The mix of call types that two sites of one clan use differed 10% more at 10,000 km than at 500 km (+1 to +19%, p = .032, limit .025). A second program does not see it. How the same call is shaped differed 29% more, with a wide interval (−13 to +71%, p = .16). If there is a chain of dialects, it is faint in the choice of calls and unknown in their shape.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/dialect-map/plan.md) frozen in [11eba6b](https://github.com/boris-timofeenko/whales2human/commit/11eba6b1b5dc42c17f86e57ab884af86303086e0) before any difference between places was compared with their distance · [Output](../../experiments/dialect-map/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699) · [Plan](../../experiments/dialect-map/plan.md) frozen in [11eba6b](https://github.com/boris-timofeenko/whales2human/commit/11eba6b1b5dc42c17f86e57ab884af86303086e0) before any difference between places was compared with their distance · [Output](../../experiments/dialect-map/results/)
 
 ## Why ask
 
