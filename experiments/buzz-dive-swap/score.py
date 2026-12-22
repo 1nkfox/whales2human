@@ -104,8 +104,9 @@ def summary(df):
     y = df.Y.to_numpy()[:, None]
     misses = ((probs >= .5) != y).sum(axis=0)
     losses = -np.log(np.where(y, probs, 1-probs)).mean(axis=0)
-    counts = df.groupby(["X", "Z"])[["Y", "before"]].agg(["size", "sum"])
-    print("X Z outcomes", counts.to_numpy()[:, :3].tolist(), "misses", misses)
+    counts = df.groupby(["X", "Z"]).agg(n=("Y", "size"), starts=("Y", "sum"),
+                                         prior=("before", "sum"))
+    print("X Z (n, starts, prior)", counts.to_dict("index"), "misses", misses)
     print("loss", losses, "R-D", df.saving.mean(), "after zeros", df.quiet.sum(),
           df.loc[df.quiet, "saving"].mean())
     print("distance median/p90/max", df.distance.quantile([.5, .9, 1]).to_list(),
