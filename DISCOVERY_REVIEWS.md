@@ -459,3 +459,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #439](https://github.com/DenisSergeevitch/whales2human/pull/439). No discovery changed. The [first-interval delay](theories/failed/lone-arrival.md) missed on both S19A panels. Pace and clip controls recover most of the May gain. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#440](https://github.com/DenisSergeevitch/whales2human/pull/440). No discovery changed. [T-440 Click rate recovery](theories/failed/buzz-rebound.md) increased error on both pairs. A direct alternative relied on one pursuit and failed on the other date. Both [arrival checks](theories/failed/buzz-rebound.md#could-the-cue-have-arrived-in-time) preserved the failure. No listener check passed.*
+

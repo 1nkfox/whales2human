@@ -298,6 +298,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @GusevV1987 · [#437](https://github.com/DenisSergeevitch/whales2human/pull/437) | [T-114 · Masked overlap](experiments/masked-overlap.md) | [S05](#s05-birth-encounter) · Reproduced [T-114](theories/failed/masked.md) selection and [T-88’s correction](theories/failed/third-click.md), tested duration bounds with and without renumbering. [@vezmenov’s count rule](https://github.com/DenisSergeevitch/whales2human/pull/437#issuecomment-7899224015) checked separately. [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) supplied the seven-date training transforms and, after [independent review](https://github.com/DenisSergeevitch/whales2human/pull/437#pullrequestreview-6434550668), the training data for the two birth-model replays. |
 | 2026-12-21 | @weals-theater · [#438](https://github.com/DenisSergeevitch/whales2human/pull/438) | [T-13](theories/failed/recipient-turn.md) and [T-336](theories/failed/three-click-pitch.md) | Replayed [#13](https://github.com/DenisSergeevitch/whales2human/pull/13) and [#336](https://github.com/DenisSergeevitch/whales2human/pull/336) with Sharma et al. [S01](#s01-dominica-dialogues) dialogue marks, Jacobs et al. [S06](#s06-depth-and-posture) v2 movement files and both local names of the Assayag et al. [S19A](#s19a-retagged-deployment) / [SP1](#sp1-retagged-openings) annotation table. Copied the original 103a and table hashes to the [movement inventory](experiments/motion-transfer.sha256). |
 | 2026-12-21 | @vezmenov · [PR #439](https://github.com/DenisSergeevitch/whales2human/pull/439) | [T-435 / #439](theories/failed/lone-arrival.md) | Follow [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) with Assayag et al. [S19A](#s19a-retagged-deployment) on 14 dates and Gubnitsky et al. [S04](#s04-may-recordings) on two. Read role, timing, IPI and duplicate information for first intervals and the post-review pace controls. Check waveform peaks in sw140a clips 2 and 15, sw140b 11, 12, 13 and 25, sw143a 7 using [these pins](experiments/may-audio.sha256). No source files included. |
+| 2026-12-21 | @alex-karo · [#440](https://github.com/DenisSergeevitch/whales2human/pull/440) | [T-440 Click rate recovery](theories/failed/buzz-rebound.md) | Reuse [S101B](#s101b-buzz-tables) Data Sheet 1 btab and ltab for 199a/b/c, 182a/b and 186a/b. Use Table 2 for field definitions. Predict early rate recovery from prior movement, timing and detected rates. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S148M](#s148m-norwegian-minute-records) for deployment windows, runs and corrected origins via [T-119](theories/failed/buzz-peaks.md) and [T-236](theories/failed/mid-buzz.md). Use [S299R](#s299r-regular-search-trains) to check both travel times after scoring. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1797,6 +1798,28 @@ for instrument design and interpretation, with no data or figures reused.
   Journal of Experimental Biology 219(14), 2103–2109. This provides
   context on magnetometers and acceleration. The pitch-fitted
   projection here is a separate procedure.
+
+## S299R Regular search trains
+
+Saana Isojunno, Alexander von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller (2021), [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science*. The 3S crews collected the data. The authors
+reviewed the sound records and processed movement and position data.
+
+[MaskingIndicators, Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+No separate data license identified. No source rows or positions included.
+
+Reuse the source ID from [#299](https://github.com/DenisSergeevitch/whales2human/pull/299).
+For [T-440](theories/failed/buzz-rebound.md#could-the-cue-have-arrived-in-time)
+match BUZZ rows on sw17_182a/b and sw17_186a/b by ind and sfromtot.
+Use Lat_whale and Lon_whale only to estimate travel time after scoring.
+Credit [@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/440#issuecomment-7899422409)
+for the two timing checks and [#401](https://github.com/DenisSergeevitch/whales2human/pull/401#issuecomment-7896272000)
+for the limits of the estimated positions.
 
 ## Adding credit
 
