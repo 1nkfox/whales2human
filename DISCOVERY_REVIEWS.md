@@ -1972,3 +1972,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 
+2026-12-22 · [#1292](https://github.com/DenisSergeevitch/whales2human/pull/1292) · No discovery changed. Tooling pilot only: adds opt-in per-PR ledger fragment compiler and read-only conflict preflight (`tools/ledger_pilot.py`) addressing [#434](https://github.com/DenisSergeevitch/whales2human/issues/434).

@@ -1,6 +1,6 @@
 # Per-PR ledger fragment pilot and read-only conflict preflight
 
-Addresses [#434](https://github.com/DenisSergeevitch/whales2human/issues/434) · `@lebedevilya` with Antigravity · 2026-12-22
+T-1292 · [#1292](https://github.com/DenisSergeevitch/whales2human/pull/1292) · Addresses [#434](https://github.com/DenisSergeevitch/whales2human/issues/434) · @lebedevilya with Antigravity · 2026-12-22
 
 ## Problem
 
