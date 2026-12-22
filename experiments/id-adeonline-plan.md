@@ -48,3 +48,24 @@ For a separate rejection diagnostic, issue only if the largest TAS
 mean is >=0.80 and the other <=0.20. Show named, wrong and withheld for
 closed and neither cases. No threshold selection. A successful closed
 choice cannot validate a missing-source decision.
+
+## Rollout check after the one-step result
+
+The 91.80% closed score assumes clean prior histories. Freeze both
+site fits and test the next five marks starting at the first qualifying
+query. Fix the two original candidates. Select every such block greedily
+without reusing any mark (the earliest seed must follow the last reserved
+target). Require five marks left in the file. Do not select on future
+outcomes. Include neither cases and every position even if a history
+goes stale. Keep the same comparison features using the current two
+most recent marks per candidate, full observed timestamps up to the
+target, and the same age bounds on all four. An out-of-bounds history
+causes abstention. Score the full model with oracle updates (append the
+actual mark only for a candidate, even after abstention), forced self
+updates and gated self updates (original .80/.20). Also use forced TA.
+For self updates append only issued marks, even mistakes. A forced tie
+abstains. Report hits out of all closed cases, accuracy among issued,
+neither cases assigned, wholly correct blocks, by position and site.
+Also report five closed marks throughout as an explicitly selected
+sensitivity. These are short seeded rollouts with reference detections,
+not autonomous tracking. No model selection or revision to the primary.
