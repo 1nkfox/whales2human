@@ -522,3 +522,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#508](https://github.com/DenisSergeevitch/whales2human/pull/508), resubmitted from [#484](https://github.com/DenisSergeevitch/whales2human/pull/484). No discovery changed. [T-508 Backtracking](theories/failed/backtrack.md) increased forecast error on three of four reused pairs. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#512](https://github.com/DenisSergeevitch/whales2human/pull/512). No discovery changed. [T-512](theories/failed/repeat-emphasis.md) found no gain from predicting more returns after a stretch. The current ending alone lost on later repeats with similar openings.*
+

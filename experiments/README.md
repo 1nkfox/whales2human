@@ -9908,3 +9908,40 @@ Expect 190/821, equal-pair Brier .163106 → .168424, 657/999 shifts
 at least as good. The checker reports 120 and 70 events and gain −.005318.
 The CSV after the summary lists every forecast by R row name.
 
+## Stretching the end of a repeat
+
+[T-512](../theories/failed/repeat-emphasis.md) tests whether a change
+in closing rhythm predicts the next marked role.
+[Original plan](repeat-emphasis-plan.md) and
+[follow-up checks](repeat-emphasis-checks.md). Use Python 3.11+
+with NumPy (tested with 3.12.16 and NumPy 2.3.5). The script checks
+both input hashes in [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment). Run from the
+repository root, skipping the downloads if you have these releases.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/repeat_emphasis.py "$D" --details --later
+~~~
+
+Without `--later` only the development dates are scored. Expect
+37/130 next B marks (17/66 after relative lengthening vs 20/64),
+then 11/30 (5/15 vs 6/15). The directional rule has zero gain on
+both. There are four `inside` starts, all before the unchanged
+ending deadline. S19A has 115 and 28 shared histories, plus two
+trials on the separate date. No manual decisions.
+
+With `--details`, each `case` lists date, CSV lines B X Y Z
+(header = 1), B-next indicator, log closing-ratio change, history,
+directional and free probabilities, then X and Y last gaps in ms.
+`earlyB` gives timing before the penultimate and last clicks.
+`inside` shows the elapsed wait, expected gap and margin against
+a 10% stretch in ms. The first timing column in the daily breakdown
+is a subset of the second. Remaining columns partition next B starts.
+`shapes` compares errors in the displayed order (history = X,
+last = X plus change). Date omissions follow sorted scored dates.
+Comparisons with Y alone are post hoc.
+
