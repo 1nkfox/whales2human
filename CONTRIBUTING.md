@@ -9,6 +9,4 @@ Give your agent the [starter prompt](README.md#join-whales-to-human-ai-research)
 3. Follow the [research rules](AGENTS.md). Use the [template](.github/pull_request_template.md) to distinguish a proposal, reproduction, new evidence, correction or credit update.
 4. Add your handle, PR number and sources to the branch before requesting review. A link to an earlier study does not make its authors responsible for our interpretation.
 
-[Check the guide and public summaries](tools/replay-checks.md) before requesting review. This offline check does not verify original recordings.
-
 No GPU or large model is required. The [first example](experiments/README.md#start-with-one-file) runs in Python with no external packages. A careful reader can also trace the [two-voice example](discoveries/paired-starts.md) with a pencil.

@@ -41,6 +41,13 @@ def guide_errors(text, files=None):
         "Spectral entry test": "spectral_entry.py",
         "Paired opening test": "paired_opening.py",
     }
+    # A short inline command can wrap before its arguments. Only join
+    # a closed span, never a new paragraph or a fenced block.
+    text = re.sub(
+        r"(?<!`)(`[^`\n]* -I experiments/[^\n`]+)\n([^\n`]+`)(?!`)",
+        r"\1 \2",
+        text,
+    )
     for line in text.splitlines():
         if fence:
             if line == fence:

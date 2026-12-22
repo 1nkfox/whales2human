@@ -34,6 +34,14 @@ class TestGuide(unittest.TestCase):
             {"Unfenced or missing command: waveforms.py"},
         )
 
+    def test_wrapped_inline_command(self):
+        text = GUIDE + "Use `python3 -I experiments/waveforms.py\n--details` here."
+        self.assertEqual(guide_errors(text, FILES), set())
+        self.assertIn(
+            "Unfenced or missing command: waveforms.py",
+            guide_errors(text, FILES - {"experiments/waveforms.py"}),
+        )
+
     def test_bare_command_next_to_example(self):
         text = GUIDE + "Try `--details`. python3 -I experiments/waveforms.py"
         self.assertEqual(
