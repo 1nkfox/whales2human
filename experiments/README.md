@@ -21820,3 +21820,77 @@ rivals and checks the historical distances as weighted matrices. The
 initial check assumed 100 ns precision for inter-click gaps. That assertion
 failed before scoring. The check now reads gaps as rational numbers.
 
+## W04 on the 2022-2023 remote sheets
+
+[Plan](w04-remote-plan.md) · [result](../theories/current/fourth-remote.md) · [S62R](../SOURCES.md#s62r-remote-codas).
+Download the 33 Haifa `.xls` sheets from the
+[S62R annotation folder](https://drive.google.com/drive/folders/1NJU28rnhKiCd9mpvk9QwfXN3_TN_geH9)
+into `$D/Remote`. All three scripts check every file against
+[paired-opening.sha256](paired-opening.sha256). Needs xlrd. Tested with
+Python 3.13.14 and xlrd 2.0.2. Row locators such as `CETI23-223:35` are
+0-based xlrd row indices (spreadsheet row = index + 1).
+
+~~~sh
+python3 -I experiments/w04_remote.py "$D/Remote" --cues-only
+python3 -I experiments/w04_remote.py "$D/Remote"
+python3 -I experiments/w04_remote_check.py "$D/Remote"
+python3 -I experiments/w04_remote_posthoc.py "$D/Remote" "$D/S01/DominicaCodas.csv"
+~~~
+
+Expect 1,184 rows, 85 duplicate views, 1,099 kept, 168 eligible openings
+(11 sharp, 157 mild). Sharp 9/11 and mild 4/157 reach seven clicks. Matched
+6/7 vs 0.00 expected on CETI23-203 and CETI23-223, verdict INCONCLUSIVE.
+The floor of 10 cases on 4 keys was known to be out of reach before scoring.
+The recount prints the same counts and verdict. The post hoc script (run after
+the score) lists each sharp row with the rows overlapping it. Without overlap,
+sharp rows reach seven 6/6 and mild rows 4/93. No manual steps.
+
+Added after self-review (post hoc). The recount also prints S1 4/5, S2 2/2
+and S3 6/7, all INCONCLUSIVE, and the overlap counts 6/6, 3/5, 4/93 and 0/64.
+Post hoc sections 5–7 print 7 matched cases with 8 distinct peers in 4
+connected groups. They give click counts of sharp 5×1, 6×1, 7×9 and mild
+4×3, 5×149, 6×1, 7×4. The cutoff sweep runs from 0.25 (2/2 vs 0.83) to 0.40
+(4/13 vs 0.00) and 0.50 (3/28 vs 0.00).
+
+Added after an independent review (post hoc, sections 8–13; sections 1–7
+print the same lines as before). The optional second argument is the pinned
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in `$D/S01`,
+checked against its ledger SHA-256. Without it, section 10 skips that line.
+Section 8 matches peers within dates from
+[T-126](../theories/current/coda-sonar.md) (12 dated files; 190, 213, 213b
+and 222–224 inferred from numbering). It gives 6/7 vs 0.00 on 2 keys with
+the 203 files as their own key, 6/8 vs 0.00 on 1 key with them on 13 March
+and 6/7 vs 0.00 on 2 keys with them on 10 March, all INCONCLUSIVE. It also
+prints the two cross-key duplicate views: 184:2 (10 March) of 131:2
+(undated) and 225:3 of 213:20 (both 13 March).
+Section 9 repeats the sweep with the frozen verdict. Every cutoff is
+INCONCLUSIVE except 0.50, which gives HOLDS with 3/28 vs 0.00 on 5
+recording keys (INCONCLUSIVE with date keys, section 14). It
+also lists the 0.40 peers that turn sharp: 203:100 (0.355), 203:44 (0.382)
+and 203:54 (0.360). Section 10 prints kept rows 3×2, 4×155, 5×663, 6×118,
+7×157, 8×0, 9×3 and 10×1, a 7-click row in 26 of 33 files (the longest in
+23), and S01 405 seven-click vs 275 eight-click codas. Section 11 lists the
+13 eligible sevens with their later gaps. Five sharp sevens are regular and
+four are irregular (later gaps beyond ×2). Section 12 lists the two S2 cases
+(one peer group). Without later gaps under 70 ms it gives 3/4 vs 0.00 on 2
+keys, INCONCLUSIVE. Section 13 prints the base rate 161/942 = 0.171 and
+Wilson bounds, each one-sided 95%: lower 0.548, upper 0.967 (6/7); lower
+0.146, upper 0.535 (4/13); lower 0.044, upper 0.240 (3/28). These are
+illustrations, not a rule.
+
+Added after a second independent review (post hoc, sections 14–17; sections
+1–13 print the same lines as before). Sections 8–17 reuse the scorer's
+functions and have no separate recount in this repository. Section 14 gives
+the 0.40 and 0.50 cutoffs with date keys (203 files as their own key): 4/13
+vs 0.00 and 3/29 vs 0.00 on 4 keys, both INCONCLUSIVE, with every success on
+13 March. With recording keys, 12 of the 28 cases at 0.50 are CETI22-027.
+Section 15 splits the 161/942: sharp 9/11, mild 4/154 and ineligible
+148/777. Eligible mild rows reach seven 3/88 on 13 March and 1/21 in the 203
+files. Section 16 sorts the 85 removed rows: 79 repeat a row of the same
+sheet at the same start, 4 at an offset of 11–13 ms, and 2 repeat a row of
+another recording key. Section 17 finds all 6,221 click times on a 1 ms grid,
+so the recount's integer milliseconds agree by construction. Nine rows that
+otherwise meet the rule have a third gap of exactly 160 ms. The frozen
+"< 160 ms" excludes them, and they would all be mild. Counted, they would give 6/8 vs 0.00 (203:65 becomes a peer
+of 203:43), still INCONCLUSIVE.
+
