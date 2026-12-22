@@ -2700,3 +2700,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
+
+2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.

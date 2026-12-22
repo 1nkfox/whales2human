@@ -40259,3 +40259,5 @@ and for two of the programs `clall.txt` of [S429C](../SOURCES.md#s429c-click-tim
 ```
 
 Expect 222 rests, a share of 0.52 against 0.50, +0.2 min (-0.5 to +0.9). About a minute each. `--plan 200` gives the published power table in about five minutes on eight processes. `checks.py` and `old_dates.py` were chosen after the score.
+
+[T01 · Earlier feeding clicks](../theories/failed/buzz-advance.md) · The five-point adjustment raised error on three of four pairs. See the [replay](../theories/failed/buzz-advance.md#replay).
