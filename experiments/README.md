@@ -3476,6 +3476,53 @@ python3 -IB experiments/test_count_order_release.py
 python3 -IB experiments/count_order_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release284.json"
 ```
 
+## Masked overlap check
+
+[Measurement audit](masked-overlap.md) · [plan](masked-overlap-plan.md)
+· [original masking study](../theories/failed/masked.md). Use the
+original [S05 table](../SOURCES.md#s05-birth-encounter) stored under
+an external directory D. Python 3.11+ standard library only.
+The full sample runs without fitting any model.
+
+```sh
+python3 -I experiments/masked_overlap.py "$D/S05/Haifa_annotations.csv"
+```
+
+Expect 1,419 masks. The original two rules settle 117 positive
+and 280 negative cases without error. A displaced-duration control
+makes 20 mistakes. The count rule from [the review](https://github.com/DenisSergeevitch/whales2human/pull/437#issuecomment-7899224015)
+adds 302 positive cases. Omitting the file argument runs the tiny
+examples only. The hashes labelled `seal` cover the diagnostic
+decisions before checking them against target endpoints.
+
+For the optional clipping sensitivity also supply the
+[S01 dialogue CSV](#start-with-one-file) and [S19A table](../SOURCES.md#s19a-retagged-deployment)
+as for [the original analysis](#missing-coda). These commands use
+no original notebooks, models or third-party code.
+
+```sh
+python3 -I experiments/masked_columns.py "$D/S05/Haifa_annotations.csv" \
+  "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
+```
+
+Expect 326 training masks. Two values in the first five columns
+hit a clipping limit. The same 117, 280 and 302 conclusions survive.
+
+The optional [selection and model check](masked_selection.py)
+uses those same inputs and NumPy 2.4.6. Run from the repository
+root. It prints file totals and independently rebuilds the original
+birth comparison.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/masked_selection.py "$D/S05/Haifa_annotations.csv" \
+    "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
+```
+
+Expect 134 of the 889 original survivors to reach the next start.
+Edit loss falls from 0.346385 to 0.342964 with the richer design.
+Use the hidden call’s order within each file for the displaced
+duration control.
+
 ## Missing coda
 
 [T-114](../theories/failed/masked.md) · @weals-theater with OpenAI Codex · [#114](https://github.com/DenisSergeevitch/whales2human/pull/114) · [Plan](masked-plan.md)

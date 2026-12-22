@@ -453,3 +453,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #436](https://github.com/DenisSergeevitch/whales2human/pull/436). No discovery changed. The [paired swing forecast](theories/failed/paired-swing.md) lost to even odds on both the earlier recordings and the April check. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#437](https://github.com/DenisSergeevitch/whales2human/pull/437). No discovery changed. [The masking check](experiments/masked-overlap.md) constrains offline reconstruction on one birth recording day and leaves the original negative transfer result unchanged.*
+
