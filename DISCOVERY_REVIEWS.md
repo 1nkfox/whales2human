@@ -1057,3 +1057,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#880](https://github.com/DenisSergeevitch/whales2human/pull/880). No discovery changed. [The two longest gaps](theories/failed/peak-runner.md) did not show excess adjacency across both archives after preserving rank preferences.*
 
+*Reviewed 2026-12-21 in [#883](https://github.com/DenisSergeevitch/whales2human/pull/883). No discovery changed. The [early type-specific duration threshold](theories/failed/duration-tail.md) failed against a control for differences in spread. The supplied-label diagnostic remains open.*
+

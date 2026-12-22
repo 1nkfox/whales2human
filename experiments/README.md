@@ -18835,3 +18835,27 @@ on 5,924 Dominica codas. The second script verifies group totals,
 expectations and possible changes by explicit cycles. No manual
 assignments are required.
 
+## Predicting the upper duration tail
+
+[T-883 plan](duration-tail-plan.md) · [Report](../theories/failed/duration-tail.md)
+· [S02](../SOURCES.md#s02-pacific-codas) · [S01](../SOURCES.md#s01-dominica-dialogues)
+
+Set P to the [Pacific V2 CSV](https://osf.io/download/9hwmj/?version=2),
+C to [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
+and D to an existing private directory. Use Python 3.10+ with NumPy,
+tested on Python 3.14.6 with NumPy 2.5.5. Both scripts check hashes.
+
+```sh
+python3 -IB experiments/duration_tail.py "$P" "$C" --details "$D/forecasts.tsv"
+python3 -IB experiments/duration_tail_check.py "$P" "$C" "$D/forecasts.tsv"
+```
+
+Use a new file outside the checkout. The TSV contains CSV line,
+assigned and estimated types, log duration and six thresholds.
+On 6,676 Pacific and 6,105 Dominica calls expect scaled minus
+type loss of +0.003235900 and +0.001837053 with supplied labels,
+−0.000011519 and −0.004298665 from click three. The second script
+uses decimal sums and inclusive order statistics. Comparisons within
+1e-12 log seconds count as ties, which leaves strict exceedance counts
+unchanged here. No manual assignments are needed.
+
