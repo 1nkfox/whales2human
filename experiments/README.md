@@ -4460,6 +4460,7 @@ header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
 ## Partner call and fluke strokes
 ## W03 voice check
+## Reply direction
 
 [Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b` and `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256). Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
 
@@ -4482,6 +4483,52 @@ The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.fla
 ```
 
 Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
+
+[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+
+```sh
+python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect, on 10 dates:
+
+- **W (the wearer replies):** turns 144 against 291.8, O/E 0.493; overlaps O/E 1.706.
+- **N (another whale replies):** turns 144 against 287.3, O/E 0.501.
+- **Δ:** −0.016, date bootstrap −0.162 to +0.328.
+
+Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
+
+## Reply direction on 2018 tags
+
+```sh
+.venv/bin/python -I experiments/reply_direction_2018.py "$D/S04"
+```
+
+Uses the 27 [S04](../SOURCES.md#s04-may-recordings) worksheets above, checked against [inputs.sha256](inputs.sha256), and `xlrd==2.0.2`. Expect:
+
+- 243 sw140b rows with blank `Focal`, dropped;
+- **W 0.629 [0.350–0.889]**;
+- **N 0.783 [0.619–1.054]**;
+- verdict *INCONCLUSIVE*;
+- the no-voice-check run: *REPLICATES*.
+
+The second implementation, written from the [plan](reply-direction-2018-plan.md), gave 0.638 and 0.810 because it uses its own random stream.
+
+## Near-coincident codas
+
+```sh
+python3 -I experiments/near_overlap.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect:
+
+- 440 near codas, 38.0 % same voice;
+- 1,866 far codas, 32.8 %;
+- Fisher p 0.02323;
+- 0 gap copies;
+- verdict *INCONCLUSIVE*.
+
+[Plan](near-overlap-plan.md).
 
 ## T-345 S58B vowel depth and S82R URN audit
 
