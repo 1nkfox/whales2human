@@ -251,6 +251,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-1392 · Rival days and false names](id-veto.md)
+
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
