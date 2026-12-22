@@ -7,10 +7,9 @@ T-1004 · [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004)
 · [Replay](../../experiments/README.md#excluding-wearers-and-units)
 · [Check](../../experiments/role_holdout_check.py)
 
-**The small gain for predicting a longer wait disappears under
-a social unit exclusion.** A median threshold helps even under
-that exclusion, but only four dates vary in both cue and answer.
-All seven questions lack independent confirmation.
+**Delay loses to the training median on average in both panels with social units held out.** Its gain over timing history is −.0019 on all 181 trials and +.0104 on the 170 with agreement across three tables. The first estimate changes sign when single dates are omitted (−.0081 to +.0049). The second stays positive (+.0030 to +.0196).
+
+Delay fails the planned test of local advantage. The separate Median threshold is inconclusive because only four of five required dates vary in both cue and outcome. All seven questions lack independent confirmation.
 
 ## Which dates could be new?
 
