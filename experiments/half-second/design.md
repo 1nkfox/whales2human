@@ -31,11 +31,17 @@
 
 The primary result beat 837/999 rotations. Keep that failure of the
 95% guard and all original scores. The detailed table also shows that
-113/146 early cues and 42/110 late cues came at the first tick. Only
-3/155 first ticks had a return. A whole-recording shift can break this
+113/146 early cues and 43/110 late cues came at the first tick. Only
+3/156 first ticks had a return. A whole-recording shift can break this
 relation to B's elapsed time. As a *post hoc* diagnostic, count records
 with both labels, then count cells with both labels and both outcomes
 when requiring the **same REC and k**. Compute the mean gain over all
 reassignments preserving each such cell's late count, leaving pure
 cells fixed and using the saved forecasts. Report how much of the
 original gain survives in expectation. No new forecast or threshold.
+
+**Count correction after [review](https://github.com/DenisSergeevitch/whales2human/pull/1028#pullrequestreview-6453533511), 22 December 2026.**
+The first tick had 1/113 starts after early cues and 2/43 after late cues.
+Later ticks had 11/33 and 30/67. This corrects the descriptive counts
+42/110, 3/155 and 30/68 to 43/110, 3/156 and 30/67 respectively.
+All 256 decisions, forecasts, controls and the verdict are unchanged.

@@ -120,8 +120,8 @@ unequal histories can make assignments nonexchangeable.
 
 **Post hoc diagnostic** [specified after both scores](https://github.com/artkruglov/whales2human/commit/58169b94319939990735154e0037074643242f3d).
 The first decision accounted for **113/146** of all early cues but
-only **42/110** of late ones. Just 3 of those 155 decisions saw a start.
-At later decisions the fractions were 11/33 early versus 30/68 late.
+only **43/110** of late ones. Just 3 of those 156 decisions saw a start.
+At later decisions the fractions were 11/33 early versus 30/67 late.
 A rotation can change how often each half falls at the first decision.
 
 Keep each Tag × REC key **and k** fixed. Within each group, let q be the
