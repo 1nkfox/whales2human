@@ -1,8 +1,8 @@
-# T-NNNN · Do clans keep their calls easy to tell apart?
+# T-1685 · Do clans keep their calls easy to tell apart?
 
 **No, the other way round: the calls of one clan resemble each other more than chance.** The vowels of a language spread out so that listeners do not mix them up. Call types of Pacific sperm whale clans do not. Among calls with the same number of clicks, the nearest look-alike of a type inside its own clan is 12% closer than it would be if clans had picked their types at random (0.88 of chance, 0.85 to 0.92, p = .0002). A clan has a way of clicking, an accent, and not a set of signals chosen to stand apart.
 
-2026-12-22 · exploratory, one ocean · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/contrast/plan.md) frozen in [7f06eb2](https://github.com/boris-timofeenko/whales2human/commit/7f06eb23fa6efc3d1eadda7fd0e124be09fc5b25) before any distance between types of one clan was compared with chance · [Output](../../experiments/contrast/results/)
+2026-12-22 · exploratory, one ocean · @boris-timofeenko · [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) · [Plan](../../experiments/contrast/plan.md) frozen in [7f06eb2](https://github.com/boris-timofeenko/whales2human/commit/7f06eb23fa6efc3d1eadda7fd0e124be09fc5b25) before any distance between types of one clan was compared with chance · [Output](../../experiments/contrast/results/)
 
 ## Why ask
 
