@@ -625,3 +625,4 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1226 · Weighting recent feeding buzzes](buzz-weights.md) | Only 6/81 clock settings saved .001 over count. Retuning the five weights could not secure that gain across settings. | Test the two-minute gap on new nearby pairs. Actual timing lost to within-dive rotations on 241. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
+| [T02 · First-gap change magnitude](gap-size.md) | 42.53 vs 40.46 ms on seven dates | Test localized pairs and verified arrivals. |
