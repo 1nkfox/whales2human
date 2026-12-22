@@ -3457,6 +3457,34 @@ cosine, raw and filtered correlations. With --plant only, expect
 150/150 recovered and 19 scored cases in the first minute. No manual
 assignments. No measurements from injected signals enter the field test.
 
+## Sparring pace
+
+[T-614](../theories/failed/sparring-pull.md) · [Plan and later checks](sparring-pull-plan.md)
+· [S130](../SOURCES.md#s130-mauritius-sparring). Run from the repository
+root with Python 3.14 (tested on 3.14.6). Use an external directory.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_pull.py "$D/paper.pdf" --rows
+```
+
+The [T-137 reader](sparring_tempo.py) checks the PDF digest and stem
+counts. No manual scoring. Each case lists scene, recipient, one-based
+recipient and partner endpoints within color, own and partner mean gaps,
+target, quarter-step forecast and both absolute errors in ms. Omit
+`--rows` for summaries. On the plotted columns expect 117 + 35 primary forecasts, equal-scene
+MAE 19.646025 → 27.525481 ms, 5,162 of 383,496 shifts as good or better.
+Scenes 4 and 9 give 61 + 64 forecasts, 40.300772 → 41.119810 ms.
+Radius 0 optimizes the weight on plotted spans. Radius 2 relaxes each
+difference of spans by two columns. The separate shared quarter upper
+bound in scene 8 is −2.063596 ms. It applies to the saving against the
+recipient's pace. The [timestamp review](../theories/failed/sparring-pull.md#what-the-timestamp-review-changed)
+leaves the 95% rotation comparison unresolved.
+
 ## Sparring level
 
 [T-195](../theories/failed/sparring-level.md) · [Plan](sparring-level-plan.md) ·
@@ -31491,33 +31519,63 @@ Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
 tail .180. The independent checker should exit successfully with 41
 older and 39 recent earlier peaks, then the same primary scores.
 
-## Sparring pace
+## Side by side
 
-[T-614](../theories/failed/sparring-pull.md) · [Plan and later checks](sparring-pull-plan.md)
-· [S130](../SOURCES.md#s130-mauritius-sparring). Run from the repository
-root with Python 3.14 (tested on 3.14.6). Use an external directory.
+[Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
+
+**The scored run, from this repository alone.** The text holds the click times and directions of every track that the scorer follows. With `D` an absolute path outside the repository:
 
 ```sh
-D=$(mktemp -d)
-curl -fLsS https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
-python3.14 -m venv "$D/env"
-P="$D/env/bin/python"
-"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
-"$P" -I experiments/sparring_pull.py "$D/paper.pdf" --rows
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+"$D/env/bin/python" -I experiments/beat_pace.py --test
+"$D/env/bin/python" -I experiments/beat_trains.py
+"$D/env/bin/python" -I experiments/beat_trains.py --moves 999 --procs 8
 ```
 
-The [T-137 reader](sparring_tempo.py) checks the PDF digest and stem
-counts. No manual scoring. Each case lists scene, recipient, one-based
-recipient and partner endpoints within color, own and partner mean gaps,
-target, quarter-step forecast and both absolute errors in ms. Omit
-`--rows` for summaries. On the plotted columns expect 117 + 35 primary forecasts, equal-scene
-MAE 19.646025 → 27.525481 ms, 5,162 of 383,496 shifts as good or better.
-Scenes 4 and 9 give 61 + 64 forecasts, 40.300772 → 41.119810 ms.
-Radius 0 optimizes the weight on plotted spans. Radius 2 relaxes each
-difference of spans by two columns. The separate shared quarter upper
-bound in scene 8 is −2.063596 ms. It applies to the saving against the
-recipient's pace. The [timestamp review](../theories/failed/sparring-pull.md#what-the-timestamp-review-changed)
-leaves the 95% rotation comparison unresolved.
+The first run of `beat_trains.py` takes a minute and prints the three pooled values. The second repeats the comparison with 999 moves, about eight minutes with eight processes.
+
+**From the click tables.** These hold all clicks, before the tracker: 3 MB for the four encounters ([hashes](beat-pace.sha256)) and 14 MB for the control ([hashes](beat-pace-mix.sha256)). We made them from NOAA's audio ([S08](../SOURCES.md#s08-hawaiian-array)).
+
+```sh
+(
+set -euo pipefail
+mkdir -p "$D/S08K/mix"
+cat experiments/beat-pace.sha256 experiments/beat-pace-mix.sha256 > "$D/S08K/all.sha256"
+R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
+while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < "$D/S08K/all.sha256"
+(cd "$D/S08K" && shasum -a 256 -c --quiet all.sha256)
+P="$D/env/bin/python"
+"$P" -I experiments/beat_pace.py "$D" --procs 8
+"$P" -I experiments/beat_pace_check.py "$D" --moves 999 --procs 4
+"$P" -I experiments/beat_pace_check.py "$D" --moves 999 --procs 4 --strict-ends
+"$P" -I experiments/beat_pace_posthoc.py "$D" --moves 499 --procs 8
+"$P" -I experiments/beat_pace_posthoc.py "$D" --control --moves 499 --procs 8
+"$P" -I experiments/beat_pace_posthoc.py "$D" --limit --procs 8
+)
+```
+
+Tested with Python 3.13.3 on macOS and 3.13.18 on Linux ([text run, post hoc checks and control](https://github.com/lemonleks/whales2human/actions/runs/51030452504)). The processes need `fork` (Linux or macOS). With 11 processes the scored run takes 8 minutes and the largest push left about 20. On the four cores of GitHub's machine the other three took 19 to 32 minutes each. `--moves 99` is enough for a first look.
+
+**From NOAA's audio.** To check the tables, which needs the `flac` command, rebuild the first minutes of an encounter with the [detector](array_codas.py) of [Groups kilometres apart](#groups-kilometres-apart) (under 200 MB per minute):
+
+```sh
+mkdir -p "$D/t1090" "$D/S08C"
+git show 87f14241:experiments/array_codas.py > "$D/t1090/array_codas.py"
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --only 2017-07-16 --minutes 3 --fetch
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --only 2017-07-16 --minutes 3
+```
+
+Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB for all four encounters).
+
+**Expected output.**
+- **Gate.** 705, 837 and 2,020 tracks; 560, 523 and 1,167 whale-minutes; at most 11, 10 and 16 whales at once.
+- **Scored run.** Beat +9.1166 against +4.2527 (2.0639), p 0.0100. Follow +0.0153 against +0.0008 (0.0108), p 0.1850. Converge −0.0026 against +0.0063 (0.0060), p 0.1500. "READING, beat: found", "READING, follow: too small to forecast", "READING, converge: too small to forecast".
+- **Recount.** Beat p 0.008, the same three readings. With `--strict-ends` beat p 0.083 and follow p 0.031, "undetermined".
+- **Control.** With at most 10% foreign clicks beat z -0.73, p 0.7580, follow z +2.45, p 0.0220. With at most 30% beat p 0.7100, follow p 0.1420. Each half alone: follow -0.0037.
+- **Post hoc.** Without the largest pair-minute p 0.0140. Excess at matched differences of pace +5.37 (2.13), p 0.0060.
+- **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
+- **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
 ## Fourth click outside the launch comparison
 
