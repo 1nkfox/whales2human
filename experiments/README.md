@@ -32296,3 +32296,22 @@ also print a scouting reading that screens only the latest opening: 850
 forecasts, G −0.73105% by default and −0.75071% with `--half 25`. Every
 reading fails. Each run takes under a minute. There are
 no manual steps.
+
+## Extra mark
+
+Download [S02 v2](../SOURCES.md#s02-pacific-codas) outside the checkout.
+Use Python 3.11+ and set D to that directory. No manual decisions.
+
+```sh
+python3 -I experiments/extra_mark.py "$D/pacific_coda_data.csv" > "$D/extra-mark.json"
+```
+
+[Plan](extra-mark-plan.md) · [Result](../theories/failed/extra-mark.md).
+Expect REFUTED, overall smooth 0.9187806911 versus keep 0.99 across
+177 dates. The script verifies the input hash. Keep the JSON local.
+Daily actions use CSV line numbers with the header at line 1. Each pair
+of digits gives smoothing then shortest-pair action (0 keep, 1–4 erase
+marks 2–5). For fives read in gap order, then thirds, half, two thirds.
+H is exact repair given insertion, E any edit given insertion, F any
+edit on controls. Intervals give lower limit, mean difference and upper
+limit. Omit keys identify the excluded date or clan.
