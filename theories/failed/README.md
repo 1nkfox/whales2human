@@ -6,7 +6,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-1656 · A whale rests less while its companion hunts below](shorter-rest.md) | T-1326's −1.2 min became +0.2 min (−0.5 to +0.9) on 222 rests of four new whales, p .58. | Time rests from depth, not from click lists. There was no sound here, and up to half a minute stays possible. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1542 · Choosing between recent paces](pace-bracket.md) | 46.11 ms error versus 35.98 repeating the latest gap. | Anonymous openings on 14 dates. |
@@ -15,6 +14,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1443 · The type a wearer just heard](wearer-heard-type.md) | Holding out whole wearer-date groups, adding the heard type to the wearer's own last type lost 0.0286 bits on 155 opportunities (shuffle p .62). | Test many more opportunities on new encounters; this one reliably detects only a copy rate near 30% or more. |
 | [T03 · W04 with a missing first click](w04-first-mark.md) | Left deletion creates two sharp seven-click hits in S02. Neither qualifies for a mild peer under intact or left-deleted readings. | Repeat marking of W04 starts blind on continuous audio. |
 | [T-1492 · A whale that feeds more stays down longer](feed-and-stay.md) | +0.24 min per own buzz, p .085, on 185 hunts. +0.03 with depth and first buzz held. | 1.5 min per usual spread would show in 92% of worlds. Use marked catches. |
+| [T-1656 · A whale rests less while its companion hunts below](shorter-rest.md) | T-1326's −1.2 min became +0.2 min (−0.5 to +0.9) on 222 rests of four new whales, p .58. | Time rests from depth, not from click lists. There was no sound here, and up to half a minute stays possible. |
 | [T-1502 · Leaving or hearing?](leaving-or-hearing.md) | A listed coda in the first two minutes under water in 15 of 38 dives, in the last two in 11 (9 to 5, p = .42). | Listed codas are not shown to belong to leaving the surface. Compare moments when the tag can hear. |
 | [T-1409 · Calls differ at the weekend](weekend.md) | −4.7% clicks off Dominica (p .019), but +1.2% on 57 new dates and −4.6% in the open Pacific. | Compare the effect with the control's effect, not their p values. |
 | [T-1434 · Ending together](end-together.md) | Dives that companions began together were not shown to end together: 4.9 min apart, 6.0 by chance, p = .22, 12 pairs. | A weak pull stays possible. Test dives begun within five minutes on new pairs. |
