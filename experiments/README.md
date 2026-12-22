@@ -18249,6 +18249,43 @@ busy shared machine). The independent checker, written from the plan alone, prin
 the same counts, coefficients, gains, jackknife, placebo and shuffle values (same seed
 and draw order) and 457 flagged rows in both versions. No manual steps.
 
+## Turning between endpoints
+
+[T-1307 result](../theories/failed/turn-excess.md) · [Plan](turn-excess/plan.md)
+· [Decision record](turn-excess/decisions.md) · [Related source comparison](#incoming-calls-and-rotation)
+
+From the repository root use Python 3.11 with curl and a fresh external
+directory. The verified [T-688 downloader](incoming/fetch.py) reuses
+[Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) at
+`aab40e2` as `retag.csv` and 12 [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture)
+v2 [pinned MAT files](translator/sensors.sha256). About 520 MiB.
+It also checks existing copies. No manual annotations or training files.
+
+```sh
+D="$(mktemp -d)"
+python3 -m pip install numpy==1.26.4 scipy==1.16.2
+python3 -I experiments/incoming/fetch.py "$D"
+python3 -I experiments/turn-excess/score.py "$D" --rows "$D/early.csv"
+python3 -I experiments/turn-excess/score.py "$D" --later --rows "$D/later.csv"
+python3 -I experiments/turn-excess/check.py "$D" "$D/early.csv" "$D/later.csv"
+```
+
+Expect date-mean squared errors for history and history plus spacing
+of .692645609 and .693878803 on 575 development cases (805/999 rotations
+at least as good), then .552246457 and .551933015 on 131 later cases.
+The scorer prints exclusions, date omissions, timing and sensor checks.
+Use new output names on reruns. In each external CSV, `row` counts the
+S19A header as 1. `observed`, `history`, `source` (with imbalance) and
+`repeat` use ln(1 + excess angle in degrees). Apply expm1 for degrees.
+Negative `saved` identifies every case where the extra input cost error.
+
+The [check](turn-excess/check.py) rebuilds selection from the original
+files, uses arccos instead of atan2 and solves augmented least squares.
+It checks all columns to 1e−6, rejecting missing or duplicate cases.
+Finally it reuses the [T-688 link audit](incoming/audit.py) with T-244
+offsets. Expect 4, 1 and 32 links on 119b, 078a and 090b, zero shifted
+links. This checks arithmetic and source support on the same observations.
+
 ## Incoming calls and rotation
 
 [T-688 result](../theories/failed/incoming-rotation.md) ·

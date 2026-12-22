@@ -15,3 +15,21 @@ imbalance scored .693878803 (−.17804% saved vs +1% required). Slope
 Dropping 061b changed the sign. The reconstruction agreed on all
 575 cases within 1.3e−11. Retire the forecast. Keep code and thresholds
 fixed to measure the planned later comparison anyway. No tuning.
+
+**Later panel.** The [development record](https://github.com/SeiOkami/whales2human/commit/70484735bc094a3577bba759a03cf38928bec0f6)
+preceded this evaluation. All five dates qualified, 131 forecasts.
+H scored .552246457 and the expanded model .551933015 (+.05676%).
+Only two dates improved. Removing 134a left a loss. The reconstruction
+agreed within 2.5e−12. No score or threshold replaced the primary test.
+The 37 two-tag links were all in development. Error rose on each linked
+date. [Full counts and limitations](../../theories/failed/turn-excess.md).
+
+**After both scores.** Added reporting of issue ranges and two checks
+to the scorer. Replacing later arrivals by a decoy just after issue and
+truncating activity lists changed no competition flags or activity inputs
+for the 1,872 incoming rows. The independent reconstruction also stops
+at issue when checking other trains. Retrospective labels remain fixed.
+Of 37 disputed wearer rows on 119b and eight on 090b, only the latter
+tag contributed a disputed start to a scored history (forecast line
+2515). Omitting that forecast and refitting gave −.21361% early and
++.04064% later. These checks did not change the rule or primary forecasts.

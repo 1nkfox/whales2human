@@ -183,6 +183,43 @@ def score(cases, later, *, primary=False, rows=None):
     print(f"rotations at least as good {tail}/999, add-one {(1+tail)/1000:.3f}")
 
 
+def audit_history(root, cases):
+    """After both panels: check source conflicts and replay without future marks."""
+    calls, _, disputed = base["calls_by_tag"](root, DEV + LATER)
+    affected = set()
+    for tag in DEV + LATER:
+        seq = calls[tag]
+        starts = [sorted(c.t for c in seq if c.other == role) for role in (False, True)]
+        marks = sorted((u, c.row) for c in seq
+                       for u in accumulate(filter(bool, c.gaps), initial=c.t))
+        issued = [a.call for a in cases if a.call.tag == tag]
+        print(tag, "scored excerpts", len({c.rec for c in issued}),
+              "issue seconds", min(int(c.t+1) for c in issued), max(int(c.t+1) for c in issued),
+              "disputed wearer labels", sum(c.row in disputed for c in seq))
+        for c in seq:
+            if not c.other:
+                continue
+            t, q = c.t, c.t+1
+            # Replace every later arrival by one decoy just past issue.
+            def blocked(stream):
+                lo = bisect_left(stream, (t-TENTH, 0))
+                hi = bisect_right(stream, (q, float("inf")))
+                return any(j != c.row for _, j in stream[lo:hi])
+
+            cut = bisect_right(marks, (q, float("inf")))
+            masked = marks[:cut] + [(q+Decimal(".0001"), -1)]
+            past = [times[:bisect_right(times, q)] for times in starts]
+            if blocked(marks) != blocked(masked) or base["past"](starts, t) != base["past"](past, t):
+                raise ValueError(f"Later marks changed history on line {c.row}")
+        for c in issued:
+            if any(p.row in disputed and c.t-10 <= p.t < c.t for p in seq):
+                affected.add(c.row)
+    print("no future-mark changes, histories touching disputed credits", sorted(affected))
+    clean = [a for a in cases if a.call.row not in affected]
+    for panel in (False, True):
+        score(clean, panel)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -203,6 +240,8 @@ def main():
                                        for a, b in zip(cases, shifted)
                                        if a.call.row == b.call.row))
         score(shifted, args.later)
+    if args.later:
+        audit_history(args.data, cases)
 
 
 if __name__ == "__main__":
