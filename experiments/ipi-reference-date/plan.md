@@ -118,3 +118,10 @@ Replay from root with one thread and Python's standard library:
 `python -I experiments/ipi-reference-date/score.py PATH_TO_RETAGGED_CSV`.
 Independently reconstruct at least the decisive matched counts,
 threshold rates or support failure and their omission results.
+
+## 2026-12-22 · Metadata count correction after replay
+
+The pinned file has 23 distinct tags across the stated 14 dates,
+instead of 24. Both counts refer to the full tag inventory, before
+qualification. The scope, eligibility and scoring stay as frozen.
+See the [result](../../theories/current/ipi-reference-date.md).

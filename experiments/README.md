@@ -39392,3 +39392,16 @@ Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
 
+## Pulse spacing against same-date reference tags
+
+[T02 result](../theories/current/ipi-reference-date.md) · [Plan](ipi-reference-date/plan.md).
+Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV and Python 3.9+.
+
+```sh
+python -I experiments/ipi-reference-date/score.py PATH_TO_RETAGGED_CSV
+```
+
+Expect 11 matched triples, 149 unmatched controls and 11 comparable
+calibration triples. The weighted scores are 1.000000, 0.960621,
+1.000000 and 1.000000 for matched rank, unmatched rank, date-only
+verification and date-plus-name verification. No manual selection.
