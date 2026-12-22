@@ -450,7 +450,7 @@ def timing(bank):
     from itertools import product
     for tags in (DEV,LATE):
         a,b = [sample(bank,tags,rule) for rule in ('original',('old',4))]
-        for r in set(a)^set(b):
+        for r in sorted(set(a)^set(b),key=lambda v:v.v.line):
             print('second outside minus end',r.v.line,(r.f.start+r.f.gaps[0]-r.v.end)/SEC)
         for ms in (0,10,50):
             for full in (False,True):
@@ -467,6 +467,112 @@ def timing(bank):
                 pairs.append((x,y))
         print('views',tags[0],len(pairs),sum(x*y<0 for x,y in pairs),
               sum(x*y<0 and abs(x-y)>=.1 for x,y in pairs))
+
+
+def donor_scores(train,test,exclude=None):
+    """Absolute and squared loss for a fixed 7% update and seven rivals."""
+    out = []
+    pool = defaultdict(list)
+    for r in train:
+        pool[r.u.kind].append((r.tag,r.p.line,r.p.d/SEC))
+    cache = {}
+    for r in test:
+        a = r.u.d/SEC
+        b = r.v.d/SEC
+        key = r.tag,r.u.kind
+        if key not in cache:
+            rows = [(t,i,x) for t,i,x in pool[r.u.kind] if t!=r.tag and
+                    (exclude is None or exclude[r.tag[:3]].isdisjoint(exclude[t[:3]]))]
+            if rows:
+                targets = np.array([x for t,i,x in rows])
+                dates = Counter(t for t,i,x in rows)
+                freq = Counter(i for t,i,x in rows)
+                weights = np.array([[1/len(rows) for _ in rows],
+                                     [1/(len(freq)*freq[i]) for t,i,x in rows],
+                                     [1/(len(dates)*dates[t]) for t,i,x in rows]])
+                assert np.allclose(weights.sum(axis=1),1)
+                cache[key] = targets,weights,np.median(targets),targets.mean()
+            else:
+                cache[key] = None
+        donors = cache[key]
+        if donors:
+            targets,weights,mid,avg = donors
+        else:
+            targets,weights,mid,avg = np.array([a]),np.ones((3,1)),a,a
+        own = r.prior[-1].d/SEC if r.prior else mid
+        errors = abs(b-a-.07*(np.array([a,r.p.d/SEC,mid,avg,own])-a))
+        rand = abs(b-a-.07*(targets-a))
+        result = np.stack([np.r_[errors**power,weights@(rand**power)] for power in (2,1)])
+        out.append((r,result,donors is not None))
+    return out
+
+
+def evaluate_donors(rows,role='all',repeat=False):
+    by = defaultdict(list)
+    eligible = 0
+    for r,loss,support in rows:
+        if repeat and r.u.kind!=r.v.kind:
+            continue
+        if role=='wearer' and r.v.role!='1':
+            continue
+        if role=='common' and r.u.kind!='1+1+3':
+            continue
+        by[r.tag].append(loss)
+        eligible += support
+    if len(by)<2:
+        return None
+    each = np.array([np.mean(group,axis=0) for group in by.values()])
+    avg = each.mean(axis=0)
+    leave = (each.sum(axis=0)-each)/(len(each)-1)
+    gain = 1-avg[:,1:2]/avg
+    margin = (leave[:,:,6]-leave[:,:,1]).min(axis=0)
+    passes = (len(by)>=5 and min(gain[:,0])>=.01 and min(gain[:,2])>0 and
+              min(gain[:,6])>0 and min(margin)>0)
+    return sum(map(len,by.values())),eligible,len(by),avg,gain,margin,bool(passes)
+
+
+def donors(root,bank):
+    from itertools import product
+    ids = defaultdict(set)
+    for r in read(root/'S19A/retagged.csv',S19):
+        if r['Focal']=='1.0' and r['IDN']!='9999':
+            ids[r['Tag'][2:5]].add(r['IDN'])
+    for alt in (False,True):
+        primary = lambda tags: [OTHER.get(t,t) if alt else t for t in tags]
+        train = sample(bank,primary(DEV),'start')
+        for shared in (False,True):
+            for side,tags in enumerate((DEV,LATE)):
+                test = sample(bank,primary(tags),'start')
+                observed = donor_scores(train,test,ids if shared else None)
+                for role in ('all','wearer','common'):
+                    for repeat in (False,True):
+                        res = evaluate_donors(observed,role,repeat)
+                        if res is None:
+                            print('unsupported',alt,shared,side,role,repeat)
+                            continue
+                        n,eligible,d,avg,gain,margin,passed = res
+                        print('donor',int(alt),int(shared),side,role,int(repeat),n,eligible,d,passed,
+                              'relative',gain[:,[0,2,6]].round(6).tolist(),'leave',margin.round(8).tolist())
+                        print('absolute losses',avg.round(9).tolist())
+    # Every pairing of one tag per date in training and evaluation. These reuse encounters.
+    def views(tags):
+        return list(product(*[(t,OTHER[t]) if t in OTHER else (t,) for t in tags]))
+    results = defaultdict(list)
+    for roster in views(DEV):
+        train = sample(bank,roster,'start')
+        both = [donor_scores(train,train),donor_scores(train,sample(bank,LATE+[
+            OTHER[t] for t in LATE if t in OTHER],'start'))]
+        for side,sets in enumerate(([roster],views(LATE))):
+            for choice in sets:
+                data = [u for u in both[side] if u[0].tag in choice]
+                for repeat in (False,True):
+                    res = evaluate_donors(data,repeat=repeat)
+                    assert res is not None
+                    _,_,_,_,gain,margin,passed = res
+                    results[side,repeat].append([passed,min(gain[:,0])>=.01,
+                                                min(gain[:,2])>0,min(gain[:,6])>0,min(margin)>0])
+    for key,vals in results.items():
+        print('all panel views',key,len(vals),np.sum(vals,axis=0).tolist())
 
 
 def main(root):
@@ -486,6 +592,7 @@ def main(root):
     selections(bank)
     challenge(root,bank)
     timing(bank)
+    donors(root,bank)
     challenge_loss(bank,DEV,LATE)
     challenge_loss(bank,*[[OTHER.get(t,t) for t in tags] for tags in (DEV,LATE)])
 
