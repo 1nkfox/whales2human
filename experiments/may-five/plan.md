@@ -111,3 +111,24 @@ Any positive direction remains exploratory and inconclusive.
 Replay with Python 3.11+, xlrd, NumPy and soundfile via
 `python3 -I experiments/may-five/audit.py D/S04`. Report exclusions,
 clip locators, date totals, timing limits and comparison counts.
+
+## 2026-12-23 · After the support audit, still no return lookup
+
+At `76a992392` no primary clip issued both classes. Twenty C/O inversions
+among all 140b clip 25 five-click A marks vanished. Count distinct rows
+on both sides and list every ordinary mark there with its strongest
+remaining eligibility gate. Check whether a **different issue set**
+could rescue this comparison, as the fixed-row margins alone cannot.
+
+Use the same ±1 ms as the peak window for an adversarial timing check,
+not a measured clock bound. Keep roles and counts fixed. Enumerate
+backwards from each A five. Permit each timing comparison to move
+independently in its favorable direction by 2 ms (one error per
+arrival), even at a clip edge. A competing A blocks only if necessarily
+in the P window and necessarily ending no later. A competing start
+blocks only if necessarily inside the closed exclusion interval.
+Ignore attribution masks. This gives an upper bound on possible
+issues. Permit either class within 10 ms of zero margin in the linear
+expression above. Also report the zero-error reconstruction and check
+the audio counts with a separate scalar implementation. Count pairs
+and brackets before linking any outcomes. No rescue by shifting a mark.
