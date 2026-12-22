@@ -13,6 +13,11 @@ Some may be unlisted calls, as illustrated by
 A [post hoc repeated-delay check](id-clutter-echo.md) raised precision
 to 31.59%. Short gaps alone reached 31.84% at the same rejection count.
 
+A [review follow-up with stricter detection](id-clutter-strict.md)
+retrained the event filter on 24× noise, 10 ms detections. Hits fell
+to 98/378. Exact F1 decreased after every recording group omission.
+Fewer interruptions did not compensate for additional missed marks.
+
 ## Offline search and split
 
 Reuse Project CETI, DSWP and University of Haifa annotations and recordings
