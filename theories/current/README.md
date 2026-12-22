@@ -241,5 +241,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
 | [T-709 · Seconds of low vertical change](still-time.md) | Adding the gap gave .903 s error versus .703 for persistence. Test new paired recordings against persistence. |
 | [T-726 · Can arrival times exclude both wearers?](third-path.md) | Inconclusive. Before scoring, require independently timed references that force travel time above the error allowance. |
+| [T-745 · Masked spectral label](bridgesound.md) | Test new dates with click labels assigned independently of the rest of the call. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
