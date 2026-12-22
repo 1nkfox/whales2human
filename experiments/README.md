@@ -24871,6 +24871,39 @@ python3 -IB experiments/coda_815.py "$BOOK" --dates
 python3 -IB experiments/coda_815_check.py "$BOOK"
 ```
 
+## Coda 816
+
+[Roles at the edges of recorded excerpts](../theories/failed/coda-816.md) · [Plan](https://github.com/weals-theater/whales2human/blob/151af0046d6e371b65e490b1865f7bbb814c1e3c/experiments/voicepivot-plan.md)
+
+Python 3.11+. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+dswp-2014-2016-retagged-maor-2025.csv at aab40e2.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_816.py "$RETAG"
+python3 -IB experiments/coda_816_check.py "$RETAG"
+```
+
+Expect 50 then 32 excerpts, with endpoint match rates .3408163 and
+.3773810. Compare the 16 means rows giving panel, period, test
+number, scored observations, excerpts, dates and scores in report
+order. The strict panel removes excerpts with cross-role marks
+within 2 ms. The first script reports H3 gains as ratios minus
+one. Add --dates to it for daily scores.
+
+**22 December 2026 amendment.** The same two scripts also give eight additional
+means rows. Screen 5 compares opener matches at last and penultimate
+start. Screen 6 gives the final extension, zero and the revised
+earlier-only extension. Expect 39 and 21 main excerpts in screen 6
+with extensions of 8.6102523 and 10.2622805 ms.
+
+```sh
+python3 -IB experiments/coda_816.py "$RETAG" --dates
+python3 -IB experiments/coda_816_check.py "$RETAG"
+```
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
