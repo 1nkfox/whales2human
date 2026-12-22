@@ -6142,6 +6142,92 @@ Expect, on 10 dates:
 
 Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
 
+## T-417 Quiet-wearer recruitment
+
+[Plan](quiet-recruit-plan.md) · [Post-hoc amendment](quiet-recruit-posthoc.md) · [Results](../theories/current/quiet-recruit.md)
+
+Set `D` as in [Start with one file](#start-with-one-file). Place
+[S19A](../SOURCES.md#s19a-retagged-deployment)
+`dswp-2014-2016-retagged-maor-2025.csv` in `$D/S19A` and the
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` and
+`sperm-whale-dialogues.csv` in `$D/S01`. All scripts check SHA-256 before
+reading. No manual decisions. Tested with Python 3.12.3 and NumPy 2.2.2.
+The checker and the comparison need only the standard library.
+
+**Post hoc section correction (after review).** By default the scorer, the
+checker and both post-hoc scripts first split the truncated S19A label
+`sw061b00` into its S01 sections (`sw061b002`/`003`/`004`, matched by tag
+and exact decimal `TsTo`; see [amendment E](quiet-recruit-posthoc.md#e-section-correction-of-sw061b00-post-hoc-after-review)).
+`--as-released` keeps the raw label. That reproduces the earlier version
+exactly (14,951 points, G +0.010493, p 0.1538).
+
+```sh
+python3 -m venv "$D/quiet-env"
+"$D/quiet-env/bin/python" -m pip install numpy==2.2.2
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit.py --self-test
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit.py "$D" --dump main.csv
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit_posthoc.py "$D"
+"$D/quiet-env/bin/python" -m pip install scipy==1.15.2
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit_coverage.py --self-test
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit_coverage.py "$D"
+python3 -I experiments/quiet_recruit_check.py --self-test
+python3 -I experiments/quiet_recruit_check.py "$D" --dump check.csv
+python3 -I experiments/quiet_recruit_compare.py main.csv check.csv
+# earlier version (raw S19A label), as first scored
+"$D/quiet-env/bin/python" -I experiments/quiet_recruit.py "$D" --as-released --dump main-raw.csv
+python3 -I experiments/quiet_recruit_check.py "$D" --as-released --dump check-raw.csv
+python3 -I experiments/quiet_recruit_compare.py main-raw.csv check-raw.csv
+```
+
+The scorer prints `restored section` lines for 74, 724 and 40 rows. It
+then prints the tag dates from the S01 `Date` column, 457 cross-view
+duplicate rows, and the reconciled grid: 6,343 retained + 5,184 excluded =
+11,527 candidates. Duplicates remove 347 points through history and 0
+through the target. Development fresh-cue points with a start are 28/667
+against 37/5,029 on sw061b and 3/12 against 7/16 on sw078a. Expect a
+date-mean Brier gain of +0.011580 (2/4 dates; the 2015-03-02 fold has
+fresh coefficient −0.3151), a placebo gain of −0.004002, a tag-stratified
+MH difference of +0.0290 (date bootstrap 95% −0.0971 to +0.0343),
+rotation p = 0.1389, a dominant-date refit gain of +0.000550,
+unknown-outcome bounds of +0.000831 and +0.005450, and
+`Verdict (development): EVIDENCE GAP`. The post-hoc script reports that
+the three sections of S19A label `sw061b00` hold 5,666 of the 6,343
+retained points. `sw061b003` holds 5,572 of them and is the only one of
+235 streams that spans more than 600 s. At the actual start times, 11/15
+quiet-wearer starts follow a non-wearer coda ending within 8 s (4.35
+expected) and 9/15 follow one ending 10–18 s before (3.57 expected). The
+inside-date fresh gain is −0.000791 over 4 files (rotation p = 0.5165).
+For 5 of 11 cue codas, the IPI is within 0.10 ms of the wearer's. The
+checker prints `checker self-test passed`, then the same accounting and
+per-date Brier scores to 10 decimals. The comparison prints
+`disagreements 0` for all 11,527 points, and for all 14,951 points with
+`--as-released`.
+
+*Earlier version (`--as-released`, as first scored): 9,654 retained +
+5,297 excluded = 14,951; fresh 29/673 against 45/8,334; G +0.010493,
+placebo −0.003833, MH +0.0321 (−0.0971 to +0.0373), rotation p 0.1538,
+bounds +0.001054 and +0.004383, evidence gap. Post hoc: 8,977/9,654 in
+`sw061b00`, 11/17 (3.49 expected) and 9/17 (2.62), inside-date gain
+−0.001268 (p 0.5934).*
+
+The post-hoc coverage script (section D of the amendment, added after
+review) also needs the [S06](../SOURCES.md#s06-depth-and-posture)
+`sw15_061bprh10.mat` in `$D/S06`, checked by SHA-256. Tested with
+SciPy 1.15.2. It prints `self-test passed`. It then maps the 838
+`sw061b00` rows to `sw061b002` (lines 434–507), `sw061b003` (508–1231) and
+`sw061b004` (1232–1271) with 0 unmatched or ambiguous rows. Restarting
+the grid per label retains 94, 5,572 and 0, plus 30 other, for 5,696
+points with fresh 28/667 and controls 37/5,029. 3,312 raw-label points lay
+between sections (3,302 with y = 0, 10 with y = 1). D2 and D3 use the
+corrected grid: 4,204/5,696 points are more than 30 s from both adjacent
+starts. Requiring a start in [t − 30, t], [t − 10, t] and [t − 5, t] keeps
+fresh 28/667 and controls 20/610, 15/370 and 13/196. The raw differences
+are +0.92, +0.14 and −2.43 percentage points, against +3.46 on the
+corrected grid. 1,471 points are deeper than 500 m, with 0 fresh points
+and 0 starts. *Earlier version (`--as-released`): 7,449/9,007 far; controls
+18/611, 13/365 and 11/194 (+1.36, +0.75, −1.36 against +3.77); 3,743
+deep.*
+
 ## T-416 Chorus join
 
 [Plan](chorus-join-plan.md) · [Results](../theories/current/chorus-join.md)

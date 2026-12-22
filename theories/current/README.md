@@ -56,5 +56,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-150 · When click rate peaks](peak-position.md) | Distinguish an effect of the latest buzz from ordinary peak timing with new pairs, known range and a fixed rule for ties. |
 | [T-190 Early renewal](renew.md) | Does a within-buzz return to rapid clicks predict one on another tag? The paired sample lost all 33 positives. |
 | [T-345 - S58B vowel depth and S82R URN audit](ship-noise-vowel-audit.md) | Control for continuous depth (`log(1 + depth/10)`) and exclude `BOTH_1` duplicates on spectral vowel tracks; test ship noise on depth/speed-matched multi-tag or stationary sensors after fixing 1-hour `TagOnTime` offsets. |
+| [T-417 · Quiet-wearer recruitment](quiet-recruit.md) | Tags annotated continuously for all voices while the wearer is quiet, on three or more dates. Here only two dates qualified, and one tag's recording sections held 5,666 of 6,343 grid points (8,977 of 9,654 before the post hoc section correction). Starts after fresh and older codas were raised by similar ratios. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
