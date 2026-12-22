@@ -2,6 +2,26 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-1712 Vertical course
+
+[Report](../theories/current/course-error.md) · [Plan](course-error/plan.md).
+Download clall.txt from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+to an external DATA directory. In DATA/S04 put the four [S04 audio](../SOURCES.md#s04-may-recordings)
+files named sw140a_Coda_15.flac, sw140a_Coda_16.flac, sw140b_Coda_19.flac and
+sw140b_Coda_21.flac, plus the matching four .xls annotation files. The first command checks the ledger SHA and
+[sensor hashes](sensor-shape.sha256). Use Python 3.15, NumPy 2.5.5, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 experiments/course-error/test.py DATA
+python3 experiments/course-error/check.py DATA
+python3 experiments/course-error/controls.py DATA
+```
+
+Expect three and two pairs (+1.10272 and −0.36587 m), zero paired
+train matches, and independent endpoint contrasts with envelope peaks
+at +1191 and −18275 ms. Expect recovery of 8/9 and 13/13 annotated
+sequences, falling to 0/9 and 1/13 when shifted.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
