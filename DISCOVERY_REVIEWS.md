@@ -1274,3 +1274,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350). No discovery changed. [T-350](theories/current/search-stop.md) cannot separate new sounds from prior activity on the other tag.*
 
+*Reviewed 2026-12-20 in [PR #351](https://github.com/DenisSergeevitch/whales2human/pull/351). No discovery changed. [Horizontal closing](theories/failed/closing-range.md) raised depth forecast error in both parts of one trio recording.*
+
