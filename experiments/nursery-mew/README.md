@@ -6,6 +6,20 @@ This is a reanalysis of reported episodes, not an audio classifier. Start with t
 
 The exploratory screen covered 36 pinned public report PDFs with two independent text extractors. Both found 25 literal matches to French `miau*`, `miaou*`, `mjaou*` and English `meow*`, `mew*`: four in the 2024 report, ten in each edition of the 2023 report, and one in the 2019 report. Removing the 10 repeated hits in the additional 2023 edition leaves 15 mentions, grouped into 10 context records. Repeat captions and summaries were not counted as extra episodes. One record groups a figure and a diary entry with times 59 minutes apart, so the number of distinct encounters is not certain. Of those 10 records, two name an emitter (Andreas and Myriam), three suggest a candidate or pair without resolving the emitter, and five are unassigned or unresolved. The three focal cases were selected for comparison: the two named calls contrast play/contact with nursing, and the unnamed 2019 case is the one with a separate film-table cross-check. Tentative callers, the swimmer-context figure without an identified conspecific response, and duplicate captions or summaries were not treated as additional identified-caller comparisons. A missing sound note never counted as silence. These are word matches and grouped contexts, not a count of independent calls or a validated acoustic category.
 
+The [report manifest](report-manifest.tsv) gives the publisher filenames, download
+links and SHA-256 pins for every report. The [10-context table](contexts.md)
+records the report, page, emitter status and selection decision without
+reproducing diary text. To repeat the lexical count, place the downloaded PDFs
+outside the clone as `source-00.pdf` through `source-35.pdf` and run:
+
+```sh
+python3 -I experiments/nursery-mew/screen_census.py /path/to/pinned-reports
+```
+
+The script checks each hash and compares per-page counts from PyMuPDF and
+Poppler. Grouping word hits into observations still requires inspecting the
+sources; the program does not infer a caller.
+
 ## Reproduce the focal records
 
 1. Read the 2019 report p. 15 **down the left column, then the right**. Identify the 08:41 observation (Lana first with Mystère, then Yukimi), and the later 09:50 section (Germine vertically stationary with Lana). The next clock is 10:10. Note that neither the time of the mew nor who made it is specified.
