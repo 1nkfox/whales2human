@@ -5,8 +5,10 @@ Imports NOTHING from wearer_physics.py or wearer_physics_replay_table.py.
 Uses:
 - Independent pure-NumPy Newton-Raphson L2 logistic regression solver (no L-BFGS)
 - Independent exact pairwise Mann-Whitney U AUC (no rank-sum shortcut)
-- Independent binary-search / histogram ECE, log loss, Brier, balanced accuracy
-- Independent permutation loop & greedy level-matched pairing
+- Independent histogram ECE, log loss, Brier, balanced accuracy
+- Independent greedy peak-level-matched pairing, per-fold boat scoring,
+  recording-grouped bootstrap CIs, dual-tag loudness check, and clean 595-coda
+  disputed-sheet exclusion verification (sw140b_Coda_27, sw143a_Coda_8)
 - Optional raw-audio re-extraction check on a deterministic sample of S07 WAVs
   using FFT bandpass filtering (distinct from Butterworth SOS sosfiltfilt)
   and direct analytic-signal Hilbert transform.
@@ -15,9 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import math
-import struct
 import urllib.request
 import wave
 from collections import defaultdict
@@ -27,6 +27,7 @@ import numpy as np
 
 PHYS = ["env_coh", "wav_coh", "ipi_mad_log", "acf_peak", "d2m_db", "p0_share"]
 BASE_REL = ["rel_level_db", "snr_db"]
+DISPUTED = frozenset({"sw140b_Coda_27", "sw143a_Coda_8"})
 S07_REV = "a2e5d6dd02fc60343e1288c33314e14e8b7aa5be"
 S07_BASE = f"https://huggingface.co/datasets/orrp/DSWP/resolve/{S07_REV}"
 
@@ -105,7 +106,6 @@ def fft_tapered_bandpass(x: np.ndarray, fs: int, f_lo: float = 2000.0, f_hi: flo
     n = len(x)
     freqs = np.fft.rfftfreq(n, d=1.0 / fs)
     spec = np.fft.rfft(x)
-    # 4th-order Butterworth magnitude squared applied zero-phase
     hi = min(f_hi, 0.45 * fs)
     h_hp = 1.0 / (1.0 + (f_lo / np.maximum(freqs, 1e-9)) ** 8)
     h_lp = 1.0 / (1.0 + (freqs / hi) ** 8)
@@ -147,7 +147,6 @@ def check_raw_s07_sample(tsv_rows: list[dict[str, str]], s19a_path: Path, work_d
     tmp = work_dir / "_chk_tmp.wav"
     diffs_env, diffs_d2m, diffs_p0, diffs_snr = [], [], [], []
     for row in chosen:
-        # view_id = S19A:<line>:clip<c>
         clip_num = int(row["view_id"].split("clip")[1])
         ln, r = clip_map[clip_num]
         assert ln == int(row["view_id"].split(":")[1]), "Join mismatch"
@@ -175,7 +174,6 @@ def check_raw_s07_sample(tsv_rows: list[dict[str, str]], s19a_path: Path, work_d
         marks = [0.5]
         for k in range(1, min(n_cl, 41)):
             marks.append(marks[-1] + float(r[f"ICI{k}"]))
-        # Independent feature extraction
         envs, d2ms, p0s, snrs = [], [], [], []
         srch = int(round(0.002 * fs))
         pre = int(round(0.010 * fs))
@@ -224,50 +222,56 @@ def check_raw_s07_sample(tsv_rows: list[dict[str, str]], s19a_path: Path, work_d
     assert np.median(diffs_env) < 0.05 and np.median(diffs_d2m) < 2.0 and np.median(diffs_p0) < 0.05
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--tsv", type=Path, default=Path("experiments/wearer-physics-rows.tsv"))
-    ap.add_argument("--s19a", type=Path, default=None)
-    ap.add_argument("--work-dir", type=Path, default=None)
-    ap.add_argument("--raw-sample", type=int, default=8)
-    args = ap.parse_args()
-
-    with open(args.tsv, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f, delimiter="\t"))
-    primary = [r for r in rows if r["panel"] == "tag_primary" and r["eligible"] == "1"]
-    dates = sorted({r["date"] for r in primary})
-
-    # Independent Newton-Raphson LODO check against stored L-BFGS OOF probabilities
+def check_panel(
+    pool: list[dict[str, str]],
+    boat: list[dict[str, str]],
+    dates: list[str],
+    name: str,
+    verify_stored: bool = False,
+) -> None:
+    print(f"\n=== [CHECK] {name} (n={len(pool)}) ===")
     max_p_diff = 0.0
-    m_res: dict[str, dict[str, list[float]]] = {}
+    oof: dict[str, dict[str, float]] = {"M1_rel": {}, "M2_phys6": {}, "M3_rel+phys6": {}}
+    fold_m2: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
+
     for label, cols, col_p in [("M1_rel", BASE_REL, "m1_rel_oof_p"), ("M2_phys6", PHYS, "m2_oof_p"), ("M3_rel+phys6", BASE_REL + PHYS, "m3_oof_p")]:
         aucs, bas, lls, eces = [], [], [], []
         for d in dates:
-            tr = [r for r in primary if r["date"] != d]
-            te = [r for r in primary if r["date"] == d]
+            tr = [r for r in pool if r["date"] != d]
+            te = [r for r in pool if r["date"] == d]
             Xtr = np.array([[float(r[c]) for c in cols] for r in tr])
             ytr = np.array([int(r["is_wearer"]) for r in tr], dtype=np.float64)
             Xte = np.array([[float(r[c]) for c in cols] for r in te])
             yte = [int(r["is_wearer"]) for r in te]
-            p_nw = newton_pred(newton_l2_fit(Xtr, ytr, 1.0), Xte)
-            p_st = [float(r[col_p]) for r in te]
-            max_p_diff = max(max_p_diff, max(abs(a - b) for a, b in zip(p_nw, p_st)))
+            mdl = newton_l2_fit(Xtr, ytr, 1.0)
+            if label == "M2_phys6":
+                fold_m2[d] = mdl
+            p_nw = newton_pred(mdl, Xte)
+            for r, pi in zip(te, p_nw):
+                oof[label][r["view_id"]] = float(pi)
+            if verify_stored:
+                p_st = [float(r[col_p]) for r in te]
+                max_p_diff = max(max_p_diff, max(abs(a - b) for a, b in zip(p_nw, p_st)))
             aucs.append(pairwise_auc(yte, list(p_nw)))
             bas.append(calc_ba(yte, list(p_nw)))
             lls.append(calc_ll_bits(yte, list(p_nw)))
             eces.append(calc_ece(yte, list(p_nw)))
-        m_res[label] = {"auc": aucs, "ba": bas, "ll": lls, "ece": eces}
         print(f"[CHECK] {label:12s} | eq-date AUC={np.mean(aucs):.6f} BA={np.mean(bas):.6f} LL={np.mean(lls):.6f} ECE={np.mean(eces):.6f}")
-    print(f"[CHECK] Newton-Raphson vs L-BFGS stored OOF max |diff| = {max_p_diff:.2e}")
-    assert max_p_diff < 1e-4, f"Solver disagreement: {max_p_diff}"
+    if verify_stored:
+        print(f"[CHECK] Newton-Raphson vs L-BFGS stored OOF max |diff| = {max_p_diff:.2e}")
+        assert max_p_diff < 1e-4, f"Solver disagreement: {max_p_diff}"
 
-    # Verify zero forbidden features in M2 columns
-    forbidden = {"rel_level_db", "peak_dbfs", "snr_db", "clipped_any", "clipped_frac"}
-    assert forbidden.isdisjoint(PHYS)
+    # All-row models evaluated on unclipped rows
+    uncl = [r for r in pool if r["clipped_any"] == "0"]
+    for label in ("M1_rel", "M2_phys6", "M3_rel+phys6"):
+        aucs = [pairwise_auc([int(r["is_wearer"]) for r in uncl if r["date"] == d], [oof[label][r["view_id"]] for r in uncl if r["date"] == d]) for d in dates]
+        lls = [calc_ll_bits([int(r["is_wearer"]) for r in uncl if r["date"] == d], [oof[label][r["view_id"]] for r in uncl if r["date"] == d]) for d in dates]
+        print(f"[CHECK] ALL->UNCL {label:12s} (n={len(uncl)}): AUC={np.mean(aucs):.6f} LL={np.mean(lls):.6f}")
 
-    # Verify unclipped LODO and level-matched pairs independently
-    uncl = [r for r in primary if r["clipped_any"] == "0"]
+    # Unclipped LODO refit
     u_m1_ll, u_m3_ll, u_m1_auc, u_m2_auc, u_m3_auc = [], [], [], [], []
+    u_p1: dict[str, float] = {}
+    u_p3: dict[str, float] = {}
     for d in dates:
         tr = [r for r in uncl if r["date"] != d]
         te = [r for r in uncl if r["date"] == d]
@@ -276,13 +280,41 @@ def main() -> None:
         p1 = list(newton_pred(newton_l2_fit(np.array([[float(r[c]) for c in BASE_REL] for r in tr]), ytr), np.array([[float(r[c]) for c in BASE_REL] for r in te])))
         p2 = list(newton_pred(newton_l2_fit(np.array([[float(r[c]) for c in PHYS] for r in tr]), ytr), np.array([[float(r[c]) for c in PHYS] for r in te])))
         p3 = list(newton_pred(newton_l2_fit(np.array([[float(r[c]) for c in BASE_REL + PHYS] for r in tr]), ytr), np.array([[float(r[c]) for c in BASE_REL + PHYS] for r in te])))
-        u_m1_ll.append(calc_ll_bits(yte, p1)); u_m3_ll.append(calc_ll_bits(yte, p3))
-        u_m1_auc.append(pairwise_auc(yte, p1)); u_m2_auc.append(pairwise_auc(yte, p2)); u_m3_auc.append(pairwise_auc(yte, p3))
-    print(f"[CHECK] Unclipped (n={len(uncl)}): M1_rel AUC={np.mean(u_m1_auc):.6f} LL={np.mean(u_m1_ll):.6f} | M2 AUC={np.mean(u_m2_auc):.6f} | M3 AUC={np.mean(u_m3_auc):.6f} LL={np.mean(u_m3_ll):.6f}")
+        for r, a, c in zip(te, p1, p3):
+            u_p1[r["view_id"]] = a
+            u_p3[r["view_id"]] = c
+        u_m1_ll.append(calc_ll_bits(yte, p1))
+        u_m3_ll.append(calc_ll_bits(yte, p3))
+        u_m1_auc.append(pairwise_auc(yte, p1))
+        u_m2_auc.append(pairwise_auc(yte, p2))
+        u_m3_auc.append(pairwise_auc(yte, p3))
+    print(f"[CHECK] Unclipped refit (n={len(uncl)}): M1_rel AUC={np.mean(u_m1_auc):.6f} LL={np.mean(u_m1_ll):.6f} | M2 AUC={np.mean(u_m2_auc):.6f} | M3 AUC={np.mean(u_m3_auc):.6f} LL={np.mean(u_m3_ll):.6f}")
 
-    # Independent greedy +-3 dB pairing
+    # Independent recording-grouped bootstrap CI for unclipped M3-M1 dLL
+    rng = np.random.default_rng(7711)
+    by_dr: dict[str, dict[str, list[dict[str, str]]]] = {d: defaultdict(list) for d in dates}
+    for r in uncl:
+        by_dr[r["date"]][r["file_stem"]].append(r)
+    d_recs = {d: sorted(by_dr[d]) for d in dates}
+    boot_dll = []
+    for _ in range(1000):
+        vals = []
+        ok = True
+        for d in dates:
+            chosen = rng.choice(d_recs[d], size=len(d_recs[d]), replace=True)
+            rs = [r for rc in chosen for r in by_dr[d][rc]]
+            yd = [int(r["is_wearer"]) for r in rs]
+            if len(set(yd)) < 2:
+                ok = False
+                break
+            vals.append(calc_ll_bits(yd, [u_p1[r["view_id"]] for r in rs]) - calc_ll_bits(yd, [u_p3[r["view_id"]] for r in rs]))
+        if ok:
+            boot_dll.append(float(np.mean(vals)))
+    print(f"[CHECK] Recording-grouped 95% CI unclipped M3-M1 dLL: [{np.percentile(boot_dll, 2.5):+.4f}, {np.percentile(boot_dll, 97.5):+.4f}]")
+
+    # Independent greedy +-3 dB peak-level pairing
     by_rec: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for r in primary:
+    for r in pool:
         by_rec[r["file_stem"]].append(r)
     w2 = w1 = tot = 0
     for rec in sorted(by_rec):
@@ -299,14 +331,28 @@ def main() -> None:
         for _, i, j in pairs:
             if i in seen_w or j in seen_n:
                 continue
-            seen_w.add(i); seen_n.add(j); tot += 1
-            if float(ws[i]["m2_oof_p"]) > float(ns[j]["m2_oof_p"]):
+            seen_w.add(i)
+            seen_n.add(j)
+            tot += 1
+            if oof["M2_phys6"][ws[i]["view_id"]] > oof["M2_phys6"][ns[j]["view_id"]]:
                 w2 += 1
-            if float(ws[i]["m1_rel_oof_p"]) > float(ns[j]["m1_rel_oof_p"]):
+            if oof["M1_rel"][ws[i]["view_id"]] > oof["M1_rel"][ns[j]["view_id"]]:
                 w1 += 1
-    print(f"[CHECK] Level-matched +-3 dB: M2={w2}/{tot} vs M1_rel={w1}/{tot}")
+    print(f"[CHECK] Level-matched +-3 dB peak-level: M2={w2}/{tot} vs M1_rel={w1}/{tot}")
+    fail_rule = (float(np.mean(u_m3_ll)) >= float(np.mean(u_m1_ll))) and (w2 / tot <= 0.55 or w2 <= w1)
+    print(f"[CHECK] Frozen FAILED rule (plan line 89) triggered: {fail_rule}")
 
-    # Optional SNR-eq AUC check
+    # Per-fold + full 3-date boat scoring
+    Xb = np.array([[float(r[c]) for c in PHYS] for r in boat])
+    m2_full = newton_l2_fit(np.array([[float(r[c]) for c in PHYS] for r in pool]), np.array([int(r["is_wearer"]) for r in pool], dtype=np.float64), 1.0)
+    pf = newton_pred(m2_full, Xb)
+    fold_strs = []
+    for d in dates:
+        pd = newton_pred(fold_m2[d], Xb)
+        fold_strs.append(f"excl {d}: {int(np.sum(pd>=0.5))}/{len(boat)}@0.5, {int(np.sum(pd>=0.8))}/{len(boat)}@0.8")
+    print(f"[CHECK] Boat M2 full={int(np.sum(pf>=0.5))}/{len(boat)}@0.5, {int(np.sum(pf>=0.8))}/{len(boat)}@0.8 | " + " ; ".join(fold_strs))
+
+    # SNR-eq AUC check (stored 710-model m2_eq_p)
     eq_aucs = []
     for d in dates:
         ys, ps = [], []
@@ -321,6 +367,46 @@ def main() -> None:
                 ps.append(float(r["m2_oof_p"]))
         eq_aucs.append(pairwise_auc(ys, ps))
     print(f"[CHECK] SNR-eq M2 AUC mean={np.mean(eq_aucs):.6f} ({[round(v, 4) for v in eq_aucs]})")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tsv", type=Path, default=Path("experiments/wearer-physics-rows.tsv"))
+    ap.add_argument("--s19a", type=Path, default=None)
+    ap.add_argument("--work-dir", type=Path, default=None)
+    ap.add_argument("--raw-sample", type=int, default=8)
+    args = ap.parse_args()
+
+    with open(args.tsv, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    primary_all = [r for r in rows if r["panel"] == "tag_primary" and r["eligible"] == "1"]
+    primary_clean = [r for r in primary_all if r["file_stem"] not in DISPUTED]
+    boat = [r for r in rows if r["panel"] == "boat_stranger" and r["eligible"] == "1"]
+    dates = sorted({r["date"] for r in primary_all})
+
+    forbidden = {"rel_level_db", "peak_dbfs", "snr_db", "clipped_any", "clipped_frac"}
+    assert forbidden.isdisjoint(PHYS)
+
+    check_panel(primary_all, boat, dates, "ALL 710 CODAS", verify_stored=True)
+    check_panel(primary_clean, boat, dates, "CLEAN 595 CODAS (excl sw140b_Coda_27 & sw143a_Coda_8)", verify_stored=False)
+
+    # Dual-tag 11 single-credit loudness check
+    ov: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for r in rows:
+        if r["dual_group"] and r["eligible"] == "1" and not r["dual_group"].startswith("sw061b_ov:"):
+            ov[r["dual_group"]].append(r)
+    sc_tot = sc_m2 = sc_pk = sc_rel = sc_snr = 0
+    for grp in ov.values():
+        if len(grp) == 2 and sorted(int(r["is_wearer"]) for r in grp) == [0, 1]:
+            w = [r for r in grp if r["is_wearer"] == "1"][0]
+            nw = [r for r in grp if r["is_wearer"] == "0"][0]
+            sc_tot += 1
+            sc_m2 += int(float(w["m2_oof_p"]) > float(nw["m2_oof_p"]))
+            sc_pk += int(float(w["peak_dbfs"]) > float(nw["peak_dbfs"]))
+            sc_rel += int(float(w["rel_level_db"]) > float(nw["rel_level_db"]))
+            sc_snr += int(float(w["snr_db"]) > float(nw["snr_db"]))
+    print(f"\n[CHECK] Dual-tag single-credit (n={sc_tot}): M2={sc_m2}/{sc_tot}, peak_dbfs={sc_pk}/{sc_tot}, rel_level_db={sc_rel}/{sc_tot}, snr_db={sc_snr}/{sc_tot}")
+    assert sc_tot == 11 and sc_m2 == 11 and sc_pk == 11 and sc_rel == 11 and sc_snr == 11
 
     if args.s19a and args.work_dir and args.raw_sample > 0:
         check_raw_s07_sample(rows, args.s19a, args.work_dir, args.raw_sample)
