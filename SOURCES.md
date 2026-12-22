@@ -580,6 +580,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#789](https://github.com/DenisSergeevitch/whales2human/pull/789) | [T-789](theories/current/quietjoin.md) | Reuse [Berkenbaum et al. S130](#s130-mauritius-sparring) timing from four v1 PDF panels using [T-195](experiments/sparring_level.py), building on #130 and #137. Check four timing values from the [maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142). Reuse [Assayag et al. S19A](#s19a-retagged-deployment) on 14 dates for coda times, roles, pulse checks, opposite credits and same-ordinal scores in both sw091 views. Reuse [Gubnitsky et al. S04](#s04-may-recordings) for 27 May worksheets and FLAC checks on two dates. Compare pooled gaps under rotations, reversals and whole-sequence substitutions. Search all two-tag combinations of S19A, [Sharma et al. S01](#s01-dominica-dialogues) and 30 S04 first sheets including three T-202 duplicate views. Check [Gero and DSWP S81A](#s81a-april-annotations) whole-coda coverage and rows 3527/3522, 3617/3633 for 119 assignments, intervals and IPI values. No additional encounter credited to duplicate tables. Search [Paradise et al. S07](#s07-wham-clips) for both complete sw119 patterns and decoys using T-81. Audit [Assayag et al. S19A](#s19a-retagged-deployment) annotation margins using REC, row-level focal flags, IDs, starts and intervals. Check [Vachon et al. S28V](#s28v-caribbean-repertoires) FULL column names, row count and REC prefixes for additional coverage. For March 31, compare S19A patterns and decoys in all 1,501 S07 clips with S01 controls. Check the wearer roster in [Tønnesen et al. S196T](#s196t-tag-inventory) Table 1 and the variable names and sample rate in the [Jacobs et al. S06](#s06-depth-and-posture) sw090a/b sensor files using [pinned hashes](experiments/translator/sensors.sha256). No source audio, labels or positions distributed. Compare single-call anchors in S07 against S19A and reversed controls. Cross-check the spectral reference using [S182C](#s182c-click-spectra), [S58B](#s58b-spectral-labels) and S19A. Use the complete S01 DominicaCodas.csv durations, dates, identifiers and gaps with S07 sample counts, multichannel power and waveform groups and S19A identifiers to test competing cuts. Use exact stereo offsets in S07, historical S01 durations and S28V FULL dates, NumClicks, ICI and REC fields for files 476–499 and two March proposals. Compare relative starts and ends of S07 stereo pairs to S19A TsTo and summed gaps, with exchanged durations as control. Check S07 frame counts against ordered S01 durations and S28V FULL interval sums. Compare S19A March IDs and verify date consistency within exact shared waveform groups. Slide S19A times over S07 and compare S182C spectra and S58B prefixes at every complete origin for 1499. Compare both T-974 S19A readings to all stereo S07 windows, check S01 and S28V placements, S19A marks and shared frames. Test S19A precursor timing across S07 and compare 6970 and alternative sw061b spectra using S182C and S58B. Compare S19A simultaneous mark offsets on sw090a, sw090b and sw061b in stereo S07 windows. Check S01 forward length runs against S19A simultaneous marks at 120 kHz in S07, excluding the original pair. Check S07 lead sample rates in light of @egbred’s [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011) after scoring. |
 | 2026-12-21 | @weals-theater · [#790](https://github.com/DenisSergeevitch/whales2human/pull/790) | [T-790](theories/current/tempoalias.md) | Reuse [Sharma et al. S01](#s01-dominica-dialogues) for 2005–12 historical dates and intervals. [Assayag et al. S19A](#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. [Hersh et al. S02](#s02-pacific-codas) for version 2 intervals, dates and grouping keys. [Beguš S03](#s03-galapagos-codas) for Galápagos 2023 dates and intervals. No source data redistributed. |
 | 2026-12-21 | @weals-theater · [#791](https://github.com/DenisSergeevitch/whales2human/pull/791) | [T-791](theories/current/arrows.md) | Reuse [Sharma et al. S01](#s01-dominica-dialogues) for 2005–12 historical dates and intervals. [Assayag et al. S19A](#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. [Hersh et al. S02](#s02-pacific-codas) for version 2 intervals, dates and grouping keys. [Beguš S03](#s03-galapagos-codas) for Galápagos 2023 dates and intervals. [Gubnitsky et al. S04](#s04-may-recordings) for the first-sheet marks on sw140a, 20 May 2018. No source data redistributed. |
+| 2026-12-21 | @weals-theater · [#793](https://github.com/DenisSergeevitch/whales2human/pull/793) | [T-793](theories/failed/longest-run.md) | [S793R](#s793r-regularity-inputs). Zaffina et al. DSWP click and event tables for training and individual omissions, Tønnesen et al. sw17_196a for transfer. No raw data. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3739,4 +3740,30 @@ also calls a second tool. Final label selection blind to depth is
 unverified. The [figure script](https://zenodo.org/records/3981161/files/FIG1_forsub_v2.m)
 motivates a whole-second lookup sensitivity. We read these scripts
 without running them.
+
+## S793R Regularity inputs
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for the 2014–18 field
+records, Project CETI for the separate 2024 validation data, the
+field and annotation teams and Zaffina et al. for processing and
+release. The derived tables carry [CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+
+**Pernille Tønnesen**, [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg),
+12 August 2020, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg
+Madsen**, [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134),
+Biology Letters (2020). [Archive](https://zenodo.org/records/3981161),
+sw17_196a_data.mat, SHA-256
+`8cd541c121e667bb77ff988c332929bd520c47cedf5d3e270acf3921d006e004`.
+
+[T-793](theories/failed/longest-run.md) uses DSWP buzz_events.csv,
+buzz_clicks.csv and the pinned manifest, plus Azores CLbuzz times and
+counts. We derived run lengths, conditional expectations and paired
+forecast scores. The same releases were used for [#744](https://github.com/DenisSergeevitch/whales2human/pull/744).
 

@@ -988,3 +988,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#791](https://github.com/DenisSergeevitch/whales2human/pull/791). No discovery changed. [Editing swapped intervals](theories/current/arrows.md) gave a small and uncertain improvement at a hypothetical error rate. No real transposition or listener identified.*
 
+*Reviewed 2026-12-21 in [#793](https://github.com/DenisSergeevitch/whales2human/pull/793). [Sustained regularity](theories/failed/longest-run.md) concerns consecutive buzzes on one tag at a time and missed the individual test. No discovery changed.*
+
