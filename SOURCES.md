@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-22 | @boris-timofeenko · [#1664](https://github.com/DenisSergeevitch/whales2human/pull/1664) | [T-1479 last calls settled](theories/failed/greeting.md) | Same table of [S02](#s02-pacific-codas) as in #1479, now with the number of clicks as type for calls without `coda_type`. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471) | [T-1409 correction](theories/failed/weekend.md) | Same rows of [S28V](#s28v-caribbean-repertoires) as in #1409, now with 223 calls that have no `LocName` counted to Dominica by unit and day. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479) | [T-1479 First and last calls of a day](theories/failed/greeting.md) | Reuse catalogue order, dates, places, clan and type labels from Hersh et al. [S02](#s02-pacific-codas) and Hersh et al. [S782M](#s782m-mediterranean-dialects) (`clean` rows). Nine days that look sorted by click count are left out. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481) | [T-1481 Magnetic storms](theories/failed/magnetic.md) | New source [S1481K](#s1481k-magnetic-index), daily Ap index. Reuse dates, length and click counts of [S02](#s02-pacific-codas), [S782M](#s782m-mediterranean-dialects) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` as in T-1365. The dates and ap values of S1481K are published as a table under CC BY 4.0 with credit. No whale data published. |
@@ -1503,6 +1504,8 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 **Taylor A. Hersh, Shane Gero, Luke Rendell, Maurício Cantor, Lindy Weilgart and colleagues**, including the Pacific field and archive teams credited in [Evidence from sperm whale clans of symbolic marking in non-human cultures](https://doi.org/10.1073/pnas.2201692119), *PNAS* (2022). See the [complete author and contributor list](https://pmc.ncbi.nlm.nih.gov/articles/PMC9478646/).
 
 [OSF project](https://osf.io/ae6pd/) · [Pacific table, version 2](https://osf.io/download/9hwmj/?version=2) · [Data dictionary and correction](https://osf.io/download/2jhd4/). We use the intervals for all eligible rows in `pacific_coda_data.csv`, including longer sequences outside the paper's main classification. SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. The archive's November 2022 correction concerns duration. We sum the intervals ourselves. No separate dataset license was apparent in the project metadata. Retrieve from OSF.
+
+**Types:** `coda_type` is given for calls of 3 to 10 clicks only. The 808 dated calls without one have 2 or 11 to 29 clicks. Do not count them as one type ([#1664](https://github.com/DenisSergeevitch/whales2human/pull/1664)).
 
 ## S03 Galapagos codas
 

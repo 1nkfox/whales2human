@@ -19,7 +19,7 @@ The plan asked for a pass in the Pacific and the same sign with one-sided p < .0
 
 ## The last calls settled
 
-A [second plan](../../experiments/greeting/plan-2.md), frozen in [1338e99](https://github.com/boris-timofeenko/whales2human/commit/1338e99e4f9da5e20828595527998fda8e10ee17), looks at what the calls without a type are. All 808 have 2 clicks or more than 10. The catalogue names calls of 3 to 10 clicks only. Lumping them made a call of 2 clicks and one of 20 the same type, and a common one. Each now has its number of clicks as its type.
+Added after the merge in [#1664](https://github.com/DenisSergeevitch/whales2human/pull/1664). A [second plan](../../experiments/greeting/plan-2.md), frozen in [1338e99](https://github.com/boris-timofeenko/whales2human/commit/1338e99e4f9da5e20828595527998fda8e10ee17), looks at what the calls without a type are. All 808 have 2 clicks or more than 10. The catalogue names calls of 3 to 10 clicks only. Lumping them made a call of 2 clicks and one of 20 the same type, and a common one. Each now has its number of clicks as its type.
 
 | G2 in the Pacific, 196 days | Last three calls | p, limit .0125 |
 | --- | --- | ---: |
