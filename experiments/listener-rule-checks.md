@@ -147,3 +147,22 @@ recording dates with events: B 13, B within bouts 13, B on D's clusters 12, D-we
 - 2026-12-22T00:57:32Z push 690a5848
 
 The plan is 4ef04714 and the gate is 690a5848. Scoring ran from 00:57:51 to 00:58:10 UTC (local clock).
+
+## Addendum gate, printed before scoring
+
+[Addendum plan](listener-rule-addendum.md), pushed first (c6d24380). `python3 -I experiments/listener_rule_addendum.py "$D" --gate`
+
+```text
+tags, listeners mostly not the wearer: 42; cues that are the wearer's: 490
+  cues in another voice: 699, of which 74 carry the listener's own label (0.106)
+  cues scattered: 360, of which 177 carry the listener's own label (0.492)
+remote recordings, listeners 27: cues in another voice 544, scattered 848; recordings with two or more listeners 6
+== Anchors: recorded against recomputed
+  R0, end cue: O 20, E_own 33.03, HR 0.437: pass
+  R0, onset cue: O 26, E_own 25.425056, HR 1.114375: pass
+  T0, end cue: O 36, E_own 50.982360, HR 0.569745: pass
+  T0, onset cue: O 71, E_own 53.764990, HR 1.706093: pass
+GATE: pass
+```
+
+The plan says 178 scattered cues carry the listener's own label. The quick look behind it broke a label tie by file order; the plan's rule (the lower number) gives 177.
