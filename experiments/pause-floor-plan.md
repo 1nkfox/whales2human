@@ -78,3 +78,13 @@ bound at each target using its entire run up to that start and nothing
 later. Report how many of the 48 additional constraints come from longer
 history and how many require later calls. The target label is given. This
 post hoc split cannot forecast that label or change the primary decision.
+
+## After constructing the placements · Boundary check
+
+One valid construction puts 79 scored pauses at exactly 2.5 s and 50 at
+zero. No observed target pause equals 2.5 s. Before trying a stricter
+construction, ask whether the **same** optimum can also be attained with
+at least 1 ms of space at every change of label and every scored switch
+at least 1 ms away from 2.5 s, in either direction. Keep the original
+10 s limit. Report any run that fails. This checks the construction,
+without estimating the recording error or changing the classification rule.
