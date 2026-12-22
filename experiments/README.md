@@ -38761,6 +38761,18 @@ right slope of 1/3. Keep the original inputs outside the repository.
 
 [Two additional checks](../theories/failed/gap-size-checks.md) · [Complete replay](gap-size/README.md#complete-replay-including-both-follow-ups).
 
+## Days between dates
+
+T-NEWPR · [Page](../theories/current/encounter-gap.md) · [shares by days](encounter-gap/curve.csv) · [pages and their dates](encounter-gap/pages.csv) · [output](encounter-gap/output.txt)
+
+Needs Python 3.11 or later with NumPy and openpyxl. From the repository root:
+
+```sh
+python -s -E experiments/encounter-gap/encounter_gap.py
+```
+
+It downloads three public tables (about 3 MB) to `data/encounter-gap`, checks their SHA-256 and takes under a minute. Expect output identical to `output.txt`: 630, 96 and 371 dates, 4 groups by unit among the 13 dates of S01.
+
 ## Last minute
 
 [Result](../theories/failed/last-minute.md) · [Plan](last-minute/plan.md) · [Expected output](last-minute/output.txt).
