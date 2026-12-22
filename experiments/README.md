@@ -38249,3 +38249,58 @@ on four dates and increased it by 0.108% on a separate date.
 equal-date error went from .196688 to .194972. Excluding seven
 decisions on a possibly detached tag reversed the gain.
 
+## Search clicks and turn reversal
+
+[T-527 result](../theories/failed/search-reversal.md) · [Plan](search-reversal/plan.md)
+· [Click source](../SOURCES.md#s527c-search-clicks-and-alignment)
+· [S06](../SOURCES.md#s06-depth-and-posture)
+
+Use Python 3.12 (tested 3.12.8). In an external D put clall.txt from
+the linked supplement and the ten Mendeley v2 MAT files under S06/
+as listed in [the manifest](search-reversal/files.sha256). Alternatively
+the following uses the reviewed downloader from #480. Inspect it before
+running. It reads the supplement as text. No manual event labels.
+
+```sh
+D="$(mktemp -d)"
+E=experiments/search-reversal
+mkdir -p "$D/ref/experiments/search"
+cp "$E/files.sha256" "$D/ref/experiments/search/"
+curl -fsSL https://raw.githubusercontent.com/Waland2/whales2human/8b86605a7f9675a8c83e07167982d8a6b90c6702/experiments/search-heading/fetch.py -o "$D/ref/experiments/search/fetch.py"
+cat "$D/ref/experiments/search/fetch.py"
+python3.12 -I "$D/ref/experiments/search/fetch.py" "$D/data"
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.0.1 scipy==1.18.0
+"$P" -I "$E/score.py" "$D/data"
+"$P" -I "$E/check.py" "$D/data"
+```
+
+The scorer checks hashes, then reads 271,929 marks with no duplicate
+within-tag times. Median absolute depth discrepancies against the last
+10 Hz sample were .044–.825 m. This checks within-file alignment.
+Add 1870.17, 3833.84, 2466.84, 1449.72 and 2011.47 s to the second
+tag respectively. Cap 119a/b, 061b, 078a and 090b at 33440, 31590,
+26800, 35570 and 32455 s per the buffered release rule in #480.
+Use integer microseconds, gaps ending in left-open right-closed windows,
+and sensor samples floored at each boundary. All exclusions are sequential.
+An insufficient record means abstention. Neither arm requires silence.
+
+| Pair | Directed ticks | Short history | Shared risk | Gaps | Depth or pitch | Turn | Missing endpoint | Scored | Distinct ticks scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 119ab | 6312 | 2 | 278 | 5114 | 262 | 292 | 0 | 364 | 262 |
+| 061bc | 4592 | 2 | 190 | 3338 | 272 | 387 | 0 | 403 | 305 |
+| 078ac | 6620 | 2 | 256 | 5098 | 252 | 484 | 0 | 528 | 397 |
+| 090ab | 6492 | 4 | 176 | 5012 | 370 | 484 | 0 | 446 | 345 |
+| 091ab | 7130 | 2 | 184 | 5932 | 358 | 371 | 0 | 283 | 220 |
+
+Expect 91, 85, 99, 101 and 68 reversals. Equal-date Brier error
+.170924 → .171263 and April .182054 → .183683. In data/reversal.csv,
+t is first-tag seconds, lineA/B are last qualifying clall.txt gap
+endpoints (header 1), angles in degrees, gaps in seconds, depths in
+metres. Filter gain < 0 for every worsened prediction. The checker
+reconstructs all 2,024 scored cues and labels using decimal time and
+trigonometric sums, verifies locators, refits the exported designs
+with BFGS (probability tolerance 1e−6) and checks loss changes to
+1e−12. It does not independently enumerate exclusions.
+

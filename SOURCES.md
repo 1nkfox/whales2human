@@ -1414,6 +1414,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#472](https://github.com/DenisSergeevitch/whales2human/pull/472) | [T-472](theories/failed/search-braking.md) | Reuse [S429C from #429](https://github.com/DenisSergeevitch/whales2human/pull/429) with [S472P pair clocks](#s472p-paired-search-records) to compare recent gaps, screen shared clicks and locate depth on seven pairs. Use [S06 v2](#s06-depth-and-posture) pressure on five for alignment, history and 20 s movement. No original data included. |
 | 2026-12-21 | @Waland2 · [#496](https://github.com/DenisSergeevitch/whales2human/pull/496) | [T-496](theories/failed/search-return.md) | [S496R](#s496r-search-returns) for return flags and clocks, [S06](#s06-depth-and-posture) for prior movement and 10 s turns. Reuse [S19A](#s19a-retagged-deployment) and [S196T](#s196t-tag-inventory) to separate repeat wearers. |
 | 2026-12-21 | @Waland2 · [#509](https://github.com/DenisSergeevitch/whales2human/pull/509) | [T-509](theories/current/shallow-search.md) | [S509C](#s509c-search-pace-and-surface-time) reuses S429C click times and depths on five Dominica pairs. [S06](#s06-depth-and-posture) for movement, departures and possible release. [S196T](#s196t-tag-inventory) for duration and repeat wearers. |
+| 2026-12-21 | @Oyshoboy [#527](https://github.com/DenisSergeevitch/whales2human/pull/527) | T-527 | [S101B](#s101b-buzz-tables) headers for feasibility. [S527C](#s527c-search-clicks-and-alignment) gap changes and offsets with [S06](#s06-depth-and-posture) heading, pitch and depth on ten tags for [Search reversal](theories/failed/search-reversal.md). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6913,6 +6914,25 @@ Use `fs`, `p` and `pitch` for eligibility, histories and crossings,
 and `head` for the final ascent audit. Use [T-210's key](experiments/recipient-sex-plan.md#before-scoring)
 and [Tønnesen et al. S196T](#s196t-tag-inventory) Table 1 for repeat
 wearers and a conservative duration check.
+
+## S527C Search clicks and alignment
+
+Tiago A. Marques, [Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69),
+2024 supplement at f35af43. Credit Shane Gero, the Dominica Sperm
+Whale Project, DTAG crews and click analysts for deployments and marks.
+Read the supplement as text for clall.txt. Separate data terms unclear.
+Use tag, seconds and depth only on 119ab, 061bc, 078ac, 090ab and
+091ab. [Hashes](experiments/search-reversal/files.sha256) include
+[S06 v2](#s06-depth-and-posture) posture and depth files. Share only
+derived results and locators.
+
+Reuse [S429C and @lazarevtill's offsets](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26)
+and [@Waland2's T-480](https://github.com/Waland2/whales2human/tree/8b86605a7f9675a8c83e07167982d8a6b90c6702/experiments/search-heading)
+(2026, project MIT) for pair selection, manifest, download helper,
+release buffers, gap and shared-run screens and quadratic comparison.
+[April alignment by @weals-theater](https://github.com/weals-theater/whales2human/blob/a496ce9a408a793d186d17150527c9ca388a3d80/theories/current/coda-clock.md)
+(2026, project MIT) motivated the extra 11.27 s stress test.
+[Wearer inventory](experiments/recipient-sex-plan.md) for repeat tags.
 
 ## Adding credit
 
