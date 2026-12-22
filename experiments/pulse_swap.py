@@ -239,11 +239,15 @@ def trials(reader, audio, noise, rows, pair, levels):
             for z, i in zip(sources, unused):
                 z[1] = reader.snippet(audio, rows[i]["pos"][1])
         outcomes = defaultdict(list)
+        search_lists = []
         for reverse in (False, True):
             signal, truth = construct(noise, sources, mode, reverse)
             guess, peaks_found = choose(signal)
             fixed, _ = choose(signal, sorted(truth))
             available = all(any(abs(i-j) <= 120 for i in peaks_found) for j in truth)
+            if extended and mode == "base":
+                assert set(truth) <= set(peaks_found)
+                search_lists.append(peaks_found)
             hits = success(guess, truth)
             outcomes[mode].append([int(available)] + hits + success(fixed, truth))
             if extended and mode == "base" and not hits[0]:
@@ -252,6 +256,10 @@ def trials(reader, audio, noise, rows, pair, levels):
             if extended and mode in ("base", "dry"):
                 for bands in (6, 60):
                     outcomes[f"{mode}-{bands}"].append(transfer(signal, truth, bands))
+        if search_lists:
+            first, second = search_lists
+            assert len(first) == 8 and sorted(first) == sorted(second)
+            assert first != second  # height order is extra information
         for test, results in outcomes.items():
             first, second = results
             wins = np.multiply(first, second)
