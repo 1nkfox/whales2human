@@ -70,6 +70,7 @@ clock: joint departures followed by a coda within 2 min if codas are moved
 a coda within 2 min after the first departure, together against apart
   all stays: together 9 of 10, apart 0 of 15; dealt out again within dates 5.7, p 0.0017
   only while the table still lists codas on either tag: together 9 of 10, apart 0 of 9; dealt out again within dates 6.4, p 0.0077
+  without 078c after its skip of unknown length: together 9 of 10, apart 0 of 10
 
 $ recount.py S06 retag.csv
 10 joint, 15 apart; a coda in the last minute in 0, by luck 1.48

@@ -81,3 +81,7 @@ for name, k in (("all stays", np.ones(len(rows), bool)), ("only while the table 
             s[j] = s[rng.permutation(j)]
         null.append((s & yes)[k].sum())
     print(f"  {name}: together {got} of {(k & yes).sum()}, apart {(hit & ~yes)[k].sum()} of {(k & ~yes).sum()}; dealt out again within dates {np.mean(null):.1f}, p {(1 + (np.array(null) >= got).sum()) / 10000:.4f}")
+
+cut = m.common("sw15_078c", m.SKIP["sw15_078c"][0])
+k = np.array([not ("sw15_078c" in r[1] and r[3] > cut) for r in rows])
+print(f"  without 078c after its skip of unknown length: together {(hit & yes & k).sum()} of {(yes & k).sum()}, apart {(hit & ~yes & k).sum()} of {(~yes & k).sum()}")

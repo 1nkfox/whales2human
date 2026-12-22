@@ -36,10 +36,12 @@ Another clock, another limit for "together", or leaving out any date still gives
 | Second minute after | 9 | 0 |
 
 - **Codas while going down together.** 9 of 10 against 0 of 15 (p = .002, codas dealt out again within each date). Counting only the time when the table still lists codas on these tags, 9 of 10 against 0 of 9 (p = .008).
+  Leaving out `078c` after its clock skips by an unknown 9 to 17 s: 9 of 10 against 0 of 10.
 - **A silence first.** Eight joint stays hold codas, and in all eight the last one is more than five minutes before leaving. By luck 3.8 (p = .001).
 - **It is not the start signal.** The second whale had already left before the first of these codas, every time.
 
-Parts of this are known. @siriusfreak found in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155) that calls late in a surface stay are rarely annotated, and [T-362](../current/deep-rise.md) that annotated codas at depth fall in descents and ascents.
+Parts of this are known. [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) meanwhile reports no listed coda in the last two minutes before any of its 23 departures, on the same dates and table, so this is no independent confirmation.
+@siriusfreak found in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155) that calls late in a surface stay are rarely annotated, and [T-362](../current/deep-rise.md) that annotated codas at depth fall in descents and ascents.
 New here is the contrast between leaving together and leaving apart. It fits whales that keep in touch on the way down. It does not show what the codas do.
 
 ## Limits
