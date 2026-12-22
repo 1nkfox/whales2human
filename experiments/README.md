@@ -2,6 +2,31 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Turning in heading versus pitch
+
+[T01 report](../theories/failed/turn-allocation.md) ·
+[Plan](turn-allocation/plan.md) · [#1353](https://github.com/DenisSergeevitch/whales2human/pull/1353).
+
+From the root, use Python 3.11, NumPy 1.26.4 and SciPy 1.16.2 with
+one numerical thread. Set D to a writable directory outside the worktree.
+The downloader checks the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table and twelve [S06 v2](../SOURCES.md#s06-depth-and-posture) files.
+The scorers also check input versions.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -I experiments/incoming/fetch.py "$D"
+python3 -I experiments/turn-allocation/score.py "$D" --rows "$D/allocation-early.csv"
+python3 -I experiments/turn-allocation/score.py "$D" --later --rows "$D/allocation-later.csv"
+python3 -I experiments/turn-allocation/check.py "$D" "$D/allocation-early.csv" "$D/allocation-later.csv"
+```
+
+Expect 575 and 131 scored forecasts. Equal-date MSE increases
+.248638647 → .249242335 and .213118894 → .214211538. The checker
+verifies every scored row to 1e−9 and checks 37 provisional source
+links across three dates. The CSVs contain both forecasts and all
+errors for local review. This is a new analysis of known dates.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
