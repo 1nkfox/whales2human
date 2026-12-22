@@ -20349,3 +20349,33 @@ ratios. The second script checks 38 date rows using scalar features,
 QR and explicit substitutions on the same selected windows. Its
 final diagnostic counts changes in 134a outcomes after interpolation.
 
+## Sound at the tag
+
+[T-941 report](../theories/failed/sound-at-the-tag.md) · [Plan](sound-at-the-tag-plan.md)
+· [Post hoc limits](sound-at-the-tag-limit.md).
+Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) from Isojunno
+and the 3S teams (CC BY 4.0). Tested on Python 3.14.6. No R runtime
+or manual labels. Keep the file outside this checkout.
+
+```sh
+python3 -m venv ../tag-env
+P=../tag-env/bin/python
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+D=../tag-data
+mkdir -p "$D"
+curl -fLsS https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+"$P" -IB experiments/sound_at_the_tag.py "$D/Manuscript_mtab_etab.Rd" --details --bounds
+```
+
+The reader verifies SHA-256
+`966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+Expect 512 training and 654 evaluation minutes, mean absolute error
+18.38063 m for persistence, 19.58670 for Schedule and 19.57601 for
+Energy. The optional bounds give .07771 and .03892 m maximum gains.
+Omit `--details` to suppress individual predictions. Row keys are the
+receiver tag and UTC milliseconds at the start of the cue minute.
+Positive change means deeper. Matched values are mean absolute errors
+over donor levels. Swap values are signed predictions. Missing donor
+or observer values appear as nan. The mode rows average over deployments
+that include that mode.
+

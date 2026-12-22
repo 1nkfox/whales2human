@@ -654,6 +654,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#936](https://github.com/DenisSergeevitch/whales2human/pull/936) | [T-936](theories/current/motion-transfer-test.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) recording keys, dates, wearer IDs, starts, local roles and gaps with [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure, angles and acceleration for 22 tags. Compare 133a and 134a recording keys, starts and gaps against [Sharma et al. S01](#s01-dominica-dialogues) for clock alignment only. No source files included. |
 | 2026-12-21 | @ZabelinK · [#939](https://github.com/DenisSergeevitch/whales2human/pull/939) | [T02 · Training weights in #469](experiments/paired-wait.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for same-date matches, roles, marks and waits. Reuse 10 Hz pressure from eight [S06](#s06-depth-and-posture) v2 tags by Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen for levels and five-second changes in the [training comparison](experiments/paired-wait.md). |
 | 2026-12-21 | @weals-theater · [#940](https://github.com/DenisSergeevitch/whales2human/pull/940) | [T-940](theories/failed/tilt-side.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, recording keys, roles, wearer IDs, starts and gaps. Use [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure and angles for 22 tags with acceleration coverage as in [#936](https://github.com/DenisSergeevitch/whales2human/pull/936). Score joint changes of pressure step and absolute mean sine of pitch. No raw data included. |
+| 2026-12-21 | @weals-theater · [#941](https://github.com/DenisSergeevitch/whales2human/pull/941) | [T-941](theories/failed/sound-at-the-tag.md) | Reuse [S148M](#s148m-norwegian-minute-records) exposure periods, tag measurements and minute histories. Train on 2016, forecast signed depth changes in 2017 and swap receivers. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1782,6 +1783,18 @@ sw17_186a/b, and depth and session labels of the other tags as unrelated
 comparison series. Dives are runs of at least ten minutes at 20 m or
 deeper. `RC_prop` is read only in the first two minutes of each dive.
 No rows redistributed.
+
+[T-941](theories/failed/sound-at-the-tag.md) uses the 2016 and 2017
+3S experimental sessions in this same release. Join etab Tag_ID,
+Focal, Session and UTC endpoints to mtab minutes. Use depth_first,
+depth_mean, pitch_mean, fl_rate, nBUZZ, RC_prop and BUZZ_prop plus
+schedule and the separate minute SELmax and SPLmax. Audit SLmax
+labels and running maxima. Only the approached animal contributes
+a target. Use secondary tags sw17_182a and sw17_186a for substitutions.
+See the [field definitions and pinned files](#s148m-norwegian-minute-records)
+and [methods and Table 2](https://doi.org/10.1242/jeb.219741) for the
+distinction between minute and running maxima. Derived error comparisons
+only. No original records or positions included.
 
 ## S101C Clock comparison
 
