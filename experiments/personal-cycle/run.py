@@ -252,3 +252,33 @@ def shrinkage():
 single('free')
 single('memory')
 shrinkage()
+
+
+def conditional():
+    rows = []
+    for d in sorted({v[0] for v in windows}):
+        subset = [v for v in windows if v[0]==d]
+        for j,(_,w,tag,i,x,z,y) in enumerate(subset):
+            age = starts[i]-max(t for t in other[key[i]] if t<starts[i])
+            rows.append((d,w,y,[1,x,ticks[i][1]-starts[i],float(depths[i]['depth_m']),
+                                 abs(float(depths[i]['vertical_ms'])),age,z,subset[j-1][5],z*x]))
+    F = np.array([r[3] for r in rows])
+    Y = np.array([r[2] for r in rows])
+    output = []
+    for d in sorted({v[0] for v in rows}):
+        train = [i for i,r in enumerate(rows) if distant(r[0],d)]
+        counts = Counter(rows[i][0] for i in train)
+        ids = Counter(rows[i][1] for i in train)
+        wt = np.sqrt([1/counts[rows[i][0]] for i in train])
+        test = [i for i,r in enumerate(rows) if r[0]==d and ids[r[1]]>=3]
+        preds = []
+        for add in [[],[6],[7],[6,8]]:
+            X = F[:,list(range(6))+add]
+            beta = np.linalg.lstsq(X[train]*wt[:,None],Y[train]*wt,rcond=None)[0]
+            preds.append(X[test]@beta)
+        for i,p in zip(test,zip(*preds)):
+            output.append((rows[i][1],d,Y[i],*p))
+    evaluate('pull-conditional',output)
+
+
+conditional()

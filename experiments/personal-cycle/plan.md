@@ -119,3 +119,10 @@ least squares using intercept, x, current duration, onset depth, absolute
 vertical speed and age in seconds of the last role 2 onset against
 adding z, rotated z or z plus its interaction with x (raw product).
 Use minimum norm solution, no clipping. No confirmatory claim.
+
+2026-12-22 audit of the conditional result (.058845 to .057604).
+Recompute with decimal clocks and normal equations, inspect slope signs
+and repeat paired addition of z to just intercept and x on the same rows.
+Also run both comparisons forward only (same 155 as pull-past), skipping
+folds with no eligible target. This probes sensitivity to nuisance terms
+and calendar direction after seeing gains on 9/10 dates.
