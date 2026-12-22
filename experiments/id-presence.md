@@ -68,6 +68,49 @@ ease of attribution. Historical rows lack reliable within-day times
 and independent source confirmation. The next comparison needs
 independently tracked adults with equal recording effort on new dates.
 
+## Post-review checks on calendar gaps and sample sizes
+
+@YevgeniyMovsesov provided an independent recount with Claude Code from
+the plan alone. It reproduced the sample and all four headline scores.
+The following exact sensitivities address that review. The original
+decision rule and sampled results above remain unchanged.
+
+Three transitions in J compare 3 and 4 May 2008. Those dates could
+belong to one encounter. Applying [#1200's two-day minimum](id-verification-plan.md)
+to the frozen transitions removes those comparisons but retains 4 May
+as an earlier reference for later dates. The remaining 13 transitions
+on 10 target dates give **73.51% for three calls versus 74.17% for
+counts** (−0.66 points), with 80.00% for all calls. The count rule
+still leads by a small margin.
+
+Deleting 4 May entirely also changes which earlier bundles predict
+later results. That deletion reverses the comparison to +24.84 points.
+Deleting 9 February 2009 gives −16.68 points on the original sample
+and −14.76 with the two-day minimum. Omitting J gives +8.88 points
+either way. The sign depends on the encounter and unit mix. Neither
+version supports a reliable advantage for three calls.
+
+| Target year | Transitions | Target dates | References from earlier years |
+|---|---:|---:|---:|
+| 2005 | 2 | 2 | 0 |
+| 2008 | 4 | 2 | 1 |
+| 2009 | 2 | 2 | 2 |
+| 2010 | 8 | 5 | 3 |
+
+Only six transitions span years, with gaps of 272–1,821 days. Three
+calls scored 65.89% against 70.00% by count on those five target dates.
+The ten same-year comparisons gave 74.26% against 77.38% on seven dates.
+One date contributes to both groups. These are descriptive subsets
+below the eight-date minimum. The split holds out later dates for each
+pair. Entire calendar years were never reserved.
+
+Four of 26 distinct target bundles contain just three or four entries.
+For 5981 on 30 March 2010 every draw takes all three. Equal draw sizes
+cannot equalize recording effort or yield independent repetitions.
+In U, 5151 and 5562 each had nine entries on 1 February 2010. The count
+rule therefore earns half credit on 11 February despite target sizes
+of 12 and 23.
+
 ## Replay
 
 Run the [standard-library script](id_presence.py) from the project root.

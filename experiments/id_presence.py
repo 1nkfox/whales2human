@@ -99,11 +99,9 @@ def sample(data, rng, alt=None):
         yield {k: Counter(source[k][j] for j in js) for k, js in positions.items()}
 
 
-def exact_check(data, edges):
+def exact_scores(data, edges):
     """Post-score check using all triplets and shared type counts."""
     used = {k for e in edges for k in e}
-    print("used bundles, rows, adults", len(used), sum(len(data[k]) for k in used),
-          len({k[2] for k in used}))
     choices = {}
     for k in used:
         weights = Counter(tuple(sorted(t)) for t in combinations(data[k], 3))
@@ -121,7 +119,41 @@ def exact_check(data, edges):
             total += prod(weights)
             correct += prod(weights) * credit(margin)
         check[edge] = correct / total
-    return average(edges, check)
+    return check
+
+
+def review(data, variants, counts, full, exact):
+    """Post-review sensitivity. Preserve the frozen successive-date links."""
+    edges = variants[None]
+    used = {k for e in edges for k in e}
+    targets = {k for e in edges for k in e[2:]}
+    print("used bundles, rows, adults", len(used), sum(len(data[k]) for k in used),
+          len({k[2] for k in used}))
+    print("target bundle sizes", Counter(len(data[k]) for k in targets))
+    for e in edges:
+        if counts[e] == .5:
+            print("count tie", e, [len(data[k]) for k in e])
+    print("cross-year gap days", sorted((e[2][0]-e[0][0]).days for e in edges
+                                        if e[2][0].year != e[0][0].year))
+
+    def separated(subset):
+        return [e for e in subset if (e[2][0]-e[0][0]).days >= 2]
+
+    def summarize(label, subset):
+        c, t, f = (average(subset, s) for s in (counts, exact, full))
+        print(label, len(subset), len(daily(subset, counts)), c, t, f, t-c)
+
+    print("review: subset transitions dates count exact full exact-count")
+    for omit, subset in variants.items():
+        summarize(("omit", omit), subset)
+        summarize(("two-day minimum, omit", omit), separated(subset))
+    for year in sorted({e[2][0].year for e in edges}):
+        rows = [e for e in edges if e[2][0].year == year]
+        print("target year, transitions, dates, prior-year references", year,
+              len(rows), len(daily(rows, counts)), sum(e[0][0].year < year for e in rows))
+    for cross in (False, True):
+        summarize(("cross-year", cross), [e for e in edges
+                  if (e[0][0].year != e[2][0].year) == cross])
 
 
 def main(data):
@@ -154,7 +186,9 @@ def main(data):
     print("omit, transitions, count three full")
     for omit, subset in variants.items():
         print(omit, len(subset), *(average(subset, s) for s in scores))
-    print("post-score exact check", exact_check(data, main_edges))
+    exact = exact_scores(data, edges)
+    print("post-score exact check", average(main_edges, exact))
+    review(data, variants, counts, full, exact)
     rng = Random(142)
     stats = [[], []]
     for _ in range(1999):
