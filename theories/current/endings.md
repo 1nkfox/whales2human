@@ -118,4 +118,26 @@ all click times in the target call agree with the original within
 1 ms. In 48, every comparison call agrees too. Counting both tables
 together would count most of the same evidence twice.
 
+## Whose clicks follow the gap?
+
+The [ending forecast](../../discoveries/closing.md) counts the clicks
+left in an annotation. Could the last few come from a second whale?
+[#348](https://github.com/DenisSergeevitch/whales2human/pull/348)
+points out that two similar-sized whales can have similar pulse spacing.
+Could we compare the sound at the two microphones instead?
+
+In [#1450](https://github.com/DenisSergeevitch/whales2human/pull/1450),
+@aumkara found [seven possible stereo excerpts](../../experiments/closing-audio-results.md)
+from one recording on 2015-03-02. The timing check passed even when
+we moved the known example by 25 ms. That failed a required control,
+so we accepted **none of the seven**. Even assuming the placements,
+only one of four comparisons with a second series passed the checks.
+We needed three.
+
+Start with a recording whose clock is known. Have independent observers
+locate the sources on both sides of the gap without seeing the endings.
+Check that a decoy points to different peaks: on one four-click series,
+[reversing the intervals](../../experiments/closing-audio-results.md#when-reversal-tests-the-same-peaks)
+picked exactly the same four peaks on each channel.
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
