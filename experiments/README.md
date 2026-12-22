@@ -40664,3 +40664,18 @@ python3 -I -B experiments/arrival_time_body.py "$T" "$D"
 
 Expect a 23.4196 m necessary sum for the two offsets, +0.5656 ms in the final 15° check with offsets differing by at most 5 m in the adverse direction, and a 46.3591–47.0° bracket for the fixed 15 m case with opposing half-millisecond margins. The study distinguishes acoustic fits, the moving envelope, and the static geometry of just the two shortest-gap trains.
 
+## An opening and the listener's swim cycle
+
+T02 · [Plan](listener-cycle-plan.md) · [Result](../theories/failed/listener-cycle.md) · [Detection limits](listener-cycle-power.md) · [Changing opportunities](listener-cycle-feedback.md)
+
+Use CPython 3.13 with NumPy 2.5.5. From the project root set `D` to the local data directory. Place the [Assayag et al. retagging](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/retagged.csv` (separate terms unclear) and the [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) numeric tag files in `$D/S06/` (CC BY 4.0). Both reuse Dominica Sperm Whale Project deployments. No data included. Validate the CSV and the 16 selected pressure and pitch files against pinned hashes, including [this manifest](translator/sensors.sha256), in each run.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -I -B experiments/listener_cycle.py "$D"
+python3 -I -B experiments/listener_cycle_limits.py "$D"
+python3 -I -B experiments/listener_cycle_stop.py "$D"
+```
+
+Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.069462 and gain .008021 on the full marks. Removing disputed credits gives −.049024 and .006308. Under doubling, look for a screened 55-clock power bracket near .1331 and the screened next-start limit .25487. Roundoff can change trailing digits. Two independent implementations checked the grid, fitted phase and forecast. Small exact tests check the power calculations. No manual outcome decisions.
+
