@@ -41102,7 +41102,7 @@ SHA-256 prefixes of the outputs: `by_date.csv` cc66ae0d (byte-identical to the g
 
 [Result](../theories/current/two-kinds.md) · [First plan](two-kinds-plan.md) · [Follow-up plan](two-kinds-follow-plan.md) · [Expected output](two-kinds-output.txt)
 
-Keep the inputs outside the checkout in `D`: `S182C/clickspec.csv` ([S182C](../SOURCES.md#s182c-click-spectra)), `S19A/retag.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels)) and the 16 [S06](../SOURCES.md#s06-depth-and-posture) `prh` files listed in [two-kinds.sha256](two-kinds.sha256) in `S06/`. The first programs check every file they read. Python 3.12 with NumPy, SciPy and, for the second program, pandas. The programs import `two_kinds.py` from their own folder, so leave out `-I`. No manual steps.
+Keep the inputs outside the checkout in `D`: `S182C/clickspec.csv` ([S182C](../SOURCES.md#s182c-click-spectra)), `S19A/retag.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels)) and the 16 [S06](../SOURCES.md#s06-depth-and-posture) `prh` files listed in [two-kinds.sha256](two-kinds.sha256) in `S06/`. Every program checks the files it reads. Python 3.12 with NumPy, SciPy and, for the second program, pandas. The programs import `two_kinds.py` from their own folder, so leave out `-I`. No manual steps.
 
 ```sh
 python experiments/two_kinds.py "$D" counts           # depth only

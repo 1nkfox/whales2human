@@ -136,7 +136,7 @@ from scipy import io
 press = {}
 for w, v in F.NEW.items():
     for f in v:
-        m = io.loadmat(root + f"/S06/{f}prh{13 if f == 'sw16_134a' else 10}.mat", variable_names=["p", "fs"])
+        m = io.loadmat(K.checked(root, f"S06/{f}prh{13 if f == 'sw16_134a' else 10}.mat"), variable_names=["p", "fs"])
         press[f] = m["p"].ravel(), float(m["fs"].ravel()[0])
 
 

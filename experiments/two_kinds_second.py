@@ -1,13 +1,32 @@
 """Second program for both plans, written with pandas and without importing the first. python experiments/two_kinds_second.py INPUTS"""
+import hashlib
+import io
 import pathlib
 import sys
 
 import numpy as np
 import pandas as pd
-from scipy import io, optimize, stats
+from scipy import optimize, stats
+from scipy.io import loadmat
 
 root = pathlib.Path(sys.argv[1])
-tab = pd.read_csv(root / "S19A/retag.csv", low_memory=False)
+
+
+def source(name):
+    """The bytes of one input, refused if missing or not the listed version. Written apart from the first program."""
+    listed = dict(reversed(line.split()) for line in pathlib.Path(__file__).with_name("two-kinds.sha256").read_text().splitlines())
+    path = pathlib.Path(root) / name
+    if name not in listed or not path.is_file():
+        sys.exit(f"refused, missing or not listed: {name}")
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != listed[name]:
+        sys.exit(f"refused, not the listed version: {name} {digest}")
+    print("verified", digest, name)
+    return io.BytesIO(data)
+
+
+tab = pd.read_csv(source("S19A/retag.csv"), low_memory=False)
 tab = tab[tab.Focal == 1].copy()
 tab["day"] = tab.Tag.str[2:5]
 g = [f"ICI{i}" for i in range(1, 41)]
@@ -18,10 +37,10 @@ twice = set(pair.codaNUM2018[(gap <= .002).all(1)])
 tab = tab.sort_values(["Tag", "TsTo"])
 last = (tab.TsTo + tab.Duration).groupby(tab.Tag).shift()
 tab["bout"] = (~(tab.TsTo - last < 10)).groupby(tab.Tag).cumsum()
-meta = pd.read_csv(root / "S58B/codamd.csv")
+meta = pd.read_csv(source("S58B/codamd.csv"))
 c = tab.merge(meta[["codanum", "Duration", "codatype", "handv", "whale"]], left_on="codaNUM2018", right_on="codanum", suffixes=("", "_m"))
 c = c[((c.Duration - c.Duration_m).abs() <= .001) & ~c.codaNUM2018.isin(twice)]
-spec = pd.read_csv(root / "S182C/clickspec.csv")
+spec = pd.read_csv(source("S182C/clickspec.csv"))
 hz = np.array([float(h) for h in spec.columns[2:]])
 use = (hz >= 1000) & (hz < 10000)
 raw = np.log(spec.iloc[:, 2:].to_numpy()[:, use])
@@ -33,7 +52,7 @@ X = raw - raw.mean(1, keepdims=True)
 
 def depth(tag, t):
     f = next((root / "S06").glob(f"sw??_{tag[2:]}prh*.mat"))
-    m = io.loadmat(f, variable_names=["p", "fs"])
+    m = loadmat(source(f"S06/{f.name}"), variable_names=["p", "fs"])
     return m["p"].ravel()[np.floor(m["fs"].ravel()[0] * t).astype(int)]
 
 

@@ -194,13 +194,30 @@ added after the independent check
   all whales, 30 m and deeper: T +0.0333 [+0.0129, +0.0536]; ATWOOD +0.033 (S 32.6, n 197), FORK +0.013 (S 0.7, n 22), PINCHY +0.083 (S 1.6, n 33), TBB +0.010 (S 3.9, n 37), FRUIT +0.069 (S 1.9, n 26), JOCASTA +0.021 (S 10.9, n 44), SAM +0.078 (S 3.3, n 38), LAIUS +0.023 (S 1.0, n 17), SOPH +0.007 (S 1.5, n 14)
 
 # second program
+verified 17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856 S19A/retag.csv
+verified e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899 S58B/codamd.csv
+verified f9a0c5589022eb77c8947ed0b7db4c271ab4d8caa739cacf15fd7b6517ab1c60 S182C/clickspec.csv
 FIRST TEST
+verified 3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861 S06/sw15_061bprh10.mat
 sw061b: 102 clicks, middle 0.1863, two kinds 0.0516, slide 0.3680; log-likelihood per click, two ends minus slide -0.066
+verified 4eb203ba4c8e54d6a8531677f4bcaae9f7388c2899bfa65f1e012993b87491bc S06/sw15_085aprh10.mat
 sw085a: 65 clicks, middle 0.8000, two kinds 0.0029, slide 0.6783; log-likelihood per click, two ends minus slide -3.678
+verified 3ea8e4faaeaba078b3497b354ee3f0212bd42bd3a08940d435ce816a0d1ec371 S06/sw15_090aprh10.mat
 sw090a: 45 clicks, middle 0.6444, two kinds 0.0240, slide 0.5447; log-likelihood per click, two ends minus slide -1.123
 K +0.9384
 all tags: -1.398 [-2.160, -0.551], bouts resampled
 FOLLOW-UP, one regression per whale with a dummy for each tag and coda type
+verified 782295a97a144402a26f8b107704b21247c3b68ade1e96912a7e33f5c5942c4e S06/sw14_119bprh10.mat
+verified f8a49612a76605918ee1876c7d5b16911c81ad5a3e2c3ced080f019aa879d82e S06/sw15_091aprh10.mat
+verified 10bc24d323132cfc7db2fbde61b60b9dd98e6ec460ed84d7e96b86cac378aac5 S06/sw15_097aprh10.mat
+verified 22565bea4ff573ea949fd30f37bd0ce32a242f5a995c503c2feaa39929d7460c S06/sw14_106aprh10.mat
+verified f0a42b091984a804904e307dec6a76041d9007ec9c511731f23d9bd554a1fee6 S06/sw14_114bprh10.mat
+verified 06f68cfe256c7cb2e5f8cc4cab128b8bb4d399bf58aebb8ddd2094a639066261 S06/sw16_133aprh10.mat
+verified b7baa5cc481c90b2492d3cb0ade81c56fd33735ef0a8d885e965e5388c059853 S06/sw15_091bprh10.mat
+verified 7e86b54c24c9d9d19a9d8ab12951967abaf66274f92c1cb2a211cdc46cc46792 S06/sw15_100aprh10.mat
+verified c325460e2ad22bbdc32c7c736cf769d5f2fdedbf7959d04efdc71ea652349ed6 S06/sw16_134aprh13.mat
+verified 4d379bf111dc7341e2115b9fc4dc101b877f0358a546630e89f8c696a008467b S06/sw15_100bprh10.mat
+verified e15234d27247d4f55229e7116210c88b654761db105df60cff16fb31ef0fe274 S06/sw16_115bprh10.mat
   whale  codas  slope       S  rank correlation
     TBB     47 0.0214  3.9886            0.0897
   FRUIT     26 0.0689  1.8758            0.2834
