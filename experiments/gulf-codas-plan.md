@@ -96,7 +96,8 @@ Each set copies the two hours of 7 July, thinned to 30–100% of their calls. Al
 - **7 July, everything.** Two hours, 404 calls. With this scorer: 9 joins and 17 waits, C = 1.28 (0.21 to 7.87). The run came first in 0.42 of 31 pairs, and in 0.38 of those 10–60 s apart. The rules above were chosen after seeing this day.
 - **The other hours, counts only.** Calls per 50 s, how many had a clear spacing, and their level. The rule for hours was chosen so that they fill the 40.
 - C on the tags and off Hawaii.
-- **Not seen:** any time, rhythm, spacing, picture or sound of a call outside 7 July.
+- **Pictures of feeding.** While looking for a recorder we drew 16 four-minute pieces of this one from other days (22 May to 23 September) to check for whales. They showed clicks and no clear codas. One of the scanned pieces, the first minutes of 28 July 01:03, belongs to a chosen hour. A partial search of the NOAA recorder 10 km away found the same exchange of 7 July and no other clear codas.
+- **Not seen:** any time, rhythm, spacing, picture or sound of any call found by this detector outside 7 July.
 
 We expect C between 1 and 2 and no clear order.
 
