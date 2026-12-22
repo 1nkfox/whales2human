@@ -16,7 +16,7 @@ Take separate medians of the lower and upper endpoints. This encloses the median
 
 ## Attainable switches
 
-Scan all triples of low, unity and high in each of six bands. For a nominally separated pair try 729² combinations of weights, one per coda, and the 729 diagonal choices where both codas share the filter. Require every originally accepted mark in those two codas to have a unique interior maximum with normalized correlation ≥.7 and the same numerical guard on its winning margin. All enumerated peaks fall within the outer bounds. At the primary budget and screen, just three nominal separations can disappear, each even on the diagonal.
+Try low, unity or high in each of six bands, giving 3⁶ = 729 vectors per non-unity budget. For a nominally separated pair try 729² combinations of weights, one per coda, and the 729 diagonal choices where both codas share the filter. Require every originally accepted mark in those two codas to have a unique interior maximum with normalized correlation ≥.7 and the same numerical guard on its winning margin. All enumerated peaks fall within the outer bounds. At the primary budget and screen, just three nominal separations can disappear, each even on the diagonal.
 
 | S19A lines | Common gains from low to high frequency | Original gap | New gap | Lowest correlation |
 | --- | --- | ---: | ---: | ---: |
