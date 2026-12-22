@@ -35523,6 +35523,7 @@ P="$D/env/bin/python"; E=experiments/who-bends-first
 "$P" -I $E/corrected.py "$D/S06" --plan
 "$P" -I $E/corrected.py "$D/S06"
 "$P" -I $E/review.py "$D/S06"
+"$P" -I $E/table_061.py --check $E/departures-061.csv
 "$P" -I $E/checks.py "$D/S06"
 "$P" -I $E/after.py "$D/S06"
 "$P" -I $E/recount.py "$D/S06"

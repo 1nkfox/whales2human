@@ -65,3 +65,8 @@ $ review.py S06
 true clocks: 10 pairs, median gap 4.3 s, within 10 s 70%, second bent after the first was gone 70%
 clocks moved by 5 to 90 min: 349 pairs, median gap 27.4 s, within 10 s 19%, second bent after the first was gone 95%
 every pair last above 10 m within 60 s, however short the stay: 12, median gap 4.7 s, within 3 s 3, within 10 s 9
+
+$ table_061.py --check departures-061.csv
+departure 1: 0.1 s from the first bend to the second
+departure 2: 15.7 s from the first bend to the second
+departure 3: 4.6 s from the first bend to the second

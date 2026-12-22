@@ -31,6 +31,7 @@ The bend is now 10 degrees below the tag's own median pitch from 120 to 20 s bef
 
 All ten corrected gaps, in seconds: 10.2 (119), 0.1, 15.7, 4.7 (061), 4.8, 0.4, 0.5, 3.9 (090), 24.4, 3.6 (091).
 
+- **The three pairs of 2 March 2015 can be checked without the 31 MB file.** [This table](../../experiments/who-bends-first/departures-061.csv) holds depth and pitch of 061b and 061c around each departure, from Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0). A short program gives the gaps from the table alone. @DenisSergeevitch recomputed the other seven.
 - **Without any pitch** the picture is the same: from the first whale below 2 m to the second, median 4.0 s, 4 within 3 s, 7 within 10 s.
 - Without the two shifted departures: 8 pairs, median 4.7 s. Other stretches for the level and limits of 5 or 20 degrees give 3.9 to 4.3 s.
 - **The clock decides the verdict.** Moved by −2, −1, +1 and +2 s, there are 5, 5, 3 and 5 pairs within 3 s.
