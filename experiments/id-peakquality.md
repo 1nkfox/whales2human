@@ -137,3 +137,32 @@ query averages, but it gave only 236/273 and 269/310 precision.
 On the eight screen queries every method recovered two. Cycling to
 the next template can retain a source and is even identical when only
 one query is present. The screen had only two mixed queries.
+
+## Review without BLE recordings
+
+[Unfiltered picks](id-peakquality-picks.jsonl) · [Scorer and export](id_peakquality_picks.py) · [Output](id-peakquality-picks.txt)
+
+Each derived record has a direction, AMAR384 file timestamp, zero-based
+20 s block, anchor and receiving track IDs, first-occurrence flag and
+receiving marks in block seconds for the target and other tracks.
+Each pick lists its time and the level and full logits before filtering.
+The scorer retains nonnegative logits and requires at least four picks.
+It recomputes one-to-one matches, hits on other tracks and series
+recovery. This checks scoring of the main unshifted queries only.
+It cannot verify source labels, peak extraction or the lag search.
+Run with Python and NumPy alone.
+
+```sh
+python3 -IB experiments/id_peakquality_picks.py
+```
+
+The [Newton check](id_peakquality_check.py) and [output](id-peakquality-check.txt)
+cover the 13 training files and all 40 BLE files. The label audit uses
+interval bounds on sorted mark times. The independent Newton solve
+compares both filters with the original L-BFGS fits before any picks.
+After preparing the caches in the recording replay above, run
+
+```sh
+python3 -IB experiments/id_peakquality_check.py "$src" ../inputs
+python3 -IB experiments/id_peakquality_picks.py "$src" "$mono" ../inputs experiments/id-peakquality-picks.jsonl
+```
