@@ -24581,3 +24581,13 @@ python3 -IB experiments/coda_809_check.py "$RETAG" "$SENSORS"
 ```
 
 The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to begin 134 4 0.61994639 0.56874498. Main is wearer and other pools nonwearer marks. H2all pools durations across roles, H3e uses regular timing and H3r reflects the interiors.
+
+### After review
+
+Run the additional [review checks](https://github.com/DenisSergeevitch/whales2human/pull/809#pullrequestreview-6453492351) with the same source paths and both original scripts present.
+
+```sh
+python3 -IB experiments/coda_809_revise.py "$RETAG" "$SENSORS"
+```
+
+Counts follow the tag order in the report. Read columns as panel, comparison, cases required per date (1 or 5), retained calls, dates, marked fraction, shifted fraction, positive dates and omission limits. H3e50 and H3r50 filter each template separately. H3eboth and H3rboth share the common displacement screen. Expect later 1clear 5 69 5 0.322899 0.294203 and later 4 5 71 4 0.504953 0.530178.

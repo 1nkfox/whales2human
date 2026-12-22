@@ -76,3 +76,40 @@ Annotations can mix callers and paths. Sensor filtering can blur onset timing. N
 ## Next test
 
 Test complete calls on a new day with an independent acoustic clock and a motion channel sampled faster than the click rhythm.
+
+## After review
+
+22 December 2026 · [Maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/809#pullrequestreview-6453492351) · after the original scores were known
+
+The following checks were added after scoring. The original four decisions above remain the decisions under the written plan. None of these analyses rules out click-scale movement below the measurement resolution.
+
+### Explicit exclusions
+
+Use only the ten tag suffixes listed above. Exclude codaNUM2018 7284–7288, 7452–7454, 7564–7569, 8533–8544, 8566–8573 and 8610–8626 inclusive, including the additional T-207 cases. Exclude counts outside 3–12, missing or nonpositive required gaps and summed durations over two seconds. This leaves 965 and 403 eligible marks across both roles. Require finite bracketing samples, including shifts, from before the earliest shoulder to the latest possible substituted end. Discard the final 60 s of each tag. For 114b, 119b, 078a, 085a and 090b additionally stop 30 s before release bounds 23390, 31620, 35600, 34260 and 32485 tag seconds respectively. No assumption that other calls are absent is needed.
+
+### H1 interference and H3 resolution
+
+Screen the closed ±0.3 s interval centered four seconds before each start against every annotated wearer span on that tag, including long or disputed rows as possible interference only. A clear control means no marked overlap. Unmarked signals and nearby movements could remain.
+
+For H3 use the mean absolute difference between chronological interior positions and the corresponding sorted substitute positions. Set a 50 ms minimum displacement under each alternative separately, and require both together for the common sample. This is half a 10 Hz sample interval. The screen reduces nearly identical comparisons without establishing that interpolation can resolve individual marks. Regular spacing moved too little on 77 of 343 and 81 of 159 calls, including all 15 on 097a. Reflection alone retained 283 and 87 calls before the date floor.
+
+### Small dates
+
+For these sensitivities require five eligible cases per date per comparison, so no single observation can account for a full date or more than one fifth of that date. The table shows equal-date fractions. The final column gives the paired marked-minus-earlier range on leaving out each retained date.
+
+|Panel|Comparison|Calls|Dates|Marked|Earlier|Omission range|
+|---|---|---:|---:|---:|---:|---:|
+|Development|H1 clear|159|5|0.2728|0.2677|−0.0770 to +0.0458|
+|Later|H1 clear|69|5|0.3229|0.2942|+0.0109 to +0.0359|
+|Development|H1 overlap|184|5|0.2893|0.3281|−0.0753 to +0.0140|
+|Later|H1 overlap|90|5|0.3236|0.3086|−0.0267 to +0.0500|
+|Development|H3 regular, common|266|5|0.4865|0.5050|−0.0615 to +0.0799|
+|Later|H3 regular, common|78|4|0.5407|0.5559|−0.0653 to +0.0707|
+|Development|H3 reflected, common|266|5|0.4798|0.4162|−0.0550 to +0.1678|
+|Later|H3 reflected, common|78|4|0.5078|0.4591|+0.0044 to +0.1163|
+|Development|H4|260|5|0.5375|0.5017|−0.0322 to +0.1183|
+|Later|H4|71|4|0.5050|0.5302|−0.0942 to +0.0433|
+
+The only later H4 mark on 097a was a win at both clocks. Its exclusion removes almost ten percentage points of apparent accuracy. H2 retains its original support and date-omission miss. The separate calculation checks the original wearer counts and scores within each date before the additional summaries are reported.
+
+[Additional calculations](../../experiments/coda_809_revise.py) use the original input versions. The original plan and scores are preserved.
