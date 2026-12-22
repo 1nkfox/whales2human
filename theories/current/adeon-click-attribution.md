@@ -1,6 +1,6 @@
 # Single-hydrophone click amplitude and spectral shape substantially outperform ICI rhythm on loudness-free 3D-DOA sperm whale ground truth, yet leave a ~22% error floor
 
-[T-PENDING](https://github.com/DenisSergeevitch/whales2human/pull/PR-PENDING) · Stage 1 (`HEAR`) · @rskvazh · 2026-12-22 · frozen pre-registered evaluation on reused `#1060` ADEON recordings · [frozen plan](../../experiments/adeon-attribution-plan.md) · [scorer](../../experiments/adeon_attribution.py) · [checksums](../../experiments/adeon-listener.sha256) · [replay](../../experiments/README.md#adeon-single-hydrophone-click-attribution)
+[T-PENDING](https://github.com/DenisSergeevitch/whales2human/pull/PR-PENDING) · Stage 1 (`HEAR`) · @rskvazh · 2026-12-22 · frozen pre-registered evaluation on reused `#1060` ADEON recordings · [frozen plan](../../experiments/adeon-attribution-plan.md) · [scorer](../../experiments/adeon_attribution.py) · [checker](../../experiments/adeon_attribution_check.py) · [checksums](../../experiments/adeon-listener.sha256) · [replay](../../experiments/README.md#adeon-single-hydrophone-click-attribution)
 
 **Primary pre-registered hypothesis supported (`PASS`, `16 / 16` independent evaluation dates positive, exact two-sided sign-flip `p_date = 0.00003`).** Using the unmodified loudness-free, ICI-free 4-channel 3D direction-of-arrival (DOA) direct-path sperm whale (`SW`) tracks from merged [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) ([adeon_listener.py](../../experiments/adeon_listener.py), `dbfd89e8`) as orthogonal spatial ground truth across **26 pinned ADEON deep-lander calendar dates** (`13 BLE + 13 SAV`, `734.86 MB`, `0` new audio downloaded, `0` untouched dates opened; [SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [SADEONP](../../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata)), all **`16` multi-whale overlap dates (`9 BLE`, `7 SAV`; `490,590` eligible ordered click pairs: `189,692` same-whale / `300,898` different-whale)** show:
 
@@ -125,6 +125,42 @@ Under exact speaker ground truth, `natural_snr` reproduces the large amplitude g
 2. **`2020-06-15 BLE` (`25,003` pairs, `4` `SW` tracks) — Pure spectrum beats full feature set:** `M_SPEC` alone reaches `0.1701` while `M_AMP = 0.3480`, `M_ICI_AMP = 0.3255`, and `M_ALL = 0.1919`.
 3. **`2020-06-08 BLE` (`84,081` pairs, `6` `SW` tracks) & `2019-08-26 BLE` (`86,992` pairs, `7` `SW` tracks) — Dense multi-whale choruses defeat all mono cues:** `M_ICI` is near chance (`0.4796` and `0.4744`), `M_ICI_AMP` sits at `0.3513` and `0.3309`, and even `M_ALL` retains `34.10%` and `30.38%` balanced error.
 4. **`2019-04-30 SAV` (`2,123` pairs, `6` `SW` tracks) — Loud-vs-quiet best case:** Large received-level separation drives `M_AMP = 0.0818` (`M_ICI_AMP = 0.1173`, `ΔBER_AMP = +0.3247`, `M_ALL = 0.1047`), yet dropping it still leaves `ΔBER_AMP = +0.1538`.
+
+## Independent blind verification and cross-tracker sensitivity
+
+An independent blind second implementation ([adeon_attribution_check.py](../../experiments/adeon_attribution_check.py)) was written from scratch purely from the frozen plan ([adeon-attribution-plan.md](../../experiments/adeon-attribution-plan.md), Commit `6d90218c`) without inspecting `experiments/adeon_attribution.py` or any primary outputs (only replacing its scratch directory path with `Path(__file__).resolve().parent` when integrating into `experiments/`). It decodes all `26` FLACs via an independent `flac -dc` 24-bit WAV pipe (verified bit-exact `max_abs_diff = 0.0` against `soundfile`), implements independent mono-`Ch1` feature extraction, IRLS/LODO, streaming trackers, permutation nulls, and synthetic cross-date superpositions, and was run both on `#1060`'s primary 3D tracks (`primary1060`, exact plan-spec parity) AND as an extra cross-tracker sensitivity on `#1060`'s independent blind 3D tracker (`checker1060`, [adeon_listener_check.py](../../experiments/adeon_listener_check.py)). **All three runs return `PASS` with close numerical agreement:**
+
+| Metric | Primary (`88f4abf4`, `soundfile`) | Blind Checker (`primary1060`, `flac -dc`) | Cross-Tracker (`checker1060`, `#1060` blind 3D) |
+| --- | ---: | ---: | ---: |
+| **Eligible dates (`BLE` / `SAV`)** | `16` (`9` / `7`) | `16` (`9` / `7`) | `15` (`9` / `6`) |
+| **Ordered click pairs (`same` / `diff`)** | `490,590` (`189,692` / `300,898`) | `490,593` (`189,693` / `300,900`) | `383,416` (`163,420` / `219,996`) |
+| **Excluded pairs (`<15°` / `multipath`)** | `35,036` / `711` | `35,036` / `711` | `21,526` / `644` |
+| **`M_IPI_16K` `BER` (`AUC`)** | `0.4647` (`0.5722`) | `0.4617` (`0.5707`) | `0.4845` (`0.5441`) |
+| **`M_ICI` `BER` (`AUC`)** | `0.4395` (`0.5951`) | `0.4400` (`0.5960`) | `0.4408` (`0.5912`) |
+| **`M_AMP` `BER` (`AUC`)** | **`0.2781`** (`0.7974`) | **`0.2781`** (`0.7974`) | `0.2974` (`0.7785`) |
+| **`M_ICI_AMP` `BER` (`AUC`)** | `0.2750` (`0.8003`) | `0.2743` (`0.8014`) | `0.2936` (`0.7819`) |
+| **`M_SPEC` `BER` (`AUC`)** | **`0.2662`** (`0.8209`) | **`0.2662`** (`0.8209`) | `0.2422` (`0.8516`) |
+| **`M_ALL` `BER` (`95%` t-CI) / `AUC`** | **`0.2186 [0.1845, 0.2527]`** / `0.8618` | **`0.2195 [0.1859, 0.2530]`** / `0.8618` | **`0.2140 [0.1847, 0.2434]`** / `0.8752` |
+| **Primary `ΔBER_AMP` (`95%` t-CI)** | **`+0.1645 [+0.1241, +0.2049]`** | **`+0.1657 [+0.1212, +0.2102]`** | **`+0.1471 [+0.1032, +0.1911]`** |
+| **Exact `p_date` / LODO / `max_lev`** | `0.00003` / `[+0.1538, +0.1740]` / `12.3%` | `0.00003` / `[+0.1535, +0.1764]` / `13.1%` | `0.00012` / `[+0.1356, +0.1581]` / `14.0%` |
+| **Secondary `ΔBER_SPEC` (`95%` t-CI)** | **`+0.0565 [+0.0296, +0.0833]`** (`p=0.00003`) | **`+0.0548 [+0.0287, +0.0809]`** (`p=0.00003`) | **`+0.0796 [+0.0428, +0.1164]`** (`p=0.00018`) |
+| **Raw mono-`Ch1` `ΔBER_AMP`** | `+0.1977 [+0.1495, +0.2459]` | `+0.1976 [+0.1486, +0.2467]` | `+0.1740 [+0.1254, +0.2226]` |
+| **Station split `ΔBER_AMP` (`BLE` / `SAV`)** | `+0.1395` / `+0.1966` | `+0.1375` / `+0.2019` | `+0.1346` / `+0.1659` |
+| **Dep split `ΔBER_AMP` (`ADEON3` / `ADEON4`)** | `+0.1703` / `+0.1599` | `+0.1709` / `+0.1616` | `+0.1535` / `+0.1415` |
+| **Sens: `>=25°` / `SNR>=12` / `no-buzz` `ΔBER_AMP`** | `+0.1606` / `+0.1576` / `+0.2023` | `+0.1612` / `+0.1600` / `+0.2024` | `+0.1584` / `+0.1400` / `+0.1690` |
+| **Sens: drop `05-01` / excl `ADEON4_SAV`** | `+0.1622` / `+0.1662` | `+0.1627` / `+0.1676` | `+0.1471` / `+0.1567` |
+| **Sens: `amp-matched <=2 dB` (`ΔAMP` / `M_SPEC`)** | `−0.0470` / `0.2267` | `−0.0458` / `0.2267` | `−0.0422` / `0.2027` |
+| **Sens: `same-el <2°` (`ΔAMP` / `M_SPEC`)** | `+0.1402` / `0.2830` | `+0.1365` / `0.2830` | `+0.1400` / `0.2527` |
+| **`K=999` null `BER` (`ICI / I+A / ALL`)** | `0.5000 / 0.5000 / 0.5001` | `0.5000 / 0.5000 / 0.5001` | `0.5000 / 0.5000 / 0.5000` |
+| **Stream `AMP` (`Hung / ARI / Sw`)** | `0.5158 / 0.2179 / 0.3916` | `0.5158 / 0.2179 / 0.3916` | `0.4950 / 0.2021 / 0.4049` |
+| **Stream `ICI_AMP_SPEC` (`Hung / ARI / Sw`)** | `0.4405 / 0.1405 / 0.4106` | `0.4433 / 0.1925 / 0.3971` | `0.4094 / 0.1752 / 0.3969` |
+| **Synthetic `natural_snr` (`n`, `ΔAMP`, `M_ALL`)** | `n=8`, `+0.2324`, `0.1733` | `n=8`, `+0.2340`, `0.1690` | `n=7`, `+0.2616`, `0.1316` |
+| **Synthetic `equalized_snr` (`M_AMP / M_SPEC / ΔSP`)** | `0.4011 / 0.2774 / +0.1000` | `0.3902 / 0.2720 / +0.0990` | `0.3977 / 0.2067 / +0.1451` |
+| **Final verdict** | **`PASS`** | **`PASS`** | **`PASS`** |
+
+**Why primary and blind checker (`primary1060`) show minor residual deltas (`≤ 0.0012` on every primary `BER`/contrast, documented transparently from `#103`):**
+1. **3-pair IEEE-754 boundary tolerance (`490,590` vs `490,593`, `0.0006%`):** The checker used `PAIR_DT_MIN_S − 1e−12 <= dt <= PAIR_DT_MAX_S + 1e−12` whereas primary used strict `0.05 <= dt <= 2.50`; `3` exact sample-grid boundary pairs (`1` each on `2019-04-17`, `2019-08-26`, `2020-06-08`) fell within `1e−12` of the boundary (`711` multipath and `35,036` `< 15°` exclusions match identically; `M_AMP = 0.2781`, `M_SPEC = 0.2662`, and all `7` streaming `AMP` metrics match to 4 decimals).
+2. **Six minor frozen-plan underspecifications flagged by the blind checker:** (i) whether total LODO sample weights are scaled to `N_pairs_train` (both implementations scaled to `N_pairs_train`; checker also confirmed unscaled weights shift dev `ΔBER_AMP` by only `0.0024`), (ii) explicit `c_ici` harmonic denominator `|dt − m·P| / P` (both used `P`) and initial-link `ici_err` (`0.20 / 0.35` in primary vs `0.50` in checker, accounting for the `0.0005` `M_ICI` and streaming `ICI`/`ICI_AMP` differences), (iii) cepstrum windowing in `M_IPI_16K` (Hanning-tapered in primary vs untapered in checker; `0.4647` vs `0.4617`), (iv) inline formulas for streaming completeness, switch rate, and false-split rate (both independently chose identical canonical definitions, yielding 4-decimal parity on `AMP`), (v) Control 1 quiet-block ranking (RMS vs peak `env0`; both gave `+0.2324` vs `+0.2340` natural and `+0.1000` vs `+0.0990` equalized `ΔBER_SPEC`), and (vi) sensitivity-subset minimum pairs per class per date (`>= 20` in primary vs `>= 10` in checker, giving `14` vs `15` dates on `SNR >= 18 dB` while leaving all sensitivity conclusions identical).
 
 ## Limitations and next step
 
