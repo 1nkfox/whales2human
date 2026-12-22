@@ -1436,6 +1436,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048). No discovery changed. [T03 · sixth-abroad](theories/failed/sixth-abroad.md) — Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. The target is a sixth click within 300 ms, separate from W01's late slowdown and W04's length forecast.*
 
 2026-12-22 · @weals-theater · [#807](https://github.com/DenisSergeevitch/whales2human/pull/807). No discovery changed. [T-807](theories/failed/coda-807.md) The magnetic rise was not specific to wearer starts and the remaining contrasts missed their margins.
+*Reviewed 2026-12-21 in [#558](https://github.com/DenisSergeevitch/whales2human/pull/558). No discovery changed. [T-558](theories/failed/may-deadline.md) could not recover the May W03 start from worksheet marks at ±2 ms. A possible group at 24.55 s fits only the wider search and leaves two assignments. The timing and source identities remain conditional.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
