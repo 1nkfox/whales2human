@@ -106,6 +106,16 @@ Rests of 184 to 264 s had been left out. A [fourth plan](../../experiments/sleep
 
 The sixth is SOURSOP, a ninth whale, with 15.1. A caution: this tag, 106b, is also the one that showed a rhythm of 12.6 and 12.9 in two windows after it had come off.
 
+## Does the beat quicken after a jolt? Undecided
+
+When a sleeping mammal stirs, its heart speeds up for some seconds. A faint fanning of the tail has no reason to. A [fifth plan](../../experiments/sleeping-heart/plan-5.md), committed in [9d19762](https://github.com/boris-timofeenko/whales2human/commit/9d1976220c321414a35993d96c23b1b6c53a5fcd) before any rate next to a jolt was measured, compared the beat 4 to 42 s after a jolt with the time before it. Of 17 jolts that stand alone on the six accepted tags 10 could be read.
+
+- **Planned: +2.6% (−3.2 to +8.7), p = .18.** Neither shown nor excluded.
+- In the first 20 s alone, reported without a vote, it is +9.4% (+1.8 to +17.5, p = .006, 13 jolts). That is where a heart would show it. But we named the longer window, and we do not claim it.
+- **The second program finds the opposite,** −4.6% on 18 jolts. The two do not even agree on the sign.
+
+So this test does not help to tell a heart from a tail. More jolts, or the original recordings, could.
+
 ## What it means
 
 - A female or young sperm whale asleep at 7 to 19 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. That is what one would expect of its size. A line fitted to marine mammals that rest or glide under water, 105.1 M^−0.22 ([Williams and Davis 2021](https://doi.org/10.1016/j.cbpa.2020.110849)), gives 13.9 a minute at 10 t and 12.7 at 15 t. The line is loose (r² = .54), and the weights are our assumption. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.

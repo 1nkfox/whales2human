@@ -36,3 +36,5 @@ Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 2
 [Fourth plan](plan-4.md): `new.py` on a folder with 14_106b, 15_085a and 15_090a, output in `results/short.txt`. A beat in 6 of 6 short rests.
 
 `python3 -I experiments/sleeping-heart/blind.py "$D/S06"` shows that the planned band could not have seen a beat in a floating tag (sleep added to it is found in 2 of 89 windows) and that 1.5 to 4.6 Hz can (47%, with none found off the whale).
+
+[Fifth plan](plan-5.md): `jolt.py "$D/S06" --real` (+2.6%, p 0.1822) and `jolt_check.py "$D/S06"` (−4.6%). They disagree, undecided.
