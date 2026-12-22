@@ -4,7 +4,7 @@ import sys
 from decimal import Decimal as D
 from collections import defaultdict,Counter
 from pathlib import Path
-from statistics import median
+from statistics import median, fmean
 from runpy import run_path
 
 root,out = map(Path,sys.argv[1:])
@@ -81,3 +81,15 @@ print('tree',match)
 for key in tests:
     assert expected[key]==actual[key],key
     print('verified',key,len(actual[key]),sum(v[2] for v in actual[key].values()))
+for key in ['all',*sorted(shared)]:
+    for k in kinds:
+        sample = [c.gaps for c in old[k,5] if key=='all' or (c.name,c.day)==key]
+        print('shape',key,k,[round(100*fmean(x[j]/sum(x) for x in sample),2) for j in range(4)],
+              round(median(x[-1]/x[-2] for x in sample),4))
+for task in ['out2','in2']:
+    pool = Counter()
+    for rec,block in blocks.items():
+        for i,(_,_,w,k,t) in block.items():
+            if i in actual[task] and i!=1237:
+                pool[k,t,actual[task][i][2]]+=1
+    print('alternate',task,pool)

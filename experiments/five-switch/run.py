@@ -22,6 +22,23 @@ with (root/'roles.csv').open(encoding='utf-8-sig') as f:
     meta = dict(enumerate(csv.DictReader(f),2))
 for rec in ('sw061b002_14375','sw085a001_1109','sw085a002_9376'):
     del data[rec]
+if '--sections' in sys.argv:
+    audit = run_path(str(exp/'half-second/sections.py'))
+    original = audit['rows'](root/'dialogues.csv','1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2')
+    keys = audit['crosswalk'](meta,original)
+    for i,event in data.pop('sw061b00').items():
+        data.setdefault('sw061b00_'+keys[i],{})[i] = event
+    print('sections',Counter(keys.values()))
+elif '--split' in sys.argv:
+    raw = data.pop('sw061b00')
+    section = 0
+    last = None
+    for i,(a,x) in sorted(raw.items(),key=lambda v:v[1][1][0]):
+        if last is None or x[0]-last>600*S:
+            section += 1
+        data.setdefault('sw061b00_'+str(section),{})[i] = (a,x)
+        last = x[0]
+    print('sections',[len(data['sw061b00_'+str(n)]) for n in range(1,section+1)])
 rows = defaultdict(list)
 inventory = Counter()
 spans = defaultdict(list)
@@ -44,6 +61,8 @@ for rec,block in sorted(data.items()):
             continue
         active = int(any(0<s-u<=5*S for u,v,j in target))
         for h in [1,2,3]:
+            if '--cap' in sys.argv and not any(e+h*S<r[0]<=e+(h+10)*S for r in events):
+                continue
             if events[-1][0]>e+h*S:
                 first = min(((u,j) for u,v,j in target if e<u<=e+h*S),default=(0,0))
                 add(('out' if w else 'in')+str(h),k=='5R2',bool(first[1]),active,i,first[1])

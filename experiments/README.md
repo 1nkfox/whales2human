@@ -8230,6 +8230,10 @@ retained targets touching them (all 2015-03-31). It then applies the
 to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
 recordings (3,969 label 1), 0 mismatches.
 
+## Five-click switches
+
+[Plan](five-switch/plan.md) and [replay](../theories/failed/five-switch.md#replay). Expect one switch in 86 pairs.
+
 ## Duration and shape
 
 The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275

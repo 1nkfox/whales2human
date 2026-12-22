@@ -53,3 +53,13 @@ fractions and last/previous ratio on the three shared ID-days.
 Use a simple sign rule (longer last gap implies 5R2) as descriptive
 control only. Compare with a constant label in each cohort. Check
 alternate labels on all eligible incoming cues, excluding tiny gaps.
+
+## Coverage audit
+
+S19A key sw061b00 pools three sections per audience-identity.
+After scoring, split this label at gaps >600 s. Also require a
+follow-up marker within ten seconds after the horizon to bound
+coverage. Repeat all primary counts and report changes.
+
+The 600 s split made six chunks, so also use the S01 section
+crosswalk from T-1028 to recover the three recorded sections.
