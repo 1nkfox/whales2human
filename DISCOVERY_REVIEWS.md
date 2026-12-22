@@ -1264,3 +1264,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1081](https://github.com/DenisSergeevitch/whales2human/pull/1081). No discovery changed. [Listener rule on known wearers](theories/current/listener-rule.md) ran the pulse-interval rule of open PRs #1056 and #1068 blind on the 2014–2016 tags, where the wearer is known. Both frozen readings are undetermined. Neither remote result differs detectably from tags put through the same rule, so their contrast with labelled tags is not evidence that the collections differ. Listeners that are mostly not the wearer show a deeper shortage after other codas end (HR 0.57, 0.35–0.93). By an addendum frozen before it ran, misread callers do not make it, though that test is weak: with callers from the labels it is 0.62 (0.30–1.29).*
 
+*Reviewed 2026-12-20 in [#299](https://github.com/DenisSergeevitch/whales2human/pull/299). No discovery changed. The [first search interval update](theories/failed/first-gap.md) lost on both dates. The timing contradiction affects unfiltered single-detection rows outside the source paper's analysis.*
+

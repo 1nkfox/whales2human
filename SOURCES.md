@@ -719,6 +719,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @gulldan · [#1079](https://github.com/DenisSergeevitch/whales2human/pull/1079) | [T-1079](theories/failed/same-call.md) | Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on 23 tags: starts, intervals, Whale and Focal flags, wearer names and coda types. Reuse [S06](#s06-depth-and-posture) v2 on the same tags: pressure, pitch, roll, heading and acceleration in windows around each coda. [Hashes](experiments/same-call/inputs.sha256). Derived scores only. No source rows or traces redistributed. |
 | 2026-12-22 | @lemonleks · [#1081](https://github.com/DenisSergeevitch/whales2human/pull/1081) | [T-1081 Listener rule on known wearers](theories/current/listener-rule.md) | Reuse [S19A](#s19a-retagged-deployment) (`Tag`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`) on the 22 tags with wearer labels, and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for dates by `codaNUM2018`, both checked by SHA-256. Caller roles are assigned by pulse interval as on remote recordings and compared with the labels. The addendum also reuses the 33 [S62R](#s62r-remote-codas) worksheets and WAVs with T-1056's scorer, checked against `paired-opening.sha256`. No new sources; nothing redistributed. |
 | 2026-12-22 | @lemonleks · [#1083](https://github.com/DenisSergeevitch/whales2human/pull/1083) | [T-1083 Other whales after the wearer's coda](theories/current/other-shortage.md) | Reuse [S19A](#s19a-retagged-deployment) (`Tag`, `REC`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for dates by `codaNUM2018`, both checked by SHA-256, with #548's script at `ac71332f`. No new sources; nothing redistributed. |
+| 2026-12-20 | @TeaOwl [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) | [T-299 First search gap](theories/failed/first-gap.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison) for a paired first-interval forecast. Reuse recording origins and bounds via [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). Audit RC durations and first intervals across the table. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2744,6 +2745,28 @@ Use Lat_whale and Lon_whale only to estimate travel time after scoring.
 Credit [@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/440#issuecomment-7899422409)
 for the two timing checks and [#401](https://github.com/DenisSergeevitch/whales2human/pull/401#issuecomment-7896272000)
 for the limits of the estimated positions.
+
+Saana Isojunno, Alexander von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+Marine Mammal Science, online 2021. Credit the 3S teams for field
+collection and the authors for train audits, detection, manual
+review and movement processing.
+
+- [Methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1),
+  lines 140-175 and 223-228, Table 2. Society for Marine Mammalogy
+  copyright. SHA-256
+  `24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`.
+- [Isojunno, MaskingIndicators, Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+  SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+  Located via [#292](https://github.com/DenisSergeevitch/whales2human/pull/292).
+  [T-299](theories/failed/first-gap.md) compares regular train times,
+  counts, first intervals and initial depth on sw17_182a/b and
+  sw17_186a/b. Check boundaries against adjacent marks on all 15
+  tags. No separate data license identified. No table, locations,
+  upstream code or PDF redistributed.
 
 ## S441A ADRIFT encounters
 
