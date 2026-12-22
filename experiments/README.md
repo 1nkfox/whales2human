@@ -18593,3 +18593,26 @@ worksheet lines and roles (one of each in March), retained when hiding
 third times (0 placeholder in March), peak fraction, first and second
 scores in AB, BA, AA and BB order, and mean cross-view gain.
 
+## Trimming changes in pulse spacing
+
+[T-839 plan](pulse-trim-plan.md) · [Results](../theories/failed/pulse-trim.md)
+
+Use Python 3.10+ with the standard library. Set `$X` to the original
+[Mevorach et al. S120](../SOURCES.md#s120-dominica-pulse-intervals)
+workbook and `$T` to [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV. Both scripts verify SHA-256. Keep data and case output private.
+
+```sh
+python3 -IB experiments/pulse_trim.py "$X" "$T" --rows
+python3 -IB experiments/pulse_trim_check.py "$X" "$T"
+```
+
+Omit `--rows` for date summaries alone. The six losses in order are
+trim, mean, median, typical, midpoint and shift. Workbook locators
+give sheet number and first mark's worksheet row in a time-sorted
+block. Expect 8,805 and 8,585 workbook blocks, 57 and 44 coda rows.
+The checker reads each sheet in full, reconstructs the tag calendar
+by deployment prefix, uses decimal changes and reports all four
+sets of equal-date errors. Main and independent values agree to ten
+decimal places. No manual selection after download.
+
