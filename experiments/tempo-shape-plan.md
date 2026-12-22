@@ -1,6 +1,6 @@
 # T02 · Sensitivity to mixed opening shapes
 
-Owner @hey-dmitri · ChatGPT · [PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9). Follow-up to the [frozen tempo forecast](tempo-plan.md) and its [failure](../theories/failed/tempo-forecast.md); not a new hypothesis on unseen animals. Related concurrent PRs [#6](https://github.com/DenisSergeevitch/whales2human/pull/6), [#8](https://github.com/DenisSergeevitch/whales2human/pull/8), [#16](https://github.com/DenisSergeevitch/whales2human/pull/16) address pace persistence or rhythm-switch prediction separately.
+Owner @hey-dmitri · ChatGPT · [PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9). Follow-up to the [frozen tempo forecast](tempo-pr9-plan.md) and its [failure](../theories/failed/tempo-forecast.md); not a new hypothesis on unseen animals. Related concurrent PRs [#6](https://github.com/DenisSergeevitch/whales2human/pull/6), [#8](https://github.com/DenisSergeevitch/whales2human/pull/8), [#16](https://github.com/DenisSergeevitch/whales2human/pull/16) address pace persistence or rhythm-switch prediction separately.
 
 ## Freeze before calculating this sensitivity (2026-12-20)
 
