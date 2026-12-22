@@ -23302,7 +23302,7 @@ rescorings 5/8 and 0/8). Its output is recorded in
 
 ## S62R seven-click ceiling
 
-[Plan](s62r-seven-ceiling-plan.md) · [scorer](s62r_seven_ceiling.py) · [separate recount](s62r_seven_ceiling_check.py) · [post hoc](s62r_seven_ceiling_posthoc.py) · [recorded output](s62r-seven-ceiling-output.md) · [result](../theories/current/seven-ceiling.md) · [S62R](../SOURCES.md#s62r-remote-codas).
+[Plan](s62r-seven-ceiling-plan.md) · [scorer](s62r_seven_ceiling.py) · [separate recount](s62r_seven_ceiling_check.py) · [post hoc](s62r_seven_ceiling_posthoc.py) · [recorded output](s62r-seven-ceiling-output.md) · [second review](s62r_seven_ceiling_review2.py) ([output](s62r-seven-ceiling-review2-output.md)) · [result](../theories/current/seven-ceiling.md) · [S62R](../SOURCES.md#s62r-remote-codas).
 Same inputs and folders as the section above; every file is checked against
 [paired-opening.sha256](paired-opening.sha256). The scorer imports
 `w04_remote.py`, `remote_shortage.py` and `s62r_seven_merge.py` unchanged; the
@@ -23315,9 +23315,10 @@ python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav"
 python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav" --ties-later
 python3 -I experiments/s62r_seven_ceiling_posthoc.py "$D/S62R" "$D/S62R/wav"
 python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav" --ties-later --full
+python3 -I experiments/s62r_seven_ceiling_review2.py "$D/S62R" "$D/S62R/wav" "$D/S01/DominicaCodas.csv"
 ~~~
 
-The last command (post hoc, added after review) also recomputes the encounter
+The `--full` command (post hoc, added after review) also recomputes the encounter
 bootstrap, the per-group rule and the verdict (INCONCLUSIVE), the
 sensitivities, the after-minus-decoy excess and shared first matches (4 of 31
 continued sixes, 2 of 28 sevens).
@@ -23331,6 +23332,19 @@ it, four cells differ by one row (tie-breaking between equal envelope peaks).
 The post hoc script (written after the verdict) prints the after-minus-decoy
 excess per class, −0.0978 for sevens with 95% [−0.2258, +0.1053]. No manual
 steps.
+
+The last command (post hoc, after a second independent review) also reads S01's
+`DominicaCodas.csv` (SHA-256 checked). It prints the sheet facts (1,184 rows, 6
+with nine or more clicks, 30 of 33 sheets at most seven columns wide), the
+catalogue's sevens and eights (405 and 275 in 2005–2016, 321 and 180 in
+2005–2012) with the expected after-minus-decoy excess if sevens were cut (+0.301
+and +0.278), matches at 0.85–1.15 times the adjacent gap on each side (sevens
+before the first click 16 of 37 against 4.8 if spread evenly), the equal-length
+decoy, the scorer's bootstrap under two recording-day groupings (CETI23-205
+joined to 221..225: [−0.1939, +0.2717]; 203..205, 213 and 221..225 as one day:
+[−0.2467, +0.2692]) and the rows annotated twice, with the counts without the
+later row (sevens 27/89, sixes 30/80, D −0.0716). Every verdict line reads
+INCONCLUSIVE.
 
 ## Audio caller check
 

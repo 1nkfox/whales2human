@@ -12,7 +12,7 @@ In [T-38](../failed/sixth-click.md), a sixth mark in the preceding voice did not
 
 On the S62R remote audio, a pulse-interval test of whether [7-click rows are merged calls](remote-sevens.md) left 7 of 9 W04 sharp sevens unresolved. One row showed a pulse-interval break after click 4, but it overlaps another annotated row. One row read as a single source.
 
-The same sheets hold 162 seven-click rows and no eights. [A seven-click ceiling?](seven-ceiling.md) On the audio, an unannotated click with the row's pulse interval followed 28 of 92 sevens and 31 of 83 sixes, and was as common before the first click. The frozen verdict is inconclusive (D −0.069, 95% −0.20 to +0.31). The test has little power, and post hoc it found no excess of continuations after the 92 testable sevens. Whether sevens are cut, or long codas were dropped whole, remains open.
+The same sheets hold 162 seven-click rows and no eights. [A seven-click ceiling?](seven-ceiling.md) On the audio, an unannotated click with the row's pulse interval followed 28 of 92 sevens and 31 of 83 sixes, and was as common before the first click. The frozen verdict is inconclusive (D −0.069, 95% −0.20 to +0.31). The test has little power. Post hoc, the matches on both sides often keep the row's rhythm, so comparing after with before cannot separate a cut train from a same-rhythm copy. Whether sevens are cut, or long codas were dropped whole, remains open.
 
 ## Proposed test
 
