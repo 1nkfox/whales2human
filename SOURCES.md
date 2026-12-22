@@ -1116,6 +1116,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @levdikpavel · [#1263](https://github.com/DenisSergeevitch/whales2human/pull/1263) | [T-1263](theories/failed/buzz-stroke-coincidence.md) | Reuse [T-1233](theories/current/buzz-dive-swap.md) minute fields, clocks, matches and masks with the [reviewer's distance limit](https://github.com/DenisSergeevitch/whales2human/pull/1233#pullrequestreview-6458046475). Fit on Isojunno and 2005/3S [S148M](#s148m-norwegian-minute-records) 199/182/186. Score joint buzz starts and stroke rises from Wensveen et al. and 3S-2019-OPS [S160W](#s160w-norway-2019-paired-tags) 241/245/255/259, using previous strokes, depth and activity. [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) via [S547P](#s547p-pair-selection) for assignment and proximity. Both table hashes checked. Derived scores and row locators only. |
 | 2026-12-21 | @felixjkee · [#874](https://github.com/DenisSergeevitch/whales2human/pull/874) | [T-874 Rhythm disruption](theories/failed/rhythm-disruption.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) on the seven primary development tags to code the opening contour of each incoming call and of the one before it. Reuse [S06](#s06-depth-and-posture) v2 `prh10.mat` for 106a, 114b, 119a, 061b, 078a, 085a and 090a through the unchanged #18 reader (acceleration magnitude, depth, pitch), checked against `experiments/inputs.sha256`. The same-wearer grouping of 078a and 085a follows the IDs already recorded for [listener identity](experiments/listener-identity-plan.md). No new data or external material. No source rows or sensor traces distributed; aggregate counts only. |
 | 2026-12-21 | @ZabelinK · [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031) | [T02 · Who starts first and when each role starts](experiments/margin-timing.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for local tracks, cross-tag screening and both next starts. Reuse dates from Sharma et al. [S01](#s01-dominica-dialogues). Same inputs as [#980](https://github.com/DenisSergeevitch/whales2human/pull/980), with an additional score for the later role. |
+| 2026-12-20 | @vezmenov · [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305) | [T-305](theories/failed/jocasta.md) | [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) · Align 12 May 2016 plotted buzzes and coda spans to pressure using both files and nine matched coda shapes. Test the one-minute depth forecast. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2304,6 +2305,20 @@ Publisher copyright as above. No PDF, traces or source tables redistributed.
 Credit [@vezmenov's independent prefix check](https://github.com/DenisSergeevitch/whales2human/pull/371#issuecomment-7895067316)
 for identifying the close pair in panel g and the level convention.
 The review sensitivities use the same S-T18 paper.
+
+[T-305](theories/failed/jocasta.md) uses the same authors'
+[Figure 1a,d](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4),
+methods and Table 1 for 12 May 2016. SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+The analysis reads depth paths, circles, ticks and coda spans locally,
+tests alignment and scores a forecast. It also reads Jacobs et al.
+[S06](#s06-depth-and-posture) v2 pressure and sample rates for
+sw16_133a and b, [S01](#s01-dominica-dialogues) and
+[S19A](#s19a-retagged-deployment) REC, starts, local roles and
+gaps from those tags. [File names and hashes](experiments/jocasta.py).
+Original terms above apply. No figure, annotations or sensor samples
+included. Credit @antonakulov for the 133a warning and 133b rate check
+in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295).
 
 ## S-Schulz-2008
 
