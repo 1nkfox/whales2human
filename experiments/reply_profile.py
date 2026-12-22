@@ -105,6 +105,8 @@ def inputs(root):
     paths = {}
     for line in Path(__file__).with_name("paired-opening.sha256").read_text().splitlines():
         digest, name = line.split()
+        if not name.startswith("Remote/"):
+            continue
         with (root / name).open("rb") as f:
             if file_digest(f, "sha256").hexdigest() != digest:
                 raise ValueError("Wrong release of " + name)
