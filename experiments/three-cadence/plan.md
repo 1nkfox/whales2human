@@ -44,3 +44,14 @@ entries, 5 points for entry log change, advance over both gap
 controls and prediction over best matched baseline, 5% lower count
 error than both controls. Show ATWOOD deletion, role 2/3 reversal,
 row examples and independent reconstruction of primary metrics.
+
+## After scoring
+
+Only seven fresh entries, six from one date. Oldest last onset
+won 78/124 versus 68 projected. Inspect whether always naming one
+slot, clock order or a fourth role explains it. Count repeated
+target rows, test nonoverlapping forecast windows and test projections
+by earliest due rather than nearest. Check whether all-role counts
+including fourth and higher alter the primary aggregate. Enumerate
+equal-sized adjacent bin subsets and remove each date. Rebuild
+eligibility from CSV decimals without importing the primary reader.
