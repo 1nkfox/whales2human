@@ -2415,3 +2415,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Dive memory repeated](theories/current/dive-memory-again.md) repeats T-1376 on nine other whales. Neighbouring dives are alike in depth (p .0002) and pause (p .0004) within stretches of ten dives, and also in length (p .0002, not predicted). It concerns the design of tests, not communication. No progress check moves.*
