@@ -23667,3 +23667,7 @@ The changed rows show unit, target, ordinary older date, latest, replacement, ta
 
 [T-858 setup](../theories/failed/yield-diversity.md) · Python and openpyxl 3.1.5. Run `python3 -I experiments/yield_diversity.py "$D/DominicaCodas.csv" "$D/Results.xlsx" "$D/hvj6k"` on S01, S82R and S782M. Expect primary gaps of +0.02412 and −0.10948.
 
+## First or last five clicks
+
+[T-859 method and results](../theories/failed/six-edges.md) · From the root with Python 3.11+ run `python3 -I experiments/six_edges.py "$D/DominicaCodas.csv" "$D/hvj6k" --details` on [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects) in D. Expect 73.09%, 42.28% and 31.55% by date.
+

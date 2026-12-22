@@ -771,6 +771,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#855](https://github.com/DenisSergeevitch/whales2human/pull/855) | [T-855](theories/current/hellenic-files.md) | Reuse [S782M](#s782m-mediterranean-dialects) Hersh et al. Hellenic probable units, dates, file keys, sequence lengths, intervals for eligibility and type labels. Expected two-file coverage and conditional reallocations. No new data. |
 | 2026-12-21 | @weals-theater · [#856](https://github.com/DenisSergeevitch/whales2human/pull/856) | [T-856](theories/failed/hellenic-substitute.md) | Reuse [S782M](#s782m-mediterranean-dialects) Hellenic codes, dates, type labels, coda numbers, file keys, intervals and counts. Compare earlier references with other probable units that year. |
 | 2026-12-21 | @weals-theater · [#858](https://github.com/DenisSergeevitch/whales2human/pull/858) | [T-858](theories/failed/yield-diversity.md) | Reuse [S01](#s01-dominica-dialogues) historical types, [S82R](#s82r-recording-identifiers) REC and blank URN/AIS_Data check, [S782M](#s782m-mediterranean-dialects) file and coda keys, counts, gap validity, types, dates, areas and probable units. Compare diversity at fixed draw sizes. |
+| 2026-12-21 | @weals-theater · [#859](https://github.com/DenisSergeevitch/whales2human/pull/859) | [T-859](theories/failed/six-edges.md) | Reuse [S01](#s01-dominica-dialogues) historical key, Unit, dates, counts and intervals and [S782M](#s782m-mediterranean-dialects) via #845 including area, unit and clean flags for earlier-date edge alignment. No original rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4423,6 +4424,12 @@ No original rows or coordinates distributed.
 Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 [T-858](theories/failed/yield-diversity.md) compares within-file diversity without sharing original rows or coordinates.
+
+[Dictionary](https://osf.io/download/tnj3z/) SHA-256
+`223a9fe3e72b798cb7e76712496b27c2f77634a38ff8452f5ba0a69f523c7ce2`.
+Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+[T-859](theories/failed/six-edges.md) uses dates, area, probable unit codes, clean flags and intervals to compare first and last five clicks. No source rows or coordinates distributed.
 
 ## S892R Individual clocks
 

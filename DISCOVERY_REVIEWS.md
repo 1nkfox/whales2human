@@ -1363,3 +1363,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#858](https://github.com/DenisSergeevitch/whales2human/pull/858). No discovery changed. [T-858](theories/failed/yield-diversity.md) tests archival sample selection and finds no transferable advantage for larger recordings.*
 
+*Reviewed 2026-12-21 in [#859](https://github.com/DenisSergeevitch/whales2human/pull/859). No discovery changed. [T-859](theories/failed/six-edges.md) compares edges after six clicks and leaves the W04 prediction untouched.*
+
