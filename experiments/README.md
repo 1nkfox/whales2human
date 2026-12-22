@@ -163,6 +163,33 @@ only, X both and a dot neither. A stopped trace ends at its last
 usable return. The target delays are milliseconds from issue.
 Named forms and the earlier 14 pairs are separate overlapping checks.
 
+## Older rhythm
+
+[T02 · #1240](../theories/failed/older-rhythm.md) · [Plan](older-rhythm/plan.md)
+· [Source audit](older-rhythm/sources.md) · [Later checks](older-rhythm/checks.md).
+From the repository root with Python 3.11, curl and xlrd 2.0.1,
+use a fresh directory outside the checkout. The [existing downloader](onset_download.py)
+checks all 29 originals against [the pinned URLs](onset-sources.tsv).
+
+```sh
+D=$(mktemp -d)
+python3 -I experiments/onset_download.py "$D"
+cp "$D/dialogues.csv" "$D/S01.csv"
+cp "$D/roles.csv" "$D/S19A.csv"
+python3 -I experiments/older-rhythm/score.py "$D" --details
+python3 -I experiments/older-rhythm/check.py "$D/S01.csv"
+```
+
+Expect 615 S01 scores, 17 on 103a, 150 on May and 505 on overlapping
+alternate views. The independent check prints 615 row sets, 167 changes
+and 25.472140, 25.584291, 26.170477, 31.103616, 26.546900 ms for
+own, context, scaled, reversed and raw older updates. P, R, U denote
+those last three operations. M, L and rot use older, latest and rotated
+older inputs. Details give REC, A/B labels, own/old/latest/target rows
+(header = 1), status, changed, age and lead in seconds, intervening B,
+return flag and three M errors minus context in ms. The shape check
+uses percentage points. No manual reassignment.
+
 ## Ten forecasts of another whale's next action
 
 [T-498](ten-forecasts.md) links each frozen plan, scorer, exact replay,
