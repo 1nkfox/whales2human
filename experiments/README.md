@@ -25461,6 +25461,26 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Coda 1128
+
+[Rare forms and the next week’s yield](../theories/current/coda-1128.md) · [Plan](https://github.com/weals-theater/whales2human/blob/fc22bb0c801b4772f656db3eb480b820930cc640/experiments/sample-saturation-plan.md)
+
+Python 3.11+ standard library. Use [S02](../SOURCES.md#s02-pacific-codas), pacific_coda_data.csv v2.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1128.py "$PACIFIC"
+python3 -IB experiments/coda_1128_check.py "$PACIFIC"
+```
+
+Compare the thirteen lines containing means in both outputs.
+They give omitted year, last-row and two-date flags, numbers of
+years and areas, then errors for rare counts, zero and peer years.
+First expect 2.03267635829, 7.85714285714 and 2.50000000000.
+The final three summaries retain near-copies.
+
 [T-920 · Within-fragment order](prefix-order/README.md) compares personal frequencies, transitions, repetition and available ordinal on entire later dates.
 
 ## Coda size and the next voice
