@@ -36,3 +36,8 @@ risk, that the apparent early entries are boundaries or source errors.
   counts and test predictions. Clip future marks to check all provisional
   features, keeping the provided retrospective roles fixed. Summarize
   opportunity losses by date and tag.
+
+After the +24 ms search passed more windows than the marked time,
+compare those same three searches on other May onsets in all 30 files.
+Exclude onsets within the early windows or within 84 ms of another
+row’s click. Count repeated views only as signal checks. No realignment.

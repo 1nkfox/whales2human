@@ -105,10 +105,33 @@ def margin(a, b):
     return a.clicks[-2] - b.clicks[1]
 
 
+def other_onsets(root, series, log):
+    """Diagnose the +24 ms control on the rest of the May marks. No realignment."""
+    windows = [(r["rec"], r["t"]) for r in log if r["run"] == "S04" and r["kind"] == "early"]
+    totals = Counter()
+    for rec, rows in sorted(series.items()):
+        samples, hz = sf.read(root / "S04" / (rec + ".flac"), dtype="int16", always_2d=True)
+        assert hz == 60000
+        samples = samples[:, 0].astype(np.int32)
+        # One onset per row, clear of the early windows and other nearby annotations.
+        times = [
+            r.t
+            for r in rows
+            if not any(n == rec and t - study.H <= r.t <= t + 2 * study.T for n, t in windows)
+            and not any(abs(x - r.t) <= 840000 for q in rows if q is not r for x in q.clicks)
+        ]
+        hits = [sum(bool(support(samples, t, d)) for t in times) for d in (-24, 0, 24)]
+        totals.update({"onsets": len(times), "minus": hits[0], "marked": hits[1], "plus": hits[2]})
+        print("onsets", rec, len(times), *hits)
+    print("onset totals", len(series), dict(totals))
+
+
 def audit(root, log):
     tables, _ = study.source.sources(root)
     for name in ("S19A", "S04", "May-trim"):
         series = study.calls(tables["S19A" if name == "S19A" else "S04"])
+        if name == "S04":
+            other_onsets(root, series, log)
         stats = {}
         found = set()
         current = None
