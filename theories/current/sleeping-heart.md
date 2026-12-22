@@ -98,6 +98,12 @@ Seven tags are four whales here: FORK, TBB, SALLY and SAM. With the sleepers tha
 
 The archive holds three more tags, 061a, 061c and 115a. A [third plan](../../experiments/sleeping-heart/plan-3.md), committed in [0a0331f](https://github.com/boris-timofeenko/whales2human/commit/0a0331fc8594d9d3a57214ea748b82aee0184b39) before their files were downloaded, predicted a beat in 80% of rests and in half of the glides. None of the three whales rested for 3 minutes or made a silent glide that we could find (for 115a there is no list of clicks to find one). So there is **no answer**, neither for nor against. No other open sperm whale record with raw acceleration turned up on Zenodo.
 
+## Six short rests left over
+
+Rests of 184 to 264 s had been left out. A [fourth plan](../../experiments/sleeping-heart/plan-4.md), committed in [718bb11](https://github.com/boris-timofeenko/whales2human/commit/718bb11e32a058b441e1c8cbdebc4883e300859e) before a beat was looked for in them, asked for a beat in four of six. **It is there in all six.** The second half of the plan did worse. On two tags the rate was to lie within 15% of the usual one, and it does so in 2 of 5 rests: FORK has 13.6 and 12.6, but also 10.5 and 11.2 where 13.3 was expected, PINCHY 10.9 where 14.4 was expected. PINCHY's rest began 100 s after the tag was put on. So the rate of one whale moves more within a day than the long rests suggest.
+
+The sixth is SOURSOP, a ninth whale, with 15.1. A caution: this tag, 106b, is also the one that showed a rhythm of 12.6 and 12.9 in two windows after it had come off.
+
 ## What it means
 
 - A female or young sperm whale asleep at 10 to 20 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
