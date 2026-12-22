@@ -4184,6 +4184,18 @@ Each `skip` gives the first failed condition for a P. The checker
 rebuilds 502 triples and the three date summaries independently.
 Its final sensitivity check excludes any bin ending after its mark.
 
+## Quarter-step forecast
+
+For [T02, PR #8](../theories/failed/quarter-step.md) use the [S01 download above](#start-with-one-file), Python 3.11+ and the standard library. The [plan and follow-ups](quarter-step-plan.md) distinguish the original forecast from the hindsight bound.
+
+```sh
+python3 -I experiments/quarter_step.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 966 wearer starts, 284 candidate triples and **282 scored** after two disputed cases. Equal-date mean absolute errors in ms are **24.5725** repeating the wearer, **28.5775** with local tempo and **34.4724** after adjusting toward the incoming voice. The primary row shows pooled errors, then pooled and equal-date gains. Positive gain favors the incoming cue.
+
+Omit `--cases` for summaries. Otherwise the final table lists S01 row numbers (header = 1) for the prior wearer, incoming and next wearer calls. For all 178 misses select disputed = 0 and gain_ms < 0. This reproduces the annotation analysis without manual edits. It cannot verify the original acoustic assignments.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
