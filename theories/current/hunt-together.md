@@ -18,6 +18,8 @@ A minute counts as hunting if the tag lists at least 10 clicks. Clicks on both l
 | **Side by side, nine dates, 14 pairs** | **+.39** (p .0002) | **+.29** (p .0002) |
 | 5 to 54 km apart, two dates | -.06 (p .85) | -.09 (p .91) |
 
+The second column rests on 13 of the 14 pairs. One pair of 19 March 2015 keeps only 38 such minutes, below the 60 that the program asks for.
+
 **Why the second column.** For seven dates the clock is known only because both tags once heard the same clicks. Those whales were under water together at least once, which favours a yes. The rule asked both columns to pass, and both did.
 
 ## Trying to break it
