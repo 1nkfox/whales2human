@@ -21950,3 +21950,50 @@ Tested with Python 3.13.3. `--test` takes about 30 s (it includes T-738's and T-
   - Signature shifted by −0.05 and +0.05 ms: HR 0.912240 and 0.770715.
   - Rotation null medians: HR 1.155 (audio), 1.077 (worksheet), 1.058 (nothing removed).
 
+## Dialogue unit
+
+[T02 report](../theories/failed/dialogue-unit.md) ·
+[Plan](dialogue-unit-plan.md) · [Follow-up](dialogue-unit-audit.md).
+No manual labels or new fieldwork. Run from the repository root with
+Python 3.12. NumPy 2.3.5 suffices except for the optional linear program
+(SciPy 1.17.0). Keep all data and detailed forecasts outside the checkout.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/s01.csv"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/s19.csv"
+curl -fsSL https://raw.githubusercontent.com/Introvert7x/whales2human/b035137dfec9df7a4180c7254ee8700cae44588d/experiments/t01-listener-events.csv -o "$D/s2l.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -Im pip install numpy==2.3.5 scipy==1.17.0
+export OPENBLAS_NUM_THREADS=1
+"$P" -IB experiments/test_dialogue_unit.py
+"$P" -IB experiments/dialogue_unit.py "$D/s01.csv" "$D/s19.csv" "$D/s2l.csv" --details "$D/trials.csv" > "$D/main.json"
+"$P" -IB experiments/dialogue_audit.py "$D/s01.csv" "$D/s19.csv" > "$D/audit.json"
+X=experiments/check_dialogue
+"$P" -IB "$X/independent.py" "$D/s01.csv" "$D/s19.csv" > "$D/recount.json"
+"$P" -IB "$X/compare.py" "$D/main.json" "$D/trials.csv" "$D/recount.json"
+"$P" -IB "$X/check_motion.py" "$D/s01.csv" experiments/dive-events.csv "$D/s2l.csv"
+"$P" -IB "$X/extremes.py" "$D/trials.csv"
+```
+
+Expected 12 tests and 667 matching triples in the main forecast. Full
+equal-date gains −0.004267 and +0.021099 bits. In the audit, three and
+zero groups admit another three-bin table. Linear programming checks
+the frozen extrema independently. W02 retains eight pairs, all eight
+classified correctly from motion. S2L positives come from one date.
+The scripts validate SHA-256. Use the original [W02 decisions](dive-events.csv)
+from upstream 9fd51e07215717dc339d3bd649c5a0ab28373ac2 if the file changes.
+
+In the private CSV, A/B/C are source line numbers with header 1. The
+2016 sw103a view uses S19A, others S01. Order 1 means A is labelled
+wearer. Lag is seconds. Lowercase a and b code 1–2, 3–4 and 5+ as 0, 1,
+2. The three history values are capped and divided by four. y is one for
+a return of A. Remaining columns are probabilities of that return.
+A miss at the 0.5 cutoff means that (probability >= 0.5) differs from y.
+
+S01 is from Sharma et al. with Project CETI and DSWP. S19A is from
+Assayag et al. using DSWP data. The W02 and @Introvert7x S2L manifests
+derive from S01 and Jacobs et al. S06. See the [ledger](../SOURCES.md).
+No raw recordings, external annotations or sensor traces are redistributed.
+
