@@ -3,6 +3,7 @@
   python3 -I rivals.py --synthetic    invented whales
   python3 -I rivals.py DIR            the recordings, as for score.py
   python3 -I rivals.py DIR --last-look    Note 3
+  python3 -I rivals.py DIR --new-dates    Note 4
 """
 import argparse
 import importlib.util
@@ -257,6 +258,85 @@ def last_look(root, draws):
         S.show("   rho ", t.rho(draws))
 
 
+def early(clock_of, recs, pairs, focal):
+    """Per recording: observed and expected own starts up to 4 s, joint and clean."""
+    out = defaultdict(lambda: [0, 0.0, 0, 0.0])
+    joint = [(k.home, c, float(k.pair[0].t + 1 - c.t)) for k in pairs for c in k.pair
+             if c.focal == focal]
+    clean = [(r, c, 1.0) for r in recs for c in r.codas if c.clean and c.focal == focal]
+    for at, group in ((0, joint), (2, clean)):
+        for r, c, begin in group:
+            rate = clock_of(c.date).curve(1 - focal, c.prev, c.recent)
+            row = out[c.date, c.tag, c.rec]
+            row[at] += c.event and begin < c.span <= 4
+            row[at + 1] += area(rate, begin, max(begin, min(4, c.span)))
+    return out
+
+
+def early_ratio(name, rows, draws):
+    def ratio(keys):
+        t = [sum(rows[k][i] for k in keys) for i in range(4)]
+        return (t[0] / t[1]) / (t[2] / t[3]) if min(t) > 0 else None, t
+    rr, t = ratio(list(rows))
+    dates = sorted({k[0] for k in rows})
+    rng, boot = random.Random(1223), []
+    for _ in range(draws):
+        keys = []
+        for d in dates:
+            mine = sorted(k for k in rows if k[0] == d)
+            keys += rng.choices(mine, k=len(mine))
+        boot.append(ratio(keys)[0])
+    boot = sorted(b for b in boot if b)
+    lo, hi = S.quantile(boot, .025), S.quantile(boot, .975)
+    print(f"   {name}: joint {t[0]}/{t[1]:.1f}, clean {t[2]}/{t[3]:.1f}, "
+          f"RR {rr:.2f} (95% {lo:.2f} to {hi:.2f})")
+    one = {d: ratio([k for k in rows if k[0] == d]) for d in dates}
+    print("      by date:", " ".join(f"{d} {v[1][0]}/{v[1][1]:.1f}" + (f" x{v[0]:.2f}" if v[0] else "")
+                                      for d, v in one.items()))
+    return rr, lo
+
+
+def new_dates(root, draws):
+    codas, _ = S.read_s19a(root)
+    S.mark_disputed(codas)
+    codas = [c for c in codas if c.tag in S.FIRST]
+    s = SharpStudy(codas)
+    s.use(0.2)
+    print("S19A, where the lead was found")
+    for f, name in ((1, "wearer"), (0, "non-wearer")):
+        early_ratio(name, early(s.clocks, s.recs, s.pairs_all, f), draws)
+
+    print("\nWhose are the early returns? Pulse interval within 0.15 ms of the tag's median")
+    middle = {t: statistics.median(c.ipi for c in codas if c.tag == t and c.focal == 1 and c.ipi)
+              for t in S.FIRST}
+    quick = set()
+    for k in s.pairs_all:
+        for c in k.pair:
+            if c.focal == 1 and c.event and c.span <= 4:
+                own = k.home.voices["W"]
+                quick.add(own[own.index(c) + 1].line)
+    for name, group in (("early returns", [c for c in codas if c.line in quick]),
+                        ("other wearer codas", [c for c in codas if c.focal == 1 and c.line not in quick])):
+        known = [c for c in group if c.ipi]
+        near = sum(abs(c.ipi - middle[c.tag]) <= .15 for c in known)
+        print(f"   {name}: {near}/{len(known)} = {near / len(known):.3f}, no pulse interval {len(group) - len(known)}")
+
+    pooled = SharpStudy(codas, one_clock=True)
+    pooled.use(0.2)
+    clocks = pooled.clocks()
+    may = S.read_s04(root)
+    S.mark_disputed(may)
+    groups = defaultdict(list)
+    for c in may:
+        groups[c.rec].append(c)
+    recs = [S.Recording(v) for _, v in sorted(groups.items())]
+    pairs = [k for r in recs for k in S.who_joined(r, Counter())]
+    print(f"\nMay 2018 (S04), {len(pairs)} joint starts")
+    rr, lo = early_ratio("wearer", early(lambda d: clocks, recs, pairs, 1), draws)
+    print("READING:", "held" if lo > 1 else "failed" if rr <= 1 else "undecided")
+    early_ratio("non-wearer", early(lambda d: clocks, recs, pairs, 0), draws)
+
+
 def reading(r):
     if not (r["beta"]["hi"] < 0 and r["rho"]["hi"] < 0):
         return "A not robust to sharper clocks"
@@ -337,11 +417,14 @@ if __name__ == "__main__":
     ap.add_argument("root", nargs="?", type=Path)
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--last-look", action="store_true", help="Note 3, tests E and F")
+    ap.add_argument("--new-dates", action="store_true", help="Note 4, May 2018")
     ap.add_argument("--sets", type=int, default=50)
     ap.add_argument("--draws", type=int, default=2000)
     a = ap.parse_args()
     if a.synthetic:
         synthetic(a.sets)
+    elif a.root and a.new_dates:
+        new_dates(a.root, a.draws)
     elif a.root and a.last_look:
         last_look(a.root, a.draws)
     elif a.root:

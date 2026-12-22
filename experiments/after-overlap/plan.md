@@ -293,3 +293,33 @@ changes no verdict and is the last analysis on these dates.
   for each 150 m. When both start together the wearer then seems first. Move all
   non-wearer starts 0.1, 0.2 and 0.3 s earlier, as if the companion were 150, 300 or
   450 m away, and repeat cases, clocks (planned), β and ρ from the start.
+
+## Note 4, 23 December, after the last look. One prediction for May 2018
+
+**What E and F said** ([output](last-look-output.txt)). F: moving the companion nearer
+does not remove the contrast, so travel time is not its cause. E corrects the last
+sentence of Note 3's opening. After a joint start the *companion* is on its usual
+clock (226 own returns in 30 s, 228 expected, over all three bands of the joiner). It
+is the *wearer* that calls again early: within 4 s 66 times against 40.1 as opener and
+91 against 32.1 as joiner. The low companion rate in test B means that the companion
+comes back after the wearer has gone first, not that it stays away.
+
+This was found by looking, so it needs other recordings. S04 has been opened for the
+next-voice counts only, never for how soon a wearer calls again.
+
+- **Prediction.** On S04 the wearer's own next start falls within 4 s of its last
+  start more often after a joint start (test 2 pairs, opener or joiner) than after a
+  coda with no other voice within 1 s.
+- **Score.** `RR = (O/E after joint starts) / (O/E after clean codas)`, band from the
+  forecast (joint) or 1 s (clean) to 4 s since the own start, clocks of width 0.2
+  trained on all S19A dates. Dividing by the clean codas removes a different tempo of
+  the 2018 whales. All S04 non-wearers count as one voice, in training as well.
+- **Interval.** 2,000 bootstrap draws of worksheets within the two dates, seed 1223.
+- **Reading.** Held: lower 95% limit above 1. Failed: RR at or below 1. Otherwise
+  undecided. Two dates cannot make it a finding either way.
+- The same RR on S19A, clocks from other dates, and for non-wearers, for comparison.
+
+**Whose are the early returns?** On S19A compare the median pulse interval of each
+wearer coda with the median of all wearer codas on that tag. Share within 0.15 ms: early returns
+(within 4 s) after joint starts, against all other wearer codas. A share lower by 10
+points or more means that label mix-ups may make the lead.
