@@ -743,5 +743,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T01 · Coherent donor buzz shifts](buzz-coherent-shifts.md) | 1,542 reused forecasts, actual −0.2016% RMSE gain, 188/200 coherent decoys at least actual. | New localized recipient arrivals and movement; no further label tuning on the four pairs. |
 | [T02 · Apply a delayed reply peak](reply-window.md) | The two windows lost on all three later dates. | Test early suppression against the recipient’s clock. |
 | [T-397 · Slow and fast in the Gulf](gulf-presence.md) | One hit in five later warnings. The gain reversed with monitored zero counts. | Check for joint annotation at a boundary and use independently localized clicks. |
+| [T02 · Kaikoura click counts](kaikoura-tracks.md) | Two adjacent times. Repeating the earlier count beat both versions of the update. | Check the processing delay for a drop already in progress. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

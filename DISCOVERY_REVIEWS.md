@@ -2284,3 +2284,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397). No discovery changed. [The Gulf labels](theories/failed/gulf-presence.md) gave five later warnings. Counting monitored zero-detection outcomes reversed the gain.*
 
+*Reviewed 2026-12-20 in [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406). No discovery changed. [The Kaikoura drops](theories/failed/kaikoura-tracks.md) had begun in the processing gap and only two adjacent times qualified.*
+

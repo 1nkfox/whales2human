@@ -1293,6 +1293,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394) | [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for annotated calls and Sharma et al. [S01](#s01-dominica-dialogues) for 061b section names. Fourteen DSWP dates reused from the [onset study](https://github.com/DenisSergeevitch/whales2human/pull/1391). |
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413) | [T02 · Waiting for the last click](theories/current/yield-turn.md) | [Reconstruct starts and endings](experiments/README.md#waiting-for-the-last-click) from all 3,933 marks of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Compare [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues, also sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheets and FLAC lengths, 27 retained). Coverage only for [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV and XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). Eligibility from project records only for DominicaCodas, [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [S05](#s05-birth-encounter), [S506M](#s506m-mauritius-transcripts) and [S1133G](#s1133g-mauritius-dialogue). No inputs distributed. |
 | 2026-12-20 | @vezmenov · [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397) | [T-397](theories/failed/gulf-presence.md) | [S397G](#s397g-gulf-click-classes) · New 2010–17 monthly archive. Derive fast runs and slow entries, predict a missing fast mark and check effort, annotation and shifting controls. |
+| 2026-12-20 | @vezmenov · [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406) | [T02 / #406](theories/failed/kaikoura-tracks.md) | [S406K](#s406k-kaikoura-array) · New 2007 Kaikoura encounter. Derive [guarded two-direction counts](theories/failed/kaikoura-tracks.md#locating-the-counts-in-figure-45) from Figure 4.5 on printed p. 71 (PDF p. 85) and test target timing against six plotted delay series. Exclude the May 2008 movie. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6415,6 +6416,30 @@ the examples and detector design in
   interval groups annotated by Solsona-Berga and Posdaljian.
   Use these as interpretation limits and note the MC move.
   No assumption of exact correspondence to the later paper's labels.
+
+## S406K Kaikoura array
+
+**Brian S. Miller**, University of Otago, [Acoustically derived
+growth rates and three-dimensional localisation of sperm whales
+(Physeter macrocephalus) in Kaikoura, New Zealand](https://hdl.handle.net/10523/2173).
+Doctoral thesis dated 28 March 2010. The archive display name
+includes 2012. [Public PDF](https://ourarchive.otago.ac.nz/view/pdfCoverPage?instCode=64OTAGO_INST&filePid=13397087190001891&download=true)
+SHA-256 `e46fc879b7ada5218bbc9f8af4084707c1e12df963960ce07e486b9fc9bda020`.
+Use Chapter 4 pp. 66–71 and 79–80, Figures 4.5 and 4.7 on PDF
+pages 85 and 94, Table 4.1 and Appendix A Table A.1. Read vector
+markers as times, directions and surface delays. Compare to the
+target's delay series for a source check. One stereo deployment
+on 30 October 2007 UTC. Credit Miller for recordings, detection,
+analysis and figures, Stephen Dawson for funding and hydrophones,
+Hamish Bowman for array engineering, Miranda Van Der Linde and
+Elanor Hutchison for field assistance and Ross Vennell for the
+hyperbolic localisation code. See division of labour, p. viii.
+
+The same collection's [multiWhale3d.mpg](https://ourarchive.otago.ac.nz/view/fileRedirect?instCode=64OTAGO_INST&filePid=13397087150001891&download=true)
+SHA-256 `3efeba85bb5d28d0711dae8f3b0bd4884f89278e1d8e1a5fbfde133a527e5328`
+was checked for overlap only. Different date and no audio stream.
+University repository, open access, all rights reserved. No
+recordings, plotted series, movie frames or figures distributed.
 
 ## Adding credit
 
