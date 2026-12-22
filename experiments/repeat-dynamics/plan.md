@@ -55,3 +55,14 @@ retain only first forecast per cue. Also restrict to no overlap
 (cue completed before current onset). Check 1+1+3 separately.
 Reconstruct clocks and histories using decimal times and compare
 with augmented least squares. No additional dates or primary tests.
+
+## After reconstruction
+
+Training prevalence beat all full regressions. As a model-free
+diagnostic, tabulate switch fractions by sign of fitted tempo
+slope, increase in shape movement, and exact position three,
+four or five, six or later. Check within-day and type differences
+for the two signs, a one-predictor prevalence update smoothed
+with 10 training pseudo-observations at the overall rate, and
+condition the other-role type change on refreshed evidence.
+These are post-score summaries, not additional primary claims.
