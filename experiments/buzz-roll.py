@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 MANIFEST = 'd261f8e68e5da7cdbdac05dbb1954bf3b6c7809cfb0085ccdbb1efb16068f17d'
+RIDGE = 10.0  # Frozen penalty on standardized slopes, free intercept.
 TRAIN = 'data/dswp/buzz_events.csv'
 TEST = 'data/ceti2024/buzz_features.csv'
 
@@ -86,7 +87,7 @@ def run(train, test, label):
             movable[idx] = True
 
     def solve(features):
-        return np.linalg.solve(features.T@features + np.eye(features.shape[1]), features.T@(a-a.mean()))
+        return np.linalg.solve(features.T@features + RIDGE*np.eye(features.shape[1]), features.T@(a-a.mean()))
 
     beta = solve(X)
     predictions = np.maximum(0, np.column_stack([z[:, -2], a.mean()+Z[:, :-1]@solve(X[:, :-1]),
@@ -115,6 +116,8 @@ def run(train, test, label):
     rng = np.random.default_rng(3234)
     draws = rng.choice(gains, (10000, len(gains))).mean(1)
     omitted = (gains.sum()-gains)/(len(gains)-1)
+    for tag, value in zip(scores, omitted):
+        print('omit', tag, 'gain', value)
     print('gain', gains.mean(), 'tag bootstrap', np.quantile(draws, [.025, .975]),
           'tag omissions', min(omitted), max(omitted))
     print('movable', sum(movable), 'repeat history added shifted', *np.mean(list(losses(movable).values()), axis=0))

@@ -53,7 +53,8 @@ for j in (0, 1):
     mu, std = x.mean(0), x.std(0)
     X = np.column_stack([np.ones(len(x)), (x-mu)/std])
     Z = np.column_stack([np.ones(len(z)), (z-mu)/std])
-    A = np.vstack([X, np.eye(X.shape[1])[1:]])
+    # Penalize the slopes by 10 in squared loss. Leave the intercept free.
+    A = np.vstack([X, math.sqrt(10)*np.eye(X.shape[1])[1:]])
     beta = np.linalg.lstsq(A, np.r_[tr[:, 0], np.zeros(len(mu))], rcond=None)[0]
     pred = np.maximum(Z@beta, 0)
     assert max(abs(pred-obs[:, 2+j])) < 1e-10
