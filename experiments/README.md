@@ -4021,6 +4021,45 @@ gives remote and local flags, ticks, hits and expected hits. Matched
 gives starts with competitors, those with a contrast and conditional
 gain per competing start. Expect 4,844 verified ticks.
 
+## Irish pass
+
+[Evidence](../theories/failed/irish-pass.md) · [Plan and axis choices](irish-pass-plan.md)
+· [Forecast](irish_pass.py) · [Scalar check](irish_check.py) · [Controls](irish_controls.py).
+Run at repository root with Python 3.14.8 and D set to an empty
+external directory. The programs read the PDFs from
+[Berrow et al.](../SOURCES.md#s431i-irish-towed-survey)
+and [Gordon et al.](../SOURCES.md#s431g-irish-journal-rendering).
+Axis ticks, color centers and ring locations were read manually
+and are fixed in the scripts. No interactive steps for replay.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 3 'https://assets.gov.ie/static/documents/aa15e249/Acoustic_Surveys_of_Cetaceans_in_the_Irish_Atlantic_Margin_in_2015-2016_-_Occurrence_distribution_and_abundance.pdf' -o "$D/observe.pdf"
+curl -fsSL --retry 3 'https://journal.iwc.int/index.php/jcrm/article/download/187/97' -o "$D/iwc.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install pypdf==7.4.2 pillow==13.0.0 numpy==2.5.5
+"$P" -m experiments.irish_pass "$D" > "$D/primary.log"
+grep -v '^issue' "$D/primary.log"
+"$P" -I experiments/irish_check.py "$D" "$D/primary.log"
+"$P" -m experiments.irish_controls "$D"
+```
+
+A track row gives color, accepted columns, occupied bins and usable
+bins. Issue rows in primary.log list B, A, bin j, geometry estimate,
+last bearing, clipped B residual, A adjustment, target time in
+seconds, target bearing and crowd flag. Missing targets print nan.
+Result rows give issues, scored targets, errors in degrees for
+geometry, last, own, paired, reverse and extra own, then own
+minus paired and its limits over all issues. The scalar check
+rebuilds the bins and forecasts and compares to the issue log.
+
+Expect 108 issues, 78 scored, 1.046600° own and 1.048456° paired,
+upper gain .049191°. The controls find grayscale support at 76
+centers and at both nearest actual columns for the two misses.
+The fixed-source check gives zero errors for own and paired, then
+.709704° and .622305° with hypothetical shared angular noise.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

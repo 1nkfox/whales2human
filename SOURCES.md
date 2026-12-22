@@ -212,6 +212,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#537](https://github.com/DenisSergeevitch/whales2human/pull/537) | [T-537](theories/failed/short-return.md) | Compare last-gap ratio to both local return times on the 13 single-tag streams in Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment) using REC, Whale, TsTo, nClicks, ICIs and Duration. Check sw103a and 17 first sheets of Gubnitsky et al. [S04](#s04-may-recordings) using focal flags and arrival times. Trace four sw061b gap discrepancies to Gero / DSWP [S81A](#s81a-april-annotations) AllCodas rows 171, 620, 804 and 1203 by codaNUM2018, REC, TsTo, counts, ICIs and adjacent IPIs. No inputs redistributed. |
 | 2026-12-21 | @weals-theater · [#545](https://github.com/DenisSergeevitch/whales2human/pull/545) | [T-545](theories/failed/pause-direction.md) | Assayag et al. / DSWP [S19A](#s19a-retagged-deployment) Tag, REC, Focal, TsTo, Duration, click counts, gaps, IPIs and codaNUM2018. Gubnitsky et al. [S04](#s04-may-recordings) 27 first sheets with sw140b 19,21,26 for duplicate screening only. Use arrival times, count, focal and IPI to compare matched outside-gap orders and forecast wearer pauses. Check sw140b_Coda_27.flac ([hash](experiments/may-audio.sha256)) against sheet lines 19–21 and 73–75 for peak timing and clipping. No recordings or tables included. |
 | 2026-12-20 | @Takexito · [#161](https://github.com/DenisSergeevitch/whales2human/pull/161) | [T-161](theories/failed/turn-length.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development dates (one tag per date) and the [S05](#s05-birth-encounter) Haifa annotations from W01. Segment codas into runs per local role, count closed runs and forecast the next run length. Also credits the research loop [S12](#s12-autoresearch). No new data or external material. Review corrections in the same PR (end-time eligibility check, date-level bootstraps, geometric-mean wording) reuse the same S01/S05 subsets and cite no new literature or external material. A post hoc label audit reuses [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) (Tag, REC, TsTo, click intervals, Focal and IDN only) on the seven development tags and their simultaneous tags, to find codas credited to two different wearers (found on 2014-04-29 and 2015-03-31). The same audit applies the overlap rule from [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) to the same S05 annotations (`Recording`, `SegmentWhale`, `TfS`, click intervals) and credits that PR for the rule. No new data. |
+| 2026-12-21 | @vezmenov · [PR #431](https://github.com/DenisSergeevitch/whales2human/pull/431) | [T02 / #431](theories/failed/irish-pass.md) | [S431I](#s431i-irish-towed-survey) for bearing histories, forecasts and plotted targets. [S431G](#s431g-irish-journal-rendering) to verify alignment on the same pass against four time shifts. |
 | 2026-12-20 | @Takexito · [#131](https://github.com/DenisSergeevitch/whales2human/pull/131) | [T-131](theories/failed/matched-reply.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and gaps on the seven development tags and six later tags. Reuse [S05](#s05-birth-encounter) Haifa segment roles, starts and gaps for a one-time transfer. Both files are hash-checked against the launch list and not bundled. After review, the same files also give post hoc coverage bounds that treat unannotated windows as unknown. No new data. |
 | 2026-12-20 | @Takexito · [#131](https://github.com/DenisSergeevitch/whales2human/pull/131) | [T-131](theories/failed/matched-reply.md) credit correction | Add the missing credit for [S131S](#s131s-coda-matching-study), the literature source cited in the frozen plan for the expected direction. Citation only; no data, figures or text reused. The plan revision is unchanged. No new data. |
 | 2026-12-21 | @Takexito · [#131](https://github.com/DenisSergeevitch/whales2human/pull/131) | [T-131 S05 withdrawal](theories/failed/matched-reply.md#why-s05-was-withdrawn-correction-after-the-plan) | Reuse the same hash-checked [S05](#s05-birth-encounter) Haifa CSV (`SegmentWhale`, `Recording`, `TfS`, gaps) to tabulate the labels of A and B in the 856 selected opportunities with `experiments/continuation_s05_labels.py` (post hoc) against the overlap-order rule recorded in [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). S05 is withdrawn as recipient evidence for T-131 and kept only as an annotation check. No new data or external material. |
@@ -3326,6 +3327,34 @@ PDF p. 132, SHA-256
 description of tag overlap and range estimation on 2002 day 254,
 checked after scoring. Conference abstract, separate reuse terms
 unclear. Cite only.
+
+## S431I Irish towed survey
+
+Simon Berrow, Joanne O’Brien, Rossa Meade, Julien Delarue, Katie
+Kowarski, Bruce Martin, John Moloney, Dave Wall, Douglas Gillespie,
+Russell Leaper, Jonathan Gordon, Arthur Lee and Lindsay Porter
+(2018). [Acoustic Surveys of Cetaceans in the Irish Atlantic Margin
+in 2015–2016, Occurrence, distribution and abundance](https://assets.gov.ie/static/documents/aa15e249/Acoustic_Surveys_of_Cetaceans_in_the_Irish_Atlantic_Margin_in_2015-2016_-_Occurrence_distribution_and_abundance.pdf#page=157).
+Department of Communications, Climate Action & Environment and
+National Parks and Wildlife Service, Dublin. ObSERVE acoustic survey,
+25 September 2015. Figures 3.14 and 6.1, PDF pages 48 and 157.
+SHA-256 `3f0944af6c2bf022e7c150c094f53e8e3f2dd8cfb81896369c2b4347202085f2`.
+[Irish pass](theories/failed/irish-pass.md) reads the analyst's
+colored PAMGuard tracks as 15 s bearing medians. Public report,
+no reuse license assumed. No figures or raw observations included.
+
+## S431G Irish journal rendering
+
+Jonathan Gordon, Douglas Gillespie, Russel Leaper, Arthur Lee,
+Lindsay Porter, Joanne O’Brien, Rossa Meade, Oliver Ó Cadhla and
+Simon Berrow (2020). [A first acoustic density estimate for sperm
+whales in Irish offshore waters](https://journal.iwc.int/index.php/jcrm/article/download/187/97#page=5).
+Journal of Cetacean Research and Management 21, 123–133. Figure 3,
+page 127. SHA-256
+`6e8e813c8cbbd3e97afb110a34a92cdc5ec1d4e3b42300251843abb46d6606a8`.
+[Irish pass](theories/failed/irish-pass.md) uses grayscale marks
+to check the axes of S431I on the same encounter. Public article,
+no reuse license assumed. No figure included.
 
 ## Adding credit
 
