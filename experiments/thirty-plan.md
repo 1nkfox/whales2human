@@ -160,3 +160,7 @@ score, null, failure condition, sensitivity check, and what its author had seen.
 | [E6](thirty/plans.md#e6--does-the-listeners-click-lean-toward-one-position-in-the-partners-rhythm-on-new-paired-dates) | Does the listener's click lean toward one position in the partner's rhythm on new paired dates? | The timing (phase) of the recipient's echolocation clicks relative to the partner's rhythm. | Upward: listener clicks gather at one phase more than with near-wrong clocks. |
 
 The full plans, with every threshold, are in [thirty/plans.md](thirty/plans.md).
+
+## Outcome
+
+Added after the score. No test held. The results, the checks that traced the near misses and the corrections found after the score are in [thirty-checks.md](../theories/failed/thirty-checks.md).
