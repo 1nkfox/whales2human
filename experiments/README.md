@@ -33133,6 +33133,67 @@ errors are 0.06686600 and 0.06704894 at one second, 0.05250202 and
 149 false positives. The separate calculation checks all transfer
 probabilities within 1e−6 and all three nonconstant alarm sets exactly.
 
+## Waiting for the last click
+
+[T02 report](../theories/current/yield-turn.md) · [Plan](yield-turn-plan.md)
+· [Scorer](yield_turn.py) · [Additional checks](yield-turn-checks.md)
+· [Independent CSV reconstruction](yield_turn_check.py)
+
+From the repository root, put the original files outside the clone
+under an absolute `D`. Use a fresh path for the local forecast log.
+Tested with Python 3.13.7. No manual matching.
+
+- The main run needs [S19A](../SOURCES.md#s19a-retagged-deployment)
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv` as pinned in
+  [audience-identity.sha256](audience-identity.sha256) and
+  [S01](../SOURCES.md#s01-dominica-dialogues) `S01/sperm-whale-dialogues.csv`
+  from [inputs.sha256](inputs.sha256) for the shortened sw061b00 lookup.
+- For `--other` add [S81A](../SOURCES.md#s81a-april-annotations)
+  `S81A/Shane_Annotations.xlsx` (AllCodas) and all 30 [S04](../SOURCES.md#s04-may-recordings)
+  worksheet and FLAC pairs in `S04/`. Use the original filenames in
+  [inputs](inputs.sha256), [May audio](may-audio.sha256) and the
+  [additional pairs](sensor-shape.sha256).
+- For `--coverage` supply all 33 WAV/XLS pairs
+  in `Remote/` from [paired-opening.sha256](paired-opening.sha256)
+  and the 1,501 WAVs in `S07/` from [clips](lead-runs/clips.sha256)
+  and [more](lead-runs/more.sha256). Omit both optional flags to
+  replay the primary comparison alone. The scripts verify digests
+  before scoring, using the [#1209 readers](ongoing_rhythm.py).
+
+~~~sh
+python3.13 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$PY" -I experiments/yield_turn.py "$D" --other --coverage --audit "$D/cases.jsonl"
+"$PY" -I experiments/yield_turn_check.py "$D" "$D/cases.jsonl"
+~~~
+Group by exact REC. Resolve sw061b00 by the unique S01 section
+suffix at the same onset within 0.1 ms. The clocks are those of
+the files. Use onset and successive inter-click intervals rounded
+to 100 ns units, doubled for exact half-ticks in even medians.
+Reject nonpositive intervals and discrepancies over 0.5 ms against
+the duration field. Use the last click reconstructed from the
+intervals. A file's time origin can change the grid phase.
+
+Expect 127 S19A forecasts and 118 scored, 80 pairs, 75 overlaps,
+38 spanning the projected second start and zero handoffs under
+both real and earlier lengths. Each local JSON line contains
+the tick, roles ordered by recency, forecasts relative to the tick,
+first two available row numbers, strict screen, outcome and, for
+pairs, relative starts, lengths and prior lengths in role order.
+Times are integer multiples of 1/20,000,000 s. Keep this log local.
+
+The second script reads the two CSVs independently with decimal
+arithmetic. It repeats issuance on truncated inputs, checks the
+scored rows, times, roles and lengths and solves for the admissible
+range of lengths directly. It also recomputes rotations by explicit
+cyclic shifts. Only its strict-subset diagnostic uses a quality
+flag from the first script. Expect 48 actual starts within 250 ms
+of one another among the 80 pairs and a mean of 41.0667 after
+rotating timing errors. Optional runs should give 73/78 overlaps
+for S01, 75/80 for S81A and 4/6 for May. No input files included.
+
 ## Movement before an exchange
 
 [T02 report](../theories/current/pair-motion.md) · [Plan](pair-motion-plan.md)
