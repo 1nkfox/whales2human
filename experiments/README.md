@@ -11084,6 +11084,32 @@ listener's other dives. `checks.py` takes about a minute on a laptop, the others
 [recount.py](companion-stop/recount.py) is the independent recount written from the plan alone. It needs pandas and gives
 the same cases, −1.26 minutes and p = .0395.
 
+## Sonar onset
+
+[T-1284](../theories/failed/sonar-on.md) · [plan](sonar-on/plan.md) · expected output:
+[score](sonar-on/output.txt), [checks](sonar-on/check.txt), [shared clicks](sonar-on/twice.txt),
+[score without them](sonar-on/without-shared.txt), [2003-09-10 clock](sonar-on/clock.txt). Inputs: `clall.txt` of
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), downloaded as in
+[Depth at click times](#depth-at-click-times), and for part 4 of the checks the
+[S06](../SOURCES.md#s06-depth-and-posture) v2 `prh10.mat` files, hashes in [inputs.sha256](sonar-on/inputs.sha256).
+Python 3.11 or newer with NumPy, and SciPy for part 4 and the clock. `P` is that Python and `D` the input folder,
+outside the checkout. About a minute and a half in all.
+
+```sh
+"$P" -I experiments/sonar-on/sonar_on.py "$D/S429C/clall.txt" --plan
+"$P" -I experiments/sonar-on/sonar_on.py "$D/S429C/clall.txt" --rows > "$D/rows.txt"
+"$P" -I experiments/sonar-on/check.py "$D/S429C/clall.txt" "$D/rows.txt" "$D/S06"
+"$P" -I experiments/sonar-on/check.py "$D/S429C/clall.txt" "$D/rows.txt" "$D/S06" --rows > "$D/shared.txt"
+"$P" -I experiments/sonar-on/sonar_on.py "$D/S429C/clall.txt" --drop "$D/shared.txt"
+"$P" -I experiments/sonar-on/twice.py "$D/S429C/clall.txt"
+"$P" -I experiments/sonar-on/clock.py "$D/S429C/clall.txt"
+```
+
+Expect +11.7 m (p = 0.6013) on 149 dives, 0 unmatched rows, −3.4 m (p = 0.7438) without the 16
+shared onsets, 7 of 8 starts within 1 s sharing most of their first minute, and offsets of 582.55, 2363.91 and
+1780.98 s. `rows.txt` and `shared.txt` hold single onsets from an unlicensed table, so keep them
+local. The committed `check.txt` withholds them, and `--drop` refuses it.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·
@@ -32414,6 +32440,33 @@ Three implementation choices are not spelled out in the plan: gaps are rounded t
 
 The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` for cases, `00b83d9c…e195` for the per-date table). They are derived from S28V and carry its CC BY 4.0 licence; credit Vachon et al. 2022. The Mediterranean counts are derived from S28M and carry CC BY-SA 4.0. The `expected_sixths` column works as in [fourth-by-day.csv](fourth-by-day.csv): divide its sum by six. The `unit` column of the cases table shows `SGUnit`, or `FVUnit` where `SGUnit` is blank; it is descriptive and left unchanged so the checksum holds. Use `--units` for both columns as recorded.
 
+## T-1265 Buzz timing and backtracking
+
+[Plan](buzz-retrace/plan.md) · [Results and exclusions](../theories/failed/buzz-retrace.md)
+· [Wensveen et al. S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the repository root with uv and Python 3.14.2, keep the data and
+case list outside the checkout. Both programs verify the release SHA-256.
+The R time-class warnings are expected. The programs use numeric UTC seconds.
+
+```sh
+D="$(mktemp -d)"
+F="$D/Supplementary_data.Rdata"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$F"
+uv venv --python 3.14.2 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 xarray==2026.12.0
+"$P" -I experiments/buzz-retrace/score.py "$F" "$D/cases.csv"
+"$P" -I experiments/buzz-retrace/check.py "$F" "$D/cases.csv"
+```
+
+Expect RETIRE, 91/318 later vs 80/316 earlier, H/C/F losses
+.561584/.567091/.566124, rotation tail .346. The checker independently
+joins timestamps, computes backtracking from excess travel over net
+displacement and refits by BFGS. Expect 634 windows, 171 hits and
+520 distinct marked minutes. No manual labels. In the CSV, lastA and
+startB are R row names for A's second minute and B's first forecast
+minute. Filter miss=True for all 201 timing-model errors at 50%.
+
 ## T02 · Two tagged whales and a spectral category
 
 [Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
@@ -33419,29 +33472,3 @@ The output also prints the per-criterion pass rates and realized changes.
 The second script is the independent implementation by Codex. It matches
 every pass rate and reads two scales differently, as described on the
 theory page. No manual steps.
-
-## Sonar onset
-
-[T-1284](../theories/failed/sonar-on.md) · [plan](sonar-on/plan.md) · expected output:
-[score](sonar-on/output.txt), [checks](sonar-on/check.txt), [shared clicks](sonar-on/twice.txt),
-[score without them](sonar-on/without-shared.txt), [2003-09-10 clock](sonar-on/clock.txt). Inputs: `clall.txt` of
-[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), downloaded as in
-[Depth at click times](#depth-at-click-times), and for part 4 of the checks the
-[S06](../SOURCES.md#s06-depth-and-posture) v2 `prh10.mat` files, hashes in [inputs.sha256](sonar-on/inputs.sha256).
-Python 3.11 or newer with NumPy, and SciPy for part 4 and the clock. `P` is that Python and `D` the input folder,
-outside the checkout. About a minute and a half in all.
-
-```sh
-"$P" -I experiments/sonar-on/sonar_on.py "$D/S429C/clall.txt" --plan
-"$P" -I experiments/sonar-on/sonar_on.py "$D/S429C/clall.txt" --rows > "$D/rows.txt"
-"$P" -I experiments/sonar-on/check.py "$D/S429C/clall.txt" "$D/rows.txt" "$D/S06"
-"$P" -I experiments/sonar-on/check.py "$D/S429C/clall.txt" "$D/rows.txt" "$D/S06" --rows > "$D/shared.txt"
-"$P" -I experiments/sonar-on/sonar_on.py "$D/S429C/clall.txt" --drop "$D/shared.txt"
-"$P" -I experiments/sonar-on/twice.py "$D/S429C/clall.txt"
-"$P" -I experiments/sonar-on/clock.py "$D/S429C/clall.txt"
-```
-
-Expect +11.7 m (p = 0.6013) on 149 dives, 0 unmatched rows, −3.4 m (p = 0.7438) without the 16
-shared onsets, 7 of 8 starts within 1 s sharing most of their first minute, and offsets of 582.55, 2363.91 and
-1780.98 s. `rows.txt` and `shared.txt` hold single onsets from an unlicensed table, so keep them
-local. The committed `check.txt` withholds them, and `--drop` refuses it.
