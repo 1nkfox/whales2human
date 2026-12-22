@@ -1270,3 +1270,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1091](https://github.com/DenisSergeevitch/whales2human/pull/1091). No discovery changed. The [Norway audit](experiments/norway-overlap.md) found 1,606 shared recipient minutes in two failed forecasts on the same four pairs. It adds no independent listener observations.*
 
+*Reviewed 2026-12-20 in [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). No discovery changed. See the [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) after #148. See [pursuit gap](theories/current/pursuit-gap.md). The corrected long-minus-short gain was +.05020 m/s on July 1 and -.00684 m/s on July 5.*
+
+*Reviewed 2026-12-20 in [#324](https://github.com/DenisSergeevitch/whales2human/pull/324). No discovery changed. The [age comparison](theories/current/age-direction.md) used W03's timing limits across days. One date reversed the gain and the test cannot establish turn order.*
+
+*Reviewed 2026-12-21 in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350). No discovery changed. [T-350](theories/current/search-stop.md) cannot separate new sounds from prior activity on the other tag.*
+
+*Reviewed 2026-12-20 in [PR #351](https://github.com/DenisSergeevitch/whales2human/pull/351). No discovery changed. [Horizontal closing](theories/failed/closing-range.md) raised depth forecast error in both parts of one trio recording.*
+
