@@ -76,6 +76,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #250](https://github.com/DenisSergeevitch/whales2human/pull/250). No discovery changed and the progress bar is unchanged. [When a whale lengthens its coda, does the reply lengthen too?](theories/failed/change-following.md) is retired: corrected gain −0.00001 on 5/7 dates (frozen −0.00005 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-20 in [#10](https://github.com/DenisSergeevitch/whales2human/pull/10). No discovery changed. The [400 ms entry cue](theories/failed/entry-density.md) lost to history on development dates. The 2016 check had no scored return and all eight May rotations did at least as well.*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
