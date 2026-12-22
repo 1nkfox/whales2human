@@ -1,0 +1,73 @@
+stays that begin or end on clicks two lists share: 15, with all companions clicking 0, silent 13, unclear 2
+  of the silent ones 13 began within 5 min of a companion's and 11 ended within 5 min of one; middle +1.7 min against the whale's own
+the stay of 54 min, sw21_215a: 19 of the last 20 clicks before it are also in the list of b, within 10 ms, and there the two whales' own depths differ by 0.5 m at most
+  last click at 208 m, next click 57 min later at 36 m
+silences of an hour or more beside clicking companions: 6, on tags with pressure 0
+stay from clicks minus the same stay from pressure, middle: -0.7 min beside clicking companions (20), -0.0 min beside silent companions (19)
+
+the score                                      0.35   0.52   0.009   0.018
+without the stay of 54 min                     0.36   0.52   0.015   0.032
+sw15_078d -20 s, 1 cues change                 0.34   0.52   0.006   0.013
+sw15_078d +20 s, 0 cues change                 0.35   0.52   0.007   0.017
+
+CLICK LISTS, as scored: 165 stays
+companions, and what one did within 5 min of the listener  stays   against own middle, min (quarters)   over 15 min
+all clicking                                                  56             -0.4 (-1.3 to +0.5)                    2
+  neither came up nor went down with it                       53             -0.4 (-1.2 to +0.4)                    1
+  only went down with it                                       2              3.0 (+0.8 to +5.1)                    1
+  only came up with it                                         0              nan (+nan to +nan)                    0
+  both                                                         1              1.3 (+1.3 to +1.3)                    0
+all silent                                                    53              0.2 (-0.4 to +1.7)                    6
+  neither came up nor went down with it                       19             -0.3 (-0.9 to +0.1)                    0
+  only went down with it                                       4              0.1 (-0.3 to +0.5)                    0
+  only came up with it                                         8              1.6 (+0.2 to +18.5)                    3
+  both                                                        22              0.7 (+0.0 to +2.3)                    3
+which stay is the longer?                      weight share  chance p, turned / clock  minutes added
+more companions clicking, as in the plan       24.6   0.35   0.52   0.010   0.017        -1.2 (-2.0 to -0.4)
+  among stays 5 min or more from a companion's 13.2   0.42   0.56   0.098   0.394        -0.6 (-1.3 to +0.3)
+  among stays 5 to 15 min from a companion's    8.9   0.52   0.54   0.806   0.892        -0.3 (-1.8 to +0.8)
+a companion came up within 3 min               14.8   0.70   0.53   0.036   0.012        +1.4 (+0.2 to +2.4)
+a companion came up within 5 min               19.1   0.77   0.54   0.002   0.000        +1.3 (+0.6 to +2.5)
+a companion came up within 10 min              19.4   0.74   0.50   0.004   0.000        +1.1 (+0.3 to +2.0)
+
+LISTS COMPLETED with pressure on 10 tags: 175 stays
+companions, and what one did within 5 min of the listener  stays   against own middle, min (quarters)   over 15 min
+all clicking                                                  58             -0.3 (-0.9 to +0.8)                    2
+  neither came up nor went down with it                       56             -0.3 (-0.9 to +0.7)                    1
+  only went down with it                                       1              7.8 (+7.8 to +7.8)                    1
+  only came up with it                                         0              nan (+nan to +nan)                    0
+  both                                                         1              1.3 (+1.3 to +1.3)                    0
+all silent                                                    61              0.0 (-0.7 to +1.7)                    8
+  neither came up nor went down with it                       18             -0.2 (-0.7 to +0.2)                    0
+  only went down with it                                       5              0.4 (-0.2 to +0.9)                    0
+  only came up with it                                         9              0.9 (+0.2 to +16.0)                    3
+  both                                                        29              0.0 (-0.8 to +1.7)                    5
+which stay is the longer?                      weight share  chance p, turned / clock  minutes added
+more companions clicking, as in the plan       28.1   0.40   0.53   0.035   0.184        -0.8 (-1.5 to +0.3)
+  among stays 5 min or more from a companion's 15.0   0.41   0.53   0.119   0.423        -0.4 (-0.9 to +0.4)
+  among stays 5 to 15 min from a companion's    8.9   0.50   0.52   0.836   0.987        -0.3 (-0.8 to +0.7)
+a companion came up within 3 min               17.1   0.59   0.50   0.240   0.252        +0.5 (-0.4 to +2.2)
+a companion came up within 5 min               21.2   0.61   0.49   0.115   0.104        +0.9 (-0.2 to +1.7)
+a companion came up within 10 min              20.9   0.64   0.48   0.033   0.033        +0.6 (+0.1 to +1.4)
+
+PRESSURE ALONE for both whales: 64 stays
+companions, and what one did within 5 min of the listener  stays   against own middle, min (quarters)   over 15 min
+all clicking                                                  19             -0.1 (-0.5 to +0.1)                    0
+  neither came up nor went down with it                       18             -0.1 (-0.4 to +0.1)                    0
+  only went down with it                                       0              nan (+nan to +nan)                    0
+  only came up with it                                         1             -0.9 (-0.9 to -0.9)                    0
+  both                                                         0              nan (+nan to +nan)                    0
+all silent                                                    20             -0.3 (-1.2 to +1.9)                    4
+  neither came up nor went down with it                        5             -1.0 (-1.7 to -0.9)                    0
+  only went down with it                                       3              0.4 (-0.2 to +1.5)                    0
+  only came up with it                                         1              0.2 (+0.2 to +0.2)                    0
+  both                                                        11             -0.0 (-1.5 to +3.6)                    4
+which stay is the longer?                      weight share  chance p, turned / clock  minutes added
+more companions clicking, as in the plan        7.4   0.57   0.53   0.761   0.308        +0.3 (-1.5 to +1.4)
+  among stays 5 min or more from a companion's  4.1   0.58   0.53   0.783   0.315        +0.2 (-2.5 to +2.7)
+  among stays 5 to 15 min from a companion's    2.5   1.00   0.58   0.018   0.001        +0.8 (+0.1 to +6.0)
+a companion came up within 3 min                3.6   0.42   0.50   0.657   0.661        -0.7 (-5.5 to +15.0)
+a companion came up within 5 min                6.6   0.50   0.52   0.903   0.980        -0.3 (-1.4 to +2.0)
+a companion came up within 10 min               5.0   0.36   0.50   0.403   0.374        -0.4 (-1.4 to +0.7)
+
+Lists completed: 50 of 175 stays began within 5 min of a companion's. Of 15 stays over 15 min 11 did, on 7 occasions and 5 dates

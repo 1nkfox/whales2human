@@ -125,7 +125,7 @@ def limits(lists, data, records, rng):
     late = np.abs(a[n - 20:n, None] + own["a"] - b - own["b"])
     near, k = late.argmin(1), late.min(1) < .01
     print(f"the stay of 54 min, sw21_215a: {k.sum()} of the last 20 clicks before it are also in the list of b, within 10 ms, and there the two whales' own depths differ by "
-          f"{np.abs(deep[n - 20:n] - other[near])[k].max():.1f} m at most\n  last click at {deep[n - 1]:.0f} m, next click {(a[n] - a[n - 1]) / 60:.0f} min later at {deep[n]:.0f} m")
+          f"{np.abs(deep[n - 20:n] - other[near])[k].max():.1f} m at most")
 
     left = [(date + i in records, planned(lists, date, i, t[0, t[4] >= 60, None], 0)[:, 0]) for date, i, t in stays(lists, limit=np.inf)]
     print(f"silences of an hour or more beside clicking companions: {sum((on == 1).sum() for _, on in left)}, on tags with pressure {sum((on == 1).sum() for known, on in left if known)}")
