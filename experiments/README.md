@@ -35071,9 +35071,11 @@ Needs the 11 `prh10.mat` files named in [inputs.sha256](who-bends-first/inputs.s
 P="$D/env/bin/python"; E=experiments/who-bends-first
 "$P" -I $E/who_bends_first.py "$D/S06" --plan
 "$P" -I $E/who_bends_first.py "$D/S06"
+"$P" -I $E/corrected.py "$D/S06" --plan
+"$P" -I $E/corrected.py "$D/S06"
 "$P" -I $E/checks.py "$D/S06"
 "$P" -I $E/after.py "$D/S06"
 "$P" -I $E/recount.py "$D/S06"
 ```
 
-About a minute each at most. Expect a median of 7.9 s and `the second may follow the departure`. `after.py` was written after the score.
+About a minute each at most. Expect a median of 4.3 s from `corrected.py` and `the second may follow the departure`. `who_bends_first.py` is the planned scorer, kept unchanged. It gives 7.9 s because of a slipped tag. `corrected.py` and `after.py` were written after the score.

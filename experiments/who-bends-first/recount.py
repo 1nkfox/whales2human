@@ -1,4 +1,4 @@
-"""Second count with plain loops, no shared code. The same agent wrote both. recount.py S06"""
+"""Second count with plain loops, no shared code. The same agent wrote both. The first version shared the fixed limit of 10 degrees and with it the error. recount.py S06"""
 import math
 import sys
 from statistics import median
@@ -32,7 +32,10 @@ for tag, add in ADD.items():
             while p[g] >= 2:
                 g -= 1
             b = g
-            while sum(pitch[b - 5:b + 5]) / 10 <= -10:
+            flat = [sum(pitch[q - 5:q + 5]) / 10 for q in range(max(j, g - int(120 * fs)), g - int(20 * fs)) if p[q] < 2]
+            if len(flat) < 10 * fs:
+                continue
+            while sum(pitch[b - 5:b + 5]) / 10 <= median(flat) - 10:
                 b -= 1
             out.append((clock(j), clock(b), clock(g), clock(last + 1)))
     dive[tag] = out

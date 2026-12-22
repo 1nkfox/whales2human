@@ -6,7 +6,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import who_bends_first as w  # noqa: E402
+import corrected as c  # noqa: E402
+
+w = c.w
 
 tags = w.load(sys.argv[1])
 rows, dives = w.shared(tags)
