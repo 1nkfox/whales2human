@@ -35207,3 +35207,15 @@ P="$D/env/bin/python"; E=experiments/dive-memory
 
 About a minute each at most. Expect 43 tags, 421 dives, and p 0.0524 for length, 0.0002 for pause and 0.0002 for depth.
 
+## T-1443
+
+[Does the coda type a tagged whale just heard predict its own next type?](../theories/failed/wearer-heard-type.md) · [Plan](wearer-heard-type-plan.md). Python 3.11+, standard library. Keep the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment) outside the checkout. The script checks its SHA-256.
+
+```sh
+python3 -I experiments/wearer_heard_type.py "$D/retagged.csv"
+python3 -I experiments/wearer_heard_type.py "$D/retagged.csv" --power
+python3 -I experiments/wearer_heard_type_check.py "$D/retagged.csv"
+```
+
+Expect 155 opportunities in 8 groups, pooled gain −0.02857 bits, shuffle p 0.6187, placebo +0.04289 and `VERDICT FAIL`. The second command adds about 30 s and prints power 0.00, 0.08 and 0.65 at planted copy rates 0.05, 0.10 and 0.20 (stochastic, seed fixed). The check prints `opps 155 X==H 81 X==P 123` from separate code. The `--counts` flag prints groups and counts only.
+
