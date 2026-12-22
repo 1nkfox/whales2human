@@ -1,8 +1,10 @@
 # T-1034 · Does an ornament precede a change in chorusing, once position is held fixed?
 
-**On the published definition, yes, and only after the ornament, not before.** Sharma et al. (2024) report that a coda with an extra final click is followed by a change in chorusing more often than other codas (odds ratio 1.56). The count reproduces exactly. It is not explained by where ornaments sit in an exchange: with position and the coda's own overlap state held fixed, 93 ornamented codas are followed by a change against 79.9 expected (odds ratio 1.58, p = 0.019). The same test run backwards in time finds nothing (86 against 85.3, p = 0.93).
+**On the published definition, yes, and only after the ornament, not before.** Sharma et al. (2024) report that a coda with an extra final click is followed by a change in chorusing more often than other codas (odds ratio 1.56). The count reproduces exactly. It is not explained by where ornaments sit in an exchange: with position and the coda's own overlap state held fixed, 93 ornamented codas are followed by a change against 79.9 expected (odds ratio 1.58; p = 0.029 once the permutation repeats the whole selection rule, 0.019 as first scored). The same test run backwards in time finds nothing (86 against 85.3, p = 0.99).
 
 **As a second whale's response, not yet.** The published test never checks who makes the change. When a "pair" must be two different whales, the excess shrinks to 86 against 78.4 (p = 0.16). It is also absent on the six later dates, loses significance without 2 March 2015, and depends on a label file that the paper's own definition does not regenerate.
+
+**Not the first test of this claim here.** [#115](https://github.com/DenisSergeevitch/whales2human/pull/115) by @vdor, opened a day earlier, already reproduced the published counts and tested position; the plan for this page wrongly said no pull request had. See [Corrections after review](#corrections-after-review).
 
 Exploratory reanalysis of the recordings the paper used · [plan](../../experiments/ornament-change-plan.md) frozen in `c74cb53`, scorer in `2c1bbce`, both before any ornament statistic was computed here · @sergey-nechaev · [#1034](https://github.com/DenisSergeevitch/whales2human/pull/1034)
 
@@ -36,7 +38,33 @@ R0 matches the notebook count for count, including both position tables (41/594/
 
 C2 permutes the ornament label 10,000 times within ten strata: five position classes (first, positions 1–3, middle, the four before the last, last) by the coda's own flag. The excess sits mid-block. After an unpaired ornamented coda there, a pair appears within four codas in **20 of 22** cases against 318 of 486 for other codas. After a paired one, pairing stops in 29 of 45 against 634 of 1,192.
 
-**Frozen reading: survives.** The plan required C2 above 1 at p < 0.05 and C3 at p ≥ 0.05. Position does not account for the published result, and the association runs forward in time.
+**Frozen reading: survives.** The plan required C2 above 1 at p < 0.05 and C3 at p ≥ 0.05. Position does not account for the published result, and the association runs forward in time. The frozen p values in this table are not calibrated for the whole selection rule; the repaired ones are in the next section and give the same reading.
+
+## Corrections after review
+
+Added after review of [#1034](https://github.com/DenisSergeevitch/whales2human/pull/1034). The frozen scorer and its output are unchanged; [review script](../../experiments/ornament_change_review.py).
+
+**The C2 permutation did not test the stated null** (found by @RenatBogdanov). The published rule drops an unornamented coda that has an ornament within four positions. The frozen step C2 applied that rule with the observed labels and then shuffled the labels inside the set it had already chosen, so which codas were in the set depended on the labels being shuffled. Two repairs, both run after the result was known:
+
+| | Forward | Backwards |
+| --- | --- | --- |
+| C2 and C3 as frozen | 93 vs 79.9, p 0.019 | 86 vs 85.3, p 0.93 |
+| **B · labels shuffled over every coda, exclusion redone in each of 10,000 shuffles** | 93 vs 79.9; shuffled excess averages +0.3, 95% −11.1 to +12.0; **p 0.029** | 86 vs 85.3, p 0.99 |
+| **A · every unornamented coda compared, no exclusion** | 93 vs 81.4, odds ratio 1.49, **p 0.034** | 86 vs 86.6, p 0.92 |
+
+The selection moved the null very little (an average excess of +0.3 codas), and the reading under the frozen rule is the same with either repair. The evidence is weaker than first reported: p near 0.03, not 0.019. The same repairs on the other rows:
+
+| | B forward | A forward |
+| --- | --- | --- |
+| Two roles required (C6) | 86 vs 78.4, p 0.23 | 86 vs 79.8, p 0.28 |
+| Seven development dates | 81 vs 67.4, p 0.015 | 81 vs 68.6, p 0.014 |
+| Without 2 March 2015 | 48 vs 41.4, p 0.13 | 48 vs 42.4, p 0.18 |
+
+Backwards, none of these is below p = 0.5. On the synthetic worlds of the section below, repair A reads "survives" in 6 of 200 worlds with ornaments and switches at block edges and no link, 2 of 200 with smooth edges, 191 of 200 with a planted effect and 0 of 200 with unstable stretches. Repair B was not calibrated on synthetic worlds.
+
+**Priority.** The plan says no page or open pull request here had tested the claim. That was wrong. [#115](https://github.com/DenisSergeevitch/whales2human/pull/115) (@vdor, opened 2026-12-20) had already reproduced 93/150 against 1,524/2,985 from the authors' labels and notebook, held position fixed with a different endpoint and strata (78 vs 64.7 expected, odds ratio 1.60, p = 0.016), found that two dates carry the excess and that a change made by another role is not significant (53 vs 46.9, p = 0.15). This page is a second, independent recount that reaches the same two conclusions with other strata; what it adds is the test run backwards in time and the label recomputation. The plan file keeps its original sentence, as frozen.
+
+**Who makes the change** (reported by @abarsegov in review, not recomputed here). Keeping this page's strata, the excess of +13.1 changes splits into 0 at block ends, +17.8 first marked on the ornament's own role, +0.1 on another role by the end of the ornamented coda, and **−4.8 on another role later** (28 against 32.8 expected). [#392](https://github.com/DenisSergeevitch/whales2human/pull/392) (@9yocat-rgb) reports that of the 93 changes 15 are block ends and 48 first appear on the same role, and that a forecast of the other whale's return timing from extra clicks was unstable. [#116](https://github.com/DenisSergeevitch/whales2human/pull/116) (@crimeacs) audits the pairing step. Together with C6 these say the same thing from four sides: **the association that survives position control is carried by the caller's own next calls, not by a second whale.** [@abarsegov's plans, scripts and sensitivity results](https://github.com/abarsegov/whales2human/blob/1cf89ad51b87360890018612daacb1429a3ec02c/experiments/ornament-association.md).
 
 ## What it rests on
 
@@ -87,7 +115,7 @@ The published test cannot tell any of these apart. The stratified test with its 
 - **All 13 dates**, as in the paper. Six are spent in this repository ([F04](../failed/dive-state.md)); no setting was chosen on any date.
 - **One coda is the unit of the published test.** Codas in one block are not independent. The date table is the fairer view, and it says five of seven.
 - **A flag flip is an annotated timing event.** A recorder is not a listener, role labels are annotations, and a missing annotation is not silence.
-- **p = 0.019 with a 3.5–7.5% false-positive rate on the synthetic rivals** is modest evidence.
+- **p near 0.03 with a false-positive rate of a few percent on the synthetic rivals** is modest evidence. The frozen p = 0.019 was not calibrated for the whole selection rule (see the corrections above).
 - **The two-sided permutation p** (distance from the permutation mean), the seed and the scored reading of the label sentence were fixed in the scorer commit, after the plan and before the run.
 - **My hand-worked example in the self-test was wrong twice** before the scorer was committed: I had miscounted which codas the notebook's window admits. The code followed the notebook; the expectations were corrected. No threshold or definition changed.
 - No discovery changes and no progress-bar check moves: a timing pattern on reused recordings.
@@ -108,6 +136,8 @@ D="$HOME/whales2human-inputs"
 python3 -I experiments/ornament_change.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
 python3 -I experiments/ornament_change_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
 python3 -I experiments/ornament_change.py --self-test --calibrate 200
+python3 -I experiments/ornament_change_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_change_review.py --calibrate 200
 ```
 
 Fixed seeds, standard library only; a few seconds, a few seconds, and about a minute and a half. The label file is a pickle and is never unpickled: the scorer walks its opcode stream and accepts only a flat list of 0 and 1.
