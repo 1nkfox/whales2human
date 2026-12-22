@@ -27579,6 +27579,27 @@ test case by track class, dive and one-based decision click on the
 sorted cleaned list, then target, copy, history and updated log gap.
 The primary adds weighted gain. No manual decisions. Keep cases local.
 
+## Coda 1151
+
+[Known mixtures of two catalogue groups](../theories/failed/coda-1151.md) · [Plan](https://github.com/weals-theater/whales2human/blob/593777a6261e36c7850e83df037d5709d25c50bc/experiments/mixture-share-plan.md)
+
+Python 3.11+ standard library. Use [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv at 7228c8e, [S782M](../SOURCES.md#s782m-mediterranean-dialects) data_MedSpermWhales_AnalysedCodas.csv (OSF hvj6k, CC BY-SA 4.0).
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No input data redistributed. Do not assume additional permissions.
+
+```sh
+python3 -IB experiments/coda_1151.py "$DOMINICA" "$MED"
+python3 -IB experiments/coda_1151_check.py "$DOMINICA" "$MED"
+```
+
+Compare fourteen means lines. Mix rows give shape, midpoint,
+duration and pure-endpoint shape errors. First expect .409364395
+in Dominica and .464990514 in Greece. Each archive repeats
+with copies restored. The noise rows list changes for pooling,
+placebo and separate noise labels, then distances for dropping,
+pooling, separate labels and a common noise fraction.
+
 ## T-1108 Transformed clip search
 
 [Report](../theories/failed/coda-1108.md) · [Plan](recut-pcm-plan.md). [S07](../SOURCES.md#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
