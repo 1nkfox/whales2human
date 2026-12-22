@@ -374,3 +374,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#323](https://github.com/DenisSergeevitch/whales2human/pull/323). No discovery changed. The [T-58 selection audit](theories/current/spectral-selection.md) quantifies what one unknown tagged reply can change and rules out an apparent second data source.*
 
+*Reviewed 2026-12-20 in [#327](https://github.com/DenisSergeevitch/whales2human/pull/327) by @ildarshidullin-png. No discovery changed. [T-327](theories/failed/rhythm-peak-change.md) · The conditional change in a recorded spectral peak concerns a different outcome from W03’s paired timing.*
+
