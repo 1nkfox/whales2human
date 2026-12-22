@@ -45,19 +45,18 @@ def avg(series):
     return [mean(xs) for xs in zip(*series)]
 
 
-def summary(series):
+def weighted(series):
     areas = defaultdict(lambda:defaultdict(list))
     for (loc,yr,a,b),row in series.items():
         areas[loc][yr].append(row)
     results = [avg([avg(v) for v in years.values()]) for years in areas.values()]
-    return ' '.join(f'{x:.8f}' for x in avg(results))
+    return avg(results)
 
 
-def run(source):
-    rows = load(source)
-    print("kept",len(rows))
-    rng = Random(42)
+def run(rows,seed):
+    rng = Random(seed)
     primary, sensitivity, scarce, marginal = {},{},{},{}
+    expanded = {}
     total = Counter()
     for site,year in sorted({r[:2] for r in rows}):
         here = [r for r in rows if r[:2]==(site,year)]
@@ -81,7 +80,7 @@ def run(source):
             for h in hist:
                 probs.append({n:1+sum(1+h[k] for k in joint if k[0]==n) for n in range(3,11)})
             tables, status, bits, triples = [],[],[],[]
-            matched = wasted = 0
+            matched = wasted = distinctive = replaceable = 0
             for i,c in enumerate((a,b)):
                 def gain(seq):
                     likelihood = [.5,.5]
@@ -103,7 +102,7 @@ def run(source):
                 for r in test:
                     strata[r[3],r[5][0],r[6]//10**11].append(r)
                     groups[r[4],r[3]].add(r[5])
-                measures = [Counter() for _ in range(5)]
+                measures = [Counter() for _ in range(6)]
                 side = [[],[]]
                 allpairs = fair = 0
                 for (d,n,_),values in strata.items():
@@ -116,10 +115,14 @@ def run(source):
                         side[1].append(w)
                     yes = [r[5] for r in values if r[5] in mark]
                     no = [r[5] for r in values if r[5] not in mark]
+                    distinctive += len(yes)
+                    if n in targets:
+                        replaceable += len(yes)
                     pairs = min(len(yes),len(no)) if n in targets else 0
                     allpairs += pairs
                     for idx,k in enumerate(yes+no):
-                        flags = [False]*5
+                        flags = [False]*6
+                        flags[5] = idx<len(yes) and n in targets
                         if idx<pairs:
                             flags[1] = True
                             flags[3] = no[idx]!=targets[n]
@@ -156,20 +159,33 @@ def run(source):
                 scarce[cell] = avg(bits)
             if len(triples)==2:
                 marginal[cell] = avg(triples)
-            if min(x[0] for x in status):
+            if seed==42 and min(x[0] for x in status):
                 # TV from the common probability mass instead of the L1 difference.
                 dist = [1-sum((x & y).values()) for x,y in zip(*tables)]
                 primary[cell] = dist[:3]+[dist[2]-dist[1]]
+                expanded[cell] = [dist[5]]
+                print("coverage",*cell,matched,distinctive,replaceable,f"{dist[5]:.8f}")
                 total.update(pairs=matched,no_change=wasted)
                 if min(x[1] for x in status):
                     sensitivity[cell] = [dist[0],dist[3],dist[4],dist[4]-dist[3]]
                 print("TV",*cell,*[f"{x:.8f}" for x in primary[cell]])
-    print("exposure",total)
-    for name,v in zip(["replace","rare","sequence","changed_only"],
-                      [primary,scarce,marginal,sensitivity]):
-        print("counts",name,len(v),len({k[0] for k in v}),len({k[:2] for k in v}))
-        print("overall",name,summary(v))
+    if seed==42:
+        print("exposure",total)
+        for name,v in zip(["replace","rare","sequence","changed_only","expanded"],
+                          [primary,scarce,marginal,sensitivity,expanded]):
+            print("counts",name,len(v),len({k[0] for k in v}),len({k[:2] for k in v}))
+            print("overall",name,*[f"{x:.8f}" for x in weighted(v)])
+
+    def difference(table):
+        v = weighted(table)
+        return (v[0]-v[2])-(v[3]-v[5])
+    drop = [difference({k:r for k,r in marginal.items() if k[0]!=area})
+            for area in sorted({k[0] for k in marginal})]
+    print("seed",seed,*[f"{x:.8f}" for x in (difference(marginal),min(drop),max(drop))])
 
 
 if __name__=="__main__":
-    run(Path(sys.argv[1]))
+    rows = load(Path(sys.argv[1]))
+    print("kept",len(rows))
+    for seed in range(42,51):
+        run(rows,seed)

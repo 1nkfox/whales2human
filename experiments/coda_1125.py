@@ -94,11 +94,11 @@ def fmt(v):
     return " ".join(f"{x:.8f}" for x in v)
 
 
-def evaluate(data, changed_only=False):
+def evaluate(data, changed_only=False, *, coverage=None, seed=42):
     seasons = defaultdict(lambda:defaultdict(list))
     for r in data:
         seasons[r.area,r.day.year][r.clan].append(r)
-    rng = random.Random(42)
+    rng = random.Random(seed)
     ablations, rare, extra = {}, {}, {}
     candidates = 0
     for (loc,year), test in sorted(seasons.items()):
@@ -141,6 +141,8 @@ def evaluate(data, changed_only=False):
                 return None
 
             baseline = Counter()
+            expanded = Counter()
+            distinctive = eligible = 0
             edits = defaultdict(lambda:[Counter(),Counter()])
             matches, gains, increments = [], [], []
             for c,d in ((a,b),(b,a)):
@@ -150,6 +152,12 @@ def evaluate(data, changed_only=False):
                     return (1 if c==a else -1)/(len(nc)*nc[r.day])
                 for r in rows:
                     baseline[r.key] += w(r)
+                    if coverage is not None and r.key in special:
+                        distinctive += 1
+                        if r.key[0] in replace:
+                            eligible += 1
+                            expanded[r.key] -= w(r)
+                            expanded[replace[r.key[0]]] += w(r)
                 paired = matching(rows,lambda k:int(k not in special) if k[0] in replace else None)
                 if changed_only:
                     # Post-score diagnostic. Otherwise a control already equal
@@ -171,7 +179,8 @@ def evaluate(data, changed_only=False):
                     bits = [sum(score([r.key])[0] for r in side) for side in halves]
                     seconds = [float(sum(r.duration for r in side)) for side in halves]
                     gains.append((bits[0]/seconds[0],bits[1]/seconds[1],sum(bits)/sum(seconds)))
-                    print("local",*key,c,len(local_pairs),*(r.line for r in local_pairs[0]))
+                    if seed == 42:
+                        print("local",*key,c,len(local_pairs),*(r.line for r in local_pairs[0]))
                 groups = defaultdict(set)
                 for r in rows:
                     groups[r.group,r.day].add(r.key)
@@ -191,14 +200,22 @@ def evaluate(data, changed_only=False):
                     group_values.append(mean(draws))
                 if group_values:
                     increments.append(mean(group_values))
-                print("support",*key,c,len(rows),len(nc),len(paired),len(local_pairs),len(group_values))
+                if seed == 42:
+                    print("support",*key,c,len(rows),len(nc),len(paired),len(local_pairs),len(group_values))
             if min(matches)>0:
                 ablations[key] = (baseline,edits)
+                if coverage is not None:
+                    # Post-score only. Keep the primary contrasts, dropping just
+                    # the need for a date, count and duration matched control.
+                    full = baseline.copy()
+                    full.update(expanded)
+                    coverage[key] = (sum(matches), distinctive, eligible, tv(full))
             if len(gains)==2:
                 rare[key] = mean(gains)
             if len(increments)==2:
                 extra[key] = mean(increments)
-    print("candidate pairs",candidates)
+    if seed == 42:
+        print("candidate pairs",candidates)
     return ablations, rare, extra
 
 
@@ -236,10 +253,36 @@ def report(tables, rare, extra):
         summarize("sequence",extra)
 
 
+def review(data, coverage, sequence):
+    print("post-score coverage: matched, distinctive, replaceable, expanded TV")
+    counts = defaultdict(Counter)
+    distances = {}
+    for key,(matched,total,eligible,distance) in coverage.items():
+        print("coverage", *key, matched, total, eligible, f"{distance:.8f}")
+        counts[key[0]].update(matched=matched, total=total, eligible=eligible)
+        distances[key] = (distance,)
+    for area,values in counts.items():
+        print("counts",area,dict(values))
+    print("counts all",dict(sum(counts.values(),Counter())))
+    summarize("expanded",distances)
+    for seed in range(42,51):
+        scores = sequence if seed == 42 else evaluate(data,seed=seed)[2]
+        assert scores.keys() == sequence.keys()
+        excess = {k:(v[0]-v[2]-v[3]+v[5],) for k,v in scores.items()}
+        omitted = [summarize("",{k:v for k,v in excess.items() if k[0]!=area},False)[0]
+                   for area in sorted({k[0] for k in excess})]
+        print("seed",seed,fmt((summarize("",excess,False)[0],min(omitted),max(omitted))))
+
+
 if __name__=="__main__":
-    for copies in (False,True):
-        print("retain near copies",copies)
-        report(*evaluate(read(Path(sys.argv[1]),copies)))
+    print("retain near copies",False)
+    data = read(Path(sys.argv[1]),False)
+    coverage = {}
+    tables, rare, sequence = evaluate(data,coverage=coverage)
+    report(tables,rare,sequence)
+    print("retain near copies",True)
+    report(*evaluate(read(Path(sys.argv[1]),True)))
     print("post-score check, both labels must change")
     limited, _, _ = evaluate(read(Path(sys.argv[1]),False),True)
     report(limited,None,None)
+    review(data,coverage,sequence)
