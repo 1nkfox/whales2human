@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T02 · Two overlapping openings](prefix-tracks.md) | One minute supports a timing exclusion under direct paths. Mirror fits leave earlier cues unresolved. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |
 | [T02 · Crop boundaries](margin-count.md) | Test counting without crop information on a fresh continuous recording. |

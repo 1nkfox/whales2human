@@ -38798,3 +38798,23 @@ P="$D/env/bin/python"; E=experiments/who-bends-first
 
 About a minute each at most. Expect a median of 4.3 s from `corrected.py` and `the second may follow the departure`. `who_bends_first.py` is the planned scorer, kept unchanged. It gives 7.9 s because of a slipped tag. `corrected.py` and `after.py` were written after the score.
 
+## Two overlapping openings
+
+[T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
+
+Use CPython 3.13 with assertions, NumPy 2.5.5, SciPy 1.18.1, the FLAC decoder and a single numerical thread. Keep the data directory `$D` outside the repository. Under `$D/H1539` place four unmodified files from [the amended detection release](https://github.com/yesetsissenov/whales2human/tree/04bb6f9d0c8a1dbb242794df551612229c8acc62/experiments) by @yesetsissenov (#1539). The files are `hawaii-codas.csv`, `hawaii-codas-minutes.csv`, `hawaii-codas-encounters.csv` and `hawaii-codas-card.md`. These versions also appear in this repository at 7731d8f37. Retain the original bytes. Minute speed is from [S1090S](../SOURCES.md#s1090s-samos-ship-track), Smith and colleagues, COAPS, SAMOS, NOAA Ship *Oscar Elton Sette*. Under `$D/S08` place the [original FLAC](https://storage.googleapis.com/noaa-pifsc-bioacoustic/1706_FLAC/1706_20170719_004046_861.flac) from NOAA PIFSC [S08](../SOURCES.md#s08-hawaiian-array), HICEAS 2017, DCLDE Oʻahu. Follow the [archive guidance](https://www.soest.hawaii.edu/ore/dclde/dataset/).
+
+```sh
+python3 -I -B experiments/prefix_tracks.py
+python3 -I -B experiments/prefix_tracks.py "$D/H1539"
+file="$D/S08/1706_20170719_004046_861.flac"
+test "$(shasum -a 256 "$file" | cut -d' ' -f1)" = d6aa4d1a59d6a85b56dd614fe906b9cfc8798fae9b5cea145563c48f79a0dbda || exit 1
+for step in phones mirror partners echo
+do
+  python3 -I -B "experiments/prefix_$step.py" || exit 1
+  flac -d -c -s --force-raw-format --endian=little --sign=signed --skip=18500000 "$file" |
+    python3 -I -B "experiments/prefix_$step.py" "$D" || exit 1
+done
+```
+
+The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. An audio or catalogue change requires a new analysis.

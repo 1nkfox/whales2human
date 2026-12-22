@@ -102,6 +102,7 @@ def replay(w, sound, marks, delays):
                 keep.append((u+start,x))
         return (True,False) in results, (False,True) in results
 
+    extras = {}
     for level in (6,3):
         print('level',level,'selected sites',
               sum(search(k,(u-500,u+500),level)[0] for k in peaks for u in peaks[k]))
@@ -112,6 +113,7 @@ def replay(w, sound, marks, delays):
             winners = [[] for _ in windows]
             observed = [search(k,r,level,keep=store) for (k,r),store in zip(windows,winners)]
             if e==125:
+                extras[level] = winners
                 # After the planned count. Can both apparent extra peaks correspond?
                 print('extra peaks, time and 1 minus 6 us',
                       [[(2*u,2*x) for u,x in group] for group in winners])
@@ -131,11 +133,89 @@ def replay(w, sound, marks, delays):
             for h in (.5,1.):
                 print('injected',h,[int(search(k,r,level,amplitude=h)[0]) for k,r in windows])
 
+    # Separate post hoc check of the actual positive windows, without rescoring.
+    def stamp(u,x):
+        return 2*int(u),2*int(u+x)
+    anchors = [stamp(u,passes(w,sound,u,delays[k]))
+               for k,chosen in [(420,a[:3]),(421,(b[0],b[2],b[3],b[5]))] for u in chosen]
+    prime = extras[6][3]
+    second = [x for x in extras[3][3] if x not in prime]
+    last = extras[6][5]
+    assert len(prime)==len(second)==len(last)==1 and last==extras[3][5]
+    check(anchors,[stamp(*p) for p in prime+second+last])
+
+
+US = 1_000_000
+R = Q(73, 72)  # either direction between emission and arrival intervals
+E = 250
+
+
+def chord(x, y, lag):
+    """x and y are triples of arrivals from the same three proposed emissions.
+
+    lag is the measured middle x time minus another receipt of the same emission.
+    Returns lower and upper bounds on the middle deficit in x−y, in microseconds.
+    """
+    a, d = x[1]-x[0], x[2]-x[0]
+    b, h = y[1]-y[0], y[2]-y[0]
+    pairs = ((a, d), (b, h))
+    assert all(2*E < gap < span-2*E for gap, span in pairs)
+    lo = max((gap-2*E)/(R**2*(span+2*E)) for gap, span in pairs)
+    hi = min(R**2*(gap+2*E)/(span-2*E) for gap, span in pairs)
+    assert 0 < lo <= hi < 1
+    lower = b-a+min(lo*(d-h), hi*(d-h))-4*E
+
+    # w bounds lambda*(1-lambda). S and T bound full emission and receipt spans.
+    u = min(hi, max(lo, Q(1, 2)))
+    w = u*(1-u)
+    S = R*(min(d, h)+2*E)/US
+    T = Q(max(d, h)+2*E, US)
+    J = 5*w*(S*S+T*T)  # 10 m/s^2 for source and receiver
+    D = 10*(S+T)        # 10 m/s for source and receiver
+    r = Q(1450*(lag-2*E), US)
+    assert 2*r > J
+    upper = (2*J+w*D*D/(2*r-J))*US/1440
+    return lower, upper
+
+
+def check(anchors, candidates):
+    """Inputs (phone 6 time, phone 1 time) in absolute integer microseconds.
+
+    anchors in order A1,A2,A3,B1,B3,B4,B6. Candidates in order primary B4,
+    extra 3 RMS B4 and primary B6, all on the proposed A route.
+    """
+    if not __debug__:
+        raise ValueError("enable checks")
+    a1, a2, a3, b1, b3, b4, b6 = anchors
+    c4, c4extra, c6 = candidates
+    err = ((c6[0]-c4[0])-R**2*(b6[0]-b4[0]))/(2*(1+R**2))
+    assert err > E
+    print("minimum us per pick, joint B4 B6", float(err))
+    for label, p, q, m in (
+        ("B4", (a2, c4, a3), (a2, c4, a3), c4),
+        ("extra B4", (a2, c4extra, a3), (a2, c4extra, a3), c4extra),
+        ("B6", (a1, a2, c6), (b1, b3, b6), a2),
+    ):
+        x = tuple(t[1] for t in p)
+        y = tuple(t[1 if label == "B6" else 0] for t in q)
+        low, high = chord(x, y, m[1]-m[0])
+        assert low > high
+        print(label, "required and allowed us", float(low), float(high))
+
+
+def synthetic():
+    # Static endpoints with the same lag on all three marks are feasible.
+    low, high = chord((12000, 112000, 212000), (0, 100000, 200000), 12000)
+    assert low <= 0 <= high
+    low, high = chord((12000, 110000, 212000), (0, 100000, 200000), 10000)
+    assert low > high
+
 
 if __name__=='__main__':
     if not __debug__:
         raise ValueError('Run without optimization')
     synth()
+    synthetic()
     if len(sys.argv)>1:
         root = Path(sys.argv[1])
         name = Path(__file__).with_name('prefix_phones.py')
