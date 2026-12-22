@@ -2,6 +2,8 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
+For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
@@ -31,6 +33,7 @@ These are open questions. Each page proposes a test. No result has been counted 
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 | [T01 · Partner call and strokes](partner-fluke.md) | Two-tag days on which the caller is still and the listener is gliding, with callers checked by voice. |
 | [T-124 · Reply gap](reply-gap.md) | The direction split of reply timing, frozen, on tags outside S19A, with caller–listener distance. |
+| [T-165 · Same caller, different companion](companion-addressee.md) | An expanded identity-verified archive with recording-level companion rosters clearing ≥20 informative whole-date permutations and ≥50% power, or synchronized two-recipient (`P` vs `Q`) encounters clearing the arrival-gap separation floor. |
 | [T-597 - Adjacent-coda vowel coarticulation in S58B](coarticulation-depth-audit.md) | New multi-whale deployments with balanced depth-matched switches and full click-by-click spectra (`clicks 1..k`). Leaving out `PINCHY` alone (`n = 644`, all flags kept) drops pooled `beta` to `+0.317` (`p = 0.545`, `+Depth -0.068`), depth (`P < 20 m` / `+Depth`) halves the pooled effect (`+0.763` / `+0.729`), and clean-subset power is low (`95%` CIs still contain the published size), leaving coarticulation and switch-concentrated `handvsubtype` flags (`9/44` vs `5/716`, `p = 5.15e-9`) unresolved. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
