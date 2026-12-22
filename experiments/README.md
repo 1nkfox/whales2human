@@ -31893,6 +31893,8 @@ and update. No manual decisions. Keep cases local.
 With the same external directory as below, plus SciPy, run
 `python -I experiments/landing/run.py "$D"`. Expect 7/110 vs 6/131 near
 endpoints and .874748 to .897281 bits per approach on four pairs.
+The [path audit](landing/README.md#path-audit) checks nine observed returns
+and shows how unsampled movements could reverse the visit score.
 
 ## Passing an earlier depth
 

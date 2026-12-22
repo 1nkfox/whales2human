@@ -84,6 +84,48 @@ are R row names in [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags).[3]
   so no positive common weight on this same adjustment improves these scores.
   This does not exclude a modest true effect or a different signal.
 
+## Could a short endpoint hide a visit?
+
+**Yes.** Of 102 windows ending short, 9 had already reached the near edge
+or gone farther by minute one: **6/64 marked vs 3/38 unmarked**. Five were
+at least 10 m beyond the reference then (3 vs 2). None began at the edge.
+For example, in [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
+B 241a row 28079, A row 29414 was marked. B was past at one minute and
+short at two. The same happened without a mark at 241a row 28389, A row
+29724.[3] The other 93 windows lack a sampled visit. That does not rule
+out an excursion between samples.
+
+This [follow-up plan](https://github.com/ERuban/whales2human/blob/9c37acb44ffbb4df383991b42e13caf1f27f910a/experiments/landing/path-plan.md) was recorded after seeing the endpoints
+but before counting visits. Keep every forecast fixed. For this sensitivity
+check only, leave passes unchanged and move a short ending into the middle
+class if B ever reached the near edge in the two minutes. With straight
+lines between samples this credits just the nine observed returns. The
+buzz adjustment still lost on **all four pairs** (.903263 to .918474 bits;
+B plus geometry .918575). Eight returns came from pair 241. Dropping any
+one pair left a cost of .006780–.019763 bits per approach against both
+histories. Against B plus geometry alone the buzz forecast saved .000101
+bits overall, but that small advantage vanished when we omitted 241, 244
+or 255. Only omitting 259 left a gain against that simpler comparison.
+
+| Pair | Marked returns / short | Unmarked returns / short | Bits saved with visible visits |
+| --- | ---: | ---: | ---: |
+| 241 | 5/45 | 3/22 | −.010920 |
+| 244 | 0/0 (none eligible) | 0/8 | −.007865 |
+| 255 | 0/2 | 0/1 | −.001556 |
+| 259 | 1/17 | 0/7 | −.040503 |
+
+**Between samples the score can change sign.** Two constructed paths per
+wearer agree at every scored minute boundary, respect the same vertical
+speed limit and use the same segment for overlapping windows. Allowing
+extra out-and-back movements after marks gave **+.029709** bits for the
+cue. Allowing them instead after unmarked minutes gave **−.038097**.
+These are deliberately contrasting examples, not observed turns or a
+range of plausible biological effects. They show why one-minute depths
+alone cannot settle the score for visits. The measured **endpoint** score
+is identical under both constructions. [Construction and checks](../../experiments/landing/README.md#path-audit).
+
+## Limits
+
 These are reused [S148M](../../SOURCES.md#s148m-norwegian-minute-records)
 and [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) deployments.[2][3]
 Tags and field annotations identify putative sources independently of this

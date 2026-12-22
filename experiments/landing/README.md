@@ -95,6 +95,44 @@ seed 629, 9,999 draws, tolerance 1e−12). This preserves counts, not exact
 bout timing. Replace only that flag for the future comparison. For the
 clock stresses shift A before joining. See the report for all results.
 
+## Path audit
+
+After the endpoint replay, with the same `D` and `P`:
+
+```sh
+"$P" -I experiments/landing/test_paths.py
+"$P" -I experiments/landing/paths.py "$D"
+```
+
+Expect eight additional tests and 241 matched keys. [Plan](path-plan.md).
+This sensitivity analysis reuses only the original samples and forecasts.
+It reads the intermediate S160W depth previously used for coverage and
+prints all nine return locators. T-629’s independent join and a UTC lookup
+check the visible labels and each count (at the cut, at 60 s and past at
+60 s) by pair and mark and overall. A visit means reaching the approach-side
+edge of the band (or beyond), not remaining there. Continuous depth is
+assumed. Straight segments entail the minimum number of visits.
+
+Take only the two one-minute segments per scored test window. A uniform
+vertical speed cap must allow the largest sampled change, 137.623710 m
+in a minute. For each hypothetical path use that unrounded distance as
+the travel budget for every segment. For a short ending with no visible
+visit and the selected flag, let B go via a point 1 m inside the band in
+the first minute if both legs together fit. Travel at a constant absolute
+speed for that minute, turning at the waypoint. Otherwise keep the direct
+segment. No acceleration, terrain, horizontal or prey constraints are
+imposed. This is not an estimate of whale speed.
+
+Construct once per B and UTC minute, then re-evaluate **all** windows.
+The 26 marked detours imply 32 marked and 4 unmarked visits among short
+endings, including the original nine and one incidental unmarked visit.
+The 19 unmarked detours give 8 marked and 22 unmarked visits, including
+two incidental marked visits. The sign contrast survives each omission.
+These are witnesses, not sharp bounds. The change in C−F gain for each
+short-to-visit relabeling must equal `mark − q` bits by the odds ratio;
+we check that weighted identity overall and within each pair. The script
+prints all H, C and F scores, omissions and `opposite signs on visits: True`.
+
 ## Credit and limits
 
 - [S148M](../../SOURCES.md#s148m-norwegian-minute-records): Saana Isojunno
