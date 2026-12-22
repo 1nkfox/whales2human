@@ -5889,6 +5889,23 @@ done
 
 Expect 2,634 channels, both controls within 1 ms of 0.5 s, 21,981 and 22,088 possible broad placements (22,017 and 22,189 shifted) and zero tight placements. The same command repeats May. Both audio checks use the absolute output of a forward-backward third-order Butterworth bandpass from 2 to 18 kHz. The ±1 ms local maxima for WhAM must exceed six times the channel median. May uses the local median within ±50 ms. See [the plan](two-tag-audio-plan.md) for the distinct matching and control windows.
 
+### Roles and arrival difference
+
+[T-395](../theories/current/role-arrival.md) asks whether calls with different `Whale` roles reach the two tags with different arrival differences. It needs only [S01](../SOURCES.md#s01-dominica-dialogues) and reuses `load()` and `copies()` from the first script above. Standard library, no manual labels, about ten seconds.
+
+```sh
+python3 -I experiments/role_arrival.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect **319** calls in **41** recordings and **526** qualifying pairs, with **37** recordings showing no contrast. On the other four, different roles are separated in **29/63** pairs and the same role in **5/89**, a gap of +0.404 against shuffled labels at p = 0.0002. The decision line reads `roles track arrival difference`. Leaving out 2015-04-01 gives 4/38 and 5/69, p = 0.2870. Five same-role pairs more than 2 ms apart are listed with their rows.
+
+- A recording is one pair of full `REC` values, one per tag. Each line shows separated over all pairs of that kind. `*` marks a recording with at least one pair above 2 ms.
+- The first line is a synthetic check: two labelled sources 5 ms apart must score a gap of 1. The exact rotation count is checked on two synthetic recordings before it.
+- The script checks [the counts per recording](role-arrival-recordings.csv). `--write` regenerates them. `max_contrast_ms` is the largest contrast among qualifying pairs.
+- `--pairs FILE` writes every qualifying pair as tags, recordings, row on A and B of the earlier and the later call, contrast in units of 0.1 ms, and `different`, `same` or `mixed`. Keep that file outside the checkout. An independent implementation matched all 526 lines.
+- The shuffle uses a fixed seed, so p values repeat exactly. With labels rotated instead of shuffled expect p = 0.0145 by draws and **2024 of 135240** alignments by exact count, p = 0.0150.
+- The last three blocks were added after the planned count. The final one, added after the maintainer's review, lists the arrival difference by label where there is contrast. For `sw091a003_15145` expect 8 calls at −196.2 ms within 0.6 ms and 7 at −201.0 ms, six of them within 0.6 ms. With a 0.5 ms contrast expect 57/134 against 36/219. With the [tag motion allowance](../theories/current/role-arrival.md#the-rule-had-no-allowance-for-tag-motion) of 2 ms plus 6 ms per second expect **1/162** against 0/344, rows 2720/2790 and 2721/2791.
+
 ## Approaching the other opening
 
 [T02 report](../theories/failed/approach-three.md) · [Frozen rules](approach-three-plan.md). Keep the inputs outside the clone. Get the [S01 CSV](#start-with-one-file) and exactly the 27 [S04 worksheets](#other-recordings) in their original formats. Save the [S19A table](../SOURCES.md#s19a-retagged-deployment) as indicated below. The programs verify the file versions. Source data and audio are not bundled. Python 3.11+ and xlrd 2.0.2 suffice. Run from the repository root, with D set to your external input directory.
