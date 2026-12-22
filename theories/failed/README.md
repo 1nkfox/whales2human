@@ -66,6 +66,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Martinique](martinique.md) | Adjusting for another annotated train’s change in pace lost on five dates. | Require compatible file keys and independent source labels. |
 | [T02 · Waiting for click two](confirmed.md) | Delayed onset ages helped on three later dates but missed the development margin. | Compare with timing from recognition itself. |
 | [T-479 · Both tags recover the credited caller](two-view-pulses.md) | Only one of three bouts reached 80% in both directions even after fitting the answers. | Check who is still represented after filtering calls. |
+| [T-251 · When the recipient changes its coda length, does it move toward the caller's?](count-direction.md) | Corrected gain −0.00532 on 2/6 development dates, shuffled p = 0.7562. | The caller's length did not improve the forecast of which way the recipient's click count would move. |
 | [T01 · Horizontal closing warns of ascent](closing-range.md) | Forecast error rose in both spans. | Separate change in acoustic range from the depth contribution. |
 | [T01 · Gulf ascent](gulf-turn.md) | All three later warnings preceded a rise on one tag in two dives. Own history beat the updated shared forecast. | Count distinct endings, verify tag clocks and check for motion already under way. |
 | [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
