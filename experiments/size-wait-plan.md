@@ -121,10 +121,13 @@ strata that hold both classes.
 | Reading | Condition |
 | --- | --- |
 | Abstain | Fewer than 200 codas in forward strata that hold both classes, or fewer than five qualifying dates. |
-| Size predicts the next start and not the previous one | p(Δ+) < 0.05 and p(D) < 0.05, \|D\| > m, Δ+ has one sign on at least five qualifying dates (on all of them if fewer than six qualify), and Δ+ keeps its sign without the date holding the most codas. |
+| Size predicts the next start and not the previous one | p(Δ+) < 0.05 and p(D) < 0.05; \|Δ+\| > \|Δ−\|; Δ+ measured from the start of p has the same sign with p < 0.05; Δ+ has one sign on at least five qualifying dates (on all of them if fewer than six qualify); and Δ+ keeps its sign without the date holding the most codas. |
 | Size follows the other voice, it does not lead it | p(Δ−) < 0.05 and p(D) < 0.05 with \|Δ−\| > \|Δ+\|. |
-| Size goes with the surroundings on both sides | p(Δ+) < 0.05 or p(Δ−) < 0.05, and neither row above holds. |
+| A relation the test cannot attribute | p(Δ+) < 0.05 or p(Δ−) < 0.05, and neither row above holds. |
 | No relation detected | Otherwise. |
+
+This table is [revision 2](#revision-2-before-any-recording-was-scored). The
+first commit of this file holds the table as first written.
 
 **The prediction fails** on any reading but the second. Only the second
 reading would justify a held-out test, and it would still be exploratory.
@@ -140,7 +143,7 @@ without the date holding the most codas; the share of the largest recording.
 The scorer first runs on synthetic worlds with a known answer: no relation,
 a shared state, a caller that chooses size from the silence before, an other
 role that times its start from the start of p, and an other role that
-starts 0.5 s or 1 s sooner after long codas. The share of each reading in
+starts 0.5 s, 1 s or 2 s sooner or 0.5 s or 1 s later after long codas. The share of each reading in
 each world is reported, so the smallest effect the rule finds is stated as
 a detection rate and not as a significance threshold.
 
@@ -155,3 +158,48 @@ unmerged. From #1055 I know the hint above (2.0% on development dates,
 p = 0.043 uncorrected; 3.4% on later dates, p = 0.13). For sw103a I counted
 rows per role and how many successive same-role codas exist. No silence
 after or before a coda was computed for either source before this plan.
+
+## Revision 2, before any recording was scored
+
+The scorer ran on synthetic worlds first, 200 of each kind, seven dates,
+long codas 0.42 s longer than short ones. No real recording had been scored.
+The table as first written failed two of them.
+
+| World | "Size predicts the next start" under the first table | Under revision 2 |
+| --- | ---: | ---: |
+| No relation | 0 of 200 | 0 of 200 |
+| Shared state | 1 | 1 |
+| Caller chooses size from the silence before | 6 | 0 |
+| Other role times its start from the start of p | **32** | 0 |
+| Starts 0.5 s sooner after long codas | 34 | 0 |
+| Starts 1 s sooner | 149 | 65 |
+| Starts 2 s sooner | 199 | 197 |
+| Starts 0.5 s later | 36 | 65 |
+| Starts 1 s later | 169 | 179 |
+
+Three changes follow.
+
+1. **The anchor guard.** The first table asked for \|D\| > m. When the other
+   role timed its start from the start of p and ignored its size, D came out
+   close to −m and passed in 32 of 200 worlds. Revision 2 asks instead that
+   Δ+ keep its sign and stay below 0.05 when the silence is measured from
+   the start of p. m is still printed.
+2. **Forward must be the larger side.** When the caller chose size from the
+   silence before, 6 of 200 worlds read "size predicts the next start" on a
+   chance forward result. Revision 2 adds \|Δ+\| > \|Δ−\|, the mirror of the
+   condition in the next row.
+3. **A name.** "Size goes with the surroundings on both sides" becomes "a
+   relation the test cannot attribute". The row also catches a start timed
+   from the start of p and effects too small to pass the guard.
+
+**What the revised rule can and cannot find.** A start that comes sooner
+after a long coda by less than the coda's extra length cannot be told from a
+start timed from the beginning of the coda. With a 0.42 s difference in
+length, the rule finds a 2 s advance in 197 of 200 worlds, a 1 s advance in
+65 and a 0.5 s advance in none. It finds a 1 s delay in 179 and a 0.5 s
+delay in 65. These rates come from worlds of 2,240 codas on seven dates with
+exchanges denser than the annotation may be. They are a guide, not the power
+on S01.
+
+`python3 -I experiments/size_wait.py --calibrate 200 --guard bound` prints
+the first column, `--calibrate 200` the second.
