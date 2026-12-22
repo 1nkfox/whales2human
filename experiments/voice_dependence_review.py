@@ -16,11 +16,13 @@ import argparse
 import itertools
 import pathlib
 import sys
+import random
 from bisect import bisect_left
 from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import voice_dependence as vd  # noqa: E402
+import voice_dependence_posthoc as post  # noqa: E402
 
 TOLERANCE = 0.1
 MIN_SHARE = 0.8
@@ -76,11 +78,81 @@ def run(exchanges):
     return out
 
 
+SHADOW_RATES = (0.2, 0.4)   # the two columns of the page's shadow table
+SHADOW_COPIES = 10
+
+
+def shadow(exchanges, groups) -> None:
+    """The post hoc shadow comparison, repeated with one view per exchange.
+
+    Same construction and seed as voice_dependence_posthoc.py: roles displaced
+    by 20-60 s, then phase resets, ten copies per reset rate, conventional
+    twins. Run for every way of keeping one view per duplicate group.
+    """
+    choices = list(itertools.product((0, 1), repeat=len(groups)))
+    real, low, high, outside = [], {q: [] for q in SHADOW_RATES}, {q: [] for q in SHADOW_RATES}, \
+        {q: [0] * vd.COUNTS for q in SHADOW_RATES}
+    for choice in choices:
+        drop = {g[c] for g, c in zip(groups, choice)}
+        kept = {k: v for k, v in exchanges.items() if k not in drop}
+        rng = random.Random(vd.SEED + 11)
+        mine = post.ratios(kept)
+        real.append(mine)
+        for q in SHADOW_RATES:
+            got = [post.ratios(post.reset_phases(vd.plant(kept, "reply", 0.0, rng), q, rng))
+                   for _ in range(SHADOW_COPIES)]
+            lo = [min(g[f] for g in got) for f in range(vd.COUNTS)]
+            hi = [max(g[f] for g in got) for f in range(vd.COUNTS)]
+            low[q].append(lo)
+            high[q].append(hi)
+            for f in range(vd.COUNTS):
+                outside[q][f] += not lo[f] <= mine[f] <= hi[f]
+    n = len(exchanges) - len(groups)
+    print(f"\n3. Post hoc shadow comparison with one view per exchange: {len(choices)} choices, "
+          f"{n} exchanges each, {SHADOW_COPIES} shadow copies per reset rate")
+    for q in SHADOW_RATES:
+        print(f"   reset rate {q:.1f}")
+        for f in range(vd.COUNTS):
+            r = [x[f] for x in real]
+            lo = [x[f] for x in low[q]]
+            hi = [x[f] for x in high[q]]
+            print(f"     {vd.NAMES[f]:<24} S01 {min(r):.2f}-{max(r):.2f}   shadow low {min(lo):.2f}-{max(lo):.2f}, "
+                  f"high {min(hi):.2f}-{max(hi):.2f}   S01 outside the shadow range in "
+                  f"{outside[q][f]} of {len(choices)} choices")
+
+    # the fifteen-setting sweep, on the choice that keeps the larger view of each pair
+    size = lambda k: sum(len(c) for c in exchanges[k][1].values())
+    drop = {min(g[:2], key=lambda k: (size(k), k)) for g in groups}
+    kept = {k: v for k, v in exchanges.items() if k not in drop}
+    rng = random.Random(vd.SEED + 12)
+    mine = post.ratios(kept)
+    print(f"\n4. Looser synchrony, keeping the larger view of each pair ({len(kept)} exchanges): "
+          f"bins of S01 outside the range of {SHADOW_COPIES} shadow copies")
+    fewest = None
+    for jitter in (0.2, 0.5, 1.0):
+        for q in (0.1, 0.15, 0.2, 0.3, 0.4):
+            got = [post.ratios(post.reset_phases(vd.plant(kept, "reply", 0.0, rng), q, rng, jitter))
+                   for _ in range(SHADOW_COPIES)]
+            out = [f for f in range(vd.COUNTS)
+                   if not min(g[f] for g in got) <= mine[f] <= max(g[f] for g in got)]
+            print(f"   starts within {jitter:.1f} s, reset rate {q:.2f}: co-onset ratio "
+                  f"{min(g[0] for g in got):.2f}-{max(g[0] for g in got):.2f} (S01 {mine[0]:.2f}), "
+                  f"{len(out)} of {vd.COUNTS} bins outside")
+            fewest = len(out) if fewest is None else min(fewest, len(out))
+    print(f"   fewest bins outside over the fifteen settings: {fewest} of {vd.COUNTS}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--dialogues", required=True, help="path to sperm-whale-dialogues.csv (S01)")
+    ap.add_argument("--shadow", action="store_true",
+                    help="only repeat the post hoc shadow comparison with one view per exchange")
     args = ap.parse_args()
     exchanges, _, _ = vd.load(pathlib.Path(args.dialogues), True)
+    if args.shadow:
+        print("AFTER REVIEW. Written after the frozen run; the frozen numbers are unchanged.")
+        shadow(exchanges, duplicate_groups(exchanges))
+        return 0
     print("AFTER REVIEW. Written after the frozen run; the frozen numbers are unchanged.\n")
     groups = duplicate_groups(exchanges)
     print(f"1. Eligible recordings that are two views of one exchange ({len(exchanges)} eligible)")

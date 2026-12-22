@@ -114,7 +114,23 @@ The first scored run printed a planted table in which every cell was detected, i
 | Starts 1–3 s apart | 0.56–0.62× | 0.56–0.64× |
 | Starts 3–4 s apart | 1.39× | 1.37–1.38× |
 
-The reading and the shape are unchanged. The post hoc shadow comparison was run on the 47 and was not repeated.
+The reading and the shape are unchanged.
+
+**The shadow comparison on the same unit** (asked for by @RenatBogdanov). The post hoc shadow table above was computed on the 47 recordings, so it did not share a unit with the corrected primary. Repeated for all 64 ways of keeping one view per exchange, 41 exchanges each, same construction and seed (`voice_dependence_review.py --shadow`):
+
+| | S01, 41 exchanges | Shadow matched on co-onsets (rate 0.2), lowest and highest copy | S01 outside the shadow's range |
+| --- | ---: | ---: | ---: |
+| co-onset count | 1.85–1.88 | 1.70–2.03 to 2.11–2.34 | 54 of 64 choices |
+| starts 0.5–1 s apart | 1.07–1.09 | 0.57–0.72 to 0.79–0.97 | 64 of 64 |
+| 1–1.5 s | 0.57–0.58 | 0.52–0.69 to 0.74–0.90 | 47 of 64 |
+| 2–3 s | 0.58–0.59 | 0.59–0.73 to 0.76–0.90 | 63 of 64 |
+| 3–4 s | 1.36–1.38 | 1.06–1.19 to 1.24–1.40 | 61 of 64 |
+| end-to-start 0.5–1 s | 0.43–0.45 | 0.47–0.67 to 0.75–0.94 | 64 of 64 |
+| end-to-start 2–4 s | 1.36–1.37 | 1.09–1.20 to 1.23–1.36 | 64 of 64 |
+
+At rate 0.4 the shadow reaches S01's hole at 2–3 s (S01 outside in 1 of 64 choices) only with a co-onset ratio of 2.48–3.11 against S01's 1.85–1.88. Over the same fifteen settings, on the choice that keeps the larger view of each pair, the closest shadow again leaves 6 of 12 bins outside. So the statement above holds on 41 exchanges as it did on 47: at a matched co-onset level S01 is shorter of starts 2–3 s apart and richer at 3–4 s than this shadow predicts.
+
+This is still post hoc, on a hand-built rival family tuned after the data were seen. It is not an independent confirmation of anything, and the remainder stays unclaimed.
 
 **What the co-onset control does not test.** [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1027#issuecomment-7924021771) showed that the sign of the pooled co-onset excess is fixed by the start times alone. Of the 453 pairs of starts under half a second apart, 441 are codas that overlap in time, so they must carry different labels whoever called them. For every labelling that respects that, the expected count in copies displaced by 0.5–2 s is below 388.2. The excess therefore says the pooled stream holds more near-simultaneous starts than displacement can produce; it does not check the role labels or each role's rhythm. Its size, and the 17-feature score, still depend on them.
 
