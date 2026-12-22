@@ -1,0 +1,316 @@
+"""Replay the exploratory acceleration interruption study with CPython 3.11+."""
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from decimal import Decimal as D
+from functools import lru_cache
+from hashlib import sha256
+from itertools import accumulate
+from math import ceil, comb, cos, hypot, isfinite, log, sqrt, tau
+from pathlib import Path
+from statistics import median, fmean
+from struct import unpack_from
+import csv
+import sys
+
+EARLY = '106a 114b 119a 061b 078a 085a 090a'.split()
+LATE = '091a 097a 100b 103a 115b'.split()
+STOP = dict(zip(EARLY, [30655, 23390, 33470, 26830, 35600, 34260]))
+RETAG = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
+PIN = '5c56d07e72de4f82177781ab387220cd3ed0ee7da5e1f939d237383cb278ce35'
+
+
+def checked(path, expected):
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != expected:
+        raise ValueError(f'Unexpected checksum for {path.name}')
+    return data
+
+
+def movement(data):
+    """Only these pinned, uncompressed little-endian v5 MAT arrays."""
+    assert sys.byteorder == 'little' and data[126:128] == b'IM'
+    i, fields = 128, {}
+    while i < len(data):
+        kind, size = unpack_from('<II', data, i)
+        assert kind == 14
+        short = unpack_from('<H', data, i + 42)[0]
+        if short:
+            name = data[i + 44:i + 44 + short]
+            j = i + 48
+        else:
+            width = unpack_from('<I', data, i + 44)[0]
+            name = data[i + 48:i + 48 + width]
+            j = i + 48 + 8 * ((width + 7) // 8)
+        code, amount = unpack_from('<II', data, j)
+        if name == b'fs':
+            assert (code, amount) == (65538, 10)
+            fields[name] = amount
+        if name in (b'p', b'A'):
+            n, m = unpack_from('<ii', data, i + 32)
+            assert m == (3 if name == b'A' else 1)
+            assert code == 9 and amount == n * m * 8
+            fields[name] = memoryview(data)[j + 8:j + 8 + amount].cast('d')
+        i += size + 8
+    assert fields[b'fs'] == 10 and 3 * len(fields[b'p']) == len(fields[b'A'])
+    return fields[b'p'], fields[b'A']
+
+
+@dataclass(frozen=True)
+class Mark:
+    line: int
+    tag: str
+    time: D
+    own: bool
+    n: int
+    gaps: tuple
+
+
+def timing(root):
+    data = checked(root / 'S19A/retagged.csv', RETAG)
+    tags = defaultdict(list)
+    for line, row in enumerate(csv.DictReader(data.decode().splitlines()), 2):
+        tag = row['Tag'][2:]
+        if tag[:3] not in {t[:3] for t in EARLY + LATE} or tag == '114a':
+            continue  # no local 10 Hz trace for this alternate recorder
+        assert row['Focal'] in ('1.0', '0.0')
+        wearer = row['Focal'] == '1.0'
+        assert wearer == (int(row['Whale']) == 1)
+        gaps = []
+        for k in range(1, 41):
+            gap = D(row[f'ICI{k}'] or 0)
+            if gap <= 0:
+                break
+            gaps.append(gap)
+        tags[tag].append(Mark(line, tag, D(row['TsTo']), wearer,
+                              int(row['nClicks']), tuple(gaps)))
+    return tags
+
+
+def corroboration(tags):
+    links = defaultdict(list)
+    candidates = [m for track in tags.values() for m in track
+                  if m.n >= 5 and len(m.gaps) == m.n - 1]
+    for i, a in enumerate(candidates):
+        for b in candidates[:i]:
+            if a.tag == b.tag or a.tag[:3] != b.tag[:3] or a.n != b.n:
+                continue
+            if all(abs(x-y) <= D('.002') for x, y in zip(a.gaps, b.gaps)):
+                links[a.line].append(b)
+                links[b.line].append(a)
+    return {i for i, l in links.items() if len(l) == 1 and l[0].own and len(links[l[0].line]) == 1}
+
+
+def deviation(values):
+    mu = fmean(values)
+    return sqrt(fmean((v - mu) ** 2 for v in values))
+
+
+def detector(a, naive=False):
+    """50 consecutive magnitudes, centers 5..44. Reversing time is allowed."""
+    assert len(a) == 50 and all(map(isfinite, a))
+    if naive:
+        bins = [deviation(a[j:j+10]) for j in range(5, 45, 10)]
+        return min(bins[::3]) > 1e-7 and max(bins[1:3]) < min(bins[::3])/sqrt(2)
+    y = [right-left for right, left in zip(a[4:], a)]
+    energy = [abs(y[i]**2 - y[i-3]*y[i+3]) for i in range(3, 43)]
+    bins = tuple(median(energy[j:j+10]) for j in range(0, 40, 10))
+    return bins, min(bins[::3]) > 1e-14 and max(bins[1:3]) < min(bins[::3])/2
+
+
+def controls():
+    grid = range(10, 51)
+    waves = {i: [.02*cos(tau*i*k/1000) for k in range(50)] for i in grid}
+    for two in (False, True):
+        total = count = raw = 0
+        first = None
+        for i in grid:
+            for phase in range(100):
+                wave = [1+.02*cos(tau*(i*k/1000+phase/100)) for k in range(50)]
+                for j in grid if two else (None,):
+                    if i == j:
+                        continue
+                    a = wave if j is None else [x+y for x, y in zip(wave, waves[j])]
+                    total += 1
+                    fire = detector(a)[1]
+                    count += fire
+                    raw += detector(a, True)
+                    if first is None and (fire if two else detector(a, True)):
+                        first = i, phase, j
+        print('synthetic', two, 'N, energy, SD, example', total, count, raw, first)
+
+
+@dataclass
+class Case:
+    tag: str
+    line: int
+    clean: bool
+    single: bool
+    link: bool
+    hit: int
+    past: int
+    prediction: float
+    excess: float
+    naive: int
+    injected: int
+    ndonor: int
+
+
+def run(tag, rows, links, trace, shift):
+    p, vectors = trace
+    n = len(p)
+    limit = min(D(n)/10, D(STOP.get(tag, 99999))-30)
+    starts = [sorted(m.time for m in rows if m.own == own) for own in (False, True)]
+    clicks = sorted((s, m.line, m.own) for m in rows for s in accumulate((m.time, *m.gaps)))
+
+    def nearby(t, radius):
+        d = D(radius)
+        return clicks[bisect_left(clicks, (t-d, -1)):bisect_right(clicks, (t+d, 10**8))]
+
+    def allowed(t):
+        k = ceil(10*t)
+        return t+6 < limit and (tag != '091a' or not k-60 <= 64324 <= k+60)
+
+    def wearer(t, radius):
+        return any(own for _, _, own in nearby(t, radius))
+
+    def eligible_donor(t):
+        return (t >= 30 and allowed(t) and not wearer(t, '5.8')
+                and bisect_right(starts[0], t+D('.5')) == bisect_left(starts[0], t-D('.5')))
+
+    @lru_cache(maxsize=50000)
+    def norm(k):
+        assert 0 <= k < n
+        return hypot(vectors[k], vectors[k+n], vectors[k+2*n])
+
+    @lru_cache(maxsize=4096)
+    def read(t):
+        k = ceil(10*t) + shift
+        post = [norm(k+j) for j in range(5, 55)]
+        before = [norm(k-1-j) for j in range(5, 55)]
+        bins, old = detector(before)
+        feat = [log(1e-14+x) for x in bins] + [p[k-1], p[k-1]-p[k-51]]
+        feat += [bisect_left(s, t) - bisect_left(s, t-30) for s in starts]
+        assert all(map(isfinite, feat))
+        return feat, old, detector(post)[1], post
+
+    census = Counter()
+    cases = []
+    due = D(0)
+    for b in sorted(rows, key=lambda a: (a.time, a.line)):
+        if b.own:
+            continue
+        t = b.time
+        if t <= 30 or not allowed(t):
+            census['time'] += 1
+        elif not b.gaps or not D('.01') <= b.gaps[0] <= D('.5'):
+            census['gap'] += 1
+        elif sum(bisect_right(u, t+D('.05'))-bisect_left(u, t-D('.05')) for u in starts) > 1:
+            census['competing'] += 1
+        elif wearer(t, '.5'):
+            census['wearer'] += 1
+        elif t < due:
+            census['spacing'] += 1
+        else:
+            due = t+12
+            clean = not wearer(t, '5.8')
+            single = all(i == b.line for _, i, _ in nearby(t, '5.8'))
+            controls = [read(t-12*r) for r in range(1, 21) if eligible_donor(t-12*r)]
+            if len(controls) < 4:
+                census['history'] += 1
+                continue
+            feat, old, outcome, post = read(t)
+            scales = [deviation(v) for v in zip(*(h[0] for h in controls))]
+
+            def cost(row):
+                return sum(abs(x-y)/s for x,y,s in zip(feat,row[0],scales) if s)
+
+            best = sorted(controls, key=cost)[:8]
+            probability = (sum(r[2] for r in best)+.125)/(len(best)+1)
+            excess = outcome-old-fmean(r[2]-r[1] for r in best)
+            mu = fmean(post)
+            injected = [mu+.1*(v-mu) if 15 <= j < 35 else v for j,v in enumerate(post)]
+            cases.append(Case(tag, b.line, clean, single, b.line in links, outcome, old,
+                              probability, excess, detector(post, True), detector(injected)[1],
+                              len(best)))
+            census['tested'] += 1
+    assert sum(census.values()) == len(starts[0])
+    if not shift:
+        print(tag, 'outside', len(starts[0]), dict(census))
+    return cases
+
+def tail(values):
+    wins = sum(v > 0 for v in values)
+    n = sum(v != 0 for v in values)
+    return sum(comb(n,k) for k in range(wins,n+1))/2**n
+
+
+def report(rows, group, title, detail=False):
+    support = [c for c in rows if c.tag in group]
+    if not support:
+        print(title, 0)
+        return
+    by = {t: [c for c in support if c.tag == t] for t in group}
+    by = {t: l for t,l in by.items() if l}
+    def averages(fn):
+        return {t:fmean(fn(c) for c in l) for t,l in by.items()}
+
+    def avg(fn):
+        return fmean(averages(fn).values())
+    post_pre = averages(lambda c:c.hit-c.past)
+    def gain(c):
+        return .1*(c.hit-c.prediction)-.0025
+    savings = averages(gain)
+    loss = avg(lambda c:(c.hit-c.prediction)**2)
+    diff = avg(lambda c:c.hit-c.prediction)
+    step = min(1-max(c.prediction for c in support), max(0, diff))
+    paired = Counter((c.past,c.hit) for c in support)
+    print(title, 'N/dates', len(support), len(by), 'pre+,post+,both', sum(c.past for c in support),
+          sum(c.hit for c in support), paired[1,1], 'base loss, gain, post-pre, adjusted',
+          *(round(v,8) for v in [loss, avg(gain), fmean(post_pre.values()), avg(lambda c:c.excess)]))
+    if not detail:
+        return
+    print('tails gain, paired', tail(savings.values()), tail(post_pre.values()))
+    print('mean rate, baseline, best step, gain', avg(lambda c:c.hit),
+          avg(lambda c:c.prediction), step, 2*step*diff-step**2)
+    print('SD, injected, eligible',sum(c.naive for c in support), sum(c.injected for c in support),
+          len(support), 'donors', Counter(c.ndonor for c in support))
+    for t in by:
+        print(t,'N post pre both, gain, pre-difference',len(by[t]),sum(c.hit for c in by[t]),
+              sum(c.past for c in by[t]),sum(c.hit and c.past for c in by[t]),
+              round(savings[t],8),round(post_pre[t],8))
+    groups = [{t} for t in by]
+    if '078a' in by:
+        groups.append({'078a','085a'})
+    for criterion in (savings, post_pre):
+        print('worst omission', min((fmean(v for k,v in criterion.items() if k not in g),
+                                      ','.join(sorted(g))) for g in groups))
+    for event in [(True,False),(False,True)]:
+        print('example', next((c for c in support if (c.past,c.hit)==event),None))
+
+
+def main(root):
+    tags = timing(root)
+    links = corroboration(tags)
+    pins = checked(Path(__file__).parent/'translator/sensors.sha256', PIN)
+    refs = {f[5:9]:(p,f) for p,f in (s.split() for s in pins.decode().splitlines())}
+    results = defaultdict(list)
+    for tag in EARLY+LATE:
+        checksum, name = refs[tag]
+        trace = movement(checked(root/'S06'/name, checksum))
+        for shift in (0,-1,1):
+            results[shift].extend(run(tag, tags[tag], links, trace, shift))
+    for g in (EARLY, LATE):
+        print('PANEL',g)
+        r = results[0]
+        report([c for c in r if c.clean],g,'wearer-clear',True)
+        report(r,g,'prospective',True)
+        report([c for c in r if c.single],g,'isolated')
+        report([c for c in r if c.link],g,'reciprocal')
+        for d in (-1,1):
+            report([c for c in results[d] if c.clean],g,f'shift {d}')
+    controls()
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]))
