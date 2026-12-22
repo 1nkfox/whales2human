@@ -3,7 +3,7 @@ import csv
 import sys
 from collections import defaultdict, Counter
 from decimal import Decimal
-from math import dist, log
+from math import dist, log, exp as exponential
 from pathlib import Path
 from runpy import run_path
 from statistics import fmean
@@ -87,3 +87,21 @@ for label,rows in samples.items():
         hits = [(k,int(k==guess(x,m,refs))) for d,k,x in rows]
         if len(set(k for k,v in hits))==2:
             print(label,m,Counter(hits),balanced(hits))
+
+from statistics import median
+for k,r in refs.items():
+    print('reference ms',k,[round(1000*exponential(v),1) for v in r])
+all8 = [(rec[2:6],k,g,kind) for rec,events in recs.items()
+        for _,_,wear,g,kind in events if wear and (k:=len(g)+1)>=8]
+print('eights',Counter(kind for d,k,g,kind in all8 if k==8))
+for end in (9,100):
+    block = [(d,min(k,9),g) for d,k,g,_ in all8 if k<=end]
+    for k in (8,9):
+        ratios = [float(x[6]/x[5]) for d,n,x in block if n==k]
+        print(end,k,len(ratios),median(ratios),sum(t>1 for t in ratios))
+    for m in (4,7,8):
+        hits = [(d,n,int(n==guess(x,m,refs))) for d,n,x in block]
+        both = sorted({d for d,n,v in hits if n==8}&{d for d,n,v in hits if n==9})
+        daily = [balanced((n,v) for d,n,v in hits if d==day) for day in both]
+        print(end,m,balanced((n,v) for d,n,v in hits),both,daily,fmean(daily))
+print('all outcomes',Counter((min(k,9),guess(x,8,refs)) for d,k,x,_ in all8))
