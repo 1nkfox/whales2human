@@ -129,3 +129,5 @@ The [cross-voice tempo forecast and shape sensitivity](../failed/tempo-forecast.
 @ignatnikitenko ([#491](https://github.com/DenisSergeevitch/whales2human/pull/491)) tested [waiting until a regular opening is impossible](../failed/regular-deadline.md). The 200 ms wait fails only if W03’s caller assignments and direct paths hold. The [voice check](https://github.com/DenisSergeevitch/whales2human/pull/77) leaves March 1917/1918 ambiguous and May A6/b6 unlocated in the audio. March 1784/1785, the only pair separated by voice, fits. Test shorter expectations against B’s own rhythm on new dates.
 
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms. The question about codas remains open.
+
+The [fixed-landmark latest-gap forecast](../failed/observed-tail-opening.md) in [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283) missed its gain target and lost to own-opening persistence. Direct arrivals and movement remain unverified.
