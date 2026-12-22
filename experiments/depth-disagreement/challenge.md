@@ -35,3 +35,31 @@ seasonal effect. The available rows are still selected by the parents.
    dependence check. Inspect sensitivity to step size with a constant
    0.0256 m/s (the parent coefficient for 100 m) on the same disagreements.
    These are diagnostics, not new ways to pass.
+
+## Can one win without using the current direction?
+
+After the reconstruction. Both signs persisted (+0.012548 and
+−0.017185). The earlier interval now crosses zero. We noticed an
+identification problem. On the disagreement sample the sign of A−d
+is *exactly* minus the sign of O−d. Knowing that a row was selected
+already gives the answer about the current side. Even the size of the
+original older correction uses A. The first test compares directions
+on a selected sample, so it cannot price the information in A.
+
+One last diagnostic before looking at these scores. On **every**
+complete parent row, even when both layers agree, set the magnitude
+from O alone: 0.128 |O−d|/500. Compare using A's side to always going
+toward O, always going away from O and B alone. With a tied A use
+the older side. Check on the published O and the common earlier
+recordings. No tuning. A useful rule must beat all three in both
+seasons. Report the savings and dates.
+
+How much is specific to the row? Keep the number of flips (A and O
+disagree) within recording, side of O and sign of v. Average the
+loss over every cyclic shift of those flip flags inside each such
+group, retaining each row's own magnitude and outcome. Every row then
+gets a flip with the group's observed frequency. Count mixed groups,
+rows and dates. Require a positive saving over this control as well.
+This uses outcomes only to score. The rotations are retrospective
+controls, not deployable forecasts or a randomization p-value.
+Neither diagnostic supersedes the first verdict.

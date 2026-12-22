@@ -1,0 +1,104 @@
+"""T-1692. Rebuild the old reference without any part of the current file."""
+import csv
+import hashlib
+import math
+import runpy
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+from statistics import fmean
+
+score = runpy.run_path(str(Path(__file__).with_name("score.py")))
+ADEON = score["ADEON"]
+PINS = {
+    "vertical-minutes.csv": "329478cc4f76296885aff414c4cf6d55b6eb172a6563cec455a87f876c177d93",
+    "season-minutes.csv": "c3492c8f3610004604cc1155e1c5f10f5e621cc0d1e376d9d884de3857884b70",
+}
+
+
+def stamp(rec):
+    return datetime.strptime(rec.split(".")[-2], "%Y%m%dT%H%M%SZ")
+
+
+def references(path, target):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != PINS[path.name]:
+        raise ValueError(f"Unexpected bytes in {path.name}")
+    values = defaultdict(list)
+    with path.open(newline="") as stream:
+        for x in csv.DictReader(stream):
+            key = x["station_day"][:3], x["recording"], int(x["minutes"])
+            if math.isfinite(float(x["depth"])):
+                values[key].append(float(x["depth"]))
+    files = [(s, stamp(f), 60*n, fmean(v)) for (s, f, n), v in values.items()]
+    if len(files) != len({(s, t) for s, t, _, _ in files}):
+        raise ValueError("Check file lengths or duplicate clocks")
+    loose, strict, overlaps = {}, {}, 0
+    for rec, site in sorted({(x["recording"], x["station_day"][:3]) for x in target}):
+        start = stamp(rec)
+        earlier = [((start-t).total_seconds(), duration, depth)
+                   for s, t, duration, depth in files
+                   if s == site and 0 < (start-t).total_seconds() <= 5400]
+        ended = [d for delta, length, d in earlier if length <= delta]
+        overlaps += len(earlier)-len(ended)
+        if earlier:
+            loose[rec] = fmean(d for _, _, d in earlier)
+        if ended:
+            strict[rec] = fmean(ended)
+    print("available files, strict, excluded links", len(loose), len(strict), overlaps)
+    return loose, strict
+
+
+def sensitivity(label, rows):
+    days = score["groups"](rows, "day")
+    print(label)
+    score["summary"]("no singleton dates", [r for r in rows if len(days[r["day"]]) > 1])
+    score["summary"]("equal rows", [dict(r, day="all") for r in rows])
+    blocks = {}
+    prev, block = None, 0
+    for day in sorted(days):
+        now = datetime.strptime(day, "%Y%m%d")
+        block += int(prev is None or (now-prev).days > 1)
+        blocks[day], prev = block, now
+    score["summary"]("consecutive dates", [dict(r, day=blocks[r["day"]]) for r in rows], "rec_day")
+    score["summary"]("constant step", [dict(r, **r["fixed"]) for r in rows])
+
+
+def replay(folder, series, minutes, column, validate):
+    print(series)
+    table = score["read"](folder / series)
+    old, strict = references(folder / minutes, table)
+    if validate:
+        errors = []
+        for x in table:
+            rec = x["recording"]
+            if bool(x[column]) != (rec in old):
+                raise ValueError(f"Availability mismatch in {rec}")
+            if rec in old:
+                errors.append(abs(old[rec] - float(x[column])))
+        print("reconstructed, max error m", len(errors), max(errors))
+        if max(errors) > .11:
+            raise ValueError("Reconstruction outside rounding tolerance")
+    revised = [dict(x, previous=str(strict.get(x["recording"], ""))) for x in table]
+    groups = []
+    for inputs, field in ((table, column), (revised, "previous")):
+        rows, _ = score["cases"](inputs, field)
+        for r in rows:
+            x = inputs[r["line"]-2]
+            p, _, _, s, _, _ = score["forecasts"](x, field)
+            y = float(x["next_rate"])
+            r["fixed"] = dict(current=(p+.0256*s-y)**2, older=(p-.0256*s-y)**2)
+            r["rec_day"] = r["day"]
+        groups.append({r["line"]: r for r in rows})
+    before, after = groups
+    same = sorted(before.keys() & after.keys())
+    print("lost, retained, new", len(before)-len(same), len(same), len(after)-len(same))
+    for k, pool in [("original", before), ("strict", after)]:
+        score["summary"](k+" on shared rows", [pool[i] for i in same])
+        sensitivity(k, list(pool.values()))
+    score["assess"](list(after.values()))
+
+
+if __name__ == "__main__":
+    replay(ADEON, "vertical-forecasts.csv", "vertical-minutes.csv", "earlier_depth_m", True)
+    replay(Path(sys.argv[1]), "season-dives.csv", "season-minutes.csv", "older_depth_m", False)
