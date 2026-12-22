@@ -159,6 +159,30 @@ A whale lying level at the surface should read near 0°. We took the median post
 
 **Leave out 115a, and the end of 090b from its last deep dive on.** They are the worst. In other `moved` stretches do not trust `descent`, `bottom`, `ascent` or `behaviour`. `phase_b`, `surface` and `shallow` come from depth alone and are not affected. `unknown` means under a minute near the surface on one side, mostly at the ends of records.
 
+## Second rule for moved tags (22 December 2026)
+
+**A second rule marks the same nine tags: 31.4 hours, 30.0 of them in common with the 31.6 above.** It was written after seeing the data, by someone who already knew this card's list, so it is not a blind confirmation. An earlier rule, fixed before the postures were opened but also with the list known, found seven of the nine. The table is unchanged.
+
+The rule compares the resting posture before and after each dive. A step is a change of 10° or more that does not come back. It marks the dive with the step, and any stretch between steps that is more than 15° off level. [Program](moved_again.py), totals and step times only.
+
+- **Two smaller steps are new:** sw15_085a (12°, 2,693 to 4,938 s) and sw15_097a (11°, 434 to 3,375 s). They are not marked in `tag_position`.
+- **Not every marked hour follows a move.** On sw15_090b, and on sw15_078c before 6,547 s, the frame was already off.
+- **Another 37.7 hours are 7.5 to 15° off**, below the limit used here. They include all of sw14_114a and sw14_119a.
+- **Pitch and roll can probably be corrected stretch by stretch.** In a separate calculation, not in this folder, resting tilt in stretches held out of the fit fell from 9.3° to 1.6° (median). This does not work for sw16_115a or inside the dives where the tag moved.
+
+We reran the pages that use S06 posture with corrected frames, and again without these hours.
+
+| Pages | Count |
+| --- | ---: |
+| Label unchanged | 68 |
+| Label changed | 1 |
+| Label unchanged, but one statement needs caution | 4 |
+| **Compared** | **73** |
+| Unsettled, the page's number was not found or the rerun stopped | 38 |
+| Not rerun | at least 15 programs |
+
+36 of the 68 were read only by a small helper model. All 38 unsettled pages are already listed as failed. The change is in [turn-sign](../../theories/failed/turn-sign.md), from "retire" to "inconclusive" under its own plan, and it is no positive result. Caution applies to [who bends first](../../theories/current/who-bends-first.md), [heard call](../../theories/current/heard-call.md), [partner fluke](../../theories/current/partner-fluke.md) and [shared search](../../theories/current/shared-search.md).
+
 ## Limits
 
 - **One author wrote both methods**, and both use the same pressure.
