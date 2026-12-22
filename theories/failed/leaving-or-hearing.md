@@ -10,7 +10,7 @@ This limits our own [T-1405](https://github.com/DenisSergeevitch/whales2human/pu
 
 ## Why we asked
 
-@boris-timofeenko showed in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) that a tag at the surface lists about 7% of the calls that a second tag lists, against 92 to 96% under water.
+@boris-timofeenko showed in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) that a tag at the surface lists about 10% of the calls that a second tag lists, against 95 to 97% under water (its corrected counts).
 Any comparison of "before leaving" with "after leaving" therefore compares a tag that hardly records calls with one that does. A fair comparison needs two moments under water. The end of the ascent offers one, at much the same depth: the whale is at most about 165 m deep in both windows (medians).
 
 **We counted this again with our own program**, written from the page of #1487, and it holds in the main. The first tag lists 12 of 258 codas (5%) when it is above 0.5 m, 54 of 74 at 2 to 5 m, 381 of 426 at 5 to 50 m and 371 of 385 at 50 to 200 m.
