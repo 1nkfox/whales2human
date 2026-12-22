@@ -55,3 +55,12 @@ for _ in range(999):
     share.append(m.gone(r, tags).mean() if r else 0)
 real = m.gone([q for q in m.joint(clicks) if q[3] in tags], tags).mean()
 print(f"  share gone before the first click    {real:.0%}, by luck {np.mean(share):.0%}, as high in {(1 + (np.array(share) >= real).sum()) / 1000:.3f}")
+
+# The planned second reading, with dives left out when the companion is 078c after its clock skip. It was scored without this.
+skip = m.cs.SPAN["sw15_078", 0, "sw15_078c"][1]
+whole = tags["sw15_078c"]
+tags["sw15_078c"] = whole[0][:int(skip * whole[1])], whole[1]
+f = m.followers(clicks, tags)
+wait, lag = np.array([r[1] for r in f]), np.array([r[2] for r in f])
+print(f"  second reading without 078c after its skip: {len(f)} dives, {((lag < 0) & (lag >= -np.minimum(m.WINDOW, wait))).sum()} leave in the {m.WINDOW} s before the click, "
+      f"{((lag >= 0) & (lag < m.WINDOW)).sum()} in the {m.WINDOW} s after it; first click after a median of {np.median(wait):.0f} s")

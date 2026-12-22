@@ -29,12 +29,13 @@ Same joint starts, by the same rule. A whale leaves when it is last above 10 m.
 - **The 2 m/s estimate was good.** It finds 9 of these 10 and is never wrong the other way. Pressure settles the five it left open: one had left, four had not.
 - **The four that left after the click are what luck gives** (5.4, p = .78).
 - **The seven starts beside shared clicks lean the result.** They were picked by both whales being under water. Among the others it is 3 of 7.
-- **The planned second reading is too small to tell.** Of 42 dives, 2 companions left in the two minutes before the first click and 3 in the two minutes after it.
+- **The planned second reading is too small to tell.** Of 42 dives begun with the companion above 50 m, 2 companions left in the two minutes before the first
+  click and 3 in the two minutes after it. Without tag 078c after its clock skips it is 2 and 2 of 38.
 - **The line for the surface does not matter.** Above 5, 25 or 50 m it is 10 of 14 as well.
 
 ## Leaving together
 
-Chosen after the score. Every dive counts here, not only joint starts.
+Chosen after the score. Every dive counts here, not only joint starts, if the record shows both when the companion came up and when it left.
 
 | Companion leaves after the first whale | Seen, of 23 | By luck | p |
 | --- | ---: | ---: | ---: |
@@ -50,7 +51,7 @@ at any moment of its own stay. The last row allows for whales that came up toget
 - **Without any one date** it still holds, p at most .002.
 - **Not only after long rests.** [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357) found that common starts after a rest explain why companions hunt
   together, with no sign of anything dive by dive, and noted that a weak pull could be missed. After ordinary stays at the surface we see 8 where 1.5 are expected.
-- **No crowd after the click.** On dives with a listed first click, 2 companions leave in the two minutes after it, against 1.9 by luck.
+- **No crowd after the click.** On the 24 dives with a listed first click and the companion above 10 m, 2 companions leave in the two minutes after it, against 1.9 by luck.
 - **Counterexample: 19 March 2015.** None of 4 there. Two of its three pairs also [dive out of step](https://github.com/DenisSergeevitch/whales2human/pull/1363).
 - **Neither whale always goes first.** On 2 and 31 March 2015 each of the two did, 3 to 1.
 
