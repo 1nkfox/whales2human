@@ -35888,7 +35888,7 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 
 ## Side by side, never met
 
-[Program](beat_never_met.py) · [second scorer](beat_never_met_check.py) · [sums](beat-never-met.csv) · [result](../theories/current/side-by-side.md#does-the-comparison-find-a-push-where-none-is-possible) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). How often the comparison of [Side by side](#side-by-side) gives a low p for whales that could not hear each other. Needs numpy only, from this repository alone:
+[Program](beat_never_met.py) · [second scorer](beat_never_met_check.py) · [sums](beat-never-met.csv) · [result](../theories/current/side-by-side.md#does-the-comparison-find-a-push-where-none-is-possible) · [#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728). How often the comparison of [Side by side](#side-by-side) gives a low p for whales that could not hear each other. Needs numpy only, from this repository alone:
 
 ```sh
 python3 -I experiments/beat_never_met.py

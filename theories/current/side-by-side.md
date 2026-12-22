@@ -64,7 +64,7 @@ So we count it as a lead, not a finding.
 
 ## Does the comparison find a push where none is possible?
 
-Added by @yesetsissenov in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR), after the result was known. At another site the same beat, with a different comparison, gave p ≤ 0.05 far too often for whales that never met. So we asked this of the comparison used here. No new recording was opened.
+Added by @yesetsissenov in [#1728](https://github.com/DenisSergeevitch/whales2human/pull/1728), after the result was known. At another site the same beat, with a different comparison, gave p ≤ 0.05 far too often for whales that never met. So we asked this of the comparison used here. No new recording was opened.
 
 Whales that could not hear each other take the place of the real pairs. Everything after that is as in the test above: moves of 2 to 10 minutes, one per encounter.
 
