@@ -34,3 +34,13 @@
    out this repair. A higher ceiling leaves the question open. This
    tests a property of the forecasts on known data. No new biological
    prediction or estimated clock error.
+6. [Recount and weight test](https://github.com/levdikpavel/whales2human/commit/8dc67cdb2998db0a206ca246fc52662e1a039e5b)
+   recovered 27/81 nonpositive savings. Maximum on the adverse grid
+   was zero, upper bound .000203. This rules out a uniformly useful
+   gain from a smaller weight. [T-1226](../../theories/failed/buzz-weights.md)
+   tested five recency weights against a count model on these deployments.
+   Our comparison changes which dive supplied the flag.
+7. Replayed in Python 3.11.18 with the [listed packages](../README.md#substituting-an-earlier-dive)
+   after the initial Python 3.10.12 run (NumPy 1.26.4, pandas 2.2.3,
+   rdata 0.11.2, xarray 2024.7.0). Both gave the same reported scores.
+   Stop here. Neither replay creates new encounters or measures arrival.
