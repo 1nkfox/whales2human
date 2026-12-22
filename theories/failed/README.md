@@ -381,5 +381,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-866 · Timing from earlier clicks](clicks-so-far.md) | +.01825 bits per gap vs .02 required. Start age won on reuse by .02406. | Score complete windows including nonreturns with independent identities. |
 | [T-927 · Return phase geometry](phase-geometry.md) | A zero advantage forecast beat two rhythm cues on 99 triples after every date omission. | Match the feasible return window when comparing two grids. |
 | [T-931 · A lull two to four seconds after a call](lull-timing.md) | The later score was .529 after vs .594 before. The early/late forecast remains inconclusive. [No clock setting passed](lull-timing.md#does-any-clock-setting-pass). | Require both timings on each date. One call reversed the apparent gain. |
+| [T-932 · Reweighting the third-click warning](risk-bound.md) | Even with known answers the flag and cell-size bound is .001462 on the original 509 forecasts, short of .005. | Retire reweighting with fixed neighbors. Test a separately calibrated forecast on new localized calls. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

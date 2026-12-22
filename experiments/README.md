@@ -20149,3 +20149,7 @@ in two sets of excerpts and counts pairs of sums beating the real
 timing by more than 1e−12. Expect 161402927598 / 967620654000.
 Excerpts unchanged by every shift cancel in that fraction.
 
+## Reweighting the third-click warning
+
+[T-932](../theories/failed/risk-bound.md) · Use Python 3.11+ and the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues). Run `python3 -I experiments/risk_bound.py /path/to/sperm-whale-dialogues.csv`. Expect 159/509 and 19/133 misses, then 6/74 on alternate views. The upper bounds are .001461830, .000001405 and .000034903. The repeated-wearer deletion is hard-coded. Check the shared Name for focal sw078a and sw085a rows in [S82R](../SOURCES.md#s82r-recording-identifiers) allcodas. No workbook required for scoring.
+
