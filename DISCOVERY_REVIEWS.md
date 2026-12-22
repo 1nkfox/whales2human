@@ -701,3 +701,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#586](https://github.com/DenisSergeevitch/whales2human/pull/586). No discovery changed. [T-586](theories/failed/hidden-fourth.md) scored 54.65% against a 60% target for identifying simulated omissions at four visible clicks. It does not measure actual losses or rescore W01. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#587](https://github.com/DenisSergeevitch/whales2human/pull/587). No discovery changed. [Pulse partition](theories/current/pulse-partition.md) recovered 87 of 99 annotated groupings, but removing sw140b reversed the advantage over level. The preferred #558 partition leaves identities and paths unresolved. No new W03 event or progress check.*
+

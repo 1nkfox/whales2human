@@ -13929,3 +13929,40 @@ requires both visible prefixes to continue, and `unique` removes
 same-date repeats after scoring. The two smallest maximum differences
 across the three visible gaps are both 1 ms. No manual choices.
 
+## Pulse partition
+
+[T-587](../theories/current/pulse-partition.md) uses the first
+worksheets of all 27 [S04](../SOURCES.md#s04-may-recordings)
+launch files, including files without overlaps for checking
+cross-file matches and building timing templates. Download them
+from Gubnitsky et al. together with these 15 mono FLAC files.
+Use the original names, for example `sw140b_Coda_27.flac`. Keep
+them outside the repository under `$D/S04`. Set `D` to the folder
+containing S04.
+
+| Prefix | Audio clip numbers |
+| --- | --- |
+| sw140a | 2, 3, 15 |
+| sw140b | 11, 13, 25, 27, 28, 30, 31, 33, 36 |
+| sw143a | 2, 4, 8 |
+
+Use an isolated environment with Python 3.12.16 and FFmpeg 7.1.6 on
+PATH. The script verifies each input against [inputs.sha256](inputs.sha256)
+or [may-audio.sha256](may-audio.sha256). No manual grouping or fitting.
+
+```sh
+python3 -m pip install numpy==2.3.5 xlrd==2.0.1
+python3 -I experiments/pulse_partition.py "$D"
+```
+
+Expect 112 overlaps, six rejected for close marks and seven for reuse.
+Each scored row lists the source file, both row numbers (header is 1),
+quality flags (C for possible clipping, W for weak signal, dash if neither),
+whether both rows have exactly five marks, reference and shape assignments
+in chronological order, then the reference ranks. Rank 1 is an exact hit.
+The first four columns give 87, 77, 9 and 24 matches out of 99. The
+[additional checks](pulse-partition-checks.md) append sign and nearest
+timing template ranks (83 and 49 matches). The separate #558 application
+uses ten published sample indices and gives shape ranks 1 and 6. It has
+no reference assignment. See [initial plan](pulse-partition-plan.md).
+
