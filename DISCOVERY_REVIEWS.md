@@ -846,3 +846,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#692](https://github.com/DenisSergeevitch/whales2human/pull/692). No discovery changed. The [spectral change location](theories/current/hinge.md) test missed the five-point margin and lost to shortest-gap placement. The change was supplied in advance.*
 
+*Reviewed 2026-12-21 in [#693](https://github.com/DenisSergeevitch/whales2human/pull/693). No discovery changed. [Vertical backtracking after openings](theories/failed/depth-retrace.md) failed to improve the history forecast and lost to zero.*
+

@@ -16118,3 +16118,25 @@ Expect 71 training and 60 test cases. Mean date accuracy is .331926
 for the direction mode, .354654 for longest and .389827 for shortest.
 The checker verifies each case using the six possible code strings.
 
+## Vertical backtracking after openings
+
+[T-693 report](../theories/failed/depth-retrace.md) · [Original plan](depth-retrace-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+- [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture) for sensor history before onset. Place swYY_TAGprh10.mat in `$D/S06/`.
+
+Use the twelve S06 v2 files in the [sensor manifest](translator/sensors.sha256) matching the [plan](depth-retrace-plan.md), with original filenames. The log records row, exposure, target, predictions and history per opening. The checker independently recomputes all 1,198 targets and refits both forecasts.
+
+```sh
+python3 -IB experiments/depth-retrace.py "$D" > "$D/depth-retrace.txt"
+python3 -IB experiments/depth-retrace_check.py "$D" "$D/depth-retrace.txt"
+```
+
+Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero.
+
