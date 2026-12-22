@@ -1,8 +1,8 @@
-# T-NNNN · Do sperm whales of three oceans share their rhythms?
+# T-1762 · Do sperm whales of three oceans share their rhythms?
 
 **They share an outline. Shared separate rhythms are not shown.** Calls from the Pacific, the Caribbean and the Mediterranean are far more alike in rhythm than chance allows, with speed taken out (p = .00025, all four frozen tests passed). But when we tried to break this, one plain thing explained most of it. **In all three seas calls tend to slow down, and the last gap is the longest**: 1.9 to 4.8 times as often as chance in the two Mediterranean dialects, all seven Pacific clans and both named Caribbean clans. People lengthen the end of a phrase in speech and music. So our rule said "shared rhythms", and we claim less than the rule allows.
 
-2026-12-23 · planned test, then exploration · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/rhythm-universals/plan.md) in [e91a5bf](https://github.com/boris-timofeenko/whales2human/commit/e91a5bf29c12e8d918063f375996ed6fa3eda567), before the rhythms of two seas were compared · [Output](../../experiments/rhythm-universals/results/)
+2026-12-23 · planned test, then exploration · @boris-timofeenko · [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/rhythm-universals/plan.md) in [e91a5bf](https://github.com/boris-timofeenko/whales2human/commit/e91a5bf29c12e8d918063f375996ed6fa3eda567), before the rhythms of two seas were compared · [Output](../../experiments/rhythm-universals/results/)
 
 ## Why ask
 
