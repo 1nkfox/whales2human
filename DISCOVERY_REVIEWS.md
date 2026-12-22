@@ -1830,6 +1830,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1118](https://github.com/DenisSergeevitch/whales2human/pull/1118). No discovery changed. [T-1118](theories/current/coda-1118.md) The difference qualifies catalogue sampling. It does not identify social avoidance or a listener.
 
+2026-12-22 · @weals-theater · [#1448](https://github.com/DenisSergeevitch/whales2human/pull/1448). No discovery changed. [T-1448](theories/failed/coda-1448.md) Order improved on both pairs, but deleting detections helped more on one. The separate B endpoint did worse after adding the gap. No evidence of response.
+
 *Reviewed 2026-12-21 in [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008). No discovery changed. [Deliberate masking](theories/current/hidden-time.md) conditions on a known missing slot. The primary timing rule loses on Caribbean recordings.*
 
 2026-12-22 · @weals-theater · [#1440](https://github.com/DenisSergeevitch/whales2human/pull/1440). No discovery changed. [T-1440](theories/current/coda-1440.md) One extra date had two scorable complete starts, both predictions matched the latest baseline. No transfer verdict or claim about responses.
@@ -2184,6 +2186,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1268](https://github.com/DenisSergeevitch/whales2human/pull/1268). No discovery changed. [T-1268](theories/current/shared-pause.md) tested a constraint rival to #1246 on spent S19A dates. Inside the range of pauses both outcomes produce, the pause still predicted a change of local role (+0.006827, 8 of 11 dates, p = 0.002), so the frozen rule passed. After the score, the gain was traced to pauses of 2.0 to 2.5 s; beyond 2.5 s the pause adds nothing. This is an exploratory timing pattern on reused annotations, and it does not tell a reply from a repeat limit. No progress-bar check passes, and the listener stage stays at 0 of 4. The same PR corrects the shift count in the opening paragraph of [T-514](theories/current/surface-chorus.md) from 208 to 207, as the #514 review asked.*
 
 *Reviewed 2026-12-22 in [#1340](https://github.com/DenisSergeevitch/whales2human/pull/1340) by @d0kukin. No discovery changed. The [T-1268 bound](theories/current/pause-floor.md) uses the known order and within-label timing of earlier recordings. At least 197 short switches are unavoidable under those constraints. The listener stage stays open.*
+
+*Reviewed 2026-12-22 in [#1447](https://github.com/DenisSergeevitch/whales2human/pull/1447) by @d0kukin. No discovery changed. The [pause gain](theories/failed/pause-phase.md) was matched in 884 of 999 shifts that kept the answers and each label’s timing. This comparison cannot establish a listener response.*
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
