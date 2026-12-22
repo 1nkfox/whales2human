@@ -31,3 +31,12 @@ starts after rests kept, p for the correlation against the whales' own cycles in
 $ recount.py clall.txt
 first start kept             +0.302, other orders +0.090, as high in 2 of 500
 starts after rests kept too  +0.302, other orders +0.318, as high in 353 of 500
+
+$ review.py clall.txt
+both whales end a rest over 25 min within 5 min of each other: 6 times, sw15_090 3, sw21_215 1, sw02_254 1, sw19_241 1
+  all dates                              first start kept         +0.291, own cycles in another order +0.084, p 0.0005, 9 dates
+  all dates                              starts after rests kept  +0.291, own cycles in another order +0.311, p 0.7650, 9 dates
+  without sw19_241, exposed to sonar     first start kept         +0.267, own cycles in another order +0.094, p 0.0045, 8 dates
+  without sw19_241, exposed to sonar     starts after rests kept  +0.267, own cycles in another order +0.269, p 0.5155, 8 dates
+  without the dates with a common rest   first start kept         +0.098, own cycles in another order +0.053, p 0.2950, 5 dates
+  without the dates with a common rest   starts after rests kept  +0.098, own cycles in another order +0.090, p 0.4170, 5 dates
