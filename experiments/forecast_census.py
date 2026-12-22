@@ -83,7 +83,8 @@ def sheet(path):
           f"evidence cell, {len(found)} pairs, {len({p['pr'] for p in found})} pull requests")
     for p in found:
         c = p["row"]
-        sources = ", ".join(sorted(set(re.findall(r"\[([^\]]+)\]", c[7])))) or masked(c[7])
+        plain = re.sub(r"\([^)]*\)", "", c[7])
+        sources = ", ".join(sorted(set(re.findall(r"\bS-?[A-Z0-9]+[A-Za-z0-9]*\b", plain)))) or "none"
         print(f"\n{p['id']} · PR {p['pr']}")
         print("question:", masked(c[4]))
         print("evidence:", masked(c[5], p["span"]))

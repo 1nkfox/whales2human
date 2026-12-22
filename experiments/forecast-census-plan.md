@@ -6,7 +6,9 @@ repository's own records. It adds no recording and tests no whale. Parent
 tracks: the selection audit T-955
 ([#955](https://github.com/DenisSergeevitch/whales2human/pull/955), open)
 and the [positive control](../theories/failed/positive-control.md). The PR
-number replaces `NEW` once the draft exists.
+number replaces `NEW` once the draft exists. It is now
+[#1206](https://github.com/DenisSergeevitch/whales2human/pull/1206), track
+T-1206.
 
 ## Why this question
 
@@ -190,3 +192,47 @@ separate implementation that must reproduce the pair list, the sets and
 every count, and that runs the page check.
 
 ## Decision log
+
+1. **Codes frozen, before any pair was unmasked.** Both readers' codes for
+   all 180 pairs are in [forecast-census-rows.csv](forecast-census-rows.csv)
+   as of this commit. No change `d` has been computed.
+   - **A defect in the sheet, corrected.** For 22 pairs on 14 rows the
+     `sources:` line was wrong. Nine rows list their sources without
+     links, and the masking turned their IDs into `S#M` and the like. Five
+     rows mix linked and unlinked IDs and lost the unlinked ones. The plan
+     says the sheet shows the source IDs, so I fixed the script to read
+     them from the plain text of the cell. Question and evidence text did
+     not change for any pair. Reader A coded those rows from the corrected
+     lines. Reader B received the 22 corrected entries and recoded
+     `population` only, still blind: 16 codes changed and 6 stayed.
+   - **Reader B was a separate agent** started with the sheet and the
+     table of rules and nothing else. It cannot open the source ledger, so
+     its rules also listed which source IDs belong to Dominica, Norway,
+     the Gulf and the Pacific. It reported the conventions it used. They
+     match mine on `data`.
+   - **How I read `data`.** Held-out: the row says test, transfer, later,
+     separate date, new pairs, held, each date left out in turn, trained on
+     one set and scored on another, or across years. Development: named as
+     such, or the first set where the row sets it against a held-out one.
+     A named data set alone, such as "May" or "in the Azores", is
+     `unclear`.
+   - **Agreement.** The two readers gave the same code for `measure` in
+     172 of 180 pairs, `arrow` in 162, `data` in 169, `cue` in 163 and
+     `population` in 172. They differ on the primary or same-animal set
+     for 7 pairs: 3.9% of the 180, which is under the plan's 10% bar, and
+     20% of the 35 pairs that either reader uses. The scorer prints both
+     rates.
+   - **The floor will not be met.** Both readers put 26 pairs in the
+     primary set, which is 23 comparisons after keeping one per pull
+     request and population. The plan needs 30. So the reading will be an
+     abstention whatever the numbers are, and I know this before seeing
+     them. Neither the floor nor any code is changed. The cause is in the
+     `data` field: reader A found the split stated for 62 of 180 pairs and
+     reader B for 71. Most rows give an error without and with a cue and
+     do not say whether that data was kept out of fitting.
+   - **Also seen before the plan.** On 21 December I read the description
+     of #368 with its scores, for the review of T-339. That makes six
+     candidate rows whose numbers I knew, not five. Reader B knew none.
+   - The independent recount script was written and tested on synthetic
+     logs before unmasking. Its pair finder and the scorer's give the same
+     180 pairs on the pinned log.
