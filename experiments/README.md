@@ -25090,6 +25090,28 @@ Counts follow the tag order in the report. Read columns as panel, comparison, ca
 
 For the post hoc H2–H4 split use the `clear` and `overlap` suffixes on 2, 3e, 3r and 4 with one case required per date. Those rows screen the whole marked template shifted four seconds earlier with 0.3 s padding on both ends. The H1 screen still covers only the first click and its shoulders. Expect later 2clear 1 43 4 0.646594 0.711857 and later 4clear 1 15 5 0.586667 0.563333.
 
+## Coda 1134
+
+[Does B register a gap or a turn first?](../theories/failed/coda-1134.md) · [Plan](https://github.com/weals-theater/whales2human/blob/7753b827774d9f504e939a1e7928faebda7bd142/experiments/gap-order-plan.md)
+
+Use Python 3.11+ in an isolated environment, tested with Python 3.14.6. Fetch original files outside the checkout. Both programs verify SHA-256 before use. Set the shell variables below to local paths. No manual click matching.
+
+- CLICKS is [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from Marques and the tag teams, revision f35af43, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate license unclear.
+- ROLES is [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- MOTION is a directory containing six [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files from Jacobs et al. and DSWP (CC BY 4.0). Use sw14_119a/b, sw15_078b/c and sw15_090a/b with prh10.mat appended to each tag. See [file checksums](inputs.sha256). The fixed offsets from [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) are in both programs. D is a separate output directory. Keep files and logs local.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1134.py "$CLICKS" "$ROLES" "$MOTION" --cases > "$D/main.log"
+python3 -IB experiments/coda_1134_check.py "$CLICKS" "$ROLES" "$MOTION" --cases > "$D/check.log"
+grep -vE '^(input|flow)' "$D/main.log" | diff -u - "$D/check.log"
+grep '^omit 0 none' "$D/main.log"
+```
+
+Expect empty diff and `omit 0 none 0.58266786 0.57817791 0.57852485 0.58369066 -0.00448995 -0.00414301 0.00102279`. Input and flow show clock checks and exclusions. Pressure gives warnings, readable pressure, separation ≥30 m at q and that separation also under both shifts. The n lines give second-tag shift, date, subset, total, gap then turn, turn then gap, only gap, only turn, tie and neither. Loss gives updated, shared, B only, reverse and shared minus updated. Omit shows the date excluded from the warning average, four scores and the three rival errors minus updated.
+
+Omit --cases for summaries. Case gives shift, B tag, q on first tag in seconds, warning, prior B excursion, separation at anchors, gap and turn seconds after decision (zero if absent), outcome, four probability vectors and four Brier errors. Each vector orders gap first, turn first, neither or tied.
+
 ## Coda 818
 
 [What follows a large fourth interval change?](../theories/failed/coda-818.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9f2a220344bd4a39a21682b512da4ac7695f300e/experiments/pace-step-plan.md)
