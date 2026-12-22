@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
@@ -46,6 +47,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
+| [W03 · A missed direct peak](w03-delayed-pick.md) | One of two pairs on one reused date withstands any one late A1 or A2 pick under the split-five constraints. Seek new synchronized views with blind first arrivals and independent source identities. |
 | [T-357 · What follows a shorter reply?](clarification-repeat.md) | Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Inconclusive. Seek independently tracked alternating turns with both reply types close in time and observed fifth turns. |
 | [T-1199 · Can both speakers be traced?](reply-source.md) | Two tags give a–b–b and b–b–a. Seek uninterrupted alternating turns on new dates. |
 | [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
