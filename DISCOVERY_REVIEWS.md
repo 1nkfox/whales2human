@@ -1464,6 +1464,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1112](https://github.com/DenisSergeevitch/whales2human/pull/1112). No discovery changed. [T02 · Joint settling](theories/current/joint-quiet.md) by @eugeneasib. One April window supplies 25 of the 31.25 points above shifted controls.*
 
+*Reviewed 2026-12-22 in [#1535](https://github.com/DenisSergeevitch/whales2human/pull/1535). No discovery changed. [T-1535](theories/failed/id-outsiders.md) The 10% limit failed on conditionally linked clips.*
+
 *Reviewed 2026-12-22 in [#1410](https://github.com/DenisSergeevitch/whales2human/pull/1410). No discovery changed. [T-1410](theories/failed/id-distance.md) Retire this gate.*
 
 *Reviewed 2026-12-21 in [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066). No discovery changed. [T-1066](theories/failed/spectrum-posture.md) — The test concerns a caller label rather than a paired start.*
@@ -2190,6 +2192,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#413](https://github.com/DenisSergeevitch/whales2human/pull/413). No discovery changed. [Return history](theories/failed/return-history.md) improves a timing comparator on reused annotations. Continuing clicks failed and no paired pattern change or hearing was verified.*
 *Reviewed 2026-12-22 in [#1344](https://github.com/DenisSergeevitch/whales2human/pull/1344). No discovery changed. [T02 · Entrance timing](theories/failed/entry-half.md) lost to rotation on reused dates and does not identify a listener. Progress unchanged.*
+
+*Reviewed 2026-12-22 in [#1532](https://github.com/DenisSergeevitch/whales2human/pull/1532). No discovery changed. [T02 · Recovery by click four](theories/failed/gap-payback.md) lost to resuming on every date. The matched forecast does not test W03 arrival order or identify a listener.*
 
 *Reviewed 2026-12-22 in [#491](https://github.com/DenisSergeevitch/whales2human/pull/491). No discovery changed. [Deadline test](theories/failed/regular-deadline.md) · The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. The only voice-separated pair fits.*
 
