@@ -50,5 +50,6 @@ Its plan said before the score: if not shown on the known dates, the idea is ret
 ## When to ask again
 
 With sound or a hydrophone close by through whole rests, on new dates that have both kinds of ending. Forecast at a fixed time, and beat "they came up together".
+The pair tagged on 20 May 2018 (sw18_140a and b) cannot serve from the public click table: it gives depth only at clicks, none above 92 m, so no departure from the surface can be timed. Its full pressure record would do.
 
 Data: depth from [Jacobs et al., S06](../../SOURCES.md#s06-depth-and-posture) (CC BY 4.0), codas from [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment), field recordings by the Dominica Sperm Whale Project. No source rows published.
