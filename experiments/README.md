@@ -33164,3 +33164,21 @@ joins boundaries by time and solves augmented least squares. Expect
 1,899 matching decisions, H/C/F errors .179207/.179847/.179157.
 No manual labels or source redistribution.
 
+## Click maker
+
+[Result](../theories/current/click-maker.md) · [Plan](click-maker/plan.md) · [Expected output](click-maker/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) in a directory `D` outside the checkout.
+The scorer checks its SHA-256. Python 3.12.16 with numpy 2.2.6. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/click-maker
+"$P" -I $E/click_maker.py "$D/clall.txt" --develop
+"$P" -I $E/click_maker.py "$D/clall.txt" --plan
+"$P" -I $E/click_maker.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/apply.py "$D"
+```
+
+Under a minute each. Expect 45 of 50 stretches named, the named maker first in 100.0%, p .0001, and 0 of 9 named on the double-tagged whale.
+The last block of the output also needs `silence_or_schedule.py` of [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328) and its inputs: add that script's folder, next to a copy of `companion-stop`, as a second argument to `apply.py`.

@@ -1,0 +1,54 @@
+# When two tags list the same clicks, the unbroken rhythm tells whose they are
+
+**On the one pair where it could be checked, the rhythm named the right whale in 45 of 45 stretches** (p = .0001).
+The click table S429C sometimes lists one whale's clicks on two tags. That has undermined tests on close pairs, because a dive may seem to begin
+with the other whale's clicks ([#1284](https://github.com/DenisSergeevitch/whales2human/pull/1284), [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328)).
+
+**The cue.** Where a shared stretch ends, the whale that made it goes on clicking at the same pace. On the other list the next click belongs to another train, so the pace breaks.
+The same holds in reverse where a stretch begins inside a train.
+
+**The check.** Sound reaches the maker's own tag first. Off Norway (sw19_241a/b) the two tags hear a click up to seconds apart, far enough to see who was first.
+The cue uses only gaps on each list, never that delay.
+
+@Danikanik · [#PR](PRURL). Cue, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/click-maker/plan.md)
+· [output](../../experiments/click-maker/output.txt) · [replay](../../experiments/README.md#click-maker). One pair on one date, with recordings that other tests here have used.
+
+## Trying to break it
+
+| Attack | Result |
+| --- | --- |
+| Swap the names at random, with the same freedom to choose a clock | None of 9,999 swaps did as well |
+| Two tags on **one** whale (sw19_248a/b), where neither list should break | 0 of 9 stretches named |
+| First edge alone, last edge alone | 30 of 30, 40 of 40 |
+| Four other settings of the two thresholds | 40 to 45 named, all heard first by the named whale |
+| A second program sharing no code | The same 50 stretches, 45 named, 45 right |
+
+**The clock is the soft spot.** The tags' relative clock is known to about a second, so the score takes the best clock within 1 s and 50 ppm. With no correction the share is 67%.
+Only 27 of 2,121 clocks tried make all 45 right, and they sit together: 0.12 to 0.40 s below the depth-table clock of
+[#505](https://github.com/DenisSergeevitch/whales2human/pull/505) in mid-record, drifting by 15 to 25 ppm. An independent clock for this pair would test that directly.
+Implied distances (median 0.9 km) look reasonable, but wrong clocks pass that test nearly as often, so it is no support.
+
+## What it does for close pairs
+
+Exploratory. On close Caribbean and Azores pairs, 20 complete dives begin within a minute of shared clicks.
+
+| | The whale's own start | The other whale's | Not told |
+| --- | ---: | ---: | ---: |
+| Close pairs, 20 dives | 6 | 6 | 8 |
+| Norway pair, 14 dives | 2 | 6 | 6 |
+
+So neither trusting all such starts nor dropping them all is right. Here the cue has not been checked: these whales were too close for the order of arrival to show.
+
+**It does not rescue #1328.** Keeping the starts named as the whale's own gives 3 dive ends before the companion's stop against 2.74 expected, and 10 after against 5.96.
+After minus before has p = .071, and that rule still says "unclear".
+
+## Limits
+
+- A third whale's clicks would still be pinned on one of the two tags. The order of arrival can expose this only when the timing disagrees.
+- The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
+- It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
+
+## What would settle it
+
+Sound from one close pair, 090 or 091 of April 2015. On the maker's own tag its clicks should be far louder and arrive from a fixed direction. Score the named stretches blind to the cue.
+Until then, a test on close pairs should report its result three ways: all starts, own starts only, and none of the doubtful ones.
