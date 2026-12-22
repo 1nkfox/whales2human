@@ -1133,3 +1133,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#936](https://github.com/DenisSergeevitch/whales2human/pull/936). No discovery changed. [Gap position and acceleration](theories/current/motion-transfer-test.md) split on two omitted dates. Twelve windows cannot establish transfer to new encounters.*
 
+*Reviewed 2026-12-21 by @ZabelinK in [#939](https://github.com/DenisSergeevitch/whales2human/pull/939). No discovery changed. The [training comparison](experiments/paired-wait.md) checks #469 on four reused dates. The paired change lowers the gain, while the winner depends on training weights and penalty.*
+

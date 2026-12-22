@@ -20312,3 +20312,12 @@ date, tag, P and A table lines, observation, gap-one and history
 forecasts. Check 38 date rows by QR on shared windows. Lines marked
 posthoc refit without the scored wearer ID in training.
 
+## Two-tag training weights
+
+The [paired-wait comparison](paired-wait.md) replays #469 on four dates.
+Check the training and test weights separately with the commands
+and control loop there. Using the original clocks, the full forecast with
+warning goes from .000323 ahead to .007849 behind own history on the
+same 337 waits. This note on [#469](https://github.com/DenisSergeevitch/whales2human/pull/469)
+finds the sign also changes with date weighting or the penalty alone.
+
