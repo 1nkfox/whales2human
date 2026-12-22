@@ -17270,3 +17270,23 @@ H2 gives the same locator, zero-based 200 ms bin, anonymous total and
 rejected count, then named total and rejected count. H3 lists target
 keys. Omissions keep the original histories.
 
+## Study T-765 idle roles
+
+[T-765](../theories/current/idle-roles.md) · [Plan](idle-roles-plan.md)
+
+Python 3.11+, standard library. Set `D` to a directory outside the repository.
+Save the linked inputs ([S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/idle_roles.py "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 98, 1,474, 1,474 and 207 decisions respectively. Details
+use CSV lines counting the header as 1. H1 gives excerpt first line,
+role count, peak and conflict flag. H2 gives target, actual, idle,
+recent, frequency and candidate lines. H3 gives target, actual,
+pulse, idle, recent and duration. H4 gives two target lines, two
+earlier and two later flanks, original and swapped costs and
+[follow-up](idle-roles-check.md) inclusion flags.
+

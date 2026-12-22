@@ -954,3 +954,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#764](https://github.com/DenisSergeevitch/whales2human/pull/764). No discovery changed. [T-764](theories/current/anonymous-rhythm.md) audits sampling and archive order, without independent evidence of a listener or a new timing rule.*
 
+*Reviewed 2026-12-21 in [#765](https://github.com/DenisSergeevitch/whales2human/pull/765). No discovery changed. [T-765](theories/current/idle-roles.md) concerns local role assignments on reused records. Their continuity cannot independently establish individual behavior.*
+
