@@ -112,3 +112,34 @@ The run on public data needs `--allow-spent`, which prints that the dates are sp
 ## What we have seen
 
 All public W02 outcomes: the development trips, the later dates, sw103a and the post hoc numbers of #876, and the power figures in our strategy notes. No unreleased tag.
+
+## Amendment 1 and design calculation 2 (2026-12-22, after the public self-test, before any holder data)
+
+Nothing above is edited. No holder data exist, so nothing here could have been chosen on them.
+
+**Self-test.** Every published count was reproduced exactly (`self_test.py`, 53 checks). On all three public sets the runner selects the same trips as `w02_later.py`, with the same source rows, spans, depths, speeds and decisions. The development tags without a release flag (sw078b, sw078c, sw090a) get the 60 s rule in the runner, where `w02_later.py --dev` used the whole record; no trip or decision changed.
+
+**Amendment 1 (how G1 is carried out; no threshold changes).** In the first version a tag already dropped by the unaligned-pair rule still competed in its other unaligned pairs. On 19 March 2015 this removed sw078c as well as sw078b, although sw078c is aligned with sw078a through shared codas. Now a dropped tag no longer competes. The rule's wording ("only the tag with more trips is kept") meant this.
+
+**G1 on the public dates (new numbers, exploratory, spent dates).**
+
+| Set | Trips kept | Fast away | Slower away | Sound | Verdict |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Development (all trips: 45, HELD) | 40 | 15/16 | 2/24 | 37/40 | HELD |
+| Later, step 1 (all trips: 14, HELD) | 10 | 5/5 | 2/5 | 8/10 | WEAKENED (p 0.083) |
+| Later with sw103a (all trips: 18, WEAKENED) | 14 | 5/5 | 4/9 | 10/14 | WEAKENED (p 0.063) |
+
+G1 links the two 1 April 2015 descents that #876 review 2 found (lines 2645 with 2740, 2702 with 2765). Removing only those gives review 2's count exactly: 16 trips, 12 right, p 0.0288. The rest of the loss comes from the unaligned-pair rule: the duplicate screen could not estimate a clock offset for sw106a/b, sw078a/b, sw078b/c and sw100a/b, so one tag of each such pair with trips was dropped. Holders should give clock offsets for tags of the same date.
+
+**Design calculation 2** ([`power_dates.py`](power_dates.py), 20,000 draws, seed 20261222). A new run is imitated by drawing k public dates with replacement, keeping their G1 trips and applying the frozen verdict. "No effect" permutes the fast labels across the drawn trips.
+
+| Dates drawn from | k | Mean trips | P(≥ 20 trips) | P(held) | P(held \| ≥ 20 trips) | No effect: held / failed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development (7 dates, 40 trips) | 4 | 22.9 | 0.66 | 0.96 | 0.99 | 0.006 / 0.87 |
+| Development | 5 | 28.6 | 0.86 | 0.99 | 1.00 | 0.003 / 0.91 |
+| Later (6 dates, 14 trips) | 8 | 18.7 | 0.42 | 0.23 | 0.35 | 0.001 / 0.83 |
+| Later | 10 | 23.3 | 0.77 | 0.20 | 0.24 | 0.001 / 0.88 |
+| All 13 dates (54 trips) | 5 | 20.9 | 0.54 | 0.76 | 0.90 | 0.004 / 0.83 |
+| All 13 dates | 6 | 24.9 | 0.73 | 0.80 | 0.87 | 0.003 / 0.88 |
+
+With whole dates as the unit, 20 trips kept by G1 still decide between the development effect (held 0.99) and no effect (held below 0.01, failed 0.83–0.91). Under the later-date effect most such runs give weakened, as in calculation 1. **The request stays at 20 trips after G1 on at least 3 new dates.** At the public yields that means about 4 dates like the development dates or 9 like the later ones.
