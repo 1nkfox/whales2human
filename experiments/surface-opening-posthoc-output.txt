@@ -63,6 +63,7 @@ interval (tag, start s)  anchors fast  departure s  Y range s  excursions below 
   type 10i: fast 33, slower 0
   type 5R2: fast 8, slower 6
   type 6i: fast 1, slower 7
+  one tag, one type, both F values: sw085a 10R fast 1 slower 1, sw085a 5R2 fast 8 slower 1
   085a 5R2 anchor spans (s): 0.462, 0.466, 0.472, 0.485, 0.490, 0.494, 0.496, 0.498, 0.544
   without irregular `i` types: development 160 anchors (9 fast), later 31 (0 fast), later dates with both F values 0
 
@@ -101,3 +102,19 @@ Every T-514 departure inside a tag's annotated stretch (first to last annotated 
   sw103a: 5 departures, wearer coda before 0, after 2
   sw134a: 1 departures, wearer coda before 0, after 1
   all 13 tags: 49 departures, a wearer coda ended in the 120 s before 1, one started in the 120 s after 23
+
+6. WHERE S19A LISTS CODAS, BY THE WEARER'S DEPTH (added after the third review)
+Depth from S06 at the sample of the coda's end (anchors) or start (listing rates).
+  anchors F=1: < 2 m 6, 2-5 m 26, 5-10 m 11
+  anchors F=0: < 2 m 30, 2-5 m 92, 5-10 m 67
+  all 232 anchors: < 2 m 36, 2-5 m 118, 5-10 m 78
+Inside the annotated stretches of the 13 tags (readout 5):
+  band      hours  wearer codas  per hour  other codas  per hour
+  < 2 m     12.76            42       3.3           56       4.4
+  2-5 m      0.66           185     280.6          192     291.3
+  5-10 m     1.99           132      66.4          236     118.7
+  10-30 m    5.73           268      46.8          447      78.0
+  >= 30 m   34.48           547      15.9          933      27.1
+  share of annotated time above 10 m spent at < 2 m: 0.828 (12.76 of 15.41 h); anchors at < 2 m: 36/232
+  the 120 s before the departures (1.63 h): < 2 m 0.911, 2-5 m 0.036, 5-10 m 0.054, 10-30 m 0.000, >= 30 m 0.000; wearer codas listed 5; band rate x time in band 27.0
+  the 120 s after the departures (1.63 h): < 2 m 0.000, 2-5 m 0.000, 5-10 m 0.000, 10-30 m 0.147, >= 30 m 0.853; wearer codas listed 230; band rate x time in band 33.3

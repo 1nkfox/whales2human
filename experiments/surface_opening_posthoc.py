@@ -12,7 +12,11 @@ script prints five readouts:
   3. S19A `guy_coda_type` of fast and slower anchors;
   4. a sensitivity without codas that S19A credits to two wearers;
   5. how close anchors, and annotated wearer codas in general, come to a
-     departure.
+     departure;
+  6. (added after the third review) where S19A lists codas by the wearer's
+     depth: anchor depths, listing rates per depth band inside the annotated
+     stretches, and the depth of the wearer in the 120 s before and after each
+     departure of readout 5.
 
     python3 -I experiments/surface_opening_posthoc.py "$D"
 
@@ -40,6 +44,8 @@ sc = so.sc
 TOL = 1e-12        # gains within this of G are ties (float rounding is ~1e-16)
 GAP_TOL = 0.002    # disputed credit: same click count, every gap within 2 ms
 NEAR = 120         # seconds before or after a departure
+# Depth bands (m) for readout 6: [lower, upper); None means open.
+BANDS = ((None, 2.0), (2.0, 5.0), (5.0, 10.0), (10.0, 30.0), (30.0, None))
 
 
 def s19a_path(root):
@@ -243,6 +249,10 @@ def coda_types(rows, recs):
     for t in sorted(fast_types):
         print(f"  type {t}: fast {sum(a['type'] == t and a['F'] == 1 for a in rows)}, "
               f"slower {sum(a['type'] == t and a['F'] == 0 for a in rows)}")
+    # Added after the third review: where one tag has both F values within one type.
+    cells = sorted({(g, t) for g, ff, t in tab if tab.get((g, 1, t)) and tab.get((g, 0, t))})
+    print("  one tag, one type, both F values: " +
+          (", ".join(f"{g} {t} fast {tab[(g, 1, t)]} slower {tab[(g, 0, t)]}" for g, t in cells) or "none"))
     r52 = sorted((a["span"], a["tag"], a["line"]) for a in rows if a["tag"] == "sw085a" and a["type"] == "5R2")
     print("  085a 5R2 anchor spans (s): " + ", ".join(f"{s:.3f}" for s, *_ in r52))
     keep = [a for a in rows if not a["type"].endswith("i")]
@@ -314,6 +324,14 @@ def disputed_sensitivity(root, rows, recs, calls, span):
     verdict_lines(*split([a for a in again if a["line"] not in bad]), "also removed from own-calling counts")
 
 
+def stretch_departures(tr, c):
+    """Annotated stretch of one tag (first coda start to last coda end, any voice)
+    and the T-514 departure samples inside it."""
+    lo, hi = c[0][0], max(s + d for s, d, *_ in c)
+    deps = sorted({tr.last_shallow[k - 1] for k in tr.cross if tr.last_shallow[k - 1] >= 0})
+    return lo, hi, [i for i in deps if lo <= i / tr.fs <= hi]
+
+
 def near_departure(rows, tracks, calls):
     print("\n5. HOW CLOSE THE ANCHORS COME TO A DEPARTURE")
     ys = sorted(a["y"] for a in rows)
@@ -334,15 +352,11 @@ def near_departure(rows, tracks, calls):
         tr, c = tracks[tag], calls[tag]
         if not c:
             continue
-        lo, hi = c[0][0], max(s + d for s, d, *_ in c)
         ends = sorted(s + d for s, d, f, _ in c if f)
         starts = sorted(s for s, d, f, _ in c if f)
-        deps = sorted({tr.last_shallow[k - 1] for k in tr.cross if tr.last_shallow[k - 1] >= 0})
         n = b = af = 0
-        for i in deps:
+        for i in stretch_departures(tr, c)[2]:
             t = i / tr.fs
-            if not lo <= t <= hi:
-                continue
             n += 1
             before = bisect.bisect_left(ends, t) - bisect.bisect_left(ends, t - NEAR) > 0
             after = bisect.bisect_right(starts, t + NEAR) - bisect.bisect_right(starts, t) > 0
@@ -353,6 +367,69 @@ def near_departure(rows, tracks, calls):
             print(f"  {tag}: {n} departures, wearer coda before {b}, after {af}")
     print(f"  all 13 tags: {tot['n']} departures, a wearer coda ended in the 120 s before {tot['before']}, "
           f"one started in the 120 s after {tot['after']}")
+
+
+def band(x):
+    return next(k for k, (lo, hi) in enumerate(BANDS) if (lo is None or x >= lo) and (hi is None or x < hi))
+
+
+def label(k):
+    lo, hi = BANDS[k]
+    return f"< {hi:g} m" if lo is None else f">= {lo:g} m" if hi is None else f"{lo:g}-{hi:g} m"
+
+
+def depth_bands(rows, tracks, calls):
+    print("\n6. WHERE S19A LISTS CODAS, BY THE WEARER'S DEPTH (added after the third review)")
+    print("Depth from S06 at the sample of the coda's end (anchors) or start (listing rates).")
+    by = Counter(band(tracks[a["tag"]].d[int(math.floor(tracks[a["tag"]].fs * a["t0"]))]) for a in rows)
+    for f in (1.0, 0.0):
+        c = Counter(band(tracks[a["tag"]].d[int(math.floor(tracks[a["tag"]].fs * a["t0"]))])
+                    for a in rows if a["F"] == f)
+        print(f"  anchors F={int(f)}: " + ", ".join(f"{label(k)} {c[k]}" for k in range(3)))
+    print(f"  all {len(rows)} anchors: " + ", ".join(f"{label(k)} {by[k]}" for k in range(3)))
+    hours, own, other = Counter(), Counter(), Counter()
+    win = {"before": Counter(), "after": Counter()}
+    listed = Counter()
+    for tag in list(sc.DEV) + list(sc.LATER):
+        tr, c = tracks[tag], calls[tag]
+        if not c:
+            continue
+        lo, hi, deps = stretch_departures(tr, c)
+        n = len(tr.d)
+        for k in range(max(0, math.ceil(tr.fs * lo)), min(n, math.floor(tr.fs * hi) + 1)):
+            hours[band(tr.d[k])] += 1 / tr.fs / 3600
+        for s, d, f, _ in c:
+            k = int(math.floor(tr.fs * s))
+            if k < n:
+                (own if f else other)[band(tr.d[k])] += 1
+        w = int(round(NEAR * tr.fs))
+        ends = sorted(s + d for s, d, f, _ in c if f)
+        starts = sorted(s for s, d, f, _ in c if f)
+        for i in deps:
+            t = i / tr.fs
+            for k in range(max(0, i - w), i):
+                win["before"][band(tr.d[k])] += 1 / tr.fs / 3600
+            for k in range(i + 1, min(n, i + w + 1)):
+                win["after"][band(tr.d[k])] += 1 / tr.fs / 3600
+            listed["before"] += bisect.bisect_left(ends, t) - bisect.bisect_left(ends, t - NEAR)
+            listed["after"] += bisect.bisect_right(starts, t + NEAR) - bisect.bisect_right(starts, t)
+    print("Inside the annotated stretches of the 13 tags (readout 5):")
+    print("  band      hours  wearer codas  per hour  other codas  per hour")
+    rate = {}
+    for k in range(len(BANDS)):
+        h = hours[k]
+        rate[k] = own[k] / h if h else 0.0
+        print(f"  {label(k):8} {h:6.2f}  {own[k]:12d}  {rate[k]:8.1f}  {other[k]:11d}  "
+              f"{other[k] / h if h else 0.0:8.1f}")
+    above = sum(hours[k] for k in range(3))
+    print(f"  share of annotated time above 10 m spent at < 2 m: {hours[0] / above:.3f} "
+          f"({hours[0]:.2f} of {above:.2f} h); anchors at < 2 m: {by[0]}/{len(rows)}")
+    for side in ("before", "after"):
+        tot = sum(win[side].values())
+        exp = sum(rate[k] * win[side][k] for k in win[side])
+        print(f"  the {NEAR} s {side} the departures ({tot:.2f} h): " +
+              ", ".join(f"{label(k)} {win[side][k] / tot:.3f}" for k in range(len(BANDS))) +
+              f"; wearer codas listed {listed[side]}; band rate x time in band {exp:.1f}")
 
 
 def main():
@@ -380,6 +457,7 @@ def main():
     coda_types(rows, recs)
     disputed_sensitivity(root, rows, recs, calls, span)
     near_departure(rows, tracks, calls)
+    depth_bands(rows, tracks, calls)
 
 
 if __name__ == "__main__":
