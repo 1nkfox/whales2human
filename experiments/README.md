@@ -297,6 +297,32 @@ Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 o
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## Non-wearer pulse-interval clusters before descent (T-1416)
+
+[Report](../theories/current/quorum-descent.md) · [Frozen plan (unchanged)](quorum-descent-plan.md) · [Primary scorer (unchanged)](quorum_descent.py) · [Zero-shared-code checker](quorum_descent_check.py) · [Post-hoc check](quorum_descent_posthoc.py) · [Offline replay](quorum_descent_replay_table.py) · [Derived table](quorum-descent-rows.tsv) · [SHA-256 manifest](quorum-descent-archives.sha256)
+
+Fast offline replay from the committed derived scalar table (no archive download needed):
+
+```sh
+python3 -I experiments/quorum_descent_replay_table.py
+```
+
+Post-hoc verification of the one-caller wearer control (`45/189` windows with `V_ipi >= 2`, `33/77` at `N >= 11`, `0/189` `O_overlap`), the `200` (binary float) vs `197` (exact `Fraction`) candidate reconciliation, and the depth/dive split (`92` shallow [`71` not-descending, `21` failing not-descending], `97` at `>= 20 m` [`72` already inside `>= 300 m` dives, `25` in `< 300 m` excursions]):
+
+```sh
+python3 -I experiments/quorum_descent_posthoc.py --s19a "$D/S19A.csv"
+python3 -I experiments/quorum_descent_posthoc.py --s19a "$D/S19A.csv" --stream-s06 --tmp-dir "$D/tmp-posthoc"
+```
+
+Full reconstruction from external S19A and S06 v2 (streaming one `.mat` file at a time with SHA-256 verification and immediate deletion, peak disk ~115 MB):
+
+```sh
+python3 -I experiments/quorum_descent.py --s19a "$D/S19A.csv" --stream-s06 --tmp-dir "$D/tmp-s06" --out-tsv experiments/quorum-descent-rows.tsv --out-sha experiments/quorum-descent-archives.sha256
+python3 -I experiments/quorum_descent_check.py --s19a "$D/S19A.csv" --stream-s06 --tmp-dir "$D/tmp-check" --tsv experiments/quorum-descent-rows.tsv
+```
+
+Expect `189` all-depth anchors (`92` shallow `< 20 m`, `8` dates, `7` informative, `38` dives, `21/92` failing not-descending; `97` at `>= 20 m`, `72` already inside `>= 300 m` dives), primary shallow LODO `LL 0.86445 → 0.87551` (`ΔLL = −0.01106`, `0/8` positive folds, verdict `INCONCLUSIVE (LOW POWER, EXPLORATORY)`), all-depth `LL 0.42706 → 0.44597` (`ΔLL = −0.01891`, no forecast gain in a mixed cohort), and `0` checker mismatches.
+
 [T02 · Shorter-wait calibration, #1586](wait-count-power/README.md) · [Plan](wait-count-power-plan.md) · [Report](../theories/current/wait-count-power.md). Four of 24 null scenarios exceeded the 10% stop for the simplified rule. No sample size recommended.
 
 ## Scheduled copy
