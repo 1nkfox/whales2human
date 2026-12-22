@@ -2,7 +2,7 @@
 
 2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · [#1467](https://github.com/DenisSergeevitch/whales2human/pull/1467) · [Plan, fixed before coding](../../experiments/fair-chance/plan.md) · [Sheet](../../experiments/fair-chance/sheet.md) · [Replay](../../experiments/README.md#fair-chance)
 
-**Mostly yes, as far as the pages show, but the share is not settled.** We drew 60 of 740 pages in `theories/failed/` at random. 49 of them test whales. About a third of those tests (35%, 95% interval 23 to 49%) could have found an effect of plausible size. Only two pages, 4% (1 to 14%), dropped an idea that the test could neither find nor rule out, without saying so. Many more tests were too small, but their pages say so. On eight pages the numbers do not allow a verdict, so the planned reading is **not settled**.
+**Not settled. Ideas were rarely dropped without a caution, but only about a third of the tests could clearly have found an effect.** We drew 60 of 740 pages in `theories/failed/` at random. 49 of them test whales. Of those tests, 35% (95% interval 23 to 49%) could have found an effect of plausible size. Only two pages, 4% (1 to 14%), dropped an idea that the test could neither find nor rule out, without saying so. Many more tests were too small, but their pages say so. On eight pages the numbers do not allow a verdict, so the planned reading is **not settled**.
 
 This is about tests, not about the people who ran them. No theory was scored again and no verdict changes here.
 
