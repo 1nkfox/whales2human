@@ -83,6 +83,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @eugeneasib · [PR #271](https://github.com/DenisSergeevitch/whales2human/pull/271) | [T-271](theories/failed/partner-shape.md) | Reuse the seven [S01](#s01-dominica-dialogues) development dates for local roles, onsets, first-five shape and history. Check only [S19A](#s19a-retagged-deployment) sw103a for eligible turns using REC, onset, role, count and first four gaps. No tables redistributed. Reused [W02 release flags](experiments/dive.py#L37-L47) for a [post hoc refit](theories/failed/partner-shape.md#suspected-tag-release) with 0 and 30 s margins on S01. No flag assigned to sw103a. |
 | 2026-12-20 | @vezmenov · [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226) | [T03](theories/current/birth-layers.md) | [S05](#s05-birth-encounter) · Export all rows of Supplementary Material 1 and compare to the pinned CSV. Recount W01 successor gaps on recorded and timing-only tracks including @GusevV1987’s [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) rule after review. |
 | 2026-12-20 | @ildarshidullin-png · [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) | [T-119](theories/failed/buzz-peaks.md) | Reuse [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) and [S95T](#s95t-norway-deployment-clocks) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101) and [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Correct attachment labels using [S148M](#s148m-norwegian-minute-records) via [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Reselect earlier buzzes and retest peak counts against pitch variation, timing controls and hindsight bounds. |
+| 2026-12-20 | @Waland2 · [#234](https://github.com/DenisSergeevitch/whales2human/pull/234) | [T-119 recount](theories/failed/buzz-recount.md) | Reuse [#119](https://github.com/DenisSergeevitch/whales2human/pull/119) [S101B](#s101b-buzz-tables) summaries and add half-second rates from the same ZIP to check peak counts and maxima. Refit pitch forecasts on the seven original tags with the [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S148M](#s148m-norwegian-minute-records) clock constants already in #119. Check only the count formula on the remaining tags. |
 | 2026-12-20 | @vezmenov · [PR #7](https://github.com/DenisSergeevitch/whales2human/pull/7) | [T03 / #7](theories/current/may-boundaries.md) | Reuse [S04](#s04-may-recordings) W01 worksheets with 27 [audio counterparts](experiments/may-audio.sha256) for suffix-blind waveform searches, marked recovery and shifted controls. No audio redistributed. |
 | 2026-12-20 | @siriusfreak · [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) | [Positive control](theories/failed/positive-control.md) | [S23](#s23-norway-sonar-states) · Per-minute buzz, state and exposure labels of 12 tagged whales; counts only, no rows redistributed. |
 | 2026-12-20 | @raphaelorlev · [#270](https://github.com/DenisSergeevitch/whales2human/pull/270) | T02 · [Target clock](theories/failed/target-clock.md) | Reuse [S01](#s01-dominica-dialogues) seven development views and same-day competing credits, [S19A](#s19a-retagged-deployment) sw103a and seven-date reannotation, [S04](#s04-may-recordings) sw140b and sw143a first worksheets. Reconstruct local starts and fifth clicks, match target rows and compare conditional forecasts. Link only. |
@@ -735,6 +736,16 @@ license assumed. We report derived scores and row locators only.
 sw05_199a/b/c, sw17_182a/b and sw17_186a/b series in IsojunnoMiller_2018_btab.csv.
 No R objects loaded.
 Used timing, duration, depth and filtering definitions.
+
+[T-119 recount](https://github.com/DenisSergeevitch/whales2human/pull/234) also uses
+`IsojunnoMiller_2018_ltab.csv` from the same Data Sheet 1 release.
+Match tag and elapsed time to `btab`. Use bin widths, detection rates
+and quality flags on the seven tags above. For a separate measurement
+check use the other 21 tags' times, rates and summary counts only.
+Credit [#150](https://github.com/DenisSergeevitch/whales2human/pull/150)
+for the 10 ms end offset. The peak definitions, comparisons and errors
+are our own. The forecast uses the same encounters. No source rows
+or audio redistributed.
 
 [T-236](theories/failed/mid-buzz.md) uses the seven tags above.
 Take audited bounds from IsojunnoMiller_2018_btab.csv and detected
