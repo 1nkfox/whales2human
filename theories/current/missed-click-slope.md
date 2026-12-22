@@ -1,11 +1,11 @@
 # Missed clicks do not explain why longer codas are faster in six groups
 
-**All six groups survive, one of them narrowly.** An unmarked click inside a coda takes one click away and leaves the length in seconds. That alone makes codas with more clicks look faster. [T-1298](longer-faster.md) found this pattern in six of ten groups. We allowed for wrong click counts in 5% of codas and the six remained.
+**All six slopes can be told apart from marking errors in 5% of codas, one of them narrowly.** An unmarked click inside a coda takes one click away and leaves the length in seconds. That alone makes codas with more clicks look faster. [T-1298](longer-faster.md) found this pattern in six of ten groups. We allowed for wrong click counts in 5% of codas and the six remained.
 
 The 5% comes from Dominica recordings. Five of the six groups are Pacific, where we know of no second marking of the same calls.
 
 T-1554 · [#1554](https://github.com/DenisSergeevitch/whales2human/pull/1554) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · **exploratory: the recordings and unscreened slopes were already public** ·
-[plan, public before the score](../../experiments/missed-click-slope-plan.md) ([972c850](https://github.com/yesetsissenov/whales2human/commit/972c85076aef6f8895a4a30bc2e96b9b6cbed180)) ·
+[plan, public before the score](../../experiments/missed-click-slope-plan.md) ([972c850](https://github.com/yesetsissenov/whales2human/commit/972c85076aef6f8895a4a30bc2e96b9b6cbed180)) · [note after review](../../experiments/missed-click-slope-plan-note.md) ·
 [program](../../experiments/missed_click_slope.py) · [output](../../experiments/missed-click-slope-results.txt) ·
 [second program](../../experiments/missed_click_slope_check.py) · [its output](../../experiments/missed-click-slope-check.txt) ·
 [how to repeat](../../experiments/README.md#missed-click-slope)
@@ -30,6 +30,7 @@ Slope of ln(mean gap) on ln(clicks − 1) within a day. 0: length does not matte
 ## Where it is weak
 
 - **The error rate is borrowed.** Of 402 calls marked on two Dominica tags, 11 differ in click count (2.7%, upper limit 4.8%), and 227 of the 402 come from one day. The Pacific recordings go back to 1978. If their marking is wrong in 10% of codas, SI can no longer be told from errors. At 20%, RI cannot either.
+- **The rate misses joined and overlapping codas.** Two tags are linked only where five starts in a row match. A call missing from one list breaks the row and is mostly not counted, so such errors may be more common than 2.7%.
 - **SI sits on the edge.** It passes as long as errors make a slope no steeper than about −.075, and we took off −.071 (added after the score).
 - **RI fails the strictest planned check.** Without all three kinds of suspect codas (missed, extra, joined) its slope is −.313, *p* = .15, on 18 dates. The other five pass. This check could not change the reading.
 - **The screen is not complete.** Of clicks we took out of real codas it finds 83% in EC1 but only 35% in SH and 41% in RI.
@@ -51,8 +52,8 @@ Other code, standard library only, gives the same slopes after the screen in all
 
 ## What this does not say
 
-T-1298's verdict on a general law stays **unresolved**. Surviving a check for marking errors does not add new whales or new days. Codas come in fixed forms, so the slope still compares forms. Nothing here concerns meaning, language or listeners.
+"Six of six" does not confirm T-1298's count. It says how many slopes stand out from errors of this size. Fewer would have qualified T-1298, not corrected it, because the test often misses real slopes near −.2. T-1298's verdict on a general law stays **unresolved**. Surviving a check for marking errors does not add new whales or new days. Codas come in fixed forms, so the slope still compares forms. Nothing here concerns meaning, language or listeners.
 
 **What would settle it:** a second person marks a few hundred Pacific codas again from sound, SI and RI first, without seeing the first marks. Above about 5% wrong counts SI falls, and somewhere between 10% and 20% RI does.
 
-Data: [S01](../../SOURCES.md#s01-dominica-dialogues), [S02](../../SOURCES.md#s02-pacific-codas), [S19A](../../SOURCES.md#s19a-retagged-deployment) for the error rate, and [S28M](../../SOURCES.md#s28m-mediterranean-dialects). No rows included. The Mediterranean slopes derive from data under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and are shared under the same terms.
+Data: [S01](../../SOURCES.md#s01-dominica-dialogues), [S02](../../SOURCES.md#s02-pacific-codas), [S19A](../../SOURCES.md#s19a-retagged-deployment) for the error rate, and [S782M](../../SOURCES.md#s782m-mediterranean-dialects), the analysed table. No rows included. The Mediterranean slopes derive from data under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and are shared under the same terms.

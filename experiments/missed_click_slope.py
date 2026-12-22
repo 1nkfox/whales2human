@@ -1,6 +1,6 @@
 """Do T-1298's six negative slopes survive missed and extra clicks? See missed-click-slope-plan.md.
 
-  python -s -E missed_click_slope.py DominicaCodas.csv pacific_coda_data.csv data_MedSpermWhales_RawCodas.csv --count | --control [processes] | --score
+  python -s -E missed_click_slope.py DominicaCodas.csv pacific_coda_data.csv data_MedSpermWhales_AnalysedCodas.csv --count | --control [processes] | --score
   python -s -E missed_click_slope.py --rates sperm-whale-dialogues.csv dswp-2014-2016-retagged-maor-2025.csv DominicaCodas.csv
 
 Rows, date rule, slope and sign-flip test come unchanged from longer_faster.py (T-1298). Needs NumPy.

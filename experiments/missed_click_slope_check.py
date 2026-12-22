@@ -1,6 +1,6 @@
 """Second calculation for missed-click-slope-plan.md, sharing no code with the first. Standard library only, exact fractions in the screen.
 
-  python -I missed_click_slope_check.py DominicaCodas.csv pacific_coda_data.csv data_MedSpermWhales_RawCodas.csv
+  python -I missed_click_slope_check.py DominicaCodas.csv pacific_coda_data.csv data_MedSpermWhales_AnalysedCodas.csv
 """
 import csv
 import math
