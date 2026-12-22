@@ -28,12 +28,8 @@ SHARES = (0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.125, 0.15, 0.2, 0.25, 0.3)  # of the
 JOINS = (0, 0.15, 0.3, 0.45)  # share of the wearer's codas before which another whale's coda is made to begin
 KEPT = (1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4)  # part of the starts within CUE that a whale that holds back still makes
 NOISY = {"25% look far": 0.25, "50% look far": 0.5, "75% look far": 0.75}  # wrong labels with a strange pulse interval
-WORLDS, SOME, SEED, NEAR = (
-    400,
-    100,
-    20261222,
-    Fraction("0.10"),
-)  # worlds per cell; in cells of side questions; ms, #71's rule
+WORLDS, SOME, SEED = 400, 100, 20261222  # worlds per cell; in cells of side questions
+NEAR = Fraction("0.10")  # ms, #71's rule
 MATCHED = 40  # one in so many worlds of an explanation is compared with the real recordings: the most similar ones
 PUBLISHED = {"S19A": 0.776, "S04": 0.676}  # hazard ratios of #929's cohorts, #465's model
 NAMES = ("all", "near", "far", "joining")

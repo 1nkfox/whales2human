@@ -4,9 +4,9 @@
 
 A **coda** is a short pattern of clicks. After another whale's coda, a whale that carries a recorder (the **wearer**) starts fewer codas of its own for two seconds. But a whale also pauses after its own coda. So if some codas labelled "another whale" are really the wearer's, the labels alone make this silence.
 
-**In the 2014–2016 recordings they could.** There the silence follows mostly codas that match the wearer's own pulse interval. A wearer that holds back after every coda would not leave that pattern (p = 0.004: about 4 in 1,000 such simulations look like it). Wrong labels would. It would take about one wrong label in ten, more than one in four of the matching codas. A first direct look at one tag found fewer.
+**In the 2014–2016 recordings they could.** There the silence follows mostly codas that match the wearer's own pulse interval. A wearer that holds back after every coda would not leave that pattern (p = 0.004: about 4 in 1,000 such simulations look like it). Wrong labels would. It would take about one wrong label in ten, more than one in four of the matching codas. A first direct look at one tag found fewer. A follow-up on the wearer's own beat speaks against wrong labels too ([#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315), in review).
 
-**In the 2018 recordings it stays open.** There the silence follows mostly codas that do *not* match, and ordinary wrong labels do not explain that (p = 0.009). After matching codas we see no clear silence. But this rests on the pulse intervals in the worksheets. With intervals measured from the audio, too few codas are left to tell.
+**In the 2018 recordings it stays open.** There the silence follows mostly codas that do *not* match, and ordinary wrong labels do not explain that (p = 0.009). After matching codas we see no clear silence. But this rests on the pulse intervals in the worksheets. With intervals measured from the audio we cannot tell the two explanations apart.
 
 **So read pooled numbers with care,** as in [#901](../failed/who-adjusts.md) and our own [T-929](catch-up.md). The two sets give opposite readings. We did not show that they really differ.
 
@@ -60,8 +60,8 @@ We kept every coda of the wearer in place and moved the other whales by 3 to 10 
 **Not solid.** Three checks weaken "only holding back fits":
 
 - **It assumes that wrong labels look like the wearer.** If a quarter of them had a strange pulse interval, wrong labels would still be rejected (p = 0.018). If half had one, no longer (p = 0.08). Then simulations with 10 or 20% wrong labels give this reading falsely in 11 to 41% of cases.
-- **It depends on 0.10 ms.** With 0.30 ms the reading is "not separable" (p = 0.057). The reading for 2014–2016 stays the same (p = 0.007).
-- **It depends on who measured the intervals.** By the worksheets 142 of 241 codas are far. Measured from the audio ([T-1059](../failed/audio-caller-check.md)), 45 of the 170 measurable ones are. Then both explanations fit (p = 0.39 and 0.44), and the test could hardly tell them apart anyway.
+- **It is borderline at another distance.** With 0.30 ms instead of 0.10, wrong labels are rejected with p = 0.04, in the recount not quite (0.067). The reading for 2014–2016 stays the same (p = 0.011).
+- **It depends on who measured the intervals.** By the worksheets 142 of 241 codas are far. The audio gives an interval for 170 ([T-1059](../failed/audio-caller-check.md)), and 45 of these are far. The other 71 can be counted either way. Counted as near, starts are 0.66 after near and 0.79 after far codas, and both explanations fit (p = 0.39 and 0.44). Counted as far, they are 0.45 and 0.92. That leans towards the pattern of 2014–2016 (p = 0.48 for wrong labels, 0.06 for holding back). By our rule neither version can tell.
 
 Remote recordings of 2022–23 also show a silence after far codas ([T-1056](remote-shortage.md)). That result is fragile too.
 
@@ -76,4 +76,4 @@ Remote recordings of 2022–23 also show a silence after far codas ([T-1056](rem
 
 ## Next step
 
-**Test the near codas one by one.** A whale repeats its codas at a steady pace. A hidden coda of the wearer should sit on that beat, a companion's should not. That needs no audio ([#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315)). By sound, one in eight near codas must be the wearer's for even one in twenty simulated recordings to reach the published silence. So if none of 23 randomly chosen ones is, wrong labels cannot be the whole reason. Direction alone is not enough for that, because 4 of 31 far codas also came from the wearer's direction. A second tag would do.
+**Test the near codas one by one.** A whale repeats its codas at a steady pace. A hidden coda of the wearer should sit on that beat, a companion's should not. [#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315) does this without audio and finds almost none on the beat. By sound, one in eight near codas must be the wearer's for even one in twenty simulated recordings to reach the published silence. So if none of 23 randomly chosen ones is, wrong labels cannot be the whole reason. Direction alone is not enough for that, because 4 of 31 far codas also came from the wearer's direction. A second tag would do.

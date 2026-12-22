@@ -120,3 +120,5 @@ Two explanations are left for S19A: wrong labels, or a whale that holds back onl
 It is one whale in two hours, with more overlapping codas than usual. So it can tell what the near codas are there, not on the other tags.
 
 **Correction to the plan above.** "The earlier pages compare it with 1" is not true of all. [T-1132](../theories/current/own-cycle-recount.md) and [T-1059](../theories/failed/audio-caller-check.md) had printed medians from 1.06 to 1.16 without a response.
+
+**Correction to the scorer after the scored run.** It compared exact pulse intervals with 0.10 and 0.30 as floating-point numbers. 0.30 is then slightly too small, and codas exactly 0.30 ms away counted as far. The limits are now exact. Nothing changes for 0.10 ms.
