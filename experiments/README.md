@@ -3772,6 +3772,75 @@ and events with a pooled contrast. Delete gives those three gains
 for the remaining clips on that date. Expect −.004254 per row
 on May 23 with 250 ms advance.
 
+## Two-tag pauses
+
+[Result](../theories/current/two-tag-pause.md) · [Plan](two-tag-pause-plan.md)
+· [Scorer](two_tag_pause.py) · [Rebuild](two_tag_pause_check.py)
+
+Run from the root with Python 3.14.8 and Bash. Set D to a new external
+directory. Get [S19A](../SOURCES.md#s19a-retagged-deployment) and
+eight [S06](../SOURCES.md#s06-depth-and-posture) v2 files. The
+scorer verifies [hashes](inputs.sha256).
+
+```sh
+mkdir -p "$D"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+while read -r name id; do
+  sha=$(awk -v path="S06/$name" '$2 == path { print $1; exit }' experiments/inputs.sha256)
+  for suffix in '' '?version=2' '' '?version=2'; do
+    if [ -f "$D/$name" ] && printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c -; then
+      break
+    fi
+    curl -fsSL --retry 3 "$base/$id/file_downloaded$suffix" -o "$D/$name.part" || continue
+    if printf '%s  %s\n' "$sha" "$D/$name.part" | shasum -a 256 -c -; then
+      mv "$D/$name.part" "$D/$name"
+    else
+      sleep 3
+    fi
+  done
+  printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c - || exit 1
+done <<'FILES'
+sw14_119aprh10.mat db0de7b4-56c8-41eb-826a-b4d0aa7cbc72
+sw14_119bprh10.mat aee25f53-1201-420d-abaf-8125b012f5c8
+sw15_078aprh10.mat db5224fd-a9de-4309-a43d-734e19d1a3d3
+sw15_078cprh10.mat ada762ea-9210-4f48-af5c-1316204ad967
+sw15_090aprh10.mat b3458fd3-b4bd-416a-ac1f-814f1c34def1
+sw15_090bprh10.mat 47108743-c5e1-4ebc-a4c4-f35ef2bf8df0
+sw15_091aprh10.mat f002e98a-51bc-4a7e-adf4-414984bdb90b
+sw15_091bprh10.mat d93e9108-2c46-4301-b5cc-4563c22951cf
+FILES
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/two_tag_pause.py "$D" > "$D/main.log"
+grep -E '^(skip|flow|order|credits|date main|mean|gain main)' "$D/main.log"
+"$P" -I experiments/two_tag_pause_check.py "$D" "$D/main.log" > "$D/check.log"
+grep -E '^(verified|average|only|anchor|jitter|residual|matched main)' "$D/check.log"
+```
+
+Flow counts waits except fields ending in ticks. Tick gives B tag,
+B origin and target lines (header 1), elapsed quarter seconds, outcome,
+recent A line (−1 if absent), clean flag, local then remote warnings,
+the eight shifted warnings in order (ms), both baseline logits and
+full minus updated loss. Date gives waits, ticks, starts, warned waits,
+warned ticks, observed and expected warned starts and five losses.
+Mean gives equal-date losses with sign tail counts. Gain compares all
+columns to full. Expect .007071 for pause and .006748 for own.
+
+The checker prints links with start residual and largest gap difference
+in ms. Only gives alignment shift, tolerance, disputed lines, exclusive
+ticks, unique A lines, disputed A lines and disputed roles (B origin,
+T target, A warning). Expect 549 direct anchor links in ticks and
+three residuals, zero at −.005 s. Fit gives wait count, coefficients
+without and with local status and six savings. Average lists the same
+savings, fixed vs full and own, fitted vs full, fitted and fixed over
+a fitted local model, then remote-only adjustment over full. Cross
+gives remote and local flags, ticks, hits and expected hits. Matched
+gives starts with competitors, those with a contrast and conditional
+gain per competing start. Expect 4,844 verified ticks.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
