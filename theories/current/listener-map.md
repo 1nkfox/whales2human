@@ -14,7 +14,7 @@ This moves no progress check.
 
 More than 80 listener predictions failed one at a time, and [T-891](injected-response.md) showed that some could not have succeeded. Here nine cues (starts, stops, pauses, faster clicks, codas) meet five next moves under one rule, and sensitivity is measured before the answer.
 
-The forecast already holds the listener's own past movement and clicks. The caller's depth, speed and phase are taken out, so a cell shows what sound adds. Clicks near stretches listed on both tags are dropped, because the caller is uncertain there.
+The forecast already holds the listener's own past movement and clicks. For departures and turns its movement part was fitted on ten tags of the Gulf of California (Irvine et al. 2019, CC0, [S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags)). The fitting code is in [#1577](https://github.com/DenisSergeevitch/whales2human/pull/1577), still open. The caller's depth, speed and phase are taken out, so a cell shows what sound adds. Clicks near stretches listed on both tags are dropped, because the caller is uncertain there.
 
 ## Does the method work?
 
@@ -28,6 +28,8 @@ The forecast already holds the listener's own past movement and clicks. The call
 | Deeper or shallower | 8 of 9 |
 | Moves more or less | 9 of 9 |
 | Towards the caller's depth | 7 of 9 |
+
+These are individual 95% intervals. With one common limit for all 27 cells, @abarsegov [counts](https://github.com/DenisSergeevitch/whales2human/pull/1667#issuecomment-7965127740) 16 of 27. We did not repeat that count.
 
 The open cells are the caller's own coda (deeper; towards) and another whale's coda (towards). For "clicking now", "began to click within 5 min", "a pause" and "faster clicks", all three measures stay within 8 m without any one date. For the other five cues the limit reaches 10–37 m in at least one measure (widest for codas), so those lean on single dates. A second program gives p = .38 for these 27 cells and 25 of 27 within 10 m.
 
