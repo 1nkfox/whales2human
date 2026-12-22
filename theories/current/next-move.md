@@ -2,6 +2,7 @@
 
 **A coda in the last minute forecast that a whale would stay.** On six Dominica dates a forecast that already knew the whale's own movement and its companion's got better when told of codas (+.21 bits per departure, p = .023, planned limit .025), on all six dates. None of 60 departures followed a listed coda within the minute, where about 8 were expected.
 **This is not yet a listener.** The codas include the whale's own. For another whale's codas alone, while the whale itself was silent, it is not shown (p = .06 to .09). Whales in a calling bout at the surface may simply not be about to dive, whoever calls.
+**Not repeated so far.** Nine other tags showed nothing, but held too few codas to tell ([#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593)).
 **The companion's movement did not carry over** from the Gulf of California to Dominica (+.020 bits, p = .09).
 
 @Danikanik · [#1577](https://github.com/DenisSergeevitch/whales2human/pull/1577). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen model, public before the score](../../experiments/next-move/plan.md)
@@ -54,4 +55,5 @@ That fits what we knew. Companions often leave **within ten seconds** of each ot
 
 ## What would settle it
 
-**Ten other tags** have both codas and pressure: 085a, 097a, 100a/b, 103a, 106a/b, 114b, 115b, 134a. They need no second tag and no shared clock. The same frozen forecast should gain from codas there, and there are more moments when only another whale calls. That last part decides whether a listener is involved.
+**Ten other tags were tried and could not tell** ([#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593)). The frozen forecast did not gain from codas there (p = .196), but a coda fell in only 6 of 48 rests, with 0.2 departures expected after one. So this result is still unrepeated.
+Needed are recordings with depth and many codas at the surface, among them many of another whale while the wearer is silent. That last part decides whether a listener is involved.
