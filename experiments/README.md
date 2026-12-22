@@ -15783,3 +15783,22 @@ minutes the base, gated and unconditional reductions give MAE 39.094,
 36.414 and 33.829 m. The independent implementation returns error
 sums multiplied by five of 22870, 21302 and 19790.
 
+## Unfamiliar openings in a second sample
+
+[T-676 plan](unseen-plan.md) · [Report](../theories/failed/unseen.md).
+Retrieve [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas).
+Set `$F` to `pacific_coda_data.csv` and `$D` to an output directory
+outside Git. Use a new output file. Both scripts check SHA-256.
+Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/unseen.py "$F" --details "$D/unseen.tsv"
+python3 -IB experiments/unseen_check.py "$F" "$D/unseen.tsv"
+```
+
+Expect 66 training dates, 43 test dates, mean absolute errors
+.119256, .102057 and .100020 for raw, calibrated and entropy.
+Excluding GAL gives 11 and 30 dates and errors .111250, .096365
+and .098735. The check verifies 7,300 draw records across both
+panels, which reuse the same samples on common dates.
+

@@ -823,3 +823,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#675](https://github.com/DenisSergeevitch/whales2human/pull/675). No discovery changed. [Reducing every forecast](theories/failed/upper-smooth.md) outperformed waiting for both marks on one Gulf trio.*
 
+*Reviewed 2026-12-21 in [#676](https://github.com/DenisSergeevitch/whales2human/pull/676). No discovery changed. The [unfamiliar openings](theories/failed/unseen.md) test missed its gain threshold and reversed after a site exclusion. Inventory coverage gives no new evidence on the listener or ending stages.*
+
