@@ -2427,4 +2427,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
-*Reviewed 2026-12-22 in branch `claude/adeon-dive-starts`, PR pending. No discovery changed. [Following into a dive](theories/failed/dive-follow.md) finds that a sperm whale's dive start is not followed by another's within two minutes more often than chance, in 36 held-out pairs. The progress bar is unchanged.*
+*Reviewed 2026-12-22 on [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). No discovery changed. [Following into a dive](theories/failed/dive-follow.md) finds that a sperm whale's dive start is not followed by another's within two minutes more often than chance, in 36 held-out pairs. The progress bar is unchanged.*

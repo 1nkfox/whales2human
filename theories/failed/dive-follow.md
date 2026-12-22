@@ -1,4 +1,4 @@
-# [NEW] When one whale goes down or falls silent, do others follow within two minutes?
+# T-1523 · When one whale goes down or falls silent, do others follow within two minutes?
 
 **No sign of it.** In 36 cases two sperm whales began a dive during the same recording. Fourteen of these pairs were less than two minutes apart, and chance gives 14.0.
 If one dive start in five set off another whale's, this test would have shown it 92 times out of 100.
