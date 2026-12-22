@@ -33084,6 +33084,18 @@ both give reversed grid (0 or 1), A cue row, B and C boundary rows
 straight projection, base, update and gain. The checker gives base
 and update. No manual decisions. Keep cases local.
 
+## T-1636 Near or short
+
+[Three outcomes on the T-629 approaches](../theories/failed/layer-landing.md) ·
+[Plan](landing/plan.md) · [Inputs and commands](landing/README.md).
+With the same external directory as below, plus SciPy, run
+`python -I experiments/landing/run.py "$D"`. Expect 7/110 vs 6/131 near
+endpoints and .874748 to .897281 bits per approach on four pairs.
+The [path audit](landing/README.md#path-audit) checks nine observed returns
+and shows how unsampled movements could reverse the visit score.
+The [last-depth check](landing/README.md#last-depth-at-issue) uses only a
+depth already recorded when the forecast was made.
+
 ## Passing an earlier depth
 
 [T-629](../theories/failed/layer-pass.md) · [Plan and SHA-256 pins](layer-pass-plan.md).
