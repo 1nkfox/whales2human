@@ -398,6 +398,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #277](https://github.com/DenisSergeevitch/whales2human/pull/277). No discovery changed. The [older tempo test](theories/failed/background-tempo.md) concerns prediction over prior wearer behavior. W03 concerns entry order.*
 
+*Reviewed 2026-12-22 in [#1250](https://github.com/DenisSergeevitch/whales2human/pull/1250). No discovery changed. [Excluding overlaps](experiments/tempo-controls.md) makes the development test in #269 inconclusive. The forecast starts at reply onset on reused dates. It leaves W03's entry order and the listener stage unchanged.*
+
 *Reviewed 2026-12-20 in [#12](https://github.com/DenisSergeevitch/whales2human/pull/12), revised 2026-12-21. No discovery changed. The [heard-coda mirror test](theories/current/heard-coda.md) passed its frozen rule narrowly (Δ +0.0140, date sign-flip 6/128). It still passes after [removing disputed wearer credits](theories/current/heard-coda.md#review-correction) (+0.0147, 6/128). One coda carries the result (+0.0027 without it), and with the same click count throughout the heard coda adds nothing, so it stays an inconclusive open track. No progress-bar check is passed.*
 *Reviewed 2026-12-20 in [PR #31](https://github.com/DenisSergeevitch/whales2human/pull/31). No discovery changed. Adding five-click tempo increased the error of the [recipient roll forecast](theories/failed/recipient-roll.md) on average across five dates. All eight paired openings were slow.*
 
@@ -1707,7 +1709,13 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#838](https://github.com/DenisSergeevitch/whales2human/pull/838). No discovery changed. [Three spectral forecasts](theories/current/spectral-forecast.md) failed to clear every guard. These are receiver measurements without listener evidence.*
 *Reviewed 2026-12-21 in [#918](https://github.com/DenisSergeevitch/whales2human/pull/918). No discovery changed. [W02 measurement check](discoveries/dive-measurement.md) kept all five disagreements under the tested pressure shifts. Two second views also preserve the March 31 classes. [Two exchanges](discoveries/dive-overlap.md) can produce a tie. Pulse intervals favor the original grouping. No verified target audio or new encounter. The progress bar stays put.*
 *Reviewed 2026-12-21 in [#967](https://github.com/DenisSergeevitch/whales2human/pull/967). No discovery changed. [Gap distributions](theories/failed/gap-domains.md) did not transfer reliably to either May recording date.*
+
+2026-12-22 · @weals-theater · [#1252](https://github.com/DenisSergeevitch/whales2human/pull/1252). No discovery changed. [T-1252](theories/failed/coda-1252.md) Observation policy only. Provisional alerts cannot establish that B received a particular sound.
+
 *Reviewed 2026-12-21 in [#971](https://github.com/DenisSergeevitch/whales2human/pull/971). No discovery changed. [T-971 · Timing given the previous noise class](theories/failed/noise-carry.md) keeps #591 as a reproducible failure and tests prior label information separately. No response to noise established.*
+
+2026-12-22 · @weals-theater · [#1251](https://github.com/DenisSergeevitch/whales2human/pull/1251). No discovery changed. [T-1251](theories/current/coda-1251.md) A first-day difference predicts relative ordering on nine of eleven selected pairs. The only later check comes from an old pair. The two later file views overlap.
+
 *Reviewed 2026-12-21 in [#972](https://github.com/DenisSergeevitch/whales2human/pull/972). No discovery changed. [Waveform timing](theories/current/sound-grid.md) shows sensitivity to 1 ms rounding within annotated calls. Direct arrivals, endings and listeners remain unresolved.*
 
 2026-12-22 · @weals-theater · [#1237](https://github.com/DenisSergeevitch/whales2human/pull/1237). No discovery changed. [T-1237](theories/current/coda-1237.md) The owner identified an infeasible one-point target. The initial scores are retained. Only selection feasibility is established, with the hypothesis still open.
@@ -1957,5 +1965,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
 *Reviewed 2026-12-20 in [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321). No discovery changed. The [glider example](theories/current/glider.md) had one projected collision and no independent source identities. Moving one centre a pixel changed the outcome.*
+2026-12-22 · [#1248](https://github.com/DenisSergeevitch/whales2human/pull/1248) · No discovery changed. [T-1248 Two minutes after one buzz](theories/failed/same-buzz.md) increased error on three deployments separate from #1241. The later-peak contrast reversed in a small separated-window check. No verified listener response or progress change.
+
+*Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
 *Reviewed 2026-12-20 in [#44](https://github.com/DenisSergeevitch/whales2human/pull/44). No discovery changed. In the [Watkins benchmark](discoveries/watkins-pace.md), the constant training median gave the lowest error at 33.58 ms. The timing rule gained 5.62 ms over last-gap persistence, short of the planned threshold. Both fitted rules failed on the [Balearic subset](discoveries/balearic-pace.md). Review found a copied block in that subset: 136 scored rows represent 126 distinct records, and dropping the second copy post hoc leaves both failures unchanged.*
