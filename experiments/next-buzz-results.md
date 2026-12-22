@@ -92,3 +92,75 @@ What they show:
    includes zero (9/12 tags). Why these tags differ is unknown.
 6. The cue's distribution is the same in both collections (median 54.4 vs
    54.3 Hz).
+
+## Post hoc after the blind review
+
+A reviewer subagent that saw only the branch, the PR text and the checklist
+raised twelve points. The output above is unchanged. These checks were
+added afterwards. `python3 -I experiments/next_buzz_review.py DIR` printed
+(eligibility blocks omitted, identical to above):
+
+```
+REVIEW CHECKS (post hoc)
+  R1. all-DSWP coefficient of rate: -0.100490 per SD
+  R1. all-DSWP coefficient of peak: -0.100489 per SD
+  R1. corr(rate, peak) DSWP 0.944
+  R2. waits <= 120 s only: tags 9, n 130, MSLE R 0.520540, gain +0.052296 [+0.010125, +0.098343], positive 7/9
+  R2. waits <= 180 s only: tags 9, n 168, MSLE R 0.479824, gain +0.039500 [+0.008992, +0.079746], positive 8/9
+  R2. waits <= 300 s only: tags 9, n 198, MSLE R 0.529396, gain +0.041551 [+0.014805, +0.076259], positive 8/9
+  R2b. median rate before waits > 180 s 53.51 Hz (n 44), others 54.41 Hz
+  R3. CETI LOTO, target log start-to-start, rival + log duration: tags 9, n 212, MSLE R 0.530482, gain +0.050926 [+0.006602, +0.099435], positive 8/9
+  R4. rival + speed (avg_speed_3d_m_s on DSWP), duration, ramp: tags 9, n 212, MSLE R 0.639022, gain +0.052555 [+0.034982, +0.072365], positive 9/9
+  R4. rival + speed (pitch_adaptive_speed_3d_m_s on DSWP), duration, ramp: tags 9, n 212, MSLE R 0.592125, gain +0.037126 [+0.023382, +0.055524], positive 9/9
+  R5. post-buzz pause as share of the wait: median 0.033, 90th pct 0.100
+  R6. DSWP in-sample (all-DSWP fit): tags 20, n 3253, MSLE R 0.437175, gain +0.010263 [-0.000813, +0.025202], positive 12/20
+  R6. SD of rate DSWP 9.20, CETI 10.10; SD of log wait DSWP 0.693, CETI 0.730
+  R7. no movement: tags ['U002', 'U003', 'U007'], n 100, median rate 49.62 Hz, median wait 91.5 s, median order 10
+  R7. movement: tags ['U001', 'U004', 'U005', 'U008', 'U009', 'U010', 'U011', 'U012', 'U013'], n 212, median rate 54.29 Hz, median wait 91.0 s, median order 6
+```
+
+`python3 -I experiments/next_buzz_recount.py DIR review` repeats the
+verdict lines above and adds, from its own code:
+
+```
+REVIEW ADDITIONS (post hoc)
+  DSWP leave-one-whale-out, rate: gain +0.010155, positive 12/20
+  CETI tags without movement data, acoustic-only rival: n 100, gains {'U002': np.float64(0.0019), 'U003': np.float64(-0.0474), 'U007': np.float64(-0.0274)}, mean -0.024301
+```
+
+How each point was handled:
+
+- **Identical coefficients for rate and peak (R1).** They differ in the
+  sixth decimal place. The two cues correlate at 0.944, so this is a
+  coincidence of rounding, not a bug. The frozen model uses `rate`.
+- **Annotation coverage (R2).** A missed next buzz would inflate the wait.
+  Keeping only waits up to 120, 180 or 300 s keeps the gain (+0.052,
+  +0.040, +0.042, with bootstrap intervals above zero, 7–8 of 9 tags).
+  Rates before long waits are only 0.9 Hz lower. Coverage cannot be ruled
+  out completely without an audit of the audio.
+- **Outcome definition (R3).** Using the release's own start-to-start
+  column as the target, refitting on CETI leave-one-tag-out with log
+  duration in the rival, gives +0.051 (8/9).
+- **Speed columns (R4).** The earlier check trained on DSWP's
+  pitch-adaptive speed. With DSWP's constant-speed column the gain is
+  +0.053, 9/9.
+- **Pause wording (R5).** The pause is a median of 3.3% of the wait, so
+  removing it was bound to change little. The right reading is that
+  T-590's pause is too short to produce this gain, not that check 3 tested
+  the pause mechanism. The text is corrected.
+- **Development versus held-out size (R6).** On DSWP the effect is weak
+  and uneven: +0.010, 12/20 whales, with an interval that includes zero
+  even in sample. On CETI it is about four times larger. The spread of the
+  cue and the outcome is similar in both collections. We cannot explain the
+  difference, and a weak, uneven development effect is a reason for caution.
+- **Counterexample tags (R7).** U002, U003 and U007 have lower click rates
+  (median 49.6 Hz) and later buzzes in the dive (median order 10). Two of
+  the three lose. Why they lack movement data is not in the release.
+- **The "9 of 9" headline.** Twelve tags have a scored next buzz. The text
+  now says 9 of the 9 tags with movement data.
+- **Exclusion label.** The step labelled "no next listed buzz" would also
+  hold non-positive waits. None exist (the shortest wait is 5.38 s in DSWP,
+  4.80 s in CETI), so the counts are right. The frozen code is left as is.
+- **Recount scope.** The recount now also recomputes the development
+  selection gain for `rate` and the counterexample tags from its own code.
+  It does not redo the other four candidates or the post hoc checks.

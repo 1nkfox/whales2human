@@ -33272,6 +33272,8 @@ python3 -I experiments/next_buzz.py "$D" dev           # DSWP leave-one-whale-ou
 python3 -I experiments/next_buzz.py "$D" test          # frozen verdict on CETI 2024
 python3 -I experiments/next_buzz.py "$D" posthoc       # post hoc attempts to break it
 python3 -I experiments/next_buzz_recount.py "$D"       # separately written recount
+python3 -I experiments/next_buzz_review.py "$D"        # post hoc checks after the blind review
+python3 -I experiments/next_buzz_recount.py "$D" review  # recount plus dev selection and counterexample tags
 ```
 Expect DSWP 3,253 scored buzz ends on 20 whales; dev selects `rate` (+0.010155, 12/20). CETI: 212 buzz ends on 9 tags, MSLE 0.600472 → 0.561932, gain +0.038540, tag bootstrap +0.020901 to +0.063400, 9/9 tags, permutation p 0.0010, `VERDICT: held`. The recount prints the same gain and per-tag values. Post hoc, the three tags without movement data lose under an acoustic-only rival (−0.024301, 1/3).
 

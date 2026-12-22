@@ -162,6 +162,64 @@ def main():
     print(f"gain {obs:+.6f}, bootstrap 2.5% {lo:+.6f}, positive {(gains > 0).sum()}/{len(gains)}, perm p {p:.4f}")
     print("recount verdict:", "held" if (obs > 0 and lo > 0 and share >= 0.6 and p < 0.05)
           else ("weakened" if obs > 0 else "failed"))
+    if len(sys.argv) > 2 and sys.argv[2] == "review":
+        review(d, dev, med)
+
+
+def review(d, dev, med):
+    """Added post hoc after the blind review: development selection margin and the counterexample tags."""
+    print("REVIEW ADDITIONS (post hoc)")
+    gains = {}
+    for w in sorted({r["unit"] for r in dev}):
+        tr = [r for r in dev if r["unit"] != w]
+        te = [r for r in dev if r["unit"] == w]
+        m = float(np.median([math.log(r["prev"]) for r in tr if r["prev"] is not None]))
+        a = apply(train(tr, m, False), design(te, m, False))
+        c = apply(train(tr, m, True), design(te, m, True))
+        gains.update(tag_gain(te, a, c))
+    g = np.array(list(gains.values()))
+    print(f"  DSWP leave-one-whale-out, rate: gain {g.mean():+.6f}, positive {(g > 0).sum()}/{len(g)}")
+    # the three CETI tags without movement data, acoustic-only rival (order, elapsed, previous wait, first)
+    allc = []
+    for r in rows(d / "buzz_features.csv"):
+        allc.append(r)
+    nomove = {r["unit_id"] for r in allc if num(r["depth_mean_m"]) is None}
+    for r in allc:  # give rows without movement placeholder kinematics, then drop those columns below
+        for k in ("depth_mean_m", "pre_buzz_vertical_speed_mps", "vertical_speed_mps"):
+            if num(r[k]) is None:
+                r[k] = "0"
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "all.csv"
+        with open(p, "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=list(allc[0].keys()))
+            wr.writeheader()
+            wr.writerows(allc)
+        recs = ceti_rows(p)
+    keep = [0, 4, 5, 6]  # log order, log elapsed, previous wait, first
+    Xd = design(dev, med, True)[:, keep + [7]]
+    y = np.array([r["y"] for r in dev])
+    cnt = {}
+    for r in dev:
+        cnt[r["unit"]] = cnt.get(r["unit"], 0) + 1
+    w = np.array([1.0 / (len(cnt) * cnt[r["unit"]]) for r in dev])
+
+    def ridge(X):
+        mu, sd = X.mean(0), X.std(0)
+        Z = np.hstack([np.ones((len(X), 1)), (X - mu) / sd])
+        A = (Z * w[:, None]).T @ Z + 0.01 * np.diag([0] + [1] * (Z.shape[1] - 1))
+        return mu, sd, np.linalg.solve(A, (Z * w[:, None]).T @ y)
+    mA, mC = ridge(Xd[:, :4]), ridge(Xd)
+    sub = [r for r in recs if r["unit"] in nomove]
+    Xt = design(sub, med, True)[:, keep + [7]]
+    gg = tag_gain(sub, apply(mA, Xt[:, :4]), apply(mC, Xt))
+    print(f"  CETI tags without movement data, acoustic-only rival: n {len(sub)}, gains "
+          f"{ {u: round(v, 4) for u, v in sorted(gg.items())} }, mean {np.mean(list(gg.values())):+.6f}")
+
+
+def ceti_rows(path):
+    DIGEST[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return ceti(path)
 
 
 if __name__ == "__main__":
