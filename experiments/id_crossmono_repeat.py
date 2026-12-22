@@ -24,7 +24,7 @@ def votes(q, peaks):
     return count
 
 
-def search(queries, pools):
+def search(queries, pools, verify=None, strongest=None):
     x, y = [votes(q, p) for q, p in zip(queries, pools)]
     scores = x+y
     candidates = np.flatnonzero(scores == scores.max())
@@ -39,15 +39,28 @@ def search(queries, pools):
             return empty
         choices = grid[hits[grid] == best]
         idx = choices[np.argmin(abs(choices-center))]
-    picks = []
+    picks, delays = [], []
     for mark in queries[1] + L[idx]/1000:
         diff = abs(pools[1]-mark)
         if diff.min() <= .0025+EPS:
             picks.append(pools[1][np.flatnonzero(diff <= diff.min()+EPS)[0]])
-    return np.unique(picks)
+            delays.append(picks[-1] - (mark - L[idx]/1000))
+    picks, selected = np.unique(picks, return_index=True)
+    if verify is None:
+        return picks
+    delays = np.array(delays)[selected]
+    if len(picks) < 4:
+        return empty
+    ok = np.ones(len(picks), bool)
+    if verify in ('median', 'both'):
+        ok &= np.array([abs(v - np.median(np.delete(delays, i))) <= .001+EPS
+                        for i, v in enumerate(delays)])
+    if verify in ('energy', 'both'):
+        ok &= np.isin(picks, strongest)
+    return picks[ok] if ok.sum() >= 4 else empty
 
 
-def collect(src, study, tracks, folder, sparse):
+def collect(src, study, tracks, folder, sparse, verify=None):
     with (study/'id-relink.csv').open() as f:
         selected = [r for r in csv.DictReader(f) if r['state']=='intact']
     with (src/'id-twoarrays.csv').open() as f:
@@ -61,6 +74,8 @@ def collect(src, study, tracks, folder, sparse):
             offset = int(record['offset'])-51
             with np.load(folder/(stamp+'.npz')) as file:
                 stream = file['sparse' if sparse else 'ch2']-offset
+                strongest = file['sparse']-offset
+            top = [raw.cut(strongest, i, 9.01, 19) for i in range(9)]
             pools = [(raw.cut(stream, i, 0, 10), raw.cut(stream, i, 9.01, 19)) for i in range(9)]
             with np.load(tracks/(Path(record['second']).stem+'.npz')) as file:
                 y, b = file['times']-offset, file['labels']
@@ -71,8 +86,8 @@ def collect(src, study, tracks, folder, sparse):
                 rev = [v[0]+v[-1]-v[::-1] for v in q]
                 target = raw.cut(y[b==kb], j, 9.01, 19)
                 others = raw.cut(y[b!=kb], j, 9.01, 19)
-                counts = [raw.evaluate(search(train, pools[j]), target, others) for train in (q, rev)]
-                shifted = sum(bool(len(search(q, p))) for i,p in enumerate(pools) if i != j)
+                counts = [raw.evaluate(search(train, pools[j], verify, top[j]), target, others) for train in (q, rev)]
+                shifted = sum(bool(len(search(q, p, verify, top[i]))) for i,p in enumerate(pools) if i != j)
                 yield r, np.array(counts), shifted
 
 
@@ -83,9 +98,11 @@ def summary(tag, rows):
 
 if __name__ == '__main__':
     print('sample queries issued picks correct other target recovered reverseHits shifted trials')
-    for sparse in (False, True):
-        rows = list(collect(*map(Path, sys.argv[1:]), sparse))
-        print('sparse', sparse)
+    verify_mode = '--verify' in sys.argv
+    settings = [(False, v) for v in ('median','energy','both')] if verify_mode else [(False,None),(True,None)]
+    for sparse, verify in settings:
+        rows = list(collect(*map(Path, sys.argv[1:5]), sparse, verify))
+        print('check', verify) if verify_mode else print('sparse', sparse)
         for sample in ['transfer','screen']:
             group = [r for r in rows if r[0]['sample']==sample]
             summary(sample, group)

@@ -80,3 +80,21 @@ intersection. Primary is the median rule alone. Use the same precision,
 recovery, reversal, omission and shift goals and report the change in
 correct picks, unseen screen subset and unique pairs. The screen set
 has already been scored by previous rules. It is not a new holdout.
+
+## Audit unmatched picks without rescoring
+
+The median rule left 40 of 317 picks unmatched to any inferred
+SW track within 1 ms. Keep them all as errors. Ask whether they show
+four-channel evidence compatible with the earlier partner direction.
+Run the #1060 waveform, envelope, lag consistency, closure and
+unit-vector tests centered directly at the selected channel 2
+peak, omitting the channel 1 trigger and SNR cuts. Use the #1600
+AMAR705 length 0.4931 m. For the direction reference, take the
+normalized mean unit vector over valid partner marks from the
+earlier [0,10) block on 705. Require >=3 earlier marks, average
+vector norm >=0.95 and angular separation <=6.5 degrees to accept
+compatibility. Report failures at each stage and agreement with
+other early tracks. Compare the 277 confirmed picks, the 40 misses
+and a 50 ms delayed control per pick. Also count misses within 5 ms
+of the partner. These labels and tests share channels and model
+assumptions. They cannot establish true positive status.
