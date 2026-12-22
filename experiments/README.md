@@ -41352,3 +41352,17 @@ P="$D/env/bin/python"; E=experiments/come-closer
 
 Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
 
+## Matched-rate test
+
+[A partner's call did not make the listener swim more](../theories/failed/partner-strokes.md) uses the inputs of the [positive control](#positive-control) and the [partner-stroke test](#partner-call-and-fluke-strokes). It imports `partner_fluke.py` and `positive_control.py` from this folder.
+
+```sh
+.venv/bin/python -I experiments/matched_rate.py "$D/S23/spermwhale_sonar_state_series.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expected output:
+
+- **Stage 1:** 13 exposures, D 15.22, p 0.0006; controls p 0.49; *PASS*; calibration 0.600 at n = 5 and 1.000 at n = 10.
+- **Stage 2:** 32 partner calls, X −0.669, p 0.70; third-whale 9 calls, X +2.087, p 0.004; *FAIL (design powered at this n in Stage 1)*.
+
+A second implementation written only from the [plan](matched-rate-plan.md) gave the same counts and verdicts. Its p values differ by under 0.02 because it uses a separate random stream.
