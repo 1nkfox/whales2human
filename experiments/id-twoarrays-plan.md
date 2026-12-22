@@ -80,3 +80,19 @@ all nine shifts, with no change to criteria. Test only the 14 other
 pairs. Include the guarded analysis and the specificity diagnostics.
 These recordings share dates and the original nominal-time test
 has already been seen. The earlier failed test stays primary.
+
+## Automatic-only dates
+
+No fresh BLE overlap dates remain with analyst-confirmed sperm whale
+hours. Use the first and last eligible pair on each of six other dates
+to bound computation and weight dates equally in recording time. We
+saw metadata only. Require nominal overlap >=150 s fully within both
+hours, neither hour nor pair starting on a prior date, AutomatedSpermWhale
+positive and ValidatedSpermWhale zero on both. Exclude validated minke,
+seismic, sonar, automated minke, and either automated or validated
+dolphin clicks or whistles. 58 eligible pairs. Use the original calibrated
+arm lengths 0.4904 and 0.4931 m without refitting. Score all 12 selected
+pairs at -51 s and nominal timing with original and guarded windows
+and controls. No file removal or wider lag search. Apply the same
+support rule and thresholds as before. This is a diagnostic of
+automatic tracks on unconfirmed hours. It cannot validate species.
