@@ -289,3 +289,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#231](https://github.com/DenisSergeevitch/whales2human/pull/231). No discovery changed. [Timing within a completed gap](theories/failed/within-gap-phase.md) missed the 1 ms target and lost to repeating the last gap.*
 
 *Reviewed 2026-12-20 in [#238](https://github.com/DenisSergeevitch/whales2human/pull/238). No discovery changed. The [young recipient test](theories/failed/young-depth.md) lost to continuing each whale’s own speed. The [caller result](discoveries/dive.md) stands.*
+
+*Reviewed 2026-12-20 in [#248](https://github.com/DenisSergeevitch/whales2human/pull/248). No discovery changed. [Pooled roles and local numbers](theories/failed/hidden-turns.md) give opposite forecast rankings on disjoint pairs. Neither identifies individual callers independently.*

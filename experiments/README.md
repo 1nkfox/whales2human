@@ -5343,3 +5343,37 @@ O="$D/phase-out"
 Expect 360 matching decisions with 185 scores. Development MAE at equal date weights is 31.178 ms using the previous two gaps, 31.067 after the adjustment and 30.928 by repeating the last gap. The extra constant subtraction comparison is post hoc. The test script also constructs boundary and clock-error examples without data.
 
 Each headerless TSV row gives excerpt, B row and click, A row and click (all one-based with header row 1), P, G, offset from the start of G to the click of A, next interval (times in ns), phase sign, synthetic sign, alternate sign, clean flag, rotated sign and first-use flag. NA denotes an unavailable value. The exclusions file lists failed positions and series without a match. Ten excluded worksheets are named separately in the summary.
+
+## Hidden turns
+
+[T-248 evidence](../theories/failed/hidden-turns.md) · [plan](hidden-turns-plan.md) ·
+[follow-up plan](hidden-turns-checks.md) · [bounds](hidden_turns.py) ·
+[selection checks](hidden_turn_checks.py)
+
+Use only the Dominica files for [T-117](#azores-turns). Put the
+[S01 dialogues](#start-with-one-file) and all 27 [S04 workbooks](#other-recordings)
+under external D with the paths in [inputs.sha256](inputs.sha256).
+The May files require manual retrieval. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV at the root of D. The [T-117 reader](azores_turn.py) checks the
+hashes. No Azores files, audio or manual labeling required.
+
+From the repository root with Python 3.12.16 run
+
+```sh
+D="$HOME/whales2human-inputs"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/turn-check"
+"$D/turn-check/bin/python" -m pip install numpy==2.3.5 xlrd==2.0.1
+"$D/turn-check/bin/python" -I experiments/hidden_turns.py "$D" --details
+"$D/turn-check/bin/python" -I experiments/hidden_turn_checks.py "$D"
+```
+
+Expect 1,582 pairs, 739 pooled repeats and gain −0.01837664 to
++0.04870079. Best placements need 51 changes for a positive gain.
+Details give unblocked marks by recording and row (header 1).
+Each witness column assigns a local track, with zero reserved for
+the wearer. A dash means unavailable. For scored anchors p and q
+are switch probabilities and local_hidden indicates a change of
+S01 number inside an A→A pair. The second command gives 894
+disjoint S01 pairs, local gains +0.000877 to +0.016668, and four
+number exchanges for a sign change on the full S01 set.
