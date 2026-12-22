@@ -24576,8 +24576,10 @@ F [0.0096, 0.1148]. Dropping 2015-03-02 (843 of 1,706 cases) gives R_all
 2.078083, R_scr 2.047493 and F 0.049258. The run ends
 `Verdict: annotation does not explain`, followed by seven sensitivity
 lines and three post hoc lines: 8 lagged copies, screened minus lagged
-1.718742 (F 0.052931), and single coincidences 62/313 = 0.198 vs
-15/492 = 0.030. A fourth post hoc block (added after review of #457)
+1.718742 (F 0.052931), and single coincidences 62/313 = 0.198, followed
+by the shifted rate for three populations: all cases 15/492 = 0.030,
+inside cases 1/87 = 0.011 and coinciding cases 1/18 = 0.056 (the earlier
+version printed only the first, as `15/492 = 0.030`). A fourth post hoc block (added after review of #457)
 prints the local time scale for the screened cases, O 304 against local
 expectations 271.205, 235.835, 170.194 and 163.618 for w = 0.5, 1, 2 and
 4 s (dates with O > E 11, 11, 13 and 13 of 14), and for the 1-click

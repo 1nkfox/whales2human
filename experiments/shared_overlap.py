@@ -640,7 +640,9 @@ def lagged_copies(rows, cases, maxlag=Fraction(5, 100), tol=Fraction(1, 1000), k
 def chance_single(rows, cases, shifts=(-3, -2, 2, 3)):
     """Post hoc: share of cases inside wearer codas with >= 1 click within 1 ms of a
     wearer click, observed and after shifting the case's clicks by +-2 s and +-3 s
-    (counted only when the shifted onset is still inside some wearer coda)."""
+    (counted only when the shifted onset is still inside some wearer coda).
+    The shifted rate is returned for three populations: all retained cases, only
+    the cases inside wearer codas, and only the inside cases that coincide."""
     by_tag = defaultdict(list)
     for r in rows:
         if r["focal"] == 1 and r["complete"]:
@@ -654,14 +656,20 @@ def chance_single(rows, cases, shifts=(-3, -2, 2, 3)):
             return None
         allc = sorted(x for a in by_tag[tag] for x in a["clicks"])
         return near_count(clicks, allc, tol) >= 1
-    obs = [hit(c["tag"], line[c["line"]]["clicks"]) for c in cases if c["inside"]]
-    sh = []
-    for c in cases:
-        for d in shifts:
-            h = hit(c["tag"], [x + d for x in line[c["line"]]["clicks"]])
-            if h is not None:
-                sh.append(h)
-    return sum(obs), len(obs), sum(sh), len(sh)
+    ins = [c for c in cases if c["inside"]]
+    obs = [hit(c["tag"], line[c["line"]]["clicks"]) for c in ins]
+    coin = [c for c, h in zip(ins, obs) if h]
+
+    def shifted(sub):
+        sh = []
+        for c in sub:
+            for d in shifts:
+                h = hit(c["tag"], [x + d for x in line[c["line"]]["clicks"]])
+                if h is not None:
+                    sh.append(h)
+        return sum(sh), len(sh)
+    return sum(obs), len(obs), dict(all=shifted(cases), inside=shifted(ins),
+                                    coinciding=shifted(coin)), {c["line"] for c in coin}
 
 
 LOCAL_W = (Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4))
@@ -718,10 +726,12 @@ def posthoc(rows, flagged):
           f"{len(extra)} not already screened, {sum(c['inside'] for c in extra)} inside wearer codas")
     print(f"  Screened minus lagged copies: O/E {o}/{float(e):.3f} = {float(o / e):.6f}, "
           f"F {float((da - (o - e)) / da):.6f}")
-    a, n, b, m = chance_single(rows, cs)
+    a, n, shp, coin = chance_single(rows, cs)
     print(f"  Single-click coincidence (>= 1 click within 1 ms of a wearer click): observed "
           f"{a}/{n} = {a / n:.3f} of cases inside wearer codas; shifted by +-2 s or +-3 s and "
-          f"still inside a wearer coda {b}/{m} = {b / m:.3f}")
+          f"still inside a wearer coda:")
+    for k, (b, m) in shp.items():
+        print(f"    shifting {k:10s} cases: {b}/{m} = {b / m:.3f}")
     print("  Local time scale (review of #457; a description, not a null): onset moved within "
           "0.25 s to w s on either side, clipped to the cluster, no wrap, blocked time removed")
     scr = [c for c in cs if screened(c)]

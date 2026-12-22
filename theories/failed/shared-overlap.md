@@ -106,11 +106,23 @@ share clicks with a wearer row and none is an echo-like copy.
   such cases. 2 were not already screened, and 1 of them lies inside a wearer coda. Removing them too
   leaves O/E 303/176.29 = 1.719 and F = 0.053.
 - **Single coinciding clicks.** 62 of the 313 onsets inside wearer codas (19.8%) have at least one
-  click within 1 ms of a wearer click. When the same rows are shifted by ±2 s or ±3 s and still land
-  inside a wearer coda, the rate is 15/492 = 3.0%. So single shared clicks are about 6.5 times more
-  common than chance placement gives. This is consistent with one detected click being assigned to
+  click within 1 ms of a wearer click. The comparison shifts a row's clicks by ±2 s and ±3 s and counts
+  only shifts whose onset still lands inside a wearer coda. Its rate depends on which rows are shifted
+  (corrected after review of #457):
+
+  | Rows shifted | Shifts still inside a wearer coda | With a coinciding click |
+  | --- | ---: | ---: |
+  | All 1,706 retained cases (the published comparison) | 492 | 15 (3.0%) |
+  | Only the 313 cases inside wearer codas | 87 | 1 (1.1%) |
+  | Only the 62 inside cases that coincide | 18 | 1 (5.6%) |
+
+  In every population the observed 19.8% is well above the shifted rate, by roughly 3.5 to 18 times.
+  The shifted counts hold only 1 to 15 hits, so no single multiple is reliable. This is consistent with one detected click being assigned to
   both overlapping trains, but it does not identify the cause. Even if all these rows are removed (the 1-click sensitivity), the excess
-  stays at 1.56× and F = 0.33 < 0.5.
+  stays at 1.56× and F = 0.33 < 0.5. *Earlier version:* "When the same rows are shifted by ±2 s or ±3 s
+  and still land inside a wearer coda, the rate is 15/492 = 3.0%. So single shared clicks are about 6.5
+  times more common than chance placement gives." The 15/492 came from shifting all 1,706 cases, not
+  the same 313 rows.
 - **Local time scale** (post hoc, added after review of #457; suggested by
   [@vezmenov](https://github.com/vezmenov), recomputed here with our own code in the scorer and checker).
   For each screened onset u, the onset is moved anywhere within [u − w, u − 0.25 s] ∪ [u + 0.25 s, u + w],
@@ -145,7 +157,8 @@ share clicks with a wearer row and none is an echo-like copy.
   lower the ratio somewhat (1.66, 1.60) but do not remove it.
 - Missing annotation is not silence. E is computed only over annotated cluster spans, and an empty
   stretch of a cluster is not treated as a quiet one.
-- Single coinciding clicks are much more common than chance. Click-level cues built from overlapping
+- Single coinciding clicks are more common among inside onsets than among shifted rows (19.8% vs
+  1.1–5.6%, depending on which rows are shifted). Click-level cues built from overlapping
   rows, as in [#451](https://github.com/DenisSergeevitch/whales2human/pull/451) and
   [#435](https://github.com/DenisSergeevitch/whales2human/pull/435), should screen them.
 - These are the same DSWP recordings that [#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
