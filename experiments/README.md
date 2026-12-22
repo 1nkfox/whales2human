@@ -27725,3 +27725,22 @@ checks and the clock and coverage sensitivities.
 
 [Count measurable returns and check the design limit](tempo-support.md) with CPython 3.13. The upper bound and the example at 82 run without recordings.
 
+
+## T-1156 Early travel
+
+Use the [paired swing input commands](#paired-swing) to put the
+S19A table and eight S06 v2 tag files directly in an external
+directory D. The scripts verify SHA-256 using the #436 manifests
+and independently via pair-range.sha256. Tested with Python 3.14,
+numpy 2.5.5 and scipy 1.18.1. No manual scoring.
+
+```sh
+python3 -I experiments/early_travel.py "$D" "$D/cases.csv"
+python3 -I experiments/early_travel_check.py "$D" "$D/cases.csv"
+```
+
+Expect [13, 4, 45 and 29 forecasts](../theories/failed/early-travel.md).
+Earlier history, cue and half errors round to .010470, .009927
+and .009405. The checker should recover 20/210 April rotations.
+Keep cases.csv private. It contains all source locators, predictions
+and outcomes including misses.

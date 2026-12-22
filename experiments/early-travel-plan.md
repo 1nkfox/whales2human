@@ -50,8 +50,8 @@ Next obtain synchronized paired waveforms and calibrated pressure.
 ## After the primary score
 
 The earlier history gain (.000543) lost to predicting half and
-reversed without four 078 decisions. Only April beat all controls
-on its own. Challenge its .000015 gain with every circular rotation
+reversed without four 078 decisions. April beat the primary comparators as a separate panel.
+Correction to 786dede7f: March 19 also won on its own four cases. Challenge the April .000015 gain with every circular rotation
 within each direction, including identity. Check omissions of
 individual calls and groups separated by >120 s on B's clock
 within direction. Report travel totals and the ±11.23 s 091a
