@@ -1375,6 +1375,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1200](https://github.com/DenisSergeevitch/whales2human/pull/1200). No discovery changed. [T-1200](theories/failed/name-or-abstain.md) The 90% precision and 10% false naming thresholds failed.*
 
+*Reviewed 2026-12-22 in [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395). No discovery changed. [T-1395](theories/failed/id-waveform.md) No reliable gain for these features.*
+
 *Reviewed 2026-12-22 in [#1204](https://github.com/DenisSergeevitch/whales2human/pull/1204). No discovery changed. [T-1204](theories/failed/id-selective.md) Precision and forced rejection failed. Six natural absences are descriptive.*
 
 *Reviewed 2026-12-21 in [#1041](https://github.com/DenisSergeevitch/whales2human/pull/1041). No discovery changed. [T-1041](theories/failed/voice-stability.md) This tests forecasting categories, not the paired-start result.*
@@ -1382,6 +1384,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1201](https://github.com/DenisSergeevitch/whales2human/pull/1201). No discovery changed. [T-1201](theories/failed/id-verification.md) The robustness test failed.*
 
 *2026-12-22 · @Nafarion · [#1275](https://github.com/DenisSergeevitch/whales2human/pull/1275). No discovery changed. [Caller by type](theories/current/caller-by-type.md) favored 5R1 over 1+1+3, but matching historical age and unit erased the gain over guessing. Reused catalogue IDs cannot establish listener recognition.*
+
+*Reviewed 2026-12-22 in [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392). No discovery changed. [T-1392](theories/failed/id-veto.md) No matched improvement under any date omission.*
 
 *Reviewed 2026-12-21 in [#1043](https://github.com/DenisSergeevitch/whales2human/pull/1043). No discovery changed. [T-1043](theories/failed/sensor-bias.md) This tests spectral shape, a different measurement from the published pulse spacing.*
 
@@ -1796,6 +1800,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#727](https://github.com/DenisSergeevitch/whales2human/pull/727). No discovery changed. [T-727](theories/failed/full-train-window.md) bounds alignment on preselected links without testing a launch endpoint or recipient behavior. No stage check changes.*
 *Reviewed 2026-12-21 in [#745](https://github.com/DenisSergeevitch/whales2human/pull/745). No discovery changed. The [masked spectral label](theories/current/bridgesound.md) test uses both sides of a missing annotation. Order was inconclusive in Galápagos. In Dominica it lost to counting the outer labels, including on the 149 calls with unlike outer labels. Retire the order advantage on transfer. There is no evidence here of a recipient response or a real-time cue.*
 *Reviewed 2026-12-21 in [#756](https://github.com/DenisSergeevitch/whales2human/pull/756). No discovery changed. [T-756](theories/failed/hydrocue.md) · The acoustic width signal did not yield reliable movement forecasts. No progress change.*
+
+2026-12-22 · @weals-theater · [#1393](https://github.com/DenisSergeevitch/whales2human/pull/1393). No discovery changed. [T-1393](theories/failed/coda-1393.md) The start lists disagree on 145 recorded windows without establishing the right clock, a caller, an arrival or an action. T-1196 remains open.
+
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
 
 2026-12-22 · @weals-theater · [#1389](https://github.com/DenisSergeevitch/whales2human/pull/1389). No discovery changed. [T-1389](theories/current/coda-1389.md) Local duration rank in already used dialogue annotations lacks a supported May test. No identifiable listener or reaction established.
@@ -2032,6 +2039,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1396](https://github.com/DenisSergeevitch/whales2human/pull/1396). No discovery changed. [Adding a feeding buzz](theories/failed/speed-swing.md) raised forecast error for changes in vertical speed on three of four reused pairs. No listener check passed or was withdrawn.*
+
 *Reviewed 2026-12-22 for [#1299](https://github.com/DenisSergeevitch/whales2human/pull/1299). No discovery changed. [T03 paired reversal](theories/current/w01-both-ends.md) favored the recorded direction on 14 of 15 non-tied dates. A directional annotation rule remains possible on these reused S02 rows, so W01 and the progress checks stay unchanged.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1356](https://github.com/DenisSergeevitch/whales2human/pull/1356).* No discovery changed. [W01 immediate return](theories/failed/w01-immediate-return.md) lost to halfway return on all 28 scored dates in reused S02. The contrast conditions on a later mark in the same annotation. No evidence check moved.
@@ -2221,6 +2230,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1375](https://github.com/DenisSergeevitch/whales2human/pull/1375). No discovery changed. [Movement before an exchange](theories/current/pair-motion.md) has only seven possible switches on three reused dates and no clear earlier control for any switch. No test of the W03 arrival bound or verified listener response. No progress check changes.*
 
+*Reviewed 2026-12-22 in [#1369](https://github.com/DenisSergeevitch/whales2human/pull/1369). No discovery changed and the progress bar is unchanged. [A companion's last hunt](theories/failed/companion-depth.md): on 137 dives from ten reused dates a whale hunted slightly nearer to the depth where its companion had just been clicking (+0.27 m per m, p = .002), which passed the frozen rule. The companion's next hunt, not begun when the listener left, told more on the same 90 dives (+0.47 against −0.01), so the listener stage gains no check. On the other 47 dives, with no later hunt to compare, the latest hunt still gives +0.54 against +0.20 by chance (p = .003, found by @yesetsissenov in review). The pair shares a depth that drifts through the day.*
+
 *Reviewed 2026-12-22 in [#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315). No discovery changed. [Hidden beat](theories/current/hidden-beat.md) tests whether the codas after which tagged whales fall silent in 2014–2016 are really their own. Only 5 of 207 sit on the wearer's own beat, so scattered wrong labels are not the main reason for that silence. Mistakes in a row fit badly too, but that was added after scoring. The silence probably follows real codas of other whales. It does not show a reply, because the other whale could adjust as well.*
 
 *Reviewed 2026-12-22 in [#1383](https://github.com/DenisSergeevitch/whales2human/pull/1383). No discovery changed. The [previous-coda control](theories/failed/shape-risk.md) cleared the risk threshold without the new warning from A. The reused recordings do not establish a listener response.*
@@ -2235,6 +2246,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1367](https://github.com/DenisSergeevitch/whales2human/pull/1367). No discovery changed. [Shared sonar](theories/failed/received-run.md) worsened error across possible listeners. The source remains unresolved. Progress unchanged.*
 *Reviewed 2026-12-22 in [#1370](https://github.com/DenisSergeevitch/whales2human/pull/1370). No discovery changed. A test with a known maker, first made by @tutaf, narrows [Whose shared clicks?](theories/current/click-maker.md). With 1% of clicks lost the rule is right in 92% of names, and it gives a name to a third whale's clicks in 64% of cases. A name says which of the two tagged whales is likelier. No progress check moves.*
+*Reviewed 2026-12-22 in [#1398](https://github.com/DenisSergeevitch/whales2human/pull/1398). No discovery changed. [Stop or turn back](theories/failed/stop-or-turn-back.md) asked about two next moves other than a call and could score neither: the recordings hold 3 clear ends of a hunt where 30 were needed, and 1 dive that was broken off where 20 were needed. Once a whale starts down at hunting speed it goes, with or without another whale's coda. Slow starts often turn back, but there are only 22.*
 
 *Reviewed 2026-12-22 in [#1372](https://github.com/DenisSergeevitch/whales2human/pull/1372). No discovery changed. [Sonar clearance](theories/failed/sonar-clearance.md) helped against half speed but lost against continuing the whale’s speed on one pair with uncertain caller attribution. Progress unchanged.*
 *Reviewed 2026-12-22 in [#1376](https://github.com/DenisSergeevitch/whales2human/pull/1376). No discovery changed. [Does the last dive count more?](theories/current/dive-memory.md) finds on 43 single-tag dates that neighbouring dives of a whale are alike in depth and in the silence before them (p .0002 each), not clearly in length (p .052). Baselines that shuffle a whale's own dives are slightly too lenient: false links in 7 to 8% instead of 5% for these two. It is a method check on single whales, not a finding about communication. No progress check moves.*
@@ -2242,5 +2254,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1378](https://github.com/DenisSergeevitch/whales2human/pull/1378). No discovery changed. The [switch forecast](theories/failed/turns-motion.md) failed and [both qualifying windows](theories/current/turns-onset.md) share one descent. The [boundary comparison](theories/current/turns-boundaries.md) reuses the same recordings. No progress check changed.*
 *Reviewed 2026-12-22 in [#1387](https://github.com/DenisSergeevitch/whales2human/pull/1387). No discovery changed. [Back to the depth of a good hunt?](theories/failed/good-hunt.md) finds no return on 29 dates. More feeding buzzes did not bring the next hunt nearer in depth (-.18, one-sided p .997). The opposite sign is not stable. It concerns single whales, not communication. No progress check moves.*
 
+*Reviewed 2026-12-22 in [#1401](https://github.com/DenisSergeevitch/whales2human/pull/1401). No discovery changed and the progress bar is unchanged. [A shared hunting depth](theories/current/shared-layer.md) asks why whales of one reused date drift in depth together. Pairs taken as companions agree (+.36, p .015, or +.55 on the 14 in warm water), pairs apart do not show it (+.10, p .30), and the difference is not resolved, so the question stays open. After review by @yesetsissenov the page shows what is known about each companion pair. For two of the 15 nothing shows that they were near. It says nothing about calls. It adds a caution: whales in warm water hunt shallower through the record on 11 of 13 dates, so whales that never met can look linked in depth.*
+
+*Reviewed 2026-12-20 in [PR #200](https://github.com/DenisSergeevitch/whales2human/pull/200). No discovery changed. The [delayed reply profile](theories/failed/reply-window.md) increased timing error on all three later dates.
 *Reviewed 2026-12-22 in [#1373](https://github.com/DenisSergeevitch/whales2human/pull/1373). No discovery changed and the progress bar is unchanged. Added [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale) (formerly `ear-of-poseidon`, [S1373P](SOURCES.md#s1373p-openwhale-formerly-ear-of-poseidon), revision `600c3396f55544c37ed9d1f9698fcba6b881f411`) to `SOURCES.md` after directly recounting all six pinned Parquet tables (`pyarrow` + `shasum -a 256`), listing all 12 sites and date ranges, separating Orcasound CC BY-NC-SA 4.0 and Watkins terms from Apache 2.0, and documenting overlaps with `S470M` and `S07`.*
 
