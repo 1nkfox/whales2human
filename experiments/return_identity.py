@@ -74,11 +74,11 @@ def load(root):
     return tags, dates
 
 
-def events(tags, shift=0):
+def events(tags, selected=EARLY+LATER, shift=0):
     records = defaultdict(list)
     counts = Counter()
     out = []
-    for tag in EARLY+LATER:
+    for tag in selected:
         for c in tags[tag]:
             records[tag,c.rec].append(c)
     for seq in records.values():
@@ -198,7 +198,7 @@ def run(root):
         show('A='+str(ident),[e for e in rows if e.a.ident==ident])
     show('five',[e for e in rows if len(e.b.gaps)==4])
     for dt in (-S//10,S//10):
-        altered=events(tags,dt)[0]
+        altered=events(tags,shift=dt)[0]
         def keys(rr):return {(e.b.row,e.a.row) for e in rr}
         print('lost/new',len(keys(rows)-keys(altered)),len(keys(altered)-keys(rows)))
         show(str(dt),altered)
