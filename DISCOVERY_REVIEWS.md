@@ -382,6 +382,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360). No discovery changed. [Duration and shape](theories/failed/duration-shape.md) failed the planned robustness tests on reused recordings. The selected 8i exception lacks independent replication. No listener or progress check changes.*
 
+*2026-12-22 · @Nafarion · [#1571](https://github.com/DenisSergeevitch/whales2human/pull/1571). No discovery changed. [Length and voice](theories/failed/length-and-voice.md) failed the joint and timing comparisons. The broader prefix check does not retest W04 under matched conditions.*
+
 *Reviewed 2026-12-20 in [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361). No discovery changed. The [separate array check](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) still rejects the same assignment at all four assumed speeds. The correction concerns sediment attribution and conditional counts.*
 
 *Reviewed 2026-12-20 in [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157). No discovery changed. The [2005 clock check](theories/failed/shared-foraging.md#check-against-depth-without-matching-buzzes) preserves all 1,964 forecasts.*
