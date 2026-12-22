@@ -75,3 +75,8 @@ a coda within 2 min after the first departure, together against apart
 $ recount.py S06 retag.csv
 10 joint, 15 apart; a coda in the last minute in 0, by luck 1.48
 silent for the last 5 min in 10, a coda in the 2 min after the first departure in 9
+
+$ review.py S06 retag.csv
+together, 10 stays: a coda on either tag in the 2 min after the first departure 9; on a tag in the 2 min after its own departure 9 (first whale's tag 7, second whale's tag 8); on either tag in the 2 min after the second departure 9
+apart, 15 stays: a coda on either tag in the 2 min after the first departure 0; on a tag in the 2 min after its own departure 3 (first whale's tag 0, second whale's tag 3); on either tag in the 2 min after the second departure 3
+own departures, together against apart, codas dealt out again within each date: p 0.0461
