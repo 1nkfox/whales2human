@@ -23613,6 +23613,56 @@ then a year in any role without replacing donors. Pair bounds use column
 1 for latest and 3 for pooled (zero-based). Four additional panels use
 the clean flag, a restricted unit list, then each area. No manual coding.
 
+## Third-click disagreement
+
+[T-851 plan](tick-lock-plan.md) · [Report](../theories/failed/tick-lock.md)
+· [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+· [S02](../SOURCES.md#s02-pacific-codas).
+
+Set M to the [Mediterranean analysis CSV](https://osf.io/download/hvj6k/)
+and P to [Pacific v2](https://osf.io/download/9hwmj/?version=2).
+Set D to an existing private output directory. Keep the per-cell
+file private and use a new filename. Python 3.10+ with the standard
+library suffices. The scripts check SHA-256. No manual matching.
+
+```sh
+python3 -IB experiments/tick_lock.py "$M" "$P" --details "$D/cells.tsv"
+python3 -IB experiments/tick_lock_check.py "$M" "$P" "$D/cells.tsv"
+```
+
+Expect 497 and 379 typed cells. Third minus second disagreement
+is 12.681 and 28.848 ms respectively. The program prints gains
+in the opposite direction and each year's scores. After the counts,
+output columns give second, standalone second interval, third,
+fourth and permuted third in ms. The checker verifies 1,356 cells
+including the versions ignoring type and reports an extra analysis
+with exact duplicate interval triples removed.
+
+The [coverage check](tick-lock-coverage.md) prints four counts per
+archive. They give untyped calls and affected wildcard groups, then
+the same two counts after the two-call minimum. Expect 0 0 0 0 in
+each archive. A synthetic test in each file format checks that a
+group with two labeled and three unlabeled calls keeps five without
+type, two within type. A separate untyped singleton is excluded.
+
+## Spacing two reference dates
+
+[T-854 results](../theories/current/week-apart.md). Put [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) and [S782M analyzed codas](../SOURCES.md#s782m-mediterranean-dialects) saved as hvj6k outside the checkout. Set D to their directory.
+
+```sh
+python3 -I experiments/week_apart.py "$D/DominicaCodas.csv" "$D/hvj6k"
+```
+
+The changed rows show unit, target, ordinary older date, latest, replacement, target count, then coverage and overlap percentages. Expect 23 changed Dominica week dates (+7.30 points), 27 fortnight dates (−4.78) and three Hellenic changes (−4.51 for either). No manual assignments.
+
+## Two Hellenic recordings
+
+[T-855](../theories/current/hellenic-files.md) · Put [S782M analyzed codas](../SOURCES.md#s782m-mediterranean-dialects) outside the checkout as hvj6k. Set D to that directory and run `python3 -I experiments/hellenic_files.py "$D/hvj6k"`. Expect 543 targets on ten matched dates, 40.29% vs 37.44%. Python 3.12, standard library, seed 845848.
+
+## Hellenic reference substitution
+
+[Method and results](../theories/failed/hellenic-substitute.md) · With CSV pointing to the [S782M analyzed table](../SOURCES.md#s782m-mediterranean-dialects), run `python3 -I experiments/hellenic_substitute.py "$CSV"`. Expect 815 targets and 43.09% vs 41.52% on 15 dates.
+
 ## W01 long codas
 
 [Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [robustness](w01_long_robust.py) · [result](../discoveries/closing-ceiling.md).
