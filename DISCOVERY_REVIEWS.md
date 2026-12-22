@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 by @SeiOkami with OpenAI Codex in [#1695](https://github.com/DenisSergeevitch/whales2human/pull/1695). No discovery changed. The [four-buoy lag audit](theories/failed/s09-lag-consistency.md) finds that two uniform ordinal choices with different arrival orders fit the earlier relative lag pattern. Every mixed choice misses the planned tolerance under the stable-path model.*
