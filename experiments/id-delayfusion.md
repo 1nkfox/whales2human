@@ -113,3 +113,38 @@ gain did not transfer reliably. Reusing the replay variables run
 python3 -IB experiments/id_delayfusion_wave.py "$src" ../research-id-twoarrays/experiments ../research-id-lagtag/experiments ../inputs "$data" ../inputs/wave1648.npy > ../inputs/wave1648.txt
 cmp ../inputs/wave1648.txt experiments/id-delayfusion-wave.txt
 ```
+
+## Second receiver waveform and timing residual
+
+[Plan](id-delayfusion-receiver-plan.md) d355a0902 · [Results](id-delayfusion-receiver.txt) · [Masked audit](id-delayfusion-audit.txt)
+
+At each predicted arrival take the nearest sparse peak on the second
+receiver. The residual is the absolute offset from the median early
+delay in milliseconds. Use a 2.5 ms early and 10 ms late search
+around the frozen lag. Add features to the original delay model.
+Cases without a hit use zeros and keep the original indicator.
+An independent Newton fit confirmed these totals.
+
+| Extra features | Correct / 408 | Outside / 118 | Masked / 1,267 |
+|---|---:|---:|---:|
+| Residual | 392 | 4 | 116 |
+| Waveform similarities | 379 | 10 | 134 |
+| Both | 391 | 5 | 119 |
+| Residual and off-mark similarities | 393 | 5 | 114 |
+
+Waveform comparisons did not improve on timing. With the fixed
+training cutoff, residual alone gave 414/423 with 3/118 outside
+and 93/1,267 masked calls. On original dates with calibration
+held out, the same method gave 403/418 with 5/146 outside and
+46/1,236 masked. In a subsequent audit of the 116 quota errors,
+98 selected a track with no early delay. On November 6, all
+82 came from two files with one remaining candidate. In one file
+all 62 errors had no early delay. These are associations with
+missing timing evidence, not independent source diagnoses.
+
+```sh
+python3 -IB experiments/id_delayfusion_receiver.py ../research-id-oneanchor/experiments "$src" ../research-id-twoarrays/experiments ../research-id-lagtag/experiments ../research-id-crossmono/experiments ../inputs "$data" ../inputs/receiver1648.npy > ../inputs/receiver1648.txt
+python3 -IB experiments/id_delayfusion_audit.py "$src" "$data" ../inputs/receiver1648.npy > ../inputs/audit1648.txt
+cmp ../inputs/receiver1648.txt experiments/id-delayfusion-receiver.txt
+cmp ../inputs/audit1648.txt experiments/id-delayfusion-audit.txt
+```

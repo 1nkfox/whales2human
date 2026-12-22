@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 
-def examples(root,ble,lag):
+def examples(root,ble,lag,measure=None):
     seen = set()
     for part,table,folder,sub in [
             ('transfer',ble/'id-twoarrays.csv','twoarrays','dual-audio'),
@@ -36,6 +36,14 @@ def examples(root,ble,lag):
                                  else tag.pools(root,r['second'],offset)[1])
                     p = peaks-20*i
                     lags = one.delays(seeds,p[(p>=0)&(p<10)])
+                    if measure is not None:
+                        for j in np.flatnonzero((t>=12.02)&(t<16)):
+                            v = measure(root/sub,r,p,seeds,lags,t[j],20*i+offset)
+                            y = list(seeds).index(labels[j]) if labels[j] in seeds else -1
+                            yield part,name,False,y,v
+                            if y>=0:
+                                yield part,name,True,-1,np.delete(v,y,axis=0)
+                        continue
                     def get(u):
                         return gate.describe(name,r['first_sha256'],u+20*i)
                     vectors = [np.stack([get(u) for u in v]) for v in seeds.values()]

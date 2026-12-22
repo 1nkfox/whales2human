@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 
-def score(x,ok,y,masked,names,split,local,extra=None):
+def score(x,ok,y,masked,names,split,local,extra=None,receiver=False):
     day = np.array([s.split('.')[1][:8] for s in names])
     original = split == 'transfer'
     print('set rule day method represented outside calls correct outsider_calls masked_calls')
@@ -16,6 +16,9 @@ def score(x,ok,y,masked,names,split,local,extra=None):
             methods = [(m+'_'+n,c+list(range(j,j+5)))
                        for m,c in methods[:2]
                        for n,j in [('wave',4),('magnitude',9),('background',14)]]
+            if receiver:
+                methods = [('error',[0,1,2,4]),('wave',[0,1,2,5,6,7]),
+                           ('both',[0,1,2,4,5,6,7]),('control',[0,1,2,4,8,9,10])]
             if x.shape[-1] == 4:
                 x = np.concatenate([x,extra],axis=2)
         for method,columns in methods:
