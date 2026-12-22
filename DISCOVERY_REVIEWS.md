@@ -477,3 +477,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #458](https://github.com/DenisSergeevitch/whales2human/pull/458). No discovery changed. The [two-wearer return test](theories/current/twin-start.md) had no contrasting outcomes at fixed time since the recipient began. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #460](https://github.com/DenisSergeevitch/whales2human/pull/460). No discovery changed. The [shared timing error](theories/failed/shared-error.md) hurt on the development and May dates. Five slow 5R3 calls explain the later gain. The model underestimated all five, as identified in [review](https://github.com/DenisSergeevitch/whales2human/pull/460#pullrequestreview-6435166594). No progress check passed.*
+
