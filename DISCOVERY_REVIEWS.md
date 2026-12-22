@@ -1359,3 +1359,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#854](https://github.com/DenisSergeevitch/whales2human/pull/854). No discovery changed. [T-854](theories/current/week-apart.md) compares archive schedules. The direction changes with the spacing rule.*
 
+*Reviewed 2026-12-21 in [#855](https://github.com/DenisSergeevitch/whales2human/pull/855). No discovery changed. [T-855](theories/current/hellenic-files.md) tests sample construction on ten shared Hellenic dates with no identified listener.*
+
+*Reviewed 2026-12-21 in [#856](https://github.com/DenisSergeevitch/whales2human/pull/856). No discovery changed. [T-856](theories/failed/hellenic-substitute.md) missed its coverage threshold on reused archive labels and cannot identify a listener.*
+

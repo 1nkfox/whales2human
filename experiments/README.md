@@ -23655,6 +23655,14 @@ python3 -I experiments/week_apart.py "$D/DominicaCodas.csv" "$D/hvj6k"
 
 The changed rows show unit, target, ordinary older date, latest, replacement, target count, then coverage and overlap percentages. Expect 23 changed Dominica week dates (+7.30 points), 27 fortnight dates (−4.78) and three Hellenic changes (−4.51 for either). No manual assignments.
 
+## Two Hellenic recordings
+
+[T-855](../theories/current/hellenic-files.md) · Put [S782M analyzed codas](../SOURCES.md#s782m-mediterranean-dialects) outside the checkout as hvj6k. Set D to that directory and run `python3 -I experiments/hellenic_files.py "$D/hvj6k"`. Expect 543 targets on ten matched dates, 40.29% vs 37.44%. Python 3.12, standard library, seed 845848.
+
+## Hellenic reference substitution
+
+[Method and results](../theories/failed/hellenic-substitute.md) · With CSV pointing to the [S782M analyzed table](../SOURCES.md#s782m-mediterranean-dialects), run `python3 -I experiments/hellenic_substitute.py "$CSV"`. Expect 815 targets and 43.09% vs 41.52% on 15 dates.
+
 ## Galapagos cross-era
 
 [Plan](galapagos-cross-era-plan.md) · [analysis](galapagos_cross_era.py) · [independent check](galapagos_cross_era_check.py) · [result](../discoveries/galapagos-cross-era.md).
