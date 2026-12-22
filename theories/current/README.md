@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1671 · The pulse interval of one whale, depth and the last dive](cold-head.md) | The interval is not shown to change with depth or after a deep dive, ±1%. One whale stays within about 2% in a day, and half of 15 named wearers differ from the next by less. |
 | [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |

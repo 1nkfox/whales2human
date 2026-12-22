@@ -1,10 +1,10 @@
-# T-NNNN · Does the voice of a whale change with depth and after a deep dive?
+# T-1671 · Does the voice of a whale change with depth and after a deep dive?
 
 **Undecided for the old question, useful for the new one.** The time between the pulses inside a click (IPI) depends on the oil in the whale's head. Clarke proposed that whales cool this oil to sink. A cold head would shorten the IPI. After a deep dive it was +0.1% (−0.9 to +1.2, p = .66) on five dates, so a shift of more than about 1% is unlikely and a smaller one cannot be seen. Depth does not move it clearly either (+0.1% per 100 m, −1.2 to +1.4).
 
 **For this project the size of the drift matters more.** On its own tag, one whale's IPI stays within about 2% through a day. But half of the 15 named wearers differ from the next one by less than 2%. The IPI can tell some whales apart and not all.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/cold-head/plan.md) frozen in [ba4bd58](https://github.com/boris-timofeenko/whales2human/commit/ba4bd58a231cac23efb2ea346f5bf3ec2115e9eb) before any IPI was compared with depth or a dive · [Output](../../experiments/cold-head/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1671](https://github.com/DenisSergeevitch/whales2human/pull/1671) · [Plan](../../experiments/cold-head/plan.md) frozen in [ba4bd58](https://github.com/boris-timofeenko/whales2human/commit/ba4bd58a231cac23efb2ea346f5bf3ec2115e9eb) before any IPI was compared with depth or a dive · [Output](../../experiments/cold-head/results/)
 
 ## Why ask
 
