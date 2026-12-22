@@ -28642,6 +28642,47 @@ Expect both diffs to be empty. The normal, copy-inclusive and post-score checks 
 
 Post-score coverage lines give matched, total distinctive and replaceable occurrences, then distance after replacing all eligible occurrences. Counts sum across comparisons and can repeat calls. Expect 1,536 matched of 6,214, with 6,203 replaceable and mean expanded distance .75834137. GAL 2013 FP PALI gives 84, 775, 775 and .47655796. Seed lines give the three-type excess decline in bits and the minimum and maximum after omitting one area. The planned seed 42 gives .00167603, −.02795883 and .03698545. Among post-score seeds 43–50 only 43, 49 and 50 have positive minima.
 
+## Coda 1235
+
+[Turning back towards a prior heading](../theories/failed/coda-1235.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/ca0cb70a5fc22cde3072e204d842afb285d8dd55/experiments/counterturn-into-alignment-plan.md)
+
+Use Python 3.11+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1235.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1235_check.py experiments/coda_1235.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep '^case ' "$D/main.log" > "$D/main.rows"
+grep '^case ' "$D/check.log" | diff -u "$D/main.rows" -
+python3 -IB experiments/coda_1235.py --summary < "$D/main.log"
+python3 -IB experiments/coda_1235_check.py experiments/coda_1235.py experiments "$CLICKS" "$ROLES" "$MOTION" --cut | grep '^cut '
+```
+
+Expect no diff across 21,604 case rows including clock and angular sensitivities. The second implementation also uses [the T-1219 check reader](coda_1219_check.py). A case gives clock shift in seconds, angular shift in degrees, B, q, cue, false cue, earlier departure, first reference and mirror crossings (16 for none), outcome class 0–2 and losses for update, geometry, B alone, mirror update, false timing and certain mirror. The field rows report finite and missing counts, normalized magnitude percentiles 1/50/99 and the largest absolute difference between M and Mw norms. The flow shows total seconds, retained after A history, copy and motion screens, then eligible and scored counts each followed by the corresponding number of triggers.
+
+Score rows give offsets, subset, total, class counts, six mean errors in case order and competitor errors minus update. At zero offsets expect 294 triggers with class counts 83, 107 and 104. The update scores .66194609 and geometry .66015143. The last command changes one future path. Outcome 1 becomes 2 without changing the predictors.
+
+### Review amendment, 22 December 2026
+
+Keep the above commands. Both scripts now emit spacing rows as well as cases. Check the spacing counts and run the separate [earlier-reference comparison](https://github.com/weals-theater/whales2human/blob/61ae746a0e7123e5983a1675fe3f6abe4ede0567/experiments/counterturn-into-alignment-amendment.md).
+
+```sh
+grep '^spacing ' "$D/main.log" > "$D/main.spacing"
+grep '^spacing ' "$D/check.log" | diff -u "$D/main.spacing" -
+python3 -IB experiments/coda_1235.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" --before > "$D/before.log"
+python3 -IB experiments/coda_1235_check.py experiments/coda_1235.py experiments "$CLICKS" "$ROLES" "$MOTION" --before > "$D/before-check.log"
+grep -E '^(case|spacing) ' "$D/before.log" > "$D/before.rows"
+grep -E '^(case|spacing) ' "$D/before-check.log" | diff -u "$D/before.rows" -
+python3 -IB experiments/coda_1235.py --summary < "$D/before.log"
+```
+
+Expect both diffs empty. Spacing rows give clock offset, angle bias, B, retained triggers before follow-up and retained triggers after follow-up. For the nominal recent heading the date counts are 54 / 54, 32 / 32 and 106 / 98. The earlier-reference run scores 4,291 windows with 301 triggers and class counts 86, 112, 103. Error .66592667 versus .66544488 for geometry.
+
 ## Two opening changes
 
 [T-850](../theories/failed/two-opening-changes.md) · [Plan](two-opening-changes-plan.md).
