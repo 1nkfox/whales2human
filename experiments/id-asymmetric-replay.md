@@ -45,3 +45,34 @@ Reverse uses a different set of seeds under the same calibration.
 Only the supplied anchor recorder's tracks enter each evaluation.
 No output can be interpreted as a named animal. Labels may reflect
 recording conditions and the directional grouping algorithm.
+
+## Check support without audio
+
+The [mark table](id-asymmetric-marks.csv) includes all 4,979 inferred
+SW marks from both instruments across the full recordings. Seconds
+are relative to each file start, before alignment. Track indices are
+local to a file. One row with empty seconds and track fields represents
+each of the 27 files with zero such marks. The table derives from the
+UNH and JASCO recordings in the [manifest](id-asymmetric.csv) using
+the #1600 extraction described above. No audio or identities are included.
+
+Run this separate support check from the repository root with Python
+3.11 and the standard library. The script aligns the two clocks from
+the manifest, takes nine 20 s blocks per direction, counts each label
+in [2,7) and requires at least five marks for a seed. In seeded blocks
+it counts represented and outside marks in [12.02,16).
+
+```sh
+python3 -IB experiments/id_asymmetric_marks.py > recount.txt
+cmp recount.txt experiments/id-asymmetric-recount.txt
+```
+
+[Expected output](id-asymmetric-recount.txt) uses first for AMAR384
+and second for AMAR705. This checks support only. Waveform extraction
+and the three classifiers still require the recordings. After the
+full extraction above, regenerate the table with NumPy installed.
+
+```sh
+python3 -IB experiments/id_asymmetric_marks.py ../inputs > ../inputs/marks.csv
+cmp ../inputs/marks.csv experiments/id-asymmetric-marks.csv
+```

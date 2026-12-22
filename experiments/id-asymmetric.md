@@ -3,6 +3,9 @@
 [Plan](id-asymmetric-plan.md) · [Manifest and replay](id-asymmetric-replay.md)
 · [384 anchors](id-asymmetric-counts.txt) · [705 anchors](id-asymmetric-reverse.txt)
 
+[Derived marks](id-asymmetric-marks.csv) · [Block recount](id-asymmetric-recount.txt)
+· [Recount instructions](id-asymmetric-replay.md#check-support-without-audio)
+
 The intended comparison is **unidentified**. Among 30 previously
 unused pairs on seven dates, none of 270 aligned blocks had two
 eligible early tracks on AMAR384. The reciprocal check also found
@@ -17,8 +20,7 @@ The two directions share audio events and must not be added.
 All issued suggestions agreed with the single available label. An
 always-accept rule would recover every one. This cannot measure
 rejection or quantify a second receiver's benefit. The two primary
-windows were November 10 (one later mark) and 12 (none). An independent
-implementation confirmed the primary support and scores. With 705
+windows were November 10 (one later mark) and 12 (none). With 705
 anchors the confirmed calls were 11/16 on November 4, 19/58 on
 November 10 and 3/9 on November 12. These fractions give coverage.
 
