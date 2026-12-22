@@ -313,5 +313,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-706 · Does the earlier finisher take the next lead?](finish-lead.md) | When B started second and finished first, B led the next pair in 8/20 cases and 6/14 later. Equal-date rates were 41.89% and 39.58%. | Test the two orders on localized pairs with an independent endpoint detector. |
 | [T-707 · When A reverses tempo, which side does B follow?](tempo-turn.md) | B followed the earlier change in 16/38 turns and the later change in 22. Equal-date earlier agreement was 40.55%, then 60% on 11 later turns. | Check peak and trough directions on independently localized sequences. |
 | [T-708 · Does one opening predict the common tempo change of two returning roles?](shared-drift.md) | On 77 pairs the mean absolute log error rose from .193413 to .206418. Four later pairs favored the cue, .323292 to .273344. | Localize all three callers and sample each return once. |
+| [T-710 · Must timing uncertainty alone break five-click labels?](timing-collisions.md) | At ±5 ms no raw conflict across dates. Rescaling gives 192 and 190 disjoint conflicts. | Check timing differences between independent annotators and retain absolute duration. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

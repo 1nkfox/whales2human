@@ -872,3 +872,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#708](https://github.com/DenisSergeevitch/whales2human/pull/708). No discovery changed. [T-708](theories/failed/shared-drift.md) fails the paired tempo prediction in development, with only four later cases.*
 
+*Reviewed 2026-12-21 in [#710](https://github.com/DenisSergeevitch/whales2human/pull/710). No discovery changed. [T-710](theories/failed/timing-collisions.md) tests hypothetical timing errors against existing labels. It measures no actual recording error.*
+
