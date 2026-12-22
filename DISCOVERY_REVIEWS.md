@@ -1795,7 +1795,13 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
 *Reviewed 2026-12-21 in [#772](https://github.com/DenisSergeevitch/whales2human/pull/772). No discovery changed. [Two protocols on the same clock](theories/current/ipiclock.md) · A repeated time key cannot establish an acoustic source or change an existing biological finding.*
 *Reviewed 2026-12-21 in [#796](https://github.com/DenisSergeevitch/whales2human/pull/796). No discovery changed. [Predicting near full scale](theories/failed/crest-limit.md) lost to an earlier threshold flag on both dates. No converter or behavior inference.*
+
+2026-12-22 · @weals-theater · [#1382](https://github.com/DenisSergeevitch/whales2human/pull/1382). No discovery changed. [T-1382](theories/failed/coda-1382.md) Synthetic mixtures give a negative label recovery result under known edges. No caller or receiver was assigned.
+
 *Reviewed 2026-12-21 in [#803](https://github.com/DenisSergeevitch/whales2human/pull/803). No discovery changed. [Local spectral order](theories/current/spectral-rank.md) held as a within-receiver comparison on two dates. The sound path remains unresolved. No new pattern stage check or caller assignment.*
+
+2026-12-22 · @weals-theater · [#1381](https://github.com/DenisSergeevitch/whales2human/pull/1381). No discovery changed. [T-1381](theories/current/coda-1381.md) Matched synthetic faults separate at a supplied seam, but 86 of 382 unedited reversals triggered the rule. No new behavioral evidence.
+
 *Reviewed 2026-12-21 in [#838](https://github.com/DenisSergeevitch/whales2human/pull/838). No discovery changed. [Three spectral forecasts](theories/current/spectral-forecast.md) failed to clear every guard. These are receiver measurements without listener evidence.*
 *Reviewed 2026-12-21 in [#918](https://github.com/DenisSergeevitch/whales2human/pull/918). No discovery changed. [W02 measurement check](discoveries/dive-measurement.md) kept all five disagreements under the tested pressure shifts. Two second views also preserve the March 31 classes. [Two exchanges](discoveries/dive-overlap.md) can produce a tie. Pulse intervals favor the original grouping. No verified target audio or new encounter. The progress bar stays put.*
 
