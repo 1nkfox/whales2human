@@ -1347,3 +1347,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#827](https://github.com/DenisSergeevitch/whales2human/pull/827). No discovery changed. [T-827](theories/failed/adjacent-distortion.md) missed the single-mark screen threshold on reused five-click rows and leaves ending forecasts untested.*
 
+*Reviewed 2026-12-21 in [#840](https://github.com/DenisSergeevitch/whales2human/pull/840). No discovery changed. The [within-file check](theories/current/type-flags.md) measures agreement with model labels. Ground truth and listener behavior remain unobserved.*
+
