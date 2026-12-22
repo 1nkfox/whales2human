@@ -98,6 +98,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#123](https://github.com/DenisSergeevitch/whales2human/pull/123) | [T-123 correction](theories/failed/duration.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
 | 2026-12-20 | @Takexito · [#135](https://github.com/DenisSergeevitch/whales2human/pull/135) | [T-135](theories/failed/type-switch.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development tags and six later dates. Reuse [S05](#s05-birth-encounter) Haifa segment roles and times for one frozen transfer. Click counts and gap positions define types. After review, all S01 tags of each day (not only the scored one) are compared to flag role-1 codas duplicated on another tag (post hoc screen, as in T02). No new data or external material. |
 | 2026-12-20 | @ormeilu · [#139](https://github.com/DenisSergeevitch/whales2human/pull/139) | [W03 / W02](experiments/source-replay.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) Reused S01 on development dates and W02 derived S06 decisions. Rebuilt W03 tagged pairs, checked double credits and removed two W02 rows for sensitivity. No sensor replay. |
+| 2026-12-20 | @9yocat-rgb · [#280](https://github.com/DenisSergeevitch/whales2human/pull/280) | [T-280](theories/failed/buzz-opening.md) | Reuse [S101B](#s101b-buzz-tables) from [T-119](theories/failed/buzz-peaks.md), adding the half-second table for opening rates. Use [S148M](#s148m-norwegian-minute-records) recording origins and [S101T](#s101t-paired-tag-times) cutoffs and runs via T-119. Test the next opening against prior motion and displaced rates. No new deployments. |
 | 2026-12-20 | @vezmenov · [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137) | [T-137](theories/failed/sparring-tempo.md) | [S130](#s130-mauritius-sparring) · Reuse the two panels of [#130](https://github.com/DenisSergeevitch/whales2human/pull/130), add S3b and S5b, check both directions, gap changes and timing uncertainty. Compare scene 8 with the [reviewer’s timestamp result](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585). |
 | 2026-12-20 | @ormeilu · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140) | [F05](experiments/listener-sensitivity.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) Reused only published F05 counts and scores from S01 and S06. All simulated observations are synthetic. |
 | 2026-12-20 | @TeaOwl [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) | [T-156](theories/failed/timing-risk.md) | Reused [S01](#s01-dominica-dialogues) as in [#88](https://github.com/DenisSergeevitch/whales2human/pull/88). Same seven development tags and triples. Converted gap errors to large misses and rotated risk flags within recording and role pair. No new data. |
@@ -788,6 +789,14 @@ including unclassified marks. Align the btab summaries and check ltab
 half-second maxima against the individual detections. Use the corrected
 clocks [as reported in T-119](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past)
 and S148M field definitions. No independent clock fit or new encounters.
+
+[T-280](theories/failed/buzz-opening.md) uses both `IsojunnoMiller_2018_btab.csv` and
+`IsojunnoMiller_2018_ltab.csv` in the same Data Sheet 1 on those seven
+tags. Join the audited times and durations to full opening bins by tag
+and elapsed time. Use depth, vertical speed, acceleration, pitch variance,
+bin quality and click rate. The article's acoustic processing section
+informs the delay check. Reuse the clock constants in [T-119](experiments/buzz_peaks.py)
+without reading the R objects. No original files redistributed.
 
 ## S101T Paired tag times
 
