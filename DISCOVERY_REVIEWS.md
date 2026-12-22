@@ -434,3 +434,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#405](https://github.com/DenisSergeevitch/whales2human/pull/405). No discovery changed. The [warning split](theories/current/warning-expiry.md) concerns the timing of marked returns. Five of six comparable dates have just one upcoming alert and the screened contrast misses the planned size. After [review](https://github.com/DenisSergeevitch/whales2human/pull/405#pullrequestreview-6433133175), both wearer models had greater 250 ms loss than a constant 50% on these six dates.*
 
+*Reviewed 2026-12-21 in [#408](https://github.com/DenisSergeevitch/whales2human/pull/408). No discovery changed. [T-408](theories/failed/pitch-phase.md) raised error for the listener's next tilt. W02 concerns the caller's dive and W03 the order of sounds.*
+

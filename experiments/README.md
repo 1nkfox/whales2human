@@ -2175,6 +2175,18 @@ three exactly .10 ms ties in the extra pulse screen. The
 [decision log](pitch-delay-plan.md) preserves the initial result.
 This checks the same measurements. The published commands run one implementation.
 
+## Pitch timing at the first click
+
+[T-408 result](../theories/failed/pitch-phase.md) · [Plan](pitch-phase/plan.md)
+· [Inputs, commands and independent recount](pitch-phase/README.md).
+With [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S06 v2](../SOURCES.md#s06-depth-and-posture), expect 75/168 arrival
+wins on seven development dates and 18/35 on seven later dates.
+Later arrival error rose .823382 → .872037 even as the paired score
+improved. Run `python3 -I experiments/pitch-phase/bound.py` without any
+downloads to check why no fixed shift can pass both score thresholds
+on these later pairs. The sum of the gains is at most .003923.
+
 ## Vertical array
 
 [Plan](vertical-plan.md) · [detector](vertical.py) · [independent check](vertical_check.py) · [result](../theories/failed/vertical-order.md).
