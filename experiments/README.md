@@ -29411,6 +29411,21 @@ awk '$1=="case" && $5==1 && $2!~/^sw03/ {
 }' "$D/main.log"
 ```
 
+Run the added check from the repository root.
+
+```sh
+PYTHONPATH=experiments python3 -B - "$CLICKS" <<'PY'
+from pathlib import Path
+import sys
+import coda_1555 as model
+model.TRAIN = {d:v for d,v in model.TRAIN.items() if d!='sw19_241'}
+model.TEST = {d:v for d,v in model.TEST.items() if not d.startswith('sw17_')}
+model.run(Path(sys.argv[1]),[0],model.trials,model.vote,model.evaluate)
+PY
+```
+
+Dropping the 2019 experiment from training and both 2017 dates from testing gives .483298 versus .476016 shared on the two supported dates.
+
 ## Missing cue bounds
 
 [T-992](../theories/current/cue-envelope.md) uses Python 3.11+,
