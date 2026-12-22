@@ -184,9 +184,10 @@ def report(label, train, test, outcome='joint', details=False, main=False):
         return (len(rs), sum(c.cue for c, _, _ in rs), sum(y for _, y, _ in rs),
                 sum(c.cue*y for c, y, _ in rs))
     def errors(rs):
-        return [fmean((y-p-w*(1-p))**2 for c, y, p in rs
-                      for w in [step(c)]) for step in (lambda c: 0, lambda c: .1*c.cue,
-                                                       lambda c: .1*c.own)] + [fmean(y for _, y, _ in rs)]
+        return [fmean((y-p)**2 for _, y, p in rs),
+                fmean((y-p-.1*c.cue*(1-p))**2 for c, y, p in rs),
+                fmean((y-p-.1*c.own*(1-p))**2 for c, y, p in rs),
+                fmean(y for _, y, _ in rs)]
     days = groups(rows, lambda r: r[0].tag)
     scores = list(map(fmean, zip(*(errors(d) for d in days.values()))))
     linear, square = [fmean(fmean(c.cue*fn(y, p) for c, y, p in day)
@@ -201,7 +202,39 @@ def report(label, train, test, outcome='joint', details=False, main=False):
         rotate(rows)
 
 
-def panel(data, dev, details):
+def grouping(original, alternate):
+    """Check changed boundaries on the same March 26 recording."""
+    early = {i: t for rec, rows in original.items() if rec[2:6] == '085a'
+             for i, (_, t) in rows.items()}
+    checks = sample(alternate)
+    for example in ((1779, 1783, 1784, 1785), (1915, 1916, 1917, 1918)):
+        targets = set()
+        for i in example:
+            t = early[i]
+            matches = []
+            for rows in alternate.values():
+                for j, (_, u) in rows.items():
+                    for k in range(len(u)-4):
+                        error = max(abs(v-w) for v, w in zip(t[:5], u[k:k+5]))
+                        if error <= MS//10:
+                            matches.append((j, k+1, k+5, error/MS))
+                            if i in example[2:]:
+                                targets.add(j)
+            print("S01", i, "S19A row, first, fifth position, max error ms", matches)
+        for rows in (early, {i: t for block in alternate.values() for i, (_, t) in block.items()}):
+            if rows is early:
+                a = example[1]
+                first = min(rows[i][0] for i in example[2:])
+            else:
+                a = next(c.a for c in checks if set(c.targets) == targets)
+                first = min(rows[i][0] for i in targets)
+            t = rows[a]
+            print("cue row, ratio, lead ms", a, 3*(t[4]-t[3])/(t[3]-t[0]), (first-t[4])/MS)
+        print("alternate forecasts", [(c.a, c.b, c.forms, c.cue, c.targets, c.status, c.joint)
+                                      for c in checks if set(c.targets) == targets])
+
+
+def panel(data, dev, details, training_data=None):
     pairs = histories(data)
     cases = sample(data)
     print("issued", Counter((c.forms.count('S'), c.status, c.cue) for c in cases))
@@ -228,7 +261,7 @@ def panel(data, dev, details):
                     report("omit "+tag, kept, kept)
     for shift in (-2, 2):
         test = primary(sample(data, shift))
-        train = test if dev is None else primary(sample(dev_data, shift))
+        train = test if dev is None else primary(sample(training_data, shift))
         report(f"shift {shift}", train, test)
     return cases
 
@@ -241,4 +274,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     dev_data = read(args.s01, DEV)
     development = panel(dev_data, None, args.details)
-    panel(read(args.s19a, ['103a']), development, args.details)
+    panel(read(args.s19a, ['103a']), development, args.details, dev_data)
+    grouping(dev_data, read(args.s19a, ['085a'], collapse_zeros=True))

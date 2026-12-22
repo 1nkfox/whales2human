@@ -135,6 +135,10 @@ found that at least 29 overlaps were forced by the individual counts.
 Opening classes predicted large drops better on S01 but missed on
 sw103a. The early fourth-click test lacked enough contrasting cues.
 
+[Before either return](../../experiments/onset-order/advance.md),
+raising the joint split forecast after an earlier stretch also lost.
+Both apparent successes from regular prefixes came from one day.
+
 ## What remains open
 
 The planned support floors passed. Both panels missed the required

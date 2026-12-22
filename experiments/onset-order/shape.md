@@ -117,6 +117,10 @@ together. The 40 pairs span 13 excerpts. Omitting the largest
 selection, give 35/46 and 32/42. Excerpt deletion, median drops and the
 intersection with completed types are post-score diagnostics.
 
+The [preceding histories](advance.md) show that 11 of these 15 pairs
+already had the split rhythm on both tracks. Only two followed two
+regular prefixes, both on March 26.
+
 ## Could one fourth click help predict the other?
 
 At B3, the first two B gaps and earlier arrivals were available on the

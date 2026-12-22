@@ -10,7 +10,10 @@ Once both voices were already clicking, [moving the next forecast away from a cl
 own rhythm. In 32 of 40 pairs scored in both directions, both series
 shortened their intervals. [Holding dates and opening classes fixed](../../experiments/onset-order/shape.md)
 gave 30.73 expected. Both series followed the W03 split five in 15 of 17
-large joint changes. Seek multiple cue directions within localized exchanges.
+large joint changes. [Eleven of those 15](../../experiments/onset-order/advance.md)
+already had two split prefixes. In both changes from regular openings
+both tracks stretched their fourth gap. Seek new cases with a stretch
+on just one independently localized track.
 
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 

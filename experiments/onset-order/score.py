@@ -13,7 +13,7 @@ MS = 10000  # 0.1 microsecond ticks, not a measurement accuracy
 DEV = "106a 114b 119b 061b 078a 085a 090a".split()
 
 
-def read(path, tags):
+def read(path, tags, *, collapse_zeros=False):
     name = ("S01/sperm-whale-dialogues.csv" if tags == DEV else
             "S19A/dswp-2014-2016-retagged-maor-2025.csv")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -27,6 +27,9 @@ def read(path, tags):
                 continue
             keys = ["TsTo"] + [f"ICI{i}" for i in range(1, int(r["nClicks"]))]
             ticks = [round(float(r[k]) * MS * 1000) for k in keys]
+            if collapse_zeros and 0 in ticks[1:]:
+                print("zero gap in alternate view", row)
+                ticks = [ticks[0]] + [g for g in ticks[1:] if g != 0]
             if any(g <= 0 for g in ticks[1:]) or int(r["Whale"]) <= 0:
                 raise ValueError(row)
             records[r["REC"]][row] = int(r["Whale"]), tuple(accumulate(ticks))
