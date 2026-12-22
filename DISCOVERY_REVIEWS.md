@@ -276,4 +276,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#219](https://github.com/DenisSergeevitch/whales2human/pull/219). No discovery changed. The [T-219 reverse pace test](theories/failed/reverse-pace.md) found that the tag wearer's recent calling pace did not help forecast when another whale would call next. After the review's end check removed one case whose previous coda was still open, the gain was +0.0002 in squared log error on 562 events, positive on 2/6 dates, and 886/1,000 shuffles matched it. The small gain rests on two 2014 dates (36 events), and the wearer's not-yet-heard future pace did better (scored version: +0.002, 809/1,000).*
 
+*Reviewed 2026-12-20 in [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226). No discovery changed. [First free](theories/current/birth-layers.md) recovered 68/77 successors. The #159 follow-up recovered 77/77 from timing. The 79/84 W01 hits remain.*
+
+*Reviewed 2026-12-20 in [#231](https://github.com/DenisSergeevitch/whales2human/pull/231). No discovery changed. [Timing within a completed gap](theories/failed/within-gap-phase.md) missed the 1 ms target and lost to repeating the last gap.*
+
 *Reviewed 2026-12-21 in [#597](https://github.com/DenisSergeevitch/whales2human/pull/597). No discovery changed. [T-597](theories/current/coarticulation-depth-audit.md) audited the published S58B coda-vowel coarticulation model (`PhonologyCodaVowel.R`, `n = 760`) against whale concentration, S06 hydrostatic depth and posture, subtype sensitivity checks, paired Last-Click and anticipatory checks, and within-bout fixed effects; the coarticulation claim is inconclusive and not robust on S58B + S06.*
