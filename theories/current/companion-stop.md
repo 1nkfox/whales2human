@@ -13,6 +13,8 @@ We shuffled each whale's own dives over its real dive starts, so that nobody cou
 ended almost 6 minutes sooner than in its other dives. Closer or further apart we see nothing. We found this split after the score, in 12 cases,
 and whales that like to come up together would do the same without listening for a silence.
 
+**Follow-up.** [Silence or a shared schedule?](silence-or-schedule.md) scored the 3 to 15 minute band on one new date and found no early quitting there. The result over all dates is unclear.
+
 @gulldan with Claude · [plan and definitions](../../experiments/companion-stop/plan.md)
 · [first commit, before any score](https://github.com/gulldan/whales2human/commit/501328b834e310cae4205494d6cbaaa953444ef5)
 · [full output](../../experiments/companion-stop/output.txt).
