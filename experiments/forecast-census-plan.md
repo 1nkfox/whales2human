@@ -236,3 +236,51 @@ every count, and that runs the page check.
    - The independent recount script was written and tested on synthetic
      logs before unmasking. Its pair finder and the scorer's give the same
      180 pairs on the pinned log.
+
+2. **First score, with the codes of entry 1 and the scorer as frozen.**
+   The reading is **abstain**: 23 comparisons against a floor of 30. In
+   those 23 the held-out error fell in 8 and rose in 15. It fell by 1% or
+   more in 4 and rose by 1% or more in 14. The median change is +2.611%
+   with quartiles −0.756% and +4.534%. Dominica: 17 comparisons, fell in
+   6, median +2.876%. Norway: 5, fell in 2, median +1.321%. One comparison
+   elsewhere. Same-animal cues: 2 comparisons, −3.330% and −0.298%.
+   Fourteen rows give a development pair next to a held-out pair: median
+   +0.393% in development and +3.125% held out, and the held-out change is
+   the less favourable in 11.
+
+   Two things I got wrong in the plan. I expected a median within ±1%, and
+   it is +2.6%. And my readings left a gap: had the floor been met, a rise
+   of a few percent with the error falling in 35% of comparisons is
+   neither "cues hurt" (at most one third) nor "no visible gain" (median
+   within ±1%), so it would have been called "mixed". The readings stay as
+   frozen.
+
+   The check against the authors' own words found one scored pair with a
+   direction word before it, which agrees. The masking list was built to
+   hide such words, and they rarely stand right before a pair. That check
+   was close to empty.
+
+3. **Independent recount.** [forecast_census_check.py](forecast_census_check.py)
+   reproduces the frame of 1,002 rows and 180 pairs, the 7 differing
+   pairs, both consensus sets, every count, every change and the reading.
+   Its page check finds both numbers of 23 of the 25 scored pairs on the
+   linked page as written. For the pair of #336 the page gives six
+   decimals and the log five. The row of #85 links no page.
+
+4. **Added after scoring, all descriptive.** None enters the reading.
+   - The page check first reported "neither found" for #336. I added a
+     rule that a longer number on the page counts if it rounds to the
+     log's number, and the label "both, one or two rounded".
+   - A block at the end of the scorer's output: the number of owners
+     behind the primary set (8), the two owners with the most rows (14
+     comparisons, error fell in 3, median +2.957%), the unstated-split set
+     by population (41 comparisons, error fell in 15, median +0.282%), and
+     a rough count of rows outside the frame (886 without an arrow pair,
+     295 naming an error measure, 196 of those with "to", "vs", "versus"
+     or "against" between two numbers).
+   - Everything printed before that block is unchanged from the first
+     score.
+
+5. **Where the result goes.** An abstention with a description, filed as
+   an analysis under [experiments](forecast-census.md). It is not a theory
+   about whales and changes no discovery.

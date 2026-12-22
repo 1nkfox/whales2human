@@ -326,6 +326,19 @@ def score(log, rows_csv, details):
         part = [t for t in primary if measure(t[0]) == name]
         report(f"measure named {name}" if name else "another or unnamed measure", part, split=False)
 
+    print("\n== added after scoring, descriptive")
+    part = [t for t in primary if set(re.findall(r"@[A-Za-z0-9_-]+", t[0]["row"][2])) & set(top)]
+    print(f"owners behind the primary set: {len(owners)}")
+    report("the two owners with the most rows", part, split=False)
+    report("data split not stated, cue from another animal, by population",
+           collect(found, codes, "ab", "unclear"))
+    outside = [c[5] for _, c in rows if len(c) == 8 and not PAIR.search(c[5])]
+    named = [t for t in outside
+             if re.search(r"brier|log[- ]?loss|MSE|MAE|squared error|absolute error|\berror\b", t, re.I)]
+    worded = [t for t in named if re.search(rf"\d (?:to|vs\.?|versus|against) {NUM}", t, re.I)]
+    print(f"rows without an arrow pair: {len(outside)}; naming an error measure: {len(named)}; "
+          f"of those with 'to', 'vs', 'versus' or 'against' between two numbers: {len(worded)}")
+
     print("\n== reading by the frozen rule")
     if rate > 0.10:
         verdict = f"ABSTAIN (the readers differ on {100 * rate:.1f}% of pairs, above 10%)"

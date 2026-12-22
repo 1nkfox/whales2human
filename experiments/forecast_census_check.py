@@ -13,6 +13,7 @@ with `git show` at the pinned revision. Standard library only.
 """
 import subprocess
 import sys
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 
 PIN = "92cd675416ef0c8a0019a8d1f80a672cd70ede56"
 DIGITS = "0123456789"
@@ -228,6 +229,37 @@ def forms(text):
     return {f for f in out if f}
 
 
+def page_numbers(page):
+    """Every plain decimal number written on a page, as text without sign or commas."""
+    out, i = set(), 0
+    while i < len(page):
+        if page[i] in DIGITS or (page[i] == "." and i + 1 < len(page) and page[i + 1] in DIGITS):
+            end = number_after(page, i)
+            out.add(page[i:end].replace(",", "").rstrip("."))
+            i = end
+        else:
+            i += 1
+    return out
+
+
+def on_page(text, page, numbers):
+    """exact if the log's number stands on the page as written, rounded if a longer number
+    on the page rounds to it, else empty."""
+    if any(f in page for f in forms(text)):
+        return "exact"
+    bare = text.replace("−", "-").lstrip("-").replace(",", "")
+    places = len(bare.partition(".")[2])
+    target = Decimal("0" + bare if bare.startswith(".") else bare)
+    for n in numbers:
+        if len(n.partition(".")[2]) <= places:
+            continue
+        value = Decimal("0" + n if n.startswith(".") else n)
+        step = Decimal(1).scaleb(-places)
+        if target in (value.quantize(step, ROUND_HALF_UP), value.quantize(step, ROUND_HALF_EVEN)):
+            return "rounded"
+    return ""
+
+
 def page_of(cell):
     at = cell.find("](")
     if at < 0:
@@ -301,7 +333,7 @@ def main():
         print("the reading differs:", text[-1])
 
     if pages:
-        found = {"both": 0, "one": 0, "neither": 0, "no page": 0}
+        found = {"both as written": 0, "both, one or two rounded": 0, "one": 0, "neither": 0, "no page": 0}
         missing = []
         cache = {}
         for p, _, _ in primary + own:
@@ -314,13 +346,15 @@ def main():
                 found["no page"] += 1
                 missing.append(p["id"])
                 continue
-            hits = sum(any(f in page for f in forms(side)) for side in (p["left"], p["right"]))
-            found[("neither", "one", "both")[hits]] += 1
-            if hits < 2:
+            how = [on_page(side, page, page_numbers(page)) for side in (p["left"], p["right"])]
+            if all(how):
+                found["both as written" if how == ["exact", "exact"] else "both, one or two rounded"] += 1
+            else:
+                found["one" if any(how) else "neither"] += 1
                 missing.append(p["id"])
         print("numbers of the scored pairs on the linked page:", *[f"{k} {v}" for k, v in found.items()])
         if missing:
-            print("not both found for:", *missing)
+            print("not both found, or no linked page, for:", *missing)
 
     print("OK: independent recount agrees on the frame, the sets, every count and the reading" if not bad
           else f"{bad} disagreements")
