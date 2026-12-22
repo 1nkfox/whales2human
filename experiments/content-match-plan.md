@@ -96,3 +96,11 @@ exploratory. If the two kinds of onset are equal, or the placebo shows the same 
 D="$HOME/whales2human-inputs"
 python3 -I experiments/content_match.py "$D"      # S19A and, if xlrd is available, S04
 ```
+
+## Audit addendum (2026-12-22, written before running it; post hoc)
+
+As in the [T-865 audit](lead-placebo-plan.md#audit-addendum-2026-12-22-written-before-running-it-post-hoc-exploratory),
+some S19A whales wore tags on several dates (FORK on three, TBB on three). So the S19A
+interval for HR_match/HR_unmatch is recomputed with a leave-one-wearer-out jackknife (wearer =
+the tag's `Focal` = 1 `IDN`). It is reported beside the date jackknife, and the frozen verdict is
+not changed.
