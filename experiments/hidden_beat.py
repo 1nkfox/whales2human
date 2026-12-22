@@ -10,6 +10,7 @@ nothing about the near codas. No flag prints the gate and then scores them. --te
 """
 
 import argparse
+import copy
 import multiprocessing
 import sys
 from pathlib import Path
@@ -24,9 +25,18 @@ AROUND, LEAST, BEAT = (
     3,
     (3 / 4, 4 / 3),
 )  # wearer intervals on either side; how many must exist; parts of the usual one
-JOINS, KEPT = mc.JOINS[1:], (0.8, 0.7, 0.6, 0.5)
+KEPT = (
+    1,
+    0.8,
+    0.65,
+    0.5,
+    0.35,
+    0.2,
+)  # part of the starts within 2 s of a near coda that a wearer that holds back makes
 WORLDS = 400  # per cell with wrong labels; half as many with holding back
-NEAR, SILENCE = 0, 1  # columns of a world: share of near codas on the beat, log hazard ratio of T-465
+BEATS, SILENCE, JOINING, SHARE = range(
+    4
+)  # columns of a world: near codas on the beat, log ratio after near codas, joining
 
 
 def usual(start, bout):
@@ -85,64 +95,68 @@ def hidden(tags):
 _JOB = {}
 
 
-def one(job):
-    name, kind, level, joins, number = job
-    rng = np.random.default_rng(
-        (mc.SEED, 3, number, round(1000 * level), round(100 * joins), *kind.encode(), *name.encode())
-    )
-    how = {"share": level} if kind == "mistakes" else {"kept": level, "back": kind == "returns"}
-    tags, got = mc.world(_JOB[name], rng, joins=joins, **how)
+def hold(tag, rng, kept, back):
+    """The wearer makes only this part of its starts within 2 s of the end of a near coda. The others are lost, or come
+    back 2 to 4 s after that end if there is room. As in miscredit.world, but after near codas only."""
+    t, ends = copy.copy(tag), np.append(-np.inf, np.sort(tag.others[~tag.far, 1]))
+    last = ends[np.searchsorted(ends, t.start, "right") - 1]
+    own = (t.start - last >= mc.CUE) | (rng.random(len(t.start)) < kept)
+    if back:
+        new, long = last + rng.uniform(*mc.BACK, len(own)), t.end - t.start
+        move = ~own & (new + long < np.append(t.start[1:], np.inf))
+        t.start, t.end = np.where(move, new, t.start), np.where(move, new + long, t.end)
+        own |= move
+    t.start, t.end, t.bout, t.bad = t.start[own], t.end[own], t.bout[own], t.bad[own]
+    return t
+
+
+def statistics(tags):
     n, hit = share(tags, False)
-    return hit / max(n, 1), mc.measure(tags)[mc.ALL], got
+    ratios = mc.measure(tags)
+    return hit / max(n, 1), ratios[mc.CLOSE], ratios[mc.JOINING]
+
+
+def one(job):
+    name, kind, level, joins, number, wrong = job
+    seed = (mc.SEED, 3, number, *(round(1000 * x) for x in (level, joins, wrong)), *kind.encode(), *name.encode())
+    rng = np.random.default_rng(seed)
+    tags, got = mc.world(_JOB[name], rng, joins=joins, share=level if kind == "mistakes" else wrong)
+    if kind != "mistakes":
+        tags = [hold(t, rng, level, kind == "returns") for t in tags]
+    return *statistics(tags), got
+
+
+def simulate(cells, procs):
+    """{(set, kind, level, joins, share of wrong labels besides): one row of statistics per simulated recording}"""
+    jobs = [(*k[:4], i, k[4]) for k, n in cells.items() for i in range(n)]
+    with multiprocessing.get_context("fork").Pool(procs) as pool:
+        got = iter(pool.map(one, jobs, chunksize=20))
+    return {k: np.array([next(got) for _ in range(n)]) for k, n in cells.items()}
 
 
 def worlds(cohorts, procs):
-    """{(set, kind, level, joins): share on the beat, log hazard ratio and realized share of wrong labels per world}"""
     _JOB.update(cohorts)
-    size = {(name, "mistakes", f, j): WORLDS for name in cohorts for f in mc.SHARES for j in JOINS}
-    size |= {(name, kind, k, j): WORLDS // 2 for name in cohorts for kind in mc.ANSWERS for k in KEPT for j in JOINS}
-    jobs = [(*k, i) for k, n in size.items() for i in range(n)]
-    with multiprocessing.get_context("fork").Pool(procs) as pool:
-        got = iter(pool.map(one, jobs, chunksize=20))
-    return {k: np.array([next(got) for _ in range(n)]) for k, n in size.items()}
+    size = {(name, "mistakes", f, j, 0): WORLDS for name in cohorts for f in mc.SHARES for j in mc.JOINS}
+    size |= {(name, a, k, j, 0): WORLDS // 2 for name in cohorts for a in mc.ANSWERS for k in KEPT for j in mc.JOINS}
+    return simulate(size, procs)
 
 
-def limits(made, name, seen):
-    """Shares of wrong labels that give this share on the beat: 95% limits, the wider ones over the joins. The share on
-    the beat stops growing at about 10% wrong labels, so the upper limit is searched from the top."""
-    low, high = [], []
-    for j in JOINS:
-        cells = [made[name, "mistakes", f, j] for f in mc.SHARES]
-        real = [w[:, 2].mean() for w in cells]
-        up = np.maximum.accumulate([(1 + (w[:, NEAR] >= seen).sum()) / (1 + len(w)) for w in cells])
-        down = [(1 + (w[:, NEAR] <= seen).sum()) / (1 + len(w)) for w in cells]
-        down = np.maximum.accumulate(down[::-1])[::-1]
-        low.append(0.0 if up[0] >= 0.025 else np.interp(0.025, up, real) if up[-1] >= 0.025 else real[-1])
-        high.append(real[-1] if down[-1] >= 0.025 else np.interp(-0.025, -down, real))
-    return min(low), max(high)
-
-
-def reaches(made, name, level):
-    """How often recordings with this share of wrong labels reach the published silence: the least and most over joins."""
-    out = []
-    for j in JOINS:
-        cells = [made[name, "mistakes", f, j] for f in mc.SHARES]
-        part = np.maximum.accumulate([(w[:, SILENCE] <= np.log(mc.PUBLISHED[name])).mean() for w in cells])
-        out.append(np.interp(level, [w[:, 2].mean() for w in cells], part))
-    return min(out), max(out)
+def alike(made, name, kinds, seen, column):
+    """Of the simulated recordings under one explanation, the one in forty most like these in this column and joining."""
+    pool = np.concatenate([w for k, w in made.items() if k[0] == name and k[1] in kinds])
+    scale = pool[:, [column, JOINING]].std(0)
+    off = (((pool[:, [column, JOINING]] - np.asarray(seen)[[column, JOINING]]) / scale) ** 2).sum(1)
+    n = len(pool) // mc.MATCHED
+    return pool[np.argpartition(off, n)[:n]]
 
 
 def verdict(made, name, seen):
-    low, high = limits(made, name, seen)
-    if reaches(made, name, high)[1] <= 0.05:
-        return low, high, "too few"
-    return low, high, "enough" if reaches(made, name, low)[0] >= 0.05 else "undecided"
-
-
-def held(made, name, seen):
-    """How often a whale that holds back puts so many near codas on its beat: the most over all its cells."""
-    cells = [w[:, NEAR] for k, w in made.items() if k[0] == name and k[1] in mc.ANSWERS]
-    return max((1 + (w >= seen).sum()) / (1 + len(w)) for w in cells)
+    """p of wrong labels: with as many near codas on the beat, how often is the silence after near codas as deep?
+    p of holding back after near codas: with as deep a silence, how often are as many near codas on the beat?"""
+    a, b = alike(made, name, ("mistakes",), seen, BEATS), alike(made, name, mc.ANSWERS, seen, SILENCE)
+    return (1 + (a[:, SILENCE] <= seen[SILENCE]).sum()) / (1 + len(a)), (1 + (b[:, BEATS] >= seen[BEATS]).sum()) / (
+        1 + len(b)
+    )
 
 
 def gate(cohorts, procs):
@@ -153,52 +167,82 @@ def gate(cohorts, procs):
             f"  {name}: hidden codas of the wearer {hit} of {n} ({100 * hit / n:.0f}%); far codas {far} of {m} ({100 * far / m:.1f}%); near codas to be looked at: {share(tags, False)[0]}"
         )
     made = worlds(cohorts, procs)
-    print("== Simulated recordings: near codas on the beat, median (5-95%), and how many reach the published silence")
-    cut = lambda w: "{:.0f}% ({:.0f}-{:.0f})".format(*(100 * np.percentile(w[:, NEAR], (50, 5, 95))))
-    for name in cohorts:
-        for f in mc.SHARES:
-            for j in JOINS if f in (0, 0.1) else (0.3,):
-                w = made[name, "mistakes", f, j]
-                print(
-                    f"  {name}, {100 * w[:, 2].mean():4.1f}% wrong labels, {100 * j:.0f}% joins: {cut(w)}; {100 * (w[:, SILENCE] <= np.log(mc.PUBLISHED[name])).mean():.0f}%"
-                )
-        for kind in mc.ANSWERS:
-            for k in KEPT:
-                w = made[name, kind, k, 0.3]
-                print(
-                    f"  {name}, holds back, makes {k} of its starts, the rest {kind}: {cut(w)}; {100 * (w[:, SILENCE] <= np.log(mc.PUBLISHED[name])).mean():.0f}%"
-                )
-    print(
-        "== How often each reading comes out, by the true share of wrong labels (30% joins): too few; undecided; enough"
-    )
-    for name in cohorts:
-        for f in (0, 0.02, 0.04, 0.06, 0.1, 0.15):
-            got = [verdict(made, name, x)[2] for x in made[name, "mistakes", f, 0.3][: WORLDS // 2, NEAR]]
-            print(
-                f"  {name}, {100 * f:.0f}%: "
-                + "; ".join(f"{got.count(w) / len(got):.2f}" for w in ("too few", "undecided", "enough"))
+    print("== Simulated recordings with 30% joins, median (5-95%): near codas on the beat; starts after near codas")
+    for (name, kind, level, j, _), w in made.items():
+        if j == 0.3:
+            what = (
+                f"{100 * w[:, SHARE].mean():4.1f}% wrong labels"
+                if kind == "mistakes"
+                else f"makes {level:.2f} of its starts after near codas, the rest {kind}"
             )
+            beat, quiet = (
+                100 * np.percentile(w[:, BEATS], (50, 5, 95)),
+                np.exp(np.percentile(w[:, SILENCE], (50, 5, 95))),
+            )
+            print(
+                f"  {name}, {what}: "
+                + "{:.0f}% ({:.0f}-{:.0f}); ".format(*beat)
+                + "{:.2f} ({:.2f}-{:.2f})".format(*quiet)
+            )
+    print(f"== How often each reading comes out, by what is true in the recordings: {'; '.join(mc.READINGS.values())}")
+    truth = (
+        [("mistakes", f, 0) for f in (0.05, 0.1, 0.2)]
+        + [(a, k, 0) for a in mc.ANSWERS for k in (0.65, 0.5, 0.35)]
+        + [("lost", 0.65, 0.05)]
+    )
+    more = simulate(
+        {
+            (name, kind, level, j, wrong): WORLDS // 2
+            for name in cohorts
+            for kind, level, wrong in truth
+            for j in (0.31, 0.39)
+        },
+        procs,
+    )
+    for (name, kind, level, j, wrong), w in more.items():
+        got = [mc.reading(verdict(made, name, x)) for x in w]
+        what = (
+            f"{100 * level:.0f}% wrong labels"
+            if kind == "mistakes"
+            else f"makes {level} after near codas, the rest {kind}"
+            + (f", and {100 * wrong:.0f}% wrong labels" if wrong else "")
+        )
+        print(
+            f"  {name}, {what}, {100 * j:.0f}% joins: "
+            + "; ".join(f"{got.count(x) / len(got):.2f}" for x in mc.READINGS.values())
+        )
     return made
 
 
 def score(cohorts, made):
     for name, tags in cohorts.items():
-        n, hit = share(tags, False)
-        (a, own), (b, far) = hidden(tags), share(tags, True)
-        low, high, words = verdict(made, name, hit / n)
-        print(f"== {name}, real: {hit} of {n} near codas sit on the beat ({100 * hit / n:.1f}%)")
+        seen, (n, hit), (a, own), (b, far) = statistics(tags), share(tags, False), hidden(tags), share(tags, True)
         print(
-            f"  so about {100 * (hit / n - far / b) / (own / a - far / b):.0f}% of these near codas are the wearer's, if its hidden codas and far codas are the measure"
+            f"== {name}, real: {hit} of {n} near codas sit on the beat ({100 * hit / n:.1f}%); starts after near codas {np.exp(seen[SILENCE]):.2f}"
         )
         print(
-            f"  by the simulated recordings, wrong labels among all codas labelled another whale: {100 * low:.1f} to {100 * high:.1f}%"
+            f"  measured by hidden codas and far codas, about {100 * (hit / n - far / b) / (own / a - far / b):.0f}% of these near codas are the wearer's"
         )
-        c, d = reaches(made, name, low), reaches(made, name, high)
+        some = alike(made, name, ("mistakes",), seen, BEATS)
         print(
-            f"  so many reach the published silence in {100 * c[0]:.0f}-{100 * c[1]:.0f}% (lower limit) and {100 * d[0]:.0f}-{100 * d[1]:.0f}% (upper limit) of the simulated recordings"
+            "  wrong labels in the simulated recordings that put as many on the beat: {:.1f} to {:.1f}% of all labels".format(
+                *(100 * np.percentile(some[:, SHARE], (5, 95)))
+            )
         )
-        print(f"  a whale that holds back puts so many on the beat with p {held(made, name, hit / n):.4f}")
-        print(f"  READING: {words if words == 'undecided' else words + ' wrong labels to explain the silence'}")
+        print(
+            "  their starts after near codas: {:.2f} ({:.2f}-{:.2f})".format(
+                *np.exp(np.percentile(some[:, SILENCE], (50, 5, 95)))
+            )
+        )
+        other = alike(made, name, mc.ANSWERS, seen, SILENCE)
+        print(
+            "  near codas on the beat if the wearer holds back after near codas, with the same silence: {:.1f}% ({:.1f}-{:.1f})".format(
+                *(100 * np.percentile(other[:, BEATS], (50, 5, 95)))
+            )
+        )
+        p = verdict(made, name, seen)
+        print(f"  p of wrong labels {p[0]:.4f}, p of holding back after near codas {p[1]:.4f}")
+        print(f"  READING: {mc.reading(p)}")
 
 
 def self_test():
@@ -220,6 +264,12 @@ def self_test():
     made, _ = mc.world([t], rng, share=0.2)
     n, hit = share(made, False)
     assert hit > 40  # most of the 80 hidden codas are found, not those beside another hidden one
+    quiet = hold(t, rng, 0.0, False)
+    ends = np.sort(t.others[:, 1])
+    since = quiet.start - np.append(-np.inf, ends)[np.searchsorted(ends, quiet.start, "right")]
+    assert (since >= mc.CUE).all() and 100 < len(quiet.start) < 400
+    t.far[:] = True
+    assert len(hold(t, rng, 0.0, False).start) == 400  # nothing is held back after far codas
     print("self-tests passed")
 
 
