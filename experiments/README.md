@@ -35481,6 +35481,26 @@ ms². Inconclusive. The displaced-pair check reports
 38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
 No mixes or audio required.
 
+## W04 disjoint mild peers
+
+[Plan](w04-disjoint-peers-plan.md) · [Result](../discoveries/fourth-click-new-encounters.md#does-reusing-mild-peers-account-for-the-excess) · [Scorer](w04_disjoint_peers.py).
+
+From the repository root:
+
+```sh
+python -I experiments/w04_disjoint_peers.py
+```
+
+The scorer verifies both pinned #28 CSVs and prints the original 7/19
+against 1/3, followed by 19 disjoint pairs, an excess of +6 to +7 and
+a minimum of +4 when 16 May 2018 is removed. It prints the exact
+bounds by date key and after every physical-date deletion, plus
+locators for short sharp calls and rows without peers. A separate
+Cartesian enumeration allowed each sharp row to take no peer or one
+of its published peers, rejected repeated mild IDs and independently
+reproduced each maximum pair count and contrast bound.
+
+
 ## Fourth click outside the launch comparison
 
 [T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
