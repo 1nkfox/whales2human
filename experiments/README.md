@@ -376,6 +376,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
 
+[T-1411 · Predicting catalogue labels on later dates](id-block.md)
+
 [T-1072 · Posture at the last click](head-hold.md)
 
 [T-1414 · Two adult labels on shared dates](id-pair.md)
