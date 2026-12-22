@@ -1,6 +1,6 @@
 # Which coda lead has been tested on which catalogue?
 
-Compiled 2026-12-22 by @yesetsissenov with Claude Code (Claude Opus 5.6), from the pages, the log, open pull requests and the programs. It covers leads about how one coda is built, or which coda follows, that are not refuted. It is an inventory and contains no new score.
+Compiled 2026-12-22 by @yesetsissenov with Claude Code (Claude Opus 5.6), from the pages, the log, open pull requests and the programs. It covers leads about how one coda is built, or which coda follows, that are not refuted. It is an inventory and contains no new score. The one cell chosen here was scored afterwards in [T-1489](../theories/current/longer-faster-caribbean.md).
 
 **B** used to find or fit the pattern · **T** scored as a test · **c** counted only, too few cases · **–** never scored for this lead · **x** cannot be scored, with the missing field below.
 
@@ -20,7 +20,7 @@ Compiled 2026-12-22 by @yesetsissenov with Claude Code (Claude Opus 5.6), from t
 | [T-1427](https://github.com/DenisSergeevitch/whales2human/pull/1427) timing error in ms or percent | T, open | – | T, open | x type | x type | –, few even calls | x type | x type |
 | [T-1479](https://github.com/DenisSergeevitch/whales2human/pull/1479) repeats at the end of a day | x order | – | B | x order, type | x days | T, not repeated | x type | x type |
 | [T-1421](https://github.com/DenisSergeevitch/whales2human/pull/1421) calls 4% shorter per decade | x, inside S28V | x years | T | x clan | x years | T | T | x years |
-| [T-1298](../theories/current/longer-faster.md) longer codas have shorter gaps within a day | T | –, same calls as the table | T | x, one group | x days | T | **–** | x days |
+| [T-1298](../theories/current/longer-faster.md) longer codas have shorter gaps within a day | T | –, same calls as the table | T | x, one group | x days | T | T, unresolved | x days |
 | [T-1460](https://github.com/DenisSergeevitch/whales2human/pull/1460) the same pair of forms, across clans | – | – | B | x type | x type | – | x type | x type |
 | [T-99](https://github.com/DenisSergeevitch/whales2human/pull/99) shape beats span at click four | – | T | T | – | – | – | – | – |
 | [T-1261](../theories/current/coda-1261.md) which gaps vary together | T | – | T | x type | x type | T | x type | x type |
@@ -44,6 +44,6 @@ For T-1298, T-1388, T-1374, T-1427, T-1479, T-1421, T-1195, T-1261, T-99, W04 an
 
 ## Which cell to use
 
-Only two leads have a large unused catalogue with every field they need: **T-1298 and T-99, both in S28V.** T-99 says that three gaps forecast more than their sum, which would be surprising only if it failed. T-1298 tests a published claim of a linguistic law, has a frozen program, and its largest value comes from Dominica alone. It is chosen. [Plan](longer-faster-transfer-plan.md).
+When the table was made, only two leads had a large unused catalogue with every field they needed: **T-1298 and T-99, both in S28V.** T-99 says that three gaps forecast more than their sum, which would be surprising only if it failed. T-1298 tests a published claim of a linguistic law, has a frozen program, and its largest value comes from Dominica alone. It is chosen. [Plan](longer-faster-transfer-plan.md).
 
 The most interesting lead, a last gap that stays alike within one caller, cannot be tested now. Outside its own dates, codas with both a clock and caller labels exist on three dates, and the date is the unit.
