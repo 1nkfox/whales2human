@@ -72,6 +72,28 @@ Split each REC at pooled gaps over eight seconds. Independently randomize each r
 
 Upper fraction counts draws at least as accurate as observed, adding one to numerator and denominator (999 draws per control, seed 1637). Windows overlap. These are reference distributions conditional on selected bouts, not confidence intervals. Without 061b the rule hit 13/25 (52%). Only three dates contributed against four required. The observed margin over local shuffling was just 1.1 percentage points. Retire the priority interpretation here. Test independent localized trios across dates, enriching for different onset and finish orders and allowing no start or an outside role.
 
+## Does a skipped role get the following turn?
+
+**No detectable extra priority.** [#482](../current/skipped-turns.md) asked whether a partner waits through a missed timing window. Here a skip means a failed order forecast. It need not indicate a missed call or an expected beat.
+
+Take two consecutive eligible forecasts with unique oldest choices, using three consecutive starts within a REC. If the oldest role is passed over at the middle start, it is still oldest. Does it now win more often than a newly oldest role after a correct first prediction? For example, after A, B, C, B the rule still picks A. After A, B, C, A it picks B. Conditioning on a miss can select slower roles or longer pauses, so rerun the whole selection in every control.
+
+| Timing | After miss | After hit | Difference in percentage points |
+|---|---:|---:|---:|
+| Recorded | 21/45 (46.7%) | 65/97 (67.0%) | −20.3 |
+| Adjacent gap swaps | 45.6% | 64.8% | −19.2 |
+| All gaps permuted within role and bout | 42.6% | 62.9% | −20.4 |
+| Circular rotation | 37.3% | 60.3% | −23.0 |
+
+The primary adjacent-swap difference ranged from −30.5 to −7.8 points across the central 95% of 999 draws. The observed contrast was 1.1 points below its mean (upper fraction .570). The rate after a miss alone exceeded the control by just 1.1 points. Neither compensation nor deliberate exclusion follows from these records.
+
+- 061b contributed 18/39 vs 58/88, 078a contributed 3/5 vs 7/9 and 090a contributed 0/1 with no comparison. Only two dates supported both conditions against four required. Dropping 061b left 3/6 vs 7/9.
+- Greedily retaining triples without shared starts gave 11/21 vs 26/39. History can still overlap. Opposing 2 ms shifts left counts unchanged.
+- Keeping the passed-over role even beyond eight seconds at the second forecast gave 23/65. Outside, tied and absent successors still do not qualify.
+- The [plan](../../experiments/three-cadence/queue-plan.md) preceded these scores. A decimal reconstruction worked backwards from each target and checked all triples including the extended cases. It caught a REC label error in development, corrected before replay. The simulations use the primary code only.
+
+Next test continuously recorded, individually localized trios. Predict each caller's due time from earlier intervals, then compare the other two callers' delays after a missed window to matched windows with similar individual tempos. This would test yielding more directly.
+
 ## Replay
 
 Python 3.12, NumPy 2.3.5 and curl. Use [pinned hashes](../../experiments/inputs.sha256). No raw files included. Separate redistribution terms unclear. No manual steps.

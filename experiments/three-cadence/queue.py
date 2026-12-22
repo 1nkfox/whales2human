@@ -28,21 +28,42 @@ blocks = {rec: sorted((x[0], a, i, x[-1]) for i, (a, x) in block.items())
           for rec, block in sorted(data.items()) if set(trio) <= {a for a, x in block.values()}}
 
 
-def forecasts(events, detailed=False):
+def forecasts(events, rec=None):
+    detailed = rec is not None
     last, ends = {}, {}
     n = wins = 0
+    prior = -2
+    free = 0
+    totals = [0]*4
     for j, (s, a, i, e) in enumerate(events):
         last[a] = s
         ends[a] = max(e, ends.get(a, e))
         if j == len(events)-1 or events[j+1][0] == s or (j and events[j-1][0] == s):
             continue
-        if any(r not in last or last[r] < s-W for r in trio):
+        if any(r not in last for r in trio):
             continue
         t, b, k, _ = events[j+1]
         valid = t-s <= W and b in trio and (j+2 == len(events) or events[j+2][0] != t)
         order = sorted(trio, key=last.get)
         oldest = [r for r in trio if last[r] == last[order[0]]]
         hit = int(b in oldest)/len(oldest)
+        recent = last[order[0]] >= s-W
+        if valid and len(oldest) == 1:
+            if prior == j-1:
+                if detailed:
+                    print('pair', rec, events[j-1][2], i, k, previous, int(hit), int(recent))
+                if recent:
+                    totals[2*previous] += 1
+                    totals[2*previous+1] += int(hit)
+                    if detailed and j-1 >= free:
+                        spaced[previous].append(int(hit))
+                        free = j+2
+                if detailed and not previous:
+                    extended.append(int(hit))
+            if recent:
+                prior, previous = j, int(hit)
+        if not recent:
+            continue
         if detailed and events[-1][0]-s >= W:
             covered.append((int(valid), hit if valid else 0))
         if not valid:
@@ -66,12 +87,25 @@ def forecasts(events, detailed=False):
                 disagreements.append((hit,end))
             cases.append((rec, row))
             print('case', rec, i, k, b, *row)
-    return n, wins
+    return n, wins, *totals
 
 
 cases, covered, rivals, disagreements = [], [], [], []
-for rec, events in blocks.items():
-    forecasts(events, True)
+spaced, extended = [[], []], []
+observed_rows = [(rec,*forecasts(events, rec)) for rec,events in blocks.items()]
+
+
+def contrast(rows):
+    n0,h0,n1,h1 = map(sum,zip(*(r[3:] for r in rows)))
+    delta = h0/n0-h1/n1 if n0 and n1 else None
+    return n0,h0,n1,h1,delta
+
+
+for day in sorted({r[0][2:6] for r in observed_rows} | {'all','omit061b'}):
+    subset = [r for r in observed_rows if day in ('all',r[0][2:6])
+              or (day=='omit061b' and r[0][2:6]!='061b')]
+    print('contrast',day,*contrast(subset))
+print('spaced',[(len(x),sum(x)) for x in spaced], 'extended',len(extended),sum(extended))
 for key in sorted({r for r,_ in cases} | {r[2:6] for r,_ in cases} | {'all'}):
     rows = [x for r,x in cases if key in (r, r[2:6], 'all')]
     print(key, len(rows), *map(sum,zip(*rows)))
@@ -124,13 +158,22 @@ bouts = [(rec,b) for rec,events in blocks.items() for b in split(events) if set(
 for mode in ('permute','rotate','local'):
     rng = Random(1637)
     rates = defaultdict(list)
+    differences, conditional = [], []
     for _ in range(999):
         draws = [(rec,*simulate(b,mode)) for rec,b in bouts]
+        n0,h0,n1,h1,diff = contrast(draws)
+        if diff is not None:
+            differences.append(diff)
+            conditional.append((h0/n0,h1/n1))
         for omit in ('none','061b'):
-            sub = [(n,w) for r,n,w in draws if r[2:6]!=omit]
+            sub = [(n,w) for r,n,w,*_ in draws if r[2:6]!=omit]
             n,w = map(sum,zip(*sub))
             if n:
                 rates[omit].append(w/n)
+    print("conditional", mode, *map(fmean,zip(*conditional)))
+    print('difference',mode,len(differences),fmean(differences),
+          np.quantile(differences,[.025,.975]),
+          (1+sum(d>=contrast(observed_rows)[-1] for d in differences))/(1+len(differences)))
     for omit,vals in rates.items():
         observed = fmean(x[0] for r,x in cases if r[2:6]!=omit)
         print(mode,omit,len(vals),observed,fmean(vals),np.quantile(vals,[.025,.975]),

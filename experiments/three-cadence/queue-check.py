@@ -57,3 +57,34 @@ for line in out.read_text().splitlines():
         seen += 1
 assert not expected and seen == 182
 print('Verified all five scores on',seen,'cases')
+
+# Work backwards from each target, reconstructing both prior choices.
+pairs = set()
+for rec, rows in blocks.items():
+    sequence = sorted(rows)
+    multiplicity = Counter(x[0] for x in rows)
+    for j in range(2,len(sequence)):
+        first, second, target = sequence[j-2:j+1]
+        if any(multiplicity[x[0]] != 1 for x in (first,second,target)):
+            continue
+        if max(second[2],target[2]) > 3 or max(second[0]-first[0],target[0]-second[0]) > 8:
+            continue
+        history = {r[2]:r[0] for r in sequence[:j-1] if r[2]<=3}
+        if len(history)!=3 or min(history.values()) < first[0]-8:
+            continue
+        winners = [a for a,t in history.items() if t==min(history.values())]
+        if len(winners)!=1:
+            continue
+        previous = int(winners[0]==second[2])
+        history[second[2]] = second[0]
+        winners = [a for a,t in history.items() if t==min(history.values())]
+        if len(winners)==1:
+            pairs.add((rec,first[3],second[3],target[3],previous,int(winners[0]==target[2]),
+                       int(min(history.values())>=second[0]-8)))
+counts = Counter((x[-3],x[-2]) for x in pairs if x[-1])
+for line in out.read_text().splitlines():
+    if line.startswith('pair '):
+        _,rec,*fields = line.split()
+        pairs.remove((rec,*map(int,fields)))
+assert not pairs
+print('Verified consecutive predictions',counts)
