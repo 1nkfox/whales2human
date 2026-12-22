@@ -772,6 +772,19 @@ two absolute errors and saving in µs, followed by the source check.
 Mild rows show the hypothetical delay as a control. Summary errors
 weight dates equally and are in ms.
 
+## Recipient latency (T-80)
+
+The retrospective recipient next-start test is documented in [the frozen plan](recipient-latency-plan.md) and [result](../theories/failed/recipient-latency.md). The observed 10-s return selects the recipient role; this is not a real-time forecast at click five. With the pinned S01 CSV outside the checkout:
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/recipient_latency.py "$D/S01/sperm-whale-dialogues.csv" --rows
+python3 -I experiments/recipient_latency.py "$D/S01/sperm-whale-dialogues.csv" --rows --exclude-disputed
+python3 -I experiments/recipient_latency.py --self-check
+```
+
+The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
@@ -4325,6 +4338,26 @@ approximately overlap the video; they are not aligned cases while the file that
 starts at 15:29 (Table S1, 276 min after 10:53, versus about 261 min in Fig. 6) is unresolved. The frozen rule
 also counted file-start marks and gives 121 and 45. Only `CETI23-278` and
 `CETI23-288` differ. The output gives per-recording counts only.
+
+## Opening changes
+
+For [T-73](../theories/failed/opening-instability.md), use the unchanged
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) from
+[Start with one file](#start-with-one-file). Python 3.11+ standard library
+only, checked with Python 3.13.14. No manual annotation steps.
+
+```sh
+python3 -I experiments/instability.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 89 forecasts, 1/6 changes after a flag vs 10/83 otherwise.
+Equal-date gain +0.000371 missed the [planned minimum](instability-plan.md)
+of +0.005. Shifted gain was −0.000204. The post hoc overlap check left 79
+forecasts with a gain of −0.001030.
+Omit `--cases` for summaries only. Case rows start with REC then five CSV
+line numbers including the header in the count. The two miss columns use
+0.5 for the baseline and updated forecasts. A suspect match compares
+openings across roles. Overlap uses the end of the triggering call.
 
 ## Contributions
 
