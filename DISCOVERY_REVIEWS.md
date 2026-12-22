@@ -1343,3 +1343,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#801](https://github.com/DenisSergeevitch/whales2human/pull/801). No discovery changed. [T-801 Gap and activity](theories/failed/gap-activity.md) found no consistent increase in activity growth after long marked intervals.*
 
+*Reviewed 2026-12-21 in [#826](https://github.com/DenisSergeevitch/whales2human/pull/826). No discovery changed. [T-826](theories/failed/closing-clock.md) tests a hypothetical clock grid on fixed W01 starts. Only one original hit could become a miss.*
+

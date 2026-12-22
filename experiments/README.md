@@ -23543,3 +23543,14 @@ then control. Day lines give count, earlier and later wins, gains
 and losses. Expect later means .508965, .483965, .493813, .397854
 for original, +2 s, −2 s and coda offsets.
 
+## T-826 · Clock origin
+
+Use Python 3.10+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV from the first example. No manual choices.
+
+```sh
+python3 -I experiments/closing.py --dominica "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/closing_clock.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 71/74 originally. Of these 74 triggers, 71, 64 and 56 retain their click at every phase for 1, 5 and 10 ms. [T-826](../theories/failed/closing-clock.md) lists the misses and date deletions.
+
