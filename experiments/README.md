@@ -19351,7 +19351,7 @@ accepted click pairs, 29 and 39 trains, drift `+19.3 ppm` (bootstrap
 window (inconclusive); S2 `1/4` and `0/2` loud trains on the other side
 (frozen, superseded by the levels stage);
 S3 tool balanced accuracy `0.333` abstaining and `0.533` forced
-(provisional on open #748); K1
+(`--views` from #748, merged 2026-12-22); K1
 decoys keep 56–117 of 921 and 0–20 of 414 pairs; K3 sides `0/27` and
 `21/0`; then the per-view listing with row locators and the offset-free
 contrasts. Its full output has SHA-256 `ae2d7def6917503c…` (prefix).
@@ -19380,8 +19380,8 @@ table IPI, tool probability) from the `views.csv` written by
 `caller_audio.py --out "$O"` in
 [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
 (SHA-256 `947bf8b203377adc1b340175297827ab43ca4e42fabef5574c9541db2c27dd9a` at that PR's head).
-#748 is still open, so S3 and the pulse intervals on the page are
-provisional on it. That is the only input from another analysis: the S3 level-only model
+That PR was merged on 2026-12-22, and its [replay](#caller-from-tag-audio) writes the same `views.csv`.
+That is the only input from another analysis: the S3 level-only model
 uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that
 these two tables were skipped.
@@ -24666,6 +24666,14 @@ python3 -I experiments/voice_dependence_review.py --dialogues "$D/S01/sperm-whal
 
 Expect the synthetic self-test to pass, then **47 exchanges on 7 dates**, the primary positive in **45/47** (2–10 s copies) and **46/47** (0.5–2 s copies), and pooled ratios of **1.98**, about **0.56–0.62** and **1.39** for starts under 0.5 s, 1–3 s and 3–4 s apart. `--power` adds the planted table (about a minute in all). The second command is the labelled post hoc shadow check (about a minute and a half); the third reprints the 60-world synthetic false-alarm table (about two minutes). The fourth was written after review: it finds **six pairs** of recordings that are two views of one exchange and rescores all 64 ways of keeping one view each (**41 exchanges**, primary positive in **38–39** and **39–40**, about two minutes); it also names the one date whose mean changes sign, `2014-04-24: not positive in 32 of 64 choices` (2–10 s copies) and `48 of 64` (0.5–2 s copies), one scored exchange. The fifth repeats the post hoc shadow comparison on those 41 exchanges for all 64 choices (about ten minutes): at reset rate 0.2 expect S01 outside the shadow's range at 2–3 s in **63 of 64** choices and at 3–4 s in **61 of 64**, and `fewest bins outside over the fifteen settings: 6 of 12`. See the [frozen plan](voice-dependence-plan.md).
 
+## T-1242 · Gradual count convergence
+
+[Plan](count-convergence-plan.md) · [Report and replay](count-convergence-results.md#coverage-and-replay) ·
+[Verdict](../theories/failed/count-convergence.md). Rebuild 1,433
+returns and 81 paths at four click resolutions. Among unequal starts
+158 responses drew closer against 159.91 expected. Excess path
+shrinkage changed sign across panels.
+
 ## Synchrony build-up
 
 Scores [T-1002](../theories/failed/sync-buildup.md): cross-role onsets within 0.5 s in the early and late halves of each S01 development recording, against within-half shifts. Needs the [quick-start file](#start-with-one-file); fixed seed, no third-party package, about a minute.
@@ -28452,6 +28460,20 @@ PY
 
 Expect 7 upper and 17 lower decisions, with one switch at minute 867.
 
+## Coda 1252
+
+Use Python 3.11+ with NumPy from the repository root. Set D to an external output directory. Both programs reuse [T-1223](coda_1223.py) input validation and [T-1120](coda_1120.py) clock origins. Set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv e454459 (Isojunno et al. with 3S) and CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt f35af43 (Marques et al. and field teams). SHA-256 values in order are `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d` and `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate table terms unclear. Keep inputs and logs outside Git.
+
+```sh
+python3 -IB experiments/coda_1252.py "$TRAIN" "$CLICKS" > "$D/retract.log"
+python3 -IB experiments/coda_1252_check.py "$TRAIN" "$CLICKS" > "$D/direct.log"
+grep '^score ' "$D/retract.log" > "$D/issued"
+grep '^score ' "$D/direct.log" | diff -u "$D/issued" -
+grep '^date 0 ' "$D/retract.log"
+```
+
+Expect an empty diff across 60 rows. Fields give shift in ms, tag or date, policy, initial notices, withdrawals, final false alerts, hits, provisional leads and confirmed leads. Nominal tempo false counts are 10 and 136 against first-resumption counts 8 and 132.
+
 ## Pulse rival
 
 [T-634](../theories/failed/pulse-rival.md) tests if the second reference
@@ -31460,3 +31482,57 @@ Tested with Python 3.13.3 on macOS. The first run takes about two minutes and ke
 
 **Expected output.** 28,790 clicks. The sync pulse in 30, 30, 30 and 29 of 30 files. Edges at 16.27 and 16.06 ms, 25.1 and 24.7 m. 61.3 ms from channel 1 to 4. Least bend 8 degrees in the first two minutes, 28 to 31 from minute 4 (90th percentile). About five sources at the same moment, at most six.
 
+## T-1241 Brief stroke peaks
+
+[Plan](buzz-pulse-plan.md) · [result and coverage](../theories/failed/buzz-pulse.md)
+· [Wensveen et al. S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+Run from the root with Python 3.11 (tested 3.11.14). The scorer reuses
+[the T-570 loader and logistic fit](peak_order.py). Both scripts verify
+the input SHA-256. POSIX class warnings are expected with numeric UTC
+seconds. No manual labels. Keep the input and per-decision output private.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/buzz_pulse.py "$D/Supplementary_data.Rdata" "$D/results.csv"
+"$P" -I experiments/buzz_pulse_check.py "$D/Supplementary_data.Rdata" "$D/results.csv"
+```
+
+Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
+tail .180. The independent checker should exit successfully with 41
+older and 39 recent earlier peaks, then the same primary scores.
+
+## Fourth click outside the launch comparison
+
+[T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
+
+| Option | Source | File | SHA-256 |
+| --- | --- | --- | --- |
+| `--vachon` | [S28V](../SOURCES.md#s28v-caribbean-repertoires), figshare doi:10.6084/m9.figshare.19732274 | `rsos211737_si_002.xlsx` (sheet `FULL`) | `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8` |
+| `--med` | [S28M](../SOURCES.md#s28m-mediterranean-dialects), OSF `w39rm` | `data_MedSpermWhales_RawCodas.csv` | `6e8ddf2e64ec3082e7075de11d49690a6c6d62af62cdb3d1e6dac6ecd94437b7` |
+| `--dominica` | [S01](../SOURCES.md#s01-dominica-dialogues) | `DominicaCodas.csv` | `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45` |
+
+```sh
+python3 -I experiments/w04_transfer.py \
+  --med "$D/downloads/hersh2026-med/data_MedSpermWhales_RawCodas.csv" \
+  --dominica "$D/S01/DominicaCodas.csv" \
+  --vachon "$D/downloads/vachon2022-figshare/rsos211737_si_002.xlsx" \
+  --cases experiments/w04-transfer-cases.csv --by-date experiments/w04-transfer-by-date.csv \
+  --followups --units
+```
+
+Standard library only; we used Python 3.14.10 and it takes about six seconds with all options (`--units` reads the workbook once more). The spreadsheet is read as zipped XML; nothing from the sources is executed. Expect:
+
+* Mediterranean: Balearic 2,752 codas, 5 with ≥ 9 clicks, 4 W01 openings, 1 mild W04 opening; Hellenic 2,539, 108, 5, 0. Clicks range 3–10.
+* Implementation check on older Dominica 2005–2012: **4/11** sharp, **6/271** mild, **4/7 vs 1.00** matched, as published.
+* S28V: 18,063 rows; 8,625 dropped (2005–2016); 3 bad interval counts; 11 duplicate views; 9,424 kept; 712 mild and 24 sharp openings. Sharp 8/24, mild 11/712. **Matched 7/19 vs 0.33** on 9 date keys (5 up, 0 down), bootstrap 95% interval for O − E [2.67, 11.00], **VERDICT: TRANSFER HOLDS**.
+* The Poisson-binomial line prints 0.0000 and says it is degenerate (only 1 of 19 cases has a nonzero peer fraction). Peer slots: 45 five-click, 7 six-click, 1 seven-click.
+* Follow-ups (exploratory): day-only grouping 7/19 vs 0.33; all same-date codas with ≥ 4 clicks as the null, 8/24 vs 1.40; equal weight per date key 28.7% vs 1.2%; by recording source, 1981–1995 numeric files 4/10 vs 0.33, DSWP18 files 3/5 vs 0, other 2018–2020 sources 0/4 vs 0 (matched).
+* Unit labels (`--units`, descriptive, added in review after the outcome was known): 9 matched date keys, 5 with a hit. `SGUnit` and `FVUnit` are printed as recorded, blank as `(blank)`. The four 1981–1990 keys are blank / `UNK`; 2018-03-21 blank / `R-S`; 2018-05-13 `A1` / `A`; 2018-05-16 blank / `A`; 2020-01-17 blank / `10-13`; 2020-02-21 blank / `19-L`. The labels do not enter the score and do not count independent groups.
+
+Three implementation choices are not spelled out in the plan: gaps are rounded to 7 decimals before the cut-offs, a duplicate view needs every gap within strictly < 2 ms, and the S01 implementation check applies no row checks. An independent second implementation written from the plan tested each alternative (≤ 2 ms, 2.1 ms, 5 ms; no rounding; row checks on) and every count stayed the same. It also reproduced every number above and both CSV checksums. A second analyst, @siriusfreak, [replayed this script and a separately written reader](https://github.com/DenisSergeevitch/whales2human/pull/28#issuecomment-7888222569) and matched all 24 sharp cases and both checksums.
+
+The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` for cases, `00b83d9c…e195` for the per-date table). They are derived from S28V and carry its CC BY 4.0 licence; credit Vachon et al. 2022. The Mediterranean counts are derived from S28M and carry CC BY-SA 4.0. The `expected_sixths` column works as in [fourth-by-day.csv](fourth-by-day.csv): divide its sum by six. The `unit` column of the cases table shows `SGUnit`, or `FVUnit` where `SGUnit` is blank; it is descriptive and left unchanged so the checksum holds. Use `--units` for both columns as recorded.
