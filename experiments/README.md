@@ -1899,7 +1899,7 @@ the reference without 1999 scores 0.08477 (SI is then 38 codas from one 1987
 date, a one-line count on the result page); against the other six reduced
 references 0.110–0.144. The frozen thresholds without 1999 print
 `1/6 medians > 0.10; max 0.10663; S03 0.14071 -> gate supported`, and the
-half-year split prints `gate supported`. The recount (about 6 minutes) now
+half-year split prints `gate supported`. The recount (about 6 minutes idle, over 30 on a loaded machine) now
 also redraws 200 date-spread samples per year with its own stdlib sampler:
 1999 0.14360, 2013 0.10584, `gate uncalibrated` on all seven years and
 `gate supported` without 1999. Its control gives 0.12419, and its p arm
