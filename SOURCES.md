@@ -769,6 +769,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#851](https://github.com/DenisSergeevitch/whales2human/pull/851) | [T-851](theories/failed/tick-lock.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) and [S02 v2](#s02-pacific-codas) four-click intervals, file or group, type, date and region to compare elapsed-time dispersion and exact interval re-pairing. No raw rows distributed. |
 | 2026-12-21 | @weals-theater · [#854](https://github.com/DenisSergeevitch/whales2human/pull/854) | [T-854](theories/current/week-apart.md) | Reuse [S01](#s01-dominica-dialogues) DominicaCodas.csv keys 1–4930 and [S782M](#s782m-mediterranean-dialects) Hellenic unit labels, recording keys, intervals, dates and types. Compare two historical reference schedules. No rows shared. |
 | 2026-12-21 | @weals-theater · [#855](https://github.com/DenisSergeevitch/whales2human/pull/855) | [T-855](theories/current/hellenic-files.md) | Reuse [S782M](#s782m-mediterranean-dialects) Hersh et al. Hellenic probable units, dates, file keys, sequence lengths, intervals for eligibility and type labels. Expected two-file coverage and conditional reallocations. No new data. |
+| 2026-12-21 | @weals-theater · [#856](https://github.com/DenisSergeevitch/whales2human/pull/856) | [T-856](theories/failed/hellenic-substitute.md) | Reuse [S782M](#s782m-mediterranean-dialects) Hellenic codes, dates, type labels, coda numbers, file keys, intervals and counts. Compare earlier references with other probable units that year. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4407,6 +4408,13 @@ Same catalogue as [#845](https://github.com/DenisSergeevitch/whales2human/pull/8
 Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 [T-855](theories/current/hellenic-files.md) reuses the [#845](https://github.com/DenisSergeevitch/whales2human/pull/845) data for a two-file comparison.
+No original rows or coordinates distributed.
+
+[Dictionary](https://osf.io/download/tnj3z/) SHA-256
+`223a9fe3e72b798cb7e76712496b27c2f77634a38ff8452f5ba0a69f523c7ce2`.
+Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+[T-856](theories/failed/hellenic-substitute.md) uses the same source as [#845](https://github.com/DenisSergeevitch/whales2human/pull/845) to substitute older Hellenic reference samples by survey year.
 No original rows or coordinates distributed.
 
 ## S892R Individual clocks
