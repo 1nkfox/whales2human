@@ -804,6 +804,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#1014](https://github.com/DenisSergeevitch/whales2human/pull/1014) | [T03 endpoint losses](theories/failed/edge-types.md) | Reuse [S01](#s01-dominica-dialogues) DominicaCodas.csv at 7228c8e, 2005–2012 only. Train on complete named four- and five-click types, score intact calls and synthetic edge omissions by original label on later dates. Dates, counts and intervals only alongside catalogue types. No raw data included. |
 | 2026-12-21 | @weals-theater · [#1020](https://github.com/DenisSergeevitch/whales2human/pull/1020) | [T-1020](theories/failed/gulf-second-clock.md) | Compare [S1020D](#s1020d-second-by-second-profile) per-second depth and counts with [S429C](#s429c-click-times-of-tagged-sperm-whales) times and depths. Check profile zeros against regular intervals on sw02_254c. |
 | 2026-12-21 | @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048) | [T03 · sixth-abroad](theories/failed/sixth-abroad.md) | [S02](#s02-pacific-codas) · S02 Pacific v2. Select earlier donor blocks outside each target area, match four-gap prefixes and predict the next annotated click within 300 ms. |
+| 2026-12-21 | @weals-theater · [#506](https://github.com/DenisSergeevitch/whales2human/pull/506) | [T-506](theories/current/rhythm-return.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) and Assayag et al. [S19A](#s19a-retagged-deployment) REC, Whale, TsTo, nClicks, ICIs and Duration for returns and interval checks on the 13 single-tag streams of PR 131. Other S01 tags for clock matching only. Shared DSWP recordings plus S19A sw103a. Check [S506M](#s506m-mauritius-transcripts) for coverage. Trace marks, pulse intervals and two controls to [S81A](#s81a-april-annotations). Check [S196T](#s196t-tag-inventory) for rate sensitivity. Search all 1,501 [S07](#s07-wham-clips) clips and two [S506E](#s506e-public-audio-examples) examples for timing candidates using [#81](theories/current/two-tag-order.md#can-we-check-the-first-click-on-audio). S81A correction. The [data statement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11076547/) links to GitHub and does not specify raw audio access. The earlier attribution of a restriction to the authors was unsupported. The sw061b recording remains unavailable in the pinned release. No data redistributed. |
 | 2026-12-21 | @aklto · [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) | [W03 lag check](discoveries/paired-starts.md#does-the-short-lag-pattern-survive-without-the-cutoff) | Reuse the 19 derived opportunities in [paired-starts.csv](experiments/paired-starts.csv), built from [S01](#s01-dominica-dialogues) rows and [S04](#s04-may-recordings) May tracks in [W03](discoveries/paired-starts.md). Recomputed only lag ranks, within-recording reassignments and the earlier call's first gap (`lag_ms − margin_ms`). No new data or external material; no source file was downloaded. |
 | 2026-12-21 | @weals-theater · [#430](https://github.com/DenisSergeevitch/whales2human/pull/430) | [T-244](theories/failed/vowel-move.md) | Correct the [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) input list. Checked Jacobs et al. [S06](#s06-depth-and-posture) v2 hashes against Mendeley metadata and recounted clock matches with [S01](#s01-dominica-dialogues) dates and [S19A](#s19a-retagged-deployment) intervals. The inventory check needed no sensor samples. The subsequent [T-244 replay](experiments/README.md#vowel-and-movement) used ten S06 v2 files and the existing hand and automatic labels from Beguš et al. [S58B](#s58b-spectral-labels). |
 
@@ -2667,7 +2668,9 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 
 ## S81A April annotations
 
-**Shane Gero and the Dominica Sperm Whale Project**. [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view), 2014–2016 tag annotations, workbook dated December 2023. Distributed through the [2014–2016 tag folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp) of [Gubnitsky et al.](#s04-may-recordings). SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`. [T02](theories/current/two-tag-order.md#what-survives-without-a-waveform) reads AllCodas rows 2693, 2705, 2764 and 2775, header included. Compare codaNUM2018, REC, TsTo, nClicks, ICI1–4 and IPI1–5 to the same April recordings in [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment). No separate workbook license identified. Link only. [S01 authors report restricted raw audio access](https://www.nature.com/articles/s41467-024-47221-8#data-availability).
+**Shane Gero and the Dominica Sperm Whale Project**. [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view), 2014–2016 tag annotations, workbook dated December 2023. Distributed through the [2014–2016 tag folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp) of [Gubnitsky et al.](#s04-may-recordings). SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`. [T02](theories/current/two-tag-order.md#what-survives-without-a-waveform) reads AllCodas rows 2693, 2705, 2764 and 2775, header included. Compare codaNUM2018, REC, TsTo, nClicks, ICI1–4 and IPI1–5 to the same April recordings in [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment). No separate workbook license identified. Link only. The [S01 data statement](https://www.nature.com/articles/s41467-024-47221-8#data-availability) points to GitHub. It gives no access terms for the raw recordings.
+
+[T-506](theories/current/rhythm-return.md) checked [the pinned S01 release](https://github.com/Project-CETI/sw-combinatoriality/tree/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data). The pinned release supplies the dialogue table. We found no original sw061b audio file there. Access to the recording remains unverified.
 
 ## S81O Coda overlap study
 
@@ -5378,3 +5381,31 @@ and S285A Rankin et al. [Adrift markers](https://github.com/SAEL-SWFSC/Adrift/tr
 ## S1020D Second by second profile
 
 Tiago A. Marques, Carolina S. Marques and Kalliopi C. Gkikopoulou (2023), [A sperm whale cautionary tale about estimating acoustic cue rates for deep divers](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/29221/Marques_2023_JASA_Sperm-whale-cautionary_AAM.pdf?sequence=1#page=7), JASA 154. The methods describe supervised detection and manual checking. Credit the DTAG field and annotation teams and Mark Johnson for the profile, as stated in the [Figure 1 code](https://github.com/TiagoAMarques/DeepDiverCueRates/blob/9b41514eee37fac4e6d271cb870746800523cd35/SuppPub1.Rmd#L118-L166). [Data archive, revision 9b41514](https://github.com/TiagoAMarques/DeepDiverCueRates/blob/9b41514eee37fac4e6d271cb870746800523cd35/data_article_cue_rate_depth_profile_sw02_254c.rda), 522,382 bytes, SHA-256 `638955234a5a44f64a9b82a1e9a96f3d32e237d8eea2240ab4594a060dfd6d1d`. Use only `depthprof1` for sw02_254c. Read the original second, depth, nclick and countdives before the plotted initial exclusion. The [transformation report](https://github.com/TiagoAMarques/DeepDiverCueRates/blob/9b41514eee37fac4e6d271cb870746800523cd35/SuppPub1.Rmd#L63-L68) is described but not included in the supplement. Separate redistribution terms unclear. No data or figure copied.
+
+## S506M Mauritius transcripts
+
+**José Coch, Lara Berkenbaum and Olivier Adam** (2024).
+[Text mining and sperm whale communication](https://www.egc.asso.fr/wp-content/uploads/egc2024_atelier_TextMine.pdf#page=28)
+(title translated), EGC 2024, Atelier TextMine, section 3, printed
+p. 20 (PDF p. 28). Longitude 181 fieldwork in 2013–2019 for
+Maubidick with Un Océan de Vie. The study describes 138 exchanges
+and 1,622 codas. Participants can be known while the single audio
+channel prevents assigning each sequence to a caller.
+[T-506](theories/current/rhythm-return.md) checked coverage only on
+21 December 2026. No separate reuse terms identified. No transcripts
+or other content redistributed.
+
+## S506E Public audio examples
+
+**Guy Gubnitsky and Project CETI**, 2025 repository snapshots.
+[T-506](theories/current/rhythm-return.md#where-is-the-disputed-mark)
+tested two additional files for the same sequence of peaks as in
+[S07](#s07-wham-clips). No deployment clock identified. Collection
+credits for these particular excerpts and separate reuse terms could
+not be verified. Links only. No sound or external code redistributed.
+
+* [Coda-detector near-field example](https://github.com/Project-CETI/Coda-detector/blob/9974e04c0ababe93086583cfce512c27beac28d9/Data/Near-field/Near_field_audioclip.flac)
+  (60 kHz mono). SHA-256 `04e75c4331cd52ff1dc3bf1b1ea9f1b675256dcac246c95d89f0b04cb4209636`.
+  See also the detection study credited under [S04](#s04-may-recordings).
+* [Click-separator example](https://github.com/Project-CETI/Click-separator/blob/8aee41a51bc997fde1e4ffef2fc5c815eab2639a/Audio/Clicks_example.wav)
+  (96 kHz mono). SHA-256 `8b097aaf1a3b674213e5e3e44f4ec9351305e60e0fc79ba5f0de5f2df63f6043`.
