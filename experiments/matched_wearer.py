@@ -1,4 +1,4 @@
-"""Usage: python3 -I experiments/matched_wearer.py DATA_DIR [--gate | --test | --placebo-wj]
+"""Usage: python3 -I experiments/matched_wearer.py DATA_DIR [--gate | --test | --placebo-wj | --null LABELS]
 
 Matched replies and the tag wearer (T-959): does another voice's coda that copies the wearer's last coda (T-131's
 rule) change the wearer's start rate at equal time in its own calling cycle? See matched-wearer-plan.md. DATA_DIR
@@ -325,6 +325,24 @@ def placebo_wj(cu, m, oc, data):
     cue_counts(S, S.status(placebo=True), "Placebo:")
 
 
+def null_shape(cu, m, oc, data, labels):
+    """Post hoc, added after the maintainer's review: where the permuted Delta lie, for the real cue ("copied") or for
+    the placebo coda's labels, by the scored run's own permutation procedure."""
+    groups, own, clip_of = cu.cohorts(m, oc, data)
+    S = Setup(cu, oc, groups, own, clip_of)
+    B, status = S.base(oc.risk_sets(S.ivs)), S.status(placebo=labels == "placebo")
+    d, _ = delta_fit(oc, design(B, status))
+    null = sorted(permute(oc, B, status, units(S, status)))
+
+    def at(share):
+        i, rest = divmod(share * (len(null) - 1), 1)
+        return null[int(i)] + rest * (null[min(int(i) + 1, len(null) - 1)] - null[int(i)])
+    lo, hi, two = pvals(d, null)
+    print(f"{labels} labels: Delta {d:.6f}; {len(null)} permutations: mean {sum(null) / len(null):.6f}, central 95% "
+          f"{at(0.025):.6f} to {at(0.975):.6f}, range {null[0]:.6f} to {null[-1]:.6f}; permutation p_lower {lo:.4f}, "
+          f"p_upper {hi:.4f}, p_two {two:.4f}")
+
+
 def world(oc, kind, seed, tags=4, n=400):
     """Wearer 4-click codas (gaps 0.25 s), gaps 1 s + Exp(3 s). Other codas begin every 1-10 s, half 4-click with
     the wearer's rhythm, half 3-click at 0.2 s. match: a wearer start planned more than 0.25 s after the latest
@@ -397,12 +415,15 @@ def main():
     mode.add_argument("--gate", action="store_true")
     mode.add_argument("--test", action="store_true")
     mode.add_argument("--placebo-wj", action="store_true", help="post hoc check, added after scoring")
+    mode.add_argument("--null", choices=("copied", "placebo"), help="post hoc: where the permuted Delta lie")
     args = parser.parse_args()
     cu, m, oc = load(args.data_dir)
     if args.test:
         return self_test(cu, oc)
     if args.placebo_wj:
         return placebo_wj(cu, m, oc, args.data_dir)
+    if args.null:
+        return null_shape(cu, m, oc, args.data_dir, args.null)
     run(cu, m, oc, args.data_dir, args.gate)
 
 

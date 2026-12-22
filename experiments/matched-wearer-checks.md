@@ -126,3 +126,12 @@ longest retained follow-up 60.00 s (HORIZON 60 s); latest cue coda end 59.72 s a
 placebo coda is the silence's opening coda W_j: 0 of 970 cue codas
 Placebo: cue codas ending inside retained silences: S04: matched 28, unmatched 97, unknown 9; S19A: matched 363, unmatched 370, unknown 103; W clicks 3-4: matched 15, unmatched 40, unknown 14; W clicks 5: matched 332, unmatched 323, unknown 83; W clicks 6-40: matched 44, unmatched 104, unknown 15
 ```
+
+### Where the shuffled labels lie (post hoc)
+
+Added on 22 December 2026 after the maintainer's review. The modes `matched_wearer.py "$D" --null copied` and `--null placebo` repeat the scored run's permutation procedure and print where the permuted Δ lie. The scored run printed only p-values, and none for the placebo. Output:
+
+```text
+copied labels: Delta -0.146001; 499 permutations: mean -0.102933, central 95% -0.240496 to 0.048667, range -0.332583 to 0.117809; permutation p_lower 0.2920, p_upper 0.7100, p_two 0.5840
+placebo labels: Delta -0.207759; 499 permutations: mean -0.178109, central 95% -0.315661 to -0.042156, range -0.375133 to 0.077801; permutation p_lower 0.3580, p_upper 0.6440, p_two 0.7160
+```
