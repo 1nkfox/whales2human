@@ -451,6 +451,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1637](https://github.com/DenisSergeevitch/whales2human/pull/1637). No discovery changed. [Three-role timing](theories/failed/three-cadence.md) did not stabilize group counts and only two dates supported the period comparison. Three dates supported the wider queue check, close to locally shuffled timing. No extra priority after a miss.*
 
+*2026-12-23 · @ERuban · [#1753](https://github.com/DenisSergeevitch/whales2human/pull/1753). No discovery changed. [Familiar openings](experiments/reunion/README.md) worsened forecasts of matching return types. The count alone cannot establish coordination; this does not change W03’s observation about when the two voices began.*
+
 *2026-12-22 · @ERuban · [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604). No discovery changed. [Paired return times](experiments/duet/README.md) tests when both labels start again, not the initial switch in W03. The gain over a stricter shared clock depended on one date and the planned update failed in May.*
 
 *2026-12-22 · @Nafarion · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360). No discovery changed. [Duration and shape](theories/failed/duration-shape.md) failed the planned robustness tests on reused recordings. The selected 8i exception lacks independent replication. No listener or progress check changes.*
