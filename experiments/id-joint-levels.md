@@ -53,6 +53,28 @@ windows even when the proposed grouping is wrong. Divide the same
 numerators by 154 for the all-attempt rate. A low rate under that
 definition can result from frequent abstention upstream.
 
+## Restricting the identity catalogue to earlier dates
+
+A second post hoc check changes only the references for naming.
+The grouping fit still uses later recordings from a different corpus,
+so this cannot simulate fully prospective training. Use each 2005
+date only after it has passed. The first-decision column counts
+the earliest issued assignment in each merged crop.
+
+| Grouping model | Proposals | Named | Correct | First correct / issued |
+|---|---:|---:|---:|---:|
+| S04 TLS at .80 |15|3|2|2/3|
+| Remote TL at .80 |23|7|6|3/4|
+| Remote TL at .24678294 |39|10|9|3/4|
+
+Seven original S04 TLS proposals had an empty catalogue on January 23.
+All four proposals on February 1 lacked 5130. No names were issued
+in those cases. The fitted Remote TL cutoff produced nine correct
+assignments on only three crops, all on February 3 with names 5560
+and 5561. Its one error came on February 17. Repeated overlapping
+windows exaggerate the amount of evidence for naming both tracks.
+The program prints every setting and the individual decisions.
+
 ## What was changed
 
 Use [S04](../SOURCES.md#s04-may-recordings) or

@@ -74,6 +74,37 @@ def single_rows(info, audio, h):
                            curves=[joint["curve"](audio[i], q) for q in t])
 
 
+def chronological(info, test, pred, tag):
+    """Keep the original group decisions. Only the identity gallery is earlier."""
+    outcomes = defaultdict(Counter)
+    first, paired = set(), set()
+    for r, group in zip(test, pred):
+        if not group:
+            continue
+        gallery = defaultdict(list)
+        for day, label, _, _, peak in info.values():
+            if day < r["day"]:
+                gallery[label].append(peak)
+        refs = {label: np.median(values) for label, values in gallery.items()}
+        status = "empty" if not refs else "known" if set(r["names"]) <= refs.keys() else "missing"
+        if not r["y"]:
+            status = "Other"
+        counts = outcomes[status]
+        counts["proposals"] += 1
+        chosen = joint["assign"](r["curves"], group, refs)
+        if chosen is None:
+            continue
+        counts["named"] += 1
+        correct = group == r["y"] and chosen == r["names"]
+        counts["correct"] += int(correct)
+        if r["pair"] not in paired:
+            paired.add(r["pair"])
+            if correct:
+                first.add(r["pair"])
+        print("chronological detail", tag, r["day"], r["pair"], status, chosen, correct)
+    print("chronological", tag, dict(outcomes), "first exact/issued", len(first), len(paired))
+
+
 def main(root, bootstrap):
     h = joint["pinned"](bootstrap,
                         "7efdfd5c51ec6dbacb2924e787ae886c41458bb83b144f6ea6e6fa97eaaf89e9")
@@ -106,6 +137,7 @@ def main(root, bootstrap):
                 data = [joint["outcome"](r, int(v)) for r, v in zip(samples, pred)]
                 pairs, singles = data[:len(test)], data[len(test):]
                 tag = f"{name} {kind} {setting} {threshold:.8f}"
+                chronological(info, test, pred, tag)
                 joint["report"](tag, pairs)
                 joint["report"](tag+" single", singles)
                 for d in sorted({r["day"] for r in pairs}):
