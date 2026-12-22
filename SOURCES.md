@@ -2679,6 +2679,8 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 
 [T-403](theories/failed/size-reply.md) in [#403](https://github.com/DenisSergeevitch/whales2human/pull/403) cites the paper only for the premise that the interval between pulses within one click grows with head and body length, so that a larger IPI on the same tag is read as a larger animal. The size thresholds and every number in the test come from the S19A IPI columns, not from this paper.
 
+[T-548](theories/current/join-cycle.md) in [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) cites the paper only for the same premise, to explain why other-voice codas within 0.10 ms of the wearer's IPI may come from the wearer or from a companion of similar size. Every IPI number comes from the S19A columns. No data, figures or text reused.
+
 ## S27K Konrad thesis
 
 **Christine M. Konrad**. *Kinship in sperm whale society: effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University, Halifax (December 2017). [DalSpace handle 10222/73515](https://dal.scholaris.ca/handle/10222/73515). Copyright Christine M. Konrad, distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts by table and do not reproduce the tables. First written as S16 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
@@ -2948,7 +2950,6 @@ for instrument design and interpretation, with no data or figures reused.
   Journal of Experimental Biology 219(14), 2103–2109. This provides
   context on magnetometers and acceleration. The pitch-fitted
   projection here is a separate procedure.
-[T-548](theories/current/join-cycle.md) in [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) cites the paper only for the same premise, to explain why other-voice codas within 0.10 ms of the wearer's IPI may come from the wearer or from a companion of similar size. Every IPI number comes from the S19A columns. No data, figures or text reused.
 
 ## S299R Regular search trains
 
