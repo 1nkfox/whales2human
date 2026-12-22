@@ -27762,3 +27762,26 @@ checks and the clock and coverage sensitivities.
 
 [Count measurable returns and check the design limit](tempo-support.md) with CPython 3.13. The upper bound and the example at 82 run without recordings.
 
+## T-1115
+
+[Ten company studies](../theories/failed/company-signals.md) · [Plan](company-signals-plan.md) · [Replay](company_signals.py)
+
+Use Python 3.12 and openpyxl 3.1.5. Set `D` to an external directory with
+[DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues),
+[Unit_presence_absence.csv](../SOURCES.md#s120-dominica-pulse-intervals)
+and [rsos211737_si_002.xlsx](../SOURCES.md#s28v-caribbean-repertoires).
+The script checks each digest. No raw audio or location data required.
+
+```sh
+python -I experiments/company_signals.py "$D"
+```
+
+Expect 4,985 eligible S01 rows on 77 dates. Study sizes are
+19, 24, 10, 10, 24, 13, 9, 16, 15 and 8. No study returns `lead`.
+Each `case` gives study, focal code, paired dates, signed gain and row count.
+`components` and `means` use the order in the report. The study line gives
+the sign tail, range after dropping each focal unit, largest-case deletion
+and a separate same-year match count and gain. The last check does not
+apply to study 9. Its `forecast` rows give baseline, adjusted probability
+and next-calendar-day outcome for the current companion.
+

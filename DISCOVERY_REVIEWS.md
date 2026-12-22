@@ -1620,3 +1620,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#944](https://github.com/DenisSergeevitch/whales2human/pull/944). No discovery changed. The [support calculation](experiments/tempo-support.md) sets aside a confirmation on these panels. The association of arrival and rhythm remains untested.*
 
+*Reviewed 2026-12-22 in [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115). No discovery changed. [T-1115](theories/failed/company-signals.md) found no passing prediction across ten company tests. Daily field records do not establish who heard a call or forecast an individual response.*
+
