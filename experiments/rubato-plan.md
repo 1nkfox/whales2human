@@ -146,3 +146,17 @@ different roles. A recorder hearing a coda does not show that B heard it.
 The tag clock is the wearer's; a non-wearer's true emission and hearing
 times are unknown. Missing annotation is not silence: a2 may be absent
 because a coda was not marked. None of this can show causation or meaning.
+
+## Note added 2026-12-22, after maintainer review (frozen text above unchanged)
+
+The sentence "This repository has not tested rubato copying" in *Why this
+question* was wrong. [T-34](../theories/failed/rubato-following.md)
+([PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34)), opened
+a day earlier, asks the same question on the same seven development dates:
+does a listener's next same-length coda move toward a heard coda more than
+toward an unheard coda of the same other role? T-34 was not yet on `main` when
+this plan was frozen, and we missed it among the open pull requests. T-34 is based on S01, this test on S19A, which covers the
+same tags and recordings, so the two are **not independent evidence**. The
+plan, the code and the results are unchanged. What this test adds is stated
+on the [result page](../theories/failed/rubato-pull.md#relation-to-t-34).
+

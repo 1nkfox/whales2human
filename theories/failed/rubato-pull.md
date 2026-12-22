@@ -17,13 +17,20 @@ the heard coda over the unheard one was **Δβ = −0.039** (date bootstrap
 95% −0.197 to +0.710). Adding the heard coda to the listener's own
 history made leave-one-date-out forecasts **worse** (MSE gain
 −0.000103 s²). Under the frozen rule (Δβ ≤ 0 or forecast gain ≤ control
-gain) the verdict is **retire: the shared situation suffices**.
+gain) the verdict is **retire**: no advantage for the heard coda was
+detected. Copying is not excluded.
 
 This does not show that whales never copy each other's tempo. The
 interval is wide, the sign flips when the largest date is removed, and
-only 164 opportunities qualified. It shows that this set of annotations
-gives no evidence that the listener's change follows *what it heard*
-rather than *what both whales were doing at the time*.
+only 164 opportunities qualified, and convergence inside overlapping calls
+could hide copying. It shows only that this set of annotations gives no
+evidence that the listener's change follows *what it heard* rather than
+*what both whales were doing at the time*.
+
+**Same recordings as [T-34](rubato-following.md).** T-34 asked the same
+question a day earlier on the same seven development dates. This page is a
+second analysis of those recordings, not an independent negative. See
+[Relation to T-34](#relation-to-t-34).
 
 ## The test
 
@@ -79,7 +86,7 @@ Per-date slopes are shown only for views with at least 15 opportunities.
 On its own the heard cue has a small positive slope (βP alone +0.130,
 bootstrap 95% +0.002 to +0.252): B's next coda does lean toward A's last
 coda, which reproduces the direction of the published similarity. The
-unheard overlapping coda explains it at least as well.
+unheard overlapping coda fits it at least as well.
 
 | Leave-one-date-out (date-mean MSE, s²) | History | + heard cue | + unheard control |
 | --- | ---: | ---: | ---: |
@@ -126,6 +133,39 @@ control. That comes from the single opportunity on 078c (each date gets
 equal weight); without 078c and 119a (one opportunity each) the heard cue
 is worse than history again. These are views of the
 same encounters, not new evidence.
+
+## Relation to T-34
+
+[T-34](rubato-following.md) ([PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34),
+@ikorfale) tested the same idea on the same seven development dates and
+found no detectable following (D −0.124, date bootstrap −0.303 to +0.014).
+T-34 reads S01; this test reads S19A, which holds the same tags and
+recordings with Gero's coda types added. **The two results are two
+analyses of one dataset, not two independent negatives.** We missed T-34
+when freezing the plan (it was not yet on `main`); the
+[plan note](../../experiments/rubato-plan.md#note-added-2026-12-22-after-maintainer-review-frozen-text-above-unchanged)
+records this.
+
+What this test adds:
+
+- **A control that copying cannot reach.** T-34's unheard control is the
+  other voice's *next* coda after the listener's. Our synthetic check showed
+  that such a control fails when both whales copy each other: the later
+  coda is itself a reply to the listener and absorbs the effect (Δβ −0.036
+  under simulated mutual copying). T-34 names this limit ("mutual following
+  … looks like drift"). We rejected that control before scoring and used
+  the other voice's coda that **starts during** the listener's call, so
+  neither whale can have heard the other's full coda. On synthetic tags the
+  revised contrast separates drift (−0.168) from mutual copying (+0.429).
+- **Coda type instead of click count**, from Gero's labels, and a 0.5 s
+  hearing buffer instead of 0 s.
+- **The same direction.** Both tests find no advantage for the heard coda.
+  Ours has a smaller sample (164 against 546) and a wider interval, because
+  overlapping same-type codas are rarer than later ones.
+
+Neither test excludes copying. Ours remains open to convergence within
+overlapping calls, which T-34's control avoids; T-34's remains open to
+mutual following, which ours avoids.
 
 ## What the comparison cannot exclude
 
