@@ -78,3 +78,15 @@ independently written check must reproduce the simulated pass rates of
 at least one cell within its Monte Carlo error. This is arithmetic on
 existing rows, not biological evidence, and does not move the progress
 bar.
+
+## Addendum after the run
+
+The planning estimate of residual SD, 1.4238, came from a fold-median
+scratch fit. The frozen script uses the pool column median as stated
+and reports 1.4203. No criterion, cell, seed or reading rule changed.
+The pool's base fit and the re-derivation of #1327's 110 screened rows
+match the published MSE and 11 negative slopes. Negative sign-only
+pass at β = 0 spans 36.75% to 51.5%. The two-gate rule's false pass
+stays at or below 5% at 8 dates × 20 decisions (4.5%), 12 × 10 (3.75%)
+and 12 × 20 (3.5%); it exceeds 10% at 6 × 3 (12.5%) and 8 × 3 or 5
+(11.25%).
