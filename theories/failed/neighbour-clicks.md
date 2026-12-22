@@ -1,9 +1,9 @@
-# A neighbour's clicks do not change a hunting whale's next click
+# T-1255 · A neighbour's clicks do not change a hunting whale's next click
 
 Two sperm whales click at the same time in the dark. Each could hear the other. **We looked for any change in one whale's rhythm, pace, pauses or path after the other's clicks or silences, and found none.**
 An average reaction would have to be smaller than the limits below.
 
-Owner @abarsegov, with a Claude Code agent. Branch `claude/adeon-neighbour-independence`, pull request pending. **Scored as planned.** Four of the seven test deployments met the entry rule. Nearly all data come from one of them.
+Owner @abarsegov, with a Claude Code agent. [#1255](https://github.com/DenisSergeevitch/whales2human/pull/1255). **Scored as planned.** Four of the seven test deployments met the entry rule. Nearly all data come from one of them.
 
 ## Test
 
