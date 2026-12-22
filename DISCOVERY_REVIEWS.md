@@ -2060,3 +2060,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · @apodgaiko.* No discovery changed. [T02 late click load](theories/failed/late-click-load.md) raised held-date error on reused annotations. No listener check passed.
 
+*Reviewed 2026-12-22 in [#1313](https://github.com/DenisSergeevitch/whales2human/pull/1313). No discovery changed; progress unchanged. [External gap-end calibration](theories/failed/burst-end-calibration.md) uses Kogia sima, not Physeter, and rejects an 80% timing-eligibility floor (214/383 retrospective pairs still future at earliest gap confirmation, 191/383 with 100 ms more latency). No validated listener or movement outcome, no claim of biological replication or contradiction of the source coordination study.*
+
