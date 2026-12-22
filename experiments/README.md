@@ -27888,6 +27888,26 @@ expectations and near-start split to six decimals) and its case table is
 byte-identical. No
 manual steps.
 
+## Coda 1145
+
+[Faster and smaller periodic movements](../theories/current/coda-1145.md) · [Plan](https://github.com/weals-theater/whales2human/blob/3daa4681d50d1b91b4e1dc6f0359551b39206fa5/experiments/gear-budget-plan.md)
+
+Use Python 3.11+ in an isolated environment, tested with Python 3.14.6. Fetch original files outside the checkout. Both programs verify SHA-256 before use. Set the shell variables below to local paths. No manual click matching.
+
+- CLICKS is [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from Marques and the tag teams, revision f35af43, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate license unclear.
+- ROLES is [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- MOTION is a directory containing six [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files from Jacobs et al. and DSWP (CC BY 4.0). Use sw14_119a/b, sw15_078b/c and sw15_090a/b with prh10.mat appended to each tag. See [file checksums](inputs.sha256). The fixed offsets from [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) are in both programs. D is a separate output directory. Keep files and logs local.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1145.py "$CLICKS" "$ROLES" "$MOTION" --cases > "$D/main.log"
+python3 -IB experiments/coda_1145_check.py "$CLICKS" "$ROLES" "$MOTION" --cases > "$D/check.log"
+grep '^case ' "$D/main.log" | diff -u - "$D/check.log"
+grep '^mean 0 cue none' "$D/main.log"
+```
+
+Expect an empty diff across 26851 case lines. The first mean is 0.35388454 0.34589560 0.34269019 0.34583101 0.34962485 -0.00798895. The columns are updated, shared, B alone, reversed, unresolved sham and shared minus updated. Case order is clock shift, B tag, q seconds, cue flag, zero-based outcome, prior change, depth separation, resolution, alternate trigger, then five squared errors. After shifts 0, −1, +1 both programs repeat at zero shift without the magnetic condition and with the original magnetic condition at zero lead, in that order. For the initial extra angle screen append `--strict` to both Python calls. The main program prints counts, losses and omissions even without `--cases`.
+
 ## May onset join
 
 [T-493](../theories/current/may-join.md) · [plan](may-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256)), plus sw140b 19, 21 and 26 read **for the cross-view wearer-credit screen only** (checked against [sensor-shape.sha256](sensor-shape.sha256); never scored) and the [S19A](../SOURCES.md#s19a-retagged-deployment) table in `$D/S19A/` (`Tag` and `Date` only, to check the day-of-year date convention). Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
