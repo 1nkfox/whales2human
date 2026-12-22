@@ -177,5 +177,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-934 · Paired forecast limits](paired-gates.md) | Measure whether two frozen forecasts differ enough on new encounters before revealing answers. |
 | [T-935 · Role history and horizon](role-horizon.md) | Three spectral forecasts lose to zero change. Seek new dates with consecutive pulse triples and more label events for the five open tests. |
 | [T-936 · Gap position and acceleration](motion-transfer-test.md) | The first gap beat unordered timing on only one of two omitted dates. Add new dates with synchronized motion and identified roles. |
+| [T-946 · Other numbered roles](role-transfer.md) | Pooling additional roles makes two forecasts testable and both lose to constants. Seek independent dates for the five sparse role 2 forecasts. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

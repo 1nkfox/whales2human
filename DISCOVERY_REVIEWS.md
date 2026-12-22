@@ -1141,3 +1141,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#945](https://github.com/DenisSergeevitch/whales2human/pull/945). No discovery changed. [Holding out wearers](theories/failed/wearer-transfer.md) gave a small unstable loss to an order control on alternate tags. No new encounter identified.*
 
+*Reviewed 2026-12-21 in [#946](https://github.com/DenisSergeevitch/whales2human/pull/946). No discovery changed. [Other numbered roles](theories/current/role-transfer.md) add no dates and the two supported pooled forecasts lose to constant controls. Original forecasts remain sparse.*
+
