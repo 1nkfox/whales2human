@@ -7,8 +7,8 @@ on two dates. With local activity, movement and orientation included,
 depth increased mean error even after separate tuning.
 
 [#1172](https://github.com/DenisSergeevitch/whales2human/pull/1172)
-found that smaller forecast variance accounted for the manual within-day
-gain arithmetically. Moving every probability toward the same rate also
+reported linked variance and covariance terms. Its revised matched-spread
+diagnostic recovered only part of the manual within-day gain. Moving every probability toward the same rate also
 changes day means and attenuates useful differences between calls. A
 depth update can move different calls in different directions. This
 failure rules out only this particular replacement on these recordings.
