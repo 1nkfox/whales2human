@@ -21998,6 +21998,17 @@ thinned, first and second R times in ms (−1 if absent), probabilities B
 and B+R, and gain in nats. Use `awk '$1=="row" && $6!=$8' scores.txt`
 to inspect all disagreements between R and the target.
 
+## T-263
+
+[Does a more regular coda invite a quicker reply?](../theories/failed/regular-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/regular_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/regular_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00047** (1/7 dates), p = 0.9101 (shuffle) and 0.9221 (rotation), verdict `FAIL`, and +0.00089 on the later dates. The [report](../theories/failed/regular-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Year decay
 
 [T-830](../theories/failed/year-decay.md) uses the full [S01](../SOURCES.md#s01-dominica-dialogues)
@@ -22899,6 +22910,17 @@ report order, triples, dates and losses. Compare 20 rows of losses
 in order of added cue, history alone, training constant and substituted
 string. The last is absent for alternate tags. Expect question 4 on
 all tags to give .021367266, .021826596, .017235083 and .021357010.
+
+## T-264
+
+[Is a regular coda answered with a regular coda?](../theories/failed/regularity-following.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/regularity_following.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/regularity_following_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00010** (5/7 dates), p = 0.3067 (shuffle) and 0.7802 (rotation), verdict `FAIL`, and +0.00053 on the later dates. The [report](../theories/failed/regularity-following.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## Three fourth pulse controls
 
@@ -24369,6 +24391,17 @@ strict and loose counts. Clock gives gap and time rates, then counts.
 Loss gives Brier for history, added cue, frequency and matched.
 The independent score checks cover 1,314 and 3,474 forecasts before
 subsetting and each of the resulting mean losses.
+
+## T-265
+
+[When a whale speeds up a repeated coda, does another reply sooner?](../theories/failed/speedup-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/speedup_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/speedup_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00024** (4/7 dates), p = 0.6953 (shuffle) and 0.6973 (rotation), verdict `FAIL`, and −0.00145 on the later dates. The [report](../theories/failed/speedup-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## Faint groups
 
@@ -25975,6 +26008,17 @@ one of 3655 two-run deletions and one of 86 sliding hours giving
 for the full series precedes the failed two-run challenge. The
 review checks give zero folded width on runs 42 and 45 alone and
 1378.572088 m on runs 42, 45, 58, 74 and 85 at 50 ppm before slack.
+
+## T-267
+
+[Does a run of identical codas silence the others?](../theories/failed/stereotyped-run.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/stereotyped_run.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/stereotyped_run_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00127** (2/7 dates), p = 0.9950 (shuffle) and 0.9700 (rotation), verdict `FAIL`, and +0.00177 on the later dates. The [report](../theories/failed/stereotyped-run.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## T03 · A 100 ms silence timer lost to counting on Pacific dates
 
