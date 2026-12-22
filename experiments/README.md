@@ -25141,6 +25141,33 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Orienting the fifth waveform
+
+[T-1023 plan](wave-arrow-plan.md)
+· [Report](../theories/current/wave-arrow.md)
+
+Use Python 3.10+ with NumPy, SciPy, SoundFile and xlrd.
+Under D/S04 put all 27 sheet and FLAC pairs from
+[Gubnitsky et al.](../SOURCES.md#s04-may-recordings).
+Both commands pin the 27 relevant rows in the [sheet](inputs.sha256)
+and [audio](may-audio.sha256) lists and verify all files.
+
+```sh
+python3 -IB experiments/wave_arrow.py "$D"
+python3 -IB experiments/wave_arrow_check.py "$D"
+```
+
+Row fields give May day, file, flag, target and control sheet
+rows, any full-scale sample in the pair, then doubled scores
+in plan order for own history, fourth, paired history and
+later energy. File fields give the four primary accuracies.
+Test fields give the same four and four sets of gains versus
+fourth, paired history, later energy and chance. These sets
+give mean, worst file omission, adjusted lower bound and
+full-scale-free mean. Expect 206 and 104 decisions. Independent
+checking uses the same file list and compares against a second
+calculation. Expect primary totals of 192 and 99.
+
 ## Missing marks on seven dates
 
 [T-1022 plan](hidden-dates-plan.md) · [Report](../theories/current/hidden-dates.md)

@@ -266,5 +266,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1004 · Excluded wearers and units](role-holdout.md) | Delay loses to the training median. Holding out units gives −.0019 over history on all trials and +.0104 on agreeing annotations. Median improves over history, but only four dates vary jointly. Need new linked calls and labels. |
 | [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
 | [T-1022 · Missing marks on seven dates](hidden-dates.md) | Averaging dates equally, all five rules beat the longest gap in May (160 calls) and lost in March (20 calls). Separate edge and middle omissions on audio. |
+| [T-1023 · Orienting a waveform](wave-arrow.md) | Check absolute first differences on new unclipped recordings. The gain over the fourth alone fails the uncertainty check. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
