@@ -235,6 +235,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-806 · Returning individual codes](coda-806.md) | Repeat on new dates from other units with independently checked attribution and types fixed in advance. |
 | [T-817 · Pair totals in a five-click coda](coda-817.md) | Compare these contrasts on new dates against a smooth tempo model measured on separate calls with independent timing. |
 | [T-773 · A budget of 16 clicks](ipibudget.md) | Test grid versus one random click per stratum on independent dates with known callers. |
+| [T-1120 · How does B leave a regular click train?](coda-1120.md) | Test verified arrivals on new pairs with more distinct switches into buzzing. |
 | [T-811 · Can the receiver level difference carry to the next click?](coda-811.md) | Repeat on separate synchronized deployments with calibrated hydrophones and verified direct arrivals. Compare against a gain estimated from the full earlier part of the row. |
 | [T-815 · Local continuity in the Dominica catalogue](coda-815.md) | Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training. |
 | [T-820 · Time direction inside a pulse](coda-820.md) | Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction. |
