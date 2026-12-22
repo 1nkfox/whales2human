@@ -30881,6 +30881,30 @@ python3 -IB experiments/coda_1220_check.py /path/to/S04
 
 For May 20 and 23 expect transferred hits in order strongest, earliest, median delay, supplied delay of 473, 496, 797, 1609 out of 1728 and 81, 81, 360, 705 out of 864. Median alarms on B alone are 263 and 15. Recalibrating locally gives 564 and 434 hits at 86 and 43 alarms. The check uses the main script to verify and extract inputs, then independently reconstructs trials, computes convolutions, thresholds and counts. The decoy condition replaces the final reflection with a distinct donor. No animal reaction is scored.
 
+## Which of two companions buzzes next?
+
+[T01 / #1506](../theories/failed/triad-buzz-choice.md) tests a fixed odds
+increase for the nearer-in-depth candidate after a third tag's
+feeding buzz flag. Use the original `Manuscript_mtab_etab.Rd` from
+[Isojunno and the field teams, S148M](../SOURCES.md#s148m-norwegian-minute-records).
+The readers verify the archive digest. Replayed with Python 3.11.9,
+NumPy 1.26.4 and rdata 1.0.0. Put the archive and row output outside
+the checkout. Set D to the archive directory and O to the output CSV.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -IB experiments/triad-buzz-choice/score.py "$D/Manuscript_mtab_etab.Rd" --rows "$O"
+python -IB experiments/triad-buzz-choice/check.py "$D/Manuscript_mtab_etab.Rd" "$O"
+```
+
+Both report 160 choices after the cue with Brier .116329282 to .116027586
+and 163 before with .122137967 to .120491811. The checker independently
+reads the target labels from archive row pointers, checks the selection
+of the target minutes and recalculates both scores from the forecasts.
+The optional row output contains the full list of decisions and misses.
+`rdata` can warn about the R POSIXct class. Both readers use its numeric
+archive times.
+
+
 ## Third whale and depth gap
 
 [T-641](../theories/failed/third-depth.md) · [Plan and SHA-256 pins](third-depth-plan.md).
