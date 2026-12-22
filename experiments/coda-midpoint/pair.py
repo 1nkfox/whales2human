@@ -126,7 +126,9 @@ def paired_links(root, lookup, mismatch):
             )
             credited = int(d["s"] < 0)
             nearer = all(ipi[i] is not None for i in ids) and voice.nearer(
-                (ipi[ids[0]] + ipi[ids[1]]) / 2, signatures[credited], signatures[1 - credited]
+                (ipi[ids[0]] + ipi[ids[1]]) / 2,
+                signatures[credited],
+                signatures[1 - credited],
             )
             tally["linked"] += 1
             tally["nearer"] += nearer
@@ -168,22 +170,23 @@ def audit(cases, lookup, mapping, refs):
             "links",
             c.lines,
             "other",
-            [l.other for l in links],
+            [link.other for link in links],
             "bouts",
-            [l.bout for l in links],
+            [link.bout for link in links],
             "nearer",
-            [l.nearer for l in links],
+            [link.nearer for link in links],
         )
-        if not all(l.attached for l in links):
+        if not all(link.attached for link in links):
             continue
         groups["spans"].append(c)
-        rest = [v for i, v in refs.items() if i not in {l.ref for l in links}]
+        used = {link.ref for link in links}
+        rest = [v for i, v in refs.items() if i not in used]
         if len(rest) < 5:
             continue
         centre = median(rest)
-        err = max(abs(l.lag - centre) for l in links)
+        err = max(abs(link.lag - centre) for link in links)
         first = [lookup[i] for i in c.lines]
-        second = [lookup[l.other] for l in links]
+        second = [lookup[link.other] for link in links]
         leads = [x.t - a.marks[4] for q, p, a, x in (first, second)]
         print("  lag n, centre, max deviation, lead us", len(rest), centre, err, leads)
         if err > 0.020:
@@ -196,7 +199,7 @@ def audit(cases, lookup, mapping, refs):
         groups["other recorder"].append(replace(c, q=alt[0], p=alt[1], a=alt[2], x=alt[3]))
         if min(leads) >= 120_000:
             groups["extra lead"].append(c)
-        if not all(l.nearer for l in links):
+        if not all(link.nearer for link in links):
             continue
         groups["pulse"].append(c)
         if all(p.marks[4] < a.t for q, p, a, x in (first, second)):
@@ -217,11 +220,71 @@ def audit(cases, lookup, mapping, refs):
         "strict extra lead",
     ):
         compare(k, groups[k], k in ("order", "pulse", "strict"))
-    for b in sorted({l.bout for l in mapping.values()}):
+    for b in sorted({link.bout for link in mapping.values()}):
         score.score(
             f"strict omit bout {b}",
             [c for c in groups["strict"] if all(mapping[i].bout != b for i in c.lines)],
         )
+
+    return groups["strict"], groups["strict other"]
+
+
+def dependence(tag, cases, others, mapping, refs, files):
+    """Post hoc. Check retained links in S19A directly, without S01 times."""
+    if not cases:
+        return set(), set(), set()
+    rows = {i: (k[1], t) for k, i, _, n, t in files if k[0] == DAY and n == len(t)}
+    all_ids, targets, cues = set(), set(), set()
+    for c, other in zip(cases, others, strict=True):
+        ids = [i if tag == "091a" else mapping[i].other for i in c.lines]
+        all_ids.update(ids)
+        targets.add(ids[3])
+        cues.add(ids[2])
+        used = {mapping[i].ref for i in c.lines}
+        lag = median([v for j, v in refs.items() if j not in used]) * 1e6
+        if tag == "091b":
+            lag = -lag
+        matched = []
+        for i in c.lines:
+            own, t = rows[i]
+            matches = [
+                j
+                for j, (other_tag, u) in rows.items()
+                if other_tag != own
+                and len(t) == len(u)
+                and abs((u[0] - t[0]) - lag) <= 20000
+                and max(abs((b - a) - (y - x)) for a, b, x, y in zip(t, t[1:], u, u[1:])) < 2000
+            ]
+            if matches != [mapping[i].other]:
+                raise ValueError((i, matches))
+            matched.append(matches[0])
+        times = [rows[j][1] for j in matched]
+        q, p, a, x = [100 - 100 * (t[4] - t[2]) / (t[4] - t[0]) for t in times]
+        errors = abs(x - p), abs(x - p - (q - p) / 4), abs(x - p - (a - p) / 4)
+        if max(abs(x - y) for x, y in zip(errors, other.losses())) > 1e-8:
+            raise ValueError(c.lines)
+        margin = min(
+            rows[j][1][0] - max(rows[i][1][4] for i in (f, g)) for f, g, j, _ in (c.lines, matched)
+        )
+        print(
+            "strict target, paired target, minimum earlier lead us",
+            c.lines[3],
+            matched[3],
+            margin,
+        )
+    gains = [c.losses()[1] - c.losses()[2] for c in cases]
+    if len(cases) > 1:
+        drops = [(sum(gains) - v) / (len(cases) - 1) for v in gains]
+        print("post hoc omit one vs Q", float(min(drops)), float(max(drops)))
+    if len({c.block for c in cases}) == 1:
+        n = len(cases)
+        shifts = [
+            sum(abs(3 * c.p + cases[(i + j) % n].a - 4 * c.x) for i, c in enumerate(cases))
+            / (4 * n)
+            for j in range(n)
+        ]
+        print("cyclic errors from zero", *map(float, shifts))
+    return all_ids, targets, cues
 
 
 def main(root):
@@ -239,7 +302,9 @@ def main(root):
     print("focal IDN mismatches", sorted(mismatch))
     mapping, refs = paired_links(root, lookup, mismatch)
     flags = score.disputed(records)
-    expected = dict(check.recount(check.read_files(path, None), lambda tag, rec: tag[2:] in TAGS))
+    files = [r for r in check.read_files(path, None) if r[0][0] == DAY]
+    expected = dict(check.recount(files, lambda tag, rec: tag[2:] in TAGS))
+    physical, targets, cues = set(), set(), set()
     seen = set()
     for tag in TAGS:
         counts, raw, cases = Counter(), [], []
@@ -270,7 +335,21 @@ def main(root):
         score.score("prior fifth before A", [c for c in cases if c.before])
         score.score("complete runs", [c for c in cases if c.complete_run])
         score.score("15 ms floor", [c for c in cases if c.gap_floor])
-        audit(cases, lookup, mapping, refs)
+        strict, alt = audit(cases, lookup, mapping, refs)
+        ids, result, earlier = dependence(tag, strict, alt, mapping, refs, files)
+        if targets & result:
+            raise ValueError("target counted twice")
+        physical.update(ids)
+        targets.update(result)
+        cues.update(earlier)
+    print(
+        "post hoc strict, a-side rows",
+        sorted(physical),
+        "targets",
+        sorted(targets),
+        "targets also cues",
+        sorted(targets & cues),
+    )
     if seen != expected.keys():
         raise ValueError("recount mismatch")
     print("independent recount within 1e-8", len(seen))

@@ -106,7 +106,7 @@ their annotations and pressure traces. No raw tag audio is assumed.
 
 The first run gave 11 and 12 screened starts. Three each survived in
 the second bout. TBB saved 0.283 against own history on her tag but
-0.236 when remeasured on Sam's. Sam lost 0.368 on his tag. Those
+0.236 when remeasured on Sam's. Sam lost 0.368 on her tag. Those
 differences are small relative to several of the individual errors.
 The following diagnostics are post hoc. Keep the forecast and gates
 unchanged.
@@ -121,3 +121,15 @@ views. For the strict cases independently search the opposite S19A
 stream for a unique onset within 20 ms of the other-link median and
 all gaps within 2 ms. Recompute the errors directly there. This is a
 check of the retained links, with no second search for cases.
+
+## Source check after the dependence calculation
+
+The six starts use ten distinct two-tag series. The earlier Gero
+[workbook](../../SOURCES.md#s81a-april-annotations) lists 119 and
+128 views by tag, as in S19A. As a provenance check compare all
+091 rows by codaNUM2018, including both views of each of the ten.
+Check tag, REC, credited focal role and IDN, count, and TsTo and
+the first four available gaps on the scoring grid. Compare pulse
+spacings through click five to 0.0001 ms. Report discrepancies and
+check whether the strict series depend on them. This is a comparison
+of related releases with no change to the forecast.
