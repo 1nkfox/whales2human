@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 from hashlib import sha256
 from pathlib import Path
+import csv
 import io
 import runpy
 import sys
@@ -21,10 +22,10 @@ models = [r] + [np.c_[r, p[key]] for key in ("peak", "early", "profile")]
 assert keep.sum() == 190
 
 
-def check(pair):
-    dates = sorted(set.intersection(*(set(days[keep & (y == a)]) for a in pair)))
+def check(pair, eligible=keep):
+    dates = sorted(set.intersection(*(set(days[eligible & (y == a)]) for a in pair)))
     assert len(dates) == 3
-    cohort = np.isin(days, dates) & np.isin(y, pair) & keep
+    cohort = np.isin(days, dates) & np.isin(y, pair) & eligible
     scores, robust = [], []
     for d in dates:
         train, test = cohort & (days != d), cohort & (days == d)
@@ -56,3 +57,14 @@ def check(pair):
 
 check(("5560", "5561"))
 check(("5703", "5727"))
+
+# Post hoc repertoire check. Restrict both sides of each split.
+g = p["g"]
+with g["table"].open(encoding="utf-8-sig") as stream:
+    types = {i: row["CodaType"] for i, row in enumerate(csv.DictReader(stream), 2)}
+same = np.array([types[g["links"][i][0]] == "1+1+3" for i in g["idx"]])
+for label in ("5703", "5727"):
+    subset = keep & (y == label)
+    print("1+1+3", label, sum(subset & same), sum(subset))
+print("adult 1+1+3 only")
+check(("5560", "5561"), keep & same)

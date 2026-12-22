@@ -67,3 +67,26 @@ git show 4a8b4ddde1323ccc2c9c090cfe780b99827a2622:experiments/id_pulse.py > "$pu
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_pair.py ../inputs "$wave" "$pulse"
 rm "$wave" "$pulse"
 ```
+
+## Post hoc restriction to one type
+
+After seeing the scores, type counts showed that 29/30 clips labelled
+5727 were 1+1+3 versus 0/49 for 5703 in the full 190. The younger pair's
+shared dates thus offered a repertoire shortcut. Only 1+1+3 was shared
+by both adults on all three dates. We recorded the restricted comparison
+at 1b3869dfb before fitting it.
+
+Among 50 adult 1+1+3 clips, timing scored 63.07%, peak 69.09%,
+earlier 49.04% and profile 63.62%. Profile gain over timing was just
+0.55 points (deletions −3.34 to +2.56). Requiring at least three examples
+of both labels removes Feb 17 from scoring, leaving 69.60% timing
+versus 66.27% profile. This subset cannot settle the effect on new days.
+
+| Date | ID | Clips | Timing errors | Peak | Earlier | Profile |
+|---|---|---:|---:|---:|---:|---:|
+| Jan 23 |5560|8|0|2|2|5|
+| Jan 23 |5561|9|5|1|6|0|
+| Feb 3 |5560|12|7|5|8|5|
+| Feb 3 |5561|13|1|1|4|4|
+| Feb 17 |5560|6|6|6|4|5|
+| Feb 17 |5561|2|0|0|1|0|
