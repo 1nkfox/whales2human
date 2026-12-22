@@ -9,7 +9,7 @@ forecast still won. These are forecasts of **marks on published
 drawings**. Neither tag supplies an observed arrival at a listener.
 
 [First plan](https://github.com/GusevV1987/whales2human/blob/42d7b87b84a7da735498bb7f81a024c2ac5e92d7/experiments/azores-strokes/plan.md)
-· [Data and credit](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+· [Data and credit](../../SOURCES.md#t-958-use-of-s300z)
 · [Replay](../../experiments/README.md#t-958-azores-buzzes-and-stroke-marks)
 
 ## What the buzz had to add
@@ -140,7 +140,7 @@ separate estimate of their chance. It beat the proposed update on
 
 ## What the drawings can establish
 
-[Oliveira and the Azores field team](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+[Oliveira and the Azores field team](../../SOURCES.md#t-958-use-of-s300z)
 assigned clicks using stereo angles, level and depth. The researchers
 excluded unclear cases. We used the printed assignments without
 matching whales by timing. They may use later observations. We cannot recheck echoes,
@@ -166,7 +166,8 @@ give all four checks.
 
 A [follow-up audit](../../experiments/azores-strokes/audit.md) removed
 later marks without changing a single forecast input. Trimming the
-recording edges left B’s own history ahead on both dates. Moving both
+recording edges left B’s own history ahead of both planned two-whale
+forecasts on both dates. Moving both
 b clocks five minutes earlier changed 50 of 208 shared buzz labels.
 Five minutes later, both two-whale forecasts beat B alone on 10 August.
 The buzz update still lost to shared history on both dates at that setting.

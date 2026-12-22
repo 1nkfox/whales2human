@@ -6,7 +6,7 @@
 
 ## Four deployments, two test dates
 
-The eight views below come from two encounters in [Oliveira’s 2014 thesis, S300Z](../../SOURCES.md#s300z-azores-overlap-and-short-depth-bins). Use only the published marks in the [same PDF](plan.md#who-and-when), SHA-256 `867a0e4d11e59f46eb615aef2b4c0119301a97ecd41f29ed50b175bfca5013b4`. A full tag name begins with `pm10_`. Each interval starts at zero elapsed time on that tag and ends at the earlier of the frame edge and Table II.I duration. Figure II.1 supplies acoustic marks, Figure II.6 stroke marks.
+The eight views below come from two encounters in [Oliveira’s 2014 thesis, S300Z](../../SOURCES.md#t-958-use-of-s300z). Use only the published marks in the [same PDF](plan.md#who-and-when), SHA-256 `867a0e4d11e59f46eb615aef2b4c0119301a97ecd41f29ed50b175bfca5013b4`. A full tag name begins with `pm10_`. Each interval starts at zero elapsed time on that tag and ends at the earlier of the frame edge and Table II.I duration. Figure II.1 supplies acoustic marks, Figure II.6 stroke marks.
 
 | August 2010 | Tag | Figure | Printed start UTC | Minutes used at most | Test day |
 | --- | --- | --- | --- | ---: | --- |

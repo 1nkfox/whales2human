@@ -4235,7 +4235,7 @@ depth separations. No manual steps.
 [Result](../theories/failed/azores-strokes.md) ·
 [Advance plan](azores-strokes/plan.md) ·
 [Boundary, movement and clock checks](azores-strokes/audit.md) ·
-[Source S300Z](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+[Source S300Z](../SOURCES.md#t-958-use-of-s300z)
 
 Use Python 3.12 with NumPy 2.4.6 and pypdf 7.4.2. Keep the original
 [Oliveira thesis](https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content)
@@ -4297,7 +4297,7 @@ section break. It also found 239 grey circles on 228b and 117 orange
 ones on 228a. The [reader](azores-strokes/figures.py) now stops if
 the shape count or colour check fails.
 
-Oliveira’s [Tables III.I and III.II](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
+Oliveira’s [Tables III.I and III.II](../SOURCES.md#t-958-use-of-s300z)
 list 228a among the animals producing codas and omit 228b. There
 is no 228b count there to verify. The tables give 62, 294 and 171
 codas on 222a, 222b and 228a, exceeding the 61, 167 and 117 orange
