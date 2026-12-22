@@ -72,3 +72,12 @@ the whole 259-only range with the other clocks fixed, and a single
 changed target. Compare with moving only the common minimum lead to
 24 s. Report an example passing both performance gates as a stress
 test only. Preserve the full signed-grid result.
+
+## Tie diagnostic after checking 259 alone
+
+Only −6.0 s on 259 alone erased the gain, unlike −6.1 and −5.9.
+Recompute the minimum and maximum dropping, for each pair, every
+offset with an exactly 90 s selected lag in either direction. This
+tests whether the sign can change away from all grid ties. Show
+whether the common lead control still reverses at 23.9 s. This
+does not replace the inclusive grid or estimate actual offsets.

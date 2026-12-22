@@ -20,7 +20,9 @@ def prior(tag, i):
     """Show that neither histories nor eligibility read later marks."""
     h = parent.history(tag, i)
     marks = tag.mark.copy()
-    marks[i:] = 1 - marks[i:]
+    known = np.isfinite(marks[i:])
+    tail = marks[i:]
+    tail[known] = 1 - tail[known]
     assert parent.history(replace(tag, mark=marks), i) == h
     return h
 
@@ -143,7 +145,12 @@ def run(folder, cases):
             witness(d, local.idxmin().to_dict(), 'first loss', cases)
             break
     witness(d, g.idxmin().to_dict(), 'minimum', cases)
-    witness(d, g.idxmax().to_dict(), 'maximum', cases)
+    high = witness(d, g.idxmax().to_dict(), 'maximum', cases)
+    print('maximum relative saving', high.groupby('group').clock.mean().mean() /
+          high.groupby('group').base.mean().mean())
+    print('259a example, k in tenths')
+    print(d[(d.br == 44141) & (d.k.isin([-61, -60, -59, 0]))][
+        ['ar', 'br', 'k', 'x', 'y', 'p', 'updated', 'clock', 'guard']].to_string())
     # A relative saving >=1% iff sum(gain - .01*baseline) >= 0.
     # Require each possible triple to win and maximize this sum independently.
     margin = g-.01*d.groupby(['d', 'group']).base.mean().unstack()
@@ -159,6 +166,17 @@ def run(folder, cases):
     print('same-sign and lead endpoints', controls.loc[[-200, 0, 200]])
     print('lead runs (minimum lead seconds, gain)')
     print(controls.guard[controls.guard.diff().abs().fillna(1) > 1e-10].rename(index=lambda k: 30+k/10))
+    only = (g.loc[0].drop('259').sum()+g['259'])/4
+    print('259 only', only.loc[[-200, -61, -60, -59, 0, 200]].to_dict())
+    print('nonpositive 259-only offsets', only[only <= 0].index.tolist())
+    print('radius 59 floor', g.loc[-59:59].min().mean())
+    print('lead 23.9, 24.0 s', controls.loc[[-61, -60], 'guard'].to_dict())
+    ties = (d.lag-d.k == 900).groupby([d.d, d.group]).any().unstack()
+    untied = g.mask(ties)
+    print('without exact ties', untied.min().mean(), untied.max().mean(),
+          untied.idxmin().to_dict(), untied.idxmax().to_dict())
+    witness(d, untied.idxmin().to_dict(), 'untied minimum', cases)
+    print('tie cells by pair', {k: list(g.index[ties[k]]) for k in g})
     print('nominal and minimum gain difference by direction')
     low = d[d.d == d.group.map(g.idxmin())]
     print(low.groupby(['a', 'b']).agg(n=('br', 'size'), flips=('flip', 'sum'),

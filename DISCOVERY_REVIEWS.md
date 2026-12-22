@@ -1389,3 +1389,21 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#915](https://github.com/DenisSergeevitch/whales2human/pull/915). No discovery changed. [Majority above the first gap](theories/failed/trio-majority.md) conditions on eight marked clicks and has no assigned recipient.*
 
+*Reviewed 2026-12-21 in [#923](https://github.com/DenisSergeevitch/whales2human/pull/923). No discovery changed. [Four timing patterns](theories/failed/trio-shape.md) fail broad transfer on calls already known to reach eight clicks. There is no assigned recipient.*
+
+*Reviewed 2026-12-21 in [#928](https://github.com/DenisSergeevitch/whales2human/pull/928). No discovery changed. [Two clocks](theories/failed/clock-choice.md) share a fifth-mark forecast and the cue loses to a simpler control in Dominica. No identified listener.*
+
+*Reviewed 2026-12-21 in [#938](https://github.com/DenisSergeevitch/whales2human/pull/938). No discovery changed. [Choosing two marks](theories/failed/choice-pairs.md) fails to transfer consistently across archives. No inference about recipients.
+
+*Reviewed 2026-12-21 in [#942](https://github.com/DenisSergeevitch/whales2human/pull/942). No discovery changed. [Another record gap](theories/failed/escape-window.md) fails three of four external transfers after controlling for order. This is a within-call comparison.*
+
+*Reviewed 2026-12-21 in [#952](https://github.com/DenisSergeevitch/whales2human/pull/952). No discovery changed. [Three gap assignments](theories/current/order-cost.md) shows that uniqueness is insensitive to order and the model loses to unrelated endings on Caribbean dates. This within-call test identifies no listener.*
+
+*Reviewed 2026-12-21 in [#953](https://github.com/DenisSergeevitch/whales2human/pull/953). No discovery changed. The [T02 travel check](theories/failed/overdue-travel.md) constrains a specific search-click cue under assumed wearer assignments. One classification depends on when a minute position applies. All nine fixed marks fail the near-beat arrival check. Two could arrive by the later returns if emitted before the pause. The CEE03 water profiles were later than both events. No receipt or shared coda switch established.*
+
+*Reviewed 2026-12-21 in [#956](https://github.com/DenisSergeevitch/whales2human/pull/956). No discovery changed. [The return forecast](theories/failed/tempo-return.md) lost to the recipient's own history on both dates. The listener stage stays open.*
+
+*Reviewed 2026-12-21 in [#962](https://github.com/DenisSergeevitch/whales2human/pull/962). No discovery changed. [Rounding click times](theories/current/click-rounding.md) tests precision sensitivity within annotated calls. It cannot identify a biological timing rule or a recipient.*
+
+*Reviewed 2026-12-21 in [#963](https://github.com/DenisSergeevitch/whales2human/pull/963). No discovery changed. [All training endings](theories/current/foreign-endings.md) leaves unique gap assignments open on reused dates and makes no inference about the listener.*
+
