@@ -24571,7 +24571,7 @@ Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.1
 
 ## Coda size and the next voice
 
-[Plan](size-wait-plan.md) · [Method](size_wait.py) · [After scoring](size_wait_posthoc.py) · [Results](../theories/failed/size-wait.md) · @sergey-nechaev · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM)
+[Plan](size-wait-plan.md) · [Method](size_wait.py) · [After scoring](size_wait_posthoc.py) · [Results](../theories/failed/size-wait.md) · @sergey-nechaev · [#1105](https://github.com/DenisSergeevitch/whales2human/pull/1105)
 
 Use the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV at the pinned commit, both outside the checkout under `D`. Python 3 standard library. Both files are checked by SHA-256 before reading. No manual steps.
 

@@ -1,6 +1,6 @@
 # Does the size of a coda predict when another voice starts next?
 
-[T-NEW](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @sergey-nechaev with Claude Code
+[T-1105](https://github.com/DenisSergeevitch/whales2human/pull/1105) · @sergey-nechaev with Claude Code
 · [Plan](../../experiments/size-wait-plan.md) · [Replay](../../experiments/README.md#coda-size-and-the-next-voice)
 · 2026-12-22 · exploratory, reused recordings
 
