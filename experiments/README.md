@@ -7787,6 +7787,14 @@ retained targets touching them (all 2015-03-31). It then applies the
 to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
 recordings (3,969 label 1), 0 mismatches.
 
+## Duration and shape
+
+The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275
+and #1287 compares duration and centered intervals in the same calls.
+Use the [plan](duration-shape/plan.md) and the linked replay commands.
+Expect 57.08% duration on 171 calls and 794 verified case rows across
+the main and restricted analyses.
+
 ## Rhythm roles
 
 [T02 · #1287](../theories/failed/rhythm-roles.md) · [Plan and later checks](rhythm-roles/plan.md).
@@ -34830,6 +34838,41 @@ P="$D/env/bin/python"; E=experiments/range-and-step
 ```
 
 Under a minute each. Expect Spearman -0.12, p 0.296, `no such link shown`, and a change of range of at least 2038 m. The recount reads depth at slightly different moments and gives -0.11, p 0.333.
+
+## T-1361 Even pitch
+
+[Plan](even-pitch-plan.md) · [Report](../theories/failed/even-pitch.md) ·
+[Forecast](even_pitch.py) · [Independent calculation](even_pitch_check.py)
+
+Use the [paired swing download instructions](#paired-swing) to stage
+S19A aab40e2 and eight S06 v2 tag files directly in an external
+directory D. Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1 with
+assertions enabled. Both scripts verify hashes, the second against
+pair-range.sha256. No manual scoring. From the repo root run
+
+```sh
+python3 -I experiments/even_pitch.py "$D" "$D/pitch.csv"
+python3 -I experiments/even_pitch_check.py "$D" "$D/pitch.csv"
+```
+
+Expect 18, 6, 73 and 45 cases. Main errors in degrees are 9.226460
+history, 10.690091 cue, 10.187162 hold, 10.451231 always, 11.949075
+level, 10.499688 rotated, 8.613699 earlier and 10.202736 earlier
+with cue. Keep pitch.csv private. It includes source lines a and b,
+predictions and outcomes for every miss and hit. The check prints
+zero passing offsets and a minimum at fraction zero with and without
+clipping. It assumes the same links and recomputes the forecast.
+
+## Coherent donor buzz shifts (T01, [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366))
+
+[Plan](buzz-coherent-shifts-plan.md) · [Result](../theories/failed/buzz-coherent-shifts.md). Reuse S160W in the same four deployment pairs as #1296; no fresh dates. Set DATA to the pinned supplement and OUT to a writable directory outside the repository. Python 3.12.16 and NumPy 2.3.5 used.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 experiments/buzz_coherent_shifts.py "$DATA" --details "$OUT/coherent-details.csv" --decoys "$OUT/coherent-decoys.csv"
+python3 experiments/check_buzz_coherent_shifts.py "$OUT/coherent-details.csv" "$OUT/coherent-decoys.csv"
+```
+
+Expect 1,542/1,766 kept, 778 actual flags, RMSE 36.998080446 → 37.072676338 m, 188/200 controls at least actual, failed 5% floor. Per-row details and decoy outputs stay local. The script checks source and helper versions, coherent reconstruction and independent ridge replay.
 
 ## Last minute
 
