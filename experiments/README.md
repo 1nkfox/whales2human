@@ -27672,6 +27672,10 @@ python -B experiments/coda_1143_check.py /path/to/S04 /path/to/S01/sperm-whale-d
 
 Expect 314 and 56 scored trains, local errors .4255113 and .3807336 versus .5265224 and .4465287 for scaling, plus 180 and 90 planted backgrounds. Change totals in the log are in units of two adjacent pairs. The separate implementation shares the input and eligibility routines. It searches lags by correlation and running moments, solves augmented least squares, reconstructs planted signals separately and enumerates the middle onset in the separation check. Both logs agree including selected examples and omissions.
 
+Both commands also print a **post hoc** split by the worksheet inter-pulse interval (`IPI [ms]`). After scoring, each script separately groups the same errors by whether the lag falls within 0.25 ms of the listed value (at most 15 samples at 60 kHz, without rounding the listed interval). Each group averages trains within each file, then weights its nonempty files equally. [T-615](../theories/failed/raw-ipi.md) shows why the worksheet alone cannot identify the pulse.
+
+Expect 194 near and 120 away on May 20 (18 and 16 files), then 29 near and 27 away on May 23 (8 and 5 files). Scaling error minus local error is .1114070 and .0942293 on May 20, then .1185192 and .0118020 on May 23. The last gain falls below .02. Of the 41 and 5 intervals below the 2.5 ms search floor, 6 and 0 fall within tolerance. The overall other-file errors are 1.7066767 and 1.2866190. Predicting zero gives 1.0.
+
 ## Last ascent
 
 [T-531](../theories/current/last-ascent.md) checks a possible coverage

@@ -1,8 +1,11 @@
 """T-1143 check. Shared selection. Separate correlation, kernel and probe scores."""
+from decimal import Decimal
 from pathlib import Path
 from runpy import run_path
+from statistics import mean
 
 import numpy as np
+import xlrd
 
 name="main.py" if Path(__file__).name=="check.py" else "coda_1143.py"
 main=run_path(str(Path(__file__).with_name(name)))
@@ -92,5 +95,28 @@ def plant(x,ordinal,spec):
     return echo,np.array(contrasts),np.array(transition)
 
 
+def ipi_split(day,source,trains):
+    rows = []
+    for file,records in trains.items():
+        sheet = xlrd.open_workbook(str(source/(file+".xls"))).sheet_by_index(0)
+        values = sheet.col_values(3)
+        assert values[0] == "IPI [ms]"
+        for row,lag,loss in records:
+            ms = Decimal(str(values[row-1]))
+            assert ms.is_finite() and ms > 0
+            low,high = (int(lag)+offset for offset in (-15,15))
+            rows.append((file,low <= ms*60 <= high,ms < Decimal("2.5"),loss))
+    print("post hoc IPI",day,"below 2.5 ms",sum(r[2] for r in rows),
+          "of which near",sum(r[1] and r[2] for r in rows))
+    for label,near in (("near",True),("away",False)):
+        subset = [(file,loss) for file,hit,_,loss in rows if hit == near]
+        files = sorted({file for file,_ in subset})
+        def score(i):
+            return mean(mean(float(x[i]) for f,x in subset if f == file) for file in files)
+        local,scale,other = map(score,range(3))
+        print("post hoc IPI",day,label,len(subset),"files",len(files),
+              "local scale other gain",*(f"{x:.7f}" for x in (local,scale,other,scale-local)))
+
+
 if __name__=="__main__":
-    main["run"](search,fit,plant)
+    main["run"](search,fit,plant,ipi_split)

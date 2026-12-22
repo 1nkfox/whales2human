@@ -251,7 +251,30 @@ def summary(day,cases,trains):
               "sums",np.nansum(values,axis=0),"file mean",np.nanmean(means,axis=0))
 
 
-def run(search,fit,plant):
+def ipi_split(day,source,trains):
+    # Post hoc. The worksheet row includes the header. Only consult IPI after scoring.
+    groups = {"near": defaultdict(list), "away": defaultdict(list)}
+    below = near_below = 0
+    for name,records in trains.items():
+        sheet = xlrd.open_workbook(str(source/(name+".xls"))).sheet_by_index(0)
+        column = sheet.row_values(0).index("IPI [ms]")
+        for row,lag,loss in records:
+            ms = sheet.cell_value(row-1,column)
+            assert np.isfinite(ms) and ms > 0
+            near = abs(int(lag)-60*ms) <= 15
+            groups["near" if near else "away"][name].append(loss[:3])
+            if ms < 2.5:
+                below += 1
+                near_below += int(near)
+    print("post hoc IPI",day,"below 2.5 ms",below,"of which near",near_below)
+    for label,files in groups.items():
+        averages = [np.mean(rows,axis=0) for rows in files.values()]
+        local,scale,other = np.mean(averages,axis=0)
+        print("post hoc IPI",day,label,sum(map(len,files.values())),"files",len(files),
+              "local scale other gain",*(f"{x:.7f}" for x in (local,scale,other,scale-local)))
+
+
+def run(search,fit,plant,split):
     source=Path(sys.argv[1])
     specs=bank(Path(sys.argv[2]))
     directory=Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).parent
@@ -282,7 +305,8 @@ def run(search,fit,plant):
             if donor is not None:
                 results[name].append((row,k,fit(a,donor,k)))
         summary(day,items,results)
+        split(day,source,results)
 
 
 if __name__=="__main__":
-    run(lag_search,errors,probes)
+    run(lag_search,errors,probes,ipi_split)
