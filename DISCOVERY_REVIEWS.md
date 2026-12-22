@@ -381,6 +381,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#124](https://github.com/DenisSergeevitch/whales2human/pull/124), author @siriusfreak. No discovery changed. A [reply-direction test](theories/current/reply-gap.md) shows that the shortage of replies within 2 s also holds for the tagged whale's own replies, which carry no travel delay. It stays open until more independent encounters are tested.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #254](https://github.com/DenisSergeevitch/whales2human/pull/254). No discovery changed and the progress bar is unchanged. [Does a faster coda invite a quicker reply?](theories/failed/fast-invites.md) is retired: corrected gain −0.00074 on 5/7 dates (frozen −0.00060 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-20 in [#147](https://github.com/DenisSergeevitch/whales2human/pull/147). No discovery changed. The inventory is a proposal for qualifying future records. No new sample was scored. [Evidence](theories/current/paired-data.md).*
 
 *Reviewed 2026-12-20 in [#165](https://github.com/DenisSergeevitch/whales2human/pull/165). No discovery changed. The [companion-addressee intake audit](theories/current/companion-addressee.md) stops at coverage on historical Dominica recordings and keeps real form-vs-companion distances blind.*
@@ -460,6 +462,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#286](https://github.com/DenisSergeevitch/whales2human/pull/286). No discovery changed. In the [sudden-movement test](theories/failed/sudden-move.md), sudden movements were no more likely in the 2 s after another whale's coda than just before it (391 cues, D −0.013, 95% [−0.075, +0.045]). The test reused recordings, so it is exploratory.*
 *Reviewed 2026-12-20 in [#325](https://github.com/DenisSergeevitch/whales2human/pull/325). No discovery changed. In [12 paired-tag cases](theories/failed/paired-stay.md), the second whale stayed down after all 8 fast openings by the first whale. Its own earlier descent already explained 10, and the stratified test gave p = 0.25. W02's caller rule gave 9 of 10 on four later tags (p = 0.111). This is short of the planned threshold but does not contradict [W02](discoveries/dive.md).*
 *Reviewed 2026-12-22 in [#1079](https://github.com/DenisSergeevitch/whales2human/pull/1079). No discovery changed. [T-1079](theories/failed/same-call.md) asked whether two listeners move alike after alike codas. We found no sign of it (p = .29 on 14 reused dates). A lead that appeared after dropping one unlabelled tag did not appear in six other listeners (p = .58, or .62 with the fit @abarsegov asked for). No progress check moves.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #255](https://github.com/DenisSergeevitch/whales2human/pull/255). No discovery changed and the progress bar is unchanged. [Does a whale that keeps calling silence the others?](theories/failed/floor-holding.md) is retired: corrected gain +0.00124 on 4/7 dates (frozen +0.00097 on 4/7), but −0.00049 on 2/7 once the baseline knows when the marks began, after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-20 in [#309](https://github.com/DenisSergeevitch/whales2human/pull/309). No discovery changed. The [signed turn forecast](theories/failed/turn-sign.md) missed by 9.305° against 7.771° for holding course.*
 
