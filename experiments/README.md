@@ -24544,3 +24544,29 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+
+## Unit presence and identity codas
+
+Retired track T-NEW ([page](../theories/failed/unit-arrival.md), [frozen plan](unit-arrival-plan.md)).
+Joins the [S120](../SOURCES.md#s120-dominica-pulse-intervals) unit presence log to
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`. Both are downloaded from their pinned
+commits and kept outside the checkout. The scorer stops if either SHA-256 differs. Standard library
+only; about 1 s for the scorer and 20 s for the check.
+
+```sh
+D=/path/to/inputs
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/Unit_presence_absence.csv -o "$D/Unit_presence_absence.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+# e51b2361abfebf0857cee7e579634df2d68068fe67d6e52c778bc6ec3283a664  Unit_presence_absence.csv
+# 53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45  DominicaCodas.csv
+python3 -I experiments/unit_arrival.py --presence "$D/Unit_presence_absence.csv" --codas "$D/DominicaCodas.csv" --train-only
+python3 -I experiments/unit_arrival.py --presence "$D/Unit_presence_absence.csv" --codas "$D/DominicaCodas.csv" --posthoc
+python3 -I experiments/unit_arrival_check.py --presence "$D/Unit_presence_absence.csv" --codas "$D/DominicaCodas.csv"
+```
+
+Expected: 264 baseline unit-days (143 positive). 27 training dates (8 positive) give b = −0.887.
+On the 40 reserved dates (22 positive) the gain is **−0.0052** nats per date (Brier −0.0008). The
+within-year permutation gives p = 0.3630, the date bootstrap 95 % interval is [−0.0461, +0.0352], the
+wrong-date control gives +0.0315 and reverse time gives +0.0043 on 36 dates. Verdict `FAILED`. The
+check script prints b = −0.885 and a gain of −0.0051, with identical cues and outcomes on all 40 dates.
+Everything after `POST HOC` was computed after the frozen score.

@@ -1,0 +1,134 @@
+# T-NEW · Do one unit's identity codas forecast another unit the next day?
+
+**Retire this forecast.** On 40 reserved field dates (2010 to March 2015), knowing how much more or
+less than usual a Dominica unit used its clan identity coda (1+1+3) did not help forecast whether a
+different identified unit would be logged on the next field day. Against a forecast from the presence
+log alone, the frozen rule **lost 0.0052 nats per date** (95 % date-bootstrap interval −0.046 to
++0.035). 3,630 of 10,000 within-year cue shuffles did at least as well (p = 0.363). On the
+development dates the fitted cue pointed the **opposite way** to the prediction (b = −0.887).
+Turning it the predicted way afterwards added nothing either (−0.0002 nats versus ignoring the cue).
+
+@prokopchukalexan · PR `NEW` (number not yet assigned) · 2026-12-22 ·
+[frozen plan](../../experiments/unit-arrival-plan.md) at commit `d3384b0d`, scorer frozen at
+`43324c5d` before the reserved score · [replay](../../experiments/README.md#unit-presence-and-identity-codas).
+Analysis by Claude Opus 5.5 for the owner.
+
+## The idea and its rival
+
+Dominica's EC1 clan uses the 1+1+3 rhythm as its clan identity coda
+([Gero, Whitehead and Rendell 2016](../../SOURCES.md#s24g-identity-cues)), and identity codas have
+been argued to mark groups to one another ([Hersh et al. 2022](../../SOURCES.md#s02-pacific-codas)).
+Our conjecture, not a published result: a unit uses more identity codas than its own norm when other
+units are within hearing range, so the field team is then more likely to meet a different unit the
+next day. A related within-encounter test, [T-189](identity-reply.md), found no faster replies after
+1+1+3.
+
+The rival is the shared situation. The boat logs the units it finds. When several units are near,
+that day's log and recent days already show it, and coda content and the next day's encounters can
+both follow from it. The baseline therefore uses only the presence log up to the coda day:
+another unit present that day, the number of other units in the previous seven days, the gap to the
+next field day (1 or 2 days), the month, and how many field days in a row the caller had already been
+logged. It was fitted on 264 unit-days of the 2004–2009 log and recalibrated on the training coda
+dates. The cue model adds one term: the unit's 1+1+3 share that day minus its share over all its
+earlier coda dates.
+
+Inputs: [S120](../../SOURCES.md#s120-dominica-pulse-intervals) unit presence log (Mevorach et al.
+2025) and [S01](../../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (Sharma et al. 2024;
+DSWP field data). The two files had not been joined here before.
+
+## What was scored
+
+| Split | Coda dates | EC2 unit | No EC1 unit with ≥ 10 codas today and earlier | Next field day > 2 days | Scored | Another unit next day |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Training 2005–2009 | 43 | 2 | 13 | 1 | 27 | 8 |
+| **Reserved 2010 – 2015-03-31** | 47 | 3 | 4 | 0 | **40** | **22** |
+| Spent, from 2015-04-01 (F04 rule) | 7 | 1 | 0 | 0 | 6 | 3 |
+
+The date strings are day/month/year: 100 of 101 then match a log row, and the four dates written in
+two formats merge into 97 dates. Every scored date has a log row. Each date is one forecast. Units
+recorded on the same date stay together, and the outcome excludes all of them.
+
+## Result
+
+Gain = baseline log loss − cue log loss, mean per date (positive favours the cue).
+
+| Comparison on the 40 reserved dates | Gain (nats/date) |
+| --- | ---: |
+| **Frozen cue rule** (b = −0.887 from training) | **−0.0052** (Brier −0.0008) |
+| Within-year permutation of the cue, 10,000 draws | p = 0.363 |
+| Wrong date: same unit's cue from its nearest other reserved date | +0.0315 |
+| Reverse time: the cue "forecasting" the previous field day (36 dates, b = −0.190) | +0.0043 |
+| Training dates, in sample (27) | +0.0097 |
+
+The baseline beat the training base rate on the reserved dates (log loss 0.751 against 0.827), partly
+because the two splits have different base rates. The shuffled and wrong-date cues did as well as or better than the real one, which is what
+no link looks like. Every support condition failed: gain below 0.02, p above 0.05, the interval
+includes zero, training b negative and the reverse-time gain higher than the forward gain. The sample
+met the planned minimum (≥ 25 dates, ≥ 5 of each outcome), so the verdict is **failed**, not
+underpowered. The interval still reaches +0.035, so a small true gain cannot be ruled out at this size.
+
+By year: 2010 +0.0109 (34 dates), 2014 −0.0654 (2), 2015 −0.1116 (4). By the main caller unit, from
+A −0.0813 (7 dates) to V +0.0879 (3). No unit has more than 9 dates.
+
+## Counterexamples
+
+| Date | Unit | Cue (share above own norm) | Another unit next day | What it shows |
+| --- | --- | ---: | :---: | --- |
+| 2010-04-03 | N | +0.712 | no | Highest cue, no other unit |
+| 2015-03-26 | U | +0.432 | no | High cue, no other unit |
+| 2010-01-22 | V | −0.564 | yes | Lowest cue, another unit came |
+| 2010-01-23 | F | −0.445 | yes | Low cue, another unit came |
+| 2010-01-20 | A | +0.621 | yes | Fits the idea, but the frozen negative rule lost most here (−0.35) |
+
+Mean cue was +0.035 on the 22 dates followed by another unit and +0.041 on the 18 dates without.
+
+## Post hoc checks (after the frozen score, exploratory)
+
+| Check | Dates | Gain |
+| --- | ---: | ---: |
+| Cue turned the predicted way (b = +0.887), against b = 0 | 40 | +0.0081 vs +0.0083 |
+| b refitted on the reserved dates alone | 40 | b = −0.039 |
+| Leave one year out (2005, 2008, 2009, 2010, 2014, 2015) | 8 / 12 / 7 / 34 / 2 / 4 | −0.0085, −0.0068, −0.0520, +0.0047, −0.0356, −0.0449 |
+| Drop each main unit in turn | 31–37 | −0.0127 to +0.0110 (best without A) |
+| Single-unit dates only | 34 | +0.0065 |
+| Without the six S01 dialogue dates of 2014–2015 | 34 | +0.0109 |
+| `UNK` counted as another unit | 40 | −0.0127 |
+| `-NOISE` codas kept in the share | 40 | +0.0014 |
+| Spent dates from 2015-04-01, frozen rule | 6 | +0.0251 |
+
+No variant reaches the 0.02 bar except the six spent dates. Their gain comes from a cue pointing the
+opposite way from the prediction, and they cannot serve as a test. Leave-one-year-out b was negative
+in 5 of 6 folds.
+
+## What the comparison cannot exclude
+
+- Codas exist only for units the boat stayed with. The next day's log comes from the same effort.
+  Weather, how long the team stayed and where it searched shape both.
+- Training dates were 30 % positive (8/27) and reserved dates 55 % (22/40). The training log
+  unit-days were 54 % positive. Coda days are a selected subset of field days.
+- The log marks identified units the team found, not every unit within hearing range. A unit absent
+  from the log may have been nearby.
+- Share swings within a unit are large (unit R: 0 of 39 classified codas on 2008-04-10, 156 of 214
+  on 2008-04-19). Recording context or annotation selection may drive it more than the whales' choice.
+- Coda types and unit labels are retrospective annotations, assigned to the recording rather than to
+  each whale. The 2014–2016 rows come from tag recordings in which one coda can appear on two tags.
+  This weights the share but cannot change which dates are scored.
+- One clan only. EC2 dates (units K, P and an unnamed unit) were excluded because the ledger does not
+  establish their identity coda.
+
+## Independent check
+
+[unit_arrival_check.py](../../experiments/unit_arrival_check.py) is a second implementation that
+does not import the scorer and fits by plain gradient ascent instead of Newton steps. It reproduces
+the 264 baseline rows, 27 training and 40 reserved dates, all 40 reserved cue values and outcomes
+exactly, b = −0.885 and a reserved gain of −0.0051. It also reproduces the reverse-time result (36
+dates, +0.0043). Both scripts were written by the same agent. This checks the arithmetic, not the
+judgement calls in the plan.
+
+## What to preserve
+
+In the baseline fit, the caller's run of consecutive logged days had the largest weight (log-odds −2.45
+at five or more days, scaled linearly below): the longer the team had followed a unit, the less often another unit appeared next. A decisive new test needs coda catalogues from field days
+not yet annotated, ideally 2017–2024 when the log continues. It also needs a within-day design: codas
+recorded **before** a second unit was first sighted that day, timed from the field log, rather than a
+whole-day share. The 40 scored reserved dates and the 6 scored spent dates are now used for this outcome.

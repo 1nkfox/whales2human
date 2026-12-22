@@ -333,6 +333,25 @@ def main():
     print(f"\n== Frozen rule (plan d3384b0d). N={N_DAYS} days, min {MIN_CODAS} classified codas ==")
     print(f"coda dates {len(codas)}; EC1-only dates "
           f"{sum(all(clan[u] in IDENTITY for u in codas[d]) for d in codas)}")
+    print("exclusions by split: dates / EC2 unit / no EC1 unit qualifies / no presence row / "
+          "next row > 2 days / kept")
+    for lab, pr in (("training", train), ("reserved", reserved), ("spent", spent)):
+        t = collections.Counter()
+        for d in codas:
+            if not pr(d, "coda"):
+                continue
+            t["dates"] += 1
+            if any(clan[u] not in IDENTITY for u in codas[d]):
+                t["ec2"] += 1
+            elif date_cue(d, codas, dev) is None:
+                t["nocue"] += 1
+            elif d not in log.ix:
+                t["norow"] += 1
+            elif features(log, d, set(codas[d]), +1) is None:
+                t["gap"] += 1
+            else:
+                t["kept"] += 1
+        print(f"  {lab}: {t['dates']} / {t['ec2']} / {t['nocue']} / {t['norow']} / {t['gap']} / {t['kept']}")
     fw = build(log, codas, clan, dev, +1, train, reserved, TRAIN_END)
     print(f"baseline rows (presence 2004-2009, unit-days) {fw['nb']}, positives {fw['yb']}")
     print("baseline weights [int, sameday_other, n_other_7d, gap2, march, apr_oct, caller_run]:",
@@ -373,17 +392,30 @@ def main():
     if not a.posthoc:
         return
     print("\n== POST HOC / EXPLORATORY (after the frozen score) ==")
+    te = fw["test"]
+    base = sum(r["y"] for r in fw["train"]) / len(fw["train"])
+    llc = sum(ll(base, r["y"]) for r in te) / len(te)
+    ll0 = sum(ll(sig(r["z"] + fw["a0"]), r["y"]) for r in te) / len(te)
+    print(f"reserved log loss: training base rate {llc:.4f}, recalibrated baseline {ll0:.4f}")
+    for lab, bb in (("expected sign, b=+|b_train|", abs(fw["b"])), ("b=0 (cue ignored)", 0.0)):
+        m2 = dict(fw, b=bb)
+        print(f"  {lab}: gain={score(m2, te)[0]:+.4f}")
+    pos = [r["cue"] for r in te if r["y"]]
+    neg = [r["cue"] for r in te if not r["y"]]
+    print(f"reserved mean cue: outcome+ {sum(pos)/len(pos):+.3f} (n={len(pos)}), "
+          f"outcome- {sum(neg)/len(neg):+.3f} (n={len(neg)})")
+    b_res = fit_logit([[1.0, r["cue"]] for r in te], [r["y"] for r in te], offset=[r["z"] for r in te])
+    print(f"b refitted on reserved dates alone (in-sample, descriptive): {b_res[1]:+.3f}")
     sp = build(log, codas, clan, dev, +1, train, spent, TRAIN_END)
     summarize("spent dates >=2015-04-01, frozen rule", sp, sp["test"])
     for r, (p0, p1_, gi) in zip(sp["test"], score(sp, sp["test"])[2]):
         print(f"  {r['d']} {'+'.join(sorted(r['units'])):5s} {r['n']:4d} {r['cue']:+.3f} {r['y']} "
               f"{p0:.3f} {p1_:.3f} {gi:+.4f}")
-    tr_or_res = lambda d, kind: d <= RESERVED[1]
     print("leave-one-year-out (train all other years <=2015-03, presence rows <=2015-03-31):")
     for y in sorted({d.year for d in codas if d <= RESERVED[1]}):
         m = build(log, codas, clan, dev, +1,
                   lambda d, kind, y=y: d <= RESERVED[1] and d.year != y,
-                  lambda d, kind, y=y: d.year == y, RESERVED[1])
+                  lambda d, kind, y=y: d.year == y and d <= RESERVED[1], RESERVED[1])
         if m["test"]:
             g = score(m, m["test"])[0]
             print(f"  {y}: test dates={len(m['test'])} +{sum(r['y'] for r in m['test'])} "
