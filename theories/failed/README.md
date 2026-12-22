@@ -207,5 +207,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-553 · One forecast per ascent](surface-budget.md) | Extra feeding buzzes raised forecast error on the primary pair. One overlapping block reversed the sign when omitted. | Verify arrivals and hold out entire pairs with full prior dives. |
 | [T-554 · Two depth records](two-depth.md) | All 30 ascent intervals overlap but one pair of 10 m exit intervals only touches at a boundary. | Keep actual sampling times, check clock uncertainty and verify pressure calibration. |
 | [T-120 · A longer pulse spacing delays the next return](pulse-order.md) | The signed 5% shift increased date-averaged error by 5.633 ms on 537 returns. | A pulse-spacing difference alone cannot identify two whales. Verify both source paths. |
+| [T-273 · The depth of feeding clicks predicts a new buzz](buzz-locality.md) | The forecast lost to the second whale's own history on average. Preserving block counts and hiding minute order beat the timing cue on all four test pairs. | Compare confirmed arrivals at similar prey depths on fresh tags. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

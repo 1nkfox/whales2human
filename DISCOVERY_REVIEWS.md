@@ -600,3 +600,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#249](https://github.com/DenisSergeevitch/whales2human/pull/249). No discovery changed. The [juvenile identity test](theories/failed/juvenile-voice.md) recovered only two of five 2020 names and had no recipient observations.*
 
+*Reviewed 2026-12-20 in [#273](https://github.com/DenisSergeevitch/whales2human/pull/273). No discovery changed. The [feeding depth forecast](theories/failed/buzz-locality.md) lost to the recipient's own history on four pairs averaged equally.*
+
