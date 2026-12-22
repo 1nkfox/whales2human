@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
@@ -46,6 +47,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
+| [W03 · A missed direct peak](w03-delayed-pick.md) | One of two pairs on one reused date withstands any one late A1 or A2 pick under the split-five constraints. Seek new synchronized views with blind first arrivals and independent source identities. |
 | [T-357 · What follows a shorter reply?](clarification-repeat.md) | Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Inconclusive. Seek independently tracked alternating turns with both reply types close in time and observed fifth turns. |
 | [T-1199 · Can both speakers be traced?](reply-source.md) | Two tags give a–b–b and b–b–a. Seek uninterrupted alternating turns on new dates. |
 | [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
@@ -244,6 +246,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1188 · Rhythm change within young callers](rhythm-maturation.md) | Mean annual L1 change was −.011617 across four young callers. None of nine transitions had two recording dates at both ends. Collect multiple dates per year at comparable activity for independently identified juveniles. |
 | [T-1195 · Personal rhythms across years](individual-repeat.md) | On 214 calls, mean L1 error fell from .094134 to .080215. Excluding Canopener left only .000412 gain. Compare age-matched unit members on shared dates across years. |
 | [T02 · Typical pace](typical-pace.md) | Compare individual and peer timing on shared dates across years. Match reference counts and age, localize both callers and score new starts. |
+| [T-1205 · Linking events across receivers](id-tracks.md) | 12/16 proposed links matched hidden worksheet marks versus 10/16 for peak strength at equal coverage. Unrestricted peak strength recovered 14/25. A post hoc offset alone recovered 14/39 versus 12/39 joint. Test blind links on new dates with independent source localization. |
 | [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md) | Inconclusive. Expanding 82 adult pairs to 177 left both means below the same six Tweak distances on average. Fork exceeded Tweak’s maximum for 1+1+3. The only 5R1 run from Tweak cannot be omitted. Seek multiple juveniles across dates at overlapping tempos. |
 | [T-1155 · Spectrum at matched depths](matched-phase.md) | Inconclusive. Only two disjoint pairs from a single ATWOOD dive proxy on 2 March 2015 qualified. All four calls were a under both label sets. The plan required 20 pairs across four dates and ten discordances. Collect verified calls on both legs across dates with independent channel measurements. |
 | [T-1183 · Within-day rhythm dispersion](juvenile-support.md) | Four younger callers averaged +.027749 L1 across 14 dates and three units. Limiting within-pair duration ratios to 1.10 gave +.029072. Seek verified individual tracks across development. |
@@ -371,5 +374,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-891 · Listener sensitivity](injected-response.md) | Report a synthetic detectable effect beside each new listener pass rule. #13 needed a 40° injected turn and #18 missed its own +25% effect. Calibrate other reused designs the same way. |
 | [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
 | [T-1232 · Wrong labels and the silence](wrong-labels.md) | The silence after another whale's coda may come from wrong labels in the 2014–2016 recordings. It follows mostly codas that match the wearer's own pulse interval, and about one wrong label in ten would be enough. A wearer that holds back only after whales of its own size would look the same. The 2018 recordings lean the other way but do not settle it. Test whether those codas sit on the wearer's own beat ([#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315)). |
+| [T-1315 · Hidden beat](hidden-beat.md) | In 2014–2016 whales fall silent after codas that match their own pulse interval. Are those really their own, with a wrong label? Only 5 of 207 sit on the wearer's beat, against 60% of its own when hidden. So scattered wrong labels are not the main reason. Mistakes in a row fit badly too (added after scoring). Who adjusts is open. Test two tagged whales of similar size that call together. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
