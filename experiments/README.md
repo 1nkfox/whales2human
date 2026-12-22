@@ -25141,6 +25141,40 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Endings on remote recordings
+
+[T-983 plan](remote-endings-plan.md) · [Report](../theories/current/remote-endings.md)
+
+Set D, P, M, G and V to the original files from [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues),
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas),
+[S782M analyzed](../SOURCES.md#s782m-mediterranean-dialects),
+[S03 Galápagos](../SOURCES.md#s03-galapagos-codas) and
+[S28V workbook](../SOURCES.md#s28v-caribbean-repertoires).
+Set A and R to folders containing the 27 [S04](../SOURCES.md#s04-may-recordings)
+and 12 [S62R](../SOURCES.md#s62r-remote-codas) original XLS files
+in [inputs](inputs.sha256) and [coda-sonar](coda-sonar.sha256)
+respectively. Both commands pin only the selected worksheets in these
+two lists. Use original filenames directly inside those two folders.
+Set I to [S120 IPI_dataset.xlsx](../SOURCES.md#s120-dominica-pulse-intervals).
+No WAV or other audio needed. Keep files outside Git and retain each
+source's terms. Python 3.14, NumPy and xlrd. Both commands check hashes.
+
+```sh
+python3 -IB experiments/remote_endings.py "$D" "$P" "$M" "$G" "$V" "$A" "$R" "$I" --dates
+python3 -IB experiments/remote_endings_check.py "$D" "$P" "$M" "$G" "$V" "$A" "$R" "$I"
+```
+
+Expect 160 May and 20 remote calls. Mediterranean longest positions
+give .002725103 and .004545958. Measurement scores print paired
+gap and click rates, paired lower then upper limits, then minima
+after one date omission. Loss lines give slope, history, added,
+frequency, shape-and-pace donor, pace-only donor and all endings.
+Gain lines give average, 95% limits, omission range and winning
+dates. Miss lines give true label then model and matched forecasts.
+Rare lines give both opening flags, both ending flags and minimum
+ending gap in ms. Worksheet rows start at one including headers.
+The check should end at 3,467,940 pairings and 3,231 predictions.
+
 ## Choosing among peak trains
 
 [T-982 plan](peak-choice-plan.md) · [Report](../theories/failed/peak-choice.md)

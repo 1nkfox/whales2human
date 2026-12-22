@@ -259,5 +259,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-972 · Rounding May sound](sound-grid.md) | Zero to 20 later matches on 491 waveform-linked calls. Test independently identified direct arrivals on fresh dates. |
 | [T-975 · Rounding and order](round-order.md) | On mixed-precision data nine passed, two stayed open and six failed. With fractional precision the split was 11/4/2. Check tied ranks separately from strict reversals on new recordings. |
 | [T-981 · Fourth click on May peaks](peak-returns.md) | All 16 end-gate returns on 23 May agree under two peak methods. Adding the median flag still loses. Check fresh dates with per-click pulses and spectral labels. |
+| [T-983 · Remote endings](remote-endings.md) | The longest-gap sensitivity threshold fails in the Mediterranean. Remote annotations have four rare outcomes on two dates. Check short gaps against waveforms. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
