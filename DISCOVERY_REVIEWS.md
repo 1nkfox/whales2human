@@ -1494,6 +1494,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#856](https://github.com/DenisSergeevitch/whales2human/pull/856). No discovery changed. [T-856](theories/failed/hellenic-substitute.md) missed its coverage threshold on reused archive labels and cannot identify a listener.*
 
+*Reviewed 2026-12-22 by @venglov ([#1321](https://github.com/DenisSergeevitch/whales2human/pull/1321)). No discovery changed. [Gap order](theories/failed/depth-order.md) failed to improve listener depth forecasts on both panels. W02 concerns the caller. No progress check changed.*
+
 *Reviewed 2026-12-21 in [#858](https://github.com/DenisSergeevitch/whales2human/pull/858). No discovery changed. [T-858](theories/failed/yield-diversity.md) tests archival sample selection and finds no transferable advantage for larger recordings.*
 
 *Reviewed 2026-12-21 in [#859](https://github.com/DenisSergeevitch/whales2human/pull/859). No discovery changed. [T-859](theories/failed/six-edges.md) compares edges after six clicks and leaves the W04 prediction untouched.*
