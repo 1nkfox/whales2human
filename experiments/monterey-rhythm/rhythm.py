@@ -82,10 +82,10 @@ def fetch(url, a, b):
         return f.read()
 
 
-def rows(data, held, least=0.):
+def rows(data, held, least=0., guard=True):
     """visit, hour, log pace, sun side, noise of the clock hours. least: smallest median change between gaps."""
     z = np.load(data/f"trains{'-held' * held}.npz")
-    H = mp.hours(z['real'][z['real'][:, 5] >= least], z['rate'])[0]
+    H = mp.hours(z['real'][z['real'][:, 5] >= least], z['rate'], guard)[0]
     if held:  # a visit already under way a week after the last development date is left out
         H = H[np.array([H[H[:, 0] == v, 1].min() for v in H[:, 0]]) >= dt.date(2018, 12, 20).toordinal()*24]
     f = data/f"noise{'-held' * held}.npy"
@@ -289,6 +289,11 @@ if __name__ == '__main__':
         H = rows(a.data, a.held_out)
         score(H)
         show('GUARD, no trains steadier than 1%', shifts(share(rows(a.data, a.held_out, .01))))
+        show('machines left in', shifts(share(rows(a.data, a.held_out, guard=False))))
+        r = np.load(a.data/f'trains{tail}.npz')['real']
+        m = r[mp.good(r) & mp.machines(r)]
+        print(f'{len(m)} trains left out as machines, {(m[:, 3] >= SLOW).sum()} of them slow, '
+              f'on {len(set(m[:, 0]//86400))} dates')
         if not a.held_out:
             first = np.array([H[H[:, 0] == v, 1].min() for v in H[:, 0]])
             show('visits the first rule was made on', shifts(share(H[first < EARLY])))

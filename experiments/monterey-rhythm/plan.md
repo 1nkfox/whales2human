@@ -2,6 +2,7 @@
 
 @yesetsissenov with Claude (Opus 5.6, Claude Code) · 2026-12-22 · track `[NEW]`
 **Not confirmed. Everything below comes from 2015 to 10 December 2018. No table from 2019 to 2022 was opened.**
+Changed before scoring: see [the last section](#changes-before-scoring--22-december-2026). Where it differs, it wins.
 
 In the hours when whales are heard, a slow pace is less common by night: 14 points less, averaged over 65 visits (95% range 6 to
 21, p = .0004). Fast-clicking whales keep their pace. We want to know whether this holds in the later years.
@@ -119,3 +120,36 @@ for step in trains noise count power slow score; do python3 -s -E experiments/mo
 
 Expected: [development.txt](development.txt). The estimate of 54 also needs `visits.csv`, the visits by dates of the released table.
 `trains`, `noise` and `score` with `--held-out` are run once, after this plan is public and its reviews are read.
+
+## Changes before scoring · 22 December 2026
+
+Made on tables up to 10 December 2018. No later table was opened. Output of the changed program:
+[development-2.txt](development-2.txt).
+
+**1. Guard against machines.** [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) found 3,873 listed clicks on nine
+dates that repeat every 0.500 s, probably a machine. [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) then found
+that such trains pass our finder, and that leaving out trains steadier than 1% misses them, because marks are timed in steps of
+8 ms. We take over the rule of #1651, and its code is copied into [finder.py](finder.py). A machine keeps an even beat over a
+whole train, a whale drifts off it. So a train whose clicks stay within 5 ms (SD) of an even beat is left out, with every train
+of that date whose gap is within 1% of that beat. An uneven machine would still pass.
+
+It removes 94 of 8,798 trains, on 7 dates. 26 of them were slow.
+
+| Development, night minus day | As planned | With the guard |
+| --- | --- | --- |
+| **Share of slow hours, now the main test** | −0.136 (−0.210 to −0.063), p = .0004 | **−0.141 (−0.215 to −0.067), p = .0002** |
+| Visits: usable, lower, higher | 65, 36, 16 | 65, 36, 16 |
+| Noise within 2 dB | −0.113 (−0.196 to −0.028) | −0.119 (−0.204 to −0.033) |
+| Without trains steadier than 1% | −0.133 (−0.212 to −0.057) | the same |
+| Pace inside fast hours | −1.0% | −1.5% (−5 to +2%) |
+
+So these machines did not make the difference. The reading table stays, with the new guard inside the main test. The noise and 1%
+checks must still pass. With 54 visits a drop of 0.14 is now seen at p < .025 in 83% of tries, 0.12 in 70% and 0.10 in 51%.
+
+**2. The claim is about click trains heard, not whales.** #1670 could not establish what share of the listed clicks are sperm
+whales: its judging failed its own control twice. Read "whale", "slow clicker" and "a slow pace is heard" above, and in every outcome of the
+reading table, as **trains of clicks at a sperm whale's pace**, until a person who knows the sound has checked a sample.
+
+**3. One reservation, one family.** This plan and #1651 share the 164 visits from 17 December 2018 on. Each opens them once, for its
+own question. This one prints nothing about how alike hours are, #1651 nothing by night and day. Together they get .05, .025 each.
+Ours was .025 already. Whoever scores second says so.

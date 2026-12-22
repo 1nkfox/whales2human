@@ -1,7 +1,8 @@
 """Click trains in the daily detection tables of S470O, by clock hour.
 
 Fixed copy of the finder written for our plan on click pace over hours (branch research/monterey-pace), so that this plan
-does not move with it. Use that file instead for new work once it is merged.
+does not move with it. The guard against machines (EVEN, machines, last column of table) is copied from the same file as of
+2026-12-22. Use that file instead for new work once it is merged.
 """
 import datetime as dt
 import gzip
@@ -12,6 +13,7 @@ from numba import njit
 
 LO, HI, TOL, NMIN = 0.35, 2.5, 0.15, 20
 STEP, BUSY, HALF = 0.05, 1.0, 0.4  # median change of log gap; other marks per second; gaps with a mark halfway
+EVEN = 0.005  # s; clicks this close to an even beat over a whole train are a machine's
 LAST = 20181210  # later tables are held out; the visit from 17 December 2018 runs into 2019
 
 
@@ -99,7 +101,7 @@ def trains(t, nmin=12):
 
 def table(t, runs):
     """start, end, clicks, median gap, spread of log gap, median step of log gap, other marks per s, gaps with a mark
-    halfway (a train of every second click has them where the skipped clicks survive)."""
+    halfway (a train of every second click has them where the skipped clicks survive), s off an even beat."""
     rows = []
     for x in runs:
         g = np.diff(t[x])
@@ -107,10 +109,12 @@ def table(t, runs):
         span = t[x[-1]]-t[x[0]]
         mid = t[x[:-1]]+g/2
         k = np.clip(np.searchsorted(t, mid), 1, len(t)-1)
+        beat = np.arange(len(x))
+        off = t[x]-np.polyval(np.polyfit(beat, t[x]-t[x[0]], 1), beat)-t[x[0]]
         half = np.minimum(abs(t[k]-mid), abs(t[k-1]-mid)) < .075*g
         rows.append((t[x[0]], t[x[-1]], len(x), np.median(g), l.std(), np.median(abs(np.diff(l))),
-                     (x[-1]-x[0]+1-len(x))/span, half.mean()))
-    return np.array(rows).reshape(-1, 8)
+                     (x[-1]-x[0]+1-len(x))/span, half.mean(), off.std()))
+    return np.array(rows).reshape(-1, 9)
 
 
 def redraw(t, rng, block=10.):
@@ -122,6 +126,16 @@ def redraw(t, rng, block=10.):
 
 def good(r):
     return (r[:, 2] >= NMIN) & (r[:, 5] < STEP) & (r[:, 6] < BUSY) & (r[:, 7] < HALF)
+
+
+def machines(r):
+    """Trains on an even beat, and trains of the same date within 1% of that beat."""
+    even = good(r) & (r[:, 8] < EVEN)
+    out = even.copy()
+    day = r[:, 0]//86400
+    for d, g in r[even][:, [0, 3]]:
+        out |= (day == d//86400) & (abs(np.log(r[:, 3]/g)) < .01)
+    return out
 
 
 def date(path):
@@ -147,9 +161,9 @@ def one_day(f):
     return r, table(q, trains(q)), np.c_[t0/3600+np.arange(24), rate]
 
 
-def hours(r, rate):
+def hours(r, rate, guard=True):
     """One row per clock hour with a train: visit, hour, median log pace, month, hour of day, log other marks."""
-    r = r[good(r)]
+    r = r[good(r) & ~(guard & machines(r))]
     r = r[np.argsort(r[:, 0])]
     day = r[:, 0]//86400
     visit = np.cumsum(np.r_[True, np.diff(day) > 2])
