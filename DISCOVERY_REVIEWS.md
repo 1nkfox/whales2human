@@ -253,3 +253,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#147](https://github.com/DenisSergeevitch/whales2human/pull/147). No discovery changed. The inventory is a proposal for qualifying future records. No new sample was scored. [Evidence](theories/current/paired-data.md).*
 
 *Reviewed 2026-12-20 in [#165](https://github.com/DenisSergeevitch/whales2human/pull/165). No discovery changed. The [companion-addressee intake audit](theories/current/companion-addressee.md) stops at coverage on historical Dominica recordings and keeps real form-vs-companion distances blind.*
+
+*Reviewed 2026-12-20 in [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180). No discovery changed. The [Gulf stopping forecast](theories/failed/gulf-click-clock.md) lost on the only pair passing the clock check.*
