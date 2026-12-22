@@ -1,0 +1,15 @@
+# T-1459 · Calls through a day, and the order of catalogues
+
+[Result](../../theories/failed/session-trend.md) · [Plan](plan.md) · [Saved output](results/)
+
+Python 3.11 or newer with NumPy, SciPy, pandas and openpyxl. Tested on 3.14.11, 2.5.5, 1.18.1, 3.1.2 and 3.1.5. `check.py` needs only the standard library. Download the tables into a folder `D` outside the checkout: [S02](../../SOURCES.md#s02-pacific-codas), [S782M](../../SOURCES.md#s782m-mediterranean-dialects), `DominicaCodas.csv` of [S01](../../SOURCES.md#s01-dominica-dialogues), and for the order check [S28V](../../SOURCES.md#s28v-caribbean-repertoires) and [S19A](../../SOURCES.md#s19a-retagged-deployment). [T-1374](../inner-clock/README.md) and [T-1365](../moon/README.md) have download commands. `score.py` checks the digests of its inputs.
+
+```sh
+python3 -I experiments/session-trend/score.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv" --shuffled
+python3 -I experiments/session-trend/score.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv" --real
+python3 -I experiments/session-trend/check.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv"
+python3 -I experiments/session-trend/order.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv" "$D/S28V.xlsx" "$D/S19A.csv"
+python3 -I experiments/session-trend/ordered.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv"
+```
+
+Expect −1.1% with p 0.3395 for the Pacific, +23.1% for clicks off Dominica, and a ratio of 0.14 for Dominica 2005 to 2010. Each takes under a minute.
