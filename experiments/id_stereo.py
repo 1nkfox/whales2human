@@ -21,6 +21,9 @@ owners = np.concatenate([np.full(len(c["t"]), c["line"]) for c in rows])
 sos = butter(4, [2000, 45000], fs=fs, btype="bandpass", output="sos")
 
 
+diagnostics = []
+
+
 def measure(a, b):
     # Both prefix templates end before either candidate. All six
     # snippets come from the same crop, whichever train it follows.
@@ -73,6 +76,15 @@ def measure(a, b):
         return hit(v[:, :2].mean(1), v[:, 2])
 
     timing = hit(2*marks[:, 1]-marks[:, 0], marks[:, 2])
+    # Descriptive checks only. Roles never enter the assignment rules.
+    channel = np.log(np.maximum(abs(z[peaks]), 1e-30))
+    levels = np.reshape(level, (2, 3)) * (20/np.log(10))
+    contrast = levels[0]-levels[1]
+    diff = np.subtract(*np.reshape(lag, (2, 3))[:, :2].mean(1))
+    direction = {("W","O"): 1, ("O","W"): -1}.get((a["role"], b["role"]), 0)
+    diagnostics.append((direction, contrast[:2].mean(), contrast[2],
+                        acoustic(channel[:, 0]), acoustic(channel[:, 1]),
+                        abs(diff), acoustic(lag)))
     return np.array([acoustic(lag), acoustic(level), timing, 1-acoustic(lag)])
 
 
@@ -114,3 +126,11 @@ for _, i, j, k, row in sorted(results):
         used.update((i, j))
         disjoint.append(row)
 print("disjoint", len(disjoint), np.sum(disjoint, axis=0))
+roles, prefix, final, left, right, gap, correct = np.array(diagnostics).T
+print("opposite roles", sum(roles != 0), "wearer louder",
+      sum(roles*prefix > 0), sum(roles*final > 0))
+for delta in (prefix, final):
+    print("absolute dB min median max", np.percentile(abs(delta), [0, 50, 100]))
+print("single channel hits", sum(left), sum(right))
+for mask in (gap > 4, gap <= 4):
+    print("lag hits and total", sum(correct[mask]), sum(mask))
