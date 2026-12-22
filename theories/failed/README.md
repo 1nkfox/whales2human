@@ -476,5 +476,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-621 · A more recent buzz predicts more variable vertical speed](azores-buzz-order.md) | The slope was negative and error rose on three of five test recordings. | Separate time since the last buzz from ongoing motion. |
 | [T-624 · Echo delay helps time the next click](echo-pace.md) | Equal-dive error increased despite improvements on six of ten dives. | Treat track endpoints as retrospective and report sensitivity to weighting. |
 | [T-629 · A buzz predicts fewer passes of an earlier depth](layer-pass.md) | The raw difference did not improve forecasts. Three of four pairs lost. | Fix the reference depth before the decision and account for momentum. |
+| [T-641 · Third whale and depth gap](third-depth.md) | Error rose on both clocks. | Changing the reference clock changed 12 of 232 outcomes. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
