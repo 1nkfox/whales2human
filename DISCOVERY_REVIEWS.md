@@ -1004,3 +1004,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#804](https://github.com/DenisSergeevitch/whales2human/pull/804). No discovery changed. The [third-click timing bound](theories/failed/cue-timing.md) concerns reassignment after B has started. The held-date forecast lost to context and leaves the earlier W03 onset comparison intact.*
 
+*Reviewed 2026-12-21 in [#805](https://github.com/DenisSergeevitch/whales2human/pull/805). No discovery changed. The [file comparison](theories/current/file-split.md) qualifies sampling assumptions for a catalogue without identifying recipients or forecasting behaviour.*
+

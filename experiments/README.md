@@ -18428,3 +18428,22 @@ The later command reads early rows again for fitting only.
 
 [T-804](../theories/failed/cue-timing.md) combines a monotone curve and one-to-one cue reassignment on [#88's cases](#third-click-forecast). With [S01](#start-with-one-file) and Python alone, run `python3 -IB experiments/cue-timing/clock_audit.py "$D"`. In all 3,003 candidate exchanges the later raw cue followed even the earlier answer. [Full replay and controls](cue-timing/README.md) show why a 2.953 ms saving with answers became a 3.308 ms loss on held dates.
 
+### Holding out a Mediterranean recording file
+
+[T-805 plan](file-split-plan.md) · [Report](../theories/current/file-split.md)
+· [Hersh et al. S782M](../SOURCES.md#s782m-mediterranean-dialects).
+
+Use Python 3.10+ with the standard library. Set F to the downloaded
+[analysed coda CSV](https://osf.io/download/hvj6k/). Set D to a private
+output directory. The case file must be new. No manual coding is needed.
+
+```sh
+python3 -IB experiments/file_split.py "$F" --details "$D/file-split.tsv"
+python3 -IB experiments/file_split_check.py "$F" "$D/file-split.tsv"
+```
+
+Expect 251 informative files and excess TV 0.123971. Holding published
+position fixed leaves 177 and 0.108809. The checker independently
+identifies all 254 and 180 eligible splits including those without
+within-length exchanges. Keep input and per-file output local.
+

@@ -588,6 +588,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @SergeyRolich · [#798](https://github.com/DenisSergeevitch/whales2human/pull/798) | [T-798](theories/failed/depth-trail.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture), [S196T](#s196t-tag-inventory) · Reuse [#210 inputs and roster](experiments/README.md#recipient-sex) for paired opening times, pulse checks, wearer labels, pitch and pressure. Forecast recipient depth against lagged caller depth and bound the error across all choices of when to update on the same trials. |
 | 2026-12-21 | @Waland2 · [#800](https://github.com/DenisSergeevitch/whales2human/pull/800) | [T-800](theories/failed/intervening.md) | Reuse [S19A](#s19a-retagged-deployment) at aab40e2 for seven dates, one view per date plus six for source checks. Tag, REC, TsTo, nClicks, ICI1–40, IPI1–3, Whale, Focal and IDN supply local order, relative gaps, wearer grouping, collisions, pulses and paired credits. Reuse [S06 v2](#s06-depth-and-posture) pressure, heading, pitch and fs on 106a, 114b, 119a, 061b, 078a, 085a and 090a for five-second turns and motion history. [S800K](#s800k-association-history) supplies association context only. No raw rows or traces redistributed. |
 | 2026-12-21 | @astandrik · [#804](https://github.com/DenisSergeevitch/whales2human/pull/804) | [T-804](theories/failed/cue-timing.md) | Reused [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) and [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). [S01](#s01-dominica-dialogues) supplied 509 timed triples for joint assignment and held-date checks. [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) supplied 106 transfer cases. [S804M](#s804m-monotone-regression) provides mathematical context. |
+| 2026-12-21 | @weals-theater · [#805](https://github.com/DenisSergeevitch/whales2human/pull/805) | [T-805](theories/current/file-split.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) recording, repertoire, date, region, type, positive intervals, length and positions to compare whole files with count-matched random splits. No raw rows or coordinates distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3733,6 +3734,22 @@ implemented the tests separately.
 - **Alexander I. Jordan, Anja Mühlemann and Johanna F. Ziegel**. [Optimal solutions to the isotonic regression problem](https://arxiv.org/abs/1904.04761v2), 2020 revision, section 3.1, Proposition 3.5. Ordered level sets of monotone fits.
 
 Literature references only, under the original authors' and publishers' terms. No text, code or datasets from those papers are redistributed here.
+
+## S782M Mediterranean dialects
+
+**T. Hersh, P. Alexiadou, J. M. Brotons, M. Cerdà, E. Pirotta, A. Frantzis and L. Rendell** (2026).
+[Data and code](https://doi.org/10.17605/OSF.IO/W39RM) for
+*Dialect variation in Mediterranean sperm whales shows evidence
+of cultural evolution in an isolated population*. Credit the Balearic
+and Hellenic survey teams for recording and the authors for catalogue
+assembly and model-based labels. OSF lists [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[Analyzed codas](https://osf.io/download/hvj6k/) SHA-256
+`67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`.
+[Dictionary](https://osf.io/download/tnj3z/).
+[T-805](theories/current/file-split.md) estimates differences in type
+proportions by file after matching click counts. Same source ID as
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
+No raw rows or coordinates are distributed.
 
 ## Adding credit
 
