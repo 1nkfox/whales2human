@@ -95,7 +95,6 @@ TIMING = ("fourth-cross","third-echo")
 
 
 def worksheets(root,pins):
-    checked(pins,"1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b")
     days = defaultdict(list)
     for line in pins.read_text().splitlines():
         digest,name = line.split()

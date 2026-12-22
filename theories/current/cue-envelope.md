@@ -11,8 +11,8 @@ T-992 · [#992](https://github.com/DenisSergeevitch/whales2human/pull/992)
 **Even ideal flag choices lose on all 16 May 23 median-crossing
 cases taken together.** For the primary question about hand and
 automatic disagreement, the possible gains span zero on both
-dates. The new independent Galápagos code counts constrain three
-inputs but leave the sign unresolved. No missing measurement has
+dates. The hypothetical stress test using Galápagos code frequencies
+leaves the sign unresolved for three inputs. No missing measurement has
 been recovered.
 
 ## Freeze the outcomes
@@ -168,8 +168,8 @@ improvement over M is still possible, allowing arbitrary inputs.
 At half coverage every interval against H spans zero. At full
 coverage on May 23 even ideal Median assignments score .016176
 against H .014887 and actual .021743. Dropping just one case
-can restore the possibility of a gain. On May 20 Isolate, Double
-and Pulse cannot beat M at full coverage. For Double the 3 to 2
+can restore the possibility of a gain. On May 20 five tasks cannot beat M at full coverage, even
+with ideal inputs. They are Isolate, Double, Pulse, Median and Maximum. For Double the 3 to 2
 split could make the true pool much smaller. There are no
 three-click Switch events or positive Maximum events in May.
 
