@@ -112,3 +112,25 @@ rebuild eligibility and scores. No scoring date means no estimate.
 Run python3 -I experiments/count-surprise/transfer.py S01.csv S06_directory
 S19A.csv S04_directory and transfer_check.py with the same arguments.
 Original dependencies plus xlrd 2.0.2. No manual classification.
+
+## Post hoc challenge, after both primary scores
+
+The motion-panel gain was .002118 against .002151 after rotation.
+Both S04 dates improved (mean .014950), but repeat cases won only
+8/19 within-recording, same-count pairs. Check whether gain depends
+on getting the association with the particular return right.
+
+* Keep every forecast fixed. Within each REC and previous B count,
+  enumerate all placements of that stratum's observed repeat total
+  among its scored rows. Give all assignments equal weight. Report
+  the fraction whose equal-date Brier gain meets or exceeds the real
+  one (ties within 1e-12), the number of movable rows, range and mean.
+  The null preserves each clip's composition but can break serial
+  dependence. This is a stress test, not a population significance test.
+* Keep all full-model coefficients but set the standardized mismatch
+  column to zero on every test row (training mean). Compare loss to the
+  actual mismatch and to the separate-gap fit by date. This is an
+  ablation, not an achievable combination of simultaneous measurements.
+  Also remove each scored REC in turn with forecasts fixed. Report the
+  gain range over remaining dates, flag a date lost altogether and
+  show one specific counterexample per sample. No new rule or refit.
