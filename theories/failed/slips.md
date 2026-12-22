@@ -1,8 +1,8 @@
-# T-NNNN · Does a sperm whale break a call off and start it again?
+# T-1794 · Does a sperm whale break a call off and start it again?
 
 **No sign of it.** If whales corrected slips as people do, a call that is only the front of the usual one should come right before the whole one. It does so in 8 of 16 such pairs, like a coin. At most one call in 200 on these tables can be a slip of this kind.
 
-2026-12-23 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/slips/plan.md) in [7299780](https://github.com/boris-timofeenko/whales2human/commit/7299780a4942ae57161726aebbaea93f246aec58), before the order of any pair was looked at · [Output](../../experiments/slips/results/)
+2026-12-23 · exploratory · @boris-timofeenko · [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794) · [Plan](../../experiments/slips/plan.md) in [7299780](https://github.com/boris-timofeenko/whales2human/commit/7299780a4942ae57161726aebbaea93f246aec58), before the order of any pair was looked at · [Output](../../experiments/slips/results/)
 
 ## Why ask
 
