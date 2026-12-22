@@ -46,3 +46,17 @@ Require ≥3 independent dates with ≥10 verified resolved cases each,
 near first ≥60% and better than both controls on each. Otherwise
 retire if adequately sampled, inconclusive if not. Seek synchronized
 original arrays and pressure with wearer and emission audits.
+
+## After scoring
+
+T-1137 · The nearer peer led 16/33 vs 17/33 by prior pace.
+Only six first bursts began more than 30 s plus modeled transit
+after the minute ended. Three near wins all shared A as source.
+The 60 s stress is necessarily empty at this horizon. No rule
+changes. To challenge the six apparent leads, trace each winning
+run back to the first consecutive three-second step in the same
+direction, stopping at the beginning of the available 30 s
+pre-minute window. Count how many still clear the modeled margin
+and also contain no earlier threshold burst starting before the
+decision and ending after it on either peer. Report pre-minute
+bursts separately. This diagnostic cannot certify a direct path.
