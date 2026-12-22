@@ -13680,3 +13680,62 @@ three movement-based controls. Expect 11, 15 and 2 correct there
 at 10 m. Group omissions and the pooled and equal-group losses
 are printed separately.
 
+## Two donors and a third whale
+
+Use fresh output paths and an isolated Python 3.14.6 environment.
+Under `$D` provide the following pinned files. No data or report
+pages are distributed. SHA-256 checks run before scoring.
+
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+  `S148M/Manuscript_mtab_etab.Rd`, Isojunno and the field teams,
+  CC BY 4.0. Use released Start_UTC and baseline nBUZZ.
+- [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+  `S160W/Supplementary_data.Rdata`, Wensveen et al., revision
+  0a36e4c. Article CC BY 4.0, separate data terms unclear.
+  Use datetime, fitBool_baseline and BUZZ_pres. In both tables
+  rdata's POSIXct warnings leave numeric seconds. Keep tenths of
+  seconds and check the 60 s grids. Row IDs are R row names.
+- [S174G](../SOURCES.md#s174g-gulf-trio)
+  [SWSS Year 1](https://espis.boem.gov/final%20reports/3041.pdf)
+  as `S174G/3041.pdf`. Public report, separate terms unclear.
+  Reuse the [#174 reader](gulf_ascent.py), all phases, local
+  minutes from midnight. Keep the three panels on their own plot.
+  No manual transcription.
+
+[T-578](../theories/failed/buzz-switch.md) · [Plan](buzz-switch-plan.md)
+· [After scoring](buzz-switch-support.md) · [Script](buzz_switch.py).
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 scipy==1.18.1 Pillow==13.0.0 pypdf==7.4.2
+python3 -I experiments/buzz_switch.py "$D" --details histories.tsv
+```
+
+Expect 393 histories. The details give both marked donor rows,
+recipient and matched repeat locators, depth, three-minute rise,
+reference probability p and outcome y. The last two columns are
+filled only on matched changes. Find the repeat by group, recipient
+and row. Use an empty state for absent forecasts (nan). In order
+199, 255, Gulf expect 17, three and 12 matched changes, with
+zero, zero and four target marks. The reported alignment tail is
+a fraction of cyclic comparisons with ties counted against the rule.
+
+### T-578 coverage after review
+
+[Post hoc plan](buzz-switch-review.md) · [Checker](buzz_switch_review.py).
+The same environment and the two Norwegian files suffice for this
+part. No PDF required. The original script and scores are unchanged.
+
+```sh
+python3 -IB experiments/buzz_switch_review.py "$D"
+```
+
+The last donor bin must end in (t−120 s, t−60 s]. Expect timing losses
+236 early and 204 late on 199, 28 and 525 on 255. Restrict matches to
+the same reference probability and gaps ≤100 m depth, ≤50 m rise and
+≤60 minutes. Expect 11 and three retained changes with zero events on
+both sides. Rematching gives identical row keys. Expect 57 and 33
+ties in the original shifts. The output for excluded 255d is a
+denominator check only. The last four lines describe hypothetical
+independent trials. The Gulf plot is a measurement sensitivity only,
+with symbol identity unverified.
+

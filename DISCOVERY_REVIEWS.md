@@ -685,3 +685,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#577](https://github.com/DenisSergeevitch/whales2human/pull/577). No discovery changed. [T-577](theories/failed/first-down.md) tested a new forecast. The gain failed the deletion check. The earlier-arrival benchmark at 10 m lost one correct choice with feeding. The Dominica dates check movement only.*
 
+*Reviewed 2026-12-21 in [#578](https://github.com/DenisSergeevitch/whales2human/pull/578). No discovery changed. [T-578](theories/failed/buzz-switch.md) tested a new forecast. The fixed increase lost. No events on either side of 20 matched comparisons or the 14 stricter pairs. Coverage leaves the biological contrast inconclusive.*
+
