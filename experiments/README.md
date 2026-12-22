@@ -31581,6 +31581,10 @@ Three implementation choices are not spelled out in the plan: gaps are rounded t
 
 The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` for cases, `00b83d9c…e195` for the per-date table). They are derived from S28V and carry its CC BY 4.0 licence; credit Vachon et al. 2022. The Mediterranean counts are derived from S28M and carry CC BY-SA 4.0. The `expected_sixths` column works as in [fourth-by-day.csv](fourth-by-day.csv): divide its sum by six. The `unit` column of the cases table shows `SGUnit`, or `FVUnit` where `SGUnit` is blank; it is descriptive and left unchanged so the checksum holds. Use `--units` for both columns as recorded.
 
+## T02 · Two tagged whales and a spectral category
+
+[Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+
 ## Who calls next after a pause (T-1268)
 
 [shared_pause.py](shared_pause.py) follows the [frozen plan](shared-pause-plan.md). It asks whether the pause before a marked coda predicts a change of local role in [S19A](../SOURCES.md#s19a-retagged-deployment) when only pauses that both outcomes produce are kept. Standard library only, no network. [shared_pause_check.py](shared_pause_check.py) is an independent recount written from the plan alone. [shared_pause_posthoc.py](shared_pause_posthoc.py) holds the checks chosen after the score.
