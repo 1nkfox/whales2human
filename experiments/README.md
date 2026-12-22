@@ -24880,6 +24880,37 @@ python3 -IB experiments/coda_807_check.py "$RETAG" "$SENSORS"
 
 The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to start with 168 5 0.21462224 0.00000000 −0.11460381 0.23389637. The strict series drops left boundaries. The fifth row reports RMS context.
 
+## Coda 808
+
+[Older unit histories at five clicks](../theories/current/coda-808.md) · [Plan](https://github.com/weals-theater/whales2human/blob/048a942f956872c26c07d188cbf32d8b1242fb32/experiments/unit-history-plan.md)
+
+Python 3.11+ and openpyxl. Use [S82R](../SOURCES.md#s82r-recording-identifiers) Results.xlsx
+at 3c0fe9dc49c08c315995ae92e4de9045e07f2b82.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_808.py "$BOOK"
+python3 -IB experiments/coda_808_check.py "$BOOK"
+```
+
+Expect 42 eligible targets and H1 scores .6986000, .2528493,
+.6399592 (older, peer, latest). Rows list variant, test number,
+unit-days, dates, units and three means in report order. Positive
+gains favour the test. Add --dates to the first command for every
+scored date and single-unit omission. Compare the 16 means rows
+against the second command. All calculations use the allcodas sheet.
+
+For the post hoc H1 baselines, run
+`python3 -IB experiments/coda_808.py "$BOOK" --review --dates`.
+The added H1-review means are .6986000, .5125853 and .5320171
+(older unit, pooled history, always 1+1+3). Omission lines show
+the two gains in that order with forecasts fixed. Older and latest
+share a leader on 37/42 targets, with identical sets on 36.
+The older leader has 2089/2 hits over 1,637 rows after splitting ties.
+The two contributions to the gain over the latest day sum to .0586408.
+
 ## Coda 817
 
 [Pair totals in a five-click coda](../theories/current/coda-817.md) · [Plan](https://github.com/weals-theater/whales2human/blob/6770b762e0feaa4a968066d6cb7cb0ee69e8f673/experiments/half-pairs-plan.md)
