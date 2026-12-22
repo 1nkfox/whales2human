@@ -1,6 +1,6 @@
 """Recording days needed to notice a reaction to another whale's coda.
 
-Usage: python3 -I experiments/listener-days/power.py S19A.csv S06_DIR [--drop DATE]
+Usage: python3 -I experiments/listener-days/power.py S19A.csv S06_DIR [--drop DATE] [--cues]
 Needs NumPy and SciPy. See plan.md. The real response to a call is never scored:
 all noise comes from cues moved away from their true times.
 """
@@ -155,7 +155,7 @@ def n80(power):
     """Smallest N from 4 with at least 80% power there and at every larger N."""
     low = np.flatnonzero(power[3:] < .8)
     first = 4 if not len(low) else low[-1] + 5
-    return first if first <= MOST else None
+    return int(first) if first <= MOST else None
 
 
 def load(table, folder):
@@ -175,6 +175,11 @@ def main():
     drop = sys.argv[sys.argv.index("--drop") + 1] if "--drop" in sys.argv else None
     tags = {k: v for k, v in load(*sys.argv[1:3]).items() if k[0] != drop}
     rng = np.random.default_rng(20261222)
+    if "--cues" in sys.argv:  # added after the first result
+        for first in (10, 20, 40, 80, 160):
+            power = curves(library(tags, rng, first)[0], rng)
+            print("first", first, "cues", {n: [n80(power[:, i, j]) for j in (2, 3, 4)] for i, n in enumerate(NAMES)})
+        return
     lib, dates, used = library(tags, rng)
     have = len(dates)
     print("cues per date", {d: used[d] for d in dates}, "left out", {d: c for d, c in used.items() if d not in dates})

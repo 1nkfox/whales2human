@@ -1,0 +1,18 @@
+dates 14
+false alarms {'Voice': 0.142, 'Dive': 0.088, 'Turn': 0.071, 'Effort': 0.046}
+Voice  q 0.05  N80 16
+Voice  q 0.10  N80 7
+Voice  q 0.20  N80 6
+Voice  q 0.33  N80 6
+Dive   q 0.05  N80 None
+Dive   q 0.10  N80 None
+Dive   q 0.20  N80 57
+Dive   q 0.33  N80 9
+Turn   q 0.05  N80 None
+Turn   q 0.10  N80 33
+Turn   q 0.20  N80 9
+Turn   q 0.33  N80 6
+Effort q 0.05  N80 51
+Effort q 0.10  N80 13
+Effort q 0.20  N80 7
+Effort q 0.33  N80 6
