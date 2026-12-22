@@ -6597,7 +6597,7 @@ in the plan. No manual marking or original drone tracks needed.
 
 ## Other whales after the wearer's coda
 
-[Plan](other-shortage-plan.md) · [scorer](other_shortage.py) · [independent recount](other_shortage_check.py) · [recorded outputs](other-shortage-checks.md) · [result](../theories/current/other-shortage.md).
+[Plan](other-shortage-plan.md) · [scorer](other_shortage.py) · [post hoc identity checks](other_shortage_posthoc.py) · [independent recount](other_shortage_check.py) · [recorded outputs](other-shortage-checks.md) · [result](../theories/current/other-shortage.md).
 
 The inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) table and [S01](../SOURCES.md#s01-dominica-dialogues)'s `DominicaCodas.csv`. The scorer imports `join_cycle.py` from open PR #548, unchanged and checked by SHA-256, and needs only the standard library. The recount does not use it and needs NumPy.
 
@@ -6618,6 +6618,7 @@ P="$D/env/bin/python"
 "$P" -I experiments/other_shortage.py "$D" --gate
 "$P" -I experiments/other_shortage.py "$D" --procs 6
 "$P" -I experiments/other_shortage.py "$D" --marks
+"$P" -I experiments/other_shortage_posthoc.py "$D"
 "$P" -I experiments/other_shortage_check.py "$D"
 )
 ```
@@ -6628,5 +6629,6 @@ Tested with Python 3.13.3 on macOS. The rotations use `fork`, so run it on Linux
 - **Gate.** The three anchors pass. Primary cohort: 1,106 silences, 957 starts, 137 voices.
 - **Scored run.** O 93, E_own 140.370065, c −0.457859, HR 0.632637 (0.392394 to 1.019968), held-out gain 0.002289, p_lower 0.0020. It ends its primary part with "VERDICT: inconclusive".
 - **`--marks`.** 60 of 65 during or within 2 s after the wearer's coda, 470 of 483 otherwise.
-- **Recount.** The same numbers, without rotations.
+- **Post hoc.** HR 0.656864 without wearer-labelled cues of another interval, 0.582265 without the two voices with several interval groups, 0.493660 (0.330567 to 0.737219) without 2 March 2015.
+- **Recount.** The same numbers as the scored run, without rotations.
 

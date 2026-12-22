@@ -107,6 +107,21 @@ It also reported where the plans can be read two ways, and the values under the 
 - **Row 3: the listener's own start exactly at t.** Leaving it out gives HR 0.641 instead of 0.715.
 - Reading the window ends of row 2 the other way, or recomputing the wearer's interval under row 5's flags, changes nothing.
 
+## Post hoc identity checks, after an internal review
+
+`python3 -I experiments/other_shortage_posthoc.py "$D"`. The reviewer computed these values first, with its own code; they agree.
+
+```text
+  primary, as scored: starts 957, O 93, E_own 140.370065 (O/E_own 0.662534); c -0.457859, HR 0.632637 (date jackknife 0.392394 to 1.019968)
+(a) codas labelled as the wearer's 1352, more than 0.10 ms from its median interval 130
+  without them as cues: starts 957, O 91, E_own 134.960680 (O/E_own 0.674270); c -0.420278, HR 0.656864 (date jackknife 0.431963 to 0.998859)
+(b) voices with two or more interval groups 2 of 202, holding 378 of 957 starts; the two busiest voices: sw061b00 role 2 (265 starts, 6 groups), sw061b00 role 3 (113 starts, 2 groups)
+  without those voices: starts 579, O 53, E_own 77.397752 (O/E_own 0.684774); c -0.540829, HR 0.582265 (date jackknife 0.391010 to 0.867069)
+(c) 523 of 957 starts are on 2015-03-02
+  without 2015-03-02: starts 434, O 28, E_own 45.332792 (O/E_own 0.617654); c -0.705908, HR 0.493660 (date jackknife 0.330567 to 0.737219)
+(d) marked close to the wearer's coda 60 of 65 = 0.923 (Wilson 95% 0.832 to 0.967), otherwise 0.973; such a loss alone would give HR 0.949 (0.855 to 0.993)
+```
+
 ## Push times (fork activity log)
 
 - 2026-12-22T01:27:23Z branch_creation 7b45d22a
