@@ -263,5 +263,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · May arrival order](may-arrival-order.md) | Check the 20.575 ms gap in sw143a clip 8 with independent direct-path times and caller assignments. |
 | [T-992 · Missing cue bounds](cue-envelope.md) | Even the best flag assignment on all 16 May 23 returns scores .016176 vs .014887 for timing. Five unmeasured cues remain unresolved. Seek role-linked per-click labels and pulses on fresh dates. |
 | [T-994 · Hidden position](hidden-position.md) | Twelve smoothness rules passed a synthetic omission screen. At click 2, highlighted after scoring, 15/17 CETI23 losses and 17/17 S05 losses survive each single file or segment omission, including [after filtering repeats](hidden-position.md#sensitivity-to-repeated-locations). Compare with blind audio labels. |
+| [T-1004 · Excluded wearers and units](role-holdout.md) | Delay loses to the training median. Holding out units gives −.0019 over history on all trials and +.0104 on agreeing annotations. Median improves over history, but only four dates vary jointly. Need new linked calls and labels. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
