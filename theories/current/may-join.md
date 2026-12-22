@@ -8,10 +8,31 @@ A tagged sperm whale (the *wearer*) starts a coda, a short pattern of clicks.
 Does another whale start its own coda in the next second more often
 than chance? On the 2014–2016 Dominica tags this happens more often than
 expected. [#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
-reported a 1.77× overlap excess there. Our own unsubmitted S19A run, which
-controlled for the other voices' own calling cycle, found 1.78× in the first
-second after a wearer onset. Every one of those estimates comes from the
-same 2014–2016 deployments, and one tag dominates them.
+reported a 1.77× overlap excess there.
+[#548](https://github.com/DenisSergeevitch/whales2human/pull/548) (S19A),
+which controlled for the other voices' own calling cycle, found 1.78× in
+the first second after a wearer onset. Once codas with the wearer's pulse
+interval are removed, its hazard ratio is 1.38 (0.82–2.30), not
+distinguishable from no effect (value as reported for #548 at review of
+#493; #548's code is not in this tree, so it was not recomputed here).
+Those estimates come from the 2014–2016 deployments, and one tag dominates
+them. (Earlier version: "Our own unsubmitted S19A run … found 1.78×", and
+"Every one of those estimates comes from the same 2014–2016 deployments".)
+
+That last statement was wrong, and the frozen plan (its question and
+"Prior work checked") missed the counter-example:
+[#124](https://github.com/DenisSergeevitch/whales2human/pull/124)
+([reply gap, 2018 replication](../current/reply-gap.md#replication-on-2018-tags-new-encounters))
+already scored these same May S04 sheets and found overlaps by another
+whale at **1.05×** expected (wearer-reply overlaps 1.54×). That measure is
+close to our secondary "inside the wearer coda" count, **39 vs 33.06
+(1.18×, p 0.18)**. Both say the overlap side of the pattern is weak on
+these sheets. They are not the same estimand: #124 classifies adjacent
+wearer/other pairs within 10 s, applies a voice check and permutes
+intervals within bout and speaker, while ours counts every non-wearer onset
+inside a wearer coda against a within-clip rotation. The primary here, the
+1 s after a wearer onset, was not scored by #124. (Post hoc comparison,
+added after review; the plan stays as frozen.)
 
 Here the **same rule, unchanged**, is applied to different dates and
 encounters, annotated by a different team. These are the May 2018
