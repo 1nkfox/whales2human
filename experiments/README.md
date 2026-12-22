@@ -5529,6 +5529,42 @@ overall and warned scores before and after the increase. Placements
 give matching restriction, options, tail count, total and fraction.
 Expect 344/1,920 after matching the last five minutes.
 
+## Second click after an entrance
+
+[T02 · #1703](../theories/failed/second-click-delay.md) ·
+[Plan and matching rules](second-click-delay/plan.md).
+Use Python 3.11+ (tested on 3.12.14) and a directory `D` outside the checkout.
+Download the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
+as `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and the 27
+[S04 worksheets](../SOURCES.md#s04-may-recordings) in `$D/S04` with the
+[launch filenames](launch-files.txt). The additional post hoc audit needs
+[S01](../SOURCES.md#s01-dominica-dialogues) in `$D/S01/sperm-whale-dialogues.csv`.
+[Direct links](onset-sources.tsv) list these as `roles.csv`, the S04 paths
+and `dialogues.csv`. Use the original filenames above. No manual scoring.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/check_inputs.py "$D" S04 S01/sperm-whale-dialogues.csv
+"$P" -IB experiments/second-click-delay/score.py "$D" --details
+"$P" -IB experiments/second-click-delay/check.py "$D"
+"$P" -IB experiments/second-click-delay/audit.py "$D"
+```
+
+The launch check covers 28 files including S01. Each analysis verifies
+the S19A CSV and 27 S04 files against [inputs.sha256](inputs.sha256).
+The audit verifies S01 separately. Each `case` gives record, B, A and
+control row (header 1), age, both medians, both observed gaps, then history
+error, delayed error and gain on each side, difference of gains and flags.
+Times are in ms. `unscored` lists unmatched or incomplete forecasts.
+
+Expect 102, 13 and 7 issued forecasts with **100, 12 and 7** matches.
+The separate prefix recount gives contrasts **−0.785897, +0.466908 and
++3.608909 ms**. The audit restores 838 rows to three sections without
+changing the primary pairs and bounds the largest possible primary gain
+from a single nonnegative shift at **0.513021 ms**, using the outcomes.
+
 ## Interleaved starts
 
 [Result](../theories/failed/interleaved-start.md) · [Plan and decisions](interleaved-start-plan.md)
