@@ -479,6 +479,17 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
         def flt(v: str) -> float:
             return float(v) if v not in ("", None) else math.nan
 
+        def extract_icis(srec: dict[str, str], ncl: int) -> list[float]:
+            vals: list[float] = []
+            for k in range(1, ncl):
+                raw_v = srec.get(f"ICI{k}", "")
+                if raw_v not in ("", None):
+                    vals.append(float(raw_v))
+            return vals
+
+        ncl_cur = int(float(cs["nClicks"]))
+        ncl_prev = int(float(ps["nClicks"]))
+
         rows.append({
             "row_idx": idx,
             "whale": r["whale"],
@@ -492,8 +503,12 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
             "clicknum": int(r["clicknum"]),
             "deltasec": deltasec,
             "duration": float(cs["Duration"]),
-            "nclicks_s81a": int(float(cs["nClicks"])),
-            "prev_nclicks_s81a": int(float(ps["nClicks"])),
+            "tsto": t_cur,
+            "prev_tsto": t_prev_start,
+            "nclicks_s81a": ncl_cur,
+            "prev_nclicks_s81a": ncl_prev,
+            "icis": extract_icis(cs, ncl_cur),
+            "prev_icis": extract_icis(ps, ncl_prev),
             "prevf1pk": flt(r["prevf1pk"]),
             "f1pk": flt(r["f1pk"]),
             "prevspecpk": flt(r["prevspecpk"]),
@@ -581,6 +596,111 @@ def build_dataset(root: Path) -> tuple[list[dict], dict]:
     return rows, meta
 
 
+def audit_cross_tag_duplicates(rows: list[dict], ici_tol_s: float = 0.001) -> dict:
+    """Detect physical codas recorded on two same-day tags and credited to two focal whales."""
+    codas: dict[int, dict] = {}
+    r_cns: set[int] = set()
+    for r in rows:
+        in_r = 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES
+        for cn, tag, whale, hv, tsto, ncl, icis in [
+            (r["prevcodanum"], r["ptag"], r["whale"], r["prevhandv"], r["prev_tsto"], r["prev_nclicks_s81a"], r["prev_icis"]),
+            (r["codanum"], r["tag"], r["whale"], r["handv"], r["tsto"], r["nclicks_s81a"], r["icis"]),
+        ]:
+            if in_r:
+                r_cns.add(cn)
+            if cn not in codas:
+                codas[cn] = {
+                    "codanum": cn,
+                    "tag": tag,
+                    "whale": whale,
+                    "handv": hv,
+                    "true_date": r["true_date"],
+                    "tsto": tsto,
+                    "nclicks": ncl,
+                    "icis": icis,
+                }
+
+    by_dn: dict[tuple[str, int], list[dict]] = defaultdict(list)
+    for cn in sorted(codas):
+        c = codas[cn]
+        if c["nclicks"] >= 3 and len(c["icis"]) == c["nclicks"] - 1:
+            by_dn[(c["true_date"], c["nclicks"])].append(c)
+
+    matched_pairs: list[dict] = []
+    for (td, _), grp in sorted(by_dn.items()):
+        if len(grp) < 2:
+            continue
+        for i in range(len(grp)):
+            for j in range(i + 1, len(grp)):
+                a, b = grp[i], grp[j]
+                if a["tag"] == b["tag"]:
+                    continue
+                max_diff = max(abs(x - y) for x, y in zip(a["icis"], b["icis"]))
+                if max_diff <= ici_tol_s:
+                    matched_pairs.append({
+                        "true_date": td,
+                        "tag_a": a["tag"],
+                        "whale_a": a["whale"],
+                        "codanum_a": a["codanum"],
+                        "vowel_a": a["handv"],
+                        "tag_b": b["tag"],
+                        "whale_b": b["whale"],
+                        "codanum_b": b["codanum"],
+                        "vowel_b": b["handv"],
+                        "tsto_offset_s": round(b["tsto"] - a["tsto"], 4),
+                        "max_ici_diff_ms": round(max_diff * 1000.0, 4),
+                        "both_in_r_exact": (a["codanum"] in r_cns) and (b["codanum"] in r_cns),
+                    })
+
+    # Group into tag-pair exchanges
+    exchanges: list[dict] = []
+    by_tp: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    for m in matched_pairs:
+        by_tp[(m["true_date"], m["tag_a"], m["tag_b"])].append(m)
+    all_dup_cns: set[int] = set()
+    r_dup_cns: set[int] = set()
+    for (td, ta, tb), items in sorted(by_tp.items()):
+        cns_a = sorted(x["codanum_a"] for x in items)
+        cns_b = sorted(x["codanum_b"] for x in items)
+        offs = [x["tsto_offset_s"] for x in items]
+        all_dup_cns.update(cns_a)
+        all_dup_cns.update(cns_b)
+        if any(x["both_in_r_exact"] for x in items):
+            r_dup_cns.update(cns_a)
+            r_dup_cns.update(cns_b)
+        exchanges.append({
+            "true_date": td,
+            "tag_a": ta,
+            "whale_a": items[0]["whale_a"],
+            "codanums_a": cns_a,
+            "vowels_a": [x["vowel_a"] for x in items],
+            "tag_b": tb,
+            "whale_b": items[0]["whale_b"],
+            "codanums_b": cns_b,
+            "vowels_b": [x["vowel_b"] for x in items],
+            "n_codas": len(items),
+            "offset_mean_s": round(float(np.mean(offs)), 4),
+            "offset_span_ms": round(float((max(offs) - min(offs)) * 1000.0), 3),
+            "max_ici_diff_ms": round(max(x["max_ici_diff_ms"] for x in items), 4),
+            "both_in_r_exact": all(x["both_in_r_exact"] for x in items),
+        })
+
+    r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
+    n_aff_r = sum(1 for r in r_exact if r["prevcodanum"] in r_dup_cns or r["codanum"] in r_dup_cns)
+    n_aff_all_r_exch = sum(1 for r in rows if r["prevcodanum"] in r_dup_cns or r["codanum"] in r_dup_cns)
+    n_aff_all_both = sum(1 for r in rows if r["prevcodanum"] in all_dup_cns or r["codanum"] in all_dup_cns)
+    return {
+        "n_exchanges": len(exchanges),
+        "n_duplicate_coda_pairs": len(matched_pairs),
+        "exchanges": exchanges,
+        "r_exact_dup_codanums": sorted(r_dup_cns),
+        "all_dup_codanums": sorted(all_dup_cns),
+        "affected_pairs_r_exact_760": n_aff_r,
+        "affected_pairs_all_from_r_exchange": n_aff_all_r_exch,
+        "affected_pairs_all_1097": n_aff_all_both,
+    }
+
+
 def integrity_audit(rows: list[dict]) -> dict:
     r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
     dt_lt_10_all = [r for r in rows if 0 < r["deltasec"] < 10]
@@ -649,6 +769,7 @@ def integrity_audit(rows: list[dict]) -> dict:
             "total_rows_n": len(r_exact),
             "swapped_rows_pct": date_swap_r["swapped_rows_pct"],
         },
+        "cross_tag_duplicates": audit_cross_tag_duplicates(rows),
         "cross_bout": {
             "n": len(xbout_all),
             "pct": round(100.0 * len(xbout_all) / len(rows), 2),
@@ -757,6 +878,7 @@ def fit_match_suite(
         return {
             "beta_change": round(float(b[1]), 4),
             "se": round(float(se[1]), 4),
+            "wald_ci95": [round(float(b[1] - 1.96 * se[1]), 4), round(float(b[1] + 1.96 * se[1]), 4)],
             "z": round(float(z[1]), 3),
             "p": clean_float(float(f"{p[1]:.6g}")),
             "sd_whale": round(float(sd), 4),
@@ -1251,7 +1373,21 @@ def run_selftest() -> None:
     assert ds["swapped_rows_n"] == 2 and ds["tagondt_swapped_rows_n"] == 1 and ds["codadt_swapped_rows_n"] == 2, f"Mixed-tag swap test failed: {ds}"
     assert ds["tags"][0]["valid_rows"] == 1 and ds["tags"][0]["swapped_rows"] == 2, f"Per-tag mixed counts failed: {ds}"
 
-    # 3. Verify exact McNemar helper
+    # 3. Verify cross-tag duplicate-coda detection catches matching ICIs across tags
+    synth_dup_rows = [
+        {"prevcodanum": 10, "codanum": 11, "ptag": "sw15_090a", "tag": "sw15_090a", "whale": "PINCHY",
+         "prevhandv": "a", "handv": "a", "true_date": "2015-03-31", "deltasec": 4.0,
+         "prev_tsto": 5300.0, "tsto": 5305.0, "prev_nclicks_s81a": 5, "nclicks_s81a": 5,
+         "prev_icis": [0.35, 0.35, 0.17, 0.16], "icis": [0.36, 0.34, 0.18, 0.17]},
+        {"prevcodanum": 20, "codanum": 21, "ptag": "sw15_090b", "tag": "sw15_090b", "whale": "FORK",
+         "prevhandv": "a", "handv": "i", "true_date": "2015-03-31", "deltasec": 4.0,
+         "prev_tsto": 3850.19, "tsto": 3855.19, "prev_nclicks_s81a": 5, "nclicks_s81a": 5,
+         "prev_icis": [0.35002, 0.34999, 0.17001, 0.16000], "icis": [0.36001, 0.34000, 0.18002, 0.16999]},
+    ]
+    dup_chk = audit_cross_tag_duplicates(synth_dup_rows)
+    assert dup_chk["n_duplicate_coda_pairs"] == 2 and dup_chk["affected_pairs_r_exact_760"] == 2, f"Duplicate audit failed: {dup_chk}"
+
+    # 4. Verify exact McNemar helper
     assert abs(exact_mcnemar_p(4, 6) - 0.75390625) < 1e-8
     assert abs(exact_mcnemar_p(3, 5) - 0.7265625) < 1e-8
 
@@ -1316,6 +1452,10 @@ def main() -> int:
 
     r_exact = [r for r in rows if 0 < r["deltasec"] < 10 and r["whale"] in R_FOUR_WHALES]
     r_excl_pinchy = [r for r in r_exact if r["whale"] != "PINCHY"]  # n = 644, all flags kept
+    r_excl_fork = [r for r in r_exact if r["whale"] != "FORK"]  # n = 521, all flags kept
+    r_excl_pinchy_fork = [r for r in r_exact if r["whale"] not in ("PINCHY", "FORK")]  # n = 405
+    r_excl_atwood = [r for r in r_exact if r["whale"] != "ATWOOD"]  # n = 456 (identical to excl sw15_061b)
+    r_excl_tbb = [r for r in r_exact if r["whale"] != "TBB"]  # n = 659
     r_shallow_lt20m = [r for r in r_exact if r["depth"] < 20.0]  # n = 434, non-parametric depth screen
     r_prev_unflagged = [r for r in r_exact if (not r["prev_subtype_known"]) or r["prev_subtype"] == ""]  # n = 740
     r_prev_known_clean = [r for r in r_exact if r["prev_subtype_known"] and r["prev_subtype"] == ""]  # n = 722
@@ -1375,12 +1515,17 @@ def main() -> int:
 
     r_clean_fwd = fit_match_suite(r_clean, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng)
     power_clean = power_analysis_clean(r_clean, r_clean_fwd, 500, rng)
+    integ = integrity_audit(rows)
+    r_dup_set = set(integ["cross_tag_duplicates"]["r_exact_dup_codanums"])
+    all_dup_set = set(integ["cross_tag_duplicates"]["all_dup_codanums"])
+    r_excl_dup = [r for r in r_exact if r["prevcodanum"] not in r_dup_set and r["codanum"] not in r_dup_set]  # n = 752
+    all_excl_dup = [r for r in rows if r["prevcodanum"] not in all_dup_set and r["codanum"] not in all_dup_set]  # n = 1074
 
     results = {
         "meta": meta,
         "boot_reps": args.boot_reps,
         "seed": args.seed,
-        "integrity": integrity_audit(rows),
+        "integrity": integ,
         "concentration": concentration_audit(rows),
         "depth_summary": depth_summary,
         "per_whale_r": per_whale_r,
@@ -1393,6 +1538,11 @@ def main() -> int:
         "match_audit": {
             "r_exact_forward": fit_match_suite(r_exact, "match", "depth", "dpdt", "pitch", True, args.boot_reps, rng),
             "r_excl_pinchy_644_forward": fit_match_suite(r_excl_pinchy, "match", "depth", "dpdt", "pitch", False, 0, rng),
+            "r_excl_fork_521_forward": fit_match_suite(r_excl_fork, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_excl_pinchy_fork_405_forward": fit_match_suite(r_excl_pinchy_fork, "match", "depth", "dpdt", "pitch", False, 0, rng),
+            "r_excl_atwood_sw061b_456_forward": fit_match_suite(r_excl_atwood, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_excl_tbb_659_forward": fit_match_suite(r_excl_tbb, "match", "depth", "dpdt", "pitch", True, 0, rng),
+            "r_excl_dup_8pairs_752_forward": fit_match_suite(r_excl_dup, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_shallow_lt20m_434_forward": fit_match_suite(r_shallow_lt20m, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_prev_unflagged_740_forward": fit_match_suite(r_prev_unflagged, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "r_prev_known_clean_722_forward": fit_match_suite(r_prev_known_clean, "match", "depth", "dpdt", "pitch", True, 0, rng),
@@ -1409,6 +1559,7 @@ def main() -> int:
             "r_clean_both_codas_backward": fit_match_suite(r_clean_both, "prevmatch", "pdepth", "pdpdt", "ppitch", True, 0, rng, bout_key="pbout"),
             "r_clean_113_forward": fit_match_suite(r_clean_113, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng),
             "all_1097_forward": fit_match_suite(rows, "match", "depth", "dpdt", "pitch", True, args.boot_reps, rng),
+            "all_excl_all_dups_1074_forward": fit_match_suite(all_excl_dup, "match", "depth", "dpdt", "pitch", True, 0, rng),
             "all_1097_backward_placebo": fit_match_suite(rows, "prevmatch", "pdepth", "pdpdt", "ppitch", True, 0, rng, bout_key="pbout"),
             "all_clean_same_bout_forward": fit_match_suite(all_clean, "match", "depth", "dpdt", "pitch", False, args.boot_reps, rng),
             "dt_ge_10s_all_negctrl": fit_match_suite([r for r in rows if r["deltasec"] >= 10.0], "match", "depth", "dpdt", "pitch", False, 0, rng),
@@ -1428,8 +1579,17 @@ def main() -> int:
     pw = results["power_clean"]
     print(f"Verified S58B+S81A+S06: {meta['n_rows']} pairs, {meta['n_tags']} tags, {meta['n_dates_all']} dates ({meta['n_dev_dates_all']} dev / {meta['n_later_dates_all']} later; R subset: {meta['n_dates_r_exact']} dates = {meta['n_dev_dates_r_exact']} dev / {meta['n_later_dates_r_exact']} later), max TsTo-deltasec err = {meta['deltasec_vs_s81a_max_abs_err_s']} s")
     print(f"Integrity: {ds_all['swapped_rows_n']}/{meta['n_rows']} ({ds_all['swapped_rows_pct']}%) date-swapped rows across {ds_all['swapped_tags_n']} tags ({ds_r['swapped_rows_n']}/{ds_r['total_rows_n']} in R subset); {results['integrity']['cross_bout']['n']} cross-bout pairs (max {results['integrity']['cross_bout']['max_deltasec_s']} s); {results['integrity']['subtypes']['total_flagged_all_1097']} subtype-flagged rows ({results['integrity']['subtypes']['total_flagged_r_exact_760']} in R).")
+    dup_info = results["integrity"]["cross_tag_duplicates"]
     print(f"R exact (n=760) Exact-R GLMM: raw beta={ma['r_exact_forward']['glmm_exact_r_gh101']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_gh101']['p']}); +depth beta={ma['r_exact_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_exact_forward']['glmm_exact_r_plus_depth']['p']})")
-    print(f"R excl PINCHY (n=644, all flags kept) pooled GLMM: raw beta={ma['r_excl_pinchy_644_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_excl_pinchy_644_forward']['glmm_pooled_raw_gh101']['p']}); +depth beta={ma['r_excl_pinchy_644_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_excl_pinchy_644_forward']['glmm_pooled_plus_depth']['p']})")
+    print(
+        f"R leave-outs (pooled raw / +depth): "
+        f"-PINCHY {ma['r_excl_pinchy_644_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} ({ma['r_excl_pinchy_644_forward']['glmm_pooled_raw_gh101']['p']}) / {ma['r_excl_pinchy_644_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} ({ma['r_excl_pinchy_644_forward']['glmm_pooled_plus_depth']['p']}); "
+        f"-FORK {ma['r_excl_fork_521_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} ({ma['r_excl_fork_521_forward']['glmm_pooled_raw_gh101']['p']}) / {ma['r_excl_fork_521_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} ({ma['r_excl_fork_521_forward']['glmm_pooled_plus_depth']['p']}); "
+        f"-PINCHY-FORK {ma['r_excl_pinchy_fork_405_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} ({ma['r_excl_pinchy_fork_405_forward']['glmm_pooled_raw_gh101']['p']}) / {ma['r_excl_pinchy_fork_405_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} ({ma['r_excl_pinchy_fork_405_forward']['glmm_pooled_plus_depth']['p']}); "
+        f"-ATWOOD {ma['r_excl_atwood_sw061b_456_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} ({ma['r_excl_atwood_sw061b_456_forward']['glmm_pooled_raw_gh101']['p']}) / {ma['r_excl_atwood_sw061b_456_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} ({ma['r_excl_atwood_sw061b_456_forward']['glmm_pooled_plus_depth']['p']}); "
+        f"-TBB {ma['r_excl_tbb_659_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} ({ma['r_excl_tbb_659_forward']['glmm_pooled_raw_gh101']['p']}) / {ma['r_excl_tbb_659_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} ({ma['r_excl_tbb_659_forward']['glmm_pooled_plus_depth']['p']})"
+    )
+    print(f"Cross-tag duplicates: {dup_info['n_exchanges']} exchanges ({dup_info['n_duplicate_coda_pairs']} coda pairs; {dup_info['affected_pairs_r_exact_760']} pairs in R -> n=752 pooled raw={ma['r_excl_dup_8pairs_752_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} p={ma['r_excl_dup_8pairs_752_forward']['glmm_pooled_raw_gh101']['p']}, +depth={ma['r_excl_dup_8pairs_752_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} p={ma['r_excl_dup_8pairs_752_forward']['glmm_pooled_plus_depth']['p']}; {dup_info['affected_pairs_all_1097']} pairs in all 1097 -> n=1074 pooled raw={ma['all_excl_all_dups_1074_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} p={ma['all_excl_all_dups_1074_forward']['glmm_pooled_raw_gh101']['p']})")
     print(f"R P<20m (n=434, no param depth) pooled GLMM: raw beta={ma['r_shallow_lt20m_434_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_shallow_lt20m_434_forward']['glmm_pooled_raw_gh101']['p']}); exact-R raw={ma['r_shallow_lt20m_434_forward']['glmm_exact_r_gh101']['beta_change']:+.4f} (p={ma['r_shallow_lt20m_434_forward']['glmm_exact_r_gh101']['p']})")
     print(f"R prev-coda unflagged (n=740) pooled raw={ma['r_prev_unflagged_740_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_prev_unflagged_740_forward']['glmm_pooled_raw_gh101']['p']}); excl 1 Overlap only (n=759) pooled raw={ma['r_no_overlap_759_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_pooled_raw_gh101']['p']}), exact-R +depth={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['beta_change']:+.4f} (p={ma['r_no_overlap_759_forward']['glmm_exact_r_plus_depth']['p']})")
     print(f"R clean (n=745) pooled: raw beta={ma['r_clean_forward']['glmm_pooled_raw_gh101']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_raw_gh101']['p']}, 95% CI {pw['r_clean_glmm_pooled_raw_wald95']}); +depth beta={ma['r_clean_forward']['glmm_pooled_plus_depth']['beta_change']:+.4f} (p={ma['r_clean_forward']['glmm_pooled_plus_depth']['p']}, 95% CI {pw['r_clean_glmm_pooled_plus_depth_wald95']}); power(+depth p<0.05 at 1.033/1.306)={pw['simulations']['at_pooled_beta_1_033']['power_pooled_plus_depth_wfe_p05']}/{pw['simulations']['at_exact_r_beta_1_306']['power_pooled_plus_depth_wfe_p05']}")
