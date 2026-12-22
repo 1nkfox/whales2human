@@ -2,6 +2,24 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## W04 with one endpoint missing
+
+[Results](../theories/failed/w04-first-mark.md) ·
+[primary plan](w04-first-mark/plan.md) · [mixed-peer plan](w04-first-mark/mixed-plan.md).
+Use the [S02 v2](../SOURCES.md#s02-pacific-codas) CSV and Python 3.11 or newer.
+Keep the optional date and case JSON outside the repository.
+
+```sh
+python3 -IB experiments/w04-first-mark/score.py "$D/S02/pacific_coda_data.csv" --output "$D/w04-first-mark.json"
+python3 -IB experiments/w04-first-mark/check.py "$D/S02/pacific_coda_data.csv" --compare "$D/w04-first-mark.json"
+python3 -IB experiments/w04-first-mark/mixed.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 16,654 primary donor rows, intact 4/6 versus 5 expected, right-deleted
+2/6 versus 4, and three newly sharp cases after left deletion, two reaching
+seven and none matching. The intact result with four-click rows restored is
+5/19 versus 4, and the three newcomers still have no qualifying mild peers.
+
 ## Click boundaries
 
 [Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).

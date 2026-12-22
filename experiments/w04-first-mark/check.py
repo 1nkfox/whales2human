@@ -9,7 +9,7 @@ from math import log1p
 from pathlib import Path
 
 
-def source(path):
+def source(path, minimum_gaps=4):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream)
         header = next(reader)
@@ -21,7 +21,7 @@ def source(path):
             intervals = [Fraction(gap or "0") for gap in row[first_gap:first_gap + 30]]
             last_gap = max((i + 1 for i, gap in enumerate(intervals) if gap), default=0)
             gaps = intervals[:last_gap]
-            if len(gaps) >= 4 and min(gaps) > 0:
+            if len(gaps) >= minimum_gaps and min(gaps) > 0:
                 yield index, row[day_field], gaps
 
 
@@ -32,6 +32,31 @@ def class_of(opening):
     if third < Fraction(3, 200) or third >= Fraction(4, 25):
         return "out"
     return "sharp" if third < (first + second) / 6 else "mild"
+
+
+def mixed_peer_check(rows):
+    """Scan both peer states for every shifted sharp case using exact ratios."""
+    by_day = defaultdict(list)
+    for index, day, gaps in rows:
+        by_day[day].append((index, gaps))
+    result = {}
+    for group in by_day.values():
+        for index, gaps in group:
+            if len(gaps) < 4 or class_of(gaps[1:4]) != "sharp" or class_of(gaps[:3]) == "sharp":
+                continue
+            peers = set()
+            for peer, peer_gaps in group:
+                if peer == index:
+                    continue
+                for start in (0, 1):
+                    prefix = peer_gaps[start:start + 3]
+                    if len(prefix) != 3 or class_of(prefix) != "mild":
+                        continue
+                    if all(100 * left <= 115 * right and 100 * right <= 115 * left
+                           for left, right in zip(gaps[1:3], prefix[:2])):
+                        peers.add(peer)
+            result[index] = sorted(peers)
+    return result
 
 
 def main():
@@ -99,7 +124,7 @@ def main():
             summary = other["summary"][name]
             assert (summary["matched"], summary["hits"], summary["expected"]) == (count, hits, expected)
     print(json.dumps(dict(bound=len(newcomers), newcomer_hits=newcomers, transitions=changes,
-                          matched_hits_expected=results), indent=2, sort_keys=True))
+                          matched_hits_expected=results, mixed_peers=mixed_peer_check(source(args.input, 3))), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
