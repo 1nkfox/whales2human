@@ -1801,3 +1801,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1218](https://github.com/DenisSergeevitch/whales2human/pull/1218). No discovery changed. [Shape of the 2018 array](theories/current/vertical-line.md) finds why the [W03 array test](theories/failed/vertical-order.md) met an impossible direct path. The cable is about 25 m per section, not 20, and it bends, while its clocks are in step. That test still has no usable pair, so [W03](discoveries/paired-starts.md) gains no evidence for or against waiting.*
