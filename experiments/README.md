@@ -11221,6 +11221,24 @@ listener's other dives. `checks.py` takes about a minute on a laptop, the others
 [recount.py](companion-stop/recount.py) is the independent recount written from the plan alone. It needs pandas and gives
 the same cases, −1.26 minutes and p = .0395.
 
+## A companion's last hunt
+
+[T-1369](../theories/failed/companion-depth.md) · [plan and definitions](companion-depth/plan.md) · expected output:
+[score](companion-depth/output.txt), [checks](companion-depth/checks.txt), [second program](companion-depth/recount.txt).
+Input: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), downloaded as in
+[Depth at click times](#depth-at-click-times) and kept outside the checkout. The scorer and the checks verify its SHA-256.
+Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
+
+```sh
+"$P" -I experiments/companion-depth/companion_depth.py "$D/S429C/clall.txt" --plan
+"$P" -I experiments/companion-depth/companion_depth.py "$D/S429C/clall.txt"
+for part in neighbours cases trend planted; do "$P" -I experiments/companion-depth/checks.py "$D/S429C/clall.txt" $part; done
+"$P" -I experiments/companion-depth/recount.py "$D/S429C/clall.txt"
+```
+
+Expect 137 cases, a slope of +0.274 with p1 = 0.0021 and the verdict SUPPORTED. The checks then undo it: on 90 cases the
+companion's latest hunt gives −0.009 and its next one, not yet begun, +0.471. Up to a minute each.
+
 ## Sonar onset
 
 [T-1284](../theories/failed/sonar-on.md) · [plan](sonar-on/plan.md) · expected output:
