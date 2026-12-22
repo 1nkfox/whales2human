@@ -3,13 +3,22 @@
 python3 -I experiments/joint_switch_check.py DIALOGUES
 """
 import csv
+import hashlib
+import io
 import sys
 from collections import defaultdict
 
 import numpy as np
 
+WANT = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+raw = open(sys.argv[1], "rb").read()
+got = hashlib.sha256(raw).hexdigest()
+if got != WANT:
+    sys.exit(f"refused: input SHA-256 is {got}, expected {WANT}")
+print("input SHA-256 verified:", got)
+
 calls = []
-for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")):
+for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
     n = int(r["nClicks"])
     if n < 3:
         continue

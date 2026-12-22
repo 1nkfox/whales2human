@@ -38031,7 +38031,7 @@ Seconds for the first two, about two minutes for the planted worlds. Expect 1,96
 
 [Plan](joint-switch-plan.md) · [analysis](joint_switch.py) · [separate check](joint_switch_check.py) · [sample size](joint_switch_size.py) · [result](../theories/current/joint-switch.md).
 
-Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, whose SHA-256 the analysis checks, and the loader of [agreement_scale.py](agreement_scale.py). The check shares no code with either. NumPy for both. Tested on Python 3.11.0 and NumPy 2.4.6.
+Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the loader of [agreement_scale.py](agreement_scale.py). The analysis and the check each verify the SHA-256 of the CSV on their own and refuse any other file. The check shares no code with either. NumPy for both. Tested on Python 3.11.0 and NumPy 2.4.6.
 
 ```sh
 python3 -I experiments/joint_switch.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
