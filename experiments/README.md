@@ -13561,6 +13561,43 @@ if any factor is nonpositive. Divide by the original count to get
 the edge probability. This reproduced late edges, individual errors
 and date scores at both margins on the same observations.
 
+## Following into a dive
+
+[Following into a dive](../theories/failed/dive-follow.md) needs Python 3.11 and numpy. No audio. The scores take seconds, the 1,000 planted runs per line about 15 minutes on four cores, `--runs 40` one minute:
+
+```sh
+cd experiments/dive-starts
+python3 starts.py --replay events.csv --part test --odd-weeks --plant
+python3 starts.py --replay events.csv --plant
+```
+
+Expect 14 pairs of starts within 2 min against 14.0 in the first run and 33 against 34.6 in the second. A planted habit of 20, 25 and 30% of dive starts is found in 88.3, 97.8 and 99.6% of runs in the first. For a start after a silence it is 81.9, 98.5 and 99.9%, for falling silent together 19.1, 49.8 and 77.4%, and 93.1% at 35%.
+
+These planted followers are noticed at once. Real starts are noticed late, so the limits come from [`late.py`](dive-starts/late.py), from two tables and without audio:
+
+```sh
+python3 late.py score events.csv onsets.csv
+python3 late.py plant events.csv onsets.csv
+```
+
+Expect [late-score.txt](dive-starts/late-score.txt) in seconds and [late-limits.txt](dive-starts/late-limits.txt) in about an hour. The [delays](dive-starts/onsets.csv) come from `late.py measure`, which needs the click files of `scan.py`.
+
+**From the audio.** [recordings.csv](dive-starts/recordings.csv) lists all 12,478 recordings searched, also those without a whale, with length, size and SHA-256: 25,894 files, 282 GB, 1,752 hours. 6,386 of them (836 hours) are the planned test, 443 with a dive start or end.
+
+```sh
+python3 scanned.py check recordings.csv events.csv
+python3 scanned.py paths recordings.csv
+python3 starts.py TRACKS.pkl --csv events.csv
+```
+
+The whale tracks come from `scan.py` and `lander.py` in `experiments/adeon`:
+
+| Season | Exact version | Pull request |
+| --- | --- | --- |
+| 2018-2019 | [`bd52843d`](https://github.com/abarsegov/whales2human/tree/bd52843dc8e30807171c2b11dfe1c5c4af6d9f14/experiments/adeon) | [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) |
+| 2019-2020 | [`00844a82`](https://github.com/abarsegov/whales2human/tree/00844a82cb166eaed87282c846b0914141035193/experiments/adeon), one line changed so that a click at the very end of a file cannot run past it | #1254, only reformatted since |
+| 2017-2018 | [`b808e2b9`](https://github.com/abarsegov/whales2human/tree/b808e2b9855ab8cdf303548ad31ad4b5bcf1ae9f/experiments/adeon), for four files per recording at 8 kHz | [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) |
+
 ## T-393 Rhythm at re-entry
 
 [Plan](bridge-plan.md) · [Results](../theories/failed/bridge.md)

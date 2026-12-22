@@ -1006,6 +1006,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#654](https://github.com/DenisSergeevitch/whales2human/pull/654). No discovery changed. [Reconstructing click four](theories/failed/hidden-time.md) requires a known edit and later marks. It does not test the prospective W04 or W01 rules.*
 
+*Reviewed 2026-12-22 on [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). No discovery changed. [Following into a dive](theories/failed/dive-follow.md) finds that a sperm whale's dive start is not followed by another's within two minutes more often than chance, in 36 held-out pairs. After review the verdict is inconclusive: many starts are noticed late, and with that only a habit of 50% of dive starts is excluded, not 20%. Now [every recording searched](experiments/dive-starts/recordings.csv) is listed with its checksum. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#655](https://github.com/DenisSergeevitch/whales2human/pull/655). No discovery changed. [T-655](theories/failed/mark-visibility.md) found no within-excerpt contrast of receiver labels and no evidence of what a whale heard.*
 
 *Reviewed 2026-12-21 in [#656](https://github.com/DenisSergeevitch/whales2human/pull/656). No discovery changed. [Unit transfer](theories/failed/unit-transfer.md) conditions on five marks and supplied caller codes. It cannot test W04 length or W03 coordination.*
