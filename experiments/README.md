@@ -39331,3 +39331,18 @@ Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
 
+## T-NNNN Vowel length
+
+[Result](../theories/current/vowel-length.md) · [Plan](vowel-length-plan.md) · [Expected output](vowel-length-output.txt)
+
+Keep the inputs outside the checkout in `D`: `S19A/retag.csv` (the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels) at revision `be751b87`) and eight [S06](../SOURCES.md#s06-depth-and-posture) `prh10.mat` files in `S06/`. The program checks every file against [vowel-length.sha256](vowel-length.sha256). Python 3.12 with NumPy, SciPy and, for the second program, pandas. No manual steps.
+
+```sh
+python -I experiments/vowel_length.py "$D" control   # made-up lengths, 15 s
+python -I experiments/vowel_length.py "$D" score1    # labels, days, depth, 3 min
+python -I experiments/vowel_length.py "$D" score2    # two lengths of i, 30 s
+python -I experiments/vowel_length_after.py "$D"     # checks added after the score
+python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
+```
+
+Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes.
