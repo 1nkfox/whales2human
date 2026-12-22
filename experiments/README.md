@@ -5700,3 +5700,117 @@ python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv" --challe
 ```
 
 Expect **131 eligible wearer codas** on the seven development dates. The mirror contrast is **Δ = +0.01402**, with a date sign-flip share of **6/128** and a rotation tail of 0.001 for the gain of +0.01494. The frozen rule prints `H1 supported`. The same-click-count subset gives G −0.00019, Δ −0.00003. The six reused dates give 38 codas, with Δ +0.01180 and 3/64. `--challenge` shows Δ = +0.00256 and 58/128 without the largest single contribution. The same option prints the coda-type counts and the absolute-error version. These checks were written after the frozen result was seen. They explain why the page calls the result inconclusive. The run then prints the review correction: wearer codas also credited to another tag's wearer that day (37 on sw119a, 8 on sw090a, 11 on sw091b) remove 2 development and 2 reused windows. The screened values are 129 codas, **Δ = +0.01472**, 6/128 and rotation 0.001; without row 3419 Δ = +0.00269 and 58/128. The reused check gives 36 codas, Δ +0.01371 and 3/64. The `disputed_wearer` column of the target table marks the four dropped windows. Reused dates follow the S19A Date field.
+
+## Cumulative turning
+
+[T-59](../theories/failed/cumulative-turn.md) compares two forecasts of
+the tag wearer's next three seconds. See the [plan and decision log](cumulative-turn-plan.md)
+and [scorer](cumulative_turn.py). Run from the repo root. Use an external
+directory for the files (about 403 MB). Tested with Python 3.11.7.
+The Assayag input uses the same `S19A/retag.csv` path as
+[One more mark](#one-more-mark). If you downloaded the table for an
+earlier revision of #59, put that same file at `$D/S19A/retag.csv`.
+
+```sh
+D="$PWD/../turn-inputs"
+mkdir -p "$D/S01" "$D/S06" "$D/S19A"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.3 scipy==1.16.2
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+F=dswp-2014-2016-retagged-maor-2025.csv
+if [ ! -f "$D/S19A/retag.csv" ]; then
+  curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/S19A/retag.csv"
+fi
+while read -r id file; do
+  curl -fLsS "https://data.mendeley.com/datasets/msvscjgtfp/2/files/$id/file_downloaded" -o "$D/S06/$file" || break
+done <<'FILES'
+2c31b89a-60b6-49cf-8d41-097e9b534d3e sw14_106aprh10.mat
+389922a9-6923-407e-8d69-f834061e4108 sw14_114bprh10.mat
+db0de7b4-56c8-41eb-826a-b4d0aa7cbc72 sw14_119aprh10.mat
+85d44da1-2cd0-4687-88bf-d35bede7abf4 sw15_061bprh10.mat
+db5224fd-a9de-4309-a43d-734e19d1a3d3 sw15_078aprh10.mat
+20d25476-9dbb-46b5-bffc-28552848707f sw15_085aprh10.mat
+47108743-c5e1-4ebc-a4c4-f35ef2bf8df0 sw15_090bprh10.mat
+7afdebfe-4510-4aac-b3ce-c891c653445e sw16_103aprh10.mat
+FILES
+"$D/env/bin/python" -I experiments/cumulative_turn.py "$D" --events --transfer
+```
+
+The two CSVs are from [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues)
+and [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment). If a direct tag
+download fails, save the eight files above from [Jacobs et al. S06 v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+under `$D/S06`. No manual calls to adjudicate. The script checks
+[launch hashes](inputs.sha256) and [two more hashes](cumulative-turn.sha256)
+before parsing. Omit `--transfer` to skip sw103a or `--events` for summaries.
+
+- Expect 528 development forecasts. Mean absolute error in degrees is
+  3.628527 without and 3.632023 with the pulse change. The rotation tail is
+  448/1000. Expect 22 transfer forecasts at 4.349179 and 4.349305.
+- Event lines give tag, current and previous S19A rows (header = 1), capped
+  contrast in milliseconds, prior and observed turns, both predictions and
+  both absolute errors in degrees. Pair lines give tag, larger and smaller
+  contrast rows, turn difference and difference after subtracting the baseline.
+  Each printed saving is baseline error minus extended error.
+- The [F02 timing check](../theories/failed/descent-command.md#timing-check)
+  uses S01 rows instead. It prints the zero-based start index, depth, pitch
+  and depth changes at 20 and 30 seconds. Expect +3.09 and +4.90 m on row 1784.
+
+For the [seven observed turns](../theories/failed/cumulative-turn.md#movement-check)
+in the review, read column six of the event lines for S19A rows 412,
+379, 2569, 2575, 328, 235 and 3224. Columns seven and eight are the model
+predictions. The F02 rows above belong to the separate S01 table.
+
+## Checking the measurements
+
+The [measurement report](turn-measurement.md) and [plan](turn-source-plan.md)
+challenge the [same failed forecast](../theories/failed/cumulative-turn.md).
+All matches use development dates only. No manual matching or external code.
+
+**Two-clip example, about 2 MB of audio.** Use the environment and
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV from [above](#cumulative-turning).
+The example needs no other annotation or sensor files.
+
+```sh
+mkdir -p "$D/S07"
+W=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+curl -sS -fL --retry 3 --fail-early "$W/[1411-1412].wav" -o "$D/S07/#1.wav"
+"$D/env/bin/python" -I experiments/turn_sources.py "$D" --example
+```
+
+Expect S19A rows 200→201, 1.475 ms in the table vs 0.08333 ms and
+0.45000 ms in the two envelope searches, before capping. Peak lines
+give clip, channel, mark index, delays in samples, signal to noise in dB
+and peak relative to full scale in dB. The [WhAM archive](../SOURCES.md#s07-wham-clips)
+does not supply the row links. Only the full run checks the other clips.
+
+**Full check.** Use the same two CSVs and seven development sensor files
+as the turn replay. The first command works without audio. For the last
+two use the `W` and `S07` directory above (198 MB total). The [reader](turn_clips.py)
+checks SHA-256 of concatenated binary SHA-256 digests in numeric clip order
+before decoding.
+
+```sh
+"$D/env/bin/python" -I experiments/turn_sources.py "$D"
+curl -sS -fL --retry 3 --fail-early "$W/[1204-1422].wav" -o "$D/S07/#1.wav"
+"$D/env/bin/python" -I experiments/turn_sources.py "$D" --audio
+```
+
+- [Tag check](turn_sources.py) · Expect 266 links and 74 paired forecasts,
+  six threshold disagreements, 24 strict pairs and no positive distance
+  bound. Reading lines give tag, current and previous S19A rows on A then B,
+  capped changes, absolute error in ms and stricter screen. Flip lines
+  show uncapped differences. Agreement gives count, segment pairs,
+  observed and rotated errors and a table of large flags on A then B.
+- Audio · Expect 169 clip matches and 15 pairs. Clip lines give search,
+  current and previous S19A rows, respective clip numbers, capped reference,
+  uncapped change across both channels and each channel separately in ms,
+  sample lags for each opening and shifts between and within openings.
+- Forecast sensitivity · Expect 89 covered rows, five originally large,
+  85 contrasts that can change. Date lines give coverage and savings with
+  the replacements, best possible covered and best possible unrestricted
+  test inputs, then unrestricted bounds omitting the date. With audio,
+  expect refit savings of −0.002046° and −0.004107°, and an upper bound of
+  0.032252° rounded up for selective refits at 256 intervals. The replay
+  also prints bounds with 1 and 4,096 intervals and checks them against
+  direct fits including 200 seeded mixtures per date.
+
