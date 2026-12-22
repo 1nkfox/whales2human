@@ -90,7 +90,7 @@ The S=1 anchors on the scored dates come from Atwood (061b), Fork (078a on
 S19A `Name` field. Tweak's tag 078c adds 4 S=0 anchors to 2015-03-19. Fork
 also wears 090b on 2015-03-31, which is not scored. On 2015-03-26, 30 of the
 46 short codas come from one caller (`REC` sw085a001_1109, `Whale` 4, median
-IPI 2.33 ms against Fork's 3.32 ms), which is in the cue window of 4 of that
+IPI 2.325 ms against Fork's 3.32 ms), which is in the cue window of 4 of that
 date's 11 S=1 anchors.
 
 **2016-04-12 (tag 103a).** The raw means differ: the wearer went deeper
@@ -190,6 +190,7 @@ it differs, its result is given as "all IPIs".
 | Q2 · Also consistent pulses (that coda's IPI SD ≤ 0.1 ms) | 8 anchors (085a 4, 103a 4), 2 scored dates, G −0.1318 (0/2): INCONCLUSIVE. All IPIs: 6 anchors, 1 scored date |
 | Q3 · Rise planted only on the caller-confirmed anchors, frozen label kept, 199 rotations | 2 m: G +0.1652, 3/4, p 0.185, not passed. 5 m: +0.8872, 4/4, p 0.030, passed. 10 m: +2.6480, 2/4 (2015-03-02 −1.8652, 2015-03-19 −0.3677), p 0.005, not passed. All IPIs (10 anchors): 2 m +0.0316 (3/4, p 0.275), 5 m +0.3703 (4/4, p 0.090), 10 m +1.0049 (2/4, p 0.040); none passed |
 | Q4 · Tweak, a juvenile male ([S-T18](../../SOURCES.md#s-t18-tag-wearers), as used in [T-238](young-depth.md)), heard on Fork's tag | Matching codas across 078c and 078a on click count and ICI1–3 (within 2 ms) gives 9 pairs at a clock offset of −3599 s. Tweak's own codas at 721–726 s on 078c appear on 078a at 3188–3193 s as `Focal` 0, IPI 2.867–2.942 ms. Fork's threshold is 3.267 − 0.6 = 2.667 ms, so they are not labelled short. Of the 19 tags, only 133a's threshold (2.892 ms) would reach the lowest of them |
+| Q5 · Wearers and callers of the scored dates | See "Four dates, three wearers at most" under [Counts](#counts): Atwood, Fork twice and an unidentified whale; one caller gives 30 of 46 short codas on 2015-03-26 |
 | Q6 · Heard codas that may be the wearer's own (IPI within 0.10 ms of the signature, the abstain band of [T-403](size-reply.md)) | 793 of 2,310 heard codas; 367 of them start within 5 s of a wearer coda. These set 56 anchors (49 S=0). Without them: 291 anchors, gain −0.2335 (0/4). With the band alone: 123 anchors (114 S=0); without them −0.2323 (0/4). Some will be other adults of the wearer's size. Example: 078a at 3262.7 s, `Focal` 0, IPI 3.258 ms against Fork's 3.267, between wearer codas at 3259.6 and 3263.1 s |
 | Q7 · Census rule against the scorer's rule | The census used a strict "<" and no 0.8 ms floor; the scorer uses "≤" and 0.8–4.5 ms. The counts agree on all 19 tags. No heard IPI is below 0.8 ms. One 061b coda sits exactly on the threshold (2.4917 ms); the census counts it only through floating-point rounding |
 
