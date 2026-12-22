@@ -68,3 +68,8 @@ In the [delayed-start test](../failed/recipient-clock.md), much of
 the peak also appeared at the same time since B last started. Adding
 A's actual ending worsened forecasts on all three later dates. Test
 a change of pace where the two schedules diverge.
+
+The [order test](join-order.md) was inconclusive. A later timing check
+found 127 of 275 cued returns before click two against about 109 expected
+at equal elapsed time. Check the order with independently assigned starts
+and measure when each was recognizable.

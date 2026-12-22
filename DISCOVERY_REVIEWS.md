@@ -668,3 +668,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#563](https://github.com/DenisSergeevitch/whales2human/pull/563). No discovery changed. [T-563 Sparring direction](theories/current/sparring-sign.md) left only three resolved targets in scene 8 and no disagreement with reversal.*
 
+*Reviewed 2026-12-21 in [#564](https://github.com/DenisSergeevitch/whales2human/pull/564). No discovery changed. [Close starts](theories/current/join-order.md) found an unstable lead at equal elapsed time. The post hoc comparison (127 vs 108.73 expected among 275) on reused local labels does not test the W03 rhythm switches or establish a listener.*
+
