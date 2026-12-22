@@ -38493,6 +38493,30 @@ in order are change in absolute travel, next absolute travel and the
 earlier change. Summary columns follow that order. Bounds show maximum
 pair count then minimum and maximum wins.
 
+## T-784 Depth surprise
+
+[Plan](depth-surprise-plan.md) · [Further checks](depth-surprise-check.md) · [Report](../theories/failed/depth-surprise.md)
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1. Place clall.txt from
+the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+in an external directory D. Add the eight [S06](../SOURCES.md#s06-depth-and-posture)
+v2 files in the S06 paths of [pair-range.sha256](pair-range.sha256).
+No other inputs or manual scoring. Both sources are checksum checked.
+
+```sh
+python -I experiments/depth_surprise.py "$D/clall.txt" "$D" --rows
+```
+
+Expect 389 misses in 1,224 forecasts. Equal-date Brier scores in order
+are .216437 for training prevalence, .189344 for history, .189680
+with A's change and .189244 after removing B's latest pace from the
+full model. Cases give day, recipient, first-clock block start in
+seconds, last A and B history row IDs, continuation, stable B pace,
+previous miss, absolute projection error in metres, 18 features in
+report order (A before B within each movement measure) and the four
+probabilities. Omission lines drop test scores. Refit runs exclude
+a date from both training and testing. Clock shifts are in seconds.
+
 ## Independent recording leads
 
 [T-1575 report](../theories/current/independent-recording-leads.md) · [Frozen screen](independent-recording-leads/plan.md) · [Decisions](independent-recording-leads/decisions.md). Metadata-only feasibility check; no acoustic or behavioral score. Python 3.12.16 standard library; use the two SoundWave converted metadata versions credited in [S1575W](../SOURCES.md#s1575w-dominica-transponder-cruise) under the original academic-use terms, outside the checkout. The following fetches metadata only, not recordings. Do not republish either source catalog.

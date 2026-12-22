@@ -2524,4 +2524,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#746](https://github.com/DenisSergeevitch/whales2human/pull/746). No discovery changed. [T-746 Buzz recency](theories/failed/buzz-recency-746.md) failed to rank the next change in vertical travel on four reused deployments.*
 
+*Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
+
 *Reviewed 2026-12-22 in [#1575](https://github.com/DenisSergeevitch/whales2human/pull/1575). No discovery changed.* [Independent recording leads](theories/current/independent-recording-leads.md) located 91 catalog cuts during the historical paired-transponder cruise interval, but no linked recipient trajectory or bounded clock, and identified two NOAA 2014 two-deployment days without verified individual movements at the necessary resolution. Follow-up Galápagos 2023 snapshot metadata shows 38 multi-label snapshot-time groups on 12 dates, but no linked original audio/video and clock/individual assignment. No qualifying new group, no behavior scored; README discovery table and progress bar unchanged.
