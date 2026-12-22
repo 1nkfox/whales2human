@@ -91,3 +91,10 @@ among neither queries on each held site. Check disjoint histories and
 omit each date score. Show performance under equal issued counts. This
 is a post-score experiment on known reference data. No claim about
 autonomous tracking or portable calibration.
+
+## Three-way feedback after scoring direct classification
+
+Add the same frozen .95 rule to the existing five-step blocks, including
+the stale-history rule. Compare with gated TAS. Count coverage, all
+issued precision and neither errors separately by site. No refit on
+the target site. Keep earlier results even if they conflict.
