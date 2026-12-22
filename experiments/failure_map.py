@@ -9,6 +9,7 @@ import argparse
 import csv
 import random
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def pages():
     for path in sorted(FAILED.glob("*.md")):
         if path.name == "README.md":
             continue
-        text = path.read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8-sig")  # one page starts with a byte order mark
         title = re.search(r"^#\s+(.+)$", text, re.M)
         pr = re.search(r"whales2human/pull/(\d+)", text)
         sources = sorted({s.upper() for s in re.findall(r"SOURCES\.md#(s\d+[a-z]?)-", text)},
@@ -127,6 +128,7 @@ def draw():
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # titles hold characters a Windows console code page lacks
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("step", choices=("pages", "sheet", "agree", "draw"))
     p.add_argument("--opening", action="store_true")
