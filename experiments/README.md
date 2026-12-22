@@ -31584,3 +31584,28 @@ The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` 
 ## T02 · Two tagged whales and a spectral category
 
 [Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+
+## Hawaii within-group onset joining
+
+[T-493 / T-1090 within-group onset joining](../theories/failed/hawaii-within-group-join.md) tests whether individual sperm whales inside one Hawaiian social group (`S08`, 19 July 2017, Groups A, C and D) join each other's coda onsets within `0.05–1.00 s` (and `0.15–1.00 s`) vs `3–10 s`, and tests pre-onset vs post-onset directional lead-placebo asymmetry. Frozen plan: [hawaii-within-group-join-plan.md](hawaii-within-group-join-plan.md) (commit `452a37e26`). Manifest: [hawaii-within-group-join.sha256](hawaii-within-group-join.sha256) (pins `far-groups-codas.csv`, `far-groups-ship.csv`, and all 64 NOAA 6-channel 500 kHz leg FLACs). Pure Python 3 standard library only (`libsndfile.so.1` via `ctypes` only when regenerating per-coda IPIs from raw FLACs).
+
+```sh
+# 1. Self-tests (pure stdlib, ~0.2 s)
+python3 -I experiments/hawaii_within_group_join.py --selftest
+
+# 2. Optional: regenerate experiments/hawaii-within-group-ipis.csv from the 64 SHA-256-verified NOAA FLACs (~80 s)
+python3 -I experiments/hawaii_within_group_join.py --extract-ipi "$D/S08_FLAC" --out experiments/hawaii-within-group-ipis.csv
+
+# 3. Primary scorer (pure stdlib, ~1 s)
+python3 -I experiments/hawaii_within_group_join.py --ipi-csv experiments/hawaii-within-group-ipis.csv --shifts 2000
+
+# 4. Independent zero-shared-code verifier (add --flac-dir "$D/S08_FLAC" for direct time-domain audio spot-check)
+python3 -I experiments/hawaii_within_group_join_check.py --ipi-csv experiments/hawaii-within-group-ipis.csv --shifts 2000
+```
+
+Expected outputs:
+- `experiments/hawaii-within-group-ipis.csv` SHA-256 `409be613487d068e3df89e9aa156f5d630ae8c0ab3b3c8f34e5eeec9b285d553` (`507` codas: `350 A, 84 C, 73 D`; `233` reliable cross-hydrophone IPIs; direct time-domain spot-check max error `0.0000 ms`).
+- Primary A (`Distinct-Combined`, `0.05–1.00 s`): `33` near, `241` local, raw `J = 1.0090 (0.815–1.249)`, corrected `J_corr = 1.0756 (0.864–1.340)`, cyclic shift `p_shift = 0.5232` (verifier `seed=99991`: `0.5072`), Within/Distant `1.0903 (0.799–1.488)`.
+- Primary B (`Distinct-IPI-Only`, unseen): `10` near, `64` local, raw `J = 1.1513`, corrected `1.2274 (0.723–2.085)`, `p_shift = 0.2854`. Tight `<1.5°` IPI-separated: `2` near, `35` local, `J_corr = 0.4489 (0.111–1.817)`, `p_shift = 0.8896`.
+- Own-cycle Cox lead-placebo (`0.20–1.00 s`, `455` intervals, `375` events): `Lag O = 14, E_own = 17.38, HR = 0.741`; `Lead O = 20, E_own = 22.10, HR = 0.850`; `HR_lag / HR_lead = 0.871 (LOLO CI 0.135–5.621)`. IPI-ordered: `5 vs 5` (`p = 1.0000`); loudness-ordered: `14 vs 8` (`p = 0.2863`).
+- Frozen verdict: **`FAILED / NOT REPLICATED (tag-sized joining excluded)`**. Exact agreement between primary scorer and independent verifier.
