@@ -151,6 +151,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @ildarshidullin-png · [#249](https://github.com/DenisSergeevitch/whales2human/pull/249) | [T-249](theories/failed/juvenile-voice.md) | [S249M](#s249m-mauritius-juvenile-intervals) · Read 36 juvenile points in Figure 3 against Table S1 for annual name recovery. Revisit the [S-LR](#s-lr-coverage-search) source leads from [#162](https://github.com/DenisSergeevitch/whales2human/pull/162), including Schulz Table 8.2 for coverage only. |
 | 2026-12-20 | @siriusfreak · [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) | [Positive control](theories/failed/positive-control.md) | [S23](#s23-norway-sonar-states) · Per-minute buzz, state and exposure labels of 12 tagged whales; counts only, no rows redistributed. |
 | 2026-12-20 | @vicistomin · [#54](https://github.com/DenisSergeevitch/whales2human/pull/54) | [T-54 input checks](experiments/README.md#check-input-versions) | Verified all 44 launch files from [S01](#s01-dominica-dialogues)–[S06](#s06-depth-and-posture). Replayed W01/F03 and W02, checked [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) date fields and reran W03/W04 summaries. Documented [overlap](#which-recordings-overlap) from existing credits and reports. The launch check excludes later tags, [S19A](#s19a-retagged-deployment) and April array audio. Replayed both [call endings readers](experiments/README.md#call-endings) with S01 and S05, and [newborn contact](experiments/README.md#newborn-contact) with the same S05 CSV and [S237M](#s237m-newborn-contacts) figure to check the reader update. |
+| 2026-12-20 | @ilyakaznacheev · [#44](https://github.com/DenisSergeevitch/whales2human/pull/44) | [T-44 Watkins](discoveries/watkins-pace.md) and [Balearic follow-up](discoveries/balearic-pace.md) | [S01](#s01-dominica-dialogues) · Reuse the [W03 dialogue input](discoveries/paired-starts.md) for training-only fits on seven development dates. [S19](#s19-idcall-watkins-and-balearic-codas) · Timing and archive groups in separate Caribbean and Balearic subsets; the Balearic 31 July 2004 rows with IDs 121–134 are copied as 135–148, leaving 126 distinct records among 136 scored rows. [S20](#s20-final-interval-pretraining) · Earlier final-interval forecasting method. |
 | 2026-12-20 | @raphaelorlev · [#270](https://github.com/DenisSergeevitch/whales2human/pull/270) | T02 · [Target clock](theories/failed/target-clock.md) | Reuse [S01](#s01-dominica-dialogues) seven development views and same-day competing credits, [S19A](#s19a-retagged-deployment) sw103a and seven-date reannotation, [S04](#s04-may-recordings) sw140b and sw143a first worksheets. Reconstruct local starts and fifth clicks, match target rows and compare conditional forecasts. Link only. |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) · Align baseline buzzes by tag-on, derive prior rate residuals and predict log activity on separate tags. The 2005 deployment clocks overlap [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). |
 | 2026-12-20 | @vezmenov · [PR #101](https://github.com/DenisSergeevitch/whales2human/pull/101) | [T-101](theories/failed/pursuit-rate.md) | [S101C](#s101c-clock-comparison), [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times) · Reissue the two 2017 groups with the offsets in #148 and count exposure to future cues. |
@@ -1114,6 +1115,9 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @SeiOkami · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) | [T-1259 · Buzz time](theories/failed/buzz-seconds.md) | Reuse Isojunno, 2005 and 3S teams' [S148M](#s148m-norwegian-minute-records) mtab, verified SHA-256. Tag_ID, Start_UTC, Session, depth_first, pitch_mean, fl_rate, nBUZZ, BUZZ_prop and RC_prop for histories, cue, outcome and shifted clocks. Fit on 199a/b/c and evaluate 182a/b and 186a/b. [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) assignments via [T-216](theories/failed/regular-time.md). Original data CC BY 4.0, only calculated summaries and locators shared. |
 | 2026-12-22 | @levdikpavel · [#1263](https://github.com/DenisSergeevitch/whales2human/pull/1263) | [T-1263](theories/failed/buzz-stroke-coincidence.md) | Reuse [T-1233](theories/current/buzz-dive-swap.md) minute fields, clocks, matches and masks with the [reviewer's distance limit](https://github.com/DenisSergeevitch/whales2human/pull/1233#pullrequestreview-6458046475). Fit on Isojunno and 2005/3S [S148M](#s148m-norwegian-minute-records) 199/182/186. Score joint buzz starts and stroke rises from Wensveen et al. and 3S-2019-OPS [S160W](#s160w-norway-2019-paired-tags) 241/245/255/259, using previous strokes, depth and activity. [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) via [S547P](#s547p-pair-selection) for assignment and proximity. Both table hashes checked. Derived scores and row locators only. |
 | 2026-12-21 | @felixjkee · [#874](https://github.com/DenisSergeevitch/whales2human/pull/874) | [T-874 Rhythm disruption](theories/failed/rhythm-disruption.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) on the seven primary development tags to code the opening contour of each incoming call and of the one before it. Reuse [S06](#s06-depth-and-posture) v2 `prh10.mat` for 106a, 114b, 119a, 061b, 078a, 085a and 090a through the unchanged #18 reader (acceleration magnitude, depth, pitch), checked against `experiments/inputs.sha256`. The same-wearer grouping of 078a and 085a follows the IDs already recorded for [listener identity](experiments/listener-identity-plan.md). No new data or external material. No source rows or sensor traces distributed; aggregate counts only. |
+| 2026-12-21 | @ZabelinK · [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031) | [T02 · Who starts first and when each role starts](experiments/margin-timing.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for local tracks, cross-tag screening and both next starts. Reuse dates from Sharma et al. [S01](#s01-dominica-dialogues). Same inputs as [#980](https://github.com/DenisSergeevitch/whales2human/pull/980), with an additional score for the later role. |
+| 2026-12-20 | @vezmenov · [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305) | [T-305](theories/failed/jocasta.md) | [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) · Align 12 May 2016 plotted buzzes and coda spans to pressure using both files and nine matched coda shapes. Test the one-minute depth forecast. |
+| 2026-12-20 | @vezmenov · [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365) | [T01](theories/failed/azores-angles.md) | [S365O](#s365o-azores-arrival-angles). Compare printed clocks, extract dive breaks and test earlier acoustic marks on five tags with two readers. |
 | 2026-12-22 | @solucas1 · [#1288](https://github.com/DenisSergeevitch/whales2human/pull/1288) | [Turn speed](theories/failed/turn-speed.md) | [S01](#s01-dominica-dialogues) `REC`, `Whale`, `TsTo` and `Duration` from `sperm-whale-dialogues.csv` at the pinned revision, checksum verified. The claim tested is from Andrew H. Bond, [bioRxiv 2026.03.11.711226](https://doi.org/10.64898/2026.03.11.711226). We read the gap calculation in his [eris-ketos code](https://github.com/ahb-sjsu/eris-ketos/blob/60e50ed410cdca99b25ef799df26e6037e1b490e/notebooks/cetacean_geometric_analysis.py) (MIT) as text and did not run or copy it. No rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -1529,6 +1533,16 @@ unclear. No code, figures or data copied.
 ## S2L Listener events
 
 **@Introvert7x**, [PR #172](https://github.com/DenisSergeevitch/whales2human/pull/172), [A listener test of the five-click opening](https://github.com/Introvert7x/whales2human/blob/b035137dfec9df7a4180c7254ee8700cae44588d/discoveries/t01-listener.md) (2026). We matched [the 475-row manifest](https://github.com/Introvert7x/whales2human/blob/b035137dfec9df7a4180c7254ee8700cae44588d/experiments/t01-listener-events.csv) (SHA-256 `ae7ab44c0364e30ad1638c253ef9f81486bacaed2999dc1a867b41c36a8a3b3a`) by segment, role, tempo, outcome and rounded speed to [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture), checking positive keys individually. Project MIT terms for original work. Link only, no outside manifest redistributed.
+
+## S19 IDcall Watkins and Balearic codas
+
+**Taylor A. Hersh, Shane Gero, Luke Rendell and Hal Whitehead**, [Using identity calls to detect structure in acoustic datasets](https://doi.org/10.1111/2041-210X.13644), *Methods in Ecology and Evolution* (2021). The **Watkins Marine Mammal Sound Database, Woods Hole Oceanographic Institution**, stewards the historical Caribbean recordings. The **Balearic Sperm Whale Project**, a collaboration between the University of St Andrews and Asociación Tursiops, collected the Balearic recordings. [Watkins archive paper](https://doi.org/10.1121/2.0000358) · [Balearic field studies](https://balearicspermwhales.wp.st-andrews.ac.uk/publications/) · [Hersh thesis, Appendix B](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/e681ba10-3808-4577-a3bd-b9574f317d18/content#page=194)
+
+The [IDcall OSF deposit](https://osf.io/5fter/) supplies [`IDcallR_SpermWhaleCodas.csv` v2](https://osf.io/download/y5nrv/?version=2), SHA-256 `9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4`. We used `CAR` rows through 1995 for Watkins and `BAL` rows for the follow-up. Date, repertoire and coda keys determine archive blocks. Annotated click count and the first four inter-click intervals determine eligibility and errors. The paper carries CC BY-NC-ND. The OSF project metadata lists no separate dataset license. WHOI permits personal and academic downloading of its audio. Commercial use requires separate authorization. The project links to the original files and reports aggregate scores. [WHOI use and credit guidance](https://www.whoi.edu/press-room/news-release/historic-marine-mammal-sound-archive-now-available-online/)
+
+## S20 Final-interval pretraining
+
+**Peter C. Bermant, Michael M. Bronstein, Robert J. Wood, Shane Gero and David F. Gruber**, [Deep Machine Learning Techniques for the Detection and Classification of Sperm Whale Bioacoustics](https://doi.org/10.1038/s41598-019-48909-4), *Scientific Reports* (2019). We cite final-interval forecasting as prior methodological work. We did not use this study's code, models or supplementary data.
 
 ## S19A Retagged deployment
 
@@ -2293,6 +2307,20 @@ Publisher copyright as above. No PDF, traces or source tables redistributed.
 Credit [@vezmenov's independent prefix check](https://github.com/DenisSergeevitch/whales2human/pull/371#issuecomment-7895067316)
 for identifying the close pair in panel g and the level convention.
 The review sensitivities use the same S-T18 paper.
+
+[T-305](theories/failed/jocasta.md) uses the same authors'
+[Figure 1a,d](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4),
+methods and Table 1 for 12 May 2016. SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+The analysis reads depth paths, circles, ticks and coda spans locally,
+tests alignment and scores a forecast. It also reads Jacobs et al.
+[S06](#s06-depth-and-posture) v2 pressure and sample rates for
+sw16_133a and b, [S01](#s01-dominica-dialogues) and
+[S19A](#s19a-retagged-deployment) REC, starts, local roles and
+gaps from those tags. [File names and hashes](experiments/jocasta.py).
+Original terms above apply. No figure, annotations or sensor samples
+included. Credit @antonakulov for the 133a warning and 133b rate check
+in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295).
 
 ## S-Schulz-2008
 
@@ -5838,6 +5866,15 @@ figures included. The cover date can change. Figure 1 JPEG SHA-256
 Reuse the ID, plot geometry and color criteria from @vezmenov's
 [#365 plan](https://github.com/vezmenov/whales2human/blob/375920c735acd1b7f455edcba63ccf0dead8eea0/experiments/azores-angles-plan.md).
 T-630 compares reciprocal group order within Figure 1.
+
+[Azores dive breaks](theories/failed/azores-angles.md) also uses Figure 2
+and Table I for the five coda-producing wearers on four dates in
+July–August 2010. The [plan](experiments/azores-angles-plan.md)
+records the two file hashes. Verify the Figure 1 hash above and the
+Figure 2 decoded RGB SHA-256
+`6642aafbd6070d6ba641d4c9b9f2a85f0f06226e60dcb31a075d8613c9c626a1`
+across changes in the wrapper. The conversion, readings and forecasts
+are ours. No paper or images redistributed.
 
 ## S682D Buzz depth
 
