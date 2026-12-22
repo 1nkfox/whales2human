@@ -465,5 +465,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-938 · Choosing two future marks](choice-pairs.md) | Four rule choices each lost at least one external transfer. | Check calibration against simple date templates on new recordings. |
 | [T-942 · Another record gap](escape-window.md) | A record third gap helped only Pacific to Mediterranean under stronger controls. | Fix one opportunity and compare with training frequencies by rank. |
 | [T02 · Travel time for an overdue click](overdue-travel.md) | Arrival excluded in 50/60 and 69/74 flagged windows, below the 90% target on the first date. | The two later returns on 182a require source clock advances of at least 1.923 and 1.457 s. Measure relative timing independently. |
+| [T-1099 · The last round of calling sets joint coda starts](last-round.md) | The other whale's timing in the last round does not move the listener's next start (−0.04 of the offset, −0.11 to +0.02). Joining stays at a hazard ratio of 1.66 (1.29–2.13) once the last rounds are known. | A test that separates three causes of joint starts: the last round, a reaction, a shared trigger. In 2014–2016 starts within 0.15 s are over-represented too, in 2018 they are not. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
