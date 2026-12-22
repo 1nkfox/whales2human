@@ -32297,6 +32297,10 @@ forecasts, G −0.73105% by default and −0.75071% with `--half 25`. Every
 reading fails. Each run takes under a minute. There are
 no manual steps.
 
+## T02 · Two waits behind one first start
+
+[Result and replay](margin-timing.md) · [Plan and later controls](margin-plan.md). Two predictions for a single history can share the full timing distribution of each role and keep 84% of the gain on the screened comparison. Using the fitted rules again after each start breaks this equality. Replay uses four pinned helpers from [#980](https://github.com/DenisSergeevitch/whales2human/pull/980).
+
 ## Extra mark
 
 Download [S02 v2](../SOURCES.md#s02-pacific-codas) outside the checkout.
