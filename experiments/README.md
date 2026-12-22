@@ -24740,6 +24740,36 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Timing a hidden click
+
+[T-1008 report](../theories/current/hidden-time.md)
+· [Initial plan](hidden-second/hidden-time-plan.md)
+· [Additional plan](hidden-second/hidden-time-transfer-plan.md)
+· [Source terms](../SOURCES.md)
+
+Use Python 3.11+, NumPy and SciPy. Supply original files
+D = S01 DominicaCodas.csv, P = S02 pacific_coda_data.csv
+version 2, M = S782M data_MedSpermWhales_AnalysedCodas.csv,
+G = S03 codasp.galapagos.20260423.csv and C = S28V
+rsos211737_si_002.xlsx. Both stages check file hashes.
+Keep assertions enabled. No input changes are needed.
+
+```sh
+python3 -IB experiments/hidden-second/hidden_time.py "$D" "$P"
+python3 -IB experiments/hidden-second/hidden_time_check.py "$D" "$P"
+python3 -IB experiments/hidden-second/hidden_time_transfer.py "$D" "$P" "$M" "$G" "$C"
+```
+
+Expect 931 and 6,485 calls, then 2,214 without GAL or unknown
+locations, 179,537 checked timing trials and 112,455 more on the
+external panels. Each test line gives fractional errors for donor,
+midpoint, prior and rotated controls. Then for the three controls
+give mean reductions, smallest date omission gains, lower limits
+and finally all four errors in ms. Miss lines show the largest
+relative loss to midpoint, CSV line or workbook row including
+header, true fraction and the four estimates. Add --dates to the
+first or third command for separate date scores.
+
 ## Time within a feeding minute
 
 The frozen plan records the original script name. Use the renamed script below for this test.

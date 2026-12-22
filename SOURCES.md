@@ -824,6 +824,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#704](https://github.com/DenisSergeevitch/whales2human/pull/704) | [T-704](theories/current/sensor-loss.md) | Reuse [Zaffina et al. S704C](#s704c-ceti-coverage) for the unit coverage audit. No source files included. |
 | 2026-12-21 | @weals-theater · [#850](https://github.com/DenisSergeevitch/whales2human/pull/850) | [T-850](theories/failed/two-opening-changes.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, tags, REC, wearer and role labels, starts, click counts and intervals, and [Gubnitsky et al. S04](#s04-may-recordings) first-sheet marks and focal labels for a conditional return test. Source files remain external. |
 | 2026-12-21 | @weals-theater · [#878](https://github.com/DenisSergeevitch/whales2human/pull/878) | [T-878](theories/failed/buzz-second.md) | Reuse Isojunno and Miller [S101B](#s101b-buzz-tables) ind and elapsed starts with Isojunno [S148M](#s148m-norwegian-minute-records) tag, session, UTC, elapsed time, depth_first, fl_rate and nBUZZ. Pair 199a/b/c, 182a/b and 186a/b per Teloni et al. [S95T](#s95t-norway-deployment-clocks) and Lam et al. [S101T](#s101t-paired-tag-times). Time relative to recording origin. No source rows supplied. |
+| 2026-12-21 | @weals-theater · [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008) | [T-1008](theories/current/hidden-time.md) | Transfer fractional times of masked marks between [Sharma et al. S01](#s01-dominica-dialogues) and [Hersh et al. S02](#s02-pacific-codas), then test on [Hersh et al. S782M](#s782m-mediterranean-dialects), [Beguš S03](#s03-galapagos-codas) and [Vachon et al. S28V](#s28v-caribbean-repertoires). Dates and six opening gaps. No raw records distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4730,6 +4731,12 @@ and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 No raw rows or coordinates are distributed.
 
 [T-1005](theories/current/held-marks.md) tests timing using
+the first six intervals and dates. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
+
+[T-1008](theories/current/hidden-time.md) tests timing using
 the first six intervals and dates. Reuses the source ID in
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
