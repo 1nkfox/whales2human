@@ -763,3 +763,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#636](https://github.com/DenisSergeevitch/whales2human/pull/636). No discovery changed. [One new mark](theories/current/fifth-stream.md) tests agreement with worksheet grouping on two reused dates. Past assignments were provided and independent caller labels are missing. No progress check changes.*
 
+*Reviewed 2026-12-21 in [#637](https://github.com/DenisSergeevitch/whales2human/pull/637). No discovery changed. The [opening comparison](theories/failed/second-attempt.md) failed on reused dates and a shifted flag gave a larger net contrast on both splits. No progress change.*
+

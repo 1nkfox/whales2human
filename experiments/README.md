@@ -14951,3 +14951,48 @@ order of appearance, X is a different target. C and W flag clipping
 and weak peaks. Omit `--details` to print only combined errors before
 the summaries. No manual assignment.
 
+## Second attempt
+
+[Plan](second-attempt-plan.md) · [Report](../theories/failed/second-attempt.md) ·
+[Script](second_attempt.py). Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues)
+dialogue CSV from [Start with one file](#start-with-one-file).
+Python 3.11+, standard library. No manual calls.
+
+```sh
+python3 -I experiments/second_attempt.py "$D" --later --details
+```
+
+Without `--later` only development runs. With `--details` each matched
+case prints mode, date, arm (0 = no other marked onset, 1 = at least
+one, using rotated flags in decoy mode), P X Y source lines, actual
+intervening lines or a dash, X-to-Y time in seconds, forward and prior
+mismatches in ms. Adjacent arm 0 and arm 1 rows form a pair. The
+summary gives pair counts, arm means and forward, prior and net
+contrasts. Expect **348 pairs on seven dates, −6.3385 / −4.0550 ms**
+forward / net and **60 pairs on six later dates, +4.6988 / +2.5862 ms**.
+
+| S01 flow in selection order | Development | Later |
+| --- | ---: | ---: |
+| Excerpts on selected tags | 101 | 40 |
+| Reported clicks | 13,891 | 3,290 |
+| Coda rows | 2,453 | 592 |
+| No two prior starts for this role | 384 | 138 |
+| Tied P, X or Y start | 12 | 18 |
+| Two positive opening gaps missing in any of the three | 9 | 0 |
+| Either onset lag exceeds eight seconds | 531 | 76 |
+| Less than 100 ms after a previous A ending | 2 | 0 |
+| Intervening tie or start too close to Y | 59 | 21 |
+| Eligible, no other onset / one or more | 597 / 859 | 153 / 186 |
+| Eligible cases left unmatched | 760 | 219 |
+| Matched cases / contributing excerpts | 696 / 39 | 120 / 18 |
+
+One recording per date as in [continuation.py](continuation.py).
+The frozen checks rematch with disjoint rows, require completed
+intervening calls, or rotate the labels. After scoring we added
+descriptive counts of pooled contrasts, rows used by both groups,
+overlap and within-pair time separation. The detailed selections and
+contrasts are unchanged. An independent implementation grouping by
+role first and comparing integer nanoseconds reproduced all 1,094
+pair selections across both splits and four modes, including source
+lines, lags and both distances. It checks the same recordings.
+
