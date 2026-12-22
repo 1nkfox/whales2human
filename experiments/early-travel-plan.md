@@ -46,3 +46,15 @@ dates and larger absolute error reduction (Brier-style MSE difference)
 than backward control in each panel. Else retire. No threshold tuning.
 Run python3 -I experiments/early_travel.py D D/cases.csv.
 Next obtain synchronized paired waveforms and calibrated pressure.
+
+## After the primary score
+
+The earlier history gain (.000543) lost to predicting half and
+reversed without four 078 decisions. Only April beat all controls
+on its own. Challenge its .000015 gain with every circular rotation
+within each direction, including identity. Check omissions of
+individual calls and groups separated by >120 s on B's clock
+within direction. Report travel totals and the ±11.23 s 091a
+pressure alternatives discussed in #488. These diagnostics cannot
+rescue the failed rule. Independently recalculate from source
+locators. No new prediction or change to the original thresholds.
