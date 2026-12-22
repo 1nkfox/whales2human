@@ -2745,6 +2745,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1692](https://github.com/DenisSergeevitch/whales2human/pull/1692) · No discovery changed. [T-1692 · Opposite depth cues](theories/failed/depth-disagreement.md) improved the forecast of the next vertical rate in one season and worsened it in the other. [Simultaneous shared depth](discoveries/shared-depth.md) and the progress bar stand.
 
+
+2026-12-22 · @SeiOkami · [#1693](https://github.com/DenisSergeevitch/whales2human/pull/1693) · No discovery changed. [W03 · First short gap](theories/current/w03-short-gap.md) finds enough time on the recorder clock for a possible adjustment by the later fourth mark in the three reused switches. The finding concerns timing feasibility under the marked paths and adds no verified recipient or progress check.
 *Reviewed 2026-12-22 in [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). No discovery changed. [Last minute, new pair](theories/failed/last-minute-new-pair.md) tried to test the two leads of #1405 on 133a and 133b, a pair not used there but on an already scored date, by a plan pushed before the download. The pair never left the surface together after a shared stay (0 of 4), so there is no verdict. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1690](https://github.com/DenisSergeevitch/whales2human/pull/1690). No discovery changed. The [first-click comparison](theories/failed/entry-context.md) missed its target on reused dates and leaves paired starts unchanged.*
