@@ -3570,6 +3570,67 @@ shifts, April count, B gain, B minus A, B cut loss, B persistence
 loss, then both gains over four dates. Expect 41 pairs each time
 and April contrasts +.006951, −.024450 and +.004808 respectively.
 
+## Two wearer starts
+
+[Result](../theories/current/twin-start.md) · [Plan](twin-start-plan.md)
+· [Scorer](twin_start.py) · [Independent check](twin_start_check.py)
+
+Run from the root with Python 3.14.8 and D set to a new external
+directory. Get [S19A](../SOURCES.md#s19a-retagged-deployment) and
+eight [S06](../SOURCES.md#s06-depth-and-posture) v2 files. The
+scorer verifies [hashes](inputs.sha256).
+
+```sh
+mkdir -p "$D"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+while read -r name id; do
+  sha=$(awk -v path="S06/$name" '$2 == path { print $1; exit }' experiments/inputs.sha256)
+  for suffix in '' '?version=2' '' '?version=2'; do
+    if [ -f "$D/$name" ] && printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c -; then
+      break
+    fi
+    curl -fsSL --retry 3 "$base/$id/file_downloaded$suffix" -o "$D/$name.part" || continue
+    if printf '%s  %s\n' "$sha" "$D/$name.part" | shasum -a 256 -c -; then
+      mv "$D/$name.part" "$D/$name"
+    else
+      sleep 3
+    fi
+  done
+  printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c - || exit 1
+done <<'FILES'
+sw14_119aprh10.mat db0de7b4-56c8-41eb-826a-b4d0aa7cbc72
+sw14_119bprh10.mat aee25f53-1201-420d-abaf-8125b012f5c8
+sw15_078aprh10.mat db5224fd-a9de-4309-a43d-734e19d1a3d3
+sw15_078cprh10.mat ada762ea-9210-4f48-af5c-1316204ad967
+sw15_090aprh10.mat b3458fd3-b4bd-416a-ac1f-814f1c34def1
+sw15_090bprh10.mat 47108743-c5e1-4ebc-a4c4-f35ef2bf8df0
+sw15_091aprh10.mat f002e98a-51bc-4a7e-adf4-414984bdb90b
+sw15_091bprh10.mat d93e9108-2c46-4301-b5cc-4563c22951cf
+FILES
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/twin_start.py "$D" > "$D/earlier.log"
+"$P" -I experiments/twin_start_check.py "$D" "$D/earlier.log"
+"$P" -I experiments/twin_start.py "$D" --all > "$D/all.log"
+"$P" -I experiments/twin_start_check.py "$D" "$D/all.log" --all
+grep -E '^(date main|pair main|summary|wearers)' "$D/all.log"
+```
+
+Wearers gives total/valid starts. Pair gives run, recipient, time in
+quarter seconds, then for recent and older forecasts the B, A and
+next B lines (header 1), age in ns and hit, followed by match distance.
+Date gives comparisons, wins, ties, losses, gain and flow. Summary
+gives represented dates, mean gain, sign-flip tail and gains dropping
+each represented date in order. Low and high change the clock by
+−100 and +100 ms. Numbers move A marks by that many seconds. Clean
+screens for shared clicks. Check for 2 then 12 verified pairs, all
+ties. The checker gives clock seconds, support, exclusions, then
+ceilings on total and discordant pairs at the fixed age cut and
+allowing a different cut per group, cycles and hits.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

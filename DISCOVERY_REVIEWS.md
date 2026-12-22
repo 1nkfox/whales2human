@@ -475,3 +475,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #454](https://github.com/DenisSergeevitch/whales2human/pull/454). No discovery changed. The [turn forecast](theories/failed/turn-window.md) failed on equal dates. The two smallest dates drive the original contrast. The April 1 gain changes sign in a clock sensitivity check. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #458](https://github.com/DenisSergeevitch/whales2human/pull/458). No discovery changed. The [two-wearer return test](theories/current/twin-start.md) had no contrasting outcomes at fixed time since the recipient began. No progress check passed.*
+
