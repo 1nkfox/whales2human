@@ -3,6 +3,7 @@
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-22 in [#1644](https://github.com/DenisSergeevitch/whales2human/pull/1644). No discovery changed and the progress bar is unchanged. [Rhythms of calls](theories/failed/ratios.md) do not favor simple ratios.*
+
 *Reviewed 2026-12-22 in [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471). No discovery changed. A correction gives 223 calls without a place name on three dates to Dominica in the [weekend repeat](theories/failed/weekend.md). Its verdict is the same.*
 
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
