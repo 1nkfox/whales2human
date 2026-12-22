@@ -23663,6 +23663,128 @@ The changed rows show unit, target, ordinary older date, latest, replacement, ta
 
 [Method and results](../theories/failed/hellenic-substitute.md) · With CSV pointing to the [S782M analyzed table](../SOURCES.md#s782m-mediterranean-dialects), run `python3 -I experiments/hellenic_substitute.py "$CSV"`. Expect 815 targets and 43.09% vs 41.52% on 15 dates.
 
+## Yield and diversity
+
+[T-858 setup](../theories/failed/yield-diversity.md) · Python and openpyxl 3.1.5. Run `python3 -I experiments/yield_diversity.py "$D/DominicaCodas.csv" "$D/Results.xlsx" "$D/hvj6k"` on S01, S82R and S782M. Expect primary gaps of +0.02412 and −0.10948.
+
+## First or last five clicks
+
+[T-859 method and results](../theories/failed/six-edges.md) · From the root with Python 3.11+ run `python3 -I experiments/six_edges.py "$D/DominicaCodas.csv" "$D/hvj6k" --details` on [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects) in D. Expect 73.09%, 42.28% and 31.55% by date.
+
+## Proximity as a sampling rule
+
+[T-862 method and results](../theories/failed/nearby-units.md) · Run `python3 -I experiments/nearby_units.py "$D/hvj6k"` on [S782M](../SOURCES.md#s782m-mediterranean-dialects). Expect 38 eligible unit-days and 39.79% vs 36.58% and 40.33%.
+
+## Six deletions
+
+[T-867](../theories/current/six-deletions.md) · Run `python3 -I experiments/six_deletions.py "$D/DominicaCodas.csv" "$D/hvj6k" --details` with NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects) inputs. Expect 213/262, 147/228 and 25/33 endpoint wins.
+
+## Crossed five-click references
+
+[T-871 results and check](../theories/failed/crossed-fives.md). Set D to the directory with [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects). Run `python3 -I experiments/crossed_fives.py "$D/DominicaCodas.csv" "$D/hvj6k" --details`. Expect +24.20 and −18.75 points on switching the reference area.
+
+## Depth-bound credits
+
+[Can the depth sensors confirm which tagged whale made a coda, on the current annotation coverage?](../theories/current/depth-credit.md)
+uses the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and eight
+[S06](../SOURCES.md#s06-depth-and-posture) v2 prh files (119a/b, 078a/c, 090a/b,
+091a/b). Set `D` to a folder that holds `S01/retag.csv` and `S06/`. The scorer
+checks every hash itself. We used Python 3.13.14, NumPy 2.5.5, SciPy 1.18.1 and
+pandas 3.1.2 (recount and coverage checks only).
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/depth-credit.sha256
+python3 -I experiments/depth_credit.py --test
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --list
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 75 --tol 0.005
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 75 --local
+python3 -I experiments/depth_credit_posthoc.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+python3 -I experiments/depth_credit_check.py "$D/S01/retag.csv" "$D/S06"
+~~~
+
+The self-test prints `SELF-TEST PASS`. It plants 16 consistent and 10 reversed
+credits on a synthetic pair. The frozen run prints the clock lines (rms
+5.43, 0.91, 1.79 and 1.60 ms on 76, 8, 185 and 63 calibration views). It ends
+with `matched 0 on 0 pairs ... -> INSUFFICIENT`. Unmatched candidates are 14
+(078), 1 (090) and 16 (091). Both sensitivities also match 0. The post hoc
+script (written after the frozen result) prints a maximum depth gap of 8.7 m
+over 333 shared views. It finds 0 of 33 far credited codas with any other-tag
+coda within 60 s, against 338 of 374 near ones, and it lists the 31 codas at
+|Δz| ≥ 150 m. D4, added after review in #877, splits the calibration
+views by credit and prints `credited sw091a minus credited sw091b: +2.40`
+(+9.47, +0.24 and +0.37 ms for the other three pairs). The recount prints `TOTAL far focal codas 31; other tag annotated
+within 60 s: 0; within 300 s: 0`. No manual steps.
+
+After the second review in #877, the remaining planned sensitivities were run
+alone with the unchanged scorer, and a separate post hoc script checks
+annotation coverage, usable far codas, clock support, D4 by cue and the records.
+It does not import the scorer. None of these commands changes the output above.
+
+~~~sh
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 75 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dz 300 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --c 1500 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --tol 0.002 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --tol 0.005 | tail -1
+python3 -I experiments/depth_credit.py --retag "$D/S01/retag.csv" --tags "$D/S06" --local | tail -1
+python3 -I experiments/depth_credit_coverage.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+~~~
+
+Each sensitivity prints `matched 0 on 0 pairs ... -> INSUFFICIENT`. The
+coverage script prints, in order:
+
+- **C1.** 0 of the 31 far codas inside the other tag's annotated span. It
+  prints the table of the four bouts and their predicted times.
+- **C2.** `|dz| >= 150 m: 78 codas (31 focal); inside other tag's span 0`, and
+  for |Δz| ≥ 15 m 133 codas with 0 covered.
+- **C3.** On the 5 s grid, 13.3 h at |Δz| ≥ 150 m with both tags annotated
+  within 60 s 0.0 % and covered 0.1 %, against 8.8 h at < 5 m with 12.1 %
+  and 21.4 %. Within covered time, 0.14 h at ≥ 15 m with 0.0 % annotated,
+  against 43.0 % (< 5 m) and 33.0 % (5–15 m). Time and depth gap are
+  confounded. 75 % of the shared views on 091a/b are deeper than 100 m
+  (max 265 m).
+- **C4.** 091b stays between −0.5 and 2.0 m until 5,801 s (97 min), and the
+  longest interval between dives is 28 min. The tag was probably not yet on
+  its whale. It excludes the 5 codas of the 091a bout and prints
+  `frozen 31; usable for the bound 26 on 3 pairs`.
+- **C5.** The 078a/c line rests on 8 views over 92 s (+657.5 ppm), 20,382–20,500 s
+  from the far codas. It is 13.41–13.49 s off a constant offset there.
+- **C6.** For 119a/b, without `sw119a001_3844` the difference is +1.07 ms.
+  The bootstrap over cues gives −1.20 to +16.13 ms on 119a/b and +0.67 to
+  +3.76 on 091a/b, where all four within-cue differences are positive.
+- **C7.** All 497 focal codas are accounted for, the same with the sw090b W02
+  flag. It lists CSV lines 3507 and 3510 (3 clicks). Only the 091a bout has
+  calibration views within 30 min for the local clock.
+- **C8.** This is a sensitivity table only, computed after review on these
+  data. No bound is adopted from it. The 078a/c constant offset rests on 6 of
+  9 views from 1 of 2 cues, and the credit split about it is +51.73 ms. The
+  decidable codas by drift bound are `0:26, 5:26, 8:26, 9:24, 10:24, 11:24,
+  12:9, 15:1, 20:0`. With the mean of all calibration views as the reference
+  time, 10 and 11 ppm give 13.
+
+The C3–C8 checks cut sw090b at its W02 flag. No manual steps.
+
+## Hidden opening order
+
+[T-881 plan](skew-sign-plan.md) · [Report](../theories/failed/skew-sign.md)
+
+Use [S782M](../SOURCES.md#s782m-mediterranean-dialects) as M and
+[S02 v2](../SOURCES.md#s02-pacific-codas) as P. Supply the two
+original CSV paths. The scripts check their hashes. Tested with
+Python 3.14 and NumPy 2.5.5. The checker needs only standard Python.
+
+```sh
+python3 -IB experiments/skew_sign.py "$M" "$P"
+python3 -IB experiments/skew_sign_check.py "$M" "$P"
+```
+
+Expect 3,517 and 3,377 calls. The checker prints number of calls,
+years and agreement for inferred type, direct vote and global vote.
+Its second line adds the supplied type first on the supported set.
+The third line compares inferred and local votes. Repeat for S02.
+The main program also shows regional and annual results, failed
+CSV line numbers and a post hoc refit without the largest visit.
+
 ## Galapagos cross-era
 
 [Plan](galapagos-cross-era-plan.md) · [analysis](galapagos_cross_era.py) · [independent check](galapagos_cross_era_check.py) · [result](../discoveries/galapagos-cross-era.md).
