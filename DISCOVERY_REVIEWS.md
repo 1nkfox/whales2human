@@ -2619,3 +2619,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689). No discovery changed. [Paired pitch rhythm](theories/failed/paired-pitch-rhythm.md) worsened the forecast on four reused dates. Six irregular openings give too little evidence about spacing. No progress check changed.*

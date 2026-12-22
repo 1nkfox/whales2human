@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from itertools import accumulate
 from math import ceil
 from pathlib import Path
 import random
@@ -11,7 +12,8 @@ import numpy as np
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from even_pitch import prepare, regular
+from even_pitch import crowded, prepare, regular
+from paired_swing import PAIRS, markers, same
 
 
 DATES = {"14_119a": "2014-04-29", "15_078a": "2015-03-19",
@@ -91,16 +93,18 @@ def earlier(x, y, i, j, offset, flag):
         a, b = histories(x, y, i - 200, j - 200)
         target = unit(detrend(trace(y, j - 200, j - 150)))
         own = b.forecast(0)
-        cue = mix(own, a.forecast(offset)) if flag else own
-        return float((cue - own) @ target)
+        partner = a.forecast(offset)
+        return tuple(float((mix(own, sign * partner) - own) @ target) if flag else 0.
+                     for sign in (1, -1))
     except Unscorable:
-        return np.nan
+        return np.nan, np.nan
 
 
 @dataclass
 class Case:
     date: str
     tag: str
+    row: int
     flag: int
     clash: bool
     clear: bool
@@ -112,9 +116,12 @@ class Case:
 
 def collect(data, details):
     cases = []
+    clicks = agreements = 0
+    largest = 0.
     for day, date in DATES.items():
         last = defaultdict(lambda: -np.inf)
         counts = Counter()
+        tags = Counter()
         for a, b, x, y, residual, clash in sorted(data[day], key=lambda link: link[1].start):
             flag = regular(b)
             tag = b.rec[:6]
@@ -142,21 +149,27 @@ def collect(data, details):
                 counts["target_" + str(exc), flag] += 1
                 continue
             counts["kept", flag] += 1
+            tags[tag] += 1
+            clicks += len(b.gaps) + 1
+            agreements += regular(a) == flag
+            largest = max(largest, residual)
             base = own @ target
             always = mix(own, partner) @ target
 
             def gain(adjustment):
                 return (mix(own, adjustment) @ target - base) if flag else 0.
 
+            early, early_opposite = earlier(x, y, i, j, offset, flag)
             scores = (base, always if flag else base, (always - base) if flag else 0.,
-                      always - base, gain(-partner), earlier(x, y, i, j, offset, flag),
-                      gain(wa.forecast(offset - .5)), gain(wa.forecast(offset + .5)))
+                      always - base, gain(-partner), early, gain(wa.forecast(offset - .5)),
+                      gain(wa.forecast(offset + .5)), early_opposite)
             clear = wa.clear and wb.clear
-            cases.append(Case(date, tag, flag, clash, clear, partner, own, target, scores))
+            cases.append(Case(date, tag, b.line, flag, clash, clear, partner, own, target, scores))
             if details:
                 print("case", date, tag, a.line, b.line, flag, int(clash), int(clear),
                       f"{residual:.6f}", wa.hz, wb.hz, *(f"{v:+.9f}" for v in scores))
-        print("selection", date, dict(counts))
+        print("selection", date, dict(counts), "B tags", dict(tags))
+    print("clicks", clicks, "opening agreements", agreements, "max residual s", f"{largest:.7f}")
     return cases
 
 
@@ -167,16 +180,20 @@ def weights(cases):
     return np.array([mass[c.date] / counts[c.date] for c in cases])
 
 
-def rotations(cases, move):
+def rotations(cases, move, opposite=False):
     """Displace a caller curve or an opening label within date and direction."""
     groups = defaultdict(list)
     for i, c in enumerate(cases):
         groups[c.date, c.tag].append(i)
     order = [groups[k] for k in sorted(groups)]
     flags = np.array([c.flag for c in cases])
-    a, b, target = (np.stack(col) for col in zip(*[(c.a, c.b, c.target) for c in cases]))
+    a = np.stack([c.a for c in cases])
+    b = np.stack([c.b for c in cases])
+    target = np.stack([c.target for c in cases])
     w = weights(cases)
-    ref = np.array([c.scores[2] for c in cases]) @ w
+    if opposite:
+        a = -a
+    ref = np.array([c.scores[4 if opposite else 2] for c in cases]) @ w
     movable = sum(len(g) for g in order if len(g) > 1 and
                   (move == "wave" or np.ptp(flags[g]) > 0))
     rng = random.Random(1361)
@@ -191,7 +208,8 @@ def rotations(cases, move):
         mixed /= np.linalg.norm(mixed, axis=1, keepdims=True)
         gains.append(w @ (cue * np.sum((mixed - b) * target, axis=1)))
     tail = sum(g >= ref - 1e-12 for g in gains)
-    print("rotate", move, "movable", movable, "mean", f"{np.mean(gains):+.8f}",
+    print("rotate_opposite" if opposite else "rotate", move, "movable", movable,
+          "mean", f"{np.mean(gains):+.8f}",
           "as_good", tail, "add_one", f"{1 + tail}/1000")
 
 
@@ -203,21 +221,64 @@ def report(cases, name):
         return
     scores = np.array([c.scores for c in cases])
     flags = np.array([c.flag for c in cases])
-    print("columns: n regular wins own cue gain always_gain opposite_gain earlier_gain minus_gain plus_gain")
+    print("columns: n regular wins own cue gain always_gain opposite_gain earlier_gain",
+          "minus_gain plus_gain earlier_opposite_gain")
+    dates = []
     for date in DATES.values():
         idx = [i for i, c in enumerate(cases) if c.date == date]
         values = scores[idx]
+        dates.append(values.mean(axis=0))
         print(name, date, len(idx), flags[idx].sum(), sum(values[:, 2] > 0),
               *(f"{v:+.8f}" for v in values.mean(axis=0)))
     w = weights(cases)
     print(name, "grouped", len(cases), flags.sum(), sum(scores[:, 2] > 0),
           *(f"{v:+.8f}" for v in w @ scores))
     if name == "main":
+        print("opposite wins", sum(scores[:, 4] > 0), "out of", flags.sum())
         for drop in (list(DATES.values())[:1], list(DATES.values())[1:2], list(DATES.values())[2:]):
             keep = [i for i, c in enumerate(cases) if c.date not in drop]
             print("omit", *drop, f"{np.average(scores[keep, 2], weights=w[keep]):+.8f}")
         rotations(cases, "wave")
         rotations(cases, "flag")
+        # Post hoc. See wearer_code in galapagos-ocean/extensions/dominica/deployments.csv.
+        # Each deletion leaves one date in each of two remaining groups.
+        for code, retain in [(2, [0, 3]), (6, [1, 2])]:
+            gain = np.mean(np.array(dates)[retain], axis=0)
+            print("omit_wearer_code", code, "cue opposite", f"{gain[2]:+.8f} {gain[4]:+.8f}")
+        rotations(cases, "wave", opposite=True)
+        rotations(cases, "flag", opposite=True)
+
+
+def audit_scope(root, data, cases):
+    """Post hoc counts only. Narrow the two competition screens separately."""
+    tags = markers(root)
+    stats = Counter()
+    for left, right, offset in PAIRS:
+        xs, ys = tags[left[3:]], tags[right[3:]]
+        links = [(x, y) for x in xs for y in ys if same(x, y) and min(x.gaps + y.gaps) > 0
+                 and max(abs(y.start - x.start - offset), abs(y.end - x.end - offset)) <= .5]
+        # With one clock peer per mark and opposing roles, no clock peer can
+        # be a competing wearer credit. Keep all other attribution requirements.
+        degree = Counter(m for link in links for m in link)
+        if not all(any(m.role == "A" for m in group) for group in (xs, ys)):
+            continue
+        candidates = [y if x.role == "A" else x for x, y in links
+                      if degree[x] == degree[y] == 1 and {x.role, y.role} == {"A", "B"}]
+        stats["links"] += len(candidates)
+        last = defaultdict(lambda: -np.inf)
+        for b in sorted(candidates, key=lambda mark: mark.start):
+            if sum(b.gaps[:2]) <= 1 and b.start - last[b.rec[:6]] >= 5:
+                stats["after_spacing"] += 1
+                stats["regular"] += regular(b)
+                last[b.rec[:6]] = b.start
+    print("clock_only_credit_screen", dict(stats))
+    events = defaultdict(list)
+    for marks in tags.values():
+        for m in marks:
+            events[m.rec].extend((t, m.line) for t in accumulate(m.gaps, initial=m.start))
+    by_row = {b.line: (a, b) for links in data.values() for a, b, *_ in links}
+    print("uncrowded_same_REC", sum(not any(crowded(m, events[m.rec]) for m in by_row[c.row])
+                                    for c in cases))
 
 
 def main(root, details):
@@ -228,6 +289,7 @@ def main(root, details):
     report(cases, "main")
     report([c for c in cases if not c.clash], "uncrowded")
     report([c for c in cases if c.clear], "clear_waves")
+    audit_scope(root, data, cases)
 
 
 if __name__ == "__main__":
