@@ -10,6 +10,8 @@ The [May waveform audit](may-boundaries.md) found no clear contradiction but mis
 
 In [T-38](../failed/sixth-click.md), a sixth mark in the preceding voice did not reliably improve forecasts of a sixth in the next one. Both outcomes depended on where the annotations stopped. That leaves the independent check below open.
 
+On the S62R remote audio, a pulse-interval test of whether [7-click rows are merged calls](remote-sevens.md) left 7 of 9 W04 sharp sevens unresolved. One row showed a pulse-interval break after click 4, but it overlaps another annotated row. One row read as a single source.
+
 ## Proposed test
 
 Use the [100 ms rule](../../discoveries/closing.md#try-it-by-ear-or-by-hand) unchanged. Find a separate recording with enough sound after the supposed ending to establish whether another click belongs to the same train. Keep a second annotator blind to the rule and existing boundary. Record uncertainty, overlap and plausible echoes. If a click cannot be assigned, show the range of scores over the plausible readings.
@@ -95,5 +97,25 @@ On continuous audio, first check whether the sequence across the
 comes from one source. The earlier call serves as a comparison 20 times.
 Keep the scores hidden from annotators. A shared track alone cannot
 identify the caller or establish silence between calls.
+
+## One click left or nineteen?
+
+On 2015-03-19 the slowdown at click 20 left one more click in
+[S01](../../SOURCES.md#s01-dominica-dialogues) line 1362. After a
+503 ms gap another 18 clicks followed. [S19A](../../SOURCES.md#s19a-retagged-deployment)
+line 1347 puts all 39 in one row. The same forecast now misses.
+Neither version has matched controls for this example.
+
+In [#1187](https://github.com/DenisSergeevitch/whales2human/pull/1187),
+@aumkara found all [three short intervals after W01 hits](../../experiments/ending-interval-audit.md#disjoint-transitions-and-short-intervals)
+inside longer rows. The other two share one incomplete row. Compare
+[both stretches](../../experiments/w01-overlap.md#where-a-marked-ending-falls-inside-a-longer-row)
+against continuous sound before deciding where to cut.
+
+@siriusfreak's [#78](https://github.com/DenisSergeevitch/whales2human/pull/78)
+was still open on 2026-12-22. In each of its 51 matched forecasts,
+all click times in the target call agree with the original within
+1 ms. In 48, every comparison call agrees too. Counting both tables
+together would count most of the same evidence twice.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
