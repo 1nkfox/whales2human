@@ -1065,3 +1065,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#886](https://github.com/DenisSergeevitch/whales2human/pull/886). No discovery changed. [T-886](theories/current/sixth-code.md) conditions on six marks, tests only catalogue labels and has too few Dominica cases for a transfer decision. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open.*
 
+*Reviewed 2026-12-21 in [#887](https://github.com/DenisSergeevitch/whales2human/pull/887). No discovery changed. [Crossing the prior median](theories/current/fourth-cross.md) worsened both May forecasts, with only one positive case per date. The [order check](theories/current/fourth-cross.md#what-if-the-intervening-call-keeps-its-pace) could change the cue for just two earlier positive cases. Transfer remains open. The alternate views add only one event date. The cue improved on ordinary wearer openings on earlier dates only. May remains sparse. Third position had the wrong sign. Too few mixed endings to settle either forecast.*
+

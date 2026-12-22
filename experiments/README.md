@@ -18994,3 +18994,109 @@ n, events, assignment, original, selected and history loss. Expect
 16 selections of 1243 and one of 3241 on S03. The worst lines
 include the excess, date, file line, event and three losses.
 
+## Crossing the previous median
+
+[T-887 plan](fourth-cross-plan.md) · [Report](../theories/current/fourth-cross.md)
+· [S19A](../SOURCES.md#s19a-retagged-deployment) · [S04](../SOURCES.md#s04-may-recordings)
+
+A is the [retagged CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv).
+Place the 27 [May sheets](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+under D/S04 with the names in [inputs.sha256](inputs.sha256).
+Use Python 3.10+ with NumPy and xlrd. Tested with Python 3.14.6,
+NumPy 2.5.5 and xlrd 2.0.2. Both scripts verify hashes.
+
+```sh
+python3 -IB experiments/fourth_cross.py "$A" "$D" --details "$D/cross.tsv"
+python3 -IB experiments/fourth_cross_check.py "$A" "$D" "$D/cross.tsv"
+```
+
+Use a new file outside the checkout. It records row locators, flags,
+losses and the added slope. Expect earlier strong Brier .078300
+vs .072879 with the cue. May gives .081241 vs .085850 and .010325
+vs .016444 with one target event each. The second implementation
+checks 72 original, 105 strong and 78 disjoint comparisons. No
+manual assignment, audio or external fitted model is required.
+
+## Middle gap held fixed
+
+[T-887 follow-up plan](fourth-cross-order-plan.md) ·
+[Report](../theories/current/fourth-cross.md#what-if-the-intervening-call-keeps-its-pace).
+
+Use the same A, D, packages and pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [S04](../SOURCES.md#s04-may-recordings) files as in the original
+T-887 check. Pick a new path outside the checkout.
+
+```sh
+python3 -IB experiments/fourth_cross_order.py "$A" "$D" --details "$D/order.tsv"
+python3 -IB experiments/fourth_cross_order_check.py "$A" "$D" "$D/order.tsv"
+```
+
+The local TSV records case locators and losses, then the 11 held-out
+date scores per assignment, with dates in calendar order. A zero bit
+uses the third gap and one uses the first. Expect 120 of 2,048 orders
+at least as good as the original, 72 after disjoint selection. The
+second implementation checks 105 and 78 cases and 22,528 held-out
+scores per analysis via a QR projection of the penalized baseline.
+
+## Alternate tags on known days
+
+[Plan](fourth-cross-alternate-plan.md) · [Results](../theories/current/fourth-cross.md#alternate-tags-on-known-days)
+
+Reuse A, D, NumPy and xlrd from the original T-887 replay. Both readers
+still verify the S04 inputs. Only S19A contributes cases.
+
+```sh
+python3 -IB experiments/fourth_cross_alternate.py "$A" "$D"
+```
+
+Two readers check alternate triple keys. A second fit checks the clipped
+predictions. Expect 18, 16 and 6 cases for all, multiple and no-copy.
+Case rows give date, recording, P/A/B row numbers, cue, outcome,
+switchability and losses from history, augmented model, training
+prevalence and substitution. Singleton dates have no substitute.
+Gain rows give the average reduction, 95% date interval and omission range.
+
+## Ordinary wearer openings
+
+[Plan](fourth-cross-audit-plan.md) · [Results](../theories/current/fourth-cross.md#ordinary-wearer-openings)
+
+Use A, D, NumPy and xlrd from T-887 above.
+
+```sh
+python3 -IB experiments/fourth_library.py "$A" "$D"
+```
+
+Expect 817 library calls and 72 earlier test rows. The four losses
+on each date are library alone, previous cue model, history plus
+library, then all three. Miss lines locate the greatest increase
+from adding A on each date. The two summary gain rows give wins,
+mean, 95% date interval and omission range versus the library and
+versus the model withholding the cue. Two readers reconstruct the
+library. Scalar distances check each selected row, and a separate
+penalized least-squares fit checks the ridge predictions.
+
+## Holding the opening fixed
+
+[Plan](fourth-cross-tail-plan.md) · [Results](../theories/current/fourth-cross.md#holding-the-opening-fixed)
+
+Use A, D, NumPy and xlrd as for [ordinary wearer openings](#ordinary-wearer-openings).
+
+```sh
+python3 -IB experiments/fourth_tail.py "$A" "$D"
+```
+
+The day rows show cases, events, changeable flags, events among
+those flags, four losses and the standardized position coefficient.
+Losses use history plus library alone, then with the original flag,
+with the ending fraction, and with the fraction and position term.
+Each switch row gives the recording, P, A and B lines, outcome,
+flag, fraction and losses. A miss marks the largest loss increase
+over fraction alone on that date, including ties. Gain rows report
+wins, mean gain, 95% date interval and the two omission limits.
+
+Expect three changeable median flags and six changeable maximum
+flags among 72 earlier cases. A separate decimal reader checks the
+sample, rotates each ending and compares every binary flag and
+fraction. Augmented least squares in original units verifies every
+held-out prediction and final standardized coefficient to 1e−10.
+
