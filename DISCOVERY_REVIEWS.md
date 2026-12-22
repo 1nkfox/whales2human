@@ -1543,3 +1543,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*
 
+*Reviewed 2026-12-21 in [#1012](https://github.com/DenisSergeevitch/whales2human/pull/1012). No discovery changed. [T-1012](theories/failed/gulf-dive-order.md) ranked the hours first on one reused tag but missed the required error margin. It supplies no independent listener clock.*
+

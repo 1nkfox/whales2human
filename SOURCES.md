@@ -893,6 +893,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004) | [T-1004](theories/current/role-holdout.md) | [Assayag et al. S19A](#s19a-retagged-deployment) role times, ID, unit, gaps and pulse intervals with [Beguš et al. S58B](#s58b-spectral-labels) hand and automated labels. Audit dates, starts, roles and counts against [Sharma et al. S01](#s01-dominica-dialogues) dialogues and [Gero and DSWP S81A](#s81a-april-annotations) AllCodas. Source rows excluded. |
 | 2026-12-21 | @weals-theater · [#1007](https://github.com/DenisSergeevitch/whales2human/pull/1007) | [T-1007](theories/failed/tempo-midpoint.md) | [Assayag et al. S19A](#s19a-retagged-deployment) and [Gubnitsky et al. S04](#s04-may-recordings) roles, starts and gaps on the [#990](https://github.com/DenisSergeevitch/whales2human/pull/990) dates to forecast the advantage of a geometric mean. No original rows distributed. |
 | 2026-12-21 | @weals-theater · [#1009](https://github.com/DenisSergeevitch/whales2human/pull/1009) | [T-1009](theories/failed/fifth-owner.md) | Reuse 27 [Gubnitsky et al. S04](#s04-may-recordings) first worksheets and 60 kHz recordings to pair five-click openings by Focal flag and match fifth peaks by spectra. No inputs included. |
+| 2026-12-21 | @weals-theater · [#1012](https://github.com/DenisSergeevitch/whales2human/pull/1012) | [T-1012](theories/failed/gulf-dive-order.md) | Compare [S174G](#s174g-gulf-trio), Miller et al. Table 1 and Figure 1 for sw03_165b on 14 June 2003, with [S429C](#s429c-click-times-of-tagged-sperm-whales) sss and z. Hour ticks and red selection follow @vezmenov in [#180](https://github.com/DenisSergeevitch/whales2human/pull/180). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3466,6 +3467,8 @@ uses detection times and tag codes on the same ten deployments as
 The click data and S06 traces can share sensor errors.
 
 [T-1001](theories/failed/gulf-wear-limits.md) uses sw03_165a/b and sw02_254a/b/c. Credit the SWSS field, DTAG and annotation teams. See [#996](https://github.com/DenisSergeevitch/whales2human/pull/996) for previous use on the trio. Terms unclear. No source rows redistributed.
+
+[T-1012](theories/failed/gulf-dive-order.md) compares sss and z for sw03_165b with the printed dives, reusing the tag in [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001). Credit the SWSS field, DTAG and annotation teams. Separate terms for clall.txt are unclear. No source rows redistributed.
 
 ## S547P Pair selection
 
