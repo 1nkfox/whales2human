@@ -52,3 +52,19 @@ near  all minutes              +0.386, shuffles as high 0 of 300
 near  away from shared clicks  +0.302, shuffles as high 1 of 300
 far   all minutes              -0.062, shuffles as high 258 of 300
 far   away from shared clicks  -0.085, shuffles as high 270 of 300
+
+$ pairs.py clall.txt
+  sw15_078a/b  clicks on both lists     0, all minutes -0.37, away from them -0.37
+  sw15_078b/c  clicks on both lists     6, all minutes -0.36, away from them -0.37
+  sw02_254a/b  clicks on both lists    20, all minutes +0.45, away from them +0.45
+  sw15_078a/c  clicks on both lists    25, all minutes +0.47, away from them   too few minutes
+  sw21_215a/b  clicks on both lists    29, all minutes +0.27, away from them +0.34
+  sw02_254b/c  clicks on both lists    41, all minutes +0.74, away from them +0.73
+  sw15_078c/d  clicks on both lists    42, all minutes +0.25, away from them +0.15
+  sw02_254a/c  clicks on both lists    85, all minutes +0.63, away from them +0.59
+  sw18_140a/b  clicks on both lists   393, all minutes +0.29, away from them -0.01
+  sw15_090a/b  clicks on both lists   493, all minutes +0.79, away from them +0.72
+  sw14_119a/b  clicks on both lists   519, all minutes +0.14, away from them +0.10
+  sw15_061b/c  clicks on both lists   537, all minutes +0.64, away from them +0.51
+  sw15_091a/b  clicks on both lists   602, all minutes +0.34, away from them +0.09
+  sw19_241a/b  clicks on both lists  3036, all minutes +0.41, away from them +0.48
