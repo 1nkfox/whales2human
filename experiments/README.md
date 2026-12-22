@@ -42,6 +42,77 @@ train matches, and independent endpoint contrasts with envelope peaks
 at +1191 and −18275 ms. Expect recovery of 8/9 and 13/13 annotated
 sequences, falling to 0/9 and 1/13 when shifted.
 
+## Opening mismatch and count change
+
+[T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues) and [S06 v2](../SOURCES.md#s06-depth-and-posture).
+Use Python 3.14 with NumPy 2.5.5 and SciPy 1.18.1 in a virtual environment.
+These Bash commands obtain the original dialogue file and the first
+seven 10 Hz sensor files in [motion.tsv](lead-runs/motion.tsv) outside
+the checkout. Both programs verify [the hashes](inputs.sha256).
+
+```bash
+set -e
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+head -n 7 experiments/lead-runs/motion.tsv | tr -d '\r' | while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/count-surprise/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+python3 -I experiments/count-surprise/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect 16 changes in 116 returns and equal-date Brier gain .001155
+(.080822 to .079667), below .005. No manual matching. Each case lists
+the date or tag, B/A/return CSV lines (header 1), change indicator and
+forecast probabilities. The last two columns in both runs are separate
+gaps and plus mismatch. Primary loss columns start with always repeat,
+training prevalence and context alone. The check also runs the post hoc
+nonnegative fits (zero slope in every fold).
+
+### Count repetition on later recordings
+
+[Result](../theories/current/count-repeat-transfer.md) · [Plan](count-surprise/transfer-plan.md).
+Keep D, S01 and the seven training files from the commands above.
+Use [S06](../SOURCES.md#s06-depth-and-posture), the pinned
+[S19A reannotation](../SOURCES.md#s19a-retagged-deployment) and
+[S04](../SOURCES.md#s04-may-recordings). The loops use existing
+[archive links](frame-qc/files.tsv) and [public Drive IDs](audio-caller-check-files.tsv).
+For a manual download keep the same names under D/S04 (30 worksheets,
+nine FLACs for the last command). No manual scoring or alignment.
+
+```bash
+set -e
+mkdir -p "$D/S04"
+python3 -m pip install xlrd==2.0.2 soundfile==0.14.0
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A.csv"
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw(15_(091a|091b|097a|100a|100b)|16_(103a|115b|133a|134a))prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+tr -d '\r' < experiments/audio-caller-check-files.tsv |
+while IFS=$'\t' read -r path id; do
+  if [[ $path == S04/*.xls || $path =~ ^S04/sw(140b_Coda_(11|12|13|25)|143a_Coda_(2|3|4|5|7))\.flac$ ]]; then
+    curl -fLsS --retry 2 "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$D/$path"
+  fi
+done
+csv="$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/count-surprise/transfer.py "$csv" "$D/S06" "$D/S19A.csv" "$D/S04"
+python3 -I experiments/count-surprise/transfer_check.py "$csv" "$D/S06" "$D/S19A.csv" "$D/S04"
+python3 -I experiments/count-surprise/transfer_audio.py "$csv" "$D/S06" "$D/S04"
+```
+
+The [transfer](count-surprise/transfer.py) and [independent check](count-surprise/transfer_check.py)
+print recording, B/A/return lines (header 1), repeat indicator and both
+probabilities. Expect 38/41 and 31/42 repeats with gains .002118 and
+.014950 respectively. The [audio check](count-surprise/transfer_audio.py)
+also recounts the 632/1944 placements and gives −.002640 on 20 returns
+with waveform support. Inputs are checked against [launch](inputs.sha256),
+[later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
+and [audio](may-audio.sha256) hashes.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
@@ -440,6 +511,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1421 · Speed of calls over decades](tempo-decades/README.md)
 
+[T-1730 · A neighbouring clan before and after](foreign-accent/README.md)
+
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1512 · When silence in a tag table means silence](covered/README.md)
@@ -521,6 +594,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
+
+[T-1729 · Channel changes and adult assignments](id-coloration.md)
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
@@ -13406,6 +13481,8 @@ python3 -I experiments/norway_pair_separation.py   --s148m "$D/Manuscript_mtab_e
 The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.7 (`S101T`), and Table 3.8 (`S164F`) directly from the local PDFs at runtime (zero coordinates embedded in code or history), asserts exact parity with merged [T-174](gulf_ascent.py) (`0.156799 -> 0.153353`) and [T-179](repeated_buzz.py) (`0.372745 -> 0.374465`), and asserts zero violations on both same-whale controls (`248a/b`, `250a/b`) under direct window-guaranteed triangle-inequality bounds. Expected key outputs: 2017 exposure max `SPLmax`/`SELmax` gaps `+48.3/+40.4` (`182 MPAS`), `+47.9/+47.2` (`182 CAS`), `+40.4/+41.3` (`182 HPAS`), `+42.1/+40.2` (`186 HPAS`), `+49.4/+53.1 dB` (`186 CAS`); `S299R` model-reconstructed mutual-nearest Baseline onset separations `5.32 / 15.92 / 22.79 km` (`n = 45`, `<= 5 s` `14.81 km`) on `182a/b` and `40.36 / 47.50 / 54.13 km` (`n = 76`, `<= 5 s` `47.60 km`) on `186a/b`, and non-BP `51.29-64.02 km` / `64.46-65.16 km`; 2019 direct `SL_hrange_min` window-guaranteed bounds `22.86/23.56 km` (`244a/245a`) and `5.28 km` (`255b/c`, nearest `5.55 km`); unique-whale cross-day surrogates `5/71 >= 0.80` (`q95 = +0.8155`, max `+0.8893`); T-174 LOO mean gains `+0.003446` (all 4), `+0.001824` (omit 244), `+0.000441` (omit 259), `+0.003920` (omit 241), `+0.005316` (omit 255); T-179 `C - F` gains `-0.001720` (all 4), `-0.003990` (omit 244), `+0.001358` (omit 259), `-0.002330` (omit 241), `-0.001920` (omit 255). Track-map checks (`S101T` Figs 2.1, 3.4, 3.5; `S164F` Figs 3.5, 3.7, 3.12, 3.14) are manual visual inspections of the published cruise reports.
 
 ## Shared course
+
+Replay the [station-day leverage audit](../discoveries/shared-course-leverage.md) from the repository root with `python -I experiments/adeon/heading_leverage.py`. It uses three checked-in CSVs and the standard library. Expect 2,830 pair-windows on 31 station-days, with all 334 opposite-side windows at BLE.
 
 [Shared course](../discoveries/shared-course.md) needs Python 3.11, numpy, scipy, numba, soundfile and matplotlib. Selecting, reading and tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take a minute.
 
@@ -35321,6 +35398,28 @@ cmp "$D/far-groups-codas.csv" experiments/far-groups-codas.csv
 
 [Protocol](tempo-sign-bridge-plan.md) · [Report, inputs, commands and complete expected scores](../theories/failed/tempo-sign-bridge.md#reproduction-and-credits) · [Scorer](tempo_sign_bridge.py) · [Independent check](tempo_sign_bridge_check.py). Exact #9 selection and a motion-free projection of #6 selection on S01, not a reconstruction of its S06-conditioned 114 cases. 54 vs 118 cases, 34 common triples. H1 scale-alone false; H2 composite selection sufficient under common raw-change model. All 24 additions lose to persistence. No new biological replication.
 
+## Shared descents after a chorus
+
+[T-474 · #1743](https://github.com/DenisSergeevitch/whales2human/pull/1743)
+· [Coverage](chorus-views-plan.md) · [Second tag](chorus-witness-plan.md)
+· [Review](chorus-review-plan.md) · [Long calls and wear](chorus-transfer-plan.md)
+· [Results](../theories/current/chorus-views.md)
+
+Set `S19A` to the [retagged CSV](../SOURCES.md#s19a-retagged-deployment),
+`D/S06` to the external directory of [v2 traces](../SOURCES.md#s06-depth-and-posture)
+and `WEAR` to [deployments.csv from #1632](https://github.com/DenisSergeevitch/whales2human/blob/bc9f08023039d4dfd22b32d861d4913583ce358c/experiments/behaviour-labels/deployments.csv).
+Use Python 3.11+ with NumPy and SciPy. Input hashes are checked.
+
+```sh
+python3 -I experiments/chorus_views.py "$S19A" "$D/S06"
+python3 -I experiments/chorus_views.py "$S19A" "$D/S06" --details --witness --review --wear "$WEAR"
+```
+
+Expect 265 and 1,963 lines. The 25 primary successes cover 19
+distinct tag/crossing pairs. Three descents count for both labels.
+`bound wear close long 192 14 14 13 4 0` means none of 192 choices
+passes both minima with long calls and full follow-up at closure.
+
 ## Chorus before a dive
 
 [Plan](chorus-dive-plan.md) · [analysis](chorus_dive.py) · [result](../theories/current/chorus-dive.md).
@@ -40680,6 +40779,8 @@ About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usu
 
 ## Who bends first
 
+[Shared clock bounds](who-bends-first/clock-bounds.md) replay the ten corrected pairs using the printed summary and independent interval checks. Run `python -I experiments/who-bends-first/clock_bounds.py` and `python -I experiments/who-bends-first/clock_bounds_check.py` from the repository root.
+
 [Result](../theories/current/who-bends-first.md) · [Plan](who-bends-first/plan.md) · [Expected output](who-bends-first/output.txt).
 Needs the 11 `prh10.mat` files named in [inputs.sha256](who-bends-first/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
 
@@ -41253,3 +41354,44 @@ P="$D/env/bin/python"; E=experiments/come-closer
 
 Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
 
+## Matched-rate test
+
+[A partner's call did not make the listener swim more](../theories/failed/partner-strokes.md) uses the inputs of the [positive control](#positive-control) and the [partner-stroke test](#partner-call-and-fluke-strokes). It imports `partner_fluke.py` and `positive_control.py` from this folder.
+
+```sh
+.venv/bin/python -I experiments/matched_rate.py "$D/S23/spermwhale_sonar_state_series.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expected output:
+
+- **Stage 1:** 13 exposures, D 15.22, p 0.0006; controls p 0.49; *PASS*; calibration 0.600 at n = 5 and 1.000 at n = 10.
+- **Stage 2:** 32 partner calls, X −0.669, p 0.70; third-whale 9 calls, X +2.087, p 0.004; *FAIL (design powered at this n in Stage 1)*.
+
+A second implementation written only from the [plan](matched-rate-plan.md) gave the same counts and verdicts. Its p values differ by under 0.02 because it uses a separate random stream.
+
+## Other-voice strokes
+
+```sh
+.venv/bin/python -I experiments/other_voice_strokes.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expect 12 tags and 154 other-voice cues: X −0.515, p 0.5715. The own-call decoy gives 154 cues, p 0.3766. Verdict *FAIL*. `--onset-exclusion` reruns the earlier onset-based reference exclusion as a sensitivity: 150 cues, p 0.5720. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
+
+## Disagreeing clocks
+
+[T02 result](../theories/current/divergent-clock.md) · [plan](divergent-clock-plan.md).
+Use the inputs and environment from [the other voice's own timing](#the-other-voices-own-timing).
+No manual steps.
+
+~~~sh
+"$P" -I experiments/divergent_clock.py "$D"
+~~~
+
+The synthetic line comes first: 7 Disagree cases for B with 7 observed vs 0.00.
+On Disagree, expect 2,462 development cases with 271 observed vs 189.405
+expected (ratio 1.431) and 236 later cases with 50 vs 46.311 (1.080).
+Each line gives pool, class, date or `all`, cases, observed delayed starts,
+the same-elapsed expectation and the ratio. The classes add back to
+3,350 and 396 matched cases. `early-overdue`, `early-ahead` and
+`disagree-not-overdue` were added after scoring. Expect 184 vs 147.614
+and 36 vs 33.910 on the last.
