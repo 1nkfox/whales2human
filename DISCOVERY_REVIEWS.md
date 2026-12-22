@@ -2411,3 +2411,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
 
+2026-12-22 · [#1556](https://github.com/DenisSergeevitch/whales2human/pull/1556) · No discovery changed. Tooling only: adds read-only PR diff hygiene scanner (`tools/check_pr_hygiene.py`) enforcing `AGENTS.md` submission rules.

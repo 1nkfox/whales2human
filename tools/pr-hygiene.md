@@ -1,6 +1,6 @@
 # Read-only PR diff hygiene scanner
 
-`@lebedevilya` with Antigravity · 2026-12-22
+T-1556 · [#1556](https://github.com/DenisSergeevitch/whales2human/pull/1556) · @lebedevilya with Antigravity · 2026-12-22
 
 ## Purpose
 
