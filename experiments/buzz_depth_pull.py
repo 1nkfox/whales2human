@@ -204,6 +204,24 @@ def challenge(g):
               "zero-rate openings", (a.rate == 0).sum(), "quality", a.fine.sum())
 
 
+def timing_check(g):
+    """Post hoc, 97f69b9f. Each residual visits each slot once over all offsets."""
+    for day, a in g.groupby("day"):
+        gains = []
+        for hour in a.hour.unique():
+            keep = a[a.hour != hour]
+            if keep.B.nunique() == 2:
+                gains.append(weights(keep) @ keep.gain)
+        print("check hours", day, len(gains), min(gains), max(gains))
+        for tag, b in a.groupby("B"):
+            total = 0.
+            for _, band in b.groupby("band"):
+                err = (band.y - band.context).to_numpy()[:, None]
+                steps = .5 * band.sign.to_numpy()[:, None] * band.u.to_numpy()
+                total += ((err - steps)**2).mean(axis=1).sum()
+            print("check offsets", tag, total / len(b))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", type=Path)
@@ -242,6 +260,7 @@ def main():
         if not shift:
             original = g.set_index("row")
             challenge(g)
+            timing_check(g)
             if args.details:
                 details(g)
         else:
