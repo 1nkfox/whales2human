@@ -1457,6 +1457,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #407](https://github.com/DenisSergeevitch/whales2human/pull/407). No discovery changed. The [role-stratified replay](theories/current/annotation-coverage.md#role-stratified-window-replay) found 1,035 complete S01 prefixes versus 227.992 under circular shifts in 128 shared windows; both local-role strata exceeded expectation, but reused annotations and pressure-selected windows cannot establish hearing, silence or response.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #269](https://github.com/DenisSergeevitch/whales2human/pull/269). No discovery changed and the progress bar is unchanged. [Does the reply follow the caller's tempo across coda types?](theories/current/tempo-following.md) is not established: corrected gain +0.01282 on 7/7 dates (frozen +0.00749 on 7/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#409](https://github.com/DenisSergeevitch/whales2human/pull/409). No discovery changed. [Quarter-cycle rounding](theories/failed/phase-forecast.md) worsened conditional forecasts and showed no clear advantage over randomly shifted grids. This does not test phase locking.*
 
 *Reviewed 2026-12-21 in [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450). No discovery changed. The [two-gap phase rule](theories/failed/repay-phase.md) missed on every scoring date in Martinique. No progress check passed.*
