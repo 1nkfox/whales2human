@@ -1,8 +1,8 @@
 """Are rare Pacific coda types common types with one click missed or added? See rare-types-plan.md.
 
   python -s -E rare_types.py pacific_coda_data.csv --count
-  python -s -E rare_types.py pacific_coda_data.csv --control [processes]   planted worlds only, no real fit is printed
-  python -s -E rare_types.py pacific_coda_data.csv --score [processes]
+  python -s -E rare_types.py pacific_coda_data.csv --control [processes] [date|clan]   planted worlds only, no real fit is printed
+  python -s -E rare_types.py pacific_coda_data.csv --score [processes] [date|clan]   a rare coda is compared with codas of its date (default) or of its clan
 
 Needs NumPy and SciPy. merge(), extra_inner(), the 10% tolerance and the 5% limit come unchanged from missed_click_slope.py (T-1554).
 """
@@ -18,7 +18,7 @@ from scipy.spatial import cKDTree
 from missed_click_slope import LIMIT, SHA, TOLERANCE, extra_inner, merge
 
 RARE = .05
-WORLDS, PLANTED = 2000, 300
+WORLDS, FEW, PLANTED = 2000, 400, 100  # FEW for the common types run as a control
 SHARES = np.round(np.arange(0, 1.01, .1), 1)
 LOW, HIGH = np.log(1 - TOLERANCE), np.log(1 + TOLERANCE)
 SHIFT, RADIUS = (LOW + HIGH) / 2, (HIGH - LOW) / 2  # |b/a - 1| <= 10% as a box in ln(b/a)
@@ -41,11 +41,12 @@ def load(path):
 
 
 class Table:
-    def __init__(self, rows):
+    def __init__(self, rows, within="date"):
         self.rows = rows
         self.dates = {d: i for i, d in enumerate(sorted({r[1] for r in rows}))}
         self.date = np.array([self.dates[r[1]] for r in rows])
         self.clan = np.array([r[0] for r in rows])
+        self.key = self.date if within == "date" else np.unique(self.clan, return_inverse=True)[1]
         self.count = np.array([len(r[3]) + 1 for r in rows])
         self.type = np.array([r[2] or "" for r in rows])
         size = collections.Counter(self.count.tolist())
@@ -58,9 +59,9 @@ class Table:
         self.trees = {}
 
     def tree(self, t, click=None):
-        """All codas of a type, with click number `click` (from 0) taken out, date as first coordinate."""
+        """All codas of a type, with click number `click` (from 0) taken out, date or clan as first coordinate."""
         if (t, click) not in self.trees:
-            self.trees[t, click] = cKDTree(place(self.date[self.index[t]], drop(self.gaps[t], click)))
+            self.trees[t, click] = cKDTree(place(self.key[self.index[t]], drop(self.gaps[t], click)))
         return self.trees[t, click]
 
 
@@ -75,13 +76,13 @@ def drop(g, click):
     return np.array([merge(x, click - 1) for x in g])
 
 
-def place(date, g, shift=0):
-    return np.c_[date * float(APART), np.log(g) + shift]
+def place(key, g, shift=0):
+    return np.c_[key * float(APART), np.log(g) + shift]
 
 
-def search(tab, target, date, g, source=None, kinds=("missed", "added")):
+def search(tab, target, key, g, source=None, kinds=("missed", "added")):
     """{(kind, parent, click): which codas g equal, within 10% on every gap, a coda of the common type `parent` of their own
-    date with that click missed (or the reverse: equal it once their own click is left out)}. `source` is the row a planted
+    date or clan with that click missed (or the reverse: equal it once their own click is left out)}. `source` is the row a planted
     coda was made from: it no longer stands in the table, so it cannot be its own match."""
     n, out = g.shape[1] + 1, {}
     for kind in kinds:
@@ -91,9 +92,9 @@ def search(tab, target, date, g, source=None, kinds=("missed", "added")):
                 continue
             for click in range(max(n, m)):
                 if kind == "missed":
-                    tree, q = tab.tree(p, click), place(date, g, SHIFT)
+                    tree, q = tab.tree(p, click), place(key, g, SHIFT)
                 else:
-                    tree, q = tab.tree(p), place(date, drop(g, click), -SHIFT)
+                    tree, q = tab.tree(p), place(key, drop(g, click), -SHIFT)
                 r = RADIUS + 1e-9
                 if source is None:
                     out[kind, p, click] = np.isfinite(tree.query(q, p=np.inf, distance_upper_bound=r)[0])
@@ -139,11 +140,11 @@ def independent(tab, t, rng):
 
 def planted(tab, t, share, kind, rng):
     """An independent world in which a share of the codas are real codas of one common parent of the same date with one click
-    missed (or added). Parents weigh by how often they are found on the type's dates. Returns gaps, sources, the pick, the true share."""
+    missed (or added). Parents weigh by their number of codas on the type's dates. Returns gaps, sources, the pick, the true share."""
     g, date, n = independent(tab, t, rng), tab.date[tab.index[t]], tab.n[t]
     m = n + 1 if kind == "missed" else n - 1
     pools = {p: {d: tab.index[p][tab.date[tab.index[p]] == d] for d in set(date.tolist())} for p in tab.common if tab.n[p] == m}
-    weight = np.array([sum(len(pools[p][d]) > 0 for d in date) for p in pools], float)
+    weight = np.array([sum(len(pools[p][d]) for d in pools[p]) for p in pools], float)
     source = np.full(len(g), -1)
     if not weight.sum():
         return g, source, None, 0
@@ -170,18 +171,18 @@ def planted(tab, t, share, kind, rng):
 TAB = None
 
 
-def begin(path):
+def begin(path, within="date"):
     global TAB
-    TAB = Table(load(path))
+    TAB = Table(load(path), within)
 
 
 def worlds(job):
     """Chance worlds of one type: [(best missed, any missed, best added, any added)]"""
     t, seed, number = job
     rng = np.random.default_rng([20261222, seed, TAB.n[t], int(t)])
-    date, out = TAB.date[TAB.index[t]], []
+    key, out = TAB.key[TAB.index[t]], []
     for _ in range(number):
-        s = summary(search(TAB, t, date, independent(TAB, t, rng)))
+        s = summary(search(TAB, t, key, independent(TAB, t, rng)))
         out.append([v for k in ("missed", "added") for v in ((s[k][0], s[k][2]) if k in s else (0, 0))])
     return t, np.array(out)
 
@@ -190,20 +191,20 @@ def plants(job):
     """Planted worlds of one type: rows (share asked, true share, best, any, right parent and click found)"""
     t, kind, number = job
     rng = np.random.default_rng([7, len(kind), int(t)])
-    date, out = TAB.date[TAB.index[t]], []
+    key, out = TAB.key[TAB.index[t]], []
     for share in SHARES:
         for _ in range(number):
             g, source, pick, true = planted(TAB, t, share, kind, rng)
-            best, found, any_ = summary(search(TAB, t, date, g, source, (kind,)))[kind]
+            best, found, any_ = summary(search(TAB, t, key, g, source, (kind,)))[kind]
             out.append((share, true, best, any_, found == pick))
     return t, kind, np.array(out, float)
 
 
-def run(path, types, processes, plant):
+def run(path, within, types, processes, plant):
     chance, made = collections.defaultdict(list), {}
-    with concurrent.futures.ProcessPoolExecutor(processes, initializer=begin, initargs=(path,)) as pool:
-        a = pool.map(worlds, [(t, s, WORLDS // 10) for t in types for s in range(10)])
-        b = pool.map(plants, [(t, k, PLANTED // 10) for t in plant for k in ("missed", "added")])
+    with concurrent.futures.ProcessPoolExecutor(processes, initializer=begin, initargs=(path, within)) as pool:
+        a = pool.map(worlds, [(t, s, (WORLDS if t in plant else FEW) // 10) for t in types for s in range(10)])
+        b = pool.map(plants, [(t, k, PLANTED) for t in plant for k in ("missed", "added")])
         for t, v in a:
             chance[t].append(v)
         for t, k, v in b:
@@ -243,6 +244,7 @@ def budget(tab, rng):
 
 def far_parent(tab, t):
     """Best (kind, parent, click) with codas of other dates only."""
+    tab = Table(tab.rows, "date")
     g, date, n, best = tab.gaps[t], tab.date[tab.index[t]], tab.n[t], {}
     for kind, m in (("missed", n + 1), ("added", n - 1)):
         for p in tab.common:
@@ -327,7 +329,8 @@ def name(click, n, kind):
 def main():
     path, mode = sys.argv[1:3]
     processes = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-    begin(path)
+    within = sys.argv[4] if len(sys.argv) > 4 else "date"
+    begin(path, within)
     tab, rng = TAB, np.random.default_rng(20261222)
     if mode == "--count":
         print(f"{len(tab.rare)} rare types of 4 to 9 clicks, {sum(len(tab.index[t]) for t in tab.rare)} of {((tab.count >= 4) & (tab.count <= 9)).sum()} codas; "
@@ -338,7 +341,7 @@ def main():
         return
     targets = [t for t in tab.common if 4 <= tab.n[t] <= 9]
     types = tab.rare + (targets if mode == "--score" else [])
-    chance, made = run(path, types, processes, tab.rare)
+    chance, made = run(path, within, types, processes, tab.rare)
     bar = {(t, k): np.quantile(chance[t][:, 0 if k == "missed" else 2], .95) for t in types for k in ("missed", "added")}
     print(f"planted worlds, share of the {len(tab.rare)} rare types' worlds above their own 95% chance line, and with the right parent and click")
     for kind in ("missed", "added"):
@@ -359,12 +362,11 @@ def main():
         return
     seen, p = {}, {}
     for t in types:
-        seen[t] = summary(search(tab, t, tab.date[tab.index[t]], tab.gaps[t]))
+        seen[t] = summary(search(tab, t, tab.key[tab.index[t]], tab.gaps[t]))
         for i, k in ((0, "missed"), (2, "added")):
             if k in seen[t]:
-                p[t, k] = (1 + (chance[t][:, i] >= seen[t][k][0] - 1e-12).sum()) / (WORLDS + 1)
+                p[t, k] = (1 + (chance[t][:, i] >= seen[t][k][0] - 1e-12).sum()) / (len(chance[t]) + 1)
     adjusted = holm({k: v for k, v in p.items() if k[0] in tab.rare})
-    control = holm({k: v for k, v in p.items() if k[0] in targets})
     total = collections.Counter()
     for kind in ("missed", "added"):
         print(f"\n{kind}: type, codas, parent, click | matched by best (chance 50%, 95%) p adjusted | matched by any | share explained [95%] | wrong rate needed in the parent | reading")
@@ -386,11 +388,22 @@ def main():
                   f"{mid:.2f} [{lo:.1f}, {hi:.1f}] | {rate:.1%} of {len(tab.index[parent])}, {best * n / max(on, 1):.1%} of {on} on its dates | {verdict}")
         rows = sum(len(tab.index[t]) for t in tab.rare)
         print(f"  all {rows}: matched by any {total[kind, 'any'] / rows:.1%}, explained {total[kind, 'mid'] / rows:.1%} [{total[kind, 'low'] / rows:.1%}, {total[kind, 'high'] / rows:.1%}]")
+        size = {t: len(tab.index[t]) for t in tab.rare}
+        curve = []
+        for s in SHARES:
+            w = [made[t, kind][made[t, kind][:, 0] == s] for t in tab.rare]
+            true, match = (sum(size[t] * v[:, c] for t, v in zip(tab.rare, w)) / rows for c in (1, 3))
+            curve.append((true.mean(), *np.quantile(match, (.025, .5, .975))))
+        curve = np.array(curve)
+        got = total[kind, "any"] / rows
+        ends = [np.interp(got, np.maximum.accumulate(curve[:, c]), curve[:, 0]) for c in (3, 2, 1)]
+        print(f"  all types together, planted worlds: no errors {curve[0, 2]:.1%} matched [{curve[0, 1]:.1%}, {curve[0, 3]:.1%}], "
+              f"errors in {curve[-1, 0]:.0%} of rows {curve[-1, 2]:.1%} [{curve[-1, 1]:.1%}, {curve[-1, 3]:.1%}]; seen {got:.1%} "
+              f"-> errors in {ends[1]:.0%} of rows [{ends[0]:.0%}, {ends[2]:.0%}]")
         for v in ("can be errors", "fits, too many", "no better than chance"):
             print(f"    {v}: {total[kind, v, 'types']} types, {total[kind, v]} rows")
         c = [t for t in targets if (t, kind) in p]
-        print(f"  common types run through the same search: {sum(control[t, kind] <= .05 for t in c)} of {len(c)} pass at adjusted p .05 "
-              f"(p below .05 unadjusted: {sum(p[t, kind] <= .05 for t in c)}; rare {sum(p[t, kind] <= .05 for t in tab.rare)} of {len(tab.rare)}); "
+        print(f"  common types run through the same search: unadjusted p at most .05 in {sum(p[t, kind] <= .05 for t in c)} of {len(c)}, rare {sum(p[t, kind] <= .05 for t in tab.rare)} of {len(tab.rare)}; "
               f"mean matched by best {np.mean([seen[t][kind][0] for t in c]):.2f}, rare {np.mean([seen[t][kind][0] for t in tab.rare]):.2f}")
         ends = [seen[t][kind][1][1] in (0, tab.n[t] if kind == "missed" else tab.n[t] - 1) for t in tab.rare]
         print(f"  best click is the first or last: {sum(ends)} of {len(ends)}; by position {collections.Counter('first' if seen[t][kind][1][1] == 0 else 'last' if e else 'inner' for t, e in zip(tab.rare, ends))}, "

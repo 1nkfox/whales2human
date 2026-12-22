@@ -22,11 +22,18 @@ This is about the table, not about meaning or listeners.
 - **Common type:** at least 5% of the codas of its click count (59 types, 3 to 10 clicks). **Rare type:** under 5%, 4 to 9 clicks.
 - **Match.** A rare coda matches if every gap is within 10% of a coda of one common type *on the same date* with one click left out (missed), or if leaving out one of its own clicks makes it equal such a coda (added). Tolerance and merging are T-1554's. The best parent and click is the pair matching the largest share of the type.
 - **Independent worlds** (2,000 per type). The type is moved to a random rhythm in the cloud of the other types of its count. Its codas keep date, duration and scatter. The same search runs, best parent and click included.
-- **Planted worlds** (300 per share, 0 to 100% in steps of 10). That share of the codas is replaced by real codas of one common parent of the same date with one click missed or added. The source coda leaves the table. They give the chance of finding the effect, the right parent, and the share explained with 95% limits.
-- **Real control.** Common types go through the same search as if they were rare.
+- **Planted worlds** (100 per share, 0 to 100% in steps of 10). That share of the codas is replaced by real codas of one common parent (weighted by its codas on those dates) with one click missed or added. The source coda leaves the table. They give the chance of finding the effect, the right parent, and the share explained with 95% limits.
+- **All types together.** The share of all rare rows matched is read against the same planted worlds.
+- **Real control.** Common types go through the same search as if they were rare (400 worlds).
 - **Rate.** Wrong counts reach at most 5% of codas on Dominica tags (T-1554). A parent must not need more. The number of rare rows that 5% wrong counts can make in the whole table is computed directly. No rate is known for the Pacific.
 - **Same recordings.** The parent is chosen on *other* dates, then ranked among the common types of its count by how often it stands on the rare type's dates, against its share in the clan. The same within 5 places in a date's list.
 - **Not possible.** The table has no loudness, no caller and no time of day. The list number follows recording order only as far as we can guess (neighbours share a type in 33% of cases, 19% if shuffled). So "same minutes" is only "near in the list", and distant or faint callers cannot be tested.
+
+## What planted worlds showed (before any real fit)
+
+First version: 5% false finds or fewer, but real errors at the largest share that dates allow (about half of the rows, as many rare codas have no such parent on their date) were found in only 52% (missed) and 56% (added) of worlds. Comparing with the whole clan in place of the date was no better (46% and 41%), so the date stays. The planted parent now weighs by its codas, and the reading of all types together was added. **So most single types cannot be cleared by this search.** The count that errors can make at a given rate does not depend on it.
+
+That count is known already: a missed inner click lands nearest to a rare type in 33.8% of cases, an added inner click in 28.2%, end clicks in 15 to 19%.
 
 ## Reading, fixed now
 
