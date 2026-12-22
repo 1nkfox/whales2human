@@ -39,6 +39,7 @@ An interval grew with depth because we had measured a surface echo. Each is desc
 
 - VAC, HAT and JAX failed the entry rule. CHB entered with 12 pairs, and its vertical is doubtful. Without CHB nothing changes: 1,656 pairs, chi² 5.3 on 10, r = +0.002, pauses 417 against 417.8.
 - Without the 15 files already scored in [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh, and without CHB: largest bin -0.24%, 2.6 sd for a fixed delay, r = +0.004, pauses 399 against 397.4, approach 4.5 m less than by chance.
+- [T-1152](../current/adeon-onsets.md) by @weals-theater asked a related question on clips from the same recorders: does a speed-up on one track precede one on another? It had 2 usable cases of the 40 it needed.
   That study was the first recipient test on these landers. It found no bend in a whale's direction after a neighbour sped up or paused, and agrees with this one.
 - We removed the days on which old and new landers recorded side by side, after scoring the first test site with them. That earlier score, 220,434 forecasts, was: chi² 7.9 on 10, r = -0.001, pauses 885 against 882.2, approach 2 m less than by chance.
 - Three whales with tags in Norway gave the same answer for feeding buzzes ([T-95](shared-foraging.md)).
