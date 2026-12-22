@@ -1010,3 +1010,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-21 · @weals-theater · [#828](https://github.com/DenisSergeevitch/whales2human/pull/828). No discovery changed. [Reference coverage](theories/current/type-budget.md) compares sampling of archived labels without testing a new acoustic or listener forecast.
 
+*Reviewed 2026-12-21 in [#829](https://github.com/DenisSergeevitch/whales2human/pull/829). No discovery changed. [Two transients after a pause](theories/failed/pulse-reset.md) raised log loss on both reused dates. A delayed copy can also activate the detector, and the source remains unknown.*
+

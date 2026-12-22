@@ -18493,3 +18493,28 @@ Read the per-unit dates, donors, target counts, four coverage probabilities
 and expected distinct types for the split and latest. Expect primary gain
 0.06280038. The separate sequential-draw check prints verified 66, 56, 60.
 
+## Two transients after a pause
+
+[T02 · #829](../theories/failed/pulse-reset.md) · [plan](pulse-reset-plan.md)
+· [script](pulse_reset.py). Obtain the 27 launch worksheet and FLAC pairs
+from [S04](../SOURCES.md#s04-may-recordings), keeping names under DATA/S04.
+The script checks all S04 hashes in [inputs](inputs.sha256) and
+[May audio](may-audio.sha256). No manual alignment. Tested on Python 3.14.6.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.13.1 xlrd==2.0.2
+.venv/bin/python -I experiments/pulse_reset.py DATA --audit > scores.txt
+grep -v '^row ' scores.txt
+```
+
+Expect 2,125 forward clocks, 69 starts, 275 R flags, 9 hits, gain
+−1.464911 nats per 1,000. Reverse 2,648 / 107 / 115 / 10, gain −0.320992.
+Audit adds a synthetic delayed-copy check and truncates the waveform at
+the first and every 60th eligible clock in each clip to check prefix equality.
+Rows list direction, clip, clock ms, first target worksheet line (0 if none),
+outcome, D, R, Z, 20 ms guard, annotated other-role opening, clear, bracket,
+thinned, first and second R times in ms (−1 if absent), probabilities B
+and B+R, and gain in nats. Use `awk '$1=="row" && $6!=$8' scores.txt`
+to inspect all disagreements between R and the target.
+
