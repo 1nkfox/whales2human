@@ -97,3 +97,17 @@ any one evaluated ID or date (fixed predictions). Require retained gain
 without 5151 on at least two IDs. Missing support is inconclusive.
 Show deletion range and individual failures. Depth is primary for 1 and
 3. Secondary settings cannot rescue a failed primary. No discovery change.
+
+## Dated challenge after primary scores
+
+2026-12-22. Having seen the dense-cell reversal for autonomy and lower
+pooled than individual error on 209 returns, diagnose two confounds.
+For each primary depth cell comparison (1 and 3), draw one interval
+uniformly within the target and one within a uniformly chosen eligible
+reference cell. Average absolute errors exactly over all draws before
+the same ID-date weighting. Each comparator now gets one example.
+For 2 compare pooled pull to the identical fitted rule pulling to a
+constant (training date-balanced mean of wearer target log periods),
+to the pooled rotated cue and to an intercept plus x (weighted least
+squares with each training date given unit mass). Use identical 209
+targets. These checks cannot promote a failed gate.
