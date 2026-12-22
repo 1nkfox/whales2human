@@ -24753,6 +24753,28 @@ python3 -IB experiments/coda_824_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
 
 Expect S02 main H1 n 2966 dates 143 and means 0.117434 0.138037 0.131318 0.144172 0.222094. Add --dates to the first command for date scores and omitted years. Compare H1–H4 in order within each archive for main, strict, noscreen and 5ms. The second command prints the corresponding 48 summaries in that order.
 
+## Coda 1130
+
+[Gap length and within-day spread](../theories/current/coda-1130.md) · [Plan](https://github.com/weals-theater/whales2human/blob/cd1ed631d557cd9912bebf2b0e80cd6580fd86e4/experiments/motor-variance-plan.md)
+
+Python 3.11+ standard library. Use [S01](../SOURCES.md#s01-dominica-dialogues), DominicaCodas.csv at 7228c8e.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1130.py "$DOMINICA"
+python3 -IB experiments/coda_1130_check.py "$DOMINICA"
+```
+
+Compare the ten lines containing means. They show training
+code counts, cells, dates, codes and units, then losses for
+proportional and constant spread and their gain. Expect
+2.9345942920, 3.1521556777 and .2175613857 first. The second
+set of five retains copies. The same total flags 1 and 2 mark
+the post-score controls using the constant or proportional
+variance budget respectively.
+
 ## Coda 1094
 
 [A two-thirds ratio between separated gaps](../theories/failed/coda-1094.md) · [Plan](https://github.com/weals-theater/whales2human/blob/c71e53e5deb2cc2f321663d9e24afb19a88de183/experiments/gap-fraction-plan.md)
@@ -24869,6 +24891,64 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
+
+## Return and reversal
+
+[Plan](onset-race-plan.md) · [Report](../theories/current/onset-race.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/onset_race.py "$D"
+```
+
+Expect 340 returns after the original exclusions and ties. Brier .028675 to .029107.
+The script reports both exposure groups and the gain after dropping
+each scored date at fixed predictions. The second run removes disputed
+wearer credits before rebuilding histories and outcomes as a post hoc
+review check. Expect 337 returns and Brier .029133 to .029547.
+The program checks event order and predictions by two routes.
+
+## Next buzz roll speed
+
+[T-699 report](../theories/current/buzz-roll.md) · [Original plan](buzz-roll-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Zaffina et al. S699R](../SOURCES.md#s699r-buzz-roll-speed) for released roll speeds, timing, click rates, counts, ramp durations, dive order and prior movement. Place data/manifest.csv, data/dswp/buzz_events.csv and data/ceti2024/buzz_features.csv in `$D/`.
+
+Keep paths relative to the [release root](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e). The log lists every test triple by unit, dive and central order, then the target, persistence, history, augmented and rotated forecasts in rad/s. The checker rebuilds the triples and independently verifies the two fitted models.
+
+```sh
+python3 -IB experiments/buzz-roll.py "$D" > "$D/buzz-roll.txt"
+python3 -IB experiments/buzz-roll_check.py "$D" "$D/buzz-roll.txt"
+```
+
+At the planned penalty of 10 both models overshot all 194 targets. MAE fell from 0.229747 to 0.229479 rad/s with the cue, versus 0.050956 for repetition.
+
+The primary solver adds 10 to the diagonal for the standardized slopes.
+The checker appends slope rows scaled by √10 and leaves the intercept free.
+Expect a cue coefficient of +0.010178, a gain of +0.000268 rad/s and a
+95% tag bootstrap interval of [−0.002279, +0.002502]. The log also lists
+the gain after omitting each test tag. The [Original penalty-1 run](https://github.com/weals-theater/whales2human/blob/c18b5caa4718f363691917e254dd43842ab79ff5/theories/current/buzz-roll.md)
+departed from the plan. Its gain was +0.000281 rad/s.
 
 ## Depth order in the Gulf
 

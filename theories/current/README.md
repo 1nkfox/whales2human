@@ -220,6 +220,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
 | [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
 | [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
+| [T-1130 · Gap length and within-day spread](coda-1130.md) | Use independently identified whales, separate stereo click times and repeated dates to separate timing error from within-form variation. |
 | [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
 | [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
 | [T-855 · Two Hellenic recordings](hellenic-files.md) | Obtain multiple equal-duration recordings per date with independently assigned callers. |
@@ -237,5 +238,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |
 | [T-1008 · Hidden time](hidden-time.md) | Three of five timing candidates beat all controls in mean error on all nine transfers. None clears every lower bound. Test natural omissions. |
 | [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
+| [T-699 · Next buzz roll speed](buzz-roll.md) | Compare roll extraction on synchronized calibration recordings before testing the same forecast on new tags. |
+| [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
