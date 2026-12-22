@@ -55,7 +55,7 @@ Before asking anyone outside, we had a second AI agent start from the raw files,
 - **It does not accept 090b as a detection by itself, and in 100b only a rate and no single beats.** These are the two tags on which our own second program fails. Read our counts with that in mind: 19 of the 28 held-out rests are on tags that every method accepts.
 - In 14 tags off the whale it finds no rhythm in some 870 windows of a minute.
 - **Odd for a heart:** each push rings for 1.5 to 2 s, which needs the suction cup or the blubber to swing. LAIUS slows down through a rest while FORK speeds up.
-- **What would settle it:** the sound of the same tags at full rate. Low heart sounds locked to the beats would prove it. Noise of water or tail locked to them would sink it. The public files hold no sound.
+- **What would settle it:** the sound of the same tags at full rate. Low heart sounds locked to the beats would prove it. Noise of water or tail locked to them would sink it. The public files of these tags hold no sound. We did look at open sound of another whale, sw143a of [S04](../../SOURCES.md#s04-may-recordings), six clips of 1 to 4 minutes that reach down to 5 Hz. The whale is awake and calling, and after its calls were cut out no steady rhythm was left: the clips repeat at 2, 3 or 4.5 s or not at all. That is no answer. The clips of the two other whales were left unread for a better plan.
 
 It is the same kind of AI as ours and not a human referee.
 
@@ -108,7 +108,7 @@ The sixth is SOURSOP, a ninth whale, with 15.1. A caution: this tag, 106b, is al
 
 ## What it means
 
-- A female or young sperm whale asleep at 7 to 19 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
+- A female or young sperm whale asleep at 7 to 19 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. That is what one would expect of its size. A line fitted to marine mammals that rest or glide under water, 105.1 M^−0.22 ([Williams and Davis 2021](https://doi.org/10.1016/j.cbpa.2020.110849)), gives 13.9 a minute at 10 t and 12.7 at 15 t. The line is loose (r² = .54), and the weights are our assumption. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
 - **It can be measured from tags that exist.** Old records of resting whales may hold more hearts. Faster sampling than 10 a second should show them better.
 - For this project: the movement of a resting whale is not silence. Small regular pushes of 1 mg are its own body. Tests that look for a reaction in the accelerometer must reckon with them.
 
