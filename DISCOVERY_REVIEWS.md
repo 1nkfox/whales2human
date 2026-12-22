@@ -948,3 +948,23 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#761](https://github.com/DenisSergeevitch/whales2human/pull/761). No discovery changed. [Recover a masked length class](theories/failed/date-transfer.md) failed its own T02 test. These day aggregates cannot identify a response by another animal or alter W03.*
 
+*Reviewed 2026-12-21 in [#762](https://github.com/DenisSergeevitch/whales2human/pull/762). No discovery changed. [T-762](theories/current/join-witness.md) checks the witnesses to selected starts without re-estimating a launch finding or demonstrating a response. No stage check changes.*
+
+*Reviewed 2026-12-21 in [#763](https://github.com/DenisSergeevitch/whales2human/pull/763). No discovery changed. [T-763](theories/current/paired-clocks.md) finds a conditional midpoint gain against independent periods. The shared pace rival and uncertain roles leave the mechanism open.*
+
+*Reviewed 2026-12-21 in [#764](https://github.com/DenisSergeevitch/whales2human/pull/764). No discovery changed. [T-764](theories/current/anonymous-rhythm.md) audits sampling and archive order, without independent evidence of a listener or a new timing rule.*
+
+*Reviewed 2026-12-21 in [#765](https://github.com/DenisSergeevitch/whales2human/pull/765). No discovery changed. [T-765](theories/current/idle-roles.md) concerns local role assignments on reused records. Their continuity cannot independently establish individual behavior.*
+
+*Reviewed 2026-12-21 in [#766](https://github.com/DenisSergeevitch/whales2human/pull/766). No discovery changed. [Click order across receivers](theories/failed/audio-index.md) tied both controls on a separate date. No evidence about a listener.*
+
+*Reviewed 2026-12-21 in [#767](https://github.com/DenisSergeevitch/whales2human/pull/767). No discovery changed. [T-767](theories/current/unit-memory.md) compares historical classified rhythms by Unit and REC. It does not demonstrate recognition or a response.*
+
+*Reviewed 2026-12-21 in [#768](https://github.com/DenisSergeevitch/whales2human/pull/768). No discovery changed. [T-768](theories/current/pulse-portability.md) checks a proxy across reused receivers without establishing a size difference or changing an existing discovery. After review, only three of 31 cells can change their total under local reassignment. No stage check changes.*
+
+*Reviewed 2026-12-21 in [#770](https://github.com/DenisSergeevitch/whales2human/pull/770). No discovery changed. [T-770](theories/failed/repeat-transfer.md) finds no stable update tied to two source calls. A general tendency to alternate also improves the turn prediction.*
+
+*Reviewed 2026-12-21 in [#771](https://github.com/DenisSergeevitch/whales2human/pull/771). No discovery changed. [T-771](theories/current/competing-voices.md) has too few dates for any planned comparison. Broader cue selection still leaves no later cases.*
+
+*Reviewed 2026-12-21 in [#774](https://github.com/DenisSergeevitch/whales2human/pull/774). No discovery changed. [T-606 One-sided range](theories/current/one-sided-range.md) found that either wearer remains compatible with the 15 candidate returns under the primary timing and depth assumptions. Adding 49 other links did not narrow the distance limits. No recipient behavior was forecast.*
+
