@@ -34814,3 +34814,17 @@ P="$D/env/bin/python"; E=experiments/range-and-step
 
 Under a minute each. Expect Spearman -0.12, p 0.296, `no such link shown`, and a change of range of at least 2038 m. The recount reads depth at slightly different moments and gives -0.11, p 0.333.
 
+## S09 multi-hour 3-of-4 pace coupling
+
+[T-1469](../theories/current/s09-3of4-pace.md) · [Frozen plan](s09-3of4-pace-plan.md) · [Derived table](s09-3of4-pace-rows.tsv) (SHA-256 `134529f1f1df9711bf2cd8fa8b871118284511fdcd9ce45138f6bdfcdf9bd399`) · [Archive checksums](s09-3of4-pace-archives.sha256)
+
+Fast offline forecast replay (under 4 s, no audio download; requires Python 3.11+ with NumPy and SciPy):
+
+```sh
+python3 -I experiments/s09_3of4_pace_replay_table.py
+python3 -I experiments/s09_3of4_pace_replay_table.py --power
+```
+
+Expect `202` eligible rows, `140` causally verified across `4` dates (`max_arith_err=0.00e+00`), `M0 = 0.065395`, `M1 = 0.064888` (saving `+0.000507`, `0/4` positive folds, `p_shift = 0.139`, persistence `0.079213`, future-A placebo `−0.001477` past vs `+0.005905` future, trimmed-tail `−0.001218`, cluster OLS `beta_A = −0.144 ± 0.066`, one-sided 95% upper `+0.012`). Full audio streaming uses `experiments/s09_3of4_pace.py` (primary, single keep-alive HTTPS range reader, zero raw audio kept on disk) and zero-shared-code `experiments/s09_3of4_pace_check.py` (independent `L-BFGS-B` + augmented SVD verifier); see the frozen plan for exact Wave 1 and Wave 2 timestamps and pre-outcome centroid-bounds fix (`ec488899a`).
+
+

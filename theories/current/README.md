@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1469 · S09 3-of-4 pace coupling](s09-3of4-pace.md) · @meowfield [#1469](https://github.com/DenisSergeevitch/whales2human/pull/1469) | Inconclusive (`4 < 5` dates, `140` causally verified windows, `+23.9%` over `4-of-4`, `0/0` `C+3,D+7` and `1/3` `B+5` decoys). Zero positive-coupling checks held (`0/4` positive folds, `p_shift = 0.139`, future-A beat past-A, checker end-to-end `−0.001314`). Needs a 5th productive wide-baseline date or multi-tag/towed-array data with `>= 10` encounters. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
