@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1351 · Hunting together](hunt-together.md) | Tagged whales that share clicks hunt in the same minutes, +.39 against .00 by chance. Far pairs and the two pairs that share almost none do not. Find moments when only one whale could have known that the other was leaving. |
 | [T-1362 · Can the first click tell a companion to leave?](first-click-cue.md) | Of 38 joint starts, 14 second whales left before any click and 24 could have heard one. Find when those 24 turned down, on tags with sound and pressure. |
 | [T-1351 · Hunting together](hunt-together.md) | Whales tagged side by side hunt in the same minutes, +.39 against .00 by chance, and far pairs do not. Find moments when only one whale could have known that the other was leaving. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |

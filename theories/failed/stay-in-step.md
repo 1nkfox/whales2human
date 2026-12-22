@@ -1,6 +1,6 @@
 # T-1357 · Companions start hunting together but do not adjust dive by dive
 
-**Failed: that whales tagged side by side keep in step by adjusting to each other's dives.** [T-1351](../current/hunt-together.md) found them hunting in the same minutes.
+**Failed: that whales tagged side by side keep in step by adjusting to each other's dives.** [T-1351](../current/hunt-together.md) found them hunting in the same minutes, except two of the 14 pairs that share almost no clicks.
 Keep only their common starts after a rest, put each whale's own hunts and pauses in between in another order, and they coincide just as much: +.31 against the real +.29 (p = .76).
 
 **What survives is narrower and more useful.** Companions rest and resume together. With only the first start of the day kept, chance falls to +.09 (p = .0004). So a listener test should look at the end of a rest,
