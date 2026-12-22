@@ -93,10 +93,10 @@ def lengths(rows):
     print("== Delays between neighbouring hydrophones, clicks matched at 0.85 or better")
     print(f"  {PUBLISHED:.0f} m allow at most {1000 * PUBLISHED / SPEED:.1f} ms at {SPEED:.0f} m/s")
     steps, most = (0, 12, 13, 14, 15, 15.5, 16, 16.25, 16.5, 16.75, 17, 17.5, 18, 20), []
-    print("  ms:        " + " ".join(f"{a:>5g}-{b:<5g}" for a, b in pairwise(steps)))
+    print("  ms:        " + " ".join(f"{a:>5g}-{b:<5g}" for a, b in pairwise(steps)).rstrip())
     for name, d, r, below in (("5 and 3", D5, R5, 1), ("3 and 4", D4, R4, -1)):
         delay = below * rows[np.abs(rows[:, r]) >= 0.85, d]  # positive if the sound comes from below
-        print(f"  {name}:   " + " ".join(f"{k:^11d}" for k in np.histogram(np.abs(delay), steps)[0]))
+        print(f"  {name}:   " + " ".join(f"{k:^11d}" for k in np.histogram(np.abs(delay), steps)[0]).rstrip())
         most.append(edge(np.abs(delay)))
         print(
             f"    {((np.abs(delay) >= 13) & (np.abs(delay) < 18)).sum()} from 13 to 18 ms; edge {most[-1]:.2f} ms, {most[-1] * SPEED / 1000:.1f} m; from below {edge(delay):.2f}, from above {edge(-delay):.2f}"
