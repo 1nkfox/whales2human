@@ -1446,6 +1446,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#726](https://github.com/DenisSergeevitch/whales2human/pull/726). No discovery changed. [T-726](theories/current/third-path.md) had no opportunity to exclude both endpoint sources at 1 ms. The references permit zero travel time in every case. No stage check changes.*
 *Reviewed 2026-12-21 in [#782](https://github.com/DenisSergeevitch/whales2human/pull/782). No discovery changed. The [repeat registration by range](theories/current/typeexpiry.md) test uses type counts across survey years. It has no call sequence, identified listener or response. The Mediterranean sensitivity test failed on its primary grid.*
 *Reviewed 2026-12-21 in [#844](https://github.com/DenisSergeevitch/whales2human/pull/844). No discovery changed. [T-844](theories/current/coverage-risk.md) checks sampling risk under #828 on reused catalogue labels, without a listener outcome.*
+*Reviewed 2026-12-21 in [#869](https://github.com/DenisSergeevitch/whales2human/pull/869). No discovery changed. [T-869](theories/failed/edge-tolerance.md) tests hypothetical annotation shifts on the same recordings, not a new forecast.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
