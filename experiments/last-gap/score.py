@@ -127,8 +127,26 @@ def carry(groups, value):
     return v
 
 
+def disputed(d):
+    """Rows of one coda credited to the wearers of two tags on one date: same clicks, one clock offset."""
+    own = d[(d.Tag != "sw133b") & (d.Focal == 1)]
+    gaps, skip = own[[f"ICI{k}" for k in range(1, 41)]].fillna(0), set()
+    for _, g in own.groupby(own.Tag.str[:-1]):
+        tags = sorted(g.Tag.unique())
+        for i, one in enumerate(tags):
+            for two in tags[i + 1:]:
+                a, b = g.index[g.Tag == one], g.index[g.Tag == two]
+                r, c = np.nonzero(np.abs(gaps.loc[a].values[:, None] - gaps.loc[b].values).max(2) < .002)
+                if len(r):
+                    lag = d.TsTo[a[r]].values - d.TsTo[b[c]].values
+                    ok = np.abs(lag - np.median(lag)) < 1
+                    skip |= set(a[r[ok]]) | set(b[c[ok]])
+    return sorted(skip)
+
+
 def dominica(path):
     d = pd.read_csv(path)
+    d = d.drop(index=disputed(d))
     d = d[(d.Tag != "sw133b") & d.Focal.notna() & d.nClicks.between(4, 10)]
     return d[~d.guy_coda_type.astype(str).str.endswith("i")]
 
@@ -160,6 +178,7 @@ def marking(path):
 def callers(path, rng):
     """L5: likeness of Ending for next calls within 10 s, by the same and by another local caller."""
     d = dominica(path)
+    print(f"disputed rows left out {len(disputed(pd.read_csv(path)))}")
     d = d.assign(day=d.Tag.str[:-1])
     keep = d.groupby(["day", "Tag"]).size().reset_index(name="n").sort_values("n").groupby("day").tail(1).Tag
     d = d[d.Tag.isin(keep)].copy()
