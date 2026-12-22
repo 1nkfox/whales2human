@@ -593,7 +593,7 @@ def run_s08(work_dir: Path, out_rows: Path, out_sha: Path):
         x_abc_parts = []
         for mi, fn in enumerate(fnames):
             check_disk(work_dir)
-            rel = f"dclde_{cruise}/audio/{fn}"
+            rel = f"dclde_2022_{cruise}/audio/{fn}"
             url = f"{S08_BUCKET}{rel}"
             dst = tmp / fn
             try:
