@@ -368,5 +368,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-875 · Matched click shifts](pacific-shift.md) | 18.55% vs 18.69% on 187 dates. Difference −0.15 points, below +3. | Retire the three-point rule. Compare independent annotations of the same calls. |
 | [T-880 · Two longest gaps](peak-runner.md) | After fixing both position frequencies, Pacific adjacency exceeded expectation by 3.19 points, Dominica fell short by 0.44. | Keep the rank control. Test on independently assigned types. |
 | [T-883 · Long-call threshold at click three](duration-tail.md) | The early type-specific rule lost to pooling after scaling, by 19.66% loss in Dominica and 0.02% in the Pacific. | Supplied-label gains remain open. Seek independently defined labels. |
+| [T-885 · Repeating changes](scale-overlap.md) | Matched examples from the other archive beat a model of repeating change magnitudes in both directions. | Require gains over matched examples on new encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
