@@ -29865,6 +29865,36 @@ Retained rows before and after clipping follow the extra plan. The
 second command repeats the full scan and checks it by direct local
 search and alternate offset calculations. No third-party data written.
 
+## Coda 1516
+
+[How far back should a depth forecast look?](../theories/failed/coda-1516.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/882de234f79fe259b34c2e662e21cf40c79d3616/experiments/two-depth-trends-plan.md)
+
+Use Python 3.12+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1516.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1516_check.py experiments/coda_1516.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+
+Expect an empty diff. Both implementations share [T-1219](coda_1219.py) input verification and loading, folds and printing. The check uses [alternate binning and copy checks](coda_1219_check.py), scans interval pairs separately, rebuilds extrapolations, uses a tree for nearest neighbors and integer votes for Brier loss. There are 2,431 case lines over five settings. To locate all 18 triggered long wins run
+
+```sh
+awk '$1=="case" && $2=="base" && $5==1 && $8==0' "$D/main.log"
+```
+
+* Flow shows B tag, grid, regular A, survivors after copy, motion and disagreement screens, then missing and retained counts by trigger and other. Printed for nominal, earlier and later clocks.
+* Case gives setting, B, second, trigger, signs of forecast difference and long slope, short win, >3 m disagreement, no previous short win, rotated flag, shared and B short votes out of 26, short and long absolute errors, then binary losses for updated, shared, B, opposite, always short and always long. Use losses on the respective triggers.
+* Direction counts triggered long and short wins. Day gives eligible, triggered, short wins and exact ties among triggers, the six losses, gain on rotated triggers and mean absolute errors in metres. Mean weights dates equally. Expect base .07499732 vs .07560222 shared. Wide uses >3 m, prior excludes prior short wins, early and late adjust the second clock by −1 and +1 s.
+
 ## Timing given the previous noise class
 
 [T-971](../theories/failed/noise-carry.md) · Use [S82R](../SOURCES.md#s82r-recording-identifiers) and [S01](../SOURCES.md#s01-dominica-dialogues) plus NumPy, SciPy and openpyxl. Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/noise_carry.py /path/to/Results.xlsx /path/to/sperm-whale-dialogues.csv`. No manual steps.
