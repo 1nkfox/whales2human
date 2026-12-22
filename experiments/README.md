@@ -29800,3 +29800,43 @@ python3 -I experiments/omnibus_near_onsets.py "$D/S19A/retag.csv"               
 
 Expect 7 dates, 13 tags, 151 tag-recordings, 1,116 wearer codas, 1,876 other-voice codas, 991 eligible wearer gaps and 17,417 bins (18 gaps over 30 s excluded). Date-mean gains in bits per wearer gap, with the 95th percentile of 200 nulls (seed 866): omnibus M3−M0 **−0.0002** (4/7 dates, null 95% +0.0031, share 0.105, fails). Timing M2−M1 **+0.0219** (5/7, without 2015-03-02 +0.0192, null 95% +0.0044, share 0.000, supported). Form M3−M2 **−0.0040** (4/7, null 95% −0.0023, share 0.150, fails). With the 358 other-voice codas starting within 0.5 s of a wearer start removed, the three gains are −0.0173, **+0.0043** (share 0.060, fails) and −0.0080. Reused dates (256 gaps): +0.1165, +0.1071 and +0.0087 as planned, and +0.0447, +0.0293 and +0.0167 post hoc with near starts removed. The checker prints the same counts and agrees on every date gain within 0.0003 bits. The null percentiles depend on the seed and NumPy's generator. `--review` (post hoc, after review) prints date-resampled 95% intervals (omnibus −0.1233 to +0.0962, timing −0.0998 to +0.1166, form −0.0232 to +0.0137), the mean without each date (omnibus without 2014-04-24 +0.0550), timing after each removal window (planned +0.0043; 0.5–1.0 s before +0.0096; 4.0–4.5 s before +0.0062; 358 random codas mean +0.0177, 2.5–97.5% +0.0051 to +0.0345), and the nested past-only test: started in the last 0.5 s M1s−M1 +0.0237 (6/7, share 0.000), control 4.0–4.5 s +0.0067 (share 0.005), remaining timing M2s−M1s −0.0031 (share 0.375); reused +0.0926, +0.0461 and +0.0278.
 
+## Forecast census
+
+[T-1206](forecast-census.md) · [Plan and decision log](forecast-census-plan.md)
+· [Coded pairs](forecast-census-rows.csv) · [Scorer](forecast_census.py)
+· [Independent recount](forecast_census_check.py). No external material.
+The input is this repository's `LOG.md` at `main` commit
+`92cd675416ef0c8a0019a8d1f80a672cd70ede56`. Standard library only. Tested
+with Python 3.14.4 and 3.14.7. Run from the repository root with an empty
+directory D outside the checkout. The recount's page check calls
+`git show`, so the clone must hold that commit.
+
+```sh
+git show 92cd675416ef0c8a0019a8d1f80a672cd70ede56:LOG.md > "$D/LOG.md"
+shasum -a 256 "$D/LOG.md"    # 279326ffe6ea5d1d52d48aadafc16e5fd2c8e457dfe22769f4aab1eb2b523e58
+python3 -I experiments/forecast_census.py score "$D/LOG.md" experiments/forecast-census-rows.csv --details > "$D/census.txt"
+python3 -I experiments/forecast_census_check.py "$D/LOG.md" experiments/forecast-census-rows.csv "$D/census.txt"
+python3 -I experiments/forecast_census.py sheet "$D/LOG.md" > "$D/sheet.txt"    # optional: the masked sheet
+```
+
+Both scripts finish within seconds. Expect 1,002 dated rows, 116 with an
+arrow pair, 180 pairs and 107 pull requests. The readers differ on 7 of
+180 pairs. The primary set has 23 comparisons: the error fell in 8, by 1%
+or more in 4, rose by 1% or more in 14, median change +2.611%. Dominica
+has 17 with 6 falls and Norway 5 with 2. The same-animal set has 2. In 14
+rows the median change is +0.393% in development and +3.125% held out.
+The last line reads `ABSTAIN (too few comparisons or populations)`. The
+recount reports both numbers on the linked page as written for 23 pairs,
+rounded for one, no page for one, and must end with
+`OK: independent recount agrees on the frame, the sets, every count and the reading`.
+
+A `pair` line gives the pair's ID (log line and position in the cell),
+its pull request, the population, the error without and with the cue and
+the relative change. A `row` line gives the change on development data
+and held out for one row. The manual step is the coding in
+`forecast-census-rows.csv`: two readers coded each pair from the masked
+sheet before any number was shown, and the table holds both sets of codes
+as frozen in commit `c4d1977db`. Rerunning the scripts reproduces the
+counts from those codes. It does not reproduce the reading of the rows.
+Lines after `added after scoring` are descriptive and were added once the
+result was known.
