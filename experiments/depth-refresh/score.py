@@ -62,14 +62,14 @@ def predict(now, old, lag):
         ) / 1000
 
     fresh, memory = neighbour(a, w), neighbour(a0, w0)
-    return dict(
-        H=history,
-        M=memory,
-        F=fresh,
-        projected=neighbour(a0 + lag * w0, w0),
-        depth=neighbour(a, w0),
-        reverse=2 * memory - fresh,
-    )
+    return {
+        "H": history,
+        "M": memory,
+        "F": fresh,
+        "projected": neighbour(a0 + lag * w0, w0),
+        "depth": neighbour(a, w0),
+        "reverse": 2 * memory - fresh,
+    }
 
 
 def score(rows, lag):
@@ -94,18 +94,18 @@ def score(rows, lag):
             continue
         delta = p["F"] - p["M"]
         cases.append(
-            dict(
-                file=file,
-                track=(file, b),
-                day=row["station_day"][3:],
-                line=row["line"],
-                old=old["line"],
-                y=y,
-                p=p,
-                before=Q(row["rate_before"]) * delta,
-                during=Q(row["last_rate"]) * delta,
-                loss={k: (v - y) ** 2 for k, v in p.items()},
-            )
+            {
+                "file": file,
+                "track": (file, b),
+                "day": row["station_day"][3:],
+                "line": row["line"],
+                "old": old["line"],
+                "y": y,
+                "p": p,
+                "before": Q(row["rate_before"]) * delta,
+                "during": Q(row["last_rate"]) * delta,
+                "loss": {k: (v - y) ** 2 for k, v in p.items()},
+            }
         )
     print("lag", lag, "excluded", dict(excluded))
     return cases
