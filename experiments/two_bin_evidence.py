@@ -243,6 +243,78 @@ def panel(name, tags, all_scores):
     return strength(active, name)
 
 
+def ambiguity(law):
+    """Minimum missing probability for a latent bin independent of the reveal."""
+    p, pi, u = law
+    a = 1-p[8]
+    q = [v/a for v in p[:8]]
+    h = sum(z*abs(r) for z, r in zip(q, u))
+    assert h <= F(1, 2)
+    cap = min(F(1), 2*(1-a)/(a*h)) if h else F(1)
+    target = h/(4+h)
+    early = forecast(law, 1, F(1, 2))
+    late = forecast(law, 0, F(1, 2))
+    envelope = [max(x, y) for x, y in zip(early[:8], late[:8])]
+    assert sum(envelope) == a*(1+h/4)
+    room = 1-sum(envelope)
+    assert (room >= 0) == (p[8] >= target) == (cap >= F(1, 2))
+    if room >= 0:
+        latent = [v+room*z for v, z in zip(envelope, q)]
+        assert sum(latent) == 1
+        for row in (early, late):
+            keep = [x/y for x, y in zip(row, latent)]
+            assert all(0 <= v <= 1 for v in keep)
+            assert sum(v*w for v, w in zip(keep, latent)) == a
+    # Always possible with a common driver. Both variables depend on S.
+    joint = [[F(0)]*9 for _ in range(2)]
+    for s in (-1, 1):
+        chance = pi+s*pi*(1-pi)
+        dist = [z*(1+s*r/2) for z, r in zip(p, u)]
+        assert 0 < chance < 1 and sum(dist) == 1 and min(dist) > 0
+        for x, weight in enumerate((1-chance, chance)):
+            for k, z in enumerate(dist):
+                joint[x][k] += weight*z/2
+    assert tuple(z/pi for z in joint[1]) == early
+    assert tuple(z/(1-pi) for z in joint[0]) == late
+    return cap, target, room
+
+
+def scope(scores, tags, name):
+    results = [(c.issue.key, *ambiguity(c.law)) for c in scores.values()
+               if c.issue.tag in tags and c.issue.present]
+    if not results:
+        print(name, "no reveal")
+        return
+    tight = min(results, key=lambda x: x[1])
+    print("selection", name, len(results), sum(r >= 0 for _, _, _, r in results),
+          "max required missing %.9f" % float(max(x for _, _, x, _ in results)),
+          "min slack %.9f" % float(min(x[3] for x in results)),
+          "common cap", tight[1], "%.9f" % float(tight[1]), "at", tight[0])
+
+
+def episode_check(api):
+    """Independent clocks can predict each other after conditioning on nomination."""
+    examples = []
+    for u in (0, 160):
+        for v in (0, 160):
+            trains = {1: (1, [-450+v, v, 260 if v == 0 else 280]),
+                      2: (0, [-400+u, -70, 380])}
+            rows = {k: (role, tuple(t*api.MS for t in seq)) for k, (role, seq) in trains.items()}
+            nominations, _ = api.nominate(rows, "toy", "episode", 250, True)
+            assert all(c.key[3] < 3 or c.present == 0 for c in nominations)
+            chosen = [c for c in nominations if c.key[3] == 2 and c.present]
+            assert len(chosen) == int(u == v)
+            if chosen:
+                c, = chosen
+                assert c.count == 1 and c.b_first and c.early == int(v == 160)
+                gap = trains[1][1][2]-v
+                examples.append((c, gap))
+    assert examples[0][0].vector == examples[1][0].vector
+    assert [gap for _, gap in examples] == [260, 120]
+    print("independent clocks, matched prediction records, early halves and next gaps",
+          [(c.early, gap) for c, gap in examples])
+
+
 def check(api):
     assert [settlement(t, 1) for t in (None, 14, 15, 60, 61, 500, 501)] == [8, 8, 0, 0, 1, 7, 8]
     blank = model([], {})
@@ -251,6 +323,7 @@ def check(api):
     for x in (0, 1):
         assert forecast(blank, x, 1)[8] == F(1, 9)
     api.self_test()
+    episode_check(api)
 
 
 def main():
@@ -272,6 +345,11 @@ def main():
         scores[name] = run(api, old if name == "stale" else current, outcomes, name, bad)
     print("N, missing, active measurable with reveal, weighted mean, pooled mean")
     intervals = {name: panel(name, tags, scores) for name, tags in api.PANELS.items()}
+    for tag in sorted(set().union(*api.PANELS.values())):
+        scope(scores["main"], [tag], tag)
+    for name, tags in api.PANELS.items():
+        scope(scores["main"], tags, name)
+    scope(scores["main"], api.LATER+api.MAY, "later+May")
     a, b = intervals["later"], intervals["May"]
     print("common strength reaches .001", bool(a and b and max(a[0], b[0]) <= min(a[1], b[1])))
 
