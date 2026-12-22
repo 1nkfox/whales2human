@@ -1940,6 +1940,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1230](https://github.com/DenisSergeevitch/whales2human/pull/1230). No discovery changed. The [running feeding forecast](theories/current/buzz-history.md) lost to the two-whale context model, and the gain over the recipient's history reversed under clock shifts on reused pairs. The [search](experiments/buzz-history/availability.md) found no independent pair with the required synchronized histories. No listener check passed.*
 
+*Reviewed 2026-12-22 in [#1286](https://github.com/DenisSergeevitch/whales2human/pull/1286). No discovery changed. [T-1286](theories/failed/buzz-side.md) failed to beat each whale’s own history on the planned score. Reweighting the recipient’s own start flag gave identical conditional choices on these reused pairs.*
+
 *Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
 *Reviewed 2026-12-22 in [#1175](https://github.com/DenisSergeevitch/whales2human/pull/1175). No discovery changed. [T02 paired-view tempo audit](theories/current/tempo-view-agreement.md) finds 221/225 candidate views agree within 5% with opening click included in frozen onset match; four-flank post-score sensitivity gives 222/227, zero cross-date decoys, same operational decision. 22 have double wearer credits and only four of 54 #9 cases have complete alternate views on one date. No listener check or progress change.*
 
