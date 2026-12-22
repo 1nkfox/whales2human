@@ -745,3 +745,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#623](https://github.com/DenisSergeevitch/whales2human/pull/623). No discovery changed. The [local library](theories/failed/island.md) missed its distribution test on archived calls. This does not test a listener or change an ending criterion.*
 
+*Reviewed 2026-12-21 in [#625](https://github.com/DenisSergeevitch/whales2human/pull/625). No discovery changed. The [first-day update](theories/current/field-season.md) missed the year sign criterion. It addresses aggregate recorded timing, with no listener assignment.*
+

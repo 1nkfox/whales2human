@@ -104,5 +104,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-572 · Next swing](swing.md) | Compare pitch excursions and glides on synchronized tags across dive directions. |
 | [T-575 · Search and posture](search-posture.md) | Obtain new pairs with both short and long search times and measured prey depth. |
 | [T02 · A second click table](second-table.md) | Two searches found the same five peaks and grouped them differently. Test whether the arrivals share one source on independent receivers. |
+| [T-625 First-day tempo](field-season.md) | Test the archived 10.73% improvement on new years outside Galápagos with matched sampling effort. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

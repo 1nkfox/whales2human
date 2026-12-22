@@ -14680,3 +14680,20 @@ Expect 381 scored calls on 23 dates, pooled CRPS .275973, local
 .287206, gain −.011232. The checker recomputes distances, medians
 and pairwise scores over 1,348 primary and sensitivity rows.
 
+## First day forecast
+
+[T-625 plan](field-season-plan.md) · [Report](../theories/current/field-season.md).
+Place [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas) in
+`$D/S02/pacific_coda_data.csv` outside the repository. Use Python
+3.11+ (tested on 3.14.6). Both programs use only the standard library
+and verify the input SHA-256 digest.
+
+```sh
+python3 -IS experiments/field_season.py "$D/S02/pacific_coda_data.csv" --details "$D/season.tsv"
+python3 -IS experiments/field_season_check.py "$D/S02/pacific_coda_data.csv" "$D/season.tsv"
+```
+
+Expect 109 days in 11 test years, history .298612 vs update .266569
+in absolute log error and 264 of 2,048 year sign patterns. The checker
+compares each of the 218 original and deduplicated rows.
+
