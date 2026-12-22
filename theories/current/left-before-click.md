@@ -1,6 +1,6 @@
 # T-1384 · Most second whales had left the surface before the first click, often together with the first whale
 
-**Read from pressure, 10 of 14 second whales had left the surface before anyone clicked**: 71%, by luck 33%, p = .034. Our rule asked for 80% to
+**Read from pressure, 10 of 14 second whales had left the surface before either of the two clicked**: 71%, by luck 33%, p = .034. Our rule asked for 80% to
 rule out the first click as the cue, so the verdict is **mixed**.
 
 **Found after the score: companions often leave at the same moment.** Of 23 dives begun while the companion was also up, it left within
@@ -27,6 +27,8 @@ Same joint starts, by the same rule. A whale leaves when it is last above 10 m.
 
 - **Counts flatter this.** Moved days also have fewer joint starts, 8.1 instead of 14. The fairer comparison is the share, added after the score: 71% against 33%, p = .034.
 - **The 2 m/s estimate was good.** It finds 9 of these 10 and is never wrong the other way. Pressure settles the five it left open: one had left, four had not.
+- **A third whale was clicking in one of the ten**, 078a on 19 March 2015. No tag of the date was clicking in the minute before the other nine. That is 9 of 14, still mixed.
+- **Without shared clicks** @yesetsissenov [finds](https://github.com/DenisSergeevitch/whales2human/pull/1384) 7 of 11 gone. In 5 of the 14 the second whale's first click is on both lists.
 - **The four that left after the click are what luck gives** (5.4, p = .78).
 - **The seven starts beside shared clicks lean the result.** They were picked by both whales being under water. Among the others it is 3 of 7.
 - **The planned second reading is too small to tell.** Of 42 dives begun with the companion above 50 m, 2 companions left in the two minutes before the first
@@ -77,6 +79,7 @@ have one. The lists may also stop before the recording does, and 061c has none.
   does not ask that the companion's arrival at the surface is on the record.
 - **One clock is 11 s off, and we kept it.** The pressure record of 091a skips 11.23 s near 6,432 s that the click table counts ([clock note](coda-clock.md)). Adding
   them back to the whole record leaves 10 of 14 and 11 within 60 s unchanged, and gives 9 within 10 s instead of 8. This try is not in the saved programs.
+  @abarsegov and @yesetsissenov each found the same 9 [in their own checks](https://github.com/DenisSergeevitch/whales2human/pull/1384).
 - **Corrected before review:** the first version counted 28 dives. Five used tag 078c after its clock skips, and are now left out.
 
 ## What would settle it

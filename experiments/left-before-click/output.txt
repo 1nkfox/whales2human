@@ -25,6 +25,7 @@ $ checks.py clall.txt S06
   later, within 10 min                   5, by luck  3.6, as many in 0.308
   share gone before the first click    71%, by luck 33%, as high in 0.034
   second reading without 078c after its skip: 38 dives, 2 leave in the 120 s before the click, 2 in the 120 s after it; first click after a median of 153 s
+  gone before the first click of any tag on that date: 9 of 14
 
 $ together.py clall.txt S06
 one whale's day moved by 20 to 90 min
