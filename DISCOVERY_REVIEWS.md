@@ -317,3 +317,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#59](https://github.com/DenisSergeevitch/whales2human/pull/59). No discovery changed. [Pulse spacing](theories/failed/cumulative-turn.md) did not improve the turn forecast. The [F02 timing correction](theories/failed/descent-command.md#timing-check) leaves the earlier tilt intact.*
 
+*Reviewed 2026-12-21 in [#64](https://github.com/DenisSergeevitch/whales2human/pull/64). No discovery changed. The [birth-encounter turning test](theories/current/birth-listeners.md) remains unscored. Its 44 onsets in files that roughly overlap the video are not aligned cases until the file that starts at 15:29 is identified and the audio and drone clocks are aligned independently.*
+

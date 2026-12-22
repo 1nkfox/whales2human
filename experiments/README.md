@@ -4307,6 +4307,25 @@ Expect 161 events in 337 primary windows, Brier **0.26790422 → 0.27296312**, r
 - For a spot check on S01 row 3430 use `sw14_119aprh10.mat`. Compute circular means of roll in radians over zero-based samples 29359–29363 and 29409–29413 inclusive. The absolute wrapped difference is 14.954141°.
 - A separate local calculation using rational click times, time buckets, trigonometric arc differences and augmented least squares matched all selected rows, events, probabilities and errors at printed precision for all nine ridge runs. A separate pair search using integer nanoseconds recovered all eight links and the one disputed history. Direct training counts reproduced the frequency scores. These checks use the same observations. The included replay computes the results from the original files.
 
+## Birth listeners
+
+[Plan](birth-listeners-plan.md) · [onset count](birth_onsets.py) · [open question](../theories/current/birth-listeners.md).
+T-64 has no scorer yet. The birth audio cannot be placed on the drone clock.
+Only the onset count can be repeated. Put the [S05](../SOURCES.md#s05-birth-encounter)
+CSV under `$D/S05`. Python 3 standard library only. The script checks the SHA-256.
+
+```sh
+python3 -I experiments/birth_onsets.py "$D/S05/Haifa_annotations.csv"
+```
+
+Expect **5,731 codas in 17 recordings, 119 onsets, 44 in `CETI23-277` … `283`**.
+The [revised rule](birth-listeners-plan.md#revision-after-review-2026-12-20-before-any-scoring)
+needs a previous annotated coda in the same recording. The 44 count files that
+approximately overlap the video; they are not aligned cases while the file that
+starts at 15:29 (Table S1, 276 min after 10:53, versus about 261 min in Fig. 6) is unresolved. The frozen rule
+also counted file-start marks and gives 121 and 45. Only `CETI23-278` and
+`CETI23-288` differ. The output gives per-recording counts only.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
