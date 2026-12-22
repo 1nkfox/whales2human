@@ -165,15 +165,39 @@ def certificate(a, masked):
 
 
 
-def vector_dip(components):
+def signed_products(v):
+    y = [right-left for right, left in zip(v[4:], v)]
+    return [y[i+3]**2 - y[i]*y[i+6] for i in range(40)]
+
+
+def vector_bins(components):
     """Sum signed product differences, then take the absolute value."""
-    power = [0.] * 40
-    for v in components:
-        y = [right-left for right,left in zip(v[4:],v)]
-        for i in range(40):
-            power[i] += y[i+3]**2 - y[i]*y[i+6]
-    bins = [median(abs(v) for v in power[i:i+10]) for i in range(0,40,10)]
+    power = [sum(row) for row in zip(*(signed_products(v) for v in components))]
+    return [median(abs(v) for v in power[i:i+10]) for i in range(0,40,10)]
+
+
+def vector_dip(components):
+    bins = vector_bins(components)
     return min(bins[::3]) > 1e-14 and max(bins[1:3]) < min(bins[::3])/2
+
+
+def harmonic_check():
+    """Post hoc counterexample from review. Keep both detection rules fixed."""
+    theta = [tau*n/50 for n in range(50)]
+    x = [.02*sin(t) for t in theta]
+    z = [1+.02*cos(t)+.005*cos(2*t) for t in theta]
+    components = [x, [0.]*50, z]
+    magnitude, dip = detector([hypot(*p) for p in zip(*components)])
+    vector = vector_bins(components)
+    assert dip and vector_dip(components)
+    assert min(signed_products(x)) > 0 and min(signed_products(z)) > 0
+    distance = min(hypot(a,b-1) for a,b in zip(x,z))
+    assert abs(distance-.015) < 1e-12
+    for name,bins,expected in [('magnitude', magnitude, .0475250048807908),
+                                ('vector', vector, .3193432757348593)]:
+        ratio = max(bins[1:3])/min(bins[::3])
+        assert abs(ratio-expected) < 1e-10
+        print('two harmonics', name, 'ratio', round(ratio,8), 'bins', bins)
 
 
 def certain(a, marked, radius):
@@ -519,6 +543,7 @@ def main(root):
         checks([c for c in r if c.clean and c.tag in g])
     controls()
     vector_controls()
+    harmonic_check()
 
 
 if __name__ == '__main__':

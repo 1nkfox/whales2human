@@ -12,7 +12,7 @@ Use CPython 3.11+ on a little-endian host, standard library only. Put Assayag et
 python3 -I -B experiments/acceleration_lull.py DATA
 ```
 
-The program verifies its inputs and reports cases before and after the wider wearer-click exclusion. Expect 179 earlier cases and 58 later ones after that exclusion, with nine and five post-event detections. Five-point Brier savings should be −.003413 and −.004033. The single-wave **magnitude** grid gives 0/4,100 positives. With constant-amplitude vector components at vertical amplitude .0002 the magnitude detector gives 419 positives and the dot-product version gives zero. Indices in perturbation examples start at zero on the 50-sample window. Sizes are fractions of its median.
+The program verifies its inputs and reports cases before and after the wider wearer-click exclusion. Expect 179 earlier cases and 58 later ones after that exclusion, with nine and five post-event detections. Five-point Brier savings should be −.003413 and −.004033. The single-wave **magnitude** grid gives 0/4,100 positives. With constant-amplitude vector components at vertical amplitude .0002 the magnitude detector gives 419 positives and the dot-product version gives zero. In the post hoc two-harmonic counterexample both rules fire, with ratios .0475250 and .3193433. Indices in perturbation examples start at zero on the 50-sample window. Sizes are fractions of its median.
 
 ## Two role pauses at an observed start
 

@@ -4,7 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T01 · Two-second dip in acceleration](acceleration-lull.md) | Raising the probability by five points lost on both panels. A steady oscillating vector can fool the measurement. | Check independently observed strokes and synchronized high-rate sensors. |
+| [T01 · Two-second dip in acceleration](acceleration-lull.md) | Raising the probability by five points lost on both panels. A steady two-harmonic vector can fool both detectors. | Check independently observed strokes and synchronized high-rate sensors. |
 | [T01 Peak placement](peak-placement.md) | Buzz timing saved .000050 vs own history, below .0005 | Test against verified arrival times. |
 | [T-515 · Size of the repeat adjustment](buzz-ceiling.md) | Even the best common symmetric adjustment in hindsight gained .000396 against .001 required. | Compare against B alone on new pairs. |
 | [T01 · Clock agreement and feeding buzzes](buzz-agreement.md) | Gain .000817 against .001 required. All 81 clock settings fell short. | Measure arrivals, prey and B's activity before either candidate minute. |

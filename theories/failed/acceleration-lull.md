@@ -4,7 +4,7 @@
 
 **Retire the five-point forecast.** After a recorded opening attributed to another role, the tag's acceleration magnitude sometimes became quieter for two seconds and recovered. We counted 14 such dips after 237 openings and five before. Raising the probability of a dip by five percentage points made predictions worse on both date panels. Only one of the 14 also qualified when we used the three acceleration components directly. That one disappeared from the original count if we interpolated the magnitude samples nearest marked clicks.
 
-A single steady rhythm can fool the measurement. The test removes the ordinary peaks and troughs of a sinusoidal **magnitude** exactly. But an acceleration **vector** moving at one frequency can produce more than one frequency in its magnitude. We cannot read a dip as a pause in swimming.
+A steady periodic signal can fool both detectors. The test removes the ordinary peaks and troughs of a sinusoidal **magnitude** exactly. But an acceleration **vector** moving at one frequency can produce more than one frequency in its magnitude. We cannot read a dip as a pause in swimming.
 
 ## What was measured
 
@@ -51,6 +51,16 @@ Moving the movement join one tick earlier changed later saving to +.001088, but 
 For y of amplitude b and angular frequency ω per sample, the product identity gives J=b² sin²(3ω) for every phase. On the planned frequency and phase grid the detector gave 0/4,100 positives for a sinusoid plus a constant. A simpler standard deviation rule gave 268. Adding a second sinusoid produced 3,475 positives in 164,000 cases. Following the calibration questions in [#891](../current/injected-response.md), imposing a local 90% reduction in deviations on the central 20 samples of real windows yielded 171/179 and 57/58 positives. That checks a strong artificial interruption. It does not measure power for a whale response.
 
 Afterward we held component amplitudes and frequency steady in the vector (.02 sin θ, 0, 1+.0002 cos θ). The magnitude gave **419/4,100** positives. At .11 Hz and initial phase .73 cycles the four medians, in units of 10⁻¹⁰, are 2.63, 1.15, 1.15 and 2.60. Taking vector differences and replacing products by dot products recovers the single-frequency identity separately for each component. This gave 0/4,100. The vector version is sensitive to changing tag orientation. It flagged 11 real post windows, sharing only **one** with the 14 magnitude detections.
+
+### Both detectors can agree during uninterrupted periodic motion
+
+A reviewer found a stronger counterexample after scoring. At 10 Hz take a single five-second cycle, θ = 2πn/50 for n = 0,…,49, and set
+
+    A = (.02 sin θ, 0, 1 + .02 cos θ + .005 cos 2θ).
+
+The first harmonic alone traces a circle of radius .02 around (0,0,1). The second can displace it by at most .005. The distance from that center therefore stays at least .015, and the derivative with respect to θ has length at least .02 − .010 = .010. Both harmonics run throughout at fixed amplitudes.
+
+Divide the larger middle median by the smaller outside median. The dip threshold is .5. The ratio is **.0475250 for the magnitude and .3193433 for the vector**. At all 40 evaluated centers the two varying components each contribute a positive signed term to the vector statistic. No cancellation between axes is needed. An independent high-precision calculation confirmed these ratios. Agreement between detectors alone cannot establish that movement stopped. This example does not identify what produced any measured dip.
 
 ## What could a marked sample change?
 
