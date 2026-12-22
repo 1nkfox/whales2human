@@ -38346,9 +38346,10 @@ P="$D/env/bin/python"; E=experiments/gulf-clocks
 "$P" $E/power.py "$D"
 "$P" $E/recount.py "$D"
 "$P" $E/own_clock.py "$D"
+"$P" $E/early.py "$D"
 ```
 
-Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score.
+Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score, `early.py` after the review.
 
 ## Left before the click
 

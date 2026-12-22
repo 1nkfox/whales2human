@@ -92,3 +92,19 @@ $ own_clock.py D
 4405963:  9.6 days, 453 fixes. Surfacing before the fix, s: -6.0, -5.5, -3.7, -4.2, -3.8, -4.4. Drift -0.02 s a day (error 0.06). At second 0 to 4 of a minute 41% of fixes, evenly it would be 8%
 4700837:  9.5 days, 281 fixes. Surfacing before the fix, s: -2.7, -2.6, -1.8, -2.8, -2.9, -2.6. Drift -0.04 s a day (error 0.05). At second 0 to 4 of a minute 17% of fixes, evenly it would be 8%
 4810843: 26.7 days, 849 fixes. Surfacing before the fix, s: -3.5, -4.4, -4.1, -3.1, -3.0, -2.4. Drift +0.06 s a day (error 0.01). At second 0 to 4 of a minute 33% of fixes, evenly it would be 8%
+
+$ early.py D
+  departures, hour  0 to 50: 37 of 323, by chance 22.4, p 0.0066
+  departures, hour  0 to  6: 16 of 52, by chance 6.3, p 0.0022
+  departures, hour  6 to 50: 21 of 271, by chance 16.1, p 0.1372
+  departures, hour  0 to 12: 22 of 108, by chance 11.6, p 0.0052
+  departures, hour 12 to 50: 15 of 215, by chance 10.8, p 0.1198
+  departures, hour  0 to 25: 29 of 193, by chance 15.9, p 0.0048
+  departures, hour 25 to 50: 8 of 130, by chance 6.5, p 0.3428
+  arrivals, hour  0 to 50: 37 of 327, by chance 22.8, p 0.0058
+  arrivals, hour  0 to  6: 16 of 52, by chance 6.3, p 0.0022
+  arrivals, hour  6 to 50: 21 of 275, by chance 16.5, p 0.1340
+  arrivals, hour  0 to 12: 22 of 109, by chance 12.0, p 0.0074
+  arrivals, hour 12 to 50: 15 of 218, by chance 10.8, p 0.0996
+  arrivals, hour  0 to 25: 31 of 194, by chance 16.3, p 0.0028
+  arrivals, hour 25 to 50: 6 of 133, by chance 6.5, p 0.6352

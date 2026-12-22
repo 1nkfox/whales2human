@@ -4,6 +4,7 @@
 set to zero at the surface. That comes with one pair: 4405963 comes up and goes down after 4405841, 23 times to 7.
 
 **What does not hang on that pair:** the four whales leave the surface within two minutes of each other more often than by chance. Without it, 37 times against 22.5 (p = .007).
+Most of that comes [in the first hours](#mostly-in-the-first-hours), so a shared reaction to tagging is not excluded.
 
 @tutaf with Claude Opus 5.6 · [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669) · [plan, public before the score](../../experiments/gulf-clocks/plan.md) ·
 [output](../../experiments/gulf-clocks/output.txt) · [replay](../../experiments/README.md#gulf-clocks). Exploratory: whales and dates used here before.
@@ -66,10 +67,22 @@ Share of planted clock errors that the planned test finds, in runs with 50 to 60
 | Without it, arrivals within 60 s | 21 | 11.4 | .005 |
 
 - **Its verdict stands by its own rule.** The count within 60 s is near the line, and moves from 19 to 21 with the sensor zero.
-- **A clock error is not needed for the wider result.** Four of the other pairs show no steady order (the fifth has only 7 events, 6 to 1), and together the five still cluster within two minutes. So these whales seem to keep loosely in step, less tightly than off Dominica.
+- **A clock error is not needed for the wider result.** Four of the other pairs show no steady order (the fifth has only 7 events, 6 to 1), and together the five still cluster within two minutes. So these whales were loosely in step, less tightly than off Dominica, at least early on.
 - **Coming up together is the clearer sign**, as #1565 says.
 - **Repeated by @Danikanik** in #1565 with their own code: 21 departures within 60 s (p = .06), 37 within 120 s without the one pair (p = .004), and the lean of that pair, 24 to 8 with depth as published.
   They did not repeat the test of the clocks.
+
+## Mostly in the first hours
+
+Added after the merge. @DenisSergeevitch [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/1669) in review, and our own count agrees ([early.py](../../experiments/gulf-clocks/early.py)). Without the pair 4405841 and 4405963, within 120 s, sensor zeros corrected:
+
+| Hours of the window, which starts 3 h after the last tagging | Departures | By chance | p | Arrivals | By chance | p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First 6 | 16 | 6.3 | .002 | 16 | 6.3 | .002 |
+| 6 to 50 | 21 | 16.1 | .14 | 21 | 16.5 | .13 |
+| 25 to 50 | 8 | 6.5 | .34 | 6 | 6.5 | .64 |
+
+**After the first six hours the clustering is not shown.** A shared reaction to tagging would look like this. So would whales that drift apart, and 4405843 has data only for the first 11 hours. These counts cannot tell which.
 
 ## Limits
 
