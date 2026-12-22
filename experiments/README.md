@@ -16409,3 +16409,20 @@ restores the full timelines. Expect 3,189 each, with four differences.
 Endpoint lines give archive (A workbook, B CSV), date, original key,
 filtered next key and restored next key. None means no eligible return.
 
+## Study T-712 copy verdict
+
+[T-712](../theories/current/copy-verdict.md) · [Plan](copy-verdict-plan.md)
+
+Python 3.11+, standard library. Set `D` to a directory outside the repository.
+Save the linked inputs ([S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/copy_verdict.py "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 224 triples, 47 G decisions and 45 D decisions. Detail lines
+give date, tag, three CSV lines (header is 1), count, G, D, rotated D
+and rotated G verdicts. Summary tables give every change, date and
+omission. The final run excludes rows with positive padding.
+

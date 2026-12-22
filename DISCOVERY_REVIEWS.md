@@ -876,3 +876,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#711](https://github.com/DenisSergeevitch/whales2human/pull/711). No discovery changed. [T-711](theories/current/role-renaming.md) compares releases of the same marks. Four different next marks reflect membership in the files.*
 
+*Reviewed 2026-12-21 in [#712](https://github.com/DenisSergeevitch/whales2human/pull/712). No discovery changed. [T-712](theories/current/copy-verdict.md) tests consistency of two fields on shared marks. It cannot establish copying.*
+
