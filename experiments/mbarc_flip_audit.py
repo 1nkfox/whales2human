@@ -15,7 +15,7 @@ then recomputes:
      diagnostics, ship PSD/DEMON forensics, and per-station vs single-plane bounce
      self-calibration cross-validation (6- and 7-ping).
   5. 25-60 kHz cross-correlation across 1.4-2.0 km spacing with a 60-shift null.
-  6. HARP 75.0 s raw-file disk-write bursts on both FLIP07 (1.17B) and FLIP08
+  6. HARP 75.0 s raw-file-phase recorder bursts on both FLIP07 (1.17B) and FLIP08
      (V2.00Q, including the Nov 24 3s 1.000 s offset mechanism), synthetic
      equalization-pipeline check (3.2/4.0/8.0 kHz), and .tf-calibrated audit of all
      pinned 1n windows.
@@ -845,8 +845,13 @@ def compute_envelope_series(
 
 
 def xcorr_from_envelopes(
-    da: np.ndarray, db: np.ndarray, fs_d: float, max_lag_s: float = 2.5
-) -> dict[str, Any]:
+    da: np.ndarray,
+    db: np.ndarray,
+    fs_d: float,
+    max_lag_s: float = 2.5,
+    *,
+    return_exact: bool = False,
+) -> Any:
     n = min(len(da), len(db))
     da = da[:n] - np.mean(da[:n])
     db = db[:n] - np.mean(db[:n])
@@ -865,12 +870,15 @@ def xcorr_from_envelopes(
     pks, _ = find_peaks(vals, distance=max(1, int(round(0.15 * fs_d))))
     pks_sorted = sorted(pks, key=lambda k: float(vals[k]), reverse=True)[:2]
     top2 = [{"lag_s": round(float(lags[k]), 4), "r": round(float(vals[k]), 4)} for k in pks_sorted]
-    return {
+    out = {
         "lag_s": round(float(lags[pk]), 4),
         "r": round(float(vals[pk]), 4),
         "z": round(z_pk, 1),
         "top2": top2,
     }
+    if return_exact:
+        return out, {"lag_s": float(lags[pk]), "r": float(vals[pk]), "z": z_pk}
+    return out
 
 
 def envelope_xcorr(
@@ -895,8 +903,14 @@ def envelope_xcorr(
 
 
 def circular_shift_null_max_r(
-    da: np.ndarray, db: np.ndarray, fs_d: float, max_lag_s: float = 2.5, n_shifts: int = 60
-) -> dict[str, float]:
+    da: np.ndarray,
+    db: np.ndarray,
+    fs_d: float,
+    max_lag_s: float = 2.5,
+    n_shifts: int = 60,
+    *,
+    return_exact: bool = False,
+) -> Any:
     """Deterministic circular-shift chance-level distribution of max correlation over +-max_lag_s."""
     n = min(len(da), len(db))
     da = da[:n] - np.mean(da[:n])
@@ -914,13 +928,20 @@ def circular_shift_null_max_r(
         vals = np.concatenate([cc[-ml:], cc[: ml + 1]])
         null_rs.append(float(np.max(vals)))
     arr = np.asarray(null_rs, dtype=np.float64)
-    return {
+    med_r = float(np.median(arr))
+    p05_r = float(np.percentile(arr, 5))
+    p95_r = float(np.percentile(arr, 95))
+    max_r = float(np.max(arr))
+    out = {
         "n_shifts": n_shifts,
-        "median_r": round(float(np.median(arr)), 4),
-        "p05_r": round(float(np.percentile(arr, 5)), 4),
-        "p95_r": round(float(np.percentile(arr, 95)), 4),
-        "max_r": round(float(np.max(arr)), 4),
+        "median_r": round(med_r, 4),
+        "p05_r": round(p05_r, 4),
+        "p95_r": round(p95_r, 4),
+        "max_r": round(max_r, 4),
     }
+    if return_exact:
+        return out, {"median_r": med_r, "p05_r": p05_r, "p95_r": p95_r, "max_r": max_r}
+    return out
 
 
 def cyclic_closures_ms(pair_lags: dict[str, float]) -> dict[str, float]:
@@ -1209,23 +1230,27 @@ def detect_sw_clicks_calibrated(
     peaks, _ = find_peaks(robust_z, height=6.5, distance=20)
 
     sw_clicks = []
+    sw_z_exact: list[float] = []
+    sw_cent_exact: list[float] = []
+    sw_rat_exact: list[float] = []
     hf_clicks = 0
     long_dur_clicks = 0
     nar_clicks = 0
     masked_diskwrite = 0
+    masked_unmasked_classes = {"n_sw": 0, "n_hf": 0, "n_long_duration": 0, "n_narrowband": 0}
     nar_pre_t = 0
+    nar_pre_t_peak_freqs_khz: list[float] = []
     tmod_span_counts = {"n_sw": 0, "n_hf": 0, "n_long_duration": 0, "n_narrowband": 0}
     for pk in peaks:
         t_s = pk * 0.001
         t_rf = (s0_samples / sr + t_s) % 75.0
-        if mask_diskwrite_boundary:
-            if t_rf <= 0.10 or (3.00 <= t_rf <= 3.75):
-                masked_diskwrite += 1
-                continue
+        in_boundary_mask = mask_diskwrite_boundary and (t_rf <= 0.10 or (3.00 <= t_rf <= 3.75))
         c0 = max(0, (pk - 3) * win)
         c1 = min(len(xc), (pk + 5) * win)
         seg = xc[c0:c1]
         if len(seg) < 512:
+            if in_boundary_mask:
+                masked_diskwrite += 1
             continue
         spec = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))) ** 2
         ff = np.fft.rfftfreq(len(seg), 1.0 / sr)
@@ -1233,25 +1258,43 @@ def detect_sw_clicks_calibrated(
         fm, sm = ff[m], spec[m]
         above10 = fm[sm >= 0.1 * float(sm.max())]
         bw_khz = float(len(above10) * (fm[1] - fm[0]) / 1000.0)
+        peak_freq_khz = float(fm[int(np.argmax(sm))]) / 1000.0
         e_sw = float(np.sum(spec[(ff >= 1500.0) & (ff <= 12000.0)]))
         e_hf = float(np.sum(spec[(ff >= 20000.0) & (ff <= 55000.0)]))
         rat_db = 10.0 * math.log10((e_sw + 1e-18) / (e_hf + 1e-18))
         cent_khz = float(np.sum(fm * sm) / (np.sum(sm) + 1e-18)) / 1000.0
         loc = env[max(0, pk - 10) : min(nb, pk + 11)]
         dur_ms = int(np.sum(loc > 0.30 * env[pk]))
+        if in_boundary_mask:
+            masked_diskwrite += 1
+            if bw_khz < 1.5:
+                masked_unmasked_classes["n_narrowband"] += 1
+            elif rat_db >= 5.0 and 1.5 <= cent_khz <= 12.5:
+                if dur_ms <= 12:
+                    masked_unmasked_classes["n_sw"] += 1
+                else:
+                    masked_unmasked_classes["n_long_duration"] += 1
+            else:
+                masked_unmasked_classes["n_hf"] += 1
+            continue
         in_span = count_tmod_span is not None and (count_tmod_span[0] <= t_rf <= count_tmod_span[1])
         if bw_khz < 1.5:
             nar_clicks += 1
             if pre_t_s is not None and t_s < pre_t_s:
                 nar_pre_t += 1
+                nar_pre_t_peak_freqs_khz.append(peak_freq_khz)
             if in_span:
                 tmod_span_counts["n_narrowband"] += 1
         elif rat_db >= 5.0 and 1.5 <= cent_khz <= 12.5:
             if dur_ms <= 12:
+                z_exact = float(robust_z[pk])
+                sw_z_exact.append(z_exact)
+                sw_cent_exact.append(cent_khz)
+                sw_rat_exact.append(rat_db)
                 sw_clicks.append(
                     {
                         "t_s": round(t_s, 3),
-                        "robust_z": round(float(robust_z[pk]), 1),
+                        "robust_z": round(z_exact, 1),
                         "cent_khz": round(cent_khz, 2),
                         "bw_khz": round(bw_khz, 2),
                         "rat_1_5_12_vs_20_55_db": round(rat_db, 1),
@@ -1276,15 +1319,23 @@ def detect_sw_clicks_calibrated(
         "n_long_duration": long_dur_clicks,
         "n_narrowband": nar_clicks,
         "n_masked_diskwrite_boundary": masked_diskwrite,
-        "med_robust_z": round(float(np.median([c["robust_z"] for c in sw_clicks])), 1) if sw_clicks else 0.0,
-        "med_cent_khz": round(float(np.median([c["cent_khz"] for c in sw_clicks])), 2) if sw_clicks else 0.0,
-        "med_rat_1_5_12_vs_20_55_db": (
-            round(float(np.median([c["rat_1_5_12_vs_20_55_db"] for c in sw_clicks])), 1) if sw_clicks else 0.0
-        ),
+        "med_robust_z": round(float(np.median(sw_z_exact)), 1) if sw_z_exact else 0.0,
+        "med_cent_khz": round(float(np.median(sw_cent_exact)), 2) if sw_cent_exact else 0.0,
+        "med_rat_1_5_12_vs_20_55_db": round(float(np.median(sw_rat_exact)), 1) if sw_rat_exact else 0.0,
         "candidate_times_s": [c["t_s"] for c in sw_clicks],
     }
+    if mask_diskwrite_boundary and masked_diskwrite > 0:
+        out["masked_boundary_unmasked_classes"] = masked_unmasked_classes
     if pre_t_s is not None:
-        out["n_narrowband_before_t_s"] = {"cutoff_s": round(pre_t_s, 5), "count": nar_pre_t}
+        out["n_narrowband_before_t_s"] = {
+            "cutoff_s": round(pre_t_s, 5),
+            "count": nar_pre_t,
+            "peak_freq_khz_range": (
+                [round(min(nar_pre_t_peak_freqs_khz), 3), round(max(nar_pre_t_peak_freqs_khz), 3)]
+                if nar_pre_t_peak_freqs_khz
+                else None
+            ),
+        }
     if count_tmod_span is not None:
         out["unmasked_peaks_in_tmod_span"] = {
             "t_mod_75s_span": [count_tmod_span[0], count_tmod_span[1]],
@@ -1432,7 +1483,7 @@ def ship_forensics(
 def make_synthetic_clicks(
     sr: int, n_samples: int, times_s: tuple[float, ...], freq_hz: float, amp: float
 ) -> np.ndarray:
-    """Create synthetic broadband Gaussian-windowed clicks (2.68 kHz analytic / 2.75 kHz Hann-windowed -10 dB BW)."""
+    """Create synthetic broadband Gaussian-windowed clicks (2.68 kHz analytic / 2.625-2.750 kHz Hann-windowed -10 dB BW)."""
     sig = np.zeros(n_samples, dtype=np.float64)
     half = int(0.008 * sr)
     t = np.arange(-half, half, dtype=np.float64) / sr
@@ -1634,16 +1685,19 @@ def run_audit(
     f08_early_max_clos_hilb = max(abs(v) for v in clos_08_early_hilb.values())
     f08_late_max_clos_hilb = max(abs(v) for v in clos_08_late_hilb.values())
     f08_n_late_viol_1475 = sum(1 for v in viol_08_1113_late_all.values() if v["1475"]["excess_ms"] > 0.0)
-    f08_status = (
-        "two_regime_window_both_close_within_1ms_2_14khz_hilbert_and_exceed_sound_speed"
-        if (
-            f08_early_max_clos_hilb <= 1.0
-            and f08_late_max_clos_hilb <= 1.0
-            and viol_08_1113_early_41["1475"]["excess_ms"] > 0.0
-            and f08_n_late_viol_1475 >= 1
-        )
-        else "regime_check_failed"
+    f08_early_late_differ = any(
+        abs(f08_early_2_14_hilb[k]["lag_s"] - f08_late_2_14_hilb[k]["lag_s"]) > 0.05
+        for k in f08_early_2_14_hilb
     )
+    if not (
+        f08_early_late_differ
+        and f08_early_max_clos_hilb <= 1.0
+        and f08_late_max_clos_hilb <= 1.0
+        and viol_08_1113_early_41["1475"]["excess_ms"] > 0.0
+        and f08_n_late_viol_1475 >= 1
+    ):
+        raise RuntimeError("FLIP08 2008-11-13 two-regime invariant failed")
+    f08_status = "two_regime_window_both_close_within_1ms_2_14khz_hilbert_and_exceed_sound_speed"
 
     # 2. FLIP08 2008-11-24T13:18 (non-closing ambiguous 2-14 kHz peak + 100-800 Hz recorder bursts + 25-60 kHz xcorr)
     w08_bio = load_aligned_stations(data_dir, verified, "f08_bio_1124_1318", nodes=NODES, dur_cap_s=28.0)
@@ -1719,11 +1773,9 @@ def run_audit(
             "r": xc_ab["r"],
             "z": xc_ab["z"],
         }
-    f08_bio_status = (
-        "ambiguous_non_closing_peak_fails_all_4_closures"
-        if all(abs(v) > 5.0 for v in clos_08_1124.values())
-        else "closure_passed_unexpectedly"
-    )
+    if not all(abs(v) > 5.0 for v in clos_08_1124.values()):
+        raise RuntimeError(f"FLIP08 2008-11-24 closure gate unexpectedly passed: {clos_08_1124}")
+    f08_bio_status = "ambiguous_non_closing_peak_fails_all_4_closures"
 
     # 3. FLIP07 2007-11-22T18:49 (clean 3-station 1n/2e/3s alignment; 4w excluded due to internal rf[11] jump!)
     sl_07_1122_4w = load_slice(data_dir, verified, "f07_ship_1122_1849_4w")
@@ -1859,16 +1911,14 @@ def run_audit(
         )
         + 0.0
     )
-    f07_status = (
-        "2_14khz_clipped_z_closed_and_14_30khz_2e_1n_matched_violation_4w_excluded"
-        if (
-            abs(clos_07_1122_123) <= 5.0
-            and f07_ship_14_30_clip["2e-1n"]["lag_s"] == f07_ship_2_14["2e-1n"]["lag_s"]
-            and viol_07_1122["1475"]["excess_ms"] > 0.0
-            and len(jumps_4w_aligned) > 0
-        )
-        else "check_failed"
-    )
+    if not (
+        abs(clos_07_1122_123) <= 5.0
+        and f07_ship_14_30_clip["2e-1n"]["lag_s"] == f07_ship_2_14["2e-1n"]["lag_s"]
+        and viol_07_1122["1475"]["excess_ms"] > 0.0
+        and len(jumps_4w_aligned) > 0
+    ):
+        raise RuntimeError("FLIP07 2007-11-22 3-station benchmark invariant failed")
+    f07_status = "2_14khz_clipped_z_closed_and_14_30khz_2e_1n_matched_violation_4w_excluded"
 
     # 4. FLIP07 2007-11-21T21:49 (12 kHz echosounder: all 7 pings + 6-ping sensitivity + bounce cal models)
     w07_echo = load_aligned_stations(data_dir, verified, "f07_echo_1121_2149", nodes=NODES)
@@ -1959,14 +2009,20 @@ def run_audit(
         pair_xc = {}
         pair_null = {}
         pairs_above_p95 = []
+        r_exact_vals: list[float] = []
         for a, b in PAIRS:
             k = f"{b}-{a}"
-            xc = xcorr_from_envelopes(envs_hf[a], envs_hf[b], sr / 200.0, max_lag_s=2.5)
+            xc, xc_exact = xcorr_from_envelopes(
+                envs_hf[a], envs_hf[b], sr / 200.0, max_lag_s=2.5, return_exact=True
+            )
             pair_xc[k] = {"lag_s": xc["lag_s"], "r": xc["r"]}
-            pair_null[k] = circular_shift_null_max_r(envs_hf[a], envs_hf[b], sr / 200.0, max_lag_s=2.5, n_shifts=60)
-            if pair_xc[k]["r"] > pair_null[k]["p95_r"]:
+            r_exact_vals.append(xc_exact["r"])
+            null_d, null_exact = circular_shift_null_max_r(
+                envs_hf[a], envs_hf[b], sr / 200.0, max_lag_s=2.5, n_shifts=60, return_exact=True
+            )
+            pair_null[k] = null_d
+            if xc_exact["r"] > null_exact["p95_r"]:
                 pairs_above_p95.append(k)
-        r_vals = [v["r"] for v in pair_xc.values()]
         hf_xcorr_2km[label] = {
             "dur_s": round(win_obj["dur_s"], 2),
             "clicks_25_60khz_z12_dist20ms": click_counts,
@@ -1975,8 +2031,8 @@ def run_audit(
             "circular_shift_null_60": pair_null,
             "n_pairs_above_p95": len(pairs_above_p95),
             "pairs_above_p95": pairs_above_p95,
-            "max_pair_r": round(max(r_vals), 4),
-            "min_pair_r": round(min(r_vals), 4),
+            "max_pair_r": round(max(r_exact_vals), 4),
+            "min_pair_r": round(min(r_exact_vals), 4),
             "cyclic_closures": cyclic_closures_ms({k: v["lag_s"] for k, v in pair_xc.items()}),
         }
 
@@ -2038,6 +2094,22 @@ def run_audit(
             ),
         }
 
+    f08_ship_late_burst_check: dict[str, Any] = {}
+    for nd in NODES:
+        a_s0_ship = w08_ship["slices"][nd]["s0"] + w08_ship["offsets"][nd]
+        f08_ship_late_burst_check[nd] = {
+            **active_raw_file_at_sample(w08_ship["slices"][nd]["raw_files"], w08_ship["sr"], a_s0_ship),
+            "band_100_800hz_raw_25_8_27_3s": summarize_boundary_burst_window(
+                w08_ship["signals"][nd],
+                w08_ship["sr"],
+                a_s0_ship,
+                100.0,
+                800.0,
+                t_mod_lo=25.80,
+                t_mod_hi=27.30,
+            ),
+        }
+
     diskwrite_audit = {
         "flip07_20071123_1602_rf0": detect_diskwrite_bursts(
             sl_quiet["x"], sl_quiet["sr"], tf07_f, tf07_db, sl_quiet["s0"]
@@ -2046,6 +2118,7 @@ def run_audit(
             sl_diskw["x"], sl_diskw["sr"], tf07_f, tf07_db, sl_diskw["s0"]
         ),
         "flip08_20081124_1318_all4_v2_00q": f08_bio_diskwrite,
+        "flip08_20081113_1537_all4_25_8_27_3s_check": f08_ship_late_burst_check,
     }
 
     tf07_50 = float(np.interp(50.0, tf07_f, tf07_db))
@@ -2137,6 +2210,21 @@ def run_audit(
         2,
     )
 
+    n_full_match_early = sum(
+        1
+        for k in f08_ship_2_14
+        if abs(f08_ship_2_14[k]["lag_s"] - f08_early_2_14_hilb[k]["lag_s"]) <= 0.002
+    )
+    max_clos_5_10 = max(abs(v) for v in f08_transition_5s["5_10s"]["hilbert_closures_ms"].values())
+    max_clos_8_13 = max(abs(v) for v in f08_transition_5s["8_13s"]["hilbert_closures_ms"].values())
+    dt_3s_vs_4w_s = (
+        datetime.fromisoformat(f08_bio_raw_file_starts["4w"]["rf_t0_utc"])
+        - datetime.fromisoformat(f08_bio_raw_file_starts["3s"]["rf_t0_utc"])
+    ).total_seconds()
+    max_non3s_lf_s = max(
+        abs(f08_bio_lf_all[k]["lag_s"]) for k in ("2e-1n", "4w-1n", "4w-2e")
+    )
+
     result: dict[str, Any] = {
         "verified_core_files": len(verified),
         "geometry": geometry,
@@ -2152,9 +2240,10 @@ def run_audit(
                 "status": f08_status,
                 "regime_shift_note": (
                     f"Full-window 2-14 kHz Hilbert misses ({clos_08_hf['1n-2e-3s_ms']:+.1f} / "
-                    f"{clos_08_hf['2e-3s-4w_ms']:+.1f} ms) come from mixing 5 pairs from [0, 10 s] with "
+                    f"{clos_08_hf['2e-3s-4w_ms']:+.1f} ms) come from mixing {n_full_match_early} pairs from [0, 10 s] with "
                     f"3s-2e ({f08_late_2_14_hilb['3s-2e']['lag_s']:+.3f} s) from [10 s, end]. "
-                    f"10.0 s is an analysis split point (5-10 s already mixes regimes; 8-13 s already closes at 0.0 ms). "
+                    f"10.0 s is an analysis split point (5-10 s max closure {max_clos_5_10:.1f} ms; "
+                    f"8-13 s max closure {max_clos_8_13:.1f} ms). "
                     f"Max 2-14 kHz Hilbert closures: early {f08_early_max_clos_hilb:.1f} ms, late {f08_late_max_clos_hilb:.1f} ms; "
                     f"late 14-30 kHz closes <= {max(abs(v) for v in clos_08_late_14_30_hilb.values()):.1f} ms, "
                     f"while early 14-30 kHz closes <= {max(abs(v) for v in clos_08_early_14_30_hilb.values()):.1f} ms in Hilbert "
@@ -2224,10 +2313,10 @@ def run_audit(
                 "lf_1_000s_mechanism_note": (
                     f"FLIP08 (V2.00Q) shows synchronous raw-file-phase recorder bursts near 3.2-3.5 s "
                     f"and again near 26.0 s and 27.0 s after raw-file start; 3s starts rf[{f08_bio_raw_file_starts['3s']['rf_idx']}] "
-                    f"at {f08_bio_raw_file_starts['3s']['rf_t0_utc']} (1.000 s earlier than 1n/2e/4w rf[0] at "
-                    f"{f08_bio_raw_file_starts['4w']['rf_t0_utc']}), matching 0.000 s among 1n/2e/4w and ~+/-1.0 s "
-                    f"(3s-1n {f08_bio_lf_all['3s-1n']['lag_s']:+.3f}, 3s-2e {f08_bio_lf_all['3s-2e']['lag_s']:+.3f}, "
-                    f"4w-3s {f08_bio_lf_all['4w-3s']['lag_s']:+.3f} s); masking early+26-27 s burst windows "
+                    f"at {f08_bio_raw_file_starts['3s']['rf_t0_utc']} ({dt_3s_vs_4w_s:.3f} s earlier than 1n/2e/4w rf[0] at "
+                    f"{f08_bio_raw_file_starts['4w']['rf_t0_utc']}), matching max |lag|={max_non3s_lf_s:.3f} s among 1n/2e/4w and "
+                    f"3s-1n {f08_bio_lf_all['3s-1n']['lag_s']:+.3f}, 3s-2e {f08_bio_lf_all['3s-2e']['lag_s']:+.3f}, "
+                    f"4w-3s {f08_bio_lf_all['4w-3s']['lag_s']:+.3f} s; masking early+26-27 s burst windows "
                     f"accounts for {f08_bio_lf_ablation['mask_0_0_1_3_0_3_75_and_25_9_27_1s']['lag_1_000s_dot_product_share_pct']:.2f}% "
                     f"of the +1.000 s dot product."
                 ),
@@ -2385,8 +2474,8 @@ def run_selftest() -> None:
                 f"Expected shifted xcorr lag {exp_lag:.3f} s for {k_p}, got {xc_lags[k_p]:.3f} s"
             )
         xc_clos = cyclic_closures_ms(xc_lags)
-        assert all(abs(v) <= 2.0 for v in xc_clos.values()), (
-            f"Shifted signal xcorr closures failed: {xc_clos}"
+        assert all(v == 0.0 for v in xc_clos.values()), (
+            f"Shifted signal xcorr closures failed exact 0.0 ms check: {xc_clos}"
         )
     viol = speed_violations(lags["4w-1n"], 1428.5)
     assert viol["1475"]["excess_ms"] > 220.0, f"Expected speed violation, got {viol}"
