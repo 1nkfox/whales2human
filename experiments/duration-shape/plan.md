@@ -39,3 +39,14 @@ Require two available candidates in every contest. Rebuild rosters
 after exclusions, requiring two dates per ID before splitting.
 Report raw counts, row locators and independent reconstruction.
 No inference of intent, reception or biological recognition.
+
+## Diagnostic after seeing scores
+
+Duration gave 57.08% on 171 calls and 43.49% on the 83 with
+prior profiles. Only one pair supported fully shared days.
+The centered closing difference was −4.50 points. To separate
+selection from the choice of references, keep the original
+predictions on precisely the 83 prior-eligible calls, the 36
+fully date-matched calls and the 87 with common reference days.
+Compare these to their restricted-reference predictions. Do not
+change the thresholds or treat these comparisons as new data.
