@@ -49,11 +49,11 @@ These are the 12 most linked sources. A page can link several. A link may credit
 
 ## Before you propose
 
-**Another voice's timing (reply).** Beat the wearer's own calling cycle first. [All other-voice features together](failed/omnibus-voices.md) added nothing to it at the planned size. Then choose the control with care: [the same 107 pairs](failed/fixed-roles.md) exceeded one timing control and fell below another. A shared trigger can [imitate a reply](failed/hidden-starter.md), and [partial annotation cannot show silence](failed/matched-reply.md).
+**Another voice's timing (reply).** Beat the wearer's own calling cycle first. [All other-voice features together](failed/omnibus-voices.md) missed the planned gain of 0.02 bits over it, which does not exclude a gain. Then choose the control with care: [the same 107 pairs](failed/fixed-roles.md) exceeded one timing control and fell below another. A shared trigger can [imitate a reply](failed/hidden-starter.md), and [partial annotation cannot show silence](failed/matched-reply.md).
 
 **What another voice says (content).** Repetition is the forecast to beat. When two voices differed in click count, the wearer [repeated its own](failed/count-copy.md) in 28 of 38 cases and matched the other in 6. Repeating its last pace missed by [51 ms against 98 ms](failed/recipient-pace.md) for the model with the other voice. Also check a coda the whale could not have heard yet: it [fitted as well as the heard one](failed/rubato-pull.md).
 
-**Another whale's movement.** Ask whether the response had already begun. In two persuasive dives the listener had [tilted down before the call](failed/descent-command.md). Its own earlier descent [explained 10 of 12](failed/paired-stay.md) apparent stays. Try the cue from the future as well: an [impossible later buzz](failed/buzz-time-direction.md) scored about the same as the real one.
+**Another whale's movement.** Ask whether the response had already begun. In two persuasive dives the listener had [tilted down before the call](failed/descent-command.md). Its own earlier descent [predicted the outcome in 10 of 12 cases](failed/paired-stay.md), including 6 of the 8 stays. Try the cue from the future as well: an [impossible later buzz](failed/buzz-time-direction.md) scored about the same as the real one.
 
 **Another whale's hunting.** 40 of the 46 pages link the same family of Norwegian tag records. Confirm that the tags were on [two whales](failed/two-tags.md) and that the whales were [near each other](failed/norway-pair-separation.md). A gain on one set of pairs [did not hold on the next](failed/delayed-buzz.md), and hiding the order of the buzzes [did better than keeping it](failed/buzz-locality.md).
 
