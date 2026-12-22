@@ -15,7 +15,10 @@ def load(path):
 
 
 def rests(depth, pitch, steep=50, least=180, join=120, deepest=40):
-    """Start, end and first posture of every rest dive, in seconds of the tag."""
+    """Start, end and first posture of every rest dive, in seconds of the tag.
+
+    Pieces shorter than `least` are dropped first, the others are joined after that.
+    """
     v = pd.Series(pitch).rolling(60, center=True).median().values
     ok = (np.abs(v) > steep) & (depth > 2) & (depth < deepest)
     e = np.diff(np.r_[0, ok.astype(int), 0])

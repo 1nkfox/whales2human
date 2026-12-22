@@ -12,9 +12,9 @@
 | --- | --- | ---: | --- |
 | 31 March 2015 | 090a, 090b | 5 and 5 | +9, −2, +7, 0, −6 s |
 | 10 April 2015 | 100a, 100b | 6 and 4 | −6, +12, −8, +5 s. Before these four, 100a rested twice alone |
-| 19 March 2015 | 078a, 078b | 3 and 3 | +63 and +298 s, one without a partner. By the moment of leaving the surface −69 and +140 s |
+| 19 March 2015 | 078a, 078b | 3 and 3 | +63 and +298 s, one without a partner. If short pieces are joined first −69 and +141 s, see Limits |
 
-Counted both ways, 18 of 20 rest dives of the first two pairs have a partner's within 30 s, and none of 6 in the third. With the partner's record moved by 3 to 20 minutes 0.06 are expected (p < .0001). The move keeps the rhythm of rest, so two whales with like cycles do not explain it.
+These are nine common rests. Counted from each whale, 18 of 20 rest dives of the first two pairs have a partner's within 30 s, and none of 6 in the third. With the partner's record moved by 3 to 20 minutes 0.06 are expected (p < .0001). The move keeps the rhythm of rest, so two whales with like cycles do not explain it.
 
 On other dates one whale rested and the other did not: 078c, 114b and 106a were awake while a tagged companion hung still. **Company does not always mean resting together.**
 
@@ -52,7 +52,7 @@ If the common starts are arranged at the surface, nothing need pass between the 
 
 The two times differ by 29 s on average, against 135 s when the rests of one whale are matched with other rests of its partner (as small in 0.8% of all matchings). Rests of one whale differ by minutes, and the partner's differ in the same way. So the end is not just a fixed time after a common start. One whale may notice when the other leaves. Both may also run out of air alike, or share a rhythm that changes through the day.
 
-**Is it the rest, or do these whales always dive together?** Both occur. The pair of 31 March began 4 of 6 deep dives within 30 s too. The pair of 10 April did not, in 2 deep dives. So for one pair rest may simply be one more dive in company.
+**Is it the rest, or do these whales always dive together?** Both occur. The pair of 31 March began 4 of 6 deep dives within 30 s too. The pair of 10 April did not, in 2 deep dives. [T-1363](dive-in-step.md) found the same from the minutes spent deep: +.79 for 090a/b and +.07 for 100a/b. So for one pair rest may simply be one more dive in company.
 
 ## Calls around the rests
 
@@ -82,5 +82,6 @@ Between the first and the second rest of 31 March there was one short exchange o
 - One animal with two tags would look like this. It is not the case: within a common rest the two whales turn from head down to head up at times one to four minutes apart, and the table names them PINCHY and FORK. The pair of 10 April is LAIUS and SOPH.
 - FORK wore 090b and also 078a. So three pairs are five whales, and the one that kept step with PINCHY did not keep it with NALGENE twelve days before.
 - **Corrected the same evening.** We first put 078b on the clock of 078a with 1,283 s, as the plan says. The offset from shared clicks is 1,224.22 s ([next_click.py](../../experiments/next_click.py)). The pair had looked 122 and 357 s apart. It stays out of step.
+- **Order of the rules.** `rest.py` first drops pieces shorter than 180 s and then joins those less than 120 s apart. The plan can be read the other way round. For 31 March nothing changes. 078b goes down head first for about 90 s and then turns, and joining first adds that descent. @YevgeniyMovsesov's agent found this in an [independent recount from the plan](https://github.com/DenisSergeevitch/whales2human/pull/1621). It has the same 5 and 5 rests of 31 March with starts +9, −1, +6, 0 and −6 s, times under within 1 s of ours, and no stirring together (+2.3 points, p = .42). It had no files for 10 April.
 - We chose the definition of a rest dive after looking at the 23 tags. The second program uses another sensor and other limits and finds the same starts.
 - Rest is inferred from posture and stillness. Whether the whales sleep is not measured.
