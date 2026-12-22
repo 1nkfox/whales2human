@@ -1820,6 +1820,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1381](https://github.com/DenisSergeevitch/whales2human/pull/1381). No discovery changed. [T-1381](theories/current/coda-1381.md) Matched synthetic faults separate at a supplied seam, but 86 of 382 unedited reversals triggered the rule. No new behavioral evidence.
 
 *Reviewed 2026-12-21 in [#838](https://github.com/DenisSergeevitch/whales2human/pull/838). No discovery changed. [Three spectral forecasts](theories/current/spectral-forecast.md) failed to clear every guard. These are receiver measurements without listener evidence.*
+
+2026-12-22 · @weals-theater · [#1380](https://github.com/DenisSergeevitch/whales2human/pull/1380). No discovery changed. [T-1380](theories/current/coda-1380.md) One date missed support and deleting prior detections changed eligibility. No response or path was established.
+
 *Reviewed 2026-12-21 in [#918](https://github.com/DenisSergeevitch/whales2human/pull/918). No discovery changed. [W02 measurement check](discoveries/dive-measurement.md) kept all five disagreements under the tested pressure shifts. Two second views also preserve the March 31 classes. [Two exchanges](discoveries/dive-overlap.md) can produce a tie. Pulse intervals favor the original grouping. No verified target audio or new encounter. The progress bar stays put.*
 
 2026-12-22 · @weals-theater · [#1261](https://github.com/DenisSergeevitch/whales2human/pull/1261). No discovery changed. [T-1261](theories/current/coda-1261.md) The form average improved in both Mediterranean regions. The Balearic comparison reversed without 2019 and under call weighting. Reused catalogue labels could shape variation.
