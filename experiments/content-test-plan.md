@@ -85,6 +85,23 @@ Run once with the program frozen in this commit. The test goes to the whales onl
 
 AMI and ICSI are reported beside it and do not decide. If the first condition fails, no whale score is computed and the result is the amount of data needed.
 
+## Confirmation result (22 December 2026, scored once after the plan commit)
+
+**Both conditions hold, so the test may go to the whales.** The program was not changed between the plan commit and this score.
+
+| Unused people | Pairs | Finds people | Finds strangers |
+| --- | ---: | ---: | ---: |
+| **Map Task, 8 other groups** | 897 | **97%** (needed 80%) | **3%** (allowed 10%) |
+| Same, 10% of calls credited to the wrong side | about 850 | | 6% |
+| Same, symbol = size of the run | 897 | 17% | |
+| Same, size of S04 | 157 | 21% | |
+| ICSI meetings | 897 | 72% | 5% |
+| ICSI, twice / four times the data | 1,794 / 3,588 | 83% / 94% | |
+| AMI meetings, 18 other groups | 897 | 49% | 6% |
+| AMI, twice / four times the data | 1,794 / 3,588 | 64% / 90% | |
+
+At the size of S19A the test sees two people solving a task almost always and meetings in half to seven tenths of samples. For meetings, 80% needs roughly 1,800 (ICSI) to 3,600 pairs (AMI). So a miss on whales will speak against close, task-like answering and will not exclude a looser exchange. S04 alone has little power for either. All cells: [content-test-confirm.csv](content-test-confirm.csv).
+
 ## Whales, once
 
 Primary: **S19A**. Second: **S04**. Reported for both: p, the ten largest cells, and the result without the largest date.
@@ -122,3 +139,5 @@ python3 -s -E experiments/content_test.py whales  --data "$D" --people "$P"   # 
 `$D` holds `S19A/s19a.csv`, `S04/*.xls` and `SAMI/ami`. `$P` holds the unpacked `maptask/maptaskv2-2` and `icsi/ICSI`.
 
 ## Revisions
+
+- **2026-12-22.** Added the confirmation result on people. Test, thresholds and readings unchanged. No real whale exchange has been scored. The whale command was tried only on wearers set beside voices of other dates.
