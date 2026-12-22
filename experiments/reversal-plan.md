@@ -140,3 +140,18 @@ change to the original forecast or pass criteria. Preserve both outcomes.
    gaps the other way around. History must be identical and D flip.
    Check that replacing the post-A3 suffix with no records cannot affect
    the inputs. Independently check dev before the one later run.
+
+## Local-history comparison, also before the later run
+
+On development alone the no-A local forecast in 14d129a0 scored .210072
+versus .241072 with the cue in the primary model. The primary rotation
+rank was .08415 and rose to .53596 in pulse-consistent triples. A weak
+baseline could leave room for any cue that moves forecasts toward a
+common rhythm. Before seeing either the cue update to local history
+or the later scores, add one direct comparison. Use exactly the same
+0.9p+0.1D, loss, weights, rotations, minimums, .005 and deletion rules
+with p equal to the local estimate. Do not replace the original model,
+combine models, tune the window or select a new threshold. Compare
+pulse and disjoint subsets separately. Local scores are conditional on
+the same eligible returns and do not use other dates. If the gain fails
+here we lack evidence for an improvement over recent reversal history.
