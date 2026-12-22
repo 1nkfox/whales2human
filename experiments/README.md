@@ -34380,7 +34380,7 @@ verdict `unclear`. Without dives that begin beside a shared click, 3 vs 3.16 and
 ## Dive in step
 
 [T-1363](../theories/current/dive-in-step.md) · [plan](dive-in-step/plan.md) · expected output: [score](dive-in-step/output.txt),
-[checks](dive-in-step/checks.txt), [second program](dive-in-step/recount.txt). Inputs, with hashes in [inputs.sha256](dive-in-step/inputs.sha256):
+[checks](dive-in-step/checks.txt), [second program](dive-in-step/recount.txt), [clock an hour off](dive-in-step/reclock.txt). Inputs, with hashes in [inputs.sha256](dive-in-step/inputs.sha256):
 the v2 `prh10.mat` files of [S06](../SOURCES.md#s06-depth-and-posture) for 17 tags. The checks also read `clall.txt` of
 [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and the table of [S19A](../SOURCES.md#s19a-retagged-deployment).
 Python 3.11 or newer with NumPy and SciPy. `P` is that Python and `D` the input folder, outside the checkout. Under a minute in all, no manual steps.
@@ -34390,6 +34390,7 @@ Python 3.11 or newer with NumPy and SciPy. `P` is that Python and `D` the input 
 "$P" -I experiments/dive-in-step/dive_in_step.py "$D/S06"
 "$P" -I experiments/dive-in-step/checks.py "$D/S06" "$D/S429C/clall.txt" "$D/S19A/s19a.csv"
 "$P" -I experiments/dive-in-step/recount.py "$D/S06"
+"$P" -I experiments/dive-in-step/reclock.py "$D/S06"
 ```
 
 Expect +0.410 (p = 0.0002) on the five known dates and -0.050 (p = 0.6358) on the three unused ones. No sensor trace, click time or call time is printed.
