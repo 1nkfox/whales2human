@@ -219,6 +219,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-590 · Tempo and the next pause](tempo-pause.md) | Can a detector that closes a feeding buzz in real time retain the small gain in pause prediction on unseen deployments? |
 | [T-244 · Locating the receiver sample](receiver-sample.md) | Two different sample predictions in 104 cases. Seek independently timed and localized switches. |
 | [T-639 Opening order and spectral change](spectral-step.md) | Test new dates with independently assigned click spectra and blinded timing labels. |
+| [T-1135 · Template choice after a missing season](coda-1135.md) | Find repeated same-tempo recordings in two areas with verified effort during absences and at least three matched gap years. |
 | [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
 | [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
 | [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
