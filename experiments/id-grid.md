@@ -98,3 +98,60 @@ python3 -IB experiments/id_grid.py ../inputs
 Per-row error vectors and file summaries list 44.1 kHz integer, refined,
 reverse, then 60 kHz integer and refined. The synthetic line adds the
 dense error. Row numbers are one-based worksheet lines.
+
+## Post-score check for competing peaks
+
+**The screen passed on these two dates.** At equal coverage, the gap
+between peaks left 7 errors above 50 µs in 169 rows (4.14%). Ranking by
+peak height alone left 16 (9.47%). Dropping each file in turn left
+6–10 fewer such errors pooled. May 23 contributed just one fewer error.
+Of four original misses above 100 µs, one remained after screening by
+gap and two by height. The gap screen missed a large error in 140b-11
+that height caught.
+
+[Plan addendum](id-grid-plan.md#post-score-screen-for-ambiguous-peaks)
+at 12c505a19, written after seeing the original errors. Following
+[#1140](../theories/failed/coda-1140.md), compare the winning bin to
+the strongest local maximum at least 50 µs away (three or more samples).
+Withhold the lowest quarter rounded down in each completed file by their
+height difference or by the winner's height alone. Earlier rows lose
+ties. Both rankings use only 44.1 kHz waveforms after the original cohort
+selection. No ranking uses the native or dense lag. This is an offline
+comparison with a fixed budget. It does not supply a live threshold.
+
+Each error cell gives counts above 50 µs / above 100 µs for the refined
+delay. Both screens retained the same number per file.
+
+| File or date | Retained / eligible | All rows | Height | Gap |
+|---|---:|---:|---:|---:|
+|140a-2|14/18|2/0|1/0|0/0|
+|140a-3|9/12|3/0|3/0|1/0|
+|140a-15|6/8|1/1|0/0|0/0|
+|140a-16|12/16|3/0|3/0|0/0|
+|140b-11|18/23|3/1|1/0|1/1|
+|140b-12|12/16|1/0|0/0|0/0|
+|140b-13|11/14|1/0|1/0|0/0|
+|140b-14|6/7|0/0|0/0|0/0|
+|140b-25|37/49|2/1|2/1|1/0|
+|May 20|125/163|16/3|11/1|3/1|
+|143a-1|1/1|0/0|0/0|0/0|
+|143a-2|3/3|0/0|0/0|0/0|
+|143a-3|6/7|0/0|0/0|0/0|
+|143a-4|2/2|0/0|0/0|0/0|
+|143a-5|5/6|1/0|0/0|1/0|
+|143a-6|2/2|0/0|0/0|0/0|
+|143a-7|22/29|3/1|3/1|1/0|
+|143a-9|3/3|2/0|2/0|2/0|
+|May 23|44/53|6/1|5/1|4/0|
+|Total|169/216|22/4|16/2|7/1|
+
+The gap withheld 47 rows, including 32 within 50 µs of the reference.
+Small files such as 143a-9 had no rejection budget. An FFT correlation
+and separate local-maximum scan reproduced both dates' counts. The
+same-signal reference still leaves physical error and transfer unresolved.
+
+Replay the [screen](id_grid_screen.py) with the setup above.
+
+```sh
+python3 -IB experiments/id_grid_screen.py ../inputs
+```

@@ -78,7 +78,7 @@ def inputs(root):
             yield tag+"-"+str(num), sheet, audio
 
 
-def read(sheet, audio):
+def read(sheet, audio, estimator=measure):
     x, rate = sf.read(audio, dtype="int16")
     assert rate == 60000 and x.ndim == 1
     table = xlrd.open_workbook(str(sheet)).sheet_by_name("Sheet1")
@@ -102,7 +102,7 @@ def read(sheet, audio):
             elif abs(windows).max() >= 32735:
                 counts["clip"] += 1
             else:
-                kept[line] = np.diff(times), measure(windows)
+                kept[line] = np.diff(times), estimator(windows)
     assert sum(counts.values()) + len(kept) == len(rows)
     print(sheet.stem, "total", len(rows), "kept", len(kept), dict(counts))
     return kept
