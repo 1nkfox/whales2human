@@ -16,6 +16,7 @@ class Check(unittest.TestCase):
         self.assertTrue(np.allclose(c.sensor_time("sw15_090a", t), t))
         self.assertEqual(len(c.WRONG), 2162)
         self.assertAlmostEqual(c.p_upper([0, 1, 2], 2), .5)
+        self.assertAlmostEqual(c.p_upper([0, np.nan, 2], 2), 2 / 3)
 
 
 if __name__ == "__main__":

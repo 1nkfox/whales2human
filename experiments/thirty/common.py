@@ -106,5 +106,7 @@ def shared_mask(a, b, off, margin=30):
 
 
 def p_upper(null, obs):
-    null = np.asarray(null)
+    """One-sided p of obs against the finite null draws (missing draws do not count)."""
+    null = np.asarray(null, float)
+    null = null[np.isfinite(null)]
     return (1 + np.sum(null >= obs)) / (1 + len(null))

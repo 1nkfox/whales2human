@@ -64,6 +64,62 @@ A test **fails** if its *p* exceeds .05 or its own failure condition is met. It
 finding. Only new encounters can confirm it. No test here can show hearing, intent or
 meaning.
 
+## Before scoring
+
+Written on 2026-12-22 after the code and its calibration, before any score. One agent per
+three tests wrote the code. One agent per theme then read it against the plans and fixed
+bugs. The worst: A3's check for doubled clicks counted the wrong events, so A3 could never
+have passed. A date with no events at the true clock could give A1 and A3 the smallest *p*.
+In D1, D2 and D6 one missing pitch value spoiled every later mean. Our shared *p* counted
+missing null draws, which made *p* too small. All 30 self-tests pass. The calibrations are in
+[thirty/calibration](thirty/calibration/). They use wrong clocks or shifted moments only.
+
+**Rules settled now, for all thirty.**
+
+- A date **points the stated way** when its own one-sided *p* is at most .5, that is when
+  its value lies beyond the middle of its own null. Several nulls are not centred on zero,
+  so the sign of the raw value would mislead. Only dates with eligible units count.
+- A *p* from fewer than 999 usable null draws stands, with its smallest possible value
+  stated. This affects B4, C2, C3, C6, D1 and D6.
+- **E1, E4 and E5 ask whether the sources are sound.** Their *p* measures evidence for a
+  fault or a clock. They keep their own outcome classes and still count in the Holm
+  correction, which only makes the other tests harder to pass.
+- E6 needs clocks from E2 and E4. It is calibrated again with their output and scored after them.
+
+**What each test can show**, from its calibration. A non-pass of an underpowered test says
+nothing. Such a test cannot fail, only abstain or remain not shown.
+
+| Test | Calibration | Reading of a non-pass |
+| --- | --- | --- |
+| A1, A2 | A 10-point rise passes in 95% and 100% of tries. Two dates qualify | Fails |
+| A3 | A 5-point rise is seen in 28% of tries | Not shown |
+| A4 | No wrong clock reaches the required five dates and 25 events | Abstains |
+| A5 | 80% power, the bar exactly. The test abstains at 23% of wrong clocks | Fails |
+| A6 | All eight dates qualify. The required control has 72% power | Fails |
+| B1 | Planted effect seen. Cues had already slowed before the coda (SMD −0.59) | Fails, with that caveat |
+| B2, B3 | Power .07 and .02. About 6% of matched moments start clicking within 30 s | Not shown |
+| B4 | Smallest reachable *p* is .27 | Cannot hold |
+| B5 | Three matched onsets on three dates, plan needs eight on four | Abstains |
+| B6 | Power .72 at .05, .15 at the Holm level | Fails |
+| C1 | Null has 21 distinct values, *p* is about .0008 or at least .058 | Fails |
+| C2 | Power .59. 809 of 1,202 shifts usable | Fails |
+| C3 | Smallest reachable *p* about .0066 | Cannot hold |
+| C4 | Power 100% at .05 | Fails |
+| C5 | The outcome never occurs in the null, which has no spread. While debugging, the builder saw that it is 0 on all lingering samples of 078a, 085a and 090a. **Partly unblinded and uninformative** | Uninformative |
+| C6 | Power 100%. Null centred at .74, so most dates point the stated way by default | Fails |
+| D1 | Power .17. False alarms 26% among clocks with a verdict | Uninformative |
+| D2 | Power 0. The plan's minimum of three events a date gave no null at all, so one event a date is used | Abstains or uninformative |
+| D3 | Power .43 | Not shown |
+| D4, D5 | All 2,162 wrong clocks give a verdict. False alarms 8% for D4 | Fails |
+| D6 | Power .16 | Uninformative |
+| E1 | A planted clock step is found in 1% of tries, and the known step on 091a would be missed | Uninformative |
+| E2, E3, E4 | Planted shared stretches and copies are found in 93% or more of tries | By plan |
+| E5 | The stand-in pair recovers its planted pauses exactly | By plan |
+| E6 | Calibrated on stand-ins only. Rerun with E2 and E4 clocks before its score | By plan |
+
+So 12 of the 30 can fail as planned and five are working source checks. The other 13
+cannot show anything on these data, whatever their score. We score them anyway and report them.
+
 ## The tests
 
 Written before any score. Each entry states the sound, caller, recipient, behaviour,
