@@ -1185,3 +1185,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1000](https://github.com/DenisSergeevitch/whales2human/pull/1000). No discovery changed. [T-1000](theories/failed/join-pulse.md) missed its development target. Only one forecast changed in 51 two-tag pauses. The [early return follow-up](experiments/join-advance.md) failed its timing control. One May response precedes click two under uncertain roles. Neither establishes a reaction.*
 
+*Reviewed 2026-12-21 in [#1003](https://github.com/DenisSergeevitch/whales2human/pull/1003). No discovery changed. [T-1003](theories/current/stay-resolution.md) bounds conditional tests on published counts and artificial sequences. It adds no tagged case and does not change W02.*
+
