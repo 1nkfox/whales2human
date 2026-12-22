@@ -10,9 +10,9 @@
 
 ## Result
 
-A stay is one clan at one place on days at most three days apart, each with 10 calls or more. *Near* means that another clan was recorded there within three days, *far* that none was within 14. Stays are compared inside each clan, and the labels are dealt out anew 10,000 times. Above zero means more typical of the own clan. The unit is the usual gap between two stays of one clan.
+A stay is one clan at one place on days at most three days apart, each with 10 calls or more. *Near* means that another clan was recorded there within three days, *far* that none was within 14. Stays are compared inside each clan, and the labels are dealt out anew 10,000 times. Above zero means more typical of the own clan. The unit is the usual gap between two stays of one clan. The bands are the observed value plus and minus the reach of 95% of the dealt sets. They would be confidence intervals only if strangers shifted every stay by the same amount.
 
-| | Near, far | Difference (95%) | p |
+| | Near, far | Difference (shuffle band) | p |
 | --- | ---: | ---: | ---: |
 | Choice of calls | 33, 50 | −0.33 (−0.82 to +0.16) | .19 |
 | **Manner of clicking** | 33, 49 | **−0.60 (−1.06 to −0.15)** | **.0067** |
@@ -20,6 +20,10 @@ A stay is one clan at one place on days at most three days apart, each with 10 c
 | Manner, strangers within one day | 23, 49 | −0.58 (−1.10 to −0.06) | .030 |
 
 The plan set p < .025 for each of the two measures. By that rule the manner speaks for *fitting in*. Badge is not supported by either. A true change of half a spread would be found in only 48% of tries, one of a full spread in 95 to 98%.
+
+## Others who asked
+
+[Leitão and colleagues 2025](https://doi.org/10.7554/elife.96362.3) found that calls other than the identity calls are *more* alike in style between clans that share more waters. That is about years and maps, this page about days. A less typical manner near strangers points the same way, but we cannot tell it from an effect of place. [T-1730](https://github.com/DenisSergeevitch/whales2human/pull/1730) by @AndreyBobrov compares days before and after a neighbor was near, on the same table: 3.8% of the way toward the neighbor (−5% to +27%), undetermined. Neither page shows borrowing.
 
 ## Why we do not call it fitting in
 
