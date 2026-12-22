@@ -25,10 +25,12 @@ also has a different outcome.
 
 Use the 12 selected [Jacobs et al. tags](../../SOURCES.md#s06-depth-and-posture)
 and [Assayag et al. starts](../../SOURCES.md#s19a-retagged-deployment).
-Use Focal 0 in the same deployment with three positive opening gaps,
-12 s of history, 5 s of coverage after mark four and no Focal 1 start from
-one second before onset through mark four. Cut known releases 30 s early.
-Thresholds and chronological shifts are in the plan. Use the preceding
+Require Focal 0, three positive opening gaps, 12 s of history, 5 s of
+coverage after mark four and no Focal 1 start on the same tag from one
+second before onset through mark four. The only row on 114a has Focal 1,
+so 11 of the 12 tags contribute windows. For the five tags with known
+release times the script ends coverage 30 s before release. The plan
+did not specify this buffer. Use the preceding
 10 Hz tick and compare 40 steps starting five ticks later. Unwrap heading,
 weight each step by the cosine of midpoint pitch and interpolate each
 halfway crossing. Pitch sign does not affect the label. With under 3°
