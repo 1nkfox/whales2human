@@ -10588,3 +10588,33 @@ Expect 988 of 991 unchanged nearest calls. Row 2006 reverses order.
 The paired sets are unchanged. Six eligible dates give an equal-date
 mean of +.409806, two-sided sign reference 2/64.
 
+## Received level and coda duration
+
+[T-542 result](../theories/failed/level-duration.md) · [Fixed plan](level-duration-plan.md)
+· [Script](level_duration.py). Obtain the first-sheet workbooks and
+matching mono 60 kHz FLACs from [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings).
+Use the published names in one directory `$D/S04`. Combine the 27
+[launch tables](inputs.sha256) and [audio files](may-audio.sha256)
+with sw140b 19, 21 and 26 from [these pins](sensor-shape.sha256).
+The program checks all 60 file hashes. Eleven of the 27 primary
+recordings have eligible windows. Screen disputed wearer credits
+across all 30 sheets. Expect nine pairs involving alternate views
+and one affected median outside the primary set. No separate dataset license identified.
+Use the original folders under their terms. No data supplied here.
+
+From the repository root in a clean environment, tested with Python 3.14.6,
+run once with an unused output filename or omit the optional details.
+
+```sh
+python3 -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.14.0
+python3 -I experiments/level_duration.py "$D/S04" --details level-rows.tsv
+```
+
+Expect 37 and 13 primary forecasts, equal-date absolute log₂ errors
+.148484117 for repeat and .193974875 for signed, and 393204/702000
+rotations at least as good. The optional local table includes nine
+alternate views. Rows use original sheet numbers, header 1. Columns
+`x` and `wave` give bounded log₂ ratios before scaling. Subtract
+`y` from a forecast column and take its absolute value for that
+row's error. Blank audio fields mark alternate views. No manual scoring.
+
