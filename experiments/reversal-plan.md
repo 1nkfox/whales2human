@@ -155,3 +155,17 @@ combine models, tune the window or select a new threshold. Compare
 pulse and disjoint subsets separately. Local scores are conditional on
 the same eligible returns and do not use other dates. If the gain fails
 here we lack evidence for an improvement over recent reversal history.
+
+## After the later run, attribution of the gain
+
+Frozen 88a933d6 produced 158 and 48 turns. The main forecast gained
+.004855 later and lost .001707 without 103a. The local one gained .008915
+and passed its numerical checks. Later, there were 10/28 versus 7/20
+reversals and the best main weight for disagreement alone was zero.
+Break down the two gains into their exact agreement and disagreement
+contributions, keeping the original date weights. Bound the best common
+weight after deleting each date to test whether a different weight could
+plausibly explain the failure. Also check the fixed scores on dates
+containing both cues, and grouping repeated named wearers. These are
+post-score arithmetic diagnostics on stored predictions. No re-fit,
+new cutoff or new prediction. Keep all results and the planned decision.
