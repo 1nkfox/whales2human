@@ -39,4 +39,4 @@ for depth in (10, 20, 50, 100):
         rest = [passed(t, q[1], depth) for q in dives[t] if (t, q[1]) not in used]
         own.append(x - np.nanmedian(rest))
     print(f"  to {depth:3d} m: first {np.nanmedian(one):5.1f} s, second {np.nanmedian(two):5.1f} s, second quicker in {(diff > 0).sum()} of {ok.sum()}, two-sided p {p:.3f}; "
-          f"lag at the bend {np.median(lag):.1f} s, at this depth {np.nanmedian(np.abs(lag + two - one)):.1f} s; second against its own other dives {np.nanmedian(own):+.1f} s")
+          f"in these pairs lag at the bend {np.median(lag[ok]):.1f} s, at this depth {np.median(np.abs((lag + two - one)[ok])):.1f} s, smaller in {(np.abs(lag + two - one)[ok] < lag[ok]).sum()}; second against its own other dives {np.nanmedian(own):+.1f} s")

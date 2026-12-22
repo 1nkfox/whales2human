@@ -34,7 +34,9 @@ In 7 stays that ended apart the last minute did stand out (rank .80, p = .003). 
 
 ## Does the second one hurry?
 
-Chosen after the score. No sign of it. From bend to 10 m the first took 9.6 s and the second 10.9 s, the second was quicker in 5 of 10, and the lag at 10 m is still 8.0 s. Nor does it dive faster than on its own other dives.
+Chosen after the score, and not shown. From bend to 10 m the first took 9.6 s and the second 10.9 s, the second was quicker in 5 of 10, and the lag there is still 8.0 s.
+Deeper down there is a hint: in the 8 pairs where both passed 50 m within five minutes the lag shrinks from 4.6 to 2.6 s, in 6 of the 8. That is no more than luck gives (p = .34), and at 100 m it is 3.5 s, smaller in 4 of 8.
+The second whale does not dive faster than on its own other dives.
 
 ## Limits
 

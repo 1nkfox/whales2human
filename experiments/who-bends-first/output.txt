@@ -27,10 +27,10 @@ $ checks.py S06
   mean cosine between the headings in the last minute, median +0.96, above .7 in 7 of 10
 
 $ after.py S06
-  to  10 m: first   9.6 s, second  10.9 s, second quicker in 5 of 10, two-sided p 0.262; lag at the bend 7.9 s, at this depth 8.0 s; second against its own other dives +0.3 s
-  to  20 m: first  18.1 s, second  19.4 s, second quicker in 5 of 9, two-sided p 0.664; lag at the bend 7.9 s, at this depth 5.1 s; second against its own other dives +0.2 s
-  to  50 m: first  44.9 s, second  41.6 s, second quicker in 6 of 8, two-sided p 0.336; lag at the bend 7.9 s, at this depth 2.6 s; second against its own other dives -1.0 s
-  to 100 m: first  85.2 s, second  78.7 s, second quicker in 5 of 8, two-sided p 0.297; lag at the bend 7.9 s, at this depth 3.5 s; second against its own other dives -0.1 s
+  to  10 m: first   9.6 s, second  10.9 s, second quicker in 5 of 10, two-sided p 0.262; in these pairs lag at the bend 7.9 s, at this depth 8.0 s, smaller in 5; second against its own other dives +0.3 s
+  to  20 m: first  18.1 s, second  19.4 s, second quicker in 5 of 9, two-sided p 0.664; in these pairs lag at the bend 4.7 s, at this depth 5.1 s, smaller in 4; second against its own other dives +0.2 s
+  to  50 m: first  44.9 s, second  41.6 s, second quicker in 6 of 8, two-sided p 0.336; in these pairs lag at the bend 4.6 s, at this depth 2.6 s, smaller in 6; second against its own other dives -1.0 s
+  to 100 m: first  85.2 s, second  78.7 s, second quicker in 5 of 8, two-sided p 0.297; in these pairs lag at the bend 4.6 s, at this depth 3.5 s, smaller in 4; second against its own other dives -0.1 s
 
 $ recount.py S06
 10 joint departures, median gap between the bends 7.9 s, within 3 s 2, within 10 s 5, second bent before the first was gone 4
