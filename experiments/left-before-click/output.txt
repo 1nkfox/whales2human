@@ -55,3 +55,20 @@ $ codas.py S06 s19a.csv
   joint: 11 departures. With a coda on either tag in the last 60 s: 0, 120 s: 0, 300 s: 1, 600 s: 6; in the 60 s after: 6
   alone: 12 departures. With a coda on either tag in the last 60 s: 0, 120 s: 0, 300 s: 1, 600 s: 3; in the 60 s after: 1
   minutes with both whales above 10 m: 582, with a coda 24 (4.1%), so 0.9 of 23 last minutes expected
+
+$ tag_errors.py clall.txt S06 s19a.csv
+one tag of each pair moved
+  by -10 s: gone before the first click 10 of 14; companion leaves within 10 s 4, within 60 s 11 of 23
+  by  -5 s: gone before the first click 10 of 14; companion leaves within 10 s 8, within 60 s 11 of 23
+  by  +0 s: gone before the first click 10 of 14; companion leaves within 10 s 8, within 60 s 11 of 23
+  by  +5 s: gone before the first click 10 of 14; companion leaves within 10 s 7, within 60 s 10 of 22
+  by +10 s: gone before the first click 10 of 14; companion leaves within 10 s 5, within 60 s 10 of 22
+codas on one tag that the other lists within 1 s, by the depth of the other, while it is on a whale and its list runs
+  0 to 0.5 m: 8 of 194
+  0.5 to 2 m: 17 of 62
+  2 to 5 m: 45 of 59
+  5 to 50 m: 371 of 404
+  50 to 3000 m: 291 of 401
+  by listening tag, above 0.5 m and at 5 to 50 m: sw14_119a 0 of 0 and 68 of 68, sw14_119b 0 of 0 and 64 of 64, sw15_078b 0 of 72 and 9 of 37, sw15_078c 0 of 55 and 0 of 0, sw15_090a 1 of 39 and 119 of 120, sw15_090b 7 of 7 and 111 of 111, sw15_091b 0 of 21 and 0 of 4
+  the minute before the first whale leaves: a tag with a coda list is deeper than 2 m for a median 13% of it, never in 2 of 23
+  the minute after the first whale leaves: a tag with a coda list is deeper than 2 m for a median 100% of it, never in 1 of 23
