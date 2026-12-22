@@ -31,3 +31,17 @@ type, allowing reuse. A single juvenile date precludes population uncertainty.
 Run `python3 -IB experiments/rhythm_stability.py "$D"` on the same
 hash-checked CSVs as #1076. Recalculate primary means from source rows.
 Next seek independent same-context encounters with multiple juveniles.
+
+## Amendment on 2026-12-22 after local scoring
+
+The original plan above remains intact. I read the review after the
+local run, so this clarification is retrospective. The six known
+distances from [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076)
+are all of Tweak's eligible pairs. S01 rows 1498/1499/1500,
+1525/1526/1530 and 1533/1534/1535 form three triples alongside four
+singletons. There are no two-call runs or later pairs for him.
+
+Does extending the adult reference from 82 to 177 pairs change the
+comparison? Even a consistent direction describes one male on 19 March
+2015. His single 5R1 run cannot be omitted, so the overall stability
+verdict is inconclusive. The additional tempo caps are descriptive.
