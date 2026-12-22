@@ -4,7 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T02 · Which click is which across receivers?](cross-phase.md) | Phase changes recovered 7/22 orders. A one-sample change at each cut can overturn every success. | Check window edges and score the full assignment on new dates. |
+| [T02 · Which click is which across receivers?](cross-phase.md) | Phase changes recovered 7/22 orders. A later 22/22 fourth-click assignment fell to 1/22 in both directions when any rank could compete. | Test absent partners and independently verified ambiguous times. |
 | [T01 Peak placement](peak-placement.md) | Buzz timing saved .000050 vs own history, below .0005 | Test against verified arrival times. |
 | [T-515 · Size of the repeat adjustment](buzz-ceiling.md) | Even the best common symmetric adjustment in hindsight gained .000396 against .001 required. | Compare against B alone on new pairs. |
 | [T-1241 Recent buzz and a brief stroke peak](buzz-pulse.md) | 37/319 vs 28/319 but Brier loss rose from .094643 to .094793. | Check actual arrivals and ongoing effort. |
