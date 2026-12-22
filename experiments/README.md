@@ -39694,6 +39694,17 @@ in order are change in absolute travel, next absolute travel and the
 earlier change. Summary columns follow that order. Bounds show maximum
 pair count then minimum and maximum wins.
 
+## Broken clocks
+
+[Plan](broken-clocks-plan.md) · [T-1627 · Broken trains](../theories/failed/broken-clocks.md) · Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -I experiments/broken_clocks.py ../clall.txt
+python -I experiments/broken_clocks_check.py ../clall.txt
+```
+
+Zero of ten candidate pairs matched. The positive control gave three separated minutes and the strongest cross-date decoy one. A separate endpoint-bin enumeration compared elapsed times directly and recovered zero candidate hits, 21 control origins and both additional ab origins.
+
 ## T-784 Depth surprise
 
 [Plan](depth-surprise-plan.md) · [Further checks](depth-surprise-check.md) · [Report](../theories/failed/depth-surprise.md)
