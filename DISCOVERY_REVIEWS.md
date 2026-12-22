@@ -1323,3 +1323,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#630](https://github.com/DenisSergeevitch/whales2human/pull/630). No discovery changed. [T-630 Azores order](theories/failed/azores-order.md) cannot resolve response order from nearby marks.*
 
+*Reviewed 2026-12-21 in [#639](https://github.com/DenisSergeevitch/whales2human/pull/639). No discovery changed. The [spectral step test](theories/current/spectral-step.md) missed its gain and sign criteria on reused dates and establishes no listener response.*
+

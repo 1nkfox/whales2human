@@ -751,6 +751,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#616](https://github.com/DenisSergeevitch/whales2human/pull/616) | [T-244](theories/current/receiver-sample.md) | Reuse [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) inputs from the Dominica Sperm Whale Project. [S01](#s01-dominica-dialogues) dates only, [S19A](#s19a-retagged-deployment) click timing and credits for matching and lag histories, [S58B](#s58b-spectral-labels) hand a/i labels (both tables checked), [S06](#s06-depth-and-posture) v2 pressure and pitch for local samples, movement histories and ten-second outcomes. No new source or redistributed rows. |
 | 2026-12-21 | @weals-theater · [#622](https://github.com/DenisSergeevitch/whales2human/pull/622) | [T-622](theories/failed/peak-carry.md) | [S622Z](#s622z-dominica-peak-rates) · Use Zaffina et al. 1.0.0 DSWP and CETI event summaries for the same wearer’s next duration. Rebuild DSWP peak rates from detector times and perturb one click. No source rows distributed. |
 | 2026-12-21 | @TeaOwl · [#630](https://github.com/DenisSergeevitch/whales2human/pull/630) | [T-630 Azores order](theories/failed/azores-order.md) | [S365O](#s365o-azores-arrival-angles) via [#365](https://github.com/DenisSergeevitch/whales2human/pull/365). Group cross and orange columns, match nearest groups and test order bounds and circular shifts. |
+| 2026-12-21 | @weals-theater · [#639](https://github.com/DenisSergeevitch/whales2human/pull/639) | [T-639](theories/current/spectral-step.md) | Reuse [Beguš S03](#s03-galapagos-codas) dates, coda keys, first four intervals and first five per-click spectral codes. Compare the first two gap orders and check timing precision and interior clicks. No input rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -806,6 +807,8 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 ## S03 Galapagos codas
 
 **Gašper Beguš**, depositor of [Spectral properties of sperm whale coda vowels off Galápagos Islands, Ecuador](https://osf.io/xbaur/) (2026). [CSV](https://osf.io/download/tgn2u/) named `codasp.galapagos.20260423.csv`. The launch analysis used dates and intervals only, independently of the vowel categories. [T-560](theories/failed/prefix-mix.md) also uses the supplied per-click codes and whole-coda classifications. SHA-256 `7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d`. No separate dataset license was apparent in the project metadata. Retrieve from OSF. The archive is separate from S02, which itself contains some Galápagos recordings.
+
+[T-639](theories/current/spectral-step.md) also uses the first five positions of the supplied per-click spectral code string. It does not use the whole-coda classification.
 
 ## S04 May recordings
 
