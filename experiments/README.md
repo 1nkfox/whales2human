@@ -28397,6 +28397,45 @@ test prediction, outcome and last history row on both tags.
 [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
 
 
+## Has the other coda ended
+
+[Plan](coda-end-plan.md) · [scorer](coda_end.py) · [independent recount](coda_end_check.py) · [post hoc simulations](coda_end_posthoc.py) · [recorded outputs](coda-end-checks.md) · [result](../theories/failed/coda-end.md).
+
+Inputs under `$D`: the [S19A](../SOURCES.md#s19a-retagged-deployment) table, [S01](../SOURCES.md#s01-dominica-dialogues)'s `DominicaCodas.csv` and, under `$D/S04`, the [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) with the overlapping views sw140b 19, 21 and 26 ([hashes](sensor-shape.sha256)). No audio. The scorer imports four scripts of the parent PRs, unchanged and checked by SHA-256. The recount uses none of them. From the repository root, with `D` an absolute path that already holds `S04`:
+
+```sh
+(
+set -euo pipefail
+mkdir -p "$D/S01" "$D/S19A" "$D/t465" "$D/t738" "$D/t929" "$D/t548"
+R=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$R/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "$R/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+get() { curl -fsSL --retry 2 "$R/$1/whales2human/$2/experiments/$3" -o "$D/$4/$3"; }
+for f in own_cycle.py own-cycle.sha256; do get Takexito 82356744f9dd2a83442171f62051976493ed624e $f t465; done
+for f in join_cycle.py join-cycle.sha256; do get Takexito ac71332f17fc70c5a177012e5c03218cd2b164c8 $f t548; done
+get lemonleks b9d73c0ab9e337f28db918db73f612f02e9b163f own_cycle_2018.py t738
+for f in catch_up.py catch-up.sha256; do get lemonleks 1f4b3aac044480cd47a1890736950c6bea6836e1 $f t929; done
+cp experiments/inputs.sha256 experiments/sensor-shape.sha256 "$D/t738/"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 xlrd==2.0.2
+P="$D/env/bin/python"
+"$P" -I experiments/coda_end.py "$D" --test
+"$P" -I experiments/coda_end.py "$D" --gate
+"$P" -I experiments/coda_end.py "$D"
+"$P" -I experiments/coda_end_check.py "$D"
+"$P" -I experiments/coda_end_posthoc.py "$D" --silence
+)
+```
+
+Tested with Python 3.13.3 on macOS. The scored run takes about 3 minutes, the recount 1, `--silence` 2 and everything else seconds. The simulations need `fork` (Linux or macOS) and are slow: `coda_end.py "$D" --power 200 --procs 6` took 21 minutes, `coda_end_posthoc.py "$D" --procs 6` 26 minutes and `coda_end_posthoc.py "$D" --profile --procs 10` 6 minutes, on a busy laptop.
+
+**Expected output.**
+- **Gate.** The three anchors pass (hazard ratios 0.775679, 0.676369 and 0.729940), with 3,682 cue codas in 370 blocks.
+- **Scored run.** Pooled end edge z +0.9225 at 0.15 s, p 0.6684. Release edge z −2.2920, p 0.0574. It ends its primary part with "READING: the coda's start is enough".
+- **Recount.** 2,810 starts; 568, 617 and 644 of them at the end edge for the three delays; the same reading.
+- **Early excess** (`--profile`). In the first second, 534 starts against 315.0 expected while the coda ran and 52 against 29.7 after it had ended. If the excess and the shortage really seen were tied to the end, 47% of 400 data sets would show it (29% without the shortage).
+
 ## ADEON 3D foraging listener
 
 [T-1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) · [Report](../theories/failed/adeon-3d-listener.md) · [Frozen plan](adeon-listener-plan.md) · [Primary scorer](adeon_listener.py) · [Blind checker](adeon_listener_check.py) · [Checksums](adeon-listener.sha256).

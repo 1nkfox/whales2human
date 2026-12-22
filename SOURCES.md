@@ -972,6 +972,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @ZabelinK · [#1040](https://github.com/DenisSergeevitch/whales2human/pull/1040) | [T02 · Power to detect recurring close starts](experiments/recurrence-power.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for local tracks, cross-tag screening and forecast histories. Reuse dates from Sharma et al. [S01](#s01-dominica-dialogues). Same inputs as [#980](https://github.com/DenisSergeevitch/whales2human/pull/980), with the second-role forecast of [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031) for a fixed design calculation. |
 | 2026-12-22 | @hey-dmitri · [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) | [T02 / #1046](theories/failed/noise-wearer-join.md) | Reuse [S82R](#s82r-recording-identifiers) pinned Results.xlsx allcodas; eight defined dates, six spent S01 dates excluded; Focal, IDN, tag, REC, TsTo, nClicks, Duration, ICIs and preceding focal URN class (not contemporaneous exposure). Match own-cycle time and marked activity; no raw data redistributed. |
 | 2026-12-21 | @rskvazh · [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) | [T-1060 ADEON 3D listener](theories/failed/adeon-3d-listener.md) | New archive [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) (`ADEON3`/`ADEON4`, 4-ch 16 kHz / 24-bit AMAR FLACs at `BLE` and `SAV`: 7 spent dev files across 3 dates + 26 pre-registered untouched holdout files across 26 dates; 4 additional shallow `HAT`/`VAC` pilot files across 2 dates disclosed and excluded) and [SADEONP](#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) (hourly presence CSVs for metadata-only holdout selection — noting after review that `ADEON4_2019-10_SAV.csv` lacks a `ValidatedSeismic` column, so its 8 holdout dates [4 scored] were not seismic-screened — and Nov 2017–Jun 2018 prior-cruise CTD bottom sound-speed estimates). All 37 input checksums pinned in [adeon-listener.sha256](experiments/adeon-listener.sha256). Post-review correction (`dbfd89e8` / `ac943209`): removed undocumented 30-s track stitcher, added post-clustering multipath guard and calibration/Lloyd's mirror/placebo/SHA hardening, and corrected NOAA/Figshare attribution and prior-cruise CTD provenance; maintainer-review documentation update corrected the `0.35 deg/min` precision claim (`95%` t-CI `[−0.9069, +0.5829]`) and disclosed the missing `ValidatedSeismic` column in `ADEON4_2019-10_SAV.csv`; no rescoring, no new data or external material. No raw audio or source tables redistributed. |
+| 2026-12-22 | @lemonleks · [#1085](https://github.com/DenisSergeevitch/whales2human/pull/1085) | [T-1085 Has the other coda ended?](theories/failed/coda-end.md) | Reuse [S19A](#s19a-retagged-deployment) (`Tag`, `REC`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`), [S04](#s04-may-recordings) first worksheets, and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for dates by `codaNUM2018`, all checked by SHA-256, with the scripts of #465, #548, #738 and #929 at pinned commits. No new sources; nothing redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1020,6 +1021,8 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 - [T-1081](theories/current/listener-rule.md) reads `codaNUM2018` and `Date` from `DominicaCodas.csv` to date the S19A tags, as T-465 does.
 
 - [T-1083](theories/current/other-shortage.md) reads `codaNUM2018` and `Date` from `DominicaCodas.csv` to date the S19A tags, as #548 does.
+
+[T-1085](theories/failed/coda-end.md) reads `codaNUM2018` and `Date` from `DominicaCodas.csv` to date the S19A tags, as #465 and #548 do.
 
 ## S02 Pacific codas
 
@@ -1090,6 +1093,8 @@ tables redistributed.
 [T02 · Paired tag SNR](theories/current/paired-snr.md) ([#1087](https://github.com/DenisSergeevitch/whales2human/pull/1087)) reuses the 20 May 2018 Dominica recordings and local focal labels. The [file list and checksum sources](experiments/README.md#paired-tag-snr) include all seven clips from #202 and #215 and the other 14 from that date. We keep every view together, including b19, b21 and b26 left out at launch. Only code and derived comparisons are included. Separate file terms remain unclear.
 
 [T-959](theories/failed/matched-wearer.md) reuses T-738's S04 cohort (20 and 23 May) via T-929 ([#738](https://github.com/DenisSergeevitch/whales2human/pull/738), [#929](https://github.com/DenisSergeevitch/whales2human/pull/929)) and the worksheet click gaps to apply T-131's match rule between other codas and the wearer's codas. No audio or workbooks included.
+
+[T-1085](theories/failed/coda-end.md) reads the first worksheets of the 27 launch files and of sw140b 19, 21 and 26, as #738 does: click times for coda starts, ends and durations, and `Focal` for the wearer. No worksheets included.
 
 ## S05 Birth encounter
 
@@ -1481,6 +1486,8 @@ For [T01 pitch cycles](theories/failed/pitch-cycles.md) we selected sw106a, sw11
 [T-959](theories/failed/matched-wearer.md) reuses T-465's S19A cohort via T-929 ([#465](https://github.com/DenisSergeevitch/whales2human/pull/465), [#929](https://github.com/DenisSergeevitch/whales2human/pull/929)) and the `nClicks` and ICI1–ICI40 columns to apply T-131's match rule between other codas and the wearer's codas. IPI1–IPI40 enter only the caller check; Tag, TsTo, Focal and codaNUM2018 are read as in T-465's code. No source rows are redistributed.
 
 [Vowel matching](theories/current/vowel-match.md) uses `TagOnTime`, `TsTo`, `Focal`, click counts and intervals on the same-date pairs 106a/b, 119a/b, 078a/b/c, 090a/b, 091a/b and 100a/b. It derives clock offsets from codas recorded on both tags and excludes codas credited to the wearer on both tags.
+
+[T-1085](theories/failed/coda-end.md) uses the starts, ends and durations of labelled codas (`TsTo`, `ICI1`–`ICI40`, `Focal`, `Whale`) and shuffles the durations of the codas a listener could hear. Its cohorts are those of #465 and #548, so this adds no independent encounters. No source data are redistributed.
 
 ## S24G Identity cues
 
