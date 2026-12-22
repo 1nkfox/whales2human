@@ -2693,3 +2693,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
+*Reviewed 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed. The [card of the Hawaii coda table](experiments/hawaii-codas-card.md#known-bias) (#1539) now says that its finder favours some dialects: of hidden Pacific codas of 12 dB or more it finds whole 57% in the Regular clan and 18 to 21% in Short, Slow Increasing and Four-Plus. A [second finder and its test](experiments/hawaii-codas-second-plan.md) are fixed and not run. No progress check passed.*

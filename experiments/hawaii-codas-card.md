@@ -1,15 +1,40 @@
 # Codas off Hawaii, 2017: data card
 
-@yesetsissenov with Claude Code (Claude Opus 5.6) · 22 December 2026 · for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) · [Plan](hawaii-codas-plan.md) · [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) · **Version 1.1**
+@yesetsissenov with Claude Code (Claude Opus 5.6) · 22 December 2026 · for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) · [Plan](hawaii-codas-plan.md) · [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) · **Version 1.2** (text only: "Known bias" added in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR); the tables are those of 1.1)
 
 **What it is.** Sperm whale codas found by a program in NOAA's towed-array recordings of 2017: 2,802 rows, 2,915 minutes, 14 July to 1 December. It is a data contribution and tests no claim about whales.
 
 **Good for:** *when* a coda was made and *from which direction* it came. Also for finding recordings worth listening to.
 
 **Not good for:**
-- **Coda types or rhythm.** Clicks are often missing or added.
+- **Coda types, rhythm or dialect.** Clicks are often missing or added, and whole kinds of coda are left out: see "Known bias".
 - **Silence.** A coda that is not listed may still be there. Many are missed.
 - **Many whales at once.** There a third of the best rows are wrong, and most codas are missed.
+
+## Known bias
+
+**The finder favours some dialects.** Do not compare repertoires with this table, and do not read the lack of long gaps or of three-click codas as a fact about whales. We hid 1,733 published Pacific codas ([S02](../SOURCES.md#s02-pacific-codas)) of 12 dB or more in the five development encounters. Found with every click:
+
+| Clan | Hidden | Found whole |
+| --- | ---: | ---: |
+| Regular | 254 | 57% |
+| Palindrome | 279 | 46% |
+| Plus-One | 222 | 39% |
+| Rapid Increasing | 253 | 38% |
+| Four-Plus | 227 | 21% |
+| Short | 252 | 20% |
+| Slow Increasing | 246 | 18% |
+
+In every clan the detector heard all clicks of 50 to 65% of these codas, so most of the difference comes from four fixed limits, not from the sound:
+
+| Limit | Hits most (share of the clan's published codas) |
+| --- | --- |
+| no gap over 0.45 s | Four-Plus 57%, Plus-One 20% |
+| four clicks or more | Short 50%, Slow Increasing 37%, Rapid Increasing 14%, Four-Plus 12% |
+| middle gap of 0.33 s at most | Slow Increasing 22% |
+| middle gap of 0.06 s at least | Rapid Increasing 20%, Palindrome 7% |
+
+A long last gap can also leave a row with its last clicks cut off. Not measured on the 45 other detections. The hidden codas are made of loud clicks from codas that the finder had found, so these shares are flattered. [Method, and the plan for a second finder](hawaii-codas-second-plan.md).
 
 **Which rows to take.** `likely` of 0.5 or more. **In the 45 detections with a number in their name (`2017-09-04-98`) also leave out rows with the flag `endfire`.** That second rule was found after judging and has not been tested on new rows. Together they leave 820 rows: 715 of the five development rows of the encounter table, 34 of eight detections that continue those encounters, and 71 of new encounters.
 
