@@ -85,3 +85,14 @@ completed calls as m. Report Brier loss against prevalence and baseline.
 Also evaluate hard vs smooth and last in the prespecified >=60 s subset
 with existing predictions to check whether the overall loss is masking
 long-pause performance. Count how many cross REC boundaries. No refitting.
+
+## After all three primary scores
+
+The hard rule lost, every memory fold chose k=1 and only 7/279 marked
+jumps remained. Check cap bias with all qualifying cases and full
+refitting (same date weights). Also fit on main capped memory data an
+alternative to averaging, p + b*(p−previous log pace), with b selected
+from 0, −.5, −.25, .25, .5 by the same training rule. Positive values
+extrapolate drift. As a post-score timing diagnostic compare last-only
+errors over reset strata inside the same REC and depth using the original
+cap. Keep strata fixed. No extra outcome thresholds or behavioral claims.
