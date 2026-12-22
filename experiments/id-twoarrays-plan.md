@@ -69,3 +69,14 @@ rule. Report winning lag, anchor count, hit fraction and best within
 the original +/-2 s. Each lag has full support. No claim of
 synchronization. Do not look at the remaining pairs for a wider lag
 before choosing whether and how to transfer any correction.
+
+## Transfer the coarse lag to the remaining pairs
+
+The first pair per date yielded -51.701, -86.811, 16.916, -51.886,
+-50.406 and -51.883 seconds. Four cluster near -51 seconds. Freeze
+a single -51 s correction across all dates, including the two outliers.
+Subtract another -51 s from 705 times. Keep all other constants and
+all nine shifts, with no change to criteria. Test only the 14 other
+pairs. Include the guarded analysis and the specificity diagnostics.
+These recordings share dates and the original nominal-time test
+has already been seen. The earlier failed test stays primary.
