@@ -80,3 +80,41 @@ open. Nonpositive primary gain retires this update on these targets.
 A small or unsupported gain is inconclusive. Report counts, misses,
 per-date scores, the deletion range and descriptive pooled gain intervals
 by resampling supported dates with replacement 10,000 times (seed 20261222).
+
+## 22 December 2026 UTC · Diagnostic added after the main result
+
+The original plan above was frozen at d868020d. We have seen the 367
+histories, all scores, the influence of 2 March 2015 and gaps of a few
+microseconds in each of the five largest losses and the largest win.
+The following is exploratory. It preserves every primary score.
+
+[Partner timing](../../theories/failed/partner-step.md) fitted change and
+pause on overlapping Dominica recordings. [T-506](../../theories/current/rhythm-return.md#where-is-the-disputed-mark)
+found a disputed gap on tag sw061b. Here we ask how much of our fixed
+forecast's loss comes from gaps like that in the other role's two past
+openings. A concentration there and a different score when only those
+predictors are read from the other annotation would implicate the
+measurement in the size of the loss. We cannot decide which marks are
+physical clicks. The 13 S01 dates above are reused. No holdout remains.
+
+* Keep all fixed histories. Flag a predictor if any of its first three
+  gaps is at most 0.001 s. This borrows the within-row screen suggested
+  in [T-451](../../theories/current/click-avoidance.md#next-test).
+  Compare cases with and without such a gap in A1 or A0. Count affected
+  starts, distinct affected cue rows and share of summed excess error
+  (update minus repeat). Also screen all three past openings, including B0.
+  Never screen on the new B gaps. No replacement or retuning.
+* For a separate, paired check, match each A by tag (first six characters
+  of S01 REC) and exact decimal TsTo, unique on both sides, following
+  [T-506](../rhythm-return-checks.md). Require at least four clicks and
+  three positive opening gaps in both tables. Keep S19A histories, roles,
+  B0 and B fixed. Require both A matches, report abstentions. Compare
+  original error and error using the two [S01](../../SOURCES.md#s01-dominica-dialogues)
+  openings on just these starts, including the subset where the openings
+  differ. Count distinct A rows whose first three intervals differ and
+  print their row locators. Ignore REC suffixes only in this diagnostic.
+  This isolates the values, with no claim of independent speakers or
+  encounters. Leave both releases intact.
+* Use equal weight per target for the comparisons above. Separately
+  report the original gain averaged equally over recording segments.
+  The 0.02 criterion and all original decisions stay fixed.
