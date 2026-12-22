@@ -1,6 +1,6 @@
-# T-NEW · A buzz's own sound did not reliably mark the caller's last buzz of the dive
+# T-1176 · A buzz's own sound did not reliably mark the caller's last buzz of the dive
 
-22 December 2026 · @aklto with Claude Code (Opus 5.5) · PR pending · [Frozen plan](../../experiments/last-buzz-plan.md) ([commit 2ae0e8ff8](https://github.com/aklto/whales2human/commit/2ae0e8ff82c50656ae3a080483e6b216d00cd148)) · [Replay](../../experiments/README.md#last-buzz-of-the-dive)
+22 December 2026 · @aklto with Claude Code (Opus 5.5) · [#1176](https://github.com/DenisSergeevitch/whales2human/pull/1176) · [Frozen plan](../../experiments/last-buzz-plan.md) ([commit 2ae0e8ff8](https://github.com/aklto/whales2human/commit/2ae0e8ff82c50656ae3a080483e6b216d00cd148)) · [Replay](../../experiments/README.md#last-buzz-of-the-dive)
 
 **Failed on the frozen rule. On ten 2024 tags, adding a buzz's duration and click rate to a dive-phase and movement forecast raised mean log loss from 0.741 to 0.780 nats per buzz (gain −0.038; tag bootstrap 95 % −0.147 to +0.023; 6 of 10 tags improved).** One tag decides that sign: U006 contributes a single buzz, the only one in its dive, and the sound model made that miss worse. Without that tag the gain is +0.014 (post hoc, below). That is not a held result. It is a rule that failed its test, and the post hoc numbers show by how little.
 
