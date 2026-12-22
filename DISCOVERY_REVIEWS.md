@@ -1301,3 +1301,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#505](https://github.com/DenisSergeevitch/whales2human/pull/505). No discovery changed. [Norwegian pressure time](theories/current/pressure-time.md) agrees with the tag-on difference on one deployment. Shared sensors can hide clock errors. Neither the caller nor a response is established.*
 
+*Reviewed 2026-12-21 in [#507](https://github.com/DenisSergeevitch/whales2human/pull/507). No discovery changed. A [conditional range bound](theories/failed/shared-span.md) falls below 1 km without one sliding hour on the Norwegian pair. A five-run check reproduces the conditional optimum. The click source and direct path remain unverified.*
+
