@@ -1,6 +1,6 @@
 # T-1709 · Does the accent of a clan carry over from short calls to long ones?
 
-**Yes, in the Pacific, and a prediction written in advance held among other whales in the Caribbean.** An accent shows in every word, also in one you never heard from that speaker. A Pacific clan that is fast in calls of one length is fast in calls of other lengths (r = +.75, p = .002). A program that knows a clan only by calls of other lengths, from other days, names it in **74% of tries, chance is 14%**. That first test [was not blind](#not-blind). So we froze a second one on nine Caribbean groups that it had not used: **speed carries over there just as much, r = +.75, p = .002.** A third frozen test asked whether each family has an accent of its own. Nine families of one clan off Greece do not: r = −.01, at most +.12. **The accent belongs to the clan and not to the family.** A fourth plan tried to break the Pacific finding. The accent is still there inside types of calls that clans share (speed r = +.62, p = .001), and between recordings up to 1995 and from 1999 on (r = +.72, p = .004).
+**Yes, in the Pacific, and a prediction written in advance held among other whales in the Caribbean.** On the average of many calls, that is. A Pacific clan that is fast in calls of one length is fast in calls of other lengths (r = +.75, p = .002). A program that knows a clan only by calls of other lengths, from other days, names it in **74% of tries, chance is 14%**, if it is given the clan's mean over half of its dates. From one single call it is 45%, and for the Short clan 8%. That first test [was not blind](#not-blind). So we froze a second one on nine Caribbean groups that it had not used: **speed carries over there just as much, r = +.75, p = .002.** A third frozen test asked whether each family has an accent of its own. It was not found in nine families of one clan off Greece (r = −.01, band −.14 to +.12), which hardly differ in speed at the same length either. Off Dominica it is undecided. A fourth plan tried to break the Pacific finding. The accent is still there inside types of calls that clans share (speed r = +.62, p = .001), and between recordings up to 1995 and from 1999 on (r = +.72, p = .004).
 
 2026-12-22 · first test exploratory, second frozen · @boris-timofeenko · [#1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · follows [T-1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) · [Plan](../../experiments/accent/plan.md) in [61abe6f](https://github.com/boris-timofeenko/whales2human/commit/61abe6fb5c6bda1d0e6de5dceee86bb6cf5ae625) · [Second plan](../../experiments/accent/plan-2.md) in [ad1eeb7](https://github.com/boris-timofeenko/whales2human/commit/ad1eeb7f8ad954a907bce7687b115a9d815145a8), [third plan](../../experiments/accent/plan-3.md) in [5820c7e](https://github.com/boris-timofeenko/whales2human/commit/5820c7e5eaaf381fe6a7070d174711a6daf6c82f), each before any gap of its groups was read for this question, [fourth plan](../../experiments/accent/plan-4.md) in [73b8309](https://github.com/boris-timofeenko/whales2human/commit/73b830963bc632f6335c1dd21edd974198d779da), on data already used · [Output](../../experiments/accent/results/)
 
@@ -18,7 +18,7 @@ What this page adds:
 
 - One plain number, the speed of clicking, is enough to see it.
 - Halves without a shared date, with the clan as the unit, and a prediction frozen before nine Caribbean groups were scored.
-- Families of one clan off Greece do not have it. Leitão and colleagues find that style also tells families apart. Our families differ length for length too, but those differences do not carry over to other lengths.
+- It was not found in nine families of one clan off Greece. Leitão and colleagues find that style also tells families apart. In speed the Greek families hardly differ even at the same length (r = +.04 between halves), so there was little to carry over. In the last gap they do (+.52), and it does not carry over (+.04).
 - It holds between calls of different length recorded up to 1995 and from 1999 on.
 
 We have not read Hersh's thesis of 2021 on dialects over space and time, nor the paper of 2026 on [Mediterranean dialects](https://doi.org/10.1098/rspb.2026.0165). Either may hold some of this.
@@ -86,7 +86,9 @@ The eight families of EC1 hardly showed an accent, but that could have been a we
 
 This test was able to see something. An accent of half a unit's own mean manner would have been found in 78% of tries, a full one in all. A second program with ranks gives −.12 for speed (p = .81).
 
-It also answers a doubt about the Caribbean. There the days of a group are often close together, so its members and its accent cannot be told apart. The families off Greece were met in the same way. If single voices made the link, it should show here. It does not.
+**But there was little to find.** At the *same* length the speed of these families links between halves of the dates with only +.04 (last gap +.52, first gap +.18). Families that do not differ in speed cannot carry a difference over. So this says that these nine families show no speed of their own. It does not say what families that differ would do. Off Dominica units do differ at the same length (+.33), and there the test is undecided (p = .075).
+
+It also bears on a doubt about the Caribbean. There the days of a group are often close together, so its members and its accent cannot be told apart. The families off Greece were met in the same way. If single voices made the link, it should show here, and it does not.
 
 ## Two rivals: the naming of clans, and time
 
@@ -114,8 +116,8 @@ This is about the first test. We wrote the plan and the program, then ran plante
 
 ## What it means
 
-- **The sound of any call holds the clan.** That fits calls as a badge. It does not show that whales listen for it.
-- **The accent belongs to the clan and not to the family.** Off Dominica units differ length for length (+.33 to +.49 at the same length), but those differences do not carry over. Families may have favorite calls. They click them as their clan does.
+- **The average manner of a clan can be told from calls of any length.** A single call says much less: its clan is named from other lengths in 45% of cases, clans counted equally, chance 14%. It is 79% for Regular and 8% for Short ([output](../../experiments/accent/results/single-call.txt)). We do not know whether whales listen for it.
+- **Clan or family is open.** It was not found in nine Greek families, is undecided in eight units of EC1, and six Caribbean island units of unknown clan still link at +.57. Off Dominica units differ length for length (+.33 to +.49 at the same length), but those differences do not carry over. Families may have favorite calls and click them as their clan does, but that is not shown.
 - **It lasts.** What a clan sounded like up to 1995 tells how it sounds from 1999 on. Many callers must have changed in between, so young whales probably take the manner over from the clan. We did not follow any single whale.
 - **For this project:** speed and end gaps of one clan are not independent from length to length. A test that pools clans can find links between lengths that come from the clan alone. Compare within clans.
 

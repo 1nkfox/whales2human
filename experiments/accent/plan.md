@@ -49,3 +49,5 @@ A second program: guess the group of half B at one number of clicks as the one w
 That whales use it. It would show that the sound holds the information.
 
 **Not blind.** The text above was written first, but it was committed only after the planted sets had run, and those sets gave the answer away. Their last column, *100% of the true ones*, is the real data. It showed that the Pacific would pass for all three measures and Dominica for none. Nothing in the plan or the program was changed after that. Still, this counts as an exploratory test and not as a frozen one. The other columns say little, since they mix in true values too.
+
+*Note of 23 December 2026, after review:* the third line of this plan, "Frozen before any clan was compared across numbers of clicks", is wrong for the reason given in the paragraph above. The outcome had been seen before the commit.
