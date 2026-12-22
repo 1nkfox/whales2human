@@ -785,6 +785,28 @@ python3 -I experiments/recipient_latency.py --self-check
 
 The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
 
+## Galapagos clan mixture
+
+[Plan](galapagos-clan-mixture-plan.md) · [analysis](galapagos_clan_mixture.py) · [independent check](galapagos_clan_mixture_check.py) · [result](../discoveries/galapagos-clan-mixture.md).
+[T-203](https://github.com/DenisSergeevitch/whales2human/pull/203) fits a
+non-negative mixture of the seven [S02](../SOURCES.md#s02-pacific-codas) GAL clan
+length distributions to [S03](../SOURCES.md#s03-galapagos-codas). SHA-256 checked.
+Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/galapagos_clan_mixture.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/galapagos-clan-mixture.csv --pboot 300 --dboot 300 --seed 202
+python3 -I experiments/galapagos_clan_mixture_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect N=687, TV at the likelihood fit 0.14076, chi-square 67.73, parametric
+p=0.0033 and date-bootstrap TV 95% CI [0.083, 0.217]. The p-value treats calls as
+independent; the date interval keeps S02 fixed. The first command also
+prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
+source rows republished.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
@@ -6165,6 +6187,23 @@ python3 -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/minute.Rd"
 
 In tag order 182a, 182b, 186a, 186b expect offsets of −282, 0, 0,
 +5 seconds and 141, 87, 182, 278 covered starts matched respectively.
+
+## T-190 Early renewal
+
+Download the unmodified [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+outside the checkout as sheet.zip. Python 3.10+ standard library only.
+
+```sh
+python -I experiments/renew.py ../sheet.zip --rows
+```
+
+See the [plan](renew-plan.md) and [result](../theories/current/renew.md).
+Expect 8, 12, 9 and 11 cases. Each detail line gives tag, target, prior,
+donor, their flags in that order, baseline and adjusted probabilities,
+and reduction in squared error. Recipient counts use (donor, target).
+Date rows show day, donor shift in seconds, first-use restriction, count,
+baseline Brier loss, gain and mean rotated gain. Both dates have zero
+baseline loss and gain about -0.000451. No manual labels required.
 
 ## T-345 S58B vowel depth and S82R URN audit
 
