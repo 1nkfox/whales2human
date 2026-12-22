@@ -35468,6 +35468,48 @@ python3 -I experiments/two_next_moves_check.py "$D" experiments/beat-pace-trains
 
 Expected: 3 clear stops where the plan needs 30. 181 descents past 30 m, 159 of them fast, 1 turned back, 25 with a coda on the way down. 22 slow starts, 9 turned back.
 
+## Delayed reply window
+
+[Forecast](../theories/failed/reply-window.md) · [Plan](reply-window-plan.md).
+In an external D place the S01 dialogue CSV, S05 Haifa CSV and 27 S04
+worksheets as for [Early entry](#early-entry). No audio needed.
+Add S19A below. Run from the repository root with Python 3.14.8.
+
+```sh
+curl -fsSL --retry 2 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -m experiments.reply_window "$D" --details
+```
+
+Check the case totals 250, 61, 608 and 611. All seven original losses
+are in bits. Case lines give date, file, B anchor, latest A, B return
+(source rows including headers), one-based return bin, seconds since
+last A click at issue, later continuation flag and losses in header
+order. History → full, 3.230263 → 3.206682 and 3.813640 → 3.872988
+with dates weighted equally. The largest-file deletion follows each
+panel. Windows give observed and expected early then delayed counts.
+Double columns give B, B+A, B twice, B+fixed, B+onset, B+rotated,
+then B and B+A with less smoothing. No manual matching.
+
+## Hunt together
+
+[Result](../theories/current/hunt-together.md) · [Plan](hunt-together/plan.md) · [Expected output](hunt-together/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) in a directory `D` outside the checkout. Its SHA-256 is checked. Python 3.12.16 with numpy 2.2.6. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/hunt-together
+"$P" -I $E/hunt_together.py "$D/clall.txt" --plan
+"$P" -I $E/hunt_together.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/pairs.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
+```
+
+About a minute each at most. Expect +0.386 and +0.291 side by side, both p 0.0002, and -0.062 and -0.085 far apart. The recount finds shared clicks in a slightly different way and gives +0.302 for the second.
+
 
 ## Last minute
 
