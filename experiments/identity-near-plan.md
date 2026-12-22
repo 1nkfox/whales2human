@@ -48,3 +48,8 @@ repository or its pull requests (searched for symbolic marking, identity codas, 
 - Recordings near B may contain a few whales of B, which would raise B's codas nearby and hide avoidance.
 - Places were recorded in different years. PO has two places, all near others, and cannot enter test A as the first clan.
 - An unresolved result does not show that identity codas are not markers.
+
+## Revisions
+
+- **22 December 2026, after review.** "The 32 identity types follow the archive's rule" is not exact. On the public labels 26 meet it. Six (48, 82, 79, 96, 108, 313) were added so that types and codas per clan match Table S1 of Leitão et al. The scorer said so in a comment, the plan did not. The page gives the result without them. The plan, the scorer and the main result are unchanged.
+- The power of test A in steps of drop, and the result with every repertoire counted once, were also added after the score.

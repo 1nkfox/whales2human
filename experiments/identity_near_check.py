@@ -50,12 +50,14 @@ def table(reps, radius=1000, same_place=False, unit=1):
             hits = [any(o[0] == b and (o[1] == r[1] if same_place else km(o[3], r[3]) <= radius) for o in reps.values()) for r in v]
             if b != key[0] and st.fmean(hits) >= .5:
                 close.add(b)
-        out[key[0]].append(({c: st.fmean(r[4][c] for r in v) for c in CLANS}, close, key[1:]))
+        out[key[0]].append(({c: st.fmean(r[4][c] for r in v) for c in CLANS}, close, key[1:], len(v)))
     return out
 
 
-def compare(t, deal=None, skip=()):
-    """Mean over ordered clan pairs of the neighbour's share near and far."""
+def compare(t, deal=None, skip=(), weigh=False):
+    """Mean over ordered clan pairs of the neighbour's share near and far. With weigh, every repertoire counts once, not every place."""
+    def mean(v):
+        return sum(s * n for s, n in v) / sum(n for _, n in v)
     x, y = [], []
     for a, places in t.items():
         near = [p[1] for p in places]
@@ -64,11 +66,11 @@ def compare(t, deal=None, skip=()):
         for b in CLANS:
             if b == a or a in skip or b in skip:
                 continue
-            one = [p[0][b] for p, n in zip(places, near) if b in n]
-            two = [p[0][b] for p, n in zip(places, near) if b not in n]
+            one = [(p[0][b], p[3] if weigh else 1) for p, n in zip(places, near) if b in n]
+            two = [(p[0][b], p[3] if weigh else 1) for p, n in zip(places, near) if b not in n]
             if len(one) >= 1 and len(two) >= 2:
-                x.append(st.fmean(one))
-                y.append(st.fmean(two))
+                x.append(mean(one))
+                y.append(mean(two))
     return st.fmean(x), st.fmean(y), len(x), sum(i < j for i, j in zip(x, y))
 
 
@@ -90,6 +92,47 @@ line("repertoires with 50+ typed codas", table(build(rows, 50)))
 line("without southern New Zealand (males)", table({g: v for g, v in reps.items() if v[1] != "NZL_S"}))
 for c in CLANS:
     line("without " + c, base, skip=(c,))
+line("every repertoire counts once", base, weigh=True)
+
+
+def rule(least):
+    """Identity types by the rule of the authors' Figure 2 script on the public labels: critfact 5, minrep `least`."""
+    use, types = {}, {r["coda_type"] for r in rows if r["coda_type"] != "#N/A"}
+    for r in rows:
+        if r["coda_type"] != "#N/A":
+            use.setdefault((r["clan_name"], r["grpvar"]), []).append(r["coda_type"])
+    passed = set()
+    for t in types:
+        share = {c: sorted((v.count(t) / len(v) for k, v in use.items() if k[0] == c), reverse=True) for c in CLANS}
+        top, second = sorted(CLANS, key=lambda c: -st.fmean(share[c]))[:2]
+        most, rest = st.fmean(share[top]), [s for c in CLANS if c != top for s in share[c]]
+        even = st.fmean(share[top][:least]) / (st.median(share[top]) + 1e-5)
+        if most > 5 * st.fmean(share[second]) and most > 5 * st.fmean(rest) and even <= 5:
+            passed.add(t)
+    return passed
+
+
+ALL = dict(MARK)
+for least in (15, 5):
+    good = rule(least)
+    MARK = {t: c for t, c in ALL.items() if t in good}
+    print("minrep %d: %d types meet the rule on public labels, %d of our 32. Not met by %s"
+          % (least, len(good), len(MARK), " ".join(sorted(set(ALL) - good))))
+    part = table(build(rows))
+    line("   only those types", part)
+    line("   only those types, every repertoire once", part, weigh=True)
+MARK = ALL
+for drop in (.28, .5, .55, .6, .7):
+    found = 0
+    for _ in range(200):
+        fake = {}
+        for a, places in base.items():
+            use = [p[0] for p in places]
+            rng.shuffle(use)
+            fake[a] = [({c: s * (1 - drop) if c in p[1] else s for c, s in u.items()}, *p[1:]) for u, p in zip(use, places)]
+        x, y = compare(fake)[:2]
+        found += sum((lambda q: q[0] - q[1])(compare(fake, rng)) <= x - y + 1e-12 for _ in range(199)) < 10
+    print("neighbour's marks used %.0f%% less nearby: found in %.0f%% of 200 worlds" % (100 * drop, found / 2), flush=True)
 print("places with the largest share of another clan's identity codas:")
 top = sorted(((p[0][b], a, p[2][0], b, b in p[1]) for a, v in base.items() for p in v for b in CLANS if b != a), reverse=True)[:8]
 for s, a, where, b, close in top:
