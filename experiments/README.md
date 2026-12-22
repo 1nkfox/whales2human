@@ -330,11 +330,15 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
+[T-1410 · Similarity on two dates](id-distance.md)
+
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
 [T-1441 · Returning a set of possible names](id-candidates.md)
 
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
+
+[T-1423 · Counting calls and matching types](id-presence.md)
 
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
@@ -29635,6 +29639,19 @@ python -I experiments/reply_profile_check.py "$D" "$D/replay.txt"
 ```
 
 Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The scorer prints the per-view inventory, exclusion counts, comparisons, flags, miss ledger and follow-up checks. Times cover each full file from zero to the printed duration in seconds. `?` means date unknown. The ledger lists 1-based sheet rows A0, A, B0, B, target. `nan` denotes a relative error with zero denominator. The separate checker uses WAV PCM, transfer-function filtering, Fourier autocorrelation and a different history search. It checks the 58 row tuples, 580 case comparisons and 60 mean errors and tests slope signs by finite differences. It uses the four recorded contributing groups, so it checks the arithmetic on these observations only.
+
+## Coda 1490
+
+[Report](../theories/failed/coda-1490.md) · [Plan](https://github.com/weals-theater/whales2human/blob/91f4a355953f24ffa948a3cf7cff9f2391126bae/experiments/interval-left-edge-plan.md). Use Python 3.11+ and NumPy. TRAIN is Supplement_data.csv (local train.csv) from [S299R](../SOURCES.md#s299r-regular-search-trains) at e454459, Isojunno et al. with the 3S teams. CLICKS is clall.txt from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) at f35af43, Marques supplement and field teams. Both programs verify both SHA-256 hashes. Keep inputs and logs outside Git, see ledger for terms. Set D to an existing scratch directory and run from the repository root.
+
+```sh
+python3 -IB experiments/coda_1490.py "$TRAIN" "$CLICKS" > "$D/join.log"
+python3 -IB experiments/coda_1490_check.py "$TRAIN" "$CLICKS" > "$D/join-check.log"
+grep '^case ' "$D/join.log" | diff -u - "$D/join-check.log"
+grep -E '^(rate|grid|example|rows|score .* all |fields|replacement|locator)' "$D/join.log"
+```
+
+Expect no diff on 7,703 cases. Case gives tag, CSV ID from the first column, ClickN, label and joint match flags for leading, internal and trailing. The second calculation independently reads the two tables, slices a global gap array and computes central ranks directly. Score gives window, group, tolerance in ticks, denominator and three hit counts in the same order. Closed all at 1 tick gives 3, 747 and 5,441. Fields shows internal first, internal median and trailing median match flags. Replacement shows joint flags for trailing, zero and high. Locator gives ID, ClickN, two reported intervals in seconds then first internal gap, appended gap, internal and trailing medians and time from window end to next detection in ns.
 
 ## Order of shared gaps
 

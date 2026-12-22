@@ -1430,11 +1430,15 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1112](https://github.com/DenisSergeevitch/whales2human/pull/1112). No discovery changed. [T02 · Joint settling](theories/current/joint-quiet.md) by @eugeneasib. One April window supplies 25 of the 31.25 points above shifted controls.*
 
+*Reviewed 2026-12-22 in [#1410](https://github.com/DenisSergeevitch/whales2human/pull/1410). No discovery changed. [T-1410](theories/failed/id-distance.md) Retire this gate.*
+
 *Reviewed 2026-12-21 in [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066). No discovery changed. [T-1066](theories/failed/spectrum-posture.md) — The test concerns a caller label rather than a paired start.*
 
 *Reviewed 2026-12-22 in [#1441](https://github.com/DenisSergeevitch/whales2human/pull/1441). No discovery changed. [T-1441](theories/failed/id-candidates.md) The 90% inclusion requirement failed.*
 
 *Reviewed 2026-12-22 in [#1184](https://github.com/DenisSergeevitch/whales2human/pull/1184). No discovery changed. [T-1184](theories/failed/depth-shrink.md) This replacement failed. Depth still lost with the fuller context.*
+
+*Reviewed 2026-12-22 in [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423). No discovery changed. [T-1423](theories/failed/id-presence.md) The repertoire advantage failed.*
 
 *Reviewed 2026-12-21 in [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067). No discovery changed. [T-1067](theories/failed/spectrum-phase.md) — Recent motion was tested against caller labels. No listener claim follows.*
 
@@ -1787,6 +1791,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#645](https://github.com/DenisSergeevitch/whales2human/pull/645). No discovery changed. The [conditional count bound](theories/failed/minute-count.md) limits interpretation of binary flags on one whale with two devices.*
 
 2026-12-22 · @weals-theater · [#1122](https://github.com/DenisSergeevitch/whales2human/pull/1122). No discovery changed. [T-1122](theories/failed/coda-1122.md) Transfer lost to the other-type majority and the advantage over chance reversed under unit omissions.
+
+2026-12-22 · @weals-theater · [#1490](https://github.com/DenisSergeevitch/whales2human/pull/1490). No discovery changed. [T-1490](theories/failed/coda-1490.md) The leading rule lost on 12 dates. A high replacement outscored an actual following gap. The median's provenance is unresolved.
 
 *Reviewed 2026-12-21 in [#651](https://github.com/DenisSergeevitch/whales2human/pull/651). No discovery changed. [T-651](theories/failed/finish-order.md) concerns the order of two annotated endings. Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. The annotations do not identify a listener.*
 
@@ -2310,3 +2316,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1362](https://github.com/DenisSergeevitch/whales2human/pull/1362). No discovery changed. [Can the first click tell a companion to leave?](theories/current/first-click-cue.md) counts 38 joint starts of hunting on nine reused dates, twice as many as by luck. In 14 the second whale had left before the first click of the pair. A third whale had clicked before in 3 of them, 6 cannot be checked for lack of a clock, and 5 have no earlier click on any tag of the date. In 24 it could have heard it, and that small excess rests on one trio. The planned claim that the click is not the cue failed. No progress check moves.*
 
+*Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
+*Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
