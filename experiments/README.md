@@ -20721,8 +20721,11 @@ Each test runs on its own, so they can run in parallel. Most take a few minutes.
 the longest, and E3, E4 and E6 read its decoys. The scores were run once from commit
 [79cf7d2a](https://github.com/lazarevtill/whales2human/commit/79cf7d2a). The last line of each
 `--score` output is its `RESULT` line, and [scores](thirty/scores/) holds all thirty outputs.
-S429C has no license, so the copies there withhold where in a record E2 and E4 found shared
-stretches. The scripts print those times.
+S429C has no license, so the copies there withhold every value that locates its clicks. Those
+are where E2 and E4 found shared stretches, B5's buzz onsets with their depths and click gaps,
+B4's delays after a listed coda, B2's latencies to the next buzz, and D2's and D3's partner
+onsets and bout ends with the intervals from them. The scripts print those values. Scores,
+counts and `RESULT` lines are unchanged.
 `decide.py` should report that no test passes Holm. The random draws are seeded. No step needs
 a manual decision.
 
