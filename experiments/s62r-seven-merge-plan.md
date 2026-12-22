@@ -37,6 +37,15 @@ Segments A = clicks 1..k and B = clicks k+1..n.
 
 Under exchangeable clicks the false two-source rate per row is at most about 4/35 (two splits × two features), about 1 in 9 rows.
 
+### Amendment 1 (22 December 2026, after a synthetic self-test, before any measurement on a real row)
+
+The first scorer's self-test built a 7-click train from two synthetic sources (IPI 3.0 ms for clicks 1–3, 3.5 ms for 4–7). The block statistic was 0.50 ms but *not* the unique maximum: `coda_ipi` on a subset averages the autocorrelations, so its peak follows whichever source holds the majority of the subset, and mixed partitions such as {1,2,4} | {3,5,6,7} also give 3.0 | 3.5. Medians of levels tie in the same way. The ranking statistics therefore change to:
+
+- **IPI ranking statistic**: |mean single-click IPI over S − mean over S′|, where the single-click IPI is `coda_ipi` on that one click. The block's ≥ 0.10 ms condition and its reliability still use `coda_ipi` on each block segment, unchanged.
+- **Level statistic**: |mean level(S) − mean level(S′)|, for both the 6 dB condition and the ranking.
+
+Everything else is unchanged. The failed version is kept in the commit history.
+
 ## Controls (run on the same files before reading the primary rows' verdicts; reported regardless)
 
 - **Power (synthetic merges from real rows).** In each of the analysed files, pair two kept rows R1 and R2 that do not overlap in time, R1 with ≥ 3 clicks and R2 with ≥ 4, both with a reliable whole-row IPI. Build a 7-click list from R1 clicks 1–3 then R2 clicks 1–4 and apply the break test (timing plays no role in the test). *Different-voice pairs*: whole-row IPIs ≥ 0.10 ms apart. *Same-voice-like pairs*: within 0.02 ms. At most 200 pairs per class, drawn with seed 20261222. Report the two-source rate per class, and IPI and level parts separately.
