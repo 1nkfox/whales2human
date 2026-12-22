@@ -1701,5 +1701,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1040](https://github.com/DenisSergeevitch/whales2human/pull/1040). No discovery changed. The [recurrence study](experiments/recurrence-power.md) bounds power over disjoint schedules for a specified recurrence comparison. The design failed before scoring the association.*
 
+*Reviewed 2026-12-22 in [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046). No discovery changed. [Guarded wearer-start prior-label screen](theories/failed/noise-wearer-join.md) missed the frozen effect and date criteria (D +.01163 vs +.05; 2/7 dates). Reused marks, uncertain source assignment and prior-label proxy, not actual received sound; no progress check changed.*
+
 *Reviewed 2026-12-21 in [PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9). No discovery changed. The [cross-voice tempo review correction](theories/failed/tempo-forecast.md#review-correction-cross-tag-focal-claims) excludes a disputed focal opportunity across two tags. Both forecasts fail on the remaining 54 opportunities; the original results are preserved. A [tag-view sensitivity](theories/failed/tempo-forecast.md#does-the-choice-of-tag-change-the-verdict) on the same recordings finds neither forecast beats persistence under any of 48 choices; all 14 distinct adequately sampled tag sets fail and two are inconclusive. The [merged #6](theories/failed/recipient-pace.md) shares 31/54 cue/target pairs; not independent. No translation-progress check changed.*
 
