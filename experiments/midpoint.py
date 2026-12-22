@@ -1,166 +1,260 @@
-"""Retrospective marked-midpoint audit. Run with ROOT outside the repo."""
+"""T-91. Conditional next-click forecasts. See midpoint-plan.md for the frozen rule."""
+
+import argparse
 import csv
 import hashlib
 import sys
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
+from itertools import accumulate, pairwise, product
 from pathlib import Path
+from statistics import mean, median
 
-import numpy as np
-
-TAGS = "106a 114a 119a 061b 078a 085a 090a 091a 097a 100a 103a 115b".split()
-PINS = {
-    'S19A/retag.csv': '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856',
-    'S01/sperm-whale-dialogues.csv': '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2',
-}
+SHA = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+DATES = dict(zip("106 114 119 061 078 085 090".split(),
+                 "2014-04-16 2014-04-24 2014-04-29 2015-03-02 2015-03-19 2015-03-26 2015-03-31".split()))
 
 
-def records(root, name):
-    path = root / name
-    if hashlib.sha256(path.read_bytes()).hexdigest() != PINS[name]:
-        raise ValueError(name)
-    with path.open(encoding='utf-8-sig', newline='') as f:
-        yield from csv.DictReader(f)
-
-
-def key(r):
-    return r['REC'], Decimal(r['TsTo']), int(r['Whale'])
-
-
-@dataclass
-class Gap:
+@dataclass(frozen=True)
+class Call:
     row: int
-    index: int
-    start: float
-    duration: float
-    pace: float
-    double: bool
-    exact: bool
+    rec: str
+    role: int
+    gaps: tuple
+    clicks: tuple
 
-    def positions(self):
-        return [self.start + self.duration * p for p in (.35, .5, .65)]
+    @property
+    def day(self):
+        return DATES[self.rec[2:5]]
+
+    @property
+    def tag(self):
+        return self.rec[:6]
 
 
-def inputs(root):
-    exact = Counter(map(key, records(root, 'S01/sperm-whale-dialogues.csv')))
-    calls = list(records(root, 'S19A/retag.csv'))
-    gaps = [tuple(Decimal(r[f'ICI{i}'] or 0) for i in range(1, min(int(r['nClicks']), 41))) for r in calls]
-    credits = defaultdict(list)
-    for r, g in zip(calls, gaps):
-        if r['Focal'] == '1.0':
-            credits[r['Tag'][2:5], len(g)].append((r['Tag'], g))
-    candidates, marks, flow = defaultdict(list), defaultdict(list), Counter()
-    for i, (r, g) in enumerate(zip(calls, gaps), 1):
-        t = r['Tag'][2:]
-        if t not in TAGS:
-            continue
-        focus = r['Focal'] == '1.0'
-        if r['Focal'] not in ('0.0', '1.0') or focus != (int(r['Whale']) == 1):
-            flow['role'] += 1
-            continue
-        time = Decimal(r['TsTo'])
-        if not focus:
-            marks[t].append(float(time))
-            for duration in g:
-                if duration <= 0:
+def read_calls(path):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
+        sys.exit("Expected the original S01 dialogue file. Check its SHA-256.")
+
+    def us(value):
+        return round(Decimal(value) * 1_000_000)
+
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for row, r in enumerate(csv.DictReader(stream), 2):
+            if r["REC"][2:5] not in DATES:
+                continue
+            gaps = []
+            for i in range(1, int(r["nClicks"])):
+                gap = us(r[f"ICI{i}"] or "0")
+                if gap <= 0:
                     break
-                time += duration
-                marks[t].append(float(time))
-            continue
-        flow['wearer'] += 1
-        if not 4 <= len(g) == int(r['nClicks']) - 1 or min(g) <= 0:
-            flow['short/incomplete'] += 1
-            continue
-        for j in range(1, len(g)-1):
-            a, b = sorted([g[j-1], g[j+1]])
-            if a >= Decimal('.035') and b <= Decimal('.300') and b <= Decimal('1.2')*a:
-                break
-        else:
-            flow['no_flanks'] += 1
-            continue
-        flow['candidate'] += 1
-        if any(tag != r['Tag'] and all(abs(x-y) <= Decimal('.002') for x, y in zip(g, alt))
-               for tag, alt in credits[r['Tag'][2:5], len(g)]):
-            flow['disputed'] += 1
-            continue
-        pace = (a+b)/2
-        ratio = g[j]/pace
-        double = 18 <= 10*ratio <= 22
-        if not (double or 9 <= 10*ratio <= 11):
-            flow['other'] += 1
-            continue
-        flow['double' if double else 'ordinary'] += 1
-        candidates[t].append(Gap(i, j+1, float(time+sum(g[:j])), float(g[j]),
-                                 float(pace), double, exact[key(r)] == 1))
-    print('flow', dict(flow), 'A marks', sum(map(len, marks.values())))
-    return {t: (sorted(v, key=lambda c: c.start), np.sort(marks[t])) for t, v in candidates.items()}
+                gaps.append(gap)
+            clicks = tuple(accumulate(gaps, initial=us(r["TsTo"])))
+            yield Call(row, r["REC"], int(r["Whale"]), tuple(gaps), clicks)
 
 
-def hits(marks, positions):
-    before = np.searchsorted(marks, positions - .00200000001)
-    after = np.searchsorted(marks, positions + .00200000001, side='right')
-    return (after > before).astype(int)
+def similar(left, right):
+    return len(left) == len(right) and all(abs(x-y) < 2000 for x, y in zip(left, right))
 
 
-def excess(x):
-    return x[..., 1] - .5*(x[..., 0] + x[..., 2])
+def groups(items, key):
+    result = defaultdict(list)
+    for item in items:
+        result[key(item)].append(item)
+    return result
 
 
-def contrast(values, double):
-    return values[..., double].mean(axis=-1) - values[..., ~double].mean(axis=-1)
+@dataclass(frozen=True)
+class Gap:
+    b: Call
+    k: int
+    activity: int
+    p: int
+    previous: int
+    y: int | None
+    a: Call | None
+    x: int | None
+    single: bool
+
+    @property
+    def cutoff(self):
+        return self.b.clicks[self.k-1] + 0.75 * self.p
+
+    def bound(self, forecast):
+        return min(500_000, max(0.75 * self.p + 1, forecast))
 
 
-def audit(data):
-    rng = np.random.default_rng(3214)
-    scores = defaultdict(list)
-    print('tag ordinary double exact ordinary_hits double_hits primary matched')
-    for t, (g, marks) in sorted(data.items()):
-        d = np.array([c.double for c in g])
-        pos = np.array([c.positions() for c in g])
-        counts = hits(marks, pos)
-        s = excess(counts)
-        mask = np.array([c.exact for c in g])
-        for c, cells in zip(g, counts):
-            if c.double or cells.any():
-                print('case', t, c.row, c.index, 'D' if c.double else 'O',
-                      round(c.duration*1000, 4), *cells, int(c.exact))
-        print(t, sum(~d), sum(d), sum(mask), counts[~d].sum(0), counts[d].sum(0), end=' ')
-        if d.all() or not d.any():
-            print('-')
-            continue
-        local = [np.sum(abs(marks-x) <= 1) for x in pos[:, 1]]
-        matches = [min(np.flatnonzero(~d), key=lambda j:
-                       abs(np.log(g[i].pace/g[j].pace)) + .1*abs(local[i]-local[j]))
-                   for i in np.flatnonzero(d)]
-        scores['primary'].append(contrast(s, d))
-        scores['matched'].append((s[d] - s[matches]).mean())
-        scores['shift2'].append(contrast(excess(hits(marks, pos-2)), d))
-        print(f'{scores["primary"][-1]:+.6f} {scores["matched"][-1]:+.6f}')
-        keep = np.zeros(len(g), bool)
-        last = -np.inf
-        for i, c in enumerate(g):
-            if c.start >= last + 5:
-                last, keep[i] = c.start, True
-        for name, m in [('exact', mask), ('thin', keep)]:
-            if d[m].any() and (~d[m]).any():
-                scores[name].append(contrast(s[m], d[m]))
-        shifted = pos - rng.uniform(-1, 1, (9999, 1, 1))
-        scores['null'].append(contrast(excess(hits(marks, shifted)), d))
-    if not scores['primary']:
-        print('No date has both groups. Contrast and shifts undefined.')
-        return
-    for name in ['primary', 'matched', 'shift2', 'exact', 'thin']:
-        values = scores[name]
-        print(name, len(values), f'{np.mean(values):+.6f}' if values else '-')
-    a = np.array(scores['primary'])
-    if len(a) > 1:
-        omit = (a.sum()-a)/(len(a)-1)
-        print('omitting one date', omit.min(), omit.max())
-    null = np.mean(scores['null'], axis=0)
-    print('shift quantiles', np.quantile(null, [.025, .975]),
-          'rank', (1+np.sum(null >= a.mean()))/10000)
+def opportunities(calls):
+    """Pick one view, keep the other views only to veto ambiguous credits."""
+    training, targets = defaultdict(list), []
+    counts = Counter()
+    for date, day in sorted(groups(calls, lambda c: c.day).items()):
+        tags = Counter(c.tag for c in day if c.role == 1)
+        tag = min(tags, key=lambda t: (-tags[t], t))
+        others = [c for c in day if c.tag != tag]
+        chosen = [c for c in day if c.tag == tag]
+        excluded = {b.row for b in chosen if b.role == 1 and
+                    any(similar(b.gaps, c.gaps) for c in others)}
+        print(date, tag, "all rows", len(day), "selected", len(chosen),
+              "role1", tags[tag], "cross-tag veto", len(excluded))
+        for rec in groups(chosen, lambda c: c.rec).values():
+            starts = sorted(c.clicks[0] for c in rec)
+            marks = sorted((t, c.row, c) for c in rec for t in c.clicks)
+            times = [m[0] for m in marks]
+            for b in rec:
+                if b.role != 1 or b.row in excluded:
+                    continue
+                counts["B calls"] += 1
+                used = False
+                for k, p in enumerate(b.gaps, 2):
+                    if not 80_000 <= p <= 400_000:
+                        counts["pace outside range"] += 1
+                        continue
+                    t = b.clicks[k-1]
+                    stop = t + 0.75*p
+                    lo, hi = bisect_left(times, t-2000), bisect_right(times, stop)
+                    window = [(s-t, c) for s, _, c in marks[lo:hi] if s != t or c != b]
+                    if any(c == b for _, c in window):
+                        counts["B already returned"] += 1
+                        continue
+                    if any((x >= 0 and c.role == 1) or (abs(x) <= 2000 and c.role != 1)
+                           for x, c in window):
+                        counts["conflict"] += 1
+                        continue
+                    incoming = [(x, c) for x, c in window if x > 0 and c.role > 1]
+                    x, a = incoming[0] if len(incoming) == 1 else (None, None)
+                    activity = bisect_left(starts, t) - bisect_left(starts, t-2_000_000)
+                    activity -= int(b.clicks[0] >= t-2_000_000)
+                    # Outcomes are attached for training and scoring only.
+                    y = b.gaps[k-1] if k <= len(b.gaps) else None
+                    g = Gap(b, k, min(5, activity), p, b.gaps[k-3] if k > 2 else 0,
+                            y, a, x, not others)
+                    if y is not None and y <= 500_000:
+                        training[k].append(g)
+                    if x is None:
+                        counts["multiple incoming" if incoming else "no incoming"] += 1
+                    elif x < p/4:
+                        counts["too early"] += 1
+                    elif used:
+                        counts["later opportunity"] += 1
+                    else:
+                        targets.append(g)
+                        used = True
+    print("B clicks after first, after exclusions", sum(counts.values()) - counts["B calls"] + len(targets))
+    print(dict(counts), "eligible", len(targets), "training pool", sum(map(len, training.values())))
+    return targets, training
 
 
-if __name__ == '__main__':
-    audit(inputs(Path(sys.argv[1])))
+def predict(g, pool):
+    def distance(h):
+        return (abs(g.p-h.p) + 0.5*abs(g.previous-h.previous)
+                + 10_000*abs(g.activity-h.activity), h.b.row)
+
+    near = sorted((h for h in pool if h.b.day != g.b.day), key=distance)[:15]
+    if len(near) >= 5:
+        return g.bound(median(h.y for h in near))
+
+
+def adjust(g, base, phase, direction=1):
+    return g.bound(base + direction * (2*phase*g.p - base)/4)
+
+
+def echo(g):
+    return any(similar(a, b) for a in pairwise(g.a.gaps) for b in pairwise(g.b.gaps))
+
+
+def sensitivity(scores, forecasts):
+    """Exploratory checks specified in midpoint-checks.md after primary scoring."""
+    daily, bounds = [], []
+    for day in groups(scores, lambda g: g.b.day).values():
+        daily.append(mean(abs(g.y - adjust(g, g.p, g.x/g.p)) for g in day))
+    for day in groups(forecasts, lambda g: g.b.day).values():
+        observed = radius = 0
+        for g in day:
+            base, moved = forecasts[g]["history"], forecasts[g]["midpoint"]
+            if g.y is None or g.y > 500_000:
+                radius += abs(base - moved)
+            else:
+                observed += abs(base - g.y) - abs(moved - g.y)
+        bounds.append(((observed - radius)/len(day), (observed + radius)/len(day)))
+    print("adjusted repetition MAE, ms", f"{mean(daily)/1000:.4f}")
+    print("gain bounds if all forecastable calls continued, ms", len(forecasts),
+          *(f"{mean(column)/1000:.4f}" for column in zip(*bounds)))
+
+
+def evaluate(targets, training, cases):
+    scores, forecasts = [], {}
+    status = Counter()
+    for g in targets:
+        base = predict(g, training[g.k])
+        reason = ("missing" if g.y is None else "late" if g.y > 500_000 else
+                  "too few controls" if base is None else "scored")
+        status[reason] += 1
+        if base is not None:
+            forecasts[g] = dict(history=base, midpoint=adjust(g, base, g.x/g.p),
+                                reverse=adjust(g, base, g.x/g.p, -1), repeat=g.p)
+        if reason == "scored":
+            scores.append(g)
+    print(dict(status), "scored REC groups", len({g.b.rec for g in scores}),
+          "distinct scored A calls", len({g.a.row for g in scores}))
+
+    rotating = []
+    for block in groups(scores, lambda g: g.b.rec).values():
+        if len(block) > 1:
+            block.sort(key=lambda g: (g.cutoff, g.b.row))
+            for g, h in zip(block, block[1:] + block[:1]):
+                forecasts[g]["rotated"] = adjust(g, forecasts[g]["history"], h.x/h.p)
+                rotating.append(g)
+
+    def error(g, model):
+        return abs(forecasts[g][model] - g.y)/1000
+
+    def summarize(label, subset, extra=()):
+        days = groups(subset, lambda g: g.b.day)
+        if not days:
+            print(label, "no cases")
+            return
+        models = ("history", "midpoint", "reverse", "repeat") + extra
+        mae = [mean(mean(error(g, m) for g in day) for day in days.values()) for m in models]
+        print(label, len(subset), len(days), *(f"{e:.4f}" for e in mae),
+              "gain", f"{mae[0]-mae[1]:.4f}")
+        return mae[0]-mae[1]
+
+    print("group n dates history midpoint reverse repeat [rotated] in ms")
+    gains = [summarize(d, s) for d, s in sorted(groups(scores, lambda g: g.b.day).items())]
+    summarize("all", scores)
+    summarize("single-tag", [g for g in scores if g.single])
+    summarize("50ms-lead", [g for g in scores if 0.75*g.p - g.x >= 50_000])
+    summarize("echo-screen", [g for g in scores if not echo(g)])
+    summarize("rotation", rotating, ("rotated",))
+    wins = sum(error(g, "midpoint") < error(g, "history") for g in scores)
+    ties = sum(error(g, "midpoint") == error(g, "history") for g in scores)
+    print("better/tie/worse", wins, ties, len(scores)-wins-ties)
+    if len(gains) > 1:
+        print("omit each date", *(f"{(sum(gains)-d)/(len(gains)-1):.4f}" for d in gains))
+    flips = sum(sum(s*d for s, d in zip(signs, gains)) >= sum(gains)-1e-10
+                for signs in product((-1, 1), repeat=len(gains)))
+    print("sign flips at least observed", flips, "of", 2**len(gains))
+    sensitivity(scores, forecasts)
+    if cases:
+        out = csv.writer(sys.stdout, lineterminator="\n")
+        models = ["history", "midpoint", "reverse", "repeat", "rotated"]
+        out.writerow(["date", "B", "A", "k", "p_us", "x_us", "y_us", *models,
+                      "history_miss_us", "midpoint_miss_us", "possible_echo"])
+        for g in targets:
+            pred = forecasts.get(g, {})
+            # A missing mark and a lack of controls can coincide. Leave both blank.
+            misses = [round(error(g, m)*1000, 3) if g in scores else None for m in models[:2]]
+            out.writerow([g.b.day, g.b.row, g.a.row, g.k, g.p, g.x, g.y,
+                          *(pred.get(m) for m in models), *misses, int(echo(g))])
+    return scores, forecasts
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dialogues", type=Path)
+    parser.add_argument("--cases", action="store_true", help="append every opportunity in microseconds")
+    args = parser.parse_args()
+    evaluate(*opportunities(list(read_calls(args.dialogues))), args.cases)
