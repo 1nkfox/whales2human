@@ -1443,6 +1443,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#705](https://github.com/DenisSergeevitch/whales2human/pull/705). No discovery changed. [Return and reversal](theories/current/onset-race.md) used overlapping data. Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures.*
 *Reviewed 2026-12-21 in [#709](https://github.com/DenisSergeevitch/whales2human/pull/709). No discovery changed. [Seconds of low vertical change](theories/current/still-time.md) used overlapping data. Adding the gap gave .903 s error versus .703 for persistence.*
 *Reviewed 2026-12-21 in [#720](https://github.com/DenisSergeevitch/whales2human/pull/720). No discovery changed. [Code the next tempo change](theories/failed/change-code.md) failed its own T02 test. The archive split tests transfer, without identifying memory mechanisms or responses to another animal.*
+*Reviewed 2026-12-21 in [#726](https://github.com/DenisSergeevitch/whales2human/pull/726). No discovery changed. [T-726](theories/current/third-path.md) had no opportunity to exclude both endpoint sources at 1 ms. The references permit zero travel time in every case. No stage check changes.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
