@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1672 · Whales off Hawaii hold back after another whale's coda](hawaii-pause.md) | 70 starts within 2 s against 76.4 expected, ratio 0.97 (0.74–1.27), as after groups 7 km or more away (0.99). The tags of 2014–2016 give 0.74 by the same rule. | A pause of 0.78 is not excluded. Run a timing rule once on calls whose close timing was destroyed: following silences to the end of a spell made 0.83 out of nothing. |
 | [T-1479 · Encounters open and close with calls of their own](greeting.md) | The first calls are ordinary (Pacific p .24). The last three are of rarer types (p .011, limit .0125, same sign in the Mediterranean), but not without untyped calls (p .045), so that part is open. More repeats at the end (p .0004) did not repeat in the Mediterranean. | Type the untyped calls blind. Look for fewer callers at the end of encounters. |
 | [T-1481 · Calls change on days of magnetic storms](magnetic.md) | Pacific length +0.1% (p .98) and clicks +1.0% (p .86) from quiet to storm on 206 dates. | High latitudes, where storms disturb the field more, are untested. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
