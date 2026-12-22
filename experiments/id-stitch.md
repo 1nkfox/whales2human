@@ -183,3 +183,29 @@ make these paired sensitivities. No improvement on new audio is inferred.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch_search.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py ../research-id-detector/experiments/id_detector.py ../research-id-clutter/experiments/id_clutter.py
 ```
+
+## Exact filename dates after review of #1480
+
+Use the [S120 date crosswalk](reply-profile-plan.md#scope-and-prior-information)
+from Mevorach et al. via [#1480](id_clutter_strict.py), exact names only.
+Twelve of 33 files have dates. The original grouping rule's F1 gain
+over TL was only 3.20 points on these files versus 20.62 points on the
+other 21. The pooled 15.07 point gain therefore needs a new, dated
+replication. Dated and unresolved recordings may differ systematically.
+
+| Date | Cases | Positive | TLS issued | TLS hits | Pooled gain after omission (points) |
+|---|---:|---:|---:|---:|---:|
+| 2022-07-09 |109|67|20|20|13.44|
+| 2023-03-01 |3|0|0|0|15.07|
+| 2023-03-02 |13|5|3|3|15.01|
+| 2023-03-03 |14|2|0|0|15.11|
+| 2023-03-04 |29|9|2|1|15.06|
+| 2023-03-07 |21|8|0|0|16.24|
+| 2023-03-10 |22|16|2|2|19.24|
+| 2023-03-13 |82|31|8|6|15.07|
+| 2023-03-15 |15|4|0|0|15.15|
+| Dated |308|142|35|32|20.62|
+| Unresolved |1019|307|97|91|3.20|
+
+Omitting a known date retains all unresolved files. This is a
+descriptive sensitivity only. Unknown dates may overlap known ones.

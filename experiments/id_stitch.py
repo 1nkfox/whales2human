@@ -109,3 +109,17 @@ if __name__ == "__main__":
             print(model, "grouped", grouped, "issued hits distinct single", len(selected),
                   len(hits), len({t["pair"] for t in hits}),
                   sum(len(t["pair"]) == 2 for t in selected))
+
+    # Descriptive S120 exact-name date sensitivity after review of #1480.
+    dates = runpy.run_path(str(Path(__file__).with_name("id_clutter_strict.py")))["DATES"]
+    dated = set()
+    for day, stems in dates.items():
+        names = {name for name in blocks if name[7:] in stems}
+        assert len(names) == len(stems)
+        dated.update(names)
+        sub = [t for t in trials if t["pair"][0] in names]
+        print(day, len(sub), sum(t["positive"] for t in sub),
+              sum(t["emit"][2] for t in sub), sum(t["hit"][2] for t in sub))
+        report("drop " + day, [t for t in trials if t["pair"][0] not in names])
+    report("dated", [t for t in trials if t["pair"][0] in dated])
+    report("unresolved", [t for t in trials if t["pair"][0] not in dated])
