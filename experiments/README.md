@@ -14065,3 +14065,19 @@ python3.13 -I experiments/timing_links.py ../Results.xlsx
 The [script](timing_links.py) checks the source digests and prints aggregate results.
 The rule accepted all four genuine links and all three unfamiliar callers. Balanced accuracy was 50%, the same as always accepting.
 
+## T-594 Extra peaks before noise mixing
+
+[Report](../theories/failed/extra-peaks.md) · [Plan](extra-peaks-plan.md)
+
+Use Python 3.13.11, NumPy 2.3.5, SciPy 1.16.3, SoundFile 0.13.1 and xlrd 2.0.2. Get the pinned inputs from
+[Gubnitsky et al. (2025), S04](../SOURCES.md#s04-may-recordings).
+Place the 27 FLAC and XLS pairs in a single folder called `may` one directory above the checkout.
+Run from the repository root with assertions enabled.
+
+```sh
+python3.13 -I experiments/extra_peaks.py ../may
+```
+
+The [script](extra_peaks.py) checks the source digests and prints aggregate results.
+The fixed detector matched 814 of 820 annotated clicks within 3 ms. It added 3,386 unmatched peaks and recovered zero of 149 isolated trains exactly. The [worksheet](inputs.sha256) and [audio](may-audio.sha256) manifests specify the files.
+

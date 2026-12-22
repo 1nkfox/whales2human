@@ -251,5 +251,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-589 · One click signals a handoff](first-handoff.md) | Level won both dates. Shape also classified intensity-only labels above 50%. | Keep the first-click test, with independent positions and matched levels. |
 | [T-591 · Ship-noise labels from timing](noise-gaps.md) | Adding the three interior click positions raised loss from 1.1946 to 1.2215 bits per opening. The full model lost on all four dates. | Use independent exposure measurements and new dates with comparable activity. |
 | [T-592 · Cross-year links from timing](timing-links.md) | The rule accepted all four genuine links and all three unfamiliar callers. Balanced accuracy was 50%, the same as always accepting. | Test a new threshold on more independently identified, within-unit pairs. |
+| [T-594 · Extra peaks before noise mixing](extra-peaks.md) | The fixed detector matched 814 of 820 annotated clicks within 3 ms. It added 3,386 unmatched peaks and recovered zero of 149 isolated trains exactly. | Validate a revised detector on independently marked new recordings before mixing noise. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

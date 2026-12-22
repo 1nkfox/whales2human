@@ -711,3 +711,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#592](https://github.com/DenisSergeevitch/whales2human/pull/592). No discovery changed. [T-592](theories/failed/timing-links.md) · The roster was small and deliberately selected. Only one unfamiliar pair shared a social unit. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#594](https://github.com/DenisSergeevitch/whales2human/pull/594). No discovery changed. [T-594](theories/failed/extra-peaks.md) · Unmatched peaks may be echoes, other pulses or unmarked sounds. The effect of adding ship noise was never scored. No progress check changed.*
+
