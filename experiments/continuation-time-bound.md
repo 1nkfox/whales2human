@@ -37,3 +37,13 @@ For a more general calculation, group x·e and x·x by p with the same weights. 
 - For the monotone ceiling, one can first maximize x·e over those same splits for each case since the coefficient is nonnegative. Then pool. On the primary later panel this allows a gain of .000305 s² against P, compared with zero on recorded marks. It is an absolute upper bound since the denominator for percentage gain can change. Marking errors can matter.
 
 The result does not cover changing the component predictions, using other confidence scores, choosing separate weights by call or coordinate, alternative clock definitions or new encounters. It says nothing about whether the animals hear one another.
+
+## Could missing endings rescue the original 1% test?
+
+This further sensitivity follows the [missing-mark check](continuation-clearance.md). Changing both fourth and fifth waits can reverse the **sign** of the original forecast's gain. Would any such completion let that forecast reach the planned 1% squared-error improvement against P? The denominator also changes. Use the fixed update u = .07 p x and maximize the saving **minus** one percent of baseline loss. Before averaging, this margin is
+
+    .99 ‖e‖² − ‖e − u‖² = 99 ‖u‖² − .01 ‖e − 100u‖².
+
+Divide by three and average as before. Each missing suffix can be optimized separately. Choose the closest ordered waits to the corresponding coordinates of P + 100u between the preceding wait and H, leaving recorded marks fixed. The calculation uses the max-min formula with equal coordinate weights. It checks that the vector from this choice to the unconstrained optimum has nonpositive dot product (tolerance 10⁻¹²) with the direction to every endpoint split above. By convexity that also holds toward every admissible completion.
+
+**Even this best margin was negative.** It was −.000057764 s² on the primary later dates and at most −.000029057 s² across all 128 later view choices (rounded). The result also held after excluding known shared wearers. Thus no completion of these missing terminal waits can rescue the fixed forecast's required 1% under the original weights with all predictions frozen. This bound allows simultaneous marks and says nothing about errors in observed clicks, recruitment or training.

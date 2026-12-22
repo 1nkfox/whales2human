@@ -58,6 +58,7 @@ class Trial(NamedTuple):
     norm: float
     risk: float
     upper: float
+    event: tuple
 
 
 def summarize(e):
@@ -74,7 +75,7 @@ def summarize(e):
         favorable.append(x@(v-z)/3)
     return Trial(e.target.tag,e.b.typ,issue(e.b)[0]*5<=SEC,issue(e.target)[0]*5<=SEC,
                  api['bucket'](e),(int(e.b.typ==e.target.typ),int((y[0]<=.2)==(prior[0]<=.2))),
-                 x@(y-z)/3,x@x/3,(y-z)@(y-z)/3,max(favorable))
+                 x@(y-z)/3,x@x/3,(y-z)@(y-z)/3,max(favorable),e)
 
 
 class Prediction(NamedTuple):
@@ -149,6 +150,37 @@ def evaluate(rows,equal=True,verbose=False,verify=False):
                      restricted(agreement),restricted(support),tails.max()])
 
 
+def one_percent(rows):
+    # Optimize MSE(P) - MSE(P + .07 p x) - .01 MSE(P) over missing
+    # suffixes, holding the forecasts and date weights fixed.
+    dates = defaultdict(list)
+    for r in rows:
+        t = r.trial
+        event = t.event
+        target,n = waits(event.target)
+        z = pace(event.b,event.target)
+        change = .07*float(r.p)*(waits(event.a)[0]-z)
+        if n<3:
+            # Completing the square gives an ordered projection task.
+            lo = target[n-1] if n else 0
+            center = (z+100*change)[n:]
+            fit = [max(min(center[j:k].mean() for k in range(i+1,len(center)+1))
+                       for j in range(i+1)) for i in range(len(center))]
+            chosen = np.clip(fit,lo,H)
+            assert np.all(np.diff(chosen)>=0)
+            for k in range(len(center)+1):
+                vertex = np.full_like(center,H)
+                vertex[:k] = lo
+                # Projection condition at every vertex implies it for
+                # every convex combination, hence global optimality.
+                assert (center-chosen)@(vertex-chosen)<=1e-12
+            target[n:] = chosen
+        residual = target-z
+        adjusted = residual-change
+        dates[t.tag].append((.99*(residual@residual)-adjusted@adjusted)/3)
+    return np.mean([np.mean(v) for v in dates.values()])
+
+
 def choices(panel):
     return list(product(*[(t,OTHER[t]) if t in OTHER else (t,) for t in panel]))
 
@@ -159,6 +191,7 @@ def main(root):
     dev,later = choices(DEV),choices(LATER)
     print('order: MSE fraction ordered / free, upper absolute, Brier gain for label / next gap / label within same opening class / label with support, max upper tail')
     summary = defaultdict(list)
+    margins = defaultdict(list)
     for disjoint in [False,True]:
         for train in dev:
             train_label = dev.index(train)
@@ -176,6 +209,8 @@ def main(root):
                     print('extreme',panel,train_label,view)
                 full = evaluate(scored,verbose=detailed,verify=True)
                 summary[panel,disjoint].append(full)
+                if panel=="later":
+                    margins[disjoint].append(one_percent(scored))
                 print('combination',panel,disjoint,train_label,view,*full)
                 if not disjoint:
                     pooled = evaluate(scored,equal=False)
@@ -194,6 +229,11 @@ def main(root):
         print('maximum',*scores.max(0))
         print('MSE clears 1% / absolute upper positive / Brier gain positive / upper tail positive',
               *np.sum(scores>[.01,.01,0,0,0,0,0,0],axis=0))
+
+    for excluded,values in margins.items():
+        assert len(values)==128
+        print('later best margin over 1%, exclude wearers',excluded,
+              'primary',values[0],'range',min(values),max(values),'passes',sum(m>=0 for m in values))
 
 
 if __name__=='__main__':
