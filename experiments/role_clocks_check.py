@@ -29,6 +29,7 @@ def rebuild(source):
     # Stream across the sorted file. Reset state before the next usable row.
     prev = None
     samples = []
+    cells = defaultdict(Counter)
     for i in sorted(range(len(raw)), key=ticks.__getitem__):
         tag, rec, t = ticks[i]
         r, s = raw[i], screen[i]
@@ -44,6 +45,7 @@ def rebuild(source):
             continue
         if prev is None or prev[:2] != (tag, rec) or t - prev[2] > 10:
             trail, ends, latest_end = [], {}, -math.inf
+            first = i
         prev = ticks[i]
         role = int(r["Whale"])
         if len(trail) == 3:
@@ -57,12 +59,32 @@ def rebuild(source):
                 if len(ends) == 2 and latest_end <= t:
                     v = t - next(end for key, end in ends.items() if key != c)
                     clocks = [math.exp(-u), math.log1p(v), math.exp(-v)]
+                    cells[date[tag], first, c][b == c, role != c] += 1
                 samples.append((i+2, date[tag], int(role != c), history, gs, clocks))
         trail = (trail + [(role, t, t+length)])[-3:]
         ends[role] = t+length
         latest_end = max(latest_end, t+length)
         last_len, last_n, last_gap = length, n, gaps[-1]
+    check_context(cells)
     return samples
+
+
+def check_context(cells):
+    by_day = defaultdict(list)
+    n = 0
+    totals = sum(cells.values(), Counter())
+    print("switch table (repeat, switch)", dict(totals))
+    for (day, _, _), freq in cells.items():
+        a, b = freq[False, True], freq[True, True]
+        m, s = a + freq[False, False], b + freq[True, False]
+        if m and s:
+            by_day[day].append((a*s-b*m)/(m*s))
+            n += m+s
+    diffs = [mean(v) for v in by_day.values()]
+    print("matched", n, sum(map(len, by_day.values())), len(by_day),
+          f"{mean(diffs):+.9f}", sum(d > 1e-12 for d in diffs), "positive dates")
+    if n != 303 or len(by_day) != 13 or abs(mean(diffs)-.140575) > 1e-6:
+        raise ValueError("Descriptive comparison failed to reproduce")
 
 
 def fit(train):
@@ -118,6 +140,8 @@ def main():
         n = len(group)
         positives = sum(r[2] for r in group)
         print("two" if two else "parent", n, positives)
+        if (n, positives) != ((521, 265) if two else (970, 401)):
+            raise ValueError("Count mismatch")
         baseline = risk(group, two, "base")
         for code in ("same", "mixed", "copy"):
             estimate = risk(group, two, code)
@@ -127,6 +151,10 @@ def main():
                   f"{mean(delta):+.9f}", f"{sum(x>0 for x in delta)}/{len(delta)}",
                   f"[{min(jack):+.7f},{max(jack):+.7f}]")
             if code == "same":
+                expected = (.127079238, .124617565) if two else (.133689674, .130607460)
+                if any(abs(mean(result.values())-target) > 1e-8
+                       for result, target in zip((baseline, estimate), expected)):
+                    raise ValueError("Score mismatch")
                 for day in baseline:
                     print(day, f"{baseline[day]:.7f}", f"{estimate[day]:.7f}")
 

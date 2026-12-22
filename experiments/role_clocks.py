@@ -4,6 +4,7 @@ import csv
 import hashlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from fractions import Fraction
 from math import exp, log, log1p, sqrt
 from pathlib import Path
 from random import Random
@@ -89,6 +90,7 @@ class Start:
     u: float
     v: float | None
     third: bool
+    previous_role: int
 
 
 def at_start(history, t):
@@ -132,7 +134,7 @@ def events(path):
             audit[group] += 1
             third = group == "two" and all(x.role != p.role for p in seg[:i])
             rows.append(Start(days[tag], tag, seg[0].row, x.row,
-                              int(x.role != seg[i-1].role), base, gaps, u, v, third))
+                              int(x.role != seg[i-1].role), base, gaps, u, v, third, seg[i-1].role))
     print("screen", dict(sorted(audit.items())))
     return rows, largest
 
@@ -294,6 +296,38 @@ def panel(name, rows, reference=None):
                 print(r.day, r.row, r.y, f"{scores[a][r.row]:.6f} {scores[b][r.row]:.6f}")
 
 
+def by_context(rows):
+    """Retrospective check on the pooled raw frequencies, not a forecast."""
+    cells = defaultdict(lambda: [[], []])
+    for r in rows:
+        key = (r.day, r.segment, r.previous_role)
+        cells[key][r.base[4]].append(r.y)
+    daily = defaultdict(list)
+    pooled = defaultdict(lambda: [[], []])
+
+    def difference(mixed, same):
+        return Fraction(sum(mixed), len(mixed)) - Fraction(sum(same), len(same))
+
+    for (day, _, _), (mixed, same) in cells.items():
+        if mixed and same:
+            daily[day].append(difference(mixed, same))
+            pooled[day][0].extend(mixed)
+            pooled[day][1].extend(same)
+    print("post hoc: within segment and last role, mixed minus same")
+    for day, diffs in sorted(daily.items()):
+        print(day, len(diffs), f"{float(mean(diffs)):+.6f}")
+    if daily:
+        gains = [mean(values) for values in daily.values()]
+        total = sum(len(m)+len(s) for m, s in pooled.values())
+        print(total, "starts", sum(map(len, daily.values())), "of", len(cells), "cells",
+              f"{sum(x>0 for x in gains)}/{len(gains)} positive, {gains.count(0)} tied,",
+              f"mean {float(mean(gains)):+.6f}")
+        print("same rows, equal dates without cell weighting",
+              f"{float(mean(difference(*v) for v in pooled.values())):+.6f}")
+        deleted = [(sum(gains)-x)/(len(gains)-1) for x in gains]
+        print(f"delete one date [{float(min(deleted)):+.6f},{float(max(deleted)):+.6f}]")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", type=Path)
@@ -312,6 +346,7 @@ def main():
     if two:
         largest = Counter(r.day for r in two).most_common(1)[0][0]
         panel("omit-" + largest, [r for r in two if r.day != largest])
+        by_context(two)
 
 
 if __name__ == "__main__":
