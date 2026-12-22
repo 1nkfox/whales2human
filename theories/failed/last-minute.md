@@ -1,9 +1,9 @@
 # T-1405 · No coda in the last minute before two companions left the surface together
 
-**Failed: that a coda in the last minute at the surface starts a joint dive.** In 0 of 10 joint departures was a coda listed on either tag in the last 60 seconds. A random minute of the same stays gives 1.5.
+**An exploratory test on reused dates. Failed: that a coda in the last minute at the surface starts a joint dive.** In 0 of 10 joint departures was a coda listed on either tag in the last 60 seconds. A random minute of the same stays gives 1.5.
 So few cases do not show that the last minute is quieter than usual (p = .19). They do show that a listed coda is not the usual last step.
 
-**Found on the way, not predicted: the codas come just after.** In 9 of the 10, one is listed within two minutes of the first whale leaving, and in none of them before the second whale had left too.
+**Found on the way, and reported before us by [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384): the codas come just after.** In 9 of the 10, one is listed within two minutes of the first whale leaving, and in none of them before the second whale had left too.
 When the whales left apart it was 0 of 15. Counted from each whale's own departure the contrast is smaller, **9 of 10 against 3 of 15**.
 
 **Why we asked.** [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) by @tutaf finds that companions often leave the surface within seconds of each other, minutes before the first sonar click. If a sound starts these dives, the last minute is the place to look.
@@ -42,9 +42,12 @@ Another clock, another limit for "together", or leaving out any date still gives
 - **A silence first.** Eight joint stays hold codas, and in all eight the last one is more than five minutes before leaving. By luck 3.8 (p = .001).
 - **It is not the start signal.** The second whale had already left before the first of these codas, every time.
 
-Parts of this are known. [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) meanwhile reports no listed coda in the last two minutes before any of its 23 departures, on the same dates and table, so this is no independent confirmation.
+**Both results were first reported in [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) by @tutaf**, on the same dates and tables. Its commit `6e93ffd` of 14:12 UTC gives no coda in the last 60 seconds before any of 11 joint departures, and one in the minute after in 6 of 11 joint against 1 of 12 alone.
+Our plan is dated 14:35 UTC. We had read an earlier version of that PR (`cec9071`, 14:06 UTC), which has no codas in it, did not look for a newer one before scoring, and read these counts only at 14:55 UTC, after our score. So this is an exploratory repeat and no independent confirmation. An earlier version of this page wrongly called the contrast new.
 @siriusfreak found in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155) that calls late in a surface stay are rarely annotated, and [T-362](../current/deep-rise.md) that annotated codas at depth fall in descents and ascents.
-New here is the contrast between leaving together and leaving apart, weak as it is. It fits whales that keep in touch on the way down. It does not show what the codas do.
+What this page adds to T-1384 is the comparison with random minutes of the same stay, the window of two minutes, and the count from each whale's own departure, which makes the contrast weaker.
+
+**The tag may explain much of it.** @boris-timofeenko showed in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) that a tag at the surface lists about 7% of the calls that a second tag lists. Where the tag can hear, codas are listed about as often at the end of an ascent as at the start of a descent ([#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502)). So neither the silence before leaving nor the calls after it are shown to belong to leaving.
 
 ## Limits
 
@@ -60,5 +63,5 @@ New here is the contrast between leaving together and leaving apart, weak as it 
 Freeze two predictions for new tag pairs: no coda in the last two minutes before leaving together, and a coda within two minutes after, more often than when they leave apart.
 For the start signal itself, look at movement: does the second whale begin to arch or roll before or after the first? [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428) times this: a median 4.3 s after, on the same dates, though beginning at once is not excluded.
 
-**One unused pair had a clock, and it gave no verdict.** We looked for codas with the same click gaps on both tags of the pairs not used here. 133a and 133b (12 May 2016) share nine, which set their clocks 109.3 s apart, within .07 s. 106a/b, 100a/b and 114a/b share one at most, so this route gives them no clock.
+**One pair not used by this test had a clock, and it gave no verdict.** We looked for codas with the same click gaps on both tags of the pairs not used here. 133a and 133b share nine (12 May 2016, a date already marked spent in [the register](../../tools/encounters.csv)), which set their clocks 109.3 s apart, within .07 s. 106a/b, 100a/b and 114a/b share one at most, so this route gives them no clock.
 [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452) scored 133a/b by a plan frozen before the download: the two never left together after a shared stay, so both predictions are still open.
