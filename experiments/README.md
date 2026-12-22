@@ -34581,3 +34581,12 @@ git diff --exit-code experiments/near-join-calls.csv
 - **Tags.** 1,215 starts, weights 1.003, −0.373, 0.120, −0.162 and 0.174, −0.135. Join over wait 3.58 (1.88 to 6.79); the plan's 6.83 counts three dates twice because S19A spells March in two ways.
 - **Checks.** `--mix`: chance runs 4.2, 2.2, 5.0 and 6.4% of calls. `--plant`: 346 planted calls, 93.4% found, no stray call.
 - **Recount.** The same counts and readings; 1.19 (0.62 to 2.29); −0.0181 (−0.0328 to −0.0035). Moving each caller by 10–30 s leaves 19.3 joins on average, p 0.46.
+
+**The recording to ask for.** Chosen after the result. [How many calls are enough](near_join_size.py) takes seconds. [The scan](array_scan.py) needs the 30 WAV files of the [vertical array](#vertical-array) in `$W`.
+
+```sh
+"$P" -I experiments/near_join_size.py "$T"
+"$P" -I experiments/array_scan.py "$W"
+```
+
+Expect 74 bouts; with 12 of them 97, 50 and 3% above 1, and 0, 2 and 59% below 1.88; with 5 of them and about 180 calls 69, 26 and 8%, and 0, 8 and 40%; with 5 and 130 calls 73, 31 and 8%, and 0, 4 and 29%. The scan prints 40,410 clicks and 22 runs. Five are four clicks 60 to 122 ms apart at 97 to 206 s, from one slowly drifting direction. The rest are even trains at 390 to 450 ms or irregular runs near the largest delays.

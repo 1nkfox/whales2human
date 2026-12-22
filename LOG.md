@@ -8,7 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
-| T-NNNN | [Joining between whales told apart by direction](theories/failed/near-join.md) · Forecast retired, joining undetermined | A recording that first shows shared bouts between callers told apart without loudness. Then ask whether starts gather at zero lag or after a delay. | @ponikarovskii · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) |
+| T-NNNN | [Joining between whales told apart by direction](theories/failed/near-join.md) · Forecast retired, joining undetermined | A recording that first shows shared bouts between callers told apart without loudness. The best known one is unreleased: the other deployments of the [S06](SOURCES.md#s06-depth-and-posture) array. Then ask whether starts gather at zero lag or after a delay. | @ponikarovskii · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) |
 | T02 / #1327 | [T02 · Count and wait](theories/failed/wait-count.md) · Longer wait retired | Preassign B and test the opposite prefix prediction on new localized pairs with multiple counts per date. | @IvanMihienko · [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327) |
 | T-1335 | [Calls in time with swimming](theories/failed/swim-rhythm.md) · Not supported | Score at least 100 separate bouts, one value each, with a gyroscope or tail sensor. | @boris-timofeenko · [#1335](https://github.com/DenisSergeevitch/whales2human/pull/1335) |
 | T-1348 | [Stereo swing](theories/failed/stereo-swing.md) · fixed increase retired | Resolve incoming direction after correcting tag motion on new paired dates. | @SergeyRolich · [#1348](https://github.com/DenisSergeevitch/whales2human/pull/1348) |

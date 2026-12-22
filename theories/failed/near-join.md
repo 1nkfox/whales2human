@@ -53,6 +53,19 @@ One caller repeats its call every few seconds. Another caller's calls fall at an
 
 Do not test joining on foraging whales. Use a recording that (1) shows shared bouts between callers first, so that an exchange is known to be there, and (2) tells callers apart without loudness. Then ask whether starts gather at zero lag, or after a delay.
 
+**Such a recording seems to exist, and most of it is not public.** [Jacobs et al.](../../SOURCES.md#s06-depth-and-posture) hung five hydrophones in step beside Dominican families in April and May 2018. Their [paper](https://doi.org/10.1242/jeb.246442) says all of it comes from whales "socializing in close contact with one another". It counts twelve coda bouts in the results and five in the methods. Five deployments were in step, and they gave 1,598 clicks of 444 codas, each with a position. The [archive](https://doi.org/10.17632/msvscjgtfp) holds deployment 1 only. There, whales mostly click for food ([T-1218](../current/vertical-line.md) follows about five). Our [quick scan](../../experiments/array_scan.py) found one short group of clicks that repeats, always from one direction, and no exchange.
+
+**It could be enough.** We drew bouts from the tags of S19A and scored them like Hawaii ([script](../../experiments/near_join_size.py)). For "none" we moved one caller by 10–30 s, which keeps the shared bout and loses the close timing. For "half" we did so in every second bout. Bouts on the tags are short, so five of them hold fewer codas than the paper's 444.
+
+| Drawn from the tags | Joining as on the tags is seen | About half of it is seen | With none, the tags' range is ruled out |
+| --- | ---: | ---: | ---: |
+| 12 bouts, about 350 codas | 97% | 50% | 59% |
+| 5 bouts, about 180 codas | 69% | 26% | 40% |
+
+This assumes every caller is told apart. A vertical array gives range and depth but no compass direction, so two whales at the same range and depth look like one. With five bouts, a miss would settle little.
+
+**What we would ask the authors for:** a table of the localized coda clicks with deployment, time, range, depth and their errors. The sound itself is not needed. We would also ask which count of bouts is right. If a tagged whale was near, its tag record too.
+
 ## Checks
 
 - **Order of work.** Plan, scorer, call table and hashes were pushed as [`5c2be4c`](https://github.com/ponikarovskii/whales2human/commit/5c2be4cd0) before the one scoring run. Nothing in them changed.
