@@ -840,3 +840,27 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#688](https://github.com/DenisSergeevitch/whales2human/pull/688). No discovery changed. [T-688](theories/failed/incoming-rotation.md) found that the source label worsened rotation forecasts on incoming calls in both panels. The listener stage stays open.*
 
+*Reviewed 2026-12-21 in [#689](https://github.com/DenisSergeevitch/whales2human/pull/689). No discovery changed. [T-689 Last other role](theories/failed/last-voice.md) found no gain from the final gap ratio on six previously examined dates.*
+
+*Reviewed 2026-12-21 in [#690](https://github.com/DenisSergeevitch/whales2human/pull/690). No discovery changed. The [matched donor histories](theories/current/donorpairs.md) test supports an archival comparison on reused calls. Clan assignment can itself depend on timing. Independent confirmation remains open.*
+
+*Reviewed 2026-12-21 in [#692](https://github.com/DenisSergeevitch/whales2human/pull/692). No discovery changed. The [spectral change location](theories/current/hinge.md) test missed the five-point margin and lost to shortest-gap placement. The change was supplied in advance.*
+
+*Reviewed 2026-12-21 in [#693](https://github.com/DenisSergeevitch/whales2human/pull/693). No discovery changed. [Vertical backtracking after openings](theories/failed/depth-retrace.md) failed to improve the history forecast and lost to zero.*
+
+*Reviewed 2026-12-21 in [#694](https://github.com/DenisSergeevitch/whales2human/pull/694). No discovery changed. The [masked continuation matching](theories/current/spliced.md) test compares synthetic assignments. Its uncertainty limits cross zero and completeness of real boundaries remains open.*
+
+*Reviewed 2026-12-21 in [#695](https://github.com/DenisSergeevitch/whales2human/pull/695). No discovery changed. The [early-share update](theories/failed/stroke-share.md) lost on every pair.*
+
+*Reviewed 2026-12-21 in [#696](https://github.com/DenisSergeevitch/whales2human/pull/696). No discovery changed. [Rotation and mixed labels](theories/failed/label-motion.md) failed the prespecified direction and Brier test.*
+
+*Reviewed 2026-12-21 in [#697](https://github.com/DenisSergeevitch/whales2human/pull/697). No discovery changed. [Middle gap reversals](theories/failed/rhythm-bend.md) raised loss against opening and prior rhythm history.*
+
+*Reviewed 2026-12-21 in [#698](https://github.com/DenisSergeevitch/whales2human/pull/698). No discovery changed. The [skipped beats](theories/failed/ticks.md) test failed against the latest gap. This comparison cannot establish missing clicks or alter the existing ending forecast.*
+
+*Reviewed 2026-12-21 in [#700](https://github.com/DenisSergeevitch/whales2human/pull/700). No discovery changed. [Stroke counts](theories/failed/stroke-clock.md) differed across devices on the same whale, a separate endpoint from the feeding flags.*
+
+*Reviewed 2026-12-21 in [#701](https://github.com/DenisSergeevitch/whales2human/pull/701). No discovery changed. A [zero departure](theories/failed/bend-minute.md) forecast beat the adjusted rule on two reused deployments.*
+
+*Reviewed 2026-12-21 in [#702](https://github.com/DenisSergeevitch/whales2human/pull/702). No discovery changed. [Locate a displaced click](theories/failed/offset-site.md) failed its own T03 test. Known synthetic displacements cannot establish the real rate of bad marks or change W01.*
+

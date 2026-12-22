@@ -16033,3 +16033,267 @@ animals. The [source screen](../theories/failed/vowel-move.md) uses full
 annotations offline. We first scored the later motion after the
 [forecast code was frozen](https://github.com/ormeilu/whales2human/commit/3052e8ece4efc271eee2bf3e34953f36d80946d7).
 
+## T-689 Last other role
+
+[Plan](last-voice-plan.md) · [Additional checks](last-voice-check.md) · [Report](../theories/failed/last-voice.md)
+
+Use Python 3.14 with NumPy 2.5.5 and only the [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV from [Identity coda reply](#identity-coda-reply). Set D to the
+parent of S19A containing the unchanged file under
+`S19A/dswp-2014-2016-retagged-maor-2025.csv`. No manual labels.
+
+```sh
+python -I experiments/last_voice.py "$D" --rows
+```
+
+Expect 488 training, 150 later and 22 separate cases. Equal-date
+Brier rises from .20919 to .21034. Of 499 shifts, 455 match or beat
+the observed gain. Scores in the main table run from never B through
+immediately preceding B, history, continuous ratio and binary ratio.
+Each case gives tag, CSV rows for B, A and next (header 1), ten
+history features in report order (times in seconds), ratio, next role
+category, focal check flag and the last three probabilities in that order.
+
+## Matched donor areas and years
+
+[T-690 plan](donorpairs-plan.md) · [Report](../theories/current/donorpairs.md).
+Obtain [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+from OSF. Set `$F` to `pacific_coda_data.csv` and `$D` to a private
+output directory. Use a fresh file. Both scripts verify SHA-256.
+Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/donorpairs.py "$F" --details "$D/donorpairs.tsv"
+python3 -IB experiments/donorpairs_check.py "$F" "$D/donorpairs.tsv"
+```
+
+Expect 27,594 call × donor comparisons on 5,861 calls over 44
+dates. Same clan, other clans and union score 4.397292, 5.309544
+and 4.841500 bits. A recurrence checks each comparison and all
+4,096 donor sign assignments.
+
+For the post hoc type exclusion use the same S02 file and environment.
+
+```sh
+python3 -IB experiments/donorpairs_typeban.py "$F"
+python3 -IB experiments/donorpairs_typeban_check.py "$F"
+```
+
+Expect 5,755 calls on 44 dates. Other clans, same clan and union
+give 5.324580, 4.515386 and 4.928556 bits, respectively. The second
+program independently builds 26,465 comparisons using probability
+ratios and verifies a .809195 bit gain with 39 winning dates.
+
+### Other target dates in S02
+
+Use the same S02 v2 file, Python and private output directory
+as above. The [transfer plan](donorpairs-transfer-plan.md) pins
+the protocol. Use a fresh output name. Both scripts check the digest.
+
+```sh
+python3 -IB experiments/donorpairs_transfer.py "$F" --details "$D/other-dates.tsv"
+python3 -IB experiments/donorpairs_transfer_check.py "$F" "$D/other-dates.tsv"
+```
+
+Expect 142 dates excluded as targets and 6,816 verified comparisons
+on 1,481 calls over 33 dates. All 33 were also sampled as donors
+in #680. Other, same and union losses are 5.109124, 4.779952 and
+5.004397 bits. The seeded sample replay and date bootstrap use NumPy
+2.5.5. The separate checker needs only the standard library.
+
+## Locating one spectral change
+
+[T-692 plan](hinge-plan.md) · [Report](../theories/current/hinge.md).
+Download [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Set `$F` to `codasp.galapagos.20260423.csv` and `$D` to a private
+output directory. Use a fresh file. Both scripts check SHA-256.
+Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/hinge.py "$F" --details "$D/hinge.tsv"
+python3 -IB experiments/hinge_check.py "$F" "$D/hinge.tsv"
+```
+
+Expect 71 training and 60 test cases. Mean date accuracy is .331926
+for the direction mode, .354654 for longest and .389827 for shortest.
+The checker verifies each case using the six possible code strings.
+
+## Vertical backtracking after openings
+
+[T-693 report](../theories/failed/depth-retrace.md) · [Original plan](depth-retrace-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+- [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture) for sensor history before onset. Place swYY_TAGprh10.mat in `$D/S06/`.
+
+Use the twelve S06 v2 files in the [sensor manifest](translator/sensors.sha256) matching the [plan](depth-retrace-plan.md), with original filenames. The log records row, exposure, target, predictions and history per opening. The checker independently recomputes all 1,198 targets and refits both forecasts.
+
+```sh
+python3 -IB experiments/depth-retrace.py "$D" > "$D/depth-retrace.txt"
+python3 -IB experiments/depth-retrace_check.py "$D" "$D/depth-retrace.txt"
+```
+
+Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero.
+
+## Assigning two masked continuations
+
+[T-694 plan](spliced-plan.md) · [Report](../theories/current/spliced.md).
+Obtain [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Use `$D/S02/pacific_coda_data.csv` and
+`$D/S03/codasp.galapagos.20260423.csv`. Choose a fresh private
+output path. Both scripts check SHA-256. Use Python 3.11+ and
+NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/spliced.py "$D" --details "$D/spliced.tsv"
+python3 -IB experiments/spliced_check.py "$D" "$D/spliced.tsv"
+```
+
+Expect 2,925 and 43 pairs. Mean date accuracy for median vs third
+is .640437 vs .661615 and .459864 vs .619558 respectively.
+The checker verifies 5,936 pairings including the rounded replay.
+
+## Early stroke share
+
+[T-695 plan](stroke-share-plan.md) · [Report](../theories/failed/stroke-share.md).
+Retrieve [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` outside the checkout. Each script
+checks SHA-256. Tested with Python 3.14.6, NumPy 2.5.5, SciPy
+1.18.1, pandas 3.1.2 and rdata 1.1.0. POSIXct warnings leave
+numeric timestamps.
+
+```sh
+python3 -IB experiments/stroke_share.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/stroke_share_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect 915, 290, 455 and 341 decisions. Equal-pair mean absolute
+errors for base, cue, always adding and older mark are .0902625,
+.0938012, .0973035 and .0940012.
+
+## Rotation and mixed labels
+
+[T-696 report](../theories/failed/label-motion.md) · [Original plan](label-motion-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+- [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture) for heading, depth and pitch before onset. Place swYY_TAGprh10.mat in `$D/S06/`.
+- [Beguš et al. S58B](../SOURCES.md#s58b-spectral-labels) for autovbycoda and per-click strings on focal rows. Place codasp.csv in `$D/S58B/`.
+
+Use the twelve S06 v2 files matching the [plan](label-motion-plan.md) with original names in the [sensor manifest](translator/sensors.sha256). The log records row, angular cue, mixed status, predictions and history. The checker reconstructs angles and categories independently, then refits both forecasts.
+
+```sh
+python3 -IB experiments/label-motion.py "$D" > "$D/label-motion.txt"
+python3 -IB experiments/label-motion_check.py "$D" "$D/label-motion.txt"
+```
+
+181 of 952 codas had mixed labels. Adding recent rotation raised Brier loss from 0.233303 to 0.233779.
+
+## Middle gap reversals
+
+[T-697 report](../theories/failed/rhythm-bend.md) · [Original plan](rhythm-bend-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+
+Use the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment) renamed to `retag.csv`. The log lists each pair of data rows, cue, reversal, predictions and history. The checker verifies the exact ratio signs, exposure and both fits.
+
+```sh
+python3 -IB experiments/rhythm-bend.py "$D" > "$D/rhythm-bend.txt"
+python3 -IB experiments/rhythm-bend_check.py "$D" "$D/rhythm-bend.txt"
+```
+
+The middle gap switched sides in 40 of 520 exposed and 40 of 336 other pairs. Brier loss rose from 0.103391 to 0.104417.
+
+## Skipped beats before click six
+
+[T-698 plan](ticks-plan.md) · [Report](../theories/failed/ticks.md).
+Download [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately to
+`$D/S02/pacific_coda_data.csv` and `$D/S03/codasp.galapagos.20260423.csv`.
+Use a new private output path. Both scripts verify SHA-256. Use
+Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/ticks.py "$D" --details "$D/ticks.tsv"
+python3 -IB experiments/ticks_check.py "$D" "$D/ticks.tsv"
+```
+
+Expect 9,239 S02 and 157 S03 forecasts with targets. Mean date
+accuracy fitted vs latest .365694 vs .405661 and .242398 vs .242991.
+The checker directly minimizes squared error for all 9,396 cases.
+
+## Two stroke counts on one whale
+
+[T-700 plan](stroke-clock-plan.md) · [Report](../theories/failed/stroke-clock.md).
+Use the original [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` outside the checkout. [S164F](../SOURCES.md#s164f-double-deployments)
+documents assignment. Python 3.14.6, rdata 1.1.0, pandas 3.1.2,
+NumPy 2.5.5 and SciPy 1.18.1 tested. Both scripts check SHA-256.
+POSIXct warnings from rdata leave numeric seconds.
+
+```sh
+python3 -IB experiments/stroke_clock.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/stroke_clock_check.py "$D/Supplementary_data.Rdata"
+```
+
+Lower and upper offset bounds are 639 and 260 for 248, 43 and −280
+for 250. The independent linear programs agree on no feasible series
+and 0/18 and 0/38 feasible half-hour blocks.
+
+For the post hoc retention bound reuse the same file and environment.
+
+```sh
+python3 -IB experiments/stroke_retention.py "$D/Supplementary_data.Rdata"
+python3 -IB experiments/stroke_retention_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect maximum matched counts 2,580 and 5,178, rising to 2,715 and
+5,178 with either one-second displacement. Both programs verify the
+input hash. The second uses a separate maximum-flow implementation.
+
+## Within-minute depth shape
+
+[T-701 plan](bend-minute-plan.md) · [Report](../theories/failed/bend-minute.md).
+Use the separate [S148M archive](../SOURCES.md#s148m-norwegian-minute-records)
+outside the repository. Both programs check the data SHA-256.
+Tested with Python 3.14.6, rdata 1.1.0, pandas 3.1.2 and NumPy
+2.5.5. POSIXct warnings leave numeric seconds.
+
+```sh
+python3 -IB experiments/bend_minute.py "$D/Manuscript_mtab_etab.Rd" --details
+python3 -IB experiments/bend_minute_check.py "$D/Manuscript_mtab_etab.Rd"
+```
+
+Expect 13 marked of 70 and 53 of 216. Base → cue mean absolute
+error 3.0400 → 3.0418 and 3.0241 → 3.1940 m. Zero gives 2.6675
+and 2.4847 m.
+
+## Offset site
+
+[T-702 · Locate a displaced click](../theories/failed/offset-site.md) · [plan](offset-site-plan.md) · [script](offset_site.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/offset_site.py "$D" --rows
+```
+
+Expect Pacific 8 ms accuracies 0.65528308, 0.62317152 and 0.62767009, with 30, 115 and 6 ties. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+
