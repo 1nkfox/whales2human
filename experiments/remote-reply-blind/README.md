@@ -2,7 +2,19 @@
 
 T02 · @vectorvp · 22 December 2026 · [Plan](../remote-reply-gap/split-plan.md#acoustic-error-checks) · [Paired gains](../remote-reply-gap/split-results.md)
 
-**Both boundaries remain unresolved.** Requiring a similar peak level improved the number of correct calls from 23 to 35 out of 48 new controls. In CETI23-223 the revised rule missed both required thresholds of 9/12. The gains from including IDs 5 and 7 remain hypothetical.
+**Both boundaries remain unresolved.** Requiring a similar peak level improved the number of correct calls from 23 to 35 out of 48 new controls. In CETI23-223 the revised rule missed both required thresholds of 9/12. The model’s scores for IDs 5 and 7 still depend on whether the clicks are treated as separate starts.
+
+## Reproduce the grades
+
+[controls.csv](controls.csv) lists all 48 controls. Each recording and one-based first-sheet row identifies a marked train in [S62R](../../SOURCES.md#s62r-remote-codas). The class is `separate` for a marked five-click start or `continuation` for clicks 2–6 of a longer train. The last two columns give the original and level-checked outcomes. A `wrong position` is a continuation call more than 5 ms from the hidden first click. A correct outcome must equal the class.
+
+With the [replay dependencies](../remote-reply-gap/split-results.md#replay-from-the-source-files), put the WAV and XLS pairs for CETI23-222 and CETI23-223 under `$D/Remote/`. Run from the repository root.
+
+```sh
+python3 -I experiments/remote-reply-blind/check_controls.py "$D"
+```
+
+[The rule and grading code](check_controls.py) checks the [four input hashes](../paired-opening.sha256), derives the classes from the sheets and compares both waveform rules against every published grade. It also rebuilds IDs 5 and 7 with the parent’s C3 detector and reports the offset checks and calibration decision. Expect 23 and 35 correct, failed calibration and two unresolved targets. A changed class or outcome stops the replay. The CSV fixes the selected sample. This command regrades that sample without reselecting controls or repeating the earlier visual exercise.
 
 ## What the labels mean
 
@@ -21,7 +33,7 @@ We matched 12 of each class to each target without reuse. Matching held file and
 
 Our earlier masked review used 12 starts and 12 interiors. The visual reading by Codex got 11 and 12 right. The waveform rule got 4 and 11 right on that earlier classification task. We saw those errors before choosing the level check and requiring localization on new controls. No human supplied independent judgments.
 
-Both waveform rules require four coherent clicks, screen for possible replicas and search 15–450 ms before click one for a common match to at least three templates. The new check also requires the peak within 1 ms of that lag to be within 6 dB of the median click peak. Replicas, abstentions and wrong locations count as misses. We required overall improvement and at least 75% in **each** file and class.
+Both waveform rules require four coherent clicks, screen for possible replicas and search 15–450 ms before click one for a common match to at least three templates. The new check also requires the peak within 1 ms of that lag to be within 6 dB of the median click peak. The rule takes the earliest lag with maximum support. We grade that lag against the hidden click only after classification. Replicas, abstentions and wrong locations count as misses. We required overall improvement and at least 75% in **each** file and class.
 
 | File and target | Original starts | Original interiors localized | With level check, starts | With level check, interiors localized |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,6 +44,4 @@ In 222 the original rule called all 12 interiors continuations but put seven pre
 
 ID 5 at 277.818 s had only three coherent clicks. ID 7 at 12.943 s had five and a possible predecessor 250.54 ms earlier. Neither rule raised a replica flag for either target. Both targets gave zero and one detections after the two shifts. The failed calibration prevents assigning either boundary. We made no scoring choices from these judgments.
 
-We used the same verified [S62R](../../SOURCES.md#s62r-remote-codas) 96 kHz mono recordings from Project CETI and the Dominica Sperm Whale Project with annotations from the University of Haifa team. A direct time-domain implementation agreed with the FFT-based decisions for both rules on all 50 cases. No source files, panel data or per-click waveforms are redistributed.
-
-The short replay covers the timing result. This page records the failed control work for context. The separate full audit includes both detector implementations and the earlier masked protocol.
+We used the same verified [S62R](../../SOURCES.md#s62r-remote-codas) 96 kHz mono recordings from Project CETI and the Dominica Sperm Whale Project with annotations from the University of Haifa team. No source files, panels or per-click waveforms are redistributed.
