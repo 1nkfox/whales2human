@@ -32402,6 +32402,28 @@ To repeat the coverage check, take `clall.txt` from [S429C](../SOURCES.md#s429c-
 awk '{gsub(/"/,"",$3); if ($3 ~ /^sw1[456]_/ && $2 > m[$3]) m[$3] = $2} END {for (t in m) print t, m[t]}' clall.txt | sort
 ```
 
+## Opening repeat and the next marked role
+
+[Result](../theories/current/bout-opening-repeat.md) · [Frozen plan](bout-opening-repeat-plan.md).
+Use Python 3.11+ and NumPy (tested with NumPy 1.26.4). Set `R` to the
+[S19A](../SOURCES.md#s19a-retagged-deployment) table, `H` and `D` to
+`DominicaCodas.csv` and `sperm-whale-dialogues.csv` from
+[S01](../SOURCES.md#s01-dominica-dialogues), and `A` to a writable audit
+file outside the checkout. Run from the repository root.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -I experiments/bout_opening_repeat.py "$R" "$H" "$D" --dump "$A"
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -I experiments/bout_opening_repeat_check.py "$R" "$A"
+```
+
+Expect 486 issued forecasts and 349 observed next marks. The wearer follows
+141/274 repeated openings and 27/75 changed openings among those observed
+marks. The second command verifies row pointers and refits Brier losses of
+.148680 and .148263 using the audited features. On 188 movable forecasts
+the real, preceding and following indicators gain .007332, .011735 and
+.000634. The audit file contains decision features, source row locators and
+every scored probability. Keep it outside the public tree.
+
 ## Heard coda and surfacing
 [Result](../theories/failed/heard-coda-surfacing.md) · [Frozen plan](heard-coda-surfacing-plan.md). Inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` (fetched below from GitHub at `aab40e2`) and 21 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files in `$D/S06`. All are listed in [heard-coda-surfacing.sha256](heard-coda-surfacing.sha256), with paths relative to `$D`. The prh hashes match the Mendeley API listing. The S19A table is not on Mendeley; its hash matches [inputs.sha256](inputs.sha256) and the S19A ledger entry. Python 3.13, NumPy, SciPy, pandas.
 ~~~sh

@@ -4,6 +4,11 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations. A narrow exploratory test of whether a split-five opening predicts which role starts next [failed on reused development recordings](../failed/next-role.md); it does not close this broader joint-change question.
 
+
+[An opening repeat](bout-opening-repeat.md) lowered date-weighted Brier loss
+by .000417 for the next marked wearer start. The preceding opportunity's
+cue did better on the same movable cases within episodes. Check continuously
+marked, localized pairs before attributing this to a response.
 [A pause helped identify the next role](role-recovery.md) once a call began. Letting timing effects change after a repeat gave little extra warning of the other role's return.
 A duration-matching audit ([T-177](../failed/rubato-overlap.md)) found that nearby non-overlapping cross-role codas match in duration about as closely as overlapping ones (0.104 s overlap against 0.112 s near on seven development dates, p .31; +0.8 ms without 2015-03-02), and that each whale's own previous coda is three to four times closer still (0.020–0.034 s), so duration similarity alone does not show following.
 
