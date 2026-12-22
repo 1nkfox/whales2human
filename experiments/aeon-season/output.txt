@@ -1,4 +1,10 @@
 1185 files, 298 dates in 13 runs; days with a train by grade {'clear': 73, 'likely': 54, 'thin': 7}
+
+NOAA's column `presence`: ['n', 'na', 'y'] in the whole file. On our dates:
+UNH_GOM_202201_HF_AEON1 (JASCO, JASCO_CONTOUR_CLICK): all dates {'n': 59, 'y': 21}, our train days {'n': 31, 'y': 17}
+UNH_GOM_202403_HF_AEON1-NEC (JASCO, JASCO_CONTOUR_CLICK): all dates {'n': 26, 'y': 71}, our train days {'y': 49}
+UNH_Gulf-of-Maine_2022-12_AEON1-NEC-HF (UNH, AUTOMATIC,MANUAL): all dates {'n': 89, 'y': 19}, our train days {'n': 16, 'y': 14}
+dates with a row 285, without 13, with several rows 0, left out as neither y nor n or as contradictory 0
 days divided by 1.33 for the limits; visits (present days at most 2 apart): 18
 month,present,days,percent,low95,high95,years,noaa_present,noaa_days,noise_db,planted,found_50,found_46
 Jan,2,46,4,1,17,2,2,36,-65,24,0.5,0.62

@@ -7312,6 +7312,8 @@ The same publisher URL also served the landscape-page PDF with SHA-256 `3492c5d8
 
 **Shawn R. Smith and colleagues, COAPS, Florida State University**, with NOAA Ship *Oscar Elton Sette*. [Quality-Controlled Underway Oceanographic and Meteorological Data, Shipboard Automated Meteorological and Oceanographic System (SAMOS)](https://doi.org/10.7289/v5qj7f8r), NOAA National Centers for Environmental Information. Research-quality daily files [18 July 2017](https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/WTEE/2017/WTEE_20170718v30001.nc) (SHA-256 `1c25b5dc5348939227893ef1dc640e048ae815d5faef83d2e191c6d4b3180917`) and [19 July 2017](https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/WTEE/2017/WTEE_20170719v30001.nc) (`66229b6118b01f9dc3b9c7bdc73853f0545fc311eeb0c3ca2ef79b512454ac83`), accessed 22 December 2026. [T-1090](theories/failed/distant-groups.md) uses the one-minute means of speed (`PL_SPD`), course (`PL_CRS`) and heading (`PL_HD`) for 420 minutes, copied to [far-groups-ship.csv](experiments/far-groups-ship.csv). Positions there are rounded to 0.01° and not used. No licence is stated in the files; credit the SAMOS initiative and the ship.
 
+[T-1539](experiments/hawaii-codas-card.md) uses the same values for 33 days of 2017, from NOAA Ships *Oscar Elton Sette* (`WTEE`) and *Reuben Lasker* (`WTEG`) ([names and SHA-256](experiments/hawaii-codas-ship.sha256)).
+
 ## S-AEON AEON recordings
 
 **University of New Hampshire and JASCO Applied Sciences**. 2025.
@@ -7343,8 +7345,16 @@ accessed on 2026-12-22 via PACM.
 - **Used:** sperm whale, deployments `UNH_GOM_202201_HF_AEON1`,
   `UNH_Gulf-of-Maine_2022-12_AEON1-NEC-HF` and
   `UNH_GOM_202403_HF_AEON1-NEC`, detected or not by day, on the dates
-  of T-1675 only. We read the two files that the public map loads.
-  SHA-256 in [season.py](experiments/aeon-season/season.py).
+  of T-1675 only. Two files that the public map loads, read on
+  2026-12-22, and fetched again after review with the same hashes:
+  - [`deployments.json`](https://passiveacoustics.fisheries.noaa.gov/pacm/data/sperm/deployments.json),
+    1,591,984 bytes, SHA-256
+    `d4a8609d5f7502e3f94fd84de75c04bf07a76d55383e3bc659582e478c7d5e21`
+  - [`detections.csv`](https://passiveacoustics.fisheries.noaa.gov/pacm/data/sperm/detections.csv),
+    5,580,103 bytes, SHA-256
+    `ac0242a0cc3f5e660ab730206c47a7aeb0832d72b07dfc445eabbb45ca19aeb1`
+- **Values:** `presence` is `y`, `n` or `na` in the whole file. On
+  our dates only `y` and `n` occur, one row a date.
 - **Method named there:** Kowarski, Delarue, Gaudet and Martin (2021),
   [JASA Express Letters 1(5), 051201](https://doi.org/10.1121/10.0004851).
   Only the abstract was open to us.
@@ -7352,7 +7362,6 @@ accessed on 2026-12-22 via PACM.
   download: copies are requested through the North Atlantic Right
   Whale Consortium form, reviewed, and may carry conditions. So we
   publish counts and no rows. No data licence is stated.
-[T-1539](experiments/hawaii-codas-card.md) uses the same values for 33 days of 2017, from NOAA Ships *Oscar Elton Sette* (`WTEE`) and *Reuben Lasker* (`WTEG`) ([names and SHA-256](experiments/hawaii-codas-ship.sha256)).
 
 ## SMBARC MBARC FLIP Raw Audio
 

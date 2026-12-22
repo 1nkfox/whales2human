@@ -86,14 +86,27 @@ def contrast(name, here, blocks):
     print(f"{name}: Jun-Dec {k[s == 1].sum()}/{n[s == 1].sum()}, Jan-May {k[s == 0].sum()}/{n[s == 0].sum()}, {s.sum()}+{(1 - s).sum()} parts of runs, p {p:.4f}")
 
 
-def table_of_noaa(folder, days):
-    """{date: detected} for this recorder, only for our dates."""
+def table_of_noaa(folder, days, trains):
+    """{date: detected} for this recorder, only for our dates. The map writes y, n or na; only y and n are counted."""
     for name, sha in PINNED.items():
         if hashlib.sha256((folder / name).read_bytes()).hexdigest() != sha:
             print(f"note: {name} differs from the version we read; counts may differ")
-    site = {d["id"] for d in json.loads((folder / "deployments.json").read_text()) if (d.get("site") or "").startswith("AEON1")}
+    site = {d["id"]: d for d in json.loads((folder / "deployments.json").read_text()) if (d.get("site") or "").startswith("AEON1")}
+    raw, written = defaultdict(list), set()
     with (folder / "detections.csv").open(newline="") as f:
-        return {r["date"]: int(r["presence"] == "y") for r in csv.DictReader(f) if r["id"] in site and r["date"] in days}
+        for r in csv.DictReader(f):
+            written.add(r["presence"])
+            if r["id"] in site and r["date"] in days:
+                raw[r["date"]].append((site[r["id"]]["deployment_code"], r["presence"]))
+    print(f"\nNOAA's column `presence`: {sorted(written)} in the whole file. On our dates:")
+    method = {d["deployment_code"]: f"{d['analysis_organization_code']}, {d['detection_method']}" for d in site.values()}
+    for code in sorted({c for v in raw.values() for c, _ in v}):
+        every, ours = (Counter(p for d in some for c, p in raw[d] if c == code) for some in (raw, raw.keys() & trains))
+        print(f"{code} ({method[code]}): all dates {dict(sorted(every.items()))}, our train days {dict(sorted(ours.items()))}")
+    several = sum(len(v) > 1 for v in raw.values())
+    other = {d for d, v in raw.items() if {p for _, p in v} not in ({"y"}, {"n"})}
+    print(f"dates with a row {len(raw)}, without {len(days.keys() - raw.keys())}, with several rows {several}, left out as neither y nor n or as contradictory {len(other)}")
+    return {d: int(v[0][1] == "y") for d, v in raw.items() if d not in other}
 
 
 def figure(rows, planted):
@@ -141,7 +154,7 @@ def main():
     here = {d: int(g in ("clear", "likely")) for d, g in grade.items()}
     blocks = runs(day, 3)
     print(f"{len(files)} files, {len(day)} dates in {len(blocks)} runs; days with a train by grade {dict(Counter(g for g in grade.values() if g))}")
-    noaa = table_of_noaa(a.noaa, day) if a.noaa else {}
+    noaa = table_of_noaa(a.noaa, day, {d for d in here if here[d]}) if a.noaa else {}
 
     f, rows = stretch(here), []
     for m in range(1, 13):

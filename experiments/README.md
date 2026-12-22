@@ -37963,8 +37963,9 @@ A=experiments/aeon-season
 "$P" -s -E $A/season.py --noaa "$N" --write      # also NOAA's column, table.csv and season.svg
 ```
 
-`$N` holds `deployments.json` and `detections.csv` of the map's sperm whale layer. NOAA
-gives copies on request, so no script fetches them. Expect
+`$N` holds `deployments.json` and `detections.csv` of the map's sperm whale layer
+([addresses and SHA-256](../SOURCES.md#s-pacm-noaas-daily-sperm-whale-detections)). NOAA gives copies on
+request, so no script fetches them. The output counts every raw value of `presence` by deployment. Expect
 [output.txt](aeon-season/output.txt), with `Jun-Dec 111/145, Jan-May 16/153` and
 `not detected on 0 of our 49 train days`.
 

@@ -50,11 +50,12 @@ Planting cannot show how far clicks carry in winter water. If they carry less fa
 
 **"Not detected" covers 47 of our 78 train days in the first two deployments (January 2022 to February 2024) and 0 of 49 in the third (April 2024 to April 2025).** A rise of detections in that table over these years is therefore not evidence of more whales.
 
+- **The table says so outright.** It holds one row for 285 of our 298 dates and none for 13, never two for a date. Every value there is `y` or `n`. The map writes `na` for some days elsewhere; none falls on our dates. So the 47 are explicit "not detected", 31 of 48 and 16 of 30 train days. (Checked after review. [Counts by deployment](output.txt).)
 - Every early run with five or more train days has such days (38% to 90% of them), and none of the three later runs does. Over the eight runs p is .018, a comparison chosen after seeing it.
 - From June to December our count goes from 37 of 42 days to 28 of 42 and 46 of 61. NOAA's goes from 17 of 42 to 18 of 42 and 54 of 61.
 - **Are those days real?** 23 of them were among 100 shuffled pictures without dates. The first reader called all 23 a clear train, the second 20, with 2 unsure and 1 none.
 - **The other way,** NOAA's table has 31 days where we have none, 22 of them in the last deployment. We hear 20 minutes a day, so this is not an error of either side. We did not check them.
-- **Why?** We do not know. The table names the same method paper for all deployments ([Kowarski et al. 2021](https://doi.org/10.1121/10.0004851)). We could read only its abstract: detectors run on everything, a selected part is reviewed by hand, and occurrence by hour matched a fuller manual review in 73% to 100%. So missed days are possible by design, but we cannot say how many its authors expect.
+- **Why?** We do not know. The table names the same method paper for all deployments ([Kowarski et al. 2021](https://doi.org/10.1121/10.0004851)). Its method field is the same for the first and third (JASCO's contour and click detectors) and differs for the second ("automatic, manual", analysed by the University of New Hampshire), so it does not explain the change. We could read only its abstract: detectors run on everything, a selected part is reviewed by hand, and occurrence by hour matched a fuller manual review in 73% to 100%. So missed days are possible by design, but we cannot say how many its authors expect.
 
 ## Are they sperm whales?
 
