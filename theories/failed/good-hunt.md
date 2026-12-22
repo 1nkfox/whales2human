@@ -1,4 +1,4 @@
-# T-NEW · A whale did not return to the depth where it had just hunted well
+# T-1387 · A whale did not return to the depth where it had just hunted well
 
 **Failed: that a hunt with many feeding buzzes is followed by a hunt at the same depth.** On 29 dates the link had the opposite sign (-.18, one-sided p = .997).
 After a hunt rich in buzzes the next one was, if anything, at a **more** different depth. We did not predict that, so it is a lead and not a finding.
@@ -6,7 +6,7 @@ After a hunt rich in buzzes the next one was, if anything, at a **more** differe
 **Why we asked.** To say that one whale changed another's next move, we need to know what sets that move without company. [T-1376](https://github.com/DenisSergeevitch/whales2human/pull/1376) found that neighbouring hunts are alike in depth and left open why.
 Staying where the food was is the simplest reason. It does not hold here.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/good-hunt/plan.md)
+@Danikanik · [#1387](https://github.com/DenisSergeevitch/whales2human/pull/1387). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/good-hunt/plan.md)
 · [output](../../experiments/good-hunt/output.txt) · [replay](../../experiments/README.md#good-hunt). About single whales. It says nothing about communication.
 
 ## The test
