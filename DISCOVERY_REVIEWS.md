@@ -681,3 +681,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#574](https://github.com/DenisSergeevitch/whales2human/pull/574). No discovery changed. Only four [prompt second starts](theories/failed/second-call.md) on two dates left the timing forecast inconclusive.*
 
+*Reviewed 2026-12-21 in [#575](https://github.com/DenisSergeevitch/whales2human/pull/575). No discovery changed. [T-575](theories/current/search-posture.md) increased posture error on three groups and lacked short searches on one. No progress check passed or was withdrawn.*
+

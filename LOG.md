@@ -323,6 +323,8 @@ Before a PR merges, the draft PR is the live ownership record. Put the track ID 
 
 **T02 · [Order of close starts](theories/current/join-order.md)** · @khakhulin · [#564](https://github.com/DenisSergeevitch/whales2human/pull/564). On new synchronized tags, verify which source began first and when its onset could be recognized before the other voice returned.
 
+**[T-575](theories/current/search-posture.md) · Search and posture.** @Oyshoboy · [#575](https://github.com/DenisSergeevitch/whales2human/pull/575). Seek paired tags with enough short searches and measured prey depth.
+
 ## Launch
 
 20 December 2026 · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Initial import, before public PRs. These are selected analyses of previously published materials. The named source teams collected the data. The reanalysis and any errors in it are ours.
@@ -760,3 +762,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | 2026-12-21 | [T-571](theories/failed/final-buzz.md) | @Oyshoboy | [#571](https://github.com/DenisSergeevitch/whales2human/pull/571) | Does A’s lull predict B’s last buzz minute? | 52/964 finals. Shared Brier .036452 vs .036618 with lull. | Retire. Test before ascent on new pairs. | [S160W](SOURCES.md#s160w-norway-2019-paired-tags) |
 | 2026-12-21 | [T-572](theories/current/swing.md) | @Oyshoboy | [#572](https://github.com/DenisSergeevitch/whales2human/pull/572) | Does another voice predict a smaller swing? | 9 complete pairs on four dates, error 4.806° vs 3.651° with reduction. | Inconclusive below 15 pairs. Test verified cycles and glides on new pairs. | S01, S06, S19A |
 | 2026-12-21 | [T-574](theories/failed/second-call.md) | @Oyshoboy | [#574](https://github.com/DenisSergeevitch/whales2human/pull/574) | Does a stretched ending predict a prompt second reply? | 4/133 within 3 s. Brier .013549 vs .013662. | Inconclusive. Only two dates with prompt starts. Seek continuous paired coverage. | [S01](SOURCES.md#s01-dominica-dialogues), [S06](SOURCES.md#s06-depth-and-posture) |
+| 2026-12-21 | [T-575](theories/current/search-posture.md) | @Oyshoboy | [#575](https://github.com/DenisSergeevitch/whales2human/pull/575) | Does longer regular clicking predict flatter posture on the other whale? | 1,319 ordered minutes, equal-group MSE .073817 to .074152. Only seven short cues on 1 July. | Inconclusive. Verify received paths on new pairs with both durations. | S148M, S95T, S101T, S12 |

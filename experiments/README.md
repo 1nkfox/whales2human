@@ -13567,3 +13567,28 @@ Expect gain .000112 and 133 triples with four prompt, empty difference
 set. Trial rows give A, B, next B lines (0 absent), outcome (−1 censored),
 probability, log stretch and miss flag, baseline first then augmented.
 
+## Search and posture
+
+[T-575 forecast](../theories/current/search-posture.md) · [plan](search-posture-plan.md)
+· [Isojunno et al., S148M](../SOURCES.md#s148m-norwegian-minute-records).
+From the repository root with Python 3.12, run without manual selection.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+"$D/env/bin/pip" install numpy==2.5.5 pandas==3.1.2 pyreadr==0.5.9
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/input.Rd"
+"$D/env/bin/python" -I experiments/search_posture.py "$D/input.Rd" > "$D/report"
+grep -v '^case ' "$D/report"
+"$D/env/bin/python" -I experiments/search_posture_check.py "$D/input.Rd" "$D/report"
+```
+
+Expect gains −0.00033574 and −0.00010964 for delays 0 and 1,
+838/999 rotations at least as good, and 1319 / 1323 matches
+(1168 / 1170 unique B minutes). Group lines give cases, unique
+targets, short cues, four losses in table order, standardized slope,
+gain, guarded count and gain, losses to history and ties. Each local
+case line gives delay, ordered tags, one-based mtab positions A and B,
+regular time, absolute pitch, joint and extended predictions and
+squared error saved. Negative savings mark all misses.
+
