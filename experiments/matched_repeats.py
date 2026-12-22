@@ -1,7 +1,9 @@
 """T-NEW: When a whale copies the other's coda type, does the other repeat it? See matched-repeats-plan.md.
 
-Usage: python3 -I experiments/matched_repeats.py PATH/sperm-whale-dialogues.csv [--counts] [--power] [--cases]
+Usage: python3 -I experiments/matched_repeats.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
+Corrected after review on 2026-12-22. The version frozen with the plan is this file at 70e4cfde8;
+its score stays in the report beside the corrected one.
 --counts prints eligibility counts only, without outcomes.
 """
 import argparse
@@ -21,6 +23,7 @@ DEV = dict(zip("sw106a sw114b sw119a sw061b sw078a sw085a sw090a".split(),
 LATER = "sw091b sw097a sw100b sw115b sw133b sw134a".split()
 TESTS = 21  # T-240 plus the twenty hypotheses of this series, all on the same dates
 PERMUTATIONS, SEED, RIDGE = 1000, 20261220, 1.0
+REC_START = False  # sensitivity: tell the baseline how long the recording has been annotated
 
 
 def read(path):
@@ -69,16 +72,19 @@ def others_of(calls, c):
 
 
 def busy(calls, c):
-    """Another role started during c or is still calling at its end."""
-    return any(c["start"] <= o["start"] <= c["end"] or o["start"] < c["end"] < o["end"] for o in others_of(calls, c))
+    """Another role's coda overlaps c at any point, including one that began earlier and ended inside c."""
+    return any(o["start"] <= c["end"] and o["end"] > c["start"] for o in others_of(calls, c))
 
 
-def context(calls, c):
-    """Information available at c's end: other-role history and the caller's own recent rate."""
+def context(calls, c, at=None):
+    """Other-role history and the caller's own recent rate before c, measured at time `at` (default: c's start)."""
+    at = c["start"] if at is None else at
     prior = [o["start"] for o in others_of(calls, c) if o["start"] < c["start"]]
-    since = min(60.0, c["start"] - max(prior)) if prior else 60.0
-    own = sum(1 for o in calls if o["role"] == c["role"] and c["start"] - 30 <= o["start"] < c["start"])
-    return [math.log1p(since), sum(1 for t in prior if t >= c["start"] - 30), own]
+    age = min(60.0, at - calls[0]["start"])
+    since = min(60.0, at - max(prior)) if prior else age if REC_START else 60.0
+    own = sum(1 for o in calls if o["role"] == c["role"] and at - 30 <= o["start"] < c["start"])
+    known = [float(bool(prior)), math.log1p(age)] if REC_START else []
+    return [math.log1p(since), sum(1 for t in prior if t >= at - 30), own] + known
 
 
 def other_starts(calls, c, lo, hi):
@@ -131,8 +137,8 @@ def pair(calls, c, counts):
         counts["no reply within 10 s"] += 1
         return None
     rl = previous(calls, c, r["role"])
-    if rl is None or not valid(rl, LEAST) or not valid(r, LEAST):
-        counts["no valid recipient history or reply"] += 1
+    if rl is None:  # only click counts are used, so short replies and histories qualify, as planned
+        counts["no recipient history"] += 1
         return None
     return r, rl
 
@@ -151,9 +157,14 @@ def build(calls, freq, counts):
         r, rl = got
         rp = previous(calls, rl, rl["role"], before=rl["start"])
         own = [float(rl["n"] == rp["n"]) if rp else 0.5, float(rp is None)]
-        out.append(dict(row=c["row"], tag=c["tag"], k=n_class(rl["n"]), f=float(c["n"] == rl["n"]),
+        out.append(dict(row=c["row"], rec=c["rec"], role=c["role"], clicks=c["n"], tag=c["tag"],
+                        k=n_class(rl["n"]), f=c["n"], own=rl["n"],
                         y=float(r["n"] == rl["n"]), base=own + classes(n_class(rl["n"])) + reply_context(calls, c, r)))
     return out
+
+
+JOIN = lambda raw, cs: (raw == np.array([c["own"] for c in cs])).astype(float)  # caller part of the cue + recipient history -> cue
+
 
 # ---------------------------------------------------------------- models
 
@@ -201,30 +212,39 @@ def table(rows, test):
     return predict
 
 
-def loss(cs, train, test, f):
-    """Mean loss of baseline and test model on `test` after fitting on `train` (index arrays)."""
+def cue_values(cs, order=None):
+    """The cue of each case. `order` reassigns the caller's part and leaves the recipient's history in place."""
+    raw = np.array([c["f"] for c in cs], dtype=float)
+    return JOIN(raw if order is None else raw[order], cs)
+
+
+def losses(cs, train, test, f=None):
+    """Per-case loss on `test` after fitting on `train`: baseline if f is None, else baseline plus cue."""
     if KIND == "multiclass":
-        out = []
-        for use in (False, True):
-            pr = table([(cs[i]["base"][0], f[i], cs[i]["y"]) for i in train], use)
-            out.append(np.mean([((pr(cs[i]["base"][0], f[i]) - np.eye(5)[cs[i]["y"]]) ** 2).sum() for i in test]))
-        return out
-    B = np.array([c["base"] for c in cs])
-    A = np.column_stack([B, f])
+        g = np.zeros(len(cs), dtype=int) if f is None else f.astype(int)
+        pr = table([(cs[i]["base"][0], g[i], cs[i]["y"]) for i in train], f is not None)
+        return np.array([((pr(cs[i]["base"][0], g[i]) - np.eye(5)[cs[i]["y"]]) ** 2).sum() for i in test])
+    X = np.array([c["base"] for c in cs])
+    if f is not None:
+        X = np.column_stack([X, f])
     y = np.array([c["y"] for c in cs], dtype=float)
-    pb = fit(B[train], y[train])[0](B[test])
-    pa = fit(A[train], y[train])[0](A[test])
-    return [np.mean((pb - y[test]) ** 2), np.mean((pa - y[test]) ** 2)]
+    return (fit(X[train], y[train])[0](X[test]) - y[test]) ** 2
 
 
-def lodo(cs, f):
-    tag = np.array([c["tag"] for c in cs])
+def folds(views):
+    """One fold per development date: cases, split and baseline losses. views[t] holds the cases used when t is held out."""
     out = {}
-    for t in DEV:
-        te = np.flatnonzero(tag == t)
+    for t, cs in views.items():
+        tag = np.array([c["tag"] for c in cs])
+        tr, te = np.flatnonzero(tag != t), np.flatnonzero(tag == t)
         if len(te):
-            out[t] = (*loss(cs, np.flatnonzero(tag != t), te, f), len(te), outcome_sum(cs, te))
+            out[t] = (cs, tr, te, losses(cs, tr, te))
     return out
+
+
+def lodo(fs, order=None):
+    return {t: (b.mean(), losses(cs, tr, te, cue_values(cs, order)).mean(), len(te), outcome_sum(cs, te))
+            for t, (cs, tr, te, b) in fs.items()}
 
 
 def outcome_sum(cs, idx):
@@ -232,14 +252,28 @@ def outcome_sum(cs, idx):
     return f"{np.mean(ys):.3f}" if KIND != "binary" else f"{int(sum(ys))}"
 
 
-def shuffled(cs, rng):
-    f = np.array([c["f"] for c in cs], dtype=float)
-    groups = defaultdict(list)
+def shuffle(cs, rng):
+    """Permute the caller's cue within date and stratum."""
+    order, groups = np.arange(len(cs)), defaultdict(list)
     for i, c in enumerate(cs):
         groups[(c["tag"], c["k"])].append(i)
     for idx in groups.values():
-        f[idx] = rng.permutation(f[idx])
-    return f
+        order[idx] = rng.permutation(idx)
+    return order
+
+
+def rotate(cs, rng):
+    """Shift each caller's cue sequence within its recording, so serial dependence, recording and role are kept."""
+    order, groups = np.arange(len(cs)), defaultdict(list)
+    for i, c in enumerate(cs):
+        groups[(c["rec"], c["role"])].append(i)
+    for idx in groups.values():
+        order[idx] = np.roll(idx, rng.integers(len(idx)))
+    return order
+
+
+def mean_gain(res):
+    return float(np.mean([b - a for b, a, _, _ in res.values()]))
 
 
 def report(name, res):
@@ -254,103 +288,110 @@ def report(name, res):
 def coefficient(cs):
     if KIND == "multiclass":
         return float("nan")
-    B = np.array([c["base"] for c in cs])
-    A = np.column_stack([B, [c["f"] for c in cs]])
+    A = np.column_stack([np.array([c["base"] for c in cs]), cue_values(cs)])
     return float(fit(A, np.array([c["y"] for c in cs], dtype=float))[1][-1])
 
 
-def gains_for(cs, f):
-    return np.mean([b - a for b, a, _, _ in lodo(cs, f).values()])
+def null_p(fs, cs, gain, draw, seed=SEED):
+    rng = np.random.default_rng(seed)
+    null = np.array([mean_gain(lodo(fs, draw(cs, rng))) for _ in range(PERMUTATIONS)])
+    return (1 + int((null >= gain).sum())) / (PERMUTATIONS + 1), null
 
 
-def power(cs, threshold, runs=100):
-    """Post hoc: plant an effect of known size on the baseline fit and apply the rule."""
-    if KIND == "multiclass":
-        print("power: not run for the multiclass table")
-        return
-    B = np.array([c["base"] for c in cs])
-    y = np.array([c["y"] for c in cs], dtype=float)
-    p0 = fit(B, y)[0](B)
-    f = np.array([c["f"] for c in cs], dtype=float)
-    z = (f - f.mean()) / (f.std() or 1)
-    rng = np.random.default_rng(SEED + 1)
-    sizes = (1.0, 1.5, 2.0) if KIND == "binary" else (0.0, 0.1, 0.2)
-    for size in sizes:
-        hits = 0
-        for _ in range(runs):
-            if KIND == "binary":
-                lg = np.log(p0 / (1 - p0)) + DIRECTION * math.log(size) * z
-                ys = (rng.random(len(cs)) < 1 / (1 + np.exp(-lg))).astype(float)
-            else:
-                ys = p0 + rng.permutation(y - p0) + DIRECTION * size * (y - p0).std() * z
-            sim = [dict(c, y=v) for c, v in zip(cs, ys)]
-            g = [b - a for b, a, _, _ in lodo(sim, f).values()]
-            hits += np.mean(g) > threshold and sum(x > 0 for x in g) >= 5 and coefficient(sim) * DIRECTION > 0
-        unit = "odds ratio" if KIND == "binary" else "residual SD"
-        print(f"power: planted {unit} {size:.2f} per SD of cue -> SUPPORT in {hits}/{runs}")
+def variant(name, views, cs):
+    """One sensitivity line: same rule on changed cases or baseline."""
+    fs = folds(views)
+    res = lodo(fs)
+    g = [b - a for b, a, _, _ in res.values()]
+    p = null_p(fs, cs, np.mean(g), shuffle)[0]
+    print(f"sensitivity, {name}: {len(cs)} cases, gain {np.mean(g):+.5f} on {sum(x > 0 for x in g)}/{len(g)} dates, "
+          f"coefficient {coefficient(cs):+.4f}, shuffle p = {p:.4f}")
+
+
+def examples(fs):
+    """Held-out cases where adding the cue hurt and helped the forecast most, at most one per date."""
+    rows = []
+    for t, (cs, tr, te, b) in fs.items():
+        d = b - losses(cs, tr, te, cue_values(cs))
+        f = cue_values(cs)
+        rows += [(float(d[j]), t, cs[i], float(f[i])) for j, i in enumerate(te)]
+    for label, sign in (("hurt", 1), ("helped", -1)):
+        used = set()
+        for d, t, c, f in sorted(rows, key=lambda r: sign * r[0]):
+            if t not in used and len(used) < 3:
+                used.add(t)
+                print(f"example, cue {label}: row {c['row']} ({t}, role {c['role']}, {c['clicks']} clicks) "
+                      f"cue {f:+.3f}, outcome {c['y']:.3f}, loss change {-d:+.4f}")
+
+
+def collect(recs, tags, freq, counts):
+    cs = []
+    for rec, calls in sorted(recs.items()):
+        if rec[:6] in tags:
+            cs += build(calls, freq(rec[:6]), counts)
+    counts["eligible"] = len(cs)
+    return cs
+
+
+def views_of(recs, freq, dev):
+    return dict.fromkeys(DEV, dev)
 
 
 def main():
+    global REC_START
     ap = argparse.ArgumentParser()
     ap.add_argument("csv", type=Path)
     ap.add_argument("--counts", action="store_true")
-    ap.add_argument("--power", action="store_true")
     ap.add_argument("--cases", action="store_true")
     a = ap.parse_args()
     recs = read(a.csv)
     freq = frequencies(recs)
-    sets = {}
-    for name, tags in (("development", DEV), ("later", set(LATER))):
-        counts = Counter()
-        cs = []
-        for rec, calls in sorted(recs.items()):
-            if rec[:6] in tags:
-                cs += build(calls, freq(rec[:6]), counts)
-        counts["eligible"] = len(cs)
-        print(f"{name} counts: {dict(sorted(counts.items()))}")
-        sets[name] = cs
+    counts = {"development": Counter(), "later": Counter()}
+    dev = collect(recs, DEV, freq, counts["development"])
+    later = collect(recs, LATER, freq, counts["later"])
+    for name, n in counts.items():
+        print(f"{name} counts: {dict(sorted(n.items()))}")
     if a.counts:
         return
-    dev = sets["development"]
-    f = np.array([c["f"] for c in dev], dtype=float)
-    gain, per = report("Leave one development date out", lodo(dev, f))
+    fs = folds(views_of(recs, freq, dev))
+    gain, per = report("Leave one development date out", lodo(fs))
     drops = [np.mean(per[:i] + per[i + 1:]) for i in range(len(per))]
     print(f"drop-each-date equal-date gain: {min(drops):+.5f} to {max(drops):+.5f}")
     coef = coefficient(dev)
     print(f"pooled coefficient on the cue (expected sign {DIRECTION:+d}): {coef:+.4f}")
-    rng = np.random.default_rng(SEED)
-    null = np.array([gains_for(dev, shuffled(dev, rng)) for _ in range(PERMUTATIONS)])
-    p = (1 + int((null >= gain).sum())) / (PERMUTATIONS + 1)
-    cut = float(np.quantile(null, 1 - 0.05 / TESTS))
-    print(f"shuffled cue: median gain {np.median(null):+.5f}, 95th pct {np.quantile(null, .95):+.5f}, "
-          f"{1 - 0.05 / TESTS:.4f} quantile {cut:+.5f}; p = {p:.4f} (Bonferroni threshold {0.05 / TESTS:.4f})")
+    p, null = null_p(fs, dev, gain, shuffle)
+    print(f"shuffled cue: median gain {np.median(null):+.5f}, 95th pct {np.quantile(null, .95):+.5f}; "
+          f"p = {p:.4f} (Bonferroni threshold {0.05 / TESTS:.4f})")
+    pr, null = null_p(fs, dev, gain, rotate)
+    print(f"cue rotated within recording and caller: median gain {np.median(null):+.5f}, "
+          f"95th pct {np.quantile(null, .95):+.5f}; p = {pr:.4f}")
     sign_ok = KIND == "multiclass" or coef * DIRECTION > 0
-    dates_ok = sum(x > 0 for x in per) >= 5
-    if gain > 0 and dates_ok and sign_ok and p <= 0.05 / TESTS:
+    if gain > 0 and sum(x > 0 for x in per) >= 5 and sign_ok and max(p, pr) <= 0.05 / TESTS:
         verdict = "SUPPORT"
     elif gain <= 0 or not sign_ok:
         verdict = "FAIL"
     else:
         verdict = "INCONCLUSIVE"
     print(f"verdict: {verdict}")
-    if a.power:
-        power(dev, cut)
-    later = sets["later"]
-    if later:
-        allidx = np.arange(len(dev))
-        res = {}
-        for t in LATER:
-            te = [c for c in later if c["tag"] == t]
-            if te:
-                both = dev + te
-                fb = np.array([c["f"] for c in both], dtype=float)
-                res[t] = (*loss(both, allidx, np.arange(len(dev), len(both)), fb), len(te),
-                          outcome_sum(te, range(len(te))))
-        report("Frozen development rule on later dates", res)
+    examples(fs)
+    if KIND != "multiclass":
+        REC_START = True
+        cs = collect(recs, DEV, freq, Counter())
+        variant("baseline knows when the recording's marks began", views_of(recs, freq, cs), cs)
+        REC_START = False
+    res = {}
+    for t in LATER:
+        te = [c for c in later if c["tag"] == t]
+        if te:
+            both, n = dev + te, len(dev)
+            idx, new = np.arange(n), np.arange(n, n + len(te))
+            res[t] = (losses(both, idx, new).mean(), losses(both, idx, new, cue_values(both)).mean(),
+                      len(te), outcome_sum(te, range(len(te))))
+    report("Development rule on later dates", res)
     if a.cases:
         print("\nrow,tag,cue,outcome")
-        for c in dev + later:
-            print(f"{c['row']},{c['tag']},{c['f']:.4f},{c['y']}")
+        for c, f in zip(dev + later, cue_values(dev + later)):
+            print(f"{c['row']},{c['tag']},{f:.4f},{c['y']}")
 
 
 if __name__ == "__main__":

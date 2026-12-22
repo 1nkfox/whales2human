@@ -52,9 +52,9 @@ def load(path):
 
 
 def busy(cue, others):
-    """Another role's coda starts in [cue start, cue end], or spans cue end (strict)."""
+    """Another role's coda overlaps the cue at any point (corrected after review: earlier starts count too)."""
     cs, ce = cue["start"], cue["end"]
-    return any(cs <= o["start"] <= ce or o["start"] < ce < o["end"] for o in others)
+    return any(o["start"] <= ce and o["end"] > cs for o in others)
 
 
 def analyze(files):
