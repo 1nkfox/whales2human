@@ -783,3 +783,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#652](https://github.com/DenisSergeevitch/whales2human/pull/652). No discovery changed. [T-652](theories/failed/track-drift.md) concerns an intervention on a tracker using known timestamps on two previously used dates. No independently assigned callers or progress change.*
 
+*Reviewed 2026-12-21 in [#653](https://github.com/DenisSergeevitch/whales2human/pull/653). No discovery changed. The [pitch forecast](theories/failed/pitch-continuity.md) failed on reused dates. No progress check passed.*
+

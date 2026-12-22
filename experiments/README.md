@@ -15268,3 +15268,57 @@ then six three-mark continuations after interventions, in header order.
 A dot group means no intervention. Last comes the clean flag. Without
 `--details` only rolling misses appear before the summary.
 
+## Pitch continuity
+
+[Plan](pitch-continuity-plan.md) · [Report](../theories/failed/pitch-continuity.md)
+· [Replay](pitch_continuity.py). Python 3.11+, NumPy and SciPy. Use
+[S19A](../SOURCES.md#s19a-retagged-deployment) at `aab40e2`, saving the
+unaltered CSV as `$D/S19A/roles.csv`. Put [S06](../SOURCES.md#s06-depth-and-posture)
+v2 MAT files into `$D/S06`. Use `sw14_114bprh10.mat` and
+`sw14_119bprh10.mat`, plus `sw15_` with 078a, 085a and 090b and the
+same suffix. For `--later` add 091a, 097a and 100b from 2015 and
+`sw16_133aprh10.mat`, `sw16_134aprh13.mat`. Checksums come from
+[these pins](inputs.sha256), [the later list](recipient-pace.sha256)
+and the script. No manual scoring.
+
+```sh
+python3 -I experiments/pitch_continuity.py "$D/S19A/roles.csv" "$D" --details --later
+```
+
+Use S19A seconds directly including [133a](../theories/failed/recipient-pace.md#may-12-clock-check).
+Pressure and pitch are sampled from zero at 10 Hz, 12.5 Hz on 134a.
+Windows include their left endpoints and exclude their right endpoints.
+The last file minute and data from 30 seconds before the suspected
+releases in [recipient_pace.py](recipient_pace.py) are out. Require
+finite pitch and preceding pressure. A correlation denominator or
+initial residual sum of squares below 10⁻¹² is treated as zero.
+
+| Flow | Development | Later |
+| --- | ---: | ---: |
+| Rows on the ten selected tags, split five and five | 1,048 | 430 |
+| Reported clicks | 6,014 | 2,547 |
+| Drop focal or incompatible role | 391 | 174 |
+| Drop invalid or long prefix | 8 | 0 |
+| Another onset through click three | 124 | 51 |
+| Prior wave too small or weak | 192 | 59 |
+| Eligible starts | 333 | 146 |
+| Contributing REC labels | 50 | 29 |
+| Reported clicks in eligible codas | 2,073 | 825 |
+
+No additional coverage loss on the main windows. The earlier sensor
+control lost one later window. Development history and cue errors are
+**.397124 and .397878**. Later both are **.268507**. Without `--later`
+only development runs. Rows under `--details` give mode, tag, S19A line,
+the 13 baseline features in plan order, cue, target and forecasts. The
+summary gives test and training counts, cue slope, both losses, and
+count of lower cue losses. Omission ranges remove scored dates from
+the average. The disjoint and name checks refit.
+
+After the primary run we added the free and isolated checks, excerpt
+counts and a training-mean comparison. Original lines reproduced
+unchanged. A separate check with integer nanosecond indexing, QR wave
+fits, separate detrending and SVD ridge recovered all 2,841 scored
+rows across seven modes including repeated uses, with maximum absolute
+difference below 5 × 10⁻⁹ in printed features, targets and forecasts.
+This repeats the calculation on the same observations.
+
