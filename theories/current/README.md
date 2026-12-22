@@ -7,6 +7,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T-1421 · Speed of calls over decades](tempo-decades.md) | No common creep over five series (p .13). Caribbean `1+1+3` and the Pacific both lean to −4.4% per decade. Test one unit over 20 digital years. |
+| [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
@@ -34,6 +35,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Movement before an exchange](pair-motion.md) | Both tags changed intensity together before 4 of 7 possible switches vs 6 earlier. Seek clean controls and independent caller locations on new dates. |
 | [T02 · Joint settling](joint-quiet.md) | Seek more synchronized pairs per date with known third callers. One April window supplies 25 of the 31.25 points above shifted controls. |
 | [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
 | [T02 · Monterey overlap](monterey-overlap.md) | Can a second receiver distinguish missed detections from pauses? Aligned mixtures missed 2.62 points more, below ten. |
