@@ -60,4 +60,12 @@ without the days of #1524, and with the vertical wrong by 10 degrees in six ways
 | Few days with many pairs | Station-days as units, without the two heaviest, days in a row as one |
 
 A shared course is a shared situation. **It is no evidence that one whale listens to another.**
+
+## Outcome, 22 December 2026, 22:18 UTC
+
+**Failed.** Score +0.06 (-0.12 to 0.32) from 112 pairs on 29 station-days, 95% of the strangers below +0.19, p .31. [Everything reported](far-test.txt), [without the days of #1524](far-test-codas.txt), [page](../../theories/failed/shared-course-elsewhere.md).
+
+- One change to the code after the freeze and before the score, in commit 05143079. The first run on VAC stopped for lack of memory, so `lander.fit_array` now works in parts. On the other three recorders the result is the same to the last bit.
+- For BLE 2018-2019 the text above says +0.37 (0.29 to 0.45). That came from an earlier draft of the program. The frozen program gives +0.36 (0.30 to 0.44).
+- Everything in [`far_after.py`](far_after.py) was written after the score.
 A pass would mean that the shared course is not a peculiarity of BLE. A failure with enough days would mean that we should stop speaking of sperm whales and speak of BLE only.
