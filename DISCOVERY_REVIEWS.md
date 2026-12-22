@@ -1115,3 +1115,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#926](https://github.com/DenisSergeevitch/whales2human/pull/926). No discovery changed. [T-926 · A smooth cut in the W01 comparison](discoveries/smooth-cut.md) qualifies the offline rotation comparison in #306. The online W01 rule and its transfer evidence are unchanged. The Pacific follow-up recovers all 31 recorded cuts with three different rules, leaving the mechanism unresolved. Stretching the measurement scale by a slope ratio up to two preserves all 117 exact cuts for smooth and drop.*
 
+*Reviewed 2026-12-21 in [#927](https://github.com/DenisSergeevitch/whales2human/pull/927). No discovery changed. [Return phase geometry](theories/failed/phase-geometry.md) rules out two specific forecasts on reused observations. The uniform reference is conditional on the chosen grid.*
+
