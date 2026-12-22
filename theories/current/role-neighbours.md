@@ -1,4 +1,4 @@
-# Can the right cue beat a neighbour’s cue?
+# Exchanged cues give lower wait error on all six local pairs combined and on two greedy matches
 
 T-1021 · [#1021](https://github.com/DenisSergeevitch/whales2human/pull/1021)
 · @weals-theater with OpenAI Codex · exploratory · 21 December 2026
@@ -6,6 +6,10 @@ T-1021 · [#1021](https://github.com/DenisSergeevitch/whales2human/pull/1021)
 [Plan](https://github.com/weals-theater/whales2human/commit/80173b692038af28be735a441d320ef73d7c1e44)
 · [Replay](../../experiments/README.md#matching-neighbouring-turns)
 · [Check](../../experiments/role_neighbours_check.py)
+
+**With social units held out, exchanging cues gives a lower log-wait error than keeping them in place.** Giving each date equal weight across six local Delay pairs (one on one date, five on the other), the losses are .582750 for history, .501226 with the original cues and .478823 after exchange. The exchange improves the mean on the first date alone and ties on the other. Greedy matching leaves two pairs with losses of .581241, .500024 and .477621 respectively.
+
+The Delay and Median coverage counts, the seven counts of varying dates and the failure to reach five informative dates were known from [#961](https://github.com/DenisSergeevitch/whales2human/pull/961) before this plan. The new comparisons are the held-out losses across all local pairs, cue exchange and greedy matching. They reuse the same observations. Median had 79 same-day pairs, two with the same wearer and recording, and one local pair without shared calls. Delay had 343, 14 and six. The varying dates were two for Delay, four for Centre, one for Median and zero for the other four tests. Intermediate pair counts need not match. For example, the one-minute limit here leaves 12 separate Centre pairs compared with 13 in #961.
 
 The median rule in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004)
 beat its timing and rotated controls after excluding social units.
