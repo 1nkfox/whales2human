@@ -7,6 +7,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
+| [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
@@ -21,6 +22,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. Test [starts before click two](first-beat.md) with both whales localized. Check the [two-buoy test](array-pace.md) with independent locations. Check [near arrivals](pacific-arrival.md) on assigned pairs. Check [quick second clicks](paired-opening.md) independently. Check the [level test](bottom-pressure.md) with independent pulse labels. Separate [Guadeloupe paths](guadeloupe.md) on an array. Verify [Bahamas echoes](bahamas-echo.md) across receivers. Check [short leads](close-lead.md) with known source locations. Check the [return clock](return-clock.md) on new encounters. See [Hawaii pace](hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. |
 | [T02 · Time since the earlier follower](follower-age.md) · @rtalyutin [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) | Only 19 of 274 forecasts differed from turn order. Seek independent days with verified sources and different delays within a fixed turn order. |
 | [T02 · Overlap and reply tempo](shared-rhythm.md#does-the-cue-predict-reply-tempo) | The result at reply onset depends on overlap screening. Predict before the return with recent tempo and independently verified arrivals. |
+| [T02 · Overlapping return forecasts](shared-rhythm.md#can-one-return-settle-several-forecasts) | A later call can settle several ten-second forecasts. Preserve shared returns when testing against simulated starts. |
 | [T02 · Two wearer starts](twin-start.md) | Find paired tags with both hits and misses at the same time since a recipient started. All 12 comparisons tied here. |
 | [T02 · Pause warning](end-warning.md) | A recent pause helped rank returns on both May dates. With a 250 ms lead it hurt on one. Test continuous coverage. |
 | [T02 · Two-tag pause](two-tag-pause.md) | Separate the warning from B’s own call. The three remaining exclusive warnings fit inside 5 ms of a boundary. |
