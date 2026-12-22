@@ -815,3 +815,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#668](https://github.com/DenisSergeevitch/whales2human/pull/668). No discovery changed. [T-668](theories/failed/both-return.md) fails its development forecast conditional on observing both returns. Only four later cases and no verified listeners.*
 
+*Reviewed 2026-12-21 in [#669](https://github.com/DenisSergeevitch/whales2human/pull/669). No discovery changed. [T-669 Turn memory](theories/failed/turn-memory.md) lost to always switching by date and varied with spacing controls.*
+

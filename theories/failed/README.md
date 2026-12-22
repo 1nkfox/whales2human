@@ -290,5 +290,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-615 · One competing click](lag-switch.md) | One added click pulled the four-click estimate to both delays in 2.82% and 0.84% of trials, below 10%. | Check whether repeated interference preserves the measured rhythm and compare independent receivers. |
 | [T-666 · Opening changes predict righting](righting.md) | Date-mean squared error fell from 66.19 to 57.42 deg² but holding bank constant gave 56.15. | Balance wearer groups and verify the disputed date independently. |
 | [T-668 · If both return, which comes first?](both-return.md) | Opening similarity raised error on 77 pairs. Four later pairs. | Avoid reuse and localize three sources. |
+| [T-669 Turn memory](turn-memory.md) | 59.33% by date vs 64.35% always switching. Only 39/174 segments could change score under fixed transition counts. | Check both date weighting and local spacing. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

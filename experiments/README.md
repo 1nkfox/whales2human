@@ -15701,3 +15701,25 @@ count the header as 1, followed by B-first indicator, cue vote (+1 B,
 −1 C, 0 unchanged), history and updated probabilities for B and flags.
 Exclude `--later` for development alone and `--rows` for summaries.
 
+## T-669 Turn memory
+
+[Plan and date fallback](turn-memory-plan.md) · [Spacing checks](turn-memory-check.md)
+· [Report](../theories/failed/turn-memory.md).
+Use the three CSV inputs under [Pair distance](#pair-distance) with
+paths and hashes in [the manifest](pair-range.sha256). Python 3.11+
+standard library only. No sensor files or manual selections.
+
+```sh
+python -I experiments/turn_memory.py "$D" --rows
+```
+
+Expect 320/505 in 174 two-role segments on the first panel.
+Segment lines give tag, REC and S01 row numbers including the header
+as row 1. Date lines give tag, segments, number with variable scores,
+trials, history accuracy, always switch, always repeat and conditional
+mean. The four check lines give spacing cutoff, stride, variable count,
+hits, three exact tail fractions (pooled, equal dates, pooled without
+March 2) and equal-date expectation. The original tail is .000544.
+The old panel contains the four dates of #663. Each sensitivity
+restarts from its own panel's primary selection.
+
