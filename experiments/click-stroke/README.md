@@ -1,4 +1,4 @@
-# T-NNNN · Do hunting whales click in time with their tail?
+# T-1793 · Do hunting whales click in time with their tail?
 
 [Result](../../theories/current/click-stroke.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Saved output](results/)
 

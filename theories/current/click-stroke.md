@@ -1,8 +1,8 @@
-# T-NNNN · Hunting whales click in time with the nodding of the head
+# T-1793 · Hunting whales click in time with the nodding of the head
 
 **The gaps between hunting clicks rise and fall with the stroke of the tail.** On 21 tags off Dominica the gap swings by 1.3% to each side once a stroke (p = .0005), and in one whale off Norway by 7%, or 24 ms. **It does not look like the tie of wing and voice in bats.** The whales do not agree on the moment, and the gap follows slow turns of the body as well. The likely cause is where the nose points.
 
-2026-12-23 · first plan passed, second passed by its letter and not in its sense · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/click-stroke/plan.md) in [6817523](https://github.com/boris-timofeenko/whales2human/commit/68175230cb6211b5f633fbb16adc063b09f4214a), [second plan](../../experiments/click-stroke/plan-2.md) in [a633568](https://github.com/boris-timofeenko/whales2human/commit/a633568216ca723ad93b21c29254accbcf56d679), each before its score · [Output](../../experiments/click-stroke/results/)
+2026-12-23 · first plan passed, second passed by its letter and not in its sense · @boris-timofeenko · [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793) · [Plan](../../experiments/click-stroke/plan.md) in [6817523](https://github.com/boris-timofeenko/whales2human/commit/68175230cb6211b5f633fbb16adc063b09f4214a), [second plan](../../experiments/click-stroke/plan-2.md) in [a633568](https://github.com/boris-timofeenko/whales2human/commit/a633568216ca723ad93b21c29254accbcf56d679), each before its score · [Output](../../experiments/click-stroke/results/)
 
 ## Why ask
 
