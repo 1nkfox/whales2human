@@ -13885,7 +13885,9 @@ The first command may need a retry if Mendeley refuses a request. Expect **193**
 ## T-1505 · Feeding buzzes and unexpected stroke counts
 
 [Plan, commands and independent check](stroke-spread/) · [Failed forecast](../theories/failed/stroke-spread.md).
-Expect 910 marked starts in 2,703 forecasts. B's own history won on all four pairs.
+In 910 of 2,703 forecasts A's minute had at least one marked buzz start.
+B's own history won on all four pairs. The same commands replay the
+[clock, continuous rotation and session checks](stroke-spread/#review-checks).
 
 ## Two-minute stroke and depth changes
 

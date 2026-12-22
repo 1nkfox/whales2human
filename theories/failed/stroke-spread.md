@@ -22,9 +22,11 @@ Here we ask how much probability to give **both extremes of one minute**.
 At the start of a minute on B, at least 100 m deep, predict the number
 of tail strokes B's tag will detect in the next 60 seconds. In the
 [2019 tables from Wensveen et al. and the 3S field crews](../../SOURCES.md#s160w-norway-2019-paired-tags),
-A's selected minute ended 35–85 seconds earlier. A start means one or
-more feeding buzzes began in it. Zero allows ongoing buzzing and other
-clicks. Missing annotations never count as zero.
+A's selected minute ended 35–85 seconds earlier. In **910 of 2,703
+forecasts**, A's minute contained at least one marked feeding buzz
+start. The binary flag counts that minute once even if several buzzes
+began. Zero allows ongoing buzzing and other clicks. Missing annotations
+never count as zero.
 
 Find 40 similar minutes in [Isojunno and the field teams' 2005 and
 2017 records](../../SOURCES.md#s148m-norwegian-minute-records).
@@ -45,7 +47,7 @@ summed across thresholds. A forecast that puts all its weight on one
 count pays its absolute error in strokes. Average both directions
 together within each pair, then give each pair one vote.
 
-| 2019 pair | A starts / minutes | B alone | Both | After buzz | Always | Saving vs Both |
+| 2019 pair | Marked A minutes / forecasts | B alone | Both | After buzz | Always | Saving vs Both |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 241a/b | 434 / 1,209 | 1.314059 | 1.396373 | 1.387977 | 1.370243 | +.008395 |
 | 244a/245a | 80 / 430 | 1.077028 | 1.204401 | 1.202023 | 1.187089 | +.002378 |
@@ -97,16 +99,54 @@ benefited, by .000006 strokes in hindsight.
   .003883. Four reused pairs give little precision. Adjacent histories
   overlap and directions share animals.
 * On 2,700 common minutes, all 81 combinations of hypothetical clock
-  shifts saved something against Both (.001401 to .003058). Moving
-  every second device forward 15 s changed 516 start flags. These
-  offsets stress the calculation. Actual clock and travel delays
-  remain unknown.
+  shifts saved something against Both (.001401 to .003058). In all
+  81, B alone and Always still beat After buzz. Actual clock and
+  travel delays remain unknown.
 * The average absolute change between consecutive counts after a
   start versus zero was 1.637 vs 1.738 **before A's minute**,
   1.693 vs 1.735 immediately before the forecast and 1.768 vs 1.763
   at the target. Keeping only 1,412 forecasts where B's last two
   counts differed by at most one gave a saving of .002907 against
   Both. The records cannot pinpoint when a pursuit began.
+
+### Which examples change with the clock?
+
+Move the second device in each pair by the same amount, reversing
+the relative offset when the roles swap. At **+15 s**, 516 flags
+changed. Both examples above now select minutes with zero marked
+starts (241b row 29938 and 259b row 43926), so both savings become
+zero. Another 89 savings switched strictly between help and harm.
+At **−15 s** no flags changed, yet 43 savings switched sign.
+
+The largest strict reversals at each offset show why. B's observed
+count stays fixed. A change in lag alone can change which training
+minutes match, even when A's row stays the same.
+
+| Offset | B row | A row, original → shifted | Lag (s) | Saving, original → shifted |
+| --- | --- | --- | --- | --- |
+| −15 s | 241b 29258 | 241a 27918 → 27918 | 85 → 70 | −.008262 → +.039102 |
+| +15 s | 241b 29870 | 241a 28530 → 28531 | 85 → 40 | +.033535 → −.081094 |
+
+### Two additional checks after review
+
+**Keep rotations inside continuous runs.** Splitting the 80 hourly
+blocks at gaps in scored minutes left 131 runs. This time **531 of
+1,999** rotations did at least as well (add-one tail .266, versus
+.451 originally). Both exceed the planned .05 cutoff.
+
+**Keep only forecasts before the first marked session on each tag.**
+The original [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)
+baseline mask can include periods after a session. Applying the
+[session onset rule from #478](../../experiments/sonar-rate/plan.md)
+removed 1,055 forecasts, including 935 of 1,209 on pair 241.
+Among the 1,648 remaining forecasts, 535 had a marked cue minute.
+With equal pair weights, B alone still won (1.060227), followed by
+Always (1.142679), After buzz (1.151421) and Both (1.154813).
+Seven retained forecasts had an incidental test pulse on the cue
+or target minute. This check cannot establish absence of exposure.
+
+Both checks reuse the [original forecasts](../../experiments/stroke-spread/#review-checks).
+Neither changes the decision rule.
 
 ## What can a tag tell us?
 

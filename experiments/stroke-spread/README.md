@@ -20,7 +20,8 @@ No manual event selection or R execution.
 * [Supplementary_data.Rdata](https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
   from [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags),
   Wensveen et al. (2025) and 3S-2019-OPS crews. Use mtab ind, datetime,
-  depth_first, fluken, BUZZ_pres and fitBool_baseline. See
+  depth_first, fluken, BUZZ_pres and fitBool_baseline. Only the
+  session check uses SEL_max_incr, NS and TS. See
   [Table 2 and methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1).
   No separate data license confirmed. Link only.
 * Reuse [field assignments](../../theories/failed/repeated-buzz.md)
@@ -59,6 +60,35 @@ and at the end of follow-up. H, C, F and always are losses. Filter
 `gain < 0` for all 476 cases where F lost to C or `miss = 1` for all
 544 observations outside C's inclusive bounds (sorted counts 4 and
 36 of 40). These are different errors. saving is C minus always.
+
+## Review checks
+
+The same two commands include these post hoc diagnostics. The nominal
+CSV and the primary decision use the original plan.
+
+* `score.py` compares the same 2,700 B minutes at all three offsets.
+  It prints the two original examples, the largest strict reversal
+  by absolute change in saving at each offset, and ties on marked
+  minutes. At −15 / +15 s expect 0 / 516 flag changes and 43 / 89
+  strict sign reversals. A preliminary count of 44 at −15 s included
+  roundoff at 259b row 43954, where C and F both score .914375.
+  Each of 40 neighbours can put one eighth of its mass on each side.
+  With integer counts the CDFs are multiples of 1/320. We verify the
+  savings on the resulting 1/102400 grid and compare integer units.
+* `score.py` repeats the 1,999 rotations with the same seed (271).
+  Sort by B and row, then cut at each change of B, hour or break in
+  consecutive B minutes. Retain singleton and constant runs. The
+  scorer verifies consecutive R row numbers on the full minute grids.
+  Expect 2,332 minutes in runs with both flags and a tail of .266
+  (531 ties or better), versus 2,533 and .451 (901) originally.
+* `check.py` finds each tag's first row with `SEL_max_incr > 0` or
+  `NS` true on its full track before masking. Keep a forecast only
+  if ar and br each precede their own tag's cutoff. A tag without
+  a marker has no cutoff. We borrow [#478's session definition](../sonar-rate/plan.md)
+  and count incidental test pulses (`TS`) separately. No refitting.
+  Expect 1,648 forecasts, 535 marked cue minutes, seven windows with
+  a test pulse on either row, and equal-pair H/C/F/always scores
+  1.060227 / 1.154813 / 1.151421 / 1.142679.
 
 ## Selection
 
@@ -123,10 +153,9 @@ hindsight bound on this family of forecasts, with neighbours fixed.
    Repeating the bound separately by pair gave zero on 241, 244/245
    and 255 and +.00000604 on 259. This was post hoc. The case CSV
    remained byte-identical. No forecast or decision criterion changed.
-5. Review of `e43742439` found that the published clock examples
-   depend on alignment. Show both examples under both offsets and
-   count strict gain reversals. Review also tried two post hoc checks.
-   Split the hourly rotations at gaps in scored minutes and separately
-   rescore the original forecasts before each tag's first session
-   marker. Both checks use previously inspected cases. Keep the
-   original plan, forecasts, primary rotations and verdict fixed.
+5. Review of `e43742439` found that both published examples lose
+   their buzz flag at +15 s. `18d3dff6a` recorded the two post hoc
+   checks tried during review. `abdb65119` reproduced the .266
+   rotation tail within continuous runs and the win for B alone
+   before the first session. All 2,703 original case rows stayed
+   byte-identical. The plan and primary verdict are unchanged.
