@@ -25549,6 +25549,26 @@ The final three summaries retain near-copies.
 
 [T-920 · Within-fragment order](prefix-order/README.md) compares personal frequencies, transitions, repetition and available ordinal on entire later dates.
 
+
+## T-1132 Own-cycle recount
+
+[Plan](own-cycle-recount-plan.md) · [scorer](own_cycle_recount.py) · [worksheet reader](s04_biff.py) · [result](../theories/current/own-cycle-recount.md)
+
+A separate recount of [T-516](../theories/current/may-own-cycle.md) from the raw [S04](../SOURCES.md#s04-may-recordings) worksheets, plus the caller and structure checks fixed in the plan. Python 3.11+ standard library only: the `.xls` worksheets are read by `s04_biff.py`, not `xlrd`. Put the 27 launch worksheets and `sw140b_Coda_19`, `_21` and `_26` (duplicate screen only) in one directory outside the checkout. The scorer checks every file against [inputs.sha256](inputs.sha256) and [sensor-shape.sha256](sensor-shape.sha256) and stops on a mismatch. Download links are in [onset-sources.tsv](onset-sources.tsv) and [join-may-files.txt](join-may-files.txt).
+
+```sh
+D=/path/to/s04  # outside the repository
+mkdir -p "$D"
+grep 'S04/.*xls' experiments/onset-sources.tsv | while IFS="$(printf '\t')" read -r sha path url; do
+  curl -fLsS "$url" -o "$D/$(basename "$path")"; done
+grep 'sw140b_Coda_\(19\|21\|26\).xls' experiments/join-may-files.txt | while read -r f id; do
+  curl -fLsS "https://drive.usercontent.google.com/download?export=download&id=$id" -o "$D/$f"; done
+python3 -I experiments/own_cycle_recount.py --selftest
+python3 -I experiments/own_cycle_recount.py "$D" --quick   # no nulls, about 2 min
+python3 -I experiments/own_cycle_recount.py "$D"           # with nulls
+```
+
+Expected: 30 worksheets verified; accounting `duplicate flag 17, focal unknown 243, no follow-up 12, own overlap 1, retained 244`; 244 cases, 234 starts; P0 `O 31 E_own 39.77 HR 0.676 (profile 0.451-0.985)`, by date 0.648 / 0.745; held-out gain +0.0072. Caller checks: A1 0.702; A2 certified `O 5 E_own 7.59 HR 0.632`; A3 certified `O 19 E_own 23.94 HR 0.682`. Published worksheet-IPI checks: 89 near, 0.551 (T-516) and 99 near, 0.644 (T-738/#1059). Cue-window profile intervals (post hoc, not in the plan): (0, 1] s `HR 0.989 (profile 0.599-1.552)`, (1, 2] s `HR 0.513 (profile 0.288-0.851)`. Nulls: rotation `E_rot 58.21, p_lower 0.006`; near shift `p_near 0.006`, median shifted HR 1.057; random removal of 37/61/27 codas: median HR 0.742, HR ≥ 0.937 in 20 of 200 draws.
 ## Coda size and the next voice
 
 [Plan](size-wait-plan.md) · [Method](size_wait.py) · [After scoring](size_wait_posthoc.py) · [Results](../theories/failed/size-wait.md) · @sergey-nechaev · [#1105](https://github.com/DenisSergeevitch/whales2human/pull/1105)
