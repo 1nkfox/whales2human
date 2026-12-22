@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 import csv
 from datetime import date
+from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 from math import log,lcm
@@ -63,7 +64,11 @@ def source(files):
             elif day in calendar:
                 continue
             if n>=5:
-                pool[k].append((day.isoformat(),i,row[start:start+min(n-1,7)]))
+                fields = row[start:start+min(n-1,7)]
+                if k == 'S28V':
+                    # Reconstruct the shortest round-trip decimal before encoding.
+                    fields = [Decimal(str(float(t))) if t else t for t in fields]
+                pool[k].append((day.isoformat(),i,fields))
     pool['late'] = [row for row in pool['S28V'] if '2019'<=row[0]<'2021']
     return pool
 

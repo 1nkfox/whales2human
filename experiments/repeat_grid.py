@@ -97,7 +97,12 @@ def panel(pool,key,mode):
     values = []
     for day,line,fields in pool:
         try:
-            g = list(map(Fraction,fields[:4] if mode=='next' else fields))
+            selected = fields[:4] if mode=='next' else fields
+            if key in ('S28V', 'late'):
+                # Post hoc correction. XML digits can exceed binary64 precision.
+                g = [Fraction(repr(float(t))) for t in selected]
+            else:
+                g = list(map(Fraction, selected))
         except (ValueError,ZeroDivisionError):
             continue
         if mode=='grid':
