@@ -5,6 +5,8 @@ Plan: unanswered-plan.md. NumPy only.
     python -I experiments/unanswered.py TABLE --census     # marginals, no cue x outcome
     python -I experiments/unanswered.py TABLE --simulate   # invented whales on real counts
     python -I experiments/unanswered.py TABLE              # the score
+    python -I experiments/unanswered.py TABLE --variants   # other windows, each date left out
+    python -I experiments/unanswered.py TABLE --post-hoc   # added after the score, see unanswered.md
 """
 import argparse
 import csv
@@ -423,6 +425,62 @@ def variants(tags, roots):
         line(f"without {d}", [t for t in tags if t.day != d])
 
 
+def plant(tags, roots, rng, quit):
+    """Real sessions with their direction of time drawn by lot, then a wearer that gives up with
+    chance `quit` after an unanswered coda. Whatever sessions really share is kept."""
+    coin, out = {}, []
+    for k, t in enumerate(tags):
+        s, e, keep = t.start.copy(), t.end.copy(), np.ones(len(t.own), bool)
+        for z in range(t.session.max() + 1):
+            here = t.session == z
+            if coin.setdefault(roots[k, z], rng.random() < .5):
+                edge = t.start[here].min() + t.end[here].max()
+                s[here], e[here] = edge - t.end[here], edge - t.start[here]
+            own, other = np.flatnonzero(here & t.own), np.flatnonzero(here & ~t.own)
+            for i in own[np.argsort(s[own])] if quit else ():
+                lag = e[i] - s[other]
+                if np.any((lag >= CUE) & (lag < PAST)) and not np.any((lag >= 0) & (lag < CUE)) \
+                        and rng.random() < quit:
+                    keep[own[s[own] > s[i]]] = False
+                    break
+        new = Tag(t.name, t.day, s[keep], e[keep], t.own[keep], t.disputed[keep], t.holes)
+        new.session = t.session[keep][np.argsort(s[keep], kind="stable")]
+        out.append(new)
+    return out
+
+
+def post_hoc(tags, roots, seen, runs=300):
+    print("\nplanted    F      R      D    sd D   p(D)<=.05 and D>.083   D no larger than seen")
+    for q in (0, .05, .1, .15, .2, .3):
+        rng = np.random.default_rng(5)
+        got = []
+        for i in range(runs):
+            s = score(table(plant(tags, roots, rng, q), roots)[0], 999, i)
+            got.append((s["forward"], s["back"], s["diff"], s["p_turn"] <= .05 and s["diff"] > .083,
+                        s["diff"] <= seen))
+        got = np.array(got, float)
+        g = got.mean(0)
+        print(f"{q:6.0%}  {g[0]:+.3f} {g[1]:+.3f} {g[2]:+.3f} {got[:, 2].std():.3f} {g[3]:12.3f} {g[4]:20.3f}", flush=True)
+    print("\nwhat the others did in the 60 s after the wearer's coda")
+    n = defaultdict(int)
+    for t in tags:
+        rows, _ = decisions(t)
+        ok = iter(rows)
+        nxt = next(ok, None)
+        for i in np.flatnonzero(t.own):
+            hist = nxt is not None and nxt[0] == t.session[i] and np.isclose(
+                nxt[-1], np.log1p(t.start[i] - t.start[t.session == t.session[i]].min()))
+            if hist:
+                o = t.start[~t.own]
+                n[nxt[2], nxt[1], bool(np.any((o > t.end[i]) & (o <= t.end[i] + QUIET)))] += 1
+                nxt = next(ok, None)
+        assert nxt is None
+    for un in (1, 0):
+        for st in (1, 0):
+            print("unanswered" if un else "answered  ", "wearer stopped" if st else "wearer went on",
+                  "| others silent", n[un, st, False], "| others called", n[un, st, True])
+
+
 def self_test():
     # Wearer at 100, 120, 140; another voice at 70, 95, 118, 121.5. Codas last one second.
     s = [100, 120, 140, 70, 95, 118, 121.5]
@@ -463,6 +521,7 @@ if __name__ == "__main__":
     ap.add_argument("--census", action="store_true")
     ap.add_argument("--simulate", action="store_true")
     ap.add_argument("--variants", action="store_true")
+    ap.add_argument("--post-hoc", action="store_true")
     o = ap.parse_args()
     if o.self_test:
         self_test()
@@ -475,5 +534,7 @@ if __name__ == "__main__":
         simulate(tags, 400)
     elif o.variants:
         variants(tags, roots)
+    elif o.post_hoc:
+        post_hoc(tags, roots, score(table(tags, roots)[0])["diff"])
     else:
         report(tags, roots)
