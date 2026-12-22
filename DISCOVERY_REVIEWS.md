@@ -813,3 +813,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#667](https://github.com/DenisSergeevitch/whales2human/pull/667). No discovery changed. [T-667](theories/current/long-gap-support.md) found no reciprocal wearer credits among ten long-gap cases. This limits a planned listener test and leaves the progress bar unchanged.*
 
+*Reviewed 2026-12-21 in [#668](https://github.com/DenisSergeevitch/whales2human/pull/668). No discovery changed. [T-668](theories/failed/both-return.md) fails its development forecast conditional on observing both returns. Only four later cases and no verified listeners.*
+

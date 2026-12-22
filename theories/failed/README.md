@@ -289,5 +289,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-664 · Opening width](opening-width.md) | Using an intervening change in pace raised interval loss by 0.93 and 0.18 ms. | Compare independently tracked callers with movement and noise history. |
 | [T-615 · One competing click](lag-switch.md) | One added click pulled the four-click estimate to both delays in 2.82% and 0.84% of trials, below 10%. | Check whether repeated interference preserves the measured rhythm and compare independent receivers. |
 | [T-666 · Opening changes predict righting](righting.md) | Date-mean squared error fell from 66.19 to 57.42 deg² but holding bank constant gave 56.15. | Balance wearer groups and verify the disputed date independently. |
+| [T-668 · If both return, which comes first?](both-return.md) | Opening similarity raised error on 77 pairs. Four later pairs. | Avoid reuse and localize three sources. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
