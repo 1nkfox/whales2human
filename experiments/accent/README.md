@@ -1,4 +1,4 @@
-# T-NNNN · The accent of a clan across numbers of clicks
+# T-1709 · The accent of a clan across numbers of clicks
 
 [Result](../../theories/current/accent.md) · [Plan](plan.md) · [Saved output](results/)
 

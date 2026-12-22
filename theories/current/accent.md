@@ -1,10 +1,10 @@
-# T-NNNN · Does the accent of a clan carry over from short calls to long ones?
+# T-1709 · Does the accent of a clan carry over from short calls to long ones?
 
 **Yes, in seven Pacific clans.** An accent shows in every word, also in one you never heard from that speaker. A clan that is fast in calls of one length is fast in calls of other lengths (r = +.75, p = .002). The same holds for how it stretches the last gap (+.64, p = .004) and the first (+.59, p = .006). A program that knows a clan only by calls of other lengths, from other days, names it in **74% of tries, chance is 14%**. Among family units of one clan off Dominica nothing like that is shown.
 
 **This test was not blind.** The plan was written before the score, but our check of sensitivity gave the answer away before the plan was committed. See [below](#not-blind).
 
-2026-12-22 · exploratory, one ocean · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) · [Plan](../../experiments/accent/plan.md) in [61abe6f](https://github.com/boris-timofeenko/whales2human/commit/61abe6fb5c6bda1d0e6de5dceee86bb6cf5ae625) · [Output](../../experiments/accent/results/)
+2026-12-22 · exploratory, one ocean · @boris-timofeenko · [#1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · follows [T-1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) · [Plan](../../experiments/accent/plan.md) in [61abe6f](https://github.com/boris-timofeenko/whales2human/commit/61abe6fb5c6bda1d0e6de5dceee86bb6cf5ae625) · [Output](../../experiments/accent/results/)
 
 ## Why ask
 
