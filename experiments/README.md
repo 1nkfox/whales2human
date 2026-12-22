@@ -314,6 +314,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
 
+[T-1484 · Matched mixtures and delayed copies](id-mixture.md)
+
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
