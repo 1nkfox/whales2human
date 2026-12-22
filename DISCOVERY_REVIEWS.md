@@ -3,6 +3,7 @@
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
+
 *Reviewed 2026-12-22 in [#1449](https://github.com/DenisSergeevitch/whales2human/pull/1449). No discovery changed and the progress bar is unchanged. [W01 to W04 were rebuilt](experiments/from-words/README.md) from their published descriptions without our programs. All four main contrasts came back. The W02 page names a rule for calls credited to two whales and does not define it. The differences in W04 have other causes.*
 
 *Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
