@@ -104,7 +104,9 @@ B and D gave the same **entire probability vector** at all 23 targets.
 A missed 17 top choices, B, D and R each missed 10. Always predicting a
 repeat missed one. This last deterministic rule has infinite log loss on
 the switch. Pooled across targets A−B is 0.3612 bits. Removing a scored date
-gives 0.1150 to 0.3270, removing a scored wearer 0.1533 to 0.2827.
+gives 0.1150 to 0.3270 bits. Removing a scored wearer gives
+[0.1533 to 0.3270 bits](../../experiments/prefix-order/tables/influence.csv)
+(0.1533 without Fork, 0.2827 without Jocasta and 0.3270 without Pinchy).
 D−B remains zero throughout, including [whole-date refits](../../experiments/prefix-order/tables/refit.csv).
 
 Only three of 28 fragments admit reordering. They have 6 × 3 × 2 = 36
