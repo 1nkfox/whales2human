@@ -45,3 +45,20 @@ No fitted parameters, held-out tests or inference from overlapping windows.
   via decimal times and the other MAT reader. Use Python 3.11+ and
   experiments/turns_long.py with the external T01 data folder. Keep source
   tables and per-window exports local.
+
+## Timing audit after counting starts, before scoring pressure
+
+The raw inventory shows three exact views. S01 splits S19A 892 as
+[already documented](../theories/failed/listener-clock.md). Check all
+19 arrivals, and check same-tag S01 time and count agreement across
+the relaxed windows (1 ms onset tolerance for each of four consecutive
+marks). Group the two March 31 views, reporting their distinct role
+partitions and the failed strict match of the long series itself.
+Four long rows have missing active intervals. Use reported Duration
+only for those ends, flag and remove them in a sensitivity count.
+Use otherwise complete gap sums as before. Show a short-term +5 and
++10 s trajectory alongside the planned endpoint. Only use valid full
+four-mark histories for the all-fives movement comparison. Two
+separate baselines are needed because the completion time can lag
+the long end. The control five for nearest matching only needs a valid
+timing vector, untied onset and sensor support. No caller filter.
