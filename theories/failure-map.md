@@ -1,6 +1,6 @@
-# A map of the failed theories
+# T-1309 · A map of the failed theories
 
-@makifag with Claude Opus 5.6 · PR pending · [plan](../experiments/failure-map-plan.md) · [codes](../experiments/failure-map-codes.csv) · [replay](../experiments/README.md#failure-map)
+@makifag with Claude Opus 5.6 · [#1309](https://github.com/DenisSergeevitch/whales2human/pull/1309) · [plan](../experiments/failure-map-plan.md) · [codes](../experiments/failure-map-codes.csv) · [replay](../experiments/README.md#failure-map)
 
 **Almost half of the failed pages, 312 of 649, stopped at the same place: a simpler forecast did as well or better.** Often that was the animal repeating what it had just done. For another whale's movement the share is 105 of 162, and for what another voice says it is 69 of 102.
 
