@@ -245,11 +245,15 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
 
+[T-1395 · Spectral shape and catalogue ID](id-waveform.md)
+
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
 [T-1201 · Two known names across days](id-verification.md)
+
+[T-1392 · Rival days and false names](id-veto.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
@@ -17655,6 +17659,45 @@ shared marks. Keep the CSV private. It gives each pair of R row names
 step magnitudes, flags, probabilities and losses. The checker rebuilds
 the case set and refits the models independently.
 
+## T01 1396 Feeding buzzes and vertical speed
+
+[Plan](speed-swing-plan.md) · [result](../theories/failed/speed-swing.md)
+· [PR #1396](https://github.com/DenisSergeevitch/whales2human/pull/1396)
+
+From the repository root, use Python 3.11 (tested with 3.11.1) and a
+POSIX shell. Both implementations check the SHA-256 digests before
+reading [Isojunno's S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [Wensveen et al.'s S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+No manual scoring or external R code. Keep the inputs and case file
+outside the checkout.
+
+~~~sh
+D=$(mktemp -d)
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 rdata==1.1.0 xarray==2026.9.0
+"$P" -I experiments/test_speed_swing.py
+"$P" -I experiments/speed_swing.py "$D" "$D/cases.csv"
+"$P" -I experiments/speed_swing_check.py "$D" "$D/cases.csv"
+~~~
+
+Expect three synthetic tests to pass. The [scorer](speed_swing.py)
+uses the [T-179 reader](repeated_buzz.py). POSIXct and POSIXt
+warnings are expected. Times remain numeric Unix seconds on a
+checked 60 s grid. Expect 2,284 fit rows, 949 marked out of 2,846
+scored, mean squared errors 426.744733 / 430.031124 / 430.651560
+(B / both histories / with buzz), 1,212 of 1,999 rotations at least
+as good and `retire`. The private CSV gives every test forecast
+including R row names for B at prediction (`row`), A's cue and later
+decoy, lag, flags, outcomes, predictions and squared errors.
+The [checker](speed_swing_check.py) repeats selection, clock joins
+and fits from the source files without importing the scorer. Expect
+agreement on all 2,846 rows and a post hoc ceiling of 0.194328 for
+separate nonnegative weights. The additional bias and decoy checks
+use the same scored windows.
+
 ## Four-click IPI
 
 [T-615](../theories/failed/raw-ipi.md) · [Plan](raw-ipi-plan.md) · [Code](raw_ipi.py).
@@ -29690,6 +29733,31 @@ Neighbors, count and order give .073849, .055985 and .057770.
 On 149 different-endpoint cases the last two give .175503 and
 .185803. The separate program checks 2,022 rows.
 
+## Coda 1393
+
+[Report](../theories/failed/coda-1393.md) · [Plan](https://github.com/weals-theater/whales2human/blob/162de10b1a65d19786303d0564f1a6a2a53a23a5/experiments/swss-relative-clocks-plan.md)
+
+Use Python 3.11+ standard library from the repository root. Keep all inputs and outputs outside Git. Set CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt linked from revision f35af43 of the Marques supplement, D to an existing scratch directory. Both implementations check SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. The field teams collected the original observations. Separate dataset terms unclear.
+
+Manual check of the fixed schedule constants, minutes after midnight, in printed order:
+
+- [S174G](../SOURCES.md#s174g-gulf-trio), SWSS Year 1 edited by Jochens and Biggs, [PDF pp. 21, 44, 53](https://espis.boem.gov/final%20reports/3041.pdf#page=53), SHA-256 `d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`. For 11 September 2002 in Table 3.2.4 use the first three placement entries, 614, 628 and 633. Table 3.2.2 supplies tag order, device numbers and durations. Mapping the two tables by order is an assumption.
+- [S400M](../SOURCES.md#s400m-air-gun-timing), [Madsen et al., Table I, PDF p. 3](https://www.marinebioacoustics.com/files/2006/Madsen_et_al_2006b.pdf#page=3). Use the author copy linked for T-1001. Its SHA-256 `acc07b885ddac8ec626812aa696022c7553ef245f166c5e9aa1695dda9b4b113` differs from the other host's copy in the ledger. Read tag-on minutes 613, 628 and 634 for 254a/b/c. Use 736 and 860 as the printed exposure boundaries in each list. Researcher and publisher terms apply. [S180C](../SOURCES.md#s180c-gulf-clocks) supplies context only via T-400 and T-1001.
+
+```sh
+python3 -IB experiments/coda_1393.py "$CLICKS" > "$D/start-main.log"
+python3 -IB experiments/coda_1393_check.py "$CLICKS" > "$D/start-check.log"
+grep '^pair ' "$D/start-main.log" | diff -u "$D/start-check.log" -
+grep -E '^(extent|sum|example a b)' "$D/start-main.log"
+```
+
+Expect 24 matching pair lines and an empty diff. The main script selects by interval slices and searches forward. The check counts runs and constructs sets of eligible anchors by searching backward from B. They share the same source, manually inspected constants and rules.
+
+- Extent gives tag, rows, distinct times, first, last and span in nanoseconds.
+- Pair gives mode, anchor tag, other tag, total candidate anchors on the first tag, eligible anchors, both positive, field only, article only and neither.
+- Example gives tags, sole positive schedule, anchor time and delays to the next later candidate on each clock, in nanoseconds. A delay of −1 means none remains.
+- Sum gives mode and the final five count fields. Expect base 1840 1374 65 80 321. The main script additionally checks invariance of the nominal results to adding 300 minutes throughout both schedules. The early and late settings change both relative offsets by −30 and +30 seconds. Outside omits contact with the printed exposure window at nominal offsets.
+
 ## Full train window
 
 [T-727](../theories/failed/full-train-window.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
@@ -35343,4 +35411,25 @@ P="$D/env/bin/python"; E=experiments/good-hunt
 ```
 
 Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
+
+## Two next moves
+
+[T-1398](../theories/failed/stop-or-turn-back.md). Two counts that decided whether a test was possible. Needs numpy and scipy, about 1.3 GB of downloads and one minute of computing. [Recorded outputs](two-next-moves-checks.md).
+
+```sh
+D="$PWD/../dive-inputs"; R="$PWD"; mkdir -p "$D/S06" "$D/S19A"
+curl -fLsS "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2" |
+  python3 -c 'import json, sys; [print(x["id"], x["filename"]) for x in json.load(sys.stdin) if "prh" in x["filename"]]' |
+  while read -r id file; do
+    curl -fLsS "https://data.mendeley.com/datasets/msvscjgtfp/2/files/$id/file_downloaded" -o "$D/S06/$file"
+  done
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/S19A/$F"
+(cd "$D" && shasum -a 256 -c --quiet "$R/experiments/called-off-dives.sha256")
+python3 -I experiments/neighbour_stops.py --gate   # needs no download
+python3 -I experiments/called_off_dives.py "$D"
+python3 -I experiments/two_next_moves_check.py "$D" experiments/beat-pace-trains.txt
+```
+
+Expected: 3 clear stops where the plan needs 30. 181 descents past 30 m, 159 of them fast, 1 turned back, 25 with a coda on the way down. 22 slow starts, 9 turned back.
 
