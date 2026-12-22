@@ -2174,3 +2174,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315). No discovery changed. [Hidden beat](theories/current/hidden-beat.md) tests whether the codas after which tagged whales fall silent in 2014–2016 are really their own. Only 5 of 207 sit on the wearer's own beat, so scattered wrong labels are not the main reason for that silence. Mistakes in a row fit badly too, but that was added after scoring. The silence probably follows real codas of other whales. It does not show a reply, because the other whale could adjust as well.*
+
+*Reviewed 2026-12-22 in [#1390](https://github.com/DenisSergeevitch/whales2human/pull/1390). No discovery changed. [Before either voice starts](theories/failed/before-both.md) found no overall gain for the common period on reused dates. A local timing forecast does not identify listeners or change the W03 arrival argument. No progress check changes.*
