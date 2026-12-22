@@ -1657,6 +1657,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#168](https://github.com/DenisSergeevitch/whales2human/pull/168). ([vowel matching](theories/current/vowel-match.md)). No discovery changed. An evidence gap: 27 units on two dates. Recipients kept their own vowel 27/27. A later mirror-control correction (first labelled, undisputed caller coda, as planned) changed only the automatic-label mirror, 10/18 → 10/19; no discovery or verdict changed.*
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
+*Reviewed 2026-12-22 in [#1138](https://github.com/DenisSergeevitch/whales2human/pull/1138). No discovery changed. [T02 reciprocal case/control credit audit](theories/current/matched-join-witness.md) found 0/491 matched sets with complete reciprocal credits and discordance (15 B endpoint-qualified cases, 42/4,752 endpoint-qualified control uses). Neither case nor control had complete A cue credits. Coverage limited; no response or absence inference, no progress check.*
 
 *Reviewed 2026-12-21 in [#1013](https://github.com/DenisSergeevitch/whales2human/pull/1013). No discovery changed. The [coverage audit](experiments/age-spectrum.md) found most preceding callers could not be checked. Even perfect attribution would leave at most four disjoint pairs and one date per class.*
 
