@@ -19,7 +19,7 @@ The plan asked for a pass in the Pacific and the same sign with one-sided p < .0
 
 ## The last calls settled
 
-Added after the merge in [#1664](https://github.com/DenisSergeevitch/whales2human/pull/1664). A [second plan](../../experiments/greeting/plan-2.md), frozen in [1338e99](https://github.com/boris-timofeenko/whales2human/commit/1338e99e4f9da5e20828595527998fda8e10ee17), looks at what the calls without a type are. All 808 have 2 clicks or more than 10. The catalogue names calls of 3 to 10 clicks only. Lumping them made a call of 2 clicks and one of 20 the same type, and a common one. Each now has its number of clicks as its type.
+Added after the merge in [#1664](https://github.com/DenisSergeevitch/whales2human/pull/1664). A [second plan](../../experiments/greeting/plan-2.md), frozen in [1338e99](https://github.com/boris-timofeenko/whales2human/commit/1338e99e4f9da5e20828595527998fda8e10ee17), looks at what the calls without a type are. All 808 have 2 clicks or more than 10. The catalogue names calls of 3 to 10 clicks only. Each now has its number of clicks as its type.
 
 | G2 in the Pacific, 196 days | Last three calls | p, limit .0125 |
 | --- | --- | ---: |
@@ -27,7 +27,9 @@ Added after the merge in [#1664](https://github.com/DenisSergeevitch/whales2huma
 | **Number of clicks as type, second plan** | **−.13 (−.26 to +.01)** | **.069** |
 | The same, by ranks inside the day | −.01 (−.04 to +.02) | .38 |
 
-Both had to pass and neither did. **Rarer last calls are not shown,** and these data have nothing more to say on it.
+Both had to pass and neither did.
+
+**What makes the difference.** We first wrote that the earlier figure came from counting a call of 2 clicks and one of 20 as the same type. That is wrong, as @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/1664). With two types, 2 clicks and more than 10, the last three calls still give −.17 (−.30 to −.04), p = .011. The figure weakens only when the 672 long calls are split into many rare types. So the result with logarithms depends on how finely long calls are divided, and nothing in the data says how fine is right. The test by ranks fails either way: p = .16 with two types and .38 with one for each number of clicks. **Rarer last calls are not shown,** and these data have nothing more to say on it.
 
 ## A correction made after scoring
 

@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-1479 · Encounters open and close with calls of their own](greeting.md) | The first calls are ordinary (Pacific p .24). The last three looked rarer (p .011) only while calls of 2 and of more than 10 clicks counted as one type. Named by their clicks they give p .069, by ranks .38. More repeats at the end (p .0004) did not repeat in the Mediterranean. | Look for fewer callers at the end of encounters. |
+| [T-1479 · Encounters open and close with calls of their own](greeting.md) | The first calls are ordinary (Pacific p .24). The last three look rarer (p .011) or not (p .069) depending on how finely calls of more than 10 clicks are divided into types, and not by ranks (p .16 to .38). More repeats at the end (p .0004) did not repeat in the Mediterranean. | Look for fewer callers at the end of encounters. |
 | [T-1481 · Calls change on days of magnetic storms](magnetic.md) | Pacific length +0.1% (p .98) and clicks +1.0% (p .86) from quiet to storm on 206 dates. | High latitudes, where storms disturb the field more, are untested. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
