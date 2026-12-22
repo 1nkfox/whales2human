@@ -1,7 +1,6 @@
 """Recount annotated follow-up for issue #173. Inputs stay outside the checkout."""
 import argparse
 import csv
-import hashlib
 import importlib.util
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -49,8 +48,7 @@ def classify(gaps, start):
 
 
 def read(path, src):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != w01.HASHES[src]:
-        raise ValueError(f"Check {src} input checksum")
+    w01.verify(w01.CSV_FILES[src], path)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for line, r in enumerate(csv.DictReader(stream), 2):
             if src == "dominica":

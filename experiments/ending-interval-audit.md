@@ -26,7 +26,7 @@ Two [published rules for reusing tracks](#two-rules-that-never-see-the-score)
 give **68.16% and 64.80%**. Neither reaches 80% after omitting any
 one of the 17 segments. All are readings of a single encounter.
 
-@aumkara · 2026-12-20, extended 2026-12-21 · exploratory
+@aumkara · 2026-12-20, updated 2026-12-22 · exploratory
 · [plan and amendments](ending-interval-audit-plan.md)
 · [intervals](ending_interval_audit.py) · [track assignments](ending_layers.py)
 · [open question](../theories/current/endings.md).
@@ -112,7 +112,9 @@ create 30, including the example above, the single one touching a hit.
 No new hit→hit pair is created. Keeping only original neighbors removes
 the artificially long interval and reduces the number of ratios by one.
 
-**2,381 remains unexplained.** It is 367 below 2,748. It cannot be the
+**The plan gives 2,381 as a seven-date total.** The 3,030 raw rows
+exceed it by 649, the 2,759 after the first filter by 378 and the
+2,748 after both filters by 367. It cannot be the
 count from keeping any one whole tag per development date: to get there
 from the largest tags requires a reduction of 110. Switching 078a alone
 costs at least 126. The other possible reductions are 39, 49, 1 and 37;
@@ -121,7 +123,7 @@ they sum to 126, and no subset can remove the excess 16. The
 lists 2,381. Its derivation is missing. The replay checks all three
 observed selection counts.
 
-### What if 2,381 counts only calls with follow-up?
+### How many of those calls have follow-up?
 
 The [revised S01 audit in #222](https://github.com/RenatBogdanov/whales2human/blob/7ac748eb056915652ecf912ac53ecd0011c5c475/experiments/ending_silence_audit_s01.md)
 applies both eligibility conditions in the plan. Our reverse scan
@@ -135,14 +137,15 @@ restored selection have a successor with fewer than three clicks.
 | S01 both filters | 2,748 | 2,738 | 273 | 2,465 | 2,464 |
 | S05 | 5,731 | 5,730 | 102 | 5,628 | 5,628 |
 
-With follow-up the excess over 2,381 is **93** with the 11 restored,
-**84** after their removal. Requiring a positive interval subtracts one
+An alternative reading, treating the estimate as an eligibility count,
+would give differences of **93** with the 11 restored and **84**
+after their removal. Requiring a positive interval subtracts one
 in each case (3514→3516, −2.3750763 s using the sum of annotated gaps).
 The plan's verification paragraph calls the figures *totals* and its
 S05 number is exactly the raw 5,731, 103 above the eligible count.
-The 367 difference in the issue concerns the raw package output.
-Neither reading reproduces 2,381. The original selection record would
-settle which unit was intended. No filter or score has been changed.
+The [updated #222 audit](https://github.com/DenisSergeevitch/whales2human/pull/222#issuecomment-7940894939)
+also distinguishes the two units. Neither reading reproduces 2,381.
+No filter or score has been changed.
 
 After this recount, [@abarsegov pointed out a numerical match](https://github.com/DenisSergeevitch/whales2human/issues/173#issuecomment-7892970775).
 We checked this example **post hoc**. On 2014-04-29 all 93 eligible

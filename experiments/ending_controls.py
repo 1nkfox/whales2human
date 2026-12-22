@@ -171,11 +171,12 @@ if __name__ == "__main__":
     parser.add_argument("--swaps", action="store_true", help="Check a swap between equal-length hits")
     args = parser.parse_args()
     s01 = list(audit.read(args.dominica, "dominica"))
+    s05 = list(audit.read(args.birth, "birth"))
     cross, _ = audit.shapes(s01, True, empty=True)
     both, _ = audit.shapes(cross, False, empty=True)
     counts = Counter(r.tag for r in s01)
     tags = {max(sorted(r.tag for r in s01 if r.day == day), key=counts.get) for day in {r.day for r in s01}}
     score("cross", cross, args.details, args.swaps)
-    score("birth", list(audit.read(args.birth, "birth")), args.details, args.swaps)
+    score("birth", s05, args.details, args.swaps)
     score("both", both, args.details, args.swaps)
     score("primary", [r for r in s01 if r.tag in tags], args.details, args.swaps)
