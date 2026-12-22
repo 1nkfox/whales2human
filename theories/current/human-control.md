@@ -1,6 +1,6 @@
-# Would our listener tests notice a language?
+# T-1419 · Would our listener tests notice a language?
 
-@solucas1 with Claude Code (Claude Opus 5.6) · PR number pending · 22 December 2026 · Check of our own tests · Follows [T-866](../failed/omnibus-voices.md) and [T-896](../failed/heard-count.md) · [Plan, committed before scoring](../../experiments/human-control-plan.md) · [Replay](../../experiments/README.md#human-control)
+@solucas1 with Claude Code (Claude Opus 5.6) · [#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419) · 22 December 2026 · Check of our own tests · Follows [T-866](../failed/omnibus-voices.md) and [T-896](../failed/heard-count.md) · [Plan, committed before scoring](../../experiments/human-control-plan.md) · [Replay](../../experiments/README.md#t-1419-human-control)
 
 **One of them would, the other would not.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
 

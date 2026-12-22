@@ -34983,7 +34983,7 @@ recomputes the first two errors and prints full speed 19.982872,
 full speed plus away 20.561536, always up 37.824262 and continuing
 direction 35.350297. Expect 24 unique substitute minutes.
 
-## Human control
+## T-1419 Human control
 
 [Finding](../theories/current/human-control.md) · [plan](human-control-plan.md) · [scores](human_control_scores.csv). Needs Python 3.10 or later with NumPy (and SciPy for the check), `retag.csv` from [S19A](../SOURCES.md#s19a-retagged-deployment) and the unpacked annotations of [SAMI](../SOURCES.md#sami-human-meetings) in `$D/ami` (folders `words`, `dialogueActs`, `corpusResources`, `ontologies`). Run from the repository root.
 

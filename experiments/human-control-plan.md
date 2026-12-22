@@ -1,4 +1,4 @@
-# T-NEW · Would our listener tests notice a language? (plan)
+# T-1419 · Would our listener tests notice a language? (plan)
 
 Owner: @solucas1. Prepared with Claude Code (Claude Opus 5.6). **Frozen before any score on real human exchanges.** Later changes go under *Revisions*.
 
