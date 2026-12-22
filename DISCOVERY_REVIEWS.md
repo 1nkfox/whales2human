@@ -378,3 +378,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#328](https://github.com/DenisSergeevitch/whales2human/pull/328) by @ildarshidullin-png. No discovery changed. [T-328](theories/failed/overlap-gap-repair.md) · An interval in the next annotated coda tests neither W03’s onset order nor a continuation of the current train.*
 
+*Reviewed 2026-12-20 in [#329](https://github.com/DenisSergeevitch/whales2human/pull/329). No discovery changed. [Regional gap order](theories/failed/dialect-turn.md) raised error for a second whale's turning. W03 concerns arrival order and W04 concerns call length.*
+

@@ -139,5 +139,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-286 · A listener makes a sudden movement just after another whale's coda](sudden-move.md) | Spikes after 391 codas 0.348 vs 0.361 just before them; adding the cue lowered held-out accuracy on 3 of 4 dates. | Spikes peaked 4–6 s later, and the wearer's own codas showed a larger contrast. Both are consistent with shared activity. |
 | [T-322 Contact clock](contact-clock.md) | Only seven of 16 fast forecasts remained fast throughout ±2 s. | Synchronize video and sound independently. |
 | [T-325 · Paired stay-down](paired-stay.md) | After 8 fast openings by an identified caller, the other tagged whale stayed down 8 times. Its own descent already explained 10 of 12 cases (stratified p = 0.25). | Find recipients that are not yet descending when the call arrives. |
+| [T-329 · A local rhythm predicts more turning](dialect-turn.md) | Adding gap order raised five-second error on four of seven dates. Nearly all the later gain survived masking it. | Require both orders in each community and compare movement before arrival. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
