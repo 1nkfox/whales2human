@@ -1,6 +1,6 @@
 # W02 held test on unreleased tags: a package for data holders
 
-[Plan](plan.md) · [runner](w02_steward.py) · [W02](../../discoveries/dive.md) · owner @egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pulls)
+[Plan](plan.md) · [runner](w02_steward.py) · [W02](../../discoveries/dive.md) · owner @egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)
 
 ## For the data holder (one page)
 
