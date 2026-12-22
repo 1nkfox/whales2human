@@ -29842,6 +29842,19 @@ Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The sco
 
 [T-870 method and results](../theories/current/edge-budget.md) · Set D to the directory containing S01, S82R and S782M. Run `python3 -I experiments/edge_budget.py "$D/DominicaCodas.csv" "$D/Results.xlsx" "$D/hvj6k" --details` with openpyxl 3.1.5. Expect one-draw first wins of 69.84%, 33.01%, 34.04%.
 
+## Coda 1483
+
+[Report](../theories/failed/coda-1483.md) · [Plan](https://github.com/weals-theater/whales2human/blob/ba8a950e84fe947e7752d2249c287ffb6600a3f0/experiments/tail-time-order-plan.md). Use Python 3.11+, NumPy, SoundFile and xlrd. Set MAY to the directory of 27 [S04](../SOURCES.md#s04-may-recordings) FLAC and XLS pairs and D to an existing scratch directory. Both scripts check the 54 hashes in [inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256). Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Separate terms unclear. Keep all inputs and logs outside Git. Run at repository root.
+
+```sh
+python3 -IB experiments/coda_1483.py "$MAY" experiments > "$D/order.log"
+python3 -IB experiments/coda_1483_check.py "$MAY" experiments > "$D/check.log"
+grep '^case ' "$D/order.log" | diff -u - "$D/check.log"
+grep -E '^(counts|fit|summary sw|potential)' "$D/order.log"
+```
+
+Expect 289 case rows and an empty diff. Main uses the [T-1220 loader](coda_1220.py). The second read uses scalar sums and power ratios. Each case gives file, one-based worksheet row, within 1 dB indicator and twice the credit for near background, peak level and remote background. Fit gives training count, decay coefficient and +1 for louder first. Summary gives rows, files and accuracy in the same order. Expect .44664032 vs .60869565 and .44268775 on 253 cases and .61111111 vs .63888889 and .66666667 on 36. Clean rows add the check excluding potential cross-tag copies after initial scoring.
+
 ## Edge timing bounds
 
 [T-869 instructions and results](../theories/failed/edge-tolerance.md) · Run `python3 -I experiments/edge_tolerance.py "$D/DominicaCodas.csv" "$D/hvj6k" --details > "$D/edge-results.txt"` then `python3 -I experiments/edge_tolerance_check.py "$D/DominicaCodas.csv" "$D/hvj6k" "$D/edge-results.txt"` with the pinned S01 and S782M files. Expect 262, 228 and 33 checked comparisons.
