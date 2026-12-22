@@ -1975,3 +1975,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 
+*Reviewed 2026-12-22 in [#1263](https://github.com/DenisSergeevitch/whales2human/pull/1263). No discovery changed. [A joint forecast of feeding buzzes and extra strokes](theories/failed/buzz-stroke-coincidence.md) lost on three of four reused pairs and the small improvement for both events alone disappeared without the largest pair. No verified arrival or listener response. The progress bar is unchanged.*
+
