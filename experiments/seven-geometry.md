@@ -50,7 +50,7 @@ The same construction works for the example with unequal rates, using the physic
 
 ## How much motion would a fixed surface need?
 
-Assume the same emitted feature on direct and reflected paths, a fixed plane, straight rays, constant sound speed c ≥ 1,450 m/s and continuous endpoint trajectories with speed ≤15 m/s and bounded acceleration. Allow one constant clock rate per tag within 100 parts per million. The table gives necessary lower bounds on the **larger** peak acceleration of the emitting point and the receiving hydrophone, in m/s². Values are rounded. Each column in this first table uses only one recorder. Unknown clock origins cancel.
+Assume the same emitted feature on direct and reflected paths, a stationary homogeneous medium, specular reflection on one fixed plane, straight rays, constant sound speed c ≥ 1,450 m/s and continuous endpoint trajectories with speed ≤15 m/s and bounded acceleration. Allow one constant clock rate per tag within 100 parts per million. The table gives necessary lower bounds on the **larger** peak acceleration of the emitting point and the receiving hydrophone, in m/s². Values are rounded. Each column in this first table uses only one recorder. Unknown clock origins cancel.
 
 | Per-center tolerance | A worksheet | A peaks | B peaks |
 | --- | ---: | ---: | ---: |
@@ -113,7 +113,31 @@ At least one outer L range on the target recorder is at most U. At that rank the
 
 At 0.10 ms tolerance, x = BL and y = AL, ranks 3–4–5 give U ≈ 24.093 m at a ≤ 5 m/s². At rank 3 **or** 5 the L emission must then lag D by at least 35.49 ms. With a ≤ 10 m/s² the figure falls to 16.88 ms, and at 15 m/s² the test gives no positive bound. At 5 m/s² and 0.10 ms, lowering the sound speed floor to 1,400 m/s and widening the clock tolerance to 1,000 parts per million still gives 33.81 ms. At 0.25 ms the original 5 m/s² test already loses its positive bound. The simultaneous static examples above use still wider tolerances.
 
-These are necessary conditions. No fit at tight tolerance has been established. Peak selection alone cannot guarantee either the required accuracy or a shared emitted feature, especially on BL. Even a guaranteed positive emission lag could belong to a motif prepared well before either train. It would establish neither a reaction nor the identity of a listener.
+### Does any direct pair fit that tight tolerance?
+
+**Yes, as moving points with a varying stagger.** With 0.10 ms allowed per peak, a speed cap of 15 m/s and acceleration cap of 5 m/s², the reflection model above fails. Two direct sources and two receivers can meet all 28 windows with those same caps. A synthetic example uses 1,450 m/s and nominal clocks. The seven L minus D emission lags in milliseconds are 44.346, 47.886, 49.874, 52.428, 52.426, 50.953 and 49.806. The points stay at least 1.25 m apart. These are mathematical paths found by fitting the chosen peaks. They assume no body dimensions, orientation, other paths, amplitudes or production constraints.
+
+The [exact check](seven_geometry.py) needs no optimizer. Put the first AL center at zero and add 2.510/1,450 − 71,350/60,000 s to B after subtracting that same file index from both tags. Keep the two receivers at depth 44 m and the sources at 45.25 m. For each horizontal path start with the affine term p + v(t − 0.90). Add the double integral of the listed piecewise constant accelerations starting at −0.10 s. Smooth each internal acceleration step by a linear ramp of half-width d = 0.01 s. Specifically an acceleration change at time u multiplies the position term
+
+    [max(0, t − u + d)³ − max(0, t − u − d)³] / (12d).
+
+The acceleration stays within the cap by convexity. Smoothed velocity is the mean of the original piecewise linear velocity over [t − d, t + d], so the unsmoothed speeds at the knots suffice. The checked interval [−0.09, 1.46] s is inside the knot range by d on each side. Equal-depth pairs stay more than 1.40 m apart on a 10 ms grid and can approach by at most 0.15 m from the nearest grid time. For each emission and receiver, the squared distance traveled by sound minus squared source-to-receiver distance has opposite signs at the two limits of the window, both after emission. The unique crossing lies inside because receiver speed stays below sound speed. All these checks use rational arithmetic.
+
+The example establishes feasibility under the stated point model only. Peak selection alone cannot guarantee either the required accuracy or a shared emitted feature, especially on BL. Even a guaranteed positive emission lag could belong to a motif prepared well before either train. It would establish neither a reaction nor the identity of a listener.
+
+### What if the dominant scattering site changes?
+
+The mirror argument needs specular reflection on one fixed plane. A different model can fit the 28 times within 0.10 ms even with a stationary source and receivers. Allow several fixed scattering points on one plane. At each rank suppose **one site supplies both selected late peaks**, but which site dominates can change. Assume a common emission for all four arrivals of a rank, constant sound speed, straight paths and no processing or scattering delay.
+
+At least **six distinct sites** are required in this static model. A reused site would give a constant late minus direct delay on each recorder. With six samples of error per mark the measured delay can change by at most 24 samples. Among ranks 1–6 every pair violates this on at least one recorder except 2 and 5. For that pair the A direct span and B late span must measure the same elapsed time. Even with affine rates within 100 ppm of nominal the intervals are disjoint, since (37039 − 12)/1.0001 > (37005 + 12)/0.9999 in nominal samples.
+
+Six also suffice. Put X=(0,0,40), A=(−10,0,40), B=(10,0,40) in metres with sound speed 1450 m/s and nominal clocks. Set B's clock offset q to the midpoint of the extreme measured BD − AD differences. At each rank take the direct arrivals to be t=(AD + BD − q)/2 and t + q, within 5.75 samples of their marks. Both direct paths are 10 m, fixing a common emission. Set H_A=10 + 1450(AL − t)/60000 and H_B=10 + 1450(BL − t − q)/60000. To reach the late marks via S=(x,y,0), solve for r=|X−S| using |S−A|=H_A−r and |S−B|=H_B−r.
+
+    r = (H_A² + H_B² − 200) / (2(H_A + H_B))
+    x = (H_A² − 2 H_A r − 100) / 20
+    y² = r² − x² − 1600
+
+All seven solutions have y² > 0 and 0 < r < min(H_A,H_B). With these seven sites fixed, switching the dominant site each rank matches both late marks exactly. Averaging each H over ranks 6 and 7 for one shared site there gives six sites and at most five samples of late error. The construction permits nonspecular scattering. It fits selected times only. It assumes changes in dominance without predicting amplitudes or checking arrivals from the other sites. It gives no evidence that these sites existed.
 
 ## Replay
 

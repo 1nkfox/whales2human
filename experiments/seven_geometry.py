@@ -114,6 +114,130 @@ def geometry(delays):
         print('Stagger ms, alternative source separation m', delay * 1000, norm(other - direct))
 
 
+def scattering(peaks):
+    """Static point scatterers. Four ordered rows of seven integer samples at 60 kHz."""
+    ad, bd, al, bl = ([int(z) for z in row] for row in peaks)
+    assert all(len(row) == 7 for row in (ad, bd, al, bl))
+    radius = 6  # 0.10 ms on each local recorder
+    rho = Fraction(100, 1_000_000)
+
+    # A common fixed site at two ranks implies a constant L-D delay on each
+    # tag and a common elapsed physical time across all four observations.
+    for i, j in combinations(range(6), 2):
+        a, b, u, v = (row[j] - row[i] for row in (ad, bd, al, bl))
+        if max(abs(a - u), abs(b - v)) <= 4 * radius:
+            assert (i, j) == (1, 4)
+            assert (a, v) == (37039, 37005)
+            assert (a - 2*radius) / (1 + rho) > (v + 2*radius) / (1 - rho)
+
+    # Synthetic geometry in metres. X=(0,0,z), A=(-d,0,z), B=(d,0,z).
+    # Nominal clocks, B reads q samples later than A at a common time.
+    d, z = 10, 40
+    metres_per_tick = Fraction(1450, 60000)
+    offsets = [b - a for a, b in zip(ad, bd)]
+    q = Fraction(min(offsets) + max(offsets), 2)
+    direct = [Fraction(a + b - q, 2) for a, b in zip(ad, bd)]
+    assert all(a < b for a, b in zip(direct, direct[1:]))
+    error = max(max(abs(t - a), abs(t + q - b)) for t, a, b in zip(direct, ad, bd))
+    assert error == Fraction(23, 4) < radius
+
+    # One shared site per rank, then use a single site for the last two.
+    for count in (7, 6):
+        sites = set()
+        late_error = 0
+        for i in range(count):
+            group = range(i, 7 if i == count - 1 else i + 1)
+            da = sum(al[k] - direct[k] for k in group) / len(group)
+            db = sum(bl[k] - direct[k] - q for k in group) / len(group)
+            ha = d + metres_per_tick * da
+            hb = d + metres_per_tick * db
+            # X to S=(x,sqrt(y2),0) is r. The remaining lengths must be
+            # ha-r and hb-r. Verify the nonnegative square roots exactly.
+            r = (ha**2 + hb**2 - 2*d*d) / (2*(ha + hb))
+            x = (ha**2 - 2*ha*r - d*d) / (2*d)
+            y2 = r*r - x*x - z*z
+            assert y2 > 0 and 0 < r < min(ha, hb)
+            assert (ha - r)**2 == (x + d)**2 + y2 + z*z
+            assert (hb - r)**2 == (x - d)**2 + y2 + z*z
+            sites.add((x, y2))
+            for k in group:
+                late_error = max(late_error, abs(direct[k] + da - al[k]),
+                                 abs(direct[k] + q + db - bl[k]))
+        assert len(sites) == count
+        assert late_error == (0 if count == 7 else 5) < radius
+        print('Fixed sites, maximum direct and late errors in samples', count, error, late_error)
+
+
+def trajectory(peaks):
+    """Check a smooth four-point witness. Times relative to the first AL mark."""
+    F = Fraction
+    # Each horizontal row gives an affine intercept at .90 s, starting
+    # velocity, then seven successive accelerations. Units are 1e-4 SI.
+    # A and B are receivers. L and D are distinct direct emitters.
+    clock = F(25100, 10000 * 1450) - F(71350, FS)
+    paths = (
+        (7839, -16213, 61241, -133663, -47772, -2777, -42870, 21273, 34911, -32733,
+         34280, -33337, 45704, 14007, -38400, 28723, -42479, 21962),
+        (-53116, 15618, 64267, 99493, 45875, 13616, 45096, 16017, -41133, 24454,
+         -28701, -38263, 46779, -1974, 47934, -611, -17430, 15562),
+        (0, 0, -139110, 27487, -11992, -46280, -8492, -47083, 4630, 47615,
+         -3429, 47715, 4260, 47623, -122, -47995, -1772, -47789),
+        (11609, 15849, 99345, -12753, -11222, -41687, 868, -33125, 12596, -17273,
+         21016, 32921, 2106, 27574, -2180, 47802, 2964, 5635),
+    )
+
+    grid = [F(x, 100) for x in (-10, 36, 63, 82, 100, 116, 130, 147)]
+    half = F(1, 100)
+    for row in paths:
+        vx, vy = (F(z, 10000) for z in row[2:4])
+        assert vx**2 + vy**2 < 15**2
+        for i in range(7):
+            ax, ay = (F(z, 10000) for z in row[4+2*i:6+2*i])
+            assert ax**2 + ay**2 < 5**2
+            vx += ax * (grid[i+1] - grid[i])
+            vy += ay * (grid[i+1] - grid[i])
+            assert vx**2 + vy**2 < 15**2
+
+    def position(path, t):
+        assert grid[0] + half <= t <= grid[-1] - half
+        weights = [(t - grid[0])**2 / 2]
+        for u in grid[1:-1]:
+            weights.append((max(t - u + half, 0)**3 - max(t - u - half, 0)**3) / (12 * half))
+        weights.append(0)
+        terms = [1, t - F(9, 10)] + [a - b for a, b in zip(weights, weights[1:])]
+        axes = (paths[path][::2], paths[path][1::2])
+        xy = tuple(sum(F(x, 10000) * w for x, w in zip(axis, terms, strict=True))
+                   for axis in axes)
+        return (*xy, 44 if path < 2 else F(181, 4))
+
+    def residual(receiver, source, t, e):
+        delta = zip(position(receiver, t), position(source, e), strict=True)
+        return (1450 * (t - e))**2 - sum((x - y)**2 for x, y in delta)
+
+    # A and B have depth 44 m. L and D have depth 45.25 m. At equal
+    # depths, check a 10 ms grid. The maximum possible approach from
+    # the nearest grid time is 30 m/s times 5 ms, or 0.15 m.
+    for tick in range(-9, 147):
+        points = [position(path, F(tick, 100)) for path in range(4)]
+        for x, y in (points[:2], points[2:]):
+            assert sum((u - w)**2 for u, w in zip(x, y)) > F(140, 100)**2
+
+    # Synthetic D and L emissions in microseconds.
+    times = ([-59372, 422548, 665519, 861127, 1039361, 1172230, 1299842],
+             [-15026, 470434, 715393, 913555, 1091787, 1223183, 1349648])
+    for channel, source in ((0, 3), (2, 2)):
+        for j, value in enumerate(times[channel // 2]):
+            e = F(value, 10**6)
+            for receiver, off in enumerate((0, clock)):
+                center = F(int(peaks[channel + receiver][j] - peaks[2][0]), FS) + off
+                low, high = center - F(6, FS), center + F(6, FS)
+                assert e < low
+                assert residual(receiver, source, low, e) < 0
+                assert residual(receiver, source, high, e) > 0
+    print('Moving direct witness, tolerance in ticks', 6)
+    print('Emission lags in microseconds', [b-a for a, b in zip(*times)])
+
+
 def motion_terms(reference, target, local_early, error_ms, speed, vmax, ppm):
     """Geometric bounds from an ordered triple of common emissions.
 
@@ -213,6 +337,8 @@ def main():
     geometry(delays)
     ad, bd, al, bl = peaks
     two_receivers(ad, bd, al, bl)
+    trajectory(peaks)
+    scattering(peaks)
     assert curvature(ad, ad + 3140, 0)[0] == 0
     for label, x, y in (('A worksheet', *marks), ('A peaks', ad, al), ('B peaks', bd, bl)):
         for c, v, ppm in ((1450, 15, 100), (1400, 15, 1000), (1450, 5, 100)):
