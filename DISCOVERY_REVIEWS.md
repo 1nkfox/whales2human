@@ -1923,3 +1923,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#28](https://github.com/DenisSergeevitch/whales2human/pull/28). It qualifies the [fourth-click finding](discoveries/fourth-click.md) with a [test on Caribbean recordings outside the published W04 launch comparison](discoveries/fourth-click-new-encounters.md): 7 of 19 matched cases on nine dates against 0.33 expected, with 10 of the 19 carrying the unit label `UNK`, so the number of independent groups is unknown and a coda-boundary convention is not excluded. It adds no new finding. The other three [launch findings](LOG.md#launch) are unchanged.*
 
+
+*Reviewed 2026-12-22 in [#1344](https://github.com/DenisSergeevitch/whales2human/pull/1344). No discovery changed. [T02 · Entrance timing](theories/failed/entry-half.md) lost to rotation on reused dates and does not identify a listener. Progress unchanged.*
