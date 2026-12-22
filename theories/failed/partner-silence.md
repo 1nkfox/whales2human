@@ -1,6 +1,6 @@
 # When one whale stops clicking, does the other soon stop too?
 
-PR number pending · owner unassigned, prepared with Claude Code (Claude Opus 5.6) ·
+PR number pending · @solucas1, prepared with Claude Code (Claude Opus 5.6) ·
 [Plan](../../experiments/partner-silence-plan.md) · [Replay](../../experiments/README.md#partner-silence) · 2026-12-21
 
 **No, not beyond what the listener's own clock predicts.** A foraging sperm
