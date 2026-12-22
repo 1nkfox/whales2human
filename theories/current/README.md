@@ -7,6 +7,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T-1427 · Weber's law in call timing](weber.md) | Open. Errors of 7 to 9 ms in even calls are about the size of marking errors. For Dominica and one Pacific clan they are closer to fixed milliseconds than to a fixed percentage. |
+| [T-1514 · Two tags on one whale](two-tags-one-lag.md) | Two tags on one whale read lags of seconds where the truth is zero. Two whales, Norway only, and one of the two numbers is doubtful. Find such a pair with fast pressure. |
 | [T-1388 · The last gap of a call](last-gap.md) | Slow endings are loosely tied to the opening in two seas. Separately, in Dominica calls without a slow ending the last gap stays alike within one caller for seconds. Find slow endings with known callers. |
 | [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1401 · A shared hunting depth](shared-layer.md) | Pairs tagged on one day in warm water, several kilometres apart. Pairs taken as companions agree (+.36, p .015), apart it is not shown (+.10, p .30), and 7 pairs apart are too few to tell. For two companion pairs nothing shows they were near. |

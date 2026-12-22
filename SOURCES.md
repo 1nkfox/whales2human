@@ -1313,6 +1313,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @crimeacs · [#118](https://github.com/DenisSergeevitch/whales2human/pull/118) | [T-118 · Birth coda specificity](theories/failed/birth-coda-specificity.md) | Reuse [S01](#s01-dominica-dialogues) (7 development dates, `S01/sperm-whale-dialogues.csv`) and [S05](#s05-birth-encounter) (Haifa annotations, `S05/Haifa_annotations.csv`, with Aluma et al. Fig. 6 and Table S1 supplying the timing windows and [Maalouf et al. S237M](#s237m-newborn-contacts) also supporting the 11:45:45 birth landmark) to score 40 acoustic rules for delivery-window sensitivity, date-equal S01 false-positive rate, and modeled PPV. No new data bundled. |
 | 2026-12-22 | @Danikanik · [#1362](https://github.com/DenisSergeevitch/whales2human/pull/1362) | [Can the first click tell a companion to leave?](theories/current/first-click-cue.md) | Reuse the [S429C](#s429c-click-times-of-tagged-sperm-whales) tags and clocks of [T-1351](theories/current/hunt-together.md), here with sss and z for the first click of each hunt. Sonar exposure of 241a/b from [S164F](#s164f-double-deployments), Table 3.4. No click times or depths of single clicks printed or included. |
 | 2026-12-22 | @lemonleks · [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402) | [T-1402 The pause on one page](theories/current/pause-summary.md) | No new data. Quotes the pages of 18 tracks on [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) and [S62R](#s62r-remote-codas). |
+| 2026-12-22 | @yesetsissenov · [#1514](https://github.com/DenisSergeevitch/whales2human/pull/1514) | [T-1514 · Two tags on one whale](theories/current/two-tags-one-lag.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) `ind`, `datetime`, `depth_first` on 248a/b and 250a/b, wearers from [S164F](#s164f-double-deployments), [S429C](#s429c-click-times-of-tagged-sperm-whales) `sss`, `tag`, `z` (counts, clocks and medians only), [S06](#s06-depth-and-posture) `p`, `fs`, `pitch` and [S19A](#s19a-retagged-deployment) `Focal`, `REC`, `TsTo`, click counts and gaps. [S1514G](#s1514g-gulf-of-california-depths) only to look for more pairs. Clock drift of 248a/b from [#429](theories/failed/thirty-checks.md). |
 | 2026-12-22 | @lemonleks · [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408) | [T-1408 Joining on one page](theories/current/joining-summary.md) | No new data. Quotes the pages of 18 tracks on [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S62R](#s62r-remote-codas) and [S08](#s08-hawaiian-array). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -5705,6 +5706,13 @@ of F/V Ocean Prowler and F/V Cobra. [Published thesis](https://escholarship.org/
 intersects seven reported tag intervals manually transcribed from
 18 and 20 July 2007, checks sensors and distinguishes the chapter V
 array clocks. Copyright retained. No figures or sensor data included.
+
+## S1514G Gulf of California depths
+
+**Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios and Tomas M. Follett** (2019), [Data from: Sperm whale dive behavior characteristics derived from intermediate-duration archival tag data](https://doi.org/10.5441/001/1.rj857167),
+Movebank Data Repository, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Study: Irvine, Palacios, Urbán and Mate (2017), [Ecology and Evolution](https://doi.org/10.1002/ece3.3322).
+Depth once a second, accessory file (zip) SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`.
+[T-1514](theories/current/two-tags-one-lag.md) laid the 16 overlapping pairs of tags on each other to look for two tags on one whale and found none. No other use, no data included.
 
 ## S1230J Nemuro tag schedule
 
