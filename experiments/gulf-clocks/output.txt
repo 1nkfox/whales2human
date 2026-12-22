@@ -1,0 +1,7 @@
+$ gulf_clocks.py D --plan
+departures in the window: [75, 77, 21, 55]
+slid records: fitted minus mirrored 0.9 (95% below 13)
+  joins in 8% of cases. clock: found in 57%, departures within 120 s 39; clock right: found in 0%, departures within 120 s 42; follow: found in 5%, departures within 120 s 42
+  joins in 12% of cases. clock: found in 81%, departures within 120 s 44; clock right: found in 0%, departures within 120 s 49; follow: found in 5%, departures within 120 s 48
+  joins in 16% of cases. clock: found in 90%, departures within 120 s 48; clock right: found in 0%, departures within 120 s 56; follow: found in 6%, departures within 120 s 56
+  joins in 24% of cases. clock: found in 96%, departures within 120 s 59; clock right: found in 0%, departures within 120 s 71; follow: found in 5%, departures within 120 s 68
