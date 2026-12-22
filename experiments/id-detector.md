@@ -1,14 +1,22 @@
-# The search matched 93% of marked clicks but preserved only 68 of 592 interleavings
+# An untuned 8× noise search preserved only 68 of 592 annotated interleavings
 
 T-1477 · @alitsvin with Codex · [Plan 797d33a35](id-detector-plan.md) · [Code](id_detector.py)
 
-**The full-file rule failed.** With supplied timestamps, timing, level
+**The 8× noise, 6 ms rule failed.** With supplied timestamps, timing, level
 and shape (TLS) recovered 305 worksheet partitions. With detected
 timestamps, only 32 of 3,063 alerts matched exactly. Most losses arose
 before classification. Extra detections interrupted 399 annotated windows
 whose four clicks were all found. Another 125 windows missed at least
 one click. Even perfect classification of the remaining 68 would recover
 only 11.49%, below the 20% requirement.
+
+The [review follow-up](id-detector-settings.md) shows that the
+68-window count depends heavily on the detector. Sixteen of 26
+positive files preserved none and one file contributed 28. After
+review, a fixed 24× noise, 10 ms comparison preserved 306/592.
+TLS then matched 160/1,601 alerts, clearing the recall criterion
+but missing the 80% precision requirement by a wide margin. These
+settings were suggested using the same recordings.
 
 ## Same models, different source of timestamps
 

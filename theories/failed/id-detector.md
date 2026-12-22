@@ -4,7 +4,7 @@ T-1477 · [#1477](https://github.com/DenisSergeevitch/whales2human/pull/1477) ·
 
 Can a full-file detector preserve enough four-mark windows for two-track recovery?
 
-The search matched 5,409/5,820 marks but interrupted 399 of 592 positive windows. The shape model recovered 32/592 from 3,063 alerts. **Full-file recovery failed.** Check whether filtering extra detections preserves interleavings.
+The 8× noise search preserved 68/592 interleavings. A post hoc 24× search preserved 306 but matched just 160/1,601 alerts. **Both detector settings missed the precision target.** Check whether filtering extra detections preserves interleavings.
 
 Exploratory analysis of reused recordings. Related work [#579](https://github.com/DenisSergeevitch/whales2human/pull/579) · [#582](https://github.com/DenisSergeevitch/whales2human/pull/582) · [#1435](https://github.com/DenisSergeevitch/whales2human/pull/1435) · [#1470](https://github.com/DenisSergeevitch/whales2human/pull/1470) · [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472).
 
