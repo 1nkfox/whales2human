@@ -18812,3 +18812,26 @@ the two best distance and source line pairs.
 
 [T-875 method and results](../theories/failed/pacific-shift.md) · With NumPy run `python3 -I experiments/pacific_shift.py "$D/pacific_coda_data.csv" --details` on [S02 v2](../SOURCES.md#s02-pacific-codas). Expect 2,816 targets, 18.55% vs 18.69% at 10 ms.
 
+## Adjacency of the two longest gaps
+
+[T-880 plan](peak-runner-plan.md) · [Report](../theories/failed/peak-runner.md)
+· [S02](../SOURCES.md#s02-pacific-codas) · [S01](../SOURCES.md#s01-dominica-dialogues)
+
+Set P to the [Pacific V2 CSV](https://osf.io/download/9hwmj/?version=2),
+C to [DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
+and D to an existing private directory. Use Python 3.10+ with NumPy,
+tested on Python 3.14.6 with NumPy 2.5.5. Both scripts check hashes.
+
+```sh
+python3 -IB experiments/peak_runner.py "$P" "$C" --details "$D/peak.tsv"
+python3 -IB experiments/peak_runner_check.py "$P" "$C" "$D/peak.tsv"
+```
+
+The TSV must be new. Keep it outside the checkout. It identifies
+groups by source, tie policy and first CSV row, with counts,
+expected fraction and whether adjacency can vary. Expect observed
+minus expected +0.031925616 on 5,821 Pacific codas and −0.004448652
+on 5,924 Dominica codas. The second script verifies group totals,
+expectations and possible changes by explicit cycles. No manual
+assignments are required.
+

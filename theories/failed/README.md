@@ -366,5 +366,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-868 · Pacific five of six](pacific-edges.md) | First five won 48.71% vs 59.90% reversed over 187 dates. | Independently segment calls and match effort across locations. |
 | [T-872 · Extended alternation](alternation-runs.md) | Six-call alternation gained 2.68 points against five required. | Hold role order and run inventories fixed on localized recordings. |
 | [T-875 · Matched click shifts](pacific-shift.md) | 18.55% vs 18.69% on 187 dates. Difference −0.15 points, below +3. | Retire the three-point rule. Compare independent annotations of the same calls. |
+| [T-880 · Two longest gaps](peak-runner.md) | After fixing both position frequencies, Pacific adjacency exceeded expectation by 3.19 points, Dominica fell short by 0.44. | Keep the rank control. Test on independently assigned types. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

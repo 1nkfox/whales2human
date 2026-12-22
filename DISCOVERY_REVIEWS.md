@@ -1055,3 +1055,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#875](https://github.com/DenisSergeevitch/whales2human/pull/875). No discovery changed. [T-875](theories/failed/pacific-shift.md) uses simulated shifts of already scored marks. No listener evidence or progress change.*
 
+*Reviewed 2026-12-21 in [#880](https://github.com/DenisSergeevitch/whales2human/pull/880). No discovery changed. [The two longest gaps](theories/failed/peak-runner.md) did not show excess adjacency across both archives after preserving rank preferences.*
+
