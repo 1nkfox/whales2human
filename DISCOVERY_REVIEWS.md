@@ -2075,7 +2075,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1313](https://github.com/DenisSergeevitch/whales2human/pull/1313). No discovery changed; progress unchanged. [External gap-end calibration](theories/failed/burst-end-calibration.md) uses Kogia sima, not Physeter, and rejects an 80% timing-eligibility floor (214/383 retrospective pairs still future at earliest gap confirmation, 191/383 with 100 ms more latency). No validated listener or movement outcome, no claim of biological replication or contradiction of the source coordination study.*
 
-*Reviewed 2026-12-22 by @IvanMihienko in [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327). No discovery changed. The [count and wait test](theories/failed/wait-count.md) raised timing error across 13 reused dates. The separate 600 ms forecast had the opposite sign and depended on weighting. No verified listener response or progress change.*
+*Reviewed 2026-12-22 by @IvanMihienko in [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327). No discovery changed. The [count and wait test](theories/failed/wait-count.md) raised timing error across 13 reused dates. The separate 600 ms forecast had the opposite sign, including after [excluding disputed credits](theories/failed/wait-count.md#disputed-wearer-credits). Its error depended on weighting and lockout. No verified listener response or progress change.*
 
 
 

@@ -14,6 +14,23 @@ Exploratory: all 13 dates were used before. Unlike [#45](https://github.com/Deni
 (rhythm) and [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290)
 (final slowing), the cue here is absolute count at a given duration.
 
+## What does count add beyond earlier tests?
+
+[#866](omnibus-voices.md) forecast the chance of a wearer start in
+successive 250 ms bins. Adding the other voice's last **count and
+duration together** to its timing predictors gained −0.004 bits per
+wearer gap on the development dates. Here duration is already in both
+models: we isolate **count alone** and score the continuous wait among
+observed transitions, not a start probability. In the 600 ms check,
+we compare only the count and span available by that time.
+
+[#392](../current/extra-click.md) asked whether **exceeding the caller's
+previous count** predicted a change between a prompt and a later start
+by the presumed wearer. Its comparison included movement. We need no
+previous count from A, predict a gap rather than a switch across a
+two-second boundary and lack movement controls. The data overlap; this
+is a different question, not an independent replication of either result.
+
 ## What the recording can tell us
 
 Take A's annotated last click. If the very next marked start belongs to
@@ -70,6 +87,9 @@ next mark came in 0.104 s; count moved the forecast from 0.957 to 1.058 s.
 
 ## Choosing B before the next start
 
+**Descriptive only.** The original figures below include disputed credits.
+See the [screened replay](#disputed-wearer-credits) before interpreting them.
+
 At 600 ms after a non-1 role started, forecast the next role-1 start in
 the next 10 s even if other roles intervene. Use one tag per day. Count
 only marks already made. Both forecasts know the span so far, time since
@@ -119,6 +139,52 @@ lockout, 71 distinct targets remained (35 misses): date error fell 15.37%
 (3.987934 → 3.374948), still down 12.77% on the five dates with more than
 two cases, but row error rose 2.58%. All slopes were still negative.
 
+## Disputed wearer credits
+
+**Post-score sensitivity requested by [@DenisSergeevitch in review](https://github.com/DenisSergeevitch/whales2human/pull/1327#pullrequestreview-6460521095).**
+The reviewer’s estimates were known before this replay. Following the
+[amendment](../../experiments/wait-count-plan.md#review-amendment-disputed-credits),
+compare every S01 role-1 series of at least three clicks across different
+tags on the same date. For equal counts and all corresponding gaps within
+2 ms inclusive, drop **both** credits, including every one-to-many match.
+We found 109 different rows, 56 on the chosen recorders. These are rows,
+not 109 pairs. Both implementations found the same excluded line numbers.
+
+| Date | Chosen tag: disputed / eligible | Other tag: disputed / eligible |
+| --- | ---: | ---: |
+| 2014-04-29 | 119a: 37/59 | 119b: 37/54 |
+| 2015-03-31 | 090a: 8/142 | 090b: 8/40 |
+| 2015-04-01 | 091b: 11/54 | 091a: 8/56 |
+
+Keep the original recorder choices. Rebuild all history, competing
+starts and outcomes after the exclusions, then refit by date. The 10 s
+lockout starts at every accepted issue, even without later follow-up.
+This accounts for the [draft review](https://github.com/DenisSergeevitch/whales2human/pull/1327#pullrequestreview-6460337982)
+counts of 92 issues and 71 scores, including 38 scores on March 2.
+
+| 600 ms variant | Issued / scored | Distinct B targets | Misses | Date MSE, history → count | Row MSE change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 148 / 109 | 98 | 69 | 3.662693 → 3.254246 | +26.04% |
+| Original, 10 s lockout | 92 / 71 | 71 | 35 | 3.987934 → 3.374948 | +2.58% |
+| Screened | 149 / 110 | 98 | 70 | 3.690515 → 3.285087 | +29.23% |
+| Screened, 10 s lockout | 93 / 72 | 72 | 30 | 4.034250 → 3.357215 | −2.28% |
+
+Why an extra score after **removing** rows? On April 1, S01 line 2836
+now qualifies and points to 2839. For line 2841 the target moves from
+2842 to 2844. Both changes occur with or without the lockout; no issue
+was lost. Deletion can make a later start the next *retained* one. It
+cannot establish silence in between.
+
+Without lockout, the screened date error fell **10.99%** but rose 7.38%
+on the seven dates with more than two scores, holding predictions fixed.
+With lockout both weighting schemes favored count. In both screened fits,
+all 11 slopes still pointed to **shorter**, not longer, waits. This does
+not rescue the prediction. Matching uses completed calls, not information
+available at 600 ms. Similar rhythms can coincide by chance, the filter
+cannot assign either animal and one- and two-click marks are not screened.
+The original 1,281-transition benchmark concerns anonymous roles, not
+wearer identity, and is unchanged.
+
 ## Limits and next test
 
 The Dominica Sperm Whale Project collected and originally annotated the
@@ -131,7 +197,7 @@ No cross-tag clock alignment or claim about attachment. The second
 implementation verified both main comparisons on the same recordings.
 
 Times are stored `TsTo` seconds plus successive gaps on one recorder,
-not emission times. The 600 ms checks found 28 intervening starts, eight
+not emission times. The original 600 ms checks found 28 intervening starts, eight
 B entries before A's annotated end and no competing mark within 2 ms of
 a prefix click in the same excerpt. That does not resolve missed clicks,
 echoes, travel time, clock or filtering error. A positive recorder gap

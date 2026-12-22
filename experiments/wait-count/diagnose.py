@@ -53,7 +53,7 @@ if __name__ == '__main__':
     sections, _ = load(Path(sys.argv[1]), Path(sys.argv[2]))
     with open(sys.argv[3], newline='', encoding='utf-8') as f:
         decisions = list(csv.DictReader(f))
-    for kind in ('clean', 'fixed', 'lock'):
+    for kind in ('clean', 'fixed', 'lock', 'screen', 'screen_lock'):
         sample = [r for r in decisions if r['mode'] == kind]
         audit(kind, sample)
         if kind == 'fixed':

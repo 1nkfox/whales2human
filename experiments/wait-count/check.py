@@ -29,6 +29,26 @@ def csv_rows(path, digest):
         return list(csv.DictReader(f))
 
 
+MODES = ('clean', 'fixed', 'lock', 'screen', 'screen_lock')
+
+
+def cross_credits(data, date):
+    # Compare raw gap columns directly, not the reconstructed click times.
+    candidates = defaultdict(list)
+    for i, row in enumerate(data, 2):
+        n, tag = int(row['nClicks']), row['REC'][:6]
+        if int(row['Whale']) == 1 and n >= 3:
+            gaps = [ticks(row[f'ICI{k}']) for k in range(1, n)]
+            candidates[date[tag], n].append((i, tag, gaps))
+    rejected = set()
+    for rows in candidates.values():
+        ids, tags, gaps = map(np.asarray, zip(*rows))
+        for i, tag, x in rows:
+            if np.any((tags != tag) & (np.abs(gaps-x).max(axis=1) <= 2_000_000)):
+                rejected.add(i)
+    return rejected
+
+
 def rebuild(s01, s19):
     date = {}
     for r in csv_rows(s19, '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'):
@@ -48,6 +68,9 @@ def rebuild(s01, s19):
             if gap <= 0:
                 raise ValueError('bad interval')
             marks[i].append(marks[i][-1] + gap)
+    rejected = cross_credits(data, date)
+    issued = defaultdict(int)
+    print('independent disputed lines', len(rejected))
     t = {i: p[0] for i, p in marks.items()}
     for rec, ids in sections.items():
         day = date[rec[:6]]
@@ -71,39 +94,52 @@ def rebuild(s01, s19):
             yield 'clean', day, i, j, len(marks[i]), log(wait), x
         if rec[2:6] not in PRIMARY:
             continue
-        bs = [i for i in ordered if role[i] == 1]
-        bt = [t[i] for i in bs]
-        bc = sorted(p for i in bs for p in marks[i])
-        for i in ordered:
-            now = t[i] + 600_000_000
-            n = bisect_right(marks[i], now)
-            if role[i] == 1 or n < 3 or sum(t[i] <= s <= now for s in times) != 1:
-                continue
-            k = bisect_right(bt, now)
-            if not k or k == len(bs) or bt[k] - now > 10 * SECOND:
-                continue
-            if not 1_500_000_000 <= t[i] - bt[k-1] <= 10 * SECOND:
-                continue
-            if any(t[i] - 500_000_000 <= s <= now for s in bc):
-                continue
-            dt = bt[k-1] - bt[k-2] if k >= 2 else 0
-            x = [log((marks[i][n-1]-t[i])/SECOND), log((now-bt[k-1])/SECOND),
-                 log(dt/SECOND) if dt else nan, log(bisect_right(marks[bs[k-1]], now)),
-                 sum(t[i]-10*SECOND <= s < t[i] for s in times)]
-            yield 'fixed', day, i, bs[k], n, log((bt[k]-now)/SECOND), x
+        for mode, locked, skip in [('fixed', 'lock', set()), ('screen', 'screen_lock', rejected)]:
+            use = [i for i in ordered if i not in skip]
+            times = [t[i] for i in use]
+            bs = [i for i in use if role[i] == 1]
+            bt = [t[i] for i in bs]
+            bc = sorted(p for i in bs for p in marks[i])
+            next_free = None
+            for i in use:
+                now = t[i] + 600_000_000
+                n = bisect_right(marks[i], now)
+                if role[i] == 1 or n < 3 or sum(t[i] <= s <= now for s in times) != 1:
+                    continue
+                k = bisect_right(bt, now)
+                if not k or not 1_500_000_000 <= t[i] - bt[k-1] <= 10 * SECOND:
+                    continue
+                if any(t[i] - 500_000_000 <= s <= now for s in bc):
+                    continue
+                issued[mode] += 1
+                keep = next_free is None or t[i] >= next_free
+                if keep:
+                    issued[locked] += 1
+                    next_free = t[i] + 10 * SECOND
+                if k == len(bs) or bt[k] - now > 10 * SECOND:
+                    continue
+                dt = bt[k-1] - bt[k-2] if k >= 2 else 0
+                x = [log((marks[i][n-1]-t[i])/SECOND), log((now-bt[k-1])/SECOND),
+                     log(dt/SECOND) if dt else nan, log(bisect_right(marks[bs[k-1]], now)),
+                     sum(t[i]-10*SECOND <= s < t[i] for s in times)]
+                values = day, i, bs[k], n, log((bt[k]-now)/SECOND), x
+                yield (mode, *values)
+                if keep:
+                    yield (locked, *values)
+    print('independent issues', dict(issued))
 
 
 def verify(source, path):
     expected = {}
     with path.open(encoding='utf-8', newline='') as f:
         for row in csv.DictReader(f):
-            if row['mode'] not in ('clean', 'fixed'):
+            if row['mode'] not in MODES:
                 continue
             key = row['mode'], row['date'], int(row['a']), int(row['b'])
             if key in expected:
                 raise ValueError(f'duplicate: {key}')
             expected[key] = [float(row[k]) for k in ('count', 'y', 'm0', 'm1')]
-    for mode in ('clean', 'fixed'):
+    for mode in MODES:
         rows = [r for r in source if r[0] == mode]
         days = np.array([r[1] for r in rows])
         X = np.array([[1., *r[-1], r[4]] for r in rows])

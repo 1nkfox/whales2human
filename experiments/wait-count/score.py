@@ -138,7 +138,23 @@ def prefix(a, group):
                          sum(t - 10 <= c.start < t for c in group))
 
 
-def challenge(group, audit, coverage):
+def disputed(groups):
+    """Flag both sides, including all one-to-many matches, before view selection."""
+    seen, bad = defaultdict(list), set()
+    for group in groups:
+        for c in group:
+            if c.role != 1 or len(c.clicks) < 3:
+                continue
+            gaps = tuple(y-x for x, y in zip(c.clicks, c.clicks[1:]))
+            peers = seen[c.day, len(gaps)]
+            for tag, line, other in peers:
+                if tag != c.rec[:6] and all(abs(x-y) <= D('.002') for x, y in zip(gaps, other)):
+                    bad.update((line, c.line))
+            peers.append((c.rec[:6], c.line, gaps))
+    return bad
+
+
+def challenge(group, audit, coverage, issued):
     blocked = None
     for a in group:
         if a.role == 1:
@@ -159,10 +175,35 @@ def challenge(group, audit, coverage):
             blocked = issue + 10
         count, x = result
         b = next((c for c in group if c.role == 1 and issue < c.start <= issue + 10), None)
+        issued[a.line] = (a.day, b.line if b else None, keep)
         coverage[count, bool(b)] += 1
         audit['scored' if b else 'unscored'] += 1
         if b:
             yield Row(a, b, count, log(b.start - issue), x), keep
+
+
+def challenge_set(sections, first, excluded, name):
+    issued, coverage, flow = {}, Counter(), defaultdict(Counter)
+    rows, locked = [], []
+    for rec, raw in sorted(sections.items()):
+        if rec[:6] not in first:
+            continue
+        group = [c for c in raw if c.line not in excluded]
+        for row, keep in challenge(group, flow[raw[0].day], coverage, issued):
+            rows.append(row)
+            if keep:
+                locked.append(row)
+    print(name, 'count: scored, missing',
+          {k: (coverage[k, True], coverage[k, False]) for k in sorted({k for k, _ in coverage})})
+    for day in sorted(flow):
+        print(name, day, dict(flow[day]))
+    for lock in (False, True):
+        selected = [(d, b) for d, b, kept in issued.values() if kept or not lock]
+        print(name, 'lockout' if lock else 'all', 'issued/scored', len(selected),
+              sum(b is not None for d, b in selected),
+              [(day, sum(d == day for d, b in selected),
+                sum(d == day and b is not None for d, b in selected)) for day in sorted(flow)])
+    return rows, locked, issued
 
 
 def controls(rows, z, rotate):
@@ -246,21 +287,33 @@ def evaluate(mode, rows, writer, detailed=False, later=False):
 
 def main(s01, s19, output):
     sections, first = load(s01, s19)
-    clean, all_rows, strict, fixed, lock = [], [], [], [], []
-    audit, gated, coverage = Counter(), Counter(), Counter()
+    clean, all_rows, strict = [], [], []
+    audit = Counter()
     for rec, group in sorted(sections.items()):
         pool = pairs(group, audit, False)
         clean.extend(conditional(group, pool))
         strict.extend(conditional(group, pool, strict=True))
         all_rows.extend(conditional(group, pairs(group, Counter(), True)))
-        if rec[:6] in first:
-            for row, keep in challenge(group, gated, coverage):
-                fixed.append(row)
-                if keep:
-                    lock.append(row)
     print('conditional exclusions', audit)
-    print('fixed flow', gated, 'count: scored, missing',
-          {k: (coverage[k, True], coverage[k, False]) for k in sorted({k for k, _ in coverage})})
+    bad = disputed(sections.values())
+    candidates = [c for group in sections.values() for c in group
+                  if c.role == 1 and len(c.clicks) >= 3]
+    tags = Counter(c.rec[:6] for c in candidates)
+    flagged = Counter(c.rec[:6] for c in candidates if c.line in bad)
+    print('disputed', len(bad), 'first views', sum(flagged[t] for t in first),
+          {t: (flagged[t], tags[t]) for t in sorted(flagged)})
+    fixed, lock, old = challenge_set(sections, first, set(), 'fixed')
+    screen, screen_lock, new = challenge_set(sections, first, bad, 'screen')
+    for only_locked in (False, True):
+        before = {i: b for i, (_, b, k) in old.items() if not only_locked or k}
+        after = {i: b for i, (_, b, k) in new.items() if not only_locked or k}
+        shared = before.keys() & after.keys()
+        print('lockout' if only_locked else 'all', 'issues lost/gained',
+              len(before.keys()-after.keys()), len(after.keys()-before.keys()),
+              'target lost/gained/changed among shared',
+              sum(before[i] is not None and after[i] is None for i in shared),
+              sum(before[i] is None and after[i] is not None for i in shared),
+              sum(bool(before[i] and after[i] and before[i] != after[i]) for i in shared))
     if output.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError('write decisions outside the checkout')
     with output.open('x', newline='', encoding='utf-8') as f:
@@ -269,10 +322,11 @@ def main(s01, s19, output):
         for mode, rows in [('clean', clean), ('overlap', all_rows), ('strict', strict),
                            ('single', [r for r in clean if r.a.rec[:6] in first]),
                            ('logcount', clean), ('opening', clean), ('later', clean),
-                           ('fixed', fixed), ('lock', lock)]:
+                           ('fixed', fixed), ('lock', lock),
+                           ('screen', screen), ('screen_lock', screen_lock)]:
             print(mode, 'unique targets', len({r.b.line for r in rows}), 'RECs',
                   len({r.a.rec for r in rows}), 'missing X', np.isnan([r.x for r in rows]).sum(axis=0))
-            evaluate(mode, rows, writer, mode in ('clean', 'fixed'), mode == 'later')
+            evaluate(mode, rows, writer, mode in ('clean', 'fixed', 'screen'), mode == 'later')
 
 
 if __name__ == '__main__':

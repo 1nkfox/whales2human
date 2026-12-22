@@ -215,4 +215,9 @@ as **descriptive only**, without choosing a minimum date size now.
   available in real time and cannot certify a wearer.
 - The 1,281-transition benchmark refers to anonymous labels, not to
   tag wearers. Do not change that question or promote a challenge result.
-  No observations or settings are reserved for confirmation.
+
+Disclosure: after committing this amendment, before running the new code,
+we read the [follow-up review](https://github.com/DenisSergeevitch/whales2human/pull/1327#pullrequestreview-6460521095)
+reporting the screened totals and scores. This is a reproduction on known
+outcomes, not a blind test. No observations or settings are reserved for
+confirmation.
