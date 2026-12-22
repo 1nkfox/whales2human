@@ -56,3 +56,13 @@ Limits known now: two readers of one model family can share a blind spot, which 
 - **Texts.** 41 of the 56 papers were available in full and 14 as an abstract. One (Schulz et al. 2008, rank 33) had no text I could get, so that statement is not checked. I did not work around sites that refuse automated downloads, which leaves some open papers as abstracts only.
 - **Which altered statements count.** "Readable" was vague. All 16 go to the readers. The control uses the first 12, in the order of [plants.csv](plants.csv), whose true version the readers could check. An altered statement that comes back as *not checked* counts as missed.
 - **What readers see.** An altered statement replaces the true one inside its block, so the block does not give it away. Links are removed. Eight readers work in four pairs on 16 to 21 statements each.
+
+## Amendment after the first reading, 22 December 2026
+
+**The first reading was not blind enough, so it does not decide the predictions.** The agent software shows every new agent the git status of the checkout. All eight readers therefore saw the branch name and the titles of my last two commits, "Plan a check of what our pages say about cited papers" and "Settle which altered statements count before the reading starts". They could not see which statements were altered, and their command histories show that none opened this plan, the list or the key. But they could know that some statements had been altered on purpose, and a reader who hunts for those may pass the rest too easily. I found this after joining the grades with the key, so I know the result of the first reading: 54 statements supported by both readers, 1 minor by both, 1 split, 7 not checked, and every altered statement with a checkable original caught.
+
+**Second reading.** Eight fresh readers get the same statements in a new order with new numbers, the same texts and the same rules. The checkout is on `main` when they start, so the git status says nothing about this work. P1, P2 and the control are decided by the second reading with unchanged thresholds. Both readings are reported.
+
+**A harder control.** Most of the 16 altered statements contradict their paper outright. I add [eight that change one detail](plants-small.csv), a number or a count. They do not enter the 10 of 12 rule. I report how many each reader catches and make no claim about small errors if fewer than six of eight are caught by both readers.
+
+**Loose wording.** In the first reading some grades of *supported* came with a remark such as "a loose paraphrase". I will also report a strict count in which every statement with such a remark from either reader counts as a minor error. That count was thought of after seeing the first reading.
