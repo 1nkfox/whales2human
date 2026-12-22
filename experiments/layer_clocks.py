@@ -30,7 +30,7 @@ class Series:
     history: dict
 
 
-def load(path):
+def load(path, extra=()):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SOURCE:
         raise ValueError("Expected the S160W supplement at 0a36e4c")
     with warnings.catch_warnings():
@@ -41,7 +41,7 @@ def load(path):
     if mask.dtype != bool or mask.shape != (len(m),) or not m.index.is_unique:
         raise ValueError("Check baseline flags or R row names")
     tracks = {}
-    for tag in itertools.chain.from_iterable(PAIRS.values()):
+    for tag in itertools.chain(*PAIRS.values(), extra):
         indices = np.flatnonzero(m.ind == "sw19_" + tag)
         subset = m.iloc[indices]
         times, z, strokes, marks = subset[
