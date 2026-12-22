@@ -1,6 +1,6 @@
 # Could two callers produce the same four arrival trains?
 
-Post hoc follow-up to the [seven-click comparison](seven-repetition-plan.md) on [S04](../SOURCES.md#s04-may-recordings). @ZabelinK with OpenAI Codex. The peak offsets, a static construction and a motion bound were known before writing this report. These calculations are explanatory checks on one selected event. They do not update the earlier decision rule.
+Post hoc follow-up to the [seven-click comparison](seven-repetition-plan.md) on [S04](../SOURCES.md#s04-may-recordings). @ZabelinK with OpenAI Codex. The peak offsets, a static construction and a motion bound were known before writing this report. These calculations are explanatory checks on one selected event. They do not update the earlier decision rule. The last check asks what a pair of direct arrivals would require if the late peaks really do match across recorders.
 
 [The earlier timing review](arrival-review.md) showed that an entire annotated train could line up with a delayed sound. It left open closely coordinated production. The [voice check](w03-voices-plan.md) also allows two whales of similar size to have similar spacing between the pulses inside a click. A repeated gap pattern or even equal pulse spacing cannot resolve source count here.
 
@@ -50,7 +50,7 @@ The same construction works for the example with unequal rates, using the physic
 
 ## How much motion would a fixed surface need?
 
-Assume the same emitted feature on direct and reflected paths, a fixed plane, straight rays, constant sound speed c ≥ 1,450 m/s and continuous endpoint trajectories with speed ≤15 m/s and bounded acceleration. Allow one constant clock rate per tag within 100 parts per million. The table gives necessary lower bounds on the **larger** peak acceleration of the emitting point and the receiving hydrophone, in m/s². Values are rounded. Each row uses only one recorder. Unknown clock origins cancel.
+Assume the same emitted feature on direct and reflected paths, a fixed plane, straight rays, constant sound speed c ≥ 1,450 m/s and continuous endpoint trajectories with speed ≤15 m/s and bounded acceleration. Allow one constant clock rate per tag within 100 parts per million. The table gives necessary lower bounds on the **larger** peak acceleration of the emitting point and the receiving hydrophone, in m/s². Values are rounded. Each column in this first table uses only one recorder. Unknown clock origins cancel.
 
 | Per-center tolerance | A worksheet | A peaks | B peaks |
 | --- | ---: | ---: | ---: |
@@ -78,6 +78,42 @@ Combining the two gives
     (c − v)g ≤ T + a [ r(P + R) + P + S ].
 
 For timing errors bounded by δ in local seconds, use the measured weight plus or minus 2δ divided by the measured direct span. To see the extreme weights, vary the middle direct time one way and both outer times the other way. Maximize w on that interval. Lower-bound g using the smaller weight and subtract another 2δ for the three late times. Bound each elapsed span above by adding 2δ and each outer delay below by subtracting 2δ. Divide positive lower bounds by the maximum clock rate and upper bounds by the minimum rate, both relative to nominal. Substitute the sound speed floor everywhere. Larger c increases the left side while decreasing r and the upper bound on T. Take the largest positive acceleration floor across all 35 triples per view. This is a necessary condition only.
+
+### Can the two late trains come from the same feature?
+
+If AL and BL are reflections of the same seven emissions, use **BL as x and AL as y**, then exchange them. The mirrored source has the speed and acceleration bounds of the real source. The interpolation argument for x used only a straight path and bounded motion. It works unchanged for this mirrored source and the first receiver. For y use the same mirrored source and the second receiver. Bound h using the L minus D delay **on the y recorder**. The weight uses one clock, g uses the other and each delay is local. No clock origins have to agree. Exchanging recorders changes the weights and can reverse the sign of the curvature.
+
+The next table uses both sets of centered peaks. The acceleration columns bound the largest acceleration among source and both receivers under the reflection assumptions above. The final column tests a **different** model of direct arrivals, derived below. A dash means no strictly positive bound was obtained.
+
+| Per-center tolerance | BL to AL, m/s² | AL to BL, m/s² | Largest L minus D emission lag, lower bound in ms at a ≤ 5 m/s² |
+| --- | ---: | ---: | ---: |
+| Exact | 19.34 | 10.62 | 43.00 |
+| One sample | 18.02 | 9.64 | 42.26 |
+| 0.05 ms | 15.38 | 7.67 | 40.36 |
+| 0.10 ms | 11.42 | 4.71 | 35.50 |
+| 0.15 ms | 7.47 | 1.76 | 23.57 |
+| 0.25 ms | 1.39 | — | — |
+| 0.30 ms | — | — | — |
+| 0.50 ms | — | — | — |
+
+### If both late peaks are direct arrivals, must the emissions be staggered?
+
+Assume one moving L emitter and two moving receivers. For each rank, AL and BL must mark the **same emitted feature** reaching both receivers along direct straight paths. Keep the constant sound speed, clock, speed and error assumptions above. Cap the accelerations of these three points by a. Pair each L arrival on the target recorder with its D mark at the same rank, with nonnegative D travel time and the same timing tolerance. D and L emission times may differ by any signed amount at each rank. In particular we cannot assume a lower bound h from the measured delay.
+
+Let m be the weighted mean of the two outer target ranges and b the norm of the weighted mean of their displacement vectors. Put C = r(P + R) + P + S. The derivation before substituting T gives
+
+    (c − v)g ≤ m − b + a C,     m² − b² ≤ Q.
+
+Use the same conservative lower bound on g and upper bounds on C and Q as before. Let K = (c_min − v) g_lower − a C_upper. If K > 0 then b ≤ m − K and m ≥ K. Hence
+
+    2mK − K² ≤ m² − b² ≤ Q_upper,
+    m ≤ U = (Q_upper + K²) / (2K).
+
+At least one outer L range on the target recorder is at most U. At that rank the signed L minus D **emission** lag equals the local arrival delay minus L travel time plus D travel time. It is at least the smaller outer local delay after timing and rate allowances, minus U / c_min. Take the largest positive bound over all triples and both directions. This bounds the maximum lag across ranks. It provides no lower bound for every rank.
+
+At 0.10 ms tolerance, x = BL and y = AL, ranks 3–4–5 give U ≈ 24.093 m at a ≤ 5 m/s². At rank 3 **or** 5 the L emission must then lag D by at least 35.49 ms. With a ≤ 10 m/s² the figure falls to 16.88 ms, and at 15 m/s² the test gives no positive bound. At 5 m/s² and 0.10 ms, lowering the sound speed floor to 1,400 m/s and widening the clock tolerance to 1,000 parts per million still gives 33.81 ms. At 0.25 ms the original 5 m/s² test already loses its positive bound. The simultaneous static examples above use still wider tolerances.
+
+These are necessary conditions. No fit at tight tolerance has been established. Peak selection alone cannot guarantee either the required accuracy or a shared emitted feature, especially on BL. Even a guaranteed positive emission lag could belong to a motif prepared well before either train. It would establish neither a reaction nor the identity of a listener.
 
 ## Replay
 

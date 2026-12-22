@@ -114,36 +114,87 @@ def geometry(delays):
         print('Stagger ms, alternative source separation m', delay * 1000, norm(other - direct))
 
 
-def curvature(direct, late, error_ms, speed=1450., vmax=15., ppm=100):
-    """Necessary lower bound on the larger endpoint acceleration."""
-    x = (direct - direct[0]) / FS
-    y = (late - direct[0]) / FS
-    error = error_ms / 1000
-    rho = ppm / 1e6
-    ratio = (speed + vmax) / (speed - vmax)
+def motion_terms(reference, target, local_early, error_ms, speed, vmax, ppm):
+    """Geometric bounds from an ordered triple of common emissions.
 
-    def triple(i, j, k):
-        dx, dy = x[k] - x[i], y[k] - y[i]
-        t = (x[j] - x[i]) / dx
-        slack = 2 * error / dx
-        assert 0 < t - slack <= t + slack < 1 and dy > 2 * error
-        middle = min(max(.5, t - slack), t + slack)
-        w = middle * (1 - middle)
-        gap = (y[i] - y[j] + t * dy - 2 * error - slack * dy) / (1 + rho)
-        if gap <= 0:
-            return 0.
-        h = speed * (min(y[i] - x[i], y[k] - x[k]) - 2 * error) / (1 + rho)
-        assert h > 0
-        X = (dx + 2 * error) / (1 - rho)
-        Y = (dy + 2 * error) / (1 - rho)
-        E = X * ratio
-        q = w * vmax**2 * (E + Y)**2
+    reference and target may use different recorders. local_early must use
+    the target recorder. That channel supplies the measured local delay,
+    never a difference of timestamps across two unaligned files.
+    """
+    assert 0 < vmax < speed and 0 <= ppm < 1e6 and error_ms >= 0
+    e = error_ms / 1000
+    slow, fast = 1 - ppm / 1e6, 1 + ppm / 1e6
+    r = (speed + vmax) / (speed - vmax)
+    for i, j, k in combinations(range(len(reference)), 3):
+        dx = (reference[k] - reference[i]) / FS
+        dy = (target[k] - target[i]) / FS
+        assert dx > 2 * e and dy > 2 * e
+        t = (reference[j] - reference[i]) / (FS * dx)
+        left, right = t - 2 * e / dx, t + 2 * e / dx
+        assert 0 < left <= right < 1
+        g = ((target[i] - target[j]) / FS + left * dy - 2 * e) / fast
+        if g <= 0:
+            continue
+        delay = (min((target[q] - local_early[q]) / FS for q in (i, k)) - 2 * e) / fast
+        assert delay > 0
+        mid = min(max(.5, left), right)
+        w = mid * (1 - mid)
+        x, y = (dx + 2 * e) / slow, (dy + 2 * e) / slow
+        span = r * x
+        q = w * (vmax * (span + y))**2
+        scale = .5 * w * (r * (span**2 + x**2) + span**2 + y**2)
+        yield (i + 1, j + 1, k + 1), (speed - vmax) * g, q, scale, delay
+
+
+def curvature(reference, target, error_ms, speed=1450., vmax=15., ppm=100, local_early=None):
+    """Lower bound on the largest acceleration under common D and L emissions."""
+    local = reference if local_early is None else local_early
+    best = (0., ())
+    for triple, required, q, scale, delay in motion_terms(
+            reference, target, local, error_ms, speed, vmax, ppm):
+        h = speed * delay
         bending = q / (h + sqrt(max(0., h*h - q)))
-        scale = .5 * w * (ratio * (E**2 + X**2) + E**2 + Y**2)
-        return max(0., ((speed - vmax) * gap - bending) / scale)
+        best = max(best, ((required - bending) / scale, triple))
+    return best
 
-    return max((triple(*ijk), tuple(i + 1 for i in ijk))
-               for ijk in combinations(range(len(x)), 3))
+
+def stagger(other_late, late, early, error_ms, accel, speed=1450., vmax=15., ppm=100):
+    """Positive lower bound, if any, on the largest same-rank L minus D lag."""
+    assert accel >= 0
+    best = None
+    for triple, required, q, scale, delay in motion_terms(
+            other_late, late, early, error_ms, speed, vmax, ppm):
+        need = required - accel * scale
+        if need <= 0:
+            continue
+        # The mean outer path m obeys m^2 - (m - need)^2 <= q.
+        limit = (q + need**2) / (2 * need)
+        lag = delay - limit / speed
+        if lag > 0 and (best is None or lag > best[0]):
+            best = (lag, triple, limit)
+    return best
+
+
+def two_receivers(ad, bd, al, bl):
+    # The speed cap and clock tolerance apply to both recorders.
+    for ref, target, own, name in ((al, bl, bd, 'AL to BL'), (bl, al, ad, 'BL to AL')):
+        for c, v, ppm in ((1450, 15, 100), (1400, 15, 1000), (1450, 5, 100)):
+            print(name, 'sound speed floor, endpoint speed cap, rate ppm', c, v, ppm)
+            for ms in (0, 1/60, .05, .1, .15, .25, .3, .5):
+                bound, indices = curvature(ref, target, ms, c, v, ppm, own)
+                print('error ms, acceleration floor m/s^2, ranks', round(ms, 6),
+                      round(bound, 5), indices if bound > 0 else None)
+                for a in (5, 10, 15):
+                    result = stagger(ref, target, own, ms, a, c, v, ppm)
+                    print('acceleration cap, positive lag ms, ranks, range ceiling m', a,
+                          None if result is None else
+                          (round(float(1000 * result[0]), 5), result[1], round(float(result[2]), 5)))
+    # Different constant file origins leave both calculations unchanged.
+    assert curvature(bl, al, .1, local_early=ad) == curvature(
+        bl + FS, al - FS, .1, local_early=ad - FS)
+    assert stagger(bl, al, ad, .1, 5) == stagger(bl + FS, al - FS, ad - FS, .1, 5)
+    assert stagger(bl, al, ad, .3, 5) is None
+    assert stagger(al, bl, bd, .3, 5) is None
 
 
 def main():
@@ -161,6 +212,7 @@ def main():
     print('Geometry with A at 59,997 Hz and B at 60,000 Hz')
     geometry(delays)
     ad, bd, al, bl = peaks
+    two_receivers(ad, bd, al, bl)
     assert curvature(ad, ad + 3140, 0)[0] == 0
     for label, x, y in (('A worksheet', *marks), ('A peaks', ad, al), ('B peaks', bd, bl)):
         for c, v, ppm in ((1450, 15, 100), (1400, 15, 1000), (1450, 5, 100)):
