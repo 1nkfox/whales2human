@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · [#1732](https://github.com/DenisSergeevitch/whales2human/pull/1732) · @SeiOkami. No discovery changed. [Next-minute depth availability](theories/failed/buzz-target-coverage.md) differed only on one matched pair and eight of 1,760 target rows were unavailable. This coverage audit on spent deployments does not establish a listener response.
