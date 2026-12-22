@@ -90,7 +90,7 @@ exclude them from the outside-cue comparison.
 
 ## What survives on one recorder?
 
-We screened every first-sheet row in all 30 May recordings and all 33
+We screened 847 first-sheet rows across 30 May recordings and 1,184 across 33
 [remote recordings](../../SOURCES.md#s62r-remote-codas) from Project
 CETI, DSWP and the Haifa annotation team. The 89 marks on overlapping
 May views b19, b21 and b26 stay out of these totals. The comparison uses
