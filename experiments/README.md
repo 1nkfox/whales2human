@@ -37788,3 +37788,17 @@ python3 -I experiments/pace_bracket_check.py "$D/retagged.csv" --unique
 
 Run in order for checksum verification. Views give annotated start ranges in microseconds. Cases give tag, A and X CSV lines including header, lead in microseconds and absolute errors in ms (midpoint, latest, cue). Expect 173 starts, 14 dates, 46.81 / 35.98 / 46.11 ms before the stricter guard. Independent recount agrees. Excluding records with tied starts leaves 113.
 
+## Far depth
+
+[Result](../theories/failed/far-depth.md) · [Plan](far-depth/plan.md) · [Expected output](far-depth/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/far-depth
+"$P" $E/far_depth.py "$D/GOC" --plan
+"$P" $E/far_depth.py "$D/GOC"
+"$P" $E/checks.py "$D/GOC"
+"$P" $E/recount.py "$D/GOC"
+```
+
+Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companions`.
