@@ -28397,6 +28397,46 @@ test prediction, outcome and last history row on both tags.
 [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
 
 
+## In step through the last round
+
+[Plan](in-step-plan.md) · [scorer](in_step.py) · [independent recount](in_step_check.py) · [post hoc checks](in_step_posthoc.py) · [recorded outputs](in-step-checks.md) · [result](../theories/failed/last-round.md).
+
+Inputs under `$D`: the [S19A](../SOURCES.md#s19a-retagged-deployment) table, [S01](../SOURCES.md#s01-dominica-dialogues)'s `DominicaCodas.csv` and, under `$D/S04`, the [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) with the overlapping views sw140b 19, 21 and 26 ([hashes](sensor-shape.sha256)). No audio. The scripts of the parent PRs are fetched at pinned commits and checked by SHA-256. From the repository root, with `D` an absolute path that already holds `S04`:
+
+```sh
+(
+set -euo pipefail
+export VECLIB_MAXIMUM_THREADS=1
+mkdir -p "$D/S01" "$D/S19A" "$D/t465" "$D/t738" "$D/t929" "$D/t548" "$D/t1085"
+R=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$R/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "$R/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+get() { curl -fsSL --retry 2 "$R/$1/whales2human/$2/experiments/$3" -o "$D/$4/$3"; }
+for f in own_cycle.py own-cycle.sha256; do get Takexito 82356744f9dd2a83442171f62051976493ed624e $f t465; done
+for f in join_cycle.py join-cycle.sha256; do get Takexito ac71332f17fc70c5a177012e5c03218cd2b164c8 $f t548; done
+get lemonleks b9d73c0ab9e337f28db918db73f612f02e9b163f own_cycle_2018.py t738
+for f in catch_up.py catch-up.sha256; do get lemonleks 1f4b3aac044480cd47a1890736950c6bea6836e1 $f t929; done
+get lemonleks 2d31c95bcd158dbfb9096d1d2fa581695c12e8cf coda_end.py t1085
+cp experiments/inputs.sha256 experiments/sensor-shape.sha256 "$D/t738/"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3 xlrd==2.0.2
+P="$D/env/bin/python"
+"$P" -I experiments/in_step.py "$D" --test
+"$P" -I experiments/in_step.py "$D" --procs 8
+"$P" -I experiments/in_step_check.py "$D"
+"$P" -I experiments/in_step_posthoc.py "$D" --procs 8
+)
+```
+
+Tested with Python 3.13.3 on macOS. The scored run takes about 5 minutes with 8 processes, the post hoc checks 3, the recount 1. The processes need `fork` (Linux or macOS), and one maths thread each: with more, the workers can hang on macOS. `--gate` prints the outcome-free part alone, and `--worlds 18 --procs 9` took 8 minutes.
+
+**Expected output.**
+- **Gate.** The three anchors pass (hazard ratios 0.775679, 0.676369 and 0.729940). 275 rows left out, 3,407 remain, 2,571 of them clear. 2,999 silences and 2,800 starts.
+- **Scored run.** Pull −0.040 (−0.105 to +0.024), p 0.6020. Hazard ratio 0–1 s from 1.806 (1.568 to 2.080) to 1.656 (1.289 to 2.128). Clear pairs 1.719 (1.322 to 2.237) at 0–0.15 s and 1.486 (0.969 to 2.281) at 0.15–1 s. "READING 1: no pull shown", "READING 2: the current round matters", "READING 3: starts coincide faster than a reaction".
+- **Recount.** The same counts and readings, 1.635927 (1.302519 to 2.054677) in the last step.
+- **Post hoc.** 22, 19 and 21 clear starts in the first three steps of 0.05 s, against 15.2, 13.5 and 12.1 expected. Other descriptions of the past give 1.652 to 1.694. Without the stop at the others' start, the pull is +0.119.
+
 ## Has the other coda ended
 
 [Plan](coda-end-plan.md) · [scorer](coda_end.py) · [independent recount](coda_end_check.py) · [post hoc simulations](coda_end_posthoc.py) · [recorded outputs](coda-end-checks.md) · [result](../theories/failed/coda-end.md).
