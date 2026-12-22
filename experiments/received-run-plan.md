@@ -48,3 +48,24 @@ selection could save .02. Never promote a direction from hindsight.
 Independently rebuild losses. Next obtain calibrated source labels
 and direct arrivals on new synchronized tags.
 Run python3 -I experiments/received_run.py D/clall.txt D D/run.csv
+
+## Corrections and challenges after first score
+
+First run on 113 links gave history .3622852, cue .3685192,
+rotated .3985577 and best-case saving .0489518. The backward
+.1788696 → .2560793 is invalid because history ended at the end
+of its target. Move history back 50 samples. The existing #488
+correction for #429 also applies here. All retained April search
+clicks on 091a follow the skip. Subtract 11.23 s before indexing
+S06 on that tag after 6444 s and exclude any window spanning the
+6432 s discontinuity. Keep raw search clocks for matching. Repeat
+the complete analysis and ±1 s checks. Report pressure discrepancies
+separately by tag. They cannot validate timing independently.
+
+19 March has only three matches, as many as a +60 s decoy.
+Separately restrict to |first residual| ≤0.1 s on the original
+links and report all surviving dates. The hindsight bound lets
+the source switch every case. Also bound gains requiring one source
+per stretch (new stretch after >60 s between X issues) and per
+date. Verify the primary score and clock conversion separately
+from raw row IDs. These checks cannot rescue the original rule.
