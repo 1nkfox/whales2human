@@ -123,6 +123,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-546 · Variety in four calls](variety-next.md) | Only four changes, all fixed under the timing control. Seek recordings in which the control can move the cue on actual changes. |
 | [T-547 · Within-dive buzz timing](buzz-within.md) | The planned forecast lost to B alone on four pairs. Test the alternative update with measured arrivals on new pairs hunting in the same layer. |
 | [T-1180 · Order of feeding buzzes](buzz-order.md) | The gain over count reversed with a 15 s shift. Test on synchronized tags with measured arrivals and independent prey observations. |
+| [T-1208 · Which minutes contain buzz starts?](buzz-placement.md) | Test the small within-dive timing gain on new pairs with measured arrivals and clock drift. |
 | [T-549 · Search time and pitch](search-pitch.md) | Test sustained level posture on new paired tags with measured arrivals. B’s history beat the click adjustment on all three deployments. |
 | [T-550 · Contact by sex](contact-split.md) | Localize callers and follow several age-matched males and females. Two frame choices reversed the small gain at one birth. |
 | [T-340 Azores controls](azores-decoys.md) | Test actual timing against local activity and other deployments in the same region on new pairs. |
