@@ -26,6 +26,8 @@ Wind: daily mean at 10 m from ERA5 by the archive of Open-Meteo, local day, near
 - **Score:** correlation after centering both inside each expedition. Dates count equally. Given as the change from 3 to 10 m/s.
 - **Comparison:** each expedition gets the wind of the same calendar days, moved by −7 to +7 days, of one of twelve other years (6 before, 6 after), 20,000 times. This keeps season and spells of wind.
 
+**Amended before any score:** eleven other years (6 before, 5 after). The sixth year after the Balearic expedition of 2021 has not happened yet.
+
 ## Verdict
 
 - **P1.** Pacific, two-sided p < .0167 for any of the three measures.

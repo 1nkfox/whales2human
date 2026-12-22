@@ -27,9 +27,9 @@ class Part:
         self.blocks, self.size = self.code.max() + 1, np.bincount(self.code)
         self.y = self.center(r[k].values[None])[0]
         # wind[back + 6, move + 7, date]
-        self.wind = np.full((13, 15, len(r)), np.nan)
+        self.wind = np.full((12, 15, len(r)), np.nan)
         rows = list(zip(r.sea, r.block, r.date))
-        for back in range(-6, 7):
+        for back in range(-6, 6):
             for move in range(-7, 8):
                 at = [(s, b, back, d + pd.DateOffset(years=back) + pd.Timedelta(days=move)) for s, b, d in rows]
                 self.wind[back + 6, move + 7] = w.reindex(at).values
@@ -44,7 +44,7 @@ class Part:
         return self.center(self.wind[6, 7][None])
 
     def null(self, rng, k):
-        back = rng.choice([q for q in range(13) if q != 6], (k, self.blocks))[:, self.code]
+        back = rng.choice([q for q in range(12) if q != 6], (k, self.blocks))[:, self.code]
         move = rng.integers(0, 15, (k, self.blocks))[:, self.code]
         return self.center(self.wind[back, move, np.arange(len(self.code))])
 
