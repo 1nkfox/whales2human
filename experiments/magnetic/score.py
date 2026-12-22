@@ -1,8 +1,10 @@
 """Do call length and click count follow magnetic activity? See plan.md.
 
-Usage: python3 -I experiments/magnetic/score.py S02.csv S782M.csv S01.csv KP.txt --planted | --real
+Usage: python3 -I experiments/magnetic/score.py S02.csv S782M.csv S01.csv experiments/magnetic/ap.csv.gz --planted | --real
 Needs NumPy and pandas. Reads dates and values with experiments/moon/score.py.
 """
+import gzip
+import hashlib
 import importlib.util
 import pathlib
 import sys
@@ -13,14 +15,22 @@ import pandas as pd
 spec = importlib.util.spec_from_file_location("moon", pathlib.Path(__file__).parents[1] / "moon" / "score.py")
 moon = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(moon)
+SHA = "b4a7cafca01441e3fb6c84789d5505830d75c392d73042140aba12d213a7765f"  # of the unpacked table
 RANGE = np.log(51) - np.log(5)  # Ap 4 to Ap 50
+
+
+def table(path):
+    """Daily Ap and eight three-hour values for every day since 1932-01-01."""
+    if hashlib.sha256(gzip.open(path).read()).hexdigest() != SHA:
+        sys.exit("unexpected version of the magnetic table")
+    t = pd.read_csv(path, parse_dates=["date"])
+    assert t.date.iloc[0] == pd.Timestamp("1932-01-01") and (t.date.diff().dt.days.iloc[1:] == 1).all()
+    return t.iloc[:, 1:].values.astype(float)
 
 
 def activity(path):
     """ln(1 + Ap) for every day since 1932-01-01."""
-    t = np.loadtxt(path, comments="#", usecols=(3, 23))
-    assert np.all(np.diff(t[:, 0]) == 1)
-    return np.log1p(np.maximum(t[:, 1], 0))
+    return np.log1p(np.maximum(table(path)[:, 0], 0))
 
 
 class Set:
