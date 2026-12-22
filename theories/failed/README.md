@@ -896,5 +896,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · First-gap change magnitude](gap-size.md) | 42.53 vs 40.46 ms on seven dates | Test localized pairs and verified arrivals. |
 | [T02 · Gap-size checks](gap-size-checks.md) | Both checks missed the margin | Keep 2016 separate. |
 | [T-178 · A late cue pushes back the listener’s next coda](phase-response.md) | No lengthening on 16 reused dates. Cycles were shorter than the matched null. | Natural perturbations of the caller’s own rhythm on paired tags, with a future-cue control. |
+| [Several voices precede a listener's dive](voice-quorum.md) | 0 of 21 quorum moments were followed by a dive within 2 min (0.67 expected). A failed prediction with low sensitivity; passing needed an observed-to-expected ratio of about 4.5. | Anchor on dives rather than calls; quorum cues fall early in surface intervals. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
