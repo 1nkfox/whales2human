@@ -28367,3 +28367,22 @@ Expect [552 cases](../theories/failed/stroke-break.md), 385 away,
 equal-pair Brier .180958226 to .180457497. The private CSV gives every
 forecast, R row pair, outcome and error. The independent join checks
 247, 97, 132 and 76 cases. No manual scoring.
+
+## T-1153 Depth bends
+
+Download clall.txt from the first file link in the
+[S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+to an external directory D. Both scripts verify its SHA-256. No
+supplement code or manual scoring needed. Tested with Python 3.14,
+numpy 2.5.5 and pandas 3.1.2. Keep the error table private.
+
+```sh
+python3 -I experiments/click_brake.py "$D/clall.txt" "$D/errors.csv"
+python3 -I experiments/click_brake_check.py "$D/clall.txt" "$D/errors.csv"
+```
+
+Expect [984 training rows and 117 and 102 later forecasts](../theories/failed/click-brake.md).
+The checker reconstructs 70 and 61 blocks, with mean squared errors
+.027060 to .027098 and .025248 to .025093. The CSV lists every
+test prediction, outcome and last history row on both tags.
+
