@@ -469,5 +469,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Travel time for an overdue click](overdue-travel.md) | Arrival excluded in 50/60 and 69/74 flagged windows, below the 90% target on the first date. | The two later returns on 182a require source clock advances of at least 1.923 and 1.457 s. Measure relative timing independently. |
 | [T02 · Earlier change in click count](early-count.md) | Repeating the previous count beat the early cue on both deployments. | Separate direct arrivals from changes already underway. |
 | [T-996 · Gulf tag clocks](gulf-tag-depth-clock.md) | The best match missed a 25 m limit on b in both spans. Shifting time alone saved only 0.37 m over shifting depth late. | Separate a match between products from physical clock synchronization. |
+| [T-1020 · Gulf second clock](gulf-second-clock.md) | Depth alignment left 8.10% of click marks unmatched vs 1.72% using floor. | Check apparent pauses against the underlying detection and coverage rules. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
