@@ -16629,3 +16629,17 @@ four gaps, duration and normalized gaps, then nearest of all five.
 Omissions show one target date at a time. The last checks show the
 all-tag support ceiling and the later tally without each library year.
 
+## Depthflow
+
+[T-725 · Early travel share](../theories/failed/depthflow.md) · [Plan](depthflow-plan.md) · [Script](depthflow.py)
+
+With Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0, use the unchanged [S19A table](../SOURCES.md#s19a-retagged-deployment) at aab40e2 as `$D/S19A/roles.csv` and [S06 v2](../SOURCES.md#s06-depth-and-posture) under `$D/S06`. Keep data outside the checkout. The script checks SHA-256 including the [first](inputs.sha256) and [additional](recipient-pace.sha256) manifests. Use sw14_114b, sw14_119b, sw15_078a, sw15_085a, sw15_090b, sw15_091a, sw15_097a, sw15_100b, sw16_133a and sw16_134a. Append `prh10.mat` except `prh13.mat` on the last one.
+
+~~~sh
+python3 -I experiments/depthflow.py "$D/S19A/roles.csv" "$D" --details
+~~~
+
+Expect 591 starts with history vs cue loss 0.00994867 vs 0.00996500 (-0.1641% saving), then 215 starts with history vs cue loss 0.00579257 vs 0.00583207 (-0.6819% saving). Date rows give tag, count, flag count, standardized slope, five losses and strict wins over history. The header gives loss order. Aggregate rows give case and date counts, losses, percent saving and its date omission range. Case rows give tag, CSV line, flag, prior, outcome, history and augmented predictions and both rotations. For post-score breakdowns in the report use these columns and square prediction minus outcome before averaging.
+
+Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). Time zero is sample zero. Use left-closed, right-open intervals at 10 Hz or 12.5 Hz on 134a. Skip sample zero, the last minute and time from 30 seconds before possible release on the five development tags. The precision of the annotation is no measure of clock accuracy. No manual scoring.
+
