@@ -17024,3 +17024,32 @@ The output has 56 lines and SHA-256
 `21f730de12a2a1ab8f9492f60c61c006860620e87321b20ba1da176d59ae077e` on our
 run.
 
+## T-751 · Relative loudness and arrival order
+
+[Result](../theories/failed/tag-order.md) · [plan](tag-order-plan.md)
+· [later test](tag-order-audit.md). Obtain the 14 original files
+listed in [#202's manifest](sensor-shape.sha256) from the two
+[S04 folders](../SOURCES.md#s04-may-recordings) in one external
+directory. Set D to that directory. Python 3.14 with numpy 2.5.5,
+scipy 1.18.1, soundfile 0.14.0 and xlrd 2.0.2. From repo root
+
+```sh
+R=$(mktemp -d)
+python3 -I experiments/tag_order.py "$D" > "$R/main"
+python3 -I experiments/tag_order_check.py "$D" > "$R/check"
+awk '/^pair /{print $1,$2,$3,$4,$5+0,$6+0}' "$R/main" > "$R/a"
+awk '{print $1,$2,$3,$4,$5+0,$6+0}' "$R/check" > "$R/b"
+diff -u "$R/a" "$R/b"
+grep -E '^all |^score ' "$R/main"
+python3 -I experiments/tag_prefix.py "$D"
+```
+
+Expect no differences, 24/36 and 38/78 vs 36/36 and 77/78.
+The first script verifies hashes. Each pair gives a-row numbers,
+third lag contrast in 60 kHz samples, loudness and repeat hits,
+peak-target hit, then inclusion flags for all, opposite credits,
+both openings before both targets, unclipped and above 2 ms.
+The independent script reads integer waveforms at the fixed linked
+rows. The follow-up prints a/b rows, target contrast to reference,
+two hits and full-link membership. Expect loudness 8/10 and 12/12.
+
