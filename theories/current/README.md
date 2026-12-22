@@ -20,6 +20,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
+| [T02 · Monterey overlap](monterey-overlap.md) | Can a second receiver distinguish missed detections from pauses? Aligned mixtures missed 2.62 points more, below ten. |
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T02 · Noise and immediate repeats](noise-repeats.md) | The apparent advantage grew after shifting ship labels. Seek equal-count disagreements on new localized pairs with noise measured before the intervening call. |
 | [T03 · Endings](endings.md) | [All 77 birth successors](birth-layers.md) can be recovered from timing. Check caller identity independently. Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
@@ -98,6 +100,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-514 · Surface calls and departure](surface-chorus.md) | Surface audio with known annotation coverage, so that a wearer calling alone can be observed. In the annotated tags, 186 of 193 shallow wearer calls already had another whale's coda within 30 s. |
 | [T-516 · Own-cycle shortage, May 2018](may-own-cycle.md) | On independent 2018 tags, the wearer started a coda within 2 s after a non-wearer coda ended at HR 0.68 at equal own elapsed time (O 31 vs E_own 39.8, E_rot 58.2; rotation p 0.006; earlier version before the duplicate-screen correction 0.64). Weak: the test was underpowered, one tag dominates, and without two uncertain-assignment sheets the interval includes 1 (HR 0.70). Needs a third collection with separated other voices. |
 | [T-526 · Changes in spacing](spacing-change.md) | Compare changes in opening CV on fresh localized pairs with motion history. |
+| [T02 · Paired tag SNR](paired-snr.md) | Two codas favored the same tag. Test which wearer starts next when the clearer side changes and the sources are known. |
 | [T02 · Arrival clarity](arrival-level.md) | Test whether clear openings deserve more weight on new paired tags with several contrasts per bout. |
 | [T-532 · Prolonging an entered coda](prolong.md) | Inconclusive on reused tags: another voice's entry barely changed the wearer's per-click stop odds (0.93, 0.71–1.23). Freeze the same model on new tags with overlapping clicks assigned from audio. |
 | [T-534 · Switch transfer](switch-transfer.md) | Resolve ambiguous links before scoring switches on independent paired dates. |
@@ -205,5 +208,25 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1083 · Other whales after the wearer's coda](other-shortage.md) | Inconclusive, narrowly (HR 0.63, 0.39–1.02). Recordings with labelled voices on dates that nobody has scored. |
 | [T-324 · Age and rhythm](age-direction.md) | Follow age-known pairs across dates, separating a pace change from a change of rhythm. |
 | [T-350 Search endings](search-stop.md) | Compare buzz and regular starts after the same previous activity on A with verified arrival times on B. |
+| [T-396 Sustained buzzing](buzz-five.md) | Test five seconds of buzzing against shorter buzzes on pairs with measured arrivals and enough matched short cases. |
+| [T-498 · Reply tempo](reply-tempo.md) | Only three eligible turns on one date. Seek more independently attributed regular calls across dates. See the [full audit](../../experiments/ten-forecasts.md). |
+| [T01 · All 57 later tag links were already deep at the first click](surface-pairs.md) | 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags. |
+| [T-505 · Norwegian pressure time](pressure-time.md) | Does the depth-table alignment predict independent clock marks on another pair? |
+| [T-590 · Tempo and the next pause](tempo-pause.md) | Can a detector that closes a feeding buzz in real time retain the small gain in pause prediction on unseen deployments? |
+| [T-244 · Locating the receiver sample](receiver-sample.md) | Two different sample predictions in 104 cases. Seek independently timed and localized switches. |
+| [T-639 Opening order and spectral change](spectral-step.md) | Test new dates with independently assigned click spectra and blinded timing labels. |
+| [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
+| [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
+| [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
+| [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
+| [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
+| [T-855 · Two Hellenic recordings](hellenic-files.md) | Obtain multiple equal-duration recordings per date with independently assigned callers. |
+| [T-867 · Six deletions](six-deletions.md) | Check whether endpoint matches persist with independent blind annotation of continuous recordings. |
+| [T-877 · Depth-bound credits](depth-credit.md) | On the current annotation coverage, depth cannot check a credit: all 333 shared views had the wearers within 8.7 m, and all 31 far credited codas fall outside the other tag's annotated span. Confirm with the Dominica Sperm Whale Project that audio exists at the 26 usable predicted times, then annotate it blind and score it with a clock reference that does not come from the credited codas. |
+| [T-952 · Three gap assignments](order-cost.md) | Minimum spacing helped against history but lost to unrelated training endings in the Caribbean. Check that comparison on new Galápagos dates. |
+| [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
+| [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
+| [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
+| [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
