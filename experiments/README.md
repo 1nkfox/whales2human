@@ -37865,6 +37865,26 @@ P="$D/env/bin/python"; E=experiments/after-tagging
 
 Expect 6 joint departures from hour 3 on, p .0009.
 
+## Behaviour labels
+
+[Data card](behaviour-labels/README.md) · [Table](behaviour-labels/bouts.csv) · [Expected output](behaviour-labels/output.txt).
+To use the table you need nothing but [bouts.csv](behaviour-labels/bouts.csv). To make it again, put the 27 files named in [inputs.sha256](behaviour-labels/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`. Each is checked by hash. Python 3.12.3 with numpy 2.3.5 and scipy 1.16.3, or numpy 2.5.5 and scipy 1.18.1: both gave the same table.
+
+```sh
+P="$D/env/bin/python"; E=experiments/behaviour-labels
+(cd $E && sha256sum -c bouts.sha256)
+"$P" $E/build.py "$D/S06" "$D/bouts.csv" && cmp "$D/bouts.csv" $E/bouts.csv
+"$P" $E/lookahead.py "$D/S06" > "$D/cuts.txt" && "$P" $E/lookahead.py --sum "$D/cuts.txt"
+mkdir -p "$D/seconds" && "$P" $E/labels.py "$D/S06" --seconds "$D/seconds"
+"$P" $E/labels.py "$D/S06" --at sw15_091a 9000
+```
+
+Expect 4,216 bouts, phase kappa 0.87 and 1,097 cuts. The build takes about two minutes. The last line prints the labels as they were known at second 9,000: bottom, 845.3 m. The times on the whale and the blind answers in [blind.csv](behaviour-labels/blind.csv) were read by hand and cannot be recomputed. Count them with
+
+```sh
+awk -F, 'NR>1{n[$1]++; a[$1]+=($5==$6)} END{for(d in n) print d, a[d], n[d]}' $E/blind.csv
+```
+
 ## Stroke restart
 
 [T-170](../theories/current/stroke-restart.md) uses [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
