@@ -42,6 +42,8 @@ Each cue is compared with the mean of up to 10 moments on the same tag, within 5
 
 **Guard.** At `q` = 0 the false alarm rate, without the sign condition, must lie between 3 and 8% at the number of dates we have. A measure outside that range is reported as uncalibrated and has no `N80`.
 
+**Amended before any result.** The 90th percentile uses the time from 10 minutes before a tag's first cue to 10 minutes after its last, because some tags keep recording after they come off. sw134a is sampled at 12.5 Hz and is read at the nearest sample on a 10 Hz grid. Windows with missing orientation are skipped.
+
 ## Checks
 
 - A second program with its own reading and matching code, a different random generator and a sign-flip test in place of the t test. `N80` must agree within 25%, or within 2 days when it is below 8.
