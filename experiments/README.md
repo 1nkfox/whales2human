@@ -4459,6 +4459,7 @@ of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
 ## Partner call and fluke strokes
+## W03 voice check
 
 [Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b` and `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256). Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
 
@@ -4467,3 +4468,17 @@ depth separations. No manual steps.
 ```
 
 Expect **5 eligible partner episodes, O 3, E 1.17, P(X>=O) 0.0743**, and the verdict *INCONCLUSIVE (fewer than 15 eligible partner episodes)*. The third-whale result is 1 episode, O 1, E 0.07. A second implementation written only from the [plan](partner-fluke-plan.md) reproduced every count, onset and sensitivity value.
+
+```sh
+python3 -I experiments/w03_voices.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [plan](w03-voices-plan.md) was frozen before any W03 IPI was viewed. Expect 12 joined S01 opportunities, 1 not joined, 6 May abstentions. Rows 1784/1785 are **distinct** (0.3500 ms). Rows 1917/1918 are **ambiguous** (0.0917 ms). Verdict *UNRESOLVED*; no pair is echo-like. A separate recount from the raw columns gave the same click IPIs.
+
+The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.flac` from the [S04 audio folder](../SOURCES.md#s04-may-recordings) (SHA-256 `d3edd51e6ef61723d626b478cb50713821feb881e2262722135ead9908221ed0`), the matching worksheet, and NumPy, SciPy, `soundfile` and `xlrd==2.0.2`.
+
+```sh
+.venv/bin/python -I experiments/w03_may_ipi.py "$D/S04audio/sw140b_Coda_27.flac" "$D/S04/sw140b_Coda_27.xls"
+```
+
+Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.

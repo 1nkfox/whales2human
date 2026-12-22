@@ -241,3 +241,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#68](https://github.com/DenisSergeevitch/whales2human/pull/68). No discovery changed. Added a conditional four-buoy Norway [arrival-order timing constraint](theories/failed/s09-arrival-order.md) linked to [F01](theories/failed/rapid-invitation.md): all 16 elements agree on sign reversal across buoys A–D, while alternative arrival, cross-buoy association, and surface-echo checks remain open and D was seen before selecting the example.*
 
 *Reviewed 2026-12-20 in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76), author @siriusfreak. No discovery changed. The [partner-stroke test](theories/current/partner-fluke.md) was inconclusive, with 5 of the 15 required calls.*
+
+*Reviewed 2026-12-20 in [#77](https://github.com/DenisSergeevitch/whales2human/pull/77), author @siriusfreak. No discovery changed. A [voice check](discoveries/paired-starts.md#voice-check) finds that neither of W03's two decisive March pairs meets the echo criterion, and one stays ambiguous by voice. W03's wording is unchanged.*
