@@ -34379,3 +34379,31 @@ python3 -I experiments/check_prefix_opportunity_calibration.py "$D" "$D/coalesce
 ```
 
 Expect 83/5 issued/positives strict (inconclusive support, .053484→.053587), 645/87 coalesced (failure of positive direction/gain, .103395→.102955 vs .005 floor). Independent checker matches both gate/feature sets and probabilities within 3e-6. No source or detail files in Git.
+
+## T-1348 Stereo swing
+
+[Plan](stereo-swing-plan.md) · [Report](../theories/failed/stereo-swing.md) ·
+[Analysis](stereo_swing.py) · [Check](stereo_swing_check.py)
+
+Use an external directory D. Stage S19A aab40e2 and S07 a2e5d6d
+as in [Stereo caller label](#stereo-caller-label), and S429C
+f35af43 as in [T-775 Pace transfer](#t-775-pace-transfer) at
+`$D/clall.txt`. Use Python 3.14 with numpy 2.5.5, scipy 1.18.1
+and soundfile 0.14.0. From the repo root, add
+[S06 v2](../SOURCES.md#s06-depth-and-posture) and run
+
+```sh
+mkdir -p "$D/S06"
+curl -fsSL --retry 2 https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files/85d44da1-2cd0-4687-88bf-d35bede7abf4/file_downloaded -o "$D/S06/sw15_061bprh10.mat"
+python3 -I experiments/stereo_swing.py "$D" "$D/cases.csv"
+python3 -I experiments/stereo_swing_check.py "$D" "$D/cases.csv" "$D/clall.txt"
+```
+
+Use normal assertions. Both scripts verify hashes. No manual scoring.
+Expect main 85 cases, 28 updates and absolute errors in degrees
+2.940454 history, 3.077418 updated, 3.095493 rotated, 2.817851
+prior and 2.958042 prior updated. The CSV lists every prediction,
+target and S19A source lines a and b. The check repeats 85 errors,
+12 wins, then reports 73 common cases with errors 2.812747,
+2.890034 and 2.909975 and 22,781 pressure comparisons.
+
