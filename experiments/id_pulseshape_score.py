@@ -7,7 +7,7 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 
 
-def verify(features,train,test):
+def verify(features,train,test,gallery=None):
     tr = np.flatnonzero(train)
     i,j = np.triu_indices(len(tr),1)
     i,j = tr[i],tr[j]
@@ -28,6 +28,8 @@ def verify(features,train,test):
     with warnings.catch_warnings():
         warnings.simplefilter('error',ConvergenceWarning)
         model.fit((x-mu)/sd,same,sample_weight=w)
+    if gallery is not None:
+        tr = gallery
     d = features[np.ix_(test,tr)].reshape(-1,len(mu))
     p = model.predict_proba((d-mu)/sd)[:,1].reshape(-1,len(tr))
     names = np.unique(y[tr])
@@ -36,6 +38,8 @@ def verify(features,train,test):
         select = y[tr]==name
         per = [p[:,select&(days[tr]==t)].mean(1) for t in np.unique(days[tr][select])]
         scores.append(np.mean(per,axis=0))
+    if gallery is not None:
+        return np.array(scores).T
     return np.array([names[r.argmax()] if r.max()>=.8 and sum(r==r.max())==1 else '-'
                      for r in np.array(scores).T])
 
