@@ -98,3 +98,22 @@ Add the same frozen .95 rule to the existing five-step blocks, including
 the stale-history rule. Compare with gated TAS. Count coverage, all
 issued precision and neither errors separately by site. No refit on
 the target site. Keep earlier results even if they conflict.
+
+## Replication on the remaining #1152 BLE files
+
+After all prior results, freeze the SAV-trained models from #1570.
+Check all 36 BLE clips in #1152 files.csv (12 other dates, both of
+their splits). We saw the #1152 day table on acceleration. No new
+retrieval scores yet. Use all three files per date, restart histories
+at file boundaries and calibrate #1060 geometry separately by deployment
+from only these 36 files. No retraining or evaluation-date scaling.
+Use the same 20-per-answer date floor across the three files together,
+report all dates, require >=4 qualified dates and both recorders.
+Reapply the two-point TAS vs TA criterion with positive gain excluding
+each date and on both recorders. Report disjoint results and the swap.
+Reapply the direct .95 rejection test vs the .80/.20 gate, pooled across
+qualified dates. Require >=95% precision, <=2% false issues among neither,
+and five points more correct coverage. Report omissions and separate
+recorders. Repeat the original five-step feedback check. Do not select
+another cutoff. These dates share BLE instruments with the prior test,
+not the SAV fit. Source labels remain inferred.
