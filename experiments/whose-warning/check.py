@@ -3,6 +3,7 @@ import csv
 import hashlib
 import math
 import sys
+from bisect import bisect_right
 from collections import defaultdict, deque
 from decimal import Decimal
 from fractions import Fraction
@@ -19,8 +20,8 @@ NS = 1_000_000_000
 
 def inputs(path):
     tracks = {name: [] for name in CLOCKS}
-    for name in CLOCKS:
-        tracks[name[:-1] + chr(ord(name[-1])-1)] = []
+    for name in ("sw14_119a", "sw15_061b", "sw15_090a", "sw18_140a", "sw19_241a", "sw21_215a"):
+        tracks[name] = []
     with open(path, "rb") as source:
         digest = hashlib.file_digest(source, "sha256").hexdigest()
         if digest != "266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2":
@@ -116,6 +117,53 @@ def recount(rows, own):
     return matched, float(1000 * gain / weight)
 
 
+def common(rows, tracks, tags):
+    """Post hoc check in common.md. Order columns as neither, A, B, both."""
+    times = {tag: sorted(t for t, _, _ in tracks[tag]) for tag in tags}
+    clock = {index: t for tag in tags for t, index, _ in tracks[tag]}
+    cells = defaultdict(lambda: [[], [], [], []])
+    for key, a, b, late_a, late_b, pause in rows:
+        cells[key][late_a + 2 * late_b].append((a, b, pause))
+
+    weights = []
+    after, before = [0.0]*4, [0.0]*4
+    example = None
+    missing = 0
+    count = 0
+    for key, groups in cells.items():
+        weight = min(map(len, groups))
+        if not weight:
+            continue
+        weights.append(weight)
+        times_b = times[key[0]]
+        for k, group in enumerate(groups):
+            count += len(group)
+            earlier = []
+            for a, b, _ in group:
+                end = bisect_right(times_b, clock[a])
+                if end < 11:
+                    missing += 1
+                    continue
+                history = times_b[end-11:end]
+                earlier.append(any(y-x >= 3*NS for x, y in pairwise(history)))
+            after[k] += weight * mean(row[2] for row in group)
+            before[k] += weight * mean(earlier)
+        if example is None:
+            missed = next((r for r in groups[0] if r[2]), None)
+            false_alarm = next((r for r in groups[1] if not r[2]), None)
+            if missed and false_alarm:
+                example = missed, false_alarm
+    print("common rows, cells, missing histories", count, len(weights), missing,
+          "miss and false alarm (A, B, break)", example)
+    results = []
+    for label, totals in [("next", after), ("earlier", before)]:
+        rates = [value * 1000 / sum(weights) for value in totals]
+        print(label, "rates", [round(x, 5) for x in rates], "gains",
+              [round(x-rates[0], 5) for x in rates[1:]])
+        results.append(rates)
+    return results
+
+
 def main(source, table):
     tracks = inputs(source)
     with open(table, newline="") as file:
@@ -124,7 +172,7 @@ def main(source, table):
         saved = {int(r[3]): (r[0], r[1], *map(int, r[2:])) for r in reader}
         if len(saved) != reader.line_num - 1:
             raise ValueError("Repeated target in CSV")
-    cross_dates, own_dates = [], []
+    cross_dates, own_dates, common_dates = [], [], []
     for second in CLOCKS:
         day = second[:-1]
         first, = [name for name in tracks if name.startswith(day) and name != second]
@@ -138,6 +186,9 @@ def main(source, table):
             if saved.pop(b) != expected:
                 raise ValueError(f"Disagreement at B row {b}")
         print(day, len(rows), len(cross), len(own), round(other_gain, 6), round(own_gain, 6))
+        common_dates.append(common(rows, tracks, (first, second)))
+    for label, dates in zip(("next", "earlier"), zip(*common_dates)):
+        print(label, "equal dates", [round(mean(group), 6) for group in zip(*dates)])
     if saved:
         raise ValueError("Extra rows in CSV")
     print("All cases agree. Other and own gains", mean(cross_dates), mean(own_dates))

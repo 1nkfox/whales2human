@@ -34709,6 +34709,28 @@ equal-pair Brier .180958226 to .180457497. The private CSV gives every
 forecast, R row pair, outcome and error. The independent join checks
 247, 97, 132 and 76 cases. No manual scoring.
 
+## T-1785 Whose warning
+
+[Result](../theories/failed/whose-warning.md) · [Plan](whose-warning/plan.md)
+· [Clock check](whose-warning/clock.md) · [Common groups](whose-warning/common.md).
+Use Python 3.11 or later with the standard library (tested on 3.14.7).
+Save clall.txt from Related Files in the [Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
+Set D to its directory outside Git. Run from the repository root.
+Both programs verify the [S429C digest](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+
+```sh
+python3 -I experiments/whose-warning/score.py "$D/clall.txt" "$D/warnings.csv"
+python3 -I experiments/whose-warning/check.py "$D/clall.txt" "$D/warnings.csv"
+```
+
+Expect 102,107 forecasts. The CSV gives date key, B tag, both source
+row keys, both late flags, next gap indicator and both match flags.
+Use cross = 1 for the 72,987 primary matches. An A warning with
+pause = 0 is a false alarm. An on-time A with pause = 1 is a miss.
+The other and own differences are 0.567934 and 19.334606 per 1,000.
+Expect a rotation tail of .219 and full agreement from the separate
+streaming recount. There is no manual selection.
+
 ## T-1581 Click pace and depth
 
 [Result](../theories/failed/depth-direction.md) · [Plan](depth-direction/plan.md)

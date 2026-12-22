@@ -39,6 +39,13 @@ class Case(NamedTuple):
     pause: bool
 
 
+class Comparison(NamedTuple):
+    rates: list[float]
+    weight: float
+    matched: set[int]
+    shifts: list[list[float]]
+
+
 def read(path):
     selected = {f'"{day}{letter}"'.encode(): day + letter
                 for day, (letters, _) in PAIRS.items() for letter in letters}
@@ -171,13 +178,13 @@ def contrast(cases, mode, rotations=False, *, quiet=False):
                            for k in range(size)])
 
     rates = [1000 * value / weight for value in weighted]
-    if quiet:
-        return rates, weight
-    print(mode, "late", totals["hits"], "/", totals["late"],
-          "on time", totals["other_hits"], "/", totals["other"],
-          "unmatched", sum(map(len, groups.values())) - len(matched),
-          "rates", *(round(r, 5) for r in rates), "delta", round(rates[0]-rates[1], 5))
-    return rates, matched, [[1000 * value / weight for value in cell] for cell in shifts]
+    if not quiet:
+        print(mode, "late", totals["hits"], "/", totals["late"],
+              "on time", totals["other_hits"], "/", totals["other"],
+              "unmatched", sum(map(len, groups.values())) - len(matched),
+              "rates", *(round(r, 5) for r in rates), "delta", round(rates[0]-rates[1], 5))
+    scaled = [[1000 * value / weight for value in cell] for cell in shifts]
+    return Comparison(rates, weight, matched, scaled)
 
 
 def summarize(rates, mode):
@@ -186,7 +193,7 @@ def summarize(rates, mode):
     samples = sorted(mean(draw) for draw in product(gains, repeat=len(gains)))
     limits = [samples[math.ceil(p * len(samples))-1] for p in (0.025, 0.975)]
     print(mode, "mean", *(round(mean(col), 6) for col in zip(*rates)),
-          "gain", round(average, 6), "interval", *map(lambda x: round(x, 6), limits),
+          "gain", round(average, 6), "interval", *(round(x, 6) for x in limits),
           "omit", [round((sum(gains)-g)/(len(gains)-1), 5) for g in gains])
     return average
 
@@ -197,9 +204,10 @@ def split_clock(day, cases, shift, by_delay):
         tag = day + letter
         delay = 2 - shift if position == 1 else 2 + shift
         rows = [r for r in cases if r.cell[1] == tag]
-        rates, weight = contrast(rows, "cross", quiet=True)
+        result = contrast(rows, "cross", quiet=True)
+        rates = result.rates
         print(tag, "B, cutoff", delay, "gain", round(rates[0]-rates[1], 6))
-        by_delay[delay][day].append((rates, weight))
+        by_delay[delay][day].append((rates, result.weight))
 
 
 def pool_directions(directions):
@@ -209,6 +217,8 @@ def pool_directions(directions):
 
 
 def main(source, output):
+    if source.resolve() == output.resolve():
+        raise ValueError("Choose a separate output file")
     records = read(source)
     history = {tag: list(histories(marks)) for tag, marks in records.items()}
     reference = {}
@@ -232,19 +242,19 @@ def main(source, output):
                           len(old.keys()-decisions.keys()), len(decisions.keys()-old.keys()),
                           *(sum(old[k][i] != decisions[k][i] for k in old.keys() & decisions.keys())
                             for i in (0, 1)))
-                rates, cross, shifts = contrast(cases, "cross", primary)
-                scores["cross"].append(rates)
-                rotations.extend(shifts)
+                cross = contrast(cases, "cross", primary)
+                scores["cross"].append(cross.rates)
+                rotations.extend(cross.shifts)
                 if shift:
                     split_clock(day, cases, shift, by_delay)
                 if primary:
-                    rates, own, _ = contrast(cases, "own")
-                    scores["own"].append(rates)
-                    scores["on-time B"].append(contrast(cases, "on-time B")[0])
+                    own = contrast(cases, "own")
+                    scores["own"].append(own.rates)
+                    scores["on-time B"].append(contrast(cases, "on-time B").rates)
                     for r in cases:
                         writer.writerow([day, r.cell[1], r.a_row, r.b_row, int(r.a_late),
-                                         int(r.b_late), int(r.pause), int(r.b_row in cross),
-                                         int(r.b_row in own)])
+                                         int(r.b_late), int(r.pause), int(r.b_row in cross.matched),
+                                         int(r.b_row in own.matched)])
             observed = summarize(scores["cross"], "cross")
             if primary:
                 for mode in ("own", "on-time B"):
