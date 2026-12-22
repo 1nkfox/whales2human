@@ -29,13 +29,17 @@ def excluded(g,ids):
     return shared
 
 
-def features(p,i):
+def filtered(p,i):
     x = p['g']['audio'][i].astype(float)
     slots = np.array(list(p['peaks'](i)))[:,None]+np.arange(-88,353)
     assert slots.min()>=44 and slots.max()<len(x)
     a = x[slots]
     change = x[slots-1]/3
-    for v in (a,.5*a,a+change,a-change,a+.5*x[slots-44]):
+    return a,.5*a,a+change,a-change,a+.5*x[slots-44]
+
+
+def features(p,i):
+    for v in filtered(p,i):
         for fn in (p['curve'],lambda row:cepstrum(row)[p['lags']]):
             yield np.maximum.reduceat(np.mean([fn(row) for row in v],axis=0),p['starts'])
 
@@ -85,6 +89,12 @@ bank = np.array([list(features(p,i)) for i in ids]).reshape(len(ids),5,2,30)
 assert np.allclose(bank[:,0,0],p['profile'][mask])
 single = ~np.isin(ids,list(excluded(g,set(ids))))
 assert len(ids)==50 and single.sum()==26
+with (here/'id-coloration-anchors.csv').open('w',newline='') as f:
+    export = csv.writer(f,lineterminator='\n')
+    export.writerow(['clip','day','label','single','anchors','rhythm'])
+    for j,i in enumerate(ids):
+        export.writerow([i,days[j],y[j],int(single[j]),' '.join(map(str,p['peaks'](i))),
+                         ' '.join(map(str,rhythm[j]))])
 result = np.zeros((len(ids),5),dtype=bool)
 print(*conditions)
 with (here/'id-coloration-decisions.csv').open('w',newline='') as f:
