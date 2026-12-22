@@ -24,8 +24,10 @@ The cue uses only gaps on each list, never that delay.
 | A second program sharing no code | The same 50 stretches, 45 named, 45 right |
 
 **The clock is the soft spot.** The tags' relative clock is known to about a second, so the score takes the best clock within 1 s and 50 ppm. With no correction the share is 67%.
-Only 27 of 2,121 clocks tried make all 45 right, and they sit together: 0.12 to 0.40 s below the depth-table clock of
-[#505](https://github.com/DenisSergeevitch/whales2human/pull/505) in mid-record, drifting by 15 to 25 ppm. An independent clock for this pair would test that directly.
+Only 27 of 2,121 clocks tried make all 45 right, and they sit together. They add **4230.12 to 4230.40 s** to tag b's time in mid-record, above the 4230 s of the depth tables
+([#505](https://github.com/DenisSergeevitch/whales2human/pull/505)), and the amount to add grows by 15 to 25 ppm through the day: tag b's clock runs slow against tag a's.
+The click estimate of 4230.11 s in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) sits at the edge of that range and makes 44 of 45 right with 15 ppm of drift.
+It is no independent check, because it was fitted to shared clicks too. A clock from another source would test this directly.
 Implied distances (median 0.9 km) look reasonable, but wrong clocks pass that test nearly as often, so it is no support.
 
 ## What it does for close pairs
@@ -40,7 +42,10 @@ Exploratory. On close Caribbean and Azores pairs, 20 complete dives begin within
 So neither trusting all such starts nor dropping them all is right. Here the cue has not been checked: these whales were too close for the order of arrival to show.
 
 **It does not rescue #1328.** Keeping the starts named as the whale's own gives 3 dive ends before the companion's stop against 2.74 expected, and 10 after against 5.96.
-After minus before has p = .071, and that rule still says "unclear".
+After minus before has p = .071, and that rule still says "unclear". Scored with the script of #1328 as merged in
+[`6ec395af`](https://github.com/DenisSergeevitch/whales2human/commit/6ec395af0dc00ed09f06cdf73d321a2a6e7bf294).
+
+*Corrected 2026-12-22 after [review](https://github.com/DenisSergeevitch/whales2human/pull/1338): the first version gave the clock correction with the wrong sign, as below 4230 s. No count changed.*
 
 ## Limits
 

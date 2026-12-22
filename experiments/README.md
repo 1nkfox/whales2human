@@ -34072,8 +34072,8 @@ P="$D/env/bin/python"; E=experiments/click-maker
 "$P" -I $E/click_maker.py "$D/clall.txt"
 "$P" -I $E/checks.py "$D/clall.txt"
 "$P" -I $E/recount.py "$D/clall.txt"
-"$P" -I $E/apply.py "$D"
+"$P" -I $E/apply.py "$D" experiments/silence-or-schedule
 ```
 
 Under a minute each. Expect 45 of 50 stretches named, the named maker first in 100.0%, p .0001, and 0 of 9 named on the double-tagged whale.
-The last block of the output also needs `silence_or_schedule.py` of [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328) and its inputs: add that script's folder, next to a copy of `companion-stop`, as a second argument to `apply.py`.
+The last block of the output repeats the score of #1328 with its script as merged in `6ec395af`, in this repository, and needs that script's two other inputs in `D` ([how to get them](#silence-or-schedule)).

@@ -1,4 +1,4 @@
-$ click_maker.py --develop
+$ click_maker.py clall.txt --develop
   sw14_119a b: 1 shared stretches, maker not told
   sw15_061b c: 2 shared stretches, maker b, b
   sw15_078c d: 1 shared stretches, maker not told
@@ -7,21 +7,21 @@ $ click_maker.py --develop
   sw18_140a b: 1 shared stretches, maker a
   sw21_215a b: 1 shared stretches, maker not told
 
-$ click_maker.py --plan
+$ click_maker.py clall.txt --plan
   45 of 50 stretches decided
   cue right 50% of the time: passes in 0% of 200 made-up pairs
   cue right 80% of the time: passes in 72% of 200 made-up pairs
   cue right 90% of the time: passes in 100% of 200 made-up pairs
   cue right 100% of the time: passes in 100% of 200 made-up pairs
 
-$ click_maker.py
+$ click_maker.py clall.txt
   45 of 50 stretches decided, in 30 blocks. Named a 27, b 18
   best clock: the named maker heard it first in 100.0%, p 0.0001  -> the cue names the maker
   clock from the depth tables, no drift: 66.7%
 
-$ checks.py
+$ checks.py clall.txt
 two tags on one whale: 9 shared stretches, 0 named (should be none)
-clocks that make every named maker first: 27 of 2121, -0.40 to -0.12 s and -25 to -15 ppm from 4230 s
+clocks that make every named maker first: 27 of 2121, add 4230.12 to 4230.40 s to tag b in mid-record, growing by 15 to 25 ppm
 stretches where the implied range is over 50 m shorter than the depth difference: 0 to 5 of 45 with those clocks, 4 with the median clock
 implied range with those clocks: median 914 m, longest 2718 m
 first edge alone: 30 named, 100% heard first by the named maker
@@ -31,11 +31,11 @@ keeps under 0.05, breaks over 0.3: 40 named, 100%
 keeps under 0.15, breaks over 0.15: 45 named, 100%
 keeps under 0.1, breaks over 0.5: 42 named, 100%
 
-$ recount.py
+$ recount.py clall.txt
 recount: stretches 50 named 45 a 27
 best share 45 / 45 | shuffles reaching it 0 of 60
 
-$ apply.py, with the scorer of #1328
+$ apply.py D experiments/silence-or-schedule
   sw14_119a  own 0  other's 0  unnamed 1
   sw14_119b  own 0  other's 0  unnamed 1
   sw15_061b  own 2  other's 0  unnamed 0
