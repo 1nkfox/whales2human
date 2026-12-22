@@ -535,6 +535,23 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## W03 robustness
+
+[Plan](w03-robustness-plan.md) · [analysis](w03_robustness.py) · [independent check](w03_robustness_check.py) · [result](../discoveries/paired-starts-robustness.md).
+[T-221](https://github.com/DenisSergeevitch/whales2human/pull/221) replays the
+published [W03](../discoveries/paired-starts.md) association from
+[paired-starts.csv](paired-starts.csv). Standard library only.
+
+```sh
+python3 -I experiments/w03_robustness.py --csv experiments/w03-robustness-by-cutoff.csv
+python3 -I experiments/w03_robustness_check.py
+```
+
+Expect launch guards 250 ms 3/4 vs 0/15 and 300 ms 3/8. The largest joint lag is
+235.8 ms. Cutoffs: 240 ms 3/4 vs 0/15; 250 ms 3/4 vs 0/15; 260 ms 3/5 vs 0/14;
+300 ms 3/8 vs 0/11. Dropping 2015-03-26 leaves 1/1. Five pair-pairs share a call.
+The check prints `OK: independent recount agrees on every decisive count.`
+
 ## Overlapping clicks
 
 [T-22](../theories/failed/click-separation.md) forecasts the next mark during overlapping calls. See the [original rule and later checks](separation-plan.md). From the repository root, use the [S01 CSV](#start-with-one-file) and all 27 [S04 worksheets](#other-recordings) above. For the retrospective check of one encounter save the [S05 CSV](../SOURCES.md#s05-birth-encounter) as `$D/S05/Haifa_annotations.csv`. For the earlier movement check place the seven [S06](../SOURCES.md#s06-depth-and-posture) files for 106a, 114b, 119a, 061b, 078a, 085a and 090a in `$D/S06`. Keep original names and bytes. [separation.py](separation.py) checks each input against [inputs.sha256](inputs.sha256). The only manual step is acquiring the files.
