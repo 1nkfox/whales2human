@@ -1012,6 +1012,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#716](https://github.com/DenisSergeevitch/whales2human/pull/716). No discovery changed. [T-716](theories/current/matched-distractor.md) had only 12 contests on the second date. No progress change.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #262](https://github.com/DenisSergeevitch/whales2human/pull/262). No discovery changed and the progress bar is unchanged. [Does an uncommon coda type draw a quicker reply?](theories/failed/rare-invites.md) is retired: corrected gain −0.00069 on 2/7 dates (frozen −0.00061 on 1/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#717](https://github.com/DenisSergeevitch/whales2human/pull/717). No discovery changed. [T-717](theories/current/track-rejection.md) had just six matched outside marks on 23 May. No progress change.*
 
 *Reviewed 2026-12-21 in [#718](https://github.com/DenisSergeevitch/whales2human/pull/718). No discovery changed. [T-718](theories/failed/double-order.md) fails to beat repetition even with the best development fraction at the preselected margin.*

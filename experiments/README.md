@@ -20777,6 +20777,17 @@ cells with multiple references. H4 cell lines give row pairs, sign counts,
 number of references, hits for shifts from zero onward and whether any
 permutation can change the count. Earlier outputs are unchanged.
 
+## T-262
+
+[Does an uncommon coda type draw a quicker reply?](../theories/failed/rare-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/rare_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/rare_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00069** (2/7 dates), p = 0.8691 (shuffle) and 0.9640 (rotation), verdict `FAIL`, and −0.00023 on the later dates. The [report](../theories/failed/rare-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Fourth pulse screen
 
 [T-1271](../theories/failed/fourth-pulse-screen.md) - [plan](fourth-pulse-screen-plan.md).
