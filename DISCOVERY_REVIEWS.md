@@ -2703,3 +2703,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
+*Reviewed 2026-12-22 in [#1661](https://github.com/DenisSergeevitch/whales2human/pull/1661). No discovery changed. [Closing word](theories/failed/closing-word.md) asks whether one kind of coda from another whale is followed by the listener's silence. None was (28 silences after 460 heard codas, p = .80). No progress check moves.*
+
