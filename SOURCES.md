@@ -817,6 +817,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#670](https://github.com/DenisSergeevitch/whales2human/pull/670) | [T-670](theories/failed/axis-order.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) and [Jacobs et al. S06 v2](#s06-depth-and-posture) for 1,139 four-mark windows and horizontal and pitch path timing. No source files included. |
 | 2026-12-21 | @weals-theater · [#672](https://github.com/DenisSergeevitch/whales2human/pull/672) | [T-672](theories/current/midpoint.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. [Sharma et al. S01](#s01-dominica-dialogues) for exact REC, onset and role checks. No source data redistributed. |
 | 2026-12-21 | @weals-theater · [#691](https://github.com/DenisSergeevitch/whales2human/pull/691) | [T-691](theories/current/pivot-stress.md) | Reuse [Hersh et al. S02 v2](#s02-pacific-codas) dates and click intervals. Perturb one interior click, then rebuild W01 eligibility, issuance and peer comparisons. No data redistributed. |
+| 2026-12-21 | @weals-theater · [#704](https://github.com/DenisSergeevitch/whales2human/pull/704) | [T-704](theories/current/sensor-loss.md) | Reuse [Zaffina et al. S704C](#s704c-ceti-coverage) for the unit coverage audit. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5431,3 +5432,24 @@ not be verified. Links only. No sound or external code redistributed.
   See also the detection study credited under [S04](#s04-may-recordings).
 * [Click-separator example](https://github.com/Project-CETI/Click-separator/blob/8aee41a51bc997fde1e4ffef2fc5c815eab2639a/Audio/Clicks_example.wav)
   (96 kHz mono). SHA-256 `8b097aaf1a3b674213e5e3e44f4ec9351305e60e0fc79ba5f0de5f2df63f6043`.
+
+## S704C CETI coverage
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for the 2014–18 field
+records, Project CETI for the separate 2024 validation data, the
+field and annotation teams and Zaffina et al. for processing and
+release. The derived tables carry [CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+
+[T-704](theories/current/sensor-loss.md) checks data/manifest.csv
+(SHA-256 `d261f8e68e5da7cdbdac05dbb1954bf3b6c7809cfb0085ccdbb1efb16068f17d`)
+and the recorded hash for data/ceti2024/buzz_features.csv. We compared
+motion availability with unit-level summaries of median click rates,
+using dive and order fields for sensitivity checks. The data overlap
+[#682](https://github.com/DenisSergeevitch/whales2human/pull/682).
+
