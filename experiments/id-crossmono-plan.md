@@ -31,3 +31,17 @@ subset separately. For false link sensitivity pair the unchanged
 queries with each other time window in their file. Report issue
 rate (require <=5%) regardless of track labels. Reference sparsity,
 relative path delays, echoes and shared detections can bias either way.
+
+## Peak clutter follow-up
+
+After 5/64 recovered despite 44/64 on pooled timestamps. Try a
+fixed lower peak density. Rank the original channel 2 candidates
+within each integer second of the original receiving file by peak
+bandpass envelope, breaking ties by earlier mark. Keep up to eight
+per second. Halve the timing tolerance to 2.5 ms to reduce accidental
+coincidences. Cross both interventions so all four cells are visible.
+Retain all other settings including runner-up exclusion, reporting
+both recording splits, dates, distinct pairs, reversals and shifts.
+Apply the original criteria to the combined rule. As a diagnostic on
+the same anchor queries, count the true reference marks still within
+1 ms of an available channel 2 peak before lag scoring. No tuning.
