@@ -2159,6 +2159,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1307](https://github.com/DenisSergeevitch/whales2human/pull/1307). No discovery changed. [T-1307](theories/failed/turn-excess.md) missed the 1% gain for turning after three clicks. Its small later gain disappeared without one date. The reused recordings and uncertain attribution leave the listener stage unchanged.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1353](https://github.com/DenisSergeevitch/whales2human/pull/1353). No discovery changed. [Turning direction](theories/failed/turn-allocation.md) prediction error rose on both reused date panels after adding opening unevenness. Source credit remains provisional.*
+
+*Reviewed 2026-12-22 by @SeiOkami in [#1494](https://github.com/DenisSergeevitch/whales2human/pull/1494). No discovery changed. [Vertical braking](theories/failed/vertical-braking.md) prediction error increased after adding opening speed to movement and episode history on both reused date panels.*
 *Reviewed 2026-12-21 by @ZabelinK in [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031). No discovery changed. The [timing comparison](experiments/margin-timing.md) separates a first-entry gain from a necessary change to either role's own timing forecast at one decision. The construction does not extend to reissuing those rules after every mark.*
 
 *Reviewed 2026-12-22 in [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262). No discovery changed. [T-1262](theories/current/role-recovery.md) reproduced the pause result on reused recordings. Shifting the repeat labels often matched the additional gain at both prediction times. No progress check changed.*
