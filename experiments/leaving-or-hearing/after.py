@@ -51,3 +51,13 @@ for tag, (p, fs, c) in tags.items():
                 r[k].append(bool(((c[:, 0] > x) & (c[:, 0] <= y)).any()))
 for k, x in r.items():
     print(f"  {k}: {sum(x)} of {len(x)}")
+rng, n = np.random.default_rng(20261222), 38
+for x, y in ((.4, .2), (.4, .1), (.4, .05)):
+    hit = [v.verdict(*v.count([("", a, b) for a, b in zip(rng.random(n) < x, rng.random(n) < y)])) == "tied to leaving" for _ in range(4000)]
+    print(f"power at the share seen on the way down: {x:.0%} against {y:.0%} on the way up: {np.mean(hit):.0%}")
+d, u = v.count(v.rows(tags))
+half = 1.96 * np.sqrt(d + u - (d - u) ** 2 / n) / n
+print(f"way down less way up: {(d - u) / n:+.0%} of dives, rough 95% range {(d - u) / n - half:+.0%} to {(d - u) / n + half:+.0%}, dives taken as independent")
+k = [(a, b) for a, b in zip(r["first at the surface after coming up"], r["last at the surface before leaving"])]
+a, b = sum(x and not y for x, y in k), sum(y and not x for x, y in k)
+print(f"at the surface: only after coming up {a}, only before leaving {b}, two-sided p {v.sign(a, a + b):.4f}")
