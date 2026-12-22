@@ -26363,3 +26363,43 @@ Read may_windows.csv for the file-clock locators and may_summary.csv for per-fil
 
 The [post hoc click check](../theories/failed/obs403.md#click-predictions-in-all-six-cases) prints two crop views for each of six sw143a reference starts. Times are file seconds. Click offsets are milliseconds from the reference start in that crop. Expect five cases with a click within 0.7 ms in both views. At 47.4914 s neither view has one within the benchmark's 15 ms tolerance. Both detect the next four marked clicks. The original two CSVs still count coda starts only.
 
+## Matched replies and the tag wearer
+
+[T-959](../theories/failed/matched-wearer.md) · [Plan](matched-wearer-plan.md) · [Counts before scoring and recorded outputs](matched-wearer-checks.md) · [#959](https://github.com/DenisSergeevitch/whales2human/pull/959).
+
+Prepare `$D` as in [the Catch-up section of #929 at `d1959e3a`](https://github.com/lemonleks/whales2human/blob/d1959e3a00f24e68be9ceb4f3b61f05c4da987f8/experiments/README.md#catch-up), which fetches T-465's and T-738's code from [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) and [#738](https://github.com/DenisSergeevitch/whales2human/pull/738) and creates `$D/cu-env`. Put T-929's covariate code under `$D/t929` as in [#949](https://github.com/DenisSergeevitch/whales2human/pull/949). The inputs are checked against [matched-wearer.sha256](matched-wearer.sha256). From the repository root:
+
+```sh
+mkdir -p "$D/t929"
+git fetch https://github.com/DenisSergeevitch/whales2human pull/929/head
+git show d1959e3a00f24e68be9ceb4f3b61f05c4da987f8:experiments/catch_up.py > "$D/t929/catch_up.py"
+git show d1959e3a00f24e68be9ceb4f3b61f05c4da987f8:experiments/catch-up.sha256 > "$D/t929/catch-up.sha256"
+P="$D/cu-env/bin/python"
+"$P" -I experiments/matched_wearer.py "$D" --test
+"$P" -I experiments/matched_wearer.py "$D" --gate
+"$P" -I experiments/matched_wearer.py "$D"
+"$P" -I experiments/matched_wearer_check.py "$D" --test
+"$P" -I experiments/matched_wearer_check.py "$D" --gate
+"$P" -I experiments/matched_wearer_check.py "$D"
+"$P" -I experiments/matched_wearer.py "$D" --placebo-wj
+"$P" -I experiments/matched_wearer.py "$D" --null copied
+"$P" -I experiments/matched_wearer.py "$D" --null placebo
+```
+
+Tested with Python 3.13.3 and xlrd 2.0.2.
+
+- **`--test`** takes about 7 s: match-rule cases, and synthetic Δ −0.041 (null) and +0.393 (match world).
+- **`--gate`** takes under 1 s: 492 matched, 478 unmatched and 0 unknown cue codas ending inside retained silences, 75 permutation units, "evidence floor … met".
+- **The scored run** takes about 23 minutes, mostly the 2 × 499 permutation refits. Expect:
+  - matched O 234 and E_own 236.872050; unmatched 238 and 219.008880;
+  - Δ −0.146001 (date jackknife −0.292676 to 0.000674), permutation p_two 0.5840;
+  - "VERDICT: no difference detected";
+  - placebo Δ −0.207759.
+- **The recount** takes about 4 minutes. It prints Δ, the jackknife interval, the permutation p-values, the cohort and variant Δ and the band coefficients, all equal to the scorer's to six decimals. It does not print O, E_own or the hazard ratios.
+- **`--placebo-wj`** (post hoc, added after review) takes under 1 s: latest cue coda end 59.72 s after E_j, and the placebo coda is W_j for 0 of 970 cue codas.
+- **`--null copied`** and **`--null placebo`** (post hoc, added after the maintainer's review) take about 15 minutes each. Expect a mean permuted Δ of −0.102933 (central 95% −0.240496 to 0.048667) with p_two 0.5840 for the real labels, and −0.178109 (−0.315661 to −0.042156) with p_two 0.7160 for the placebo's.
+
+The complete scored and recount outputs are recorded verbatim in [matched-wearer-checks.md](matched-wearer-checks.md#scored-run-verbatim).
+
+No manual steps.
+
