@@ -14,6 +14,7 @@ import csv
 import hashlib
 import multiprocessing
 import sys
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -27,6 +28,7 @@ import array_codas as ac  # noqa: E402
 import far_groups as fg  # noqa: E402
 
 SAMOS = "https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/"
+VERSIONS = (3, 2)  # research quality, or intermediate where that is all there is
 SHIP = {"1706": "WTEE", "1705": "WTEG"}  # Oscar Elton Sette, Reuben Lasker
 STRAY, END, EDGE = 8, 0.4, 10.0  # loose clicks; ms from the largest delay; s to a gap in the recording
 DOUBLE = 1.5  # s: a coda with the rhythm of a run that began up to this much earlier is probably its echo
@@ -35,7 +37,7 @@ CODA = ["encounter", "start", "end", "clicks", "delay_ms", "level_db", "kind", "
 CODA += ["delay_sd_ms", "angle_deg", "noise_db", "sharp_db", "near", "likely", "flags"]
 NEAR = (3.0, 1.0)  # s before and after a run, and ms around its direction, where other clicks are counted
 LIKELY = (-2.16, 0.336, -0.804, -0.818)  # constant, sharp_db, log(1 + near), log(1 + 100 delay_sd_ms); see the card
-MINUTE = ["encounter", "start", "file", "clicks", "clicks_other_species", "directions", "noise_db", "noise_db_max"]
+MINUTE = ["encounter", "start", "file", "seconds", "clicks", "clicks_other_species", "directions", "noise_db", "noise_db_max"]
 MINUTE += ["speed_ms", "course", "heading", "array_heading", "array_turn"]
 
 
@@ -56,7 +58,7 @@ def encounters():
 
 
 def midnight(name):
-    return datetime.fromisoformat(name)
+    return datetime.fromisoformat(name[:10])
 
 
 def fetch(job):
@@ -75,12 +77,25 @@ def fetch(job):
     ac.subprocess.run(command, input=y.tobytes(), check=True)
 
 
+def fetch_track(folder, name):
+    for version in VERSIONS:
+        path = folder / Path(name.format(version)).name
+        if path.exists():
+            return
+        try:
+            path.write_bytes(urllib.request.urlopen(SAMOS + name.format(version)).read())
+            return
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or version == VERSIONS[-1]:
+                raise
+
+
 def track_files(e):
     """The ship's daily files that cover an encounter and the half hour before it."""
     w = [ac.when(s) for s in e["files"]]
     day, last, out = (min(w) - timedelta(minutes=30)).date(), (max(w) + timedelta(minutes=15)).date(), []
     while day <= last:
-        out.append(f"{SHIP[e['cruise']]}/2017/{SHIP[e['cruise']]}_{day:%Y%m%d}v30001.nc")
+        out.append(f"{SHIP[e['cruise']]}/2017/{SHIP[e['cruise']]}_{day:%Y%m%d}v{{}}0001.nc")
         day += timedelta(days=1)
     return out
 
@@ -92,12 +107,12 @@ def ship(data, e, seconds):
     """
     parts = []
     for name in track_files(e):
-        path = data / "samos" / Path(name).name
-        if path.exists():
+        path = next((q for v in VERSIONS if (q := data / "samos" / Path(name.format(v)).name).exists()), None)
+        if path:
             f = netcdf_file(path, "r", mmap=False)
             parts.append(np.column_stack([f.variables[k][:].astype(float) for k in ("time", "PL_SPD", "PL_CRS", "PL_HD")]))
         else:
-            print(f"{e['encounter']}: {path.name} is missing, so some headings and turns stay empty", file=sys.stderr)
+            print(f"{e['encounter']}: {Path(name).name} is missing, so some headings and turns stay empty", file=sys.stderr)
     if not parts:
         return np.full((5, len(seconds)), np.nan)
     first = min(ac.when(s) for s in e["files"]).replace(second=0)
@@ -174,12 +189,16 @@ def build(data, e, pool):
     for part in ac.segments(e["files"]):
         base = (ac.when(part[0]) - zero).total_seconds()
         found = pool.map(minute, [(data, e["wire"], x) for x in ac.neighbours(part)], chunksize=2)
-        for i, (c, level) in enumerate(found):
+        ends = [base]
+        for i, (c, level, sound) in enumerate(found):
             c[:, 0] += base + ac.MINUTE * i
+            if sound < ac.MINUTE:
+                ends += [base + ac.MINUTE * i + sound, base + ac.MINUTE * (i + 1)]
             good = c[:, 3] < ac.HIGH
-            minutes.append([base + ac.MINUTE * i, part[i], good.sum(), (~good).sum(), directions(c[good, 2]), level])
-        noise, end = np.concatenate([level for _, level in found]), base + ac.MINUTE * len(part)
-        c = np.concatenate([c for c, _ in found])
+            minutes.append([base + ac.MINUTE * i, part[i], f"{sound:.0f}", good.sum(), (~good).sum(), directions(c[good, 2]), level])
+        noise = np.concatenate([level for _, level, _ in found])
+        ends = np.array([*ends, base + ac.MINUTE * len(part)])
+        c = np.concatenate([c for c, *_ in found])
         c = c[np.argsort(c[:, 0], kind="stable")]
         for r in ac.table(c):
             every.append(r[0] + np.concatenate([[0], np.cumsum(r[7])]))
@@ -188,7 +207,7 @@ def build(data, e, pool):
                 beside = c[np.searchsorted(c[:, 0], r[0] - NEAR[0]) : np.searchsorted(c[:, 0], r[1] + NEAR[0], "right")]
                 own = (beside[:, 0] >= r[0] - 1e-6) & (beside[:, 0] <= r[1] + 1e-6)
                 others = int((~own & (np.abs(beside[:, 2] - r[3]) < NEAR[1])).sum())
-                codas.append((*r, others, spread(c, r), np.median(near), min(r[0] - base, end - r[1])))
+                codas.append((*r, others, spread(c, r), np.median(near), np.abs(np.subtract.outer(ends, r[:2])).min()))
     began, double = np.array([a[0] for a in every]), []
     for r in codas:
         lo, hi = np.searchsorted(began, (r[0] - DOUBLE, r[0]))
@@ -224,10 +243,22 @@ def build(data, e, pool):
     return rows, table
 
 
+def length(path):
+    """Seconds of sound in a FLAC file, from its header."""
+    with path.open("rb") as f:
+        head = f.read(26)
+    return (int.from_bytes(head[21:26], "big") & (1 << 36) - 1) / ac.FS
+
+
 def minute(job):
+    """Clicks and noise of a minute, and its seconds of sound. A few files stop early: nothing after that counts."""
     data, wire, x = job
     ac.wiring = lambda stem: wire
-    return ac.one_minute((data, *x))
+    (c, level), sound = ac.one_minute((data, *x)), length(data / "S08C" / f"{x[0]}.flac")
+    if sound > ac.MINUTE - 0.1:
+        return c, level, float(ac.MINUTE)
+    level = level[: max(1, int(sound * 2))]
+    return c[c[:, 0] < sound], np.pad(level, (0, 2 * ac.MINUTE - len(level)), mode="edge"), sound
 
 
 def main():
@@ -247,9 +278,7 @@ def main():
             jobs = [(args.data, s, *x) for e in chosen.values() for s, x in e["files"].items()]
             pool.map(fetch, jobs, chunksize=1)
             for name in sorted({x for e in chosen.values() for x in track_files(e)}):
-                path = args.data / "samos" / Path(name).name
-                if not path.exists():
-                    path.write_bytes(urllib.request.urlopen(SAMOS + name).read())
+                fetch_track(args.data / "samos", name)
             return
         for e in chosen.values():
             a, b = build(args.data, e, pool)

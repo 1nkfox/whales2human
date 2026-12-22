@@ -4,6 +4,7 @@ How good is hawaii-codas.csv? Development encounters only. The rules are in hawa
   plant   hides codas in the recordings and counts what the finder returns: --out/planted.csv
   draw    draws the blind sample as pictures: --out/pictures/*.png, and the answers: --out/key.csv
   draw-second  the same for the second sample, which tests the column `likely`
+  draw-third   the same for the dates that were not used to develop the table
 hawaii_codas_score.py then prints the numbers.
 Needs numpy, scipy and flac; draw also needs matplotlib.
 """
@@ -41,9 +42,9 @@ def all_runs(data, e, pool):
     for part in ac.segments(e["files"]):
         base = (ac.when(part[0]) - hc.midnight(e["encounter"])).total_seconds()
         found = pool.map(hc.minute, [(data, e["wire"], x) for x in ac.neighbours(part)], chunksize=2)
-        for i, (c, _) in enumerate(found):
+        for i, (c, *_) in enumerate(found):
             c[:, 0] += base + ac.MINUTE * i
-        out += ac.table(np.concatenate([c for c, _ in found]))
+        out += ac.table(np.concatenate([c for c, *_ in found]))
     return out
 
 
@@ -220,6 +221,27 @@ def second_sample():
     return [out[k] for k in rng.permutation(len(out))]
 
 
+def third_sample():
+    """Codas of the other dates: up to 60 with `likely` of 0.5 or more and 30 below, at most 10 of one date."""
+    rng, out = np.random.default_rng(SEED + 2), []
+    with (HERE / "hawaii-codas.csv").open(newline="") as f:
+        codas = [r for r in csv.DictReader(f) if r["encounter"] not in DEVELOPMENT]
+    for likely, n in ((True, 60), (False, 30)):
+        some, used = [r for r in codas if (float(r["likely"]) >= 0.5) == likely], {}
+        for k in rng.permutation(len(some)):
+            r, day = some[k], some[k]["encounter"][:10]
+            if sum(used.values()) < n and used.get(day, 0) < 10:
+                used[day] = used.get(day, 0) + 1
+                out.append(("coda", r["encounter"], float(r["start"]), float(r["end"]), float(r["delay_ms"]), "coda",
+                            r["flags"], "likely" if likely else "unlikely"))  # fmt: skip
+    places = sorted({r["encounter"] for r in codas})
+    for what in ["hidden"] * 10 + ["empty"] * 10:
+        e = hc.encounters()[name := places[rng.integers(len(places))]]
+        t = start_of(e, list(e["files"])[rng.integers(len(e["files"]))]) + rng.uniform(8, 48)
+        out.append((what, name, t, t + rng.uniform(0.4, 1.5), rng.uniform(-0.85, 0.85) * e["full"], what, "", ""))
+    return [out[k] for k in rng.permutation(len(out))]
+
+
 def part_of(name, t):
     """Many or few clicking whales, by detection: 53, 121, 291, 264 and 266 against 58 to 63, 123 and 287."""
     if name == "2017-07-19":
@@ -278,7 +300,8 @@ def picture(job):
     truth = ""
     if what == "hidden":
         rng = np.random.default_rng([SEED, number])
-        wave = next(w for s in list(e["files"])[::7] if (w := stock_wave((data, e, s))) is not None)
+        source = e if name in DEVELOPMENT else hc.encounters()[DEVELOPMENT[1]]  # elsewhere loud clicks are rare
+        wave = next(w for s in list(source["files"])[::7] if (w := stock_wave((data, source, s))) is not None)
         t0, t1, n, delay, level = ac.plant(x, e["wire"], wave, rng, [t0])[0]
         truth = f"{n} clicks, {level:.1f} dB"
         start, end = start_of(e, stem) + t0 - ac.MARGIN, start_of(e, stem) + t1 - ac.MARGIN
@@ -341,11 +364,15 @@ def window(job):
     plt.close(fig)
 
 
-def draw_second(data, out, pool):
+def draw_new(data, out, pool, sample=None):
     (out / "pictures").mkdir(parents=True, exist_ok=True)
-    rows = pool.map(picture, [(data, out, k + 1, x) for k, x in enumerate(second_sample())], chunksize=2)
+    rows = pool.map(picture, [(data, out, k + 1, x) for k, x in enumerate((sample or second_sample)())], chunksize=2)
     with (out / "key.csv").open("w", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows([KEY, *rows])
+
+
+def draw_third(data, out, pool):
+    draw_new(data, out, pool, third_sample)
 
 
 def draw(data, out, pool):
@@ -364,12 +391,12 @@ def draw(data, out, pool):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
-    ap.add_argument("task", choices=("plant", "draw", "draw-second"))
+    ap.add_argument("task", choices=("plant", "draw", "draw-second", "draw-third"))
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--out", type=Path, default=Path("."))
     args = ap.parse_args()
     with multiprocessing.get_context("fork").Pool(args.procs) as pool:
-        {"plant": plant, "draw": draw, "draw-second": draw_second}[args.task](args.data, args.out, pool)
+        {"plant": plant, "draw": draw, "draw-second": draw_new, "draw-third": draw_third}[args.task](args.data, args.out, pool)
 
 
 if __name__ == "__main__":
