@@ -34548,3 +34548,31 @@ python3 vertical_tables.py replay
 ```
 
 Expect +0.3567, +0.2078 without 15 June 2020, +0.1868 with the range removed, and +0.1311 for the strict forecast.
+
+## Neighbours and the course of the group
+
+**Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and both sets of forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv)).
+
+```sh
+cd experiments/adeon
+python3 season_tables.py replay
+```
+
+Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled course, +0.0448 (-0.0322 to 0.2649) for B, a common velocity of +0.4217 and a shared depth of +0.2372.
+
+**From the audio.** [Group keeps its course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+for R in ble_amar508 ble_amar501 wil_amar511 wil_amar379 sav_amar510 sav_amar505; do
+  python3 scan.py index "${R%%_*}/adeon_$R" "$D/$R" && python3 scan.py screen "$D/$R" && python3 scan.py detect "$D/$R" && python3 scan.py track "$D/$R" "$D/$R.pkl"
+done
+T="$D/ble_amar508.pkl $D/ble_amar501.pkl $D/wil_amar511.pkl $D/wil_amar379.pkl"
+python3 season.py $T
+python3 season.py $T --decoy
+python3 season_tables.py write $T
+python3 season_checks.py $T --table season-recordings.csv
+```
+
+The last command holds the simulated whales and takes 15 to 25 minutes. `season_figure.py` draws the figure. Expect the simulated whales to pass test A in 4, 40, 44 and 64 of 100 runs. Add the six track files of 2018-2020 from BLE, SAV and WIL and `--draws 0` for all three seasons: +0.0129 (-0.0299 to 0.0555) given the pooled course, 1,297 forecasts.

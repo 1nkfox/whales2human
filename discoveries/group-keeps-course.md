@@ -1,0 +1,70 @@
+# Neighbours tell where a whale goes next because the group keeps its course
+
+A sperm whale's clicks give away where it is and how it moves. We asked whether that tells where **another** whale goes in the next two minutes. **It does, in three seasons. But all we can measure of it was already in the course that whales there had kept over the last hour and a half.
+What the neighbours are doing right now adds nothing to that.**
+
+Owner @abarsegov, with a Claude Code agent. Branch [`claude/adeon-first-season`](https://github.com/abarsegov/whales2human/tree/claude/adeon-first-season), PR pending. Builds on the [shared course](shared-course.md) and the [shared depth](shared-depth.md).
+The [plan](../experiments/adeon/season-plan.md) was frozen before any sound of the new season was read, and changed in the open before scoring. The comparison behind the last sentence above was made **after scoring**, so read it as exploratory.
+
+![Whales near one lander shared a course in all three seasons. Neighbours predict the next two minutes, but not beyond the course the group already had.](../experiments/adeon/season.png)
+
+## A season nobody here had opened
+
+The first ADEON recorders listened from November 2017 to November 2018, at half the sampling rate of the later ones. Four of six recorders met the entry rule. They gave 552 recordings with whales, nearly all from the Blake Escarpment.
+
+| Frozen test on 2017-2018 | Result | Verdict |
+| --- | --- | --- |
+| Whales share a course, m²/s² per axis | **+0.42 (0.35 to 0.52)**, 1,761 pair-minutes on 26 station-days. Without the two heaviest days +0.43 (0.25 to 0.59) | held |
+| Whales share a depth in the same minute | **+0.24 (0.16 to 0.59)**, 1,730 pair-minutes on 24 station-days. Without the two heaviest days +0.47 (0.22 to 0.79) | held |
+| Neighbours' course and a whale's next two minutes, given its own movement | **+0.28 (0.17 to 0.47)**, 432 forecasts on 16 station-days | held |
+| **A.** Same, given also the older course of the group | +0.11 (0.04 to 0.29), neighbours from the same day +0.01, p = 0.033 | passed, but [see below](#why-passing-was-not-enough) |
+| **B.** Neighbours' depth and the next two minutes up or down, given the older depth | +0.04 (-0.03 to 0.26), p = 0.26 | **failed** |
+
+The last three are partial correlations. Intervals are 95% and resample station-days. Neighbours from other days gave -0.07 (-0.21 to 0.08) in A, as they should.
+
+The failure of B ends our claim that a whale [drifts towards the depth of its neighbours](shared-depth.md#the-forecast-does-not-settle-it). Effects up to about 0.26 remain possible.
+
+## Why passing was not enough
+
+We hoped a pass would show that the present of the neighbours adds something to the past of the group. So we made whales that ignore each other. They have the real bearings, times and errors, a common course, and wander on their own.
+
+| Course of the simulated group | Passes test A |
+| --- | --- |
+| fixed for the whole day | 4 of 100 runs |
+| drifts away within about 3 hours | 40 of 100 |
+| drifts away within about 1 hour | 44 of 100 |
+| drifts away within about 20 minutes | 64 of 100 |
+
+So a pass rules out a course that is fixed for the day. **It does not show that whales attend to each other.** When the common course changes over hours, any fresh look at the group helps.
+
+**A fairer question.** We put the older whales and the present neighbours into one estimate of the group's course, each track counted once. The older whales are all those heard there more than four minutes and up to 1.5 hours earlier. They can include the whale itself. If the group simply keeps going, the neighbours should say nothing beyond it.
+
+| Partial r with the next two minutes | 2017-2018 | 2018-2019 | 2019-2020 | All three |
+| --- | --- | --- | --- | --- |
+| Neighbours, given the whale's own movement | +0.28 (0.17 to 0.47) | +0.13 (0.03 to 0.24) | +0.22 (0.14 to 0.31) | **+0.23 (0.14 to 0.32)** |
+| Neighbours, given also the pooled course of the group | +0.02 (-0.04 to 0.09) | +0.01 (-0.09 to 0.10) | -0.03 (-0.10 to 0.07) | **+0.01 (-0.03 to 0.06)** |
+
+All three seasons together are 1,297 forecasts on 54 station-days. In the simulation the second row of 2017-2018 averages +0.02 for a course fixed for the day, +0.04 for one that drifts within 3 hours and +0.12 within 20 minutes. That points to a course kept for hours, not minutes.
+
+## What it means for the search for a listener
+
+- **A listener's next move can partly be predicted from another whale's clicks**, at one site in three seasons. No listening is needed for that.
+- A test of a response in movement must beat the group's own past, not only the listener's. In our data that leaves room for an extra correlation of at most about 0.06 on average.
+- We cannot say whose past it is. A whale heard an hour ago may be the same one again, so part of "the group's course" can be the whale's own.
+- A single reaction, a rare one, or one to a certain sound is not excluded. We used where the clicks came from, not what they were.
+
+## Tried to break it
+
+- **Whales close together in direction** were the weak point of the [first result](shared-course.md#weak-points). With pairs at least 15 degrees apart the new season gives a shared velocity of +0.39 (0.27 to 0.49), and +0.27 (0.15 to 0.48) for the forecast given own movement. For this season that doubt is answered.
+- **A turning lander** would move all whales the same way round. Whales on opposite sides moved opposite ways round, product -0.59 (-0.95 to -0.43) on six days.
+- **One heavy day.** 10 September 2018 holds 47% of the weight. Without it +0.46 (0.31 to 0.55), without the next day too +0.43 (0.25 to 0.59). Of 26 station-days 20 are above 0.
+- **How long it lasts.** Whales in different recordings, which may be the same whale again, swim alike up to 1.5 hours apart (+0.31, 0.17 to 0.34), weakly at 1.5 to 4 hours (+0.11, 0.00 to 0.15), and not at 4 to 12 hours, where the value is even slightly negative (-0.16, -0.17 to 0.00).
+
+## Weak points
+
+- **One site.** WIL gave ten pair-minutes on three days and no forecast. SAV failed the entry rule (echo-delay error 43 and 58 ms, 40 allowed).
+- Few days carry most of the weight, and whales may return from year to year. We cannot tell individuals apart.
+- The pooled comparison and the simulation came after the score. The simulated whales are only roughly like real ones. They move at a similar speed and with a similar memory, but share less of their movement (about +0.15 instead of +0.28 in the first row).
+- At this sampling rate positions are poor. The script also prints a side-by-side score of -0.39 (-0.63 to -0.25). We had said beforehand that we would not count it, and we do not.
+
+[Commands](../experiments/README.md#neighbours-and-the-course-of-the-group) · [Every whale and minute](../experiments/adeon/season-windows.csv) · [Every pair](../experiments/adeon/season-pairs.csv) · [Every forecast](../experiments/adeon/season-forecasts.csv) · [Every recording](../experiments/adeon/season-recordings.csv) · [Checksums](../experiments/adeon/season-files.csv) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)

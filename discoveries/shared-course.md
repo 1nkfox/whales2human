@@ -65,7 +65,7 @@ This is one encounter, and the rule that joins the pieces of a track was written
   the main value (0.173), so the planned test rules this out only barely. In the Bahamas the whales moved at 1 m/s. A 1964 survey reports near-bottom peaks of about 0.26 m/s ([source](../SOURCES.md#sautec-tongue-of-the-ocean-currents)).
 - **A plan made earlier.** The whales may have set off together and simply keep going. We added the course of the group in the previous hour and a half to the forecast ([`earlier.py`](../experiments/adeon/earlier.py)).
   It is a strong predictor, even for a whale with no neighbour in the recording (partial r = +0.39). The present neighbours still add to it: +0.14 (0.00 to 0.25) in 2019-2020, +0.13 (0.05 to 0.22) in 2018-2019, with nothing from the future.
-  With the leak it was +0.18 and +0.15. **We did this after the main test, so it is exploratory.** We froze the same comparison for the four deployments that had no tracks yet. They gave no forecast at all, so **it still waits for an independent test**.
+  With the leak it was +0.18 and +0.15. **We did this after the main test, so it is exploratory.** We froze the same comparison for the four deployments that had no tracks yet. They gave no forecast at all. A third season [answered it](group-keeps-course.md#why-passing-was-not-enough): the neighbours add nothing beyond the course that whales there had kept.
 - **Something they all meet now**, such as prey, a slope or a sound. The data cannot separate this from attention to neighbours. It is the rival that remains. The whales also [hunt at similar depths](shared-depth.md), as one food layer would suggest.
 
 So this is a fact about what whales share, and **not evidence that they listen**. It does set a trap for listener studies. A neighbour's sounds carry its position, its position carries the group's
@@ -75,7 +75,7 @@ course, and the recipient swims that course too. Any test of a response in movem
 
 The gains in this list belong to the planned forecast, with the leak.
 
-- **Whales close together in direction.** Keep only pairs at least 15 degrees apart (without CHB) and the test value drops to +0.101 (-0.034 to 0.188), the gain of the planned forecast to 3.6% (-2.1 to 6.8). The Bahamas and opposite-side
+- **Whales close together in direction** (a [third season](group-keeps-course.md#tried-to-break-it) gives +0.39, 0.27 to 0.49, for pairs at least 15 degrees apart, so this doubt is smaller now). Keep only pairs at least 15 degrees apart (without CHB) and the test value drops to +0.101 (-0.034 to 0.188), the gain of the planned forecast to 3.6% (-2.1 to 6.8). The Bahamas and opposite-side
   results do not depend on such pairs. We found no sign that they are echoes. Close pairs share click times no more often than distant ones.
 - **One site dominates.** BLE gives 24 of the 31 station-days and 98% of the pair-windows. This is one site in another season, not another population. SAV agrees on three days (+0.107). WIL has three pair-windows and shows nothing. Without the heaviest day the value is +0.167 (0.036 to 0.282).
 - **Three deployments did not enter.** VAC and HAT failed the calibration (83% and 72% of loud clicks on the ellipsoid, 90% needed). JAX had no whale with enough surface echoes to find the vertical. CHB entered by the letter of the rule with 13 pair-windows from one recording.

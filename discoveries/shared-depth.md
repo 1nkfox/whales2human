@@ -1,6 +1,6 @@
 # Whales that hunt together hunt at similar depths
 
-Sperm whales in a group keep [one course](shared-course.md) while they hunt. **At any one minute they also hunt at similar depths.** Whether a whale also moves towards the depth of its neighbours is not settled.
+Sperm whales in a group keep [one course](shared-course.md) while they hunt. **At any one minute they also hunt at similar depths.** A drift towards the depth of its neighbours [failed](group-keeps-course.md) in a third season.
 
 Owner @abarsegov, with a Claude Code agent. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257), builds on the shared course. The plan came first, but its forecast [looked ahead](#the-forecast-does-not-settle-it), so read that part as exploratory. Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
@@ -47,7 +47,7 @@ So we compare with neighbours borrowed from another recording of the same day. T
 **This does not reach the usual bar.** The depth of whales in recordings up to 1.5 hours earlier does not explain the effect in 2019-2020 (+0.19, 0.10 to 0.33), but in @palsol's simulation that control leaves +0.03 to +0.06 by itself.
 By phase of the dive nothing is clear: sinking whales +0.12 (-0.02 to 0.27), level +0.09 (-0.04 to 0.23), rising +0.01 (-0.13 to 0.24). All of these checks were made after the main test.
 
-The simplest reading is one food layer. **This is not evidence that a whale listens.** The recordings of 2017-2018 have not been scored yet and are the next test of the drift.
+The simplest reading is one food layer. **This is not evidence that a whale listens.** **The recordings of 2017-2018 then failed to show the drift**: +0.04 (-0.03 to 0.26), p = 0.26 against the same day. The shared depth itself [held there](group-keeps-course.md).
 
 **Tags have shown one such pair before.** In Norway two whales, sw19_241a and b, dived in step: their depths correlate at +0.50 over 994 minutes ([T-339](../theories/failed/buzz-copy.md#after-scoring-two-whales-diving-in-step)). They are the only Norwegian tag pair with [evidence of being close together](../theories/failed/norway-pair-separation.md). Our whales are not tagged, but there are many pairs.
 

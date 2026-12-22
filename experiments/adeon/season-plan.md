@@ -89,3 +89,18 @@ A neighbour that reaches a patch or a current first would also help the forecast
 | SAV AMAR505 | 90.7% | 58 ms | 5.3° | no |
 
 Written before scoring.
+
+## Outcome, scored once on 2026-12-22
+
+BLE AMAR508, BLE AMAR501, WIL AMAR511 and WIL AMAR379 with the code of commit 1c51f5f7.
+
+| | Result | Same day, other recording | Verdict |
+| --- | --- | --- | --- |
+| A | +0.114 (0.045 to 0.285), 432 forecasts on 16 station-days, all from BLE. Without the largest day +0.144 | +0.006, p = 0.033 | **met** |
+| B | +0.045 (-0.032 to 0.265), 714 forecasts on 15 station-days | +0.015, p = 0.26 | **failed** |
+| C | common velocity +0.422 (0.348 to 0.518), depth +0.237 (0.163 to 0.588), A without the older course +0.279 (0.166 to 0.466) | | met |
+| Neighbours from other days, A | -0.070 (-0.207 to 0.082) | | as it should be |
+
+**The rule for A was too weak for the question.** It does reject a course that is fixed for the day: simulated whales that ignore each other then pass in 4 of 100 runs. But if their common course drifts within 3 hours they pass in 40, within 1 hour in 44.
+We therefore do not count A as evidence that whales attend to each other.
+[Result and the fairer comparison](../../discoveries/group-keeps-course.md).
