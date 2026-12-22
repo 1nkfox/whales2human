@@ -16268,3 +16268,20 @@ Expect maximum matched counts 2,580 and 5,178, rising to 2,715 and
 5,178 with either one-second displacement. Both programs verify the
 input hash. The second uses a separate maximum-flow implementation.
 
+## Within-minute depth shape
+
+[T-701 plan](bend-minute-plan.md) · [Report](../theories/failed/bend-minute.md).
+Use the separate [S148M archive](../SOURCES.md#s148m-norwegian-minute-records)
+outside the repository. Both programs check the data SHA-256.
+Tested with Python 3.14.6, rdata 1.1.0, pandas 3.1.2 and NumPy
+2.5.5. POSIXct warnings leave numeric seconds.
+
+```sh
+python3 -IB experiments/bend_minute.py "$D/Manuscript_mtab_etab.Rd" --details
+python3 -IB experiments/bend_minute_check.py "$D/Manuscript_mtab_etab.Rd"
+```
+
+Expect 13 marked of 70 and 53 of 216. Base → cue mean absolute
+error 3.0400 → 3.0418 and 3.0241 → 3.1940 m. Zero gives 2.6675
+and 2.4847 m.
+

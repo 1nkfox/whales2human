@@ -860,3 +860,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#700](https://github.com/DenisSergeevitch/whales2human/pull/700). No discovery changed. [Stroke counts](theories/failed/stroke-clock.md) differed across devices on the same whale, a separate endpoint from the feeding flags.*
 
+*Reviewed 2026-12-21 in [#701](https://github.com/DenisSergeevitch/whales2human/pull/701). No discovery changed. A [zero departure](theories/failed/bend-minute.md) forecast beat the adjusted rule on two reused deployments.*
+

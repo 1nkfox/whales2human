@@ -307,5 +307,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-697 · Middle gap reversals](rhythm-bend.md) | The middle gap switched sides in 40 of 520 exposed and 40 of 336 other pairs. Brier loss rose from 0.103391 to 0.104417. | Validate the fourth click and its source on new synchronized receivers before testing rhythm reversals. |
 | [T-698 · Skipped beats](ticks.md) | Fitted vs last-gap accuracy was .3657 vs .4057 on 9,239 S02 calls and .2424 vs .2430 on 157 S03 calls. | On new dates test openings independently flagged for multiple beats. |
 | [T-700 · Interchangeable stroke counts](stroke-clock.md) | Neither double deployment permits one common set of detected strokes. | Check stroke-level timing and detector settings. |
+| [T-701 · Departure from a straight depth path](bend-minute.md) | Zero beat the buzz update on both 2017 pairs. | Use synchronized samples to resolve when the path bends. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
