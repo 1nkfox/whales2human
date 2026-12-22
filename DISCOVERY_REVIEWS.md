@@ -1179,3 +1179,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#997](https://github.com/DenisSergeevitch/whales2human/pull/997). No discovery changed. [T-997](theories/failed/faint-groups.md) tests the alternative raised in the #404 reviews: that unmarked faint codas from other whales, ending just before a wearer coda, explain the 2018 post-coda shortage. Exploratory, on recordings already examined. Counting every possible faint coda above the search threshold moves T-124's ratio from 0.63 to 0.72 (0.45–0.99), with 87% recovery of planted faint codas. Under the frozen rule the alternative does not explain the shortage, but the 2018 interval now reaches about 1. A paired-tag check added after scoring was not informative.*
 
+*Reviewed 2026-12-21 in [#998](https://github.com/DenisSergeevitch/whales2human/pull/998). No discovery changed. [T-998](theories/current/closing-support.md) bounds allocations of old waits and compares simulated effort. It does not update W01 or add recipient observations.*
+
