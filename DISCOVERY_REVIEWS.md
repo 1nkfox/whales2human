@@ -1672,6 +1672,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#223](https://github.com/DenisSergeevitch/whales2human/pull/223). The [W01 advance-warning check](theories/failed/advance-warning.md) qualifies advance warning, not the original inclusive zero-to-two result: one- or two-click alerts gave 63 in S01 and 73 in S02 (equal-date yields 49.45% and 19.58%); 195 of 285 S02 triggers occurred at the final click. The advance-warning advantage did not transfer to S02. See the [replay and breakdown](experiments/runs/2026-12-20-w01-advance-warning/README.md).*
 
+2026-12-22 · @weals-theater · [#1150](https://github.com/DenisSergeevitch/whales2human/pull/1150). No discovery changed. [T-1150](theories/current/coda-1150.md) This is a finite simulation using idealized distances. It measures no field direction, hardware fault, source identity or whale behavior.
+
 *Reviewed 2026-12-21 by @ZabelinK in [#980](https://github.com/DenisSergeevitch/whales2human/pull/980). No discovery changed. The [track comparison](experiments/track-roles.md) bounds a forecast difference under alternate labels on reused recordings. It cannot identify a listener.*
 
 2026-12-22 · @weals-theater · [#1149](https://github.com/DenisSergeevitch/whales2human/pull/1149). No discovery changed. [T-1149](theories/failed/coda-1149.md) The primary contrast failed at matched tempo. The novelty result depends on the reference library.
