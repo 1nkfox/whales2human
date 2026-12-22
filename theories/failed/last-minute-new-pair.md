@@ -23,7 +23,7 @@ A second program sharing no code finds the same four stays, 0 and 1.
 
 ## Limits
 
-One date, 12 dives. Few codas were made at the surface: 4% of those on 133a and 20% on 133b lie above 10 m.
+One date, 12 dives. Few codas are listed while the tagged whale is above 10 m: 4% on 133a and 20% on 133b.
 Which codas the table lists is not the same as which were made.
 
 ## What would settle it
