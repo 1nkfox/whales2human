@@ -821,3 +821,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#674](https://github.com/DenisSergeevitch/whales2human/pull/674). No discovery changed. [Coda label disagreement](theories/failed/label-dispute.md) failed its predicted direction on nine reused dates.*
 
+*Reviewed 2026-12-21 in [#675](https://github.com/DenisSergeevitch/whales2human/pull/675). No discovery changed. [Reducing every forecast](theories/failed/upper-smooth.md) outperformed waiting for both marks on one Gulf trio.*
+

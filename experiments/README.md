@@ -15765,3 +15765,21 @@ python3 -IB experiments/label-dispute_check.py "$D" "$D/label-dispute.txt"
 
 Brier loss fell from 0.051669 to 0.051127 on 723 codas but the coefficient was negative in every fold.
 
+## Range of movement in the Gulf
+
+[T-675 plan](upper-smooth-plan.md) · [Report](../theories/failed/upper-smooth.md).
+Save the [S174G report](../SOURCES.md#s174g-gulf-trio) outside the
+checkout as `$D/3041.pdf`. Both programs use [gulf_ascent.py](gulf_ascent.py)
+to verify report and image hashes. Tested with Python 3.14.6,
+NumPy 2.5.5, SciPy 1.18.1, Pillow 13.0.0, pypdf 7.4.2 and rdata 1.1.0.
+
+```sh
+python3 -IB experiments/upper_smooth.py "$D/3041.pdf" --details
+python3 -IB experiments/upper_smooth_check.py "$D/3041.pdf"
+```
+
+Expect 53 two-source minutes, MAE 40.377 → 34.460 m. For all 117
+minutes the base, gated and unconditional reductions give MAE 39.094,
+36.414 and 33.829 m. The independent implementation returns error
+sums multiplied by five of 22870, 21302 and 19790.
+
