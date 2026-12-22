@@ -2486,6 +2486,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513). No discovery changed. [Following an interval during overlap](theories/failed/follow-gap.md) missed the planned error reduction. The next-gap comparison leaves the paired-start arrival result and all progress checks unchanged.*
 
 *Reviewed 2026-12-22 in [#1520](https://github.com/DenisSergeevitch/whales2human/pull/1520). No discovery changed. The [burst forecast](theories/failed/rhythm-bursts.md) failed on reused dates. A small two-tag subset favored the opposite direction and needs independent encounters. No progress check changed.*
+*Reviewed 2026-12-20 in [#348](https://github.com/DenisSergeevitch/whales2human/pull/348). No discovery changed. The [closing-gap voice check](theories/current/closing-voice.md) compared the pulse spacing of the clicks after a W01 closing gap with the coda's earlier clicks: 0 of 30 focal and 1 of 17 non-focal development tails differed by more than 0.10 ms, but in 26 of 30 focal events at least one companion's spacing lies within 0.10 ms of the caller's and in 20 none is separable, so [W01](discoveries/closing.md) stays a forecast of the annotation and whose clicks it counts stays open.*
 
 *Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
@@ -2494,8 +2495,30 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#175](https://github.com/DenisSergeevitch/whales2human/pull/175). No discovery changed. The [buzz gap forecast](theories/current/paired-lull.md) improved on two of four deployments. The test required three. These shared encounters leave the prediction inconclusive.*
 
+*Reviewed 2026-12-20 in [#181](https://github.com/DenisSergeevitch/whales2human/pull/181). No discovery changed. [Renewed fast clicks](theories/current/buzz-bin.md#why-can-start-records-disagree) accompanied both disputed starts in the 2005 trio. Scoring starts gave two disagreements and scoring any overlap gave 43. The cause remains uncertain.*
+
+*Reviewed 2026-12-20 in [#289](https://github.com/DenisSergeevitch/whales2human/pull/289) by @Waland2. No discovery changed. [Adult-like clicks and calf ascent](theories/current/calf-ascent.md) tested a different sound and recipient. Holding depth beat the adjustment on four dives from one calf.*
+
+*Reviewed 2026-12-20 in [#312](https://github.com/DenisSergeevitch/whales2human/pull/312). No discovery changed. [T-312](theories/failed/zero-pause.md) lost on both dates with documented regular trains.*
+
+*Reviewed 2026-12-21 in [#360](https://github.com/DenisSergeevitch/whales2human/pull/360). No discovery changed. [T-360](theories/failed/joint-search.md) failed the positive prediction on July 1.*
+
+*Reviewed 2026-12-21 in [#367](https://github.com/DenisSergeevitch/whales2human/pull/367). No discovery changed. [T-367](theories/current/halving.md) had adequate support on only one pair.*
+
+*Reviewed 2026-12-21 in [#472](https://github.com/DenisSergeevitch/whales2human/pull/472). No discovery changed. [T-472](theories/failed/search-braking.md) found no reliable improvement in vertical travel forecasts from another whale's changing search gaps. The listener stage remains open.*
+
+*Reviewed 2026-12-21 in [#496](https://github.com/DenisSergeevitch/whales2human/pull/496). No discovery changed. [T-496](theories/failed/search-return.md) tested a gap between search clicks on reused dates. The predicted larger turn failed and the cue increased error in April. No progress check changed.*
+
+*Reviewed 2026-12-21 in [#509](https://github.com/DenisSergeevitch/whales2human/pull/509). No discovery changed. The [search pace forecast](theories/current/shallow-search.md) missed its minimum gain and depended on three warnings of one departure. No listener check passed.*
+
+*Reviewed 2026-12-21 in [#527](https://github.com/DenisSergeevitch/whales2human/pull/527). No discovery changed. [Search reversal](theories/failed/search-reversal.md) raised error on average and on April 1. No listener check passed.*
+
+*Reviewed 2026-12-21 in [#566](https://github.com/DenisSergeevitch/whales2human/pull/566). No discovery changed. [T-566](theories/failed/gap-sweep.md) raised heading forecast error on all four dates. No listener check passed.*
+
+*Reviewed 2026-12-21 in [#568](https://github.com/DenisSergeevitch/whales2human/pull/568). No discovery changed. [T-568](theories/failed/search-jitter.md) increased error over shared history on three of four reused dates. No progress check passed.*
+
 *Reviewed 2026-12-21 on [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254). **One finding added**: [hunting whales tend to share a course](discoveries/shared-course.md). It held in a later season, nearly all of it at one site, and three whales in the Bahamas agree. On 2026-12-22 we corrected the forecast. It looked a few seconds ahead, and without that its gain is 4.8% (-0.3 to 8.2) instead of 7.3%. The shared course held, the forecast is not confirmed. The progress bar stays where it is, because a shared course is a shared situation and passes no check at the listener stage.*
 
-*Reviewed 2026-12-21 on [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257). **One finding added**: [hunting whales share a depth](discoveries/shared-depth.md) in the same minute. One day supplies half of it, and strangers from other days at the same ranges reach +0.21 of +0.35, so range may explain this season. In two other seasons strangers give 0. A drift towards the neighbours' depth is not settled: the planned forecast used the future, and the corrected one does not clearly beat neighbours from the same day (p = 0.051). One of four predictions failed. The progress bar does not move, because a shared food layer would explain it.*
+*Reviewed 2026-12-21 on [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257). **One finding added**: [hunting whales share a depth](discoveries/shared-depth.md) in the same minute. One day supplies half of it, and strangers from other days at the same ranges reach +0.21 of +0.35, so range may explain this season. In two other seasons strangers give 0, seen after the scores, one of them exploratory. A drift towards the neighbours' depth is not settled: the planned forecast used the future, and the corrected one does not clearly beat neighbours from the same day (p = 0.051). One of four predictions failed. The progress bar does not move, because a shared food layer would explain it.*
 
 *Reviewed 2026-12-22 on [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). **One finding added, two strengthened, one open question answered with no.** [At one site, neighbours added nothing we could detect to the course heard before](discoveries/group-keeps-course.md). The planned test of a neighbour's movement passed, and a comparison made after scoring limits what it shows. The [shared course](discoveries/shared-course.md) and the [shared depth](discoveries/shared-depth.md) held in a season nobody had opened, under a frozen plan. The drift towards the depth of neighbours failed there. An [ocean model](discoveries/group-keeps-course.md#could-the-water-carry-them) gives currents far too weak for the shared course of 2017-2018. For 2019-2020 a current is unlikely but not excluded. The progress bar does not move. The result shows how much of a recipient's movement needs no listening.*

@@ -2,6 +2,8 @@
 
     python3 same_range.py                                     same-minute depths, from vertical-minutes.csv and heading-pairs.csv
     python3 same_range.py season                              the same for 2017-2018, from season-minutes.csv and season-pairs.csv
+    python3 same_range.py first                               the same for the exploratory season 2018-2019, from first-minutes.csv and first-pairs.csv
+    python3 same_range.py write-first tracks.pkl [...]        makes those two tables
     python3 same_range.py tracks.pkl [tracks.pkl ...]         the same from tracks, and the strict forecast with both ranges in it
 
 Both whales of a pair are replaced by whales from two other days at the same range from the lander, within 10%. If depth goes with range,
@@ -68,10 +70,22 @@ def forecast(files):
         swap(day, z[:, 0].astype(int), own, y, deep, lambda new: z[new, 12] - z[:, 6])
 
 
+def write_first(files):
+    vertical_tables.MINUTES = vertical_tables.HERE / "first-minutes.csv"
+    vertical_tables.write(files)
+    with open(vertical_tables.HERE / "first-pairs.csv", "w") as f:
+        f.write("recording,whale_a,whale_b\n")
+        for g in files:
+            for i, j in np.argwhere(np.triu(g["apart"])):
+                f.write(f"{g['name'].split('/')[-1]},{i},{j}\n")
+
+
 if __name__ == "__main__":
     np.seterr(all="ignore")
-    if sys.argv[1:] == ["season"]:
-        vertical_tables.MINUTES, vertical_tables.PAIRS = (vertical_tables.HERE / f"season-{x}.csv" for x in ("minutes", "pairs"))
+    if sys.argv[1:2] == ["write-first"]:
+        write_first(vertical.load(sys.argv[2:]))
+    elif sys.argv[1:] in (["season"], ["first"]):
+        vertical_tables.MINUTES, vertical_tables.PAIRS = (vertical_tables.HERE / f"{sys.argv[1]}-{x}.csv" for x in ("minutes", "pairs"))
         report(vertical_tables.load())
     elif sys.argv[1:]:
         tracks = vertical.load(sys.argv[1:])
