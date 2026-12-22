@@ -20,7 +20,9 @@ with path.open(newline="") as f:
 
 counts = Counter()
 scores = defaultdict(list)
+by_half = defaultdict(list)
 check = {}
+print("Errors in ms: repeat, entry, rotated, fixed -5 and +5 (last two added after scoring)")
 for rec, rows in sorted(groups.items()):
     day = rec[2:6]
     rows.sort()
@@ -54,10 +56,13 @@ for rec, rows in sorted(groups.items()):
             counts["missing", sign] += 1
             print("missing", b, a, sign)
             continue
-        errors = tuple(abs(actual-gap-x) for x in (0, sign, shifted))
-        scores[day].append((errors, clear, sign, gap))
+        # Review controls use the same cases but ignore which half A entered.
+        change = actual - gap
+        errors = tuple(abs(change-x) for x in (0, sign, shifted, -5, 5))
+        scores[day].append((errors, clear))
+        by_half[sign].append((gap, change))
         check[b] = (a, sign, errors[0]-errors[1])
-        print("B A correction base cue shift clear", b, a, sign, *errors, clear)
+        print("B A correction base cue shift fixed-5 fixed+5 clear", b, a, sign, *errors, clear)
 
     # Rebuild from each A, using exact decimal seconds and interval endpoints.
     hits = defaultdict(list)
@@ -79,18 +84,18 @@ for rec, rows in sorted(groups.items()):
 print("wins ties losses", Counter((v > 0)-(v < 0) for _, _, v in check.values()))
 print("screen", counts, "n", len(check))
 for sign in (-5, 5):
-    gaps = [g for rows in scores.values() for _, _, k, g in rows if k == sign]
-    print("half", sign, len(gaps), mean(gaps))
+    gaps, changes = zip(*by_half[sign])
+    print("half", sign, len(gaps), mean(gaps), "mean change (ms)", mean(changes))
 for strict in (False, True):
     gains = []
     daily = []
     for day in tags:
-        values = [e for e, clear, _, _ in scores[day] if clear or not strict]
+        values = [e for e, clear in scores[day] if clear or not strict]
         if values:
-            base, cue, shift = map(mean, zip(*values))
-            daily.append((base, cue, shift))
-            gains.append(base-cue)
-            print(day, len(values), *[round(x, 4) for x in (base, cue, shift)])
+            means = tuple(map(mean, zip(*values)))
+            daily.append(means)
+            gains.append(means[0] - means[1])
+            print(day, len(values), *[round(x, 4) for x in means])
     print("date means", *map(mean, zip(*daily)))
     omitted = [mean(gains[:i]+gains[i+1:]) for i in range(len(gains))]
     print("clear only", strict, "gain", mean(gains), "omit", min(omitted), max(omitted))
