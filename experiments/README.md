@@ -18424,3 +18424,7 @@ the entire movement window. All eight lost windows were on 106a.
 REC is an annotation block. It need not be an independent encounter.
 The later command reads early rows again for fitting only.
 
+## Can a better pairing help by click two?
+
+[T-804](../theories/failed/cue-timing.md) combines a monotone curve and one-to-one cue reassignment on [#88's cases](#third-click-forecast). With [S01](#start-with-one-file) and Python alone, run `python3 -IB experiments/cue-timing/clock_audit.py "$D"`. In all 3,003 candidate exchanges the later raw cue followed even the earlier answer. [Full replay and controls](cue-timing/README.md) show why a 2.953 ms saving with answers became a 3.308 ms loss on held dates.
+

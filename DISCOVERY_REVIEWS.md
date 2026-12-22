@@ -1002,3 +1002,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#800](https://github.com/DenisSergeevitch/whales2human/pull/800). No discovery changed. [T-800](theories/failed/intervening.md) raised the five-second turn forecast error on both later dates. This failed exploratory participation test leaves the timing findings and progress bar unchanged.*
 
+*Reviewed 2026-12-21 in [#804](https://github.com/DenisSergeevitch/whales2human/pull/804). No discovery changed. The [third-click timing bound](theories/failed/cue-timing.md) concerns reassignment after B has started. The held-date forecast lost to context and leaves the earlier W03 onset comparison intact.*
+

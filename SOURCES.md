@@ -587,6 +587,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#797](https://github.com/DenisSergeevitch/whales2human/pull/797) | [T-797](theories/current/footprint.md) | Reuse [Hersh et al. S02 v2](#s02-pacific-codas) dates, key fields, clan, type, declared count, first two gaps, positions and row order for site comparisons. Checked loc on every member of the original permutation pools and all three matched calls. Coordinates stay private. No raw rows distributed. |
 | 2026-12-21 | @SergeyRolich · [#798](https://github.com/DenisSergeevitch/whales2human/pull/798) | [T-798](theories/failed/depth-trail.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture), [S196T](#s196t-tag-inventory) · Reuse [#210 inputs and roster](experiments/README.md#recipient-sex) for paired opening times, pulse checks, wearer labels, pitch and pressure. Forecast recipient depth against lagged caller depth and bound the error across all choices of when to update on the same trials. |
 | 2026-12-21 | @Waland2 · [#800](https://github.com/DenisSergeevitch/whales2human/pull/800) | [T-800](theories/failed/intervening.md) | Reuse [S19A](#s19a-retagged-deployment) at aab40e2 for seven dates, one view per date plus six for source checks. Tag, REC, TsTo, nClicks, ICI1–40, IPI1–3, Whale, Focal and IDN supply local order, relative gaps, wearer grouping, collisions, pulses and paired credits. Reuse [S06 v2](#s06-depth-and-posture) pressure, heading, pitch and fs on 106a, 114b, 119a, 061b, 078a, 085a and 090a for five-second turns and motion history. [S800K](#s800k-association-history) supplies association context only. No raw rows or traces redistributed. |
+| 2026-12-21 | @astandrik · [#804](https://github.com/DenisSergeevitch/whales2human/pull/804) | [T-804](theories/failed/cue-timing.md) | Reused [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) and [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). [S01](#s01-dominica-dialogues) supplied 509 timed triples for joint assignment and held-date checks. [S19A](#s19a-retagged-deployment) sw103a and [S04](#s04-may-recordings) supplied 106 transfer cases. [S804M](#s804m-monotone-regression) provides mathematical context. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3722,6 +3723,16 @@ implemented the tests separately.
 ## S800K Association history
 
 **Christine M. Konrad**. *Kinship in sperm whale society: Effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University (December 2017). Dominica Sperm Whale Project field observations. [DalSpace PDF, pp. 40–41 and Table 2.7](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content#page=55), SHA-256 `b7b5a71ccaa267a36a8c89c6703be819f3c317786e7d0713a0d78239171518ed`. © Christine M. Konrad, 2017. No open licence identified. [T-800](theories/failed/intervening.md) cites the 2015 association index of units F and U to explain why unit membership alone cannot assign unfamiliar partners. No material reproduced or used to fit forecasts.
+
+## S804M Monotone regression
+
+[T-804](theories/failed/cue-timing.md) in [#804](https://github.com/DenisSergeevitch/whales2human/pull/804) uses the following work to distinguish the timing bound from existing methods.
+
+- **Philippe Rigollet and Jonathan Weed**. [Uncoupled isotonic regression via minimum Wasserstein deconvolution](https://arxiv.org/abs/1806.10648v2), 2019 revision, introduction. Regression given unordered observations.
+- **Fadoua Balabdaoui, Charles R. Doss and Cécile Durot**. [Unlinked Monotone Regression](https://jmlr.org/papers/v22/20-689.html), JMLR 22(172), 2021, section 1. Distinction between shuffled and unlinked data.
+- **Alexander I. Jordan, Anja Mühlemann and Johanna F. Ziegel**. [Optimal solutions to the isotonic regression problem](https://arxiv.org/abs/1904.04761v2), 2020 revision, section 3.1, Proposition 3.5. Ordered level sets of monotone fits.
+
+Literature references only, under the original authors' and publishers' terms. No text, code or datasets from those papers are redistributed here.
 
 ## Adding credit
 
