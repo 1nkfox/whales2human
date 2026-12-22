@@ -40064,6 +40064,63 @@ python3 -I experiments/coarticulation_depth_audit.py --inputs-root "$D" --boot-r
 
 Expect `--selftest` to print `selftest passed`. On the full inputs, expect `1097 pairs, 19 tags, 13 dates (7 dev / 6 later; R subset: 7 dates = 5 dev / 2 later), max TsTo-deltasec err = 2e-09 s`; integrity `310/1097 (28.26%) date-swapped rows across 7 tags (172/760 in R subset); 111 cross-bout pairs (max 17377.36 s); 26 subtype-flagged rows (14 in R)`; R exact (`n = 760`) exact-R GLMM raw `beta = +1.3062` (`p = 0.00217462`) and `+depth` `+1.0139` (`p = 0.0259527`); R leave-outs (pooled raw / `+depth`, all flags kept): `-PINCHY` `+0.3165` (`0.544972`) / `-0.0680` (`0.901161`), `-FORK` `+2.0100` (`5.2473e-05`) / `+1.6174` (`0.00273032`), `-PINCHY-FORK` `+1.4212` (`0.040535`) / `+0.7806` (`0.310811`), `-ATWOOD` `+0.7856` (`0.0811867`) / `+0.6625` (`0.144123`), `-TBB` `+1.1112` (`0.0134258`) / `+0.4937` (`0.329275`); cross-tag duplicates: `2` exchanges (`10` coda pairs; `8` pairs in R -> `n = 752` pooled raw `+1.0857`, `p = 0.00915285`, `+depth` `+0.7790`, `p = 0.0713278`; `23` pairs in all `1,097` -> `n = 1,074` pooled raw `+0.5626`, `p = 0.0674004`); shallow `P < 20 m` (`n = 434`) pooled raw `+0.7629` (`p = 0.0992107`) and exact-R raw `+1.0260` (`p = 0.0335578`); previous coda unflagged (`n = 740`) pooled raw `+1.2638` (`p = 0.002803`); excluding only 1 `Overlap` row (`n = 759`) pooled raw `+0.8856` (`p = 0.0371821`) and exact-R `+depth` `+0.8203` (`p = 0.100879`); R clean (`n = 745`) pooled raw `+0.6255` (`p = 0.227213`, 95% CI `[-0.3898, 1.6408]`), `+depth` `+0.2890` (`p = 0.598476`, 95% CI `[-0.7866, 1.3646]`, simulated power `0.542/0.726` at `beta = 1.033/1.306`); paired McNemar `ai` Click 1 vs Last Click R exact `8->10/22` (`p = 0.753906`) and R clean `6->8/16` (`p = 0.726562`); and continuous within-bout `BoutFE + Depth` on R clean `f1pk` `ia = -58.9 Hz` (`p = 0.625343`), `ai = -10.5 Hz` (`p = 0.950539`) and `specpk` `ia = -170.5 Hz` (`p = 0.065831`), `ai = -274.9 Hz` (`p = 0.179345`). Verdict: inconclusive / not robust on S58B + S06. No manual steps.
 
+## Near join
+
+[Plan](near-join-plan.md) · [scorer](near_join.py) · [calls](near-join-calls.csv) · [checks before scoring](near_join_checks.py) · [independent recount](near_join_recount.py) · [looks after the score](near_join_posthoc.py) · [result](../theories/current/near-join.md).
+
+**The scored run, from this repository alone.** With `D` an absolute path outside the repository:
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.16.3
+"$P" -I experiments/near_join.py --test
+"$P" -I experiments/near_join.py
+"$P" -I experiments/near_join_recount.py
+"$P" -I experiments/near_join_posthoc.py
+```
+
+The first two need only numpy and take seconds. `near_join.py --pairs` lists the 20 joins. `near_join.py --gate` prints the power table and takes several minutes.
+
+**From the click tables and the tags.** Fetch the four tables of [Side by side](#side-by-side) into `$D/S08K` and [S19A](../SOURCES.md#s19a-retagged-deployment) as `$T`. `--calls` rewrites `near-join-calls.csv` with the same bytes.
+
+```sh
+"$P" -I experiments/near_join.py --calls "$D"
+git diff --exit-code experiments/near-join-calls.csv
+"$P" -I experiments/near_join.py --tags "$T"
+"$P" -I experiments/near_join_posthoc.py "$T"
+"$P" -I experiments/near_join_checks.py "$D" --mix
+```
+
+`near_join_checks.py "$D" --plant` also needs the first 20 minutes of 28 October in `$D/S08C`: `"$P" -I experiments/beat_clicks.py "$D" --only 2017-10-28 --minutes 20 --fetch`.
+
+**The 20 joins in NOAA's original files.** Added in review of [#1437](https://github.com/DenisSergeevitch/whales2human/pull/1437). [This check](near_join_sources.py) needs the `flac` command. `--fetch` gets 44 one-minute files (8.2 GB) into `$D/S08R` and compares them with [beat-clicks.md5](beat-clicks.md5). The second run takes two minutes and rewrites [near-join-sources.csv](near-join-sources.csv) with the same bytes.
+
+```sh
+"$P" -I experiments/near_join_sources.py "$D" --fetch --procs 6
+"$P" -I experiments/near_join_sources.py "$D" --procs 5
+git diff --exit-code experiments/near-join-sources.csv
+```
+
+One row is one call. `offset_s` is its first click, in seconds from the start of `noaa_file`, and `delay_ms` its direction. `redetected` counts the clicks that the detector finds again there. `direct_agree` counts those whose delay is the same, within 0.15 ms, when the two ends of the array are matched on the 500 kHz sound over all possible delays. `direct_match` is the median correlation of that match. Expect `clicks of the 20 joins: 193; found again by the detector: 193; same delay on the original sound: 151`.
+
+**Expected output.**
+- **Calls after the echo rule.** 151, 244, 321 and 330.
+- **Question 1.** 1.19 (0.63 to 2.25), 20 joins and 40 waits; far groups 1.05 (0.81 to 1.35); quotient 1.14 (0.57 to 2.27); without one encounter 1.40, 0.89, 1.78, 1.02; `UNDETERMINED`.
+- **Question 2.** −0.0181 (−0.0326 to −0.0037) over 706 starts; by encounter −0.034, −0.002, −0.037, −0.006. The scorer prints `FAILS`, but the plan counts question 2 only if question 1 succeeds, so there is no verdict. Far groups −0.0620 ± 0.0191 over 716 starts.
+- **Tags.** 1,215 starts, weights 1.003, −0.373, 0.120, −0.162 and 0.174, −0.135. Join over wait 3.58 (1.88 to 6.79); the plan's 6.83 counts three dates twice because S19A spells March in two ways.
+- **Checks.** `--mix`: chance runs 4.2, 2.2, 5.0 and 6.4% of calls. `--plant`: 346 planted calls, 93.4% found, no stray call.
+- **Recount.** The same counts and readings; 1.19 (0.62 to 2.29); −0.0181 (−0.0328 to −0.0035). Moving each caller by 10–30 s leaves 19.3 joins on average, p 0.46.
+
+**The recording to ask for.** Chosen after the result. [How many calls are enough](near_join_size.py) takes seconds. [The scan](array_scan.py) needs the 30 WAV files of the [vertical array](#vertical-array) in `$W`.
+
+```sh
+"$P" -I experiments/near_join_size.py "$T"
+"$P" -I experiments/array_scan.py "$W"
+```
+
+Expect 74 bouts; with 12 of them 97, 50 and 3% above 1, and 0, 2 and 59% below 1.88; with 5 of them and about 180 calls 69, 26 and 8%, and 0, 8 and 40%; with 5 and 130 calls 73, 31 and 8%, and 0, 4 and 29%. The scan prints 40,410 clicks and 22 runs. Five are four clicks 60 to 122 ms apart at 97 to 206 s, from one slowly drifting direction. The rest are even trains at 390 to 450 ms or irregular runs near the largest delays.
+
 ## Which click is which across receivers?
 
 [T02 result](../theories/failed/cross-phase.md) · [Plan](cross-phase-plan.md) · [Offsets](cross-phase-grid.md) · [Later cuts](cross-phase-tail.md) · [One sample](cross-phase-edge.md) · [Constant level](cross-phase-level.md) · [Candidate lists](cross-phase-coherent.md)
