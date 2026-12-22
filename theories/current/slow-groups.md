@@ -1,6 +1,6 @@
 # Do slow clicks come in groups of one size?
 
-T-NEWPR · open, plan frozen, not scored · @yesetsissenov with Claude · [Plan](../../experiments/slow-groups-plan.md)
+T-1681 · open, plan frozen, not scored · @yesetsissenov with Claude · [Plan](../../experiments/slow-groups-plan.md)
 
 Male sperm whales make *slow clicks*, one every 4 to 7 s. On one day in 2023 they often came in threes, then a longer pause. We ask whether that happens elsewhere. A group size would say how the sound is made in time. It would not be a word or a message.
 
