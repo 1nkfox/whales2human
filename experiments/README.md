@@ -25141,6 +25141,102 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## May arrival order
+
+[Result](../theories/current/may-arrival-order.md) · [Plan](may-arrival-order-plan.md)
+· [S04 and original download folders](../SOURCES.md#s04-may-recordings).
+Use the 27 XLS files in [inputs.sha256](inputs.sha256), the 27 original
+60 kHz mono FLACs in [may-audio.sha256](may-audio.sha256) and sw140b
+19, 21 and 26 XLS from [sensor-shape.sha256](sensor-shape.sha256)
+for screening only. Put the 57 files in `$D/S04` outside the checkout.
+No B audio needed for the overlapping views. The programs check SHA-256.
+
+With Python 3.14 in a fresh environment and FFmpeg on PATH (tested 9.0.2),
+run from the repo root. The independent checker uses FFmpeg and direct
+convolution in place of SoundFile and running sums.
+
+```sh
+python3 -m pip install xlrd==2.0.2 numpy==2.5.5 soundfile==0.13.1
+python3 -I experiments/may_arrival_order.py --test
+python3 -I experiments/may_arrival_order.py "$D" --details
+python3 -I experiments/may_arrival_check.py "$D" --rows
+```
+
+Expect 248 returns, 53 prior vs 28.141110, 41 future vs 34.115554.
+The lower prior excess on 23 May is +4.757239. In the stricter screen
+expect 234 returns and 51 prior. Both programs reproduce the floor
+0.7971791564 and the only pair with two accepted choices, sw140b_Coda_11
+15→16 (22,006 and 22,204 samples). No manual selection. The detailed
+return lines list file, origin, target, then three triples in prior,
+future and delayed order. Each triple gives certain, observed and possible
+flags. Pair lines list other then wearer rows, scores and accepted delays.
+The checker prints offsets and accepted delays for the same 53 pairs.
+
+### May arrival coverage
+
+The [post-score diagnostic](may-arrival-coverage.md) uses the same files,
+environment and cuts. The TSV and JSON outputs below are local diagnostics.
+
+```sh
+T=$(mktemp -d)
+python3 -I experiments/may_arrival_coverage.py "$D" --tsv "$T/pairs.tsv" --sets "$T/a.json"
+python3 -I experiments/may_arrival_coverage_check.py "$D" --rows --sets "$T/b.json"
+cmp "$T/a.json" "$T/b.json"
+```
+
+Expect identical JSON for 515 rows. Each value is a list of every
+passing offset in samples, an empty list if none passes, or the
+collision label. In the TSV, role 0 is the other voice and 1 the
+wearer. The three click columns give inclusive ranges, then their
+intersection. A collision entry such as `3~9.2` means click 3 is too
+close to click 2 on row 9. Screened rows have no scores. For the 53
+pairs expect 15 collisions, 26 further incomplete pairs, 11 with one
+choice and one with two. The 11 give 1,112 and 1,413 within-pulse
+combinations on the two dates with zero classification changes.
+
+The calibration floor is 172672249/216604069 (rank 574 of 604, sw140b
+clip 27 row 15, +1,800 samples). The first program uses integer
+cross-products to test strict inequality. A listed mark fell in the
+displaced first search in 13/604 controls on 20 May, including 2/30
+passing controls, and 6/338 on 23 May, where none passed. The floor
+control has no such mark. All controls were retained.
+
+### May arrival echo
+
+[Delayed-copy experiment](may-arrival-echo.md) · [Plan](may-arrival-echo-plan.md).
+Use the same 57 input files and dependencies as [above](#may-arrival-order).
+The detector and checker each run their synthetic tests first. The
+programs perform all mixing in memory. Only derived tables are saved.
+
+```sh
+T=$(mktemp -d)
+python3 -I experiments/may_arrival_echo.py "$D" --tsv "$T/cases.tsv" --picks "$T/a.tsv"
+python3 -I experiments/may_arrival_echo_check.py "$D" --picks "$T/b.tsv"
+LC_ALL=C sort "$T/a.tsv" > "$T/a.sorted"
+LC_ALL=C sort "$T/b.tsv" > "$T/b.sorted"
+cmp "$T/a.sorted" "$T/b.sorted"
+```
+
+Expect the same 2,100 rows of file, sheet row, delay in samples, signed
+gain in tenths, best offset and score, rival offset and score (12 decimals).
+These are 84 isolated rows of the 104, including isolated partners of
+excluded rows, each at 24 settings plus the unmixed signal. The case
+table contains all 52 pairs per condition. Role 0 denotes the other
+voice, 1 the wearer. A class change means any accepted combination
+moves the sign or either timing flag in the mixture. The final
+incomplete_exact column in both console summaries is a post-score
+diagnostic for one-sided hits without a qualifying partner.
+
+At 300 samples, gains 8 and 10 yield 4 and 11 exact pair hits plus
+one near miss each. The checker uses FFmpeg, independent interval
+selection and direct convolution. The two implementations agree across
+all 25 conditions. Before scoring, a synthetic check at exactly 120
+samples was corrected to expect that the adjacent 121-sample window
+can still pass. The checker separated its no-wrap fixture from its
+ideal energy test. When adding the one-sided diagnostic we corrected
+the checker's accounting to keep it out of the 52-pair sum. No scoring
+rule changed. All picks and original case outputs remained identical.
+
 ## Predictive distributions of three further gaps
 
 [T-985 plan](coda-ensemble-plan.md) · [Report](../theories/failed/coda-ensemble.md)
