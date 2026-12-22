@@ -625,6 +625,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#895](https://github.com/DenisSergeevitch/whales2human/pull/895) | T-129 · [Overlap boundaries](theories/current/overlap-boundaries.md) | Reuse [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) on five development REC keys. Match starts and gaps without roles, count ordered starts with and without local Whale labels, and vary inclusion and boundaries of four complete groups after omitting sw061b002_14375. No new data or redistribution. |
 | 2026-12-21 | @weals-theater · [#897](https://github.com/DenisSergeevitch/whales2human/pull/897) | [T-897](theories/failed/pulse-slip.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, tag and role assignments, starts, gaps and first four pulse estimates in wearer and other-role triples. Hold out dates and check alternate tags. No source records bundled. |
 | 2026-12-21 | @lemonleks · [#901](https://github.com/DenisSergeevitch/whales2human/pull/901) | [T-901 Who adjusts](theories/failed/who-adjusts.md) | Reuse [S19A](#s19a-retagged-deployment) (Tag, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) with the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against `experiments/who-adjusts.sha256`, through T-465's `own_cycle.py` from [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) at `82356744`. Reuse [S04](#s04-may-recordings) first worksheets of the 19 clips with focal labels, with sw140b 7, 8, 19, 21, 26, 28, 30, 31, 33, 36 and 38 only for duplicate flags, through T-738's `own_cycle_2018.py` from [#738](https://github.com/DenisSergeevitch/whales2human/pull/738) at `b9d73c0a`; the S04 `IPI [ms]` column enters only the caller check. Both modules are fetched and imported, not copied. The post hoc `who_adjusts_posthoc.py`, added after review, reads the same inputs through the same code. No new data or external material. |
+| 2026-12-21 | @weals-theater · [#903](https://github.com/DenisSergeevitch/whales2human/pull/903) | [T-577](theories/failed/late-dive-marks.md) | [S903F](#s903f-feeding-mark-timing) uses Isojunno S148M and Wensveen et al. S160W. Match prior dive histories and score first-passage probabilities on the later wearer. Retain the observed noncrossing and check mark placement on 84 other returns. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3822,6 +3823,26 @@ Reuse the following records under their original terms.
 
 We derived the [pair comparisons](theories/failed/own-return-clock.md).
 No original records redistributed.
+
+## S903F Feeding mark timing
+
+[Earlier return selector](https://github.com/weals-theater/whales2human/blob/3d73b971fe6f353071a0b631e02c9fcc6dbecd5a/experiments/first_down.py),
+@weals-theater, [#577](https://github.com/DenisSergeevitch/whales2human/pull/577)
+(2026). Project MIT code. Use seven Norwegian groups and the original masks,
+cutoffs and no-reuse pairing. [Instructions and pins](experiments/README.md#later-returns-and-feeding-marks).
+The first-passage target, forecasts and controls are ours.
+
+- Saana Isojunno and the 2005 and 3S field teams, [S148M](#s148m-norwegian-minute-records),
+  CC BY 4.0. Use Tag_ID, Start_UTC, Session, depth_first and positive nBUZZ
+  in groups 199, 182 and 186. See the [minute table documentation](https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt).
+- Paul Wensveen et al. and the 3S-2019-OPS field crews, [S160W](#s160w-norway-2019-paired-tags)
+  at 0a36e4c7. Use ind, datetime, fitBool_baseline, depth_first and BUZZ_pres
+  in groups 241, 244, 255 and 259. See [Table 2](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1#page=4).
+  CC BY 4.0 article. No separate data license identified.
+- Credit Teloni et al. [S95T](#s95t-norway-deployment-clocks), Lam et al.
+  [S101T](#s101t-paired-tag-times) and Kvadsheim et al. [S164F](#s164f-double-deployments)
+  for clocks, field assignment and cutoffs. No new physical synchronization.
+  The baseline mask can include periods after exposure. No original data supplied.
 
 ## Adding credit
 

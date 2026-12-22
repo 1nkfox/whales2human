@@ -1079,3 +1079,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#901](https://github.com/DenisSergeevitch/whales2human/pull/901). No discovery changed. [T-901](theories/failed/who-adjusts.md) (inconclusive) tested whether the wearer holds back after ends of codas that began before its own coda ended, which no caller could have timed to the pause. The frozen verdict is "not separable". Those ends gave a hazard ratio of 0.91, which is uninformative (date jackknife 0.52–1.60), and they occur only early in the pause. The S19A part is exploratory, because @abarsegov posted the same split on open PR #465 before the plan was frozen. Where the shortage sits within the pause repeats T-465's post hoc 3 s split.*
 
+*Reviewed 2026-12-21 in [#903](https://github.com/DenisSergeevitch/whales2human/pull/903). No discovery changed. [The timing adjustment](theories/failed/late-dive-marks.md) lost to the histories of both whales. Six of 84 outside histories leaned late, none in the paired test or matched outside controls. This cannot establish a response.*
+

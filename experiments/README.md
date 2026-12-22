@@ -19432,3 +19432,43 @@ The recount takes about 5 minutes and prints the same numbers, except that it pr
 
 **Post hoc, added after review.** `who_adjusts_posthoc.py` imports `who_adjusts.py` unchanged and takes about 7 minutes. It prints both "began after" counts (difference 104 on S19A, 18 on S04). It also prints the spread of the rotation coefficients (β_pre: median 0.277706, SD 0.177228; date jackknife SE 0.284789), the smallest detectable pre-committed hazard ratio (0.450 with the jackknife SE) and O and E_own by date. All outputs are recorded verbatim in [who-adjusts-output.md](who-adjusts-output.md). No manual steps.
 
+## Later returns and feeding marks
+
+[T-577 report](../theories/failed/late-dive-marks.md) ·
+[Plan](late-dive-marks-plan.md) · [After scoring](late-dive-marks-check.md) ·
+[Credits and terms](../SOURCES.md#s903f-feeding-mark-timing).
+
+Use a fresh directory D outside the project and Python 3.14.6. Review the
+[#577 selector](https://github.com/weals-theater/whales2human/blob/3d73b971fe6f353071a0b631e02c9fcc6dbecd5a/experiments/first_down.py)
+before running. The [script](late_dive_marks.py) verifies the selector's
+SHA-256 before loading it. The selector verifies both original data hashes.
+No other #577 files or manual matches needed.
+
+```sh
+mkdir -p "$D/S148M" "$D/S160W"
+curl -fsSL https://raw.githubusercontent.com/weals-theater/whales2human/3d73b971fe6f353071a0b631e02c9fcc6dbecd5a/experiments/first_down.py -o "$D/first_down.py"
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/S148M/Manuscript_mtab_etab.Rd"
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/S160W/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+"$D/env/bin/python" -IB experiments/late_dive_marks.py "$D" "$D/first_down.py" --details
+```
+
+POSIXct warnings leave numeric seconds. The selector checks the minute grids.
+Expect 79 individual and 16 paired training examples, nine paired transfers.
+Case rows use R row names, seconds for lead and sample age, minutes for
+first hit (16 means no hit). Detailed probabilities run from +1 through
++15 minutes. Loss rows add controls averaged after scoring. Positive gain
+means lower loss for the proposed timing update than the indicated column.
+The two-history and timing columns score .114622 and .128900. No outcome
+was censored so both bounds agree. The final check gives 34 of 48 and
+611 of 720 assignments doing at least as well as the reversal.
+
+[Coverage addendum](late-dive-marks-coverage.md). The same command prints
+`outside` rows by tag after excluding both members of each pair. Expect six
+late histories in 84 remaining returns. The `same` lines give outside pool
+sizes and positive row IDs by A return. The `choices` lines count selections
+without positive q and total selections. Key length 1 fixes the tag.
+Length 3 also fixes bin count and marked count. Expect 594000/1222650 and
+240/240 overall. This check leaves the preceding output unchanged.
+
