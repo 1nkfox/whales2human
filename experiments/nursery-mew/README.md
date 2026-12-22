@@ -2,6 +2,12 @@
 
 This is a reanalysis of reported episodes, not an audio classifier. Start with the [dated exploratory plan](PLAN.md) and [behavioral result](../../theories/current/nursery-mew.md). All times are source-local. See the [Mauritius field](../../SOURCES.md#s-mau-field-mauritius-field-reports) and [filmed nursing](../../SOURCES.md#s-mau-nursing-filmed-nursing) credits.
 
+## Coverage and selection
+
+The exploratory screen covered 36 pinned public report PDFs with two independent text extractors. Both found 25 literal matches to French `miau*`, `miaou*`, `mjaou*` and English `meow*`, `mew*`: four in the 2024 report, ten in each edition of the 2023 report, and one in the 2019 report. Removing the 10 repeated hits in the additional 2023 edition leaves 15 mentions, grouped into 10 context records. Repeat captions and summaries were not counted as extra episodes. One record groups a figure and a diary entry with times 59 minutes apart, so the number of distinct encounters is not certain. Of those 10 records, two name an emitter (Andreas and Myriam), three suggest a candidate or pair without resolving the emitter, and five are unassigned or unresolved. The three focal cases were selected for comparison: the two named calls contrast play/contact with nursing, and the unnamed 2019 case is the one with a separate film-table cross-check. Tentative callers, the swimmer-context figure without an identified conspecific response, and duplicate captions or summaries were not treated as additional identified-caller comparisons. A missing sound note never counted as silence. These are word matches and grouped contexts, not a count of independent calls or a validated acoustic category.
+
+## Reproduce the focal records
+
 1. Read the 2019 report p. 15 **down the left column, then the right**. Identify the 08:41 observation (Lana first with Mystère, then Yukimi), and the later 09:50 section (Germine vertically stationary with Lana). The next clock is 10:10. Note that neither the time of the mew nor who made it is specified.
 2. In the distinct 2023 report inspect pp. 9–11, 31–32, 35 and 39 for speaker attribution, order, the other animal's prior movement, and whether silence is documented. The narrative, not our code, supplies these field interpretations.
 3. Download the [original nursing journal PDF](https://www.animalbehaviorandcognition.org/uploads/journals/52/2%20Sarano_et_al_ABC_10(2).pdf) outside the checkout. Two PDF parsing methods check all 11 fields of the 127 filmed records in Table S1 (PDF pages 24–27). Run from the repository root with Python 3.11+, PyMuPDF and Poppler's `pdftotext` (tested: 3.12.16, 1.26.6, 25.03.0):
@@ -15,6 +21,8 @@ Optional check of the primary field passages, using the [2019 report](https://ww
 ```sh
 python3 -I experiments/nursery-mew/field_pages.py /path/to/2019-report.pdf /path/to/2023-report.pdf
 ```
+
+**Source version and focal rows.** [Sauvetre’s 2018 coding report](https://www.longitude181.org/pdf/7_MSauvetre4.pdf) has SHA-256 `aafd2c0190be6b8cb268c3933788379b6557dd61c789c04f6ae791bb571cca2e`. During the review, the journal URL also served a PDF with SHA-256 `3492c5d8184bfea3c84e26cd82d7c890430830779e86e67ea7604a08f7f8898a`, different from the original pinned file. On PDF page 24 of that version, MuPDF and Poppler agree on the two focal Germine rows (09:58, 427/75 s; 10:10, 320/3 s); the Poppler layout shows five April 5 records for Lana. The full-table script deliberately still rejects this alternate PDF: a manual focal check is not a full-table replay.
 
 **Expected film check:** five Lana entries on 5 April; two with Germine (09:58, 427 s nursing/75 s sucking; 10:10, 320 s/3 s). With a common clock the earlier record alone matches the stated vertical posture. Estimate possible clock shifts from only the two *other* caregivers that morning. Under positive-duration overlap the 09:58 record still matches posture at 18/18 admissible integer-minute shifts (−15 to +2). Without the posture criterion 10:10 also overlaps at 15/18. Requiring the film to **start** inside the diary window instead gives 11/16 compatible shifts for 09:58. These shifts are mutually exclusive scenarios, not 18 observations, probabilities or a proof that a film contains the sound. The film study did not code mews.
 
