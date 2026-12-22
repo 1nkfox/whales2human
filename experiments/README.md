@@ -15382,3 +15382,26 @@ command also prints each date and scored CSV line (header 1), date,
 target unit and ID, both comma-separated donor line lists and the three
 absolute errors in ms.
 
+## Two endpoint pulses
+
+[T-657](../theories/failed/endpoint-pulse.md) ·
+[Plan](endpoint-pulse-plan.md) · [Training signs](endpoint-pulse-signs.md) ·
+[Post hoc comparison](endpoint-pulse-pairs.md).
+Place the 27 S04 sheets from [inputs.sha256](inputs.sha256)
+and their [mono FLACs](may-audio.sha256) under `$D/S04`.
+For `--paired` add the six files in [sensor-shape.sha256](sensor-shape.sha256)
+not already present, in the same directory. Retrieve originals from
+[Gubnitsky et al.](../SOURCES.md#s04-may-recordings). Hashes checked.
+Use Python 3.11+, NumPy, xlrd and ffmpeg on PATH.
+
+~~~sh
+python3 -I experiments/endpoint_pulse.py "$D" --details --paired
+~~~
+
+Expect shape, level and interior hits of 302, 309 and 286 on 482
+training rows, then 75, 77 and 56 on 131 test rows. Positive means
+the earlier mark was chosen. Row numbers include the header. Omit
+`--details` to list only shape misses and ties before paired output.
+The 12 auxiliary links yield seven shape reversals and two level
+reversals. No manual decisions.
+
