@@ -12703,3 +12703,57 @@ P="$D/venv/bin/python"
 
 Tested with Python 3.12.16; both scripts verify the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`. The two rdata warnings about POSIXct/POSIXt returning underlying numeric seconds are expected. Forecasts: 443; holdout Brier .129757920 vs .131573238; 663/999 rotations at least match actual saving. Scorer `--details` prints each decision's 1-based mtab row IDs and outcome. The separate checker recomputes all rows, exposure, labels and models before calling the public scoring CLI to compare. Expected: no row or label discrepancies, maximum probability difference <2×10⁻⁶. No manual annotation, redistribution of source tables, or new field observations.
 
+## Dive rhythm
+
+[T-373](../theories/current/dive-phase.md) · [Plan and decision log](dive-phase-plan.md)
+· [Scorer](dive_phase.py) · [Independent recount](dive_phase_check.py).
+Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) in an empty external
+directory D. Tested with Python 3.14.4 and 3.14.7, NumPy 2.5.5, rdata 1.1.0,
+pandas 3.1.2 and xarray 2026.12.0. A second environment with freshly
+downloaded files reproduced the output byte for byte. Both files are
+SHA-256 checked. No manual steps.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/dive_phase.py "$D" --details --explore > "$D/dive-phase.txt"
+"$P" -I experiments/dive_phase_check.py "$D" --compare "$D/dive-phase.txt"
+```
+
+The scorer takes about two and a half minutes. Expect 22 ordered pairs and 137
+eligible cases (59, 11, 6, 24, 4, 28 and 5 by date). Pooled skill
+−0.0037, shared-day null mean −0.0141 with SD 0.0215, one-sided p 0.3303,
+53 forecasts closer and 84 farther, 198 stranger pairs at −0.0001,
+detection 0.098 at a planted pull of 3 minutes and 0.712 at 12, and the
+verdict `INCONCLUSIVE`. The following check gives 11 of 207 rows against
+202 of 3222.
+
+After the `REVIEW` line expect `all 137 106 31` for cases, distinct
+recipient cycles and cycles scored twice. With each cycle weighted once
+the skill is −0.0058 with p 0.3513. Without the pairs that include
+sw19_254a there are 119 cases at −0.0025. With sw19_255d as a caller
+there are 146 cases at −0.0039. The following check with bands only
+gives +0.0066 with p 0.2854 and a grid bound of 0.3. The last line gives
+144 cases without the coverage rule, or 145. The recount must print
+`review section recounted: distinct cycles, cycle-weighted skill,
+band-only following` and end with
+`OK: independent recount agrees on every count, error sum and skill`.
+
+Date rows give cases, root mean squared and mean absolute error in
+minutes without and with phase, the number of forecasts that phase
+brought closer and farther, skill and whether the date reaches the floor
+of eight cases. `case` rows give date, caller, recipient, the
+recipient's dive start in UTC, its cycle length and own clock in minutes,
+minutes since the caller's reference start, the caller's period and the
+phase in degrees. Phase-locking rows give date, caller, recipient, cases,
+mean resultant length and its shared-day tail. Rotations and planted
+pulls use seeded NumPy draws, so the tails repeat exactly with the pinned
+versions. Lines after `EXPLORATORY` were added after the first score and
+lines after `REVIEW` after the reviews. Everything before `REVIEW` is
+byte-identical to the revision reviewed. Add `--fast` for a quick pass
+with fewer draws and different tails.
+

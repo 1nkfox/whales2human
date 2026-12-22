@@ -395,6 +395,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @ildarshidullin-png · [#342](https://github.com/DenisSergeevitch/whales2human/pull/342) | [T-342](theories/current/sonar-restart.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) for UTC minute starts, buzz flags, depth, strokes, baseline and exposure fields. Match active intervals, use completed bins and fit on other paired experiments. Check deployment and session assignments against [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) after [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). |
 | 2026-12-20 | @tsodus · [PR #347](https://github.com/DenisSergeevitch/whales2human/pull/347) | [T01 · turn back](theories/failed/buzz-turnback.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) and [S164F](#s164f-double-deployments) via [#164](https://github.com/DenisSergeevitch/whales2human/pull/164): original one-minute depth, wearer buzz flags, timestamps and baseline masks for four distinct pairs; no data or upstream code redistributed. |
 | 2026-12-21 | @Waland2 · [#371](https://github.com/DenisSergeevitch/whales2human/pull/371) | [T-371](theories/failed/calf-gap.md) | Reuse [S-T18](#s-t18-tag-wearers), Table 1 and Fig. 3, calf A. Match within-click pulse spacing to arrival angles and levels, forecast the next calf-like mark, check surface delays against depth. |
+| 2026-12-21 | @ildarshidullin-png · [#373](https://github.com/DenisSergeevitch/whales2human/pull/373) | [T-373](theories/current/dive-phase.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) as in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339). First depth of each minute and baseline labels for 16 tags on seven dates with separately tagged whales, to find dive starts and cycle lengths. Regular-click time from S148M only to check that clicking is under way at a dive start. Every other tag in each file serves as an unrelated comparison series. Revised at review: Tables 3.1 and 3.8 of [S164F](#s164f-double-deployments) give the experiment, time and place of tagging for sw19_254a, sw19_255b and sw19_255c. Only the distances between tagging sites are reported. Credit @vezmenov for that pointer and for the count of repeated cycles, and @siriusfreak for an independent recount from the source files. No positions, rows or source code redistributed. No new external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1486,6 +1487,13 @@ whale of each 2017 pair has positions and the 2005 trio has none, so the
 file cannot give the distance between paired whales. No positions used or
 redistributed.
 
+[T-373](theories/current/dive-phase.md) uses `Tag_ID`, `Start_UTC`,
+`depth_first`, `Session` and `RC_prop` for sw05_199a/b/c, sw17_182a/b and
+sw17_186a/b, and depth and session labels of the other tags as unrelated
+comparison series. Dives are runs of at least ten minutes at 20 m or
+deeper. `RC_prop` is read only in the first two minutes of each dive.
+No rows redistributed.
+
 ## S101C Clock comparison
 
 [@Waland2, T-148 clock audit](https://github.com/Waland2/whales2human/blob/7fbcc94450efcad3034e0a428fc84ae49cfcaf40/experiments/buzz-strokes-plan.md),
@@ -1658,6 +1666,14 @@ No PR code run or copied. The separate copying bound was not retested.
   from 25 km. The stored values never fall within a session, so we read
   them as 25 km minus that minimum.
 
+  [T-373](theories/current/dive-phase.md) uses datetime, ind, depth_first
+  and the baseline mask for 241a/b, 244a and 245a, 254a, 255b/c and
+  259a/b, and the remaining tags as unrelated comparison series.
+  sw19_255d is left out of the frozen analysis. Table 1, note 2 of the
+  article says the tag "suffered a depth sensor failure during the
+  baseline period". The file holds 260 rows from it, and a sensitivity
+  run added at review puts it back. The double deployments are not used.
+
 ## S382B Bleik stereo
 
 - **Whalesafari Andenes** (2025), [Audio of orcas harassing sperm whales in Bleik Canyon, northern Norway, on 23-07-2011](https://doi.org/10.17632/98j23jpzfn.2),
@@ -1787,6 +1803,12 @@ Use Table 3.1 note 1 and Figures 3.8 and 3.9 for device-to-whale
 assignment in experiments 4 and 5. Credit the field team for deployment
 records. No separate reuse license assumed. Link only.
 
+
+[T-373](theories/current/dive-phase.md) reads Table 3.1 for the
+experiment of each tag and Table 3.8 for the time and place of tagging
+of sw19_254a, sw19_255b and sw19_255c. It reports only the distances
+between tagging sites, 6 km and 52 to 59 km. The PDF matched the SHA-256
+above.
 ## S293P Paired click spectra
 
 **Gašper Beguš, Ronald L. Sprouse, Andrej Leban, Miles Silva and Shane Gero**. [Vowel- and Diphthong-Like Spectral Patterns in Sperm Whale Codas](https://doi.org/10.1162/OPMI.a.252), *Open Mind* (2025). Field recordings by the Dominica Sperm Whale Project. [OSF deposit](https://doi.org/10.17605/OSF.IO/A32KE), [clickspec.csv](https://osf.io/download/eqvt5/), SHA-256 `f9a0c5589022eb77c8947ed0b7db4c271ab4d8caa739cacf15fd7b6517ab1c60`. [Figure S10, supplement p. 7](https://pmc-oa-opendata.s3.amazonaws.com/PMC12594577.1/opmi-09-1849-s001.pdf#page=7), SHA-256 `e5a4f5e094280f0a0d87edbc5c77c909dd2be62757c5d070232389cb9258dd5a`. [T-293](theories/current/paired-turns.md) uses first-pulse spectra to compare ordinal clicks on 119 and 090, checks missing coverage on 078, and uses the authors' TBB/Sally example as a candidate subset. Separate data redistribution terms unclear. Link only. No raw spectra or figures included.
