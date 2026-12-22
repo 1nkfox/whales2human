@@ -8,6 +8,11 @@ Once both voices were already clicking, [moving the next forecast away from a cl
 
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
+In [#1089](../failed/reversal.md), the cue improved on B's recent reversal
+rate, but the later gain came from agreement. Test the fixed 10% update
+on fresh localized pairs with both cues on each date. Record every
+return and compare displaced directions within the same exchange.
+
 In [T02-10](../failed/entry-density.md), four clicks by 400 ms failed to improve the main forecast of an early entry. On two later dates, shifting the cues preserved the apparent gain. Only eight May cases could vary under that comparison. The first-click question below remains open. Seek recordings with both opening speeds in the same localized exchanges and continuous coverage of each animal.
 
 A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
@@ -79,3 +84,15 @@ and measure when each was recognizable.
 The [two-clock power check](phase-clock.md) asks a different question
 after the second click. On seven reused dates, the two periods limit a
 test of which cycle contains the next wearer start.
+
+## Which number gets its own category?
+
+The [whole-track check](../../experiments/track-roles.md) found a small timing gain even under the least favorable assignment of a single role in each section, with the original training labels and clock fixed. All 59 rapid links in the two-choice sections switch either way. Some refits permit losses under adverse evaluation choices. This leaves the joint change of rhythm open.
+
+## Does an extra final click favor a later change?
+
+[Comparing directions on the same calls](../../experiments/ornament-time.md) adds a paired check to [#115](https://github.com/DenisSergeevitch/whales2human/pull/115), [#116](https://github.com/DenisSergeevitch/whales2human/pull/116) and [#1034](https://github.com/DenisSergeevitch/whales2human/pull/1034). On all S01 recorders the forward excess exceeds the backward excess for every maximum pairing. With one recorder per date, some equally large pairings reverse the difference. Even the original difference is not unusual under a whole-date symmetry check. Pairing itself can use a future start. For a listener test, identify the two callers independently and forecast the other caller's behavior using only information available at issue time.
+
+## Can a second recorder recover the ornament label?
+
+[#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052) compares directions on fixed source labels. A [paired source check](../../experiments/ornament-agreement.md) finds seven disagreements on candidate views across two dates. One survives matching the nearby click counts and local role pattern. Before relying on this cue for joint changes, check whether independent annotation on both channels preserves the candidate and when it becomes identifiable. Neither recording alone gives ground truth.
