@@ -37787,7 +37787,7 @@ cmp "$D/hawaii-codas-minutes.csv" $E/hawaii-codas-minutes.csv
 (cd "$D/samos" && sha256sum -c -) < $E/hawaii-codas-ship.sha256
 ```
 
-Expect 2,802 codas, 881 of them likely, in 2,915 minutes. In the third blind sample 33 of 60 likely rows are real, 31 of 32 without `endfire`.
+Expect 2,802 codas, 881 of them likely, in 2,915 minutes. In the third blind sample 20 of 46 likely rows of new encounters are real, 18 of 18 without `endfire`. By date, as planned, it is 33 of 60. The score script stops if a row called new shares an encounter with development.
 ## Pulse risk
 
 [Plan](pulse-risk-plan.md) · [Results](../theories/failed/pulse-risk.md)

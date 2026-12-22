@@ -1,7 +1,7 @@
 """Usage: python3 -I experiments/hawaii_codas_score.py
 
-Prints every number of hawaii-codas-card.md from the committed tables: what the finder misses, what the two blind judges
-made of its codas, how good the directions are, and echo doubles. Needs numpy and scipy.
+Prints the error rates and row counts of hawaii-codas-card.md from the committed tables: what the finder misses, what the
+two blind judges made of its codas, by date and on new encounters only, and how good the directions are. Needs numpy and scipy.
 """
 
 import csv
@@ -94,12 +94,33 @@ def judged(sample=""):
     if sample == "-third":
         for s in ("likely", "unlikely", "again", "late likely"):
             line(s, of(lambda r, s=s: r["stratum"] == s))
+        planned = {k: r for k, r in key.items() if r["stratum"] in ("likely", "unlikely")}
+        print("-- new encounters only: rows of detections that continue a development encounter are left out")
+        try:
+            hq.check_new({r["encounter"] for r in planned.values()})
+        except ValueError as error:
+            print(f"the sample by date is refused: {error}")
+        else:
+            raise AssertionError("the check let the sample by date pass")
+        fresh = {k: r for k, r in planned.items() if r["encounter"] in hq.new_detections()}
+        hq.check_new({r["encounter"] for r in fresh.values()})
+        for s in ("likely", "unlikely"):
+            line(f"{s}, new encounters", [k for k, r in fresh.items() if r["stratum"] == s])
+            line(f"{s}, development encounters continued", [k for k, r in planned.items() if r["stratum"] == s and k not in fresh])
+        by_crowd(fresh, good)
+        by_endfire(fresh, good)
+        field = {k: e["field_encounter"] for k, e in hc.encounters().items()}
+        for name, rows in (("likely", fresh), ("likely without `endfire`", {k: r for k, r in fresh.items() if "endfire" not in r["flags"]})):
+            n = Counter(field[r["encounter"]] for r in rows.values() if r["stratum"] == "likely")
+            print(f"{name}, rows per new encounter: {dict(n)}")
+        print("-- by date, as planned")
         for day in sorted({r["encounter"][:10] for r in key.values() if r["stratum"] == "likely"}):
             line(f"   likely, {day}", of(lambda r, d=day: r["encounter"][:10] == d and r["stratum"] == "likely"))
-        by_crowd(key, good)
-        by_endfire(key, good)
+        by_crowd(planned, good)
+        by_endfire(planned, good)
         return None
     if sample:
+        by_crowd(key, good)
         by_endfire(key, good)
         for s in ("many likely", "few likely", "many unlikely", "few unlikely"):
             line(s, of(lambda r, s=s: r["stratum"] == s))
@@ -128,11 +149,11 @@ def judged(sample=""):
 
 
 def by_crowd(key, good):
-    """Likely rows of the new dates by the number of directions in their minute."""
+    """Likely rows by the number of directions in their minute."""
     many = {(r["encounter"], int(r["start"])): int(r["directions"]) for r in read("hawaii-codas-minutes.csv")}
     cells = {"0-2": [], "3-5": [], "6+": []}
     for k, r in key.items():
-        if r["stratum"] in ("likely", "late likely"):
+        if "likely" in r["stratum"].split():
             t = float(r["start"])
             n = next(n for (e, s), n in many.items() if e == r["encounter"] and s <= t < s + hc.ac.MINUTE)
             cells["0-2" if n < 3 else "3-5" if n < 6 else "6+"].append(all(good[k]))
@@ -153,7 +174,7 @@ def whole_table(key, good):
     for part in ("many", "few"):
         real = {}
         for name, likely in (("likely", True), ("unlikely", False)):
-            n = sum(hq.part_of(r["encounter"], float(r["start"])) == part and (float(r["likely"]) >= 0.5) == likely for r in codas)
+            n = sum(hc.whales(r["encounter"], float(r["start"])) == part and (float(r["likely"]) >= 0.5) == likely for r in codas)
             p = np.mean([all(good[k]) for k, r in key.items() if r["stratum"] == f"{part} {name}"])
             real[name] = (n, n * p)
         total = sum(v for _, v in real.values())
@@ -191,10 +212,18 @@ def spread_and_flags():
     for flag in ("loose", "endfire", "echo", "double", "edge", "turning"):
         print(f"flag {flag}: {sum(flag in r['flags'].split() for r in codas)} of {len(codas)} codas")
     print("== Rows and likely rows")
-    for old in (True, False):
-        some = [r for r in codas if (r["encounter"] in hq.DEVELOPMENT) == old]
-        print(f"{'development' if old else 'new'}: {len(some)} rows, {sum(float(r['likely']) >= 0.5 for r in some)} likely, "
-              f"{sum(float(r['likely']) >= 0.5 and 'endfire' not in r['flags'] for r in some)} of them without endfire")
+    new = hq.new_detections()
+    hq.check_new(new)
+    others = set(hc.encounters()) - set(hq.DEVELOPMENT)
+    groups = {"development rows of the encounter table": set(hq.DEVELOPMENT), "45 other detections": others,
+              "  of these, development encounters continued": others - new, "  of these, new encounters": new}  # fmt: skip
+    for name, keys in groups.items():
+        some = [r for r in codas if r["encounter"] in keys]
+        crowded = [int(m["directions"]) > 5 for m in read("hawaii-codas-minutes.csv") if m["encounter"] in keys]
+        empty = sum(not any(r["encounter"] == k and float(r["likely"]) >= 0.5 for r in some) for k in keys)
+        print(f"{name} ({len(keys)}, {empty} without a likely row): {len(some)} rows, {sum(float(r['likely']) >= 0.5 for r in some)} likely, "
+              f"{sum(float(r['likely']) >= 0.5 and 'endfire' not in r['flags'] for r in some)} of them without endfire; "
+              f"{sum(crowded)} of {len(crowded)} minutes with 6 or more directions")
 
 
 def main():

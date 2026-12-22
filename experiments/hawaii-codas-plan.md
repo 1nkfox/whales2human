@@ -73,3 +73,11 @@ On 28 October a file of 55 s is followed 59 s later by the next. The program too
 ## A count that should not have been run
 
 The score script of version 0.1 counted, for the flag `double`, how often two codas close in time had the same rhythm, also when they came from different directions. For phase 2 we had ruled out any such count on any date. The script was run once on the full table on 22 December 2026 before this was noticed, so the counts were printed for the new dates and seen by the agent that builds the table, after the third sample was drawn and committed. They were used for nothing: no rule, flag, weight or sample changed after it. The count is removed from the script and the card. A later test of answers between whales on these dates should know this.
+
+## Corrections after review, 22 December 2026
+
+The text above is unchanged. All of this was done after the third sample was judged.
+
+- **The third sample is not all new encounters.** Step 3 chose rows by date, and `third_sample()` left out only the five development rows of the encounter table. Detections 41, 42, 43, 51, 285, 292, 293 and 294 continue development encounters by the rule of [#1415](hawaii-coda-effect-detections.csv). Four of them gave 14 of the 60 likely rows (13 real) and one of them 5 of the 30 others (4 real). The planned result by date stays 33 of 60. **The new-encounter test is 20 of 46**, and 5 of 25 below 0.5. The bar is missed either way.
+- **The check.** `field_encounter` in the encounter table names the encounter. `check_new()` stops the score if a row called new belongs to a development encounter by that list, or was heard by the same ship less than six hours from one. The sample by date must fail it, and does.
+- **The column for "many whales"** that the plan promised if unflagged rows of that group failed (12 of 28 were real) is now in the table: `whales`. It holds the groups of check 2 and is empty for the 45 other detections. No other value changed.

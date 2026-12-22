@@ -32,8 +32,9 @@ STRAY, END, EDGE = 8, 0.4, 10.0  # loose clicks; ms from the largest delay; s to
 DOUBLE = 1.5  # s: a coda with the rhythm of a run that began up to this much earlier is probably its echo
 ECHO = (0.025, 0.25, 0.001)  # s: shortest and longest lag of an echo inside a coda, and how steady it must be
 CODA = ["encounter", "start", "end", "clicks", "delay_ms", "level_db", "kind", "stray", "gaps_ms"]
-CODA += ["delay_sd_ms", "angle_deg", "noise_db", "sharp_db", "near", "likely", "flags"]
+CODA += ["delay_sd_ms", "angle_deg", "noise_db", "sharp_db", "near", "likely", "flags", "whales"]
 NEAR = (3.0, 1.0)  # s before and after a run, and ms around its direction, where other clicks are counted
+SPLIT_123, SPLIT_287 = 93000, 73340  # s: 1 August 01:50, between detections 121 and 123; 18 September, detection 291 begins at 20:22:20
 LIKELY = (-2.16, 0.336, -0.804, -0.818)  # constant, sharp_db, log(1 + near), log(1 + 100 delay_sd_ms); see the card
 MINUTE = ["encounter", "start", "file", "seconds", "clicks", "clicks_other_species", "directions", "noise_db", "noise_db_max"]
 MINUTE += ["speed_ms", "course", "heading", "array_heading", "array_turn"]
@@ -55,6 +56,13 @@ def encounters():
     return out
 
 
+def whales(name, t):
+    """The plan's groups. "many": detections 53, 121, 291, 264 and 266. "few": 58 to 63, 123 and 287. Empty for the others,
+    which nobody sorted."""
+    few = {"2017-07-16": False, "2017-07-19": True, "2017-07-31": t > SPLIT_123, "2017-09-18": t < SPLIT_287, "2017-10-28": False}
+    return "" if name not in few else "few" if few[name] else "many"
+
+
 def midnight(name):
     return datetime.fromisoformat(name[:10])
 
@@ -66,7 +74,7 @@ def fetch(job):
         return
     raw = urllib.request.urlopen(ac.BUCKET + name).read()
     if hashlib.new("md5" if len(digest) == 32 else "sha256", raw).hexdigest() != digest:
-        raise SystemExit(f"checksum mismatch for {name}")
+        raise ValueError(f"checksum mismatch for {name}")  # a SystemExit would kill the pool's worker and hang the pool
     # written at 50 kHz as array_codas.fetch does, which only knows its own list of files
     y = np.stack([ac.resample_poly(c, 1, 10) for c in ac.samples(raw).astype(np.float32)])
     y = np.clip(np.rint(y), -32768, 32767).astype("<i2").T
@@ -231,7 +239,7 @@ def build(data, e, pool):
         angle = np.degrees(np.arccos(np.clip(e["ahead"] * delay / full, -1, 1)))
         rows.append([e["encounter"], f"{t0:.4f}", f"{t1:.4f}", n, f"{delay:.3f}", f"{level:.1f}", kind, stray,
                      " ".join(f"{1000 * g:.1f}" for g in gaps), f"{sd:.3f}", f"{angle:.0f}", f"{noise:.1f}", f"{sharp[i]:.1f}", near, f"{likely:.2f}",
-                     " ".join(k for k, v in flags.items() if v)])  # fmt: skip
+                     " ".join(k for k, v in flags.items() if v), whales(e["encounter"], t0)])  # fmt: skip
     show = lambda v, f: "" if np.isnan(v) else f"{v:{f}}"  # noqa: E731
     table = [
         [e["encounter"], f"{t:.0f}", *some, f"{np.median(level):.1f}", f"{level.max():.1f}"]
@@ -284,7 +292,7 @@ def main():
             a, b = build(args.data, e, pool)
             codas, minutes = codas + a, minutes + b
             print(f"{e['encounter']}: {len(b)} minutes, {sum(r[6] == 'coda' for r in a)} codas, "
-                  f"{sum(r[6] == 'coda' and not r[-1] for r in a)} without a flag", flush=True)  # fmt: skip
+                  f"{sum(r[6] == 'coda' and not r[-2] for r in a)} without a flag", flush=True)  # fmt: skip
     for name, head, rows in (("hawaii-codas.csv", CODA, codas), ("hawaii-codas-minutes.csv", MINUTE, minutes)):
         with (args.out / name).open("w", newline="") as f:
             csv.writer(f, lineterminator="\n").writerows([head, *rows])

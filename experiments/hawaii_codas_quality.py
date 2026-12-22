@@ -4,7 +4,7 @@ How good is hawaii-codas.csv? Hidden codas and the first two samples use the dev
   plant   hides codas in the recordings and counts what the finder returns: --out/hawaii-codas-planted.csv
   draw    draws the blind sample as pictures: --out/pictures/*.png, and the answers: --out/key.csv
   draw-second  the same for the second sample, which tests the column `likely`
-  draw-third   the same for the dates that were not used to develop the table
+  draw-third   the same for the other 45 detections, chosen by date: eight of them continue a development encounter
 hawaii_codas_score.py then prints the numbers.
 Needs numpy, scipy and flac; draw also needs matplotlib.
 """
@@ -13,6 +13,7 @@ import argparse
 import csv
 import multiprocessing
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,7 @@ from scipy.ndimage import maximum_filter1d
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import hawaii_coda_effect_encounters as he  # noqa: E402
 import hawaii_codas as hc  # noqa: E402
 
 ac = hc.ac
@@ -31,6 +33,35 @@ LEVELS = (6.0, 24.0)  # dB over noise of hidden codas
 CUT = (60, 340)  # samples of a real click taken along on both sides of its peak: 1.2 and 6.8 ms
 DONOR = 20.0  # dB: real codas at least this loud are hidden again, fainter, elsewhere
 NEARLY = {"near clicks": 35, "three": 25, "long": 15, "slow": 15, "burst": 10}  # near misses to judge, by kind
+
+
+def new_detections():
+    """The rows of hawaii-codas-encounters.csv whose field encounter holds no development detection."""
+    e = hc.encounters()
+    used = {e[k]["field_encounter"] for k in DEVELOPMENT}
+    return {k for k in e if e[k]["field_encounter"] not in used}
+
+
+def check_new(names):
+    """Fails if a detection called new belongs to a development encounter: by the list of field encounters of #1415, or
+    because the same ship heard it less than six hours from a detection of one."""
+    noaa, table = {(d["cruise"], d["detection"]): d for d in he.listed()}, hc.encounters()
+    when = lambda d: [datetime.fromisoformat(d[k]) for k in ("start_utc", "end_utc")]  # noqa: E731
+    of = {k: [noaa[e["cruise"], n] for n in e["detections"].split()] for k, e in table.items()}
+    for k, some in of.items():
+        if {d["encounter"] for d in some} != {table[k]["field_encounter"]}:
+            raise ValueError(f"{k}: field_encounter differs from hawaii-coda-effect-detections.csv")
+    used = {d["encounter"] for k in DEVELOPMENT for d in of[k]}
+    old = [(d["cruise"], *when(d)) for d in noaa.values() if d["encounter"] in used]
+    bad = []
+    for k in sorted(names):
+        for d in of[k]:
+            a, b = when(d)
+            near = any(c == d["cruise"] and max(a - y, x - b) < timedelta(hours=he.HOURS) for c, x, y in old)
+            if near or d["encounter"] in used:
+                bad.append(k)
+    if bad:
+        raise ValueError(f"not new, they continue a development encounter: {' '.join(bad)}")
 
 
 def start_of(e, stem):
@@ -174,7 +205,7 @@ def sample(data, pool):
     with (HERE / "hawaii-codas.csv").open(newline="") as f:
         codas = [r for r in csv.DictReader(f) if r["kind"] == "coda" and r["encounter"] in DEVELOPMENT]
     for r in codas:
-        r["part"] = part_of(r["encounter"], float(r["start"]))
+        r["part"] = hc.whales(r["encounter"], float(r["start"]))
     for part in ("many", "few"):
         for clean in (True, False):
             pool_ = [r for r in codas if r["part"] == part and (set(r["flags"].split()) <= {"turning"}) == clean]
@@ -189,7 +220,7 @@ def sample(data, pool):
         some = [x for x in near if x[1][5] == kind]
         for k in rng.permutation(len(some))[:n]:
             name, r = some[k]
-            out.append(("near miss", name, r[0], r[1], r[3], kind, "", part_of(name, r[0])))
+            out.append(("near miss", name, r[0], r[1], r[3], kind, "", hc.whales(name, r[0])))
     length = [r[3] - r[2] for r in out if r[0] == "coda"]
     for what in ("hidden", "empty"):
         for k in range(20):
@@ -197,7 +228,7 @@ def sample(data, pool):
             e = hc.encounters()[name]
             s = list(e["files"])[rng.integers(1, len(e["files"]) - 1)]
             t, span = start_of(e, s) + rng.uniform(8, 48), length[rng.integers(len(length))]
-            out.append((what, name, t, t + span, rng.uniform(-0.85, 0.85) * e["full"], what, "", part_of(name, t)))
+            out.append((what, name, t, t + span, rng.uniform(-0.85, 0.85) * e["full"], what, "", hc.whales(name, t)))
     windows = []
     for part in ("many", "few"):
         at = [(r["encounter"], float(r["start"])) for r in codas if r["part"] == part]
@@ -205,7 +236,7 @@ def sample(data, pool):
             name, t = at[rng.integers(len(at))]
             t += rng.uniform(-300, 300)
             inside = [s for s in hc.encounters()[name]["files"] if 0.5 < t - start_of(hc.encounters()[name], s) < 49.5]
-            if inside and part_of(name, t) == part:
+            if inside and hc.whales(name, t) == part:
                 windows.append((name, t, part))
     return [out[k] for k in rng.permutation(len(out))], [windows[k] for k in rng.permutation(len(windows))]
 
@@ -219,7 +250,7 @@ def second_sample():
         codas = [r for r in csv.DictReader(f) if r["kind"] == "coda" and (r["encounter"], r["start"]) not in seen]
     codas = [r for r in codas if r["encounter"] in DEVELOPMENT]
     for part, likely, n in (("many", True, 45), ("few", True, 45), ("many", False, 20), ("few", False, 20)):
-        some = [r for r in codas if part_of(r["encounter"], float(r["start"])) == part]
+        some = [r for r in codas if hc.whales(r["encounter"], float(r["start"])) == part]
         some = [r for r in some if (float(r["likely"]) >= 0.5) == likely]
         for k in rng.permutation(len(some))[:n]:
             r = some[k]
@@ -234,8 +265,10 @@ def second_sample():
 
 
 def third_sample():
-    """Codas of the other dates: up to 60 with `likely` of 0.5 or more and 30 below, at most 10 of one date. Also the rows
-    of 28 October that the first two samples showed one second off (see LATE), and ten likely rows from there."""
+    """Chosen by date, not by encounter, and kept as it was judged: some rows continue a development encounter. For the
+    new-encounter test use new_detections(). Codas of the other 45 detections: up to 60 with `likely` of 0.5 or more and
+    30 below, at most 10 of one date. Also the rows of 28 October that the first two samples showed one second off (see
+    LATE), and ten likely rows from there."""
     rng, out = np.random.default_rng(SEED + 2), []
     with (HERE / "hawaii-codas.csv").open(newline="") as f:
         table = list(csv.DictReader(f))
@@ -269,20 +302,6 @@ def third_sample():
         t = start_of(e, files[rng.integers(len(files))]) + rng.uniform(8, 48)
         out.append((what, name, t, t + rng.uniform(0.4, 1.5), rng.uniform(-0.85, 0.85) * e["full"], what, "", ""))
     return [out[k] for k in rng.permutation(len(out))]
-
-
-def part_of(name, t):
-    """Many or few clicking whales, by detection: 53, 121, 291, 264 and 266 against 58 to 63, 123 and 287."""
-    if name == "2017-07-19":
-        return "few"
-    if name == "2017-07-31":
-        return "few" if t > 93000 else "many"
-    if name == "2017-09-18":
-        return "few" if t < SPLIT_287 else "many"
-    return "many"
-
-
-SPLIT_287 = 73340  # s: detection 291 begins at 20:22:20 UTC
 
 
 def bearing_map(y, wire, t0, t1, mark=None):
