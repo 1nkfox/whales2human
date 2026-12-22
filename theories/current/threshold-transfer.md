@@ -1,4 +1,4 @@
-# The crossing cue lost on the 58 additional returns
+# The crossing cue is inconclusive on the 58 additional returns
 
 T-947 · [#947](https://github.com/DenisSergeevitch/whales2human/pull/947)
 · @weals-theater with OpenAI Codex · 21 December 2026 · exploratory
@@ -7,13 +7,14 @@ T-947 · [#947](https://github.com/DenisSergeevitch/whales2human/pull/947)
 · [Replay](../../experiments/README.md#third-gap-thresholds)
 · [Independent check](../../experiments/threshold_transfer_check.py)
 
-**The earlier median result does not carry over to the added cases.**
+**The 58 additions are inconclusive. They do not establish a reversal.**
 Across 130 returns, indicating that another call's third gap exceeded
 the wearer's previous median lowered Brier loss from .065733 to
 .058742 beyond continuous timing. Among the 58 additions, loss rose
 from .081616 to .103627. Omitting any one scored date preserved
 both directions. Each score averages first within date then across
-dates. The smaller group has only five positive events. Keep both
+dates. Equal case weights give .035825 to .036271 on the additions,
+which have only five positive events. Keep both
 original questions open.
 
 ## What changed
@@ -120,6 +121,38 @@ For the end gate the gain over smooth timing was .011125, range
 or dependence between dates. Maximum had only five events even
 after expansion, short of the planned eight.
 
+## Why the additions are inconclusive
+
+After review we separated the added cases by date. These use the
+same opening-gate forecasts as above, with no refitting. The two
+loss columns concern **only the additions** for median crossing.
+
+| Date | Added | Events | Smooth | Both |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 1 | 1 | .336193 | .469520 |
+| 2014-04-29 | 1 | 0 | .031186 | .108251 |
+| 2015-03-02 | 10 | 1 | .004319 | .005352 |
+| 2015-03-19 | 4 | 0 | .000000 | .000000 |
+| 2015-03-26 | 12 | 1 | .008195 | .013581 |
+| 2015-03-31 | 11 | 1 | .024130 | .011633 |
+| 2015-04-01 | 8 | 0 | .075252 | .053261 |
+| 2015-04-07 | 2 | 1 | .327183 | .372454 |
+| 2015-04-10 | 6 | 0 | .006000 | .001285 |
+| 2016-05-13 | 3 | 0 | .003707 | .000930 |
+
+Resampling the ten fixed date gains (smooth minus both) with replacement
+9,999 times, ten dates per draw, seed 43887, gives a central 95% range
+of −.054119 to +.003592 around the observed −.022010. Dates with
+one or two additions contribute 30% of the date weight with only
+four cases. Weighting all 58 cases equally gives .035825 versus
+.036271. On the other seven dates alone (54 additions), equal-date
+loss falls from .017372 to .012292. That restriction is a post hoc
+sensitivity check. We retain the original date-weighted scores.
+
+With five events the additions fall short of eight. Two dates each
+have just one added case, below the two-case floor if assessed
+separately. Omitting one date leaves other small dates in the mean.
+
 ## Date sensitivity
 
 | Date | Opening cases | Added | Median events | Smooth | Both |
@@ -145,7 +178,7 @@ loss .688905 from smooth and .892149 from both. On May 23 lines
 and .014887 to .021743). Neither May day met two positive events.
 No May return had a strict maximum.
 
-The disjoint comparison preserved the contrast. Earlier median
+The disjoint date means followed the same pattern. Earlier median
 loss fell .079612 to .070177 on 94 opening triples but rose
 .114689 to .147890 on the 42 added. For maximum it rose .058190
 to .060024. In May the disjoint median comparison lost on both
