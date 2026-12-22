@@ -26017,6 +26017,30 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Matching neighbouring turns
+
+[T-1021 plan](role-neighbours-plan.md) · [Results](../theories/current/role-neighbours.md)
+
+Use Python 3.11+ with NumPy and assertions. Keep Assayag et al.
+[S19A](../SOURCES.md#s19a-retagged-deployment) at D/S19A/retag.csv
+and Beguš et al. [S58B](../SOURCES.md#s58b-spectral-labels)
+codasp.csv and codamd.csv in D/S58B. The program verifies all
+three hashes. The second directory can differ if it holds S58B.
+
+```sh
+python3 -IB experiments/role_neighbours.py "$D" "$D"
+python3 -IB experiments/role_neighbours_check.py "$D" "$D"
+```
+
+Read summary lines as task, comparison, dates, dates with
+contrasting outcomes, pairs, triples, pairs with contrasting
+outcomes, recordings, calls, history, cue and swapped losses,
+mean slope, dates improving over history and swaps, minimum and
+maximum gains omitting each date. The distinct comparison is
+primary. An omission with one date is undefined. Miss lines
+give the smallest swap gain, S19A row indices (including header),
+two outcomes and the three predictions per triple in order.
+Expect 6 distinct delay pairs, 1 median pair, 7 checks.
 ## Coda 1128
 
 [Rare forms and the next week’s yield](../theories/current/coda-1128.md) · [Plan](https://github.com/weals-theater/whales2human/blob/fc22bb0c801b4772f656db3eb480b820930cc640/experiments/sample-saturation-plan.md)
