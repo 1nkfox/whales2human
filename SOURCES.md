@@ -626,6 +626,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#897](https://github.com/DenisSergeevitch/whales2human/pull/897) | [T-897](theories/failed/pulse-slip.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, tag and role assignments, starts, gaps and first four pulse estimates in wearer and other-role triples. Hold out dates and check alternate tags. No source records bundled. |
 | 2026-12-21 | @lemonleks · [#901](https://github.com/DenisSergeevitch/whales2human/pull/901) | [T-901 Who adjusts](theories/failed/who-adjusts.md) | Reuse [S19A](#s19a-retagged-deployment) (Tag, TsTo, nClicks, ICI1–ICI40, IPI1–IPI40, Focal, codaNUM2018) with the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against `experiments/who-adjusts.sha256`, through T-465's `own_cycle.py` from [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) at `82356744`. Reuse [S04](#s04-may-recordings) first worksheets of the 19 clips with focal labels, with sw140b 7, 8, 19, 21, 26, 28, 30, 31, 33, 36 and 38 only for duplicate flags, through T-738's `own_cycle_2018.py` from [#738](https://github.com/DenisSergeevitch/whales2human/pull/738) at `b9d73c0a`; the S04 `IPI [ms]` column enters only the caller check. Both modules are fetched and imported, not copied. The post hoc `who_adjusts_posthoc.py`, added after review, reads the same inputs through the same code. No new data or external material. |
 | 2026-12-21 | @weals-theater · [#903](https://github.com/DenisSergeevitch/whales2human/pull/903) | [T-577](theories/failed/late-dive-marks.md) | [S903F](#s903f-feeding-mark-timing) uses Isojunno S148M and Wensveen et al. S160W. Match prior dive histories and score first-passage probabilities on the later wearer. Retain the observed noncrossing and check mark placement on 84 other returns. |
+| 2026-12-21 | @weals-theater · [#904](https://github.com/DenisSergeevitch/whales2human/pull/904) | [T-904 · DTAG frame QC](theories/current/frame-qc.md) | [S06](#s06-depth-and-posture) v2 all 27 sw* sensor files, [digests and byte ranges](experiments/frame-qc/files.tsv). Measured applied conversion, rotated copies of A and M, checked depth and posture controls. [S18](#s18-tag-fields), [S90M](#s90m-orientation-methods), [SFRAME](#sframe-methods) for field interpretation and simulation precedent. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3843,6 +3844,16 @@ The first-passage target, forecasts and controls are ours.
   [S101T](#s101t-paired-tag-times) and Kvadsheim et al. [S164F](#s164f-double-deployments)
   for clocks, field assignment and cutoffs. No new physical synchronization.
   The baseline mask can include periods after exposure. No original data supplied.
+
+## SFRAME Methods
+
+**Mark Johnson**, University of St Andrews, [Adding new tag data to the database](https://soundtags.wp.st-andrews.ac.uk/files/2013/03/d2tag2whale.pdf),
+24 June 2007, DTAG-2 orientation table and file structure, pp. 3–4.
+Complements [S18](#s18-tag-fields). Guide reuse terms unclear. Link only.
+**Ding Zhang, Kari Goodbar, Nicole West, Veronique Lesage, Susan E. Parks,
+David N. Wiley, Kira Barton and K. Alex Shorter**, [Pose-gait analysis for cetacean biologging tag data](https://doi.org/10.1371/journal.pone.0261800),
+PLOS ONE 17, e0261800, 2022, CC BY. Background on simulated tag shifts
+in dolphin data. No article code, figures, thresholds or data reused.
 
 ## Adding credit
 

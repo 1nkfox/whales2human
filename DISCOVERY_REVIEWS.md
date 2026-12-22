@@ -1081,3 +1081,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#903](https://github.com/DenisSergeevitch/whales2human/pull/903). No discovery changed. [The timing adjustment](theories/failed/late-dive-marks.md) lost to the histories of both whales. Six of 84 outside histories leaned late, none in the paired test or matched outside controls. This cannot establish a response.*
 
+*Reviewed 2026-12-21 in [#904](https://github.com/DenisSergeevitch/whales2human/pull/904). No discovery changed. The [frame audit](theories/current/frame-qc.md) checks synthetic rotations and published coordinate conversions. It establishes no biological response and changes no forecast.*
+

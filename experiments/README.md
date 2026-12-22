@@ -19472,3 +19472,10 @@ without positive q and total selections. Key length 1 fixes the tag.
 Length 3 also fixes bin count and marked count. Expect 594000/1222650 and
 240/240 overall. This check leaves the preceding output unchanged.
 
+## DTAG frame QC
+
+T-904 · [#904](https://github.com/DenisSergeevitch/whales2human/pull/904) · [Result](../theories/current/frame-qc.md) · [Frozen plan](frame-qc/plan.md) ·
+[Commands and expected counts](frame-qc/README.md). This offline check uses
+all 27 S06 v2 sensor files without audio. The later panel gives 380/384
+abrupt 20° detections on quiet copies but only 1/384 four-second ramps.
+
