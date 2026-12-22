@@ -24586,6 +24586,68 @@ python3 -IB experiments/coda_807_check.py "$RETAG" "$SENSORS"
 
 The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to start with 168 5 0.21462224 0.00000000 −0.11460381 0.23389637. The strict series drops left boundaries. The fifth row reports RMS context.
 
+## Coda 817
+
+[Pair totals in a five-click coda](../theories/current/coda-817.md) · [Plan](https://github.com/weals-theater/whales2human/blob/6770b762e0feaa4a968066d6cb7cb0ee69e8f673/experiments/half-pairs-plan.md)
+
+Python 3.11+ and NumPy. Use the versioned files from [S01](../SOURCES.md#s01-dominica-dialogues)
+(DominicaCodas.csv, 7228c8e), [S02](../SOURCES.md#s02-pacific-codas)
+(pacific_coda_data.csv v2) and [S03](../SOURCES.md#s03-galapagos-codas)
+(codasp.galapagos.20260423.csv), in that order.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_817.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_817_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Expect the four tests plus two diagnostic rows, H5 for detrended
+contrasts and H6 for absolute unevenness. H1 and H5 list the three
+partitions in report order then one third. Other rows give the test
+then controls in report order, with .5 for chance where applicable.
+S02 H1 begins .528258, .193858, .277884. Positive gains favour the test.
+Add --dates to the first command for dates and omitted years. The
+second program repeats all 54 summary rows independently.
+
+## Coda 818
+
+[What follows a large fourth interval change?](../theories/failed/coda-818.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9f2a220344bd4a39a21682b512da4ac7695f300e/experiments/pace-step-plan.md)
+
+Python 3.11+ and NumPy. Use the versioned files from [S01](../SOURCES.md#s01-dominica-dialogues)
+(DominicaCodas.csv, 7228c8e), [S02](../SOURCES.md#s02-pacific-codas)
+(pacific_coda_data.csv v2) and [S03](../SOURCES.md#s03-galapagos-codas)
+(codasp.galapagos.20260423.csv), in that order.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_818.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_818_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Add --dates to the main command for per-date scores and omitted-year
+gains. In each H row, read test first then controls in report order.
+H4 n counts matched date and length combinations. Positive gains favour
+the test. Expect S02 H2 means 130.440726, 87.262039, 51.071786 and
+66.241972 ms. The second command repeats all 60 means rows independently.
+Source line numbers include the header as line one.
+
+## Coda 824
+
+[Can two outer gaps retrieve a hidden interior from another call?](../theories/failed/coda-824.md) · [Plan](https://github.com/weals-theater/whales2human/blob/be5cbe3c1176bdfd93dd5419c86ffd8928361077/experiments/outer-key-plan.md)
+
+Python 3.11+ and NumPy. Fetch [S01](../SOURCES.md#s01-dominica-dialogues), [S02](../SOURCES.md#s02-pacific-codas), [S03](../SOURCES.md#s03-galapagos-codas) outside the checkout. S01 DominicaCodas.csv at 7228c8e, S02 pacific_coda_data.csv v2 and S03 codasp.galapagos.20260423.csv. No separate data license assumed. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_824.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_824_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Expect S02 main H1 n 2966 dates 143 and means 0.117434 0.138037 0.131318 0.144172 0.222094. Add --dates to the first command for date scores and omitted years. Compare H1–H4 in order within each archive for main, strict, noscreen and 5ms. The second command prints the corresponding 48 summaries in that order.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
@@ -24677,6 +24739,89 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
+
+## Timing a hidden click
+
+[T-1008 report](../theories/current/hidden-time.md)
+· [Initial plan](hidden-second/hidden-time-plan.md)
+· [Additional plan](hidden-second/hidden-time-transfer-plan.md)
+· [Source terms](../SOURCES.md)
+
+Use Python 3.11+, NumPy and SciPy. Supply original files
+D = S01 DominicaCodas.csv, P = S02 pacific_coda_data.csv
+version 2, M = S782M data_MedSpermWhales_AnalysedCodas.csv,
+G = S03 codasp.galapagos.20260423.csv and C = S28V
+rsos211737_si_002.xlsx. Both stages check file hashes.
+Keep assertions enabled. No input changes are needed.
+
+```sh
+python3 -IB experiments/hidden-second/hidden_time.py "$D" "$P"
+python3 -IB experiments/hidden-second/hidden_time_check.py "$D" "$P"
+python3 -IB experiments/hidden-second/hidden_time_transfer.py "$D" "$P" "$M" "$G" "$C"
+```
+
+Expect 931 and 6,485 calls, then 2,214 without GAL or unknown
+locations, 179,537 checked timing trials and 112,455 more on the
+external panels. Each test line gives fractional errors for donor,
+midpoint, prior and rotated controls. Then for the three controls
+give mean reductions, smallest date omission gains, lower limits
+and finally all four errors in ms. Miss lines show the largest
+relative loss to midpoint, CSV line or workbook row including
+header, true fraction and the four estimates. Add --dates to the
+first or third command for separate date scores.
+
+## Time within a feeding minute
+
+The frozen plan records the original script name. Use the renamed script below for this test.
+
+[T-878](../theories/failed/buzz-second.md) · [Plan](buzz-second-plan.md).
+Download the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+Manuscript_mtab_etab.Rd and [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1 ZIP intact. Set M and Z to those paths outside the clone.
+No manual matching. The script checks both SHA-256 values. Tested in
+an isolated Python 3.14.6 environment. Set V to a new environment path.
+
+```sh
+python3 -m venv "$V"
+"$V/bin/python" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 scipy==1.18.1
+"$V/bin/python" -IB experiments/feeding_minute_timing.py "$M" "$Z" --details
+```
+
+The rdata POSIXct warnings leave Unix seconds. The code checks time
+spacing and recording origins. Read the first block for the primary
+result. Expect 358 training rows. For 182 and 186 expect 78 and 112
+test rows. History → added time MAE in metres is 17.193419 → 17.417198
+and 19.317409 → 19.611087. Subsequent blocks refit after changing the
+guard or the clock. Keep details private. A_bin and B_boundary are R
+row names, csv_line counts the header as 1, t_ms is UTC in milliseconds,
+r is centered fractional position, y and predictions are signed changes
+in metres. rotloss averages absolute losses on substitute times. A
+singleton has no substitute. For subset summaries keep the original
+donor pools.
+
+## Two opening changes
+
+[T-850](../theories/failed/two-opening-changes.md) · [Plan](two-opening-changes-plan.md).
+Use Python 3.10+ with NumPy and xlrd. A is the hashed retagged CSV from
+[Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment). Under
+D/S04 place the 27 original .xls files from [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings)
+listed in [inputs.sha256](inputs.sha256). Use the first worksheets
+unaltered. The script checks both sources. Run at repository root.
+
+```sh
+python3 -IB experiments/two_opening_changes.py "$A" "$D"
+```
+
+After exclusion counts, read target 0 as absolute contrast and 1 as
+joint shortening. Rows give date, count, positives if applicable,
+base, added, substitute, constant, slope and largest loss increase
+relative to base. Expect 81 training opportunities and 61 disjoint.
+For n retained triples on one date the n−1 nonzero shifts give
+each case the other retained A openings once each. This gives
+18 × 17 and 16 × 15 substitutions in May, respectively.
+For sw140 substitute losses .2133624 and .2033255 beat the actual
+.2166564 and .2120261. For sw143 the corresponding substitute losses
+are .1128133 and .1633546 vs .1114125 and .1400594.
 
 ## Motion coverage and rate
 
@@ -24917,6 +25062,32 @@ all decisions, forward first. Match by direction and the C text line.
 The primary prints event, line, order flag, target, copy, base, update,
 swapped update and weighted gain. The checker prints line, target and
 the same four predictions. Keep event outputs local. No manual labels.
+
+## Coda 1107
+
+[Nesting of recorded unit repertoires](../theories/failed/coda-1107.md) · [Plan](https://github.com/weals-theater/whales2human/blob/1a25771cee45d836abee8125ac30f04ee5c3527b/experiments/nested-units-plan.md)
+
+Python 3.11+ standard library. Use [S01](../SOURCES.md#s01-dominica-dialogues)
+DominicaCodas.csv at 7228c8e.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1107.py "$DOMINICA"
+python3 -IB experiments/coda_1107_check.py "$DOMINICA"
+```
+
+Expect 2010 screen panels in order calls, dates, odd and even
+with median gains 0, .04166667, 0 and 0. These are fractions. The
+odd panel is unresolved. Both scripts use the planned SHA-256
+row and date ranks. Null ranks use Python Random(1107).randrange
+with replacement for large tables. For an exact comparison append
+--draws to both commands. Each draw row lists panel, draw, depth,
+row degrees, column degrees, possible matrices, state, observed
+hits, eligible pairs, null minimum, median and maximum hits, and
+gain. Compare the 1,260 draw rows, flat audits, gain signs and
+summaries. The all variant restores near-copies.
 
 ## Rhythm after a return
 
