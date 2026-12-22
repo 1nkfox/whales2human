@@ -724,6 +724,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#102](https://github.com/DenisSergeevitch/whales2human/pull/102) | [T01 hour check](theories/current/recipient-contrast.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
 | 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap](theories/current/pursuit-gap.md) | Reuse from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). [S101B](#s101b-buzz-tables) peak rate, timing, mean depth and vertical velocity. [S101T](#s101t-paired-tag-times) overlap and trial windows. |
 | 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
+| 2026-12-20 | @Waland2 · [#324](https://github.com/DenisSergeevitch/whales2human/pull/324) | [T-324](theories/current/age-direction.md) | Reuse [T-82](theories/failed/later-repertoire.md) keys 1–4930 in [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers). Match recording names, dates, units and IDs, derive split fives from both sets of gaps and check S01 CodaType separately. [S27G](#s27g-gero-thesis) and [S27K](#s27k-konrad-thesis) for field age groups. [S19A](#s19a-retagged-deployment) tag overlap and [S-T18](#s-t18-tag-wearers) calf coverage screened only. No added encounters. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2335,6 +2336,15 @@ T-27 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27) uses fac
 
 T-26 in [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) uses facts from the unit accounts to describe the tag wearers it names: Fork (5151) is an adult female of unit U, and Tweak (6070) is a male born in late 2007, the son of Pinchy (5560) of unit F. These facts only describe the listeners and enter no score.
 
+[T-324](theories/current/age-direction.md) credits the Dominica Sperm Whale
+Project for field collection and photo identification.
+[PDF](https://dal.scholaris.ca/server/api/core/bitstreams/10ee017e-2a29-430d-82e5-385bdcac78a3/content)
+SHA-256 `fbd637c567a8b8c0242071cd91404c6abda2a35a3c843e5bb3f1c8b89838c539`.
+T-324 checked names, unit membership, calf and juvenile status in
+the F, J and U accounts on pp. 24–27 and 79–84.
+ID and roster lead from @vsem-azamat in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
+Author copyright, DalSpace distribution licence. Facts only.
+
 ## S28V Caribbean repertoires
 
 **Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal
@@ -2518,6 +2528,17 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 **Christine M. Konrad**. *Kinship in sperm whale society: effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University, Halifax (December 2017). [DalSpace handle 10222/73515](https://dal.scholaris.ca/handle/10222/73515). Copyright Christine M. Konrad, distributed under the DalSpace non-exclusive distribution licence, with no open licence. We cite facts by table and do not reproduce the tables. First written as S16 in [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
 
 [T-27](theories/current/role-from-voice.md) uses facts that confirm the life stage and sex of Scar (5727) and Canopener (6058) and the mother–calf pairs of unit F: Table 3.1 (calves and their genetically determined mothers, p. 58), the section 3.4 discussion of allocare (about p. 70), which calls Canopener a juvenile female and Scar a juvenile male, and Table 4.5 (p. 89), which lists Scar as a male with mother Pinchy.
+
+**Christine M. Konrad** (2017). [Kinship in sperm whale society:
+effects on association, alloparental care and vocalizations](https://dal.scholaris.ca/handle/10222/73515).
+MSc thesis, Dalhousie University. Credit the Dominica Sperm Whale
+Project and Konrad for field and kinship work.
+[PDF](https://dal.scholaris.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content)
+SHA-256 `b7b5a71ccaa267a36a8c89c6703be819f3c317786e7d0713a0d78239171518ed`.
+T-324 checked Thumb, Oedipus and Spoon in Table 3.1 (p. 58)
+and juvenile status of Canopener and Scar in §3.4 (p. 70).
+ID follows [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
+Author copyright, DalSpace distribution licence. Facts only.
 
 ## S27C Calf repertoires
 

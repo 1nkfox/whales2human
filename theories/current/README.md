@@ -203,5 +203,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1076 · Rhythm in adult repeats](adult-practice.md) | Across eight adults, 23 of 41 runs converged. Weighting types as in Tweak gave a mean distance reduction of 0.002907 versus 0.010211 for Tweak. Omitting Sam changed the adult mean to −0.000017. Match initial variability and type across multiple identified juveniles and adults. |
 | [T-1081 · Listener rule on known wearers](listener-rule.md) | Caller labels that do not rest on pulse intervals, on any remote recording. |
 | [T-1083 · Other whales after the wearer's coda](other-shortage.md) | Inconclusive, narrowly (HR 0.63, 0.39–1.02). Recordings with labelled voices on dates that nobody has scored. |
+| [T-324 · Age and rhythm](age-direction.md) | Follow age-known pairs across dates, separating a pace change from a change of rhythm. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
