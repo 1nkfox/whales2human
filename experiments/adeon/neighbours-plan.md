@@ -84,3 +84,17 @@ milliseconds, which is why test 1b does not use positions. A null result bounds 
   new lander of a site recorded side by side for days: until 2019-11-16 at BLE, 10-26 at SAV, 10-24 at WIL, 10-23 at HAT. Those test dates hold whales already in the
   development data, so they are not independent. They are now dropped (`START` in [`neighbours.py`](neighbours.py)). The heaviest date of BLE AMAR705,
   2019-10-31, was one of them. The earlier result, with these dates, is kept in the report.
+
+## Outcome, 2026-12-22
+
+| Deployment | On the ellipsoid | Echo-delay error | Enters |
+| --- | --- | --- | --- |
+| BLE AMAR705 | 98.9% | 19 ms | yes |
+| SAV AMAR679 | 98.0% | 28 ms | yes |
+| WIL AMAR532 | 94.9% | 17 ms | yes |
+| CHB AMAR706 | 96.3% | 7 ms, from three files | yes by the letter. Two estimates of the vertical disagree by 90 degrees, which the rule does not check |
+| VAC AMAR510 | 83.4% | 12 ms | no |
+| HAT AMAR378 | 71.8% | none | no |
+| JAX AMAR495 | 92.9% | none, no whale with 100 surface echoes | no |
+
+[Results and the fault in the plan](../../theories/failed/neighbour-clicks.md).

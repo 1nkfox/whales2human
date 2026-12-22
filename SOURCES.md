@@ -1089,7 +1089,7 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 [doi:10.25921/0ysj-0c90](https://doi.org/10.25921/0ysj-0c90). Funded by BOEM, ONR and NOAA. Public copy: `gs://noaa-passive-bioacoustic/adeon/`. The archive asks users to cite the data set. We found no separate license text.
 [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh used this archive first in the project and proposed this source ID.
 
-- Used: BLE AMAR384, SAV AMAR509 and WIL AMAR504 (2018-2019, to develop the method), BLE AMAR705, SAV AMAR679 and WIL AMAR532 (2019-2020, to test it). File names carry date and time. [`scan.py`](experiments/adeon/scan.py) lists and reads them.
+- Used: BLE AMAR384, SAV AMAR509 and WIL AMAR504 (2018-2019, to develop the method), BLE AMAR705, SAV AMAR679, WIL AMAR532 and CHB AMAR706 (2019-2020, to test it). VAC AMAR510, HAT AMAR378 and JAX AMAR495 were read and failed the entry rule. File names carry date and time. [`scan.py`](experiments/adeon/scan.py) lists and reads them.
 - Ours: click detection, calibration of each array on its own recordings, bearings, ranges from surface echoes, whale tracks and all statistics.
 - Not included: audio, tracks, bearings.
 

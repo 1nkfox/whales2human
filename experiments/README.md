@@ -4242,8 +4242,8 @@ python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # also sav/
 python3 scan.py screen "$D/ble705"
 python3 scan.py detect "$D/ble705"
 python3 scan.py track "$D/ble705" "$D/ble705.pkl"
-python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
-python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl --inject
+python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+python3 neighbours.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --inject
 ```
 
-Expect 108,238 forecasts from 1,656 ordered pairs, chi² 5.3 on 10 for clicks heard and 417 pauses against 417.8. The shifted values for pace vary in the fourth decimal between runs. With `--inject` chi² is 935 and the pause ratio 1.321.
+Expect 108,423 forecasts from 1,668 ordered pairs, chi² 5.2 on 10 for clicks heard and 418 pauses against 418.6. The shifted values for pace vary in the fourth decimal between runs. With `--inject` chi² is 941 and the pause ratio 1.320.
