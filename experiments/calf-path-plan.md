@@ -49,3 +49,16 @@ Check necessary propagation geometry under constant clock and under
 and smallest common upper bound. Assumptions are diagnostics only.
 Run python3 -I experiments/calf_path.py D. Next seek synchronized
 paired direct paths before new slowing, separating other whales.
+
+## After primary scoring
+
+T-1136 · Ten linked prefixes, nine eligible, no brakes. Five paired
+controls, also none. Four-click audio search found at least 17 clips
+per prefix, with at least 26 on swapping gaps. Keep these failures.
+For specificity require a fifth peak on the same placement, same
+tolerance (preserve the fourth interval in the swap). Check for
+clipping in candidate files. A fifth is diagnostic only and cannot
+verify the direct path. For timing sensitivity enumerate all sample
+changes under a common ±0.5 s B shift, not just the endpoints.
+Independently reconstruct all original labels and check geometry
+by sweeping intersections of range constraints. No new prediction.
