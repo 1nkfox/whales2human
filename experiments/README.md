@@ -656,6 +656,10 @@ Keep detailed outputs outside the public tree.
 
 The [separate extensions](galapagos-ocean/extensions/) preserve those 103 dates, add 19 Galápagos and 134 other Pacific region-days and link Dominica dialogues to shipping labels, nearby calls and tag movement. See [coverage](galapagos-ocean/extensions/pacific/coverage.csv) and [deployment summaries](galapagos-ocean/extensions/dominica/deployments.csv). The [noise-only rebuild](galapagos-ocean/extensions/README.md#reproduce) works without downloading tag traces.
 
+## Search clicks and movement
+
+[T-687](../theories/failed/search-effort.md) · [Plan, input versions and replay](search-effort/README.md). Adding the other tag’s change in click pace increased mean squared error on both clocks (.180180 to .180244 originally, .179993 to .180071 after correction). [Replay both fits, rotations and 1,308 separate April forecasts without Mendeley](search-effort/README.md#replay-without-mendeley).
+
 ## Other recordings
 
 Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). It checks the SHA-256 of each selected CSV or workbook before parsing it. Preserve the original bytes and line endings.
