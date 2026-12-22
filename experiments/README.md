@@ -24611,6 +24611,30 @@ S02 H1 begins .528258, .193858, .277884. Positive gains favour the test.
 Add --dates to the first command for dates and omitted years. The
 second program repeats all 54 summary rows independently.
 
+## Coda 818
+
+[What follows a large fourth interval change?](../theories/failed/coda-818.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9f2a220344bd4a39a21682b512da4ac7695f300e/experiments/pace-step-plan.md)
+
+Python 3.11+ and NumPy. Use the versioned files from [S01](../SOURCES.md#s01-dominica-dialogues)
+(DominicaCodas.csv, 7228c8e), [S02](../SOURCES.md#s02-pacific-codas)
+(pacific_coda_data.csv v2) and [S03](../SOURCES.md#s03-galapagos-codas)
+(codasp.galapagos.20260423.csv), in that order.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_818.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_818_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Add --dates to the main command for per-date scores and omitted-year
+gains. In each H row, read test first then controls in report order.
+H4 n counts matched date and length combinations. Positive gains favour
+the test. Expect S02 H2 means 130.440726, 87.262039, 51.071786 and
+66.241972 ms. The second command repeats all 60 means rows independently.
+Source line numbers include the header as line one.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
