@@ -383,5 +383,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-931 · A lull two to four seconds after a call](lull-timing.md) | The later score was .529 after vs .594 before. The early/late forecast remains inconclusive. [No clock setting passed](lull-timing.md#does-any-clock-setting-pass). | Require both timings on each date. One call reversed the apparent gain. |
 | [T-932 · Reweighting the third-click warning](risk-bound.md) | Even with known answers the flag and cell-size bound is .001462 on the original 509 forecasts, short of .005. | Retire reweighting with fixed neighbors. Test a separately calibrated forecast on new localized calls. |
 | [T-866 · Retaining long pauses](retained-pauses.md) | Onset age lost by .02417 bits per window across two dates. Two early returns exposed an unbounded intercept. | Test continuously reviewed encounters with known callers and support for rapid returns. |
+| [T-940 · Timing and tilt-pressure agreement](tilt-side.md) | A 1.11% gain became a 5.72% loss on alternate tags. | Five of seven 134a outcomes depend on resampling. Check native-rate agreement. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
