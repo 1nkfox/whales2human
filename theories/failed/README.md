@@ -269,5 +269,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-623 Local Galápagos templates](island.md) | Distribution error rose from .275973 to .287206 on 381 calls. | Match protocols and library sizes across sites on new dates. |
 | [T-628 · Competing clicks and pulse spacing](marker-crossing.md) | [Stereo follow-up](../../experiments/crossing-audio.md) inconclusive on one match. In 68 pairs the average distance from the wearer reference rose by .896 ms on close marks. | Compare blinded measurements of the same click on two receivers with different interfering arrivals. |
 | [T-631 · A listener already calling](calling-listener.md) | The 0.18% reduction missed the 1% criterion and the fitted direction opposed slowing. | Verify distinct sources and pressure alignment on new paired calls. |
+| [T-633 Spectral balance and contraction](band-step.md) | Brier error rose from .236063 to .237476 on 102 calls. | Check the same opening from two calibrated receiver angles. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

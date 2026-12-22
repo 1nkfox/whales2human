@@ -14887,3 +14887,24 @@ and 471/2000 for the rotation control. Add `--cases` to the second
 program for case details. No source data or manual edits required
 beyond the workbook above.
 
+## Spectral balance and the next gap
+
+[T-633](../theories/failed/band-step.md) · [Plan](band-step-plan.md)
+· [S182C](../SOURCES.md#s182c-click-spectra) · [S01](../SOURCES.md#s01-dominica-dialogues).
+Use Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5).
+Fetch both sources separately outside the checkout. Each program
+verifies the pinned SHA-256 digests. No annotation step is needed.
+
+```sh
+D=$(mktemp -d)
+mkdir "$D/S182C"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/S182C/clickspec.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+python3 -I experiments/band_step.py "$D"
+python3 -I experiments/band_step_check.py "$D"
+```
+
+Expect 102 test calls, 59 contractions, Brier .236063 to .237476,
+rotation tail .4586. Append `--cases` to the first command for
+each test ID, outcome and two probabilities. Keep inputs local.
+
