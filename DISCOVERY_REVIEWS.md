@@ -1303,3 +1303,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#507](https://github.com/DenisSergeevitch/whales2human/pull/507). No discovery changed. A [conditional range bound](theories/failed/shared-span.md) falls below 1 km without one sliding hour on the Norwegian pair. A five-run check reproduces the conditional optimum. The click source and direct path remain unverified.*
 
+*Reviewed 2026-12-21 in [#511](https://github.com/DenisSergeevitch/whales2human/pull/511). No discovery changed. [T03 · pause-lead](theories/failed/pause-lead.md) — Timer vs completed gap vs count, Dominica 45/115 vs 47/115 vs 18/115, Pacific 65/354 vs 63/354 vs 137/354. Timer lost to the completed gap with dates weighted equally in both. The target is lead time in milliseconds. W01 counts remaining clicks.*
+
