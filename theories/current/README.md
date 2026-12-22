@@ -8,7 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | --- | --- |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |
-| [T-NNNN · Codas the May 2018 sheets leave out](missing-codas.md) | At least 11% missing over two days, about 1% among loud codas, by two AI judges. A person who marks codas could settle it with 53 finds. |
+| [T-1647 · Codas the May 2018 sheets leave out](missing-codas.md) | At least 11% missing over two days, about 1% among loud codas, by two AI judges. A person who marks codas could settle it with 53 finds. |
 | [T02 · Crop boundaries](margin-count.md) | Test counting without crop information on a fresh continuous recording. |
 | [T-1421 · Speed of calls over decades](tempo-decades.md) | No common creep over five series (p .14). Caribbean `1+1+3` and the Pacific both lean to about −4% per decade. Test one unit over 20 digital years. |
 | [T-1427 · Weber's law in call timing](weber.md) | Open. Errors of 7 to 9 ms in even calls are about the size of marking errors. For Dominica and one Pacific clan they are closer to fixed milliseconds than to a fixed percentage. |

@@ -1,6 +1,6 @@
 # How many codas do the May 2018 sheets leave out?
 
-T-NNNN · owner @yesetsissenov with Claude · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · exploratory, no plan was public before the count
+T-1647 · owner @yesetsissenov with Claude · [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) · exploratory, no plan was public before the count
 
 **In 71 minutes of open tag sound from two days in May 2018, the published sheets leave out at least 11% of codas of 4 to 10 clicks (95% range over recordings 5 to 16%). Almost none of the missing ones are loud: about 1% among codas more than 55 dB above the background.** Two AI judges checked the finds. No person has.
 
