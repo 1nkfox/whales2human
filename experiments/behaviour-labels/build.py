@@ -2,7 +2,7 @@
 python3 build.py S06_FOLDER OUT.csv"""
 import csv, sys
 import numpy as np
-from labels import BEHAVIOUR, PHASE, POSITION, TAGS, clean, date, method_a, persec, read, tag_position
+from labels import BEHAVIOUR, PHASE, POSITION, TAGS, clean, date, method_a, persec, read, runs, tag_position
 from second import behaviours, method_b
 
 COLS = ("phase", "behaviour", "phase_b", "behaviour_b", "tag_position")
@@ -150,6 +150,8 @@ def main(folder, out):
     for t, (start, z) in expand(out).items():
         assert start == int(TAGS[t]["on_whale_s"]) and np.array_equal(z, table(A[t], B[t])), t
     print(n, "bouts, expanded they equal the labels of every second")
+    short = [t for t in A for k, least in ((1, 30), (2, 60)) for x, y in runs(A[t]["behaviour"] == k) if y - x < least]
+    assert not short, f"bouts under the minimum length: {short}"
     report(A, B)
     print("bottom phase: on its side %.2f, inverted %.2f of the time" % tuple(np.mean(roll, 0)))
 

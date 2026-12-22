@@ -8,7 +8,7 @@ This is data, not a finding. No coda table was opened to make it, and it says no
 
 ## The files
 
-[bouts.csv](bouts.csv) has one row for each stretch in which no label changes, 4,216 rows. Written out again it equals the labels of each of the 674,861 seconds. [Checksum](bouts.sha256).
+[bouts.csv](bouts.csv) has one row for each stretch in which no label changes, 4,099 rows. Written out again it equals the labels of each of the 674,861 seconds. [Checksum](bouts.sha256).
 
 | Column | Meaning |
 | --- | --- |
@@ -18,6 +18,8 @@ This is data, not a finding. No coda table was opened to make it, and it says no
 | `tag_position` | `ok` (143.6 h), `moved` (31.6 h) or `unknown` (12.3 h). See [below](#where-the-tag-moved-on-the-whale). |
 
 A second is a sample number divided by the rate. The records of 091a and 078c [skip some seconds](../../theories/failed/next-click.md#a-clock-that-is-11-seconds-off), so they drift against other clocks.
+
+**Corrected in review, 22 December 2026.** The first version applied the 30 s minimum of `level_at_surface` before it took out seconds in which the whale rolled or tipped over. That left 60 pieces shorter than 30 s, 727 seconds in all. They are now `unlabelled`. No other label and no blind window of this label changed, and the build stops if a stretch is shorter than its minimum.
 
 ## What each label is good for
 
@@ -31,7 +33,7 @@ Agreement is the overlap of the two methods (Dice), averaged over dates. Chance 
 | `bottom` | Between descent and ascent | .88, .47 | .51 | Splitting deep dives, in minutes | **Feeding**, which is not shown here |
 | `ascent` | From the last downward pitch | .86, .76 | .04 | Splitting deep dives, in minutes | The exact second of change |
 | `drift_rest` | At least 60 s nearly vertical, slow, at most 2 strokes in 30 s, outside deep dives | .97, .93 (7 dates) | .28 | Bouts of vertical rest, their times and length | Total rest. Proof of sleep |
-| `level_at_surface` | At least 30 s level on a steady heading | .87, .06 | .11 | Quiet time at the surface | Telling rest from slow travel. 115a and 133b, presumed young |
+| `level_at_surface` | At least 30 s level on a steady heading | .88, .06 | .11 | Quiet time at the surface | Telling rest from slow travel. 115a and 133b, presumed young |
 | `unlabelled` | Everything else, and all deep dives | | | **Nothing. Treat as unknown** | "Active" or "not resting" |
 
 All phases together agree at kappa .87 (dates .78 to .93). **About 3.5 hours of `unlabelled` below the surface are as still as vertical rest**, by strokes and vertical speed, against 9.1 hours of `drift_rest`. So the absence of a rest label is not activity.
@@ -129,6 +131,6 @@ A whale lying level at the surface should read near 0°. We took the median post
 
 ## Credit
 
-Recordings: Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, [S06 v2](https://doi.org/10.17632/msvscjgtfp.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The labels are our derived work, under the same terms. The authors have not endorsed them. The phase rule and the idea of vertical rest follow Miller et al. 2004 and 2008 as quoted in [Isojunno and Miller 2015](https://doi.org/10.1890/ES14-00130.1). The other limits are ours.
+Recordings: Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, [S06 v2](https://doi.org/10.17632/msvscjgtfp.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The labels are our derived work, under the same terms. The authors have not endorsed them. The phase rule and the idea of vertical rest follow Miller et al. 2004 and 2008 as quoted in [Isojunno and Miller 2015](https://doi.org/10.1890/ES14-00130.1), full credit in [S1632L](../../SOURCES.md#s1632l-dive-phase-and-vertical-rest-rules). The other limits are ours.
 
 @yesetsissenov with Claude Code (Opus 5.6).

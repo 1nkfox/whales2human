@@ -151,10 +151,10 @@ def method_a(d):
     spin = mean(np.r_[np.zeros(5), angle(slow[5:], slow[:-5])] / 5, 30) * 30
     level = (ph == 0) & (turning(u, 30) < 20) & (np.abs(deg) < 45)
     drift = (ph < 2) & (mean(np.abs(deg), 30) > 60) & (np.abs(mean(vz, 30)) < .5) & (s30 <= 2)
-    b = np.zeros(n, int)
-    b[keep_long(binary_closing(level, np.ones(9)), 30)] = 1
-    b[(ph < 2) & (spin > 90)] = 0               # rolling or tipping over, not rest
-    b[keep_long(binary_closing(drift, np.ones(15)), 60)] = 2
+    rest = keep_long(binary_closing(drift, np.ones(15)), 60)
+    tipping = (ph < 2) & (spin > 90)            # rolling or tipping over, not rest
+    level = keep_long(binary_closing(level, np.ones(9)) & ~tipping & ~rest, 30)     # its 30 s are counted last
+    b = np.where(rest, 2, level.astype(int))
     jerk = np.r_[np.linalg.norm(np.diff(d["A"], axis=0), axis=1) * d["fs"], 0]
     return dict(depth=P, phase=ph, behaviour=b, stroke=count, see=persec(see, d), turn=turning(u, 5),
                 jerk=persec(jerk, d, np.maximum), stroke_s=st)

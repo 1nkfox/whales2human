@@ -1,4 +1,4 @@
-# T-1632 · When one whale changes coda type, does the next whale change too?
+# T-NEW · When one whale changes coda type, does the next whale change too?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [switch_contagion.py](switch_contagion.py), committed with this plan.
 

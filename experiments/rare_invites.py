@@ -1,4 +1,4 @@
-"""T-1632: Does an uncommon coda type draw a quicker reply? See rare-invites-plan.md.
+"""T-NEW: Does an uncommon coda type draw a quicker reply? See rare-invites-plan.md.
 
 Usage: python3 -I experiments/rare_invites.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

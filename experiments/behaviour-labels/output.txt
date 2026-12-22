@@ -1,7 +1,7 @@
-4216 bouts, expanded they equal the labels of every second
+4099 bouts, expanded they equal the labels of every second
 hours on the whale 187.5, 27 deployments, 14 dates
 share of time by phase {'surface': 0.239, 'shallow': 0.083, 'descent': 0.142, 'bottom': 0.434, 'ascent': 0.101}
-share by behaviour {'unlabelled': 0.76, 'level_at_surface': 0.196, 'drift_rest': 0.044}
+share by behaviour {'unlabelled': 0.761, 'level_at_surface': 0.195, 'drift_rest': 0.044}
 hours by tag position {'ok': 143.6, 'moved': 31.6, 'unknown': 12.3}
 tags with moved stretches, hours {'sw14_119b': 1.9, 'sw15_061b': 0.9, 'sw15_078a': 3.4, 'sw15_078c': 2.7, 'sw15_090b': 9.0, 'sw15_090c': 5.8, 'sw15_091b': 1.8, 'sw15_100b': 1.4, 'sw16_115a': 4.7}
 phase, kappa 0.87 (dates 0.78 to 0.93, n=14)
@@ -11,7 +11,7 @@ shallow, overlap 0.88 (dates 0.63 to 1.00, n=11) | shifted 0.28 (dates 0.07 to 0
 descent, overlap 0.85 (dates 0.72 to 0.93, n=14) | shifted 0.06 (dates 0.01 to 0.10, n=14)
 bottom, overlap 0.88 (dates 0.47 to 0.95, n=14) | shifted 0.51 (dates 0.31 to 0.66, n=14)
 ascent, overlap 0.86 (dates 0.76 to 0.92, n=14) | shifted 0.04 (dates 0.00 to 0.14, n=14)
-level_at_surface, overlap 0.87 (dates 0.06 to 0.99, n=14) | shifted 0.11 (dates 0.00 to 0.27, n=14)
+level_at_surface, overlap 0.88 (dates 0.06 to 0.99, n=14) | shifted 0.11 (dates 0.00 to 0.27, n=14)
 drift_rest, overlap 0.97 (dates 0.93 to 1.00, n=7) | shifted 0.28 (dates 0.00 to 0.53, n=7)
 strokes in deep dives, both sensors see them 0.83 (dates 0.58 to 0.94, n=14) | shifted 0.23 (dates 0.18 to 0.39, n=14)
 strokes in deep dives, one sensor nearly blind 0.60 (dates 0.36 to 0.76, n=14) | shifted 0.24 (dates 0.21 to 0.30, n=14)
@@ -32,9 +32,9 @@ phase, ago30: differs from the published label in 0.097 | surface 0.00 of 258, s
 phase, ago60: differs from the published label in 0.081 | surface 0.00 of 257, shallow 0.02 of 98, descent 0.14 of 157, bottom 0.00 of 469, ascent 0.56 of 116
 phase, ago120: differs from the published label in 0.056 | surface 0.00 of 260, shallow 0.01 of 100, descent 0.03 of 155, bottom 0.00 of 464, ascent 0.47 of 118
 phase, dives finished 60 s before: 30 of 14411618 seconds differ
-behaviour, now: differs from the published label in 0.245 | unlabelled 0.00 of 828, level_at_surface 1.00 of 213, drift_rest 1.00 of 56
-behaviour, ago10: differs from the published label in 0.025 | unlabelled 0.01 of 830, level_at_surface 0.05 of 211, drift_rest 0.18 of 56
-behaviour, ago30: differs from the published label in 0.006 | unlabelled 0.00 of 827, level_at_surface 0.00 of 215, drift_rest 0.11 of 55
+behaviour, now: differs from the published label in 0.244 | unlabelled 0.00 of 829, level_at_surface 1.00 of 212, drift_rest 1.00 of 56
+behaviour, ago10: differs from the published label in 0.026 | unlabelled 0.01 of 831, level_at_surface 0.05 of 210, drift_rest 0.18 of 56
+behaviour, ago30: differs from the published label in 0.006 | unlabelled 0.00 of 828, level_at_surface 0.00 of 214, drift_rest 0.11 of 55
 behaviour, ago60: differs from the published label in 0.002 | unlabelled 0.00 of 831, level_at_surface 0.00 of 215, drift_rest 0.04 of 51
-behaviour, ago120: differs from the published label in 0.000 | unlabelled 0.00 of 830, level_at_surface 0.00 of 216, drift_rest 0.00 of 51
-behaviour, dives finished 60 s before: 13 of 14411618 seconds differ
+behaviour, ago120: differs from the published label in 0.000 | unlabelled 0.00 of 831, level_at_surface 0.00 of 215, drift_rest 0.00 of 51
+behaviour, dives finished 60 s before: 11 of 14411618 seconds differ

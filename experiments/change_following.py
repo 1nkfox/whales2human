@@ -1,4 +1,4 @@
-"""T-1632: When a whale lengthens its coda, does the reply lengthen too? See change-following-plan.md.
+"""T-NEW: When a whale lengthens its coda, does the reply lengthen too? See change-following-plan.md.
 
 Usage: python3 -I experiments/change_following.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
