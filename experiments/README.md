@@ -38448,3 +38448,58 @@ by over 100 m in depth, supporting separate tracks. File coverage
 can include time off the animal. Median absolute pressure differences
 at clicks between the two archives range from 0.044 to 0.827 m.
 
+## T-735 Restart wait
+
+[Plan](restart-wait-plan.md) · [After scoring](restart-wait-check.md) · [Report](../theories/current/restart-wait.md)
+
+Use Python 3.14 (standard library) and the [S01 dialogue file](../SOURCES.md#s01-dominica-dialogues)
+at `$D/S01/sperm-whale-dialogues.csv`. The T-297 reader checks its digest.
+No manual choices or sensor inputs.
+
+```sh
+python -I experiments/restart_wait.py "$D"
+```
+
+Expect 15 strict cases on 091 and 19 relaxed cases across 091 and 119.
+Each case prints S01 row numbers (header 1) for A on its own and B's
+tag, P, Q, B on its own and A's tag (zero if unverified), observed
+latency, four forecasts and their absolute errors in seconds. The
+order is cycle, reset, onset and own ending. Strict mean errors round
+to .701, 2.216, 1.993 and .696 s. Direction rows name B's tag.
+Recording pair rows name the omitted pair. Each prints retained cue
+rows, reset wins against cycle and the four mean errors.
+
+## T-746 Buzz recency
+
+[Plan](buzz-recency-746-plan.md) · [Matching checks](buzz-recency-check.md) · [Report](../theories/failed/buzz-recency-746.md)
+
+Use the unmodified [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata in an external directory D. Python 3.14.7,
+rdata 1.0.0, NumPy 2.5.5 and pandas 3.1.2. The scorer imports the
+T-368 tag and clock definitions, checks SHA-256 and needs no manual
+decisions or other input.
+
+```sh
+python -I experiments/buzz_recency_746.py "$D/Supplementary_data.Rdata" --rows
+```
+
+Expect 104 greedy pairs and 47 wins. Equal deployment score .42454,
+bounds .32753–.43014 on 106 pairs of maximum total size. Case fields
+are B tag, recent and older B row names, corresponding last A row
+names, flagged minute count, A and B directions (+1 deeper, −1 up,
+0 level), previous B flag, matching cost, disjoint subset indicator,
+recent then older outcomes in metres and three win scores. Outcomes
+in order are change in absolute travel, next absolute travel and the
+earlier change. Summary columns follow that order. Bounds show maximum
+pair count then minimum and maximum wins.
+
+## Broken clocks
+
+[Plan](broken-clocks-plan.md) · [T-1627 · Broken trains](../theories/failed/broken-clocks.md) · Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -I experiments/broken_clocks.py ../clall.txt
+python -I experiments/broken_clocks_check.py ../clall.txt
+```
+
+Zero of ten candidate pairs matched. The positive control gave three separated minutes and the strongest cross-date decoy one. A separate endpoint-bin enumeration compared elapsed times directly and recovered zero candidate hits, 21 control origins and both additional ab origins.
