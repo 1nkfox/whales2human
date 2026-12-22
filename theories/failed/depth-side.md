@@ -58,9 +58,21 @@ checks this margin and both switches with doubled depth differences.
 For top, middle and bottom panels all methods get 3/6, 3/9 and
 5/9 right. With B already moving toward the cue they get 5/14,
 otherwise 6/10. With B's own mark they get 5/10, otherwise 6/14.
-Inside the broad airgun interval they get 6/10, otherwise 5/14.
+During the broad airgun interval (minutes 736–859) they get 5/10
+right, at 762, 782, 803, 830 and 848. Outside it they get 6/14.
 The flag includes an interruption. Every 30-minute block deletion
 leaves zero gain, as does spacing decisions nine minutes apart
 (1/2 upper and 6/11 lower). These checks share the same encounter.
+
+## Symbol threshold checked after review
+
+With T-174’s stricter threshold of 36 outline pixels at the original
+timing, the [replay](../../experiments/README.md#depth-order-in-the-gulf)
+gives 24 decisions (7 upper, 17 lower). The reviewer reported 26.
+Both calculations find one changed forecast, a correct switch at
+minute 867. Upper hits rise from 4/7 to 5/7 and lower hits stay at
+7/17 in our replay. The 7.14 percentage point gain rests on one
+minute. The planned 31-pixel result and verdict stand.
+
 Test continuous rank margins from synchronized tags on new dates,
 with validated feeding marks and independently observed depth errors.
