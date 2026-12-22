@@ -123,5 +123,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-73 · One opening change forecasts another](opening-instability.md) | Gain 0.000371 vs 0.005 required. Only one joint change, during overlap. | Seek more contrasts within independently tracked pairs. |
 | [T-103 · Shortening gaps predict a turn back](turn-reversal.md) | 0.76% error reduction vs 2% required. A single case supplied 90% of the saving. | Check turn direction before click one and inspect dates with few cases. |
 | [T-113 · Headbutt rapid impulses](gudbk.md) | One-event check: annotated fast train (`RC nf`, 552–568 s) starts after approaches (547/548 s), and three overlapping detector completions in 81 ms also fire in earlier placebo windows. | Collect independent synchronized agonistic encounters with comparable non-contact approaches. |
+| [T-130 · A rise in Daren’s click level predicts more clicks from Ali](sparring.md) | Error rose by 0.120 clicks after checking four times, up 0.137 on the original plot clock. Repeating Ali’s count won in both. | Video helps identify a pair. Orientation and masking still affect received level. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -6013,3 +6013,39 @@ For a direct check on row 3228 use tick 100093 in sw14_106a. Average unit vector
 
 [GUDBK tests and reproduction](../theories/failed/gudbk.md) compare first contact with two earlier windows. See the [plan](gudbk-plan.md), [audit replay](gudbk.py) and [remote waveform screen](gudbk_audio.py).
 
+## Ali and Daren
+
+[T-130](../theories/failed/sparring.md) reads the embedded plots directly
+from [S130](../SOURCES.md#s130-mauritius-sparring). From the checkout in
+a Python 3.11 virtual environment, keep the original PDF outside the tree.
+
+```sh
+D="$HOME/whales2human-inputs/S130"
+mkdir -p "$D"
+python3 -m pip install pypdf==6.0.0 Pillow==11.3.0 numpy==1.26.4 scipy==1.16.2
+curl -fLsS --retry 2 https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
+python3 -I experiments/sparring.py "$D/paper.pdf" --details
+python3 -I experiments/sparring.py "$D/paper.pdf" --details --review-times 34.52444 34.65073 34.76273 34.99713
+```
+
+The script checks the file hash, panel dimensions and all four track
+counts. It reads the original pixel arrays without rendering a PDF page.
+Tick centers and color calibration are fixed in the
+[plan](sparring-plan.md). No manual point selection. Expect Ali/Daren
+counts 102/95 and 82/53. Of 31 forecasts, 30 have marked targets. With
+equal scene weights, both trends give 0.76875 clicks mean absolute error
+and adding level gives 0.90561. Expect 138/200 rotations no worse.
+
+Each detail row gives the boundary in recording seconds, both half-second
+counts for Ali then Daren, change in Daren’s peak dB, baseline and updated
+forecasts, target or `missing`, then absolute errors in header order.
+Omission locators give the scene, whale and column relative to pixel
+964 of the embedded image. The first run uses only the figures.
+
+The second run substitutes the four track 4 seconds in the
+[review](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142)
+for their unique matches within one pixel. It keeps the plotted levels.
+Expect the same 30 scores, changed histories at 35.0, 35.5 and 36.0 s
+and equal-scene errors 0.75625 vs 0.87648 with 128/200 rotations no worse.
+This checks the specified boundary. The full validated files were unavailable.
+

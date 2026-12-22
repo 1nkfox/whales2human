@@ -330,3 +330,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No discovery changed. Added an exploratory one-event negative check of rapid impulses before a filmed headbutt ([T-113](theories/failed/gudbk.md)): the annotated fast train (`RC nf`, 552–568 s) starts after both whales are already approaching (547/548 s), and the three overlapping target detector completions in a single 81 ms interval are not specific relative to earlier placebo windows.*
 
+*Reviewed 2026-12-21 in [#130](https://github.com/DenisSergeevitch/whales2human/pull/130). No discovery changed. The [four-time correction](theories/failed/sparring.md#what-moved-at-35-seconds) kept all 30 scores. Adding received level still increased error in one encounter.*
+
