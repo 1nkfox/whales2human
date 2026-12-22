@@ -34488,3 +34488,19 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## Dive memory
+
+[Result](../theories/current/dive-memory.md) · [Plan](dive-memory/plan.md) · [Expected output](dive-memory/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) in a directory `D` outside the checkout. Its SHA-256 is checked. Python 3.12.16 with numpy 2.2.6. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/dive-memory
+"$P" -I $E/dive_memory.py "$D/clall.txt" --plan
+"$P" -I $E/dive_memory.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/strangers.py "$D/clall.txt"
+"$P" -I $E/recount.py "$D/clall.txt"
+```
+
+About a minute each at most. Expect 43 tags, 421 dives, and p 0.0524 for length, 0.0002 for pause and 0.0002 for depth.
