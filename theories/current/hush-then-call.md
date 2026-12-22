@@ -1,9 +1,11 @@
-# T-1442 · Listed codas come just after a whale leaves the surface, also on dates that did not suggest it
+# T-1442 · Listed codas come just after a whale leaves the surface, also on tags that did not suggest it
 
-**The planned test held, narrowly.** On seven tags that were not used to find the pattern, 7 of 22 dives had a listed coda only in the two minutes after leaving the surface, and 1 only in the two minutes before (one-sided p = .035).
+**A retrospective check on tags that did not suggest the pattern. The planned test held, narrowly.** On seven such tags, 7 of 22 dives had a listed coda only in the two minutes after leaving the surface, and 1 only in the two minutes before (one-sided p = .035).
 **The part that holds is "calls after", not "silence before".** At random times 1.8 of 22 windows would hold a coda. After the dive it is 7 (p = .0008). Before the dive it is 1, no fewer than luck gives (p = .45).
 
 It is weaker than on the five dates that suggested it: 7 of 22 against 17 of 27. In 14 of the 22 dives neither window holds a listed coda.
+**Two of the five dates were already spent**, 10 April 2015 (100a/b) and 12 April 2016 (103a), by [the register](../../tools/encounters.csv). Without them it is 14 dives, 4 to 0, p = .0625, the same with measured departures. The direction stays, the planned threshold is no longer met.
+**And it may belong to the tag, not to the dive.** A tag at the surface lists few calls ([#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487)). Where it can hear, codas are listed about as often before coming up as after leaving, 11 and 15 of 38 dives on other tags ([#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502)).
 **That whales call here is not new.** [Tyack 2005](https://www.whoi.edu/?p=23691), a magazine article on the first sound tags, says that codas are made near the surface and at the start of descents and the end of ascents. [T-362](deep-rise.md) found annotated codas in descents on most of these tags. New is only the planned count around the departure. This is an order of events. It shows no response and no meaning.
 
 @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/hush-then-call/plan.md)
@@ -32,7 +34,7 @@ The minute around the estimate is left out. Before means 150 to 30 s before it, 
 
 - **It is a narrow pass.** Leaving out one date moves p between .016 and .11. With dates as units p = .06, and .03 is the lowest five dates can give.
 - **The estimate matters.** Moved 30 s earlier the result is the same, 60 s earlier it is 8 to 0. Moved 30 s later it is 5 to 1 (p = .11), and 60 s later the pattern is gone (2 to 1). That is what we expect if the calls start soon after the dive, but an error of that size would hide or make a part of it.
-- **Measured departures make it clearer.** @yesetsissenov [repeated it](https://github.com/DenisSergeevitch/whales2human/pull/1442) with separate code and the pressure of all seven tags: 8 to 0 (p = .004, by date .031), and still no shown silence before (0 of 26 stays, 1.9 expected, p = .085). The one coda "before" came from a poor estimate. We have not repeated this part.
+- **Measured departures make it clearer.** @yesetsissenov [repeated it](https://github.com/DenisSergeevitch/whales2human/pull/1442) with separate code and the pressure of all seven tags: 8 to 0 (p = .004, by date .031), and still no shown silence before (0 of 26 stays, 1.9 expected, p = .085). The one coda "before" came from a poor estimate. The maintainer repeated the 8 to 0 and the 6 to 0 below, we have not.
 - **One whale is not new.** 085a is the whale of 078a and 090b, two tags that suggested the pattern. Without it 5 to 1 (p = .11), and by their measured departures 6 to 0 (p = .016).
 - Windows of one and three minutes give 7 to 1 and 8 to 1.
 - The code asks for a first click below 30 m, which the plan does not say. Without that there are 23 dives, still 7 to 1.
@@ -42,8 +44,8 @@ The minute around the estimate is left out. Before means 150 to 30 s before it, 
 ## Limits
 
 - **Five dates, 22 dives**, and 106a/b and 100a/b may show one event twice.
-- **The recordings are not new**, only unused for this question. Others here have used the same codas for other questions.
-- **A coda missing from the table may be a missing annotation**, and the surface is noisy. That would lower the count before the dive. It does not explain why there are more after it than at random times.
+- **The recordings are not new.** The register marks 100 (10 April 2015) and 103 (12 April 2016) as spent and 106, 114 and 085 as development, so none can pass as an unseen test. Only the question was new to these tags.
+- **A coda missing from the table may be a missing annotation**, and the surface is noisy. @boris-timofeenko measured it: about 7% listed at the surface, 92 to 96% under water. That lowers the count before the dive and the average at random times, so both comparisons are affected.
 - Random times cover the whole day, including deep hunting, when codas are rare. More codas on the way down than at an average time is a weaker statement than more than at the surface.
 - [T-539](companion-regular.md) found that companions' codas are more often regular while a wearer descends, on some of the same tags. That is about the kind of coda, this is about whether there are any.
 
@@ -51,4 +53,4 @@ The minute around the estimate is left out. Before means 150 to 30 s before it, 
 
 133a and 133b (12 May 2016) were kept out of this test for a [plan of their own](https://github.com/Danikanik/whales2human/blob/research/last-minute-new-pair/experiments/last-minute-new-pair/plan.md) about leaving together. It gave no verdict ([#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452)): they never left together after a shared stay.
 Their single departures, counted after that score, have a coda in the two minutes after in 2 of 10, against 0.6 at random times.
-New dates with pressure are needed, frozen on "calls after" alone. Someone with the audio should check the last minutes at the surface for codas that the table lacks.
+New dates with pressure are needed, comparing moments when the tag can hear. @yesetsissenov [searched the public data](https://github.com/DenisSergeevitch/whales2human/pull/1442) and found no usable set. Someone with the audio should check the last minutes at the surface for codas that the table lacks.
