@@ -16948,3 +16948,79 @@ python3 -IB experiments/width_library_repair_check.py "$D" "$W"
 
 Expect 933 shared identifiers with matching four gaps before the calendar split, zero after, 4,374 training rows and coverage by date of 73.53%, 50.02% and 26.28%. Add `--details` to the first command for all day scores and misses. The checker rebuilds all point scores independently.
 
+## Pair voice
+
+The [voice check](../theories/current/pair-voice.md) for T-297 follows its
+[frozen plan](pair-voice-plan.md). It reads the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `aab40e2`,
+both checked against [pair-range.sha256](pair-range.sha256) with paths
+relative to `$D` (`S01/` and `S19A/`). `DominicaCodas.csv` and the sensor
+files are not needed. Standard library only. Tested with Python 3.10.4.
+[pair_voice.py](pair_voice.py) imports the link and attribution functions of
+[pair_range.py](pair_range.py) unchanged, so the 152 directed links are
+T-297's.
+
+~~~sh
+python3 -I experiments/pair_voice.py "$D"
+python3 -I experiments/pair_voice.py "$D" --details
+python3 -I experiments/pair_voice.py "$D" --checks
+python3 -I experiments/pair_voice_check.py "$D"
+python3 -I experiments/pair_voice_neighbours.py "$D"
+~~~
+
+Expect 2,719 S01 rows with a coda IPI (19 with fewer than three valid click
+IPIs, 1,102 without a unique S19A match, mostly on 061b, 100b and 133a).
+On 090a–090b the signatures are 3.4583 ms (PINCHY, 66 codas) and 3.3417 ms
+(FORK, 18), the medians of the credited links 3.4250 and 3.2792 ms
+(Δ +0.1458), agreement 38/55 and 13/13, verdict `two voices`. On 091a–091b
+expect 2.8979 and 3.0854 ms (Δ −0.1875), 24/24 and 19/24, `two voices`. On
+119a–119b expect `inconclusive, no contrast`, because TBB has one signature
+coda. The last line reads `primary 090a-090b after the method check: two
+voices`. `--details` adds one line per link: S01 rows on both tags (header
+= row 1), the credited tag, the IPI on each view, the link IPI, agreement and
+time-local signatures. `--checks` prints only post hoc lines: copied-interval
+check, views beyond ±25%, clear calls, other-day signatures, q refitted on
+voice-verified links (+0.11 m on 090, +1.89 m on 091, linear clock), bout
+medians and the within-bout shuffle (090 p 0.24179, 091 p 0.00005). A second
+block, `POST HOC, review round`, follows for each pair with both directions.
+On 090a–090b expect near view only 41/55 (+1 exactly at the midpoint) and
+13/13, far view only 33/55 (+5) and 13/13, both agreements ≥ 2/3 in 81.5%
+of signature bootstraps, 36/55 with both signatures one sample higher, bout ×
+credit units p 1/55 = 0.0182 and bouts as units p 1/10 = 0.1000. Expect an
+a-credit bout-mean residual sd of 1.27 m (all links) and 1.21 m (verified
+links), and q of −2.21 and −2.11 m without FORK's bout rows 2184–2196. The
+block also lists the 17 PINCHY credits nearer FORK with their near views,
+and W02 at 38/41 and 39/41 without its rows 2100, 2152, 2227 and 2266 (read
+from [dive-events.csv](dive-events.csv)). Ties at the midpoint count as
+disagreement, as in the frozen rule. The default output is unchanged and
+has SHA-256
+`44ebddddbb5f42bdf906f651aa4e5ab4d231399427619df5033b04e0c3d45f83` on our
+run. The second implementation prints one table row per pair, with p to
+five decimals. Its p values come from different shuffles (090: 0.00005).
+Every other number must match.
+
+After review the one-voice branch also needs a bout-level equivalence
+check (90% bout-bootstrap interval of Δ inside ±0.05 ms; [plan
+revision](pair-voice-plan.md#revision-after-review-2026-12-21-747)). No pair
+reaches that branch, so the default output and its SHA-256 are unchanged.
+The second implementation does not run the bootstrap and prints the
+inconclusive label where the old one-voice condition would hold.
+
+[pair_voice_neighbours.py](pair_voice_neighbours.py) is the post hoc
+neighbour control added after
+[#768](https://github.com/DenisSergeevitch/whales2human/pull/768) ([plan
+note](pair-voice-plan.md#neighbour-control-after-768-2026-12-21-before-running-it)).
+It imports `pair_range.py` and `pair_voice.py` unchanged and leaves their
+outputs as they were. Each valid link keeps its credit, and its link IPI is
+replaced by those of the other links in its T-297 bout. On 090a–090b expect
+`pooled 51/68 vs 50.33, gain +1.0 points`, 4 informative links (`2/4 vs
+1.33`), within-bout permutation p 0.74521, two-voice conditions met in
+100.00% of draws, and `decision by the plan note: bout-level only (too few
+informative links)`. On 091a–091b expect `pooled 43/48 vs 24.53, gain +38.5
+points`, adjacent links 26.00, p 0.00005, 0.06% of draws, and `decision by
+the plan note: coda-specific`. 119a–119b is descriptive (19/22 vs 19.13).
+The output has 56 lines and SHA-256
+`21f730de12a2a1ab8f9492f60c61c006860620e87321b20ba1da176d59ae077e` on our
+run.
+
