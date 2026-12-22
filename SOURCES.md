@@ -754,6 +754,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#639](https://github.com/DenisSergeevitch/whales2human/pull/639) | [T-639](theories/current/spectral-step.md) | Reuse [Beguš S03](#s03-galapagos-codas) dates, coda keys, first four intervals and first five per-click spectral codes. Compare the first two gap orders and check timing precision and interior clicks. No input rows redistributed. |
 | 2026-12-21 | @eugeneasib · [PR #649](https://github.com/DenisSergeevitch/whales2human/pull/649) | [T02 · Sound travel](theories/failed/sound-travel.md) | [S299R](#s299r-regular-search-trains) onsets, durations, motion and position estimates for path checks and restart forecasts. Reuse [S101T](#s101t-paired-tag-times) windows and schedules and [S101C](#s101c-clock-comparison) origins via [S148M](#s148m-norwegian-minute-records) as tabulated in #385. No new decoding of the clock archive. |
 | 2026-12-21 | @weals-theater · [#678](https://github.com/DenisSergeevitch/whales2human/pull/678) | [T-678](theories/current/sparring-clock.md) | Reuse [Berkenbaum et al. v1, S130](#s130-mauritius-sparring) and T-137 extraction of scene 3 and 8 stem columns. Bound timing choices under half-pixel uncertainty. No author CSV obtained or source data included. |
+| 2026-12-21 | @weals-theater · [#682](https://github.com/DenisSergeevitch/whales2human/pull/682) | [T-682](theories/failed/layer-gap.md) | Reuse [Zaffina et al. S682D](#s682d-buzz-depth) for depth forecasts at buzz end on 194 CETI triples after DSWP fitting. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4840,6 +4841,27 @@ figures included. The cover date can change. Figure 1 JPEG SHA-256
 Reuse the ID, plot geometry and color criteria from @vezmenov's
 [#365 plan](https://github.com/vezmenov/whales2human/blob/375920c735acd1b7f455edcba63ccf0dead8eea0/experiments/azores-angles-plan.md).
 T-630 compares reciprocal group order within Figure 1.
+
+## S682D Buzz depth
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for the 2014–18 field
+records, Project CETI for the separate 2024 validation data, the
+field and annotation teams and Zaffina et al. for processing and
+release. The derived tables carry [CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+
+[T-682](theories/failed/layer-gap.md) uses only data/manifest.csv
+(SHA-256 `d261f8e68e5da7cdbdac05dbb1954bf3b6c7809cfb0085ccdbb1efb16068f17d`),
+data/dswp/buzz_events.csv and data/ceti2024/buzz_features.csv with
+the recorded digests. We derived consecutive triples, absolute mean
+depth steps, ramp fractions and cross-project forecast errors.
+See [#622](https://github.com/DenisSergeevitch/whales2human/pull/622)
+for overlapping sources. No other table or recording is needed.
 
 ## Adding credit
 

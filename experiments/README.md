@@ -23402,3 +23402,27 @@ same stems. Expect no changed choices, 4/7 and 2/2 correct after
 rounding checks. Near/far counts 23/6 and 0/2. Brier loss rises
 .044537 → .063575 in scene 3. Neither scene settles the two rules.
 
+## Depth steps after a ramp
+
+[Plan](layer-gap-plan.md) · [Report](../theories/failed/layer-gap.md) ·
+[Credit and terms](../SOURCES.md#s682d-buzz-depth).
+Use Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+Run from the repository root. Keep the source tables outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp" "$D/data/ceti2024"
+for f in manifest.csv dswp/buzz_events.csv ceti2024/buzz_features.csv
+do
+    curl -fLsS "$url/data/$f" -o "$D/data/$f"
+done
+python3 -IB experiments/layer_gap.py "$D"
+```
+
+The program checks SHA-256 pins and reconstructs the triples twice.
+Expect 2,987 training and 194 test cases. Primary errors are
+32.892955 and 32.782051 metres. Disjoint errors are 32.187372 and
+32.273084. Augmented least squares checks all predictions.
+

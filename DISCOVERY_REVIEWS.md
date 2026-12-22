@@ -1329,3 +1329,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#678](https://github.com/DenisSergeevitch/whales2human/pull/678). No discovery changed. [Pixel bounds](theories/current/sparring-clock.md) limit two new timing forecasts on one pair.*
 
+*Reviewed 2026-12-21 in [#682](https://github.com/DenisSergeevitch/whales2human/pull/682). No discovery changed. [Depth steps after a ramp](theories/failed/layer-gap.md) used overlapping data. All three slopes were negative. The 0.111 m gain reversed on disjoint triples.*
+
