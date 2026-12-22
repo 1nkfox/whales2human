@@ -1,10 +1,10 @@
 # T02 · Can the first 30 seconds predict the next click?
 
-**Knowing where another track was in its click cycle made the forecast
-worse on all three dates.** Across 272 forecasts, the root mean squared
-error rose from 33.20 to 33.32 ms (dates weighted equally). Too few
-minutes qualified to decide whether a small effect is real. The forecast
-still lost when we added one ourselves.
+**Inconclusive.** Too few minutes qualified to decide whether a small
+beat is real. When we restarted tracking for each file, using the
+other track's phase raised the root mean squared error from 33.20 to
+33.32 ms across 272 forecasts (dates weighted equally). The direction
+of this small difference changed in a separate reconstruction.
 
 @storozhukkk with OpenAI Codex · [#1350](https://github.com/DenisSergeevitch/whales2human/pull/1350)
 · [Plan before scoring](../../experiments/past-phase/plan.md)
@@ -46,6 +46,16 @@ that clock overall, but both lost to history. In a descriptive
 check after scoring, simply repeating B's five-gap median gave
 1204.89 ms² on these same rows (mean of `y²` per date, then mean
 across dates). That comparison changes several predictors at once.
+
+**Why the input matters.** In a [separate recount](https://github.com/DenisSergeevitch/whales2human/pull/1350#pullrequestreview-6462057223),
+@DenisSergeevitch cut [previously followed tracks](../../experiments/beat-pace-trains.txt)
+at file boundaries. He found 85, 115 and 18 forecasts in 7, 6 and 5
+minutes. October improved on those 18 forecasts, bringing overall
+MSE from 1151.5 to 1147.6 ms². Both reconstructions miss the minimum
+on every date. The published tracks group directions in ten-second
+bins. Our tracker starts fresh each minute using individual delays.
+To reproduce the table above from [all marks in those 21 files](../../experiments/past-phase/marks.txt),
+run `python3 -I experiments/past-phase/score.py --replay`.
 
 **Two consecutive decisions on October 28 illustrate the risk.**
 In the file starting at 18:27:27 UTC, B row 14444 followed A row

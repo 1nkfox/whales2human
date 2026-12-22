@@ -32652,8 +32652,12 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 
 [T02 result](../theories/current/past-phase.md) · [Plan](past-phase/plan.md) · [Inputs, counts and case columns](past-phase/README.md)
 
-With the three scored [S08](../SOURCES.md#s08-hawaiian-array) tables
-from the preceding section under `$D/S08K` and NumPy installed, run
+Run `python3 -I experiments/past-phase/score.py --replay` with NumPy
+to rebuild all 272 forecasts from [21 minutes of marks](past-phase/marks.txt)
+by @lemonleks in [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171).
+Add `--cases` to print each decision as CSV. For the complete selection,
+independent recount and displaced pairs, use the three scored
+[S08](../SOURCES.md#s08-hawaiian-array) tables under `$D/S08K`.
 
 ```sh
 python3 -I experiments/past-phase/score.py "$D"
@@ -32662,8 +32666,7 @@ python3 -I experiments/past-phase/moved.py "$D"
 ```
 
 Expect 97, 143 and 32 forecasts, equal-date MSE 1102.0734 → 1110.4343
-ms². Inconclusive. Add `--cases` to the first command to print the
-272 decisions and errors as CSV. The displaced-pair check reports
+ms². Inconclusive. The displaced-pair check reports
 38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
 No mixes or audio required.
 

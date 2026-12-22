@@ -5,9 +5,40 @@
 · [Frozen plan](plan.md) · [Later calibration](calibration.md)
 · [Displaced pairs after review](moved-plan.md)
 
-Use an external directory D and Python with NumPy (tested with
-CPython 3.11.1 and NumPy 2.2.6). From the repository root in Bash,
-using an environment with that dependency installed, run
+## Reproduce the 272 forecasts from this checkout
+
+From the repository root with Python and NumPy (tested with CPython
+3.11.1 and NumPy 2.2.6), run
+
+```sh
+python3 -I experiments/past-phase/score.py --replay
+```
+
+Add `--cases` to print the [individual decisions](#inspect-a-miss)
+as CSV. This needs no download. [marks.txt](marks.txt) holds every
+detection before tracking in each minute that contributed a forecast,
+including competing marks and discarded repeats. These are @lemonleks'
+estimates for [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171)
+from NOAA PIFSC's [S08](../../SOURCES.md#s08-hawaiian-array) recordings.
+There are 3,135, 4,888 and 4,395 marks in 6, 8 and 7 minutes respectively.
+
+* Each `> cruise_YYYYMMDD_HHMMSS_mmm` header gives the [source file](../beat-clicks.md5)
+  and UTC start, including the millisecond suffix. As in
+  [the detector](../beat_clicks.py), use whole seconds for file offsets.
+* Each line gives the one-based row in that day's S08K table, time
+  from file start in 10 µs ticks and signed hydrophone delay in 0.1 µs
+  units (direction). Rows retain input order, including ties.
+* The scorer checks SHA-256 after normalizing line endings, restarts
+  tracking per file, chooses A for each eligible B and refits both models.
+  No tracks, choices or outcomes are read from the text.
+
+The replay reproduces the scores below. Its initial counts cover only
+the 21 selected files. To audit which files qualified, reproduce the
+full exclusion counts or simulate displaced pairs, use the full tables.
+
+## Rebuild from all three tables
+
+In Bash, from the repository root, run
 
 ```bash
 set -eu
@@ -21,6 +52,12 @@ python3 -I experiments/past-phase/score.py "$D" --cases > "$D/cases.csv"
 python3 -I experiments/past-phase/check.py "$D"
 python3 -I experiments/past-phase/moved.py "$D"
 ```
+
+To regenerate the text independently of the committed selection,
+run `python3 -I experiments/past-phase/score.py "$D" --export-marks > "$D/marks.txt"`.
+This selects files by running the original nomination and eligibility
+rules on all 658 usable minutes. The SHA-256 with LF endings is
+`27d0303b636fb5cd0ea0050d2b13ab5579d5d35877a9456e7d2f16a582b08fc5`.
 
 The first program prints diagnostics to stderr with `--cases`,
 otherwise it prints just the summary to stdout. All three programs verify
@@ -90,6 +127,8 @@ historical and current absolute direction differences, in ms.
 1500 ms (NaN thereafter). `clean` flags the retrospective subset only.
 Add `pace` to `y` for the bounded target and to `baseline` for the
 history forecast. Then add `move` or `clock` to that forecast.
+The two squared errors in ms² are `(y - baseline)²` and
+`(y - baseline - move)²`.
 `plant_err` is the 10 ms plant's baseline residual. Subtract
 `plant_move` for its updated residual. All are in ms. Keep cases local.
 
@@ -119,3 +158,8 @@ percentiles matched to six decimals. Splitting nomination out of
 the checker for this diagnostic left its original output unchanged.
 These checks reuse the same recordings. None verifies the underlying
 detector or provides biological replication.
+
+After the [second review](https://github.com/DenisSergeevitch/whales2human/pull/1350#pullrequestreview-6462057223),
+we ran `--replay --cases` with only `score.py`, `marks.txt` and
+[`beat_pace.py`](../beat_pace.py). The CSV matched the full run byte
+for byte, including all 272 A and B row pairs, targets and predictions.

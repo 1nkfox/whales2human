@@ -18,6 +18,7 @@ from beat_pace import follow  # direction only, no Train filtering or phase()
 DATES = ("2017-07-16", "2017-09-18", "2017-10-28")
 S, MS = 100_000, 100  # ticks
 DRAW = 999
+MARKS_SHA256 = "27d0303b636fb5cd0ea0050d2b13ab5579d5d35877a9456e7d2f16a582b08fc5"
 
 
 def minutes(folder, day, counts):
@@ -44,6 +45,38 @@ def minutes(folder, day, counts):
             lo, hi = data[:, 0].searchsorted([start, start + 60 * S])
             counts["used_marks"] += int(hi - lo)
             yield starts[i].strftime("%H%M%S"), data[lo:hi] - [start, 0], lo
+
+
+def scored_minutes(day):
+    """All detections in the contributing files, before any track assignment."""
+    text = Path(__file__).with_name("marks.txt").read_text(encoding="ascii")
+    if hashlib.sha256(text.encode("ascii")).hexdigest() != MARKS_SHA256:
+        raise ValueError("wrong digest: marks.txt")
+    for block in text.split("> ")[1:]:
+        stem, *rows = block.splitlines()
+        _, date, minute, _ = stem.split("_")
+        if date == day.replace("-", ""):
+            table = np.loadtxt(rows, dtype=np.int64, ndmin=2)
+            lo = int(table[0, 0]) - 1
+            if not np.array_equal(table[:, 0], lo + 1 + np.arange(len(table))):
+                raise ValueError(f"non-contiguous table rows: {stem}")
+            yield minute, table[:, 1:], lo
+
+
+def export_marks(folder):
+    """Select files from the full run and keep every row, including rejected marks."""
+    stems = {}
+    for line in (ROOT / "beat-clicks.md5").read_text().splitlines():
+        _, name, day = line.split()
+        stem = Path(name).stem
+        stems[day, stem.split("_")[2]] = stem
+    for day in DATES:
+        for minute, data, lo in minutes(folder, day, Counter()):
+            if next(issue(data, lo, Counter()), None) is None:
+                continue
+            print(">", stems[day, minute])
+            for row, (time, delay) in enumerate(data, lo + 1):
+                print(row, time, delay)
 
 
 class Track:
@@ -183,7 +216,8 @@ def evaluate(folder, day, rng):
     counts = Counter()
     cases = []
     rotations = np.zeros(DRAW)
-    for minute, data, lo in minutes(folder, day, counts):
+    source = scored_minutes(day) if folder is None else minutes(folder, day, counts)
+    for minute, data, lo in source:
         batches = list(issue(data, lo, counts))
         if not batches:
             continue
@@ -268,11 +302,22 @@ def summary(groups, rotations):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("folder", type=Path)
-    parser.add_argument("--cases", action="store_true", help="send CSV to stdout and summary to stderr")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("folder", type=Path, nargs="?", help="directory containing S08K/")
+    source.add_argument("--replay", action="store_true", help="use the 21 scored files in marks.txt")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--cases", action="store_true", help="send CSV to stdout and summary to stderr")
+    output.add_argument("--export-marks", action="store_true", help="write scored minutes from S08K to stdout")
     args = parser.parse_args()
+    if args.export_marks:
+        if args.replay:
+            parser.error("--export-marks requires the full tables")
+        export_marks(args.folder)
+        return
     rng = np.random.default_rng(20261222)
     with redirect_stdout(sys.stderr if args.cases else sys.stdout):
+        if args.replay:
+            print("Scored minutes only. Use S08K for exclusions and displaced pairs.")
         groups, rotations = zip(*(evaluate(args.folder, day, rng) for day in DATES))
         summary(groups, rotations)
     if args.cases:

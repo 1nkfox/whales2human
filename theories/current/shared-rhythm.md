@@ -212,7 +212,7 @@ The [cross-voice tempo forecast and shape sensitivity](../failed/tempo-forecast.
 
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms. The question about codas remains open.
 
-A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Error increased on all three dates. Too few minutes qualified, and even adding a 2.2 ms beat to the outcomes left the forecast worse on average.
+A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
 
 ## A two-tag sampling limit
 
