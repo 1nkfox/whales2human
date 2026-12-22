@@ -9,9 +9,11 @@ python3 experiments/one-sonar/score.py --selftest
 python3 experiments/one-sonar/score.py "$D/clall.txt" --power    # the plan's table, two minutes
 python3 experiments/one-sonar/score.py "$D/clall.txt" --score    # output.txt, ten seconds
 python3 experiments/one-sonar/checks.py "$D/clall.txt"           # after the score, one minute
+python3 experiments/one-sonar/phase.py --selftest               # added in review: chance that keeps the phase of the dive
+python3 experiments/one-sonar/phase.py "$D/clall.txt"            # phase-output.txt, ten seconds
 ```
 
-Expect 3,711 s against 3,258 s, 1.09 (1.00–1.18), p high .0161 and `SILENT TOGETHER`. The recount reads from a folder `in/` beside the program:
+Expect 3,711 s against 3,258 s, 1.09 (1.00–1.18), p high .0161 and `SILENT TOGETHER`. **That reading is withdrawn**, because its chance level ignores the phase of the dive. `phase.py` gives 1.11 (1.00–1.22) from the start of a dive and 1.07 (0.97–1.18) from its end. The recount reads from a folder `in/` beside the program:
 
 ```sh
 mkdir -p "$D/recount/in"
