@@ -40,10 +40,10 @@ this file was written; the sign/AUC/rotation RULES are the frozen ones from
 parts 1-2; not a held test, not a transfer; the file's own columns are used
 as-is (no recomputed margins), no threshold chosen after outcomes.
 """
-import csv, itertools, random, sys
+import csv, itertools, os, random, sys
 
 CSV = (sys.argv[1] if len(sys.argv) > 1 else
-       "/private/var/folders/n6/_05m2dl943qgt_yt01lb8h_w0000gn/T/opencode/whales-2human/experiments/paired-starts.csv")
+       os.path.join(os.path.dirname(os.path.abspath(__file__)), "paired-starts.csv"))
 SEED = 20261222
 
 rows = list(csv.DictReader(open(CSV, newline="")))

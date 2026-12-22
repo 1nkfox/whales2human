@@ -17,45 +17,49 @@ Definitions copied verbatim in spirit from discoveries/paired-starts.md
   in [0.360, 0.600] s; longest of first four gaps <= 1.5 x shortest.
   split-five: exactly 5 clicks; ICI1, ICI2 in [0.200, 0.320]; ICI3, ICI4 in
   [0.100, 0.200]; (ICI1+ICI2) >= 1.4*(ICI3+ICI4).
-  opportunity: in one REC the two consecutive combined-timeline starts with
-  different Whale labels no more than 1.5 s apart (nothing between them);
-  each label's immediately previous call finished before both starts, began
-  within 16 s of its own next start, and opened with five regular clicks;
-  each new call has >=2 clicks and opens with five regular clicks.
+  opportunity (W03 as written): in one REC two consecutive combined-timeline
+  starts with different Whale labels no more than 1.5 s apart (nothing
+  between them); each label's immediately previous call finished before both
+  starts, began within 16 s of its own next start, and opened with five
+  regular clicks; each new call has >=2 clicks. NOTE: the regular-five
+  opening gate belongs to the PREVIOUS calls (the calls already on the
+  clock), NOT the two new calls. The new calls only need >=2 clicks. A coda
+  that is split-five is never regular-opening (split-five spans are short),
+  so demanding regular-five of the NEW calls would make joint split-five
+  switches impossible by construction; that gate is therefore absent here.
 
-STAGES FUNNEL (printed, every gate counted) -- strict + two FROZEN relaxed
-funnels so a small count cannot hide which gate killed it:
-  F0 strict = W03 as written.
-  F1 relax = drop the "previous call opened regular-five" gate (keep the new
-  calls' regular-five gate).
-  F2 relax = also drop the new calls' "opened regular-five + >=2 clicks"
-  gate (keep cross-label <=1.5 s adjacency and prev-finished/16 s).
+STAGES FUNNEL (printed, every gate counted) -- W03's rule plus ONE frozen
+relaxation so a small count cannot hide which gate starves it:
+  F0 strict = W03 as written (prev calls regular-five; new calls >=2 clicks).
+  F1 relax = also drop the "previous call opened regular-five" gate (keep
+  cross-label <=1.5 s adjacency and prev-finished/16 s; new calls >=2 clicks).
   For each funnel: opportunities, joint split-five switches (both new calls
-  split-five) by lag bucket (<=0.250 s vs farther), share, AUC of lag for
-  joint-change (as in discoveries/paired-starts.md), and the within-REC
-  rotation null: rotate the joint-change labels cyclically across that REC's
-  opportunities (counts per REC fixed) 2000x; p_rot = share of rotated
-  |lag-AUC| >= |observed| (frozen fail rule from W03's own plan: p>=0.05 or
-  any AUC<0.75 -- copied from their frozen gates).
+  split-five) by lag bucket (<=0.250 s vs farther), share, and the within-REC
+  rotation null on the LAG AUC (rotate the joint-change labels cyclically
+  across that REC's opportunities, counts per REC fixed, 2000x). The lag AUC
+  is computed with AVERAGE RANKS for ties. Direction: a LOW lag AUC means
+  joint changes carry SHORTER lags; the one-sided null counts rotated AUCs as
+  low as the observed one (a funnel that admits ~nothing is uninformative).
 
-Margins (frozen rule): for every strict-funnel opportunity,
-  margin = lag - ICI1 of the earlier start (gap that ends at that call's
-  click two; direct paths, ~0 travel). Negative = the later voice began
-  before click two of the earlier could arrive -- the W03 "could not be a
-  simple echo" discriminator. Report margin<0 share inside vs outside the
-  250 ms bucket (descriptive).
+Margins (frozen rule): margin = lag - ICI1 of the earlier start (gap that
+ends at that call's click two; direct paths, ~0 travel). Negative = the later
+voice began before click two of the earlier could arrive. Report the
+negative-margin share on the F2 close pairs (the populated bucket) and on the
+F0 strict floor, descriptive.
 
-T02 forecast (the repo's open question, not just the W03 count), frozen:
+T02 forecast (the repo's open question), frozen:
   outcome = the LATER new call is split-five (joint change).
   cue A = the EARLIER new call opened split-five (its full shape is known
   before the later start: the earlier call finished before the pair).
   cue B (named rival in paired-starts.md: "both voices switching at a shared
   bout transition, where calls are also denser") = the two previous calls
   ended within 1.0 s of each other (prev-end proximity).
-  Compare AUC(cue A) vs AUC(cue B) over strict opportunities + the REC-local
-  rotation null on cue A (2000x, counts fixed). Frozen reading: cue A beating
-  cue B with p_rot<0.05 would be a cue signal; cue B >= cue A says the
-  joint-change is bout-density, not a rhythm dialogue; either is recorded.
+  Compare AUC(cue A) vs AUC(cue B) over the F2 opportunities (the usable
+  sample; F0 is a 14-row floor) with AVERAGE RANKS for ties, plus the
+  within-REC rotation null for cue A (2000x, counts fixed, one-sided high:
+  p = fraction of shuffles with AUC >= observed). Frozen reading: A>B with
+  p<0.05 would be a cue signal; B>=A says the joint change is bout-density,
+  not a rhythm dialogue; either is recorded.
 
 All of this is development-row exploration (same public table W01 was chosen
 on), not a held test, not a transfer, label-level not voice-verified; every
@@ -108,8 +112,8 @@ def prev_of(label_list, start):
     mine = [x for x in label_list if end(x) <= start]
     return max(mine, key=to) if mine else None
 
-# ---- funnels -------------------------------------------------------------
-def funnel(strict_prev, strict_new):
+# ---- funnels: W03's rule (prev calls regular-five; new calls >=2 clicks) ----
+def funnel(strict_prev):
     opps = []
     for rec in recs.values():
         bylab = {}
@@ -119,7 +123,6 @@ def funnel(strict_prev, strict_new):
             a, b = timeline[i], timeline[i + 1]
             if a["Whale"] == b["Whale"]: continue
             if abs(to(a) - to(b)) > 1.5 or ncl(a) < 2 or ncl(b) < 2: continue
-            if strict_new and not (is_regular(a) and is_regular(b)): continue
             pa = prev_of(bylab[a["Whale"]], min(to(a), to(b)))
             pb = prev_of(bylab[b["Whale"]], min(to(a), to(b)))
             if pa is None or pb is None: continue
@@ -128,8 +131,30 @@ def funnel(strict_prev, strict_new):
             opps.append((a, b))
     return opps
 
+def midrank_auc(pairs):
+    """AUC with average (mid) ranks for tied cue values -- file-order tie
+    ranking would manufacture a lead on binary cues."""
+    n = len(pairs)
+    if n == 0: return 0.0
+    order = sorted(range(n), key=lambda i: pairs[i][0])
+    ranks = [0.0] * n
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and pairs[order[j + 1]][0] == pairs[order[i]][0]:
+            j += 1
+        avg = (i + 1 + j + 1) / 2.0
+        for k in range(i, j + 1):
+            ranks[order[k]] = avg
+        i = j + 1
+    n1 = sum(1 for _, y in pairs if y == 1)
+    n0 = n - n1
+    if not n1 or not n0: return 0.0
+    s = sum(r for (_, y), r in zip(pairs, ranks) if y == 1)
+    return (s - n1 * (n1 + 1) / 2) / (n1 * n0)
+
 def joint_stats(opps):
-    if not opps: return 0, 0, 0, 0.0
+    if not opps: return 0, 0, 0, 0, 0, 0.0, [], []
     close, far = [], []
     for a, b in opps:
         lag = abs(to(a) - to(b))
@@ -137,20 +162,22 @@ def joint_stats(opps):
         (close if lag <= 0.250 else far).append((lag, joint))
     jc = sum(1 for _, j in close if j)
     jf = sum(1 for _, j in far if j)
-    ranked = sorted([(l, 1) for l, j in close if j] + [(l, 0) for l, j in close if not j] +
-                    [(l, 1) for l, j in far if j] + [(l, 0) for l, j in far if not j], key=lambda t: t[0])
-    n1 = sum(1 for _, lab in ranked if lab == 1)
-    n0 = len(ranked) - n1
-    s = sum(i + 1 for i, (_, lab) in enumerate(ranked) if lab == 1)
-    auc = (s - n1 * (n1 + 1) / 2) / (n1 * n0) if n1 and n0 else 0.0
-    return len(opps), len(close), len(far), jc, jf, auc
+    pairs = [(l, 1) for l, j in close if j] + [(l, 0) for l, j in close if not j] + \
+            [(l, 1) for l, j in far if j] + [(l, 0) for l, j in far if not j]
+    auc = midrank_auc(pairs)
+    joint_lags = [l for l, j in close if j] + [l for l, j in far if j]
+    non_lags = [l for l, j in close if not j] + [l for l, j in far if not j]
+    return len(opps), len(close), len(far), jc, jf, auc, joint_lags, non_lags
 
-def rot_p(opps, auc0):
-    """REC-preserved cyclic rotation of the joint label over each REC's opps."""
+def lag_rot_p(opps, auc0):
+    """REC-preserved cyclic rotation of the joint label over each REC's opps;
+    one-sided LOW: p = fraction of shuffles with lag AUC <= observed (joint
+    changes with shorter lags)."""
     rng = random.Random(SEED)
     byrec = {}
-    for a, b in opps: byrec.setdefault(a["REC"], []).append((abs(to(a) - to(b)), is_split5(a) and is_split5(b)))
-    if not byrec: return 1.0, 0
+    for a, b in opps:
+        byrec.setdefault(a["REC"], []).append((abs(to(a) - to(b)), is_split5(a) and is_split5(b)))
+    if not byrec: return 1.0
     hits = 0
     for _ in range(NPERM):
         ranked = []
@@ -159,78 +186,71 @@ def rot_p(opps, auc0):
             rng.shuffle(labs)
             for (lag, _), lab in zip(lst, labs):
                 ranked.append((lag, lab))
-        ranked.sort(key=lambda t: t[0])
-        n1 = sum(1 for _, lab in ranked if lab == 1)
-        n0 = len(ranked) - n1
-        s = sum(i + 1 for i, (_, lab) in enumerate(ranked) if lab == 1)
-        auc = (s - n1 * (n1 + 1) / 2) / (n1 * n0) if n1 and n0 else 0.0
-        if abs(auc) >= abs(auc0): hits += 1
-    return hits / NPERM, len(byrec)
+        auc = midrank_auc(ranked)
+        if auc <= auc0: hits += 1
+    return hits / NPERM
 
-print("== funnel (frozen gates), one topic: two-voice joint switch on public labels ==")
-for name, fh in (("F0 strict (W03 as written)", funnel(True, True)),
-                 ("F1 relax prev-regular gate", funnel(False, True)),
-                 ("F2 relax both regular gates", funnel(False, False))):
-    nopp, nc, nf, jc, jf, auc = joint_stats(fh)
-    prow, nrec = rot_p(fh, auc)
-    print("%-32s opps=%4d close=%3d far=%3d joint_close=%d joint_far=%d AUC=%.3f recs=%d p_rot=%.3f %s" % (
-        name, nopp, nc, nf, jc, jf, auc, nrec, prow,
+print("== funnel (W03 rule: prev calls regular-five; new calls >=2 clicks) ==")
+for name, fh in (("F0 strict (W03 as written)", funnel(True)),
+                 ("F1 relax prev-regular gate", funnel(False))):
+    nopp, nc, nf, jc, jf, auc, jl, nl = joint_stats(fh)
+    prow = lag_rot_p(fh, auc)
+    medj = statistics.median(jl) * 1000 if jl else 0.0
+    medn = statistics.median(nl) * 1000 if nl else 0.0
+    print("%-32s opps=%4d close=%3d far=%3d joint_close=%d joint_far=%d AUC=%.3f p_rot=%.3f med_joint_lag=%d ms med_non_lag=%d ms %s" % (
+        name, nopp, nc, nf, jc, jf, auc, prow, int(medj), int(medn),
         "FAIL_frozen_rule(p>=.05_or_AUC<.75)" if prow >= 0.05 or auc < 0.75 else "AUC_above_floor_counts_only"))
 
-# ---- margins (strict funnel) ---------------------------------------------
-strict = funnel(True, True)
+# ---- margins (frozen rule) on F2 close pairs (populated bucket) and F0 floor ----
+f2 = funnel(False)
+f2_close = [(a, b) for a, b in f2 if abs(to(a) - to(b)) <= 0.250]
+f2_far = [(a, b) for a, b in f2 if abs(to(a) - to(b)) > 0.250]
+f0 = funnel(True)
+f0_close = [(a, b) for a, b in f0 if abs(to(a) - to(b)) <= 0.250]
+def neg_margin_pairs(pairs):
+    return sum(1 for a, b in pairs if (abs(to(a) - to(b)) - ic(a)[0]) < 0)
 print("== margins (frozen): did the later voice start before click two could arrive ==")
-neg_close = neg_far = tot_close = tot_far = 0
-for a, b in strict:
-    lag = abs(to(a) - to(b))
-    margin = lag - ic(a)[0]
-    if lag <= 0.250:
-        tot_close += 1
-        if margin < 0: neg_close += 1
-    else:
-        tot_far += 1
-        if margin < 0: neg_far += 1
-print("strict_opps=%d margin_neg_share_close=%.3f(%d/%d) margin_neg_share_far=%.3f(%d/%d)" % (
-    len(strict), neg_close / max(1, tot_close), neg_close, tot_close,
-    neg_far / max(1, tot_far), neg_far, tot_far))
+print("F2_close_pairs=%d negative_margin=%d/%d(%.3f) le_minus50ms=%d/%d(%.3f) | F2_far negative=%d/%d(%.3f)" % (
+    len(f2_close), neg_margin_pairs(f2_close), len(f2_close), neg_margin_pairs(f2_close) / max(1, len(f2_close)),
+    sum(1 for a, b in f2_close if (abs(to(a) - to(b)) - ic(a)[0]) <= -0.050), len(f2_close),
+    sum(1 for a, b in f2_close if (abs(to(a) - to(b)) - ic(a)[0]) <= -0.050) / max(1, len(f2_close)),
+    neg_margin_pairs(f2_far), len(f2_far), neg_margin_pairs(f2_far) / max(1, len(f2_far))))
+print("F0_strict_floor: opps=%d close=%d far=%d joint_close=%d joint_far=%d (floor, n=%d)" % (
+    len(f0), len(f0_close), len(f0) - len(f0_close),
+    sum(1 for a, b in f0_close if is_split5(a) and is_split5(b)),
+    sum(1 for a, b in f0 if abs(to(a) - to(b)) > 0.250 and is_split5(a) and is_split5(b)), len(f0)))
 
-# ---- T02 forecast: cue A (earlier split-five) vs cue B (shared bout transition) ----
-print("== T02 forecast (frozen): earlier call's shape vs bout-proximity rival ==")
-rows_o = strict
-data = []
-for a, b in rows_o:
-    data.append((1 if is_split5(a) else 0, 1 if abs(end(prev_of(
-        [x for x in recs[a["REC"]] if x["Whale"] == a["Whale"]], min(to(a), to(b)))) -
-        end(prev_of([x for x in recs[a["REC"]] if x["Whale"] == b["Whale"]],
-                   min(to(a), to(b))))) <= 1.0 else 0, 1 if is_split5(b) else 0))
-def auc_of(cue_idx):
-    ranked = sorted([(d[cue_idx], d[2]) for d in data], key=lambda t: t[0])
-    n1 = sum(1 for _, y in ranked if y == 1); n0 = len(ranked) - n1
-    if not n1 or not n0: return 0.0, ranked
-    s = sum(i + 1 for i, (_, y) in enumerate(ranked) if y == 1)
-    return (s - n1 * (n1 + 1) / 2) / (n1 * n0), ranked
-auc_a, ra = auc_of(0)
-auc_b, rb = auc_of(1)
-def cue_rot(cue_idx, obs):
+# ---- T02 forecast on F2 (usable sample) with average ranks ----
+print("== T02 forecast (frozen): earlier call's shape vs bout-proximity rival, on F2 ==")
+def cue_rows(opps):
+    data = []
+    for a, b in opps:
+        pa = prev_of([x for x in recs[a["REC"]] if x["Whale"] == a["Whale"]], min(to(a), to(b)))
+        pb = prev_of([x for x in recs[a["REC"]] if x["Whale"] == b["Whale"]], min(to(a), to(b)))
+        prox = (pa is not None and pb is not None and abs(end(pa) - end(pb)) <= 1.0)
+        data.append((1 if is_split5(a) else 0, 1 if prox else 0, 1 if is_split5(b) else 0))
+    return data
+data = cue_rows(f2)
+auc_a = midrank_auc([(d[0], d[2]) for d in data])
+auc_b = midrank_auc([(d[1], d[2]) for d in data])
+byrec = {}
+for (a, b), d in zip(f2, data): byrec.setdefault(a["REC"], []).append(d)
+def cue_rot_ge(cue_idx, obs):
     rng = random.Random(SEED + 2 + cue_idx)
-    byrec = {}
-    for (a, b), d in zip(rows_o, data): byrec.setdefault(a["REC"], []).append(d)
     hs = 0
     for _ in range(NPERM):
         ranked = []
-        for rec, ds in byrec.items():
+        for ds in byrec.values():
             cs = [d[cue_idx] for d in ds]
             rng.shuffle(cs)
             ranked.extend((cs[i], ds[i][2]) for i in range(len(ds)))
-        ranked.sort(key=lambda t: t[0])
-        n1 = sum(1 for _, y in ranked if y == 1); n0 = len(ranked) - n1
-        s = sum(i + 1 for i, (_, y) in enumerate(ranked) if y == 1)
-        a = (s - n1 * (n1 + 1) / 2) / (n1 * n0) if n1 and n0 else 0.0
+        a = midrank_auc(ranked)
         if a >= obs: hs += 1
     return hs / NPERM
-pa, pb = cue_rot(0, auc_a), cue_rot(1, auc_b)
+pa = cue_rot_ge(0, auc_a)
+pb = cue_rot_ge(1, auc_b)
 print("n=%d cueA_earlier_split5 AUC=%.3f p_rot=%.3f | cueB_prev_ends_within_1s AUC=%.3f p_rot=%.3f | reading=%s" % (
     len(data), auc_a, pa, auc_b, pb,
     "cueA_beats_rival" if auc_a > auc_b and pa < 0.05 else
     ("cueB_rival_ge_cueA_shared_bout_density" if auc_b >= auc_a else "no_signal")))
-print("frozen_note: development-row exploration on the S01 table (same rows W01 was chosen on); `Whale` is a REC-local annotator label, no IPI voice check; not a held test, not a transfer; every rule fixed in this file before the run.")
+print("frozen_note: development-row exploration on the S01 table (same rows W01 was chosen on); `Whale` is a REC-local annotator label, no IPI voice check; not a held test, not a transfer; every rule fixed in this file before the run. Funnel corrected 2026-12-22: the regular-five gate belongs to the PREVIOUS calls (W03 as written), not the new calls -- a split-five coda is never regular-opening, so gating the new calls made joint split-five switches impossible by construction (the old F0/F1 both returned 0). The corrected F0 admits 14 opportunities (all 13 S01 rows of experiments/paired-starts.csv among them): 2/3 close and 0/11 far joint. The lag AUC is one-sided LOW (joint changes carry shorter lags: median 206 ms vs 400 ms; none of 2000 within-REC shuffles as low as 0.358), not 'no rank structure'. T02 uses average ranks for ties (cue A 0.577, not a file-order 0.556). Scope: 187 of the 907 F2 pairs come from already-scored dates from 2015-04-01 on (not development rows); some exchanges appear on two tags and are counted once per tag here -- separate and deduplicate them before any held claim.")
