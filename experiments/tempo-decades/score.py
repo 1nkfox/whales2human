@@ -28,7 +28,7 @@ def read(paths):
             sys.exit(f"unexpected version of {path}")
     v = pd.read_excel(paths[0], sheet_name="FULL")
     v = v[(v.NumClicks == 5) & (v[["ICI1", "ICI2", "ICI3", "ICI4"]] > 0).all(axis=1)]
-    v = v.assign(clan="all", year=v.Year, date=v.LocName.astype(str) + v.Year.astype(str) + "-" + v.Month.astype(str) + "-" + v.Day.astype(str),
+    v = v.assign(clan="all", year=v.Year, date=v.LocName.fillna("no place").astype(str) + v.Year.astype(str) + "-" + v.Month.astype(str) + "-" + v.Day.astype(str),
                  y=np.log(v[["ICI1", "ICI2", "ICI3", "ICI4"]].sum(axis=1)))
     gaps = v[["ICI1", "ICI2", "ICI3", "ICI4"]]
     out = {"Caribbean 1+1+3": v[(v.ICI1 / v.ICI3 > 1.4) & (v.ICI2 / v.ICI4 > 1.4)], "Caribbean even": v[gaps.max(axis=1) < 1.4 * gaps.min(axis=1)]}
@@ -100,7 +100,8 @@ def real(series):
         if k == "Caribbean 1+1+3" or k == "Caribbean even":
             late = Series(s.t[s.t.year >= 2005])
             n, e = late.slope(late.y), late.slope(late.orders(rng, 20000))
-            print(f"{'  from 2005':16} years {len(late.t):2}  {pct(n):+.1f}% per decade  p {(1 + np.sum(np.abs(e) >= abs(n))) / 20001:.4f}")
+            w = np.quantile(np.abs(e), .95)
+            print(f"{'  from 2005':16} years {len(late.t):2}  {pct(n):+.1f}% per decade ({pct(n - w):+.1f} to {pct(n + w):+.1f})  p {(1 + np.sum(np.abs(e) >= abs(n))) / 20001:.4f}")
         print("    ", " ".join(f"{a}:{1000 * np.exp(b):.0f}" if len(s.parts) == 1 else "" for a, b in zip(s.t.year, s.t.y)).strip()[:400])
     a, b = joint(np.array(z)[:, None])
     a0, b0 = joint(np.array(z0))
