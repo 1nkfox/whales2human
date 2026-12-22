@@ -1210,6 +1210,24 @@ independent; the date interval keeps S02 fixed. The first command also
 prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
 source rows republished.
 
+### Is the 0.10 gate calibrated? (held-out S02 years)
+
+[Plan and result](clan-mixture-gate.md) · [analysis](clan_mixture_gate.py) ·
+[separate recount](clan_mixture_gate_check.py). Treats each S02 Galápagos year
+with ≥687 codas as a pseudo-S03, refitting clan distributions without it.
+numpy, scipy, pandas.
+
+```sh
+python3 -I experiments/clan_mixture_gate.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" --posthoc
+python3 -I experiments/clan_mixture_gate_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect S03 TV 0.14071 / TV minimum 0.11334; held-out medians 1999 0.14423 and
+2013 0.10663 above 0.10; frozen verdict `gate uncalibrated (T-203 qualified)`.
+The recount prints whole-year 1999 0.14241 and 2013 0.13295 and the same verdict.
+
 ## S03 misfit diagnosis
 
 [Plan](s03-misfit-diagnosis-plan.md) · [analysis](s03_misfit_diagnosis.py) · [independent check](s03_misfit_diagnosis_check.py) · [result](../discoveries/s03-misfit-diagnosis.md).

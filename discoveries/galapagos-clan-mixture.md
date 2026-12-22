@@ -81,6 +81,18 @@ reproduces S03's flat 4–5 peak and thin 3-click shoulder simultaneously.
 - **No meaning claim.** Caller-association structure only; no recipient, word or
   translation. S03 is one collection of 687 codas.
 
+## Gate calibration on held-out S02 years (recheck, PR pending)
+
+An [independent recheck](../experiments/clan-mixture-gate.md) by @aklto treated
+each S02 Galápagos year with ≥687 codas as a pseudo-S03 and refit the clan
+distributions without it. Held-out 1999 scored a median TV of 0.144 (above
+S03's 0.141) and 2013 scored 0.107; a separate whole-year recount gave 0.142
+and 0.133. Under its frozen rule the 0.10 gate is **uncalibrated**: it also
+fires on ordinary unseen Galápagos years. S03 ranks second of eight samples by
+misfit. The "insufficient" verdict above therefore does not show that S03
+differs from S02 more than S02 years differ from each other. Exploratory; same
+recordings.
+
 ## Strongest remaining rivals
 
 Annotation convention is the leading rival: S03 is automatically annotated and its
