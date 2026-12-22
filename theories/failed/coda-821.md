@@ -38,3 +38,26 @@ The main script reads spreadsheet XML. A separate openpyxl script rebuilds the g
 Selection on P, common signal processing, missed marks and changing source mixtures can affect these contrasts. A gap between retained rows need not mean silence. No raw waveform, independent recordings, caller assignment, hearing, response, identity or meaning was tested. The odd split maximizes apparent separation. Gradual drift could also preserve the sign without a discrete boundary.
 
 **Next test.** Test level changes on new recording days with a boundary localized by independent instrument metadata.
+
+## 22 December 2026 · Post-score checks for persistence and boundary alignment
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/821#pullrequestreview-6453497469) addressed the original plan. The first scores had already been computed locally. These additions preserve the original failures and are exploratory.
+
+**A persistent comparison without a fitted switch.** In each file represented by an eligible real split, concatenate its complete sets in order. Rotate every interior Fourier coefficient by a uniform phase, independently by frequency and file, using the same rotation for P and (C+A)/2. Preserve DC, randomize the Nyquist sign and invert. This stationary circular model preserves the file's periodograms, cross-spectrum and ordinary lag covariance without putting a boundary at the observed location. It can reproduce persistence or broad trends. It does not preserve the marginal distribution exactly. Among simulated P values, 1.63% and 2.21% fall outside the input range. Leave those values in the numerical surrogate rather than introducing a new selection by clipping. A true step could influence the spectrum used to fit the control.
+
+Use 199 draws per file, seeded by the first 16 SHA-256 bytes of the trimmed filename. Repeat split selection from scratch. Pool accepted simulated sets within file and then average files within dates and dates equally. This targets conditional performance for the same contributing files. The late file with one complete set and no accepted real split contributes to neither arm. In early and late periods respectively, 78,648/87,560 and 170,865/190,642 simulated splits clear .20 ms. These repetitions are computational controls.
+
+| Score | 2015–16 real vs simulated | 2022–23 real vs simulated |
+| --- | --- | --- |
+| H1 reduction vs flat | −0.25% vs −1.13% | −3.72% vs −2.32% |
+| H1 reduction vs line | −1.42% vs −1.48% | −4.05% vs −2.69% |
+| H2 sign agreement | 62.73% vs 64.08% | 57.11% vs 59.06% |
+| H4 reduction vs ramp | −2.18% vs −4.30% | −4.00% vs −5.07% |
+
+For H1 and H4 also require the real reductions to beat the corresponding surrogate reductions, retaining the original absolute thresholds. H1 loses both comparisons in the late period. H4 beats the surrogate but the step still loses to the ramp. Omission of a single late date changes the H4 excess over simulation from −.63 to +1.74 percentage points.
+
+H2's 16-place cycle exchanges the two sides at the midpoint (17/383 and 38/837 selected splits) and can mechanically reverse signs elsewhere. Apply the 60% floor and five-point margin against the stationary surrogate instead. The gains are −1.35 and −1.95 points, with single-date omissions spanning −4.18 to −.09 and −2.83 to −1.16. The original early contrast with the cycle gives no advantage here.
+
+**Aligned H3.** Compare original marks 2j−1 and 2j+1, moving each of the six controls by the same one-mark correction. The aligned ranks are 56.25% and 54.50% against 50%, still short of 60%. Leaving one date out gives 55.60–56.99% and 53.12–55.12%. Timing and boundary selection now share odd positions.
+
+Direct indices reproduce every corrected timing rank. The original scalar calculation verifies the vectorized split scores on every real set and the first simulation of each contributing file. No proposed abrupt-change test passes both periods.
