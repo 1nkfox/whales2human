@@ -1,4 +1,5 @@
-"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions | --runs | --runs-test | --figure] [--procs N]
+"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions | --runs | --runs-test | --yardsticks | --figure]
+       [--procs N]
 
 Descriptions added to T-1315 after its plan was frozen: near codas on the beat by tag, by date and for other windows;
 whether the silence remains without them. DATA_DIR is the one of miscredit.py. --figure draws hidden-beat.svg: where
@@ -6,7 +7,8 @@ hidden codas of the wearer, far codas and near codas lie between two codas of th
 plan's amendment: how often the readings mislead if other whales fall onto the wearer's beat more often than by chance.
 --runs repeats the count so that wrong labels in a row are found too: the neighbours of a coda are then taken from the
 codas of the wearer and of its own kind (near or far) together. --runs-test applies the plan's rule to that count, with
-wrong labels in runs of one, two and three.
+wrong labels in runs of one, two and three. --yardsticks simulates what the checks added after scoring show without wrong
+labels, and with as many as the silence needs.
 """
 
 import argparse
@@ -242,6 +244,79 @@ def edges(tags):
     return out
 
 
+def rebout(tag, real):
+    """The nearest bout in time for every coda labelled another whale: miscredit.world reorders them, not their bouts."""
+    t, first = copy.copy(tag), np.full(len(real.close), np.inf)
+    np.minimum.at(first, real.bout, real.start)
+    np.minimum.at(first, real.their_bout, real.others[:, 0])
+    x = t.others[:, :1]
+    t.their_bout = np.maximum(np.maximum(first - x, x - real.close), 0).argmin(1) if len(x) else np.zeros(0, int)
+    return t
+
+
+def tested(tag):
+    """The tag with only those codas marked near that the frozen count looks at."""
+    t, p = copy.copy(tag), places(tag)
+    t.far = np.ones(len(tag.others), bool)
+    t.far[p[p[:, 0] == 0, 3].astype(int)] = False
+    return t
+
+
+def looks(tags):
+    """Near codas in line, far codas in line and the difference; bouts whose first near coda beyond the wearer's codas is
+    one beat away (all in percent); the wearer's starts after the near codas that the frozen count looks at, and after
+    all near codas."""
+    near, far = (100 * np.divide(*np.sum([in_line(t, kind) for t in tags], 0)[::-1]) for kind in (False, True))
+    n, hit = edges(tags)[2]
+    ratios = [np.exp(mc.measure(x)[mc.CLOSE]) for x in ([tested(t) for t in tags], tags)]
+    return near, far, near - far, 100 * hit / max(n, 1), *ratios
+
+
+# share of wrong labels and part of the starts made that give the silence seen; joins that give the joining seen,
+# without and with wrong labels
+SAME = {"S19A": (0.08, 0.55, 0.22, 0.39), "S04": (0.04, 0.9, 0.15, 0.2)}
+
+
+def look(job):
+    name, wrong, run, kept, joins, number = job
+    rng = np.random.default_rng(
+        (mc.SEED, 13, number, run, *(round(1000 * x) for x in (wrong, kept, joins)), *name.encode())
+    )
+    real = _JOB[name]
+    tags = mc.world(real, rng, joins=joins, share=wrong, run=run)[0]
+    if kept < 1:
+        tags = [hb.hold(t, rng, kept, number % 2 == 1) for t in tags]
+    return looks([rebout(t, r) for t, r in zip(tags, real, strict=True)])
+
+
+def yardsticks(cohorts, procs, each=400):
+    _JOB.update(cohorts)
+    print(
+        "== In line, %: near codas; far codas; near minus far. Bouts whose first near coda beyond the wearer's codas is one beat away, %. Starts after the near codas that the frozen count looks at; after all near codas"
+    )
+    for name, tags in cohorts.items():
+        assert all((rebout(t, t).their_bout == t.their_bout).all() for t in tags)
+        seen, (wrong, kept, none, some) = np.array(looks(tags)), SAME[name]
+        print(
+            f"  {name}, real: " + "; ".join(f"{x:.{0 if k == 3 else 2 if k > 3 else 1}f}" for k, x in enumerate(seen))
+        )
+        cases = {"no wrong labels, nobody responds": (0, 1, 1, none)}
+        cases |= {f"{100 * wrong:.0f}% wrong labels in runs of {r}": (wrong, r, 1, some) for r in (1, 2, 3)}
+        cases[f"makes {kept} of its starts after near codas"] = (0, 1, kept, none)
+        for words, case in cases.items():
+            with multiprocessing.get_context("fork").Pool(procs) as pool:
+                w = np.array(pool.map(look, [(name, *case, i) for i in range(each)], chunksize=10))
+            mid, low, high = np.percentile(w, (50, 5, 95), axis=0)
+            print(
+                f"  {name}, {words}: "
+                + "; ".join(
+                    "{:.{d}f} ({:.{d}f} to {:.{d}f})".format(*x, d=0 if k < 4 else 2)
+                    for k, x in enumerate(zip(mid, low, high, strict=True))
+                )
+                + f". As low as here: near minus far {(w[:, 2] <= seen[2]).sum()}, bouts {(w[:, 3] <= seen[3]).sum()}, starts after those near codas {(w[:, 4] <= seen[4]).sum()} of {each}"
+            )
+
+
 def six(data):
     """The six near codas of sw061b that T-1232 found in the wearer's direction, by their line in the table of S19A."""
     import catch_up as cu
@@ -285,6 +360,14 @@ def describe(cohorts):
             + "; ".join(
                 "{:.2f} {:.2f} {:.2f}".format(*np.percentile(x.sum(1), (25, 50, 75))) for x in (own, far, every)
             )
+        )
+        steady = [
+            np.where(t.bout[1:] == t.bout[:-1], np.diff(t.start), np.nan) / hb.usual(t.start, t.bout) for t in tags
+        ]
+        steady = np.concatenate(steady)
+        steady = steady[~np.isnan(steady)]
+        print(
+            f"  intervals of the wearer within 10% of its usual one: {100 * (abs(steady - 1) < 0.1).mean():.0f}% of {len(steady)}"
         )
         ends = "; ".join(f"{hit} of {n} ({100 * hit / max(n, 1):.0f}%)" for n, hit in edges(tags))
         print(f"  one beat beyond the wearer's bout: its own outermost codas, hidden; far codas; near codas: {ends}")
@@ -359,6 +442,7 @@ def main():
     ap.add_argument("--companions", action="store_true")
     ap.add_argument("--runs", action="store_true")
     ap.add_argument("--runs-test", action="store_true")
+    ap.add_argument("--yardsticks", action="store_true")
     ap.add_argument("--procs", type=int, default=1)
     args = ap.parse_args()
     cohorts = mc.load(args.data)
@@ -366,6 +450,8 @@ def main():
         return figure(cohorts["S19A"])
     if args.runs_test:
         return runs_test(cohorts, args.procs)
+    if args.yardsticks:
+        return yardsticks(cohorts, args.procs)
     if args.runs:
         return runs(cohorts)
     if args.companions:

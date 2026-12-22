@@ -96,3 +96,11 @@ A separate agent recounts from this plan without reading the scorer. The scored 
 @DenisSergeevitch [found in review](https://github.com/DenisSergeevitch/whales2human/pull/1315#pullrequestreview-6460032474) that the simulated recordings put too few other whales on the wearer's beat: about 1.4% of far codas, against 2.9% in the real ones. Real companions may fall into the wearer's double gaps more often than chance. Then a wearer that holds back is misread as "only wrong labels fit" more often than the table above says.
 
 So we add simulated recordings with such companions. In a share of the wearer's double gaps (1.5 to 8/3 usual intervals), the closest coda of another whale, near or far alike, is moved onto the beat. The share is chosen so that 1.7 to 4.7% of far codas sit there, the range that 15 of 525 allows. The wearer then holds back after near codas, making 65, 50 or 35% of its starts. We print the simulated share of far codas on the beat and how often each reading comes out. These rates will stand next to the reading.
+
+## Added after scoring, 22 December 2026
+
+*These checks were chosen with the result known. They cannot change the frozen reading.*
+
+- **Mistakes in a row.** The frozen count misses two hidden codas side by side. A second count takes the neighbours of a coda from the wearer's codas and the codas of its own kind together. The same rule is applied to it, with wrong labels in runs of one, two and three. (Code pushed at 13:12:29 and 13:13:46 UTC, before it was run.)
+- **The ends of the wearer's bouts.** Is the first near coda beyond the wearer's last or first one just one beat away? (Pushed at 13:16:01 UTC, before it was run.)
+- **Yardsticks.** An internal review found that both checks were shown without saying what wrong labels would do to them. So we simulate recordings without wrong labels, recordings with as many as the silence needs (8% on S19A, 4% on S04) in runs of one, two and three, and a wearer that holds back after near codas. For each we print near and far codas in line, their difference, the ends of the bouts, and the wearer's starts after only those near codas that the frozen count looks at. A check speaks against wrong labels only if recordings with them rarely look like the real ones. (Pushed before it was run.)
