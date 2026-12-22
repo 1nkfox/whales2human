@@ -10,7 +10,7 @@ sharing more space make their non-identity codas in a more similar style, and re
 
 This does not show that clans do not copy each other. It shows that this evidence cannot tell.
 
-PR number pending · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, public data ·
+[#1314](https://github.com/DenisSergeevitch/whales2human/pull/1314) · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, public data ·
 [plan, committed before the real scores](../../experiments/neighbour-style-plan.md) · [scorer](../../experiments/neighbour_style.py) ·
 [second program and later checks](../../experiments/neighbour_style_check.py) · [how to repeat](../../experiments/README.md#neighbour-style)
 
