@@ -63,6 +63,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-127 · Feeding buzzes follow another whale’s pace](search-time.md) | Errors rose on both test dates, even with an earlier forecast clock. | Use recording origins. The original alignment allowed 13 unfinished cues at forecast time. |
 | [T-195 · A partner’s level predicts the next three levels](sparring-level.md) | The update lost both ways and no cutoff cleared the marker-width check. | Use raw pulse levels and independent locations. |
 | [T-204 · A regional rhythm predicts another](regional-rhythm.md) | All 59 early matches continued B’s rhythm. One uncertain switch drove most of the later gain. | Check contrasting histories on localized pairs in more than one region. |
+| [T-209 · Leave room after a sharp fourth click](fourth-return.md) | The delay helped on 3/7 May returns. Every rotation did at least as well. | Separate the caller’s ending from the other voice’s ongoing activity. |
 | [T-199 Trio choice](trio-choice.md) | A 10 m advantage for the nearer companion raised error on both dates. | Measure horizontal separation and prey layers. |
 | [T-213 Next marked turn](next-turn.md) | Only 35.8% of the delayed excess survived requiring adjacency by onset. | Separate starts already known by the last click. |
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |

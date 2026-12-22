@@ -261,3 +261,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#187](https://github.com/DenisSergeevitch/whales2human/pull/187). No discovery changed. The [within-click dip](theories/current/third-pulse.md) failed on the [remote recordings](experiments/third-pulse-transfer.md) and differed between [paired receivers](experiments/third-pulse-views.md).*
 
 *Reviewed 2026-12-20 in [#198](https://github.com/DenisSergeevitch/whales2human/pull/198). No discovery changed. The [May audio audit](theories/failed/may-opening.md) found overlapping calls attributed to the same whale. Repeating its last opening gap still gave the smallest average error.*
+
+*Reviewed 2026-12-20 in [#209](https://github.com/DenisSergeevitch/whales2human/pull/209). No discovery changed. A sharp fourth click still helped predict the caller’s length in the early sample. On two May dates, [predicting a later return by the other voice](theories/failed/fourth-return.md) did no better than shifting the cue among calls.*
