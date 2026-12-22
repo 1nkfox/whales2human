@@ -16,6 +16,7 @@ date, hidden, actual = base["rows"][:, :3].T
 outside = actual == hidden
 correct = np.zeros(len(date), bool)
 close = np.zeros_like(correct)
+strict = np.zeros_like(correct)
 apart = np.zeros_like(correct)
 for d, h in sorted(set(zip(date, hidden))):
     train = (days != d) & (y != h)
@@ -27,6 +28,7 @@ for d, h in sorted(set(zip(date, hidden))):
         first, second = sorted(medians, key=lambda i: (abs(lag-medians[i]), i))[:2]
         correct[j] = first == actual[j]
         close[j] = abs(lag-medians[first]) <= 4.41
+        strict[j] = abs(lag-medians[first]) <= 1
         apart[j] = abs(medians[first]-medians[second]) > 8.82
 
 
@@ -37,7 +39,7 @@ def counts(issue, mask):
 
 
 all_rows = np.ones_like(correct)
-for name, issue in [("forced", all_rows), ("close", close), ("both", close & apart)]:
+for name, issue in [("one sample", strict), ("forced", all_rows), ("close", close), ("both", close & apart)]:
     print("review", name, "pooled", counts(issue, all_rows))
     for label in sorted(set(hidden)):
         print("review", name, label, counts(issue, hidden == label))

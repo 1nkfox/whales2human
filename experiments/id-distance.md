@@ -131,3 +131,14 @@ in the command above. It runs the original first. Each review row
 reports outsiders, false names, known trials, known correct, known
 wrong and known withheld. Date rows append the omitted-date false
 count, #1407 false count and three rates in the order above.
+
+## One-sample threshold after feedback
+
+Following @yesetsissenov on #1410, the same review script now also
+checks a maximum distance of one sample (about 0.023 ms) from the
+nearest median. It names 38/190 outsiders, still above the 10% limit.
+Of 393 repeated known trials, 237 are correct, 23 wrong and 133 withheld.
+This threshold was chosen after seeing results. For the primary two-date
+gate, the hidden-ID breakdown is 54/66 and 43/45 for 5560 and 5561,
+0/49 and 0/30 for 5703 and 5727. The pooled rate depends on which
+similar animals remain in the gallery.
