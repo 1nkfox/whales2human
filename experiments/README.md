@@ -919,6 +919,40 @@ With `--cases`, the final table gives the recording, row numbers, timings in mic
 python3 -I experiments/prefix_audit.py "$D"
 ```
 
+## Coda continuation
+
+[T-281](../theories/failed/partner-bits.md) tests whether the preceding
+voice's first two gaps add predictive value once the next voice has
+begun. Use Python 3.12 with NumPy 2.3.5. Set `D` and download
+[S01](#start-with-one-file) as above. Add the pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+file and keep all output outside the checkout.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_partner_bits.py
+python3 -IB experiments/partner_bits.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/bits-run"
+python3 -IB experiments/partner_bits_marks.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
+python3 -IB experiments/partner_bits_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv"
+```
+
+For the original analysis, expect six passing tests. The [planned](partner-bits-plan.md) verdict
+is `failed` with 364 eligible turns and a gain of −0.120433 bits per
+turn. S19A sw103a gains 0.694703 on 15 turns. The [post-result checks](partner-bits-checks.md)
+find a 4 µs gap in both tables and a gain of −0.043756 after removal
+of the affected pair and refitting. Use a fresh output folder and keep
+both the per-decision CSV and diagnostic logs private.
+
+**Post-review [release check](../theories/failed/partner-bits.md#suspected-tag-release).**
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+Both screens leave 356 turns and 1,517 decisions. The gain is −0.108538 bits per turn.
+
+```sh
+python3 -IB experiments/test_partner_bits_release.py
+python3 -IB experiments/partner_bits_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release281.json"
+```
+
 ## Ongoing trains
 
 [T-11](../theories/failed/overlap.md) needs the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file), all 27 [S04](../SOURCES.md#s04-may-recordings) sheets and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV from [Other recordings](#other-recordings) under the same external `D`. The script checks the launch hashes. With Python 3.11+ run from the root
@@ -3219,6 +3253,32 @@ backward search and exact fractions reproduced every selection, role
 and probability within .000000051. A whole-signal direct-form filter,
 separate window selection and rank statistic matched all three results.
 
+## Entry timing
+
+[T02-10](../theories/failed/entry-density.md) tests early versus later marked returns. The [plan](entry-plan.md) records the stages. For the main result, use the [S01 download above](#start-with-one-file) and Python 3.12. We tested on 3.12.14.
+
+```sh
+python3 -m venv "$D/entry-env"
+P="$D/entry-env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3 xlrd==2.0.2
+"$P" -I experiments/entry.py "$D" --details
+```
+
+Expect 95 scored entries, 9/20 early after dense openings and 32/75 after sparse ones. Mean date Brier loss is **0.24900034** from history and **0.26950607** with density. Smaller is better. The rotation tail is 2/24. Removing the busiest day and refitting gives 0.24724012 and 0.25858596.
+
+Each optional switch adds one check. For a full replay prepare all three.
+
+- `--transfer` uses the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV downloaded below. The one 2016 forecast lacks a marked return in range.
+- `--sensors` uses the [Jacobs et al. S06 version 2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2). In `$D/S06` place the seven files with suffix `prh10.mat` and stems `sw14_106a`, `sw14_114b`, `sw14_119a`, `sw15_061b`, `sw15_078a`, `sw15_085a`, `sw15_090a`. With `--transfer` also include `sw16_103a`. All 95 development histories have movement data. Loss rises from 0.26566379 to 0.29025078.
+- `--may` uses the [27 original S04 worksheets](#other-recordings) in `$D/S04`. Expect 28 returns, loss 0.18112011 and 0.17294205, rotation tail 8/8. The replay compares onsets within a sheet, never across sheets.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/01abf1bbd6724ede58e8ae8c6710c88385349aa2/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+"$P" -I experiments/entry.py "$D" --details --transfer --sensors --may
+```
+
+The [shared checksums](inputs.sha256) cover the launch and transfer files. The replay verifies the local file `retagged.csv` against the `retag.csv` digest and checks `S06/sw16_103aprh10.mat` when transfer and sensors are both enabled. The S19A CSV and the extra S06 tag cover the same sw103a deployment used in [#37](#entry-and-movement). No manual relabelling is needed. The first six counts per tag are marks across views, selected marks, recording segments, clicks, disputed wearer marks and wearer starts. The May count starts after unlabelled and disputed sheets are removed. `--details` prints source rows (header = 1) for the previous wearer call, incoming cue and return, plus both probabilities. H and A mark errors at 0.5 for history and the added cue, respectively. F flags at most 200 ms of lead, C a competing start by forecast, E a possible echo, I an intervening start through return and X a competing click within 2 ms. See [the report](../theories/failed/entry-density.md) for all exclusions and the interpretation of the checks.
+
 ## Pulse repeat
 
 [T-192](../theories/failed/pulse-repeat.md) tests a warning on two
@@ -4116,6 +4176,51 @@ rows and all forecast triples agreed. Across the parent and sensitivity
 runs the largest discrepancy in printed predictions or squared errors
 was below 10⁻¹². The separate calculation also found 266/999 rotations
 as favorable. The commands above replay the published implementation.
+
+## Next buzz opening
+
+[T-280 result and counterexamples](../theories/failed/buzz-opening.md) ·
+[Plan](buzz-opening-plan.md) · [Additional checks](buzz-opening-checks.md).
+Run from the checkout with Python 3.11+ and NumPy. Tested with Python
+3.13.13 and NumPy 2.4.6. Use a fresh directory outside the clone for
+[Isojunno and Miller's Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+and the printed case table. Both programs verify the ZIP checksum and
+read only the two CSV members. The [T-119 clock correction](../theories/failed/buzz-peaks.md)
+is built in. No manual labels, R objects or other downloads are needed.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6
+"$P" -I experiments/buzz_opening.py "$D/buzz.zip"
+"$P" -I experiments/buzz_opening.py "$D/buzz.zip" --test --details > "$D/cases.txt"
+"$P" -I experiments/buzz_opening_check.py "$D/buzz.zip" "$D/cases.txt"
+```
+
+Expect 291 training targets. In `cases.txt`, rows `182/0` and `186/0`
+give 78 and 133 targets, context → cue error 253.64766135 → 237.52028850
+and 84.89635408 → 84.34270458 Hz². Row `both/0` averages dates equally.
+Expect 593/999 rotations at least as good. Omit `--details` for the
+summary alone. Each `case` lists the previous B buzz P, the selected A,
+the next B, corresponding bin rows (header is row one), lead and wait
+in seconds, target and predictions in Hz, and both squared errors.
+Each `skip` gives the first failed condition for a P. The checker
+rebuilds 502 triples and the three date summaries independently.
+Its final sensitivity check excludes any bin ending after its mark.
+
+## Quarter-step forecast
+
+For [T02, PR #8](../theories/failed/quarter-step.md) use the [S01 download above](#start-with-one-file), Python 3.11+ and the standard library. The [plan and follow-ups](quarter-step-plan.md) distinguish the original forecast from the hindsight bound.
+
+```sh
+python3 -I experiments/quarter_step.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 966 wearer starts, 284 candidate triples and **282 scored** after two disputed cases. Equal-date mean absolute errors in ms are **24.5725** repeating the wearer, **28.5775** with local tempo and **34.4724** after adjusting toward the incoming voice. The primary row shows pooled errors, then pooled and equal-date gains. Positive gain favors the incoming cue.
+
+Omit `--cases` for summaries. Otherwise the final table lists S01 row numbers (header = 1) for the prior wearer, incoming and next wearer calls. For all 178 misses select disputed = 0 and gain_ms < 0. This reproduces the annotation analysis without manual edits. It cannot verify the original acoustic assignments.
 
 ## Contributions
 
@@ -5499,6 +5604,17 @@ Expect 65 explicit nonfocal labels with the same recording ID and
 supported rows require a zero flag. Screened rows also exclude
 possible other-tag wearer matches. Mixed summaries retain dates
 with both speeds. The model stays fixed throughout.
+
+## Heard coda
+
+[The heard-coda test](../theories/current/heard-coda.md) uses the Dominica dialogue file from [Start with one file](#start-with-one-file). It needs no third-party package and runs in about a second. The [plan](heard-coda-plan.md) was committed before scoring. [heard-coda-targets.csv](heard-coda-targets.csv) lists the source rows of the previous, heard, target, unheard and next coda for all 169 scored wearer codas.
+
+```sh
+python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv" --challenge --details
+```
+
+Expect **131 eligible wearer codas** on the seven development dates. The mirror contrast is **Δ = +0.01402**, with a date sign-flip share of **6/128** and a rotation tail of 0.001 for the gain of +0.01494. The frozen rule prints `H1 supported`. The same-click-count subset gives G −0.00019, Δ −0.00003. The six reused dates give 38 codas, with Δ +0.01180 and 3/64. `--challenge` shows Δ = +0.00256 and 58/128 without the largest single contribution. The same option prints the coda-type counts and the absolute-error version. These checks were written after the frozen result was seen. They explain why the page calls the result inconclusive. The run then prints the review correction: wearer codas also credited to another tag's wearer that day (37 on sw119a, 8 on sw090a, 11 on sw091b) remove 2 development and 2 reused windows. The screened values are 129 codas, **Δ = +0.01472**, 6/128 and rotation 0.001; without row 3419 Δ = +0.00269 and 58/128. The reused check gives 36 codas, Δ +0.01371 and 3/64. The `disputed_wearer` column of the target table marks the four dropped windows. Reused dates follow the S19A Date field.
 
 ## Buzzes during vertical travel
 
