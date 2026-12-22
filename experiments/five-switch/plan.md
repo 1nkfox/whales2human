@@ -35,3 +35,13 @@ If support fails show counts only, no generalization or fitted model.
 Check outcomes independently with decimal clocks. Label assignment,
 recipient availability, longer exposure, caller and shared context
 can mimic dialogue functions.
+
+## After initial counts
+
+Only one qualifying switch, four pooled other starts after wearer
+5R2 all on FORK. Wearer spans separated at 420.3 vs 428.9 ms. Freeze
+425 ms as a descriptive cut for historical #1275 calls, including
+within shared caller-days. Compare duration and last-gap sign there.
+Check tree labels on both sides of the rare switch, preceding and
+following context and sub-10 ms gaps. Check whether the same REC
+ever contains both wearer labels. No translation or new finding.
