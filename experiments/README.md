@@ -37502,3 +37502,17 @@ P="$D/env/bin/python"; E=experiments/leaving-or-hearing
 
 Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` and `deaf.py` were written after the score.
 
+
+## Buzz spacing and motion
+
+[T-1582 result](../theories/failed/buzz-spacing-motion.md) · [plan](buzz-spacing-motion-plan.md).
+Use Python 3.12 and an external working directory D. No manual scoring.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+uv run --no-project --python 3.12 --with rdata==0.11.2 --with numpy==2.2.6 --with pandas==2.2.3 python -I experiments/buzz_spacing_motion.py "$D/Supplementary_data.Rdata"
+```
+
+Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
+The second implementation selects by timestamps and enumerates six patterns
+instead of indexing by clock offset and testing the gap.
