@@ -77,6 +77,8 @@ Everything here was [chosen after the score](../../experiments/companion-stop/ch
   The version with forecasts finds a planted reaction in 39% of trials if one listener in ten follows, 70% for two in ten and 90% for three.
   **So a strong habit of following is unlikely, a weak one stays possible.**
   Our first version wrongly left out three cases and gave 1.0 and 0.7 minutes (p = .12 and .23).
+  "All dives" here means only those that pass the exclusions for cases, such as doubtful clicks and air-gun hours. With every complete dive still going, the
+  [maintainer's recount](https://github.com/DenisSergeevitch/whales2human/pull/1229#pullrequestreview-6457760304) gives 0.8 minutes (p = .17), and 4.7 (p = .005) for the lead below.
 - **No rush to stop.** Three of 36 listeners ended within about two minutes of the companion. Their other dives predict 4.6.
   The plan's side count looks better, 12% against 3% with moved clocks (p = .02), because real stops come later in the dive.
 - **Another moment gives as much.** When the companion *begins* a dive, the listener goes on 1.5 minutes longer than with moved clocks.

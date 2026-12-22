@@ -11230,7 +11230,7 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 python -B)
 `--plan` prints the counts and the planted waits, never scores the right clock and takes about five minutes. The others take about a minute each.
 Expect 165 stays, a share of 0.35 against 0.52 by chance, p = .009 and .018, and −1.2 minutes (−2.0 to −0.3). Stays read from depth give 54 stays, 0.35 and
 p = .054 and .172. [recount.py](companion-wait/recount.py) was written from the plan alone and gives 0.3476, p = .0089 and .0176.
-[after_score.py](companion-wait/after_score.py) was written after the score. It draws again, so its p for the same score is .010 and .017.
+[after_score.py](companion-wait/after_score.py) was written after the score. It draws again, so its p for the same score differs in the third digit.
 Its `--stays` lists single stays from an unlicensed table: keep that output local.
 
 ## Sonar onset

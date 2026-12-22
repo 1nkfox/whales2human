@@ -4,11 +4,12 @@
 would wait. On ten dates such stays were 1.2 minutes *shorter* than stays begun beside a silent companion (95% range 0.3 to 2.0).
 A usual one lasts about nine minutes. Both comparisons fixed in advance agree (p = .009 and .018), so the bet is lost.
 
-**It need not be the clicks.** Most long rests began within five minutes of a companion's coming up. A companion that still clicks is half a kilometre
-down and cannot share such a rest. Among stays begun equally far in time from a companion's, 5 to 15 minutes, only 0.3 minutes are left, and that is well within chance.
-
 **"Shorter" is a lead, not a finding.** It fails our own rule without 2015-03-19, without stays over 18 minutes, and once depth records
 fill the holes in the click lists.
+
+**It need not be the clicks, and these dates cannot tell.** A companion that still clicks hunts on for another 14 minutes (median). A silent one is mostly up
+already or comes up within minutes of the whale. So the timing changes along with the sound. Where the timing was alike the difference is gone (+0.2 minutes),
+but only 28 pairs of stays allow that comparison, and it does not rule out 1.2 minutes.
 
 @gulldan with Claude · [#1326](https://github.com/DenisSergeevitch/whales2human/pull/1326)
 · [plan and definitions](../../experiments/companion-wait/plan.md)
@@ -46,112 +47,95 @@ exactly one half, so chance is measured twice: with the whale's own stays turned
 The remaining 46 stays have no clear cue. Twelve whales lie below one half, four above, two on it. By the [plan's rule](../../experiments/companion-wait/plan.md#decision) this reads
 "the prediction failed and the opposite is a lead". A second program, written from the plan alone, gives the same counts, share and p.
 
-**Hardly anybody waited.** A clicking companion goes on for another 16 minutes (median), so a whale that waits for silence stays up about twice as long as usual.
-Of the 56 stays beside clicking companions, two lasted over 15 minutes.
+**No sign of waiting.** Of the 56 stays begun beside clicking companions, 23 lasted until one of these stopped clicking (41%) and 11 until one came up (20%).
+Chance gives 41% and 21%. We looked at this after the score.
 
-## Clicks, or two whales in step?
+## Clicks, or the companion's timing?
 
-We split the stays after the score. *In step* means within five minutes of a companion.
+Chosen after the score. We tried dozens of splits, so a low p here proves little. *In step* means that a companion came up within five minutes of the whale, before or after it.
 
-| When the whale came up, its companions were | Stays | Against its own middle stay | Over 15 min |
-| --- | ---: | ---: | ---: |
-| all clicking | 56 | −0.4 min | 2 |
-| all silent, neither up nor down in step | 19 | −0.3 min | 0 |
-| all silent, went down in step | 4 | +0.1 min | 0 |
-| all silent, came up in step | 8 | +1.6 min | 3 |
-| all silent, both | 22 | +0.7 min | 3 |
+| Its companions were | Stays | Nearest coming up of one | Against its own middle stay | Over 15 min |
+| --- | ---: | ---: | ---: | ---: |
+| all clicking | 56 | 15 min away | −0.4 min | 2 |
+| all silent, none in step | 23 | 7 min away | −0.3 min | 0 |
+| all silent, one in step | 30 | 2 min away | +0.8 min | 6 |
 
-**Out of step, a silent companion goes with the same stay as a clicking one.** The difference in the score comes from pairs in step.
+The click lists miss some hunts and rests, so we filled in those of ten tags from their depth records. That adds ten stays, three of them over an hour.
+Minutes by which stays are longer (+) or shorter (−), their 95% range and both p:
 
-The click lists miss some hunts and rests. Ten tags have a depth record, so we filled their lists in. That adds ten stays, three of them over an hour, and settles some
-unclear companions. Minutes a stay is longer (+) or shorter (−), their 95% range and both p:
-
-| When | Click lists, as scored | Lists filled in with depth | Depth for both whales, 64 stays |
+| Compared | Click lists, as scored | Lists filled in with depth | Depth for both whales, 58 stays |
 | --- | --- | --- | --- |
-| more companions click (the plan) | **−1.2** (−2.0 to −0.3), .009 / .018 | **−0.8** (−1.5 to +0.3), .035 / .184 | **+0.3** (−1.5 to +1.4), .76 / .31 |
-| the same, stays begun 5 min or more from a companion's | **−0.6** (−1.3 to +0.3), .098 / .39 | **−0.4** (−0.9 to +0.4), .12 / .42 | **+0.2** (−2.5 to +2.7), .78 / .32 |
-| the same, 5 to 15 min from it | **−0.3** (−1.8 to +0.8), .81 / .89 | **−0.3** (−0.8 to +0.7), .84 / .99 | **+0.8** (+0.1 to +6.0), .018 / .001 |
-| it came up within 5 min of a companion | **+1.3** (+0.6 to +2.5), .002 / < .001 | **+0.9** (−0.2 to +1.7), .12 / .10 | **−0.3** (−1.4 to +2.0), .90 / .98 |
+| more companions clicking (the plan) | **−1.2** (−2.0 to −0.3), .009 / .018 | **−0.8** (−1.5 to +0.3), .038 / .187 | **+0.3** (−1.5 to +1.6), .76 / .31 |
+| the same, no stay in step | **−0.6** (−1.3 to +0.4), .085 / .58 | **−0.4** (−0.9 to +0.5), .12 / .66 | **+0.2** (−2.5 to +2.7), .83 / .26 |
+| the same, timing alike | **+0.2** (−2.0 to +1.5), .86 / .79 | **0.0** (−2.0 to +2.7), .95 / .83 | 8 pairs of stays by one whale |
+| one in step, all stays beside silent companions | **+1.0** (+0.4 to +3.5), .016 / .001 | **+0.8** (−0.2 to +3.3), .19 / .10 | 12 pairs by three whales |
 
-- **With the timing alike, little is left for the clicks.** A silent companion usually comes up sooner than a clicking one. The third row takes that away. One cell there points
-  the other way, to longer stays beside a deep companion. It holds a tenth of the weight of the score.
-- **Long rests begin together.** With the lists filled in, 11 of 15 stays over 15 minutes began in step with a companion's, against 50 of all 175. These 11 are seven occasions on five dates,
-  not separate cases. [Galápagos groups](https://doi.org/10.1163/156853991X00328) spent a quarter of their hours gathered at the surface, with few hunting clicks.
-- **That coming up in step makes a stay longer is not shown either.** We tried about 35 such facts on these stays after the score, it fades when
-  the lists are filled in, and it is absent where both whales have a depth record.
-- **Clicks on both lists fit two whales in step.** Fifteen stays begin or end on clicks that two tags list. Thirteen have a clear cue, all of them silent. All 13
-  began in step and 11 ended in step, on shared clicks that open the next hunt. They run 1.7 minutes over the whale's own middle. Without the fifteen
-  the score is .41 against .51 (p = .157 and .191).
-- **One planned check leans towards the clicks.** A companion on its way up is already silent. Stays beside it are longer than beside a clicking one, which wins only .33 of pairs (.53, p = .035 and .032),
-  and no different from stays beside one that is up, .52 (.56). But it is about to come up in step, so this does not tell hearing from company.
-- **Others see the same pairs in step.** On most of these dates companions [hunt in the same minutes](https://github.com/DenisSergeevitch/whales2human/pull/1351),
-  [start together after a rest](https://github.com/DenisSergeevitch/whales2human/pull/1357) and [dive together by pressure](https://github.com/DenisSergeevitch/whales2human/pull/1363).
-  All three were open when we wrote this.
-- **We had the rival with the wrong sign.** The plan thought of whales that *leave* together, which would lengthen stays beside a clicking companion. What shows is *resting* together.
-
-The split uses what the companion did later. It describes these stays and forecasts nothing.
+- **With the timing alike nothing is left, but little can be compared.** *Alike* means that for both stays the nearest coming up of a companion was equally far away and on the same side, within five minutes.
+  Only 28 of 164 pairs pass, by eight whales. Our first version of this row took all stays 5 to 15 minutes from a companion's and gave −0.3 minutes (−1.8 to +0.8), or +0.8 on seven pairs with depth for both whales.
+  It was unfair: the clicking companion came up *after* the whale in 23 of 27 such stays, the silent one in 3 of 23.
+- **Company may make a stay longer. That is not shown either.** The last row fails once the lists are filled in. With a limit of three minutes it is the other way round (p = .17 and .02, against .05 and .03), with ten nothing is left.
+  Of the 15 longest stays, over 15 minutes, 11 began in step, but these are seven occasions, against 4.7 by chance (p = .31).
+- **Clicks on both lists fit two whales in step.** Fifteen stays begin or end on clicks that two tags list. The 13 with a clear cue all have a silent companion and all began in step. Eleven also ended in step,
+  on shared clicks that open the next hunt. The 13 run 1.7 minutes over the whale's own middle.
+- **One planned check speaks for the clicks.** A climbing companion is silent already but not up yet. Stays beside it were longer than beside a clicking one, which wins only .33 of pairs (.53 by chance, p = .035 and .032).
+  They were no longer than beside one up for a while, .52 (.56). If company made stays long, the climbing one should win here, because it is about to arrive. Both checks show only large differences.
+- **Others find pairs in step on these dates.** By depth, when both were up, a companion left within ten seconds of the whale in 8 of 23 dives ([#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384)).
+  But on 2015-03-19, which weighs most here, two pairs hunt at opposite times ([#1351](https://github.com/DenisSergeevitch/whales2human/pull/1351),
+  [#1363](https://github.com/DenisSergeevitch/whales2human/pull/1363)). All three were open when we wrote this.
 
 ## Every planned check
 
-The same score with one thing changed. *Holds* means p ≤ .05 in both comparisons, as our rule asks.
+The same score with one thing changed. The share is below chance in every row. *No* means that p is above .05 in at least one comparison, not that the difference is gone. All rows reuse the same stays.
 
-| Changed | Share (chance) | p | Shorter beside clicking |
+| Changed | Share (chance) | p | Both p ≤ .05 |
 | --- | ---: | ---: | --- |
-| Stays read from depth, ten tags, 54 stays | .35 (.54) | .054 / .172 | fails |
-| Without stays on clicks two lists share | .41 (.51) | .157 / .191 | fails |
-| Only stays up to 18.2 min | .38 (.51) | .070 / .097 | fails |
-| Silences of an hour or more counted as the longest stays | .41 (.51) | .110 / .166 | fails |
-| Without 2015-03-19 | .37 (.53) | .039 / .079 | fails |
-| Only after hunts of like length | .36 (.51) | .043 / .053 | fails, just |
-| Minutes of silence instead of minutes at the surface | .41 (.51) | .135 / .193 | fails |
-| Azores alone | .38 (.51) | .230 / .212 | fails |
-| Dominica alone | .30 (.52) | .011 / .021 | holds |
-| Clocks measured from shared sounds | .29 (.51) | .008 / .010 | holds |
-| Without any other one date | .33 to .36 | .044 or less | holds |
-| With 2003-09-10, a week of sonar trials | .36 (.53) | .009 / .019 | holds |
-| Minutes above the middle of the whale's earlier stays | .26 (.53) | < .001 / < .001 | holds |
-| Companions read 4 min later | .28 (.50) | .001 / < .001 | holds |
-| Companions read 7 min later | .29 (.46) | .020 / .003 | holds |
-| Any companion clicking against none | .34 (.53) | .010 / .029 | holds |
-| Silence judged without the companion's next click | .36 (.53) | .006 / .017 | holds |
-| Companions read over 1 min | .31 (.52) | .001 / .001 | holds |
-| Companions read over 3 min | .36 (.53) | .015 / .046 | holds |
-| Hunts split by 7 min of silence | .35 (.52) | .009 / .016 | holds |
-| Climb and descent at 1.2 m/s | .29 (.53) | .001 / .001 | holds |
-| Climb and descent at 1.6 m/s | .34 (.51) | .008 / .013 | holds |
-| 2010 clocks moved by −5 min | .31 (.51) | .002 / .002 | holds |
-| 2010 clocks moved by +5 min | .36 (.52) | .015 / .029 | holds |
+| Stays read from depth, ten tags, 54 stays | .35 (.54) | .054 / .172 | no |
+| Without stays on clicks two lists share | .41 (.51) | .157 / .191 | no |
+| Only stays up to 18.2 min, a [published limit](https://doi.org/10.3389/fmars.2022.914397) for a rest between hunts | .38 (.51) | .070 / .097 | no |
+| Silences of an hour or more counted as the longest stays | .41 (.51) | .110 / .166 | no |
+| Without 2015-03-19 | .37 (.53) | .039 / .079 | no |
+| Only after hunts of like length | .36 (.51) | .043 / .053 | no, just |
+| Minutes of silence instead of minutes at the surface | .41 (.51) | .135 / .193 | no |
+| Azores alone | .38 (.51) | .230 / .212 | no |
+| Dominica alone | .30 (.52) | .011 / .021 | yes |
+| Clocks measured from shared sounds | .29 (.51) | .008 / .010 | yes |
+| Without any other one date | .33 to .36 | .044 or less | yes |
+| With 2003-09-10, a week of sonar trials. @tutaf calls [his clock](sonar-on.md#the-new-clock-for-10-september-2003) likely, not certain | .36 (.53) | .009 / .019 | yes |
+| Minutes above the middle of the whale's earlier stays | .26 (.53) | < .001 / < .001 | yes |
+| Companions read 4 / 7 min later | .28 (.50) / .29 (.46) | .001, < .001 / .020, .003 | yes |
+| Any companion clicking against none | .34 (.53) | .010 / .029 | yes |
+| Silence judged without the companion's next click | .36 (.53) | .006 / .017 | yes |
+| Companions read over 1 / 3 min | .31 (.52) / .36 (.53) | .001, .001 / .015, .046 | yes |
+| Hunts split by 7 min of silence | .35 (.52) | .009 / .016 | yes |
+| Climb and descent at 1.2 / 1.6 m/s | .29 (.53) / .34 (.51) | .001, .001 / .008, .013 | yes |
+| 2010 clocks moved by −5 / +5 min | .31 (.51) / .36 (.52) | .002, .002 / .015, .029 | yes |
 
-- **None of them says "longer".** Nor does reading the companions later, when the whale has had time to listen.
 - **What came before.** The *hunt* before a stay was longer in .61 of pairs when more companions clicked (.50 by chance, p = .090 and .102). The *stay* before shows nothing, .51 (.47).
 - **sw15_078d and its clock.** [T-1229](../../experiments/companion-stop/plan.md#exact-definitions) never paired this tag with a or b, because the record of c, which links them, skips 9 to 17 seconds.
-  Here all four share one clock. The cue looks at two minutes of clicks, so seconds hardly matter: moving d by 20 seconds
-  either way changes one cue or none, and p stays at .017 or less.
-- **Our estimate leans towards "shorter".** Against depth it makes the stays beside clicking companions 0.7 minutes too short and those beside silent ones right.
-  Read from depth, the share is still .35.
+  Here all four share one clock. The cue looks at two minutes of clicks, so seconds hardly matter: with d and the later record of c moved by 20 seconds either way no cue changes.
+- **Our estimate leans towards "shorter".** Against depth it makes the stays beside clicking companions 0.7 minutes too short and those beside silent ones right. That is more than half of what we found.
+  With the stays read from depth ten tags give −1.5 minutes (−3.7 to +0.3), with the companions read from depth too nothing is left (last column above).
 
 ## Single stays that do not fit
 
-- **One whale did what we had bet on.** On 2015-04-01 it came up while its companion clicked and stayed 19 minutes. The other came up nine minutes after it and the two left within a minute of each other.
-- **Another stayed 31 minutes** on 2010-08-16 after coming up beside a clicking companion. The other came up seven minutes after it and was gone a quarter of an hour before it left.
-- **The longest scored stay, 54 minutes on 2021-08-03, looks like taking turns.** The two whales climbed side by side: of the last 20 clicks before the stay 19 are on both lists, and the whales' own depths at them agree to half a metre.
-  One went down again after eight minutes and hunted for 37. The other stayed up all that time and began to click ten minutes after the hunter had stopped. Our cue is read when a whale comes up, so it calls this stay silent.
-  No depth record covers it. Without it the score is .36 against .52 (p = .015 and .032).
+- **One whale did what we had bet on.** On 2015-04-01 it stayed 19 minutes beside a clicking companion. The other came up nine minutes after it and the two left within a minute of each other.
+- **Another stayed 31 minutes** on 2010-08-16. Its clicking companion came up seven minutes after it and was gone a quarter of an hour before it.
+- **The longest scored stay, 54 minutes on 2021-08-03, looks like taking turns.** The two whales climbed side by side: 19 of the last 20 clicks before the stay are on both lists, and the whales' own depths at them agree to half a metre.
+  One went down again after eight minutes and hunted for 36. The other stayed up and began to click ten minutes after that hunt. Our cue is read when a whale comes up, so it calls this stay silent.
+  Without it the score is .36 against .52 (p = .015 and .032).
 
 ## What this does not say
 
-- **Not that nobody ever waits.** Six silences of more than an hour began beside clicking companions, two beside silent ones. The plan left them out, because such a gap can hide a hunt. None of the six has a depth record.
-- Not that the clicks do nothing. With the timing alike, anything from 1.8 minutes shorter to 0.8 longer remains possible.
-- Nothing about calves. Whitehead's idea needs one nearby, and the table does not say.
-- Nothing about whether the listener heard the clicks, or how far apart the whales were.
-- Nothing about untagged companions. Two to four whales carry a tag, and a group is usually larger.
-- Thirteen of the 23 tags have no depth record, so what their lists miss stays missing.
+- **Not that nobody ever waits.** Six more whales fell silent for over an hour beside a clicking companion, two beside a silent one. The plan left such gaps out, because they can hide a hunt. None of the six has a depth record. Where there is one, 9 of 11 such gaps hid no dive.
+- Not that the clicks do nothing. Nothing here tells them from the companion's timing.
+- Nothing about food. On a good patch whales may hunt longer and rest less. Then a companion still clicks and the stay is short, though nobody listens. The longer hunts before such stays would fit that.
+- Nothing about calves, which Whitehead's idea needs, about untagged companions, or about what the listener heard and from how far.
+- Twelve of the 23 tags have no depth record. That of sw15_061c we overlooked in the plan. With it the stays read from depth give .35 again (59 stays, p = .053 and .166).
 
 ## What would settle it
 
-New dates with a depth record on both whales. Compare only stays begun equally far in time from the companion's. On these ten dates that leaves a range of 2.6 minutes,
-and four times as many would halve it. **Any sound tested against time at the surface needs this step first,** or the shared rests will answer in its place.
-These ten dates are used up for this question.
+New dates with a depth record on both whales. Compare only stays for which the companion comes up equally long after the whale, still clicking in one and already silent in the other.
+**Any sound tested against time at the surface needs this step,** or the companion's timing may answer in its place. These ten dates hold too few such pairs and are used up for this question.
 
 Data: [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), Marques and the tag teams, no licence stated, read for local analysis, no rows included.
 [S06](../../SOURCES.md#s06-depth-and-posture), Jacobs and colleagues, CC BY 4.0, depth only. Clocks as in [T-1229](../current/companion-stop.md).
