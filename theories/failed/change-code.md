@@ -21,7 +21,7 @@ Fit only S01, 6,516 changes in 4,292 calls on 80 dates. Require at least five ma
 | S02 | 38,146 / 16,115 / 233 | 1.84979 | 1.56354 | 1.55650 | 1.56248 | 24,716 / 666 / 12,764 |
 | S03 | 847 / 379 / 23 | 1.86921 | 1.60308 | 1.60269 | 1.61075 | 435 / 50 / 362 |
 
-Support exceeded 200 calls over ten dates per archive. Two changes beat pace and parity on both test panels. The Pacific saving stayed positive across 21 year omissions (.00224 to .01623 bits) and without 9 April 2000 (.00744, 1,630 rows removed). It missed the required .01. Central 95% paired date limits over 10,000 draws, seed 715, were −.01640 to .02792 in S02 and −.05249 to .05393 in S03. Omitting the largest S03 date (27 rows) reversed the small saving to −.00679.
+Support exceeded 200 calls over ten dates per archive. Two changes beat pace and parity on both test panels. The Pacific saving stayed positive across 21 year omissions (.00224 to .01623 bits) and without 9 April 2000 (.00744, 1,630 rows removed). It missed the required .01. Central 95% paired date limits over 10,000 draws, seed 715, were −.01640 to .02792 in S02 and −.05249 to .05393 in S03. Omitting 15 February 2023, the largest S03 date (27 rows), leaves a saving of +.00067 bits (1.62304801 minus 1.62237749). The earlier −.00679 used the parity column in place of the two-change column.
 
 ## What the average hides
 
