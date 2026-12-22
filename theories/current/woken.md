@@ -24,7 +24,15 @@ The plan called for p < .05 and two thirds of the dates. Neither was reached. To
 
 A second program with plain ratios and dates as units gives × 1.27 on 10 dates, 6 above one, p = .39. It scores 28 starts and not 34. It takes a quiet moment every 5 s and not every second, needs only 5 of them, and asks for each window by itself to be under water.
 
-**Sensitivity.** A rise of 10% written into every quiet moment is found in 83% of tries, one of 20% in 99%. These average +14.3 and +21.0 points. **So a rise of 10% is not excluded:** it lies inside our interval. One of 20% lies outside it. A strong rise after some calls and none after others would look like what we see.
+**Sensitivity, corrected.** We write a rise into quiet moments that meet every condition of a real start, 29 places in all.
+
+| Rise of effort after every call | Average rank | Found |
+| --- | ---: | ---: |
+| 10% | +2 | 8% of tries |
+| 20% | +7 | 20% |
+| 40% | +13 | 74% |
+
+**So this test could only have seen a large rise.** Our interval reaches +15.9 and holds even one of 40%. The first version said that 10% was found in 83 to 90% of tries and that 20% lay outside the interval. That was wrong. It compared a planted moment with a set that held the moment itself and the seconds next to it, which are nearly the same, so a small rise jumped over all of them. @yesetsissenov [found this](https://github.com/DenisSergeevitch/whales2human/pull/1493).
 
 ## A lead: movement before the whale's own call
 
@@ -47,7 +55,7 @@ We froze [a second plan](../../experiments/before-speaking/plan.md) in [2b768f3]
 | Tilt of the body | +2.5 (−4.9 to +10.0), p = .50 | 7 of 13 | × 1.38, p = .19 |
 | Slow push | +4.9 (−2.5 to +12.4), p = .20 | 8 of 13 | × 1.86, p = .038 |
 
-**The climb is not seen in slow movement.** The limit was p < .025 and two thirds of the dates. The second program leans the same way for the slow push but misses that limit too. Before 586 calls of other whales there is nothing either (p = .49 and .23). Fast shaking by clicks or short jerks stay the simplest reading of the table above. The test finds a roll of 20 degrees before every call in 60% of tries and one of 40 degrees in all, by tilt. Slow push does not see rolls at all. So small slow movements are not excluded.
+**The climb is not seen in slow movement.** The limit was p < .025 and two thirds of the dates. The second program leans the same way for the slow push but misses that limit too. Before 586 calls of other whales there is nothing either (p = .49 and .23). Fast shaking by clicks or short jerks stay the simplest reading of the table above. The test finds a roll of 20 degrees before every call in 74% of tries and one of 40 degrees in all, by tilt (48 places, planted anew after the correction above, 60% before). Slow push does not see rolls at all. So small slow movements are not excluded.
 
 ## What to test next
 
@@ -56,4 +64,4 @@ We froze [a second plan](../../experiments/before-speaking/plan.md) in [2b768f3]
 
 ## Limits
 
-These dates have served many tests. sw061b holds 10 of the 34 starts. Two calls, on sw090a/b and sw091a/b, are each counted from two tags. Silence of the listener is known only from the table. Which whale called, and how far away, is unknown.
+These dates have served many tests. sw061b holds 10 of the 34 starts. Three calls are counted from two tags, two on sw090a/b and one on sw091a/b. Silences are those of the table. @yesetsissenov counts only 10 of 34 starts whose 10 s before lie wholly inside an annotated stretch. For 8 starts a second tag was active nearby, and one of those silences holds a call listed there. Which whale called, and how far away, is unknown.

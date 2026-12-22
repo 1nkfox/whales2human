@@ -105,11 +105,13 @@ def test(rows, rng, k=10000):
 def main():
     tags, rng = read(*sys.argv[1:3]), np.random.default_rng(1)
     if "--planted" in sys.argv:
-        places = [(t, t.around(a)) for t in tags.values() for a in t.calls(1)]
+        # a planted moment meets the conditions of a real call: 15 quiet moments, none within 40 s of it
+        places = [(t, [x for x in t.around(a) if len(t.around(x)) >= 15]) for t in tags.values() for a in t.calls(1)]
+        places = [(t, q) for t, q in places if q]
         for size in (0, 5, 10, 20, 40):
             hits, seen = np.zeros(2), []
             for _ in range(200):
-                new = [(t.rolled(x, size), t.c[:, q]) for t, q in places for x in [rng.choice(q)]]
+                new = [(t.rolled(x, size), t.c[:, t.around(x)]) for t, q in places for x in [rng.choice(q)]]
                 r = [test([(v[i], o[i]) for v, o in new], rng, 800) for i in range(2)]
                 hits += [p < .025 and s > 0 for s, _, p, _ in r]
                 seen.append([s for s, *_ in r])

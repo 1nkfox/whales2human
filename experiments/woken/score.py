@@ -90,16 +90,23 @@ def test(rows, rng, k=10000):
 def main():
     tags, rng = read(*sys.argv[1:3]), np.random.default_rng(1)
     if "--planted" in sys.argv:
-        places = [(t, t.around(a)) for t in tags.values() for a, _ in t.starts(False)]
+        # a planted moment meets the conditions of a real start: 15 quiet moments, none within 40 s of it
+        places = []
+        for t in tags.values():
+            for a, _ in t.starts(False):
+                own = [x for x in t.around(a) if len(t.around(x)) >= 15]
+                if own:
+                    places.append((t, own))
         for size in (1, 1.1, 1.2, 1.4):
             hits, seen = 0, []
             for _ in range(300):
                 rows = []
                 for t, q in places:
                     x = rng.choice(q)
+                    others = t.around(x)
                     e = np.nan_to_num(t.effort).copy()
                     e[x + 1:x + 34] *= size
-                    rows.append((t.change(x, x, np.r_[0, np.cumsum(e)]), t.change(q, q)))
+                    rows.append((t.change(x, x, np.r_[0, np.cumsum(e)]), t.change(others, others)))
                 r, _, p, _ = test(rows, rng, 1000)
                 hits += p < .05 and r > 0
                 seen.append(r)
