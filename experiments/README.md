@@ -627,6 +627,7 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1605 · Wear in common calls](worn-words/README.md)
 
 [T-1805 · Order of calls beyond repeats, without direction](call-entropy/README.md)
+[T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -41674,6 +41675,10 @@ review, about 30 seconds in all.
 Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/failed/overlap-turn.md`](../theories/failed/overlap-turn.md) and [`experiments/overlap-suite/SUMMARY.md`](overlap-suite/SUMMARY.md) (pure Python 3.12 standard library, no third-party packages). Place the verified external inputs outside the checkout (`retagged/dswp-2014-2016-retagged-maor-2025.csv`, `S01/sperm-whale-dialogues.csv`, and the 21 `S06` v2 `.mat` files under `S06/` matching [`overlap-turn.sha256`](overlap-turn.sha256)).
 
 ```sh
+
+## T-1706 · Shortening shared trains
+
+[Plan](train-braking-plan.md) · [Forecast](train_braking.py) · [Independent check](train_braking_check.py) · [Result and commands](../theories/failed/train-braking.md). Norway 241a/b, 18 forecasts. Prior travel beats the braking adjustment.
 
 ## Days between dates
 
