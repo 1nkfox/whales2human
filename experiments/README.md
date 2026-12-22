@@ -10840,3 +10840,29 @@ Both generations measure strokes per minute. Use only known buzz
 start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
+## Search time and pitch
+
+[T-549](../theories/current/search-pitch.md) uses [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and the T-216 reader in this checkout. From the repository root with
+Python 3.12, keep the input and per-case output outside the checkout.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0
+f=Manuscript_mtab_etab.Rd
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$f" -o "$D/$f"
+"$P" -IB experiments/search_pitch.py "$D/$f" --cases > "$D/pitch.txt"
+"$P" -IB experiments/search_pitch_check.py "$D/$f" "$D/pitch.txt"
+```
+
+Both scripts verify the archive digest. The fallback warnings about
+POSIXct and POSIXt leave numeric seconds. The reader checks spacing.
+Expect 369 + 141 + 181 rows, H .066294, C .071015, F .070968, 604
+rotations at least as good, hindsight minimum .070241. The CSV section
+of pitch.txt gives original R row names ar and br and every forecast.
+A negative gain is a larger squared miss after the adjustment.
+The check reconstructs eligibility, refits and tests the scores without
+importing the main scorer. No manual matching.
+
