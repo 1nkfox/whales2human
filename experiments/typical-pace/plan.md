@@ -96,3 +96,11 @@ to the gates. On the same S01 data only, before checking further:
   of swap coverage and sensitivity, without an inferential p-value.
 
 These are exploratory checks with no claim of independent confirmation.
+
+In the diagnostic the 120 outward slowdowns gave 90.79% closer
+vs 81.36% by date. The 148 accelerations went the other way.
+Before interpreting the asymmetry, apply the same two-history control
+to the already seen later dates and check one-date deletions on S01.
+Keep thresholds unchanged. Record excluded short histories. No new
+test set. For H2 the matched reference gain fell to 1.62 ms and
+reversed across years. Treat personal stability as an open question.
