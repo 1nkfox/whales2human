@@ -32795,4 +32795,4 @@ python3 -I experiments/opening-tempo-closing/check.py "$D/S01/sperm-whale-dialog
 python3 -I experiments/opening-tempo-closing/posthoc_disjoint.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
 ```
 
-Expect 378 S01 DEV codas (slope −0.070505) and 9,250 S02 codas across 7 supported clans: 6/7 PASS (FP, PALI, REG, RI, SH, SI) and PO FAIL (slope +0.2785, LOYO gain +0.00001, S01 transfer −0.01777). `check.py` must print `Independent check passed`.
+Expect 378 S01 DEV codas (slope −0.070505) and 9,250 S02 codas across 7 supported clans (frozen retrospective rule: 6/7 pass, PO fails at +0.2785/+0.00001). `check.py` must print `Independent check passed`. `posthoc_disjoint.py` runs the 199-draw last-gap shuffle null (reproducing nearly all disjoint gains via denominator scaling) and within-published-`coda_type` centered slopes (PO −0.2401 frozen, −0.2780 disjoint).

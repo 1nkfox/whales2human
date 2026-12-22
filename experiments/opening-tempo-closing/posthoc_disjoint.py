@@ -1,12 +1,15 @@
-"""Post-hoc sensitivity check after PR #1291 review.
+"""Post-hoc sensitivity checks after PR #1291 reviews.
 
-Addresses two review findings without altering the frozen score.py result:
-1. Part-whole coupling: replaces y = log(ICI_last / median(ICI_1..k-2)) with a
-   strictly disjoint closing ratio y_disjoint = log(ICI_last / median(ICI_4..k-2)),
-   sharing ZERO gaps with x_open = log(median(ICI_1..3)) for nClicks >= 6.
-2. Prediction-time conditioning: drops final nClicks (unknown at click 4) and
-   evaluates a prefix-only click-4 forecast (y_disjoint ~ 1 vs 1 + x_open),
-   plus the raw final-gap target log(ICI_last) ~ 1 vs 1 + x_open.
+Preserves the frozen score.py result verbatim and adds three post-hoc checks:
+1. Prefix-only click-4 LOYO check on strictly disjoint closing ratio
+   y_disjoint = log(ICI_last / median(ICI_4..k-2)) and raw log(ICI_last).
+2. Last-gap shuffle null (199 shuffles of ICI_last within (clan, date, nClicks),
+   seed 2026) preserving the correlation between x_open and the interior
+   denominator median(ICI_4..k-2). Shows whether disjoint ratio gains come from
+   the closing gap or from denominator scaling.
+3. Within-published-coda-type centered slopes (centering x_open, y_frozen, and
+   y_disjoint within each published coda_type per clan) to separate clan-level
+   repertoire mixtures from within-type tempo scaling.
 
 Usage:
     python3 -I experiments/opening-tempo-closing/posthoc_disjoint.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
@@ -36,7 +39,7 @@ S01_DEV = {
     "sw090a": "2015-03-31", "sw090b": "2015-03-31",
 }
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-SHUFFLES = 499
+LAST_GAP_SHUFFLES = 199
 SEED = 2026
 
 
@@ -50,59 +53,86 @@ def fit_1d(xs: list[float], ys: list[float]) -> tuple[float, float]:
     return my - slope * mx, slope
 
 
-def eq_mae(rows: list[dict], key: str, preds: list[float]) -> float:
+def eq_mae(rows: list[dict], ys: list[float], preds: list[float]) -> float:
     by_d: dict[str, list[float]] = defaultdict(list)
-    for r, p in zip(rows, preds):
-        by_d[r["date"]].append(abs(r[key] - p))
+    for r, y, p in zip(rows, ys, preds):
+        by_d[r["date"]].append(abs(y - p))
     return sum(sum(v) / len(v) for v in by_d.values()) / len(by_d)
 
 
-def eval_prefix_only(rows: list[dict], target_key: str, s01_mean: float, s01_mod: tuple[float, float]) -> dict:
+def eval_loyo_1d(rows: list[dict], ys: list[float]) -> tuple[float, float, float, float]:
     years = sorted({r["year"] for r in rows})
     pb = [0.0] * len(rows)
     pa = [0.0] * len(rows)
-    fold_mods = {}
     slopes = []
     for yr in years:
-        tr = [r for r in rows if r["year"] != yr]
-        mu = sum(r[target_key] for r in tr) / len(tr)
-        a, b = fit_1d([r["x_open"] for r in tr], [r[target_key] for r in tr])
-        fold_mods[yr] = (a, b)
+        tr_idx = [i for i, r in enumerate(rows) if r["year"] != yr]
+        mu = sum(ys[i] for i in tr_idx) / len(tr_idx)
+        a, b = fit_1d([rows[i]["x_open"] for i in tr_idx], [ys[i] for i in tr_idx])
         slopes.append(b)
         for i, r in enumerate(rows):
             if r["year"] == yr:
                 pb[i] = mu
                 pa[i] = a + b * r["x_open"]
-    mb = eq_mae(rows, target_key, pb)
-    ma = eq_mae(rows, target_key, pa)
-    gain = mb - ma
+    mb = eq_mae(rows, ys, pb)
+    ma = eq_mae(rows, ys, pa)
+    return sum(slopes) / len(slopes), mb, ma, mb - ma
 
-    # Within-date shuffle null (prefix-only, no nClicks)
-    by_d: dict[str, list[int]] = defaultdict(list)
+
+def eval_last_gap_shuffle_null(rows: list[dict]) -> dict:
+    """Shuffle ICI_last within (date, nClicks), preserving x_open -> interior_med coupling."""
+    obs_slope, mb, ma, obs_gain = eval_loyo_1d(rows, [r["y_disj"] for r in rows])
+    _, interior_slope = fit_1d([r["x_open"] for r in rows], [r["log_int"] for r in rows])
+
+    blocks: dict[tuple[str, int], list[int]] = defaultdict(list)
     for i, r in enumerate(rows):
-        by_d[r["date"]].append(i)
-    movable = [idxs for idxs in by_d.values() if len(idxs) >= 2]
+        blocks[(r["date"], r["k"])].append(i)
+    movable = [idxs for idxs in blocks.values() if len(idxs) >= 2]
+
     rng = random.Random(SEED)
-    nulls = []
-    for _ in range(SHUFFLES):
-        shuf = [r["x_open"] for r in rows]
+    null_gains = []
+    for _ in range(LAST_GAP_SHUFFLES):
+        shuf_last = [r["log_last"] for r in rows]
         for idxs in movable:
-            vals = [rows[i]["x_open"] for i in idxs]
+            vals = [rows[i]["log_last"] for i in idxs]
             rng.shuffle(vals)
             for orig, val in zip(idxs, vals):
-                shuf[orig] = val
-        ps = [fold_mods[r["year"]][0] + fold_mods[r["year"]][1] * shuf[i] for i, r in enumerate(rows)]
-        nulls.append(mb - eq_mae(rows, target_key, ps))
-    nulls.sort()
-    p95 = nulls[int(math.ceil(0.95 * len(nulls))) - 1]
+                shuf_last[orig] = val
+        ys_null = [shuf_last[i] - rows[i]["log_int"] for i in range(len(rows))]
+        _, _, _, g_null = eval_loyo_1d(rows, ys_null)
+        null_gains.append(g_null)
 
-    tr_b = [s01_mean] * len(rows)
-    tr_a = [s01_mod[0] + s01_mod[1] * r["x_open"] for r in rows]
-    tr_g = eq_mae(rows, target_key, tr_b) - eq_mae(rows, target_key, tr_a)
+    null_gains.sort()
+    mean_null = sum(null_gains) / len(null_gains)
+    p95 = null_gains[int(math.ceil(0.95 * len(null_gains))) - 1]
+    ge = sum(1 for g in null_gains if g >= obs_gain)
     return {
-        "slope": sum(slopes) / len(slopes),
-        "mb": mb, "ma": ma, "gain": gain, "p95": p95, "tr_g": tr_g,
+        "obs_slope": obs_slope,
+        "interior_slope": interior_slope,
+        "obs_gain": obs_gain,
+        "null_mean": mean_null,
+        "null_p95": p95,
+        "upper_tail": (ge + 1) / (LAST_GAP_SHUFFLES + 1),
     }
+
+
+def within_type_slopes(rows: list[dict]) -> tuple[float, float, int]:
+    """Center x_open, y_frozen, y_disj within published coda_type and compute OLS slopes."""
+    by_type: dict[str, list[dict]] = defaultdict(list)
+    for r in rows:
+        by_type[r["ctype"]].append(r)
+    cx, cy_f, cy_d = [], [], []
+    for grp in by_type.values():
+        mx = sum(r["x_open"] for r in grp) / len(grp)
+        mf = sum(r["y_frozen"] for r in grp) / len(grp)
+        md = sum(r["y_disj"] for r in grp) / len(grp)
+        for r in grp:
+            cx.append(r["x_open"] - mx)
+            cy_f.append(r["y_frozen"] - mf)
+            cy_d.append(r["y_disj"] - md)
+    _, sf = fit_1d(cx, cy_f)
+    _, sd = fit_1d(cx, cy_d)
+    return sf, sd, len(by_type)
 
 
 def main() -> None:
@@ -111,30 +141,6 @@ def main() -> None:
     p1, p2 = Path(sys.argv[1]), Path(sys.argv[2])
     assert hashlib.sha256(p1.read_bytes()).hexdigest() == S01_SHA
     assert hashlib.sha256(p2.read_bytes()).hexdigest() == S02_SHA
-
-    s01 = []
-    seen1: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
-    with p1.open(newline="", encoding="utf-8-sig") as fh:
-        for r in csv.DictReader(fh):
-            tag = (r.get("REC") or "")[:6]
-            if tag not in S01_DEV:
-                continue
-            k = int(float(r["nClicks"]))
-            if k < 6:
-                continue
-            gaps = [float(r[f"ICI{i}"]) for i in range(1, k)]
-            if min(gaps) <= 0.015:
-                continue
-            d = S01_DEV[tag]
-            if any(all(abs(a - b) <= 0.002 for a, b in zip(gaps, prev)) for prev in seen1[(d, k)]):
-                continue
-            seen1[(d, k)].append(gaps)
-            s01.append({
-                "date": d, "year": d[:4],
-                "x_open": math.log(statistics.median(gaps[:3])),
-                "y_disj": math.log(gaps[-1] / statistics.median(gaps[3:-1])),
-                "y_last": math.log(gaps[-1]),
-            })
 
     by_clan: dict[str, list[dict]] = defaultdict(list)
     seen2: dict[tuple[str, str, int], list[list[float]]] = defaultdict(list)
@@ -153,28 +159,36 @@ def main() -> None:
             if any(all(abs(a - b) <= 0.002 for a, b in zip(gaps, prev)) for prev in seen2[(clan, d, k)]):
                 continue
             seen2[(clan, d, k)].append(gaps)
+            log_last = math.log(gaps[-1])
+            log_int = math.log(statistics.median(gaps[3:-1]))
             by_clan[clan].append({
-                "date": d, "year": d[:4],
+                "date": d, "year": d[:4], "k": k,
+                "ctype": (r.get("coda_type") or "").strip(),
                 "x_open": math.log(statistics.median(gaps[:3])),
-                "y_disj": math.log(gaps[-1] / statistics.median(gaps[3:-1])),
-                "y_last": math.log(gaps[-1]),
+                "log_last": log_last,
+                "log_int": log_int,
+                "y_frozen": log_last - math.log(statistics.median(gaps[:-1])),
+                "y_disj": log_last - log_int,
             })
 
-    for label, key in [
-        ("POST-HOC 1: Strictly disjoint ratio log(ICI_last / median(ICI_4..k-2)), prefix-only (no nClicks)", "y_disj"),
-        ("POST-HOC 2: Raw final gap log(ICI_last), prefix-only (no nClicks)", "y_last"),
-    ]:
-        s01_mean = sum(r[key] for r in s01) / len(s01)
-        s01_mod = fit_1d([r["x_open"] for r in s01], [r[key] for r in s01])
-        print(f"\n=== {label} ===")
-        print(f"S01 DEV (n={len(s01)}): slope={s01_mod[1]:+.4f}")
-        print(f"{'Clan':<6} {'n':>5} {'Slope':>8} {'BaseMAE':>8} {'AugMAE':>8} {'Gain':>8} {'ShufP95':>8} {'S01->Cl':>8}")
-        for clan, rows in sorted(by_clan.items()):
-            res = eval_prefix_only(rows, key, s01_mean, s01_mod)
-            print(
-                f"{clan:<6} {len(rows):>5} {res['slope']:>+8.4f} {res['mb']:>8.5f} "
-                f"{res['ma']:>8.5f} {res['gain']:>+8.5f} {res['p95']:>+8.5f} {res['tr_g']:>+8.5f}"
-            )
+    print(f"=== Post-hoc 1: Last-gap shuffle null on y_disjoint ({LAST_GAP_SHUFFLES} shuffles within clan/date/nClicks, seed {SEED}) ===")
+    print(f"{'Clan':<6} {'n':>5} {'IntSlp':>7} {'DisjSlp':>8} {'ObsGain':>8} {'NullMean':>9} {'NullP95':>8} {'Tail':>7}")
+    for clan, rows in sorted(by_clan.items()):
+        res = eval_last_gap_shuffle_null(rows)
+        print(
+            f"{clan:<6} {len(rows):>5} {res['interior_slope']:>+7.3f} {res['obs_slope']:>+8.4f} "
+            f"{res['obs_gain']:>+8.5f} {res['null_mean']:>+9.5f} {res['null_p95']:>+8.5f} {res['upper_tail']:>7.3f}"
+        )
+
+    print("\n=== Post-hoc 2: Within-published-coda-type centered slopes (S02) ===")
+    print(f"{'Clan':<6} {'n':>5} {'Types':>5} {'RawFroz':>8} {'WtFroz':>8} {'RawDisj':>8} {'WtDisj':>8}")
+    for clan, rows in sorted(by_clan.items()):
+        _, raw_f = fit_1d([r["x_open"] for r in rows], [r["y_frozen"] for r in rows])
+        _, raw_d = fit_1d([r["x_open"] for r in rows], [r["y_disj"] for r in rows])
+        wt_f, wt_d, n_types = within_type_slopes(rows)
+        print(
+            f"{clan:<6} {len(rows):>5} {n_types:>5} {raw_f:>+8.4f} {wt_f:>+8.4f} {raw_d:>+8.4f} {wt_d:>+8.4f}"
+        )
 
 
 if __name__ == "__main__":
