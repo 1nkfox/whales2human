@@ -11884,6 +11884,43 @@ indicator, earlier high, non-increasing last stroke count flag, target,
 probabilities, cue propensity q and gain. The checker should match 1,494
 rows and bound savings near .002652. Omit --cases for summaries only.
 
+## Sustained strokes
+
+[T01 / #1114 result](../theories/failed/sustained-strokes.md) ·
+[Plan and diagnostic log](sustained-strokes-plan.md) ·
+[S160W input](../SOURCES.md#s160w-norway-2019-paired-tags) ·
+[S164F field assignments](../SOURCES.md#s164f-double-deployments).
+
+Run from the repository root with Python 3.11 (tested 3.11.9).
+Use the published R data alone. Keep it and the local case list
+outside this repository. No R code, manual annotation or clock fitting
+is needed. The tag choices and date groups are fixed in the plan.
+
+```sh
+D=$(mktemp -d)
+f=Supplementary_data.Rdata
+git init --bare "$D/source.git"
+git --git-dir="$D/source.git" fetch --depth=1 https://github.com/PaulWens/sperm-whale-RL-v-Distance.git 0a36e4c7cccc514bf19796b3ae5f087bda9d4904
+git --git-dir="$D/source.git" show "FETCH_HEAD:$f" > "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/sustained_strokes.py "$D/$f" --cases > "$D/cases.csv"
+"$P" -I experiments/sustained_strokes_check.py "$D/$f" --compare "$D/cases.csv"
+```
+
+Both programs verify the source SHA-256 before reading. The time-class
+warnings from rdata leave numeric epoch seconds. Check for 60 s steps.
+[The scorer](sustained_strokes.py) uses [T-495's routines](stroke_high.py).
+With `--cases` summaries go to stderr and every scored decision to stdout.
+The original R row names ar and br locate A's cue and B's first target.
+For misses, compare y with p_F ≥ .5. Negative gain means the buzz
+adjustment gave the outcome less probability. Omit `--cases` for summaries.
+
+Expect 1,143 scored windows, 20/95 versus 181/1,048, mean log losses
+H .432792, C .436452 and F .433883. The [independent reconstruction](sustained_strokes_check.py)
+refits the models from the same data and checks the case list.
+
 ## Stroke transfer
 
 [Failed transfer](../theories/failed/stroke-transfer.md) ·
