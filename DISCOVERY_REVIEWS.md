@@ -1183,3 +1183,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#999](https://github.com/DenisSergeevitch/whales2human/pull/999). No discovery changed. [T-999](theories/failed/alert-limits.md) bounds a previously failed prediction under daily totals, without new recordings or a change to W03.*
 
+*Reviewed 2026-12-21 in [#1000](https://github.com/DenisSergeevitch/whales2human/pull/1000). No discovery changed. [T-1000](theories/failed/join-pulse.md) missed its development target. Only one forecast changed in 51 two-tag pauses. The [early return follow-up](experiments/join-advance.md) failed its timing control. One May response precedes click two under uncertain roles. Neither establishes a reaction.*
+
