@@ -1109,3 +1109,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#922](https://github.com/DenisSergeevitch/whales2human/pull/922). No discovery changed. [Neighboring voices](theories/current/role-history.md) retires three forecasts against training medians and leaves five sparse comparisons open. These reused views do not establish a recipient response.*
 
+*Reviewed 2026-12-21 in [#924](https://github.com/DenisSergeevitch/whales2human/pull/924). No discovery changed. [T-924 · Time since the preceding mark](theories/failed/mark-spacing.md) tested agreement on selected clicks and missed the 1% gain over history. No independent assessment of signal quality.*
+

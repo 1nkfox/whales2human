@@ -19899,3 +19899,7 @@ intervening calls. The check prints extended flag, key, nonreuse
 flag, cases, number of date losses and maximum discrepancy. Expect
 26 rows and 1,024 losses agreeing within 1e−9.
 
+## Time since the preceding mark
+
+[T-924](../theories/failed/mark-spacing.md) · Download the [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals) outside the checkout. Run `python3 -I experiments/mark_spacing.py /path/to/IPI_dataset.xlsx` with NumPy. Expect 42,569 flagged among 46,060 later marks and 8/22 daily wins. Add `--misses` for row locators or `--mode binary` and `--mode guard` separately for the two numerical checks. No manual decisions.
+
