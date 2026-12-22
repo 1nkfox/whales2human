@@ -290,6 +290,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
+[T-1427 · Weber's law in call timing](weber/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -297,6 +299,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
+
+[T-1424 · Pulse deviations across tags](id-retag.md)
 
 [T-1070 · Entry near the expected start](entry-deferral.md) · [Source and window sensitivity](deferral/README.md)
 
@@ -338,6 +342,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
 
+[T-1423 · Counting calls and matching types](id-presence.md)
+
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
 [T-1069 · Which end has the unusual gap?](late-surprise.md)
@@ -349,6 +355,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
+
+[T-1430 · Interpolating exact pulse ties](id-refine.md)
 
 [T-1194 · Change toward the home unit](unit-convergence.md)
 
