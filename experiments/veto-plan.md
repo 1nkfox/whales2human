@@ -32,3 +32,11 @@ with vetoes or call insufficient. Require at least 2 ms against both
 own rules and positive gain over rotated cues, all three gains positive
 after every single date deletion. Otherwise retire the fixed rule. Report
 the deletion ranges and independently recount using SQL. No retuning.
+## Additional diagnostic after the main score
+
+The frozen forecast lost (17.297 vs 16.742 ms). Two scored triples touch
+tied starts at lines 1999 and 2000. Keep the original analysis and
+recompute at 100 ms excluding triples with tied starts or any cross-role
+pair of marks within 10 ms among the three codas (B current through
+click three only). This retrospective collision screen uses later marks,
+so cannot qualify a live forecast. Recompute rotations after removal.
