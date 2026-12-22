@@ -4629,6 +4629,34 @@ cosine, raw and filtered correlations. With --plant only, expect
 150/150 recovered and 19 scored cases in the first minute. No manual
 assignments. No measurements from injected signals enter the field test.
 
+## Sparring pace
+
+[T-614](../theories/failed/sparring-pull.md) · [Plan and later checks](sparring-pull-plan.md)
+· [S130](../SOURCES.md#s130-mauritius-sparring). Run from the repository
+root with Python 3.14 (tested on 3.14.6). Use an external directory.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_pull.py "$D/paper.pdf" --rows
+```
+
+The [T-137 reader](sparring_tempo.py) checks the PDF digest and stem
+counts. No manual scoring. Each case lists scene, recipient, one-based
+recipient and partner endpoints within color, own and partner mean gaps,
+target, quarter-step forecast and both absolute errors in ms. Omit
+`--rows` for summaries. On the plotted columns expect 117 + 35 primary forecasts, equal-scene
+MAE 19.646025 → 27.525481 ms, 5,162 of 383,496 shifts as good or better.
+Scenes 4 and 9 give 61 + 64 forecasts, 40.300772 → 41.119810 ms.
+Radius 0 optimizes the weight on plotted spans. Radius 2 relaxes each
+difference of spans by two columns. The separate shared quarter upper
+bound in scene 8 is −2.063596 ms. It applies to the saving against the
+recipient's pace. The [timestamp review](../theories/failed/sparring-pull.md#what-the-timestamp-review-changed)
+leaves the 95% rotation comparison unresolved.
+
 ## Sparring level
 
 [T-195](../theories/failed/sparring-level.md) · [Plan](sparring-level-plan.md) ·
@@ -41971,4 +41999,21 @@ Expected output:
 - The `POST HOC` line (added after the result) gives a base rate of 0.032 per cue: at least 3 departures, a rate ratio of about 4.5, would have been needed for p < 0.05.
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
+
+## Dive-anchored voices
+
+[Calls were not more common just before a dive](../theories/failed/dive-anchored.md) needs the S19A table and the S06 `prh10.mat` files of the 21 tags listed in the script; their checksums are in [inputs.sha256](inputs.sha256).
+
+```sh
+.venv/bin/python -I experiments/dive_anchored.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expect:
+
+- 78 scored dives, 12 voices against 8.77 expected, S +3.23, upper p 0.2718, lower p 0.7817;
+- any voice: 2 against 2.75;
+- verdict *B (no excess beyond surface time)*;
+- `DESCRIPTIVE (post hoc)`: 5 own codas vs 27.18 expected (0.35 per window), lower p 0.0840; 67 of 78 dives with no annotated other voice in any window.
+
+A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
 
