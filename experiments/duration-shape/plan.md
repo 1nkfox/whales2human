@@ -78,3 +78,19 @@ and centered log gaps. These are exploratory stress tests.
    Require two source types with at least three candidates, 15 targets
    over five dates and five points above guessing in each supported
    type. Report within-unit checks. No new recordings or identity claim.
+
+## After seeing cross-type scores
+
+The last triple gave 29.61% vs 23.00%. Eligible 7i and 9i
+sources gave 66.85% and 53.26%. The targets overlap.
+Challenge this on the three shared unit F names. Use the very
+same 8i trials and train each source on all other dates, then only
+earlier dates and then only other calendar years. Require all
+three names in every gallery. Show the number of distinct test
+names, individual recalls, every binary subset and all six
+permutations of predicted labels on the fixed three-name tests.
+A timing difference between age groups, year effects or a single
+ID could mimic transfer. If any binary comparison falls to chance
+or lower, do not claim a pattern general to all three individuals.
+Score the two similarly aged peers separately. Earlier-only and
+year checks with fewer than three test IDs remain descriptive.
