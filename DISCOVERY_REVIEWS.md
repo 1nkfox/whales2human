@@ -2030,3 +2030,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). No discovery changed. The [blind recount of the W04 transfer hits](theories/current/w04-recount.md) located none of the 7 hits in the public audio checked under its frozen rule, so it neither confirms nor weakens [W04](discoveries/fourth-click.md). It stays open for audio or click times.*
 
 
+
+*Reviewed 2026-12-21 in [#891](https://github.com/DenisSergeevitch/whales2human/pull/891). No discovery changed. [T-891](theories/current/injected-response.md) calibrated three failed listener designs by injecting synthetic responses into the real movement records. [T-13](theories/failed/recipient-turn.md) passed only with 40° injected turns (realized +28.9°, three times the median natural turn). [T-18](theories/failed/acceleration.md) never passed at its own forecast +25% rise and passed at +50%. [T-874](https://github.com/DenisSergeevitch/whales2human/pull/874) passed at +10% per disruption step. These failures therefore carry very different weight: #13 does not rule out turns up to 10–20°, and #18 does not rule out +25%. Calibration only, on reused development dates, so no progress check moves.*
+
