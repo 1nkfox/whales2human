@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1158 · Updating opening forecasts](opening-updates.md) | Across 487 starting calls on nine dates, reusing the original error after updating tempo increased absolute log error by 0.184 points over steps two through four. | Compare fixed rapid updates with copying on new streams with stable recording coverage. |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T02 · Disagreement predicts reversal](reversal.md) | No common cue weight met both motion-adjusted criteria on 48 later turns. | Test the gain over B's recent reversal rate on localized pairs. |
