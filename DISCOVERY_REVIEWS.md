@@ -588,3 +588,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#553](https://github.com/DenisSergeevitch/whales2human/pull/553). No discovery changed. In [T-553](theories/failed/surface-budget.md), adding a buzz adjustment increased shallow-reading forecast error on the primary pair. Overlapping windows and unverified arrivals limit interpretation.*
 
+*Reviewed 2026-12-21 in [#554](https://github.com/DenisSergeevitch/whales2human/pull/554). No discovery changed. [T-554](theories/failed/two-depth.md) found one incompatible exit on two devices attached to the same whale. These deployments are excluded from the paired-animal forecast.*
+

@@ -11078,3 +11078,31 @@ The TSV uses R row names, `row` for B and `last` for A's last minute.
 `x` counts marked A minutes, `y` counts subsequent shallow B readings.
 Group 244 includes 245a. Keep the local details outside version control.
 
+## Two depth records on one whale
+
+[T-554 report](../theories/failed/two-depth.md) · [Plan](two-depth-plan.md)
+· [Clock sensitivity](two-depth-clock.md) · [Script](two_depth.py).
+Obtain [Wensveen et al., S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+at 0a36e4c. Put `Supplementary_data.Rdata` under `$D/S160W`.
+The script checks SHA-256 before reading. The article is CC BY 4.0.
+No separate data license was identified. No source rows or field
+reports are distributed. Use [S164F](../SOURCES.md#s164f-double-deployments)
+for the same-whale assignments in experiments 4 and 5.
+
+From the repository root in an isolated environment, tested on
+Python 3.14.6, use a new local filename or omit the details option.
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+python3 -I experiments/two_depth.py "$D" --details crossings.tsv
+```
+
+The POSIXct warnings leave numeric UTC seconds. Check integer tenths
+and 60 s steps before comparing `mtab` minute starts. The code reads
+`ind`, `datetime`, `depth_first` and reports both mask sizes. No manual
+assignments. Expect 8/8 and 22/22 compatible entries at 10 m, 7/8 and
+22/22 compatible exits. The 90 local detail rows use original R row
+names in a and b, signed seconds b minus a, and own-grid counts.
+A blank exit test would mean that entry failed or a return intervened.
+The clock ranges are open intervals of shifts applied to b.
+

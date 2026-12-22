@@ -201,5 +201,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-551 · Lower net rotation after the other voice](turn-timing.md) | Unsupported here. The later window won 12/31 comparisons with the wearer's own ending on six dates. Reassigning delays worked at least as well on dates with multiple pairs. | Keep both clocks and verify long pauses on new localized pairs. |
 | [T-552 · Pulse spacing shifts toward the wearer at a return](before-joining.md) | −4.52 points across nine dates vs +10 required. Pooled +7.89. Effect size unresolved. | Verify source continuity before interpreting an apparent join. |
 | [T-553 · One forecast per ascent](surface-budget.md) | Extra feeding buzzes raised forecast error on the primary pair. One overlapping block reversed the sign when omitted. | Verify arrivals and hold out entire pairs with full prior dives. |
+| [T-554 · Two depth records](two-depth.md) | All 30 ascent intervals overlap but one pair of 10 m exit intervals only touches at a boundary. | Keep actual sampling times, check clock uncertainty and verify pressure calibration. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
