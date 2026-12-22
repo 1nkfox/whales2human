@@ -674,6 +674,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #466](https://github.com/DenisSergeevitch/whales2human/pull/466). No discovery changed. The [pause warning](theories/current/end-warning.md) helped at the instant of a marked return on two dates, but lost on one with a 250 ms lead. This conditional timing association passes no listener or other progress check.*
 
+*Reviewed 2026-12-22 in [PR #1602](https://github.com/DenisSergeevitch/whales2human/pull/1602). No discovery changed. The [detector windows](theories/current/warning-deadlines.md) supplied both clicks by the next call in 2 of 10 warned returns on one reused date. This constrains a recording analysis. It gives no evidence of what a whale heard and passes no progress check.*
+
 *Reviewed 2026-12-21 in [#467](https://github.com/DenisSergeevitch/whales2human/pull/467). No discovery changed. The [T-244 pitch lead](theories/failed/pitch-labels.md) failed on the same 172 calls. An exploratory gain on nonoverlapping windows reversed without one exchange. No listener check passed.*
 
 *Reviewed 2026-12-21 in [PR #469](https://github.com/DenisSergeevitch/whales2human/pull/469). No discovery changed. The [separate-tag pause](theories/current/two-tag-pause.md) missed the margin over the wearer’s history. All three exclusive warnings after cleaning vanish under one 5 ms shift. No progress check passed.*
@@ -1795,6 +1797,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1009](https://github.com/DenisSergeevitch/whales2human/pull/1009). No discovery changed. [Fifth peaks](theories/failed/fifth-owner.md) show no stable gain from averaging four spectra. Only four pairs on 23 May avoid PCM rails.*
 *Reviewed 2026-12-21 in [#1022](https://github.com/DenisSergeevitch/whales2human/pull/1022). No discovery changed. [Missing marks](theories/current/hidden-dates.md) tests deliberately masked annotations. The mixed-date losses challenge reconstruction, with no evidence about actual omissions or responses.*
 *Reviewed 2026-12-21 in [#1023](https://github.com/DenisSergeevitch/whales2human/pull/1023). No discovery changed. [Waveform orientation](theories/current/wave-arrow.md) uses a synthetic alternative on two reused dates. Gains fail the uncertainty check.*
+
+2026-12-22 · @weals-theater · [#1601](https://github.com/DenisSergeevitch/whales2human/pull/1601). No discovery changed. [T-1601](theories/failed/coda-1601.md) The proposed rounding explanation failed to move a single run end. This does not supply missing Gulf waveforms or settle the between-tag clocks.
+
 *Reviewed 2026-12-21 in [#1024](https://github.com/DenisSergeevitch/whales2human/pull/1024). No discovery changed. All [turn displacement](theories/failed/turn-displacement.md) forecasts lost to zero correction on the three panels.*
 
 2026-12-22 · @weals-theater · [#808](https://github.com/DenisSergeevitch/whales2human/pull/808). No discovery changed. [T-808](theories/current/coda-808.md) After review, the older leader’s gain fell from 44.58 points against peers to 18.60 against pooled history. The retrospective label analysis reuses historical recordings and does not establish transmission or listener behavior.

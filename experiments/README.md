@@ -5767,6 +5767,30 @@ weights were true. These post hoc checks use the same commands.
 Expect 30, 1 and 17 cued hits with a contrast in sections mode and
 expected gains .001449, .000811 and .003184, all below .005.
 
+## Warning deadlines
+
+[T02 · #1602](https://github.com/DenisSergeevitch/whales2human/pull/1602) ·
+[Result and input retrieval](../theories/current/warning-deadlines.md#replay) ·
+[Deadline plan](warning-deadlines-plan.md) · [Window budget plan](warning-schedule-plan.md) ·
+[Scorer](warning_deadlines.py)
+
+Use Python 3.11+ with `xlrd==2.0.2`. Put the nine sw143a worksheets
+from [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings) in
+`$D/S04`. Set `JSON` to the external seed 137 sw143a export from
+[#296](https://github.com/DenisSergeevitch/whales2human/pull/296).
+The program checks all ten input hashes. No audio is needed.
+
+```sh
+python3 -I experiments/warning_deadlines.py "$D/S04" "$JSON"
+python3 -I experiments/warning_deadlines.py "$D/S04" "$JSON" --details --schedule
+```
+
+Expect 149 and 1,972 lines. Both clicks were available by the
+[pause warning](#end-warning) deadline in 2/10 warned returns at
+onset and 1/11 with 250 ms lead. Even with perfect detection the
+published windows cover 109/252 warned positions. With hindsight
+60 windows suffice for all 252 across five clips on this one date.
+
 ## End warning
 
 [Result](../theories/current/end-warning.md) · [Plan and challenges](end-warning-plan.md)
@@ -29676,6 +29700,21 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
+
+## Coda 1601
+
+[Report](../theories/failed/coda-1601.md) · [Plan](https://github.com/weals-theater/whales2human/blob/bad7ee5cd319f06e7194b57d1142ea0fb7737ad8/experiments/gulf-time-cells-plan.md)
+
+From the repository root use Python 3.11+ standard library. Set CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from f35af43. Both scripts check SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2 before use. No separate data license identified. Set D to an existing local scratch directory outside Git.
+
+```sh
+python3 -IB experiments/coda_1601.py "$CLICKS" > "$D/cells"
+python3 -IB experiments/coda_1601_check.py "$CLICKS" > "$D/integers"
+grep -E '^(case|tag|envelope 2)' "$D/cells" | diff -u - "$D/integers"
+grep -E '^(tag|envelope)' "$D/cells"
+```
+
+Tag gives deployment, raw, unique, compatible, upward step above 1 ms, nominal end count, positions switching in the model and in the control. Case would give position and two masks over its six times, earliest at bit zero. Expect no case rows. Envelope gives guaranteed, possible and counts straddling or touching 0.2, 1.5 and 2 s. Expect identical limits 449, 15, 332, 306, 341, and 0 vs 1 on the planted boundary. Spacing_us tabulates upward steps.
 
 ## Turn displacement
 
