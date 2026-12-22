@@ -13739,3 +13739,12 @@ denominator check only. The last four lines describe hypothetical
 independent trials. The Gulf plot is a measurement sensitivity only,
 with symbol identity unverified.
 
+## T-579 · Quiet trains during overlap
+
+The [annotation audit](../theories/failed/quiet-overlap.md) compares unmarked
+overlapping and isolated candidates on 33 [S62R](../SOURCES.md#s62r-remote-codas)
+recordings. [Commands and checks](quiet-results.md#reproduce) cover the two
+audio searches, the separate recount and the controlled mixtures. The
+[CETI22-027 timing example](quiet-results.md#three-motivating-cases)
+needs only the matching WAV and XLS.
+

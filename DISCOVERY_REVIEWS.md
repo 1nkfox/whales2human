@@ -687,3 +687,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#578](https://github.com/DenisSergeevitch/whales2human/pull/578). No discovery changed. [T-578](theories/failed/buzz-switch.md) tested a new forecast. The fixed increase lost. No events on either side of 20 matched comparisons or the 14 stricter pairs. Coverage leaves the biological contrast inconclusive.*
 
+*Reviewed 2026-12-21 in [#579](https://github.com/DenisSergeevitch/whales2human/pull/579) by @storozhukkk. No discovery changed. The [T-579 audit](theories/failed/quiet-overlap.md) found no robust ten-point excess of unmarked quiet overlaps. A [conditional reconstruction](experiments/quiet-results.md#three-motivating-cases) changes the size of one apparent delay but leaves it late. This reanalysis neither verifies an individual caller nor changes any published onset order or progress check.*
+
