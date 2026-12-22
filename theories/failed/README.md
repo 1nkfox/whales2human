@@ -896,5 +896,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · First-gap change magnitude](gap-size.md) | 42.53 vs 40.46 ms on seven dates | Test localized pairs and verified arrivals. |
 | [T02 · Gap-size checks](gap-size-checks.md) | Both checks missed the margin | Keep 2016 separate. |
 | [T-178 · A late cue pushes back the listener’s next coda](phase-response.md) | No lengthening on 16 reused dates. Cycles were shorter than the matched null. | Natural perturbations of the caller’s own rhythm on paired tags, with a future-cue control. |
+| [Calls are more common just before a dive](dive-anchored.md) | 78 dives: distinct voices in the last 2 min, 12 against 8.77 at matched surface time (p = 0.27). Positive only on 1 of 10 dates. | Annotation is sparse late in surface stays (any voice before 2 of 78 dives). Check annotation coverage first. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
