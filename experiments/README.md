@@ -31599,3 +31599,26 @@ The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` 
 ## T02 · Two tagged whales and a spectral category
 
 [Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+
+## Glider overlap
+
+[Plan](glider-plan.md) · [Results and bounds](../theories/current/glider.md)
+· [S321G](../SOURCES.md#s321g-glider-field-example).
+Use Python 3.14.8 from the repository root. Set D to an empty
+external directory. No manual annotation.
+
+```sh
+mkdir -p "$D"
+curl -fLsS --retry 2 https://pmc-oa-opendata.s3.amazonaws.com/PMC13125230.1/PMC13125230.1.pdf -o "$D/glider.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3 pillow==13.0.0
+"$P" -I experiments/glider.py "$D/glider.pdf" > "$D/glider.log"
+"$P" -m experiments.glider_check "$D/glider.pdf" > "$D/check.log"
+cat "$D/glider.log" "$D/check.log"
+```
+
+Expect 37 markers, 13 decisions, one warning, and 379 of 999 timing
+perturbations gaining over B alone. Per-decision index is one-based
+within colour, t and P are seconds. The check gives minimum radius
+11/10 pixels and one loss among 74 one-pixel moves.
