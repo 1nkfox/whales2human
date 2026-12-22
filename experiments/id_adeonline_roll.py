@@ -11,7 +11,7 @@ from id_adeonline_extract import al, base
 modes = ["oracle", "self", "gated", "TA", "direct"]
 
 
-def run(r, raw, models):
+def run(r, raw, models, modes=modes):
     t, labels = r["times"], r["labels"]
     band, env = al.preprocess_bandpass_env(raw)
     features = [base.extract_click_mono_features(ts, raw, band, env) for ts in t]
@@ -46,8 +46,10 @@ def run(r, raw, models):
                     x = np.array([pair(i, j) for i in indices]).reshape(1, 2, 2, 20)
                     if j == start:
                         np.testing.assert_allclose(x[0], r["x"][n], atol=1e-5, rtol=1e-5)
-                    if mode == "direct":
-                        scores = models["direct"](x)[0, :2]
+                    if mode in ("direct", "ordered"):
+                        reverse = mode == "ordered" and hist[1][0] > hist[0][0]
+                        order = [1, 0] if reverse else [0, 1]
+                        scores = models["direct"](x[:, order])[0, order]
                         if scores.max() >= .95:
                             decision = int(scores.argmax())
                     else:
