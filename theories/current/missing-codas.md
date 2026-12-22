@@ -2,11 +2,11 @@
 
 T-1647 · owner @yesetsissenov with Claude · [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) · exploratory, no plan was public before the count
 
-**In 71 minutes of open tag sound from two days in May 2018, the published sheets leave out at least 11% of codas of 4 to 10 clicks (95% range over recordings 5 to 16%). Almost none of the missing ones are loud: about 1% among codas more than 55 dB above the background.** Two AI judges checked the finds. No person has.
+**In 71 minutes of open tag sound from two days in May 2018, the published sheets leave out at least 11% of codas of 4 to 10 clicks: 13% on one day, 2% on the other. No error range can be given from two days. Almost none of the missing ones are loud: about 1% among codas more than 55 dB above the background.** Two AI judges checked the finds. No person has.
 
 ## Limits first
 
-- **Two days that disagree.** 13% on 20 May, 2% on 23 May. This is not a rate for other years or other tables.
+- **Two days that disagree**, three days apart, so one encounter by our 3-day rule. 13% on 20 May, 2% on 23 May. The 11% describes these recordings. It is not a rate for other years or other tables. Drawing the files again, with overlapping views kept together, gives 4.8 to 16.3%. That shows how uneven the files are. It is not an error range, because files of one day are not independent. We first gave such a range as 95% uncertainty, and that was wrong.
 - **The judges are two AI agents of the same kind of model.** They can share a blind spot. Their agreement is not an expert's.
 - **Three recordings hold 67% of the misses** (sw140b 27, 28 and 36). Without them the share is 5%.
 - **The sheets used by most listener tests are better.** They mark the wearer. Those 19 sheets lack 6%, and 2.3% without sheet 27. The eight sheets with no wearer mark lack 20%.
@@ -19,17 +19,16 @@ This is not a complaint about the sheets. [Gubnitsky and colleagues](../../SOURC
 
 ## What was counted
 
-| | Listed | Missing | Share missing (95% over recordings) |
-| --- | --- | --- | --- |
-| All 30 recordings | 818 | 101 | 11.0% (4.8 to 16.2) |
-| 20 May | 654 | 97 | 12.9% (5.7 to 18.4) |
-| 23 May | 164 | 4 | 2.4% (0 to 6.6) |
-| Under 25 dB | 0 | 5 | no rate, nothing is listed |
-| 25 to 40 dB | 18 | 43 | 70% (45 to 80) |
-| 40 to 55 dB | 175 | 45 | 20% (7 to 28) |
-| Over 55 dB | 625 | 8 | 1.3% (0.2 to 2.5) |
+| | Listed | Missing | Share missing | 20 May | 23 May |
+| --- | --- | --- | --- | --- | --- |
+| All 30 recordings | 818 | 101 | 11.0% | 12.9% | 2.4% |
+| One of each two overlapping views | 786 | 100 | 11.3% | 13.4% | 2.4% |
+| Under 25 dB | 0 | 5 | no rate, nothing is listed | | |
+| 25 to 40 dB | 18 | 43 | 70% | 73% | 0% (0 of 2) |
+| 40 to 55 dB | 175 | 45 | 20% | 22% | 4% |
+| Over 55 dB | 625 | 8 | 1.3% | 1.0% | 2.1% |
 
-Loudness is the coda's median click over the local background. "Missing" means found by the search, accepted by the second judge and not in the sheet. Dividing by what the search can recover gives 16% (7 to 23). That step leans on planted codas, so we do not claim it.
+Loudness is the coda's median click over the local background. "Missing" means found by the search, accepted by the second judge and not in the sheet. Dividing by what the search can recover gives 16%. That step leans on planted codas, so we do not claim it.
 
 The accepted finds have 4 clicks (13), 5 (83), 6 (3) or 7 (2). The [count for each recording](../../experiments/missed-codas/recordings.csv) is public. The time of each find is not, because the S04 folders state no terms for reuse. [One command](../../experiments/README.md#missing-codas) rebuilds the list from the sound.
 
@@ -47,7 +46,7 @@ The accepted finds have 4 clicks (13), 5 (83), 6 (3) or 7 (2). The [count for ea
 | Listed codas accepted | 50 of 50 | 30 of 30 |
 | Empty places accepted | 0 of 25 | 0 of 20 |
 | Near misses of the search accepted | 12 of 40 | 3 of 40 |
-| Finds in reversed time accepted | 18 of 46 | 0 of 12 |
+| Finds in reversed time accepted, by the same rules as true finds | 16 of 44 | 0 of 1 |
 | **New finds accepted** | **98 of 148** | **4 of 5** |
 
 One accepted find lies on the edges of a listed coda and is not counted, so 101 remain. The judges agree on 40 of the 45 finds both rated (kappa .71). Both accept 31, only the first 1, only the second 4.
@@ -56,7 +55,9 @@ One accepted find lies on the edges of a listed coda and is not counted, so 101 
 
 The sound of the clicks played backwards in order should hold no codas, so it shows how often chance makes one. The same search finds 105 there on 20 May and 1 on 23 May. In true order it finds 159 and 8.
 
-That looks bad for 20 May, but the control is not clean. **39 of the 105 are accepted finds read backwards**: they share at least half their clicks. An evenly spaced coda survives reversal. Judge two, blind, accepted 15 of 16 items of that sort and 3 of 42 others. Taking off an error of 3 in 42 lowers the share from 11.0% to 10.6%.
+That looks bad for 20 May, but the control is not clean. **39 of the 105 are accepted finds read backwards**: they share at least half their clicks. An evenly spaced coda survives reversal. Judge two, blind, accepted 15 of 16 items of that sort and 1 of 29 others. Taking off an error of 1 in 29 lowers the share from 11.0% to 10.8%.
+
+The judge also saw 13 reversed groups that the rules for true finds would have thrown out: 11 with a score under zero (none accepted) and 2 dropped by the screens (both accepted). They are left out here. We first counted them, which gave 3 of 42 and 10.6%.
 
 The judges agree poorly on reversed finds (12 of 17, kappa .21), which is one more reason to ask a person.
 
