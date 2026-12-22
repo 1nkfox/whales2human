@@ -693,3 +693,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#582](https://github.com/DenisSergeevitch/whales2human/pull/582). No discovery changed. In [A second click table](theories/current/second-table.md), one unlisted train shared three peaks, a count tied by 8/14 placements in one block. This single-recorder check cannot resolve the [two-tag pulse discrepancy](discoveries/pulse-views.md) or establish who called.*
 
+*Reviewed 2026-12-21 in [#583](https://github.com/DenisSergeevitch/whales2human/pull/583). No discovery changed. In [T-583](theories/failed/contrary-openings.md), a gain for matching one of two opposite changes reversed on the three later choices. Only 10 development choices survived the three-role pulse check.*
+

@@ -13815,3 +13815,33 @@ pass flags are lag, level and spectral compatibility, each relative
 to the running group then the first event. The first three links of
 A26 pick R rows 21842, 21832 and 21837 in arrival order.
 
+## Opposite opening changes
+
+[T-583](../theories/failed/contrary-openings.md) uses Python 3.12,
+standard library only, and the pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+Assayag et al. annotations from Dominica Sperm Whale Project recordings.
+From the repository root run the following. The script checks the hash.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/contrary_openings.py "$D/S19A/roles.csv" --details --later
+```
+
+Omit `--later` for development only. Expect 61 and 3 choices with
+equal-date gains .022629184 and −.051690760. The [plan](contrary-openings-plan.md)
+and [additional checks](contrary-openings-checks.md) give the rules.
+
+Each `case` gives tag, REC, seven table rows including header as row 1
+(previous A, A, previous B, B, previous C, C, return), signs for A
+and C (1 means wider), outcome (1 means C), follower and resemblance
+votes, history probability of C and probability of drawing A's observed
+sign. The eight flags indicate disjoint rows, both candidates after
+previous A, changes ≥2 ms, no disputed credit, candidate pulse separation
+with return measured, return consistent, different focal flags, and
+three-role pulse agreement without dispute. The four losses are history,
+updated, resemblance, then expected loss of sign substitution. A
+direction miss has equal signs with outcome 0 or different signs with
+outcome 1. The `hard` and overlap summaries were added after both scores.
+
