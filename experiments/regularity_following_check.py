@@ -59,7 +59,7 @@ def cases_for_rec(L):
         if not c.valid:
             continue
         others = [o for o in L if o.role != c.role]
-        if any(c.start <= o.start <= c.end or (o.start < c.end < o.end) for o in others):
+        if any(o.start <= c.end and o.end > c.start for o in others):
             continue
         after = [o for o in others if c.end < o.start <= c.end + 10]
         if not after:
