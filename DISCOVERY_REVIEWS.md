@@ -1063,3 +1063,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#885](https://github.com/DenisSergeevitch/whales2human/pull/885). No discovery changed. [Repeating changes](theories/failed/scale-overlap.md) lost to matched forecasts on both archives.*
 
+*Reviewed 2026-12-21 in [#886](https://github.com/DenisSergeevitch/whales2human/pull/886). No discovery changed. [T-886](theories/current/sixth-code.md) conditions on six marks, tests only catalogue labels and has too few Dominica cases for a transfer decision. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open.*
+

@@ -18912,3 +18912,85 @@ Each model pair is ordered without then with the cue. The checker uses
 a different target formula and regression solver. Add --detail to that
 command for donor lines and omissions. Keep detailed logs private.
 
+## Sixth automatic label
+
+[T-886 plan](sixth-code-plan.md) · [Report](../theories/current/sixth-code.md)
+
+Set G to the original [S03](../SOURCES.md#s03-galapagos-codas)
+codasp.galapagos.20260423.csv. Both scripts check the pinned SHA-256.
+Tested with Python 3.14 and NumPy 2.5.5. No external models needed.
+
+```sh
+python3 -IB experiments/sixth_code.py "$G"
+python3 -IB experiments/sixth_code_check.py "$G"
+```
+
+Expect 206 and 91 calls, then 143 and 61 in the earlier-only runs.
+Compare strong baseline, added cue, prefix and rotation Brier losses
+in that order. Main held-date losses before and after adding the cue
+are .130862 to .133352 for switches and .198330 to .197639 for the
+minority. The first script includes the original screen baselines,
+per-date errors and counterexamples. The separate checker fits in
+original units with a diagonal penalty and verifies exact duplicates
+are absent among complete label and interval records.
+
+## Sixth label transfer
+
+[Plan](sixth-transfer-plan.md) · [T-886 transfer](../theories/current/sixth-code.md#dominica-transfer-has-twelve-calls-on-four-dates)
+
+Set G to the original [S03](../SOURCES.md#s03-galapagos-codas)
+codasp.galapagos.20260423.csv. Under an external directory D put
+[S58B](../SOURCES.md#s58b-spectral-labels) files S58B/codasp.csv
+and S58B/codamd.csv and the [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV as S19A/retag.csv. Each reader verifies its inputs. Use the
+earlier scripts beside these two. Tested with Python 3.14 and NumPy
+2.5.5, with no model files or manual labels to assign.
+
+```sh
+python3 -IB experiments/sixth_transfer.py "$G" "$D"
+python3 -IB experiments/sixth_transfer_check.py "$G" "$D"
+```
+
+Expect 14 eligible cases on six dates and 12 retained on four.
+The full rows print added, history, prefix and rotation losses
+(.275700, .290901, .271084 and .276905). The donor rows give
+added and substituted loss (.281878 vs .323595, 11 cases). Both
+readers also repeat these comparisons omitting FORK.
+
+## All gap assignments
+
+[Plan](sixth-alignment-plan.md) · [Results](../theories/current/sixth-code.md#does-gap-placement-matter)
+
+Reuse G and D from the Dominica replay above. Use Python and NumPy.
+
+```sh
+python3 -IB experiments/sixth_alignment.py "$G" "$D"
+python3 -IB experiments/sixth_alignment_check.py "$G" "$D"
+```
+
+Expect 91 and 12 cases. Order 1243 leads and 1234 ranks second on
+each collection. The check compares all 52 mean losses to the printed
+nine decimals using separate record readers, assignment masks and a
+dual ridge fit. The worst rows give excess loss, case, date, outcome
+and the two losses. Resampling covers scored dates without refitting.
+
+## Minority timing with nested date selection
+
+[T-886 plan](sixth-code-audit-plan.md) · [Results](../theories/current/sixth-code.md#selecting-a-rival-inside-training)
+
+Reuse G, D and the same checked S03, S58B and S19A files from
+the sixth-label transfer. Run with Python and NumPy.
+
+```sh
+python3 -IB experiments/sixth_nested.py "$G" "$D"
+```
+
+The two readers traverse Dominica in different orders. Match by
+prefix and the four log gaps rounded to ten decimals, require
+unique keys and check date partitions, labels and full history.
+The second solver checks all inner and outer predictions on the
+same design matrices with augmented least squares. Date lines show
+n, events, assignment, original, selected and history loss. Expect
+16 selections of 1243 and one of 3241 on S03. The worst lines
+include the excess, date, file line, event and three losses.
+

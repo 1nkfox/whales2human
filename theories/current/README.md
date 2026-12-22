@@ -159,5 +159,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-860 · Companion lists](companion-lists.md) | Compare independently observed rosters and matched recording effort on new dates. |
 | [T-863 · Two devices and one depth forecast](depth-device.md) | Find a within-device gain on new deployments with exactly timed buzz starts before testing its transfer. |
 | [T-884 · Timing from minute totals](buzz-cross-time.md) | Compare independent onset picks without derived occupancy. |
+| [T-886 · Sixth automatic label](sixth-code.md) | Seek mixed prefixes assigned from truncated audio on more dates. In Dominica only 12 cases qualified. Timing lost to the prefix rate .275700 vs .271084. Retire the longest-gap rule. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
