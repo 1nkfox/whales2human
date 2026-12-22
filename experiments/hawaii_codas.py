@@ -30,9 +30,12 @@ SAMOS = "https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/"
 SHIP = {"1706": "WTEE", "1705": "WTEG"}  # Oscar Elton Sette, Reuben Lasker
 KINDS = ("coda", "three")
 STRAY, END, EDGE = 8, 0.4, 10.0  # loose clicks; ms from the largest delay; s to a gap in the recording
+DOUBLE = 1.5  # s: a coda with the rhythm of a run that began up to this much earlier is probably its echo
 ECHO = (0.025, 0.25, 0.001)  # s: shortest and longest lag of an echo inside a coda, and how steady it must be
 CODA = ["encounter", "start", "end", "clicks", "delay_ms", "level_db", "kind", "stray", "gaps_ms"]
-CODA += ["angle_deg", "noise_db", "flags"]
+CODA += ["delay_sd_ms", "angle_deg", "noise_db", "sharp_db", "near", "likely", "flags"]
+NEAR = (3.0, 1.0)  # s before and after a run, and ms around its direction, where other clicks are counted
+LIKELY = (-2.16, 0.336, -0.804, -0.818)  # constant, sharp_db, log(1 + near), log(1 + 100 delay_sd_ms); see the card
 MINUTE = ["encounter", "start", "file", "clicks", "clicks_other_species", "directions", "noise_db", "noise_db_max"]
 MINUTE += ["speed_ms", "course", "heading", "array_heading", "array_turn"]
 
@@ -122,6 +125,37 @@ def echoed(gaps):
     )  # fmt: skip
 
 
+def copied(a, b, slack=0.002):
+    """Is run b a copy of run a (click times in s): at one lag, do four or more clicks and three quarters of the shorter
+    run fall on each other within `slack`?"""
+    need = max(4, int(np.ceil(0.75 * min(len(a), len(b)))))
+    lags = np.sort((b[:, None] - a[None, :]).ravel())
+    return len(lags) >= need and bool((lags[need - 1 :] - lags[: len(lags) - need + 1] < slack).any())
+
+
+def sharpness(job):
+    """How far the clicks of runs stand out (dB) from the sound 3 to 15 ms before and 8 to 20 ms after them, as medians.
+    A click lasts a few ms, the noise pulses of a ship tens of ms."""
+    data, wire, stem, runs = job
+    e = (ac.bandpass(ac.samples(data / "S08C" / f"{stem}.flac").astype(np.float32))[list(wire[0])] ** 2).mean(0)
+    top, ms, out = ac.uniform_filter1d(e.astype(float), 25), ac.FS // 1000, []
+    for times in runs:
+        p = [int(t * ac.FS) for t in times if 22 * ms < t * ac.FS < len(e) - 22 * ms]
+        near = [np.concatenate([e[k - 15 * ms : k - 3 * ms], e[k + 8 * ms : k + 20 * ms]]).mean() for k in p]
+        peak = [top[k - ms : k + ms].max() for k in p]
+        out.append(np.median(10 * np.log10(np.array(peak) / near)) if p else np.nan)
+    return out
+
+
+def spread(c, r):
+    """Standard deviation (ms) of the delays of a run's clicks."""
+    got = []
+    for t in r[0] + np.concatenate([[0], np.cumsum(r[7])]):
+        near = c[np.searchsorted(c[:, 0], t - 1e-6) : np.searchsorted(c[:, 0], t + 1e-6), 2]
+        got.append(near[np.abs(near - r[3]).argmin()])
+    return np.std(got, ddof=1)
+
+
 def directions(delay):
     """How many directions sent at least five clicks: the fullest 0.5 ms is taken out with 1 ms around it, repeatedly."""
     d, n = np.sort(delay), 0
@@ -137,7 +171,7 @@ def directions(delay):
 def build(data, e, pool):
     """The rows of one encounter for both tables."""
     ac.wiring = lambda stem: e["wire"]
-    zero, codas, minutes = midnight(e["encounter"]), [], []
+    zero, codas, minutes, every = midnight(e["encounter"]), [], [], []
     for part in ac.segments(e["files"]):
         base = (ac.when(part[0]) - zero).total_seconds()
         found = pool.map(minute, [(data, e["wire"], x) for x in ac.neighbours(part)], chunksize=2)
@@ -146,20 +180,41 @@ def build(data, e, pool):
             good = c[:, 3] < ac.HIGH
             minutes.append([base + ac.MINUTE * i, part[i], good.sum(), (~good).sum(), directions(c[good, 2]), level])
         noise, end = np.concatenate([level for _, level in found]), base + ac.MINUTE * len(part)
-        for r in ac.table(np.concatenate([c for c, _ in found])):
+        c = np.concatenate([c for c, _ in found])
+        c = c[np.argsort(c[:, 0], kind="stable")]
+        for r in ac.table(c):
+            every.append(r[0] + np.concatenate([[0], np.cumsum(r[7])]))
             if r[5] in KINDS:
                 near = noise[int((r[0] - base) * 2) : int((r[1] - base) * 2) + 1]
-                codas.append((*r, np.median(near), min(r[0] - base, end - r[1])))
+                beside = c[np.searchsorted(c[:, 0], r[0] - NEAR[0]) : np.searchsorted(c[:, 0], r[1] + NEAR[0], "right")]
+                own = (beside[:, 0] >= r[0] - 1e-6) & (beside[:, 0] <= r[1] + 1e-6)
+                others = int((~own & (np.abs(beside[:, 2] - r[3]) < NEAR[1])).sum())
+                codas.append((*r, others, spread(c, r), np.median(near), min(r[0] - base, end - r[1])))
+    began, double = np.array([a[0] for a in every]), []
+    for r in codas:
+        lo, hi = np.searchsorted(began, (r[0] - DOUBLE, r[0]))
+        own = r[0] + np.concatenate([[0], np.cumsum(r[7])])
+        double.append(any(copied(a, own) for a in every[lo:hi]))
+    stems, by_file = sorted(e["files"], key=ac.when), {}
+    starts = np.array([(ac.when(s) - zero).total_seconds() for s in stems])
+    for i, r in enumerate(codas):
+        k = int(np.searchsorted(starts, r[0], "right")) - 1
+        by_file.setdefault(k, []).append((i, r[0] - starts[k] + np.concatenate([[0], np.cumsum(r[7])])))
+    jobs = [(data, e["wire"], stems[k], [t for _, t in v]) for k, v in by_file.items()]
+    found = pool.map(sharpness, jobs, chunksize=2)
+    sharp = {i: v for some, got in zip(by_file.values(), found, strict=True) for (i, _), v in zip(some, got, strict=True)}
     sail = ship(data, e, np.array([m[0] + 30 for m in minutes]))
     turn = ship(data, e, np.array([r[0] for r in codas]))[4] if codas else []
     rows = []
-    for (t0, t1, n, delay, level, kind, stray, gaps, noise, edge), t in zip(codas, turn, strict=True):
+    for i, (t0, t1, n, delay, level, kind, stray, gaps, near, sd, noise, edge) in enumerate(codas):
         full = e["full"]
-        flags = {"loose": stray > STRAY, "endfire": abs(delay) > full - END, "turning": t >= fg.TURN,
-                 "edge": edge < EDGE, "echo": echoed(gaps)}  # fmt: skip
+        flags = {"loose": stray > STRAY, "endfire": abs(delay) > full - END, "turning": turn[i] >= fg.TURN,
+                 "edge": edge < EDGE, "echo": echoed(gaps), "double": double[i]}  # fmt: skip
+        b0, b1, b2, b3 = LIKELY
+        likely = 1 / (1 + np.exp(-(b0 + b1 * sharp[i] + b2 * np.log1p(near) + b3 * np.log1p(100 * sd))))
         angle = np.degrees(np.arccos(np.clip(e["ahead"] * delay / full, -1, 1)))
         rows.append([e["encounter"], f"{t0:.4f}", f"{t1:.4f}", n, f"{delay:.3f}", f"{level:.1f}", kind, stray,
-                     " ".join(f"{1000 * g:.1f}" for g in gaps), f"{angle:.0f}", f"{noise:.1f}",
+                     " ".join(f"{1000 * g:.1f}" for g in gaps), f"{sd:.3f}", f"{angle:.0f}", f"{noise:.1f}", f"{sharp[i]:.1f}", near, f"{likely:.2f}",
                      " ".join(k for k, v in flags.items() if v)])  # fmt: skip
     show = lambda v, f: "" if np.isnan(v) else f"{v:{f}}"  # noqa: E731
     table = [

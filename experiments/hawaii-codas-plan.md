@@ -40,3 +40,17 @@ Flags: `loose` (more than 8 other clicks from there in the 10 s before, so perha
 - The judges are two agents of one model. They can share an error. No biologist has looked.
 - Development encounters are the five richest. The quality elsewhere is assumed, not measured, until checked.
 - S08 has no licence tag. We follow the archive's citation request and publish no audio.
+
+## Second round, written after the first sample was scored and before the second was drawn
+
+**The first sample failed the plan's bar.** The judges agree (kappa 0.88), accept 20 of 20 hidden codas and reject 20 of 20 empty places. They accept only 22 of 35 unflagged rows with few whales and 12 of 35 with many. Most wrong rows are noise pulses of the ship, tens of ms long, and pieces of click trains.
+
+So the table gets four measured columns and a grade, chosen by looking at the first sample. That makes it exploratory until the second round.
+
+- `sharp_db`: how far the clicks stand out from the sound a few ms before and after them. `near`: other clicks from within 1 ms of the direction in the 3 s before and after. `delay_sd_ms`: spread of the delay in the coda.
+- `likely`: a logistic score of these three, fitted to the first 140 rows. Leaving out one encounter at a time, rows at 0.5 or more were right in 31 of 40 cases.
+- The flag `double`: a row with the rhythm of a run that began up to 1.5 s earlier, so probably its echo. There are 10 on the development dates.
+
+**The second sample is the test.** 130 rows nobody has judged: 45 likely ones with many whales, 45 with few, 20 unlikely ones of each, with 10 hidden codas and 10 empty places. Two new agents, the same rule. The weights and the limit of 0.5 stay as they are. `likely` is called reliable for a group if at least 80% of its rows with 0.5 or more are correct and the lower limit is above 65%, as before. Otherwise the card gives the share and says so.
+
+**Hidden real codas are run again.** In the first run the loud codas cut out for hiding included rows that are not codas. Now only rows with `likely` of 0.5 or more are used. The first run gave, at 18–24 dB, 0.76, 0.50 and 0.32 found whole with 0–2, 3–5 and 6 or more directions.

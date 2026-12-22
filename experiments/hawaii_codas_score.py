@@ -1,7 +1,7 @@
 """Usage: python3 -I experiments/hawaii_codas_score.py
 
 Prints every number of hawaii-codas-card.md from the committed tables: what the finder misses, what the two blind judges
-made of its codas, how good the directions are, and echo doubles. Needs numpy.
+made of its codas, how good the directions are, and echo doubles. Needs numpy and scipy.
 """
 
 import csv
@@ -12,6 +12,9 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import hawaii_codas as hc  # noqa: E402
+
 JUDGES = ("1", "2")
 GOOD = ("C", "B")
 
@@ -132,25 +135,25 @@ def spread_and_echoes():
     codas = [r for r in read("hawaii-codas.csv") if r["kind"] == "coda"]
     t = np.array([float(r["start"]) for r in codas])
     clicks = [np.concatenate([[0], np.cumsum([float(g) for g in r["gaps_ms"].split()])]) / 1000 for r in codas]
-    print("\n== Echo doubles: pairs of rows with the same gaps, each click within 1.5 ms, 25 ms to 1.5 s apart")
-    lags = []
+    print("\n== Echo doubles: pairs of codas with the same rhythm, 25 ms to 1.5 s apart, and 5 to 60 s apart for chance")
     for name in sorted({r["encounter"] for r in codas}):
         at = [i for i, r in enumerate(codas) if r["encounter"] == name]
-        close = far = pairs = many = 0
+        n = {(k, side): [0, 0] for k in ("close", "far") for side in (True, False)}
         for i in at:
             for j in at:
                 lag = t[j] - t[i]
-                if 0.025 < lag < 60 and (lag < 1.5 or lag > 5):
-                    same = len(clicks[i]) == len(clicks[j]) and np.abs(clicks[i] - clicks[j]).max() < 0.0015
-                    if lag < 1.5:
-                        close, pairs = close + same, pairs + 1
-                        if same:
-                            lags.append((name, round(lag, 3), float(codas[j]["delay_ms"]) - float(codas[i]["delay_ms"])))
-                    else:
-                        far, many = far + same, many + 1
-        print(f"{name}: {close} of {pairs} pairs; 5 to 60 s apart {far} of {many}")
-    print("   lag (s) and change of delay (ms):", lags[:12])
-    for flag in ("loose", "endfire", "echo", "edge", "turning"):
+                if 0.025 < lag < 1.5 or 5 < lag < 60:
+                    side = abs(float(codas[j]["delay_ms"]) - float(codas[i]["delay_ms"])) < 1
+                    cell = n["close" if lag < 1.5 else "far", side]
+                    cell[0], cell[1] = cell[0] + hc.copied(clicks[i], clicks[j]), cell[1] + 1
+        print(f"{name}:", "; ".join(f"{k}, {'within 1 ms of delay' if side else 'other directions'} {a} of {b}"
+                                    for (k, side), (a, b) in n.items()))  # fmt: skip
+    plain = [r for r in codas if set(r["flags"].split()) <= {"turning"}]
+    print("== Spread of the delay within unflagged codas (ms), median and 90%, by loudness")
+    for low, high in ((7, 12), (12, 16), (16, 22), (22, 60)):
+        q = [float(r["delay_sd_ms"]) for r in plain if low <= float(r["level_db"]) < high]
+        print(f"{low}-{high} dB: {np.median(q):.3f}, {np.percentile(q, 90):.3f} (n {len(q)})")
+    for flag in ("loose", "endfire", "echo", "double", "edge", "turning"):
         print(f"flag {flag}: {sum(flag in r['flags'].split() for r in codas)} of {len(codas)} codas")
 
 

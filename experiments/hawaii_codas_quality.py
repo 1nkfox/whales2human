@@ -3,8 +3,8 @@
 How good is hawaii-codas.csv? Development encounters only. The rules are in hawaii-codas-plan.md. Tasks:
   plant   hides codas in the recordings and counts what the finder returns: --out/planted.csv
   draw    draws the blind sample as pictures: --out/pictures/*.png, and the answers: --out/key.csv
-  score   compares the judges' files (hawaii-codas-judge-*.csv) with hawaii-codas-key.csv, and prints every number of
-          the data card from the committed tables; needs no audio
+  draw-second  the same for the second sample, which tests the column `likely`
+hawaii_codas_score.py then prints the numbers.
 Needs numpy, scipy and flac; draw also needs matplotlib.
 """
 
@@ -23,6 +23,7 @@ import hawaii_codas as hc  # noqa: E402
 
 ac = hc.ac
 DEVELOPMENT = ("2017-07-16", "2017-07-19", "2017-07-31", "2017-09-18", "2017-10-28")
+KEY = "number class encounter start end delay_ms kind flags stratum hidden".split()
 SEED = 1062
 LEVELS = (6.0, 24.0)  # dB over noise of hidden codas
 CUT = (60, 340)  # samples of a real click taken along on both sides of its peak: 1.2 and 6.8 ms
@@ -50,11 +51,14 @@ def all_runs(data, e, pool):
 
 
 def donors(data, e, runs):
-    """Sounds of up to 40 loud clean codas: per coda the clicks' offsets (s), waveforms on the three hydrophones, peak
+    """Sounds of up to 40 loud clean codas that the table calls likely: per coda the clicks' offsets (s), waveforms on the three hydrophones, peak
     energy of the middle click, and delay. The waveforms keep what the sea did to them on the way to each hydrophone."""
     (a, b), c, ratio = e["wire"]
     good = [r for r in runs if r[5] == "coda" and r[4] >= DONOR and r[6] <= hc.STRAY and r[1] - r[0] < 2.5]
     good = [r for r in good if abs(r[3]) < e["full"] - hc.END and not hc.echoed(r[7])]
+    with (HERE / "hawaii-codas.csv").open(newline="") as f:
+        likely = {r["start"] for r in csv.DictReader(f) if r["encounter"] == e["encounter"] and float(r["likely"]) >= 0.5}
+    good = [r for r in good if f"{r[0]:.4f}" in likely]
     rng, out = np.random.default_rng(SEED), []
     for k in rng.permutation(len(good))[:40]:
         t0, t1, n, delay, *_, gaps = good[k]
@@ -195,6 +199,29 @@ def sample(data, pool):
     return [out[k] for k in rng.permutation(len(out))], [windows[k] for k in rng.permutation(len(windows))]
 
 
+def second_sample():
+    """Codas nobody has judged yet, to test the column `likely`, whose weights were fitted to the first sample."""
+    rng, out = np.random.default_rng(SEED + 1), []
+    with (HERE / "hawaii-codas-key.csv").open(newline="") as f:
+        seen = {(r["encounter"], r["start"]) for r in csv.DictReader(f)}
+    with (HERE / "hawaii-codas.csv").open(newline="") as f:
+        codas = [r for r in csv.DictReader(f) if r["kind"] == "coda" and (r["encounter"], r["start"]) not in seen]
+    codas = [r for r in codas if r["encounter"] in DEVELOPMENT]
+    for part, likely, n in (("many", True, 45), ("few", True, 45), ("many", False, 20), ("few", False, 20)):
+        some = [r for r in codas if part_of(r["encounter"], float(r["start"])) == part]
+        some = [r for r in some if (float(r["likely"]) >= 0.5) == likely]
+        for k in rng.permutation(len(some))[:n]:
+            r = some[k]
+            out.append(("coda", r["encounter"], float(r["start"]), float(r["end"]), float(r["delay_ms"]), "coda",
+                        r["flags"], f"{part} {'likely' if likely else 'unlikely'}"))  # fmt: skip
+    for what in ["hidden"] * 10 + ["empty"] * 10:
+        name = DEVELOPMENT[rng.integers(5)]
+        e = hc.encounters()[name]
+        t = start_of(e, list(e["files"])[rng.integers(1, len(e["files"]) - 1)]) + rng.uniform(8, 48)
+        out.append((what, name, t, t + rng.uniform(0.4, 1.5), rng.uniform(-0.85, 0.85) * e["full"], what, "", ""))
+    return [out[k] for k in rng.permutation(len(out))]
+
+
 def part_of(name, t):
     """Many or few clicking whales, by detection: 53, 121, 291, 264 and 266 against 58 to 63, 123 and 287."""
     if name == "2017-07-19":
@@ -316,6 +343,13 @@ def window(job):
     plt.close(fig)
 
 
+def draw_second(data, out, pool):
+    (out / "pictures").mkdir(parents=True, exist_ok=True)
+    rows = pool.map(picture, [(data, out, k + 1, x) for k, x in enumerate(second_sample())], chunksize=2)
+    with (out / "key.csv").open("w", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows([KEY, *rows])
+
+
 def draw(data, out, pool):
     for folder in ("pictures", "windows"):
         (out / folder).mkdir(parents=True, exist_ok=True)
@@ -324,25 +358,20 @@ def draw(data, out, pool):
     with (out / "windows.csv").open("w", newline="") as f:
         rows = [[f"W{k + 1:02d}", name, f"{t:.3f}", part] for k, (name, t, part) in enumerate(windows)]
         csv.writer(f, lineterminator="\n").writerows([["window", "encounter", "start", "stratum"], *rows])
-    head = "number class encounter start end delay_ms kind flags stratum hidden".split()
     rows = pool.map(picture, [(data, out, k + 1, x) for k, x in enumerate(items)], chunksize=2)
     with (out / "key.csv").open("w", newline="") as f:
-        csv.writer(f, lineterminator="\n").writerows([head, *rows])
+        csv.writer(f, lineterminator="\n").writerows([KEY, *rows])
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
-    ap.add_argument("task", choices=("plant", "draw", "score"))
+    ap.add_argument("task", choices=("plant", "draw", "draw-second"))
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--out", type=Path, default=Path("."))
     args = ap.parse_args()
-    if args.task == "score":
-        import hawaii_codas_score
-
-        return hawaii_codas_score.main()
     with multiprocessing.get_context("fork").Pool(args.procs) as pool:
-        {"plant": plant, "draw": draw}[args.task](args.data, args.out, pool)
+        {"plant": plant, "draw": draw, "draw-second": draw_second}[args.task](args.data, args.out, pool)
 
 
 if __name__ == "__main__":
