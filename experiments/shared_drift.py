@@ -1,214 +1,213 @@
-"""T02 / #443. One fresh change in relative arrival time. Errors in microseconds."""
-from bisect import bisect_left
+"""See shared-drift-plan.md for the forecast and comparisons."""
+import argparse
+import csv
 from collections import Counter, defaultdict
-from datetime import datetime
-from itertools import combinations
+from dataclasses import dataclass
+from decimal import Decimal
+from hashlib import sha256
+from itertools import accumulate
+from math import log
 from pathlib import Path
-import sys
+from statistics import mean, median
 
-import numpy as np
-
-from .shared_audio import FS
-
-US = 1e6/FS
-
-
-def day(stem):
-    form = stem.split('.')[-1] if '.' in stem else stem[-15:]
-    return datetime.strptime(form, '%y%m%d%H%M%S' if '.' in stem else '%Y%m%d_%H%M%S').date()
+PIN = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
+DEV = 'sw106a sw114b sw119a sw061b sw078a sw085a sw090a'.split()
+LATER = 'sw091a sw097a sw100b sw103a sw115b sw133a sw134a'.split()
+S = 10**9
+MS = S//1000
 
 
-def series(t, lag, counts):
-    active = []
-    for i, now in enumerate(t):
-        active = [h for h in active if now-t[h[-1]] <= 1.5*FS]
-        linked = [h for h in active if abs(lag[i]-lag[h[-1]]) <= 16]
-        if any(now-t[h[-1]] < .020*FS for h in linked):
-            counts['subpulse'] += 1
-            continue
-        if len(linked) == 1:
-            h, = linked
-            h.append(i)
-        else:
-            if linked:
-                counts['ambiguous'] += 1
-                active = [h for h in active if h not in linked]
-            h = [i]
-            active.append(h)
-        yield tuple(h[-4:])
+@dataclass(frozen=True)
+class Row:
+    line: int
+    tag: str
+    rec: str
+    role: int
+    focal: str
+    marks: tuple
+    complete: bool
+
+    @property
+    def t(self):
+        return self.marks[0]
+
+    @property
+    def end(self):
+        return self.marks[-1] if self.complete else None
+
+    @property
+    def gap(self):
+        return self.marks[1]-self.t if len(self.marks) > 1 else None
 
 
-def distinct(a, b, t, lag):
-    if any(abs(lag[i]-lag[j]) < 48 for i in a for j in b):
-        return False
-    diffs = sorted(t[i]-t[j] for i in a for j in b)
-    if min(map(abs, diffs)) < .030*FS or any(y-x <= .012*FS for x, y in zip(diffs, diffs[2:])):
-        return False
-    # Reject if a single affine time map could connect any two triples.
-    for x in combinations(a, 3):
-        for y in combinations(b, 3):
-            lower, upper = .98, 1.02
-            for i, j in combinations(range(3), 2):
-                dt, du = t[x[j]]-t[x[i]], t[y[j]]-t[y[i]]
-                lower = max(lower, (du-.003*FS)/dt)
-                upper = min(upper, (du+.003*FS)/dt)
-            if lower <= upper:
-                return False
-    return True
-
-
-def forecast(a, b, t, lag):
-    ta, tb = np.diff(t[list(a)]), np.diff(t[list(b)])
-    scale = US*np.median(tb)
-    da, db = np.diff(lag[list(a)]), np.diff(lag[list(b)])
-    va, vb = scale*da/ta, scale*db/tb
-    base = np.median(np.r_[va[:2], vb])
-    delta = (va[2]-va[:2].mean())/4
-    own = (vb[2]-vb[:2].mean())/4
-    return np.array([base, base+delta, base-delta, 0., np.median(vb), base+own, US*da[2]/4])
-
-
-def measure(path):
-    with np.load(path) as data:
-        pulses, ac, end = data['pulses'], data['ac'], float(data['hi'])
-    t = pulses[:, 0].astype(int)
-    lag, sign, clip = pulses[:, 1], np.sign(pulses[:, 2]), pulses[:, 3]
-    counts = Counter(pulses=len(t))
-    seq = list(series(t, lag, counts))
-
-    def peak(hist):
-        return ac[list(hist)].mean(axis=0)[:, 288:961].argmax(axis=1)+288
-
-    valid = []
-    for k, h in enumerate(seq):
-        if len(h) != 4 or any(sign[i] != sign[h[0]] for i in h):
-            continue
-        g = np.diff(t[list(h)])
-        if .30*FS <= min(g) and max(g) <= 1.40*FS and 2*max(g) <= 3*min(g):
-            counts['regular'] += 1
-            if any(clip[i] for i in h):
-                counts['saturated'] += 1
-            else:
-                valid.append(k)
-    steps = [t[seq[k][-1]] for k in valid]
-    for k in valid:
-        b = seq[k]
-        i = b[-1]
-        if t[i] < 60*FS or t[i] > (end-1.55)*FS:
-            counts['edge'] += 1
-            continue
-        left = bisect_left(steps, t[i]+.05*FS)
-        right = bisect_left(steps, t[i]+.50*FS+1)
-        a = next((seq[m] for m in valid[left:right] if distinct(seq[m], b, t, lag)), None)
-        if a is None:
-            counts['alone'] += 1
-            continue
-        issue = t[a[-1]]+.05*FS
-        pa, pb = peak(a), peak(b)
-        strong = int(max(abs(pa[1]-pa[0]), abs(pb[1]-pb[0])) <= 19 and min(abs(pa-pb)) >= 48)
-        predicted = forecast(a, b, t, lag)
-        state, hit = 'missing', -1
-        for nxt in seq[k+1:]:
-            j = nxt[-1]
-            if t[j]-t[i] > 1.5*FS:
-                break
-            if abs(lag[j]-lag[i]) <= 16:
-                hit = j
-                if t[j] <= issue:
-                    state = 'underway'
-                elif len(nxt) < 2 or nxt[-2] != i or sign[i] != sign[j]:
-                    state = 'competing'
-                elif clip[j]:
-                    state = 'clipped'
-                else:
-                    state = 'scored'
-                break
-        counts[state] += 1
-        actual = (lag[hit]-lag[i])*US if state == 'scored' else None
-        print('trial', path.stem, *a, *b, hit, state, strong, *pa, *pb, actual, *predicted)
-        if state != 'underway':
-            yield strong, predicted, actual
-    print('file', path.stem, dict(counts))
-
-
-def aggregate(rows, strict):
-    rng = np.random.default_rng(285)
-    bounds, errors, nulls = [], [], []
-    total = missed = wins = losses = 0
-    for date, files in sorted(rows.items()):
-        scores, shifts = [], np.zeros(999)
-        unknown = 0
-        risk = 0.
-        for _, group in sorted(files.items()):
-            ok = []
-            for shape, pred, actual in group:
-                if strict and not shape:
-                    continue
-                if actual is None:
-                    unknown += 1
-                    risk += abs(pred[1]-pred[0])
-                else:
-                    ok.append((pred, actual))
-            if not ok:
+def read(path, tags):
+    by_rec, by_tag = defaultdict(list), defaultdict(list)
+    with path.open(encoding='utf8', newline='') as f:
+        for number, r in enumerate(csv.DictReader(f), 2):
+            if r['Tag'] not in tags:
                 continue
-            p, y = map(np.array, zip(*ok))
-            diff = y-p[:, 0]
-            offsets = rng.integers(len(p), size=999)
-            rotated = (p[:, 1]-p[:, 0])[(np.arange(len(p))[None, :]-offsets[:, None]) % len(p)]
-            shifts += (abs(diff)-abs(diff-rotated)).sum(axis=1)
-            scores.extend(abs(p-y[:, None]))
-        n = len(scores)
-        total += n
-        missed += unknown
-        arr = np.asarray(scores).reshape(-1, 7)
-        gain = arr[:, 0]-arr[:, 1]
-        wins += int((gain > 0).sum())
-        losses += int((gain < 0).sum())
-        if n+unknown:
-            bounds.append((gain.sum()+risk*np.array([-1, 1]))/(n+unknown))
-        if n:
-            errors.append(arr.mean(axis=0))
-            nulls.append(shifts/n)
-        print('date', strict, date, len(files), n, unknown, gain.sum(), risk,
-              *(arr.mean(axis=0) if n else []))
-    if not errors:
-        print('empty', strict, missed, np.mean(bounds, axis=0) if bounds else None)
-        return
-    mae = np.mean(errors, axis=0)
-    gains = np.subtract(*np.array(errors).T[:2])
-    tail = (1+np.sum(np.mean(nulls, axis=0) >= gains.mean()-1e-10))/1000
-    print('summary', strict, total, missed, wins, losses, len(gains), (gains > 0).sum(),
-          *mae, 'saved', gains.mean(), 'tail', tail, 'bounds', *np.mean(bounds, axis=0))
-    if len(gains) > 1:
-        omit = (gains.sum()-gains)/(len(gains)-1)
-        print('omit', strict, omit.min(), omit.max())
+            n = int(r['nClicks'])
+            gaps = []
+            for j in range(1, n):
+                v = round(Decimal(r.get(f'ICI{j}') or '0')*S)
+                if v <= 0:
+                    break
+                gaps.append(v)
+            ticks = tuple(accumulate(gaps, initial=round(Decimal(r['TsTo'])*S)))
+            row = Row(number, r['Tag'], r['REC'], int(r['Whale']), r['Focal'],
+                      ticks, len(ticks) == n)
+            by_rec[row.tag, row.rec].append(row)
+            by_tag[row.tag].extend((t, number) for t in ticks)
+    # Retrospective check, including rows outside the chosen excerpt.
+    crowded = set()
+    for marks in by_tag.values():
+        marks.sort()
+        for i, (t, line) in enumerate(marks):
+            for j in range(i+1, len(marks)):
+                u, other = marks[j]
+                if u-t > 2*MS:
+                    break
+                if line != other:
+                    crowded.update((line, other))
+    return by_rec, crowded
 
 
-def synthetic():
-    # Fixed sources at +/-25 degrees from broadside. Only the receiver rotates.
-    # B4 is t=0. Hold timing fixed. Change receiver phase, not caller behaviour.
-    a, b = tuple(range(4)), tuple(range(4, 8))
-    t = np.rint(FS*np.array([-1.87, -1.16, -.45, .26, -2.40, -1.60, -.80, 0., .80]))
-    for period in (5, 10, 20, 40):
-        error = []
-        for phase in np.arange(360):
-            tilt = np.sin(2*np.pi*t/(period*FS)+np.deg2rad(phase))
-            lag = FS*9.1/1500*np.sin(np.deg2rad(np.repeat([25, -25], [4, 5])-tilt))
-            assert distinct(a, b, t, lag) and max(abs(np.diff(lag[4:]))) <= 16
-            assert max(abs(np.diff(lag[:4]))) <= 16
-            error.append(abs(forecast(a, b, t, lag)-US*(lag[8]-lag[7])))
-        print('synthetic', period, *np.mean(error, axis=0))
+def equal_date(pairs):
+    dates = defaultdict(list)
+    for day, value in pairs:
+        dates[day].append(value)
+    if not dates:
+        return None
+    return round(mean(mean(values) for values in dates.values()), 6)
+
+
+def show(rows, labels):
+    print('columns', *labels)
+    for label in ['all']+sorted({q.day for q in rows})+sorted({f for q in rows for f in q.flags}):
+        group = [q for q in rows if label in ('all', q.day) or label in q.flags]
+        print(label, len(group), len({q.day for q in group}),
+              *(equal_date((q.day, x) for q in group for x in [q.stats[i]])
+                for i in range(len(labels))))
+    print('drop one date, last column',
+          [(day, equal_date((q.day, q.stats[-1]) for q in rows if q.day != day))
+           for day in sorted({q.day for q in rows})])
+
+
+@dataclass
+class Trial:
+    rows: tuple
+    stats: tuple
+    flags: list
+    aux: tuple
+
+    @property
+    def day(self):
+        return self.rows[0].tag
+
+
+def select(seq, counts):
+    issued = defaultdict(list)
+    queries = []
+    for a in seq:
+        decision = a.t+600*MS
+        h = [r for r in seq if a.t-30*S <= r.t < a.t]
+        recent = {r.role: r for r in h if r.role != a.role}
+        if len(recent) < 2:
+            counts['few roles'] += 1
+            continue
+        if len({r.t for r in h}) < len(h) or any(
+                not r.complete or not r.gap or r.end >= a.t for r in h):
+            counts['history'] += 1
+            continue
+        if not a.gap or a.marks[1] > decision or any(
+                a.t <= r.t <= decision and r != a for r in seq):
+            counts['cue or concurrent start'] += 1
+            continue
+        b, c = sorted(recent.values(), key=lambda r: -r.t)[:2]
+        counts['issued'] += 1
+        issued[a.role].append(a)
+        d, e = [next((r for r in seq if r.t > decision and r.role == z.role), None)
+                for z in (b, c)]
+        if any(r and r.t-decision < 100*MS for r in (d, e)):
+            counts['early'] += 1
+            continue
+        if not d or not e or max(d.t, e.t)-decision > 12*S:
+            counts['missing pair'] += 1
+            continue
+        if abs(d.t-e.t) <= 25*MS or not d.gap or not e.gap:
+            counts['close or missing opening'] += 1
+            continue
+        queries.append((a, b, c, d, e, h))
+
+    for a, b, c, d, e, h in queries:
+        base = (log(b.gap)+log(c.gap))/2
+        target = (log(d.gap)+log(e.gap))/2
+        past = mean(median([log(z.gap) for z in h if z.role == r.role][-3:]) for r in (b, c))
+
+        def error(z):
+            return abs(.75*base+.25*log(z.gap)-target)
+
+        stay, cue = abs(base-target), error(a)
+        shifted = [error(r) for r in issued[a.role] if r != a]
+        flags = ['outside' if (a.gap-b.gap)*(a.gap-c.gap) > 0 else 'inside']
+        early, late = sorted((d, e), key=lambda r: r.t)
+        flags.append('concurrent' if late.t < early.marks[1] else 'separate')
+        if shifted:
+            flags.append('rotatable')
+        closer = sum(abs(log(y.gap/a.gap)) < abs(log(x.gap/a.gap))
+                     for x, y in ((b, d), (c, e)))
+        yield Trial((a, b, c, d, e), (stay, cue, abs(past-target), stay-cue),
+                    flags, (mean(shifted) if shifted else None, closer))
+
+
+def report(trials):
+    show(trials, ['stay', 'cue', 'median', 'saving'])
+    print('closer counts', Counter(q.aux[1] for q in trials))
+    print('outside closer counts', Counter(q.aux[1] for q in trials if 'outside' in q.flags))
+    print('shifted', equal_date((q.day, q.aux[0]) for q in trials if q.aux[0] is not None))
+    print('distinct returns', len({r.line for q in trials for r in q.rows[-2:]}))
+    # Force one forecast per unordered pair. Extremes need not be attainable online.
+    pairs = defaultdict(list)
+    for q in trials:
+        pairs[q.day, tuple(sorted(r.line for r in q.rows[-2:]))].append(q.stats[-1])
+    print('distinct pairs and gain bounds', len(pairs),
+          *(equal_date((day, fn(values)) for (day, _), values in pairs.items())
+            for fn in (min, max)))
+
+
+def panel(path, tags, details):
+    data, crowded = read(path, tags)
+    counts, trials = Counter(), []
+    for seq in data.values():
+        seq.sort(key=lambda r: (r.t, r.line))
+        counts['starts'] += len(seq)
+        trials.extend(select(seq, counts))
+    print(tags[0], len(data), 'recording keys', dict(counts))
+    trials.sort(key=lambda q: (q.day, q.rows[0].t, q.rows[0].line))
+    used = set()
+    for trial in trials:
+        ids = {r.line for r in trial.rows}
+        if not ids & crowded:
+            trial.flags.append('clear')
+        ids = {r.line for r in trial.rows[-2:]}
+        if not ids & used:
+            trial.flags.append('disjoint')
+            used.update(ids)
+    print('scored', len(trials), 'distinct rows', len({r.line for q in trials for r in q.rows}),
+          'recording keys', len({(q.day, q.rows[0].rec) for q in trials}))
+    report(trials)
+    if details:
+        for q in trials:
+            print('rows', *(r.line for r in q.rows), 'stats', *(round(x, 8) for x in q.stats),
+                  'flags', *q.flags)
 
 
 if __name__ == '__main__':
-    cache, manifest, survey = sys.argv[1:]
-    rows = defaultdict(dict)
-    for line in Path(manifest).read_text().splitlines():
-        s, _, name, *_ = line.split()
-        if s == survey:
-            stem = Path(name).stem
-            rows[day(stem)][stem] = list(measure(Path(cache)/(stem+'.npz')))
-    assert rows
-    for strict in (False, True):
-        aggregate(rows, strict)
-    synthetic()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('path', type=Path)
+    parser.add_argument('--details', action='store_true')
+    opts = parser.parse_args()
+    if sha256(opts.path.read_bytes()).hexdigest() != PIN:
+        raise ValueError('Check S19A file version')
+    for group in (DEV, LATER):
+        panel(opts.path, group, opts.details)

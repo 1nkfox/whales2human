@@ -7,11 +7,18 @@ both. It also helped with two stationary sources and a rotating
 receiver. A successful forecast of the recording need not imply
 a change in either whale.
 
+**Retire Change on the reused CCES panel.** The 9,784 scores on
+15 dates clear the coverage minimum. Change saves only .193 µs
+against the required .5 µs and loses to Hold (15.776 vs 14.439 µs).
+The [planned rule](../../experiments/stereo-drift-plan.md#defeat-conditions)
+therefore rejects this forecast on that panel. The simpler rule
+is a separate comparison. PASCAL and new CCES remain inconclusive.
+
 [PR #443](https://github.com/DenisSergeevitch/whales2human/pull/443)
 · @vezmenov with OpenAI Codex for design, analysis and verification.
 [Original plan](https://github.com/vezmenov/whales2human/blob/ec961bb451d833bf822a49f6b20cb80c8f273b4c/experiments/shared-drift-plan.md)
-· [Decisions](../../experiments/shared-drift-plan.md)
-· [Replay](../../experiments/README.md#shared-drift).
+· [Decisions](../../experiments/stereo-drift-plan.md)
+· [Replay](../../experiments/README.md#stereo-drift).
 Exploratory follow-up to [two-buoy pace](array-pace.md)
 and [#285](https://github.com/DenisSergeevitch/whales2human/pull/285),
 which tried using A's latest lag change to update a stationary B.
@@ -107,8 +114,11 @@ and differ by ≥.5 ms between paths on both. It is an audit.
   dates. Mean saving .193 µs, below .5, with leave-one-date-out
   range −.088 to +.358. Shape improves on 11/14 dates with
   omission range +.852 to +1.778 but still loses to Hold.
-  [Date rows](../../experiments/README.md#shared-drift) include
-  days without scores.
+  [Date rows](../../experiments/stereo-dates.csv) include
+  days without scores in all panels, with and without Shape.
+  [New trials](../../experiments/stereo-new.csv) and [reused trials](../../experiments/stereo-reused.csv)
+  include all 32 new scores, all reused scores and unresolved forecasts.
+  [Check the errors without audio](../../experiments/README.md#recount-stereo-errors).
 - **Timing control.** Rotate the correction independently within
   each file's scored sequence, 999 draws including possible zero
   offsets, adding one to tail count and denominator. New and reused

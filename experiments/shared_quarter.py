@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 
-from .shared_drift import day, FS, US
+from .stereo_drift import day, FS, US
 
 
 def errors(a, b, j, t, lag):
