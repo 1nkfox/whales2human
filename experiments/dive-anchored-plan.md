@@ -53,3 +53,11 @@ Frozen before any voice count was computed around dives. Owner: @siriusfreak. Ag
 The analysis is exploratory with respect to the encounters.
 
 > **Reference correction, 2026-12-21** (added after review; the plan text above is unchanged). The `LITERATURE.md` link on line 3 points to a page that is not in this branch. The design cited there is Quick & Janik 2012, *Proc R Soc B*, [doi:10.1098/rspb.2011.2537](https://doi.org/10.1098/rspb.2011.2537).
+
+> **Rules taken from #128, stated here, 2026-12-22** (added after review; the plan text above is unchanged). The link on line 13 points to [`voice-quorum-plan.md`](https://github.com/siriusfreak/whales2human/blob/f7fb0d9/experiments/voice-quorum-plan.md), frozen in `f7fb0d9` (tag `archive/voice-quorum-pre-takeover` on the fork); that file is not on `main`. The rules this plan takes from it:
+>
+> - **Tags.** The 21 S19A tags with a 10 Hz S06 `prh10.mat` file and focal labels: sw061b, sw078a/b/c, sw085a, sw090a/b, sw091a/b, sw097a, sw100a/b, sw103a, sw106a/b, sw114a/b, sw115b, sw119a/b and sw133a. sw134a (12.5 Hz) and sw133b (no focal labels) are excluded.
+> - **Pressure quality.** Exclude a tag if more than 1% of its usable samples have depth below −5 m.
+> - **End of the usable record.** As amended in the #76 plan: the record ends at the start of its final run of depth below 1 m lasting to the end of the file, if that run is at least 10 minutes long; the earlier suspected releases flagged in the W02 replay (sw078a 35600 s, sw090b 32485 s, sw119a 33470 s, sw119b 31620 s) are used where they apply. Usable samples stop 60 s before it, and samples with NaN depth or acceleration are unusable.
+> - **Wearer signature.** The median IPI of the wearer's focal codas, required from at least 10 such codas. Before computing it, drop every coda that a role- and IPI-blind cross-tag link credits to the wearer on both tags (a doubled coda). Tags without a signature (sw078b, sw114a, sw115b) count every non-focal coda as another voice.
+> - **Other voices.** Non-focal codas whose IPI lies more than 0.10 ms from that signature. Distinct voices among the codas in a window: sort their IPIs and start a new voice whenever an IPI exceeds the current voice's first IPI by more than 0.10 ms.

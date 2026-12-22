@@ -14,7 +14,7 @@ The [plan](../../experiments/dive-anchored-plan.md) was frozen in commit [`557fc
 
 - **Dives.** 141 surface stays of at least 3 minutes ended in a dive. 63 abstained for lack of 2 longer matched stays. In 67 of the 78 scored dives no other voice is annotated in the pre-dive window or any matched window, so only 11 dives can move the score.
 - **By date.** Of 10 dates with at least 3 dives, the sum is positive on 1 and negative on 4.
-- **Driver.** The positive total comes from one dive on sw061b (2 March 2015), with 47 codas in its last 2 minutes. Without that tag, S = −2.4.
+- **Driver.** The positive total comes from one dive on sw061b (2 March 2015), with 47 codas in its last 2 minutes. Without that tag, S = −2.4. Without the tag with the most dives, as the plan asks (sw078c, 9 dives): S = +3.23, upper p 0.28.
 - **Verdict:** **B** under the frozen rule (no excess beyond time at the surface). This is a **low-sensitivity null**, not support for the surface-clock explanation: annotated calls precede only 2 of 78 dives, and nearly every matched window is empty.
 - **Dive accounting.** This implementation scores 78 dives. The second implementation, written only from the plans, scored 72, because it dropped the three tags without a voice signature (sw078b, sw114a, sw115b, 6 dives, all with zero voices in both windows). Both give S = +3.23 and the same verdict.
 
@@ -27,4 +27,4 @@ The [plan](../../experiments/dive-anchored-plan.md) was frozen in commit [`557fc
 
 **Next test.** Measure coding coverage first: when were the tag audio files annotated? Then repeat the dive-anchored count only in segments with documented annotation, or with an automatic coda detector (Gubnitsky et al. 2025) run on raw tag audio.
 
-[Plan](../../experiments/dive-anchored-plan.md) · [Replay](../../experiments/README.md#dive-anchored-voices) · [Quorum test](voice-quorum.md) · [T01](../current/dive-intention.md) · [Log](../../LOG.md)
+[Plan](../../experiments/dive-anchored-plan.md) · [Replay](../../experiments/README.md#dive-anchored-voices) · [Quorum test (#128)](https://github.com/siriusfreak/whales2human/blob/308143000/theories/failed/voice-quorum.md) · [T01](../current/dive-intention.md) · [Log](../../LOG.md)
