@@ -828,6 +828,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #431](https://github.com/DenisSergeevitch/whales2human/pull/431). No discovery changed. The [Irish bearing test](theories/failed/irish-pass.md) missed its minimum improvement even allowing every missing target to help. No progress check passed.*
 
+*Reviewed 2026-12-21 on [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257). **One finding added**: [hunting whales share a depth](discoveries/shared-depth.md) in the same minute. One day supplies half of it, and strangers from other days at the same ranges reach +0.21 of +0.35, so range may explain this season. In two other seasons strangers give 0, seen after the scores, one of them exploratory. A drift towards the neighbours' depth is not settled: the planned forecast used the future, and the corrected one does not clearly beat neighbours from the same day (p = 0.051). One of four predictions failed. The progress bar does not move, because a shared food layer would explain it.*
+
 *Reviewed 2026-12-21 in [PR #432](https://github.com/DenisSergeevitch/whales2human/pull/432). No discovery changed. The [Spanish survey](theories/failed/spanish-bearing.md) gave only eight targets on one pair and favored the equal-weight own correction. No progress check passed.*
 
 *Reviewed 2026-12-21 in [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456). No discovery changed. The [four-channel forecast](theories/failed/four-channel-pace.md) lacked overlapping trains on enough dates and lost across prior turns. Shifting one channel alone retained many 1995 matches. No progress check passed.*
