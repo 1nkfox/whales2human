@@ -1,0 +1,33 @@
+# Can an array query recover individual marks in ungrouped mono audio?
+
+Before mono scores. #1612 took pre-grouped candidates and found
+47/64 earlier associations. #1435 used inferred click times as input.
+Here remove all timing and grouping input from the receiving side.
+Keep the AMAR384 query train and coarse -51 s correction, use raw
+AMAR705 channel 2 rather than its channel 1 trigger stream. Both
+channels participate in the four-channel reference, so this is not
+validation by an independent receiver label.
+
+Primary queries are the same 64 transfer rows as #1612. Extract all
+channel 2 #1060 initial peaks (8 dB, 12 ms spacing), before coherence
+or species filters. Score the same [9.01,19) pool against the same
+[11.02,16) query with +/-2 s search, 1 ms grid and 5 ms tolerance.
+Choose peak count maximum as in #1612. Require >=4, >=70%, and a
+two-hit lead over the best lag outside +/-20 ms from the winner.
+Issue the closest peak within tolerance per query mark with earlier
+peak breaking ties. Deduplicate identical peak indices within a query.
+
+A predicted mark is correct if within 1 ms of a reference mark of
+the earlier linked 705 track. Match one-to-one in chronological order.
+Report precision including all unconfirmed picks, count on other
+tracks, and recall against every linked-track mark in the pool.
+A recovered query requires >=4 correct and >=80% of its picks correct.
+Compare to the identical scorer with pooled SW times (no labels),
+to channel 1 peaks, and to time-reversed query intervals on channel 2.
+Require >=90% pooled precision, >=40% of queries recovered, >20 points
+more recovery than reversed and positive gain omitting each date.
+Report days, earliest per file-local pairing and second clock-screen
+subset separately. For false link sensitivity pair the unchanged
+queries with each other time window in their file. Report issue
+rate (require <=5%) regardless of track labels. Reference sparsity,
+relative path delays, echoes and shared detections can bias either way.
