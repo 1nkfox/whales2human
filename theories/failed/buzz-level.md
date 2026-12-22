@@ -542,6 +542,26 @@ pressure calibration on the original files, then trace the same
 pulse train across both recordings before scoring any movement.
 [Source check](../../experiments/README.md#virginia-deployment-check).
 
+### Azores buzzes attributed to other whales
+
+In [Fernandes, Table 4.1](../../SOURCES.md#s300n-azores-buzz-labels),
+`nfbz` marks a buzz attributed to a whale other than the tag wearer.
+The two recordings are **23 days apart**. Each is a separate lead
+for finding the arrival on a receiver.
+
+| Azores tag | Date | All buzz labels | Other whale | Possibly another whale | Longest depth span at clicks |
+| --- | --- | ---: | ---: | ---: | ---: |
+| sw20_161a | 9 June 2020 | 418 | 40 | 9 | 248.54 s |
+| sw20_184a | 2 July 2020 | 63 | 1 | 0 | 213.54 s |
+
+The thesis gives counts. I could not find the two annotation files,
+paired audio or an identified sender for any of the 41 labels.
+Even with exact times, [depth at clicks](../../SOURCES.md#s300t-time-and-depth-at-clicks)
+never covers 300 s with gaps at most 3 s on either tag.
+Both dates are excluded before scoring. To test these cases we need
+the original timed labels, audio on both whales to check the same
+train, and continuous pressure on the receiving tag.
+
 ### Why 328 nonfocal buzzes do not supply 328 arrivals
 
 The [3S click-train release](../../SOURCES.md#s300a-buzz-arrival-audit)

@@ -237,6 +237,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass) | [S300V](#s300v-what-can-be-verified) checks the timing control on every April pressure tick, the Delaware profile links, Azores figures and later submissions. Replayed the existing scores. |
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-mean.md) | [S300L](#second-by-second-depth-on-254c) checks one-second depth alignment on 254c. [S300M](#s300m-deep-dive-and-minute-means) checks new submissions, Delaware tags and Azores catalogs. Bound turns from Norwegian minute means and check short depth bins and own buzzes. [S300Z](#s300z-azores-overlap-and-short-depth-bins) adds Azores clocks and checks all six Norwegian tags. [S300T](#s300t-time-and-depth-at-clicks) checks time and depth in the per-click table. [Third wearer](theories/failed/buzz-level.md#a-third-whale-on-12-september) reuses [S148M](#s148m-norwegian-minute-records) for training, [S160W](#s160w-norway-2019-paired-tags) for 255b/c/d flags and separate pressure sensitivity (Table 1 note 2), [S164F](#s164f-double-deployments) PDF pp. 21, 27, 36, 57 for wearer identities, baseline and omitted d plot. [S300F](#s300f-norwegian-depth-plots) supplies 2017 and 2019 curves to [check turns between readings](theories/failed/buzz-ffi.md) using S148M, S160W and [S101T](#s101t-paired-tag-times). Recheck [S300T](#s300t-time-and-depth-at-clicks) click sequences against those plots and [S101B](#s101b-buzz-tables) own buzz annotations. Check [S300A](#s300a-buzz-arrival-audit) reconstructed positions for direct travel. Use S160W baseline depths and flags for [within-dive timing](theories/failed/buzz-ffi.md#does-timing-matter-within-a-dive) following [#547](https://github.com/DenisSergeevitch/whales2human/pull/547). Check [motion since each fix](theories/failed/buzz-ffi.md#motion-between-position-estimates) with S300A and S148M. Check [missing candidates](theories/failed/buzz-ffi.md#four-of-seven-misses-had-no-nearby-rapid-candidate) with S300T, S160W and S164F. Compare [five positions](theories/failed/buzz-ffi.md#does-the-most-recent-minute-matter) in the same S160W and S148M histories after [#903](https://github.com/DenisSergeevitch/whales2human/pull/903). |
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md#a-virginia-pair-with-audio-on-both-tags) | [S300E](#s300e-virginia-pair) checks May 2025 overlap, wearer identities, pressure calibration, audit symbols and figure resolution. |
+| 2026-12-22 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md#azores-buzzes-attributed-to-other-whales) | Check [S300N](#s300n-azores-buzz-labels) label totals and tag dates against [S300T](#s300t-time-and-depth-at-clicks) depth coverage. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1578,6 +1579,46 @@ following article deposits. No additional scores or data redistribution.
   [Release scope](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e),
   v1.0.0, derived tables CC BY 4.0. The release omits raw audio
   and the identity crosswalk. CETI 2024 supplies buzz-level validation.
+
+## S300N Azores buzz labels
+
+João Miguel Alves Rodrigues Fernandes (2025), NOVA University Lisbon,
+[Exploring Sperm Whale Vocalization Patterns through Unsupervised Learning](https://hdl.handle.net/10362/200044).
+Credit the University of the Azores for the DTAG recordings and the
+biologists for manual labels. The [catalog](https://run.unl.pt/entities/publication/1e54ff4b-50ac-4af3-8c4e-54e0e1558fce)
+lists CC BY 4.0. The thesis also states terms for academic copying.
+No licence assumed for tag files. No source files redistributed.
+
+[PDF](https://run.unl.pt/server/api/core/bitstreams/721406c6-d891-4764-86ea-d26029e18827/content#page=38)
+SHA-256 `36f6757ab14f8fe45b3ea0a13c57282481c047aec3838eed4632fa739ed2186e`.
+Read §§4.1–4.2 and Table 4.1 (PDF pp. 38–40). Check column positions.
+The single `pbz` belongs to 184a and nine `pnfbz` to 161a. The buzz
+columns sum to 369 + 40 + 9 and 61 + 1 + 1. The original deposit
+lists the thesis alone. It names sw20_161aaud.txt and sw20_184aaud.txt.
+
+For [T-300](theories/failed/buzz-level.md#azores-buzzes-attributed-to-other-whales)
+group each tag with its [S300T](#s300t-time-and-depth-at-clicks) namesake.
+Assume shared deployments, with timing between releases unresolved.
+Reuse the [coverage rule](experiments/buzz-click-plan.md) on these
+two single tags. No new outcome test. From the root with
+[P and Q](experiments/README.md#depth-at-click-times) run
+
+```sh
+"$P" - "$Q/clall.txt" <<'PY'
+from pathlib import Path
+import sys
+from experiments.buzz_click_table import read, spans
+data, _ = read(Path(sys.argv[1]))
+for tag in ('sw20_161a', 'sw20_184a'):
+    t = data[tag][1]
+    longest, windows = spans(t)
+    print(tag, len(t), round(longest, 2), len(windows))
+PY
+```
+
+Expect 68,008 and 26,136 distinct times with depth, 248.54 and
+213.54 s, zero qualifying spans. A separate scan of sorted decimal
+times reproduced both maxima.
 
 ## S300E Virginia pair
 
