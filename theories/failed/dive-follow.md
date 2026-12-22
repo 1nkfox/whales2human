@@ -19,7 +19,7 @@ We count pairs of events by two whales within 120 seconds. For chance, every eve
 ## How strong a habit would have shown?
 
 **We notice whales late.** @yesetsissenov [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/1523) and we confirm it with our own clicks. Of 297 held-out starts, 42% have clicks from the same direction going back more than 30 s before the start we counted, and 14% more than 100 s. Empty directions give 1%.
-Falling silent has the same flaw: in 46% of 273 cases faint clicks go on for more than 30 s, in 22% for more than 100 s. Our tracker needs clear clicks with a surface echo, so it misses the faint ones at both ends.
+Falling silent has the same flaw: in 46% of 273 cases faint clicks go on for more than 30 s, in 22% for more than 100 s. @DenisSergeevitch had found it in the audio of one recorder, where 10 of 26 ends were not silent. So about half of our "silences" are false or early. Our tracker needs clear clicks with a surface echo and misses the faint ones at both ends.
 
 A follower who is noticed late can fall out of the two minutes. We planted followers again, now with the delays of real whales at the same recorder. The plan excludes a habit if it is found in 90% of runs. The smallest such habit, 1,000 runs each:
 
