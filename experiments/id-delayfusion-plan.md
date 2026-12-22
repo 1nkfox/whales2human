@@ -27,3 +27,15 @@ non-quota check at the 70th percentile of real training scores
 per model, with the same rule across additional files. Report the
 original five dates with whole dates held out for calibration as
 a diagnostic only. This is about proxy labels and offline ranks.
+
+## Timing diagnostic after observing the main result
+
+Compare a model with delay availability alone added to local logits.
+For an alignment check keep the fitted full model fixed. Rotate the
+entire vector of candidate coincidences by a common nonzero number
+of query positions within each multi-seed block of the interior
+sample. Draw shifts independently per block, leaving singleton
+queries fixed. Re-rank the real marks at the same file quotas for
+999 draws with RNG seed 1648. Report how many observations can
+change. This is a specificity diagnostic. Within-block activity
+and ordering can violate exchangeability.
