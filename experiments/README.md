@@ -192,7 +192,7 @@ The [separate extensions](galapagos-ocean/extensions/) preserve those 103 dates,
 
 ## Search clicks and movement
 
-[T-687](../theories/failed/search-effort.md) · [Plan, input versions and replay](search-effort/README.md). On 5,726 forecasts adding the other tag’s change in click pace increased mean squared error from .180180 to .180244. The independent calculation also covers 1,308 separate April forecasts.
+[T-687](../theories/failed/search-effort.md) · [Plan, input versions and replay](search-effort/README.md). Adding the other tag’s change in click pace increased mean squared error on both clocks (.180180 to .180244 originally, .179993 to .180071 after correction). [Replay both fits, rotations and 1,308 separate April forecasts without Mendeley](search-effort/README.md#replay-without-mendeley).
 
 ## Other recordings
 

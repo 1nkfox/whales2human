@@ -1087,7 +1087,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @egbred · [#1238](https://github.com/DenisSergeevitch/whales2human/pull/1238) | [T-749 · Caller labels from two tags](theories/current/two-tag-labels.md) | Wording follow-up to [#749](https://github.com/DenisSergeevitch/whales2human/pull/749): [#748](https://github.com/DenisSergeevitch/whales2human/pull/748), whose `views.csv` S3 and the pulse intervals read, was merged on 2026-12-22 with that file unchanged, so the notes calling them provisional are lifted, here in the #749 row too. Nothing was rerun. No new data or external material. |
 | 2026-12-20 | @vsem-azamat · [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) | [W04 outside its launch comparison](discoveries/fourth-click-new-encounters.md) (T-28) | [S28V](#s28v-caribbean-repertoires) · New input. Frozen W04 rule scored on sheet `FULL` rows from 1981–1995 and 2018–2020 (all 2005–2016 rows dropped); derived [per-case](experiments/w04-transfer-cases.csv) and [per-date](experiments/w04-transfer-by-date.csv) tables, CC BY 4.0. [S28M](#s28m-mediterranean-dialects) · New input. Structural counts only (codas, click counts, eligible W01/W04 openings); no outcome scored; counts shared under CC BY-SA 4.0. [S01](#s01-dominica-dialogues) · Reuse of `DominicaCodas.csv` 2005–2012 rows to check our W04 reimplementation against the published row (4/11, 6/271, 4/7 vs 1). |
 | 2026-12-22 | @lemonleks · [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171) | [T-1171 Side by side](theories/current/side-by-side.md) | [S08](#s08-hawaiian-array): 899 consecutive minutes around detections 53, 121 and 123, 287 and 291, 264 and 266 ([names and MD5](experiments/beat-clicks.md5)). [Click times and directions of every followed track](experiments/beat-pace-trains.txt) of the three scored encounters are committed as text, tables of all clicks ([hashes](experiments/beat-pace.sha256)) are linked from a branch of our fork. No audio redistributed. |
-| 2026-12-21 | @ormeilu · [#687](https://github.com/DenisSergeevitch/whales2human/pull/687) | [T-687](theories/failed/search-effort.md) | Reuse [S687C](#s687c-search-clicks) marks and clocks from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) and [S06](#s06-depth-and-posture) v2 sensor data as in [#496](https://github.com/DenisSergeevitch/whales2human/pull/496). Compare changes in regular click intervals with later acceleration variability using [T-18](theories/failed/acceleration.md) and [S18](#s18-tag-fields). Check repeated wearers via the [T-210 key](experiments/recipient-sex-plan.md#before-scoring) derived from [S196T](#s196t-tag-inventory) and [S19A](#s19a-retagged-deployment). [S687F](#s687f-search-behaviour) for context only. |
+| 2026-12-21 | @ormeilu · [#687](https://github.com/DenisSergeevitch/whales2human/pull/687) | [T-687](theories/failed/search-effort.md) | Reuse [S687C](#s687c-search-clicks) marks and clocks from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) and [S06](#s06-depth-and-posture) v2 sensor data as in [#496](https://github.com/DenisSergeevitch/whales2human/pull/496). Compare changes in regular click intervals with later acceleration variability using [T-18](theories/failed/acceleration.md) and [S18](#s18-tag-fields). Check repeated wearers via the [T-210 key](experiments/recipient-sex-plan.md#before-scoring) derived from [S196T](#s196t-tag-inventory) and [S19A](#s19a-retagged-deployment). [S687F](#s687f-search-behaviour) for context only. Updated 2026-12-22 with [S06 summaries](experiments/search-effort/README.md#what-the-summary-contains), [S429C](#s429c-click-times-of-tagged-sperm-whales) alias and the clock corrections from #429 and [#531](experiments/ascent-steps.md). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5920,12 +5920,12 @@ cue rates to inform passive acoustic density estimation via cue counting](https:
 Project, the DTAG field teams and the click analysts for collection
 and detections. The [supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
 links `clall.txt` (SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`).
-Full manuscript credits and separate file terms unclear. No external
-code executed or source tables redistributed.
+This is the same file and checksum as [S429C](#s429c-click-times-of-tagged-sperm-whales).
+S687C is an alias. See S429C for authorship and terms. No click
+records redistributed or external code executed.
 
 [T-687](theories/failed/search-effort.md) reuses @lazarevtill's
-[S429C](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
-and [clock estimates](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26).
+[clock estimates](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26).
 See [#488](https://github.com/DenisSergeevitch/whales2human/pull/488) on
 the April uncertainty and [#472](https://github.com/DenisSergeevitch/whales2human/pull/472)
 on two-window pace changes. Use `tag`, `sss` and `z` for sw14_119a/b,
@@ -5933,8 +5933,16 @@ sw15_061b/c, 078a/c, 090a/b and 091a/b. Align by tag time, detect
 similar runs, measure median gaps and check depths. [Input hashes](experiments/search-effort/inputs.sha256)
 also pin Jacobs et al. [S06 v2](#s06-depth-and-posture), CC BY 4.0,
 for the same deployments. Use `fs`, `p`, `pitch` and `A` for depth,
-speed, tilt and variability of acceleration magnitude. Aggregate results
-and source locators only.
+speed, tilt and variability of acceleration magnitude.
+
+[Derived movement CSV](experiments/search-effort/motion.csv.gz) from
+Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian
+Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, *The active space
+of sperm whale codas* ([Mendeley Data v2, 2024](https://doi.org/10.17632/msvscjgtfp.2)).
+We selected sensor endpoints, calculated log SD over 5 or 10 s,
+deduplicated and rounded the values. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Rebuild and verify](experiments/search-effort/README.md#from-the-original-sensors).
+The [revised clocks](experiments/ascent-steps.md) use the same encounters.
 
 ## S687F Search behaviour
 

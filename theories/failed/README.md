@@ -623,6 +623,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Another tag predicts a return on beat two](missed-search-beat.md) | The cue saved .00033 nats on 879 targets and lost on alternate clocks. | Keep B's prior rate of double gaps. It helped across four separate regions. |
 | [T02 · Activity switch](activity-switch.md) | 176/999 timing shifts matched or beat the gain on 338 forecasts. Error rose on the best documented nearby pair. | Calibrate to each animal and measure arrivals on new nearby pairs. |
 | [T-1226 · Weighting recent feeding buzzes](buzz-weights.md) | Only 6/81 clock settings saved .001 over count. Retuning the five weights could not secure that gain across settings. | Test the two-minute gap on new nearby pairs. Actual timing lost to within-dive rotations on 241. |
-| [T-687 · Faster search clicks predict more activity in another whale](search-effort.md) | Three date gains were smaller together than one loss. B’s own history scored best overall. | Check response sensitivity and clock alignment before interpreting small gains. |
+| [T-687 · Faster search clicks predict more activity in another whale](search-effort.md) | The March 2 loss outweighed three small gains on both clock readings. B’s own history scored best overall. | Check response sensitivity and clock alignment before interpreting small gains. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
