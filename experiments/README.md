@@ -29836,6 +29836,31 @@ python3 -I experiments/hydrocue.py "$D/S19A/roles.csv" "$D" --details
 
 Expect 491 and 187 starts. H3 savings +2.0228% and −5.2049%. Cases show tag, CSV line and cue followed by H1–H3 triples for actual, prior, history, augmented and rotated values. Date rows show count, mean cue, slopes, losses and individual wins. The post hoc review rows give continuing cases, Pearson and Spearman correlations and the smallest Pearson correlation after dropping one row with forecasts fixed. Summary rows give counts, four losses, percent saving and its omission range. No manual scoring. Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). The first sample corresponds to time zero. Intervals include their left edge and exclude the right, at 10 Hz except 12.5 Hz for 134a. Avoid the first sample, the last minute and time from 30 s before possible release on development. Annotation precision does not establish clock accuracy.
 
+## Coda 1431
+
+[Vertical travel over a fixed turn angle](../theories/failed/coda-1431.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/dfaf4c4aa54c820e4230707360ce82a146595d45/experiments/yaw-gated-depth-plan.md)
+
+Use Python 3.11+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1431.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1431_check.py experiments/coda_1431.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+Expect no diff on 61,897 case rows and all scores. Both programs share the validated T-1219 loader and fold and print logic. The check uses coda_1219_check.py for independent cue, copy and binning logic. It walks signed angle boundaries step by step and counts neighbors by full distances. Allow roughly two minutes on a laptop.
+
+- Flow lists B tag, grid size, regular A, survivors of the copy and motion screens, then those with a turn underway. The last two pairs count excluded and retained windows after requiring 30° in the past. Each pair gives triggers then other windows.
+- Case lists mode, B, second, cue, positive heading step, time band (0 up to 5 s, 1 up to 10 s, 2 longer), class (0 shorter, 1 equal or longer, 2 unfinished), rotated cue, spaced cue, three shared and three B-only votes including priors. The last fields are updated, shared, B-only and opposite losses and the binary gain on completed turns. Use losses at the relevant cue rows only.
+- Direction lists the three triggered class counts by B. Day gives eligible count, triggers, these three counts and spaced count, then mean losses in case order, actual gain minus rotated gain, completed binary gain and spaced gain. Mean weights dates equally. Expect base .58129725 updated and .58329003 shared. Early and late shift the second tag by −1 and +1 s. Net uses absolute net heading displacement.
+
 ## A masked spectral label
 
 [T-745 plan](bridgesound-plan.md) · [Report](../theories/current/bridgesound.md).
