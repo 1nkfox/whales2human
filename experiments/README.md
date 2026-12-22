@@ -21649,3 +21649,81 @@ within-segment substitution gave .623781 and .937810. This checks
 arithmetic on the same observations. The commands above reproduce
 the main analysis and diagnostics.
 
+## T-1047 · Sorting the four gaps preserved all 12 Caribbean unit classifications
+
+[Plan](unit-order-plan.md) · [Method](unit_order.py) · [Results](../theories/failed/unit-order.md) · @AlexVolkov31 · [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047)
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues). Python 3.12 standard library, pinned input hashes. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/unit_order.py "$D/S01/DominicaCodas.csv"
+```
+
+Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. Retire the added-order prediction. Test an independent EC2 collection with non-acoustic labels.
+
+## T02 · A local rhythm forecast improved on 107 returns but lost when rows could not repeat
+
+[Plan](local-echo-plan.md) · [Method](local_echo.py) · [Results](../theories/current/local-echo.md) · @AlexVolkov31 · [#1049](https://github.com/DenisSergeevitch/whales2human/pull/1049)
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues) · [S19A](../SOURCES.md#s19a-retagged-deployment) · [S28V](../SOURCES.md#s28v-caribbean-repertoires). Python 3.12 standard library, pinned input hashes. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/local_echo.py "$D/S01/DominicaCodas.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+The local rule cut error 36.2% vs repeating the wearer on 107 EC1 trials but raised it 16.3% on 83 disjoint trials. Inconclusive. Seek disjoint exchanges across new EC2 dates.
+
+## Two recent roles
+
+[T02 report](../theories/failed/trio-replies.md) · [Plan](trio-replies-plan.md) · [Pulse audit](trio-replies-audit.md) · [Audio lookup](trio-replies-links.md)
+
+Use the original S01 CSV from [Start with one file](#start-with-one-file) and the [S19A table](../SOURCES.md#s19a-retagged-deployment). S06 deployment names come from the tracked input manifest. With CPython 3.12.12, NumPy 2.5.5 and SciPy 1.18.1, from the checkout root, keep all downloaded material and outputs under an external `D`.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -I experiments/trio_replies.py "$D" --details > "$D/trio.txt"
+python3 -I experiments/trio_check.py "$D" "$D/trio.txt"
+```
+
+Expect 186 primary decisions, 52 scored, 36 vs 35 correct and a date-average gain of −0.105921 bits. The detail lines give panel, REC, S01 lines of A, B, C and the next start, the two-label window, scoring outcome or exclusion, shape advantage for B, both B probabilities and pulse audit. CSV line 1 is the header. Reverse time and the spent dates are separate. The independent script checks each primary line and probability. No manual labels are changed.
+
+For the optional post-score [S07](../SOURCES.md#s07-wham-clips) lookup, download files 1204 through 1422 from the pinned release. The scripts check [all 219 hashes](lead-runs/clips.sha256).
+
+```sh
+mkdir -p "$D/S07"
+url=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1204 1422)
+do
+    curl -fsSL --retry 3 "$url/$i.wav" -o "$D/S07/$i.wav" || break
+done
+python3 -I experiments/trio_links.py "$D" "$D/trio.txt"
+python3 -I experiments/trio_stitch.py "$D" --out "$D/turn-native.wav"
+```
+
+Expect 149 forward and zero reversed links. Files 1362 and 1382 share 4,621 frames. The optional reconstruction keeps both channels at 120 kHz, including surrounding audio. See [source credits](../SOURCES.md#s07-wham-clips) before sharing excerpts.
+
+## Caller transfer
+
+[T02 report](../theories/failed/caller-transfer.md) · [Plan](caller-transfer-plan.md) · [Follow-up](caller-transfer-followup.md)
+
+Use the two CSV files and output from [Two recent roles](#two-recent-roles). With CPython 3.12.12, NumPy 2.5.5 and SciPy 1.18.1, from the checkout root, keep all downloaded files and predictions outside the tree. Inputs and attribution in [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment), [S58B](../SOURCES.md#s58b-spectral-labels), [S182C](../SOURCES.md#s182c-click-spectra) and [S82R](../SOURCES.md#s82r-recording-identifiers).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S58B" "$D/S182C" "$D/voice"
+curl -fsSL 'https://osf.io/download/8jmp7/' -o "$D/S58B/codamd.csv"
+curl -fsSL 'https://osf.io/download/eqvt5/' -o "$D/S182C/clickspec.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv' -o "$D/S01/DominicaCodas.csv"
+curl -fsSL 'https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx' -o "$D/voice/Results.xlsx"
+python3 -I experiments/trio_replies.py "$D" --details > "$D/trio.txt"
+python3 -I experiments/caller_transfer.py "$D" --out "$D/identification.csv"
+python3 -I experiments/caller_replies.py "$D" "$D/trio.txt" --details
+python3 -I experiments/caller_check.py "$D" "$D/trio.txt" "$D/identification.csv"
+python3 -I experiments/caller_retrieval.py "$D"
+python3 -I experiments/caller_history.py "$D" --details
+```
+
+Add `--listen` to caller_retrieval.py after the optional [S07](../SOURCES.md#s07-wham-clips) download above. Expect 88 eligible audio links, one deployment. Without audio expect 65/91 in-gallery choices, 2/91 gated hits and 54/139 false accepts. The caller check recomputes all 230 combined blocks using separate scalar calculations. It takes the prior issued locators as given and checks 20 acoustic cases and 13 vs 9 wins using rational times. Use trio_check.py above to regenerate the original decision and probability audit. The extended output starts each acoustic case with match, REC, four S01 line numbers, local outcome, shape choice, acoustic decision, four S19A line numbers, four median IPIs in ms and two audit statuses (agreement only meaningful for original B/C). Historical scoring yields 199 and 507 cases. The S82R workbook reader uses the pinned first sheet and makes no network requests.
+

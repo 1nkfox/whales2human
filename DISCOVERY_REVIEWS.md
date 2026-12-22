@@ -1209,3 +1209,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1044](https://github.com/DenisSergeevitch/whales2human/pull/1044). No discovery changed. [T-1044](theories/failed/fifth-rank.md) found that a fifth-click timing rank raised three-second roll forecast error by 4.08% on later dates. The failed prediction leaves the listener stage unchanged.*
 
+*Reviewed 2026-12-21 in [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047). No discovery changed. [T-1047 · unit-order](theories/failed/unit-order.md) — Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. The new test classifies whole catalogues and does not change W04's fourth-click forecast.*
+
+*Reviewed 2026-12-21 in [#1049](https://github.com/DenisSergeevitch/whales2human/pull/1049). No discovery changed. [T02 · local-echo](theories/current/local-echo.md) — The local rule cut error 36.2% vs repeating the wearer on 107 EC1 trials but raised it 16.3% on 83 disjoint trials. Conditional next-call timing patterns do not establish a new listener response or change W03.*
+
+*Reviewed 2026-12-21 by @artkruglov in [#1050](https://github.com/DenisSergeevitch/whales2human/pull/1050). No discovery changed. The [T02 forecast](theories/failed/trio-replies.md) lost to prior activity and tempo. A [corrected pulse lookup](theories/failed/caller-transfer.md) and a short audio overlap clarify coverage without establishing the recipient. No progress stage changed.*
+
