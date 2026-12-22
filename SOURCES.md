@@ -974,6 +974,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @rskvazh · [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) | [T-1060 ADEON 3D listener](theories/failed/adeon-3d-listener.md) | New archive [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) (`ADEON3`/`ADEON4`, 4-ch 16 kHz / 24-bit AMAR FLACs at `BLE` and `SAV`: 7 spent dev files across 3 dates + 26 pre-registered untouched holdout files across 26 dates; 4 additional shallow `HAT`/`VAC` pilot files across 2 dates disclosed and excluded) and [SADEONP](#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) (hourly presence CSVs for metadata-only holdout selection — noting after review that `ADEON4_2019-10_SAV.csv` lacks a `ValidatedSeismic` column, so its 8 holdout dates [4 scored] were not seismic-screened — and Nov 2017–Jun 2018 prior-cruise CTD bottom sound-speed estimates). All 37 input checksums pinned in [adeon-listener.sha256](experiments/adeon-listener.sha256). Post-review correction (`dbfd89e8` / `ac943209`): removed undocumented 30-s track stitcher, added post-clustering multipath guard and calibration/Lloyd's mirror/placebo/SHA hardening, and corrected NOAA/Figshare attribution and prior-cruise CTD provenance; maintainer-review documentation update corrected the `0.35 deg/min` precision claim (`95%` t-CI `[−0.9069, +0.5829]`) and disclosed the missing `ValidatedSeismic` column in `ADEON4_2019-10_SAV.csv`; no rescoring, no new data or external material. No raw audio or source tables redistributed. |
 | 2026-12-22 | @lemonleks · [#1085](https://github.com/DenisSergeevitch/whales2human/pull/1085) | [T-1085 Has the other coda ended?](theories/failed/coda-end.md) | Reuse [S19A](#s19a-retagged-deployment) (`Tag`, `REC`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`), [S04](#s04-may-recordings) first worksheets, and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for dates by `codaNUM2018`, all checked by SHA-256, with the scripts of #465, #548, #738 and #929 at pinned commits. No new sources; nothing redistributed. |
 | 2026-12-22 | @lemonleks · [#1099](https://github.com/DenisSergeevitch/whales2human/pull/1099) | [T-1099 Joint starts and the last round](theories/failed/last-round.md) | Reuse [S19A](#s19a-retagged-deployment) (`Tag`, `REC`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`), [S04](#s04-may-recordings) first worksheets, and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for dates by `codaNUM2018`, all checked by SHA-256, through #1085's `coda_end.py` at `2d31c95b`. Cites Ridgway (2011), [doi:10.1121/1.3523431](https://doi.org/10.1121/1.3523431), abstract only, for dolphins' vocal response times, and Tyler Schulz's thesis ([S272S](#s272s-duet-transitions)) for the idea under test, read through a search service's summary because the archive refused our downloads. Nothing redistributed. |
+| 2026-12-22 | @AlexVolkov31 · [#1103](https://github.com/DenisSergeevitch/whales2human/pull/1103) | [T-1103](theories/failed/partner-bearing.md) | [S272S](#s272s-duet-transitions) · Table 8.1 marker and timing audit. Figs. 8.3–4 and 9.4–6 for positions, course and bearing checks on the 2004 Sargasso array. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3039,6 +3040,14 @@ rules](experiments/README.md#other-recordings) and
 [existing audio inventory](experiments/early-audio.sha256).
 See the [plan](experiments/duet-history-plan.md) for role, timing,
 pulse and waveform checks. No redistribution.
+
+[T-1103](theories/failed/partner-bearing.md) uses the Sargasso Sea field
+team's 2004 four-receiver array in the same thesis. Table 8.1 (p. 160)
+supplies times, pulse intervals and localization uncertainty for sessions
+051403 and 061703. Read relative positions in Figures 8.3–4 (pp. 164–165)
+and estimated orientations in Figures 9.4–6 (pp. 183–185). Compute angles
+to the other source. Credit Schulz and the field team for the recordings,
+synchronization and localization. No source graphics or raw audio included.
 
 ## PR14 Opening match
 
