@@ -27441,6 +27441,8 @@ No raw recordings, external annotations or sensor traces are redistributed.
 
 ## Joint settling
 
+[Follow-up to #1112 · Matching on recent movement and omitting dates](matched-settling-replay.md) · [#1768](https://github.com/DenisSergeevitch/whales2human/pull/1768)
+
 [T02 · Joint settling](../theories/current/joint-quiet.md) · [Plan](joint-quiet-plan.md)
 
 Use the retagged CSV from [S19A](../SOURCES.md#s19a-retagged-deployment)
