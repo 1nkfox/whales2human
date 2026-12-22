@@ -4,6 +4,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls with a slow ending. A separate result covers Dominica calls without a slow ending: there it stays alike for some seconds within one caller. Both are exploratory.*
 
+*Reviewed 2026-12-22 in [#1409](https://github.com/DenisSergeevitch/whales2human/pull/1409). No discovery changed and the progress bar is unchanged. [Fewer clicks at the weekend](theories/failed/weekend.md) off Dominica did not repeat on other Caribbean dates, and the Pacific control showed the same size.*
+
 *Reviewed 2026-12-22 in [#1365](https://github.com/DenisSergeevitch/whales2human/pull/1365). No discovery changed and the progress bar is unchanged. Call length and click count [did not follow the moon](theories/failed/moon.md) in the Pacific, and the Mediterranean and Dominica gave nothing clearer.*
 
 *Reviewed 2026-12-22 in [#1374](https://github.com/DenisSergeevitch/whales2human/pull/1374). No discovery changed and the progress bar is unchanged. [Neighboring gaps in a call](theories/current/inner-clock.md) are more alike than gaps two apart in three collections, which speaks against an inner clock. No single cause fits all three. Long even Pacific calls show no such order, and a slow last gap there is only weakly tied to the opening.*
@@ -2271,4 +2273,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357). No discovery changed. [Dive by dive or only from a common start?](theories/failed/stay-in-step.md) narrows [T-1351](theories/current/hunt-together.md). Six common ends of rests on four of nine dates carry the first-start result. Their own hunts and pauses in another order coincide as much as the real ones (+.31 vs +.29). No dive-by-dive adjustment is shown. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413). No discovery changed. [Waiting for the last click](theories/current/yield-turn.md) found no case where substituting an earlier length changed the verdict. This leaves the paired-start arrival result and all progress checks unchanged.*
 
