@@ -598,3 +598,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#228](https://github.com/DenisSergeevitch/whales2human/pull/228). No discovery changed. The [brief stroke dip forecast](theories/failed/stroke-dip.md) helped only two of four pairs and raised average error.*
 
+*Reviewed 2026-12-20 in [#249](https://github.com/DenisSergeevitch/whales2human/pull/249). No discovery changed. The [juvenile identity test](theories/failed/juvenile-voice.md) recovered only two of five 2020 names and had no recipient observations.*
+
