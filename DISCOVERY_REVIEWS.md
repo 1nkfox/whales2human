@@ -870,3 +870,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#707](https://github.com/DenisSergeevitch/whales2human/pull/707). No discovery changed. [T-707](theories/failed/tempo-turn.md) misses the 55% criterion. The later check depends on two single cases.*
 
+*Reviewed 2026-12-21 in [#708](https://github.com/DenisSergeevitch/whales2human/pull/708). No discovery changed. [T-708](theories/failed/shared-drift.md) fails the paired tempo prediction in development, with only four later cases.*
+
