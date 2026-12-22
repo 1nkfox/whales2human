@@ -94,7 +94,7 @@ def parse_csv(path, selected_tag, date):
                 start = Decimal(row["TsTo"])
                 intervals = tuple(Decimal(row[f"ICI{i}"]) for i in range(1, count))
                 role = int(row["Whale"])
-            except (ValueError, TypeError, ArithmeticError):
+            except (ValueError, TypeError, ArithmeticError, KeyError):
                 continue
             codas.append(Coda(row_number, row["REC"], role, start, count, intervals, date))
     return codas
@@ -248,6 +248,11 @@ def self_test():
     e_c, e_f, e_r, e_h, e_d = errors(exchange)
     assert e_c < min(e_f, e_h, e_d)
     assert abs(e_c - e_r) < 1e-12  # monotone input makes complement and reverse identical
+    irregular = coda([0.4, 0.2, 0.9, 0.15])
+    assert irregular.gaps("complement") == tuple(map(Decimal, ("0.2", "0.4", "0.15", "0.9")))
+    answer = coda([0.2, 0.4, 0.15, 0.9])
+    assert mse(answer.shape(), irregular.shape("complement")) < 1e-12
+    assert mse(answer.shape(), irregular.shape("reverse")) > 0.001
     print("SELF_TEST_OK", e_c, e_f, e_r, e_h, e_d)
 
 

@@ -41255,3 +41255,7 @@ P="$D/env/bin/python"; E=experiments/come-closer
 
 Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
 
+## Complement rhythm
+
+[T-1779](../theories/failed/complement-rhythm.md) · [Frozen plan](complement-rhythm-plan.md) · [Scores, inputs and commands](complement-rhythm-results.md) · [Scorer](complement_rhythm.py). Standard library only; pinned raw CSVs stay outside Git. Run `--self-test`, then `--gate`, then the full command in the result page. Expected primary result: 205 S01 exchanges, equal-date complement error 0.058114926 and combined contrast −0.038494982; all leave-one-date-out values negative.
+

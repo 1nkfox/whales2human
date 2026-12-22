@@ -66,6 +66,12 @@ less regular than after shifting one role. Other starts filled 58.77%
 of gaps vs 67.07% shifted by date. Adding the other start period
 and phase at click three failed to improve the pause forecast.
 
+[Reversing coda interval order](https://github.com/DenisSergeevitch/whales2human/pull/1775) and
+[exchanging long and short gap ranks](../failed/complement-rhythm.md)
+both lost to the listener's own previous coda and matched decoys on
+reused S01 exchanges. These are failed rhythm-transformation rules,
+not evidence against every joint change.
+
 In [T02-10](../failed/entry-density.md), four clicks by 400 ms failed to improve the main forecast of an early entry. On two later dates, shifting the cues preserved the apparent gain. Only eight May cases could vary under that comparison. The first-click question below remains open. Seek recordings with both opening speeds in the same localized exchanges and continuous coverage of each animal.
 
 [Caller identification by type](caller-by-type.md) used one complete

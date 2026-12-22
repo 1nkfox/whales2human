@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1779 · A listener answers by exchanging long and short gaps](complement-rhythm.md) | Rank inversion lost to own history, forward A, reverse A and matched decoys on 205 reused exchanges; combined −0.038495. | Freeze one biologically motivated contrast on independently localized, untouched encounters. |
 | [T-1699 · Inside a clan calls differ more the farther apart the whales are](dialect-map.md) | Choice of types +10% from 500 to 10,000 km (p .032, limit .025, a second program misses it but would find it in only 34% of tries), form +29% (p .16). | Deal out the positions of sites and not of pairs. Two sites of one clan share only 28% of their mix of types. |
 | [T-1605 · Common calls wear down like common words](worn-words.md) | One type is not shorter in the clan that uses it more: +6.1% in the Pacific (p .90), −4.3% off Dominica (p .16). | Compare one type with itself between groups, with the group as the unit. |
 | [T-1607 · The last call of an exchange announces the end](last-word.md) | The last call is as long as other late calls of the same whale and type (+0.1%, −3.1 to +3.4). No switch of type (p .97) and no last word for the opener (p .24). | Ask for a listed call after the end, or the end may belong to the annotator. |
