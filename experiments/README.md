@@ -32556,6 +32556,213 @@ Own, Shared, adjusted, saving and worst and best saving under
 earlier assignments. The summary uses equal date weights except
 where explicitly pooled.
 
+## Level and pace
+
+[Plan](beam-pace-plan.md) · [Results and controls](../theories/current/beam-pace.md)
+· [BOMBYX](../SOURCES.md#s2bm-bombyx)
+· [Bleik](../SOURCES.md#s382b-bleik-stereo)
+· [CCES](../SOURCES.md#s279a-california-current-audio)
+· [Adrift](../SOURCES.md#s285a-adrift-markers).
+Set D to an empty external directory with about 20 GB free.
+Tested with Python 3.14.8 at repository root. Object lists
+give drift, file, generation, bytes and SHA-256. [Selection](beam_select.py)
+compares the [102 files](beam-cces.sha256) to live inventory.
+The other steps depend only on pinned inputs. The last set
+uses the larger #415 manifest as an exploratory challenge.
+
+```sh
+mkdir -p "$D"
+prefix=https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects
+for k in 1 2; do
+  f=41598_2022_5917_MOESM${k}_ESM.wav
+  curl -fsSL --retry 2 "$prefix/$f" -o "$D/$f"
+done
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/98j23jpzfn/files
+if ! test -f "$D/bleik.wav"; then
+  curl -fsSL --retry 2 "$base/18cffda6-7c75-42b6-a689-cd27a3d128a5/file_downloaded" -o "$D/bleik.wav"
+fi
+curl -fLsS --retry 2 https://raw.githubusercontent.com/SAEL-SWFSC/Adrift/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data/AllDetections_wGPS.csv -o "$D/AllDetections_wGPS.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+"$P" -I experiments/beam_select.py "$D"
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/swfsc/audio/cces
+while read -r d n g bytes sha; do
+  if ! test -f "$D/$n"; then
+    curl -fsSL --retry 3 "$base/swfsc-cces_$d/audio/$n?generation=$g" -o "$D/$n"
+  fi
+done < experiments/beam-cces.sha256
+for s in bombyx pilot before after cces; do
+  "$P" -I experiments/beam_audio.py "$D" "$D" "$s" > "$D/$s-detect.log"
+  "$P" -I experiments/beam_pace.py "$D" "$s" > "$D/$s.log"
+  "$P" -I experiments/beam_check.py "$D" "$D" "$D/$s.log" > "$D/$s-check.log"
+  grep -E '^(mean|subset|support 1)' "$D/$s.log"
+  grep -A2 '^independent' "$D/$s-check.log"
+done
+q="$D/extra"
+mkdir -p "$q"
+url=https://raw.githubusercontent.com/vezmenov/whales2human/f659e155fdd8fe8f9500be3399173cad2dc64ecf/experiments
+curl -fsSL --retry 2 "$url/late-cces.sha256" -o "$q/late-cces.sha256"
+while read -r d n g bytes sha; do
+  if ! test -f "$q/$n"; then
+    curl -fsSL --retry 3 "$base/swfsc-cces_$d/audio/$n?generation=$g" -o "$q/$n"
+  fi
+done < "$q/late-cces.sha256"
+"$P" -I experiments/beam_audio.py "$q" "$q" challenge > "$q/challenge-detect.log"
+"$P" -I experiments/beam_pace.py "$q" challenge > "$q/challenge.log"
+"$P" -I experiments/beam_check.py "$q" "$q" "$q/challenge.log" > "$q/challenge-check.log"
+grep -E '^(mean|subset|support 1)' "$q/challenge.log"
+grep -A2 '^independent' "$q/challenge-check.log"
+"$P" -m experiments.beam_summary "$D" cces > "$D/summary.log"
+"$P" -m experiments.beam_summary "$q" challenge > "$q/summary.log"
+grep -E '^(files|mean|native|first|pooled)' "$D/summary.log" "$q/summary.log"
+```
+
+[Detections](beam_audio.py) give sample rate, peaks, matches,
+excluded zero lags, retained and clipped. In the [trial log](beam_pace.py)
+each trial lists file, waveform test flag, state, A rise, B
+rise, earlier A rise, four A samples then four B samples,
+return (−1 if missing), two peaks per path in ms and nine
+predictions in ms. Date and mean errors follow the same order
+of Last, median, Shared, A rise, opposite, B rise, earlier A,
+adjusted Last and always. Group 1 requires the waveform check.
+Support shows date, scored, warned, unresolved and warned
+unresolved before the subset repetitions. Expect 0
+warnings among 56 scores in BOMBYX clip 2 (all 56 unflagged),
+no Bleik pairs, 19 warnings among 480 CCES scores and 38
+among 1,469 in the extra files.
+[Recount](beam_check.py) checks all forecasts and remeasures
+native delays. [Summary](beam_summary.py) gives each warning,
+counts, the first-issue check and the all-nine native subset.
+
+### Recount the 480 CCES forecasts
+
+Run `python3 -I experiments/beam_review.py` from the root with only
+the standard library. The [reader](beam_review.py) checks the
+[SHA-256 values](beam-review.sha256) for the [rows](beam-trials.csv)
+and the [102-file roster](beam-cces.sha256). Of 511 pairs passing
+the waveform screen, 3 were underway, 18 missing, 9 competing and 1
+clipped. Expect 480 scores on 12 dates, 19 warnings, 12 helped and
+76.848403 / 77.359892 / 77.182041 ms for Last / Shared / Shorten.
+
+File stems index NOAA SWFSC [S279A](../SOURCES.md#s279a-california-current-audio).
+Each row gives status, four arrivals on each path and the first B
+candidate (−1 if missing) as 96 kHz sample indices. Four internal
+peak delays are in samples, one per path and channel. The last two
+fields give the rise from the preceding three A levels in dB per
+channel. Require both ≥6. Only a scored hit defines the target.
+These derived values let a reviewer recompute the waveform gate
+on retained pairs, the warning and all three errors. Detection,
+pair selection and exclusions upstream still require the recordings.
+
+To regenerate after the CCES run above, use its cache and cces.log.
+
+```sh
+"$P" -I experiments/beam_review.py "$D" > "$D/beam-trials.csv"
+cmp "$D/beam-trials.csv" experiments/beam-trials.csv
+```
+
+## Stereo drift
+
+[Evidence](../theories/current/shared-drift.md) · [Plan and decisions](stereo-drift-plan.md)
+· [Detector](shared_audio.py) · [Forecast](stereo_drift.py) ·
+[Independent recount](stereo_check.py) · [Quarter-step comparison](shared_quarter.py).
+
+Use Python 3.14.8 at the repository root. Set D to a new external
+directory. Allow about 20 GB for original files plus several GB
+for extracted features. Checksums are verified on input. A partial
+download must be replaced with its complete pinned object before
+rerunning. No manual annotation. [Source credits](../SOURCES.md#s285p-pascal-recordings).
+
+```sh
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+curl -fsSL --retry 3 https://raw.githubusercontent.com/SAEL-SWFSC/Adrift/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data/AllDetections_wGPS.csv -o "$D/markers.csv"
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/swfsc/audio
+for m in drift repeat; do
+  list=experiments/shared-$m.sha256
+  while read -r s d n g bytes sha; do
+    if ! test -f "$D/$n"; then
+      curl -fsSL --retry 3 "$base/$s/swfsc-${s}_$d/audio/$n?generation=$g" -o "$D/$n"
+    fi
+  done < "$list"
+  "$P" -m experiments.shared_audio "$D" "$D" "$list" > "$D/$m-detect.log"
+done
+for test in pascal cces repeat; do
+  s=$test
+  list=experiments/shared-drift.sha256
+  if test "$test" = repeat; then
+    s=cces
+    list=experiments/shared-repeat.sha256
+  fi
+  log="$D/$test.log"
+  "$P" -m experiments.stereo_drift "$D" "$list" "$s" > "$log"
+  "$P" -I experiments/stereo_check.py "$D" "$D" "$log" "$list" "$D/markers.csv" "$s" > "$D/$test-check.log"
+  "$P" -m experiments.shared_quarter "$D" "$log" > "$D/$test-quarter.log"
+  grep -E '^(summary|empty|omit)' "$log"
+  cat "$D/$test-check.log"
+  grep -E '^(quarter|rotation only)' "$D/$test-quarter.log"
+done
+```
+
+Look for 232 PASCAL files with zero paired trials. CCES scores
+32 new and 9,784 reused cases. Summary fields are waveform screen,
+scored, unknown, wins and losses over Base, contributing dates and
+dates helped, then seven errors in µs (Base, change, opposite, hold,
+B median, B change, simple step), gain, rotation tail and bounds.
+Date lines give screen, date, files, scored, unknown, summed saving,
+unresolved radius and errors. Trial lines give file stem, zero-based
+pulse indices for A, B and first return (−1 missing), status,
+waveform flag, four internal peaks in samples, observed increment
+and forecasts. See synthetic lines for fixed-direction periods.
+
+The check reads cached detections, reselects histories, verifies
+every trial and remeasures the delays from FLAC. Expect 99/101 and
+21,683/22,939 native matches, and 27 and 8,324 complete cases.
+Quarter lines report subset, rows, dates, dates beating hold, then
+hold, simple step, own, earlier, opposite and rotation-adjusted
+errors and the least favorable per-date saving.
+
+### Recount stereo errors
+
+Run `python3 -I experiments/stereo_review.py` from the root. Only the
+standard library is needed. The [reader](stereo_review.py) checks
+[SHA-256 values](stereo-review.sha256) for both tables and rosters,
+then rebuilds all seven date-weighted errors from the trial values.
+Expect 0 scores for PASCAL, 32 on two dates for new CCES (Base
+24.477, Change 21.911, Hold 21.886 µs) and 9,784 on 15 dates
+for reused CCES (15.969, 15.776, 14.439 µs).
+
+- [Dates](stereo-dates.csv) includes all 19 / 5 / 23 panel dates
+  twice. Shape 0 includes every issued forecast, Shape 1 restricts
+  to the waveform subset. Empty errors mean no scores. Gain sum is
+  total Base error minus Change error. Radius sums absolute forecast
+  corrections for unresolved cases. All error columns are in µs.
+- [New trials](stereo-new.csv) and [reused trials](stereo-reused.csv) include issued forecasts after excluding
+  returns already underway. The 33 new rows cover all 32 new scores
+  and one missing return. Row is a one-based line in the [new](shared-drift.sha256)
+  or [repeat](shared-repeat.sha256) roster. A4, B4 and hit are zero-based
+  detector indices (−1 for missing). Shape 1 marks a passing pair.
+  Six lag changes in µs are scaled by median B interval divided by
+  the corresponding interval. Simple is one quarter of A's final
+  unscaled change. Actual is the measured B increment, blank if
+  unresolved. Values are rounded to seven decimals.
+- NOAA SWFSC [S285P](../SOURCES.md#s285p-pascal-recordings) and
+  [S279A](../SOURCES.md#s279a-california-current-audio) supply the
+  original recordings. The tables check scoring conditional on
+  detection. Signal extraction and assignment require the FLACs.
+
+Regenerate after the three runs above, keeping the logs and cache.
+
+```sh
+for table in dates new reused; do
+  "$P" -I experiments/stereo_review.py "$D" "$table" > "$D/stereo-$table.csv"
+  cmp "$D/stereo-$table.csv" "experiments/stereo-$table.csv"
+done
+```
+
 ## W04 blind recount
 
 [T-63](../theories/current/w04-recount.md) has a [frozen plan](w04-blind-recount-plan.md) and no counter yet. Under the frozen identification rule no target could be located in the public audio checked, so no clip exists. Two checks can be repeated. Both need numpy and scipy and were tested with Python 3.14.10, numpy 2.5.5, scipy 1.18.1 and flac 1.5.0. Both commands read `experiments/w04-transfer-cases.csv` as last changed in commit `421478dcbdbd654063467a243d5aa24dbabfb4f0` on [#28](https://github.com/DenisSergeevitch/whales2human/pull/28), SHA-256 `71aa89c761d3f69995dafb7bbffcacdb37212b0186289ee23790bb9ee556ac60`. #28 is merged, and main holds the same file. Run from the clone's root and check it first:

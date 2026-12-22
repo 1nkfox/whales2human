@@ -1121,6 +1121,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #378](https://github.com/DenisSergeevitch/whales2human/pull/378) | [T01](theories/failed/slow-ascent.md) | [S378O](#s378o-male-slow-clicks), [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Extract male slow-click groups, check elapsed time and forecast another tag’s five-minute depth from earlier motion. Reuse 18 July 2005 and train on other S23 baselines. Consult [S148M](#s148m-norwegian-minute-records) elapsed coverage and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157) only to consider alternate clocks for a reported audio gap. |
 | 2026-12-20 | @vezmenov · [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410) | [T02 / #410](theories/failed/paired-drifters.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers) · 31 new stereo files from drifts 23–28, fractional start logs, Pm marker timing and one inter-drifter distance. |
 | 2026-12-21 | @vezmenov · [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415) | [T02 / #415](theories/failed/late-arrivals.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · 39 PASCAL and 117 CCES stereo recordings, Pm times and survey geometry. |
+| 2026-12-21 | @vezmenov · [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423) | [T02 / #423](theories/current/beam-pace.md) | [S2BM](#s2bm-bombyx), [S382B](#s382b-bleik-stereo), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · Stereo arrival times, waveform structure and level changes in two BOMBYX clips, 95 min at Bleik, 102 new CCES recordings and 117 busier minutes from #415. [Derived CCES rows](experiments/beam-trials.csv) give sample indices, internal peak delays and changes in level. No audio or marker table included. |
+| 2026-12-21 | @vezmenov · [PR #443](https://github.com/DenisSergeevitch/whales2human/pull/443) | [T02 / #443](theories/current/shared-drift.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) for first-minute Pm screening, hydrophone separation and direct checks of stereo arrival lags in 250 additional and 219 reused files. [Derived errors by date](experiments/stereo-dates.csv) and trial values for [new](experiments/stereo-new.csv) and [reused](experiments/stereo-reused.csv) files omit audio and source annotations. |
 | 2026-12-20 | @vsem-azamat · [#63](https://github.com/DenisSergeevitch/whales2human/pull/63) | [T-63](theories/current/w04-recount.md) | [S28V](#s28v-caribbean-repertoires) reused from [#28](https://github.com/DenisSergeevitch/whales2human/pull/28) (same SHA-256) for `REC` names and interval vectors of #28’s cases, peers and other codas, used as search patterns and decoys. Nothing new is published from it. [S63W](#s63w-watkins-database) new · 44 channel cuts of six 1990 tapes searched by click pattern for #28’s cases, the tapes’ own codas and impossible decoys. Only located or not-located counts are published. [S07](#s07-wham-clips) reused · all 1,501 `orrp/DSWP` files at revision `a2e5d6dd` searched by click pattern for found or not-found counts. [S01](#s01-dominica-dialogues) reused · 1,200 `DominicaCodas.csv` interval vectors as that search’s positive control. Post-freeze sensitivity, 2026-12-22 ([after @egbred](https://github.com/DenisSergeevitch/whales2human/pull/63#issuecomment-7922474161)): the same control grouped by the S07 block of each row's joined clip, read from `classes.csv` regenerated with the replay of [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011) ([T-1011](experiments/s07-join-audit/README.md), its S07 and S01 use-log row above; SHA-256 `ac5e3f10…`). No new search and nothing new published from either source. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -2708,6 +2710,10 @@ No PR code run or copied. The separate copying bound was not retested.
   SHA-256 `8ea2a3d05a85d8c017b97dd34ac8a6beeb3ca0f990acb53bfa4d11a245224eea`.
   Figure 7 for the vessel's two-receiver context. No transfer of
   a geometry calibration to 2011. Both articles linked only.
+
+[Level and pace](theories/current/beam-pace.md) reuses the same recording,
+field context and method references on file seconds 0–3300 and 6000–8400.
+Use the usual-click description to set the windows. No audio redistributed.
 
 ## S363P Buzz gap forecast
 
@@ -6082,6 +6088,17 @@ No audio, locations or report content redistributed.
 [39 recordings](experiments/late-arrivals.sha256) for 13
 September dates under the same terms.
 
+Accessed 21 December
+2026. Principal investigator Shannon Rankin. Use the
+[public collection under NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-PASCAL_Raw_Audio.xml).
+The [new roster](experiments/shared-drift.sha256) for
+[shared drift](theories/current/shared-drift.md) includes 232 PASCAL
+stereo recordings, disjoint in file from
+[#285](https://github.com/DenisSergeevitch/whales2human/pull/285),
+[#410](https://github.com/DenisSergeevitch/whales2human/pull/410) and
+[#415](https://github.com/DenisSergeevitch/whales2human/pull/415).
+The roster pins generation, size and SHA-256.
+
 ## S285A Adrift markers
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -6106,6 +6123,15 @@ In [#415](https://github.com/DenisSergeevitch/whales2human/pull/415)
 use those same fields for the PASCAL and CCES activity screen
 and subsequent marker checks.
 
+Use UTC, species and DriftName to [select](experiments/beam_select.py)
+CCES files. Thanks to @GusevV1987 for the compendium lead
+in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+No table or locations included.
+
+In [#443](https://github.com/DenisSergeevitch/whales2human/pull/443)
+reuse UTC, DriftName and species for both surveys. Require 25 Pm
+marks in the first nominal minute. No locations or raw data included.
+
 ## S279A California Current audio
 
 **NOAA Southwest Fisheries Science Center** (2025).
@@ -6116,6 +6142,23 @@ NOAA National Centers for Environmental Information. Accessed
 [late arrivals](theories/failed/late-arrivals.md), disjoint in
 file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
 Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+Accessed
+21 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[102 further recordings](experiments/beam-cces.sha256) and [117 reused recordings](https://github.com/vezmenov/whales2human/blob/f659e155fdd8fe8f9500be3399173cad2dc64ecf/experiments/late-cces.sha256) for
+[level and pace](theories/current/beam-pace.md), disjoint in
+file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+Accessed
+21 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[18 new files](experiments/shared-drift.sha256) from four drifts,
+plus [219 files](experiments/shared-repeat.sha256) on drifts 4
+and 17 from [#415](https://github.com/DenisSergeevitch/whales2human/pull/415)
+and [#423](https://github.com/DenisSergeevitch/whales2human/pull/423),
+disjoint in file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+[Shared drift](theories/current/shared-drift.md) measures stereo
+delays and internal waveform peaks. No audio redistributed.
 
 ## S279R California Current field methods
 
@@ -6128,6 +6171,33 @@ Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
 separation and declination screen in [late arrivals](theories/failed/late-arrivals.md).
 Credit the survey teams and analysts. No separate license assumed,
 no report material included.
+
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and travel time limit in [level and pace](theories/current/beam-pace.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
+
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and receiver geometry for [shared drift](theories/current/shared-drift.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
+
+## S2BM BOMBYX
+
+**Marion Poupard, Maxence Ferrari, Paul Best and Hervé Glotin**
+(2022). [Passive acoustic monitoring of sperm whales and anthropogenic noise using stereophonic recordings in the Mediterranean Sea, North West Pelagos Sanctuary](https://doi.org/10.1038/s41598-022-05917-1).
+Scientific Reports. Article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Supplement p. 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+SHA-256 `0c6e6b8fc809540c980573bfeec132754ac637360c231ce7faeb12335d0911f2`.
+[One-whale](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM1_ESM.wav)
+and [two-whale](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM2_ESM.wav)
+examples according to the authors. Stereo PCM16, 50 kHz.
+[Audio pins and measurements](experiments/beam_audio.py).
+Use levels, timing, waveform peaks and stereo delay for
+[level and pace](theories/current/beam-pace.md). No separate WAV
+license found. No redistribution. Thanks to @GusevV1987 for
+the examples and detector design in
+[#421](https://github.com/DenisSergeevitch/whales2human/pull/421).
 
 ## Adding credit
 

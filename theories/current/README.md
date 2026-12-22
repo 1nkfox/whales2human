@@ -349,6 +349,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Glider overlap](glider.md) | Match native marks to independently estimated angles. One pixel changes the only flagged outcome. |
 | [T-429 · Heard call](heard-call.md) | Inconclusive by its frozen rule, retired when counted by whole dates. New paired tags with continuous audio. Match calls to moments when the listener was already moving the same way, and score only the change at the call. |
 | [T-429 · Stillness](stillness.md) | Two frozen tests on reused dates found slightly less rotation 2 to 4 s after another whale's call, but a similar dip comes before it. On new paired tags, require a deeper dip after the call, and only for calls the listener received. |
+| [T02 · Level and pace](beam-pace.md) | Look for a 6 dB rise on different animals with known geometry. Keep one forecast per source pulse. |
+| [T02 · Shared drift](shared-drift.md) | Measure receiver rotation. A common tilt mimics an improvement when predicting the delay of one train from another. |
 | [T-63 · W04 hits recounted blind](w04-recount.md) | Audio or click times for at least 5 of #28's 7 W04 hits, or the time base of the public Watkins cuts. The blind recount is frozen and waits for them. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
