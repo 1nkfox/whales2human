@@ -424,7 +424,9 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
                 md_path = root / rel
                 if not md_path.exists():
                     continue
-                for target in LINK_RE.findall(md_path.read_text(encoding="utf-8")):
+                raw_md = re.sub(r"```.*?```", "", md_path.read_text(encoding="utf-8"), flags=re.DOTALL)
+                raw_md = re.sub(r"`[^`]*`", "", raw_md)
+                for target in LINK_RE.findall(raw_md):
                     if target.startswith(("http://", "https://", "mailto:")):
                         continue
                     resolved = (md_path.parent / target).resolve()

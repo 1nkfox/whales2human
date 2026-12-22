@@ -274,14 +274,14 @@ def test_audit_subcommand() -> None:
         with (repo / "SOURCES.md").open("a", encoding="utf-8") as f:
             f.write("\n| 2026-12-22 | @a · [#500](https://example.com/pull/500) | T-500 | S01 |\n")
         # Add a Markdown report with a broken local link
-        (repo / "theories" / "failed" / "t500.md").write_text("# T-500\nSee [missing](does-not-exist.md).\n", encoding="utf-8")
+        (repo / "theories" / "failed" / "t500.md").write_text("# T-500\nIgnore `[code](ignored.md)` but flag [missing](does-not-exist.md).\n", encoding="utf-8")
         run(["git", "add", "."], cwd=repo)
         run(["git", "commit", "-m", "PR 500 with errors"], cwd=repo)
 
         bad = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", "500", "--base", "main"])
         assert bad.returncode == 1
         assert "SOURCES.md: expected 1 Use log row" in bad.stderr
-        assert "broken relative link 'does-not-exist.md'" in bad.stderr
+        assert "broken relative link 'does-not-exist.md'" in bad.stderr and "ignored.md" not in bad.stderr
     print("PASS: audit verifies real PR #1290 and catches misplaced rows and broken links")
 
 
