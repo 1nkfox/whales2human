@@ -24870,6 +24870,26 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Predicting near full scale
+
+[T-796 report](../theories/failed/crest-limit.md) · [Plan after initial screening](crest-limit-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+ and NumPy (tested on 3.14.6 and 2.5.5). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings) for first-sheet timings, 4 ms amplitude windows and preceding background levels on 20 and 23 May 2018. Place the 13 paired XLS and FLAC files for sw140a and sw143a in `$D/S04/`.
+
+Install SoundFile 0.13.1 and xlrd 2.0.2. Use the 13 original worksheet and FLAC pairs for sw140a and sw143a in [inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256). Preserve the filenames. Both scripts pin the 13 selected rows per manifest and verify every file. Add `--details` to the first command to print fitted probabilities, events and losses by one-based worksheet row. The checker uses integer PCM reads and independently refits the alternatives.
+
+```sh
+python3 -IB experiments/crest-limit.py "$D/S04"
+python3 -IB experiments/crest-limit_check.py "$D/S04"
+```
+
+Against two earlier peaks, log crest gave .10048 and .17079 Brier loss. Adding just a flag for a near-full-scale second peak gave .08055 and .14728.
+
 ## Repeat registration in other areas
 
 [T-782 plan](typeexpiry-plan.md) · [Report](../theories/current/typeexpiry.md).
