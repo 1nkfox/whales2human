@@ -32167,3 +32167,20 @@ the two T-1248 commands above in the same shell.
 Expect 145, 103 and 61 matched pairs with equal-group differences
 −.090347, −.110219 and +.043651. Both matching methods must agree.
 
+
+## Which clicks could have arrived?
+
+[T02 · Timing at a potential listener](../theories/failed/arrival-time.md) · [Plan](arrival-time-plan.md) · [Fixed geometry](arrival-time-fixed.md) · [Sharp boundary](arrival-time-boundary.md)
+
+Use Assayag et al.'s original [S19A](../SOURCES.md#s19a-retagged-deployment) CSV. Separate terms unclear. Set `T` to the file outside the checkout. Both programs check SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. They read Tag, REC, Focal, TsTo, nClicks and ICI values. Run from the repository root with CPython 3.13.5, standard library only.
+
+```sh
+python3 -I -B experiments/arrival_time.py "$T"
+python3 -I -B experiments/arrival_time_check.py "$T"
+```
+
+[Main calculation](arrival_time.py). Of 3,933 series on 23 tags, 3,919 have positive complete intervals and 3,863 have at least four clicks. Match equal lengths ≥4 on different tags of the same deployment day. Using reciprocal unique links with every gap agreeing within 2 ms gives 308 links and 26 overlaps. The narrower [#81](../theories/current/two-tag-order.md) search uses <1 ms and a ±1.5 s window around a modal whole-second offset supported by five links. It gives 9, 169, 57, 69 and 9 links on days 078, 090, 091, 119 and 133. The three opposite-credit pairs with both absolute gaps ≤500 ms have means 27.50, 62.55 and 172.85 ms. This recovers those examples, with no claim to reproduce [#1182](https://github.com/DenisSergeevitch/whales2human/pull/1182)'s whole sample.
+
+The output includes per-date and omission counts, bounds by rank, adverse missing first picks, and competing marks from other complete series in the same REC within twice the mark tolerance. A [0,5] ms error has the same gap width as ±2.5 ms. The main static example puts X at A and Y beyond B, with one constant lag per train. At 1500 m/s the shortest case has a 12.9 m offset threshold for ±5 ms per mark.
+
+[Independent check and stronger examples](arrival_time_check.py). Rebuild the overlap matches by consecutive lag differences. Expect 11 exactly-one-click cases at 10 m and ±1 ms. The script also checks the three static thresholds using the observed first lags. The additional two-world test uses opposite 15 m offsets for both source points. For a clock offset θ, subtract the path times and clocks from a mark on both tags. If the two resulting emission estimates are a and b, the baseline emission must be within e of both. It must also be within e of a−s and b−s, where s is the second world's shift. Intersect the resulting clock ranges across all ranks and both excerpts. Choose their midpoint. For the 3.85 ms test θ is 0.4382 ms below the recorded B−A lag on the first X click. On tag B set the first X and Y arrivals 1.85 ms later and earlier, respectively. All other baseline emissions take the midpoint of the four constraints. Verify both complete schedules by forward travel to both tags. The two margins are +3.5 and −0.5 ms. No audio, movement, learned parameters or manual labeling required.
