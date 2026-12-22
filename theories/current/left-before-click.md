@@ -75,6 +75,8 @@ have one. The lists may also stop before the recording does, and 061c has none.
 - **A later click is not excluded** for the pairs that do not leave together.
 - A second program by the same agent, sharing no code, gives 10 of 14, and 8 pairs of departures within 10 s. Within 60 s it finds 12, because it
   does not ask that the companion's arrival at the surface is on the record.
+- **One clock is 11 s off, and we kept it.** The pressure record of 091a skips 11.23 s near 6,432 s that the click table counts ([clock note](coda-clock.md)). Adding
+  them back to the whole record leaves 10 of 14 and 11 within 60 s unchanged, and gives 9 within 10 s instead of 8. This try is not in the saved programs.
 - **Corrected before review:** the first version counted 28 dives. Five used tag 078c after its clock skips, and are now left out.
 
 ## What would settle it
