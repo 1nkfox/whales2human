@@ -116,3 +116,88 @@ N applies to H1, H3 and H4. M applies to H2. Same score order as above.
 | 2016-05-13 | 22 | 10 | 0.591 / 0.682 | 0.900 / 0.500 / 0.700 | 0.636 / 0.727 / 0.591 | 74.8 / 72.3 / 86.7 |
 
 **Next test.** Repeat on unseen dates with independently annotated roles, comparing last start and finish only where their rankings disagree.
+
+
+## Amendment of 22 December 2026
+
+The [review of the plan](https://github.com/DenisSergeevitch/whales2human/pull/813#pullrequestreview-6453493747) reached this analysis after the
+original scores had been calculated. The initial plan and scores
+above stand. The following rules were recorded locally before
+running these additional exploratory comparisons.
+
+Repeat all four choices by sharing credit equally among tied
+candidates. H4 averages tied candidates' absolute losses rather
+than averaging predictions. In H1 also score disagreements only,
+requiring 20 disagreements on at least three dates per period.
+Keep the two-point advantage and positive omission requirements.
+Show ties in H3, two-role counts and disagreement coverage.
+
+In a separate panel restore excluded excerpts and drop only targets
+where an invalid train, tied onset or same-role overlap involves a
+start in [t−10 s, t]. Mark both members of an overlap or tied pair.
+Check all four scores with split ties there too. Other selection,
+periods and day weighting remain unchanged. Roles are assigned at
+observed starts. This cannot forecast whether or when a call occurs.
+
+### Additional results
+
+**The task assigns a role to an observed start. It cannot tell
+whether or when anyone will call.** A finish-based choice still
+loses to a start-based choice on the cases where the two differ.
+
+### Disagreements and ties
+
+Use the same date weights, restricting to dates with a disagreement.
+Both original panels clear the added floor. In the early period
+there are 32 disagreements in 13 files across six dates. Finish
+gets 11 right and onset 16. In the late period there are 24 in 14
+files across five dates, with 8 and 15 correct. Both can miss.
+The rows below include the local exclusion rule explained next.
+
+| Selection | Period | Disagreements / dates | Finish | Onset | Difference omitting any date |
+|---|---|---:|---:|---:|---:|
+| Original | early | 32 / 6 | .34428 | .56313 | −.36263 to −.06263 |
+| Original | late | 24 / 5 | .36333 | .61667 | −.31667 to −.15000 |
+| Local | early | 59 / 6 | .34577 | .56164 | −.35904 to −.05904 |
+| Local | late | 28 / 5 | .43000 | .55000 | −.31667 to +.01667 |
+
+With exactly two free candidates the oldest last onset selects
+the other candidate relative to the most recent starter among
+the two. This alternation comparison accounts for 412 of 441
+and 247 of 253 original cases. On those alone the scores are
+.64541 vs .66662 and .66189 vs .68789. On lines 24 and 2781 the
+finish rule missed and onset won.
+
+Fewest calls ties on 253 and 151 original starts. Fewest clicks
+ties on 160 and 89. Each of k tied roles now gets 1/k if correct,
+avoiding a preference for small role codes. H3 becomes .44939 vs
+.48213 and .63469 early, .50228 vs .54217 and .65770 late.
+Line 39 still gives zero for fewest clicks and one for fewest
+calls. No other choice had a tie under either inclusion rule.
+
+### Restoring usable parts of excluded files
+
+Whole-file filters retained 1,179 of 2,462 early rows and 597 of
+723 later ones. Mark affected starts instead. In the pinned CSV
+(counting the header as line 1), sw061b00 has two tied pairs at
+lines 875/876 and 955/956 and zero required intervals on lines
+465 and 555. The local window leaves 811 of its 838 rows before
+checking candidates, including 451 eligible targets. In total,
+2,396 early and 704 late rows have clean windows. This sensitivity
+can miss effects of invalid calls starting before the window.
+
+| Screen with split credit | Early starts / files | Early | Late starts / files | Late |
+|---|---:|---|---:|---|
+| H1 | 1129 / 61 | .60055 / .61952 | 305 / 35 | .67227 / .69123 |
+| H2 | 444 / 41 | .71779 / .69407 / .73982 | 104 / 27 | .70397 / .74306 / .71243 |
+| H3 | 1129 / 61 | .43652 / .45846 / .60055 | 305 / 35 | .52171 / .54389 / .67227 |
+| H4, ms | 1129 / 61 | 51.060 / 45.128 / 50.214 | 305 / 35 | 38.069 / 40.930 / 54.016 |
+
+All four local comparisons cover seven dates per period in the
+original method order. With the original tie break H3 instead gives
+.46855 / .49903 / .60055 and .54182 / .59481 / .67227. No test
+passes across both periods. In particular the earlier H4 advantage
+over the recent finisher also disappears. A separate calculation
+blocking ten seconds after each flagged onset reproduced all 48
+additional summary rows to seven decimals. The amendment describes
+sensitivity in the same two previously examined periods.
