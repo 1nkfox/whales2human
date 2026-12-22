@@ -47,7 +47,7 @@ Our plan is dated 14:35 UTC. We had read an earlier version of that PR (`cec9071
 @siriusfreak found in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155) that calls late in a surface stay are rarely annotated, and [T-362](../current/deep-rise.md) that annotated codas at depth fall in descents and ascents.
 What this page adds to T-1384 is the comparison with random minutes of the same stay, the window of two minutes, and the count from each whale's own departure, which makes the contrast weaker.
 
-**The tag may explain much of it.** @boris-timofeenko showed in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) that a tag at the surface lists about 7% of the calls that a second tag lists. Where the tag can hear, codas are listed about as often at the end of an ascent as at the start of a descent ([#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502)). So neither the silence before leaving nor the calls after it are shown to belong to leaving.
+**The tag may explain much of it.** @boris-timofeenko showed in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) that a tag at the surface lists about 10% of the calls that a second tag lists (its corrected count). Where the tag can hear, codas are listed about as often at the end of an ascent as at the start of a descent ([#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502)). So neither the silence before leaving nor the calls after it are shown to belong to leaving.
 
 ## Limits
 
