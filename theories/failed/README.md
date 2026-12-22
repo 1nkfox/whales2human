@@ -896,5 +896,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · First-gap change magnitude](gap-size.md) | 42.53 vs 40.46 ms on seven dates | Test localized pairs and verified arrivals. |
 | [T02 · Gap-size checks](gap-size-checks.md) | Both checks missed the margin | Keep 2016 separate. |
 | [T-178 · A late cue pushes back the listener’s next coda](phase-response.md) | No lengthening on 16 reused dates. Cycles were shorter than the matched null. | Natural perturbations of the caller’s own rhythm on paired tags, with a future-cue control. |
+| [Other whales' calls precede more stroking](other-voice-strokes.md) | Frozen confirmation of #106's exploratory signal on 12 new tags: 154 calls, −0.003 per call (p = 0.57); own-call decoy also null. | Exploratory signals from one day need a frozen test elsewhere. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
