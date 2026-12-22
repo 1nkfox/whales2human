@@ -3,13 +3,22 @@
 python3 -I experiments/zipf_brevity_check.py PACIFIC_CSV
 """
 import csv
+import hashlib
+import io
 import random
 import sys
 from collections import defaultdict
 from statistics import mean, median
 
+WANT = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
+raw = open(sys.argv[1], "rb").read()
+got = hashlib.sha256(raw).hexdigest()
+if got != WANT:
+    sys.exit(f"refused: input SHA-256 is {got}, expected {WANT}")
+print("input SHA-256 verified:", got)
+
 rows = []
-for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")):
+for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
     n = int(r["nclicks"])
     if n >= 3 and r["clan_name"] != "#N/A" and r["coda_type"] != "#N/A":
         rows.append((r["clan_name"], (r["loc"], r["date"]), (n, r["coda_type"]), sum(float(r["ICI%d" % j]) for j in range(1, n))))
