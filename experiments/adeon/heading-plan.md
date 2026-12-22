@@ -108,3 +108,5 @@ Parts 1 to 4 are met. In part 3 the interval at 24-48 h ends at 0.163, below the
 
 The forecast of part 2 was not blind to the future. Bearings are running medians of 15 clicks and reach a few seconds past the forecast time. The range uses 60 s on both sides of a window.
 [`strict.py`](strict.py) removes both. Gain 4.8% (-0.3 to 8.2) instead of 7.3% (3.1 to 9.7). **Under the rule of part 2 that is a miss, so part 2 counts as not confirmed.** Parts 1, 3 and 4 contain no forecast.
+
+The plan counted 15 files of #1060 on the test landers. Only three of them became recordings of this test. The others lie in hours our screen did not choose, hold no whale we could follow, or fall on the dropped side-by-side days.
