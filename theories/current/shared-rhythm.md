@@ -4,6 +4,8 @@
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations. A narrow exploratory test of whether a split-five opening predicts which role starts next [failed on reused development recordings](../failed/next-role.md); it does not close this broader joint-change question.
 
+[A pause helped identify the next role](role-recovery.md) once a call began. Letting timing effects change after a repeat gave little extra warning of the other role's return.
+
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
 [Start order at click four](../failed/onset-order.md) also lost to B's
@@ -52,6 +54,11 @@ The [two-tag check](../failed/recipient-pace.md#can-we-check-who-made-all-three-
 Moving the decision to the [first click](../failed/first-click-clock.md) allowed a forecast before the second marked start. Repeating the wearer's last interval between calls beat adjusting it for the other voice's change on six of seven dates. Only one of the two Dominica joint switches placed the wearer second under the published assignments.
 
 A [related forecast on development dates](../failed/quarter-step.md) moved the next opening toward another voice after its second click. That raised error by 5.90 ms. It leaves the earlier joint switch question open.
+
+[Moving halfway toward a typical period](typical-pace.md) cut
+timing error by 192 ms after an extreme. Shuffling the periods
+gave almost as many returns toward center. Within a series, the
+individual advantage reversed across years with matched donor days.
 
 The [turn and call forecast](../failed/section-support.md) lost on four of five later dates. A [methods note](../../experiments/section-support.md) checks whether an association can be tested within sections.
 
