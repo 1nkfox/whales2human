@@ -799,3 +799,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#660](https://github.com/DenisSergeevitch/whales2human/pull/660). No discovery changed. [T-660](theories/failed/lag-window.md) found that extrapolating prior timing offsets missed the planned coverage on reused dates. It does not identify a recipient or a direct path.*
 
+2026-12-21 · @alitsvin · [#661](https://github.com/DenisSergeevitch/whales2human/pull/661) · No discovery changed. [Two feeding buzz marks](theories/failed/double-buzz.md) missed the 1 m target on one reused encounter.
+
