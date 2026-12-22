@@ -38,3 +38,11 @@ Other in the denominator. Rank sequences by the smaller of those two
 local scores, ties by file and index. Use 132 globally and separately
 the original TLS count per group. Report hits, distinct pairs and
 single-row splits. These are retrospective budgets.
+
+## Automatic times after scoring annotated windows
+
+Replay #1477 and all #1480 selection arms unchanged. Require both outer
+windows to map to the original indices two apart under the original
+one-to-one 2 ms matching. Score exact six-mark hits against all 449
+positives. Report unaligned proposals, recoverable cases, distinct pairs
+and number of groups with hits. No retuning.
