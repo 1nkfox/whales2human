@@ -41352,22 +41352,6 @@ P="$D/env/bin/python"; E=experiments/come-closer
 
 Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
 
-## Dive-anchored voices
-
-[Calls were not more common just before a dive](../theories/failed/dive-anchored.md) needs the S19A table and the S06 `prh10.mat` files of the 21 tags listed in the script; their checksums are in [inputs.sha256](inputs.sha256).
-
-```sh
-.venv/bin/python -I experiments/dive_anchored.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
-```
-
-Expect:
-
-- 78 scored dives, 12 voices against 8.77 expected, S +3.23, upper p 0.2718, lower p 0.7817;
-- any voice: 2 against 2.75;
-- verdict *B (no excess beyond surface time)*;
-- `DESCRIPTIVE (post hoc)`: 5 own codas vs 27.18 expected (0.35 per window), lower p 0.0840; 67 of 78 dives with no annotated other voice in any window.
-
-A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
 ## Matched-rate test
 
 [A partner's call did not make the listener swim more](../theories/failed/partner-strokes.md) uses the inputs of the [positive control](#positive-control) and the [partner-stroke test](#partner-call-and-fluke-strokes). It imports `partner_fluke.py` and `positive_control.py` from this folder.
@@ -41390,3 +41374,20 @@ A second implementation written only from the [plan](matched-rate-plan.md) gave 
 ```
 
 Expect 12 tags and 154 other-voice cues: X −0.515, p 0.5715. The own-call decoy gives 154 cues, p 0.3766. Verdict *FAIL*. `--onset-exclusion` reruns the earlier onset-based reference exclusion as a sensitivity: 150 cues, p 0.5720. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
+
+## Dive-anchored voices
+
+[Calls were not more common just before a dive](../theories/failed/dive-anchored.md) needs the S19A table and the S06 `prh10.mat` files of the 21 tags listed in the script; their checksums are in [inputs.sha256](inputs.sha256).
+
+```sh
+.venv/bin/python -I experiments/dive_anchored.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expect:
+
+- 78 scored dives, 12 voices against 8.77 expected, S +3.23, upper p 0.2718, lower p 0.7817;
+- any voice: 2 against 2.75;
+- verdict *B (no excess beyond surface time)*;
+- `DESCRIPTIVE (post hoc)`: 5 own codas vs 27.18 expected (0.35 per window), lower p 0.0840; 67 of 78 dives with no annotated other voice in any window.
+
+A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
