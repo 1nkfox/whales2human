@@ -31,7 +31,7 @@ For clan A and another clan B: what share of A's codas are B's identity types, a
 Dealing the neighbourhoods out at random gives differences from −1.0 to +1.6 points. We saw −0.5.
 
 *Checked after the score.* With 500, 1,500 or 2,000 km, the same recording place, single years, larger repertoires, or without the males off southern New Zealand, *p* stays between .15 and .48. Leaving out one clan
-gives .06 (without RI) to .59 (without FP). The gap comes from a few places far from the neighbour with one or two repertoires each: RI at Nauru with 23% FP codas, SH off southern Chile with 33% REG codas.
+gives .06 (without RI) to .59 (without FP). The gap comes from a few places far from the neighbour with one or two repertoires each: RI in the Sea of Cortez (SOC) with 34% PALI codas (one repertoire, 201 codas), SH off southern Chile with 33% REG codas, RI at Nauru with 23% FP codas.
 
 ## Test B: is the link special to identity codas?
 
