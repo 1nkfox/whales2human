@@ -22,3 +22,14 @@ duplicating S works as well as the interaction, the score alone need
 not imply different slopes. Check the original two-clock computation
 by independently extracting the cohorts and fitting a raw-scale ridge
 system with an unpenalized intercept.
+
+## Descriptive breakdown after seeing the pooled counts
+
+The pooled switch counts are 64/246 for B=C and 201/275 for B≠C.
+Segments dominated by one label can make these percentages far apart.
+As a descriptive sensitivity only, hold both the clean segment and C's
+local role fixed. Keep cells with both histories. Compute the difference
+in switch fractions (mixed minus same) in each cell, then average cells
+equally within a date and dates equally. Show the retained support and
+date directions. This contrast conditions on available histories across a
+whole segment and is not a forecast. It cannot change the primary verdict.

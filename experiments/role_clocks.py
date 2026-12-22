@@ -259,6 +259,12 @@ def panel(name, rows, reference=None):
     print(name, "starts", len(rows), "dates", len(counts), "switches", sum(r.y for r in rows),
           "tags", len({r.tag for r in rows}), "segments", len({r.segment for r in rows}),
           "same", sum(r.base[4] for r in rows), "third", sum(r.third for r in rows))
+    if name == "two":
+        print("descriptive only: switches / starts by prior B,C labels")
+        for day in ["pooled"] + sorted(counts):
+            groups = [[r for r in rows if r.base[4] == repeat and day in ("pooled", r.day)]
+                      for repeat in (True, False)]
+            print(day, *(f"{sum(r.y for r in g)}/{len(g)}" for g in groups))
     if len(counts) < 6 or len({r.y for r in rows}) < 2:
         print("abstain")
         return
