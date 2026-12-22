@@ -104,3 +104,19 @@ Run `python3 -I experiments/buzz_depth_pull.py mtab.Rd buzz.zip --test --details
 with the two unmodified inputs above. Print the count of closer, worse and
 tied forecasts over all scored decisions plus each B minute row, A mark and
 bin, measured change, predictions and squared error saved. Negative is worse.
+
+## Decision after the frozen run
+
+[Plan a06de28b](https://github.com/SeiOkami/whales2human/commit/a06de28b15399199c0f027dbcfc78d2c4e92c796)
+preceded the 117 fit cases (978.94 → 974.66 m²). [Scorer 9137e7f3](https://github.com/SeiOkami/whales2human/commit/9137e7f3c09e31ca5243340d136cf74889d1a416)
+preceded the joint 2017 run. July 1 lost (39, 672.23 → 783.54), July 5
+improved (130, 846.97 → 823.55). The original prediction failed. The
+single-end and two earlier movement restrictions in the scorer are extra
+diagnostics. No threshold or fit changed.
+
+Only 186b improved. To find out how much that depends on the **particular**
+opening, add a post hoc breakdown by wearer. Compute the exact mean loss
+over every rotation in the original bands and the range of gains over
+context after deleting each forecast hour in turn within each test date.
+Retain the original forecasts, including all losses. This diagnostic uses
+later values and cannot qualify a new prediction.
