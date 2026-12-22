@@ -69,3 +69,11 @@ newly accessible hits, single-row splits and deletion of each group
 holding the group budgets fixed. These budgets are diagnostic. Do not
 recommend unless both budgets improve hits and pairs, and the group
 budget hit gain survives all group omissions. Reused data only.
+
+## Direct ranking on automatic events
+
+After seeing direct ranking on annotated marks, freeze that fit and
+compare all models on the #1480 learned-filter events at 130 proposals
+pooled and per original six-mark group counts. Retain all 449 reference
+positives and the previous 2 ms matching. Report gains and losses versus
+44/130 and omissions under matched group counts. Do not select thresholds.
