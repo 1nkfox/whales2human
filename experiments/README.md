@@ -5839,6 +5839,38 @@ on 21 early targets and −.00390470 on 41 later ones. Rotation tails
 target fraction, five forecasts, saving, companion counts and number
 of unknown calls in shared recordings. No manual matching.
 
+## Caller by type
+
+[T02 · #1275](../theories/current/caller-by-type.md) · [Plan and diagnostic decisions](caller-by-type/plan.md).
+Run at the root with Python 3.12 standard library and curl. The
+scripts check the [S01](../SOURCES.md#s01-dominica-dialogues) SHA-256.
+Use a fresh directory outside the checkout. No manual reassignment.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+python3 -I experiments/caller-by-type/run.py "$D/DominicaCodas.csv" --details > "$D/scores"
+python3 -I experiments/caller-by-type/check.py "$D/DominicaCodas.csv" "$D/scores"
+```
+
+Expect 1,508 early labelled calls, 1,222 classified and all main
+matches verified. 5R1 gets 86/248 (balanced 0.279837), 1+1+3 gets
+23/581 (0.023614). The second program groups decimal input keys,
+rebuilds each gallery and checks each predicted ID. It also averages
+over one random reference day per name. For a given true template
+the polynomial tracks the number of tied rivals when none is closer.
+
+In scores, summary columns give calls, names, dates, then hits and
+balanced rates for full rhythm, duration, shape and training majority.
+The last rate is uniform guessing. Matched rows give name-days, dates,
+names, within-unit accuracy and block permutation expectation.
+Case rows identify analysis, type, source line (header = 1), date,
+unit, true ID, gallery and four predicted ID lists. Recall rows give
+ID, calls, dates and rates. Keep these local details outside Git.
+The second program prints calls, names, days, full accuracy, chance,
+single-reference accuracy and most frequent error. Pair lines give
+IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
+
 ## Caller identification across dates
 
 [T-182](../theories/failed/acoustic-id.md) · [Plan](acoustic-id-plan.md)
@@ -14006,6 +14038,15 @@ On 2,871 common targets, recent marks helped under all 81 clock settings.
 Only six gains met the .001 minimum. Even allowing any order of the
 five bounded weights left the worst gain below .000886.
 
+## Feeding buzzes after a gap
+
+[T-1273](../theories/failed/buzz-after-gap.md) · [plan](buzz-after-gap/plan.md)
+· [replay and independent check](buzz-after-gap/README.md).
+Train on 2019 and predict 196 starts in 1,583 earlier minutes after
+two minutes with no new B start. Timing lost to count by .000220
+nats per minute. Even choosing clocks and strength together could
+not save .001 on these groups.
+
 ## Within-dive buzz timing
 
 [T-547](../theories/current/buzz-within.md) · [plan](buzz-within/plan.md)
@@ -20192,6 +20233,25 @@ and arbitrary permutations can change total hits. The bases field counts
 cells with multiple references. H4 cell lines give row pairs, sign counts,
 number of references, hits for shifts from zero onward and whether any
 permutation can change the count. Earlier outputs are unchanged.
+
+## Fourth pulse screen
+
+[T-1271](../theories/failed/fourth-pulse-screen.md) - [plan](fourth-pulse-screen-plan.md).
+Python 3.11+ with the standard library. Download only the pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+table as in [Pulse portability](#pulse-portability) above. Keep the CSV outside the checkout.
+
+```sh
+CSV="$HOME/whales2human-inputs/S19A/roles.csv"
+python3 -I experiments/fourth_pulse_screen.py "$CSV" --details
+S19A_CSV="$CSV" python3 -B -m unittest discover -s experiments -p 'test_fourth_pulse_screen.py'
+```
+
+Expect 304 links, 247 scores, 20 hits, 25 false alarms, 33 misses
+and 169 correct passes. Equal-date gain +4.5115 points, range -0.4982
+to +6.8487 on date deletion. Six tests with the CSV. Detail rows give
+origin and other line numbers (header = 1), warning, disagreement
+and median band (0 to 2). Read lines 3554/3648 for a missed disagreement.
+The three sensitivity gains are +4.2649, +0.9538 and +6.8487 points.
 
 ## Repeat transfer
 
@@ -30796,6 +30856,23 @@ agreement 83 versus 84. Its drop-one-date fits use type means from all
 the scorer's (0.3000), which refits type means on the subset. No manual
 steps.
 
+## T-1276 · Crowd pause
+
+[T-1276](../theories/failed/crowd-pause.md) follows its [frozen plan](crowd-pause-plan.md). Input: Assayag et al.'s
+table ([S19A](../SOURCES.md#s19a-retagged-deployment)) at `$D/S14/`; the scorer checks its SHA-256. It uses the
+standard library and `exchange_core.py`. The recount needs NumPy (tested with Python 3.13.18, NumPy 2.5.3).
+
+```sh
+F=dswp-2014-2016-retagged-maor-2025.csv
+python3 -I experiments/crowd_pause.py --self-check
+python3 -I experiments/crowd_pause.py "$D/S14/$F"
+python3 -I experiments/crowd_pause_check.py "$D/S14/$F"
+```
+
+Expected: **1,593** pauses, **450** crowded, cue **−0.090 [−0.249, +0.069]**, mirror −0.021, `retire`.
+The recount prints the same counts and scores, with a slightly different interval from its own random
+draws. No manual steps.
+
 ## Joining tempo
 
 [T-1164](../theories/current/joiner-tempo.md) follows its [frozen plan](joiner-tempo-plan.md).
@@ -32850,4 +32927,26 @@ python3 -I experiments/shared_pause_posthoc.py "$D"
 ```
 
 Expect 3,933 rows, 157 without a role or `Focal`, 59 after release, 36 in ties and **1,049** arrivals with 415 role changes. On all pauses the gain is +0.045329 on 11 of 12 dates. In the shared range (10th–90th percentiles of both outcomes) it is **+0.006827** on 8 of 11 dates, permutation **2/1000** (seed 20261222), and the verdict is **SUPPORTED (exploratory)**. The main script runs in about 30 s with 1,000 permutations. The recount finds the same counts, +0.006788 in the shared range and 1/1000, about 25 s. `--details` lists every arrival with its S19A line (the header is line 1). The post hoc script takes about 100 s. It gives the role-change table by pause and the fixed lower limits (2.5–10 s: +0.000633, 49/200). The [results page](../theories/current/shared-pause.md) explains them.
+
+## Peak placement
+
+[T01 plan](peak-placement-plan.md) · [Results and limits](../theories/failed/peak-placement.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). From the root with
+Python 3.12.16, keep the input and all individual errors outside the clone.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/input.Rdata"
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/peak_placement.py "$D/input.Rdata" "$D/errors.csv"
+"$P" -I experiments/peak_placement_check.py "$D/input.Rdata" "$D/errors.csv"
+```
+
+Both verify the release SHA. Numeric UTC seconds produce expected POSIX
+warnings. The scorer uses the T-570 loader. The checker independently
+joins boundaries by time and solves augmented least squares. Expect
+1,899 matching decisions, H/C/F errors .179207/.179847/.179157.
+No manual labels or source redistribution.
 
