@@ -2529,3 +2529,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
+
+*Reviewed 2026-12-21 in [#799](https://github.com/DenisSergeevitch/whales2human/pull/799). No discovery changed. [T-799 Marked gaps](theories/failed/marked-break.md) found no consistent warning of a long interval on the other tag.*
+
+*Reviewed 2026-12-21 in [#825](https://github.com/DenisSergeevitch/whales2human/pull/825). No discovery changed. [T-825 Hidden returns](theories/failed/hidden-return.md) found inadequate sensitivity at full sample rate.*
+
+*Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
+
