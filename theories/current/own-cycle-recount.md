@@ -129,6 +129,9 @@ The definitions barely matter (B2, B4):
 | Leave one clip out (19 fits, descriptive) | | | 0.578–0.758 | |
 
 The cue windows (B3, reported, no gate) show where the shortage sits:
+(The plan says the other-whale count `a` "uses the window's lower edge"; the scorer reads this
+as the window's earlier time edge, so `a` counts ends from 60 s back up to the far edge of each
+window, as in the primary fit. A separate implementation from the plan gave the same numbers.)
 
 | Time after the other coda's end | O vs E_own | HR | Profile 95% (post hoc, not in the plan) | 20 May / 23 May |
 | --- | --- | ---: | --- | --- |
