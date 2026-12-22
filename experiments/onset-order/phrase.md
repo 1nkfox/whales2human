@@ -34,6 +34,8 @@ either opening differs, time the break from A5 to the first such start.
 Both new starts must be observed, but they need not be simultaneous.
 If both switch from R to S or S to R, also time the later start.
 O denotes any other complete opening. Two O labels need not match.
+The [three-return follow-up](lead.md) traces the one-sided breaks
+below and separately starts the clock before either outcome is known.
 
 | Next openings | From R/R | From S/S | Total |
 | --- | ---: | ---: | ---: |

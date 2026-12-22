@@ -142,6 +142,9 @@ Both apparent successes from regular prefixes came from one day.
 [Following those repetitions forward](../../experiments/onset-order/phrase.md)
 gave 27 repeats and just two switches between named forms on 47
 forecasts. The count did not reliably time the break.
+[Following the other role](../../experiments/onset-order/lead.md)
+after a change left only five complete three-return windows.
+Delayed matching remains unresolved.
 
 ## What remains open
 

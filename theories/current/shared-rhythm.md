@@ -20,6 +20,11 @@ gave a timing gain that reversed without March 19. Both switches to
 the other named form occurred on March 26. The same transition had
 one visible prior round in one annotation and six in another.
 
+[After a one-sided change](../../experiments/onset-order/lead.md),
+first matches came once on return one, twice on two and never on
+three. Only five of 17 changes had complete follow-up. Seek localized
+pairs where the first role does not repeat before the match.
+
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
 In [#1089](../failed/reversal.md), the cue improved on B's recent reversal
