@@ -219,3 +219,48 @@ Verdict 2 or 3 with independent clocks: 2 of 200. With joint starts added: 1 of
 turn rule of that size is found in about 70% of tries, and an "undecided" is a
 likely answer for a weaker one. `T36`'s rotation test gave p ≤ .05 for 58 of 200
 data sets of **independent** clocks, where 10 are expected.
+
+## Note 2, 23 December, after the first score. Attempts to break it
+
+**What the frozen test said** ([output](output.txt)): verdict 2. The published sample
+came back exactly. β = −0.52 (−0.91 to −0.24), ρ = −0.55 (−1.02 to −0.08). So the
+clocks as planned do not explain the contrast. Everything below was chosen after
+seeing that. It can weaken the result. It cannot confirm it.
+
+**The strongest rival now.** The planned clocks are coarse: three pace classes shared
+by all whales. If a whale's own rhythm is steadier than that, the one that started
+first comes due first again, with no rule about turns. This would push β and ρ below
+0 as well. A second rival: some "joining" codas may be the wearer's own, credited to
+another voice (reported for near codas in
+[T-124](../../theories/current/reply-gap.md)). Such a companion never calls again.
+It could lower the companion's share, but not that of a wearer who joins.
+
+**A. Sharper clocks.** Pace = median of the voice's last one to three own gaps, going
+back until a gap over 15 s. Training intervals are weighted by a normal kernel in
+log pace, width 0.05, 0.1, 0.2 or 0.4. Voices without a recent gap keep the third
+class. Smoothing as before. The width, or the planned classes, is chosen by the
+held-out log likelihood of the clean intervals themselves, one date left out at a
+time. The next voice plays no part in that choice. Then β and ρ again.
+
+**B. Who changes its own timing?** For the pairs of test 2 follow opener and joiner
+from the forecast until either calls again, a third voice calls, 15 s pass or the
+recording ends. Observed over expected starts, by role and class. The rate ratio
+joiner/opener is (O/E of joiners) / (O/E of openers) within a class, combined over
+the classes with inverse variance weights 1/(1/O + 1/O). A turn rule needs it below 1
+**for wearers too**: their identity is the best supported. Same two intervals.
+
+**C. Overlap or just second?** Pairs 1 to 2 s apart, forecast 2 s after the opener,
+nobody else between or in the second before. The second whale mostly starts after
+the first has finished. Imprecise clocks predict ρ at least as negative as for joint
+starts, because the head start is longer. A rule about joining predicts less.
+
+**D. Real companions.** Test 2 with pulse intervals at least 0.15 ms apart, and with
+the non-wearer voice heard at least twice in the 30 s before the pair.
+
+**Reading, fixed now.** "A turn rule stays possible" needs all of: β and ρ intervals
+below 0 with the chosen clocks (A), the joiner/opener ratio below 1 with its interval
+(B) and below 1 for wearers alone as a point estimate, and ρ in C closer to 0 than in
+test 2. If A brings either interval to include 0, the frozen verdict 2 is reported
+together with "not robust to sharper clocks". If B or C fails, "something is left, no
+turn rule shown". The invented whales of the independent and the held-back world go
+through A to C first, 50 sets each.
