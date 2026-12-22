@@ -4757,6 +4757,55 @@ Expect 605 and 1435 issues, 561 and 1335 scores. Profile gives
 strengths, grid sizes, initial derivative, upper bound and exact
 saving in ms (.03120 and .01289).
 
+## Paired hydrophones
+
+[Result](../theories/current/paired-cut.md) · [Plan and decisions](paired-cut-plan.md)
+· [Scorer](paired_cut.py) · [Recount](paired_cut_check.py)
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. Personal or academic use only under the
+[S63W terms](../SOURCES.md#s63w-watkins-database). Do not repost
+the audio or catalog. Allow about 1 GB for inputs. The [manifest](paired-cut.sha256)
+lists the catalog, eight short pairs, one 1987 pair and 38 groups
+of four. The checker needs the complete logs.
+
+```sh
+mkdir -p "$D"
+while read -r hash file; do
+  item="$file"
+  if [ "$file" = raw-source.csv ]; then item="data/$file"; fi
+  if ! test -s "$D/$file"; then
+    curl -fsSL --retry 4 "https://archive.org/download/wmmsdb/$item" -o "$D/$file.part" || exit 1
+    mv "$D/$file.part" "$D/$file"
+  fi
+  printf '%s  %s\n' "$hash" "$D/$file" | shasum -a 256 -c - || exit 1
+done < experiments/paired-cut.sha256
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+for panel in short long array; do
+  "$P" -I experiments/paired_cut.py "$D" "$panel" > "$D/$panel.log"
+  grep -E '^(date|gain)' "$D/$panel.log"
+done
+"$P" -I experiments/paired_cut_check.py "$D"
+```
+
+Input gives first file, date, frames and peak counts. Map gives
+channel 2 shift in ms and zero-based peak links. Extra gives links
+for channels 3 and 4 in order. Target gives first file, shift,
+group, extra-channel pass (always 1 without extra channels), A1/A2
+or −1, B1/B2/B3, previous and next gaps and both errors in ms.
+Flow lists exclusions. Date gives shift, group, screen, n, wins,
+both mean errors and saving. Gain gives the number of dates,
+equal-date saving, sign-flip tail and savings omitting each date
+in turn, excluding 1995. Echo gives B2, fixed-delay flag, best
+cross-path similarity on both sensors and tighter lag pass.
+Audit gives flows, possible total savings on unknown cue cases and
+observed savings in ms. A, B and joint count extra support only
+for the array. Look for 0/9 wins on 1987 cue cases, zero joint
+passes at true alignment, and 11, 69 and 1,984 verified rows
+including controls and shifts.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

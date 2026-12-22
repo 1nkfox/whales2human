@@ -20,6 +20,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T02 · Noise and immediate repeats](noise-repeats.md) | The apparent advantage grew after shifting ship labels. Seek equal-count disagreements on new localized pairs with noise measured before the intervening call. |
 | [T03 · Endings](endings.md) | [All 77 birth successors](birth-layers.md) can be recovered from timing. Check caller identity independently. Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |

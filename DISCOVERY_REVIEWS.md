@@ -1291,3 +1291,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450). No discovery changed. The [two-gap phase rule](theories/failed/repay-phase.md) missed on every scoring date in Martinique. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #459](https://github.com/DenisSergeevitch/whales2human/pull/459). No discovery changed. The [longer gap forecast](theories/current/paired-cut.md) lost nine times on one date. No cue case passed the extra microphones on a separate panel. No progress check passed.*
+

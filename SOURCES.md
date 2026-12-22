@@ -735,6 +735,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @zom-2018 · [PR #407](https://github.com/DenisSergeevitch/whales2human/pull/407) | [T01 review-window roles](theories/current/annotation-coverage.md#role-stratified-window-replay) | Reused [S01](#s01-dominica-dialogues) local roles, onsets and first-five-click intervals with pinned [S06](#s06-depth-and-posture) v2 pressure files for the 12 shared tags. Used the existing [recipient/windows.csv](experiments/recipient/windows.csv) index from PR #2; no new encounters, audio or external source. The independent checker re-parsed the inputs and verified their hashes. |
 | 2026-12-21 | @bojlahg [#409](https://github.com/DenisSergeevitch/whales2human/pull/409) | [T02 quarter cycles](theories/failed/phase-forecast.md) | Reuse [S19A](#s19a-retagged-deployment) and [S04](#s04-may-recordings) as in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). Use role labels, bouts, starts and gaps on 14 S19A dates and the 27 launch sheets to screen possible copies and compare forecasts of wearer arrival times. Reuse the same marks for overlap groups, phase shifts and alternate selections. |
 | 2026-12-21 | @vezmenov · [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450) | [T02 / #450](theories/failed/repay-phase.md) | [S424M](#s424m-martinique) · 36 ICI blocks and IPI means in supplement 11 for two-gap forecasts and phase bounds. [#421](https://github.com/DenisSergeevitch/whales2human/pull/421) supplied the median endpoint comparison and bound. No BOMBYX audio used. |
+| 2026-12-21 | @vezmenov · [PR #459](https://github.com/DenisSergeevitch/whales2human/pull/459) | [T02 / #459](theories/current/paired-cut.md) | [S63W](#s63w-watkins-database). Read the catalog, nine pairs from 83019, 84014 and 87011 and 38 groups of four from [#456](https://github.com/DenisSergeevitch/whales2human/pull/456). Derive waveform delays and next-gap errors. [File list](experiments/paired-cut.sha256). No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2455,6 +2456,14 @@ and 1995) and two multiplexed checks. [SHA-256 identifiers](experiments/four-cha
 pin the exact files. We derived peak counts, channel delays,
 interval forecasts and displacement checks. No audio or catalog
 rows are included. Some recordings may also underlie
+[S28V](#s28v-caribbean-repertoires).
+
+For [#459](theories/current/paired-cut.md) we read the CSV inventory,
+18 paired FLACs in 1983, 1984 and 1987, and 152 channel files from
+the common-rate subset of [#456](https://github.com/DenisSergeevitch/whales2human/pull/456).
+[SHA-256 identifiers](experiments/paired-cut.sha256) pin the files.
+We derived peak links, timing scores and extra-channel checks.
+No archive audio or catalog rows included. Possible overlap with
 [S28V](#s28v-caribbean-repertoires).
 
 ## S462M Mariana detections
