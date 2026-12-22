@@ -24,7 +24,19 @@ Write each true center as a free time for its rank plus an offset for its view. 
 
 The model sum is zero. The observed sum is 182. Six errors bounded by ε imply 6ε ≥ 182. This is attained. Use offsets 0, 71,343, 9,403/3 and 71,343 + 9,428/3 for AD, BD, AL and BL respectively. At each rank subtract the offsets and take the midpoint of the extreme values. The [calculation](seven_geometry.py) verifies the largest absolute residual in integer sixths of samples.
 
-If each B sample spans λ A samples, the sum is −54,867 + 55,049λ and the bound on its absolute value is (2 + 4λ)ε in A samples, with ε measured in each device's own ticks. For independent constant rates within 100 parts per million of nominal, λ ≥ 0.9999/1.0001, giving ε ≥ 28.50 samples. At 1,000 parts per million the lower bound is 12.01 samples. These weaker lower bounds need not be attainable.
+### Letting the two clocks run at different constant rates
+
+**Even arbitrary constant clock rates cannot lower the tolerance below 30 samples per peak**, measured on each recorder's own clock. On B alone the late minus early delay is 3,202 samples at rank 1 and 3,082 at rank 7. A fixed delay requires these to agree. Four errors must absorb a 120-sample discrepancy.
+
+Let one B tick span λ A ticks. A tolerance of 30 is possible precisely when
+
+    81416/81425 ≤ λ ≤ 54927/54929.
+
+For necessity, the rank 1 to 7 span is 81,476 samples for AD and 81,365 for BL. Thus 81,476 − 81,365λ ≤ 60(1 + λ). The three differences above now sum to −54,867 + 55,049λ and must total at most 60 + 120λ. These give the two endpoints.
+
+For sufficiency, set each file's observed first D mark to zero. Use offsets 0, b, 3,129 and b + 3,142λ in A ticks, where b = 30(λ − 1). At each rank convert B times to A ticks and subtract the offsets. Allow ±30 on A and ±30λ on B. The [calculation](seven_geometry.py) verifies by exact fractions that all four intervals intersect and successive rank intervals are strictly ordered at both endpoint ratios. Every bound is affine in λ, so the same inequalities hold throughout.
+
+For example, 59,997 Hz on A and 60,000 Hz on B suffice. Both the ±100 and ±1,000 parts-per-million allowances therefore give an exact minimum of 30 **local ticks**. At the example rates this equals .500025 ms on A and .500000 ms on B, rounded. We have no measurement of the actual rate difference.
 
 ### Three geometries with the same predicted times
 
@@ -33,6 +45,8 @@ Take a flat surface at depth zero, a uniform 1,500 m/s and a stationary source a
 In general the static excess satisfies H − d ≤ twice the **shallower** endpoint depth by the triangle inequality. Thus each endpoint has a **lower** depth bound of half its path's excess. The chosen depths are examples. Greater depths with a different direct distance may also fit. Moving endpoints require separate treatment.
 
 Keep those receivers and the first direct source. A second source emitting 3,140 samples later needs direct ranges H minus 78.5 m, approximately 9.858 and 10.067 m. The two range spheres intersect below the surface. The script constructs a point 17.276 m from the first source. With simultaneous emissions use radii H themselves. A point 96.979 m from the first source works. This shows ambiguity of the four modeled arrivals alone. It leaves out amplitudes, directionality, other paths and whether any expected arrival was actually recorded. The construction imposes the same stagger at every rank. It provides no evidence that a whale can or did reproduce that rhythm.
+
+The same construction works for the example with unequal rates, using the physical delays 3,129/59,997 and 3,142/60,000 s. Its tag depths are 43.66103 and 43.98354 m. The two-source separations are 17.190 m at the same physical stagger of 3,140/60,000 s and 96.904 m for simultaneous emissions. Each construction checks the selected arrivals only. Other reflections could occur in either model.
 
 ## How much motion would a fixed surface need?
 

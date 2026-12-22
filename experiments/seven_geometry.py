@@ -49,23 +49,46 @@ def stationary(peaks):
     errors = abs(midpoint - 2 * adjusted)
     assert errors.max() == sum(triangle) and np.min(np.diff(midpoint)) > 0
     print('Minimum static radius in samples', Fraction(int(errors.max()), 6))
-    # Clock ratio converts B ticks to A ticks. Error is in each tag's own ticks.
-    a = int(al[0] - al[3])
-    b = int(bd[6] - bd[0] + bl[3] - bl[6])
-    assert a < 0 < b and a + b == 182
-    for ppm in (0, 100, 1000):
-        ratio = Fraction(1000000 - ppm, 1000000 + ppm)
-        bound = max(0, (a + ratio * b) / (2 + 4 * ratio))
-        print('Rate uncertainty per tag in ppm, lower bound in samples', ppm, float(bound))
     return offsets
 
 
-def geometry(offsets):
+def drift(peaks):
+    """Minimum radius in local ticks and all clock ratios attaining it."""
+    ad, bd, al, bl = ([int(z) for z in row] for row in peaks)
+    radius = Fraction((bl[0] - bd[0]) - (bl[6] - bd[6]), 4)
+    assert radius == 30
+    # Rank 1 to 7, AD span vs BL span. Then the original three-view cycle.
+    low = Fraction(ad[6] - ad[0] - 60, bl[6] - bl[0] + 60)
+    high = Fraction(al[3] - al[0] + 60, bd[6] - bd[0] + bl[3] - bl[6] - 120)
+    assert (low, high) == (Fraction(81416, 81425), Fraction(54927, 54929))
+    # In each file set the observed first D mark to zero. A B tick is
+    # ratio A ticks. All offset and error bounds are affine in ratio.
+    for ratio in (low, high):
+        origin = 30 * (ratio - 1)
+        offsets = (0, origin, 3129, origin + 3142 * ratio)
+        scales = (1, ratio, 1, ratio)
+        prev = None
+        for x, y, z, t in zip(ad, bd, al, bl, strict=True):
+            ticks = (x - ad[0], y - bd[0], z - ad[0], t - bd[0])
+            centers = [v * s - o for v, s, o in zip(ticks, scales, offsets)]
+            left = max(v - radius * s for v, s in zip(centers, scales))
+            right = min(v + radius * s for v, s in zip(centers, scales))
+            assert left <= right and (prev is None or prev < left)
+            prev = right
+    print('Minimum radius allowing rate differences, local samples', radius)
+    print('Attainable B-to-A tick ratios at this radius', low, high)
+    example = Fraction(19999, 20000)
+    assert low < example < high
+    # A runs at 59,997 Hz, B at 60,000 Hz. Delays in physical seconds.
+    return np.array([3129 / 59997, 3142 / FS])
+
+
+def geometry(delays):
     # Synthetic coordinates only. Depth is positive down.
     speed, distance, depth = 1500., 10., 44.
     direct = np.array([0., 0., depth])
     image = direct * [1., 1., -1.]
-    excess = speed * (offsets[2:] - offsets[:2]) / (3 * FS)
+    excess = speed * delays
     lengths = distance + excess
     z = (lengths**2 - distance**2) / (4 * depth)
     horizontal = np.sqrt(distance**2 - (z - depth)**2)
@@ -131,7 +154,12 @@ def main():
     decoder = opt.decoder.resolve(strict=True)
     assert decoder.name == 'flac' and decoder.is_file()
     peaks, marks = locations(opt.data, decoder)
-    geometry(stationary(peaks))
+    offsets = stationary(peaks)
+    print('Geometry at nominal rates')
+    geometry((offsets[2:] - offsets[:2]) / (3 * FS))
+    delays = drift(peaks)
+    print('Geometry with A at 59,997 Hz and B at 60,000 Hz')
+    geometry(delays)
     ad, bd, al, bl = peaks
     assert curvature(ad, ad + 3140, 0)[0] == 0
     for label, x, y in (('A worksheet', *marks), ('A peaks', ad, al), ('B peaks', bd, bl)):
