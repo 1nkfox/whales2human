@@ -37775,3 +37775,16 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+### Cross-view callers
+
+[Page](../theories/current/cross-view-callers.md) · [plan](hear-who-cross-view-plan.md). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`, printed by the matcher). pandas and NumPy for the first three scripts, standard library for the check. Keep `OUT` outside the checkout.
+
+```sh
+python3 -I experiments/hear_who_match.py "$D/retag.csv" "$OUT"
+python3 -I experiments/hear_who_score.py "$D/retag.csv" "$OUT/matches.csv" experiments/hear-who-clocks.tsv
+python3 -I experiments/hear_who_posthoc.py "$D/retag.csv" "$OUT/matches.csv"
+python3 -I experiments/hear_who_check.py "$D/retag.csv"
+```
+
+Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions, held-out 127 and 43 (119a/b 61 and 37). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The check prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. No manual steps.
+
