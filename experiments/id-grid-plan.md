@@ -112,3 +112,41 @@ Report date strata separately. Only one new May 23 file is available.
 Check all leave-file-out differences. Sparse or empty files stay visible.
 These are additional files on the same two dates, not independent days.
 Do not alter the original 17-file screen or the paired analysis.
+
+## Post hoc cross-receiver diagnostic at individual click positions
+
+The original four-click gate failed at 4 + 8 paired rows. Leave it
+closed. After seeing that support, the numerical results and #1185,
+test a different question. On a completed pair of files does a clear
+peak on one tag select individual delay measurements that agree better
+with the other tag than selection by peak height? Path differences and
+echoes may dominate even a numerically unambiguous peak.
+
+Use one spent date, 20 May 2018. Freeze [#1185](caller-anchor-plan.md)
+worksheet-only links on a15/b19 and a16/b21, built before waveform
+screening. Pair by click index. Keep a position only if both views pass
+the original isolation, bounds, constant and rail rules independently
+at this position. No role, intensity, worksheet IPI or lag agreement
+filter. The support audit saw 42/56 and 43/55 joint positions across
+8 and 13 nonempty links. Require these counts. There is no independent
+day or verified source.
+
+Apply the original FIR, resampling, lag and margin calculations to
+one window at a time. In each direction separately rank eligible
+positions within the file by source 44.1 kHz margin or height only.
+Drop the lowest floor(N/4), breaking ties by earlier source row then
+earlier position. Compare the source parabolic lag with the opposite
+tag's dense lag. Report mean absolute disagreement and counts above
+50 and 100 µs for all, height and margin in each window and direction.
+Rebuild both rankings after removing each nonempty link in turn.
+
+Only flag possible transfer if margin retains fewer disagreements
+above 50 µs than height in all four comparisons and every link
+deletion, with no increase above 100 µs in the four comparisons.
+As a specificity diagnostic on links with at least two usable
+positions, compare aligned mean absolute disagreement to the mean
+across all nonzero cyclic shifts of the opposite readings within
+each link. Keep source selections fixed and weight retained clicks
+equally. This diagnostic cannot distinguish stable pulse spacing
+within a series from shared channel effects. No events are independent
+replications of a receiver change.
