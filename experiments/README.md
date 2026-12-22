@@ -35046,3 +35046,19 @@ recomputes the first two errors and prints full speed 19.982872,
 full speed plus away 20.561536, always up 37.824262 and continuing
 direction 35.350297. Expect 24 unique substitute minutes.
 
+## Dive memory
+
+[Result](../theories/current/dive-memory.md) · [Plan](dive-memory/plan.md) · [Expected output](dive-memory/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) in a directory `D` outside the checkout. Its SHA-256 is checked. Python 3.12.16 with numpy 2.2.6. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/dive-memory
+"$P" -I $E/dive_memory.py "$D/clall.txt" --plan
+"$P" -I $E/dive_memory.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/strangers.py "$D/clall.txt"
+"$P" -I $E/recount.py "$D/clall.txt"
+```
+
+About a minute each at most. Expect 43 tags, 421 dives, and p 0.0524 for length, 0.0002 for pause and 0.0002 for depth.
+
