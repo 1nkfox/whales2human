@@ -27,6 +27,7 @@ SPEED, PUBLISHED = 1540.0, 20.0  # m/s in warm surface water; m between hydropho
 LATE = 18 * 60  # s; from then on a ticking sound next to channel 3 fills the table, so (2) to (4) stop there
 KNOWN = (4 * 60 + 39.195667, 44.4722, -15.1944, 15.9306)  # the click of vertical-order.md: s, ms to channels 1, 4, 5
 FILE, T, SNR, D1, R1, D4, R4, D5, R5 = range(9)  # columns: delay to channel 3 in ms and correlation
+SAME, HOLD = 0.6, 25  # ms and s: a click joins a track if both delays are this close and the track is not older
 
 
 def read(path):
@@ -123,25 +124,38 @@ def bend(rows, most):
     )
 
 
+def matched(rows):
+    return rows[(np.abs(rows[:, [R4, R5]]).min(1) >= 0.7) & (np.abs(rows[:, [D4, D5]]).max(1) < 18)]
+
+
 def sources(rows):
-    """Chain clicks whose delays from channel 3 to 5 and to 4 both change slowly."""
+    """Tracks: clicks whose delays from channel 3 to 5 and to 4 both change slowly. If several tracks fit a click, the
+    one heard last gets it. Otherwise a track and a stale double of it would share one click train."""
     alive, done = [], []
-    good = rows[(np.abs(rows[:, [R4, R5]]).min(1) >= 0.7) & (np.abs(rows[:, [D4, D5]]).max(1) < 18)]
-    for row in good:
-        best, score = None, 1.0
-        for k in alive:
-            wait = row[T] - k[0]
-            miss = max(abs(row[D5] - k[1]), abs(row[D4] - k[2])) / (0.35 + 0.03 * wait)
-            if wait <= 25 and miss < score:
-                best, score = k, miss
-        if best is None:
-            alive.append([row[T], row[D5], row[D4], [row]])
+    for row in matched(rows):
+        done += [k for k in alive if row[T] - k[0] > HOLD]
+        alive = [k for k in alive if row[T] - k[0] <= HOLD]
+        fit = [k for k in alive if max(abs(row[D5] - k[1]), abs(row[D4] - k[2])) < SAME]
+        if fit:
+            k = max(fit, key=lambda k: k[0])
+            k[0], k[1], k[2] = row[T], *(0.6 * np.array(k[1:3]) + 0.4 * row[[D5, D4]])
+            k[3].append(row)
         else:
-            best[0], best[1], best[2] = row[T], *(0.6 * np.array(best[1:3]) + 0.4 * row[[D5, D4]])
-            best[3].append(row)
-        done += [k for k in alive if row[T] - k[0] > 25]
-        alive = [k for k in alive if row[T] - k[0] <= 25]
+            alive.append([row[T], row[D5], row[D4], [row]])
     return [np.array(k[3]) for k in done + alive if len(k[3]) >= 25]
+
+
+def skipped(rows, tracks):
+    """How many gaps of 0.8 to 1.2 s have another click with the same delays in their middle half: a split train."""
+    good, place, hit, every = matched(rows), [D5, D4], 0, 0
+    for s in tracks:
+        for a, b in pairwise(s):
+            wait = b[T] - a[T]
+            if 0.8 <= wait < 1.2:
+                near = good[np.searchsorted(good[:, T], a[T] + wait / 4) : np.searchsorted(good[:, T], b[T] - wait / 4)]
+                hit += (np.abs(near[:, place] - (a[place] + b[place]) / 2).max(1) < SAME).any()
+                every += 1
+    return hit, every
 
 
 def crowd(rows):
@@ -149,24 +163,26 @@ def crowd(rows):
     counts = []
     for t in range(0, LATE, 10):
         now = [s[np.abs(s[:, T] - t) < 15] for s in below if s[0, T] <= t <= s[-1, T]]
-        apart = []  # a chain that broke or split stays one source: only places 1 ms apart count
+        apart = []  # a track that broke or split stays one source: only places 1 ms apart count
         for s in sorted((x for x in now if len(x)), key=len, reverse=True):
             place = np.median(s[:, [D5, D4]], 0)
             if all(np.abs(place - p).max() >= 1 for p in apart):
                 apart.append(place)
         counts.append(len(apart))
     low, high = np.percentile(counts, (10, 90))
-    print("== Sources told apart by the delays to 4 and 5 alone, chains of 25 or more clicks")
+    print("== Sources told apart by the delays to 4 and 5 alone, tracks of 25 or more clicks")
     print(
         f"  at the same moment and at least 1 ms apart: median {np.median(counts):.0f}, mostly {low:.0f} to {high:.0f}, at most {max(counts)}"
     )
     gaps = np.concatenate([np.diff(s[:, T]) for s in below])
     share = [100 * ((gaps >= a) & (gaps < b)).mean() for a, b in ((0, 0.4), (0.4, 0.8), (0.8, 1.2), (1.2, 99))]
     print(
-        "  gaps between their clicks: {:.0f}% under 0.4 s, {:.0f}% to 0.8, {:.0f}% to 1.2, {:.0f}% longer".format(
+        "  gaps between the clicks of a track: {:.0f}% under 0.4 s, {:.0f}% to 0.8, {:.0f}% to 1.2, {:.0f}% longer".format(
             *share
         )
     )
+    hit, every = skipped(rows, below)
+    print(f"  {hit} of {every} gaps of 0.8 to 1.2 s have a click with the same delays in their middle half")
 
 
 def figure(rows):
