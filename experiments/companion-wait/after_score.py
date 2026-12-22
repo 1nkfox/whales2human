@@ -1,8 +1,8 @@
 """After the score, nothing here was in the plan. What does the difference rest on: the clicks, stays that the lists miss, or pairs that come up together?
 
-after_score.py clall.txt S06
+after_score.py clall.txt S06 [--stays]
 
-S06 is the folder with the files named in pressure.sha256. Needs scipy.
+S06 is a folder with the files named in pressure.sha256 and no other tag. Needs scipy. --stays also lists single stays: the click table has no licence, keep them local.
 """
 import sys
 
@@ -93,11 +93,11 @@ def each(data):
 
 def report(name, data, rng):
     _, _, y, away, on, up, down = (np.array(x) for x in zip(*each(data)))
-    print(f"\n{name}: {len(y)} stays\n{'companions, and what they did within 5 min of the listener':58s} stays   against own middle, min (quarters)   over 15 min")
-    for label, k in (("all clicking", on == 1), ("all silent", on == 0), ("  neither came up nor went down with it", (on == 0) & (up >= 5) & (down >= 5)),
-                     ("  only went down with it", (on == 0) & (up >= 5) & (down < 5)), ("  only came up with it", (on == 0) & (up < 5) & (down >= 5)),
-                     ("  both", (on == 0) & (up < 5) & (down < 5))):
-        print("{:58s} {:5d}   {:14.1f} ({:+.1f} to {:+.1f})   {:18d}".format(label, k.sum(), *np.percentile(away[k], [50, 25, 75]) if k.any() else [np.nan] * 3, (y[k] > 15).sum()))
+    print(f"\n{name}: {len(y)} stays\n{'companions, and what one did within 5 min of the listener':58s} stays   against own middle, min (quarters)   over 15 min")
+    for what, among in (("all clicking", on == 1), ("all silent", on == 0)):
+        for label, k in ((what, among), ("  neither came up nor went down with it", among & (up >= 5) & (down >= 5)), ("  only went down with it", among & (up >= 5) & (down < 5)),
+                         ("  only came up with it", among & (up < 5) & (down >= 5)), ("  both", among & (up < 5) & (down < 5))):
+            print("{:58s} {:5d}   {:14.1f} ({:+.1f} to {:+.1f})   {:18d}".format(label, k.sum(), *np.percentile(away[k], [50, 25, 75]) if k.any() else [np.nan] * 3, (y[k] > 15).sum()))
     print(f"{'which stay is the longer?':46s} weight share  chance p, turned / clock  minutes added")
     for label, rule in (("more companions clicking, as in the plan", lambda on, gap: on),
                         ("  among stays 5 min or more from a companion's", lambda on, gap: np.where(gap >= 5, on, np.nan)),
@@ -152,8 +152,14 @@ if __name__ == "__main__":
     report("CLICK LISTS, as scored", scored, draw)
     report(f"LISTS COMPLETED with pressure on {len(deep.keys() & {date + i for date, i, _ in short})} tags", completed, draw)
     report("PRESSURE ALONE for both whales", (mute, deep, completed[2], [w for w in full if w[0] + w[1] in deep]), draw)
-    print("\nStays over 15 min or more than 5 min from the whale's own middle, lists completed: hour, minutes, against own middle, companions clicking,"
-          "\nminutes to a companion's coming up and to its going down")
-    for tag, *row in each(completed):
-        if row[1] > 15 or abs(row[2]) > 5:
-            print("  {}  {:6.2f} {:7.1f} {:+7.1f} {:6.2f} {:6.1f} {:6.1f}".format(tag, *row))
+    rows = list(each(completed))
+    long = [(tag[:8], hour, up < 5) for tag, hour, y, _, _, up, _ in rows if y > 15]
+    near = sorted((date, hour) for date, hour, close in long if close)
+    print(f"\nLists completed: {len(long)} stays over 15 min, {len(near)} of them begun within 5 min of a companion's, "
+          f"on {1 + sum(a[0] != b[0] or b[1] - a[1] > 1 / 12 for a, b in zip(near, near[1:]))} occasions and {len({date for date, _ in near})} dates")
+    if "--stays" in sys.argv:
+        print("\nStays over 15 min or more than 5 min from the whale's own middle, lists completed: hour, minutes, against own middle, companions clicking,"
+              "\nminutes to a companion's coming up and to its going down")
+        for tag, *row in rows:
+            if row[1] > 15 or abs(row[2]) > 5:
+                print("  {}  {:6.2f} {:7.1f} {:+7.1f} {:6.2f} {:6.1f} {:6.1f}".format(tag, *row))
