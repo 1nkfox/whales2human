@@ -2552,7 +2552,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#610](https://github.com/DenisSergeevitch/whales2human/pull/610). No discovery changed. [Matching search clicks](theories/current/shared-search.md) left the caller uncertain. With one caller per bout the turn forecast lost to holding direction on all four contributing dates. No listener check passed.*
 
-*Reviewed 2026-12-22 for [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed and the progress bar is unchanged. [The public Monterey click table](experiments/monterey-accuracy-card.md) lists real pulses, but its rule favours trains near a quarter-second pace, so it should not carry questions about pace. No share of real whale clicks is stated, because the judging failed its own check.*
+*Reviewed 2026-12-22 for [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670). No discovery changed and the progress bar is unchanged. [The public Monterey click table](experiments/monterey-accuracy-card.md) lists real pulses, but its rule favours trains near a quarter-second pace, so it should not carry questions about pace. No share of real whale clicks is stated, because the judging failed its own check.*
 
 *Reviewed 2026-12-21 in [#735](https://github.com/DenisSergeevitch/whales2human/pull/735). No discovery changed. [T-735 Restart wait](theories/current/restart-wait.md) had only one date with usable two-way matches.*
 

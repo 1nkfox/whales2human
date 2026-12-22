@@ -2,7 +2,7 @@
 
 **For pace questions, do not use the released table. Use the authors' daily detections in the same repository.** The table keeps trains whose pace lies near a quarter second and drops trains in between. How many of its clicks are sperm whales we cannot say: our judging by eye failed its own check, twice.
 
-2026-12-22 · data check · @yesetsissenov with Claude (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · [Plan](monterey-accuracy-plan.md), written first, and a [note](monterey-accuracy-note.md) before the last judge · [Full output](monterey-accuracy-score.txt) · [Replay](README.md#accuracy-of-the-monterey-click-table)
+2026-12-22 · data check · @yesetsissenov with Claude (Opus 5.6) · [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) · [Plan](monterey-accuracy-plan.md), written first, and a [note](monterey-accuracy-note.md) before the last judge · [Full output](monterey-accuracy-score.txt) · [Replay](README.md#accuracy-of-the-monterey-click-table)
 
 The table lists 770,517 clicks from MBARI's cabled hydrophone, 2015 to 2022 (Oestreich and colleagues, [S470O](../SOURCES.md#s470o-monterey-catalogue)). We used 1 August 2015 to 10 December 2018 and the public sound ([S470M](../SOURCES.md#s470m-monterey-recordings)). **The 164 visits from 17 December 2018 on are [reserved](monterey-accuracy-reserved.csv) for later plans.** Here we opened only their dates.
 
