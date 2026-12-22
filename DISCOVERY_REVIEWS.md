@@ -1406,6 +1406,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1200](https://github.com/DenisSergeevitch/whales2human/pull/1200). No discovery changed. [T-1200](theories/failed/name-or-abstain.md) The 90% precision and 10% false naming thresholds failed.*
 
+*Reviewed 2026-12-22 in [#1519](https://github.com/DenisSergeevitch/whales2human/pull/1519). No discovery changed. [T-1519](theories/failed/id-joint.md) Joint recall missed the 20% target.*
+
 *Reviewed 2026-12-22 in [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407). No discovery changed. [T-1407](theories/failed/id-unknown.md) The false naming rate exceeded 10%.*
 
 *Reviewed 2026-12-22 in [#1510](https://github.com/DenisSergeevitch/whales2human/pull/1510). No discovery changed. [T-1510](theories/failed/id-response.md) The 10% stability requirement failed.*
@@ -1800,7 +1802,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1100](https://github.com/DenisSergeevitch/whales2human/pull/1100). No discovery changed. [T-1100](theories/failed/coda-1100.md) The fractional transfer failed in both archives. An alternative winning on selected slowdowns does not establish a production rule.
 
+2026-12-22 · @weals-theater · [#1525](https://github.com/DenisSergeevitch/whales2human/pull/1525). No discovery changed. [T-1525](theories/failed/coda-1525.md) On five further dates the mean gain reversed with earlier training. Reassigning the gaps still gave slightly lower loss. No recipient inference.
+
 2026-12-22 · @weals-theater · [#1101](https://github.com/DenisSergeevitch/whales2human/pull/1101). No discovery changed. [T-1101](theories/failed/coda-1101.md) Whole local sevens won after every date, year and clan omission. Archive reconstruction cannot establish how a rhythm originated.
+
+2026-12-22 · @weals-theater · [#1521](https://github.com/DenisSergeevitch/whales2human/pull/1521). No discovery changed. [T-1521](theories/failed/coda-1521.md) In the full sample A’s longest recent interval slightly increased mean error. Before the experimental runs the mean reversed but two dates still lost. These detection times cannot identify a listener.
 
 *Reviewed 2026-12-21 in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778), the W03 lag check. No discovery changed. On the same 19 [paired-start opportunities](experiments/paired-starts.csv), shorter lags still rank joint changes to split fives first without the 250 ms cutoff (AUC 0.958; within-recording exact p 0.016 by row and 0.042 over call-connected components after review, both descriptive; worst leave-one-recording-out 0.900). The negative margins in the W03 table add nothing beyond lag: three non-change pairs would also be negative if the earlier call had opened with a split five's long first gap. This reuses the examples that shaped the rule, so no progress check moves. [Evidence](discoveries/paired-starts.md#does-the-short-lag-pattern-survive-without-the-cutoff).*
 
@@ -2458,6 +2464,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502). No discovery changed. [Leaving or hearing?](theories/failed/leaving-or-hearing.md) compares the first two minutes under water with the last two, where the tag can hear. A listed coda in 15 and 11 of 38 dives, only down 9, only up 5, two-sided p .42. This limits #1405 and #1442: listed codas are not shown to belong to leaving the surface. No progress check moves.*
 *Reviewed 2026-12-22 in [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513). No discovery changed. [Following an interval during overlap](theories/failed/follow-gap.md) missed the planned error reduction. The next-gap comparison leaves the paired-start arrival result and all progress checks unchanged.*
+
+*Reviewed 2026-12-22 in [#1520](https://github.com/DenisSergeevitch/whales2human/pull/1520). No discovery changed. The [burst forecast](theories/failed/rhythm-bursts.md) failed on reused dates. A small two-tag subset favored the opposite direction and needs independent encounters. No progress check changed.*
+
+*Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
