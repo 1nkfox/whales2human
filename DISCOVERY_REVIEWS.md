@@ -1704,6 +1704,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#971](https://github.com/DenisSergeevitch/whales2human/pull/971). No discovery changed. [T-971 · Timing given the previous noise class](theories/failed/noise-carry.md) keeps #591 as a reproducible failure and tests prior label information separately. No response to noise established.*
 *Reviewed 2026-12-21 in [#972](https://github.com/DenisSergeevitch/whales2human/pull/972). No discovery changed. [Waveform timing](theories/current/sound-grid.md) shows sensitivity to 1 ms rounding within annotated calls. Direct arrivals, endings and listeners remain unresolved.*
 *Reviewed 2026-12-21 in [#975](https://github.com/DenisSergeevitch/whales2human/pull/975). No discovery changed. [Order sensitivity](theories/current/round-order.md) describes clock precision on annotated calls and tests no listener or published ending forecast.*
+
+2026-12-22 · @weals-theater · [#1236](https://github.com/DenisSergeevitch/whales2human/pull/1236). No discovery changed. [T-1236](theories/failed/coda-1236.md) This tests energy at one recorder on previously used dates and cannot identify a path, listener or response.
+
 *Reviewed 2026-12-21 in [#977](https://github.com/DenisSergeevitch/whales2human/pull/977). No discovery changed. [Running pace](theories/failed/online-pace.md) failed to beat wearer repetition across earlier dates.*
 
 2026-12-22 · @weals-theater · [#1235](https://github.com/DenisSergeevitch/whales2human/pull/1235). No discovery changed. [T-1235](theories/failed/coda-1235.md) The recent-heading and pre-gap forecasts both lost to geometry on two of three dates. Spacing met the count requirements but did not remove the 119 loss.
