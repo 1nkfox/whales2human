@@ -1,14 +1,8 @@
-"""T02 follow-up. Design calculation: how many fresh dates would settle
-the shorter-wait prefix cue of #1327? No new observations are used.
-
-Run from the repository root:
-    python3 -I experiments/wait-count-power/power.py "$D/S01.csv" "$D/S19A.csv" "$D/power.csv"
-
-The plan is experiments/wait-count-power-plan.md.
-"""
+"""T02 #1586: calibrate the two-condition screen, not the full #1327 test."""
+import argparse
 import csv
 import runpy
-import sys
+from math import sqrt
 from pathlib import Path
 
 import numpy as np
@@ -53,72 +47,100 @@ def leave_one_date_out(x, z, y, dates):
     return np.mean(mse0), np.mean(mse1), np.array(slopes)
 
 
-def simulate(x, z, y, reps=REPS, seed=SEED):
-    """Batched Monte Carlo. Returns rows (D, n, beta, pass, sign, gain)."""
+def limits(counts, reps):
+    """Numbers of null cells exceeding the local and global limits (strict)."""
+    return sum(k * 20 > reps for k in counts), sum(k * 10 > reps for k in counts)
+
+
+def wilson(k, n):
+    """Pointwise 95% interval for a Monte Carlo proportion."""
+    q = 1.959963984540054
+    p = k / n
+    mid = (p + q*q/(2*n)) / (1 + q*q/n)
+    radius = q * sqrt((p*(1-p) + q*q/(4*n))/n) / (1 + q*q/n)
+    return mid - radius, mid + radius
+
+
+def simulate(x, z, y, fitted_sd):
+    # For generating synthetic samples only, not the real date holdouts.
     x = np.where(np.isnan(x), np.nanmedian(x, axis=0), x)
-    b = np.linalg.lstsq(x, y, rcond=None)[0]
-    sd = np.sqrt(((y - x @ b) ** 2).sum() / (len(y) - len(b)))
-    pred = x @ b
-    print(f'pool n={len(y)} base residual SD={sd:.4f} mean count={z.mean():.3f}')
-    rng = np.random.default_rng(seed)
-    out = []
+    pred = x @ np.linalg.lstsq(x, y, rcond=None)[0]
+    fitted = np.sqrt(((y - pred) ** 2).sum() / (len(y) - x.shape[1]))
+    sd = fitted if fitted_sd else 1.4238
+    print(f'pool SD {fitted:.9f}, simulation SD {sd:.9f}')
+    rng = np.random.default_rng(SEED)
+    rows, nulls = [], []
     for D in DAYS:
         for n in NS:
-            N = D * n
-            idx = rng.integers(0, len(y), size=(reps, N))
-            X = x[idx]
-            Z = z[idx]
-            eps = rng.normal(size=(reps, N)) * sd
-            base = pred[idx]
+            idx = rng.integers(0, len(y), size=(REPS, D*n))
+            X, Z = x[idx], z[idx]
+            eps = rng.normal(size=idx.shape) * sd
             days = np.repeat(np.arange(D), n)
-            for beta in BETAS:
-                Y = base + beta * (Z - z.mean()) + eps
-                e0s, e1s, neg = [], [], []
-                for d in range(D):
-                    tr = days != d
-                    te = ~tr
-                    Xt, Xe = X[:, tr, :], X[:, te, :]
-                    yt, ye = Y[:, tr], Y[:, te]
-                    zt, ze = Z[:, tr], Z[:, te]
-                    # normal-equation fit with batched pinv
-                    P0 = np.linalg.pinv(Xt)
-                    b0 = np.einsum('rkn,rn->rk', P0, yt)
-                    p0 = np.einsum('rnp,rp->rn', Xe, b0)
-                    A = np.concatenate((Xt, zt[..., None]), axis=2)
-                    P1 = np.linalg.pinv(A)
-                    b1 = np.einsum('rkn,rn->rk', P1, yt)
-                    p1 = np.einsum('rnp,rp->rn', Xe, b1[:, :-1]) + ze * b1[:, -1][:, None]
-                    e0s.append(((ye - p0) ** 2).mean(axis=1))
-                    e1s.append(((ye - p1) ** 2).mean(axis=1))
-                    neg.append(b1[:, -1] < 0)
-                gain = 1 - np.mean(e1s, axis=0) / np.mean(e0s, axis=0)
-                share = np.mean(neg, axis=0)
-                passed = (gain >= 0.01) & (share >= 2 / 3)
-                out.append((D, n, beta, passed.mean(), (share >= 2 / 3).mean(),
-                            gain.mean()))
-                print(f'D={D:2d} n={n:2d} beta={beta:+.2f} '
-                      f'pass={out[-1][3]:.3f} sign={out[-1][4]:.3f} gain={gain.mean():+.4f}')
-    return out
+            outcomes = [pred[idx] + beta * (Z - z.mean()) + eps for beta in BETAS]
+            loss0, loss1, negative = np.zeros((3, len(BETAS), D, REPS))
+            deficient = np.zeros(REPS, dtype=bool)
+            for d in range(D):
+                tr, te = days != d, days == d
+                train, test = X[:, tr], X[:, te]
+                full = np.concatenate((train, Z[:, tr, None]), axis=2)
+                singular = np.linalg.svd(full, compute_uv=False)
+                deficient |= singular[:, -1] <= 1e-15 * singular[:, 0]
+                # The same two design matrices apply to every planted effect.
+                P0, P1 = np.linalg.pinv(train, rcond=1e-15), np.linalg.pinv(full, rcond=1e-15)
+                for j, Y in enumerate(outcomes):
+                    b0 = np.einsum('rkn,rn->rk', P0, Y[:, tr])
+                    b1 = np.einsum('rkn,rn->rk', P1, Y[:, tr])
+                    p0 = np.einsum('rnp,rp->rn', test, b0)
+                    p1 = np.einsum('rnp,rp->rn', test, b1[:, :-1]) + Z[:, te]*b1[:, -1:]
+                    loss0[j, d] = ((Y[:, te]-p0)**2).mean(axis=1)
+                    loss1[j, d] = ((Y[:, te]-p1)**2).mean(axis=1)
+                    negative[j, d] = b1[:, -1] < 0
+            gain = 1 - loss1.mean(axis=1) / loss0.mean(axis=1)
+            if not np.isfinite(gain).all():
+                raise ValueError('non-finite gain')
+            signs = 3 * negative.sum(axis=1) >= 2 * D
+            passed = (gain >= .01) & signs
+            for j, beta in enumerate(BETAS):
+                rows.append((D, n, beta, REPS, f'{passed[j].mean():.4f}',
+                             f'{signs[j].mean():.4f}', f'{gain[j].mean():.6f}'))
+            k = int(passed[0].sum())
+            lower = int((passed[0] & ~deficient).sum())
+            nulls.append(k)
+            lo, hi = wilson(k, REPS)
+            se = sqrt((k/REPS) * (1-k/REPS) / REPS)
+            print(f'null {D}x{n}: {k}/{REPS} {k/REPS:.2%} SE={100*se:.2f} pp [{lo:.2%}, {hi:.2%}] '
+                  f'deficient={deficient.sum()} retained passes={lower}')
+    local, stop = limits(nulls, REPS)
+    print(f'null cells >5%: {local}/{len(nulls)}; >10%: {stop}/{len(nulls)}')
+    if stop:
+        print('STOP: calibration failed; no sample-size recommendation')
+    else:
+        print('No global stop; cells above 5% remain ineligible.')
+    return rows  # Keep the original audit format, not a sizing table for publication.
 
 
-def main(s01, s19, output):
+def main(s01, s19, output, fitted_sd=False):
+    if output.resolve().is_relative_to(HERE.parents[1]) or output.exists():
+        raise ValueError('choose a new output file outside the checkout')
     x, z, y, dates = pool(s01, s19)
     m0, m1, slopes = leave_one_date_out(x, z, y, dates)
-    print(f'rebuild: n={len(y)} dates={len(set(dates))} '
-          f'MSE {m0:.9f} {m1:.9f} saving {1 - m1 / m0:+.5%}')
-    print('negative slopes', int((slopes < 0).sum()), 'of', len(slopes),
-          'range', f'{slopes.min():+.4f} {slopes.max():+.4f}')
-    if not abs(m0 - 3.690514977) < 1e-6 or not abs(m1 - 3.285086812) < 1e-6:
-        raise SystemExit('does not reproduce #1327 screen MSE')
-    if not (slopes < 0).all():
-        raise SystemExit('does not reproduce #1327 screen slopes')
-    rows = simulate(x, z, y)
+    print(f'rebuild: n={len(y)} dates={len(slopes)} MSE {m0:.9f} {m1:.9f}')
+    print('count slopes:', *(f'{s:+.7f}' for s in slopes))
+    print('waits <= 0.6 s:', int((y <= np.log(.6)).sum()))
+    if len(y) != 110 or len(slopes) != 11 or not (slopes < 0).all():
+        raise ValueError('does not reproduce #1327 screen sample and direction')
+    if not np.allclose([m0, m1], [3.690514977, 3.285086812], rtol=0, atol=1e-8):
+        raise ValueError('does not reproduce #1327 screen MSE')
+    rows = simulate(x, z, y, fitted_sd)
     with output.open('x', newline='', encoding='utf-8') as f:
-        w = csv.writer(f)
-        w.writerow('dates per_date beta reps pass sign_only gain'.split())
-        for D, n, beta, p, s, g in rows:
-            w.writerow((D, n, beta, REPS, f'{p:.4f}', f'{s:.4f}', f'{g:.6f}'))
+        writer = csv.writer(f)
+        writer.writerow('dates per_date beta reps pass sign_only gain'.split())
+        writer.writerows(rows)
 
 
 if __name__ == '__main__':
-    main(*map(Path, sys.argv[1:]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ('s01', 's19', 'output'):
+        parser.add_argument(arg, type=Path)
+    parser.add_argument('--fitted-sd', action='store_true', help='replay original fitted noise')
+    main(**vars(parser.parse_args()))

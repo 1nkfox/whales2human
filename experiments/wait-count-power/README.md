@@ -1,38 +1,58 @@
-# T02 follow-up · power of the shorter-wait prefix cue
+# T02 · Replay the shorter-wait calibration check (#1586)
 
-Design calculation for [the merged #1327](../wait-count/README.md) follow-up.
-The [plan](../wait-count-power-plan.md) was frozen before the numbers.
-The [report](../../theories/current/wait-count-power.md) gives the answer
-and its calibration caveat. No new observations are used.
+[Result and correction](../../theories/current/wait-count-power.md) ·
+[Plan](../wait-count-power-plan.md) · [Parent study](../wait-count/README.md)
 
-Inputs are the same pinned S01 and S19A tables as #1327 (digests checked
-by `score.py`): S01 `sperm-whale-dialogues.csv` at `7228c8e`, S19A
-`dswp-2014-2016-retagged-maor-2025.csv` at `aab40e2`.
-
-From the repository root with Python 3.11+ and NumPy, keeping all output
-outside the checkout:
+**Expected verdict: STOP. No sample-size recommendation.** This is a
+simulation, not a new test on whales. Tested on Python 3.14.7 and NumPy
+2.5.4. From the repository root, use the [parent setup](../wait-count/README.md)
+through its two `curl` commands to set `D`, `P` and obtain the files.
+Alternatively set `D` to an external directory containing `S01.csv` and
+`S19A.csv`, and `P` to a Python interpreter with NumPy. No manual labels.
 
 ```sh
-D=~/w2h_data
-python3 -I experiments/wait-count-power/power.py "$D/S01.csv" "$D/S19A.csv" "$D/power.csv"
-python3 -I experiments/wait-count-power/check_power.py "$D/S01.csv" "$D/S19A.csv" "$D/power.csv"
+O=$(mktemp -d)
+W=experiments/wait-count-power
+"$P" -I "$W/power.py" "$D/S01.csv" "$D/S19A.csv" "$O/planned.csv"
+"$P" -I "$W/power.py" --fitted-sd "$D/S01.csv" "$D/S19A.csv" "$O/fitted.csv"
+"$P" -I "$W/check_power.py" "$D/S01.csv" "$D/S19A.csv" "$O/planned.csv" "$O/fitted.csv"
 ```
 
-`power.py` prints the rebuild of #1327's screened sample and stops if it
-differs from the published figures: n = 110, 11 dates, date-equal MSE
-3.690514977 → 3.285086812 (saving +10.99%), 11 of 11 negative slopes,
-range −0.2435 to −0.0939. It then prints 96 lines (6 dates × 4
-decisions per date × 4 β) and writes `power.csv` with columns
-`dates, per_date, beta, reps, pass, sign_only, gain`. Runs in about 20 s.
+Both readers verify [pinned hashes](../inputs.sha256). The input is the
+`screen` pool without lockout: [S01](../../SOURCES.md#s01-dominica-dialogues)
+`7228c8e` (Sharma et al., Project CETI; field and annotation teams of Shane
+Gero and DSWP), with `Tag` and `Date` from [S19A](../../SOURCES.md#s19a-retagged-deployment)
+`aab40e2` (Assayag, Gero, Paradise and Diamant). Same recordings; separate
+S19A data terms unclear. No source material redistributed.
 
-Expected headline numbers: β = 0 pass at 6 dates × 3 decisions = 12.5%;
-at 12 dates × 20 decisions β = −0.10 pass = 84.0% with β = 0 pass =
-3.5%. `check_power.py` (plain loops, own seed 777) prints
-`independent cell D=12 n=20 beta=-0.1: 325/400 = 0.812` and
-`within=True`.
-
-The [plan](../wait-count-power-plan.md) fixes the reading rule: any
-β = 0 cell above 10% is reported as a calibration problem, and cells
-whose β = 0 rate exceeds 5% have no quoted power. The pool is drawn with
-replacement from 110 reused decisions; it is arithmetic, not evidence
-about whales and does not move the progress bar.
+1. `power.py` rebuilds 110 scored rows on 11 dates with #1327’s `score.py`.
+   With training-only medians for each held-out real date, expect MSE
+   3.690514977 → 3.285086812, all 11 slopes negative (−0.2443 to −0.0939).
+   For simulation only, fit one generator with the pooled column medians.
+2. Reuse the same NumPy draws (seed 1328) for the planned SD 1.4238 and
+   the original fitted SD 1.420307133. Each output is a 96-row external
+   audit file (24 designs × four effects). The console reports only null
+   counts, standard errors in percentage points, Wilson intervals and
+   sensitivity to rank deficiency. A simulation
+   is flagged if in any training fold the smallest singular value of the
+   augmented matrix is at most 1e−15 times the largest. The main count
+   retains the original minimum-norm fits; the lower count treats all
+   flagged simulations as failures. Keep all 400 in the denominator.
+3. Expect `null cells >5%: 15/24; >10%: 4/24` and
+   `STOP: calibration failed; no sample-size recommendation` in both runs.
+   At 6 × 3: 50/400, or 45/400 after treating flagged runs as failures.
+   A scientific stop is a valid result, not a failed command.
+4. `check_power.py` uses #1327’s separate integer-time `check.py` reader,
+   a QR projection and direct least squares on the same simulated draws.
+   Expect `All 24 null counts match at both noise scales.` It checks
+   grid completeness and the null pass counts, not every nonzero effect.
+   The original seed-777 check on one fitted-SD scenario remains a numerical
+   cross-check only (325/400, within two combined standard errors). A missing
+   or duplicated cell, a null count mismatch or a failed seed check raises
+   an error. Both implementations have the same author.
+5. For the [review diagnostic](../wait-count-power-plan.md#review-diagnostic--2026-12-22),
+   the checker also verifies the fitted-SD 6 × 20 count at β = −0.10
+   (223/400) and runs 20,000 additional trials (seed 1586). Expect
+   12,493 passes, SE 0.34 percentage points. The 257 and 255 passes are
+   external [review estimates](https://github.com/DenisSergeevitch/whales2human/pull/1586#pullrequestreview-6466505588),
+   not generated by this code. None of these checks selects a schedule.

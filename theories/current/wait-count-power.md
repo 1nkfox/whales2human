@@ -1,96 +1,120 @@
-# T02 follow-up · How many fresh dates would settle the shorter-wait prefix cue?
+# T02 · A false alarm in the shorter-wait test
 
-**Design calculation, not a finding.** [Plan](../../experiments/wait-count-power-plan.md)
-frozen in commit `19ca14f` before any power figure was computed.
+**No sample size recommended.** In 50 of 400 simulations with six dates
+and three decisions per date, the test said more clicks predicted a shorter
+wait even though click count added nothing. That is **12.50%**. The
+[plan](../../experiments/wait-count-power-plan.md#reading-rule-fixed-in-advance)
+says to stop sizing if **any** null rate exceeds 10%. Four did.
 
-## The question and its origin
+[T02 · #1586](https://github.com/DenisSergeevitch/whales2human/pull/1586) ·
+@IvanMihienko with Hermes Agent · 2026-12-22 · [Replay](../../experiments/wait-count-power/README.md)
 
-The merged [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327)
-retired the longer-wait forecast, and left one direction on record: at
-600 ms after a call starts, **more clicks so far** went with a **shorter**
-wait to the next role-1 start. All 11 fold slopes pointed that way, but
-on reused dates, the row-weighted error rose, and the preset gate was
-passed in the wrong direction only. The LOG asks for the opposite
-prediction on new localized pairs with multiple counts per date. None
-are available. This page answers the design question only: how many
-fresh dates would a future test need?
+## What was being tested?
 
-## The answer, with its calibration caveat
+[The parent study](../failed/wait-count.md#disputed-wearer-credits) tested a
+**longer** wait. Its separate 600 ms check pointed the other way in all
+11 fits, but giving each forecast equal weight raised error by 29.23%.
+Could a new test distinguish a **shorter** wait from chance?
 
-**The gate used by #1327 is not calibrated at small fresh samples.**
-Simulated with no effect at all (β = 0), it passed in **12.5%** of runs
-at 6 dates × 3 decisions per date, and above 10% at 4 dates × 5
-(10.5%) and 8 dates × 3 or 5 (11.25% each). The pre-frozen reading rule
-therefore reports the calibration problem first, not a clean sample-size
-table.
+We tested a simplified rule. Leave one simulated date out at a time.
+Compare two least-squares forecasts of log seconds to the next marked
+start by a preassigned role B. The baseline uses the visible span of A’s
+clicks, time since B last started, B’s previous start interval and last
+click count (all four logged), and the number of starts in the preceding
+10 s. Add the count of A’s clicks so far. Require at least 1% less
+mean squared error, weighting dates equally, and a negative count slope
+in at least two thirds of fits. **This is not the full #1327 test**:
+the direction is reversed and the permutation requirement omitted.
 
-Among the cells whose false-pass rate at β = 0 is **5% or less**, the
-smallest schedule reaching 80% at the observed slope scale (β = −0.10
-log-seconds per click, mean observed −0.132) is:
+## When count adds nothing
 
-**12 fresh dates with at least 20 scored decisions each** — 84.0%
-pass, false-pass 3.5% at β = 0. Fewer dates do not reach it: 8 dates ×
-20 decisions give 72.0% with a false-pass of 4.5%. 12 × 20 is inside the
-simulated range; do not read the 24-date rows as extrapolation-free.
+Under the null, a simulated log wait depends on the baseline and random
+noise, not on any additional count effect. In **15 of 24** combinations
+the rule passed more than 5% of the time. Here are all four that exceeded
+the 10% stop. Each used 400 simulations. The intervals are pointwise 95%
+Wilson intervals for simulation error, not simultaneous bounds or whale
+population estimates. The stop uses observed rates, not interval endpoints.
 
-In #1327's screened sample only 1 of 11 dates reached 20 scored
-decisions (65); the other ten gave 1 to 11 (median 3). So 12 dates at
-that rate means far more recording than the current sample.
+| Simulated dates × decisions each | False passes | Rate | SE (pp) | 95% interval | Passes if deficient fits always fail |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 × 5 | 42/400 | 10.50% | 1.53 | 7.86%–13.89% | 39/400 |
+| 6 × 3 | 50/400 | 12.50% | 1.65 | 9.61%–16.10% | 45/400 |
+| 8 × 3 | 45/400 | 11.25% | 1.58 | 8.51%–14.72% | 43/400 |
+| 8 × 5 | 45/400 | 11.25% | 1.58 | 8.51%–14.72% | 45/400 |
 
-## Pass rate by schedule and true effect
+SE is the Monte Carlo standard error in percentage points (pp),
+`100 × sqrt(p × (1 − p) / 400)` for the simulated pass fraction p.
+All four intervals include 10%. Which cells cross that line can change
+with the random draws. The predeclared stop applies to this run; it does
+not prove that any particular underlying rate exceeds 10%.
 
-400 replicates per cell, seed 1328, same draws across β. Pass = date-equal
-log-wait error saving ≥ 1% **and** negative count slope in ≥ 2/3 of
-folds. Blank cells are not shown here; the full 96-row table is in the
-[output](../../experiments/wait-count-power/README.md).
+**Could unstable fits explain the stop?** The last column is a post-run
+check. If any training fold lacks full column rank, count that simulation
+as a failure without shrinking the denominator. At 6 × 3 this affects 57
+simulations, including five passes. Even then three combinations exceed
+10%. Also, the fits share most of their training rows. Negative slopes
+across folds are not independent votes: the sign condition alone passed
+36.75%–51.50% of the time under the null.
 
-| Dates | Decisions/date | β = 0 (false pass) | β = −0.05 | β = −0.10 | β = −0.15 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 4 | 3 | 7.75% | 9.75% | 13.00% | 16.00% |
-| 4 | 20 | 5.50% | 19.25% | 46.75% | 75.50% |
-| 6 | 3 | **12.50%** | 16.25% | 19.75% | 28.25% |
-| 6 | 20 | 5.00% | 23.75% | 55.75% | 86.50% |
-| 8 | 3 | **11.25%** | 18.00% | 26.00% | 36.00% |
-| 8 | 5 | **11.25%** | 23.00% | 39.25% | 54.50% |
-| 8 | 20 | 4.50% | 24.75% | 72.00% | 94.75% |
-| 12 | 10 | 3.75% | 23.50% | 61.75% | 87.75% |
-| 12 | 20 | 3.50% | 31.75% | **84.00%** | 99.75% |
-| 16 | 10 | 2.50% | 27.75% | 72.50% | 95.25% |
-| 16 | 20 | 1.75% | 30.00% | 89.75% | 99.50% |
-| 24 | 10 | 2.50% | 30.25% | 81.75% | 99.75% |
-| 24 | 20 | 0.25% | 34.00% | 98.00% | 100.00% |
+## What changed after the first run
 
+The [first report](https://github.com/IvanMihienko/whales2human/blob/696853ebaa291d7497cb81eba76c9f3788046b05/theories/current/wait-count-power.md)
+recommended 12 dates with 20 decisions each. **We withdraw that advice.**
+Selecting a favorable combination after the grid failed contradicted the
+[original plan](https://github.com/IvanMihienko/whales2human/blob/19ca14f8f5c2b9b6b940f07acfdc7ef373a6e239/experiments/wait-count-power-plan.md).
+Even that combination’s 14/400 false passes (3.50%) have a pointwise
+interval of 2.10%–5.79%. A point estimate below 5% is not certification.
 
-Under the null the **sign gate alone** (≥ 2/3 folds negative) passed in
-37% to 52% of runs; the pass rule is rescued only by the error-gain gate.
-The omitted permutation-tail gate from #1327 would make a passing run
-still rarer; it is not simulated here and that is a limit, not a fix.
+We [recorded the correction](../../experiments/wait-count-power-plan.md#correction-protocol--2026-12-22-after-the-first-grid)
+before replaying the planned noise SD 1.4238 and the original fitted SD
+1.420307133. Both gave identical null counts in all 24 combinations.
+A separate reader and direct fits reproduced those counts on the same
+draws. This checks arithmetic, not biology.
 
-## What this assumes, and what it cannot say
+## Independent recount and a disputed estimate
 
-- The pool is the 110 `screen` decisions on 11 reused dates, redrawn
-  with replacement; the residual SD is 1.4203 log-seconds from the pool
-  base fit (pool-median imputation; planning estimate 1.4238). Simulated dates share one covariate distribution — no
-  between-date heterogeneity is modelled, so the quoted power is likely
-  optimistic for real fresh dates.
-- The effect sizes are scenarios from the same data (−0.10 is the
-  observed mean −0.132 rounded toward zero), not independent estimates.
-- β applies to the prefix click count at 600 ms with #1327's baseline
-  (log visible duration, log time since B's last start, log previous B
-  interval, log B's last coda count, starts in the prior 10 s). A
-  different baseline or fixture changes the answer.
-- A fresh date must still meet #1327's frozen conditions: preassigned
-  role, marked next start within 10 s, no active B, no competing start.
-  The count distribution in the pool (3: 63, 5: 24, 4: 9, others ≤ 5) is
-  carried by the redraw.
-- No new observations, no wearer certification, no causal reading. This
-  note moves no progress check.
+In a [plan-only recount](https://github.com/DenisSergeevitch/whales2human/pull/1586#pullrequestreview-6466505588),
+@YevgeniyMovsesov (Claude Code) recovered the pool and both errors.
+The most negative held-out fit is **−0.2443**, not the −0.2435 quoted
+in our earlier instructions from a pooled-imputation attempt. The recount
+also triggered the global stop under both seeds, but got 9.00% and 11.50%
+at 6 × 3 rather than 12.50%.
 
-## Replay
+**Why no “smallest” schedule?** 12 × 20 and 24 × 10 both require 240
+scored waits. One uses fewer dates, the other fewer waits per date. Only
+one of our 11 dates supplied 20 waits. The plan never specified a cost
+or tie-breaker. Neither schedule can be selected after the stop.
 
-See [experiments/wait-count-power/README.md](../../experiments/wait-count-power/README.md).
-The script first re-derives #1327's screened result (n = 110, 11 dates,
-date-equal MSE 3.690514977 → 3.285086812, 11/11 negative slopes) and
-stops if it does not match. An independent loop implementation
-(`check_power.py`, own seed 777) reproduced the 12 × 20 cell at 81.2%
-against 84.0% (difference −2.7 points, 2 SE 5.4).
+**Post hoc arithmetic check, not a sizing result.** At 6 × 20 and
+β = −0.10, the separate solver reproduced 223/400 passes on the original
+fitted-SD draws. The reviewer reported 257/400 and 255/400 on different
+draws. Following the [diagnostic plan](../../experiments/wait-count-power-plan.md#review-diagnostic--2026-12-22),
+20,000 additional simulations gave 12,493 passes (62.47%, SE 0.34 pp).
+At that rate a run of 400 has an SE of 2.42 pp. The three estimates are
+−2.77, +0.74 and +0.53 such SEs from the longer run. Our original draw
+was unusually low. We cannot isolate the cause of the discrepancy without
+identical draws across teams. We neither replace the original counts nor
+use the additional run to revisit the stop.
+
+## What the simulation leaves out
+
+The pool comes from [Sharma et al., S01](../../SOURCES.md#s01-dominica-dialogues)
+with dates from [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment).
+After removing disputed credits, #1327 issued 149 forecasts at A’s start
+plus 600 ms. There were 110 observed waits on 11 dates (98 distinct B
+starts); 39 unknown outcomes are not silence. The target window is **more
+than zero through 10 s after issue**, not another 600 ms later. The plan’s
+wording was wrong; 29 of the 110 waits were at most 600 ms. The code used
+the same window throughout.
+
+One date, 2015-03-02, supplies 65 of 110 rows. The simulation redraws
+individual feature rows, not encounters. Equal-sized artificial dates
+have no shared conditions, repeated targets or realistic missingness
+model. Gaussian log waits can even exceed the original 10 s horizon.
+No wearer identity, sound arrival, movement or response is established.
+
+Next, calibrate the complete decision rule on whole simulated encounters
+with variable coverage, shared activity and repeated callers before
+sizing a study. Testing the shorter-wait idea itself still needs new
+synchronized recordings with independently identified callers and
+receiver history. This does not change #1327’s negative result.
