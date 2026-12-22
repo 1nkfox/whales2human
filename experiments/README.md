@@ -29781,6 +29781,29 @@ python3 -I experiments/ipiclock.py "$D/S120/IPI_dataset.xlsx" --details
 
 Expected result. 487 of 585 first-click times recur in seven same-name pairs. Only 66 matches agree on all three estimates. Deletion changed profile distance by .00501 ms over control. Omit `--details` to skip individual date tables.
 
+## Coda 1433
+
+[Report](../theories/failed/coda-1433.md) · [Frozen plan](https://github.com/weals-theater/whales2human/blob/64968ebbfcf3aad77cb9b3f7c0dce91fbc139916/experiments/retained-gap-pair-plan.md)
+
+From the repository root with Python 3.11+ and NumPy, set D to an existing external output directory. Both programs verify SHA-256. Locate the following original annotated tables outside Git.
+
+- PAC is [S02 v2](../SOURCES.md#s02-pacific-codas) pacific_coda_data.csv, Hersh et al. and the Pacific field teams, `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. Separate table terms unclear.
+- MED is [S782M](../SOURCES.md#s782m-mediterranean-dialects) data_MedSpermWhales_AnalysedCodas.csv by Hersh et al. with the Hellenic and Balearic survey teams, `67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71`. OSF lists CC BY-SA 4.0.
+
+```sh
+python3 -IB experiments/coda_1433.py "$PAC" "$MED" > "$D/gaps.log"
+python3 -IB experiments/coda_1433_check.py "$PAC" "$MED" > "$D/exact.log"
+grep -E '^(case|day|summary) ' "$D/gaps.log" > "$D/compare.log"
+grep -v '^majority ' "$D/exact.log" | diff -u "$D/compare.log" -
+awk '/^extra / {print "majority",$3,$4,$5}' "$D/gaps.log" > "$D/frequency.log"
+grep '^majority ' "$D/exact.log" | diff -u "$D/frequency.log" -
+grep -E '^(case|summary|decision) main' "$D/gaps.log"
+```
+
+Expect empty diffs on 530 and four lines. The scalar check uses exact distances and fractional selection scores. Dates and cuts give the retained recording dates and the first selection and test dates. Donor lists fit calls, templates, available and known calls, dates scored, support, selected pair and single then scores for all pairs in lexicographic order, singles and all gaps. Case lists the target, click count, selected pair, single, variance pair and support fields. Index strings are one-based. Day gives available and known counts followed by correct counts for selected, edges, variance, uniform pair expectation, selected single and all gaps. Summary gives means of date accuracies. All includes unseen labels as errors. Range gives lower and upper gains against each alternative after leaving individual dates out. Extra shows the majority check and date scores after a five-example minimum.
+
+Main six-click results for selected versus edges are .45000000 vs .69930556 in MED and .47012243 vs .45359974 in PAC. Copies repeats the analysis retaining near matches at the same date cuts.
+
 ## Daily first label mix
 
 [T-769 plan](dayvoice-plan.md) · [Report](../theories/current/dayvoice.md).
