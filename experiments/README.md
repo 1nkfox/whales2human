@@ -25105,6 +25105,10 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Risk of low type coverage
+
+[T-844 method and results](../theories/current/coverage-risk.md) · Set D to the directory containing [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues). Run `python3 -I experiments/coverage_risk.py "$D/DominicaCodas.csv" --details > "$D/risk.txt"` then `python3 -I experiments/coverage_check.py "$D/DominicaCodas.csv" "$D/risk.txt"`. Expect 18.96505% vs 28.46906% and 264 verified risks.
+
 ## Three spectral forecasts
 
 [T-838 results](../theories/current/spectral-forecast.md) · [Frozen plan](spectral-forecast-plan.md).

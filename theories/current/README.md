@@ -251,5 +251,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-782 · Repeat registration by range](typeexpiry.md) | Test on additional clan-years with independent survey coverage. |
 | [T-803 · Local spectral order](spectral-rank.md) | On two dates the second click predicted rises and falls in the third better than the first. Try calibrated receivers on new encounters to test for sound path effects. |
 | [T-838 · Three spectral forecasts](spectral-forecast.md) | Band reconstruction and peak jumps remain open after sensitivity failures. Two rises missed the fourth-click target. Recheck with calibrated headroom. |
+| [T-844 · Risk of low type coverage](coverage-risk.md) | Compare matched recording effort on new days with frozen labels. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
