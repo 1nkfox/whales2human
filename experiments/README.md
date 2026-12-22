@@ -551,6 +551,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1644 · Simple ratios in the rhythm of calls](ratios/README.md)
 
+[T-1600 · Click continuation across two bottom landers](id-twoarrays.md)
+
 [T-1609 · Calls and wind](wind/README.md)
 
 [T-1607 · The last call of an exchange](last-word/README.md)
