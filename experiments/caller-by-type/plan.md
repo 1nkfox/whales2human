@@ -86,3 +86,9 @@ these previously inspected data.
    the same unit and historical age class using #27's cohort labels.
    Report support and the strongest confusions. These are diagnostics,
    no new claim or threshold change.
+
+In the diagnostic, 5R1 scored 44.56% against 50% when the unit
+and historical cohort were known. Check the same six targets with
+unit only and list the three cohort pairs separately. Different
+candidate sets can move accuracy mechanically. Keep the original
+thresholds and treat these as probe results on exposed data.
