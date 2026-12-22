@@ -25218,6 +25218,23 @@ Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 are built in. The recording lead line gives date code, n, number below
 30 seconds, number below zero and minimum with cue and target IDs.
 
+## Listener power
+
+For each failed listener test that publishes a two-group proportion comparison, computes the smallest effect it could have resolved at p < 0.05 by a two-sided Fisher exact test. Reads one CSV of page dispositions and quotations: no external material, no network, no third-party package.
+
+```sh
+python3 -I experiments/listener_power.py
+```
+
+Expect **85 pages**, **49 in-scope listener tests**, **6** stating a two-group comparison, and minimum detectable risk ratios of **1.31×, 1.47×, 1.67×, 1.92×** plus **6.22×** for the pre-seen F05, with one undefined. Six is below the plan's threshold of ten, so no median is claimed. That is the first version, kept as the frozen script prints it; its count was wrong.
+
+```sh
+python3 -I experiments/listener_power_review.py
+python3 -I experiments/listener_power_review.py --self-test
+```
+
+The review check, written after the maintainer's review, reads the corrected table `listener-power-rows-reviewed.csv`. Expect dispositions **12 / 57 / 0 / 16** against the first 6 / 43 / 25 / 11, **69** in-scope listener tests, and for each two-group test the MDRR, exact power at that effect (**51% to 67%**), power at 1.25×, 1.5×, 2× and 3×, the true ratio found 80% of the time (**1.11× to 7.23×**) and the observed ratio with its interval (sixth-click **2.74×, 1.72 to 4.36**, with 63% power for a doubling). It then prints the median that is not claimed (MDRR 1.47×), the two paired designs (overlap 0 discordant of 24; trio-effort 17 against 26, p 0.2221) and the two date-level tables (timing-risk 94 vs 83.6 expected, p 0.0490, the other six dates 22/113 vs 17/72; thirdvoice 29 vs 22.9, p 0.0429, the other four dates 3/14 vs 7/29). Under a second. See the [argument](listener-power.md) and the [frozen plan](listener-power-plan.md).
+
 ## Reply and the next coda
 
 Scores [T-1055](../theories/failed/reply-shortening.md): whether a role's coda is shorter than its previous one predicts when another role started a coda in between. Needs only the [quick-start file](#start-with-one-file). Fixed seeds, no third-party package.
@@ -33226,3 +33243,37 @@ No manual labels or source redistribution.
 
 [Plan](buzz-issue-gates-plan.md) · [Report and exact replay](../theories/failed/buzz-issue-gates.md#exact-replay-and-credits) · [Scorer](buzz_issue_gates.py) · [Independent check](buzz_issue_gates_check.py). Reuse pinned S160W and #1038 parent/reader. From root run `python3 experiments/buzz_issue_gates.py "$D/Supplementary_data.Rdata" --details "$D/issue-gates.csv"`, then `python3 experiments/buzz_issue_gates_check.py "$D/Supplementary_data.Rdata" --details "$D/issue-gates.csv"`. Expect 1,767 issued, 1,766 measurable, 1,738 exact parent and 28 new (1.59%); 1,759 target-baseline sensitivity. Enlarged joint 37.112835 → past 37.173030 m vs own 36.562568 m; relative gain −0.1622%, parent −0.1571%. Both screens fail. Independent forward walk and augmented least squares check all issued cases and 29,854 predictions. No source data distributed.
 
+## Injected listener responses
+
+[T-891](../theories/current/injected-response.md) injects synthetic
+responses into the seven primary S06 v2 records and reruns the frozen #13,
+#18 and T-874 rules. The plan is
+[listener-sensitivity-plan.md](listener-sensitivity-plan.md) (frozen at
+`8c65e163`). `$D` holds the S01 dialogue CSV and the seven primary
+`prh10.mat` files, checked against [inputs.sha256](inputs.sha256). The T-874
+script and plan are copied unchanged from
+[#874](https://github.com/DenisSergeevitch/whales2human/pull/874) at
+`f51ccb34`. Python 3.12, NumPy 2.2.2 and SciPy 1.15.2. The main script
+uses eight worker processes by default (`--workers`) and takes about 10
+minutes with eight workers or 30 with four. The checker takes under a minute.
+
+~~~sh
+"$D/env/bin/python" -I -B experiments/injected_response.py "$D"
+"$D/env/bin/python" -I -B experiments/injected_response_check.py "$D" --reps 200
+~~~
+
+At size 0 the first script prints each design's published score: #13
+saving −0.240531, #18 fast gain −0.029170, T-874 relative gain −0.4235%.
+Then, out of 200 replicates per size:
+
+- #13 passes 0 at 2°, 5°, 10° and 20° and 200 at 40° (realized +28.8972°,
+  3.03 × the 9.5428° median turn), so it is blind on these data.
+- #18 passes 0 at +10% and +25% and 200 at +50% (+0.3819 log) and +100%,
+  so it is moderately sensitive.
+- T-874 passes 0 at +5%, 191 at +10% (+0.1315 log per step, 0.26 × scale)
+  and 200 at +20% and +40%.
+
+The output also prints the per-criterion pass rates and realized changes.
+The second script is the independent implementation by Codex. It matches
+every pass rate and reads two scales differently, as described on the
+theory page. No manual steps.
