@@ -31,3 +31,7 @@ Keep all views, including 078b and overlapping S01 and excerpt data, with their 
 Require four scored dates, ≥30 cases and ≥20 regular updates. Otherwise inconclusive. Retire this fixed adjustment if its primary gain is nonpositive. For a candidate require gain ≥.02 correlation, positive after each group omission and both half-second shifts, greater gain than the earlier placebo, opposite phase and always mixing, and both rotation fractions ≤.05. Require at least ten irregular cases before interpreting specificity. Other positive outcomes remain inconclusive. No threshold tuning. Check results with a second implementation. Only a new paired encounter with known sources could confirm the pattern.
 
 Replay from the repository root with `python3 -I -B experiments/paired_pitch_rhythm.py "$D" --details`. Keep source data and per-call output outside Git.
+
+## After the primary score, 22 December 2026
+
+The planned mixture lost .025446 correlation and the opposite-phase control gained .016084. Keep the failed prediction. Before testing that control further, specify the same 20-second earlier comparison and the same two rotation checks for the negative sign. Also show how its gain changes if the two deployment pairs sharing a wearer code are omitted together, for each repeated code. These are post hoc checks for a misleading control. The sign was noticed on these data and cannot establish a second finding.
