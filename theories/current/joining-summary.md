@@ -17,7 +17,7 @@ How often a whale starts a coda in the second after another whale's coda begins,
 | Callers checked by pulse interval | 1.43 (0.88–2.32) | 1.08 (0.46–2.17) | 1.11 (0.69–1.76) |
 | Gain of the forecast per start on held-out dates, wearer or listener | +0.065 | +0.027 | −0.010 |
 
-The gain is a log score: +0.065 makes the forecast about 7% better per start. In 2014–2016 it is positive on 11 of 12 dates. In 2018 it falls to +0.007 without the tag that supplies most starts. 
+The gain is a log score: +0.065 makes the forecast about 7% better per start. In 2014–2016 it is positive on 11 of 12 dates. In 2018 it falls to +0.007 without the tag that supplies most starts.
 
 - **The 1.40** is a count against its expectation. It does not allow for each whale's own rhythm.
 - **The row on pulse intervals holds three different tests.** 1.43: the rule of the remote recordings, run blind on the tags. 1.08: the wearer is known, and only codas measured as another whale's count, which leaves 6 starts. 1.11: the remote recordings.
