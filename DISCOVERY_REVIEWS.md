@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls, and off Dominica it stays alike for some seconds in one caller only. This is exploratory and concerns the caller.*
+
 *Reviewed 2026-12-22 in [#1335](https://github.com/DenisSergeevitch/whales2human/pull/1335). No discovery changed and the progress bar is unchanged. [Calls in time with the caller's own strokes](theories/failed/swim-rhythm.md) were not supported: the first comparison passed, its two guards failed and the effect did not carry over between bouts. W03 keeps its status.*
 
 *Reviewed 2026-12-22 in [#1303](https://github.com/DenisSergeevitch/whales2human/pull/1303). No discovery changed and the progress bar is unchanged. A [replay of 40 randomly drawn guide sections](experiments/replay-sample/README.md) returned all 536 stated values, 39 sections as written. The same programs were run on the same data, so this checks the records and not the methods.*
