@@ -36645,17 +36645,21 @@ Each `day` gives date, starts, positives, the two losses, gain and gain after dr
 
 ### Checking multiple views of a start
 
-[T-1262 follow-up](../theories/current/role-recovery.md#multiple-views-of-the-same-start) · [#1678](https://github.com/DenisSergeevitch/whales2human/pull/1678) · [Script](role_recovery_views.py) · [Synthetic checks](test_role_recovery_views.py)
+[T-1262 follow-up](../theories/current/role-recovery.md#multiple-views-of-the-same-start) · [#1678](https://github.com/DenisSergeevitch/whales2human/pull/1678) · [Script](role_recovery_views.py) · [Synthetic checks](test_role_recovery_views.py) · [Independent replay](role_recovery_views_check.py) · [Expected output](role-recovery-views-check.txt)
 
 Use the same environment and pinned S19A file [above](#repetition-and-the-next-voice). The script reuses the original scorer and both committed Dominica tables. No manual matching or new data are needed.
 
 ```sh
 python3 -I -B -m unittest discover -s experiments -p 'test_role_recovery*.py'
-python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv"
+python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv" --shifts > "$D/view-shifts.txt"
+python3 -I -B experiments/role_recovery_views_check.py "$D/retagged.csv" "$D/view-shifts.txt" > "$D/replay.txt"
+diff -u experiments/role-recovery-views-check.txt "$D/replay.txt"
 python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv" --matches > "$D/view-check.txt"
 ```
 
-Expect nine tests. `first_arrival` retains 874 starts with gain +.00349738 and `first_advance` retains 646 with +.00075283. Look for negative `omit_refit` on 2016-04-12 and 2016-05-13. `last` reverses retention priority. `advance_only` applies the 250 ms eligibility rule before matching. The add-one rotation fractions for the first two comparisons are 47/200 and 154/200.
+Expect 12 tests and an empty diff. In `view-shifts.txt`, `first_arrival` retains 874 starts with gain +.00349738 and `first_advance` retains 646 with +.00075283. Look for negative `omit_refit` on 2016-04-12 and 2016-05-13. `last` reverses tag priority while preserving REC and start order within each tag. `advance_only` applies the 250 ms eligibility rule before matching. The add-one rotation fractions for the first two comparisons are 47/200 and 154/200.
+
+The checker reads the three pinned inputs itself. Run it with just the CSV to compute the six rows independently. With the saved report it also checks the losses, timing controls, daily results, omission refits, rotation summaries and each of the 199 gains per comparison in draw order. It requires exact counts and fractions and allows rounding of seven-decimal daily scores and eight-decimal aggregate and shift gains. A missing row or disagreement fails the run. `min_omit` is the smallest gain after dropping one date and refitting. `shifts_ge` counts shifts at least as good as the observed gain, before adding one.
 
 With `--matches`, each `match` gives the selection, excluded and retained S19A rows (header is 1) and largest interval difference in milliseconds. Each pair of `view` lines gives row, date, tag, REC, start on that tag's clock in seconds, pause since A in milliseconds and B availability. Check rows 2522 and 2761 in the first selection. Keep the detailed output local.
 

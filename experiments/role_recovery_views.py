@@ -16,7 +16,9 @@ def choose(rows, gaps, reverse=False):
     """Match X only against already retained starts. Never rebuild earlier history."""
     seen = defaultdict(list)
     removed = {}
-    for w in (reversed(rows) if reverse else rows):
+    # windows() supplies ascending tags. A stable sort keeps REC and time order within each.
+    priority = sorted(rows, key=lambda w: w.tag, reverse=True) if reverse else rows
+    for w in priority:
         i = w.x.row
         group = seen[w.day, w.x.count]
         peers = [j for tag, j in group if tag != w.tag and
@@ -40,7 +42,7 @@ def report_matches(label, removed, windows, gaps):
                       "pause_ms", f"{1000 * (w.x.start - w.a.end):.4f}", "known_B", int(bool(w.b)))
 
 
-def main(path, matches):
+def main(path, matches, shifts=False):
     rows, _ = study.windows(path, False)  # checks the three pinned inputs
     windows = {w.x.row: w for w in rows}
     # Read decimal intervals from the source to enforce the strict 2 ms limit.
@@ -72,19 +74,20 @@ def main(path, matches):
             print(order, task, "excluded", len(lost), "including repeats",
                   sum(w.repeat and w.x.row in lost for w in sample),
                   "without eligible retained peer", sum(ids.isdisjoint(removed[i]) for i in lost))
-            study.score(kept, order + "_" + task, advance=advance, full=True)
+            study.score(kept, order + "_" + task, advance=advance, full=True, show_shifts=shifts)
 
         # A retained view can be ineligible at 250 ms. Match only within that sample.
         advance_only = choose(later, gaps, reverse=(order == "last"))
         if matches:
             report_matches(order + "_advance_only", advance_only, windows, gaps)
         eligible = [w for w in later if w.x.row not in advance_only]
-        study.score(eligible, order + "_advance_only", advance=True, full=True)
+        study.score(eligible, order + "_advance_only", advance=True, full=True, show_shifts=shifts)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("retagged", type=Path)
     parser.add_argument("--matches", action="store_true", help="print local row pairs and timing checks")
+    parser.add_argument("--shifts", action="store_true", help="print each shift gain for independent replay")
     args = parser.parse_args()
-    main(args.retagged, args.matches)
+    main(args.retagged, args.matches, args.shifts)
