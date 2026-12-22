@@ -1,6 +1,6 @@
 # T02 · Conditional first-gap change
 
-[Report in Russian](../../theories/failed/gap-size.md) · [Frozen plan](plan.md)
+[Original test report](../../theories/failed/gap-size.md) · [Frozen plan](plan.md)
 · [S01 credit and terms](../../SOURCES.md#s01-dominica-dialogues).
 From the repository root, Python 3.10+ standard library, curl, GNU coreutils.
 Use a fresh private directory for each arithmetic replay. No manual labels.
