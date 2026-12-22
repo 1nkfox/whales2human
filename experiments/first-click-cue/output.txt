@@ -43,8 +43,14 @@ $ recount.py clall.txt
 
 $ review.py clall.txt
 38 joint starts, second whale gone before the first click of the pair in 14
+  a tag without a clock lists clicks on that date: sw15_061, sw15_061a (17618)
+  a tag without a clock lists clicks on that date: sw15_061, sw15_061a (17618)
   a third tag lists clicks before the latest departure: sw15_078, pair c/d
   a third tag lists clicks before the latest departure: sw15_078, pair c/d
+  a tag without a clock lists clicks on that date: sw15_090, sw15_090c (20387)
+  a tag without a clock lists clicks on that date: sw15_090, sw15_090c (20387)
+  a tag without a clock lists clicks on that date: sw15_090, sw15_090c (20387)
+  a tag without a clock lists clicks on that date: sw15_090, sw15_090c (20387)
   a third tag lists clicks before the latest departure: sw02_254, pair a/b
-  no earlier click on any tag: 11 of 14
+  a third tag clicked before in 3, not to be checked in 6, no earlier click on any tag of the date in 5 of 14
 sw19_241: 6 joint starts, 4 after the first sonar run. Without those: 13 of 34 gone before the first click

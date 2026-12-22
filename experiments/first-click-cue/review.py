@@ -28,7 +28,12 @@ for d, groups in h.NEAR.items():
                 cs.SPAN = keep
 early = [r for r in rows if r[3][3] / f.FAST > r[3][2]]
 print(f"{len(rows)} joint starts, second whale gone before the first click of the pair in {len(early)}")
-third = 0
+third, open_, loose = 0, 0, {}
+with open(sys.argv[1]) as q:                       # every tag of the click file, by date
+    next(q)
+    for text in q:
+        t = text.split()[2].strip('"')
+        loose[t] = loose.get(t, 0) + 1
 for d, number, pair, case, (t0, t1) in early:
     latest, heard = t1 - case[3] / f.FAST, False
     for g in h.NEAR[d]:
@@ -38,9 +43,13 @@ for d, number, pair, case, (t0, t1) in early:
                 when = clicks[t][0] + g[t] - g[link[0]] + h.NEAR[d][number][link[0]]
                 heard |= bool(((when >= t0 - f.SILENT) & (when < latest)).any())
     third += heard
+    free = [t for t in loose if t.startswith(d) and not any(t in g for g in h.NEAR[d])]
+    open_ += bool(free) and not heard
+    if free and not heard:
+        print(f"  a tag without a clock lists clicks on that date: {d}, " + ", ".join(f"{t} ({loose[t]})" for t in sorted(free)))
     if heard:
         print(f"  a third tag lists clicks before the latest departure: {d}, pair {pair[0][-1]}/{pair[1][-1]}")
-print(f"  no earlier click on any tag: {len(early) - third} of {len(early)}")
+print(f"  a third tag clicked before in {third}, not to be checked in {open_}, no earlier click on any tag of the date in {len(early) - third - open_} of {len(early)}")
 sonar = [r for r in rows if r[0] == "sw19_241"]
 late = [r for r in sonar if r[4][0] > SONAR]
 rest = [r for r in rows if r not in late]

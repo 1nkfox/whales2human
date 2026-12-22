@@ -1,7 +1,7 @@
 # T-1362 · When two companions resume hunting together, over a third of the second whales leave before either clicks
 
 **The first click cannot be the whole story, but it is not ruled out as a cue.** Whales tagged side by side began to hunt within ten minutes of each other 38 times, twice as often as by luck (19).
-In **14** of the 38 the second whale was already too deep to have left after the first click of the pair. In 11 of those no other tag lists an earlier click either; in three a third whale had clicked before. By luck that happens about 3 times.
+In **14** of the 38 the second whale was already too deep to have left after the first click of the pair. In three of those a third whale had clicked before. In six, on 2 and 31 March 2015, another tag lists clicks but shares no clock with the pair, so it cannot be checked. In five no tag of the date lists an earlier click. By luck that happens about 3 times.
 In the other **24** it could have heard the click first. We expected the click to be ruled out in at least 80% of cases. It was in 37%, so **that prediction failed**.
 
 @Danikanik · [#1362](https://github.com/DenisSergeevitch/whales2human/pull/1362). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/first-click-cue/plan.md)
