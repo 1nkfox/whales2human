@@ -106,3 +106,16 @@ are sensitivity ranges, no sampling interval for one encounter.
 Print exclusions, all predictions and misses with
 `python -I experiments/sparring_midpoint.py paper.pdf --rows`.
 Check counts and errors independently and verify prefix invariance.
+
+## 23 December, after the planned scores
+
+The quarter step lost (20.44129 → 22.72523 and 20.86525 → 28.62284
+ms). Right slopes at the plotted times were positive in all scenes.
+Rounding can make repeating an integer number of columns exactly
+right, producing an artificial corner in absolute loss. Check the
+same 199 perturbations post hoc. In each scene and draw grant an
+oracle the best single weight λ in [0,1] after seeing every target.
+Check zero, one and every interior (y−b)/d for nonzero d, the only
+possible corners. Count draws reaching the same 2 ms target and
+give maximum saving. This is a bound within each simulated draw,
+not a new forecast, a worst case over all rounding or a new test set.
