@@ -2,8 +2,9 @@
 
 **Retire the quarter step on these plots.** Repeating the whale's own
 pace missed by **19.65 ms** per gap. Moving a quarter of the way toward
-its partner missed by **27.53 ms**. The real partner timing beat 98.65%
-of rotations. That comparison alone would have favored a worse forecast.
+its partner missed by **27.53 ms**. Neither scene saved the required
+2 ms. Whether the forecast beats 95% of rotations remains unresolved
+under click timing uncertainty.
 
 @ormeilu · [#614](https://github.com/DenisSergeevitch/whales2human/pull/614)
 · [frozen plan](https://github.com/ormeilu/whales2human/blob/20dc09e41d244dd93ce588ac6b70496a3a50b54d/experiments/sparring-pull-plan.md)
@@ -76,9 +77,10 @@ exact forecast into a 59.6 ms miss. These histories overlap.
 
 Rotate the sequence of A means by every nonzero offset separately
 within each scene and recipient, leaving B and the scene fixed.
-Only 5,162 of 383,496 joint shifts did as well or better (mean error
-28.199 ms). This preserves the distribution of speeds but can break
-local changes in activity. The counts measure sensitivity to shifts,
+On the plotted columns the partner beat 98.65% of joint shifts.
+The other 5,162 of 383,496 shifts did as well or better. Mean error
+across shifts was 28.199 ms. Rotating preserves the distribution of
+speeds but can break local changes in activity. The counts measure sensitivity to shifts,
 not independent trials. On weaker scenes 4 and 9 from the same
 recordings the error rose from 40.301 to 41.120 ms on 125 forecasts
 and 476,997 of 723,240 shifts did as well or better.
@@ -113,7 +115,30 @@ a column and gains at most 188. Dividing by 16 and 35 and multiplying
 by 44,000/1,523 ms gives **at best −2.064 ms** to three decimals.
 Rounding alone cannot reverse this loss. The analogous upper bound
 in scene 3 is +4.882 ms. These bounds assume fixed scale, membership,
-order and credits. They do not cover missed or misassigned clicks.
+order and credits. They bound the saving against B's own pace only.
+They do not cover rotation ranks or missed or misassigned clicks.
+
+## What the timestamp review changed
+
+On 22 December 2026, [@DenisSergeevitch checked the authors' validated
+times](https://github.com/DenisSergeevitch/whales2human/pull/614#pullrequestreview-6453466307)
+for the same [S130](../../SOURCES.md#s130-mauritius-sparring) recordings.
+These are the reviewer's results. Our replay uses the PDF.
+
+| Timing and selection | Scenes 3 + 8 | Own → with A, ms | Shifts beaten |
+| --- | ---: | ---: | ---: |
+| Plotted columns, original screens | 117 + 35 | 19.65 → 27.53 | 98.65% |
+| Unrounded times, same marks | 117 + 35 | 18.87 → 27.70 | 97.7% |
+| Unrounded times, no plot-rounding screens | 160 + 51 | 19.19 → 28.52 | 90.3% |
+
+Even holding the selected marks fixed, re-rounding the times moved
+the share of shifts beaten from 91.5% to 99.5%. In 13% of the reviewer's
+draws it fell below 95%. Removing the rounding screens also changed
+which marks qualified. Then 236,691 of 2,427,750 shifts did as well or
+better. Whether rotations alone would favor the partner therefore
+depends on timing and selection. The decision to retire the rule
+stands. At the original marks the unrounded savings were
++1.44 and −17.74 ms, both below the 2 ms requirement.
 
 ## How much depends on the recipient?
 

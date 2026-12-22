@@ -31510,9 +31510,11 @@ The [T-137 reader](sparring_tempo.py) checks the PDF digest and stem
 counts. No manual scoring. Each case lists scene, recipient, one-based
 recipient and partner endpoints within color, own and partner mean gaps,
 target, quarter-step forecast and both absolute errors in ms. Omit
-`--rows` for summaries. Expect 117 + 35 primary forecasts, equal-scene
+`--rows` for summaries. On the plotted columns expect 117 + 35 primary forecasts, equal-scene
 MAE 19.646025 → 27.525481 ms, 5,162 of 383,496 shifts as good or better.
 Scenes 4 and 9 give 61 + 64 forecasts, 40.300772 → 41.119810 ms.
 Radius 0 optimizes the weight on plotted spans. Radius 2 relaxes each
 difference of spans by two columns. The separate shared quarter upper
-bound in scene 8 is −2.063596 ms. See the report for the assumptions.
+bound in scene 8 is −2.063596 ms. It applies to the saving against the
+recipient's pace. The [timestamp review](../theories/failed/sparring-pull.md#what-the-timestamp-review-changed)
+leaves the 95% rotation comparison unresolved.

@@ -1084,7 +1084,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @levdikpavel · [#1233](https://github.com/DenisSergeevitch/whales2human/pull/1233) | [T-1233](theories/current/buzz-dive-swap.md) | Reuse [T-1208](theories/current/buzz-placement.md) and [T-547 minute fields and masks](experiments/README.md#where-forecasts-were-excluded). Fit 199/182/186 on Isojunno and 3S [S148M](#s148m-norwegian-minute-records). Match earlier dives and vary clocks for 241/245/255/259 on Wensveen et al. and 3S-2019-OPS [S160W](#s160w-norway-2019-paired-tags). Checked both data hashes, S160W methods PDF and R field names. [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) via [S547P](#s547p-pair-selection) for deployment and proximity limits. Derived scores and row locators only. |
 | 2026-12-22 | @kirillkoncha · [#1228](https://github.com/DenisSergeevitch/whales2human/pull/1228) | [W01 Dominica replay](experiments/w01-replay-20261222.md) | Reused the pinned public S01 dialogue table once (Project-CETI sperm-whale-dialogues.csv at the revision pinned in experiments/README.md "Start with one file"), downloaded to an external temp directory outside the checkout; experiments/closing.py checked its SHA-256 before parsing and accepted it (recorded hash 1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2, 64 hex chars). --dominica only: no Pacific, May or birth inputs read. No raw source data redistributed; the replay note is the only new file. No other external material used. [S01](#s01-dominica-dialogues) |
 | 2026-12-22 | @the-big-clack · [#1241](https://github.com/DenisSergeevitch/whales2human/pull/1241) | [T-1241 Brief stroke peaks](theories/failed/buzz-pulse.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) Wensveen et al. and 3S field teams at 0a36e4c7. On 241a/b, 244a/245a, 255b/c and 259a/b use mtab ind, datetime, BUZZ_pres, depth_first, fluken and fitBool_baseline for timing, stroke peaks, history and clock controls. Follow [S164F](#s164f-double-deployments) via [double-tag review](theories/failed/two-tags.md) for exclusions. No redistribution. |
-| 2026-12-21 | @ormeilu · [#614](https://github.com/DenisSergeevitch/whales2human/pull/614) | [T-614](theories/failed/sparring-pull.md) | Reuse [S130](#s130-mauritius-sparring) as in [T-137](theories/failed/sparring-tempo.md). Compare four-gap pace in both directions on scenes 3, 8, 4 and 9. Bound timing errors and rebuild after deleting competing marks. |
+| 2026-12-21 | @ormeilu · [#614](https://github.com/DenisSergeevitch/whales2human/pull/614) | [T-614](theories/failed/sparring-pull.md) | Reuse [S130](#s130-mauritius-sparring) as in [T-137](theories/failed/sparring-tempo.md). Compare four-gap pace in both directions on scenes 3, 8, 4 and 9. Bound timing errors and rebuild after deleting competing marks. On 2026-12-22 cite the [reviewer's timing comparison](theories/failed/sparring-pull.md#what-the-timestamp-review-changed) for scenes 3 and 8. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2463,6 +2463,12 @@ relative times, Tables I–III and S2 for counts, windows and assignments,
 and S4 for the rhythm constraint. We computed forecasts, rotation scores
 and rounding bounds. No raw tracks, figures or digitized series included.
 The same article terms apply.
+
+For T-614, [@DenisSergeevitch's review of 22 December 2026](https://github.com/DenisSergeevitch/whales2human/pull/614#pullrequestreview-6453466307)
+reports the effect of using the authors' validated `T_H0` times for
+scenes 3 and 8, varying rounding and dropping the plot-specific screens.
+We cite the reported counts, errors and rotation results only. We did
+not obtain the timing tables or verify their versions or terms.
 
 ## S160W Norway 2019 paired tags
 

@@ -1919,4 +1919,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1241](https://github.com/DenisSergeevitch/whales2human/pull/1241) · No discovery changed. [T-1241 Brief stroke peaks](theories/failed/buzz-pulse.md) failed both forecast comparisons on reused pairs. No listener check passed and the bar stays unchanged.
 
-*Reviewed 2026-12-21 in [#614](https://github.com/DenisSergeevitch/whales2human/pull/614). No discovery changed. [T-614](theories/failed/sparring-pull.md) missed the pace target in both scenes from one reused encounter. The listener stage remains open.*
+*Reviewed 2026-12-21 in [#614](https://github.com/DenisSergeevitch/whales2human/pull/614), updated 2026-12-22. No discovery changed. [T-614](theories/failed/sparring-pull.md#what-the-timestamp-review-changed) missed the pace target in both scenes. The timestamp review leaves the 95% rotation comparison unresolved.*
