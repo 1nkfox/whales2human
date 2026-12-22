@@ -39,3 +39,8 @@ movement models, refitted within these selected bins on early dates,
 at the original clock and 0.2 s earlier. Report simultaneous and empty
 bins separately. This diagnostic is conditional on a future start and
 cannot serve as a real-time alarm or establish caller identity.
+
+The forecasts scored different numbers of starts (231 and 207).
+Without refitting, align the already saved forecasts by REC and target
+bin. Recount losses where both exist. Eligibility for the immediate
+clock uses more recent labels, so this is a retrospective comparison.
