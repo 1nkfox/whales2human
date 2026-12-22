@@ -21306,3 +21306,55 @@ columns. Expect the stereo opening check to retain 28, 64,
 sw140b clips 13 rows 5→6 and 25 rows 6→7. Only the second also
 passes the `prior` check in time. No manual scoring.
 
+## Which minute has a buzz start?
+
+[T-1006 results](../theories/failed/buzz-timing.md) · [plan](buzz-timing/plan.md)
+· [coverage and changes](buzz-timing/decisions.md) · [scorer](buzz-timing/score.py)
+· [recount](buzz-timing/check.py) · [starting minutes](buzz-timing/grids.py).
+
+From the repository root with Python 3.13 (tested on 3.13.7) and curl.
+Both readers verify the pinned [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) digests. No
+manual alignments or external scripts. Keep files and output outside
+the checkout.
+
+```sh
+D=$(mktemp -d)
+python3.13 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 pyreadr==0.5.9
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz-timing/score.py "$D" --dev --details > "$D/dev.txt"
+"$P" -I experiments/buzz-timing/check.py "$D" "$D/dev.txt" --dev
+"$P" -I experiments/buzz-timing/score.py "$D" --details > "$D/transfer.txt"
+"$P" -I experiments/buzz-timing/check.py "$D" "$D/transfer.txt"
+"$P" -I experiments/buzz-timing/grids.py "$D/transfer.txt"
+"$P" -I experiments/buzz-timing/scope.py "$D/transfer.txt"
+grep -E '^(score|equal groups|shifts|RETIRE)' "$D/transfer.txt"
+```
+
+Expect 1,214 primary development windows and 1,423 on the later
+four pairs. Equal-pair error rises .304447 → .306013, 508/999
+rotations do as well or better, and the decision is `RETIRE`.
+Each `row` gives the group, grid (0 primary, 1 shifted), both tag
+IDs and R row names, lag in seconds, cue, two target flags, forecasts
+for B and both histories, cue probability, updated forecast and
+squared error saved. Negative savings identify every loss.
+
+The second reader uses pyreadr for measurements and rdata for the R
+row names that pyreadr drops. It reconstructs the clocks and fits by
+augmented least squares. It checks all 2,435 earlier and 2,859 later
+predictions across both grids to 1e-9. The post hoc grid check uses
+saved estimates. Of 256 choices, zero improve three pairs at weight
+.10. The alternate calculation uses full precision and solves for
+the first weight reaching 1% in each grid. Expect `17 0` for reaching
+1% and also helping three pairs.
+
+The [review follow-up](buzz-timing/scope.py) reads only the original
+2019 primary grid. Expect 232/480 starts in each minute after A starts,
+353/943 and 343/943 after a recorded zero, and within-pair AUCs
+.807–.964 for predicting A's flag. The implied saving at a slope and
+weight of .10 is 0.4219% of the observed context loss. This calculation
+leaves the forecast, threshold and decision unchanged.
+

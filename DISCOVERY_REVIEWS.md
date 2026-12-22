@@ -1187,3 +1187,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1003](https://github.com/DenisSergeevitch/whales2human/pull/1003). No discovery changed. [T-1003](theories/current/stay-resolution.md) bounds conditional tests on published counts and artificial sequences. It adds no tagged case and does not change W02.*
 
+*Reviewed 2026-12-21 in [#1006](https://github.com/DenisSergeevitch/whales2human/pull/1006). No discovery changed. The [T-1006 feeding buzz forecast](theories/failed/buzz-timing.md) increased first-versus-second minute error on all four pairs. The [review follow-up](https://github.com/DenisSergeevitch/whales2human/pull/1006#pullrequestreview-6447427427) distinguishes higher activity in both minutes from choosing between them. The original decision stands. The listener stage stays at 0/4.*
+
