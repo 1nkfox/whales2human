@@ -1,4 +1,4 @@
-# T-NEW · Does a slower last click invite another whale to start?
+# T-1630 · Does a slower last click invite another whale to start?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5).
 

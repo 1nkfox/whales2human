@@ -1,4 +1,4 @@
-"""T-NEW: Does a faster coda invite a quicker reply? See fast-invites-plan.md.
+"""T-1630: Does a faster coda invite a quicker reply? See fast-invites-plan.md.
 
 Usage: python3 -I experiments/fast_invites.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

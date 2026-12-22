@@ -1,4 +1,4 @@
-"""T-NEW: Does the caller's coda type help predict the type of the reply? See cross-transition-plan.md.
+"""T-1630: Does the caller's coda type help predict the type of the reply? See cross-transition-plan.md.
 
 Usage: python3 -I experiments/cross_transition.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

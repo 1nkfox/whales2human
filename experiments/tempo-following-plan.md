@@ -1,4 +1,4 @@
-# T-NEW · Does the reply follow the caller's tempo across coda types?
+# T-1630 · Does the reply follow the caller's tempo across coda types?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [tempo_following.py](tempo_following.py), committed with this plan.
 

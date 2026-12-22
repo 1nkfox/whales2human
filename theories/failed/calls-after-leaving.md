@@ -1,4 +1,4 @@
-# T-NEW · "Calls just after leaving the surface" cannot be confirmed on public recordings
+# T-1630 · "Calls just after leaving the surface" cannot be confirmed on public recordings
 
 **Not testable today, for two reasons. We know of no unused dive, and the sign test of T-1442 would often pass even if whales called just as often before leaving.**
 We scored no new dive. This page counts what is available and plants known answers in the test.
@@ -6,7 +6,7 @@ We scored no new dive. This page counts what is available and plants known answe
 [T-1442](../current/hush-then-call.md) found listed codas after a whale left the surface and almost none before (7 dives to 1). Its page already says that a tag at the surface hears little, that no usable new set was found, and that new dates should compare moments when the tag can hear.
 [T-1502](leaving-or-hearing.md) already doubts that the pattern belongs to leaving. New here are the full supply of dives, the size of the problem, and what a fair test needs.
 
-@yesetsissenov · [#PR](PRURL) · Claude Code (Opus 5.6) · 2026-12-22 · [code](../../experiments/calls-after-leaving/supply.py) · [output](../../experiments/calls-after-leaving/output.txt) · [replay](../../experiments/README.md#calls-after-leaving)
+@yesetsissenov · [#1630](https://github.com/DenisSergeevitch/whales2human/pull/1630) · Claude Code (Opus 5.6) · 2026-12-22 · [code](../../experiments/calls-after-leaving/supply.py) · [output](../../experiments/calls-after-leaving/output.txt) · [replay](../../experiments/README.md#calls-after-leaving)
 
 ## Reason 1: no dives left
 
