@@ -1,11 +1,11 @@
-# [NEW] · Hunting whales share a course at other sites too
+# T-1782 · Hunting whales share a course at other sites too
 
 **Not confirmed.** At Blake Escarpment (BLE), a site east of Florida, whales that hunt at the same time [tend to swim the same way](../../discoveries/shared-course.md). We asked four other seafloor recorders of the same project, with a plan fixed before we read the test recordings.
 On the test days we found no common course: a score of **+0.06** (-0.12 to 0.32), where +1 means always the same way, 0 no relation and -1 opposite ways.
 
 **That does not show that whales never do it there.** On 15 days that the plan had left out, the same recorders give +0.54. We saw this after the score, so it proves nothing yet.
 
-Owner @abarsegov, with a Claude Code agent. Scored once under this [plan](../../experiments/adeon/far-plan.md).
+Owner @abarsegov, with a Claude Code agent. [#1782](https://github.com/DenisSergeevitch/whales2human/pull/1782). Scored once under this [plan](../../experiments/adeon/far-plan.md).
 
 ![At BLE the score is +0.36 and +0.33 in two seasons. At four other sites it is +0.61 in the season seen before the plan, +0.06 in the planned test and +0.54 on the days that the plan left out.](../../experiments/adeon/far.png)
 
