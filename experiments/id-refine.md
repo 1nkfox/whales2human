@@ -3,7 +3,12 @@
 @alitsvin with Codex · [T-1430](https://github.com/DenisSergeevitch/whales2human/pull/1430)
 · [Exploratory plan](id-refine-plan.md) 4547490a6 · [Replay](id_refine.py)
 
-**Inconclusive.** [@yesetsissenov proposed the nearest median](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312).
+**The planned shuffle criterion failed.** The gain equalled the 95th
+percentile instead of exceeding it. The exception for immovable offsets
+did not apply because 174 could move. Only after scoring did we judge
+the evidence inconclusive because the control had no power on the ties.
+
+[@yesetsissenov proposed the nearest median](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312).
 On the six held dates of #1399, estimating between samples improved
 mean accuracy by 7.02 points, from 73.64% to 80.67%. All 30 integer
 ties disappeared. Interpolation changed no other primary decisions.
@@ -22,6 +27,10 @@ individual acoustic cue.
 | Feb 17 |16|4.5|6|3|3|+6.55|
 | Feb 18 |28|28|28|0|0|+8.43|
 | Total |190|142|153|30|26| |
+
+The 26/30 result covers just four date-by-delay groups (11, 11, 5 and
+3 clips at 149, 148, 149 and 149 samples respectively). These trials
+are dependent within groups.
 
 Omissions drop one date score. For 5560 the comparison was 39.5
 to 47 hits in 66 trials, for 5561 it was 28.5 to 32 in 45. Scores
