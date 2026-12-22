@@ -1,4 +1,4 @@
-# Hunting whales spread out side by side
+# Hunting whales spread out side by side, at one site
 
 At the surface, groups of foraging sperm whales have long been seen in ranks, spread across their direction of travel. **We find the same shape hundreds of metres down, while they click.
 A neighbour is usually to the side, seldom ahead or behind.**
@@ -20,12 +20,13 @@ One seafloor lander gives the position of each clicking whale and the common cou
 | Score | -0.284 (-0.443 to -0.079) | **-0.496 (-0.602 to -0.281)** |
 | **Course taken [only from other recordings](#is-there-a-course-at-all)** | -0.273 (-0.482 to -0.109) | **-0.435 (-0.539 to -0.238)** |
 | Same positions, random courses | -0.009, sd 0.086 | -0.026, sd 0.131. None of 500 as low |
+| [Whales from different days](#whales-that-never-met), each placed by its own group's course | -0.058, sd 0.047 | -0.124, sd 0.084. None of 2,000 as low |
 | Closer than 600 m | -0.244 | -0.317 (-0.557 to 0.133) |
 | 600 to 1,500 m | -0.271 | -0.454 (-0.651 to -0.176) |
 | Beyond 1,500 m | -0.347 | -0.648 (-0.791 to -0.499) |
 | Neighbours nearer to abeam than to ahead or behind, group speed above 0.4 m/s | 67% (56 to 75) | 78% (65 to 86), random courses 52% |
 
-Intervals are 95% and resample station-days. The last row and the second were added after the test. The last covers only groups faster than 0.4 m/s. [Every station-day](../experiments/adeon/formation-days.csv), [every recording](../experiments/adeon/formation-recordings.csv), [checksums of the audio](../experiments/adeon/test-files.csv).
+Intervals are 95% and resample station-days. The rows with links and the last one were added after the test. The last covers only groups faster than 0.4 m/s. [Every station-day](../experiments/adeon/formation-days.csv), [every recording](../experiments/adeon/formation-recordings.csv), [checksums of the audio](../experiments/adeon/test-files.csv).
 
 ## Is there a course at all?
 
@@ -40,6 +41,19 @@ Intervals are 95% and resample station-days. The last row and the second were ad
 
 **The rank stays.** Noise in the pair's own movement cannot make it, because the last row never uses that recording. The same whale may be in both recordings, as they are often 20 minutes apart. On the ten days with a common velocity above +0.1 the planned score is -0.420,
 but its interval (-0.620 to 0.095) includes 0, so few days carry the result.
+
+## Whales that never met
+
+Random courses have a gap that @yesetsissenov found. They keep where whales are, but not where whales are *heard* relative to their own course. A whale may be easier to hear, or its course easier to see, from some sides. That alone could draw a rank.
+[`strangers.py`](../experiments/adeon/strangers.py) pairs each whale with one from another day. Both are placed relative to the course of their own group.
+
+| Course from | Real pairs, 2019-2020 | Strangers | Difference |
+| --- | --- | --- | --- |
+| Everyone in the recording, as planned | -0.495 | -0.124 | **-0.371 (-0.503 to -0.085)** |
+| Other recordings within 1.5 hours only | -0.432 | +0.117 | **-0.549 (-0.668 to -0.317)** |
+
+**About a quarter of the planned score is geometry, the rest is not.** With a course from other recordings the geometry works against us. In 2018-2019 the differences are -0.214 (-0.363 to -0.019) and -0.353 (-0.585 to -0.170).
+@yesetsissenov got -0.135 for strangers from our tables with other code.
 
 ## Tried to break it
 
@@ -65,4 +79,4 @@ way for a group to search fresh water without crossing each other's path. The ne
 
 Surface ranks: H. Whitehead (1989), *Canadian Journal of Zoology* 67. We know this paper from later citations and have not read it. In a short search we found no earlier measurement of ranks at depth.
 
-[Commands](../experiments/README.md#side-by-side) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+[Commands](../experiments/README.md#side-by-side-at-depth) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)

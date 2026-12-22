@@ -21,7 +21,7 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W04 fifth click](fourth-click-fifth.md) | Which W04 openings reach seven clicks, judged at click five | Holds on other Caribbean dates (sharp 10/15 vs 2/20). Unresolved in the Pacific | Frozen 130 ms rule, half-blind test |
 | [W04 repeated tails](fourth-click-tails.md) | Whether Dominica's sharp sevens look like two merged calls | Exploratory, reused recordings. Accidental merging unlikely, selective merging open | Late gaps against planted merges, four calls that do not fit |
 | [Shared course](shared-course.md) | Whether whales that hunt at the same time swim the same way | The shared course held in a later season, nearly all from one site. The two-minute forecast was not confirmed. One encounter elsewhere | Frozen plan, every recording, a leak found and removed, same-day neighbours as a control, rival explanations and weak points |
-| [Side by side](side-by-side.md) | Where a neighbour is, relative to the group's course | Exploratory. Held in a later season, nearly all from one site. Unresolved in the Bahamas | Random-course null, a course from other recordings only, every recording, failed cases |
+| [Side by side](side-by-side.md) | Where a neighbour is, relative to the group's course | Exploratory. Held in a later season, nearly all from one site. Unresolved in the Bahamas | Random courses, whales from different days, a course from other recordings only, every recording, failed cases |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
 
