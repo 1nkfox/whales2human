@@ -444,3 +444,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #424](https://github.com/DenisSergeevitch/whales2human/pull/424). No discovery changed. [The companion pace adjustment](theories/failed/martinique.md) increased error on every scoring date in a separate collection. No listener check passed.*
 
+*Reviewed 2026-12-21 in [PR #425](https://github.com/DenisSergeevitch/whales2human/pull/425). No discovery changed. [Waiting for a second click](theories/failed/confirmed.md) reduced the timing gain and left recognition itself a viable explanation. No progress check passed.*
+

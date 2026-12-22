@@ -2976,6 +2976,52 @@ test, alternate offset and held hits, and best other-date hits.
 derivative at zero, optimal coefficient in [0,1], error at
 zero and at that coefficient, and hindsight saving.
 
+## Confirmed starts
+
+[Plan and decisions](confirmed-plan.md) · [Results and controls](../theories/failed/confirmed.md)
+· [Recognition gate](confirmed.py) · [Recount](confirmed_check.py) · [Assignment checks](confirmed_roles.py).
+
+Use Python 3.14.8 at the repository root. Set D to a directory
+outside this tree. First place the 27 original [S04](../SOURCES.md#s04-may-recordings)
+.xls files listed in [inputs.sha256](inputs.sha256) in its S04
+subdirectory. Preserve the bytes. The two downloads below are
+[S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment). The programs
+check all pins. For the earlier comparison alone omit the May
+sheets, the second download and all calls after early.log.
+
+```sh
+mkdir -p "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2 scipy==1.18.1
+"$P" -m experiments.confirmed "$D" > "$D/early.log"
+"$P" -m experiments.confirmed "$D" --later > "$D/later.log"
+grep -E '^(gate|mean all|rotate)' "$D/early.log" "$D/later.log"
+"$P" -m experiments.confirmed_check "$D"
+"$P" -m experiments.confirmed_roles "$D"
+```
+
+Scope gives tag or day, recordings, series, clicks and final anchors.
+Gates are instant, confirmed, confirmed without March 2 training
+and constant 500 ms. For each date read interval count, steps,
+hits, then mean losses for counts, onset and recognition in nats
+and gain over counts. The one and screen rows restrict evaluation.
+Cases print the day, recording, B role, two source rows, screen flag
+and losses. Rotation prints role groups, observed gain, minimum,
+median, 95th percentile, maximum and plus-one tail.
+
+Expect 2.829640 → 2.825148 earlier, 3.143851 → 3.135957 later
+after waiting. The scalar check reuses file decoding, recipient
+history and keys, verifies all companion features in 54,425 steps
+and repeats the main fits with L-BFGS within .000002. Role lines
+give the fit, day, intervals, steps, hits and four losses including
+both sets of bands together. Expect 606 and 200 screened role-1
+intervals. Alternative lines compare eight and 15 intervals on
+two tags with one six-date fit.
+
 ## First voice
 
 [Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)

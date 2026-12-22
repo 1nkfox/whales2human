@@ -11,6 +11,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T01 · More codas before rising](deep-cadence.md) | Two adjacent hits on one date. Even the best common increase saved under .00207. | Require distinct turns and check what a one-second delay changes. |
 | [T02 · A slow click predicts a pause](bleik-clangs.md) | Four of five empty windows contain a close competitor. No qualifying cue. | Count possible histories before assigning speakers and plant delayed copies. |
 | [T02 · Martinique](martinique.md) | Adjusting for another annotated train’s change in pace lost on five dates. | Require compatible file keys and independent source labels. |
+| [T02 · Waiting for click two](confirmed.md) | Delayed onset ages helped on three later dates but missed the development margin. | Compare with timing from recognition itself. |
 | [F03 · Exactly one click remains](one-click-left.md) | In the Pacific many sequences ended on the long gap itself. | The weaker forecast of zero to two more clicks transferred better. |
 | [Positive control · Our listener design detects a known response](positive-control.md) | Only 1 of 31 sonar or killer-whale exposures could be scored, so the control did not pass and is inconclusive about sensitivity. | Report scorable cues beside every null. Freeze a design that scores most cues before testing codas. |
 | [F04 · Coda type and dive state replicate](dive-state.md) | The six later dates missed the prespecified significance threshold. | Keep the failed test visible and seek independent encounters. |
