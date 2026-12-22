@@ -1311,3 +1311,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#590](https://github.com/DenisSergeevitch/whales2human/pull/590). No discovery changed. [T-590](theories/current/tempo-pause.md) improves a retrospective same-wearer pause forecast on published feeding records. The detector boundary is supplied and the source paper already studied these pauses. This neither tests a new coda exchange nor verifies a listener response. No stage change requested.*
 
+*Reviewed 2026-12-21 in [#600](https://github.com/DenisSergeevitch/whales2human/pull/600). No discovery changed. [T-600](theories/failed/tempo-step.md) tests one wearer’s vertical movement on existing foraging records. A 0.079% reduction missed the 1% guard. Adding earlier context reversed the gain. No listener test or stage change.*
+

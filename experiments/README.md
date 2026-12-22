@@ -23047,3 +23047,44 @@ The last six give losses per case. Group rows by variant and unit
 before averaging. The speed and reverse-time diagnostics are printed
 separately. Do not interpret a missing field as a zero or a new whale.
 
+## Tempo changes between buzzes
+
+[T-600](../theories/failed/tempo-step.md) · [Frozen plan](tempo-step-plan.md)
+· [Added check](tempo-step-check.md) · [Replay](tempo_step.py)
+
+Use [S600Z](../SOURCES.md#s600z-dominica-movement) by Zaffina
+et al. under CC BY 4.0. Use DSWP events and CETI features and reconstructed
+depth paths. Run in an isolated environment from the repository
+root. Tested with Python 3.14.6 and NumPy 2.5.5. The paths total
+about 311 MB. Keep inputs and per-event predictions outside Git.
+
+```sh
+python3 -m pip install numpy==2.5.5
+D="$(mktemp -d)"
+rev=8ae26d84773c1748a65d23e0a3a6799161f6f79e
+git clone --filter=blob:none --no-checkout https://github.com/nplresearch/sperm-whale-foraging-tactics.git "$D"
+git -C "$D" restore --source="$rev" --worktree -- data/manifest.csv data/dswp/buzz_events.csv data/ceti2024/buzz_features.csv data/dswp/trajectory_index.csv data/dswp/trajectories
+python3 -I experiments/tempo_step.py "$D" --details "$D/tempo-step.tsv"
+```
+
+Use a fresh TSV filename. For table results alone omit the last
+two paths from the restore command and add `--tables-only` to
+the Python command. Files are verified by SHA-256 before use.
+There are no manual event selections.
+
+Expect 3,413 training pairs and 212 test pairs with 79 changes.
+Equal-tag Brier error .199570 → .199412. Use the same middle event
+as both a target's source of history and an earlier case within
+one split only. The unpenalized prior-rate and ratio fits agree.
+The separate future-window comparison holds out DSWP individuals.
+
+The four errors in order concern persistence (always no change),
+training prevalence, context and the added cue. A positive gain
+means the cue lowered error. In the local TSV, `key` is the
+event_id on DSWP or CSV row counting the header as 1 on CETI.
+Group by variant, then unit. The same events recur in diagnostics.
+`y` is the observed sign difference. `cue` is the original
+log contrast. `constant`, `base` and `full` are probabilities.
+The last two columns are per-event squared errors. Slopes in
+the log are on the original input scale before clipping.
+

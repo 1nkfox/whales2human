@@ -432,5 +432,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-507 · Every two-run deletion requires over 1 km of range change](shared-span.md) | At 50 ppm, dropping runs 74 and 75 permits 933.47 m. One sliding hour removes both. | Keep both emitter signs, independent source checks and the same-whale control. |
 | [T03 · A 100 ms silence timer lost to counting on Pacific dates](pause-lead.md) | Timer vs completed gap vs count, Dominica 45/115 vs 47/115 vs 18/115, Pacific 65/354 vs 63/354 vs 137/354. Timer lost to the completed gap with dates weighted equally in both. | Retire this transfer rule. Seek independent boundaries and actual listener timing. |
 | [T02 · The last coda makes up for a late return](paired-span.md) | Disjoint span gain −14.21 ms. Forecast error rose from 43.69 to 59.46 ms. | Test independent boundaries and shared activity on new localized calls. |
+| [T-600 · Tempo changes between buzzes](tempo-step.md) | A 0.079% reduction missed the 1% guard. Adding earlier context reversed the gain. | Seek time-resolved paths on new dates and compare the prior rate with a more distant one. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
