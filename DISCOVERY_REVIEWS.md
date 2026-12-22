@@ -355,6 +355,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-21 in [#421](https://github.com/DenisSergeevitch/whales2human/pull/421). No discovery changed. On [one sonar clip](theories/failed/bombyx.md), adjusting two successive gaps lost to repeating the last interval. The example cannot establish a response to hearing another whale.*
+
 *Reviewed 2026-12-20 in [#207](https://github.com/DenisSergeevitch/whales2human/pull/207). No discovery changed. The [first-gap replay](experiments/translator/README.md) describes preceding tag motion with a sensitivity check for tag release. W02 evaluates subsequent return time and no recipient response was measured here.*
 
 *Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
@@ -2564,6 +2566,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#289](https://github.com/DenisSergeevitch/whales2human/pull/289) by @Waland2. No discovery changed. [Adult-like clicks and calf ascent](theories/current/calf-ascent.md) tested a different sound and recipient. Holding depth beat the adjustment on four dives from one calf.*
 
 *Reviewed 2026-12-20 in [#312](https://github.com/DenisSergeevitch/whales2human/pull/312). No discovery changed. [T-312](theories/failed/zero-pause.md) lost on both dates with documented regular trains.*
+
+*Reviewed 2026-12-20 in [PR #205](https://github.com/DenisSergeevitch/whales2human/pull/205). No discovery changed. [Avoiding a projected overlap](theories/failed/hawaii-phase.md) raised timing error in one encounter. Nine further dates supplied no eligible pairs.
 
 *Reviewed 2026-12-21 in [#360](https://github.com/DenisSergeevitch/whales2human/pull/360). No discovery changed. [T-360](theories/failed/joint-search.md) failed the positive prediction on July 1.*
 

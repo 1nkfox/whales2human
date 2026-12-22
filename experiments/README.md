@@ -9180,6 +9180,37 @@ Expect no scorable dates under the two-wearer requirement. Excluding
 all cross-tag matches leaves 24 triples (20 with the buffer). Equal-date
 errors for repeat and halfway are 13.745 and 18.344 ms before the buffer.
 
+## BOMBYX two gaps
+
+[Result](../theories/failed/bombyx.md) · [plan and hashes](bombyx-plan.md)
+· [Poupard et al. (2022), S2BM](../SOURCES.md#s2bm-bombyx).
+Use Python 3.12.3 with NumPy 2.4.6 and SciPy 1.15.3. From the root
+use a fresh external directory for the original audio and JSON output.
+
+```sh
+D=$(mktemp -d)
+base='https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM'
+curl -fLSs "${base}1_ESM.wav" -o "$D/1.wav"
+curl -fLSs "${base}2_ESM.wav" -o "$D/2.wav"
+python3 -I experiments/bombyx.py "$D/1.wav" "$D/2.wav" --details --challenge > "$D/result.json"
+python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["decision"], r["flow"], r["main"]["score"]["equal"], r["posthoc"])' "$D/result.json"
+```
+
+The scorer checks the original hashes and rebuilds the forecasts
+from cut audio. Allow several minutes for both sensor challenges.
+Omit `--challenge` to skip swapping, reciprocal matching and the
+competing-pulse check from [the independent review](https://github.com/DenisSergeevitch/whales2human/pull/421#issuecomment-7897338917). Omit
+`--details` to suppress individual rows. `--calibration` limits
+decoding to the first 20 s of each file, leaving later counts empty.
+No manual labels needed.
+
+Expect 47 issued, 45 scored. Two-gap mean absolute error 104.888 ms
+against median 104.482 and last 85.391 ms. Retire. For the same
+second endpoint, the post-score lower bound is 102.196 ms. In the
+single-whale control all 12 later apparent extra pulses can share a
+second-channel peak with the main path. The post-score alternative
+assignment gives 47 scores and 104.41 vs 87.77 ms.
+
 ## Hawaii pace
 
 [Plan](hawaii-pace-plan.md) and [report](../theories/current/hawaii-pace.md).
@@ -38606,6 +38637,36 @@ Run `python -I experiments/zero_pause.py ../sheet.zip ../search.csv --rows`
 with S101B Data Sheet 1 and S299R Supplement_data.csv. Expect 67 late
 regular trains after zero pauses and higher Brier loss with A on 26
 and 70 resolved trials. No extra packages or manual joins.
+
+## Hawaii phase
+
+[Report](../theories/failed/hawaii-phase.md) · [Plan](hawaii-phase-plan.md).
+From the repository root with Python 3.14.8 and an external directory D
+allow about 5 GB for [S08](../SOURCES.md#s08-hawaiian-array). Run once
+with the commands below. Reuse the three October files from
+[Hawaii pace](#hawaii-pace) if present, skipping their downloads.
+The program verifies SHA-256. Tested with libsndfile 1.2.2.
+
+```sh
+python3 -m venv "$D/phase-env"
+P="$D/phase-env/bin/python"
+"$P" -m pip install numpy==2.5.5 soundfile==0.14.0
+while read -r sha name; do
+  curl -fLsS "https://storage.googleapis.com/noaa-pifsc-bioacoustic/1705_FLAC/$name" -o "$D/$name" || exit 1
+done < experiments/hawaii-phase.sha256
+"$P" -m experiments.hawaii_phase "$D"
+```
+
+Append `--split development`, `--split adjacent` or `--split reserved`
+to the final command to run a subset. Expect 387 near cases on October
+28 with 138.966 → 140.118 ms and none on the nine other dates.
+Case lines show file, three A times, three B times, B return (10 µs
+ticks), move sign, last/away/toward/mean errors in ms, possible
+masking, then phone 4 projected A delay, B last and outcome in ticks,
+and last/away errors. An independent integer calculation from the lines
+matched every error, direction and target count on the selected cases.
+The no-eligible-A diagnostic includes timeouts omitted in the iterator's
+raw counters. No audio selection by ear.
 
 ## Closing-gap voice check
 
