@@ -74,7 +74,7 @@ def compare(t, deal=None, skip=(), weigh=False):
     return st.fmean(x), st.fmean(y), len(x), sum(i < j for i, j in zip(x, y))
 
 
-def line(title, t, draws=2000, **k):
+def line(title, t, draws=20000, **k):
     x, y, n, fewer = compare(t, **k)
     lower = sum((lambda q: q[0] - q[1])(compare(t, rng, **k)) <= x - y + 1e-12 for _ in range(draws)) / draws
     print("%-44s near %.2f%% far %.2f%%, fewer nearby in %d of %d pairs, one-sided p %.3f" % (title, 100 * x, 100 * y, fewer, n, lower), flush=True)
@@ -82,7 +82,20 @@ def line(title, t, draws=2000, **k):
 
 reps = build(rows)
 base = table(reps)
-line("as planned", base, 20000)
+if "--power" in sys.argv:
+    for drop in (.25, .28, .5, .55, .6, .75):
+        found = 0
+        for _ in range(1000):
+            fake = {}
+            for a, places in base.items():
+                use = [p[0] for p in places]
+                rng.shuffle(use)
+                fake[a] = [({c: s * (1 - drop) if c in p[1] else s for c, s in u.items()}, *p[1:]) for u, p in zip(use, places)]
+            x, y = compare(fake)[:2]
+            found += sum((lambda q: q[0] - q[1])(compare(fake, rng)) <= x - y + 1e-12 for _ in range(199)) < 10
+        print("neighbour's marks used %.0f%% less nearby: found in %.0f%% of 1,000 worlds" % (100 * drop, found / 10), flush=True)
+    sys.exit()
+line("as planned", base)
 print("-- checks after the scores")
 for r in (500, 1500, 2000):
     line("near means %d km" % r, table(reps, r))
@@ -122,17 +135,6 @@ for least in (15, 5):
     line("   only those types", part)
     line("   only those types, every repertoire once", part, weigh=True)
 MARK = ALL
-for drop in (.28, .5, .55, .6, .7):
-    found = 0
-    for _ in range(200):
-        fake = {}
-        for a, places in base.items():
-            use = [p[0] for p in places]
-            rng.shuffle(use)
-            fake[a] = [({c: s * (1 - drop) if c in p[1] else s for c, s in u.items()}, *p[1:]) for u, p in zip(use, places)]
-        x, y = compare(fake)[:2]
-        found += sum((lambda q: q[0] - q[1])(compare(fake, rng)) <= x - y + 1e-12 for _ in range(199)) < 10
-    print("neighbour's marks used %.0f%% less nearby: found in %.0f%% of 200 worlds" % (100 * drop, found / 2), flush=True)
 print("places with the largest share of another clan's identity codas:")
 top = sorted(((p[0][b], a, p[2][0], b, b in p[1]) for a, v in base.items() for p in v for b in CLANS if b != a), reverse=True)[:8]
 for s, a, where, b, close in top:

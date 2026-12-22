@@ -35053,9 +35053,11 @@ direction 35.350297. Expect 24 unique substitute minutes.
 
 ```sh
 python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --reading
-python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --control-pairs --control-places
+python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --control-pairs
+python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --control-places
 python -I experiments/identity_near.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --score
 python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData"
+python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figure4_Data.RData" --power
 ```
 
-Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. Everything takes about a minute.
+Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. `--power` finds a halving in 67% of worlds. It takes about three minutes, the rest up to a minute each.
