@@ -48,3 +48,5 @@ These checks were added after the planned result. They are not a test.
 [Plan](../../experiments/positive-control-plan.md) · [Replay](../../experiments/README.md#positive-control) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s23-norway-sonar-states)
 
 [T-891](../current/injected-response.md) takes the synthetic route: it injects responses of known size into the development records and reruns three listener designs' rules, keeping every cue.
+
+[T-1417](continuous-pos-control.md) tests a non-eligibility-gated 1-step autoregressive and depth-kinematic model across three disjoint collections (S23, S148M 2016–2017, S160W): coverage reaches **98/99 active runs (97/97 observable starts)** and quiet-period placebo bias is eliminated (FPR **0/1000** pooled), while flat-pass detection misses the frozen gate (`O/E 0.9316`, boot95 `0.8155–1.0229`, `ΔLL −0.00195`) below calibrated lag-propagated `MDE80 = 25.3%` at 28 clusters.

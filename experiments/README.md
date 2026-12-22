@@ -7548,6 +7548,30 @@ mkdir -p "$D/S23"
 curl -fLsS https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content -o "$D/S23/spermwhale_sonar_state_series.csv"
 python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series.csv" --explore
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
+## Continuous positive control
+
+[T-1417](../theories/failed/continuous-pos-control.md) tests a non-eligibility-gated 1-step kinematic forecasting positive control across [S23](../SOURCES.md#s23-norway-sonar-states), [S148M 2016–2017](../SOURCES.md#s148m-norwegian-minute-records), and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+
+Fast offline replay (stdlib only, `< 1 s`, no downloads required):
+
+```sh
+python3 -I experiments/continuous_pos_control_replay_table.py
+```
+
+Full archive replay and independent zero-shared-code check (set `D` outside the checkout; requires NumPy and SciPy, checksums in [continuous-pos-control-archives.sha256](continuous-pos-control-archives.sha256)):
+
+```sh
+mkdir -p "$D/S23" "$D/S148M" "$D/S160W"
+curl -fLsS "https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content" -o "$D/S23/spermwhale_sonar_state_series.csv"
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd" -o "$D/S148M/Manuscript_mtab_etab.Rd"
+curl -fLsS "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434259/README.txt" -o "$D/S148M/README.txt"
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata" -o "$D/S160W/Supplementary_data.Rdata"
+python3 -I experiments/continuous_pos_control.py --selftest
+python3 -I experiments/continuous_pos_control.py "$D"
+python3 -I experiments/continuous_pos_control_check.py "$D" --tsv-dir experiments
+```
+
+Expect `98/99` active runs (`97/97` observable starts), pooled `O/E 0.9316`, `p 0.04187` (MC) / `0.04248` (offline replay), `boot95 [0.8155, 1.0229]`, `ΔLL −0.00195`, placebo `O/E 0.9727`, FPR `0/1000`, verdict `FAIL_DETECTION`, and `INDEPENDENT_CHECK_OK` (max diff `1.11e-06`).
 ## Other voice count
 
 [T-298](../theories/failed/other-count.md) tests the other voice's last
