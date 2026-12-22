@@ -229,7 +229,7 @@ def ridge_pred(X: list[list[float]], mdl: tuple[float, list[float], list[float],
     return [b0 + sum(coef[j] * (row[j] - mu[j]) / sd[j] for j in range(len(coef))) for row in X]
 
 
-def loro_score_cholesky(recs: list[dict], feats: list[str], y_key: str, cue_key: str) -> dict:
+def loro_score_cholesky(recs: list[dict], feats: list[str], y_key: str, cue_key: str | None) -> dict:
     groups = sorted(set(r["rec"] for r in recs))
     p0 = [0.0] * len(recs)
     p1 = [0.0] * len(recs)
@@ -237,14 +237,17 @@ def loro_score_cholesky(recs: list[dict], feats: list[str], y_key: str, cue_key:
         te = [i for i, r in enumerate(recs) if r["rec"] == g]
         tr = [i for i, r in enumerate(recs) if r["rec"] != g]
         m0 = ridge_fit_cholesky([[recs[i][k] for k in feats] for i in tr], [recs[i][y_key] for i in tr])
-        m1 = ridge_fit_cholesky([[recs[i][k] for k in feats + [cue_key]] for i in tr], [recs[i][y_key] for i in tr])
         for i, v in zip(te, ridge_pred([[recs[i][k] for k in feats] for i in te], m0)):
             p0[i] = v
-        for i, v in zip(te, ridge_pred([[recs[i][k] for k in feats + [cue_key]] for i in te], m1)):
-            p1[i] = v
+        if cue_key is not None:
+            m1 = ridge_fit_cholesky([[recs[i][k] for k in feats + [cue_key]] for i in tr], [recs[i][y_key] for i in tr])
+            for i, v in zip(te, ridge_pred([[recs[i][k] for k in feats + [cue_key]] for i in te], m1)):
+                p1[i] = v
     ys = [r[y_key] for r in recs]
     n = len(ys)
     mse0 = sum((ys[i] - p0[i]) ** 2 for i in range(n)) / n
+    if cue_key is None:
+        return dict(n=n, mse0=mse0, p0=p0)
     mse1 = sum((ys[i] - p1[i]) ** 2 for i in range(n)) / n
     mae0 = sum(abs(ys[i] - p0[i]) for i in range(n)) / n
     mae1 = sum(abs(ys[i] - p1[i]) for i in range(n)) / n
@@ -253,7 +256,7 @@ def loro_score_cholesky(recs: list[dict], feats: list[str], y_key: str, cue_key:
     tw_raw = sum(r[cue_key] * r[y_key] for r in recs) / n
     tw_res = sum(recs[i][cue_key] * (ys[i] - p0[i]) for i in range(n)) / n
     return dict(n=n, mse0=mse0, mse1=mse1, gain=mse0 - mse1, mae0=mae0, mae1=mae1,
-                beta=beta, tw_raw=tw_raw, tw_res=tw_res)
+                beta=beta, tw_raw=tw_raw, tw_res=tw_res, p0=p0, p1=p1)
 
 
 # ---------------------------------------------------------------------------
@@ -343,7 +346,7 @@ def verify_all(data_dir: Path, primary_json: Path | None = None) -> None:
                         break
                     rel.append(rel[-1] + gd)
                 rows.append(dict(line=line, rec=r["REC"], whale=int(float(r["Whale"])),
-                                 focal=int(float(r["Focal"])), t0=t0, rel=rel))
+                                 focal=int(float(r["Focal"])), t0=t0, end=t0 + rel[-1], rel=rel))
 
     # Sequence join to S07 1204..1422 (skip 1390)
     rec_order = []
@@ -426,11 +429,18 @@ def verify_all(data_dir: Path, primary_json: Path | None = None) -> None:
             o2w[a["line"]] = min(cands, key=lambda x: (x["t0"], x["line"]))
 
     p1_td = []
+    p2b_td = []
     for a in nonwearers:
+        if a["tau_c"] is None:
+            continue
         wp, op = w2o.get(a["line"]), o2w.get(a["line"])
-        w2s = wp is not None and a["tau_c"] is not None and wp["tau_f"] is not None and abs(a["tau_c"] - wp["tau_f"]) > TWO_SRC_US
-        o2s = op is not None and a["tau_c"] is not None and op["tau_f"] is not None and abs(a["tau_c"] - op["tau_f"]) > TWO_SRC_US
-        if not (w2s or o2s):
+        w2s = wp is not None and wp["tau_f"] is not None and abs(a["tau_c"] - wp["tau_f"]) > TWO_SRC_US
+        o2s = op is not None and op["tau_f"] is not None and abs(a["tau_c"] - op["tau_f"]) > TWO_SRC_US
+        min_dt = min(abs(a["t0"] - b["t0"]) for b in wearers)
+        any_tov = any(not (a["end"] < b["t0"] or b["end"] < a["t0"]) for b in wearers)
+        is_p1 = w2s or o2s
+        is_p2b = (min_dt > Decimal("1.0")) and (not any_tov)
+        if not (is_p1 or is_p2b):
             continue
         t_a1 = a["t0"]
         t_pred = t_a1 + Decimal("1.0")
@@ -451,7 +461,7 @@ def verify_all(data_dir: Path, primary_json: Path | None = None) -> None:
         pre5 = wrap180(h0[0] - hm5[0])
         dur1 = wrap180(hp1[0] - h0[0])
         post5 = wrap180(hp6[0] - hp1[0])
-        p1_td.append(dict(
+        rec_obj = dict(
             line=a["line"], rec=a["rec"], side=(1.0 if dtau > 0 else -1.0),
             prior_signed_turn_5s=pre5, during_signed_turn_1s=dur1,
             abs_prior_turn_5s=abs(pre5), depth_pred_m=depth[i1],
@@ -459,17 +469,28 @@ def verify_all(data_dir: Path, primary_json: Path | None = None) -> None:
             prior_earlier_5s=(wrap180(hm5[0] - hm10[0]) if (hm10 and hm10[1] >= RES_MIN) else 0.0),
             depth_a1_m=depth[i0], pitch_a1_deg=math.degrees(pitch[i0]),
             is_w2o=w2s, is_o2w=o2s,
-        ))
+        )
+        if is_p1:
+            p1_td.append(rec_obj)
+        elif is_p2b:
+            p2b_td.append(rec_obj)
 
     feats = ["prior_signed_turn_5s", "during_signed_turn_1s", "abs_prior_turn_5s", "depth_pred_m", "pitch_pred_deg"]
     feats_pre = ["prior_earlier_5s", "depth_a1_m", "pitch_a1_deg"]
     sc_td = loro_score_cholesky(p1_td, feats, "post_signed_turn_5s", "side")
     pl_td = loro_score_cholesky(p1_td, feats_pre, "prior_signed_turn_5s", "side")
+    sc_2b_td = loro_score_cholesky(p2b_td, feats, "post_signed_turn_5s", "side")
+    g3_td_frozen = abs(sc_td["tw_res"]) > abs(pl_td["tw_raw"]) and sc_td["gain"] > pl_td["gain"]
+    g3_td_postplan = abs(sc_td["tw_res"]) > abs(pl_td["tw_res"]) and sc_td["gain"] > pl_td["gain"]
     print(f"Panel 1 (time-domain + exact Decimal + Cholesky): n={sc_td['n']}, "
           f"MSE {sc_td['mse0']:.4f} -> {sc_td['mse1']:.4f} (gain={sc_td['gain']:+.4f}), "
           f"MAE {sc_td['mae0']:.4f} -> {sc_td['mae1']:.4f}, "
           f"toward_raw={sc_td['tw_raw']:+.4f}, toward_resid={sc_td['tw_res']:+.4f}, beta={sc_td['beta']:+.4f}")
-    print(f"Pre-cue placebo (time-domain): raw_pre_toward={pl_td['tw_raw']:+.4f}, resid={pl_td['tw_res']:+.4f}, gain={pl_td['gain']:+.4f}")
+    print(f"Pre-cue placebo (time-domain): raw_pre_toward={pl_td['tw_raw']:+.4f}, resid={pl_td['tw_res']:+.4f}, gain={pl_td['gain']:+.4f} "
+          f"| Gate3_frozen={'PASS' if g3_td_frozen else 'FAIL'}, Gate3_postplan_resid={'PASS' if g3_td_postplan else 'FAIL'}")
+    print(f"Panel 2b strictly non-overlapping (time-domain): n={sc_2b_td['n']}, "
+          f"MSE {sc_2b_td['mse0']:.4f} -> {sc_2b_td['mse1']:.4f} (gain={sc_2b_td['gain']:+.4f}), "
+          f"toward_raw={sc_2b_td['tw_raw']:+.4f}, beta={sc_2b_td['beta']:+.4f}")
 
     # Post-hoc diagnostic: shallow-only (excluding single deep REC sw061b001_7071, line 172)
     p1_sh = [r for r in p1_td if r["rec"] != "sw061b001_7071"]
@@ -495,40 +516,95 @@ def verify_all(data_dir: Path, primary_json: Path | None = None) -> None:
                 abs(e["post5"] - td_by_line[e["line"]]["post_signed_turn_5s"]))
             for e in pevs if e["line"] in td_by_line
         )
-        # Re-score primary's exact Panel 1 rows via independent Cholesky + independent kinematics
-        # Rebuild exact kinematics for every primary event line
+        # Re-score primary's exact Panel 1 rows (and placebo + Gate 3 + Panel 2b + overlap contrast) via independent Cholesky
         ev_by_line = {a["line"]: a for a in nonwearers}
-        prim_rebuilt = []
-        for e in pevs:
-            a = ev_by_line[e["line"]]
+        def build_kin(ln_val: int, side_val: float) -> dict:
+            a = ev_by_line[ln_val]
             t_a1 = a["t0"]
             t_pred = t_a1 + Decimal("1.0")
+            hm10 = circ_mean_head(head, t_a1 - Decimal("10.0"))
             hm5 = circ_mean_head(head, t_a1 - Decimal("5.0"))
             h0 = circ_mean_head(head, t_a1)
             hp1 = circ_mean_head(head, t_pred)
             hp6 = circ_mean_head(head, t_pred + Decimal("5.0"))
+            i0 = int(math.floor(float(t_a1) * FS_TAG))
             i1 = int(math.floor(float(t_pred) * FS_TAG))
             pre5 = wrap180(h0[0] - hm5[0])
-            prim_rebuilt.append(dict(
-                rec=a["rec"], side=float(e["side"]),
+            return dict(
+                line=ln_val, rec=a["rec"], side=side_val,
                 prior_signed_turn_5s=pre5, during_signed_turn_1s=wrap180(hp1[0] - h0[0]),
                 abs_prior_turn_5s=abs(pre5), depth_pred_m=depth[i1],
                 pitch_pred_deg=math.degrees(pitch[i1]), post_signed_turn_5s=wrap180(hp6[0] - hp1[0]),
-            ))
+                prior_earlier_5s=(wrap180(hm5[0] - hm10[0]) if (hm10 and hm10[1] >= RES_MIN) else 0.0),
+                depth_a1_m=depth[i0], pitch_a1_deg=math.degrees(pitch[i0]),
+            )
+
+        prim_rebuilt = [build_kin(e["line"], float(e["side"])) for e in pevs]
         sc_exact = loro_score_cholesky(prim_rebuilt, feats, "post_signed_turn_5s", "side")
+        pl_exact = loro_score_cholesky(prim_rebuilt, feats_pre, "prior_signed_turn_5s", "side")
+        g3_exact_frozen = abs(sc_exact["tw_res"]) > abs(pl_exact["tw_raw"]) and sc_exact["gain"] > pl_exact["gain"]
+        g3_exact_postplan = abs(sc_exact["tw_res"]) > abs(pl_exact["tw_res"]) and sc_exact["gain"] > pl_exact["gain"]
         p_post = prim["results"]["Panel 1 (Pooled Overlaps)"]["post"]
+        p_plac = prim["results"]["Panel 1 (Pooled Overlaps)"]["placebo"]
+
+        # Verify Panel 2b strictly non-overlapping rows & overlap-specific contrast
+        part = prim["panel2_partition"]
+        td_2b_by_line = {r["line"]: r for r in p2b_td}
+        p2b_lines = part["panel2b_strict_nonov_lines"]
+        # Use primary FFT sides (rebuilt cleanly via independent Decimal kinematics; note time-domain agrees 100% on side!)
+        p2b_rebuilt = []
+        for ln_val in p2b_lines:
+            a = ev_by_line[ln_val]
+            # Check exact-Decimal strict non-overlap condition
+            min_dt = min(abs(a["t0"] - b["t0"]) for b in wearers)
+            any_tov = any(not (a["end"] < b["t0"] or b["end"] < a["t0"]) for b in wearers)
+            assert min_dt > Decimal("1.0") and not any_tov, f"Line {ln_val} overlaps a wearer coda!"
+            sd_val = td_2b_by_line[ln_val]["side"]
+            p2b_rebuilt.append(build_kin(ln_val, sd_val))
+        sc_2b_exact = loro_score_cholesky(p2b_rebuilt, feats, "post_signed_turn_5s", "side")
+        p_2b = prim["results"]["Panel 2b (Strictly Non-Overlap)"]["post"]
+
+        # Verify overlap-specific contrast (full & shallow-only)
+        def check_contrast(ov_r, no_r, prim_c, label):
+            comb = [dict(r, is_ov=1.0, ov_x_side=r["side"]) for r in ov_r] + [dict(r, is_ov=0.0, ov_x_side=0.0) for r in no_r]
+            m0 = loro_score_cholesky(comb, feats, "post_signed_turn_5s", None)
+            r_ov = [comb[i]["side"] * (comb[i]["post_signed_turn_5s"] - m0["p0"][i]) for i in range(len(comb)) if comb[i]["is_ov"] == 1.0]
+            r_no = [comb[i]["side"] * (comb[i]["post_signed_turn_5s"] - m0["p0"][i]) for i in range(len(comb)) if comb[i]["is_ov"] == 0.0]
+            res_diff = sum(r_ov) / len(r_ov) - sum(r_no) / len(r_no)
+            inter = loro_score_cholesky(comb, feats + ["side", "is_ov"], "post_signed_turn_5s", "ov_x_side")
+            d_res = abs(res_diff - prim_c["shared_m0_resid_diff"])
+            d_ig = abs(inter["gain"] - prim_c["inter_mse_gain"])
+            d_ib = abs(inter["beta"] - prim_c["inter_beta"])
+            print(f"  Overlap contrast ({label}): resid_diff_err={d_res:.2e}, inter_gain_err={d_ig:.2e}, inter_beta_err={d_ib:.2e}")
+            assert d_res < 1e-9 and d_ig < 1e-9 and d_ib < 1e-9
+
         print("\n=== CROSS-CHECK VS PRIMARY SCORER ===")
         print(f"  Time-domain vs FFT Panel 1 membership: primary={len(p_lines)}, time-domain={len(td_lines)}, shared={len(common)}, only_fft={sorted(p_lines-td_lines)}, only_td={sorted(td_lines-p_lines)}")
-        print(f"  Side-sign agreement on shared rows   : {side_agree}/{len(common)} (100% expected)")
+        print(f"  Time-domain vs FFT Panel 2b lines    : primary={len(p2b_lines)}, time-domain={len(td_2b_by_line)}, exact_match={set(p2b_lines) == set(td_2b_by_line.keys())}")
+        print(f"  Side-sign agreement on shared P1 rows: {side_agree}/{len(common)} (100% expected)")
         print(f"  Max kinematics diff (pre5 & post5)   : {max_kin_diff:.2e} deg")
         print(f"  Cholesky vs Gauss-Elim LORO MSE0 diff: {abs(sc_exact['mse0'] - p_post['mse0']):.2e}")
         print(f"  Cholesky vs Gauss-Elim LORO MSE1 diff: {abs(sc_exact['mse1'] - p_post['mse1']):.2e}")
         print(f"  Cholesky vs Gauss-Elim beta_side diff: {abs(sc_exact['beta'] - p_post['beta_full']):.2e}")
+        print(f"  Pre-cue placebo MSE0/MSE1 max diff   : {max(abs(pl_exact['mse0'] - p_plac['mse0']), abs(pl_exact['mse1'] - p_plac['mse1'])):.2e}")
+        print(f"  Gate 3 frozen (True) / postplan(False): {g3_exact_frozen} / {g3_exact_postplan} (matches primary: {g3_exact_frozen == prim['gates']['g3'] and g3_exact_postplan == prim['gates']['g3_postplan_resid']})")
+        print(f"  Panel 2b Cholesky MSE0/MSE1 max diff : {max(abs(sc_2b_exact['mse0'] - p_2b['mse0']), abs(sc_2b_exact['mse1'] - p_2b['mse1'])):.2e}")
+        check_contrast(prim_rebuilt, p2b_rebuilt, prim["overlap_contrast"], "full n=43")
+        check_contrast(
+            [r for r in prim_rebuilt if r["rec"] != "sw061b001_7071"],
+            [r for r in p2b_rebuilt if r["rec"] != "sw061b001_7071"],
+            prim["overlap_contrast_shallow"],
+            "shallow n=39",
+        )
         assert max_kin_diff < 1e-9
         assert abs(sc_exact["mse0"] - p_post["mse0"]) < 1e-9
         assert abs(sc_exact["mse1"] - p_post["mse1"]) < 1e-9
         assert abs(sc_exact["beta"] - p_post["beta_full"]) < 1e-9
-        print("EXACT NUMERICAL AGREEMENT VERIFIED (<1e-9) + ZERO-FFT TIME-DOMAIN ROBUSTNESS CONFIRMED.")
+        assert abs(pl_exact["mse0"] - p_plac["mse0"]) < 1e-9
+        assert abs(sc_2b_exact["mse0"] - p_2b["mse0"]) < 1e-9
+        assert g3_exact_frozen is True and g3_exact_frozen == prim["gates"]["g3"]
+        assert g3_exact_postplan is False and g3_exact_postplan == prim["gates"]["g3_postplan_resid"]
+        print("EXACT NUMERICAL AGREEMENT VERIFIED (<1e-9) + GATE 3 + PANEL 2B + OVERLAP CONTRAST + ZERO-FFT ROBUSTNESS CONFIRMED.")
 
 
 def main() -> None:

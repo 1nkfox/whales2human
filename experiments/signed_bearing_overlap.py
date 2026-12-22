@@ -725,6 +725,8 @@ def load_sw061b_data(data_dir: Path, verify: bool = True) -> tuple[list[dict], d
     for a in nonwearers:
         a["w2o_partner"] = w2o_map.get(a["line"])
         a["o2w_partner"] = o2w_map.get(a["line"])
+        a["min_wearer_onset_gap_s"] = min(abs(a["t0"] - b["t0"]) for b in wearers) if wearers else float("inf")
+        a["any_wearer_time_overlap"] = any(not (a["end"] < b["t0"] or b["end"] < a["t0"]) for b in wearers)
         # Two-source verification against overlap partner(s)
         a["w2o_2src"] = (
             a["w2o_partner"] is not None
@@ -915,7 +917,11 @@ def run_analysis(data_dir: Path, n_perms: int = 1000, run_audit: bool = False, j
     p1b = [a for a in nonwearers if a["o2w_2src"] and a["post_elig"] and a["unambig_h"]]
     p1_union = [a for a in nonwearers if (a["w2o_2src"] or a["o2w_2src"]) and a["post_elig"] and a["unambig_h"]]
     p2_all = [a for a in nonwearers if a["post_elig"] and a["unambig_h"]]
-    p2_nonov = [a for a in p2_all if not (a["w2o_2src"] or a["o2w_2src"])]
+    # Strictly non-overlapping incoming codas: no wearer onset within 1.0 s AND no temporal overlap with any wearer coda
+    p2_nonov = [a for a in p2_all if a["min_wearer_onset_gap_s"] > 1.0 and not a["any_wearer_time_overlap"]]
+    p1_lines = {a["line"] for a in p1_union}
+    p2_nonov_lines = {a["line"] for a in p2_nonov}
+    p2_excl_ov = [a for a in p2_all if a["line"] not in p1_lines and a["line"] not in p2_nonov_lines]
 
     # Exclusion accounting for Panel 1 (union of W->O and O->W)
     raw_ov = [a for a in nonwearers if (a["w2o_partner"] is not None or a["o2w_partner"] is not None)]
@@ -954,7 +960,7 @@ def run_analysis(data_dir: Path, n_perms: int = 1000, run_audit: bool = False, j
         ("Panel 1a (Wearer->Other)", p1a),
         ("Panel 1b (Other->Wearer)", p1b),
         ("Panel 2 (All Incoming)", p2_all),
-        ("Panel 2b (Non-Overlap Inc)", p2_nonov),
+        ("Panel 2b (Strictly Non-Overlap)", p2_nonov),
     ]:
         if len(panel) < 3:
             print(f"  {name}: n={len(panel)} (too small)")
@@ -970,6 +976,91 @@ def run_analysis(data_dir: Path, n_perms: int = 1000, run_audit: bool = False, j
         print(f"  Within-REC null   : p_mse={perm['p_mse']:.4f} (null mean={perm['perm_gain_mean']:+.4f}, p95={perm['perm_gain_p95']:+.4f}), p_toward(2s)={perm['p_toward_two_sided']:.4f} (null SD={perm['perm_tw_sd']:.4f} deg)")
         print(f"  Pre-cue placebo   : raw_pre_toward={plac['toward_raw']:+.4f} deg, M0_pre-resid={plac['toward_resid']:+.4f} deg, LORO MSE {plac['mse0']:.4f} -> {plac['mse1']:.4f} (gain={plac['mse_gain']:+.4f} deg^2, beta={plac['beta_full']:+.4f})")
         results[name] = dict(post=sc, perm=perm, placebo=plac, n_pos=n_pos, n_neg=n_neg)
+
+    # Overlap-specific contrast (Plan Section 4.2: Panel 1 vs Panel 2b strictly non-overlapping)
+    print("\n=== 3b. OVERLAP-SPECIFIC CONTRAST (Panel 1 vs Panel 2b Strictly Non-Overlap) ===")
+    excl_unresolved = [a["line"] for a in p2_excl_ov if (a["w2o_partner"] is not None or a["o2w_partner"] is not None)]
+    excl_simul = [a["line"] for a in p2_excl_ov if a["line"] not in excl_unresolved and a["min_wearer_onset_gap_s"] <= 1.0]
+    excl_dur = [a["line"] for a in p2_excl_ov if a["line"] not in excl_unresolved and a["line"] not in excl_simul]
+    print(f"  Panel 2 partition (n={len(p2_all)}): Panel 1 two-source overlaps={len(p1_union)}, "
+          f"Panel 2b strictly non-overlapping={len(p2_nonov)}, excluded overlap-adjacent={len(p2_excl_ov)} "
+          f"(unresolved [0.01,1.0s]={excl_unresolved}, simultaneous <0.01s={excl_simul}, duration-overlap >1.0s={excl_dur})")
+
+    def compute_overlap_contrast(ov_rows: list[dict], nonov_rows: list[dict], perm_seed: int) -> dict:
+        comb = []
+        for a in ov_rows:
+            d = dict(a)
+            d["is_ov"] = 1.0
+            d["ov_x_side"] = d["side"]
+            comb.append(d)
+        for a in nonov_rows:
+            d = dict(a)
+            d["is_ov"] = 0.0
+            d["ov_x_side"] = 0.0
+            comb.append(d)
+        raw_ov = sum(a["side"] * a["post_signed_turn_5s"] for a in ov_rows) / len(ov_rows)
+        raw_no = sum(a["side"] * a["post_signed_turn_5s"] for a in nonov_rows) / len(nonov_rows)
+        sc_m0 = loro_cv_score(comb, feats_m0, "post_signed_turn_5s", None)
+        res_ov = [comb[i]["side"] * (comb[i]["post_signed_turn_5s"] - sc_m0["preds0"][i])
+                  for i in range(len(comb)) if comb[i]["is_ov"] == 1.0]
+        res_no = [comb[i]["side"] * (comb[i]["post_signed_turn_5s"] - sc_m0["preds0"][i])
+                  for i in range(len(comb)) if comb[i]["is_ov"] == 0.0]
+        mean_res_ov = sum(res_ov) / len(res_ov)
+        mean_res_no = sum(res_no) / len(res_no)
+        sc_inter = loro_cv_score(comb, feats_m0 + ["side", "is_ov"], "post_signed_turn_5s", "ov_x_side")
+        # Within-REC permutation of side (updating ov_x_side consistently) for interaction gain & residual diff
+        rng_c = random.Random(perm_seed)
+        by_rec_c = defaultdict(list)
+        for idx, r in enumerate(comb):
+            by_rec_c[r["rec"]].append(idx)
+        orig_sides = [r["side"] for r in comb]
+        work_c = [dict(r) for r in comb]
+        obs_diff = mean_res_ov - mean_res_no
+        ge_diff = 0
+        ge_igain = 0
+        for _ in range(n_perms):
+            for idxs in by_rec_c.values():
+                vals = [orig_sides[i] for i in idxs]
+                rng_c.shuffle(vals)
+                for i, v in zip(idxs, vals):
+                    work_c[i]["side"] = v
+                    work_c[i]["ov_x_side"] = v * work_c[i]["is_ov"]
+            r_ov_p = [work_c[i]["side"] * (work_c[i]["post_signed_turn_5s"] - sc_m0["preds0"][i])
+                      for i in range(len(work_c)) if work_c[i]["is_ov"] == 1.0]
+            r_no_p = [work_c[i]["side"] * (work_c[i]["post_signed_turn_5s"] - sc_m0["preds0"][i])
+                      for i in range(len(work_c)) if work_c[i]["is_ov"] == 0.0]
+            if abs((sum(r_ov_p) / len(r_ov_p)) - (sum(r_no_p) / len(r_no_p))) >= abs(obs_diff) - 1e-12:
+                ge_diff += 1
+            sc_p = loro_cv_score(work_c, feats_m0 + ["side", "is_ov"], "post_signed_turn_5s", "ov_x_side")
+            if sc_p["mse_gain"] >= sc_inter["mse_gain"] - 1e-12:
+                ge_igain += 1
+        return dict(
+            n_ov=len(ov_rows), n_nonov=len(nonov_rows),
+            raw_ov=raw_ov, raw_nonov=raw_no, raw_diff=raw_ov - raw_no,
+            shared_m0_resid_ov=mean_res_ov, shared_m0_resid_nonov=mean_res_no,
+            shared_m0_resid_diff=obs_diff,
+            inter_mse0=sc_inter["mse0"], inter_mse1=sc_inter["mse1"],
+            inter_mse_gain=sc_inter["mse_gain"], inter_beta=sc_inter["beta_full"],
+            p_resid_diff_two_sided=(ge_diff + 1) / (n_perms + 1),
+            p_inter_mse=(ge_igain + 1) / (n_perms + 1),
+        )
+
+    ov_contrast = compute_overlap_contrast(p1_union, p2_nonov, SEED + 2)
+    ov_contrast_sh = compute_overlap_contrast(
+        [a for a in p1_union if a["rec"] != "sw061b001_7071"],
+        [a for a in p2_nonov if a["rec"] != "sw061b001_7071"],
+        SEED + 3,
+    )
+    print(f"  Full (n={ov_contrast['n_ov']} ov vs {ov_contrast['n_nonov']} non-ov): "
+          f"raw_toward diff={ov_contrast['raw_diff']:+.4f} deg ({ov_contrast['raw_ov']:+.4f} vs {ov_contrast['raw_nonov']:+.4f}); "
+          f"shared-M0 resid diff={ov_contrast['shared_m0_resid_diff']:+.4f} deg (p_2s={ov_contrast['p_resid_diff_two_sided']:.4f}); "
+          f"interaction (+ov*side) MSE {ov_contrast['inter_mse0']:.4f} -> {ov_contrast['inter_mse1']:.4f} "
+          f"(gain={ov_contrast['inter_mse_gain']:+.4f}, beta={ov_contrast['inter_beta']:+.4f}, p_mse={ov_contrast['p_inter_mse']:.4f})")
+    print(f"  Post-hoc shallow-only (drop 7071; n={ov_contrast_sh['n_ov']} vs {ov_contrast_sh['n_nonov']}): "
+          f"raw_toward diff={ov_contrast_sh['raw_diff']:+.4f} deg ({ov_contrast_sh['raw_ov']:+.4f} vs {ov_contrast_sh['raw_nonov']:+.4f}); "
+          f"shared-M0 resid diff={ov_contrast_sh['shared_m0_resid_diff']:+.4f} deg (p_2s={ov_contrast_sh['p_resid_diff_two_sided']:.4f}); "
+          f"interaction (+ov*side) MSE {ov_contrast_sh['inter_mse0']:.4f} -> {ov_contrast_sh['inter_mse1']:.4f} "
+          f"(gain={ov_contrast_sh['inter_mse_gain']:+.4f}, beta={ov_contrast_sh['inter_beta']:+.4f}, p_mse={ov_contrast_sh['p_inter_mse']:.4f})")
 
     # Channel-polarity flip check on Panel 1
     p1_flip = [dict(r, side_flip=-r["side"]) for r in p1_union]
@@ -1064,23 +1155,31 @@ def run_analysis(data_dir: Path, n_perms: int = 1000, run_audit: bool = False, j
         n_dates = math.ceil(n_clust / 15.0)
         print(f"  Required for 80% power at +-{delta:.0f} deg: N_iid={n_iid} events; with m=15/date & ICC=0.10 (DEFF=2.4): N={n_clust} events across >= {n_dates} independent dates.")
 
-    # Gate evaluation
+    # Gate evaluation (strictly following frozen plan Section 4.4)
     p1_perm = results["Panel 1 (Pooled Overlaps)"]["perm"]
     p1_plac = results["Panel 1 (Pooled Overlaps)"]["placebo"]
     g1 = sc_p1["mse_gain"] > 0.0 and sc_p1["mae_gain"] >= 0.25
     g2 = p1_perm["p_mse"] < 0.05 and p1_perm["p_toward_two_sided"] < 0.05
-    g3 = abs(sc_p1["toward_resid"]) > abs(p1_plac["toward_resid"]) and sc_p1["mse_gain"] > p1_plac["mse_gain"]
+    # Frozen Gate 3 (plan lines 114 & 131): |post toward_resid| > |raw pre_toward| AND post MSE gain > pre MSE gain
+    g3 = abs(sc_p1["toward_resid"]) > abs(p1_plac["toward_raw"]) and sc_p1["mse_gain"] > p1_plac["mse_gain"]
+    # Later post-plan diagnostic: compare |post toward_resid| against |M0_pre-residualized pre_toward|
+    g3_postplan_resid = abs(sc_p1["toward_resid"]) > abs(p1_plac["toward_resid"]) and sc_p1["mse_gain"] > p1_plac["mse_gain"]
     betas_f = list(sc_p1["fold_betas"].values())
     same_sign = all(b > 0 for b in betas_f) or all(b < 0 for b in betas_f)
     largest_rec = max(recs_p1, key=lambda r: sum(x["rec"] == r for x in p1_union))
     g4 = same_sign and loro_inf[largest_rec]["gain"] > 0.0
     g5 = False  # structurally data-blocked (1 tag, 1 reused date)
+    n_passed = sum((g1, g2, g3, g4, g5))
     print("\n=== 9. FROZEN GATE VERDICT ===")
-    print(f"  Gate 1 (LORO gain>0 & MAE>=0.25) : {'PASS' if g1 else 'FAIL'}")
-    print(f"  Gate 2 (Within-REC perm p<0.05)  : {'PASS' if g2 else 'FAIL'}")
-    print(f"  Gate 3 (Beat pre-cue placebo)    : {'PASS' if g3 else 'FAIL'}")
-    print(f"  Gate 4 (LORO stability)          : {'PASS' if g4 else 'FAIL'}")
-    print(f"  Gate 5 (>=5 independent dates)   : FAIL (n_dates=1, reused sw061b)")
+    print(f"  Gate 1 (LORO gain>0 & MAE>=0.25)        : {'PASS' if g1 else 'FAIL'}")
+    print(f"  Gate 2 (Within-REC perm p<0.05)         : {'PASS' if g2 else 'FAIL'}")
+    print(f"  Gate 3 (Frozen: |resid|>|pre_raw| & MSE): {'PASS' if g3 else 'FAIL'} "
+          f"(|{sc_p1['toward_resid']:+.4f}| > |{p1_plac['toward_raw']:+.4f}| & {sc_p1['mse_gain']:+.4f} > {p1_plac['mse_gain']:+.4f})")
+    print(f"  Gate 3b (Post-plan resid placebo check) : {'PASS' if g3_postplan_resid else 'FAIL'} "
+          f"(|{sc_p1['toward_resid']:+.4f}| vs |{p1_plac['toward_resid']:+.4f}|)")
+    print(f"  Gate 4 (LORO stability)                 : {'PASS' if g4 else 'FAIL'}")
+    print(f"  Gate 5 (>=5 independent dates)          : FAIL (n_dates=1, reused sw061b)")
+    print(f"  Frozen gates passed                     : {n_passed} / 5 (verdict: PILOT NOT SUPPORTED / DATA-BLOCKED)")
 
     arch_audit = audit_external_archives(data_dir) if run_audit else {}
     if arch_audit:
@@ -1091,10 +1190,19 @@ def run_analysis(data_dir: Path, n_perms: int = 1000, run_audit: bool = False, j
     payload = dict(
         calibration=cal, exclusions=excl_ov,
         results={k: {sk: sv for sk, sv in v.items()} for k, v in results.items()},
+        panel2_partition=dict(
+            panel1_lines=sorted(p1_lines),
+            panel2b_strict_nonov_lines=sorted(p2_nonov_lines),
+            excluded_unresolved_lines=excl_unresolved,
+            excluded_simultaneous_lines=excl_simul,
+            excluded_duration_overlap_lines=excl_dur,
+        ),
+        overlap_contrast=ov_contrast,
+        overlap_contrast_shallow=ov_contrast_sh,
         sensitivities={k: {kk: vv for kk, vv in v.items() if kk not in ("preds0", "preds1", "resids0")} for k, v in sens_out.items()},
         loro_influence=loro_inf, events=event_rows,
         power_p1=pwr1, power_p2=pwr2,
-        gates=dict(g1=g1, g2=g2, g3=g3, g4=g4, g5=g5),
+        gates=dict(g1=g1, g2=g2, g3=g3, g3_postplan_resid=g3_postplan_resid, g4=g4, g5=g5, n_frozen_passed=n_passed),
         archive_audit=arch_audit,
     )
     if json_out is not None:
