@@ -332,6 +332,23 @@ def projected(a,b):
     return (v*t.conj()/abs(t)).real.mean(axis=-1)
 
 
+def cycle_gap(grid):
+    """Min cost of a nonempty walk returning to a state, if all cycles are positive."""
+    k,h,n,m=grid.shape
+    assert k==h and n==m
+    i,a,b=np.indices((n,k,k)).reshape(3,-1)
+    diagonal=grid[a,b,i,i]
+    cost=diagonal[:,None]-grid[a[:,None],b[None,:],i[:,None],i[None,:]]
+    cost[i[:,None]==i[None,:]]=np.inf
+    # Positive diagonal after Floyd-Warshall certifies no nonpositive cycle.
+    # No zero-length walks. Even repeat visits to a link with new offsets are allowed.
+    for j in range(len(cost)):
+        cost=np.minimum(cost,cost[:,j,None]+cost[None,j,:])
+        if np.min(np.diag(cost))<=EPS:
+            return float(np.min(np.diag(cost)))
+    return float(np.min(np.diag(cost)))
+
+
 def phase_checks(clips):
     raw=np.stack([excerpts(w) for w in clips])
     a,b=unit(raw,'hann')
@@ -355,8 +372,12 @@ def phase_checks(clips):
     assert abs(np.sqrt(np.maximum(s,0)).mean(axis=2)/5-base).max()<1.e-10
     identity=tuple(range(5))
     histogram=Counter()
+    wins=set()
     for order in permutations(identity):
-        histogram[score(stable(x,y[:,order]))[1]]+=1
+        hits=score(stable(x,y[:,order]))[1]
+        histogram[hits]+=1
+        if hits==len(x):
+            wins.add(order)
     print('arbitrary phase, full histogram of B window permutations',dict(sorted(histogram.items())))
     print('held per-bin projection before/after',score(projected(a[:,:5],b[:,:5])),score(projected(x,y)))
     restored=unit(raw[1,:,7:,::-1],'hann')
@@ -367,6 +388,108 @@ def phase_checks(clips):
         print('arbitrary phase',mode,score(stable(v,w)))
     shift=[[unit(excerpts(w,k)[:,7:],'hann') for k in (-1,0,1)] for w in clips]
     print('arbitrary phase, file shifts',[score(stable(i,j)) for i,j in product(*shift)])
+
+    grid=np.array([[stable(i,j) for j in shift[1]] for i in shift[0]])
+    worst=[]
+    for i,j in combinations(range(len(x)),2):
+        worst.append(min(grid[p,r,i,i]+grid[q,t,j,j]-grid[p,t,i,j]-grid[q,r,j,i]
+                         for p,q,r,t in product(range(3),repeat=4)))
+    margins=[]
+    for i in range(len(x)):
+        alt=base.copy()
+        alt[i,i]=-100
+        margins.append(base.trace()-hungarian(alt)[0])
+    print("minimum assignment margin, minimum perturbed swap, losing swaps",
+          min(margins),min(worst),sum(w<=EPS for w in worst))
+    bound=cycle_gap(grid)
+    assert bound>EPS and bound<=min(worst)+EPS
+    print("minimum cycle cost for independent shifts of one sample",bound)
+    return wins
+
+
+def timing(loc,truth,options,marks):
+    """Minimum absolute timing error with an unknown common shift, ordered matches."""
+    def tick(v):
+        return int(marks[v[0]][v[1]])
+    x=sorted(range(len(loc)),key=lambda i:tick(loc[i]))
+    y=sorted(options,key=tick)
+    shifts=sorted({tick(b)-tick(a) for a,b in product(loc,y)})
+    def merge(items):
+        cost=min(t[0] for t in items)
+        return (cost,min(t[1] for t in items if t[0]==cost),
+                max(t[2] for t in items if t[0]==cost))
+    def solve(d):
+        # row[j] covers the first j queries using the candidates processed so far.
+        row=[(0,0,0)]
+        for b in y:
+            for j in range(min(len(x),len(row)),0,-1):
+                i=x[j-1]
+                err=abs(tick(b)-tick(loc[i])-d)
+                hit=int(b==truth[i])
+                cost,low,high=row[j-1]
+                new=(cost+err,low+hit,high+hit)
+                if j==len(row):
+                    row.append(new)
+                else:
+                    row[j]=merge([row[j],new])
+        return row[-1]
+    result=[solve(d) for d in shifts]
+    cost,low,high=merge(result)
+    opt=[d for d,t in zip(shifts,result) if t[0]==cost]
+    # Verify the optimum independently by a full search over ordered assignments.
+    costs=[]
+    for selection in combinations(y,len(loc)):
+        delta=sorted(tick(b)-tick(loc[i]) for i,b in zip(x,selection))
+        shift=delta[len(delta)//2]
+        hits=sum(b==truth[i] for i,b in zip(x,selection))
+        costs.append((sum(abs(t-shift) for t in delta),hits,hits))
+    assert merge(costs)==(cost,low,high)
+    print('clock-only cost ticks, low/high hits and optimal offset range ticks',
+          cost,low,high,min(opt),max(opt))
+
+
+def confusion(m,options,truth,assigned,found):
+    truth_series=[v[0] for v in truth]
+    series=sorted({v[0] for v in options})
+    maxima=np.column_stack([m[:,[v[0]==k for v in options]].max(axis=1) for k in series])
+    target=np.array([series.index(k) for k in truth_series])
+    best=unique(maxima)
+    assert np.min(np.diff(np.sort(maxima,axis=1)[:,-2:],axis=1))>EPS
+    first=maxima.argmax(axis=1)==target
+    same=np.array([options[j][0]==k for j,k in zip(assigned,truth_series)])
+    found['first series'].append(first)
+    found['assigned click in series'].append(same)
+    found['assigned series'].append(best==target)
+    print('series offered, first, assigned click in series, distinct series assignment',
+          len(series),int(first.sum()),int(same.sum()),int((best==target).sum()))
+
+
+def copies(cases,files):
+    """Test literal 4 ms sample reuse across contexts including each original file."""
+    streams={k:v.tobytes() for k,v in files.items()}
+    cuts=defaultdict(list)
+    for _,_,_,_,pairs,marks,_ in cases:
+        for i,j in pairs:
+            for file,line in (i,j):
+                for offset in (*range(-6,-1),*range(1,6)):
+                    t=int(marks[file,line][3])+240*offset
+                    cuts[file].append(t)
+    overlap=copied=0
+    for file,times in cuts.items():
+        overlap+=sum(abs(i-j)<240 for i,j in combinations(times,2))
+        for t in times:
+            needle=streams[file][2*t:2*(t+240)]
+            assert len(needle)==480
+            repeated=False
+            for key,buffer in streams.items():
+                k=buffer.find(needle)
+                while k>=0:
+                    if k%2==0 and (key!=file or k!=2*t):
+                        repeated=True
+                        break
+                    k=buffer.find(needle,k+1)
+            copied+=int(repeated)
+    print("cuts, overlapping pairs, copied cuts",sum(map(len,cuts.values())),overlap,copied)
 
 
 def larger(keys,pairs,marks,files):
@@ -396,6 +519,8 @@ def larger(keys,pairs,marks,files):
                 if scope=='given':
                     options=truth
                 target=np.array([options.index(v) for v in truth])
+                if scope=='fourth' and not clear:
+                    timing(loc,truth,options,marks)
                 def build(labels):
                     cuts=np.array([catalog[v][1680:] for v in labels],float).reshape(-1,5,240)
                     power=abs(np.fft.rfft(cuts*np.hanning(240),256)[...,BINS]).reshape(len(labels),-1)
@@ -412,6 +537,8 @@ def larger(keys,pairs,marks,files):
                     found[label].append(first)
                     # Each row gets one distinct candidate.
                     assigned=unique(m)
+                    if scope=='all' and not clear and label=='phase':
+                        confusion(m,options,truth,assigned,found)
                     correct=assigned==target
                     found[label+' assigned'].append(correct)
                     print(scope,clear,i,label,'queries/candidates, first, ties, distinct assignment,',
@@ -446,10 +573,16 @@ def checks():
     # A cycle beats the correct assignment despite three true pairwise wins.
     example=.5*np.eye(3)+.9*np.roll(np.eye(3),1,axis=1)
     assert score(example)==(3.,0) and cycles(example)==(1,1)
+    assert cycle_gap(example[None,None])<0
+    assert abs(cycle_gap(np.eye(3)[None,None])-2)<EPS
     rng=np.random.default_rng(42)
     for n in range(2,7):
         a=rng.standard_normal((n,n))
         best=max(a[np.arange(n),list(p)].sum() for p in permutations(range(n)))
+        assert abs(hungarian(a)[0]-best)<EPS
+    for n in range(2,6):
+        a=rng.standard_normal((n,n+2))
+        best=max(a[np.arange(n),list(p)].sum() for p in permutations(range(n+2),n))
         assert abs(hungarian(a)[0]-best)<EPS
     # Compare circular search with explicit phase ramps.
     q=np.exp(1j*rng.uniform(-np.pi,np.pi,(3,60)))
@@ -474,11 +607,14 @@ if __name__=='__main__':
     print('Cycles give profitable wrong cycles, then triples winning every swap.')
     cases=list(inputs(args.data,decoder))
     files={k:v for row in cases for k,v in row[-1].items()}
+    copies(cases,files)
+    perfect=[]
     for group,opening,recordings,screen,pairs,marks,_ in cases:
         print('File pair',group)
         for option in ('raw','center','hann','center hann'):
             check_opening(opening,option)
             fourth(recordings,screen,option)
-        phase_checks(recordings)
+        perfect.append(phase_checks(recordings))
         larger(group,pairs,marks,files)
         background(group,pairs,marks,files)
+    print("common perfect cut orders",sorted(set.intersection(*perfect)))
