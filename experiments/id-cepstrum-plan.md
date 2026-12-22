@@ -43,3 +43,10 @@ reduced C minus R and C minus A with these distributions using inclusive
 lower tails. Report quantiles and frequency of losing either advantage.
 The draws can contain shared audio. They measure thinning sensitivity,
 not a randomized intervention or an independent significance test.
+
+## Missing-name check after the same-type result
+
+Without changing the #1538 rule or any fold, replace only the 30 profile
+bins with aligned cepstrum, retaining its original single lag and rhythm.
+Apply to all types. Require the same joint thresholds and report the same
+chronological and 2007 controls separately. No new threshold or selection.
