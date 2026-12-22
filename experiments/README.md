@@ -24870,6 +24870,18 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Ipiclock
+
+[T-772 · Two protocols on the same clock](../theories/current/ipiclock.md) · [plan](ipiclock-plan.md) · [script](ipiclock.py)
+
+[S120](../SOURCES.md#s120-dominica-pulse-intervals) · Mevorach et al. (2025), Project CETI and DSWP. Gero and Mevorach collected the observations. The authors used the CETI detector and manual detection where necessary. Separate workbook terms unclear. No data distributed. Use Python 3.12, NumPy 2.3.5 and openpyxl 3.1.5. Set `D` to a local directory containing the original workbook at `S120/IPI_dataset.xlsx` from commit `547f93d`. SHA-256 `8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e`. The script verifies the input. No manual choices after download.
+
+```sh
+python3 -I experiments/ipiclock.py "$D/S120/IPI_dataset.xlsx" --details
+```
+
+Expected result. 487 of 585 first-click times recur in seven same-name pairs. Only 66 matches agree on all three estimates. Deletion changed profile distance by .00501 ms over control. Omit `--details` to skip individual date tables.
+
 ## Daily first label mix
 
 [T-769 plan](dayvoice-plan.md) · [Report](../theories/current/dayvoice.md).
