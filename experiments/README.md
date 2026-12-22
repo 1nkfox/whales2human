@@ -34556,3 +34556,22 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## Good hunt
+
+[Result](../theories/failed/good-hunt.md) · [Plan](good-hunt/plan.md) · [Expected output](good-hunt/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) in a directory `D` outside the checkout. Its SHA-256 is checked. Python 3.12.16 with numpy 2.2.6. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/good-hunt
+"$P" -I $E/good_hunt.py "$D/clall.txt" --plan
+"$P" -I $E/good_hunt.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/limits.py "$D/clall.txt" .05 10
+"$P" -I $E/limits.py "$D/clall.txt" .2 10
+"$P" -I $E/limits.py "$D/clall.txt" .1 30
+"$P" -I $E/opposite.py "$D/clall.txt"
+"$P" -I $E/recount.py "$D/clall.txt"
+```
+
+Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
