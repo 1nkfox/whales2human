@@ -22,3 +22,14 @@ adult claim. Report the other pair separately and repeat excluding
 test days with fewer than three clips of either label. A single clip
 can dominate a class score. Too few dates for population inference.
 Seek more adults with independently assigned calls on new days.
+
+## Additional repertoire check after seeing the scores
+
+The younger pair scored 100% on timing alone. Looking up catalogue
+types revealed nonoverlapping types and only one type shared by the
+adults on all three days (1+1+3). Report label counts for the younger
+pair and the descriptive association with 1+1+3. Rerun the same adult
+comparison restricted to 1+1+3 in training and testing, retaining all
+three dates. Show all omissions and the sparse-day exclusion without
+changing the original decision. This is post hoc and cannot establish
+independent recognition.
