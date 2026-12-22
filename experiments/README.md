@@ -18616,3 +18616,13 @@ by deployment prefix, uses decimal changes and reports all four
 sets of equal-date errors. Main and independent values agree to ten
 decimal places. No manual selection after download.
 
+## Five-click reference distances
+
+[T-841 results](../theories/current/five-distances.md) · Download the pinned [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) outside the checkout. Python 3.11+, standard library only.
+
+```sh
+python3 -I experiments/five_distances.py "$D/S01/DominicaCodas.csv"
+```
+
+Expect 2,079 targets on 54 dates, 30.32 ms split vs 47.02 latest, 43.90 coin and 29.64 pooled. The substitution comparison covers 47 dates. Lines give donor choices, losses by unit-day and date, and deletion checks. No manual steps beyond obtaining the input.
+

@@ -1025,3 +1025,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#839](https://github.com/DenisSergeevitch/whales2human/pull/839). No discovery changed. [Trimming pulse changes](theories/failed/pulse-trim.md) lost to typical values and does not alter the two-receiver evidence or a progress check.*
 
+*Reviewed 2026-12-21 in [#841](https://github.com/DenisSergeevitch/whales2human/pull/841). No discovery changed. [T-841](theories/current/five-distances.md) measures the distance to earlier archive examples. No new encounter, caller assignment or recipient test.*
+
