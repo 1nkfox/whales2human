@@ -48,57 +48,57 @@ def expected(made, name, kinds, seen, column):
 
 
 def figure():
-    """Real ratios as dots, and what each explanation predicts as bars, from the recorded output."""
+    """Real ratios as black marks and what the simulated recordings give as bars, from the recorded output."""
     here = Path(__file__).parent
     text = (here / "miscredit-checks.md").read_text()
-    span = r"([\d.]+) \(([\d.]+)-([\d.]+)\)"
-    left, wide, high = 250, 330, 300
-    x = lambda v: np.log(v / 0.35) / np.log(1.7 / 0.35) * wide
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {left + 2 * wide + 60} {high}" font-family="sans-serif" font-size="14">',
-        f'<rect width="{left + 2 * wide + 60}" height="{high}" fill="#fff"/>',
-    ]
-    rows = (("Nobody responds", "#8a8a8a"), ("Wrong labels", "#c0392b"), ("Holds back after every coda", "#1f5f8b"))
-    for k, (words, color) in enumerate(rows):
-        for m, kind in enumerate(("near", "far")):
-            out.append(
-                f'<text x="{left - 14}" y="{90 + 74 * k + 26 * m}" text-anchor="end" fill="{color}">{words + ", " if not m else ""}{kind}</text>'
-            )
-    for c, (name, title) in enumerate((("S19A", "2014-2016"), ("S04", "2018"))):
-        x0 = left + c * (wide + 40)
-        out.append(
-            f'<text x="{x0 + wide / 2}" y="24" text-anchor="middle" fill="#222" font-weight="bold">{title}</text>'
-        )
-        for v in (0.5, 0.7, 1, 1.4):
-            out.append(f'<path d="M{x0 + x(v):.1f} 60V{high - 42}" stroke="{"#999" if v == 1 else "#e3e3e3"}"/>')
-            out.append(f'<text x="{x0 + x(v):.1f}" y="{high - 22}" text-anchor="middle" fill="#555">{v}</text>')
-        for m, kind in enumerate(("near", "far")):
-            free = re.search(rf"  {name} after {kind} codas: {span}; real ([\d.]+)", text).groups()
-            real = float(free[3])
-            bars = [
-                free[:3],
-                *(
-                    re.search(rf"  {name} after {kind} codas, {who}: {span}", text)
-                    for who in ("wrong labels", "holding back")
-                ),
-            ]
-            for k, (bar, (_, color)) in enumerate(zip(bars, rows, strict=True)):
-                y = 85 + 74 * k + 26 * m
-                if bar:
-                    mid, low, top = map(float, bar if isinstance(bar, tuple) else bar.groups())
-                    out.append(
-                        f'<path d="M{x0 + x(low):.1f} {y}H{x0 + x(top):.1f}" stroke="{color}" stroke-width="9" opacity="0.45"/>'
-                    )
-                    out.append(f'<path d="M{x0 + x(mid):.1f} {y - 7}v14" stroke="{color}" stroke-width="2"/>')
-                out.append(f'<circle cx="{x0 + x(real):.1f}" cy="{y}" r="5" fill="#111"/>')
-    out.append(
-        f'<text x="{left + wide + 20}" y="{high - 4}" text-anchor="middle" fill="#555">starts of the wearer within 2 s, relative to its own rhythm (dots: real recordings)</text></svg>'
+    left, wide, high = 270, 330, 236
+    x = lambda v: np.log(float(v) / 0.28) / np.log(1.8 / 0.28) * wide
+    groups = (
+        ("near", "after codas like its own (near)", "holding back", "if it holds back after every coda", "#1f5f8b"),
+        ("far", "after other codas (far)", "wrong labels", "if labels are wrong", "#c0392b"),
     )
+    size = f'width="{left + 2 * wide + 50}" height="{high}"'
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {left + 2 * wide + 50} {high}" font-family="sans-serif" font-size="14">',
+        f'<rect {size} fill="#fff"/>',
+    ]
+    for g, (_, words, _, claim, color) in enumerate(groups):
+        y = 52 + 82 * g
+        for dy, some, ink, weight in (
+            (0, words, "#222", "bold"),
+            (22, "if nobody responds", "#777", "normal"),
+            (44, claim, color, "normal"),
+        ):
+            out.append(
+                f'<text x="{left - 14}" y="{y + dy}" text-anchor="end" fill="{ink}" font-weight="{weight}">{some}</text>'
+            )
+    for c, (name, title) in enumerate((("S19A", "2014–2016"), ("S04", "2018"))):
+        x0 = left + c * (wide + 30)
+        out.append(
+            f'<text x="{x0 + wide / 2}" y="20" text-anchor="middle" fill="#222" font-weight="bold">{title}</text>'
+        )
+        for v in (0.3, 0.5, 0.7, 1, 1.4):
+            at = f"{x0 + x(v):.1f}"
+            out.append(f'<path d="M{at} 34V{high - 38}" stroke="{"#999" if v == 1 else "#e3e3e3"}"/>')
+            out.append(f'<text x="{at}" y="{high - 22}" text-anchor="middle" fill="#555">{v}</text>')
+        for g, (kind, _, who, _, color) in enumerate(groups):
+            y = 69 + 82 * g
+            for dy, words, ink in ((0, f"after {kind} codas", "#8a8a8a"), (22, f"after {kind} codas, {who}", color)):
+                mid, low, top, real = re.search(
+                    rf"  {name} {words}: ([\d.]+) \(([\d.]+)-([\d.]+)\); real ([\d.]+)", text
+                ).groups()
+                out.append(
+                    f'<path d="M{x0 + x(low):.1f} {y + dy}H{x0 + x(top):.1f}" stroke="{ink}" stroke-width="10" opacity="0.45"/>'
+                )
+                out.append(f'<path d="M{x0 + x(mid):.1f} {y + dy - 7}v14" stroke="{ink}" stroke-width="2"/>')
+            out.append(f'<path d="M{x0 + x(real):.1f} {y - 11}v44" stroke="#111" stroke-width="3"/>')
+    words = "starts of the wearer in the 2 s after such a coda, relative to its own rhythm (black: real recordings)"
+    out.append(f'<text x="{left + wide + 15}" y="{high - 4}" text-anchor="middle" fill="#555">{words}</text></svg>')
     (here / "miscredit.svg").write_text("\n".join(out) + "\n")
 
 
 def measure(data):
-    """Every sample coda of S04 with its interval measured from the audio, empty if #1059 calls it unreliable."""
+    """Every sample coda of S04 with its interval measured from the audio, "-" if #1059 calls it unreliable."""
     import audio_caller_check as sound
 
     sound.load(data)
@@ -108,7 +108,7 @@ def measure(data):
     print("tag\tclip\trow\tfocal\taudio_ipi_ms")
     for r in sample:
         ipi = found[r["line"]]
-        print(*clip_of[r["line"]], r["line"], r["focal"], "" if ipi is None else f"{float(ipi):.4f}", sep="\t")
+        print(*clip_of[r["line"]], r["line"], r["focal"], "-" if ipi is None else f"{float(ipi):.4f}", sep="\t")
 
 
 def from_audio(data):
@@ -116,7 +116,7 @@ def from_audio(data):
     import catch_up as cu
 
     table = [x.split("\t") for x in Path(__file__).with_name("miscredit-audio-ipi.tsv").read_text().splitlines()[1:]]
-    ipi = {int(row): float(v) if v else None for _, _, row, _, v in table}
+    ipi = {int(row): None if v == "-" else float(v) for _, _, row, _, v in table}
     m, oc = cu.load(data)
     cohorts, _, clip_of = cu.cohorts(m, oc, data)
     _, flagged, _, _, ctx = cohorts["S04"]
