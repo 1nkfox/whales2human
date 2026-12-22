@@ -340,6 +340,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
 
+[T-1484 · Matched mixtures and delayed copies](id-mixture.md)
+
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
@@ -29837,6 +29839,21 @@ Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The sco
 ## Order of shared gaps
 
 [T-873 method and results](../theories/current/shared-order.md) · Run `python3 -I experiments/shared_order.py "$D/DominicaCodas.csv" "$D/hvj6k"` and `python3 -I experiments/shared_check.py "$D/DominicaCodas.csv" "$D/hvj6k"`. D contains S01 and S782M. Expect 43.52 points of attenuation, 16.28 and 14.79 on restricted targets.
+
+## Coda 1485
+
+[Report](../theories/failed/coda-1485.md) · [Plan](https://github.com/weals-theater/whales2human/blob/cc0ef1e2a3f709fcdf3f6637a6e7966e007c912f/experiments/another-role-on-beat-plan.md)
+
+From the repository root with Python 3.11 or later and xlrd 2.0.2. DIALOG is the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at 7228c8e, MAY the directory containing the 27 [S04](../SOURCES.md#s04-may-recordings) launch XLS files. Both programs check [hashes](inputs.sha256). See the report for credits. Separate terms for these data are unclear. Keep the files and logs outside Git. Set D to an existing scratch directory.
+
+```sh
+python3 -IB experiments/coda_1485.py "$DIALOG" "$MAY" > "$D/step"
+python3 -IB experiments/coda_1485_check.py "$DIALOG" "$MAY" > "$D/step-check"
+grep -E '^(case|day) ' "$D/step" | diff -u - "$D/step-check"
+grep -E '^(source|filters|mean|delete .* 0 all |day .* 0 all )' "$D/step"
+```
+
+Expect an empty diff on 1,249 case and date lines. The second program reconstructs timestamps with decimal inputs, compares tag pairs separately and tests intervals with fractions. Case fields give source, precision flag (0 nearest ns, 1 rounded to nearest ms), date code, record, A and B source row numbers including the header, delay in ns, twice the step and twice its substitute in ns, change flag and hits at one, half, one and a half and rotated step respectively. Day rows give count and hit totals. Mean rows give dates, pairs and mean of date rates, for all rows or changed steps only. Delete gives minimum and maximum difference against each control after dropping one date. Expect 520 and 77 pairs before rounding, one-step rates .00805676 and .01388889.
 
 ## One five per comparison
 

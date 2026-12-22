@@ -1394,6 +1394,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1036](https://github.com/DenisSergeevitch/whales2human/pull/1036). No discovery changed. [T-1036](theories/current/sign-ceiling.md) tests a statistical protocol on synthetic panels and three previously reported magnitudes. No new recipient evidence.*
 
+*Reviewed 2026-12-22 in [#1484](https://github.com/DenisSergeevitch/whales2human/pull/1484). No discovery changed. [T-1484](theories/failed/id-mixture.md) Recall of 12.02% missed the 20% target.*
+
 *Reviewed 2026-12-22 in [#1200](https://github.com/DenisSergeevitch/whales2human/pull/1200). No discovery changed. [T-1200](theories/failed/name-or-abstain.md) The 90% precision and 10% false naming thresholds failed.*
 
 *Reviewed 2026-12-22 in [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407). No discovery changed. [T-1407](theories/failed/id-unknown.md) The false naming rate exceeded 10%.*
@@ -1825,6 +1827,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#651](https://github.com/DenisSergeevitch/whales2human/pull/651). No discovery changed. [T-651](theories/failed/finish-order.md) concerns the order of two annotated endings. Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. The annotations do not identify a listener.*
 
 2026-12-22 · @weals-theater · [#1121](https://github.com/DenisSergeevitch/whales2human/pull/1121). No discovery changed. [T-1121](theories/current/coda-1121.md) Only one area qualified for a three-area test. The local slope was positive.
+
+2026-12-22 · @weals-theater · [#1485](https://github.com/DenisSergeevitch/whales2human/pull/1485). No discovery changed. [T-1485](theories/failed/coda-1485.md) A full extra interval predicted fewer cross-role starts than half an interval in both sources. No listener assignment.
 
 *Reviewed 2026-12-21 in [#670](https://github.com/DenisSergeevitch/whales2human/pull/670). No discovery changed. [Order of two angular paths](theories/failed/axis-order.md) used overlapping data. On 11 dates error rose from 0.370516 to 0.370955 s.*
 
