@@ -315,5 +315,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-708 · Does one opening predict the common tempo change of two returning roles?](shared-drift.md) | On 77 pairs the mean absolute log error rose from .193413 to .206418. Four later pairs favored the cue, .323292 to .273344. | Localize all three callers and sample each return once. |
 | [T-710 · Must timing uncertainty alone break five-click labels?](timing-collisions.md) | At ±5 ms no raw conflict across dates. Rescaling gives 192 and 190 disjoint conflicts. | Check timing differences between independent annotators and retain absolute duration. |
 | [T-713 · Linear delay through a coda](interior-delay.md) | 0.33827 vs 0.35150 ms over five dates. 248/340 wins, gain 3.76%. | Retire the 10% claim. Validate interior errors on independently reviewed paths. |
+| [T-714 · One-to-one roles on two tags](role-permutation.md) | 30/279 losses vs 101 by deployment and 73.18 under rotation. All 30 on one date. | Retire universal transport. Verify independent calls where one wearer has no marks. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
