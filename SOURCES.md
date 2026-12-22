@@ -1292,6 +1292,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1391](https://github.com/DenisSergeevitch/whales2human/pull/1391) | [T02 · Tempo at onset](theories/failed/tempo-window.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for annotated calls, Sharma et al. [S01](#s01-dominica-dialogues) for the 061b section check. One tag per date in 14 DSWP dates, alternative views of the same encounters. Follow @fatalbazuka's [#473](https://github.com/DenisSergeevitch/whales2human/pull/473). |
 | 2026-12-22 | @ZabelinK · [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394) | [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for annotated calls and Sharma et al. [S01](#s01-dominica-dialogues) for 061b section names. Fourteen DSWP dates reused from the [onset study](https://github.com/DenisSergeevitch/whales2human/pull/1391). |
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413) | [T02 · Waiting for the last click](theories/current/yield-turn.md) | [Reconstruct starts and endings](experiments/README.md#waiting-for-the-last-click) from all 3,933 marks of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Compare [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues, also sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheets and FLAC lengths, 27 retained). Coverage only for [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV and XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). Eligibility from project records only for DominicaCodas, [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [S05](#s05-birth-encounter), [S506M](#s506m-mauritius-transcripts) and [S1133G](#s1133g-mauritius-dialogue). No inputs distributed. |
+| 2026-12-20 | @vezmenov · [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397) | [T-397](theories/failed/gulf-presence.md) | [S397G](#s397g-gulf-click-classes) · New 2010–17 monthly archive. Derive fast runs and slow entries, predict a missing fast mark and check effort, annotation and shifting controls. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6388,6 +6389,32 @@ Use levels, timing, waveform peaks and stereo delay for
 license found. No redistribution. Thanks to @GusevV1987 for
 the examples and detector design in
 [#421](https://github.com/DenisSergeevitch/whales2human/pull/421).
+
+## S397G Gulf click classes
+
+- **John A. Hildebrand**, Scripps Institution of Oceanography
+  (2019), [Sperm whales (Physeter macrocephalus) echolocation clicks recorded at three sites in the Gulf of Mexico from 2010-05-16 to 2017-07-18](https://doi.org/10.7266/n7-qbmn-tq98).
+  C-IMAGE II, Gulf of Mexico Research Initiative. Distributed by
+  GRIIDC, Harte Research Institute, Texas A&M University–Corpus
+  Christi, [R4.x267.180:0012](https://data.griidc.org/data/R4.x267.180:0012),
+  [CC0](https://www.griidc.org/terms-and-conditions/).
+  Use the readme for fields and all 218 Tethys XMLs for five-minute
+  detection times, counts, effort and class flags. No deployment
+  positions or raw files included. Two downloads produced identical
+  contents for all 220 files with different ZIP timestamps.
+  SHA-256 over XML members in sorted filename order, each filename
+  in UTF-8 then a zero byte and the binary SHA-256 of its content,
+  `df0703b558ea9c68c70cd8ce35d6b381145b519450ac861477002f956a071ec0`.
+- **Alba Solsona-Berga, Natalie Posdaljian, John A. Hildebrand
+  and Simone Baumann-Pickering** (2022), [Echolocation repetition
+  rate as a proxy to monitor population structure and dynamics of
+  sperm whales](https://doi.org/10.1002/rse2.278).
+  [Author PDF](https://www.cetus.ucsd.edu/docs/publications/SolsonaBergaRSEC2022.pdf)
+  SHA-256 `438b3a7a620bb66b9f6c1b6103a716fe6bcd5af2028494f0adc1d3d0139bb120`,
+  CC BY-NC, link only. Methods describe the day display and
+  interval groups annotated by Solsona-Berga and Posdaljian.
+  Use these as interpretation limits and note the MC move.
+  No assumption of exact correspondence to the later paper's labels.
 
 ## Adding credit
 
