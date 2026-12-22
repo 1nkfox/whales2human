@@ -10185,3 +10185,38 @@ give day, minimum lead, displaced donor and seconds, counts and mean
 errors in the same order. Expect 10, 6 and 21 primary rows for
 182, 186 and 199 with cue errors 3.630, 19.317 and 3.500 s.
 
+## Longest gap position
+
+[T-524](../theories/failed/gap-position.md) uses the unchanged Sharma et al.
+[S01](../SOURCES.md#s01-dominica-dialogues) CSV from “Start with one file”.
+Tested with Python 3.12.8 and NumPy 2.0.1.
+
+```sh
+python3 -I experiments/gap_position.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/gap_position_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 75 triples. Each primary row gives REC, CSV lines, cue and observed
+position, forecasts and squared losses in repeat, context, cue, shifted
+order. Date means .083173, .103099, .103997, .105793 precede unscreened
+and reduced refits. The second script reconstructs consecutive wearer
+pairs with rational times and checks every triple and position.
+
+For the post hoc movement audit use [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+and SciPy (tested with 1.18.0). Reuse the ZIP from [prior motion](#prior-motion-and-click-order)
+or download it as below. This analysis uses 090a. The script checks
+[SHA-256](inputs.sha256) before loading any sensor file.
+
+```sh
+mkdir -p "$D/S06"
+test -f "$D/S06-v2.zip" || curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for tag in sw14_106a sw14_114b sw14_119a sw15_061b sw15_078a sw15_085a sw15_090a
+do
+    unzip -jn "$D/S06-v2.zip" "*/${tag}prh10.mat" -d "$D/S06"
+done
+python3 -I experiments/gap_position_motion.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect 75/75 covered, .111198 context and .112638 with A. Without
+the dispute filter expect 76/76 covered, .110689 and .112360.
+

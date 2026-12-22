@@ -545,3 +545,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#523](https://github.com/DenisSergeevitch/whales2human/pull/523). No discovery changed. Only one deployment met the long-cue minimum in [T-523](theories/failed/buzz-surprise.md). No progress check passed.*
 
+*Reviewed 2026-12-21 in [#524](https://github.com/DenisSergeevitch/whales2human/pull/524). No discovery changed. The [position forecast](theories/failed/gap-position.md) lost to wearer history and context on six dates. Adding prior depth and pitch also left a loss. No progress check changed.*
+

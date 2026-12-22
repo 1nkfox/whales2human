@@ -254,6 +254,8 @@ Before a PR merges, the draft PR is the live ownership record. Put the track ID 
 
 **T02 · Pace.** @aumkara · [#6](https://github.com/DenisSergeevitch/whales2human/pull/6). On independently assigned pairs, predict the joint change before the second start and beat [the wearer's own pace](theories/failed/recipient-pace.md).
 
+**T02 · Longest gap position** · [T-524](theories/failed/gap-position.md) · @Oyshoboy · [#524](https://github.com/DenisSergeevitch/whales2human/pull/524). Retired. Test on new localized pairs.
+
 ## Launch
 
 20 December 2026 · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Initial import, before public PRs. These are selected analyses of previously published materials. The named source teams collected the data. The reanalysis and any errors in it are ours.
@@ -604,3 +606,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | 2026-12-21 | [T-521](theories/failed/stroke-stop.md) | @Oyshoboy | [#521](https://github.com/DenisSergeevitch/whales2human/pull/521) | Does a drop in regular click time predict zero stroke detections? | 0/2 warnings vs 2/132 other minutes. Error rose against B and context on both pairs. | Retire fixed increase. Seek new synchronized pairs. | S148M, S95T, S101T, S160W, S12 |
 | 2026-12-21 | [T-522](theories/failed/buzz-step.md) | @Oyshoboy | [#522](https://github.com/DenisSergeevitch/whales2human/pull/522) | Does A’s feeding depth predict B’s next feeding depth direction? | 658 steps, Brier .197047 vs .194595 using mean depth | Retire and test exact buzz depths on new pairs. | S160W |
 | 2026-12-21 | [T-523](theories/failed/buzz-surprise.md) | @Oyshoboy | [#523](https://github.com/DenisSergeevitch/whales2human/pull/523) | Longer next buzz after a caller exceeds its recent median by at least half? | Only supported date 3.500 vs 3.452 s history and 3.484 rotated | Inconclusive. Need new synchronized pairs. | S101B S95T S101T S148M |
+| 2026-12-21 | [T-524](theories/failed/gap-position.md) | @Oyshoboy | [#524](https://github.com/DenisSergeevitch/whales2human/pull/524) | Does A predict where B pauses longest? | 75 returns on seven dates, squared error .103099 to .103997, with prior motion .111198 to .112638 | Retired. Check new localized pairs with motion. | [S01](SOURCES.md#s01-dominica-dialogues), [S06](SOURCES.md#s06-depth-and-posture) |

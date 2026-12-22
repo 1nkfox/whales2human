@@ -192,5 +192,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-520 · Steady stroke target](steady-target.md) | A buzz improved convergence forecasts on only one of four pairs. | Check strokes before localized arrivals on new pairs. |
 | [T-521 · Stroke stop](stroke-stop.md) | Neither drop preceded zero stroke detections. Both pairs lost to movement and activity history. |
 | [T-522 · Next feeding minute depth](buzz-step.md) | Buzz depth raised error versus mean depth on three of four pairs. | Verify exact depth at each buzz. |
+| [T-524 · Longest gap position](gap-position.md) | Adding A raised squared error from .103099 to .103997 on 75 returns. | Use new localized pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
