@@ -575,6 +575,121 @@ def donors(root,bank):
         print('all panel views',key,len(vals),np.sum(vals,axis=0).tolist())
 
 
+def coefficients(train,test):
+    # Per-test-date sufficient statistics for comparing any shrinkage strength.
+    groups = defaultdict(dict)
+    for r in train:
+        groups[r.u.kind][r.p.line] = (r.tag,r.p.d/SEC)
+    result = defaultdict(list)
+    cache = {}
+    for r in test:
+        key = r.tag,r.u.kind
+        if key not in cache:
+            cache[key] = (np.array([v for t,v in groups[r.u.kind].values() if t!=r.tag]),
+                          np.array([s.p.d/SEC for s in train if s.tag!=r.tag and s.u.kind==r.u.kind]))
+        vals,allvals = cache[key]
+        y = (r.v.d-r.u.d)/SEC
+        d = (r.p.d-r.u.d)/SEC
+        supported = bool(len(vals))
+        mid = np.median(allvals)-r.u.d/SEC if supported else 0
+        u = vals-r.u.d/SEC if supported else np.zeros(1)
+        c = np.array([y*y,2*y*d,-d*d,2*y*(d-mid),mid**2-d**2,
+                      2*y*(d-u.mean()),(u*u).mean()-d*d])
+        for t in (.07,.5,1.):
+            loss = (y-t*d)**2
+            rivals = [y*y,(y-t*mid)**2,np.mean((y-t*u)**2)]
+            assert np.allclose((np.array(rivals)-loss)/t,c[1::2]+t*c[2::2],
+                               atol=1e-10,rtol=0)
+        for group,yes in [('all',True),('supported',supported),
+                          ('equal',supported and r.p.count==r.u.count),
+                          ('repeat',r.v.kind==r.u.kind)]:
+            if yes:
+                result[group,r.tag].append(c)
+    return {k:(len(v),np.mean(v,axis=0)) for k,v in result.items()}
+
+
+def possible(c,reduction,sub=True):
+    # Solve strict inequalities on (0,1]. Equality boundaries are not wins.
+    _,a,b,h,j,k,l = c
+    if b>=0 or a<=0:
+        return 1.,0.
+    rad = a*a+4*b*reduction*c[0]
+    if rad<=0:
+        return 1.,0.
+    lo,hi = (a-rad**.5)/(-2*b),min(1.,(a+rad**.5)/(-2*b))
+    if sub:
+        for i,slope in ((h,j),(k,l)):
+            if slope>0:
+                lo = max(lo,-i/slope)
+            elif slope<0:
+                hi = min(hi,-i/slope)
+            elif i<=0:
+                return 1.,0.
+    return lo,hi
+
+
+def intervals(c):
+    center = c.mean(axis=0)
+    others = (c.sum(axis=0)-c)/(len(c)-1)
+    out = []
+    for reduction in (0.,.01):
+        lo,hi = possible(center,reduction)
+        out.append((lo,hi))
+        for v in others:
+            x,y = possible(v,reduction)
+            lo,hi = max(lo,x),min(hi,y)
+        out.append((lo,hi))
+    return out
+
+
+def weights(bank):
+    from itertools import product
+    views = lambda tags: list(product(*[(t,OTHER[t]) if t in OTHER else (t,) for t in tags]))
+    combos = defaultdict(list)
+    omit_failure = defaultdict(Counter)
+    for i,roster in enumerate(views(DEV)):
+        train = sample(bank,roster,'start')
+        for side,sets in enumerate(([roster],views(LATE))):
+            test = sample(bank,sorted({t for z in sets for t in z}),'start')
+            coeff = coefficients(train,test)
+            for j,choice in enumerate(sets):
+                for group in ('all','supported','equal','repeat'):
+                    active = [coeff[group,t] for t in choice if (group,t) in coeff]
+                    if len(active)<2:
+                        continue
+                    active_tags = [t for t in choice if (group,t) in coeff]
+                    n = sum(row[0] for row in active)
+                    by = np.stack([row[1] for row in active])
+                    c = by.mean(axis=0)
+                    limits = intervals(by)
+                    for tag,v in zip(active_tags,by):
+                        w = (by.sum(axis=0)-v)/(len(by)-1)
+                        x,y = possible(w,0)
+                        if y<=x+1e-10:
+                            omit_failure[side,group][tag[:3]] += 1
+                        if side==1 and i==j==0 and group in ('all','supported'):
+                            print('leave',group,tag,np.round([x,y],7).tolist())
+                    for reduction,(a,b) in zip((0.,.01),limits[::2]):
+                        t = np.linspace(.0005,1,2000)
+                        best = np.minimum.reduce([t*c[1]+t*t*c[2]-reduction*c[0],
+                                                  t*c[3]+t*t*c[4],t*c[5]+t*t*c[6]])
+                        assert not np.any((best>1e-12)&((t<a-1e-10)|(t>b+1e-10)))
+                        assert not np.any((best< -1e-12)&(t>a+1e-10)&(t<b-1e-10))
+                    if i==0 and j==0:
+                        print('coefficient',side,group,n,len(active),c.round(9).tolist())
+                        print('limits',side,group,[[round(float(a),7),round(float(b),7)]
+                                                 if b-a>1e-10 else None for a,b in limits])
+                    tested = [max(u,u+v)>1e-12 for u,v in ((c[3],c[4]),(c[5],c[6]))]
+                    combos[side,group].append([n,len(active),*tested,
+                        *[b-a>1e-10 for a,b in limits],c[3],c[5]])
+    for key,vals in combos.items():
+        a = np.array(vals)
+        print('failed separately after omitting',key,omit_failure[key])
+        print('feasible',key,len(vals),'min n and dates',a[:,:2].min(axis=0).astype(int).tolist(),
+              'counts',a[:,2:8].sum(axis=0).astype(int).tolist(),
+              'derivatives',np.array([a[:,-2:].min(axis=0),a[:,-2:].max(axis=0)]).round(7).tolist())
+
+
 def main(root):
     bank = candidates(dataset(root,False))
     audit(bank,DEV,LATE)
@@ -593,6 +708,7 @@ def main(root):
     challenge(root,bank)
     timing(bank)
     donors(root,bank)
+    weights(bank)
     challenge_loss(bank,DEV,LATE)
     challenge_loss(bank,*[[OTHER.get(t,t) for t in tags] for tags in (DEV,LATE)])
 
