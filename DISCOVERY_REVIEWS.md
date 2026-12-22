@@ -1245,3 +1245,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1074](https://github.com/DenisSergeevitch/whales2human/pull/1074). No discovery changed. [T-1074](theories/current/silent-repeat.md) had insufficient matched windows to resolve repeat frequency.*
 
+*Reviewed 2026-12-22 in [#1075](https://github.com/DenisSergeevitch/whales2human/pull/1075). No discovery changed. [T-1075](theories/current/calf-practice.md) could not distinguish development from ordinary repetition in one juvenile.*
+

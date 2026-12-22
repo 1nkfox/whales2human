@@ -198,5 +198,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1071 · Repeat speed after a gap](slower-retries.md) | Across 16 matches on five dates, duration increased 0.6% without an intervening mark and 1.7% with one. Collect continuous localized exchanges with verified gaps. |
 | [T-1072 · Posture at the last click](head-hold.md) | Of 966 wearer codas, 20 holds preceded clean switches and no eligible switch followed a return toward horizontal. Seek localized exchanges spanning both postures. |
 | [T-1074 · Repeating after three seconds](silent-repeat.md) | Same-type repeats occurred in 11/14 unfilled windows versus 16/19 with a prompt start, all of type 1+1+3. Check continuous localized recordings with multiple initial types. |
+| [T-1075 · Rhythm across three renditions](calf-practice.md) | All three juvenile triples had smaller second steps in normalized L1 distance. One date and no calf triples qualified. Two alternative distances fell in only two triples. Compare identified young callers across dates against matched adult repetition. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
