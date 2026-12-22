@@ -101,3 +101,16 @@ ask whether each station lies within 1 km of its report row under the literal
 and swapped readings, an intentionally coarse transcription check. Use the
 DEPLOY fields only. The other reading of the S6 time is header samples divided
 by 197,000 and of the Canyon time header samples divided by 9,800.
+
+### 2026-12-23 after scoring · challenge the artificial control
+
+The primary result was zero for both lengths in real and jittered Canyon
+searches despite perfect recovery of tones and S6 marks. Before trying
+a more realistic control, fix this additional sensitivity analysis.
+Insert the **whole S6 extract**, low-passed by resampling to the Canyon
+rate (SciPy resample_poly defaults, exact integer rates), into channel 1
+at the same +2 s. Set the gain by the ratio of original 2–4 kHz median
+bin maxima, Canyon divided by S6, multiplied by each of 1, 1/2, 1/4 and
+1/8. Refilter and re-estimate the threshold in each mixture. Count calls
+only at the known lag. This measures sensitivity to weak copies in recorded
+noise, not the actual propagation loss. Never change the primary decision.
