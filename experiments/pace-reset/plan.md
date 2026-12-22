@@ -96,3 +96,14 @@ from 0, −.5, −.25, .25, .5 by the same training rule. Positive values
 extrapolate drift. As a post-score timing diagnostic compare last-only
 errors over reset strata inside the same REC and depth using the original
 cap. Keep strata fixed. No extra outcome thresholds or behavioral claims.
+
+## After the same-record check
+
+Last-only error rose across pause bins but the contributing days differed.
+Use fixed primary cases to compare each longer stratum with <5 seconds,
+only inside identical tag, restored REC, depth band, ID, type and count.
+Both transitions must themselves stay within that REC and band. Average
+absolute last-only error within stratum and cell, then differences equally
+by cell within date and equally across dates. Report available cells and
+days including zero, and whether deleting any date changes direction.
+Descriptive support check only.
