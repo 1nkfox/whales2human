@@ -322,5 +322,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-722 · Switch after five seconds](stale-gap.md) | The switch raised first-gap error against the latest gap by 2.50 ms on seven development dates and 2.05 ms on six previously scored dates. | Check a fixed switch on fresh, continuously covered and independently assigned returns. |
 | [T-723 · Do rejected rhythms recur beyond date and duration?](rejected-rhythm.md) | Shape retrieves 26/71 rejected neighbours vs 15/71 for span. Exact conditional tail 0.8001. | Test blind classifications on dates with both outcomes throughout the span range. |
 | [T-725 · Early travel share](depthflow.md) | Error rose 0.16% across 591 starts and 0.68% across 215 later. The flag appeared only 56 and 14 times. | Match gaps close to six seconds in continuously annotated new bouts. |
+| [T-728 · Tilt and vertical travel](depthcurve.md) | 563 and 208 starts. Error fell 0.25% then 1.31% vs history. Required 2% twice. Repeating the last value won on development. | Use independently measured travel and body angle on new paired tags. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

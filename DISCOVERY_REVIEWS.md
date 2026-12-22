@@ -902,3 +902,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#725](https://github.com/DenisSergeevitch/whales2human/pull/725). No discovery changed. [T-725](theories/failed/depthflow.md) · Adding the proposed threshold raised error in both sets. No progress change.*
 
+*Reviewed 2026-12-21 in [#728](https://github.com/DenisSergeevitch/whales2human/pull/728). No discovery changed. [T-728](theories/failed/depthcurve.md) · The gain fell short in both sets. No progress change.*
+
