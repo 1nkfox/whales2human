@@ -113,6 +113,69 @@ with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
 
+## Where click three falls
+
+[T-1704 result](../theories/failed/coda-midpoint.md) · [Plan and input stops](coda-midpoint/plan.md) · [Post hoc shift check](coda-midpoint/shift-check.md)
+
+Use Python 3.12 with `xlrd==2.0.2`. Outside the checkout, place the
+[Assayag et al. CSV](../SOURCES.md#s19a-retagged-deployment) at
+`$D/retagged.csv` and the 27 [Gubnitsky et al. workbooks](../SOURCES.md#s04-may-recordings)
+in `$D/S04` with their [original names](inputs.sha256). Both scripts
+check the inputs. No manual annotation is needed.
+
+```sh
+python3 -I experiments/coda-midpoint/score.py "$D/retagged.csv" "$D/S04" --cases
+python3 -I experiments/coda-midpoint/check.py "$D/retagged.csv" "$D/S04"
+```
+
+Expect 147, 8 and 28 screened starts. Primary absolute errors in points
+are 2.91097329 repeating P, 2.59279092 moving toward Q and 2.99359778
+moving toward A. The checker reconstructs all 183 cases separately and
+finds the minimum primary error 2.811817733 by a weighted median.
+`view` gives the extent of known marks on each recording. `case` gives date,
+tag, record, run, Q/P/A/X line numbers (header = 1), status, direction
+of A relative to P, the four shares and three errors in the order above.
+A dash means missing follow-up. Omit `--cases` for the summary.
+
+### Sam and TBB
+
+[091 result](../theories/failed/coda-midpoint.md#sam-and-tbb-on-1-april-2015) · [Plan and checks](coda-midpoint/pair-plan.md)
+
+Use Python 3.12 with `xlrd==2.0.2`, `scipy==1.16.3` and NumPy
+(tested with 2.5.5). Populate these four [pinned paths](pair-range.sha256)
+under `$D` outside the checkout. The May workbooks are unnecessary here.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) at `S01/sperm-whale-dialogues.csv`
+- The same [S19A](../SOURCES.md#s19a-retagged-deployment) CSV at `S19A/dswp-2014-2016-retagged-maor-2025.csv`
+- [S06 v2](../SOURCES.md#s06-depth-and-posture) pressure files at
+  `S06/sw15_091aprh10.mat` and `S06/sw15_091bprh10.mat`
+  ([file IDs](frame-qc/files.tsv))
+
+```sh
+python3 -I experiments/coda-midpoint/pair.py "$D"
+python3 -I experiments/pair_voice_check.py "$D"
+```
+
+The first command also recounts the original screens by consecutive
+focal triples. Expect 23 agreements, 11/12 screened targets on a/b,
+seven each with all four links and three each after the pulse and
+order checks. Strict errors P/Q/A are 1.772/1.770/1.488 on a and
+0.750/0.792/1.160 on b. The second command independently checks the
+link and pulse counts. Read the 091a–091b line, 24/24 links and
+24/19 pulse agreements out of 24 each.
+
+For the additional source check install `openpyxl==3.1.5` and provide
+[Gero's S81A workbook](../SOURCES.md#s81a-april-annotations) as below.
+
+```sh
+python3 -I experiments/coda-midpoint/pair.py "$D" "$D/S81A/Shane_Annotations.xlsx"
+```
+
+Expect 247 joins and 20 strict views with no differences. Ten differently
+coded missing pulse values occur in three other rows. Check wearer IDs
+against [Table 1](../SOURCES.md#s-t18-tag-wearers) manually. All data
+files are hash-checked. No audio files or new annotation required.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
@@ -541,6 +604,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
+[T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
+
 [T-1616 · Loudness in company](louder/README.md)
 
 [T-1512 · When silence in a tag table means silence](covered/README.md)
@@ -560,6 +625,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1607 · The last call of an exchange](last-word/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
+
+[T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -41608,6 +41675,10 @@ Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/fa
 
 ```sh
 
+## T-1706 · Shortening shared trains
+
+[Plan](train-braking-plan.md) · [Forecast](train_braking.py) · [Independent check](train_braking_check.py) · [Result and commands](../theories/failed/train-braking.md). Norway 241a/b, 18 forecasts. Prior travel beats the braking adjustment.
+
 ## Days between dates
 
 T-1663 · [Page](../theories/current/encounter-gap.md) · [shares by days](encounter-gap/curve.csv) · [pages and their dates](encounter-gap/pages.csv) · [output](encounter-gap/output.txt)
@@ -41710,4 +41781,17 @@ python3 -I -B experiments/third_contour_trade.py
 ```
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
+
+## Evidence for a split opening
+
+[T02 · Can a response to an emerging split be detected?](../theories/current/rhythm-evidence.md) · [Plan](rhythm-evidence-plan.md) · @ZabelinK with OpenAI Codex. CPython 3.13, NumPy 2.5.5 for the optional power check. Run with assertions enabled in an isolated environment. No movement or wearer responses used. Under `$D` provide [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv`, `S01/sperm-whale-dialogues.csv` (Sharma et al.) and [S19A](../SOURCES.md#s19a-retagged-deployment) `S19A/retagged.csv` (Assayag et al.). Reuse #1371 end limits. The two archives share recordings.
+
+```sh
+python3 -I -B experiments/recognition_tests.py
+python3 -I -B experiments/recognition_history.py "$D"
+python3 -I -B experiments/rhythm_evidence_power.py
+python3 -I -B experiments/rhythm_evidence.py "$D" --power --detail
+```
+
+The [historical check](rhythm-evidence-history.md) gives 4,109 donors and a Brier advantage of .001655 over the 50 ms timing control. Expect 1,471 earlier and 269 later episodes, plus 87 on the EC2 date. The earlier concentration limit fails. Without flags the last script prints exposure, divergence and classification diagnostics. Add `--power` for the [optimal power calculation](rhythm-evidence-power.md). Primary intervals in hundred-millionths are 21075502 to 21119275 and 15041956 to 15074319. Add `--detail` for concentration, sign and mark-free windows examined after the gate failed.
 
