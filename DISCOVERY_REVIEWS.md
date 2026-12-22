@@ -1043,3 +1043,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#857](https://github.com/DenisSergeevitch/whales2human/pull/857). No discovery changed. [T-857](theories/failed/recording-mix.md) tests file grouping on historical annotations. No recipient, translation or progress change.*
 
+*Reviewed 2026-12-21 in [#860](https://github.com/DenisSergeevitch/whales2human/pull/860). No discovery changed. [T-860](theories/current/companion-lists.md) measures companion list overlap in reused metadata without identifying an actual receiver.*
+

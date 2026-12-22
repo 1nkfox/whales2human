@@ -18750,3 +18750,7 @@ the cross-tag duplicate check.
 
 [T-857 method and results](../theories/failed/recording-mix.md) · With D pointing to [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers) run `python3 -I experiments/recording_mix.py "$D/DominicaCodas.csv" "$D/Results.xlsx"` then `python3 -I experiments/mix_pairs.py "$D/DominicaCodas.csv" "$D/Results.xlsx"`. Expect 6,756/9,469 matches and a date-weighted residual of 1.89 points.
 
+## Companion lists
+
+[T-860 method and results](../theories/current/companion-lists.md) · Set D to the directory of [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers). With openpyxl 3.1.5 run `python3 -I experiments/companion_lists.py "$D/DominicaCodas.csv" "$D/Results.xlsx" --details`. Expect 49 comparisons, 56.58% vs 68.48% by date and three one-label completions.
+
