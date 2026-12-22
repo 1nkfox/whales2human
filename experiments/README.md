@@ -931,6 +931,12 @@ Expect `all 114 38 82 104 -22` (triples, disagreements, copy hits, own hits,
 net) and `rotated mean hits: 61.0`. Omit `--rows` to skip the individual
 forecasts. [Plan](count-plan.md) · [Failure and checks](../theories/failed/count-copy.md)
 
+## T-1215 · Partner timing
+
+[Evidence](../theories/failed/partner-step.md) · [Plan](partner-step-plan.md) · [Dates](partner-step.csv) · [Replay](partner-step.py)
+
+Run `python3 -I experiments/partner-step.py` from the root for the date arithmetic. The evidence page gives the source replay for S82R, S01. Across 413 exchanges, adding the other role’s change and pause raised mean absolute log error from 0.1416 to 0.1463. Copying scored 0.1084.
+
 ## Inside the opening
 
 [W03 follow-up and misses](../theories/failed/inside-opening.md) ·
