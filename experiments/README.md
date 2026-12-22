@@ -30,6 +30,10 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1074 · Repeating after three seconds](silent-repeat.md)
 
+[T-1075 · Rhythm across three renditions](calf-practice.md)
+
+[T-1076 · Rhythm in adult repeats](adult-practice.md)
+
 ## Start with one file
 
 This reproduces the Dominica part of [W01](../discoveries/closing.md) and [F03](../theories/failed/one-click-left.md) from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). It needs no model, account or third-party Python package.
@@ -9451,6 +9455,28 @@ python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
 
 Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
 
+## Alike codas, alike moves
+
+[T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·
+[expected output](same-call/output.txt). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment)
+and 23 [S06](../SOURCES.md#s06-depth-and-posture) v2 movement files, saved as `$D/S19A/` and
+`$D/S06/` under the names in the [hash list](same-call/inputs.sha256). No manual steps.
+
+```sh
+D="$HOME/whales2human-inputs"
+(cd "$D" && shasum -a 256 -c -) < experiments/same-call/inputs.sha256
+P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 python -I)
+"${P[@]}" experiments/same-call/same_call.py --self-check
+"${P[@]}" experiments/same-call/same_call.py "$D" --score
+"${P[@]}" experiments/same-call/same_call.py "$D" --follow-up
+"${P[@]}" experiments/same-call/check.py "$D"
+```
+
+On a laptop the score takes about 30 s, the follow-up about 5 minutes and `--calibrate` about 9.
+Expect 2,071 codas in 76 exchanges, p = .2926 for the largest of five and the verdict `not supported`.
+[check.py](same-call/check.py) is the independent recount written from the plan alone. It needs pandas,
+takes 10 s and gives p = .2999.
+
 ## Paired stay-down
 
 [T-325 report](../theories/failed/paired-stay.md) · [plan](paired-stay-plan.md) ·
@@ -9664,6 +9690,43 @@ can disappear, can flip and distinct valid assignments. Sweep lines
 give offset in half-nanoseconds, cases and total saving in 24ths
 of a contact. Margins and band edges use seconds. No new manual
 clock readings or image annotations.
+
+## Other whales after the wearer's coda
+
+[Plan](other-shortage-plan.md) · [scorer](other_shortage.py) · [post hoc identity checks](other_shortage_posthoc.py) · [independent recount](other_shortage_check.py) · [recorded outputs](other-shortage-checks.md) · [result](../theories/current/other-shortage.md).
+
+The inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) table and [S01](../SOURCES.md#s01-dominica-dialogues)'s `DominicaCodas.csv`. The scorer imports `join_cycle.py` from open PR #548, unchanged and checked by SHA-256, and needs only the standard library. The recount does not use it and needs NumPy.
+
+```sh
+(
+set -euo pipefail
+D=/path/to/inputs   # set this
+mkdir -p "$D/S01" "$D/S19A" "$D/t548"
+R=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$R/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "$R/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+for f in join_cycle.py join-cycle.sha256; do curl -fsSL --retry 2 "$R/Takexito/whales2human/ac71332f17fc70c5a177012e5c03218cd2b164c8/experiments/$f" -o "$D/t548/$f"; done
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5
+P="$D/env/bin/python"
+"$P" -I experiments/other_shortage.py "$D" --test
+"$P" -I experiments/other_shortage.py "$D" --gate
+"$P" -I experiments/other_shortage.py "$D" --procs 6
+"$P" -I experiments/other_shortage.py "$D" --marks
+"$P" -I experiments/other_shortage_posthoc.py "$D"
+"$P" -I experiments/other_shortage_check.py "$D"
+)
+```
+
+Tested with Python 3.13.3 on macOS. The rotations use `fork`, so run it on Linux or macOS. The scored run takes about 4 minutes with 6 processes, every other command under 30 s.
+
+**Expected output.**
+- **Gate.** The three anchors pass. Primary cohort: 1,106 silences, 957 starts, 137 voices.
+- **Scored run.** O 93, E_own 140.370065, c −0.457859, HR 0.632637 (0.392394 to 1.019968), held-out gain 0.002289, p_lower 0.0020. It ends its primary part with "VERDICT: inconclusive".
+- **`--marks`.** 60 of 65 during or within 2 s after the wearer's coda, 470 of 483 otherwise.
+- **Post hoc.** HR 0.656864 without wearer-labelled cues of another interval, 0.582265 without the two voices with several interval groups, 0.493660 (0.330567 to 0.737219) without 2 March 2015.
+- **Recount.** The same numbers as the scored run, without rotations.
 
 ## Spectral outcome selection
 
@@ -22138,4 +22201,50 @@ Tested with Python 3.13.3. `--test` takes about 50 s, because it includes T-737'
   - Own starts per onset 0.048132 (cue), 0.055556 (unreliable IPI) and 0.106061 (0.05–0.10 ms band).
   - exp(β_end) 0.44683783 (0.24914438 to 0.76714869); power 0.89249570 at HR 2.0 and 0.51699212 at HR 1.5; z 2.1666, two-sided p 0.0303.
 - **`--overlaps` (Addendum J1).** 184 overlap candidates, 18 of them listener-like. With insertion: O 30, E_own 28.96, HR 1.184 (0.746–1.839), p_upper 0.246.
+
+## Listener rule on known wearers
+
+[Plan](listener-rule-plan.md) and [addendum plan](listener-rule-addendum.md) · [scorer](listener_rule.py) · [addendum](listener_rule_addendum.py) · [independent recount](listener_rule_check.py) · [post hoc](listener_rule_posthoc.py) · [recorded outputs](listener-rule-checks.md) · [result](../theories/current/listener-rule.md).
+
+The inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) table and [S01](../SOURCES.md#s01-dominica-dialogues)'s `DominicaCodas.csv`. The scorer imports three scripts from open PRs, unchanged and checked by SHA-256: T-465's `own_cycle.py`, T-737's `wearer_join.py` and T-1056's `remote_shortage.py`. The recount uses none of them. The addendum also needs the 33 [S62R](../SOURCES.md#s62r-remote-codas) worksheets and WAVs in `$D/Remote`, as in the [paired opening test](#paired-opening-test). The block below downloads everything else.
+
+```sh
+(
+set -euo pipefail
+D=/path/to/inputs   # set this
+mkdir -p "$D/S01" "$D/S19A" "$D/t465" "$D/t737" "$D/t1056"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+R=https://raw.githubusercontent.com
+for f in own_cycle.py own-cycle.sha256; do curl -fsSL --retry 2 "$R/Takexito/whales2human/82356744f9dd2a83442171f62051976493ed624e/experiments/$f" -o "$D/t465/$f"; done
+for f in wearer_join.py wearer-join.sha256; do curl -fsSL --retry 2 "$R/Takexito/whales2human/28335894da6c8dbdbe50eab38778edda45f5e80a/experiments/$f" -o "$D/t737/$f"; done
+curl -fsSL --retry 2 "$R/lemonleks/whales2human/8dc0d7c48c4c6517f0078c5dd71e05dbd3cd84b7/experiments/remote_shortage.py" -o "$D/t1056/remote_shortage.py"
+cp experiments/paired-opening.sha256 "$D/t1056/"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 xlrd==2.0.2
+P="$D/env/bin/python"
+"$P" -I experiments/listener_rule.py "$D" --test
+"$P" -I experiments/listener_rule.py "$D" --gate
+"$P" -I experiments/listener_rule.py "$D"
+"$P" -I experiments/listener_rule_check.py "$D"
+"$P" -I experiments/listener_rule_posthoc.py "$D"
+"$P" -I experiments/listener_rule_addendum.py "$D" --marks
+# needs $D/Remote
+"$P" -I experiments/listener_rule_addendum.py "$D"
+"$P" -I experiments/listener_rule_addendum.py "$D" --remote-table > "$D/remote-codas.tsv"
+"$P" -I experiments/listener_rule_check.py "$D" --addendum "$D/remote-codas.tsv"
+)
+```
+
+Tested with Python 3.13.3. The post hoc script takes about 2 minutes, every other command under 30 s.
+
+**Expected output.**
+- **Gate.** The four anchors pass, and it ends "GATE: pass". Events: B 696, C 842, D-wearer 645, D-pure 238, D-all 975.
+- **Scored run.** End cue HR: B 0.920905, C 0.860981, D-wearer 0.733026, D-all 0.658318. Onset cue HR: 1.949795, 1.805803, 1.432851 and 1.503799. Both readings are "undetermined".
+- **Recount.** The same numbers to the last digit.
+- **Post hoc.** D-other's end cue HR is 0.569745 (0.348997 to 0.930120). The remote results against D-all give z −1.132 and −1.151. With the stricter duplicate rule, D-wearer's end cue HR is 0.751869.
+- **`--marks`.** Non-wearer codas found on the partner's tag: 151 of 156 close to another coda, 379 of 388 otherwise.
+- **Addendum.** The four anchors pass, including #1056's HR 0.437 and #1068's 1.114375. T1's end cue HR is 0.620290 (0.298964 to 1.286973). Readings: "misread callers do not make it", "undetermined", "undetermined".
+- **Addendum recount.** The same numbers.
 

@@ -416,5 +416,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1067 · Vertical motion and spectral category](spectrum-phase.md) | On 804 manual series, Brier gain was .000111 versus .002 required. It reversed to −.000353 on 697 automated series. | Seek independently observed behavior across comparable depths. |
 | [T-1069 · Which end has the unusual gap?](late-surprise.md) | On 95 windows with 90 observed returns across seven dates, mean squared error rose from 1.7724 to 1.8425 s² against 1.7805 for a rotated cue. | Test departures from learned rhythms on new localized exchanges. |
 | [T-1073 · Spectrum before a longer gap](click-accent.md) | On 291 and 100 interior clicks the slopes were +1.799 and +1.056 ms/kHz. Each date had a clip whose removal reversed its sign. | Check new dates with paired calibrated receivers. |
+| [T-1079 · Alike codas are followed by alike moves](same-call.md) | Largest of five scores p = .29 against codas swapped inside the exchange, on 2,071 codas and 11 listeners. A lead in belly-down share after dropping one tag did not appear in six other listeners (p = .58). | It covers every rhythm at once. Pushes of 0.1 m/s or 6° set by the kind of coda reached p ≤ .05 in 84–98% of planted trials. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
