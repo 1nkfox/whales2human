@@ -65,6 +65,8 @@ For whale A in the evening values above +.08 are rejected. The same cue shows th
 
 ## When to ask again
 
+Whether the companion itself feeds soon after was [asked next](feed-near.md), and not shown.
+
 On another group with measured distances and buzz times, with whales closer together than here. Check first that the feeding cue in the score is the one that was validated.
 
 Data: distances from Mark Johnson in [Marques and Thomas, S344L](../../SOURCES.md#s344l-three-tag-distances), feeding marks from the SWSS team, [S174G](../../SOURCES.md#s174g-gulf-trio), clicks from [Marques and the tag teams, S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), matched by @vezmenov in [#344](https://github.com/DenisSergeevitch/whales2human/pull/344). No figure or track redistributed.
