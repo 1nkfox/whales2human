@@ -19664,3 +19664,103 @@ Expect [T-912](../theories/current/arrival-bank.md) to give 17 vs
 sample 12011 on 085a and zero of 20 shifted triples beating or
 matching each of the five audio triples on either channel.
 
+## Stereo caller label
+
+[Page](../theories/current/stereo-caller-label.md) · [plan](stereo-caller-label-plan.md) ·
+[script](stereo_caller_label.py) · [check](stereo_caller_label_check.py) ·
+[post hoc checks](stereo_caller_label_posthoc.py).
+Put [S19A](../SOURCES.md#s19a-retagged-deployment) at `aab40e2` in
+`$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and the 219 stereo
+[S07](../SOURCES.md#s07-wham-clips) clips `1204.wav` … `1422.wav` from
+[WhAM a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+in `$D/S07/` (the inventory digest of all 1,501 files is in the S07
+ledger entry). The script checks that every clip is 120 kHz stereo and
+that its length matches its joined row. Python 3.10 with NumPy 2.2.6,
+SciPy 1.15.3 and soundfile 0.14.0.
+
+```sh
+P=.venv/bin/python
+"$P" -I experiments/stereo_caller_label.py --self-test
+"$P" -I experiments/stereo_caller_label.py "$D" --feasibility
+"$P" -I experiments/stereo_caller_label.py "$D" --details
+"$P" -I experiments/stereo_caller_label_check.py "$D"
+"$P" -I experiments/stereo_caller_label.py "$D" --posthoc-track
+# post hoc, after review:
+"$P" -I experiments/stereo_caller_label_posthoc.py "$D" --same-source
+"$P" -I experiments/stereo_caller_label_posthoc.py "$D" --validation
+"$P" -I experiments/stereo_caller_label_posthoc.py "$D" --onset
+"$P" -I experiments/stereo_caller_label_posthoc.py "$D" --estimators
+```
+
+- `--self-test` scores three synthetic tags: a planted two-source join
+  (`survives`), a planted one-whale split (`explained by possible
+  same-source pairs`) and no link (`uninformative`). The plan calls the
+  last case a "shuffled-time null"; it is a synthetic tag with no link.
+  It also checks the label classes and a one-sample delay.
+- `--feasibility` reproduces the numbers the plan quotes from before it
+  was frozen:
+  - key events on all of sw061b and in the stereo block: J737 `137` / `37`,
+    J548 `113` / `18`, #465-style `83` / `6`;
+  - `1,272` of `1,310` clicks accepted;
+  - within-coda MAD median `0.26` µs and split halves 95th percentile
+    `0.59` µs;
+  - 54 overlapping trains with median |Δ| `13.22` µs, `53/54` above,
+    AUC `0.986`.
+- The default run takes about 40 s and prints the frozen result:
+  - J737: key pairs `31` two / `3` same / `2` unresolved / `1` unmeasured,
+    table `37` vs `15.25`, two-source `31` vs `11.83`, ρ `1.136`,
+    leave-one-REC-out ρ `1.039`–`1.333`, **`VERDICT J737: survives`**;
+  - J548: 18 key pairs, **`evidence gap`**;
+  - the reported controls (cut-offs 3 and 6 µs, unresolved as two,
+    delay shuffle R_s median `2.440`; `2.406` in the first scored run,
+    before the REC iteration order was made deterministic);
+  - with `--details`, every key pair by S19A line.
+- The check (about 2 minutes) prints O `37`/`31` and `18`/`14`, exact E
+  `15.30`/`12.06` and `14.35`/`11.38`, and the same class counts.
+- `--posthoc-track` is post hoc and descriptive.
+- `stereo_caller_label_posthoc.py` is post hoc: it was written after two
+  reviews and changes no frozen number or verdict. It loads the scorer's
+  code; `--same-source`, `--validation` and `--onset` repeat its click
+  acceptance and assert the same accepted delays. Key lines:
+  - `--same-source` (about 15 s): #737 key pairs `overlapping 35`, not
+    overlapping `97->98` (`9.24`) and `138->139` (`11.46`); `33` of `34`
+    measured overlapping pairs carried by clicks of each row's own
+    direction; near-coincident `14`, classes `13` two and `1`
+    unmeasured; within one coda `> 4 us 0` (95th percentiles `1.73` and
+    `2.60` µs); consecutive wearer-labelled codas `0` of `3` (1–2 s) and
+    `4` of `73` (2–5 s) above 4 µs, other voices `15` of `67` (2–5 s);
+    ±10 ms screen `29 / 3 / 2 / 3` and `12 / 2 / 2 / 2`; wearer-labelled
+    delays `-16.93` to `+10.68` µs.
+  - `--validation` (about 50 s): calibration pairs that are key pairs
+    `46/54`, `|d| > 4 us 48/54`, the 6 others all key pairs; Fisher p
+    `0.547` and `0.389`; a shuffled label `'survives' in 198/199`; M1
+    delays on the 1/32-sample grid `1272/1272`; |M1 − M2| 95th
+    percentile `1.18`, max `2.93` µs, M2 per-click SD `0.23` µs; `9` codas
+    with MAD > 2 µs, without them J737 `28` vs `11.05`; coda delays on
+    ≥ 5 clicks span `41.28` µs (`3.05`–`3.18` cm).
+  - `--onset` (about 15 s): #548 joiner first clicks `3.10 ms` (`42->43`)
+    and `9.42 ms` (`140->141`) after a wearer click; the only #737 cue
+    onset nearer its partner is in the same-direction pair `186->187`.
+  - `--estimators` (about 60 s): independent measurement
+    `'accepted': 1278`; GCC-PHAT key classes `31 / 3 / 3 / 0` with seven class
+    changes; two sources under all six `key 22`, `stereo O 22 E 8.39 R
+    2.622`, ρ `1.137`; 17–24 minus 3–10 kHz above 4 µs in `19` of `108`
+    loud codas (noise 95th percentile `0.78` µs); different-size pairs
+    `> 4 us 60` of `83`; one source without labels `3` of `54` (2–5 s)
+    and `3` of `29` (5–10 s) at a dominant interval of `3.08` ms; line
+    186 `2.00` ms against 187 `3.08` ms.
+- Every data run first checks S19A and the 219 clips against
+  [stereo-caller-label.sha256](stereo-caller-label.sha256) and prints
+  `inputs verified: 220 files`.
+- Output SHA-256 prefixes:
+  - `--self-test`: `fb22373096e9a5a3`
+  - `--feasibility`: `47364612b27fbcc1`
+  - `--details`: `97a22ae5669e6495` (identical across runs; under `-I` each run gets a random hash seed)
+  - check: `13928174580b4f2a`
+  - `--posthoc-track`: `41a905761e1407d7`
+  - post hoc `--same-source`: `ace0d220486e917d`
+  - post hoc `--validation`: `908d3e9afe4c0543`
+  - post hoc `--onset`: `7569233ebb2b0440`
+  - post hoc `--estimators`: `d197edc5e71608d8`
+- No manual steps.
+
