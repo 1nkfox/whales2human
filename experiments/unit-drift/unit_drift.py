@@ -1,6 +1,7 @@
-"""Loader for the T-1645 feasibility check: five-click codas by Dominica unit and date."""
+"""Loader for the T-1645 feasibility check: five-click codas by Dominica unit and encounter."""
 import collections
 import csv
+import datetime
 import hashlib
 
 import numpy as np
@@ -12,10 +13,11 @@ EC1 = set("ADFJNRSTUV")
 EARLY, LATE = range(2005, 2011), range(2014, 2020)
 MIN_CODAS = 5
 SAME_MS = 2.0
+JOIN_DAYS = 3  # dates of one unit at most this far apart are one encounter; 0 counts every date
 
 
-def load(path, years):
-    """Five-click Dominica codas of single EC1 units: (unit, date, four gaps in ms)."""
+def load(path, years, days=JOIN_DAYS):
+    """Five-click Dominica codas of single EC1 units: (unit, first date of the encounter, four gaps in ms)."""
     if hashlib.sha256(open(path, "rb").read()).hexdigest() != SHA:
         raise SystemExit("workbook differs from S28V v1")
     sheet = openpyxl.load_workbook(path, read_only=True, data_only=True)["FULL"]
@@ -31,7 +33,18 @@ def load(path, years):
         gaps = [r[at[f"ICI{k}"]] for k in range(1, 5)]
         if unit in EC1 and all(isinstance(g, (int, float)) and g > 0 for g in gaps):
             out.append((unit, tuple(r[at[k]] for k in ("Year", "Month", "Day")), 1000 * np.array(gaps, float)))
-    return drop_copies(out)
+    return join(drop_copies(out), days)
+
+
+def join(codas, days):
+    """Name every coda by the first date of its unit's encounter. An encounter ends at a break of more than `days` days."""
+    first = {}
+    for unit in {c[0] for c in codas}:
+        dates = sorted({c[1] for c in codas if c[0] == unit})
+        for k, d in enumerate(dates):
+            near = k and (datetime.date(*map(int, d)) - datetime.date(*map(int, dates[k - 1]))).days <= days
+            first[unit, d] = first[unit, dates[k - 1]] if near else d
+    return [(u, first[u, d], g) for u, d, g in codas]
 
 
 def drop_copies(codas):

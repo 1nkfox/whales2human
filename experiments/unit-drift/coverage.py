@@ -55,13 +55,14 @@ def premise(days, runs=9999):
 
 def main():
     cents = ud.centroids(sys.argv[2])
-    early, late = (ud.load(sys.argv[1], y) for y in (ud.EARLY, ud.LATE))
+    early, late = (ud.load(sys.argv[1], y, 0) for y in (ud.EARLY, ud.LATE))
     for kind in ("1+1+3", "5R1"):
         old, new = (ud.day_means(c, kind, cents) for c in (early, late))
         both = {**old, **new}
         per = collections.Counter((u, d[0]) for u, d in both)
         ones, twos = (collections.Counter(u for (u, _), n in per.items() if n >= k) for k in (1, 2))
         print(f"\n{kind}: dates per unit-year {ud.counts(both)}")
+        print(f"{len(old)} early and {len(new)} late unit-dates")
         print("units with two or more usable years:", sorted(u for u in ones if ones[u] > 1),
               "| with two or more dates in each:", sorted(u for u in twos if twos[u] > 1))
         for apart in (False, True):
@@ -70,6 +71,9 @@ def main():
             print("dates apart only:" if apart else "all dates:", len(p), "pairs with two common years", p)
             print("   year t and t+1 both usable:", {k: v for k, v in step.items() if v})
         print("units differ within a year, 2005-2010: p", premise(old))
+        old, new = (ud.day_means(ud.join(c, ud.JOIN_DAYS), kind, cents) for c in (early, late))
+        print(f"dates of a unit up to {ud.JOIN_DAYS} days apart joined: {len(old)} early and {len(new)} late encounters, "
+              f"units differ within a year p {premise(old)}; late {ud.counts(new)}")
 
 
 if __name__ == "__main__":

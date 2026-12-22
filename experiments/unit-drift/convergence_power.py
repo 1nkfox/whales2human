@@ -1,7 +1,8 @@
 """Could the open tables show that units which associate grow more alike in timing?
 
-    python -s -E convergence_power.py rsos211737_si_002.xlsx DominicaCodas.csv association.csv
-Simulated codas only. Sizes come from 2005-2010. Later years supply only their unit-date layout.
+    python -s -E convergence_power.py rsos211737_si_002.xlsx DominicaCodas.csv association.csv [JOIN_DAYS]
+Simulated codas only. Sizes come from 2005-2010. Later years supply only their layout of units and encounters.
+Dates of one unit up to JOIN_DAYS apart (3 unless given) are one encounter. With 0 every date counts, as first published.
 Score: association of a pair in 2005-2012 times the change of its distance from 2005-2010 to 2014-2019,
 summed over pairs. Gaps are scaled by their day-to-day spread, and the squared distance that noise alone adds is
 taken off. Chance: units renamed. "Closed" is the share of its gap that the closest pair loses: at 1 the two
@@ -37,7 +38,7 @@ def matrix(units, assoc):
 
 
 def found(rng, layouts, units, a, day, unit, mult, closed):
-    """Share of runs with p <= .05. layouts: the early and the late (unit, date) lists."""
+    """Share of runs with p <= .05. layouts: the early and the late (unit, encounter) lists."""
     names = sorted({u for layout in layouts for u, _ in layout})
     here = [names.index(u) for u in units]
     whole = np.zeros((len(names), len(names)))
@@ -69,7 +70,9 @@ def found(rng, layouts, units, a, day, unit, mult, closed):
 
 def main():
     assoc, cents = association(sys.argv[3]), ud.centroids(sys.argv[2])
-    codas = [ud.load(sys.argv[1], y) for y in (ud.EARLY, ud.LATE)]
+    join = [int(d) for d in sys.argv[4:]]
+    word = "dates" if join == [0] else "encounters"
+    codas = [ud.load(sys.argv[1], y, *join) for y in (ud.EARLY, ud.LATE)]
     for kind in ("1+1+3", "5R1"):
         days = [pw.linked(ud.day_means(c, kind, cents)) for c in codas]
         day, unit = pw.spread(days[0])
@@ -79,7 +82,7 @@ def main():
         print(f"{kind}: units {''.join(units)}, mean index 2005-2012 above zero {near}")
         for mult in (1, 2, 3):
             got = [found(np.random.default_rng(1), days, units, a, day, unit, mult, c) for c in (0, .5, 1)]
-            print(f"  dates as they are, differences x{mult}: found {got[0]:.2f} if none closed, "
+            print(f"  {word} as they are, differences x{mult}: found {got[0]:.2f} if none closed, "
                   f"{got[1]:.2f} if half, {got[2]:.2f} if all", flush=True)
         even = [np.eye(4) * np.trace(c) / 4 for c in (day, unit)]
         for n in (len(units), 8, 12, 16):
@@ -89,7 +92,7 @@ def main():
             for k in (5, 10, 20, 40):
                 plan = [[(u, (y, d)) for u in us for d in range(k)] for y in (0, 1)]
                 got = [found(np.random.default_rng(1), plan, us, m, day, unit, 1, c) for c in (0, .5, 1)]
-                print(f"  {label}, {k} dates each in both periods: found {got[0]:.2f} if none closed, "
+                print(f"  {label}, {k} {word} each in both periods: found {got[0]:.2f} if none closed, "
                       f"{got[1]:.2f} if half, {got[2]:.2f} if all", flush=True)
                 if n > len(units):
                     got = [found(np.random.default_rng(1), plan, us, m, *even, 1, c) for c in (0, .5, 1)]

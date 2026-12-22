@@ -1,7 +1,8 @@
 """How large must unit differences be for 2014-2019 to show that they persisted?
 
-    python -s -E power.py rsos211737_si_002.xlsx DominicaCodas.csv
-Sizes come from 2005-2010. Later years supply only their unit-date layout.
+    python -s -E power.py rsos211737_si_002.xlsx DominicaCodas.csv [JOIN_DAYS]
+Sizes come from 2005-2010. Later years supply only their layout of units and encounters.
+Dates of one unit up to JOIN_DAYS apart (3 unless given) are one encounter. With 0 every date counts, as first published.
 Gaps are divided by their day-to-day spread, the best of the settings tried.
 """
 import itertools
@@ -71,7 +72,8 @@ def power(rng, early, late, day, unit, mult, kept):
 def main():
     rng = np.random.default_rng(1)
     cents = ud.centroids(sys.argv[2])
-    codas = [ud.load(sys.argv[1], y) for y in (ud.EARLY, ud.LATE)]
+    join = [int(d) for d in sys.argv[3:]]
+    codas = [ud.load(sys.argv[1], y, *join) for y in (ud.EARLY, ud.LATE)]
     for kind in ("1+1+3", "5R1"):
         early, late = (linked(ud.day_means(c, kind, cents)) for c in codas)
         day, unit = spread(early)
