@@ -46,3 +46,26 @@ windows to map to the original indices two apart under the original
 one-to-one 2 ms matching. Score exact six-mark hits against all 449
 positives. Report unaligned proposals, recoverable cases, distinct pairs
 and number of groups with hits. No retuning.
+
+## Direct partition ranking after the overlap and automatic results
+
+Post hoc. The two-end representation excludes 138/449 positives. Generate
+all ten triples containing mark one and their complements. For each
+candidate use the same local log amplitudes and pairwise shape similarity
+as #1472. Pool within and across the two proposed rows separately. Use
+mean and maximum absolute log level difference, mean and minimum shape
+similarity in each pool. Timing consists of mean and maximum absolute
+log ratio of the two consecutive intervals within each proposed row,
+plus the mean and maximum log of those four intervals in seconds.
+Fit binary logistic regression using the #1472 S04 training domain with
+the same two-window eligibility criterion. Each candidate gets one vote.
+Only exact matches to two triples are positive. Standardize on training,
+unit L2 penalty on slopes, free intercept. Choose highest logit, earliest
+combination on ties. Compare timing, level, timing plus level and all.
+No tuning. Rank files together for 132 proposals, separately take the
+same counts as TLS within each group. Compare exact hits to 123 and
+distinct pairs to 65, gains and losses against the original hit set,
+newly accessible hits, single-row splits and deletion of each group
+holding the group budgets fixed. These budgets are diagnostic. Do not
+recommend unless both budgets improve hits and pairs, and the group
+budget hit gain survives all group omissions. Reused data only.
