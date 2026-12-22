@@ -84,3 +84,14 @@ two pinned files, Python 3.11, numpy 2.2.6, pandas 2.3.3 and rdata 1.1.0.
 Emit screens, tag and row locators, forecasts and signed errors for each
 scored case. Independently reconstruct inclusion and key scores. Preserve
 all results and stop after this transfer and its checks.
+
+## Post-score diagnostic, separate from the frozen decision
+
+After the primary run at 632f0d2ce, F lost overall (2.531094 vs 2.530568
+for C and 2.420346 for H), yet beat C on the marked subset of every group.
+Check for a general overprediction by C before interpreting that subset.
+Keep the 2019 fit fixed. Force X to one or zero for everyone. Compare
+the gain over C on real marks with its exact average on displaced marks
+under the original direction-hour shifts. Export the hour for this check
+and verify all original columns stay identical. No new model selection
+or revision of the verdict.

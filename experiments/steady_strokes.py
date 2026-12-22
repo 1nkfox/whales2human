@@ -197,7 +197,9 @@ def main():
     summarize("spaced", spaced)
     compare(df, spaced)
     if args.details:
-        cols = "group a ar b br x lag steady pre y H C F err_H err_C err_F gain".split()
+        # Export the original rotation block for the post-score bias check.
+        df["hour"] = (df.t // 3600).astype(int)
+        cols = "group a ar b br x lag steady pre y H C F err_H err_C err_F gain hour".split()
         print(df[cols].to_csv(index=False, float_format="%.12g", lineterminator="\n"), end="")
 
 
