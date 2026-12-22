@@ -11,7 +11,7 @@
 - **Silence.** A coda that is not listed may still be there. Many are missed.
 - **Many whales at once.** There a third of the best rows are wrong, and most codas are missed.
 
-**Which rows to take.** `likely` of 0.5 or more. **On every date but the five development dates also leave out rows with the flag `endfire`.** That second rule was found after judging and has not been tested on new rows. It leaves 820 rows: 715 of the five dates and 105 of the others.
+**Which rows to take.** `likely` of 0.5 or more. **In the 45 encounters with a detection number in their name (`2017-09-04-98`) also leave out rows with the flag `endfire`.** That second rule was found after judging and has not been tested on new rows. Together they leave 820 rows: 715 of the five development encounters and 105 of the others.
 
 ## Files
 
