@@ -1802,3 +1802,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
 *Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
+
+*Reviewed 2026-12-22 by @aklto, PR to be opened. No discovery changed. The [S62R seven-click ceiling check](theories/current/seven-ceiling.md) is inconclusive under its plan: same-IPI clicks followed 28/92 sevens and 31/83 sixes and were as common before the first click. It is a coverage check of one annotation on reused recordings, so no progress check moves.*
