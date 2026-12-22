@@ -62,3 +62,8 @@ failure will therefore not show that neighbours are useless.** I will report the
 ## What a success would not show
 
 A neighbour that reaches a patch or a current first would also help the forecast. No result here shows that a whale listens to another.
+
+## Changes before scoring
+
+- **2026-12-22, 11:40 UTC.** `scan.py` built the trains with the 16 kHz tolerances, not with the wider ones chosen above. Noticed in the printed calibration of the first
+  recorder (AMAR508), before any score. Fixed, trains built again. No course, depth or pair had been looked at.

@@ -163,6 +163,8 @@ def main():
         cal = lander.fit_up(tables, lander.fit_array(tables))
         for _ in range(2):
             cal = lander.refine_up(tables, cal, lander.DEPTH[site])
+        if len(meta["files"][0]) > 2:
+            cal.update(lander.LOW_TRACK)
         print({k: (np.round(v, 3).tolist() if isinstance(v, (np.ndarray, float)) else v) for k, v in cal.items()})
         with Pool(a.jobs) as pool:
             r = dict(pool.imap_unordered(track, [(q, cal, lander.DEPTH[site]) for q in paths], chunksize=4))
