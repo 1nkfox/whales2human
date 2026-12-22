@@ -18,6 +18,8 @@ Moving the decision to the [first click](../failed/first-click-clock.md) allowed
 
 A [related forecast on development dates](../failed/quarter-step.md) moved the next opening toward another voice after its second click. That raised error by 5.90 ms. It leaves the earlier joint switch question open.
 
+The [turn and call forecast](../failed/section-support.md) lost on four of five later dates. A [methods note](../../experiments/section-support.md) checks whether an association can be tested within sections.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
