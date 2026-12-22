@@ -874,3 +874,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#710](https://github.com/DenisSergeevitch/whales2human/pull/710). No discovery changed. [T-710](theories/failed/timing-collisions.md) tests hypothetical timing errors against existing labels. It measures no actual recording error.*
 
+*Reviewed 2026-12-21 in [#711](https://github.com/DenisSergeevitch/whales2human/pull/711). No discovery changed. [T-711](theories/current/role-renaming.md) compares releases of the same marks. Four different next marks reflect membership in the files.*
+
