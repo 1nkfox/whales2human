@@ -302,6 +302,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
+[T-1404 · Endings and events](ending-change/README.md)
+
 [T-1406 · One-sided listening](which-ear/README.md)
 
 [T-1409 · Calls at the weekend](weekend/README.md)
@@ -38696,6 +38698,23 @@ right slope of 1/3. Keep the original inputs outside the repository.
 [Replay](gap-size/README.md) · [Result](../theories/failed/gap-size.md). Error 42.53 vs 40.46 ms over seven dates.
 
 [Two additional checks](../theories/failed/gap-size-checks.md) · [Complete replay](gap-size/README.md#complete-replay-including-both-follow-ups).
+
+## Last minute
+
+[Result](../theories/failed/last-minute.md) · [Plan](last-minute/plan.md) · [Expected output](last-minute/output.txt).
+Needs the 11 `prh10.mat` files named in [inputs.sha256](last-minute/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `$D/retag.csv`. Both are checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/last-minute
+"$P" -I $E/last_minute.py "$D/S06" "$D/retag.csv" --plan
+"$P" -I $E/review.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/last_minute.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/after.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+```
+
+About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usual last step`. `after.py` was written after the score, `review.py` after @abarsegov's comment.
 
 ## Closing word
 

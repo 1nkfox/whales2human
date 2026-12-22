@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
+
 *Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 
 *Reviewed 2026-12-22 in [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406). No discovery changed and the progress bar is unchanged. [One-sided listening](theories/failed/which-ear.md) was not found: after calls of others the scores for roll and turn stayed within chance. Only large movements are excluded.*
@@ -2541,5 +2543,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#825](https://github.com/DenisSergeevitch/whales2human/pull/825). No discovery changed. [T-825 Hidden returns](theories/failed/hidden-return.md) found inadequate sensitivity at full sample rate.*
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
+
+
+*Reviewed 2026-12-22 in [#1405](https://github.com/DenisSergeevitch/whales2human/pull/1405). No discovery changed. [Last minute before leaving together](theories/failed/last-minute.md) finds no listed coda in the last 60 s before any of 10 joint departures from the surface (1.5 by luck, p .19). Codas follow within two minutes in 9 of 10, against 0 of 15 when the whales leave apart, or 3 of 15 counted from each whale's own departure. Exploratory, on reused dates. #1384 reported both results first (6e93ffd), which we read only after our score. Added here are random minutes, the two-minute window and each whale's own departure. No progress check moves.*
 
 *Reviewed 2026-12-22, PR pending. No discovery changed. [Closing word](theories/failed/closing-word.md) asks whether one kind of coda from another whale is followed by the listener's silence. None was (28 silences after 460 heard codas, p = .80). No progress check moves.*
