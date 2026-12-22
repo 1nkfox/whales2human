@@ -40,7 +40,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. The inventory also includes the retagged table and 2016 tag for [pitch motion](#pitch-motion). The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. The [movement input check](#movement-input-check) covers both names of the retagged table and the 2016 tag for [recipient turns](#recipient-turns) and [pitch motion](#pitch-motion). The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -945,8 +945,8 @@ and [follow-up checks](turn-checks.md). Get the S01 dialogue CSV as in
 place the W02 `prh10.mat` files under `$D/S06`. The replay needs all except
 `sw15_078bprh10.mat`. If using Download All, unzip outside the checkout
 and place the eleven files directly in that folder. There is no need
-to open the audio. The script checks [SHA-256](inputs.sha256) on each
-input. There are no manual event selections.
+to open the audio. The script checks each input against the [launch](inputs.sha256) and
+[movement](motion-transfer.sha256) inventories. There are no manual event selections.
 
 Run from the repository root with Python 3.12 (tested on 3.12.13).
 
@@ -5640,6 +5640,54 @@ in each and their difference. Expect 7/14, 1/3 and 4/13 with
 differences .17435897, 0 and .04210526. Drop lines count estimable
 and total deletions then give extrema. Clock lines show tag, number
 of estimable shifts, extrema and nearest negative settings in ms.
+
+## Movement input check
+
+[Recipient turns](#recipient-turns) and [Pitch motion](#pitch-motion) both
+use the 103a sensor on 12 April 2016. They store the same retagged table
+under two names. The [three paths](motion-transfer.sha256) keep their
+original SHA-256 hashes when the shared list changes. Where both lists
+name a file, the hashes must agree.
+
+We tested the original two proposed deletions in [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
+against `9fd51e07`. The turn follow-up stopped at `retag.csv` and
+the pitch transfer at `S06/sw16_103aprh10.mat`. The later [revision
+`c549e468`](https://github.com/DenisSergeevitch/whales2human/pull/418/commits/c549e468184b74ba2d2b64e739136f2c2fe925a4)
+removes seven shared rows, leaving 44. It uses the same three hashes
+and both reader files as #438 at `d0fb4b43`. The four other rows
+are already covered by [the vowel study](vowel_move.py).
+
+The check below builds two temporary lists that differ by exactly
+the three movement rows, even when the checkout already omits them.
+Use a fresh **D** with the two tables, both local names of the retagged
+table and the sensor files for both studies. Set **P** to a Python
+interpreter with NumPy and SciPy. Run from the repository root.
+
+```sh
+(
+  set -eu
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  cp experiments/recipient_turn.py experiments/three_click_pitch.py "$tmp/"
+  cp experiments/motion-transfer.sha256 "$tmp/"
+  awk 'NR==FNR {pin[$2]=$1; next}
+       $2 in pin {if (pin[$2]!=$1) exit 1; next}
+       {print}' "$tmp/motion-transfer.sha256" experiments/inputs.sha256 > "$tmp/reduced.sha256"
+  cat "$tmp/reduced.sha256" "$tmp/motion-transfer.sha256" > "$tmp/shared.sha256"
+  for pass in shared reduced; do
+    cp "$tmp/$pass.sha256" "$tmp/inputs.sha256"
+    "$P" -I "$tmp/recipient_turn.py" "$D" --followup --details > "$tmp/$pass.turn"
+    "$P" -I "$tmp/three_click_pitch.py" "$D" --transfer --events > "$tmp/$pass.pitch"
+  done
+  cmp "$tmp/shared.turn" "$tmp/reduced.turn"
+  cmp "$tmp/shared.pitch" "$tmp/reduced.pitch"
+)
+```
+
+Both comparisons should be silent. The 21 turn forecasts give mean
+absolute errors of 5.426264° and 6.059135°. The 26 pitch forecasts give
+mean squared errors of 0.13595929 and 0.13950681. Both use the same
+2016 deployment. This check adds no independent encounter.
 
 ## Pitch motion
 

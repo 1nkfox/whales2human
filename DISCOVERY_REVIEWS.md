@@ -455,3 +455,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#437](https://github.com/DenisSergeevitch/whales2human/pull/437). No discovery changed. [The masking check](experiments/masked-overlap.md) constrains offline reconstruction on one birth recording day and leaves the original negative transfer result unchanged.*
 
+*Reviewed 2026-12-21 in [#438](https://github.com/DenisSergeevitch/whales2human/pull/438). No discovery changed. The [movement replay check](experiments/README.md#movement-input-check) preserves all 21 turn and 26 pitch forecasts on the same 2016 deployment when the shared input list changes.*
+
