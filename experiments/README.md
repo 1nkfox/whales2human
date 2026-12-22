@@ -1835,6 +1835,64 @@ the main cases. Times in seconds, source rows count headers. No manual
 matching. A separate decimal-time enumeration with augmented least squares
 checked all 1,557 row selections and predictions including diagnostics.
 
+## Overlap and count repetition
+
+Use the S01 file from [Start with one file](#start-with-one-file). From the
+repository root, use a fresh output directory outside the checkout.
+
+```sh
+python3 -I experiments/overlap_repeat.py "$D/S01/sperm-whale-dialogues.csv" --pairs "$D/pairs.csv"
+```
+
+Omit `--pairs` for console output only. The optional private CSV identifies
+every match and miss by original row number. Use a new file each time.
+Python 3.11+ standard library only. Expect 172 comparisons with 151 vs 146
+repeats, +8.025785 percentage points averaged over six dates, and a
+whole-date upper tail of 20/64. See the [plan](overlap-repeat-plan.md),
+[follow-up checks](overlap-repeat-audit.md) and
+[report](../theories/current/overlap-repeat.md).
+
+### Checking the matching rule
+
+The [audit](../theories/current/repeat-bounds.md) uses the same S01 input
+and the [S19A retagged file](../SOURCES.md#s19a-retagged-deployment) saved
+as `$D/retagged.csv`. Use the original bytes. Only sw103a is scored in S19A.
+The [local plan](repeat-bounds-plan.md) precedes this follow-up.
+Use a fresh virtual environment. Tested with Python 3.12.16.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0
+python3 -IB experiments/test_repeat_bounds.py
+python3 -IB experiments/repeat_bounds.py "$D/S01/sperm-whale-dialogues.csv" "$D/retagged.csv" --out "$D/audit225"
+```
+
+Expect seven tests, 106 disjoint pairs, equal-date limits of +4.30 and
++12.95 points, a whole-date tail floor of 0.0625 and eight tied transfer
+pairs. Use an unused output path. Keep outputs private. `summary.json`
+contains the aggregate and per-date checks. `witnesses.json` lists four
+source rows per selected pair. `transfer_pairs.csv` lists the original-rule
+matches on the transfer date. A solver failure leaves the audit unresolved.
+
+### Suspected tag release
+
+The [post-review sensitivity check](../theories/current/overlap-repeat.md#suspected-tag-release)
+uses the S01 input and packages above. It preserves both published
+analyses. Use a fresh private output path.
+
+```sh
+python3 -IB experiments/test_release_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -IB experiments/release_check.py "$D/S01/sperm-whale-dialogues.csv" > "$D/release225.json"
+```
+
+Expect four tests. The JSON reports the original scores and two cutoffs
+(`flag` and `early`, 30 seconds before the flag). Each contains a fixed
+recorder check and a full reselection. Counts list comparisons, repeats
+after overlap, repeats in controls and distinct controls. One original
+pair is affected. Holding the recorders fixed gives 171 pairs and −0.31
+percentage points by date. Reselecting gives 176 and +8.03. See the
+[matching bounds](../theories/current/repeat-bounds.md#after-the-release-check).
+The flags are hypotheses about attachment, not verified emitter labels.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
@@ -4770,6 +4828,7 @@ depth separations. No manual steps.
 ## W03 voice check
 ## Reply direction
 ## Pace following
+## Reverse pace
 
 [Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b` and `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256). Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
 
@@ -4932,6 +4991,39 @@ central and neighboring tie exclusions, supported pairs, distinct
 controls, observed changes, matched mean count and difference in
 fractions. Expect 96 versus 105.95522 on 264 later pairs and 609
 versus 731.13930 on 1,400 earlier pairs with either side allowed.
+
+[T-219](../theories/failed/reverse-pace.md) asks whether another voice's next coda-to-coda period follows the tag wearer's latest period. It uses only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at `$D/S01/sperm-whale-dialogues.csv`. The script checks SHA-256 against [inputs.sha256](inputs.sha256) and uses only the Python standard library. It involves no manual decisions. The [plan](reverse-pace-plan.md) fixes the tags, duplicate rule, eligibility, features and criteria. From the repository root:
+
+```sh
+python3 -I experiments/reverse_pace.py "$D"            # about 15 s with 1,000 shuffles
+python3 -I experiments/reverse_pace.py "$D" --details  # adds per-REC gains on 2015-03-02 and every event row
+python3 -I experiments/reverse_pace.py "$D" --as-scored  # earlier version, without the previous-coda end check
+```
+
+Tested with Python 3.12. Expected output:
+
+- **Duplicate flags** (role 1 against role 1 on another tag of the same date): 37 each on 119a/119b and 8 each on 090a/090b. Matches against any role on the other tag: 53 on each of 119a and 119b, 23 on 090a and 22 on 090b, and 5 on each of 078a and 078c.
+- **Reconciliation:** 3,840 rows = 2,453 development-tag + 577 sibling-tag (flagging only) + 810 unused. The 2,453 = 860 role 1 + 1,593 recipient codas. The 1,593 = 562 retained + 133 first + 43 previous period out of range + 113 no next + 1 early + 36 over 30 s + 693 no cue + 9 cue out of range + 2 duplicate-blocked + 1 `prev_open`. Retained by date: 23, 13, 355, 53, 104 and 14 (none on 2014-04-29).
+- **Leave one date out:** gain +0.000245, positive on 2/6 dates, positive coefficient in 5/6. Shuffle q95 +0.008362, with 886/1,000 at least as good. Without 2015-03-02: −0.002426, 2/5. `Verdict: FAIL`.
+- **Placebo** on 496 events: real −0.000619 (2/6) and future +0.002874 (5/6). **Third voice** on 176 events: wearer −0.006618 (1/3) and other −0.020758 (0/3).
+- **Power** with 25% injected: +0.017739 (5/6). **Any-role duplicate blocking:** 541 events, +0.000213 (2/6).
+- **Forward direction:** 491 retained, gain −0.000388, 4/7.
+- **Median T/P by date:** listed for faster vs slower-or-equal wearer pace.
+
+`--details` also prints the per-recording gains for 2 March 2015 (8 of 13 negative) and each event's S01 row (header = 1), date, recipient role, P, Q and T.
+
+**End check (post hoc, after review).** The plan requires every feature coda to end by τ, with end = start + sum of gaps. The first scored version did not check this for the recipient's previous coda. It now excludes such a case as `prev_open`, after `dup_block`, in both scripts. Only one case is affected: row 3516 on sw119b001_1020, whose previous coda, row 3514, ends at 1041.468 s after τ = 1040.254 s. Row 3514's `Duration` (1.154 s) disagrees with its gap sum (8.104 s, ICI5 = 6.95 s). It is the only S01 row with a difference over 10 ms. `--as-scored` reproduces the earlier version: 563 retained, gain +0.001966 on 3/7 dates, q95 +0.010499 with 809/1,000, −0.003675 without 2015-03-02, placebo +0.005226 vs +0.000921 on 497, power +0.026253 (6/7), any-role 541 events +0.000213. Forward direction, third voice and median T/P are identical in both versions.
+
+The plan did not cover one-click recipient codas. The primary floors their zero duration at 1 ms. A sensitivity run excludes the one such coda (row 1908) instead. The separate recount, written from the plan without reading the scorer, uses the same exclusion:
+
+```sh
+python3 -I experiments/reverse_pace.py "$D" --drop-one-click
+python3 -I experiments/reverse_pace_check.py "$D/S01/sperm-whale-dialogues.csv"   # about 3 s, 200 shuffles
+```
+
+Both print 561 retained (prev_open 1, one_click 1; 103 on 2015-03-26) and a gain of −0.000161 on 2/6 dates. Without 2015-03-02 the gain is −0.003146. The placebo gives +0.002951 against −0.001353 for the real cue on 495 events. Power gives +0.017998, and the any-role sensitivity −0.000445 on 540 events. The scorer reports 915/1,000 shuffles at least as good (q95 +0.008324) and the checker 93% of 200 (seed 12345, q95 +0.008202). The checker also prints the `prev_open` row pair.
+
+Earlier version: append `--as-scored` to both commands. Both then print 562 retained and +0.001657 on 3/7 dates, −0.005613 without 2015-03-02, placebo +0.005315 vs +0.000351 on 496, power +0.026561. The scorer reports 854/1,000 and the checker 87% of 200.
 
 ## S01/S06 audit and NTP rangefinder
 
