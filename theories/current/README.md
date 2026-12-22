@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | --- | --- |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
+| [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
@@ -295,5 +296,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | [T-445 · Vowel switch after another voice](vowel-switch.md) | Inconclusive: no held-out gain on 498 wearer codas; no detectable effect, cue OR 1.16 (95% CI 0.52–2.64), only OR ≈ 2.5 detectable (switches only 6%; earlier version said "power 20%"). Bring at least 100 wearer vowel switches from five or more wearers and add depth change. |
 | [T-737 · Wearer joining, May 2018](may-wearer-join.md) | On the 2018 tags (new dates and recordings; wearer identity not checked), the wearer started a coda within 1 s after a non-wearer first click at HR 2.10, at equal own elapsed time (O 53 vs E_own 28.1, E_rot 32.1; rotation p 0.002). Unlike 2014–2016, there was no excess within 0.2 s. With a third-party audio cue screen (callers measured unlike the wearer) it was 6 vs 5.04, HR 1.08 (0.46–2.17). Needs callers with known positions to measure the latency. |
+| [T02 · Matched wearer-join source credits](matched-join-witness.md) | No complete comparison in 491 sets. Seek independently localized paired recordings with verified actual and matched control coverage. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
