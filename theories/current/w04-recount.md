@@ -51,6 +51,8 @@ A verdict needs at least **5 of the 7 hits** located. The request is for local a
 
 All of this was fixed before any audio was heard. See the [plan](../../experiments/w04-blind-recount-plan.md), commit `b48a188`.
 
+**Inputs.** The 19 matched cases, their peers and the 7 hits come from `experiments/w04-transfer-cases.csv`, commit `421478dcbdbd654063467a243d5aa24dbabfb4f0` on [#28](https://github.com/DenisSergeevitch/whales2human/pull/28), SHA-256 `71aa89c761d3f69995dafb7bbffcacdb37212b0186289ee23790bb9ee556ac60`. The codas and their intervals come from the [S28V](../../SOURCES.md#s28v-caribbean-repertoires) workbook, and the audio checked is listed in the table above ([commands](../../experiments/README.md#w04-blind-recount)).
+
 1. Locate each coda by its annotated interval pattern (2 ms tolerance, 3 ms for 1981–1990 tapes), or by the supplied click times. Cut a 6.00 s window starting 1.50 s before the first click. Give every clip a random ID, mix the 19 targets with decoys (5 unmatched sharp cases, 41 peers, ordinary long and short codas from the same recordings) and seal the key.
 2. Two counting agents who know only a neutral protocol count the clicks of the anchored coda using rhythm, amplitude, spectrum and inter-pulse interval (Gero et al. 2016 caller rule). They flag echoes and other callers, then file each clip as CLEAN, SPLIT, ECHO, AMBIGUOUS or NO CODA. A clip they disagree on is AMBIGUOUS.
 3. Unblind. Each hit is CONFIRMED, NOT CONFIRMED, AMBIGUOUS or NOT LOCATED. Count O_c (confirmed among the 19) and O_a (plus ambiguous). Judge both with #28's frozen rule against E = 0.333 and against E′ from the blind-counted peers.

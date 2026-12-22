@@ -17,7 +17,10 @@ tape and click count is the false-location rate. A target is used only if that
 rate is below 5 % for its tape and click count.
 
   --vachon  S28V rsos211737_si_002.xlsx (sheet FULL), read as zipped XML
-  --cases   #28 experiments/w04-transfer-cases.csv (branch mediterranean-transfer)
+  --cases   #28 experiments/w04-transfer-cases.csv at commit
+            421478dcbdbd654063467a243d5aa24dbabfb4f0
+            (PR #28), SHA-256
+            71aa89c761d3f69995dafb7bbffcacdb37212b0186289ee23790bb9ee556ac60
   --cuts    directory with the 44 channel cuts listed in SEGMENTS as 16-bit WAV,
             decoded from the wmmsdb FLAC files (S63W) with `flac -d`
   --clips   optional output directory for blind clips; needs --key

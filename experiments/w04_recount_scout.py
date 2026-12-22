@@ -13,7 +13,10 @@ max(median + 6 MAD, 0.15 x max), at least 15 ms apart.
   --vachon    S28V rsos211737_si_002.xlsx (sheet FULL), read as zipped XML
   --dominica  S01 DominicaCodas.csv (positive control: codas known to be DSWP)
   --hf        directory with the 1,501 orrp/DSWP wav files (revision a2e5d6dd)
-  --cases     #28 experiments/w04-transfer-cases.csv (branch mediterranean-transfer)
+  --cases     #28 experiments/w04-transfer-cases.csv at commit
+              421478dcbdbd654063467a243d5aa24dbabfb4f0
+              (PR #28), SHA-256
+              71aa89c761d3f69995dafb7bbffcacdb37212b0186289ee23790bb9ee556ac60
 
 Needs numpy and scipy. Run with python3 -I. Takes about 4 minutes.
 """
