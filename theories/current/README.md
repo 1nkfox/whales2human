@@ -141,5 +141,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-764 · Do individually coded marks represent the anonymous repertoire?](anonymous-rhythm.md) | Compare independent assignment logs in original recording order. |
 | [T-765 · Do overlap constraints explain local roles?](idle-roles.md) | Check disjoint exchanges with source labels blind to both timing and pulse intervals. |
 | [T-767 · Does a unit repertoire persist between dates or concentrate inside excerpts?](unit-memory.md) | Test new units with independent membership and equal recording windows. |
+| [T-768 · Can the relative pulse cue travel between tags?](pulse-portability.md) | Only three cells can change their hit total. Seek independent pulse picks and mixed decisions. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

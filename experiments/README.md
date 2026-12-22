@@ -17329,3 +17329,32 @@ and absolute errors in ms (unit, midpoint, pooled). H3 gives date,
 unit, excerpts, marks, hits, pairs and expected rate. The second pass
 retains only the first observation per plain four-digit ID.
 
+## Pulse portability
+
+[T-768](../theories/current/pulse-portability.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/pulse_portability.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 139, 116 and 116 comparisons for H1–H3, then H4 cells
+-- 81, ++ 45, -0 8, +0 6, -+ 5 and +- 2. The first sign uses
+the origin recorder. Details identify paired lines, prior rows,
+absolute losses in plan order, H4 reference and pulse summaries in ms.
+
+The [post-review check](pulse-portability-cells.md) prints H4 support
+by year and day of year. False denotes the original orientation, True
+the reverse check. Expect 4 mixed cells with 37 decisions and 27 one-sign
+cells with 102 decisions. In 3 cells covering 26 decisions, both shifts
+and arbitrary permutations can change total hits. The bases field counts
+cells with multiple references. H4 cell lines give row pairs, sign counts,
+number of references, hits for shifts from zero onward and whether any
+permutation can change the count. Earlier outputs are unchanged.
+
