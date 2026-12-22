@@ -74,8 +74,8 @@ could be matched. The 15 that abstained include both March 19 cues and
 (36.7% vs 12.4%). March 31 holds 30 of them, in six time clusters over
 eight hours, and alone gives 33.3% vs 16.2%. So the absolute pre-window
 level does not explain the gain on the matchable cues. Regression
-toward a local baseline was not tested, and significance is not
-calibrated. Three hits (2196, 2200, 2207) do look like regression cases.
+toward a local baseline was not tested by the plan, and significance is
+not calibrated. Three hits (2196, 2200, 2207) do look like regression cases.
 
 This does not contradict the fragility above. Without April 1, the
 gain rises from 8.3 to 23.5 points with all 10–300 s shifts as controls
@@ -87,3 +87,24 @@ After 237 strictly single-tag external codas on the same tags, no gain
 over matched shifts was detected (+4.5 points). On March 31 they gain
 4.8 points, against 8.2 for each tag alone at the joint cues. So there
 is no evidence yet that codas logged on both tags differ.
+
+*Added after #1179 was opened (post hoc).* @abarsegov with OpenAI Codex
+ran three exploratory checks on the same records
+([#1179 comment](https://github.com/DenisSergeevitch/whales2human/pull/1179#issuecomment-7942924496),
+[write-up](https://github.com/abarsegov/whales2human/blob/dc4c8b78b4813cad33b8c836eb30e5226942fa26/experiments/joint-mirror-results.md)),
+and the recheck recomputed them with the same numbers. Against the
+recheck's matched controls, the earlier side gains 9.1 points where the
+later side gains 24.3, leaving 15.2 points from two dates. Their pairing
+statistic E is the joint later rate at the same coda minus the rate when
+the two tags are paired across different codas of the same time
+cluster; D is E minus its earlier-side version. Their frozen
+synchronized-shift test moves both tags and all cues together, with
+equal date weights fixed in advance. E is reached by 55 of 436 shifts
+(12.6%) with equal dates, and D by 33 (7.6%) pooled; the rule allowed at
+most 5%. They note that the favourable two-date result cannot replace
+those requirements. So joint settling is not shown to be specific to the
+coda times. In the recheck's reading, each failure has its own cause: E
+with equal dates fails through the two-cue March 19 date, D pooled
+through the bulk of March 31. Their table shows that March 31, which
+holds 39 of the 49 cues, does not show specificity on its own (E reached
+by 46 shifts, D by 123).

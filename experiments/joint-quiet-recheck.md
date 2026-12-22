@@ -18,9 +18,9 @@ compared each cue with shifts of both tags (10–300 s) whose pre-window
 level matched each tag's level within a factor of 1.25. The cue rate was
 higher than the control rate on all three dates that kept cues. This is
 narrower than "regression to the mean": regression toward a local
-baseline was not tested (check (j) below), and the 15 cues that could
-not be matched include three of the four highest second-tag pre levels
-on 2015-03-31 and 4 of the 17 hits.
+baseline was not tested by the plan (check (j) below), and the 15 cues
+that could not be matched include three of the four highest second-tag
+pre levels on 2015-03-31 and 4 of the 17 hits.
 
 Without the single 2015-04-01 cue, the gain is **24.3 points** (36.7% vs
 12.4%). 30 of the 36 scored cues come from one date, 2015-03-31. They
@@ -28,6 +28,19 @@ span 5,152–33,734 s of tag time in six time clusters (five for all 40
 cues of that date; check (i)). Taken alone, that date gives 33.3% vs
 16.2%. The significance is therefore not calibrated, and the planned
 "survives" means only that the gain clears the planned margins.
+
+**Added after the PR was opened.** @abarsegov's checks on these
+records, recomputed here (section "Third-party check" below), find part
+of the gain before the coda as well: against the same matched controls
+the earlier side gains 9.1 points where the later side gains 24.3,
+leaving 15.2 points from two dates. Their same-event pairing does not
+pass their frozen shift test. Its statistic E is the joint later rate at
+the same coda minus the rate when the two tags are paired across
+different codas of the same time cluster; D is E minus the same
+difference on the earlier side. With dates weighted equally, as their
+plan fixed, E is reached by 55 of 436 synchronized shifts (12.6%), and
+pooled D by 33 (7.6%); their rule allowed at most 5%. Joint settling is
+therefore not shown to be specific to the logged coda times.
 
 **Why this differs from #1112's own fragility numbers** (added post hoc
 after the second review). The #1112 page reports a gain below 10 points
@@ -248,11 +261,115 @@ selector; windows are scored with the helpers of `joint_quiet_posthoc.py`.
 - (j) Regression toward a local baseline: also requiring each tag's
   [−6,−4) s block to match the cue's leaves 3 cues (×1.25) or 9 cues
   (×1.5; gain 34.5 points), too few to inform. So only the absolute pre
-  level was tested.
+  level was tested. *Added after the PR was opened:* @abarsegov's
+  reflected check holds C fixed instead and compares both sides against
+  the same matched controls: +24.26 later, +9.08 earlier, +15.18
+  difference (section "Third-party check" below).
 - (k) Test 2 pool: of 694 external codas on the eight tags, 219 are
   merged matched rows (each matches another tag by construction). Of
   the 475 Test 2 candidates, 7 match a coda on another tag of the same
   day; of the 245 taken, 5.
+
+## Third-party check by @abarsegov, recomputed here (post hoc)
+
+After this PR was opened, @abarsegov with OpenAI Codex posted three
+exploratory checks on the same records, each planned after seeing the
+previous result
+([comment](https://github.com/DenisSergeevitch/whales2human/pull/1179#issuecomment-7942924496),
+[write-up](https://github.com/abarsegov/whales2human/blob/dc4c8b78b4813cad33b8c836eb30e5226942fa26/experiments/joint-mirror-results.md)).
+[`joint_quiet_thirdparty.py`](joint_quiet_thirdparty.py) recomputes them
+from their write-up and plans; their code was not read or run. It is
+not a fully separate computation. It reuses the merged #1112 selector
+and this recheck's trace loader, window validity and 2 s block sums
+(`jq.Trace.valid`, `jq.Trace.block`). Their replay also runs on
+`recount_quiet.py` and `joint_quiet_recheck.py`, sharing at least the
+selector and the trace loader. So the agreement checks mainly what is
+built on those parts: sides, pairing, clusters, shifts and weighting.
+
+The script prints 137 MATCH lines; one line can hold several values.
+131 cover the script's four items (their three checks). One more line
+there reads CLOSE: the shift mean of E is 2.07 against their 2.06 (exact
+2.06503; cause unknown). The other 6 MATCH lines cover their extra
+no-annotation control. Its counts and means match only with windows
+anchored at the rounded-up onset sample, a variant chosen after the
+first run. Anchored at the exact onset, two cluster counts differ by one
+(294/326 against 293/327) and E reads 1.34 against 1.35. The script's
+plan sits in its docstring and is committed together with the code and
+output, so the commit history does not show that the plan came first. Full
+output: [joint-quiet-thirdparty-output.txt](joint-quiet-thirdparty-output.txt).
+
+Their results, as recomputed:
+
+- **Fixed reference.** Holding C = [−2,0) s fixed, both tags fall below
+  0.8 × C at R = [2,4) s more often than at L = [−6,−4) s: 12 cues
+  later only, 4 earlier only, 5 both and 30 neither. Without April 1,
+  with equal dates, 23.33% vs 10.83% (+12.50 points). This rests on the
+  0.8 threshold. Without it (both R < L minus both L < R) the contrast
+  is only +2.50 points, as they note, and three of the nine ±1-sample
+  offsets fall below 10 points (all stay positive).
+- **Against this recheck's matched controls.** The later side is exactly
+  Test 1 (R < 0.8 × C on both tags): +24.26 points without April 1. The
+  same matched controls give +9.08 points on the earlier side, so
+  later minus earlier is +15.18 points, from two dates. This is a
+  partial answer to check (j): about a third of the Test 1 gain also
+  appears before the coda.
+- **Same-event pairing.** Within time clusters (49 cues), both tags pass
+  after the same event in 22.76% of cues against 12.97% for pairings of
+  different events (E = +9.78 points, equal dates). The same difference
+  on the earlier side is −13.61, mostly from March 19's −50, so
+  D = +9.78 − (−13.61) = +23.39. The sign requirements of their
+  pairing plan passed, as they report.
+- **Synchronized shifts.** Moving both tags and every cue together by
+  10–300 s (436 valid shifts), E is reached or exceeded by 55 shifts
+  (12.6%) with equal dates and D by 33 (7.6%) with pooled cues. Their
+  frozen rule fixed equal date weights in advance and required at most
+  5% for both E and D, also without March 19 and pooled. So it fails, as
+  they report. They add that the favourable two-date result cannot
+  replace those requirements.
+
+Their write-up also shows:
+
+- Without March 19, E is reached by 1 of 436 shifts and D by 20 (4.6%).
+  Pooled, E is reached by 14 (3.2%) and D by 33 (7.6%).
+- On March 31 alone (39 of the 49 cues), E is reached by 46 shifts
+  (10.6%) and D by 123 (28%; observed D there +2.32).
+- On the ten-second grid, E is reached by 7 of 45 shifts and D by 1.
+  These 45 do not overlap for a given cue; windows of different cues can
+  still overlap.
+- March 19 gives a large directional contrast without a single observed
+  joint hit.
+- Their cluster-unit control, which keeps only shifts with no annotated
+  start in any shifted [−6,+4) s window, has means of 12.91% joint,
+  E +1.35 and D −0.60, against the observed 22.76%, +9.78 and +23.39.
+  This comparison is descriptive. Our recount matches it only with the
+  rounded-up onset anchoring (see above).
+
+Added here (post hoc, not in their write-up):
+
+- March 19 has two cues but a third of the equal-date weight. Across the
+  436 shifts its own E is +50 in 54, 0 in 342 and −50 in 40; observed,
+  it is 0. In 54 of the 55 shifts that reach the observed equal-date E,
+  March 19 alone has E = +50.
+- On April 29 alone (8 cues), E is reached by 9 of 436 shifts (2.1%) and
+  D by 33 (7.6%), so D fails 5% there too.
+- The synchronized shifts are not matched on pre level. About a quarter
+  of the shifted cue windows (5696 of 21364, 26.7%) hold an annotated
+  start on either tag within [−6,+4) s. So the test asks whether
+  same-event pairing is unusual while the two records keep their
+  relative timing, not whether settling follows codas more than
+  unannotated time.
+
+Reading: each failure has its own cause. E fails with equal dates
+through March 19; without it, E is reached by 1 shift. D passes with
+equal dates (8 of 436), but its +23.39 includes March 19's +50 (16.7 of
+the 23.39 points). Without March 19, D is reached by 20 shifts (4.6%,
+just under 5%). Pooled, D fails (33, 7.6%) through the bulk of March 31,
+where D is +2.32. March 31 does not show specificity on its own. So the later-over-earlier direction holds on these records
+with the 0.8 threshold, but joint settling is not shown to be specific
+to the logged coda times. The small tail counts that do appear depend
+on the two small dates and on how dates are weighted. The planned
+Test 1 verdict is unchanged; it tested only the absolute pre-window
+level.
 
 ## Units and what this cannot exclude
 
@@ -264,7 +381,8 @@ selector; windows are scored with the helpers of `joint_quiet_posthoc.py`.
   understates uncertainty. Only three dates contribute, one with a
   single cue.
 - Matching is on the absolute pre level only. It does not match a local
-  baseline (check (j)), pitch trend, stroke phase, dive phase or the
+  baseline (check (j); the third-party reflected check above covers part
+  of this), pitch trend, stroke phase, dive phase or the
   wearer's own clicking.
 - Whether codas heard on both tags differ from codas heard on one is
   untested at this sample size (see check (c)).
@@ -274,6 +392,8 @@ selector; windows are scored with the helpers of `joint_quiet_posthoc.py`.
   them.
 - The script was committed together with the results, so the commit
   history does not show it was fixed before scoring. The plan was.
+  The same holds for `joint_quiet_thirdparty.py`, added after the PR was
+  opened, and for the plan in its docstring.
 - Abstention removed the cues with the most extreme pre levels under
   the planned factor; the post hoc 1.5 run shows the verdict does not
   depend on that.
