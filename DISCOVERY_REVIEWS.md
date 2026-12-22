@@ -6,6 +6,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685), revised after a review by @RenatBogdanov: shuffle bands are no longer called intervals, the mixing of the shuffle is checked, and the claim is limited to these seven clans. No discovery changed and the progress bar is unchanged. [Calls of one clan](theories/current/contrast.md) resemble each other more than chance in the Pacific. Exploratory, one ocean.*
 
+*Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
+
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
@@ -2745,6 +2747,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1692](https://github.com/DenisSergeevitch/whales2human/pull/1692) · No discovery changed. [T-1692 · Opposite depth cues](theories/failed/depth-disagreement.md) improved the forecast of the next vertical rate in one season and worsened it in the other. [Simultaneous shared depth](discoveries/shared-depth.md) and the progress bar stand.
 
+
+2026-12-22 · @SeiOkami · [#1693](https://github.com/DenisSergeevitch/whales2human/pull/1693) · No discovery changed. [W03 · First short gap](theories/current/w03-short-gap.md) finds enough time on the recorder clock for a possible adjustment by the later fourth mark in the three reused switches. The finding concerns timing feasibility under the marked paths and adds no verified recipient or progress check.
 *Reviewed 2026-12-22 in [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). No discovery changed. [Last minute, new pair](theories/failed/last-minute-new-pair.md) tried to test the two leads of #1405 on 133a and 133b, a pair not used there but on an already scored date, by a plan pushed before the download. The pair never left the surface together after a shared stay (0 of 4), so there is no verdict. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1690](https://github.com/DenisSergeevitch/whales2human/pull/1690). No discovery changed. The [first-click comparison](theories/failed/entry-context.md) missed its target on reused dates and leaves paired starts unchanged.*
