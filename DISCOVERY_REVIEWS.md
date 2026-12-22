@@ -862,3 +862,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#701](https://github.com/DenisSergeevitch/whales2human/pull/701). No discovery changed. A [zero departure](theories/failed/bend-minute.md) forecast beat the adjusted rule on two reused deployments.*
 
+*Reviewed 2026-12-21 in [#702](https://github.com/DenisSergeevitch/whales2human/pull/702). No discovery changed. [Locate a displaced click](theories/failed/offset-site.md) failed its own T03 test. Known synthetic displacements cannot establish the real rate of bad marks or change W01.*
+

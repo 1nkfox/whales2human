@@ -308,5 +308,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-698 · Skipped beats](ticks.md) | Fitted vs last-gap accuracy was .3657 vs .4057 on 9,239 S02 calls and .2424 vs .2430 on 157 S03 calls. | On new dates test openings independently flagged for multiple beats. |
 | [T-700 · Interchangeable stroke counts](stroke-clock.md) | Neither double deployment permits one common set of detected strokes. | Check stroke-level timing and detector settings. |
 | [T-701 · Departure from a straight depth path](bend-minute.md) | Zero beat the buzz update on both 2017 pairs. | Use synchronized samples to resolve when the path bends. |
+| [T-702 · Locate a displaced click](offset-site.md) | On Pacific dates the corrected score reached 65.53% against 62.77% for fractional asymmetry. The 2.76 point lead missed the required three. | Check naturally disputed timestamps against blinded independent marks. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
