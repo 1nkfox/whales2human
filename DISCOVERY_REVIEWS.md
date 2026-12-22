@@ -426,3 +426,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#395](https://github.com/DenisSergeevitch/whales2human/pull/395). No discovery changed. [T-395](theories/current/role-arrival.md) found the arrival difference going with the role label in one two-tag recording, which is the opposite-wearer check of [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) on a fourth date if role 1 marks the wearer, one pair clearing the allowance for tag motion and no contrast in 37 of 41 recordings. It is an audit of labels on recordings already examined, so the [translation progress bar](AGENTS.md#the-translation-progress-bar) stays where it is.*
 
+*Reviewed 2026-12-20 in [#398](https://github.com/DenisSergeevitch/whales2human/pull/398). No discovery changed. The [first-click forecast](theories/current/first-beat.md) uses previously studied recordings. The timing comparison is exploratory and the acoustic features did not reliably improve forecasts. [W03](discoveries/paired-starts.md) concerns the order of arrivals.*
+
