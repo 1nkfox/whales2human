@@ -449,5 +449,12 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1088 · Fast openings predict movement toward the buzz depth](buzz-depth-pull.md) | Error rose 16.56% on July 1 and fell 2.77% on July 5. Rate changed 0/169 direction predictions. Repeating the last move won overall. | Verify arrival and measure prey depth on new paired tags. |
 | [T-851 · Third-click minimum](tick-lock.md) | Click three varied more than click two in the Mediterranean and Pacific archives. | Preserve separate neighbor comparisons and the exact interval re-pairing control. |
 | [T-856 · Older Hellenic references](hellenic-substitute.md) | Same unit gained 1.57 points vs required three. | Record independent groups in the same survey period. |
+| [T-858 · Larger recordings give more variety](yield-diversity.md) | A two-coda draw gave +2.41 points in Dominica and −10.95 in the Mediterranean. | Measure recorder duration and participants independently. |
+| [T-859 · First five of six](six-edges.md) | Earlier fives favored the opening in Dominica but neither Mediterranean area. | Check independent boundaries with matched reference banks. |
+| [T-862 · Proximity as a sampling rule](nearby-units.md) | Nearest 39.79%, latest 36.58%, uniform 40.33% across 35 dates. Nearest missed the three-point rule. | Check independent identities with matched effort at multiple sites. |
+| [T-871 · Crossed references](crossed-fives.md) | The target-area contrast reversed when reference areas changed. | Balance source area and survey years before interpreting either edge. |
+| [T-881 · Hidden opening order](skew-sign.md) | Inferred type vs direct vote 51.02% vs 54.46% in Mediterranean calls and 57.40% vs 58.43% in Pacific calls. | Retire the type step. Test direct recovery on new recordings with independently set types. |
+| [T-882 · File membership](file-vote.md) | Actual files gave 61.47% agreement vs 61.56% after regrouping and 59.92% pooled. | Retire the file effect. Seek independent labels and balanced files on new dates. |
+| [T-893 · Sixth-click transfers](crossings.md) | Five cues for the timing of click six each failed at least one control on both Dominica and Galápagos tests trained in the Pacific. | Match openings and substitute the next interval before attributing a gain to rhythm. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
