@@ -106,3 +106,69 @@ original, half gain, plus, minus and delayed order.
 ```sh
 python3 -IB experiments/id_coloration_check.py ../inputs
 ```
+
+## Dependence on one date and label
+
+[Post-score plans](id-coloration-transfer-plan.md#after-seeing-the-daily-counts)
+0410dd7cc and 537a34249 · [Omissions and refits](id-coloration-omit.txt)
+· [Training versus reference](id-coloration-reference.txt)
+
+Feb 18 provided 27 of the 28 correct chronological veto decisions.
+All 27 were 5703. The only other clip that day was 5727 and got
+no name. Omitting Feb 18 leaves **1/104** known recoveries. Dropping
+both ends of exact training overlaps removed 103 of 202 clips and
+retained all 27 hits. Excluding shared test clips as well retained
+25/25 for 5703. Removing Jan 23 training and reference clips left
+15 hits. Removing Jan 26 left just one. All held labels remained
+in the gallery in these checks.
+
+To separate the two effects, vary the rows used to fit the verifier
+independently of those supplying its reference votes. Fit on earlier
+dates only. The altered fits that exclude Jan 26 for 5703 see no
+same-label cross-date training pair for that animal. Query times,
+the .80 threshold and all six required votes remain fixed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_coloration_omit.py ../inputs > ../omit.txt
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_coloration_reference.py ../inputs > ../reference.txt
+cmp ../omit.txt experiments/id-coloration-omit.txt
+cmp ../reference.txt experiments/id-coloration-reference.txt
+```
+
+| Feb 18 test, 28 queries | Hits | Errors | Abstentions |
+|---|---:|---:|---:|
+| Unchanged fit and references |27|0|1|
+| Exclude Jan 26 from fit only |1|0|27|
+| Exclude Jan 26 from references only |26|0|2|
+| Exclude clip 161 from fit only |2|0|26|
+| Exclude clip 161 from references only |25|0|3|
+| Exclude clip 161 from both |1|0|27|
+| Exclude the other Jan 26 clips from fit only |27|0|1|
+| Weight clips equally instead of dates in the original gallery |25|0|3|
+
+Clip 161 is the only retained 5703 training clip on Jan 26.
+The remaining 21 earlier examples of that label are all on Jan 23.
+Removing 161 from the fit eliminates **every same-label cross-date
+training pair for 5703**, even when keeping it among the 22 reference
+clips. This changes which label pairs receive training weight and
+the feature scaling. It cannot establish a unique acoustic property
+of clip 161. Removing it from the gallery alone leaves those pairs
+in training. This is a retrospective diagnostic, with the held date
+always excluded from training and enrollment.
+
+### Removing every training clip in turn
+
+[Plan](id-coloration-transfer-plan.md#influence-of-each-training-clip)
+f9e618aa4 · [All 202 refits](id-coloration-influence.txt).
+Keep the entire reference library. After dropping each of the other
+201 clips separately, **every refit retained 27 hits, zero errors and
+one abstention**. Only removal of 161 reduced recovery to two hits,
+zero errors and 26 abstentions. It was also the only exclusion that
+eliminated the final positive cross-date support for a label.
+These are dependent sensitivity checks on a selected day. They do
+not estimate a probability of success on another recording day.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_coloration_reference.py ../inputs --influence > ../influence.txt
+cmp ../influence.txt experiments/id-coloration-influence.txt
+```
