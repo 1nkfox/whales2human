@@ -142,6 +142,13 @@ review; earlier wording: "It does not start more often just before an onset it h
   does not explain the earlier-onset excess. No hazard correction follows from it.
   ([late-window bounds](https://github.com/abarsegov/whales2human/blob/17d945c287c2fafe4716bf190def67a4c7fbf18f/experiments/sw061b-visibility-results.md#the-late-comparison-has-different-limits),
   [May comparison](https://github.com/abarsegov/whales2human/blob/9270e58332482ba8dfcc4d9a22b47e6c71899226/experiments/may-risk-audio-results.md))
+- **Independence and attachment.** May 2018 gives separate dates and encounters from 2014–2016,
+  with another annotation team ([overlap table](../../SOURCES.md#which-recordings-overlap)). It
+  is the same Dominica population, so individuals and units may recur. The May plan's "other
+  whales" is not established. The wearer is whoever the source teams labelled `Focal` = 1. In
+  S19A these are high-amplitude codas on the tag; the S04 wearer marks were audio-checked in
+  #404. We did not check tag attachment over each interval separately (no release or slippage
+  screen). A start credited to the wearer after a slip would be a misassigned voice.
 - An onset's arrival on the tag is arrival at the wearer. The other whale may still have
   given earlier cues (echolocation clicks, movement) that the annotation does not contain.
 - The unit is a wearer silence interval. sw061b supplies 39% of S19A starts, and sw140b 44% of
