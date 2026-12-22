@@ -1,4 +1,4 @@
-# T-NEW · What can one whale's sounds say about another's next move? All cues at once
+# T-1667 · What can one whale's sounds say about another's next move? All cues at once
 
 **On six Dominica dates, no sound cue of a companion shifted a deep whale's next minute by as much as 10 m in 24 of 27 tests. Whether sound changes when a whale leaves the surface or turns up is still mostly untestable here: it would take 12 to 384 dates like these.**
 
@@ -8,7 +8,7 @@ The planned verdict was "something is heard" (p = .039, corrected .036). **It di
 
 This moves no progress check.
 
-2026-12-22 · planned map on reused dates, with later checks labelled · @Danikanik with Claude · [#PR](PRURL) · [plan](../../experiments/listener-map/plan.md) · [output](../../experiments/listener-map/output.txt) · parents [T-891](injected-response.md), [T-1351](hunt-together.md), [T-1577](https://github.com/DenisSergeevitch/whales2human/pull/1577)
+2026-12-22 · planned map on reused dates, with later checks labelled · @Danikanik with Claude · [#1667](https://github.com/DenisSergeevitch/whales2human/pull/1667) · [plan](../../experiments/listener-map/plan.md) · [output](../../experiments/listener-map/output.txt) · parents [T-891](injected-response.md), [T-1351](hunt-together.md), [T-1577](https://github.com/DenisSergeevitch/whales2human/pull/1577)
 
 ## Why one map
 
