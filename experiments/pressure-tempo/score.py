@@ -104,6 +104,11 @@ def main():
     big = max(size, key=size.get)
     report(f"without {big}", {d: v for d, v in s.items() if d != big})
     report("calls at 5 m or deeper", slopes(strata(table, "own", 5)))
+    for rhythm in ("1+1+3", "5R"):  # added after the result
+        rows = [r for r in own if r[2] == rhythm]
+        report(f"post hoc, {rhythm} only", slopes(rows))
+        report(f"post hoc, {rhythm} with call time", slopes(rows, True))
+    print(f"spread of ln length inside strata {(before / len(s)) ** .5:.3f}")
     print("calls", sum(size.values()), "strata", len(own))
 
 
