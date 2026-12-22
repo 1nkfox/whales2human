@@ -39,7 +39,7 @@
 | `release_s` | Optional. Documented release time on the tag clock (recovery, VHF or logger record). The script stops 30 s before it. Leave blank if unknown: the record then ends 60 s after the last sample deeper than 10 m |
 | `clock_offset_s` | Optional but important when two tags share a date: seconds to add to this tag's clock to reach a clock common to that date |
 
-Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, positive downwards. Leave a line blank for a missing sample.
+Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, positive downwards. Leave a line blank for a missing sample. Any regular rate works; W02 used 10 Hz. Below 2 Hz the rule's 0.5 s median smoothing has no effect (plan, "Which rule is frozen").
 
 `codas.csv`, one row per coda:
 
