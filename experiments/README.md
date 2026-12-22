@@ -2132,6 +2132,39 @@ error 4.63 min on 165b, 35 and 38 field-compatible decisions on
 254b/c and Brier saving −.002251. Each case lists alignment,
 recipient, native x, bout age, donor flags, target and probabilities.
 
+## Birth layers
+
+[Plan](birth-layer-plan.md) · [Results](../theories/current/birth-layers.md) ·
+[S05](../SOURCES.md#s05-birth-encounter). From the repository root
+with Python 3.14.8 and an empty external directory D.
+
+```sh
+python3 -m venv "$D/layer-env"
+P="$D/layer-env/bin/python"
+"$P" -m pip install openpyxl==3.1.5
+curl -fsSL --retry 2 'https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx' -o "$D/birth.xlsx"
+"$P" -m experiments.birth_layers "$D/birth.xlsx" --export "$D/birth.csv" > "$D/layers.txt"
+"$P" -m experiments.birth_layers "$D/birth.csv" | diff - "$D/layers.txt"
+"$P" -I experiments/closing.py --birth "$D/birth.csv"
+```
+
+The optional export requires a new file. Compare it with the Drive
+version using `cmp "$D/birth.csv" "$D/Haifa_annotations.csv"` if present.
+The CSV replay alone uses the standard library. Expect 79/84 in
+closing.py and no differences between the two layer reports. In
+layers.txt each lag tuple gives count, counts strictly below 0.3,
+0.6 and 1 s and median seconds. Segment and layer lines show hits,
+then comparisons, median ratio and ratio with that group removed.
+CSV row numbers include the header. Expect 68/77 and 49/77 identical
+successors for first free and recent reuse. Both follow-up rules give
+77/77 and 15/77 below 0.6 s. Highest active plus one including touches
+gives 5,731/5,731 labels vs 5,729 under strict overlap. No manual matching.
+
+An independent check using positional fields from the Drive CSV,
+integer opening thresholds, a fixed list of candidate layer numbers
+and a search over all later starts agreed on all short counts,
+transition counts, switch totals, median ratios and successor totals.
+
 ## First voice
 
 [Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)
