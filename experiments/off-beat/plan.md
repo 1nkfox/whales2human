@@ -118,3 +118,40 @@ annotated: a missed coda of A shifts its period and can turn an on-beat onset in
 off-beat one, which blurs the two classes together. A third whale or a shared event could
 move A and B off their beats at once. A positive result is about *when* a listener calls. It
 is not evidence of meaning, intent or a change in movement.
+
+---
+
+## Amendment 1 · after the simulated worlds, before the real score
+
+No real statistic beyond the gate had been computed. Four changes.
+
+1. **Gate.** The parent keeps **1,002** intervals. I had copied 996 from an older page
+   (T-465). The interval table here equals the parent's own code on all 1,002, line by line.
+2. **`beat`.** Every projection from any earlier start of A counts, not only the latest. If A
+   starts early, the moment it should have started still counts as its beat.
+3. **Reading 3 could not see a beat.** With the beat planted exactly as projected, the
+   reading "beat only" appeared in 5.5% of 400 runs, because the `beat` covariate absorbs it.
+   It now requires HR(heard off-beat) upper bound below 1.5 **and HR(beat) lower bound above
+   1**. That finds the planted beat in 71% of 300 runs.
+4. **Two readings claimed too much.**
+   - *Moves with A* also appears in 58% of runs when the beat is real but A's last two
+     intervals only half reveal it. It therefore does **not** exclude a common beat. Only
+     *follows the sound* does.
+   - The wearer's own loud coda may hide some onsets of A just after B starts. That lowers
+     the unheard side alone. Hiding 30% of them turns a joint shift into *follows the sound*
+     in 34% of runs. So *follows the sound* now needs the lower bound of R above
+     1 / (1 − 0.3) = 1.43. A lower bound between 1 and 1.43 reads **follows the sound,
+     masking open**.
+
+Share of 300 runs per world, planted hazard ratio 2.5, **before** change 4 split the first
+column ([full output](results/simulated.txt)). The rotation p is not simulated.
+
+| Planted world | Follows the sound | Moves with A | Beat only | Inconclusive |
+| --- | ---: | ---: | ---: | ---: |
+| No link | 1.7% | 3.3% | 3.3% | 91.7% |
+| **Sound** | **96.0%** | 3.7% | 0 | 0.3% |
+| Sound, only 0.2–1 s after | 92.3% | 6.3% | 0 | 1.3% |
+| **Beat, as projected** | 3.0% | 2.7% | **71.3%** | 23.0% |
+| Beat, half hidden | 7.0% | 58.3% | 3.0% | 31.7% |
+| Joint shift | 5.7% | 73.0% | 0.3% | 21.0% |
+| Joint shift, 30% masked | **34.3%** | 35.3% | 2.0% | 28.3% |
