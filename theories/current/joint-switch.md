@@ -1,10 +1,10 @@
-# T-PENDING · Do two voices change the kind of coda together?
+# T-1752 · Do two voices change the kind of coda together?
 
 **Not shown over all recordings, but a lead remains.** When one whale off Dominica changed its kind of coda, the other voices did not change at the same time more often than chance (correlation −.02, p .75). That was the planned test.
 
 One date, 2 March 2015, supplies three quarters of the pairs. **On the other seven dates changes did come together** (+.09, p .003), mostly when just **two** voices were calling. We saw this after the result. It is a question for new recordings and not a finding.
 
-2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · PR pending · [Plan before scoring](../../experiments/joint-switch-plan.md) · [Replay](../../experiments/README.md#joint-switch) · [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#1752](https://github.com/DenisSergeevitch/whales2human/pull/1752) · [Plan before scoring](../../experiments/joint-switch-plan.md) · [Replay](../../experiments/README.md#joint-switch) · [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## The test
 
