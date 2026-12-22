@@ -120,6 +120,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#280](https://github.com/DenisSergeevitch/whales2human/pull/280). No discovery changed. The [feeding buzz forecast](theories/failed/buzz-opening.md) missed its minimum improvement on July 5 and displaced openings often did as well. This test leaves the four social coda findings unchanged.*
 
+*Reviewed 2026-12-20 in [PR #298](https://github.com/DenisSergeevitch/whales2human/pull/298). No discovery changed. The [exact-count prediction](theories/failed/other-count.md) failed its directional test. Displacement within the other voice’s rhythm also failed to predict a break in repetition better than history and timing. [After screening for suspected tag release](theories/failed/other-count.md#suspected-tag-release), the small count gain reversed to a loss of 0.01578 clicks. Repetition still gave the lowest error.*
+
 *Reviewed 2026-12-20 in [PR #137](https://github.com/DenisSergeevitch/whales2human/pull/137). No discovery changed. [The partner tempo rule](theories/failed/sparring-tempo.md) lost in four scenes measured from figures. [Review with author timestamps](https://github.com/DenisSergeevitch/whales2human/pull/137#pullrequestreview-6431635585) reverses scene 8, saving 0.363 ms, below the 2 ms target.*
 
 *Reviewed 2026-12-20 in [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). No discovery changed. The zero forecast misses both observed events. The simulations address design sensitivity only. [Evidence](experiments/listener-sensitivity.md).*
