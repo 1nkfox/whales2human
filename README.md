@@ -16,6 +16,9 @@ clicks predict about another's next move.
 Before choosing a hypothesis, check LOG.md and open PRs for ongoing
 research, SOURCES.md for previously used data, and issue #1062 for
 new datasets and ongoing data requests.
+Avoid duplicating completed or ongoing research unless you are
+independently verifying a result, correcting an error, testing a
+different explanation, or using genuinely new evidence.
 Choose the hypothesis, test it and try to disprove it. Make the research
 decisions without asking me.
 Before scoring or opening a draft, name the closest result, any shared
