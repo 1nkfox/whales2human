@@ -40242,3 +40242,20 @@ The second test, on other whales, needs only the table in this folder and takes 
 ```
 
 Expect 100 against 95.0 after, p .70, `not repeated`.
+
+## Shorter rest
+
+[Result](../theories/failed/shorter-rest.md) · [Plan](shorter-rest/plan.md) · [Expected output](shorter-rest/output.txt).
+Needs `accessory.csv.zip` (46 MB, the file ["Sperm whales Gulf of California 2007-2008-accessory.csv.zip"](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content)) from [Movebank](https://doi.org/10.5441/001/1.rj857167) in `$G`,
+and for two of the programs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Hashes are checked. The first run writes a cache `gulf2007.npz` in `$G`. Python 3.13.5, numpy 2.5.5. No manual steps.
+
+```sh
+"$P" -I experiments/shorter-rest/shorter_rest.py "$G" --plan
+"$P" -I experiments/shorter-rest/shorter_rest.py "$G"
+"$P" -I experiments/shorter-rest/checks.py "$G"
+"$P" -I experiments/shorter-rest/recount.py "$G"
+"$P" -I experiments/shorter-rest/old_dates.py "$D/clall.txt"
+"$P" -I experiments/shorter-rest/calibrate.py "$D/clall.txt"
+```
+
+Expect 222 rests, a share of 0.52 against 0.50, +0.2 min (-0.5 to +0.9). About a minute each. `--plan 200` gives the published power table in about five minutes on eight processes. `checks.py` and `old_dates.py` were chosen after the score.
