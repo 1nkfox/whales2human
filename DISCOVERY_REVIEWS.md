@@ -242,4 +242,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76), author @siriusfreak. No discovery changed. The [partner-stroke test](theories/current/partner-fluke.md) was inconclusive, with 5 of the 15 required calls.*
 
+*Reviewed 2026-12-20 in [#77](https://github.com/DenisSergeevitch/whales2human/pull/77), author @siriusfreak. No discovery changed. A [voice check](discoveries/paired-starts.md#voice-check) finds that neither of W03's two decisive March pairs meets the echo criterion, and one stays ambiguous by voice. W03's wording is unchanged.*
+
+*Reviewed 2026-12-21 in [#122](https://github.com/DenisSergeevitch/whales2human/pull/122), author @siriusfreak. No discovery changed. The PR adds a [literature and public-data map](LITERATURE.md) of what published work and public datasets cover; no recordings were reanalysed.*
+
 *Reviewed 2026-12-20 in [#345](https://github.com/DenisSergeevitch/whales2human/pull/345), author @antonakulov. No discovery changed. The [S58B vowel depth and S82R URN audit](theories/current/ship-noise-vowel-audit.md) documents a depth transition of a/i vowels strictly within 1+1+3 across both development dates (169/446 shallow to 164/171 deep, p = 5.52e-45), already-scored later dates (0/30 to 24/26, p = 7.46e-14), and excluding sw061b (166/352 to 65/71, p = 3.70e-13; 78.4% pooled / 83.4% equal-date 12-date LODO CV accuracy), severe depth/speed confounding of S82R URN labels (82.7 vs 15.9 m; 1.077 vs 0.253 m/s), 51 BOTH_1 vs 50 distinct cross-tag URN splits, and 1-hour TagOnTime offsets on sw078a/c and sw090a/b.*
