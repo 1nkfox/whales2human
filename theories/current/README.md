@@ -445,5 +445,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-367 Stroke halving](halving.md) | Only one pair reached 20 matches. Test sharp reductions on synchronized motion records with pre-arrival trends. |
 | [T-509 · Search pace and departure](shallow-search.md) | Verify arrivals and tag attachment on new pairs. Test once per surface visit against time shallow and both movement histories. |
 | [T-610 · Turns after shared search clicks](shared-search.md) | Determine whether callers switch within a train. With one caller per bout, the five-second forecast always lost on average to keeping direction. |
+| [T01 · Named donor buzz timing](donor-timing.md) | Added timing worsened the forecast on both trios. Test source exchange on new close trios with verified arrivals and sufficient equal-activity histories. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
