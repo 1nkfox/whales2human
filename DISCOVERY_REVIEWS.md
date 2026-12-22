@@ -471,3 +471,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #452](https://github.com/DenisSergeevitch/whales2human/pull/452). No discovery changed. The [signed projection](theories/current/approach-click.md) had three active cases on the second May date and lost there. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#453](https://github.com/DenisSergeevitch/whales2human/pull/453). No discovery changed. The [turn-path forecast](theories/current/turn-path.md) failed its first test. The pitch correction and [paired sensitivity](theories/current/turn-path.md#which-paired-arrivals-were-excluded) reused the same encounters and lost on later dates as a group. [Excluding close pulse matches](theories/current/turn-path.md#could-uncertain-caller-credits-carry-the-gain) left the corrected gain dependent on one date. Listener progress stays unchanged. [One alternative clock](theories/current/turn-path.md#does-the-april-clock-matter) reduces the filtered gain to a tie. [Calibrating on earlier dates](theories/current/turn-path.md#can-ordinary-motion-predict-the-slowdown) left no gain on four reused later dates.*
+

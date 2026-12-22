@@ -8712,3 +8712,132 @@ lines that match: retained 4116 (frozen 4116), identical 4116,
 S = −194.744597680, gain 0.2293770825 and G4 gain 0.0360459271.
 `cmp` reports no difference. No manual steps.
 
+## Turn path
+
+[T-429 · #453](../theories/current/turn-path.md) · [plan](turn-path-plan.md)
+· [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S06 v2](../SOURCES.md#s06-depth-and-posture). Run from the repository
+root. Python 3.14.6 with NumPy 2.5.5 and SciPy 1.18.1 was used. D is a
+fresh external directory. To use existing files, skip the downloads.
+The full ZIP is about 3 GB. The 12 selected members also work when
+extracted individually. No manual labelling or clock fitting is needed.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+```
+
+Both programs verify the table and [MAT hashes](translator/sensors.sha256).
+The second reads the inputs independently and uses a quaternion chord
+distance. The original and corrected cases should agree **between
+programs** in each run. Output files go in the external directory.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -IB experiments/turn_path.py "$D" --cases "$D/first.tsv"
+"$P" -IB experiments/turn_path_check.py "$D" --cases "$D/check.tsv"
+cmp "$D/first.tsv" "$D/check.tsv"
+"$P" -IB experiments/turn_path.py "$D" --reverse-pitch --diagnostics --cases "$D/corrected.tsv"
+"$P" -IB experiments/turn_path_check.py "$D" --reverse-pitch --cases "$D/repeat.tsv"
+cmp "$D/corrected.tsv" "$D/repeat.tsv"
+```
+
+Expect 769 rows across 11 dates in each file. In order the fields are
+CSV line (header 1), tag, sample index, five comparison lags in seconds
+at the mark and five at the earlier control (each comma separated),
+then observed and predicted L, observed and predicted D in degrees/s,
+first at the mark and then at the control. Predictions are before the
+10% reduction. The first run prints `retire` (140/2048). The corrected
+run prints `candidate` (13/2048), a diagnostic on the same cases.
+The extra output checks both sensor conventions on all 12 files and
+rebuilds the history for the later forecasts. At +6, +12 and +18 s
+all three gains are negative. A separate check at seven offsets keeps
+767 common cases. No test here establishes hearing.
+
+### Which paired arrivals were excluded?
+
+For the [#454 follow-up](../theories/current/turn-path.md#which-paired-arrivals-were-excluded)
+keep the files above. Unzip four more S06 v2 files from the same archive
+for the timing and coverage checks on the second tag. Only one receiver
+per date contributes to the forecasts.
+
+```sh
+for t in 14_119b 15_078c 15_090b 15_091b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+"$P" -IB experiments/turn_screen.py "$D" --cases "$D/screen.tsv"
+"$P" -IB experiments/turn_screen_check.py "$D" --cases "$D/rescreen.tsv"
+cmp "$D/screen.tsv" "$D/rescreen.tsv"
+```
+
+Each of the 884 rows gives the S19A line, receiver tag and group.
+For each pitch convention (first, then corrected) the next four fields
+are the observed and predicted path rates at the mark and then at −6 s.
+The second program also checks the hashes of both original 769-row case
+tables at six decimal places. Expect 37 paired additions and 78 others.
+Gains with corrected pitch are +0.008507 on the original rows, +0.004914
+including the paired arrivals and +0.003723 on all rows.
+
+### Caller credit check
+
+Use the two corrected exports from [Turn path](#turn-path), before
+restoring any paired arrivals. The [plan](turn-credit-plan.md) uses
+the six-decimal path rates and decimal pulse intervals. Both scripts
+check the table and case hashes. The second uses decimal log differences
+and optimizes the number of retained cases instead of deletions.
+
+```sh
+"$P" -IB experiments/turn_credit.py "$D/S19A/retag.csv" "$D/corrected.tsv" --rows "$D/credit.tsv"
+"$P" -IB experiments/turn_credit_check.py "$D/S19A/retag.csv" "$D/repeat.tsv" --rows "$D/recredit.tsv"
+cmp "$D/credit.tsv" "$D/recredit.tsv"
+```
+
+Expect 769 rows with S19A line, tag, proximity, gain and gain less
+the earlier control. Excluding 258 near cases leaves +0.004003 on
+511 cases, −0.003738 without 091a. Both programs print date omissions
+and the [minimum deletions](../theories/current/turn-path.md#how-few-deletions-could-reverse-the-result)
+with example line numbers. The first also samples without replacement
+by sorted tag using Python 3.14.6 and seed 453. Of 10,000 draws, 2,117
+retained gains at most as large as the observed one.
+
+### Turn clock check
+
+After [the corrected export](#turn-path), use the same environment,
+S19A file and S06 v2 091a trace. The script verifies all three hashes.
+
+~~~sh
+"$P" -IB experiments/turn_clock.py "$D" "$D/corrected.tsv"
+~~~
+
+[Plan](turn-clock-plan.md) · [Interpretation](../theories/current/turn-path.md#does-the-april-clock-matter).
+The first two and last two rows of the main sweep compare 0 and
+11270 ms. Expect G on 511 cases to move from +0.004002520 to
+−0.000005290 and the 769-case G to remain positive. All 27 starts
+on 091a must remain available. The post hoc grid has 10 of 21 values
+at or below zero. No offset is selected.
+
+### Turn history check
+
+Use the [corrected export and the same inputs](#turn-path). See the
+[plan](turn-history-plan.md) and [results](../theories/current/turn-path.md#can-ordinary-motion-predict-the-slowdown).
+
+~~~sh
+"$P" -IB experiments/turn_history.py "$D" "$D/corrected.tsv" --details
+"$P" -IB experiments/turn_history.py "$D" "$D/corrected.tsv" --floor-history
+~~~
+
+Expect 23,659 training anchors and 95 filtered cases with equal-date
+G −0.000635930. The second command reproduces the first verifier's
+rounding sensitivity, −0.000630972. Both fail. The details include
+S19A line numbers, control lags and gains for all 124 cases.
+
