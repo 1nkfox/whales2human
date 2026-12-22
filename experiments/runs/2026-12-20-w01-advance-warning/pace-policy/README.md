@@ -31,13 +31,14 @@ Reference codas, prediction thresholds, and the target alarm budget come only fr
 
 ## Reproduce
 
-Python 3.11+ standard library. Run from the repository root with the original S01, S02 and S03 files externally supplied according to the [source ledger](../../../../SOURCES.md). No network or new packages are used by the scripts. No raw source data are distributed.
+Python 3.11+ standard library. Run from the repository root with the original S01, S02 and S03 files externally supplied according to the [source ledger](../../../../SOURCES.md). The commands extract the original, checksum-pinned `closing.py` from Git history, so use a clone containing that commit. No network or new packages are used by the scripts. No raw source data are distributed.
 
 ~~~sh
 P=experiments/runs/2026-12-20-w01-advance-warning/pace-policy
-C=experiments/closing.py
 D="$HOME/whales2human-inputs"
 OUT="$(mktemp -d)"
+C="$OUT/closing.py"
+git show 5a02444b0af999dd16aa278866be682a54020855:experiments/closing.py > "$C" || exit 1
 python3 -I -B "$P/test_synthetic.py"
 python3 -I -B "$P/pace_review.py" "$C" dominica "$D/S01/sperm-whale-dialogues.csv" > "$OUT/s01.json"
 python3 -I -B "$P/pace_review.py" "$C" pacific "$D/S02/pacific_coda_data.csv" > "$OUT/s02.json"
