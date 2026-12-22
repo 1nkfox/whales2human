@@ -36,6 +36,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
+*Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. Before screening, a shifted opening beat the actual one on 11 matched turns from an extra date. [After screening for suspected tag release](theories/failed/partner-bits.md#suspected-tag-release), the loss was 0.1085 bits per turn. Only the extra date’s matched comparison reversed in favor of the actual opening.*
+
 *Reviewed 2026-12-20 in [#61](https://github.com/DenisSergeevitch/whales2human/pull/61). No discovery changed. See [opening gaps](theories/failed/gap-change.md). The halfway forecast lost on two dates. The separate two-wearer check had no eligible triples.*
 
 *Reviewed 2026-12-20 in [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284). No discovery changed. The [second past count](theories/failed/count-order.md) did not improve the equal-date forecast. Frequent repetition within one role leaves listener behavior unresolved. [After screening for suspected tag release](theories/failed/count-order.md#suspected-tag-release), a second class still cost 0.01636 bits per target. The advantage of one past class over a common repeat rate fell to 0.00406 bits.*
