@@ -4,11 +4,11 @@ T-811 · [#811](https://github.com/DenisSergeevitch/whales2human/pull/811) · @w
 
 [Plan](https://github.com/weals-theater/whales2human/blob/4526c61fb9392ef0d802d84f663d75a3aa450461/experiments/pulsepath-plan.md) · [Replay](../../experiments/README.md#coda-811) · [Code](../../experiments/coda_811.py) · [Second calculation](../../experiments/coda_811_check.py)
 
-Repeating the B minus A level difference gave 1.22 and 0.78 dB mean absolute error against 9.93 and 9.41 dB at zero correction. Only the level comparison passed in both windows on one day.
+Repeating the B minus A level difference gave 1.22 and 0.78 dB mean absolute error against 9.93 and 9.41 dB at zero correction. H2 passed its original comparisons. Using only the last level at B beat transfer in file pair 15/19. Removing one row could reverse the gain in pair 16/21.
 
 ## Question and sources
 
-Does a relationship measured on one pulse carry to the next across two recording channels? See also [#202](https://github.com/DenisSergeevitch/whales2human/pull/202). Nine and thirteen linked rows gave 47 and 42 steps. The previous gain also beat the median on other rows, 13.54 and 10.55 dB error. Dropping a single row left transfer errors below 1.31 dB. Waveform, polarity and tilt failed their own comparisons.
+Does a relationship measured on one pulse carry to the next across two recording channels? See also [#202](https://github.com/DenisSergeevitch/whales2human/pull/202). Nine and thirteen linked rows gave 47 and 42 steps. The previous gain also beat the median on other rows, 13.54 and 10.55 dB error. Dropping a single row left transfer errors below 1.31 dB. Waveform, polarity and tilt missed their original thresholds. Fixed paths remain undecided.
 
 We reuse [S04](../../SOURCES.md#s04-may-recordings). Credit to Gubnitsky, Mevorach, Gero, Gruber and Diamant, DSWP and CETI (S04). Only derived summaries are included.
 
@@ -100,3 +100,55 @@ Both windows reuse the same day. Common paths, stable recorder gains, clipping o
 ## Next test
 
 Repeat on separate synchronized deployments with calibrated hydrophones and verified direct arrivals. Compare against a gain estimated from the full earlier part of the row.
+
+## After review
+
+22 December 2026 · [Maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/811#pullrequestreview-6453492866) · after the original scores were known
+
+### H1 is insensitive to a nearly repeating pulse
+
+For each receiver separately compare consecutive surviving 121-sample cuts by maximum absolute correlation over ±15 samples with full-energy normalization. Average over steps, then give rows equal weight. Even without combining receivers the similarities are high. In the limit of identical consecutive pulses the crossed, shifted and uncrossed products coincide for fixed paths. Missing a 0.03 advantage therefore leaves the fixed-path explanation **undecided**. The numerical H1 gate still failed.
+
+### H2 and the previous level on B
+
+Let A and B denote levels in dB. The transfer estimate of B2 is A2 + B1 − A1. Its absolute error equals the original gain error. The added comparison uses B1 alone, without A2. Positive gains mean less error for transfer.
+
+|Files|Screen|Rows|A similarity|B similarity|Transfer dB|B alone dB|Rows won|Gain after omitting one row, dB|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|15/19|Primary|9|0.9469|0.8115|1.2181|0.8519|2|−0.4143 to −0.2186|
+|16/21|Primary|13|0.9068|0.9562|0.7823|0.8717|7|−0.0031 to +0.1876|
+|15/19|Quality|7|0.9511|0.8587|1.2200|0.7753|2|−0.5221 to −0.3111|
+|16/21|Quality|11|0.8904|0.9593|0.7540|0.8473|5|−0.0173 to +0.1759|
+
+H2 cleared both original comparisons, yet a steady level on B alone is enough to beat it in 15/19. The smaller advantage on 16/21 can reverse with one row removed. This limits the result to persistence of a level difference within annotated rows. The additional value of A remains unsupported across both windows. Independent readers using normalized and 16-bit samples also checked each new row by explicit lag products and level ratios.
+
+|Files|XLS rows A/B|Steps|Similarity A|Similarity B|Transfer dB|B alone dB|
+|---|---|---:|---:|---:|---:|---:|
+|15/19|2/2|6|0.9675|0.9684|0.7035|0.7229|
+|15/19|3/3|4|0.9343|0.8498|1.7045|1.6496|
+|15/19|4/5|4|0.9465|0.6211|1.1151|0.7930|
+|15/19|5/4|4|0.9395|0.6485|1.8445|1.5405|
+|15/19|6/6|6|0.9723|0.9630|0.8374|0.8468|
+|15/19|7/7|6|0.8741|0.9627|1.9786|0.4320|
+|15/19|10/8|4|0.9279|0.8769|0.5607|0.2905|
+|15/19|13/10|6|0.9757|0.9654|1.0001|0.3474|
+|15/19|18/14|7|0.9840|0.4473|1.2181|1.0445|
+|16/21|11/7|3|0.8750|0.9418|0.3608|0.7327|
+|16/21|12/8|3|0.8351|0.9722|1.0976|0.5498|
+|16/21|13/10|3|0.9483|0.9457|1.0900|1.4762|
+|16/21|14/9|3|0.8515|0.9457|0.9254|0.1930|
+|16/21|15/12|3|0.9458|0.9730|0.4929|1.4671|
+|16/21|16/11|3|0.9422|0.9726|0.9204|1.1321|
+|16/21|17/13|3|0.9606|0.9330|0.8955|1.4572|
+|16/21|18/14|4|0.9682|0.9350|0.4093|0.7217|
+|16/21|19/15|4|0.9713|0.9718|0.5667|0.4248|
+|16/21|20/16|3|0.8615|0.9689|1.3771|0.2887|
+|16/21|21/17|4|0.9609|0.9238|0.5008|0.3244|
+|16/21|22/18|3|0.9276|0.9715|0.6611|0.4930|
+|16/21|24/20|3|0.7399|0.9751|0.8725|2.0716|
+
+### H4 taper and padding
+
+The original code multiplies the 121 demeaned samples by a symmetric 121-point Hann window. The transform pads with 479 zeros for a 600-point FFT. No additional acoustic samples enter. The periodic Hann check above keeps that same sample count and padding.
+
+[Additional calculations](../../experiments/coda_811_revise.py) use the original input versions. The original plan and scores are preserved.
