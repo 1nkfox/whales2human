@@ -9981,3 +9981,25 @@ python3 -I experiments/surface_chorus_check.py "$D"
 
 The first command may need a retry if Mendeley refuses a request. Expect **193** development anchors in **13** surface intervals, **186** with the cue and **7** without, and **0** dates with ten anchors in each arm. The primary gain is **+0.004407** (0.756111 → 0.751704, 2/5 scored dates, cue coefficient negative in 6/7 folds). The circular shift gives **207/1000** (seed 20261221). The placebo gives −0.077416 and the movement screen +0.245982 on 73 anchors. The later dates give +0.017661, and the verdict is **INCONCLUSIVE**. The main script runs in about 16 s. `--details` lists every anchor with its S19A line (the header is line 1). `--dedupe-across-classes` applies the 10 ms duplicate rule across `Focal` classes as a sensitivity check: expect 192 anchors, G +0.004969 and 203/1000, still inconclusive. The independent check reproduces every development count, date score and fold coefficient to six decimals. It runs 50 shifts and does not include the post hoc start-up fix, so its later-date mean is +0.008262. The first scored version (+0.004406, 208/1000) and the two review corrections are on the [results page](../theories/current/surface-chorus.md#checks-and-corrections).
 
+## Two-minute stroke and depth changes
+
+[T-515](../theories/failed/effort-shift.md) · [plan](effort-shift-plan.md) ·
+[forecast](effort_shift.py) · [recount](effort_shift_check.py). Run from the root
+with Python 3.14.0. Both scripts check the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+digest. No manual selection. POSIX warnings reflect numeric Unix times.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+"$P" -I experiments/effort_shift.py "$D" --details > "$D/out"
+head -19 "$D/out"
+"$P" -I experiments/effort_shift_check.py "$D" "$D/out"
+```
+
+Expect 121/826, equal-pair Brier .123160 → .123602 and 70/999 shifts
+at least as good. The checker reports 91 and 30 events and gain −.000442.
+The CSV following the summary identifies every forecast by R row name.
+
