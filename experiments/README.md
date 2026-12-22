@@ -24377,3 +24377,32 @@ Read page 379, decoded Fm0. Verify six plotted counts, using only the first thre
 
 In the fine comparison, columns are unchanged, depth, time, joint, then a fixed panel offset with fitted time. The first fit line gives seconds and metres added per model. Refit rows omit an early elapsed half-hour, remove rows omit a late one. The last two numbers are gains from time alone over unchanged and depth alone. Expect b late MAE 30.607, 19.949, 19.579, 4.103 and 6.514 m, `panel consistency pass` and `time alone on B fail`. All checks reuse one day.
 
+## Hidden marks across archives
+
+[T-1005 report](../theories/current/held-marks.md)
+· [Plan](held-marks-plan.md)
+· [Source terms](../SOURCES.md)
+
+Use Python 3.11 or later and NumPy. Supply paths to original files
+in order D = S01 DominicaCodas.csv, P = S02 pacific_coda_data.csv
+v2, M = S782M data_MedSpermWhales_AnalysedCodas.csv, G = S03
+codasp.galapagos.20260423.csv, C = S28V rsos211737_si_002.xlsx
+and R = S19A retagged CSV. The scripts check SHA-256 and require
+assertions. No local input edits or downloads by the scripts.
+
+```sh
+python3 -IB experiments/held_marks.py "$D" "$P" "$M" "$G" "$C" "$R"
+python3 -IB experiments/held_marks_check.py "$D" "$P" "$M" "$G" "$C" "$R"
+```
+
+Use --dates on the first command for each date. Expect 464,
+132 and 1,609 calls, then 405 tagged rows and 154 in the subset.
+Test lines give accuracy, gain, lower limit, omission range, central
+gain and gains at clicks 2–6. Loss lines give slope then Brier
+for history, augmented, rate and matched opening. Two extra donor
+diagnostics use total duration and all endings. Clock lines give
+two means, both lower and upper limits and omission minima.
+The independent check verifies 3,354 tagged forecasts, 540 clock
+calculations with the subset counted again and 66,180 omission
+scores including uncollapsed copies, all five slots and control.
+
