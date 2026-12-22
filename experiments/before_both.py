@@ -292,16 +292,16 @@ NAMES = ["rate", "activity", "own", "fixed", "shared"]
 COLUMNS = [[], list(range(18)), list(range(32)), list(range(33)), [*range(32), 33]]
 
 
-def fit(rows):
+def fit(rows, design_fn=features, columns=COLUMNS):
     typical = median(clock(e, j)[1] for e in rows for j in (0, 1))
-    design = features(rows, typical)
+    design = design_fn(rows, typical)
     labels = np.array([e.y for e in rows])
     counts = np.bincount(labels, minlength=9)
     assert min(counts) > 0
     base = np.log(counts[1:] / counts[0])
     goal = np.eye(9)[labels]
-    models = [np.pad(base, (0, 26))]
-    for cols in COLUMNS[1:]:
+    models = [np.pad(base, (0, design.shape[-1] - 8))]
+    for cols in columns[1:]:
         data = np.ascontiguousarray(design[:, :, cols])
         start = models[-1][cols].copy()
 
@@ -313,7 +313,7 @@ def fit(rows):
             return loss, grad
 
         bounds = [(None, None)] * len(cols)
-        if len(cols) == 33:
+        if cols[-1] in (32, 33):
             bounds[-1] = (0, None)
         fit = minimize(
             objective,
@@ -324,7 +324,7 @@ def fit(rows):
             options={"ftol": 1e-14, "gtol": 1e-7, "maxiter": 2000, "maxcor": 30},
         )
         assert fit.success, fit.message
-        beta = np.zeros(34)
+        beta = np.zeros(design.shape[-1])
         beta[cols] = fit.x
         models.append(beta)
     weights = np.stack(models)
