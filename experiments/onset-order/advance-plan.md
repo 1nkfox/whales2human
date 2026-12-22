@@ -69,3 +69,17 @@ A loss retires this update here. Sparse evidence leaves the biology
 open. For any transfer require ≥10 scores and ≥2 positives with gain
 ≥.005 on 103a. Preserve misses and independently recount.
 Replay via `python3 -I experiments/onset-order/advance.py S01.csv S19A.csv --details`.
+
+## Source check after scoring
+
+A stretch preceded both regular-to-split cases but also 23 misses.
+[#233](../../theories/failed/inside-opening.md) warns that S01 rows
+1783 and 1916 lie inside longer S19A annotations. As a separate audit
+only, locate each of the four preceding and four target rows in the
+same-date S19A 085a view. Match five consecutive arrival marks to
+within 0.1 ms each, using tag seconds across the deployment. List
+all matches and within-row offsets. Check whether each A5 really
+occupies position five there. Rerun the same decision and scoring
+gates on S19A 085a to inspect the two examples only, not to change
+the main score or add a date. No new prediction. The S04 May case
+has unresolved tracks and lacks these histories in the W03 summary.
