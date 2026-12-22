@@ -144,7 +144,11 @@ def main():
 
     # Post hoc, after the blind review: abstentions, per-year counts,
     # the wider 2007-2008 drop, leaving out 1985, and peers restricted to
-    # those that also crossed 100 ms at the trigger gap.
+    # those that also crossed 100 ms at the trigger gap. Such peers are
+    # themselves W01 forecasts at the same click in other years, so the
+    # last line compares W01 with W01 (is its hit rate similar across
+    # years?). Post hoc, after independent review: it is not a rival and
+    # gives no verdict.
     print(f"POST HOC abstain {len(fc) - len(scored)} (fewer than 5 peers)")
     byy = {}
     for f, c in scored:
@@ -179,8 +183,9 @@ def main():
             so += len(f["ici"]) - f["trig"] <= 2
             se += statistics.mean(t[3] for t in tp)
             sn += 1
-    print(f"POST HOC peers that also crossed 100 ms at the trigger gap: "
-          f"{so}/{sn} vs {se:.2f}, excess {(so - se) / sn:+.4f}")
+    print(f"POST HOC W01 against other-year W01 forecasts at the same click "
+          f"(peers that also crossed 100 ms at the trigger gap): "
+          f"{so}/{sn} vs {se:.2f}, difference {(so - se) / sn:+.4f}")
 
     # Post hoc: two-way bootstrap over all years in the pool.
     rng = random.Random(11)
