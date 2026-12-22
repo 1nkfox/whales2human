@@ -8,7 +8,7 @@
 
 [WhaleLM](https://doi.org/10.1101/2024.10.31.621071) trains a neural network to predict the next coda. It reports that eight codas of shared context beat short ones, that their order matters, and that production depends on codas "produced by conspecifics" too. Its main text shows no comparison with the other whales' codas removed, and says simple n-gram counts did "nearly as well" as the network.
 
-There is a plainer reading. Whales often repeat a coda. In a shared sequence, the caller's own last coda was the coda just before in only 40% of our cases. It was two back in another 40%, and further back in the rest. A longer shared memory helps by reaching it.
+There is a plainer reading. Whales often repeat a coda. In the full onset-ordered shared sequence (including codas that have not yet ended), the caller's own last coda was the coda just before in only 40% of our cases (39.8%), two back in another 40% (40.3%), and further back in the rest (20.0%); among completed codas available at forecast time, the shares are 53.8 / 33.6 / 12.6% in sample A and 43.4 / 40.7 / 15.8% in sample B (recounted by @YevgeniyMovsesov). A longer shared memory helps by reaching it.
 
 ## What we compared
 
@@ -54,7 +54,7 @@ So we let copies carry on into later codas (added after review, five simulations
 | One role only, 10% | +0.097 (+0.076) | 4/5 | −0.027 |
 | One role only, 20% | +0.159 (+0.116) | 5/5 | −0.005 |
 
-These copies are added on top of whatever the recordings already hold. The unheard comparison is negative in every row, so it cannot separate copying from shared state. The other three parts can detect frequent copying: about one coda in ten if every caller does it. At 5% they usually miss it.
+These copies are added on top of whatever the recordings already hold. The unheard comparison is negative in every row, so it cannot separate copying from shared state. The other three parts reliably detect frequent copying: about one coda in ten if every caller does it (5/5 seeds) or if one role does (4/5). At 5%, our 5-seed check passed 2/5 when every caller copied and 1/5 when only one role copied (in @DenisSergeevitch's 40-seed check at review, 5% copying by every caller passed 32/40 times, whereas 5% by one role passed 9/40 times — so rare single-role copying is usually missed, while 5% all-caller copying is often detected).
 
 ## Checks
 
@@ -65,7 +65,7 @@ These copies are added on top of whatever the recordings already hold. The unhea
 | Without 2 March 2015, 48% of the codas | +0.007 (−0.050 to +0.075) | −0.042 (−0.116 to +0.008) |
 | Only when the caller changed its coda, 9 dates | +0.170 (−0.012 to +0.383) | −0.059 (−0.121 to +0.000) |
 
-**The case a critic should examine** is the last row. When the caller switches, partner codas look most useful, though the interval still includes zero. One date, sw103a, supplies the largest gain (+0.555).
+**The case a critic should examine** is the last row. When the caller switches, partner codas look most useful, though the interval still includes zero. One date, sw103a, supplies the largest gain (+0.876 on its 38 changed codas; +0.555 across all 70 codas on that date). Also note that `sw078a` and `sw085a` share one wearer (FORK, IDN 5151, noted by @YevgeniyMovsesov), so the 14 dates represent at most 13 distinct wearers while the date bootstrap treats dates as independent.
 
 Requiring a later partner coda selects targets using the future. Without that requirement (added after review) there are 2,399 targets and the gain is +0.042 bits (−0.017 to +0.132), on 10 of 14 dates. It still misses the size and interval parts, but passes the share of dates.
 
