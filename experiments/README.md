@@ -5057,3 +5057,25 @@ python3 -I experiments/reverse_pace_check.py "$D/S01/sperm-whale-dialogues.csv" 
 Both print 561 retained (prev_open 1, one_click 1; 103 on 2015-03-26) and a gain of −0.000161 on 2/6 dates. Without 2015-03-02 the gain is −0.003146. The placebo gives +0.002951 against −0.001353 for the real cue on 495 events. Power gives +0.017998, and the any-role sensitivity −0.000445 on 540 events. The scorer reports 915/1,000 shuffles at least as good (q95 +0.008324) and the checker 93% of 200 (seed 12345, q95 +0.008202). The checker also prints the `prev_open` row pair.
 
 Earlier version: append `--as-scored` to both commands. Both then print 562 retained and +0.001657 on 3/7 dates, −0.005613 without 2015-03-02, placebo +0.005315 vs +0.000351 on 496, power +0.026561. The scorer reports 854/1,000 and the checker 87% of 200.
+
+## One click inside a completed gap
+
+[T02 results](../theories/failed/within-gap-phase.md) · [Plan](within-gap-phase-plan.md).
+Use [S01](#start-with-one-file) and all 27 [S04 worksheets](#other-recordings) in their original formats. Store these outside the clone under D, with S01/sperm-whale-dialogues.csv and S04/*.xls. Add only the pinned [S19A CSV](../SOURCES.md#s19a-retagged-deployment) below. The calculators verify the original files. From the project root run the following with Python 3.11 or newer.
+
+```sh
+mkdir -p "$D/S19A" "$D/phase-out"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -m venv "$D/phase-env"
+P="$D/phase-env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+O="$D/phase-out"
+"$P" -I experiments/within_gap_phase.py "$D" --cases > "$O/cases.tsv" 2> "$O/summary.txt"
+"$P" -I experiments/phase_recount.py "$D" > "$O/check.tsv" 2> "$O/check.txt"
+"$P" -I experiments/phase_tests.py "$O/cases.tsv" "$O/check.tsv"
+"$P" -I experiments/within_gap_phase.py "$D" --exclusions > "$O/skips.tsv"
+```
+
+Expect 360 matching decisions with 185 scores. Development MAE at equal date weights is 31.178 ms using the previous two gaps, 31.067 after the adjustment and 30.928 by repeating the last gap. The extra constant subtraction comparison is post hoc. The test script also constructs boundary and clock-error examples without data.
+
+Each headerless TSV row gives excerpt, B row and click, A row and click (all one-based with header row 1), P, G, offset from the start of G to the click of A, next interval (times in ns), phase sign, synthetic sign, alternate sign, clean flag, rotated sign and first-use flag. NA denotes an unavailable value. The exclusions file lists failed positions and series without a match. Ten excluded worksheets are named separately in the summary.
