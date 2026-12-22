@@ -43,6 +43,14 @@ Seen so far: columns, type counts and the rounding of gaps. Other pages used the
 
 Shuffle the order of gaps inside every call, after dividing by position mean and spread. This keeps the tempo and removes any order. Then move single clicks by a random 0, 1, 2, 3, 5 or 8 ms (standard deviation) and run the Pacific test 200 times each. At 0 it must pass in 2 to 8% of sets.
 
+## Amended before the real score
+
+The planted test ran first. With no order at all it passed in 25% of sets, because gaps vary more at some positions than at others and neighbors have similar spreads. No true order had been looked at.
+
+- **D is now a difference of correlations**, not covariances, so the spread at each position no longer enters.
+- The scatter of single clicks is `sqrt(-D * s1 * s2)` in ms, with `s1` and `s2` the spreads of neighboring gaps.
+- P3 uses gaps in units of the spread at their position.
+
 ## Checks
 
-A second program computes D from the variance of sums and differences of gaps and uses a t test on dates. Signs and verdicts must match. We also repeat P1 without the place with the most dates and with covariances replaced by rank correlations, which a few bad marks cannot drive.
+A second program computes the correlations from the variance of sums and differences of gaps and uses a t test on dates. Signs and verdicts must match. We also repeat P1 without the place with the most dates and with covariances replaced by rank correlations, which a few bad marks cannot drive.
