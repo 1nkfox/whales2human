@@ -23,3 +23,14 @@ with at least three competing dates and at least 30 outsiders.
 Require higher precision than local alone overall and after each
 date omission. Do not recalibrate. This tests transfer of a review
 rule under detector disagreement, without verified species or IDs.
+
+## Reciprocal diagnostic
+
+After inspecting hourly flag counts (705 only in 24 of 30 pairs)
+and partial 384 detection totals, before attribution scores, also
+swap the instruments without changing aligned blocks, thresholds
+or the fitted model. Anchor on the 705 time axis minus the corrected
+offset. Keep every seed and all outside queries. This extrapolates
+384 features and receiver calibration to a new direction and reuses
+the same sounds. Never pool directions. Report separately even if
+the primary comparison has no support.
