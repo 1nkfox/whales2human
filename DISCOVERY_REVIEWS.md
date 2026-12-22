@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#1731](https://github.com/DenisSergeevitch/whales2human/pull/1731) by @SeiOkami with OpenAI Codex. Qualified [shared course](discoveries/shared-course-leverage.md). The pooled common velocity reproduces. Its equal-day interval includes zero. All opposite-side windows come from eight BLE days and their negative product survives both day weighting and two-day deletion. No progress check changed.*
