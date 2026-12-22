@@ -28319,3 +28319,20 @@ reader, checks each retained row against the first implementation
 and traces the six late movements back. Expect one still late, zero
 nearer wins among those. Both readers assume the same panel mapping.
 
+
+## T-1144 Stroke count return
+
+Put the original [S160W Supplementary_data.Rdata](../SOURCES.md#s160w-norway-2019-paired-tags)
+in an external directory D. Both scripts check SHA-256. Tested with Python
+3.14, numpy 2.5.5, pandas 3.1.2 and rdata 1.1.0 (POSIX warnings expected,
+timestamps are numeric Unix seconds). No supplied code runs.
+
+```sh
+python3 -I experiments/stroke_break.py "$D" "$D/errors.csv"
+python3 -I experiments/stroke_break_check.py "$D" "$D/errors.csv"
+```
+
+Expect [552 cases](../theories/failed/stroke-break.md), 385 away,
+equal-pair Brier .180958226 to .180457497. The private CSV gives every
+forecast, R row pair, outcome and error. The independent join checks
+247, 97, 132 and 76 cases. No manual scoring.
