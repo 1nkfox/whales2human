@@ -33023,6 +33023,67 @@ errors are 0.06686600 and 0.06704894 at one second, 0.05250202 and
 149 false positives. The separate calculation checks all transfer
 probabilities within 1e−6 and all three nonconstant alarm sets exactly.
 
+## Movement before an exchange
+
+[T02 report](../theories/current/pair-motion.md) · [Plan](pair-motion-plan.md)
+· [Additional checks](pair-motion-checks.md) · [Scorer](pair_motion.py)
+· [Separate reconstruction](pair_motion_check.py)
+
+From the repository root, use the [#1341 inputs](#one-second-coda-warning)
+outside the clone under `D`, including the S01 CSV and S81A workbook.
+The [dive manifest](dive-depth.sha256) identifies all 23 S06 v2 MAT files
+and the S19A CSV. Both readers verify the primary inputs and S01
+before scoring. The main one verifies S81A with `--other`. Use a fresh
+output path. Tested on Python 3.13.7.
+
+~~~sh
+python3.13 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+"$PY" -I experiments/pair_motion.py "$D" --other --audit "$D/events.jsonl"
+"$PY" -I experiments/pair_motion_check.py "$D" "$D/events.jsonl"
+~~~
+
+Omit `--other` to skip S81A and alternative label results. Keep S01
+for the sw061b lookup. No manual matching. The audit file stays local.
+
+- Use the [same roles, release buffers and clocks](own_start.py) as
+  #1341, including [091a](../theories/current/coda-clock.md) and
+  [S01 133a](../theories/failed/recipient-pace.md#may-12-clock-check).
+  Never transfer a local role across deployments. Reject as anchors
+  invalid series, missing roles and disputed focal credits. For a focal
+  credit, an equal-length focal series on any other same-day tag
+  with every gap within 2 ms suffices for a dispute. The clock
+  references themselves use timing alone. They can come later.
+- Match at least three ordered gaps within 2 ms each, one match
+  both ways across that deployment pair. Compare the onset difference
+  with the median of the other unique matches in the same REC pair.
+  Require two others and a residual within 100 ms. Drop any row
+  linked on multiple pairs. Screen every marked series in the
+  same REC for recent activity, ties and the next onset. An earlier
+  mark on each tag is required. Match each switch on both clocks.
+- Time zero for a tag is its own first marked click of the opening.
+  File sample zero is at file time zero. Read the acceleration
+  vectors at 10 Hz (12.5 on 133b and 134a). Use steps wholly
+  inside each left-closed, right-open window. Compare RMS lengths
+  in [−1.2, −0.2) vs [−2.2, −1.2) s and separately 3 s earlier.
+  The scorer compares mean squares, the checker computes RMS.
+  Count nonzero equal signs. Average fractions by date. Within
+  each tag pair and first credit, sum the fraction of all possible
+  second-tag signs matching each first-tag sign for the permutation
+  expectation. Enumerate both signs on each date difference for
+  the one-sided reference.
+- Expect 366 candidates, 308 unique, 297 locally aligned, 84
+  one-credit and 68 nonfocal openings after all screens. The first
+  group contains seven switches. Expect near vs earlier agreement
+  on 4 vs 6 switches, 47 vs 59 one-credit and 41 vs 36 nonfocal
+  openings. Differences print in original order followed by shifts
+  of the alphabetically first tag −100/+100 ms, second −100/+100 ms
+  and both −300 ms. The second program uses the [alternate reader](own_start_verify.py),
+  verifies 1,824 pairs of signs and adds the shorter and magnetic
+  checks. The shorter comparison uses [−0.7, −0.2) vs [−1.2, −0.7)
+  and the corresponding halves one second earlier.
+
 ## Forecast census
 
 [T-1206](forecast-census.md) · [Plan and decision log](forecast-census-plan.md)
