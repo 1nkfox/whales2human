@@ -1,6 +1,6 @@
 # Does an earlier personal rhythm predict later shape?
 
-Exploratory S01 reanalysis by @Waland2 with Codex. Already seen the
+Exploratory S01 reanalysis by @alitsvin with Codex. Already seen the
 older sample, date support and dispersion work in #1183 and #1188.
 Unlike #27 (variety), #324 (adult influence) and #724 (type labels),
 compare a caller's own earlier template to a unit mate's for the same
