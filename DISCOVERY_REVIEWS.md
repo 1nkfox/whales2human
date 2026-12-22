@@ -1241,3 +1241,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072). No discovery changed. [T-1072](theories/current/head-hold.md) found no matched posture comparison and cannot establish a timing effect.*
 
+*Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
+
