@@ -176,7 +176,7 @@ Although all full-sample sensitivities (`DEV_ALT`, `LATER_ALT`, IPI-verified, un
 - **Shallow (`depth <= 20 m`, 6 dates, `n = 183`, `c1 = 46`):** positive `beta_cue` in `6/6` folds (`+0.41` to `+0.66 m`, full fit `+0.546 m` deeper), positive gain on `5/6` dates (`+0.15965 m²`, `+8.12%`). Note that `2014-04-24` has only `n = 1` (`c1 = 0`) and `2014-04-29` has `n = 4` (`c1 = 2`).
 - **Deep (`depth > 20 m`, 5 dates, `n = 110`, `c1 = 37`):** negative `beta_cue` in `5/5` folds (`-0.44` to `-1.09 m`, full fit `-0.962 m` shallower), positive gain on `4/5` dates (`+0.33294 m²`, `+14.25%`). Note that `2014-04-16` has only `n = 4` (`c1 = 2`) and `2014-04-24` has `n = 5` (`c1 = 2`).
 
-Per the preregistered protocol, **this post-hoc subgroup pattern does NOT rescue Iteration 07**. Neither depth stratum was subjected to preregistered rotation, pre-cue placebo, or transfer gates, both strata include very small dates (`n = 1` to `5`) that receive heavy weight under equal-date averaging, and the full-sample pre-cue placebo already detected pre-existing dive-phase correlation (`Y_dz_pre beta_cue = +0.395 m`). Any depth-by-overlap interaction hypothesis would require a separate preregistered iteration with depth-stratified placebos, rotations, and held-out validation.
+Per the exploratory protocol, **this post-hoc subgroup pattern does NOT rescue Iteration 07**. Neither depth stratum was subjected to planned rotation, pre-cue placebo, or transfer gates, both strata include very small dates (`n = 1` to `5`) that receive heavy weight under equal-date averaging, and the full-sample pre-cue placebo already detected pre-existing dive-phase correlation (`Y_dz_pre beta_cue = +0.395 m`). Any depth-by-overlap interaction hypothesis would require a separate planned test with depth-stratified placebos, rotations, and held-out validation.
 
 ---
 
@@ -211,7 +211,7 @@ Per the preregistered protocol, **this post-hoc subgroup pattern does NOT rescue
 ## Claim Limits
 
 - This negative result applies specifically to an additive main effect of `overlap_entry` (`[+0.010, +1.000 s]`) predicting 10-second signed depth displacement (`Y_dz`) or 10-second log vertical-speed change magnitude (`Y_dv`) across pooled depths after controlling for recent depth, vertical velocity, signed/unsigned pitch, prior 3D turning, and vocal activity in these reused Dominica DTAG deployments.
-- It does not rule out shorter-horizon (<10 s) or longer-horizon (>10 s) dive-coordination effects, nor does it evaluate a depth-dependent (shallow vs deep interaction) model, which was not preregistered here.
+- It does not exclude shorter-horizon (<10 s) or longer-horizon (>10 s) dive-coordination effects, nor does it evaluate a depth-dependent (shallow vs deep interaction) model, which was not planned here.
 
 ## Reproduction Commands
 

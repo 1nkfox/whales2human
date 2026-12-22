@@ -54,7 +54,7 @@ def run(root: Path) -> dict:
         expected_sign=0,
         min_brier_gain=0.002,
         min_rel=0.01,
-        n_rot=500,
+        n_rot=1000,
         seed=202640,
     )
     res["name"] = "rev_roll_odba"

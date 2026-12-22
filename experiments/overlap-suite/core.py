@@ -11,12 +11,14 @@ from __future__ import annotations
 
 from array import array
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 import csv
 from dataclasses import dataclass
 from decimal import Decimal
 from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 import random
 import statistics
@@ -1025,7 +1027,7 @@ def pred_ridge(xs: list[list[float]], m) -> list[float]:
     return [b0 + sum(b * (x - u) / s for x, b, u, s in zip(row, bs, mu, sd) if s > 0) for row in xs]
 
 
-def fit_logistic(xs: list[list[float]], ys: list[float], dates: list[str], lam: float = 10.0):
+def fit_logistic(xs: list[list[float]], ys: list[float], dates: list[str], lam: float = 10.0, init_beta: list[float] | None = None):
     """Date-equal-weighted L2 logistic regression via damped Newton-Raphson."""
     n, p = len(ys), len(xs[0])
     ws = date_weights(dates)
@@ -1038,8 +1040,11 @@ def fit_logistic(xs: list[list[float]], ys: list[float], dates: list[str], lam: 
         sd.append(s if s > 1e-12 else 0.0)
     zs = [[1.0] + [((xs[i][j] - mu[j]) / sd[j]) if sd[j] > 0 else 0.0 for j in range(p)] for i in range(n)]
     d = p + 1
-    p_bar = max(1e-4, min(1 - 1e-4, math.fsum(ws[i] * ys[i] for i in range(n)) / wsum))
-    beta = [math.log(p_bar / (1.0 - p_bar))] + [0.0] * p
+    if init_beta is not None and len(init_beta) == d:
+        beta = list(init_beta)
+    else:
+        p_bar = max(1e-4, min(1 - 1e-4, math.fsum(ws[i] * ys[i] for i in range(n)) / wsum))
+        beta = [math.log(p_bar / (1.0 - p_bar))] + [0.0] * p
 
     def obj(bvec):
         val = 0.5 * lam * sum(b * b for b in bvec[1:])
@@ -1374,13 +1379,106 @@ def run_ridge_task(
         "dev_gain": round(eq_gain, 6), "dev_rel_pct": round(100.0 * rel_gain, 3),
         "full_beta": round(full_beta, 6), "sign_folds": f"{sign_folds}/{len(uniq_d)}",
         "jk_min": round(jk_min, 6), "jk_max": round(jk_max, 6),
-        "p_rot": round(p_rot, 4),
+        "p_rot": round(p_rot, 6),
+        "n_rot": n_rot,
         "placebo_gain": round(placebo_gain, 6) if placebo_gain is not None else None,
         "placebo_beta": round(placebo_beta, 6) if placebo_beta is not None else None,
         "later_n": len(lat), "later_c1": later_c1, "later_mixed": later_mixed,
         "later_gain": round(later_gain, 6) if later_gain is not None else None,
         "gates": {"g1": g1, "g2": g2, "g3": g3, "g4": g4, "g5a": g5a, "g5b": g5b},
     }
+
+
+def _logistic_rot_chunk(args):
+    fold_cache, tag_groups, raw_extras, shifts_chunk, lam, eg = args
+    n_ext = len(raw_extras[0])
+    n_folds = len(fold_cache)
+    ge = 0
+    for sh_vec in shifts_chunk:
+        ex_ov = list(raw_extras)
+        for idxs, sh in zip(tag_groups, sh_vec):
+            m = len(idxs)
+            orig = [raw_extras[k] for k in idxs]
+            for pos, k in enumerate(idxs):
+                ex_ov[k] = orig[(pos + sh) % m]
+        tot_gain = 0.0
+        for tr_idx, te_idx, zb_tr, zb_te, y_tr, y_te, ws_tr, wsum_tr, b_err, init_b in fold_cache:
+            n_tr = len(tr_idx)
+            mus = []
+            sds = []
+            for j in range(n_ext):
+                mu = math.fsum(ws_tr[k] * ex_ov[tr_idx[k]][j] for k in range(n_tr)) / wsum_tr
+                v = math.fsum(ws_tr[k] * (ex_ov[tr_idx[k]][j] - mu) ** 2 for k in range(n_tr)) / wsum_tr
+                s = math.sqrt(v)
+                mus.append(mu)
+                sds.append(s if s > 1e-12 else 0.0)
+            zs = [zb_tr[k] + [((ex_ov[tr_idx[k]][j] - mus[j]) / sds[j]) if sds[j] > 0 else 0.0 for j in range(n_ext)] for k in range(n_tr)]
+            d = len(init_b)
+            beta = list(init_b)
+            cur_obj = 0.5 * lam * sum(b * b for b in beta[1:])
+            for i in range(n_tr):
+                zi = zs[i]
+                eta = sum(beta[j] * zi[j] for j in range(d))
+                cur_obj += ws_tr[i] * ((eta + math.log1p(math.exp(-eta)) - y_tr[i] * eta) if eta >= 0 else (math.log1p(math.exp(eta)) - y_tr[i] * eta))
+            for _ in range(25):
+                g = [0.0] * d
+                h = [[0.0] * d for _ in range(d)]
+                for i in range(n_tr):
+                    zi = zs[i]
+                    eta = max(-35.0, min(35.0, sum(beta[j] * zi[j] for j in range(d))))
+                    pr = 1.0 / (1.0 + math.exp(-eta))
+                    diff = ws_tr[i] * (pr - y_tr[i])
+                    wt = ws_tr[i] * max(1e-12, pr * (1.0 - pr))
+                    for r in range(d):
+                        g[r] += diff * zi[r]
+                        wzr = wt * zi[r]
+                        hr = h[r]
+                        for c in range(r, d):
+                            hr[c] += wzr * zi[c]
+                for r in range(d):
+                    for c in range(r):
+                        h[r][c] = h[c][r]
+                for j in range(1, d):
+                    g[j] += lam * beta[j]
+                    h[j][j] += lam
+                if max(abs(v) for v in g) < 1e-10:
+                    break
+                step = solve_linear(h, [-v for v in g])
+                alpha = 1.0
+                while alpha > 1e-6:
+                    cand = [beta[j] + alpha * step[j] for j in range(d)]
+                    c_obj = 0.5 * lam * sum(b * b for b in cand[1:])
+                    for i in range(n_tr):
+                        zi = zs[i]
+                        eta = sum(cand[j] * zi[j] for j in range(d))
+                        c_obj += ws_tr[i] * ((eta + math.log1p(math.exp(-eta)) - y_tr[i] * eta) if eta >= 0 else (math.log1p(math.exp(eta)) - y_tr[i] * eta))
+                    if c_obj <= cur_obj + 1e-12:
+                        beta, cur_obj = cand, c_obj
+                        break
+                    alpha *= 0.5
+            m_err = 0.0
+            for k in range(len(te_idx)):
+                ze = zb_te[k] + [((ex_ov[te_idx[k]][j] - mus[j]) / sds[j]) if sds[j] > 0 else 0.0 for j in range(n_ext)]
+                eta = max(-35.0, min(35.0, sum(beta[j] * ze[j] for j in range(d))))
+                pr = 1.0 / (1.0 + math.exp(-eta))
+                m_err += (y_te[k] - pr) ** 2
+            tot_gain += b_err - (m_err / len(te_idx))
+        if (tot_gain / n_folds) >= eg - 1e-15:
+            ge += 1
+    return ge
+
+
+def _eval_logistic_rotations(fold_cache, tag_groups, raw_extras, shifts_list, lam: float, eg: float) -> int:
+    n = len(shifts_list)
+    if n == 0:
+        return 0
+    n_workers = min(os.cpu_count() or 1, 16)
+    if n >= 400 and n_workers > 1:
+        chunk_sz = max(1, (n + n_workers * 4 - 1) // (n_workers * 4))
+        chunks = [(fold_cache, tag_groups, raw_extras, shifts_list[i:i + chunk_sz], lam, eg) for i in range(0, n, chunk_sz)]
+        with ProcessPoolExecutor(max_workers=n_workers) as pool:
+            return sum(pool.map(_logistic_rot_chunk, chunks))
+    return _logistic_rot_chunk((fold_cache, tag_groups, raw_extras, shifts_list, lam, eg))
 
 
 def run_logistic_task(
@@ -1396,7 +1494,7 @@ def run_logistic_task(
     min_dates_mixed: int = 4,
     min_pos: int = 25,
     min_neg: int = 25,
-    n_rot: int = 500,
+    n_rot: int = 1000,
     seed: int = 20261222,
     lam: float = 10.0,
 ) -> dict:
@@ -1469,24 +1567,35 @@ def run_logistic_task(
             jks.append(gj)
     jk_min, jk_max = (min(jks), max(jks)) if jks else (math.nan, math.nan)
 
-    # Cyclic rotations of extra feature(s) within tag.
+    # Cyclic rotations of extra feature(s) within tag (precomputed baseline + warm-started Newton).
     rng = random.Random(seed)
     by_tag = defaultdict(list)
     for i, (r, _, _, _) in enumerate(dev):
         by_tag[r["tag"]].append(i)
-    ge = 0
-    for _ in range(n_rot):
-        ex_ov = [it[2] for it in dev]
-        for idxs in by_tag.values():
-            m = len(idxs)
-            if m > 1:
-                sh = rng.randrange(1, m)
-                orig = [dev[k][2] for k in idxs]
-                for pos, k in enumerate(idxs):
-                    ex_ov[k] = orig[(pos + sh) % m]
-        _, _, rg, _ = lodo_brier(dev, extras_override=ex_ov)
-        if rg >= eg - 1e-15:
-            ge += 1
+    tag_groups = [idxs for idxs in by_tag.values() if len(idxs) > 1]
+    fold_cache = []
+    for held in uniq_d:
+        tr_idx = [i for i, (r, _, _, _) in enumerate(dev) if r["date"] != held]
+        te_idx = [i for i, (r, _, _, _) in enumerate(dev) if r["date"] == held]
+        x_tr_b = [dev[i][1] for i in tr_idx]
+        y_tr = [dev[i][3] for i in tr_idx]
+        d_tr = [dev[i][0]["date"] for i in tr_idx]
+        x_te_b = [dev[i][1] for i in te_idx]
+        y_te = [dev[i][3] for i in te_idx]
+        mb = fit_logistic(x_tr_b, y_tr, d_tr, lam=lam)
+        pb = pred_logistic(x_te_b, mb)
+        b_err = sum((y - p) ** 2 for y, p in zip(y_te, pb)) / len(y_te)
+        init_b = [mb[0]] + list(mb[1]) + [0.0] * len(dev[0][2])
+        ws_tr = date_weights(d_tr)
+        wsum_tr = math.fsum(ws_tr)
+        pb_dim = len(x_tr_b[0])
+        zb_tr = [[1.0] + [((x_tr_b[k][j] - mb[2][j]) / mb[3][j]) if mb[3][j] > 0 else 0.0 for j in range(pb_dim)] for k in range(len(tr_idx))]
+        zb_te = [[1.0] + [((x_te_b[k][j] - mb[2][j]) / mb[3][j]) if mb[3][j] > 0 else 0.0 for j in range(pb_dim)] for k in range(len(te_idx))]
+        fold_cache.append((tr_idx, te_idx, zb_tr, zb_te, y_tr, y_te, ws_tr, wsum_tr, b_err, init_b))
+
+    shifts_list = [[rng.randrange(1, len(idxs)) for idxs in tag_groups] for _ in range(n_rot)]
+    raw_extras = [it[2] for it in dev]
+    ge = _eval_logistic_rotations(fold_cache, tag_groups, raw_extras, shifts_list, lam, eg)
     p_rot = (1 + ge) / (n_rot + 1)
 
     later_gain = None
@@ -1535,7 +1644,8 @@ def run_logistic_task(
         "dev_gain": round(eg, 6), "dev_rel_pct": round(100.0 * rel, 3),
         "full_beta": round(full_beta, 6), "sign_folds": f"{sf}/{len(uniq_d)}",
         "jk_min": round(jk_min, 6), "jk_max": round(jk_max, 6),
-        "p_rot": round(p_rot, 4),
+        "p_rot": round(p_rot, 6),
+        "n_rot": n_rot,
         "placebo_gain": None, "placebo_beta": None,
         "later_n": len(lat), "later_c1": later_c1, "later_mixed": later_mixed,
         "later_gain": round(later_gain, 6) if later_gain is not None else None,

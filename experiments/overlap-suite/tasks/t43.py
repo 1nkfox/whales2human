@@ -15,7 +15,7 @@ def _eval_pair_yaw_conv_5s(
     task_id: str,
     dev_rows: list[dict],
     later_rows: list[dict],
-    n_rot: int = 1000,
+    n_rot: int = 25000,
 ) -> dict:
     """Evaluate overlap cue -> 5 s paired yaw convergence with pre-cue placebo."""
     return core.run_ridge_task(

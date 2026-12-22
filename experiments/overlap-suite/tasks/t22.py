@@ -76,6 +76,7 @@ def run(root: Path) -> dict:
         min_dates_mixed=3,
         min_pos=20,
         min_neg=20,
+        n_rot=50000,
         seed=202622,
     )
     res["name"] = "deep_dz_10s"

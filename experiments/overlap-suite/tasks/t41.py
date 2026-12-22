@@ -15,7 +15,7 @@ def _eval_pair_align_2s(
     task_id: str,
     dev_rows: list[dict],
     later_rows: list[dict],
-    n_rot: int = 1000,
+    n_rot: int = 25000,
 ) -> dict:
     """Evaluate overlap cue -> 2 s paired alignment change with pre-cue placebo."""
     return core.run_ridge_task(

@@ -9,7 +9,7 @@
 
 ## 1. Cross-Tag Clock Alignment & Sensor Verification
 
-All 7 same-date multi-tag pairs in `S19A` (3,933 rows, SHA-256 verified) were aligned in exact `Decimal` via the densest 3-second window of cross-tag gap matches (`nClicks >= 3`, all gaps within `2 ms`, `>= 5` matches required). Five pairs synchronize cleanly (matching published `T-244` offsets to `<= 0.01 s`); `sw106a/b` (`0` matches) and `sw100a/b` (`1` match in 3 s window) lack synchronized clocks and are excluded as preregistered.
+All 7 same-date multi-tag pairs in `S19A` (3,933 rows, SHA-256 verified) were aligned in exact `Decimal` via the densest 3-second window of cross-tag gap matches (`nClicks >= 3`, all gaps within `2 ms`, `>= 5` matches required). Five pairs synchronize cleanly (matching published `T-244` offsets to `<= 0.01 s`); `sw106a/b` (`0` matches) and `sw100a/b` (`1` match in 3 s window) lack synchronized clocks and are excluded as planned.
 
 | Date | Split | Pair | Gap matches | Densest 3 s | Sync | `offset_AB` (s) | Span (s) | Disputed F1 pairs | Confirmed partner F0 rows |
 | :--- | :--- | :--- | ---: | ---: | :---: | ---: | ---: | ---: | ---: |
@@ -144,6 +144,6 @@ No sensitivity rescues the retired prediction: the small positive gain under 10 
 
 ## 8. Claim Limits
 
-1. All 5 synchronized pair dates are reused exploratory Dominica recordings (`2015-04-01` and `2016-05-12` are spent later dates), and the 3 development dates alone fall just short of the preregistered support floor (`24` vs `25` `cue = 1` anchors, `2/3` mixed dates).
+1. All 5 synchronized pair dates are reused exploratory Dominica recordings (`2015-04-01` and `2016-05-12` are spent later dates), and the 3 development dates alone fall just short of the planned support floor (`24` vs `25` `cue = 1` anchors, `2/3` mixed dates).
 2. In 4 of the 5 pairs, `cue = 1` non-wearer overlaps on Tag X may be produced by a third untagged whale in the social unit rather than Tag Y's wearer; only 8 spaced `cue = 1` anchors (all on `2015-04-01`) are cross-tag confirmed as Tag Y's wearer, so our test has very limited power specifically for *dyad-exclusive* wearer-to-wearer overlaps (though those 8 cases show no post-cue convergence either).
 3. What is cleanly ruled out on this dataset is any general forecast gain for 5 s two-whale 3D body-axis convergence or 10 s vertical leveling after an overlapping coda entry: the apparent association is pre-existing convergence *before* the overlap.

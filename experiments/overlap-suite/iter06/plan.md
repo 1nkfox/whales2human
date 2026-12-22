@@ -1,4 +1,4 @@
-# Iteration 06 Preregistered Plan: Overlap Entry -> Swimming Propulsion / Locomotor Effort (`odba-effort`)
+# Iteration 06 Exploratory Plan: Overlap Entry -> Swimming Propulsion / Locomotor Effort (`odba-effort`)
 
 Frozen before running any analysis script on real data.
 

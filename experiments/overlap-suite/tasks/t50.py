@@ -12,10 +12,12 @@ sys.path.insert(0, str(SUITE_DIR))
 import core  # noqa: E402
 
 # Verified directly from theories/failed/overlap-turn.md and iter02..iter11/report.md.
+# Nominal hits Iter02b and Iter08 updated to 25,000-rotation p_rot after PR #1272 review
+# (preserving original 1,000-rotation p_rot: Iter02b 0.0040 -> 0.001800; Iter08 0.0350 -> 0.024399).
 PRIOR_TESTS = [
     ("Iter01", "overlap_turn_5s", "FAILED", 427, 0.5684, -0.005567, 0.011187, -0.009139, "forward"),
     ("Iter02a", "turn_2s", "FAILED", 683, 0.0939, 0.001274, 0.004659, -0.002399, "forward"),
-    ("Iter02b", "turn_15s", "FAILED", 227, 0.0040, 0.044376, -0.002532, 0.050795, "forward"),
+    ("Iter02b", "turn_15s", "FAILED", 227, 0.001800, 0.044376, -0.002532, 0.050795, "forward"),
     ("Iter03", "cum_arc_5s", "FAILED", 427, 0.2777, -0.000481, -0.004334, -0.000870, "forward"),
     ("Iter04a", "yaw_5s", "FAILED", 340, 0.5954, -0.007001, -0.044458, 0.000015, "forward"),
     ("Iter04b", "pitch_5s", "FAILED", 427, 0.6533, -0.010301, 0.001265, -0.005071, "forward"),
@@ -23,7 +25,7 @@ PRIOR_TESTS = [
     ("Iter06", "odba_5s", "FAILED", 427, 0.8711, -0.002651, -0.001340, 0.001673, "forward"),
     ("Iter07a", "dz_10s", "FAILED", 293, 0.8412, -0.028032, 0.030297, 0.001811, "forward"),
     ("Iter07b", "dv_10s", "FAILED", 293, 0.7343, -0.008211, -0.007416, -0.000775, "forward"),
-    ("Iter08", "rev_prior_turn_5s", "CANDIDATE POSITIVE", 427, 0.0350, 0.004477, -0.008443, 0.003276, "reverse"),
+    ("Iter08", "rev_prior_turn_5s", "OPEN LEAD (exploratory)", 427, 0.024399, 0.004477, -0.008443, 0.003276, "reverse"),
     ("Iter09a", "tight_entry_5s", "FAILED", 427, 0.5485, -0.003715, 0.003132, -0.007126, "forward"),
     ("Iter09b", "click_dose_5s", "FAILED", 427, 0.6404, -0.007643, 0.011380, -0.012716, "forward"),
     ("Iter10", "matched_overlap_5s", "INCONCLUSIVE (underpowered)", 427, 0.5904, -0.006020, -0.005287, -0.011400, "forward"),
@@ -38,8 +40,8 @@ def _bucket(verdict: str) -> str:
         return "POWER_BOUND"
     if verdict.startswith("INCONCLUSIVE"):
         return "INCONCLUSIVE"
-    if verdict.startswith("CANDIDATE POSITIVE"):
-        return "CANDIDATE POSITIVE"
+    if verdict.startswith("CANDIDATE POSITIVE") or verdict.startswith("OPEN LEAD"):
+        return "OPEN_LEAD"
     return "FAILED"
 
 
@@ -94,8 +96,8 @@ def run(results_dir: Path | None = None) -> dict:
     return {
         "task_id": "T50", "name": "fwer_meta_audit", "verdict": verdict,
         "n_prior_tests": len(PRIOR_TESTS), "n_new_tasks": 49, "n_scored_hypotheses": len(hyp_all),
-        "counts_t01_t49": {k: cnt_new[k] for k in ("FAILED", "INCONCLUSIVE", "CANDIDATE POSITIVE", "POWER_BOUND")},
-        "counts_combined": {k: cnt_all[k] for k in ("FAILED", "INCONCLUSIVE", "CANDIDATE POSITIVE", "POWER_BOUND")},
+        "counts_t01_t49": {k: cnt_new[k] for k in ("FAILED", "INCONCLUSIVE", "OPEN_LEAD", "POWER_BOUND")},
+        "counts_combined": {k: cnt_all[k] for k in ("FAILED", "INCONCLUSIVE", "OPEN_LEAD", "POWER_BOUND")},
         "nominal_p_lt_05": nominal,
         "fdr_q_lt_05_t01_t46": [x for x in fams["t01_t46"] if x["survives_fdr_05"]],
         "fdr_q_lt_05_combined": [x for x in fams["combined_all"] if x["survives_fdr_05"]],

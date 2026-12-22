@@ -63,7 +63,7 @@ def run(root: Path) -> dict:
         min_dates_mixed=3,
         min_pos=20,
         min_neg=20,
-        n_rot=500,
+        n_rot=1000,
         seed=202638,
     )
     res["name"] = "rev_opening_tempo"

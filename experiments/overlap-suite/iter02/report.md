@@ -2,10 +2,10 @@
 
 ## Verdict
 
-**OVERALL VERDICT: FAILED (retire preregistered larger-turn prediction at both 2 s and 15 s horizons).**
+**OVERALL VERDICT: FAILED (retire larger-turn prediction at both 2 s and 15 s horizons; exploratory wave).**
 
 - **Short horizon (`H = 2.0 s`, fast reflex):** **FAILED** (support floor passed; failed **all 5** pass gates).
-- **Long horizon (`H = 15.0 s`, sustained reorientation):** **FAILED** (support floor passed; passed Gates 1, 3, 4, 5a, and 5b, but **failed Gate 2 (sign)** with `0/7` positive folds and `full_beta_cue = -0.464146` — strictly opposite to the preregistered positive turn-increase hypothesis).
+- **Long horizon (`H = 15.0 s`, sustained reorientation):** **FAILED** (support floor passed; passed Gates 1, 3, 4, 5a, and 5b, but **failed Gate 2 (sign)** with `0/7` positive folds and `full_beta_cue = -0.464146` — strictly opposite to the planned positive turn-increase hypothesis).
 
 Both scripts (`score.py` and independent `check.py` using an independent MAT v5 parser, `Decimal` timestamps, and Cholesky ridge solver) ran cleanly on verified external inputs (`$D`), verifying all SHA-256 digests, radian bounds, and accelerometer gravity norms (`median(||A||) in [0.9962, 1.0031]`), and agreed across all counts, scores, coefficients, jackknife bounds, placebos, later-date transfers, and sensitivities (`max_abs_diff = 4.69e-07 < 1e-6`).
 
@@ -151,10 +151,10 @@ S19A contains `3,933` rows across all tags (`102` cross-tag disputed wearer rows
 
 ## Interpretation, Post-Hoc Observation, and Claim Limits
 
-1. **Preregistered directional hypothesis retired:** Across Iteration 01 (`5 s`) and Iteration 02 (`2 s` and `15 s`), there is **zero support** for the hypothesis that an overlapping companion coda predicts a *larger* 3D body-axis turn by the tag wearer. In fact, `beta_cue` is strictly negative in `0/7` positive folds at all three horizons (`2 s`, `5 s`, `15 s`).
+1. **Directional larger-turn hypothesis retired:** Across Iteration 01 (`5 s`) and Iteration 02 (`2 s` and `15 s`), there is **zero support** for the hypothesis that an overlapping companion coda predicts a *larger* 3D body-axis turn by the tag wearer. In fact, `beta_cue` is strictly negative in `0/7` positive folds at all three horizons (`2 s`, `5 s`, `15 s`).
 2. **Post-hoc observation at `H = 15.0 s` (opposite sign — course steadiness / reduced turning):** On the primary development tags, `overlap_entry` strongly predicts a **smaller** 15 s turn (`full_beta_cue = -0.464146`, `7/7` negative folds, `7/7` positive fold MSE gains, `eq_gain = +0.044376` / `+6.43%`, jackknife `[+0.024209, +0.071639]`, `p_rot = 0.0040`, pre-cue placebo `-0.002532`, unspaced `+0.027082`, settled `+0.065517`, and held-out later primary `+0.050795`). Descriptively, `cue=1` whales turn less over the next 15 s (`12.50°` mean / `9.91°` median) than `cue=0` whales (`17.89°` mean / `15.13°` median), despite similar prior 15 s turns (`16.15°` vs `18.35°`).
 3. **Major caveats against over-interpreting the `H = 15.0 s` negative signal:**
-   - **Opposite to preregistered sign:** Under strict preregistration, flipping the sign after seeing outcomes is invalid; this observation is strictly hypothesis-generating, not a positive result.
+   - **Opposite to planned sign:** Flipping the sign after seeing outcomes is invalid; this observation is strictly hypothesis-generating, not a positive result.
    - **Fails completely on alternate dev tags (`DEV_ALT`):** Swapping the four multi-tag dev whales (`sw106b`, `sw119b`, `sw078c`, `sw090b`; `N = 188`, `cue=1: 55`) collapses the gain to `-0.004985` and flips the sign to `beta_cue = +0.03653`.
    - **Fragile later-date transfer structure:** Although equal-date later gain is `+0.050795`, the two largest later primary tags (`sw091b` `N=14`, `sw100b` `N=15`) both show **negative** transfer gain (`-0.037618` and `-0.056560`), while the positive average is heavily lifted by `sw115b` (`N=2`, `Cue1=0`, `Gain=+0.182041`) and `sw097a` (`N=4`, `Cue1=1`, `Gain=+0.131278`).
    - **Small-N date leverage under 15 s spacing:** Three of the seven primary dev dates have only `N = 3–4` spaced anchors (`2014-04-16`, `2014-04-24`, `2014-04-29`), each receiving `1/7` weight in equal-date averaging.

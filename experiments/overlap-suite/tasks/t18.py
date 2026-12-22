@@ -65,6 +65,7 @@ def run(root: Path) -> dict:
         expected_sign=0,
         min_gain=0.0,
         min_rel=0.01,
+        n_rot=25000,
         seed=202618,
     )
     res["task_name"] = "straightness_10s"
