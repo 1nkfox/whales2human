@@ -1828,6 +1828,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1121](https://github.com/DenisSergeevitch/whales2human/pull/1121). No discovery changed. [T-1121](theories/current/coda-1121.md) Only one area qualified for a three-area test. The local slope was positive.
 
+2026-12-22 · @weals-theater · [#1485](https://github.com/DenisSergeevitch/whales2human/pull/1485). No discovery changed. [T-1485](theories/failed/coda-1485.md) A full extra interval predicted fewer cross-role starts than half an interval in both sources. No listener assignment.
+
 *Reviewed 2026-12-21 in [#670](https://github.com/DenisSergeevitch/whales2human/pull/670). No discovery changed. [Order of two angular paths](theories/failed/axis-order.md) used overlapping data. On 11 dates error rose from 0.370516 to 0.370955 s.*
 
 2026-12-22 · @weals-theater · [#1120](https://github.com/DenisSergeevitch/whales2human/pull/1120). No discovery changed. [T-1120](theories/current/coda-1120.md) The update lost to B history on both dates. The second pair lacked five distinct warned trains switching directly.
