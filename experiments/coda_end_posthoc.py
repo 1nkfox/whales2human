@@ -36,8 +36,12 @@ def patterns(d, parents):
     found = []
     for v in d.views:
         lib, _, ctx, _ = parents[v["cohort"]]
-        clicks = {r["start"] / lib.U: r["clicks"] for r in ctx[v["tag"]]["group"] if r["complete"]}
-        found += [[(c - clicks[s][0]) / lib.U for c in clicks[s]] for s in d.start[v["slice"]]]
+        cues = [r for r in ctx[v["tag"]]["group"] if r["complete"] and r["focal"] == (v["family"] == ce.OTHERS)]
+        for start, dur in zip(d.start[v["slice"]], d.dur[v["slice"]], strict=True):
+            same = [r for r in cues if abs(r["start"] / lib.U - start) < 1e-6]  # two codas can begin at once
+            r = min(same, key=lambda r: abs((r["end"] - r["start"]) / lib.U - dur))
+            found.append([(c - r["clicks"][0]) / lib.U for c in r["clicks"]])
+            assert abs(found[-1][-1] - dur) < 1e-3
     out = np.full((len(found), max(map(len, found))), np.inf)
     for row, times in zip(out, found, strict=True):
         row[: len(times)] = times

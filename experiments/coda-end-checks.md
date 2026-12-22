@@ -211,15 +211,15 @@ observed end edge z +0.9225; share of 400 simulated data sets with a z that smal
 `python3 -I experiments/coda_end_posthoc.py "$D" --silence`. Added after @abarsegov's comments on the pull request. The state is "the latest cue coda does not sound over yet", by three rules a listener could use. Whole click patterns are shuffled within the scorer's blocks, 1,999 times.
 
 ```text
-  pooled, not over until 0.3 s of silence: z -0.5995, p 0.5440
-  pooled, not over until 0.45 s of silence: z -0.1441, p 0.8805
-  pooled, not over until 0.3 s of silence after three clicks: z +0.0571, p 0.9515
-  wearer listens, not over until 0.3 s of silence: z -0.2074, p 0.8350
-  wearer listens, not over until 0.45 s of silence: z -0.2995, p 0.7495
-  wearer listens, not over until 0.3 s of silence after three clicks: z +0.2962, p 0.7610
-  others listen, not over until 0.3 s of silence: z -0.6950, p 0.4980
-  others listen, not over until 0.45 s of silence: z +0.4394, p 0.6620
-  others listen, not over until 0.3 s of silence after three clicks: z -0.1463, p 0.8865
+  pooled, not over until 0.3 s of silence: z -0.5723, p 0.5590
+  pooled, not over until 0.45 s of silence: z -0.1287, p 0.8940
+  pooled, not over until 0.3 s of silence after three clicks: z +0.0865, p 0.9365
+  wearer listens, not over until 0.3 s of silence: z -0.2020, p 0.8350
+  wearer listens, not over until 0.45 s of silence: z -0.2997, p 0.7495
+  wearer listens, not over until 0.3 s of silence after three clicks: z +0.3083, p 0.7525
+  others listen, not over until 0.3 s of silence: z -0.6533, p 0.5240
+  others listen, not over until 0.45 s of silence: z +0.4686, p 0.6390
+  others listen, not over until 0.3 s of silence after three clicks: z -0.1166, p 0.9150
 ```
 
 ## Push times (fork activity log)
