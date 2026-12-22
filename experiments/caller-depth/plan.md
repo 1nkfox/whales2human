@@ -14,3 +14,7 @@ Pass: balanced accuracy >=.75 AND every such tag AUC >.5 AND rotation p<.05 (dee
 Also report: rhythm only (no vowel needed), vowel only, whales never in training, first call after a state change.
 Known beforehand: #345 published the vowel-depth split on these dates, so only the rhythm part is blind.
 ```
+
+## Change after scoring
+
+Codas are now sorted by tag and time. The first scorer sorted recordings by name, which put some out of order. The maintainer found this in review, after the results were seen. The rule, the model and the primary result are unchanged; see the [correction](../../theories/current/caller-depth.md#correction).

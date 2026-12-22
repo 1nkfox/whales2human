@@ -43,9 +43,9 @@ def load(timing, vowels):
         if n < 3 or len(gaps) < 2 or 20 <= m < 40:
             continue
         num = int(float(r["codaNUM2018"])) if r["codaNUM2018"] else None
-        out.append(dict(tag=r["Tag"], whale=r["Name"], rec=r["REC"], t=float(r["TsTo"]), n=n, gaps=gaps,
+        out.append(dict(tag=r["Tag"], whale=r["Name"], t=float(r["TsTo"]), n=n, gaps=gaps,
                         vowel=vowel.get(num, ""), deep=int(m >= 40), train=r["Tag"][:5] in TRAIN))
-    return sorted(out, key=lambda x: (x["tag"], x["rec"], x["t"]))
+    return sorted(out, key=lambda x: (x["tag"], x["t"]))
 
 
 def rhythm(x):

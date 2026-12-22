@@ -21,7 +21,7 @@ T-345 asked how the spectral category changes with depth. T-1065 used depth to f
 | **Rhythm and category (primary)** | **126/152** | **33/34** | **0.900** | **0.961** |
 | Category only | 131/152 | 31/34 | 0.887 | 0.921 |
 | Rhythm only, same codas | 122/152 | 31/34 | 0.857 | 0.856 |
-| Rhythm only, all 283 wearer codas | 123/228 | 47/55 | 0.697 | 0.660 (another set of four) |
+| Rhythm only, all 283 wearer codas | 123/228 | 47/55 | 0.697 | 0.660 (three named whales and one unidentified wearer) |
 
 Three tags have at least five codas in each state. The primary model ranked every deep coda above every surface coda on all three (AUC 1.00). Rotating the depth labels within these tags never did as well except at the true alignment (exact p 0.00006). The frozen rule reads **passed**.
 
@@ -30,7 +30,7 @@ Three tags have at least five codas in each state. The primary model ranked ever
 - **Rhythm alone is uneven.** It called none of 23 deep codas right on sw100a, none of 5 on sw134a and 3 of 46 on sw103a.
 - **Rhythm adds little to the category**: 0.900 against 0.887.
 - **Of 26 missed deep codas, 16 are on sw091a** and 7 on sw133a.
-- **It is not a forecast beyond the caller's own past.** Whales rarely change state between codas, so the state at the previous coda would be right 170 times of 178. At the eight changes of state the model was right six times.
+- **It is not a forecast beyond the caller's own past.** Whales rarely change state between codas, so the state at the previous coda would be right 168 times of 178. At the ten changes of state the model was right nine times, and so was the category alone.
 
 ## What it cannot say
 
@@ -39,6 +39,10 @@ Three tags have at least five codas in each state. The primary model ranked ever
 - **Few surface codas.** 34 in all, and 31 come from three tags.
 - **The microphone sits on the caller.** A distant whale may hear something else.
 - **Found by searching.** We ran more than 170 other tests on these recordings the same day. Three other leads failed on, or could not be settled by, other recordings and are not claimed here.
+
+## Correction
+
+The first version of `score.py` sorted recordings by name, not by time, so on sw091a, sw100a and sw100b some codas were out of order. @DenisSergeevitch found this in review of #1572. Sorted by tag and time, the counts of right and wrong codas and the primary p do not change. The previous coda's state is right 168/178, not 170/178, and the model is right after 9/10 changes of state, not 6/8. Rotation p moves from 0.00224 to 0.00050 for the category alone, from 0.00087 to 0.00006 for rhythm on the same codas, and from 0.00318 to 0.00098 for rhythm on all codas. The fix came after the results were known.
 
 ## What would settle it
 
