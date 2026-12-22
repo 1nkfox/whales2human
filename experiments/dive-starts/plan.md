@@ -51,3 +51,8 @@ All data together, even weeks included, will be shown as a description only.
 ```sh
 python3 starts.py ble705.pkl sav679.pkl wil532.pkl chb706.pkl ble501.pkl ble508.pkl wil511.pkl wil379.pkl sav510.pkl sav505.pkl --odd-weeks --plant --csv events.csv
 ```
+
+## Outcome, 2026-12-22
+
+Scored once after commit 965b08f8. Start then start 14 against 14.0, silent then start 9 against 13.8, silent then silent 11 against 13.3. The first two exclude a habit of 20% and 30%, the third gives no verdict. See the [result](../../theories/failed/dive-follow.md).
+`--part` was added to the script after scoring so that one table can replay every row. No rule changed.

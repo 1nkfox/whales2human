@@ -34633,3 +34633,19 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## Following into a dive
+
+[Following into a dive](../theories/failed/dive-follow.md) needs Python 3.11 and numpy. No audio, one minute:
+
+```sh
+cd experiments/dive-starts
+python3 starts.py --replay events.csv --part test --odd-weeks --plant
+python3 starts.py --replay events.csv --plant
+```
+
+Expect 14 pairs of starts within 2 min against 14.0 in the first run and 33 against 34.6 in the second. `events.csv` was made from the whale tracks of `scan.py`, which is part of [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254):
+
+```sh
+python3 starts.py TRACKS.pkl --csv events.csv
+```

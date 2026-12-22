@@ -1,7 +1,7 @@
 """Does one whale's dive start, or its silence at depth, set off another whale's? One seafloor recorder, whales told apart by position.
 
     python3 starts.py TRACKS.pkl [...] [--odd-weeks] [--csv events.csv]     from tracks made by scan.py
-    python3 starts.py --replay events.csv                                   the same scores from the published table"""
+    python3 starts.py --replay events.csv [--part test|development|all]     the same scores from the published table"""
 import argparse
 import csv
 import datetime as dt
@@ -14,6 +14,7 @@ NEAR = 120.0       # seconds
 APART = 8.0        # degrees between two whales, closer ones can be one whale tracked twice
 SEEN = 0.5         # share of dive starts we notice: 0.95 per hour of clicking at BLE, a whale makes about 1.65
 KINDS = ("start", "end")
+DEVELOPMENT = ("ble_amar384", "sav_amar509", "wil_amar504")
 
 
 def turn(a):
@@ -143,6 +144,7 @@ def main():
     a.add_argument("--csv")
     a.add_argument("--odd-weeks", action="store_true", help="odd ISO weeks without their Mondays, for the season of 2017-2018")
     a.add_argument("--plant", action="store_true")
+    a.add_argument("--part", default="all", choices=("all", "test", "development"))    # added after scoring, the rules above are unchanged
     a = a.parse_args()
     if a.replay:
         ev = [{k: float(v) if k in ("t", "az", "depth", "range", "seconds") else v for k, v in r.items()} for r in csv.DictReader(open(a.replay))]
@@ -155,6 +157,8 @@ def main():
             print(f"{f.split('/')[-1]}: {len(tr['files'])} files, {hours:.0f} whale-hours of clicking, "
                   + ", ".join(f"{sum(e['kind'] == k for e in new)} {k}s" for k in KINDS))
             ev += new
+    if a.part != "all":
+        ev = [e for e in ev if (e["station"] in DEVELOPMENT) == (a.part == "development")]
     if a.odd_weeks:
         def keep(e):
             y, w, d = stamp(e["file"]).isocalendar()
