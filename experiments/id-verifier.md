@@ -112,3 +112,7 @@ OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_verifier.py ../inputs
 
 The script first replays the pinned parents including 142 forced hits,
 then checks support and training weights and prints both models' counts.
+
+## Post-score check
+
+[Earlier-only training and transfer to the 2007 outsiders](id-verifier-transfer.md) yielded 8/12 and 3/13 false acceptances respectively.
