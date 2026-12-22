@@ -10,7 +10,18 @@
 
 ## What was known before
 
-That clans have a manner of clicking is not our discovery. [Leitão and colleagues 2025](https://doi.org/10.7554/elife.96362.3) describe a *vocal style* inside the calls, from the order of short and long gaps, and find that it sorts whales into the known clans in the Pacific and the Atlantic. What we add: the plain speed of a clan carries over to calls with another number of clicks, a frozen prediction of this in Caribbean groups, no such carry-over for families of one clan, and the hold between eras. We have not found these four in the papers we know. That is no proof that nobody has shown them.
+**The main finding is not ours.** [Leitão and colleagues 2025](https://doi.org/10.7554/elife.96362.3) describe a *vocal style* of clans: the fine timing inside the calls. In their supplement (section 3.5, figure S10) models of *different* call types from one clan are closer than models from different clans, in the Pacific and off Dominica. They conclude that whales make different types in a way that marks the clan. That is the accent of this page, found earlier, with another method and on largely the same recordings. An earlier version of this page did not cite it.
+
+[Cantor and colleagues 2016](https://doi.org/10.1098/rsos.160615) report that clan repertoires, compared by absolute gaps, changed little over three decades in the Pacific. So that a clan sounds alike over time was also known.
+
+What this page adds:
+
+- One plain number, the speed of clicking, is enough to see it.
+- Halves without a shared date, with the clan as the unit, and a prediction frozen before nine Caribbean groups were scored.
+- Families of one clan off Greece do not have it. Leitão and colleagues find that style also tells families apart. Our families differ length for length too, but those differences do not carry over to other lengths.
+- It holds between calls of different length recorded up to 1995 and from 1999 on.
+
+We have not read Hersh's thesis of 2021 on dialects over space and time, nor the paper of 2026 on [Mediterranean dialects](https://doi.org/10.1098/rspb.2026.0165). Either may hold some of this.
 
 ## Result
 
