@@ -2,6 +2,21 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Alternating onset-gap recurrence
+
+[Result](../theories/current/alternating-cadence.md) ·
+[Plan](alternating-cadence/plan.md) · [#1735](https://github.com/DenisSergeevitch/whales2human/pull/1735).
+Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) and
+[S01](../SOURCES.md#s01-dominica-dialogues) CSVs. Leave detailed rows outside Git.
+
+```sh
+python3 -I experiments/alternating-cadence/score.py "$D/retag.csv" "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 54 matches in 71 eligible blocks against 55.00 expected. The
+exact tail is .75, with three informative dates. Add --details for
+all scored line locators.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·

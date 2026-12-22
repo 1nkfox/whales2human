@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1735](https://github.com/DenisSergeevitch/whales2human/pull/1735).* No discovery changed. [Alternating onset-gap recurrence](theories/current/alternating-cadence.md) gave 54 matches versus 55 expected with adjacent pairs fixed, with only three informative dates.
