@@ -10,7 +10,12 @@ sheets   shuffles the marks to be judged, writes them to monterey-accuracy-key.c
 train    draws 24 pilot marks with their answers, planted clicks and empty moments only, to show a new judge first
 pulses   added after the judging failed: what our finder and the table share without any judge, with a shifted control;
          needs the clips and DATA_DIR/raw, the authors' daily detections (see monterey_table_rule.py)
+raw      fetches those daily detections, listed with their git hashes in monterey-accuracy-raw.txt, and keeps three columns
 score    joins monterey-accuracy-marks.csv (number, one column per judge: click, unsure or no) to the key; no sound needed
+test     breaks downloads on purpose, without network, and checks that a partial set is refused
+
+If a download fails, fetch and raw end with an error; run them again to fill the gaps. The steps that read the sound or the
+detections stop unless all of it is there. A half-minute that the archive does not hold is noted as such and is no gap.
 
 Times after 2018 are cut to their date when the table is read. Needs numpy, scipy and matplotlib.
 """
@@ -18,12 +23,19 @@ Times after 2018 are cut to their date when the table is read. Needs numpy, scip
 import argparse
 import csv
 import datetime as dt
+import gzip
+import hashlib
+import http.client
 import multiprocessing
 import re
+import tempfile
 import time
+import urllib.error
 import urllib.request
+import zipfile
 from collections import defaultdict
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from scipy.ndimage import uniform_filter1d
@@ -45,6 +57,8 @@ BLANKS = 50
 AROUND, NEAR, SHEET = 4.0, 0.06, 12  # s on each side in the two pictures of a mark, marks per sheet
 MATCHED = 0.3  # least correlation between the two recordings of a half-minute; all but one have 0.6 or more
 STEPS = (12, 15, 18)  # dB, edges of the loudness groups
+TABLE = "7c57ec6b599ea4409b9076fd798ace28fcb9fa067e61e8091e1a55955dd14904"  # SHA-256 of the pinned table
+RAW = "https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/data/BLED/"
 LOW = "https://pacific-sound-16khz.s3.amazonaws.com/"
 HIGH = "https://pacific-sound-256khz-{}.s3.us-west-2.amazonaws.com/"
 
@@ -55,7 +69,7 @@ def get(url, first=None, last=None, tries=6):
         try:
             with urllib.request.urlopen(ask, timeout=60) as f:
                 return f.read()
-        except OSError:
+        except (OSError, http.client.HTTPException):
             if k == tries - 1:
                 raise
             time.sleep(2**k)
@@ -64,6 +78,8 @@ def get(url, first=None, last=None, tries=6):
 def table(data):
     """Every date in the table, and {date: seconds of the day} up to 2018 only."""
     days, clicks = set(), defaultdict(list)
+    if hashlib.sha256((data / "clicks_soldeg.csv").read_bytes()).hexdigest() != TABLE:
+        raise SystemExit("clicks_soldeg.csv is cut off or not the pinned table")
     with (data / "clicks_soldeg.csv").open() as f:
         next(f)
         for line in f:
@@ -192,11 +208,48 @@ def shift(a, b):
     return (k - n * (k > n // 2)) / 16000, float(np.abs(r[k]) / np.sqrt((a @ a) * (b @ b)))
 
 
+def moment(row):
+    return f"{row['date']} {row['second']}"
+
+
+def intact(path, row):
+    """Whether the clip of a drawn half-minute is there and was made for it, or the archive is known not to hold it."""
+    try:
+        if (none := path.with_suffix(".none")).exists():
+            return none.read_text().startswith(moment(row) + ": ")
+        with np.load(path) as z:
+            return str(z["moment"]) == moment(row)
+    except (OSError, EOFError, KeyError, ValueError, zipfile.BadZipFile):
+        return False
+
+
+def wanted(data, pilot):
+    """[(clip, row)] of the half-minutes to fetch: three of each cell and one or two spares."""
+    with (data / f"draw{'-pilot' * pilot}.csv").open() as f:
+        rows = [r | {"set": "p" * pilot} for r in csv.DictReader(f)]
+    rows = [r for r in rows if int(r["order"]) <= PER + 1 + (r["kind"] == CLASSES[0])]
+    return [(data / "clips" / f"{r['id']}{r['set']}.npz", r) for r in rows]
+
+
+def complete(data, pilot):
+    """Stops unless every wanted half-minute is there: a spare must replace silence, never a broken download."""
+    jobs = wanted(data, pilot)
+    bad = [path.stem for path, row in jobs if not intact(path, row)]
+    if bad or not jobs:
+        raise SystemExit(f"{len(bad)} of {len(jobs)} half-minutes are missing (first: {(bad or ['none drawn'])[0]}); run fetch{' --pilot' * pilot} again")
+
+
 def fetch_one(job):
-    data, row = job
-    out = data / "clips" / f"{row['id']}{row['set']}.npz"
-    if out.exists():
+    """Keeps the clip of one half-minute, or a note that the archive has no such sound. A failure leaves neither."""
+    out, row = job
+    if intact(out, row):
         return out.stem, "there"
+
+    def absent(why):
+        out.with_suffix(".none").write_text(f"{moment(row)}: {why}")
+        return out.stem, why
+
+    out.with_suffix(".none").unlink(missing_ok=True)
     day, start = dt.date.fromisoformat(row["date"]), int(row["second"]) - MARGIN
     long = SPAN + 2 * MARGIN
     try:
@@ -204,33 +257,92 @@ def fetch_one(job):
         at = dt.datetime.combine(day, dt.time()) + dt.timedelta(seconds=start)
         held = [q for q in names(day) if q[0] <= at]
         if not held:
-            return out.stem, "no 256 kHz file"
+            return absent("no 256 kHz file")
         begun, url = held[-1]
         into = (at - begun).total_seconds()
         x, fast = pcm(url, into, long)
-    except (OSError, ValueError) as e:
-        return out.stem, f"failed {e}"
+    except urllib.error.HTTPError as e:
+        return absent(str(e)) if e.code in (404, 416) else (out.stem, f"FAILED {e}")  # no such file, or it ends before
+    except (OSError, ValueError, http.client.HTTPException) as e:
+        return out.stem, f"FAILED {e!r}"
     if rate != 16000 or fast != 256000 or len(x) < long * fast or len(low) < long * rate:
-        return out.stem, "file ends"
+        return absent("file ends")
     if np.mean(low == low[0]) > 0.01 or low.std() == 0:
-        return out.stem, "no sound"
+        return absent("no sound")
     ahead, fit = shift(low, resample_poly(x, 1, 16))
     x = resample_poly(x, 25, 128).astype(np.float32)
     part = out.with_suffix(".part")
     with part.open("wb") as f:
-        np.savez(f, x=x, shift=ahead, fit=fit, clicks=finder(x), start=start, url=url)
+        np.savez(f, x=x, shift=ahead, fit=fit, clicks=finder(x), start=start, url=url, moment=moment(row))
     part.rename(out)
     return out.stem, f"shift {ahead:.4f} fit {fit:.2f}"
 
 
+def each(work, jobs, procs):
+    if procs == 1:
+        yield from map(work, jobs)
+    else:
+        with multiprocessing.Pool(procs) as pool:
+            yield from pool.imap_unordered(work, jobs)
+
+
 def fetch(data, pilot, procs):
     (data / "clips").mkdir(exist_ok=True)
-    rows = list(csv.DictReader((data / f"draw{'-pilot' * pilot}.csv").open()))
-    for r in rows:
-        r["set"] = "p" * pilot
-    with multiprocessing.Pool(procs) as pool:
-        for name, note in pool.imap_unordered(fetch_one, [(data, r) for r in rows if int(r["order"]) <= PER + 1 + (r["kind"] == CLASSES[0])]):
-            print(name, note, flush=True)
+    for name, note in each(fetch_one, wanted(data, pilot), procs):
+        print(name, note, flush=True)
+    complete(data, pilot)
+
+
+def listed():
+    """[(git hash, name)] of the authors' daily detections up to 10 December 2018."""
+    return [line.split() for line in (HERE / "monterey-accuracy-raw.txt").read_text().splitlines()]
+
+
+def kept(data, name):
+    return data / "raw" / name.replace(".wav.Table01.txt", ".tsv.gz")
+
+
+def detections(data):
+    """{date: file} of the daily detections, only if every listed one is there. Each file names its source in its first line."""
+    out, bad = {}, []
+    for digest, name in listed():
+        path = kept(data, name)
+        try:
+            with gzip.open(path, "rt") as f:
+                whole = f.readline() == f"# {digest}\n"
+        except (OSError, EOFError):
+            whole = False
+        if whole:
+            out[dt.datetime.strptime(name[5:13], "%Y%m%d").date()] = path
+        else:
+            bad.append(name)
+    if bad:
+        raise SystemExit(f"{len(bad)} of {len(bad) + len(out)} daily detections are missing (first: {bad[0]}); run raw again")
+    return out
+
+
+def raw_one(job):
+    """Begin, end and occupancy of the spectrogram rows of one day, if the file is the listed one."""
+    data, digest, name = job
+    try:
+        text = get(f"{RAW}{name[5:9]}/{name}")
+    except (OSError, http.client.HTTPException) as e:
+        return name, f"FAILED {e!r}"
+    if hashlib.sha1(b"blob %d\0" % len(text) + text).hexdigest() != digest:
+        return name, "FAILED: not the listed content"
+    rows = [q for q in (line.split("\t") for line in text.decode().splitlines()) if len(q) > 7 and q[1].startswith("Spectrogram")]
+    part = kept(data, name).with_suffix(".part")
+    with gzip.open(part, "wt") as f:
+        f.write(f"# {digest}\n" + "".join(f"{q[3]}\t{q[4]}\t{q[7]}\n" for q in rows))
+    part.rename(kept(data, name))
+    return name, f"{len(rows)} rows"
+
+
+def raw(data, procs):
+    (data / "raw").mkdir(exist_ok=True)
+    for name, note in each(raw_one, [(data, *q) for q in listed()], procs):
+        print(name, note, flush=True)
+    detections(data)
 
 
 def template(data):
@@ -337,6 +449,8 @@ def sheets(data, pilot):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    complete(data, pilot)
+    complete(data, True)  # the planted clicks come from the pilot
     items, windows = collect(data, pilot)
     waves, rng = template(data), np.random.default_rng(SEED + 2)
     out = data / f"sheets{'-pilot' * pilot}"
@@ -374,6 +488,7 @@ def train(data):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    complete(data, True)
     rows = [r for r in csv.DictReader((data / "draw-pilot.csv").open()) if r["kind"] == CLASSES[0]]
     clips = [p for r in rows if (p := data / "clips" / f"{r['id']}p.npz").exists()]
     waves, rng, want = template(data), np.random.default_rng(SEED + 3), 0
@@ -400,7 +515,8 @@ def pulses(data):
     """Listed clicks our finder has, against the same clicks moved by 0.2-0.4 s, and our pulses the table and the raw
     detections have, by class and loudness. Writes one row per half-minute, prints totals with limits by visit."""
     rng, rows = np.random.default_rng(SEED + 4), []
-    clicks = table(data)[1]
+    clicks, daily = table(data)[1], detections(data)
+    complete(data, False)
     for w in csv.DictReader((HERE / "monterey-accuracy-windows.csv").open()):
         if float(w["fit"]) < MATCHED:
             continue
@@ -411,8 +527,7 @@ def pulses(data):
         inside = own[(own[:, 0] >= second) & (own[:, 0] < second + SPAN)]
         t = clicks.get(day, np.array([]))
         part = t[(t >= second) & (t < second + SPAN)]
-        path = data / "raw" / f"MARS-{day:%Y%m%d}T000000Z-16kHz.tsv.gz"
-        raw = np.loadtxt(path, ndmin=2, delimiter="\t")[:, 0] if path.exists() else np.array([])
+        raw = np.loadtxt(daily[day], ndmin=2, delimiter="\t")[:, 0] if day in daily else np.array([])
         has = lambda some, u: np.array([np.abs(some - q).min(initial=9) <= SAME for q in u], bool)
         moved = part + rng.uniform(0.2, 0.4, len(part)) * rng.choice([-1, 1], len(part))
         row = [w["id"], w["visit"], w["year"], w["kind"], len(part), has(own[:, 0], part).sum(), has(own[:, 0], moved).sum()]
@@ -538,10 +653,73 @@ def score(judges, loose=False):
     print("daily 16 kHz file against 256 kHz file, s:", {float(a): int(b) for a, b in zip(*np.unique(whole.round(3), return_counts=True))})
 
 
+def refusal(step, *args):
+    try:
+        step(*args)
+    except SystemExit as e:
+        return str(e.code)
+    raise AssertionError(f"{step.__name__} accepted a partial set")
+
+
+def self_test():
+    """Made-up sound and detections, no network. A broken download must stop fetch, raw and every step that reads them."""
+    rng, day = np.random.default_rng(0), dt.date(2016, 5, 4)
+
+    def wav(rate, seconds):
+        form = b"".join(n.to_bytes(k, "little") for n, k in ((1, 2), (1, 2), (rate, 4), (2 * rate, 4), (2, 2), (16, 2)))
+        x = rng.normal(0, 500, rate * seconds).astype("<i2").tobytes()
+        return b"RIFF" + bytes(4) + b"WAVEfmt " + (16).to_bytes(4, "little") + form + b"data" + len(x).to_bytes(4, "little") + x + bytes(4096)
+
+    high = HIGH.format(2016)
+    page = "<Key>05/MARS_20160504_000000.wav</Key>"
+    web = {f"{LOW}2016/05/MARS-20160504T000000Z-16kHz.wav": wav(16000, 60), f"{high}05/MARS_20160504_000000.wav": wav(256000, 60)}
+    broken = set()
+
+    def fake(url, first=None, last=None, tries=6):
+        if url in broken:
+            raise http.client.IncompleteRead(b"")
+        if "list-type" in url:
+            return page.encode() if "20160504" in url else b""
+        if url not in web or (first or 0) >= len(web[url]):
+            raise urllib.error.HTTPError(url, 416 if url in web else 404, "not there", None, None)
+        return web[url][first : None if last is None else last + 1]
+
+    with tempfile.TemporaryDirectory() as folder, mock.patch.dict(globals(), get=fake):
+        data = Path(folder)
+        for name in ("draw.csv", "draw-pilot.csv"):  # one half-minute, one on a day without a file, one past the end
+            rows = [(0, day, 6), (1, "2016-05-06", 6), (2, day, 600)]
+            (data / name).write_text("id,date,second,kind,order\n" + "".join(f"{i},{d},{s},silent,1\n" for i, d, s in rows))
+        broken.add(f"{high}05/MARS_20160504_000000.wav")
+        for step in ((fetch, data, False, 1), (sheets, data, False)):
+            assert refusal(*step).startswith("1 of 3 half-minutes are missing (first: 0)"), step
+        assert refusal(train, data).startswith("3 of 3")
+        broken.clear()
+        fetch(data, False, 1)  # with every download whole it ends without an error; silence of the archive is no gap
+        assert sorted(p.name for p in (data / "clips").iterdir()) == ["0.npz", "1.none", "2.none"]
+        clip = data / "clips" / "0.npz"
+        clip.write_bytes(clip.read_bytes()[:-100])
+        assert refusal(sheets, data, False).startswith("1 of 3")
+        (data / "draw.csv").write_text(f"id,date,second,kind,order\n1,{day},6,silent,1\n")  # a clip or note of another draw
+        assert refusal(sheets, data, False).startswith("1 of 1")
+        (data / "clicks_soldeg.csv").write_text("cut off")
+        assert refusal(table, data).startswith("clicks_soldeg.csv is cut off")
+
+        text = b"1\tSpectrogram 1\t1\t0.5\t0.6\t0\t0\t1.0\n2\tWaveform 1\t1\t0.5\t0.6\t0\t0\t1.0\n"
+        some = [(hashlib.sha1(b"blob %d\0" % len(text) + text).hexdigest(), f"MARS-2016050{k}T000000Z-16kHz.wav.Table01.txt") for k in (4, 5)]
+        web.update({f"{RAW}2016/{some[0][1]}": text, f"{RAW}2016/{some[1][1]}": text[:-9]})  # the second is cut off
+        with mock.patch.dict(globals(), listed=lambda: some):
+            assert refusal(raw, data, 1).startswith("1 of 2 daily detections are missing (first: MARS-20160505")
+            web[f"{RAW}2016/{some[1][1]}"] = text
+            raw(data, 1)
+            assert np.loadtxt(detections(data)[day], ndmin=2, delimiter="\t").tolist() == [[0.5, 0.6, 1.0]]
+        assert refusal(detections, data).startswith("1197 of 1197")
+    print("self-test passed")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
-    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "train", "pulses", "score"))
+    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "train", "raw", "pulses", "score", "test"))
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--procs", type=int, default=2)
     a = ap.parse_args()
@@ -553,6 +731,10 @@ def main():
         score(["judge3"], True)
     elif a.step == "pulses":
         pulses(a.data)
+    elif a.step == "raw":
+        raw(a.data, a.procs)
+    elif a.step == "test":
+        self_test()
     elif a.step == "train":
         train(a.data)
     elif a.step == "sheets":

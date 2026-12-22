@@ -20,3 +20,15 @@ We have seen the score of both, so choosing between them now would be a choice b
   listed clicks is unknown. All others match with 0.6 or more.
 
 The reading of the outcomes in the plan does not change.
+
+## Added on 22 December 2026, after the result: a partial download is refused
+
+The programs accepted broken downloads. `fetch` only printed a failure and ended without an error. `sheets` then left out the
+missing half-minute or took a spare for it, as if the archive had no sound there. `pulses` and the rule program counted a
+missing day of detections as a day without any, and the old download loop hid such failures.
+
+Now `fetch` and `raw` end with an error if anything failed, and every later step stops unless all of it is there. Only an
+answer of the archive that it has no such file or no sound at that time counts as absent.
+
+Everything was fetched again with the new programs: key, half-minutes, pulse counts and the rule's output are the same byte for
+byte. No date after 10 December 2018 was opened, and no number of the result changes.

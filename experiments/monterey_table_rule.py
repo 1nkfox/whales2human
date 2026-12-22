@@ -2,7 +2,8 @@
 
 What the released Monterey click table's own rule does to pace. The authors' presence.R (S470O) keeps a detection when its
 gap, rounded to the nearest quarter second, equals that of its neighbours in a run of six or more. DATA_DIR/clicks_soldeg.csv
-is the released table, DATA_DIR/raw/*.tsv.gz are the authors' daily detections of 2015-2018, spectrogram rows only.
+is the released table, DATA_DIR/raw/*.tsv.gz are the authors' daily detections of 2015-2018, spectrogram rows only, from
+`monterey_accuracy.py DATA_DIR raw`. It stops unless every listed day is there.
 
 Prints 1. whether the rule rebuilds the released rows, 2. what it does to planted trains, 3. what it does to runs in the
 real detections that are found by a rule equally strict at every pace. Added after the plan: 4. released runs as
@@ -10,7 +11,6 @@ even as a machine.
 Dates after 10 December 2018 are never opened.
 """
 
-import datetime as dt
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -84,11 +84,8 @@ def main(data):
     per = defaultdict(lambda: np.zeros(3))
     bins, edges = np.zeros((2, 28)), np.linspace(LEAST, SLOWEST + STEP / 2, 29)
     spreads = defaultdict(lambda: ([], []))
-    first, even, rows_in = dt.date(2015, 8, 1), [], 0
-    for path in sorted((data / "raw").glob("*.tsv.gz")):
-        day = dt.datetime.strptime(path.name[5:13], "%Y%m%d").date()
-        if not first <= day <= ma.LAST or not path.stat().st_size:
-            continue
+    even, rows_in = [], 0
+    for day, path in sorted(ma.detections(data).items()):
         rows = np.loadtxt(path, ndmin=2, delimiter="\t")
         if len(rows) < RUN + 1:
             continue
