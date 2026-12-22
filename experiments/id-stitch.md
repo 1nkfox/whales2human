@@ -129,3 +129,57 @@ and [filter e66bc83da](https://github.com/alitsvin/whales2human/blob/e66bc83da04
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch_auto.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py ../research-id-detector/experiments/id_detector.py ../research-id-clutter/experiments/id_clutter.py
 ```
+
+## All ten partitions after scoring
+
+The original rule excludes 138 true partitions. Instead of joining two
+predictions, [score every possible pair of triples](id_stitch_direct.py).
+The addendum at 35a46ce7b specifies the feature pools. Fit on 1,224
+six-mark May examples, 245 positives, with one binary example per
+partition. Test all 1,327 Remote examples. Rank the best logit per
+sequence. The probabilities are not calibrated for deployment.
+
+Each column uses 132 proposals. Gained and lost compare exact hits
+with the 123 originally correct. New pattern counts hits the previous
+rule could never express. T is timing, L level and S shape.
+
+| Budget | Model | Hits | Distinct pairs | Gained | Lost | New pattern | Single splits |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Global |T|46|43|22|99|5|25|
+| Global |L|122|55|68|69|32|2|
+| Global |TL|126|65|65|62|34|1|
+| Global |TLS|128|74|44|39|39|2|
+| Group |T|48|46|23|98|5|26|
+| Group |L|118|61|55|60|37|3|
+| Group |TL|123|70|53|53|32|3|
+| Group |TLS|127|73|42|38|37|3|
+
+An independent recount reproduced all four arms. The four additional
+group-budget hits disappeared on omitting CETI23-203. Every other
+single omission retained four. The planned robustness check failed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch_direct.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py
+```
+
+## Automatic search with all partitions
+
+Apply the same direct scores to 2,753 six-mark sequences from the learned
+filter. Compare to the original 44 hits (26 distinct pairs) at 130
+proposals. Only 134 positives retained all six aligned marks before
+scoring. Use the same definition of an exact hit.
+
+| Model | Global hits / pairs | Gained / lost | Group hits / pairs | Gained / lost | Omit group gain range |
+|---|---:|---:|---:|---:|---:|
+| T |14 / 14|8 / 38|11 / 11|8 / 41|−33 to −10|
+| L |36 / 21|16 / 24|29 / 18|12 / 27|−16 to −2|
+| TL |42 / 26|20 / 22|35 / 23|15 / 24|−10 to −1|
+| TLS |44 / 28|14 / 14|43 / 26|12 / 13|−3 to +1|
+
+The annotated advantage disappeared on detected peaks. Overlapping
+windows, shared training and the original selection of recording groups
+make these paired sensitivities. No improvement on new audio is inferred.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch_search.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py ../research-id-detector/experiments/id_detector.py ../research-id-clutter/experiments/id_clutter.py
+```
