@@ -39392,3 +39392,7 @@ Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
 
+
+## T-737 wearer-onset boundary and assignment audit
+
+[Results and exact replay](wearer-onset-direction/README.md) · [Plan](wearer-onset-direction/plan.md) · [#1715](https://github.com/DenisSergeevitch/whales2human/pull/1715). Uses the two pinned T-737 tables. Run the standard-library scorer with Python 3.11+. Expect 930 eligible starts, lag hazard multiplier 3.03880865, lead 1.95293173 and ratio 1.55602400.
