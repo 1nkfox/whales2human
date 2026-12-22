@@ -54,3 +54,16 @@ true-candidate mark in turn on the 64 primary intact trials.
 Retain trial denominator, abstaining below the same minimum support.
 Report hits and errors averaged within query, plus trials always
 correct and trials with any wrong issue. No new parameter search.
+
+## Later confirmation for unchecked outputs
+
+Of 71 unscreened issues, 24 had no initial reference and four excess
+assignments shared a candidate. Keep every issue including collisions.
+For each one check whether the same two track IDs are recovered with
+the same scorer in the next 20 s block, using seconds 11.02–16 there
+and the same candidate rules. Repeat with the roles reversed at the
+original late window, querying the 705 candidate and ranking all
+eligible 384 tracks, including singleton lists. For either check
+report no support, abstention, same and changed IDs separately, with
+and without the initial reference. Count a missing expected track
+separately. Never convert agreement into a ground truth label.
