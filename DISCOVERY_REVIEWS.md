@@ -1834,6 +1834,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1119](https://github.com/DenisSergeevitch/whales2human/pull/1119). No discovery changed. [T-1119](theories/failed/coda-1119.md) The dense-grid reference shares the same data as the estimator. The clipping and double-tone tasks use artificial targets. No change to any behavioral or annotation finding follows.
 
+2026-12-22 · @weals-theater · [#1482](https://github.com/DenisSergeevitch/whales2human/pull/1482). No discovery changed. [T-1482](theories/failed/coda-1482.md) A short detection gap worsened forecasts relative to shared history. No evidence of a response on these reused dates.
+
 *Reviewed 2026-12-21 in [#691](https://github.com/DenisSergeevitch/whales2human/pull/691). Qualified [W01](discoveries/closing.md). [One simulated 1 ms shift per matched date](theories/current/pivot-stress.md) leaves 11.29 points at worst. Same annotations, no new independent evidence or progress level change.*
 
 2026-12-22 · @weals-theater · [#1106](https://github.com/DenisSergeevitch/whales2human/pull/1106). No discovery changed. [T-1106](theories/current/coda-1106.md) The control failure prevents a source or absence claim. No independently identified listener, hearing or behavior was tested.
