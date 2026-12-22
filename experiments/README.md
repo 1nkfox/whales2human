@@ -6078,6 +6078,37 @@ for the array. Look for 0/9 wins on 1987 cue cases, zero joint
 passes at true alignment, and 11, 69 and 1,984 verified rows
 including controls and shifts.
 
+## Accuracy of the Monterey click table
+
+[Results](monterey-accuracy-card.md) · [Plan](monterey-accuracy-plan.md) · [note](monterey-accuracy-note.md)
+· [reserved visits](monterey-accuracy-reserved.csv). Needs numpy 2.3.5, scipy 1.16.3 and matplotlib.
+The marks and the key are here, so the score needs no download (`D` can be any folder):
+
+```sh
+python3 -s -E experiments/monterey_accuracy.py "$D" score
+```
+
+Expect the first part of [this file](monterey-accuracy-score.txt): judge 3 calls 13 of 27 loud planted
+clicks and 0 of 48 empty moments a click, "judging usable: False".
+
+For the rule, `D` holds the pinned [table](../SOURCES.md#s470o-monterey-catalogue) as `clicks_soldeg.csv` and the
+authors' daily detections of 2015 to 2018, cut to begin, end and occupancy of the spectrogram rows:
+
+```sh
+U=https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54
+curl -fsS "$U/outputs/files/acoustic_outputs/clicks_soldeg.csv" -o "$D/clicks_soldeg.csv"
+mkdir -p "$D/raw"
+for d in $(python3 -c "import datetime as d; a=d.date(2015,8,1); print(*[(a+d.timedelta(i)).strftime('%Y%m%d') for i in range(1228)])"); do
+  f="MARS-${d}T000000Z-16kHz"
+  curl -fsS "$U/data/BLED/${d%????}/$f.wav.Table01.txt" 2>/dev/null | awk -F'\t' '$2 ~ /^Spectrogram/{print $4"\t"$5"\t"$8}' | gzip > "$D/raw/$f.tsv.gz"
+done
+python3 -s -E experiments/monterey_table_rule.py "$D"
+```
+
+Expect 415,537 rows rebuilt with none missing or extra. Days without a file leave an empty archive, which is skipped.
+The sound steps are `draw --pilot`, `fetch --pilot`, `draw`, `fetch`, `train`, `sheets` and `pulses`. They stream
+about 14 GB from MBARI. `sheets` writes key and half-minutes anew. The pictures are not included.
+
 ## Monterey overlap
 
 [Result](../theories/current/monterey-overlap.md) · [Plan](monterey-overlap-plan.md)

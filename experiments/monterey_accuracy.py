@@ -8,6 +8,8 @@ draw     draws the half-minutes by seed (add --pilot for the few used to set up 
 fetch    streams their sound, finds clicks, keeps small numbered clips in DATA_DIR/clips (--procs N)
 sheets   shuffles the marks to be judged, writes them to monterey-accuracy-key.csv and draws them under numbers alone
 train    draws 24 pilot marks with their answers, planted clicks and empty moments only, to show a new judge first
+pulses   added after the judging failed: what our finder and the table share without any judge, with a shifted control;
+         needs the clips and DATA_DIR/raw, the authors' daily detections (see monterey_table_rule.py)
 score    joins monterey-accuracy-marks.csv (number, one column per judge: click, unsure or no) to the key; no sound needed
 
 Times after 2018 are cut to their date when the table is read. Needs numpy, scipy and matplotlib.
@@ -394,6 +396,60 @@ def train(data):
         plt.close(fig)
 
 
+def pulses(data):
+    """Listed clicks our finder has, against the same clicks moved by 0.2-0.4 s, and our pulses the table and the raw
+    detections have, by class and loudness. Writes one row per half-minute, prints totals with limits by visit."""
+    rng, rows = np.random.default_rng(SEED + 4), []
+    clicks = table(data)[1]
+    for w in csv.DictReader((HERE / "monterey-accuracy-windows.csv").open()):
+        if float(w["fit"]) < MATCHED:
+            continue
+        with np.load(data / "clips" / f"{w['id']}.npz") as z:
+            own = z["clicks"]
+        day, second = dt.date.fromisoformat(w["date"]), int(w["second"])
+        own = own + [second - MARGIN - float(w["ahead"]) - START, 0]  # on the clock of the table
+        inside = own[(own[:, 0] >= second) & (own[:, 0] < second + SPAN)]
+        t = clicks.get(day, np.array([]))
+        part = t[(t >= second) & (t < second + SPAN)]
+        path = data / "raw" / f"MARS-{day:%Y%m%d}T000000Z-16kHz.tsv.gz"
+        raw = np.loadtxt(path, ndmin=2, delimiter="\t")[:, 0] if path.exists() else np.array([])
+        has = lambda some, u: np.array([np.abs(some - q).min(initial=9) <= SAME for q in u], bool)
+        moved = part + rng.uniform(0.2, 0.4, len(part)) * rng.choice([-1, 1], len(part))
+        row = [w["id"], w["visit"], w["year"], w["kind"], len(part), has(own[:, 0], part).sum(), has(own[:, 0], moved).sum()]
+        for a, b in zip(STEPS, (*STEPS[1:], 99)):
+            u = inside[(inside[:, 1] >= a) & (inside[:, 1] < b), 0]
+            row += [len(u), has(t, u).sum(), has(raw, u).sum()]
+        rows.append(row)
+    head = "id visit year kind listed found moved".split() + [f"{n}{a}" for a in STEPS for n in ("own", "listed", "raw")]
+    with (HERE / "monterey-accuracy-pulses.csv").open("w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow(head)
+        out.writerows(rows)
+    column = {h: np.array([r[i] for r in rows]) for i, h in enumerate(head)}
+
+    def share(top, bottom, use):
+        units = defaultdict(lambda: np.zeros(2))
+        for u, a, b in zip(column["visit"][use], column[top][use], column[bottom][use]):
+            units[u] += (a, b)
+        v = np.array(list(units.values()))
+        some = v[rng.integers(0, len(v), (2000, len(v)))].sum(1)
+        low, high = np.nanpercentile(some[:, 0] / np.maximum(some[:, 1], 1), [2.5, 97.5])
+        a, b = v.sum(0)
+        return f"{a:.0f}/{b:.0f} = {a / max(b, 1):.2f} ({low:.2f} to {high:.2f})"
+
+    whole = np.ones(len(rows), bool)
+    print("listed clicks where our finder has a pulse:", share("found", "listed", whole))
+    print("the same moved by 0.2-0.4 s:", share("moved", "listed", whole))
+    for y in ("2015", "2016", "2017", "2018"):
+        print(" ", y, share("found", "listed", column["year"] == y))
+    for a in STEPS:
+        print(f"our pulses of {a} dB or more, up to the next step:")
+        for k in CLASSES:
+            use = column["kind"] == k
+            print(f"  {k}: {column[f'own{a}'][use].sum() / use.sum():.1f} per half-minute, listed", end=" ")
+            print(share(f"listed{a}", f"own{a}", use), "| raw detections", share(f"raw{a}", f"own{a}", use))
+
+
 def real(marks, loose=False):
     """A mark is a click when the judges' mean is 0.75 or more: click 1, unsure 0.5, no 0. Loose: 0.5 is enough."""
     return np.mean([{"click": 1, "unsure": 0.5, "no": 0}[m] for m in marks]) >= (0.5 if loose else 0.75)
@@ -479,13 +535,13 @@ def score(judges, loose=False):
     print("5 to 95%:", *np.round(np.percentile(each, [5, 95]), 1))
     print("listed clicks that our finder has:", sum(map(len, off)), "of", sum(int(w["table"]) for w in windows))
     whole = np.array([float(w["ahead"]) for w in windows])
-    print("daily 16 kHz file against 256 kHz file, s:", dict(zip(*np.unique(whole.round(3), return_counts=True))))
+    print("daily 16 kHz file against 256 kHz file, s:", {float(a): int(b) for a, b in zip(*np.unique(whole.round(3), return_counts=True))})
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
-    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "train", "score"))
+    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "train", "pulses", "score"))
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--procs", type=int, default=2)
     a = ap.parse_args()
@@ -495,6 +551,8 @@ def main():
         for judges in (["judge3"], ["judge1"], ["judge2"], ["judge1", "judge2"]):  # judge3 decides, see the note
             score(judges)
         score(["judge3"], True)
+    elif a.step == "pulses":
+        pulses(a.data)
     elif a.step == "train":
         train(a.data)
     elif a.step == "sheets":
