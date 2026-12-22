@@ -37775,3 +37775,27 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+## Turning after one's own coda
+
+[Turning after one's own coda](../theories/current/caller-own-turn.md) asks
+whether the wearer's own coda forecasts its own 10 s net heading change
+beyond a rival built from its own motion, posture and calling.
+[Plan](caller-own-turn-plan.md) (committed first),
+[development freeze](caller-own-turn-dev.md) (committed before the held run).
+It uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` and 22
+[S06](../SOURCES.md#s06-depth-and-posture) v2 prh files, all SHA-256 pinned in
+the script. `D` holds `S01/retag.csv` and `S06/`.
+
+```sh
+python3 -I experiments/caller_own_turn.py --retag "$D/S01/retag.csv" --tags "$D/S06" --dev
+python3 -I experiments/caller_own_turn.py --retag "$D/S01/retag.csv" --tags "$D/S06" --held
+python3 -I experiments/caller_own_turn_check.py "$D/S01/retag.csv" "$D/S06"
+```
+
+`--dev` prints 2,149 development points (633 cue), C1 gain +0.1291 (5/7),
+C2 −4.6066 and `chosen C1`. `--held` (about a minute) prints 264 held points
+(51 cue), held gain +2.8292 on 3/4 scored dates, rotation p = 0.126, placebo
++3.5693, and `INCONCLUSIVE`. The check script is separate code. It prints the
+same gains, placebo +3.5693, rotation p 0.120 and `RECOUNT VERDICT: INCONCLUSIVE`.
+No manual steps.
+
