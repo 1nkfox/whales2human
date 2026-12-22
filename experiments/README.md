@@ -40294,3 +40294,21 @@ for f in closing_word checks recount break_silence; do python3 experiments/closi
 ```
 
 Expect 460 decisions, 28 silences and p .8002. The recount gives the same counts and p .8637. `break_silence.py` and the ranges in `checks.py` were written after the score. No step is manual.
+
+## Listener map
+
+[Result](../theories/current/listener-map.md) · [Plan](listener-map/plan.md) · [Plan output](listener-map/plan-output.txt) · [Expected output](listener-map/output.txt).
+Needs the 13 S06 files in `$D/S06`, `clall.txt` (S429C) and the S19A table as `$D/retag.csv`. Python 3.12.16, numpy, scipy. Each step takes 15 s to 2 min on 8 cores.
+
+```sh
+P="$D/env/bin/python"; E=experiments/listener-map; A="$D/S06 $D/clall.txt $D/retag.csv"
+$P -B $E/listener_map.py $A --plan
+$P -B $E/listener_map.py $A
+$P -B $E/checks.py $A
+$P -B $E/own_forecasts.py $A
+$P -B $E/trimmed.py $A
+$P -B $E/recount.py $A
+```
+
+Expect p .0390 for the planned map, .5330 after trimming and .384 in the recount. **Corrected:** `$P -B $E/gap.py listener_map $A` (also `checks`, `own_forecasts`, `trimmed`) gives .0360 and .5510. With `--plan` it rewrites `seen.json`, so run that on a copy. `own.json` is the frozen Gulf of California forecast of T-1577.
+
