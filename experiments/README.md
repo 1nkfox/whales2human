@@ -161,6 +161,26 @@ python3 -I -B experiments/continuation_clearance.py "$DATA"
 
 Expect 490 and 110 starts (465 and 67 alternate), no history changes, later MSE .041817 with A vs .041638 for own pace, and `passes False`. Across all 128 later view choices the best nondecreasing common adjustment saves zero on recorded waits. The class script reports a gain from A over a repeat fit of B on 8/128 later label comparisons. The independent check brackets every nonempty upper tail below zero. No manual matching.
 
+## Caller regular-click deceleration and ascent onset
+
+[T-1420 failed report](../theories/failed/caller-ascent.md) · [Frozen plan](caller-ascent-plan.md) (`7f793d8dc`) · [Archive SHA-256 pins](caller-ascent-archives.sha256) · [Derived table](caller-ascent-rows.tsv)
+
+Offline replay of all derived point estimates, bootstrap CIs, censoring bounds, `S_level`, and fresh-minus-stale controls (under 2 s, no external downloads needed; requires Python 3.11+ and NumPy):
+
+```sh
+python3 -I experiments/caller_ascent_replay_table.py
+```
+
+Full reconstruction from external archives (keep `S429C` and `S744A` outside the checkout; see [SOURCES.md](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [SOURCES.md](../SOURCES.md#s744a-azores-click-trains) for download instructions and `S429C` local-use terms):
+
+```sh
+python3 -I experiments/caller_ascent.py --selftest
+python3 -I experiments/caller_ascent.py --s429c-dir "$D/S429C" --s744a-dir "$D/S744A" --out-rows /tmp/caller-ascent-rows.tsv --out-json /tmp/caller-ascent-report.json
+python3 -I experiments/caller_ascent_check.py --s429c-dir "$D/S429C" --s744a-dir "$D/S744A" --primary-json /tmp/caller-ascent-report.json
+```
+
+Expect `VERDICT HELD=INCONCLUSIVE (below support) | TRANSFER=FAILED`, `GoM_held` `dLL=-0.04862` (`314` windows, `12` pos), `NonDominica_transfer` `dLL=-0.00424` (`2,273` windows, `248` pos, `49` dates, `p_rot=1.0000`), `S744A_continuous` `dLL=-0.06461` (`101` windows, `10` pos), and `INDEPENDENT CHECK OK: all 10 panels matched exactly (max diff=3.58e-08).` The offline table replay prints the same point estimates; bootstrap CIs differ slightly (`~0.002`) due to `date_hash8` sort order.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
@@ -319,6 +339,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1071 · Repeat speed after a gap](slower-retries.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
+
+[T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
