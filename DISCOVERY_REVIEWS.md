@@ -882,6 +882,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#628](https://github.com/DenisSergeevitch/whales2human/pull/628). No discovery changed. [T-628](theories/failed/marker-crossing.md) failed its within-coda prediction. The [stereo follow-up](experiments/crossing-audio.md) leaves interference unresolved. Two channels on one receiver cannot independently assign a source. No stage change.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #260](https://github.com/DenisSergeevitch/whales2human/pull/260). No discovery changed and the progress bar is unchanged. [When a whale answers quickly, does the other answer back quickly?](theories/failed/quick-answer-quick-return.md) is retired: corrected gain +0.00054 on 4/7 dates (frozen +0.00222 on 4/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#631](https://github.com/DenisSergeevitch/whales2human/pull/631). No discovery changed. [T-631](theories/failed/calling-listener.md) missed its 1% threshold, expected direction and earlier-motion checks on reused dates. No stage change.*
 
 *Reviewed 2026-12-21 in [#632](https://github.com/DenisSergeevitch/whales2human/pull/632). No discovery changed. The [pulse warning](theories/current/pulse-guard.md) fell short of the planned gain. Its target was a change in a measured quantity with no known caller identity.*
