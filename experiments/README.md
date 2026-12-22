@@ -12908,6 +12908,16 @@ shifts at least as good. The checker reports 216, 36, 144 and 93
 worse predictions. In the CSV after the summary, filter negative
 `gain` for every miss. `row` and `repeat_row` are B and A R row names.
 
+## T-1243 · Projected beat
+
+[Question and input links](../theories/failed/projected-beat.md) · [Plan](projected-beat-plan.md) · [Date scores](projected-beat-dates.csv) · S19A, S06. Python 3.13 with NumPy 2.3.5.
+
+```sh
+python3 -I experiments/projected-beat.py /path/to/retagged.csv
+```
+
+454 focal-first bins in 3,037. Brier rose from 0.108373 to 0.108411 despite beating the delayed cue (0.108920).
+
 ## Overdue beat
 
 [PR #519](https://github.com/DenisSergeevitch/whales2human/pull/519) · [Report](../theories/failed/overdue-beat.md) · [Plan](overdue-beat-plan.md) ·
