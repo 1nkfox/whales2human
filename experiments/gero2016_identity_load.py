@@ -6,8 +6,10 @@ DATA_DIR holds S24G/gero2016_identity_cues_ici.xlsx (Zenodo 4963528, same MD5
 as Dryad doi:10.5061/dryad.ck4h0) and S01/DominicaCodas.csv.
 
 1. Verifies SHA-256 of both inputs.
-2. Reproduces the published counts: 4,116 codas, 21 coda types,
-   '1+1+3' and '5R1' = 65% of codas (Gero et al. 2016, abstract).
+2. Compares with the abstract (Gero et al. 2016): 21 coda types, '1+1+3' and
+   '5R1' = 65% of codas, nine units, six years. The 4,116 row count is the
+   workbook's, not a published figure. Excluding NOISE for the 65% was a
+   choice made after seeing 0.612 over all rows (post hoc, labelled).
 3. Matches each workbook row to S01 DominicaCodas on date, click count,
    duration and ICIs, then compares WhaleID with S01 IDN. This tells whether
    the caller labels are new or already in S01.
@@ -91,6 +93,12 @@ def main(root):
           f"S01 dates {len({k[0] for k in s01})}")
     for k, v in sorted(agree.items()):
         print(f"  {k}: {v}")
+    # Post hoc after review: named codas among unmatched rows, and labels absent from S01.
+    unmatched_named = n - hit - sum(1 for _, r in g.iterrows() if str(r["WhaleID"]) == "0" and not s01.get(
+        (r["day"], int(r["nClicks"]), round(float(r["Length"]), 3)) + tuple(
+            round(float(r[f"ICI{i}"]), 3) for i in range(1, 10))))
+    print(f"post hoc: unmatched rows with a WhaleID {unmatched_named}; workbook labels not in S01 "
+          f"{agree['workbook assigned; S01 IDN 0'] + unmatched_named} of {len(assigned)}")
 
 
 if __name__ == "__main__":

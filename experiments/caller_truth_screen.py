@@ -25,6 +25,9 @@ ENDPOINTS = {
     "hf_dswp": "https://huggingface.co/api/datasets/orrp/DSWP",
     "mendeley_v2_files": "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2",
     "github_ceti": "https://api.github.com/orgs/Project-CETI/repos?per_page=100",
+    # Added post hoc after review: evidence for rows 2 and 8 of the report.
+    "mendeley_v2_meta": "https://data.mendeley.com/public-api/datasets/msvscjgtfp?version=2",
+    "avatars_tree": "https://api.github.com/repos/Project-CETI/avatars-data/git/trees/HEAD?recursive=1",
 }
 # File download probes: only the HTTP status is recorded, the body is discarded.
 PROBES = {
@@ -110,6 +113,21 @@ def main(outdir):
             print("  ", n)
     else:
         print("\nMendeley msvscjgtfp v2 root files: not returned (HTTP", res["mendeley_v2_files"][0], ")")
+
+    d = js("mendeley_v2_meta")
+    if isinstance(d, dict):
+        desc = d.get("description", "")
+        i = desc.lower().find("request")
+        print("\nMendeley v2 description, around 'request':", repr(desc[max(0, i - 200):i + 60]) if i >= 0 else "(no 'request')")
+    else:
+        print("\nMendeley v2 description: not returned (HTTP", res["mendeley_v2_meta"][0], ")")
+
+    d = js("avatars_tree")
+    if isinstance(d, dict) and "tree" in d:
+        dirs = sorted({"/".join(t["path"].split("/")[:2]) for t in d["tree"] if t["type"] == "blob" and "/" in t["path"]})
+        coda = [t["path"] for t in d["tree"] if "coda" in t["path"].lower()]
+        print("\navatars-data tree:", d.get("sha"), len(d["tree"]), "entries; top folders:", dirs[:30])
+        print("  paths containing 'coda':", len(coda), coda[:10])
 
     d = js("github_ceti")
     if isinstance(d, list):

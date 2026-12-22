@@ -2018,7 +2018,7 @@ attribution methods in the [supplement](https://pmc-oa-opendata.s3.amazonaws.com
 Tables S4 and S5 cross-check annual 5R1 totals and ID codes. The
 same authors' [Dryad release](https://datadryad.org/dataset/doi%3A10.5061/dryad.ck4h0)
 of 9 December 2015 lists the interval workbook for this study.
-Metadata only, original archive terms apply. No workbook reused.
+Metadata only, original archive terms apply. No workbook reused by T-785. T-785 also checked the attribution methods in the supplement.
 
 The [caller ground-truth screen](experiments/caller-truth-screen.md)
 (22 December 2026) found that the Dryad file download needs a bearer token
@@ -2033,8 +2033,9 @@ locally as `S24G/gero2016_identity_cues_ici.xlsx`. It has one sheet: 4,116
 rows, 9 units, 78 dates in 2005–2010, and 1,701 codas with a `WhaleID` (17
 whales). Callers were assigned by photo-ID and acoustic size (IPI), as the
 abstract states. 4,056 rows match S01 `DominicaCodas.csv` exactly, and the IDs
-agree wherever both are set. These are the same recordings and largely the
-same labels, not an independent sample. Credit the Dominica Sperm Whale
+agree wherever both are set. 195 of the 1,701 workbook labels are not in S01
+(post hoc count after review), but they use the same method. These are the
+same recordings and largely the same labels, not an independent sample. Credit the Dominica Sperm Whale
 Project field teams for collection and Gero, Whitehead and Rendell for
 annotation and release. Read with
 [gero2016_identity_load.py](experiments/gero2016_identity_load.py). Counts only.
