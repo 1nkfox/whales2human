@@ -9,14 +9,17 @@ import soundfile as sf
 
 
 def examples(row):
-    name = row['first']
-    with np.load(root/'twoarrays-asymmetric'/(Path(name).stem+'.npz')) as z:
+    first,second = ('second','first') if reverse else ('first','second')
+    offset = int(row['offset'])-51
+    shift = offset if reverse else 0
+    name = row[first]
+    with np.load(root/('twoarrays-reverse' if reverse else 'twoarrays-asymmetric')/(Path(name).stem+'.npz')) as z:
         times,labels = z['times'],z['labels']
-    receiver = root/'dual-asymmetric'/row['second']
-    assert sha256(receiver.read_bytes()).hexdigest()==row['second_sha256']
+    receiver = root/'dual-asymmetric'/row[second]
+    assert sha256(receiver.read_bytes()).hexdigest()==row[second+'_sha256']
     sparse = None
     for w in range(9):
-        t = times-w*20
+        t = times-shift-w*20
         seeds = {k:t[(labels==k)&(t>=2)&(t<7)] for k in np.unique(labels)}
         seeds = {k:v for k,v in seeds.items() if len(v)>=5}
         group = ('none','single','multi')[min(len(seeds),2)]
@@ -26,11 +29,11 @@ def examples(row):
         if sparse is None:
             raw,fs = sf.read(receiver,dtype='float32')
             assert raw.shape[1]==4 and fs==16000
-            sparse = peaks.extract(raw[:,1].copy(),listener)[1]-(int(row['offset'])-51)
+            sparse = peaks.extract(raw[:,1].copy(),listener)[1]-(offset-shift)
         p = sparse-20*w
         lags = one.delays(seeds,p[(p>=0)&(p<10)])
         def get(u):
-            return gate.describe(name,row['first_sha256'],u+20*w)
+            return gate.describe(name,row[first+'_sha256'],u+20*w+shift)
         templates = {k:np.stack([get(u) for u in v]) for k,v in seeds.items()}
         for j in np.flatnonzero((t>=12.02)&(t<16)):
             x = get(t[j])
@@ -143,7 +146,8 @@ def report(windows,q,pred):
 
 
 if __name__ == '__main__':
-    src,mono,lag,anchor,gap,root = map(Path,sys.argv[1:])
+    src,mono,lag,anchor,gap,root = map(Path,sys.argv[1:7])
+    reverse = '--reverse' in sys.argv
     sys.path[:0] = [str(d.resolve()) for d in (src,mono,lag,anchor,gap)]
     import adeon_listener as listener
     import id_crossmono_peaks as peaks

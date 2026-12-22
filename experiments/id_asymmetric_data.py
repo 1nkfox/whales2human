@@ -22,11 +22,12 @@ if __name__ == '__main__':
     else:
         index,total = map(int,sys.argv[3:5])
         assert 0<=index<total
-        extract.here = root/f'asymmetric-replay-{index}-{total}'
+        unit = 'second' if '--reverse' in sys.argv else 'first'
+        extract.here = root/f'asymmetric-replay-{unit}-{index}-{total}'
         extract.here.mkdir(exist_ok=True)
         with (extract.here/'id-twoarrays-extra.csv').open('w') as f:
             writer = csv.DictWriter(f,fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows[index::total])
         sys.argv.append('--extra')
-        extract.run(fetch.folder,root/'twoarrays-asymmetric','first')
+        extract.run(fetch.folder,root/('twoarrays-reverse' if unit=='second' else 'twoarrays-asymmetric'),unit)
