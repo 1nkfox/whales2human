@@ -1,6 +1,6 @@
 # T-1406 · Does a listening whale favor one ear?
 
-**No common side, within tight limits.** After another whale's call the wearer of a tag did not roll or turn to one side more than at other times. An average roll of more than about 2 degrees, or a turn of more than about 4 degrees, is unlikely. Each whale leaned a little to a side of its own, but it did so just as much 45 s before the call.
+**No common side was seen, and only large movements are excluded.** After another whale's call the wearer of a tag did not roll or turn to one side more than at other times. A lean of 15 degrees or a turn of 10 degrees after every call would have shown. A lean of 5 degrees would mostly have been missed. Each whale leaned a little to a side of its own, but not only at calls.
 
 2026-12-22 · exploratory, on spent dates · @boris-timofeenko · [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406) · [Plan](../../experiments/which-ear/plan.md) frozen in [defb445](https://github.com/boris-timofeenko/whales2human/commit/defb445a111af448c196e52a48e5d961dfb0972e) before any roll or turn was compared with a call · [Output](../../experiments/which-ear/results/)
 
@@ -22,19 +22,31 @@ A second program with matched moments, medians and sign flips finds no common si
 
 **E3 passed and does not mean listening.** By the plan the guard already speaks against it, since own calls show more of it. We then moved the calls by fixed times.
 
-| Calls of others moved by | −45 s | −10 s | 0 s | +10 s | +30 s |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Size of the side | 1.35 | 1.23 | 1.07 | .86 | .84 |
+| Calls of others moved by, s | −60 | −45 | −30 | −20 | −10 | 0 | +10 | +20 | +30 | +45 | +60 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Size of the side | 1.02 | 1.35 | .89 | 1.07 | 1.23 | 1.07 | .86 | .96 | .84 | .97 | .87 |
 
-The side is strongest *before* the call and fades after it. It belongs to what the whale is doing in the minutes when calls are made.
+The values are uneven, and the call itself does not stand out. That fits a side that belongs to what the whale is doing in the minutes when calls are made. It does not fit a reaction to the call.
 
 ## What this excludes
 
-With a planted lean of 2 degrees after every call E1 passes in 70% of sets, and with 5 degrees in all. For turning, 5 degrees pass in 94% and 2 degrees in 26%. With nothing planted 1 to 2% pass. A larger reaction to a few calls would be diluted and could be missed.
+We wrote a lean or a turn into the movement record for the 10 s after every shifted call, counted overlapping windows once, and fitted the regression again.
+
+| Planted after every call | Lean comes back as | Found | Turn comes back as | Found |
+| --- | ---: | ---: | ---: | ---: |
+| 0 degrees | 0.0 | 2% | −0.1 | 1% |
+| 2 | 0.4 | 5% | 1.3 | 6% |
+| 5 | 1.1 | 16% | 3.4 | 54% |
+| 10 | 1.9 | 67% | 6.6 | 100% |
+| 15 | 2.9 | 97% | 9.5 | 100% |
+
+Most of a real lean is lost because calls follow each other within seconds, so the lean after one call sits in the "before" window of the next. The intervals in the table of results are in these reduced units. They must not be read as limits on the real movement.
+
+**Corrected after review.** The first version added the movement to the finished score and claimed limits of 2 and 4 degrees. [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/1406) found the mistake. With his own planting a lean of 5 degrees came back as 1.8 and was found in 46% of sets. Ours tilts the body through its actual roll and pitch, which gives less.
 
 ## What to preserve
 
-- Lean and heading can be scored with this precision on existing tags. A new listener test on posture can use the same measure.
+- A test of posture needs calls that stand alone. Bunched calls hide four fifths of a lean.
 - Comparing calls with moments minutes away finds differences of *situation*. A shift of half a minute tells them from a reaction.
 
 **Next decisive test.** Use calls whose direction is known. An ear can only be turned toward a caller on one side, so the sign should depend on where the caller is.

@@ -32,6 +32,10 @@ Frozen before any roll or turn was compared with a call. Owner @boris-timofeenko
 
 At shifted times add a roll of 0, 2, 5 or 10 degrees, or a turn of 0, 2, 5 or 10 degrees, during the 10 s after every call. Report how often E1 and E2 find it in 200 sets. At 0 they must pass in at most 4%.
 
+## Changed after review
+
+The sensitivity run now follows the text above: the movement is written into the record before the windows are computed and the regression is fitted again. The first program had added it to the finished score. A size of 15 degrees was added.
+
 ## Checks
 
 A second program with medians in place of means, matched moments in place of the regression and a sign-flip test over dates.
