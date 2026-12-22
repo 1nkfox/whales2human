@@ -9,7 +9,7 @@ from fractions import Fraction
 from pathlib import Path
 import numpy as np
 from buzz_issue_gates import collect
-from buzz_time_direction import fit, weights_mse, PAIRS
+from buzz_time_direction import fit, weights_mse, PAIRS, get_sequence
 from buzz_rdx import read_table
 
 PINS={"buzz_issue_gates.py":"2f6a397e54ae050fc92becfeb8991797025fdbc784dcfbb3b4443b8052aaa1ba",
@@ -110,6 +110,86 @@ def first_cap(info,field="pos"):
         if combine(info,q,field)[2]>=.05:return q
     return None
 
+def matrix_curves(r, flag):
+    """Vectorized same exact cap optimization for both signs; checked against curve."""
+    r=r-np.mean(r);n=len(r)
+    z=np.sort(r[flag==0]);o=np.sort(r[flag==1]);a,b=len(z),len(o)
+    u,v=np.indices((a+1,b+1));m=b+u-v;k=u+v
+    valid=(0<m)&(m<n)
+    s=r[flag==1].sum()
+    pos=s+np.r_[0,np.cumsum(z[::-1])][u]-np.r_[0,np.cumsum(o)][v]
+    neg=s+np.r_[0,np.cumsum(z)][u]-np.r_[0,np.cumsum(o[::-1])][v]
+    positive=np.zeros_like(pos);either=np.zeros_like(pos)
+    positive[valid]=np.maximum(pos[valid],0)**2/(m[valid]*(n-m[valid]))
+    either[valid]=np.maximum(pos[valid]**2,neg[valid]**2)/(m[valid]*(n-m[valid]))
+    ans=[]
+    for g in (positive,either):
+        exact=np.zeros(n+1);np.maximum.at(exact,k,g);ans.append(np.maximum.accumulate(exact))
+    return ans
+
+def shuffle_control(info):
+    """Added after scoring at maintainer request. Randomize cue column only, not histories."""
+    rng=np.random.default_rng(1337001);keys=sorted(info)
+    points=sorted({Fraction(k,info[key]["n"]) for key in keys for k in range(info[key]["n"]+1)})
+    caps=np.array([[q.numerator*info[key]["n"]//q.denominator for q in points] for key in keys])
+    cap5=points.index(Fraction(1,20)) if Fraction(1,20) in points else None
+    if cap5 is None:
+        # Even if 5% is not a breakpoint its floor budget is well defined.
+        cap5=max(i for i,q in enumerate(points) if q<=Fraction(1,20))
+    nper=defaultdict(int)
+    for pair,_ in keys:nper[pair]+=1
+    w=np.array([1/(len(nper)*nper[p]) for p,_ in keys])
+    bias=sum(w[i]*info[key]["bias"] for i,key in enumerate(keys))
+    def scores(curves):
+        g=np.sum([w[i]*c[caps[i]] for i,c in enumerate(curves)],axis=0)
+        return 1-np.sqrt(np.maximum(0,bias-g)/bias)
+    observed=[scores([info[k][f] for k in keys]) for f in ("pos","anysign")]
+    for key in keys:
+        g=info[key]
+        for c,field in zip(matrix_curves(g["r"],g["f"]),("pos","anysign")):
+            np.testing.assert_allclose(c,g[field],atol=1e-8,rtol=0)
+    out=[[],[]]
+    for trial in range(200):
+        curves=[[],[]]
+        for key in keys:
+            g=info[key];f=rng.permutation(g["f"]);assert f.sum()==g["f"].sum()
+            a,b=matrix_curves(g["r"],f)
+            if trial==0:
+                np.testing.assert_allclose(a,curve(g["r"],f,True)[0],atol=1e-8,rtol=0)
+                np.testing.assert_allclose(b,curve(g["r"],f,False)[0],atol=1e-8,rtol=0)
+            curves[0].append(a);curves[1].append(b)
+        for j in (0,1):
+            gain=scores(curves[j]);cap=next(q for q,g in zip(points,gain) if g>=.05)
+            out[j].append((float(gain[cap5]),cap,float(gain[0])))
+    for j,f in enumerate(("pos","anysign")):
+        o=observed[j];minimum=next(q for q,g in zip(points,o) if g>=.05)
+        res=out[j];v=np.array([[g,float(c),z] for g,c,z in res])
+        print("SHUFFLE",f,"seed=1337001 n=200","actual gain@5%",o[cap5],"actual min cap",minimum,
+              "gain@5% percentiles",np.quantile(v[:,0],[.025,.5,.975]).tolist(),
+              "min cap percentiles",np.quantile(v[:,1],[.025,.5,.975]).tolist(),
+              "zero cap gain percentiles",np.quantile(v[:,2],[.025,.5,.975]).tolist(),
+              ">=actual gain",sum(g>=o[cap5] for g,c,z in res),
+              ">=5% gain",sum(g>=.05 for g,c,z in res),
+              "<=actual cap",sum(c<=minimum for g,c,z in res),
+              "range cap",str(min(c for g,c,z in res)),str(max(c for g,c,z in res)))
+    print("SHUFFLE vectorized curves match original for all actual and first shuffled direction/sign curves")
+
+def history_overlap(data,groups):
+    """Count cue minute locators also read by other scored rows' history features."""
+    t=read_table(data);lookup=defaultdict(set)
+    rows=[e for v in groups.values() for e in v]
+    for pair,tags in PAIRS.items():
+        for bt,at in (tags,tags[::-1]):
+            B,A=get_sequence(t,bt),get_sequence(t,at)
+            bi={x:i for i,x in enumerate(B["row"])};ai={x:i for i,x in enumerate(A["row"])}
+            for e in groups[pair,bt]:
+                j,s=bi[e["Brow"]],ai[e["Prow"]]
+                loc=list(B["row"][j-3:j])+list(A["row"][s-3:s])
+                for l in loc:lookup[l].add(e["Brow"])
+    assert len({e["Prow"] for e in rows})==len(rows)
+    print("HISTORY OVERLAP",sum(bool(lookup[e["Prow"]]-{e["Brow"]}) for e in rows),len(rows),
+          "distinct donor flag rows also used by a different scored row")
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data",type=Path);parser.add_argument("--details",type=Path,required=True)
@@ -138,4 +218,6 @@ def main():
             flag,p=witness(g["r"],g["f"],g["pc"][k],True)
             for j,e in enumerate(g["rows"]):
                 w.writerow([pair,rec,e["Brow"],e["Prow"],e["y"],e["joint_p"],g["f"][j],flag[j],p[j]])
+    history_overlap(arg.data,groups)
+    shuffle_control(info)
 if __name__=="__main__":main()
