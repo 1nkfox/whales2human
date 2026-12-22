@@ -3248,6 +3248,33 @@ python3 -I experiments/role_from_voice_check.py "$D/S01/DominicaCodas.csv"
 
 It prints AUC 0.7111, `within-unit perm 62 / 360`, `pooled MW 240 / 2002`, `LOUO ... BA 0.7889`, `guard AUC 0.7778 5 vs 9`, `c* 4.337` and `B specificity 8 / 10`. Its last line, appended in review, prints the pair split `pooled 32 / 45 | same-unit 12 / 15 ... | cross-unit 20 / 30`. The age labels inside both scripts come from [S27G](../SOURCES.md#s27g-gero-thesis) and [S27K](../SOURCES.md#s27k-konrad-thesis); manual decisions are limited to those labels, fixed in the plan before scoring.
 
+## Clan timing
+
+[T-46](https://github.com/DenisSergeevitch/whales2human/pull/46) scores [W01](../discoveries/closing.md) separately inside each vocal clan of the [Pacific archive](../SOURCES.md#s02-pacific-codas), using the `clan_name` column of the source. The [frozen plan](clan-timing-plan.md) came first. [clan_timing.py](clan_timing.py) imports `opening` from closing.py and copies its trigger and peer search, grouping by clan and date. It needs only the standard library and checks SHA-256 before reading.
+
+```sh
+python3 -I experiments/clan_timing.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/DominicaCodas.csv" --by-date experiments/clan-timing-by-date.csv
+```
+
+Expect the implementation check to print **354 eligible, 268/285, matched 123/129 vs 105.17** and `PASS`. Then the frozen per-clan score:
+
+| Clan | Matched | Within two | Expected | Dates up / tied / down | Frozen verdict |
+| --- | ---: | ---: | ---: | --- | --- |
+| PALI | 84 | 84 | 74.00 | 3 / 6 / 0 | holds |
+| RI | 18 | 17 | 17.00 | 0 / 4 / 0 | fails |
+| SH | 17 | 13 | 5.83 | 4 / 6 / 0 | holds |
+
+The pattern line reads `DIALECT-SPECIFIC`, and the next line flags that the failing RI comparator is near its ceiling (expected per forecast 0.94 > 0.90), so the label is not an established difference between clans; the flag was added in review and changes no count or verdict. The rest of the output gives the dates, the field-effort split, the click counts remaining, the heterogeneity permutation (p = 0.2836 with seed 20261220), the counterexamples, W04 per clan and a labelled post hoc follow-up. [clan-timing-by-date.csv](clan-timing-by-date.csv) holds counts only, with expectations in sixths. Read the [argument](../theories/failed/clan-shared-ending.md) before quoting the verdict.
+
+A checking agent wrote [clan_timing_check.py](clan_timing_check.py) from the frozen plan and the launch rule without reading clan_timing.py. It shares no code with it:
+
+```sh
+python3 -I experiments/clan_timing_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+It prints the same implementation check, per-clan counts, verdicts, field-effort splits, exact-one counts, post hoc counts, six misses and heterogeneity statistic 4.212. Its random draws differ, so expect permutation p = 0.2835 and an SH bootstrap interval of 1.00 to 14.33 instead of 2.00 to 14.33. Neither enters the verdict. Both scripts expect the S02 table with SHA-256 `96bbf264…` at `$D/S02/`.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
