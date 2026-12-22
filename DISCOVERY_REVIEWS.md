@@ -1193,3 +1193,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1018](https://github.com/DenisSergeevitch/whales2human/pull/1018). No discovery changed. The [T-39 deployment audit](theories/current/paired-records.md) found that 12 of 56 shared dive numbers fail a depth check. The inspected records add no independent recipient turn and do not change the existing scores or progress bar.*
 
+*Reviewed 2026-12-21 in [#1025](https://github.com/DenisSergeevitch/whales2human/pull/1025). No discovery changed. [Interior order](theories/failed/inner-order.md) shows that two local joins can defeat full-pattern comparisons against an artificial alternative.*
+
