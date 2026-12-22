@@ -816,5 +816,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-527 · Faster search clicks precede a turn reversal](search-reversal.md) | Error rose on average and on April 1. | Verify arrivals and signed turns on new pairs. |
 | [T-566 · Two-way turns](gap-sweep.md) | The gap adjustment raised error on all four dates. | Verify reception on new tags. |
 | [T-568 · Uneven search clicks](search-jitter.md) | Error increased on three of four dates | Verify separate sources and record through pauses |
+| [T-687 · Faster search clicks predict more activity in another whale](search-effort.md) | The March 2 loss outweighed three small gains on both clock readings. B’s own history scored best overall. | Check response sensitivity and clock alignment before interpreting small gains. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
