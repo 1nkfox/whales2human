@@ -48,7 +48,7 @@ def beat_labels(starts, tol):
         if i >= 2:
             s1, p = starts[i - 1], starts[i - 1] - starts[i - 2]
             if PMIN <= p <= PMAX and s - s1 <= REACH:
-                k = ON if min(abs(s - s1 - p), abs(s - s1 - 2 * p)) <= tol else OFF
+                k = ON if min(abs(s - s1 - p), abs(s - s1 - 2 * p)) <= tol + 1e-9 else OFF
         lab.append(k)
         own = []
         if i >= 1:

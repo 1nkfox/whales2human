@@ -76,6 +76,14 @@ def show(name, r):
 
 # ------------------------------------------------------------------ planted worlds
 
+def planted(world, h, m, beats, tag, t):
+    if world.startswith("beat"):                 # "beat 0.5": half hidden, see simulate.py
+        hit = sc.cnt(beats[world][tag], t - 0.5, t + 0.5) > 0
+    else:
+        hit = sc.cnt(np.sort(m["t"]), t - 1, t if world.startswith("sound") else t + 1) > 0
+    return np.where(hit, h, 1.0)
+
+
 def _world(args):
     world, h, seed = args
     G = si.G
@@ -84,9 +92,7 @@ def _world(args):
     for i, (v, base) in enumerate(zip(G["ivs"], G["base"])):
         m = G["M"][v["tag"]]
         t = v["E"] + si.GRID
-        s = np.sort(m["t"])
-        hit = sc.cnt(s, t - 1, t if world.startswith("sound") else t + 1) > 0
-        k = np.where(hit, h, 1.0)
+        k = planted(world, h, m, G["beats"], v["tag"], t)
         haz = base * k / G["scale"][world.split(",")[0], h]
         T = np.searchsorted(np.cumsum(haz) * si.DT, rng.exponential())
         w = si.GRID[T] + (rng.random() - 0.5) * si.DT if T < len(si.GRID) else math.inf
@@ -103,83 +109,111 @@ def _world(args):
     out = []
     for p in (pr, isolate(ivs, pr)):
         q, *_ = fitted(ivs, p, M, G["O"], exact=False)
-        out.append((q["heard off"][0], q["unheard off"][0], *q["R = heard off / unheard off"]))
+        out.append((q["heard off"][0], q["unheard off"][0], *q["R = heard off / unheard off"],
+                    q["heard on"][0]))
     return world, h, out
 
 
-def worlds(ivs, M, O, runs, procs):
+def worlds(ivs, M, O, runs, procs, jobs):
     base = si.baseline(ivs)
-    si.G.update(ivs=ivs, M=M, O=O, base=[base[v["key"]] for v in ivs])
+    names = {w for w, _ in jobs}
+    beats = {w: si.latent_beats(M, float(w.split()[1])) for w in names if w.startswith("beat")}
     scale = {}
-    jobs = [("sound", 2.5), ("joint shift", 2.5), ("joint shift, 30% masked", 2.5)]
-    for w in ("sound", "joint shift"):
-        x = []
-        for v in ivs:
-            t = v["E"] + si.GRID[:120]
-            hit = sc.cnt(np.sort(M[v["tag"]]["t"]), t - 1, t if w == "sound" else t + 1) > 0
-            x.append(np.where(hit, 2.5, 1.0).mean())
-        scale[w, 2.5] = float(np.mean(x))
-    si.G["scale"] = scale
+    for w, h in jobs:
+        w = w.split(",")[0]
+        x = [planted(w, h, M[v["tag"]], beats, v["tag"], v["E"] + si.GRID[:120]).mean()
+             for v in ivs]
+        scale[w, h] = float(np.mean(x))
+    si.G.update(ivs=ivs, M=M, O=O, base=[base[v["key"]] for v in ivs], beats=beats, scale=scale)
     with mp.get_context("fork").Pool(procs) as pool:
-        res = pool.map(_world, [(w, h, s) for w, h in jobs for s in range(runs)], chunksize=4)
+        return pool.map(_world, [(w, h, s) for w, h in jobs for s in range(runs)], chunksize=4)
+
+
+def ordered_worlds(res, jobs, runs):
     print(f"\nPlanted worlds, {runs} runs each. Joint shift here spans 1 s on both sides, so that "
           "its heard side is as strong as the real one.")
     print(f"{'world':26s}{'comparison':>12s}{'heard off':>11s}{'unheard off':>13s}{'R':>7s}"
           f"{'  R 90% range':>14s}{'  share R low > 1':>18s}{'  > 1.43':>9s}")
     for w, h in jobs:
         for k, n in enumerate(("frozen", "isolated")):
-            a = np.array([r[2][k] for r in res if r[0] == w])
+            a = np.array([r[2][k][:5] for r in res if r[0] == w])
             print(f"{w:26s}{n:>12s}{np.median(a[:, 0]):11.2f}{np.median(a[:, 1]):13.2f}"
                   f"{np.median(a[:, 2]):7.2f}{np.quantile(a[:, 2], .05):8.2f}-"
                   f"{np.quantile(a[:, 2], .95):.2f}{(a[:, 3] > 1).mean():18.2f}"
                   f"{(a[:, 3] > 1 / (1 - sc.MASK)).mean():9.2f}")
 
 
+def beat_worlds(res, jobs, runs, real):
+    print(f"\nHow hidden would the beat have to be? {runs} runs each. 'Beat 1' is exactly what "
+          "A's last two\nintervals project, 'beat 0' is A's actual start. h is the planted "
+          f"hazard ratio. Real on/off {real[0]:.2f}, heard off {real[1]:.2f}.")
+    print(f"{'world':10s}{'h':>5s}{'heard on':>10s}{'heard off':>11s}{'on/off':>8s}"
+          f"{'  90% range':>12s}{'  share on/off <= real and heard off >= real':>45s}")
+    for w, h in jobs:
+        a = np.array([[*r[2][0][:1], *r[2][0][5:]] for r in res if r[0] == w and r[1] == h])
+        r = a[:, 1] / a[:, 0]
+        print(f"{w:10s}{h:5.1f}{np.median(a[:, 1]):10.2f}{np.median(a[:, 0]):11.2f}"
+              f"{np.median(r):8.2f}{np.quantile(r, .05):7.2f}-{np.quantile(r, .95):.2f}"
+              f"{((r <= real[0]) & (a[:, 0] >= real[1])).mean():45.3f}")
+
+
 # ------------------------------------------------------------------ masking from two tags
 
 def two_tags(rows, tdate):
-    """Codas credited to the wearer of tag b, looked for on tag a, by their timing against
-    the wearer of a. Clock offset: median over codas matched by count and gaps within 2 ms."""
+    """Does a coda recorded on tag b go missing on tag a when it starts next to a start of
+    a's wearer? Clock: a line through codas matched by count and every gap within 2 ms. A coda
+    that a credits to its own wearer (same count, gaps within 10 ms, start within 50 ms) is set
+    aside: it cannot be another whale's call that a missed. Found = any non-wearer row on a
+    starting within 50 ms. First column: b's own wearer only. Second: every coda on b."""
     by = defaultdict(list)
     for r in rows:
         by[r["tag"]].append(r)
-    tot = defaultdict(lambda: [0, 0])
-    print("\nCodas of a second tagged whale, found on the first whale's tag or not")
+    total = [defaultdict(lambda: [0, 0]) for _ in range(2)]
+    claimed = [0, 0]
+    print("\nCodas on tag b looked for on tag a, by when they start against a's wearer")
     for a in sorted(by):
         for b in sorted(by):
-            if a == b or tdate[a] != tdate[b] or not tdate[a]:
+            if a == b or not tdate[a] or tdate[a] != tdate[b]:
                 continue
             A, B = by[a], by[b]
-            off = sorted(sc.sec(x["start"]) - sc.sec(y["start"]) for x in A for y in B
-                         if x["n"] >= 4 and wj.same_gaps(x, y))
-            if len(off) < 8:
+            off = [(sc.sec(y["start"]), sc.sec(x["start"]) - sc.sec(y["start"]))
+                   for x in A for y in B if x["n"] >= 4 and wj.same_gaps(x, y)]
+            if not off:
                 continue
-            best = max(off, key=lambda o: sum(abs(x - o) < 1.5 for x in off))
-            near = [x for x in off if abs(x - best) < 1.5]
-            if len(near) < 8:
+            best = max(off, key=lambda o: sum(abs(x[1] - o[1]) < 0.25 for x in off))[1]
+            near = np.array([x for x in off if abs(x[1] - best) < 0.25])
+            if len(near) < 20:                       # too few to trust the clock
                 continue
-            o = float(np.median(near))
-            own = np.sort([sc.sec(r["start"]) for r in A if r["focal"] == 1])
-            seen = [(sc.sec(r["start"]), r["n"]) for r in A if r["focal"] != 1]
+            clock = np.polyfit(near[:, 0], near[:, 1], 1)
+            own = [r for r in A if r["focal"] == 1]
+            starts = np.array([sc.sec(r["start"]) for r in own])
+            rest = np.array([sc.sec(r["start"]) for r in A if r["focal"] != 1])
             cov = [(sc.sec(c[0]), sc.sec(c[1])) for c in wj.clusters(A)]
-            res = defaultdict(lambda: [0, 0])
+            res = [defaultdict(lambda: [0, 0]) for _ in range(2)]
             for r in B:
-                if r["focal"] != 1:
-                    continue
-                t = sc.sec(r["start"]) + o
+                t = sc.sec(r["start"])
+                t += np.polyval(clock, t)
                 if not any(x <= t <= y for x, y in cov):
                     continue
-                found = any(abs(t - s) < 0.75 for s, _ in seen)
-                d = t - own
+                same = [w for w, x in zip(own, starts) if abs(x - t) < 0.05 and w["n"] == r["n"]
+                        and all(abs(p - q) < 0.01 * wj.U for p, q in zip(w["gaps"], r["gaps"]))]
+                if same:
+                    claimed[r["focal"] == 1] += 1
+                    continue
+                d = t - starts
                 k = ("after" if ((d > 0) & (d <= 1)).any() else
-                     "before" if ((d < 0) & (d >= -1)).any() else "clear")
-                for z in (res, tot):
-                    z[k][0] += found
-                    z[k][1] += 1
-            print(f"  {b} on {a}: offset {o:9.2f} s from {len(near):3d} matches | "
-                  + ", ".join(f"{k} {res[k][0]}/{res[k][1]}" for k in ("before", "after", "clear")))
-    print("  all pairs: " + ", ".join(f"{k} {tot[k][0]}/{tot[k][1]}"
-                                      for k in ("before", "after", "clear")))
+                     "before" if ((d <= 0) & (d >= -1)).any() else "clear")
+                for z in ([0, 1] if r["focal"] == 1 else [1]):
+                    for x in (res[z], total[z]):
+                        x[k][0] += bool((np.abs(rest - t) < 0.05).any())
+                        x[k][1] += 1
+            f = lambda x: ", ".join(f"{k} {x[k][0]}/{x[k][1]}" for k in ("before", "after", "clear"))
+            print(f"  {b} on {a} ({len(near)} matches, clock within "
+                  f"{1000 * np.abs(near[:, 1] - np.polyval(clock, near[:, 0])).max():.0f} ms): "
+                  f"{f(res[0])} | {f(res[1])}")
+    print(f"  all: {f(total[0])} | {f(total[1])}")
+    print(f"  set aside because both tags credit the same coda to their own wearer: {claimed[1]}; "
+          f"credited to a's wearer and to another voice on b: {claimed[0]}")
 
 
 # ------------------------------------------------------------------ lags
@@ -208,14 +242,40 @@ def lags(ivs, pr, M):
               f"unheard off {cells[2]}  all {cells[3]}")
 
 
+# ------------------------------------------------------------------ the listener's own beat
+
+def own_beat(ivs, pr, M, O):
+    """Does the listener start after an off-beat onset only when it was due to start anyway?"""
+    X = sc.design(ivs, pr, M, O)
+    first = pr[3]
+    due, none = X[:, 10] > 0, X[:, 11] > 0
+    off = X[:, sc.HF].copy()
+    Y = np.column_stack([X, off * none, off * due])     # base column: a known beat, not due
+    cox = sc.Cox(Y, first, [ivs[pr[0][f]]["date"] for f in first])
+    b = cox.fit(list(range(15)))
+    _, J = cox.jackknife(list(range(15)), b)
+    print("\nHeard off-beat onset, by the listener's own beat")
+    size = np.diff(np.append(first, len(X)))
+    for n, w, sel in (("listener not due", {sc.HF: 1}, ~due & ~none),
+                      ("listener due", {sc.HF: 1, 14: 1}, due),
+                      ("no own period", {sc.HF: 1, 13: 1}, none)):
+        o = (off * sel)[first].sum()
+        e = (np.add.reduceat(off * sel, first) / size).sum()
+        print(f"  {n:18s} starts {sel[first].sum():4d}, after an off-beat onset {o:3.0f} against "
+              f"{e:6.2f}, HR " + "{:.2f} ({:.2f}-{:.2f})".format(*sc.hr(*sc.contrast(b, J, w))))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--runs", type=int, default=200)
     ap.add_argument("--procs", type=int, default=2)
+    ap.add_argument("--only", help="tags, to run the two-tag count alone")
     a = ap.parse_args()
     rows, tdate, flagged = sc.load(a.root)
     sc.add_roles(a.root, rows)
+    if a.only == "tags":
+        return two_tags(rows, tdate)
     is_other = lambda r: r["focal"] == 0
     ivs, ctx, M, O = sc.prepare(rows, tdate, flagged, sc.wearer, is_other)
     pr = sc.pairs(ivs)
@@ -226,7 +286,15 @@ def main():
     show("isolated, 0.2-1 s", fitted(ivs, iso, M, O, lo=0.2))
     two_tags(rows, tdate)
     lags(ivs, pr, M)
-    worlds(ivs, M, O, a.runs, a.procs)
+    own_beat(ivs, pr, M, O)
+    jobs = [("sound", 2.5), ("joint shift", 2.5), ("joint shift, 30% masked", 2.5)]
+    ordered_worlds(worlds(ivs, M, O, a.runs, a.procs, jobs), jobs, a.runs)
+    jobs = [("beat 1", 2.5), ("beat 1", 5.0), ("beat 0.75", 2.5), ("beat 0.75", 5.0),
+            ("beat 0.5", 2.5), ("beat 0.5", 5.0), ("beat 0.25", 2.5), ("beat 0.25", 5.0),
+            ("beat 0", 2.5), ("beat 0", 5.0)]
+    q = fitted(ivs, pr, M, O)[0]
+    beat_worlds(worlds(ivs, M, O, a.runs // 2, a.procs, jobs), jobs, a.runs // 2,
+                (q["heard on / heard off"][0], q["heard off"][0]))
 
 
 if __name__ == "__main__":

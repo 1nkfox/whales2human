@@ -15,3 +15,17 @@ weaken the frozen reading. They cannot strengthen it.
    when it called. Count how often that coda is missing on the first whale's tag when it
    starts in the second after the first whale does, against the second before.
 4. **Lags.** A shift around a common moment is symmetric. A reaction leaves a gap at zero.
+
+## Added after the first run of 1–4
+
+- **Challenge 3 was wrong as first run.** It counted a coda as missing on the first tag even
+  when that tag had recorded it and credited it to its *own* wearer. Both tags claim the same
+  coda 98 times. The count now sets those aside and fits a clock line to each pair. The first
+  version said 33/75 before and 34/80 after, and is withdrawn.
+- **An exact tie.** One onset sits exactly 0.5 s off its beat. The plan includes it as on the
+  beat. Floating point put it outside. Fixed in `score.py`; the independent check had it right.
+5. **How hidden would a beat have to be?** The frozen worlds planted a beat weaker than the
+   data. Plant stronger ones, from fully visible in A's last two intervals to not visible at
+   all, and ask when on-beat and off-beat onsets look alike.
+6. **The listener's own beat.** Does the listener start after an off-beat onset only when it
+   was due to start anyway?
