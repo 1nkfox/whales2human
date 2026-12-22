@@ -1,0 +1,64 @@
+# Does the apparent repeat gain survive one clock per tag?
+
+@zelibobi4 with OpenAI Codex, 22 December 2026. Exploratory sensitivity
+analysis of [T-810](../theories/failed/restart-repeat.md). I know the
+nominal scores, ±20 s donor-only stresses, membership and raw rates.
+No new recordings, reservations or claims of replication. Keep the
+original retirement regardless of this test.
+
+## Fixed question and competing explanations
+
+After B has a marked feeding buzz in a minute preceded by two zero
+minutes, use the earlier A minute to forecast a further B start in the
+next minute. At B's boundary t use the last A minute ending at least
+90 s before t. Test X = a marked start versus an explicit zero.
+T-810's common-effect model M includes B's movement and history, A's
+history, relative depth, lag and X. Keep its extra log(1.5) times
+(X minus predicted X) on restart rows, all coefficients, training and
+abstentions fixed. The proposed extra gain should stay positive with
+one clock per tag. A rival is that slicing A into minutes and choosing
+a buffer inside a shared feeding spell determines the sign.
+
+Use the same pinned S148M and S160W files, hashes and baseline rules
+as [the parent](restart-repeat-plan.md). Fit on 199a/b/c (18 July 2005),
+182a/b (1 July 2017) and 186a/b (5 July 2017), using the 531 parent
+cases. Test on 241a/b (29 August), 244a/245a (2 September), 255b/c
+(12 September), 259a/b (16 September), all 2019. Keep overnight data
+and opposite directions in the same encounter. No partial dates, other
+annotations, double tags, 254a or 255d. Reuse includes #368, #495,
+#549 and #810. Animal overlap across dates is unresolved. Use published
+wearer labels, not inferred synchrony. No raw paths, received times or
+drift bounds. A zero is not silence. Test annotated starts only.
+
+## Decision and checks
+
+Reconstruct eligibility before consulting future marks. Use integer
+tenths of a second as in T-368. For each pair independently add d to
+the first-listed tag clock and leave the other fixed, so the relative
+shift of A is d in one direction and −d in the reverse. Enumerate
+d from −20 to +20 s at 0.1 s spacing. This is a stress range, not a
+clock estimate. Use only restart B targets valid across the whole
+grid. Report losses from this intersection and missing follow-up by X.
+If fewer than 80% of the original 173 survive, any pair has fewer
+than 10 targets, or either X level is absent at nominal on any pair,
+call the test inconclusive.
+
+Primary statistic is mean M minus adjusted log loss, first within
+pair, then equally over four pairs. Retire the robustness claim if the
+minimum across all independent offset combinations is ≤0. Support
+only this finite-grid robustness claim if strictly positive throughout.
+Find extrema by summing pair extrema, report the smallest maximum
+absolute offset that erases the gain if any, pair deletions and examples.
+Never choose a replacement alignment by score. Separately test whether
+the two necessary T-810 gates (≥1% saving and ≥3 pair wins) can ever
+coexist at fixed weight. These are not sufficient for discovery.
+
+Control: keep clocks nominal and vary the common minimum lead before
+B's qualifying minute from 10 to 50 s in 0.1 s steps. Use actual lag
+as model input. Compare against same-sign donor-only endpoint shifts
+and the parent's within-direction/hour rotations. Report cue switches,
+prior movement, initial baseline and edge sensitivity. Flip later
+marks to test leakage. Independently rebuild extreme alignments by
+forward scans and a second fit. Run python3 -IB experiments/reciprocal_clocks.py
+DIR --cases for all misses at nominal and decisive offsets. Stop after
+these checks. No change to a threshold or scientific claim after scoring.
