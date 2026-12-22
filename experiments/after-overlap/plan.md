@@ -264,3 +264,11 @@ test 2. If A brings either interval to include 0, the frozen verdict 2 is report
 together with "not robust to sharper clocks". If B or C fails, "something is left, no
 turn rule shown". The invented whales of the independent and the held-back world go
 through A to C first, 50 sets each.
+
+**Invented whales through A to C, before the recordings** ([output](rivals-synthetic.txt)).
+Three worlds were added first, in which each whale keeps a steady pace of its own
+(log SD 0.25 between whales, 0.12 within), since that is the rival at stake. "A turn
+rule stays possible" came out 0 of 150 times without one and 36 and 13 of 50 with a
+joiner held back (looser and steady paces). Steady paces alone did not fool the
+planned clocks. Together with a taste for joint starts they pushed ρ below 0 in 9 of
+50. The sharper clocks caught all nine.

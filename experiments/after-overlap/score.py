@@ -35,13 +35,13 @@ T95 = {1: 6.3138, 11: 1.795885, 12: 1.782288, 13: 1.770933}
 
 class Coda:
     __slots__ = ("line", "date", "tag", "rec", "focal", "voice", "t", "clicks",
-                 "ipi", "disputed", "prev", "clean", "span", "event")
+                 "ipi", "disputed", "prev", "recent", "clean", "span", "event")
 
     def __init__(self, line, date, tag, rec, focal, voice, t, clicks, ipi=None):
         self.line, self.date, self.tag, self.rec = line, date, tag, rec
         self.focal, self.voice, self.t, self.clicks = focal, voice, t, clicks
         self.ipi, self.disputed = ipi, False
-        self.prev = self.span = None
+        self.prev = self.recent = self.span = None
         self.clean = self.event = False
 
 
@@ -155,6 +155,12 @@ class Recording:
         for own in self.voices.values():
             for i, c in enumerate(own):
                 c.prev = float(c.t - own[i - 1].t) if i else None
+                gaps = []
+                for q in range(i, max(i - 3, 0), -1):
+                    if own[q].t - own[q - 1].t > 15:
+                        break
+                    gaps.append(float(own[q].t - own[q - 1].t))
+                c.recent = statistics.median(gaps) if gaps else None
                 gap = float(own[i + 1].t - c.t) if i + 1 < len(own) else None
                 left = min(FOLLOW, float(self.t[-1] - c.t))
                 c.event = gap is not None and gap < FOLLOW
@@ -172,13 +178,13 @@ class Recording:
         return None
 
     def runners(self, now):
-        """(class, age, previous own gap) of every voice heard in the last 30 s."""
+        """(class, age, last own gap, median of last three) of voices heard in 30 s."""
         out = []
         for own in self.voices.values():
             k = bisect_right([c.t for c in own], now)
             if k and own[k - 1].focal is not None and now - own[k - 1].t <= 30:
                 c = own[k - 1]
-                out.append((1 - c.focal, float(now - c.t), c.prev))
+                out.append((1 - c.focal, float(now - c.t), c.prev, c.recent))
         return sorted(out, key=lambda r: (r[0], r[1]))
 
 
@@ -195,17 +201,18 @@ def is_copy(a, b, now):
 
 class Case:
     __slots__ = ("date", "tag", "rec", "line", "t", "cue", "y", "wait", "run",
-                 "newcomer", "ipi_gap", "p", "nested")
+                 "newcomer", "ipi_gap", "p", "nested", "pair", "next", "home")
 
 
-def make_case(rec, opener, cue, ipi_gap=None):
-    now = opener.t + 1
+def make_case(rec, opener, cue, ipi_gap=None, joiner=None, after=1):
+    now = opener.t + after
     nxt = rec.outcome(now)
     k = Case()
     k.date, k.tag, k.rec, k.line, k.t = opener.date, opener.tag, opener.rec, opener.line, opener.t
     k.cue, k.ipi_gap, k.nested = cue, ipi_gap, {}
     k.y = None if nxt is None or nxt.focal is None else 1 - nxt.focal
     k.wait = float(nxt.t - now) if nxt else HORIZON
+    k.pair, k.next, k.home = (opener, joiner), nxt, rec
     k.run = rec.runners(now)
     k.newcomer = False
     if k.y == 1:
@@ -267,7 +274,7 @@ def who_joined(rec, tally):
         if not any(o.focal == other for o in rec.between(x.t - 15, x.t - MS10)):
             tally["joiner silent for 15 s"] += 1
             continue
-        out.append(make_case(rec, x, 0.5 if other == 0 else -0.5))
+        out.append(make_case(rec, x, 0.5 if other == 0 else -0.5, joiner=real[0]))
     return out
 
 
@@ -313,12 +320,15 @@ class Clocks:
             left -= gone[b]
         return ev, risk
 
+    def curve(self, cls, prev, recent):
+        """Start rate by time since the last own start, for one voice."""
+        return self.rate[cls, pace(prev, self.median[cls]) if self.use_pace else 0]
+
     def race(self, runners):
         """Chance that a non-wearer starts first, given a start within 15 s."""
         tracks, cuts = [], {0.0, HORIZON}
-        for cls, age, prev in runners:
-            g = pace(prev, self.median[cls]) if self.use_pace else 0
-            tracks.append((cls, age, self.rate[cls, g]))
+        for cls, age, prev, recent in runners:
+            tracks.append((cls, age, self.curve(cls, prev, recent)))
             b = int(age / BIN) + 1
             while b * BIN - age < HORIZON and b <= NBIN:
                 cuts.add(b * BIN - age)
@@ -543,15 +553,17 @@ SIZES = {"106": (8, 105), "114": (6, 50), "119": (8, 95), "061": (21, 1270),
          "097": (3, 44), "100": (7, 173), "103": (14, 134), "115": (2, 45), "134": (5, 42)}
 
 
-def invent(seed, held_back, joining=0.0):
+def invent(seed, held_back, joining=0.0, steady=False):
     """Independent callers. A joiner's next start has its rate times held_back.
     joining: chance that another whale, 1.5 s or more after its own last start,
-    moves its next start to within a second of this one."""
+    moves its next start to within a second of this one.
+    steady: each voice keeps its own pace (log SD 0.25 between voices, 0.12 within)."""
     rng, normal, out, line = random.Random(seed), statistics.NormalDist(), [], 1
     for date, (nrec, ncoda) in SIZES.items():
         for r in range(nrec):
             others = rng.choices([1, 2, 3], [.5, .35, .15])[0]
             due = {v: rng.uniform(0, 8) for v in range(others + 1)}
+            own = {v: 4.3 * math.exp(rng.gauss(0, .25)) if steady else 4.3 for v in due}
             last = {}
             for _ in range(max(3, round(ncoda / nrec))):
                 v = min(due, key=due.get)
@@ -559,7 +571,7 @@ def invent(seed, held_back, joining=0.0):
                 joined = any(u != v and t - s <= 1 for u, s in last.items())
                 u = rng.random() ** (1 / (held_back if joined else 1))
                 z = normal.inv_cdf(min(max(1 - u, 1e-12), 1 - 1e-12))
-                gap = 4.3 * math.exp(0.35 * z)
+                gap = own[v] * math.exp((0.12 if steady else 0.35) * z)
                 if rng.random() < 1 / 8:
                     gap += rng.expovariate(1 / 30)
                 last[v], due[v] = t, t + gap
@@ -674,7 +686,7 @@ def report(root, draws, cases_out):
 
     print("\nTime since the companion's last start, at the forecast")
     for lo, hi in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 7), (7, 16)):
-        mine = [k for k in s.cases if lo <= min((a for c, a, _ in k.run if c == 1), default=99) < hi]
+        mine = [k for k in s.cases if lo <= min((a for c, a, *_ in k.run if c == 1), default=99) < hi]
         if mine:
             print(f"  {lo}-{hi} s: {sum(k.y for k in mine)}/{len(mine)} = "
                   f"{sum(k.y for k in mine) / len(mine):.3f}, clocks {sum(k.p for k in mine) / len(mine):.3f}")
