@@ -3635,6 +3635,22 @@ From the repository root, with `P` and `D` as defined there:
 Expect 1,606 shared tag-minutes out of 3,644 delayed buzz and 1,737 depth
 decisions, 3,775 in the union. Add `--details` for local row checks.
 
+## Did regular clicks resume after a buzz?
+
+[T-95 follow-up, PR #1116](buzz-regular.md) · [train plan](buzz-regular-plan.md) ·
+[clock plan](buzz-clock-order-plan.md) and [origin check](buzz-clock-origin-check.md) ·
+[score plan](buzz-clock-score-plan.md). Use Python 3.14, NumPy 2.5.5 and
+rdata 1.1.0. Set `D` to the external directory with the [three releases](buzz-regular.md#reproduce).
+
+```sh
+python3 -I experiments/buzz_regular.py "$D/S101B/Data_Sheet_1.ZIP" "$D/S148M/Manuscript_mtab_etab.Rd" "$D/S299R/Supplement_data.csv" --details
+```
+
+Expect 55 unresolved outcomes among 122 predictions. The upper bounds for
+fixed minus rate-dependent loss are −.005918 and −.008272. For the same
+two dates see the [four clock checks](buzz-clock-order.md#reproduce)
+and [pause score replay](buzz-clock-scores.md#replay).
+
 ## Delayed buzz transfer
 
 [T-95, PR #160](../theories/failed/delayed-buzz.md) ·
