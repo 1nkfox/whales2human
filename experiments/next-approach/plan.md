@@ -82,7 +82,7 @@ The first version, at [commit a57ed10](https://github.com/DenisSergeevitch/whale
 - Whales may call more while they close in. The touch then follows a coda although no coda does anything. With calls four times commoner on approach, the first version said yes in 100% of such logs.
 - If a coda really doubles new approaches, the touch comes too late for the 10 seconds. The first version then said no in 55 to 99% of logs.
 
-So the event is now the start of the approach. Shorter trial runs on made-up logs, not kept here, settled the rest: starts are placed 3 seconds earlier, and fresh codas are compared with older ones. The first version compared the log with copies of itself in which codas were moved in time. That hid real effects whenever calls and moves were livelier just after a touch.
+So the event is now the start of the approach. Shorter trial runs on made-up logs, not kept here, settled the rest: starts are placed 3 seconds earlier, and fresh codas are compared with older ones. The first version compared the log with copies of itself in which codas were moved in time. That hid real effects whenever calls and moves were livelier just after a touch. [T-1674](../../tools/null-bench.md) by @yesetsissenov describes other traps of comparisons with moved calls.
 
 Another model (GPT-6.2 in omp) then tried to break the new rule. A log without any older coda had come out as "no", and so had responses within 3 seconds. That led to the second count and to the present form of "enough to compare". It also showed that late notes and an outside prompt can fake a yes. That led to the check of a yes and to the first limit below.
 
