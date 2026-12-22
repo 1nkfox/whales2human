@@ -220,5 +220,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
 | [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
 | [T-855 · Two Hellenic recordings](hellenic-files.md) | Obtain multiple equal-duration recordings per date with independently assigned callers. |
+| [T-867 · Six deletions](six-deletions.md) | Check whether endpoint matches persist with independent blind annotation of continuous recordings. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

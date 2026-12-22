@@ -1367,3 +1367,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#862](https://github.com/DenisSergeevitch/whales2human/pull/862). No discovery changed. [T-862](theories/failed/nearby-units.md) compares archived type coverage using known survey metadata. No listener or progress result.*
 
+*Reviewed 2026-12-21 in [#867](https://github.com/DenisSergeevitch/whales2human/pull/867). No discovery changed. [T-867](theories/current/six-deletions.md) measures shape after click six on reused data, without a forecast or verified boundary.*
+
