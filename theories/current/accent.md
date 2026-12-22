@@ -1,8 +1,8 @@
 # T-1709 · Does the accent of a clan carry over from short calls to long ones?
 
-**Yes, in the Pacific, and a prediction written in advance held among other whales in the Caribbean.** An accent shows in every word, also in one you never heard from that speaker. A Pacific clan that is fast in calls of one length is fast in calls of other lengths (r = +.75, p = .002). A program that knows a clan only by calls of other lengths, from other days, names it in **74% of tries, chance is 14%**. That first test [was not blind](#not-blind). So we froze a second one on nine Caribbean groups that it had not used: **speed carries over there just as much, r = +.75, p = .002.** Among family units of one clan hardly anything is shown. The accent seems to belong to the larger group and not to the family.
+**Yes, in the Pacific, and a prediction written in advance held among other whales in the Caribbean.** An accent shows in every word, also in one you never heard from that speaker. A Pacific clan that is fast in calls of one length is fast in calls of other lengths (r = +.75, p = .002). A program that knows a clan only by calls of other lengths, from other days, names it in **74% of tries, chance is 14%**. That first test [was not blind](#not-blind). So we froze a second one on nine Caribbean groups that it had not used: **speed carries over there just as much, r = +.75, p = .002.** A third frozen test asked whether each family has an accent of its own. Nine families of one clan off Greece do not: r = −.01, at most +.12. **The accent belongs to the clan and not to the family.**
 
-2026-12-22 · first test exploratory, second frozen · @boris-timofeenko · [#1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · follows [T-1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) · [Plan](../../experiments/accent/plan.md) in [61abe6f](https://github.com/boris-timofeenko/whales2human/commit/61abe6fb5c6bda1d0e6de5dceee86bb6cf5ae625) · [Second plan](../../experiments/accent/plan-2.md) in [ad1eeb7](https://github.com/boris-timofeenko/whales2human/commit/ad1eeb7f8ad954a907bce7687b115a9d815145a8), before any gap of the new groups was read for this question · [Output](../../experiments/accent/results/)
+2026-12-22 · first test exploratory, second frozen · @boris-timofeenko · [#1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · follows [T-1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) · [Plan](../../experiments/accent/plan.md) in [61abe6f](https://github.com/boris-timofeenko/whales2human/commit/61abe6fb5c6bda1d0e6de5dceee86bb6cf5ae625) · [Second plan](../../experiments/accent/plan-2.md) in [ad1eeb7](https://github.com/boris-timofeenko/whales2human/commit/ad1eeb7f8ad954a907bce7687b115a9d815145a8), [third plan](../../experiments/accent/plan-3.md) in [5820c7e](https://github.com/boris-timofeenko/whales2human/commit/5820c7e5eaaf381fe6a7070d174711a6daf6c82f), each before any gap of its groups was read for this question · [Output](../../experiments/accent/results/)
 
 ## Why ask
 
@@ -57,6 +57,20 @@ We know of no open table with four clans of another ocean. [S28V](../../SOURCES.
 
 Checked afterwards: without any one group speed stays between +.48 and +.76 (p at most .007). Without both EC2 units it is +.74 (p = .005). With the six island units alone, all met by one survey, it is +.57 (p = .014). EC1 is the fastest of all, with gaps shorter than the mean of the groups at every length from 4 to 10 clicks. Unit 4 is slow at every length.
 
+## Clan or family?
+
+The eight families of EC1 hardly showed an accent, but that could have been a weak test. So we froze the same test for nine families of one clan off Greece ([S782M](../../SOURCES.md#s782m-mediterranean-dialects), dialect *fast*). By the plan the accent is *not of the family* if the upper end of the band lies below +.4, about half of what clans show.
+
+| From one length to another | Nine families off Greece | With the eight off Dominica |
+| --- | --- | --- |
+| **Speed, the measure that counts** | **−.01 (−.14 to +.12), p = .54** | +.09 (−.05 to +.23), p = .12 |
+| Last gap | +.04 (−.07 to +.16), p = .25 | +.07 (−.03 to +.18), p = .10 |
+| First gap | +.10 (−.09 to +.29), p = .16 | +.10 (−.04 to +.23), p = .08 |
+
+This test was able to see something. An accent of half a unit's own mean manner would have been found in 78% of tries, a full one in all. A second program with ranks gives −.12 for speed (p = .81).
+
+It also answers a doubt about the Caribbean. There the days of a group are often close together, so its members and its accent cannot be told apart. The families off Greece were met in the same way. If single voices made the link, it should show here. It does not.
+
 ## Not blind
 
 This is about the first test. We wrote the plan and the program, then ran planted sets to see what the test could find. The last planted set used "100% of the true values". That is the real data. It passed for all Pacific measures and for none off Dominica, so we knew the outcome before the commit. Nothing was changed after it. A reader should still treat this as an exploratory finding. The checks of place were chosen later.
@@ -64,7 +78,7 @@ This is about the first test. We wrote the plan and the program, then ran plante
 ## What it means
 
 - **The sound of any call holds the clan.** That fits calls as a badge. It does not show that whales listen for it.
-- **The accent belongs to the clan and not clearly to the family.** Within one clan, length for length, units differ (+.33 to +.49 at the same length), but we do not see those differences carry over.
+- **The accent belongs to the clan and not to the family.** Off Dominica units differ length for length (+.33 to +.49 at the same length), but those differences do not carry over. Families may have favorite calls. They click them as their clan does.
 - **For this project:** speed and end gaps of one clan are not independent from length to length. A test that pools clans can find links between lengths that come from the clan alone. Compare within clans.
 
 ## What to test next
@@ -75,7 +89,7 @@ This is about the first test. We wrote the plan and the program, then ran plante
 ## Limits
 
 - Seven clans and nine groups. The clans of five of the nine are unknown. If several share one clan, the real number of independent groups is smaller, and p is less sure than it looks.
-- In the Caribbean the days of a group are often close together, so the same animals called in both halves. Accent of a group and voice of its members cannot be told apart there. Between the eight families of EC1 little is seen, which speaks against single voices.
+- In the Caribbean the days of a group are often close together, so the same animals called in both halves. Accent of a group and voice of its members cannot be told apart there by themselves. The families off Greece and Dominica speak against single voices.
 - Clans were named by the types that groups share. That sorts groups with like calls together at each length. It does not by itself make a clan that is fast at 4 clicks fast at 7.
 - Clans were met in different years, with different recorders. The Galápagos rows span 1978 to 2014.
 - S02 has served many other questions here.
