@@ -17,7 +17,7 @@ Written after the score, in answer to the [review of #1507](https://github.com/D
 
 ## Encounters without planted codas
 
-Seven held-out encounters had no planted coda in any file: 1, 2, 23, 33, 45, 59 and 66, 20 files in all. The finder's miss rate there is unknown, and no accepted clip there says even less than elsewhere. Only 23 had proposed runs, four, and neither reader accepted one.
+Seven held-out encounters had no planted coda in any file: 1, 2, 23, 33, 45, 59 and 66, 20 files in all. The finder's miss rate there is unknown, so finding nothing there says even less than elsewhere. Only 23 had proposed runs, four, and neither reader accepted one.
 
 ## Development marks
 
