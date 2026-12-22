@@ -46,7 +46,7 @@ Each cue is compared with the mean of up to 10 moments on the same tag, within 5
 
 ## Changed after review
 
-The first programs added a planted reaction to the score of each call. Calls come in bunches, so a real reaction would also reach the windows of neighboring calls. Reactions are now written into the record before the windows are computed: Effort and Dive for 10 s, Turn as a lasting step, Voice as an added coda. Everything runs on a one-second grid. Two readings were added after the review: calls that follow at least 21 s without another call, and repeated runs with other random seeds.
+The first programs added a planted reaction to the score of each call. Calls come in bunches, so a real reaction would also reach the windows of neighboring calls. Reactions are now written into the record before the windows are computed: Effort and Dive for 10 s, Turn as a lasting step, Voice as an added coda. Everything runs on a one-second grid. Two readings were added after the review: calls that follow at least 21 s without any coda, the wearer's included, and repeated runs with other random seeds. After a second review we also score 5 or 10 random such calls per date.
 
 ## Checks
 

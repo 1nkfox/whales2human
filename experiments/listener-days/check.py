@@ -72,7 +72,7 @@ def prepared(tag, rows):
 
 
 def moved(item, offset):
-    """Outcome minus matched mean for every call, by planted share, and whether 21 s before were quiet."""
+    """Outcome minus matched mean for every call, by planted share, and whether 21 s before were free of any coda."""
     record, whole, top, ends = item
     depth = record[0]
     t = np.round(ends + offset).astype(int)
@@ -94,7 +94,9 @@ def moved(item, offset):
         c = outcomes(*now, np.concatenate(sets))
         mean = np.stack([np.bincount(group, c[:, k]) for k in range(4)], 1) / np.bincount(group)[:, None]
         scores.append(outcomes(*now, t[keep]) - mean)
-    return np.array(scores), np.r_[True, np.diff(t) >= 21][keep]
+    own = record[3]
+    calm = [not ((own >= s - 21) & (own <= s)).any() for s in t]
+    return np.array(scores), (np.r_[True, np.diff(t) >= 21] & np.array(calm))[keep]
 
 
 def days_needed(scores, label):
@@ -123,22 +125,25 @@ def days_needed(scores, label):
 
 
 def main():
-    every, quiet = [], []
+    every, quiet, five, ten = [], [], [], []
     for _day, group in table.groupby("day"):
         items = [i for i in (prepared(tag, rows) for tag, rows in group.groupby("Tag")) if i]
-        a, b = [], []
+        a, b, c, d = [], [], [], []
         for _ in range(100):
             got = [g for g in (moved(i, random.uniform(30, 600) * random.choice([-1, 1])) for i in items) if g]
             if got:
                 x, first = np.concatenate([g[0] for g in got], 1), np.concatenate([g[1] for g in got])
-                for rows, y in ((a, x), (b, x[:, first])):
-                    if y.shape[1] >= 5:
+                calm = random.permutation(np.flatnonzero(first))
+                for rows, y, least in ((a, x, 5), (b, x[:, calm], 5), (c, x[:, calm[:5]], 5), (d, x[:, calm[:10]], 10)):
+                    if y.shape[1] >= least:
                         rows.append(y.mean(1))
-        for scores, rows in ((every, a), (quiet, b)):
-            if len(rows) >= 30:
+        for scores, rows in ((every, a), (quiet, b), (five, c), (ten, d)):
+            if len(rows) >= 50:
                 scores.append(np.array(rows))
     days_needed(every, "all calls")
-    days_needed(quiet, "calls after 21 quiet seconds")
+    days_needed(quiet, "all calls after 21 silent seconds")
+    days_needed(five, "5 random calls after silence per date")
+    days_needed(ten, "10 random calls after silence per date")
 
 
 main()

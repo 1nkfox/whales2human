@@ -1,11 +1,12 @@
 """Recording days needed to notice a reaction to another whale's coda.
 
-Usage: python3 -I experiments/listener-days/power.py S19A.csv S06_DIR [--drop DATE] [--first N] [--lead] [--seed N]
+Usage: python3 -I experiments/listener-days/power.py S19A.csv S06_DIR [--drop DATE] [--first N] [--quiet] [--pick K] [--seed N]
 Needs NumPy and SciPy. See plan.md. The real response to a call is never scored:
 all noise comes from cues moved away from their true times. Reactions are planted in
 the movement record itself, so a reaction to one call also reaches the windows of its
-neighbors. --first uses the first N calls of a date. --lead scores only calls with no
-other call in the 21 s before; every call can still provoke a reaction.
+neighbors. --first uses the first N calls of a date. --quiet scores only calls with no
+coda in the 21 s before, neither from another whale nor from the wearer; every call can
+still provoke a reaction. --pick scores K random calls of each date that has as many.
 """
 import collections
 import csv
@@ -130,7 +131,7 @@ def places(rng, rec, cues, offset):
     return z, has, c[has], ok[has]
 
 
-def library(tags, rng, first=None, lead=False):
+def library(tags, rng, first=None, quiet=False, pick=None):
     """Date scores (dates, offsets, measures, rates, uniform or half reacting twice as often)."""
     chances = sorted({q for r in RATES for q in (r, 2 * r)})
     out, dates, used = [], sorted({k[0] for k in tags}), {}
@@ -144,10 +145,12 @@ def library(tags, rng, first=None, lead=False):
                 z, has, c, ok = places(rng, rec, cues, rng.uniform(30, 600) * rng.choice([-1, 1]))
                 if not has.any():
                     continue
-                if lead:
-                    quiet = np.concatenate([[True], np.diff(z) >= 21])[has]
-                    c, ok = c[quiet], ok[quiet]
-                    has = np.flatnonzero(has)[quiet]
+                if quiet:
+                    own = rec["own"]
+                    calm = np.concatenate([[True], np.diff(z) >= 21])
+                    calm &= np.searchsorted(own, z, "right") == np.searchsorted(own, z - 21)
+                    c, ok = c[calm[has]], ok[calm[has]]
+                    has = np.flatnonzero(has & calm)
                 at, y, u = z[has], measure(rec, z), rng.random(len(z))
                 scores = []
                 for q in chances:
@@ -158,7 +161,9 @@ def library(tags, rng, first=None, lead=False):
             if first and got:
                 each = each[:, :, np.argsort(np.concatenate([g[1] for g in got]), kind="stable")[:first]]
             counts.append(each.shape[2])
-            if each.shape[2] < 5:
+            if pick and each.shape[2] >= pick:
+                each = each[:, :, rng.choice(each.shape[2], pick, replace=False)]
+            if each.shape[2] < (pick or 5):
                 rows.append(np.full((4, len(RATES), 2), np.nan))
                 continue
             mean = dict(zip(chances, each.mean(2)))
@@ -218,10 +223,16 @@ def main():
     option = lambda name: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
     tags = {k: v for k, v in load(*sys.argv[1:3]).items() if k[0] != option("--drop")}
     rng = np.random.default_rng(int(option("--seed") or 20261222))
-    lib, dates, used = library(tags, rng, int(option("--first") or 0), "--lead" in sys.argv)
+    lib, dates, used = library(tags, rng, int(option("--first") or 0), "--quiet" in sys.argv, int(option("--pick") or 0))
     have = len(dates)
     print("calls scored per date", {d: used[d] for d in dates}, "left out", {d: c for d, c in used.items() if d not in dates})
     print("dates", have)
+    if "--quiet" in sys.argv:
+        real = collections.Counter()
+        for (date, _tag), (rec, _top, cues) in tags.items():
+            calm = np.concatenate([[True], np.diff(cues) >= 21])
+            real[date] += int((calm & (np.searchsorted(rec["own"], cues, "right") == np.searchsorted(rec["own"], cues - 21))).sum())
+        print("calls after silence at their true times", dict(real))
     alarm = curves(lib, rng, signed=False)[have - 1, :, 0]
     print("false alarms", dict(zip(NAMES, alarm.round(4).tolist())))
     for label, power in (("every date reacts", curves(lib, rng)), ("half of dates react", curves(lib, rng, True))):
