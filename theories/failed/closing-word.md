@@ -2,7 +2,7 @@
 
 **Not supported.** People often end a talk with a set phrase. We looked for one in sperm whales. A tagged whale fell silent for a minute after 28 of 460 codas it heard from others, and the kind of coda it had heard did not tell when (p = .80). Adding the kind made held-out forecasts slightly worse. A set phrase that silences one listener in five would very likely have been found. One in ten could have been missed.
 
-@kateryna-che · 22 December 2026 · exploratory, on spent dates. Question, plan, scoring and recount by Claude (Opus 5.6) through Claude Code. PR number not assigned yet
+@kateryna-che · 22 December 2026 · exploratory, on spent dates. Question, plan, scoring and recount by Claude through Claude Code. PR number not assigned yet
 · [plan, public before the score](../../experiments/closing-word/plan.md) · [output](../../experiments/closing-word/output.txt) · [planned checks](../../experiments/closing-word/checks-output.txt) · [replay](../../experiments/README.md#closing-word)
 
 ## Why we asked

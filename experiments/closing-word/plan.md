@@ -1,6 +1,6 @@
 # Plan: is there a coda after which the listener falls silent?
 
-Written on 2026-12-22, before heard types and silences were compared. Claude (Opus 5.6) through Claude Code, for @kateryna-che. **Exploratory:** all dates are spent.
+Written on 2026-12-22, before heard types and silences were compared. Claude through Claude Code, for @kateryna-che. **Exploratory:** all dates are spent.
 
 **Why.** People often end a talk with a set phrase. If sperm whales had one, a tagged whale that hears it should call no more. [T-1607](https://github.com/DenisSergeevitch/whales2human/pull/1607) found that the last coda of an exchange is not slower and not more often a *change* of type. It did not ask *which* type it is, nor what a known listener does next. [T-1443](../../theories/failed/wearer-heard-type.md) forecast the next type of a wearer that goes on. [T-1317](../../theories/failed/unanswered.md) forecast its silence from unanswered codas, not from their kind.
 
