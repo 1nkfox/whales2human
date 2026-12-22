@@ -25033,6 +25033,23 @@ python3 -IB experiments/axis_order.py "$D"
 Expect 1,139 windows, history 0.370516 s, added 0.370955 s.
 The script checks crossing times and refits via augmented least squares.
 
+## Coda 1120
+
+[How does B leave a regular click train?](../theories/current/coda-1120.md) · [Plan](https://github.com/weals-theater/whales2human/blob/afe1307f03d53bee8e6c57c8709f0b3dc0ccd7d9/experiments/search-exit-plan.md)
+
+Python 3.11+ standard library, tested with 3.14.6. Set D to an existing directory outside the checkout. Obtain [S299R](../SOURCES.md#s299r-regular-search-trains), Isojunno et al. and 3S, Supplement_data.csv at e454459, SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`. Both programs verify the file. Separate reuse terms unclear. Keep inputs and case logs local. [S101C](../SOURCES.md#s101c-clock-comparison), [S101T](../SOURCES.md#s101t-paired-tag-times) and [S385P](../SOURCES.md#s385p-paired-search-comparisons) supply fixed origins, schedules and delays. No PDF parsing or manual case selections.
+
+```sh
+python3 -IB experiments/coda_1120.py "$D/Supplement_data.csv" --cases > "$D/main.log"
+python3 -IB experiments/coda_1120_check.py "$D/Supplement_data.csv" --cases > "$D/check.log"
+grep -vE '^(input |flow )' "$D/main.log" | diff -u - "$D/check.log"
+grep '^loss base .* warn ' "$D/main.log"
+```
+
+Expect no diff. The warning losses on 182 are 0.42972098 0.43805804 0.42281170 0.45129145 with gain +0.00833705. On 186 expect 0.28116090 0.24179237 0.22131026 0.21297101 with gain −0.03936853. Forecast order is updated, shared, B alone, reverse. Each probability vector uses direct switch, other exit and continued search. Gain uses unrounded shared minus updated.
+
+Omit --cases for summaries. Input and flow show screens on the main run. The n lines give mode, pair, subset, windows, distinct B trains, three outcome counts, distinct B trains per outcome and other exits with short, long and unknown gaps at 10 s. Omit gives pair, excluded hour from midnight, remaining N and gain. Case gives mode, pair, B tag, grid and decision in milliseconds from first midnight UTC, A and B source keys from the unnamed CSV column, flags for warning, immediate A switch on a warning and follow-up before exposure, B outcome, gap class, four probability vectors and four errors. Minus and plus shift tag b by two seconds. Late adds 30 s to each delay.
+
 ## Finish order
 
 [T-651](../theories/failed/finish-order.md) · [plan](finish-order-plan.md)
