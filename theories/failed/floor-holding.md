@@ -61,7 +61,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 
 ## How often the rule passes when no whale answers another
 
-*Added 2026-12-22 after the outcomes were known, [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). It changes no score and no verdict.*
+*Added 2026-12-22 after the outcomes were known, [#1761](https://github.com/DenisSergeevitch/whales2human/pull/1761). It changes no score and no verdict.*
 
 **The published rule calls "support" in 11% or 34% of tables made without any effect. With the baseline that knows when the marks began it does so in none of 400.** [floor_holding_null.py](../../experiments/floor_holding_null.py) gives each role's codas new times inside every development recording, independent of the other roles, and scores each table with the code of this page. The rule asks for one false pass in 420.
 
