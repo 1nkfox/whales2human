@@ -95,9 +95,11 @@ Until then, the honest reading of a null result in this repository requires open
 ## Replay
 
 ```sh
-python3 -I experiments/selection_audit.py
+L="${TMPDIR:-/tmp}/LOG-9fd51e07.md"
+git show 9fd51e07:LOG.md > "$L"
+python3 -I experiments/selection_audit.py --log "$L"
 ```
 
-Reads `LOG.md` and `experiments/selection-audit-rows.csv` only. No external material, no network, no third-party package. Prints both passes, the disagreement list in full, and every row marked uncertain. Run against a later `main` and the counts will differ: it reports the table as it stands.
+Reads `LOG.md` and `experiments/selection-audit-rows.csv` only. No external material, no network, no third-party package. Prints both passes, the disagreement list in full, and every row marked uncertain. The replay reads the log as it stood at `9fd51e07`, the revision that was classified. Run against the current `LOG.md` the script stops and lists the rows it has no classification for; the log has grown several times over since, and this audit says nothing about the newer rows.
 
 [Plan](selection-audit-plan.md) · [Row classification with both passes](selection-audit-rows.csv) · [Log](../LOG.md) · [T-89](../theories/failed/positive-control.md)

@@ -19395,8 +19395,10 @@ panel, with .197007 vs .175761 for cue vs nearest.
 Counts the tests this repository has run and compares the positives with what the working thresholds would produce by chance. Reads only `LOG.md` and its own row classification: no external material, no network, no third-party package.
 
 ```sh
-python3 -I experiments/selection_audit.py
+L="${TMPDIR:-/tmp}/LOG-9fd51e07.md"
+git show 9fd51e07:LOG.md > "$L"
+python3 -I experiments/selection_audit.py --log "$L"
 ```
 
-At `main` SHA `9fd51e07` expect **143 rows**, **112 scored tests**, **P = 1** positive verdict against **E = 5.60**, and an independent re-read disagreeing on **24/143 = 16.8%**, which is above the plan's 10% bound: the audit abstains and claims no verdict. Against a later `main` the counts differ: the script reports the table as it stands. See the [argument](selection-audit.md) and the [frozen plan](selection-audit-plan.md).
+At `main` SHA `9fd51e07` expect **143 rows**, **112 scored tests**, **P = 1** positive verdict against **E = 5.60**, and an independent re-read disagreeing on **24/143 = 16.8%**, which is above the plan's 10% bound: the audit abstains and claims no verdict. The audit covers the rows the log held at that revision, so the replay reads that revision. Run against the current `LOG.md` the script stops and lists the rows it has no classification for; the log has grown several times over since, and the audit says nothing about the newer rows. See the [argument](selection-audit.md) and the [frozen plan](selection-audit-plan.md).
 
