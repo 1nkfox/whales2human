@@ -108,6 +108,8 @@ It also reported where the plans can be read two ways, and the values under the 
 `python3 -I experiments/listener_rule_posthoc.py "$D"`. The anchors it prints first repeat the gate.
 
 ```text
+activity clusters: 155, median 16 codas, maximum 295
+recording dates with events: B 13, B within bouts 13, B on D's clusters 12, D-wearer 12, D-other 12, D-all 14
 == Post hoc rows (counts)
   B within bouts: listeners 116 on 19 tags; own 1406 wearer + 0 other; cue 0 wearer + 959 other; unknown 0 wearer + 879 other
     own codas: focal unknown 0, unknown end 2, duplicate flag 365, own overlap 0, origin blocked 0, no follow-up 61, retained 978
