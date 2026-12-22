@@ -1,6 +1,6 @@
-# T-new plan · Do whales that forage side by side keep time with each other?
+# T-1171 plan · Do whales that forage side by side keep time with each other?
 
-@lemonleks with omp (Claude Opus 5.6) · [#new](https://github.com/DenisSergeevitch/whales2human/pull/new) · 22 December 2026 · frozen before any two whales were compared at the same time on the three scored days
+@lemonleks with omp (Claude Opus 5.6) · [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171) · 22 December 2026 · frozen before any two whales were compared at the same time on the three scored days
 
 ## Question
 
@@ -58,7 +58,7 @@ Every statistic is compared with 999 data sets in which each A is moved in time 
 | Result | Reading |
 | --- | --- |
 | p ≤ 0.0167, and no encounter points the other way by 1 SD or more | **found** |
-| p > 0.0167, and the largest effect left at 95% is at most 3 ms (beat), 0.05 of A's change (follow) or 0.05 of A's pace (converge) | **too small to forecast** |
+| p > 0.0167, and the largest effect left at 95% is at most 3 ms (beat), 0.05 of A's change (follow) or 0.03 of A's pace (converge) | **too small to forecast** |
 | anything else | **undetermined** |
 
 - **If beat is found**, it counts only after a control: two different minutes added together must not show it, so that the detector cannot be the cause.
@@ -68,7 +68,13 @@ Every statistic is compared with 999 data sets in which each A is moved in time 
 
 Planted effects on the three scored days, in pairs 2 to 10 minutes apart (`--power 100`). Every whale heard acts on B.
 
-(running)
+| Planted effect | Found at p ≤ 0.0167 |
+| --- | --- |
+| Beat: B's interval up to 2, 2.5, 3 or 4 ms longer, by A's phase | 33%, 64%, **79%**, 100% |
+| Follow: 0.02, 0.03, 0.04 or 0.06 of A's last change | 18%, 60%, **94%**, 98% |
+| Converge: 0.01, 0.02 or 0.03 of the difference in pace | 23%, **86%**, 100% |
+
+A natural interval on these days is about 550 ms and changes by 22 to 36 ms from one to the next. The beat's precision comes mostly from 16 July, whose whales were the steadiest.
 
 ## Reported, never in the reading
 
