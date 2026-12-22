@@ -7,6 +7,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-483 · Buzzes predict more variable strokes](stroke-range.md) | Error rose on average and all four slopes were negative. | Time individual strokes around verified arrivals. |
 | [T-523 · Unusually long buzz](buzz-surprise.md) | Inconclusive. Only one deployment had three long cues. | Compare within-wearer changes on new pairs. |
 | [T-569 · Reversed overlap](reciprocal.md) | Adding prior overlap raised Brier error from 0.202864 to 0.204051. | Hold out dates and verify both callers independently. |
+| [T02 · Hidden starter](hidden-starter.md) | The timing contrast assigned direction to all 200 shared-drive panels. | Seek independent measures of the trigger and exogenous timing variation. |
 | [T-574 · A stretched ending predicts a prompt second reply](second-call.md) | Inconclusive with four prompt starts on two dates. | Require continuous annotation and independent caller credits. |
 | [T-579 · Quiet trains during overlap](quiet-overlap.md) | We predicted at least ten points more unmarked quiet overlaps and observed +2.64 points across ten files. | Check for close clicks and missing trains before interpreting a delay. |
 | [T01 · Two feeding buzz marks](double-buzz.md) | Gain 0.26 m vs 1 m required, lost before slowing | Use synchronized trios with prey data |
