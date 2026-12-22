@@ -1,0 +1,33 @@
+$ content_test_review.py codas --data "$D"
+S19A codas listed 3933
+  no usable caller mark 157
+  unusable intervals 14
+  credited to two wearers 109
+  usable 3653
+  on a second tag of the date or on a date without a pair 647
+  in recordings without a pair 463
+  in the recordings scored 2543 in 75 recordings on 14 dates
+  of these answering a call, the pairs 897
+S04 codas listed 847
+  no usable caller mark 243
+  unusable intervals 0
+  clips left out, second views and doubted callers 205
+  credited to two wearers 9
+  usable 390
+  in recordings without a pair 32
+  in the recordings scored 358 in 13 recordings on 2 dates
+  of these answering a call, the pairs 157
+
+$ content_test_review.py order --data "$D" --people "$P"
+answers in 5.0% of calls: found in 33.0% of 200 samples
+answers in 10.0% of calls: found in 87.5% of 200 samples
+answers in 12.5% of calls: found in 97.5% of 200 samples
+answers in 15.0% of calls: found in 100.0% of 200 samples
+
+$ content_test_check.py "$D" --people "$P"   (own reader, own samples)
+Map Task, 8 unused groups, 12425 runs, talking: 897 to 897 pairs, found in 192 of 200 samples (96.0%)
+Map Task, 8 unused groups, 12425 runs, strangers: 897 to 897 pairs, found in 16 of 200 samples (8.0%)
+ICSI, 75 unused groups, 90238 runs, talking: 897 to 897 pairs, found in 148 of 200 samples (74.0%)
+ICSI, 75 unused groups, 90238 runs, strangers: 897 to 897 pairs, found in 8 of 200 samples (4.0%)
+AMI, 18 unused groups, 32579 runs, talking: 897 to 897 pairs, found in 104 of 200 samples (52.0%)
+AMI, 18 unused groups, 32579 runs, strangers: 897 to 897 pairs, found in 8 of 200 samples (4.0%)

@@ -3,12 +3,16 @@
 Everything is held in plain lists, the fit is a stacked least-squares problem, and
 the turned labels come from another random generator. Requires numpy and xlrd.
 Usage: content_test_check.py DATA [--turns 4999]
+Added in review, after the score: with --people P it counts the human half instead, with its own reader, its own
+samples and 99 turns each. P holds the unpacked maptask/maptaskv2-2 and icsi/ICSI, DATA the AMI folder SAMI/ami.
 """
 import argparse
 import collections
 import csv
+import hashlib
 import pathlib
 import random
+import re
 
 import numpy as np
 import xlrd
@@ -98,7 +102,7 @@ def analyse(name, calls, turns, seed):
         score(title, part, table, turns, seed)
 
 
-def score(title, pairs, code, turns, seed):
+def score(title, pairs, code, turns, seed, quiet=False):
     sym = lambda c: code.get(c["kind"], 9)
     groups = sorted({(p["tag"][:5], p["side"]) for p in pairs})
     rows, target = [], []
@@ -150,15 +154,112 @@ def score(title, pairs, code, turns, seed):
     for _ in range(turns):
         off = [rng.randrange(len(b)) for b in blocks]
         high += statistic([blocks[b][(i + off[b]) % len(blocks[b])] for b, i in where]) >= real - 1e-9
-    print("  %s: pairs %d, statistic %.3f, p %.4f (%d turns)" % (title, n, real, (1 + high) / (turns + 1), turns))
+    if not quiet:
+        print("  %s: pairs %d, statistic %.3f, p %.4f (%d turns)" % (title, n, real, (1 + high) / (turns + 1), turns))
+    return (1 + high) / (turns + 1)
+
+
+# ---------------------------------------------------------------- people
+def talkers(folder, letters):
+    """{group: {conversation: {speaker: runs}}}. A run ends at a pause of 0.5 s; its kind is its first word."""
+    out = {}
+    for path in sorted(pathlib.Path(folder).glob("*.xml")):
+        said = []
+        for name, marks, text in re.findall(r"<(?:\w+:)?(w|tu)\b([^>]*[^/>])>([^<]*)</", path.read_text(encoding="latin-1")):
+            at = dict(re.findall(r'([\w:]+)\s*=\s*"([^"]*)"', marks))
+            word = "".join(c for c in re.sub(r"&\w+;|&#\d+;", lambda m: "'" if m[0] in ("&apos;", "&#39;") else "", text).lower() if c in "abcdefghijklmnopqrstuvwxyz'")
+            begin, end = at.get("starttime") or at.get("start"), at.get("endtime") or at.get("end")
+            if word and begin and end and at.get("punc") != "true" and at.get("c") not in (".", "CD") and float(end) >= float(begin):
+                said.append((float(begin), float(end), word))
+        runs = []
+        for begin, end, word in sorted(said):
+            if runs and begin - runs[-1]["end"] < 0.5:
+                runs[-1]["end"] = max(runs[-1]["end"], end)
+            else:
+                runs.append(dict(start=begin, end=end, kind=word))
+        if len(runs) >= 20:
+            talk, who = path.name.split(".")[:2]
+            out.setdefault(talk[:letters], {}).setdefault(talk, {})[who] = runs
+    return out
+
+
+def stretch(calls, want, rng):
+    """The shortest stretch that ends with a randomly chosen pair and holds `want` pairs, both sides counted."""
+    found = sorted(p["now"]["start"] for p in pairs_in(calls))
+    if len(found) < want:
+        return None
+    last = found[rng.randrange(len(found) - want + 1) + want - 1]
+    calls = sorted((c for c in calls if c["start"] <= last), key=lambda c: c["end"])
+    low, high = 0, len(calls)
+    while high - low > 1:
+        mid = (low + high) // 2
+        low, high = (mid, high) if len(pairs_in(calls[mid:])) >= want else (low, mid)
+    return calls[low:]
+
+
+def people(corpus, groups, sizes, strangers, rng):
+    """One sample in the shape of S19A: a group for each date, a stretch for each recording, at most 30 pairs long."""
+    calls, order = [], []
+    while len(order) < len(sizes):
+        order += rng.sample(groups, len(groups))
+    for d, parts in enumerate(sizes):
+        for r, want in enumerate(parts):
+            part = None
+            while not part:
+                talk = rng.choice(list(corpus[order[d]].values()))
+                me = rng.choice(list(talk))
+                other, skip = talk, me
+                if strangers:
+                    other = rng.choice(list(corpus[rng.choice([g for g in groups if g != order[d]])].values()))
+                    skip = rng.choice(list(other))
+                mine = [dict(c, wearer=True) for c in talk[me]]
+                rest = [dict(c, wearer=False) for w in other if w != skip for c in other[w]]
+                part = stretch([dict(c, tag="%05d" % d, rec=r) for c in mine + rest], want, rng)
+            calls += part
+    return calls
+
+
+def human_half(data, folder, sizes, draws):
+    key = lambda g: hashlib.sha256(("content-test" + g).encode()).hexdigest()
+    ami = {g: v for g, v in talkers(data / "SAMI/ami/words", 6).items() if g[:3] in ("ES2", "IS1", "TS3")}
+    first = ["ES2002", "IS1000", "TS3003"]
+    in_ami = first + sorted(set(ami) - set(first), key=key)
+    maps = talkers(folder / "maptask/maptaskv2-2/Data/timed-units", 4)
+    icsi = talkers(folder / "icsi/ICSI/Words", 6)
+    for name, corpus, groups in (("Map Task", maps, sorted(maps, key=key)[len(maps) // 2:]), ("ICSI", icsi, sorted(icsi)),
+                                 ("AMI", ami, in_ami[len(ami) // 2:])):
+        runs = sum(len(v) for g in groups for t in corpus[g].values() for v in t.values())
+        for strangers in (False, True):
+            hits, n = 0, []
+            for i in range(draws):
+                calls = people(corpus, groups, sizes, strangers, random.Random(f"{name} {strangers} {i}"))
+                pairs = pairs_in(calls)
+                code = {k: j for j, (k, _) in enumerate(collections.Counter(c["kind"] for c in calls).most_common(9))}
+                hits += score(name, pairs, code, 99, i, quiet=True) <= 0.05
+                n.append(len(pairs))
+            print("%s, %d unused groups, %d runs, %s: %d to %d pairs, found in %d of %d samples (%.1f%%)" % (
+                name, len(groups), runs, "strangers" if strangers else "talking", min(n), max(n), hits, draws, 100 * hits / draws), flush=True)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("data", type=pathlib.Path)
     ap.add_argument("--turns", type=int, default=4999)
+    ap.add_argument("--people", type=pathlib.Path)
+    ap.add_argument("--draws", type=int, default=200)
     o = ap.parse_args()
     old = read_2014(o.data / "S19A" / "s19a.csv")
+    if o.people:
+        by = collections.defaultdict(collections.Counter)
+        for p in pairs_in(drop_double(old)):
+            by[p["tag"]][p["rec"]] += 1
+        best = {}
+        for t in sorted(by):
+            if sum(by[t].values()) > sum(by[best[t[:5]]].values()) if t[:5] in best else True:
+                best[t[:5]] = t
+        sizes = [[k for n in by[best[d]].values() for k in [30] * (n // 30) + [n % 30] * (n % 30 > 0)] for d in sorted(best)]
+        human_half(o.data, o.people, sizes, o.draws)
+        raise SystemExit
     analyse("S19A", drop_double(old), o.turns, 7)
     may = drop_double(read_2018(o.data / "S04", old))
     skip = {"sw140b_Coda_19", "sw140b_Coda_21", "sw140b_Coda_26", "sw140b_Coda_27", "sw143a_Coda_8"}

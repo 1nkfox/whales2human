@@ -36799,3 +36799,21 @@ python3 -s -E experiments/content_test.py confirm --data "$D" --people "$P"
 ```
 
 Expect 897 pairs on 14 dates and 157 on two, then exactly [content-test-whales.txt](content-test-whales.txt) (p .2220 and .1135). The second program shares no code and needs no human data. It gives [content-test-check.txt](content-test-check.txt): statistics 28.187 and 20.887, p .2360 and .1106. `build` and `confirm` take 10 to 20 minutes each on two processes and write the tables [content-test-build.csv](content-test-build.csv) and [content-test-confirm.csv](content-test-confirm.csv). The plan's 84% for planted answers in 12.5% of calls comes from one extra cell of `build`: `dict(who="S19A", plant=("answers", 0.125))`.
+
+**Added in review**, to check the exclusions and the human half ([expected output](content-test-review.txt)):
+
+```sh
+python3 -s -E experiments/content_test_review.py codas   --data "$D"
+python3 -s -E experiments/content_test_review.py intake  --data "$D" --people "$P"   # content-test-intake.csv
+python3 -s -E experiments/content_test_review.py samples --data "$D" --people "$P"   # content-test-samples.csv
+python3 -s -E experiments/content_test_review.py order   --data "$D" --people "$P"
+python3 -s -E experiments/content_test_check.py "$D" --people "$P"                   # own reader, own samples
+```
+
+A few minutes each on two processes, the last one 20 minutes on one. All use fixed seeds, numpy 2.5.5. To recount the human half with other code, these are the rules:
+
+1. **Words.** Every `w` (AMI, ICSI) or `tu` (Map Task `timed-units`) with a start and an end time and at least one letter, in lower case, only a to z and the apostrophe. Not `punc="true"`, and not `c="."` or `c="CD"`.
+2. **Runs.** One speaker's words, joined while the pause is under 0.5 s. The label is the first word. Speakers with fewer than 20 runs are left out.
+3. **Groups.** The first four letters of a Map Task dialogue, the first six of an AMI meeting (series ES2, IS1 and TS3 only), each ICSI meeting. Sorted by the SHA-256 of `content-test` plus the group name, the second half is unused. In AMI ES2002, IS1000 and TS3003 come first. ICSI is unused as a whole. The intake table lists them. In it the columns should agree before any score.
+4. **A sample.** Fourteen dates with the pairs of S19A in each recording, cut into pieces of at most 30. Each date gets one group, without repeats until all are used. Each piece is a random conversation, one speaker against all others pooled, and the shortest stretch that holds the piece's pairs and ends at a randomly chosen pair. For strangers the others come from another group, without one of its speakers.
+5. **The score.** The test of the plan with 99 turns. A find is p ≤ .05. 200 samples for each line.

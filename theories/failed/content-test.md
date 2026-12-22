@@ -2,11 +2,13 @@
 
 @yesetsissenov with Claude Code (Claude Opus 5.6) · [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533) · 22 December 2026 · Follows [T-896](heard-count.md) and [#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419) · [Plan, public before the whale score](../../experiments/content-test-plan.md) · [Replay](../../experiments/README.md#t-1533-content-test)
 
-**On 14 dates, no dependence as strong as between two people solving a task (S19A, 897 pairs, p = .22).** The two dates of 2018 gave nothing either (S04, 157 pairs, p = .11), but they are too few to say much. The same test found two people talking about a map in 97% of samples of the size of S19A, and strangers in 3%.
+**On 14 dates, no dependence as strong as between two people solving a task (S19A, 897 pairs, p = .22).** The two dates of 2018 gave nothing either (S04, 157 pairs, p = .11), but they are too few to say much. The same test found two people talking about a map in 97% of samples of the size of S19A, and strangers in 3%. Our second program, with its own samples, gives 96% and 8%. Nobody outside has recomputed this human half yet.
 
 **What size this excludes.** Suppose each heard coda type calls for one particular other type. If one call in eight followed such a rule, the test would have found it in 84% of cases.
 
-**What it does not exclude.** Rarer answers: one call in ten would be found in 64% of cases, one in twenty in 16%. Copying, which the test cannot see on purpose. Answers in timing or movement. Looser exchange: the same test finds people in four-person meetings in only 49 to 72% of samples.
+These shares are on the low side. In our simulation a call sometimes answered a coda that was itself replaced afterwards. With every call answering the coda as it finally stands (*added in review*), one in eight is found in 98% of cases.
+
+**What it does not exclude.** Rarer answers: one call in ten would be found in 64% of cases, one in twenty in 16% (88% and 33% by the corrected simulation). Copying, which the test cannot see on purpose. Answers in timing or movement. Looser exchange: the same test finds people in four-person meetings in only 49 to 72% of samples.
 
 ## Why a new test
 
@@ -41,6 +43,23 @@ A second program that shares no code gives the same pairs and statistics, with p
 - S19A: 5R2 → 5R2 14, +4.1 · 6i → rare types 5, +2.4 · rare → 6i 4, +1.8 · 10i → rare 4, +1.8 · rare → 8R 2, +1.6 · 10i → 10i 4, +1.5 · rare → 5R2 0, −1.5 · 5R3 → 3D 0, −1.4 · 5R3 → 4R2 8, +1.4 · 8R → 6i 0, −1.1
 - S04: 6R → 8D 1, +2.2 · 6i → 5R2 7, +1.9 · 4R2 → 8D 0, −1.7 · 7D1 → 7D1 4, −1.5 · 5R2 → 6i 7, +1.5 · 4R2 → 6R 3, +1.4 · rare → 6i 1, −1.4 · 6R → 6R 0, −1.1 · rare → 5R2 3, +1.1 · 5R2 → rare 1, −1.1
 
+**Which codas are left out before the pairs are formed** (*table added in review, the pairs are unchanged*):
+
+| Codas | S19A | S04 |
+| --- | ---: | ---: |
+| Listed | 3,933 | 847 |
+| No usable caller mark | 157 | 243 |
+| Unusable intervals | 14 | 0 |
+| In clips left out by the plan (second views, doubted callers) | | 205 |
+| Credited to two wearers | 109 | 9 |
+| **Usable** | **3,653** | **390** |
+| On a second tag of the date, or on a date without a pair | 647 | |
+| In recordings without a pair | 463 | 32 |
+| **In the recordings scored** | **2,543** in 75 recordings | **358** in 13 recordings |
+| Of these, calls that follow a coda of the other side: **the pairs** | **897** | **157** |
+
+A coda left out for its caller may have been the one last heard. We did not test how much that matters.
+
 ## What points the other way
 
 Nine other statistics were printed beside the frozen one. On S19A three that do not take out copies fall below .05: plain chi-square .045, same type .019, held-out forecast .012. The largest cell is a copy, 5R2 after 5R2. **We do not count these.** With one call in ten credited to the wrong whale, whales that never met give a "find" by plain chi-square in 78% of samples and by same type in 88%. A shared mood gives them too. So some sharing of type may be there, and this test cannot tell copying from a wrong label. That needs callers checked on two tags.
@@ -48,6 +67,20 @@ Nine other statistics were printed beside the frozen one. On S19A three that do 
 ## How the test was chosen
 
 We tried 21 statistics and 7 kinds of symbol on the building half, all listed in the [plan](../../experiments/content-test-plan.md#how-it-was-chosen). Tests on the size, length or rhythm of a run found people in about a third of samples at best. With first words as labels the frozen test reached 94%.
+
+## Checking the human half
+
+@DenisSergeevitch recomputed both whale scores with separate code. The human half is still to be checked. To make that easier, without any words or source rows:
+
+- [Counts for each group of people](../../experiments/content-test-intake.csv): conversations, speakers, runs and possible pairs, to compare a reader before any score.
+- [Each of the 1,200 samples](../../experiments/content-test-samples.csv) behind the table above, with its statistic and p.
+- [The rules in one place](../../experiments/README.md#t-1533-content-test), and a [second program](../../experiments/content_test_check.py) with its own reader and its own random samples. It shares no code with the first. We wrote both, so it is no outside check.
+
+| Second program, 200 samples of 897 pairs | Finds people | Finds strangers |
+| --- | ---: | ---: |
+| Map Task | 96% | 8% |
+| ICSI | 74% | 4% |
+| AMI | 52% | 4% |
 
 ## Limits
 
@@ -60,4 +93,4 @@ We tried 21 statistics and 7 kinds of symbol on the building half, all listed in
 
 **What would settle more:** about three times as many pairs from new dates, or callers confirmed on two tags so that copying can be tested as well.
 
-[Test](../../experiments/content_test.py) · [Whale output](../../experiments/content-test-whales.txt) · [Building half](../../experiments/content-test-build.csv) · [Confirmation](../../experiments/content-test-confirm.csv) · [Credit](../../SOURCES.md#s1533m-map-task-dialogues) · [Log](../../LOG.md)
+[Test](../../experiments/content_test.py) · [Whale output](../../experiments/content-test-whales.txt) · [Building half](../../experiments/content-test-build.csv) · [Confirmation](../../experiments/content-test-confirm.csv) · [Review checks](../../experiments/content-test-review.txt) · [Credit](../../SOURCES.md#s1533m-map-task-dialogues) · [Log](../../LOG.md)

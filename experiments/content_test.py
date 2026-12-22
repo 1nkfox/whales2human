@@ -309,7 +309,7 @@ def one(job):
 
 def rates(cells, draws, procs):
     """Share of draws with p <= 0.05, for every statistic."""
-    with mp.Pool(procs) as pool:
+    with mp.get_context("fork").Pool(procs) as pool:   # workers read DATA
         for cell in cells:
             r = pool.map(one, [(cell, i) for i in range(draws)], chunksize=2)
             yield cell, round(np.mean([n for _, n, _ in r])), \
