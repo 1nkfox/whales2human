@@ -52,6 +52,31 @@ and at least one was flat for 46. On 061c the range at 3,600 s was
 0.237 m. Crossings came at 3,697.0 and 3,741.7 s. This earlier
 observation cannot settle what happened near the end of 061c.
 
+### What does 061c contribute?
+
+After review we [recounted 061c from derived rows](../../experiments/README.md#recount-061c-without-the-mat-file)
+because the pinned archive file was hard to retrieve. We used the same
+selection throughout.
+
+| 061c depth | Eligible minutes | Warnings | Crossings | Flat first | All tags except 061c, flat first / crossings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 30 m | 91 | 16 | 6 | 0 | 26/83 |
+| 100 m | 85 | 50 | 6 | 1 | 14/87 |
+
+At 30 m the first warning for the crossing at 3,697 s was at
+3,540 s with a 0.298 m range. The flat minute at 3,600 s was
+the second warning. At 100 m the one flat first warning was at
+14,460 s for the crossing at 15,004.6 s.
+
+On the paired grid below, 061b accounts for three flat minutes
+out of eleven and 061c for six of seven. Adding those nine out
+of eighteen to the other development pairs gives 17/68 on the
+original clocks and 18/70 on the corrected clocks. Neither skip
+correction changes the 061 pair. The [motion rows](../../experiments/ascent-061c-motion.csv)
+also give the six controls, the disputed ascent and its signed
+one-minute turns. These are summaries of the original observations.
+They add no independent evidence about attachment.
+
 ## Does the motion record help?
 
 For each suspected W02 release, use the last sample deeper than 30 m
