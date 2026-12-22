@@ -97,6 +97,6 @@ We have no identities for other places, so the table must not be carried over. F
 - Dates with no named unit are left out: 277 of 907 in the log.
 - Four units is a count of names. Within a unit, different whales may have been recorded.
 - With all units of the field log, leaving one of the seven dates out leaves a shared unit for 6 of 7, not 5.
-- The page list follows links in LOG.md, with ties broken by mentions of the page's ID. Its dates were read by hand from the pages. Two programs, both ours, gave the same shares. Nobody else has checked them.
+- The page list follows links in LOG.md, with ties broken by mentions of the page's ID. Its dates were read by hand from the pages. Two programs of ours gave the same shares. So did [a recount by another contributor](https://github.com/DenisSergeevitch/whales2human/pull/1663#issuecomment-7964291562), without the ranges, the choice of pages and their dates.
 
 **What would change this:** the unit or whale behind every tag deployment, from the field team, or a table of identities by date from another place.
