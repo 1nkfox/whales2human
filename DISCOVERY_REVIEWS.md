@@ -868,3 +868,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#706](https://github.com/DenisSergeevitch/whales2human/pull/706). No discovery changed. [T-706](theories/failed/finish-lead.md) misses the reversal criterion in both panels.*
 
+*Reviewed 2026-12-21 in [#707](https://github.com/DenisSergeevitch/whales2human/pull/707). No discovery changed. [T-707](theories/failed/tempo-turn.md) misses the 55% criterion. The later check depends on two single cases.*
+
