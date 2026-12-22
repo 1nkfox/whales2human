@@ -11,8 +11,13 @@ moments at the **same time since the wearer's own last coda ended** on the
 2014–2016 Dominica tags. In the second after another whale's coda began,
 the wearer started a coda about 2.5× as often as at other moments
 (hazard ratio 2.54). The excess was already present within 0.2 s of the
-other whale's first click. That is too soon for a reply to a heard click,
-and it leaves annotation as a live alternative.
+other whale's first click. *Corrected after review (#737):* an earlier
+version of this page said that was too soon for a reply to a heard click.
+That does not follow, and the parent page withdrew it: the lag is measured
+from the click's **arrival** on the wearer's tag, so travel time has already
+elapsed, and no minimum reaction latency is established for sperm whales
+(see [two-tag order](two-tag-order.md)). Reaction versus shared
+anticipation stays unresolved, and annotation remains a live alternative.
 
 This page applies the **same model, unchanged**, to other whales on other
 days, annotated by another team. These are the May 2018 worksheets of
