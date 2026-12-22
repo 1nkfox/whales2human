@@ -14,7 +14,6 @@ import csv
 import hashlib
 import multiprocessing
 import sys
-import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -28,7 +27,6 @@ import array_codas as ac  # noqa: E402
 import far_groups as fg  # noqa: E402
 
 SAMOS = "https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/"
-VERSIONS = (3, 2)  # research quality, or intermediate where that is all there is
 SHIP = {"1706": "WTEE", "1705": "WTEG"}  # Oscar Elton Sette, Reuben Lasker
 STRAY, END, EDGE = 8, 0.4, 10.0  # loose clicks; ms from the largest delay; s to a gap in the recording
 DOUBLE = 1.5  # s: a coda with the rhythm of a run that began up to this much earlier is probably its echo
@@ -77,25 +75,12 @@ def fetch(job):
     ac.subprocess.run(command, input=y.tobytes(), check=True)
 
 
-def fetch_track(folder, name):
-    for version in VERSIONS:
-        path = folder / Path(name.format(version)).name
-        if path.exists():
-            return
-        try:
-            path.write_bytes(urllib.request.urlopen(SAMOS + name.format(version)).read())
-            return
-        except urllib.error.HTTPError as error:
-            if error.code != 404 or version == VERSIONS[-1]:
-                raise
-
-
 def track_files(e):
     """The ship's daily files that cover an encounter and the half hour before it."""
     w = [ac.when(s) for s in e["files"]]
     day, last, out = (min(w) - timedelta(minutes=30)).date(), (max(w) + timedelta(minutes=15)).date(), []
     while day <= last:
-        out.append(f"{SHIP[e['cruise']]}/2017/{SHIP[e['cruise']]}_{day:%Y%m%d}v{{}}0001.nc")
+        out.append(f"{SHIP[e['cruise']]}/2017/{SHIP[e['cruise']]}_{day:%Y%m%d}v30001.nc")
         day += timedelta(days=1)
     return out
 
@@ -107,12 +92,12 @@ def ship(data, e, seconds):
     """
     parts = []
     for name in track_files(e):
-        path = next((q for v in VERSIONS if (q := data / "samos" / Path(name.format(v)).name).exists()), None)
-        if path:
+        path = data / "samos" / Path(name).name
+        if path.exists():
             f = netcdf_file(path, "r", mmap=False)
             parts.append(np.column_stack([f.variables[k][:].astype(float) for k in ("time", "PL_SPD", "PL_CRS", "PL_HD")]))
         else:
-            print(f"{e['encounter']}: {Path(name).name} is missing, so some headings and turns stay empty", file=sys.stderr)
+            print(f"{e['encounter']}: {path.name} is missing, so some headings and turns stay empty", file=sys.stderr)
     if not parts:
         return np.full((5, len(seconds)), np.nan)
     first = min(ac.when(s) for s in e["files"]).replace(second=0)
@@ -291,7 +276,9 @@ def main():
             jobs = [(args.data, s, *x) for e in chosen.values() for s, x in e["files"].items()]
             pool.map(fetch, jobs, chunksize=1)
             for name in sorted({x for e in chosen.values() for x in track_files(e)}):
-                fetch_track(args.data / "samos", name)
+                path = args.data / "samos" / Path(name).name
+                if not path.exists():
+                    path.write_bytes(urllib.request.urlopen(SAMOS + name).read())
             return
         for e in chosen.values():
             a, b = build(args.data, e, pool)

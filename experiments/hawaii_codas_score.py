@@ -97,8 +97,10 @@ def judged(sample=""):
         for day in sorted({r["encounter"][:10] for r in key.values() if r["stratum"] == "likely"}):
             line(f"   likely, {day}", of(lambda r, d=day: r["encounter"][:10] == d and r["stratum"] == "likely"))
         by_crowd(key, good)
+        by_endfire(key, good)
         return None
     if sample:
+        by_endfire(key, good)
         for s in ("many likely", "few likely", "many unlikely", "few unlikely"):
             line(s, of(lambda r, s=s: r["stratum"] == s))
         for name in sorted({r["encounter"] for r in key.values()}):
@@ -135,6 +137,13 @@ def by_crowd(key, good):
             n = next(n for (e, s), n in many.items() if e == r["encounter"] and s <= t < s + hc.ac.MINUTE)
             cells["0-2" if n < 3 else "3-5" if n < 6 else "6+"].append(all(good[k]))
     print("likely rows by directions in the minute:", {c: share(sum(v), len(v)) for c, v in cells.items()})
+
+
+def by_endfire(key, good):
+    """Chosen after the judging: likely rows with and without the flag `endfire`."""
+    for flag in (False, True):
+        some = [all(good[k]) for k, r in key.items() if "likely" in r["stratum"].split() and ("endfire" in r["flags"]) == flag]
+        print(f"likely rows {'with' if flag else 'without'} `endfire`, counted afterwards: {share(sum(some), len(some))}")
 
 
 def whole_table(key, good):
@@ -184,7 +193,8 @@ def spread_and_flags():
     print("== Rows and likely rows")
     for old in (True, False):
         some = [r for r in codas if (r["encounter"] in hq.DEVELOPMENT) == old]
-        print(f"{'development' if old else 'new'}: {len(some)} rows, {sum(float(r['likely']) >= 0.5 for r in some)} likely")
+        print(f"{'development' if old else 'new'}: {len(some)} rows, {sum(float(r['likely']) >= 0.5 for r in some)} likely, "
+              f"{sum(float(r['likely']) >= 0.5 and 'endfire' not in r['flags'] for r in some)} of them without endfire")
 
 
 def main():
