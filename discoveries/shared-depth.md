@@ -31,6 +31,8 @@ Intervals are 95% and resample station-days. The effect is small. When its neigh
 
 The simplest reading is one food layer and dives that begin at about the same time. **This is not evidence that a whale listens.** The next step is to ask whether a whale turns to its neighbours' depth in the middle of a level swim.
 
+**Tags have shown one such pair before.** In Norway two whales, sw19_241a and b, dived in step: their depths correlate at +0.50 over 994 minutes ([T-339](../theories/failed/buzz-copy.md#after-scoring-two-whales-diving-in-step)). They are the only Norwegian tag pair with [evidence of being close together](../theories/failed/norway-pair-separation.md). Our whales are not tagged, but there are many pairs, and the match lasts an hour or two.
+
 ## A mistake worth sharing
 
 We first asked whether the group's depth *around* the time explains the effect, 1.5 hours before and after. It seemed to explain all of it. The recordings made afterwards contained the same whale at the depth it was swimming to. With earlier recordings only, the answer reversed. Any control that looks at the group should stop at the moment of the forecast.
