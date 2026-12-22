@@ -17310,3 +17310,22 @@ python3 -IB experiments/audio-index_check.py "$D/S04"
 
 Shape, energy and delayed windows each recovered 10/22 exact orders on two receivers.
 
+## Study T-767 unit memory
+
+[T-767](../theories/current/unit-memory.md) · [Plan](unit-memory-plan.md)
+
+Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
+Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/unit_memory.py "$D/newCoverage/S82R/Results.xlsx" --details
+```
+
+Expect 58, 46 and 25 scored dates for H1 through H3. H1 gives
+date, unit, target count, two reference date/unit pairs, then errors
+for own, rival and pooled. H2 gives date, unit, key, earlier examples
+and absolute errors in ms (unit, midpoint, pooled). H3 gives date,
+unit, excerpts, marks, hits, pairs and expected rate. The second pass
+retains only the first observation per plain four-digit ID.
+

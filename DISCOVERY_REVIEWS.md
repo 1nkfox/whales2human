@@ -958,3 +958,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#766](https://github.com/DenisSergeevitch/whales2human/pull/766). No discovery changed. [Click order across receivers](theories/failed/audio-index.md) tied both controls on a separate date. No evidence about a listener.*
 
+*Reviewed 2026-12-21 in [#767](https://github.com/DenisSergeevitch/whales2human/pull/767). No discovery changed. [T-767](theories/current/unit-memory.md) compares historical classified rhythms by Unit and REC. It does not demonstrate recognition or a response.*
+
