@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1696](https://github.com/DenisSergeevitch/whales2human/pull/1696).* No discovery changed. The [close-vote comparison](experiments/stay-close-vote.md) finds a higher error with five-click tempo than with a confidence update from movement alone, on three reused excursions below the support floor.
