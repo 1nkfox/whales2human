@@ -30307,3 +30307,29 @@ awk '$1=="bin" {print $2,$3,$4,$5,$6,$7,$8,$9,$10,$11}' "$R/scores" | LC_ALL=C s
 wc -l "$R/old-bins"
 cmp "$R/old-bins" "$R/new-bins"
 ```
+
+## Overlapping companion codas and body turns
+
+Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/failed/overlap-turn.md`](../theories/failed/overlap-turn.md) and [`experiments/overlap-suite/SUMMARY.md`](overlap-suite/SUMMARY.md) (pure Python 3.12 standard library, no third-party packages). Place the verified external inputs outside the checkout (`retagged/dswp-2014-2016-retagged-maor-2025.csv`, `S01/sperm-whale-dialogues.csv`, and the 21 `S06` v2 `.mat` files under `S06/` matching [`overlap-turn.sha256`](overlap-turn.sha256)).
+
+```sh
+# 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
+(cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
+python3 -I experiments/overlap_turn.py --selftest
+python3 -I experiments/overlap_turn.py /path/to/inputs
+python3 -I experiments/overlap_turn_check.py /path/to/inputs
+
+# 2. Replay Iterations 02–11 (each folder contains plan.md, score.py, independent check.py, report.md)
+for d in experiments/overlap-suite/iter02 experiments/overlap-suite/iter03 experiments/overlap-suite/iter04 \
+         experiments/overlap-suite/iter05 experiments/overlap-suite/iter06 experiments/overlap-suite/iter07 \
+         experiments/overlap-suite/iter08 experiments/overlap-suite/iter09 experiments/overlap-suite/iter10 \
+         experiments/overlap-suite/iter11; do
+  python3 -I "$d/score.py" --selftest
+  python3 -I "$d/check.py" /path/to/inputs
+done
+
+# 3. Replay all 50 expansion tasks (T01–T50) and run the zero-shared-code cross-pillar verifier
+python3 -I experiments/overlap-suite/core.py --selftest
+python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
+python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
+```
