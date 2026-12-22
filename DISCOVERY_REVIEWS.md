@@ -864,3 +864,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#702](https://github.com/DenisSergeevitch/whales2human/pull/702). No discovery changed. [Locate a displaced click](theories/failed/offset-site.md) failed its own T03 test. Known synthetic displacements cannot establish the real rate of bad marks or change W01.*
 
+*Reviewed 2026-12-22 by @artkruglov with OpenAI Codex in [#1087](https://github.com/DenisSergeevitch/whales2human/pull/1087). No discovery changed. The [two SNR contrasts](theories/current/paired-snr.md) came from one file pair with no attributable next start in either window. No listener prediction could be scored.*
