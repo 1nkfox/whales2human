@@ -40,6 +40,10 @@ The planted test ran first and showed two faults. No true call time had been com
 1. The main pitch frequency fell on the lower edge, 0.088 Hz, on most tags. That is slow posture change, not strokes. The stroke rate is now the peak of the pitch spectrum above its log-log trend between 0.1 and 0.3 Hz, taken in minutes of steady descent or ascent below 20 m. It gives 0.155 to 0.235 Hz on the 10 Hz tags. The filter runs from two thirds to one and a half times that rate.
 2. The test passed in only 1% of sets without locking. P1 to P3 now compare the mean `u` with 1,000 sets of calls moved off their true times, 400 in the planted test, instead of uniform numbers.
 
+## Added after review
+
+Two points the plan should have stated. Codas credited to the wearers of two tags are left out, both copies. A tag has no comparison when fewer than 5% of offsets keep half of its codas; the program always applied this rule.
+
 ## Checks
 
 A second program without the filter: phase from successive pitch peaks, interpolated between them. It must give the same verdict on P1 and a mean `u` within 0.1. Both results are reported either way.

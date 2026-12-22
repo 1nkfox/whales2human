@@ -14,6 +14,16 @@ from scipy.signal import find_peaks
 random = np.random.RandomState(11)
 table = pd.read_csv(sys.argv[1])
 table = table[(table.Tag != "sw133b") & (table.Focal == 1)]
+table = table.reset_index(drop=True)
+clicks = table[[f"ICI{k}" for k in range(1, 41)]].fillna(0).values
+twice = set()
+for (first, one), (second, two) in [(x, y) for x in table.groupby("Tag") for y in table.groupby("Tag") if x[0] < y[0]]:
+    if first[:-1] == second[:-1]:
+        same = [(i, j) for i in one.index for j in two.index if np.abs(clicks[i] - clicks[j]).max() < .002]
+        lag = {p: table.TsTo[p[0]] - table.TsTo[p[1]] for p in same}
+        twice |= {k for p in same if abs(lag[p] - np.median(list(lag.values()))) < 1 for k in p}
+print("codas credited to two wearers, rows removed", len(twice))
+table = table.drop(index=list(twice))
 table["day"] = table.Date.str.replace("מרץ", "03").str.replace("מאי", "05")
 
 

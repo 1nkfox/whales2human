@@ -16,14 +16,41 @@ import scipy.signal
 SHA = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 MONTH = {"מרץ": "03", "מאי": "05"}
 HZ, LEAST, AMPLITUDE = 10, 10, 2
+DROPPED = []
+
+
+def disputed(rows):
+    """Rows of one coda credited to the wearers of two tags on one date. Both copies go.
+
+    Copies have the same clicks within 2 ms and one clock offset per pair of tags.
+    """
+    own, pairs = collections.defaultdict(list), collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        if r["Tag"] != "sw133b" and r["Focal"] and float(r["Focal"]) == 1:
+            gaps = np.array([float(r[f"ICI{k}"] or 0) for k in range(1, 41)])
+            own[r["Tag"][:-1]].append((r["Tag"], i, r["nClicks"], gaps))
+    for calls in own.values():
+        for n, (tag, i, count, gaps) in enumerate(calls):
+            for other, j, size, more in calls[n + 1:]:
+                if tag != other and count == size and np.abs(gaps - more).max() < .002:
+                    pairs[tag, other].append((float(rows[i]["TsTo"]) - float(rows[j]["TsTo"]), i, j))
+    skip = set()
+    for found in pairs.values():
+        clock = np.median([p[0] for p in found])
+        skip |= {k for p in found if abs(p[0] - clock) < 1 for k in p[1:]}
+    return skip
 
 
 def codas(path):
     raw = pathlib.Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA:
         sys.exit("unexpected S19A version")
+    rows = list(csv.DictReader(raw.decode("utf-8-sig").splitlines()))
+    skip = disputed(rows)
     out = collections.defaultdict(lambda: ([], []))
-    for r in csv.DictReader(raw.decode("utf-8-sig").splitlines()):
+    for i, r in enumerate(rows):
+        if i in skip:
+            continue
         if r["Tag"] != "sw133b" and r["Focal"]:
             d, m, y = r["Date"].split("-")
             out[f"{y}-{MONTH.get(m, m)}-{d}", r["Tag"]][int(float(r["Focal"]) == 1)].append(float(r["TsTo"]))
@@ -83,19 +110,23 @@ def locking(rng, wave, starts, shifts):
     real = np.abs((unit * both).sum(1)) ** 2 / np.maximum(n, 1)
     null = np.abs(np.where(both, there / np.maximum(np.abs(there), 1e-9), 0).sum(1)) ** 2 / np.maximum(n, 1)
     good = n >= len(z) / 2
-    if good.sum() < shifts / 20:
+    if good.sum() < shifts / 20:  # too few places nearby where the whale also swims
+        DROPPED.append(len(z))
         return None
     use = rng.choice(np.flatnonzero(good), shifts)
     return real[use], null[use], len(z), np.abs(unit.mean()), np.angle(unit.mean())
 
 
-def score(rng, waves, starts, shifts=2000):
+def score(rng, waves, starts, shifts=2000, log=None):
     """Share of offsets beaten, by date."""
     dates = collections.defaultdict(list)
     for key in starts:
         got = locking(rng, waves[key], starts[key], shifts)
         if got:
             dates[key[0]].append((key[1], got))
+        elif log is not None and len(DROPPED) and DROPPED[-1]:
+            log[key[1]] = DROPPED[-1]
+        DROPPED.append(0)
     out = {}
     for date, tags in dates.items():
         real, null = (sum(g[i] for _, g in tags) for i in (0, 1))
@@ -114,7 +145,7 @@ def reference(rng, waves, mains, starts, sets, q=0):
 
 def tail(u, sets, drop=None):
     """One-sided p of the real mean u against the off-time sets."""
-    null = [np.mean([v for d, v in s.items() if d != drop]) for s in sets]
+    null = [np.mean([v for d, v in s.items() if d != drop]) for s in sets if set(s) - {drop}]
     return (1 + np.sum(np.array(null) >= np.mean(u) - 1e-12)) / (1 + len(null))
 
 
@@ -151,10 +182,12 @@ def main():
         return
     for name, waves, starts in (("P1 own codas", around, own), ("P2 own codas, phase from before", before, own),
                                 ("P3 other voices", around, other)):
-        got = score(rng, waves, starts)
+        lost = {}
+        got = score(rng, waves, starts, log=lost)
         null = reference(rng, waves, mains, starts, 1000)
         u = {d: g[0] for d, g in got.items()}
         print(f"{name}: mean u {np.mean(list(u.values())):.4f}  p {tail(list(u.values()), null):.4f}  dates {len(u)}")
+        print(f"  calls scored {sum(t[1] for g in got.values() for t in g[1])}  tags without a comparison {lost}")
         big = max(got, key=lambda d: sum(t[1] for t in got[d][1]))
         rest = [v for d, v in u.items() if d != big]
         print(f"  without {big}: mean u {np.mean(rest):.4f}  p {tail(rest, null, big):.4f}")

@@ -11,4 +11,4 @@ python3 -I experiments/swim-rhythm/bouts.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/swim-rhythm/check.py "$D/retagged/codas.csv" "$D/S06"
 ```
 
-Expect a planted share of 0.33 found in every set and 0.00 in 0.060. The real run prints mean `u` .7061, .5317 and .7172 for P1 to P3. The bout check prints .549 for own calls at 30 s. The second program prints .7356 on 10 dates and 414 codas. Each takes about a minute or less.
+Expect a planted share of 0.33 found in every set. The real run prints mean `u` .6611, .5844 and .7089 for P1 to P3 and the tags without a comparison. The bout check prints .576 for own calls at 30 s on 591 calls and 109 bouts. The second program removes 102 rows, both copies of 51 codas, and prints .7070 on 10 dates and 345 codas. Each takes about a minute or less.
