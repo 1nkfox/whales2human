@@ -1376,6 +1376,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Sindoatan · [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445) | [T-1445 Longer stay when the companion feeds](theories/failed/stay-for-food.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z at the pinned checksum: sw03_253a/b/c, sw18_140a/b, sw19_241a/b and sw21_215a/b for the score, sw17_186a/b as far pair, the other near dates of [T-1229](theories/current/companion-stop.md) by pauses, and whales tagged alone to compare pauses with buzzes. Baseline minutes from [S160W](#s160w-norway-2019-paired-tags) and [S148M](#s148m-norwegian-minute-records). Hunts and clocks from @gulldan (#1229), @tutaf (#1284) and @Danikanik (#1328), buzz rule from @Danikanik (#1387). S429C states no licence. No click times or single hunts printed or included. |
 | 2026-12-20 | @vezmenov · [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241) | [T02](theories/failed/pulse-risk.md) | Reuse [S08](#s08-hawaiian-array) and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) delay detector. Check 36 minutes, forecast empty windows on separate bearings and compare rotations. After review separate August 19 (168 and 169) as date reuse from #55. |
 | 2026-12-22 | @ZabelinK · [#1497](https://github.com/DenisSergeevitch/whales2human/pull/1497) | [T02 · Opening order and generic responses](theories/current/answer-order.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for times, roles and order and Sharma et al. [S01](#s01-dominica-dialogues) for excerpt restoration on 061b. Same DSWP deployments, Project CETI curation. Seven earlier and seven later dates with separate alternate views. Count feasible paths and cue directions without testing recorded agreement. |
+| 2026-12-22 | @crimeacs · [#1574](https://github.com/DenisSergeevitch/whales2human/pull/1574) | [T-1574 What other whales, old tapes and detectors teach us](discoveries/other-whales.md) | Use [S1574O](#s1574o-openwhale-findings) call times and start pitches for the blue whale trend, and its findings list for the other rows. Cite [S1574R](#s1574r-blue-whale-pitch) and [S1574D](#s1574d-dolphins-and-echo-phase). Summaries only from [S63W](#s63w-watkins-database). No audio or catalogue rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6960,3 +6961,31 @@ Checked 22 December 2026 for #1337, no source records downloaded or scored.
 - **Letizia Stella Di Mauro, Dídac Diego-Tortosa, Virginia Sciacca, Giorgio Riccobene and Salvatore Viola** (2025), [Acoustic Tracking of Sperm Whales in Central Mediterranean Using NEMO-OνDE](https://doi.org/10.3390/jmse13040682), JMSE 13(4), 682. Credit INFN-LNS / CNR-ISP observatory and collection teams. Published version, Data Availability Statement and abstract checked 2026-12-22: data by request, 49 five-minute recordings in Aug/Oct 2005, 64 estimated tracks; no independently verified receiver movement or hearing supplied in the article. Need synchronized audio and independently validated movements, not figure-derived estimates of a click-trained track. Recording overlap with project data unknown. No data requested or obtained.
 
 Metadata search only; no separate data license obtained. No article text, source data or software redistributed; no scored opportunity from either source. Both are leads, not proof no public copy exists.
+
+## S1574O OpenWhale findings
+
+**Artemii Novoselov (@crimeacs)**, [OpenWhale](https://huggingface.co/datasets/crimeacs/OpenWhale), 2026.
+[Findings list](https://huggingface.co/datasets/crimeacs/OpenWhale/blob/25421aa29dc35791a5f2c7da71677c199b0f6419/FINDINGS.md)
+at the pinned revision. Sound comes from the archives credited there. The blue
+whale times and pitches derive from [S470M](#s470m-monterey-recordings), by the
+MBARI Ocean Soundscape Team, CC BY 4.0. `data/calls.parquet` SHA-256
+`8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`.
+Labels are Apache 2.0, except where a source sets other terms. Calls were picked
+by software and samples were checked by two AI models, not by a marine scientist.
+A fuller ledger entry for the dataset is proposed in
+[#1373](https://github.com/DenisSergeevitch/whales2human/pull/1373).
+
+## S1574R Blue whale pitch
+
+**Ally Rice, Ana Širović, John A. Hildebrand, Megan Wood, Alex Carbaugh-Rutland
+and Simone Baumann-Pickering** (2022). [Update on frequency decline of Northeast
+Pacific blue whale (Balaenoptera musculus) calls](https://doi.org/10.1371/journal.pone.0266469),
+*PLOS ONE*, CC BY 4.0. Abstract read. Rate cited, no data used.
+
+## S1574D Dolphins and echo phase
+
+Abstracts read, results cited, no data used.
+
+- **James J. Finneran, Ryan Jones, Jason Mulsow, Dorian S. Houser and Patrick W. Moore** (2018). [Jittered echo-delay resolution in bottlenose dolphins](https://doi.org/10.1007/s00359-018-1309-6), *Journal of Comparative Physiology A*, CC BY 4.0.
+- **James J. Finneran, Madelyn G. Strahan, Jason Mulsow and Dorian S. Houser** (2023). [Effects of echo phase on bottlenose dolphin jittered-echo detection](https://doi.org/10.1121/10.0019717), *JASA*.
+- **Stuart D. Ibsen, Mark W. Muller, Whitlow W. L. Au, Paul E. Nachtigall and Marlee Breese** (2013). [Discrimination of phase altered targets by an echolocating Atlantic bottlenose dolphin](https://doi.org/10.1121/1.4770250), *JASA*.

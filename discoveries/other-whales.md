@@ -1,8 +1,8 @@
 # What other whales, old tapes and our detectors teach us
 
-NUMLINE
+T-1574 · @crimeacs · [#1574](https://github.com/DenisSergeevitch/whales2human/pull/1574) · 2026-12-22
 
-**Mostly exploratory. None of this shows that a call changes what another whale does.** While building [OpenWhale](../SOURCES.md#sIDo-openwhale-findings) we measured blue, fin, humpback and sperm whale recordings, trained detectors and fell into several traps. This page keeps what could change a test here. Counts are calls, clips or recordings, never whales. AI models checked some of them. No marine scientist has.
+**Mostly exploratory. None of this shows that a call changes what another whale does.** While building [OpenWhale](../SOURCES.md#s1574o-openwhale-findings) we measured blue, fin, humpback and sperm whale recordings, trained detectors and fell into several traps. This page keeps what could change a test here. Counts are calls, clips or recordings, never whales. AI models checked some of them. No marine scientist has.
 
 ## Sperm whale recordings
 
@@ -40,6 +40,6 @@ We also asked what our own detector input keeps. With made-up codas, rhythm, tem
 
 ## What you can repeat
 
-The blue whale trend and call counts come from a public table: [commands and expected output](../experiments/README.md#blue-whale-pitch-by-year). The other rows are summaries of our own work. Their limits are in the [OpenWhale findings list](https://huggingface.co/datasets/crimeacs/OpenWhale/blob/HFREV/FINDINGS.md), but the scripts are not in this repository, so treat them as leads and not as replicated results.
+The blue whale trend and call counts come from a public table: [commands and expected output](../experiments/README.md#blue-whale-pitch-by-year). The other rows are summaries of our own work. Their limits are in the [OpenWhale findings list](https://huggingface.co/datasets/crimeacs/OpenWhale/blob/25421aa29dc35791a5f2c7da71677c199b0f6419/FINDINGS.md), but the scripts are not in this repository, so treat them as leads and not as replicated results.
 
 **What would change this page:** a second microphone with the same blue whale trend, hand labels for the day and night comparison, or a hearing test on any large whale.

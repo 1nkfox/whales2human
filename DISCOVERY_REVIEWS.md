@@ -2439,3 +2439,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 in [#1574](https://github.com/DenisSergeevitch/whales2human/pull/1574). No discovery changed and the progress bar is unchanged. [What other whales, old tapes and detectors teach us](discoveries/other-whales.md) adds background and method lessons from other species, including a −0.24 Hz yearly drop in blue whale song in Monterey Bay. It holds no evidence about a sperm whale listener.*

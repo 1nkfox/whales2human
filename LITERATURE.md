@@ -59,6 +59,8 @@ A map of published work and public data relevant to one question: **does a sperm
 | Quick & Janik 2012, *Proc R Soc B* [doi:10.1098/rspb.2011.2537](https://doi.org/10.1098/rspb.2011.2537) | Anchor on a behavioural event (a join) and ask whether calls precede it | Call rate is tied to behavioural state; match on it |
 | Jensen et al. 2011, *Proc R Soc B* [doi:10.1098/rspb.2010.2604](https://doi.org/10.1098/rspb.2010.2604); Aguilar de Soto et al. 2020, *Sci Rep* [doi:10.1038/s41598-019-55911-3](https://doi.org/10.1038/s41598-019-55911-3) | Paired tags on other deep divers | Tag caller assignment (own versus other) is fragile; synchrony can arise from shared schedules |
 
+Lessons from other species and from detector work, with what each changes for a test here, are in [other whales, old tapes and detectors](discoveries/other-whales.md).
+
 ## 5. Public data checked for new encounters
 
 None of the public 2023–2026 releases we checked adds new, independent sperm whale encounters with both caller attribution and listener movement. Each candidate below is missing at least one of the two.

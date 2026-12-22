@@ -20,6 +20,7 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W04 late rhythm by opening](fourth-click-tail-opening.md) | Whether W04’s sevens continue in one rhythm, in each ocean | Shared in the Caribbean, but much of the difference goes once the third gap is matched. Absent in the Pacific, 18 calls | Frozen comparison with quick-third controls and merges |
 | [W04 fifth click](fourth-click-fifth.md) | Which W04 openings reach seven clicks, judged at click five | Holds on other Caribbean dates (sharp 10/15 vs 2/20). Unresolved in the Pacific | Frozen 130 ms rule, half-blind test |
 | [W04 repeated tails](fourth-click-tails.md) | Whether Dominica's sharp sevens look like two merged calls | Exploratory, reused recordings. Accidental merging unlikely, selective merging open | Late gaps against planted merges, four calls that do not fit |
+| [Other whales, old tapes and detectors](other-whales.md) | None. Background and method lessons | Exploratory (T-1574) | Blue whale pitch replay and a table of what each lesson changes here |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
 

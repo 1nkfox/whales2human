@@ -37320,3 +37320,18 @@ python3 -I -B experiments/answer_order_specificity.py "$D"
 
 Look for 152 later slots, 13 opportunities and 96 admissible paths. None changes an eligible reply sign. The second script should find both cue directions on 8/19 earlier and 0/7 later excerpts with opportunities. It also checks a synthetic case in which the influence runs backwards. A second implementation used counts of positives and switches with fixed endpoints, another counted the support directly. Stop at calibration. Neither the agreement of the real path nor a tail for that path is needed.
 
+## Blue whale pitch by year
+
+[Results](../discoveries/other-whales.md) · [score](blue-pitch/score.py).
+Exploratory, no plan committed. Set D to an external directory.
+Python 3.11, numpy, pandas and pyarrow. The table is 15 MB.
+
+```sh
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/25421aa29dc35791a5f2c7da71677c199b0f6419/data/calls.parquet -o "$D/calls.parquet"
+python3 experiments/blue-pitch/score.py "$D/calls.parquet"
+```
+
+Expect 210,331 calls on 638 days and −0.240 Hz a year [−0.249, −0.231], from
+45.6 Hz in 2015 to 43.1 in 2026. With a stricter score of 3.0, expect −0.245
+[−0.254, −0.237]. September and October only, 2024 left out for false matches.
+The interval draws whole weeks. Finding the calls in the sound is not included.
