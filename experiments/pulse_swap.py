@@ -43,7 +43,7 @@ def feature(samples, position):
     if cut.size != 120:
         raise ValueError("partial cut")
     cut -= cut.mean()
-    level = np.linalg.norm(cut) / np.sqrt(120)
+    level = np.sqrt(np.mean(cut**2))
     if not level:
         return None
     return shape(cut / np.linalg.norm(cut), level)
@@ -158,7 +158,8 @@ def common(piece):
 def construct(noise, sources, mode, reverse):
     separation = {"long": 40, "short": 10}.get(mode, 20)
     gain = {"half": 3, "double": 12, "noise": 0}.get(mode, 6)
-    scale = gain * np.median(np.linalg.norm(noise.astype(float).reshape(125, 240), axis=1))
+    block_rms = np.sqrt(np.mean(noise.astype(float).reshape(125, 240)**2, axis=1))
+    scale = np.sqrt(240) * gain * np.median(block_rms)
     assert scale or mode == "noise"
     out = np.zeros(30000) if mode == "dry" else noise.astype(float)
     where = (MID-separation*30, MID+separation*30)
