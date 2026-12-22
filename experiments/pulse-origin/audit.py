@@ -61,7 +61,7 @@ def load(root):
     return waves, rows
 
 
-def recurrence(wave, peak, ts):
+def recurrence(wave, peak, ts, other=None):
     # Difference index i uses samples i-1 and i.
     lag = peak - ts[0] * FS
     if not -120 <= lag <= 1800 or len(ts) < 3:
@@ -70,7 +70,7 @@ def recurrence(wave, peak, ts):
     medians = []
     for shift in (0, -360, 360):
         values = []
-        for mark in ts[1:]:
+        for mark in (ts if other is None else other)[1:]:
             p = round(mark * FS + lag) + shift
             if p - 151 < 0 or p + 150 > len(wave):
                 return "-"
@@ -200,6 +200,23 @@ def forecast(waves, rows):
                 totals[state] += keep
                 if state == "late":
                     byfile[name] += np.r_[1, keep]
+                    print("alarms", name, t, *js)
+                    neighbors = [
+                        ts for ts in starts if ts != targets[0] and len(ts) >= 3
+                    ]
+                    other = min(neighbors, key=lambda ts: abs(ts[0] - targets[0][0]))
+                    peak = (
+                        600 * k
+                        + 1
+                        + int(
+                            abs(np.diff(waves[name][600 * k : 600 * k + 600])).argmax()
+                        )
+                    )
+                    print(
+                        "neighbor",
+                        float(other[0] - targets[0][0]),
+                        recurrence(waves[name], peak, targets[0], other),
+                    )
         print(names[0][:3], counts, totals)
         assert counts["late"] == [8, 4][day]
         for name, v in byfile.items():
@@ -316,7 +333,7 @@ def controls(waves, rows, a, b, offset):
         print(
             "both opposite" if strict else "all",
             "N raw robust slip, clean repeat",
-            np.sum(records, axis=0),
+            np.sum(records, axis=0) if records else [0] * 8,
         )
 
 
