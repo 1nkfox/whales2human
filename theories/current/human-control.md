@@ -5,7 +5,7 @@
 **One of them would. The other misses ordinary conversation.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
 
 - **"When does the listener call next?" sees people.** It finds that they respond in 99 of 100 samples. On whales the same test failed its threshold, though its timing part passed. That does not exclude a gain.
-- **"What does it call next?" misses people talking** in 100 of 100 samples. It can detect strong copying. We made people copy the last call they heard in 30% of the cases where they had heard one, about 13% of all gaps. The test found that in 25 of 40 samples. So its failure on whales speaks at most against strong copying. It is no evidence that codas carry no message.
+- **"What does it call next?" misses people talking** in 100 of 100 samples. It can detect strong copying. We made people copy the last call they heard in 30% of the cases where they had heard one, about 13% of all gaps. The test found that in 25 of 40 samples (repeated after review; 3 of 5 before the score). So its failure on whales speaks at most against strong copying. It is no evidence that codas carry no message.
 - **The first test can be fooled.** With a quarter of the calls credited to the wrong voice, it reports a response in 19 of 20 samples where nobody was responding to anybody.
 
 This says nothing new about what whales mean. It says which of our negative results can be trusted.
@@ -47,7 +47,7 @@ Below the typical human sample, but not below every one. *Checked after the scor
 | By number of gaps | +0.048 | +0.049, +0.140 | 0 of 100 | **+0.056** | +0.031, +0.141 | **1 of 100** |
 | By gaps, without the date with 23 | +0.057 | +0.047, +0.141 | 1 of 100 | +0.066 | +0.033, +0.140 | 4 of 100 |
 
-The planned average makes the difference look larger than it is, because one whale date with 23 gaps pulls it down. By number of gaps the whales reach about 40% of the typical human gain. An earlier version of this page said they lie below every human sample. Without the disputed codas that no longer holds. For the timing part alone, 1, 2 and 8 of 100 human samples are as low as the whales at 915 gaps.
+The planned average makes the difference look larger than it is, because one whale date with 23 gaps pulls it down. By number of gaps the whales reach about 40% of the typical human gain. An earlier version of this page said they lie below every human sample. Without the disputed codas that no longer holds. For the timing part alone, 1, 2 and 8 of 100 human samples are as low as the whales at 915 gaps, for the three averages in the order of the table.
 
 *Also after the score:* the two differ in kind. The odds of starting a call in the next quarter second, against a time when the others have been silent for 8 s. All 991 gaps are used here. Without the disputed codas the whale odds are 1.87, 0.58 and 0.39.
 
