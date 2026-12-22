@@ -18,7 +18,7 @@ $ far_depth.py GOC
 over 20 km apart: 143 cases {'4405883-4405963': 57, '4405910-4405963': 48, '4405883-4405910': 22, '4400829-4405963': 11, '4405922-4405963': 4, '4405883-4405922': 1}
   score +0.0014 log units, chance +0.0001 (-0.021 to +0.022), one-sided p 0.5454, close companions had -0.048 -> weaker than for close companions
 
-$ checks.py GOC
+$ checks.py GOC   (rerun after review: the pair filter under 3 km was missing)
   3 to 20 km apart: as planned                     166 cases, +0.0137, chance -0.020 to +0.020, p 0.9005, opposite side 0.1000
   3 to 20 km apart: greatest depth                 166 cases, +0.0143, chance -0.020 to +0.020, p 0.9180, opposite side 0.0825
   3 to 20 km apart: metres                         166 cases, +5.6697, chance -11.331 to +11.096, p 0.8150, opposite side 0.1855
@@ -37,7 +37,8 @@ $ checks.py GOC
   over 20 km apart: only 4405883 and 4405910        22 cases, -0.0264, chance -0.064 to +0.065, p 0.2040, opposite side 0.7965
   over 20 km apart: without that pair              121 cases, +0.0064, chance -0.023 to +0.023, p 0.7115, opposite side 0.2890
   over 20 km apart: slow drift taken out           143 cases, leftovers go together +0.02, chance -0.18 to +0.19, p 0.4365
-  under 3 km                                        35 cases, -0.0149, chance -0.038 to +0.039, p 0.2190, opposite side 0.7815
+  under 3 km: only 4405883 and 4405910              21 cases, -0.0070, chance -0.058 to +0.059, p 0.4070, opposite side 0.5935
+  under 3 km: all pairs                             35 cases, -0.0149, chance -0.038 to +0.039, p 0.2190, opposite side 0.7815
   2 to 20 km                                       181 cases, +0.0114, chance -0.019 to +0.019, p 0.8780, opposite side 0.1225
   5 to 20 km                                       126 cases, +0.0143, chance -0.023 to +0.024, p 0.8780, opposite side 0.1225
   3 to 6 km                                         71 cases, +0.0013, chance -0.028 to +0.030, p 0.5205, opposite side 0.4800

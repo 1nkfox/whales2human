@@ -61,7 +61,7 @@ def main():
             ("as planned", {}), ("greatest depth", {"greatest": 1}), ("metres", {"metres": 1}), ("dives from 100 m", {"deep": 100.}),
             ("overlap 30%", {"share": .3}), ("overlap 70%", {"share": .7}), ("only 4405883 and 4405910", {"pair": "only"}),
             ("without that pair", {"pair": "not"}), ("slow drift taken out", {"drift": 1}))]
-    J += [("under 3 km", 0, 3, {}), ("2 to 20 km", 2, 20, {}), ("5 to 20 km", 5, 20, {}), ("3 to 6 km", 3, 6, {}), ("6 to 20 km", 6, 20, {})]
+    J += [("under 3 km: only 4405883 and 4405910", 0, 3, {"pair": "only"}), ("under 3 km: all pairs", 0, 3, {}), ("2 to 20 km", 2, 20, {}), ("5 to 20 km", 5, 20, {}), ("3 to 6 km", 3, 6, {}), ("6 to 20 km", 6, 20, {})]
     with ProcessPoolExecutor(8, initializer=start, initargs=(sys.argv[1],)) as ex:
         print("\n".join(ex.map(job, J)))
 

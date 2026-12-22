@@ -25,7 +25,7 @@ Cases, score and chance are those of T-1566. A case is two dives below 200 m tha
 - Greatest depth, metres, dives from 100 m, overlap of 30% or 70%, limits of 2, 5 and 6 km: p from .26 to .95, never shared.
 - With slow drift taken out, the leftovers of two whales do not go together: −.03 at 3 to 20 km (p = .68), +.02 over 20 km (p = .44). For the close companions it was +.27.
 - One pair, 4405883 and 4405910, gives 130 of the 166 cases. Without it 36 cases remain, +.007, p = .63.
-- **The same pair when near could not tell.** Under 3 km there are only 35 cases, −.015, p = .22.
+- **The same pair when near could not tell.** Under 3 km it has only 21 cases, −.007, p = .41. (Corrected after review: we had given 35 cases, −.015, p = .22. Those are five pairs together, because the program did not pick out the pair as planned.)
 - A separate program sharing no code gives the same cases and scores, p = .91 and .54.
 
 ## What this changes
