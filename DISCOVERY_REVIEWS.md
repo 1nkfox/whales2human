@@ -355,6 +355,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [shallow-return forecast](theories/failed/resurfacing.md) in [#53](https://github.com/DenisSergeevitch/whales2human/pull/53) changes no discovery. [W02](discoveries/dive.md) concerns the caller. Using the other voice’s tempo increased the average forecast error for a return to shallow water.*
 
+*Reviewed 2026-12-21 in [#421](https://github.com/DenisSergeevitch/whales2human/pull/421). No discovery changed. On [one sonar clip](theories/failed/bombyx.md), adjusting two successive gaps lost to repeating the last interval. The example cannot establish a response to hearing another whale.*
+
 *Reviewed 2026-12-20 in [#207](https://github.com/DenisSergeevitch/whales2human/pull/207). No discovery changed. The [first-gap replay](experiments/translator/README.md) describes preceding tag motion with a sensitivity check for tag release. W02 evaluates subsequent return time and no recipient response was measured here.*
 
 *Reviewed 2026-12-20 in [#84](https://github.com/DenisSergeevitch/whales2human/pull/84). No discovery changed. The [within-coda timing correction](theories/failed/syntax.md) increased error against the opening beat in all 21 Pacific years tested.*
@@ -592,6 +594,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#398](https://github.com/DenisSergeevitch/whales2human/pull/398). No discovery changed. The [first-click forecast](theories/current/first-beat.md) uses previously studied recordings. The timing comparison is exploratory and the acoustic features did not reliably improve forecasts. [W03](discoveries/paired-starts.md) concerns the order of arrivals.*
 
+*Reviewed 2026-12-21 on [#1255](https://github.com/DenisSergeevitch/whales2human/pull/1255). No discovery changed. [Neighbour clicks](theories/failed/neighbour-clicks.md) saw no reaction to a neighbour's clicks, pace or pauses in 1,668 pairs of hunting whales. The run is inconclusive under its plan: effects planted in the raw clicks show that it would miss a small reaction. Three of the planned controls stay inside their bands, and a stray click of a third whale could hide a copied pause unless more than 5 to 10% are copied.*
+
 *Reviewed 2026-12-21 in [#399](https://github.com/DenisSergeevitch/whales2human/pull/399). No discovery changed. [T-399](theories/failed/return-shape.md) lost against repetition on three transfer dates.*
 
 *Reviewed 2026-12-21 in [#404](https://github.com/DenisSergeevitch/whales2human/pull/404). No discovery changed. [T-404](theories/failed/reply-gap-marks.md) found no loud unmarked wearer codas 0–2 s after another whale's coda in the S04 audio, so missing wearer marks do not explain [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124)'s 2018 shortage. The verdict rests on a click-by-click check added after scoring; unmarked faint codas from other whales are not tested here; open PRs #997 and #888 (Arm A) test them.*
@@ -809,6 +813,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339). No discovery changed, because this reanalysis of used recordings supports no entry in the README table. [Two tagged whales' feeding buzzes](theories/failed/buzz-copy.md) were linked minute to minute: +0.0265 on 11,795 minute pairs from seven dates against +0.0001 for rotated days (p = .005), positive on three dates and carried by one. The conditions fixed in advance for a cue were not met. Revised at review: the pooled time-reversed score of +0.0247 reuses 11,050 of those pairs with the two whales' roles swapped, as [T-368](theories/failed/buzz-direction.md) showed, so it cannot show who leads. [With the recipient held fixed](theories/failed/buzz-copy.md#what-the-backward-comparison-can-show) no lead appears (p = .24), and one-way copying in fewer than about one minute in ten would be missed. The 7.5% figure is a grid result for one planted model, in which every whale copies every other at one rate. It is not a cap on copying: with one leader per date the same grid gives 15%. (Earlier version of this entry: "forecast the other whale's next minute no better forward than backward, +0.0265 against +0.0247 on seven dates. Copying is capped at 7.5% of minutes.")*
 
 *Reviewed 2026-12-20 in [#340](https://github.com/DenisSergeevitch/whales2human/pull/340). No discovery changed. [T-340](theories/current/azores-decoys.md) found a small advantage over Azores substitutes but inconsistent evidence for precise timing.*
+
+*Reviewed 2026-12-21 on [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256). **One finding added**: [hunting whales spread out side by side](discoveries/side-by-side.md), exploratory. It held in a later season, nearly all of it at one site, also with a course taken only from other recordings. Whales from different days reach a quarter of the score. One Bahamas encounter did not settle it. The progress bar does not move, because a formation is not a response.*
 
 *Reviewed 2026-12-20 in [#342](https://github.com/DenisSergeevitch/whales2human/pull/342) by @ildarshidullin-png. No discovery changed. [T-342](theories/current/sonar-restart.md) · Four usable cues do not resolve the post-sonar forecast. The published findings concern different endpoints.*
 
@@ -2564,6 +2570,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#289](https://github.com/DenisSergeevitch/whales2human/pull/289) by @Waland2. No discovery changed. [Adult-like clicks and calf ascent](theories/current/calf-ascent.md) tested a different sound and recipient. Holding depth beat the adjustment on four dives from one calf.*
 
 *Reviewed 2026-12-20 in [#312](https://github.com/DenisSergeevitch/whales2human/pull/312). No discovery changed. [T-312](theories/failed/zero-pause.md) lost on both dates with documented regular trains.*
+
+*Reviewed 2026-12-20 in [PR #205](https://github.com/DenisSergeevitch/whales2human/pull/205). No discovery changed. [Avoiding a projected overlap](theories/failed/hawaii-phase.md) raised timing error in one encounter. Nine further dates supplied no eligible pairs.
 
 *Reviewed 2026-12-21 in [#360](https://github.com/DenisSergeevitch/whales2human/pull/360). No discovery changed. [T-360](theories/failed/joint-search.md) failed the positive prediction on July 1.*
 
