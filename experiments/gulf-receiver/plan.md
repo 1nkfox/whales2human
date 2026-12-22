@@ -87,3 +87,17 @@ bin maximum, before filtering. Require recovery of every call at +2 s, slope
 zero or withhold negative inference. Independently recount best scores by
 a second search and check header fields outside the main decoder.
 Replay with `python3 -I experiments/gulf-receiver/audit.py INPUT_DIR`.
+
+### 2026-12-23 implementation note, before audio scoring
+
+Compute rounded click bins from decimal input times exactly. For slope shifts
+use double precision with NumPy rint, slope from integers −20…20 divided by
+five. For each channel keep the first maximum. Compare the overall winner
+(including any flagged channels) with the null and require its channel to
+be clean. Ties count all grid points at the maximum. Use half-open [0,2 ms)
+bursts on the original sample grid with phase zero at the rounded start,
+add before filtering and recompute the median. In the coordinate check
+ask whether each station lies within 1 km of its report row under the literal
+and swapped readings, an intentionally coarse transcription check. Use the
+DEPLOY fields only. The other reading of the S6 time is header samples divided
+by 197,000 and of the Canyon time header samples divided by 9,800.
