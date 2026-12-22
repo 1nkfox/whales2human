@@ -291,5 +291,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-666 · Opening changes predict righting](righting.md) | Date-mean squared error fell from 66.19 to 57.42 deg² but holding bank constant gave 56.15. | Balance wearer groups and verify the disputed date independently. |
 | [T-668 · If both return, which comes first?](both-return.md) | Opening similarity raised error on 77 pairs. Four later pairs. | Avoid reuse and localize three sources. |
 | [T-669 Turn memory](turn-memory.md) | 59.33% by date vs 64.35% always switching. Only 39/174 segments could change score under fixed transition counts. | Check both date weighting and local spacing. |
+| [T-671 · Opening after a pause](restart.md) | Steady timing beat the opening ratio .307233 to .474674 on 815 S02 calls and .255130 to .394944 on 60 S03 calls. | Check independently marked continuations, including short gaps and overlaps. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

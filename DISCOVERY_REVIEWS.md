@@ -817,3 +817,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#669](https://github.com/DenisSergeevitch/whales2human/pull/669). No discovery changed. [T-669 Turn memory](theories/failed/turn-memory.md) lost to always switching by date and varied with spacing controls.*
 
+*Reviewed 2026-12-21 in [#671](https://github.com/DenisSergeevitch/whales2human/pull/671). No discovery changed. The [opening after a pause](theories/failed/restart.md) test failed on two archives. It forecasts spacing after click five. Existing ending and click-count results stand.*
+

@@ -15723,3 +15723,22 @@ March 2) and equal-date expectation. The original tail is .000544.
 The old panel contains the four dates of #663. Each sensitivity
 restarts from its own panel's primary selection.
 
+## Opening ratio after a pause
+
+[T-671 plan](restart-plan.md) · [Report](../theories/failed/restart.md).
+Download [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately to
+`$D/S02/pacific_coda_data.csv` and `$D/S03/codasp.galapagos.20260423.csv`.
+Both programs verify the source hashes. Use Python 3.11+ with NumPy
+(tested 3.14.6 and 2.5.5). Choose a fresh local output path outside Git.
+
+```sh
+python3 -IB experiments/restart.py "$D" --details "$D/restart.tsv"
+python3 -IB experiments/restart_check.py "$D" "$D/restart.tsv"
+```
+
+Expect 815 S02 continuations on 101 dates and 60 S03 on 15 dates.
+In order of steady, latest and opening predictions expect mean errors
+.307233, .396741, .474674 and .255130, .501208, .394944. The check
+rebuilds all 1,744 original and millisecond rows including swaps.
+
