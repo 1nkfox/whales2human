@@ -313,9 +313,12 @@ This checks the calculation on the same data. It is not a replication.
   group.
 - **Depth and posture** are not modelled. They are the main unmodelled
   own-state rival. [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
-  reports that within 1+1+3 codas *i* makes up 35.5% of labels shallower
-  than 20 m and 95.4% at 40 m or deeper (figures as cited in the #445
-  review, not recomputed here). A wearer that changes depth between two
+  reports that within 1+1+3 codas *a* makes up 35.5% (169/476) of labels
+  shallower than 20 m and 95.4% (188/197) at 40 m or deeper, so *i* is
+  the shallow vowel (figures checked against the table in
+  [#345's page](ship-noise-vowel-audit.md), not recomputed from depth
+  records here). *Earlier version* (vowel reversed, corrected after
+  maintainer review): "*i* makes up 35.5% … and 95.4%". A wearer that changes depth between two
   codas could therefore switch vowel without any response to another
   voice. If other voices call more often during descents or ascents, that
   would also mimic or mask a cue effect. Depth from
