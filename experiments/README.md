@@ -4,6 +4,8 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
+[T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md)
+
 For the T02 [first-click timing test](../theories/current/first-beat.md), see the [inputs, commands and checks](first-beat-replay.md).
 
 See [the skipped-turn replay](skipped-replay.md) for paired coda forecasts, missed starts and a search for overlapping pulses.
