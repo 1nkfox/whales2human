@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| Identity near | [Do clans avoid a neighbour's identity codas where they meet?](theories/current/identity-near.md) | One clan with and without a neighbour in the same years, or playback. | @solucas1 · PR number pending |
 | T-1262 | [Repetition and the next voice](theories/current/role-recovery.md) | Identify both callers on new dates and detect call endings before predicting the other caller's return. | @vicistomin · [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262) |
 | T-1241 | [T-1241 Brief stroke peaks](theories/failed/buzz-pulse.md) · Retired | Test received buzzes against stroke onset and prey on new pairs. | @the-big-clack · [#1241](https://github.com/DenisSergeevitch/whales2human/pull/1241) |
 | T-1248 | [T-1248 Two minutes after one buzz](theories/failed/same-buzz.md) · Retired | Measure received clicks, prey and stroke onset on the same dives. | @the-big-clack · [#1248](https://github.com/DenisSergeevitch/whales2human/pull/1248) |
@@ -997,7 +998,6 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 | F02 | [Does the new rhythm start a descent?](theories/failed/descent-command.md) | Both apparent responders had already tilted downward | Late cue cannot establish initiation. [Row 1784 timing check](theories/failed/descent-command.md#timing-check) in [T-59](#contributions). | S01, S06 |
 | F03 | [Does a long gap mean exactly one click remains?](theories/failed/one-click-left.md) | In 129 matched Pacific cases 38 exact hits vs 73.17 expected | Abandon the exact-count version. [Birth count qualification](theories/failed/overlap-audit.md#where-the-same-ending-counted-twice) | S01–S05 |
 | F04 | [Does the dive-state result carry to six later dates?](theories/failed/dive-state.md) | 0.201 bits vs 0.075 from shuffled episodes, p = 0.0265 | Missed the planned 0.01 cutoff | S01, S06 |
-| Identity near | [Do clans avoid a neighbour's identity codas where they meet?](theories/current/identity-near.md) | One clan with and without a neighbour in the same years, or playback. | @solucas1 · PR number pending |
 
 The [launch source ledger](SOURCES.md#use-log) records provenance. An ID refers to a question or result, never to an individual whale.
 
