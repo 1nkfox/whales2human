@@ -4234,6 +4234,7 @@ depth separations. No manual steps.
 
 [Result](../theories/failed/azores-strokes.md) ·
 [Advance plan](azores-strokes/plan.md) ·
+[Boundary, movement and clock checks](azores-strokes/audit.md) ·
 [Source S300Z](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins)
 
 Use Python 3.12 with NumPy 2.4.6 and pypdf 7.4.2. Keep the original

@@ -164,6 +164,13 @@ and the paired span. The
 [replay notes](../../experiments/README.md#t-958-azores-buzzes-and-stroke-marks)
 give all four checks.
 
+A [follow-up audit](../../experiments/azores-strokes/audit.md) removed
+later marks without changing a single forecast input. Trimming the
+recording edges left B’s own history ahead on both dates. Moving both
+b clocks five minutes earlier changed 50 of 208 shared buzz labels.
+Five minutes later, both two-whale forecasts beat B alone on 10 August.
+The buzz update still lost to shared history on both dates at that setting.
+
 The clock and travel allowances in the plan were scenarios. We cannot
 show that any buzz reached B. A stronger test needs the actual sound
 on both synchronized tags, separate source checks, pressure and
