@@ -1,10 +1,10 @@
-# T-PENDING · Does another whale's call wear away a caller's own pattern?
+# T-1530 · Does another whale's call wear away a caller's own pattern?
 
 **The prediction failed.** A sperm whale tends to repeat the kind of coda it has just made. We expected calls of other whales in between to weaken that habit. They did not do so more than the same calls moved to random times. A strong effect would have been seen. A moderate one could have been missed.
 
 **What the test did find:** the habit reaches past the last call. A forecast that uses a caller's recent calls, with the newest counting most, saved **0.10 bits per call** over one that knows only the last call. That advantage needs the rhythm of the call. For the click count alone it was not shown.
 
-2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · PR pending · [Plan before scoring](../../experiments/call-memory-plan.md) · [Replay](../../experiments/README.md#call-memory) · [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#1530](https://github.com/DenisSergeevitch/whales2human/pull/1530) · [Plan before scoring](../../experiments/call-memory-plan.md) · [Replay](../../experiments/README.md#call-memory) · [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## Result
 
