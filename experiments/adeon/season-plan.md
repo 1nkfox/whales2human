@@ -43,9 +43,10 @@ used. A partial correlation is taken over all forecasts. Its interval resamples 
 | --- | --- | --- | --- | --- |
 | **A** | sideways speed of B, next 2 min | B's last minute, B's last 4 min, older course | course of neighbours, last 4 min | above 0 |
 | **B** | vertical speed of B, next 2 min | B's rate, earlier rate, depth (three terms), older depth | neighbours' depth relative to B | above 0 |
-| C | common velocity and shared depth | | | above 0, a replication |
+| C | common velocity, shared depth, and A without the older course | | | each above 0, a replication |
 
-- **A and B are judged separately.** Each fails if its 95% interval includes 0. Fewer than 300 forecasts or 10 station-days is no verdict.
+- **A and B are judged separately.** Each needs two things: a 95% interval above 0, and real neighbours that beat neighbours borrowed from other recordings of the same day (one-sided p < 0.05).
+  Neither met is a failure, one of two is unsettled. Fewer than 300 forecasts or 10 station-days is no verdict.
 - **Control:** neighbours from other days (`--decoy`) must give an interval that includes 0 in A. Otherwise A is void.
 - A single station-day must not carry the result. The score without the largest day is reported and must keep its sign.
 
@@ -53,8 +54,11 @@ used. A partial correlation is taken over all forecasts. Its interval resamples 
 
 | | 2018-2019 | 2019-2020 | 2018-2019 thinned to 8 kHz |
 | --- | --- | --- | --- |
-| A | +0.153 (0.012 to 0.299), 424 forecasts | +0.060 (-0.021 to 0.174), 435 | +0.099 (-0.022 to 0.247), 255 |
-| B | +0.042 (-0.047 to 0.105), 618 | +0.116 (0.044 to 0.212), 648 | +0.075 (-0.023 to 0.156), 357 |
+| A | +0.074 (-0.028 to 0.183), 427 forecasts, p = 0.14 | +0.063 (-0.002 to 0.149), 438, p = 0.40 | +0.063 (-0.053 to 0.215), 258, p = 0.69 |
+| B | +0.026 (-0.102 to 0.125), 600, p = 0.24 | +0.161 (0.065 to 0.301), 622, p = 0.019 | +0.051 (-0.100 to 0.151), 343, p = 0.47 |
+| C, A without the older course | +0.125 (0.029 to 0.238) | +0.225 (0.144 to 0.311) | +0.127 (-0.006 to 0.285) |
+
+p compares with neighbours of the same day. These are the values of the code as changed on 2026-12-22 ([below](#changes-before-scoring)).
 
 Both effects are small if they exist. With 1,000 forecasts I expect a standard error near 0.04, so a true value of 0.08 is found about half of the time. **A
 failure will therefore not show that neighbours are useless.** I will report the interval and what size of effect it excludes.
@@ -65,5 +69,23 @@ A neighbour that reaches a patch or a current first would also help the forecast
 
 ## Changes before scoring
 
+- **2026-12-22, 12:35 UTC. Still no score, and only the entry numbers of the six recorders are known.** Reviews of [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) found that our depth forecast used the future, and we found the same fault in the course
+  forecast of [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254). A and B now use [`strict.py`](strict.py) and [`depth_checks.py`](depth_checks.py): the range comes from earlier clicks, bearings are smoothed apart before and after the forecast.
+  @palsol showed by simulation that whales which share only the depth of the day can pass B. Hence the second condition, neighbours borrowed from the same day. C gained its third part. The first versions of A and B gave +0.153, +0.060 and +0.099, and
+  +0.042, +0.116 and +0.075, in the order of the table above.
+
 - **2026-12-22, 11:40 UTC.** `scan.py` built the trains with the 16 kHz tolerances, not with the wider ones chosen above. Noticed in the printed calibration of the first
   recorder (AMAR508), before any score. Fixed, trains built again. No course, depth or pair had been looked at.
+
+## Recorders that enter
+
+| Recorder | On the ellipsoid | Delay error | Two verticals differ by | Enters |
+| --- | --- | --- | --- | --- |
+| BLE AMAR508 | 95.6% | 28 ms | 2.4° | yes |
+| BLE AMAR501 | 96.3% | 26 ms | 4.6° | yes |
+| WIL AMAR511 | 92.2% | 30 ms | 1.3° | yes |
+| WIL AMAR379 | 91.6% | 28 ms | 5.3° | yes |
+| SAV AMAR510 | 95.7% | 43 ms | 5.4° | no |
+| SAV AMAR505 | 90.7% | 58 ms | 5.3° | no |
+
+Written before scoring.
