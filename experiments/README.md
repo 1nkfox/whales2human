@@ -14116,3 +14116,42 @@ and another 999 for 139, sharing each shuffle across clocks. Refit all
 held-date models each time. Expect 145 and 224 savings at least as
 large as observed on 178 rows, 229 and 257 on 139 (full then earlier).
 
+## Fractional crops
+
+[T-126 follow-up](../theories/failed/fractional-crops.md) ·
+[Plan and additions](fractional-crops-plan.md) · [Code](fractional_crops.py).
+Use [the #126 layout](#coda-and-first-click-clocks) in external `D`.
+Place all twelve [S62R](../SOURCES.md#s62r-remote-codas) WAV/XLS pairs
+under `Remote` as in [the manifest](coda-sonar.sha256), and the
+[S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals) at the root.
+The script reuses [#126](coda_sonar.py) for input checks and TOAs.
+No manual selection. Tested on CPython 3.14.6.
+
+```sh
+python3 -m venv "$D/crop-env"
+P="$D/crop-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
+"$P" -I experiments/fractional_crops.py "$D" --details --continuous
+```
+
+Expect `control True planted 12 new 0`. The eleven have 1,115,180
+eligible offsets, nine selected fits reaching half on even marks,
+zero on odd. Same-day and other-day wrong names give 6/10 and 76/122
+on even marks, zero on odd. `whole` reproduces the integer comparison.
+For `match`, `wrong` (audio ← list) and `plant`, keys use file suffix and
+March day. Crops are ms. `ties` gives count and last maximizing shift.
+`wins` gives even, odd, best odd rival, disjoint odd and its best rival.
+`half` and `ceiling` count eligible offsets clearing both halves before
+and after the strict odd lead. First and last need not be contiguous.
+
+With `--details`, each matched file's `whole` line precedes the eligible
+marks at the chosen millisecond crop. Read source sheet row, source
+second, crop, parity, zero-based center-window peak sample, winning lag
+in ms (0 wins, ties lose), and disjoint odd flag. `distinct` counts
+winning marks, distinct peak samples and distinct seconds with wins.
+Keep logs local. `--continuous` adds the two post hoc checks. Divide
+each witness tick count by 6 billion for seconds. Expect 221 at 5/10
+and 5/11, only 225 reaching both halves. On 225 the twelve passing
+grid points retain all 56 peak links at 19,999–20,001 ms only. The
+`extra` field lists surviving reference rows from #582.
+

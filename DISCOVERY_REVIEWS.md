@@ -715,3 +715,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#596](https://github.com/DenisSergeevitch/whales2human/pull/596). No discovery changed. [T-596 Earlier clocks](theories/failed/early-clocks.md) found 28 missing clocks and small rounding effects. Depth results remained mixed across four dates.*
 
+*Reviewed 2026-12-21 in [#598](https://github.com/DenisSergeevitch/whales2human/pull/598). No discovery changed. [T-126](theories/failed/fractional-crops.md) recovered no additional clock in eleven clips. Even the best constant offset fell short of half on one side. This limits a timing comparison on used recordings.*
+
