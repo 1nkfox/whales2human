@@ -34,7 +34,7 @@ Intervals are 95% and resample station-days. A shared velocity of 0.173 means a 
 
 Tables: [every whale and 30 s](../experiments/adeon/heading-windows.csv), [every pair](../experiments/adeon/heading-pairs.csv), [every forecast](../experiments/adeon/heading-forecasts.csv), [recordings](../experiments/adeon/heading-recordings.csv), [station-days](../experiments/adeon/heading-days.csv), [checksums of the audio](../experiments/adeon/test-files.csv). [One command](../experiments/README.md#shared-course) scores them again without the audio.
 
-The signal lasts from one recording to the next for about four hours and is gone at 4 to 12 hours, as predicted. Changes of course within a recording were
+The signal lasts from one recording to the next for about four hours and is gone at 4 to 12 hours, as predicted. In different recordings it can be the same whale heard again, so this shows how long a course lasts, not how long two whales share it. Changes of course within a recording were
 not shared (+0.001, -0.007 to 0.013). Whales did not copy each other's turns within two minutes.
 
 ## A leak we found later
@@ -83,7 +83,7 @@ The gains in this list belong to the planned forecast, with the leak.
 - **A change after the first look.** The old and new landers recorded side by side for some days. We noticed after scoring the first test site and removed those dates. Before that, this site alone gave +0.218 (0.137 to 0.311) and a gain of 6.6%.
 - **The Bahamas tracks have no outside check yet.** Another team published five tracks of the same encounter ([S185B](../SOURCES.md#s185b-bahamas-tracks)). We could not reach them from here and have not compared.
 - **Overlap with earlier work.** [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh was the first recipient test on these landers. It asked whether a whale's direction bends after a neighbour speeds up or pauses, and found no bend.
-  Fifteen of its files are in this test ([T-1060](../theories/failed/adeon-3d-listener.md)). Without them, and without CHB, the value is +0.162 (0.031 to 0.244) and the gain 7.2% (2.9 to 9.6).
+  Three of its recordings are in this test ([T-1060](../theories/failed/adeon-3d-listener.md)). Of its 26 files 15 come from our test landers, but the other 12 are not among our recordings. Without the three, and without CHB, the value is +0.162 (0.031 to 0.244) and the gain 7.2% (2.9 to 9.6).
   [T-1152](../theories/current/adeon-onsets.md) by @weals-theater read other clips from the same recorders. It asked whether a speed-up on one track is followed by one on another, and had too few cases.
 
 [Commands](../experiments/README.md#shared-course) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · [Three-whale clock study in Norway, T-95](../theories/failed/shared-foraging.md)
