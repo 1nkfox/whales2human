@@ -26986,6 +26986,32 @@ The primary prints event, line, order flag, target, copy, base, update,
 swapped update and weighted gain. The checker prints line, target and
 the same four predictions. Keep event outputs local. No manual labels.
 
+## Coda 1107
+
+[Nesting of recorded unit repertoires](../theories/failed/coda-1107.md) · [Plan](https://github.com/weals-theater/whales2human/blob/1a25771cee45d836abee8125ac30f04ee5c3527b/experiments/nested-units-plan.md)
+
+Python 3.11+ standard library. Use [S01](../SOURCES.md#s01-dominica-dialogues)
+DominicaCodas.csv at 7228c8e.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1107.py "$DOMINICA"
+python3 -IB experiments/coda_1107_check.py "$DOMINICA"
+```
+
+Expect 2010 screen panels in order calls, dates, odd and even
+with median gains 0, .04166667, 0 and 0. These are fractions. The
+odd panel is unresolved. Both scripts use the planned SHA-256
+row and date ranks. Null ranks use Python Random(1107).randrange
+with replacement for large tables. For an exact comparison append
+--draws to both commands. Each draw row lists panel, draw, depth,
+row degrees, column degrees, possible matrices, state, observed
+hits, eligible pairs, null minimum, median and maximum hits, and
+gain. Compare the 1,260 draw rows, flat audits, gain signs and
+summaries. The all variant restores near-copies.
+
 ## Rhythm after a return
 
 [T-506](../theories/current/rhythm-return.md) compares A's opening

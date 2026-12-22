@@ -1529,6 +1529,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1108](https://github.com/DenisSergeevitch/whales2human/pull/1108). No discovery changed. [T-1108](theories/failed/coda-1108.md) The search screens shared sound, supplies no independent encounter count and makes no claim about hearing or behavior.
 
 *Reviewed 2026-12-21 in [#850](https://github.com/DenisSergeevitch/whales2human/pull/850). No discovery changed. [Two changes on return](theories/failed/two-opening-changes.md) failed the planned controls. Both forecasts lost to openings from other retained triples on May 20 and to constants on 12 earlier dates. The review clarified donor eligibility. Scores unchanged.*
+
+2026-12-22 · @weals-theater · [#1107](https://github.com/DenisSergeevitch/whales2human/pull/1107). No discovery changed. [T-1107](theories/failed/coda-1107.md) The pilot gives no consistent nesting gain. Resampling the same catalogue cannot establish a population effect.
+
 *Reviewed 2026-12-21 in [#878](https://github.com/DenisSergeevitch/whales2human/pull/878). No discovery changed. [Timing within feeding minutes](theories/failed/buzz-second.md) increased depth forecast error against both histories on each 2017 pair. Reception remains unknown.*
 *Reviewed 2026-12-21 in [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008). No discovery changed. [Deliberate masking](theories/current/hidden-time.md) conditions on a known missing slot. The primary timing rule loses on Caribbean recordings.*
 *Reviewed 2026-12-21 in [#699](https://github.com/DenisSergeevitch/whales2human/pull/699). No discovery changed. [Next buzz roll speed](theories/current/buzz-roll.md) still overshot all 194 targets after restoring the planned penalty of 10 on 22 December. Adding the cue saved 0.000268 rad/s against history and lost to repetition. The first run used penalty 1 in error.*
