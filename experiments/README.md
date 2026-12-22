@@ -70,6 +70,60 @@ One event can appear on multiple tags. W01 keeps the first view of equal-length 
 
 [T-207 · First interval and preceding wearer motion](translator/README.md) reproduces the date splits and conflicting assignments from S19A, S01 and S06. The already scored dates remain exploratory.
 
+## Next-role forecast
+
+[T02](../theories/failed/next-role.md) uses the same [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the seven development dates described above. The six later dates remain excluded. The [frozen plan](next-role-plan.md) defines the cue, four-second horizon, history features, date-wise logistic scoring, deletion sensitivity and cyclic rotation control.
+
+```sh
+python3 -I experiments/next_role.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The command verifies the source SHA-256 before reading. Expect **1,503** candidate nonwearer rows, **230** issued opportunities, **174** scored opportunities on six dates and **56** censored rows: 51 with no marked start, two tied starts and three ambiguous targets. The date 2014-04-24 has no scored opportunities.
+
+The primary equal-date Brier comparison is **0.210774** for history alone versus **0.219640** after adding the split flag, a gain of **−0.008866**. All six evaluable date gains are negative. The 999-draw rotation control reports mean null gain −0.000805, upper tail **0.983**, 165 movable opportunities across 25 movable blocks, 95 of them in 8 mixed blocks. A complete run also prints per-date fold scores, date-deletion scores, source-row locators, predictions, misses and counterexamples.
+
+The first backward reselection incorrectly counted 175 scored rows because it missed the cross-role tied history at rows 1998/1999 before cue 2001. The corrected gate-2 result above is the expected output. This replay checks the same annotated recordings; it is not biological replication.
+
+### Attribution-sensitivity replay
+
+The [frozen sensitivity plan](next-role-sensitivity-plan.md) at commit `75e6ab2` keeps the selection and scoring contract fixed, then applies four post-selection censorship masks for the role-label concerns linked in [T02](../theories/failed/next-role.md#sensitivity-to-disputed-role-labels). With the same external CSV, run:
+
+```sh
+python3 -I experiments/next_role_sensitivity.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect the unchanged unmasked selection of **230** issued opportunities, then kept issued/scored/censored counts of **229/173/56**, **224/171/53**, **219/163/56** and **213/160/53**. In that mask order, equal-date gains are **−0.008770**, **−0.008734**, **−0.007783** and **−0.007652**; rotation tails are **0.989**, **0.994**, **0.930** and **0.946**; support passes in all four. The third mask exactly reproduces the published 2014-04-29 deletion. This post hoc replay reuses the same recordings and is not biological replication.
+
+### Fixed-model transfer replays
+
+The fixed-model transfers in [T02](../theories/failed/next-role.md#fixed-model-transfer-coverage-in-april-and-may) are descriptive coverage-only checks. They are not independent biological replication or confirmation. Use **Python 3.12** exactly; the scripts reject other interpreter versions, keep raw inputs outside the checkout and verify source hashes before reading.
+
+The April plan and script use `S22` for the table now listed as [S19A](../SOURCES.md#s19a-retagged-deployment). Keep the original download directory below. Fetch both pinned CSVs and run the April replay.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S22"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+python3.12 -I experiments/next_role_april.py "$D/S01/sperm-whale-dialogues.csv" "$D/S22/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect the pinned S22 SHA-256 to verify, **134** `sw103a` rows in **14** recording segments and zero malformed or invalid recordings. The selection funnel is **87** candidates, **9** issued, **7** censored and **2** scored. Both scored rows are nonsplit; history Brier is **0.276051**, augmented Brier **0.276941**, gain **−0.000890**, and the 999-rotation upper tail is **0.531**. The correct interpretation is coverage only.
+
+For May, place exactly the 27 launch-inventory worksheets listed under [Other recordings](#other-recordings) in `$D/S04`; do not add the overlapping `sw140b_Coda_19`, `_21` or `_26` views or any audio. Then verify every worksheet checksum, create an isolated Python 3.12 environment with `xlrd==2.0.2` and run the fixed-model transfer:
+
+```sh
+mkdir -p "$D/S04"
+grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
+python3.12 -m venv "$D/.venv-next-role"
+"$D/.venv-next-role/bin/python3.12" -m pip install xlrd==2.0.2
+"$D/.venv-next-role/bin/python3.12" -I experiments/next_role_transfer.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04"
+```
+
+The script itself requires Python 3.12 and xlrd 2.0.2. Expect all 27 worksheets to be inventoried, the eight blank-role worksheets and the two source-uncertain worksheets to be accounted without entering a scoring panel, and no malformed worksheet. In the primary panel expect **122** candidates, **39** issued, **11** censored and **28** scored rows, with edge exposure left 12 and right 3. On 2018-05-20 expect 19 scored rows, history Brier **0.212302**, augmented **0.215636**, gain **−0.003334**; on 2018-05-23 expect 9 scored rows, history **0.177165**, augmented **0.182824**, gain **−0.005659** and zero split openings. The primary rotation tail is **0.909**.
+
+The alternative panel expects **92** candidates, **29** issued, **11** censored, **18** scored and rotation tail **0.917**; its 2018-05-20 arithmetic gain is **+0.005512** but every scored row is nonsplit and every outcome is nonwearer. The leave-out-25 panel expects **78** candidates, **25** issued, **10** censored, **15** scored and rotation tail **0.914**; its 2018-05-20 gain is **−0.005233**. In all panels the 2018-05-23 score is as above with zero split openings. Keep the dates separate. The equal-date means printed by the script average the date scores equally; they are distinct from the script's secondary pooled row-level score and are descriptive arithmetic summaries, not confirmation. The output is coverage only for the reasons in [T02](../theories/failed/next-role.md#fixed-model-transfer-coverage-in-april-and-may).
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
@@ -879,6 +933,20 @@ Offsets are witness minus primary, measured at latest A and estimated
 from B history. Expect 32 development and 25 transfer cases, transfer
 MAE 45.340 → 45.955 ms, rotation tail .691. The optional reset changes
 coverage, leaving the same scored cases.
+
+## Fourth click extension
+
+[The extension failed](../theories/failed/fourth-click-universal.md) when we removed the opening restrictions. See the [exploratory plan and date corrections](fourth-extension-plan.md). Use Python 3.11+ with the standard library. Keep the four files listed above for Dominica, Pacific, Galápagos and birth, plus [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) in `S01/`. The script verifies all five against [inputs.sha256](inputs.sha256) and downloads nothing.
+
+```sh
+python3 -I experiments/fourth_extension.py --self-test
+python3 -I experiments/fourth_extension.py --inputs-dir "$HOME/whales2human-inputs"
+python3 -I experiments/fourth_extension.py --by-date
+```
+
+The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
+
+Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
 
 ## T-21 · Audit role 1
 
@@ -3152,6 +3220,60 @@ For the two largest wins (3116 and 3153) compare pitch at indices
 36153 and 82323 respectively with five samples earlier, then repeat
 at 36159 and 82329. For the influence checks average the printed
 `gain` column after excluding the two rows or each REC in turn.
+
+## Life stage from coda variety
+
+[T-27](../theories/current/role-from-voice.md) follows the [frozen plan](role-from-voice-plan.md). It needs only `DominicaCodas.csv` from [S01](../SOURCES.md#s01-dominica-dialogues).
+
+```sh
+python3 -I experiments/role_from_voice.py --codas "$D/S01/DominicaCodas.csv"
+```
+
+Expect 5 immature and 9 adult older-era whales, **AUC 0.711**, within-unit shuffle **62/360**, unit-held-out balanced accuracy **0.789**, day-guard AUC 0.778, later-era adults **8/10** under the frozen cutoff 4.337, and **OVERALL VERDICT: INCONCLUSIVE (A inconclusive, day guard pass, B pass)**. The AUC pools all 45 young–adult pairs of the three units, 30 of them cross-unit, and the within-unit shuffle scores that same pooled AUC. It runs in well under a second with the standard library. No role table is written, and the dialogue file is hashed only if `--dialogues` is given.
+
+Add `--followup` for the sections written after the verdict:
+
+- a descriptive pair check added in review, after the outcome was known: pooled **32/45**, same-unit pairs **12/15 = 0.800** (F 7/8, J 1/3, U 4/4), cross-unit 20/30, and 27/360 for the same-unit share under the same within-unit shuffle;
+- the exploratory same-unit, same-year comparison (6 above, 4 below, 1 tie);
+- the labelled older-era adults with no 2005–2010 codas (Atwood, Lady Oracle);
+- the exploratory sensitivity that drops 2014–2016 codas credited to two tag wearers (6052 R20 4.41 → 3.00, later era 9/10).
+
+The output without `--followup` is byte-identical to the scoring run at commit `a1d243d`.
+
+The independent check is a second, separately written implementation of the decisive counts:
+
+```sh
+python3 -I experiments/role_from_voice_check.py "$D/S01/DominicaCodas.csv"
+```
+
+It prints AUC 0.7111, `within-unit perm 62 / 360`, `pooled MW 240 / 2002`, `LOUO ... BA 0.7889`, `guard AUC 0.7778 5 vs 9`, `c* 4.337` and `B specificity 8 / 10`. Its last line, appended in review, prints the pair split `pooled 32 / 45 | same-unit 12 / 15 ... | cross-unit 20 / 30`. The age labels inside both scripts come from [S27G](../SOURCES.md#s27g-gero-thesis) and [S27K](../SOURCES.md#s27k-konrad-thesis); manual decisions are limited to those labels, fixed in the plan before scoring.
+
+## Clan timing
+
+[T-46](https://github.com/DenisSergeevitch/whales2human/pull/46) scores [W01](../discoveries/closing.md) separately inside each vocal clan of the [Pacific archive](../SOURCES.md#s02-pacific-codas), using the `clan_name` column of the source. The [frozen plan](clan-timing-plan.md) came first. [clan_timing.py](clan_timing.py) imports `opening` from closing.py and copies its trigger and peer search, grouping by clan and date. It needs only the standard library and checks SHA-256 before reading.
+
+```sh
+python3 -I experiments/clan_timing.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/DominicaCodas.csv" --by-date experiments/clan-timing-by-date.csv
+```
+
+Expect the implementation check to print **354 eligible, 268/285, matched 123/129 vs 105.17** and `PASS`. Then the frozen per-clan score:
+
+| Clan | Matched | Within two | Expected | Dates up / tied / down | Frozen verdict |
+| --- | ---: | ---: | ---: | --- | --- |
+| PALI | 84 | 84 | 74.00 | 3 / 6 / 0 | holds |
+| RI | 18 | 17 | 17.00 | 0 / 4 / 0 | fails |
+| SH | 17 | 13 | 5.83 | 4 / 6 / 0 | holds |
+
+The pattern line reads `DIALECT-SPECIFIC`, and the next line flags that the failing RI comparator is near its ceiling (expected per forecast 0.94 > 0.90), so the label is not an established difference between clans; the flag was added in review and changes no count or verdict. The rest of the output gives the dates, the field-effort split, the click counts remaining, the heterogeneity permutation (p = 0.2836 with seed 20261220), the counterexamples, W04 per clan and a labelled post hoc follow-up. [clan-timing-by-date.csv](clan-timing-by-date.csv) holds counts only, with expectations in sixths. Read the [argument](../theories/failed/clan-shared-ending.md) before quoting the verdict.
+
+A checking agent wrote [clan_timing_check.py](clan_timing_check.py) from the frozen plan and the launch rule without reading clan_timing.py. It shares no code with it:
+
+```sh
+python3 -I experiments/clan_timing_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+It prints the same implementation check, per-clan counts, verdicts, field-effort splits, exact-one counts, post hoc counts, six misses and heterogeneity statistic 4.212. Its random draws differ, so expect permutation p = 0.2835 and an SH bootstrap interval of 1.00 to 14.33 instead of 2.00 to 14.33. Neither enters the verdict. Both scripts expect the S02 table with SHA-256 `96bbf264…` at `$D/S02/`.
 
 ## Contributions
 
