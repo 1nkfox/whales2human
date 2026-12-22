@@ -37,10 +37,17 @@
 Possibly. An excess at one to two minutes and little at zero is what a clock error of a minute would leave. If every tag may be up to two minutes off, the best set of clocks gives 39 joint departures, where the same search on slid records gives 22.6 (p = .005). We have no independent check of these clocks, so we do not correct them.
 The other reading is simple: the second whale follows a minute or so later.
 
+**@tutaf followed this up in [T-1669](https://github.com/DenisSergeevitch/whales2human/pull/1669)** and [told us here](https://github.com/DenisSergeevitch/whales2human/pull/1565#issuecomment-7963972575). Their findings, not repeated by us: the archive cannot check the clocks, since the GPS times seem to come from each tag's own clock. A fixed clock error is not shown (p = .79), though other ways to split the hours average p = .07.
+
+Two of their points we repeated with our own code ([review.py](../../experiments/together-again/review.py)), after the score:
+
+- **One pair leans one way.** 4405963 leaves within two minutes after 4405841 13 times and before it 5 times, and comes up after it 11 times and before it 3 times. A wrong clock or a habit of following would both do this. **Without this pair the two-minute result is still there:** 37 departures against 22.2 (p = .004).
+- **The depth sensors do not read zero at the surface**, but −2 to +3 m. Corrected, the count within 60 s is 21 against 14.2 (p = .06). That is still not repeated by the rule, but close to it. Within 120 s it stays 55 against 28.5.
+
 ## Limits
 
 One group on one occasion. [T-1540](https://github.com/DenisSergeevitch/whales2human/pull/1540) had already shown that these whales were up together more than by chance, so this was not a blind test. Timing alone shows no signal.
 
 ## What would settle it
 
-Another close group with checked clocks, scored with a window of two minutes fixed beforehand.
+Another close group with checked clocks, scored with a window of two minutes fixed beforehand. For these whales, the Argos time offset of each tag, if the authors still have it (@tutaf).

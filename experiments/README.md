@@ -37276,7 +37276,8 @@ P="$D/env/bin/python"; E=experiments/together-again
 "$P" $E/together_again.py "$D"
 "$P" $E/checks.py "$D"
 "$P" $E/after.py "$D"
+"$P" $E/review.py "$D"
 "$P" $E/recount.py "$D"
 ```
 
-Expect 19 against 14.3, p .13, `not repeated`. `after.py` was chosen after the score.
+Expect 19 against 14.3, p .13, `not repeated`. `after.py` and `review.py` were chosen after the score.

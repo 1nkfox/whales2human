@@ -67,3 +67,20 @@ best clocks within 2 min: 39 joint departures, the same search on slid records 2
 $ recount.py D
 departures {'4400837': 75, '4405841': 77, '4405843': 21, '4405963': 55}
 19 joint departures, by chance 14.2, p 0.1260
+
+$ review.py D   (after the comment by @tutaf)
+commonest reading near the surface, m: {'4400837': -1.95, '4405841': 1.05, '4405843': 3.05, '4405963': -0.95}
+4405963 against 4405841, nearest departures within 120 s: follows 13, leads 5
+4405963 against 4405841, nearest arrivals within 120 s: follows 11, leads 3
+as read
+  departures within 60 s                               19, by chance 14.2, p 0.1320
+  departures within 120 s                              55, by chance 28.5, p 0.0005
+  departures within 120 s, without 4405841-4405963     37, by chance 22.2, p 0.0044
+  arrivals within 60 s                                 27, by chance 14.6, p 0.0056
+  arrivals within 60 s, without 4405841-4405963        21, by chance 11.4, p 0.0059
+sensor zero corrected
+  departures within 60 s                               21, by chance 14.2, p 0.0586
+  departures within 120 s                              55, by chance 28.5, p 0.0004
+  departures within 120 s, without 4405841-4405963     37, by chance 22.2, p 0.0041
+  arrivals within 60 s                                 27, by chance 14.6, p 0.0059
+  arrivals within 60 s, without 4405841-4405963        21, by chance 11.4, p 0.0063
