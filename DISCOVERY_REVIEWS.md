@@ -2370,3 +2370,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
+
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Taking turns at the surface](theories/failed/dive-in-turns.md) asks whether close companions avoid being up at once. Four whales tagged together in the Gulf of California in March 2007 were up together more than by chance (+1.23 min per joint hour, p .0008), so turns are not supported. Most of the excess lies in the first six hours after tagging, without them p .14, so no natural coordination is claimed. No progress check moves.*
