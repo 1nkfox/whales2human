@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-1607 · The last call of an exchange announces the end](last-word.md) | The last call is as long as other late calls of the same whale and type (+0.0%, −3.0 to +3.1). No switch of type (p .97) and no last word for the opener (p .24). | Ask for a listed call after the end, or the end may belong to the annotator. |
+| [T-1607 · The last call of an exchange announces the end](last-word.md) | The last call is as long as other late calls of the same whale and type (+0.1%, −3.1 to +3.4). No switch of type (p .97) and no last word for the opener (p .24). | Ask for a listed call after the end, or the end may belong to the annotator. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1542 · Choosing between recent paces](pace-bracket.md) | 46.11 ms error versus 35.98 repeating the latest gap. | Anonymous openings on 14 dates. |

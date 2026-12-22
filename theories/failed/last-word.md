@@ -14,17 +14,19 @@ An **exchange** is a run of 6 calls or more by at least two whales with no silen
 
 The last call against the other calls in the second half of the same exchange:
 
-| | Last call | Exchanges, dates | p, limit .0167 | One call earlier | Second program |
-| --- | --- | ---: | ---: | --- | --- |
-| **Slowness**, same caller, type and number of clicks | **+0.0% (−3.0 to +3.1)** | 68, 6 | 1.00 | +2.3% (−4.2 to +9.2) | 0.0%, p = .95 |
-| **Another type** than the caller's call before | −0 points (−11 to +11) | 83, 9 | .97 | −3 points | +3 points, p = .67 |
-| Made by the whale that **opened** the exchange | −9 points (−23 to +6) | 83, 9 | .24 | −4 points | −8 points, p = .24 |
+| | Last call, in brackets the permutation band | t interval over dates | Exchanges, dates | p, limit .0167 | One call earlier | Second program |
+| --- | --- | --- | ---: | ---: | --- | --- |
+| **Slowness**, same caller, type and number of clicks | **+0.1% (−3.1 to +3.4)** | −1.5 to +1.8 | 68, 6 | .96 | +2.5% (−4.6 to +10.2) | 0.0%, p = .95 |
+| **Another type** than the caller's call before | −0 points (−11 to +11) | −21 to +20 | 83, 9 | .97 | −3 points | +3 points, p = .67 |
+| Made by the whale that **opened** the exchange | −9 points (−23 to +6) | −24 to +7 | 83, 9 | .24 | −4 points | −8 points, p = .24 |
 
-The comparison names another late call of the exchange *last* at random. The second program shares no code. It compares each last call with the same caller's call before it, on all dates with two exchanges.
+The comparison names another late call of the exchange *last* at random. The permutation band is the value plus and minus the 95% width of that comparison. It says what the test could miss and not how much dates differ. The interval over dates does that. The second program shares no code. It compares each last call with the same caller's call before it, on all dates with two exchanges.
 
 ## What this excludes
 
-Before looking we made random late calls longer. A slowing of 5% was found in 76% of tries and one of 10% in all. **So a slowing of more than about 3% on the last call is unlikely.** The other two are weaker. A switch of type at the end of 30% of exchanges was found in 90% of tries, of 20% in 53%. A last word for the opener in 30% of exchanges was found in only 53%.
+Before looking we made random late calls longer. A slowing of 5% was found in 68% of tries and one of 10% in all. **So a slowing of more than about 3% on the last call is unlikely.** The other two are weaker. A switch of type at the end of 30% of exchanges was found in 90% of tries, of 20% in 53%. A last word for the opener in 30% of exchanges was found in only 53%.
+
+**An independent recount.** @YevgeniyMovsesov's agent [rebuilt the test](https://github.com/DenisSergeevitch/whales2human/pull/1607) from the plan alone. It finds the same 94 exchanges, 14 dates and median of 17 calls, slowness +0.4% (p = .82), switch −0.1 points (p = .99) and opener −11 points (p = .14). It also asked whether a call was compared with a mean that held the call itself. It was, which shrinks a slowing by a fifth in groups of 5. That is corrected above. The first output gave +0.0% (−3.0 to +3.1) and found 5% in 76% of tries.
 
 ## What to preserve
 

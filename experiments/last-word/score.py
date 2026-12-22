@@ -1,7 +1,7 @@
 """Does the last call before a silence differ from other late calls of the exchange? See plan.md.
 
 Usage: python3 -I experiments/last-word/score.py S19A.csv --planted | --real
-Needs NumPy and pandas.
+Needs NumPy, SciPy and pandas.
 """
 import hashlib
 import pathlib
@@ -9,6 +9,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+import scipy.stats
 
 SHA = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 MEASURES = ["opener", "switch", "slowness"]
@@ -43,7 +44,9 @@ def read(path):
     d = d[d.Tag.isin(keep)].sort_values(["Tag", "TsTo"]).reset_index(drop=True)
     y = np.log(d.Duration.where((d.Duration > 0) & d.nClicks.between(3, 10) & ~d.doubt))
     g = y.groupby([d.Tag, d.Whale, d.guy_coda_type, d.nClicks])
-    d["slowness"] = (y - g.transform("mean")).where(g.transform("count") >= 5)
+    # against the mean of the other calls of the group, so that a slow call does not raise its own reference
+    n = g.transform("count")
+    d["slowness"] = ((y - g.transform("mean")) * n / (n - 1)).where(n >= 5)
     return d
 
 
@@ -133,7 +136,9 @@ def main():
             half = np.quantile(np.abs(null - null.mean()), .95)
             p = (1 + np.sum(np.abs(null - null.mean()) >= abs(real - null.mean()))) / 10001
             show = lambda v: f"{100 * (np.exp(v) - 1):+.1f}%" if name == "slowness" else f"{100 * v:+.1f} points"
-            print(f"{name:9} {'last call' if not back else f'{back} before the last':17} exchanges {len(t.late):3}  dates {t.code.max() + 1:2}  {show(real)} ({show(real - half)} to {show(real + half)})  p {p:.4f}  dates above zero {np.sum(signs > 0)}")
+            v = np.array([np.average(t.parts()[t.code == c]) for c in range(t.code.max() + 1)])
+            wide = scipy.stats.t.ppf(.975, len(v) - 1) * v.std(ddof=1) / len(v) ** .5
+            print(f"{name:9} {'last call' if not back else f'{back} before the last':17} exchanges {len(t.late):3}  dates {t.code.max() + 1:2}  {show(real)} ({show(real - half)} to {show(real + half)})  p {p:.4f}  dates above zero {np.sum(signs > 0)}, t interval over dates {show(real - wide)} to {show(real + wide)}")
 
 
 if __name__ == "__main__":
