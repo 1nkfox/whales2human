@@ -77,10 +77,13 @@ verify input and parent hashes. The waveform script uses this tree's
 matching helpers. The [runner](id_negative.py) prints each deletion.
 
 ```sh
-waveform=$(mktemp experiments/waveform.XXXXXX)
-pulse=$(mktemp experiments/profile.XXXXXX)
-git show c9ee6374f7b2403bd139ad3f46ed9d5989c07e68:experiments/id_waveform.py > "$waveform"
+git fetch https://github.com/alitsvin/whales2human.git c9ee6374f7b2403bd139ad3f46ed9d5989c07e68 4a8b4ddde1323ccc2c9c090cfe780b99827a2622
+wave=$(mktemp experiments/wave.XXXXXX)
+git show c9ee6374f7b2403bd139ad3f46ed9d5989c07e68:experiments/id_waveform.py > "$wave"
+pulse=$(mktemp experiments/pulse.XXXXXX)
 git show 4a8b4ddde1323ccc2c9c090cfe780b99827a2622:experiments/id_pulse.py > "$pulse"
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_negative.py ../inputs "$waveform" "$pulse"
-rm "$waveform" "$pulse"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_negative.py ../inputs "$wave" "$pulse"
+rm "$wave" "$pulse"
 ```
+
+A separate implementation on the same extracted data reproduced the primary counts.
