@@ -28019,6 +28019,31 @@ python3 -I experiments/test_obs403.py "$D" "$O"
 
 Expect both parsers to agree on 2,510 decisions, MH −0.146021951, 0/162 certified and 199 paired links outside the target check. CSV outputs include per-window evidence, intervals, arm and date counts, counterexamples, directional matches, bounds, hypothetical onsets and conditional priorities. Header counts as row 1. Use operator.csv to request 5 s of context either side. Hold it separately from rater.csv. Rater times are seconds from clip start, target (5,8]. No recordings have been rated.
 
+## Coda 1141
+
+[Whole multiples after a gap](../theories/current/coda-1141.md) · [Plan](https://github.com/weals-theater/whales2human/blob/29078efaa785a010e6911b5f580d964c4d9c93bd/experiments/integer-gap-plan.md)
+
+Set D to an existing directory outside the checkout containing [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from Marques et al. and the field teams at revision f35af43, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Both programs check the digest. Separate data terms unclear. Keep inputs and logs local. No manual pairing. Offsets from [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) are fixed. Tested with Python 3.14.6 in an isolated environment.
+
+```sh
+python3 -m pip install numpy==2.5.5
+python3 -IB experiments/coda_1141.py "$D/clall.txt" --cases > "$D/main.log"
+python3 -IB experiments/coda_1141_check.py "$D/clall.txt" --cases > "$D/check.log"
+grep -vE '^(input|flow)' "$D/main.log" | diff -u - "$D/check.log"
+grep '^panel base .* none ' "$D/main.log"
+```
+
+Expect empty diff and these panel summaries.
+
+```text
+panel base reference none 0.00398756 0.00013780 0.00384976 0.00933965 0.00134477 0.00799488
+panel base comparison none -0.00078622 0.00277750 -0.00356372 0.00686031 0.00231643 0.00454388
+```
+
+Input gives counts before and after deduplication and timestamp extent in ns. Flow gives shift, stricter screen flag, directed grids and exclusions. Support gives matched warnings, distinct in-band interval starts, in-band, above and absent counts, positive and negative scores. Values and panel give warning mean, matched mean and difference, then the same for substituted periods. Panel also names the omitted date. Minus and plus change the second clock by one second. Spaced retains warnings at least 25 s apart per B.
+
+Omit --cases for summaries. Cases give mode, B, first-tag Q in seconds, last B key, twice its median period in ns, interval class, interval start key (zero when absent), actual warning and matched scores, substituted warning and matched scores and the five control Q values. The spaced check reuses base cases.
+
 ## May later-mark check
 
 [Method and observed example](../theories/failed/obs403.md#may-clicks-and-coda-starts) · [plan](obs403-may-plan.md) · [S890M](../SOURCES.md#s890m-may-benchmark-exports). Python 3.12 standard library. Run from the project root. Only the three pinned data files are needed from #296. The script verifies SHA-256 and checks the manifest's 13 XLS and FLAC hash pairs against this project's inventories. It does not retrieve those source files or run an external model.
