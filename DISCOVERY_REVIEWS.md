@@ -484,3 +484,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #466](https://github.com/DenisSergeevitch/whales2human/pull/466). No discovery changed. The [pause warning](theories/current/end-warning.md) helped at the instant of a marked return on two dates, but lost on one with a 250 ms lead. This conditional timing association passes no listener or other progress check.*
 
+*Reviewed 2026-12-21 in [#467](https://github.com/DenisSergeevitch/whales2human/pull/467). No discovery changed. The [T-244 pitch lead](theories/failed/pitch-labels.md) failed on the same 172 calls. An exploratory gain on nonoverlapping windows reversed without one exchange. No listener check passed.*
+

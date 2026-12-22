@@ -5437,6 +5437,54 @@ pre-t0 −0.150469, drop 2015-03-31 +1.911244, secondary +4.348321 (post hoc
 p = 0.048); `--auto` −0.068728 (1/4), drop −4.146014, secondary −7.376923
 (p = 0.932).
 
+## Pitch on the same calls
+
+[T-244 follow-up](../theories/failed/pitch-labels.md) · [plan](pitch-labels-plan.md)
+· [scorer](pitch_labels.py). Use the same original tables and ten sensors
+as the [parent scorer](vowel_move.py). The 078b annotations are needed
+but no 078b sensor file is opened. Both 133 files are opened before
+selection. Each input is SHA-256 checked. Skip retrieval if already
+present. The commands use a shell with curl and a Python 3.12 virtual
+environment (tested on 3.12.16).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A" "$D/S58B" "$D/S06"
+raw=https://raw.githubusercontent.com
+curl -fsSL "$raw/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "$raw/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+for f in codamd.csv codasp.csv; do
+  curl -fsSL "$raw/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+api=https://data.mendeley.com/public-api/datasets/msvscjgtfp/files
+curl -fsSL "$api?folder_id=root&version=2" -o "$D/S06/files.json"
+for f in sw14_119aprh10.mat sw14_119bprh10.mat sw15_078aprh10.mat sw15_078cprh10.mat \
+         sw15_090aprh10.mat sw15_090bprh10.mat sw15_091aprh10.mat sw15_091bprh10.mat \
+         sw16_133aprh10.mat sw16_133bprh13.mat; do
+  id=$(python -I -c 'import json,sys; print(next(r["id"] for r in json.load(open(sys.argv[1])) if r["filename"]==sys.argv[2]))' "$D/S06/files.json" "$f")
+  url=$(curl -fsSL "$api/$id/file_downloaded?version=2" | python -I -c 'import json,sys; print(json.load(sys.stdin)["url"])')
+  curl -fsSL --retry 3 "$url" -o "$D/S06/$f"
+done
+```
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3
+python -I -X utf8 experiments/pitch_labels.py "$D" --details --exhaustive
+```
+
+Expect 172 common cases, baseline 170.803335 deg² and savings
+−3.470199 (hand) and −10.804921 (auto). The 95 calls marked on B
+give −20.752475 and −11.440277. The automatic label helps on 999/999
+sampled maximum sets and 0/999 after omitting 2014 and refitting.
+`--details` adds row locators, forecasts and squared errors for each
+common and linked case. `--exhaustive` adds the post hoc 131,072
+resolutions (five positive means, none wins three dates). The fast
+refit eliminates the baseline coefficients from the ridge equations
+and checks both endpoints and extrema by direct refits. No manual
+classification or model files needed. The original T-244 CSV reader
+needs `-X utf8` on systems with a different default encoding.
+
 ## Moved boundary
 
 [T03](../theories/current/moved-boundary.md) rejoins neighboring rows and scores [W01](../discoveries/closing.md) again. It needs the [S01](../SOURCES.md#s01-dominica-dialogues) and [S05](../SOURCES.md#s05-birth-encounter) CSV files from [Other recordings](#other-recordings) and only the standard library. Tested with Python 3.11.9.
