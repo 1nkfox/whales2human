@@ -40807,3 +40807,16 @@ P="$D/env/bin/python"; E=experiments/dive-memory-again
 
 Expect p .0004 for pause and .0002 for depth, both `repeated`.
 
+## An early click during an ongoing call
+
+[T02 result](../theories/failed/two-bin.md) · [Plan](two-bin-plan.md) · [Selection proof](two-bin-selection.md) · @ZabelinK with OpenAI Codex
+
+Use CPython 3.13, standard library, from the repository root with assertions on. Set D to a directory with `S01/sperm-whale-dialogues.csv`, S19A saved as `S19A/retagged.csv` and the S04 launch worksheets in `S04/`. See [the input hashes](inputs.sha256), [S01](../SOURCES.md#s01-dominica-dialogues), [S19A](../SOURCES.md#s19a-retagged-deployment) and [S04](../SOURCES.md#s04-may-recordings). Keep the local data out of Git. The programs read the tables offline and print aggregate checks.
+
+```sh
+python3 -I -B experiments/two_bin.py "$D"
+python3 -I -B experiments/two_bin_evidence.py "$D"
+```
+
+The first program should report 1,196 earlier, 307 later and 177 May nominations. The second scores the next B interval or its absence. Check +.006808 later, −.004064 on May, and −.005866 later without 115b, in average log probability. Compare the count-matched, tag and weighting checks before interpreting. The second program also verifies the independent-clock construction and the rational bounds for selective observation.
+
