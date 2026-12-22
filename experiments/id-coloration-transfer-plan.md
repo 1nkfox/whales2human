@@ -28,3 +28,13 @@ number of training dates containing 5703, hits, errors and abstentions.
 At full training and gallery also weight reference clips equally
 instead of weighting dates equally. This post hoc diagnostic
 distinguishes model dependence from a single gallery vote.
+
+## Influence of each training clip
+
+After clip 161 alone reduced 27 hits to two on removing it from
+training with enrollment fixed, repeat the same exclusion for every
+one of the 202 training clips. Keep the 28 Feb 18 queries and all
+202 original gallery clips. Report the full empirical distribution
+and count exclusions at least as damaging. Report labels losing
+their only cross-date positive support. No independent significance
+claim and no selection of a better training set.
