@@ -132,6 +132,28 @@ def feedback():
         print('independent synthetic chains, rejection rate',n,float(risk))
 
 
+def reverse_copy():
+    # Synthetic schedules only. A echoes B's last sign, B ignores A.
+    paths = [tuple(int(j in (i,i+1)) for j in range(20)) for i in range(1,18)]
+    rows = []
+    for path in paths:
+        assert Counter(zip(path,path[1:]))=={(0,0):16,(0,1):1,(1,1):1,(1,0):1}
+        def score(v):
+            return sum(a==b for a,b in zip(path[:-1],v[1:]))
+        assert score(path)==17
+        rows.append(Counter(score(v) for v in paths))
+    def total(hist):
+        return sum(mult for key,mult in hist.items() if key[0]>=51)
+    trials = Counter()
+    for triple in product(rows,repeat=3):
+        mass = api['combine']([{(v,0):w for v,w in h.items()} for h in triple])
+        assert sum(mass.values())==17**3
+        trials[total(mass)] += 1
+    assert max(trials)==237
+    print('synthetic reverse copying, number of cases and highest tail',
+          sum(trials.values()),Fraction(max(trials),17**3))
+
+
 def sequential():
     # Product lower bound on affinity under a conditional odds envelope.
     c = 2*2**.25/(1+sqrt(2))
@@ -148,5 +170,6 @@ def sequential():
 if __name__=='__main__':
     check()
     feedback()
+    reverse_copy()
     sequential()
     sensitivities(Path(sys.argv[1]))
