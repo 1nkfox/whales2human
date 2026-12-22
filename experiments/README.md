@@ -33950,7 +33950,7 @@ because a later version adds pages that have no code.
 [Result](../theories/current/fair-chance.md) · [Plan](fair-chance/plan.md) ·
 [Sheet](fair-chance/sheet.md) · [Sample](fair-chance/sample.csv) ·
 [First codes](fair-chance/first.csv) · [One corrected row](fair-chance/corrected.csv) · [Second codes](fair-chance/second.csv) ·
-[Codes after opening reports](fair-chance/opened.csv). No external material.
+[Codes after opening reports](fair-chance/opened.csv). The codes need no external material.
 Python 3.11+ with SciPy for `mde.py` only. The rest is standard library.
 
 ```sh
@@ -33965,11 +33965,20 @@ python3 -B score.py "$TMPDIR/opened-all.csv"
 Set `TMPDIR` to a folder outside the clone. The first scoring gives 17, 4,
 18, 2 and 8 pages for the five verdicts, `not settled`, and `agree verdict
 75% kappa 0.70` with six disagreements. The second gives 17 could, 12 could
-not, 2 out of reach and 18 not computable. The last gives 18, 6, 19, 2 and 4.
+not, 2 out of reach and 18 not computable, and lists the units each page
+needs, the fewest being 4 for `trio-effort.md` and 6 for `listener-tempo.md`.
+The last gives 18, 6, 19, 2 and 4.
 The frozen `first.csv` without the corrected row gives 17, 5, 17, 2 and 8.
 The codes are reading judgments and cannot be recomputed. Read the pages at
 `cca2fb071353bf94356cc130a207cbd7e9b71d2f`. `mde.py` recalculates any size
 from the values on a page.
+
+The overlaps of three tags come from the unchanged
+[availability check](buzz-history/availability.py) of
+[T-1230](#t-1230-running-feeding-history) and its two Norwegian files. For
+tags recording without a break, the time shared by three is the shortest of
+their three pair overlaps: 665 minutes for sw05_199a/b/c, and 366 for
+sw19_254a with 255b and 255c (418, 366 and 492).
 
 ## One-second coda warning
 

@@ -2,7 +2,7 @@
 
 2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · [#1467](https://github.com/DenisSergeevitch/whales2human/pull/1467) · [Plan, fixed before coding](../../experiments/fair-chance/plan.md) · [Sheet](../../experiments/fair-chance/sheet.md) · [Replay](../../experiments/README.md#fair-chance)
 
-**Not settled. Ideas were rarely dropped without a caution, but only about a third of the tests could clearly have found an effect.** We drew 60 of 740 pages in `theories/failed/` at random. 49 of them test whales. Of those tests, 35% (95% interval 23 to 49%) could have found an effect of plausible size. Only two pages, 4% (1 to 14%), dropped an idea that the test could neither find nor rule out, without saying so. Many more tests were too small, but their pages say so. On eight pages the numbers do not allow a verdict, so the planned reading is **not settled**.
+**Not settled. Ideas were rarely dropped without a caution, but at most about a third of the tests could have found an effect of plausible size.** We drew 60 of 740 pages in `theories/failed/` at random. 49 of them test whales. Of those tests, 35% (95% interval 23 to 49%) could have found that size, and this is an upper bound ([Limits](#limits)). Only two pages, 4% (1 to 14%), dropped an idea that the test could neither find nor rule out, without saying so. Many more tests were too small, but their pages say so. On eight pages the numbers do not allow a verdict, so the planned reading is **not settled**.
 
 This is about tests, not about the people who ran them. No theory was scored again and no verdict changes here.
 
@@ -64,13 +64,20 @@ This would leave 2 pages without a fair chance and 4 unclear, together 13% (6 to
 
 ## Worth another try with the data at hand
 
-**None qualifies under the planned rule.** It asked for as many independent dates or animals as a fair test needs, in [sources](../../SOURCES.md) we already hold and the page did not use. The nearest are below. The need is a rough scaling.
+**None qualifies under the planned rule.** It asked for as many independent dates or animals as a fair test needs, in [sources](../../SOURCES.md) we already hold and the page did not use. The nearest are below. The need is a rough scaling. *Changed on 2026-12-22 after review: trio-effort was missing here. The correction above had made it a candidate, and it has the smallest need of all.*
 
 | Page | Question | Used | Needed | Now at hand |
 | --- | --- | ---: | ---: | --- |
+| [trio-effort](../failed/trio-effort.md) | After a feeding buzz, does the companion nearer in depth raise its activity more? | 1 encounter of three tagged whales | At least 4 | 1 more, with one whale tagged over 50 km from the others |
 | [listener-tempo](../failed/listener-tempo.md) | Does one listener keep its own reply tempo? | 3 days of one whale | 6 | No wearer has more than 3 dates in [S19A](../../SOURCES.md#s19a-retagged-deployment). The pass rule must change too, since perfect knowledge would have failed it |
 | [who-adjusts](../failed/who-adjusts.md) | Who makes room, the wearer or the other caller? | 16 dates | 44 | All 16 dates of S19A and [S04](../../SOURCES.md#s04-may-recordings) are used |
 | [tempo-forecast](../failed/tempo-forecast.md) | Does another voice's tempo set the next opening? | 5 dates | 68 | 16 dates |
+
+**Trio-effort needs at least four encounters and we hold two, one of them already used.** Its size of .192 against .10 gives 4 encounters. That is a lower bound, because the size treats 96 overlapping trials with reused controls as separate. We looked for three different whales, tagged at the same time, with depth, buzz marks and activity all measured:
+
+- **18 July 2005, Norway,** 665 shared minutes. This is the encounter the page used. It has [no positions](../failed/norway-pair-separation.md), so how close the three were is not known.
+- **12 September 2019, Norway,** 366 shared minutes of sw19_254a, 255b and 255c in [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags). Activity is a count of fluke strokes, not the acceleration measure of the page. One whale was tagged the afternoon before, [52 and 59 km from the other two](dive-phase.md#the-cases), and nothing shows that they met.
+- **Other dates lack a measurement.** The [Gulf trio](../../SOURCES.md#s174g-gulf-trio) of 2002 has depth and creak symbols read from a figure, and no activity. Three Dominica dates of 2015 have three tags with depth and movement in [S06](../../SOURCES.md#s06-depth-and-posture). The released [Dominica buzz marks](../../SOURCES.md#s590z-dominica-feeding-buzzes) carry coded names and relative times, so they cannot be joined to those tags.
 
 The other pages that can be calculated need 140 units or more. For those, better measurement or a stronger contrast matters more than more dates of the same kind.
 
