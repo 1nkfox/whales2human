@@ -32,7 +32,7 @@ PERMS = 10000
 SEED = 10340
 
 
-def population(rows, blocks, two_roles=False, backwards=False, keep=None):
+def population(rows, blocks, two_roles=False, backwards=False, keep=None, extra=None):
     """Every coda of every scored block, in scan order, with its exclusion window.
 
     Returns parallel lists: row index, stratum key, change, and the half-open
@@ -51,7 +51,8 @@ def population(rows, blocks, two_roles=False, backwards=False, keep=None):
         base = len(idx)
         for j in range(n):
             idx.append(ids[j])
-            key.append((oc.pos_class(j, n), flags[j]))
+            stratum = (oc.pos_class(j, n), flags[j])
+            key.append(stratum if extra is None else stratum + (extra(rows[ids[j]].book),))
             change.append((1 - flags[j]) in flags[j:min(n - 1, j + 5)] or j == n - 1)
             lo.append(base + max(0, j - 4))
             hi.append(base + min(n - 1, j + 4))
@@ -163,6 +164,26 @@ def show(name, rows, labels, blocks, seed, perms, **kw):
               f"(excess {a.obs - a.expected:+.2f}); Mantel-Haenszel {oc.fmt(a.mh)}, p {a.p:.4f}")
 
 
+def within_recordings(rows, labels, blocks, perms):
+    """Added after the maintainer's review of PR 1034: the frozen strata let the
+    shuffle move a label between dates. Here the date, and then the deployment,
+    is added to the strata, with the exclusion redone in every shuffle (B) and
+    as the frozen step did it, inside the already chosen set."""
+    print("\nPOST HOC, after the maintainer's review: labels kept inside one date or deployment")
+    for name, extra in (("date      ", lambda book: oc.DATES[book]), ("deployment", lambda book: book)):
+        for back in (False, True):
+            tag = "backwards" if back else "forward  "
+            pop = population(rows, blocks, backwards=back, extra=extra)
+            f = full_procedure(pop, labels, SEED + 20 + back, perms)
+            recs = [r._replace(pos=(r.pos, extra(r.book)))
+                    for r in oc.records(rows, labels, blocks, backwards=back)]
+            z = oc.stratified(recs, SEED + 30 + back, perms)
+            print(f"  position x own flag x {name} {tag}: {f['obs']} vs {f['expected']:.1f}, "
+                  f"Mantel-Haenszel {oc.fmt(f['mh'])}; p {f['p']:.4f} with the exclusion redone "
+                  f"(null mean {f['null_mean']:+.2f}), {z.p:.4f} without; "
+                  f"{len(set(pop[1]))} strata")
+
+
 def calibrate(worlds):
     """Repair A readings on the frozen synthetic worlds."""
     print(f"\ncalibration of repair A: {worlds} synthetic worlds per rule, "
@@ -209,6 +230,7 @@ def main():
     show("seven development dates  ", rows, labels, blocks, SEED + 4, args.perms, keep=dev)
     not_largest = lambda book: oc.DATES[book] != "2015-03-02"
     show("without 2015-03-02       ", rows, labels, blocks, SEED + 6, args.perms, keep=not_largest)
+    within_recordings(rows, labels, blocks, args.perms)
 
 
 if __name__ == "__main__":
