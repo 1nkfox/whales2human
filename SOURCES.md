@@ -766,6 +766,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#840](https://github.com/DenisSergeevitch/whales2human/pull/840) | [T-840](theories/current/type-flags.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) four-click intervals, type, contamination status, confidence, file, dates and region for cross-area template comparisons. No raw records included. |
 | 2026-12-21 | @weals-theater · [#845](https://github.com/DenisSergeevitch/whales2human/pull/845) | [T-845](theories/current/hellenic-budget.md) | [S782M](#s782m-mediterranean-dialects) Hersh et al. catalogue and codebook. Use coda and recording keys, counts and positive ICIs, dates, probable units, area, coda type and contamination flag for chronological coverage in four policies. |
 | 2026-12-21 | @ZabelinK · [#849](https://github.com/DenisSergeevitch/whales2human/pull/849) | [T02 · Turn and call](theories/failed/section-support.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant. Use REC, Tag, roles, onsets, counts, click intervals and first three pulse intervals on five dates for the [section census](experiments/section-support.md). For the earlier forecast, reuse onset and pulse fields on seven development and five later dates, plus pressure, heading and pitch from twelve [S06 v2](#s06-depth-and-posture) PRH files by Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen (CC BY 4.0). Calculate prior movement and changes in turn angle. No sensor values needed for the counting proof. |
+| 2026-12-21 | @weals-theater · [#851](https://github.com/DenisSergeevitch/whales2human/pull/851) | [T-851](theories/failed/tick-lock.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) and [S02 v2](#s02-pacific-codas) four-click intervals, file or group, type, date and region to compare elapsed-time dispersion and exact interval re-pairing. No raw rows distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4385,6 +4386,12 @@ Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 [T-845](theories/current/hellenic-budget.md) compares four sampling policies on published coda-type labels.
 No original rows or coordinates distributed.
+
+[T-851](theories/failed/tick-lock.md) compares elapsed times
+within four-click calls across two catalogues. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
 
 ## S892R Individual clocks
 
