@@ -1,6 +1,6 @@
 # T-1487 · At the surface, whole exchanges are missing from the tag tables
 
-**While a tagged whale is at the surface, the table of its tag lists about one in seven of the calls that a second tag lists. At 2 to 200 m it lists about nineteen in twenty.** The gap comes in whole blocks: six exchanges are missing completely, and they hold 129 of the 136 missing calls. Most likely these minutes were never annotated. We cannot say whether the tag heard the calls. Either way a silence at the surface is not evidence of silence, and a comparison of calls with random moments can turn the gap into a strong false link with movement. It gave us one with p = .0001.
+**While a tagged whale is at the surface, the table of its tag lists about one in seven of the calls that a second tag lists. At 2 to 200 m it lists about nineteen in twenty, for pairs of tags that share five calls or more.** The gap comes in whole blocks: six exchanges are missing completely, and they hold 129 of the 136 missing calls. Most likely these minutes were never annotated. We cannot say whether the tag heard the calls. Either way a silence at the surface is not evidence of silence, and a comparison of calls with random moments can turn the gap into a strong false link with movement. It gave us one with p = .0001.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) · [First plan](../../experiments/moved-first/plan.md) frozen in [d7f622f](https://github.com/boris-timofeenko/whales2human/commit/d7f622ff5e405ddb5f1110afb1b123d1bb0ae2c4), [second plan](../../experiments/moved-first/plan-deaf.md) in [6d16afc](https://github.com/boris-timofeenko/whales2human/commit/6d16afc9a390aa2fca0475b07d1c60ce5a7c38f0) · [Output and commands](../../experiments/moved-first/README.md)
 
@@ -30,7 +30,8 @@ Whales could be silent at the surface, or the tag could miss them. Two tags on o
 | 2 to 5 m | 60 of 65, 92% | 52 of 55, 95% |
 | 5 to 50 m | 364 of 380, 96% | **350 of 359, 97%** |
 | 50 to 200 m | 362 of 376, 96% | 362 of 376, 96% |
-| deeper than 200 m | 26 of 85, 31% | 26 of 85, 31% |
+| 200 to 400 m | 26 of 31 | 26 of 31 |
+| deeper than 400 m | 0 of 54 | 0 of 54 |
 
 **The right column corrects the first version.** A tag that is not yet on a whale, or has come off, also reads 0 m. [T-877](depth-credit.md) had pointed out that 091b was probably not on its whale for the first 97 minutes. We now keep only the time between the first and the last moment deeper than 20 m. The loss at the surface stays.
 
@@ -55,6 +56,11 @@ Counting every bout, 13 at the surface and 35 below, the difference is −41 poi
 
 **Where the table is being filled in, a tag at the surface lists 17 of 20 calls.** Nearly all the loss lies in stretches where the table has nothing at all. In five of the six empty bouts the nearest listed call is more than five minutes away. That is what skipped minutes look like. One bout speaks for a tag that stops hearing: on 090a the list ends 11 s before eight calls, as the whale comes up. One bout cannot settle it.
 
+Two cautions, both from a [recount by @yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1487):
+
+- *On neither side: 0 of 121* is partly circular. A bout with nothing listed has no listed neighbors by its nature. A fairer look at the same tag is this: within ten minutes after three of the empty bouts it lists 98 of 103 calls at 2 to 200 m.
+- **The rule of five shared calls leaves out 078b, the tag that disagrees.** It has four exact copies with 078c, all on one clock. On that clock it lists 8 of 50 calls at 2 to 200 m. With it the total is 772 of 840, and 2 of 38 bouts are empty. So under water, too, whole stretches can be missing.
+
 **Distance does not explain the gap.** The corrected counts: with the second whale shallower than 50 m too, 15% are listed at the surface and 97% below. For calls of the second wearer itself it is 5 of 61 and 125 of 128. Among calls within two minutes of one of the other kind it is 35% and 95%.
 
 A second program took the clock from the written times of tagging. It finds 12% at the surface and 80% below, or 93% without 078a and 078b, which shared almost no calls at any depth.
@@ -63,7 +69,7 @@ A second program took the clock from the written times of tagging. It finds 12% 
 
 - **A silence while the wearer is shallower than 1 m is not evidence of silence.** Leave such moments out of the calls *and* of the moments they are compared with. The same holds for any stretch without listed calls nearby, at any depth ([#1512](https://github.com/DenisSergeevitch/whales2human/pull/1512)).
 - [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) finds listed codas just after a whale leaves the surface and rarely just before, and asks for a check of codas that the table lacks. Two tags give one: most would be missing before the departure. The contrast of before and after can come from this alone. We did not score those dives again.
-- Deep dives are no safer. Below 200 m the first tag lists 26 of 85 calls, and there too the empty stretches have no annotation around them.
+- Deep dives are no safer. Below 400 m the first tag lists none of 54 calls, and there too the empty stretches have no annotation around them.
 - Written tagging times in S19A are one hour off between 078a and 078c and between 090a and 090b, and 10 s off between 091a and 091b. Clocks should come from shared calls.
 
 ## Limits
