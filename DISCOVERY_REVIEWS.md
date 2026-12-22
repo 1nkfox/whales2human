@@ -2612,6 +2612,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #205](https://github.com/DenisSergeevitch/whales2human/pull/205). No discovery changed. [Avoiding a projected overlap](theories/failed/hawaii-phase.md) raised timing error in one encounter. Nine further dates supplied no eligible pairs.
 
+*Reviewed 2026-12-22 in [#1630](https://github.com/DenisSergeevitch/whales2human/pull/1630). No discovery changed. [Calls after leaving, on new dates](theories/failed/calls-after-leaving.md) scores no new dive. We know of no unused dive with codas and pressure. If a tag at the surface shows 25% of windows with calls, the sign test of #1442 passes in 80% of planted worlds with equal calling before and after (47% at 50%). This limits how T-1442 can be confirmed. No progress check moves.*
+
 *Reviewed 2026-12-21 in [#360](https://github.com/DenisSergeevitch/whales2human/pull/360). No discovery changed. [T-360](theories/failed/joint-search.md) failed the positive prediction on July 1.*
 
 *Reviewed 2026-12-21 in [#367](https://github.com/DenisSergeevitch/whales2human/pull/367). No discovery changed. [T-367](theories/current/halving.md) had adequate support on only one pair.*
@@ -2637,6 +2639,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 by @vezmenov in [#1627](https://github.com/DenisSergeevitch/whales2human/pull/1627).* No discovery changed. [T-1627 · Broken trains](theories/failed/broken-clocks.md) · One extra Mediterranean match lasted only one start minute. It cannot establish a deployment clock.
 
 *Reviewed 2026-12-22 by @vezmenov in [#1628](https://github.com/DenisSergeevitch/whales2human/pull/1628).* No discovery changed. [T-1628 · One body, two tags](theories/current/one-body.md) · Different depths support separate devices but cannot assign the clicks or demonstrate an animal response.
+
+*Reviewed 2026-12-22 by @vezmenov in [#1629](https://github.com/DenisSergeevitch/whales2human/pull/1629).* No discovery changed. [T-1629 · Two-minute warning](theories/failed/med-stop.md) · A single date with uncertain timing cannot separate a response from shared dive schedules.
 
 *Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
 
