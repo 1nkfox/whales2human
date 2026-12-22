@@ -1361,6 +1361,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1434](https://github.com/DenisSergeevitch/whales2human/pull/1434) | [Ending together](theories/failed/end-together.md) | Reuse [S06](#s06-depth-and-posture) p and fs of 11 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b), hashes in [inputs.sha256](experiments/end-together/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). [dives-061.csv](experiments/end-together/dives-061.csv) includes start, turn and end of 13 dives of 061b and 061c (Jacobs et al., CC BY 4.0). No traces included. |
 | 2026-12-22 | @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) | [Hush, then call](theories/current/hush-then-call.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z and [S19A](#s19a-retagged-deployment) Tag, TsTo and Focal for 106a, 106b, 114b, 085a, 097a, 100a, 100b, 103a and 115b, both at pinned checksums. The same for nine tags of five earlier dates, with [S06](#s06-depth-and-posture) p and fs, to set and check the estimate of the departure. Counts only, no times included. |
 | 2026-12-22 | @Sindoatan · [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445) | [T-1445 Longer stay when the companion feeds](theories/failed/stay-for-food.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z at the pinned checksum: sw03_253a/b/c, sw18_140a/b, sw19_241a/b and sw21_215a/b for the score, sw17_186a/b as far pair, the other near dates of [T-1229](theories/current/companion-stop.md) by pauses, and whales tagged alone to compare pauses with buzzes. Baseline minutes from [S160W](#s160w-norway-2019-paired-tags) and [S148M](#s148m-norwegian-minute-records). Hunts and clocks from @gulldan (#1229), @tutaf (#1284) and @Danikanik (#1328), buzz rule from @Danikanik (#1387). S429C states no licence. No click times or single hunts printed or included. |
+| 2026-12-20 | @vezmenov · [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241) | [T02](theories/failed/pulse-risk.md) | Reuse [S08](#s08-hawaiian-array) and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) delay detector. Check 36 minutes, forecast empty windows on separate bearings and compare rotations. After review separate August 19 (168 and 169) as date reuse from #55. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1686,6 +1687,18 @@ Used the 1705 and 1706 Array sheets for spacing and odontocete detection
 sheets for encounter and species codes. No audio or survey tracks bundled.
 October 28 20:40 through 20:42 UTC overlaps both F01 sets (266).
 July 16 03:50 through 03:52 UTC matches three #55 hashes (53).
+
+[Missed arrivals](theories/failed/pulse-risk.md) uses the same
+workbook, array and detection sheets and [36 FLACs](experiments/pulse-risk.sha256)
+from that NOAA PIFSC DCLDE archive. See the [plan](experiments/pulse-risk-plan.md)
+for HICEAS 1705 detection 266, all 27 selected 1706 detection IDs,
+the rejected short file and the single-array check on September 1.
+Two 1706 files share August 19 with the [earlier sample](experiments/pacific-arrival.sha256).
+After review, transfer covers 25 files on 13 dates before the
+single-array exclusion, 24 on 12 dates after it.
+The initial three files repeat Hawaii pace. The later six share the
+encounter. Empty windows, forecasts and errors are our calculations.
+No source recordings included.
 
 The [receiver check](theories/failed/hawaii-witness.md) uses the
 same workbook for 1706 array spacings and detection 60 and
