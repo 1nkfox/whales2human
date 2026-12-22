@@ -504,3 +504,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#485](https://github.com/DenisSergeevitch/whales2human/pull/485). No discovery changed. [T-485 · Competing sound paths](theories/current/echo-assignments.md) · The overlapping tag views and [unequal background windows](experiments/receiver-wave-review.md#background-depends-on-the-candidate) justify annotation review. They do not establish a reflector, an additional caller or a listener response. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#486](https://github.com/DenisSergeevitch/whales2human/pull/486). No discovery changed. [T-486 · Borrowed rhythm](theories/current/borrowed-rhythm.md) · The caller comparisons reuse attributed records. The [source check](experiments/borrow-replay.md#check-the-historical-links) rules out using the 48 kHz joins to establish order. Neither a copied address nor a listener response is established. No progress check changed.*
+

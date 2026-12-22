@@ -70,5 +70,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-465 · Own-cycle shortage](own-cycle.md) | Most of the 0.46× rotation shortage is the wearer's own pause (0.86× at equal own time). The frozen residual of 0.78× is not robust (post hoc 0.89–0.95×, intervals include 1). Freeze the model on new tags with a running-coda covariate and an IPI caller check. |
 | [T-481 · Staying near a feeding depth](layer-stay.md) | [Three overlapping forecasts](layer-stay.md#one-ascent-three-forecasts) tracked one ascent. Define separate approaches before testing new dates with measured arrivals and prey depth. |
 | [T-485 · Competing sound paths](echo-assignments.md) | Check two overlapping series against synchronized recorders and independent source positions. |
+| [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
+| [T-486 · Borrowed rhythm](borrowed-rhythm.md) | Three independently attributed voices with earlier 5R1 profiles and continuous timing across the next turn. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
