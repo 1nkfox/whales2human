@@ -29822,3 +29822,44 @@ python3 -I experiments/omnibus_near_onsets.py "$D/S19A/retag.csv"               
 
 Expect 7 dates, 13 tags, 151 tag-recordings, 1,116 wearer codas, 1,876 other-voice codas, 991 eligible wearer gaps and 17,417 bins (18 gaps over 30 s excluded). Date-mean gains in bits per wearer gap, with the 95th percentile of 200 nulls (seed 866): omnibus M3−M0 **−0.0002** (4/7 dates, null 95% +0.0031, share 0.105, fails). Timing M2−M1 **+0.0219** (5/7, without 2015-03-02 +0.0192, null 95% +0.0044, share 0.000, supported). Form M3−M2 **−0.0040** (4/7, null 95% −0.0023, share 0.150, fails). With the 358 other-voice codas starting within 0.5 s of a wearer start removed, the three gains are −0.0173, **+0.0043** (share 0.060, fails) and −0.0080. Reused dates (256 gaps): +0.1165, +0.1071 and +0.0087 as planned, and +0.0447, +0.0293 and +0.0167 post hoc with near starts removed. The checker prints the same counts and agrees on every date gain within 0.0003 bits. The null percentiles depend on the seed and NumPy's generator. `--review` (post hoc, after review) prints date-resampled 95% intervals (omnibus −0.1233 to +0.0962, timing −0.0998 to +0.1166, form −0.0232 to +0.0137), the mean without each date (omnibus without 2014-04-24 +0.0550), timing after each removal window (planned +0.0043; 0.5–1.0 s before +0.0096; 4.0–4.5 s before +0.0062; 358 random codas mean +0.0177, 2.5–97.5% +0.0051 to +0.0345), and the nested past-only test: started in the last 0.5 s M1s−M1 +0.0237 (6/7, share 0.000), control 4.0–4.5 s +0.0067 (share 0.005), remaining timing M2s−M1s −0.0031 (share 0.375); reused +0.0926, +0.0461 and +0.0278.
 
+## Click order on two tags
+
+[T02 result](../theories/failed/click-order.md) · [plan](click-order-plan.md)
+· [source recount](click_order_audit.py). Run from the repository root
+using an external directory `$D`. Put the single [S01 dialogue
+CSV](#start-with-one-file) in `$D/S01`. From [S04](../SOURCES.md#s04-may-recordings)
+place the seven `.xls` files listed in [the #202 manifest](sensor-shape.sha256)
+directly in `$D/S04`. They cover sw140a clips 2, 3, 15, 16 and sw140b
+19, 21, 26. Keep the overlapping views. For `--audio` also put
+`sw140a_Coda_16.flac` and `sw140b_Coda_21.flac` there and install FFmpeg
+(tested with 7.1.5 on PATH). Omit that flag to replay the timing alone.
+The main script verifies only the files used, with the existing
+[dialogue](inputs.sha256) and #202 pins. No S06 files or manual pair selection.
+
+```sh
+python3.12 -m venv "$D/order-env"
+P="$D/order-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/click_order.py "$D" --details --stress --audio > "$D/order.txt"
+grep -E '^(error|position|shift|audio|tight bound|raw sign)' "$D/order.txt"
+"$P" -I experiments/click_order_audit.py "$D" "$D/order.txt"
+```
+
+Tested with Python 3.12.14. Expect 263 + 22 links, 28 pairs, zero
+clear reversals, 66 possible A clicks on either count, and nine starts
+before A2 on both tags. At +50 ms expect six pairs reversing after
+checks. The shifted audio comparison gives 17/18 hits against 18/18
+at marks. Expect `identical 695 28` and one speed exception only at
+0.25 ms. The second script rebuilds the position comparisons from the
+same files without importing the scorer.
+
+Each `test` line gives date, recording names, four row/role locators
+(A then B on tag one, then A and B on tag two), one-based positions,
+two B minus A intervals in 1/30,000,000 s, four flags and the speed
+lower bound in m/s. The flags require no other mark within 2 ms and
+a unique match with the position hidden, first for A then B. `1111`
+passes. A day with no pair prints empty date totals. `omit` gives
+pairs, surviving reversals and surviving speed exceptions after leaving
+out that date. All output, including source locators, can stay outside
+the checkout.

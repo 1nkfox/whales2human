@@ -1801,4 +1801,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
+
 *Reviewed 2026-12-22 in PR not opened yet. No discovery changed. [NEW](theories/current/companion-stop.md) asked if a hunting whale stops sooner once its companion falls silent. The frozen rule passed on seven reused dates (1.3 min sooner, p = .038), but its comparison was tilted and shows 0.3 min even when nobody can respond. Fairer comparisons leave 0.8 to 1.2 min (p = .08 to .15). A split found afterwards, dives begun 3 to 15 minutes apart, is a lead for new recordings. No progress check moves.*
