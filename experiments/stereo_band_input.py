@@ -8,6 +8,7 @@ and S19A annotations (Assayag et al.). Replays the inferred #748 join and
 from bisect import bisect_left
 from collections import Counter
 import csv
+from fractions import Fraction
 from hashlib import sha256
 from io import BytesIO, StringIO
 from itertools import combinations, product
@@ -187,7 +188,7 @@ def _exposure(rows, positions, screen):
           near_pairs, "extra exact peak credits", repeated)
 
 
-def measure(rows, clips):
+def measure(rows, clips, *, rejected=None):
     """Return accepted[screen_ms][line][rank] and counts[screen_ms].
 
     Ranks start at one. Arrays hold 120 by 2 filtered samples in full-scale
@@ -202,12 +203,25 @@ def measure(rows, clips):
     counts = {s: Counter() for s in SCREENS}
     accepted = {s: {i: {} for i in clips} for s in SCREENS}
     positions = {s: {i: [] for i in clips} for s in SCREENS}
+    changed = []
     for i, pcm in clips.items():
         x = pcm.astype(float) / 32768
         y = sosfiltfilt(filt, x, axis=0)
         floor = np.median(abs(y), axis=0)
+        exact = Fraction(1, 2)
         for rank, t in enumerate(rows[i]["samples"], 1):
+            if rank > 1:
+                exact += Fraction(rows[i]["gaps_text"][rank-2])
             k = round(FS * (t - rows[i]["start"] + 0.5))
+            # Retrospective sensitivity. Compare the selected peak when the
+            # same gap columns are accumulated exactly for centering only.
+            alternate = round(FS * exact)
+            if k != alternate:
+                def peak(c):
+                    assert 1200 <= c-240 and c+241 <= len(x)-1200
+                    return c - 240 + abs(y[c-240:c+241]).sum(axis=1).argmax()
+                _require(peak(k) == peak(alternate), "Decimal centering changed peak")
+                changed.append((i, rank))
             # The entire inclusive ±240-frame search must lie inside the
             # 1,200-frame guard on both sides, before checking collisions.
             lo, stop = k - 240, k + 241
@@ -236,6 +250,8 @@ def measure(rows, clips):
                 tick, corr = m1(window)
                 if abs(tick) == 153 or corr < .7:
                     reason = "quality"
+                    if rejected is not None:
+                        rejected[i, rank] = window.copy()
             for s in usable:
                 counts[s][reason] += 1
                 if reason == "accepted":
@@ -243,4 +259,5 @@ def measure(rows, clips):
                     positions[s][i].append(p)
     for s in SCREENS:
         _exposure(rows, positions[s], s)
+    print("Center shifts with unchanged detected peaks", changed)
     return accepted, counts
