@@ -15814,6 +15814,36 @@ and none had an unknown outcome left. Dates denote deployment groups.
 | 2019 Sep 12 · 255 | 1551 | 245 | 358 | 220 | 476 | 173 | 0 | 79 |
 | 2019 Sep 16 · 259 | 1715 | 379 | 313 | 637 | 124 | 137 | 0 | 125 |
 
+## T-1173 Buzz order and vertical travel
+
+[Plan](buzz-travel-order-plan.md) · [result](../theories/failed/buzz-travel-order.md)
+· [overlap check](buzz-travel-order-audit.md) · [PR #1173](https://github.com/DenisSergeevitch/whales2human/pull/1173)
+
+From the repository root, put the two original releases in an external
+directory. Use [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+`Manuscript_mtab_etab.Rd` and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` at 0a36e4c7. The [#613 download commands](#feeding-buzz-order)
+use these same files. Both scripts verify their SHA-256 digests before
+parsing. No manual scoring or supplied R code. Tested on Python 3.11.9.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/travel-env"
+P="$D/travel-env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/buzz_travel_order.py "$D" --cases "$D/travel.csv"
+"$P" -I experiments/buzz_travel_check.py "$D" "$D/travel.csv"
+```
+
+Expect 372 fit and 634 test decisions (329, 101, 79, 125), mean
+log losses .684801 / .693719 / .702224 for B / both / both plus order,
+1,874 of 1,999 rotations at least as good, and `RETIRE`. The scorer
+prints coverage, exclusions, shifts, disjoint results and counts for
+shared marks. Keep the CSV private. It gives each pair of R row names
+(ra starts A's second minute, rb starts B's forecast), lag in seconds,
+step magnitudes, flags, probabilities and losses. The checker rebuilds
+the case set and refits the models independently.
+
 ## Four-click IPI
 
 [T-615](../theories/failed/raw-ipi.md) · [Plan](raw-ipi-plan.md) · [Code](raw_ipi.py).
@@ -28396,33 +28426,29 @@ test prediction, outcome and last history row on both tags.
 
 [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
 
-## T-1173 Buzz order and vertical travel
 
-[Plan](buzz-travel-order-plan.md) · [result](../theories/failed/buzz-travel-order.md)
-· [overlap check](buzz-travel-order-audit.md) · [PR #1173](https://github.com/DenisSergeevitch/whales2human/pull/1173)
+## ADEON 3D foraging listener
 
-From the repository root, put the two original releases in an external
-directory. Use [S148M](../SOURCES.md#s148m-norwegian-minute-records)
-`Manuscript_mtab_etab.Rd` and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
-`Supplementary_data.Rdata` at 0a36e4c7. The [#613 download commands](#feeding-buzz-order)
-use these same files. Both scripts verify their SHA-256 digests before
-parsing. No manual scoring or supplied R code. Tested on Python 3.11.9.
+[T-1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) · [Report](../theories/failed/adeon-3d-listener.md) · [Frozen plan](adeon-listener-plan.md) · [Primary scorer](adeon_listener.py) · [Blind checker](adeon_listener_check.py) · [Checksums](adeon-listener.sha256).
+
+Uses [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) 4-channel 16 kHz / 24-bit bottom-lander FLAC recordings (`26` pre-registered holdout dates = `13 BLE + 13 SAV`, `734.86 MB`, plus `7` spent development FLACs across `3` dates) and [SADEONP](../SOURCES.md#sadeonp-adeon-hourly-marine-mammal-presence-spreadsheets-and-ctd-metadata) hourly presence spreadsheets (`4` CSVs). Keep all external FLACs and `metadata/*.csv` outside the checkout under `$D` and verify all `37/37` checksums from the repository root before running (`M="$PWD/experiments/adeon-listener.sha256" && (cd "$D" && shasum -a 256 -c "$M")`; inside Python, `--holdout --sha256` requires the manifest and verifies the `26/26` holdout FLACs). Tested offline with Python 3.12, NumPy 2.5.5, SciPy 1.18.1, and SoundFile 0.14.0 (`uv run --offline --python 3.12 --with numpy --with scipy --with soundfile`).
 
 ```sh
-D="$HOME/whales2human-inputs"
-python3 -m venv "$D/travel-env"
-P="$D/travel-env/bin/python"
-"$P" -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
-"$P" -I experiments/buzz_travel_order.py "$D" --cases "$D/travel.csv"
-"$P" -I experiments/buzz_travel_check.py "$D" "$D/travel.csv"
+M="$PWD/experiments/adeon-listener.sha256" && (cd "$D" && shasum -a 256 -c "$M")
+python3 -I experiments/adeon_listener.py --selftest
+python3 -I experiments/adeon_listener.py --power-check
+python3 -I experiments/adeon_listener.py --dev "$D" --sha256 experiments/adeon-listener.sha256 --placebo --details
+python3 -I experiments/adeon_listener.py --holdout "$D" --sha256 experiments/adeon-listener.sha256 --placebo --details
+python3 -I experiments/adeon_listener_check.py --selftest
+python3 -I experiments/adeon_listener_check.py --holdout "$D" --sha256 experiments/adeon-listener.sha256 --placebo
 ```
 
-Expect 372 fit and 634 test decisions (329, 101, 79, 125), mean
-log losses .684801 / .693719 / .702224 for B / both / both plus order,
-1,874 of 1,999 rotations at least as good, and `RETIRE`. The scorer
-prints coverage, exclusions, shifts, disjoint results and counts for
-shared marks. Keep the CSV private. It gives each pair of R row names
-(ra starts A's second minute, rb starts B's forecast), lag in seconds,
-step magnitudes, flags, probabilities and losses. The checker rebuilds
-the case set and refits the models independently.
+Expected primary outputs (post-review `dbfd89e8`; first-scored frozen `63a2ef63` results are preserved alongside below and in [the report](../theories/failed/adeon-3d-listener.md)):
+- `--selftest`: all 10 pipeline, multipath, calibration, `#244`, and safety locks pass (`L_eff = 48.94 cm` vs `49.00 cm`, `CV = 0.98%`, `leg_CV = 0.29%`, `whaleA_err = 0.09°`, Lloyd's mirror `z = 300.1 m` vs `300 m`, `SW=2, MINKE=1, HF_DELPH=1`, placebos `1145 → 8 / 0`, planted cue `+1.83` vs pre-cue `+0.05 deg/min`, steady-drift `#244` `+2.5 deg/min` → `−0.001 deg/min, p_shift = 0.665`, missing SHA-256 and `--holdout` without `--sha256` raise `ValueError`, post-clustering multipath guard collapses decoy+direct+echo to `1` whale at `el = 3.8°`, distorted `60/49/49 cm` array fails `leg_CV = 9.85%`, and `placebo_summary=None` yields `INCONCLUSIVE (placebo not run)`).
+- `--power-check` (approximate dev-calibrated analytical/Monte Carlo model; `M = 1,000` synthetic `N = 26` cohorts, `6–15` events/date without `n = 1–2` sparse dates or late-onset `2–10 s` turns): `H0` primary `2.5%` / full-PASS `0.9%`; `H0_#244` steady drift primary `3.0%` / full-PASS `0.7%`; `H1 (+0.55 deg/min)` primary `86.4%`; `H1 (±0.65 deg/min)` full-PASS `85.2% / 84.9%`; `H1 (+0.75)` full-PASS `92.9%`.
+- `--dev --placebo` (`7` spent FLACs, `3` dates): `amar384` `L_eff = 48.68 cm (CV 2.72%, leg_CV 4.05%, pass=True)`, `amar509` `L_eff = 49.07 cm (CV 1.64%, leg_CV 0.88%, pass=True)`; `SW=34, MINKE=3, HF_DELPH=1`; placebos `45,033 → 111 (99.75%) / 0 (100%)` with `0` tracks and `0` events; `54` events, `Δ = −0.2672 deg/min (obs −0.5332, shift_eq/perm −0.2660, p_shift = 0.4520, p_date = 0.5131)`, verdict `INCONCLUSIVE (coverage gap)` (first-scored `63a2ef63` with undocumented 30-s stitcher: `156` events, `Δ = +0.1324 deg/min`).
+- `--holdout --sha256 --placebo --details` (`26` untouched dates, `734.86 MB`, ~8 min; `26/26` FLACs SHA-verified internally): all 4 deployments pass 6-DOF calibration (`amar384 49.14 cm / leg_CV 0.70%`, `amar705 49.20 cm / 0.92%`, `amar509 49.24 cm / 1.01%`, `amar679 47.79 cm / 4.05%`); `SW=96, HF_DELPH=5, MINKE=3, WEAK=3`; placebos `141,111 → 395 (99.72%) / 0 (100.00%)` (`141,442` coherent pre-3D) with `0` SW tracks and `0` events; **`16` scored dates (`9 BLE`, `7 SAV`), `236` non-overlapping events** (`1,129` excluded), **`Δ_hat = −0.1620 deg/min`** (`obs −0.0221`, `shift_eq +0.1399`, `shift_perm +0.1579`, `min_sh = 510/999`), `p_shift = 0.5190`, `p_date = 0.6599`, `pre_cue = −0.2475 (p_pre_diff = 0.8173)`, `a_twd = −0.0033 (p_shift = 0.9820)`, `LODO MSE 10.5385 → 10.8378 (−0.2993)`, `max_lev = 1.335`, `+3 s` guard `−0.0027`, `BLE = +0.3412` vs `SAV = −0.8089`, Lloyd's mirror `119` depth / `103` past-only `t_prop` (med `+1.004 s`, `20/103` first post-click `≥ t0+t_prop`, `7/103` `> 3 s`), `n ≥ 5` dates `−0.0529`, event-weighted `−0.0226`, verdict **`FAIL`**. *(First-scored frozen `63a2ef63` prior to removing the undocumented 30-s stitcher and `2020-05-16` self-echo: `17` scored dates, `397` events, `Δ_hat = −0.4757 deg/min`, `p_shift = 0.0550`, `p_date = 0.0992`, `a_twd = −0.8745 (p = 0.0090)`, `LODO MSE +0.0611`, `max_lev = 0.359`, `n ≥ 5` `−0.0369`, event-weighted `−0.0788`, verdict `FAIL`.)*
 
+Expected blind checker outputs (`adeon_listener_check.py`, post-review `ac943209`; independent `flac -dc` 24-bit pipe + SOS Butterworth + angular-balanced Huber-IRLS 6-DOF ellipsoid + independent Theil-Sen/permutation engine; zero code shared with `adeon_listener.py`):
+- `--selftest`: all 5 suites pass — bit-exact 24-bit `flac -dc` vs `soundfile` parity (`max_abs_diff = 0.0`), SHA-256 tamper/missing loud failures, synthetic 6-DOF triad recovery (`L_eff = 0.4945 m` vs `0.4950 m`, `CV = 0.07%`, angles `[90.1, 89.9, 90.2]°`, `SW = 2`, minke + delphinid vetoes, multipath echo merge, dual shift placebos `≥ 99%` collapse / `0` SW tracks), exact Lloyd's mirror inversion (`R_d = 1077.033 m`, `z_w = 400.000 m`), end-to-end Stage 4 discrimination (`null → FAIL`, `signal → PASS`, `pretrend → FAIL`), and post-review guards (normalized `u_unit` `fit_rms` rejects `1.11 × u`, post-clustering multipath collapses `3 → 1` keeping `el = 4.0°`, `placebo_summary=None → INCONCLUSIVE (placebo not run)`, strict `--dev` raises `FileNotFoundError` rather than globbing holdout, and single-date printing + `allow_nan=False` JSON succeed cleanly).
+- `--holdout --sha256 --placebo` (`26` untouched dates, `37/37` SHA-256 verified, ~6.5 min): all 4 deployments pass 6-DOF calibration (`amar384 49.02 cm`, `amar705 49.41 cm`, `amar509 49.37 cm`, `amar679 50.32 cm`); `SW = 95`, `veto_hf_delphinid = 9`, `veto_minke = 2` (`106` clusters); placebos `111,687 → 146 (99.87%) / 0 (100.00%)` with `0` SW tracks and `0` events; **`14` scored dates (`8 BLE`, `6 SAV`), `190` non-overlapping events** (`1,103` excluded), **`Δ_hat = +0.2158 deg/min`** (`obs +0.3640`, `shift_eq +0.1481`, `shift_perm +0.1600`, `min_sh = 588/999`), `p_shift = 0.5590`, `p_date = 0.4409`, `pre_cue = −0.0138` paired-14 (`−0.0762` all-15, `p_pre_diff = 0.5678`), `a_twd = +0.5467 (p_shift = 0.1840)`, `LODO MSE 12.8311 → 12.8671 (−0.0360)`, `max_lev = 62.6% (2020-09-28)`, `BLE = +0.0627`, `SAV = +0.4200`, primary subtype partition `A_ACCEL = +0.0185 (133 ev)` / `A_PAUSE = +0.3317 (57 ev)` (separate-refractory `A_ACCEL = +0.0406 [148]` / `A_PAUSE = +0.1059 [88]`), Lloyd's mirror `77` depth (`−10.76 m/min`) / `61` past-only `t_emit` (`19` `< 0`, min `−0.910 s`, med `+0.259 s`; `8/61` post `≥ t_prop`, med `t_prop +1.039 s`, `4 > 3 s`), `n ≥ 5` dates `+0.0315`, event-weighted `+0.0348`, verdict **`FAIL`**. *(Initial blind run `a7cd89cb` prior to post-review hardening: `111,719` 3D clicks, `96` SW tracks, `14` dates, `190` events, `Δ_hat = +0.2181 deg/min`, `p_shift = 0.5500`, `p_date = 0.4386`, `n ≥ 5` `+0.0303`, event-weighted `+0.0349`, verdict `FAIL`; full 4-run table in [the report](../theories/failed/adeon-3d-listener.md#independent-verification)).*
