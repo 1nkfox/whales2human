@@ -3,11 +3,11 @@
 [T-651 · #651](https://github.com/DenisSergeevitch/whales2human/pull/651)
 · @weals-theater with OpenAI Codex · 2026-12-21 · exploratory
 
-**Projecting each opening to five clicks helped on all five development
-dates, but a simpler rule using just the lead at click two gave lower
-error on the later panel.** Two pairs in one later excerpt decide even
-the gain over history. Retire the fixed five-click update as a reliable
-advantage. Its deletion test also lacked enough training cases.
+**The five-click projection showed no reliable advantage over the
+lead at click two. Removing one pair reverses the later ranking.**
+Five clicks improved on history on all five development dates. Two
+pairs in one later excerpt decide the later gain over history. Retire
+the fixed update. Its deletion refit also lacked enough training cases.
 
 ## Two examples
 
@@ -22,6 +22,8 @@ Rows 3459/3460 give a counterexample. B cut the lead from 166.4 to
 51.2 ms. The projection put B first by 294.2 ms. A stopped at three
 clicks, B at five. A's last mark came **179.2 ms earlier**. The update
 raised error from .263 to .532. Keeping the second-click lead gave .102.
+This is the only pair on sw115b. It gets one seventh of the later
+score when dates count equally.
 
 ## Issue once, when both have two clicks
 
@@ -94,6 +96,24 @@ for the later comparison. All dates reused. The plan was fixed locally before sc
   [follow-up](../../experiments/finish-order-checks.md) kept the
   first score and used all available neighbors up to 25 for this
   sensitivity only. Gains .1169 to .1922 do not fill the gap.
+
+## Five clicks against click two after review
+
+Keep each forecast fixed. Subtract the five-click loss from the
+click-two loss so a positive gain favors five clicks. Omit one
+represented date at a time from the scoring average. Gains range
+from +.0284 to +.1035 in development and from **−.0958 to +.0381**
+later. These are sensitivity checks on the same recordings.
+
+With all seven later dates, click two scores .3856 and five clicks
+.4143. Omitting rows 3459/3460 on sw115b reverses the order to
+.4329 and .3947. Omitting sw097a’s single pair instead also reverses
+it, to .4297 and .4241. Weighting each pair equally gives click two
+and five clicks .3544 and .3339 on the 100 development pairs, then
+.4426 and .4262 on the 26 later pairs. To reproduce these comparisons,
+use the `second` and `fifth` columns of the [replay](../../experiments/README.md#finish-order).
+Read the `fixed omit` rows for represented dates and average the two
+loss columns across `case` rows for each panel.
 
 ## Why extrapolation can fail
 
