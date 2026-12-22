@@ -1,12 +1,13 @@
-"""Usage: python3 -I experiments/listener_rule_addendum.py DATA_DIR [--gate | --marks]
+"""Usage: python3 -I experiments/listener_rule_addendum.py DATA_DIR [--gate | --marks | --remote-table]
 
 Post hoc addendum of T-1081 (listener-rule-addendum.md): are the listener rule's "another whale's" codas really the
 listener's own? On the tags the annotators' labels answer. On the remote recordings a label-free stand-in does: a cue is
 "in another voice" if its interval lies near another listener's centre in the same recording, else "scattered". Imports
 listener_rule.py unchanged. DATA_DIR is as described there, plus Remote/ (the 33 S62R worksheets and WAVs).
 
---gate prints the anchors and the counts only, --marks runs the separate check of codas missing on a partner's tag, and
-no flag prints the gate and then scores. Nothing is written.
+--gate prints the anchors and the counts only. --marks runs the separate check of codas missing on a partner's tag.
+--remote-table prints the measured remote codas as the table listener_rule_check.py --addendum reads. No flag prints the
+gate and then scores. Nothing is written.
 """
 
 import argparse
@@ -38,6 +39,15 @@ SAME_GAP, FOUND, EDGE, AFTER = 0.001, 0.05, 30.0, 2.0  # seconds: gap match, sta
 
 
 # ---------------------------------------------------------------- listeners
+
+
+def add_labels(data, oc, codas):
+    """Put S19A's Whale number on every coda."""
+    with (data / oc.S19A).open(encoding="utf-8-sig", newline="") as f:
+        label = {line: r["Whale"] for line, r in enumerate(csv.DictReader(f), 2)}
+    for group in codas.values():
+        for c in group:
+            c["label"] = label[c["row"]["line"]]
 
 
 def label_of(own):
@@ -231,17 +241,28 @@ def readings(t1, own_label, remote_end, remote_onset):
     return one, two, three
 
 
+def remote_module(data):
+    """T-1056's scorer with its own float limits, for the remote recordings (lr.modules makes them exact)."""
+    spec = importlib.util.spec_from_file_location("remote_shortage_floats", data / lr.MODULES["remote_shortage"][0])
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def remote_table(data):
+    lr.modules(data)  # checks the SHA-256 values
+    print("recording\trow\treliable\tipi_ms\tclick_times_s")
+    for name, codas in sorted(remote_module(data).load(data).items()):
+        for c in codas:
+            ipi = "" if c["ipi"] is None else repr(float(c["ipi"]))
+            print(name, c["row"], int(c["reliable"]), ipi, " ".join(map(str, c["times"])), sep="\t")
+
+
 def run(data, gate_only):
     oc, wj, rs = lr.modules(data)
-    spec = importlib.util.spec_from_file_location("remote_shortage_floats", data / lr.MODULES["remote_shortage"][0])
-    rs_remote = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(rs_remote)
+    rs_remote = remote_module(data)
     rows, codas = lr.load(data, oc, rs)
-    with (data / oc.S19A).open(encoding="utf-8-sig", newline="") as f:
-        label = {line: r["Whale"] for line, r in enumerate(csv.DictReader(f), 2)}
-    for group in codas.values():
-        for c in group:
-            c["label"] = label[c["row"]["line"]]
+    add_labels(data, oc, codas)
     tdate = oc.tag_dates(rows)
     flags = {"end": oc.flag_duplicates(rows, tdate), "onset": wj.flag_duplicates(rows, tdate)}
     tags, n = tag_rows(oc, rs, codas, tdate)
@@ -360,8 +381,14 @@ def main():
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--gate", action="store_true")
     mode.add_argument("--marks", action="store_true")
+    mode.add_argument("--remote-table", action="store_true")
     args = ap.parse_args()
-    marks(args.data) if args.marks else run(args.data, args.gate)
+    if args.remote_table:
+        remote_table(args.data)
+    elif args.marks:
+        marks(args.data)
+    else:
+        run(args.data, args.gate)
 
 
 if __name__ == "__main__":

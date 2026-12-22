@@ -1,8 +1,10 @@
-"""Usage: python3 -I experiments/listener_rule_check.py DATA_DIR [--gate]
+"""Usage: python3 -I experiments/listener_rule_check.py DATA_DIR [--gate | --addendum REMOTE_TSV]
 
-Independent recount of listener-rule-plan.md on the 2014-2016 tags. Written from that plan, the plans of T-465, T-737
-and T-1056 and the result pages of the first two, without reading listener_rule.py or the parents' code. DATA_DIR holds
-S19A/ and S01/, checked by SHA-256. --gate prints the anchors and counts only. Nothing is written.
+Independent recount of listener-rule-plan.md and listener-rule-addendum.md. Written from those plans, the plans of T-465,
+T-737, T-1056 and T-1068 and the result pages of the first two, without reading listener_rule*.py or the parents' code.
+DATA_DIR holds S19A/ and S01/, checked by SHA-256. REMOTE_TSV is the table of measured remote pulse intervals printed by
+listener_rule_addendum.py --remote-table; #1056's own recount verified that instrument. --gate prints the anchors and
+counts only, --addendum the addendum's rows and splits. Nothing is written.
 """
 
 import argparse
@@ -11,7 +13,7 @@ import hashlib
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
@@ -19,12 +21,14 @@ from itertools import combinations, pairwise, takewhile
 from math import exp, sqrt
 from pathlib import Path
 from statistics import median
+from string import ascii_letters
 
 import numpy as np
 
 SECOND = 10**22
 OWN, CUE, UNKNOWN = range(3)
 DIST_OWN, DIST_CUE = Fraction(".05"), Fraction(".10")
+type Pulse = Fraction | float
 INPUTS = (
     ("S19A/dswp-2014-2016-retagged-maor-2025.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"),
     ("S01/DominicaCodas.csv", "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"),
@@ -40,13 +44,14 @@ class Coda:
     focal: bool | None
     clicks: int
     gaps: tuple[int, ...]
-    ipi: Fraction | None
+    ipi: Pulse | None
     reliable: bool
+    whale: int | None = None
 
 
 @dataclass(frozen=True)
 class Listener:
-    date: date
+    date: date | str
     codas: list[Coda]
     roles: list[int]
 
@@ -87,6 +92,7 @@ def load(root: Path) -> tuple[dict[str, list[Coda]], dict[str, date]]:
             ipi = median(ipis) if ipis else None
             agree = sum(abs(v - ipi) <= DIST_OWN for v in ipis) if ipi is not None else 0
             focal = bool(Fraction(r["Focal"])) if r["Focal"] else None
+            reliable = clicks >= 4 and bool(ipis) and 5 * agree >= 3 * len(ipis)
             tags[tag].append(
                 Coda(
                     line,
@@ -97,7 +103,8 @@ def load(root: Path) -> tuple[dict[str, list[Coda]], dict[str, date]]:
                     clicks,
                     gaps,
                     ipi,
-                    clicks >= 4 and bool(ipis) and 5 * agree >= 3 * len(ipis),
+                    reliable,
+                    int(r["Whale"]),
                 )
             )
             if r["codaNUM2018"] in dates:
@@ -138,31 +145,35 @@ def clusters(codas: list[Coda]) -> Iterator[tuple[list[Coda], int]]:
     yield codas[first:], reach
 
 
-def reliable_ipis(codas: list[Coda]) -> list[Fraction]:
+def reliable_ipis(codas: list[Coda]) -> list[Pulse]:
     return [c.ipi for c in codas if c.reliable and c.ipi is not None]
 
 
-def centres(codas: list[Coda]) -> Iterator[Fraction]:
+def centres(codas: list[Coda], *, remote: bool = False) -> Iterator[Pulse]:
+    gap, width, own, cue = (
+        (0.04, 0.035, 0.05, 0.10) if remote else (Fraction(".04"), Fraction(".035"), DIST_OWN, DIST_CUE)
+    )
     values = sorted(reliable_ipis(codas))
-    splits = [0, *(i for i in range(1, len(values)) if values[i] - values[i - 1] > Fraction(".04")), len(values)]
+    splits = [0, *(i for i in range(1, len(values)) if values[i] - values[i - 1] > gap), len(values)]
     voices = [(median(group), group) for a, b in pairwise(splits) if b - a >= 8 and (group := values[a:b])]
     for i, (centre, group) in enumerate(voices):
         if (
-            median([abs(v - centre) for v in group]) <= Fraction(".035")
-            and all(abs(v - centre) >= DIST_CUE for j, (v, _) in enumerate(voices) if j != i)
-            and sum(abs(v - centre) <= DIST_OWN for v in values) >= 8
+            median([abs(v - centre) for v in group]) <= width
+            and all(abs(v - centre) >= cue for j, (v, _) in enumerate(voices) if j != i)
+            and sum(abs(v - centre) <= own for v in values) >= 8
         ):
             yield centre
 
 
-def classify(c: Coda, centre: Fraction) -> int:
+def classify(c: Coda, centre: Pulse) -> int:
     if not c.reliable or c.ipi is None:
         return UNKNOWN
     distance = abs(c.ipi - centre)
-    return OWN if distance <= DIST_OWN else CUE if distance >= DIST_CUE else UNKNOWN
+    own, cue = (0.05, 0.10) if isinstance(centre, float) else (DIST_OWN, DIST_CUE)
+    return OWN if distance <= own else CUE if distance >= cue else UNKNOWN
 
 
-def listener(day: date, codas: list[Coda], centre: Fraction, use_labels: bool = False) -> Listener:
+def listener(day: date | str, codas: list[Coda], centre: Pulse, use_labels: bool = False) -> Listener:
     roles = [classify(c, centre) for c in codas]
     if use_labels:
         roles = [OWN if c.focal else CUE if role == CUE else UNKNOWN for c, role in zip(codas, roles, strict=True)]
@@ -250,14 +261,19 @@ class Risks:
 
 
 def risks(
-    subject: Listener, cases: list[Silence], flags: set[int], joining: bool, anchor_split: bool
+    subject: Listener,
+    cases: list[Silence],
+    flags: set[int],
+    joining: bool,
+    anchor_split: bool,
+    secondary: set[int] | None,
 ) -> Iterator[tuple[list[list[float]], np.ndarray]]:
     others = [c for c, role in zip(subject.codas, subject.roles, strict=True) if role == CUE]
     own = [c for c, role in zip(subject.codas, subject.roles, strict=True) if role == OWN]
     ends = sorted(c.reach for c in others if c.complete)
     starts = [c.start for c in others]
     own_ends = sorted(c.reach for c in own if c.complete and c.line not in flags)
-    cue_ends = ends
+    cue_ends, cue_starts = ends, starts
     if anchor_split:
         reference = [c.ipi for c in own if c.ipi is not None and (not joining or (c.complete and c.line not in flags))]
         centre = median(reference) if len(reference) >= (1 if joining else 10) else None
@@ -266,10 +282,16 @@ def risks(
             return centre is not None and c.ipi is not None and abs(c.ipi - centre) <= DIST_CUE
 
         if joining:
-            near_starts = [c.start for c in others if near(c)]
-            far_starts = [c.start for c in others if not near(c)]
+            secondary = {c.line for c in others if near(c)}
         else:
             cue_ends = sorted(c.reach for c in others if c.complete and not near(c))
+    if secondary is not None:
+        if joining:
+            cue_starts = [c.start for c in others if c.line not in secondary]
+            secondary_edges = [c.start for c in others if c.line in secondary]
+        else:
+            cue_ends = sorted(c.reach for c in others if c.complete and c.line not in secondary)
+            secondary_edges = sorted(c.reach for c in others if c.complete and c.line in secondary)
     logs = np.log1p(np.arange(len(subject.codas) + 1)).tolist()
     count = bisect_right
 
@@ -279,20 +301,16 @@ def risks(
         w = logs[count(own_ends, t) - count(own_ends, left)]
         a = logs[count(ends, end2) - count(ends, left)]
         z_end = count(cue_ends, t) > count(cue_ends, end2)
-        if not joining:
-            return [z_end, a, w]
-        on1 = t - SECOND
-        b = logs[count(starts, on1) - count(starts, left)]
-        if anchor_split:
-            return [
-                count(far_starts, t) > count(far_starts, on1),
-                z_end,
-                a,
-                b,
-                w,
-                count(near_starts, t) > count(near_starts, on1),
-            ]
-        return [count(starts, t) > count(starts, on1), z_end, a, b, w]
+        if joining:
+            edge = t - SECOND
+            b = logs[count(starts, edge) - count(starts, left)]
+            row = [count(cue_starts, t) > count(cue_starts, edge), z_end, a, b, w]
+        else:
+            edge = end2
+            row = [z_end, a, w]
+        if secondary is not None:
+            row.append(count(secondary_edges, t) > count(secondary_edges, edge))
+        return row
 
     for elapsed in sorted({c.length for c in cases if c.event}):
         at_risk = [c for c in cases if c.length >= elapsed]
@@ -302,14 +320,22 @@ def risks(
 
 
 def design(
-    subjects: list[Listener], cohorts: list[list[Silence]], flags: set[int], joining: bool, anchor_split: bool
-) -> tuple[list[Risks], int, float]:
-    by_date: dict[date, list[tuple[list[list[float]], np.ndarray]]] = defaultdict(list)
-    for subject, cases in zip(subjects, cohorts, strict=True):
+    subjects: list[Listener],
+    cohorts: list[list[Silence]],
+    flags: set[int],
+    joining: bool,
+    anchor_split: bool,
+    secondary: list[set[int]] | None = None,
+) -> tuple[list[Risks], np.ndarray, np.ndarray]:
+    by_date: dict[date | str, list[tuple[list[list[float]], np.ndarray]]] = defaultdict(list)
+    for i, (subject, cases) in enumerate(zip(subjects, cohorts, strict=True)):
         if any(c.event for c in cases):
-            by_date[subject.date].extend(risks(subject, cases, flags, joining, anchor_split))
+            by_date[subject.date].extend(
+                risks(subject, cases, flags, joining, anchor_split, secondary[i] if secondary is not None else None)
+            )
     blocks = []
-    observed, expected = 0, 0.0
+    columns = (0, -1) if secondary is not None else (0,)
+    observed, expected = np.zeros(len(columns), dtype=int), np.zeros(len(columns))
     for day in sorted(by_date):
         groups = by_date[day]
         x = np.concatenate([risk for risk, _ in groups])
@@ -318,8 +344,9 @@ def design(
         bounds = np.r_[0, sizes.cumsum()[:-1]]
         targets = np.array([target[:-1] for _, target in groups])
         multiplicity = np.array([target[-1] for _, target in groups])
-        observed += int(targets[:, 0].sum())
-        expected += float(np.dot(multiplicity, np.add.reduceat(x[:, 0], bounds) / sizes))
+        for i, col in enumerate(columns):
+            observed[i] += int(targets[:, col].sum())
+            expected[i] += float(multiplicity @ (np.add.reduceat(x[:, col], bounds) / sizes))
         blocks.append(Risks(x, bounds, multiplicity, targets.sum(axis=0)))
     return blocks, observed, expected
 
@@ -351,31 +378,52 @@ def measure(cases: list[list[Silence]]) -> tuple[int, int]:
     return sum(map(len, cases)), sum(c.event for cohort in cases for c in cohort)
 
 
+def jackknife_ci(beta: float, deleted: np.ndarray) -> tuple[float, float]:
+    n = len(deleted)
+    se = sqrt((n - 1) / n * np.sum((deleted - deleted.mean()) ** 2)) if n else float("nan")
+    return beta - 1.96 * se, beta + 1.96 * se
+
+
 def score(
-    name: str, subjects: list[Listener], cases: list[list[Silence]], flags: set[int], joining: bool, gate: bool = False
+    name: str,
+    subjects: list[Listener],
+    cases: list[list[Silence]],
+    flags: set[int],
+    joining: bool,
+    gate: bool = False,
+    *,
+    cue_split: tuple[tuple[str, str], list[set[int]]] | None = None,
 ) -> tuple[int, float, float]:
-    split = name == "A'"
-    blocks, observed, expected = design(subjects, cases, flags, joining, split)
-    width = 5 + split if joining else 3
+    anchor_split = name == "A'"
+    blocks, observed, expected = design(
+        subjects, cases, flags, joining, anchor_split, cue_split[1] if cue_split is not None else None
+    )
+    width = (5 if joining else 3) + ((anchor_split and joining) or cue_split is not None)
     beta = fit(blocks, width)
     hr = exp(beta[0])
     model = "T-737" if joining else "T-465"
     if gate:
-        print(f"{name} {model} O={observed} E_own={expected:.6f} HR={hr:.6f}")
+        print(f"{name} {model} O={observed[0]} E_own={expected[0]:.6f} HR={hr:.6f}")
     else:
-        deleted = np.array([fit(blocks[:i] + blocks[i + 1 :], width)[0] for i in range(len(blocks))])
-        se = (
-            sqrt((len(deleted) - 1) / len(deleted) * np.sum((deleted - deleted.mean()) ** 2))
-            if len(deleted)
-            else float("nan")
-        )
+        deleted = np.array([fit(blocks[:i] + blocks[i + 1 :], width) for i in range(len(blocks))]).reshape(-1, width)
         n, events = measure(cases)
         end = f" end_HR={exp(beta[1]):.6f}" if joining else ""
-        print(
-            f"{name} {model} silences={n} events={events} O={observed} E_own={expected:.6f} "
-            f"beta={beta[0]:.6f} HR={hr:.6f} CI={exp(beta[0] - 1.96 * se):.6f}–{exp(beta[0] + 1.96 * se):.6f}{end}"
+        classes = (
+            ((0, 0, ""),)
+            if cue_split is None
+            else ((0, 0, f" cue={cue_split[0][0]}"), (1, -1, f" cue={cue_split[0][1]}"))
         )
-    return observed, expected, hr
+        for i, col, cue in classes:
+            low, high = jackknife_ci(beta[col], deleted[:, col])
+            print(
+                f"{name} {model}{cue} silences={n} events={events} O={observed[i]} E_own={expected[i]:.6f} "
+                f"beta={beta[col]:.6f} HR={exp(beta[col]):.6f} CI={exp(low):.6f}–{exp(high):.6f}{end}"
+            )
+        if cue_split is not None:
+            difference = beta[0] - beta[-1]
+            low, high = jackknife_ci(difference, deleted[:, 0] - deleted[:, -1])
+            print(f"{name} {model} beta_difference={difference:.6f} CI=[{low:.6f}, {high:.6f}]")
+    return int(observed[0]), float(expected[0]), hr
 
 
 def gate_counts(name: str, subjects: list[Listener]) -> None:
@@ -389,16 +437,189 @@ def gate_counts(name: str, subjects: list[Listener]) -> None:
     )
 
 
+@dataclass(frozen=True)
+class CueClasses:
+    subject: Listener
+    scattered: set[int]
+
+    def cues(self) -> Iterator[Coda]:
+        return (c for c, role in zip(self.subject.codas, self.subject.roles, strict=True) if role == CUE)
+
+
+def cue_classes(day: date | str, codas: list[Coda], *, remote: bool = False) -> Iterator[CueClasses]:
+    peers = list(centres(codas, remote=remote))
+    radius = 0.05 if remote else DIST_OWN
+    for i, centre in enumerate(peers):
+        subject = listener(day, codas, centre)
+        scattered = {
+            c.line
+            for c, role in zip(codas, subject.roles, strict=True)
+            if role == CUE
+            and c.ipi is not None
+            and not any(abs(c.ipi - other) <= radius for j, other in enumerate(peers) if j != i)
+        }
+        yield CueClasses(subject, scattered)
+
+
+def tags_for_addendum(
+    tags: dict[str, list[Coda]], dates: dict[str, date]
+) -> tuple[list[tuple[CueClasses, int]], list[tuple[CueClasses, int]]]:
+    other, wearer = [], []
+    for tag, codas in tags.items():
+        for bout, _ in clusters(codas):
+            for group in cue_classes(dates[tag], bout):
+                own = [c for c, role in zip(bout, group.subject.roles, strict=True) if role == OWN]
+                labels = Counter(c.whale for c in own if c.whale is not None)
+                label = min(labels, key=lambda x: (-labels[x], x))
+                is_wearer = 2 * sum(c.focal is True for c in own) >= len(own)
+                (wearer if is_wearer else other).append((group, label))
+    return other, wearer
+
+
+def remote_for_addendum(path: Path) -> list[CueClasses]:
+    recordings: dict[str, list[Coda]] = defaultdict(list)
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for line, row in enumerate(csv.DictReader(stream, delimiter="\t"), 2):
+            clicks = row["click_times_s"].split()
+            recordings[row["recording"]].append(
+                Coda(
+                    line,
+                    ticks(clicks[0]),
+                    ticks(clicks[-1]),
+                    True,
+                    None,
+                    len(clicks),
+                    (),
+                    float(row["ipi_ms"]),
+                    row["reliable"] == "1",
+                )
+            )
+    groups = []
+    for name, codas in recordings.items():
+        codas.sort(key=lambda c: (c.start, c.line))
+        encounter = name.partition("-")[2].rstrip(ascii_letters)
+        groups.extend(cue_classes(encounter, codas, remote=True))
+    return groups
+
+
+def count_tag_cues(name: str, labelled: list[tuple[CueClasses, int]]) -> None:
+    counts = Counter(
+        (c.line in group.scattered, c.whale == label, c.focal) for group, label in labelled for c in group.cues()
+    )
+    non_wearer = sum(n for (_, _, focal), n in counts.items() if focal is False)
+    same_non_wearer = sum(n for (_, same, focal), n in counts.items() if same and focal is False)
+    print(f"{name} listeners={len(labelled)} own_label_non_wearer_cues={same_non_wearer}/{non_wearer}")
+    for scattered, stand_in in ((False, "another_voice"), (True, "scattered")):
+        fields = " ".join(
+            f"{relation}_{role}={counts[scattered, same, focal]}"
+            for same, relation in ((False, "other_label"), (True, "own_label"))
+            for focal, role in ((True, "wearer"), (False, "non_wearer"))
+        )
+        total = sum(n for (s, _, _), n in counts.items() if s == scattered)
+        same_total = sum(n for (s, same, _), n in counts.items() if s == scattered and same)
+        print(f"{name} cue={stand_in} own_label_cues={same_total}/{total} {fields}")
+
+
+def labels_as_roles(group: CueClasses, label: int) -> Listener:
+    subject = group.subject
+    return replace(
+        subject,
+        roles=[
+            OWN if c.whale == label else CUE if role == CUE else UNKNOWN
+            for c, role in zip(subject.codas, subject.roles, strict=True)
+        ],
+    )
+
+
+def censor_scattered(group: CueClasses) -> Listener:
+    subject = group.subject
+    return replace(
+        subject,
+        roles=[
+            UNKNOWN if c.line in group.scattered else role for c, role in zip(subject.codas, subject.roles, strict=True)
+        ],
+    )
+
+
+def run_addendum(tags: dict[str, list[Coda]], dates: dict[str, date], flags: set[int], remote: Path) -> None:
+    t0, wearer = tags_for_addendum(tags, dates)
+    r0 = remote_for_addendum(remote)
+    count_tag_cues("T0", t0)
+    count_tag_cues("D-wearer", wearer)
+    scattered = sum(len(g.scattered) for g in r0)
+    another = sum(g.subject.roles.count(CUE) for g in r0) - scattered
+    print(
+        f"R0 listeners={len(r0)} encounters={len({g.subject.date for g in r0})} "
+        f"cues_another_voice={another} cues_scattered={scattered}"
+    )
+    if (len(t0), len(r0), another, scattered) != (42, 27, 544, 848):
+        raise SystemExit("failed instrument: addendum gate count mismatch")
+
+    t_groups = [g for g, _ in t0]
+    rows = {
+        "T0": ([g.subject for g in t_groups], flags),
+        "R0": ([g.subject for g in r0], set()),
+        "T1": ([labels_as_roles(g, label) for g, label in t0], flags),
+        "T2": ([censor_scattered(g) for g in t_groups], flags),
+        "R2": ([censor_scattered(g) for g in r0], set()),
+    }
+    anchors = {
+        ("T0", False): (36, None, "0.569745"),
+        ("T0", True): (71, None, "1.706093"),
+        ("R0", False): (20, "33.03", "0.437"),
+        ("R0", True): (26, "25.425056", "1.114375"),
+    }
+    splits = {
+        "T0": [
+            (
+                "T0-label",
+                ("another_label", "own_label"),
+                [{c.line for c in g.cues() if c.whale == label} for g, label in t0],
+            )
+        ],
+        "R0": [],
+    }
+    for name, groups in (("T0", t_groups), ("R0", r0)):
+        splits[name].append((f"{name}-stand-in", ("another_voice", "scattered"), [g.scattered for g in groups]))
+
+    anchor_cases: dict[tuple[str, bool], list[list[Silence]]] = {}
+    for name, (subjects, row_flags) in rows.items():
+        for joining in (False, True):
+            cases = [silences(s, row_flags, joining) for s in subjects]
+            o, e, hr = score(name, subjects, cases, row_flags, joining)
+            if (name, joining) in anchors:
+                anchor_cases[name, joining] = cases
+                want_o, want_e, want_hr = anchors[name, joining]
+                if (
+                    o != want_o
+                    or f"{hr:.{len(want_hr.partition('.')[2])}f}" != want_hr
+                    or (want_e is not None and f"{e:.{len(want_e.partition('.')[2])}f}" != want_e)
+                    or (name == "R0" and measure(cases) != (321, 192))
+                ):
+                    raise SystemExit("failed instrument: addendum anchor mismatch")
+    for name, specifications in splits.items():
+        subjects, row_flags = rows[name]
+        for joining in (False, True):
+            cases = anchor_cases[name, joining]
+            for split_name, classes, secondary in specifications:
+                score(split_name, subjects, cases, row_flags, joining, cue_split=(classes, secondary))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data_dir", type=Path)
-    parser.add_argument("--gate", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--gate", action="store_true")
+    mode.add_argument("--addendum", type=Path, metavar="REMOTE_TSV")
     args = parser.parse_args()
     assert cut_unknown(10, 20, [9, 10, 15, 20]) == 15 and cut_unknown(10, 20, [10, 20]) == 20
     tags, dates = load(args.data_dir)
     flags = duplicate_flags(tags, dates)
     assert len(flags) == 457, len(flags)
     eligible = {tag: codas for tag, codas in tags.items() if any(c.focal is not None for c in codas)}
+    if args.addendum is not None:
+        run_addendum(eligible, dates, flags, args.addendum)
+        return
     anchors = [Listener(dates[tag], codas, [OWN if c.focal else CUE for c in codas]) for tag, codas in eligible.items()]
     models = [(joining, [silences(subject, flags, joining) for subject in anchors]) for joining in (False, True)]
     targets = ((135, "157.54", "0.781"), (262, "135.90", "2.54"), (110, "110.97", "0.946"), (160, "90.57", "2.14"))
