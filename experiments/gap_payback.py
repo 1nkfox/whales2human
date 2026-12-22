@@ -64,6 +64,9 @@ def eligible(rows):
             counts['no second'] += 1
             continue
         kind, margin = classify(role, *ts[:2], stream)
+        if len(ts) >= 3:
+            prefix = [mark for mark in stream if mark[0] <= ts[2]]
+            assert classify(role, *ts[:2], prefix) == (kind, margin)
         counts[kind] += 1
         if len(ts) < 4:
             counts[kind + (' no third' if len(ts) == 2 else ' no fourth')] += 1
@@ -118,13 +121,15 @@ def report(label, groups):
             print('omit', *omit, f'{mean(kept):.6f}')
 
 
-main, tight, late = (defaultdict(list) for _ in range(3))
+main, tight, late, both = (defaultdict(list) for _ in range(4))
 for rec, rows in sorted(views.items()):
     day = rec[2:6]
     starts = [ts[0] for _, _, ts in rows]
     print('view', rec, len(rows), min(starts), max(starts), sum(len(r[2]) for r in rows))
     entries, controls = eligible(rows)
     print('available', len(entries), len(controls))
+    delayed = [[r for r in pool if r.y > r.x] for pool in (entries, controls)]
+    both[day].extend(match(*delayed, strict=True))
     for label, groups in [('main', main), ('tight', tight)]:
         for a, b in match(entries, controls, label == 'tight'):
             groups[day].append((a, b))
@@ -133,3 +138,10 @@ for rec, rows in sorted(views.items()):
             print('pair', label, day, a.line, b.line, *scores((a, b)))
 for label, groups in [('main', main), ('tight', tight), ('late entry-series y', late)]:
     report(label, groups)
+
+report('post hoc both late and tight', both)
+for label, side in zip(('entry', 'control'), zip(*(pair for d in days for pair in main[d]))):
+    delayed = [r for r in side if r.y > r.x]
+    print(label, 'delayed, wins, closer to grid', len(delayed),
+          sum(r.errors()[0] < r.errors()[1] for r in delayed),
+          sum(abs(r.y+r.z-2*r.x) < r.y-r.x for r in delayed))
