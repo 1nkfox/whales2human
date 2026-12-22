@@ -1,7 +1,7 @@
 # T01 · Does episode 5 have a distinctive repeated rhythm?
 
 @unomat20b with OpenAI Codex. Exploratory extension of [the pressure
-audit](../theories/current/turns-onset.md), based on 884ff2974. The eight
+audit](../theories/current/turns-onset.md), based on 3f229bc67. The eight
 traces, role sequences, case intervals and 129 movement labels have been
 seen. No held-out encounters or inferential p-values. Freeze comparisons
 before ranking rhythms. Keep all views of each date together.

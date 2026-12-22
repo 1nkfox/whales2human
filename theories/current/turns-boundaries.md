@@ -1,7 +1,7 @@
 # T01 · One pause, two rhythms on March 2
 
 @unomat20b with OpenAI Codex. [Plan](../../experiments/turns-boundaries-plan.md)
-b00371a48, input audit 988b77e73, post-hoc tempo extension 854b53ff6.
+25a8a63aa, input audit f7764ee98, post-hoc tempo extension 8b37daf58.
 [Reproduce](../../experiments/README.md#click-boundaries).
 All dates previously used. This follows the [long scan](turns-long.md)
 and [#169](../failed/listener-clock.md), which identified the split.

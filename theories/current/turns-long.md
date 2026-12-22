@@ -1,7 +1,7 @@
 # T01 · Three 19/5/5/5 views, two dates, one paired descent
 
 @unomat20b with OpenAI Codex. [Plan](../../experiments/turns-long-plan.md)
-215e320fa, timing clarification 58d9fdf27, post-hoc matching 7c37459ea.
+e0c6fe3ff, timing clarification 51419e89f, post-hoc matching 69f03dc7c.
 [Replay](../../experiments/README.md#long-marks-and-three-fives).
 This exploratory audit follows [window 5](turns-rhythm.md) on the same
 14 previously inspected dates. The question concerns click counts and

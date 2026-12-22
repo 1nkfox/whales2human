@@ -1,6 +1,6 @@
 # T01 · Do the eight reversals include a new joint descent?
 
-@unomat20b with OpenAI Codex. Exploratory follow-up to f65155400.
+@unomat20b with OpenAI Codex. Exploratory follow-up to aff39c262.
 Before extracting individual cases or scoring continuous traces we knew
 the published 82/49/41/8 counts, seven follow-ups on two dates, the
 [earlier errors](../theories/failed/turns-motion.md), and other T01 results.

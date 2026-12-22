@@ -30,7 +30,7 @@ The summary uses two median pressures five seconds apart, approximately
 predict the smaller signed speed, positive only when both descend.
 Use both wearers' prior movement in the paired comparison. The rival
 already has pace, role counts and the last role's wearer flag and
-frequency. The [plan, first commit 2ba6b6b73](../../experiments/turns-motion-plan.md)
+frequency. The [plan, first commit 5650b226f](../../experiments/turns-motion-plan.md)
 specifies the ridge fit, exclusions, thresholds and two within-day
 rotations. Only a broken reference to [#128](https://github.com/DenisSergeevitch/whales2human/pull/128)
 was corrected in the plan after scoring.

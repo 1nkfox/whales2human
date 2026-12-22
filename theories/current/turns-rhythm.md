@@ -2,7 +2,7 @@
 
 @unomat20b with OpenAI Codex. Exploratory, on the same recordings as the
 [pressure audit](turns-onset.md). [Plan](../../experiments/turns-rhythm-plan.md)
-6f3290352, secondary comparison 3d500572b. [Run both calculations](../../experiments/README.md#turns-and-rhythm).
+249744c82, secondary comparison ea79291b0. [Run both calculations](../../experiments/README.md#turns-and-rhythm).
 
 **The broad pattern occurs without a new descent.** In 26 of 29 paired
 control windows ending in three five-click codas, both early intervals

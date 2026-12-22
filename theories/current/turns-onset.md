@@ -2,8 +2,8 @@
 
 @unomat20b with OpenAI Codex · exploratory · same recordings as
 [the original forecast](../failed/turns-motion.md).
-[Plan](../../experiments/turns-onset-plan.md) at aa73f952a, expanded at
-785fc905e after inspecting the row labels and before reading pressure outcomes.
+[Plan](../../experiments/turns-onset-plan.md) at be12d5a30, expanded at
+2d5b29151 after inspecting the row labels and before reading pressure outcomes.
 [Reproduction](../../experiments/README.md#turns-and-continuous-depth).
 
 **Two of eight** apparent sign changes pass a fixed 20 s displacement
