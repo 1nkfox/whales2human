@@ -400,6 +400,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1250](https://github.com/DenisSergeevitch/whales2human/pull/1250). No discovery changed. [Excluding overlaps](experiments/tempo-controls.md) makes the development test in #269 inconclusive. The forecast starts at reply onset on reused dates. It leaves W03's entry order and the listener stage unchanged.*
 
+*Reviewed 2026-12-22 in [#1300](https://github.com/DenisSergeevitch/whales2human/pull/1300). No discovery changed. [One return can settle several forecasts](experiments/floor-windows.md) in #255. Its three-date transfer remains inconclusive. These reused marks cannot establish that a listener went quiet or change the order of the W03 starts.*
+
 *Reviewed 2026-12-20 in [#12](https://github.com/DenisSergeevitch/whales2human/pull/12), revised 2026-12-21. No discovery changed. The [heard-coda mirror test](theories/current/heard-coda.md) passed its frozen rule narrowly (Δ +0.0140, date sign-flip 6/128). It still passes after [removing disputed wearer credits](theories/current/heard-coda.md#review-correction) (+0.0147, 6/128). One coda carries the result (+0.0027 without it), and with the same click count throughout the heard coda adds nothing, so it stays an inconclusive open track. No progress-bar check is passed.*
 *Reviewed 2026-12-20 in [PR #31](https://github.com/DenisSergeevitch/whales2human/pull/31). No discovery changed. Adding five-click tempo increased the error of the [recipient roll forecast](theories/failed/recipient-roll.md) on average across five dates. All eight paired openings were slow.*
 
