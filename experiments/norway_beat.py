@@ -42,17 +42,19 @@ EACH = (0.001, 1.0)  # 1 ms in time and 1.0 sample in 3D delay norm
 MATCH, ALIEN = 0.7, (0.1, 0.3)
 PACES = np.array((0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.2, 0.35))
 
-# Minutes touched by any earlier PR on these HDF5 dates (for strict exclusion sensitivity; none tested #1171 beat):
-# #29 array-pace: minutes 0-3 of 2023-12-01, 2023-12-24, 2024-01-11
-# #70 bottom-pressure: 22:00-22:20 UTC on 2023-12-19 (minutes 4.8-24.8 of 21:55:13)
-# #68 arrival-order: 17:20:53-17:22:53 UTC on 2023-12-29 (minutes 8-10 of 17:12:53)
+# Minutes touched by any earlier PR on these HDF5 dates (updated 2026-12-22 after review of PR #1624; none tested #1171 beat):
+# #29 array-pace: 0-180 s of 2023-12-01, 2023-12-24, 2024-01-11
+# #85 pulse-path: 0-180 s of 2023-12-01, 2023-12-19, 2023-12-24, 2023-12-29, 2024-01-11
+# #70 bottom-pressure: 22:00-22:20 UTC on 2023-12-19 (287-1487 s); 17:20-17:30 UTC bottom FLAC on 2023-12-29 (427-1027 s)
+# #68 arrival-order: 17:20:53-17:22:53 UTC on 2023-12-29 (480-600 s, inside #70 bottom window)
+# #87 close-lead: 1310-1900 s on 2023-12-19; 0-180 s on 2024-01-01 (Rec-B); 7200-7380 s on 2024-01-11 (Rec-B)
 PRIOR_WINDOWS_S = {
     "2023-12-01": [(0.0, 180.0)],
-    "2023-12-19": [(287.0, 1487.0)],
+    "2023-12-19": [(0.0, 180.0), (287.0, 1900.0)],
     "2023-12-24": [(0.0, 180.0)],
-    "2023-12-29": [(480.0, 600.0)],
-    "2024-01-01": [],
-    "2024-01-11": [(0.0, 180.0)],
+    "2023-12-29": [(0.0, 180.0), (427.0, 1027.0)],
+    "2024-01-01": [(0.0, 180.0)],
+    "2024-01-11": [(0.0, 180.0), (7200.0, 7380.0)],
 }
 
 
@@ -383,7 +385,7 @@ def run_posthoc(data, dates, procs):
         ("v_Top >= 0.0 (strictly below buoy, drop upward arrivals)", {"vtop_min": 0.0}, APART3, 0.015),
         ("30 ms coincidence exclusion instead of 15 ms", {}, APART3, 0.030),
         ("8.0-sample (~24 deg) 3D direction separation instead of 5.0", {}, 8.0, 0.015),
-        ("excluding all minutes ever touched by prior PRs (#29/#68/#70)", {"drop_prior": True}, APART3, 0.015),
+        ("excluding all minutes ever touched by prior PRs (#29/#68/#70/#85/#87)", {"drop_prior": True}, APART3, 0.015),
     ]:
         print(f"\n== Sensitivity: {title}", flush=True)
         bp.COINCIDE = coinc_v
@@ -404,17 +406,95 @@ def run_posthoc(data, dates, procs):
     bind_3d()
 
 
-def run_limit(data, dates, procs, sims=100):
-    """Empirical 95% upper bound via planted pushes (matching beat_pace_posthoc.py --limit)."""
+def run_limit(data, dates, procs, sims=100, sizes=(1.5, 1.75, 2.0, 2.25, 2.5, 3.0)):
+    """Post hoc empirical 95% upper bound via planted pushes (added after frozen plan commit 23cf1c201)."""
     bind_3d()
     encounters = prepare(data, dates)
     bp._JOB["encounters"] = encounters
     skip = [{(A.name, B.name) for A, B in bp.pairs(t, 0) if bp.copy(A, B)} for t, _ in encounters]
     seen = bp.measure(encounters, [0] * len(encounters), skip=skip)[1][0, 0]
-    print(f"== Empirical planted-push upper bound ({sims} datasets/size): share <= real beat ({seen:+.4f} ms^2)", flush=True)
-    for i, size in enumerate((1.5, 1.75, 2.0, 2.25, 2.5, 3.0)):
+    print(f"== Post hoc empirical planted-push upper bound ({sims} datasets/size): share <= real beat ({seen:+.4f} ms^2)", flush=True)
+    for i, size in enumerate(sizes):
         got = bp.pool(bp.planted, [(10**6 * (30 + i) + s, "beat", size) for s in range(sims)], procs)[:, 0]
         print(f"  {size:.2f} ms: {100 * (got <= seen).mean():.1f}% <= real (median {np.median(got):+.2f}, p5={np.percentile(got, 5):+.2f})", flush=True)
+
+
+def _export_shift_worker(seed):
+    rng = np.random.default_rng(seed)
+    moves = bp.draw(rng)
+    rows, stats = bp.measure(bp._JOB["encounters"], moves)
+    beat_nums = [float(2.0 * (b[:, 0] - b[:, 1]).sum()) for b, _ in rows[1:]]
+    beat_infs = [float(b[:, 2].sum()) for b, _ in rows[1:]]
+    return moves, stats, beat_nums, beat_infs
+
+
+def export_tables(data, dates, out_dir, procs):
+    """Export compact verifiable CSV tables (pair-minutes.csv and shifts.csv) for independent review without audio."""
+    import csv
+
+    bind_3d()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    encounters = prepare(data, dates)
+    skip = [{(A.name, B.name) for A, B in bp.pairs(t, 0) if bp.copy(A, B)} for t, _ in encounters]
+
+    # 1. Pair-minutes table (one row per scored beat pair-minute, exact beat_terms values)
+    pm_path = out_dir / "pair-minutes.csv"
+    n_pm = 0
+    with pm_path.open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["encounter", "minute", "track_a", "track_b", "n_changes", "gap_samples", "score", "expected", "information"])
+        for date, (trains, mem), sk in zip(dates, encounters, skip, strict=True):
+            for A, B in bp.pairs(trains, 0):
+                if (A.name, B.name) in sk:
+                    continue
+                for q in bp.beat_terms(A, B, mem, 0):
+                    w.writerow([
+                        date,
+                        int(q[6]),
+                        int(A.name),
+                        int(B.name),
+                        int(q[3]),
+                        f"{q[4]:.6f}",
+                        f"{q[0]:.10g}",
+                        f"{q[1]:.10g}",
+                        f"{q[2]:.10g}",
+                    ])
+                    n_pm += 1
+
+    # 2. 999 shifted-time null draws (exact SEED = 20261222 + 0..998)
+    bp._JOB["encounters"] = encounters
+    import multiprocessing
+    with multiprocessing.get_context("fork").Pool(procs) as pool:
+        res = pool.map(_export_shift_worker, [bp.SEED + i for i in range(bp.SHIFTS)], chunksize=1)
+
+    sh_path = out_dir / "shifts.csv"
+    with sh_path.open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        header = (
+            ["shift_idx", "seed"]
+            + [f"move_{d}" for d in dates]
+            + ["beat_pooled", "follow_pooled", "converge_pooled", "nearest_pooled", "together_pooled", "gain_pooled"]
+            + [f"beat_num_{d}" for d in dates]
+            + [f"beat_info_{d}" for d in dates]
+            + [f"beat_{d}" for d in dates]
+            + [f"follow_{d}" for d in dates]
+            + [f"converge_{d}" for d in dates]
+        )
+        w.writerow(header)
+        for idx, (moves, stats, bnums, binfs) in enumerate(res):
+            row = (
+                [idx, bp.SEED + idx]
+                + list(moves)
+                + [f"{v:.8g}" for v in stats[0]]
+                + [f"{v:.10g}" for v in bnums]
+                + [f"{v:.10g}" for v in binfs]
+                + [f"{stats[i + 1, 0]:.8g}" for i in range(len(dates))]
+                + [f"{stats[i + 1, 1]:.8g}" for i in range(len(dates))]
+                + [f"{stats[i + 1, 2]:.8g}" for i in range(len(dates))]
+            )
+            w.writerow(row)
+    print(f"Exported {n_pm} pair-minutes to {pm_path} ({pm_path.stat().st_size} bytes)", flush=True)
+    print(f"Exported {len(res)} shifts to {sh_path} ({sh_path.stat().st_size} bytes)", flush=True)
 
 
 def test():
@@ -460,6 +540,7 @@ def main():
     mode.add_argument("--control", action="store_true")
     mode.add_argument("--posthoc", action="store_true")
     mode.add_argument("--limit", action="store_true")
+    mode.add_argument("--export-tables", type=Path, metavar="OUT_DIR")
     mode.add_argument("--test", action="store_true")
     ap.add_argument("--only", nargs="+", default=list(HELD_OUT), metavar="DATE")
     ap.add_argument("--moves", type=int, default=999)
@@ -481,6 +562,9 @@ def main():
         return
     if args.limit:
         run_limit(args.data, args.only, args.procs)
+        return
+    if args.export_tables is not None:
+        export_tables(args.data, args.only, args.export_tables, args.procs)
         return
     encounters = prepare(args.data, args.only, verify=not args.no_verify)
     if args.gate:

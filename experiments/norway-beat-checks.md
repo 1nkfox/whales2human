@@ -165,16 +165,51 @@ READING, converge: too small to forecast
 == Same moments processed alone: follow +0.0008 over 40191 rows
 ```
 
-## Empirical planted-push upper bound and sensitivities
+## Post hoc empirical planted-push upper bound and sensitivities
+
+*(Note added 2026-12-22 after review of PR #1624: `--limit` was added after the frozen plan commit `23cf1c201` and all empirical planted-push upper bounds below are **post hoc**. The prior-PR exclusion check was also rerun with `#85` and `#87` windows added, and verifiable derived CSV tables were exported under `experiments/norway-beat/`.)*
 
 ```text
-== Empirical planted-push upper bound (100 datasets/size): share <= real beat (+5.8261 ms^2)
+== Verifiable table check without audio: python3 -I experiments/norway_beat_check.py --from-tables
+== Table verification from experiments/norway-beat (2601 pair-minutes, 999 shifts)
+  beat, pooled: obs +5.8261; null +6.6616 (1.9948); excess -0.8356; z -0.42, p 0.6540; 95% limit 1.75 ms
+== Per-encounter beat breakdown and information share
+  2023-12-01:  498 pair-min (10501 chg), info 0.856028 (10.87%), obs +11.2286; null +11.1769 (6.7674); z +0.01, p 0.4400
+  2023-12-19:   13 pair-min (  243 chg), info 0.023865 ( 0.30%), obs +11.0433; null +14.1740 (34.5413); z -0.09, p 0.4490
+  2023-12-24:    6 pair-min (  109 chg), info 0.000955 ( 0.01%), obs -115.3830; null -3.9890 (41.8513); z -2.66, p 0.9900
+  2023-12-29:  344 pair-min ( 6901 chg), info 0.809159 (10.28%), obs +14.0551; null +10.7291 (9.0419); z +0.37, p 0.3670
+  2024-01-01:  108 pair-min ( 2224 chg), info 0.141655 ( 1.80%), obs +27.7917; null +5.9849 (11.9142); z +1.83, p 0.0240
+  2024-01-11: 1632 pair-min (41402 chg), info 6.041771 (76.74%), obs +3.4421; null +5.4294 (2.0763); z -0.96, p 0.8660
+== Leave-one-encounter-out beat (exact 999 shifts from shifts.csv)
+  without 2023-12-01: obs +5.1670; null +5.9939 (2.0463); excess -0.8269; z -0.40, p 0.6530; 95% limit 1.78 ms
+  without 2023-12-19: obs +5.8102; null +6.5761 (1.9924); excess -0.7659; z -0.38, p 0.6360; 95% limit 1.77 ms
+  without 2023-12-24: obs +5.8408; null +6.6769 (2.0011); excess -0.8361; z -0.42, p 0.6450; 95% limit 1.76 ms
+  without 2023-12-29: obs +4.8835; null +6.3446 (2.0090); excess -1.4611; z -0.73, p 0.7610; 95% limit 1.57 ms
+  without 2024-01-01: obs +5.4236; null +6.6740 (2.0297); excess -1.2504; z -0.62, p 0.7350; 95% limit 1.65 ms
+  without 2024-01-11: obs +13.6897; null +10.4959 (4.8954); excess +3.1938; z +0.65, p 0.2470; 95% limit 3.58 ms
+== Concentration from pair-minutes.csv
+  all +5.8261, top1 +0.7923, drop1 +5.0338, drop5 +3.4480, cap95 +6.0770, cap90 +5.6595
+
+== Without 2024-01-11 (5 encounters: 969 pair-min, 19978 changes, 1691 pace rows)
+  beat: obs=+13.6897, null=+10.4959 (4.8954), excess=+3.1938, z=+0.65, p=0.2470, 95%_limit=3.5761 ms (undetermined)
+  follow: obs=+0.0285, null=+0.0017 (0.0186), excess=+0.0268, z=+1.44, p=0.1450, 95%_limit=0.0633 (undetermined)
+  converge: obs=+0.0035, null=-0.0013 (0.0112), excess=+0.0047, z=+0.42, p=0.6790, 95%_limit=0.0266
+
+== Post hoc empirical planted-push upper bound, all 6 encounters (100 datasets/size): share <= real beat (+5.8261 ms^2)
   1.50 ms: 4.0% <= real (median +9.98, p5=+5.91)
   1.75 ms: 2.0% <= real (median +10.94, p5=+7.47)
   2.00 ms: 0.0% <= real (median +11.12, p5=+7.82)
   2.25 ms: 0.0% <= real (median +12.71, p5=+8.78)
   2.50 ms: 0.0% <= real (median +14.18, p5=+10.26)
   3.00 ms: 0.0% <= real (median +17.25, p5=+12.82)
+
+== Post hoc empirical planted-push upper bound, without 2024-01-11 (100 datasets/size): share <= real beat (+13.6897 ms^2)
+  2.50 ms: 19.0% <= real (median +18.74, p5=+9.81)
+  3.00 ms: 10.0% <= real (median +21.38, p5=+12.77)
+  3.50 ms: 4.0% <= real (median +24.20, p5=+14.80)
+  4.00 ms: 2.0% <= real (median +29.93, p5=+16.44)
+  4.50 ms: 0.0% <= real (median +32.81, p5=+21.99)
+  5.00 ms: 0.0% <= real (median +38.43, p5=+24.34)
 
 == Fixed-lag echo audit (3 ms wide, up to 15 s either way)
   median, 99th pct, max: real [0.068 0.329 1.000], moved [0.065 0.158 0.273]
@@ -215,8 +250,9 @@ READING, converge: too small to forecast
   follow: +0.0089; null +0.0023 (0.0116); z +0.57, p 0.5510
   converge: +0.0026; null +0.0042 (0.0066); z -0.24, p 0.8320
 
-== Sensitivity: excluding all minutes ever touched by prior PRs (#29/#68/#70; 2583 pair-min, 4724 pace rows, 56 copies)
-  beat: +5.8400; null +6.6309 (2.0033); z -0.39, p 0.6470
-  follow: +0.0132; null +0.0027 (0.0115); z +0.92, p 0.3260
-  converge: +0.0042; null +0.0040 (0.0066); z +0.03, p 0.9820
+== Sensitivity: excluding all minutes ever touched by prior PRs (#29/#68/#70/#85/#87; updated 2026-12-22)
+  pair-minutes=2518 (96.81% of 2601), changes=59641, pace-rows=4604, copies=56
+  beat: +5.3331; null +6.4654 (2.0201); excess -1.1323; z -0.56, p 0.6990; 95% limit 1.68 ms
+  follow: +0.0147; null +0.0018 (0.0118); excess +0.0128; z +1.09, p 0.2520; 95% limit 0.0360
+  converge: +0.0064; null +0.0046 (0.0067); excess +0.0017; z +0.26, p 0.7970; 95% limit 0.0149
 ```

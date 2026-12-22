@@ -2,15 +2,21 @@
 
 Usage:
   python3 -I experiments/norway_beat_check.py --selftest
+  python3 -I experiments/norway_beat_check.py --from-tables [TABLE_DIR]
   python3 -I experiments/norway_beat_check.py DATA_DIR [--only DATE ...] [--strict-ends] [--moves N] [--procs N]
 
 Re-implements every step of the frozen plan from scratch using only Python stdlib + NumPy (no imports from
 beat_pace.py or norway_beat.py): 3D tetrahedral Kalman tracking, repeat removal, regular-interval gating,
 first-harmonic beat scoring & expectation, 10 s pace OLS regressions & leave-one-encounter-out forecast gain,
 echo-copy rejection, and 2-10 minute shifted-time null calibration.
+
+With --from-tables (default experiments/norway-beat), independently verifies every pooled, per-encounter,
+information-share, concentration, and leave-one-encounter-out beat statistic directly from the published
+pair-minutes.csv and shifts.csv derived tables (zero raw audio or click tables required).
 """
 
 import argparse
+import csv
 import hashlib
 import math
 import multiprocessing
@@ -429,10 +435,86 @@ def selftest():
     print("norway_beat_check selftest passed")
 
 
+def verify_from_tables(table_dir):
+    """Independently recompute pooled, per-encounter, info-share, concentration, and LOEO stats from CSV tables."""
+    pm_path = table_dir / "pair-minutes.csv"
+    sh_path = table_dir / "shifts.csv"
+    with pm_path.open(newline="") as f:
+        pm_rows = list(csv.DictReader(f))
+    with sh_path.open(newline="") as f:
+        sh_rows = list(csv.DictReader(f))
+    dates = list(HELD_OUT)
+    by_enc = {d: [] for d in dates}
+    for r in pm_rows:
+        by_enc[r["encounter"]].append((
+            int(r["minute"]),
+            int(r["track_a"]),
+            int(r["track_b"]),
+            int(r["n_changes"]),
+            float(r["gap_samples"]),
+            float(r["score"]),
+            float(r["expected"]),
+            float(r["information"]),
+        ))
+    # 1. Per-encounter counts, beat information share, observed beat, and 999-shift null
+    tot_num = sum(2.0 * (x[5] - x[6]) for d in dates for x in by_enc[d])
+    tot_inf = sum(x[7] for d in dates for x in by_enc[d])
+    pooled_obs = tot_num / tot_inf
+    pooled_sh = np.array([float(r["beat_pooled"]) for r in sh_rows], dtype=np.float64)
+    p_mean, p_sd = float(pooled_sh.mean()), float(pooled_sh.std())
+    p_off = pooled_obs - p_mean
+    p_z = p_off / p_sd
+    p_val = (1 + int((pooled_sh >= pooled_obs).sum())) / (1 + len(pooled_sh))
+    p_lim = math.sqrt(max(p_off + 1.96 * p_sd, 0.0))
+
+    print(f"== Table verification from {table_dir} ({len(pm_rows)} pair-minutes, {len(sh_rows)} shifts)")
+    print(f"  beat, pooled: obs {pooled_obs:+.4f}; null {p_mean:+.4f} ({p_sd:.4f}); excess {p_off:+.4f}; z {p_z:+.2f}, p {p_val:.4f}; 95% limit {p_lim:.2f} ms")
+    print("== Per-encounter beat breakdown and information share")
+    for d in dates:
+        lst = by_enc[d]
+        num = sum(2.0 * (x[5] - x[6]) for x in lst)
+        inf = sum(x[7] for x in lst)
+        chg = sum(x[3] for x in lst)
+        obs = num / inf
+        sh = np.array([float(r[f"beat_{d}"]) for r in sh_rows], dtype=np.float64)
+        mu, sd = float(sh.mean()), float(sh.std())
+        pv = (1 + int((sh >= obs).sum())) / (1 + len(sh))
+        print(f"  {d}: {len(lst):4d} pair-min ({chg:5d} chg), info {inf:.6f} ({100.0 * inf / tot_inf:5.2f}%), obs {obs:+.4f}; null {mu:+.4f} ({sd:.4f}); z {(obs - mu) / sd:+.2f}, p {pv:.4f}")
+
+    # 2. Leave-one-encounter-out beat exact recomputation from per-encounter shift numerators and denominators
+    print("== Leave-one-encounter-out beat (exact 999 shifts from shifts.csv)")
+    sh_nums = {d: np.array([float(r[f"beat_num_{d}"]) for r in sh_rows], dtype=np.float64) for d in dates}
+    sh_infs = {d: np.array([float(r[f"beat_info_{d}"]) for r in sh_rows], dtype=np.float64) for d in dates}
+    for drop_d in dates:
+        keep = [d for d in dates if d != drop_d]
+        k_num = sum(2.0 * (x[5] - x[6]) for d in keep for x in by_enc[d])
+        k_inf = sum(x[7] for d in keep for x in by_enc[d])
+        k_obs = k_num / k_inf
+        k_sh = sum(sh_nums[d] for d in keep) / sum(sh_infs[d] for d in keep)
+        mu, sd = float(k_sh.mean()), float(k_sh.std())
+        off = k_obs - mu
+        pv = (1 + int((k_sh >= k_obs).sum())) / (1 + len(k_sh))
+        lim = math.sqrt(max(off + 1.96 * sd, 0.0))
+        print(f"  without {drop_d}: obs {k_obs:+.4f}; null {mu:+.4f} ({sd:.4f}); excess {off:+.4f}; z {off / sd:+.2f}, p {pv:.4f}; 95% limit {lim:.2f} ms")
+
+    # 3. Concentration checks from pair-minutes.csv
+    contrib = sorted((2.0 * (x[5] - x[6]) / tot_inf for d in dates for x in by_enc[d]), reverse=True)
+    infs = np.array([x[7] for d in dates for x in by_enc[d]], dtype=np.float64)
+    diffs = np.array([2.0 * (x[5] - x[6]) for d in dates for x in by_enc[d]], dtype=np.float64)
+    p95, p90 = np.percentile(infs, (95, 90))
+    w95, w90 = np.minimum(1.0, p95 / infs), np.minimum(1.0, p90 / infs)
+    print("== Concentration from pair-minutes.csv")
+    print(
+        f"  all {sum(contrib):+.4f}, top1 {contrib[0]:+.4f}, drop1 {sum(contrib[1:]):+.4f}, drop5 {sum(contrib[5:]):+.4f}, "
+        f"cap95 {float((diffs * w95).sum() / (infs * w95).sum()):+.4f}, cap90 {float((diffs * w90).sum() / (infs * w90).sum()):+.4f}"
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path, nargs="?")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--from-tables", type=Path, nargs="?", const=Path("experiments/norway-beat"), metavar="TABLE_DIR")
     ap.add_argument("--only", nargs="+", default=list(HELD_OUT))
     ap.add_argument("--strict-ends", action="store_true")
     ap.add_argument("--moves", type=int, default=DEFAULT_MOVES)
@@ -441,8 +523,11 @@ def main():
     if args.selftest:
         selftest()
         return
+    if args.from_tables is not None:
+        verify_from_tables(args.from_tables)
+        return
     if args.data is None:
-        ap.error("DATA_DIR required unless --selftest is given")
+        ap.error("DATA_DIR required unless --selftest or --from-tables is given")
     enc_list = []
     skips = []
     for d in args.only:

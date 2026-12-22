@@ -34486,9 +34486,18 @@ No mixes or audio required.
 
 ## Norway click beat
 
-[Plan, frozen before scoring](norway-beat-plan.md) · [click extractor](norway_beat_clicks.py) · [primary scorer](norway_beat.py) · [independent zero-shared-code verifier](norway_beat_check.py) · [click-table SHA-256 manifest](norway-beat.sha256) · [recorded outputs](norway-beat-checks.md) · [result](../theories/failed/norway-click-beat.md).
+[Plan, frozen before scoring](norway-beat-plan.md) · [verifiable derived tables](norway-beat/README.md) · [click extractor](norway_beat_clicks.py) · [primary scorer](norway_beat.py) · [independent zero-shared-code verifier](norway_beat_check.py) · [click-table SHA-256 manifest](norway-beat.sha256) · [recorded outputs](norway-beat-checks.md) · [result](../theories/failed/norway-click-beat.md).
 
-Independent replication of [Side by side](#side-by-side) (`#1171`) on six Arctic foraging encounters from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (`Rec-B`, 4-channel 100 kHz 3D tetrahedral drifting buoys, 2023–2024, CC BY 4.0; `2023-12-15` used for development only). With `D` an absolute path outside the repository:
+**Verify from repository tables alone (no audio or external files required).** Derived per-pair-minute scores and all 999 shifted draws live in [`experiments/norway-beat/`](norway-beat/README.md) under S09's CC BY 4.0 licence (crediting Rychen et al., WhaleSonic, ETH Zurich, DOI `10.3929/ethz-b-000722140`):
+
+```sh
+python3 -I experiments/norway_beat_check.py --selftest
+python3 -I experiments/norway_beat_check.py --from-tables
+```
+
+This verifies pooled beat (`+5.8261` vs `+6.6616 ± 1.9948`, excess `−0.8356`, `p = 0.6540`, 95% formula limit `1.75 ms`), per-encounter beat information shares (`2024-01-11`: `76.74%`), concentration, and exact 999-shift leave-one-encounter-out bounds (including without `2024-01-11`: excess `+3.1938 ± 4.8954`, `p = 0.2470`, 95% formula limit `3.58 ms`, `undetermined`).
+
+**Full replay from S09 WhaleSonic audio.** Independent replication of [Side by side](#side-by-side) (`#1171`) on six Arctic foraging encounters from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (`Rec-B`, 4-channel 100 kHz 3D tetrahedral drifting buoys, 2023–2024, CC BY 4.0; `2023-12-15` used for development only). With `D` an absolute path outside the repository:
 
 ```sh
 python3 -m venv "$D/env"
@@ -34510,9 +34519,9 @@ python3 -m venv "$D/env"
 **Expected output (6 held-out encounters: 2023-12-01, 2023-12-19, 2023-12-24, 2023-12-29, 2024-01-01, 2024-01-11):**
 - **Gate.** 461,185 coherent clicks, 5,153 tracks, 2,564 whale-minutes (up to 10 whales at once).
 - **Power (`--power 100`).** Beat 59% at 2.0 ms, 89% at 2.5 ms, 99% at 3.0 ms, 100% at 4.0 ms; follow 67% / 98% at 0.04 / 0.06; converge 77% / 99% at 0.02 / 0.03.
-- **Scored run.** 2,601 pair-minutes (61,380 changes), 4,774 pace rows, 62 echo copies dropped. Beat `+5.8261` vs `+6.6616 (1.9948)`, z `−0.42`, p `0.6540` (95% bound `1.75 ms`). Follow `+0.0124` vs `+0.0027 (0.0114)`, z `+0.85`, p `0.3700` (bound `0.0322`). Converge `+0.0035` vs `+0.0047 (0.0065)`, z `−0.17`, p `0.8620` (bound `0.0138`). All three read `too small to forecast`.
+- **Scored run.** 2,601 pair-minutes (61,380 changes), 4,774 pace rows, 62 echo copies dropped. Beat `+5.8261` vs `+6.6616 (1.9948)`, z `−0.42`, p `0.6540` (95% bound `1.75 ms`). Follow `+0.0124` vs `+0.0027 (0.0114)`, z `+0.85`, p `0.3700` (bound `0.0322`). Converge `+0.0035` vs `+0.0047 (0.0065)`, z `−0.17`, p `0.8620` (bound `0.0138`). All three read `too small to forecast`, with `2024-01-11` supplying 76.74% of beat information (without `2024-01-11`: beat excess `+3.1938 ± 4.8954`, p `0.2470`, 95% bound `3.58 ms`, `undetermined`).
 - **Independent verifier.** Matches every primary count, estimate, null mean/SD, z-score, p-value, and 95% bound to 4 decimal places; with `--strict-ends` (1,516 pair-minutes), beat p `0.6090`, follow p `0.6490`, converge p `0.0470`.
-- **Control & limit.** Added-recording control (`<= 10%` foreign clicks, 6,059 pair-minutes): beat z `+0.45`, p `0.3180`; follow z `−1.20`, p `0.2180`; converge z `−0.18`, p `0.8720`. Empirical planted-push upper bound: 4.0% `<=` real at 1.50 ms, 2.0% at 1.75 ms, 0.0% at `>= 2.00 ms`. No manual steps.
+- **Control, post hoc limit & updated prior-PR exclusion (note 2026-12-22).** Added-recording control (`<= 10%` foreign clicks, 6,059 pair-minutes): beat z `+0.45`, p `0.3180`; follow z `−1.20`, p `0.2180`; converge z `−0.18`, p `0.8720`. **Post hoc** empirical planted-push upper bound (`--limit`, added after plan commit `23cf1c201`): 4.0% `<=` real at 1.50 ms, 2.0% at 1.75 ms, 0.0% at `>= 2.00 ms` across all six dates (without `2024-01-11`: 19.0% at 2.50 ms, 10.0% at 3.00 ms, 4.0% at 3.50 ms). Excluding all prior-PR windows including `#85` and `#87` (`#29/#68/#70/#85/#87`, 93.4% untouched across buoy PRs / 92.3% including `#70` 29 Dec bottom audio; 2,518 / 2,601 pair-min retained): beat `−1.1323 ± 2.0201`, p `0.6990`, 95% bound `1.68 ms`. No manual steps.
 
 ## Fourth click outside the launch comparison
 
