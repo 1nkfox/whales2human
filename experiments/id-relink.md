@@ -56,8 +56,9 @@ lag difference from the hidden early match was 1 ms, maximum 8 ms.
 The first observation of each pair gave 14/18 versus 2/18 reversed.
 On the six clock-screen file pairs considered separately, only two
 contributed. Six of eight links were recovered, three of four first
-occurrences, no wrong or masked issues. Independent enumeration
-confirmed the primary comparisons. Overlapping recordings and
+occurrences, no wrong or masked issues. A [separate enumeration](id_relink_recount.py)
+from the same cached marks reproduced the [primary counts](id-relink-recount.txt).
+It does not check the upstream extraction. Overlapping recordings and
 repeated tracks cannot be counted as independent animals.
 
 ## Post-score challenges
@@ -103,4 +104,15 @@ python3 -IB experiments/id_relink.py "$src" "$data" ../inputs/relink.csv
 cmp ../inputs/relink.csv experiments/id-relink.csv
 python3 -IB experiments/id_relink_controls.py "$src" "$data"
 python3 -IB experiments/id_relink_confirm.py "$src" "$data"
+```
+
+The separate recount needs the #1600 manifest and track caches only.
+It enumerates early lags directly, accumulates later votes by grid
+index, and rebuilds all candidate lists without importing either
+study's scorer. The first occurrence is per file and track pair.
+An empty natural disappearance group has no rows.
+
+```sh
+python3 -IB experiments/id_relink_recount.py "$src/id-twoarrays.csv" "$data" > ../inputs/relink-check.txt
+cmp ../inputs/relink-check.txt experiments/id-relink-recount.txt
 ```
