@@ -13,4 +13,4 @@ python3 -I experiments/tempo-decades/score.py "$D/S28V.xlsx" "$D/S782M.csv" "$D/
 python3 -I experiments/tempo-decades/check.py "$D/S28V.xlsx" "$D/S782M.csv" "$D/S02.csv"
 ```
 
-Expect −4.4% per decade with p 0.0563 for Caribbean `1+1+3`, −4.4% with p 0.0366 for the Pacific, and D1 at p 0.1266. Pacific calls without a clan (`#N/A`, 682 rows) are left out of both programs. Each takes under a minute.
+Expect −4.3% per decade with p 0.0620 for Caribbean `1+1+3`, −4.4% with p 0.0366 for the Pacific, and D1 at p 0.1428. Pacific calls without a clan (`#N/A`, 682 rows) are left out of both programs. Each takes under a minute.
