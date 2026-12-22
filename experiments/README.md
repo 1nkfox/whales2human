@@ -38570,3 +38570,65 @@ log median gap and five predictions. The two-donor line reports near
 and far only. Surrogate 0 and 1 use the primary and stricter screens.
 The three final summary values for exclusions are minimum, median
 and maximum across 99 draws (strict 54, 67, 77).
+
+## T-799 Marked gaps
+
+[Plan](marked-break-plan.md) · [Report](../theories/failed/marked-break.md)
+
+Save clall.txt unchanged outside the repository from the first
+clall.txt reference in the linked [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Use Python 3.14 in a fresh environment. No notebook or manual labels.
+
+```sh
+python -m pip install numpy==2.5.5
+python -I experiments/marked_break.py "$D/clall.txt" --details
+```
+
+D is the external input directory. SHA-256 checked on read. Expect
+209 of 3,092 long intervals and Brier scores .060700, .060786,
+.060876 (history, recent, stale). The six-mark check gives 188 of
+2,991. The post hoc clock refit gives 142/2,288 and losses
+.059516, .059642 and .059701. Direction lines give count and events. Case lines list day,
+A/B order, block start on the alphabetical first tag clock in seconds,
+last history row IDs on A and B, target count and maximum gap, recent
+and stale changes in seconds, raw history estimate and three clipped
+predictions. Omit --details to suppress these lines.
+
+## T-825 Hidden returns
+
+[Plan](hidden-return-plan.md) · [Report](../theories/failed/hidden-return.md)
+
+Use the six unchanged [S08](../SOURCES.md#s08-hawaiian-array) files
+and D from [Hawaii pace](#hawaii-pace). Tested with Python 3.14,
+NumPy 2.4.6 and SoundFile 0.14.0 (libsndfile 1.2.2).
+
+```sh
+python -m pip install numpy==2.4.6 soundfile==0.14.0
+python -I experiments/hidden_return.py "$D" --rows
+```
+
+The script checks SHA-256. No manual labels. Expect 197 October
+cases and none in July. Scores give N, hits for B, toward A, early
+and late decoys, known returns, exclusive hits for B and toward A,
+and overlapping forecast windows. Test rows give file, B anchor,
+A lead, three B lags and five predicted or observed intervals in
+10 microsecond ticks, then first qualifying phone 1 sample indices
+at 500 kHz (−1 if absent). Omit --rows for summaries.
+
+## T-1163 Calf roll
+
+Use the [receiver download commands](#receiver-and-continuous-depth-check)
+for only calves.pdf and sw16_115aprh10.mat in an external directory D.
+Both scripts verify SHA-256. Tested with Python 3.14, numpy 2.5.5,
+scipy 1.18.1 and pymupdf 2.3. No manual scoring.
+
+```sh
+python3 -I experiments/calf_bank.py "$D"
+python3 -I experiments/calf_bank_check.py "$D"
+```
+
+Expect [six marked clusters, five matched](../theories/failed/calf-bank.md)
+and 42.31165° → 43.97832° equal-dive error. The checker uses the
+published 10 s alignment, confirms the source locators and gives a
+right slope of 1/3. Keep the original inputs outside the repository.
+
