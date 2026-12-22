@@ -163,7 +163,9 @@ def forecast(rows, t):
 
 def prefix(rows, t):
     return [
-        Row(r.line, r.b, 0, tuple(v for v in r.marks if v <= t)) for r in rows if t - 30 * S <= r.t <= t
+        Row(r.line, r.b, 0, tuple(v for v in r.marks if v <= t))
+        for r in rows
+        if t - 30 * S <= r.t <= t
     ]
 
 
@@ -265,7 +267,8 @@ def weights(cases):
     dates = Counter(c.block[0] for c in cases)
     groups = Counter(GROUP.get(d, d) for d in dates)
     return [
-        1 / (dates[c.block[0]] * groups[GROUP.get(c.block[0], c.block[0])] * len(groups)) for c in cases
+        1 / (dates[c.block[0]] * groups[GROUP.get(c.block[0], c.block[0])] * len(groups))
+        for c in cases
     ]
 
 
@@ -396,7 +399,15 @@ def shift_audit(label, cases, backward=False):
     gains = []
     for day, rows in sorted(by_day.items()):
         real, shifted = map(fmean, zip(*rows))
-        print("audit", label, day, len(rows), f"{real:.8f}", f"{shifted:.8f}", f"{shifted - real:+.8f}")
+        print(
+            "audit",
+            label,
+            day,
+            len(rows),
+            f"{real:.8f}",
+            f"{shifted:.8f}",
+            f"{shifted - real:+.8f}",
+        )
         gains.append(shifted - real)
     if len(gains) > 1:
         drops = [fmean(gains[:i] + gains[i + 1 :]) for i in range(len(gains))]
@@ -413,7 +424,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("may", type=Path)
-    parser.add_argument("--cases", action="store_true", help="print every issued forecast and exclusion")
+    parser.add_argument(
+        "--cases", action="store_true", help="print every issued forecast and exclusion"
+    )
     args = parser.parse_args()
     records = inputs(args.csv, args.may)
     flagged = disputed(records)
