@@ -29344,3 +29344,27 @@ the first 14 files present the planned numbers are the same, and the "all
 tags" and tag-choice lines repeat the main one. Details list each scored
 bout with tag, end time, codas, outcome, label, share and the wearer's
 state. About 6 s. No manual steps.
+
+## Ship noise and two callers
+
+[Plan](ship-noise-plan.md) · [analysis](ship_noise.py) · [result](../theories/current/ship-noise.md).
+Exploratory. Set D outside this checkout. Standard library only, Python 3.11
+or newer. The script checks the hashes of [S19A](../SOURCES.md#s19a-retagged-deployment)
+and the [S82R](../SOURCES.md#s82r-recording-identifiers) noise table.
+
+```sh
+mkdir -p "$D/retagged" "$D/S82R"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/codasp_w_urn.csv -o "$D/S82R/codasp_w_urn.csv"
+python3 -I experiments/ship_noise.py "$D/retagged/codas.csv" "$D/S82R/codasp_w_urn.csv" --details
+```
+
+Expect 3,933 rows, 1,369 joined, 1,338 labelled. Quiet 49 bouts and 1,174
+pairs with 336 overlaps vs 242.3 expected and 176 turns vs 338.3. Noise 26
+bouts and 379 pairs with 86 vs 66.7 and 64 vs 91.4. `D_overlap` −0.0289
+with tail 0.1815 (0.1625 under the plan's non-zero rule), `D_turn` +0.0660
+with tail 0.1463 (0.1202), verdict inconclusive. A rerun prints the same
+numbers.
+Details list each scored bout with tag, REC, start, label and counts. The
+five sensitivity blocks follow. No manual steps.
+

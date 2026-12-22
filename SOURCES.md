@@ -1003,6 +1003,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @hey-dmitri · [PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9) | [T02 tempo and review correction](theories/failed/tempo-forecast.md#review-correction-cross-tag-focal-claims) | Reused pinned [S01](#s01-dominica-dialogues) dialogue CSV, seven development dates only; roles, local onset times, ICIs, coarse shape flags and held-date cue-span forecasts. Reviewed all 3,030 development annotations for competing focal claims across tags before retaining the fixed seven tags; excluded one disputed opportunity. Compare merged [#6](https://github.com/DenisSergeevitch/whales2human/pull/6) selection on the same S01 release and published S06 release-time gates; 31 shared pairs, no original S06 samples used for this overlap audit. No new data or external material redistributed. |
 | 2026-12-21 | @hey-dmitri · [PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9) | [T02 tag-view sensitivity](theories/failed/tempo-forecast.md#does-the-choice-of-tag-change-the-verdict) | Reuse the same pinned [S01](#s01-dominica-dialogues) dialogue CSV and seven development dates, all thirteen tag views; local roles, REC, start times and ICIs to reconstruct 62 eligible annotated events, screen competing focal claims and evaluate 48 one-tag-per-date selections. No new data or external material redistributed. |
 | 2026-12-21 | @gulldan · [#474](https://github.com/DenisSergeevitch/whales2human/pull/474) | [T-474 · Chorus before a dive](theories/current/chorus-dive.md) | Reuse [S19A](#s19a-retagged-deployment) `Tag`, `Date`, `TsTo`, `Duration` and `guy_coda_type` on 14 tags, one per date. Reuse [S06](#s06-depth-and-posture) v2 pressure `p` and `fs` for the same 14 tags, four of them new to the ledger (097a, 100b, 115b, 134a, hashes in the S06 entry). After review, read `p` and `fs` of nine more tags for one post hoc line on the choice of tags, one of them new to the ledger (100a). Test a claim from the [WhaleLM preprint (S-WLM)](#s-wlm-whalelm-preprint), from which no data were taken. We formed bouts, marked dive onsets and compared dive shares. No source files redistributed. |
+| 2026-12-21 | @gulldan · [#477](https://github.com/DenisSergeevitch/whales2human/pull/477) | [T-477 · Ship noise and two callers](theories/current/ship-noise.md) | Reuse [S19A](#s19a-retagged-deployment) Tag, REC, TsTo, Duration, Whale, Focal and codaNUM2018 on 13 tags, one per date. Use the `URN` noise label in [S82R](#s82r-recording-identifiers) `codasp_w_urn.csv`, joined on codanum with a duration check. The open [#345](https://github.com/DenisSergeevitch/whales2human/pull/345) audits the same labels against depth. We formed bouts, counted overlaps and turns and compared them with interval-permuted surrogates. No source files redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1735,7 +1736,8 @@ SHA-256 `eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29`.
 Use the recording identifiers in `allcodas` for historical
 [S01](#s01-dominica-dialogues) codas and check the keys, units,
 dates, individual codes, click counts and first gaps. The independent
-calculation uses the workbook intervals. No noise estimates used.
+calculation uses the workbook intervals and no noise estimates. Later uses
+of the `URN` label are listed below.
 No separate license found in this repository at the linked revision.
 Use original links only. Neither dataset is redistributed.
 
@@ -1775,6 +1777,16 @@ The cells are absent for all 222 cue rows. We report coverage and keep
 each tag's earlier labels separate. We did not estimate sound levels.
 
 For [T02 / #1046](theories/failed/noise-wearer-join.md), use the same pinned `allcodas` workbook and binary `URN` annotation of the most recent completed focal mark, never a noise estimate of the nonfocal call or receiver exposure. Same credit and terms apply. Exclude overlapping spent S01 dates.
+
+
+[Ship noise and two callers](theories/current/ship-noise.md) also uses
+[codasp_w_urn.csv](https://github.com/Project-CETI/Database-for-ship-noise/blob/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/codasp_w_urn.csv)
+from the same revision, SHA-256 `7da160c79c1ce76984fddc12e499163bdbf60920612a7372ff4cb4943219f55a`.
+We read `codanum`, `Duration` and the authors' `URN` label (1 ship noise, 0
+quiet; −1 is treated as unlabelled) and join them to [S19A](#s19a-retagged-deployment).
+The labels and their method are Diamant and colleagues'. The bout rule, the
+surrogates and the comparison between labels are ours. The file is not
+redistributed.
 
 ## S131S Coda matching study
 
