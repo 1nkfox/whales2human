@@ -883,6 +883,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#948](https://github.com/DenisSergeevitch/whales2human/pull/948) | [T-948](theories/failed/repeat-grid.md) | Use dates, counts and gaps one through seven from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas) and [Vachon et al. S28V FULL](#s28v-caribbean-repertoires). Exclude training dates from FULL. Compare exact matches before and after rounding. After review, reread workbook intervals as shortest round-trip decimals. No original rows distributed. |
 | 2026-12-21 | @lemonleks · [#959](https://github.com/DenisSergeevitch/whales2human/pull/959) | [T-959 Matched replies and the tag wearer](theories/failed/matched-wearer.md) | Reuse the [S19A](#s19a-retagged-deployment) (`nClicks` and ICI1–ICI40 for T-131's match rule; IPI1–IPI40 for the caller check; Tag, TsTo, Focal and codaNUM2018 as read by T-465's code), [S01](#s01-dominica-dialogues) `Date` and [S04](#s04-may-recordings) worksheet inputs of [#929](https://github.com/DenisSergeevitch/whales2human/pull/929), checked against `experiments/matched-wearer.sha256`, through T-929's `catch_up.py` at `d1959e3a`, which imports T-465's and T-738's code from [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) and [#738](https://github.com/DenisSergeevitch/whales2human/pull/738). Cites [S131S](#s131s-coda-matching-study) only through T-131's expected direction. No new data or external material. |
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#960](https://github.com/DenisSergeevitch/whales2human/pull/960) | [T-960 · One pulse on a straight array](theories/failed/array-chord.md) | Reuse [S06](#s06-depth-and-posture) deployment 1 file 005 through @vezmenov’s [four-channel lags and weak rival](https://github.com/vezmenov/whales2human/blob/d98146a85748935a1ae4b1a89468e487c909480c/theories/failed/vertical-order.md#try-one-file) in #361. Jacobs et al. (v2). Test the reported timings using straight-array geometry. Same sound in both readings. No WAVs redistributed. |
+| 2026-12-21 | @weals-theater · [#985](https://github.com/DenisSergeevitch/whales2human/pull/985) | [T-985](theories/failed/coda-ensemble.md) | Use dates, first six gaps, counts where given and Pacific location filter in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Vachon et al. S28V](#s28v-caribbean-repertoires). Score predictive distributions from matched calls. No rows included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4844,6 +4845,12 @@ probabilities. No raw rows or coordinates are distributed.
 [T-873](theories/current/shared-order.md) uses earlier Hellenic fives and later sixes to isolate the order of the three intervals common to both windows. No coordinates or data rows shared.
 
 [T-983](theories/current/remote-endings.md) tests timing using
+the first six intervals and dates. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
+
+[T-985](theories/failed/coda-ensemble.md) tests forecasts using
 the first six intervals and dates. Reuses the source ID in
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).

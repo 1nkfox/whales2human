@@ -514,5 +514,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-977 · Running pace](online-pace.md) | Repeating the wearer's last score beat all 17 fitted forecasts on the earlier dates. Removing one date reversed both primary gains over history in May. | Recheck late gaps against audio on fresh independently attributed turns. |
 | [T-982 · Picking the marked train](peak-choice.md) | Median energy picked 437/439 marked trains. None of 17 rules improved on both dates. | Separate pulse choice from arrival identification with independent recorders. |
 | [T-984 · Older wearer call](older-call.md) | On 70 earlier turns adding resemblance to an older duration raises error .057317 to .065358. All 16 transfers fail on each May date. | Compare with equidistance and exact return on new dates. |
+| [T-985 · Ending distributions](coda-ensemble.md) | Predicting duration from ordered openings beat all four controls in a Pacific to Mediterranean test, but lost to all endings with Dominica training. All 17 broad forecasts failed. | Freeze the Pacific-only duration forecast before new dates arrive and test it against the same controls. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

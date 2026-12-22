@@ -1453,6 +1453,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#947](https://github.com/DenisSergeevitch/whales2human/pull/947). No discovery changed. [Third-gap thresholds](theories/current/threshold-transfer.md) were inconclusive on the 58 additional median returns. The combined fit lost on both May dates. Strict maxima remain sparse.*
 *Reviewed 2026-12-21 in [#948](https://github.com/DenisSergeevitch/whales2human/pull/948). No discovery changed. [Exact matches](theories/failed/repeat-grid.md) were sensitive to rounding and did not yield a reliable improvement across archives. No listener outcome.*
 *Reviewed 2026-12-21 in [#960](https://github.com/DenisSergeevitch/whales2human/pull/960). No discovery changed. [T-960 · One pulse on a straight array](theories/failed/array-chord.md) tightens the conditional exclusion of one proposed match from #361. No waveform reclassification or caller attribution.*
+*Reviewed 2026-12-21 in [#985](https://github.com/DenisSergeevitch/whales2human/pull/985). No discovery changed. [Ending distributions](theories/failed/coda-ensemble.md) fails a new broad forecast of three further gaps conditional on their presence.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
