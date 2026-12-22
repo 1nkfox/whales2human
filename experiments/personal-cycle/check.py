@@ -138,3 +138,42 @@ for task,values in scores.items():
         ids[w].append(np.mean(v,0))
     loss = np.mean([np.mean(a,0) for a in ids.values()],0)
     print(task,sum(map(len,values.values())),loss)
+
+# Recompute the conditional diagnostic from CSV clocks and unscaled normal equations.
+def features(r):
+    i,w,d,x,z,y = r
+    age = ts[i]-max(s for s,j,k in marks[block[i]] if k==2 and s<ts[i])
+    return [1,x,float(valid[i][1]-ts[i]),float(ctx[i-2]['depth_m']),
+            abs(float(ctx[i-2]['vertical_ms'])),float(age),z]
+
+
+for forward in (False,True):
+    results = defaultdict(list)
+    signs = []
+    for dt in sorted({v[2] for v in cues}):
+        fit = [v for v in cues if abs((v[2]-dt).days)>1 and (not forward or v[2]<dt)]
+        current = [v for v in cues if v[2]==dt and sum(r[1]==v[1] for r in fit)>=3]
+        if not current:
+            continue
+        counts = Counter(v[2] for v in fit)
+        wt = np.array([1/counts[v[2]] for v in fit])
+        y = np.array([v[-1] for v in fit])
+        errors,slopes = [],[]
+        for cols in [list(range(6)),list(range(7)),[0,1],[0,1,6]]:
+            X = np.array(list(map(features,fit)))[:,cols]
+            U = np.array(list(map(features,current)))[:,cols]
+            H = X.T*wt
+            beta = np.linalg.solve(H@X,H@y)
+            if cols[-1]==6:
+                slopes.append(beta[-1])
+            errors.append((U@beta-np.array([v[-1] for v in current]))**2)
+        print('slopes',forward,dt,*slopes)
+        signs.append(slopes)
+        for v,e in zip(current,zip(*errors)):
+            results[v[1],dt].append(e)
+    byid = defaultdict(list)
+    for (w,dt),errs in results.items():
+        byid[w].append(np.mean(errs,0))
+    av = np.array([np.mean(v,0) for v in byid.values()])
+    print('audit',forward,sum(map(len,results.values())),len(signs),av.mean(0),
+          'positive',(np.array(signs)>0).sum(0),'ID wins',(av[:,::2]>av[:,1::2]).sum(0))

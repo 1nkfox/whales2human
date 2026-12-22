@@ -126,3 +126,12 @@ and repeat paired addition of z to just intercept and x on the same rows.
 Also run both comparisons forward only (same 155 as pull-past), skipping
 folds with no eligible target. This probes sensitivity to nuisance terms
 and calendar direction after seeing gains on 9/10 dates.
+
+2026-12-22 stopping check. Both adjusted and minimal slopes are positive.
+A shared local calling rate could generate this. Require a second preceding
+valid wearer period on top of the pull screen (three training windows
+per same ID after restriction). Add its log to the six baseline columns.
+Compare adding z vs adding the preceding eligible z in the same tag and
+restored REC, wrapping within block, removing singleton blocks before
+fitting. Both date splits, weighted least squares as above. Report all
+sizes. This is the last diagnostic on these recordings, regardless of sign.
