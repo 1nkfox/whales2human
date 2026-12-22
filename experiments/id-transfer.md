@@ -9,6 +9,12 @@ gained one hit and lost one against #1480. Given the annotated times,
 the original S04 classifier recovered 105. The search left too few
 intact windows to establish a ranking advantage.
 
+A [post hoc suppression check](id-transfer-suppression.md) changed
+the search itself. Keeping earlier peaks within 10 ms gave 56/235
+on March S07 and 135/428 on Remote. The directional comparison tied
+on Remote when one group was omitted. We chose the interval after
+examining both datasets. A separate recount confirmed the results.
+
 ## One day with overlapping views
 
 Reuse DSWP audio from Paradise et al. [S07](../SOURCES.md#s07-wham-clips)
