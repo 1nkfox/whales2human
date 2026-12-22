@@ -1155,3 +1155,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#961](https://github.com/DenisSergeevitch/whales2human/pull/961). No discovery changed. [Local contrasts](theories/current/local-contrasts.md) show a shortfall in dates with both cue and outcome variation. All seven questions remain open.*
 
+*Reviewed 2026-12-21 in [#964](https://github.com/DenisSergeevitch/whales2human/pull/964). No discovery changed. [T-964](theories/current/opening-effort.md) reuses six scored dates and compares hypothetical future designs. No new response was tested.*
+
