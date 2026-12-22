@@ -177,7 +177,7 @@ def report(d, clock_min):
     log("minutes / lag range", len(d), d.lag.min(), d.lag.max())
     log(g.X.agg(["size", "sum"]), "misses", g.miss.sum(), means, "equal pairs", avg, sep="\n")
     log("by B", d.groupby("B").gain.agg(["size", "mean"]), sep="\n")
-    log("by X", d.groupby("X")[["pre", "prior", "change", "Y", "miss", "saving"]].mean(),
+    log("by X", d.groupby("X")[["pre", "prior", "change", "Y", "miss", "saving"]].mean().to_string(),
         d.groupby("X").miss.sum(), sep="\n")
     log("help / tie / harm", *(int((np.sign(d.gain) == s).sum()) for s in (1, 0, -1)))
     log("examples", d.loc[[d.gain.idxmin(), d.gain.idxmax()]].T, sep="\n")
@@ -194,6 +194,11 @@ def report(d, clock_min):
     log("prior <=1", len(stable), restricted, restricted.mean(skipna=False))
     tail = rotations(d, avg.gain)
     ceiling(d)
+    # Post-score diagnostic. A common calibration error could hide a difference
+    # in 241, the pair with the strongest evidence for sustained proximity.
+    for group, pair in g:
+        log("within-pair hindsight check", group)
+        ceiling(pair)
     if avg.gain < .002 or avg.F >= min(avg.H, avg.always) or (gains > 0).sum() < 3:
         log("Retire the forecast")
     elif (min(clock_min, gains["241"], omit.min()) > 0
