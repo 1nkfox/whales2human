@@ -100,18 +100,94 @@ def score(methods, source, target):
               "abstain", sorted(source.keys()-calls.keys()))
 
 
+def blind_offsets(prefix, candidates, mask):
+    """Refit every vote without the query, optionally barring peak reuse."""
+    offsets = {}
+    for i, times in prefix.items():
+        barred = np.sort((times + candidates[i][0][:, None]).ravel())
+        donors = {}
+        for j, (delay, level) in candidates.items():
+            if i == j:
+                continue
+            if mask:
+                centers = prefix[j] + delay[:, None]
+                left = barred.searchsorted(centers - 2*MS)
+                right = barred.searchsorted(centers + 2*MS, side="right")
+                keep = (left == right).all(axis=1)
+                delay, level = delay[keep], level[keep]
+            donors[j] = delay, level
+        values = [d for _, d in select(donors)["joint"].values()]
+        if len(values) >= 2:
+            offsets[i] = np.median(values)
+    return offsets
+
+
+def review(source, target, frames, joint, blind, masked):
+    differences = {(i, j): y-x for i, x in source.items()
+                   for j, y in target.items() if len(x) == len(y)}
+    edges = [(i, j) for (i, j), d in differences.items()
+             if np.max(abs(np.diff(d))) <= 2*MS]
+    links = {i: j for i, j in edges if sum(k == i or l == j for k, l in edges) == 1}
+    print("worksheet links", links)
+    # A translated series can fit B iff its admissible delay intervals intersect.
+    possible = sorted({i for (i, j), d in differences.items() if np.ptp(d) <= 4*MS})
+    print("possible at any offset", possible)
+    calibrated = {i: np.median([differences[k, j][0] for k, j in links.items()
+                                if k != i]) for i in source}
+    print("outside at calibrated offset",
+          [i for i, t in source.items() if t[0]+calibrated[i] < 0
+           or t[-1]+calibrated[i] >= frames])
+    for name, offsets in [("worksheet", calibrated), ("blind", blind), ("masked", masked),
+                          ("joint", {i: d for i, (_, d) in joint.items()})]:
+        hits = set()
+        for i, delay in offsets.items():
+            matches = [j for (k, j), d in differences.items()
+                       if k == i and np.max(abs(d-delay)) <= 2*MS]
+            if len(matches) == 1:
+                hits.add(i)
+        for group, rows in [("all", source), ("linked", links), ("selected", joint)]:
+            print(name, group, "hits", sorted(hits.intersection(rows)),
+                  "decisions", len(offsets.keys() & rows.keys()), "of", len(rows))
+
+
+def swap_windows(prefix, path):
+    """Sensitivity only. Let the first peak move ±1 ms like the others."""
+    x = abs(sf.read(path)[0])
+    rms = np.sqrt(np.mean(x*x))
+    local = maximum_filter1d(x, 2*MS+1)
+    viable = (local >= 4*rms) & (local < .999)
+    starts = np.flatnonzero(viable)
+    rows = []
+    for i, (a, b, c) in prefix.items():
+        s = starts[(starts >= MS) & (starts+c-a+MS < len(x))]
+        if np.any(viable[s+b-a] & viable[s+c-a]):
+            rows.append(i)
+    print("swap with three windows", rows)
+
+
 def main(root):
     paths = verify(root)
     locked = []
+    checks = {}
     for a, b, other in [("a15", "b19", "b21"), ("a16", "b21", "b19")]:
         source = marks(paths[a+".xls"])
         prefix = {i: t[:3].copy() for i, t in source.items()}
         for arm, clip in [("real", b), ("reverse", b), ("swap", other)]:
             candidates = triples(prefix, paths[clip+".flac"], arm == "reverse")
+            if arm == "real":
+                checks[a] = (blind_offsets(prefix, candidates, False),
+                             blind_offsets(prefix, candidates, True))
+            elif arm == "swap":
+                print(a, clip)
+                swap_windows(prefix, paths[clip+".flac"])
             locked.append((arm, a, clip, select(candidates), source))
     for arm, a, clip, methods, source in locked:
         print(arm, a, clip)
-        score(methods, source, marks(paths[clip+".xls"]))
+        target = marks(paths[clip+".xls"])
+        score(methods, source, target)
+        if arm == "real":
+            review(source, target, sf.info(paths[clip+".flac"]).frames,
+                   methods["joint"], *checks[a])
 
 
 if __name__ == "__main__":
