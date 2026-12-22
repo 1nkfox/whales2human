@@ -1979,3 +1979,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#874](https://github.com/DenisSergeevitch/whales2human/pull/874). No discovery changed. [T-874](theories/failed/rhythm-disruption.md) asked whether a break in the incoming rhythm, counted against the opening heard just before, raises the wearer's activity over the next 10 s. Adding the cue raised date-averaged error by 0.42% (frozen threshold: a 2% gain), the rotation tail that kept the previous rhythm fixed was 0.641, and the pre-onset placebo was no worse than the real forecast. An independent second implementation matched the result. Exploratory reuse of the development dates already scored by [T-18](theories/failed/acceleration.md). A failed prediction moves no progress check.*
 
+
+*2026-12-22 · @Nafarion · [#1304](https://github.com/DenisSergeevitch/whales2human/pull/1304). No discovery changed. [T02 · The end of 7i](theories/failed/seven-ending.md) reproduced the wider window comparison on reused calls. Disjoint intervals gave no closing advantage. No recognition claim or progress change.*

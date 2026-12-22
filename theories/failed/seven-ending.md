@@ -1,6 +1,6 @@
 # T02 · Is the end of 7i especially individual?
 
-2026-12-22 · @Nafarion with OpenAI Codex · [Shared rhythm](../current/shared-rhythm.md) · [Plan](../../experiments/seven-ending/plan.md)
+2026-12-22 · @Nafarion with OpenAI Codex · [#1304](https://github.com/DenisSergeevitch/whales2human/pull/1304) · [Shared rhythm](../current/shared-rhythm.md) · [Plan](../../experiments/seven-ending/plan.md)
 
 **Retire the prediction that the last two intervals carry a stronger individual signature.** On the same 37 annotated calls the first two identified the caller at 46.29% balanced accuracy and the last two at 40.40%. The opening and closing windows in [#1287](https://github.com/DenisSergeevitch/whales2human/pull/1287) share two intervals. The earlier result reproduces. Its interpretation depends on how the intervals are combined and how little evidence some individuals contribute. Shared timing and persistence across years remain unresolved.
 

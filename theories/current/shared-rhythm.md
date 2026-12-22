@@ -138,6 +138,13 @@ The [two-clock power check](phase-clock.md) asks a different question
 after the second click. On seven reused dates, the two periods limit a
 test of which cycle contains the next wearer start.
 
+## Does 7i have a shared opening?
+
+The [7i comparison](../failed/seven-ending.md) found no advantage
+for the last two intervals in matching a catalogue ID. Only one pair
+shared two dates, leaving too little evidence to test whether the
+opening tracks a shared rhythm.
+
 ## Which number gets its own category?
 
 The [whole-track check](../../experiments/track-roles.md) found a small timing gain even under the least favorable assignment of a single role in each section, with the original training labels and clock fixed. All 59 rapid links in the two-choice sections switch either way. Some refits permit losses under adverse evaluation choices. This leaves the joint change of rhythm open.
