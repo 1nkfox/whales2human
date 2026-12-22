@@ -32440,3 +32440,59 @@ error and saving from adjusting no-change. Matched rows append
 control saving and excess. The separate check reads the same
 source with Pillow and pypdf and checks all common reductions.
 
+## Paired drifters
+
+[Plan](paired-drifters-plan.md) · [Results and controls](../theories/failed/paired-drifters.md)
+· [S285P](../SOURCES.md#s285p-pascal-recordings)
+· [S285A](../SOURCES.md#s285a-adrift-markers).
+Python 3.14.8 at repository root with D an empty external
+directory. The [manifest](paired-drifters.sha256) gives station,
+name, object generation, byte count and SHA-256 for 915 MB of FLAC.
+The first module rechecks the sample against the live NOAA listing.
+The remaining steps need only the pinned data.
+
+```sh
+mkdir -p "$D"
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/swfsc/audio/pascal
+while read -r station name generation size sha; do
+  if ! test -f "$D/$name"; then
+    curl -fLsS --retry 2 "$base/swfsc-pascal_$station/audio/$name?generation=$generation" -o "$D/$name"
+  fi
+done < experiments/paired-drifters.sha256
+curl -fLsS --retry 2 https://raw.githubusercontent.com/SAEL-SWFSC/Adrift/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data/AllDetections_wGPS.csv -o "$D/AllDetections_wGPS.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+"$P" -m experiments.drifter_pairs "$D" > "$D/selection.log"
+"$P" -m experiments.drifter_audio "$D" > "$D/development-audio.log"
+"$P" -m experiments.paired_drifters "$D" "$D/AllDetections_wGPS.csv" > "$D/development.log"
+"$P" -m experiments.drifter_audio "$D" --later > "$D/later-audio.log"
+"$P" -m experiments.paired_drifters "$D" "$D/AllDetections_wGPS.csv" --later > "$D/later.log"
+"$P" -I experiments/drifter_check.py "$D" > "$D/recount.log"
+"$P" -m experiments.drifter_controls > "$D/control.log"
+"$P" -m experiments.drifter_delay "$D" > "$D/delay.log"
+"$P" -I experiments/drifter_native.py "$D" > "$D/native.log"
+"$P" -m experiments.drifter_energy "$D" > "$D/energy.log"
+"$P" -m experiments.drifter_energy "$D" --wide > "$D/wide.log"
+grep -E '^(totals|verified|single)' "$D/development.log" "$D/later.log"
+grep -E '^(control|two sources|verified)' "$D/control.log"
+cat "$D/recount.log" "$D/delay.log" "$D/native.log" "$D/wide.log"
+```
+
+Expect 18 intersections, 92 and 6 histories and zero forecasts.
+The separate history audit omits zero counts. Expect three Pm
+matches in one pair. Native counts show both channels by fit
+then test, unshifted, fitted, then −500, −250, +250 and +500 ms
+from fitted. The four-channel line gives fitted first (20),
+then unshifted and decoys (all zero). Energy ranks are training
+maximum, unshifted test median, fitted test median and best
+test control. To inspect the two ancillary start times separately
+using the same shell and base URL, run
+
+```sh
+curl -fsSL "$base/swfsc-pascal_24/ancillary/other/logs/1678016538.160925174559.log.xml?generation=1744976302151831" -o "$D/24.xml"
+curl -fsSL "$base/swfsc-pascal_25/ancillary/other/logs/1544081436.160925174540.log.xml?generation=1744980882736686" -o "$D/25.xml"
+shasum -a 256 "$D/24.xml" "$D/25.xml"
+grep SamplingStartTimeSubS "$D/24.xml" "$D/25.xml"
+```
+

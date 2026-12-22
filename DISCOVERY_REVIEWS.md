@@ -1973,6 +1973,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305). No discovery changed. The [calf depth forecast](theories/failed/jocasta.md) failed against existing motion. The 133a time discrepancy concerns a different deployment from the five-click discovery.*
 *Reviewed 2026-12-20 in [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365). No discovery changed. [The Azores break forecast](theories/failed/azores-angles.md) lost on four dates after restricting inputs to earlier columns.*
 *Reviewed 2026-12-20 in [PR #378](https://github.com/DenisSergeevitch/whales2human/pull/378). No discovery changed. [The five-minute forecast](theories/failed/slow-ascent.md) worsened after a male slow click, including with a full symbol of delay.*
+*Reviewed 2026-12-20 in [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410). No discovery changed. [The 20 matches on two drifters](theories/failed/paired-drifters.md) could all come from one source. No pair passed the prediction screen.*
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
