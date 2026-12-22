@@ -25678,6 +25678,18 @@ Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 are built in. The recording lead line gives date code, n, number below
 30 seconds, number below zero and minimum with cue and target IDs.
 
+## Selection audit
+
+Counts the tests this repository has run and sets the positives beside an illustrative 0.05 per test. That figure shows scale and is not a count expected by chance. Reads only `LOG.md` and its own row classification: no external material, no network, no third-party package.
+
+```sh
+L="${TMPDIR:-/tmp}/LOG-9fd51e07.md"
+git show 9fd51e07:LOG.md > "$L"
+python3 -I experiments/selection_audit.py --log "$L"
+```
+
+At `main` SHA `9fd51e07` expect **143 rows**, **112 scored tests**, **P = 1** positive verdict against an illustrative **E = 5.60** (0.05 per test, not a count expected by chance), and an independent re-read disagreeing on **24/143 = 16.8%**, which is above the plan's 10% bound: the audit abstains and claims no verdict. `python3 -I experiments/selection_audit_review.py --log "$L"`, written after the maintainer's review, prints the corrections: the second pass has **P = 2** and P/E 0.36 when a pull request's last scored row is kept (1 and 0.18 with the first), abstention rates **39.3%** and **30.0%** with rows 78 and 115 counted as abstentions, five scored tests labelling a p value (#89, #26, #244, #161, #403), seven giving a null tail without that label, one stating a significance level (#189, the shuffle 95th percentile, so E from stated levels is 0.05 from one test and the total stays 5.60), 16 matching a requirement keyword of which ten are bars on the outcome when read by hand (three sample-size floors, two other requirements, one unspecified), the 24 disagreements split 12 / 7 / 5 by whether both, one or neither pass scores the row, the keyword tally with its lists (52, 48, 24, 10 and 7 of 143; any of the five 104; the separate request-word list 92) and the plan's second abstention share (2 of 112 by the rows' own counts, a lower bound; keyword proxy 17/112). The audit covers the rows the log held at that revision, so the replay reads that revision. Run against the current `LOG.md` the script stops and lists the rows it has no classification for; the log has grown several times over since, and the audit says nothing about the newer rows. See the [argument](selection-audit.md) and the [frozen plan](selection-audit-plan.md).
+
 ## Listener power
 
 For each failed listener test that publishes a two-group proportion comparison, computes the smallest effect it could have resolved at p < 0.05 by a two-sided Fisher exact test. Reads one CSV of page dispositions and quotations: no external material, no network, no third-party package.
@@ -34668,3 +34680,18 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## Opening-matched wearer joining
+
+[T-1297 result](../theories/failed/join-opening-match.md) · [#1297](https://github.com/DenisSergeevitch/whales2human/pull/1297) · [Plan](join-opening-match-plan.md) · [Checks and blind recount](join-opening-match-checks.md)
+
+Requires `S01/DominicaCodas.csv`, `S19A/dswp-2014-2016-retagged-maor-2025.csv`, and (for the May 2018 S04 transfer) the 30 `S04/*.xls` worksheets pinned in [join-opening-match.sha256](join-opening-match.sha256) (27 launch files plus screen-only `sw140b_Coda_19`, `21`, `26`). Standard library only for `--test` and `--s19a`; `--s04` and `--all` require `xlrd==2.0.2` in an external virtual environment.
+
+```sh
+python3 -I experiments/join_opening_match.py --test
+python3 -I experiments/join_opening_match.py "$D" --all --perms 499 --procs 6
+python3 -I experiments/join_opening_match_check.py "$D" --all --perms 499 --procs 4
+```
+
+Expect `1002` retained silences / `959` starts on S19A (`beta_match_post = +0.332511`, `beta_match_pre = +0.337164`, `Delta_causal = -0.002910`, LODO gain `+0.000018`, 499-perm `p_upper = 0.0440` and `Delta p_upper = 0.4560`, verdict `Supported shared-bout pattern (H_shared, fails causal gate)`) and `244` silences / `234` starts on S04 (zero-shot S19A→S04 gain `-0.002743`, S04 `beta_match_post = -0.322571`, clip-jackknife `SE = 0.711455`, `beta_match_pre = +0.720858`, `Delta_causal = -0.966816`, verdict `Inconclusive`). Both scripts match to six decimals.
+
