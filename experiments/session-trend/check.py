@@ -18,7 +18,7 @@ for path, (sea, place, day, clan, kind, count, length, number) in zip(sys.argv[1
     days = defaultdict(list)
     for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
         n = int(float(r[count]))
-        if len(r[day]) > 4 and r.get("codacontam", "clean") == "clean" and 2 <= n and r[length] and float(r[length]) > 0:
+        if len(r[day]) > 4 and r[number].replace(".", "").isdigit() and r.get("codacontam", "clean") == "clean" and 2 <= n and r[length] and float(r[length]) > 0:
             days[place and r[place], r[day].replace("-", "/")].append((float(r[number]), (r[clan], r[kind], n), log(float(r[length]))))
     v = []
     for calls in days.values():
