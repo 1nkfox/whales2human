@@ -115,6 +115,8 @@ At 0.10 ms tolerance, x = BL and y = AL, ranks 3–4–5 give U ≈ 24.093 m at 
 
 ### Does any direct pair fit that tight tolerance?
 
+This first example sets aside the B worksheet credit. See the [fixed-offset follow-up](#what-if-d-must-stay-with-tag-b) for the additional constraint.
+
 **Yes, as moving points with a varying stagger.** With 0.10 ms allowed per peak, a speed cap of 15 m/s and acceleration cap of 5 m/s², the reflection model above fails. Two direct sources and two receivers can meet all 28 windows with those same caps. A synthetic example uses 1,450 m/s and nominal clocks. The seven L minus D emission lags in milliseconds are 44.346, 47.886, 49.874, 52.428, 52.426, 50.953 and 49.806. The points stay at least 1.25 m apart. These are mathematical paths found by fitting the chosen peaks. They assume no body dimensions, orientation, other paths, amplitudes or production constraints.
 
 The [exact check](seven_geometry.py) needs no optimizer. Put the first AL center at zero and add 2.510/1,450 − 71,350/60,000 s to B after subtracting that same file index from both tags. Keep the two receivers at depth 44 m and the sources at 45.25 m. For each horizontal path start with the affine term p + v(t − 0.90). Add the double integral of the listed piecewise constant accelerations starting at −0.10 s. Smooth each internal acceleration step by a linear ramp of half-width d = 0.01 s. Specifically an acceleration change at time u multiplies the position term
@@ -139,10 +141,50 @@ Six also suffice. Put X=(0,0,40), A=(−10,0,40), B=(10,0,40) in metres with sou
 
 All seven solutions have y² > 0 and 0 < r < min(H_A,H_B). With these seven sites fixed, switching the dominant site each rank matches both late marks exactly. Averaging each H over ranks 6 and 7 for one shared site there gives six sites and at most five samples of late error. The construction permits nonspecular scattering. It fits selected times only. It assumes changes in dominance without predicting amplitudes or checking arrivals from the other sites. It gives no evidence that these sites existed.
 
+## What if D must stay with tag B?
+
+**Review follow-up.** The original note omitted a relevant credit. Row 7 of sw140b_Coda_19 has Focal = 1. Row 7 and row 8 of sw140a_Coda_15 both have Focal = 0. BL comes from an unmarked search and has no separate credit. Taking the B label as given makes a fixed short D–B distance a useful additional constraint. It does not specify the location of the sound source on that animal.
+
+The original moving example sets that constraint aside. A, B and L each reach about 14.7 m/s, as seen even in 0.1 ms secants of the paths. L comes within 1.263 m of A at 0.935 s. The D–B distance changes from 11.600 m at −0.090 s to 4.236 m at 0.731 s. That geometry cannot represent a source rigidly attached to B. The first fixed-site example put the source 10 m from B. Keep both calculations as timing comparisons.
+
+### Slower direct paths
+
+The [rigid-offset check](seven_wearer.py) provides two fitted alternatives at **5 m/s and 5 m/s²**. D follows B with a constant displacement (0,d,0). Use c = 1,450 m/s and clock rates of 60,006 Hz for A and 59,994 Hz for B. These are choices inside the original uncertainty box. The two fits use distinct paths and origins.
+
+| d | Closest simultaneous L–A distance | Minimum for every other pair | L after D |
+| --- | ---: | ---: | ---: |
+| 5 m | 224–225 mm | >1.440 m | 52.11–54.91 ms |
+| 3 m | 192–193 mm | >0.475 m | 50.28–53.30 ms |
+
+The times alone permit the two-emitter interpretation with the early emitter moving with B. Both fitted examples require a very close pass by L. We model points, without body dimensions, orientation, occlusion, or dynamics of the tags on the animals. We have no reason to infer that a whale actually made such a pass. Neither example optimizes clearance.
+
+For reproducibility, the script contains the fitted parameters from numerical search and checks them independently by rational arithmetic. Use axes x,y,z relative to depth 44 m. Apply the earlier integrated acceleration formula separately to each axis with the grid in the script and 4 ms smoothing half-width. The affine intercept is at .90 s. Tabulated coefficients use units of 10⁻⁵ m, m/s or m/s². Emission offsets use 10⁻⁷ s. Subtract the first AL index from every nominal arrival, subtract 71,350 further samples for B, divide by the corresponding rate and add the listed B origin times 10⁻⁵/1,450 seconds. The last term represents the fitted path correction in units of 10⁻⁵ m divided by sound speed.
+
+The knot speeds and acceleration norms are below 4.998 in SI units. The same convexity argument as before applies. For each of 28 arrivals, bracket the crossing within 5.98 samples of its mark. Start no earlier than emission. The propagation distance minus source-to-receiver distance increases strictly with arrival time. For each interval of width h seconds the distance between two moving points can fall by at most 5h metres from its midpoint value. Bisect until this proves the listed lower bounds over the full interval. One explicit time proves each L–A upper bound.
+
+### Must L pass that close?
+
+The example distances above are **not** necessary bounds. A weaker proximity conclusion applies to all direct fits within this model. Use the same BL-to-AL triple 3–4–5, 0.10 ms errors, c ≥ 1,450 m/s, clock rates within 100 ppm and acceleration cap a = 5 m/s². Let M be the rank-four L-to-A propagation range. Let u be interpolated outer emission time minus the middle emission time. With the earlier symbols,
+
+    M = m − c(g − u),     c u ≤ a c(P+R)/(c−v).
+
+The second inequality follows from c u ≤ a(P+R)+v|u| when u ≥ 0 and holds trivially otherwise. Use upper bounds for m, P, R and a lower bound for g. For larger sound speeds the error terms decrease. The upper bound on m also decreases while K² ≤ Q, since (Q+K²)/(2K) decreases with K there. If K² > Q a fit is impossible. At v = 5 the range M is below 2.018 m. During propagation A can travel at most vM/c, so the **simultaneous L–A distance at that emission is below 2.025 m**. The rank-four emission lag exceeds 50.10 ms by subtracting M/c from the lower local AL minus AD delay. At v = 4.2 the simultaneous distance must be below 1.267 m. These results leave a wide gap between required and achieved proximity.
+
+### A stationary alternative with D three metres from B
+
+Use the same six-site construction with D = (0,0,25), A = (−a,0,25), B = (b,0,25), a = 20 m and b = 3 m. Keep q as the apparent BD minus AD delay. B's additive clock offset is now q + (a−b)60,000/1,450 samples. Replace the first 10 in each total path length formula by a or b respectively. For the new sites use
+
+    r = [b(H_A²−a²)+a(H_B²−b²)] / [2(bH_A+aH_B)]
+    x = (H_A²−2H_A r−a²)/(2a)
+    y² = r²−x²−25².
+
+The six positive solutions give direct errors at most 5.75 samples and late errors at most five samples. The transmitter can remain at a fixed short distance from B throughout. As before, selecting a different dominant nonspecular path by rank is a modeling assumption. This does not rescue the single fixed mirror.
+
 ## Replay
 
 Use Python with NumPy and assertions enabled, the S04 A15 and B19 worksheets and FLAC files in D, and a trusted FLAC executable in DECODER. The script verifies the [peak reader](seven_repetition.py) and reuses its pinned inputs. It also prints sensitivities for a lower speed of sound, a wider clock tolerance and slower endpoint motion.
 
 ```sh
 python3 -I -B experiments/seven_geometry.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_wearer.py "$D" --decoder "$DECODER"
 ```

@@ -124,6 +124,7 @@ python3 -I -B experiments/seven_control.py "$D" --decoder "$DECODER"
 python3 -I -B experiments/seven_shape.py "$D" --decoder "$DECODER"
 python3 -I -B experiments/seven_delay.py "$D" --decoder "$DECODER"
 python3 -I -B experiments/seven_geometry.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_wearer.py "$D" --decoder "$DECODER"
 ```
 
 Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 orders able to reach it using two disjoint cut positions, and measured delay rank 1 with 513 earlier substitute sets. The geometry run checks a stationary equal-rate minimum of 91/3 samples. At six ticks it verifies a two-emitter trajectory and a six-site single-emitter alternative. None establishes a response.

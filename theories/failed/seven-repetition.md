@@ -6,7 +6,7 @@
 
 ## The question behind the pair
 
-On 20 May 2018 [#485](../current/echo-assignments.md) flagged rows 7 and 8 of sw140a_Coda_15. Both rows are labelled nonwearer. Adding delays measured after row 7 of sw140b_Coda_19 to the earlier A clicks predicted all seven marks of the later A row within 2 ms. [#1087](../current/paired-snr.md) found possible sound for that row on B without confirming a role. These are the same recordings. An animal repeating another's timing and a single sound arriving twice lead to very different counts of possible replies.
+On 20 May 2018 [#485](../current/echo-assignments.md) flagged rows 7 and 8 of sw140a_Coda_15. Both rows are labelled nonwearer. On recorder B, **sw140b_Coda_19 row 7 has Focal = 1**. The worksheet credits that early train to the whale wearing B. No separate B label is available for the late train. Adding delays measured after row 7 of sw140b_Coda_19 to the earlier A clicks predicted all seven marks of the later A row within 2 ms. [#1087](../current/paired-snr.md) found possible sound for that row on B without confirming a role. These are the same recordings. An animal repeating another's timing and a single sound arriving twice lead to very different counts of possible replies.
 
 We asked whether changes from one click to the next are shared between the early and late sequences. A stable path could preserve such changes. A different emitter could also follow the same rhythm, and continuing sound could join nearby windows. We had seen these examples, the delay result, [earlier waveform ambiguities](late-replica.md) and [the phase comparison](https://github.com/DenisSergeevitch/whales2human/pull/1403). The [initial plan](../../experiments/seven-repetition-plan.md) preceded the new assignment scores. The geometry and spectral tests below are follow-ups.
 
@@ -54,6 +54,14 @@ The last three checks use constant sound speed ≥1,450 m/s and constant clock r
 
 **Next test.** Keep #485’s ambiguity flag on both annotations. Seek an independent date with known source positions, depth and receiver motion, and enough channels to predict extra arrivals before opening the waveforms. Require a successful cross-recorder calibration and check for the other paths the model predicts. Counting this pair as an independent reply now would presume the answer.
 
+### What changes if the early click is from B's wearer?
+
+The first moving example ignores that label. Both tags and L reach about **14.7 m/s**. L passes about **1.26 m** from A. D's distance to B changes from 11.6 to 4.24 m, incompatible with a rigid attachment.
+
+After review we fixed D to B and lowered every speed cap to **5 m/s**, keeping accelerations below 5 m/s². Both models can still reproduce all 28 centers within 0.10 ms. With D always 3 m from B, one stationary source and six scattering sites suffice. A two-emitter fit with that same fixed distance brings L within **19–20 cm** of A. With a 5 m offset, the closest pass is **22–23 cm**. These are fitted point paths. They cannot establish a plausible passage for two animals with bodies.
+
+Under the direct model and these motion limits, L must be within **2.025 m** of A at its fourth emission. Whether another fit could avoid the much closer passes above remains open. See the [distances and exact checks](../../experiments/seven-geometry.md#what-if-d-must-stay-with-tag-b).
+
 ## Reproduce
 
-See the [five commands](../../experiments/README.md#seven-early-and-seven-late-clicks) for the two pinned worksheets and two local mono FLAC files from Gubnitsky, Mevorach, Gero, Gruber and Diamant, Project CETI and DSWP [S04](../../SOURCES.md#s04-may-recordings). Codex wrote the study. Separate calculations checked the peaks, assignment ranks, timing and trajectories, including a direct integration and exact rational inequalities. No source material is redistributed.
+See the [six commands](../../experiments/README.md#seven-early-and-seven-late-clicks) for the two pinned worksheets and two local mono FLAC files from Gubnitsky, Mevorach, Gero, Gruber and Diamant, Project CETI and DSWP [S04](../../SOURCES.md#s04-may-recordings). Codex wrote the study. Separate calculations checked the peaks, assignment ranks, timing and trajectories, including a direct integration and exact rational inequalities. No source material is redistributed.
