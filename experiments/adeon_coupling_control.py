@@ -245,6 +245,7 @@ def main():
     np.savez_compressed(a.out, tag=tag, rows=np.array([(r[0], *r[2:]) for r in rows_], float),
                         otag=np.array([o[0] for o in offs]), off=np.array([o[1:] for o in offs], float))
     print(f"failed {failed}; {len(rows_)} rows")
+    raise SystemExit(failed > 0)
 
 
 def whales(job):

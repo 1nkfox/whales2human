@@ -1,5 +1,5 @@
 """Usage: python3 -s -E experiments/adeon_coupling_score.py ROWS.npz [PLANTED.npz]                      # the score
-       python3 -s -E experiments/adeon_coupling_score.py ROWS.npz PLANTED.npz --power SIMS [--design SUPPLY.csv]
+       python3 -s -E experiments/adeon_coupling_score.py ROWS.npz PLANTED.npz --power SIMS [--design SUPPLY.csv] [--also MORE.npz ...]
        python3 -s -E experiments/adeon_coupling_score.py --test
 
 The beat of T-1171 on ADEON, from the rows of adeon_coupling.py --moved. Implements adeon-coupling-plan.md. ROWS must hold
@@ -36,6 +36,18 @@ def sums(rows, files, turns, floor=FLOOR, cap=CAP):
     out = np.zeros((len(files), turns, len(PACE) + 1, 2))
     np.add.at(out, (n, k, c, 0), 2 * w * more)
     np.add.at(out, (n, k, c, 1), w * rows[:, 5])
+    return out
+
+
+def ranks(rows, turned_, files, turns):
+    """As sums, but each excess, in roots of its information, counts only by its rank among the turned pairs."""
+    k = lambda x: x[:, 4] / np.sqrt(np.maximum(x[:, 5], 1e-30))  # noqa: E731
+    ref, z, w = np.sort(k(turned_)), k(rows), np.minimum(1, (rows[:, 6] / FLOOR) ** 2) * np.sqrt(rows[:, 5])
+    rank = (np.searchsorted(ref, z, "left") + np.searchsorted(ref, z, "right")) / 2 / len(ref) - 0.5
+    out = np.zeros((len(files), turns, 1, 2))
+    at = np.searchsorted(files, rows[:, 0].astype(int)), np.maximum(rows[:, 1].astype(int), 0), 0
+    np.add.at(out, (*at, 0), w * rank)
+    np.add.at(out, (*at, 1), w)
     return out
 
 
@@ -83,8 +95,10 @@ def reading(v):
     return "found" if v["pace"] <= SHARED else "undetermined: shared pace"
 
 
-def load(path):
+def load(path, opened=False):
     z = np.load(path)
+    if str(z["split"]) != "dev" and z["real"] and not opened:
+        raise SystemExit("STOP: held-out pairs at the same moment. They are scored once, with --open-held-out.")
     return z["rows"], [str(d) for d in z["days"]], int(z["turns"]), set(z["read"].tolist())
 
 
@@ -161,10 +175,11 @@ def trial(table, null, many, unit, units, rng):
     return x, base
 
 
-def power(rows, planted, days, turns, sims, design):
+def power(rows, planted, days, turns, sims, design, more):
     """Encounters are drawn with replacement, so that a run of poor or rich ones shows."""
     rng = np.random.default_rng(SEED)
     files, unit, names, null, push = tables(rows, planted, days, turns)
+    push |= {name: sums(t[t[:, 2] == CLAIM], files, turns) for name, t in more.items()}
     many, got, facts = different(null), {}, []
     print(f"turns a file: {dict(sorted(Counter(many.tolist()).items()))}")
     copies = COPIES if design else 1
@@ -173,7 +188,7 @@ def power(rows, planted, days, turns, sims, design):
         near, all_ = draw(push[CLAIM][pick], u, units, 999, rng), draw(null[pick], u, units, 999, rng)
         i = all_[..., 1].sum(2).mean(0)
         facts.append((beat(all_.sum((1, 2))).mean(), beat(all_.sum((1, 2))).std(), (i > 0).sum(), i.sum() ** 2 / (i**2).sum(), i.max() / i.sum()))
-        tables_ = {"no push": null[pick]} | {f"push {s:g} ms": t[pick] for s, t in push.items() if s}
+        tables_ = {"no push": null[pick]} | {s if isinstance(s, str) else f"push {s:g} ms": t[pick] for s, t in push.items() if s}
         for name in (*tables_, f"push {HALF:g} ms in 54% of encounters"):
             for _ in range(sims // copies):
                 if name in tables_:
@@ -228,6 +243,7 @@ def score(rows, planted, days, turns, read):
     for floor, cap in ((1e-9, 1e9), (1e-9, CAP), (FLOOR, 1e9), (15.0, CAP)):
         a, b = sums(now, files, 1, floor, cap), sums(turned_, files, turns, floor, cap)
         part(f"floor {floor:.0f} ms, cap {cap:.0f}", a, b, every, unit, len(names), rng)
+    part("rank beat", *(ranks(q, turned_, files, t) for q, t in ((now, 1), (turned_, turns))), every, unit, len(names), rng)
     day = dict(zip(rows[:, 0].astype(int), rows[:, 3].astype(int)))
     where = np.array([days[day[f]] if f in day else "" for f in files])
     new = np.array([w not in read for w in where])
@@ -258,6 +274,9 @@ def self_test():
         np.add.at(real, unit, sums(rows[rows[:, 1] < 0], files, 1)[:, 0])
         v = verdict(real, draw(null, unit, 8, 999, rng), None)
         assert (v["p"] <= 0.01) == want and (v["pace"] <= 0.01) == want
+        q = turned(rows)
+        a, b = ranks(rows[rows[:, 1] < 0], q, files, 1), ranks(q, q, files, 12)
+        assert (p_value(beat(a.sum((0, 1, 2))), beat(draw(b, unit, 8, 999, rng).sum((1, 2)))) <= 0.01) == want
     short = np.concatenate([null[:2, :6]] * 2, 1)  # six turns, repeated
     assert (different(short) == 6).all() and (different(null) == 12).all()
     x, base = trial(short, short, different(short), np.zeros(2, int), 1, rng)
@@ -280,18 +299,21 @@ def main():
     ap.add_argument("planted", type=Path, nargs="?")
     ap.add_argument("--power", type=int, metavar="SIMS")
     ap.add_argument("--design", type=Path, metavar="SUPPLY.csv")
+    ap.add_argument("--also", nargs="+", default=[], metavar="PLANTED.npz", help="with --power, more rows with other pushes")
+    ap.add_argument("--open-held-out", action="store_true", help="the one score of the held-out pairs")
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test:
         return self_test()
-    rows, days, turns, read = load(a.rows)
+    rows, days, turns, read = load(a.rows, a.open_held_out)
     planted = None
     if a.planted:
-        planted, same, places, _ = load(a.planted)
+        planted, same, places, _ = load(a.planted, a.open_held_out)
         if days != same or turns != places:
             raise SystemExit("the two tables hold different days or turns")
     if a.power:
-        return power(rows, planted, days, turns, a.power, a.design)
+        more = {f"push {CLAIM} ms, {Path(p).stem}": load(p)[0] for p in a.also}
+        return power(rows, planted, days, turns, a.power, a.design, more)
     if not (rows[:, 1] < 0).any():
         raise SystemExit("no pairs at the same moment in these rows")
     score(rows, planted, days, turns, read)

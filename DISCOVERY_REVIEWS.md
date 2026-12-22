@@ -1967,6 +1967,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) by @weals-theater (T-1152). No discovery changed. [ADEON onsets](theories/current/adeon-onsets.md) had two observable exposures, no earlier matched pair and inadequate sensitivity to a planted increase. LISTENER stays open.*
 
+*Reviewed 2026-12-22 in [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545). No discovery changed. [T-1545](experiments/adeon-coupling-plan.md) is a plan to repeat the 2 ms push of [side by side](theories/current/side-by-side.md) at another site. No held-out pair is scored, and the lead stays a lead. Progress unchanged.*
+
 *Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
 *Reviewed 2026-12-22 in [#1138](https://github.com/DenisSergeevitch/whales2human/pull/1138). No discovery changed. [T02 reciprocal case/control credit audit](theories/current/matched-join-witness.md) found 0/491 matched sets with complete reciprocal credits and discordance (15 B endpoint-qualified cases, 42/4,752 endpoint-qualified control uses). Neither case nor control had complete A cue credits. Coverage limited; no response or absence inference, no progress check.*
 

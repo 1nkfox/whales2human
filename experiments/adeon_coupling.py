@@ -19,6 +19,7 @@ import hashlib
 import multiprocessing
 import pickle
 import sys
+from bisect import bisect_right
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -182,9 +183,9 @@ def scan(job):
             who = np.full(len(c), -1)
             for k, i in enumerate(other.track(c)):
                 who[i] = k
-            np.savez_compressed(out, c=c, who=who, seconds=len(x) / fs)
+            np.savez_compressed(out, c=c, who=who, seconds=len(x) / fs, md5=row["md5"])
         else:
-            np.savez_compressed(out, c=clicks(x).astype("f8"), seconds=len(x) / fs)
+            np.savez_compressed(out, c=clicks(x).astype("f8"), seconds=len(x) / fs, md5=row["md5"])
     except Exception as e:
         return f"{e!r} {row['path']}"
     return ""
@@ -219,6 +220,46 @@ def fill(able, rng):
     return np.resize(rng.permutation(able), TURNS) if len(able) else np.empty(0, int)
 
 
+def detour(x, km, rng):
+    """Extra travel time of A's click by way of B, in s at time t, for every A and B: measured directions, but distances to
+    the recorder drawn between two limits in km, and straight swimming at 1.5 m/s in drawn directions."""
+    at = {}
+    for A in x:
+        u, v = np.median(list(A.way.values()), 0), rng.normal(size=3)
+        at[A.name] = 1000 * rng.uniform(*km) * u / np.linalg.norm(u), 1.5 * v / np.linalg.norm(v)
+
+    def late(A, B, t):
+        a, b = (p + v * (np.asarray(t)[:, None] - np.mean(t)) for p, v in (at[A.name], at[B.name]))
+        return (np.linalg.norm(a - b, axis=1) + np.linalg.norm(b, axis=1) - np.linalg.norm(a, axis=1)) / 1494
+
+    return late
+
+
+def push(B, heard, size, rng, late=None):
+    """A copy of B whose every interval grows by up to size ms with A's phase at the click that starts it, summed over all A
+    heard, while an unknown travel time drifts by up to a fifth of a cycle per minute. Click by click, because the three
+    rounds of bp.couple do not settle when two whales keep nearly the same pace. With late, B answers what it hears itself:
+    the click of A that reaches the recorder a detour earlier. Its distances then replace the drawn travel time."""
+    way = [(rng.uniform(0, 2 * np.pi), 2 * np.pi * rng.uniform(-0.2, 0.2) / 60) for _ in heard]
+    if late:
+        way = [(0.0, 0.0)] * len(heard)
+    wait = [late(A, B, B.t).tolist() if late else [0.0] * len(B.t) for A in heard]
+    others = [(A.t.tolist(), A.x.tolist(), A.ok.tolist(), a, b, d) for A, (a, b), d in zip(heard, way, wait, strict=True)]
+    t = [float(B.t[0])]
+    for k, x in enumerate(B.x.tolist()):
+        by = 0.0
+        for times, step, ok, a, b, d in others:
+            s = t[-1] - d[k]
+            j = bisect_right(times, s) - 1
+            if 0 <= j < len(step) and ok[j]:
+                by += np.cos(2 * np.pi * (s - times[j]) / step[j] + a + b * t[-1])
+        t.append(t[-1] + x + by * size / 1000)
+    new = bp.Train.__new__(bp.Train)
+    new.name, new.way = B.name, B.way
+    new.set(np.array(t))
+    return new
+
+
 def pace(x, w):
     """Median regular interval of a whale that starts in window w, NaN if there is none."""
     i = (x.t[:-1] // (bp.WINDOW * bp.BIN) == w) & x.ok
@@ -228,7 +269,7 @@ def pace(x, w):
 def apart(job):
     """Rows of (file, turn, size, day, excess, information, spread, window, B, difference of pace |log(T_A/T_B)|) with every
     A turned by 2 minutes or more. Only with real, turn -1 holds the pairs at the same moment."""
-    n, path, day, mem, sizes, real, seed = job
+    n, path, day, mem, sizes, real, seed, km = job
     z, out = np.load(path), []
     x = tracks(z)
     bins, able = moves(float(z["seconds"]))
@@ -236,12 +277,14 @@ def apart(job):
     turns = [(k, int(by)) for k, by in enumerate(fill(able, rng))]
     for k, by in [(-1, 0)] * real + turns:
         others = [a for t in x if (a := turned(t, by, bins)) is not None] if by else x
-        for size in sizes:
+        for size in sizes:  # each push has its own seed, so that the list of sizes changes nothing
             for B in x:
                 heard = [A for A in others if A.name != B.name and A.t[0] < B.t[-1] and A.t[-1] > B.t[0]]
                 if not heard:
                     continue
-                C = bp.couple("beat", B, heard, 0, size, rng) if size else B
+                own = [bp.SEED, n, seed, k + 1, round(1000 * size), B.name]
+                late = detour(x, km, np.random.default_rng([*own[:-1], 999])) if size and km else None
+                C = push(B, heard, size, np.random.default_rng(own), late) if size else B
                 units = {w[0]: w[3] for w in C.windows}
                 for A in heard:
                     for r in bp.beat_terms(A, C, mem, 0):
@@ -275,13 +318,13 @@ def moved(jobs, args):
         for day, x in pool.imap_unordered(alone, todo, chunksize=4):
             total[day] += x
         todo = [
-            (n, p, d, total[d][0] / np.maximum(total[d][1], 1), args.sizes, args.real, args.seed)
+            (n, p, d, total[d][0] / np.maximum(total[d][1], 1), args.sizes, args.real, args.seed, args.km)
             for n, (p, d) in enumerate(todo)
         ]
         rows = [r for part in pool.imap_unordered(apart, todo, chunksize=2) for r in part]
     read = {(r["site"], r["dep"], date(r)) for _, r in jobs if r["read_by_1255"] == "1"}
     named = {k: np.array([" ".join(d) for d in v]) for k, v in (("days", days), ("read", sorted(read)))}
-    np.savez_compressed(args.out, rows=np.array(rows), real=args.real, turns=TURNS, **named)
+    np.savez_compressed(args.out, rows=np.array(rows), real=args.real, turns=TURNS, split=" ".join(args.split), files=len(jobs), **named)
     print(f"{len(rows)} rows of {len(days)} recorder-days")
 
 
@@ -297,6 +340,15 @@ def report(done):
     print("where: files, minutes; whale-minutes, minutes with 2+; pair-minutes, without echoes; information, without echoes")
     for k, v in sorted(total.items(), key=str):
         print(f"  {' '.join(k)}: {v[0]:.0f}, {v[1]:.0f}; {v[2]:.0f}, {v[3]:.0f}; {v[4]:.0f}, {v[5]:.0f}; {v[6]:.3f}, {v[7]:.3f}")
+
+
+def fit(jobs, rows, split):
+    """Stop unless every listed file is there and every held-out table comes from the audio with the listed MD5."""
+    lost = len(rows) - len(jobs)
+    held = split != ["dev"]
+    wrong = [p.name for p, r in jobs if held and ("md5" not in (z := np.load(p)).files or str(z["md5"]) != r["md5"])]
+    if lost or wrong or not rows:
+        raise SystemExit(f"STOP: {lost} of {len(rows)} files missing, {len(wrong)} without the listed MD5. Scan again.")
 
 
 def digest(jobs):
@@ -341,6 +393,21 @@ def self_test():
     assert not echoes(one, two, 1) and abs(gap(one, two, 1, 6, 0) - 90) < 2
     far = turned(one, 13, 25)
     assert len(far.t) == (one.t < 250).sum() and not far.ok[np.searchsorted(far.t, 130) - 1] and 11 in far.way
+    a_row = {"path": "a.20200101T000000Z.flac", "md5": "x"}
+    for jobs, listed, split in (([], [a_row], ["dev"]), ([], [], ["dev"]), ([], [a_row], ["held"])):
+        try:
+            fit(jobs, listed, split)
+        except SystemExit:
+            continue
+        raise AssertionError("an incomplete folder must stop")
+    near = bp.Train(9, one.t * 1.01, np.zeros(len(one.t)))  # nearly the same pace, where three rounds do not settle
+    grew = 1000 * (np.diff(push(near, [one], 2.2, np.random.default_rng(3)).t) - np.diff(near.t))
+    assert 2.0 < np.abs(grew).max() <= 2.2 + 1e-6 and abs(np.sqrt(2) * grew.std() - 2.2) < 0.5
+    late = detour([one, two], (1, 1), np.random.default_rng(1))  # at 1 km and 90 degrees the way by B is sqrt(2) km longer
+    assert abs(np.mean(late(one, two, two.t)) - 1000 * np.sqrt(2) / 1494) < 0.1 and (late(one, two, two.t) >= 0).all()
+    shift = lambda A, B, t: np.full(len(t), 0.4)  # noqa: E731
+    same = push(two, [bp.Train(one.name, one.t + 0.4, np.zeros(len(one.t)))], 2.2, rng, lambda A, B, t: np.zeros(len(t)))
+    assert np.allclose(push(two, [one], 2.2, rng, shift).t, same.t, atol=1e-6)
     print("self-tests passed")
 
 
@@ -354,7 +421,9 @@ def main():
     ap.add_argument("--echo", type=float, default=SHARE, help="share of clicks that makes a track an echo")
     ap.add_argument("--sizes", type=float, nargs="+", default=[0.0])
     ap.add_argument("--seed", type=int, default=0, help="another draw of turns and of planted travel times")
+    ap.add_argument("--km", type=float, nargs=2, help="planted pushes travel: limits of the drawn distances to the recorder")
     ap.add_argument("--real", action="store_true", help="with --moved, also pairs at the same moment")
+    ap.add_argument("--open-held-out", action="store_true", help="the one look at held-out pairs")
     ap.add_argument("--second", action="store_true", help="take the second recorder of dates that two recorders heard")
     ap.add_argument("--split", nargs="+", default=["dev"])
     ap.add_argument("--procs", type=int, default=1)
@@ -364,6 +433,8 @@ def main():
     if a.test:
         return self_test()
     globals()["SHARE"] = a.echo
+    if a.real and a.split != ["dev"] and not a.open_held_out:
+        raise SystemExit("STOP: this compares held-out whales at the same moment. It is done once, with --open-held-out.")
     folder, files = a.supply or a.moved or a.scan or a.digest
     with files.open(newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["split"] in a.split and (r["view"] == "second") == a.second]
@@ -371,9 +442,11 @@ def main():
         folder.mkdir(parents=True, exist_ok=True)
         with multiprocessing.get_context("fork").Pool(a.procs) as pool:
             bad = [b for b in pool.imap_unordered(scan, [(folder, r, a.detector == "second") for r in rows]) if b]
-        return print(f"{len(rows)} files, {len(bad)} failed", *bad, sep="\n")
+        print(f"{len(rows)} files, {len(bad)} failed", *bad, sep="\n")
+        raise SystemExit(bool(bad) or not rows)
     jobs = [(p, r) for r in rows if (p := folder / f"{Path(r['path']).stem}.npz").exists()]
     print(f"{len(jobs)} of {len(rows)} files of the split {' '.join(a.split)}")
+    fit(jobs, rows, a.split)
     if a.digest:
         return digest(jobs)
     if a.moved:
