@@ -1423,6 +1423,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1195](https://github.com/DenisSergeevitch/whales2human/pull/1195). No discovery changed. [T-1195](theories/current/individual-repeat.md) The personal advantage was fragile.*
 
+*Reviewed 2026-12-22 in [#1399](https://github.com/DenisSergeevitch/whales2human/pull/1399). No discovery changed. [T-1399](theories/current/id-pulse.md) Exploratory only. Pulse spacing contributed to the catalogue labels.*
+
 *Reviewed 2026-12-22 in [#1077](https://github.com/DenisSergeevitch/whales2human/pull/1077). No discovery changed. [T-1077](theories/current/rhythm-stability.md) is inconclusive. Expanding 82 adult pairs to 177 left both means below the same six Tweak distances on average. Fork exceeded Tweak’s maximum for 1+1+3. The only 5R1 run from Tweak cannot be omitted.*
 
 *Reviewed 2026-12-22 in [#1155](https://github.com/DenisSergeevitch/whales2human/pull/1155). No discovery changed. [T-1155](theories/current/matched-phase.md) is inconclusive. Only two disjoint pairs from a single ATWOOD dive proxy on 2 March 2015 qualified. All four calls were a under both label sets. The plan required 20 pairs across four dates and ten discordances.*

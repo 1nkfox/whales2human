@@ -85,3 +85,38 @@ for _ in range(199):
     null.append((score(shuffled)-base).mean())
 print("profile shuffle mean, p95, >= gain", np.mean(null), np.percentile(null, 95),
       sum(null >= delta.mean()))
+
+# Post-score checks. Fixed test cohort, reduced training support.
+from sklearn.pipeline import make_pipeline
+
+y = g["y"]
+
+
+def refit(x, omit):
+    hit = np.zeros(len(y), dtype=bool)
+    by_day, by_id_day = [], []
+    for d in g["score_days"]:
+        if d == omit:
+            continue
+        train = (days != d) & (days != omit)
+        test = (days == d) & keep
+        assert set(y[test]) <= set(y[train])
+        model = make_pipeline(g["StandardScaler"](), g["LogisticRegression"](
+            solver="liblinear", multi_class="ovr", class_weight="balanced",
+            C=1, random_state=1, max_iter=500))
+        hit[test] = model.fit(x[train], y[train]).predict(x[test]) == y[test]
+        by_day.append(hit[test].mean())
+        by_id_day.append(np.mean([hit[test & (y == label)].mean()
+                                  for label in sorted(set(y[test]))]))
+    if omit is None:
+        print("even ID weight", np.mean(by_id_day))
+        for label in sorted(set(y[keep])):
+            mask = keep & (y == label)
+            print("ID hits", label, hit[mask].sum(), mask.sum())
+    return np.mean(by_day)
+
+
+for omit in [None] + sorted(set(days)):
+    r = refit(g["rhythm"], omit)
+    p = refit(np.c_[g["rhythm"], profile], omit)
+    print("refit", omit, r, p, p-r)

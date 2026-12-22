@@ -163,6 +163,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
 
+[T-1399 · Within-click delays and catalogue ID](id-pulse.md)
+
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
 
 [T-1155 · Spectrum at matched depths](matched-phase.md)
