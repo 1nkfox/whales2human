@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 
-def examples(root,ble,lag,measure=None):
+def examples(root,ble,lag,measure=None,single=False):
     seen = set()
     for part,table,folder,sub in [
             ('transfer',ble/'id-twoarrays.csv','twoarrays','dual-audio'),
@@ -29,7 +29,7 @@ def examples(root,ble,lag,measure=None):
                         idx = np.flatnonzero((labels==k)&(t>=2)&(t<7))
                         if len(idx)>=5:
                             seeds[k] = t[idx]
-                    if len(seeds)<2:
+                    if (len(seeds)!=1 if single else len(seeds)<2):
                         continue
                     if peaks is None:
                         peaks = (one.receiver(r,root,offset) if part == 'interior'
@@ -41,7 +41,7 @@ def examples(root,ble,lag,measure=None):
                             v = measure(root/sub,r,p,seeds,lags,t[j],20*i+offset)
                             y = list(seeds).index(labels[j]) if labels[j] in seeds else -1
                             yield part,name,False,y,v
-                            if y>=0:
+                            if y>=0 and not single:
                                 yield part,name,True,-1,np.delete(v,y,axis=0)
                         continue
                     def get(u):

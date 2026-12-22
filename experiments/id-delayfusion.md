@@ -148,3 +148,37 @@ python3 -IB experiments/id_delayfusion_audit.py "$src" "$data" ../inputs/receive
 cmp ../inputs/receiver1648.txt experiments/id-delayfusion-receiver.txt
 cmp ../inputs/audit1648.txt experiments/id-delayfusion-audit.txt
 ```
+
+## Requiring timing evidence after the error audit
+
+[Plan](id-delayfusion-confirm-plan.md) 6d1dda5f2 · [Daily counts](id-delayfusion-confirm.txt)
+
+The residual model still permits a strong local match when no
+delay was found. Keep the training cutoff and require both a
+usable earlier delay and a later peak at that lag. Do not promote
+a lower-ranked alternative. This is an exploratory response to
+the error audit on these same files.
+
+| Set | Rule | Correct / calls | Known | Outside accepted | Masked accepted |
+|---|---|---:|---:|---:|---:|
+| Original multi | Residual | 403/418 | 1236 | 5/146 | 46/1236 |
+| Original multi | Require timing | 299/310 | 1236 | 4/146 | 24/1236 |
+| Additional multi | Residual | 414/423 | 1267 | 3/118 | 93/1267 |
+| Additional multi | Require timing | 333/338 | 1267 | 0/118 | 19/1267 |
+| Original single | Residual | 201/203 | 446 | 2/51 | — |
+| Original single | Require timing | 118/118 | 446 | 0/51 | — |
+| Additional single | Residual | 463/488 | 815 | 25/213 | — |
+| Additional single | Require timing | 306/309 | 815 | 3/213 | — |
+
+The early veto alone produced the same counts as requiring both.
+The two tests cannot be credited separately. Additional multi-seed
+recall fell from 32.7% to 26.3%, below 30%. In exchange 74 masked
+errors disappeared. The test on original dates held out each date
+for calibration. Masking a singleton leaves no possible suggestion.
+The selection of either operating point depends on the cost of a
+miss versus a false suggestion. All outputs require human review.
+
+```sh
+python3 -IB experiments/id_delayfusion_confirm.py ../research-id-oneanchor/experiments "$src" ../research-id-twoarrays/experiments ../research-id-lagtag/experiments ../research-id-crossmono/experiments ../inputs "$data" ../inputs/receiver1648.npy > ../inputs/confirm1648.txt
+cmp ../inputs/confirm1648.txt experiments/id-delayfusion-confirm.txt
+```
