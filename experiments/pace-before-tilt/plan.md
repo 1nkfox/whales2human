@@ -129,3 +129,14 @@ holding the pinned files plus deployments.csv from S1639B.
 ```sh
 python3 -I experiments/pace-before-tilt/audit.py "$D"
 ```
+
+### Implementation notes · 2026-12-23 before scoring
+
+Require A wear through issue, B through +190. Count wear at issue on
+each tag's native pressure clock. For the post-step exclusion use the
+078c pressure time at issue. Block 078/090, 119/091 and 090/091 together
+in one sensitivity run. Reinitialize the rotation seed for April and
+rotate only April there. For the original replay also retain windows
+crossing seams, just as published. An A mark counted late need not
+change the median. Count all late cue-window marks, then test the
+median classification after removing them (insufficient gaps abstain).
