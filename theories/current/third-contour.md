@@ -27,6 +27,8 @@ Take starts 1–10 s apart. Require both gaps of each opening to be at least 10 
 - Four earlier and five later dates each have ten or more decisions and within-date residual RMS at least .01 after centering. On separate fits within each panel, adding C takes rank from 33 to 34 and the residual retains 3.977% and 2.599% of Z_C variance. Both clear 1%. With separate recording-section intercepts the fractions are 3.397% and 1.700%.
 - **Two conditions fail.** Training without 061b leaves only 136 earlier triples and RMS .009499, below .01. When predicting held-out earlier dates, 061b alone contributes 64.15% of the sum of the seven date means of squared residuals. The limit was half. Later the largest share is 28.04%. Retaining overlapping opportunities gives a minimum training RMS of .009794 and 62.86% on 061b. We kept the original decision.
 
+The date split may cross a single encounter (#1654). It puts 37 reserved triples on 090a in the earlier panel and 31 on 091a in the later panel. This limits any claim of transfer to new encounters. Both stopping failures occur within the earlier panel.
+
 ## Why extra rank is insufficient
 
 The next three checks came **after** the stop. None uses movements.
