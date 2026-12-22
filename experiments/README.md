@@ -22847,6 +22847,25 @@ Assayag et al. using DSWP data. The W02 and @Introvert7x S2L manifests
 derive from S01 and Jacobs et al. S06. See the [ledger](../SOURCES.md).
 No raw recordings, external annotations or sensor traces are redistributed.
 
+## Joint settling
+
+[T02 · Joint settling](../theories/current/joint-quiet.md) · [Plan](joint-quiet-plan.md)
+
+Use the retagged CSV from [S19A](../SOURCES.md#s19a-retagged-deployment)
+and [Jacobs et al. v2](https://doi.org/10.17632/msvscjgtfp.2) files in
+$D/S06 with prefixes sw14_119a/b and sw15_078b/c, 090a/b, 091a/b,
+each ending in prh10.mat. Put retagged.csv in $D. Both scripts check
+SHA-256. CPython 3.12, scipy 1.17.0, numpy 2.3.5. From repository root
+
+```sh
+python3 -I experiments/recount_quiet.py "$D/retagged.csv" "$D/S06"
+python3 experiments/quiet_offsets.py "$D/retagged.csv" "$D/S06"
+```
+
+Expect 111, 92, 51, equal-date gain 0.3125. The second version uses the
+existing two_listeners.py and only imports hash/buffer constants from
+the first. Expect one of 106 date-weighted controls at least as high.
+
 ## Two listeners
 
 [T02 report](../theories/current/two-listeners.md) · [Exploratory plan](two-listeners-plan.md) · [Search](two_listeners.py) · [Separate checks](two_listeners_check.py)
