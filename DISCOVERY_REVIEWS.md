@@ -848,3 +848,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#693](https://github.com/DenisSergeevitch/whales2human/pull/693). No discovery changed. [Vertical backtracking after openings](theories/failed/depth-retrace.md) failed to improve the history forecast and lost to zero.*
 
+*Reviewed 2026-12-21 in [#694](https://github.com/DenisSergeevitch/whales2human/pull/694). No discovery changed. The [masked continuation matching](theories/current/spliced.md) test compares synthetic assignments. Its uncertainty limits cross zero and completeness of real boundaries remains open.*
+

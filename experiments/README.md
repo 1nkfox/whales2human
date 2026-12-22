@@ -16140,3 +16140,22 @@ python3 -IB experiments/depth-retrace_check.py "$D" "$D/depth-retrace.txt"
 
 Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero.
 
+## Assigning two masked continuations
+
+[T-694 plan](spliced-plan.md) · [Report](../theories/current/spliced.md).
+Obtain [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Use `$D/S02/pacific_coda_data.csv` and
+`$D/S03/codasp.galapagos.20260423.csv`. Choose a fresh private
+output path. Both scripts check SHA-256. Use Python 3.11+ and
+NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/spliced.py "$D" --details "$D/spliced.tsv"
+python3 -IB experiments/spliced_check.py "$D" "$D/spliced.tsv"
+```
+
+Expect 2,925 and 43 pairs. Mean date accuracy for median vs third
+is .640437 vs .661615 and .459864 vs .619558 respectively.
+The checker verifies 5,936 pairings including the rounded replay.
+
