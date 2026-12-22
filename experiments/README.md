@@ -11047,3 +11047,34 @@ on the 892 separate-prior returns with controls. Stereo gives
 delay difference for 79/80. Phase gives rank 2/126 (.153870 vs
 .157914 best). Keep the original source labels.
 
+## One forecast per ascent
+
+[T-553](../theories/failed/surface-budget.md) · [Plan](surface-budget-plan.md)
+· [Additional checks](surface-budget-checks.md) · [Code](surface_budget.py).
+Use the original data links in [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). The program
+checks both SHA-256 hashes before use. Under `$D` place
+`S148M/Manuscript_mtab_etab.Rd` and `S160W/Supplementary_data.Rdata`
+(the latter at 0a36e4c). S148M is CC BY 4.0. No separate data license
+was identified for S160W. Obtain originals from their stewards.
+No raw tracks or reports included.
+
+From the repository root, tested in an isolated Python 3.14.6
+environment, with a fresh optional local output filename, run
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+python3 -I experiments/surface_budget.py "$D" --details ascents.tsv
+```
+
+The POSIXct constructor warnings in rdata 1.1.0 leave numeric UTC
+seconds including fractions. The program checks the 60 s steps.
+It uses the [S101T cutoffs](../SOURCES.md#s101t-paired-tag-times)
+already tabulated in [T-179](repeated-buzz-plan.md), with a check
+on the end of each minute. No manual assignments. Expect 71 training
+and 67 test cases. On 241 expect 10.865236 joint versus 11.047310
+adjusted error, rotation tail 47/304 and decision `retire`.
+The TSV uses R row names, `row` for B and `last` for A's last minute.
+`x` counts marked A minutes, `y` counts subsequent shallow B readings.
+Group 244 includes 245a. Keep the local details outside version control.
+
