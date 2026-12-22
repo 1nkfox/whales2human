@@ -666,3 +666,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#562](https://github.com/DenisSergeevitch/whales2human/pull/562). No discovery changed. [Remembered onset](theories/current/when-known.md) saved 0.02707 bits per recorded return. In review 94.4% of the gain was beyond the control’s reach and both clustered intervals crossed zero. Inconclusive.*
 
+*Reviewed 2026-12-21 in [#563](https://github.com/DenisSergeevitch/whales2human/pull/563). No discovery changed. [T-563 Sparring direction](theories/current/sparring-sign.md) left only three resolved targets in scene 8 and no disagreement with reversal.*
+

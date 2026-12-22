@@ -13364,3 +13364,22 @@ MCSE is the Monte Carlo standard error as a fraction. The first
 comparison uses 500-label batches and the second draws each hit
 by inverting the return distribution. No reassignment of real outcomes.
 
+## T-563 Sparring direction
+
+[Plan](sparring-sign-plan.md) · [Diagnostic](sparring-sign-check.md)
+· [Result](../theories/current/sparring-sign.md) · [Source](../SOURCES.md#s130-mauritius-sparring).
+Use the [T-137 environment](#sparring-tempo) with Python 3.14 and the
+pinned v1 article. The reader verifies the hash and eight stem counts.
+
+```sh
+curl -fLsS https://arxiv.org/pdf/2609.12593v1 -o "$D/berkenbaum-v1.pdf"
+"$D/spar-env/bin/python" -I experiments/sparring_sign.py "$D/berkenbaum-v1.pdf" --rows
+```
+
+Expect 13, 3, 4 and 8 resolved targets in scenes 3, 8, 4 and 9.
+Of these 10, 3, 4 and 6 force reversal under the ordering diagnostic.
+Each stem line gives scene, recipient, one-based mark from the left,
+status and, where available, partner mark, partner change, own change
+and outcome in columns. Negative means faster. Rotation is undefined
+(nan) for a singleton. Omit --rows for summaries. No manual scoring.
+
