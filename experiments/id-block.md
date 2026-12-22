@@ -70,20 +70,14 @@ callers localized independently on new receivers and allow abstention.
 
 ## Replay
 
-Follow the [#1395 setup](https://github.com/alitsvin/whales2human/blob/c9ee6374f7b2403bd139ad3f46ed9d5989c07e68/experiments/id-waveform.md)
+Follow the [#1395 setup](id-waveform.md)
 for Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise
 et al. [S07](../SOURCES.md#s07-wham-clips), DSWP mono clips 1–362,
 revision a2e5d6dd, CC BY 4.0. Use Python 3.8.1, NumPy 1.18.4, SciPy
 1.4.1 and scikit-learn 0.22.2.post1. Inspect the pinned scripts before running.
 
 ```sh
-git fetch https://github.com/alitsvin/whales2human.git c9ee6374f7b2403bd139ad3f46ed9d5989c07e68 4a8b4ddde1323ccc2c9c090cfe780b99827a2622
-wave=$(mktemp experiments/wave.XXXXXX)
-git show c9ee6374f7b2403bd139ad3f46ed9d5989c07e68:experiments/id_waveform.py > "$wave"
-pulse=$(mktemp experiments/pulse.XXXXXX)
-git show 4a8b4ddde1323ccc2c9c090cfe780b99827a2622:experiments/id_pulse.py > "$pulse"
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_block.py ../inputs "$wave" "$pulse"
-rm "$wave" "$pulse"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_block.py ../inputs experiments/id_waveform.py experiments/id_pulse.py
 ```
 
 A separate implementation on the same extracted data reproduced the primary counts.
@@ -108,7 +102,8 @@ and 0%, averaging 49.73%. Nearest median gets 33/33 on 5703 and 5727
 but 43/70 on 5560 and 5561, where always choosing 5560 gets 44/70.
 These post hoc comparisons reuse all four dates.
 
-Run the [review checks](https://github.com/alitsvin/whales2human/blob/2a43d2c8328a99713644f3a027bfd279f8c2ff11/experiments/id_pulse_checks.py) alongside the pinned id_pulse.py, passing the same data root and waveform script. Read the earlier-only section.
+The [review checks](id_pulse_checks.py) use the merged scripts from #1399. Run
+`OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_pulse_checks.py ../inputs experiments/id_waveform.py`. Read the earlier-only section.
 
 ## Post hoc check on the first appearance of a label
 
