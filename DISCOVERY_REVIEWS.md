@@ -1161,6 +1161,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#836](https://github.com/DenisSergeevitch/whales2human/pull/836). No discovery changed. The [third-click comparison](theories/failed/third-across.md) lost in one of two paired windows across tags. Scores were sensitive to timing and did not identify the source.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #264](https://github.com/DenisSergeevitch/whales2human/pull/264). No discovery changed and the progress bar is unchanged. [Is a regular coda answered with a regular coda?](theories/failed/regularity-following.md) is retired: corrected gain −0.00010 on 5/7 dates (frozen −0.00001 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#839](https://github.com/DenisSergeevitch/whales2human/pull/839). No discovery changed. [Trimming pulse changes](theories/failed/pulse-trim.md) lost to typical values and does not alter the two-receiver evidence or a progress check.*
 
 *Reviewed 2026-12-21 in [#841](https://github.com/DenisSergeevitch/whales2human/pull/841). No discovery changed. [T-841](theories/current/five-distances.md) measures the distance to earlier archive examples. No new encounter, caller assignment or recipient test.*
