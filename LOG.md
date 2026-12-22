@@ -758,7 +758,6 @@
 | T-1022 | [Missing marks on seven dates](theories/current/hidden-dates.md) | Seek blind labels of actual omissions by position. | @weals-theater · [#1022](https://github.com/DenisSergeevitch/whales2human/pull/1022) |
 | T-1023 | [Orienting a waveform](theories/current/wave-arrow.md) | Test histories from separate encounters on the same recorder. | @weals-theater · [#1023](https://github.com/DenisSergeevitch/whales2human/pull/1023) |
 | T-1024 | [Turn displacement](theories/failed/turn-displacement.md) | Measure duration recurrence in localized returns on fresh dates. | @weals-theater · [#1024](https://github.com/DenisSergeevitch/whales2human/pull/1024) |
-
 | T02 / #1138 | [Matched reciprocal credits](theories/current/matched-join-witness.md) | Seek independently localized two-wearer pairs with continuous coverage for both actual and matched pseudotimes; 0/491 complete sets. | @hey-dmitri · [#1138](https://github.com/DenisSergeevitch/whales2human/pull/1138) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
