@@ -1118,6 +1118,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @ZabelinK · [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031) | [T02 · Who starts first and when each role starts](experiments/margin-timing.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for local tracks, cross-tag screening and both next starts. Reuse dates from Sharma et al. [S01](#s01-dominica-dialogues). Same inputs as [#980](https://github.com/DenisSergeevitch/whales2human/pull/980), with an additional score for the later role. |
 | 2026-12-20 | @vezmenov · [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305) | [T-305](theories/failed/jocasta.md) | [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) · Align 12 May 2016 plotted buzzes and coda spans to pressure using both files and nine matched coda shapes. Test the one-minute depth forecast. |
 | 2026-12-20 | @vezmenov · [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365) | [T01](theories/failed/azores-angles.md) | [S365O](#s365o-azores-arrival-angles). Compare printed clocks, extract dive breaks and test earlier acoustic marks on five tags with two readers. |
+| 2026-12-20 | @vezmenov · [PR #378](https://github.com/DenisSergeevitch/whales2human/pull/378) | [T01](theories/failed/slow-ascent.md) | [S378O](#s378o-male-slow-clicks), [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Extract male slow-click groups, check elapsed time and forecast another tag’s five-minute depth from earlier motion. Reuse 18 July 2005 and train on other S23 baselines. Consult [S148M](#s148m-norwegian-minute-records) elapsed coverage and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157) only to consider alternate clocks for a reported audio gap. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6018,6 +6019,20 @@ Dominica example. Article © the authors,
 [Glider overlap](theories/current/glider.md) reads marker positions
 from a local PDF and computes forecast and sensitivity statistics.
 No figure, altered figure, extracted dataset or source audio included.
+
+## S378O Male slow clicks
+
+**Cláudia Oliveira, Magnus Wahlberg, Mark Johnson, Patrick J.
+O. Miller and Peter T. Madsen** (2013).
+[The function of male sperm whale slow clicks in a high latitude habitat](https://doi.org/10.1121/1.4795798),
+*Journal of the Acoustical Society of America* 133, 3135–3144.
+[Author-hosted PDF](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/05/oliveira_et_al_2013.pdf#page=4)
+SHA-256 `2bc4c8d9592f68213277fa16a3365528c160f3ddac654ffec554d24b6989f2e1`.
+Credit the Norwegian field team and Oliveira et al. for identifying
+wearer slow clicks by arrival angle. Use Tables I and II and Figure
+2b–d for duration, timing, group counts and alignment with S23.
+© 2013 Acoustical Society of America. No separate reuse license
+assumed. Link only. No figure, waveform or original series included.
 
 ## Adding credit
 
