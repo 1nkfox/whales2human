@@ -73,4 +73,27 @@ python3 -I experiments/endings_rescore.py --birth "$D/S05/Haifa_annotations.csv"
 
 The [birth table](birth-layers.md) can be recovered from the article workbook. First free recovered 68/77 same-label successors after hits. The [#159 rule](https://github.com/DenisSergeevitch/whales2human/pull/159) recovered all 77 from timing alone.
 
+## Which call comes next?
+
+In [#1165](https://github.com/DenisSergeevitch/whales2human/pull/1165),
+@aumkara checked how much the result depends on the next annotation.
+In [Dominica](../../experiments/ending-interval-audit.md), removing
+possible duplicates first can stretch a 2.986 s interval to 20.982 s.
+Record the next start on each recorder before deciding which view to keep.
+
+In the [birth encounter](../../SOURCES.md#s05-birth-encounter),
+[#167](moved-boundary.md) joined sequences across gaps under 600 ms.
+Of 76 matched forecasts, 57 still succeeded against 33 expected.
+[Changing three links](../../experiments/ending-interval-audit.md#three-links-change-the-score)
+keeps every click and each segment's number of short gaps. One forecast
+now gets five more clicks. The 56 remaining successes against the same
+33 expected retain 77.09% of the original advantage, down from 80.45%.
+The failed control in #167 still leaves the test without a verdict.
+
+On continuous audio, first check whether the sequence across the
+[106.58 ms gap in CETI23-287](../../experiments/ending-interval-audit.md#a-short-stretch-to-check-first)
+comes from one source. The earlier call serves as a comparison 20 times.
+Keep the scores hidden from annotators. A shared track alone cannot
+identify the caller or establish silence between calls.
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
