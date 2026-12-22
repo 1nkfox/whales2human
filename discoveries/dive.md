@@ -68,8 +68,6 @@ The two trips the sound won against the 0.9 m/s movement rule had descent speeds
 
 The [record-end check](dive-right-edge.md) found no additional annotated wearer forecasts after dropping the fixed 1,205-second follow-up gate on the development tags.
 
-**Next held test.** Every public tag with depth has now been used. A [frozen package](../experiments/w02-steward/README.md) lets a data holder apply this rule unchanged to unreleased tags and return only counts per date. Its self-test reproduces the counts above. @egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR).
-
 ## How we read the tag
 
 - Use the development dates and usable tag-wearer assignments with at least five clicks. Exclude ambiguous duplicate assignments and conflicting click times. An excursion runs between sustained visits to the shallow band. Require at least 20 minutes plus five seconds of future coverage.

@@ -4,26 +4,29 @@
 
 ## For the data holder (one page)
 
-**What it is.** One frozen rule from [W02](../../discoveries/dive.md), run on your own computer. When a tagged sperm whale's coda starts fast (first to fifth click in under 0.5 s), does the caller stay below 10 m for at least 20 minutes? On the development tags this held on 19 of 20 fast openings against 2 of 25 slower ones. Every public tag with depth has now been used, so only unreleased tags can test the rule on new dates. The script prints counts. No data leaves your machine unless you send the printout.
+**What it is.** One frozen rule from [W02](../../discoveries/dive.md), run on your own computer. When a tagged sperm whale's coda starts fast (first to fifth click in under 0.5 s), does the caller stay below 10 m for at least 20 minutes? On the development tags this held on 19 of 20 fast openings against 2 of 25 slower ones. On six later dates it was 9 of 9 against 4 of 9, short of the planned 80 %, and the whale's own descent speed predicted the dives as well ([#876](https://github.com/DenisSergeevitch/whales2human/pull/876)). No public tag has a continuous depth record together with wearer-attributed codas on a date the rule has not already been scored on, so only unreleased tags can test it on new dates. The script prints counts. No data leaves your machine unless you send the printout.
 
-**What you need.** Python 3.9 or later with NumPy and SciPy. No network. Per tag:
+**What you need.** Python 3.9 or later with NumPy and SciPy, best in a virtual environment (`python3 -m venv v && v/bin/pip install numpy scipy`, then run `v/bin/python -I ...`; the `-I` flag hides packages installed with `pip --user`). No network. Per tag:
 
 - depth in metres (or pressure converted to depth with your calibration), sampled at a regular rate on the tag clock;
 - coda annotations on the same clock, saying which codas the tag wearer made, and including the other whales' codas;
-- the recording date. Optional: a documented release time, and clock offsets between tags of the same day.
+- the recording date;
+- for tags that share a day, a clock offset for each (required: without it, a descent two tagged whales made together cannot be found);
+- optionally, a documented time when the tag came off the animal.
 
-**Which tags.** Any tag except those from the 14 dates already public (2014-04-16, 04-24, 04-29; 2015-03-02, 03-19, 03-26, 03-31, 04-01, 04-07, 04-10; 2016-04-12, 04-24, 05-12, 05-13) and the 27 deployments of the public Jacobs et al. (2024) release; the script refuses those. Please also leave out tags on which you have already compared coda timing with the time to the next surfacing. A decisive run needs about **20 trips on 3 or more new dates** (a trip is the first eligible wearer coda of a deep excursion). At past yields that is about 4 to 9 recording days. The inventory step counts this for you.
+**Which tags.** Any tag except those from the 14 dates whose tag depth and dialogue annotations are already public (2014-04-16, 04-24, 04-29; 2015-03-02, 03-19, 03-26, 03-31, 04-01, 04-07, 04-10; 2016-04-12, 04-24, 05-12, 05-13); the script refuses those dates. Please also leave out the 27 deployments of the public Jacobs et al. (2024) release and any tag on which you have already compared coda timing with the time to the next surfacing. A decisive run needs about **20 trips on 3 or more new dates**, counting a descent shared by two tagged whales once (a trip is the first eligible wearer coda of a deep excursion). At past yields that is about 4–5 recording days like the 2014–2015 development dates, or about 10 like the later dates. The inventory step counts this for you.
 
 **Steps.**
 
 1. Convert your files to the schema below.
-2. `python3 -I w02_steward.py --inventory DIR`. It counts eligible trips per date and does not look at any outcome. Run it as often as you like while choosing tags, until it prints `plan request (...): met`.
-3. `python3 -I w02_steward.py --score DIR`, **once**, on the same files.
-4. Send the printed block, or post it in the request thread.
+2. `python3 -I w02_steward.py --inventory DIR`. It counts eligible trips per date and does not look at any outcome. Run it as often as you like while choosing tags, until it prints `plan request (...): ... met` and no warning.
+3. Post the last inventory printout in the request thread. It holds input hashes and trip counts, no outcome.
+4. `python3 -I w02_steward.py --score DIR`, **once**, on the same files.
+5. Send the score printout, or post it in the request thread.
 
-**Time.** Conversion with your own scripts: probably an hour or two. Each run takes seconds (about 10 s for 12 tags on a 2019 laptop).
+**Time.** Conversion with your own scripts: probably an hour or two. Each run takes seconds to minutes (about 10 s for 12 tags on a 2019 laptop; the coda comparison between tags of one day grows with the square of their coda counts).
 
-**What we see.** Only the printout: counts per date with an opaque label and the year (D1, D2, ...), the totals, the verdicts and SHA-256 hashes of the inputs. No times, depths, tag names, coda keys, positions or identities. The script writes no file. You can check that by reading it (about 500 lines) or with `self_test.py`.
+**What we see.** Only the printout: the number of tags, dates and coda rows; for each date, in date order with its year (D1, D2, ...), the trips and how many were fast, slower, away and correctly forecast (on a date with one trip, that is the trip's own result); the totals, the verdicts, and SHA-256 hashes of the inputs, the runner and the trip table. No times, depths, tag names, coda keys, positions or identities. If you have few deployments in a year, the date order may let a reader guess which day is which. The script writes no file, and its error messages name the input file and line, never its path. You can check that by reading it (about 650 lines) or with `self_test.py`.
 
 ### Input schema (one folder)
 
@@ -32,14 +35,14 @@
 | Column | Meaning |
 | --- | --- |
 | `tag` | Any key you like (never printed) |
-| `date` | Recording date, `YYYY-MM-DD` (only the year is printed) |
+| `date` | Local calendar date of tag-on, `YYYY-MM-DD` (only the year is printed). This date is what the script checks against the spent dates |
 | `depth_file` | Path of the tag's depth file, relative to the folder |
 | `fs_hz` | Depth sample rate |
 | `t0_s` | Tag-clock time of the first depth sample (default 0) |
-| `release_s` | Optional. Documented release time on the tag clock (recovery, VHF or logger record). The script stops 30 s before it. Leave blank if unknown: the record then ends 60 s after the last sample deeper than 10 m |
-| `clock_offset_s` | Optional but important when two tags share a date: seconds to add to this tag's clock to reach a clock common to that date |
+| `release_s` | Optional. When the tag came off the animal, on the tag clock, from tag records; not the recovery time. The script stops 30 s before it, and in any case 60 s after the last sample deeper than 10 m. Leave blank if unknown |
+| `clock_offset_s` | Required when two tags share a date: seconds to add to this tag's clock to reach a clock common to that date. Do not take it from tag-on wall-clock times without checking it against shared codas: in the public 2015 data those are off by one hour for two pairs. Where the script can estimate an offset from shared codas it uses its own estimate and prints how many of yours disagree |
 
-Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, positive downwards. Leave a line blank for a missing sample. Any regular rate works; W02 used 10 Hz. Below 2 Hz the rule's 0.5 s median smoothing has no effect (plan, "Which rule is frozen").
+Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, positive downwards. Leave a line blank for a missing sample. A trip whose 20-minute window contains a gap and no observed surfacing is excluded as undetermined, and the score prints the verdict with such trips counted as away and as back; the script never treats a gap as time at depth. Any regular rate works; W02 used 10 Hz. At 2 Hz or below the median smoothing has no effect; at 2.5–6 Hz it spans 0.6–1.2 s (plan, "Which rule is frozen" and amendment 2).
 
 `codas.csv`, one row per coda:
 
@@ -50,107 +53,62 @@ Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, posit
 | `wearer` | `1` if the tag wearer made it, `0` if another whale did, blank if unknown |
 | `start_s` | First click, tag clock, seconds |
 | `ici_s` | The inter-click intervals in seconds, separated by spaces |
-| `n_clicks` | Optional; defaults to the number of intervals plus one |
+| `n_clicks` | Optional; defaults to the number of intervals plus one (`5` and `5.0` both work) |
 
 ### Converting common formats
 
-- **DTAG `prh` files** (`p` in metres, `fs`): `prh_to_depth()` in [`convert_public.py`](convert_public.py) writes the depth file and returns `fs`. When coda times are seconds from the start of the recording, as in DSWP annotations (`TsTo`), `t0_s` is 0.
-- **CETI logger exports**: convert pressure to depth with your own calibration, put it on a regular grid (blank for gaps), and set `t0_s` to the time of the first sample on the clock of the coda annotations.
-- **Coda tables** such as DominicaCodas (`TsTo`, `nClicks`, `ICI1`...): `start_s` = `TsTo`, `ici_s` = the intervals, `wearer` from the focal flag. `table_to_codas()` in the same file writes the rows. For click-time lists, `start_s` is the first click and `ici_s` the differences.
+- **DTAG `prh` files** (`p` in metres, `fs`): `prh_to_depth()` in [`convert_public.py`](convert_public.py) writes the depth file and returns `fs`. It reads MATLAB files up to v7; v7.3 (HDF5) files and animaltags `.nc` files need an HDF5 or netCDF reader instead. When coda times are seconds from the start of the recording, as in DSWP annotations (`TsTo`), `t0_s` is 0, provided `p` starts at the start of the audio (a prh trimmed to tag-on needs its trim as `t0_s`).
+- **CETI logger exports**: convert pressure to depth with your own calibration, put it on a regular grid (blank for gaps), and set `t0_s` to the time of the first sample on the clock of the coda annotations. Epoch seconds are fine if `start_s` and `t0_s` use the same clock.
+- **Coda tables** like the S19A retagged table (`Tag`, `TsTo`, `nClicks`, `ICI1`..., `Focal`): `start_s` = `TsTo`, `ici_s` = the intervals, `wearer` from `Focal`. `table_to_codas()` in the same file writes the rows. For click-time lists, `start_s` is the first click and `ici_s` the differences.
 - Use the caller attribution you would use anyway, made without looking at the dives. Keep the other whales' codas: the script needs them to screen out disputed or doubled credits and to estimate clock offsets.
 
 ## For the maintainer
 
-**What is frozen.** The rule is the one #876 tested ([`w02-later-plan.md`](../w02-later-plan.md), implemented by [`w02_later.py`](../w02_later.py) at the #876 merge). The runner copies its selection and scoring code. The [plan](plan.md) adds one stricter guard: shared descents of two tagged whales count once (G1, from #876's second review), and the reported outcome is the weaker of the verdict with and without G1. It also fixes the order of a run: an outcome-blind inventory as often as needed, then a single score run on the same input hashes.
+**What is frozen.** The rule and the verdict are the ones #876 tested ([`w02-later-plan.md`](../w02-later-plan.md), implemented by [`w02_later.py`](../w02_later.py) at the #876 merge), on all trips. The runner copies its selection and scoring code. Beside the verdict it prints the count with each descent shared by two tagged whales counted once, which #876's second review asked to see, using the 120 s link of #876's post hoc review script, and how many trips are on tags of one day without a common clock. The [plan](plan.md) also fixes the order of a run: an outcome-blind inventory as often as needed, posted publicly, then a single score run on the same input hashes. Its amendment 2 lists every change made after two reviews, before any holder data, and every difference between the plan text and the code.
 
-**Self-test.** `self_test.py` converts #876's public inputs and runs the runner on them. It reproduces every published count: development 19/20 against 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, and 44 of 45 manifest rows (1550 for 1553); later dates 14 trips, 9/9 against 2/5, p 0.02747, HELD; with sw103a 18 trips, 9/9 against 4/9, 14/18, movement 16/18, p 0.01471, WEAKENED. It also reproduces #876's readouts: Clopper–Pearson 52.4–93.6 %, always "away" 13/18, the 6 disagreements, without 1 April FAILED, and the two shared 1 April descents. The runner's trips are identical to `w02_later.py`'s, trip by trip. Without `--allow-spent` it refuses these dates.
+**Self-test.** `self_test.py` converts #876's public inputs and runs the runner on them. It reproduces every published count: development 19/20 against 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, and 44 of 45 manifest rows (1550 for 1553); later dates 14 trips, 9/9 against 2/5, p 0.02747, HELD; with sw103a 18 trips, 9/9 against 4/9, 14/18, movement 16/18, p 0.01471, WEAKENED. It also reproduces #876's readouts: Clopper–Pearson 52.4–93.6 %, always "away" 13/18, the 6 disagreements, without 1 April FAILED, the two shared 1 April descents, one trip per shared descent (16 trips, p 0.0288), and the 30-minute sensitivity on step 1 (14 trips, HELD). The runner's trips are identical to `w02_later.py`'s, trip by trip. Without `--allow-spent` it refuses these dates. 86 checks, all pass; those marked "regression pin" pin the runner's own new numbers.
 
-**How a result would be recorded.** We would put the holder's printout, unedited, into a new PR under `experiments/w02-steward/`, with a LOG row, a DISCOVERY_REVIEWS entry and a "held test on new tags" section in [dive.md](../../discoveries/dive.md). The runner hash in the printout must equal the committed file's, and the inventory and score printouts must show the same input hashes. Only `CALLER OUTCOME: HELD` would lead us to propose moving CALLER from *found* to *held*. The decision would stay with the maintainer.
+**A latent issue in the merged code.** `w02_later.py` counts a missing depth sample as deeper than 10 m, so a surfacing inside a gap would be scored as a 20-minute stay. None of the 22 public depth files has a missing sample, so this never acted on #876's numbers. The runner treats such a trip as undetermined (plan, amendment 2); `w02_later.py` is not edited here.
+
+**How a result would be recorded.** We would put the holder's printouts, unedited, into a new PR under `experiments/w02-steward/`, with a LOG row, a DISCOVERY_REVIEWS entry and a "held test on new tags" section in [dive.md](../../discoveries/dive.md). The runner hash in the printout must equal the committed file's, and the score printout must show the same input hashes as the inventory posted before it. We would propose moving CALLER from *found* to *held* only if the verdict is HELD, the plan's request is met, the inventory was posted before the score run, and a second analyst named by the maintainer re-ran the package on the inputs under the holder's terms and reproduced every hash and count. Otherwise we would record the result without proposing a bar change. The decision would stay with the maintainer.
 
 **What it can show.** That the opening forecast held, or did not, on recordings that were not used to choose the rule, under the same thresholds as #876.
 
 **What it cannot show.**
 
-- Others cannot replay a holder-only run. We can check the arithmetic and the code version, but not the inputs, the caller attribution, or that the tags were chosen before scoring.
+- Others cannot replay a holder-only run. We can check the arithmetic and the code version, but not the inputs, the caller attribution, or that the tags were chosen before scoring; the posted inventory and a second analyst narrow this.
 - It does not separate the opening from the caller's movement. On the later dates movement matched or beat the rule (#876), so a held result would leave CALLER short of *settled*.
 - A failure on another population or tag type could reflect calibration or annotation differences as well as the whales.
 
 **What would make it checkable.** The holder could publish, with the counts:
 
-1. the full printout, which carries SHA-256 hashes of every input file, of the runner, and of the trip table (tag, coda key and the three decisions);
-2. a statement of how tags were chosen, and that the inventory and score runs used the same inputs;
+1. both printouts, which carry SHA-256 hashes of every input file, of the runner, and of the trip table (tag, coda key and the three decisions, salted with a hash of the inputs so it cannot be checked by guessing);
+2. a statement of how tags were chosen;
 3. later, or to a named second analyst under the same terms, the inputs themselves. Re-running would then have to reproduce every hash and count.
 
-**Precedent and routing.** The T01 data page ([paired-data.md](../../theories/current/paired-data.md), #147) already proposes that "an owner could run the frozen check privately". The open [#1476](https://github.com/DenisSergeevitch/whales2human/pull/1476) lists the holders' tags as outreach targets. Requests to Project CETI and DSWP are coordinated in the [#26 thread](https://github.com/DenisSergeevitch/whales2human/pull/26), the S28V audio request in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63), and new data in issue [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062). This package adds no new contact.
+**Do not spend the candidate tags.** Depth at echolocation clicks for `sw18_140a/b` is public (S429C) and their coda worksheets are too (S04). Please do not approximate W02 on them from those files: that would use up the best candidate tags for this test.
+
+**Precedent and routing.** The T01 data page ([paired-data.md](../../theories/current/paired-data.md), #147) already proposes that "an owner could run the frozen check privately". The open [#1476](https://github.com/DenisSergeevitch/whales2human/pull/1476) lists the holders' tags as outreach targets. Requests to Project CETI and DSWP are collected in the [#26 thread](https://github.com/DenisSergeevitch/whales2human/pull/26), which asks that each analysis add what it needs there; the S28V audio request is in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63), and new data in issue [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062). This package adds no new contact.
 
 ## Replay
 
-Set `D` to a folder that holds `S01/sperm-whale-dialogues.csv`, `S01/retag.csv` (the S19A table) and the 22 `S06/*prh*.mat` files of [`w02-later.sha256`](../w02-later.sha256), and `W` to an empty work folder outside the checkout.
+Set `D` to a folder that holds `S01/sperm-whale-dialogues.csv`, `S01/retag.csv` (the S19A table) and the 22 `S06/*prh*.mat` files of [`w02-later.sha256`](../w02-later.sha256), and `W` to an empty work folder outside the checkout. Use a Python with NumPy and SciPy (see above). On a checkout that converts line endings (Windows), download the raw runner or compare its printed hash with the one below before scoring.
 
 ```sh
 (cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
 python3 -I experiments/w02-steward/power.py                     # design calculation 1
 python3 -I experiments/w02-steward/self_test.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
-    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"      # ends with ALL PASS
-python3 -I experiments/w02-steward/power_dates.py "$W"          # design calculation 2
+    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"      # ends with ALL PASS (86 checks)
+python3 -I experiments/w02-steward/power_dates.py "$W"          # design calculation 2, version 2
 python3 -I experiments/w02-steward/w02_steward.py --score "$W/a1" --allow-spent
 ```
 
-Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3. The self-test takes about 90 s, `power.py` 15 s and `power_dates.py` 50 s. The last command prints the example block below, marked as a replay on spent dates.
+Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3. The self-test takes about 150 s, `power.py` 15 s and `power_dates.py` 55 s. The last command prints the example block below, marked as a replay on spent dates.
 
 <details><summary>Example printout (public later dates with sw103a, a replay)</summary>
 
 ```text
-W02 holder run · SCORE (run once) · rule experiments/w02_later.py at the #876 merge (26405685)
-runner sha256 0de50e138ed9cbeacd93f14109717ba86e801f871563a5f68ec7a87505624a9e · Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3
-inputs: 10 tags on 7 dates; years 2015, 2016
-  tags.csv  927246ee1a8c615e361a4b6efe47b36a4859fc5caa120bba5fa449b1669f887b
-  codas.csv 0370e0b35347a5458f68723dd3de4b77b19472870be88dc669d982f484aa6ecf
-  depth file 1: 018dd4ef4cae772d8cef81dfeff71c3804d064bd709ccd4dbd535a56148c534a
-  depth file 2: 199a778e472ff4b3695ca0cda401b6450dc68cf408abe5559f37abeb77156aca
-  depth file 3: 5c12836e4dc173c456f7d7a368006a7092c0fa5e9dfff364d99bb83ddac319fa
-  depth file 4: 88a9355f9b34e4466162ac896c6b22578c405c0fb3403b5809cbfc75ed631f85
-  depth file 5: 9ee1fe3c0eaca5157921c1f6ec5e985fab00fe76c872a7c412fa7557f26d5731
-  depth file 6: ac81c2966948f91cb79dc99e93b80c544bb20ab0150f2fc96f54bbbb672b1ec8
-  depth file 7: b783f80255b10cc456cfe2032ba3f898dabc8cf5bccf6a709fe7dec8a01f76fd
-  depth file 8: bfa2f2e660979a8a2e196fed3ac4739a4e3d07aa89798208a829998b0c94c21e
-  depth file 9: d398848a493d3a4944b6085da78bb03617cccb928f4e8c3fcc9b6d9ecbdbcef0
-  depth file 10: d551ab4fa90fe8fec3fee99dbb1ab4c0d9babe0c7f828e450d9c15dd112584e6
-  inputs digest e9f02b5d0c5bdd0eb9ae4101c359296694c5ab6dd1bffa187b05974c391adedf
-SPENT DATES: 10 tag(s) are on already-scored dates. This is a replay, NOT a held test.
-codas: 308 wearer rows, 636 other or unattributed rows; 56 rows excluded by the duplicate and click-conflict screens
-selection: eligible call excluded (duplicate or conflict) 2
-G1 shared descents: 2 linked trip pairs, 1 unaligned same-date tag pairs with trips, 1 tags dropped
-
-per date: trips · fast away/fast · slower away/slower · sound correct · movement correct
-  D1 (2015): 7 · 5/5 · 0/2 · 7 · 6
-  D2 (2015): 1 · 1/1 · 0/0 · 1 · 1
-  D3 (2015): 4 · 2/2 · 1/2 · 3 · 4
-  D4 (2016): 4 · 0/0 · 2/4 · 2 · 4
-  D5 (2016): 0 trips
-  D6 (2016): 1 · 1/1 · 0/0 · 1 · 0
-  D7 (2016): 1 · 0/0 · 1/1 · 0 · 1
-
-FROZEN RULE, all trips: 18 trips on 6 dates; fast 9/9 away, slower 4/9 away; difference +0.556; sound 14/18; movement 16/18; Fisher one-sided p 0.01471; WEAKENED
-FROZEN RULE, after G1:  14 trips on 6 dates; fast 5/5 away, slower 4/9 away; difference +0.556; sound 10/14; movement 12/14; Fisher one-sided p 0.06294; WEAKENED
-CALLER OUTCOME (weaker of the two): WEAKENED
-  (spent dates: a replay, not a held test)
-
-reported, not deciding:
-  sound 14/18, Clopper-Pearson 95% 52.4% to 93.6%; always 'away' 13/18
-  largest date 7/18 trips
-  without D1 (2015): FAILED
-  without D2 (2015): WEAKENED
-  without D3 (2015): WEAKENED
-  without D4 (2016): HELD
-  without D6 (2016): WEAKENED
-  without D7 (2016): HELD
-  within-tag exchange: expected correct 11.17; assignments reaching 14: 1/12
-  movement (descending >= 0.9 m/s): correct 16/18; disagreements 6, sound right 2, movement right 4
-  not descending: fast 2/2 away, slower 0/5 away
-  descending: fast 7/7 away, slower 4/4 away
-
-trip-table commitment sha256 12ed71866d9f5876ae23f2635a330ea7b094d5c40b2cec3d3275540ad56b2e96
+EXAMPLE
 ```
 
 </details>

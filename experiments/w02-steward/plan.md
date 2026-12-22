@@ -143,3 +143,79 @@ G1 links the two 1 April 2015 descents that #876 review 2 found (lines 2645 with
 | All 13 dates | 6 | 24.9 | 0.73 | 0.80 | 0.87 | 0.003 / 0.88 |
 
 With whole dates as the unit, 20 trips kept by G1 still decide between the development effect (held 0.99) and no effect (held below 0.01, failed 0.83–0.91). Under the later-date effect most such runs give weakened, as in calculation 1. **The request stays at 20 trips after G1 on at least 3 new dates.** At the public yields that means about 4 dates like the development dates or 9 like the later ones.
+
+## Amendment 2 (2026-12-22, after two reviews, before any holder data)
+
+Nothing above is edited. Where this section and the text above differ, this section governs. No holder data exist and no holder has been contacted. Two adversarial reviews of the first version found the problems below; one of them reimplemented the runner and matched every trip. This amendment was written after we had seen the public G1 numbers of amendment 1, and it changes what decides the outcome. The change returns the decision to #876's frozen rule, and every number below is on spent dates.
+
+**1. The verdict is #876's frozen rule on all trips; G1 no longer decides.**
+
+- The reported outcome is the frozen verdict on all trips, as in #876. "The weaker of the two" (section "A guard for new data") no longer applies.
+- No tag is dropped. The unaligned-tag rule ("only the tag with more trips is kept") is withdrawn. It had no basis in #876, it dropped the tags least likely to share descents (sw106a/b and sw078a/b share no rhythm-matched codas at all), and its tie-break depended on the order of rows in `tags.csv`.
+- Beside the verdict, not deciding it, the score prints (a) the frozen rule with shared descents counted once, and (b) how many trips are on tags of one date that have no common clock. It also prints the number of linked trip pairs and of other trip pairs on aligned tags whose 20-minute windows overlap. (a) is the number #876's second review asked to see beside the verdict; #876 kept its all-trips verdict.
+- How (a) is counted. Trips on two tags of one date whose fifth clicks lie within 120 s on a common clock are linked (the link of #876's post hoc review script, `w02_later_review2.py`, section 3). Chains are joined, and the earliest trip of a chain on the common clock is kept; on an exact tie, the trip whose coda key has the smaller SHA-256. The common clock is built from the pair offsets, visiting tags in sorted key order. Nothing depends on the order of rows in the input files: the self-test reverses them and gets the same printout.
+- Clock offsets are now required: for every tag on a date with more than one tag, the holder gives `clock_offset_s`, or UTC tag-on times checked against shared codas. Both runs print a warning with the number of trips on tags without a common clock.
+- **Attribution corrected.** The section "A guard for new data", the README and the PR text of the first version say G1 is "from #876's second review". That was wrong. #876's second review asked to report one trip per shared descent beside the verdict, and the 120 s link is in #876's post hoc review script. Making it decide the outcome, and the unaligned-tag rule, were ours; both are withdrawn here.
+
+| Public set (replay) | Verdict: frozen rule, all trips | Reported: shared descents counted once | Trips on same-date tags without a common clock |
+| --- | --- | --- | ---: |
+| Development | 45 trips, fast 19/20 away, slower 2/25, HELD | 43 trips, 17/18 and 2/25, sound 40/43, HELD | 9 (sw106a/b, sw078a/b, sw078b/c) |
+| Later, step 1 | 14 trips, 9/9 and 2/5, p 0.02747, HELD | 12 trips, 7/7 and 2/5, sound 10/12, p 0.0455, HELD | 4 (sw100a/b) |
+| Later with sw103a | 18 trips, 9/9 and 4/9, p 0.01471, WEAKENED | 16 trips, 7/7 and 4/9, sound 12/16, p 0.0288, WEAKENED (#876 review 2's count) | 4 (sw100a/b) |
+
+Under the withdrawn rule, step 1 became WEAKENED (10 trips, p 0.083). That came only from the unaligned-tag rule, which dropped sw100b with its two fast trips, both away. Counting shared descents once leaves step 1 HELD.
+
+**2. Amendment 1, corrected.** Amendment 1 says the rule's wording "meant" that a dropped tag no longer competes. The original wording did not settle chains of unaligned pairs; we chose that reading after the public self-test. The first version kept 38 development trips (fast 14/15 away, slower 2/23, sound 35/38, HELD), because sw078c was dropped as well; the later sets were unchanged. Amendment 1 also lists sw078b/c among the pairs from which one tag "was dropped": after amendment 1 that pair dropped nothing, since sw078b was already dropped. Both versions are now moot, because no tag is dropped.
+
+**3. Missing depth.** `w02_later.py` treats a missing depth sample as deeper than 10 m (`nan_to_num(..., nan=99.0)`). No public input has a missing sample, so this never acted in #876, but it would score a surfacing inside a gap as a 20-minute stay. Now a trip with a missing sample in its 1,205 s window and no observed visit is undetermined and excluded. Its excursion stays used, as for a trip without coverage, so selection does not depend on the outcome. The score prints the verdict with every undetermined trip set to away and to back. The inventory counts trips with a missing sample in their window; that depends on where samples are missing, not on depth values. A gap over a surfacing also joins two excursions, which can only lose trips. A missing sample 6 s or 1 s before a call leaves no descent speed; such a trip counts as not descending, as in `w02_later.py`, and the number of such trips is printed. The merged `w02_later.py` keeps the old behaviour; this package does not edit it.
+
+**4. Release time.** `release_s` is when the tag came off the animal, from tag records, not a recovery or VHF time. The record stops 30 s before it, and the 60 s rule now applies in every case, so the window ends at the earlier of the two. In `w02_later.py` the 60 s rule applied only to tags without a flag. A late release time can therefore add no trip after detachment. The development trips are unchanged: with W02's flags, and with every release time set past the end of the record, the runner selects the same 45 trips as `w02_later.py`. A release time less than 60 s after `t0_s` is refused.
+
+**5. Clock offsets.** When a pair of tags has both holder offsets and a coda estimate, the coda estimate is used, as the frozen duplicate screen already does, and the number of pairs where the two differ by more than 2 s is printed. In the public data, tag-on wall-clock times are off by one hour for sw078a/c and sw090a/b.
+
+**6. Request and smaller runs.** The request stays: at least 20 trips with shared descents counted once, on at least 3 new dates, with a clock offset for every tag on a date with more than one tag. Both runs print whether the trip request is met and warn about tags without a common clock. The frozen floor (10 trips, 3 fast, 3 slower, 3 dates) still decides whether there is a verdict at all. A verdict from a run below the request is reported as "below the planned size" and does not by itself support *found → held*.
+
+**7. Run order and what comes back.** This replaces steps 3 and 4 of "The run, in a fixed order" and the first sentence of "What comes back".
+
+1. The holder converts its files.
+2. `--inventory`, as often as needed.
+3. The holder posts the last inventory printout (input hashes and trips per date, no outcome) in the request thread before the score run.
+4. `--score`, once, on the same inputs. The holder returns this printout; its input hashes must equal those of the posted inventory.
+
+We would propose *found → held* only if the verdict is HELD, the request is met, the inventory was posted before the score run, and a second analyst named by the maintainer re-ran the package on the inputs under the holder's terms and reproduced every hash and count. Otherwise we would record the holder's result in `dive.md` without proposing a bar change. The maintainer decides.
+
+**8. What the printout shows, stated exactly.** The number of tags, dates and coda rows (wearer, other, excluded). For each date, in date order with its year (D1, D2, ...), the trips and how many were fast, slower, away and correctly forecast; on a date with one trip, that is the trip's own result. The totals, the verdicts, the readouts, and SHA-256 hashes of the inputs, the runner and the trip table. No times, depths, tag names, coda keys, positions or identities. With few deployments in a year, the date order may let a reader guess which day is which. The trip-table commitment is now salted with a hash of the input files' contents, so nobody can check guessed trip lists against it from public worksheets; anyone who later holds the inputs can recompute it. Error messages name the input file and line, never its path.
+
+**9. Plan text and code: the complete list.** In addition to the three items under "Which rule is frozen":
+
+- (a) #876's frozen sensitivity, "exclude events whose 1,205 s window ends within the last 30 min of the window" (`w02-later-plan.md` line 28, printed by `w02_later.py`), is restored as a reported readout. On step 1 it gives 14 trips, HELD, as in #876.
+- (b) The runner skips a wearer row with fewer than four finite gaps; `w02_later.py` would stop with an error.
+- (c) `w02_later.py` reads at most 28 (S01) or 40 (S19A) gaps per row; the runner reads every given gap, so the 1 ms conflict screen sees every click of a long coda.
+- (d) Missing depth and missing speed (item 3), and the release time (item 4).
+- (e) The second listed item (an excursion is used up when its first call lacks coverage) can act only if a later wearer coda of the same excursion has an earlier fifth click, which needs overlapping wearer codas. Otherwise a later call has even less coverage.
+- (f) The median window is one sample at 2 Hz or below (Python rounds 0.5 to even), and spans 0.6–1.2 s at 2.5–6 Hz. Decimating the public depth to 5 Hz and to 2 Hz left every trip unchanged (review 2).
+
+**10. Errata.**
+
+- "No public tag with depth is left" (Why) and "no depth ... has ever been public for them" (Which tags qualify) are too broad. [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) lists depth at echolocation clicks for further Dominica tags, including `sw18_140a/b` (used in T-300 and the [companion-stop plan](../companion-stop/plan.md)). CETI 2024 and DSWP buzz-depth tables are public (#1476: no row at ≤ 10 m, no codas). [S744A](../../SOURCES.md#s744a-azores-click-trains) has continuous pressure for one 2017 Azores tag, with no wearer-attributed coda table recorded here. None has continuous depth through surfacings together with wearer-attributed codas on a date outside the 14, which the frozen outcome needs. **Please do not approximate W02 on `sw18_140a/b` from S04 and S429C: it would spend those tags for this test.**
+- #1476's 0 of 16 concerns T01's paired-data gate, not W02 data. It is cited here only for the holders' tags it names.
+- The 14 dates are all the dates of S06 v2, the S01 dialogue table and S19A. S01's `DominicaCodas.csv` has many more dates.
+
+**11. Design calculation 2, version 2** ([`power_dates.py`](power_dates.py), same seed and number of draws). Version 1 above scored only the trips G1 kept. Version 2 scores what decides now, the frozen verdict on all trips. It counts the request on trips with shared descents counted once, and it includes the later date that gave no trip. Dates are drawn with replacement, as a bootstrap; the script says why.
+
+| Dates drawn from | k | Mean trips | P(request met) | P(held) | P(held \| request met) | No effect: held / failed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development (7 dates, 45 trips) | 3 | 19.2 | 0.46 | 0.91 | 0.99 | 0.007 / 0.83 |
+| Development | 4 | 25.7 | 0.77 | 0.97 | 0.99 | 0.004 / 0.88 |
+| Development | 5 | 32.1 | 0.91 | 1.00 | 1.00 | 0.002 / 0.92 |
+| Later (7 dates, 18 trips) | 8 | 20.6 | 0.41 | 0.40 | 0.51 | 0.003 / 0.86 |
+| Later | 10 | 25.8 | 0.71 | 0.41 | 0.45 | 0.001 / 0.91 |
+| All 14 dates (63 trips) | 5 | 22.5 | 0.56 | 0.82 | 0.93 | 0.005 / 0.86 |
+| All 14 dates | 6 | 27.0 | 0.74 | 0.86 | 0.93 | 0.003 / 0.89 |
+| All 14 dates | 8 | 36.0 | 0.94 | 0.91 | 0.92 | 0.001 / 0.92 |
+
+Once the request is met, the development effect gives held 0.99–1.00, and no effect gives held below 0.01 (failed 0.83–0.92). With dates like the later ones, held is 0.45–0.51: the 80 % bar binds whatever the size. The development effect is the one W02's cut-offs were chosen on, so it is the optimistic case. The later dates are the only estimate from dates that were not used to choose the rule. Calculation 1 at 20 trips agrees (0.99, 0.93 pooled, 0.40–0.50 later). At the public yields the request takes 4–5 dates like the development dates (met with probability 0.77–0.91) or about 10 like the later ones (0.71). The "about 4 dates" of amendment 1 was a mean.
+
+**12. Self-test after this amendment.** `self_test.py` runs 86 checks, all pass, from a clean `git archive` of the branch. Every published count is unchanged, and the runner's trips are identical to `w02_later.py`'s on all three sets. Checks marked "regression pin" pin the runner's own new numbers. The new checks cover the shared-descent count (16 trips with sw103a is #876 review 2's published count; the development and step-1 counts are pins), the 30-minute sensitivity, invariance to row order and to a late release time, holder offsets one hour off, a depth gap over a surfacing, two tags of one day without a common clock, and refusals of bad inputs without a traceback or a path.
+
+**Seen since amendment 1:** the two reviews, the public numbers above, and the first version's development count. Still no unreleased tag.

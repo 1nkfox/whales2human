@@ -9,19 +9,25 @@
 3. Compares the runner trip by trip with experiments/w02_later.py on the same source files,
    and the development selection with experiments/dive-events.csv.
 4. Checks that the printed output holds no keys, times or dates, that the runner writes no
-   file, that spent dates are refused without --allow-spent, and runs a synthetic fresh data
-   set (inventory, then score, with holder clock offsets and a shared descent).
+   file, that spent dates and bad inputs are refused without a traceback or a path, that the
+   result does not depend on the order of input rows, clock shifts or a late release time,
+   and runs synthetic fresh data sets (holder clock offsets, a shared descent, a wrong
+   offset, a depth gap over a surfacing, two tags of one day without a common clock).
+
+Checks marked "regression pin" pin the runner's own new numbers; all others are published.
 
 WORK_DIR must be outside the checkout. Prints PASS or FAIL per check and exits 1 on any FAIL.
 Public data only: the source row numbers it prints are locators into public files.
 """
 import argparse
 import csv
-import math
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -29,11 +35,12 @@ sys.path.insert(0, str(HERE.parent))
 import w02_steward as R  # noqa: E402
 import convert_public as C  # noqa: E402
 
-FAILS = []
+FAILS, CHECKS = [], [0]
 
 
 def check(name, got, want):
     ok = got == want
+    CHECKS[0] += 1
     print(f"{'PASS' if ok else 'FAIL'}  {name}: {got}" + ("" if ok else f" (expected {want})"))
     if not ok:
         FAILS.append(name)
@@ -48,7 +55,7 @@ def counts(ev):
 
 def convert(a, which):
     out = Path(a.work) / which
-    subprocess.run([sys.executable, "-I", str(HERE / "convert_public.py"), "--dialogues", a.dialogues,
+    subprocess.run([sys.executable, "-I", "-B", str(HERE / "convert_public.py"), "--dialogues", a.dialogues,
                     "--retag", a.retag, "--tags", a.tags, "--set", which, "--out", str(out)], check=True)
     return out
 
@@ -80,35 +87,72 @@ def same_trips(mine, theirs):
     return a == b, len(a), len(b)
 
 
-def synthetic(work):
+def rewrite(src, dst, edit_tags=None, edit_codas=None, reverse=False):
+    """Copy an input folder, editing tags.csv / codas.csv rows with the given functions."""
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(src, dst)
+    for name, fn in (("tags.csv", edit_tags), ("codas.csv", edit_codas)):
+        with open(src / name, newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        fields = list(rows[0])
+        if fn:
+            rows = [fn(dict(r)) for r in rows]
+        if reverse:
+            rows = rows[::-1]
+        with open(dst / name, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows)
+    return dst
+
+
+def synthetic(work, name="synthetic", gap=False, extra=False, t2_offset=100.0):
     """A fresh-looking data set: 4 tags on 3 dates in 2019. Tags t1 and t2 ride two whales of one
-    group (t2's clock runs 100 s behind; the holder gives the offsets). Each tag hears both whales."""
+    group (t2's clock runs 100 s behind; the holder gives the offsets). Each tag hears both whales.
+    gap: the surfacing after t3's second excursion is missing from its depth file.
+    extra: a tag t5 on t3's date, with its own codas and no clock offset."""
     import numpy as np
-    root = Path(work) / "synthetic"
-    (root / "depth").mkdir(parents=True, exist_ok=True)
+    root = Path(work) / name
+    if root.exists():
+        shutil.rmtree(root)
+    (root / "depth").mkdir(parents=True)
     fs = 5.0
-    z, starts = [], []
+    z, starts, surf = [], [], []
     for dur in [45, 8, 45, 8, 45, 8, 45]:  # minutes per excursion: long, short, ...
+        surf.append((len(z), len(z) + int(600 * fs)))
         z += [2.0] * int(600 * fs)  # 10 min at the surface
         starts.append((len(z) / fs, dur > 20))
         n = int(dur * 60 * fs)
         ramp = np.minimum(np.arange(n) / fs * 1.5 + 2.0, 400.0)
         z += list(np.minimum(ramp, ramp[::-1]))
     z += [2.0] * int(1800 * fs)
-    plan = {"t1": ("2019-06-01", 0.0), "t2": ("2019-06-01", 100.0), "t3": ("2019-06-04", None),
+    plan = {"t1": ("2019-06-01", 0.0), "t2": ("2019-06-01", t2_offset), "t3": ("2019-06-04", None),
             "t4": ("2019-06-09", None)}
+    if extra:
+        plan["t5"] = ("2019-06-04", None)
     tags, codas, cid = [], [], 0
     for tag, (date, off) in plan.items():
-        lag = off or 0.0  # tag time = common time - offset
+        lag = 100.0 if tag == "t2" else 0.0  # tag time = common time - lag
+        zz = [repr(float(v)) for v in z[int(lag * fs):]]
+        if gap and tag == "t3":
+            a, b = surf[2]
+            for i in range(a - int(10 * fs), b + int(10 * fs)):
+                zz[i] = ""
         with open(root / "depth" / f"{tag}.csv", "w") as fh:
-            fh.write("depth_m\n" + "".join(repr(float(v)) + "\n" for v in z[int(lag * fs):]))
+            fh.write("depth_m\n" + "".join(v + "\n" for v in zz))
         tags.append([tag, date, f"depth/{tag}.csv", repr(fs), "0", "", "" if off is None else repr(off)])
         for start, long in starts:
+            if tag == "t5":  # its own whale, with gaps no other tag shares
+                cid += 1
+                gaps = " ".join(map(repr, [0.11] * 4 if long else [0.21] * 4))
+                codas.append([tag, f"c{cid}", "1", repr(start + 40.0), gaps, "5.0"])
+                continue
             gaps = " ".join(map(repr, [0.1] * 4 if long else [0.2] * 4))
             for who, t in (("A", start + 40.0), ("B", start + 43.0)):  # whale A wears t1 (and t3, t4); B wears t2
                 mine = (who == "B") if tag == "t2" else (who == "A")
                 cid += 1
-                codas.append([tag, f"c{cid}", "1" if mine else "0", repr(t - lag), gaps, ""])
+                codas.append([tag, f"c{cid}", "1" if mine else "0", repr(t - lag), gaps, "5.0"])
     with open(root / "tags.csv", "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["tag", "date", "depth_file", "fs_hz", "t0_s", "release_s", "clock_offset_s"])
@@ -139,8 +183,12 @@ def leaks(text, res):
 
 
 def run_cli(*args):
-    p = subprocess.run([sys.executable, "-I", str(HERE / "w02_steward.py"), *args], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, "-I", "-B", str(HERE / "w02_steward.py"), *args], capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr
+
+
+def no_hash_lines(out):
+    return [x for x in out.splitlines() if not re.search(r"\b[0-9a-f]{64}\b", x)]
 
 
 def main():
@@ -150,6 +198,7 @@ def main():
     a = ap.parse_args()
     if Path(a.work).resolve().is_relative_to(HERE.parent.parent.resolve()):
         raise SystemExit("WORK_DIR must be outside the checkout")
+    work = Path(a.work)
 
     expect = {
         "dev": {"trips": 45, "dates": 7, "fast": "19/20", "slower": "2/25", "sound": 42, "movement": 43},
@@ -158,39 +207,59 @@ def main():
         "a1": {"trips": 18, "dates": 6, "fast": "9/9", "slower": "4/9", "sound": 14, "movement": 16,
                "p": "0.01471", "diff": "+0.556", "verdict": "WEAKENED"},
     }
-    expect_g1 = {"dev": (40, "15/16", "2/24", 37, "HELD"), "later": (10, "5/5", "2/5", 8, "WEAKENED"),
-                 "a1": (14, "5/5", "4/9", 10, "WEAKENED")}
+    # one trip per shared descent: a1 is #876 review 2's published count; dev and later are regression pins
+    expect_once = {"dev": (43, "17/18", "2/25", 40, 41, "HELD"), "later": (12, "7/7", "2/5", 10, 10, "HELD"),
+                   "a1": (16, "7/7", "4/9", 12, 14, "WEAKENED")}
     folders = {}
     for which in ("dev", "later", "a1"):
         print(f"\n== {which}")
         folders[which] = convert(a, which)
         res = R.run(folders[which], allow_spent=True)
-        got = counts(res["events"])
+        ev = res["events"]
+        got = counts(ev)
         for k, v in expect[which].items():
             check(f"{which} {k}", got[k], v)
-        g1 = counts(res["kept"])
-        check(f"{which} after G1 (new, exploratory on spent dates)",
-              (g1["trips"], g1["fast"], g1["slower"], g1["sound"], g1["verdict"]), expect_g1[which])
-        ok, n1, n2 = same_trips(res["events"], original(a, which))
+        orig = original(a, which)
+        ok, n1, n2 = same_trips(ev, orig)
         check(f"{which} trip by trip identical to w02_later.py ({n1} vs {n2} trips)", ok, True)
+        check(f"{which} trips with missing depth, undetermined, without speed (none in public files)",
+              (int(sum(e["gap"] for e in res["trips"])), len(res["undetermined"]),
+               int(sum(e["speed"] != e["speed"] for e in ev))), (0, 0, 0))
+        o = counts(res["once"])
+        pin = "" if which == "a1" else ", regression pin"
+        check(f"{which} shared descents counted once (trips, fast, slower, sound, movement, verdict{pin})",
+              (o["trips"], o["fast"], o["slower"], o["sound"], o["movement"], o["verdict"]), expect_once[which])
+        if which != "dev":  # 30-min sensitivity of w02-later-plan.md line 28 (dev tags now also get the 60 s rule)
+            mine = sorted(e["row"] for e in ev if e["tail_min"] >= 30)
+            theirs = sorted(e["key"] for e in orig if e["tail_min"] >= 30)
+            check(f"{which} trips whose window ends >= 30 min before the attachment end, same as w02_later.py",
+                  (mine == theirs, len(mine)), (True, len(theirs)))
+        if which == "later":
+            check("later 30-min sensitivity verdict (w02_later.py --later: 14 events, HELD)",
+                  (len([e for e in ev if e["tail_min"] >= 30]), R.verdict([e for e in ev if e["tail_min"] >= 30])),
+                  (14, "HELD"))
+            o = R.summary(res["once"])
+            check("later one per shared descent p (regression pin)", f"{o[5]:.4f}", "0.0455")
         if which == "dev":
-            exp, reach, total = R.exchange(res["events"])
+            exp, reach, total = R.exchange(ev)
             check("dev within-tag expectation", f"{exp:.2f}", "26.24")
-            dis = [e for e in res["events"] if e["fast"] != e["descending"]]
+            dis = [e for e in ev if e["fast"] != e["descending"]]
             check("dev disagreements (sound right, movement right)",
                   (len(dis), sum(e["fast"] == e["away"] for e in dis)), (5, 2))
             with open(HERE.parent / "dive-events.csv", newline="", encoding="utf-8") as fh:
                 man = {int(r["dialogue_row"]): r for r in csv.DictReader(fh)}
-            mine = {int(e["row"][1:]): e for e in res["events"]}
+            mine = {int(e["row"][1:]): e for e in ev}
             both = set(man) & set(mine)
             agree = sum(all(int(man[r][k]) == mine[r][k] for k in ("fast", "descending", "away")) for r in both)
             check("dev manifest rows (shared, identical decisions, only manifest, only selected)",
                   (len(both), agree, sorted(set(man) - set(mine)), sorted(set(mine) - set(man))),
                   (44, 44, [1553], [1550]))
+            info = res["clock"]["info"]
+            check("dev same-date pairs without a common clock (106a/b, 078a/b, 078b/c), trips on them",
+                  (info["with trips and no offset"], info["trips on tags without a common clock"]), (3, 9))
         if which == "a1":
-            sw103 = sorted(int(e["row"][1:]) for e in res["events"] if e["tag"] == "sw103a")
+            sw103 = sorted(int(e["row"][1:]) for e in ev if e["tag"] == "sw103a")
             check("a1 sw103a S19A lines", sw103, [3092, 3120, 3173, 3189])
-            ev = res["events"]
             offs = R.pair_offsets(res["calls"], [m["tag"] for m in res["meta"]],
                                   {m["tag"]: m["date"] for m in res["meta"]})
             check("a1 sw091a/b clock offset (review2: -2000.202 s)", f"{offs.get(('sw091a', 'sw091b')):+.3f}", "-2000.202")
@@ -198,39 +267,37 @@ def main():
             a91 = [e for e in ev if e["tag"] == "sw091a"]
             b91 = [e for e in ev if e["tag"] == "sw091b"]
             linked = sorted((x["row"], y["row"]) for x in a91 for y in b91 if abs((y["t5"] - off) - x["t5"]) <= 120)
-            check("a1 G1 links the two shared 1 April descents of review2 (2645-2740, 2702-2765)",
+            check("a1 the two shared 1 April descents of review2 (2645-2740, 2702-2765)",
                   linked, [("d2645", "d2740"), ("d2702", "d2765")])
-            dropped = [e for e in ev if e not in res["kept"] and e["date"] == "2015-04-01"]
-            later = all(any((y["row"] == e["row"] and (y["t5"] - off) > x["t5"]) or
-                            (x["row"] == e["row"] and x["t5"] > (y["t5"] - off)) for x in a91 for y in b91
-                            if (x["row"], y["row"]) in linked) for e in dropped)
-            check("a1 G1 drops the later trip of each 1 April pair", (len(dropped), later), (2, True))
-            one = [e for e in ev if e not in dropped]
-            c = counts(one)
-            fa, fn, sa, sn, ok, p, diff = R.summary(one)
-            check("a1 one trip per 1 April shared descent = review2 section 3 "
-                  "(16 trips, 7/7, 4/9, sound 12, movement 14, p 0.0288, WEAKENED)",
-                  (c["trips"], c["fast"], c["slower"], c["sound"], c["movement"], f"{p:.4f}", c["verdict"]),
-                  (16, "7/7", "4/9", 12, 14, "0.0288", "WEAKENED"))
+            check("a1 linked trip pairs", res["links"]["linked trip pairs"], 2)
+            kept = {e["row"] for e in res["once"]}
+            dropped = sorted(e["row"] for e in ev if e["row"] not in kept)
+            later = sorted(y["row"] if (y["t5"] - off) > x["t5"] else x["row"] for x in a91 for y in b91
+                           if (x["row"], y["row"]) in linked)
+            check("a1 one per shared descent drops the later trip of each 1 April pair", dropped, later)
+            fa, fn, sa, sn, ok, p, diff = R.summary(res["once"])
+            check("a1 one per shared descent p = review2 section 3 (0.0288)", f"{p:.4f}", "0.0288")
 
-    print("\n== a clock shift (t0_s) changes nothing")
-    import shutil
-    sh = Path(a.work) / "a1-shifted"
-    if sh.exists():
-        shutil.rmtree(sh)
-    shutil.copytree(folders["a1"], sh)
-    for name, col in (("tags.csv", "t0_s"), ("codas.csv", "start_s")):
-        with open(folders["a1"] / name, newline="") as fh:
-            rows = list(csv.DictReader(fh))
-        for r in rows:
-            r[col] = repr(3600.0 if col == "t0_s" else float(r[col]) + 3600.0)
-        with open(sh / name, "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
-    k = [sorted((e["row"], e["fast"], e["descending"], e["away"]) for e in R.run(f, allow_spent=True)["events"])
-         for f in (folders["a1"], sh)]
-    check("a1 with every clock shifted by 3600 s and t0_s = 3600: same trips and decisions", k[0] == k[1], True)
+    print("\n== invariances (a1 and dev)")
+    k = lambda f: sorted((e["row"], e["fast"], e["descending"], e["away"]) for e in R.run(f, allow_spent=True)["events"])
+    sh = rewrite(folders["a1"], work / "a1-shifted", lambda r: dict(r, t0_s="3600.0"),
+                 lambda r: dict(r, start_s=repr(float(r["start_s"]) + 3600.0)))
+    check("a1 with every clock shifted by 3600 s and t0_s = 3600: same trips and decisions",
+          k(folders["a1"]) == k(sh), True)
+    rv = rewrite(folders["a1"], work / "a1-reversed", reverse=True)
+    outs = [run_cli("--score", str(f), "--allow-spent")[1] for f in (folders["a1"], rv)]
+    check("a1 with tags.csv and codas.csv rows reversed: same printout apart from hashes",
+          no_hash_lines(outs[0]) == no_hash_lines(outs[1]), True)
+    rec = rewrite(folders["dev"], work / "dev-recovery", lambda r: dict(r, release_s="10000000"))
+    check("dev with release_s past the record end (a recovery time): the same 45 trips as with W02's flags",
+          k(rec) == k(folders["dev"]), True)
+    for label, o91 in (("correct", "2000.202"), ("one hour off", "5600.202")):
+        ho = rewrite(folders["a1"], work / "a1-offsets",
+                     lambda r: dict(r, clock_offset_s={"sw091a": "0", "sw091b": o91}.get(r["tag"], "")))
+        res = R.run(ho, allow_spent=True)
+        check(f"a1 holder offsets for sw091a/b {label}: disagreements, trips kept once",
+              (res["clock"]["info"]["holder offsets disagree"], len(res["once"])),
+              (0 if label == "correct" else 1, 16))
 
     print("\n== privacy and refusals")
     for mode in ("--score", "--inventory"):
@@ -241,7 +308,8 @@ def main():
                         "disagreements 6, sound right 2, movement right 4",
                         "not descending: fast 2/2 away, slower 0/5 away",
                         "  descending: fast 7/7 away, slower 4/4 away",
-                        "without D1 (2015): FAILED", "largest date 7/18 trips"):
+                        "without D1 (2015): FAILED", "largest date 7/18 trips",
+                        "shared descents counted once: 16 trips on 6 dates; fast 7/7 away, slower 4/9 away"):
                 check(f"a1 printed readout '{txt.strip()}'", txt in out, True)
         res = R.run(folders["a1"], allow_spent=True)
         check(f"{mode} output holds no keys, clock times, depths or dates", leaks(out, res), [])
@@ -252,36 +320,77 @@ def main():
     src = (HERE / "w02_steward.py").read_text()
     writes = re.findall(r"open\([^)]*['\"][wax]b?['\"]|write_text|write_bytes|savetxt|to_csv|\.write\(", src)
     check("runner source has no file-writing call", writes, [])
-    inv = (HERE / "w02_steward.py").read_text()
-    check("inventory prints no outcome field", "away" in inv.split("def inventory")[1].split("def line")[0], False)
+    check("inventory prints no outcome field", "away" in src.split("def inventory")[1].split("def line")[0], False)
 
     print("\n== synthetic fresh data (2019)")
-    syn = synthetic(a.work)
+    syn = synthetic(work)
     code, out = run_cli("--inventory", str(syn))
     check("synthetic inventory runs", code, 0)
-    print("\n".join("      " + x for x in out.splitlines() if "per date" in x or x.startswith("  D") or "trips (" in x
-                    or "request" in x or "G1" in x))
+    print("\n".join("      " + x for x in out.splitlines() if x.startswith(("  D", "all trips", "plan request"))))
     code, out = run_cli("--score", str(syn))
-    check("synthetic score runs", code, 0)
+    check("synthetic score runs (n_clicks written as 5.0)", code, 0)
     res = R.run(syn)
     c = counts(res["events"])
     check("synthetic trips (4 tags x 7 excursions)", c["trips"], 28)
     check("synthetic fast/slower", (c["fast"], c["slower"]), ("16/16", "0/12"))
-    check("synthetic G1 keeps one trip per shared descent (t1 and t2 share 7)", len(res["kept"]), 21)
-    check("synthetic verdicts", (R.verdict(res["events"]), R.verdict(res["kept"])), ("HELD", "HELD"))
+    check("synthetic one trip per shared descent (t1 and t2 share 7)", len(res["once"]), 21)
+    check("synthetic verdict and request", (R.verdict(res["events"]), R.request(res).endswith(", met")),
+          ("HELD", True))
     check("synthetic output holds no keys, clock times, depths or dates", leaks(out, res), [])
-    bad = Path(a.work) / "synthetic-s06"
-    bad.mkdir(exist_ok=True)
-    (bad / "depth").mkdir(exist_ok=True)
-    rows = (syn / "tags.csv").read_text().replace("t3,", "sw16_115a,")
-    (bad / "tags.csv").write_text(rows)
-    (bad / "codas.csv").write_text((syn / "codas.csv").read_text().replace("t3,", "sw16_115a,"))
-    for f in (syn / "depth").iterdir():
-        (bad / "depth" / f.name).write_bytes(f.read_bytes())
-    code, out = run_cli("--inventory", str(bad))
+
+    res = R.run(synthetic(work, "synthetic-offset", t2_offset=3700.0))
+    check("synthetic with t2's offset one hour off: disagreement counted, coda estimate used",
+          (res["clock"]["info"]["holder offsets disagree"], len(res["once"])), (1, 21))
+
+    gp = synthetic(work, "synthetic-gap", gap=True)
+    code, out = run_cli("--inventory", str(gp))
+    check("gap: inventory counts the trip with missing depth, outcome-blind",
+          (code, "missing depth: 1 of 27 trips" in out), (0, True))
+    code, out = run_cli("--score", str(gp))
+    res = R.run(gp)
+    check("gap: one trip undetermined and excluded, never scored away",
+          (len(res["undetermined"]), len(res["events"]), res["undetermined"][0]["fast"]), (1, 26, 0))
+    check("gap: bounds printed (undetermined set away and back)",
+          ("with them away: 27 trips" in out and "slower 1/12 away" in out and "with them back: 27 trips" in out), True)
+    check("gap: output holds no keys, clock times, depths or dates", leaks(out, res), [])
+
+    un = synthetic(work, "synthetic-unaligned", extra=True)
+    res = R.run(un)
+    info = res["clock"]["info"]
+    check("unaligned: t3 and t5 share a day with no offset; both kept, not linked",
+          (len(res["events"]), info["with trips and no offset"], info["trips on tags without a common clock"],
+           len(res["once"])), (35, 1, 14, 28))
+    code, out = run_cli("--inventory", str(un))
+    check("unaligned: inventory warns", "WARNING: 14 trips are on tags of one date with no common clock" in out, True)
+
+    print("\n== bad inputs: a message, no traceback, no path")
+    bad = rewrite(syn, work / "synthetic-bad", lambda r: dict(r, depth_file="depth/none.csv") if r["tag"] == "t3" else r)
+    for label, folder, want in (
+            ("missing depth file", bad, "depth file of tags.csv line 4: not found"),
+            ("release_s under 60 s after t0_s", rewrite(syn, work / "synthetic-rel", lambda r: dict(r, release_s="30")),
+             "release_s must be at least 60 s after t0_s"),
+            ("n_clicks 5.5", rewrite(syn, work / "synthetic-n", None, lambda r: dict(r, n_clicks="5.5")),
+             "n_clicks must be a whole number")):
+        code, out = run_cli("--inventory", str(folder))
+        check(f"{label}: refused with a message", (code != 0, want in out, "Traceback" in out, str(work) in out),
+              (True, True, False, False))
+    short = work / "synthetic-short"
+    rewrite(syn, short)
+    (short / "tags.csv").write_text((short / "tags.csv").read_text() + "t9,2019-06-09\n")
+    code, out = run_cli("--inventory", str(short))
+    check("short tags.csv row: refused with a message", (code != 0, "wrong number of fields" in out, "Traceback" in out),
+          (True, True, False))
+    (short / "tags.csv").write_bytes((syn / "tags.csv").read_bytes())
+    (short / "codas.csv").write_bytes((syn / "codas.csv").read_bytes() + "t1,c\xe9,0,1.0,0.1 0.1 0.1 0.1,\n".encode("latin-1"))
+    code, out = run_cli("--inventory", str(short))
+    check("codas.csv not UTF-8: refused with a message", (code != 0, "unreadable" in out, "Traceback" in out),
+          (True, True, False))
+    s06 = rewrite(syn, work / "synthetic-s06", lambda r: dict(r, tag="sw16_115a") if r["tag"] == "t3" else r,
+                  lambda r: dict(r, tag="sw16_115a") if r["tag"] == "t3" else r)
+    code, out = run_cli("--inventory", str(s06))
     check("a tag named like an S06 v2 deployment is refused", (code != 0, "refused" in out), (True, True))
 
-    print(f"\n{'ALL PASS' if not FAILS else f'{len(FAILS)} FAIL: ' + '; '.join(FAILS)}")
+    print(f"\n{f'ALL PASS ({CHECKS[0]} checks)' if not FAILS else f'{len(FAILS)} FAIL: ' + '; '.join(FAILS)}")
     sys.exit(1 if FAILS else 0)
 
 

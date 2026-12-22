@@ -1,8 +1,9 @@
 """W02 held test for data holders: the frozen W02 rule, run privately on unreleased tags.
 
-Plan: experiments/w02-steward/plan.md. The rule is experiments/w02-later-plan.md as
-implemented by experiments/w02_later.py at the #876 merge (26405685). The selection and
-scoring functions below are copied from that file; only the input reading differs.
+Plan: experiments/w02-steward/plan.md, with amendments 1 and 2. The rule is
+experiments/w02-later-plan.md as implemented by experiments/w02_later.py at the #876 merge
+(26405685). The selection and scoring functions below are copied from that file; the plan
+lists every difference (amendment 2).
 
     python3 -I w02_steward.py --inventory INPUT_DIR   # outcome-blind trip counts, run as often as needed
     python3 -I w02_steward.py --score INPUT_DIR       # once: aggregate counts and the verdict
@@ -10,7 +11,7 @@ scoring functions below are copied from that file; only the input reading differ
 INPUT_DIR holds tags.csv, codas.csv and one depth file per tag (schema in README.md).
 The script prints aggregates only. It writes no file and has no option to print trips,
 times, depths, tag keys, coda keys, locations or identities. Python 3.9+, NumPy, SciPy;
-no network.
+no network. Install NumPy and SciPy in a virtual environment: -I ignores pip --user installs.
 """
 import argparse
 import csv
@@ -21,10 +22,8 @@ import platform
 import re
 import sys
 from collections import defaultdict, Counter
-from itertools import product
 from math import comb
 from pathlib import Path
-from statistics import mean
 
 import numpy as np
 import scipy
@@ -33,7 +32,7 @@ from scipy.stats import beta, fisher_exact
 
 RULE = "experiments/w02_later.py at the #876 merge (26405685)"
 SUBSTITUTE = True  # amendment 1 of w02-later-plan.md (as in w02_later.py)
-# Every date of S06 v2, S01 and S19A; all already scored for W02 or F04 (plan, "Which tags qualify").
+# The 14 dates of S06 v2, the S01 dialogue table and S19A; all already scored for W02 or F04 (plan, "Which tags qualify").
 SPENT_DATES = {"2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-19", "2015-03-26",
                "2015-03-31", "2015-04-01", "2015-04-07", "2015-04-10", "2016-04-12", "2016-04-24",
                "2016-05-12", "2016-05-13"}
@@ -41,9 +40,13 @@ SPENT_DATES = {"2014-04-16", "2014-04-24", "2014-04-29", "2015-03-02", "2015-03-
 S06_V2 = {"sw106a", "sw106b", "sw114a", "sw114b", "sw119a", "sw119b", "sw061a", "sw061b", "sw061c",
           "sw078a", "sw078b", "sw078c", "sw085a", "sw090a", "sw090b", "sw090c", "sw091a", "sw091b",
           "sw097a", "sw100a", "sw100b", "sw103a", "sw115a", "sw115b", "sw133a", "sw133b", "sw134a"}
-REQUEST_TRIPS, REQUEST_DATES = 20, 3  # plan, "How large a run must be" (after G1)
-SHARED_S = 120.0  # G1: fifth clicks within 120 s on a common clock (w02_later_review2.py, section 3)
-ORDER = {"HELD": 3, "WEAKENED": 2, "FAILED": 1}
+# Plan, "How large a run must be": trips with shared descents counted once, on 3 or more dates.
+REQUEST_TRIPS, REQUEST_DATES = 20, 3
+# Shared descent: fifth clicks within 120 s on a common clock, the link of #876's post hoc
+# review script (w02_later_review2.py, section 3). Reported beside the verdict (amendment 2).
+SHARED_S = 120.0
+OFFSET_TOL_S = 2.0  # a holder offset further than this from the coda estimate is a disagreement
+SALT_TAG = b"W02 trip-table salt\n"
 
 
 # ------------------------------------------------------------------ input reading (new)
@@ -67,84 +70,114 @@ def s06_name(tag):
     return m is not None and "sw" + m.group(1) in S06_V2
 
 
+def csv_rows(path, name, required):
+    """Rows of a UTF-8 CSV file with their line numbers. Errors name the file, never its path."""
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            rd = csv.DictReader(fh)
+            miss = set(required) - set(rd.fieldnames or [])
+            if miss:
+                raise SystemExit(f"{name}: missing columns {sorted(miss)}")
+            out = []
+            for r in rd:
+                if None in r or any(v is None for v in r.values()):
+                    raise SystemExit(f"{name} line {rd.line_num}: wrong number of fields")
+                out.append((rd.line_num, r))
+            return out
+    except FileNotFoundError:
+        raise SystemExit(f"{name}: not found in the input folder") from None
+    except (OSError, UnicodeDecodeError, csv.Error) as x:
+        raise SystemExit(f"{name}: unreadable ({type(x).__name__}); it must be a UTF-8 CSV file") from None
+
+
 def read_inputs(folder):
     folder = Path(folder)
     files = {"tags.csv": folder / "tags.csv", "codas.csv": folder / "codas.csv"}
     meta = []
-    with open(files["tags.csv"], newline="", encoding="utf-8-sig") as fh:
-        rd = csv.DictReader(fh)
-        miss = {"tag", "date", "depth_file", "fs_hz"} - set(rd.fieldnames or [])
-        if miss:
-            raise SystemExit(f"tags.csv: missing columns {sorted(miss)}")
-        for k, r in enumerate(rd, start=2):
-            try:
-                date = datetime.date.fromisoformat(r["date"].strip()).isoformat()
-            except ValueError:
-                raise SystemExit(f"tags.csv line {k}: date must be YYYY-MM-DD") from None
-            fs = num(r["fs_hz"], f"tags.csv line {k} fs_hz")
-            if not fs > 0:
-                raise SystemExit(f"tags.csv line {k}: fs_hz must be positive")
-            t0 = num(r.get("t0_s") or "0", f"tags.csv line {k} t0_s")
-            rel = num(r.get("release_s") or "", f"tags.csv line {k} release_s")
-            off = num(r.get("clock_offset_s") or "", f"tags.csv line {k} clock_offset_s")
-            meta.append({"tag": r["tag"].strip(), "date": date, "fs": fs, "t0": 0.0 if math.isnan(t0) else t0,
-                         "release": None if math.isnan(rel) else rel, "offset": None if math.isnan(off) else off,
-                         "path": folder / r["depth_file"].strip()})
+    for k, r in csv_rows(files["tags.csv"], "tags.csv", ("tag", "date", "depth_file", "fs_hz")):
+        try:
+            date = datetime.date.fromisoformat(r["date"].strip()).isoformat()
+        except ValueError:
+            raise SystemExit(f"tags.csv line {k}: date must be YYYY-MM-DD") from None
+        fs = num(r["fs_hz"], f"tags.csv line {k} fs_hz")
+        if not (fs > 0 and math.isfinite(fs)):
+            raise SystemExit(f"tags.csv line {k}: fs_hz must be positive")
+        t0 = num(r.get("t0_s") or "0", f"tags.csv line {k} t0_s")
+        t0 = 0.0 if math.isnan(t0) else t0
+        rel = num(r.get("release_s") or "", f"tags.csv line {k} release_s")
+        off = num(r.get("clock_offset_s") or "", f"tags.csv line {k} clock_offset_s")
+        if not math.isnan(rel) and rel - t0 < 60:
+            raise SystemExit(f"tags.csv line {k}: release_s must be at least 60 s after t0_s")
+        if not r["depth_file"].strip():
+            raise SystemExit(f"tags.csv line {k}: depth_file missing")
+        meta.append({"tag": r["tag"].strip(), "date": date, "fs": fs, "t0": t0, "line": k,
+                     "release": None if math.isnan(rel) else rel, "offset": None if math.isnan(off) else off,
+                     "path": folder / r["depth_file"].strip()})
     keys = [m["tag"] for m in meta]
     if len(set(keys)) != len(keys) or "" in keys:
         raise SystemExit("tags.csv: tag keys must be unique and non-empty")
     for m in meta:
         files[f"depth:{m['tag']}"] = m["path"]
     calls, seen = defaultdict(list), set()
-    with open(files["codas.csv"], newline="", encoding="utf-8-sig") as fh:
-        rd = csv.DictReader(fh)
-        miss = {"tag", "coda_id", "wearer", "start_s", "ici_s"} - set(rd.fieldnames or [])
-        if miss:
-            raise SystemExit(f"codas.csv: missing columns {sorted(miss)}")
-        for k, r in enumerate(rd, start=2):
-            tag = r["tag"].strip()
-            if tag not in keys:
-                raise SystemExit(f"codas.csv line {k}: tag not in tags.csv")
-            cid = r["coda_id"].strip()
-            if not cid or cid in seen:
-                raise SystemExit(f"codas.csv line {k}: coda_id must be unique and non-empty")
-            seen.add(cid)
-            w = r["wearer"].strip()
-            if w not in ("1", "0", ""):
-                raise SystemExit(f"codas.csv line {k}: wearer must be 1, 0 or blank")
-            ici = [num(x, f"codas.csv line {k} ici_s") for x in r["ici_s"].split()]
-            n = int(r["n_clicks"]) if (r.get("n_clicks") or "").strip() else len(ici) + 1
-            t = num(r["start_s"], f"codas.csv line {k} start_s")
-            if math.isnan(t):
-                raise SystemExit(f"codas.csv line {k}: start_s missing")
-            calls[tag].append({"row": cid, "ord": k, "tag": tag, "t": t, "n": n, "ici": ici,
-                               "whale": "1" if w == "1" else "0", "end": t + sum(ici)})
+    for k, r in csv_rows(files["codas.csv"], "codas.csv", ("tag", "coda_id", "wearer", "start_s", "ici_s")):
+        tag = r["tag"].strip()
+        if tag not in keys:
+            raise SystemExit(f"codas.csv line {k}: tag not in tags.csv")
+        cid = r["coda_id"].strip()
+        if not cid or cid in seen:
+            raise SystemExit(f"codas.csv line {k}: coda_id must be unique and non-empty")
+        seen.add(cid)
+        w = r["wearer"].strip()
+        if w not in ("1", "0", ""):
+            raise SystemExit(f"codas.csv line {k}: wearer must be 1, 0 or blank")
+        ici = [num(x, f"codas.csv line {k} ici_s") for x in r["ici_s"].split()]
+        nc = num(r.get("n_clicks") or "", f"codas.csv line {k} n_clicks")
+        if math.isnan(nc):
+            n = len(ici) + 1
+        elif not math.isfinite(nc) or nc != int(nc) or nc < 1:
+            raise SystemExit(f"codas.csv line {k}: n_clicks must be a whole number")
+        else:
+            n = int(nc)  # "5" and "5.0" both read as 5
+        t = num(r["start_s"], f"codas.csv line {k} start_s")
+        if not math.isfinite(t):
+            raise SystemExit(f"codas.csv line {k}: start_s missing")
+        calls[tag].append({"row": cid, "ord": k, "tag": tag, "t": t, "n": n, "ici": ici,
+                           "whale": "1" if w == "1" else "0", "end": t + sum(ici)})
     for v in calls.values():
         v.sort(key=lambda c: (c["t"], c["ord"]))
     return meta, calls, files
 
 
-def read_depth(path):
+def read_depth(path, where):
     vals = []
-    with open(path, newline="", encoding="utf-8-sig") as fh:
-        rd = csv.reader(fh)
-        head = next(rd, None)
-        if not head or head[0].strip() != "depth_m":
-            raise SystemExit("depth file: first line must be the header depth_m")
-        for k, r in enumerate(rd, start=2):
-            vals.append(num(r[0] if r else "", f"depth file line {k}"))
-    if len(vals) < 2:
-        raise SystemExit("depth file: too few samples")
-    return np.array(vals, float)
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            rd = csv.reader(fh)
+            head = next(rd, None)
+            if not head or head[0].strip() != "depth_m":
+                raise SystemExit(f"{where}: first line must be the header depth_m")
+            for k, r in enumerate(rd, start=2):
+                vals.append(num(r[0] if r else "", f"{where}, line {k}"))
+    except FileNotFoundError:
+        raise SystemExit(f"{where}: not found") from None
+    except (OSError, UnicodeDecodeError, csv.Error) as x:
+        raise SystemExit(f"{where}: unreadable ({type(x).__name__}); it must be a UTF-8 CSV file") from None
+    vals = np.array(vals, float)
+    if len(vals) < 2 or not np.isfinite(vals).any():
+        raise SystemExit(f"{where}: no depth samples")
+    return vals
 
 
 # ------------------------------------------------------------------ frozen rule (copied from w02_later.py)
 
 def load_depth(raw, fs, release):
-    """w02_later.load_depth: dev path (release flag, stop 30 s before) or the 60 s rule."""
+    """w02_later.load_depth, with plan amendment 2: if a release (detachment) time is given the
+    record stops 30 s before it (dev path), and the 60 s rule below now applies in every case."""
     raw = np.asarray(raw, float).copy()
     if release is not None:
         raw = raw[:round(fs * (release - 30))]
+    if len(raw) < 2 or not np.isfinite(raw).any():
+        raise SystemExit("a depth record has no samples before its release time")
     raw[0] = raw[1]
     w = 2 * round(0.25 * fs) + 1  # 5 samples at 10 Hz, as in dive.py
     good = np.isfinite(raw)
@@ -152,10 +185,9 @@ def load_depth(raw, fs, release):
     depth = np.roll(median_filter(filled, w, mode="nearest"), w // 2)
     depth[:w - 1] = np.nan
     depth[~good] = np.nan
-    end = len(depth)
-    if release is None:  # attachment window: 60 s after the last sample deeper than 10 m
-        deep = np.flatnonzero(depth > 10)
-        end = min(end, int(deep[-1]) + round(60 * fs) + 1) if len(deep) else 0
+    # attachment window: 60 s after the last sample deeper than 10 m
+    deep = np.flatnonzero(depth > 10)
+    end = min(len(depth), int(deep[-1]) + round(60 * fs) + 1) if len(deep) else 0
     return {"fs": fs, "depth": depth, "end": end}
 
 
@@ -211,13 +243,15 @@ def conflicts(calls):
 
 
 def events(calls, deps, tags, dates, excluded, outcomes=True):
-    """w02_later.events. With outcomes=False the 1,200 s outcome is not computed (inventory)."""
+    """w02_later.events. With outcomes=False the 1,200 s outcome is not computed (inventory).
+    Plan amendment 2: a trip with a missing depth sample in its 1,205 s window and no observed
+    visit gets away = None (undetermined); "gap" marks any missing sample in that window."""
     out, log = [], defaultdict(int)
     for tag in tags:
         rec = deps[tag]
         fs, depth, end, t0 = rec["fs"], rec["depth"], rec["end"], rec["t0"]
         L5, H, cov = round(5 * fs), round(1200 * fs), round(1205 * fs)
-        near = np.nan_to_num(depth[:end], nan=99.0) <= 10
+        near = np.nan_to_num(depth[:end], nan=99.0) <= 10  # a visit is seen only on observed samples
         vis = np.convolve(near.astype(int), np.ones(L5, int), "valid") == L5
         vstart = np.flatnonzero(vis)
         taken_excursion = set()
@@ -247,12 +281,16 @@ def events(calls, deps, tags, dates, excluded, outcomes=True):
             speed = (depth[i1] - depth[i6]) / 5 if i6 >= 0 else math.nan
             e = {"date": dates.get(tag, "?"), "tag": tag, "row": c["row"], "span": span,
                  "z5": float(depth[fifth]), "speed": speed, "fast": int(span < 0.5),
-                 "descending": int(speed >= 0.9), "t5": c["t"] + span}
+                 "descending": int(speed >= 0.9), "t5": c["t"] + span,
+                 "gap": int(not np.isfinite(depth[fifth:fifth + cov]).all()),
+                 "tail_min": (end - fifth - cov) / fs / 60}
             if outcomes:
                 ahead = vstart[(vstart >= fifth) & (vstart < fifth + H)]
                 nxt = vstart[vstart >= fifth]
                 e["away"] = int(len(ahead) == 0)
                 e["return_min"] = (nxt[0] - fifth) / fs / 60 if len(nxt) else math.nan
+                if e["away"] and e["gap"]:
+                    e["away"] = None  # no surfacing seen, but one could hide in the gap
             out.append(e)
     return out, log
 
@@ -302,10 +340,10 @@ def exchange(rows):
     return expected, reach, total
 
 
-# ------------------------------------------------------------------ guard G1 (fixed in the plan)
+# ------------------------------------------------------------------ shared descents (reported, plan amendment 2)
 
 def pair_offsets(calls, tags, dates):
-    """Clock offset t_y - t_x per same-date tag pair, estimated exactly as in duplicates()."""
+    """Clock offset t_y - t_x per same-date tag pair (x < y), estimated exactly as in duplicates()."""
     offs = {}
     for x in tags:
         for y in tags:
@@ -324,52 +362,92 @@ def pair_offsets(calls, tags, dates):
     return offs
 
 
-def g1_keep(ev, meta, offs):
-    """Trips kept by G1: one per shared descent (keep the earlier); unaligned tag pairs keep one tag."""
-    order = {m["tag"]: i for i, m in enumerate(meta)}
+def clocks(meta, offs, trips):
+    """A common clock per date. For each same-date tag pair the offset is the coda estimate of the
+    duplicate screen if there is one, otherwise the holder's offsets (common = tag clock + offset,
+    so t_y - t_x = offset_x - offset_y). Tags are visited in sorted key order, never file order."""
     hold = {m["tag"]: m["offset"] for m in meta}
-    by_tag = defaultdict(list)
-    for i, e in enumerate(ev):
-        by_tag[e["tag"]].append(i)
-    dropped_tags, drop, merged, unaligned = set(), set(), 0, 0
-    tags = sorted(by_tag, key=lambda t: order[t])
-    pairs = [(x, y) for i, x in enumerate(tags) for y in tags[i + 1:] if ev[by_tag[x][0]]["date"] == ev[by_tag[y][0]]["date"]]
-    aligned = []
-    for x, y in pairs:
-        if hold[x] is not None and hold[y] is not None:
-            off = hold[x] - hold[y]  # common = t + offset, so t_y - t_x = offset_x - offset_y
-        elif (x, y) in offs:
-            off = offs[(x, y)]
-        elif (y, x) in offs:
-            off = -offs[(y, x)]
-        else:
-            off = None
-        if off is None:
-            if x in dropped_tags or y in dropped_tags:  # plan amendment 1: a dropped tag no longer competes
+    has = Counter(e["tag"] for e in trips)
+    bydate = defaultdict(list)
+    for m in meta:
+        bydate[m["date"]].append(m["tag"])
+    pair, info, loose = {}, Counter(), set()
+    for tl in bydate.values():
+        tl = sorted(tl)
+        for i, x in enumerate(tl):
+            for y in tl[i + 1:]:
+                info["same-date tag pairs"] += 1
+                est = offs.get((x, y))
+                hol = hold[x] - hold[y] if hold[x] is not None and hold[y] is not None else None
+                if est is not None:
+                    pair[(x, y)] = est
+                    info["by shared codas"] += 1
+                    if hol is not None and abs(hol - est) > OFFSET_TOL_S:
+                        info["holder offsets disagree"] += 1
+                elif hol is not None:
+                    pair[(x, y)] = hol
+                    info["by holder offsets only"] += 1
+                elif has[x] and has[y]:
+                    info["with trips and no offset"] += 1
+                    loose |= {x, y}
+    shift = {}  # common time of a tag-clock time t on tag y = t - shift[y]
+    for tl in bydate.values():
+        for s in sorted(tl):
+            if s in shift:
                 continue
-            unaligned += 1
-            nx, ny = len(by_tag[x]), len(by_tag[y])
-            dropped_tags.add(y if nx >= ny else x)
-        else:
-            aligned.append((x, y, off))
-    for x, y, off in aligned:
-        if x in dropped_tags or y in dropped_tags:
-            continue
-        for i in by_tag[x]:
-            for j in by_tag[y]:
-                sep = (ev[j]["t5"] - off) - ev[i]["t5"]
-                if abs(sep) <= SHARED_S:
-                    merged += 1
-                    drop.add(j if sep > 0 else i)
-    keep = [e for i, e in enumerate(ev) if i not in drop and e["tag"] not in dropped_tags]
-    return keep, {"linked pairs": merged, "unaligned tag pairs with trips": unaligned,
-                  "tags dropped as unaligned": len(dropped_tags)}
+            shift[s], todo = 0.0, [s]
+            while todo:
+                x = todo.pop(0)
+                for y in sorted(tl):
+                    if y in shift:
+                        continue
+                    if (x, y) in pair:
+                        shift[y] = shift[x] + pair[(x, y)]
+                    elif (y, x) in pair:
+                        shift[y] = shift[x] - pair[(y, x)]
+                    else:
+                        continue
+                    todo.append(y)
+    info["trips on tags without a common clock"] = sum(has[t] for t in loose)
+    return {"pair": pair, "shift": shift, "info": info}
 
 
-def outcome(v_all, v_g1):
-    if "INSUFFICIENT" in (v_all, v_g1):
-        return "INSUFFICIENT"
-    return min((v_all, v_g1), key=lambda v: ORDER[v])
+def shared_once(trips, clock):
+    """One trip per shared descent. Trips on two tags of one date whose fifth clicks lie within
+    120 s on the common clock are linked, chains are joined, and the earliest trip of each chain on
+    the common clock is kept (on an exact tie, the smaller SHA-256 of the coda key). Tags without
+    a common clock are never linked and never dropped. Independent of the order of input rows."""
+    parent = list(range(len(trips)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    by_tag = defaultdict(list)
+    for i, e in enumerate(trips):
+        by_tag[e["tag"]].append(i)
+    links = overlap = 0
+    for (x, y), off in sorted(clock["pair"].items()):
+        for i in by_tag.get(x, []):
+            for j in by_tag.get(y, []):
+                sep = abs((trips[j]["t5"] - off) - trips[i]["t5"])
+                if sep <= SHARED_S:
+                    links += 1
+                    parent[find(j)] = find(i)
+                elif sep < 1200:
+                    overlap += 1
+    groups = defaultdict(list)
+    for i in range(len(trips)):
+        groups[find(i)].append(i)
+
+    def key(i):
+        e = trips[i]
+        return e["t5"] - clock["shift"][e["tag"]], hashlib.sha256(e["row"].encode()).hexdigest()
+
+    keep = sorted(min(g, key=key) for g in groups.values())
+    return [trips[i] for i in keep], {"linked trip pairs": links, "other pairs with overlapping windows": overlap}
 
 
 # ------------------------------------------------------------------ run
@@ -384,21 +462,40 @@ def run(folder, allow_spent=False, outcomes=True):
     dates = {m["tag"]: m["date"] for m in meta}
     deps = {}
     for m in meta:
-        d = load_depth(read_depth(m["path"]), m["fs"], None if m["release"] is None else m["release"] - m["t0"])
+        raw = read_depth(m["path"], f"depth file of tags.csv line {m['line']}")
+        d = load_depth(raw, m["fs"], None if m["release"] is None else m["release"] - m["t0"])
         d["t0"] = m["t0"]
         deps[m["tag"]] = d
     excluded = duplicates(calls, tags, dates) | conflicts(calls)
-    ev, log = events(calls, deps, tags, dates, excluded, outcomes)
-    offs = pair_offsets(calls, tags, dates)
-    kept, g1 = g1_keep(ev, meta, offs)
+    trips, log = events(calls, deps, tags, dates, excluded, outcomes)
+    clock = clocks(meta, pair_offsets(calls, tags, dates), trips)
+    once, links = shared_once(trips, clock)
     hashes = {k: sha(p) for k, p in files.items()}
-    return {"meta": meta, "events": ev, "kept": kept, "log": log, "g1": g1, "hashes": hashes,
-            "spent": len(spent), "calls": calls, "excluded": excluded}
+    salt = hashlib.sha256(SALT_TAG)
+    for k in sorted(hashes, key=lambda k: hashes[k]):
+        salt.update(Path(files[k]).read_bytes())
+    ev = [e for e in trips if not outcomes or e["away"] is not None]
+    und = [e for e in trips if outcomes and e["away"] is None]
+    return {"meta": meta, "trips": trips, "events": ev, "undetermined": und, "once": once, "links": links,
+            "clock": clock, "log": log, "hashes": hashes, "salt": salt.digest(), "spent": len(spent),
+            "calls": calls, "excluded": excluded}
 
 
-def labels(ev, meta):
+def labels(meta):
     ds = sorted({m["date"] for m in meta})
     return {d: f"D{i + 1} ({d[:4]})" for i, d in enumerate(ds)}
+
+
+def commit(res, rows):
+    return hashlib.sha256(res["salt"] + "\n".join(sorted(rows)).encode()).hexdigest()
+
+
+def request(res):
+    once = res["once"]
+    nd = len({e["date"] for e in once})
+    ok = len(once) >= REQUEST_TRIPS and nd >= REQUEST_DATES
+    return (f"plan request ({REQUEST_TRIPS} trips with shared descents counted once, on {REQUEST_DATES} or more "
+            f"dates): {len(once)} trips on {nd} dates, {'met' if ok else 'NOT met (below the planned size)'}")
 
 
 def header(res, mode):
@@ -424,32 +521,40 @@ def header(res, mode):
     print(f"codas: {nwear} wearer rows, {nother} other or unattributed rows; "
           f"{len(res['excluded'])} rows excluded by the duplicate and click-conflict screens")
     print("selection: " + ("; ".join(f"{k} {v}" for k, v in sorted(res["log"].items())) or "no exclusions"))
-    g = res["g1"]
-    print(f"G1 shared descents: {g['linked pairs']} linked trip pairs, {g['unaligned tag pairs with trips']} "
-          f"unaligned same-date tag pairs with trips, {g['tags dropped as unaligned']} tags dropped")
+    c = res["clock"]["info"]
+    print(f"clock offsets: {c['same-date tag pairs']} same-date tag pairs; {c['by shared codas']} aligned by shared "
+          f"codas, {c['by holder offsets only']} by holder offsets only; holder offsets disagree with the coda "
+          f"estimate (> {OFFSET_TOL_S:g} s, coda estimate used) on {c['holder offsets disagree']}; "
+          f"pairs with trips and no offset {c['with trips and no offset']}")
+    if c["with trips and no offset"]:
+        print(f"  WARNING: {c['trips on tags without a common clock']} trips are on tags of one date with no common "
+              "clock, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.")
+    if c["holder offsets disagree"]:
+        print("  WARNING: check clock_offset_s; tag-on wall-clock times can be off by an hour.")
+    tr = res["trips"]
+    print(f"missing depth: {sum(e['gap'] for e in tr)} of {len(tr)} trips have a missing sample in their "
+          f"1,205 s window; {sum(not math.isfinite(e['speed']) for e in tr)} have no descent speed (scored not descending)")
 
 
 def inventory(res):
     header(res, "INVENTORY (outcome-blind)")
-    lab = labels(res["events"], res["meta"])
-    ev, kept = res["events"], res["kept"]
-    print("\nper date: trips (fast, slower) · after G1")
+    lab = labels(res["meta"])
+    tr, once = res["trips"], res["once"]
+    print("\nper date: trips (fast, slower) · with shared descents counted once")
     for d, name in sorted(lab.items()):
-        x = [e for e in ev if e["date"] == d]
-        k = [e for e in kept if e["date"] == d]
+        x = [e for e in tr if e["date"] == d]
+        k = [e for e in once if e["date"] == d]
         print(f"  {name}: {len(x)} ({sum(e['fast'] for e in x)}, {len(x) - sum(e['fast'] for e in x)}) · "
               f"{len(k)} ({sum(e['fast'] for e in k)}, {len(k) - sum(e['fast'] for e in k)})")
-    for name, v in (("all trips", ev), ("after G1", kept)):
-        nf = sum(e["fast"] for e in v)
-        nd = len({e["date"] for e in v})
-        floor = len(v) >= 10 and nf >= 3 and len(v) - nf >= 3 and nd >= 3
-        print(f"{name}: {len(v)} trips ({nf} fast, {len(v) - nf} slower) on {nd} dates; "
-              f"frozen floor (10 trips, 3 fast, 3 slower, 3 dates) {'met' if floor else 'NOT met'}")
-    nd = len({e["date"] for e in kept})
-    ok = len(kept) >= REQUEST_TRIPS and nd >= REQUEST_DATES
-    print(f"plan request ({REQUEST_TRIPS} trips after G1 on {REQUEST_DATES} or more dates): {'met' if ok else 'NOT met'}")
-    trips = "\n".join(sorted(f"{e['tag']},{e['row']},{e['fast']}" for e in ev))
-    print(f"trip-list commitment sha256 {hashlib.sha256(trips.encode()).hexdigest()}")
+    nf = sum(e["fast"] for e in tr)
+    nd = len({e["date"] for e in tr})
+    floor = len(tr) >= 10 and nf >= 3 and len(tr) - nf >= 3 and nd >= 3
+    print(f"all trips: {len(tr)} ({nf} fast, {len(tr) - nf} slower) on {nd} dates; "
+          f"frozen floor (10 trips, 3 fast, 3 slower, 3 dates) {'met' if floor else 'NOT met'}")
+    print(f"shared descents: {res['links']['linked trip pairs']} linked trip pairs")
+    print(request(res))
+    rows = [f"{e['tag']},{e['row']},{e['fast']}" for e in tr]
+    print(f"trip-list commitment sha256 {commit(res, rows)}")
 
 
 def line(v):
@@ -464,8 +569,8 @@ def line(v):
 
 def score(res):
     header(res, "SCORE (run once)")
-    ev, kept = res["events"], res["kept"]
-    lab = labels(ev, res["meta"])
+    ev, und = res["events"], res["undetermined"]
+    lab = labels(res["meta"])
     print("\nper date: trips · fast away/fast · slower away/slower · sound correct · movement correct")
     for d, name in sorted(lab.items()):
         x = [e for e in ev if e["date"] == d]
@@ -474,13 +579,22 @@ def score(res):
             continue
         fa, fn, sa, sn, ok, _, _ = summary(x)
         print(f"  {name}: {len(x)} · {fa}/{fn} · {sa}/{sn} · {ok} · {sum(e['descending'] == e['away'] for e in x)}")
-    v_all, v_g1 = verdict(ev), verdict(kept)
     print(f"\nFROZEN RULE, all trips: {line(ev)}")
-    print(f"FROZEN RULE, after G1:  {line(kept)}")
-    print(f"CALLER OUTCOME (weaker of the two): {outcome(v_all, v_g1)}")
+    print(f"VERDICT: {verdict(ev)}")
+    print(request(res))
     if res["spent"]:
         print("  (spent dates: a replay, not a held test)")
-    print("\nreported, not deciding:")
+    print(f"undetermined (missing depth in the window, no surfacing seen; excluded): {len(und)}")
+    if und:
+        print(f"  with them away: {line(ev + [dict(e, away=1) for e in und])}")
+        print(f"  with them back: {line(ev + [dict(e, away=0) for e in und])}")
+    print("\nreported beside the verdict, not deciding it:")
+    once = [e for e in res["once"] if e["away"] is not None]
+    lk = res["links"]
+    print(f"  shared descents counted once: {line(once)}")
+    print(f"  ({lk['linked trip pairs']} linked trip pairs; {lk['other pairs with overlapping windows']} other trip "
+          f"pairs on aligned tags with overlapping 20-min windows; "
+          f"{res['clock']['info']['trips on tags without a common clock']} trips on tags without a common clock)")
     if ev:
         ok = sum(e["fast"] == e["away"] for e in ev)
         lo = beta.ppf(0.025, ok, len(ev) - ok + 1) if ok else 0.0
@@ -492,6 +606,8 @@ def score(res):
             rest = [e for e in ev if e["date"] != d]
             if len(rest) != len(ev):
                 print(f"  without {name}: {verdict(rest)}")
+        late = [e for e in ev if e["tail_min"] >= 30]
+        print(f"  window ends 30 min or more before the attachment end: {line(late)}")
         exp, reach, total = exchange(ev)
         print(f"  within-tag exchange: expected correct {exp:.2f}; assignments reaching {ok}: {reach}/{total}")
         dis = [e for e in ev if e["fast"] != e["descending"]]
@@ -504,8 +620,9 @@ def score(res):
             fn = sum(e["fast"] for e in sub)
             sa = sum(e["away"] for e in sub if not e["fast"])
             print(f"  {name}: fast {fa}/{fn} away, slower {sa}/{len(sub) - fn} away")
-    rows = "\n".join(sorted(f"{e['tag']},{e['row']},{e['fast']},{e['descending']},{e['away']}" for e in ev))
-    print(f"\ntrip-table commitment sha256 {hashlib.sha256(rows.encode()).hexdigest()}")
+    rows = [f"{e['tag']},{e['row']},{e['fast']},{e['descending']},{'u' if e['away'] is None else e['away']}"
+            for e in res["trips"]]
+    print(f"\ntrip-table commitment sha256 {commit(res, rows)}")
 
 
 def main():
