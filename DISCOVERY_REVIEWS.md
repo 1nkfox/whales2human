@@ -1656,4 +1656,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115). No discovery changed. [T-1115](theories/failed/company-signals.md) found no passing prediction across ten company tests. Daily field records do not establish who heard a call or forecast an individual response.*
 
-*Reviewed 2026-12-22 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No discovery changed. [T-PRNUM](theories/current/joiner-tempo.md) could not tell whether whales joining after a pause match the coda just heard more than continuing callers do (D +0.042, −0.134 to +0.781). It reuses recordings from T-34 and T-473.*
+*Reviewed 2026-12-22 in [#1164](https://github.com/DenisSergeevitch/whales2human/pull/1164). No discovery changed. [T-1164](theories/current/joiner-tempo.md) could not tell whether whales joining after a pause match the coda just heard more than continuing callers do (D +0.042, −0.134 to +0.781). It reuses recordings from T-34 and T-473.*

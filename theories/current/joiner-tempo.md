@@ -1,6 +1,6 @@
-# T-PRNUM · Does a whale that joins after a pause match the coda it just heard?
+# T-1164 · Does a whale that joins after a pause match the coda it just heard?
 
-[PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
+[PR #1164](https://github.com/DenisSergeevitch/whales2human/pull/1164) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
 · [Plan, frozen before scoring](../../experiments/joiner-tempo-plan.md) · [Replay](../../experiments/README.md#joining-tempo)
 · parent [T02](shared-rhythm.md) · **exploratory, reused recordings**
 

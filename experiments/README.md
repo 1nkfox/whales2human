@@ -28021,7 +28021,7 @@ and next-calendar-day outcome for the current companion.
 
 ## Joining tempo
 
-[T-PRNUM](../theories/current/joiner-tempo.md) follows its [frozen plan](joiner-tempo-plan.md).
+[T-1164](../theories/current/joiner-tempo.md) follows its [frozen plan](joiner-tempo-plan.md).
 Input: Assayag et al.'s table ([S19A](../SOURCES.md#s19a-retagged-deployment)) at
 `$D/S14/`; both scripts check its SHA-256. The scorer uses the standard library;
 the recount needs NumPy (tested with Python 3.13.18, NumPy 2.5.3).
