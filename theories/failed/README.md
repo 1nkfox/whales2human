@@ -188,5 +188,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · An early return during a predicted pause lost to a shifted cue](phase-entry.md) | 3/70 vs 2/70. Equal-date gain 1.25 points vs 1.28 at −5 s. May 0/15 vs 0/15. | Retire this one-second warning. Seek isolated callers and shared support for the time shifts. |
 | [T-518 Matching vertical speed](buzz-velocity.md) | The repeat adjustment raised next-minute error on four of four pairs. | Measure arrivals and prey movement on new tags. |
 | [T02 · Following a projected beat](overdue-beat.md) | Own rhythm 17.24 ms, adjust always 20.16, only if overdue 19.48. No double gap with immediate recovery. | Check for skipped clicks on continuous audio with independently localized callers. |
+| [T-520 · Steady stroke target](steady-target.md) | A buzz improved convergence forecasts on only one of four pairs. | Check strokes before localized arrivals on new pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

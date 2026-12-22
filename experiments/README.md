@@ -10101,3 +10101,24 @@ No manual annotations. Keep the generated case lists private. Expect
 conditional. The 33 timed on sw103a give 13.67 / 22.77 / 14.45 ms.
 The audit gives development Brier scores of 0.02699 and 0.02740.
 
+## Steady stroke target
+
+[T-520 result](../theories/failed/steady-target.md) · [plan](steady-target.md)
+· [S160W credits and checksum](../SOURCES.md#s160w-norway-2019-paired-tags).
+Use Python 3.12.8 and uv from the repository root.
+
+```sh
+D=$(mktemp -d)
+uv venv --python 3.12.8 "$D/env"
+uv pip install --python "$D/env/bin/python" numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$D/env/bin/python" -I experiments/steady_target.py "$D/Supplementary_data.Rdata" --cases
+```
+
+The T-179 loader verifies bytes and 60-second intervals. POSIX class
+warnings are expected with numeric Unix seconds. No manual choices.
+Pair lines give N, successes, buzzes, buzz successes, history and updated
+errors, gain and updated misses. Each case gives pair, caller, A and B
+row names, buzz, outcome and both probabilities. Expect 662 cases,
+gain .001895 and 64 rotations at least as good.
+
