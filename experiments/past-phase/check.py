@@ -96,15 +96,19 @@ def errors(train, test):
     return np.column_stack([mse, small_gain])[n:]
 
 
-def recount(t, z):
+def tracked(t, z):
     tracks = []
     for idx in sorted(follow(t / SECOND, z / 10_000), key=lambda x: x[0]):
         kept = idx[np.r_[True, np.diff(t[idx]) > 3000]]
         if sum(t[kept] < 30 * SECOND) >= 18:
             tracks.append(Track(t[kept], z[kept]))
-    for b in tracks:
+    return tracks
+
+
+def pairs(senders, receivers):
+    for b in receivers:
         best, train = None, []
-        for a in tracks:
+        for a in senders:
             if abs(a.direction - b.direction) < 5000:
                 continue
             fit = list(rows(a, b, 0, 28))
@@ -115,7 +119,15 @@ def recount(t, z):
             if matches.sum(axis=2).max() < 10:
                 best, train = a, fit
         if best is not None:
-            yield from errors(train, list(rows(best, b, 30, 58)))
+            test = list(rows(best, b, 30, 58))
+            if test:
+                yield train, test
+
+
+def recount(t, z):
+    tracks = tracked(t, z)
+    for train, test in pairs(tracks, tracks):
+        yield from errors(train, test)
 
 
 def main(folder):

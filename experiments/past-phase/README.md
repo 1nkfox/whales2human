@@ -3,6 +3,7 @@
 [T02 · #1350](https://github.com/DenisSergeevitch/whales2human/pull/1350)
 · [Result](../../theories/current/past-phase.md)
 · [Frozen plan](plan.md) · [Later calibration](calibration.md)
+· [Displaced pairs after review](moved-plan.md)
 
 Use an external directory D and Python with NumPy (tested with
 CPython 3.11.1 and NumPy 2.2.6). From the repository root in Bash,
@@ -18,17 +19,18 @@ for date in 2017-07-16 2017-09-18 2017-10-28; do
 done
 python3 -I experiments/past-phase/score.py "$D" --cases > "$D/cases.csv"
 python3 -I experiments/past-phase/check.py "$D"
+python3 -I experiments/past-phase/moved.py "$D"
 ```
 
 The first program prints diagnostics to stderr with `--cases`,
-otherwise it prints just the summary to stdout. Both programs verify
+otherwise it prints just the summary to stdout. All three programs verify
 [SHA-256](../beat-pace.sha256) before loading arrays without pickle.
 Use the original manifest and tables together. No hand labelling.
 These are @lemonleks' time and direction estimates from NOAA PIFSC's
 [HICEAS recordings](../../SOURCES.md#s08-hawaiian-array) for
 [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171).
 See [the upstream replay](../README.md#side-by-side) for the audio
-and detector. Here both calculations start from the detections.
+and detector. All calculations here start from the detections.
 
 ## What to expect
 
@@ -37,6 +39,16 @@ In date order, MSE of history → phase is 572.54752730 → 575.10645010,
 Equal-date gain −8.36092350, clock −9.75372767, 10 ms plant
 +2.38533604. Verdict `inconclusive`. The checker's final column gives
 the later mean gain −7.73849656 for the smaller plant.
+
+The third program prints coverage for every signed shift in minutes
+(A file start minus B file start). Of 18 shifts per date, 1, 5 and 10
+respectively have enough forecasts and minutes. That permits 50 of
+5,832 shift combinations. All 1,000 draws yielded scores, 10 had enough
+support. Expect 25, 38, 56, 69 and 397 draws satisfying both gain
+conditions for 0, 2, 3, 4 and 10 ms respectively, before other guards.
+The [full table](../../theories/current/past-phase.md#could-a-genuine-beat-fail-the-test)
+gives the score distribution. The draw order is date, shift then offset
+for each contributing pair in B file and first-mark order.
 
 | Stage | July 16 | September 18 | October 28 |
 | --- | ---: | ---: | ---: |
@@ -94,5 +106,12 @@ tests all 12-gap alignments and fits by augmented least squares.
 Counts and MSEs agree to eight decimals. We also checked the four
 small plants against the linear response to unit sine and cosine
 (the excess gain is 2.2²/2 times the sum of their gains).
-These checks reuse the same recordings. Neither verifies the underlying
+
+After the review, [moved.py](moved.py) used linearity to refit all
+planted amplitudes at once. A separate calculation sharing the
+track and eligibility helpers refitted the planted outcomes directly
+by augmented least squares. All five pass counts, mean gains and
+percentiles matched to six decimals. Splitting nomination out of
+the checker for this diagnostic left its original output unchanged.
+These checks reuse the same recordings. None verifies the underlying
 detector or provides biological replication.

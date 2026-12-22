@@ -32658,11 +32658,14 @@ from the preceding section under `$D/S08K` and NumPy installed, run
 ```sh
 python3 -I experiments/past-phase/score.py "$D"
 python3 -I experiments/past-phase/check.py "$D"
+python3 -I experiments/past-phase/moved.py "$D"
 ```
 
 Expect 97, 143 and 32 forecasts, equal-date MSE 1102.0734 → 1110.4343
 ms². Inconclusive. Add `--cases` to the first command to print the
-272 decisions and errors as CSV. No mixes or audio required.
+272 decisions and errors as CSV. The displaced-pair check reports
+38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
+No mixes or audio required.
 
 ## Fourth click outside the launch comparison
 

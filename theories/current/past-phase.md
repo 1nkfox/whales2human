@@ -96,6 +96,34 @@ from at least ten minutes. None supplied ten. Of 94 nominations only
 gaps at each decision. [Counts and cuts](../../experiments/past-phase/README.md)
 include the unsuccessful nominations.
 
+## Could a genuine beat fail the test?
+
+Yes. The maintainer pointed out that the penalty of 50 strongly
+shrinks an effect learned from short histories. The original count
+and score were already in hand when we read that review. We kept
+them and [planned an additional check](../../experiments/past-phase/moved-plan.md).
+
+We paired tracks recorded **2 to 10 minutes apart** on the same date
+and added a known beat to the gap outcomes in both halves. Each
+pair had its own stable offset. Both forecasts learned from scratch.
+In 1,000 simulations we asked how often the forecast could save at
+least 1 ms² overall and also help on all three dates.
+
+| Added amplitude | Mean saving in ms² | 5th to 95th percentile | Saved ≥1 | Also positive on every date |
+| --- | ---: | ---: | ---: | ---: |
+| 0 ms | −5.18 | −20.47 to 2.98 | 107 | 25 |
+| 2 ms | −4.70 | −19.68 to 4.00 | 143 | 38 |
+| 3 ms | −4.09 | −19.03 to 4.91 | 174 | 56 |
+| 4 ms | −3.23 | −17.99 to 6.27 | 239 | 69 |
+| 10 ms | +7.19 | −7.80 to 19.99 | 814 | 397 |
+
+**Inconclusive at 2, 3, 4 and even 10 ms.** The last column ignores
+the count, rotation, metronome and sensitivity requirements. Adding
+them can only reduce the number passing. Just 10 simulations had the
+required counts. The measured tracks, eligibility and earlier trends
+stay fixed when adding the beat. These simulations reuse observations
+and cannot quantify how often a new survey would find a response.
+
 ## What the array can establish
 
 NOAA Pacific Islands Fisheries Science Center's HICEAS 2017 towed
