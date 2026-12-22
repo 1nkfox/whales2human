@@ -34814,3 +34814,26 @@ P="$D/env/bin/python"; E=experiments/range-and-step
 
 Under a minute each. Expect Spearman -0.12, p 0.296, `no such link shown`, and a change of range of at least 2038 m. The recount reads depth at slightly different moments and gives -0.11, p 0.333.
 
+## Male slow-click listener test on S09 (T-1439)
+
+[Result](../theories/current/male-slow-clicks.md) · [Frozen plan](male-slow-clicks-plan.md) · [Archive SHA-256 manifest](male-slow-clicks-archives.sha256) · [Derived table](male-slow-clicks-rows.tsv) (SHA-256 `5727f8f1e5193bd4a63cca14350633c9ab1554a96c753ddd52506d47f967b16e`).
+
+Fast offline replay (<5 s, zero downloads; requires Python 3.11+ and NumPy):
+
+```sh
+python3 -I experiments/male_slow_clicks_replay_table.py experiments/male-slow-clicks-rows.tsv
+```
+
+Expect `n_holdout_rows = 276`, `n_ctrl_rows = 223`, primary `n_pairs = 16`, `n_dates = 3`, `delta_rate = -0.045683`, `delta_mse = -0.057877`, 95% date-bootstrap CI `[-0.16239, 0.11526]`, future placebo `+0.107395`, regular-onset control `-0.481229`, power `0.36` at `-0.20 clicks/s`.
+
+Full streaming extraction and independent check against [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (single persistent HTTPS keep-alive connection, zero raw audio written to disk; requires `numpy`, `scipy`, `h5py`; set `EXT` to an external directory):
+
+```sh
+python3 -m experiments.male_slow_clicks --mode extract --out-dir "$EXT"
+python3 -m experiments.male_slow_clicks --mode score --events "$EXT/events.json" --rows-out experiments/male-slow-clicks-rows.tsv --report-out "$EXT/report.json"
+python3 -I experiments/male_slow_clicks_check.py "$EXT/events.json" experiments/male-slow-clicks-rows.tsv "$EXT/report.json"
+python3 -I experiments/male_slow_clicks_replay_table.py experiments/male-slow-clicks-rows.tsv --check-report "$EXT/report.json"
+```
+
+Expect `verdict = INCONCLUSIVE_UNDERPOWERED`, `p_shift_999 = 0.311`, `decoy = 19/69 (0.2754)`, `CHECK OK` on all six subsets and decoy totals, and `REPLAY CHECK PASSED`. Extracted `events.json` SHA-256: `18a4426d06869c8e5a63100af0e8ee44414159d9d7f42164cf8c2cb9c0437ecb`.
+

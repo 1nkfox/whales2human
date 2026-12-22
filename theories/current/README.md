@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1439 · Male slow clicks on S09](male-slow-clicks.md) | Inconclusive (underpowered): 16 cue pairs on 3 dates (36% power at −0.20 clicks/s; `Delta_rate` −0.0457, `Delta_MSE` −0.0579, `p_shift` 0.311). Scale a `>= 3`-click bout rule (5.1% decoy vs 27.5% at `>= 2`) across full-length 4-buoy or BMH S09 recordings. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
