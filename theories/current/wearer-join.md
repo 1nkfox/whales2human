@@ -8,7 +8,7 @@
 - recent calling by other voices;
 - the wearer's own recent calling.
 
-Our [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) found the same kind of excess with the roles swapped: other voices starting into the wearer's codas. Overlap on these tags therefore runs both ways. That is consistent with a shared habit of starting into a coda that has just begun.
+Our [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) first found the same kind of excess with the roles swapped: other voices starting into the wearer's codas. *Corrected after review (#737):* an earlier version concluded from this that overlap on these tags "runs both ways". #548 now reports HR **1.38 (0.82–2.30)** once each voice has its own baseline and codas near the wearer's pulse interval are left out (figures as reported on #548, not recomputed here). That interval includes 1, so the reverse direction is not established. Overlap would run both ways, consistent with a shared habit of starting into a coda that has just begun, **only if** #548's reverse excess survives those controls on more data. This page shows one direction: the wearer into others.
 
 Two qualifications matter more than the hazard ratio:
 
@@ -185,7 +185,7 @@ The unchanged model was frozen again and scored on the S04 May 2018 tags (differ
 
 ## What this does and does not show
 
-- **Consistent with** two-way overlap. Each whale starts into a coda that has just begun more often than its own rhythm and the surrounding activity predict. It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s of the onset's arrival on the tag. That alone does not separate a reaction from shared anticipation.
+- **Consistent with** the wearer starting into a coda that has just begun more often than its own rhythm and the surrounding activity predict. Two-way overlap is a conditional reading: it holds only if #548's reverse excess, now HR 1.38 (0.82–2.30) with per-voice baselines and without codas near the wearer's pulse interval, is confirmed (*corrected after review*; the earlier version said each whale does this). It does **not** identify a reaction, a cause or a meaning. Much of the excess comes within 0.2 s of the onset's arrival on the tag. That alone does not separate a reaction from shared anticipation.
 - **Strongest limitation: annotation coverage of other voices.**
   - Non-wearer codas are partly annotated.
   - Annotators may mark other voices more completely near the wearer's own codas, which could raise O.
