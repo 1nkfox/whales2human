@@ -2411,3 +2411,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
 
+*Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
+
