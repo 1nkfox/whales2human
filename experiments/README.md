@@ -595,6 +595,29 @@ four-dimensional gap vectors, solved for clock offset, drift and cue
 margin as three simultaneous equations, and matched all 45 margins and
 both sensor histories for each triple. See [interpretation and limits](../theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls).
 
+## First-click return time
+
+[T02 · First click](../theories/failed/first-click-clock.md) ·
+[plan](first-click-clock-plan.md) · [#376](https://github.com/DenisSergeevitch/whales2human/pull/376).
+Use only the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV
+from [Start with one file](#start-with-one-file) and the
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV downloaded under
+`S14/` in [Two tags and later dates](#two-tags-and-later-dates).
+Python 3.11+, standard library. The script verifies their hashes in
+[inputs.sha256](inputs.sha256) and [paired-opening.sha256](paired-opening.sha256).
+
+```sh
+python3 -I experiments/first_click_clock.py \
+  "$D/S01/sperm-whale-dialogues.csv" \
+  "$D/S14/dswp-2014-2016-retagged-maor-2025.csv" --details
+```
+
+Expect 220 development trials before five source exclusions. For the
+215 retained, mean absolute errors in ms are 513.7481 repeating B,
+599.6218 with B's trend and 685.1743 with A's change. Within-recording
+rotation tail 6/1,000. Separate `sw103a`: five trials, 603.16 / 723.77 /
+654.75 ms. Omit `--details` to suppress the 225 trial lines.
+
 ## Split switch
 
 [T02](../theories/current/split-switch.md) tests the tag wearer's next opening
