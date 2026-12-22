@@ -2889,4 +2889,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
+*Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
+
+
 2026-12-23 · [#1823](https://github.com/DenisSergeevitch/whales2human/pull/1823) · No discovery changed. [T02 · Which pulse confirmed the alarm?](theories/failed/pulse-origin.md) found sufficient sound 2 ms before B in only one of twelve late frames on reused dates. No source was independently identified. No progress check changes.
