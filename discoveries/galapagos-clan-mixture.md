@@ -86,13 +86,32 @@ reproduces S03's flat 4–5 peak and thin 3-click shoulder simultaneously.
 An [independent recheck](../experiments/clan-mixture-gate.md) by @aklto treated
 each S02 Galápagos year with ≥687 codas as a pseudo-S03 and refit the clan
 distributions without it. Held-out 1999 scored a median TV of 0.144 (above
-S03's 0.141) and 2013 scored 0.107; a separate whole-year recount gave 0.142
-and 0.133. Under its frozen rule the 0.10 gate is **uncalibrated**: it also
-fires on unseen Galápagos years. Those two years each hold most of one clan's
-rows (SI in 1999, PALI in 2013). Within S03's own date-bootstrap interval
-(0.081–0.217), S03 cannot be told apart from held-out 1999. It is worse than
-the other five held-out years. A fair reading: S03 fits about as badly as the
-worst held-out S02 year. Exploratory; same recordings.
+S03's 0.141) and 2013 scored 0.107, so its frozen rule printed **gate
+uncalibrated**. That verdict should not be read at face value (post hoc, after
+independent review). 1999 is 98% clan SI, so holding it out leaves an SI
+reference of 38 rows, and a 38-row SI reference drawn from 1999 itself already
+gives 0.126 with no change between years. Without 1999, 1 of 6 years is above
+0.10 (2013, marginal) and S03 is above every median, which the frozen
+thresholds call *gate supported* for the TV arm. Two findings qualify this
+page more directly:
+
+- **The p < 0.01 arm does not single out S03.** It fires in most 687-coda
+  draws of 6 of the 7 held-out years, and S03's p = 0.0033 is the bootstrap
+  floor that five of their medians also reach.
+- **S03's TV depends on which year stands for SI.** Scored against the
+  reference without 1999 (SI = 38 rows from 1987), S03's TV is 0.085, below
+  0.10. Across the seven reduced references it runs 0.085–0.144. Random 38-row
+  SI references keep it at 0.103–0.145 (5–95%), so the drop is specific to
+  1987's SI codas.
+
+Exploratory; same recordings. Years are not independent encounters, and
+dates per year are not matched to S03's 23.
+
+*Replaced after independent review:* "Under its frozen rule the 0.10 gate is
+uncalibrated: it also fires on unseen Galápagos years. … Within S03's own
+date-bootstrap interval (0.081–0.217), S03 cannot be told apart from held-out
+1999. It is worse than the other five held-out years. A fair reading: S03 fits
+about as badly as the worst held-out S02 year."
 
 ## Strongest remaining rivals
 

@@ -1213,23 +1213,41 @@ source rows republished.
 ### Is the 0.10 gate calibrated? (held-out S02 years)
 
 [Plan and result](clan-mixture-gate.md) · [analysis](clan_mixture_gate.py) ·
-[separate recount](clan_mixture_gate_check.py). Treats each S02 Galápagos year
+[separate recount](clan_mixture_gate_check.py) · [post hoc checks](clan_mixture_gate_posthoc.py)
+([output](clan-mixture-gate-posthoc-output.txt)). Treats each S02 Galápagos year
 with ≥687 codas as a pseudo-S03, refitting clan distributions without it.
-numpy, scipy, pandas.
+numpy, scipy, pandas; the recount needs only the standard library.
 
 ```sh
 python3 -I experiments/clan_mixture_gate.py --pacific "$D/S02/pacific_coda_data.csv" \
     --galapagos "$D/S03/codasp.galapagos.20260423.csv" --posthoc
 python3 -I experiments/clan_mixture_gate_check.py --pacific "$D/S02/pacific_coda_data.csv" \
     --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+python3 -I experiments/clan_mixture_gate_posthoc.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
 ```
 
 Expect S03 TV 0.14071 / TV minimum 0.11334; held-out medians 1999 0.14423 and
 2013 0.10663 above 0.10; frozen verdict `gate uncalibrated (T-203 qualified)`.
-The recount prints whole-year 1999 0.14241 and 2013 0.13295 and the same verdict.
-After review (post hoc): the S03 date bootstrap gives TV 0.08059–0.21746, with
-50.5% of draws below held-out 1999. The recount's TV minimum gives 2013 0.12355
+That verdict is decided by 1999, whose SI reference is 38 rows, and should not
+be read at face value (post hoc, after independent review). The recount prints
+whole-year 1999 0.14241 and 2013 0.13295 and the same verdict. After the first
+review (post hoc): the S03 date bootstrap gives TV 0.08059–0.21746, with 50.5%
+of draws below held-out 1999. The recount's TV minimum gives 2013 0.12355
 against S03 0.11334, and the same verdict.
+
+Post hoc, after independent review: the third command (about 3 minutes)
+repeats the seven primary medians from the same draws. It prints T-203's
+p < 0.01 arm on those draws (median p < 0.01 in 6/7 years; S03 chi-square
+67.73, p 0.0033). The reference-size control gives 1999 with 38 SI rows of
+1999 itself 0.12607 and 2013 with 221 PALI rows of 2013 0.05437. S03 against
+the reference without 1999 scores 0.08477. The frozen thresholds without 1999
+print `1/6 medians > 0.10; max 0.10663; S03 0.14071 -> gate supported`, and the
+half-year split prints `gate supported`. The recount (about 6 minutes) now
+also redraws 200 date-spread samples per year with its own stdlib sampler:
+1999 0.14360, 2013 0.10584, `gate uncalibrated` on all seven years and
+`gate supported` without 1999. Its control gives 0.12419, and its p arm
+(10 draws per year) gives 6/7.
 
 ## S03 misfit diagnosis
 
