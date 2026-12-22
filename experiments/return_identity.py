@@ -74,7 +74,7 @@ def load(root):
     return tags, dates
 
 
-def events(tags, selected=EARLY+LATER, shift=0):
+def events(tags, selected=EARLY+LATER, shift=0, skip_unknown=False, target=None):
     records = defaultdict(list)
     counts = Counter()
     out = []
@@ -84,6 +84,8 @@ def events(tags, selected=EARLY+LATER, shift=0):
     for seq in records.values():
         seq.sort(key=lambda r:(r.start,r.row))
         for b in seq:
+            if target is not None and b.row != target:
+                continue
             own = [x for x in seq if x.role==b.role]
             i = own.index(b)
             t = b.start
@@ -96,10 +98,10 @@ def events(tags, selected=EARLY+LATER, shift=0):
                 continue
             other = [x for x in seq if x.role!=b.role and x.start+shift<t]
             inside = [x for x in other if x.start+shift>p.start]
-            if any(x.end is None for x in inside):
+            if not skip_unknown and any(x.end is None for x in inside):
                 counts['bad A history']+=1
                 continue
-            cues = [x for x in inside if x.end+shift<=t-S//4]
+            cues = [x for x in inside if x.end is not None and x.end+shift<=t-S//4]
             if not cues:
                 counts['no A']+=1
                 continue

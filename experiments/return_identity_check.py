@@ -18,7 +18,7 @@ start,end,role,kind,book,day = {},{},{},{},{},{}
 with path.open() as f:
     for i,r in enumerate(csv.DictReader(f),2):
         day[i] = r['Tag'][2:]
-        if day[i] not in early+late:
+        if day[i] not in early+late+['103a']:
             continue
         groups[day[i],r['REC']].append(i)
         book[i], role[i], kind[i] = r['REC'],r['Whale'],r['guy_coda_type']
@@ -52,6 +52,9 @@ for ids in groups.values():
         cases[b] = (p,a,int(delta>=10),ident[p],ident[a],ident[b])
         if p in previous and start[p]-start[previous[p]]<=60 and kind[p]==kind[previous[p]]:
             streak.add(b)
+
+ec2 = {b: cases.pop(b) for b in list(cases) if day[b]=='103a'}
+
 
 def compare(label, ids, repeat=False, exact=False, timing=False):
     bins = defaultdict(list)
@@ -103,7 +106,7 @@ for x in (0,1):
 compare('repeat',cases,repeat=True)
 compare('repeat fixed',cases,repeat=True,exact=True)
 compare('full REC',[i for i in cases if book[i]!='sw061b00'])
-compare('streak',streak)
+compare('streak',streak.intersection(cases))
 compare('A age',cases,timing=True)
 
 # Optional post hoc proxy recount on the original inputs.
@@ -145,6 +148,7 @@ for ids in books.values():
         if not own:
             continue
         p=max(own,key=start.get)
+        previous[b]=p
         if end[p]>start[b] or start[b]-start[p]>60:
             continue
         others=[i for i in ids if role[i]!=role[b]]
@@ -195,3 +199,46 @@ for panel in (early+late,['140'],['143']):
         print('proxy',panel[0],level,len({b for _,b,c in links}),len({c for _,b,c in links}),
               'pp',*[float(100*mean(v[d]/weights[d] for d in weights)) if weights else None
                      for v in [repeat,shapes]],'disjoint',dict(Counter(diffs)))
+
+# Independent forecast audit, also covers EC2 and both May days.
+if len(sys.argv) < 5:
+    sys.exit(0)
+cases.update(ec2)
+expected = {}
+for line in Path(sys.argv[4]).read_text().splitlines():
+    if line.startswith('case '):
+        _, d, rec, b, p, a, gap, hit, prob, update = line.split()
+        expected[d, rec, int(b)] = int(p), int(a), int(gap), int(hit), F(prob), F(update)
+
+
+def cell(i):
+    p, a = cases[i][:2]
+    q = previous.get(p)
+    run = (q in end and end[q]<=start[p] and 0<start[p]-start[q]<=60
+           and counts[q]==counts[p])
+    return counts[p]==5, run, counts[a]==counts[p]
+
+
+def number(i):
+    return i[-1] if isinstance(i,tuple) else i
+
+
+bins = defaultdict(Counter)
+for b in cases:
+    if day[b] in early:
+        bins[day[b],cell(b)][repetition(b)] += 1
+actual = {}
+gains = defaultdict(list)
+for b,(p,a,gap,*_) in cases.items():
+    table = sum((bins[d,cell(b)] for d in early if day[b]!=d), Counter())
+    odds = F(table[1]+1,table[0]+1)
+    prob = odds/(1+odds)
+    adjusted = odds/((2 if gap else 1)+odds)
+    y = repetition(b)
+    actual[day[b],book[b],number(b)] = number(p),number(a),gap,y,prob,adjusted
+    if gap:
+        gains[day[b]].append((y-prob)**2-(y-adjusted)**2)
+assert len(actual)==len(cases) and actual==expected
+print('verified forecasts', len(actual), 'long', sum(map(len,gains.values())))
+for panel in (early,late,['140','143'],['103a']):
+    print('gain',panel[0],float(mean(mean(gains[d]) for d in panel if gains[d])))

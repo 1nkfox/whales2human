@@ -31,7 +31,7 @@ def repertoire(rows, size):
         strata = group([e for e in rows if e.b.tag == d], lambda e: (e.b.rec, e.b.role))
         total = 0
         weight = F()
-        sums = [F()] * 4
+        sums = [F()] * 5
         for g in strata.values():
             arms = [[e for e in g if e.long == bit] for bit in (True, False)]
             if min(map(len, arms)) < 2:
@@ -44,9 +44,11 @@ def repertoire(rows, size):
                 n = len(arm)
                 sums[2*j] += w * F(sum(size[e.p] == size[e.b] for e in arm), n)
                 sums[2*j+1] += w * F(sum(hist[size[e.p]] for e in arm), n*n)
+                diff = sum(n*int(size[e.b] == size[e.p])-hist[size[e.p]] for e in arm)
+                sums[4] += (1-2*j) * w * F(diff, n*(n-1))
         if weight:
-            a, b, c, f = [x/weight for x in sums]
-            print('shuffle', d, total, dec([a, b, c, f, (a-b)-(c-f)]))
+            a, b, c, f, corrected = [x/weight for x in sums]
+            print('shuffle', d, total, dec([a, b, c, f, (a-b)-(c-f), corrected]))
 
 
 def run(root):
@@ -89,16 +91,18 @@ def run(root):
             p = train[e.b.tag, cue].get(key(e, cue), F(1, 2))
             q = p/(2-p) if e.long else p
             costs.extend([(p-hit(e))**2, (q-hit(e))**2])
-            if cue and '--rows' in sys.argv and e in rows:
+            if cue and '--rows' in sys.argv:
                 print('case', e.b.tag, e.b.rec, e.b.row, e.p.row, e.a.row,
                       int(e.long), int(hit(e)), p, q)
         return costs
 
     def score(label, sample):
         result = {}
+        by_day = {}
         for d, g in group(sample, lambda e: e.b.tag).items():
             values = [losses(e) for e in g]
             longs = [v for e, v in zip(g, values) if e.long]
+            by_day[d] = (values, longs)
             if label == 'primary':
                 print('all', d, len(g), dec(map(mean, zip(*values))))
             if longs:
@@ -110,6 +114,13 @@ def run(root):
             gains = [result[d] for d in panel if d in result]
             if not gains:
                 continue
+            if label == 'primary':
+                for i in (0, 1):
+                    samples = [by_day[d][i] for d in panel if d in by_day and by_day[d][i]]
+                    pooled = sum(samples, [])
+                    means = [tuple(map(mean, zip(*g))) for g in samples]
+                    print('panel', panel[0], 'long' if i else 'all', len(pooled),
+                          dec(map(mean, zip(*means))), 'pooled', dec(map(mean, zip(*pooled))))
             flips = [F()]
             for x in gains:
                 flips = [s+y for s in flips for y in (x, -x)]
@@ -118,10 +129,26 @@ def run(root):
                   'tail', sum(x >= sum(gains) for x in flips), len(flips),
                   'drop', dec([min(drop), max(drop)]) if drop else '-')
 
+    if '--prefix' in sys.argv:
+        # Hide the target's full series, later starts and the endings of
+        # ongoing other calls. Keep only already assigned roles and onsets.
+        records = group(marks, lambda c: (c.tag, c.rec))
+        for e in rows:
+            b = e.b
+            prefix = [c._replace(end=b.start+1, gaps=(), ident=False)
+                      if c.end is not None and c.end > b.start else c
+                      for c in records[b.tag, b.rec] if c.start < b.start]
+            prefix.append(b._replace(end=None, gaps=(), ident=False))
+            result = events({b.tag: prefix}, [b.tag], target=b.row)[0][0]
+            assert (result.b.row, result.p, result.a, result.long) == (
+                b.row, e.p, e.a, e.long)
+        print('verified prefixes', len(rows))
+        return
     score('primary', rows)
     repertoire(rows, size)
     if '--rows' in sys.argv:
         return
+    score('available', events(tags, DAYS, skip_unknown=True)[0])
     score('idle', [e for e in rows if not e.busy])
     score('clean', [e for e in rows if e.b.rec not in DISPUTED])
     score('full', [e for e in rows if e.b.rec != 'sw061b00'])
