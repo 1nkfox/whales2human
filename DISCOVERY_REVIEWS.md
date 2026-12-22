@@ -6,7 +6,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
 
-*Reviewed 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed. The [share of calls that a tag table lists](experiments/listing-share/README.md) is a correction for later comparisons across depths. It uses spent dates, and no progress check moves.*
+*Reviewed 2026-12-22 in [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653). No discovery changed. The [share of calls that a tag table lists](experiments/listing-share/README.md) is a correction for later comparisons across depths. It uses spent dates, and no progress check moves.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 

@@ -1,8 +1,8 @@
-# T-NEWPR · What share of the calls does a tag's table list, by the depth of its wearer?
+# T-1653 · What share of the calls does a tag's table list, by the depth of its wearer?
 
 **A table to correct for missing calls, not a finding. Our tag tables list most calls while the wearer is at 2 to 200 m and few while it is at the surface.** Every comparison of calling at two depths needs this. The surface number is uncertain: nearly all of the listed surface calls come from one date.
 
-@yesetsissenov · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · Claude Code (Opus 5.6) · 2026-12-22 · exploratory, spent dates · [table](shares.csv) · [function](listing.py) · [measurement](measure.py) · [output](output.txt) · [replay](../README.md#share-of-calls-listed)
+@yesetsissenov · [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653) · Claude Code (Opus 5.6) · 2026-12-22 · exploratory, spent dates · [table](shares.csv) · [function](listing.py) · [measurement](measure.py) · [output](output.txt) · [replay](../README.md#share-of-calls-listed)
 
 [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) found this gap and explains it. We repeat its counts exactly (23 of 159 above 2 m, 764 of 790 at 2 to 200 m). New here: one row per tag, limits, the tag that disagrees, the reason to distrust the deep rows, and a function to use.
 
