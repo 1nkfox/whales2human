@@ -116,6 +116,14 @@ also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
 
+## When both voices return
+
+If B starts one second after A and both repeat at equal periods, B should still lag by one second. A model favoring nearly simultaneous returns predicts a smaller gap. In [the paired-return test](../../experiments/duet/README.md) (@ERuban, [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604)), we changed how the two predicted times fit together without changing either voice's individual timing distribution.
+
+Both labels returned within eight seconds in 120 of 154 later windows. Their starts fell within half a second of each other in 66. Favoring proximity beat a simple shared tempo on all six dates. Against a stricter tempo rule it won on three, and its average advantage disappeared without 24 April 2016 (three pairs). Neither comparison favored proximity on average in May 2018, where the labels were coarser. The [lag correction](../../experiments/duet/challenge.md) followed the first run.
+
+This cannot tell us whether a whale will answer. Compare the two clocks on fresh staggered openings with both animals localized, their earlier motion measured and continuous coverage of possible nonreturns.
+
 ## Can one return settle several forecasts?
 
 Yes. In [#255](https://github.com/DenisSergeevitch/whales2human/pull/255)
@@ -218,6 +226,13 @@ The [two-clock power check](phase-clock.md) asks a different question
 after the second click. On seven reused dates, the two periods limit a
 test of which cycle contains the next wearer start.
 
+## Can the ending supply the caller once the opening gives length?
+
+[Length and voice](../failed/length-and-voice.md) found only one correct
+8i count in 32 openings. Closing shape lost its overall advantage across
+7i–9i. On separate tag recordings, adding closing change did not improve
+timing. Two known senders to one recipient remain untested.
+
 ## Does 7i have a shared opening?
 
 The [7i comparison](../failed/seven-ending.md) found no advantage
@@ -268,3 +283,5 @@ The [fixed-landmark latest-gap forecast](../failed/observed-tail-opening.md) in 
 The [gap-order forecast](../failed/gap-reordering.md) tested whether rearranging the relative lengths of A's opening gaps forecasts the amount of change in B's next opening. On seven reused S01 dates it missed the history, repetition and historical-median comparisons. The shifted cues did better, leaving a localized forecast with prior movement and measured cue arrivals untested.
 
 The [delayed reply forecast](../failed/reply-window.md) lost on three dates. Penalizing early returns alone helped, but using the recipient’s own last click did as well on average.
+
+[Avoiding a projected overlap](../failed/hawaii-phase.md) raised error on all three October minutes of [Hawaii pace](hawaii-pace.md). Nine more dates yielded no eligible pairs.
