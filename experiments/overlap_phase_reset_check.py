@@ -2,8 +2,9 @@
 
 Written from experiments/overlap-phase-reset-plan.md without importing
 experiments/overlap_phase_reset.py. Uses Decimal timestamps/ICIs for exact
-timing comparisons and Householder QR on the augmented ridge matrix instead
-of Gaussian elimination on the normal equations.
+timing comparisons, Householder QR on the augmented ridge matrix for all
+observed per-date and transfer fits, and Cholesky factorization for the
+within-REC permutation controls.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import argparse
 import csv
 import hashlib
 import math
+import random
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -274,7 +276,6 @@ def qr_ridge(x_mat: list[list[float]], y_vec: list[float], lam: float = 1.0) -> 
     for j in range(p):
         a[n + j][j + 1] = root_lam
 
-    # Householder reflections
     for k in range(d):
         norm_x = math.sqrt(sum(a[i][k] * a[i][k] for i in range(k, m)))
         if norm_x == 0.0:
@@ -294,11 +295,50 @@ def qr_ridge(x_mat: list[list[float]], y_vec: list[float], lam: float = 1.0) -> 
         for i in range(k, m):
             b[i] -= beta * dot_b * v[i - k]
 
-    # Back-substitution on upper-triangular R
     coef = [0.0] * d
     for k in range(d - 1, -1, -1):
         s = b[k] - sum(a[k][j] * coef[j] for j in range(k + 1, d))
         coef[k] = s / a[k][k]
+    return coef, mu, sd
+
+
+def cholesky_ridge(x_mat: list[list[float]], y_vec: list[float], lam: float = 1.0) -> tuple[list[float], list[float], list[float]]:
+    """Cholesky factorization of Z^T Z + lam*D (used for permutation speed)."""
+    n = len(x_mat)
+    p = len(x_mat[0])
+    mu = [sum(r[j] for r in x_mat) / n for j in range(p)]
+    sd = []
+    for j in range(p):
+        v = sum((r[j] - mu[j]) ** 2 for r in x_mat) / n
+        sd.append(math.sqrt(v) if v > 1e-18 else 1.0)
+    d = p + 1
+    ata = [[0.0] * d for _ in range(d)]
+    aty = [0.0] * d
+    for row, yi in zip(x_mat, y_vec):
+        z = [1.0] + [(row[j] - mu[j]) / sd[j] for j in range(p)]
+        for r in range(d):
+            aty[r] += z[r] * yi
+            for c in range(r + 1):
+                ata[r][c] += z[r] * z[c]
+    for j in range(1, d):
+        ata[j][j] += lam
+    # Cholesky L such that L L^T = ata
+    lmat = [[0.0] * d for _ in range(d)]
+    for i in range(d):
+        for j in range(i + 1):
+            s = sum(lmat[i][k] * lmat[j][k] for k in range(j))
+            if i == j:
+                lmat[i][j] = math.sqrt(ata[i][i] - s)
+            else:
+                lmat[i][j] = (ata[i][j] - s) / lmat[j][j]
+    # Forward solve L w = aty
+    w = [0.0] * d
+    for i in range(d):
+        w[i] = (aty[i] - sum(lmat[i][k] * w[k] for k in range(i))) / lmat[i][i]
+    # Back solve L^T coef = w
+    coef = [0.0] * d
+    for i in range(d - 1, -1, -1):
+        coef[i] = (w[i] - sum(lmat[k][i] * coef[k] for k in range(i + 1, d))) / lmat[i][i]
     return coef, mu, sd
 
 
@@ -309,38 +349,89 @@ def apply_ridge(x_mat: list[list[float]], coef: list[float], mu: list[float], sd
     ]
 
 
-def lodo_score(turns: list[dict], add_lag: bool = False) -> tuple[float, float, float, float, float]:
+def lodo_score(
+    turns: list[dict],
+    add_lag: bool = False,
+    ov_override: list[int] | None = None,
+    use_qr: bool = True,
+) -> dict:
+    ov = [t["ov"] for t in turns] if ov_override is None else ov_override
     dates = sorted(set(t["date"] for t in turns))
-    d_base, d_cue = [], []
+    solver = qr_ridge if use_qr else cholesky_ridge
+    per_date = {}
     p_base_err, p_cue_err = [], []
+
     for d in dates:
-        tr = [t for t in turns if t["date"] != d]
-        te = [t for t in turns if t["date"] == d]
+        tr_idx = [i for i, t in enumerate(turns) if t["date"] != d]
+        te_idx = [i for i, t in enumerate(turns) if t["date"] == d]
+
         def feat(t: dict) -> list[float]:
             f = [math.log10(t["i_prev"]), t["d_b0"], t["n_b0"], t["rate"], t["act"]]
             if add_lag:
                 f.append(t["lag"])
             return f
-        xb_tr = [feat(t) for t in tr]
-        xc_tr = [x + [float(t["ov"])] for x, t in zip(xb_tr, tr)]
-        y_tr = [t["y"] for t in tr]
-        cb, mb, sb = qr_ridge(xb_tr, y_tr)
-        cc, mc, sc = qr_ridge(xc_tr, y_tr)
-        xb_te = [feat(t) for t in te]
-        xc_te = [x + [float(t["ov"])] for x, t in zip(xb_te, te)]
+
+        xb_tr = [feat(turns[i]) for i in tr_idx]
+        xc_tr = [x + [float(ov[i])] for x, i in zip(xb_tr, tr_idx)]
+        y_tr = [turns[i]["y"] for i in tr_idx]
+
+        cb, mb, sb = solver(xb_tr, y_tr)
+        cc, mc, sc = solver(xc_tr, y_tr)
+
+        xb_te = [feat(turns[i]) for i in te_idx]
+        xc_te = [x + [float(ov[i])] for x, i in zip(xb_te, te_idx)]
         pb = apply_ridge(xb_te, cb, mb, sb)
         pc = apply_ridge(xc_te, cc, mc, sc)
-        eb = [(p - t["y"]) ** 2 for p, t in zip(pb, te)]
-        ec = [(p - t["y"]) ** 2 for p, t in zip(pc, te)]
-        d_base.append(sum(eb) / len(eb))
-        d_cue.append(sum(ec) / len(ec))
+
+        eb = [(p - turns[i]["y"]) ** 2 for p, i in zip(pb, te_idx)]
+        ec = [(p - turns[i]["y"]) ** 2 for p, i in zip(pc, te_idx)]
+        mb_d = sum(eb) / len(eb)
+        mc_d = sum(ec) / len(ec)
+        per_date[d] = {
+            "n": len(te_idx),
+            "ov1": sum(ov[i] for i in te_idx),
+            "ov0": sum(1 - ov[i] for i in te_idx),
+            "hist": mb_d,
+            "cue": mc_d,
+            "gain": mb_d - mc_d,
+            "slope": cc[-1],
+        }
         p_base_err.extend(eb)
         p_cue_err.extend(ec)
-    eq_b = sum(d_base) / len(dates)
-    eq_c = sum(d_cue) / len(dates)
+
+    eq_b = sum(v["hist"] for v in per_date.values()) / len(dates)
+    eq_c = sum(v["cue"] for v in per_date.values()) / len(dates)
     pl_b = sum(p_base_err) / len(p_base_err)
     pl_c = sum(p_cue_err) / len(p_cue_err)
-    return eq_b, eq_c, eq_b - eq_c, pl_b, pl_b - pl_c
+    return {
+        "dates": dates,
+        "per_date": per_date,
+        "eq_hist": eq_b,
+        "eq_cue": eq_c,
+        "eq_gain": eq_b - eq_c,
+        "pooled_gain": pl_b - pl_c,
+    }
+
+
+def perm_check(turns: list[dict], obs_gain: float, add_lag: bool = False, n_perm: int = 999, seed: int = 20261221) -> tuple[float, int, int, int]:
+    rng = random.Random(seed)
+    by_rec: dict[str, list[int]] = defaultdict(list)
+    for i, t in enumerate(turns):
+        by_rec[t["rec"]].append(i)
+    movable = [idxs for idxs in by_rec.values() if len(set(turns[i]["ov"] for i in idxs)) == 2]
+    base_ov = [t["ov"] for t in turns]
+    ge = 1
+    for _ in range(n_perm):
+        cur = base_ov[:]
+        for idxs in movable:
+            vals = [base_ov[i] for i in idxs]
+            rng.shuffle(vals)
+            for i, v in zip(idxs, vals):
+                cur[i] = v
+        r = lodo_score(turns, add_lag=add_lag, ov_override=cur, use_qr=False)
+        if r["eq_gain"] >= obs_gain - 1e-15:
+            ge += 1
+    return ge / (n_perm + 1), ge, len(movable), sum(len(g) for g in movable)
 
 
 def main() -> None:
@@ -351,7 +442,7 @@ def main() -> None:
 
     s01 = read_records(args.s01, "s01")
     bad = disputed_lines(s01)
-    print(f"Independent Decimal+QR check: S01 rows={len(s01)}, disputed={len(bad)}")
+    print(f"Independent Decimal+QR+Cholesky check: S01 rows={len(s01)}, disputed={len(bad)}\n")
 
     for name, tags, post, lag in [
         ("PRIMARY", PRI_SET, "0.5", False),
@@ -360,13 +451,29 @@ def main() -> None:
         ("SENS3_ALT", ALT_SET, "0.5", False),
     ]:
         turns, tallies = collect_turns(s01, tags, bad, post)
-        eq_b, eq_c, eq_g, pl_b, pl_g = lodo_score(turns, add_lag=lag)
+        res = lodo_score(turns, add_lag=lag, use_qr=True)
+        p_val, ge, n_rec, n_mov = perm_check(turns, res["eq_gain"], add_lag=lag)
         n_ov1 = sum(t["ov"] for t in turns)
+        print(f"=== {name} ===")
         print(
-            f"{name:10s}: cand={tallies['candidates']} kept={tallies['kept']} "
-            f"(ov1={n_ov1}, ov0={len(turns)-n_ov1}) "
-            f"eq_hist={eq_b:.6f} eq_cue={eq_c:.6f} eq_gain={eq_g:+.6f} pooled_gain={pl_g:+.6f}"
+            f"Exclusions: cand={tallies['candidates']} rel={tallies['tag_release']} "
+            f"inv={tallies['invalid_b0']} disp={tallies['disputed_b0']} "
+            f"noprev={tallies['no_prior_b_prev']} nocue={tallies['no_partner_cue']} "
+            f"bnd={tallies['ambiguous_boundary']} und={tallies['response_underway']} "
+            f"noret={tallies['no_return_b1']} kept={tallies['kept']} (ov1={n_ov1}, ov0={len(turns)-n_ov1})"
         )
+        print(f"  {'Date':10s} {'N':>4s} {'Ov1':>4s} {'Ov0':>4s} {'HistMSE':>9s} {'CueMSE':>9s} {'Gain':>10s} {'Slope':>9s}")
+        for d in res["dates"]:
+            v = res["per_date"][d]
+            print(
+                f"  {d:10s} {v['n']:4d} {v['ov1']:4d} {v['ov0']:4d} "
+                f"{v['hist']:9.6f} {v['cue']:9.6f} {v['gain']:+10.6f} {v['slope']:+9.5f}"
+            )
+        print(
+            f"Aggregate: eq_hist={res['eq_hist']:.6f} eq_cue={res['eq_cue']:.6f} "
+            f"eq_gain={res['eq_gain']:+.6f} pooled_gain={res['pooled_gain']:+.6f}"
+        )
+        print(f"Within-REC permutation (999 shuffles): p={p_val:.4f} ({ge}/1000 >= obs), movable={n_mov} in {n_rec} RECs\n")
 
     # Transfer
     pri_turns, _ = collect_turns(s01, PRI_SET, bad, "0.5")
@@ -383,11 +490,13 @@ def main() -> None:
     pc = apply_ridge(xc_te, cc, mc, sc)
     mb_err = sum((p - t["y"]) ** 2 for p, t in zip(pb, tr_turns)) / len(tr_turns)
     mc_err = sum((p - t["y"]) ** 2 for p, t in zip(pc, tr_turns)) / len(tr_turns)
+    print("=== TRANSFER (S19A sw103a) ===")
     print(
-        f"TRANSFER  : cand={tr_tallies['candidates']} kept={tr_tallies['kept']} "
-        f"(ov1={sum(t['ov'] for t in tr_turns)}, ov0={len(tr_turns)-sum(t['ov'] for t in tr_turns)}) "
-        f"hist={mb_err:.6f} cue={mc_err:.6f} gain={mb_err - mc_err:+.6f} slope={cc[-1]:+.5f}"
+        f"Exclusions: cand={tr_tallies['candidates']} noprev={tr_tallies['no_prior_b_prev']} "
+        f"nocue={tr_tallies['no_partner_cue']} noret={tr_tallies['no_return_b1']} "
+        f"kept={tr_tallies['kept']} (ov1={sum(t['ov'] for t in tr_turns)}, ov0={len(tr_turns)-sum(t['ov'] for t in tr_turns)})"
     )
+    print(f"Score: hist={mb_err:.6f} cue={mc_err:.6f} gain={mb_err - mc_err:+.6f} slope={cc[-1]:+.5f}")
 
 
 if __name__ == "__main__":
