@@ -6,6 +6,8 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
+[T-1186 · Timing at an overlapped gap](repair-turn.md)
+
 [T-1070 · Entry near the expected start](entry-deferral.md) · [Source and window sensitivity](deferral/README.md)
 
 [T-1152 · ADEON acceleration forecast](adeon-onsets/) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [All test dates and losses of the second track](adeon-onsets/results/days.csv)
@@ -28,6 +30,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
+[T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
+
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
 [T-1069 · Which end has the unusual gap?](late-surprise.md)
@@ -48,7 +52,11 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1155 · Spectrum at matched depths](matched-phase.md)
 
+[T-1183 · Within-day rhythm dispersion](juvenile-support.md)
+
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
+
+[T-1185 · Pulse patterns across receivers](caller-anchor.md)
 
 ## Ten forecasts of another whale's next action
 
@@ -13289,6 +13297,15 @@ end were added after scoring. A separate implementation using decimal
 time parsing and a trust-region fit reproduced all 65 cue/target pairs
 and both sets of switch outcomes. Printed probabilities agreed within
 2 × 10⁻⁹. This checks computation on the same recordings.
+
+## Order of feeding buzzes
+
+[T-1180](../theories/current/buzz-order.md) · [plan](buzz-order/plan.md)
+· [commands, inputs and exclusions](buzz-order/README.md). On the
+same 2,874 targets as T-547, ordered flags gave .472404 mean loss
+against .473854 after averaging all orders. A +15 s shift reversed
+the gain. [Recount](buzz-order/check.py) all three clocks and
+[swap the clock direction](buzz-order/clocks.py) with the tags.
 
 ## Within-dive buzz timing
 
@@ -29747,6 +29764,49 @@ Expect for development: 1 exclusion, 29 recordings under 20 s, 107 tag-recording
 [Reproduce the named-pair and source-timing audit](adult-contact-r04/README.md). Knowing that Delphine called before she and Caroline touched does not show who started swimming over. The published reports provide no matched estimate for the stated five-second onset.
 
 
+## Groups kilometres apart
+
+[Plan](far-groups-plan.md) · [instrument](array_codas.py) · [analysis](far_groups.py) · [independent recount](far_groups_check.py) · [post hoc checks](far_groups_posthoc.py) · [recorded outputs](far-groups-checks.md) · [result](../theories/failed/distant-groups.md).
+
+The two small tables here, [codas with directions](far-groups-codas.csv) and [the ship's minutes](far-groups-ship.csv), are enough for every number except the gate's audio checks. The [S19A](../SOURCES.md#s19a-retagged-deployment) table gives the comparison. From the repository root, with `D` an absolute path outside it:
+
+```sh
+(
+set -euo pipefail
+mkdir -p "$D/S19A"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+P="$D/env/bin/python"
+"$P" -I experiments/far_groups.py "$D" --test
+"$P" -I experiments/far_groups.py "$D"
+"$P" -I experiments/far_groups_check.py "$D"
+"$P" -I experiments/far_groups_posthoc.py
+)
+```
+
+Tested with Python 3.13.3 on macOS. The scored run takes 20 seconds, the recount one, the post hoc checks two minutes.
+
+To check the codas of the scored legs against the [single clicks](far-groups-clicks.csv) they are made of, each tied to one of NOAA's files, run `"$P" -I experiments/far_groups_clicks.py`. All 995 runs come out identical.
+
+To rebuild the coda table from NOAA's recordings, which needs the `flac` command, passes 80 GB through and keeps 7 GB:
+
+```sh
+"$D/env/bin/python" -I experiments/array_codas.py "$D" --fetch --procs 6
+"$D/env/bin/python" -I experiments/array_codas.py "$D" --procs 6 --out "$D"
+cmp "$D/far-groups-codas.csv" experiments/far-groups-codas.csv
+"$D/env/bin/python" -I experiments/far_groups.py "$D" --audio
+"$D/env/bin/python" -I experiments/far_groups.py "$D" --plant 14 --procs 6
+```
+
+**Expected output.**
+- **Gate.** 895 codas, 628 on straight legs. Lowest 2.5% limit of a range 10.7 km. Shifted groups give a ratio of 0.986.
+- **Question 1.** Largest count: group C after D, 8–10 s, 12 against 3.9, p 0.0810. "READING 1: no answers found".
+- **Question 2.** 61 far pairs within a second and 529 at 3–10 s, J 1.0124 (0.7996 to 1.2818), tags 1.4247 (1.2610 to 1.6098). "READING 2: joining needs whales near enough to react". The recount leaves out real dates and gets 1.2364 to 1.6417 for the tags.
+- **Recount.** The same pairs and J, p 0.0699, the same readings.
+- **Post hoc.** 1.089 and 0.067 for groups that call at random, and p 0.6179 against each pair's own average. The control between the three located groups gives J 1.0405 (0.7842 to 1.3808), and without A after D 1.0313 (0.8140 to 1.3066). Without any order that allows an answer within a second, 34 and 294 pairs give 1.0153 (0.7998 to 1.2889).
+
 ## Five-click tempo slope bridge (#1181)
 
 [Protocol](tempo-sign-bridge-plan.md) · [Report, inputs, commands and complete expected scores](../theories/failed/tempo-sign-bridge.md#reproduction-and-credits) · [Scorer](tempo_sign_bridge.py) · [Independent check](tempo_sign_bridge_check.py). Exact #9 selection and a motion-free projection of #6 selection on S01, not a reconstruction of its S06-conditioned 114 cases. 54 vs 118 cases, 34 common triples. H1 scale-alone false; H2 composite selection sufficient under common raw-change model. All 24 additions lose to persistence. No new biological replication.
@@ -29884,6 +29944,10 @@ passes. A day with no pair prints empty date totals. `omit` gives
 pairs, surviving reversals and surviving speed exceptions after leaving
 out that date. All output, including source locators, can stay outside
 the checkout.
+
+## Five-click tempo across recorder views (T02 / #1175)
+
+[Exact replay and source credit](../theories/current/tempo-view-agreement.md#reproduction-and-credits) · [Frozen plan](tempo-view-agreement-plan.md) · [scorer](tempo_view_agreement.py) · [independent Decimal/matrix check](tempo_view_agreement_check.py). Expect 225 matched candidate views, 0 cross-date candidates, 221 agreement, 2 numerical and 2 prefix-availability disagreements, and 4/54 complete alternate #9 case views. Optional post-score one-mark deletion diagnostic does not change the result. Reviewer-requested `--flanks-only` sensitivity (both scripts) removes center residual check but retains window gates: 227 links, 222 agreeing, 3 numeric and 2 prefix-availability disagreements, zero cross-date candidates and same four complete #9 cases. Private detail CSV only.
 
 ## Return history
 
