@@ -2,6 +2,26 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Dive floor
+
+[T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
+Outside the checkout save [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+Manuscript_mtab_etab.Rd as m.Rd, [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1 as b.zip and the pinned [S299R](../SOURCES.md#s299r-regular-search-trains)
+Supplement_data.csv as r.csv. Set INPUT to their directory. Use Python
+3.12 in a virtual environment. The first script verifies all three hashes.
+
+```sh
+python3 -m pip install rdata==1.1.0 pandas==3.1.2 numpy==2.5.5
+python3 -I experiments/dive_floor.py "$INPUT"
+python3 -I experiments/dive_floor_check.py "$INPUT"
+```
+
+Expect nominal MAEs 126.45, 125.20 and 125.45 m (prior, recent,
+earlier). The final attribution check retains 18 dives (142.58, 140.99,
+141.25 m). The second script prints comparisons, dives and differing classes
+by group (15 13 2, 1 1 0, 5 5 0). No manual event selection.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·

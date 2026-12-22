@@ -1514,6 +1514,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @aklto · [#1591](https://github.com/DenisSergeevitch/whales2human/pull/1591) | [W01 · rhythm template](theories/current/w01-rhythm-template.md) | Reuse Hersh et al. [S02](#s02-pacific-codas) `pacific_coda_data.csv` (`date`, `loc`, `ICI1`–`ICI30`; `coda_type` and `clan_name` never used to predict, and read post hoc, after independent review, together with `coda_number`, only to describe the template peers) and Sharma et al., Project CETI and DSWP [S01](#s01-dominica-dialogues) `sperm-whale-dialogues.csv` (W01 development selection from `closing.py`). Both are SHA-256 checked against `experiments/inputs.sha256` and are the same versions as earlier entries, so no credit changed. Nearest-neighbour rhythm expectations at W01 forecasts, with peers from other years (S02) or dates (S01); post hoc diagnostics on the same S02 rows, including `closing.py`'s within-date matched peers. No new external material. No source rows redistributed. |
 | 2026-12-22 | @loglapa [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611) | [T-1611](theories/failed/received-dive.md) | Reuse Burslem et al. [S117A](#s117a-azores-audit) Case 1 v1 as in #117 and #113. Join nonfocal coda starts to filmed travel and dive annotations for whale 3 and inspect soundtrack peaks. No separate license identified. Aggregate results only. |
 | 2026-12-22 | @vezmenov · [#1639](https://github.com/DenisSergeevitch/whales2human/pull/1639) | [T-1639 · The first shallow crossing](theories/current/first-under.md) | [S06](#s06-depth-and-posture) and [S1639B](#s1639b-wear-intervals-for-surface-crossings). Use depth and wear masks on day 078, 090 and 100 a/b of 2015. Apply the clocks from #1621. |
+| 2026-12-22 | @loglapa · [#1659](https://github.com/DenisSergeevitch/whales2human/pull/1659) | [T-1659 · Buzz duration and further descent](theories/current/dive-floor.md) | Reuse [S101B](#s101b-buzz-tables) btab start, duration and buzztype, [S148M](#s148m-norwegian-minute-records) mtab clocks, depth_first and nBUZZ, [S299R](#s299r-regular-search-trains) BUZZ starts, durations and audit methods. [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) via existing deployment and sonar cutoffs. All seven 199/182/186 views. Derived forecast errors only. Reused internal T-401 and T-1230 screens for proximity and alternatives. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3993,6 +3994,11 @@ reviewed the sound records and processed movement and position data.
 [MaskingIndicators, Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
 SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
 No separate data license identified. No source rows or positions included.
+
+T-1659 also checked the same authors' [accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf)
+lines 143–149 for manual audit methods (SHA-256
+`24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`).
+Rights retained. No manuscript material redistributed.
 
 Reuse the source ID from [#299](https://github.com/DenisSergeevitch/whales2human/pull/299).
 For [T-440](theories/failed/buzz-rebound.md#could-the-cue-have-arrived-in-time)
