@@ -42,7 +42,7 @@ def heard(path):
     out = {}
     with path.open(newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
-            if int(float(r["Focal"])) == 0:
+            if r["Focal"] and int(float(r["Focal"])) == 0:  # some rows name no caller
                 out.setdefault(r["REC"][2:6], []).append(float(r["TsTo"]))
     return {k: np.sort(v) for k, v in out.items()}
 
