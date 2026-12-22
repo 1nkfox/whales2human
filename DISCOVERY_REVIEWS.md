@@ -803,3 +803,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#662](https://github.com/DenisSergeevitch/whales2human/pull/662). No discovery changed. The [heading audit](theories/failed/heading-audit.md) missed its switch threshold on development. The original turn study already scored 3D direction. No progress change.*
 
+*Reviewed 2026-12-21 in [#663](https://github.com/DenisSergeevitch/whales2human/pull/663). No discovery changed. [T-663 Paired endings](theories/current/paired-ending.md) had one informative date and lost its fitted gain after controlling for turns.*
+

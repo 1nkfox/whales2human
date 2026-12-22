@@ -114,5 +114,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-642 · Expected returns and turning](expected-turn.md) | Identify both whales on continuously annotated recordings. Check whether a marked return improves the turn forecast on the returns themselves. |
 | [T-647 Prior delay](prior-delay.md) | Seek switches and repeats in the same paired recordings on several dates. None of six retained recordings had both. |
 | [T-659 · Paired clan labels](clan-pairs.md) | Compare earlier timing references with their midpoint on independently assigned repertoires in new areas. |
+| [T-663 Paired endings](paired-ending.md) | Seek several dates with both outcomes in the same direction. Final gap ratio won five of nine comparisons on one date. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
