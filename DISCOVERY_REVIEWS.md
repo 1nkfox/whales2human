@@ -1545,3 +1545,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1012](https://github.com/DenisSergeevitch/whales2human/pull/1012). No discovery changed. [T-1012](theories/failed/gulf-dive-order.md) ranked the hours first on one reused tag but missed the required error margin. It supplies no independent listener clock.*
 
+*2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
+[Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
+
