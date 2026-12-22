@@ -679,3 +679,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#572](https://github.com/DenisSergeevitch/whales2human/pull/572). No discovery changed. [T-572](theories/current/swing.md) had nine complete pairs against 15 required. Reducing forecasts helped at control times too. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#574](https://github.com/DenisSergeevitch/whales2human/pull/574). No discovery changed. Only four [prompt second starts](theories/failed/second-call.md) on two dates left the timing forecast inconclusive.*
+

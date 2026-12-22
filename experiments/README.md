@@ -13547,3 +13547,23 @@ samples and −300 moves openings 30 s earlier. The checker reads all 13
 locators, including four incomplete pairs, and reports the two main errors
 then prior median and reduced median errors on cues and controls.
 
+## Second call
+
+[T-574 report](../theories/failed/second-call.md) · [plan](second-call-plan.md).
+Use [S01](#start-with-one-file) and put the seven
+[Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) files named
+`sw14_{106a,114b,119b}prh10.mat` and `sw15_{061b,078a,085a,090b}prh10.mat`
+under `$D/S06`. The first script checks [hashes](inputs.sha256).
+Tested with Python 3.12.8, NumPy 2.0.1 and SciPy 1.18.0.
+
+```sh
+out=$(mktemp)
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I experiments/second_call.py "$D" > "$out"
+cat "$out"
+python3 -I experiments/second_recount.py "$D" "$out"
+```
+
+Expect gain .000112 and 133 triples with four prompt, empty difference
+set. Trial rows give A, B, next B lines (0 absent), outcome (−1 censored),
+probability, log stretch and miss flag, baseline first then augmented.
+
