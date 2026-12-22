@@ -10,7 +10,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1335 · Calls in time with the caller's strokes](swim-rhythm.md) | Beat shifted calls (p .015), but so did other whales' calls, and the preferred phase did not carry over between bouts (.576, p .19). | Score bouts, not calls, when comparing two regular rhythms. |
 | [T-1348 · Stereo swing](stereo-swing.md) | A 2° increase after a delay change raised error from 2.940° to 3.077°. | Correct for prior tag rotation on independent pairs. |
 <<<<<<< HEAD
-| [T-1357 · Companions keep in step dive by dive](stay-in-step.md) | With their common starts after rests kept, their own hunts and pauses in another order coincide as much: +.31 against +.29, p = .76. | Companions rest and resume together. Test the end of a rest, when somebody has to go first. |
+| [T-1357 · Companions keep in step dive by dive](stay-in-step.md) | With their common starts after rests kept, their own hunts and pauses in another order coincide as much: +.31 against +.29, p = .76. | No adjustment detected, a weak one not excluded. Common ends of rests are few, six on four dates. Test them on new pairs, when somebody has to go first. |
 =======
 | [T-1361 · Pitch alignment](even-pitch.md) | Moving toward the caller’s pitch after regular openings raised error on four dates. | Seek direct arrivals and more irregular openings in matched dive phases. |
 >>>>>>> research/hunt-together

@@ -34902,6 +34902,7 @@ P="$D/env/bin/python"; E=experiments/stay-in-step
 "$P" -I $E/stay_in_step.py "$D/clall.txt"
 "$P" -I $E/checks.py "$D/clall.txt"
 "$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
 ```
 
 Up to two minutes each. Expect p 0.0004 with the first start kept and p 0.7648 with the starts after rests kept too, `in step only through shared starts`.
