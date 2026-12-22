@@ -9886,3 +9886,25 @@ python3 -I experiments/phase_entry.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04
 
 3/70 vs 2/70. Equal-date gain 1.25 points vs 1.28 at −5 s. May 0/15 vs 0/15. Retire this one-second warning. Seek isolated callers and shared support for the time shifts.
 
+## Vertical backtracking
+
+[T-508](../theories/failed/backtrack.md) · [plan](backtrack-plan.md) ·
+[forecast](backtrack.py) · [recount](backtrack_check.py). Run from the root
+with Python 3.14.0. Both scripts check the [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+digest. No manual selection. POSIX warnings reflect numeric Unix times.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+"$P" -I experiments/backtrack.py "$D" --details > "$D/out"
+head -13 "$D/out"
+"$P" -I experiments/backtrack_check.py "$D" "$D/out"
+```
+
+Expect 190/821, equal-pair Brier .163106 → .168424, 657/999 shifts
+at least as good. The checker reports 120 and 70 events and gain −.005318.
+The CSV after the summary lists every forecast by R row name.
+
