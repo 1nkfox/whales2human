@@ -24665,6 +24665,69 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Motion coverage and rate
+
+[Plan](sensor-loss-plan.md) · [Report](../theories/current/sensor-loss.md) ·
+[Credit and terms](../SOURCES.md#s704c-ceti-coverage).
+Use Python 3.11+ (tested 3.14.6).
+Run from the repository root. Keep the source tables outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp" "$D/data/ceti2024"
+for f in manifest.csv ceti2024/buzz_features.csv
+do
+    curl -fLsS "$url/data/$f" -o "$D/data/$f"
+done
+python3 -IB experiments/sensor_loss.py "$D"
+```
+
+Expect 26 of 30 ordered pairs and an inclusive upper tail of 11/286.
+The script checks pairs against midranks. Only Python 3.11+ is needed.
+
+## One click per Pacific date
+
+[T-691 plan](pivot-stress-plan.md) · [Report](../theories/current/pivot-stress.md).
+Put the original [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+CSV in an external `$D/S02`. Python 3.14.6 standard library tested.
+The first program uses [closing.py](closing.py), the second reads
+the CSV directly. Both check SHA-256. Keep the same Python version
+for floating sums near comparison boundaries.
+
+```sh
+python3 -IB experiments/pivot_stress.py "$D/S02/pacific_coda_data.csv" --details
+python3 -IB experiments/pivot_stress_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 12,154 moves on 28 dates. Equal-date gain .155271, minimum
+.119557 for one move overall and .112885 for up to one per date.
+Twenty moves affect another row, with a maximum of six rows.
+
+## Double interval midpoints
+
+The frozen plan records the original script name. Use the renamed script below for this test.
+
+[T-672 report](../theories/current/midpoint.md) · [Original plan](double-gap-midpoint-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+
+Rename the pinned S19A table to `retag.csv`. The checker lists each double gap and every window hit by one-based data row.
+
+```sh
+python3 -IB experiments/double_gap_midpoint.py "$D"
+python3 -IB experiments/midpoint_check.py "$D"
+```
+
+Two doubles vs 28 ordinary gaps on the only paired date. Both midpoint excesses were zero.
+
 ## Order of two angular paths
 
 [Plan](axis-order-plan.md) · [Report](../theories/failed/axis-order.md) ·
