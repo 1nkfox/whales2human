@@ -41685,6 +41685,19 @@ P="$D/env/bin/python"; E=experiments/far-depth
 
 Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companions`.
 
+## Distinguishing three openings
+
+[T02 · A change on the third opening](../theories/current/third-contour.md) · [Plan](third-contour-plan.md) · @ZabelinK with OpenAI Codex. The movement test stopped at the acoustic check. Only two hash-pinned local tables under `$D` are needed. Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment) aab40e2 at `S19A/retagged.csv` and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) 7228c8e at `S01/sperm-whale-dialogues.csv`. Use the same duration limits as #1371. No sensor files. Tested on CPython 3.13 with NumPy 2.5.5 and SciPy 1.18.1 in an isolated environment. The last two scripts use the standard library only.
+
+```sh
+python3 -I -B experiments/third_contour.py "$D"
+python3 -I -B experiments/third_contour_bounds.py "$D"
+python3 -I -B experiments/third_contour_grid.py "$D"
+python3 -I -B experiments/third_contour_trade.py
+```
+
+Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
+
 ## S09 multi-hour 3-of-4 pace coupling
 
 [T-1469](../theories/current/s09-3of4-pace.md) · [Frozen plan](s09-3of4-pace-plan.md) · [Primary derived table](s09-3of4-pace-rows.tsv) (SHA-256 `134529f1f1df9711bf2cd8fa8b871118284511fdcd9ce45138f6bdfcdf9bd399`) · [Independent checker derived table](s09-3of4-pace-check-rows.tsv) (SHA-256 `d5e8e2e295c794967990f5fa7f8c53ced41a28ab02146e28932a9ae2311b4859`) · [Archive checksums](s09-3of4-pace-archives.sha256)
