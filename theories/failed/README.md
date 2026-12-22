@@ -2,6 +2,8 @@
 
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
+Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
+
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-1335 · Calls in time with the caller's strokes](swim-rhythm.md) | Beat shifted calls (p .015), but so did other whales' calls, and the preferred phase did not carry over between bouts (.576, p .19). | Score bouts, not calls, when comparing two regular rhythms. |
