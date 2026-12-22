@@ -34,6 +34,8 @@ Whole dives below 200 m on 13 tags. The hunting depth is the median of all depth
 
 ## Limits
 
+**A larger test on other whales found a small effect.** 201 cases in the Gulf of California gave −.048 (p = .0001), in one group ([T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566)).
+
 Six reused dates, two of them marked spent. The sample was the one of T-1401 in part, so the agreement over the day is no new confirmation. 133a and 133b hunted at very different depths, so they were hardly together under water.
 Neighbouring dives share the companion too: if whales settle on one depth for hours by signals, this test would not see it.
 
