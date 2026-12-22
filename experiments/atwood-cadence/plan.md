@@ -41,3 +41,16 @@ Rebuild the selected cases with a separate clock implementation.
 Report failures and post-score choices. Reused data, selection of
 fresh other starts between B calls, drift and annotation omissions
 can manufacture apparent coupling.
+
+## After primary scores
+
+Observed .16819 vs .20869 local. The final three trials contributed
+1.196 of 1.458 total local reduction. The leading row 1159 uses
+overlapping 1157 and 1158 (49.7 ms apart) and 1158 also enters
+the second case. Remove each full stretch. Check no overlap with
+the prior B call, no third role anywhere in the six-call span,
+and remove every window containing 1158. Enumerate exact joint
+local rotations. Compare with S01 original role assignment and
+counts, inspect convergence with and without final stretch. Earliest
+plausible external cue is receipt of another call, not its start
+on the tag clock. No claim of intentional adjustment.
