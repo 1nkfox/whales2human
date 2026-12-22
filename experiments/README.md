@@ -11637,6 +11637,17 @@ M1; the best is 0.05741822 at alpha 100. The public-like length-11
 ICI1 sample has 227 rows across 10 dates; current-only LODO MAE is
 0.09583711 and past-plus-current is 0.09973699.
 
+## T-256
+
+[Does an interrupted whale wait longer before its next coda?](../theories/failed/interrupted-yields.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/interrupted_yields.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/interrupted_yields_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00030** (5/7 dates), p = 0.3497 (shuffle) and 0.7333 (rotation), verdict `FAIL`, and −0.00124 on the later dates. The [report](../theories/failed/interrupted-yields.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Age and distance to a newborn
 
 [T-320](../theories/failed/age-distance.md) · [Plan](age-distance-plan.md) ·
@@ -13326,6 +13337,17 @@ Each `match` line gives B tag, one-based B/A positions for marked and zero
 minutes, then differences: observed, joint, B only, five minutes earlier
 and one minute earlier. The update loses when observed minus joint is below
 0.5. The rotation, omissions and clock shifts are scorer diagnostics only.
+
+## T-257
+
+[When a whale copies the other's coda type, does the other repeat it?](../theories/failed/matched-repeats.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/matched_repeats.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/matched_repeats_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00080** (5/7 dates), p = 0.9021 (shuffle) and 0.8092 (rotation), verdict `FAIL`, and +0.00019 on the later dates. The [report](../theories/failed/matched-repeats.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## Sustained strokes
 
@@ -17013,6 +17035,17 @@ each witness tick count by 6 billion for seconds. Expect 221 at 5/10
 and 5/11, only 225 reaching both halves. On 225 the twelve passing
 grid points retain all 56 peak links at 19,999–20,001 ms only. The
 `extra` field lists surviving reference rows from #582.
+
+## T-259
+
+[Does a long first gap in a coda invite a reply?](../theories/failed/opening-pause-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/opening_pause_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/opening_pause_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00058** (4/7 dates), p = 0.9201 (shuffle) and 0.6364 (rotation), verdict `FAIL`, and −0.00012 on the later dates. The [report](../theories/failed/opening-pause-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## T-599 Vertical speed matching
 
@@ -29400,6 +29433,22 @@ python3 -IB experiments/still_time.py "$D"
 
 Expect 1,294 rows and errors .912968 to .902727 s versus .703198 for persistence.
 The script verifies labels and fits twice.
+
+## Coda 1381
+
+[Report](../theories/current/coda-1381.md) · [Frozen plan](https://github.com/weals-theater/whales2human/blob/4435ab8aa019e84c53f9433386c4344fe27b6fa3/experiments/cut-vs-depth-step-plan.md)
+
+Set S06 to the directory of [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) prh10.mat files from Mendeley (CC BY 4.0), excluding 2015 day 091. Set D to an existing external log directory. From the project root, Python 3.11+ with NumPy and SciPy, tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1. Both scripts check 19 hashes in inputs.sha256 and reconstruct outcomes from pressure depth and pitch. No manual labels.
+
+```sh
+python3 -IB experiments/coda_1381.py "$S06" experiments/inputs.sha256 > "$D/fault.log"
+python3 -IB experiments/coda_1381_check.py "$S06" experiments/inputs.sha256 > "$D/fault-check.log"
+grep -E '^(day|depth) ' "$D/fault.log" | LC_ALL=C sort > "$D/by-day.log"
+LC_ALL=C sort "$D/fault-check.log" | diff -u "$D/by-day.log" -
+grep -E '^(total|means) ' "$D/fault.log"
+```
+
+Expect 48 comparison lines with an empty diff. The vectorized method computes increment changes directly. The scalar check edits the traces. Input gives complete minutes, invalid blocks and leftover samples. Day gives year and day, seconds lost, usable blocks, pairs, cut and step credits, paired rank credits, depth-only ranks, joint loss alarms with half ties, intact turns and positive alarms there. Total replaces the date with duration and number of qualifying dates. Means gives duration, date means for cut and step accuracy, accuracy, omission extremes, rank, depth-only rank and joint loss. Four seconds gives 5,715 pairs, .649314 accuracy and 86 of 382 turn alarms. Depth lines give the added per-date standalone depth control.
 
 ## Return and reversal
 
