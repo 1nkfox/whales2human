@@ -157,6 +157,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180) | [T-180](theories/failed/gulf-click-clock.md) | [S174G](#s174g-gulf-trio), [S180C](#s180c-gulf-clocks) · Compare Gulf deployment times, digitize echolocation periods and score an early end against bout age. |
 | 2026-12-20 | @vezmenov · [PR #277](https://github.com/DenisSergeevitch/whales2human/pull/277) | [T02](theories/failed/background-tempo.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Independently replay [#269](https://github.com/DenisSergeevitch/whales2human/pull/269) and separate older nonfocal tempo from B history. Reuse S01 development roles, times and intervals including alternate credit checks, sw103a in S19A, 27 May sheets and 12 [FLACs](experiments/early-audio.sha256) for a waveform check. No raw material redistributed. |
 | 2026-12-20 | @vezmenov · [PR #160](https://github.com/DenisSergeevitch/whales2human/pull/160) | [T-95 transfer](theories/failed/delayed-buzz.md) | [S160W](#s160w-norway-2019-paired-tags) · Check the older control from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) on four new 2019 groups using the individual clocks and baseline minutes. |
+| 2026-12-20 | @vezmenov · [PR #313](https://github.com/DenisSergeevitch/whales2human/pull/313) | [T02](theories/failed/hawaii-witness.md) | [S08](#s08-hawaiian-array) · Test overlap and forecast front delays from rear marks in detection 60. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @khakhulin · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) | [T02 · Delayed starts](theories/failed/recipient-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues on 106a, 114b, 119a, 061b, 078a, 085a and 090a for grouped training. Reuse [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch sheets as in [T-213](theories/failed/next-turn.md). Reconstruct local starts and ends, match elapsed time, rotate streams and score quarter-second forecasts. No raw data added. |
 | 2026-12-20 | @vezmenov · [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361) | [W03](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) | Recheck Jacobs et al. [S06](#s06-depth-and-posture) methods and 30 deployment 1 WAVs. Correct the #43 sediment attribution and compare speed assumptions for the same matches. |
@@ -618,6 +619,15 @@ Used the 1705 and 1706 Array sheets for spacing and odontocete detection
 sheets for encounter and species codes. No audio or survey tracks bundled.
 October 28 20:40 through 20:42 UTC overlaps both F01 sets (266).
 July 16 03:50 through 03:52 UTC matches three #55 hashes (53).
+
+The [receiver check](theories/failed/hawaii-witness.md) uses the
+same workbook for 1706 array spacings and detection 60 and
+[six FLAC minutes](experiments/hawaii-witness.sha256) from 19 July
+2017 in that NOAA release. Accessed 20 December 2026. Reimplemented
+@yesetsissenov’s strict rear-array method from
+[#311](https://github.com/DenisSergeevitch/whales2human/pull/311)
+and checked front waveforms, timing and native lags. Two minutes
+overlap #241 and #311 respectively. No source audio included.
 
 ## S09 WhaleSonic
 
