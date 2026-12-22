@@ -81,3 +81,35 @@ those after the shared-audio exclusion. In 427 draws C failed to beat
 at least one of R and A. Losing the advantage was common even without
 targeting shared recordings. This does not distinguish an overlap effect
 from sampling variability. These are descriptive resamples, not new dates.
+
+## Does it reject missing names?
+
+**No.** After scoring the adult comparison we kept the [#1538 verifier](https://github.com/DenisSergeevitch/whales2human/pull/1538),
+including its 0.80 cutoff, lag and rhythm. Only its 30 profile columns
+changed. The verifier uses normalized matched gaps, a different rhythm
+encoding from the adult comparison. It covers all types.
+
+| Profile | Missing named / 190 | Known correct / wrong / withheld (393) | Earlier-only missing named / 12 | Earlier-only known (132) | 2007 missing named / 13 |
+|---|---:|---:|---:|---:|---:|
+| Original |20|143 / 2 / 248|8|32 / 2 / 98|3|
+| Cepstrum |34|157 / 10 / 226|0|46 / 10 / 76|4|
+
+The masked error rate rose to 17.89% (14.94–20.99% on deleting one
+date's scores). Every omission failed the 10% limit. Of the 34 false
+acceptances, 12 were 5560, 17 were 5561, one was 5703 and four were
+5727 by true catalogue label. All ten wrong known assignments involved
+true label 5560. An independent implementation reproduced the counts.
+
+Earlier-only training rejected every first-arrival clip of 5130 but
+known precision was 46/56 (82.14%, below 90%). In 2007, 797, 802, 805
+and 808 were assigned 5727 on both near-identical channels. Different
+equipment, one date and no returning labels limit this comparison.
+Do not pool repeated masked trials and naturally absent labels.
+
+For this optional check follow the [transfer instructions](https://github.com/alitsvin/whales2human/blob/e2d8d779d398d99c0bad70ee193d4b777405fda4/experiments/id-verifier-transfer.md#local-replay)
+including the #1535 files. Use #1538 at e2d8d779d and #1535 at 1c80172b5
+as sibling checkouts. Script digests are checked at runtime.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_cepstrum_open.py ../inputs ../research-id-verifier/experiments/id_verifier_transfer.py ../research-id-outsiders/experiments/id_outsiders.py
+```
