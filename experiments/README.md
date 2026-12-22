@@ -24665,6 +24665,28 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Finish order
+
+[T-651](../theories/failed/finish-order.md) · [plan](finish-order-plan.md)
+· [refit and controls](finish-order-checks.md). Python 3.11+ with
+standard library. Place [S19A](../SOURCES.md#s19a-retagged-deployment)
+outside the checkout. No hand selection.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/finish_order.py "$D/S19A/roles.csv" --later --details
+```
+
+Expect 100 development and 26 later pairs. History, second-click and
+five-click losses are .50604 / .45348 / .37096 and .44980 / .38558 /
+.41432. Omit `--later` for development only. Case rows list tag,
+A and B source rows, outcome, onset, second, fifth and rotated classes
+(0 B first, 1 within 25 ms, 2 A first), three smoothed counts, filter
+bits in printed subset order from future through isolated, and losses
+in header order. Compare a shift only on cases with a donor.
+
 ## One buzz start per marked minute
 
 [T-645](../theories/failed/minute-count.md) · [Plan and file hash](minute-count-plan.md).

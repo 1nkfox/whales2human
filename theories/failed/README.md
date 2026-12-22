@@ -478,5 +478,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-629 · A buzz predicts fewer passes of an earlier depth](layer-pass.md) | The raw difference did not improve forecasts. Three of four pairs lost. | Fix the reference depth before the decision and account for momentum. |
 | [T-641 · Third whale and depth gap](third-depth.md) | Error rose on both clocks. | Changing the reference clock changed 12 of 232 outcomes. |
 | [T-645 · One buzz start per positive minute](minute-count.md) | Exact shared labels on 250 would require ≥383 starts. | Positive minutes alone cannot count starts. Only 14 of the minimum 33 repeated bins can be identified individually. |
+| [T-651 · Which overlapping call ends first?](finish-order.md) | Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. | Forecast both remaining counts on new localized pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
