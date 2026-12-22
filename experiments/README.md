@@ -19386,6 +19386,101 @@ uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that
 these two tables were skipped.
 
+## Array identity
+
+[Page](../theories/current/array-identity.md) · [plan and revisions](array-identity-plan.md) ·
+[script](array_identity.py) · [second implementation](array_identity_check.py).
+Put the 30 deployment-1 WAVs of [S06 v2](../SOURCES.md#s06-depth-and-posture)
+in an external `$D` with their original names; the script checks them
+against [vertical.sha256](vertical.sha256). The per-file Mendeley links
+need a browser; the archive link works from the command line (about
+3 GB, includes the `prh` files):
+
+```sh
+curl -fsSL 'https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2' -o "$D/jacobs.zip"
+unzip -j "$D/jacobs.zip" '*/mergedwav_master_1610883135_deployment1_file*.wav' -d "$D"
+```
+
+The script checks every WAV against [vertical.sha256](vertical.sha256)
+before reading it and stops on a mismatch; the shared
+[input check](#check-input-versions) does not cover these files. Every
+number below is recomputed from the original WAVs (clicks detected,
+matched and fitted from the audio), not taken from a published summary.
+Python 3.10 with NumPy 2.2.6, SciPy 1.15.3 and soundfile 0.14.0. `$C`
+is an external cache (per-file click tables) and must be empty for a
+clean run; use a second empty cache for the channel 3–5 run. The
+geometry fit was corrected after the evaluation score (2026-12-22, see
+[the page](../theories/current/array-identity.md#post-evaluation-correction-2026-12-22));
+`--solver frozen` reproduces the scored numbers.
+
+```sh
+P=.venv/bin/python
+"$P" -I experiments/array_identity.py --self-test
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --details --frozen-ipi --explore \
+  --dump "$O/clicks.csv"
+"$P" -I experiments/array_identity_check.py "$D" "$O/clicks.csv" --all
+# the scored fit, which stalled (same cache)
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --details --frozen-ipi --explore \
+  --dump "$O/clicks-frozen.csv" --solver frozen
+# post hoc after review: section lengths, shape and close sources (same cache)
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --rivals
+# post hoc R2: channels 3-5 only
+"$P" -I experiments/array_identity.py "$D" --cache "$C2" --deep-only --details --dump "$O/clicks-r2.csv"
+```
+
+The self-test needs no data and ends with `self-test: ok` (228
+synthetic sources recovered; the scored fit admits 55 of them). The
+first run takes about four minutes on a 2019 laptop CPU (three
+processes). Expect development 4,616 candidates → 529 quality clicks,
+evaluation 6,474 → 296; best assignment (10, 70, 90, 50) m for
+channels 1, 3, 4, 5 admitting 18/529 and 8/296 (median RMS 0.9574 and
+1.1370 ms), each followed by a solver check (529/529 and 296/296
+converged) and a dense-grid check (same admitted clicks, differences
+below 10⁻¹³ ms); bound violations 315 and 266; the scored offsets
+admitting 37 and 4 with this solver; refitted offsets +7.8694,
+−6.9050, +4.0638 ms (the three refits listed admit 89 and 20, 44 and
+61, 70 and 22) admitting 70/529 and 22/296 (median RMS 0.1996 and
+0.3383 ms); bootstrap σ 0.0297 ms; 56 and 22 localized clicks; 33 and
+13 angle tracks and no source with 10 clicks. R1: development 15
+sources, 9 simultaneous pairs, collinearity violations ch1 3 / ch4 4 /
+ch5 0 (largest 10.20 ms), evaluation 10 sources, 1 pair (`eval-25/26`),
+no eligible IPI pair on either split. The `--solver frozen` run prints
+the scored numbers instead: 6/529 and 4/296 (median RMS 1.0500 and
+1.1685 ms), offsets +9.0030, −4.2956, +3.9807 ms admitting 0 and 0
+(median RMS 0.4058 and 0.4197 ms), no localized click; both dumps are
+byte-identical. `--rivals` (about eight minutes, one process) prints section stops
+of 16.32, 15.50 and 34.05 ms, bound violations at 25 m spacing of 10 and
+19, a straight 25 m line admitting 17 and 9, the delays at each
+section's stop, and for the four channel-4 pairs whether two sources on
+the nominal line with shared offsets reproduce them (24/44, 24/53,
+44/53 yes; 14/58 no, 0/100 click pairs). The check re-measures 478 source
+clicks: 4 lags differ by more than 0.1 ms, 115 of 125 jointly valid
+IPIs agree within 0.1 ms, then prints pooled IPIs (for example
+`dev-80` 2.428 ms, `dev-81` 2.985 ms) and permutation p values per
+pair. R2: 2,259 and 2,419 quality clicks, 28 and 36 sources, 50 and 36
+eligible pairs, 4 and 1 meeting the frozen rule (all involving a source
+read at 1.59–1.72 ms). The recount of the decisive R2 sources keeps
+their clicks and lists the nine pairs in the matching `-pairs.csv`
+(the source labels are those the R2 run prints):
+
+```sh
+awk -F, 'NR == 1 || $1 ~ /^(dev-(61|63|68|72)|eval-(0|7|10|17|59|64))$/' \
+  "$O/clicks-r2.csv" > "$O/clicks-r2dec.csv"
+printf '%s\n' a,b,overlap,echo,kind dev-61,dev-63,0,0,decisive dev-61,dev-72,0,0,decisive \
+  dev-63,dev-68,0,0,decisive dev-68,dev-72,0,0,decisive eval-59,eval-64,0,0,decisive \
+  eval-0,eval-7,0,0,decisive eval-0,eval-17,0,0,decisive eval-10,eval-17,0,0,decisive \
+  eval-7,eval-10,0,0,decisive > "$O/clicks-r2dec-pairs.csv"
+"$P" -I experiments/array_identity_check.py "$D" "$O/clicks-r2dec.csv" --all
+```
+
+Expect 1,112 clicks in ten sources, pooled IPIs `eval-0` 2.872, `eval-7`
+2.403, `eval-10` 2.885 and `eval-17` 2.384 ms, and permutation p 0.0010
+within 10 s bins for the four evaluation pairs `eval-0/7`, `0/17`,
+`10/17` and `7/10`. The choice of these sources was made after the
+evaluation score. Click locators in `--details` and dumps are file
+number and 96 kHz sample index of the channel-3 peak. No other manual
+steps.
+
 ## T-751 · Relative loudness and arrival order
 
 [Result](../theories/failed/tag-order.md) · [plan](tag-order-plan.md)
@@ -24570,6 +24665,14 @@ python3 -I experiments/voice_dependence_review.py --dialogues "$D/S01/sperm-whal
 ```
 
 Expect the synthetic self-test to pass, then **47 exchanges on 7 dates**, the primary positive in **45/47** (2–10 s copies) and **46/47** (0.5–2 s copies), and pooled ratios of **1.98**, about **0.56–0.62** and **1.39** for starts under 0.5 s, 1–3 s and 3–4 s apart. `--power` adds the planted table (about a minute in all). The second command is the labelled post hoc shadow check (about a minute and a half); the third reprints the 60-world synthetic false-alarm table (about two minutes). The fourth was written after review: it finds **six pairs** of recordings that are two views of one exchange and rescores all 64 ways of keeping one view each (**41 exchanges**, primary positive in **38–39** and **39–40**, about two minutes); it also names the one date whose mean changes sign, `2014-04-24: not positive in 32 of 64 choices` (2–10 s copies) and `48 of 64` (0.5–2 s copies), one scored exchange. The fifth repeats the post hoc shadow comparison on those 41 exchanges for all 64 choices (about ten minutes): at reset rate 0.2 expect S01 outside the shadow's range at 2–3 s in **63 of 64** choices and at 3–4 s in **61 of 64**, and `fewest bins outside over the fifteen settings: 6 of 12`. See the [frozen plan](voice-dependence-plan.md).
+
+## T-1242 · Gradual count convergence
+
+[Plan](count-convergence-plan.md) · [Report and replay](count-convergence-results.md#coverage-and-replay) ·
+[Verdict](../theories/failed/count-convergence.md). Rebuild 1,433
+returns and 81 paths at four click resolutions. Among unequal starts
+158 responses drew closer against 159.91 expected. Excess path
+shrinkage changed sign across panels.
 
 ## Synchrony build-up
 
@@ -31364,6 +31467,29 @@ python3 -m venv "$D/env"
 Tested with Python 3.13.3 on macOS. The first run takes about two minutes and keeps small click tables in `$D/S06V-clicks`. The script checks the SHA-256 of every file.
 
 **Expected output.** 28,790 clicks. The sync pulse in 30, 30, 30 and 29 of 30 files. Edges at 16.27 and 16.06 ms, 25.1 and 24.7 m. 61.3 ms from channel 1 to 4. Least bend 8 degrees in the first two minutes, 28 to 31 from minute 4 (90th percentile). About five sources at the same moment, at most six.
+
+## T-1241 Brief stroke peaks
+
+[Plan](buzz-pulse-plan.md) · [result and coverage](../theories/failed/buzz-pulse.md)
+· [Wensveen et al. S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+Run from the root with Python 3.11 (tested 3.11.14). The scorer reuses
+[the T-570 loader and logistic fit](peak_order.py). Both scripts verify
+the input SHA-256. POSIX class warnings are expected with numeric UTC
+seconds. No manual labels. Keep the input and per-decision output private.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/buzz_pulse.py "$D/Supplementary_data.Rdata" "$D/results.csv"
+"$P" -I experiments/buzz_pulse_check.py "$D/Supplementary_data.Rdata" "$D/results.csv"
+```
+
+Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
+tail .180. The independent checker should exit successfully with 41
+older and 39 recent earlier peaks, then the same primary scores.
 
 ## Shared course
 
