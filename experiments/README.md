@@ -187,6 +187,23 @@ target on A, optionally fourth and target on B, switch count, observed
 speed, rival, augmented, carry, zero, previous and next rotations.
 Row numbers count the header as 1. Keep the case file private.
 
+## Seven early and seven late clicks
+
+[T02 report](../theories/failed/seven-repetition.md) · [First plan](seven-repetition-plan.md) · [Channel checks](seven-control-plan.md) · [Spectral choices](seven-shape-plan.md) · [Delay audit](seven-delay.md) · [Geometry](seven-geometry.md)
+
+Use CPython 3.13, NumPy 2.5.5 and a trusted FLAC decoder (tested with FLAC 1.5.0). Set `D` to an external directory holding the .xls and .flac files for sw140a_Coda_15 and sw140b_Coda_19 from Gubnitsky et al. [S04](../SOURCES.md#s04-may-recordings). See [file digests](sensor-shape.sha256). Set `DECODER` to the absolute path of the executable named flac. Enable assertions. From the repository root run
+
+```sh
+python3 -I -B experiments/seven_repetition.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_control.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_shape.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_delay.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_geometry.py "$D" --decoder "$DECODER"
+python3 -I -B experiments/seven_wearer.py "$D" --decoder "$DECODER"
+```
+
+Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 orders able to reach it using two disjoint cut positions, and measured delay rank 1 with 513 earlier substitute sets. The geometry run checks a stationary equal-rate minimum of 91/3 samples. At six ticks it verifies a two-emitter trajectory and a six-site single-emitter alternative. None establishes a response.
+
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
 [T02 · Shorter-wait calibration, #1586](wait-count-power/README.md) · [Plan](wait-count-power-plan.md) · [Report](../theories/current/wait-count-power.md). Four of 24 null scenarios exceeded the 10% stop for the simplified rule. No sample size recommended.
