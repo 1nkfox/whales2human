@@ -89,7 +89,7 @@ These checks were added after the frozen score (`--challenge`, 200 shuffles each
 
 ## Transfer to three new dates
 
-**Still not established on the new dates.** Without overlapped cues the coda adds +0.00204, or 1.38% of baseline error, on 122 cases. The simulated null again reports SUPPORT, and I again reject it: it borrows residuals from the development dates, whose scale differs from the new ones. The calibrated residual permutation gives p = 0.0250, which misses 0.0125 and was chosen after scoring. The evidence is somewhat stronger than in the frozen run (p = 0.0989) but not enough for a claim.
+**Descriptive only. The p-values, the verdicts and the power of this transfer are withdrawn.** Without overlapped cues the coda adds +0.00204, or 1.38% of baseline error, positive on all three dates. No valid test says whether that exceeds chance, so the simulated SUPPORT below does not count, and T-269 stays not established. The 122 cases have only 105 distinct reply codas. Both nulls and the planned power draw every case independently, which breaks that link. A valid null would have to generate whole sequences of starts and rebuild the windows. The printed lines are kept below as a record of what was run.
 
 ### Corrected replay, 2026-12-22
 
