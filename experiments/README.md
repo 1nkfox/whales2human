@@ -22911,6 +22911,17 @@ in order of added cue, history alone, training constant and substituted
 string. The last is absent for alternate tags. Expect question 4 on
 all tags to give .021367266, .021826596, .017235083 and .021357010.
 
+## T-264
+
+[Is a regular coda answered with a regular coda?](../theories/failed/regularity-following.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/regularity_following.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/regularity_following_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00010** (5/7 dates), p = 0.3067 (shuffle) and 0.7802 (rotation), verdict `FAIL`, and +0.00053 on the later dates. The [report](../theories/failed/regularity-following.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Three fourth pulse controls
 
 [T-911 plan](pulse-check-plan.md) · [Report](../theories/failed/pulse-check.md)
