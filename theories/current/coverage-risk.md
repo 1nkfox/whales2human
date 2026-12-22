@@ -2,6 +2,10 @@
 
 @weals-theater · [#844](https://github.com/DenisSergeevitch/whales2human/pull/844) · [Plan](https://github.com/weals-theater/whales2human/blob/79fa80b09377fef66e4efda8ffe63fc421171dae/experiments/coverage-risk-plan.md) · [Parent #828](https://github.com/DenisSergeevitch/whales2human/pull/828)
 
+**Exploratory reanalysis of the same recordings.** Splitting the draw
+between two dates passed the five-point criterion against the latest
+date alone and failed it against pooling.
+
 **Most of the reduction in risk came from seven cases.** The last
 reference date alone lacked the types needed to cover half the target
 in 15 of 66 unit-days. Adding the previous date made the threshold
