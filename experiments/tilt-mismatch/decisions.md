@@ -35,3 +35,14 @@
    Also count rows with inconsistent click counts, whether any scored
    opening uses them and how much movement preceded the three cues.
    No refitting or change to the forecast.
+6. Only 2518/2519 on 090b matched in both directions with complete
+   gap slots, on 090a lines 2231/2232. The two residuals differ by 0.5 ms.
+   Line 3608 has a stray ICI40 (see [#446](../../theories/current/audience-identity.md)),
+   and 2364 lacked a matching view. Line 396, a 54-click series, was B
+   for 397. Now check the one strict pair with a marker separate from
+   the gaps. Before inspecting its IPIs, use the [#747](../../theories/current/pair-voice.md)
+   rule on the four views. Take the mean of the two view medians for
+   each call and check which published signature is closer (090a 3.458,
+   090b 3.342 ms). This is post hoc and reuses the same encounter.
+   Also report the error contrast excluding any pair with inconsistent
+   gap slots, holding all predictions fixed.
