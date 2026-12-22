@@ -9193,6 +9193,12 @@ Post-review duplicate-screen sensitivity: also put sw140b clips 19, 21 and 26 (h
 cross-view duplicate screen only, as in T-516. Expect `gate: intervals 244, events 234, O 51,
 E_own 27.5374, HR 2.07`, the ratio `HR_lag/HR_lead 1.79 [0.86, 4.15]` and the verdict
 `inconclusive`.
+
+Audit addendum, post hoc ([plan](lead-placebo-plan.md#audit-addendum-2026-12-22-written-before-running-it-post-hoc-exploratory)):
+`python3 -I experiments/lead_placebo_audit.py "$D"`, about 2 minutes. Expect `A1 delta: HR_lag/HR_lead
+1.57; date jackknife [1.12, 2.19] (14 groups); wearer jackknife [1.06, 2.31] (15 groups)`, the A2
+wearer-like line `heard 108/48.25=2.24, unheard 131/87.55=1.50`, and `A3 shift +50 ms: 40 of 959
+events change a cue`.
 [T-528 onset doublets](../theories/current/doublets.md#replay) · [plan](doublets-plan.md) · [scorer](doublets.py)
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.

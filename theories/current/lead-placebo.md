@@ -104,6 +104,29 @@ when comparison moments near other wearer starts were isolated. We missed #740 w
 ([correction](../../experiments/lead-placebo-plan.md#correction-prior-work-missed-added-after-scoring)).
 Our S19A 0.2–1 s hazard ratio (1.73, below) agrees with its first result.
 
+## Audit with the repository's data and acoustic checklists (post hoc, 2026-12-22)
+
+[Planned before running](../../experiments/lead-placebo-plan.md#audit-addendum-2026-12-22-written-before-running-it-post-hoc-exploratory);
+`experiments/lead_placebo_audit.py`. No frozen verdict changes.
+
+- **A1, the same whale on several dates.** S19A's `Focal` = 1 `IDN` shows some whales carrying
+  tags on more than one date: FORK on sw078a, sw085a and sw090b; TBB on sw091a, sw097a and
+  sw119b; SOPH, LAIUS and JOCASTA on two tags each. Grouping by wearer (15 groups) instead of date
+  (14 groups) gives HR_lag/HR_lead 1.57 with a jackknife interval of **1.06–2.31** (date: 1.12–2.19).
+  - Leaving out one wearer gives 1.38 (ATWOOD, sw061b, 378 starts) to 1.81 (FORK, 237 starts).
+  - Every other wearer gives 1.50–1.60.
+- **A2, second annotations of the wearer's own codas.** Other-voice onsets split by pulse
+  interval, as in #737: 862 rows within 0.1 ms of the wearer's and 1,491 unlike or unknown.
+  - The near-zero excess appears in both classes: wearer-like 2.11 and 2.57 in the 0.2 s on
+    either side of t, unlike 2.15 and 1.67.
+  - So the near-coincident peak is not only same-tag copies.
+  - The 0.5–1 s post-start shortage is 0.77 in both classes.
+  - The heard onset beats the unheard one in both: 2.24 vs 1.50 wearer-like, 1.77 vs 1.24 unlike.
+- **A3, clock extremes.** Shifting every other-voice onset by ±2, ±10 and ±50 ms changes a cue
+  indicator for 1–4, 8–9 and 32–40 of 959 starts.
+  - Heard O/E_own stays at 1.82–1.93 and unheard at 1.33–1.44.
+  - Annotation timing at this scale cannot produce the asymmetry.
+
 ## S19A sensitivity
 
 | Change | HR_lag / HR_lead (95%) |
