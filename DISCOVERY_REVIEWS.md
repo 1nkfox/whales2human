@@ -866,3 +866,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#703](https://github.com/DenisSergeevitch/whales2human/pull/703). No discovery changed. [Compare seven and eight clicks](theories/failed/extra-gap.md) failed its own T03 test. No evidence here that one call edits another or that either alignment predicts W04 length.*
 
+*Reviewed 2026-12-21 in [#706](https://github.com/DenisSergeevitch/whales2human/pull/706). No discovery changed. [T-706](theories/failed/finish-lead.md) misses the reversal criterion in both panels.*
+
