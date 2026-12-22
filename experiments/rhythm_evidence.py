@@ -159,6 +159,28 @@ def score(roster, model, minimum):
     return paths
 
 
+def diagnostics(paths):
+    # Added after the planned screen. How broadly is the update supported?
+    sample = [(row,v) for row,v,_,_ in paths if row.tag in LATE]
+    for key in range(2):
+        energy = [sum(z*z for z in v[key]) for _,v in sample]
+        total = sum(energy)
+        print('Concentration',key,'one and ten largest',float(max(energy)/total),
+              float(sum(sorted(energy)[-10:])/total))
+        for tag in LATE:
+            group = [v[key] for t,v in sample if t.tag==tag]
+            print(tag,len(group),sum(any(e) for e in group),
+                  float(sum(z*z for e in group for z in e)), fsum(map(divergence, group)))
+        for sign in (-1,1):
+            values = [(t,j,z) for t,v in sample for j,z in enumerate(v[key]) if z*sign>0]
+            print('Sign',sign,'nonzero',len(values),'share',float(sum(z*z for t,j,z in values)/total))
+        # An empty bin itself can change the evidence. Partition by whether
+        # any of ranks 2 to 5 arrived in the eight ticks of new evidence.
+        absent = sum(z*z for t,v in sample for j,z in enumerate(v[key])
+                     if not any(j-10<k<=j-2 for k in t.ticks))
+        print('Share without new mark',float(absent/total))
+
+
 def main(root, power):
     donor = local('recognition_donors.py')
     model = donor.Observer(donor.load(root)[0])
@@ -167,6 +189,8 @@ def main(root, power):
         calculator = local('rhythm_evidence_power.py')
     for minimum in (1,7):
         paths = score(roster, model, minimum)
+        if '--detail' in sys.argv[2:]:
+            diagnostics(paths)
         if power:
             for index in (0,1):
                 episodes = [v[index] for t,v,_,_ in paths if t.tag in LATE]
