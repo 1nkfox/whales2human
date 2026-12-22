@@ -24586,6 +24586,68 @@ python3 -IB experiments/coda_807_check.py "$RETAG" "$SENSORS"
 
 The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to start with 168 5 0.21462224 0.00000000 −0.11460381 0.23389637. The strict series drops left boundaries. The fifth row reports RMS context.
 
+## Coda 817
+
+[Pair totals in a five-click coda](../theories/current/coda-817.md) · [Plan](https://github.com/weals-theater/whales2human/blob/6770b762e0feaa4a968066d6cb7cb0ee69e8f673/experiments/half-pairs-plan.md)
+
+Python 3.11+ and NumPy. Use the versioned files from [S01](../SOURCES.md#s01-dominica-dialogues)
+(DominicaCodas.csv, 7228c8e), [S02](../SOURCES.md#s02-pacific-codas)
+(pacific_coda_data.csv v2) and [S03](../SOURCES.md#s03-galapagos-codas)
+(codasp.galapagos.20260423.csv), in that order.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_817.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_817_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Expect the four tests plus two diagnostic rows, H5 for detrended
+contrasts and H6 for absolute unevenness. H1 and H5 list the three
+partitions in report order then one third. Other rows give the test
+then controls in report order, with .5 for chance where applicable.
+S02 H1 begins .528258, .193858, .277884. Positive gains favour the test.
+Add --dates to the first command for dates and omitted years. The
+second program repeats all 54 summary rows independently.
+
+## Coda 818
+
+[What follows a large fourth interval change?](../theories/failed/coda-818.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9f2a220344bd4a39a21682b512da4ac7695f300e/experiments/pace-step-plan.md)
+
+Python 3.11+ and NumPy. Use the versioned files from [S01](../SOURCES.md#s01-dominica-dialogues)
+(DominicaCodas.csv, 7228c8e), [S02](../SOURCES.md#s02-pacific-codas)
+(pacific_coda_data.csv v2) and [S03](../SOURCES.md#s03-galapagos-codas)
+(codasp.galapagos.20260423.csv), in that order.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_818.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_818_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Add --dates to the main command for per-date scores and omitted-year
+gains. In each H row, read test first then controls in report order.
+H4 n counts matched date and length combinations. Positive gains favour
+the test. Expect S02 H2 means 130.440726, 87.262039, 51.071786 and
+66.241972 ms. The second command repeats all 60 means rows independently.
+Source line numbers include the header as line one.
+
+## Coda 824
+
+[Can two outer gaps retrieve a hidden interior from another call?](../theories/failed/coda-824.md) · [Plan](https://github.com/weals-theater/whales2human/blob/be5cbe3c1176bdfd93dd5419c86ffd8928361077/experiments/outer-key-plan.md)
+
+Python 3.11+ and NumPy. Fetch [S01](../SOURCES.md#s01-dominica-dialogues), [S02](../SOURCES.md#s02-pacific-codas), [S03](../SOURCES.md#s03-galapagos-codas) outside the checkout. S01 DominicaCodas.csv at 7228c8e, S02 pacific_coda_data.csv v2 and S03 codasp.galapagos.20260423.csv. No separate data license assumed. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_824.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+python3 -IB experiments/coda_824_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
+```
+
+Expect S02 main H1 n 2966 dates 143 and means 0.117434 0.138037 0.131318 0.144172 0.222094. Add --dates to the first command for date scores and omitted years. Compare H1–H4 in order within each archive for main, strict, noscreen and 5ms. The second command prints the corresponding 48 summaries in that order.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
@@ -24995,6 +25057,19 @@ enter the scores. Verify these outputs.
   13/18/22. Tight hits list one-based channels and zero-based frames.
   The ungated stereo check gives 0, 1 and 2 two-channel files for
   actual, reversed and delayed patterns.
+
+## T-1106 Weak stereo neighbours
+
+[Report](../theories/current/coda-1106.md) · [Plan](quiet-stack-plan.md). [S07](../SOURCES.md#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. [S19A](../SOURCES.md#s19a-retagged-deployment) by Assayag, Gero, Paradise and Diamant with DSWP. Use the retagged table, revision aab40e2b, saved locally as retag.csv, SHA-256 17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1. Place files directly in the named input folders. From the repository root run
+
+```sh
+python -B experiments/coda_1106.py /path/to/S07 /path/to/retag.csv
+python -B experiments/coda_1106_check.py /path/to/S07 /path/to/retag.csv
+```
+
+Expect 904 and 1,254 candidate starts but only three distinct PCM groups. All five candidate tests, nine insertions and nine blanks miss the joint threshold, including after any one-group omission. An independent implementation used rational times, direct power convolution, intersected start sets and full cross-correlations. It reproduced all five origins and all 23 scores, usable shift counts, ranks and gains to seven decimals.
 
 ## Roll and return
 
