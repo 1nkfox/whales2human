@@ -6931,3 +6931,30 @@ Expect context losses 7.928624, 16.836862 and 9.112893, one audio pass
 (sw140a_Coda_15 rows 16/17/18) and 15 of 15 b19 windows with peaks
 at zero shift. The two offset controls give five and four.
 
+## Identified floor
+
+[T-343](../theories/failed/identified-floor.md) · [Plan](identified-floor-plan.md) · [Counts and power before scoring](identified-floor-checks.md) · [#343](https://github.com/DenisSergeevitch/whales2human/pull/343).
+
+Use Python 3.11+ with NumPy and an external directory D. Follow [Other recordings](#other-recordings) for the original S04 sheets in `$D/S04`. Add the [S19A table](../SOURCES.md#s19a-retagged-deployment) under its original name. From the repository root, with D set to an absolute path, run
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/floor-env"
+P="$D/floor-env/bin/python"
+"$P" -m pip install numpy==2.3.5 xlrd==2.0.2
+"$P" -I experiments/identified_floor.py "$D" --counts
+"$P" -I experiments/identified_floor.py "$D"
+"$P" -I experiments/identified_floor.py "$D" --confirm
+"$P" -I experiments/identified_floor.py "$D" --sensitivity
+"$P" -I experiments/identified_floor.py "$D" --cases
+"$P" -I experiments/identified_floor.py "$D" --power
+"$P" -I experiments/identified_floor_check.py "$D"
+"$P" -I experiments/identified_floor.py "$D" --audit
+"$P" -I experiments/identified_floor_check.py "$D" --audit
+git show bf5bcc9:experiments/floor_holding.py > "$D/floor_holding.py"  # T-255, after: git fetch https://github.com/yesetsissenov/whales2human research/floor-holding
+for mode in "" censor history; do "$P" -I experiments/identified_floor_t255_audit.py "$D/floor_holding.py" "$D/S01/sperm-whale-dialogues.csv" $mode; done
+```
+
+Both scripts check input fingerprints. Tested with Python 3.13.3, NumPy 2.3.5 and xlrd 2.0.2. Each run except `--power` takes about two seconds; `--power` takes about 80 s. The default run prints the development dates. Expect D1 equal-date gain −0.000439 on 5/7 dates, shuffle p 0.416583, coefficient 0.315401, and D2 −0.000580 on 4/7, p 0.597403, coefficient 0.090986, both `fail`. `--confirm` prints D1 +0.002698 on 6/7, p 0.000999, and D2 +0.002126 on 6/7, p 0.003996, both `pass`, followed by the two frozen lines that apply. It reports eight skipped sw140b sheets whose `Focal` column is empty. The recount prints the same counts, Brier scores and gains without shuffles. `--cases` lists 49 development cues with at least 7 recent caller codas where the wearer started within 10 s. Columns are tag, date, REC, S19A row (header is row 1), cue and seconds from cue end to the wearer's start. `--power` reproduces the table in the checks file. `--audit` is a post-scoring audit, not part of the plan; both scripts print the same five variants, matching the [report table](../theories/failed/identified-floor.md#audit-after-scoring). The T-255 loop needs S01 as in [Start with one file](#start-with-one-file) and prints development +0.00097, −0.00041 and −0.00099. No manual steps.
+
