@@ -29442,3 +29442,48 @@ python3 -I experiments/w02_companions.py --dialogues "$D/S01/sperm-whale-dialogu
 
 Expect `102` duplicate wearer calls dropped, `+0.392 over 8 tags, p = 0.0001` for H8, `8 of 8` leave-one-out runs, `170` and `290` distinct wearer calls and `2 of 256` in R1, `6 of 6 dates positive` and `2 of 64` in R2, and `0` same-date companion calls in D2.
 
+## Side by side
+
+[Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
+
+Inputs are tables of click times and delays that we made from NOAA's audio ([S08](../SOURCES.md#s08-hawaiian-array)): 3 MB for the four encounters ([hashes](beat-pace.sha256)) and 14 MB for the control ([hashes](beat-pace-mix.sha256)). From the repository root, with `D` an absolute path outside it:
+
+```sh
+(
+set -euo pipefail
+mkdir -p "$D/S08K/mix"
+cat experiments/beat-pace.sha256 experiments/beat-pace-mix.sha256 > "$D/S08K/all.sha256"
+R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
+while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < "$D/S08K/all.sha256"
+(cd "$D/S08K" && shasum -a 256 -c --quiet all.sha256)
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+P="$D/env/bin/python"
+"$P" -I experiments/beat_pace.py --test
+"$P" -I experiments/beat_pace.py "$D" --procs 8
+"$P" -I experiments/beat_pace_check.py "$D" --moves 999 --procs 4
+"$P" -I experiments/beat_pace_check.py "$D" --moves 999 --procs 4 --strict-ends
+"$P" -I experiments/beat_pace_posthoc.py "$D" --moves 199 --procs 8
+"$P" -I experiments/beat_pace_posthoc.py "$D" --control --procs 8
+)
+```
+
+Tested with Python 3.13.3 on macOS. The processes need `fork` (Linux or macOS). On a busy laptop with 10 processes, the scored run took 8 minutes, the post hoc checks 4 and the control 10; `beat_pace.py "$D" --power 100` took 27. `--gate` prints the outcome-free part in seconds.
+
+To check the tables against NOAA's audio, which needs the `flac` command, put #1090's detector in place and compare the first minutes of an encounter (under 200 MB each):
+
+```sh
+mkdir -p "$D/t1090" "$D/S08C"
+curl -fsSL "https://raw.githubusercontent.com/lemonleks/whales2human/d80f4702bea7d274e8588033284e113aaccfc326/experiments/array_codas.py" -o "$D/t1090/array_codas.py"
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --only 2017-07-16 --minutes 3 --fetch
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --only 2017-07-16 --minutes 3
+```
+
+Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB for all four encounters).
+
+**Expected output.**
+- **Gate.** 705, 837 and 2,020 tracks; 560, 523 and 1,167 whale-minutes; at most 11, 10 and 16 whales at once.
+- **Scored run.** Beat +9.1166 against +4.2527 (2.0639), p 0.0100. Follow +0.0153 against +0.0008 (0.0108), p 0.1850. Converge −0.0026 against +0.0063 (0.0060), p 0.1500. "READING, beat: found", "READING, follow: too small to forecast", "READING, converge: too small to forecast".
+- **Recount.** Beat p 0.008, the same three readings. With `--strict-ends` beat p 0.083.
+- **Control.** Beat z −0.73, p 0.7640. Follow z +2.51, p 0.0200.
+- **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
