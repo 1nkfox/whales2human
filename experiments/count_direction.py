@@ -158,7 +158,7 @@ def build(calls, freq, counts):
         if r["n"] == rl["n"]:
             counts["recipient kept its click count"] += 1
             continue
-        out.append(dict(row=c["row"], rec=c["rec"], role=c["role"], clicks=c["n"], tag=c["tag"],
+        out.append(dict(row=c["row"], reply_row=r["row"], rec=c["rec"], role=c["role"], clicks=c["n"], tag=c["tag"],
                         k=n_class(rl["n"]), f=math.log(c["n"]), own=math.log(rl["n"]), y=float(r["n"] > rl["n"]),
                         base=[math.log(rl["n"])] + reply_context(calls, c, r)))
     return out
@@ -313,16 +313,16 @@ def examples(fs):
     """Held-out cases where adding the cue hurt and helped the forecast most, at most one per date."""
     rows = []
     for t, (cs, tr, te, b) in fs.items():
-        d = b - losses(cs, tr, te, cue_values(cs))
+        new = losses(cs, tr, te, cue_values(cs))
         f = cue_values(cs)
-        rows += [(float(d[j]), t, cs[i], float(f[i])) for j, i in enumerate(te)]
+        rows += [(float(b[j] - new[j]), t, cs[i], float(f[i]), float(b[j]), float(new[j])) for j, i in enumerate(te)]
     for label, sign in (("hurt", 1), ("helped", -1)):
         used = set()
-        for d, t, c, f in sorted(rows, key=lambda r: sign * r[0]):
+        for d, t, c, f, old, new in sorted(rows, key=lambda r: sign * r[0]):
             if t not in used and len(used) < 3:
                 used.add(t)
-                print(f"example, cue {label}: row {c['row']} ({t}, role {c['role']}, {c['clicks']} clicks) "
-                      f"cue {f:+.3f}, outcome {c['y']:.3f}, loss change {-d:+.4f}")
+                print(f"example, cue {label}: row {c['row']} ({t}, role {c['role']}, {c['clicks']} clicks), reply row {c['reply_row']}, "
+                      f"cue {f:+.3f}, outcome {c['y']:.3f}, loss {old:.4f} to {new:.4f}, change {-d:+.4f}")
 
 
 def collect(recs, tags, freq, counts):
