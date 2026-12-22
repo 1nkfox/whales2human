@@ -58,7 +58,7 @@ New here is the contrast between leaving together and leaving apart, weak as it 
 ## What would settle it
 
 Freeze two predictions for new tag pairs: no coda in the last two minutes before leaving together, and a coda within two minutes after, more often than when they leave apart.
-For the start signal itself, look at movement: does the second whale begin to arch or roll before or after the first? [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428) times this: a median 7.9 s after, on the same dates.
+For the start signal itself, look at movement: does the second whale begin to arch or roll before or after the first? [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428) times this: a median 4.3 s after, on the same dates, though beginning at once is not excluded.
 
 **One unused pair had a clock, and it gave no verdict.** We looked for codas with the same click gaps on both tags of the pairs not used here. 133a and 133b (12 May 2016) share nine, which set their clocks 109.3 s apart, within .07 s. 106a/b, 100a/b and 114a/b share one at most, so this route gives them no clock.
 [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452) scored 133a/b by a plan frozen before the download: the two never left together after a shared stay, so both predictions are still open.
