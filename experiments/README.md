@@ -10688,3 +10688,49 @@ hash and take the distinct first six characters of nonempty REC
 values on AllCodas. Compare to S01 REC prefixes plus sw103a. This
 inventory supplies no model inputs.
 
+## Which gap came last?
+
+[T-545](../theories/failed/pause-direction.md) · [Plan](pause-direction-plan.md)
+· [Diagnostics](pause-direction-checks.md). Run from the repository
+root. Tested with Python 3.12.16, NumPy 2.3.5, xlrd 2.0.1 for May
+and FFmpeg 7.1.6 for the optional waveform check. Inputs stay outside
+the repository. The scripts verify hashes before use.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S04"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/pause_direction.py "$D" --details
+~~~
+
+[S19A](../SOURCES.md#s19a-retagged-deployment) development uses
+seven dates. Expect 260 returns, 52 longer endings, gain −.00506922.
+For transfer, manually place all 27 original [S04](../SOURCES.md#s04-may-recordings)
+XLS files in [inputs.sha256](inputs.sha256) and sw140b_Coda_19.xls,
+sw140b_Coda_21.xls and sw140b_Coda_26.xls in
+[sensor-shape.sha256](sensor-shape.sha256) under `$D/S04/`.
+Use original filenames from the
+[worksheet folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K).
+For the last command obtain the [original FLAC](https://drive.google.com/file/d/100uy-rz8kU4stwzJn_4RIP_8gvtn1qgp/view)
+or use the download below.
+
+~~~sh
+python3 -I experiments/pause_direction.py "$D" --details --transfer
+curl -fLsS 'https://drive.usercontent.google.com/download?id=100uy-rz8kU4stwzJn_4RIP_8gvtn1qgp&export=download' -o "$D/S04/sw140b_Coda_27.flac"
+python3 -I experiments/pause_audio.py "$D"
+~~~
+
+Expect 59 later, 72 May and 56 filtered May returns. Maximum
+separated pairs are 1, 0, 1 and 0 starting with development.
+Recentered gap differences are +5.717 and −17.967 ms. Row 75
+has near-limit samples in clicks 1 and 4.
+
+`case` gives day of year, excerpt, W N R rows (header = 1), sign,
+log wait, then predicted log waits for unordered, ordered, reversed
+and clock models. The error summaries put clock first. Gain is
+unordered minus ordered error. `pair` lists positive and negative
+N rows and waits in seconds. `certificate` lists negative-positive
+pairs and an equally sized vertex cover by excerpt and N row.
+`separated` shows both intervening row lists. The May exclusion
+reuses the original cross-tag screen. No manual row decisions.
+

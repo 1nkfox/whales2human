@@ -572,3 +572,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#543](https://github.com/DenisSergeevitch/whales2human/pull/543). No discovery changed. The [100 ms forecast](theories/failed/onset.md) gained on two later dates but failed development. The [follow-up](theories/failed/onset.md#six-additional-recording-dates) improved on all five scorable dates but missed the six-date coverage requirement. Timing on reused annotations does not establish a listener response or advance the translation bar.*
 
+*Reviewed 2026-12-21 in [#545](https://github.com/DenisSergeevitch/whales2human/pull/545). No discovery changed. [T-545](theories/failed/pause-direction.md) found no gain from revealing gap order. The only separated direct May comparison has uncertain sources, and the pressure check does not reassign W03.*
+
