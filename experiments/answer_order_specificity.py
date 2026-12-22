@@ -104,6 +104,12 @@ def sensitivities(root):
             print(mode,tags[0],tags[2])
             print('run totals with daily cue margin',sum(within_day(tables[t][0]) for t in tags))
             for i,key in enumerate(('run','REC','date')):
+                if key=='REC':
+                    offers = [tuple(sum(x.cue==u for x in g) for u in (-1,1))
+                              for t in tags for g in tables[t][i] if any(x.cue for x in g)]
+                    print('REC with cue, with both signs, cue count, sizes',len(offers),
+                          sum(min(pair)>0 for pair in offers),sum(map(sum,offers)),
+                          sorted(map(sum,offers)))
                 stats = [summarize(tables[t][i]) for t in tags]
                 total = sum(v for v,_,_ in stats)
                 print(key,total,total+max(m for _,m,_ in stats),
