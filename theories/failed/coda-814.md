@@ -4,7 +4,7 @@ T-814 · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814) · @w
 
 [Plan](https://github.com/weals-theater/whales2human/blob/316a0491fcc651df85063b7e9c82cf5c3e81b308/experiments/motionpair-plan.md) · [Replay](../../experiments/README.md#coda-814) · [Code](../../experiments/coda_814.py) · [Second calculation](../../experiments/coda_814_check.py)
 
-On 95 later pairs the combined rule reached 83.7% accuracy against 89.4% for pulse spacing alone. All four predictions failed.
+On 95 later pairs the combined rule reached 83.7% accuracy against 89.4% for pulse spacing alone. H1–H3 failed. H4 could not clear its gate and is retained descriptively.
 
 ## Question and sources
 
@@ -75,3 +75,49 @@ Annotations can mix callers and paths. Sensor filtering can blur onset timing. N
 ## Next test
 
 Repeat the masked assignment on separate deployments with blind source labels established without pulse spacing or acceleration.
+
+## After review
+
+22 December 2026 · [Maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/814#pullrequestreview-6453494357) · after the original scores were known
+
+### H4 could not pass
+
+After seeing the review count and our scores, we withdraw H4 as a decision rule on this sample. Keep all of its original scores above for descriptive comparison. On 114b, 119b and 078a, pulse alone gets every eligible label right. A strict win on most development dates is impossible. Moreover, among the 68 overrides in development all 8.5 pulse errors, including half errors for ties, fall on 085a. Even an oracle correcting every one and breaking nothing else can gain only 8.5 / 112 / 5 = 1.52 percentage points across the full H4 sample. Restricting to overrides gives 8.5 / 38 / 5 = 4.47 points. Both fall below five. The later 38 overrides contain six errors, with an oracle ceiling of 6.63 points on the later full sample. Repeated pulse use in source labelling remains possible.
+
+### Order as a competing forecast
+
+As an added requirement each rule must beat always naming the earlier mark in both panels, with the same date wins and omission conditions. The first three comparisons use the whole paired sample. H4 is shown on the pulse-qualified subset only. The ranges give rule minus earlier-mark accuracy after single-date omissions.
+
+|Panel|Test|Pairs|Rule|Order|Dates won|Omission range|
+|---|---|---:|---:|---:|---:|---:|
+|Development|H1|196|0.4103|0.5899|1/5|−0.2333 to −0.0996|
+|Development|H2|196|0.5987|0.5899|1/5|−0.0329 to +0.0289|
+|Development|H3|196|0.5938|0.5899|2/5|−0.0368 to +0.0674|
+|Development|H4|183|0.6563|0.6803|2/5|−0.1137 to +0.0638|
+|Later|H1|105|0.5932|0.6129|1/5|−0.0583 to +0.0088|
+|Later|H2|105|0.4888|0.6129|1/5|−0.1686 to −0.0782|
+|Later|H3|105|0.5604|0.6129|2/5|−0.1822 to +0.0594|
+|Later|H4|95|0.8367|0.6146|4/5|+0.1776 to +0.2776|
+
+No rule beat order in both panels. The order advantage itself can reflect how recorded labels and pair availability vary across dates.
+
+### Windows shared with other marks
+
+The later call’s preparation intersects the earlier call in 37 of 196 development and 6 of 105 later pairs. Without rematching, drop a pair if **either** candidate’s required windows intersect any other marked train on the same tag, including possible disputed marks and the paired call. Check both original and shifted clocks. Use the two windows needed by the rule and its level comparison, baseline and preparation for H4. Require another onset before the window end and its final click at or after the window start. Overlap with unmarked signals can remain.
+
+|Test|Development pairs / dates|Rule vs order|Later pairs / dates|Rule vs order|
+|---|---:|---:|---:|---:|
+|H1|8 / 3|0.5333 vs 0.3000|7 / 4|0.8333 vs 0.5833|
+|H2|8 / 4|0.6875 vs 0.6250|5 / 4|0.5000 vs 0.7500|
+|H3|6 / 3|0.5000 vs 0.5000|8 / 4|0.4167 vs 0.8333|
+|H4|6 / 3|1.0000 vs 0.5000|7 / 4|0.8958 vs 0.5833|
+
+No clean subset reaches the original twenty-pair minimum. These numbers cannot distinguish movement preparation from another call shaking the tag.
+
+### Opposite sign for H2
+
+The [voice-marker audit](../current/voice-marker.md) suggests that a wearer’s own clicks can shake its tag. That would favor stronger activity during production. Selecting the larger rise from preparation to production gives 40.13% in development and 51.12% later. Selecting the higher production level alone gives 36.73% and 57.37%. Both directions fail to beat order in both panels. The low-rate signal could also average away click-scale vibration. We retained the original falling-activity test.
+
+The revision checks each original per-date comparison against the independent pair construction before adding the order and interference summaries.
+
+[Additional calculations](../../experiments/coda_814_revise.py) use the original input versions. The original plan and scores are preserved.
