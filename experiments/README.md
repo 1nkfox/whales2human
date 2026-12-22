@@ -19529,6 +19529,17 @@ date counts, then the listed metrics. Row IDs count the header as 1.
 Remove `--details` to omit individual rows. Timing uses rounded
 nanoseconds for arithmetic only.
 
+## T-261
+
+[Is an uncommon coda answered with an uncommon coda?](../theories/failed/rare-answers-rare.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/rare_answers_rare.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/rare_answers_rare_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **+0.00088** (6/7 dates), p = 0.2647 (shuffle) and 0.2318 (rotation), verdict `INCONCLUSIVE`, and −0.00190 on the later dates. The [report](../theories/failed/rare-answers-rare.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Tempo scale
 
 [T-719 · Scale the closing gap](../theories/failed/tempo-scale.md) · [plan](tempo-scale-plan.md) · [script](tempo_scale.py).

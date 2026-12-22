@@ -940,6 +940,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#674](https://github.com/DenisSergeevitch/whales2human/pull/674). No discovery changed. [Coda label disagreement](theories/failed/label-dispute.md) failed its predicted direction on nine reused dates.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #261](https://github.com/DenisSergeevitch/whales2human/pull/261). No discovery changed and the progress bar is unchanged. [Is an uncommon coda answered with an uncommon coda?](theories/failed/rare-answers-rare.md) is retired: corrected gain +0.00088 on 6/7 dates (frozen +0.00147 on 7/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#675](https://github.com/DenisSergeevitch/whales2human/pull/675). No discovery changed. [Reducing every forecast](theories/failed/upper-smooth.md) outperformed waiting for both marks on one Gulf trio.*
 
 *Reviewed 2026-12-21 in [#676](https://github.com/DenisSergeevitch/whales2human/pull/676). No discovery changed. The [unfamiliar openings](theories/failed/unseen.md) test missed its gain threshold and reversed after a site exclusion. Inventory coverage gives no new evidence on the listener or ending stages.*
