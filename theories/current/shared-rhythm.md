@@ -8,6 +8,11 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
+[Testing both next starts](../failed/rhythm-roles.md) gave worse
+held-date predictions when the model knew whether the preceding
+five clicks were 1+1+3. Only one date supported a comparison of
+paired pitch changes with five marks of each kind.
+
 [Start order at click four](../failed/onset-order.md) also lost to B's
 own rhythm. In 32 of 40 pairs scored in both directions, both series
 shortened their intervals. [Holding dates and opening classes fixed](../../experiments/onset-order/shape.md)
@@ -46,6 +51,11 @@ of gaps vs 67.07% shifted by date. Adding the other start period
 and phase at click three failed to improve the pause forecast.
 
 In [T02-10](../failed/entry-density.md), four clicks by 400 ms failed to improve the main forecast of an early entry. On two later dates, shifting the cues preserved the apparent gain. Only eight May cases could vary under that comparison. The first-click question below remains open. Seek recordings with both opening speeds in the same localized exchanges and continuous coverage of each animal.
+
+[Caller identification by type](caller-by-type.md) used one complete
+series per decision. With the target date held out, 5R1 beat guessing
+among eight IDs. Restricting candidates to peers of the same unit and
+historical age class erased the advantage.
 
 A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
 
