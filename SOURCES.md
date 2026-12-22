@@ -1294,6 +1294,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413) | [T02 · Waiting for the last click](theories/current/yield-turn.md) | [Reconstruct starts and endings](experiments/README.md#waiting-for-the-last-click) from all 3,933 marks of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Compare [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues, also sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheets and FLAC lengths, 27 retained). Coverage only for [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV and XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). Eligibility from project records only for DominicaCodas, [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [S05](#s05-birth-encounter), [S506M](#s506m-mauritius-transcripts) and [S1133G](#s1133g-mauritius-dialogue). No inputs distributed. |
 | 2026-12-20 | @vezmenov · [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397) | [T-397](theories/failed/gulf-presence.md) | [S397G](#s397g-gulf-click-classes) · New 2010–17 monthly archive. Derive fast runs and slow entries, predict a missing fast mark and check effort, annotation and shifting controls. |
 | 2026-12-20 | @vezmenov · [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406) | [T02 / #406](theories/failed/kaikoura-tracks.md) | [S406K](#s406k-kaikoura-array) · New 2007 Kaikoura encounter. Derive [guarded two-direction counts](theories/failed/kaikoura-tracks.md#locating-the-counts-in-figure-45) from Figure 4.5 on printed p. 71 (PDF p. 85) and test target timing against six plotted delay series. Exclude the May 2008 movie. |
+| 2026-12-21 | @Waland2 · [#785](https://github.com/DenisSergeevitch/whales2human/pull/785) | [T-785](theories/failed/duet.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas keys 1–4930 for dates, REC, unit, IDN, count, type and gaps, including the [30-day candidate test](theories/failed/duet.md#what-held-over-days). [S24G](#s24g-identity-cues) motivates separating two rhythms. Use [S19A](#s19a-retagged-deployment) tag, REC, TsTo, roles, focal credits, IDN, type, counts and gaps on [ten views](experiments/README.md#t-785-returning-callers), all 23 for attribution checks. [S06](#s06-depth-and-posture) v2 p and fs give pressure histories. [S01](#s01-dominica-dialogues) dialogue starts repair 061b sections. Checked catalogue and [S28V](#s28v-caribbean-repertoires) headers only for timing availability. For 5R1 use S19A on all tags, [S58B](#s58b-spectral-labels) to check focal name, type and duration, IPI1–5 and [S182C](#s182c-click-spectra) for pulse and spectral ranks. [S785B](#s785b-dominica-roster) checks the roster. S24G supplies equipment groups and count checks. Screened [S785Q](#s785q-reconstructed-labels) for label provenance. [S91G](#s91g-pulse-interval-size) motivates the size alternative. Use [S785P](#s785p-pulse-intervals-across-receivers) Tables I–III and Fig. 4 for nine photo-IDs, including six annual series and two synchronized checks. Use [S785M](#s785m-kaikōura-returns) Table 2.1 and Fig. 2.3 for spans, endpoint and intervening pulse estimates. Check calendar support only in [S785G](#s785g-kaikōura-dates) Fig. 4.3. For [short returns](theories/failed/duet-recent.md) use the 50 individual S785P Fig. 4 dots, [S785D](#s785d-short-returns) Table 4.1 and Figs. 4.3–4.4. Screened [S785T](#s785t-seasonal-coverage), [S785R](#s785r-photo-coverage) and [S785F](#s785f-mauritius-availability) only. For [recent callers](theories/failed/unfamiliar.md), cross-check S82R timing and labels against S01 DominicaCodas.csv. Use S19A and S58B for source links, pulse votes and recent profiles, S182C for spectrum and S06 pressure for six receiving tags. [SM18](#sm18-mauritius-enrollment) and [SM20](#sm20-mauritius-changed-partner) supply isolated coda plots. [SM19](#sm19-intervening-exchange), [SM24](#sm24-partner-context) and [SM26](#sm26-speaker-method) establish chronology, relationship and attribution method. [March audit](experiments/README.md#march-blocks-and-clocks) reuses S19A roles, REC, TsTo and TagOnTime, checks S58B coarticulation times and screens the [S06 v2 inventory](https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?version=2&folder_id=root), 090a/b sensor fields and [S07 metadata](#s07-wham-clips) for synchronized coverage. No source rows included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1893,6 +1894,14 @@ Keep the 131 distinct pairs with `set=development`, excluding 38 `reused` rows. 
 
 **Shane Gero, Hal Whitehead and Luke Rendell**. [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372), *Royal Society Open Science* 3: 150372 (2016), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Field recordings by the Dominica Sperm Whale Project. [T-189](theories/failed/identity-reply.md) cites the paper's identification of 1+1+3 as the EC1 clan identity coda as the premise of the test. No data, figures or code from the paper are used. It is also cited for context under [S82R](#s82r-recording-identifiers).
 
+[T-785](theories/failed/duet.md) checked the recording systems and
+attribution methods in the [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC4736920.1/rsos150372supp1.docx)
+(PMC4736920.1, SHA-256 `f4d190f76daeb71f4dce4dafe83b3bd1fc0b9ee2654453560f5b4b520db76736`).
+Tables S4 and S5 cross-check annual 5R1 totals and ID codes. The
+same authors' [Dryad release](https://datadryad.org/dataset/doi%3A10.5061/dryad.ck4h0)
+of 9 December 2015 lists the interval workbook for this study.
+Metadata only, original archive terms apply. No workbook reused.
+
 [T-90](theories/failed/alignment.md) audits roles on the same six tags as
 [T-49](theories/current/convergence.md). These are sw119a/b (29 April 2014),
 sw078a/c (19 March 2015) and sw090a/b (31 March 2015). Reuse the
@@ -2001,6 +2010,14 @@ for coda number, focal flag and wearer name. No tables redistributed.
 **Gašper Beguš, Maksymilian Dąbkowski, Ronald L. Sprouse, David F. Gruber and Shane Gero**. [The phonology of sperm whale coda vowels](https://doi.org/10.1098/rspb.2025.2994), *Proceedings of the Royal Society B* (2026). Recordings by the Dominica Sperm Whale Project. [OSF deposit](https://osf.io/9t6qu/) and [field definitions at the pinned Project CETI revision](https://github.com/Project-CETI/coda-vowel-phonology/blob/be751b8761c87813754dba10ad7068a9e71367c0/README.9t6qu.md). [T-58](theories/current/spectral-entry.md) joins the eight S19A tags by coda number, checking wearer status and duration. We take timing type and human category from `codamd.csv` and automated category from `codasp.csv`. [SHA-256 and analysis](experiments/spectral_entry.py). No standalone dataset terms identified in the pinned repository or its metadata. Link only, no source tables redistributed. [Vowel matching](theories/current/vowel-match.md) uses `handv`, `codatype` and `Duration` from `codamd.csv` and `autovbycoda` from `codasp.csv` for the wearers on four synchronised tag pairs. Every label in this release is a wearer (focal) label.
 
 [T-445](theories/current/vowel-switch.md) joins `codamd.csv` and `codasp.csv` to S19A wearer codas on all tags by coda number. A label is used only when the S58B row has `focal` = `True` and its `Duration` is within 1 ms of the S19A `Duration`. It compares the human vowel (`handv`) of consecutive wearer codas, and `autovbycoda` in one sensitivity analysis (`?` treated as unlabelled). sw103a and sw119a carry no human labels. No tables redistributed.
+
+For the [T-785 clock check](experiments/README.md#march-blocks-and-clocks)
+use the same revision's [focal-coarticulation-metadata.csv](https://github.com/Project-CETI/coda-vowel-phonology/blob/be751b8761c87813754dba10ad7068a9e71367c0/focal-coarticulation-metadata.csv),
+SHA-256 `2033d4a9eb7a008ce369b613d637b365f704a9b4295db989204623f019d90f22`.
+We checked both positions of 31 March 2015 pairs using `codanum`,
+`tagondt`, `codadt` and the corresponding `prev` fields against
+[S19A](#s19a-retagged-deployment). These times describe the same
+recordings. They provide no independent clock calibration.
 
 ## S182C Click spectra
 
@@ -6440,6 +6457,173 @@ SHA-256 `3efeba85bb5d28d0711dae8f3b0bd4884f89278e1d8e1a5fbfde133a527e5328`
 was checked for overlap only. Different date and no audio stream.
 University repository, open access, all rights reserved. No
 recordings, plotted series, movie frames or figures distributed.
+
+## S785B Dominica roster
+
+**Wilfried A. M. Beslin**. [Measuring inter-pulse intervals in sperm whale clicks: development of an automatic method and its potential for identifying eastern Caribbean social units](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/c7fba7d2-0250-4926-a171-5425d6d3a358/content#page=128),
+Dalhousie University MSc thesis, August 2018, Appendix C, Table C.1.
+Copyright W. A. M. Beslin, 2018. Photo-identifications off Dominica
+during February–April 2015. [T-785](theories/failed/duet.md) checked
+ID codes and compared the historical F and U libraries to the FU
+grouping and the intersection with that season's roster. A season
+is not a list of callers at an event. No table or audio redistributed.
+
+## S785Q Reconstructed labels
+
+**João Victor Quintanilha, Emma Virnelli and Shuo Zhang**.
+[Dual-Channel Contrastive Encoding of Sperm Whale Coda](https://arxiv.org/html/2610.29101v1#S4.SS1),
+arXiv:2610.29101v1 (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[T-785](theories/failed/duet.md) checked §4.1 for the origin of the
+caller labels on [S07](#s07-wham-clips). Methods only. No reconstructed
+labels, models, data or code imported.
+
+## S785P Pulse intervals across receivers
+
+**Anne Bøttcher, Shane Gero, Kristian Beedholm, Hal Whitehead and
+Peter T. Madsen**. [Variability of the inter-pulse interval in sperm whale clicks with implications for size estimation and individual identification](https://doi.org/10.1121/1.5047657),
+*JASA* 144, 365–374 (2018). Dominica Sperm Whale Project fieldwork,
+fluke identification and the authors' acoustic selection and analysis.
+© 2018 Acoustical Society of America.
+[Paper](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/07/bottcher_etal_2018.pdf)
+SHA-256 `c739f64d1f1c908c90166eb569dc09192ec901ec35cdbe89acab3332e67c808b`.
+[T-785](theories/failed/duet.md#can-pulses-inside-a-click-identify-a-returning-whale)
+uses Tables I–III and Fig. 4 for coverage, cross-receiver and
+cross-year comparisons and synchronized echolocation click checks.
+Read annual line centers for the cross-year comparison. Separately,
+[within field years](theories/failed/duet-recent.md#a-shorter-comparison-in-dominica)
+read individual disk centers and check recording counts in Table I.
+
+## S785M Kaikōura returns
+
+**Brian S. Miller**. [Acoustically derived growth rates and three-dimensional localisation of sperm whales (Physeter macrocephalus) in Kaikoura, New Zealand](https://hdl.handle.net/10523/2173).
+University of Otago PhD thesis, title page dated 28 March 2010,
+[archive edition](https://ourarchive.otago.ac.nz/esploro/outputs/doctoral/Acoustically-derived-growth-rates-and-three-dimensional/9926478611601891)
+`MillerBrianSeth2012PhD.pdf`, SHA-256
+`e46fc879b7ada5218bbc9f8af4084707c1e12df963960ce07e486b9fc9bda020`.
+Otago Marine Mammal Research Group acoustic and photo-ID series,
+including earlier work by Rhinelander and Dawson. Miller's PAMGuard
+analysis. [T-785](theories/failed/duet.md#can-pulses-inside-a-click-identify-a-returning-whale)
+compares all 32 first and last estimates in Table 2.1 and reads
+period means for nine longer histories from Fig. 2.3. All rights
+reserved. No audio, source tables or images included.
+
+## S785G Kaikōura dates
+
+**Abraham Growcott**. [Measuring sperm whales via acoustics and photogrammetry](https://hdl.handle.net/10523/9551).
+University of Otago MSc thesis, June 2010. Chapter 4 credits
+B. Miller, A. Growcott and S. Dawson. [PDF](https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396892570001891/13397334420001891)
+SHA-256 `4ea627552e1f63b7eb10c2299d60c13b11b61dd30dec1d5b927e58639e3224c5`.
+All rights reserved. [T-785](theories/failed/duet.md#does-a-recent-reference-help)
+uses the legend and marker positions in Fig. 4.3 to check
+calendar coverage of [S785M](#s785m-kaikōura-returns). Same field
+series. No fitted curves or additional IPI values used.
+
+## S785D Short returns
+
+**Toby Dickson**. [Aerial photogrammetry and size structure analysis of sperm whales (Physeter macrocephalus) at Kaikōura, New Zealand](https://hdl.handle.net/10523/10260).
+University of Otago MSc thesis, April 2020. [Archive](https://ourarchive.otago.ac.nz/esploro/outputs/graduate/Aerial-photogrammetry-and-size-structure-analysis/9926478782901891)
+· [PDF](https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396617930001891/13397334580001891)
+SHA-256 `750fbc665793f6f5e9f8ebff0be584c84836a90bc19fed525e4eda22b191ca1c`.
+Otago Marine Mammal Research Group photo-ID and acoustic series.
+Dickson recorded from winter 2018 to summer 2020 and reanalyzed
+earlier recordings by Rhinelander and Dawson, Growcott et al.,
+Miller et al. and Guerra with Miller's PAMGuard plugin. Shares
+earlier observations with [S785M](#s785m-kaikōura-returns).
+[T-785](theories/failed/duet-recent.md) inverts the p. 20 length
+regression on Fig. 4.3 marks, estimates timing from Fig. 4.4
+and checks counts, spans and other whales' pulse endpoints in
+Table 4.1. Only periods from 2014 onward enter recent comparisons.
+No separate reuse license identified. No figures or source tables
+redistributed.
+
+## S785T Seasonal coverage
+
+**Toby Dickson, William Rayment, Marta Guerra and Steve Dawson**.
+[Multi-decadal observations of the size structure of sperm whales at Kaikōura, New Zealand](https://doi.org/10.6084/m9.figshare.15135932.v1),
+2021 Figshare supplement v1, CC BY-NC-ND 4.0. [T-785](theories/failed/duet-recent.md)
+screened the notes, effort table and seasonal size plots (files
+29085182, 29085185, 29085188). No usable individual links across
+recordings there. No measurements used.
+
+## S785R Photo coverage
+
+**Tamlyn Rose Somerford**. [Using photo-ID data to investigate population parameters and social structure of sperm whales visiting Kaikōura](https://ourarchive.otago.ac.nz/esploro/outputs/graduate/Using-photo-ID-data-to-investigate-population/9926480104401891).
+University of Otago MSc thesis, August 2018. Otago photo-ID series.
+PDF SHA-256 `526eee902f21c60cb128814db5e64ca31f63c55d24a4292addac659e92ec75c0`.
+[T-785](theories/failed/duet-recent.md) screened for recording dates
+only. No values used. No separate reuse license identified.
+
+## S785F Mauritius availability
+
+**Maxence Ferrari, Marie Trinh, François Sarano, Véronique Sarano,
+Pascale Giraudet, Axel Preud’homme, René Heuzey and Hervé Glotin**.
+[Age and interpulse interval relation from newborn to adult sperm whale (Physeter macrocephalus) off Mauritius](https://doi.org/10.1038/s41598-024-51194-5),
+2024, article CC BY-NC-ND 4.0. [T-785](theories/failed/duet-recent.md)
+checked attribution methods, supplementary information and access
+terms only. The [archived notice](https://web.archive.org/web/20250209053318/https://sabiod.lis-lab.fr/pub/suppmat_SR2024/)
+reserves the original audiovisual material to Longitude and LIS CIAN
+and requires separate permission from F. Sarano and H. Glotin.
+No recordings or estimates used.
+
+## SM18 Mauritius enrollment
+
+**Pascale Giraudet and Université de Toulon**, [interview and
+illustration](https://www.univ-tln.fr/on-est-les-seuls-au-monde-a-savoir-qui-dit-quoi-pascale-giraudet-decrypte-le-langage-des-cachalots/),
+16 October 2026. The [original 4000 × 2000 panel](https://www.univ-tln.fr/wp-content/uploads/20230518-GX011645-DELPHINE-CHESNA_cachalot.png)
+is headed 20230518-GX011645-DELPHINE-CHESNA.wav. Use the labels in
+the panel, separate from the interview's account of Vanessa.
+[Image record](https://www.univ-tln.fr/wp-json/wp/v2/media/20231),
+SHA-256 `687263032e6a105ff29f65b7568542c4eb32cfa366eb3513b79850667e5c2d62`.
+For [recent callers](theories/failed/unfamiliar.md) read isolated
+eight-click intervals from colored markers. No source images or
+click tables redistributed. See the [university credits](https://www.univ-tln.fr/mentions-legales-credits/).
+No open reuse license identified.
+
+## SM20 Mauritius changed partner
+
+**Pascale Giraudet and Solène Besnehard**, [Individual sperm whale
+coda characterization](https://web.archive.org/web/20260315020252/https://cian.lis-lab.fr/wp-content/uploads/2026/02/individual-spermwhale-coda-characterization-Pascale-Giraudet.pdf#page=15),
+slides created 2025, hosted 2026. SHA-256
+`d7d72431665fa01f52a395cb43787cb6db12732157dc3e6286a035a2f331a9ee`.
+Slides 3 and 11–12 describe the assignments. Slides 15–16 show
+20230520-GX011684-DELPHINE-CAROLINE.wav. Read isolated eight-click
+intervals for [comparison with SM18](theories/failed/unfamiliar.md#one-changed-partner-in-mauritius).
+The field collaboration includes Longitude 181, Indian Ocean Marine
+Life Foundation and the Toulon team. See [SM24](#sm24-partner-context)
+and [SM26](#sm26-speaker-method). No open license identified.
+Link only, no plates, media or per-click data included.
+
+## SM19 Intervening exchange
+
+**Salomé Viethen**, [Étude comparée du répertoire de codas de deux
+groupes de cachalots récemment séparés (Île Maurice)](https://web.archive.org/web/20250317072056/https://sabiod.lis-lab.fr/pub/S-VIETHEN_Maurice2023_Rapport_Stage-2024.pdf#page=23),
+Université de Toulon, 2024. SHA-256
+`30b28e21b0a1d5304ec98ef8bddb8cfc38fc3ba1f5cfa836afff9a1eec72751c`.
+Pages 23–24 on GX011654 establish a 19 May encounter with Caroline
+and Delphine. Of 18 codas, 15 had attributions. No gap measurements
+taken from this waveform. See the [earlier search](experiments/lead-runs/search.md).
+No separate reuse terms identified. Link only.
+
+## SM24 Partner context
+
+**Véronique and François Sarano**, Longitude 181 and partners,
+[La voix des cachalots, rapport de mission 2024](https://www.longitude181.org/wp-content/uploads/2024/10/Rapport-mission-cachalots-Maurice-Longiitude181-2024.pdf#page=44).
+SHA-256 `d3c130050e443704643bb66d7163a0f1fb5048472702002e89e2d2bf1d3ac6e8`.
+Pages 39, 44–45 give the mother–offspring relationship for Delphine
+and Chesna and 2018 birth year for Chesna. Context only. No open
+license identified or report material reproduced.
+
+## SM26 Speaker method
+
+**Adam Chareyre, Pascale Giraudet, Maha Mellal, Sébastien Paris,
+Randall Balestriero, Véronique Sarano, François Sarano and Hervé Glotin**,
+[LeAudioJEPA](https://doi.org/10.1109/MLSP68619.2026.11772485), MLSP
+2026. [HAL v1, pp. 5–6](https://web.archive.org/web/20261215170016/https://hal.science/hal-05726830/file/part2_merged-3.pdf#page=5),
+SHA-256 `edb45234e921fd51d2b1018dac084023acb67598e1d2b447edbff780b9c00e98`.
+Manuscript marked CC BY-NC-ND 4.0. Cite only for the reported use of
+click gaps in detection, pulse timing in attribution and visual checks.
+Figure 2 includes the same GX011684 event as SM20. No independent
+event or model output added.
 
 ## Adding credit
 

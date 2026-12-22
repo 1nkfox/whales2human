@@ -2286,3 +2286,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406). No discovery changed. [The Kaikoura drops](theories/failed/kaikoura-tracks.md) had begun in the processing gap and only two adjacent times qualified.*
 
+*Reviewed 2026-12-21 in [#785](https://github.com/DenisSergeevitch/whales2human/pull/785). No discovery changed. [T-785](theories/failed/duet.md) missed the next-turn target. [Duration within 30 days](theories/failed/duet.md#what-held-over-days) and 5R1 depended on the roster. Pulse spacing accepted a wrong whale on all six cross-year tag comparisons and [six other whales](theories/failed/duet-recent.md) got sole false matches with recent references. The [linked pulse forecast](theories/failed/unfamiliar.md) kept its gain with the true caller removed and failed the date and shift checks. The [two excerpts with correct names](theories/failed/unfamiliar.md#where-the-six-correct-names-occurred) had zero wearer starts next in nine turns, including three misses. No progress check changed.*
+
