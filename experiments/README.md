@@ -4,6 +4,25 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## Distinct-caller quorum before descent (T-1416)
+
+[Report](../theories/current/quorum-descent.md) · [Frozen plan](quorum-descent-plan.md) · [Primary scorer](quorum_descent.py) · [Zero-shared-code checker](quorum_descent_check.py) · [Offline replay](quorum_descent_replay_table.py) · [Derived table](quorum-descent-rows.tsv) · [SHA-256 manifest](quorum-descent-archives.sha256)
+
+Fast offline replay from the committed derived scalar table (no archive download needed):
+
+```sh
+python3 -I experiments/quorum_descent_replay_table.py
+```
+
+Full reconstruction from external S19A and S06 v2 (streaming one `.mat` file at a time with SHA-256 verification and immediate deletion, peak disk ~115 MB):
+
+```sh
+python3 -I experiments/quorum_descent.py --s19a "$D/S19A.csv" --stream-s06 --tmp-dir "$D/tmp-s06" --out-tsv experiments/quorum-descent-rows.tsv --out-sha experiments/quorum-descent-archives.sha256
+python3 -I experiments/quorum_descent_check.py --s19a "$D/S19A.csv" --stream-s06 --tmp-dir "$D/tmp-check" --tsv experiments/quorum-descent-rows.tsv
+```
+
+Expect `189` all-depth anchors (`92` shallow `< 20 m`, `8` dates, `7` informative, `38` dives), primary shallow LODO `LL 0.86445 → 0.87551` (`ΔLL = −0.01106`, `0/8` positive folds, verdict `INCONCLUSIVE (LOW POWER, EXPLORATORY)`), all-depth `LL 0.42706 → 0.44597` (`ΔLL = −0.01891`, `FAILED`), and `0` checker mismatches.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·

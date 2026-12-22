@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1416 · Distinct-caller quorum before descent](quorum-descent.md) · @meowfield [#1416](https://github.com/DenisSergeevitch/whales2human/pull/1416) | Inconclusive (low power, exploratory, reused dates): on 92 shallow coda-active windows (8 dates), `log2(V_ipi)` had negative slope in 8/8 folds and hurt LODO log loss (`0.86445 → 0.87551`); all-depth cohort failed (`n = 189`, `−0.01891`). Needs new continuously annotated deployments with `>= 15` dates testing departure quorum vs socializing hold. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
