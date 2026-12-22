@@ -459,5 +459,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-577 · Search clicks around one crossing](nearby-search-runs.md) | 452 matches reduced to three stretches. Neither local stretch preceded the crossing. A corrected B lead disappears under 1 s uncertainty. | Check synchronization on both sides of the event. |
 | [T-900 · Following pace during a pursuit](within-pursuit.md) | Following the other tag lost to following the wearer's own trend on all three deployments. | Check the range and time available for the particular bins used. |
 | [T-913 · Four endings tests](pair-tests.md) | After Pacific training, endings from 25 dates beat three cues in Dominica and the fourth in the Mediterranean. | Test an opening against complete observed endings and ordinary variation in the opening. |
+| [T-915 · Majority above the first gap](trio-majority.md) | The simple count or 25 borrowed triples beat a majority rule in every direction. | Check the threshold shared between early and late comparisons. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

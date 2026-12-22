@@ -23957,3 +23957,31 @@ and prediction. The stronger cue loses to matched endings on
 three questions in Dominica and the fourth in the Mediterranean
 when both are tested from Pacific training.
 
+## Majority above the first gap
+
+[T-915 plan](trio-majority-plan.md) · [Report](../theories/failed/trio-majority.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas). F and H
+must be two new private TSV paths outside Git. Tested with Python
+3.14 and NumPy 2.5.5. Both scripts check source SHA-256.
+
+```sh
+python3 -IB experiments/trio_majority.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_majority_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_majority.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/trio_majority_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 559, 4,108, 253 and 84 eligible series respectively. On
+each line after the support flag read the initial base and cue
+Brier scores, stronger base and cue, count, donors, stronger base
+and cue against substituted outcomes, then events and opportunities.
+Each gain line gives mean, 95% date bootstrap limits, date omission
+extrema and number of positive dates. Use `--dates` with a new file
+for individual dates. The checker compares every selected donor
+line, outcome and probability. For both runs, count or donors
+beat the stronger cue in every transfer.
+

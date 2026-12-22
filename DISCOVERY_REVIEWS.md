@@ -1387,3 +1387,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#913](https://github.com/DenisSergeevitch/whales2human/pull/913). No discovery changed. [Four endings tests](theories/failed/pair-tests.md) condition on seven marks and provide no evidence of a listener response.*
 
+*Reviewed 2026-12-21 in [#915](https://github.com/DenisSergeevitch/whales2human/pull/915). No discovery changed. [Majority above the first gap](theories/failed/trio-majority.md) conditions on eight marked clicks and has no assigned recipient.*
+
