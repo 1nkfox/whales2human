@@ -58,7 +58,13 @@ episode and horizon, two ambiguous marks and one tie.
 | Repeated | 141 | 133 | 116 |
 | Differed | 27 | 48 | 21 |
 
-Among observed next marks the raw wearer shares were 51.5% and 36.0%.
+Among observed next marks the raw wearer shares were 141/274 (51.5%)
+after repeats and 27/75 (36.0%) after changes. A post hoc count showed
+that 44 of the 75 scored changes came from 2 March 2015. Excluding that
+date leaves 85/156 (54.5%) after repeats and 14/31 (45.2%) after changes.
+The raw gap shrinks from 15.5 to 9.3 percentage points. The planned
+forecast comparison uses all eligible dates.
+
 Assigning every unknown outcome in each cue class first 0 and then 1 gives
 ranges of 36.2–65.9% and 28.1–50.0% across all issued forecasts. These
 are bounds on that imputation exercise. Physical behavior remains uncertain
@@ -90,6 +96,14 @@ cases, the real cue gained **+.007332**, the preceding opportunity's cue
 **+.011735**, and the following opportunity's cue **+.000634**. Rotations are
 offline comparisons that keep cue order and episode membership with wrap.
 The preceding cue beat the real cue, so the frozen forecast missed its gate.
+
+[An earlier test in #33](../failed/next-role.md) also forecast whether the
+wearer would start next within four seconds and compared Brier losses on
+held-out dates. It used the split-five opening at click five. Adding that
+cue worsened loss on all six scored dates (equal-date mean 0.210774 to
+0.219640). Here the repeat cue slightly reduced mean loss but did worse
+than the preceding cue on movable cases. Neither test established the
+predicted advantage. Both reused Dominica recordings.
 
 At a 0.5 threshold, the baseline missed 99 next roles and the augmented
 model missed 98. The largest added Brier error was S19A cue line 469 to
