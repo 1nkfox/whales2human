@@ -9,6 +9,7 @@ import vowel_move as vm
 
 root=Path(sys.argv[1])
 groups=defaultdict(list)
+context={}
 ids=set()
 with masked.checked(root,'Assayag/roles.csv').open() as f:
     for row,r in enumerate(csv.DictReader(f),2):
@@ -17,6 +18,7 @@ with masked.checked(root,'Assayag/roles.csv').open() as f:
         ids.add(c.num)
         if c.tag[:3] in ('078','090','091'):
             groups[c.tag].append(c)
+            context[row]=(r["REC"],r["IPI1"])
 for name in ['codamd.csv','codasp.csv']:
     with vm.checked(root,'S58B/'+name).open() as f:
         ids=[r['codanum'] for r in csv.DictReader(f)]
@@ -50,6 +52,7 @@ def trials(a,b):
             continue
         t=copies[0]
         if any(c.start<=t.end and c.end>t.start for c in claims):
+            print('overlap',a,cue.row)
             count['overlap']+=1
             continue
         future=[c for c in claims if c.start>t.end]
@@ -103,3 +106,24 @@ for name,panel in [('primary',same),('all',rows)]:
     for source in (hand,auto):
         print(name,'manual' if source is hand else 'automated')
         report(panel,source)
+
+# Post-review context only. Keep the frozen eligibility and scores unchanged.
+offset,_=vm.clock(groups['091b'],groups['091a'])
+for tag in ('091a','091b'):
+    claims=sorted((c for c in groups[tag] if c.claimed),key=lambda c:c.start)
+    for p,c in zip(claims,claims[1:]):
+        if label(p,hand)=='a' and label(c,hand)=='i':
+            print('switch',tag,p.row,c.row,p.ctype,c.ctype,c.start,
+                  context[p.row][0],context[c.row][0], 'scored',any(r[3]==c for r in same))
+    for c in claims:
+        if c.row in (2708,2747,2750):
+            matches=[(x.row,x.start) for x in groups['091a']
+                     if vm.same(c,x) and abs(x.start-c.start-offset)<=.5]
+            print('Sam',c.row,c.start,label(c,hand),context[c.row][0],matches)
+used=set()
+for cue,t,prev,y in same:
+    if label(cue,hand)!=label(prev,hand):
+        used.update(c.row for c in (cue,prev,y))
+        if cue.tag=='091b':
+            print('Sam copy',t.row,'IPI1',context[t.row][1])
+print('distinct wearer rows in disagreements',len(used))

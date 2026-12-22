@@ -5,7 +5,7 @@ the test, which was [frozen at 74428e23](spectral-imitation-plan.md),
 and independently counted the same rows as the parent implementation.
 This reuses recordings, including a spent date. No fitting.
 
-**One counterexample to immediate copying.** In an alternating run on
+**Inconclusive across dates.** One exchange provides a counterexample to immediate copying. In an alternating run on
 1 April 2015, TBB kept category i and Sam kept a. The first matched
 cue on Sam's recorder started at 13170.8784 s and the final marked
 response began at 13192.6115 s. All nine comparisons where copying
@@ -27,7 +27,11 @@ B's own prior category as forecasts for B's next one.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Mar 19 | 84 | 8 | 8 | 0 | 0 | 0 |
 | Mar 31 | 158 | 77 | 76 | 1 | 1 | 0 |
-| Apr 1 | 83 | 48 | 35 | 25 | 18 | 18 |
+| Apr 1 | 83 | 48 | 36 | 25 | 18 | 18 |
+
+The April 1 overlap screen removed seven 091a cues and five 091b
+cues. The earlier table incorrectly reported 35 survivors. The replay
+lists all 12 exclusions. No eligibility rule changed.
 
 The March 31 case (2078, 2363, 2362, 2364) had opening types 5R1 and
 5R2. Both rules chose a correctly. April 1 supplied all 18 distinct
@@ -38,14 +42,42 @@ primary targets, all comparisons within 5R1. Lines include the header.
 | Hand | 18 | 18 | 9 | 9 | 9 |
 | Automated, complete triples | 14 | 14 | 8 | 8 | 6 |
 
+**Persistence was never scored at a switch.** As @siriusfreak and
+@DenisSergeevitch noted in review, TBB changed from *a* to *i* twice
+within 5R1 (2616→2618 and 2678→2679). Neither change entered as a
+target. In this post hoc check the nearby Sam cue 2708 has no hand
+category. Sam's 2747 has no matching copy, and the copy of 2750
+starts after 2679. The second switch was at about 13153.85 s on
+091b's clock, 17 s before the run. Sam's 2747 and 2750 both carry
+*a*. That stability is local. Sam later changes category and rhythm
+at 2777→2780. REC identifiers are unchanged across 2678→2679
+and 2747→2750 on their respective tags. They cannot establish
+continuous coverage or stable recording geometry.
+
 The mean over nonzero shifts uses each other cue once per target in
 the same direction and type. Just ten manual trials could receive
-another category. The shifts supply no independent observations.
+another category. All eight Sam→TBB cues were *a*, so no shift
+changes that direction's predictions. The shifts cannot distinguish
+copying from stable caller differences here. The nine disagreements
+reuse just 11 wearer rows across cue, prior and target. The Sam copies
+on TBB's recorder (2688, 2690, 2692, 2694) have variable S19A IPI1
+values (1.29–2.90). Attribution relies on roles and aligned click
+intervals without independent confirmation from those pulses.
 Alternating cues from 091a rows 2687, 2689, 2691, 2693, 2695 and
 091b rows 2758, 2760, 2762, 2764 account for the entire contrast.
 The automated check loses triples involving rows 2675 or 2693.
 
-**Inconclusive across dates.** Only one date had disagreements, below
+## Relation to previous work
+
+[#168](../theories/current/vowel-match.md) and
+[#323](../theories/current/spectral-selection.md) compared these
+same rules on overlapping recordings. The latter found 0/15 copies
+on disagreements, all on April 1. Here we start at the end of a
+matched second-tag copy, require the same opening rhythm and compare
+against within-direction shifts. The 0/9 is a stricter comparison on
+reused observations, not independent replication.
+
+Only one date had disagreements, below
 the two-date requirement. Within a bout, a stable individual or receiver
 signature could explain persistence. The coarse categories need not
 capture finer imitation. Seek additional independent bouts in which
