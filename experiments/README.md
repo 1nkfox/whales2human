@@ -3167,6 +3167,33 @@ For the two largest wins (3116 and 3153) compare pitch at indices
 at 36159 and 82329. For the influence checks average the printed
 `gain` column after excluding the two rows or each REC in turn.
 
+## Life stage from coda variety
+
+[T-27](../theories/current/role-from-voice.md) follows the [frozen plan](role-from-voice-plan.md). It needs only `DominicaCodas.csv` from [S01](../SOURCES.md#s01-dominica-dialogues).
+
+```sh
+python3 -I experiments/role_from_voice.py --codas "$D/S01/DominicaCodas.csv"
+```
+
+Expect 5 immature and 9 adult older-era whales, **AUC 0.711**, within-unit shuffle **62/360**, unit-held-out balanced accuracy **0.789**, day-guard AUC 0.778, later-era adults **8/10** under the frozen cutoff 4.337, and **OVERALL VERDICT: INCONCLUSIVE (A inconclusive, day guard pass, B pass)**. The AUC pools all 45 young–adult pairs of the three units, 30 of them cross-unit, and the within-unit shuffle scores that same pooled AUC. It runs in well under a second with the standard library. No role table is written, and the dialogue file is hashed only if `--dialogues` is given.
+
+Add `--followup` for the sections written after the verdict:
+
+- a descriptive pair check added in review, after the outcome was known: pooled **32/45**, same-unit pairs **12/15 = 0.800** (F 7/8, J 1/3, U 4/4), cross-unit 20/30, and 27/360 for the same-unit share under the same within-unit shuffle;
+- the exploratory same-unit, same-year comparison (6 above, 4 below, 1 tie);
+- the labelled older-era adults with no 2005–2010 codas (Atwood, Lady Oracle);
+- the exploratory sensitivity that drops 2014–2016 codas credited to two tag wearers (6052 R20 4.41 → 3.00, later era 9/10).
+
+The output without `--followup` is byte-identical to the scoring run at commit `a1d243d`.
+
+The independent check is a second, separately written implementation of the decisive counts:
+
+```sh
+python3 -I experiments/role_from_voice_check.py "$D/S01/DominicaCodas.csv"
+```
+
+It prints AUC 0.7111, `within-unit perm 62 / 360`, `pooled MW 240 / 2002`, `LOUO ... BA 0.7889`, `guard AUC 0.7778 5 vs 9`, `c* 4.337` and `B specificity 8 / 10`. Its last line, appended in review, prints the pair split `pooled 32 / 45 | same-unit 12 / 15 ... | cross-unit 20 / 30`. The age labels inside both scripts come from [S27G](../SOURCES.md#s27g-gero-thesis) and [S27K](../SOURCES.md#s27k-konrad-thesis); manual decisions are limited to those labels, fixed in the plan before scoring.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
