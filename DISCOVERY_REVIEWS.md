@@ -755,3 +755,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#631](https://github.com/DenisSergeevitch/whales2human/pull/631). No discovery changed. [T-631](theories/failed/calling-listener.md) missed its 1% threshold, expected direction and earlier-motion checks on reused dates. No stage change.*
 
+*Reviewed 2026-12-21 in [#632](https://github.com/DenisSergeevitch/whales2human/pull/632). No discovery changed. The [pulse warning](theories/current/pulse-guard.md) fell short of the planned gain. Its target was a change in a measured quantity with no known caller identity.*
+

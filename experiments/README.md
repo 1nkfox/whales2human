@@ -14867,3 +14867,23 @@ with the cue. The optional new TSV lists S19A lines, entry lines,
 targets and forecasts in ln(1 + m/s) for all three fits. No manual
 annotation or raw audio required.
 
+## Pulse estimate warning
+
+[T-632](../theories/current/pulse-guard.md) · [Plan](pulse-guard-plan.md)
+· [S120 credits and terms](../SOURCES.md#s120-dominica-pulse-intervals).
+Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5). Both programs
+verify the pinned workbook hash. Keep the original outside Git.
+
+```sh
+D=$(mktemp -d)
+mkdir "$D/S120"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx -o "$D/S120/IPI_dataset.xlsx"
+python3 -I experiments/pulse_guard.py "$D"
+python3 -I experiments/pulse_guard_check.py "$D"
+```
+
+Expect 110,751 triples, 51,735 held out, Brier .205928 to .205849
+and 471/2000 for the rotation control. Add `--cases` to the second
+program for case details. No source data or manual edits required
+beyond the workbook above.
+
