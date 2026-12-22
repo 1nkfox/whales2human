@@ -914,3 +914,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#733](https://github.com/DenisSergeevitch/whales2human/pull/733). No discovery changed. [T-733](theories/failed/depthsign.md) · The forecast failed and only ten positive windows were observed. No progress change.*
 
+*Reviewed 2026-12-21 in [#734](https://github.com/DenisSergeevitch/whales2human/pull/734). No discovery changed. [T-734](theories/failed/depthband.md) · The three-way localization failed on development despite a later excess. No progress change.*
+

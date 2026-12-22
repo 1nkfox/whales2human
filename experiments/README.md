@@ -16750,3 +16750,17 @@ Expect 398 starts with history vs cue loss 0.01746785 vs 0.01752236 (-0.3121% sa
 
 Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). Time zero is sample zero. Use left-closed, right-open intervals at 10 Hz or 12.5 Hz on 134a. Skip sample zero, the last minute and time from 30 seconds before possible release on the five development tags. The precision of the annotation is no measure of clock accuracy. No manual scoring.
 
+## Depthband
+
+[T-734 · Pressure timing](../theories/failed/depthband.md) · [Plan](depthband-plan.md) · [Script](depthband.py)
+
+With Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0, use the unchanged [S19A table](../SOURCES.md#s19a-retagged-deployment) at aab40e2 as `$D/S19A/roles.csv` and [S06 v2](../SOURCES.md#s06-depth-and-posture) under `$D/S06`. Keep data outside the checkout. The script checks SHA-256 including the [first](inputs.sha256) and [additional](recipient-pace.sha256) manifests. Use sw14_114b, sw14_119b, sw15_078a, sw15_085a, sw15_090b, sw15_091a, sw15_097a, sw15_100b, sw16_133a and sw16_134a. Append `prh10.mat` except `prh13.mat` on the last one.
+
+~~~sh
+python3 -I experiments/depthband.py "$D/S19A/roles.csv" "$D" --details
+~~~
+
+Expect 30.94% on development and 46.81% later. The date rows give numbers of wins by role (0 for nonwearer), tag and count. Case rows give role, tag, CSV line, three prior roughness values, three increases, three choice credits and centre credits for prior, displaced and both shifted clocks. To check stability count rows with centre and both shifted centre credits equal to one.
+
+Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). Time zero is sample zero. Use left-closed, right-open intervals at 10 Hz or 12.5 Hz on 134a. Skip sample zero, the last minute and time from 30 seconds before possible release on the five development tags. The precision of the annotation is no measure of clock accuracy. No manual scoring.
+

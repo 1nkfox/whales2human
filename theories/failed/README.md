@@ -325,5 +325,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-728 · Tilt and vertical travel](depthcurve.md) | 563 and 208 starts. Error fell 0.25% then 1.31% vs history. Required 2% twice. Repeating the last value won on development. | Use independently measured travel and body angle on new paired tags. |
 | [T-732 · Depth projection](depthreach.md) | Loss rose 0.51% for 501 starts. Later gain 0.18% for 192, with negative slope. | Verify pulse estimates on localized sources with independently timed movement. |
 | [T-733 · Partial depth return](depthsign.md) | Only 8/398 and 2/157 partial returns. Brier loss rose 0.31% then 1.01%. | Collect more independent excursions with returns and marked source times. |
+| [T-734 · Pressure timing](depthband.md) | 159/525 then 78/188. Date means 30.94% then 46.81% vs 40% required twice. Only 18 later hits survived both 0.2 s shifts. | Check synchronized clocks and independent sensor channels in new encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
