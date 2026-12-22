@@ -16680,3 +16680,24 @@ residual line gives gap number, row count, lead and correlations starting
 with the true pairing, then each cyclic shift. Trimming drops the union of
 each side's loudest tenth, rounding up per side.
 
+## Lead order in mixtures
+
+[T-730](../theories/current/superposed-lead.md) ·
+[Plan](superposed-lead-plan.md)
+
+Place the 27 launch workbooks in [inputs.sha256](inputs.sha256) and matching
+mono FLACs in [may-audio.sha256](may-audio.sha256) under `$D/S04` with
+original file names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/superposed_lead.py "$D" --details
+~~~
+
+Expect `all 115 100 80 85 27 115 single 213 183 188 108 230`. Pair counts
+precede individual decisions. Columns give joint, A, B, earlier and
+actual-component scores. Each pair line gives clip, A and B sheet rows and
+two five-bit correctness strings for A first and B first in that column
+order. Omit `--details` for summaries.
+

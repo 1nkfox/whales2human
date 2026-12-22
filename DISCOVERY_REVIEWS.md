@@ -906,3 +906,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#729](https://github.com/DenisSergeevitch/whales2human/pull/729). No discovery changed. [T-729](theories/current/interclick-floor.md) has one date and conflicting evidence for unique alignment. No progress change.*
 
+*Reviewed 2026-12-21 in [#730](https://github.com/DenisSergeevitch/whales2human/pull/730). No discovery changed. [T-730](theories/current/superposed-lead.md) uses synthetic mixtures with limited second-date coverage. No progress change.*
+

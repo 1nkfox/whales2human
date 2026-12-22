@@ -129,5 +129,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-717 · Rejecting two recent tracks](track-rejection.md) | Among 134 matched marks outside both tracks, rhythm ranked them above resumptions 86.6% of the time and shape 78.4%, averaging within each outside mark first. Test rejection on fresh dates with documented third sources. |
 | [T-724 · Which disputed rhythm label fits the earlier library?](older-templates.md) | Collect independent disagreements on several dates for each disputed class pair. |
 | [T-729 · Sound between paired clicks](interclick-floor.md) | Between-click energy changes correlated .772 and .853 across two tag windows, yet rotating whole rows still gave .750 in the second. Test unique matches on new synchronized records after removing the typical post-click profile. |
+| [T-730 · Lead order in mixtures](superposed-lead.md) | At equal energy and a half-millisecond separation, two templates recovered both orders in 100 of 115 constructed pairs versus 85 for the better single template. Repeat with measured mixtures and independent component times at several level ratios. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
