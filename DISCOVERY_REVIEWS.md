@@ -1397,3 +1397,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#942](https://github.com/DenisSergeevitch/whales2human/pull/942). No discovery changed. [Another record gap](theories/failed/escape-window.md) fails three of four external transfers after controlling for order. This is a within-call comparison.*
 
+*Reviewed 2026-12-21 in [#952](https://github.com/DenisSergeevitch/whales2human/pull/952). No discovery changed. [Three gap assignments](theories/current/order-cost.md) shows that uniqueness is insensitive to order and the model loses to unrelated endings on Caribbean dates. This within-call test identifies no listener.*
+

@@ -24106,3 +24106,36 @@ and .179913 to .180967 from Pacific to Galápagos. The second command
 uses independent selection, integer boundaries and raw-unit QR to check
 153,941 case comparisons across 36 transfers.
 
+## Three gap assignments
+
+[T-952 plan](order-cost-plan.md) · [Caribbean plan](order-cost-extra-plan.md)
+· [Report](../theories/current/order-cost.md)
+
+Use [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues) for D,
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas) for P,
+[S782M Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+for M, [S03 Galápagos](../SOURCES.md#s03-galapagos-codas) for G
+and [S28V rsos211737_si_002.xlsx](../SOURCES.md#s28v-caribbean-repertoires)
+for V. Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/order_cost.py "$D" "$P" "$M" "$G" --workbook "$V"
+python3 -IB experiments/order_cost_check.py "$D" "$P" "$M" "$G" --workbook "$V"
+```
+
+Omit --workbook and its path to reproduce just the first plan.
+Event and change counts follow middle, single, direct, right. Mean
+rows give task, train, test, cases, dates, events, support, standardized
+cue slope and Brier scores. Scores follow initial history, with cue,
+shifted cue, stronger history, with cue, prevalence, shifted cue, one
+template per date and, on S28V, all training endings. Add --dates
+for daily losses. Gains give control minus augmented loss, resampling
+limits, omission extremes and number of winning dates. Misses give
+date, line counting the header, target, augmented and control forecasts.
+
+Expect single open, the other three retired and the Caribbean extension
+retired. In the Pacific fit, Caribbean loss .218960 exceeds .212774
+using all training endings. The second command checks 24 original
+transfers and four additional ones, including the 2019–20 subset,
+using separate readers, exact comparisons and QR.
+
