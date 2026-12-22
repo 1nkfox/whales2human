@@ -324,6 +324,10 @@ def fourth(audio,group,rows,roles,rank):
     show('later',post)
     show('power',np.einsum('ijk,ljk->il',shape[:,0],shape[:,1])/5)
     show('level',-abs(levels[:,0,None]-levels[None,:,1]))
+    print('level ranges',levels.min(axis=0).tolist(),levels.max(axis=0).tolist())
+    ranks = np.argsort(np.argsort(levels,axis=0),axis=0)
+    assert all(len(set(col))==len(col) for col in levels.T)
+    show('level ranks',-(ranks[:,0,None]-ranks[None,:,1])**2)
     show('rotated windows',np.mean([match(A[:,7+i],B[:,7+(i+1)%5]) for i in range(5)],axis=0))
     rev = features(clips[:,1,:,::-1])
     show('reversed',np.mean([match(A[:,i],rev[:,i]) for i in range(7,12)],axis=0))
@@ -335,12 +339,77 @@ def fourth(audio,group,rows,roles,rank):
     # Avoid exposing recordings in saved output. Small aggregate scores only.
 
 
+def edge_scores(batch):
+    # Per call, precompute each unique combination of four windows in a
+    # pair comparison. Then gather the three scores for each full order.
+    opts = np.indices((3,)*6).reshape(6,-1).T
+    local = np.indices((3,)*4).reshape(4,-1)
+    results = []
+    for z in batch:
+        a,b = unit(z)
+        joint = np.zeros((len(opts),6))
+        for i,j in PAIR:
+            ac = a[i,local[0]]*a[j,local[1]].conj()
+            for r,perm in enumerate(ORDERS):
+                h,k = perm[i],perm[j]
+                bc = b[h,local[2]].conj()*b[k,local[3]]
+                scores = peak(ac*bc)
+                index = np.ravel_multi_index(opts[:,[i,j,h+3,k+3]].T,(3,)*4)
+                joint[:,r] += scores[index]/3
+        shape,energy = rivals(z[0][np.arange(3),opts[:,:3]],z[1][np.arange(3),opts[:,3:]])
+        for t in (0,364,617):
+            assert np.allclose(joint[t],phase(
+                z[0][np.arange(3),opts[t,:3]][None],
+                z[1][np.arange(3),opts[t,3:]][None])[0],rtol=0,atol=2e-12)
+        results.append(np.stack([joint,shape,energy]))
+    return np.stack(results),opts
+
+
+def edges(audio,group):
+    m = np.stack([snippets(audio,group,k) for k in (-1,0,1)],axis=3).astype(float)
+    q = np.exp(-2j*np.pi*np.arange(9,69)/256)
+    fft = np.fft.rfft(m,n=256,axis=-1)[...,9:69]
+    x = m[...,1,:]
+    mid = fft[...,1,:]
+    minus = mid+m[...,0,:1]/q-x[...,-1:]*q**239
+    plus = mid-x[...,:1]+m[...,2,-1:]*q**240
+    aligned = np.stack([minus,mid,plus],axis=3)
+    assert np.allclose(minus*q,fft[...,0,:],rtol=1e-10,atol=1e-7)
+    assert np.allclose(plus/q,fft[...,2,:],rtol=1e-10,atol=1e-7)
+    shifted = np.stack([np.roll(np.pad(x[:,tag],((0,0),(0,0),(0,16))),tag+1,axis=-1)
+                        for tag in (0,1)],axis=1)
+    shifted[:,0,0] = np.roll(shifted[:,0,0],3,axis=-1)
+    shifted[:,1,2] = np.roll(shifted[:,1,2],-13,axis=-1)
+    assert np.allclose(phase(*spectrum(shifted))[0],phase(*spectrum(x))[0],atol=1e-12,rtol=0)
+    fewer = np.array([not (a[0]=='sw140a_Coda_16' and a[1] in (20,21,24)) for a,_ in group])
+    for name,batch in [('box',aligned),('hann',np.fft.rfft(m*np.hanning(240),n=256)[...,9:69])]:
+        all_scores,opts = edge_scores(batch)
+        single = (opts!=1).sum(axis=1)==1
+        common = np.ptp(opts,axis=1)==0
+        per_tag = (np.ptp(opts[:,:3],axis=1)==0)&(np.ptp(opts[:,3:],axis=1)==0)
+        assert np.all(opts[364]==1) and sum(single)==12 and sum(common)==3 and sum(per_tag)==9
+        for key,scores in zip(('phase','shape','energy'),all_scores.transpose(1,0,2,3)):
+            top = scores>=scores.max(axis=-1,keepdims=True)-1e-12
+            flag = top[...,0]/top.sum(axis=-1)
+            ref = flag[:,364]
+            print(name,key,'exact',ref.sum(),'ties',int((top.sum(axis=-1)>1).sum()),
+                  'single losses gains',int(sum(np.min(flag[:,single],axis=1)<ref)),
+                  int(sum(np.max(flag[:,single],axis=1)>ref)))
+            for label,idx in [('common',common),('per tag',per_tag),('all',slice(None))]:
+                part = flag[:,idx]
+                lo,hi = part.min(axis=1),part.max(axis=1)
+                print(label,'always ever',lo.sum(),hi.sum(),'reduced',lo[fewer].sum(),hi[fewer].sum(),
+                      'reference reduced',ref[fewer].sum())
+            print('wins per link',flag.sum(axis=1).tolist())
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument('data',type=Path)
     parser.add_argument('--decoder',type=Path,required=True)
     parser.add_argument('--grid',action='store_true')
     parser.add_argument('--tail',action='store_true')
+    parser.add_argument('--edges',action='store_true')
     opt = parser.parse_args()
     test()
     selected,rows,pins,roles = roster(opt)
@@ -349,7 +418,9 @@ def main():
         for xy in group:
             assert all(x[2][0]>=30 and x[2][2]+1680<=len(audio[x[0]]) for x in xy)
         print('complete windows',len(group))
-        if opt.tail:
+        if opt.edges:
+            edges(audio,group)
+        elif opt.tail:
             for rank in (4,5):
                 fourth(audio,group,rows,roles,rank)
         else:
