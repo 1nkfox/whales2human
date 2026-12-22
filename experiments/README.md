@@ -33446,3 +33446,69 @@ The output also prints the per-criterion pass rates and realized changes.
 The second script is the independent implementation by Codex. It matches
 every pass rate and reads two scales differently, as described on the
 theory page. No manual steps.
+
+## Marked start before a turn
+
+[T-1332](https://github.com/DenisSergeevitch/whales2human/pull/1332) ·
+[Report](../theories/failed/start-before-turn.md) ·
+[Plan and dates](start-before-turn/plan.md) · [Decisions](start-before-turn/decisions.md)
+
+Use Python 3.11.18 with NumPy 1.26.4, SciPy 1.15.3 and curl.
+Set D to an empty directory outside this checkout. From the repository
+root, fetch the same inputs as [T-688](incoming/fetch.py).
+The fetcher checks the [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV at aab40e2 and [12 sensor hashes](translator/sensors.sha256)
+from [S06 v2](../SOURCES.md#s06-depth-and-posture). Skip the fetch
+if the pinned files are present. Both calculations verify the inputs.
+
+```sh
+python3 -I -B experiments/incoming/fetch.py "$D"
+OPENBLAS_NUM_THREADS=1 python3 -I -B experiments/start-before-turn/forecast.py "$D" --rows "$D/race.csv"
+OPENBLAS_NUM_THREADS=1 python3 -I -B experiments/start-before-turn/check.py "$D" "$D/race.csv"
+python3 -I -c 'import csv,sys
+for r in csv.DictReader(open(sys.argv[1])):
+    if r["run"] == "primary" and r["miss"] == "1":
+        print(r["tag"], r["row"], r["brow"], r["y"], r["F"])' "$D/race.csv"
+```
+
+Choose a fresh CSV name for a rerun. Keep this table outside the
+repository. No hand matching. The [forecast](start-before-turn/forecast.py)
+reuses T-688's local role, dispute, sensor and history readers.
+The [second calculation](start-before-turn/check.py) reads the original
+records independently, with integer times, the haversine formula and
+a separate neighbour search. It checks case keys, start and turn times,
+outcomes, all three probabilities and errors. It also checks the prefix
+against a stream cut at the forecast time, holding source labels fixed.
+This verifies arithmetic on the same recordings.
+
+| Screen in order | Development | Later |
+|---|---:|---:|
+| Tag segments / coda rows / reconstructed clicks | 99 / 2,423 / 13,854 | 31 / 438 / 2,371 |
+| Wearer rows | 848 | 141 |
+| Fewer than two opening clicks | 28 | 10 |
+| Competing click | 742 | 113 |
+| Spacing lock | 220 | 50 |
+| Prior sensor window or release buffer | 14 | 0 |
+| Issued | 571 | 124 |
+| First B mark disputed | 2 | 0 |
+| Exact ties / missing motion follow-up | 0 / 0 | 0 / 0 |
+| Scored | 569 | 124 |
+
+Of 45 disputed wearer rows, 37 are on 119b and eight on 090b.
+Both lost targets are on 090b. Sensors are sampled at 10 Hz except
+134a at 12.5 Hz. The seven development files stop 30 s before the
+[W02 flags](dive.py). Later files have no such flag. The backward
+control loses one disputed start, leaving 570 and 124 cases.
+
+Expect `verified 2773` including the backward and two offset runs.
+In the CSV, row and brow are S19A lines including the header as 1,
+brow 0 means no target mark, and inf means no event in the window.
+Delay and turn are seconds after issue. Prior is angular movement
+over the preceding second in degrees. Covered flags a later annotation
+in the segment. Gain is C's squared error minus F's. The final command
+prints 133 misses at the .5 threshold. Probability losses for H, C, F
+and the opposite step average .116560, .119444, .119466, .121056 on
+development and .091029, .088048, .087778, .090143 later. In the
+console each seven-count vector lists cases, dense openings, positive
+outcomes, positives among dense openings, improved scores, worsened
+scores and F misses.

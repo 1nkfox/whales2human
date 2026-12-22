@@ -2041,5 +2041,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1032](https://github.com/DenisSergeevitch/whales2human/pull/1032). No discovery changed. The [co-onset bound](experiments/co-onset-limits.md) explains which pooled excess over the shift mean follows from the selected calls and limits on label assignment. It leaves the origin of the timing and the change across halves open.*
 
+*Reviewed 2026-12-22 in [#1332](https://github.com/DenisSergeevitch/whales2human/pull/1332). No discovery changed. [Counting clicks before a turn](theories/failed/start-before-turn.md) missed the planned gain on both panels. Only 12 of 693 outcomes changed with the turn deadline. These reused marks cannot establish hearing or a response. The progress bar is unchanged.*
+
 *Reviewed 2026-12-22 in [#1265](https://github.com/DenisSergeevitch/whales2human/pull/1265). No discovery changed. [Buzz timing](theories/failed/buzz-retrace.md) lost to the second whale's own history on four reused deployments overall. The listener stage remains open.*
 
