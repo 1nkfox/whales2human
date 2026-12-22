@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-22 in [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762). No discovery changed and the progress bar is unchanged. [Rhythms of three oceans](theories/current/rhythm-universals.md) share an outline with a long last gap. Separate shared rhythms are not shown, though the frozen rule passed. Hunting clicks also end with a late last click, by about 6%.*
+*Reviewed 2026-12-22 in [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762). No discovery changed and the progress bar is unchanged. [Rhythms of three oceans](theories/current/rhythm-universals.md) often end with a long last gap in the Pacific and the Mediterranean, not in the usual calls of the Caribbean clan EC1 (corrected after review). Separate shared rhythms are not shown, though the frozen rule passed. Hunting clicks also end with a late last click, by about 6%.*
 
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 

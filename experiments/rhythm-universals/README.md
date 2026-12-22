@@ -27,3 +27,5 @@ python3 -I experiments/rhythm-universals/series_after.py "$D/clall.txt"
 ```
 
 Expect 148 tags, 31,612 series and +6.2% (+5.4 to +7.0), 72.8% against 47.9% in the second program. `series_after.py` was written after the score and shows the last gaps one by one.
+
+`python3 -I experiments/rhythm-universals/by_length.py "$D/S02.csv" "$D/S28V.xlsx" "$D/S782M.csv"` prints the share for every group and length with counts, and the three ways to combine lengths. It was asked for in review.

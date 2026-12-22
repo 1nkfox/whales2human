@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1762 · Rhythms of three oceans](rhythm-universals.md) | Three seas share the outline of a call: it slows and its last gap is the longest, 1.9 to 4.8 times as often as chance in 11 named clans. Hunting clicks end late too (+6%, 148 tags). Fails if a group of a fourth sea with 5 dates stays below 1.5 times. |
+| [T-1762 · Rhythms of three oceans](rhythm-universals.md) | Calls slow down and the last gap is the longest, 1.7 to 4.5 times as often as chance in nine groups of the Pacific and the Mediterranean and in EC2, but not in EC1 (0.6 times). Hunting clicks end late too (+6%, 148 tags). Fails if a group of a fourth sea with 5 dates stays below 1.5 times. |
 | [T-1512 · When silence in a tag table means silence](covered-calls.md) | In exchanges annotated on both tags, calls of a close whale that overlap the wearer's own are listed (30 of 30, 15 overlaps in four runs, starts within 0.4 s). Away from listed calls an empty table says nothing, at any depth: annotation is often missing. |
 | [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T-1572 · Caller depth from one coda](caller-depth.md) | The same codas recorded by the caller's tag and by a distant receiver on new dates, to test whether the depth cue reaches a listener. |

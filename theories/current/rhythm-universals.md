@@ -1,6 +1,6 @@
 # T-1762 · Do sperm whales of three oceans share their rhythms?
 
-**They share an outline. Shared separate rhythms are not shown.** Calls from the Pacific, the Caribbean and the Mediterranean are far more alike in rhythm than chance allows, with speed taken out (p = .00025, all four frozen tests passed). But when we tried to break this, one plain thing explained most of it. **In all three seas calls tend to slow down, and the last gap is the longest**: 1.9 to 4.8 times as often as chance in the two Mediterranean dialects, all seven Pacific clans and both named Caribbean clans. People lengthen the end of a phrase in speech and music. So our rule said "shared rhythms", and we claim less than the rule allows. **Hunting clicks, which no one has to answer, end late too, by about 7%** in seven seas or coasts. So part of the habit may come from the body. It is much smaller there than in most calls. It is no law either: a clan off southern Brazil is reported to *shorten* its gaps.
+**They share an outline. Shared separate rhythms are not shown.** Calls from the Pacific, the Caribbean and the Mediterranean are far more alike in rhythm than chance allows, with speed taken out (p = .00025, all four frozen tests passed). But when we tried to break this, one plain thing explained most of it. **In the Pacific and the Mediterranean calls tend to slow down, and the last gap is the longest** 1.7 to 4.5 times as often as chance in all seven Pacific clans and both Mediterranean dialects. In the Caribbean it depends on the group: 2.1 times in clan EC2, but only 0.6 times in clan EC1, whose usual five-click call does not end late. People lengthen the end of a phrase in speech and music. So our rule said "shared rhythms", and we claim less than the rule allows. **Hunting clicks, which no one has to answer, end late too, by about 7%** off the Azores, Dominica and Norway and in the Gulf of Mexico. Off New Zealand it is unsure (6 tags), off Delaware and in the Mediterranean it is not there. So part of the habit may come from the body. It is much smaller there than in most calls. It is no law either: a clan off southern Brazil is reported to *shorten* its gaps.
 
 2026-12-23 · planned test, then exploration · @boris-timofeenko · [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/rhythm-universals/plan.md) in [e91a5bf](https://github.com/boris-timofeenko/whales2human/commit/e91a5bf29c12e8d918063f375996ed6fa3eda567), before the rhythms of two seas were compared · [Second plan](../../experiments/rhythm-universals/plan-2.md) in [944a56d](https://github.com/boris-timofeenko/whales2human/commit/944a56d39310b2516def602c74bd8d69b7d10485), before the end of any hunting series was measured · [Output](../../experiments/rhythm-universals/results/)
 
@@ -48,7 +48,23 @@ Share of calls whose last gap is the longest, groups and days counted equally.
 | 7 | 17% | 64% | 73% | 54% |
 | 8 | 14% | 69% | 81% | 58% |
 
-By group, against chance: Pacific clans 2.2 to 4.8 times, Mediterranean dialects 3.9 and 4.6, EC1 2.1, EC2 1.9. Among the 21 other Caribbean units, many with few days, 13 are above chance and 8 below. So it is a strong habit and no law. The average Caribbean call hardly slows down before its last gap or two. The famous `1+1+3` even speeds up.
+*Corrected after review by @DenisSergeevitch.* This table gives groups and lengths equal weight. That hides that some groups make nearly all their calls at one length. By group and length, days equal, with the number of calls ([full table](../../experiments/rhythm-universals/results/by-length.txt), all 21 other Caribbean units included):
+
+| Group | 5 clicks, chance 25% | 6, chance 20% | 7, chance 17% | 8, chance 14% | All, times chance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pacific FP | 86% (551) | 87% (801) | 83% (194) | 77% (50) | 4.1 |
+| Pacific PALI | 55% (312) | 49% (137) | 18% (377) | 47% (192) | 2.0 |
+| Pacific PO | 94% (609) | 95% (470) | 65% (276) | 66% (279) | 4.2 |
+| Pacific REG | **25% (4,385)** | 32% (877) | 45% (927) | 51% (1,137) | 1.7 |
+| Pacific RI | 79% (287) | 91% (241) | 87% (187) | 88% (139) | 4.5 |
+| Pacific SH | 65% (589) | 73% (356) | 79% (296) | 82% (161) | 3.7 |
+| Pacific SI | 61% (136) | 73% (193) | 59% (48) | 84% (34) | 3.4 |
+| Mediterranean fast | 90% (409) | 87% (214) | 76% (159) | 82% (110) | 4.2 |
+| Mediterranean slow | 75% (123) | 97% (60) | | | 3.6 |
+| **Caribbean EC1** | **6% (4,822)** | 38% (314) | 45% (302) | 48% (183) | **0.6** |
+| Caribbean EC2 | 53% (802) | 48% (85) | 21% (47) | 25% (25) | 2.1 |
+
+The last column weights lengths by their number of calls. The first version of this page gave EC1 as 2.1, which was the mean of its four lengths with equal weight, and did not say so. In its usual call, `1+1+3` and the even five, EC1 ends early or evenly. Its rare longer calls end late. REG is at chance with five clicks as well. Among the 21 other Caribbean units, many with one day, 13 are above chance and 8 below. **So it is common in two seas, mixed in the third, and no law.**
 
 **This was partly known.** [Weilgart and Whitehead 1993](http://whitelab.biology.dal.ca/hw/Weilgart_Coda_communication_1993.pdf) saw longer last gaps than expected in some call types and thought they may tell listeners that the call is about to end. This repository uses a long gap to forecast an ending ([a slowdown near the end](../../discoveries/closing.md)). New here is the count across three oceans, by clan, with a chance level.
 
@@ -73,9 +89,9 @@ Looked at afterwards, gap by gap toward the pause, against gaps 16 to 11 before 
 | Before a pause | +0.2% | −0.1% | −0.1% | −0.1% | +0.5% | **+2.1%** | **+6.9%** |
 | At random places without a pause | +0.4% | +0.3% | +0.2% | +0.1% | +0.1% | −0.1% | −0.1% |
 
-The beat is even until two gaps before the end. That does not look like air running out little by little. It looks like a stop that is already under way. It is there at all depths (+3% above 200 m, +7% below 500 m) and before short and long pauses (+10% and +3 to +5%). By sea it is +3.7% to +10.3% off the Azores, Dominica, New Zealand and Norway and in the Gulf of Mexico. It is not there off Delaware (−0.8%, 7 tags) and in the Mediterranean (−1.4%, 7 tags).
+The beat is even until two gaps before the end. That does not look like air running out little by little. It looks like a stop that is already under way. It is there at all depths (+3% above 200 m, +7% below 500 m) and before short and long pauses (+10% and +3 to +5%). By sea it is +3.7% to +10.3% off the Azores, Dominica and Norway and in the Gulf of Mexico. Off New Zealand it is +7.5%, but with an interval from −3.1 to +17.1% on six tags. It is not there off Delaware (−0.8%, 7 tags) and in the Mediterranean (−1.4%, 7 tags).
 
-**What it adds.** A late last click needs no listener. In calls the last gap is 10 to 90% longer than the mean gap, so 7% can be a root of the habit and not the whole of it. A pause of hunting clicks may also come from the target and not from the whale's plan.
+**What it adds.** A late last click needs no listener. In calls of the Pacific the last gap is 39 to 55% longer than the mean gap, in the Mediterranean 49 to 87%, so 7% can be a root of the habit there and not the whole of it. In the Caribbean it is −6% with five clicks, +1% with six, +11 and +16% with seven and eight, no more than in hunting. A pause of hunting clicks may also come from the target and not from the whale's plan.
 
 ## What could make it
 
@@ -86,7 +102,7 @@ The beat is even until two gaps before the end. That does not look like air runn
 
 ## What to test next
 
-1. Frozen for a sea that is not used here: in every clan or group with 5 dates or more, the last gap of calls of 5 to 8 clicks is the longest at least 1.5 times as often as chance.
+1. Frozen for a sea that is not used here: in every clan or group with 5 dates or more, the last gap of calls of 5 to 8 clicks is the longest at least 1.5 times as often as chance. Lengths are combined by their number of calls, days equal inside a length, as in the last column above. EC1 would fail this test.
    The report from Brazil already speaks against "every". Long calls there are outside 5 to 8 clicks, so the prediction stays as it is.
 2. Frozen for tags that are not in S429C: the last usual gap before a pause of 3 s is 3 to 11% longer than the five before it, and the fourth from the end is within 1%.
 
