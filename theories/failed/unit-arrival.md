@@ -99,6 +99,9 @@ Mean cue was +0.035 on the 22 dates followed by another unit and +0.041 on the 1
 No variant reaches the 0.02 bar except the six spent dates. Their gain comes from a cue pointing the
 opposite way from the prediction, and they cannot serve as a test. Leave-one-year-out b was negative
 in 5 of 6 folds.
+A first run of the leave-one-year-out check wrongly put the three spent April 2015 dates into the
+2015 fold (7 dates, +0.0132, b = −0.588). It was fixed to the four January–March dates before this
+report. Both numbers are kept here.
 
 ## What the comparison cannot exclude
 
