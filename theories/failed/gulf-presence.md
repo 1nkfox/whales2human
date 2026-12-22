@@ -55,7 +55,7 @@ within station. Eight later positive rows had unavailable flags.
 | Dates with decisions | 1,076 | 940 |
 | Missing fast labels | 1,239 | 484 |
 
-**Added 2026-12-22 ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)).** Most missing fast labels
+**Added 2026-12-22 ([#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665)).** Most missing fast labels
 are bins with clicks but no label of any class: 1,087 of 1,239
 early and 428 of 484 later. Such bins are far more common near
 the slow class. Leaving them out gives 18 early warnings with 6

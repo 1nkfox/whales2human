@@ -1,6 +1,6 @@
 # Most clicks in large-class visits in the Gulf have no class label
 
-22 December 2026, @yesetsissenov, [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). A note on the data of [T-397](../../theories/failed/gulf-presence.md). Exploratory. No visit length from 2014 to 2017 was read.
+22 December 2026, @yesetsissenov, [#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665). A note on the data of [T-397](../../theories/failed/gulf-presence.md). Exploratory. No visit length from 2014 to 2017 was read.
 
 **In visits of the class of large whales, on average 63% of the five-minute bins with clicks carry no class label, against 3% for the small class.** So a comparison of the classes that drops unlabelled bins, or counts them as "class absent", is biased. The verdict of T-397 stands, but most of its "missing fast labels" are bins without any label.
 
