@@ -1,6 +1,6 @@
 Pacific                              count    dates 206  wind 1.4 to 6.3 m/s  r +0.033  3 to 10 m/s +2.2% (-6.3% to +11.5%)  p 0.6724  one-sided 0.4058
 Pacific                              tempo    dates 206  wind 1.4 to 6.3 m/s  r +0.050  3 to 10 m/s +3.1% (-4.1% to +10.9%)  p 0.4933  one-sided 0.1944
-Pacific                              repeats  dates 178  wind 1.4 to 6.3 m/s  r -0.090  3 to 10 m/s -2.7 points (-6.7 points to +1.2 points)  p 0.2766  one-sided 0.2198
+Pacific                              repeats  dates 178  wind 1.4 to 6.3 m/s  r -0.071  3 to 10 m/s -2.1 points (-6.0 points to +1.8 points)  p 0.4118  one-sided 0.3212
 Mediterranean                        count    dates  83  wind 2.3 to 5.1 m/s  r -0.243  3 to 10 m/s -7.1% (-13.0% to -0.9%)  p 0.0626  one-sided 0.0263
 Mediterranean                        tempo    dates  83  wind 2.3 to 5.1 m/s  r -0.028  3 to 10 m/s -2.2% (-16.3% to +14.2%)  p 0.8153  one-sided 0.4078
 Mediterranean                        repeats  dates  56  wind 2.5 to 5.1 m/s  r -0.081  3 to 10 m/s -2.5 points (-10.0 points to +5.0 points)  p 0.5898  one-sided 0.2473

@@ -13,4 +13,4 @@ python3 -I experiments/wind/score.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv" $W
 python3 -I experiments/wind/check.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv" $W
 ```
 
-Expect +2.2% with p 0.6724 for clicks, +3.1% with p 0.4933 for length and −2.7 points with p 0.2766 for repeats in the Pacific. Each takes a few seconds.
+Expect +2.2% with p 0.6724 for clicks, +3.1% with p 0.4933 for length and −2.1 points with p 0.4118 for repeats in the Pacific. Each takes a few seconds.

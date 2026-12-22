@@ -36,7 +36,8 @@ def read(paths):
                                order=np.nan, date=pd.to_datetime(c.Date.str.replace("-", "/"), format="%d/%m/%Y")))]
     d = pd.concat(parts, ignore_index=True).dropna(subset=["date"])
     d["clan"] = d.clan.astype(object).where(d.clan.notna(), "none").astype(str)
-    d["kind"] = d.kind.astype(object).where(d.kind.notna(), "none").astype(str)
+    # S02 names calls of 3 to 10 clicks only. The others get their number of clicks as type (see T-1479).
+    d["kind"] = d.kind.astype(object).where(d.kind.notna(), d.n.astype(int).astype(str) + " clicks").astype(str)
     d = d[(d.length > 0) & (d.n >= 2)].copy()
     d["count"] = np.log(d.n) - np.log(d.n).groupby([d.sea, d.clan]).transform("mean")
     use = d.n.between(3, 10)
