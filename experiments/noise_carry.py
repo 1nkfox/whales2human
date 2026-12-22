@@ -30,7 +30,36 @@ def day_s(x):
 def valid(x):
     return x is not None and str(x) not in ('','-','-1','NA','N/A','UNKNOWN','UNID','9999') and '*' not in str(x)
 
-def build(wbpath,csvpath):
+def disputed(openings, gaps, aligned):
+    """Remove both credits after the original selection, before reconstructing histories."""
+    from itertools import combinations
+    from decimal import Decimal
+    # Approximate A-minus-B offsets for these three paired dates from T-244.
+    offsets = {'2014-04-29':1870.161, '2015-03-31':1449.715, '2015-04-01':2000.202}
+    groups = defaultdict(list)
+    for (date, name, tag, bout), group in openings.items():
+        for t, j, _, _, _ in group:
+            groups[date,gaps[j][0]].append((tag,t,j))
+    links = []
+    removed = defaultdict(set)
+    for (date,_), rows in groups.items():
+        for (a,t,i),(b,u,j) in combinations(sorted(rows),2):
+            if a == b:
+                continue
+            assert len(gaps[i][1]) == len(gaps[j][1]) == gaps[i][0]-1
+            if any(abs(x-y) >= Decimal('.002') for x,y in zip(gaps[i][1],gaps[j][1])):
+                continue
+            if aligned and abs(t-u-offsets[date]) > 1.5:
+                continue
+            links.append((i,j))
+            removed[date].update((i,j))
+    print('2 ms links', len(links), 'excluded openings', {d:len(v) for d,v in sorted(removed.items())})
+    return set().union(*removed.values())
+
+
+def build(wbpath,csvpath,mode):
+    from decimal import Decimal
+    gaps={}
     check(wbpath,S82)
     check(csvpath,S01)
     references=defaultdict(list)
@@ -58,6 +87,9 @@ def build(wbpath,csvpath):
             tags[d,tuple(map(tick,v))].add(tag)
         if str(r['Whale'])=='1':
             focal.append((j,d,tag,t,v,r))
+            if len(v)==4:
+                n = int(r['nClicks'])
+                gaps[j]=n,tuple(Decimal(str(r['ICI'+str(k)])) for k in range(1,min(n,41)))
     wb.close()
     exclusions=Counter()
     history=defaultdict(list)
@@ -105,6 +137,18 @@ def build(wbpath,csvpath):
     print('history and 4-gap candidates',sum(map(len,history.values())),sum(map(len,trials.values())))
     assert len(focal)==1430 and len(focal)-exclusions['not-focal']==1429
     assert sum(map(len,history.values()))==1251 and sum(map(len,trials.values()))==1198
+    if mode!='original':
+        rejected = disputed(trials,gaps,mode=='aligned')
+        clean = defaultdict(list)
+        for key, group in trials.items():
+            for row in group:
+                t, j, stream, _, _ = row
+                if j in rejected:
+                    history[stream].remove(t)
+                else:
+                    clean[key].append(row)
+        trials = clean
+        print('revised history and openings',sum(map(len,history.values())),sum(map(len,trials.values())))
     return history,trials
 
 def predict(x,y,xt,yt):
@@ -160,7 +204,7 @@ def fixed(x,y,xt,yt,offset,test_offset):
     return -np.log2(expit((2*yt-1)*(test_offset+te@b)))
 
 
-def run(rows):
+def run(rows,mode):
     keys,state,last,y,x,rot=zip(*rows)
     day=np.asarray([k[0] for k in keys])
     names=np.asarray([k[1] for k in keys])
@@ -169,7 +213,9 @@ def run(rows):
     past=state=='past'
     paired=last>=0
     change=paired & (last!=y)
-    if (sum(old),sum(y[old]),sum(past),sum(paired))!=(196,82,103,1049):
+    print('mixed, positive, past, pairs',sum(old),sum(y[old]),sum(past),sum(paired))
+    expected = {"original":1049, "aligned":997, "all":994}[mode]
+    if (sum(old),sum(y[old]),sum(past),sum(paired))!=(196,82,103,expected):
         raise ValueError("Cohort mismatch")
 
     def weights(mask):
@@ -239,4 +285,11 @@ def run(rows):
 
 
 if __name__=="__main__":
-    run(list(features(*build(*map(Path,sys.argv[1:])))))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('workbook',type=Path)
+    parser.add_argument('dialogues',type=Path)
+    parser.add_argument('--screen',choices=['all','aligned','original'],default='all')
+    args=parser.parse_args()
+    print('screen',args.screen)
+    run(list(features(*build(args.workbook,args.dialogues,args.screen))),args.screen)

@@ -10,7 +10,57 @@ almost entirely removes the outcome of interest. Including first changes,
 the interior positions still fail to improve on duration and activity
 when the model knows the preceding noise label.
 
-## What was available before the opening?
+## Corrected comparison after review
+
+The original #591 screen compared the first four gaps after rounding
+to 0.1 ms. The maintainer found repeated cross-tag credits that passed
+that screen. Among the 1,198 otherwise eligible openings, flag **both**
+wearer credits when tags differ on the same date, counts match and
+every corresponding gap differs by less than 2 ms. Compare unrounded
+workbook intervals, including those after click five. This retrospective
+check concerns the retained openings. It cannot certify the 53 shorter
+history rows or establish who called.
+
+For example, on 29 April 2014 rows 8439/8534 in `allcodas` differ by
+1,870.1579 s in onset (119a minus 119b). All four gap differences
+are below 0.18 ms. Rows 8440/8535 and 8441/8536 have the same lag
+to four decimals. Both tags credit their wearer.
+
+To reproduce the reviewer's 68 exclusions, additionally require
+the onset lag to be within 1.5 s of the [T-244](vowel-move.md)
+alignment. Use A minus B values of 1,870.161, 1,449.715 and
+2,000.202 s for 119, 090 and 091. This removes 48, 12 and 8
+openings on 29 April 2014, 31 March and 1 April 2015 respectively.
+Our full screen makes no clock exception. It finds 37 matching
+pairs involving **71** distinct openings. Three additional 091b
+rows match rhythms on 091a despite missing that alignment by more
+than 7,000 s. This illustrates the cost of screening on rhythm alone.
+
+Delete flagged starts from activity history too, rebuild predecessors,
+rotations and weights, then refit all folds. All rows below use 11
+test dates and 13 names. Losses are bits with the prior-class log odds
+fixed. The added slopes use the same penalty as before.
+
+| Screen | Openings | Pairs / bouts | 00 / 01 / 10 / 11 | Base | Full | Shift |
+|---|---:|---:|---|---:|---:|---:|
+| Original | 1,198 | 1,049 / 143 | 723 / 6 / 5 / 315 | .043038 | .043161 | .043189 |
+| Review replay, aligned | 1,130 | 997 / 129 | 698 / 6 / 5 / 288 | .044214 | .044322 | .044393 |
+| Full 2 ms screen | 1,127 | 994 / 129 | 696 / 6 / 5 / 287 | .044278 | .044388 | .044458 |
+
+Both screens preserve the 196 mixed-bout targets, the 103 with both
+classes already observed, and all 11 changes. On the full screen,
+the table scores .044551. With a penalized prior class the ridge
+loss rises from .285888 to .287178. With fixed odds, added timing
+costs .000049 to .000203 bits across the 11 date-deletion refits.
+Holding out all dates of each name raises loss from .044374 to
+.044496. The 0.01 bit improvement still fails.
+
+## Original reconstruction before the 2 ms correction
+
+The remaining numbers preserve the original replay for comparison.
+Use the full screen above for the revised predecessor result.
+
+### What was available before the opening?
 
 [@kolascoco's #591](https://github.com/DenisSergeevitch/whales2human/pull/591)
 uses mixed bouts retrospectively. We reran the [original](https://github.com/kolascoco/whales2human/blob/524bc6cd392f87dcae3707251426fcf1d7db5a8d/experiments/noise_gaps.py)
@@ -51,7 +101,7 @@ Training instead on all eligible starts outside the test date gives
 remain. All 21 targets on 31 March 2015 disappear. Repeating the last
 eligible class is correct 102 times out of 103.
 
-## Include the first change
+### Include the first change
 
 Of 1,198 openings, 149 lack a previous eligible opening within the same
 recording, date, name, tag and bout. The remaining 1,049 have 321 ones,
