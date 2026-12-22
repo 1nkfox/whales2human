@@ -359,6 +359,8 @@ and sensitivity only.
 
 [T02 · Third click after another role enters](../theories/failed/entry-half.md#replay) · 282 openings.
 
+[T02 · First or continuing click](../theories/failed/entry-context.md#replay) · 99 pairs with similar click positions.
+
 [T02 · Recovery of the beat by click four](../theories/failed/gap-payback.md#replay) · 208 matched pairs and a separate reconstruction.
 
 ## T01 · Audit the paired-follow claim
@@ -1518,6 +1520,12 @@ python3 -I experiments/w03_lag.py
 ```
 
 Expect **AUC 0.9583 (23/24)**, **2 of 126** within-recording reassignments at or above it (p 0.0159), a minimum leave-one-recording-out AUC of **0.9000**, and **3** non-change opportunities that would turn negative under a split-five first gap. A post hoc block added after review in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) then prints **14** call-connected components and **p 0.0417** both ways: a row drawn within each chosen component (1/24), and components collapsed to their shortest lag (2 of 48, AUC 31/33). Treat both p values as descriptive.
+
+## W03 first short gap
+
+[Plan](w03-short-gap-plan.md) · [Result](../theories/current/w03-short-gap.md).
+
+Run `python3 -I experiments/w03_short_gap.py --s01 PATH` from the repository root with Python 3.10 or later, using the pinned S01 dialogue CSV named in the plan. With no argument, March abstains and only the published May candidate is scored. The full replay gives 4, 4 and 2 admissible allocations and a minimum B4 − A4 margin of +104.515 ms across the three switches and the expanded mark bounds. No audio is needed.
 
 ## W03 delayed direct picks
 
@@ -13570,6 +13578,19 @@ python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb70
 ```
 
 Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. `first` reads the tables of the exploratory season 2018-2019: +0.4124, -0.0037 and +0.4160 (0.2046 to 0.6482). The forecast falls from +0.1311 to +0.0742 and +0.0436.
+
+## T-1692 Opposite depth cues
+
+When the current neighbours and the older layer straddled a whale,
+which way should we shift its forecast? [Plan](depth-disagreement/plan.md)
+· [Inputs and commands](depth-disagreement/README.md)
+· [Dates and misses](depth-disagreement/dates.md)
+· [Failed prediction](../theories/failed/depth-disagreement.md)
+
+Expect 95 wins in 155 disagreements in 2019–20 and 69 in 150 in
+2017–18. The correction toward current neighbours reduced error in
+the first sample and increased it in the second. The all-row check
+also compares with moving the forecast away from the older layer.
 
 ## T-379 Vertical speed
 
