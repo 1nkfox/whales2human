@@ -1,6 +1,6 @@
 # Does an overlapping companion coda predict a signed turn toward the joining caller?
 
-`[NEW]` · @svetamorag · PR TBD · 2026-12-22 · Stage 4 · Listener · Parent: `#1272` (`overlap-turn`) · [frozen pre-scoring plan](../../experiments/signed-bearing-overlap-plan.md) (`24e4913a`) · [scorer](../../experiments/signed_bearing_overlap.py) · [independent checker](../../experiments/signed_bearing_overlap_check.py) · [replay guide](../../experiments/README.md#signed-bearing-overlap-turns)
+T-1474 · @svetamorag · [#1474](https://github.com/DenisSergeevitch/whales2human/pull/1474) · 2026-12-22 · Stage 4 · Listener · Parent: `#1272` (`overlap-turn`) · [frozen pre-scoring plan](../../experiments/signed-bearing-overlap-plan.md) (`24e4913a`) · [scorer](../../experiments/signed_bearing_overlap.py) · [independent checker](../../experiments/signed_bearing_overlap_check.py) · [replay guide](../../experiments/README.md#signed-bearing-overlap-turns)
 
 **Data-blocked for multi-date confirmation (17 of 18 public archives lack at least one required observable); exploratory single-tag pilot not supported (0 / 5 frozen gates passed).** Our prior 65-test study on Dominica tags (`#1272`) ruled out unsigned 3D body-turn magnitude (`>= +3.26°` at 80% power) after overlapping companion codas and identified pre-call steadiness and heading convergence as the dominant confound. A remaining possibility was that a whale makes a modest **directed** turn toward (or away from) the joining caller's side that is diluted when unsigned turns from port and starboard are pooled.
 
