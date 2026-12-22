@@ -37,7 +37,19 @@ The first row would read "does not transfer" if the calls were real. False calls
 
 - **They come in few hours.** 35 on 9 July 10:55, 15 on 28 June 10:49, 11 on 4 July 00:52, and 21 in 11 other hours. 26 of the 40 hours have none.
 - **One rhythm came back.** On 7 July, 29 of 136 four-click calls have a close pair and then two wide gaps (36–65, 215–300 and 170–290 ms). Without any judge, the same limits pick 24 of 1,705 in the 40 hours: 13 on 9 July, 8 on 28 June, 2 on 4 July, 1 on 25 May and none in the other 35 hours. We chose the limits after seeing 7 July. The hidden codas also showed this rhythm to the judges, so only the count without judges is evidence. It may be the same group of whales passing again.
-- **One stretch to listen to: 9 July, from 10:59:25 to 11:00:06.** Four-click codas of a caller with 2.9 ms between pulses alternate with five-click codas of one with 3.2 ms. Three times the four-click coda starts 0.846, 0.850 and 0.846 s after the five-click one. The gaps inside differ, so it is not a plain echo. But a reply that keeps its delay within 4 ms is hard to believe, and the bounce between surface and bottom takes 0.91 s here. We leave it open.
+- **One stretch to listen to: 9 July, from 10:59:25 to 11:00:06.** Three times a call starts about 0.85 s after a five-click coda:
+
+  | Coda (UTC) | Clicks, pulse spacing | Next call | Clicks, pulse spacing | Delay |
+  | --- | --- | --- | --- | --- |
+  | 10:59:39.873 | 5, 2.98 ms | 10:59:40.719 | 4, 2.93 ms | 0.846 s |
+  | 10:59:44.635 | 5, 3.18 ms | 10:59:45.486 | 4, 2.92 ms | 0.850 s |
+  | 10:59:48.857 | 5, 3.17 ms | 10:59:49.703 | 3, 2.91 ms | 0.846 s |
+
+  **This is not a repeated exchange between two callers.** Under our 0.2 ms rule the first pair is one caller. The last call has only three listed clicks, so the second look, which needs four, did not judge it. Only the middle pair is a four-click coda after a five-click coda of another caller.
+
+  [A check of the original sound](https://github.com/DenisSergeevitch/whales2human/pull/1765#issuecomment-7968650537) by @abarsegov did not find a fourth click at the end of the last call. It did find a strong sound 107 ms before that call, which our table does not list. If it belongs to the call, the third delay is 0.738 s. The check speaks against a strong train of echoes, but not against a distorted echo or a reflection of one click. The bounce between surface and bottom takes 0.91 s here. We leave it open.
+
+  *Corrected on 23 December after review. The first version said that a four-click coda of one caller followed a five-click coda of another all three times.*
 
 ## Second count
 
