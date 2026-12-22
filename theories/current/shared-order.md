@@ -2,11 +2,13 @@
 
 @weals-theater · [#873](https://github.com/DenisSergeevitch/whales2human/pull/873) · [Plan](https://github.com/weals-theater/whales2human/blob/45843be428fe28efac440bb4353250efd258a309/experiments/shared-order-plan.md) · [Parent #871](https://github.com/DenisSergeevitch/whales2human/pull/871)
 
-**Changing only the order of three internal gaps can reverse the
-comparison between regions.** The first of those gaps, between clicks
+**Exploratory sensitivity check on reused data.** All planned
+criteria passed on the full sample. The recorded order lost its lead
+on close matches.
+
+Changing only the order of three internal gaps can reverse the
+comparison between regions. The first of those gaps, between clicks
 two and three, stayed in place in both orders with a positive contrast.
-The recorded order led all alternatives on the full sample. That last
-result did not survive restricting the test to close matches.
 
 ## What moves and what stays put?
 
@@ -83,9 +85,11 @@ Both restrictions use the targets themselves and exclude most of them.
 Both leave the recorded order **second**, behind b d c. The position of
 b merits a future test. The data do not establish a special biological
 role for that interval. Differences in reference shapes, transcriptions,
-survey effort and repeated units remain possible. A subsequent test
-should freeze this two-order contrast on independently segmented calls
-with matched distance support and independently established callers.
+survey effort and repeated units remain possible. On new, independently
+segmented calls with matched distance support and identified callers,
+we predict a larger mean interaction for the two orders that keep b
+first (b c d and b d c) than for the four that move it. An equal
+or smaller mean would reject that prediction.
 
 ## Replay
 
