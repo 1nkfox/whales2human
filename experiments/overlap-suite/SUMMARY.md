@@ -4,16 +4,16 @@ Machine-generated directly from verified on-disk results (`results/t01.json`–`
 
 ## Executive Counts & Multiple-Testing Control (`T50`)
 
-- **Total tests executed:** **65** (16 sub-tests across Iterations 01–11 + 49 new tasks T01–T49: **62 scored hypothesis tests** + **3 empirical MDE power curves**).
-- **Combined verdicts (`M = 62` hypotheses):** **52 FAILED**, **9 INCONCLUSIVE (underpowered)**, **0 forward CANDIDATE POSITIVE**, **1 reverse-causality CANDIDATE POSITIVE** (`Iter08`: pre-call steadiness -> upcoming overlap, with 4 documented boundary caveats and `p_holm = 1.000` across `M = 62`, `0.140` across the 4 reverse tests).
+- **Total tests executed:** **65** (1 frozen Iteration 1 test in `3d4eb0c2` + 15 **exploratory** sub-tests across Iterations 02–11 whose plans, scorers, and reports were committed together in `5e9db9e3c` + 49 tasks `T01`–`T49` and FWER meta-audit `T50` whose plan `PLAN_50.md` was committed in `b7ed9d9f1` before running `T01`–`T50`, noting `PLAN_50.md` quoted `Iter02`'s exploratory result for `T30` — **62 scored hypothesis tests** + **3 empirical power simulations**, all on reused Dominica dates).
+- **Combined verdicts (`M = 62` hypotheses):** **52 FAILED**, **9 INCONCLUSIVE (underpowered)**, **0 forward CANDIDATE POSITIVE**, **1 exploratory open lead on seen data** (`Iter08`: reverse-causality follow-up prompted by `Iter01`'s placebo on the same 427 calls, not prospective; 4 documented boundary caveats and fails FWER: `p_holm = 1.000` across `M = 62`, `0.140` across the 4 reverse tests).
 - **Holm-Bonferroni FWER (`alpha = 0.05`):** **0 / 62** survivors combined (`min p_holm = 0.124`), **0 / 58** forward-only (`min p_holm = 0.116`), **0 / 46** in T01–T46 (`min p_holm = 0.092`), **0 / 4** in reverse-causality (`min p_holm = 0.140`).
-- **Benjamini-Hochberg FDR (`q = 0.05`):** **0 / 62** survivors combined (`min q_bh = 0.062`), **0 / 58** forward-only (`min q_bh = 0.058`). (In T01–T46 alone, 3 nominal hits — `T22`, `T36`, `T18` — reach `q_bh = 0.046`, and **all 3 failed their frozen per-task falsification gates**.)
-- **Empirical 80%-power MDE bounds (real-anchor synthetic injections, 40 cyclic-rotated draws):**
-  - **T47 (5 s 3D turn, `N = 427`):** **`+3.26°`** (`97.5%` power at `+4.0°`, `100%` at `>= +6.0°`).
-  - **T48 (5 s ODBA effort, `N = 427`):** **`+0.0295 g`** (`82.5%` power at `+0.03 g`, `100%` at `>= +0.05 g`).
-  - **T49 (10 s signed depth shift, `N = 293`):** **`+1.23 m`** (`100%` power at `>= +1.5 m`).
+- **Benjamini-Hochberg FDR (`q = 0.05`):** **0 / 62** survivors combined (`min q_bh = 0.062`), **0 / 58** forward-only (`min q_bh = 0.058`). (In T01–T46 alone, 3 nominal hits — `T22`, `T36`, `T18` — reach `q_bh = 0.046`, and **all 3 failed their per-task falsification gates**.)
+- **Empirical ~80%-power sensitivity estimates (`T47`–`T49`; real-anchor synthetic positive injections, 40 cyclic-rotated draws — ~80% power measures detection probability and does not exclude effects of those sizes):**
+  - **T47 (5 s 3D turn, `N = 427`):** ~80% power at **`+3.26°`** (`97.5%` power at `+4.0°`, `100%` at `>= +6.0°`).
+  - **T48 (5 s ODBA effort, `N = 427`):** ~80% power at **`+0.0295 g`** (`82.5%` power at `+0.03 g`, `100%` at `>= +0.05 g`).
+  - **T49 (10 s signed depth shift, `N = 293`):** ~80% power at **`+1.23 m`** (`100%` power at `>= +1.5 m`).
 
-## Part 1: Iterations 01–11 (16 Preregistered Sub-Tests)
+## Part 1: Iteration 01 (Frozen Plan `3d4eb0c2`) & Iterations 02–11 (15 Exploratory Sub-Tests in `5e9db9e3c`)
 
 | ID | Test | Dir | Verdict | Dev N (cue=1) | Dev Gain (Rel) | `p_rot` | `p_holm` (M=62) | Placebo | Later Gain | Key Takeaway |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -27,7 +27,7 @@ Machine-generated directly from verified on-disk results (`results/t01.json`–`
 | Iter06 | odba_5s (5 s causal ODBA) | Forward | **FAILED** | 427 (121) | -0.002651 (-2.42%) | 0.8711 | 1.000 | -0.001365 | +0.000908 | 0/7 pos folds; DEV_ALT -0.00326; Aw -0.00302; IPI -0.00343 |
 | Iter07a | dz_10s (10 s signed depth) | Forward | **FAILED** | 293 (83) | -0.028032 (-2.85%) | 0.8412 | 1.000 | +0.030297 | +0.001811 | Pre-cue depth placebo +0.0303; shallow/deep split tested in T21-T23 |
 | Iter07b | dv_10s (10 s \|Δvspeed\|) | Forward | **FAILED** | 293 (83) | -0.008211 (-1.40%) | 0.7343 | 1.000 | +0.000037 | -0.000775 | Fails all gates |
-| Iter08 | rev_prior_turn_5s -> overlap | Reverse | **CANDIDATE POSITIVE*** | 427 (121) | +0.004477 (+2.11%) | 0.0350 | 1.000 | -0.008443 | +0.003276 | Prospective reverse-causality; shallow<=20m only; collapses on IPI distinct (+0.00013) & LATER_ALT (-0.0020); p_holm=1.000 (0.140 in M=4) |
+| Iter08 | rev_prior_turn_5s -> overlap | Reverse | **OPEN LEAD (exploratory)** | 427 (121) | +0.004477 (+2.11%) | 0.0350 | 1.000 | -0.008443 | +0.003276 | Follow-up on seen 427 calls (prompted by Iter01 placebo, not prospective); shallow<=20m only; collapses on IPI distinct (+0.00013) & LATER_ALT (-0.0020); fails FWER (p_holm=1.000, 0.140 in M=4) |
 | Iter09a | tight_035s (<=0.35 s entry) | Forward | **FAILED** | 427 (60) | -0.003715 (-0.96%) | 0.5485 | 1.000 | +0.003132 | -0.007126 | Fails all 6 gates |
 | Iter09b | click_dose (overlap click count) | Forward | **FAILED** | 427 (121) | -0.007643 (-1.98%) | 0.6404 | 1.000 | +0.011380 | -0.012716 | Fails all 6 gates; placebo +0.0114 |
 | Iter10 | rhythm_matched (Schulz 2008) | Forward | **INCONCLUSIVE** | 427 (24) | -0.006020 (-1.56%) | 0.5904 | 1.000 | +0.003212 | -0.011400 | Underpowered (24<25, 2/7 mixed) and negative on every gate; exact type -0.0057 |
@@ -96,9 +96,9 @@ Machine-generated directly from verified on-disk results (`results/t01.json`–`
 | `T22` | `deep_dz_10s` (`depth > 20 m`) | 0.0020 | 0.124 | 0.062 | Fails Gate G3 jackknife (`jk_min = -0.4243`, single-date driven); pre-cue placebo already has `beta = -0.797 m` vs `-0.962 m` post; full-sample `depth × overlap` interaction (`T23`) collapses (`-7.45%`, `p = 0.954`, later `-0.0756`). |
 | `T36` | `next_voice_is_other` | 0.0020 | 0.124 | 0.062 | Fails Gate G3 jackknife (`jk_min = -0.000204`) and FWER/FDR. Negative slope (`-1.038`) reflects mechanical refractory turn-alternation: A just started a coda in `(t_B1, t_pred]`, so A is in its inter-coda refractory interval immediately after `t_pred`. |
 | `T18` | `straightness_10s` | 0.0030 | 0.180 | 0.062 | Collapses and reverses sign on held-out later dates (`later_gain = -0.003449`, Gate G5b failed); fails FWER/FDR. |
-| `Iter02b` | `turn_15s` (opposite sign) | 0.0040 | 0.236 | 0.062 | Opposite sign to preregistered larger-turn prediction (`beta = -0.464`). While `DEV_PRIMARY` audits survive IPI/clean/later-no-`115b` (`T30`), swapping to simultaneous alternate tags on the exact same 4 dev dates (`DEV_ALT`, `N=188`) collapses and flips sign (`-0.004985`, `beta = +0.0365`, `p = 0.2707`, `later = -0.0098`). |
+| `Iter02b` | `turn_15s` (opposite sign) | 0.0040 | 0.236 | 0.062 | Exploratory sub-test (`5e9db9e3c`), opposite sign to larger-turn prediction (`beta = -0.464`). While `DEV_PRIMARY` audits survive IPI/clean/later-no-`115b` (`T30`), swapping to simultaneous alternate tags on the exact same 4 dev dates (`DEV_ALT`, `N=188`) collapses and flips sign (`-0.004985`, `beta = +0.0365`, `p = 0.2707`, `later = -0.0098`). |
 | `T43` | `pair_yaw_conv_5s` | 0.0180 | 1.000 | 0.223 | Underpowered (`N = 79`, 21 cue=1, only 2 mixed dates < 3 required); fails FWER/FDR. |
-| `Iter08` | `rev_prior_turn_5s` (reverse) | 0.0350 | 1.000 | 0.337 | **Reverse causality** (pre-call steadiness predicting upcoming overlap), NOT a forward listener reaction. Shallow-only (`<= 20 m`), collapses on IPI-verified distinct callers (`+0.00013`) and `LATER_ALT` (`-0.0020`), and does not survive FWER (`p_holm = 0.140` across the 4 reverse tests). |
+| `Iter08` | `rev_prior_turn_5s` (reverse) | 0.0350 | 1.000 | 0.337 | **Exploratory open lead on seen data** (prompted by `Iter01`'s placebo on the same 427 calls, not prospective and not a forward listener reaction). Shallow-only (`<= 20 m`), collapses on IPI-verified distinct callers (`+0.00013`) and `LATER_ALT` (`-0.0020`), and fails FWER (`p_holm = 0.140` across the 4 reverse tests). |
 | `T41` | `pair_align_2s` | 0.0380 | 1.000 | 0.337 | Fails Gate G3 jackknife (`jk_min = -1.858`), fails 3-dev -> 2-later transfer (`-5.053`), and has a larger-magnitude pre-cue placebo slope (`-6.22°` vs `-5.36°`). |
 
 ## Independent Zero-Shared-Code Verification (`verify_50.py`)

@@ -1,8 +1,8 @@
-# Report (Iteration 08 — `reverse-causality`): Pre-call kinematic steadiness prospectively predicts companion overlap entry
+# Report (Iteration 08 — `reverse-causality`): Exploratory follow-up on pre-call kinematic steadiness and companion overlap entry (open lead)
 
 ## Verdict
 
-- **Primary model (`Baseline + prior_turn_5s`, 6 features, strictly `<= t_B1`, `lambda = 10.0`):** **`CANDIDATE POSITIVE (prospective on reused dates)`** — passes all **6/6** frozen plan gates.
+- **Primary model (`Baseline + prior_turn_5s`, 6 features, strictly `<= t_B1`, `lambda = 10.0`):** **`OPEN LEAD (exploratory follow-up on seen 427 calls)`** — passes all **6/6** local gates, but was prompted by Iteration 1's placebo result on the same 427 calls (not a prospective confirmation) and fails Holm-Bonferroni multiple-test correction across the suite (`p_holm = 1.000` in `M = 62`, `0.140` in `M = 4`).
 - **Secondary model (`Baseline + 3-feature steadiness`: `prior_turn_5s`, `prior_path_5s`, `prior_odba_5s`, 8 features):** **`FAILED`** — improves development CV Brier more (`+0.006913`, `+3.26%`, `p_rot = 0.0340`), but fails Gate 3 (collinearity with `prior_path_5s` flips `beta_prior_turn` positive in `7/7` folds) and fails Gate 6 by overfitting held-out later dates (`-0.008113` Brier gain).
 - **Mechanistic qualification & strict claim limits:** Pre-call steadiness outperforms the symmetric post-call future placebo (`post_turn_5s` over `[t_B1 + 1.0, t_B1 + 6.0]`) and retains incremental value controlling for `post_turn_5s`. However, four major caveats bound any biological claim:
   1. **Shallow-only confinement:** The effect is strong in shallow water (`depth <= 20.0 m`: Brier gain `+0.007276`, `beta = -0.5259`) and **vanishes completely in deeper water** (`depth > 20.0 m`: Brier gain `-0.006989`, `beta = -0.0169`).
