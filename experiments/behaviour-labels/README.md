@@ -2,7 +2,7 @@
 
 **A table of behaviour for all 27 tag files of [S06](../../SOURCES.md#s06-depth-and-posture): 187.5 hours, 14 dates.** Dive phases, vertical rest and lying level at the surface can be used, with the limits below. Social behaviour cannot be read from it. Two faults of the recordings matter to other pages: **seven recorders ran before they were on a whale**, and **nine tags seem to have moved on the whale**, in 31.6 hours marked here.
 
-This is data, not a finding. No coda table was opened to make it, and it says nothing about calls. The labels come from depth, gravity and compass. There was no video and no sound, so the names are candidates.
+This is data, not a finding. No sound or coda table was used to make it, and it says nothing about calls. The labels come from depth, gravity and compass. There was no video, so the names are candidates. We [compared them with sound](#checked-against-sound-22-december-2026) afterwards.
 
 [Table](bouts.csv) · [times on the whale](deployments.csv) · [expected output](output.txt) · [blind answers](blind.csv) · [replay](../README.md#behaviour-labels)
 
@@ -63,6 +63,44 @@ By label, both draws: vertical rest 15 of 15, level at the surface 20 of 21, bot
 - **Breaths.** Barely above chance. They need sound.
 
 The first three are still in [blind.csv](blind.csv), so that the count of 105 and 40 can be checked. In the table they are `unlabelled`.
+
+## Checked against sound (22 December 2026)
+
+**Sound supports the dive phases. It does not confirm `drift_rest` or `level_at_surface`.** After the labels were finished we compared them with sound they were not made from: lists of the wearer's usual clicks on 25 tags, coda tables of 23 tags, buzzes of 32 Dominica deployments whose tag names the authors withheld, and 47 sound clips of 061b. 115a has no open sound. [Program](sound.py) · [output, totals only](sound.txt)
+
+The predictions and limits were written first, but the plan was only hashed on our own computer and was not public. All dates had been used before. **So this is a check, not a preregistered test.** Chance is the sound moved by 5 to 20 minutes. Values are medians over tags, p is a sign test over dates.
+
+| Prediction | Found | Chance | Tags on the right side, p | Result |
+| --- | --- | --- | --- | --- |
+| Clicking under 5% of `surface` | 0% | 35% | 24 of 24, .0002 | **Pass** |
+| Clicking under 5% of `drift_rest` | 0% | 0.3% | 6 of 10, .06 | Unclear, no power |
+| Less in `drift_rest` than at the same depth without it | No difference | −4 points | 2 of 10, .69 | **Fail** |
+| First run of clicks in `descent`, over 90% of dives | 100% | 64% | 25 of 25, .0001 | **Pass** |
+| That run starts 20 to 200 m down | 287 m | 276 m | | **Not met** |
+| Less clicking in `ascent` than in `bottom` | 22% and 87% | −11 points | 24 of 24, .0002 | **Pass** |
+| Last click within 180 s of the start of `ascent` | 104 s | 475 s | 24 of 24, .0002 | **Pass** |
+| Over 90% of buzzes in the bottom phase | 83% | 57% | 32 of 32 deployments | **Fail** |
+| Wearer's codas cluster at the surface | 327, by time 326 | | 7 of 20, .09 | **Fail** |
+| and in `descent` above 150 m | 306, by time 39 | | 19 of 21, .002 | **Pass** |
+| Few wearer's codas in `bottom` | 0, by time 562 | | 21 of 21, .0001 | **Pass** |
+| Noise rises with stroke rate | Rank correlation .22 | 5 of 22 shifts as large | One tag | Not testable |
+| No sound listed before our attachment times | None | | 7 tags | As predicted, weak |
+
+**Why four were missed:**
+
+- **Rest.** The lists hold no click at any shallow depth, resting or not. Silence therefore cannot tell rest from other shallow time. Our plan said that `drift_rest` must not be called rest if this failed. The comparison had no power, so it is no evidence against the label either. Read it as a posture. No coda of any whale is listed in it, so an unmarked stretch is as possible as a quiet whale.
+- **Start depth.** The number we expected was wrong, or the lists leave out the first clicks. The label itself passed.
+- **Buzzes.** They are far above chance but spill into descent (10%) and ascent (7%). This used depth alone (method B), because the release has no pitch. With method A and the slope of the path in place of pitch, tried afterwards, it is 89.6%, still short.
+- **Codas at the surface.** Tag tables list few of them ([#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487)). We said beforehand that a miss here would not count against the label.
+
+**What to do:**
+
+- **Treat `drift_rest` and `level_at_surface` as unconfirmed by sound.**
+- **Do not use `phase_b` for the start of ascent.** The last click comes 688 s after it, against 104 s for `phase`.
+- **Do not read the start of `ascent` as the end of clicking**, or `bottom` as all of the hunting.
+- **Leave out the 61 codas of 106a that are listed after the tag let go**, 27 of them given to the wearer. They cannot be joined to its movement. 133b has 6 more.
+
+Limits: whoever marked the clicks may have seen the depth and may have skipped shallow clicks. Six of 161 deep dives have almost no listed clicks, three of them on 119b, and we do not know why. The click list named `sw16_134a` follows another depth record. The wearer here is `sw16_134ad`, which we swapped in after a first run, and no result changed sides. One author wrote the labels, the plan and the program.
 
 ## Never use the table as a whale's history
 
@@ -130,6 +168,8 @@ A whale lying level at the surface should read near 0°. We took the median post
 - The magnetometer of 114b rocks against gravity, so method B flips its sign. [T-429](../../theories/current/heard-call.md) found an unstable compass in 106b, 114b, 119b and 134a.
 
 ## Credit
+
+Sound for the check: click lists by Tiago A. Marques and the tag teams ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), no licence, so totals only), codas ([S19A](../../SOURCES.md#s19a-retagged-deployment)), buzzes by Zaffina et al. ([S590Z](../../SOURCES.md#s590z-dominica-feeding-buzzes), CC BY 4.0) and clips ([S07](../../SOURCES.md#s07-wham-clips)). The clock of 091a and the first use of the click lists are from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429).
 
 Recordings: Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, [S06 v2](https://doi.org/10.17632/msvscjgtfp.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The labels are our derived work, under the same terms. The authors have not endorsed them. The phase rule and the idea of vertical rest follow Miller et al. 2004 and 2008 as quoted in [Isojunno and Miller 2015](https://doi.org/10.1890/ES14-00130.1), full credit in [S1632L](../../SOURCES.md#s1632l-dive-phase-and-vertical-rest-rules). The other limits are ours.
 
