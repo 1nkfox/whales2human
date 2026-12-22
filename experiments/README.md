@@ -23262,6 +23262,44 @@ otherwise meet the rule have a third gap of exactly 160 ms. The frozen
 "< 160 ms" excludes them, and they would all be mild. Counted, they would give 6/8 vs 0.00 (203:65 becomes a peer
 of 203:43), still INCONCLUSIVE.
 
+## S62R seven-click rows on the audio
+
+[Plan](s62r-seven-merge-plan.md) · [scorer](s62r_seven_merge.py) · [separate recount](s62r_seven_merge_check.py) · [post hoc](s62r_seven_merge_posthoc.py) · [post hoc after the second review](s62r_seven_merge_review2.py) · [recorded output](s62r-seven-merge-output.md) · [second-review output](s62r-seven-merge-review2-output.md) · [result](../theories/current/remote-sevens.md) · [S62R](../SOURCES.md#s62r-remote-codas).
+Put the 33 Haifa `.xls` sheets in `$D/S62R` and the 33 matching WAVs from the
+[S62R audio folder](https://drive.google.com/drive/folders/1RIA6S_0DYRkJsUUiu6bs8XOVEV4TL_Ha)
+in `$D/S62R/wav`. Every script checks each file against
+[paired-opening.sha256](paired-opening.sha256). The scorer imports
+`w04_remote.py` and T-1056's `remote_shortage.py` from this folder, unchanged.
+Needs numpy, scipy, soundfile and xlrd. Run from the repository root.
+
+~~~sh
+python3 -I experiments/s62r_seven_merge.py --self-test
+python3 -I experiments/s62r_seven_merge.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_seven_merge_check.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_seven_merge_posthoc.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_seven_merge_review2.py "$D/S62R" "$D/S62R/wav"
+~~~
+
+Expect 1,099 kept rows, power gate PASS (163/200 synthetic different-voice
+merges two-source), same-voice-like over-calls 92/200 (all level breaks), and
+sharp sevens two-source 1, single-source 1, unresolved 7, so the verdict is UNRESOLVED.
+W04 rescored: 5/7 vs 0.00 with unresolved rows kept as annotated, 0/7 with them
+failing. The recount prints the same primary and rescoring lines. The post hoc script
+(run after the score) prints per-click IPIs and the second-voice counts
+(sharp 5/9, mild 0/4, other sevens 43/144). There are no manual steps. Synthetic
+pairs are drawn with seed 20261222.
+
+The last script is post hoc, written after a second independent review. It
+prints the frozen tally under the plan's rule (UNRESOLVED) and under #1058's
+own rule (fewer than 5 single-source: "merged calls explain the S62R sharp
+sevens"), the tally of the 6 sevens scored in #1058's 6/7 (two-source 1,
+single-source 0, unresolved 5), the clusters of the 5 flagged sevens (1 fits a
+tested junction), Fisher p 0.140 for 5/9 against 43/144, per-click values of
+the 3 overlapping rows and their partners, and a reconstruction of the
+recount's first run without gap rounding (kept 1093, matched cases 8,
+rescorings 5/8 and 0/8). Its output is recorded in
+[s62r-seven-merge-review2-output.md](s62r-seven-merge-review2-output.md).
+
 ## Audio caller check
 
 [Plan](audio-caller-check-plan.md) · [scorer](audio_caller_check.py) · [independent recount](audio_caller_check_check.py) · [post hoc checks](audio_caller_check_posthoc.py) · [recorded outputs](audio-caller-check-checks.md) · [result](../theories/failed/audio-caller-check.md).
