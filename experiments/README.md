@@ -41425,3 +41425,20 @@ the same-elapsed expectation and the ratio. The classes add back to
 3,350 and 396 matched cases. `early-overdue`, `early-ahead` and
 `disagree-not-overdue` were added after scoring. Expect 184 vs 147.614
 and 36 vs 33.910 on the last.
+
+## Coda context
+
+[T-1111](../theories/failed/coda-context.md) · [Plan](coda-context-plan.md). Python 3.11 and NumPy. Put
+[S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. The first
+script checks its SHA-256. No manual steps.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+python3 experiments/coda_context.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 experiments/coda_context_check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+~~~
+
+Expect 3,070 codas, 2,739 in sample A and 2,065 in sample B. Partner added: **+0.0328** bits [−0.0334, +0.1244], 9/14
+dates. Unheard later partner codas: **+0.0575**. Own last coda instead of anyone's: **+0.8163**, 14/14 dates. The
+second script is a separate implementation written from the plan. The first also runs the copying simulations added after
+review, about 30 seconds in all.

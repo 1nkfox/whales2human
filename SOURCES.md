@@ -1583,6 +1583,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @crimeacs · [#116](https://github.com/DenisSergeevitch/whales2human/pull/116) | [T-116 · Terminal ornament](theories/current/terminal-ornament.md) | Reuse [S01](#s01-dominica-dialogues) development dates (onsets and local roles) to audit greedy `< 2 s` pairing in `5-ornament.ipynb` (`7228c8e`) under both literal replay and chronology-valid (`0 <= delta < 2 s`) sensitivity; reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) for the 45-trip cross-tabulation in "Checks and scope"; reuse [S117A](#s117a-azores-audit) (both Case 1 acoustic and visual audit tables) for the Burslem et al. Case 1 timing summary; and specify a prospective observational-to-playback minimal-pair standard (citing DolphinGemma, CHAT, WhAM, and Rendell & Whitehead 2004 literature only; no new external data bundled). |
 | 2026-12-20 | @siriusfreak · [#171](https://github.com/DenisSergeevitch/whales2human/pull/171) | [Other-voice strokes](theories/failed/other-voice-strokes.md) | [S06](#s06-depth-and-posture) acceleration and depth of 12 tags; [S19A](#s19a-retagged-deployment) codas and IPIs. No new data. |
 | 2026-12-21 | @pafs · [PR 461](https://github.com/DenisSergeevitch/whales2human/pull/461) | [T02 disagreeing clocks](theories/current/divergent-clock.md) | Reuse the #359 inputs exactly: [S01](#s01-dominica-dialogues) dialogue CSV on seven development dates, [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch worksheets, all checked against `experiments/inputs.sha256`. Starts, ends and local roles from `recipient_clock.py` give B's previous interval at each matched case. No source rows distributed. |
+| 2026-12-22 | @crimeacs · [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111) | [T-1111](theories/failed/coda-context.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) `Tag`, `REC`, `TsTo`, `Duration`, `nClicks`, `guy_coda_type`, `Whale` and `Focal` on one tag per date to forecast the next coda from own and partner history. Read the bioRxiv main text of [WhaleLM S945W](#s945w-whalelm) for its claims. No rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6050,6 +6051,9 @@ and [bioRxiv preprint](https://doi.org/10.1101/2024.10.31.621071)
 [T-945](theories/failed/wearer-transfer.md) compares the reported
 sample size with S81A to investigate overlap. No WhaleLM sensor
 data, code or model weights obtained. Separate data terms unknown.
+[T-1111](theories/failed/coda-context.md) examines the claims in the
+bioRxiv main text (version 1, 1 November 2024, CC BY-NC-ND 4.0). Its
+supplement was not read.
 
 ## T-958 use of S300Z
 
