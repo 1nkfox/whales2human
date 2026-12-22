@@ -124,3 +124,14 @@ and shared prey checks. No animal-level forecast will be scored without them.
 Run python -I experiments/known-stop/audit.py D with D holding the two
 ledger files and S06/ files above. Independently recount the split and
 expectations with a separate implementation. Report disagreements and stop.
+
+### Implementation notes, 2026-12-23 before scoring
+
+For the strict comparison remove flagged runs from both pools, then
+reapply the same rules (including ≥2 retained B runs). Keep the original
+numbers as locators. A donor can come from either clock span of the
+same tag, as only its duration and endpoint depth transfer. Use
+inclusive floor indices for pressure intervals. Evaluate B's status
+even if A lacks pressure and vice versa. For a clock stress move only
+the A reference instant relative to B, recomputing bin membership.
+Check the schedule score against a second calculation as well.
