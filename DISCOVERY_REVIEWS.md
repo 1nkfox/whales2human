@@ -58,6 +58,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427). No discovery changed and the progress bar is unchanged. [Weber's law](theories/current/weber.md) could not be tested on the catalogues, because marking errors are nearly as large as the scatter of the gaps.*
 
+*Reviewed 2026-12-22 in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533). No discovery changed and the progress bar is unchanged. A test chosen on people, which finds two people talking in 97% of samples, [found no link](theories/failed/content-test.md) between the coda just heard and the next one in 11 encounters on 14 reused Dominica dates (p = .22) or in one encounter on two dates of 2018 (p = .11). It cannot see copying or rare answers.*
+
 *Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls with a slow ending. A separate result covers Dominica calls without a slow ending: there it stays alike for some seconds within one caller. Both are exploratory.*
 
 *Reviewed 2026-12-22 in [#1409](https://github.com/DenisSergeevitch/whales2human/pull/1409). No discovery changed and the progress bar is unchanged. [Fewer clicks at the weekend](theories/failed/weekend.md) off Dominica did not repeat on other Caribbean dates, and the Pacific control showed the same size.*
