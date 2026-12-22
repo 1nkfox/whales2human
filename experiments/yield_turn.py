@@ -319,11 +319,35 @@ def evaluate(label, events, shift=0, detail=False):
         )
 
 
+def coverage(d):
+    clips = src.check(
+        d / "S07",
+        ["lead-runs/clips.sha256", "lead-runs/more.sha256"],
+        lambda p: p.startswith("S07/"),
+    )
+    remote = src.check(
+        d / "Remote", ["paired-opening.sha256"], lambda p: p.startswith("Remote/")
+    )
+    groups, paths = src.sheets(remote, False)
+    print(
+        "unlabelled S07",
+        len(clips),
+        "longest",
+        max(src.sf.info(p).duration for p in clips),
+        "S62R",
+        len(paths),
+        sum(map(len, groups.values())),
+    )
+
+
 def main():
+    if not __debug__:
+        raise RuntimeError("Run without -O")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("--other", action="store_true")
     parser.add_argument("--audit", type=Path)
+    parser.add_argument("--coverage", action="store_true")
     args = parser.parse_args()
     for name, args0 in sources(args.data, args.other).items():
         if name != "S19A" and not args.other:
@@ -364,6 +388,8 @@ def main():
         ]:
             print("variant", key)
             evaluate(key, opportunities(sections, **options))
+    if args.coverage:
+        coverage(args.data)
 
 
 if __name__ == "__main__":
