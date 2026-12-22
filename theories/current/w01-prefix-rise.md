@@ -1,9 +1,14 @@
 # W01 · Does a rising prefix improve the ninth-click forecast?
 
 **The timing-order feature increased average prediction error across dates.**
-The planned verdict is inconclusive. The upper limit of the date interval,
-+0.020155 bits per row, narrowly exceeds the +0.020000 gain the test aimed
-to rule out.
+The planned verdict is inconclusive. With 9,999 bootstrap draws and seed
+20261222, the upper limit was +0.020155 bits per row, just above the +0.020000
+cutoff for ruling out the target gain. The decision at that cutoff is
+sensitive to bootstrap Monte Carlo variation. With the same predictions
+and draw count, 135 of 200 post hoc seeds (0–199) put the upper limit below
+the cutoff, with limits from +0.018065 to +0.021270. At 200,000 draws per
+seed, all five post hoc seeds (200–204) placed it below the cutoff
+(+0.019606 to +0.019938).
 
 [T03](endings.md) · [W01](../../discoveries/closing.md) ·
 [#1500](https://github.com/DenisSergeevitch/whales2human/pull/1500) ·
@@ -27,10 +32,13 @@ pinned [S02 v2](../../SOURCES.md#s02-pacific-codas) catalogue from Hersh et
 al. and the Pacific field teams. Of 24,237 rows, 37 have incomplete or
 conflicting dates, 22,133 lack nine clicks and 1,713 fail the opening.
 The 354 eligible rows include 258 near ends across 56 dates and 14 years.
-Each probability comes from a model fit on other years. Both models use
-only the prefix. Every prefix kept the same features when its later gaps
-were removed or changed. The source lacks an independently identified
-caller or recipient and verified audio coverage after the annotated end.
+Eighteen dates contribute one row each. Each probability comes from a model
+fit on other years. Both fits add half the sum of squared coefficients
+on standardized predictors to the summed natural-log loss and leave the
+intercept unpenalized. Both models use only the prefix. Every prefix kept
+the same features when its later gaps were removed or changed. The source
+lacks an independently identified caller or recipient and verified audio
+coverage after the annotated end.
 
 ## Prediction errors
 
