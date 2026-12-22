@@ -24586,7 +24586,15 @@ prints the local time scale for the screened cases, O 304 against local
 expectations 271.205, 235.835, 170.194 and 163.618 for w = 0.5, 1, 2 and
 4 s (dates with O > E 11, 11, 13 and 13 of 14), and for the 1-click
 screen, O 251 against 225.303, 197.426, 146.120 and 143.370 (12, 11, 12
-and 13 of 14). The self-tests include two exact checks of this window.
-The checker prints the same counts (its last block gives the same local
-expectations to six decimals) and its case table is byte-identical. No
+and 13 of 14). A fifth post hoc block (added after review of #457, after T-124) splits
+inside onsets into the first 0.5 s of a wearer coda and later: all cases
+217/87.952 = 2.467 and 96/91.258 = 1.052 (share of excess near the start
+0.965), screened 210/86.431 and 94/90.066 (0.969), 1-click screen
+171/79.055 and 80/81.828 (1.020), without 2015-03-02 132/46.132 and
+63/47.705 (0.849); dates with O > E 13/14 near the start and 6/14 later.
+The self-tests include two exact checks of the local window and one
+invariant check of the near-start split.
+The checker prints the same counts (its last two blocks give the same local
+expectations and near-start split to six decimals) and its case table is
+byte-identical. No
 manual steps.

@@ -204,6 +204,10 @@ def analyse(rows, bytag, flagged, dists, echo, G=Fr(30), bout=False, tol=Fr(1, 1
                              if (r["focal"] == "1.0" and (not r["complete"] or r["line"] in flagged))
                              or r["focal"] == ""], a, z))
             R = subtract(W, Bl)
+            # post hoc (review of #457, after T-124): first 0.5 s of each retained wearer coda
+            Rn = subtract(union(clip([(r["start"], min(r["start"] + Fr(1, 2), r["clicks"][-1])) for r in cl
+                                      if r["focal"] == "1.0" and r["complete"] and r["line"] not in flagged],
+                                     a, z)), Bl)
             for r in cl:
                 if r["focal"] == "1.0":
                     continue
@@ -230,10 +234,12 @@ def analyse(rows, bytag, flagged, dists, echo, G=Fr(30), bout=False, tol=Fr(1, 1
                 q = (meas(Rl) - rin) / (L - 2 * m); bq = (meas(Bll) - bin_) / (L - 2 * m)
                 assert bq != 1, r["line"]
                 e = q / (1 - bq)
+                Rnl = [(s - a, e_ - a) for s, e_ in Rn]
+                qn = (meas(Rnl) - sum((meas_in(Rnl, lo, hi) for lo, hi in arcs if hi > lo), Fr(0))) / (L - 2 * m)
                 sh = is_shared(dists[r["line"]], tol, k)
                 cases.append(dict(line=r["line"], tag=t, date=r["date"], cluster=ci, onset=r["start"],
                                   inside=inside(W, r["start"]), e=e, shared=sh, echo=r["line"] in echo,
-                                  lo=a, hi=z, R=R, Bl=Bl))
+                                  lo=a, hi=z, R=R, Bl=Bl, near=inside(Rn, r["start"]), en=qn / (1 - bq)))
     return excl, cases
 
 
@@ -359,6 +365,14 @@ def main():
                 byd[c["date"]][0] += int(c["inside"]); byd[c["date"]][1] += q
             up = sum(1 for v in byd.values() if v[0] > v[1])
             print(f"  {label} w={float(wd):g}: {O3} {float(E3):.6f} {up}/{len(byd)}")
+    # Post hoc split added in review of #457 after T-124 (not in the plan).
+    print("== Post hoc near-start split (first 0.5 s of a wearer coda vs later): set O_near E_near O_later E_later")
+    for label, cs4 in (("all", cases), ("screened", [c for c in cases if not c["shared"] and not c["echo"]]),
+                       ("k=1 screened", [c for c in c1 if not c["shared"] and not c["echo"]]),
+                       (f"drop {dom}", [c for c in cases if c["date"] != dom])):
+        on = sum(int(c["near"]) for c in cs4); en = sum((c["en"] for c in cs4), Fr(0))
+        oa = sum(int(c["inside"]) for c in cs4); ea = sum((c["e"] for c in cs4), Fr(0))
+        print(f"  {label}: {on} {float(en):.6f} {oa - on} {float(ea - en):.6f}")
     if cases_file:
         with open(cases_file, "w") as f:
             f.write("line\ttag\tdate\tcluster\tonset\tinside\te\tshared\techo\n")

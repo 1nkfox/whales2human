@@ -28,6 +28,7 @@ BLOCK_PAD = Fraction(5)          # unknown-end rows block to last known click + 
 MIN_SPAN = Fraction(10)          # shortest usable cluster
 PRIMARY = dict(G=Fraction(30), m=Fraction(2), share_tol=Fraction(1, 1000),
                share_k=2, bout=False)
+NEAR_START = Fraction(1, 2)      # post hoc split only (review of #457, after T-124)
 REASONS = ("focal unknown", "duplicate flag", "short cluster",
            "no wearer coda in cluster", "onset in blocked time", "retained")
 
@@ -274,9 +275,12 @@ def build(rows, G, m, share_tol, share_k, bout, flagged=None):
                         W.append(ext)
                 elif r["focal"] is None:
                     Bk.append(ext)
+            # post hoc (review of #457): first NEAR_START s of each retained wearer coda
+            Wn = union(clip([(s, min(s + NEAR_START, e)) for s, e in W], a, b))
             Bk = union(clip(Bk, a, b))
             W = union(clip(W, a, b))
             R = subtract(W, Bk)
+            Rn = subtract(Wn, Bk)
             for r in cl:
                 if r["focal"] == 1:
                     continue
@@ -300,12 +304,14 @@ def build(rows, G, m, share_tol, share_k, bout, flagged=None):
                 den = L - 2 * m
                 q = kept_measure(loc(R), u, L, m) / den
                 bb = kept_measure(loc(Bk), u, L, m) / den
+                qn = kept_measure(loc(Rn), u, L, m) / den
                 assert bb < 1, (tag, r["line"])
                 why["retained"] += 1
                 cases.append(dict(line=r["line"], tag=tag, date=r["tdate"], cluster=ci,
                                   onset=r["start"], inside=int(inside(r["start"], W)),
                                   e=q / (1 - bb), shared=int(r["line"] in shared),
-                                  echo=int(r["line"] in echoes), span=(a, b), R=R, Bk=Bk))
+                                  echo=int(r["line"] in echoes), span=(a, b), R=R, Bk=Bk,
+                                  near=int(inside(r["start"], Wn)), e_near=qn / (1 - bb)))
     nflag_other = sum(1 for r in rows if r["focal"] == 0 and r["line"] in flagged)
     return cases, why, wear, dict(flagged=len(flagged), flagged_other=nflag_other,
                                   shared=len(shared), echoes=len(echoes))
@@ -610,6 +616,8 @@ def selftest():
           local_expect(c, Fraction(2)) == Fraction(1, 5))
     r = analyse(planted("real"), p, draws=0)
     check("zero bootstrap draws -> inconclusive", r["v"] == "inconclusive")
+    check("near-start split is a part of each case (0 <= e_near <= e, near <= inside)",
+          all(0 <= c["e_near"] <= c["e"] and c["near"] <= c["inside"] for c in r["cases"]))
     print("Self-tests:", "all passed" if ok else "FAILED")
     return ok
 
@@ -743,6 +751,34 @@ def posthoc(rows, flagged):
         for w, (o, e, up, nd, nz) in local_scale(sub).items():
             print(f"    {label:14s} w {float(w):3g} s: O/E {o}/{float(e):.3f} = {float(o / e):.3f}, "
                   f"dates with O > E {up}/{nd}, cases without free time {nz}")
+    print("  Near-start split (review of #457, after T-124; post hoc): inside onsets in the first "
+          f"{float(NEAR_START):g} s of a retained wearer coda vs later, 30 s rotation null")
+    near_split(cs, "all")
+    near_split(scr, "screened")
+    near_split([c for c in one if screened(c)], "1-click")
+    dom = res["dom"]
+    near_split([c for c in cs if c["date"] != dom], f"no {dom}")
+    per = defaultdict(list)
+    for c in cs:
+        per[c["date"]].append(c)
+    up_n = sum(sum(c["near"] for c in v) > sum((c["e_near"] for c in v), Fraction(0)) for v in per.values())
+    up_l = sum(sum(c["inside"] - c["near"] for c in v) > sum((c["e"] - c["e_near"] for c in v), Fraction(0))
+               for v in per.values())
+    print(f"    dates with O > E (all cases): first {float(NEAR_START):g} s {up_n}/{len(per)}, later {up_l}/{len(per)}")
+
+
+def near_split(cs, label):
+    """Post hoc (review of #457, after T-124): O and E split into onsets in the first
+    NEAR_START s of a retained wearer coda and later onsets, same rotation null."""
+    on = sum(c["near"] for c in cs)
+    en = sum((c["e_near"] for c in cs), Fraction(0))
+    o = sum(c["inside"] for c in cs)
+    e = sum((c["e"] for c in cs), Fraction(0))
+    ol, el = o - on, e - en
+    print(f"    {label:13s} first {float(NEAR_START):g} s: O/E {on}/{float(en):.3f} = {float(on / en):.3f}; "
+          f"later: {ol}/{float(el):.3f} = {float(ol / el):.3f}; "
+          f"share of excess near the start {float((on - en) / (o - e)):.3f}")
+    return on, en, ol, el
 
 
 def main():

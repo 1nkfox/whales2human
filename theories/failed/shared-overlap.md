@@ -24,10 +24,20 @@ separate from the wearer's clicks: 53 of the 304 screened onsets inside wearer c
 click within 1 ms of a wearer click (earlier version: "whose clicks are independent of the wearer's").
 So the double-annotation explanation fails, and the
 excess is **consistent with** genuine overlap by other whales. This result refutes only the
-shared-click explanation. Much of the excess is already present when onsets are moved by just 2 s
-(post hoc, below), so other voices clustering around an ongoing exchange and deliberately joining a
-coda in progress both remain compatible with these counts. It does not show why they overlap, or
-that the wearer heard them.
+shared-click explanation. It does not show why they overlap, or that the wearer heard them.
+
+Where inside the wearer's coda the excess sits matters (post hoc, added after review of #457). About
+**96% of the excess comes from onsets within 0.5 s of the wearer's start**: 217 against 87.95 expected
+there, but only 96 against 91.26 (1.05×) later in the coda. This agrees with [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124) ([near-coda addendum](../current/reply-gap.md#addendum--near-coincident-codas-no-copied-sequences-the-overlap-excess-is-fragile)), which
+found on these same recordings that the overlap excess depends on other codas starting within 0.5 s
+of a wearer coda. So these counts give little support to other whales *joining a coda in progress*;
+the excess is mostly near-simultaneous starts. Those may be real voices starting together, or
+artefacts that sit near the wearer's start which our click screen does not catch (T-124 found no
+copied gap sequences there and only a small same-voice excess). Without the dominant date the later
+part is 63 against 47.70 (1.32×), so a smaller mid-coda excess on the other dates is not excluded.
+(Earlier version of this paragraph: "Much of the excess is already present when onsets are moved by
+just 2 s (post hoc, below), so other voices clustering around an ongoing exchange and deliberately
+joining a coda in progress both remain compatible with these counts.")
 
 ## Question and prediction
 
@@ -149,15 +159,33 @@ share clicks with a wearer row and none is an echo-like copy.
   2015-04-10 (19 vs 19.50). So most of the excess over the 30 s rotation is already present at a 2 s
   scale, and within about 1 s of the onset other-voice starts are only 12–29% more likely to fall inside
   a wearer coda. A nearby shift can stay inside the same wearer coda, so this is a description of the
-  time scale, not a better null and not a refutation. It is compatible both with other voices clustering
-  around an ongoing exchange and with whales deliberately joining a coda in progress.
+  time scale, not a better null and not a refutation. It is compatible with other voices clustering
+  around an ongoing exchange; the near-start split below shows that little of the excess lies in the
+  later part of a wearer coda.
+- **Near-start split** (post hoc, added after review of #457, which pointed to T-124). Each retained
+  wearer coda is split into its first 0.5 s and the rest, and O and E (same 30 s rotation null,
+  blocked time removed) are counted in each part. The 0.5 s boundary is T-124's near-coda window, but
+  T-124 counts starts within 0.5 s in either order, while here the onset must be inside the coda.
+
+  | Cases | First 0.5 s: O / E | Later: O / E | Share of excess in first 0.5 s |
+  | --- | ---: | ---: | ---: |
+  | All (1,706) | 217 / 87.952 = **2.467** | 96 / 91.258 = **1.052** | 0.965 |
+  | Screened (1,682) | 210 / 86.431 = 2.430 | 94 / 90.066 = 1.044 | 0.969 |
+  | 1-click screen | 171 / 79.055 = 2.163 | 80 / 81.828 = 0.978 | 1.020 |
+  | Without 2015-03-02 (863) | 132 / 46.132 = 2.861 | 63 / 47.705 = 1.321 | 0.849 |
+
+  O exceeds E in the first 0.5 s on 13 of 14 dates, and later in the coda on 6 of 14. The checker
+  computes the same split independently. No interval is given; this split was chosen after T-124's
+  result and after the reviewer reported these counts, so it is descriptive only.
 
 ## What this does and does not show
 
 - It retires one explanation: on S19A, other-voice onsets inside the wearer's codas are not mostly
   double-annotated wearer clicks or echo-like copies. The excess appears on 13 of 14 dates, survives
   dropping the dominant tag and does not depend on the cluster rule.
-- It is **consistent with** other whales starting codas while the wearer calls. It does not separate
+- It is **consistent with** other whales starting codas while the wearer calls, but almost all of the
+  excess is within 0.5 s of the wearer's start (post hoc split above, in line with T-124). It does not
+  support a claim that whales join a coda already in progress. It does not separate
   that from other artefacts. For example, an annotator may find quieter overlapping codas more easily
   when they sit inside a loud wearer coda. Alternatively, the 30 s clusters may still group bursts of
   joint activity at a finer scale than the rotation preserves. The sharper cluster rules (15 s, `Bout`)
@@ -168,19 +196,30 @@ share clicks with a wearer row and none is an echo-like copy.
   1.1–5.6%, depending on which rows are shifted). Click-level cues built from overlapping
   rows, as in [#451](https://github.com/DenisSergeevitch/whales2human/pull/451) and
   [#435](https://github.com/DenisSergeevitch/whales2human/pull/435), should screen them.
-- These are the same DSWP recordings that [#104](https://github.com/DenisSergeevitch/whales2human/pull/104)
-  and many earlier tests used. This is a check of an explanation on reused data, not a replication on
+- These are the same DSWP recordings that [#104](https://github.com/DenisSergeevitch/whales2human/pull/104),
+  T-124 and many earlier tests used. This is a check of an explanation on reused data, not a replication on
   new encounters. 843 of 1,706 cases come from one tag (sw061b).
+
+## Note on the frozen plan (2026-12-22)
+
+The [frozen plan](../../experiments/shared-overlap-plan.md) says that #124 studies "the reply gap
+*after* a coda ends, not onsets during it". That is incomplete. [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124) ([near-coda addendum](../current/reply-gap.md#addendum--near-coincident-codas-no-copied-sequences-the-overlap-excess-is-fragile)), on main
+before this review, also tested near-coincident codas (copies and voice) on these S19A recordings and
+found that the overlap excess falls to 0.8–0.94 without codas starting within 0.5 s of a wearer coda.
+We missed it when writing the plan. The plan file is left unchanged; this note records the
+correction. It does not change the frozen test or its verdict, which concern shared clicks.
 
 ## Strongest limitation and next test
 
 The strongest limitation is that the screen only catches artefacts visible in the click times. To
 separate real overlap from detection bias, we need audio. The next test would take overlapping
-other-voice rows on two dates, verify from the waveform (pulse structure or arrival direction) that
+other-voice rows on two dates, starting with those within 0.5 s of a wearer start, verify from the waveform (pulse structure or arrival direction) that
 each comes from a different source than the wearer, and then recount O/E on the verified rows.
 
 ## Sources
 
 [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag, Gero, Paradise and Diamant 2026; DSWP recordings) and the
 `Date` column of [S01](../../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (Sharma et al. 2024).
+The near-start comparison cites T-124 ([#124](https://github.com/DenisSergeevitch/whales2human/pull/124),
+@siriusfreak), a result in this repository on the same S19A recordings; no code or numbers were copied.
 No rows are redistributed.
