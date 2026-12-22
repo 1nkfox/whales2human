@@ -35074,6 +35074,40 @@ cmp "$R/old-bins" "$R/new-bins"
 
 Dominica replay (2026-12-22): the [W01](../discoveries/closing.md) development counts above reproduced exactly from the public table with the tracked script on a machine outside this repository - [note and verbatim output](w01-replay-20261222.md).
 
+## One hidden search click
+
+[T02 · #1725](../theories/current/paired-beat.md) · [Plan and clock check](paired-beat/plan.md)
+· [Scorer](paired-beat/score.py) · [Independent count](paired-beat/check.py)
+
+Use Python 3.12.14 and NumPy 2.3.5. Set `D` to a private directory
+outside this checkout. From [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+save `clall.txt` from the pinned supplement's Related Files with its
+original line endings. Both programs verify the uncompressed SHA-256
+before scoring. A gzip copy named `clall.txt.gz` works in place of
+`clall.txt`. For the manual wearer check save the linked
+[S164F](../SOURCES.md#s164f-double-deployments) report as `ffi.pdf`,
+compare the hash with the ledger and read Table 3.1 and Figures 3.5
+and 3.8. No audio, downloaded code or manual event labels are needed.
+
+```sh
+shasum -a 256 "$D/ffi.pdf"
+python3 -I experiments/paired-beat/score.py "$D/clall.txt" > "$D/paired-beat.txt"
+python3 -I experiments/paired-beat/check.py "$D/clall.txt" "$D/paired-beat.txt"
+python3 -I experiments/paired-beat/score.py "$D/clall.txt" --field
+```
+
+Read `flow` by target tag, `links` by deployment (step 2 hides a mark,
+step 1 uses real gaps), `scores` for hits within 5 ms and `thin` for
+nonoverlapping windows per direction. Expect `PASS` for masked marks,
+22,843 vs 12,905 midpoint hits on 248, a five-date gain of .33593740,
+and 26/407 linked natural doubles. The separate standard-library scan
+must report `All 14 link and 7 score rows agree.` Its first draft
+reversed the signs of the two decoy searches on the query clock
+(061 gave 6 and 8 instead of 8 and 6). Subtracting the partner shift
+from the query center fixed the recount. No primary count changed.
+The field-clock sensitivity leaves 24,508 links on 248 and 1,822 on
+241, with no changed hits on retained links.
+
 ## An overdue search click
 
 [T02 / #832](../theories/failed/missed-search-beat.md) ·
