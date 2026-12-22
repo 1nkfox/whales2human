@@ -28538,6 +28538,29 @@ Expect three empty diffs for 1,737 warnings over three clock settings, 12 compar
 
 Differences are 182 minus 186 in percentage points. Read the complete survivor contrast, two conservative bounds, two refined bounds, full B record sensitivity, two arbitrary-label bounds and two bounds including the wait. For `all0` expect +6.589674 among survivors, +5.100304 to +5.525836 with partial follow-up and −4.978723 to −4.553191 including the wait. In `fixed`, the label indicates the common window start in seconds after the grid time.
 
+### Coda 1196 arrival bounds
+
+Use the same TRAIN, D and Python as above. Both scripts use S299R only. The [follow-up](../theories/current/coda-1196.md#two-exits-change-the-ordering) keeps the old warnings but varies the clock from the annotated end.
+
+```sh
+python3 -IB experiments/coda_1196_bounds.py "$TRAIN" > "$D/bounds.log"
+python3 -IB experiments/coda_1196_bounds_check.py "$TRAIN" > "$D/bounds-check.log"
+grep -E '^(free|order|common) ' "$D/bounds.log" | diff -u - "$D/bounds-check.log"
+grep -E '^(remaining|order 0 first|free 0 first|common 0 first)' "$D/bounds.log"
+```
+
+Expect an empty diff for 48 lines. The main reader uses elapsed time and evaluates the first millisecond of each constant interval. The checker uses printed GMT plus the fractional elapsed time, evaluating boundaries and intervening midpoints. Both use integer ms for the source stamps. The separate inventory uses printed GMT through GMT plus duration with one second of padding at each end. It gives 11 remaining tags, 6,461 rows and zero overlaps among 55 comparisons.
+
+After the b shift in ms and first/all selection, `free` gives pair, delay cap in ms, train or warning count, then lower and upper counts before and after the boundary. `order` gives delay in ms, sign (0 if unresolved), then lower and upper later counts for 182 and 186. Expect changes at 10,900 and 11,500 ms for first warnings on original clocks. `common` gives minimum and maximum difference numerators, common denominator and example delays in ms. Expect −3392 and 2688 over 46725, at 0 and 32300 ms.
+
+For the separate release inventory use [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from Marques et al. and the SWSS teams (f35af43, separate terms unclear) and the root of [S744C](../SOURCES.md#s744c-buzz-counts) v1.0.0 from Zaffina et al., DSWP and Project CETI (CC BY 4.0 for derived data). Verify the pinned SHA-256 of the click table and manifest and the manifest digests of both event tables. Only headers and aggregate counts are printed.
+
+```sh
+python3 -IB experiments/coda_1196_sources.py "$CLALL" "$FORAGING"
+```
+
+Expect 59,587 and 128,584 Gulf rows, 258 NPZ and 10 CSV entries and 3,686 and 336 buzz rows. Inspect the named fields for cross-tag arrivals. For other candidates the report links the source descriptions for manual eligibility checks. No individual records are redistributed.
+
 ## Last ascent
 
 [T-531](../theories/current/last-ascent.md) checks a possible coverage

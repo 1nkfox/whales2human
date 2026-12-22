@@ -1701,7 +1701,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1143](https://github.com/DenisSergeevitch/whales2human/pull/1143). No discovery changed. The [post hoc comparison in T-1143](theories/current/coda-1143.md#post-hoc-check-against-the-worksheet-interval) points to the ordinary next pulse of the same click. The worksheet cannot establish pulse identity ([T-615](theories/failed/raw-ipi.md)). No other caller or biological response is established.
 
-2026-12-22 · @weals-theater · [#1196](https://github.com/DenisSergeevitch/whales2human/pull/1196). No discovery changed. [T-1196](theories/current/coda-1196.md) The ordering of two reused pairs depends on the interval counted. Sound arrival was never established. T-1120 remains inconclusive.
+2026-12-22 · @weals-theater · [#1196](https://github.com/DenisSergeevitch/whales2human/pull/1196). No discovery changed. [T-1196](theories/current/coda-1196.md) The ordering of two reused pairs depends on the interval counted. [Varying delay](theories/current/coda-1196.md#two-exits-change-the-ordering) changes the ordering even at equal window length. No independent arrival was established. T-1120 remains inconclusive.
 
 *Reviewed 2026-12-21 in [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001). No discovery changed. [T-1001](theories/failed/gulf-wear-limits.md) rules out a combination of timing and coverage assumptions for one June record. It cannot establish which clock to use for a listener forecast.*
 
