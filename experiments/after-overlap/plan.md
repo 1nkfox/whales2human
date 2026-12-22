@@ -186,3 +186,36 @@ Labels can be wrong, most of all when codas overlap. A missing mark is not
 silence. The order of starts is measured at the wearer's tag, not where the
 companion is. If the clocks explain the contrast, whales may still take turns in
 ways that this contrast does not measure. No cause, intent or meaning follows.
+
+## Note 1, 23 December, before any real outcome was scored
+
+The first synthetic run (200 data sets a world) behaved: with independent clocks
+β had median −0.03, its interval held 0 in 194 of 200 and verdict 2 came out
+twice, 3 never. With the joiner held back (× 0.35) verdict 2 came out 137 times,
+at half size 68. Two things about the *invented data* needed repair. The scoring
+rules are unchanged.
+
+1. All invented recordings of a tag began at time 0, so the 5 s spacing of the
+   `T36` sample ran across recordings and left about 24 joined cases, where the
+   real one has 144. They now lie 10,000 s apart.
+2. Whales are known to start codas together more often than their own rhythm gives
+   (hazard ratio 1.81 in the first second, T-1099). That is no turn rule, and it
+   must not look like one. Two worlds are added in which a whale 1.5 s or more past
+   its own last start moves its next start to within a second of another's with
+   chance 0.15: one without and one with the joiner held back (× 0.35). The error
+   limit of 7.5% applies to the first of them too.
+
+Details the text above left open, as coded. A gap of 30 s or more is censored at
+30 s. The rotation test compares the number of joined cases with a companion next,
+which orders rotations like the odds ratio. In S04 a row whose coda size differs
+from its listed clicks is invalid, and all non-wearers count as one voice. The
+clocks for a jackknife date leave out that date and the date being forecast.
+In test 2, joiners that are disputed or copies are passed over, and pairs without
+any other joiner are not cases.
+
+**Rerun with the note applied, still before scoring** ([output](synthetic.txt)).
+Verdict 2 or 3 with independent clocks: 2 of 200. With joint starts added: 1 of
+200. With the joiner held back (× 0.35): 137 and 150 of 200, at half size 68. So a
+turn rule of that size is found in about 70% of tries, and an "undecided" is a
+likely answer for a weaker one. `T36`'s rotation test gave p ≤ .05 for 58 of 200
+data sets of **independent** clocks, where 10 are expected.
