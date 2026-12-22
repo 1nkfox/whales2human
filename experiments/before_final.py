@@ -291,7 +291,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--audit", type=argparse.FileType("x"))
-    parser.add_argument("--clips", action="store_true")
     args = parser.parse_args()
     files = {}
     for line in (HERE / "dive-depth.sha256").read_text().splitlines():
@@ -321,8 +320,6 @@ def main():
         if args.audit:
             for r in rows:
                 print(json.dumps(dict(**vars(r), run=label)), file=args.audit)
-    if args.clips:
-        source.clip_screen(args.root)
 
 
 if __name__ == "__main__":
