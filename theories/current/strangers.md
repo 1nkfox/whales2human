@@ -2,7 +2,7 @@
 
 **Two whales tagged on different dates were not diving together. We set them side by side as if they were companions, and every test they passed was a false alarm.**
 **When their first hunts begin together, two usual ways to work out chance fail for hunting in the same minutes:** scattering one whale's hunts calls strangers partners in 52% of made-up studies, sliding its record round in 30%. It should be 5%.
-**Shuffling the whale's own hunts and pauses, with its first start kept, was fair or nearly fair for all five scores** (2 to 8%, and 11% in one of 35 cells of the later checks).
+**Shuffling the whale's own hunts and pauses, with its first start kept, was fair or nearly fair for all five scores** (2 to 9%, once 11% in the checks).
 
 **The reason is the cycle and nothing social.** Whales hunt for about the same time and rest for about the same time. Two that begin together stay in step for a while. Made-up whales without any memory do it as well (slide 34%). The error returns weakly when the first hunts lie one whole cycle apart, 40 to 65 minutes (12%).
 
