@@ -87,3 +87,14 @@ as regional-like when min(g1,g2)>max(g3,g4) and g1+g2>=1.4(g3+g4)
 (#204 shape). Count repeat of the previous B click count as a proxy for
 type persistence. Apply both proxy outcomes also to S19A. No claim of
 replication for a different endpoint. Report sparse coverage.
+
+## Last falsification before stopping
+
+Shape changed sign on both May days. Count repetition fell in all
+three panels (−12.5, −15.3, −19.1 points). Different previous counts
+could cause this. Independently rebuild the proxy cases. Match the
+exact previous count as well and then the exact cue count, with
+the two pattern flags. Check first scored occurrence per observation
+for repeated windows by pairing closest-in-time long and short events
+without sharing any of their three rows. Report insufficient support
+instead of searching for new cutoffs. No new primary hypothesis.
