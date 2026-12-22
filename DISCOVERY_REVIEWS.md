@@ -62,6 +62,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#167](https://github.com/DenisSergeevitch/whales2human/pull/167). No discovery changed. The [moved-boundary sensitivity replay](experiments/moved-boundary-results.md#review-comparison) reproduces the score-rule survival in both implementations, but literal trigger-gap cuts abstain in 74/74 and 84/84 forecasts, so the plan-compliant verdict is `no verdict`. S05 `SegmentWhale` is treated as an overlap index, not caller continuity; the next step is blind annotation on new encounters with continuous post-ending coverage.*
 
+*Reviewed 2026-12-20 in [#169](https://github.com/DenisSergeevitch/whales2human/pull/169). No discovery changed. The [listener audit](theories/failed/listener-clock.md) found an extra forecast built on a 0.3 µs interval. Counting close marks once left the result of [#1](https://github.com/DenisSergeevitch/whales2human/pull/1) unchanged.*
+
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
 
 *Reviewed 2026-12-20 in [#132](https://github.com/DenisSergeevitch/whales2human/pull/132). No discovery changed. A [300 ms delay](theories/failed/pitch-delay.md) lost on the seven-date test. A continuing slow pitch cycle can mimic it.*
@@ -251,5 +253,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#147](https://github.com/DenisSergeevitch/whales2human/pull/147). No discovery changed. The inventory is a proposal for qualifying future records. No new sample was scored. [Evidence](theories/current/paired-data.md).*
 
 *Reviewed 2026-12-20 in [#165](https://github.com/DenisSergeevitch/whales2human/pull/165). No discovery changed. The [companion-addressee intake audit](theories/current/companion-addressee.md) stops at coverage on historical Dominica recordings and keeps real form-vs-companion distances blind.*
+
+*Reviewed 2026-12-20 in [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180). No discovery changed. The [Gulf stopping forecast](theories/failed/gulf-click-clock.md) lost on the only pair passing the clock check.*
+
+*Reviewed 2026-12-20 in [#183](https://github.com/DenisSergeevitch/whales2human/pull/183). Withholding birth rows that share click times leaves 74/79 ending forecasts correct there, against 79/84 originally. The [interruption test](theories/failed/overlap-audit.md) still fails.*
 
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 confirmation and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) confirms the sw133a +7,446.3355 s S01 clock shift (45/52 codas past final dive) and two 12.5 Hz S06 tags already recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79), [#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and the [May 12 clock check](theories/failed/recipient-pace.md#may-12-clock-check) ([#6](https://github.com/DenisSergeevitch/whales2human/pull/6)), documents a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), close-formation NTP geometry limits (0/26 eligible for the causal test; 13/26 meter-scale d < |dDepth| offsets), and single-partner sensitivity controls on Dominica choruses (66 pure single-partner runs and 84 per-partner runs).*
