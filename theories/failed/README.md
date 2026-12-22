@@ -332,5 +332,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-753 · Late waveform replicas](late-replica.md) | A later window resembled the marked pulse, yet a different pulse from that row scored almost as well and a second recorder did not reproduce its delay reliably. | Measure known secondary paths on independent synchronized recordings. |
 | [T-754 · Triplets at both ends](triplet.md) | Pacific peaks at triplet boundaries reached 17.60% vs 17.09% one place outward. Copying either separator duration or internal shape increased error. | Mark candidate groups blind to the edges on separate recordings. |
 | [T-755 · Time for two more clicks](time-budget.md) | The shorter first gap picked out seven clicks on 55.41% of date-weighted Pacific pairs. Doubling the remaining span beat partial extension, and keeping the last gap beat deadline correction. | Compare independently assigned five- and seven-click calls within bouts. |
+| [T-757 · Levels across tracks](coupled-levels.md) | A quarter step toward an intervening click raised level error from 3.60 to 4.88 dB on 20 May and from .88 to 3.53 dB on 23 May. | Test common gain and convergence on new localized tracks with independently measured source levels. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

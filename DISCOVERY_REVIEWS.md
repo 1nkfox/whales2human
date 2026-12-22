@@ -938,3 +938,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#755](https://github.com/DenisSergeevitch/whales2human/pull/755). No discovery changed. [Time for two more clicks](theories/failed/time-budget.md) failed its own T03 test. Matching conditions on the completed opening. This cannot show advance planning or revise W04.*
 
+*Reviewed 2026-12-21 in [#757](https://github.com/DenisSergeevitch/whales2human/pull/757). No discovery changed. [T-757](theories/failed/coupled-levels.md) finds no reliable shared modulation at the specified margins. No progress change.*
+
