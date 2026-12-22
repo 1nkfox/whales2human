@@ -1,10 +1,10 @@
-# T-PENDING · Does the order of codas have a direction?
+# T-1751 · Does the order of codas have a direction?
 
 **Not shown, and a loose habit would have been seen.** If codas were combined by rules of order, some pairs should come mostly one way round: A then B, seldom B then A. In the Pacific, the direction seen on a clan's other days guessed which of two neighboring codas came first **49.5%** of the time. A coin gives up to 51.3% (p .73).
 
 **Played backwards, a day of Pacific codas looks the same to this test.** Runs and favorite types remain. They have no direction.
 
-2026-12-22 · exploratory, on tables used many times · @makifag with Claude Opus 5.6 · PR pending · [Plan before scoring](../../experiments/order-arrow-plan.md) · [Replay](../../experiments/README.md#order-arrow) · [S02](../../SOURCES.md#s02-pacific-codas), [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-22 · exploratory, on tables used many times · @makifag with Claude Opus 5.6 · [#1751](https://github.com/DenisSergeevitch/whales2human/pull/1751) · [Plan before scoring](../../experiments/order-arrow-plan.md) · [Replay](../../experiments/README.md#order-arrow) · [S02](../../SOURCES.md#s02-pacific-codas), [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## Result
 
