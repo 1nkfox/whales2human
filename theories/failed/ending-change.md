@@ -1,6 +1,6 @@
 # T-1404 · Does the ending of a call change when something happens?
 
-**Not that we can see.** A whale's ending, the length of its last gap beyond what the earlier gaps predict, was not reset or pulled by another whale's call in between. A stretched ending first seemed to come before the caller went down. That link disappeared once we accounted for how the caller was already moving. The endings of other whales did not forecast the listener's movement either.
+**Not that we can see.** A whale's ending, the length of its last gap beyond what the earlier gaps predict, was not reset or pulled by another whale's call in between. A stretched ending first seemed to come before the caller went down. **That link was not established** once we accounted for how the caller was already moving: it became weaker and uncertain, and a part of it may remain. The endings of other whales did not forecast the listener's movement either.
 
 2026-12-22 · exploratory, on spent dates · @boris-timofeenko · [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) · follows [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388) · [First plan](../../experiments/ending-change/plan.md) in [9a75457](https://github.com/boris-timofeenko/whales2human/commit/9a75457bc139ac51966cf3dd09aa28273d8aa49d) and [second plan](../../experiments/ending-change/plan-2.md) in [6219cf9](https://github.com/boris-timofeenko/whales2human/commit/6219cf914c221c0c156abc379ae3ccf065ae86e3), each before its figures · [Output](../../experiments/ending-change/results/)
 
@@ -26,16 +26,25 @@ C3 passed, so we froze four attacks before looking further.
 
 | Attack | Result | |
 | --- | --- | --- |
-| M1. Remove the caller's speed before the call, its change of speed and its depth | r = +.09, p = .14. By ranks in a second program +.05, p = .44 | **Broken** |
+| M1. Remove the caller's speed before the call, its change of speed and its depth | r = +.09 (95% −.08 to +.27 over 12 tags), p = .14. By ranks in a second program +.05, p = .44 | Below the limit of the plan |
 | M2. The link is largest right after the call | The raw link peaks at the call. With M1 removed the largest value sits 180 s before it | Failed |
 | M3. No single tag carries it | Between +.05 and +.12 without one tag. Weighted by calls +.05, p = .31 | Failed |
 | M4. Another whale's ending forecasts the listener's change of speed | r = +.01, p = .91, 14 tags, 1,523 calls. By ranks +.02, p = .87 | No forecast |
 
-The raw measure was speed after minus speed before. A whale that has been rising tends to level off, with or without a call. The ending went with the movement before the call, and the subtraction turned this into an apparent forecast.
+By the plan the verdict is *explained away*. That name says more than the figures do. The interval of M1 still contains the first value of +.24. Post hoc figures, added after review:
+
+| | r over 12 tags (95% interval) | p |
+| --- | --- | ---: |
+| Change of speed, as in C3 | +.24 (+.07 to +.41) | .002 |
+| Only the speed before the call removed | +.18 (−.00 to +.36) | .015 |
+| All M1 controls | +.09 (−.08 to +.27) | .12 |
+| Ending against the speed *before* the call | −.13 (−.36 to +.09) | .058 |
+
+So earlier movement may explain a part of the link. A remaining part is neither shown nor excluded. The raw measure, speed after minus speed before, contains the state before the call and cannot separate the two.
 
 ## What to preserve
 
-- **"After minus before" is not a forecast.** It contains the state before. Regress on that state, or the past will look like the future. A clean peak at the moment of the call did not protect against this.
+- **"After minus before" is not a clean forecast.** It contains the state before. Score the state after, with the state before removed, and give the interval.
 - M4 is one more listener test without an effect. Its shifted calls scatter by about .05, so a correlation of .15 or more would very likely have shown.
 - The short-lived likeness of endings in one caller has no known trigger. It may simply wander.
 
