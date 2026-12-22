@@ -38448,3 +38448,15 @@ by over 100 m in depth, supporting separate tracks. File coverage
 can include time off the animal. Median absolute pressure differences
 at clicks between the two archives range from 0.044 to 0.827 m.
 
+## Sonar wait
+
+[Result](../theories/failed/sonar-wait.md) · [Plan](sonar-wait/plan.md) · [Expected output](sonar-wait/output.txt) · [Planned checks](sonar-wait/checks-output.txt) · [Recount](sonar-wait/recount-output.txt) · [Own coda](sonar-wait/own-call-output.txt) · [Start of sonar](sonar-wait/onset-output.txt).
+Needs the 22 files named in [inputs.sha256](sonar-wait/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv` and `clall.txt` of S429C (417 MB) in `$D`. All but the recount check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. About a minute in all.
+
+```sh
+P="$D/env/bin/python"; E=experiments/sonar-wait
+"$P" $E/sonar_wait.py "$D" --plan
+for f in sonar_wait checks recount own_call onset; do "$P" $E/$f.py "$D"; done
+```
+
+Expect −8 s, p .61, and +3 s, p .44, both `not shown`. `own_call.py` and `onset.py` were written after the score. No step is manual.
