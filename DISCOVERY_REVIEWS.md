@@ -3,6 +3,7 @@
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-22 in [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767). No discovery changed and the progress bar is unchanged. [A late click before a pause](theories/current/late-click.md) of hunting whales held in one new sperm whale as predicted and is undecided in dolphins. The planned forecast is undecided, and no listener is involved.*
+*Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
 
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 
@@ -1385,6 +1386,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#932](https://github.com/DenisSergeevitch/whales2human/pull/932). No discovery changed. [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) strengthens the failure in #156 within a specified family of weights. No listener effect or new finding.*
 
+*Reviewed 2026-12-22 on [#1614](https://github.com/DenisSergeevitch/whales2human/pull/1614). No discovery changed. [Do tagged whales share a course?](theories/current/tagged-course.md) is inconclusive on four dates (+0.185, +0.278 needed), and the answer hangs on one tag with a broken compass. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#933](https://github.com/DenisSergeevitch/whales2human/pull/933). No discovery changed. [Retaining long pauses](theories/failed/retained-pauses.md) failed to transfer an onset advantage. An empty training band made two rapid returns sensitive to the solver.*
 
 *Reviewed 2026-12-21 in [#934](https://github.com/DenisSergeevitch/whales2human/pull/934). No discovery changed. [T-934](theories/current/paired-gates.md) bounds score gains of existing forecasts. Neither the reused recordings nor the artificial label changes establish a new biological pattern.*
@@ -2736,6 +2739,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1451](https://github.com/DenisSergeevitch/whales2human/pull/1451). No discovery changed. [T02 · Seven early and seven late clicks](theories/failed/seven-repetition.md) keeps #485’s ambiguity flag. The waveform prediction failed and the timing examples depend on unverified peak and path assumptions. No independent reply identified.*
 *Reviewed 2026-12-22 in [#1478](https://github.com/DenisSergeevitch/whales2human/pull/1478). No discovery changed. [T02 · An opening and the listener’s swim cycle](theories/failed/listener-cycle.md) retires one interaction with the wrong sign on reused dates. Limited opportunities leave the response question open.*
 *Reviewed 2026-12-22 in [#1569](https://github.com/DenisSergeevitch/whales2human/pull/1569). No discovery changed. [T02 · Early continuation and the next gap](theories/failed/two-bin.md) retires a timing update that failed across dates. Independent clocks, shared activity and selective observation can all yield apparent prediction. No inference of a response.*
+*Reviewed 2026-12-22 in [#1610](https://github.com/DenisSergeevitch/whales2human/pull/1610). No discovery changed. [T02 · Click allocation on an external clock](theories/failed/external-clock.md) retires a timing update and separates the contribution of comparing the same marks across clock positions. Neither assignment to an individual nor a response is established.*
 
 *Reviewed 2026-12-22 in [#1667](https://github.com/DenisSergeevitch/whales2human/pull/1667). No discovery changed. [Listener map](theories/current/listener-map.md) tests nine sound cues of a companion against five next moves at once on six reused Dominica dates. The planned verdict (p .039, .036 with a recording gap corrected) failed its first check: 13.1 of 15.8 forecast departures came from two rests on one date, and without two badly forecast stretches the map gives p .55. A shift of 10 m in the next minute is excluded in 24 of 27 cells. Departures and turns stay mostly untestable. No progress check moves.*
 
