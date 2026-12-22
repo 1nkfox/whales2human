@@ -2,6 +2,7 @@
 
 import sys
 from collections import Counter
+from dataclasses import replace
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
@@ -96,7 +97,28 @@ def mixture(samples, levels, j, at, donor):
     return False, bool((abs(a) > 1).any())
 
 
-def diagnose(path, rows, levels, score, ends, records, counts, details):
+def prefix_check(samples, rows, score, records, design):
+    """Truncate a test file at its middle decision. Keep horizon length only."""
+    t, base, raw, confirmed, delayed, older, *_ = records[len(records) // 2]
+    x, levels = features(samples[: 600 * t])
+    np.testing.assert_allclose(x, design[:t], rtol=0, atol=1e-10)
+    past = [
+        replace(r, clicks=tuple(c for c in r.clicks if 100 * c < t))
+        for r in rows
+        if r.role and 100 * r.a < t
+    ]
+    bounded = score[:t]
+    tick, history, cue, *_ = list(
+        clocks(past, np.pad(levels, ((0, 20), (0, 0))), bounded)
+    )[-1]
+    assert tick == t and history == base and cue == raw
+    ends = confirmations(levels)
+    assert available(bounded, ends, t) == confirmed
+    assert available(bounded, ends, t, delay=10) == delayed
+    assert available(bounded, ends, t, shift=100) == older
+
+
+def diagnose(path, rows, levels, score, ends, records, counts, details, design):
     b = [v * 100 for r in rows if r.role for v in r.clicks]
     donors = sorted(int(r.a * 100) for r in rows if r.role)
     frames = {int(r.a * 100): r for r in rows if not r.role}
@@ -141,6 +163,7 @@ def diagnose(path, rows, levels, score, ends, records, counts, details):
                 else "none",
             ] += 1
     samples, _ = sf.read(path)
+    prefix_check(samples, rows, score, records, design)
     for j in sorted(seen):
         row = frames[j]
         second = int(row.clicks[1] * 100)
@@ -206,6 +229,7 @@ def evaluate(root, data, sheets, full, details):
                     records,
                     counts,
                     details,
+                    data[f][0],
                 )
 
         def arrays(names, groups):

@@ -12,10 +12,11 @@ import soundfile as sf
 import xlrd
 
 
-def first_end(j, peaks, limit):
+def first_end(j, peaks, limit, veto=()):
     for k in range(j + 6, min(limit, j + 46)):
         if (
-            abs(peaks[k] - peaks[j]) <= 12
+            k not in veto
+            and abs(peaks[k] - peaks[j]) <= 12
             and peaks[k] - statistics.median(peaks[k - 100 : k]) > 12
         ):
             return k + 1
@@ -93,6 +94,13 @@ def check(root, report):
                 changes.append([loss(base) - loss(original), loss(base) - loss(new)])
                 if targets and label == "late":
                     delta = earliest - targets[0]
+                    for offset in (-3, 0):
+                        start = int(targets[0]) + offset
+                        veto = range(start, start + 3)
+                        alternative = min(
+                            first_end(j, peaks, n, veto) for j, _ in candidates
+                        )
+                        tally["survives", offset] += int(math.isfinite(alternative))
                     for shift in (-1, 0, 1):
                         tally[
                             "end minus shifted B",
