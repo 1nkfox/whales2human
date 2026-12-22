@@ -2207,3 +2207,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366). No discovery changed. The [coherent donor-history control](theories/failed/buzz-coherent-shifts.md) failed: 1,542 reused decisions, joint 36.998080 → 37.072676 m with latest flag, 188/200 displaced histories at least actual. No progress check moved.*
 
+*Reviewed 2026-12-22 in [#1426](https://github.com/DenisSergeevitch/whales2human/pull/1426). No discovery changed. [T01 · A dip and recovery in acceleration](theories/failed/acceleration-lull.md) retires the five-point forecast. The synthetic and sample checks limit interpretation of a dip. No inference of interference, a pause in swimming or a response.*
