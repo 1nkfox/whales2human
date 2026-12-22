@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-NEW · Joint departures, second place](together-again.md) | Leaving the surface within a minute of a companion did not repeat in the Gulf of California (19 against 14.3, p = .13). Within two minutes it was 55 against 28 (p = .0005). | Fix a window of two minutes and score another close group with checked clocks. |
+| [T-1565 · Joint departures, second place](together-again.md) | Leaving the surface within a minute of a companion did not repeat in the Gulf of California (19 against 14.3, p = .13). Within two minutes it was 55 against 28 (p = .0005). | Fix a window of two minutes and score another close group with checked clocks. |
 | [T-1406 · A listener favors one ear](which-ear.md) | Roll changed by −0.3 degrees (p .67) and heading by −1.5 (p .23) after calls of others. | Only a lean of 15 or a turn of 10 degrees after every call is excluded. Use single calls from callers of known direction. |
 | [T-1443 · The type a wearer just heard](wearer-heard-type.md) | Holding out whole wearer-date groups, adding the heard type to the wearer's own last type lost 0.0286 bits on 155 opportunities (shuffle p .62). | Test many more opportunities on new encounters; this one reliably detects only a copy rate near 30% or more. |
 | [T03 · W04 with a missing first click](w04-first-mark.md) | Left deletion creates two sharp seven-click hits in S02. Neither qualifies for a mild peer under intact or left-deleted readings. | Repeat marking of W04 starts blind on continuous audio. |

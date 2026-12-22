@@ -1,9 +1,9 @@
-# T-NEW · Companions leaving the surface within a minute of each other: not repeated in a second place
+# T-1565 · Companions leaving the surface within a minute of each other: not repeated in a second place
 
 **Not repeated by the rule fixed before the score.** Four sperm whales that hunted close together in the Gulf of California left the surface within a minute of each other 19 times. Chance alone gives 14.3 (p = .13).
 **But they did tend to leave within two minutes:** 55 times against 28 (p = .0005). That wider window was a planned check and not the rule, so it is a lead for the next group of whales and no confirmation.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/together-again/plan.md)
+@Danikanik · [#1565](https://github.com/DenisSergeevitch/whales2human/pull/1565). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/together-again/plan.md)
 · [output](../../experiments/together-again/output.txt) · [replay](../../experiments/README.md#together-again)
 
 ## Why we asked
