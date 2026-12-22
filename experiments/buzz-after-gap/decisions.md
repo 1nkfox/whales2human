@@ -44,3 +44,10 @@
    strength across pairs first. If too loose, retain that result and
    check whether a single strength can actually reach .001. This is
    an adversarial check on reused outcomes with fixed background fits.
+7. The joint upper bound is .000735322. Checking the breakpoints from
+   tag start phases, refitting through the parent code at the two
+   limits and optimizing each pair numerically gave the same value
+   to 12 decimals. Replaying T-1226 itself first reproduced +.003606459
+   on its four 2019 groups. Retire the transfer prediction. For the
+   audit, tabulate B movement before A's latest bin and at forecast
+   time and list direction-specific errors. No new selection or fit.

@@ -38,7 +38,7 @@ def influence(primary):
     print("with 2005", np.mean(means))
 
 
-def saving(rows, shift, wq):
+def background(rows, shift, wq):
     """Hold selected A bins fixed. Vary the lag input to the 2019 fit only."""
     # shift is the later letter's clock displacement minus the earlier's, in tenths.
     delta = rows.offset - rows.sign*shift/10
@@ -48,8 +48,30 @@ def saving(rows, shift, wq):
         weight = (k if x else 5-k) * (k-x if v else 4-k+x) / 20
         q = expit(rows.q_base + wq[8]*delta + wq[15]*(k-x) + wq[16]*v)
         m += weight * expit(logit(rows.h)+BETA*(x-q)).to_numpy()
-    inc = BETA*rows.step/4
-    return (rows.y*inc - np.log1p(m*np.expm1(inc))).to_numpy()
+    return m
+
+
+def free_strength(m, inc, y, wt):
+    """Tangent intercept, allowing this pair its own nonnegative multiplier."""
+    def slope(v):
+        return wt @ (inc*(y-expit(logit(m)+v*inc)))
+
+    if slope(0) <= 0:
+        return 0., 0.
+    lo, hi = 0., 1.
+    # At least one wrong-way update ensures a finite maximizer here.
+    assert np.any((2*y-1)*inc < 0)
+    while slope(hi) > 0:
+        hi *= 2
+    for _ in range(45):
+        v = (lo+hi)/2
+        if slope(v) > 0:
+            lo = v
+        else:
+            hi = v
+    assert slope(hi) <= 0
+    benefit = wt @ (y*hi*inc - np.log1p(m*np.expm1(hi*inc)))
+    return benefit-hi*slope(hi), hi
 
 
 def envelope(pair, wq):
@@ -62,7 +84,7 @@ def envelope(pair, wq):
     edges = set((pair.sign*(pair.age-300))) | set((pair.sign*(pair.age-900)))
     knots = sorted({-radius, 0, radius} | {x for x in edges if abs(x) <= radius})
     original = pair[pair.offset == 0].set_index(KEY)
-    bounds = []
+    fixed, free = [], []
     # Check each knot itself and each open interval. Limits use the same bin
     # as the interior even when a different bin qualifies at the endpoint.
     for lo, hi in [(x, x) for x in knots] + list(zip(knots, knots[1:])):
@@ -71,14 +93,20 @@ def envelope(pair, wq):
         rows = pair[(lag >= 300) & (lag < 900)]
         assert rows.groupby(KEY).ar.nunique().eq(1).all()
         rows = rows.drop_duplicates(KEY).set_index(KEY).loc[original.index]
-        left, right = saving(rows, lo, wq), saving(rows, hi, wq)
+        left, right = (background(rows, s, wq) for s in (lo, hi))
+        y, wt = rows.y.to_numpy(), rows.weight.to_numpy()
+        inc = BETA*rows.step.to_numpy()/4
+        # M varies monotonically within the interval. For every positive
+        # strength, smaller M helps positive increments and vice versa.
+        m = np.where(inc > 0, np.minimum(left, right), np.maximum(left, right))
+        gain = y*inc - np.log1p(m*np.expm1(inc))
         if lo == hi == 0:
-            np.testing.assert_allclose(left, original.gain, rtol=0, atol=1e-10)
-        # All four possible q's are monotone in the same direction in lag.
-        # Thus M, and hence each fixed-increment gain, is monotone too.
-        upper = rows.weight @ np.maximum(left, right)
-        bounds.append((upper, lo/10, hi/10, rows.weight @ left, rows.weight @ right))
-    return max(bounds)
+            np.testing.assert_allclose(gain, original.gain, rtol=0, atol=1e-10)
+        fixed.append((wt @ gain, lo/10, hi/10))
+        upper, v = free_strength(m, inc, y, wt)
+        assert upper >= wt @ gain - 1e-12
+        free.append((upper, lo/10, hi/10, v))
+    return max(fixed), max(free)
 
 
 def clocks(d, wq):
@@ -88,15 +116,15 @@ def clocks(d, wq):
         n = len(base.drop_duplicates(KEY[:2]))
         wt = (1 / base.groupby(KEY[:2]).size() / n).rename("weight")
         group = group.join(wt, on=KEY[:2])
-        total = 0.
+        total = np.zeros(2)
         for a, b in itertools.combinations(sorted(set(group.b)), 2):
             pair = group[group.a.isin([a, b]) & group.b.isin([a, b])]
-            result = envelope(pair, wq)
-            print(a, b, "upper, interval (s), limits", *result)
-            total += result[0]
+            fixed, free = envelope(pair, wq)
+            print(a, b, "upper, interval (s), [multiplier] fixed", fixed, "free", free)
+            total += [fixed[0], free[0]]
         print(g, "upper", total)
         limits.append(total)
-    print("optimistic upper allowing inconsistent trio offsets", np.mean(limits))
+    print("optimistic upper allowing inconsistent trio offsets", np.mean(limits, axis=0))
 
 
 if __name__ == "__main__":
