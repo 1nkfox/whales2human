@@ -747,3 +747,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#625](https://github.com/DenisSergeevitch/whales2human/pull/625). No discovery changed. The [first-day update](theories/current/field-season.md) missed the year sign criterion. It addresses aggregate recorded timing, with no listener assignment.*
 
+*Reviewed 2026-12-21 in [#626](https://github.com/DenisSergeevitch/whales2human/pull/626). No discovery changed. The [archive-precision audit](theories/current/grid-trace.md) missed its primary threshold. It tests measurement provenance and does not establish that any discovery depends on rounding.*
+
