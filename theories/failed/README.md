@@ -157,5 +157,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-390 Timely assignments](timely.md) | The actual third interval saved 0.189 ms over timely alternatives, below 1 ms. | Match earlier pace on new localized recordings. |
 | [T-393 Rhythm at re-entry](bridge.md) | At the first returning click, the intervening rhythm saved .00339 against repeating the wearer’s previous shape, below .01. | Localize alternating series on new dates. |
 | [T-399 Return shape](return-shape.md) | The quarter step lost on three transfer dates. The alternate May view reversed one date. | Localize alternating voices across multiple segments. |
+| [T-404 Missing wearer quick replies](reply-gap-marks.md) (exploratory) | No loud unmarked wearer coda within 2 s after another whale's coda in 19 May 2018 recordings, on a click-by-click check added after scoring that recovers 447 of 448 planted codas. The wearer's quick replies stay at 0.63 times the chance rate. Faint codas from other whales were not tested here (see open #997, #888). | Take each whale's codas from the tag it wears before testing the other direction. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

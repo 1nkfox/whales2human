@@ -430,3 +430,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#399](https://github.com/DenisSergeevitch/whales2human/pull/399). No discovery changed. [T-399](theories/failed/return-shape.md) lost against repetition on three transfer dates.*
 
+*Reviewed 2026-12-21 in [#404](https://github.com/DenisSergeevitch/whales2human/pull/404). No discovery changed. [T-404](theories/failed/reply-gap-marks.md) found no loud unmarked wearer codas 0–2 s after another whale's coda in the S04 audio, so missing wearer marks do not explain [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124)'s 2018 shortage. The verdict rests on a click-by-click check added after scoring; unmarked faint codas from other whales are not tested here; open PRs #997 and #888 (Arm A) test them.*
+
