@@ -21859,6 +21859,17 @@ thinned, first and second R times in ms (−1 if absent), probabilities B
 and B+R, and gain in nats. Use `awk '$1=="row" && $6!=$8' scores.txt`
 to inspect all disagreements between R and the target.
 
+## T-263
+
+[Does a more regular coda invite a quicker reply?](../theories/failed/regular-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/regular_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/regular_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00047** (1/7 dates), p = 0.9101 (shuffle) and 0.9221 (rotation), verdict `FAIL`, and +0.00089 on the later dates. The [report](../theories/failed/regular-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Year decay
 
 [T-830](../theories/failed/year-decay.md) uses the full [S01](../SOURCES.md#s01-dominica-dialogues)
@@ -21879,17 +21890,6 @@ the target line, Unit, date, outcome, three probabilities and donor lines
 (header line 1). Slopes 0, 0.5 and −0.5 correspond to equal, recent and older.
 The post hoc drop removes one date in both roles (556/3,663 positives).
 
-
-## T-263
-
-[Does a more regular coda invite a quicker reply?](../theories/failed/regular-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
-
-```sh
-python3 -I experiments/regular_invites.py "$D/S01/sperm-whale-dialogues.csv"
-python3 -I experiments/regular_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
-```
-
-Expect a corrected equal-date gain of **−0.00047** (1/7 dates), p = 0.9101 (shuffle) and 0.9221 (rotation), verdict `FAIL`, and +0.00089 on the later dates. The [report](../theories/failed/regular-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## T-831 · Duration order
 
@@ -32587,6 +32587,25 @@ and 58 forecasts respectively at the original grid origin. Audit
 locators are R rows in Norway and zero-based bins per section for
 codas. The half-step rerun uses its own grid.
 
+## Failure map
+
+[Result](../theories/failure-map.md) · [Plan](failure-map-plan.md) ·
+[First codes](failure-map-codes.csv) · [Second codes](failure-map-second.csv) ·
+[Page fields](failure-map-pages.csv) · [Script](failure_map.py) ·
+[Recount](failure_map_check.py). No external material. Standard library only,
+run from the repository root.
+
+```sh
+python3 -I experiments/failure_map.py agree
+python3 -I experiments/failure_map.py draw
+python3 -I experiments/failure_map_check.py
+```
+
+Expect 62/65 matching questions, 53/65 matching reasons, the two published
+tables and `OK: 150 cells, 35 links, all 649 pages reachable from the index`.
+The codes are reading judgments and cannot be recomputed. `pages` and `sheet`
+rebuild what the reader saw. Run them with `theories/failed/` at `c663921778`,
+because a later version adds pages that have no code.
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
