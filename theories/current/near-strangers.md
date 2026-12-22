@@ -1,0 +1,48 @@
+# T-NNNN · Does a clan show its colors more when strangers are near?
+
+**No sign that it does. If anything, less.** Pacific clans click in a way that gives them away. If that were a badge, it should be plainer when another clan is close. In 33 stays with another clan in the same waters within three days, calls were *less* typical of the own clan in manner than in 49 stays far from strangers: −0.60 usual spreads (−1.06 to −0.15), p = .007. That passes the limit we froze. **But we do not read it as a change of accent.** Among calls of one and the same type hardly any difference is left (−0.11, p = .64), and the calls do not move toward the clan that is near.
+
+2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · [Plan](../../experiments/near-strangers/plan.md) in [b07d960](https://github.com/boris-timofeenko/whales2human/commit/b07d960634c272e07bde222c1d5aaf929fbe60d5), before calls near and far were compared · [Output](../../experiments/near-strangers/results/)
+
+## Why ask
+
+[T-1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) shows that clans have an accent. It does not show that whales use it. People stress their dialect among outsiders, or drop it to fit in. Either would be a sign of use.
+
+## Result
+
+A stay is one clan at one place on days at most three days apart, each with 10 calls or more. *Near* means that another clan was recorded there within three days, *far* that none was within 14. Stays are compared inside each clan, and the labels are dealt out anew 10,000 times. Above zero means more typical of the own clan. The unit is the usual gap between two stays of one clan.
+
+| | Near, far | Difference (95%) | p |
+| --- | ---: | ---: | ---: |
+| Choice of calls | 33, 50 | −0.33 (−0.82 to +0.16) | .19 |
+| **Manner of clicking** | 33, 49 | **−0.60 (−1.06 to −0.15)** | **.0067** |
+| Manner, inside clan *and* place | 14, 11 | −0.48 (−1.41 to +0.44) | .36 |
+| Manner, strangers within one day | 23, 49 | −0.58 (−1.10 to −0.06) | .030 |
+
+The plan set p < .025 for each of the two measures. By that rule the manner speaks for *fitting in*. Badge is not supported by either. A true change of half a spread would be found in only 48% of tries, one of a full spread in 95 to 98%.
+
+## Why we do not call it fitting in
+
+These checks were chosen after the score. The program for them shares no code with the first and gives the same −0.60 (p = .009).
+
+- **Same type, no difference shown.** Compare each call only with calls of its own type, and −0.60 shrinks to −0.11 (p = .64). So the difference seems to lie in *which* calls are made at one number of clicks, and not in how a given call is clicked. Types are defined by their rhythm, though, so this check could also hide a real shift that turns one type into another.
+- **Not toward the neighbor.** Calls near a clan are no closer to that clan than to the others (p = .54, 15 of 33 stays closer).
+- **Place is not ruled out.** Clans meet mostly off the Galápagos. Without those stays the difference is −0.48 (p = .07). Inside clan and place only 25 stays remain, too few to tell.
+- **It does not hang on one clan.** Without any one clan it stays between −0.52 and −0.78 (p at most .067).
+
+The second program of the plan looked only at the choice of calls, with ranks: −6.7 points, p = .34. It agrees that nothing is shown there.
+
+## What would settle it
+
+The same clan at the same place, with and without another clan near, in new recordings. The prediction to beat: at one place, manner is less typical of the own clan near strangers, below zero with p < .05. If it fails, the difference belongs to the place.
+
+## Limits
+
+- *Near* means the same waters within three days. Whether the groups heard each other is unknown.
+- No day in the table has two clans. A crew may have stayed with one and missed another, so some *far* stays may be near ones.
+- Two measures and three extra views were planned, and about twenty checks came later. One p of .007 among them is a lead.
+- We had already used this table for other questions, including the accent itself.
+
+## Credit
+
+Codas, clans and types: Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
