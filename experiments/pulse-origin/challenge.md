@@ -18,3 +18,21 @@ the identical median and shifted controls, no refit. This tests whether
 a repeat follows B marks more generally. It cannot establish an echo
 or a particular individual. Also record whether the winning j frame
 actually contains a listed A opening.
+
+## After the rescan
+
+The integer checker initially crashed by passing a raw step to a power
+comparison. Corrected before using its output. It then agreed, but one
+crossing appeared as −0.0000 ms and another frame passed before b at
+171.4 s. Also report nearest-sample b (ties even, exclude that sample)
+for the original frame and rescan. For every successful exact rescan
+inspect when that frame first qualifies. Do the **last 60 differences
+strictly before b** recur before later B marks? Use the same normalized
+dot product, allow the template to end 0–120 samples earlier than the
+last sample before each later mark. Compare with the larger median
+when ending another 360 or 720 samples earlier. No B or later samples
+in any template or search segment relative to its own mark. Same .6
+and .1 criteria. Also report signed distance to the nearest listed A
+second click from the band relative to b, absent if none. This is
+post hoc, to distinguish a repeated onset before the label from
+evidence of an A continuation.
