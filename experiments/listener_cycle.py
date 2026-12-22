@@ -7,7 +7,6 @@ from functools import lru_cache
 from hashlib import sha256
 from itertools import chain, combinations, product
 from pathlib import Path
-from statistics import NormalDist
 from struct import unpack_from
 import sys
 
@@ -342,11 +341,54 @@ def forecast(panels,mode):
         return logits[active],d[active],bout[active].astype(int),last[active].astype(int)
 
 
+def oracle(logits,d,bout):
+    # Fixed clocks. Exposures are covariates, not an actual response trajectory.
+    print('active clocks, active bouts and squared contrast',len(d),len(set(bout)),float(d@d))
+    keep = []
+    for group in np.unique(bout):
+        ix = np.flatnonzero(bout==group)
+        keep.append(ix[np.argmax(abs(d[ix]))])
+    for ix in [np.arange(len(d)), np.array(keep)]:
+        for multiple in (2,4,10):
+            delta = d[ix]*np.log(multiple)
+            p = expit(logits[ix])
+            q = expit(logits[ix]+delta)
+            rho = np.prod(np.sqrt(p*q)+np.sqrt((1-p)*(1-q)))
+            bound = (np.sqrt(.05)*rho+np.sqrt(.95*max(0.,1-rho*rho)))**2
+            if rho<=np.sqrt(.05):
+                bound = 1.
+            print('size .05 independent n, multiplier, affinity, power upper',
+                  len(ix),multiple,round(float(rho),8),round(float(bound),8))
+            if len(ix)!=len(d):
+                continue
+            # Dependence stress. Use the same uniform in every tick of a bout.
+            # Score by the independent log likelihood ratio, recalibrated under
+            # the dependent null. Estimate the cutoff with one sample and
+            # measure both rejection rates on separate samples.
+            _,col = np.unique(bout[ix],return_inverse=True)
+            gen = np.random.default_rng(358000+multiple)
+            def scores(prob,n=100000):
+                chunks = []
+                for i in range(0,n,5000):
+                    u = gen.random((min(n-i,5000),len(keep)))
+                    chunks.append(((u[:,col]<prob) @ delta).round(10))
+                return np.concatenate(chunks)
+            base = scores(p)
+            cutoff = np.sort(base)[-5000]
+            mix = (5000-np.count_nonzero(base>cutoff))/np.count_nonzero(base==cutoff)
+            assert 0<=mix<=1
+            def reject(values):
+                return np.mean((values>cutoff)+mix*(values==cutoff))
+            print('common uniform stress, simulated size and power',
+                  round(float(reject(scores(p))),6),round(float(reject(scores(q))),6))
+
+
 def main(root):
     panels = prepare(root)
     primary = forecast(panels,'main')
     for mode in ('stale','future','extra','omit61','omitpair','shift','alternate','delay','clean'):
         forecast(panels,mode)
+    oracle(*primary[:3])
     return primary
 
 
