@@ -2436,3 +2436,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 in [#1583](https://github.com/DenisSergeevitch/whales2human/pull/1583). No discovery changed. [T02 · Stereo separation of rapid joins](theories/current/stereo-bands.md) finds robust whole-call delay differences on one deployment. The planned opening comparison falls short. These measurements do not establish caller identities or a reply.*
