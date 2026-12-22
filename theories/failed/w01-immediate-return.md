@@ -7,8 +7,8 @@ dates. Repeating the long gap itself had the lowest mean error. The
 catalogue ended at the trigger in 195 of 285 cases, so this comparison
 describes marked continuations.
 
-[PR #1356](https://github.com/DenisSergeevitch/whales2human/pull/1356) ?
-@SeiOkami with OpenAI Codex · 22 December 2026 · [W01](../../discoveries/closing.md) ?
+[PR #1356](https://github.com/DenisSergeevitch/whales2human/pull/1356) ·
+@SeiOkami with OpenAI Codex · 22 December 2026 · [W01](../../discoveries/closing.md) ·
 [frozen plan](../../experiments/w01-pause-recovery-plan.md) at
 `6519203e55da9f210027295e0111e14da64a5234`. A pre-score encoding correction
 restored the minus sign in the failure gate. Codex wrote the replay and
