@@ -43,6 +43,7 @@ B_COLS = ["b_logn", "b_logdur", "b_logprev", "b_prevmiss", "b_rate60"]
 SLOW = ["a_rate30", "a_none30"]
 FINE = ["a_inprog", "a_end01", "a_end12", "a_end24", "a_end48"]
 FORM = ["a_logn", "a_logdur"]
+EXTRA = ["a_start05", "a_start4045"]   # post hoc review features, unused by the frozen models
 MODELS = {"M0": B_COLS, "M1": B_COLS + SLOW, "M2": B_COLS + SLOW + FINE,
           "M3": B_COLS + SLOW + FINE + FORM}
 
@@ -96,12 +97,16 @@ class AStream:
         if len(self.s) == 0:
             z = np.zeros(k)
             f.update(a_rate30=z, a_none30=np.ones(k), a_inprog=z, a_end01=z, a_end12=z,
-                     a_end24=z, a_end48=z, a_logn=z, a_logdur=z)
+                     a_end24=z, a_end48=z, a_logn=z, a_logdur=z, a_start05=z, a_start4045=z)
             return f
         i_t = np.searchsorted(self.s, t, "left")
         i_30 = np.searchsorted(self.s, t - 30.0, "left")
         c30 = i_t - i_30
         f["a_rate30"] = np.log1p(c30)
+        # post hoc (review): another voice started within [t - 0.5, t), or [t - 4.5, t - 4.0) as a control
+        f["a_start05"] = (i_t - np.searchsorted(self.s, t - 0.5, "left") > 0).astype(float)
+        f["a_start4045"] = (np.searchsorted(self.s, t - 4.0, "left")
+                            - np.searchsorted(self.s, t - 4.5, "left") > 0).astype(float)
         f["a_none30"] = (c30 == 0).astype(float)
         cm = np.where(i_t > 0, self.cummax[np.maximum(i_t - 1, 0)], -np.inf)
         f["a_inprog"] = (cm > t).astype(float)
@@ -118,7 +123,7 @@ class AStream:
         return f
 
 
-def build(rows, drop_near=False):
+def build(rows, drop_near=False, drop_fn=None):
     """Return opportunity list and per-stream data needed to rebuild A features."""
     opps, recs = [], {}
     excl = dict(nonpos=0, toolong=0)
@@ -128,6 +133,8 @@ def build(rows, drop_near=False):
         if drop_near:
             bs = np.array([c["start"] for c in b])
             a = [c for c in a if not (len(bs) and np.min(np.abs(bs - c["start"])) < 0.5)]
+        if drop_fn is not None:
+            a = [c for c in a if not drop_fn(c, np.array([x["start"] for x in b]))]
         lo = min(c["start"] for c in cs)
         hi = max(c["end"] for c in cs)
         recs[key] = dict(a=a, lo=lo, span=hi - lo, date=cs[0]["date"])
@@ -178,7 +185,7 @@ def a_matrix(opps, recs, mode=None, rng=None):
             p = rng.permutation(len(st.s))
             st.n, st.d = st.n[p], st.d[p]
         streams_[key] = st
-    cols = SLOW + FINE + FORM
+    cols = SLOW + FINE + FORM + EXTRA
     out = []
     for o in opps:
         f = streams_[o["key"]].features(o["t"])
@@ -238,10 +245,11 @@ def score(opps, ftr, cols_by_model, train_dates, test_dates, models):
     return out
 
 
-def cols(bf, A):
-    allc = B_COLS + SLOW + FINE + FORM
+def cols(bf, A, models=None):
+    models = models or MODELS
+    allc = B_COLS + SLOW + FINE + FORM + EXTRA
     full = np.hstack([bf, A])
-    return {m: full[:, [allc.index(c) for c in MODELS[m]]] for m in MODELS}
+    return {m: full[:, [allc.index(c) for c in models[m]]] for m in models}
 
 
 def date_gains(opps, ll, big, small, dates):
@@ -368,6 +376,96 @@ def reused(rows, drop_near=False):
               + ", ".join(f"{d} ({np.sum(dd == d)}) {x:+.4f}" for d, x in per.items()))
 
 
+def review(rows, seed, nulls):
+    """Post hoc, after review (2026-12-22). Not part of the frozen plan."""
+    dev_rows = [r for r in rows if r["tag"] in DEV]
+    opps, recs, _ = build(dev_rows)
+    dates = sorted({o["date"] for o in opps})
+    ftr = assemble(opps)
+    haz, bf, y, gid = ftr
+    C = cols(bf, a_matrix(opps, recs))
+    ll = score(opps, ftr, C, None, dates, list(MODELS))
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(dates), (10000, len(dates)))
+    print("\n== post hoc review 1: date-level uncertainty (10,000 resamples of the 7 dates) ==")
+    for c, b, sm, _ in COMPS:
+        g = date_gains(opps, ll, b, sm, dates)
+        v = np.array([g[d] for d in dates])
+        bt = v[idx].mean(1)
+        print(f"{c:8s} {b}-{sm} mean {v.mean():+.4f}, 95% interval {np.quantile(bt, .025):+.4f} to "
+              f"{np.quantile(bt, .975):+.4f}, share of resamples >= 0.02 {np.mean(bt >= MIN_GAIN):.3f}")
+        print("         mean without each date: " + ", ".join(
+            f"{d} {np.mean([g[e] for e in dates if e != d]):+.4f}" for d in dates))
+
+    def timing_gain(o2, r2):
+        f2 = assemble(o2)
+        C2 = cols(f2[1], a_matrix(o2, r2))
+        l2 = score(o2, f2, C2, None, dates, ["M1", "M2"])
+        return summary(date_gains(o2, l2, "M2", "M1", dates))[0], sum(len(r["a"]) for r in r2.values())
+
+    print("\n== post hoc review 2: which removal cuts the timing gain? ==")
+    print("offset = wearer start - other-voice start (positive: other voice started first)")
+    wins = [("|offset| < 0.5 (planned)", lambda c, bs: len(bs) and np.min(np.abs(bs - c["start"])) < 0.5)]
+    for lo, hi in ((0.5, 1.0), (1.0, 1.5), (1.5, 2.0), (2.0, 2.5), (3.0, 3.5), (4.0, 4.5)):
+        wins.append((f"offset in [{lo}, {hi})", lambda c, bs, lo=lo, hi=hi: len(bs) and bool(np.any(
+            (bs - c["start"] >= lo) & (bs - c["start"] < hi)))))
+        wins.append((f"offset in (-{hi}, -{lo}]", lambda c, bs, lo=lo, hi=hi: len(bs) and bool(np.any(
+            (c["start"] - bs >= lo) & (c["start"] - bs < hi)))))
+    n_all = sum(len(r["a"]) for r in recs.values())
+    for name, fn in wins:
+        o2, r2, _ = build(dev_rows, drop_fn=fn)
+        g, n = timing_gain(o2, r2)
+        print(f"  remove {name:24s}: {n_all - n:4d} codas removed, timing M2-M1 {g:+.4f}")
+    rr = np.random.default_rng(seed + 1)
+    ids = {id(c) for r in recs.values() for c in r["a"]}
+    rand = []
+    for _ in range(nulls):
+        drop = set(rr.choice(sorted(ids), 358, replace=False).tolist())
+        o2, r2, _ = build(dev_rows, drop_fn=lambda c, bs: id(c) in drop)
+        rand.append(timing_gain(o2, r2)[0])
+    if rand:
+        rand = np.array(rand)
+        print(f"  remove 358 random other-voice codas ({nulls} draws): timing mean {rand.mean():+.4f}, "
+              f"2.5-97.5% {np.quantile(rand, .025):+.4f} to {np.quantile(rand, .975):+.4f}")
+
+    print("\n== post hoc review 3: nested past-only test ==")
+    mods = {"M1": MODELS["M1"], "M1s": MODELS["M1"] + ["a_start05"], "M1c": MODELS["M1"] + ["a_start4045"],
+            "M2": MODELS["M2"], "M2s": MODELS["M2"] + ["a_start05"]}
+    A = a_matrix(opps, recs)
+    C = cols(bf, A, mods)
+    l3 = score(opps, ftr, C, None, dates, list(mods))
+    comps = [("start in last 0.5 s  M1s-M1", "M1s", "M1"), ("control 4.0-4.5 s ago M1c-M1", "M1c", "M1"),
+             ("remaining timing   M2s-M1s", "M2s", "M1s"), ("timing as frozen   M2-M1", "M2", "M1")]
+    obs = {}
+    for name, b, sm in comps:
+        g = date_gains(opps, l3, b, sm, dates)
+        obs[name] = summary(g)[0]
+        print(f"  {name}: {obs[name]:+.4f} ({summary(g)[1]}/7 dates) | " +
+              ", ".join(f"{d} {v:+.3f}" for d, v in g.items()))
+    if nulls:
+        rs = np.random.default_rng(seed + 2)
+        nd = {n: [] for n, _, _ in comps[:3]}
+        for _ in range(nulls):
+            Cs = cols(bf, a_matrix(opps, recs, "shift", rs), mods)
+            ls = score(opps, ftr, Cs, None, dates, ["M1", "M1s", "M1c", "M2s"])
+            for name, b, sm in comps[:3]:
+                nd[name].append(summary(date_gains(opps, ls, b, sm, dates))[0])
+        for name in nd:
+            a = np.array(nd[name])
+            print(f"  null ({nulls} circular shifts) {name}: 95th pct {np.quantile(a, .95):+.4f}, "
+                  f"share >= observed {np.mean(a >= obs[name]):.3f}")
+    re_rows = [r for r in rows if r["tag"] in REUSED]
+    opps_r, recs_r, _ = build(re_rows)
+    allo = opps + opps_r
+    fa = assemble(allo)
+    Ca = cols(fa[1], a_matrix(allo, {**recs, **recs_r}), mods)
+    test = sorted({o["date"] for o in opps_r})
+    la = score(allo, fa, Ca, set(DEV.values()), test, list(mods))
+    print("  reused dates, fitted on development (not confirmation): " + "; ".join(
+        f"{n.split()[0] if n[0] != 's' else 'start'} {b}-{sm} "
+        f"{np.mean(list(date_gains(allo, la, b, sm, test).values())):+.4f}" for n, b, sm in comps))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("retag")
@@ -376,8 +474,13 @@ def main():
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--sensitivity", action="store_true")
     ap.add_argument("--reused", action="store_true")
+    ap.add_argument("--review", action="store_true",
+                    help="post hoc, after review: date intervals, removal controls, past-only nested test")
     a = ap.parse_args()
     rows = read(a.retag)
+    if a.review:
+        review(rows, a.seed, a.nulls)
+        return
     run(rows, a.nulls, a.seed, a.details)
     if a.sensitivity:
         run(rows, a.nulls, a.seed, False, drop_near=True,

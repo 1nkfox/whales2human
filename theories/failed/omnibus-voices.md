@@ -2,11 +2,11 @@
 
 [PR #866](https://github.com/DenisSergeevitch/whales2human/pull/866) · @maxoon-netizen · 2026-12-21 · exploratory reanalysis · [frozen plan](../../experiments/omnibus-granger-plan.md) · [reproduce](../../experiments/README.md#omnibus-other-voices)
 
-**The clicks themselves predicted nothing extra. The timing signal turned out to be overlapping starts, not replies.**
+**The clicks themselves added no gain of 0.02 bits in this model, and the combined test failed its threshold without excluding a gain. On the development dates the timing signal is another voice having just started, not a reply.**
 
-1. Add everything the other whales just did to the tagged whale's own history: how often they called, when they called and what they called. The forecast of when the tagged whale starts its next coda does **not** improve. The gain was −0.0002 bits per wearer gap against a planned minimum of +0.02. The comparison **fails**.
-2. The **form** of the other voice's last coda (its click count and duration) added nothing beyond its timing. The gain was −0.004 bits, and 30 of 200 within-recording form shuffles did as well (share 0.150). The comparison **fails**. On the reused later dates it gained +0.009, still below the minimum.
-3. **When** the other voices called carried a small, real-looking timing signal. It gained +0.022 bits on 5 of 7 dates, and 0 of 200 circular shifts matched it. It passes the frozen rule. But it disappears under the planned misattribution check. Removing other-voice codas that start within 0.5 s of a wearer start leaves +0.004 bits (12 of 200 shifts as high). Those codas are not duplicates. Only 1 of 358 had gaps within 10 ms of the wearer's coda. They are overlapping starts. The signal says that the tagged whale tends to start a coda **while another whale's coda has just started**. That is chorusing or a shared trigger. It does not show a reply to something heard. *Corrected in [#902](https://github.com/DenisSergeevitch/whales2human/pull/902):* the tag rides on the wearer, so when the other voice's onset is recorded first on the wearer's tag, it had already reached the wearer. A follow-up test of that arrival order ([T-902](https://github.com/DenisSergeevitch/whales2human/pull/902)) found the excess larger after the wearer's start than before it. (Earlier version: "because at 0.1–0.5 s the sound may not yet have reached the wearer.")
+1. Add everything the other whales just did to the tagged whale's own history: how often they called, when they called and what they called. The forecast of when the tagged whale starts its next coda does **not** improve. The gain was −0.0002 bits per wearer gap against a planned minimum of +0.02. The comparison **fails its threshold**. That is not evidence of no gain. The mean depends on the smallest date, 2014-04-24 (23 gaps, −0.332); without it the mean is +0.055. Resampling the seven dates gives a 95% interval of about −0.12 to +0.10, and the reused dates scored +0.117 (7/7). A gain well above 0.02 bits is not excluded. *(Corrected 2026-12-22 after review; the earlier text said only that the forecast "does **not** improve".)*
+2. The **form** of the other voice's last coda (its click count and duration) added nothing beyond its timing. The gain was −0.004 bits (date-resampled 95% interval −0.023 to +0.014), and 30 of 200 within-recording form shuffles did as well (share 0.150). The comparison **fails**. On the reused later dates it gained +0.009, still below the minimum.
+3. **When** the other voices called carried a small, real-looking timing signal. It gained +0.022 bits on 5 of 7 dates, and 0 of 200 circular shifts matched it. It passes the frozen rule. But it disappears under the planned misattribution check. Removing other-voice codas that start within 0.5 s of a wearer start leaves +0.004 bits (12 of 200 shifts as high). Those codas are not duplicates. Only 1 of 358 had gaps within 10 ms of the wearer's coda. They are overlapping starts. *After review (2026-12-22):* that removal check selects codas by the outcome, and removing codas 4.0–4.5 s before a wearer start also cuts the gain to +0.006, so on its own it does not isolate overlap. A post hoc nested test that uses only past information supports the same reading on the development dates. Another voice starting in the last 0.5 s adds +0.024 to M1 (share 0.000), and the other timing features then add −0.003. On the reused dates the remaining timing still adds +0.028 (see below). The signal says that the tagged whale tends to start a coda **while another whale's coda has just started**. That is chorusing or a shared trigger. It does not show a reply to something heard. *Corrected in [#902](https://github.com/DenisSergeevitch/whales2human/pull/902):* the tag rides on the wearer, so when the other voice's onset is recorded first on the wearer's tag, it had already reached the wearer. A follow-up test of that arrival order ([T-902](https://github.com/DenisSergeevitch/whales2human/pull/902)) found the excess larger after the wearer's start than before it (#902 is still open). (Earlier version: "because at 0.1–0.5 s the sound may not yet have reached the wearer.")
 
 ## What was asked, for someone new to whales
 
@@ -45,6 +45,36 @@ For scale, the wearer-history forecast M0 scores −4.0 to −5.3 bits per gap. 
 
 **Fitted pattern.** The timing coefficients agree across all seven folds. The hazard is *higher* while another voice's coda is in progress (+0.18 to +0.24 standardised). It is *lower* 1–2 s after another voice's coda ends (−0.25 to −0.47). The second pattern alone did not carry a gain above the minimum once the near-coincident starts were removed.
 
+### Post hoc, after review (2026-12-22): does the removal check isolate overlapping starts?
+
+The planned check removes codas selected by their closeness to a wearer start, which uses the outcome. Review showed that other removals cut the gain too. We ran three post hoc checks (`--review`). None of them changes a frozen verdict.
+
+**1. Other removal windows.** Timing M2−M1 after removing other-voice codas whose start lies at the stated offset from a wearer start (offset = wearer start − other start):
+
+| Removed | Codas | Timing M2−M1 |
+| --- | ---: | ---: |
+| \|offset\| < 0.5 s (planned) | 358 | +0.004 |
+| 0.5–1.0 s before | 104 | +0.010 |
+| 0.5–1.0 s after | 89 | +0.018 |
+| 1.0–2.5 s before or after (4 windows) | 26–46 | +0.023 to +0.040 |
+| 3.0–3.5 s before / after | 90 / 86 | +0.046 / +0.007 |
+| 4.0–4.5 s before / after | 142 / 131 | +0.006 / +0.011 |
+| 358 random codas (200 draws) | 358 | +0.018 (95% range +0.005 to +0.035) |
+
+The planned removal cuts the gain more than a random removal of the same size usually does, but windows several seconds away cut it nearly as much. **The removal check does not isolate overlapping starts.**
+
+**2. Nested test using only past information.** We added one feature to M1: *another voice started within the 0.5 s before this bin* (only starts before the bin). As a control, a second version used *started 4.0–4.5 s before*. Nulls are 200 circular shifts.
+
+| Comparison | Gain | Dates > 0 | Null 95th pct / share |
+| --- | ---: | ---: | ---: |
+| Started in the last 0.5 s, added to M1 | **+0.024** | 6/7 | +0.003 / 0.000 |
+| Control: started 4.0–4.5 s ago, added to M1 | +0.007 | 4/7 | +0.003 / 0.005 |
+| Remaining timing features after the 0.5 s feature (M2+s − M1+s) | **−0.003** | 3/7 | +0.005 / 0.375 |
+
+On the development dates the single "just started" feature carries the whole timing gain, and the in-progress and time-since-end features add nothing beyond it. That supports the overlapping-starts reading, now from a test that does not select codas by the outcome. **On the reused dates (fitted on development, not confirmation) it is less clean:** the 0.5 s feature adds +0.093, the 4.0–4.5 s control +0.046 and the remaining timing +0.028, so there other timing information remains above 0.02 bits.
+
+**3. Date-level uncertainty** (10,000 resamples of the seven date gains; mean without each date in brackets for the most influential): omnibus −0.000 (95% −0.123 to +0.096; without 2014-04-24 +0.055), timing +0.022 (−0.100 to +0.117; without 2014-04-24 +0.076), form −0.004 (−0.023 to +0.014). With seven dates, only form is narrow enough to bound a 0.02 bit gain.
+
 ### Secondary score on reused dates (not confirmation)
 
 The models were fitted on the seven development dates and scored once on 256 wearer gaps from the six already spent later dates and sw103a. These recordings were used before by other tests. They are out of sample only for this model.
@@ -75,7 +105,8 @@ The ten gaps where adding the other voices hurt the forecast most all come from 
 
 ## What this rules out, and what it does not
 
-- **Ruled out on these annotations:** a forecastable effect of the *content* of the other voices' codas (count and duration) on *when* the tag wearer calls next. This holds beyond the voices' timing and the wearer's own history. That bounds the single-cue failures above as a group, for this target.
+- **Ruled out on these annotations, in this model only:** a gain of 0.02 bits per gap or more from the *content* of the other voices' codas (count and duration) in forecasting *when* the tag wearer calls next, beyond the voices' timing and the wearer's own history (date-resampled 95% interval −0.023 to +0.014). Smaller effects, and effects this model family cannot represent, are not excluded. *(Corrected 2026-12-22 after review. The earlier text ruled out "a forecastable effect" of content and said it bounded the single-cue failures as a group.)*
+- **Not shown either way:** whether everything the other voices do together improves the forecast. The omnibus comparison failed its threshold, but its date interval (about −0.12 to +0.10) includes gains well above 0.02 bits.
 - **Not shown:** a listener response. The only timing gain came from codas starting within half a second of each other. The planned check removes it. Overlap alone cannot separate a response from a shared trigger. ([#902](https://github.com/DenisSergeevitch/whales2human/pull/902) tests the arrival order on the wearer's tag. Earlier version: "and the cue may not have arrived in time.")
 - **Not tested:** the form of the wearer's next coda (type, tempo), movement, or identified individual callers. "Other voices" pools every non-focal whale.
 
