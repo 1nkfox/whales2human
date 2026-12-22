@@ -429,6 +429,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1392 · Rival days and false names](id-veto.md)
 
+[T-1638 · Early grouping on one array only](id-oneanchor.md)
+
 [T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
@@ -8439,6 +8441,10 @@ recordings (3,969 label 1), 0 mismatches.
 Follow the [plan](opening-voice/plan.md) and [replay](../theories/failed/length-and-voice.md#replay).
 Expect 7/94 joint hits against 8/94 using opening twice. On separate
 tag data, mean absolute error rose from 1.2122 to 1.2162 seconds.
+
+## Three-role timing
+
+[Plan](three-cadence/plan.md) and [replay](../theories/failed/three-cadence.md#replay). Expect 66 bin pairs and 124 matched forecasts. [Queue extension](three-cadence/queue-plan.md) uses the same replay and checks 108/182 against 58.2% under adjacent gap shuffling and 21/45 vs 65/97 on consecutive forecasts.
 
 ## Duration and shape
 
@@ -39007,6 +39013,22 @@ python3 -I -B experiments/answer_order_specificity.py "$D"
 
 Look for 152 later slots, 13 opportunities and 96 admissible paths. None changes an eligible reply sign. The second script should find both cue directions on 8/19 earlier and 0/7 later excerpts with opportunities. It also checks a synthetic case in which the influence runs backwards. A second implementation used counts of positives and switches with fixed endpoints, another counted the support directly. Stop at calibration. Neither the agreement of the real path nor a tail for that path is needed.
 
+## Calls after leaving
+
+[Result](../theories/failed/calls-after-leaving.md) · [Expected output](calls-after-leaving/output.txt).
+`count` needs the 27 files named in [inputs.sha256](calls-after-leaving/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, checked by hash. `cover.py` needs the same files. The other two commands read no recording. Python 3 with numpy 2.3.5, scipy 1.16.3.
+
+```sh
+P="$D/env/bin/python"; E=experiments/calls-after-leaving
+(cd "$D" && sha256sum -c) < $E/inputs.sha256
+"$P" -I $E/supply.py count "$D/S06" "$D/retag.csv" tools/encounters.csv
+"$P" -I $E/cover.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/supply.py plant
+"$P" -I $E/recount.py
+```
+
+Expect 60 dives on dates already scored and 0 on the others, 6 of 20 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. An ear at 2 to 5 m before and 50 to 200 m after passes by mistake in 20% of worlds at 13 dates, and in 1% with the correction. Under a minute.
+
 ## Leaving or hearing
 
 [Result](../theories/failed/leaving-or-hearing.md) · [Plan](leaving-or-hearing/plan.md) · [Expected output](leaving-or-hearing/output.txt).
@@ -39612,6 +39634,8 @@ before the first click or after issue, respectively.
 | 091ab, separate | 50,241 | 499 | 438 | 61 | 6 |
 
 
+
+
 No duplicate times, competing links, exact copies of seven gaps or
 missing histories or outcomes. Starts must be within 3 s on #429's
 clock. The ten shifts per date gave one candidate in all (+30 s on
@@ -39694,6 +39718,17 @@ in order are change in absolute travel, next absolute travel and the
 earlier change. Summary columns follow that order. Bounds show maximum
 pair count then minimum and maximum wins.
 
+## Broken clocks
+
+[Plan](broken-clocks-plan.md) · [T-1627 · Broken trains](../theories/failed/broken-clocks.md) · Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -I experiments/broken_clocks.py ../clall.txt
+python -I experiments/broken_clocks_check.py ../clall.txt
+```
+
+Zero of ten candidate pairs matched. The positive control gave three separated minutes and the strongest cross-date decoy one. A separate endpoint-bin enumeration compared elapsed times directly and recovered zero candidate hits, 21 control origins and both additional ab origins.
+
 ## T-784 Depth surprise
 
 [Plan](depth-surprise-plan.md) · [Further checks](depth-surprise-check.md) · [Report](../theories/failed/depth-surprise.md)
@@ -39746,6 +39781,21 @@ and far only. Surrogate 0 and 1 use the primary and stricter screens.
 The three final summary values for exclusions are minimum, median
 and maximum across 99 draws (strict 54, 67, 77).
 
+## Down again
+
+[Result](../theories/failed/down-again.md) · [Plan](down-again/plan.md) · [Expected output](down-again/output.txt).
+Needs the same three files in `$D` as [Stay for food](#stay-for-food). The scorer checks their SHA-256. Python 3.13.5, numpy 2.5.5, pandas 3.1.2, rdata. No manual steps, under a minute each. No script prints a click time.
+
+```sh
+"$P" -I experiments/down-again/down_again.py "$D" --plan
+"$P" -I experiments/down-again/down_again.py "$D"
+"$P" -I experiments/down-again/checks.py "$D"
+"$P" -I experiments/down-again/recount.py "$D"
+"$P" -I experiments/down-again/depth_first_try.py "$D" --plan
+```
+
+Expect 57 hunts, a pause changed by -0%, p shorter .4674, and the same slope of -0.0034 from the recount. `checks.py` was chosen after the score. `depth_first_try.py` was set aside before scoring.
+
 ## T-799 Marked gaps
 [Plan](marked-break-plan.md) · [Report](../theories/failed/marked-break.md)
 
@@ -39767,6 +39817,17 @@ A/B order, block start on the alphabetical first tag clock in seconds,
 last history row IDs on A and B, target count and maximum gap, recent
 and stale changes in seconds, raw history estimate and three clipped
 predictions. Omit --details to suppress these lines.
+
+## Separate depths
+
+[Plan](separate-depths-plan.md) · [T-1633 · Depth and acoustic copies](../theories/failed/separate-depths.md) · Python 3.14.8.
+
+```sh
+python -I experiments/separate_depths.py ../clall.txt
+python -I experiments/separate_depths_check.py ../clall.txt
+```
+
+Seven of 258 retained minutes on 241 contained matching trains, versus zero on six clock shifts and 0/333 on five other dates. Independent binning and direct comparison of all eligible starts recovered the same seven minute numbers and all six denominators.
 
 ## T-825 Hidden returns
 
@@ -40075,3 +40136,62 @@ python3 -I experiments/received_dive.py "$D" --audio
 
 Expect cue, persistence and elapsed errors (1, 5, 0), rotation 42/1050 and recount 85 1 0. The independent recount uses manually transcribed windows. No user labeling required. The audio option checks first-channel transients and does not change predictions.
 
+## One body
+
+[Plan](one-body-plan.md) · [T-1628 · One body, two tags](../theories/current/one-body.md) · Python 3.14.8.
+
+```sh
+python -I experiments/one_body.py ../clall.txt
+python -I experiments/one_body_check.py ../clall.txt
+```
+
+For unequal rhythms the depth screen retained 0/57 minutes on one whale and 258/305 on two, against accepting all by rhythm alone. Independent binning by ceiling of elapsed time and the second smallest depth difference reproduced both nominal counts.
+
+## Med stop
+
+[Plan](med-stop-plan.md) · [T-1629 · Two-minute warning](../theories/failed/med-stop.md) · Python 3.14.8.
+
+```sh
+python -I experiments/med_stop.py ../clall.txt
+python -I experiments/med_stop_check.py ../clall.txt
+```
+
+Two of six B runs ended against 1.67 expected at the same age. Excess .056 missed the .20 target. The second program starts from each B run on its local clock, searches sorted warnings and recovers six opportunities, two ends and 1.667 expected.
+
+## First under
+
+[Plan](first-under-plan.md) · [T-1639 · The first shallow crossing](../theories/current/first-under.md) · Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+curl -fL https://raw.githubusercontent.com/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38a1/experiments/behaviour-labels/deployments.csv -o ../data/deployments.csv
+python -I experiments/first_under.py ../data --rows
+python -I experiments/first_under_check.py ../data
+```
+
+B crossed in 11/25 matched cases versus 1.5 expected. Only one date reached ten matches. Independent extraction with native 10 Hz indices and explicit one-second scans recovered the 7, 12 and 6 matches and all three expectations.
+
+## Company below
+
+[Result](../theories/failed/company-below.md) · [Plan](company-below/plan.md) · [Expected output](company-below/output.txt) · [Recount](company-below/recount-output.txt) · [After the score](company-below/after-score-output.txt) · [Leaving the surface](company-below/departure-output.txt).
+Needs `clall.txt` of S429C (417 MB) in `$D`. Only `departure.py` also needs the nine `.mat` files named in [inputs.sha256](company-below/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`. The programs check the hashes, the recount does not. Imports [companion_stop.py](companion-stop/companion_stop.py). Python 3.13, numpy 2.5.5, scipy 1.18.1. The score takes two minutes, each other part under one.
+
+```sh
+P="$D/env/bin/python"; E=experiments/company-below
+"$P" $E/company_below.py "$D/clall.txt" --plan
+"$P" $E/company_below.py "$D/clall.txt"
+"$P" $E/recount.py "$D/clall.txt"
+for part in windows clocks ends lead; do "$P" $E/after_score.py "$D/clall.txt" $part; done
+"$P" $E/departure.py "$D/clall.txt" "$D/S06"
+```
+
+Expect +1.25 min, p .0061. `after_score.py` and `departure.py` were written after the score. No step is manual.
+
+The second test, on other whales, needs only the table in this folder and takes seconds: [plan](company-below/plan-other-sea.md), [output](company-below/other-sea-output.txt), [recount](company-below/other-sea-recount-output.txt).
+
+```sh
+"$P" $E/other_sea.py $E/dives.csv --plan
+"$P" $E/other_sea.py $E/dives.csv
+"$P" $E/other_sea_recount.py $E/dives.csv
+```
+
+Expect 100 against 95.0 after, p .70, `not repeated`.
