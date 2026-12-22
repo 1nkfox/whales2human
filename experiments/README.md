@@ -30713,6 +30713,71 @@ python3 -I experiments/omnibus_near_onsets.py "$D/S19A/retag.csv"               
 
 Expect 7 dates, 13 tags, 151 tag-recordings, 1,116 wearer codas, 1,876 other-voice codas, 991 eligible wearer gaps and 17,417 bins (18 gaps over 30 s excluded). Date-mean gains in bits per wearer gap, with the 95th percentile of 200 nulls (seed 866): omnibus M3−M0 **−0.0002** (4/7 dates, null 95% +0.0031, share 0.105, fails). Timing M2−M1 **+0.0219** (5/7, without 2015-03-02 +0.0192, null 95% +0.0044, share 0.000, supported). Form M3−M2 **−0.0040** (4/7, null 95% −0.0023, share 0.150, fails). With the 358 other-voice codas starting within 0.5 s of a wearer start removed, the three gains are −0.0173, **+0.0043** (share 0.060, fails) and −0.0080. Reused dates (256 gaps): +0.1165, +0.1071 and +0.0087 as planned, and +0.0447, +0.0293 and +0.0167 post hoc with near starts removed. The checker prints the same counts and agrees on every date gain within 0.0003 bits. The null percentiles depend on the seed and NumPy's generator. `--review` (post hoc, after review) prints date-resampled 95% intervals (omnibus −0.1233 to +0.0962, timing −0.0998 to +0.1166, form −0.0232 to +0.0137), the mean without each date (omnibus without 2014-04-24 +0.0550), timing after each removal window (planned +0.0043; 0.5–1.0 s before +0.0096; 4.0–4.5 s before +0.0062; 358 random codas mean +0.0177, 2.5–97.5% +0.0051 to +0.0345), and the nested past-only test: started in the last 0.5 s M1s−M1 +0.0237 (6/7, share 0.000), control 4.0–4.5 s +0.0067 (share 0.005), remaining timing M2s−M1s −0.0031 (share 0.375); reused +0.0926, +0.0461 and +0.0278.
 
+## Ongoing click rhythm
+
+[T02 report](../theories/current/ongoing-rhythm.md) · [Plan](ongoing-rhythm-plan.md)
+· [Scorer](ongoing_rhythm.py) · [Second calculation](ongoing_rhythm_check.py)
+
+Keep originals and the per-event audit outside the checkout. Use `D` for
+that private directory. Retrieve the following originals via the linked
+source entries. Preserve names, including case. The scorer checks the
+selected SHA-256 values before analysis.
+
+| Directory under `D` | Files | Version check |
+| --- | --- | --- |
+| [S04](../SOURCES.md#s04-may-recordings) | All 21 [.xls and .flac pairs](#paired-tag-snr) from May 20 plus `sw143a_Coda_1` through `_9` from May 23, flat | [Sheets](inputs.sha256), [sound](may-audio.sha256), [additional views](sensor-shape.sha256) |
+| [Remote](../SOURCES.md#s62r-remote-codas) | All 33 `.WAV` and `.xls` pairs in the Remote rows of [this list](remote-shortage-files.tsv) | [Remote rows](paired-opening.sha256) |
+| [S07](../SOURCES.md#s07-wham-clips) | `1.wav` through `1501.wav`, WhAM DSWP release `a2e5d6d` | [219 clips](lead-runs/clips.sha256) and [the remainder](lead-runs/more.sha256) |
+| [S01](../SOURCES.md#s01-dominica-dialogues) | `sperm-whale-dialogues.csv` | [S01 dialogue row](inputs.sha256) |
+| [S19A](../SOURCES.md#s19a-retagged-deployment) | `dswp-2014-2016-retagged-maor-2025.csv` | [S19A row](audience-identity.sha256) |
+| [S81A](../SOURCES.md#s81a-april-annotations) | `Shane_Annotations.xlsx`, AllCodas, December 2023 | Ledger digest in the scorer |
+
+From the repository root, with Python 3.12 and FFmpeg on PATH (tested
+with Python 3.12.11 and 3.12.12, FFmpeg 7.1.1). Set `D` to an absolute
+path first. Choose a fresh name for the audit on subsequent runs.
+
+~~~sh
+python3.12 -m venv "$D/rhythm-env"
+PY="$D/rhythm-env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.13.1 xlrd==2.0.2 openpyxl==3.1.5
+"$PY" -I experiments/ongoing_rhythm.py "$D" --audit "$D/rhythm.jsonl"
+"$PY" -I experiments/ongoing_rhythm_check.py "$D" "$D/rhythm.jsonl"
+~~~
+
+The scorer prints, in order, absolute log changes for case and control,
+their difference and the signed case minus control log ratio. Expect
+S04 847 and Remote 1,184 marks. The longest S07 clip is 5.480604 s.
+The paired screen reuses [#1087](paired_snr.py) and should give 19 links
+including two possible outside cues, mean absolute changes 0.026672 vs
+0.029653 on A. The check independently decodes both entire FLACs,
+recomputes power by convolution and uses direct sliding dot products
+for all retained offsets on those two cues and two selected controls.
+It checks each peak and correlation against the audit. Expect 0.022446
+vs 0.027644 on B. No manual peak choices.
+
+The single-channel rows give the date group, credit (0, 1 or unknown),
+threshold, losses, controls with a prior match among retained cases and
+controls with both sides scorable. `overlap` lists omitted May views
+separately. For each template the match count includes the template
+itself. Remote files are 96 kHz. Filter order three, forward and backward,
+first channel only, nearest sample with up to 40 ms context each side.
+Both the post-window and the mark-free screen condition on later data.
+
+For phrases, use S01 local Whale 1 or explicit Focal in S19A, S81A and
+S04. Missing roles remain unresolved. Require positive intervals summing
+to duration within 0.5 ms. Keep unusable rows as blockers. Group by exact
+REC within tag (split sw061b00 by S01 onset within 0.1 ms as in
+[#1028](half-second/sections.py)), or by May file. All same-date tag
+views enter the dispute screen before dropping b19, b21 and b26.
+Use the [planned matching order](ongoing-rhythm-plan.md). Expect 23,
+24, 24 and 16 masked comparisons respectively, with 12 in `S04-trim`
+after the additional [#33](https://github.com/DenisSergeevitch/whales2human/pull/33)
+exclusions. Keep S01, S19A and S81A separate even where the scores match.
+The JSONL records the cue, both local row keys, pause, initial and final
+median gaps and any chosen control for each eligible exposed transition.
+It also records every single-view screen and the paired tracks. Do not
+commit it.
+
 ## Click order on two tags
 
 [T02 result](../theories/failed/click-order.md) · [plan](click-order-plan.md)
