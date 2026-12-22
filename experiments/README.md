@@ -11480,6 +11480,41 @@ listener's other dives. `checks.py` takes about a minute on a laptop, the others
 [recount.py](companion-stop/recount.py) is the independent recount written from the plan alone. It needs pandas and gives
 the same cases, −1.26 minutes and p = .0395.
 
+## A companion's last hunt
+
+[T-1369](../theories/failed/companion-depth.md) · [plan and definitions](companion-depth/plan.md) · expected output:
+[score](companion-depth/output.txt), [checks](companion-depth/checks.txt), [second program](companion-depth/recount.txt).
+Input: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), downloaded as in
+[Depth at click times](#depth-at-click-times) and kept outside the checkout. The scorer and the checks verify its SHA-256.
+Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
+
+```sh
+"$P" -I experiments/companion-depth/companion_depth.py "$D/S429C/clall.txt" --plan
+"$P" -I experiments/companion-depth/companion_depth.py "$D/S429C/clall.txt"
+for part in neighbours cases trend planted rest; do "$P" -I experiments/companion-depth/checks.py "$D/S429C/clall.txt" $part; done
+"$P" -I experiments/companion-depth/recount.py "$D/S429C/clall.txt"
+```
+
+Expect 137 cases, a slope of +0.274 with p1 = 0.0021 and the verdict SUPPORTED. The checks then undo it: on 90 cases the
+companion's latest hunt gives −0.009 and its next one, not yet begun, +0.471. Up to a minute each.
+
+## A shared hunting depth
+
+[T-1401](../theories/current/shared-layer.md) · [plan and definitions](shared-layer/plan.md) · expected output:
+[score](shared-layer/output.txt), [checks](shared-layer/checks.txt), [second program](shared-layer/recount.txt), [shared clicks](shared-layer/near.txt).
+Input: `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), as for [A companion's last hunt](#a-companions-last-hunt), whose program supplies the definition of a hunt.
+Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no packages. No manual steps.
+
+```sh
+"$P" -I experiments/shared-layer/shared_layer.py "$D/S429C/clall.txt" --plan
+"$P" -I experiments/shared-layer/shared_layer.py "$D/S429C/clall.txt"
+"$P" -I experiments/shared-layer/checks.py "$D/S429C/clall.txt"
+"$P" -I experiments/shared-layer/recount.py "$D/S429C/clall.txt"
+"$P" -I experiments/shared-layer/near.py "$D/S429C/clall.txt"
+```
+
+Expect +0.36 (p 0.0153) for pairs together, +0.10 (p 0.3036) for pairs apart and the verdict UNDECIDED. Up to a minute each.
+
 ## Sonar onset
 
 [T-1284](../theories/failed/sonar-on.md) · [plan](sonar-on/plan.md) · expected output:
@@ -35414,3 +35449,48 @@ P="$D/env/bin/python"; E=experiments/good-hunt
 
 Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
 
+## Two next moves
+
+[T-1398](../theories/failed/stop-or-turn-back.md). Two counts that decided whether a test was possible. Needs numpy and scipy, about 1.3 GB of downloads and one minute of computing. [Recorded outputs](two-next-moves-checks.md).
+
+```sh
+D="$PWD/../dive-inputs"; R="$PWD"; mkdir -p "$D/S06" "$D/S19A"
+curl -fLsS "https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2" |
+  python3 -c 'import json, sys; [print(x["id"], x["filename"]) for x in json.load(sys.stdin) if "prh" in x["filename"]]' |
+  while read -r id file; do
+    curl -fLsS "https://data.mendeley.com/datasets/msvscjgtfp/2/files/$id/file_downloaded" -o "$D/S06/$file"
+  done
+F=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$F" -o "$D/S19A/$F"
+(cd "$D" && shasum -a 256 -c --quiet "$R/experiments/called-off-dives.sha256")
+python3 -I experiments/neighbour_stops.py --gate   # needs no download
+python3 -I experiments/called_off_dives.py "$D"
+python3 -I experiments/two_next_moves_check.py "$D" experiments/beat-pace-trains.txt
+```
+
+Expected: 3 clear stops where the plan needs 30. 181 descents past 30 m, 159 of them fast, 1 turned back, 25 with a coda on the way down. 22 slow starts, 9 turned back.
+
+## Delayed reply window
+
+[Forecast](../theories/failed/reply-window.md) · [Plan](reply-window-plan.md).
+In an external D place the S01 dialogue CSV, S05 Haifa CSV and 27 S04
+worksheets as for [Early entry](#early-entry). No audio needed.
+Add S19A below. Run from the repository root with Python 3.14.8.
+
+```sh
+curl -fsSL --retry 2 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -m experiments.reply_window "$D" --details
+```
+
+Check the case totals 250, 61, 608 and 611. All seven original losses
+are in bits. Case lines give date, file, B anchor, latest A, B return
+(source rows including headers), one-based return bin, seconds since
+last A click at issue, later continuation flag and losses in header
+order. History → full, 3.230263 → 3.206682 and 3.813640 → 3.872988
+with dates weighted equally. The largest-file deletion follows each
+panel. Windows give observed and expected early then delayed counts.
+Double columns give B, B+A, B twice, B+fixed, B+onset, B+rotated,
+then B and B+A with less smoothing. No manual matching.
