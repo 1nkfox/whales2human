@@ -1,10 +1,12 @@
 """Usage: python3 -I experiments/gulf_codas_second.py --draw DIR DIR_7_JULY SHEETS KEY.csv
        python3 -I experiments/gulf_codas_second.py --join KEY.csv OUT.csv ANSWERS.csv ANSWERS.csv ANSWERS.csv
+       python3 -I experiments/gulf_codas_second.py --figure OUT.png
        python3 -I experiments/gulf_codas_second.py
 
 The second look of gulf-codas-second.md. --draw writes sheets of twelve pictures and the truth, --join puts the answers of the
-judges beside the truth into gulf-codas-second.csv, and no flag counts joins, order and the W01 rule among confirmed calls, and
-where one rhythm of 7 July returns. Needs numpy. --draw also needs scipy, matplotlib and the `flac` program.
+judges beside the truth into gulf-codas-second.csv, --figure draws the codas both accepted, and no flag counts joins, order and
+the W01 rule among confirmed calls, and where one rhythm of 7 July returns. Needs numpy. --figure and --draw also need matplotlib,
+--draw also scipy and the `flac` program.
 """
 
 import csv
@@ -176,10 +178,59 @@ def pair_and_two(path):
     n, a = Counter(), Counter()
     for r in csv.DictReader(open(path)):
         if r["kind"] == "coda" and r["clicks"] == "4":
-            g = [float(x) for x in r["gaps_ms"].split()]
             n[r["hour"]] += 1
-            a[r["hour"]] += all(lo <= x <= hi for x, (lo, hi) in zip(g, ((36, 65), (215, 300), (170, 290))))
+            a[r["hour"]] += close_pair([float(x) for x in r["gaps_ms"].split()])
     return n, a
+
+
+def close_pair(gaps):
+    """The rhythm of 7 July: a close pair and two wide gaps."""
+    return len(gaps) == 3 and all(lo <= x <= hi for x, (lo, hi) in zip(gaps, ((36, 65), (215, 300), (170, 290))))
+
+
+def figure(out):
+    """Click times of the codas both judges accepted, a row each, the hours one under another."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    yes = {(r["hour"], round(float(r["start"]), 3), r["clicks"]) for r in csv.DictReader(open(SECOND)) if r["what"] in ("loud", "both", "run") and r["yes"] == "2"}
+    by = {}
+    for r in csv.DictReader(open(G.CALLS)):
+        if r["kind"] == "coda" and (r["hour"], round(float(r["start"]), 3), r["clicks"]) in yes:
+            by.setdefault(r["hour"], []).append([float(x) for x in r["gaps_ms"].split()])
+    rich = [h for h in sorted(by) if len(by[h]) > 10]
+    groups = [(f"{h[8:10].lstrip('0')} {'June' if h[6] == '6' else 'July'}, {h[11:16]}", by[h]) for h in rich]
+    groups.append((f"the other {len(set(r['hour'] for r in csv.DictReader(open(G.HERE / "gulf-codas-hours.csv")))) - len(rich)} hours", [g for h in sorted(by) if h not in rich for g in by[h]]))
+    ink, soft, blue, orange = "#0b0b0b", "#52514e", "#2a78d6", "#eb6834"
+    fig, ax = plt.subplots(figsize=(8.4, 9.6), facecolor="#fcfcfb")
+    ax.set_facecolor("#fcfcfb")
+    y = 0
+    for name, rows in groups:
+        ax.text(-0.03, y + (len(rows) - 1) / 2, f"{name}\n{len(rows)} codas", ha="right", va="center", color=ink, fontsize=10)
+        for g in rows:
+            t = np.concatenate([[0], np.cumsum(g)]) / 1000
+            color = orange if close_pair(g) else blue
+            ax.plot(t[[0, -1]], [y, y], color=color, lw=0.7, alpha=0.45, zorder=1)
+            ax.plot(t, [y] * len(t), "o", ms=5.2, color=color, mec="#fcfcfb", mew=0.8, zorder=2)
+            y += 1
+        y += 2.5
+    for color, name in ((blue, "accepted by both judges"), (orange, "also has the rhythm heard on 7 July: a close pair and two wide gaps")):
+        ax.plot([], [], "o", ms=6, color=color, label=name)
+    ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 1.0), frameon=False, fontsize=10, labelcolor=ink, handletextpad=0.2, borderaxespad=0.2)
+    ax.set_ylim(y - 1.5, -1.5)
+    ax.set_xlim(-0.02, max(sum(g) for _, rows in groups for g in rows) / 1000 + 0.03)
+    ax.set_yticks([])
+    ax.set_xlabel("seconds from the first click", color=soft)
+    ax.tick_params(axis="x", colors=soft, length=0)
+    ax.grid(axis="x", color="#e6e5e1", lw=0.8)
+    ax.set_axisbelow(True)
+    for side in ax.spines.values():
+        side.set_visible(False)
+    fig.tight_layout()
+    fig.savefig(out, dpi=130, facecolor=fig.get_facecolor())
+    print({n: len(r) for n, r in groups}, "of them with the rhythm", {n: sum(map(close_pair, r)) for n, r in groups})
 
 
 if __name__ == "__main__":
@@ -187,6 +238,8 @@ if __name__ == "__main__":
         sheets(*sys.argv[2:])
     elif sys.argv[1:2] == ["--join"] and len(sys.argv) == 7:
         join(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif sys.argv[1:2] == ["--figure"] and len(sys.argv) == 3:
+        figure(sys.argv[2])
     elif len(sys.argv) == 1:
         score()
     else:
