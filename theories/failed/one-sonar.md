@@ -2,9 +2,9 @@
 
 @AndreyBobrov with Claude Code (Claude Opus 5.6) · [#1755](https://github.com/DenisSergeevitch/whales2human/pull/1755) · 22 December 2026 · [Plan, committed before the score](../../experiments/one-sonar/plan.md) · [Output](../../experiments/one-sonar/output.txt) · [Replay](../../experiments/one-sonar/README.md)
 
-**No.** A whale could rest its own sonar and use the echoes of its companion's clicks. Then both would be silent at once less often than by chance. They were not: **1.09 times chance (1.00 to 1.18)** in 39 hours of joint hunting. Had a fifth of the silences been fitted to the companion's clicks, the test would have found it in 86% of simulated worlds.
+**No sign of it.** A whale could rest its own sonar and use the echoes of its companion's clicks. Then both would be silent at once less often than by chance. They were not: 1.09 times chance as planned, and 1.07 to 1.11 when chance keeps the phase of the dive.
 
-**By the letter of the plan the reading is "silent together" (p = .016). We do not take it as a response to the companion.** The excess sits near the ends of joint hunts, where both whales are silent more often anyway, and it leans on one episode. Without the last five minutes of each joint hunt the ratio is 0.99 (0.92 to 1.07).
+**Whether they fall silent *together* is inconclusive. The plan's reading "silent together" (p = .016) is withdrawn.** Its chance level rolled one record by minutes and ignored that companions dive in step. That alone can give such a result. @RenatBogdanov made this objection in [review](https://github.com/DenisSergeevitch/whales2human/pull/1755), and it is right. The first version of this page named the fault but still led with the planned reading.
 
 This is exploratory. All nine dates had been used for other questions.
 
@@ -16,11 +16,11 @@ The nearest work is [T-1255](neighbour-clicks.md): on untagged whales, pauses di
 
 ## Result
 
-[S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), 86 stretches of joint hunting, 14 pairs, nine dates. A whale is silent in a gap of 5 s or more between its clicks. Chance comes from rolling one record by 1 to 5 minutes.
+[S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), 86 stretches of joint hunting, 14 pairs, nine dates. A whale is silent in a gap of 5 s or more between its clicks. Chance comes from rolling one record by 1 to 5 minutes, as planned. **This does not keep the phase of the dive, so read the ratios as a description and not the p values.**
 
 | | Both silent, s | By chance, s | Ratio (95%) | p high |
 | --- | ---: | ---: | ---: | ---: |
-| **Near pairs, mean over dates** | 3,711 | 3,258 | **1.09 (1.00–1.18)** | **.016** |
+| **Near pairs, mean over dates** | 3,711 | 3,258 | **1.09 (1.00–1.18)** | .016, not valid |
 | Three dates whose lists hold feeding buzzes | 2,201 | 1,760 | 1.35 (1.14–1.59) | .0001 |
 | The other six dates | 1,510 | 1,497 | 0.98 (0.89–1.08) | .61 |
 | Pairs 5 to 54 km apart, two dates | 960 | 1,007 | 0.80 (0.64–0.98) | .996 |
@@ -28,6 +28,18 @@ The nearest work is [T-1255](neighbour-clicks.md): on untagged whales, pauses di
 - **Without any one date** the ratio is 1.01 to 1.12. The 1.01 is without 2021.
 - **The far pairs failed as a control.** They should give 1. A recount traced the 0.80 to a single stretch: the other twelve give 1.03. So this row says nothing.
 - **Six of the nine dates list no fast clicks.** There a gap may be a feeding buzz and no silence.
+
+## Chance that keeps the phase of the dive
+
+*Added in review, after the score.* The companion's silences were replaced by those of its **other dives** on that date, at the same time since the dive began or before it ended ([code](../../experiments/one-sonar/phase.py), [output](../../experiments/one-sonar/phase-output.txt)). Made-up whales that only dive in step then give 1.00, with 1 to 2% false calls.
+
+| Near pairs | Ratio (95%) | p high | Without any one date |
+| --- | ---: | ---: | ---: |
+| Same time since the dive began | 1.11 (1.00–1.22) | .023 | 1.02 to 1.14 |
+| **Same time before the dive ended** | **1.07 (0.97–1.18)** | **.062** | 1.00 to 1.09 |
+
+- **"Silent together" does not hold.** Matched to the end of the dive, where the long silences are, it misses the limit, and without 2021 it is 1.00.
+- **Taking turns is still not seen.** If a fifth of the silences that meet were dropped, this test would give about 0.91. Both lower limits are above that.
 
 ## Where the excess sits
 
@@ -48,7 +60,7 @@ All of this was found after the score ([checks](../../experiments/one-sonar/chec
 
 **Rolling a record by a few minutes does not keep the phase of the dive.** In the recount, made-up whales that ignore each other but dive in step gave 1.06 and a false "together" in 9 of 25 worlds. Our own simulations rolled one record away first and could not show this. Whales of *different dates* set side by side do not show it either: they gave 1.00, with 3 to 4% false calls, because they do not dive in step.
 
-The cure is to leave out the ends of dives, or to compare silences at the same time since the dive began.
+The cure is to compare with other dives of the same whale at the same time from the start and from the end, as [above](#chance-that-keeps-the-phase-of-the-dive).
 
 ## What this does not show
 
