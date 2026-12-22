@@ -38,6 +38,6 @@ for tag, g in d.groupby("Tag"):
     mine, other = v[v[:, 0] == 1, 1:], v[v[:, 0] == 0, 1:]
     if min(len(mine), len(other)) >= 15:
         rows.append((tag, len(mine), len(other), *(scipy.stats.mannwhitneyu(mine[:, k], other[:, k])[0] / len(mine) / len(other) for k in range(3))))
-t = pd.DataFrame(rows, columns=["tag", "own", "others", *names]).round(2)
-print(t.to_string(index=False))
+t = pd.DataFrame(rows, columns=["tag", "own", "others", *names])
+print(t.round(3).to_string(index=False))
 print("mean over tags:", ", ".join(f"{n} {t[n].mean():.2f}" for n in names), f"| tags above 0.7: {int((t[names] > .7).any(axis=1).sum())} of {len(t)}")

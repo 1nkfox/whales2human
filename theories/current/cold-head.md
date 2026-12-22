@@ -41,7 +41,7 @@ With the cut the largest shift is 2.2%, but then it can hardly be otherwise.
 
 The 14 named wearers range from 2.83 to 3.89 ms. Put in order, 6 of 13 neighbors differ by less than 2%. TWEAK (2.91) and TBB (2.92) cannot be told apart, nor can ATWOOD and SAM (both 3.09), or SALLY (3.15) and LAIUS (3.16).
 
-**Can the shaking of the tag settle whose call it was?** [T-71](voice-marker.md) proposed it: a whale's own click should make its tag flutter. We looked, and **at 10 samples a second it does not help.** Three measures of shaking during a coda tell the wearer's own codas from those of others with an AUC of 0.52 to 0.54, where 0.5 is a coin. None of 19 tags is above 0.7 ([flutter.py](../../experiments/cold-head/flutter.py)). The 37 codas that both SALLY and TBB are credited with on 29 April 2014 stay open. Faster records of the same tags might do better. They are not public.
+**Can the shaking of the tag settle whose call it was?** [T-71](voice-marker.md) proposed it: a whale's own click should make its tag flutter. We looked, and **at 10 to 12.5 samples a second it does not help.** Three measures of shaking during a coda tell the wearer's own codas from those of others with an AUC of 0.52 to 0.54, where 0.5 is a coin. One of 19 tags is above 0.7, and only by one measure: sw097a with 0.703, on 15 own codas and 29 others. An earlier version said none, because the program rounded before it counted. The test takes the wearer label as the truth. Where labels are wrong, as they seem to be on sw106a, that lowers the AUC too ([flutter.py](../../experiments/cold-head/flutter.py)). The 37 codas that both SALLY and TBB are credited with on 29 April 2014 stay open. Faster records of the same tags might do better. They are not public.
 
 ## What to do with it
 
