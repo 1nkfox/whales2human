@@ -6,10 +6,10 @@ import itertools
 import runpy
 import sys
 import warnings
-from functools import partial
 from collections import Counter
 from dataclasses import replace
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +22,7 @@ FILES = [
     ("Manuscript_mtab_etab.Rd", "966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb"),
     ("Supplementary_data.Rdata", "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"),
 ]
-print = partial(print, file=sys.stderr)
+log = partial(print, file=sys.stderr)
 STEP = np.log(1.25)
 SHIFTS = (-15, 0, 15)
 
@@ -53,7 +53,8 @@ def read(folder, test):
                 mask &= raw <= stop.timestamp()
             assert np.nanmin(x) >= 0 and (not test or np.nanmax(x) <= 1)
             tags[suffix] = Tag(t, g.index.to_numpy(int), z, s, np.minimum(x, 1), mask)
-            print("tag, boundaries, in period", suffix, len(g), int(mask.sum()))
+            log("tag, first/last UTC table date, boundaries, in period", suffix,
+                *(datetime.fromtimestamp(v, UTC).date() for v in raw[[0, -1]]), len(g), int(mask.sum()))
     return tags
 
 
@@ -117,7 +118,7 @@ def windows(tags, groups, shift=0):
                                  features=features))
                 screen[f"kept X={x}"] += 1
         assert sum(screen.values()) == sum(len(tags[n].time) for n in names)
-        print("screen", shift, group, sum(screen.values()), dict(screen))
+        log("screen", shift, group, sum(screen.values()), dict(screen))
     return pd.DataFrame(rows)
 
 
@@ -150,9 +151,10 @@ def rotation(d, observed):
         assert abs(saves[0] - g.gain.sum()) < 1e-10
         draws += rng.choice(saves, len(draws)) / (4 * (d.group == g.group.iloc[0]).sum())
     hits = int((draws >= observed - 1e-12).sum())
-    print("rotations movable / mixed / mean / >= observed / tail",
+    log("rotations movable / mixed / mean / >= observed / tail",
           movable, mixed, draws.mean(), hits, (hits+1)/2000)
     return (hits+1)/2000
+
 
 def clock_check(views):
     grids = []
@@ -166,11 +168,11 @@ def clock_check(views):
             g = table.loc[idx]
             assert g.Y.equals(ref.Y)
             gains.append(g.gain.mean())
-            print("clock / pair / shared / changed row,X,call / gain", s, group, len(g),
+            log("clock / pair / shared / changed row,X,call / gain", s, group, len(g),
                   *(g[k].ne(ref[k]).sum() for k in ["ar", "X", "miss_F"]), gains[-1])
         grids.append(gains)
     scores = np.mean(list(itertools.product(*grids)), axis=1)
-    print("81 clocks, min / max / positive", scores.min(), scores.max(), (scores > 0).sum())
+    log("81 clocks, min / max / positive", scores.min(), scores.max(), (scores > 0).sum())
     return scores.min()
 
 
@@ -180,7 +182,7 @@ def instruments(tags):
     t, ia, ib = np.intersect1d(a.time, b.time, return_indices=True)
     assert (np.diff(t) == 600).all()
     counts, examples = Counter(), {}
-    for i, j in zip(ia[:-2], ib[:-2]):
+    for k, (i, j) in enumerate(zip(ia[:-2], ib[:-2])):
         if not all(np.isfinite(g.depth[k:k+3]).all() and np.isfinite(g.strokes[k:k+2]).all()
                    for g, k in [(a, i), (b, j)]):
             counts["missing"] += 1
@@ -196,49 +198,58 @@ def instruments(tags):
         counts["different depth order"] += da != db
         counts["swap strokes at a depth"] += ya != event((sb, da))
         counts["swap strokes at b depth"] += yb != event((sa, db))
+        # Post-score checks for overlapping windows and ties.
+        counts["grid", k % 2] += 1
+        counts["disagree", k % 2] += ya != yb
+        if sa and sb and da and db:
+            counts["no ties"] += 1
+            counts["disagree without ties"] += ya != yb
         if ya != yb:
             kind = ("both" if sa != sb and da != db else "strokes" if sa != sb else "depth")
             counts[kind] += 1
-            examples.setdefault(kind, (a.row[i], b.row[j], sa, da, sb, db))
-    print("248 shared boundaries / windows", len(t), len(t)-2, dict(counts))
-    print("248 examples a,b rows and orders", examples)
+            examples.setdefault(kind, (int(a.row[i]), int(b.row[j]), sa, da, sb, db))
+    log("248 shared boundaries / windows", len(t), len(t)-2, dict(counts))
+    log("248 examples a,b rows and orders", examples)
 
 
 def report(d, minimum):
     g = d.groupby("group")
     means = g[["loss_H", "loss_C", "loss_F", "gain", "slope"]].mean()
     avg = means.mean()
-    print("counts and earlier behavior", d.groupby(["group", "X"])[["pre", "prior", "Y"]].sum(),
+    log("counts and earlier behavior", d.groupby(["group", "X"])[["pre", "prior", "Y"]].sum(),
           d.groupby("X")[["pre", "prior", "Y"]].sum(), sep="\n")
-    print("cases, events", len(d), d.Y.sum(), "lag", d.lag.min(), d.lag.max(),
+    log("cases, events", len(d), d.Y.sum(), "lag", d.lag.min(), d.lag.max(),
           "ties stroke, depth, either", (d.stroke == 0).sum(), (d.depth == 0).sum(),
           ((d.stroke == 0) | (d.depth == 0)).sum())
-    print("by direction", d.groupby("B").gain.agg(["size", "mean"]), sep="\n")
-    print("misses", g[["miss_H", "miss_C", "miss_F"]].sum(), sep="\n")
-    print("corrected / introduced", ((d.miss_F == 0) & (d.miss_C == 1)).sum(),
+    log("by direction", d.groupby("B").gain.agg(["size", "mean"]), sep="\n")
+    log("misses", g[["miss_H", "miss_C", "miss_F"]].sum(), sep="\n")
+    log("corrected / introduced", ((d.miss_F == 0) & (d.miss_C == 1)).sum(),
           ((d.miss_F == 1) & (d.miss_C == 0)).sum())
-    print("mean by pair", means, "equal pairs", avg, sep="\n")
+    log("mean by pair", means, "equal pairs", avg, sep="\n")
+    if avg.gain <= 0:
+        # Concave gain starts at zero. Beyond STEP it cannot be positive.
+        log("upper bound on gain for any nonnegative weight", max(0, -STEP*avg.slope))
     gains = means.gain
     omit = (gains.sum()-gains)/3
     resamples = np.mean(list(itertools.product(gains, repeat=4)), axis=1)
-    print("omit each", omit, "resamples", np.quantile(resamples, [.025, .975]))
+    log("omit each", omit, "resamples", np.quantile(resamples, [.025, .975]))
     guards = []
     for label, sub in (("prior zero", d[d.prior == 0]), ("even", d[d.parity == 0]),
                        ("odd", d[d.parity == 1])):
         assert sub.group.nunique() == 4
         guards.append(sub.groupby("group").gain.mean().mean())
-        print(label, len(sub), sub.Y.sum(), guards[-1])
-    print("examples", d.loc[[d.gain.idxmin(), d.gain.idxmax()]].T)
+        log(label, len(sub), sub.Y.sum(), guards[-1])
+    log("examples", d.loc[[d.gain.idxmin(), d.gain.idxmax()]].T)
     tail = rotation(d, avg.gain)
     if (len(means) < 4 or g.size().min() < 100 or g.Y.sum().min() < 20 or
             pd.crosstab(d.group, d.X).reindex(columns=[0, 1], fill_value=0).min().min() < 20):
-        print("Inconclusive on support")
+        log("Inconclusive on support")
     elif avg.gain < .001 or avg.loss_H <= avg.loss_F or (gains > 0).sum() < 3:
-        print("Retire the update")
+        log("Retire the update")
     elif min(*guards, gains["241"], omit.min(), minimum) > 0 and tail <= .05:
-        print("Candidate on reused deployments")
+        log("Candidate on reused deployments")
     else:
-        print("Inconclusive on controls")
+        log("Inconclusive on controls")
 
 
 def main():
@@ -250,7 +261,7 @@ def main():
     train = windows(read(args.folder, False), base["TRAIN"])
     x = np.stack(train.features)
     models = fit(x[:, :11], train.Y.to_numpy()), fit(x, train.Y.to_numpy()), fit(x, train.X.to_numpy())
-    print("training", train.groupby("group").Y.agg(["size", "sum"]))
+    log("training", train.groupby("group").Y.agg(["size", "sum"]))
     tags = read(args.folder, True)
     views = {s: score(windows(tags, base["TEST"], s), models) for s in SHIFTS}
     report(views[0], clock_check(views))
