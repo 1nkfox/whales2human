@@ -35,3 +35,7 @@
    original 11 s spacing rule applied within this subset. A rotation
    that often ties or wins would leave little reason to prefer the
    actual timing. A rare win would still require fresh recordings.
+   **Result.** 33 of 1,008 rotations tied or beat the actual gain.
+   The mean rotated gain was still +0.030399. Just 11 forecasts
+   remained after spacing. Preserve this small, opposite-direction
+   lead for new pairs. The original prediction stays retired.

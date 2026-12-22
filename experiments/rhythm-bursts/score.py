@@ -237,14 +237,15 @@ class Comparison:
         with path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow("date row previous s19 prior_s19 change observed history augmented "
-                            "history_loss augmented_loss earlier_gain".split())
+                            "history_loss augmented_loss earlier_gain recording issue slope".split())
             for index, event in enumerate(events):
                 observed = self.observed[index]
                 history, augmented = self.history[index], self.augmented[index]
                 writer.writerow([self.dates[index], event.row, event.previous, event.s19,
                                  event.prior_s19, event.change, observed, history, augmented,
                                  (observed-history)**2, (observed-augmented)**2,
-                                 earlier_gains.get(event.row)])
+                                 earlier_gains.get(event.row), event.recording, event.fifth,
+                                 self.slopes[self.folds[index]]])
 
 
 def challenges(events, primary, path):

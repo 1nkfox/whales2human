@@ -4,7 +4,7 @@ import csv
 import sys
 from collections import defaultdict
 from decimal import Decimal
-from itertools import accumulate
+from itertools import accumulate, product
 from pathlib import Path
 from runpy import run_path
 from statistics import mean
@@ -44,6 +44,39 @@ def breakdown(label, groups):
         history, augmented, earlier = map(mean, zip(*(losses for tag, losses in daily.items() if tag != omit)))
         print("omit", omit, "history, augmented, gain, earlier gain",
               history, augmented, history-augmented, earlier)
+
+
+def displace(groups):
+    """Shift held-out change counts within excerpts, keeping all other inputs fixed."""
+    alternatives = []
+    movable = spaced = 0
+    for records in groups.values():
+        excerpts = defaultdict(list)
+        last = Decimal("-Infinity")
+        for record in records:
+            issue = Decimal(record["issue"])
+            if issue - last >= 11:
+                last = issue
+                spaced += 1
+            excerpts[record["recording"]].append(record)
+        for excerpt in excerpts.values():
+            changes = [int(record["change"]) for record in excerpt]
+            if len(set(changes)) > 1:
+                movable += len(changes)
+            gains = []
+            for offset in range(len(excerpt)):
+                total = 0
+                for index, record in enumerate(excerpt):
+                    difference = changes[index-offset] - changes[index]
+                    prediction = float(record["augmented"]) + float(record["slope"]) * difference
+                    total += float(record["history_loss"]) - (float(record["observed"])-prediction)**2
+                gains.append(total / len(records) / len(groups))
+            alternatives.append(gains)
+    observed = sum(gains[0] for gains in alternatives)
+    scores = [sum(values) for values in product(*alternatives)]
+    print("Linked excerpts, movable, spaced", len(alternatives), movable, spaced)
+    print("Actual gain, mean over offsets, at least as good, combinations",
+          observed, mean(scores), sum(score >= observed - 1e-12 for score in scores), len(scores))
 
 
 def audit(root, forecast_path):
@@ -120,6 +153,7 @@ def audit(root, forecast_path):
                 both_links[calls[now].tag].append(record)
     breakdown("current", current_links)
     breakdown("both", both_links)
+    displace(current_links)
 
 
 if __name__ == "__main__":
