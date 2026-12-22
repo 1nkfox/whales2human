@@ -86,7 +86,7 @@ def main():
         for speed in (FAST, 3.0):
             gone = depth / speed > delay
             use_ok = use & np.isfinite(depth)
-            by = [gone[use_ok & (np.array(dates) == d)] for d in set(dates)]
+            by = [gone[use_ok & (np.array(dates) == d)] for d in sorted(set(dates))]
             by = [v for v in by if len(v)]
             boot = [np.mean(np.concatenate([by[k] for k in rng.integers(len(by), size=len(by))])) for _ in range(4999)]
             share, low = gone[use_ok].mean(), np.quantile(boot, .05)
@@ -99,7 +99,9 @@ def main():
     print(f"  second whale's depth at its first click: median {np.nanmedian(depth):.0f} m; delay: median {np.median(delay):.0f} s")
     slack = depth / FAST - delay
     late = ~(slack > 0) & np.isfinite(depth)
-    print(f"  the {late.sum()} that could have heard it first: they left {', '.join(f'{-v:.0f}' for v in sorted(slack[late], reverse=True))} s after it at the earliest")
+    after = -slack[late]        # counts only: single delays are not ours to publish
+    print(f"  the {late.sum()} that could have heard it first left at the earliest within 1 min {(after < 60).sum()}, "
+          f"1 to 3 min {((after >= 60) & (after < 180)).sum()}, later {(after >= 180).sum()}")
 
 
 if __name__ == "__main__":

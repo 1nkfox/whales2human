@@ -3,15 +3,15 @@ $ first_click_cue.py clall.txt --plan
   sw14_119 1, sw15_061 3, sw15_078 4, sw15_090 4, sw15_091 4, sw18_140 5, sw21_215 1, sw02_254 10, sw19_241 6
 
 $ first_click_cue.py clall.txt
-  all               at 2 m/s: already gone in 14 of 38 (37%, dates resampled at least 22%)  -> it may be
+  all               at 2 m/s: already gone in 14 of 38 (37%, dates resampled at least 21%)  -> it may be
   all               at 3 m/s: already gone in 12 of 38 (32%, dates resampled at least 17%)
   on both lists     at 2 m/s: already gone in 9 of 13 (69%, dates resampled at least 43%)
   on both lists     at 3 m/s: already gone in 8 of 13 (62%, dates resampled at least 38%)
   on one list only  at 2 m/s: already gone in 5 of 25 (20%, dates resampled at least 12%)
-  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 5%)
+  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 6%)
   one whale's day moved by 20 to 90 min: 19 joint starts instead of 38 (as many in 0 of 199), already gone in 18% (as often in 9 of 199)
   second whale's depth at its first click: median 216 m; delay: median 172 s
-  the 24 that could have heard it first: they left 6, 14, 28, 40, 51, 67, 96, 97, 115, 150, 159, 162, 242, 273, 274, 295, 311, 315, 336, 350, 373, 376, 456, 458 s after it at the earliest
+  the 24 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 12
 
 $ checks.py clall.txt, then 600, then 300 strangers
 silence of 300 s, companions
