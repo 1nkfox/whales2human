@@ -37775,3 +37775,16 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+## Fast opening at every deep coda
+
+[Failed theory](../theories/failed/w02-every-coda.md) · [plan](caller-dive-plan.md) · @aklto. At every eligible wearer coda deeper than 10 m, does W02's fast opening add to a movement rival (depth, vertical speed, pitch, horizontal-speed proxy, time since the surface, maximum depth) for still being away 20 minutes later? Fit on the seven development dates, scored once on the later [S19A](../SOURCES.md#s19a-retagged-deployment) tags with [S06](../SOURCES.md#s06-depth-and-posture) pressure and pitch. The scripts check the S19A SHA-256 and each prh file against `inputs.sha256` plus the list given (`w02-later.sha256` holds sw134a). NumPy, SciPy and pandas.
+
+```sh
+python3 -I experiments/caller_dive_inventory.py "$D/S01/retag.csv" "$D/S06"
+python3 -I experiments/caller_dive.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256 --dev
+python3 -I experiments/caller_dive.py "$D/S01/retag.csv" "$D/S06" experiments/w02-later.sha256 --held
+python3 -I experiments/caller_dive_recount.py "$D/S01/retag.csv" "$D/S06"
+```
+
+The inventory reads no outcome. `--dev` prints 574 development codas in 46 excursions and leave-one-date-out gains with mean +0.04127 (6 of 7 positive). `--held` prints 947 eligible, 173 excluded, 200 held-out codas in 20 excursions on 6 dates, log loss 0.07427 against 0.10011, gain **−0.02584**, 18 clusters, interval −0.07717 to +0.01431, `VERDICT: FAILED`, then the non-deciding readouts, counterexamples and a post hoc movement split (62/62 and 0/32). The recount prints the same counts, gain and date gains, 18 clusters, its own bootstrap (seed 12345, 4,000 draws: −0.07476 to +0.01538) and `RECOUNT VERDICT: FAILED`. These are reused dates, so this is not an unseen test.
+

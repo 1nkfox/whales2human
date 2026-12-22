@@ -68,6 +68,8 @@ The two trips the sound won against the 0.9 m/s movement rule had descent speeds
 
 The [record-end check](dive-right-edge.md) found no additional annotated wearer forecasts after dropping the fixed 1,205-second follow-up gate on the development tags.
 
+[At every deep coda](../theories/failed/w02-every-coda.md), not just the first per excursion, the opening fitted on the development dates made a movement model worse on the later dates (200 codas, 20 excursions, −0.026 nats). Every slower opening followed by a long stay there was made while sinking (counted post hoc).
+
 ## How we read the tag
 
 - Use the development dates and usable tag-wearer assignments with at least five clicks. Exclude ambiguous duplicate assignments and conflicting click times. An excursion runs between sustained visits to the shallow band. Require at least 20 minutes plus five seconds of future coverage.

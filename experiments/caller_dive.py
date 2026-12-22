@@ -381,6 +381,12 @@ def main():
         tab[(e["fast"], e["away"])] += 1
     print(f"held-out codas fast&away {tab[(1, 1)]}, fast&back {tab[(1, 0)]}, "
           f"slower&away {tab[(0, 1)]}, slower&back {tab[(0, 0)]}")
+    # Post hoc (added after the held-out result): movement of the slower openings.
+    sa = [e for e in held if not e["fast"] and e["away"]]
+    sb = [e for e in held if not e["fast"] and not e["away"]]
+    print(f"post hoc: slower&away descending >=0.5 m/s {sum(e['vz'] >= 0.5 for e in sa)}/{len(sa)}, "
+          f"median vz {np.median([e['vz'] for e in sa]):+.2f}; slower&back descending >=0.5 m/s "
+          f"{sum(e['vz'] >= 0.5 for e in sb)}/{len(sb)}, median vz {np.median([e['vz'] for e in sb]):+.2f}")
 
 
 if __name__ == "__main__":
