@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427). No discovery changed and the progress bar is unchanged. [Weber's law](theories/current/weber.md) could not be tested on the catalogues, because marking errors are nearly as large as the scatter of the gaps.*
+
 *Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls with a slow ending. A separate result covers Dominica calls without a slow ending: there it stays alike for some seconds within one caller. Both are exploratory.*
 
 *Reviewed 2026-12-22 in [#1409](https://github.com/DenisSergeevitch/whales2human/pull/1409). No discovery changed and the progress bar is unchanged. [Fewer clicks at the weekend](theories/failed/weekend.md) off Dominica did not repeat on other Caribbean dates, and the Pacific control showed the same size.*
@@ -1438,6 +1440,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1184](https://github.com/DenisSergeevitch/whales2human/pull/1184). No discovery changed. [T-1184](theories/failed/depth-shrink.md) This replacement failed. Depth still lost with the fuller context.*
 
+*Reviewed 2026-12-22 in [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423). No discovery changed. [T-1423](theories/failed/id-presence.md) The repertoire advantage failed.*
+
 *Reviewed 2026-12-21 in [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067). No discovery changed. [T-1067](theories/failed/spectrum-phase.md) — Recent motion was tested against caller labels. No listener claim follows.*
 
 *Reviewed 2026-12-21 in [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068). No discovery changed. In [remote join](theories/current/remote-join.md), T-737's joining excess was scored on the CETI 2022–23 remote recordings with T-1056's pulse-interval listeners. The result is inconclusive: no detectable excess (HR 1.11, profile 0.69–1.76; the interval still allows up to 1.76), while the same fit shows the shortage after coda ends (HR 0.45, 0.25–0.77). Post hoc checks after an internal review show that each of four other treatments of unknown codas lowers the HR, so the verdict is the outcome most favourable to joining among them. Listener identity is inferred, and missed overlapping codas, which T-129's CETI23 overlap deficit (0.794) is consistent with, could hide joining; that rival is not excluded. (Earlier version of this entry: "inconclusive under the frozen rule, with no sign of the excess".) On the 2018 tags, the same audio cue screen leaves T-737's excess at HR 1.08 on only 6 starts (@abarsegov, post hoc), so the remote contrast may come from which onsets the screen admits.*
@@ -1451,6 +1455,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1414](https://github.com/DenisSergeevitch/whales2human/pull/1414). No discovery changed. [T-1414](theories/failed/id-pair.md) The stable gain criterion failed.*
 
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
+
+*Reviewed 2026-12-22 in [#1430](https://github.com/DenisSergeevitch/whales2human/pull/1430). No discovery changed. [T-1430](theories/current/id-refine.md) The planned shuffle criterion failed. We judged the evidence inconclusive after scoring because no tie could exchange offsets across labels.*
 
 *Reviewed 2026-12-22 in [#1194](https://github.com/DenisSergeevitch/whales2human/pull/1194). No discovery changed. [T-1194](theories/current/unit-convergence.md) One date at each end is inconclusive.*
 
@@ -1990,6 +1996,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1065](https://github.com/DenisSergeevitch/whales2human/pull/1065). No discovery changed. [T-1065](theories/current/spectrum-depth.md) — The [context check](experiments/depth-context/README.md) reverses the depth gain across dates with recent labels. Within-tag improvement cannot isolate pressure or establish a recipient response.*
 
 *Reviewed 2026-12-22 in [#1186](https://github.com/DenisSergeevitch/whales2human/pull/1186). No discovery changed. [T-1186](theories/failed/repair-turn.md) The prediction failed. Forward minus reverse was only +.060 points.*
+
+*Reviewed 2026-12-22 in [#1424](https://github.com/DenisSergeevitch/whales2human/pull/1424). No discovery changed. [T-1424](theories/failed/id-retag.md) No reliable cross-tag advantage.*
 
 *Reviewed 2026-12-22 in [#1070](https://github.com/DenisSergeevitch/whales2human/pull/1070). No discovery changed. [T-1070](theories/failed/entry-deferral.md) tested conditional delays in later returns and found no support for deferral. [Sensitivity analysis](experiments/deferral/README.md) shows the reverse sign depends on reuse and date selection.*
 
