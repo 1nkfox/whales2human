@@ -37,3 +37,7 @@ Run `python3 -I experiments/off-beat-audit/audit.py "$D"` with NumPy and both fi
 ### Implementation notes · 23 December, before the first score, #1797
 
 In the masking replay retain file order for clock ties only. Count all starts matching the selected side for the same mapped probe, once per distinct event on that side. For the travel check take first tag alphabetically, test uniqueness among all matching rows before credit checks and use ≤50 ms. Use each reference's own tag for the emitter's beat. The displaced control carries label i onto i+1, wrapping the last onto the first. Use the original B due field at each interval and half-open predictor windows in exact stored time units, reconstructing member t from E and elapsed time. The projected A flag uses inclusive 0.5 s. Only known roles supply predictors. Report log probabilities conditional on each risk set and failure line numbers on request.
+
+### After scoring · 23 December
+
+The first score was +0.05017369 for recent activity and −0.00064466 for surprise above activity, with no overlapping probes. A direct line check then found no overlap even requiring only the same exposed B event, ignoring the cue, and one target in the full 959. Include those counts. To isolate the baseline change, also add the same off-beat flag to the same reduced model without recent A count. This descriptive comparison cannot qualify the predictor. Check two-way times independently too.
