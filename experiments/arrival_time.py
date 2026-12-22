@@ -14,7 +14,7 @@ import sys
 PIN = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
 ERRORS = (F(1,10),F(1,4),F(1,2),1,2,5,10)
 RADII = (0,5,10,15,20)
-SETTINGS = [(1,10),(5,15)]
+SETTINGS = [(1,10),(5,15),(F(5,2),15)]
 RATE = F(1,10000)
 C = F(3,2)      # static witness, metres per ms
 V = F(1385,1000)  # speed floor less motion allowance

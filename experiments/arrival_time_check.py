@@ -54,7 +54,7 @@ def independent():
             if times[i][0]<times[u][0]<times[i][-1]:
                 cases.append((i,j,u,v))
     assert len(cases)==26
-    for e,r in [(1,10),(5,15)]:
+    for e,r in [(1,10),(5,15),(Q('2.5'),15)]:
         counts = Counter()
         for i,j,u,v in cases:
             # Convert the physical tolerance to the worst allowed clock
@@ -166,6 +166,82 @@ def joint(links):
     experiment(links,(floor+ceiling)/2)
 
 
+def sharp(links,r,late):
+    # At B the earliest allowed start gap for Y in the shifted schedule
+    # is 27.2 - 2*e. A signal travelling from A's source to B's source
+    # needs 2*r/c more time than this local gap would assign.
+    own = r/Q(3,2)
+    heard = 5+2*own
+    (x,u),(y,v) = SHORT
+    e = (times[v][0]-times[u][0]-2*own+late)/2
+    assert e>0
+    # The two versions of a train, separated by shift, require each
+    # first-world timestamp inside a 2*e-|shift| interval on each tag.
+    shifts = {SHORT[0]:2,SHORT[1]:-2}
+    constraints = []
+    for a,b in links:
+        s = shifts.get((a,b),0)
+        delay = 5 if rows[a]['Focal']=='1.0' else -5
+        for ta,tb in zip(times[a],times[b]):
+            center = tb-ta-delay
+            constraints.append((center-2*e+abs(s),center+2*e-abs(s)))
+    lo = max(i for i,j in constraints)
+    hi = min(j for i,j in constraints)
+    print('offset',float(r),'late',float(late),'necessary',float(e),'clock width',float(hi-lo))
+    if lo>hi:
+        return
+    clock = (lo+hi)/2
+    def source(a):
+        return -own if rows[a]['Focal']=='1.0' else 5+own
+    schedules = {}
+    for a,b in links:
+        s = shifts.get((a,b),0)
+        pa,pb = abs(source(a)),abs(source(a)-5)
+        baseline = []
+        for i,(ta,tb) in enumerate(zip(times[a],times[b])):
+            t = (ta-pa+tb-clock-pb-s)/2
+            if i==0 and s:
+                t = tb-clock-pb+(e if s>0 else -e)-s
+            baseline.append(t)
+        schedules[a,b] = baseline
+    used = {i for link in links for i in link}
+    for world in [0,1]:
+        errors = []
+        events = defaultdict(list)
+        for (a,b),base in schedules.items():
+            pos = source(a)
+            seq = [t+world*shifts.get((a,b),0) for t in base]
+            assert all(p<q for p,q in zip(seq,seq[1:]))
+            events[pos].append((seq[0],seq[-1]))
+            errors += [abs(t+abs(pos)-v) for t,v in zip(seq,times[a])]
+            errors += [abs(t+abs(pos-5)+clock-v) for t,v in zip(seq,times[b])]
+        def conflicts():
+            return sum(max(t,u)<min(s,w) for calls in events.values()
+                       for (t,s),(u,w) in combinations(calls,2))
+        assert not conflicts() and max(errors)<=e
+        margin = schedules[SHORT[1]][0]-schedules[SHORT[0]][0]-4*world-heard
+        assert margin==4-late-4*world
+        print('confirmed',world,'marks',len(errors),'worst',float(max(errors)),
+              'forward margin',float(margin))
+        if r==15:
+            print('relative clock',float(clock-(times[u][0]-times[x][0])),
+                  'first corrections A/B in X/Y order',
+                  [(float(schedules[a,b][0]+shifts[(a,b)]*world+abs(source(a))-times[a][0]),
+                    float(schedules[a,b][0]+shifts[(a,b)]*world+abs(source(a)-5)+clock-times[b][0]))
+                   for a,b in SHORT])
+            selected = {rows[i]['REC'] for i in used}
+            extra = {i for i in rows if rows[i]['REC'] in selected and i not in used}
+            credited = [i for i in extra if rows[i]['Focal']=='1.0']
+            for i in credited:
+                row = rows[i]
+                pos = -own if row['Tag']=='sw091a' else 5+own
+                start = 1000*Q(row['TsTo'])-own-(clock if pos>0 else 0)
+                gaps = [1000*Q(row['ICI'+str(j)]) for j in range(1,int(row['nClicks']))]
+                assert all(g>0 for g in gaps)
+                events[pos].append((start,start+sum(gaps)))
+            print('other rows, credited additions, overlaps',len(extra),len(credited),conflicts())
+
+
 if __name__=='__main__':
     rows,times,groups = annotations(Path(sys.argv[1]))
     independent()
@@ -177,3 +253,6 @@ if __name__=='__main__':
     joint(SHORT+SECOND)
     print('shared clock, narrow links')
     joint(narrow_links())
+    for r in (5,10,Q('12.9'),15):
+        for late in (0,Q(1,2)):
+            sharp(narrow_links(),r,late)
