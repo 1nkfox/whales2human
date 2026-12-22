@@ -89,7 +89,7 @@ and the same −0.009 and +0.471 for the 90 dives. The same agent wrote both.
 
 - **A small pull stays possible.** The test would miss 0.1 most of the time, and 90 dives are few.
 - **Nobody measured hearing** or the distance between the whales.
-- **Drift is not explained.** Prey that moves through the day, the sea floor under a travelling group and whales that keep in touch below would look alike. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) found neighbours sharing a depth for an hour or two on a different kind of recording.
+- **Drift is not explained.** Prey that moves through the day, the sea floor under a travelling group and whales that keep in touch below would look alike. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) finds neighbours at similar depths in the same minute on a different kind of recording. How long that lasts is not shown there.
 - **Independence.** All dates are reused, and two of the whales each wore a tag on two dates.
 
 ## Keep this
