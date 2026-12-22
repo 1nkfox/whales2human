@@ -822,5 +822,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-566 · Two-way turns](gap-sweep.md) | The gap adjustment raised error on all four dates. | Verify reception on new tags. |
 | [T-568 · Uneven search clicks](search-jitter.md) | Error increased on three of four dates | Verify separate sources and record through pauses |
 | [T-687 · Faster search clicks predict more activity in another whale](search-effort.md) | The March 2 loss outweighed three small gains on both clock readings. B’s own history scored best overall. | Check response sensitivity and clock alignment before interpreting small gains. |
+| [T02 · First-gap change magnitude](gap-size.md) | 42.53 vs 40.46 ms on seven dates | Test localized pairs and verified arrivals. |
+| [T02 · Gap-size checks](gap-size-checks.md) | Both checks missed the margin | Keep 2016 separate. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -36092,6 +36092,10 @@ for table in dates new reused; do
 done
 ```
 
+
+## T02 · Counting clicks with known margins
+
+[Replay and expected scores](margin-count/README.md) · [Interpretation](../theories/current/margin-count.md).
 ## Repetition and the next voice
 
 [T-1262](../theories/current/role-recovery.md) · [Plan](role-recovery-plan.md) · [Analysis](role_recovery.py) · [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262)
@@ -38589,7 +38593,6 @@ The three final summary values for exclusions are minimum, median
 and maximum across 99 draws (strict 54, 67, 77).
 
 ## T-799 Marked gaps
-
 [Plan](marked-break-plan.md) · [Report](../theories/failed/marked-break.md)
 
 Save clall.txt unchanged outside the repository from the first
@@ -38648,4 +38651,10 @@ Expect [six marked clusters, five matched](../theories/failed/calf-bank.md)
 and 42.31165° → 43.97832° equal-dive error. The checker uses the
 published 10 s alignment, confirms the source locators and gives a
 right slope of 1/3. Keep the original inputs outside the repository.
+
+## T02 · First-gap change magnitude
+
+[Replay](gap-size/README.md) · [Result](../theories/failed/gap-size.md). Error 42.53 vs 40.46 ms over seven dates.
+
+[Two additional checks](../theories/failed/gap-size-checks.md) · [Complete replay](gap-size/README.md#complete-replay-including-both-follow-ups).
 
