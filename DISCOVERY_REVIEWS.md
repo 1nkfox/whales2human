@@ -2509,3 +2509,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#496](https://github.com/DenisSergeevitch/whales2human/pull/496). No discovery changed. [T-496](theories/failed/search-return.md) tested a gap between search clicks on reused dates. The predicted larger turn failed and the cue increased error in April. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#509](https://github.com/DenisSergeevitch/whales2human/pull/509). No discovery changed. The [search pace forecast](theories/current/shallow-search.md) missed its minimum gain and depended on three warnings of one departure. No listener check passed.*
+

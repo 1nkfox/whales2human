@@ -38242,3 +38242,10 @@ monotone savings of 0.116765% and 0.127127%.
 Adding a return to regular clicking on A cut B’s turn error by 0.018%
 on four dates and increased it by 0.108% on a separate date.
 
+## T-509 · Search pace and a shallow companion's departure
+
+[Inputs, commands and independent check](shallow-search/) ·
+[Report](../theories/current/shallow-search.md). On 68 decisions,
+equal-date error went from .196688 to .194972. Excluding seven
+decisions on a possibly detached tag reversed the gain.
+
