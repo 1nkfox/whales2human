@@ -1355,3 +1355,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1088](https://github.com/DenisSergeevitch/whales2human/pull/1088). No discovery changed. [T-1088](theories/failed/buzz-depth-pull.md) raised one-minute depth error on one of two paired deployments and overall. These reused feeding records cannot establish reception. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#851](https://github.com/DenisSergeevitch/whales2human/pull/851). No discovery changed. The [third-click minimum](theories/failed/tick-lock.md) fails in four-click catalogues and does not test the existing fourth-click forecast or any listener response. The revised checker allows missing types when pooling. No eligible type was missing in either archive.*
+
+*Reviewed 2026-12-21 in [#854](https://github.com/DenisSergeevitch/whales2human/pull/854). No discovery changed. [T-854](theories/current/week-apart.md) compares archive schedules. The direction changes with the spacing rule.*
+
+*Reviewed 2026-12-21 in [#855](https://github.com/DenisSergeevitch/whales2human/pull/855). No discovery changed. [T-855](theories/current/hellenic-files.md) tests sample construction on ten shared Hellenic dates with no identified listener.*
+
+*Reviewed 2026-12-21 in [#856](https://github.com/DenisSergeevitch/whales2human/pull/856). No discovery changed. [T-856](theories/failed/hellenic-substitute.md) missed its coverage threshold on reused archive labels and cannot identify a listener.*
+

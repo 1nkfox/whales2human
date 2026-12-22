@@ -447,5 +447,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-827 · Unusual rhythms especially favor a one-click repair](adjacent-distortion.md) | Excess over reordered residuals differed by +.006 vs +.05 required. | Blindly re-mark both ordinary and unusual rhythms. |
 | [T02 · Turn and call](section-support.md) | The prediction lost on four of five later dates. Even spacing the decisions left a loss of .0327 nats per case. | Check for both starts and non-starts under both cues within recording sections. |
 | [T-1088 · Fast openings predict movement toward the buzz depth](buzz-depth-pull.md) | Error rose 16.56% on July 1 and fell 2.77% on July 5. Repeating the last move won overall. | Verify arrival and measure prey depth on new paired tags. |
+| [T-851 · Third-click minimum](tick-lock.md) | Click three varied more than click two in the Mediterranean and Pacific archives. | Preserve separate neighbor comparisons and the exact interval re-pairing control. |
+| [T-856 · Older Hellenic references](hellenic-substitute.md) | Same unit gained 1.57 points vs required three. | Record independent groups in the same survey period. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
