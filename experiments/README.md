@@ -19479,3 +19479,11 @@ T-904 · [#904](https://github.com/DenisSergeevitch/whales2human/pull/904) · [R
 all 27 S06 v2 sensor files without audio. The later panel gives 380/384
 abrupt 20° detections on quiet copies but only 1/384 four-second ramps.
 
+## Recording hours for overlapping endings
+
+[T-50 design check](../theories/current/offset-effort.md) ·
+[Plan, inputs and commands](offset-effort/README.md). Reuse S01 and S19A.
+The original forecasts are 3.555 ms apart by date, short of the 5 ms
+target even under perfect endpoint alignment. The simulation compares
+one, two and four recorded hours per visit, including empty visits.
+

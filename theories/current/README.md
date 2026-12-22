@@ -60,7 +60,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Skipped turns](skipped-turns.md) | Find continuous synchronized recordings where two independently localized callers stay in range through a missed turn. |
 | [T-342 · First buzz after sonar](sonar-restart.md) | 11 common active sessions, five eligible pauses, four ordered cues and one subsequent start. Equal-experiment Brier .235254 → .236236. Inconclusive. Seek at least six more ordered sessions including a positive, with synchronized clocks and full follow-up. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
-| [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
+| [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. [Check forecast separation before sizing collection](offset-effort.md). |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
 | [T02 · Warning expiry](warning-expiry.md) | Test both sides of the projected return time repeatedly within independently localized pairs. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |

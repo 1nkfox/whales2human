@@ -1083,3 +1083,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#904](https://github.com/DenisSergeevitch/whales2human/pull/904). No discovery changed. The [frame audit](theories/current/frame-qc.md) checks synthetic rotations and published coordinate conversions. It establishes no biological response and changes no forecast.*
 
+*Reviewed 2026-12-21 in [#905](https://github.com/DenisSergeevitch/whales2human/pull/905). No discovery changed. [T-50 effort](theories/current/offset-effort.md) bounds the improvement available to two fixed forecasts on reused inputs and compares hypothetical collection designs. No independent test occurred.*
+
