@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1349 · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. A 30-minute window leans towards a link, p = .04 to .09. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
 | [T-1335 · Calls in time with the caller's strokes](swim-rhythm.md) | Beat shifted calls (p .015), but so did other whales' calls, and the preferred phase did not carry over between bouts (.576, p .19). | Score bouts, not calls, when comparing two regular rhythms. |
 | [T-1348 · Stereo swing](stereo-swing.md) | A 2° increase after a delay change raised error from 2.940° to 3.077°. | Correct for prior tag rotation on independent pairs. |
 | [T-177 · Overlap does not make duration matching specific](rubato-overlap.md) | Within 10 s, any cross-role same-type pair matches coda duration as closely as an overlapping one (0.104 vs 0.112 s on development dates); a whale’s own previous coda is three to four times closer. | Duration similarity is proximity and own-history, not evidence of overlap imitation. |
@@ -20,7 +21,9 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1241 Recent buzz and a brief stroke peak](buzz-pulse.md) | 37/319 vs 28/319 but Brier loss rose from .094643 to .094793. | Check actual arrivals and ongoing effort. |
 | [T-1320 Stroke peak transfer](peak-transfer.md) | The raw [T-1241](buzz-pulse.md) contrast reversed on three other deployments (8/157 vs 14/165); timing raised Brier loss on all three. | Check individual strokes and actual arrivals on new pairs. |
 | [T-1248 Earlier stroke peak](same-buzz.md) | 10 first vs 22 second after a marked minute. Timing raised error on all three deployments. | Check B’s prior pursuit and verify arrivals. |
+| [T02 · Entrance timing](entry-half.md) | 0.077 ms gain missed 1 ms and lost to rotation. | Check arrival order on new tags. |
 | [T02 · Start order at click four](onset-order.md) | Shortening the later starter's gap and lengthening the earlier one's raised error from 37.21 to 39.01 ms in 137 forecasts. | [Opening classes](../../experiments/onset-order/shape.md) helped for ≥20% drops on S01 only. Test new localized pairs. |
+| [T02 · Timing gain across uncertain starts](remote-reply-gap.md) | Among 8,192 joint subsets, 578 lose gain on conservative blocks and none on T-1056’s split. | The stress test adds weaker candidates. Of 4,096 choices, 695 lose on both splits. Check disputed starts independently. |
 | [T02 · Older rhythm](older-rhythm.md) | At B onset, adding an older A at B’s pace raised error from 25.58 to 26.17 ms. Reversing it gave 31.10. | Seek localized detours with multiple controls per pair. |
 | [T02 · Opening mismatch](mismatch-risk.md) | Third-click risk error rose from .060890 to .062086 over seven dates. | [Later dates](mismatch-risk.md#false-alarms-on-other-dates) gave 28 false alarms vs 27 expected. [Whole histories](history-warning.md) gave 15/54 vs 38/139 departures. Seek localized bouts with varied openings. |
 | [T02 · Wait until regular is impossible](regular-deadline.md) | The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. | The distinct pair fits. Test shorter expectations. |

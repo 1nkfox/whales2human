@@ -72,6 +72,8 @@ should print `All common rows and forecasts checked.` and 81 positive
 settings. None reaches .001. Reusing these deployments tests calculation
 and sensitivity only.
 
+[T02 · Third click after another role enters](../theories/failed/entry-half.md#replay) · 282 openings.
+
 ## T01 · Audit the paired-follow claim
 
 This exploratory audit checks whether W05's fast/slow movement contrast is
@@ -93,7 +95,11 @@ interpretation audit, not a held-out test or biological replication. See the
 [result and limits](../theories/failed/listener-follow.md) and
 [plan](listener-follow-audit-plan.md).
 
+[T-1331 · How many recording days would a listener test need?](listener-days/README.md)
+
 [T-1303 · Do these calculations replay? A random sample of 40 sections](replay-sample/README.md)
+
+[T-1339 · Call length and depth](pressure-tempo/README.md)
 
 [T-1335 · Calls and the caller's own strokes](swim-rhythm/README.md)
 
@@ -25103,6 +25109,8 @@ if the second input is supplied. These 2019 dates have been examined.
 
 ## Remote shortage
 
+[Paired split comparison](remote-reply-gap/split-results.md) · [replay](remote-reply-gap/replay.py) · [plan](remote-reply-gap/split-plan.md) · [48 control grades](remote-reply-blind/README.md#reproduce-the-grades). Varying only the 13 joint candidates gives 0/8,192 losses on T-1056’s split and 578 on conservative blocks. Keeping all 13 and varying 12 others gives 695/4,096 and 3,128/4,096 losses respectively.
+
 [Plan](remote-shortage-plan.md) · [scorer](remote_shortage.py) · [independent recount](remote_shortage_check.py) · [post hoc checks](remote_shortage_posthoc.py) and their [plan](remote-shortage-posthoc-plan.md) · [recorded outputs](remote-shortage-checks.md) · [result](../theories/current/remote-shortage.md).
 
 Use an external directory `D`. [remote-shortage-files.tsv](remote-shortage-files.tsv) gives the Drive id of every file the scorer reads, by its path under `$D`:
@@ -34744,4 +34752,21 @@ Tested with Python 3.13 on Linux and macOS. On four cores of GitHub's machines t
 - **`--runs`.** S19A near 32 of 207, far 79 of 525. **`--runs-test`** (12 minutes): p 0.1357, 0.0226 and 0.0181 for runs of one, two and three.
 - **`--yardsticks`** (3 minutes). S19A near minus far 0.4 points; with 8% wrong labels 8 (4 to 12, 4 to 12, 4 to 13), as low in 1, 0 and 2 of 400.
 - **Recount.** The same counts and readings; p 0.00227 and 0.71901 on S19A.
+
+## Range and step
+
+[Result](../theories/failed/range-and-step.md) · [Plan](range-and-step/plan.md) · [Expected output](range-and-step/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) and `Supplementary_data.Rdata` of S160W ([link](#dive-rhythm)) in one directory `D` outside the checkout.
+Both SHA-256 sums are checked. Python 3.12.16 with numpy 2.2.6, rdata 0.11.2 and pandas 2.2.3. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/range-and-step
+"$P" -I $E/range_and_step.py "$D" --plan
+"$P" -I $E/range_and_step.py "$D"
+"$P" -I $E/checks.py "$D"
+"$P" -I $E/recount.py "$D"
+"$P" -I $E/no_names.py "$D"
+```
+
+Under a minute each. Expect Spearman -0.12, p 0.296, `no such link shown`, and a change of range of at least 2038 m. The recount reads depth at slightly different moments and gives -0.11, p 0.333.
 
