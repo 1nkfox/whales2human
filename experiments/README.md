@@ -41652,3 +41652,18 @@ for f in power again checks why recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv
 
 Expect +0.0002, p .196, `not repeated`, and 0 departures after a coda against 0.2 expected. `--freeze` rewrites `frozen.json` with the same numbers. `why` was chosen after the score. `held.py` (after the review, same two arguments) writes the corrected `frozen-held.json`: x0.28, +0.0046, p .2298. The p of `again.py` moves between about .196 and .21 from run to run. `rests.py` (after the review) counts scored moments and codas per rest.
 
+## Far depth
+
+[Result](../theories/failed/far-depth.md) · [Plan](far-depth/plan.md) · [Expected output](far-depth/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/far-depth
+"$P" $E/far_depth.py "$D/GOC" --plan
+"$P" $E/far_depth.py "$D/GOC"
+"$P" $E/checks.py "$D/GOC"
+"$P" $E/recount.py "$D/GOC"
+```
+
+Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companions`.
+
