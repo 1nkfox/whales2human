@@ -107,3 +107,36 @@ diagnostic on frozen forecasts, never retune or refit to those optima.
 * Confirm decisions survive erasing later marks. Independently recount
   case IDs, signs, Brier gains and the weight bound. Freeze code before
   releasing later scores. No second PR.
+
+## Development result and additional challenges, before the later run
+
+Plan 7183c34a, primary code 8b20371d. A first reader failed because line
+396 declares 54 clicks but the sheet has only 40 gap columns. Before
+getting any scores we treated absent tail gaps as unavailable and stopped
+collision marking at the first nonpositive or missing interval. Only the
+first two gaps determine an opening. The header counts as line 1.
+
+On the seven development dates, 158 cases, 41 reversals, Brier loss
+.258419 to .241072, shifted .248639. The history forecast is worse than
+a constant half, and in the 77 pulse-consistent turns rotation beats
+the cue. This motivates the following **additional diagnostics**, not a
+change to the original forecast or pass criteria. Preserve both outcomes.
+
+1. Compare the same predictions to a half vote in place of D (0.9p+.05),
+   and to each held-out wearer's training-date mean reversal frequency
+   with no covariates. Also take a B-only local estimate. Before A1, use
+   the last ten valid focal openings in that REC including the prior B,
+   completed before A1, excluding disputes and zero differences. Use
+   (1 + adjacent sign changes)/(2 + adjacent pairs). This also probes
+   local persistence. Show pooled versus equal-date scores.
+2. Independently draw a uniform cyclic offset **including zero** per
+   (REC, A role) for 99,999 draws, NumPy default_rng seed 1089, groups
+   sorted by key, in each panel. Keep order within group, B, its history
+   and outcomes fixed. Report the lower-loss rank with ties and plus one.
+   Recompute on pulse-supported turns and disjoint triples separately.
+   The primary test still averages nonzero rotations. No assumption of
+   exchangeability across encounters. Show how many signs can move.
+3. Stress prediction-time inputs by recomputing after ordering A's two
+   gaps the other way around. History must be identical and D flip.
+   Check that replacing the post-A3 suffix with no records cannot affect
+   the inputs. Independently check dev before the one later run.
