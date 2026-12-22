@@ -11,7 +11,7 @@ python3.11 -I experiments/click_attraction.py "$D" --gate
 python3.11 -I experiments/click_attraction.py "$D" --details
 ```
 
-Plan commit: `3b155ff2e7`, before any T-451-model May outcome. Scorer commit: `c8e6337061`, after the coverage-only gate and before the full score.
+Plan commit: `1ae90cae1`, before any T-451-model May outcome. Scorer commit: `d7c05307f`, after the coverage-only gate and before the full score.
 
 ## Frozen training
 
