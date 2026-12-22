@@ -16,6 +16,12 @@ and none of its 3 cues was followed by an ending. We found it only after scoring
 because our plan could not search PR descriptions below #463. Ours is a larger test of nearly the
 same idea on other dates, and it reaches the same answer. The exact rules differ.
 
+**[T-1229](../current/companion-stop.md) by @gulldan was merged while this was being prepared.** It used the same click
+table and asks nearly the same thing. It scored how many minutes remain, from the companion's last click at depth.
+Four of our ten counted dates are also among its seven deciding dates (2015 days 078 and 091, 2018 day 140,
+2021 day 215), so on those the two studies are not independent. The other six are 2003 day 253, 2005 day 199, 2015 day 090,
+2017 days 182 and 186 and 2019 day 241. Both studies find a strong effect unlikely.
+
 ## Why it can look like an answer
 
 When the two bouts had begun within ten minutes of each other, the second whale
@@ -70,6 +76,23 @@ ten minutes. `--details` lists every case.
 - **Sonar.** Some whales off Norway met experimental sonar, which could silence
   both. Without those three dates the recount gives 23/58 vs 20.78, +.055, *p* = .141.
 - **Leaving out any date.** The mean stays between +.020 and +.052.
+
+## T-1229's lead on other dates
+
+T-1229 found that a listener stopped almost 6 minutes sooner when the two dives had begun 3 to 15 minutes apart, and asked
+for that split on new dates. We applied its borders to our cues **after** our own score, so this checks
+its lead but is not a frozen test. All 114 scored cues are included.
+
+| Bouts begun | Dates T-1229 did not score | Dates it scored |
+| --- | ---: | ---: |
+| under 3 min apart | 5/5 vs 5.00 | 6/6 vs 5.47 |
+| **3 to 15 min apart** | **13/24 vs 14.41** | 10/14 vs 8.17 |
+| 15 min apart or more | 9/44 vs 6.73 | 2/21 vs 1.65 |
+
+**The lead does not show in the count on the other dates.** The two Norwegian days of 2017 lean against it (7/17 vs 10.39)
+and the four other dates lean for it (6/7 vs 4.02). With dates weighted equally the excess is +.122
+(*p* = .188). This does not refute the lead. Our cue comes three minutes after the last click and our outcome stops at
+ten minutes. T-1229 also notes that whales on the Norwegian pairs of 2019 click almost to the surface.
 
 ## What this rules out, and what it does not
 
