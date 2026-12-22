@@ -38,6 +38,40 @@ March 2 supplied 106 matched trials (68 longest-wait hits vs 62 projected). Marc
 
 The last selection constrains counts and missed both the 30-case floor and the required 5% reduction against both controls. None of the four checks passed all planned criteria. In particular, comparisons based on one or two days cannot establish population performance.
 
+## Does the longest wait confer priority?
+
+**The order predicts the next label, but local timing can reproduce nearly all the accuracy.** This [exploratory extension](../../experiments/three-cadence/queue-plan.md) follows the 108/182 observation above. [T-813](coda-813.md) already tested endings at a known arrival. Here we issue the prediction at the preceding onset, before knowing the next time, then condition scoring on an eligible successor. No skipping over tied or outside starts.
+
+| Rule | Hits out of 182 | Accuracy |
+|---|---:|---:|
+| Earliest last start | 108 | 59.3% |
+| Earliest last finish | 98⅔ | 54.2% |
+| Uniform among roles other than the current one | 79½ | 43.7% |
+| Middle last start | 54 | 29.7% |
+| Most starts in the preceding eight seconds including now | 45⅚ | 25.2% |
+
+Split ties equally. For the retrospective finish comparison, take the latest annotated end among each role's starts so far, capping unfinished series at now. Even knowing which series are ongoing can require later clicks. Only four forecasts had a unique finish choice differing from the start choice (2 start wins, 0 finish wins). This cannot distinguish a response to silence from onset timing. Among 149 switches within the trio the earlier of the two alternatives won 102 times. This conditions on a switch.
+
+| Date code | Hits / forecasts by REC | Total |
+|---|---|---:|
+| 061b | 001_7071 1/4, restored 002 13/23, 003 81/128, 004 0/2 | 95/157 |
+| 078a | 001_3209 13/21 | 13/21 |
+| 090a | 004_29065 0/4 | 0/4 |
+
+The other four dates contributed no forecasts. Shifting 2 and 3 oppositely by 2 ms either way left 108/182. Requiring a recorded start at least eight seconds later as an excerpt-length proxy left 180 eligible targets plus 24 tied, outside or absent within the horizon. Scoring those 24 as misses gives 106/204 (52.0%). Continuous monitoring is unverified.
+
+### Could separate rhythms suffice?
+
+Split each REC at pooled gaps over eight seconds. Independently randomize each role within each resulting bout, rebuilding histories and outcomes in every draw. Permutation preserves all inter-start gaps and endpoints. Circular rotation preserves circular spacing over the pooled span plus one tick but disrupts edge alignment. After seeing these scores we also randomized only adjacent gap pairs, fixing every other start. That stricter control can retain actual coordination too.
+
+| Control | Mean | Central 95% of draws | Upper fraction | Mean without 061b |
+|---|---:|---:|---:|---:|
+| Circular rotation | 51.3% | 44.7–57.5% | .012 | 46.4% |
+| Permuted gaps | 54.2% | 47.0–61.4% | .072 | 49.8% |
+| Adjacent pairs | 58.2% | 54.4–62.2% | .278 | 53.5% |
+
+Upper fraction counts draws at least as accurate as observed, adding one to numerator and denominator (999 draws per control, seed 1637). Windows overlap. These are reference distributions conditional on selected bouts, not confidence intervals. Without 061b the rule hit 13/25 (52%). Only three dates contributed against four required. The observed margin over local shuffling was just 1.1 percentage points. Retire the priority interpretation here. Test independent localized trios across dates, enriching for different onset and finish orders and allowing no start or an outside role.
+
 ## Replay
 
 Python 3.12, NumPy 2.3.5 and curl. Use [pinned hashes](../../experiments/inputs.sha256). No raw files included. Separate redistribution terms unclear. No manual steps.
@@ -48,6 +82,8 @@ curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinato
 curl -fsSL --retry 2 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
 python3 -I experiments/three-cadence/run.py "$D" > "$D/out"
 python3 -I experiments/three-cadence/check.py "$D" "$D/out"
+python3 -I experiments/three-cadence/queue.py "$D" > "$D/queue"
+python3 -I experiments/three-cadence/queue-check.py "$D" "$D/queue"
 ```
 
-Codex wrote and ran both scripts. The decimal implementation verifies the 191 entry comparisons, 127 gap marks, 66 bin pairs and 124 matched forecasts against primary rows. It reuses the recordings. Case lines include REC and CSV rows counting the header, or bin start seconds and count changes.
+Codex wrote and ran the scripts. The separate decimal queue check verifies all five observed rule scores row by row, without validating the simulations. The decimal implementation verifies the 191 entry comparisons, 127 gap marks, 66 bin pairs and 124 matched forecasts against primary rows. It reuses the recordings. Case lines include REC and CSV rows counting the header, or bin start seconds and count changes.
