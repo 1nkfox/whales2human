@@ -1,4 +1,4 @@
-# T-NEW · A whale's next dive resembles its last one, so its dives cannot be shuffled freely
+# T-1376 · A whale's next dive resembles its last one, so its dives cannot be shuffled freely
 
 **On 43 dates with one tagged whale each, neighbouring dives were alike in depth and in the silence before them, more than the same dives in random order** (p = .0002 for both).
 For the length of the hunt this was not shown (p = .052).
@@ -7,7 +7,7 @@ For the length of the hunt this was not shown (p = .052).
 [T-1229](companion-stop.md) and [T-1328](silence-or-schedule.md) shuffle the **lengths** of hunts, where we found no clear problem. Our [T-1357](https://github.com/DenisSergeevitch/whales2human/pull/1357) also shuffles **pauses**, which are not quite free. A test on depth would be affected most.
 **The damage we could measure is small:** a false alarm rate of 7 to 8% instead of 5%.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/dive-memory/plan.md)
+@Danikanik · [#1376](https://github.com/DenisSergeevitch/whales2human/pull/1376). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/dive-memory/plan.md)
 · [output](../../experiments/dive-memory/output.txt) · [replay](../../experiments/README.md#dive-memory). This is about single whales. It says nothing about communication.
 
 ## The score
