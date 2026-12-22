@@ -154,7 +154,9 @@ def solve_lbfgs(taus_ms, pts, pinv, mean_p):
 
     sol = optimize.minimize(
         obj, x0, jac=True, method="L-BFGS-B",
-        bounds=[(-25000.0, 25000.0), (-25000.0, 25000.0), (-600.0, -1.0)],
+        bounds=[(mean_p[0] - 25000.0, mean_p[0] + 25000.0),
+                (mean_p[1] - 25000.0, mean_p[1] + 25000.0),
+                (-600.0, -1.0)],
         options={"ftol": 1e-13, "gtol": 1e-10},
     )
     return sol.x, math.sqrt(max(sol.fun, 0.0)) / V_SOUND * 1000.0
@@ -167,8 +169,8 @@ def solve_fast_check(taus_ms, pts, pinv, mean_p):
     u = (u / un) if un > 1e-6 else np.array([1.0, 0.0, 0.0])
     x = mean_p + 1500.0 * np.array([u[0], u[1], -abs(u[2]) - 0.1])
     x[2] = float(np.clip(x[2], -500.0, -5.0))
-    lb = np.array([-25000.0, -25000.0, -600.0])
-    ub = np.array([25000.0, 25000.0, -1.0])
+    lb = np.array([mean_p[0] - 25000.0, mean_p[1] - 25000.0, -600.0])
+    ub = np.array([mean_p[0] + 25000.0, mean_p[1] + 25000.0, -1.0])
     p0 = pts[0]
     pi = pts[1:]
     eye = np.eye(3)

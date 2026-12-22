@@ -313,9 +313,11 @@ def loc3d_trf(taus_ms, pb, pinv, mean_p):
         ri = np.linalg.norm(di, axis=1)[:, None] + 1e-9
         return (di / ri) - (d0 / r0)[None, :]
 
+    lb = np.array([mean_p[0] - 25000.0, mean_p[1] - 25000.0, -600.0])
+    ub = np.array([mean_p[0] + 25000.0, mean_p[1] + 25000.0, -1.0])
     sol = optimize.least_squares(
         fun, x0, jac=jac,
-        bounds=([-25000.0, -25000.0, -600.0], [25000.0, 25000.0, -1.0]),
+        bounds=(lb, ub),
         max_nfev=40,
     )
     return sol.x, float(np.linalg.norm(sol.fun) / C_SOUND * 1000.0)
@@ -328,8 +330,8 @@ def loc3d_fast(taus_ms, pb, pinv, mean_p):
     u = (u / un) if un > 1e-6 else np.array([1.0, 0.0, 0.0])
     x = mean_p + 1500.0 * np.array([u[0], u[1], -abs(u[2]) - 0.1])
     x[2] = float(np.clip(x[2], -500.0, -5.0))
-    lb = np.array([-25000.0, -25000.0, -600.0])
-    ub = np.array([25000.0, 25000.0, -1.0])
+    lb = np.array([mean_p[0] - 25000.0, mean_p[1] - 25000.0, -600.0])
+    ub = np.array([mean_p[0] + 25000.0, mean_p[1] + 25000.0, -1.0])
     p0 = pb[0]
     pi = pb[1:]
     eye3 = np.eye(3)
@@ -397,7 +399,9 @@ def loc3d_lbfgs(taus_ms, pb, pinv, mean_p):
 
     res = optimize.minimize(
         obj, x0, jac=True, method="L-BFGS-B",
-        bounds=[(-25000.0, 25000.0), (-25000.0, 25000.0), (-600.0, -1.0)],
+        bounds=[(mean_p[0] - 25000.0, mean_p[0] + 25000.0),
+                (mean_p[1] - 25000.0, mean_p[1] + 25000.0),
+                (-600.0, -1.0)],
         options={"ftol": 1e-13, "gtol": 1e-10},
     )
     return res.x, float(math.sqrt(max(res.fun, 0.0)) / C_SOUND * 1000.0)
