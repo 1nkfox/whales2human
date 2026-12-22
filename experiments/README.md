@@ -14908,3 +14908,24 @@ Expect 102 test calls, 59 contractions, Brier .236063 to .237476,
 rotation tail .4586. Append `--cases` to the first command for
 each test ID, outcome and two probabilities. Keep inputs local.
 
+## Hidden start
+
+[T-635](../theories/failed/ring.md) · [plan](ring-plan.md). Use the
+original CSVs from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues)
+at `$D/S01/DominicaCodas.csv`, [Hersh et al.](../SOURCES.md#s02-pacific-codas)
+v2 at `$D/S02/pacific_coda_data.csv` and [Beguš](../SOURCES.md#s03-galapagos-codas)
+at `$D/S03/codasp.galapagos.20260423.csv`. Standard library only.
+[Input hashes](inputs.sha256) are checked automatically.
+
+```sh
+python3 -I experiments/ring.py "$D"
+python3 -I experiments/ring.py "$D" --rows
+```
+
+Expect 319 training rows and 2,359 + 48 test rows. Full, pooled,
+longest and ratio scores on S02 are 0.667728, 0.649321, 0.646295 and
+0.694524. The second command also prints primary date scores and each
+test CSV line (header 1) with all winning offsets for the four rules.
+Each digit denotes one possible start, 0 for the original first gap
+and 5 for the last. Multiple digits in one column mark a tie.
+
