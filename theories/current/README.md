@@ -31,6 +31,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Later starts](lead-window-bounds.md) | Compare forecasts before and after the wearer returns with independent callers and full review. The earlier yes/no windows already fix the signs of both timing components. |
 | [T02 · Noise and immediate repeats](noise-repeats.md) | The apparent advantage grew after shifting ship labels. Seek equal-count disagreements on new localized pairs with noise measured before the intervening call. |
 | [T03 · Endings](endings.md) | [All 77 birth successors](birth-layers.md) can be recovered from timing. Check caller identity independently. Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
+| [T03 · One click left or nineteen?](endings.md#one-click-left-or-nineteen) | [48 of 51 retagged comparisons](../../experiments/w01-overlap.md) share every control with W01. Check the three short cuts that fall inside longer rows on continuous audio. |
 | [T-395 · Roles and arrival difference](role-arrival.md) | In one two-tag recording the arrival difference went with the role label, for calls numbered 1 on one tag. One pair clears the allowance for tag motion and 37 of 41 recordings gave no contrast. Localize the same calls independently on an array. |
 | [T-451 · Approaching clicks](approach-click.md) | Independently assigned calls and enough signed projections on several tags to check the sparse May result. |
 | [T-998 · Which closing gaps have a local peer?](closing-support.md) | Exploratory. Check retained pairs per hour and independent groups before a new passive trial. |
@@ -123,6 +124,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-546 · Variety in four calls](variety-next.md) | Only four changes, all fixed under the timing control. Seek recordings in which the control can move the cue on actual changes. |
 | [T-547 · Within-dive buzz timing](buzz-within.md) | The planned forecast lost to B alone on four pairs. Test the alternative update with measured arrivals on new pairs hunting in the same layer. |
 | [T-1180 · Order of feeding buzzes](buzz-order.md) | The gain over count reversed with a 15 s shift. Test on synchronized tags with measured arrivals and independent prey observations. |
+| [T-1208 · Which minutes contain buzz starts?](buzz-placement.md) | Test the small within-dive timing gain on new pairs with measured arrivals and clock drift. |
 | [T-549 · Search time and pitch](search-pitch.md) | Test sustained level posture on new paired tags with measured arrivals. B’s history beat the click adjustment on all three deployments. |
 | [T-550 · Contact by sex](contact-split.md) | Localize callers and follow several age-matched males and females. Two frame choices reversed the small gain at one birth. |
 | [T-340 Azores controls](azores-decoys.md) | Test actual timing against local activity and other deployments in the same region on new pairs. |
