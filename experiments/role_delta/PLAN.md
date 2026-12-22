@@ -1,0 +1,82 @@
+# T02 · Does a change in one opening predict another role's change?
+
+Exploratory, 22 December 2026. Local branch, @maxtre16. Muse Glimmer 1.5
+proposed the contrast and drafted the plan. Codex pinned the data, defined
+edge cases and will check the arithmetic independently. Frozen before
+matching or scoring. We have seen the schema, counts, quality fields,
+example rows, date inventory, previous work and its outcomes.
+
+This is a test of [shared rhythm](../../theories/current/shared-rhythm.md)
+using the signed change within a second role. Compare [fitted changes on
+S01](../../theories/failed/partner-step.md), [attraction to the incoming
+gap](../../theories/failed/quarter-step.md) and [older
+rhythm](../../theories/failed/older-rhythm.md). Expect overlap with those
+studies. This is another estimator on reused observations.
+
+## Sample and clock
+
+Use the pinned [S19A](../../SOURCES.md#s19a-retagged-deployment) table and
+[retag context and deployment counts](../galapagos-ocean/extensions/DOMINICA.md).
+Keep the tag with most S19A marks per date, ties by ascending tag. Within
+each tag use exact REC and local Whale labels. Never share histories
+between recordings. All views of a date stay together. No fitting,
+selection on results or holdout. S01 development dates are 2014-04-16,
+04-24, 04-29, 2015-03-02, 03-19, 03-26 and 03-31. Already scored S01
+dates are 2015-04-01, 04-07, 04-10, 2016-04-24, 05-12 and 05-13.
+Include the previously studied 2016-04-12 S19A date too. Report zero
+coverage dates. No independence claim for a new tag or reannotation.
+
+At an annotated start t with given role B, predict the mean natural log
+of its first three interclick intervals in seconds (T). The score is
+conditional on an opening with four or more marked clicks and three
+positive gaps. This is a retrospective contest. Tag choice, measurement
+of the outcome, focal, motion and duplicate quality screens can require
+later information. Only past openings and their timestamps enter the
+forecast. No prediction of call occurrence, silence or a listener.
+
+Take the latest earlier acoustic opening of B (B0) and latest earlier
+other opening (A1). Take the last acoustic opening of that same A before
+A1 (A0). Rank by start. Do not skip any of these to repair a failed
+check. Same-start ties affecting a chosen mark disqualify the case.
+Require A1 to start at or after B0 ends and at most 120 s before t.
+B0 ends within 180 s before t and A0 ends within 180 s before A1 starts.
+No overlap among the four, touching allowed. Use TsTo + Duration.
+Require unambiguous focal flags consistent with role 1, motion ok,
+dual_credit 0, positive intervals and duration agreement within 0.0001 s
+for all four. Report the results for focal B and without view_risk too.
+Motion is a quality flag for the wearer. Direct paths, echoes, identity,
+travel time, perception and the shared environment are unresolved.
+
+## Score and alternatives
+
+Predict T(B0) + 0.25 d, with d = T(A1) minus T(A0). Primary gain is
+mean absolute log error for repeating T(B0) minus that for the update,
+pooled by target. Generic regression toward a local mean and group drift
+can imitate alignment. Keep the same targets for each paired comparison.
+
+* The first draft proposed shifting both cue timestamps by 60 s. That
+  leaves d unchanged. Before scoring, replace this with the last two
+  qualifying openings of the same A starting after B finishes and
+  finished by t + 60 s. Require the usual quality, ordering and pair
+  checks. This is a future diagnostic only. Never use it to make the
+  real prediction or pick its sample.
+* Within each tag, REC, A, B, rotate d one event ahead by target start
+  with wrap. Move entries even for tied values, preserving multiplicity.
+  Omit singleton and constant groups. Count unchanged values and shared
+  cue rows. These controls can retain local drift and dependence.
+* Compare with a quarter of the change in mean T of all other roles
+  between the 120 s before B0 and the 120 s before B, limiting the
+  latter window to calls starting after B0 ends. Only clean, completed
+  calls wholly in each window. Abstain on empty windows. Also compare
+  10% and 25% shrinkage toward all clean past openings in this REC.
+  Report correlation of d with T(B) minus T(B0).
+
+Require gain >= 0.02, also with equal weight for dates of at least three
+targets. Require >= 30 targets across >= 5 dates, >= 50% future and
+>= 80% rotation coverage, >= 0.01 lower error than each control on
+matched events, lower error than the group rival and gains >= -0.02
+after dropping any one date. Comparable shrinkage leaves interpretation
+open. Nonpositive primary gain retires this update on these targets.
+A small or unsupported gain is inconclusive. Report counts, misses,
+per-date scores, the deletion range and descriptive pooled gain intervals
+by resampling supported dates with replacement 10,000 times (seed 20261222).
