@@ -71,10 +71,12 @@ def read(path):
                 raise ValueError(f"Unexpected time grid for {label}")
             values = table[["depth_first", "fl_rate", "BUZZ_prop", "nBUZZ"]].to_numpy(float)
             depth, stroke, seconds, count = values.T
+            whole_count = np.isfinite(count)
+            whole_count[whole_count] = count[whole_count] == np.floor(count[whole_count])
             valid = (table.Session.eq("Baseline").fillna(False).to_numpy(bool)
                      & np.isfinite(values).all(axis=1) & (depth >= 20)
                      & (stroke >= 0) & (seconds >= 0) & (seconds <= 60)
-                     & (count >= 0) & (count == np.floor(count)))
+                     & (count >= 0) & whole_count)
             run = np.maximum.accumulate(np.where(valid, 0, np.arange(len(time))+1))
             tags[key] = Tag(time, table.index.to_numpy(int), values, valid, run)
     return tags
@@ -121,6 +123,7 @@ def collect(tags, shift):
 
 def match(buckets):
     result = []
+    support = Counter()
     for cases in buckets.values():
         starts = [c for c in cases if c.onset]
         carries = [c for c in cases if not c.onset]
@@ -129,8 +132,12 @@ def match(buckets):
             span = abs(one.tick - zero.tick)
             if not 5*MIN <= span <= 20*MIN:
                 continue
+            support[one.group, "same-run edges 5-20 minutes apart"] += 1
             distance = abs(np.subtract(one.context, zero.context))
+            if distance[0] <= LIMIT[0]:
+                support[one.group, "also within 5 seconds of buzz time"] += 1
             if (distance <= LIMIT).all():
+                support[one.group, "also within all contextual calipers"] += 1
                 cost = sum((distance/LIMIT)**2)
                 edges.append((cost, span, one.br, zero.br, one, zero))
         used = set()
@@ -138,7 +145,7 @@ def match(buckets):
             if one.br not in used and zero.br not in used:
                 result.append((one, zero))
                 used.update((one.br, zero.br))
-    return result
+    return result, support
 
 
 def logistic(x, y, target):
@@ -212,10 +219,11 @@ def main():
     output = {}
     for shift in (0, -30, -15, 15, 30):
         buckets, gates = collect(tags, shift)
-        pairs = match(buckets)
+        pairs, support = match(buckets)
         scores, predictions = summarize(pairs)
         output[shift] = dict(
             gates={f"{g}: {message}": n for (g, message), n in sorted(gates.items())},
+            support={f"{g}: {message}": n for (g, message), n in sorted(support.items())},
             scores=scores, predictions=predictions,
             pairs=[[[c.a, c.b, c.ar, c.br, c.pr, c.pre, c.post] for c in pair] for pair in pairs])
         print(shift, json.dumps(scores, sort_keys=True))
