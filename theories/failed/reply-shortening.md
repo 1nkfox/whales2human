@@ -17,7 +17,7 @@ The whale version has the form this repository looks for: another whale's sound 
 - **Pair:** two successive codas, p then q, of one role in one recording of [S01](../../SOURCES.md#s01-dominica-dialogues), starting 1.5 to 8 s apart, with some other role calling in the 20 s before p.
 - **Reply:** another role starts a coda at least 0.5 s after p starts and at least 0.5 s before q starts.
 - **Outcome:** how much shorter or longer q is than p alone predicts. The prediction is a line from ln duration of p to ln duration of q, with an intercept per click count of p, fitted for each date on the other development dates and without the reply flag. Fitted on all development dates its slope is 0.87: a coda mostly repeats the length of the last one.
-- **Same surroundings in both directions of time.** Only pairs where other voices were equally present before p and after q, and equally co-starting with p and with q. A state that codas merely share has no direction in time, so on such pairs it cannot make q differ from p on average. A reply that changes the next coda can.
+- **Two short windows matched in both directions of time.** With G the gap between the starts of p and q, only pairs where (1) another role started in the G − 1 s before p exactly when one started in the G − 1 s after q, and (2) another role co-started with p (within 0.5 s) exactly when one co-started with q. Those two flags are balanced and nothing else is: the 20 s context rule looks before p only, and a review found it unbalanced after q (see [Correction after review](#correction-after-review)). The matching removes one way a shared state could produce a difference; it does not rule a shared state out.
 - **Null:** the reply flag shuffled 10,000 times inside date × gap × surroundings.
 - **One view per exchange.** 37 of 219 recordings repeat another tag's view of the same exchange and were dropped first (38 links, one clock offset per tag pair).
 
@@ -45,6 +45,23 @@ Among the 726 pairs with matching surroundings, q was shorter than predicted in 
 
 **Reading under the frozen rule: no reply effect detected.**
 
+## Correction after review
+
+Added after review of [#1055](https://github.com/DenisSergeevitch/whales2human/pull/1055); found by @vezmenov, who reproduced the scored result independently. [Review script](../../experiments/reply_shortening_review.py); the frozen scorer and its output are unchanged.
+
+This page first said that other voices were equally present before p and after q, and that a shared state therefore could not make q differ from p. Only the two short windows are matched. The rule that some other role called in the 20 s before p has no counterpart after q, and the two classes differ there: among the scored pairs **no other role starts in the 20 s after q for 5 of 262 with a reply and 86 of 309 without** (for 49 of the 86 no other role starts anywhere later in the recording). Many unanswered pairs sit where the annotated exchange is ending, or where its annotation stops. The sentence ruling out a shared state has been removed.
+
+Post hoc, with another role also required in the 20 s after q and the residuals of the scored run:
+
+| Comparison | Pairs, reply / none | Reply minus none | p |
+| --- | ---: | ---: | ---: |
+| Primary as scored | 262 / 309 | −1.1% | 0.61 |
+| **Other role within 20 s before p and after q** | 254 / 220 | **−0.9%** | 0.68 |
+| Same pairs, raw change | 254 / 220 | −2.3% | 0.32 |
+| Same pairs, without 2015-03-02 | 93 / 47 | −2.6% | 0.34 |
+
+The estimate stays small and the frozen reading stands. The pairs with nobody after q are too few with a reply (5) to compare on their own.
+
 ## By date
 
 | Date | Pairs, reply / none | Reply minus none |
@@ -69,7 +86,7 @@ The first frozen version compared the raw change ln(q/p) between answered and un
 | A long coda draws a reply, which changes nothing | **shorter in 111** | no direction, mixed 26 |
 | A reply shortens the next coda by 8% | found in 164 | found in 199 |
 
-A long coda is followed by a shorter one anyway, so if long codas draw replies, "answered" pairs shorten for no reason. The revision asks whether q is shorter than p predicts, uses the time-symmetric pairs, and requires the raw change to agree in sign. It is recorded in the plan as Revision 1. On the real data the first version also finds nothing (+0.7%, p = 0.54, 909 / 307 pairs), so the revision did not change the verdict.
+A long coda is followed by a shorter one anyway, so if long codas draw replies, "answered" pairs shorten for no reason. The revision asks whether q is shorter than p predicts, uses the pairs whose two short windows match in both directions of time, and requires the raw change to agree in sign. It is recorded in the plan as Revision 1. On the real data the first version also finds nothing (+0.7%, p = 0.54, 909 / 307 pairs), so the revision did not change the verdict.
 
 One more slip: my hand-worked expectations for the self-test were wrong on the first run. I had forgotten that the replying role's codas form pairs too. The code was right; the expectations were corrected.
 
@@ -84,6 +101,7 @@ The scorer also prints the opposite direction as a description: when q is longer
 - **No small effect is excluded.** Shortenings under about 5% are within the noise.
 - **Not independent encounters.** Four dates qualify and 2015-03-02 supplies 379 of 571 pairs. Successive pairs share a coda, so the pair-level p is, if anything, optimistic.
 - **An unanswered pair may be an unannotated reply.** The dialogue table is a partial annotation. The context rule narrows this and does not remove it.
+- **A shared state is not ruled out.** Two short windows are matched around each pair; the wider surroundings are not, and 28% of the unanswered pairs have no other role in the 20 s after q against 2% of the answered ones. A null result needs no such exclusion, but a future positive one would.
 - **Hearing is assumed.** Role 1 is usually treated as the tag wearer; that subset agrees (−2.0%, p = 0.33) on 195 pairs.
 - **One line for every role.** Whales and coda types may differ in how closely a coda repeats the last one. The raw-change variant errs the other way and agrees.
 - **Duration and click count only.** A reply could change rhythm or timing without changing length.
