@@ -85,10 +85,30 @@ The planned 10 ms cosine added to the outcomes in both halves saved
 [recorded a calibration](../../experiments/past-phase/calibration.md)
 using 2.2 ms, the scale of the earlier lead, with an unknown offset.
 Averaging over offsets, the savings were **−1.75, −3.18 and −18.28**
-ms², or **−7.74** overall. Even this known addition improved the
-gain by only 0.62 ms². The histories and selected rows stayed fixed.
-This checks sensitivity to an addition to bounded gaps. It neither
-simulates new whales nor retests the earlier log-change statistic.
+ms², or **−7.74** overall. This measures the effect of adding a beat
+to the observed gaps. The earlier study used a different outcome,
+the change in log gap.
+
+### How much could the forecast recover from the beat alone?
+
+In a [post hoc check](../../experiments/past-phase/calibration.md#signal-alone),
+we replaced the observed gap deviations in training and scoring with
+the 2.2 ms beat alone. We kept the same measured histories, phase
+estimates, 272 decisions and penalties. Each entry averages over
+the unknown phase offset.
+
+| 2017 encounter | History MSE (ms²) | With phase (ms²) | Saving (ms²) |
+| --- | ---: | ---: | ---: |
+| July 16 | 2.8293 | 2.0213 | +0.8080 |
+| September 18 | 3.1229 | 2.6478 | +0.4751 |
+| October 28 | 3.3352 | 2.7509 | +0.5843 |
+| **Equal date weight** | **3.0958** | **2.4734** | **+0.6224** |
+
+**Even with no noise in the target, the average saving fell short
+of the planned 1 ms².** Phase helped on every date. With these short
+histories and this degree of shrinkage, the rule can still miss a
+real 2.2 ms beat. This average places no upper bound on individual
+offsets or on effects in other encounters.
 
 **Inconclusive under the frozen rule.** Each date needed 100 forecasts
 from at least ten minutes. None supplied ten. Of 94 nominations only

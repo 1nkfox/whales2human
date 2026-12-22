@@ -71,7 +71,7 @@ def rows(a, b, lo, hi):
 
 
 def errors(train, test):
-    # Solve both outcomes at once, with extra observations for the ridge penalties.
+    # Solve all outcomes at once, with extra observations for the ridge penalties.
     n = len(train)
     y, a, b, phase, clock = np.array(train + test).T
 
@@ -81,9 +81,9 @@ def errors(train, test):
         return target - x @ np.linalg.lstsq(design, values, rcond=None)[0]
 
     angle = 2 * np.pi * phase
-    # Post-score calibration.md: average over four offsets after fitting.
-    small = y[:, None] + 2.2 * np.cos(angle[:, None] + np.arange(4) * np.pi / 2)
-    outcomes = np.column_stack([y, y + 10 * np.cos(angle), small])
+    # Fit the four offsets both on top of y and alone, with the same histories.
+    signal = 2.2 * np.cos(angle[:, None] + np.arange(4) * np.pi / 2)
+    outcomes = np.column_stack([y, y + 10 * np.cos(angle), y[:, None] + signal, signal])
     base = residual(np.column_stack([np.ones(len(a)), a, b]), outcomes, [0, 10, 10])
 
     def update(turns):
@@ -92,8 +92,14 @@ def errors(train, test):
 
     new = update(phase)
     mse = np.column_stack([base[:, 0], new[:, 0], update(clock)[:, 0], base[:, 1], new[:, 1]]) ** 2
-    small_gain = (base[:, 2:]**2 - new[:, 2:]**2).mean(axis=1)
-    return np.column_stack([mse, small_gain])[n:]
+    small_gain = (base[:, 2:6]**2 - new[:, 2:6]**2).mean(axis=1)
+    signal_base = (base[:, 6:]**2).mean(axis=1)
+    signal_phase = (new[:, 6:]**2).mean(axis=1)
+    signal_gain = signal_base - signal_phase
+    # Averaging opposite offsets cancels cross terms with the measured response.
+    np.testing.assert_allclose(signal_gain[n:], small_gain[n:] - (mse[n:, 0] - mse[n:, 1]),
+                               atol=1e-8, rtol=0, equal_nan=False)
+    return np.column_stack([mse, small_gain, signal_base, signal_phase, signal_gain])[n:]
 
 
 def tracked(t, z):
@@ -131,7 +137,8 @@ def recount(t, z):
 
 
 def main(folder):
-    print("date minutes forecasts base phase clock planted_base planted_phase small_gain (ms^2)")
+    print("date minutes forecasts base phase clock planted_base planted_phase small_gain "
+          "signal_base signal_phase signal_gain (ms^2)")
     means = []
     for date in ("2017-07-16", "2017-09-18", "2017-10-28"):
         blocks = [list(recount(t, z)) for t, z in minutes(folder, date)]

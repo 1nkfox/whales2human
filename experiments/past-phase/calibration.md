@@ -24,3 +24,21 @@ Squared error depends on the offset only through a constant, sine
 and cosine of the offset and their second harmonics. All four
 nonconstant terms average to zero at quarter turns. By additivity,
 this also gives the mean when offsets differ between pairs.
+
+## Signal alone
+
+Post hoc, 22 December 2026. To isolate the contribution of the 2.2 ms
+beat, [check.py](check.py) also replaces the observed deviation from
+B's median in **both** halves with `2.2 × cos(phase + offset)` ms.
+Both models refit separately at each of the same four offsets. We
+keep the measured histories, selected rows and ridge penalties.
+Only the response is noise-free. No audio was filtered for this check.
+
+For each forecast, let G be the history model's squared error minus
+the phase model's squared error. With measured response y and planted
+signal s, linearity of both fits gives
+`mean G(y + s) − G(y) = mean G(s)` over the offsets. Opposite signals
+cancel the cross terms. The script checks this identity for all 272
+forecasts to 10⁻⁸ ms². The direct refit recovers the difference between
+the two earlier gains, −7.73849656 − (−8.36092350) = +0.62242694 ms².
+It uses the same data and supplies no independent evidence of a response.

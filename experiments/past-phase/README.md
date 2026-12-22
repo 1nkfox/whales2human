@@ -37,8 +37,12 @@ and detector. All calculations here start from the detections.
 In date order, MSE of history → phase is 572.54752730 → 575.10645010,
 969.69209309 → 973.35178000 and 1763.98057469 → 1782.84473548 ms².
 Equal-date gain −8.36092350, clock −9.75372767, 10 ms plant
-+2.38533604. Verdict `inconclusive`. The checker's final column gives
-the later mean gain −7.73849656 for the smaller plant.
++2.38533604. Verdict `inconclusive`. In `check.py`, `small_gain` is
+−7.73849656 ms² when the 2.2 ms beat is added to the observed response.
+For [the same beat alone](calibration.md#signal-alone), the last three
+columns give `signal_base` and `signal_phase` MSEs of 3.09578585 and
+2.47335891 ms², and `signal_gain` of +0.62242694 ms². The checker also
+verifies the gain identity for each forecast.
 
 The third program prints coverage for every signed shift in minutes
 (A file start minus B file start). Of 18 shifts per date, 1, 5 and 10
