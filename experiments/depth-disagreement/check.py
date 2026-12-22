@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 def check(path, digest, columns):
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Wrong version of {path.name}")
-    days = defaultdict(list)
+    days, full = defaultdict(list), defaultdict(list)
     with path.open(newline="") as stream:
         table = csv.reader(stream)
         next(table)
@@ -21,11 +21,17 @@ def check(path, digest, columns):
             if any(not row[j] for j in columns):
                 continue
             v, u, b, earlier, future, group = [D(row[j]) for j in columns]
-            if not (group < b < earlier or earlier < b < group):
-                continue
             # Expand the frozen history polynomial directly in metres.
             base = (D(290) + 332*v + 189*u - b/4 - 29*min(b, D(300))/100
                     - 66*b*b/250000) / 1000
+            # On every complete row, compare the neighbour side with
+            # always going away from O. They coincide on disagreements.
+            day = row[1][3:]
+            disagree = group < b < earlier or earlier < b < group
+            offset = (earlier-b)*D("0.000256")
+            full[day].append(D(0) if disagree else 4*offset*(future-base))
+            if not disagree:
+                continue
             inc = min(abs(group-b), abs(earlier-b))*D("0.000256")
             residual = future - base if group > b else base - future
             days[row[1][3:]].append((inc*residual, inc**2, residual**2, line, int(future != 0 and
@@ -39,6 +45,7 @@ def check(path, digest, columns):
     print("own, current, older", *(round(z, 9) for z in (own, own+q-2*a, own+q+2*a)))
     print("gains, ceiling", *(round(z, 12) for z in (4*a, 2*a-q, max(D(0), a)**2/q)))
     print("largest miss and win lines", min(rows)[3], max(rows)[3])
+    print("all rows, away minus current", round(mean(mean(d) for d in full.values()), 12))
 
 
 if __name__ == "__main__":

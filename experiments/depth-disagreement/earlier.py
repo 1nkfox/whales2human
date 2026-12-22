@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import math
+import random
 import runpy
 import sys
 from collections import defaultdict
@@ -64,6 +65,48 @@ def sensitivity(label, rows):
     score["summary"]("constant step", [dict(r, **r["fixed"]) for r in rows])
 
 
+def sign(z):
+    return (z > 0) - (z < 0)
+
+
+def all_rows(table, field):
+    """Does the neighbour side help when disagreement cannot select the rows?"""
+    strata = defaultdict(list)
+    for row in table:
+        f = score["forecasts"](row, field)
+        y = float(row["next_rate"] or "nan")
+        if f is None or not math.isfinite(y):
+            continue
+        p, near, old, _, _, v = f
+        step = .128*old/500
+        key = row["recording"], sign(old), sign(v)
+        strata[key].append((row["station_day"][-8:], near*old < 0, (p-y)**2,
+                            (p+step-y)**2, (p-step-y)**2))
+    mixed = []
+    dates = defaultdict(list)
+    for group in strata.values():
+        flags = [x[1] for x in group]
+        rate = fmean(flags)
+        if 0 < rate < 1:
+            mixed.append(group)
+        for i, (date, flip, base, older, away) in enumerate(group):
+            shifted = (1-rate)*older + rate*away
+            direct = fmean(away if flags[(i+k) % len(flags)] else older for k in range(len(flags)))
+            if not math.isclose(shifted, direct, abs_tol=1e-12):
+                raise ValueError("Shift expectation mismatch")
+            dates[date].append((away if flip else older, base, older, away, shifted))
+    daily = [list(map(fmean, zip(*dates[d]))) for d in sorted(dates)]
+    print("all rows", field, sum(map(len, dates.values())), "dates", len(dates),
+          "mixed groups/rows/dates", len(mixed), sum(map(len, mixed)), len({g[0][0] for g in mixed}))
+    print("current-side MSE", fmean(row[0] for row in daily))
+    for j, label in enumerate(["own", "older", "away", "shift"], 1):
+        diff = [x[j]-x[0] for x in daily]
+        rng = random.Random(1257)
+        draws = sorted(fmean(rng.choices(diff, k=len(diff))) for _ in range(20000))
+        print(label, "gain", fmean(diff), "positive dates", sum(v > 1e-12 for v in diff),
+              "negative", sum(v < -1e-12 for v in diff), "CI", draws[499], draws[19499])
+
+
 def replay(folder, series, minutes, column, validate):
     print(series)
     table = score["read"](folder / series)
@@ -97,6 +140,8 @@ def replay(folder, series, minutes, column, validate):
         score["summary"](k+" on shared rows", [pool[i] for i in same])
         sensitivity(k, list(pool.values()))
     score["assess"](list(after.values()))
+    all_rows(table, column)
+    all_rows(revised, "previous")
 
 
 if __name__ == "__main__":
