@@ -1,6 +1,6 @@
 # T-1514 · Two tags on one whale read lags of seconds, where the truth is zero
 
-**A constant of seconds is seen on both whales, so a lag of a few seconds between two tagged whales needs a caveat.** At the 10 m line the second tag ran **2.5 s** ahead on one whale and **5.2 s** behind on the other.
+**By our planned rule a constant of seconds is seen on both whales, so a lag of a few seconds between two tagged whales needs a caveat.** At the 10 m line the second tag ran **2.5 s** ahead on one whale and **5.2 s** behind on the other.
 
 **We do not trust the size of the second number.** It passed our planned rule, but a check after the score shows that most of it comes from our method. On the same dives, a finer reading gives 1.3 s, with the opposite sign.
 This is **two whales from Norway**. No pair of tags on one whale from Dominica is public.
