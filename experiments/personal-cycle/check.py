@@ -177,3 +177,41 @@ for forward in (False,True):
     av = np.array([np.mean(v,0) for v in byid.values()])
     print('audit',forward,sum(map(len,results.values())),len(signs),av.mean(0),
           'positive',(np.array(signs)>0).sum(0),'ID wins',(av[:,::2]>av[:,1::2]).sum(0))
+
+blocks = defaultdict(list)
+lookup = {v[0]:v for v in cues}
+history = {}
+for schedule in seq.values():
+    events = sorted(schedule)
+    for (s,h),(t,j),(_,i) in zip(events,events[1:],events[2:]):
+        if (i in lookup and h in valid and block[h]==block[j]
+                and valid[h][0][0]==valid[j][0][0] and valid[h][1]<t<=s+15):
+            history[i] = log(t-s)
+            blocks[block[i]].append(i)
+rot = {i:lookup[v[j-1]][4] for v in blocks.values() if len(v)>1 for j,i in enumerate(v)}
+more = [v for v in cues if v[0] in rot]
+for forward in (False,True):
+    results = defaultdict(list)
+    for dt in sorted({v[2] for v in more}):
+        fit = [v for v in more if abs((v[2]-dt).days)>1 and (not forward or v[2]<dt)]
+        test = [v for v in more if v[2]==dt and sum(r[1]==v[1] for r in fit)>=3]
+        if not test:
+            continue
+        counts = Counter(v[2] for v in fit)
+        wt = np.sqrt([1/counts[v[2]] for v in fit])
+        X = np.array([features(v)[:6]+[history[v[0]],v[4],rot[v[0]]] for v in fit+test])
+        losses = []
+        for add in [[],[7],[8]]:
+            M = X[:,list(range(7))+add]
+            beta = np.linalg.lstsq(M[:len(fit)]*wt[:,None],np.array([v[-1] for v in fit])*wt,rcond=None)[0]
+            losses.append((M[len(fit):]@beta-[v[-1] for v in test])**2)
+        for v,e in zip(test,zip(*losses)):
+            results[v[1],dt].append(e)
+    byid = defaultdict(list)
+    for (w,dt),errs in results.items():
+        byid[w].append(np.mean(errs,0))
+        print('local-date',forward,w,dt,len(errs),*np.mean(errs,0))
+    av = np.array([np.mean(v,0) for v in byid.values()])
+    if len(av):
+        print('local',forward,len(more),sum(map(len,results.values())),len(results),len(av),
+              av.mean(0),'wins',(av[:,0]>av[:,1]).sum(),(av[:,2]>av[:,1]).sum())
