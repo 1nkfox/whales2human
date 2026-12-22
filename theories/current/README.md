@@ -138,5 +138,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-759 · Two paths inside a recorded overlap](braided-paths.md) | Keep the timing bound conditional. Review paths and mark selection in independent audio. |
 | [T-762 · Second witness to a wearer entry](join-witness.md) | Keep the source question open. Check independent recordings with both wearers marked. |
 | [T-763 · Do two voices correct their schedules after a close start?](paired-clocks.md) | Test the shorter shared period and the advance on new localized pairs. |
+| [T-764 · Do individually coded marks represent the anonymous repertoire?](anonymous-rhythm.md) | Compare independent assignment logs in original recording order. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

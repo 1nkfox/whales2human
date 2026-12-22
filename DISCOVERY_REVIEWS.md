@@ -952,3 +952,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#763](https://github.com/DenisSergeevitch/whales2human/pull/763). No discovery changed. [T-763](theories/current/paired-clocks.md) finds a conditional midpoint gain against independent periods. The shared pace rival and uncertain roles leave the mechanism open.*
 
+*Reviewed 2026-12-21 in [#764](https://github.com/DenisSergeevitch/whales2human/pull/764). No discovery changed. [T-764](theories/current/anonymous-rhythm.md) audits sampling and archive order, without independent evidence of a listener or a new timing rule.*
+
