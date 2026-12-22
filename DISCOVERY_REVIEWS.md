@@ -941,6 +941,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#700](https://github.com/DenisSergeevitch/whales2human/pull/700). No discovery changed. [Stroke counts](theories/failed/stroke-clock.md) differed across devices on the same whale, a separate endpoint from the feeding flags.*
 
+*Reviewed 2026-12-22 in [#1266](https://github.com/DenisSergeevitch/whales2human/pull/1266). No discovery changed. [T-1266](theories/failed/stroke-depth-order.md) found no useful improvement from a feeding buzz over the two whales' histories on four reused pairs. Two tags on one whale disagreed on 134 of 440 movement labels. No listener check passed.*
+
 *Reviewed 2026-12-21 in [#701](https://github.com/DenisSergeevitch/whales2human/pull/701). No discovery changed. A [zero departure](theories/failed/bend-minute.md) forecast beat the adjusted rule on two reused deployments.*
 
 *Reviewed 2026-12-21 in [#702](https://github.com/DenisSergeevitch/whales2human/pull/702). No discovery changed. [Locate a displaced click](theories/failed/offset-site.md) failed its own T03 test. Known synthetic displacements cannot establish the real rate of bad marks or change W01.*
