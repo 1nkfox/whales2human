@@ -40,5 +40,6 @@ Before trusting the count, the separator must pass a recovery control on develop
 
 *Note added 2026-12-22 after review; the rule above is unchanged.*
 - *Before this rule was written, our first gate had counted openings up to click nine on all six scoring dates (30.1 sampled four-channel minutes, the first tracker): 9 separated eligible openings, 0 clean. Unseparated counts were larger: one channel split at 0.25 s projected about 77 matched forecasts, the reference channel at 0.6 or 0.4 s about 32 on 3 dates. The "clean" and "at least 5 per date" conditions were added then; the pass rule of 20 forecasts on 4 dates and the ratio 51/115 come from our scout. The [result](README.md#blindness-log) lists this.*
+- *The rule's "separated single sources" is what excludes single-channel cuts; the result gives callers as the reason.*
 - *"Crude openings" (openings found without source separation) was not defined further; the [result](README.md#recovery-control-synthetic-injection) reports the precondition under three readings.*
 - *"Catalogue rate" was applied as the channel rate, 40,000 Hz. For 84018007–9 the catalogue gives the four-channel total, while header and length confirm 40 kHz. For Kay-rate cuts the catalogue length is 4/3 of the file; see [Time base](README.md#time-base).*
