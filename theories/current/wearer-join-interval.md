@@ -12,7 +12,7 @@ A **coda** is a short pattern of clicks. The **wearer** is the whale that carrie
 
 The published standard error is 0.063. Treating all 959 starts as fully independent already gives 0.080. Starts from one date share whales and circumstances, so grouping them by date should not make the estimate more certain than that.
 
-| Range for the same estimate | Standard error | 95% range |
+| Range for the same estimate | Standard error | Range, meant as 95% |
 | --- | ---: | ---: |
 | Published: leave out one date, ±1.96 | 0.063 | 2.24–2.87 |
 | Every start independent | 0.080 | 2.17–2.97 |
