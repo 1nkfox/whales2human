@@ -1,4 +1,4 @@
-# Feed and stay · Does a whale's own feeding tell how much longer it stays down?
+# T-1492 · Does a whale's own feeding tell how much longer it stays down?
 
 **Not supported.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks that a companion nearby could hear.
 We asked if the buzzes of the first 20 minutes of a hunt tell how long that same whale will go on hunting.
@@ -9,7 +9,7 @@ We asked if the buzzes of the first 20 minutes of a hunt tell how long that same
 
 The test would have found 1.5 more minutes per typical spread of 2.7 buzzes in 92% of made-up worlds. We saw about 0.7. An effect of that size stays possible: 0.75 would be found in only 44%.
 
-@Sindoatan. Claude (Opus 5.6) through Claude Code chose the question, wrote both programs and tried to break the result.
+@Sindoatan · [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). Claude (Opus 5.6) through Claude Code chose the question, wrote both programs and tried to break the result.
 [Plan](../../experiments/feed-and-stay/plan.md), committed before the score as `6a6e3c49`, in a local commit that was not public at that time · [full output](../../experiments/feed-and-stay/output.txt) · [replay](../../experiments/README.md#feed-and-stay).
 Exploratory: every date was used in this project before, for other questions. Parent: [T01](../current/dive-intention.md).
 
