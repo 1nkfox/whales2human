@@ -1,6 +1,6 @@
 # T-1339 · Does depth change the length of a call?
 
-**No common effect was found, and a large one is unlikely.** When a tagged whale repeated the same rhythm at different depths, its calls were on average 3% longer at 100 m than at the surface. The 95% interval runs from 8% shorter to 14% longer, so a small effect stays open. By the plan the verdict is **inconclusive**.
+**Inconclusive. No effect was found in the average across dates.** When a tagged whale repeated the same rhythm at different depths, its calls were on average 3% longer at 100 m than at the surface. The 95% interval of that average runs from 8% shorter to 14% longer. It says nothing firm about single whales, single rhythms or a part of the depth range, where larger changes remain possible.
 
 Clicks are driven by air inside the head, and at 100 m air takes about one eleventh of its surface volume. If that alone set the pace, two whales at one depth would sound alike without copying each other. Pace would also forecast movement simply by carrying depth, which matters for [W02](../../discoveries/dive.md) and for tempo matching.
 
@@ -16,19 +16,29 @@ We compared each wearer only with itself, within one rhythm. That left 973 calls
 | P2. With call time in the model | +.042, −.218 to +.303 | Nothing to guard |
 | P3. Own calls minus other whales' calls | −.067, −.447 to +.312, p = .77 | No difference shown |
 | P4. Forecasting length from depth on a held-out date | Squared error rises by 2.0% | **Failed** |
-| Second program, rank correlation | −.013, p = .90 | Agrees |
+| Second program, rank correlation | −.013, p = .90 | **Sign check failed.** The plan asked for the same sign as P1. The verdict at p < .05 is the same, and both values are close to zero |
 
 ## What it means for other tests
 
 - Adjusting call length for depth does not help here. Lengths inside a group vary by about 14%, and depth explained none of that on held-out dates.
-- Equal depth is a weak rival for tempo matching between whales. This does not support matching either.
+- Equal depth stays open as a rival for tempo matching between whales. This test neither supports nor removes it.
 - W02 is unchanged. It concerns the first four gaps, not the whole length, and compares different rhythms.
 
 ## Counterexamples and later looks
 
-Single groups can mislead. sw106a gives +1.16 on 17 calls of `4R` and sw090a gives −0.40 on 23 calls of `5R`. Each looks convincing alone, and across dates they cancel.
+Single groups differ widely, and the average hides it.
 
-- Leaving out calls above 5 m gives +.151 with p = .03 on 10 dates, but its interval includes zero (−.050 to +.352). It is one of several sensitivity runs.
+| Wearer and rhythm | Calls | Slope |
+| --- | ---: | ---: |
+| sw106a `4R` | 17 | +1.16 |
+| sw085a `1+1+3`, the second largest group | 148 | +0.96 |
+| sw090a `5R` | 23 | −0.40 |
+| sw106b `5R` | 8 | −1.06 |
+
+A slope of +0.96 would make a call 2.7 times as long at 100 m as at the surface. sw085a made these calls between about 2 and 27 m, so its slope covers a small part of that range and may reflect something else that changed with depth.
+
+
+- Leaving out calls above 5 m gives +.151 with p = .03 on 10 dates, but its interval includes zero (−.050 to +.352). The upper end would mean calls 44% longer at 100 m. It is one of several sensitivity runs.
 - After the result we split the two common rhythms. `1+1+3` leans longer with depth (+.169, p = .16, 8 dates) and `5R` leans shorter (−.080, p = .41, 9 dates). Neither is evidence.
 
 **Next decisive test.** Freeze "`1+1+3` gets longer with depth below 5 m" and score it on new tags. Use whales that repeat this rhythm at both 10 and 100 m within one dive.
