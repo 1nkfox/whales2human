@@ -23504,6 +23504,66 @@ and six predicted changes relative to B bin 3. Terms lines give linear
 and quadratic coefficients. Deletion rows omit dates from scoring.
 The stricter, shifted, past-screen and single-pair runs refit ridge.
 
+## T-801 Gap and activity
+
+[Plan](gap-activity-plan.md) · [Follow-up](gap-activity-check.md) · [Report](../theories/failed/gap-activity.md)
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1. Save the first clall.txt
+linked in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+outside the checkout in D. Add the eight [S06](../SOURCES.md#s06-depth-and-posture)
+v2 files under D/S06 per [pair-range.sha256](pair-range.sha256).
+The reader checks hashes. No manual scoring or notebook execution.
+
+```sh
+python -I experiments/gap_activity.py "$D/clall.txt" "$D" --rows
+```
+
+Expect 49 matches, mean earlier and later win fractions .629924 and
+.508965. Recipient lines give B, long count, matches and earlier and
+later wins. Case lines give B, long and control block starts on the
+first clock in seconds, last A history row IDs, maximum A gaps in
+seconds, cost, the earlier and later log changes for each case (long
+then control), then absolute state differences in matching order.
+Omit --rows for summaries. Omission lines follow printed date order.
+
+For the [fixed-cue check](gap-clock-check.md) add S01/DominicaCodas.csv
+and S19A/dswp-2014-2016-retagged-maor-2025.csv as for
+[Vowel and movement](#vowel-and-movement). No S58B labels required.
+
+```sh
+python -I experiments/gap_clock.py "$D/clall.txt" "$D" --rows
+```
+
+Expect 23 unchanged control blocks, 15 rematched, 11 removed and
+12 added. Grid columns give count, original and rebuilt wins, change
+in equal-date win fraction, shared final A row counts for long blocks
+and for both blocks. Fixed rows give B, two block starts, signed
+readout shift in centiseconds and earlier and later growth for long
+then control. Day lines give count, earlier and later wins, gains
+and losses. Expect later means .508965, .483965, .493813, .397854
+for original, +2 s, −2 s and coda offsets.
+
+## T-826 · Clock origin
+
+Use Python 3.10+ and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV from the first example. No manual choices.
+
+```sh
+python3 -I experiments/closing.py --dominica "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/closing_clock.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 71/74 originally. Of these 74 triggers, 71, 64 and 56 retain their click at every phase for 1, 5 and 10 ms. [T-826](../theories/failed/closing-clock.md) lists the misses and date deletions.
+
+## One displaced click (T-827)
+
+Use the unchanged [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file). Python standard library only.
+
+```sh
+python3 -I experiments/adjacent_distortion.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 1,866 rows, 470 in the largest quarter by date, mean contrast 0.005972 and `retire`. Each case gives group, CSV line and donor line (header 1), squared distance, best repair and reorder mean. Omit `--cases` for just the summary. No manual assignments. [Interpretation](../theories/failed/adjacent-distortion.md).
+
 ## W01 closing cue and the next start
 
 [T-463](../theories/failed/w01-listener-start.md) uses the

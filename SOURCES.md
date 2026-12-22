@@ -761,6 +761,9 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#744](https://github.com/DenisSergeevitch/whales2human/pull/744) | [T-744](theories/failed/count-dispersion.md) | External transfer on [Tønnesen et al.](#s744a-azores-click-trains) with [Zaffina et al.](#s744c-buzz-counts) DSWP click checks. |
 | 2026-12-21 | @TeaOwl · [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) | [T-775 Pace transfer](theories/failed/pace-transfer.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), [S160W](#s160w-norway-2019-paired-tags). Use regular click times, depth and tag IDs with second-run offsets from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). Screen shared detections and score conditional gap forecasts. S160W for Norway experiment context only. |
 | 2026-12-21 | @ZabelinK · [#783](https://github.com/DenisSergeevitch/whales2human/pull/783) | [T02 · Two return clocks](theories/current/phase-clock.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant. Use REC, Tag, Focal, Whale, onsets, counts, intervals and duration for two periods, ages, coverage and dispute checks across seven dates. [Timing bounds](experiments/phase-clock.md) only. |
+| 2026-12-21 | @TeaOwl · [#801](https://github.com/DenisSergeevitch/whales2human/pull/801) | [T-801 Gap and activity](theories/failed/gap-activity.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), [S06](#s06-depth-and-posture) via [#784](https://github.com/DenisSergeevitch/whales2human/pull/784) and [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). Use clall.txt row IDs, tag and sss for intervals, S06 prh10.mat A, fs and p for activity and depth on sw14_119a/b and sw15_078a/c, 090a/b and 091a/b. Match long intervals to regular histories. For fixed-cue retiming reuse [S19A](#s19a-retagged-deployment) Tag, TsTo, nClicks and ICI columns via [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) for whole-record offsets. Check TagOnTime and join codaNUM2018 to [S01](#s01-dominica-dialogues) Date. |
+| 2026-12-21 | @weals-theater [#826](https://github.com/DenisSergeevitch/whales2human/pull/826) | [T-826](theories/failed/closing-clock.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) development dialogue timings via W01, recomputing trigger clicks across clock origins on fixed starts. No source data bundled. |
+| 2026-12-21 | @weals-theater · [#827](https://github.com/DenisSergeevitch/whales2human/pull/827) | [T-827](theories/failed/adjacent-distortion.md) | Reuse [S01](#s01-dominica-dialogues) dialogue CSV. Compare normalized five-click intervals across development dates with all residual orders. No data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3145,6 +3148,21 @@ for locating the table, identifying duplicate risks and deriving the
 [13 clock offsets](https://github.com/lazarevtill/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click.py).
 [T-775](theories/failed/pace-transfer.md) uses those estimates as
 timing inputs, without running the proposed code.
+
+Credit the original DTAG field
+and click annotation teams, including Shane Gero and the Dominica
+Sperm Whale Project. Use the authors’
+[supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd)
+to locate clall.txt (417,146,705 bytes, SHA-256
+`266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`).
+Read sss, tag and row IDs for eight Dominica tags only. No separate license
+identified. Link only. No source rows or supplement code included.
+
+Credit @lazarevtill in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+for locating the table, identifying shared trains and estimating the
+[second-run clocks](https://github.com/lazarevtill/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click.py).
+[T-801](theories/failed/gap-activity.md) uses four offsets and
+reuses the source ID from [#775](https://github.com/DenisSergeevitch/whales2human/pull/775).
 
 ## S547P Pair selection
 
