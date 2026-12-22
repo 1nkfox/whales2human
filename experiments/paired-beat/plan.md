@@ -109,3 +109,17 @@ both sides of such gaps would be the next test.
 Run `python3 -I experiments/paired-beat/score.py /path/to/clall.txt`
 (or a gzip copy) and independently recount from the same raw input.
 Publish aggregates and case locators only.
+
+## Additional clock check · 22 December 2026, after the primary result
+
+The [original plan](https://github.com/Dmitlaw/whales2human/blob/118535296f5842e8a124675d512fac953e95770c/experiments/paired-beat/plan.md)
+passed on linked masks (22,843 vs 12,905 hits on 248, mean gain 33.59
+points over M on five other dates). The search centers come from studies
+of the full lists. To test dependence on this use of later information,
+rerun **only** the two Norwegian pairs with the field-log centers in
+[#507](../../theories/failed/shared-span.md), adding 6586 s to 248b
+and 4230 s to 241b instead. Same local alignment, both directions, masks,
+natural doubles and controls. Compare counts and changes to individual
+links, offers and hit status, including entries and exits. This check is
+descriptive and does not change the primary decision. No results on these
+alternate centers inspected at the time of this addition.
