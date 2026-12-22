@@ -18808,3 +18808,7 @@ the two best distance and source line pairs.
 
 [T-872 methods](../theories/failed/alternation-runs.md) · With the S01 download run `python3 -I experiments/alternation_runs.py "$D/S01/sperm-whale-dialogues.csv" --details` and `python3 -I experiments/alternation_exact.py "$D/S01/sperm-whale-dialogues.csv"`. Expect 272/616 vs 256.36 and exact tail 0.14290544.
 
+## Matched click shifts
+
+[T-875 method and results](../theories/failed/pacific-shift.md) · With NumPy run `python3 -I experiments/pacific_shift.py "$D/pacific_coda_data.csv" --details` on [S02 v2](../SOURCES.md#s02-pacific-codas). Expect 2,816 targets, 18.55% vs 18.69% at 10 ms.
+

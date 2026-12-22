@@ -1053,3 +1053,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#872](https://github.com/DenisSergeevitch/whales2human/pull/872). No discovery changed. [T-872](theories/failed/alternation-runs.md) found limited six-call clustering after preserving run lengths in existing role annotations.*
 
+*Reviewed 2026-12-21 in [#875](https://github.com/DenisSergeevitch/whales2human/pull/875). No discovery changed. [T-875](theories/failed/pacific-shift.md) uses simulated shifts of already scored marks. No listener evidence or progress change.*
+
