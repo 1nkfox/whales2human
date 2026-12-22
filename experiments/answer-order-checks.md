@@ -75,6 +75,6 @@ The minimum occurs at t=1/√u. The worst allowed ratio gives c = 2·2^(1/4)/(1+
 
     β ≤ (√α c^N + √(1−α) √(1−c^(2N)))².
 
-At size .05 the bounds for 13 and 14 opportunities are .54334 and .56441. Even 30 give only .79699. At least 31 would be necessary under this model. This bound is conservative and applies to the specified response vector. No effect size or causal interpretation follows.
+At size .05 the bounds for 13 and 14 opportunities are .54334 and .56442 rounded up. Even 30 give an upper bound of .79699. At least 31 would be necessary under this model. This bound is conservative and applies to the specified response vector. No effect size or causal interpretation follows.
 
 Here the opportunity list is fixed. Other transitions must have the same laws given the same preceding history. Extra evidence outside the response vector or an effect on eligibility could change the result. For a related design calculation with feedback see [#1478](https://github.com/DenisSergeevitch/whales2human/pull/1478).

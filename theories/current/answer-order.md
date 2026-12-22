@@ -12,7 +12,7 @@ The seven later excerpts supply 1, 1, 1, 1, 2, 3 and 4 cues. Even in the three w
 
 Take the start immediately preceding a wearer call B. Require that start to be a nonwearer A, .15 to 3 seconds earlier, with the third click already at the tag at least 150 ms before B starts. Predict that B's first two gaps follow the same order as A's. Count only openings whose gaps differ by more than 4 ms. This asks about the form of a recorded call, conditional on its occurrence. It cannot say why B started.
 
-For example, B could have gaps of 80 then 120 ms or 120 then 80 ms. Only click two moves. Keep all starts, ends, counts, later clicks and A calls. Within each chain of five-click B calls preserve its first and last orders and the counts of the four possible transitions between orders. Also fix signs near a tie or where either candidate second click could collide with another mark. The [full rules](../../experiments/answer-order-plan.md) include all B slots, including those without a cue. [#1089](../failed/reversal.md) tried a forecast of reversal. [#669](../failed/turn-memory.md) controlled transitions between roles. Here we test how much room is left for **any** response in the selected slots.
+For example, B could have gaps of 80 then 120 ms or 120 then 80 ms. Only click two moves. Keep all starts, ends, counts, later clicks and A calls. Within each chain of five-click B calls preserve its first and last orders and the counts of the four possible transitions between orders. Also fix signs near a tie or where either candidate second click could collide with another mark. The [full rules](../../experiments/answer-order-plan.md) include all B slots, including those without a cue. [#1089](../failed/reversal.md) tried a forecast of reversal. [#669](../failed/turn-memory.md) controlled transitions between roles. Here we test how much room is left for an opening-order response conditional on these calls.
 
 | Later tag | B slots | B orders that can vary | Eligible preceding cues | Eligible B orders that can vary |
 | --- | ---: | ---: | ---: | ---: |
@@ -25,7 +25,7 @@ For example, B could have gaps of 80 then 120 ms or 120 then 80 ms. Only click t
 | 134a | 14 | 4 | 0 | 0 |
 | Total | 152 | 14 | 13 | 0 |
 
-From 198 wearer marks, 152 five-click slots in 36 chains remain. Of 24 candidate cues, 11 are too late at click three. Below one second the count goes from 18 to 7, and from one to three seconds all six survive. Six eligible B slots are chain endpoints. For the other seven, even dropping the transition constraints and keeping just the order counts, endpoints and locks leaves no choice. Subtract the fixed positives from the total in a chain. All its remaining signs are forced when the remainder is zero or equals the number of free positions.
+From 198 wearer calls, 152 five-click slots in 36 chains remain. Of 24 candidate cues, 11 are too late at click three. Below one second the count goes from 18 to 7, and from one to three seconds all six survive. Six eligible B slots are chain endpoints. For the other seven, even dropping the transition constraints and keeping just the order counts, endpoints and locks leaves no choice. Subtract the fixed positives from the total in a chain. All its remaining signs are forced when the remainder is zero or equals the number of free positions.
 
 ## Test the design first
 
