@@ -72,10 +72,18 @@ error. Across all seven leave-one-experiment-out summaries the buzz
 rule lost 9.22–68.75 m against history and 6.72–16.44 m against time
 at depth. These ranges describe sensitivity to sampling.
 
-For example, on 199a at zero-based dive bin 477 and first mark 486,
-the three errors in metres were 223.01, 88.99 and 63.99. On 199a
-at 714 and 718 they were 11.11, 26.39 and 301.39. Using the following
-minute's depth for the target alone gave 214.42, 201.14 and 213.77 m.
+On 199a at zero-based dive bin 477 and first mark 486, the errors
+for history, time at depth and buzzes were 223.01, 88.99 and 63.99 m.
+At bins 714 and 718 they were **11.11, 26.00 and 301.00 m**, respectively.
+As [@DenisSergeevitch noted in review](https://github.com/DenisSergeevitch/whales2human/pull/326#pullrequestreview-6453436787),
+the last two errors in this example were misreported. The history
+estimate was 101.54449 m and the observed depth was 112.65772 m.
+Moving a quarter of the way toward 250 m or 1,350 m gave 138.65837 m
+or 413.65837 m. Errors were calculated before rounding. The group
+means and the overall results already used the correct values.
+
+Using the following minute's depth for the target alone gave
+214.42, 201.14 and 213.77 m.
 The change relative to history reverses, yet time at depth still wins.
 A minute endpoint cannot bound the full within-minute trajectory.
 
