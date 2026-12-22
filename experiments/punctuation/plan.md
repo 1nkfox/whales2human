@@ -43,3 +43,10 @@ rather than just click three. Restrict to 50+ ms left, no other
 role through that click. Count joins within 50 ms. This selection
 uses future boundaries and is descriptive only. Verify primary
 held-day predictions separately with augmented least squares.
+
+## After Pacific pooling
+
+Pooled difference +24.4 points fell to +4.0 on paired dates.
+Separate place and date, then clan, require five per group as a
+sensitivity analysis. Compare equal-stratum and matched-size weights.
+Inspect dates and quantify ties. No new discovery claim.
