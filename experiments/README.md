@@ -37305,3 +37305,15 @@ rebuild of all pair assignments and endpoint counts. On unshifted
 clocks the pooled B starts are 2/3 versus 2/3 after the cue and 1/3
 versus 1/3 before it. The forecast abstains under its support rule.
 
+## Distinguishing three openings
+
+[T02 · A change on the third opening](../theories/current/third-contour.md) · [Plan](third-contour-plan.md) · @ZabelinK with OpenAI Codex. The movement test stopped at the acoustic check. Only two hash-pinned local tables under `$D` are needed. Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment) aab40e2 at `S19A/retagged.csv` and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) 7228c8e at `S01/sperm-whale-dialogues.csv`. Use the same duration limits as #1371. No sensor files. Tested on CPython 3.13 with NumPy 2.5.5 and SciPy 1.18.1 in an isolated environment. The last two scripts use the standard library only.
+
+```sh
+python3 -I -B experiments/third_contour.py "$D"
+python3 -I -B experiments/third_contour_bounds.py "$D"
+python3 -I -B experiments/third_contour_grid.py "$D"
+python3 -I -B experiments/third_contour_trade.py
+```
+
+Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
