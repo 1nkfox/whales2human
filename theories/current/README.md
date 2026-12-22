@@ -6,11 +6,13 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |
 | [T02 · Crop boundaries](margin-count.md) | Test counting without crop information on a fresh continuous recording. |
 | [T-1421 · Speed of calls over decades](tempo-decades.md) | No common creep over five series (p .14). Caribbean `1+1+3` and the Pacific both lean to about −4% per decade. Test one unit over 20 digital years. |
 | [T-1427 · Weber's law in call timing](weber.md) | Open. Errors of 7 to 9 ms in even calls are about the size of marking errors. For Dominica and one Pacific clan they are closer to fixed milliseconds than to a fixed percentage. |
+| [T-1514 · Two tags on one whale](two-tags-one-lag.md) | Two tags on one whale read lags of seconds where the truth is zero. Two whales, Norway only, and one of the two numbers is doubtful. Find such a pair with fast pressure. |
 | [T-1442 · Hush, then call](hush-then-call.md) | A retrospective check on seven tags that did not suggest it: a listed coda only after leaving the surface in 7 of 22 dives, only before in 1 (p = .035). Without two spent dates 4 to 0 of 14 (p = .0625). The tag hears little at the surface, so compare moments when it can hear. |
 | [T02 · Can a whale answer the order of two gaps?](answer-order.md) | No later recording excerpt had both cue directions among eligible starts. Look for each order in comparable contexts and control for the caller following the listener. |
 | [T-1388 · The last gap of a call](last-gap.md) | Slow endings are loosely tied to the opening in two seas. Separately, in Dominica calls without a slow ending the last gap stays alike within one caller for seconds. Find slow endings with known callers. |
