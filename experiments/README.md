@@ -28382,6 +28382,19 @@ reassignment, no change and margin. Support reports the fraction
 of nonconstant pools. There are no scorable triple comparisons.
 The second block filters near-copies.
 
+## Coda 1192
+
+[Report](../theories/failed/coda-1192.md) · [Plan](https://github.com/weals-theater/whales2human/blob/2a8ddd448232524b466f1bbcfa1857305306a860/experiments/short-donor-plan.md) · [S02](../SOURCES.md#s02-pacific-codas). Use Hersh et al. and the Pacific survey teams' original pacific_coda_data.csv v2 outside Git. A separate data licence was unclear. Both programs verify SHA-256 96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf. Python 3.11+ standard library. Set PACIFIC to the file and D to a scratch directory.
+
+```sh
+python3 -IB experiments/coda_1192.py "$PACIFIC" > "$D/short-main.log"
+python3 -IB experiments/coda_1192_check.py "$PACIFIC" > "$D/short-check.log"
+grep -E '^(case|total) ' "$D/short-main.log" | diff -u "$D/short-check.log" -
+grep -E '^(counts|cells|skip|total|gain)' "$D/short-main.log"
+```
+
+Expect an empty diff. Each run gives 28 cases in 21 areas. Cases list target year, area and clan, eligible donor counts overall and within clan, winning donor year, area and clan unrestricted and within clan, then six TV errors. Expect .731026605, .699347264, .768401094, .784957431, .861591080 and .710703059 for the short choice, clan average, overall average, most recent, shuffle expectation and within-clan choice. Gains list control minus short choice, minimum and maximum over area omissions, and paired area percentile bounds. Dates list days by area and year. Support gives days and calls by class. The second run retains copies and gives .723916192 versus .699094789. The main calculation uses rational daily profiles and absolute differences. The check uses direct row weights, decimal arithmetic and shared mass.
+
 ## Observing the three-second wait
 
 [T-403 denominator audit](../theories/failed/obs403.md) · [initial plan](obs403-plan.md) · [post hoc steps](obs403-addendum.md). Use Python 3.12 with NumPy, tested 2.3.5. D contains S01/DominicaCodas.csv, S01/sperm-whale-dialogues.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv from [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). The small placement and review schedules in this checkout are also hash checked. No WAVs required for these conditional intersections.
