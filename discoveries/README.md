@@ -16,3 +16,5 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W04 birth exclusion](fourth-click-birth-robust.md) | Whether the Caribbean W04 advantage depends on the birth encounter | Qualification (T-197), reanalysis | Birth-exclusion counts, two annotation estimates, strict 160 ms boundary |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
+
+For results from other teams, with how firmly each is supported and which have an open rival explanation, see [What published research already supports](published.md). Nothing on that page counts as a check here.
