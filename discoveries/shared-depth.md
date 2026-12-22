@@ -41,7 +41,8 @@ Whales of a group are often about equally far from the lander. If depth goes wit
 | 2019-2020, the planned test | +0.35 | **+0.21** | +0.14 (-0.13 to 0.55) |
 | 2019-2020 without 15 June 2020 | +0.20 | **+0.21** | -0.01 (-0.16 to 0.10) |
 
-**So the planned test does not show a shared depth beyond range.** Without its heaviest day nothing is left. The two other seasons do show one, and there range explains nothing. We do not know why depth goes with range in 2019-2020 only. These comparisons were made after all three scores.
+**So the planned test does not show a shared depth beyond range.** Without its heaviest day nothing is left. The two other seasons do show one, and there range explains nothing. But one of them was used for exploring, and the other belongs to a pull request that is still open. We do not know why depth goes with range in 2019-2020 only. **These comparisons were made after all three scores**, so a shared depth beyond range still waits for a planned test.
+Tables: 2018-2019 [every whale and minute](../experiments/adeon/first-minutes.csv) and [every pair](../experiments/adeon/first-pairs.csv), 2019-2020 as above, 2017-2018 in [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522).
 
 ## The forecast does not settle it
 
@@ -64,6 +65,8 @@ So we compare with neighbours borrowed from another recording of the same day. T
 By phase of the dive nothing is clear: sinking whales +0.12 (-0.02 to 0.27), level +0.09 (-0.04 to 0.23), rising +0.01 (-0.13 to 0.24). All of these checks were made after the main test.
 
 The simplest reading is one food layer. **This is not evidence that a whale listens.** The drift failed in the recordings of 2017-2018, which we [scored later](https://github.com/DenisSergeevitch/whales2human/pull/1522).
+
+**Food or company?** [T-1401](../theories/current/shared-layer.md) by @katymyk asks this with tags in warm water. Whales taken as companions share a slowly changing depth (+0.36, p = 0.015). For pairs several kilometres apart it is not shown (+0.10, p = 0.30), but seven such pairs are too few to tell.
 
 **Tags have shown one such pair before.** In Norway two whales, sw19_241a and b, dived in step: their depths correlate at +0.50 over 994 minutes ([T-339](../theories/failed/buzz-copy.md#after-scoring-two-whales-diving-in-step)). They are the only Norwegian tag pair with [evidence of being close together](../theories/failed/norway-pair-separation.md). Our whales are not tagged, but there are many pairs.
 
