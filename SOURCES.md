@@ -1279,10 +1279,11 @@ The [T-208 run](theories/current/own-tag-reply.md) uses Tag, REC, TsTo, Focal, n
 
 For [T01 pitch cycles](theories/failed/pitch-cycles.md) we selected sw106a, sw114b and sw119b in 2014, sw061b, sw078a, sw085a and sw090b in 2015, and sw103a in 2016. We used `Tag`, `Focal` and `Whale` for local roles, `TsTo`, `nClicks` and up to 40 ICI fields for arrivals, and IPI1–IPI5 to screen pulse spacing. The 12 April 2016 recording (`sw103a`) also appears in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37), [#39](https://github.com/DenisSergeevitch/whales2human/pull/39) and [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). Reusing it adds no independent encounter. The seven earlier dates overlap [S01](#s01-dominica-dialogues). The pinned repository’s [README](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md) says MIT while its license file says Apache 2.0. No separate data terms assumed.
 
+[Vowel matching](theories/current/vowel-match.md) uses `TagOnTime`, `TsTo`, `Focal`, click counts and intervals on the same-date pairs 106a/b, 119a/b, 078a/b/c, 090a/b, 091a/b and 100a/b. It derives clock offsets from codas recorded on both tags and excludes codas credited to the wearer on both tags.
+
 ## S24G Identity cues
 
 **Shane Gero, Hal Whitehead and Luke Rendell**. [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372), *Royal Society Open Science* 3: 150372 (2016), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Field recordings by the Dominica Sperm Whale Project. [T-189](theories/failed/identity-reply.md) cites the paper's identification of 1+1+3 as the EC1 clan identity coda as the premise of the test. No data, figures or code from the paper are used. It is also cited for context under [S82R](#s82r-recording-identifiers).
-[Vowel matching](theories/current/vowel-match.md) uses `TagOnTime`, `TsTo`, `Focal`, click counts and intervals on the same-date pairs 106a/b, 119a/b, 078a/b/c, 090a/b, 091a/b and 100a/b. It derives clock offsets from codas recorded on both tags and excludes codas credited to the wearer on both tags.
 
 [T-90](theories/failed/alignment.md) audits roles on the same six tags as
 [T-49](theories/current/convergence.md). These are sw119a/b (29 April 2014),
