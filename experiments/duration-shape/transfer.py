@@ -110,3 +110,14 @@ for n in (7,9):
             if len(ids)==3 and mode=='day':
                 print('permutations',*[round(mean(recalls(result,dict(zip(ids,p))).values()),6)
                                        for p in permutations(ids)])
+
+mapping = dict(zip(peers,peers))
+both = set.intersection(*(set(predict(n,peers,mode='year')) for n in (7,9)))
+for n in (7,9):
+    base = predict(n,peers)
+    opening = predict(n,peers,range(4))
+    shift = predict(n,peers,mode='year')
+    print('opening',n,recalls(opening,mapping),mean(recalls(opening,mapping).values()))
+    for name, source in [('day',base),('year',shift)]:
+        r = recalls({i:source[i] for i in both},mapping)
+        print('matched',n,name,len(both),r,mean(r.values()) if r else None)
