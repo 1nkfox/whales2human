@@ -15017,3 +15017,24 @@ needs 2.439184 ms. All 51 repeat and 11 neither-credit controls pass at
 onset. The output lists each triple, the signed distance below the
 interpolant, threshold, pair excess and minimum absolute curvature bound.
 
+## T-640 Vertical path
+
+[Plan](vertical-path-plan.md) · [Further checks](vertical-path-check.md)
+· [Report](../theories/current/vertical-path.md).
+Follow [Pair distance](#pair-distance) for all eleven inputs including
+the eight S06 files. The parent checks [hashes](pair-range.sha256).
+Tested with Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -I experiments/vertical_path.py "$D" --rows
+```
+
+Expect primary 0 of 27 violations and 11 reversed, 645 choices,
+then 26 switches after removing intervening starts. Switch lines give
+date, S01 rows on lexical first and second tag at each call, +1 for
+first tag credited first or -1 otherwise, D in ms, two absolute depth
+gaps, minimum radii under credited and reversed order (metres), choice
+count and minimum and maximum credited radii across choices. Numeric
+violation keys are r in metres. The script tests the four branches of
+the bound before reading inputs. No manual selection.
+
