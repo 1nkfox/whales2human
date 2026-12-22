@@ -381,6 +381,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#303](https://github.com/DenisSergeevitch/whales2human/pull/303). No discovery changed. The [second receiver](theories/failed/phase-witness.md) preserved the specified A prefix and half-gap position in only 16 of 37 paired B decisions.*
 *Reviewed 2026-12-20 in [#286](https://github.com/DenisSergeevitch/whales2human/pull/286). No discovery changed. In the [sudden-movement test](theories/failed/sudden-move.md), sudden movements were no more likely in the 2 s after another whale's coda than just before it (391 cues, D −0.013, 95% [−0.075, +0.045]). The test reused recordings, so it is exploratory.*
 *Reviewed 2026-12-20 in [#325](https://github.com/DenisSergeevitch/whales2human/pull/325). No discovery changed. In [12 paired-tag cases](theories/failed/paired-stay.md), the second whale stayed down after all 8 fast openings by the first whale. Its own earlier descent already explained 10, and the stratified test gave p = 0.25. W02's caller rule gave 9 of 10 on four later tags (p = 0.111). This is short of the planned threshold but does not contradict [W02](discoveries/dive.md).*
+*Reviewed 2026-12-22 in [#1079](https://github.com/DenisSergeevitch/whales2human/pull/1079). No discovery changed. [T-1079](theories/failed/same-call.md) asked whether two listeners move alike after alike codas. We found no sign of it (p = .29 on 14 reused dates). A lead that appeared after dropping one unlabelled tag did not appear in six other listeners (p = .58, or .62 with the fit @abarsegov asked for). No progress check moves.*
 
 *Reviewed 2026-12-20 in [#309](https://github.com/DenisSergeevitch/whales2human/pull/309). No discovery changed. The [signed turn forecast](theories/failed/turn-sign.md) missed by 9.305° against 7.771° for holding course.*
 
@@ -1244,6 +1245,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
 
 *Reviewed 2026-12-22 in [#1074](https://github.com/DenisSergeevitch/whales2human/pull/1074). No discovery changed. [T-1074](theories/current/silent-repeat.md) had insufficient matched windows to resolve repeat frequency.*
+
+*Reviewed 2026-12-22 in [#1075](https://github.com/DenisSergeevitch/whales2human/pull/1075). No discovery changed. [T-1075](theories/current/calf-practice.md) could not distinguish development from ordinary repetition in one juvenile.*
+
+*Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
 
 *Reviewed 2026-12-22 in [#1088](https://github.com/DenisSergeevitch/whales2human/pull/1088). No discovery changed. [T-1088](theories/failed/buzz-depth-pull.md) raised one-minute depth error on one of two paired deployments and overall. These reused feeding records cannot establish reception. No progress check changed.*
 
