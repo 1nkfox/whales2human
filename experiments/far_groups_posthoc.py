@@ -4,7 +4,8 @@ Post hoc, after far_groups.py was scored; nothing here enters a reading. Imports
 
 Its shifts have two weaknesses. They lose pairs of codas at the ends of a leg, and they undo any tendency of two groups
 to call in the same half-minutes. This measures the first on groups that call at random, and repeats question 1 with
-every ordered pair of groups measured against its own average over all lags.
+every ordered pair of groups measured against its own average over all lags. It also repeats the control with codas of
+the three located groups only.
 """
 
 import importlib.util
@@ -20,7 +21,8 @@ spec.loader.exec_module(fg)
 
 def main():
     array = fg.Array(np.loadtxt(HERE / "far-groups-ship.csv", delimiter=",", skiprows=1).T)
-    legs = fg.trains(fg.read_calls(HERE / "far-groups-codas.csv", array), array)
+    c = fg.read_calls(HERE / "far-groups-codas.csv", array)
+    legs = fg.trains(c, array)
 
     rng, kept, found = np.random.default_rng(3), [], []
     for _ in range(300):
@@ -55,6 +57,18 @@ def main():
             f"{b} after {a} {seen[period, k].sum() / mean[period, k].sum():.2f}" for k, (a, b) in enumerate(fg.ORDER)
         ]
         print(f"{name}, codas at all lags up to 40 s over the shifted ones: " + ", ".join(shown))
+
+    group = np.full(len(c.t), "")
+    for g in fg.GROUPS:
+        group[np.any([fg.members(c, g, leg) for leg in fg.LEGS], 0)] = g
+    k = np.flatnonzero(c.steady & (group != ""))
+    i, j = (k[x] for x in np.triu_indices(len(k), 1))
+    lag, far = c.t[j] - c.t[i], np.abs(c.angle[i] - c.angle[j]) >= fg.APART
+    use = far & (group[i] != group[j]) & (np.abs(fg.wrap(c.heading[i] - c.heading[j])) < 10)
+    count = [((lag[use] >= a) & (lag[use] < b)).sum() for a, b in (fg.NEAR, fg.LOCAL)]
+    raw = fg.ratio(lag[use], (c.t[i][use] // fg.BLOCK).astype(int))
+    print(f"control between groups A, C and D only: {count[0]} pairs within a second, {count[1]} at 3-10 s, "
+          + fg.show("J", *fg.corrected(*raw)))  # fmt: skip
 
 
 if __name__ == "__main__":

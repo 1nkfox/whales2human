@@ -78,6 +78,22 @@ self-tests passed
 - **Species.** Repeated pulses 3.5–5 ms apart are what sperm whale heads produce. Where the pulse stands out clearly (4 or more), group A keeps 4.04–4.12 ms on legs 1, 5a and 5b.
 - **Distance.** The highs that seawater absorbs are missing, more so for D and C than for A. That is the order the bearings give. The kilometres assume that all recordings share one source spectrum and that the sea surface takes no highs, so read them as a rough size only.
 
+## NOAA's own log
+
+Rows of the sheet `1706_OdontocetesDetections` in [NOAA's workbook](https://storage.googleapis.com/noaa-pifsc-bioacoustic/metadata/DCLDE2020%20DetectionData.xlsx) (SHA-256 `ab8d868a0ba0c9f9485bf46f5d6c12d98cfba4ef405680c3b5ecbb4c6e43895c`) that start between 22:00 and 05:00 UTC. Species 46 is the sperm whale. Distances are in m, found on board by crossing bearings, angles in degrees from straight ahead.
+
+```text
+AcousticDetectionNumber, DetectionTimeStart_UTC, DetectionTimeEnd_UTC, FirstAngle, FirstDistance, BeamDistance, DetectionDistance, Species1ID
+58, 2017-07-18 22:16:03, 2017-07-18 23:07:20, 55, NA, NA, NA, 46
+59, 2017-07-18 23:58:16, 2017-07-19 00:47:00, 53, 728, 574, 728, 15
+60, 2017-07-19 00:19:34, 2017-07-19 01:03:00, 35, 10689, NA, 10722, 46
+61, 2017-07-19 01:06:37, 2017-07-19 01:26:24, 27, NA, NA, NA, 32
+62, 2017-07-19 01:22:03, 2017-07-19 01:55:00, 59, 18831, 16163, 18831, 46
+63, 2017-07-19 04:21:45, 2017-07-19 04:32:32, 22, 5812, 3083, 5812, 46
+```
+
+The log does not say which group a distance belongs to.
+
 ## Hidden codas
 
 `python3 -I experiments/far_groups.py "$D" --plant 14 --procs 10`
@@ -213,6 +229,7 @@ groups that call at random: pairs over shifted pairs 1.089, p <= 0.05 in 0.067 o
 each pair of groups against its own average: largest D after A, 16-18 s, 43 codas, z +2.59, p 0.6179
 legs 1-4, codas at all lags up to 40 s over the shifted ones: C after A 1.34, D after A 1.31, A after C 1.24, D after C 0.67, A after D 1.25, C after D 1.50
 legs 5a-5c, codas at all lags up to 40 s over the shifted ones: C after A 0.99, D after A 1.08, A after C 0.85, D after C 0.91, A after D 1.34, C after D 1.14
+control between groups A, C and D only: 48 pairs within a second, 405 at 3-10 s, J 1.0405 (0.7842 to 1.3808)
 ```
 
 ## Push times (fork activity log)
