@@ -104,6 +104,7 @@ above 20 m, 449 codas (283 i): no depth -0.1203 s [-0.2020, -0.0386]; log depth 
 under 10 m, 231 codas (192 i): no depth -0.1095 s [-0.1825, -0.0365]; log depth -0.0899 s [-0.1761, -0.0038]; and its square -0.0834 s [-0.1691, +0.0023]
 10 to 20 m, 218 codas (91 i): no depth +0.0001 s [-0.0683, +0.0686]; log depth +0.0026 s [-0.0551, +0.0602]; and its square +0.0103 s [-0.0599, +0.0805]
 above 20 m, a and i by whale: {'ATWOOD': (3, 121), 'FORK': (107, 92), 'PINCHY': (40, 55), 'TBB': (16, 15)}
+the intervals below count every bout, also those with one label, so they are slightly narrower than test 1
 inside bouts of 10 s: no depth -0.0504 s [-0.0997, -0.0011]; log depth -0.0213 s [-0.0582, +0.0155]
 inside bouts of 60 s: no depth -0.1139 s [-0.1862, -0.0417]; log depth -0.0869 s [-0.1575, -0.0163]
 
@@ -132,6 +133,11 @@ ATWOOD, normal bouts: p = 0.0003
 ATWOOD, uniform bouts: p = 0.0007
 FORK, normal bouts: p = 0.0050
 FORK, uniform bouts: p = 0.0240
+
+J. Section B again on fixed sets of changes
+20 changes with 2 or more codas on both sides: -0.0399 -0.0389
+11 changes with 3 or more codas on both sides: -0.0448 -0.0533 -0.0580
+5 changes with 4 or more codas on both sides: -0.0707 -0.0625 -0.0918 -0.0963
 
 # second program
 628 codas, 98 bouts

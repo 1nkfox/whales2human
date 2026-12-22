@@ -122,6 +122,7 @@ for title, k in ("all depths", depth >= 0), ("above 20 m", depth < 20), ("under 
     a = lab[k], who[k], block[k]
     print(f"{title}, {k.sum()} codas ({lab[k].sum()} i): no depth {fixed(y[k], *a)}; log depth {fixed(y[k], *a, [deep[k]])}; and its square {fixed(y[k], *a, [deep[k], deep[k] ** 2])}")
 print("above 20 m, a and i by whale:", {w: (int((~lab[(who == w) & (depth < 20)]).sum()), int(lab[(who == w) & (depth < 20)].sum())) for w in V.FOUR})
+print("the intervals below count every bout, also those with one label, so they are slightly narrower than test 1")
 for title, key in ("inside bouts of 10 s", "bout"), ("inside bouts of 60 s", "wide"):
     u = name(key)
     print(f"{title}: no depth {fixed(y, lab, u, u)}; log depth {fixed(y, lab, u, u, [deep])}")
@@ -182,3 +183,8 @@ for w in "ATWOOD", "FORK":
                     e[b] = .72 * e[a] + math.sqrt(1 - .72 ** 2) * e[b]
             null.append(V.dip(z + e))
         print(f"{w}, {shape} bouts: p = {V.share(np.array(null), d):.4f}")
+
+print("\nJ. Section B again on fixed sets of changes")
+for need in 2, 3, 4:
+    d = [[(1 if lab[q[0]] else -1) * (y[q[k]] - y[p[-1 - k]]) for k in range(need)] for r in runs for p, q in zip(r, r[1:]) if min(len(p), len(q)) >= need]
+    print(f"{len(d)} changes with {need} or more codas on both sides:", *[f"{v:+.4f}" for v in np.mean(d, 0)])
