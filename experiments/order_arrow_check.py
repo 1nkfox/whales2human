@@ -3,12 +3,21 @@
 python3 -I experiments/order_arrow_check.py PACIFIC_CSV
 """
 import csv
+import hashlib
+import io
 import random
 import sys
 from collections import defaultdict
 
+WANT = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
+raw = open(sys.argv[1], "rb").read()
+got = hashlib.sha256(raw).hexdigest()
+if got != WANT:
+    sys.exit(f"refused: input SHA-256 is {got}, expected {WANT}")
+print("input SHA-256 verified:", got)
+
 days = defaultdict(list)
-for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")):
+for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
     s = r["coda_number"]
     tail = s[len(s.rstrip("0123456789")):]
     if tail and len(r["date"]) == 10:
