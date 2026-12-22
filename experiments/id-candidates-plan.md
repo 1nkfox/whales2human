@@ -38,3 +38,16 @@ any one returning name from scoring. Otherwise retire the proposed
 screen. Tag and clip labels may share animals. Seek an independent
 localized roster before any operational use. The ability to reduce
 work cannot validate a caller or detect an unseen animal.
+
+## Exploratory split-click sensitivity after the primary result
+
+Of 190 clips, 21 produced empty lists and 16 lost the true label despite
+a nonempty suggestion. A single strongest peak may miss a plausible lag.
+On S07 only, add any names within the same 0.10 ms radius of the query's
+odd or even matched-click peak, using unchanged full training medians.
+Take the union including the original list. Count recovered and lost
+labels, singletons after removing the target and the same metrics as
+before. Also compare to taking exactly the same list size in order of
+distance to the original peak (share credit across boundary ties).
+Require the original thresholds and a gain over this last control to
+suggest value beyond list expansion. Keep the primary decision unchanged.
