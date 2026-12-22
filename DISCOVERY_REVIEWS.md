@@ -1317,3 +1317,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#605](https://github.com/DenisSergeevitch/whales2human/pull/605). No discovery changed. [Fork and a mother–daughter pair crossed the sex cutoff](theories/failed/variety-sex.md). Following less varied callers more raised second-click error on three of four original dates. [Five matched comparisons tied](theories/failed/variety-sex.md#same-recipient-and-opening). The historical recount reuses recordings. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#616](https://github.com/DenisSergeevitch/whales2human/pull/616). No discovery changed. On 104 selected [T-244](theories/current/receiver-sample.md) cases the two lag rules differed on just two sensor samples. Neither the assigned direction nor the spectral category established a recipient response.*
+

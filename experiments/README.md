@@ -23239,3 +23239,43 @@ Allow zero through the Table 3.1 count of each other type, giving
 2 × 4 × 4 × 2 cases. Expect `Feb 3` bounds .245631 and .283449.
 The scripts use derived constants. They do not read or verify PDFs.
 
+## Receiver sample
+
+[Plan and post hoc checks](receiver-sample-plan.md) · [code](receiver_sample.py) ·
+[T-244 result](../theories/current/receiver-sample.md). Use the
+[#244 layout](#vowel-and-movement) under an external directory `$D`.
+Follow [#430](https://github.com/DenisSergeevitch/whales2human/pull/430)
+for the corrected sensor list. Keep 078b annotations. No 078b sensor
+is needed. The pair fails the clock check. The 133 pair is read even
+though no eligible cases remain. The 14 files are checked with SHA-256
+by [the parent code](vowel_move.py) and [manifest](inputs.sha256).
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv`
+  (7228c8e), dates only. [S19A](../SOURCES.md#s19a-retagged-deployment)
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv` (aab40e2).
+- [S58B](../SOURCES.md#s58b-spectral-labels) `S58B/codamd.csv` and
+  `S58B/codasp.csv` (be751b8). Use the hand category from the former.
+- [S06 v2](../SOURCES.md#s06-depth-and-posture) under `S06/`.
+  Append `prh10.mat` to each of `sw14_119a`, `sw14_119b`, `sw15_078a`,
+  `sw15_078c`, `sw15_090a`, `sw15_090b`, `sw15_091a`, `sw15_091b`,
+  `sw16_133a`. Also use `sw16_133bprh13.mat` (12.5 Hz).
+
+Run offline after installation from the repository root. Tested with
+CPython 3.14.6. No manual scoring.
+
+```sh
+python3 -m venv "$D/receiver-env"
+P="$D/receiver-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/receiver_sample.py "$D" --details --checks
+```
+
+Expect `main pooled hits 101 103 66 77` on 104 references (last same
+direction, last either, earlier median, full record). With `--details`,
+`timing` gives guard in seconds, S19A row numbers, previous row pairs,
+B's index, four signed sample errors, signed ms and signed errors in
+reconstructed displacement. Fixed-target `main depth equal date` gives
+2.5019, 2.8410, 1.1712 and 50.7235 m² rounded (history, with label,
+repeat displacement, zero). `--checks` adds the post hoc grid bound
+(maximum seven disagreements), cutoff checks and residual corrections.
+
