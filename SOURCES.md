@@ -70,6 +70,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 buzz depth](theories/failed/buzz-depth.md) | [S23](#s23-norway-sonar-states) minute-level depth and buzz bins, [S95T](#s95t-norway-deployment-clocks) relative alignment of 199a/b/c. Reuse from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) for a two-minute movement forecast. |
 | 2026-12-20 | @TeaOwl [#100](https://github.com/DenisSergeevitch/whales2human/pull/100) | [T01 hour check](theories/failed/buzz-depth.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
 | 2026-12-20 | @yes-i-like-pina-coladas · [#14](https://github.com/DenisSergeevitch/whales2human/pull/14) | [T01 paired descent](theories/current/paired-descent.md) | Reuse [S01](#s01-dominica-dialogues) development dialogue times, gaps and local roles for cross-tag matching and [S06](#s06-depth-and-posture) v2 pressure and pitch on 119a/b, 078a/c and 090a/b for prior movement and 30 s outcomes. Rows 1350/1501 also appear in [#2](https://github.com/DenisSergeevitch/whales2human/pull/2) and [#49](https://github.com/DenisSergeevitch/whales2human/pull/49). Compare their S01 gaps through click seven. Audit all 385 wearer openings on these six tags and scan S06 independently of annotations for possible pre-descent windows. Same [input hashes](experiments/inputs.sha256). |
+| 2026-12-20 | @Waland2 · [#238](https://github.com/DenisSergeevitch/whales2human/pull/238) | [T-238](theories/failed/young-depth.md) | Reuse [S01](#s01-dominica-dialogues) dialogue onsets, roles and gaps, [S19A](#s19a-retagged-deployment) wearer names, times, roles and pulse intervals and [S06](#s06-depth-and-posture) v2 pressure and pitch for the [young recipient replay](experiments/README.md#young-recipients). Extend [S-T18](#s-t18-tag-wearers) to field age classes and two pressure and coda timing checks. |
 | 2026-12-20 | @vezmenov · [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237) | [T-237](theories/failed/newborn-contact.md) | [S05](#s05-birth-encounter), [S237M](#s237m-newborn-contacts) · Pair the recorded group count in S8D with S05 fifth clicks, under approximate Figure 6 clocks from [#118](https://github.com/DenisSergeevitch/whales2human/pull/118) and shifted controls. Workbook export follows [#226](https://github.com/DenisSergeevitch/whales2human/pull/226). |
 | 2026-12-20 | @vezmenov · [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108) | [T-108](theories/failed/early-entry.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S05](#s05-birth-encounter) · Reuse the [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) start tables with [#7](https://github.com/DenisSergeevitch/whales2human/pull/7) audio inventory. Forecast an early return, check two waveform pairs and test timing-only allocation on [T-11](theories/failed/overlap.md) segments. |
 | 2026-12-20 | @vezmenov · [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117) | [T-117](theories/failed/azores-turn.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S117A](#s117a-azores-audit) · Reuse the [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) tagged views and screen. Score next roles on ten dates and the Azores audit. Compare peak levels on the film. |
@@ -836,6 +837,21 @@ Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
 *Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
 coda types as an alternative explanation. Publisher terms apply. No data,
 code or figures were taken from this article.
+
+[T-238](theories/failed/young-depth.md) also uses Table 1 and pp. 7–10 for
+deployment dates, identities, age classes and pulse-spacing checks. Credit
+the DSWP field team and the authors for acoustic and dive annotations.
+In [Fig. 1a,d](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4)
+we compared the plotted profiles and coda periods with the 12 May 2016
+[S06](#s06-depth-and-posture) pressure files and [S01](#s01-dominica-dialogues)
+and [S19A](#s19a-retagged-deployment) starts. PDF SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Reuse the [#162 inputs](experiments/lead-runs/README.md#reproduce) and
+[W02 sensors](experiments/inputs.sha256). The additional sw16_133a
+sensor for the [clock audit](experiments/young_clock.py) is also in
+[#79](https://github.com/DenisSergeevitch/whales2human/pull/79).
+[Download pins](experiments/young_inputs.py). No figures, curves or
+source tables redistributed.
 
 ## S-B25 Dialogue locators
 

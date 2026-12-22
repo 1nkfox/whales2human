@@ -285,3 +285,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226). No discovery changed. [First free](theories/current/birth-layers.md) recovered 68/77 successors. The #159 follow-up recovered 77/77 from timing. The 79/84 W01 hits remain.*
 
 *Reviewed 2026-12-20 in [#231](https://github.com/DenisSergeevitch/whales2human/pull/231). No discovery changed. [Timing within a completed gap](theories/failed/within-gap-phase.md) missed the 1 ms target and lost to repeating the last gap.*
+
+*Reviewed 2026-12-20 in [#238](https://github.com/DenisSergeevitch/whales2human/pull/238). No discovery changed. The [young recipient test](theories/failed/young-depth.md) lost to continuing each whale’s own speed. The [caller result](discoveries/dive.md) stands.*
