@@ -82,5 +82,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-514 · Surface calls and departure](surface-chorus.md) | Surface audio with known annotation coverage, so that a wearer calling alone can be observed. In the annotated tags, 186 of 193 shallow wearer calls already had another whale's coda within 30 s. |
 | [T-516 · Own-cycle shortage, May 2018](may-own-cycle.md) | On independent 2018 tags, the wearer started a coda within 2 s after a non-wearer coda ended at HR 0.68 at equal own elapsed time (O 31 vs E_own 39.8, E_rot 58.2; rotation p 0.006; earlier version before the duplicate-screen correction 0.64). Weak: the test was underpowered, one tag dominates, and without two uncertain-assignment sheets the interval includes 1 (HR 0.70). Needs a third collection with separated other voices. |
 | [T-526 · Changes in spacing](spacing-change.md) | Compare changes in opening CV on fresh localized pairs with motion history. |
+| [T02 · Arrival clarity](arrival-level.md) | Test whether clear openings deserve more weight on new paired tags with several contrasts per bout. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

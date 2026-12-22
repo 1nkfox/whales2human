@@ -553,3 +553,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#528](https://github.com/DenisSergeevitch/whales2human/pull/528). No discovery changed. [T-528](theories/current/doublets.md) missed support on one date and the improvement threshold on both.*
 
+*Reviewed 2026-12-21 in [#530](https://github.com/DenisSergeevitch/whales2human/pull/530). No discovery changed. [T02 clarity](theories/current/arrival-level.md) saved 1.15 ms but 21/25 rotations did at least as well. No listener check passed.*
+

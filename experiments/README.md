@@ -10283,3 +10283,30 @@ python3 -m venv "$D/env"
 Expect 62 covered returns, gains 0.159132 without motion and 0.147512
 with motion. The second argument selects this diagnostic alone.
 
+## Clarity at the wearer's tag
+
+[T02 #530](../theories/current/arrival-level.md) · [plan](arrival-level-plan.md)
+· [forecast](arrival_level.py) · [independent check](arrival_level_check.py).
+From [S04](../SOURCES.md#s04-may-recordings) download the 30 original
+.xls files and 30 matching .flac files into one folder D. Keep the
+[27 launch names](#other-recordings) plus sw140b_Coda_19, 21 and 26.
+No conversions or manual selections. The two commands together verify
+[worksheets](inputs.sha256), [audio](may-audio.sha256) and
+[companion views](sensor-shape.sha256). From the root with Python 3.14.0
+and D set to the folder path, run
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/arrival_level.py "$D" > "$D/out"
+cat "$D/out"
+"$P" -I experiments/arrival_level_check.py "$D" "$D/out"
+```
+
+Expect 12 and 24 trials, mean error 35.256 → 34.104 ms and 816/999
+rotations at least as good. Negative gain marks a worse forecast.
+B, A and target are first-sheet row numbers. The checker verifies
+the selected rows, reports 22 links with zero linked positions in
+scored triples and an exact rotation count of 21/25.
+
