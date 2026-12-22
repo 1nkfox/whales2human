@@ -76,7 +76,7 @@ for name, k in (("all stays", np.ones(len(rows), bool)), ("only while the table 
     got, null = (hit & yes)[k].sum(), []
     for _ in range(9999):
         s = hit.copy()
-        for d in set(day[k]):
+        for d in sorted(set(day[k])):
             j = np.flatnonzero(k & (day == d))
             s[j] = s[rng.permutation(j)]
         null.append((s & yes)[k].sum())

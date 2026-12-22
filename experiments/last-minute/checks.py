@@ -76,7 +76,7 @@ def within_days(use, n=9999):
     got, null = (some & yes)[use].sum(), []
     for _ in range(n):
         s = some.copy()
-        for d in set(day[use]):
+        for d in sorted(set(day[use])):
             k = np.flatnonzero(use & (day == d))
             s[k] = s[rng.permutation(k)]
         null.append((s & yes)[use].sum())

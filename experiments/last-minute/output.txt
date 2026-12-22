@@ -36,8 +36,8 @@ after the score
   last coda before leaving together, minutes: 0-1 0, 1-2 0, 2-3 0, 3-5 0, 5-10 5, over 10 3
   a coda in the two minutes after the first whale left: 9 of 10
   any coda in the stay (seen before the plan): together 8 of 10, apart 2 of 15
-    codas dealt out again within each date: 8 joint stays with codas, by luck 6.2, p 0.0978
-    the same, only stays of 9 min or more: 8 joint stays with codas, by luck 7.5, p 0.4946
+    codas dealt out again within each date: 8 joint stays with codas, by luck 6.2, p 0.0947
+    the same, only stays of 9 min or more: 8 joint stays with codas, by luck 7.5, p 0.4947
     median length of a stay: together 12 min, apart 5 min
 
 $ after.py S06 retag.csv
@@ -68,8 +68,8 @@ clock: joint departures followed by a coda within 2 min if codas are moved
    +300 s: before 2, after 0
    +600 s: before 5, after 4
 a coda within 2 min after the first departure, together against apart
-  all stays: together 9 of 10, apart 0 of 15; dealt out again within dates 5.7, p 0.0017
-  only while the table still lists codas on either tag: together 9 of 10, apart 0 of 9; dealt out again within dates 6.4, p 0.0077
+  all stays: together 9 of 10, apart 0 of 15; dealt out again within dates 5.7, p 0.0023
+  only while the table still lists codas on either tag: together 9 of 10, apart 0 of 9; dealt out again within dates 6.4, p 0.0075
   without 078c after its skip of unknown length: together 9 of 10, apart 0 of 10
 
 $ recount.py S06 retag.csv
