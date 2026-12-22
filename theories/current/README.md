@@ -230,6 +230,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-817 · Pair totals in a five-click coda](coda-817.md) | Compare these contrasts on new dates against a smooth tempo model measured on separate calls with independent timing. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
+| [T-1118 · Two common types in one recording file](coda-1118.md) | Repeat in independent continuous recordings split into equal durations before assigning types or dialects. |
 | [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
 | [T-691 · Timing error in Pacific ending controls](pivot-stress.md) | One interior 1 ms shift per matched date leaves 11.29 points. Estimate joint timing and segmentation errors from independent annotations. |
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |

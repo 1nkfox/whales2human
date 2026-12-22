@@ -25082,6 +25082,26 @@ one minimum placement (checker gives its size) and forced rows.
 Count ones in the placement for the number of starts. No manual
 choices. Keep source files and detailed outputs local.
 
+## Coda 1118
+
+[Two common types in one recording file](../theories/current/coda-1118.md) · [Plan](https://github.com/weals-theater/whales2human/blob/c2c0c5e58b071c3c3d39a65c976c90b228245393/experiments/type-exclusion-plan.md)
+
+Python 3.11+ and NumPy, standard library for the independent calculation. Use [S782M](../SOURCES.md#s782m-mediterranean-dialects), data_MedSpermWhales_AnalysedCodas.csv (OSF hvj6k), CC BY-SA 4.0.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+The repository contains no source data from this test.
+
+```sh
+python3 -IB experiments/coda_1118.py "$MED"
+python3 -IB experiments/coda_1118_check.py "$MED"
+```
+
+Expect the two means rows .442821068 vs .620947082 and
+.346666667 vs .548283356. Add --dates to the primary command to
+print date, file count, observed rate and exact reference.
+The second command checks the exact means independently. The
+additional diagnostic follows the prespecified panels.
+
 ## Third whale and depth gap
 
 [T-641](../theories/failed/third-depth.md) · [Plan and SHA-256 pins](third-depth-plan.md).
