@@ -721,3 +721,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#603](https://github.com/DenisSergeevitch/whales2human/pull/603). No discovery changed. [Click permutation](theories/failed/click-permutation.md) recovered 2 of 19 whole four-click orders on two receivers. Both hits are compatible with uniform ordering. The review check shows low power and sensitivity to snippet offsets. This tests measurement consistency on one day and provides no new caller or recipient evidence.*
 
+*Reviewed 2026-12-21 in [#604](https://github.com/DenisSergeevitch/whales2human/pull/604). No discovery changed. [Timing misses](theories/failed/missed-beat.md) remained associated with the alert within previous-miss groups on development after review. Only eight later alerts were available. The proposed odds update missed the development target and lost on later recordings.*
+
