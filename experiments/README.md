@@ -2,7 +2,7 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
-[T-1065 · Depth and spectral category](spectrum-depth.md)
+[T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md)
 
 For the T02 [first-click timing test](../theories/current/first-beat.md), see the [inputs, commands and checks](first-beat-replay.md).
 

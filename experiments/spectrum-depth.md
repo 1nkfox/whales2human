@@ -3,7 +3,7 @@
 [Plan 8dd9b4b7](spectrum-depth-plan.md) · @alitsvin with Codex · exploratory
 · related [#1041](https://github.com/DenisSergeevitch/whales2human/pull/1041), [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066) and [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067)
 
-Does depth at onset predict the wearer’s spectral category beyond rhythm and recent labels?
+[T-345](../theories/current/ship-noise-vowel-audit.md) already reported the a/i shift with depth and a depth-only forecast across dates. We reuse its recordings on all six dates, including S58B labels and S06 depth. This reanalysis asks how much onset depth adds beyond rhythm, duration, click count and the previous label, and whether depth a minute earlier works as well.
 
 **Candidate association.** Adding depth to rhythm and recent labels
 reduced equal-date Brier loss from .088603 to .080855, clearing the
@@ -14,6 +14,13 @@ on 114b, where all 28 labels were a. At code 8206, a true i, the
 forecast fell from .472 to .073. Threshold errors at .5 fell from
 87 to 84. On automated labels the gain was .005967 (.085026 to
 .079059), five dates improved and errors fell from 73 to 69.
+
+**The gain depends on the baseline.** In an [exploratory context check](depth-context/README.md)
+on the same 800 manual calls, depth improved the original comparison
+(.089221 to .081811) but raised error after accounting for activity,
+vertical movement and orientation (.083506 to .087995). Without prior
+labels or when testing other blocks of the same tag, depth helped.
+The data cannot separate dive stage, channel and pressure.
 
 ### How precisely must we know the time?
 
