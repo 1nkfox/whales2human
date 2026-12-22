@@ -62,3 +62,13 @@ marks to test leakage. Independently rebuild extreme alignments by
 forward scans and a second fit. Run python3 -IB experiments/reciprocal_clocks.py
 DIR --cases for all misses at nominal and decisive offsets. Stop after
 these checks. No change to a threshold or scientific claim after scoring.
+
+## Diagnostic after the first grid
+
+Minimum −.003459 vs +.006183 nominal, first nonpositive radius 6 s.
+The minimizer includes exactly −6 s on 259. Check whether this depends
+on equality at the inclusive boundary. Show ±0.1 s around that offset,
+the whole 259-only range with the other clocks fixed, and a single
+changed target. Compare with moving only the common minimum lead to
+24 s. Report an example passing both performance gates as a stress
+test only. Preserve the full signed-grid result.
