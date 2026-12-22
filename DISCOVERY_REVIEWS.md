@@ -1827,6 +1827,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1118](https://github.com/DenisSergeevitch/whales2human/pull/1118). No discovery changed. [T-1118](theories/current/coda-1118.md) The difference qualifies catalogue sampling. It does not identify social avoidance or a listener.
 
 *Reviewed 2026-12-21 in [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008). No discovery changed. [Deliberate masking](theories/current/hidden-time.md) conditions on a known missing slot. The primary timing rule loses on Caribbean recordings.*
+
+2026-12-22 · @weals-theater · [#1440](https://github.com/DenisSergeevitch/whales2human/pull/1440). No discovery changed. [T-1440](theories/current/coda-1440.md) One extra date had two scorable complete starts, both predictions matched the latest baseline. No transfer verdict or claim about responses.
+
 *Reviewed 2026-12-21 in [#699](https://github.com/DenisSergeevitch/whales2human/pull/699). No discovery changed. [Next buzz roll speed](theories/current/buzz-roll.md) still overshot all 194 targets after restoring the planned penalty of 10 on 22 December. Adding the cue saved 0.000268 rad/s against history and lost to repetition. The first run used penalty 1 in error.*
 
 2026-12-22 · @weals-theater · [#1433](https://github.com/DenisSergeevitch/whales2human/pull/1433). No discovery changed. [T-1433](theories/failed/coda-1433.md) Transferring a pair of indices failed to improve label prediction as planned. These are reused catalogue labels.
