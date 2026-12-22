@@ -892,3 +892,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#719](https://github.com/DenisSergeevitch/whales2human/pull/719). No discovery changed. [Scale the closing gap](theories/failed/tempo-scale.md) failed its own T03 test. Extreme pairing can induce regression to the mean. This cannot establish a production law or change W04.*
 
+*Reviewed 2026-12-21 in [#721](https://github.com/DenisSergeevitch/whales2human/pull/721). No discovery changed. [T-721](theories/failed/pause-anchor.md) misses the handoff margin in development. Even the best mixture of the two clipped forecasts falls short.*
+
