@@ -1,6 +1,6 @@
 # W04 · The sharp sevens keep a repeated rhythm after click four
 
-Parent [W04](fourth-click.md) · exploratory, on W04's own launch recordings · @makifag · PR pending · 2026-12-22
+Parent [W04](fourth-click.md) · exploratory, on W04's own launch recordings · @makifag · [#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289) · 2026-12-22
 
 **Accidental merges of two voices are an unlikely main source of W04's sharp sevens in Dominica.** After click four their gaps recur from bout to bout and date to date, as in ordinary calls. Merges built from the real neighboring calls scatter far more. An annotator who merged *only* pairs that sound like one smoothly slowing call would still escape this test.
 
