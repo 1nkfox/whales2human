@@ -1719,6 +1719,27 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## Paired starts
 
+For the [250 ms comparison](../discoveries/paired-starts.md#what-does-the-second-start-add-at-250-ms),
+run `python3 -I experiments/w03_landmark.py` from the root. Expect 3, 1, 1 and 0
+errors for always no, A waiting, B started and both. No date has both B
+states among waiting pairs. The script checks the published CSV from
+`6d0c3f90566582f755696ef01762554cc5de6648` by SHA-256 after normalizing
+line endings and stripping terminal newlines. No downloads or extra packages.
+
+For the [broader dialogue check](../discoveries/paired-starts.md#does-b-help-when-the-earlier-rhythm-can-vary),
+download the original [S01 dialogue CSV](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv)
+outside the checkout. Preserve its bytes. From the repository root run
+
+```sh
+python3 -I experiments/w03_dialogue_control.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Use Python 3.11+ with no external packages. The script checks the CSV and
+[date map](w03-part5-date-split-output.txt) hashes. Expect 907 eligible,
+40 copies removed and 867 retained. Later errors are 9, 63, 79 and 31
+(always no, A waiting, B started, both). The later date mean is −6.46 points.
+The final block is a post hoc sensitivity check excluding exact onset ties.
+
 Run `python3 -I experiments/regular_deadline.py` for the [deadline test](../theories/failed/regular-deadline.md). Expect 3/3 compatible at onset, 1/3 at 200 ms and 0/3 at click two under W03 caller assignments and direct paths. The only voice-separated pair fits the deadline.
 
 ```sh
