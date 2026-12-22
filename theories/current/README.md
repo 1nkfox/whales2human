@@ -211,5 +211,16 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-498 · Reply tempo](reply-tempo.md) | Only three eligible turns on one date. Seek more independently attributed regular calls across dates. See the [full audit](../../experiments/ten-forecasts.md). |
 | [T01 · All 57 later tag links were already deep at the first click](surface-pairs.md) | 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags. |
 | [T-505 · Norwegian pressure time](pressure-time.md) | Does the depth-table alignment predict independent clock marks on another pair? |
+| [T-590 · Tempo and the next pause](tempo-pause.md) | Can a detector that closes a feeding buzz in real time retain the small gain in pause prediction on unseen deployments? |
+| [T-244 · Locating the receiver sample](receiver-sample.md) | Two different sample predictions in 104 cases. Seek independently timed and localized switches. |
+| [T-639 Opening order and spectral change](spectral-step.md) | Test new dates with independently assigned click spectra and blinded timing labels. |
+| [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
+| [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
+| [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
+| [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
+| [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
+| [T-855 · Two Hellenic recordings](hellenic-files.md) | Obtain multiple equal-duration recordings per date with independently assigned callers. |
+| [T-867 · Six deletions](six-deletions.md) | Check whether endpoint matches persist with independent blind annotation of continuous recordings. |
+| [T-877 · Depth-bound credits](depth-credit.md) | On the current annotation coverage, depth cannot check a credit: all 333 shared views had the wearers within 8.7 m, and all 31 far credited codas fall outside the other tag's annotated span. Confirm with the Dominica Sperm Whale Project that audio exists at the 26 usable predicted times, then annotate it blind and score it with a clock reference that does not come from the credited codas. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
