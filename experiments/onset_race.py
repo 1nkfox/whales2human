@@ -19,13 +19,41 @@ def verify(path, digest):
     return path
 
 
-def sources(root):
+def disputed(tags):
+    # Post hoc review check. Remove a competing wearer credit before
+    # forming either histories or outcomes. Keep all nonwearer rows.
+    pool = defaultdict(list)
+    for tag, rows in tags.items():
+        for _, r in rows:
+            if r['Focal'] != '1.0':
+                continue
+            n = int(r['nClicks'])
+            gaps = tuple(D(r[f'ICI{i}'] or '0') for i in range(1, min(n, 41)))
+            if not gaps or len(gaps) != n-1 or min(gaps) <= 0:
+                continue
+            pool[(r['Date'][-4:], tag[:3], n)].append((tag, r, gaps))
+    excluded = set()
+    for rows in pool.values():
+        for tag, r, gaps in rows:
+            if any(tag != other and all(abs(a-b) < D('.002') for a, b in zip(gaps, g))
+                   for other, _, g in rows):
+                excluded.add(id(r))
+    return excluded
+
+
+def sources(root, screen=False):
     path = verify(root/'S19A/retag.csv',
                   '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856')
     tags = defaultdict(list)
     with path.open(encoding='utf-8-sig', newline='') as f:
         for r in csv.DictReader(f):
             tags[r['Tag'][2:]].append((D(r['TsTo']), r))
+    if screen:
+        drop = disputed(tags)
+        for tag in TAGS:
+            before = len(tags[tag])
+            tags[tag] = [(t, r) for t, r in tags[tag] if id(r) not in drop]
+            print('disputed removed', tag, before-len(tags[tag]))
     pins = Path(__file__).parent/'translator/sensors.sha256'
     for line in pins.read_text().splitlines():
         digest, name = line.split()
@@ -71,6 +99,13 @@ def score(label, events, main=False):
             print(t, test.sum(), ' '.join(f'{v:.8f}' for v in err),
                   'cue slope', round(beta[-1], 8))
     gains = np.subtract(*np.array(losses).T[:2])
+    # Score omissions with the original predictions held fixed.
+    for tag, gain in zip(sorted(set(tags)), gains):
+        by_cue = [[answer for t, z, answer in events if t == tag and z[-1] == flag]
+                  for flag in (0, 1)]
+        print('date', label, tag, 'unexposed exposed',
+              *(f'{sum(v)}/{len(v)}' for v in by_cue), 'gain omitting date',
+              f'{(gains.sum()-gain)/(len(gains)-1):+.8f}')
     boot = np.random.default_rng(670).choice(gains, (10000, len(gains))).mean(1)
     print(label, len(y), len(gains), 'history added zero',
           np.round(np.mean(losses, 0), 8), 'gain slope', round(gains.mean(), 8),
@@ -78,9 +113,9 @@ def score(label, events, main=False):
           'worst omission', round((gains.sum() - gains.max())/(len(gains)-1), 8))
 
 
-def run(root):
+def run(root, screen=False):
     sample = defaultdict(list)
-    for tag, x, _, a, b, end in sources(root):
+    for tag, x, _, a, b, end in sources(root, screen):
         p = x['p']
         local = []
         for s in a:
@@ -125,4 +160,7 @@ def run(root):
 
 
 if __name__ == '__main__':
+    print('Original analysis')
     run(Path(sys.argv[1]))
+    print('Post hoc sensitivity excluding disputed wearer credits')
+    run(Path(sys.argv[1]), screen=True)
