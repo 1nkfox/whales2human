@@ -59,7 +59,7 @@ def build(sp, audio, band, envelope, events, arm):
                 tracks=len(tracks), site=sp.site, recorder=sp.amar)
 
 
-def extract(root, out, specs, hashes):
+def extract(root, out, specs, hashes, by_file=False):
     events = {}
     for sp in specs:
         audio = al.load_flac_4ch(root/sp.filename, expected_sha=hashes[sp.filename])
@@ -77,7 +77,8 @@ def extract(root, out, specs, hashes):
         data = build(sp, audio, band, envelope, events[sp.filename], calibration["L_eff_m"])
         print(sp.date_utc, sp.site, data["tracks"], len(data["times"]),
               np.bincount(data["y"], minlength=3), flush=True)
-        np.savez(out/(sp.date_utc+".npz"), **data)
+        key = Path(sp.filename).stem if by_file else sp.date_utc
+        np.savez(out/(key+".npz"), **data)
         del audio, band, envelope, data
 
 

@@ -57,3 +57,41 @@ track numbers local to each file.
    all five marks greedily before checking target membership. The swap
    control exchanges spectral distances only and can disturb their
    association with level.
+
+## Replication on other BLE dates
+
+Use the [#1152 manifest](adeon-onsets/files.csv), all 36 rows with site
+BLE from both original splits. These dates were studied for foraging
+acceleration. They do not appear in the training or evaluation manifests
+for #1060. The acquisition code for the exact paths is below. Use an
+external input directory. The [hash list](adeon-onsets/audio.sha256)
+is checked again before processing. The two sets of BLE receivers
+are shared with the original test. No BLE retrieval examples are in
+the SAV model.
+
+```sh
+python3 -IB - <<'PY'
+import csv, sys
+from pathlib import Path
+src = Path("experiments/adeon-onsets").resolve()
+sys.path.insert(0, str(src))
+from fetch import fetch
+folder = Path("../inputs/ADEON1152")
+folder.mkdir(exist_ok=True, parents=True)
+with (src/"files.csv").open() as f:
+    rows = [r for r in csv.DictReader(f) if r["site"] == "BLE"]
+assert len(rows) == 36
+for row in rows:
+    print(fetch((folder, row)))
+PY
+python3 -IB experiments/id_adeonline_ble.py ../inputs/ADEON1152 ../inputs/ble-rep
+python3 -IB experiments/id_adeonline_repeat.py ../inputs/adeonline-data ../inputs/ble-rep ../inputs/ADEON1152
+```
+
+The first feature cache above supplies only the seven supported SAV
+dates. Never pool BLE from the original test into training. The new
+receiver calibration is recomputed per instrument from only the
+replication recordings. Histories restart at every file boundary.
+Disjoint sets never reuse indices across files. The date support rule
+pools the three recordings per date. This is a fixed analysis of
+previously available data, not a prospective field experiment.
