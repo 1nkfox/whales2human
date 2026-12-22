@@ -811,3 +811,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#666](https://github.com/DenisSergeevitch/whales2human/pull/666). No discovery changed. [T-666](theories/failed/righting.md) lost to constant bank on reused observations and depended on one disputed date. No listener or progress check changes.*
 
+*Reviewed 2026-12-21 in [#667](https://github.com/DenisSergeevitch/whales2human/pull/667). No discovery changed. [T-667](theories/current/long-gap-support.md) found no reciprocal wearer credits among ten long-gap cases. This limits a planned listener test and leaves the progress bar unchanged.*
+

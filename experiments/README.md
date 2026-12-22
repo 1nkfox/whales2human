@@ -15651,3 +15651,29 @@ cue error. Detail lines give tag, two S19A row numbers (header 1),
 zero-based sensor sample, role agreement and moderate pitch flags,
 cue, observed righting, baseline forecast and augmented forecast.
 
+## Two voices across a long gap
+
+[T-667 source audit](../theories/current/long-gap-support.md) · [plan](long-gap-support-plan.md)
+· [script](long_gap_support.py). Use the [S01 CSV](#start-with-one-file)
+and [S19A](../SOURCES.md#s19a-retagged-deployment) saved as `$D/retag.csv`.
+Both are checked against [inputs.sha256](inputs.sha256). Use Python 3.11+
+from the repository root, standard library only. Keep inputs outside the
+checkout. The ten incoming row IDs and the two additions are frozen
+locators from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551).
+No manual matches, movement traces or raw audio are needed.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -I experiments/long_gap_support.py "$D"
+```
+
+The three-digit day codes are unique across these dates. A `case` lists
+the date code, two local row IDs, number of annotated tags and candidate
+counterparts. A `views` line gives the roles, clock and competing-mark
+checks for each ordered double match. The input tables cover 3,840
+codas (21,660 listed clicks) in S01 and 3,933 codas (22,365 listed
+clicks) in S19A. Both releases yield 21 development
+candidates with zero supported and 15 later candidates with one supported.
+S19A adds a single-tag day. Fourteen S19A sequences have incomplete gaps
+and 157 lack focal labels. See the [file checks](long-gap-support-plan.md#file-checks-before-the-first-match).
+
