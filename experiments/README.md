@@ -22858,3 +22858,35 @@ python3 -I experiments/surface_pairs.py "$D/S01/sperm-whale-dialogues.csv" "$D/S
 
 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags.
 
+## T-505 Norwegian pressure time
+
+[Question and results](../theories/current/pressure-time.md) ·
+[primary plan](pressure-time-plan.md) ·
+[retrospective comparison](pressure-profile-plan.md).
+
+Use an external directory `D`. Put Wensveen et al.'s
+[Supplementary_data.Rdata](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
+in `D/S160W/` and `clall.txt` from Related Files in the
+[Marques supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+in `D/S429C/`. Both scripts check [SHA-256](pressure-time.sha256).
+For the baseline check the two 241 tag-on entries in Table 3.8 of
+[S164F](../SOURCES.md#s164f-double-deployments) against `LOG` in
+[pressure_profile.py](pressure_profile.py). No manual event selection.
+Use a fresh environment (tested with Python 3.14.6).
+
+```sh
+python3 -m pip install numpy==2.5.5 rdata==1.1.0
+python3 -I experiments/pressure_time.py D
+python3 -I experiments/pressure_profile.py D
+```
+
+The [main script](pressure_time.py) expects rdata's POSIXct and
+POSIXt warnings and checks numeric UTC seconds at 60 s spacing.
+Expect 4230.00 s at all three gap limits, 289/258 common test
+minutes at 3 s and 4225.00 and 353.29 s on the two unstable B
+training deletions. Hours 24 onward refer to the next UTC day.
+Add `--details` to the first command running the experiment for
+signed residuals indexed by original one-based minute-table position.
+The second analysis reuses later data. Expect 415/392 minutes and
+scores 0.00453, 0.04992 and 0.04873 m for the three differences.
+
