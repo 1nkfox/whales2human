@@ -17194,3 +17194,15 @@ Expect 300 and 139 races. Mean full losses 2.907835 and 2.184579. Each case show
 
 Add `--refits` to replay the [date and masking checks](hydrotime-audit.md#date-refits-after-review). Also tested on Python 3.14.6 with `python3 -m pip install numpy==2.5.5 scipy==1.18.1` in a fresh environment. Rows give H3, delayed H3 and H4 mean gains in nats. The negative H3 count is over scored dates, with one common fit for all later dates. Expect the 114b development H4 result to be +0.005459 after deleting scores and +0.008169 after refitting. H4 parts give masked minus full, then omitted minus masked. Expect development means +0.009658 and −0.018957. Last digits can vary with the optimizer.
 
+## Date transfer
+
+[T-761 · Recover a masked length class](../theories/failed/date-transfer.md) · [plan](date-transfer-plan.md) · [script](date_transfer.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/date_transfer.py "$D" --rows
+```
+
+Expect 131 Pacific dates. H1–H4 losses for the proposed rule are .29908182, .08123869, .18780457 and .04161449. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+
