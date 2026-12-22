@@ -4,6 +4,7 @@ Share the T-368 reader and T-547 regression solver only.
 """
 
 import argparse
+import csv
 from dataclasses import replace
 from itertools import permutations, product
 from pathlib import Path
@@ -65,9 +66,29 @@ def marginalize(train, test, stretches, fit):
     return loss/len(y), pred
 
 
-def check(train, test, stretches, fit, details):
+def compare_rows(path):
+    """Index the optional --details block. No fitted values are read by the models."""
+    with path.open(encoding='utf-8') as f:
+        header = next(line for line in f if line.startswith('B,br,A,ar,'))
+        records = csv.DictReader(f, fieldnames=header.strip().split(','))
+        rows = {}
+        for r in records:
+            if r['B'].startswith('pooled'):
+                break
+            key = (r['B'], int(r['br']), r['A'])
+            assert key not in rows
+            rows[key] = [float(r[k]) for k in ('ar', 'X', 'Y', 'running_H', 'running_D',
+                                               'running_C', 'running_F')]
+    return rows
+
+
+def check(train, test, stretches, fit, details, expected):
     loss, pred = marginalize(train, test, stretches, fit)
     x, y = np.array([(v[1], v[2]) for v in test.values()]).T
+    if expected is not None:
+        ref = np.array([expected.pop(k) for k in test])
+        np.testing.assert_array_equal(ref[:, :3], [[v[3], v[1], v[2]] for v in test.values()])
+        np.testing.assert_allclose(ref[:, 3:], pred, rtol=0, atol=1e-12)
     if details:
         for ((b, rb, a), (_, cue, target, ra)), probs in zip(test.items(), pred):
             print(a, ra, b, rb, int(cue), int(target), *probs)
@@ -120,7 +141,9 @@ def main():
     parser.add_argument('folder', type=Path)
     parser.add_argument('--details', action='store_true')
     parser.add_argument('--clocks', action='store_true', help='post hoc clock boundary check')
+    parser.add_argument('--compare', type=Path, help='output of score.py with --details')
     args = parser.parse_args()
+    expected = compare_rows(args.compare) if args.compare else None
     ref = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'buzz-within/score.py'))
     tags = ref['source']['read'](args.folder, False)
     train = {}
@@ -130,12 +153,15 @@ def main():
     losses = []
     grids = []
     for group, names in ref['LATE'].items():
-        scores = check(train, *join(tags, names), ref['fit'], args.details)
+        scores = check(train, *join(tags, names), ref['fit'], args.details, expected)
         print(group, 'adaptive H D C C+cue', *scores)
         losses.append(scores)
         if args.clocks:
             grids.append(clock_grid(train, tags, names, ref['fit']))
     means = np.mean(losses, axis=0)
+    if expected is not None:
+        assert not expected
+        print('All source keys, flags and running probabilities agree.')
     print('equal pairs', *means, 'saving', means[0]-means[1])
     if args.clocks:
         print('omit 259, C-F', np.mean([v[2]-v[3] for v in losses[:3]]))

@@ -13484,6 +13484,42 @@ Both generations measure strokes per minute. Use only known buzz
 start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
+## T-1230 Running feeding history
+
+[Report](../theories/current/buzz-history.md) · [plan](buzz-history/plan.md)
+· [decisions and exclusions](buzz-history/decisions.md)
+· [tag times and hashes](buzz-interval-plan.md#freeze-the-recordings).
+
+Use the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) tables.
+Both scripts check SHA-256 before parsing. From the repository root
+in a POSIX shell with curl and Python 3.11 (tested with 3.11.1).
+Keep inputs and row output outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz-history/score.py "$D" --details > "$D/score.txt"
+"$P" -I experiments/buzz-history/check.py "$D" --compare "$D/score.txt" --clocks --details > "$D/check.txt"
+tail -n 10 "$D/score.txt"
+tail -n 13 "$D/check.txt"
+```
+
+Expect 3,708 training comparisons and 2,874 test minutes. Running
+losses H, D, C, F are .462080, .460833, .460222, .458841 nats per
+minute. H−D is positive in 72/81 settings. Verdict **inconclusive on
+controls**. The check rebuilds the nominal join and clock comparisons.
+No manual matching. Omit both `--details` flags and the `--compare`
+argument for summaries only. With row output enabled, look
+for the CSV block starting `B,br,A,ar` in score.txt (R row names,
+flags, probabilities and misses) and the space-separated lines starting
+with the A tag in check.txt (A, row, B, row, X, Y and four probabilities).
+
 ## Placing buzzes within a dive
 
 [T-1208](../theories/current/buzz-placement.md) · [plan](buzz-placement/plan.md)

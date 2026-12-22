@@ -134,7 +134,7 @@ def main(folder, details):
         clocks.append(clock_check({0: d, **views}, names[1]))
     rows = pd.concat(tables, ignore_index=True)
     if details:
-        print(rows.to_csv(index=False, float_format="%.12f"), end="")
+        print(rows.to_csv(index=False, float_format="%.12f", lineterminator="\n"), end="")
     print("pooled", rows.groupby("X")[["pre", "last", "Y"]].sum(),
           "misses", *rows[["miss_" + m for m in MODELS]].sum())
     print("fixed / introduced", ((rows.miss_running_H == 1) & (rows.miss_running_D == 0)).sum(),
