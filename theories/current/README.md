@@ -78,7 +78,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T03 · Audio after the ending](post-ending-audio.md) | After no W01 forecast did a peak pass the similarity rule (0/18, 0.00 expected), but the frozen minimum was 20, and on these clips the rule recovered known clicks in only 13/18. Need more independently annotated audio with padding after the end. |
 | [T02 · Warning expiry](warning-expiry.md) | Test both sides of the projected return time repeatedly within independently localized pairs. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
-| [T-1013 · Companion age and spectrum](age-spectrum.md) | Same adult following independently localized callers from multiple age classes on several dates. |
+| [T-1013 · Companion age and spectrum coverage](age-spectrum.md) | Same adult following independently localized callers from multiple age classes on several dates. |
 | [T01 · Partner call and strokes](partner-fluke.md) | Two-tag days on which the caller is still and the listener is gliding, with callers checked by voice. |
 | [T-124 · Reply gap](reply-gap.md) | The direction split of reply timing, frozen, on tags outside S19A, with caller–listener distance. |
 | [T-165 · Same caller, different companion](companion-addressee.md) | An expanded identity-verified archive with recording-level companion rosters clearing ≥20 informative whole-date permutations and ≥50% power, or synchronized two-recipient (`P` vs `Q`) encounters clearing the arrival-gap separation floor. |

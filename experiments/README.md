@@ -27567,5 +27567,6 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 
 [Result and replay](ornament-time.md) · [Exploratory plan](ornament-time-plan.md). On 13 reused S01 dates, 31 ornamented codas have a change only afterwards and 24 only beforehand. The adjusted contrast stays positive across every maximum pairing on the pooled recordings, but 1,376 of 8,192 whole-date orientations give at least as large an absolute contrast. Selecting one recorder per date can remove the sign guarantee.
 
+## T-1013 · Companion age and spectrum coverage
 
-[T-1013 · Reproduce the companion age and spectrum coverage audit](age-spectrum.md#replay)
+[Audit and replay](age-spectrum.md#replay) · Most previous callers could not be checked. At most four disjoint pairs were available before attribution.
