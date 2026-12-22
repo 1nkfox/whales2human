@@ -810,5 +810,8 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Irregular clicks warn of a missed arrival](pulse-risk.md) | Opposite slope and higher error on 919 forecasts in one encounter. | Count empty windows and check independent source coverage. |
 | [T-312 Zero pauses](zero-pause.md) | A peak rate changes raised Brier loss on both dates. | Verify search onset from pulses independently of pause labels. |
 | [T02 · Avoid the projected click](hawaii-phase.md) | Moving 10 ms away raised error in each of three minutes. | No separate histories survived on nine more dates. Seek independent locations. |
+| [T-360 Joint search](joint-search.md) | Switching to a buzz gave −0.26 and +2.64 points for the other train ending vs continuation. | Measure arrivals and prey context on new pairs. |
+| [T-472 · Faster search clicks predict less vertical travel](search-braking.md) | Adding the other tag's gap change raised mean squared error from 35.55 to 35.58 m². Even a slowdown chosen after seeing the answers saved only 0.12%. | Check both whales' movement before the clicks. Keep continuous pressure separate from depths available only while clicking. |
+| [T-496 · Return to search clicks](search-return.md) | All four fits predicted less turning in the other whale than expected after a return. Error rose in April. | Verify the gap and check which whale was already turning. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
