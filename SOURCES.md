@@ -1438,6 +1438,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @aaomelchenko, [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270) | [T02 checks](theories/failed/gap-size-checks.md) | [S01](#s01-dominica-dialogues) same views with singleton boundaries. [S19A](#s19a-retagged-deployment) sw103a only, 12 April 2016. Used Tag, Date, Focal, REC, Whale, TsTo and ICI1. |
 | 2026-12-22 | @Danikanik · [#1405](https://github.com/DenisSergeevitch/whales2human/pull/1405) | [Last minute before leaving together](theories/failed/last-minute.md) | Reuse [S06](#s06-depth-and-posture) pressure p and fs of 11 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b) and [S19A](#s19a-retagged-deployment) Tag, TsTo and Focal on ten of them. Hashes in [inputs.sha256](experiments/last-minute/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), skipped seconds of 091a from [T-429](theories/failed/next-click.md). Counts only, no depths or single times included. |
 | 2026-12-22 | @Danikanik · [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428) | [Who bends first?](theories/current/who-bends-first.md) | Reuse [S06](#s06-depth-and-posture) p, pitch, head and fs of 11 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b), hashes in [inputs.sha256](experiments/who-bends-first/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). At the maintainer's request [departures-061.csv](experiments/who-bends-first/departures-061.csv) includes p and pitch of 061b and 061c for about two minutes around three departures (Jacobs et al., CC BY 4.0). |
+| 2026-12-22 | @loglapa · [#1659](https://github.com/DenisSergeevitch/whales2human/pull/1659) | [T-1659 · Buzz duration and further descent](theories/current/dive-floor.md) | Reuse [S101B](#s101b-buzz-tables) btab start, duration and buzztype, [S148M](#s148m-norwegian-minute-records) mtab clocks, depth_first and nBUZZ, [S299R](#s299r-regular-search-trains) BUZZ starts, durations and audit methods. [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) via existing deployment and sonar cutoffs. All seven 199/182/186 views. Derived forecast errors only. Reused internal T-401 and T-1230 screens for proximity and alternatives. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3897,6 +3898,11 @@ reviewed the sound records and processed movement and position data.
 [MaskingIndicators, Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
 SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
 No separate data license identified. No source rows or positions included.
+
+T-1659 also checked the same authors' [accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf)
+lines 143–149 for manual audit methods (SHA-256
+`24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`).
+Rights retained. No manuscript material redistributed.
 
 Reuse the source ID from [#299](https://github.com/DenisSergeevitch/whales2human/pull/299).
 For [T-440](theories/failed/buzz-rebound.md#could-the-cue-have-arrived-in-time)
