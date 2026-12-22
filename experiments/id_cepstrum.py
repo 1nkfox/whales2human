@@ -58,6 +58,7 @@ def evaluate(data, mask, features):
     print("daily", s, "mean", s.mean(axis=0))
     print("omissions", (s.sum(axis=0)-s)/2)
     print("minimum three", sum(robust), s[robust].mean(axis=0) if any(robust) else None)
+    return s.mean(axis=0)
 
 
 if __name__ == "__main__":
@@ -111,3 +112,27 @@ if __name__ == "__main__":
            for d in dates for y in ("5560", "5561")):
         print("reduced R A E C")
         evaluate(data, reduced, features)
+
+        # Post hoc, after the reduced scores. Keep the same six cell counts.
+        def gaps(mask):
+            output = io.StringIO()
+            with redirect_stdout(output):
+                means = evaluate(data, mask, features)
+            return means[3] - means[[0, 1]]
+
+        rng = np.random.RandomState(1544)
+        cells = [np.flatnonzero(primary & (data["days"] == d) & (data["y"] == y))
+                 for d in sorted(dates) for y in ("5560", "5561")]
+        target = gaps(reduced)
+        random_gaps = []
+        for iteration in range(999):
+            mask = np.zeros_like(primary)
+            for cell in cells:
+                mask[rng.choice(cell, reduced[cell].sum(), replace=False)] = True
+            random_gaps.append(gaps(mask))
+        draws = np.array(random_gaps)
+        print("reduced C-R C-A", target)
+        print("matched 5/50/95", np.percentile(draws, [5, 50, 95], axis=0))
+        print("at or below reduced", (draws <= target + 1e-12).sum(axis=0))
+        print("no advantage", (draws <= 1e-12).sum(axis=0),
+              "either", (draws <= 1e-12).any(axis=1).sum())

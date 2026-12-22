@@ -68,3 +68,16 @@ OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_cepstrum.py ../inputs
 Catalogue matches depend on audio landmarks and earlier attribution.
 Only two labels, three dates and a closed choice are tested. This
 cannot validate missing-caller rejection, true identity or a response.
+
+## Could thinning alone lose the gain?
+
+After seeing the reduced result, refit 999 random subsets of the original
+50 clips, sampling without replacement within each of the six date and
+label cells to reproduce the remaining counts. Shared audio was allowed.
+Both median gains were +7.22 percentage points. The central 90% ranges
+were −15.56 to +26.11 points for C minus R and −16.67 to +28.64 for C
+minus A. In 303 and 370 draws respectively the gains were at or below
+those after the shared-audio exclusion. In 427 draws C failed to beat
+at least one of R and A. Losing the advantage was common even without
+targeting shared recordings. This does not distinguish an overlap effect
+from sampling variability. These are descriptive resamples, not new dates.
