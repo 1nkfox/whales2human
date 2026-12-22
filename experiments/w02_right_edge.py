@@ -107,15 +107,27 @@ def pick_tag(calls, depth, visits, manifest, excluded, date, tag):
 
     full_ids = set()
     for c in calls:
-        if c["whale"] != "1" or c["n"] < 5:
+        if c["n"] < 5:
             continue
         span, fifth = at_fifth(c)
-        if not 4 <= fifth < len(depth) or depth[fifth] <= 10:
-            continue
-        excursion = int(np.searchsorted(visits, fifth))
-        if excursion in selected:
+        if not 4 <= fifth < len(depth):
             continue
         tail = len(depth) - fifth < GATE
+        if tail:
+            issues["tail prefixes"] += 1
+        if c["whale"] != "1":
+            continue
+        if tail:
+            issues["tail wearer prefixes"] += 1
+        if depth[fifth] <= 10:
+            continue
+        if tail:
+            issues["tail deep wearer prefixes"] += 1
+        excursion = int(np.searchsorted(visits, fifth))
+        if excursion in selected:
+            if tail:
+                issues["tail deep prefixes after excursion's first decision"] += 1
+            continue
         if c["row"] in excluded:
             issues["tail screened" if tail else "covered screened"] += 1
             continue
@@ -182,7 +194,7 @@ def report(base, added, dates, full_ids, issues, calculator):
     original_ids = {r.row for r in base}
     print(f"Coverage gate: recovered {len(original_ids & full_ids)}/{len(base)} original locator IDs;"
           f" manifest only {sorted(original_ids - full_ids)}; selector only {sorted(full_ids - original_ids)}")
-    print("Exclusions:", dict(sorted(issues.items())))
+    print("Selection funnel:", dict(sorted(issues.items())))
     missed = {r.row for r in base if r.fast != r.away or r.down != r.away}
     print(f"Original correct sound {sum(r.fast == r.away for r in base)}/{len(base)},"
           f" descent {sum(r.down == r.away for r in base)}/{len(base)}; miss union {sorted(missed)}")

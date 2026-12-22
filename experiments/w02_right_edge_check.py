@@ -28,16 +28,26 @@ def interval_check(raw, calls, manifest, excluded, date, tag):
     issues = Counter()
 
     for c in calls:
-        if c["whale"] != "1" or c["n"] < 5:
+        if c["n"] < 5:
             continue
         span = sum(c["ici"][:4])
         fifth = math.floor((c["t"] + span) * 10)
-        if not 4 <= fifth < len(depth) or not depth[fifth] > 10:
+        if not 4 <= fifth < len(depth):
             continue
+        followup = len(depth) - fifth
+        if followup < 12050:
+            issues["tail prefixes"] += 1
+        if c["whale"] != "1":
+            continue
+        if followup < 12050:
+            issues["tail wearer prefixes"] += 1
+        if not depth[fifth] > 10:
+            continue
+        if followup < 12050:
+            issues["tail deep wearer prefixes"] += 1
         i = bisect_left(starts, fifth)
         last_visit = starts[i - 1] if i else -1
         next_visit = starts[i] if i < len(starts) else len(depth)
-        followup = len(depth) - fifth
         if next_visit < min(fifth + 12000, len(depth)):
             away, offset = 0, next_visit - fifth
         else:
@@ -53,6 +63,8 @@ def interval_check(raw, calls, manifest, excluded, date, tag):
                               away, followup, offset)
         by_id[c["row"]] = (last_visit, result)
         if last_visit in first_by_excursion:
+            if followup < 12050:
+                issues["tail deep prefixes after excursion's first decision"] += 1
             continue
         if c["row"] in excluded:
             issues["tail screened" if followup < 12050 else "covered screened"] += 1
