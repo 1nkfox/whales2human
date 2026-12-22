@@ -19,3 +19,18 @@
    deployment (lowest row name if tied). This challenges dependence on
    repeated marks. Earlier uses may have systematically worse matches.
    Neither calculation can upgrade the original verdict.
+4. The independent recount agreed on all 2,104 targets and matches.
+   The rerun after fixing the display produced the identical decisions
+   CSV. First use only (1,154 targets) saved .001511 and dropping each
+   group's most frequent substitute saved .002145. The pre-cue and
+   clock failures remain.
+5. Post hoc stress test, fixed before the calculation. Could a less
+   aggressive update clear the primary .001 minimum across clock
+   settings? I already saw the loss at full strength with each first
+   tag shifted −15 s. Use that single adverse setting on the same
+   common targets. Scale both D and R updates together from zero to
+   full strength. Bound the maximum saving over this interval using
+   a uniform grid and a derivative bound. A ceiling below .001 rules
+   out this repair. A higher ceiling leaves the question open. This
+   tests a property of the forecasts on known data. No new biological
+   prediction or estimated clock error.
