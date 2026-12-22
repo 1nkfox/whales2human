@@ -640,6 +640,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#500](https://github.com/DenisSergeevitch/whales2human/pull/500). No discovery changed. [T02 · phase-entry](theories/failed/phase-entry.md) — 3/70 vs 2/70. Equal-date gain 1.25 points vs 1.28 at −5 s. May 0/15 vs 0/15. This tests starts inside a pause, not the joint switches in W03.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #257](https://github.com/DenisSergeevitch/whales2human/pull/257). No discovery changed and the progress bar is unchanged. [When a whale copies the other's coda type, does the other repeat it?](theories/failed/matched-repeats.md) is retired: corrected gain −0.00080 on 5/7 dates (frozen −0.00004 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#508](https://github.com/DenisSergeevitch/whales2human/pull/508), resubmitted from [#484](https://github.com/DenisSergeevitch/whales2human/pull/484). No discovery changed. [T-508 Backtracking](theories/failed/backtrack.md) increased forecast error on three of four reused pairs. No listener check passed.*
 
 *Reviewed 2026-12-21 in [#512](https://github.com/DenisSergeevitch/whales2human/pull/512). No discovery changed. [T-512](theories/failed/repeat-emphasis.md) found no gain from predicting more returns after a stretch. The current ending alone lost on later repeats with similar openings.*
