@@ -40403,6 +40403,20 @@ right slope of 1/3. Keep the original inputs outside the repository.
 
 [Two additional checks](../theories/failed/gap-size-checks.md) · [Complete replay](gap-size/README.md#complete-replay-including-both-follow-ups).
 
+## Share of calls listed
+
+[Page](listing-share/README.md) · [Table](listing-share/shares.csv) · [Expected output](listing-share/output.txt).
+To use the table you need only [listing.py](listing-share/listing.py), [shares.csv](listing-share/shares.csv) and numpy. To make it again, put the 19 depth files named in [inputs.sha256](listing-share/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06` and the [S19A table](../SOURCES.md#s19a-retagged-deployment) in `$D/S19A`. Python 3.12 with numpy 2.3.5 and scipy 1.16.3.
+
+```sh
+P="$D/env/bin/python"; E=experiments/listing-share
+"$P" $E/measure.py "$D/S06" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+"$P" $E/example.py "$D/S06"
+git diff --exit-code $E/shares.csv
+```
+
+Expect 23 of 305 calls listed above 2 m and 777 of 840 at 2 to 200 m, then 45 dives. Each program takes seconds. Both compare every input with [inputs.sha256](listing-share/inputs.sha256) first and stop, writing nothing, if a file is missing or differs.
+
 ## Last minute
 
 [Result](../theories/failed/last-minute.md) · [Plan](last-minute/plan.md) · [Expected output](last-minute/output.txt).
