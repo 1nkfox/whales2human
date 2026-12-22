@@ -1,0 +1,2 @@
+Pacific: groups 7, types 33, mean product +0.0401 (chance +0.0001), one-sided p 0.0023
+Dominica: groups 5, types 7, mean product +0.0029 (chance +0.0014), one-sided p 0.4269
