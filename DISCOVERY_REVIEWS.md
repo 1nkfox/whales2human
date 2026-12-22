@@ -809,3 +809,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#665](https://github.com/DenisSergeevitch/whales2human/pull/665). No discovery changed. [Controlled mixtures](theories/failed/lag-switch.md) can move a four-click lag but miss the predicted rate on both dates. They do not establish the cause of [disagreement between recorders](discoveries/pulse-views.md).*
 
+*Reviewed 2026-12-21 in [#666](https://github.com/DenisSergeevitch/whales2human/pull/666). No discovery changed. [T-666](theories/failed/righting.md) lost to constant bank on reused observations and depended on one disputed date. No listener or progress check changes.*
+
