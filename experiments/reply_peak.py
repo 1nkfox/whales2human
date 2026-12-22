@@ -15,6 +15,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reply_gap_anchor as g  # noqa: E402
 
 g.LO, g.HI = 2.5, 3.5
+first_run_windows = g.windows  # cuts the start window at e + LO; used by mistake in the first scoring
+
+
+def planned_windows(s, e, m):
+    """End and start windows, both cut to times after A's last click e, as the plan says."""
+    lo, hi = max(s + m + g.LO, e), s + m + g.HI
+    return (e + g.LO, e + g.HI), ((lo, hi) if hi > lo else None)
+
+
+g.windows = planned_windows
 S19A = ("dswp-2014-2016-retagged-maor-2025.csv",
         "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
 MAY_DAY = {"sw140": "20180520", "sw143": "20180523"}
@@ -148,8 +158,12 @@ def main():
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--window", nargs=2, type=float, default=[2.5, 3.5],
                     help="seconds after the reference; other values are sensitivity checks only")
+    ap.add_argument("--first-run", action="store_true",
+                    help="repeat the first scoring, which cut the start window at e + 2.5 s instead of e")
     a = ap.parse_args()
     g.LO, g.HI = a.window
+    if a.first_run:
+        g.windows = first_run_windows
 
     dropped = []
     if a.sample in ("holdout", "may", "103a"):

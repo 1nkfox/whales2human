@@ -37,3 +37,13 @@ Synthetic recipients from the holdout's own B sequences after one random rotatio
 ## Power result, committed before scoring
 
 Holdout after exclusions: 21 recordings, 588 codas, `m` = 1.1609 s. Twelve S04 sheets lack two `Focal` values; eight recordings are short or single-role. 100 synthetic sets each: end-anchored peak, "P1 and P2 supported" 100/100. Start-anchored peak, "P1 supported, P2 fails" 100/100. Null: 61 "P1 fails", 37 inconclusive, 1 inconclusive P2, 1 false "P1 and P2 supported". The rule is adequately powered for an effect of this size.
+
+## Correction, 22 December 2026 (committed before the corrected holdout run)
+
+The plan above is unchanged. The first scoring did not follow it. The plan cuts both windows to times after A's last click `e`. `reply_peak.py` reused a function that cuts the start window at `e + 2.5 s`, and the recount copied the same cut. For codas longer than the median this removed part of the start window, and for codas more than 1 s longer it removed all of it. @RenatBogdanov found this in [review](https://github.com/DenisSergeevitch/whales2human/pull/138).
+
+- **Affected:** P2, whose start-only part was too small. **Not affected:** P1 and every end-window count.
+- **Fix:** the start window is now `(max(s + m + 2.5, e), s + m + 3.5]`, as planned. The decision rule, samples, offsets and seed are the same.
+- **Test before scoring:** `reply_peak_test.py` checks codas shorter and longer than the median in both programs. `--first-run` reproduces the first scoring.
+- **Power with the corrected window, synthetic sets only.** All 21 recordings: end-anchored "P1 and P2 supported" 100/100, start-anchored "P1 supported, P2 fails" 100/100, null 1/100 false "P1 and P2 supported" and 1/100 "P1 supported, P2 inconclusive". Without the two disputed sheets: the same numbers.
+- **Reporting:** the corrected result is reported whatever it is, beside the first one. The first result was already known when this was written.
