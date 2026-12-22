@@ -1,9 +1,9 @@
-# T-NEW · A whale's next dive resembles its last one: repeated on nine whales in another sea
+# T-1567 · A whale's next dive resembles its last one: repeated on nine whales in another sea
 
 **Repeated.** On nine sperm whales in the Gulf of California, neighbouring dives were more alike than the same dives in random order, in depth (p = .0002) and in the pause before them (p = .0004). That is the result of [T-1376](dive-memory.md), now on pressure instead of clicks and on whales that did not suggest it.
 **The length of a dive also goes with that of the last one** (p = .0002). T-1376 had not shown this (p = .052) and we had not predicted it. Tests that shuffle a whale's own dives should therefore not treat any of the three as free.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/dive-memory-again/plan.md)
+@Danikanik · [#1567](https://github.com/DenisSergeevitch/whales2human/pull/1567). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/dive-memory-again/plan.md)
 · [output](../../experiments/dive-memory-again/output.txt) · [replay](../../experiments/README.md#dive-memory-again)
 
 ## The test
