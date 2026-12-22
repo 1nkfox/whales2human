@@ -160,3 +160,25 @@ read the #737 May plan, after this branch was scored. Our 0.2–1 s sensitivity 
 1.18–2.54) agrees with its first result. The parts #740 does not cover are the joint ±1 s
 model, the ±0.5 s symmetry (D1) and the wearer-coda-length check (D2). The frozen text
 above is left unchanged.
+
+## Audit addendum (2026-12-22, written before running it; post hoc, exploratory)
+
+The repository's new `whale-data-audit` and `whale-acoustic-validation` skills apply to listener
+claims. They arrived on main after this branch was scored. We already know one fact that bears
+on the split: S19A's `Name`/`IDN` for `Focal` = 1 rows show the same wearer on several dates.
+FORK is on sw078a, sw085a and sw090b; TBB on sw091a, sw097a and sw119b; SOPH on sw100b and
+sw114a; LAIUS on sw100a and sw134a; JOCASTA on sw114b and sw133a. So dates are not independent
+wearers. Three checks on S19A, with no change to any frozen verdict:
+
+- **A1, grouping by wearer.** Recompute the 95% interval of δ = β_lag − β_lead in the primary
+  ±1 s model with a leave-one-wearer-out jackknife (wearer = the tag's `Focal` = 1 `IDN`;
+  sw103a's `UNID` is its own group). Report it beside the date jackknife. Also report δ
+  leaving out each wearer.
+- **A2, same-tag copies.** A row's pulse interval is the median of its IPI1–IPI40 values in
+  (0, 20) ms. The wearer reference is the median over the tag's complete, unflagged wearer rows,
+  as in #737. Split both cues into wearer-like (within 0.1 ms) and unlike-or-unknown. Report
+  O/E_own for heard and unheard, wearer-like and unlike. If the symmetric near-zero excess comes
+  from second annotations of the wearer's own codas, it should sit in the wearer-like class.
+- **A3, clock extremes.** Shift every other-voice onset by ±2, ±10 and ±50 ms. Count how many of
+  the 959 events change their heard (t − 1, t] or unheard (t, t + 1] indicator, and report
+  O/E_own for both cues at each shift.
