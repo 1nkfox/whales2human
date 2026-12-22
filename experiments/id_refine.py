@@ -109,3 +109,9 @@ for _ in range(999):
                          for _, tr, te in folds]) - base)
 print("null mean, p95, at least observed", np.mean(null), np.percentile(null, 95),
       sum(null >= observed-base-1e-12))
+print("minimum and maximum gain", min(null), max(null))
+for day, tr, te in folds:
+    _, ties = score(peak, tr, te)
+    ids = np.flatnonzero(te)[ties]
+    mixed = sum(len(set(y[groups[day, peak[i]]])) > 1 for i in ids)
+    print("mixed tied queries", day, mixed, len(ids))
