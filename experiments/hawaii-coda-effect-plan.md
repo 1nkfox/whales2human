@@ -22,6 +22,7 @@ NOAA PIFSC towed-array recordings of 2017 ([S08](../SOURCES.md#s08-hawaiian-arra
 
 - **Development:** 16, 18, 19 and 31 July, 1 August, 18 September and 28 October 2017, with every detection on them. The published tables of #1171 were used (16 and 31 July, 18 September, 28 October).
 - **Held out:** all other dates with sperm whale detections. F01, #55 and #311 used single minutes on some of them for other questions. None compared a coda with another whale.
+- **Left out:** 1 September 2017 (detection 236). Its 106 minutes hold three hydrophones instead of six, so there is no second end of the array to give a direction. Known from the file format, before any table of that day was made. Any other detection whose wiring cannot be established is left out on the same ground and named with the result.
 
 ## Rules
 
