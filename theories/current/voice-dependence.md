@@ -1,6 +1,6 @@
 # T-1027 · How much dependence between voices do the annotations hold at all?
 
-**A great deal, almost all of it timing, and most of it has one shape.** Taken together, the timing of one voice against another separates 45 of 47 Dominica exchanges from copies of themselves with the voices displaced, on all seven dates. Voices start within half a second of each other about twice as often as their rhythms explain, then **half as often 1–3 s apart**, then **1.4 times as often 3–4 s apart**, and nothing beyond 4 s. Click counts, durations and tempos of neighbouring codas add nothing that survives the tighter control.
+**A great deal, almost all of it timing, and most of it has one shape.** Taken together, the timing of one voice against another separates 45 of 47 Dominica exchanges from copies of themselves with the voices displaced. The mean is positive on all seven dates as first counted, and on six or seven of seven once each exchange is counted once, so the date-level test is not met for every choice of view. Voices start within half a second of each other about twice as often as their rhythms explain, then **half as often 1–3 s apart**, then **1.4 times as often 3–4 s apart**, and nothing beyond 4 s. Click counts, durations and tempos of neighbouring codas add nothing that survives the tighter control.
 
 **The frozen reading is "structure beyond the co-onset count", and that reading claims too much.** A voice that starts with another and then just keeps its own rhythm produces the same hole and the same rebound, and passes the same test. That shadow reproduces the shape and most of the depth. Whether the rest is a second dependence is the open question.
 
@@ -10,7 +10,7 @@ Exploratory · [plan](../../experiments/voice-dependence-plan.md) frozen in `3fa
 
 ## Why one test
 
-This repository tests one feature per pull request, each with its own false-alarm budget. Nobody had asked how much dependence between voices there is in total. The test compares each exchange with **twins** of itself: every local role keeps its own rhythm, click counts and durations, and the roles are displaced against each other. A linear score learned on the other six dates then has to tell the real exchange from its twins. The count of near-simultaneous starts, already reported in [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) and [T-1002](../failed/sync-buildup.md), is the positive control and is kept out of the primary score.
+This repository tests one feature per pull request, each with its own false-alarm budget. Nobody had asked how much dependence between voices there is in total. The test compares each exchange with **twins** of itself: every local role keeps its own rhythm, click counts and durations, and the roles are displaced against each other. A linear score learned on the other six dates then has to tell the real exchange from its twins. The count of near-simultaneous starts, already reported in [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) and [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002) (open, unmerged), is the positive control and is kept out of the primary score.
 
 Two families of twins: displaced by 2–10 s, the null those two results used, and by 0.5–2 s.
 
@@ -94,7 +94,7 @@ The first scored run printed a planted table in which every cell was detected, i
 ## What this does not show
 
 - It is a statement about annotations: role labels, onsets, durations and click counts on one recorder. A recorder is not a listener, and nothing here says when either sound reached the other animal.
-- Exchanges within a date are not independent; the sign-flip treats them as if they were. Seven of seven dates is the date-level statement.
+- Exchanges within a date are not independent; the sign-flip treats them as if they were. The date-level statement is the number of dates with a positive mean: seven of seven as first counted, six or seven of seven once each exchange is counted once. The plan says a date-level sign test needs seven of seven, and six of seven gives a one-sided p = 0.0625. **The date-level test is therefore not met for every choice of view.** The date that varies is 2014-04-24, which has a single eligible exchange: its score is not positive in 32 of the 64 choices of view with the 2–10 s copies and in 48 of 64 with the 0.5–2 s copies. No other date changes sign. In the [maintainer's reruns](https://github.com/DenisSergeevitch/whales2human/pull/1027#pullrequestreview-6453861852) it also changed sign with the random seed.
 - S01 annotates recordings that #902 and [#929](https://github.com/DenisSergeevitch/whales2human/pull/929) scored through S19A. This reproduces their timing patterns on another annotation. It is not a replication.
 - #929 reports a shortage of 0.79 and a return of 1.26 **after** modelling the wearer's own cycle. That is the right kind of control for this shadow, and its figures are much closer to 1 than the raw 0.43–0.66 and 1.38 here, as a mostly-shadow raw pattern predicts. Nothing here contradicts it.
 - No discovery changes and no progress-bar check moves on a timing correlation.
@@ -107,7 +107,7 @@ The first scored run printed a planted table in which every cell was detected, i
 | --- | --- | --- |
 | Primary, 2–10 s copies | 45 of 47 positive, p 0.0001 | 38–39 of 41, p 0.0001 |
 | Primary, 0.5–2 s copies | 46 of 47, p 0.0001 | 39–40 of 41, p 0.0001 |
-| Dates with a positive mean | 7 of 7 | 6–7 of 7 |
+| Dates with a positive mean | 7 of 7 | 6–7 of 7 (2014-04-24, one exchange, is not positive in 32 and 48 of 64 choices) |
 | Marks alone, 0.5–2 s copies | p 0.34 | p 0.09 to 0.62 |
 | Marks alone, 2–10 s copies | p 0.035 | p 0.039 to 0.087 |
 | Starts under 0.5 s apart | 1.98× (2.39× tight) | 1.91–1.94× (2.28–2.30× tight) |

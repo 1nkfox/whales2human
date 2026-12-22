@@ -74,6 +74,8 @@ def run(exchanges):
                 means = [sum(s for k, s in scores.items() if exchanges[k][0] == d) /
                          sum(1 for k in scores if exchanges[k][0] == d) for d in dates]
                 out[name, "dates"] = (sum(m > 0 for m in means), len(dates))
+                out[name, "not positive"] = [d for d, m in zip(dates, means) if m <= 0]
+                out[name, "per date"] = {d: sum(1 for k in scores if exchanges[k][0] == d) for d in dates}
         out[name, "ratios"] = [real_sum[f] / twin_sum[f] for f in range(vd.COUNTS)]
     return out
 
@@ -176,6 +178,13 @@ def main() -> int:
                   f"p {min(ps):.4f} to {max(ps):.4f}")
         d = [r[name, "dates"][0] for r in results]
         print(f"   {name:<12} dates with a positive primary mean: {min(d)}-{max(d)} of {results[0][name, 'dates'][1]}")
+        flips = {}
+        for r in results:
+            for day in r[name, "not positive"]:
+                flips[day] = flips.get(day, 0) + 1
+        for day, k in sorted(flips.items()):
+            print(f"   {name:<12} {day}: not positive in {k} of {len(results)} choices; "
+                  f"{results[0][name, 'per date'][day]} scored exchange(s) on that date")
         for f in range(vd.COUNTS):
             vals = [r[name, "ratios"][f] for r in results]
             print(f"   {name:<12} {vd.NAMES[f]:<24} ratio {min(vals):.2f} to {max(vals):.2f}")
