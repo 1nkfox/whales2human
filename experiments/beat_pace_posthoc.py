@@ -1,18 +1,22 @@
-"""Usage: python3 -I experiments/beat_pace_posthoc.py DATA_DIR [--control | --mix | --figure] [--moves N] [--procs N]
+"""Usage: python3 -I experiments/beat_pace_posthoc.py DATA_DIR [--control | --limit | --mix | --figure] [--moves N] [--procs N]
 
 What stands behind the readings of beat_pace.py, which it imports unchanged.
 
 --control is the control that beat-pace-plan.md asks for. Every recording was added to itself 13, 17, 21 and 25 minutes
 later and sent through the unchanged detector. Whales of the two halves never heard each other, so any coupling between
-them is made by the method. Needs DATA_DIR/S08K/mix/DATE-MINUTES.npy, which --mix makes from the audio of beat_clicks.py.
-By default (post hoc): the statistics with stricter rules, echoes that the scorer's rule may have missed, and how widely
-the beat's excess is spread over the pair-minutes. --figure draws beat-pace-tracks.svg.
+them is made by the method. It runs twice, without and with tracks that mix the halves, and compares the same moments
+with each half processed alone. Needs DATA_DIR/S08K/mix/DATE-MINUTES.npy, which --mix makes from the audio of
+beat_clicks.py.
+By default (post hoc): the statistics with stricter rules, echoes that the scorer's rule may have missed, how much the
+beat rests on a few pair-minutes, and real against moved pairs at the same difference of pace. --limit plants pushes to
+find the largest one that the real beat leaves open. --figure draws beat-pace-tracks.svg.
 """
 
 import argparse
 import hashlib
 import multiprocessing
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +26,8 @@ import beat_pace as bp
 
 LATER = (13, 17, 21, 25)  # minutes; far enough apart that no move of 2 to 10 minutes brings a whale back to itself
 EACH = (0.001, 0.1)  # s and ms within which a click of a mixture is a known one
-MATCH, ALIEN = 0.7, 0.1  # least share of a track's clicks from one half, and largest from the other
+PACES = np.array((0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.2, 0.35))  # lower edges of the differences of pace
+MATCH, ALIEN = 0.7, (0.1, 0.3)  # least share of a track's clicks from one half; largest from the other, in two rounds
 
 
 # ---------------------------------------------------------------- control
@@ -73,7 +78,7 @@ def known(time, delay, t0, d0):
 
 
 def halves(data, date, later):
-    """Tracks of a mixture, each with the half it comes from (0 if unclear)."""
+    """Tracks of a mixture, each with the shares of its clicks that come from one half only."""
     path = data / "S08K" / "mix" / f"{date}-{later}.npy"
     pinned = dict(x.split()[::-1] for x in Path(__file__).with_name("beat-pace-mix.sha256").read_text().splitlines())
     if hashlib.sha256(path.read_bytes()).hexdigest() != pinned[f"mix/{path.name}"]:
@@ -83,9 +88,8 @@ def halves(data, date, later):
     one, two = known(time, delay, t0, d0), known(time, delay, t0 - 60 * later, d0)
     out = []
     for n, i in enumerate(bp.follow(time, delay)):
-        a, b = (one[i] & ~two[i]).mean(), (two[i] & ~one[i]).mean()
         x = bp.Train(n, time[i], delay[i])
-        x.half = 1 if a >= MATCH and b <= ALIEN else 2 if b >= MATCH and a <= ALIEN else 0
+        x.shares = (one[i] & ~two[i]).mean(), (two[i] & ~one[i]).mean()
         if x.windows or x.pace:
             out.append(x)
     return out
@@ -96,19 +100,45 @@ def across(trains, move, every=bp.pairs):
     return ((A, B) for A, B in every(trains, move) if A.half and B.half and A.half != B.half)
 
 
+def side(shares, alien):
+    """The half that a track comes from, 0 if unclear."""
+    a, b = shares
+    return 1 if a >= MATCH and b <= alien else 2 if b >= MATCH and a <= alien else 0
+
+
+def follows(rows):
+    """Slope of B's next change of pace on A's last one, by the minutes between the halves."""
+    return " ".join(f"{bp.slope(np.concatenate(rows[i :: len(LATER)]), 3):+.3f}" for i in range(len(LATER)))
+
+
 def control(data, procs):
-    encounters = []
+    encounters, alone = [], []
+    for date in bp.HELD_OUT:
+        trains = bp.load(data, date)
+        for later in LATER:
+            rows = [r for m in (-later, later) for A, B in bp.pairs(trains, 6 * m) for r in bp.pace_rows(A, B, 6 * m)]
+            alone.append(np.array(rows) - np.nanmean(rows, 0))
     for date in bp.HELD_OUT:
         for later in LATER:
             trains = halves(data, date, later)
-            n = np.bincount([x.half for x in trains], minlength=3)
-            print(
-                f"  {date} plus itself {later} min later: {n[1]} and {n[2]} tracks from the two halves, {n[0]} unclear"
-            )
             encounters.append((trains, bp.memory(trains)))
     bp.pairs = across
-    print("== Whales of different halves at the same time in the mixture, against moves of 2 to 10 minutes")
-    show(encounters, procs)
+    for alien in ALIEN:
+        print(f"== Tracks with at most {100 * alien:.0f}% of their clicks from the other half")
+        for k, (trains, _) in enumerate(encounters):
+            for x in trains:
+                x.half = side(x.shares, alien)
+            n = np.bincount([x.half for x in trains], minlength=3)
+            print(
+                f"  {bp.HELD_OUT[k // len(LATER)]} plus itself {LATER[k % len(LATER)]} min later: {n[1]} and {n[2]} tracks from the two halves, {n[0]} unclear"
+            )
+        print("  Whales of different halves at the same time in the mixture, against moves of 2 to 10 minutes:")
+        rows = show(encounters, procs)
+        print(f"  follow by the minutes between the halves: {follows([pace for _, pace in rows[1:]])}")
+    print("== The same moments with each half processed alone")
+    print(
+        f"  follow {bp.slope(np.concatenate(alone), 3):+.4f} over {sum(map(len, alone))} rows; by the minutes between the halves: {follows(alone)}"
+    )
 
 
 # ---------------------------------------------------------------- post hoc
@@ -128,6 +158,7 @@ def show(encounters, procs):
             f"  {name}: {x:+.4f}; {y.mean():+.4f} ({y.std():.4f}); z {(x - y.mean()) / y.std():+.2f}, p {p:.4f}",
             flush=True,
         )
+    return rows
 
 
 def common_lag(A, B, window, move, wide=0.003, reach=15.0):
@@ -139,12 +170,22 @@ def common_lag(A, B, window, move, wide=0.003, reach=15.0):
     return (np.searchsorted(lag, lag + wide, "right") - np.arange(len(lag))).max(initial=0) / len(b)
 
 
-def terms(encounters, moves):
-    """Per pair-minute: score, expectation, information, and the share of clicks at one lag."""
+def pace(x, window, move):
+    """Median regular interval of a whale in a window, once it is moved by so many bins."""
+    start = window * bp.WINDOW * bp.BIN - move * bp.BIN
+    return np.median(x.x[x.ok & (x.t[:-1] >= start) & (x.t[:-1] < start + bp.WINDOW * bp.BIN)])
+
+
+def terms(encounters, moves, echoes=False):
+    """Per pair-minute: score, expectation, information, difference of the two paces (share), encounter, and if asked for
+    the share of clicks at one lag."""
     out = []
-    for (trains, mem), move in zip(encounters, moves, strict=True):
+    for place, ((trains, mem), move) in enumerate(zip(encounters, moves, strict=True)):
         for A, B in bp.pairs(trains, move):
-            out += [(*q[:3], common_lag(A, B, int(q[6]), move)) for q in bp.beat_terms(A, B, mem, move)]
+            for q in bp.beat_terms(A, B, mem, move):
+                w = int(q[6])
+                apart = abs(np.log(pace(A, w, move) / pace(B, w, 0)))
+                out.append((*q[:3], apart, place, common_lag(A, B, w, move) if echoes else 0))
     return np.array(out)
 
 
@@ -155,6 +196,40 @@ def rank_z(x, y):
     rank[np.argsort(both)] = np.arange(1, len(both) + 1)
     n, m = len(x), len(y)
     return (rank[:n].sum() - n * (n + m + 1) / 2) / (n * m * (n + m + 1) / 12) ** 0.5
+
+
+def variants(beat):
+    """The beat's size from all pair-minutes, without the largest one or five, and with the information of the steadiest
+    pair-minutes capped; then the excess and the information by encounter and difference of pace."""
+    part = np.sort(2 * (beat[:, 0] - beat[:, 1]) / beat[:, 2].sum())[::-1]
+    out = [part.sum(), part[1:].sum(), part[5:].sum()]
+    for cap in bp._JOB["caps"]:
+        w = np.minimum(1, cap / beat[:, 2])
+        out.append(2 * ((beat[:, 0] - beat[:, 1]) * w).sum() / (beat[:, 2] * w).sum())
+    cell = len(PACES) * beat[:, 4].astype(int) + np.searchsorted(PACES, beat[:, 3], "right") - 1
+    n = len(PACES) * len(bp.HELD_OUT)
+    return [*out, *np.bincount(cell, 2 * (beat[:, 0] - beat[:, 1]), n), *np.bincount(cell, beat[:, 2], n)]
+
+
+def moved_variants(seed):
+    return variants(terms(bp._JOB["encounters"], bp.draw(np.random.default_rng(seed))))
+
+
+def compare(name, x, y):
+    z, p = (x - y.mean()) / y.std(), (1 + (y >= x).sum()) / (1 + len(y))
+    print(f"  {name}: {x:+.2f}; {y.mean():+.2f} ({y.std():.2f}); z {z:+.2f}, p {p:.4f}")
+
+
+def limit(data, procs, sims=200):
+    """The plan's formula for the largest push left takes the estimate for unbiased and as steady as chance. Planted
+    pushes are neither, so this asks which of them would give a beat as small as the real one in 5% of data sets."""
+    trains = [bp.load(data, date) for date in bp.HELD_OUT]
+    bp._JOB["encounters"] = encounters = [(t, bp.memory(t)) for t in trains]
+    seen = bp.measure(encounters, [0] * len(encounters))[1][0, 0]
+    print(f"== Planted pushes, {sims} data sets each: how many give a beat no larger than the real {seen:+.4f}?")
+    for i, size in enumerate((3.0, 3.25, 3.5, 3.75, 4.0)):
+        got = bp.pool(bp.planted, [(10**6 * (20 + i) + s, "beat", size) for s in range(sims)], procs)[:, 0]
+        print(f"  {size:.2f} ms: {100 * (got <= seen).mean():.1f}% (median {np.median(got):+.2f})", flush=True)
 
 
 def post_hoc(data, procs):
@@ -173,16 +248,17 @@ def post_hoc(data, procs):
         setattr(bp, name, usual)
     bp._JOB["encounters"] = encounters
     rng = np.random.default_rng(1)
-    real, moved = terms(encounters, [0] * 3), np.concatenate([terms(encounters, bp.draw(rng)) for _ in range(6)])
+    real = terms(encounters, [0] * 3, True)
+    moved = np.concatenate([terms(encounters, bp.draw(rng), True) for _ in range(6)])
     print("== Echoes: share of B's clicks with a click of A at one common lag, 3 ms wide, up to 15 s either way")
     print(
-        f"  median, 99th percentile and largest: real {np.percentile(real[:, 3], (50, 99, 100)).round(3)}, moved {np.percentile(moved[:, 3], (50, 99, 100)).round(3)}"
+        f"  median, 99th percentile and largest: real {np.percentile(real[:, 5], (50, 99, 100)).round(3)}, moved {np.percentile(moved[:, 5], (50, 99, 100)).round(3)}"
     )
-    kept = real[real[:, 3] < 0.2]
+    kept = real[real[:, 5] < 0.2]
     print(
         f"  without the {len(real) - len(kept)} pair-minutes at 0.2 or more: beat {bp.amplitude2(kept):+.2f} instead of {bp.amplitude2(real):+.2f}"
     )
-    print("== How the beat's excess is spread")
+    print("== How much the beat rests on a few pair-minutes")
     order = np.argsort(-real[:, 2])
     held = np.cumsum(real[order, 2]) / real[:, 2].sum()
     print(
@@ -191,6 +267,37 @@ def post_hoc(data, procs):
     print(
         f"  score over expectation, median: real {np.median(real[:, 0] / real[:, 1]):.2f}, moved {np.median(moved[:, 0] / moved[:, 1]):.2f}; rank test z {rank_z(real[:, 0] / real[:, 1], moved[:, 0] / moved[:, 1]):+.2f}"
     )
+    top = np.argmax(real[:, 0] - real[:, 1])
+    print(
+        f"  the largest pair-minute adds {2 * (real[top, 0] - real[top, 1]) / real[:, 2].sum():.2f} ms2; its score is {real[top, 0] / real[top, 1]:.0f} times the expected one"
+    )
+    bp._JOB["caps"] = np.percentile(real[:, 2], (95, 90))
+    seen, base = np.array(variants(real)), bp.pool(moved_variants, [bp.SEED + i for i in range(bp.SHIFTS)], procs)
+    names = (
+        "all pair-minutes",
+        "without the largest of each data set",
+        "without the five largest",
+        "information capped at its 95th percentile",
+        "information capped at its 90th percentile",
+    )
+    for name, x, y in zip(names, seen, base.T, strict=False):
+        compare(name, x, y)
+    print("== Two whales that share a pace can look coupled: real against moved pairs with the same difference of pace")
+    for name, x in (("real", real), ("moved", moved)):
+        q = 100 * np.percentile(x[:, 3], (25, 50, 75))
+        print(f"  difference of the two paces, {name}: median {q[1]:.1f}%, quartiles {q[0]:.1f} and {q[2]:.1f}%")
+    excess, held = np.split(np.vstack([seen, base])[:, len(names) :], 2, axis=1)
+    usual = excess[1:].sum(0) / np.maximum(held[1:].sum(0), 1e-30)  # the moves' size by encounter and difference
+    edges = [f"{100 * a:.0f}-{100 * b:.0f}%" for a, b in pairwise(PACES)] + [f"over {100 * PACES[-1]:.0f}%"]
+    for name, rows in (("moved", slice(1, None)), ("real", slice(0, 1))):
+        by = [x[rows].sum(0).reshape(-1, len(PACES)).sum(0) for x in (excess, held)]
+        print(
+            f"  beat by that difference, {name}: "
+            + ", ".join(f"{e} {v:+.1f}" for e, v in zip(edges, by[0] / by[1], strict=True))
+        )
+    print(f"  moved pairs with the real differences give {(usual * held[0]).sum() / held[0].sum():+.2f}")
+    over = (excess - usual * held).sum(1) / held.sum(1)
+    compare("excess over them", over[0], over[1:])
 
 
 def figure(data):
@@ -241,6 +348,7 @@ def main():
     ap.add_argument("data", type=Path)
     ap.add_argument("--control", action="store_true")
     ap.add_argument("--mix", action="store_true")
+    ap.add_argument("--limit", action="store_true")
     ap.add_argument("--moves", type=int, default=999)
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--figure", action="store_true")
@@ -252,6 +360,8 @@ def main():
         mix(args.data, args.procs)
     elif args.control:
         control(args.data, args.procs)
+    elif args.limit:
+        limit(args.data, args.procs)
     else:
         post_hoc(args.data, args.procs)
 
