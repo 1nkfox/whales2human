@@ -11,7 +11,7 @@ import numpy as np  # noqa: E402
 from season_checks import table, vertical  # noqa: E402  (first: it sets the 60 s windows)
 from heading import boot, pair_windows  # noqa: E402
 
-INK, SOFT, GRID, OWN, POOLED = "#191919", "#666666", "#e6e6e6", "#257de0", "#f47230"
+INK, SOFT, GRID, OWN, OLDER, POOLED = "#191919", "#666666", "#e6e6e6", "#257de0", "#00b894", "#f47230"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": SOFT, "text.color": INK,
                      "xtick.color": SOFT, "ytick.color": SOFT, "axes.spines.top": False, "axes.spines.right": False})
 
@@ -49,16 +49,17 @@ def main():
     l.set_ylabel("Shared velocity, m²/s² per axis")
     l.set_title("Whales near one lander\nshare a course in every season", loc="left", fontsize=10)
     x = np.arange(4)
-    dots(r, x - 0.1, [partial(d, z[:, [0, 1]], z[:, 5], z[:, 4]) for d, z in rows], OWN)
-    dots(r, x + 0.1, [partial(d, z[:, [0, 1, 3]], z[:, 5], z[:, 4]) for d, z in rows], POOLED)
+    for shift, given, colour in ((-0.17, [0, 1], OWN), (0, [0, 1, 2], OLDER), (0.17, [0, 1, 3], POOLED)):
+        dots(r, x + shift, [partial(d, z[:, given], z[:, 5], z[:, 4]) for d, z in rows], colour)
     r.set_xticks(x, names + ["all three"])
-    r.set_xlim(-0.5, 5.6)
+    r.set_xlim(-0.5, 5.75)
     r.set_ylabel("Partial correlation with a whale's\nnext two minutes")
-    r.set_title("Neighbours go with a whale's next two minutes, but add\nnothing we can detect to the course heard before", loc="left", fontsize=10)
-    for y, colour, text in ((0.225, OWN, "Neighbours now,\ngiven the whale's\nown movement"),
-                            (0.013, POOLED, "Same, given also the\ncourse of whales heard in\nthe last hour and a half")):
-        r.plot([3.42, 3.62], [y, y], color=colour, lw=4, solid_capstyle="round", zorder=4)
-        r.text(3.75, y, text, va="center", fontsize=8.5, zorder=5, bbox=dict(fc="white", ec="none", pad=1.5))
+    r.set_title("Neighbours go with a whale's next two minutes, but add nothing we can\ndetect beyond a course pooled from them and the whales heard before", loc="left", fontsize=10)
+    for y, colour, text in ((0.265, OWN, "Neighbours now, given\nthe whale's own movement"),
+                            (0.125, OLDER, "given also the course of\nwhales heard before, up\nto an hour and a half"),
+                            (-0.03, POOLED, "given instead one course\npooled from those whales\nand the neighbours now")):
+        r.plot([3.5, 3.68], [y, y], color=colour, lw=4, solid_capstyle="round", zorder=4)
+        r.text(3.8, y, text, va="center", fontsize=8.5, zorder=5, bbox=dict(fc="white", ec="none", pad=1.5))
     for ax in (l, r):
         ax.axhline(0, color=SOFT, lw=1, zorder=1)
         ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)

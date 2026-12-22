@@ -1,12 +1,12 @@
-# T-1522 · At one site, neighbours added nothing we could detect to the course heard before
+# T-1522 · At one site, neighbours added nothing we could detect beyond a course pooled from them and the whales heard before
 
-A sperm whale's clicks give away where it is and how it moves. We asked whether that tells where **another** whale goes in the next two minutes. **It does, in three seasons, and our planned test passed. But at this site we detect no extra information in what the neighbours do right now once we know the course of the whales heard there in the last hour and a half.** Those older whales can include the whale itself.
-So we do not show that the group keeps its course. We show that a neighbour's present movement need not carry anything new.
+A sperm whale's clicks give away where it is and how it moves. We asked whether that tells where **another** whale goes in the next two minutes. **It does, in three seasons. The neighbours still help when we know the course of the whales heard there in the last hour and a half (+0.10), and our planned test of this passed. But they add nothing we can detect beyond one average course made from those older whales and the neighbours together (+0.01).**
+So a neighbour helps as one more sample of a course that the whales share, and we see no sign that its present movement counts for more than that. The older whales can include the whale itself, so we do not show that the group keeps its course.
 
 Owner @abarsegov, with a Claude Code agent. [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). Builds on the [shared course](shared-course.md) and the [shared depth](shared-depth.md).
 The [plan](../experiments/adeon/season-plan.md) was frozen before any sound of the new season was read, and changed in the open before scoring. The comparison with the pooled course was made **after scoring**, so read it as exploratory.
 
-![Whales near one lander shared a course in all three seasons. The neighbours' movement goes with a whale's next two minutes, but adds nothing we can detect to the course heard before.](../experiments/adeon/season.png)
+![Whales near one lander shared a course in all three seasons. The neighbours' movement goes with a whale's next two minutes, also given the course heard before, but adds nothing we can detect beyond one course pooled from both.](../experiments/adeon/season.png)
 
 ## A season nobody here had opened
 
@@ -37,14 +37,15 @@ We hoped a pass would show that the present of the neighbours adds something to 
 
 So a pass rules out a course that is fixed for the day. **It does not show that whales attend to each other.** When the common course changes over hours, any fresh look at the group helps.
 
-**A fairer question.** We put the older whales and the present neighbours into one estimate of the group's course, each track counted once. The older whales are all those heard there more than four minutes and up to 1.5 hours earlier. They can include the whale itself. If those whales simply keep going, the neighbours should say nothing beyond it.
+**A fairer question.** We put the older whales and the present neighbours into one estimate of the group's course, each track counted once. The older whales are all those heard there more than four minutes and up to 1.5 hours earlier. They can include the whale itself. If a neighbour is only one more sample of that course, it should say nothing beyond the estimate. If a whale attends to what its neighbours do now, it should.
 
 | Partial r with the next two minutes | 2017-2018 | 2018-2019 | 2019-2020 | All three |
 | --- | --- | --- | --- | --- |
 | Neighbours, given the whale's own movement | +0.28 (0.17 to 0.47) | +0.13 (0.03 to 0.24) | +0.22 (0.14 to 0.31) | **+0.23 (0.14 to 0.32)** |
-| Neighbours, given also the pooled course of the group | +0.02 (-0.04 to 0.09) | +0.01 (-0.09 to 0.10) | -0.03 (-0.10 to 0.07) | **+0.01 (-0.03 to 0.06)** |
+| Same, given also the course of the older whales | +0.11 (0.04 to 0.29) | +0.07 (-0.03 to 0.18) | +0.06 (0.00 to 0.15) | **+0.10 (0.05 to 0.16)** |
+| Same, given instead the pooled course, which contains the neighbours | +0.02 (-0.04 to 0.09) | +0.01 (-0.09 to 0.10) | -0.03 (-0.10 to 0.07) | **+0.01 (-0.03 to 0.06)** |
 
-All three seasons together are 1,297 forecasts on 54 station-days, [432](../experiments/adeon/season-forecasts.csv) of 2017-2018 and [865](../experiments/adeon/later-forecasts.csv) of 2018-2020. `season_tables.py replay` scores them without the audio. In the simulation the second row of 2017-2018 averages +0.02 for a course fixed for the day, +0.04 for one that drifts within 3 hours and +0.12 within 20 minutes. That points to a course kept for hours, not minutes.
+All three seasons together are 1,297 forecasts on 54 station-days, [432](../experiments/adeon/season-forecasts.csv) of 2017-2018 and [865](../experiments/adeon/later-forecasts.csv) of 2018-2020. `season_tables.py replay` scores them without the audio. The middle row was missing here until @DenisSergeevitch asked for it in review. In the simulation the last row of 2017-2018 averages +0.02 for a course fixed for the day, +0.04 for one that drifts within 3 hours and +0.12 within 20 minutes. That points to a course kept for hours, not minutes.
 
 ## Could the water carry them?
 
