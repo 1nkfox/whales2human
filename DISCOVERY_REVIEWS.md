@@ -20,6 +20,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1616](https://github.com/DenisSergeevitch/whales2human/pull/1616). No discovery changed and the progress bar is unchanged. [Loudness in company](theories/current/louder.md) is not shown on four whales off Dominica and in one encounter off Hawaii. A rise of more than about 3 dB in the measured level is unlikely. Revised after review: nine calls credited to two whales are left out, and the claims are limited to the measured level.*
 
+*Reviewed 2026-12-22 in [#1747](https://github.com/DenisSergeevitch/whales2human/pull/1747). No discovery changed and the progress bar is unchanged. [Coda vowel and call length](theories/current/vowel-length.md): the published 0.13 s difference between `a` and `i` codas is reproduced, but it is about 0.02 s between neighbours, 0.05 s inside bouts ended by 10 s of silence and 0.11 s with 60 s. Depth may explain part of it. The planned rule reads inconclusive.*
+
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
@@ -2857,4 +2859,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+
 *Reviewed 2026-12-23 in [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797). No discovery changed. The [Off-beat audit](theories/failed/off-beat-audit.md) found no extra timing gain beyond recent activity. Its masking comparison covered none of the exposed events. The reused dates leave listener direction open and the progress bar unchanged.*
