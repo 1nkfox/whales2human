@@ -1071,3 +1071,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#892](https://github.com/DenisSergeevitch/whales2human/pull/892). No discovery changed. [Individual intervals](theories/failed/own-return-clock.md) separate a head start from time to 30 m on known pairs. After correcting the two pressure clocks, removing a single order still reverses the apparent gain in Dominica. No acoustic response was tested.*
 
+*Reviewed 2026-12-21 in [#894](https://github.com/DenisSergeevitch/whales2human/pull/894). No discovery changed. [The prior range](theories/current/return-bounds.md) failed on May 23. A strictly longest third interval was too rare to decide.*
+

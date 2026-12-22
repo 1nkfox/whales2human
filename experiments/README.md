@@ -19188,3 +19188,26 @@ orders, gain .012200424 over arrival and −.016566366 without the close
 April order. Excluding histories spanning the gaps gives 12 strict
 orders and gain .009912025.
 
+## Two third-gap categories
+
+[T-894 plan](return-bounds-plan.md) · [Report](../theories/current/return-bounds.md)
+· [S19A](../SOURCES.md#s19a-retagged-deployment) · [S04](../SOURCES.md#s04-may-recordings)
+
+Set A to [the retagged CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv).
+Under an external D/S04 put the 27 [May worksheets](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+named in [inputs.sha256](inputs.sha256). Both readers check input hashes.
+Use Python 3.10+ with NumPy and xlrd. Choose a new private file.
+
+```sh
+python3 -IB experiments/return_bounds.py "$A" "$D" "$D/cases.tsv"
+python3 -IB experiments/return_bounds_check.py "$A" "$D" "$D/cases.tsv"
+```
+
+After the date, output gives cases, changeable cues, events, Brier
+for baseline, added, substitute, rate and the standardized slope.
+The gain lines give mean, central bootstrap limits, omission extremes
+and dates won. Misses show the largest loss increase by sample,
+including earlier data. Expect 32 prior-range events and three
+maxima earlier, 14 and zero across May. Check 576 case comparisons
+across two categories and three fits with no manual choices.
+
