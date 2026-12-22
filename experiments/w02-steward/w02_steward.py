@@ -1,9 +1,9 @@
 """W02 held test for data holders: the frozen W02 rule, run privately on unreleased tags.
 
-Plan: experiments/w02-steward/plan.md, with amendments 1 and 2. The rule is
+Plan: experiments/w02-steward/plan.md, with amendments 1, 2 and 3. The rule is
 experiments/w02-later-plan.md as implemented by experiments/w02_later.py at the #876 merge
 (26405685). The selection and scoring functions below are copied from that file; the plan
-lists every difference (amendment 2).
+lists every difference (amendments 2 and 3).
 
     python3 -I w02_steward.py --inventory INPUT_DIR   # outcome-blind trip counts, run as often as needed
     python3 -I w02_steward.py --score INPUT_DIR       # once: aggregate counts and the verdict
@@ -48,6 +48,9 @@ SHARED_S = 120.0
 OFFSET_TOL_S = 2.0  # a holder offset further than this from the coda estimate is a disagreement
 SALT_TAG = b"W02 trip-table salt\n"
 LOOSE = "trips on tags lacking a common clock with another tag of their date that has trips"
+# Plan amendment 3, a warning only: a tag's last readings deeper than 10 m are isolated if they span
+# under 60 s and the reading deeper than 10 m before them is 20 min or more earlier.
+ISOLATED_SPAN_S, ISOLATED_QUIET_S = 60.0, 1200.0
 
 
 # ------------------------------------------------------------------ input reading (new)
@@ -189,7 +192,19 @@ def load_depth(raw, fs, release):
     # attachment window: 60 s after the last sample deeper than 10 m
     deep = np.flatnonzero(depth > 10)
     end = min(len(depth), int(deep[-1]) + round(60 * fs) + 1) if len(deep) else 0
-    return {"fs": fs, "depth": depth, "end": end}
+    # Plan amendment 3: where the window would end without isolated last deep readings (a pressure
+    # spike after the tag came off). Reported only; the frozen end above is kept.
+    trim, isolated = end, 0
+    if len(deep):
+        cut = np.flatnonzero(np.diff(deep) >= ISOLATED_QUIET_S * fs)
+        first, last = np.r_[deep[0], deep[cut + 1]], np.r_[deep[cut], deep[-1]]
+        k = len(first)
+        while k > 1 and last[k - 1] - first[k - 1] < ISOLATED_SPAN_S * fs:
+            k -= 1
+        isolated = len(first) - k
+        if isolated:
+            trim = min(len(depth), int(last[k - 1]) + round(60 * fs) + 1)
+    return {"fs": fs, "depth": depth, "end": end, "trim": trim, "isolated": isolated}
 
 
 def same(a, b, tol=0.003):
@@ -246,11 +261,12 @@ def conflicts(calls):
 def events(calls, deps, tags, dates, excluded, outcomes=True):
     """w02_later.events. With outcomes=False the 1,200 s outcome is not computed (inventory).
     Plan amendment 2: a trip with a missing depth sample in its 1,205 s window and no observed
-    visit gets away = None (undetermined); "gap" marks any missing sample in that window."""
+    visit gets away = None (undetermined); "gap" marks any missing sample in that window.
+    Plan amendment 3: "added" marks a window that reaches into time added by isolated deep readings."""
     out, log = [], defaultdict(int)
     for tag in tags:
         rec = deps[tag]
-        fs, depth, end, t0 = rec["fs"], rec["depth"], rec["end"], rec["t0"]
+        fs, depth, end, t0, trim = rec["fs"], rec["depth"], rec["end"], rec["t0"], rec["trim"]
         L5, H, cov = round(5 * fs), round(1200 * fs), round(1205 * fs)
         near = np.nan_to_num(depth[:end], nan=99.0) <= 10  # a visit is seen only on observed samples
         vis = np.convolve(near.astype(int), np.ones(L5, int), "valid") == L5
@@ -283,7 +299,7 @@ def events(calls, deps, tags, dates, excluded, outcomes=True):
             e = {"date": dates.get(tag, "?"), "tag": tag, "row": c["row"], "span": span,
                  "z5": float(depth[fifth]), "speed": speed, "fast": int(span < 0.5),
                  "descending": int(speed >= 0.9), "t5": c["t"] + span,
-                 "gap": int(not np.isfinite(depth[fifth:fifth + cov]).all()),
+                 "gap": int(not np.isfinite(depth[fifth:fifth + cov]).all()), "added": int(fifth + cov > trim),
                  "tail_min": (end - fifth - cov) / fs / 60}
             if outcomes:
                 ahead = vstart[(vstart >= fifth) & (vstart < fifth + H)]
@@ -420,12 +436,14 @@ def clocks(meta, offs, trips):
     return {"pair": pair, "shift": shift, "group": group, "info": info}
 
 
-def shared_once(trips, clock):
+def shared_once(trips, clock, use=None):
     """One trip per shared descent. Trips on two tags of one clock group whose fifth clicks lie within
     120 s on the common clock are linked (offset of the pair if it has one, else through the group),
     chains are joined, and the earliest trip of each chain on the common clock is kept (on an exact
     tie, the smaller SHA-256 of the coda key). Tags in different clock groups are never linked and
-    never dropped. Independent of the order of input rows."""
+    never dropped. Independent of the order of input rows. Plan amendment 3: with `use`, chains are
+    still built from all trips, but only trips for which use(trip) is true can be kept, and a chain
+    without one counts no trip (the score: scored trips; the inventory: trips without a gap)."""
     parent = list(range(len(trips)))
 
     def find(i):
@@ -461,7 +479,8 @@ def shared_once(trips, clock):
         e = trips[i]
         return e["t5"] - shift[e["tag"]], hashlib.sha256(e["row"].encode()).hexdigest()
 
-    keep = sorted(min(g, key=key) for g in groups.values())
+    usable = ([i for i in g if use is None or use(trips[i])] for g in groups.values())
+    keep = sorted(min(m, key=key) for m in usable if m)
     return [trips[i] for i in keep], {"linked trip pairs": links, "other pairs with overlapping windows": overlap}
 
 
@@ -485,6 +504,11 @@ def run(folder, allow_spent=False, outcomes=True):
     trips, log = events(calls, deps, tags, dates, excluded, outcomes)
     clock = clocks(meta, pair_offsets(calls, tags, dates), trips)
     once, links = shared_once(trips, clock)
+    clean, _ = shared_once(trips, clock, lambda e: not e["gap"])
+    scored = shared_once(trips, clock, lambda e: e["away"] is not None)[0] if outcomes else None
+    iso = [d for d in deps.values() if d["isolated"]]
+    isolated = {"tags": len(iso), "added_min": sum((d["end"] - d["trim"]) / d["fs"] for d in iso) / 60,
+                "trips": sum(e["added"] for e in trips)}
     hashes = {k: sha(p) for k, p in files.items()}
     salt = hashlib.sha256(SALT_TAG)
     for k in sorted(hashes, key=lambda k: hashes[k]):
@@ -492,6 +516,7 @@ def run(folder, allow_spent=False, outcomes=True):
     ev = [e for e in trips if not outcomes or e["away"] is not None]
     und = [e for e in trips if outcomes and e["away"] is None]
     return {"meta": meta, "trips": trips, "events": ev, "undetermined": und, "once": once, "links": links,
+            "once_clean": clean, "once_scored": scored, "isolated": isolated, "outcomes": outcomes,
             "clock": clock, "log": log, "hashes": hashes, "salt": salt.digest(), "spent": len(spent),
             "calls": calls, "excluded": excluded}
 
@@ -506,11 +531,36 @@ def commit(res, rows):
 
 
 def request(res):
-    once = res["once"]
+    """Plan amendment 3: the score counts scored trips only. The inventory cannot tell which trips the
+    score will leave undetermined, so it counts trips without a gap in their window; undetermined trips
+    all have one, so the score's count is never below the inventory's."""
+    once = res["once_scored"] if res["outcomes"] else res["once_clean"]
     nd = len({e["date"] for e in once})
     ok = len(once) >= REQUEST_TRIPS and nd >= REQUEST_DATES
-    return (f"plan request ({REQUEST_TRIPS} trips with shared descents counted once, on {REQUEST_DATES} or more "
-            f"dates): {len(once)} trips on {nd} dates, {'met' if ok else 'NOT met (below the planned size)'}")
+    what = "scored trips only" if res["outcomes"] else "trips without missing depth in their window"
+    text = (f"plan request ({REQUEST_TRIPS} trips with shared descents counted once, on {REQUEST_DATES} or more "
+            f"dates; {what}): {len(once)} trips on {nd} dates, {'met' if ok else 'NOT met (below the planned size)'}")
+    if not res["outcomes"] and len(res["once"]) != len(once):
+        text += (f"\n  with trips that have missing depth in their window: {len(res['once'])} trips; the score "
+                 "counts those of them it can score")
+    return ok, text
+
+
+def proposal(res):
+    """Plan amendment 3: the conditions for proposing found -> held that the score printout can show.
+    The posted inventory and the second analyst are checked outside the script."""
+    ev, und = res["events"], res["undetermined"]
+
+    def held(v):
+        return verdict(v) == "HELD"
+
+    return [("fresh dates", not res["spent"]),
+            ("verdict HELD", held(ev)),
+            ("HELD with undetermined trips as away and as back",
+             held(ev + [dict(e, away=1) for e in und]) and held(ev + [dict(e, away=0) for e in und])),
+            ("HELD without trips in time added by isolated deep readings", held([e for e in ev if not e["added"]])),
+            ("shared descents counted once HELD", held(res["once_scored"])),
+            ("request met", request(res)[0])]
 
 
 def header(res, mode):
@@ -549,6 +599,13 @@ def header(res, mode):
     tr = res["trips"]
     print(f"missing depth: {sum(e['gap'] for e in tr)} of {len(tr)} trips have a missing sample in their "
           f"1,205 s window; {sum(not math.isfinite(e['speed']) for e in tr)} have no descent speed (scored not descending)")
+    s = res["isolated"]
+    print(f"isolated deep readings (deeper than 10 m for under 60 s, 20 min or more after the previous such reading; "
+          f"plan amendment 3): they end the attachment window on {s['tags']} tag(s), adding {s['added_min']:.0f} min "
+          f"in total; {s['trips']} trips have a 1,205 s window that reaches into the added time")
+    if s["tags"]:
+        print("  WARNING: such readings are usually pressure spikes after the tag came off. The frozen rule keeps the "
+              "window they set. Check these tags' records and give release_s where the tag came off before them.")
 
 
 def inventory(res):
@@ -567,7 +624,7 @@ def inventory(res):
     print(f"all trips: {len(tr)} ({nf} fast, {len(tr) - nf} slower) on {nd} dates; "
           f"frozen floor (10 trips, 3 fast, 3 slower, 3 dates) {'met' if floor else 'NOT met'}")
     print(f"shared descents: {res['links']['linked trip pairs']} linked trip pairs")
-    print(request(res))
+    print(request(res)[1])
     rows = [f"{e['tag']},{e['row']},{e['fast']}" for e in tr]
     print(f"trip-list commitment sha256 {commit(res, rows)}")
 
@@ -596,7 +653,7 @@ def score(res):
         print(f"  {name}: {len(x)} · {fa}/{fn} · {sa}/{sn} · {ok} · {sum(e['descending'] == e['away'] for e in x)}")
     print(f"\nFROZEN RULE, all trips: {line(ev)}")
     print(f"VERDICT: {verdict(ev)}")
-    print(request(res))
+    print(request(res)[1])
     if res["spent"]:
         print("  (spent dates: a replay, not a held test)")
     gaps = sum(e["gap"] for e in res["trips"])
@@ -607,8 +664,15 @@ def score(res):
         print(f"  with them back: {line(ev + [dict(e, away=0) for e in und])}")
     if gaps:
         print(f"  without every trip with a gap (outcome-blind): {line([e for e in ev if not e['gap']])}")
+    if res["isolated"]["trips"]:
+        print("  without every trip whose window reaches into time added by isolated deep readings (outcome-blind): "
+              f"{line([e for e in ev if not e['added']])}")
+    conds = proposal(res)
+    print("proposal conditions shown here (plan amendment 3): " + "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in conds)
+          + ("; all met (the posted inventory and a second analyst are checked outside the script)"
+             if all(v for _, v in conds) else "; not all met: no proposal to move CALLER to held"))
     print("\nreported beside the verdict, not deciding it:")
-    once = [e for e in res["once"] if e["away"] is not None]
+    once = res["once_scored"]
     lk = res["links"]
     print(f"  shared descents counted once: {line(once)}")
     print(f"  ({lk['linked trip pairs']} linked trip pairs; {lk['other pairs with overlapping windows']} other trip "

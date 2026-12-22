@@ -12,7 +12,10 @@
    file, that spent dates and bad inputs are refused without a traceback or a path, that the
    result does not depend on the order of input rows, clock shifts or a late release time,
    and runs synthetic fresh data sets (holder clock offsets, a shared descent, a wrong
-   offset, a depth gap over a surfacing, two tags of one day without a common clock).
+   offset, a depth gap over a surfacing, two tags of one day without a common clock, a tag
+   that comes off during a dive and records a pressure spike later).
+5. Plan amendment 3: the request counts scored trips only, the proposal line needs HELD with
+   undetermined trips as away and as back, and isolated deep readings are flagged (sw134a).
 
 Checks marked "regression pin" pin the runner's own new numbers; all others are published.
 
@@ -107,13 +110,18 @@ def rewrite(src, dst, edit_tags=None, edit_codas=None, reverse=False):
     return dst
 
 
-def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_offset=100.0):
+DURATIONS = [45, 8, 45, 8, 45, 8, 45]  # synthetic excursions: minutes of each dive, after 10 min at the surface
+
+
+def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_offset=100.0, spike=False):
     """A fresh-looking data set: 4 tags on 3 dates in 2019. Tags t1 and t2 ride two whales of one
     group (t2's clock runs 100 s behind; the holder gives the offsets). Each tag hears both whales.
     gap: the surfacing after t3's second excursion is missing from its depth file.
     extra: a tag t5 on t3's date, with its own codas and no clock offset.
     chain: also a tag t6 on that date with no wearer codas; it hears the whales of t3 and t5, so t3
-    and t5 share a common clock only through t6."""
+    and t5 share a common clock only through t6.
+    spike: t4 comes off 120 s into its sixth dive (a short one, after a slower opening) and floats;
+    75 min later its pressure reads 2,000 m for 3 s."""
     import numpy as np
     root = Path(work) / name
     if root.exists():
@@ -121,7 +129,7 @@ def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_of
     (root / "depth").mkdir(parents=True)
     fs = 5.0
     z, starts, surf = [], [], []
-    for dur in [45, 8, 45, 8, 45, 8, 45]:  # minutes per excursion: long, short, ...
+    for dur in DURATIONS:  # long, short, ...
         surf.append((len(z), len(z) + int(600 * fs)))
         z += [2.0] * int(600 * fs)  # 10 min at the surface
         starts.append((len(z) / fs, dur > 20))
@@ -143,6 +151,11 @@ def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_of
             a, b = surf[2]
             for i in range(a - int(10 * fs), b + int(10 * fs)):
                 zz[i] = ""
+        if spike and tag == "t4":
+            off = int((starts[5][0] + 120) * fs)
+            zz[off:] = ["0.5"] * (len(zz) - off)
+            at = off + int(4500 * fs)
+            zz[at:at + int(3 * fs)] = ["2000.0"] * int(3 * fs)
         with open(root / "depth" / f"{tag}.csv", "w") as fh:
             fh.write("depth_m\n" + "".join(v + "\n" for v in zz))
         tags.append([tag, date, f"depth/{tag}.csv", repr(fs), "0", "", "" if off is None else repr(off)])
@@ -235,6 +248,14 @@ def main():
         check(f"{which} trips with missing depth, undetermined, without speed (none in public files)",
               (int(sum(e["gap"] for e in res["trips"])), len(res["undetermined"]),
                int(sum(e["speed"] != e["speed"] for e in ev))), (0, 0, 0))
+        iso = res["isolated"]
+        check(f"{which} isolated deep readings: tags, minutes added, trips reaching into them (sw134a in the later sets)",
+              (iso["tags"], round(iso["added_min"]), iso["trips"]), (0, 0, 0) if which == "dev" else (1, 188, 0))
+        if which == "later":
+            m = next(m for m in R.read_inputs(folders[which])[0] if m["tag"] == "sw134a")
+            d = R.load_depth(R.read_depth(m["path"], "sw134a"), m["fs"], None)
+            check("later sw134a attachment end with and without its spike (dive.md: 25,155 s and 13,875 s)",
+                  (round(d["end"] / d["fs"]), round(d["trim"] / d["fs"])), (25155, 13875))
         o = counts(res["once"])
         pin = "" if which == "a1" else ", regression pin"
         check(f"{which} shared descents counted once (trips, fast, slower, sound, movement, verdict{pin})",
@@ -344,8 +365,24 @@ def main():
     check("synthetic trips (4 tags x 7 excursions)", c["trips"], 28)
     check("synthetic fast/slower", (c["fast"], c["slower"]), ("16/16", "0/12"))
     check("synthetic one trip per shared descent (t1 and t2 share 7)", len(res["once"]), 21)
-    check("synthetic verdict and request", (R.verdict(res["events"]), R.request(res).endswith(", met")),
-          ("HELD", True))
+    check("synthetic verdict and request", (R.verdict(res["events"]), R.request(res)[0]), ("HELD", True))
+    check("synthetic score: every proposal condition the printout can show is met",
+          "request met yes; all met" in out, True)
+    fast = {id(e) for e in [e for e in res["events"] if e["fast"]][:6]}
+    alt = dict(res, events=[e for e in res["events"] if id(e) not in fast],
+               undetermined=[dict(e, away=None) for e in res["events"] if id(e) in fast])
+    conds = dict(R.proposal(alt))
+    check("proposal needs HELD with undetermined trips as away and as back (6 fast trips undetermined: "
+          "verdict HELD, as back 10/16 against 0/12, sound 22/28)",
+          (R.verdict(alt["events"]), R.verdict(alt["events"] + [dict(e, away=0) for e in alt["undetermined"]]),
+           conds["verdict HELD"], conds["HELD with undetermined trips as away and as back"]),
+          ("HELD", "WEAKENED", True, False))
+    first = {id(e) for e in [e for e in res["events"] if e["fast"]][:14]}
+    alt = dict(res, events=[dict(e, added=1) if id(e) in first else e for e in res["events"]])
+    conds = dict(R.proposal(alt))
+    check("proposal needs HELD without trips in time added by isolated deep readings (14 of 16 fast trips "
+          "marked: verdict HELD, without them INSUFFICIENT)",
+          (conds["verdict HELD"], conds["HELD without trips in time added by isolated deep readings"]), (True, False))
     check("synthetic output holds no keys, clock times, depths or dates", leaks(out, res), [])
 
     res = R.run(synthetic(work, "synthetic-offset", t2_offset=3700.0))
@@ -356,15 +393,41 @@ def main():
     code, out = run_cli("--inventory", str(gp))
     check("gap: inventory counts the trip with missing depth, outcome-blind",
           (code, "missing depth: 1 of 27 trips" in out), (0, True))
+    check("gap: inventory request counts trips without missing depth (19, a lower bound), and shows 20 with it",
+          ("in their window): 19 trips on 3 dates, NOT met" in out,
+           "with trips that have missing depth in their window: 20 trips" in out), (True, True))
     code, out = run_cli("--score", str(gp))
     res = R.run(gp)
     check("gap: one trip undetermined and excluded, never scored away",
           (len(res["undetermined"]), len(res["events"]), res["undetermined"][0]["fast"]), (1, 26, 0))
+    check("gap: the request counts scored trips only (20 with shared descents counted once, 19 scored)",
+          (len(res["once"]), len(res["once_scored"]),
+           "scored trips only): 19 trips on 3 dates, NOT met" in out), (20, 19, True))
     check("gap: outcome-blind line without every trip with a gap",
           "without every trip with a gap (outcome-blind): 26 trips" in out, True)
     check("gap: bounds printed (undetermined set away and back)",
           ("with them away: 27 trips" in out and "slower 1/12 away" in out and "with them back: 27 trips" in out), True)
     check("gap: output holds no keys, clock times, depths or dates", leaks(out, res), [])
+
+    sp = synthetic(work, "synthetic-spike", spike=True)
+    outs = {mode: run_cli(mode, str(sp)) for mode in ("--inventory", "--score")}
+    flag = [[x for x in o.splitlines() if x.startswith(("isolated deep readings", "  WARNING: such"))]
+            for _, o in outs.values()]
+    check("spike: a tag comes off mid-dive, spikes 75 min later; same warning in inventory and score",
+          (flag[0] == flag[1], len(flag[0]), "on 1 tag(s), adding 75 min in total; 1 trips" in flag[0][0]),
+          (True, 2, True))
+    res = R.run(sp)
+    out = outs["--score"][1]
+    late = [e for e in res["events"] if e["added"]]
+    check("spike: the frozen rule keeps the trip (slower opening, floating tag scored back) and the readout drops it",
+          (len(res["events"]), [(e["fast"], e["away"]) for e in late],
+           "reaches into time added by isolated deep readings (outcome-blind): 26 trips" in out), (27, [(0, 0)], True))
+    check("spike: output holds no keys, clock times, depths or dates", leaks(out, res), [])
+    rel = sum(600 + d * 60 for d in DURATIONS[:5]) + 600 + 120  # t4 came off 120 s into its sixth dive
+    rf = rewrite(sp, work / "synthetic-spike-release", lambda r: dict(r, release_s=repr(float(rel))) if r["tag"] == "t4" else r)
+    res = R.run(rf)
+    check("spike: with release_s from tag records the window ends before the spike; no warning, trip gone",
+          (res["isolated"]["tags"], len(res["events"])), (0, 26))
 
     un = synthetic(work, "synthetic-unaligned", extra=True)
     res = R.run(un)
