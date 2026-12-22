@@ -1383,6 +1383,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#932](https://github.com/DenisSergeevitch/whales2human/pull/932). No discovery changed. [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) strengthens the failure in #156 within a specified family of weights. No listener effect or new finding.*
 
+*Reviewed 2026-12-22 on [#1614](https://github.com/DenisSergeevitch/whales2human/pull/1614). No discovery changed. [Do tagged whales share a course?](theories/current/tagged-course.md) is inconclusive on four dates (+0.185, +0.278 needed), and the answer hangs on one tag with a broken compass. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#933](https://github.com/DenisSergeevitch/whales2human/pull/933). No discovery changed. [Retaining long pauses](theories/failed/retained-pauses.md) failed to transfer an onset advantage. An empty training band made two rapid returns sensitive to the solver.*
 
 *Reviewed 2026-12-21 in [#934](https://github.com/DenisSergeevitch/whales2human/pull/934). No discovery changed. [T-934](theories/current/paired-gates.md) bounds score gains of existing forecasts. Neither the reused recordings nor the artificial label changes establish a new biological pattern.*
