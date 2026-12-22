@@ -131,3 +131,9 @@ python3 -s experiments/monterey_pace.py power DATA_DIR
 ```
 
 Expected output: [monterey-pace-development.txt](monterey-pace-development.txt).
+
+**Added on 22 December 2026, before any held-out table was opened.** The program took whatever tables it found, so an
+incomplete download could have spent the one held-out score. `trains` and `gaps` now stop unless all 1,197 development or
+1,443 held-out tables are there with the content of commit `3b83f194` ([names and git hashes](monterey-pace-tables.txt),
+read from the listing of the archive alone). `monterey_pace.py test DATA_DIR` checks the refusal. No rule, number or
+threshold of the plan changed.

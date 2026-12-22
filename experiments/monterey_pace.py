@@ -1,18 +1,23 @@
 """Usage: monterey_pace.py STEP DATA_DIR (needs numpy, scipy and numba)
 
 Is a sperm whale's click pace in one hour closer to the pace heard 2 to 6 hours later than to other visits' pace?
-DATA_DIR/raw holds the daily detection tables of S470O, plain or gzipped. Steps:
+DATA_DIR/raw holds the daily detection tables of S470O, plain or gzipped. trains and gaps stop unless every table of
+monterey-pace-tables.txt on their side of the border is there and unchanged. Steps:
 
 trains   finds click trains in every table and in the same number of marks at random times
 gaps     drops clicks from found trains, puts them into other days and finds them again
 score    the readings of the plan
 power    shuffles pace between visits, plants a shared pace and scores again
+test     checks that a partial or changed folder of tables is refused
 
 Tables after 10 December 2018 are skipped unless --held-out is given, which the plan allows once, after publication.
 """
 import argparse
 import datetime as dt
 import gzip
+import hashlib
+import tempfile
+import zlib
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -139,10 +144,44 @@ def date(path):
     return int(Path(path).name.split('-')[1][:8])
 
 
+def known(path):
+    """The name that git gives this content, as in monterey-pace-tables.txt."""
+    raw = (gzip.open if path.suffix == '.gz' else open)(path, 'rb').read()
+    return hashlib.sha1(b'blob %d\0' % len(raw)+raw).hexdigest()
+
+
 def files(data, held):
-    out = [f for f in sorted((data/'raw').glob('MARS-*Table01.txt*')) if (date(f) > LAST) == held]
-    assert out, 'no tables'
+    """The tables of one side of the border, only if every one is there and unchanged."""
+    out, bad = [], []
+    for line in Path(__file__).with_name('monterey-pace-tables.txt').read_text().splitlines():
+        sha, name = line.split()
+        if (date(name) > LAST) == held:
+            f = next((f for f in (data/'raw'/name, data/'raw'/f'{name}.gz') if f.exists()), None)
+            try:
+                whole = f is not None and known(f) == sha
+            except (OSError, EOFError, zlib.error):
+                whole = False
+            (out if whole else bad).append(f or data/'raw'/name)
+    if bad:
+        raise SystemExit(f'{len(bad)} of {len(out)+len(bad)} tables are missing or changed (first: {bad[0].name}); fetch them again')
     return out
+
+
+def self_test():
+    """An empty folder, then one with a wrong table, must be refused."""
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d)/'raw').mkdir()
+        for held, n in ((False, 1197), (True, 1443)):
+            for wrong in (False, True):
+                if wrong:
+                    (Path(d)/'raw'/'MARS-20150801T000000Z-16kHz.wav.Table01.txt').write_text('cut off')
+                try:
+                    files(Path(d), held)
+                except SystemExit as e:
+                    assert str(e).startswith(f'{n} of {n} tables'), e
+                else:
+                    raise AssertionError('a partial folder was accepted')
+    print('self-test passed')
 
 
 def one_day(f):
@@ -351,10 +390,12 @@ def power(H, seeds=100):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=['trains', 'gaps', 'score', 'power'])
+    p.add_argument('step', choices=['trains', 'gaps', 'score', 'power', 'test'])
     p.add_argument('data', type=Path)
     p.add_argument('--held-out', action='store_true')
     a = p.parse_args()
+    if a.step == 'test':
+        raise SystemExit(self_test())
     store = a.data/('trains-heldout.npz' if a.held_out else 'trains-dev.npz')
     if a.step == 'trains':
         with Pool(3) as pool:
