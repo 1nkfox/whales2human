@@ -1,4 +1,4 @@
-"""Loader for the T-NEWPR feasibility check: five-click codas by Dominica unit and date."""
+"""Loader for the T-1645 feasibility check: five-click codas by Dominica unit and date."""
 import collections
 import csv
 import hashlib

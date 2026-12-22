@@ -1,6 +1,6 @@
-# T-NEWPR · Do sperm whale units that spend time together grow more alike in coda timing?
+# T-1645 · Do sperm whale units that spend time together grow more alike in coda timing?
 
-@yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 22 December 2026 · Related: [T-1054](../failed/fusion-across-years.md), [T-1016](unit-pairs.md) · [Replay](../../experiments/README.md#do-associated-units-grow-alike)
+@yesetsissenov with Claude Code (Opus 5.6) · [#1645](https://github.com/DenisSergeevitch/whales2human/pull/1645) · 22 December 2026 · Related: [T-1054](../failed/fusion-across-years.md), [T-1016](unit-pairs.md) · [Replay](../../experiments/README.md#do-associated-units-grow-alike)
 
 **The open tables cannot answer this.** Who spent time with whom can be read from open sighting records of 2005–2016. The codas are the thin part. If associated units had moved all the way to a common rhythm, the test would notice in 9% (type 1+1+3) or 10% (5R1) of simulations, and chance alone gives 5%. **We compared no coda timing after 2010.** About eight associating pairs with 20 recording dates per unit, before and after, would do.
 

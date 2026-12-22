@@ -1,4 +1,4 @@
-# T-NEW · Is a longer coda followed by a longer pause before the reply?
+# T-1645 · Is a longer coda followed by a longer pause before the reply?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [long_coda_long_pause.py](long_coda_long_pause.py), committed with this plan.
 
