@@ -74,7 +74,16 @@ def fixed(d):
     print("B before A and target", nominal.groupby("x").agg(
         n=("y", "size"), before=("pre", "sum"), starts=("y", "sum")))
     print("two previous zeros", nominal[nominal.clear == 1].groupby("group").gain.agg(["size", "mean"]))
-    print("nominal extremes", nominal.loc[[nominal.gain.idxmin(), nominal.gain.idxmax()]].to_string(index=False))
+    print("by B", nominal.groupby(["group", "b"]).gain.agg(["size", "mean"]))
+    for rising in (True, False):
+        misses = nominal[(nominal.p > nominal.m) == rising].nsmallest(1, "gain")
+        print("worst", misses.to_string(index=False))
+    for shift in (-15, 15):
+        both = nominal.merge(d[d.offset == shift], on=["group", "b", "br"], validate="one_to_one")
+        flips = (both.p_x - both.m_x) * (both.p_y - both.m_y) < 0
+        print("A offset, changes to row / history / newest / sign reversals", shift,
+              sum(both.ar_x != both.ar_y), sum(both.flags_x != both.flags_y),
+              sum(both.x_x != both.x_y), sum(flips))
     omit = (scores.gain.sum() - scores.gain) / (len(scores)-1)
     samples = list(itertools.product(scores.gain, repeat=len(scores)))
     print("omit", omit.to_dict(), "resample", np.quantile(np.mean(samples, axis=1), [.025, .975]))
