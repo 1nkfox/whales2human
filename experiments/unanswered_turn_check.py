@@ -156,20 +156,42 @@ def moments(df, s06, W=3.0, H=30.0, gate=5.0, droplast=False, byA=False, tally=N
                     nownB=((own_b >= t - 60) & (own_b < t)).sum(), nhrdB=((other_b >= t - 60) & (other_b < t)).sum(),
                     dA=mA["p"][kA], vA=(mA["p"][kA] - mA["p"][kA - 100]) / 10, tA_=ta,
                     nownA=((ownA_t >= t + sh - 60) & (ownA_t < t + sh)).sum(),
-                    dd=abs(mA["p"][kA] - mB["p"][kB]), s=np.sin(2 * np.pi * hour / 24), c=np.cos(2 * np.pi * hour / 24)))
+                    dd=abs(mA["p"][kA] - mB["p"][kB]), s=np.sin(2 * np.pi * hour / 24), c=np.cos(2 * np.pi * hour / 24),
+                    # POST HOC 7-8: the same quantities measured before the coda starts (window ending at s)
+                    nownB_s=((own_b >= s - 60) & (own_b < s)).sum(), nhrdB_s=((other_b >= s - 60) & (other_b < s)).sum(),
+                    nownA_s=((ownA_t >= s + sh - 60) & (ownA_t < s + sh)).sum(),
+                    dB_s=mB["p"][at(s)], vB_s=(mB["p"][at(s)] - mB["p"][at(s) - 100]) / 10,
+                    rB_s=np.abs(mB["roll"][at(s) - 100:at(s) + 1]).mean(),
+                    pB_s=np.abs(mB["pitch"][at(s) - 100:at(s) + 1]).mean(),
+                    aB_s=mB["dyn"][at(s) - 100:at(s) + 1].mean(),
+                    dA_s=mA["p"][at(s + sh)], vA_s=(mA["p"][at(s + sh)] - mA["p"][at(s + sh) - 100]) / 10,
+                    tA_s=change(mA, s - 30 + sh, s + sh), dd_s=abs(mA["p"][at(s + sh)] - mB["p"][at(s)])))
     r = pd.DataFrame(recs).sort_values(["date", "clock"]).reset_index(drop=True)
     newep = (r.date != r.date.shift()) | (r.clock.diff() > 120)
     r["ep"] = newep.cumsum()
     return r
 
 
-def fit(r, placebo=False, fe=True):
+RIVAL_LEAKFIX = [k if k not in ("nownB", "nhrdB", "nownA") else k + "_s" for k in RIVAL]
+RIVAL_PRE = ["plac", "dB_s", "vB_s", "rB_s", "pB_s", "aB_s", "nownB_s", "nhrdB_s", "dA_s", "vA_s", "tA_s",
+             "nownA_s", "dd_s", "s", "c"]
+RIVAL_SMALL = ["prior", "dB", "vB", "nownB_s", "nhrdB_s"]
+
+
+def fit(r, placebo=False, fe=True, cols=None):
+    cols = cols or RIVAL
+    if cols is RIVAL_PRE:  # POST HOC 8: forward prior = turn over [s-30, s]; placebo prior = [s-60, s-30]
+        r = r.dropna(subset=["plac", "plac_prior", "tA_s"]).copy()
+        if placebo:
+            r["out"] = r["plac"]
+            r["plac"] = r["plac_prior"]
+        placebo = False
     if placebo:
         r = r.dropna(subset=["plac", "plac_prior"]).copy()
         r["prior"] = r["plac_prior"]
-    if len(r) < len(RIVAL) + 6 or r.cue.nunique() < 2:
+    if len(r) < len(cols) + 6 or r.cue.nunique() < 2:
         return np.nan
-    X = r[RIVAL].astype(float)
+    X = r[cols].astype(float)
     if fe:
         X = pd.concat([X, pd.get_dummies(r.date, drop_first=True, dtype=float)], axis=1)
     X.insert(0, "one", 1.0)
@@ -178,7 +200,7 @@ def fit(r, placebo=False, fe=True):
     return np.linalg.lstsq(X.to_numpy(), yv, rcond=None)[0][-1]
 
 
-def boot(r, reps, seed):
+def boot(r, reps, seed, cols=None, report=False):
     g = np.random.default_rng(seed)
     F, P = [], []
     groups = {d: [e for _, e in sub.groupby("ep")] for d, sub in r.groupby("date")}
@@ -187,9 +209,11 @@ def boot(r, reps, seed):
         for d, eps in groups.items():
             parts += [eps[i] for i in g.integers(0, len(eps), len(eps))]
         b = pd.concat(parts)
-        F.append(fit(b))
-        P.append(fit(b, placebo=True))
+        F.append(fit(b, cols=cols))
+        P.append(fit(b, placebo=True, cols=cols))
     F, P = np.array(F), np.array(P)
+    if report:  # POST HOC: how many resamples gave no fit (dropped by nanpercentile)
+        print(f"  bootstrap fits failed: F {np.isnan(F).sum()}/{reps}, D {np.isnan(F - P).sum()}/{reps}")
     return np.nanpercentile(F, [2.5, 97.5]), np.nanpercentile(F - P, [2.5, 97.5])
 
 
@@ -270,6 +294,54 @@ def main():
     for d, sub in r6.groupby("date"):
         print(f"  {d}: unanswered {int(sub.cue.sum())}/{len(sub)}, raw mean unanswered "
               f"{sub[sub.cue == 1].out.mean():.1f} vs answered {sub[sub.cue == 0].out.mean():.1f}")
+
+    # ---- Added after the pre-publication review (all POST HOC) ----
+    print("\nPOST HOC 0: bootstrap failures of the primary recount (seed 7)")
+    boot(r, 2000, 7, report=True)
+
+    def show(label, rr, cols, reps=2000):
+        f, p = fit(rr, cols=cols), fit(rr, placebo=True, cols=cols)
+        fci, dci = boot(rr, reps, 7, cols=cols, report=True)
+        print(f"  {label}: F {f:+.2f} CI [{fci[0]:+.2f}, {fci[1]:+.2f}]; P {p:+.2f}; D {f - p:+.2f} "
+              f"CI [{dci[0]:+.2f}, {dci[1]:+.2f}]")
+
+    print("\nPOST HOC 7: leak removed. Own, heard and partner coda counts over the 60 s before the coda starts")
+    show("leak-free rival", r, RIVAL_LEAKFIX)
+    print("\nPOST HOC 8: every covariate measured before the coda (window ending at its start), for both the"
+          " forward outcome and the placebo")
+    show("pre-coda rival", r, RIVAL_PRE)
+    print("\nPOST HOC 9: small rival (own prior turn, depth, vertical speed, pre-coda own and heard counts, date)")
+    show("small rival", r, RIVAL_SMALL)
+
+    print("\nPOST HOC 10: planned sensitivities recomputed here (frozen rival, then leak-free rival), 500 resamples")
+    for label, kw in [("answer window 2 s", dict(W=2.0)), ("answer window 5 s", dict(W=5.0)),
+                      ("horizon 15 s", dict(H=15.0)), ("horizon 60 s", dict(H=60.0)),
+                      ("depth gate 10 m", dict(gate=10.0)), ("drop last row of REC", dict(droplast=True)),
+                      ("answers by co-tagged A only", dict(byA=True))]:
+        rr = moments(df, s06, tally={}, **kw)
+        print(f"  {label}: n {len(rr)}, unanswered {int(rr.cue.sum())}")
+        show("    frozen", rr, RIVAL, reps=500)
+        show("    leak-free", rr, RIVAL_LEAKFIX, reps=500)
+
+    print("\nPOST HOC 11: pair clock offsets re-estimated here (median start difference of identical-interval codas)")
+    for x, y, yy, off, date in PAIRS:
+        a, b = df[df.Tag == "sw" + x], df[df.Tag == "sw" + y]
+        bylen = {}
+        for k, ts in zip(b.key, b.TsTo):
+            bylen.setdefault((len(k), int(k[0] * 100)), []).append((k, ts))
+        diffs = [tb - ta for k, ta in zip(a.key, a.TsTo) if len(k) >= 3
+                 for j in (-1, 0, 1)
+                 for kb, tb in bylen.get((len(k), int(k[0] * 100) + j), []) if same(k, kb)]
+        diffs = np.array(diffs)
+        near = diffs[np.abs(diffs - np.median(diffs)) < 5] if len(diffs) else diffs
+        print(f"  {date}: {np.median(near):+.3f} s from {len(near)} exact-interval matches (published {off:+.3f})")
+
+    print("\nPOST HOC 12: within-episode raw difference (unanswered minus answered), episodes with both labels")
+    signs = []
+    for e, sub in r.groupby("ep"):
+        if sub.cue.nunique() == 2:
+            signs.append(sub[sub.cue == 1].out.mean() - sub[sub.cue == 0].out.mean())
+    print(f"  {sum(v > 0 for v in signs)} of {len(signs)} positive; median {np.median(signs):+.1f} deg")
 
 
 if __name__ == "__main__":

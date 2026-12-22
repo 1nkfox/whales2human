@@ -6,8 +6,9 @@
 [output](../../experiments/unanswered-turn/output.txt) · [separate recount and post hoc checks](../../experiments/unanswered-turn/check-output.txt) ·
 [replay](../../experiments/README.md#unanswered-own-coda-and-the-listeners-turn)
 
-**Not supported, and underpowered.** On the four tag pairs with a shared clock, 74 of the wearer's own
-codas in an ongoing exchange qualified, in 9 separate episodes on 3 dates. After the 36 that no other
+**Not supported, and underpowered.** Four tag pairs with a shared clock were searched. 74 of the
+wearers' own codas in an ongoing exchange qualified, in 9 separate episodes, from three pairs and four
+wearers (119a, 119b, 078a, 090a); the 091 pair gave none. After the 36 that no other
 voice answered within 3 s, the wearer's heading changed over the next 30 s by +2.1° more than after the
 38 answered ones, once its own movement, calling, the co-tagged whale and the time of day were taken into
 account (95% interval −2.7 to +10.1°). None of the four planned criteria passed. **Stage 4 (Listener),
@@ -74,6 +75,30 @@ episode cannot carry a pattern.
 - **Replies credited to both wearers** (post hoc): if a reply credited to both wearers counted as an
   answer, no moment changes label.
 
+## After review (post hoc)
+
+An independent pre-publication review found design faults. None changes the verdict.
+
+- **The cue leaked into the rival.** The frozen rival counted codas heard, the wearer's own codas and the
+  partner's codas over the minute ending at the prediction time, so an answer was also counted in the
+  covariate. Counting over the minute *before the coda started* instead gives the same `F` +2.12°
+  (−2.82 to +9.90) and `D` +5.04 (−6.65 to +32.68).
+- **The placebo did not use the same information.** Its covariates were measured after the coda.
+  With every covariate measured before the coda starts, for both the forward outcome and the placebo,
+  `F` is −4.82° (−9.19 to +1.73) and `D` +9.60 (−8.05 to +48.58).
+- **Smaller rival** (own prior turn, depth, vertical speed, pre-coda own and heard counts, date):
+  `F` +0.41° (−6.23 to +7.06).
+- **Only criteria (a) and (b) were informative.** (d) could not pass: the scorer needs 21 moments to fit
+  a date, which was not in the plan, so 2014-04-29 (16 moments, the date with the largest raw
+  difference) could not be counted, and 091 gave nothing. That left 2 countable dates against the 3
+  required. (c) is dominated by extrapolation on 2015-03-31.
+- **Sensitivities recomputed** by the separate script, frozen and leak-free rivals: no interval lies
+  above zero. The 5-s window leans the other way (−8.03°, −12.57 to +1.93). "Answers by the co-tagged
+  whale only" leaves 4 answered moments and is degenerate: 120 of 500 resamples give no fit. In every
+  other analysis no resample failed.
+- **Within episodes** with both labels, unanswered minus answered is positive in 5 of 9 (median +0.7°).
+- The separate recount was written after the primary result was seen and committed with it.
+
 ## What this does not show
 
 - That whales ignore an unanswered call. With 9 episodes the interval is about ±6°, against a typical
@@ -89,4 +114,5 @@ Many more two-tag exchanges with the wearer under water: the depth, pitch and an
 74 of 497 codas. Freeze this rule and score it on new paired deployments.
 
 Related: [T-1317 unanswered](unanswered.md) (same cue, vocal outcome), [T-688 incoming rotation](incoming-rotation.md),
-open #1493, #79, #1272, #1474, #208.
+open #1493, #79, #1272, #1474, #208, and the turn forecasts on S19A tags in #1537 (steady coda beat)
+and #60 (pulse spacing), whose cues are rhythm properties of a heard coda, not a missing reply.
