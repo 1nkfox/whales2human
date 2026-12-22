@@ -50,3 +50,14 @@ before ranking rhythms. Keep all views of each date together.
   distances. Use the same S19A release, S06 v2 hashes and S82R join.
   Keep detailed traces outside Git. Replay with Python 3.11+ and
   experiments/turns_rhythm.py using the external data directory.
+
+## Secondary distance added after inspecting the paired results
+
+Within-triplet precision alone does not say whether another sequence
+has the specific rhythm of 2175–2177. After seeing the paired panel
+(including overlaps at 2146 and 2215) but before scoring expanded
+single-wearer controls, add direct comparison of all 12 corresponding
+intervals against the case, in ms and duration-normalized percentage
+points. Report both, with no cutoff. Keep time between series separate.
+Flag whether the next start interrupts the third series. Show nearest
+controls in each panel and check the same-day counterexamples explicitly.
