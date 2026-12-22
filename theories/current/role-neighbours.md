@@ -9,7 +9,9 @@ T-1021 · [#1021](https://github.com/DenisSergeevitch/whales2human/pull/1021)
 
 **With social units held out, exchanging cues gives a lower log-wait error than keeping them in place.** Giving each date equal weight across six local Delay pairs (one on one date, five on the other), the losses are .582750 for history, .501226 with the original cues and .478823 after exchange. The exchange improves the mean on the first date alone and ties on the other. Greedy matching leaves two pairs with losses of .581241, .500024 and .477621 respectively.
 
-The Delay and Median coverage counts, the seven counts of varying dates and the failure to reach five informative dates were known from [#961](https://github.com/DenisSergeevitch/whales2human/pull/961) before this plan. The new comparisons are the held-out losses across all local pairs, cue exchange and greedy matching. They reuse the same observations. Median had 79 same-day pairs, two with the same wearer and recording, and one local pair without shared calls. Delay had 343, 14 and six. The varying dates were two for Delay, four for Centre, one for Median and zero for the other four tests. Intermediate pair counts need not match. For example, the one-minute limit here leaves 12 separate Centre pairs compared with 13 in #961.
+Before this plan, [#961](https://github.com/DenisSergeevitch/whales2human/pull/961) exchanged cues on the nearest separate pair per date. For Delay these were the same two pairs selected here by greedy matching. With earlier dates for training, exchange already lowered loss from .791237 to .722731. A constant forecast using the training median did better than either (.237176). Those losses belong to the earlier evaluation.
+
+Only holding out whole social units and scoring all eligible local pairs are new here. The observations, the Delay and Median coverage counts, the seven counts of varying dates and the failure to reach five informative dates were already known from #961. Median had 79 same-day pairs, two with the same wearer and recording, and one local pair without shared calls. Delay had 343, 14 and six. The varying dates were two for Delay, four for Centre, one for Median and zero for the other four tests. Intermediate pair counts need not match. For example, the one-minute limit here leaves 12 separate Centre pairs compared with 13 in #961.
 
 The median rule in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004)
 beat its timing and rotated controls after excluding social units.
@@ -32,8 +34,9 @@ and [S58B](../../SOURCES.md#s58b-spectral-labels) definitions and
 unit holdout from #1004, which found no extra eligible dates in its
 catalogue audit. [#992](https://github.com/DenisSergeevitch/whales2human/pull/992)
 already used May worksheets and considered missing labels. We
-have no additional independently assigned observations. Here
-a different threat is tested on the previously examined dates.
+have no additional independently assigned observations. Does
+the earlier exchange result survive whole-unit holdout and
+inclusion of every eligible local pair?
 A date rotation can replace a cue by one from a different recording.
 Does the cue still distinguish calls separated by a few seconds?
 
