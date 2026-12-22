@@ -24371,6 +24371,14 @@ Excerpts unchanged by every shift cancel in that fraction.
 
 [T-1383](../theories/failed/shape-risk.md) · [Plan](shape-risk/plan.md) · [Methods](shape-risk/method.md) · [Checks](shape-risk/README.md). With the [S01 table](#start-with-one-file) outside Git, run `python3 -IB experiments/shape-risk/run.py "$D/S01/sperm-whale-dialogues.csv"` from the repository root. Python 3.11+, standard library. Expect 19 misses in 133 returns, .018909 saved with the previous shape and .019921 with A. Only three probabilities change.
 
+## Two forecasts share a close pair
+
+[T-1626](../theories/failed/prefix-overlap.md) · [Plan](prefix-overlap/plan.md) · [Replay](prefix-overlap/README.md) · [Recorder checks](prefix-overlap/coverage.md).
+Using the same [S01 file](#start-with-one-file), run
+`python3.12 -ISB experiments/prefix-overlap/audit.py "$D/S01/sperm-whale-dialogues.csv"`
+and repeat with `check.py` in that directory. Expect 133 → 127 forecasts,
+6 → 5 dates at .005 and a ceiling of 971/283500 on 1 April 2015.
+
 ## Retained pauses
 
 [T-866 report](../theories/failed/retained-pauses.md) · [Original plan](retained-pauses-plan.md)

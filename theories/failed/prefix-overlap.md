@@ -34,7 +34,10 @@ A coda is a short series of clicks. B has started a coda and made two
 clicks. P is the last earlier coda with B's local role label. A is the
 intervening coda with a different label that started immediately before
 B. At B's second mark on **one recorder**, predict the risk of a large
-timing error at its third. B is already calling.
+timing error at its third. B is already calling. We take the grouping
+and role labels as given. A detector working live might need later
+sound to assign them, as [#1602](https://github.com/DenisSergeevitch/whales2human/pull/1602)
+illustrates on other recordings.
 
 The [original method](../../experiments/shape-risk/method.md) finds 15
 similar openings on seven earlier dates. A miss means B's next gap is
@@ -91,7 +94,9 @@ before and 2/127 after. Its extra saving fell from .001012 to .000296.
 After screening, leaving out one date at a time gives mean joint gains
 of .014193 to .022356. Leaving out one recording section gives .012974
 to .020952. These ranges describe sensitivity to the grouping. They
-are not confidence intervals. The average remains positive.
+are not confidence intervals. The average remains positive. On the seven earlier dates, the
+[#1436 comparison](shape-risk.md) gave six losses and one tie for
+the extra update over P.
 
 ## Can a different weighting rescue the day?
 
@@ -163,9 +168,9 @@ different target or the unobserved source of an arrival.
 The [original tests](../../experiments/shape-risk/tests.py) already
 identified rows 2824 and 2889 as individually influential.
 [#1436](https://github.com/DenisSergeevitch/whales2human/pull/1436)
-showed that A worsened loss on six earlier dates and tied on one.
-Our contribution is to trace two different gains to **one shared pair
-of marks**, put an exact limit on reweighting after screening and
+separated the added update from the benefit of using P.
+Our contribution is to trace two different gains to **one pair of
+nearby marks**, put an exact limit on reweighting after screening and
 check whether another recorder covers the same event. The geometry of
 binary loss is elementary.
 
