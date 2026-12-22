@@ -31,3 +31,11 @@ two candidates). Require the same rows as prior work or stop.
 These retrospective labels incorporate acoustic evidence. No independent
 sender or recipient, behavior or claim about propagation. A candidate
 would need new independently localized calls on other recorders.
+
+## Diagnostic after a flat conditional null
+
+All 999 shuffles matched the observed gain. Check how many originally
+tied trials can exchange offsets with a different label at the same
+integer peak on that date. Count dates where all tied targets have
+one label. Report the exact range of shuffled gains. The conditional
+criterion remains binding regardless of these diagnostics.
