@@ -3730,6 +3730,48 @@ weights were true. These post hoc checks use the same commands.
 Expect 30, 1 and 17 cued hits with a contrast in sections mode and
 expected gains .001449, .000811 and .003184, all below .005.
 
+## End warning
+
+[Result](../theories/current/end-warning.md) · [Plan and challenges](end-warning-plan.md)
+· [Scorer](end_warning.py) · [Recount](end_warning_check.py)
+· [Lead comparison](end_warning_lead.py)
+
+From the repository root with Python 3.14.8 and external directory D.
+Put the [27 launch sheets](#other-recordings) and corresponding
+[27 FLACs](may-audio.sha256) in its S04 folder with the original
+names. See [Gubnitsky et al.](../SOURCES.md#s04-may-recordings) for
+both folders. The scorer checks every hash. The fixed exponents
+and hazard multiplier in the [plan](end-warning-plan.md) are inputs.
+No fit or other PR checkout is needed.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install xlrd==2.0.2 soundfile==0.14.0
+"$P" -I experiments/end_warning.py "$D" > "$D/main.log"
+grep -E '^(flow|day|sheet|omit|overall)' "$D/main.log"
+"$P" -I experiments/end_warning_check.py "$D" "$D/main.log"
+"$P" -m experiments.end_warning_lead "$D" > "$D/lead.log"
+grep -E '^(lead|delete 250)' "$D/lead.log"
+```
+
+Event gives sheet, origin and target lines, elapsed nanoseconds,
+risk count, warning count, four actual flags, two base losses and
+four gains. The order is pause, older pause, true end and guarded
+true end. Sheet and day give both bases, updated loss and those
+four gains. Omit gives the two-date gain deleting one clip.
+Overall gives average gain, date tail and rotation tail (numerator
+then denominator) and mean rotated gain. Expect .009143, 1/4 and
+22/1000. Challenge gives tag or date, n, the same four gains,
+onset, projected, future, projected-match, pace, duration-match
+gains, projected-match contrasts and range deleting one clip.
+Rotation 1466 uses a common clock shift per clip. Expect 181
+verified events. Lead gives day, advance in nanoseconds, n,
+per-row, pooled and uniform pooled gains, actual pooled warnings
+and events with a pooled contrast. Delete gives those three gains
+for the remaining clips on that date. Expect −.004254 per row
+on May 23 with 250 ms advance.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

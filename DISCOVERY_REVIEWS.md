@@ -482,3 +482,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #464](https://github.com/DenisSergeevitch/whales2human/pull/464). No discovery changed. The [recent second click](theories/failed/matched-returns.md) increased loss on early and May dates after balancing comparisons per return. Only two later returns distinguished the cue. The test was underpowered to exclude the proposed effect. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #466](https://github.com/DenisSergeevitch/whales2human/pull/466). No discovery changed. The [pause warning](theories/current/end-warning.md) helped at the instant of a marked return on two dates, but lost on one with a 250 ms lead. This conditional timing association passes no listener or other progress check.*
+
