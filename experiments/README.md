@@ -19390,3 +19390,45 @@ also prints standardized slope, dates, misses, omissions, and a
 post hoc refit excluding constant A. Expect 72/11/14 on the main
 panel, with .197007 vs .175761 for cue vs nearest.
 
+## Who adjusts
+
+[T-901](../theories/failed/who-adjusts.md) · [Plan](who-adjusts-plan.md) · [Counts before scoring](who-adjusts-checks.md) · [#901](https://github.com/DenisSergeevitch/whales2human/pull/901).
+
+Put the S04 worksheets from [Other recordings](#other-recordings) and the overlapping views sw140b 19, 21 and 26 ([sensor-shape.sha256](sensor-shape.sha256)) under `$D/S04`. No audio is needed. The analysis imports T-465's `own_cycle.py` at commit `82356744` and T-738's `own_cycle_2018.py` at commit `b9d73c0a` unchanged, and checks both by SHA-256. The recount needs neither. From the repository root, with `D` set to an absolute path, run
+
+```sh
+mkdir -p "$D/S19A" "$D/S01" "$D/t465" "$D/t738"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+(cd "$D" && shasum -a 256 -c "$OLDPWD/experiments/who-adjusts.sha256")
+git fetch https://github.com/DenisSergeevitch/whales2human pull/465/head pull/738/head
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own-cycle.sha256 > "$D/t465/own-cycle.sha256"
+git show b9d73c0ab9e337f28db918db73f612f02e9b163f:experiments/own_cycle_2018.py > "$D/t738/own_cycle_2018.py"
+cp experiments/inputs.sha256 experiments/sensor-shape.sha256 "$D/t738/"
+python3 -m venv "$D/who-env"
+P="$D/who-env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/who_adjusts.py "$D" --test
+"$P" -I experiments/who_adjusts.py "$D" --gate
+"$P" -I experiments/who_adjusts.py "$D"
+"$P" -I experiments/who_adjusts_check.py "$D" --test
+"$P" -I experiments/who_adjusts_check.py "$D" --gate
+"$P" -I experiments/who_adjusts_check.py "$D"
+"$P" -I experiments/who_adjusts_posthoc.py "$D"   # post hoc, added after review
+```
+
+If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` and `https://github.com/lemonleks/whales2human`). Tested with Python 3.13.3 and xlrd 2.0.2.
+
+- **`who_adjusts.py --test`** takes about 6 s and prints the two synthetic worlds: listener β_pre −3.764 and β_post −5.994; caller β_pre −0.033 and β_post −4.777. The recount's `--test` runs its own worlds and prints only pass or fail.
+- **`--gate`** takes about 2 s. Expect 1,002 intervals and 959 events on S19A, 244 and 234 on S04, and pooled E_rot_pre 39.703407 and E_rot_post 315.476954, with "evidence floor … met".
+- **The scored run** takes about 8 minutes, almost all of it the 499 rotations. It reproduces T-465's hazard ratio 0.775679 on S19A and T-738's 0.676369 on S04. The pooled primary gives:
+  - pre-committed: O 30, E_own 34.577449, HR 0.914355 (date jackknife 0.523235 to 1.597837), p_lower 0.0280 and p_two 0.0560;
+  - post-committed: O 137, E_own 164.975153, HR 0.750630 (0.585377 to 0.962534), p_two 0.0040;
+  - "VERDICT: not separable with these data".
+- **The band model** (exploratory, a re-run of T-465's 3 s split) gives the post-committed late term as O 89, E_own 122.385693 and HR 0.639124 (0.496870 to 0.822105).
+
+The recount takes about 5 minutes and prints the same numbers, except that it prints no caller-check counts or intervals. Its gate count of codas that began after the wearer's end differs (7,969 and 1,444) because it counts codas that begin within 60 s, wherever they end. The scorer counts those that also end within 60 s.
+
+**Post hoc, added after review.** `who_adjusts_posthoc.py` imports `who_adjusts.py` unchanged and takes about 7 minutes. It prints both "began after" counts (difference 104 on S19A, 18 on S04). It also prints the spread of the rotation coefficients (β_pre: median 0.277706, SD 0.177228; date jackknife SE 0.284789), the smallest detectable pre-committed hazard ratio (0.450 with the jackknife SE) and O and E_own by date. All outputs are recorded verbatim in [who-adjusts-output.md](who-adjusts-output.md). No manual steps.
+
