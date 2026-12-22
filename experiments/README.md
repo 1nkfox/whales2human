@@ -298,6 +298,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
+[T-1424 · Pulse deviations across tags](id-retag.md)
+
 [T-1070 · Entry near the expected start](entry-deferral.md) · [Source and window sensitivity](deferral/README.md)
 
 [T-1152 · ADEON acceleration forecast](adeon-onsets/) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [All test dates and losses of the second track](adeon-onsets/results/days.csv)
