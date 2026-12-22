@@ -89,6 +89,8 @@ def summary(label, hypothesis, scores, direction):
             print('date',d,fmt(x[d]))
         for u,g in zip(units,groups):
             print('omit unit',u,fmt(g))
+            local = [v for (day,who),v in scores.items() if who==u]
+            print('unit average by day',u,len(local),fmt(vector(local)))
 
 def falling(n,k):
     out = 1
@@ -97,7 +99,7 @@ def falling(n,k):
     return out
 
 
-def score(rows,label,known=False,multiple=False):
+def score(rows,label,known=False,multiple=False,h2=None):
     if known:
         rows = [r for r in rows if r.code]
     files = group(rows,lambda r:(r.date,r.unit,r.rec))
@@ -107,6 +109,8 @@ def score(rows,label,known=False,multiple=False):
         key = day,unit
         names = {v.name for v in g}
         assert g == sorted(g)
+        if h2 and (len(names)<2 or min(len(names),3)!=h2):
+            continue
         codes = group(g,lambda r:r.code)
         freq = {k:Counter(r.name for r in v) for k,v in codes.items()}
 
@@ -121,7 +125,7 @@ def score(rows,label,known=False,multiple=False):
             return total
 
         if len(names)>=2:
-            for a,b in pairwise(g):
+            for a,b in ([] if h2 else pairwise(g)):
                 buckets[0][key].append((int(a.name==b.name),same(a,b)))
             for a,b,c in zip(g,g[1:],g[2:]):
                 if a.name==b.name or b.name==c.name:
@@ -132,7 +136,7 @@ def score(rows,label,known=False,multiple=False):
                 null = (same(a,c)-all_three)/double
                 fixed += int(null in (0,1))
                 buckets[1][key].append((int(a.name==c.name),null))
-        elif multiple:
+        if h2 or (multiple and len(names)<2):
             continue
         for v in group(g,lambda r:(r.code,r.name)).values():
             if len(v)<4:
@@ -148,10 +152,15 @@ def score(rows,label,known=False,multiple=False):
     print(label, 'rows',len(rows),'files',len(files),'groups',groups,
           'fixed H2',fixed,'support',*[sum(map(len,b.values())) for b in buckets])
     for i,bag in enumerate(buckets,1):
+        if not bag:
+            continue
         scores = {k:vector(v) for k,v in bag.items()}
+        if h2:
+            for (day,unit),v in sorted(bag.items()):
+                print('triples',day,unit,len(v),sum(z[0] for z in v),fmt(scores[day,unit]))
         direction = -1 if i==3 else 1
         summary(label,i,scores,direction)
-        if label=='main':
+        if label=='main' or h2:
             worst = min(scores,key=lambda k:direction*(scores[k][0]-scores[k][1]))
             print('example',i,worst[0],worst[1],fmt(scores[worst]))
 
@@ -163,3 +172,8 @@ if __name__=='__main__':
     score(kept,'known',known=True)
     score(kept,'multiple',multiple=True)
     score(kept,'known_multiple',known=True,multiple=True)
+
+    # Dated review amendment, after all original panels.
+    for label,panel,known in [('main',kept,False),('copies',full,False),('known',kept,True)]:
+        for cutoff in (2,3):
+            score(panel,f'{label}-H2-{cutoff}',known=known,h2=cutoff)

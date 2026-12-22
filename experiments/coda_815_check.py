@@ -38,6 +38,8 @@ def records(path):
 
 def report(label, outcomes):
     for j,b in enumerate(outcomes,1):
+        if not b:
+            continue
         days = set(d for d,u in b)
         units = set(u for d,u in b)
         vals = [mean(mean(v[k] for (d,_),v in b.items() if d==date) for date in days)
@@ -45,7 +47,7 @@ def report(label, outcomes):
         print(label,j,len(b),len(days),len(units),'means',*(f'{float(v):.7f}' for v in vals))
 
 
-def check(data,known,multi):
+def check(data,known,multi,h2=None):
     by_file = defaultdict(list)
     for d,u,rec,i,code,name,gaps in data:
         if code or not known:
@@ -69,8 +71,12 @@ def check(data,known,multi):
             return weight
 
         mixed = len({v[2] for v in calls})>=2
+        if h2:
+            actual_names = set().union(*(x.keys() for x in bycode.values()))
+            if not mixed or ((len(actual_names)==2)!=(h2==2)):
+                continue
         if mixed:
-            for length in (2,3):
+            for length in ((3,) if h2 else (2,3)):
                 for j in range(len(calls)-length+1):
                     part = calls[j:j+length]
                     ids = [v[1] for v in part]
@@ -85,7 +91,7 @@ def check(data,known,multi):
                         total += count
                         good += count*(z[0]==z[-1])
                     results[length-2][key].append((1,actual[0]==actual[-1],Fraction(good,total)))
-        if mixed or not multi:
+        if not h2 and (mixed or not multi):
             for t in times.values():
                 m = len(t)
                 if m<4:
@@ -105,3 +111,7 @@ for tag,panel,codes,both in (('main',kept,False,False),('copies',full,False,Fals
                              ('known',kept,True,False),('multiple',kept,False,True),
                              ('known_multiple',kept,True,True)):
     report(tag,check(panel,codes,both))
+
+for label,panel,known in [('main',kept,False),('copies',full,False),('known',kept,True)]:
+    for cutoff in (2,3):
+        report(f'{label}-H2-{cutoff}',check(panel,known,False,h2=cutoff))

@@ -81,3 +81,59 @@ warns against random splits of neighbouring records. Repeated animals,
 global naming rules and undocumented catalogue operations remain.
 
 **Next test.** Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training.
+
+
+## Amendment of 22 December 2026
+
+The [review of the plan](https://github.com/DenisSergeevitch/whales2human/pull/815#pullrequestreview-6453494855) reached this analysis after the
+original scores had been calculated. The initial plan and scores
+above stand. The following rules were recorded locally before
+running these additional exploratory comparisons.
+
+For H2 use only sequences with at least three names. Show exactly
+two names separately, since two changes force a return. Keep the
+same conditional null, equal calendar weighting, five-point target,
+six-date and two-unit minimum and omission checks. Redo the split
+after restricting to plain IDs and after restoring duplicate rows.
+Count any further deterministic triples even with three names.
+
+### Additional results
+
+In the original 83 triples, 42 came from sequences with exactly
+two names on 20 dates in eight units. Both observed and expected
+return equal one for all 42. Fourteen of the original 25 dates
+had only these sequences. The original −3.08-point gain mixes
+forced and potentially informative cases.
+
+With at least three names, 31 of 41 triples return on 11 dates
+across seven units. Six remain deterministic because of the code
+pattern. The equal-date return rate is **.63485 vs .75198**.
+The gain is −11.71 points against the required +5, ranging from
+−15.84 to −6.43 points on omitting any date or any unit. Restoring
+the four excluded rows leaves both parts of H2 unchanged.
+
+| Date | Unit | Returns / triples | Conditional null |
+|---|---|---:|---:|
+| 2008-03-20 | D | 1 / 2 | .79176 |
+| 2008-04-19 | R | 0 / 1 | .64557 |
+| 2009-02-16 | U | 1 / 2 | .50000 |
+| 2010-01-26 | V | 3 / 4 | .58140 |
+| 2010-02-06 | D | 2 / 4 | .85161 |
+| 2010-02-11 | U | 2 / 2 | 1 |
+| 2010-02-12 | F | 2 / 2 | 1 |
+| 2010-03-04 | F | 14 / 15 | .86520 |
+| 2010-03-06 | T | 1 / 2 | .72443 |
+| 2010-03-10 | T | 1 / 2 | .80749 |
+| 2010-04-02 | N | 4 / 5 | .50437 |
+
+**Plain-ID H2 with three or more names is not testable.** Only
+15 triples remain. Two on 11 February 2010 are forced and the
+other 13 are on 4 March 2010. The two-date score of 1 vs .94142
+misses the six-date minimum, with zero gain when March is omitted.
+The other 17 plain-ID triples come from exactly two-name sequences
+and all return by construction.
+
+Both calculations agree on the six additional rows to seven
+decimal places. Labels and codes remain catalogue annotations.
+The amendment changes the interpretation of the plain-ID repeat,
+leaving H1, H3 and H4 untouched.
