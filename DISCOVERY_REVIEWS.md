@@ -2513,3 +2513,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#527](https://github.com/DenisSergeevitch/whales2human/pull/527). No discovery changed. [Search reversal](theories/failed/search-reversal.md) raised error on average and on April 1. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#566](https://github.com/DenisSergeevitch/whales2human/pull/566). No discovery changed. [T-566](theories/failed/gap-sweep.md) raised heading forecast error on all four dates. No listener check passed.*
+

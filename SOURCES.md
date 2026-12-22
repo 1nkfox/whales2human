@@ -1415,6 +1415,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#496](https://github.com/DenisSergeevitch/whales2human/pull/496) | [T-496](theories/failed/search-return.md) | [S496R](#s496r-search-returns) for return flags and clocks, [S06](#s06-depth-and-posture) for prior movement and 10 s turns. Reuse [S19A](#s19a-retagged-deployment) and [S196T](#s196t-tag-inventory) to separate repeat wearers. |
 | 2026-12-21 | @Waland2 · [#509](https://github.com/DenisSergeevitch/whales2human/pull/509) | [T-509](theories/current/shallow-search.md) | [S509C](#s509c-search-pace-and-surface-time) reuses S429C click times and depths on five Dominica pairs. [S06](#s06-depth-and-posture) for movement, departures and possible release. [S196T](#s196t-tag-inventory) for duration and repeat wearers. |
 | 2026-12-21 | @Oyshoboy [#527](https://github.com/DenisSergeevitch/whales2human/pull/527) | T-527 | [S101B](#s101b-buzz-tables) headers for feasibility. [S527C](#s527c-search-clicks-and-alignment) gap changes and offsets with [S06](#s06-depth-and-posture) heading, pitch and depth on ten tags for [Search reversal](theories/failed/search-reversal.md). |
+| 2026-12-21 | @Oyshoboy · [#566](https://github.com/DenisSergeevitch/whales2human/pull/566) | [T-566](theories/failed/gap-sweep.md) | Compare gaps in [S566C](#s566c-regular-clicks) to later two-way heading steps in [S06](#s06-depth-and-posture) on four dates. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7170,3 +7171,23 @@ Checked 22 December 2026 for #1337, no source records downloaded or scored.
 - **Letizia Stella Di Mauro, Dídac Diego-Tortosa, Virginia Sciacca, Giorgio Riccobene and Salvatore Viola** (2025), [Acoustic Tracking of Sperm Whales in Central Mediterranean Using NEMO-OνDE](https://doi.org/10.3390/jmse13040682), JMSE 13(4), 682. Credit INFN-LNS / CNR-ISP observatory and collection teams. Published version, Data Availability Statement and abstract checked 2026-12-22: data by request, 49 five-minute recordings in Aug/Oct 2005, 64 estimated tracks; no independently verified receiver movement or hearing supplied in the article. Need synchronized audio and independently validated movements, not figure-derived estimates of a click-trained track. Recording overlap with project data unknown. No data requested or obtained.
 
 Metadata search only; no separate data license obtained. No article text, source data or software redistributed; no scored opportunity from either source. Both are leads, not proof no public copy exists.
+
+## S566C Regular clicks
+
+Tiago A. Marques, Carolina S. Marques and Kalliopi C. Gkikopoulou,
+[A sperm whale cautionary tale about estimating acoustic cue rates for deep divers](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/29221/Marques_2023_JASA_Sperm-whale-cautionary_AAM.pdf?sequence=1#page=6)
+(2023), pp. 6–7. Credit Shane Gero and the Dominica Sperm Whale Project
+for field observations and DTAG analysts for focal detections using low
+frequency energy and arrival angle. The [supplement link](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+at f35af43 supplies clall.txt. Separate file terms unclear. Link only.
+No source rows or tracks redistributed.
+
+[T-566](theories/failed/gap-sweep.md) reuses the downloader, file joins,
+release limits and shared sequence filter from @Oyshoboy’s
+[#529](https://github.com/DenisSergeevitch/whales2human/pull/529)
+(eccd377d), excluding April 2015. Align tag, sss and z to S06 head,
+pitch, p and fs using [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+offsets. Add 1870.17, 3833.84, 2466.84 and 1449.72 seconds to second
+tags of 119ab, 061bc, 078ac and 090ab respectively.
+[File pins](experiments/gap-sweep/files.sha256).
+
