@@ -20,8 +20,9 @@ pace in a shared activity.
 
 Take the 3,840 [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues)
 rows. Reuse [T-297](pair-range.md) matching on five anchored tag pairs.
-Of 368 links in the offset windows, 51 credit both wearers, 111 neither
-and 21 have competing clicks. Keep 152 with one credit. The two views
+Of 368 candidate links, 33 fell outside the offset windows (3 on 090,
+28 on 091 and 2 on 119). Of the remaining 335, 51 credit both wearers,
+111 neither and 21 have competing clicks. Keep 152 with one credit. The two views
 of each call count once. A is its credited wearer. Use the arrival on
 B's instrument for A's onset S and final click E, avoiding a transfer
 of timestamps between devices. The outcome must credit B on B's tag
