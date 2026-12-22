@@ -427,6 +427,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-170 · Stroke restart](stroke-restart.md) | New paired recordings with raw pitch and observer checks of zero minutes. |
 | [T-175 · Paired buzz gaps](paired-lull.md) | Test gaps after confirmed starts on both wearers in new deployments. |
 | [T-181 · Buzz bins](buzz-bin.md) | Compare original audio audits at internal rate changes and test new pairs. |
+| [T-289 · Calf ascent](calf-ascent.md) | Compare first-year and older recipients of the same adult's clicks with synchronized pressure histories. |
 
 | [T02 · Shorter-wait prefix: how many fresh dates](wait-count-power.md) | Design only. The #1327 pass gate passes 12.5% at 6 dates × 3 decisions with no effect; 12 fresh dates × 20 scored decisions give 84% at the observed slope scale. Seek new localized pairs with multiple counts per date. |
 
