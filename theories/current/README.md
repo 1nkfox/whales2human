@@ -304,5 +304,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Matched wearer-join source credits](matched-join-witness.md) | No complete comparison in 491 sets. Seek independently localized paired recordings with verified actual and matched control coverage. |
 | [T-544 · The reported mew](nursery-mew.md) | Synchronized known callers and nearby companions; retain prior position, the approach and touch. |
 | [T-548 · Joining beyond the own cycle](join-cycle.md) | Matched to each voice's own silences (post hoc), other voices started within 1 s of a wearer coda onset 1.5× as often as expected (275 vs 183.5; HR 1.92, 1.03–3.60) on reused tags; without codas near the wearer's pulse interval, HR 1.38 (0.82–2.30). The frozen baseline, pooled by tag, gave HR 2.0 (1.18–3.50) and 1.49 (0.89–2.50) without them. First check from audio or tag motion whether those codas are the wearer's own. |
+| [T-1080 · Adult approach timing](adult-coda-approach.md) | Match coda-positive and coda-negative periods with both adults continuously tracked, before any approach has begun. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
