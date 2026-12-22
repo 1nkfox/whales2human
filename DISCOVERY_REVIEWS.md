@@ -2133,3 +2133,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1232](https://github.com/DenisSergeevitch/whales2human/pull/1232). No discovery changed. [Wrong labels and the silence](theories/current/wrong-labels.md) finds that the silence after another whale's coda in the 2014–2016 recordings has the pattern that wrong caller labels would make, and that about one in ten would be enough. So it does not by itself show that whales hold back. A wearer that holds back only after whales of its own size would leave the same pattern. In 2018 it stays open. Joining cannot come from this kind of wrong label, which lowers it.*
 
+*Reviewed 2026-12-22 in [#1373](https://github.com/DenisSergeevitch/whales2human/pull/1373). No discovery changed and the progress bar is unchanged. Added open baleen-whale dataset [S1373P](SOURCES.md#s1373p-ear-of-poseidon-whale-recordings) (`crimeacs/ear-of-poseidon`, revision `3381d82819ef95f255169352d6daef53b7807309`) to `SOURCES.md` with full steward credits, LFS SHA-256 checksums, MBARI MARS overlap with `S470M`, and explicit `<= 1,000 Hz` / non-Physeter scope limits.*
+
