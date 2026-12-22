@@ -391,3 +391,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#343](https://github.com/DenisSergeevitch/whales2human/pull/343). No discovery changed. In [T-343](theories/failed/identified-floor.md) both directions failed development and passed confirmation. A post-hoc audit traces the later-date gains, and T-255's, to a baseline that treated unseen listener history as 60 s of silence.*
 
+*Reviewed 2026-12-20 in [#346](https://github.com/DenisSergeevitch/whales2human/pull/346). No discovery changed. The [third-click bounds](theories/failed/forecast-limits.md) concern series already in progress. The [W03 rotation check](experiments/forecast-limits/method.md#3-what-transfers-to-other-controls) leaves the direct-path argument intact.*
+

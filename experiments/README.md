@@ -7004,3 +7004,11 @@ for mode in "" censor history; do "$P" -I experiments/identified_floor_t255_audi
 
 Both scripts check input fingerprints. Tested with Python 3.13.3, NumPy 2.3.5 and xlrd 2.0.2. Each run except `--power` takes about two seconds; `--power` takes about 80 s. The default run prints the development dates. Expect D1 equal-date gain −0.000439 on 5/7 dates, shuffle p 0.416583, coefficient 0.315401, and D2 −0.000580 on 4/7, p 0.597403, coefficient 0.090986, both `fail`. `--confirm` prints D1 +0.002698 on 6/7, p 0.000999, and D2 +0.002126 on 6/7, p 0.003996, both `pass`, followed by the two frozen lines that apply. It reports eight skipped sw140b sheets whose `Focal` column is empty. The recount prints the same counts, Brier scores and gains without shuffles. `--cases` lists 49 development cues with at least 7 recent caller codas where the wearer started within 10 s. Columns are tag, date, REC, S19A row (header is row 1), cue and seconds from cue end to the wearer's start. `--power` reproduces the table in the checks file. `--audit` is a post-scoring audit, not part of the plan; both scripts print the same five variants, matching the [report table](../theories/failed/identified-floor.md#audit-after-scoring). The T-255 loop needs S01 as in [Start with one file](#start-with-one-file) and prints development +0.00097, −0.00041 and −0.00099. No manual steps.
 
+## Could another pairing have worked?
+
+[Forecast limits](forecast-limits/README.md) reuses [the third-click triples](#third-click-forecast)
+for [T-346](../theories/failed/forecast-limits.md). Run
+`python3 -IB experiments/forecast-limits/audit.py "$D"` with S01 alone.
+Expect best gains of 0.954 and 1.949 ms against context. The optional
+transfer separates 106 other cases from the 644 birth rows.
+
