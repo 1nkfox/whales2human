@@ -950,3 +950,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#762](https://github.com/DenisSergeevitch/whales2human/pull/762). No discovery changed. [T-762](theories/current/join-witness.md) checks the witnesses to selected starts without re-estimating a launch finding or demonstrating a response. No stage check changes.*
 
+*Reviewed 2026-12-21 in [#763](https://github.com/DenisSergeevitch/whales2human/pull/763). No discovery changed. [T-763](theories/current/paired-clocks.md) finds a conditional midpoint gain against independent periods. The shared pace rival and uncertain roles leave the mechanism open.*
+
