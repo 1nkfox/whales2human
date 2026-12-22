@@ -1,0 +1,122 @@
+"""W01 against a missed-click rival. Plan: experiments/w01-missed-click-plan.md.
+
+A forecast is missed-click consistent when its trigger gap looks like two
+ordinary gaps joined by an unmarked click. Remove those forecasts and rescore
+the matched W01 comparison. Eligibility, trigger and peers come from closing.py.
+"""
+import argparse
+import random
+from collections import defaultdict
+from pathlib import Path
+from runpy import run_path
+from statistics import mean, median
+
+W01 = run_path(str(Path(__file__).resolve().with_name("closing.py")))
+
+
+def consistent(g, k):
+    """Return (flag, T/B, N/B or None). Trigger gap g[k-1], gap before g[k-2]."""
+    t, b = g[k - 1], g[k - 2]
+    if len(g) > k:
+        n = g[k]
+        return (n <= 1.25 * b and 0.8 <= t / (b + n) <= 1.2), t / b, n / b
+    return 0.8 <= t / (2 * b) <= 1.2, t / b, None
+
+
+def forecasts(source, path):
+    by_day = defaultdict(list)
+    for day, gaps, pace in W01["calls"](source, path):
+        by_day[day].append((gaps, pace))
+    out = []  # (day, hit, left, flag, tb, nb, reference or None)
+    for day, group in sorted(by_day.items()):
+        for g, pace in group:
+            k = next((i + 1 for i in range(7, len(g)) if g[i] >= .100), None)
+            if k is None:
+                continue
+            hit = len(g) - k <= 2
+            elapsed = sum(g[:k])
+            peers = []
+            for h, other in group:
+                if len(h) < k or max(h[7:k]) >= .100:
+                    continue
+                dt, dp = abs(sum(h[:k]) - elapsed), abs(other - pace)
+                if dt <= .100 and dp <= .010:
+                    peers.append((dt + 4 * dp, len(h) - k))
+            ref = None
+            if peers:
+                near = sorted(peers, key=lambda x: x[0])[:3]
+                ref = mean(left <= 2 for _, left in near)
+            flag, tb, nb = consistent(g, k)
+            out.append((day, hit, len(g) - k, flag, tb, nb, ref))
+    return out
+
+
+def summary(rows):
+    m = [r for r in rows if r[6] is not None]
+    o, e = sum(r[1] for r in m), sum(r[6] for r in m)
+    return len(m), o, e, (o - e) / len(m) if m else float("nan")
+
+
+def boot(rows, draws=2000, seed=1):
+    by = defaultdict(float)
+    for r in rows:
+        if r[6] is not None:
+            by[r[0]] += r[1] - r[6]
+    days = sorted(by)
+    rng = random.Random(seed)
+    stats = sorted(sum(by[rng.choice(days)] for _ in days) for _ in range(draws))
+    return stats[int(.025 * draws)], stats[int(.975 * draws) - 1], len(days)
+
+
+def report(source, path, decide):
+    rows = forecasts(source, path)
+    flagged = [r for r in rows if r[3]]
+    kept = [r for r in rows if not r[3]]
+    print(f"{source}: {len(rows)} forecasts, {sum(r[1] for r in rows)} within two; "
+          f"{len(flagged)} missed-click consistent")
+    for left in range(4):
+        sub = [r for r in rows if min(3, r[2]) == left]
+        print(f"  remaining {left}{'+' if left == 3 else ''}: {sum(r[3] for r in sub)}/{len(sub)} consistent")
+    print(f"  consistent among hits {sum(r[3] for r in rows if r[1])}/{sum(r[1] for r in rows)}, "
+          f"among misses {sum(r[3] for r in rows if not r[1])}/{sum(not r[1] for r in rows)}")
+    tb = [r[4] for r in rows]
+    nb = [r[5] for r in rows if r[5] is not None]
+    print(f"  T/B median {median(tb):.2f}, share in [1.6, 2.4] {sum(1.6 <= x <= 2.4 for x in tb)}/{len(tb)}")
+    if nb:
+        print(f"  N/B median {median(nb):.2f}, share N <= 1.25 B {sum(x <= 1.25 for x in nb)}/{len(nb)}")
+    full, ret = summary(rows), summary(kept)
+    print(f"  full matched {full[1]}/{full[0]} vs {full[2]:.2f}, advantage/case {full[3]:.4f}")
+    print(f"  kept matched {ret[1]}/{ret[0]} vs {ret[2]:.2f}, advantage/case {ret[3]:.4f}")
+    fl, fh, fd = boot(rows)
+    kl, kh, kd = boot(kept)
+    print(f"  date bootstrap sum(O-E): full [{fl:.2f}, {fh:.2f}] on {fd} dates; "
+          f"kept [{kl:.2f}, {kh:.2f}] on {kd} dates")
+    fd_days = defaultdict(int)
+    for r in flagged:
+        if r[6] is not None:
+            fd_days[r[0]] += 1
+    print(f"  matched consistent forecasts by date: {dict(sorted(fd_days.items()))}")
+    if decide:
+        share = ret[3] / full[3] if full[3] > 0 else float("nan")
+        if fl <= 0:
+            verdict = "NO VERDICT (full-set interval includes 0)"
+        elif share >= .5 and kl > 0:
+            verdict = "RIVAL DOES NOT ACCOUNT FOR THE ADVANTAGE"
+        elif ret[3] <= 0 or (share < .5 and kl <= 0):
+            verdict = "RIVAL ACCOUNTS FOR THE ADVANTAGE"
+        else:
+            verdict = "NO VERDICT"
+        print(f"  retained share {share:.3f}. Verdict: {verdict}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pacific", type=Path, required=True)
+    ap.add_argument("--galapagos", type=Path)
+    ap.add_argument("--dominica", type=Path)
+    a = ap.parse_args()
+    report("pacific", a.pacific, True)
+    if a.galapagos:
+        report("galapagos", a.galapagos, False)
+    if a.dominica:
+        report("dominica", a.dominica, False)
