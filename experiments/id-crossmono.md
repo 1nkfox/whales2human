@@ -107,3 +107,51 @@ python3 -IB experiments/id_crossmono.py "$src" "$study" "$data" "$peaks"
 python3 -IB experiments/id_crossmono_clutter.py "$src" "$study" "$data" "$peaks"
 python3 -IB experiments/id_crossmono_repeat.py "$src" "$study" "$data" "$peaks"
 ```
+
+## Delayed verification and error audit
+
+[Post-score plan](id-crossmono-plan.md#delayed-mark-verification-after-the-two-interval-result)
+at 20660de6c. Keep the two-interval dense search fixed. For each
+late peak compare the observed delay to the median delay of the
+other picks. Drop discrepancies over 1 ms and withhold sets below
+four picks. The original lag fit uses all marks. This is a consistency
+check, not independent prediction.
+
+| Late filter | Hits / picks | Recovered / 64 | Correct picks lost vs dense | Screen hits / picks |
+|---|---:|---:|---:|---:|
+| None |319/380|31|0|19/29|
+| Median |277/317|33|42|16/21|
+| Top eight per second |261/300|29|58|16/25|
+| Both |229/259|29|90|16/21|
+
+[Full results](id-crossmono-verify.txt). Each added filter cleared
+the shifted controls with zero issues and gave no reversed recoveries.
+Median retained 10/18 first-occurrence recoveries. Its 87.38% precision
+still missed the 90% requirement. Query recovery can rise when fewer
+correct marks survive because it depends on the fraction correct.
+
+[Error audit](id-crossmono-audit.txt) at f9566be2b. None of the 40
+unconfirmed median picks matched another SW track within 1 ms. Nine
+fell within 5 ms of the intended track. On all channels we recentered
+the #1060 coherence and direction checks at each selected channel 2
+peak, omitting the channel 1 trigger and SNR cuts. Compare to the
+mean direction of valid earlier target marks under the 6.5° rule.
+The delayed control repeats the check 50 ms later.
+
+| Picks | Count | Coherence passed | Direction fit | Compatible with target | Compatible with another early track |
+|---|---:|---:|---:|---:|---:|
+| Confirmed |277|274|274|274|0|
+| Confirmed +50 ms |277|44|44|0|17|
+| Unconfirmed |40|28|25|14|0|
+| Unconfirmed +50 ms |40|6|5|0|1|
+
+Directional compatibility is suggestive for 14 picks. The same array
+and model helped build the reference. Echoes and nearby sources remain
+possible. **All 40 remain errors.** An independent implementation
+also reproduced the dense and sparse two-interval results before
+these diagnostic checks.
+
+```sh
+python3 -IB experiments/id_crossmono_repeat.py "$src" "$study" "$data" "$peaks" --verify
+python3 -IB experiments/id_crossmono_audit.py "$src" "$study" "$data" "$peaks" ../inputs/dual-audio
+```
