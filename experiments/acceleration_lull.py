@@ -164,23 +164,145 @@ def certificate(a, masked):
     return 'unknown'
 
 
+
+def vector_dip(components):
+    """Sum signed product differences, then take the absolute value."""
+    power = [0.] * 40
+    for v in components:
+        y = [right-left for right,left in zip(v[4:],v)]
+        for i in range(40):
+            power[i] += y[i+3]**2 - y[i]*y[i+6]
+    bins = [median(abs(v) for v in power[i:i+10]) for i in range(0,40,10)]
+    return min(bins[::3]) > 1e-14 and max(bins[1:3]) < min(bins[::3])/2
+
+
+def certain(a, marked, radius):
+    """Outer intervals for all possible marked-sample perturbations."""
+    y = []
+    for i in range(46):
+        err = radius*((i in marked)+((i+4) in marked))
+        d = a[i+4]-a[i]
+        y.append((d-err,d+err))
+    low, high = [], []
+    for j in range(40):
+        left, right = y[j+3]
+        products = [u*v for u in y[j] for v in y[j+6]]
+        sq = 0 if left <= 0 <= right else min(left**2, right**2)
+        lo = sq-max(products)
+        hi = max(left**2,right**2)-min(products)
+        low.append(max(0, lo, -hi))
+        high.append(max(hi,-lo))
+    side = min(median(low[:10]),median(low[-10:]))
+    middle = max(median(high[10:20]),median(high[20:30]))
+    return side > 1e-14 and middle < side/2
+
+
+def challenges(a, masked):
+    marked = set(range(50)) & masked
+    ref = median(a)
+    assert ref > 0
+    def dev(j):
+        return abs(a[j]-(a[j-1]+a[j+1])/2)/ref
+    near = [dev(j) for j in range(1,49) if j in marked]
+    far = [dev(j) for j in range(1,49) if marked.isdisjoint([j-1,j,j+1])]
+    if not detector(a)[1]:
+        return near, far, None
+    assert certain(a,marked,0)
+    # Interpolate marked runs, extending the available neighbor at either edge.
+    good = sorted(set(range(50))-marked)
+    assert good
+    alt = a.copy()
+    for j in marked:
+        split = bisect_left(good,j)
+        if split == 0:
+            alt[j] = a[good[0]]
+        elif split == len(good):
+            alt[j] = a[good[-1]]
+        else:
+            l,r = good[split-1:split+1]
+            alt[j] = (a[l]*(r-j)+a[r]*(j-l))/(r-l)
+    interp = not detector(alt)[1]
+    lo, hi = 0., .02
+    for _ in range(30):
+        mid = (lo+hi)/2
+        if certain(a,marked,ref*mid):
+            lo = mid
+        else:
+            hi = mid
+    if certain(a,marked,.02*ref):
+        lo = .02
+    witness = None
+    choices = [(j,) for j in sorted(marked)]+[tuple(sorted(marked))]
+    for radius in (.001,.005,.01,.02):
+        for js in choices:
+            for sign in (-1,1):
+                def holds(v):
+                    edited = [u + sign*ref*v if j in js else u for j,u in enumerate(a)]
+                    assert min(edited) > 0
+                    return detector(edited)[1]
+                if not holds(radius):
+                    bottom, top = 0.,radius
+                    for _ in range(30):
+                        mid = (bottom+top)/2
+                        if holds(mid):
+                            bottom = mid
+                        else:
+                            top = mid
+                    assert not holds(top) and lo <= top
+                    witness = js,sign,top
+                    break
+            if witness:
+                break
+        if witness:
+            break
+    interp_scale = max(abs(x-y) for x,y in zip(a,alt))/ref
+    return near, far, (len(marked),lo,witness,interp,max(near,default=None),interp_scale)
+
+
+def transients(cases):
+    near, far = [], []
+    differences = defaultdict(list)
+    for c in cases:
+        here,away,test = c.audit[4]
+        if test is not None:
+            print('perturbation',c.line,'marked, lower, witness, interpolation flips, local max, interpolation size',test)
+        near.extend(here)
+        far.extend(away)
+        if here and away:
+            differences[c.tag].append(median(here)-median(away))
+    print('vector events pre and post, also scalar dip',
+          [(sum(c.audit[3][j] for c in cases),
+            sum(c.audit[3][j] and (c.past,c.hit)[j] for c in cases)) for j in (0,1)])
+    for name,l in [('marked',near),('unmarked',far)]:
+        print(name,len(l),median(l),sorted(l)[ceil(.95*len(l))-1])
+    print('within-window deviations',sum(map(len,differences.values())),
+          {k:round(fmean(v),7) for k,v in differences.items()},
+          fmean(map(fmean,differences.values())))
+
+
 def vector_controls():
     for vertical in [.02] + [j*.00005 for j in range(21)]:
-        hit = 0
+        hit = vector = 0
         first = None
         for i in range(10,51):
             for phase in range(100):
                 angles = [tau*(i*k/1000+phase/100) for k in range(50)]
                 a = [hypot(.02*sin(x),1+vertical*cos(x)) for x in angles]
+                if vertical == .0002:
+                    vector += vector_dip([[.02*sin(x) for x in angles],
+                                          [1+vertical*cos(x) for x in angles]])
                 bins, event = detector(a)
                 if event:
                     hit += 1
                     if not first:
                         first = i, phase, bins
         print('vector', round(vertical,6), hit, first)
+        if vertical == .0002:
+            print('vector dot product hits',vector)
 
 
 def checks(cases):
+    transients(cases)
     n = Counter(c.tag for c in cases)
     def wt(c):
         return 1/(len(n)*n[c.tag])
@@ -202,6 +324,7 @@ def checks(cases):
             pairs = Counter((c.audit[radius][when], int((c.past,c.hit)[when])) for c in cases)
             print('mask radius',radius,'post' if when else 'pre',dict(pairs))
     print('post examples: line, broad status, closest other onset or click in 5.8 s')
+    print('confirmed by vector', [c.line for c in cases if c.hit and c.audit[3][1]])
     print([(c.line,c.audit[1][1],c.audit[2]) for c in cases if c.hit])
 
 
@@ -271,7 +394,12 @@ def run(tag, rows, links, trace, shift):
             return (certificate(earlier,{-6-j for j in bad}), certificate(later,{j-5 for j in bad}))
         near = [(abs(t-b.time), i, t-b.time) for t,i,_ in marks if i != b.line]
         closest = min(near, default=None)
-        return (status(0), status(1), (closest[1],float(closest[2])) if closest else None)
+        def vtest(direction):
+            return vector_dip([[vectors[k+j+u*n] for j in direction] for u in range(3)])
+        vr = vtest(range(-6,-56,-1)), vtest(range(5,55))
+        bad = {int(10*t+D('.5'))-k-5 for t,_,_ in marks}
+        return (status(0), status(1), (closest[1],float(closest[2])) if closest else None,
+                vr, challenges(later, bad))
 
     census = Counter()
     cases = []
@@ -365,7 +493,7 @@ def report(rows, group, title, detail=False):
         print('worst omission', min((fmean(v for k,v in criterion.items() if k not in g),
                                       ','.join(sorted(g))) for g in groups))
     for event in [(True,False),(False,True)]:
-        print('example', next((c for c in support if (c.past,c.hit)==event),None))
+        print('example',event,next((c.line for c in support if (c.past,c.hit)==event),None))
 
 
 def main(root):
