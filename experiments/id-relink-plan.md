@@ -34,3 +34,23 @@ for successful links against hidden alignment, number of unique
 file-local reference pairs and first observation per pair sensitivity.
 Do not treat query counts as independent animals. If support fails,
 report without changing the eligibility rule.
+
+## Selection and negative controls after scoring
+
+No natural disappearances with competitors were found. Test a
+different null by associating every qualifying query against the
+eight other late windows from the same 705 file (without screening
+for any early link on the shifted side). Count nonempty candidate
+lists separately. These windows may contain the same animal but
+cannot supply the original clicks at these lags. Report any issue
+regardless of label. Compare also to all eligible late queries
+including those lacking an early reference, retaining >=2 candidates.
+Report how many such predictions cannot be checked and count if
+two late references point to one candidate. Do not equate missing
+early references with negative examples.
+
+Test sensitivity to losing a click, dropping each query and each
+true-candidate mark in turn on the 64 primary intact trials.
+Retain trial denominator, abstaining below the same minimum support.
+Report hits and errors averaged within query, plus trials always
+correct and trials with any wrong issue. No new parameter search.
