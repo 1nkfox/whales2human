@@ -24,8 +24,8 @@ a, b, c = (pd.read_csv(p, low_memory=False) for p in sys.argv[1:4])
 a = a[a.date.str.len() == 10]
 year = c.Date.str[-4:].astype(int)
 c = c[year >= 2011]
-tables = (("Pacific", a, a["loc"] + a.date, pd.to_numeric(a.coda_number, errors="coerce"), a.nclicks),
-          ("Mediterranean", b, b["loc"] + b.date, b.codanum, b.nclicks), ("Dominica", c, c.Date, c.codaNUM2018, c.nClicks))
+tables = (("Pacific", a, a["loc"] + a.date, score.serial(a.coda_number), a.nclicks),
+          ("Mediterranean", b, b["loc"] + b.date, b.codanum, b.nclicks), ("Dominica", c, c.Date.str.replace("-", "/"), c.codaNUM2018, c.nClicks))
 clean = []
 for sea, d, day, number, n in tables:
     t = order.days(pd.DataFrame(dict(set=sea, day=day, order=number, n=n)).dropna())

@@ -17,6 +17,11 @@ SHA = ["96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
 SEAS = ["Pacific", "Mediterranean", "Dominica"]
 
 
+def serial(v):
+    """Order inside a day: 0012 and TON0012 are both 12. No Pacific day mixes prefixes."""
+    return v.astype(str).str.extract(r"(\d+)$")[0].astype(float)
+
+
 def read(paths):
     """Per day: sea, place, rank and residual of every usable call, with group codes."""
     for path, digest in zip(paths, SHA):
@@ -25,7 +30,7 @@ def read(paths):
     a, b, c = (pd.read_csv(p, low_memory=False) for p in paths)
     a = a[a.date.str.len() == 10]
     b = b[b.codacontam == "clean"]
-    parts = [pd.DataFrame(dict(sea="Pacific", place=a["loc"], day=a.date, clan=a.clan_name, kind=a.coda_type, n=a.nclicks, length=a.duration, number=pd.to_numeric(a.coda_number, errors="coerce"))),
+    parts = [pd.DataFrame(dict(sea="Pacific", place=a["loc"], day=a.date, clan=a.clan_name, kind=a.coda_type, n=a.nclicks, length=a.duration, number=serial(a.coda_number))),
              pd.DataFrame(dict(sea="Mediterranean", place=b["loc"], day=b.date, clan=b.dialectname, kind=b.codatype, n=b.nclicks, length=b.duration, number=b.codanum)),
              pd.DataFrame(dict(sea="Dominica", place="DOM", day=c.Date.str.replace("-", "/"), clan=c.Clan, kind=c.CodaType, n=c.nClicks, length=c.Duration, number=c.codaNUM2018))]
     d = pd.concat(parts, ignore_index=True).dropna(subset=["number"])

@@ -31,11 +31,11 @@ def main():
     year = c.Date.str[-4:].astype(int)
     span = lambda y: np.where(y <= 2010, "2005 to 2010", np.where(y <= 2012, "2011 to 2012", "2014 to 2016"))
     vyear = np.where(v.Year <= 1995, "1981 to 1995", np.where(v.Year <= 2010, "2005 to 2010", np.where(v.Year <= 2012, "2011 to 2012", np.where(v.Year <= 2016, "2014 to 2016", "2018 to 2020"))))
-    parts = [pd.DataFrame(dict(set="S02 Pacific", day=a["loc"] + a.date, order=pd.to_numeric(a.coda_number, errors="coerce"), n=a.nclicks)).dropna(),
+    parts = [pd.DataFrame(dict(set="S02 Pacific", day=a["loc"] + a.date, order=a.coda_number.astype(str).str.extract(r"(\d+)$")[0].astype(float), n=a.nclicks)).dropna(),
              pd.DataFrame(dict(set="S782M Mediterranean", day=b["loc"] + b.date, order=b.codanum, n=b.nclicks)),
-             pd.DataFrame(dict(set="S01 catalogue " + pd.Series(span(year), index=c.index), day=c.Date, order=c.codaNUM2018, n=c.nClicks)),
+             pd.DataFrame(dict(set="S01 catalogue " + pd.Series(span(year), index=c.index), day=c.Date.str.replace("-", "/"), order=c.codaNUM2018, n=c.nClicks)),
              pd.DataFrame(dict(set="S28V " + pd.Series(vyear, index=v.index), day=v.LocName.astype(str) + v.Year.astype(str) + "-" + v.Month.astype(str) + "-" + v.Day.astype(str), order=np.arange(len(v)), n=v.NumClicks)),
-             pd.DataFrame(dict(set="S19A by tag time (known order)", day=r.Tag, order=r.TsTo, n=r.nClicks))]
+             pd.DataFrame(dict(set="S19A, 21 tags by tag time", day=r.Tag, order=r.TsTo, n=r.nClicks))]
     t = pd.concat([days(p) for p in parts], ignore_index=True)
     for name, g in t.groupby("set", sort=False):
         ratio = (g.down / g.shuffled)

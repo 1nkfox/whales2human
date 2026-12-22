@@ -5,6 +5,7 @@ date, clan, type and click count, weighted by the smaller number of calls.
 """
 import csv
 import random
+import re
 import statistics as st
 import sys
 from collections import defaultdict
@@ -18,8 +19,8 @@ for path, (sea, place, day, clan, kind, count, length, number) in zip(sys.argv[1
     days = defaultdict(list)
     for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
         n = int(float(r[count]))
-        if len(r[day]) > 4 and r[number].replace(".", "").isdigit() and r.get("codacontam", "clean") == "clean" and 2 <= n and r[length] and float(r[length]) > 0:
-            days[place and r[place], r[day].replace("-", "/")].append((float(r[number]), (r[clan], r[kind], n), log(float(r[length]))))
+        if len(r[day]) > 4 and (order := re.search(r"(\d+)(\.0)?$", r[number])) and r.get("codacontam", "clean") == "clean" and 2 <= n and r[length] and float(r[length]) > 0:
+            days[place and r[place], r[day].replace("-", "/")].append((int(order[1]), (r[clan], r[kind], n), log(float(r[length]))))
     v = []
     for calls in days.values():
         calls.sort()
