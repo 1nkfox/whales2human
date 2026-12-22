@@ -148,6 +148,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#293](https://github.com/DenisSergeevitch/whales2human/pull/293). No discovery changed. The [paired spectra](theories/current/paired-turns.md) show that spectral categories can differ across likely receptions. This does not revise the published timing or dive results.*
 
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+*Reviewed 2026-12-20 in [#302](https://github.com/DenisSergeevitch/whales2human/pull/302). No discovery changed. The [slower restatement test](theories/failed/slower-restatement.md) found one hit per group and no advantage after removing 2 March.*
+
 
 *Reviewed 2026-12-20 in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). No discovery changed. [Giving the nearer companion a 10 m advantage](theories/failed/trio-choice.md) after a feeding mark raised error in both trios despite beating the average shifted forecast.*
 
@@ -162,6 +164,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#210](https://github.com/DenisSergeevitch/whales2human/pull/210). No discovery changed. A [surface check](theories/current/recipient-sex.md) reproduced every forecast that used the companion's sex.*
 
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
+
+*Reviewed 2026-12-20 in [#308](https://github.com/DenisSergeevitch/whales2human/pull/308). No discovery changed. The [rhythm choice](theories/failed/pace-choice.md) had higher mean absolute error than repeating the opening. W03 concerns starts before a second click.*
 
 *Reviewed 2026-12-20 in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. The [voice marker audit](theories/current/voice-marker.md) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag): rows 2100 and 2152 show a possible caller mismatch, and excluding them is a sensitivity analysis only.*
 
@@ -353,5 +357,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#283](https://github.com/DenisSergeevitch/whales2human/pull/283). No discovery changed. The [overlap search](theories/failed/overlap-pulse.md) missed seven of 15 marked continuations on May 20. An empty single-channel search cannot establish a true ending.*
 
 *Reviewed 2026-12-20 in [#287](https://github.com/DenisSergeevitch/whales2human/pull/287). No discovery changed. [Click speed and tilt](theories/current/young-tilt.md) increased error on both young recipients. Only two juvenile calls cleared the source checks.*
+
+*Reviewed 2026-12-20 in [#303](https://github.com/DenisSergeevitch/whales2human/pull/303). No discovery changed. The [second receiver](theories/failed/phase-witness.md) preserved the specified A prefix and half-gap position in only 16 of 37 paired B decisions.*
 
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 confirmation and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) confirms the sw133a +7,446.3355 s S01 clock shift (45/52 codas past final dive) and two 12.5 Hz S06 tags already recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79), [#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and the [May 12 clock check](theories/failed/recipient-pace.md#may-12-clock-check) ([#6](https://github.com/DenisSergeevitch/whales2human/pull/6)), documents a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), close-formation NTP geometry limits (0/26 eligible for the causal test; 13/26 meter-scale d < |dDepth| offsets), and single-partner sensitivity controls on Dominica choruses (66 pure single-partner runs and 84 per-partner runs).*

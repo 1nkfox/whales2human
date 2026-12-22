@@ -731,6 +731,31 @@ samples by 20 ms of continuous quiet instead of peak separation merged
 two earlier peaks, leaving +50.12 ms for May. No additional encounters.
 These commands run the published methods only.
 
+## Slower restatements
+
+[T02 / #302](../theories/failed/slower-restatement.md) scores completed
+intervening codas. Use the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
+from the first example and the [S19A retagging](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+ standard library only. Keep both inputs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -I experiments/slower_restatement.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retag.csv" --cases --audit
+```
+
+The script verifies both SHA-256 values. Expect 1/29 vs 1/118 in S01,
++1.923 points by date, sign tail 8/16. S19A sw103a gives 0 brief
+and 4 longer cases. Remove both flags for summaries only. `--cases`
+lists CSV lines A, B and C (header = 1), exposure, slow and fast hits,
+prior line P and prior slowing, inclusion in the disjoint and wearer
+checks, and the paired A line. A dash means unavailable. The adjusted
+line sums signed differences. `--audit` separately prints the overlapping
+S19A lines for the two hits and one counterexample including available
+prior codas. Expect eleven unique matches with agreeing focal flags.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -4967,6 +4992,20 @@ observed / mean shifted counts. Expect 107 / 74.705 overall, 44 / 32.430
 adjacent by onset and 59 / 42.035 by end. The last lines show ranges
 when omitting one date or recording.
 
+## T-308 Rhythm choice
+
+Use the [S01 download above](#start-with-one-file) and Python 3.12.
+
+~~~sh
+python3 -I experiments/pace_choice.py "$D/S01/sperm-whale-dialogues.csv"
+~~~
+
+The hash check and eligibility come from third_click.py. Expect 509 rows
+with prior, cue and target CSV lines, gaps and errors in microseconds,
+then date means in milliseconds. Choice error 25.9355 vs opening 23.9113.
+No manual decisions. See the [plan](pace-choice-plan.md) and
+[negative result](../theories/failed/pace-choice.md).
+
 ## Vertical pace
 
 [T-227 report](../theories/failed/vertical-pace.md) · [plan](vertical-pace-plan.md) ·
@@ -6388,6 +6427,20 @@ P="$D/overlap-pulse-env/bin/python"
 ```
 
 Expect all four lists to agree on 33 decisions. In pulse-summary.txt the .70 sw140 line has 15 positives with 7 B only, 1 A only, 1 both and 6 neither. The sw143 line has 1 neither. The headerless TSV columns are clip, B row, k, A row, j, delay to the next B mark, B and A centers, shifted B and A centers and clean flag. Rows include the header, clicks count from one. Center lists are comma-separated samples relative to k (shifted lists relative to k plus two seconds), at 60 samples per ms. NA is no next mark or no candidate in a complete search. X means unavailable search. As an optional cross-check pass the [#242 cases file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_overlap_pulse.py.
+
+## The same cue on two tags
+
+[Plan](phase-witness-plan.md) · [T02 results](../theories/failed/phase-witness.md) · [#303](https://github.com/DenisSergeevitch/whales2human/pull/303)
+
+Use only the [S01 dialogue CSV](#start-with-one-file) under the external directory D. Both scripts check its hash. Use Python 3.11 or later from the repository root. No third-party packages or manual matches are required.
+
+```sh
+python3 -I experiments/phase_witness.py "$D" > "$D/witness.tsv" 2> "$D/witness.txt"
+python3 -I experiments/witness_recount.py "$D" > "$D/other.tsv" 2> "$D/other.txt"
+python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
+```
+
+Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
 
 ## S01/S06 audit and NTP rangefinder
 
