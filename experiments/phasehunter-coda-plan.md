@@ -20,6 +20,5 @@
   - Strict win requires worst-of-3-seeds to beat best competitor by more than the 3-seed spread.
   - Four gates: (1) beat competitors on encounter-disjoint `S04` (`sw143a`) Click F1 and Coda-Start F1, (2) `≥95%` rejection on unseen `REAL_NOISE_AND_PING`, (3) positional bias spread `< 5 ms` across early/mid/late thirds of the `3.0 s` window, (4) `S09` zero-analyst tetrahedral median `|dt| ≤ 0.50 ms`.
 
-## 2. Empirical OBS vs broadband hydrophone physics check
-- Test co-located OOI `64 kHz` broadband hydrophones (`HYDBBA102/302`) against `200 Hz` OBS (`OO.HYSB1`, `OO.AXBA1`) on simultaneous `2026-10-01` windows (`10–90 Hz` positive control vs `2–24 kHz` click coupling).
-- Any claim that `200 Hz` OBS directly resolves sperm whale clicks is falsified if `2–24 kHz` click-triggered OBS stacks remain null while `10–90 Hz` fin-whale cross-correlation passes (`z > 10`).
+## 2. Empirical OBS vs broadband hydrophone physics check *(not reported in this PR)*
+- Originally planned to test co-located OOI `64 kHz` broadband hydrophones (`HYDBBA102/302`) against `200 Hz` OBS (`OO.HYSB1`, `OO.AXBA1`) on simultaneous `2026-10-01` windows; omitted from this PR because the raw OBS/hydrophone coupling scripts and outputs are not committed here.
