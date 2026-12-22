@@ -74,7 +74,7 @@ Held-out cases where adding the cue changed the loss most, at most one per date.
 
 ## Transfer to three new dates
 
-**The reversed direction did not replicate.** The gain is +0.00002, which is 0.01% of baseline error.
+**Descriptive only. The p-values, the verdicts and the power of this transfer are withdrawn.** The gain of the reversed direction is +0.00002, which is 0.01% of baseline error, so there is nothing left to test. Neighbouring windows can contain the same later start, as [#1300](https://github.com/DenisSergeevitch/whales2human/pull/1300) shows for T-255 on these recordings. Both nulls and the planned power draw every case independently, which breaks that link. A valid null would have to generate whole sequences of starts and rebuild the windows. The printed lines are kept below as a record of what was run.
 
 ### Corrected replay, 2026-12-22
 
