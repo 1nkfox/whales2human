@@ -54,6 +54,10 @@ We first run everything with whales of different dates only. That shows how larg
 - Tags know no positions. We cannot say how far apart the two whales were.
 - A common heading is a shared situation. It says nothing about listening.
 
+## Correction, 2026-12-22, after review by @DenisSergeevitch
+
+"Mostly one social unit" above is wrong. By the Unit column of S19A the seven scored whales are from four units: S (Sally, TBB, Sam), F (Tweak, Pinchy), U (Fork) and N (Nalgene). Four of the six pairs join different units.
+
 ## Outcome, 2026-12-22
 
 **Inconclusive.** Scored once with the files as released: +0.185 on four dates, +0.278 needed. After the score we found a sign error in one tag of the main sample and two of the others ([compass repair](https://github.com/DenisSergeevitch/whales2human/pull/1613)). It can be repaired in two ways, one stays below the limit (+0.250 of +0.293) and one passes (+0.485 of +0.309). We cannot tell which is right, so the verdict stays. See the [result](../../theories/current/tagged-course.md).
