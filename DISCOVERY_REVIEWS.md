@@ -2191,6 +2191,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115). No discovery changed. [T-1115](theories/failed/company-signals.md) found no passing prediction across ten company tests. Daily field records do not establish who heard a call or forecast an individual response.*
 
+*Reviewed 2026-12-22 in [#1730](https://github.com/DenisSergeevitch/whales2human/pull/1730). No discovery changed. [A neighbouring clan before and after](theories/current/foreign-accent.md) asks whether a Pacific clan's codas lean more towards a neighbouring clan in the days after it was near than before. They had moved 3.8% of the way (−5% to +27%, p .237), so the planned reading is undetermined. A stronger figure found after the score rests on one season and is reported as a lead. Exploratory, on reused dates. No progress check moves.*
+
 *Reviewed 2026-12-21 by @ZabelinK in [#1053](https://github.com/DenisSergeevitch/whales2human/pull/1053). No discovery changed. The [source comparison](experiments/ornament-agreement.md) finds disagreements in the ornament indicators on candidate views, including one at a deployment boundary.*
 
 *Reviewed 2026-12-22 in [#1136](https://github.com/DenisSergeevitch/whales2human/pull/1136). No discovery changed. [T-1136](theories/current/calf-path.md) could not verify direct arrivals on one reused pair. No braking in five comparable windows or their controls.*
