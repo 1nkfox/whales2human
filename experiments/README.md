@@ -20285,3 +20285,30 @@ checker prints expansion flag, key, nonreuse flag, cases, number of
 date losses and maximum discrepancy. Expect 32 rows and 1,440 losses
 agreeing within 1e−9.
 
+## Gap position and acceleration
+
+[T-936 plan](motion-transfer-test-plan.md) · [Results](../theories/current/motion-transfer-test.md)
+
+Under an external D put the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
+at S19A/retag.csv and all 22 [S06 v2](../SOURCES.md#s06-depth-and-posture)
+files in S06 using [the original names](translator/sensors.sha256).
+Use [S01 dialogues](../SOURCES.md#s01-dominica-dialogues) as the second
+argument for a clock check. Both scripts check SHA-256 hashes.
+Tested with Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/motion_transfer_test.py "$D" "$D/S01/sperm-whale-dialogues.csv"
+python3 -IB experiments/motion_transfer_test_check.py "$D" "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 137, 46 and 12 windows with the default spacing, falling to
+106, 40 and 8 after retaining the first per wearer opening. Mean rows
+give windows, dates, distinct wearer openings, then MAE for the two
+T-921 models, unordered history, gaps one through three and ensemble,
+then standardized slope for the first gap. Date rows use the same loss
+and slope order. Gain lines give mean, central limits, omission extremes
+and date wins. Worst lines give extra loss versus unordered history,
+date, tag, P and A table lines, observation, gap-one and history
+forecasts. Check 38 date rows by QR on shared windows. Lines marked
+posthoc refit without the scored wearer ID in training.
+

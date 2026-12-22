@@ -1131,3 +1131,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#935](https://github.com/DenisSergeevitch/whales2human/pull/935). No discovery changed. [Role history and horizon](theories/current/role-horizon.md) finds that zero change beats all three spectral rules. The broader pulse forecast fails on reused recordings. Five original tests lack support.*
 
+*Reviewed 2026-12-21 in [#936](https://github.com/DenisSergeevitch/whales2human/pull/936). No discovery changed. [Gap position and acceleration](theories/current/motion-transfer-test.md) split on two omitted dates. Twelve windows cannot establish transfer to new encounters.*
+
