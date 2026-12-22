@@ -14,14 +14,18 @@
 | --- | --- | ---: | ---: | ---: | ---: |
 | Development, 7 dates | Agree | 439 | 214 | 186.43 | 1.15 |
 | | **Disagree** | 2,462 | 271 | 189.41 | **1.43** |
+| | · early | 1,864 | 148 | 88.02 | 1.68 |
+| | · late | 598 | 123 | 101.39 | 1.21 |
 | | Near | 362 | 118 | 107.49 | 1.10 |
 | | No earlier interval | 87 | 27 | 19.34 | 1.40 |
 | Later, 3 dates | Agree | 76 | 29 | 28.05 | 1.03 |
 | | **Disagree** | 236 | 50 | 46.31 | **1.08** |
+| | · early | 131 | 32 | 24.23 | 1.32 |
+| | · late | 105 | 18 | 22.08 | 0.82 |
 | | Near | 52 | 14 | 12.78 | 1.10 |
 | | No earlier interval | 32 | 4 | 5.89 | 0.68 |
 
-The classes add back to #359's 3,350 and 396 matched cases and to its 630 and 97 observed starts.
+The classes add back to #359's 3,350 and 396 matched cases and to its 630 and 97 observed starts. Early (P ≤ E + 2.0) and late (P > E + 4.0) are the planned breakdown of Disagree. On the later dates they go in opposite directions, early 1.32 and late 0.82. The decision rule used Disagree as a whole, so early passing 1.25 in both pools does not change the verdict.
 
 By date, Disagree exceeded its expectation on 5 of the 6 development dates with at least 10 cases. 2 March 2015 holds 2,102 of the 2,462 (192 vs 139.51). Without it the other six give 79 vs 49.90 (1.58). On the later dates, 12 April 2016 gave 9 vs 5.61, 20 May 2018 35 vs 31.12 and 23 May 2018 6 vs 9.58.
 
@@ -29,7 +33,7 @@ By date, Disagree exceeded its expectation on 5 of the 6 development dates with 
 
 **Added after scoring.** Of 1,864 development cases where B's clock pointed early, 1,509 were already overdue at A's end (P ≤ E), 1,395 of them on 2 March 2015. They gave 87 vs 41.79 (2.08), more than half the Disagree excess. B has already outlasted its previous interval there, so the one-interval clock is weakest, and the comparison rests on fewer other intervals of B that lasted that long. The same cases are also where A's delay has no competing prediction, so they could equally favour A. Dropping them leaves Disagree at 184 vs 147.61 (1.246, just under 1.25) on development dates and 36 vs 33.91 (1.06) later, still inconclusive.
 
-Split the other way, early but not overdue cases gave 61 vs 46.23 (1.32) on development dates and 18 vs 11.83 (1.52) on 73 later cases. Late cases, where B's clock put the next start after the window, went the other way later: 123 vs 101.39 (1.21) on development dates and 18 vs 22.08 (0.82) later. These subsets were chosen after scoring and decide nothing.
+Split the other way, early but not overdue cases gave 61 vs 46.23 (1.32) on development dates and 18 vs 11.83 (1.52) on 73 later cases. The overdue, early-but-not-overdue and without-overdue subsets were chosen after scoring and decide nothing.
 
 ## Evidence limits and next test
 
