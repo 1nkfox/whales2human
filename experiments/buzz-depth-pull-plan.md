@@ -120,3 +120,48 @@ over every rotation in the original bands and the range of gains over
 context after deleting each forecast hour in turn within each test date.
 Retain the original forecasts, including all losses. This diagnostic uses
 later values and cannot qualify a new prediction.
+
+## Does the minute matter within a deep stretch?
+
+22 December 2026 · @SeiOkami with Codex · exploratory follow-up on #1088
+
+I have seen the scores above and [@abarsegov's check](https://github.com/DenisSergeevitch/whales2human/pull/1088#issuecomment-7937275777).
+The reviewer reports no changes in predicted direction and a fragile
+advantage over the previous opening on 186b. The original depth-band
+rotations can move rates between dives. Could unusually fast or slow
+openings characterize a whole stretch of foraging, with little value
+in assigning each opening to its own minute? [T-547](../theories/current/buzz-within.md)
+compared buzz starts within stretches. Here the cue is the opening rate
+discrepancy and the target is still B's signed vertical travel.
+
+Keep all 169 nominal forecasts and both shifted rosters, unchanged.
+Use every S148M minute on B to mark consecutive runs of finite
+`depth_first` ≥100 m, cut at a missing or shallower minute or a clock
+gap. Runs can include unscored minutes and cross midnight. They are
+partial depth records, not independent dives. Within each B, run and
+original 250 m A depth band, cyclically shift the clipped discrepancies
+in time order. Keep B's context and the direction to A's layer fixed.
+Include offset zero. Singletons and constant groups stay in the score.
+As a stricter control, also split by whether B moved toward that layer
+in the previous minute. These controls can use later rates.
+
+Report the exact mean rotated MSE minus actual rate MSE per wearer
+and with the original weights, the number of minutes with another
+distinct discrepancy available, and savings against context. For 186b,
+the only original gain, count all combinations of independent offsets
+with loss at or below actual (ties within 1e−8 m²). Drop each occupied
+run in turn and print its row locators and both remaining margins.
+Recount changes to the binary forecast of movement toward the layer
+(signed change times gap sign > 0) versus context.
+
+Call the timing advantage robust **on 186b only** if the nominal tail
+fraction is below 5%, both margins stay positive after every single
+run deletion, and the timing margin stays positive with the stricter
+control and at both clock shifts. A nonpositive margin contradicts
+that advantage. No movable cases or too few offsets to separate the
+lower tail leave timing unresolved. No new fit, threshold search,
+reserved date or change to the retired primary rule. Independently
+check the run assignment and losses using the original row locators.
+
+Run `python3 -I experiments/buzz_depth_runs.py mtab.Rd buzz.zip`
+after the [primary replay](README.md#opening-rate-and-depth).
