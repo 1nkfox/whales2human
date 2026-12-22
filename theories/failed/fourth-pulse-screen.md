@@ -54,7 +54,10 @@ warned, 2,988 passed and 81 lacked a complete prefix. For linkage
 56 calls were too short and 14 longer ones lacked complete gaps.
 Of 366 candidate links, 308 were reciprocal, one had a tied start,
 and three lacked corroboration. The 304 links used 608 rows once
-each. The other 3,325 rows never enter the comparison. Exclude 46
+each. Linkage itself selected the sample. Before orienting pairs,
+93/864 warned views linked (10.8%) against 514/2,988 passes (17.2%)
+and one unrated view. The other 3,325 rows have no verified comparison.
+Exclude 46
 links marked focal on both sides, nine missing a credit (12 May 2016),
 one missing the prefix (2637/2728) and one missing a fourth reading
 after a pass (1333/1474). No outcome was imputed.
@@ -76,8 +79,10 @@ only `min(w,d)`. Singletons stay fixed.
 | 2015-04-01 | 36 | 3 | 5 | 2 | 26 | 3.200 | 4 | 1 |
 | Total | 247 | 20 | 25 | 33 | 169 | 15.224 | 25 | 18 |
 
-Only 18 warnings on three dates were in groups with both warning
-states and both outcomes. That clears the minimum of ten on two dates.
+Of 57 groups, 19 mixed warning states and 28 had a disagreement.
+Only 11 mixed both warning states and outcomes, so only these could
+change their hit count. They held 18 warnings on three dates, above
+the minimum of ten on two dates.
 The 45 warnings clear the minimum of 20 on three dates. Pooling them
 gives 44.44% hits, with 25 of 45 checks on 31 March. The planned
 score averages the four daily fractions (5/9, 0/3, 12/25, 3/8).
@@ -108,6 +113,7 @@ later information and the labels themselves may depend on pulse spacing.
 Apparent links could include echoes, missing marks or mistaken partners.
 No independent path, caller identity, hearing or response is established.
 
+We tested one fixed warning threshold and one fixed endpoint.
 A separate SQLite reconstruction using decimal gap comparisons,
 integer pulse values and independent date parsing agreed on all 247
 ordered line pairs, flags, bands and outcomes, all daily counts and

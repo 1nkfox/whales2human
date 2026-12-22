@@ -45,8 +45,10 @@ def load(path: Path):
             n = int(r["nClicks"])
             flag = prefix(r) if n >= 3 else None
             flags[i] = flag
-            counts["short" if n < 3 else "missing" if not flag else
-                   "warn" if flag.warn else "pass"] += 1
+            if flag is None:
+                counts["short" if n < 3 else "missing"] += 1
+            else:
+                counts["warn" if flag.warn else "pass"] += 1
             fourth[i] = ipi(r["IPI4"]) if n >= 4 else None
             tag = r["Tag"]
             day = datetime.strptime(r["Date"][-4:] + tag[2:5], "%Y%j").date().isoformat()
@@ -151,11 +153,14 @@ def summarize(cells):
         h = sum(a and b for a, b in rows)
         mixed = 0 < w < n and 0 < y < n
         d.update(hits=h, false=w-h, misses=y-h, clear=n-w-y+h, cells=1,
+                 variable=int(mixed), both_flags=int(0 < w < n), positive=int(y > 0),
                  expected=F(w*y, n), best=min(w, y), mixed=w if mixed else 0)
     return daily
 
 
 def report(daily):
+    print("groups with both flags, any disagreement, both flags and both outcomes",
+          *(sum(d[k] for d in daily.values()) for k in ("both_flags", "positive", "variable")))
     print("date hit false miss clear cells expected best mixed-warnings")
     scores = []
     for day, d in sorted(daily.items()):
@@ -173,12 +178,13 @@ def report(daily):
     enough = (len(scores) >= 3 and sum(d["hits"] + d["false"] for d in daily.values()) >= 20
               and sum(d["mixed"] for d in daily.values()) >= 10
               and sum(d["mixed"] > 0 for d in daily.values()) >= 2)
-    verdict = "inconclusive" if not enough else (
-        "lead" if actual - null >= F(1, 10) and min(omit) > 0 else "retire")
+    verdict = "inconclusive"
+    if enough:
+        verdict = "lead" if actual - null >= F(1, 10) and min(omit) > 0 else "retire"
+    limits = [f"{float(x)*100:.4f}" for x in (min(omit), max(omit))] if omit else ["NA"]
     print("actual expected ceiling gain, % or pp",
           *(f"{float(v)*100:.4f}" for v in (actual, null, ceiling, actual-null)),
-          "omit range (pp)", *([round(float(v)*100, 4) for v in (min(omit), max(omit))]
-                               if omit else ["NA"]), verdict)
+          "omit range (pp)", *limits, verdict)
 
 
 if __name__ == "__main__":
@@ -188,6 +194,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     data, flags, fourth = load(args.csv)
     pairs = links(data)
+    linked = [flags[r.line] for a, b, _ in pairs for r in (a, b)]
+    print("linked views warned, passed, unrated", sum(f.warn for f in linked if f),
+          sum(not f.warn for f in linked if f), linked.count(None))
     for label, options in [("primary", dict(details=args.details)), ("earlier", dict(prior=True)),
                            ("swap", dict(swap=True)), ("pre-April", dict(early=True))]:
         print(label)
