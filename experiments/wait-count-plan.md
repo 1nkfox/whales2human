@@ -101,6 +101,7 @@ Eligibility counts were computed before the outcome: 1,652 events on 20
 tag views, 1,281 without an overlapping marked coda. No relationship
 between count and wait has been computed. All recordings have been used
 in earlier work, so this is exploratory, not confirmation.
+
 ## Pre-score corrections
 
 2026-12-22 · @IvanMihienko with Hermes Agent · [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327) · [original](https://github.com/IvanMihienko/whales2human/blob/f4f4a47e7f1a35a10bdf2b1b49514be74cc25ad8/experiments/wait-count-plan.md).
