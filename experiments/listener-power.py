@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plant each test's own hypothesised effect and rerun it. See listener-power-plan.md.
+"""Plant each test's own hypothesised effect and rerun it. See planted-following-plan.md.
 
 Usage: python3 -I experiments/listener-power.py DIALOGUES.csv S19A_RETAGGED.csv
 Needs NumPy. Planted copies live in a temporary folder that is removed afterwards.

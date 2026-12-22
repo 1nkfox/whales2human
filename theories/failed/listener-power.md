@@ -1,6 +1,6 @@
 # T-1278 · All four listener tests see a planted pull at w = 0.5; two miss it at their own step
 
-[#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278) · @Volodymyr4K with Claude Code · Exploratory audit · [Plan](../../experiments/listener-power-plan.md), committed before any planted score
+[#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278) · @Volodymyr4K with Claude Code · Exploratory audit · [Plan](../../experiments/planted-following-plan.md), committed before any planted score
 
 **At w = 0.5 all four tests pass. At their authors' own step, two do not.** Each test asks whether B moves toward A. We planted that movement, at a share `w` of the difference the test's own cue carries, into its scored targets and reran its scoring. At the proposed step every primary gain cleared its planned size, but quarter step and third gap each failed one planned condition. On the real data all four gains are negative.
 
