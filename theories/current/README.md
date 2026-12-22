@@ -230,6 +230,10 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
 | [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
 | [T-817 · Pair totals in a five-click coda](coda-817.md) | Compare these contrasts on new dates against a smooth tempo model measured on separate calls with independent timing. |
+| [T-811 · Can the receiver level difference carry to the next click?](coda-811.md) | Repeat on separate synchronized deployments with calibrated hydrophones and verified direct arrivals. Compare against a gain estimated from the full earlier part of the row. |
+| [T-815 · Local continuity in the Dominica catalogue](coda-815.md) | Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training. |
+| [T-820 · Time direction inside a pulse](coda-820.md) | Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction. |
+| [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
 | [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
@@ -239,5 +243,14 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
 | [T-699 · Next buzz roll speed](buzz-roll.md) | Compare roll extraction on synchronized calibration recordings before testing the same forecast on new tags. |
 | [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
+| [T-709 · Seconds of low vertical change](still-time.md) | Adding the gap gave .903 s error versus .703 for persistence. Test new paired recordings against persistence. |
+| [T-726 · Can arrival times exclude both wearers?](third-path.md) | Inconclusive. Before scoring, require independently timed references that force travel time above the error allowance. |
+| [T-745 · Masked spectral label](bridgesound.md) | Test new dates with click labels assigned independently of the rest of the call. |
+| [T-769 · First labels on the same tagged whale and date](dayvoice.md) | Repeat with a local reference fixed on different recording days and separately classified clicks. |
+| [T-772 · Two protocols on the same clock](ipiclock.md) | Keep the dependence check. Audit time origins and processing against original recordings. |
+| [T-782 · Repeat registration by range](typeexpiry.md) | Test on additional clan-years with independent survey coverage. |
+| [T-803 · Local spectral order](spectral-rank.md) | On two dates the second click predicted rises and falls in the third better than the first. Try calibrated receivers on new encounters to test for sound path effects. |
+| [T-838 · Three spectral forecasts](spectral-forecast.md) | Band reconstruction and peak jumps remain open after sensitivity failures. Two rises missed the fourth-click target. Recheck with calibrated headroom. |
+| [T-844 · Risk of low type coverage](coverage-risk.md) | Compare matched recording effort on new days with frozen labels. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
