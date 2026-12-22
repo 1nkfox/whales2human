@@ -4,6 +4,23 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1444 · 3D spatial approach toward neighbor feeding buzzes on S09
+
+[Report](../theories/current/s09-buzz-approach.md) · [Frozen plan](s09-buzz-approach-plan.md) · [Derived row table](s09-buzz-approach-rows.tsv) · [Per-date summary](s09-buzz-approach-dates.tsv) · [Archive SHA-256s](s09-buzz-approach-archives.sha256)
+
+Offline table replay (`< 1 s`, zero downloads, Python standard library only):
+
+```sh
+python3 -I experiments/s09_buzz_approach_replay_table.py
+```
+
+Expect `Rows verified: total=1 buzz=0 nonbuzz=1 max_arith_err=5.55e-17` and `REPLAY VERDICT: INCONCLUSIVE (underpowered)`. Full streaming replay from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (`~2.3 h`, single persistent HTTP/1.1 connection, `< 50 MB` peak disk, requires `numpy`, `scipy`, `h5py`):
+
+```sh
+python3 -I experiments/s09_buzz_approach.py --cache-dir "$CACHE" --out-dir "$OUT" --mode heldout
+python3 -I experiments/s09_buzz_approach_check.py --cache-dir "$CACHE" --tsv "$OUT/s09-buzz-approach-rows.tsv" --include-nonbuzz
+```
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·

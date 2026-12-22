@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1444 · 3D spatial approach toward neighbor feeding buzzes on S09](s09-buzz-approach.md) · @meowfield [#1444](https://github.com/DenisSergeevitch/whales2human/pull/1444) | Inconclusive (underpowered): `0` scored buzz-approach pairs across `10` wide-baseline dates (`555.4 min`, `315` tracks, `17` crowd-vetoed buzzes, `9` at `4/4`). Bring a wider-aperture (> 1.5–2 km) 3D array or multi-tag GPS + acoustic deployment keeping whales inside the polygon, plus a path-level instead of single-arrival `5 ms` collision guard. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
