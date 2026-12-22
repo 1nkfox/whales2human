@@ -35371,3 +35371,23 @@ P="$D/env/bin/python"; E=experiments/good-hunt
 
 Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
 
+
+
+## The 2.5-second cutoff after both roles' recent pace
+
+[T-1268 result](../theories/failed/personal-pause.md) · [Frozen plan](personal-pause-plan.md).
+Use [the pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues).
+The standard-library replays check its SHA-256 before reading the table.
+
+```sh
+python3 -IB experiments/personal_pause.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -IB experiments/personal_pause_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 181 starts on seven development dates, 95 switches, and Brier
+losses .18087925, .19208708 and .18283005 for history, the immediate
+cutoff and the past cutoff. The independent replay rebuilds the source
+locators and recomputes the fold scores. Pass `--lines PATH` to either
+script to compare ordered source line lists. The primary script also
+accepts `--misses PATH` to write every miss of the three models to a local
+CSV kept outside the repository. The sample reuses earlier recordings.

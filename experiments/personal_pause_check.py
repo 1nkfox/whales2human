@@ -5,8 +5,10 @@ from collections import Counter, defaultdict
 import csv
 from decimal import Decimal
 import hashlib
+from math import sqrt
 from pathlib import Path
 import runpy
+from statistics import mean
 
 
 SHA256 = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
@@ -104,6 +106,57 @@ def totals(records):
     return summaries, coverage, locators
 
 
+def check_brier(source, locators):
+    # Reuse the frozen design, but solve from weighted residuals by coordinate descent.
+    primary = runpy.run_path(str(Path(__file__).with_name("personal_pause.py")))
+    rows, _ = primary["events"](primary["choose_view"](primary["read"](source))[0])
+    assert sorted(e.line for e in rows) == sorted(locators), "different source rows"
+    dates = Counter(e.date for e in rows)
+    reference, _, _ = primary["score"](rows)
+    results = {}
+    for date in sorted(dates):
+        train = [e for e in rows if e.date != date]
+        test = [e for e in rows if e.date == date]
+        weights = [1 / ((len(dates) - 1) * dates[e.date]) for e in train]
+        scores = []
+        for model in ("history", "actual", "past"):
+            columns = list(zip(*(e.design(model) for e in train)))
+            mu = [sum(w * x for w, x in zip(weights, col)) for col in columns]
+            scales = [
+                sqrt(sum(w * (x - m) ** 2 for w, x in zip(weights, col))) or 1.0
+                for m, col in zip(mu, columns)
+            ]
+            z = [[(x - m) / s for x in col] for m, s, col in zip(mu, scales, columns)]
+            denominators = [sum(w * x * x for w, x in zip(weights, col)) + .05 for col in z]
+            intercept = sum(w * e.switch for w, e in zip(weights, train))
+            residuals = [e.switch - intercept for e in train]
+            beta = [0.0] * len(z)
+            for _ in range(4000):
+                max_change = 0.0
+                for j, col in enumerate(z):
+                    update = (sum(w * x * r for w, x, r in zip(weights, col, residuals))
+                              - .05 * beta[j]) / denominators[j]
+                    beta[j] += update
+                    max_change = max(max_change, abs(update))
+                    for i, value in enumerate(col):
+                        residuals[i] -= update * value
+                if max_change < 1e-12:
+                    break
+            estimates = [
+                min(1, max(0, intercept + sum(
+                    b * (x - m) / s for b, x, m, s in zip(beta, e.design(model), mu, scales)
+                )))
+                for e in test
+            ]
+            scores.append(mean((p - e.switch) ** 2 for e, p in zip(test, estimates)))
+        results[date] = scores
+    discrepancy = max(abs(a - b) for d in results for a, b in zip(results[d], reference[d]))
+    if discrepancy > 1e-9:
+        raise ValueError(f"Independent Brier mismatch: {discrepancy}")
+    print("Independent fold losses agree; maximum difference", discrepancy)
+    print("Independent date-mean Brier:", *(f"{mean(col):.8f}" for col in zip(*results.values())))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
@@ -122,6 +175,7 @@ def main():
         print(date, cells[True, False], cells[True, True], cells[False, False],
               cells[False, True], cells["third"], cells["shared support"], dict(sorted(coverage[date].items())))
     print(f"{len(locators)} unique eligible source rows: {len(set(locators))}")
+    check_brier(args.input, locators)
     if args.lines:
         args.lines.write_text("".join(f"{line}\n" for line in sorted(locators)), encoding="utf-8", newline="\n")
 
