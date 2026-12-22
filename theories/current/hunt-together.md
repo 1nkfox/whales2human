@@ -64,7 +64,7 @@ A stricter follow-up, pending in [#1357](https://github.com/DenisSergeevitch/wha
 | 078a/b, 078b/c | 0, 6 | 4, 3 | what chance gives |
 | Far apart, 182a/b and 186a/b | 0, 0 | 0, 1 | what chance gives |
 
-The trio hunts together (+.45 to +.74) without any sign of shared clicks. Its clock comes from the tagging times, so its score does not rest on them.
+The trio hunts together (+.45 to +.74) without any sign of shared clicks. Its clock does not rest on shared clicks either.
 
 **One by one, six of the 12 do not pass p = .05:** 119a/b (+.14, p .26), 078c/d (+.25, .26), 215a/b (+.27, .13), 140a/b (+.29, .11), 091a/b (+.34, .07) and 078a/c (+.47, .09). The result is about the group.
 
