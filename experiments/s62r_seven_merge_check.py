@@ -1,4 +1,6 @@
-"""Separate recount of the verdict-deciding rows of s62r_seven_merge.py, from the plan text.
+"""Separate recount of the verdict-deciding rows of s62r_seven_merge.py, from the plan text and
+#1058's page (written after the score; its first run disagreed on duplicates until gaps were rounded
+to 1 us as #1058 does, a detail the plan does not state; see s62r-seven-merge-output.md).
 
 Does not import the scorer, w04_remote.py or remote_shortage.py. Re-reads the XLS sheets and WAVs,
 re-implements duplicate removal, the W04 opening rule, peer matching, the IPI estimator and the

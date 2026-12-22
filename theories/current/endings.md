@@ -10,7 +10,7 @@ The [May waveform audit](may-boundaries.md) found no clear contradiction but mis
 
 In [T-38](../failed/sixth-click.md), a sixth mark in the preceding voice did not reliably improve forecasts of a sixth in the next one. Both outcomes depended on where the annotations stopped. That leaves the independent check below open.
 
-On the S62R remote audio, a pulse-interval test of whether [7-click rows are merged calls](remote-sevens.md) left 7 of 9 W04 sharp sevens unresolved. One row read as a 4 + 3 merge and one as a single source.
+On the S62R remote audio, a pulse-interval test of whether [7-click rows are merged calls](remote-sevens.md) left 7 of 9 W04 sharp sevens unresolved. One row showed a pulse-interval break after click 4, but it overlaps another annotated row. One row read as a single source.
 
 ## Proposed test
 
