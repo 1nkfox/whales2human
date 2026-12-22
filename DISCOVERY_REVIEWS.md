@@ -382,3 +382,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#330](https://github.com/DenisSergeevitch/whales2human/pull/330). No discovery changed. [T-330](theories/failed/end-decoys.md) finds three disjoint wins and leaves the T-246 question open.*
 
+*Reviewed 2026-12-20 in [#337](https://github.com/DenisSergeevitch/whales2human/pull/337). No discovery changed. [T-337](theories/failed/stage-lull.md) failed to predict extra quieting in young recipients. [W04](discoveries/fourth-click.md) concerns how long the caller continues.*
+

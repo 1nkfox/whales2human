@@ -246,6 +246,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @ildarshidullin-png · [#328](https://github.com/DenisSergeevitch/whales2human/pull/328) | [T-328](theories/failed/overlap-gap-repair.md) | Reuse [S19A](#s19a-retagged-deployment) after [#213](https://github.com/DenisSergeevitch/whales2human/pull/213) for series, gaps and focal status, and [S04](#s04-may-recordings) first sheets from the 27 launch clips plus sw140b 19, 21 and 26 for reciprocal and competing roles after [#202](https://github.com/DenisSergeevitch/whales2human/pull/202). Compare near overlaps with the same and adjacent positions on the next coda. Check release flags and disputed sheets separately. |
 | 2026-12-20 | @Waland2 [#329](https://github.com/DenisSergeevitch/whales2human/pull/329) | [T-329](theories/failed/dialect-turn.md) | Reuse [S01](#s01-dominica-dialogues) keys 1–4930 and [S02](#s02-pacific-codas) before 2014 for gap-order frequencies. Check on [S28V](#s28v-caribbean-codas) 2019–20 and [S03](#s03-galapagos-codas) 2023. Use S01 dialogues and [S19A](#s19a-retagged-deployment) for starts, attribution, competing marks, pulse checks and the extra date. Derive turns and motion histories from [S06](#s06-depth-and-posture). |
 | 2026-12-20 | @TeaOwl [#330](https://github.com/DenisSergeevitch/whales2human/pull/330) | [T-330 Disjoint endings](theories/failed/end-decoys.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) from [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). Same seven tags, btab starts and durations, published clock corrections and joint windows. Rebuild comparisons after shifts. No new S148M decoding. |
+| 2026-12-20 | @Waland2 [#337](https://github.com/DenisSergeevitch/whales2human/pull/337) | [T-337](theories/failed/stage-lull.md) | Reuse DSWP and Project CETI [S01](#s01-dominica-dialogues) non-wearer openings and prior activity, [S19A](#s19a-retagged-deployment) roles, names, pulse spacing and cross-tag checks. Derive two-second movement changes from seven [S06](#s06-depth-and-posture) tags with [S18](#s18-tag-fields) conventions. Assign life stages from [S-T18](#s-t18-tag-wearers). No new encounters. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1064,6 +1065,13 @@ Credit the Dominica Sperm Whale Project field team. We matched stages
 by date and wearer to [S19A](#s19a-retagged-deployment). Calf J is
 a conditional match following [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
 No paper or original tables redistributed.
+
+[T-337](theories/failed/stage-lull.md) uses the same Table 1 and the
+results on Calf J's identity, presumed age and coda pulse intervals.
+[Replay and checksums](experiments/README.md#fourth-click-and-age) for
+the seven wearers. Calf sensor limits follow [#238](https://github.com/Waland2/whales2human/blob/8a11ee3c4427cdb29c7debe67d5ebe773105e47a/theories/failed/young-depth.md#whose-clicks-whose-clock),
+@Waland2 (2026), project MIT terms for original analysis. No figures or
+source tables included.
 
 ## S-Schulz-2008
 
