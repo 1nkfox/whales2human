@@ -154,6 +154,24 @@ def main() -> None:
         assert abs(sum(panel_data[k]["m1"] for k in ck) / ep - em1) < 1e-5
         assert abs(sum(panel_data[k]["mf"] for k in ck) / ep - emf) < 1e-5
 
+    # Explicit leave-one-clan-out assertions (Gate 3)
+    expected_loco = {
+        "FP": (+0.000069, -0.019581),
+        "PALI": (-0.007876, -0.024640),
+        "PO": (-0.030512, -0.035315),
+        "REG": (-0.052390, -0.046689),
+        "RI": (-0.020037, -0.029900),
+        "SH": (-0.020324, -0.027930),
+        "SI": (-0.020893, -0.030131),
+    }
+    for drop_clan, (exp_m0_m1, exp_m05_m1) in expected_loco.items():
+        kept_k = [k for k in keys if k[0] != drop_clan]
+        dm0 = sum(panel_data[k]["m0"] for k in kept_k) / len(kept_k)
+        dm05 = sum(panel_data[k]["m05"] for k in kept_k) / len(kept_k)
+        dm1 = sum(panel_data[k]["m1"] for k in kept_k) / len(kept_k)
+        assert abs((dm0 - dm1) - exp_m0_m1) < 1e-6, f"LOCO {drop_clan} M0-M1={dm0-dm1}"
+        assert abs((dm05 - dm1) - exp_m05_m1) < 1e-6, f"LOCO {drop_clan} M0.5-M1={dm05-dm1}"
+
     obs_g = eq_m0 - eq_mf
     p95_2026, g2026 = run_shuffles(panel_data, keys, eq_m0, seed=2026)
     tail_2026 = (sum(1 for g in g2026 if g >= obs_g) + 1) / 500.0
