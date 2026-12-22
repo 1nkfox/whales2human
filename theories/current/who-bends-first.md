@@ -1,11 +1,11 @@
-# T-NEW · When two companions leave the surface together, the second bends down about eight seconds after the first
+# T-1428 · When two companions leave the surface together, the second bends down about eight seconds after the first
 
 **They do not begin at once.** In 10 joint departures the second whale bent down a median of 7.9 seconds after the first, and within 3 seconds in only 2.
 **In 6 of the 10 it began after the first had gone under**, so the departure itself can be the cue there. In the other 4 it began before that, and only an earlier sign can have told it: the first whale's own bend, or something both shared.
 
 This does not show that the second whale responds. It says that there is time for it to respond, and where a listener test should look: the ten seconds around the first whale's dive.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/who-bends-first/plan.md)
+@Danikanik · [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/who-bends-first/plan.md)
 · [output](../../experiments/who-bends-first/output.txt) · [replay](../../experiments/README.md#who-bends-first). Exploratory: five dates that have been used here before.
 
 ## Why
