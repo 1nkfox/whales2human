@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from dataclasses import replace
 from decimal import Decimal
 import hashlib
 from math import sqrt
@@ -106,13 +107,10 @@ def totals(records):
     return summaries, coverage, locators
 
 
-def check_brier(source, locators):
+def check_brier(rows, score):
     # Reuse the frozen design, but solve from weighted residuals by coordinate descent.
-    primary = runpy.run_path(str(Path(__file__).with_name("personal_pause.py")))
-    rows, _ = primary["events"](primary["choose_view"](primary["read"](source))[0])
-    assert sorted(e.line for e in rows) == sorted(locators), "different source rows"
     dates = Counter(e.date for e in rows)
-    reference, _, _ = primary["score"](rows)
+    reference, _, _ = score(rows)
     results = {}
     for date in sorted(dates):
         train = [e for e in rows if e.date != date]
@@ -157,6 +155,26 @@ def check_brier(source, locators):
     print("Independent date-mean Brier:", *(f"{mean(col):.8f}" for col in zip(*results.values())))
 
 
+def review_refits(rows, score):
+    def report(label, sample):
+        losses, _, _ = score(sample)
+        history, cutoff, _ = map(mean, zip(*losses.values()))
+        print(f"{label}: {len(sample)} starts, {len(losses)} dates, "
+              f"history {history:.8f}, cutoff {cutoff:.8f}, gain {history - cutoff:+.8f}")
+
+    print("Date-omission sensitivity (post hoc sweep, full refit):")
+    for date, count in sorted(Counter(event.date for event in rows).items()):
+        report(f"Omit {date} ({count} starts)", [event for event in rows if event.date != date])
+
+    # Keep count, duration, repeat flags, completed shared gaps and both pace medians.
+    # Drop the four absolute and two pace-scaled current elapsed transforms in both fits.
+    without_elapsed = [
+        replace(event, features=event.features[:6] + event.features[12:])
+        for event in rows
+    ]
+    report("Post hoc without current elapsed terms", without_elapsed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
@@ -175,7 +193,12 @@ def main():
         print(date, cells[True, False], cells[True, True], cells[False, False],
               cells[False, True], cells["third"], cells["shared support"], dict(sorted(coverage[date].items())))
     print(f"{len(locators)} unique eligible source rows: {len(set(locators))}")
-    check_brier(args.input, locators)
+    print("Independent gate totals", dict(sorted(sum(coverage.values(), Counter()).items())))
+    primary = runpy.run_path(str(Path(__file__).with_name("personal_pause.py")))
+    rows, _ = primary["events"](primary["choose_view"](primary["read"](args.input))[0])
+    assert sorted(e.line for e in rows) == sorted(locators), "different source rows"
+    check_brier(rows, primary["score"])
+    review_refits(rows, primary["score"])
     if args.lines:
         args.lines.write_text("".join(f"{line}\n" for line in sorted(locators)), encoding="utf-8", newline="\n")
 

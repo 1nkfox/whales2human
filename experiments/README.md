@@ -35629,8 +35629,13 @@ python3 -IB experiments/personal_pause_check.py "$D/S01/sperm-whale-dialogues.cs
 
 Expect 181 starts on seven development dates, 95 switches, and Brier
 losses .18087925, .19208708 and .18283005 for history, the immediate
-cutoff and the past cutoff. The independent replay rebuilds the source
-locators and recomputes the fold scores. Pass `--lines PATH` to either
+cutoff and the past cutoff. The baseline includes smooth terms of the
+exact current pause along with both roles' recent pace. The independent
+replay rebuilds the source locators, counts 420 two-role prefixes missing
+a prior interval, and recomputes the fold scores. It prints full refits
+omitting each date, including gains of −.01591049 without 2 March and
++.00274932 without 29 April. The post hoc diagnostic without the
+current elapsed terms gives +.01956892. Pass `--lines PATH` to either
 script to compare ordered source line lists. The primary script also
 accepts `--misses PATH` to write every miss of the three models to a local
 CSV kept outside the repository. The sample reuses earlier recordings.
