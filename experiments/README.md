@@ -18804,3 +18804,7 @@ The checker reports 2,823 and 2,812 cases. Case lines list target line,
 location, target date, reference date, first/reversed/raw scores and
 the two best distance and source line pairs.
 
+## Six-call alternations
+
+[T-872 methods](../theories/failed/alternation-runs.md) · With the S01 download run `python3 -I experiments/alternation_runs.py "$D/S01/sperm-whale-dialogues.csv" --details` and `python3 -I experiments/alternation_exact.py "$D/S01/sperm-whale-dialogues.csv"`. Expect 272/616 vs 256.36 and exact tail 0.14290544.
+

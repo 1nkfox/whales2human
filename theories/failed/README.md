@@ -364,5 +364,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-857 · Recorded participant mix](recording-mix.md) | 76.44% vs 74.55% with codes fixed, below the two-point criterion. Preserving runs gave 75.12%. | Use independent caller locations and fixed recording windows. |
 | [T02 · Recognizing a first click in time](audible-start.md) | Audio lost on May 20 and gained too little on May 23. | Compare with supplied opening labels and prior click activity on the same clocks. |
 | [T-868 · Pacific five of six](pacific-edges.md) | First five won 48.71% vs 59.90% reversed over 187 dates. | Independently segment calls and match effort across locations. |
+| [T-872 · Extended alternation](alternation-runs.md) | Six-call alternation gained 2.68 points against five required. | Hold role order and run inventories fixed on localized recordings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -1051,3 +1051,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#868](https://github.com/DenisSergeevitch/whales2human/pull/868). No discovery changed. [T-868](theories/failed/pacific-edges.md) fails a cross-length alignment prediction after click six and leaves the W04 length forecast unchanged.*
 
+*Reviewed 2026-12-21 in [#872](https://github.com/DenisSergeevitch/whales2human/pull/872). No discovery changed. [T-872](theories/failed/alternation-runs.md) found limited six-call clustering after preserving run lengths in existing role annotations.*
+
