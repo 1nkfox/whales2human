@@ -18859,3 +18859,30 @@ uses decimal sums and inclusive order statistics. Comparisons within
 1e-12 log seconds count as ties, which leaves strict exceedance counts
 unchanged here. No manual assignments are needed.
 
+## Reconstructing a buzz across a minute edge
+
+[T-884](../theories/current/buzz-cross-time.md) · [Plan](buzz-cross-time-plan.md)
+· [Post hoc coverage](buzz-cross-time-audit.md).
+Set M to [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+Manuscript_mtab_etab.Rd and Z to the original [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1 ZIP. Input hashes are checked. Use a fresh virtual
+environment V with Python 3.14.6. No manual alignment.
+
+```sh
+python3 -m venv "$V"
+"$V/bin/python" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 scipy==1.18.1
+"$V/bin/python" -IB experiments/buzz_cross_time.py "$M" "$Z" --details
+```
+
+The rdata timestamp warnings leave Unix seconds. Periods 0, 1, 2
+are pre-2016, 2016 and 2017. Expect 100, 48, 119 crossing predictions
+with zero error. The negative controls give 9/359, 8/198 and 8/340
+within one second. Keep details private. Rows show R row name,
+crossing flag, estimated and observed within-bin milliseconds, CSV
+line (header 1), target count and mean hit under nonzero rotations.
+
+Optionally save stdout of the [pinned T-878 replay](https://github.com/weals-theater/whales2human/blob/f2c93ed127d60b250b4b2619422420a91d1b068b/experiments/README.md#time-within-a-feeding-minute)
+with --details, then add `--depth "$OUTPUT"` pointing to that private
+file. Only primary identifiers and clocks enter this check. Expect
+12/78 and 7/112 matching crossings, all with the same CSV locator.
+
