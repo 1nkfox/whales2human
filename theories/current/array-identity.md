@@ -339,6 +339,10 @@ we have not fitted a bent shape, so it is not a result of this page.
   mechanism behind the earlier finding on the same recording that one
   click can favour
   [different intervals at different microphones](../../discoveries/pulse-views.md#two-possible-delays-in-one-click).
+- The correction of the geometry fit and the checks of rival
+  geometries came after the evaluation score. They change the geometry
+  numbers, not the verdicts: the depth match still has no tag, and the
+  frozen identity test still has no eligible pair.
 - All post hoc numbers come from one date, after the evaluation files
   were seen. They motivate a test; they are not one.
 

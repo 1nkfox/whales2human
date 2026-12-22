@@ -18511,7 +18511,7 @@ P=.venv/bin/python
 
 The self-test needs no data and ends with `self-test: ok` (228
 synthetic sources recovered; the scored fit admits 55 of them). The
-first run takes about MAINTIME minutes on a 2019 laptop CPU (three
+first run takes about four minutes on a 2019 laptop CPU (three
 processes). Expect development 4,616 candidates → 529 quality clicks,
 evaluation 6,474 → 296; best assignment (10, 70, 90, 50) m for
 channels 1, 3, 4, 5 admitting 18/529 and 8/296 (median RMS 0.9574 and
@@ -18529,7 +18529,7 @@ no eligible IPI pair on either split. The `--solver frozen` run prints
 the scored numbers instead: 6/529 and 4/296 (median RMS 1.0500 and
 1.1685 ms), offsets +9.0030, −4.2956, +3.9807 ms admitting 0 and 0
 (median RMS 0.4058 and 0.4197 ms), no localized click; both dumps are
-byte-identical. `--rivals` (about RIVTIME minutes) prints section stops
+byte-identical. `--rivals` (about eight minutes, one process) prints section stops
 of 16.32, 15.50 and 34.05 ms, bound violations at 25 m spacing of 10 and
 19, a straight 25 m line admitting 17 and 9, the delays at each
 section's stop, and for the four channel-4 pairs whether two sources on
