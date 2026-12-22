@@ -32,6 +32,8 @@ This keeps the common starts and how regular each whale is.
 - A second program sharing no code gives the same 73 dives, 12 pairs, 4.9 and 6.0 minutes, p = .22.
 - **Recounted by others.** @YevgeniyMovsesov [rebuilt it from the plan alone](https://github.com/DenisSergeevitch/whales2human/pull/1434) with separate code: same dives, pairs, medians and turns, p = .217. Their version of the trend gives 5.2 against 5.7.
 
+**The date that needs `sw15_061cprh10.mat` can be scored without it.** [This table](../../experiments/end-together/dives-061.csv) gives start, turn and end of the 13 whole dives of 2 March 2015, from Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0). With the other ten files it gives the same 12 pairs, 4.9 against 6.0 minutes, p = .22.
+
 **Clocks**, which the plan names but does not list. Seconds added to each tag: 119b 1,870.17, 061c 3,833.84, 078b 1,224.22, 078c 2,466.84, 090b 1,449.72, 091b 2,011.47, the first tag of each date 0. 091a gets 11.23 s more after 6,432 s of its own time.
 
 ## Limits

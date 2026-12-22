@@ -36,3 +36,6 @@ $ checks.py S06
 
 $ recount.py S06
 73 dives, 12 pairs, median 4.9 min apart, by chance 6.0, as near in 877 of 4000
+
+$ table_061.py --check S06 dives-061.csv
+12 pairs, 4 from 061: median 4.9 min apart, by chance 6.0, p 0.2216

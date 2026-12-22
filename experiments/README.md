@@ -35480,6 +35480,7 @@ P="$D/env/bin/python"; E=experiments/end-together
 "$P" -I $E/end_together.py "$D/S06"
 "$P" -I $E/checks.py "$D/S06"
 "$P" -I $E/recount.py "$D/S06"
+"$P" -I $E/table_061.py --check "$D/S06" $E/dives-061.csv
 ```
 
 Expect 73 dives, 12 pairs, 4.9 against 6.0 min and `not shown`.
