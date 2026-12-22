@@ -1,5 +1,5 @@
-# T-889 content check (PR #889, stacked on #865). Within the #737 / T-865 wearer own-cycle
-# Cox model, splits heard other-voice onsets (first click in (t-1, t]) by whether their first
+# T-889 content check (PR #889; uses the T-865 readers merged with #865). Within the #737 /
+# T-865 wearer own-cycle Cox model, splits heard other-voice onsets (first click in (t-1, t]) by whether their first
 # gap, known by t, matches the wearer's own last opening within a band (0.15 by default).
 # It compares matched with unmatched onsets and guards with the same split for onsets the
 # wearer cannot have heard yet, in (t, t+1]. Scores S19A (date jackknife) and, if xlrd is
@@ -7,7 +7,7 @@
 # Plan: experiments/content-match-plan.md.
 """Usage: python3 -I experiments/content_match.py DIR | --test"""
 
-__version__ = "1.2"
+__version__ = "1.3"
 
 import bisect
 import collections

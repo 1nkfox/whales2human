@@ -70,7 +70,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-513 · Fifth arrival](fifth-arrival.md) | Four-mark pairing preserved 310/321 fifth arrivals within 1 ms. Check direct paths and independent annotations on a new pair. |
 | [T-541 · Companion clocks](companion-links.md) | Two independent caller assignments with the companion level across both wearer states. All seven original pairings crossed dates. |
 | [T-493 · Joining at the onset, May 2018](may-join.md) | On independent 2018 tags, non-wearer onsets in the first second after a wearer onset were 1.40× the rotation expectation (45 vs 32.1, p 0.021; first published 1.37×), but 23 May went the other way (0.76×). Needs a third set of voice-separated encounters. |
-| [T-889 · Content of a heard onset](content-match.md) | A much larger tag collection. Matching and non-matching heard onsets raised the start hazard alike (1.10, 0.53–2.27). |
+| [T-889 · Content of a heard onset](content-match.md) | A much larger tag collection. No difference detected between matching and non-matching heard onsets; inconclusive (1.10, 0.53–2.27). |
 | [T-737 · Wearer joining](wearer-join.md) | The tag wearer starts into other voices' just-begun codas 2.5× as often as its own cycle predicts (supported, exploratory), much of it within 0.2 s. Freeze it with #548 on new, audio-checked recordings, and separate onsets the wearer could and could not have heard. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |

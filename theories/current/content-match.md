@@ -1,9 +1,9 @@
 # T-889 · Does it matter *what* the wearer heard begin?
 
-**Status: inconclusive on 2014–2016, evidence gap on May 2018.** We found no sign that the
-content of a heard onset matters. Matching and non-matching heard onsets raised the wearer's
-start hazard by about the same amount. One date sets the interval, and the data cannot exclude a
-moderate content effect.
+**Status: no difference detected; inconclusive on 2014–2016 (1.10, 0.53–2.27), evidence gap on
+May 2018.** The estimates for matching and non-matching heard onsets were similar, but too imprecise
+to compare. The interval allows a matching onset to raise the wearer's start hazard by half as
+much as a non-matching one, or by more than twice as much. One date sets the interval.
 
 **Question.** [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) and
 [T-865](lead-placebo.md) ask whether *an* onset from another whale predicts the tagged whale's
@@ -60,9 +60,10 @@ one category, and the script compared them with NaN as "against".*
 
 ## What this means
 
-Within the #737 own-cycle model, we see no evidence that the heard opening rhythm tells the
-wearer anything beyond "a coda has started". This agrees with earlier content tests on other
-outcomes ([T-131](../failed/matched-reply.md), [T-135](../failed/type-switch.md),
+Within the #737 own-cycle model, this test detected no difference between matching and
+non-matching heard openings. It also could not rule out a moderate one, in either direction. So it
+neither shows that the opening rhythm carries information beyond "a coda has started" nor shows
+that it does not. Earlier content tests on other outcomes were also not supported ([T-131](../failed/matched-reply.md), [T-135](../failed/type-switch.md),
 [T-189](../failed/identity-reply.md), [T-15](../failed/count-copy.md)). Unlike them, it uses
 the wearer's own cycle and an unheard placebo.
 
