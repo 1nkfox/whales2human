@@ -38,6 +38,7 @@ def company(d, shape):
             mean = x.sum(0) / n.sum()
             rows.append(np.where((mean > 0) & (mean < 1), (x - n * mean) / np.sqrt(np.maximum(n * mean * (1 - mean), 1e-9)), 0))
         z = np.vstack(rows)
+        types, z = [t for t, live in zip(types, z.std(0) > 0) if live], z[:, z.std(0) > 0]  # only matters for repeat.py
         c = np.corrcoef(np.sign(z) * np.sqrt(np.abs(z)), rowvar=False)
         i, j = np.triu_indices(len(types), 1)
         f = np.array([shape[t] for t in types])
