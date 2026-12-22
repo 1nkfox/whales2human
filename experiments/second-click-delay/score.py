@@ -227,9 +227,11 @@ def show(name, pairs):
         print(name, "n=0")
         return
     v = means(groups.values())
+
     def signs(k):
         counts = Counter((p.measures()[k] > 0) - (p.measures()[k] < 0) for p in pairs)
         return "/".join(str(counts[i]) for i in (1, 0, -1))
+
     print(name, f"n={len(pairs)} groups={len(groups)}",
           *(f"{float(x / MS):.4f}" for x in v[:8]),
           *(f"{float(x):.3f}" for x in v[8:]), signs(2), signs(5), signs(6))
@@ -239,6 +241,10 @@ def summary(name, pairs):
     print(name, "n groups history delay gain shamHistory shamDelay shamGain contrast",
           "paceDiff recentAdiff recentBdiff win/tie/loss(real sham contrast)")
     show("all", pairs)
+    print("records with pairs", len({p.a.record for p in pairs}),
+          "exact activity matches", sum(p.x[2:] == p.y[2:] for p in pairs),
+          "real due", sum(p.age >= p.x.pace for p in pairs),
+          "control due", sum(p.age >= p.y.pace for p in pairs))
     for day in sorted({p.a.tag[:3] for p in pairs}):
         show(day, [p for p in pairs if p.a.tag[:3] == day])
     for group in grouped(pairs):
@@ -284,7 +290,9 @@ def run(root, details):
                 for x, a, y in matches(rows, flow):
                     if y is None or x.b.gap is None or y.b.gap is None:
                         if details:
+                            real = errors(x, a.t - x.b.t) if x.b.gap is not None else ()
                             print("unscored", rec, x.b.line, a.line, y.b.line if y else "-",
+                                  "real errors ms", *(u/MS for u in real),
                                   "missing B2", x.b.gap is None, bool(y and y.b.gap is None))
                         continue
                     p = Pair(x, a, y, tuple(audit(x, a, y, rows, calls)))
@@ -296,7 +304,10 @@ def run(root, details):
             assert sum(flow.values()) == sum(r.focal for r in calls if r.tag == tag)
             print("flow", tag, dict(flow))
             total.update(flow)
-        print(name, sum(total.values()), dict(total))
+        views = [r for r in calls if r.tag in tags]
+        print(name, "starts", len(views), "marks", sum(len(r.marks) for r in views),
+              "records", len({(r.tag, r.record) for r in views}),
+              "B", sum(total.values()), dict(total))
         summary(name, pairs)
         show("earlier controls", prior)
         show("earlier completed", [p for p in prior if p.y.b.marks[1] < p.x.b.t])

@@ -93,6 +93,12 @@ def recount(data):
             yield (b, a), (age, x, j, y, gain(b, x), gain(j, y))
 
 
+def saving(opening, age):
+    if opening and opening.b.gap is not None:
+        old, new = method["errors"](opening, age)
+        return old - new
+
+
 def check(root):
     records = defaultdict(list)
     for r in method["read"](root):
@@ -109,11 +115,8 @@ def check(root):
             found = {}
             for x, a, y in method["matches"](rows, Counter()):
                 age = a.t - x.b.t
-                def saving(z):
-                    if z and z.b.gap is not None:
-                        old, new = method["errors"](z, age)
-                        return old-new
-                found[x.b.line, a.line] = (age, x[1:], y and y.b.line, y and y[1:], saving(x), saving(y))
+                found[x.b.line, a.line] = (age, x[1:], y and y.b.line, y and y[1:],
+                                            saving(x, age), saving(y, age))
             assert expected == found, rec
             issued += len(expected)
             for *_, g, c in expected.values():
