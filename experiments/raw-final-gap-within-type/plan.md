@@ -2,7 +2,7 @@
 
 - **Owner:** `@lebedevilya` (with Antigravity)
 - **Status:** Frozen plan before scoring (exploratory retrospective within-type analysis of `S02`; not independent biological replication).
-- **Parent / motivation:** Direct follow-up to [T-1291](../../theories/failed/opening-tempo-closing.md) (which showed ratio targets inherit denominator tempo scaling and raw clan contrasts reflect type mixtures) and [T-719](../../theories/failed/tempo-scale.md) (which compared fixed, square-root, and proportional exponents on extreme-paired 5-click codas). Here we model the **raw final gap `log(ICI_last)`** directly (zero shared gaps and no ratio denominator) across all multi-click codas (`nClicks >= 5`) within published Pacific `coda_type`s.
+- **Parent / motivation:** Direct follow-up to [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) (open) (which showed ratio targets inherit denominator tempo scaling and raw clan contrasts reflect type mixtures) and [T-719](../../theories/failed/tempo-scale.md) (which compared fixed, square-root, and proportional exponents on extreme-paired 5-click codas). Here we model the **raw final gap `log(ICI_last)`** directly (zero shared gaps and no ratio denominator) across all multi-click codas (`nClicks >= 5`) within published Pacific `coda_type`s.
 
 ## Scope, source and hygiene
 

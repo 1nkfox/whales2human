@@ -143,6 +143,7 @@ def main() -> None:
     assert abs(eq_m05 - 0.187252) < 1e-6
     assert abs(eq_m1 - 0.217461) < 1e-6
     assert abs(eq_mf - 0.164284) < 1e-6
+    assert sum(1 for k in keys if panel_data[k]["m1"] < panel_data[k]["m0"]) == 27
     assert sum(1 for k in keys if panel_data[k]["m1"] < panel_data[k]["m05"]) == 19
 
     for clan, (ep, ec, esl, em0, em05, em1, emf) in EXPECTED_CLANS.items():
