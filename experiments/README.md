@@ -32182,6 +32182,7 @@ Expect 145, 103 and 61 matched pairs with equal-group differences
 ```sh
 python3 -I experiments/opening-tempo-closing/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
 python3 -I experiments/opening-tempo-closing/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/opening-tempo-closing/posthoc_disjoint.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
 ```
 
 Expect 378 S01 DEV codas (slope −0.070505) and 9,250 S02 codas across 7 supported clans: 6/7 PASS (FP, PALI, REG, RI, SH, SI) and PO FAIL (slope +0.2785, LOYO gain +0.00001, S01 transfer −0.01777). `check.py` must print `Independent check passed`.

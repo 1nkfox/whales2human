@@ -1,8 +1,8 @@
-# T-1291 · Faster openings predict larger closing slowdowns in 6 of 7 Pacific clans, but the Plus-One (`PO`) clan reverses sign
+# T-1291 · Faster openings predict larger closing slowdowns in 6 of 7 Pacific clans, but the Plus-One (`PO`) clan breaks the pattern
 
-**Retire the universal speed-dependent motor hypothesis.** Across 9,250 deduplicated `nClicks >= 6` codas in [S02](../../SOURCES.md#s02-pacific-codas), six of seven named Pacific clans (`FP`, `PALI`, `REG`, `RI`, `SH`, `SI`) pass every pre-registered gate: faster openings (`smaller log(median(ICI1..3))`) strongly predict larger closing slowdown ratios (`log(ICI_last / median(ICI_1..k-2))`) under leave-one-year-out cross-validation, beating both click-count baselines and 499 within-`(date, nClicks)` shuffles. However, the **Plus-One (`PO`) clan** (`n = 1,230`, 16 dates, 6 years) reverses slope to **`+0.2785`**, yields zero LOYO gain (`+0.00001`, single-year omission minimum `−0.00840`), and loses **`−0.01777`** MAE under cross-ocean transfer from Dominica (`S01`).
+**Retire the universal speed-dependent motor hypothesis.** Across 9,250 deduplicated `nClicks >= 6` codas in [S02](../../SOURCES.md#s02-pacific-codas), six of seven named Pacific clans (`FP`, `PALI`, `REG`, `RI`, `SH`, `SI`) show negative opening-tempo slopes and beat both baselines and 499 shuffles, while the **Plus-One (`PO`) clan** (`n = 1,230`, 16 dates, 6 years) fails both in the frozen retrospective length-conditioned test (`slope +0.2785`, LOYO gain `+0.00001`, `S01` transfer `−0.01777`) and in a **post-hoc strictly disjoint, prefix-only click-4 check** (`slope −0.0434`, LOYO gain `−0.00492`, `S01` transfer `−0.02401`).
 
-T-1291 · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) · @lebedevilya with Antigravity · [Frozen plan](../../experiments/opening-tempo-closing/plan.md) (commit `c93de58ea`) · [Scorer](../../experiments/opening-tempo-closing/score.py) · [Independent check](../../experiments/opening-tempo-closing/check.py) · Exploratory reanalysis of [S01](../../SOURCES.md#s01-dominica-dialogues) and [S02](../../SOURCES.md#s02-pacific-codas).
+T-1291 · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) · @lebedevilya with Antigravity · [Frozen plan](../../experiments/opening-tempo-closing/plan.md) (commit `c93de58ea`) · [Scorer](../../experiments/opening-tempo-closing/score.py) · [Independent check](../../experiments/opening-tempo-closing/check.py) · [Post-hoc disjoint check](../../experiments/opening-tempo-closing/posthoc_disjoint.py) · Exploratory reanalysis of [S01](../../SOURCES.md#s01-dominica-dialogues) and [S02](../../SOURCES.md#s02-pacific-codas).
 
 ## Motivation and design
 
@@ -10,7 +10,9 @@ T-1291 · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) ·
 
 Eligibility requires `nClicks >= 6`, all `ICI > 0.015 s` (matching [T-719](tempo-scale.md)), valid `YYYY-MM-DD` calendar date, named clan in `S02`, and within-`(clan, date, nClicks)` 2 ms near-copy deduplication. Deduplication removed 28 of 406 eligible `S01 DEV` rows (378 kept) and 11 of 9,261 eligible `S02` rows (9,250 kept). On `S01 DEV`, OLS (`y ~ 1 + nClicks + x_open`) gave slope `−0.070505` on `x_open` (`+0.083214` on `nClicks`).
 
-## Per-clan leave-one-year-out results (`S02`)
+> **Review correction on the frozen specification:** Because the frozen models condition on final `nClicks` (unknown at click 4), the frozen table below is a **retrospective, length-conditioned association**, not a click-4 forecast. Moreover, `ICI_1..3` appears inside `median(ICI_1..k-2)` in the frozen target `y`, creating part-whole negative coupling. Both issues are resolved in the post-hoc strictly disjoint, prefix-only click-4 check below, while preserving the frozen numbers verbatim.
+
+## Frozen retrospective length-conditioned results (`S02`)
 
 | Clan | n | Dates | Years | Mean `y` | Mean LOYO slope | Base MAE (`nClicks`) | Aug MAE (`+x_open`) | Equal-date Gain | Min 1-yr omit | Shuffle `p95` | `S01 -> Clan` Gain | Frozen gates |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -22,9 +24,23 @@ Eligibility requires `nClicks >= 6`, all `ICI > 0.015 s` (matching [T-719](tempo
 | `SH` | 1169 | 49 | 15 | +0.687 | −0.3915 | 0.40080 | 0.36711 | +0.03368 | +0.02525 | +0.01837 | +0.01979 | PASS |
 | `SI` | 379 | 16 | 5 | +0.267 | −0.4062 | 0.19837 | 0.13062 | +0.06775 | +0.05587 | +0.02039 | +0.00850 | PASS |
 
-## Interpretation
+## Post-hoc review check: strictly disjoint gaps and prefix-only click-4 forecast
 
-Six of seven clans (`FP`, `PALI`, `REG`, `RI`, `SH`, `SI`) show a large, stable negative relationship between opening gap and closing slowdown ratio — and the frozen Dominica (`S01`) model improves MAE on all six. By contrast, **`PO` (Plus-One clan)** maintains a strong positive closing slowdown (`Mean y = +0.500`) across slower and faster openings alike, reversing the opening-tempo slope to `+0.2785`. This rules out a single universal speed-driven mechanical law for closing slowdowns and shows that clan-specific dialect structure (such as `PO`'s extended final interval) can override or invert tempo scaling.
+To remove both part-whole coupling and future `nClicks`, [posthoc_disjoint.py](../../experiments/opening-tempo-closing/posthoc_disjoint.py) evaluates **true click-4 prefix-only** LOYO forecasts (`~ 1` vs `~ 1 + x_open`, no `nClicks`) on two strictly disjoint targets sharing **zero gaps** with `x_open = log(median(ICI_1..3))`:
+1. `y_disjoint = log(ICI_last / median(ICI_4..k-2))` (`S01 DEV` slope `−0.1995`),
+2. `y_last = log(ICI_last)` (`S01 DEV` slope `+0.3441`).
+
+| Clan | n | Disjoint slope | Disjoint Gain (vs Shuf `p95`) | `S01->Cl` (disjoint) | Raw `log(ICI_last)` slope | Raw `log(ICI_last)` Gain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `FP` | 1098 | −0.3996 | +0.02606 (−0.02079) | +0.04179 | +0.1551 | +0.00498 |
+| `PALI` | 1010 | −0.7035 | +0.15036 (+0.00925) | +0.00636 | −0.1450 | +0.01437 |
+| **`PO`** | **1230** | **−0.0434** | **−0.00492 (−0.00349)** | **−0.02401** | **+1.2547** | **+0.17888** |
+| `REG` | 3664 | −0.1550 | +0.01945 (+0.00855) | +0.14193 | +0.5332 | +0.09637 |
+| `RI` | 700 | −0.3797 | +0.06452 (+0.03691) | +0.04053 | +0.3248 | +0.04532 |
+| `SH` | 1169 | −0.3264 | +0.02458 (+0.00504) | +0.02256 | +0.3405 | +0.01419 |
+| `SI` | 379 | −0.2433 | +0.03177 (+0.00504) | +0.13979 | +0.3124 | +0.02953 |
+
+With zero shared gaps and no future `nClicks`, **the exact 6/7 vs `PO` split persists**: all six non-`PO` clans still show strong negative disjoint slopes (`−0.1550` to `−0.7035`), positive LOYO MAE gains (`+0.01945` to `+0.15036`) beating 499 within-date shuffles, and positive `S01` transfer, whereas `PO` loses MAE (`−0.00492`, `S01` transfer `−0.02401`). The raw `log(ICI_last)` check explains why: `PO`'s final gap scales **super-linearly** with opening tempo (`+1.2547`), whereas the other six clans scale **sub-linearly** (`−0.1450` to `+0.5332`).
 
 ## Replay and independent check
 
@@ -33,10 +49,11 @@ Standard library only (Python 3.11+, verified on Python 3.12.3). Keep `S01` and 
 ```sh
 python3 -I experiments/opening-tempo-closing/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
 python3 -I experiments/opening-tempo-closing/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/opening-tempo-closing/posthoc_disjoint.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/pacific_coda_data.csv"
 ```
 
-`check.py` re-parses both CSVs without importing `score.py`, solves OLS via Cholesky decomposition, and asserts agreement on all 7 Pacific clans and `S01 DEV`.
+`check.py` re-parses both CSVs without importing `score.py`, solves OLS via Cholesky decomposition, and asserts agreement on all 7 Pacific clans and `S01 DEV` for the frozen retrospective analysis.
 
 ## Limits and next test
 
-Both `S01` and `S02` are familiar public catalogues; this is an exploratory reanalysis, not independent biological replication. `S02` lacks caller identities, tag motion, and direct-path audio verification, and `coda_type` mixtures within a clan can drive linear tempo-slowdown slopes even without a continuous within-type law. **Next decisive test:** test whether the `PO` vs non-`PO` sign reversal persists *within* matched coda types on unseen Pacific recordings with independent caller assignment.
+Both `S01` and `S02` are familiar public catalogues; this is an exploratory reanalysis, not independent biological replication. `S02` lacks caller identities, tag motion, and direct-path audio verification, and `coda_type` mixtures within a clan can drive linear tempo-slowdown slopes even without a continuous within-type law. **Next decisive test:** test whether the `PO` vs non-`PO` scaling split persists *within* matched coda types on unseen Pacific recordings with independent caller assignment.
