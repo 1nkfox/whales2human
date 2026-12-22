@@ -348,5 +348,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-793 · Sustained regularity](longest-run.md) | External gain .40% with uncertainty crossing zero, negative average across held-out DSWP animals. | Condition run length on its pass count and test on additional tags. |
 | [T02 · A recent opening beats ordinary clicks on both May dates](marked-grid.md) | It lost on May 23. Waiting for three clicks hurt on both dates with the frozen fit. | Keep terminal clocks and require detection times available before the target. |
 | [T-798 · Earlier depth after even gaps](depth-trail.md) | All 12 updates worsened April forecasts. | Test independent arrivals and both depth directions. |
+| [T-800 · A rhythm change after the wearer joins in](intervening.md) | Five-second turn error increased on both later dates. Only one block offered paired evidence for both A openings. | Separate recent participation from long-term familiarity with independent caller locations and association histories. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

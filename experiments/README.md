@@ -18342,3 +18342,73 @@ error at that count, minimum over all counts and largest count beating
 history. Expect same-count minima .545, .027, .771 and 1.286 m and
 largest winning counts 8, none, 28 and 6.
 
+## T-800 Rhythm change and participation
+
+[Result](../theories/failed/intervening.md) · [Plan](intervening-plan.md) ·
+[Scorer](intervening.py) · [Independent calculation](intervening_check.py)
+
+Use Python 3.12 and a new directory outside the checkout. Keep original
+bytes. The scorer verifies [S19A at aab40e2](../SOURCES.md#s19a-retagged-deployment)
+against [this digest](pulse_turn_5s.sha256) and seven
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files against
+[inputs.sha256](inputs.sha256). The zip contains other deployments.
+Alternatively, put just the seven named MAT files (348 MB) in `$D/S06`
+from [Mendeley Data](https://data.mendeley.com/datasets/msvscjgtfp/2).
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir "$D/S06" "$D/retagged"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for tag in sw14_106a sw14_114b sw14_119a sw15_061b sw15_078a sw15_085a sw15_090a
+do
+    unzip -jn "$D/S06-v2.zip" "*${tag}prh10.mat" -d "$D/S06"
+done
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/intervening.py "$D" --panel early --details > "$D/early.out"
+"$P" -I experiments/intervening.py "$D" --panel later --details > "$D/later.out"
+"$P" -I experiments/intervening_check.py "$D" "$D/early.out" "$D/later.out"
+```
+
+Expect **205** early and **69** later endpoints. Date-average mean
+squared log errors (baseline / extra term) are **0.3582167 / 0.3700624**
+and **0.9040777 / 0.9300843**. Each `trial` line gives the block,
+prior A, B and current A line numbers (header = 1), local A role,
+order, 10 Hz issue index, pulse and thinning flags, rhythm change,
+observed degrees, log outcome, the two log forecasts and their squared
+errors. No hand matches. The second implementation uses decimal times,
+3D vectors, the largest gap-share change and augmented least squares.
+It requires the same keys, outcomes, changes, forecasts and losses
+within 1e−7. Largest differences here were below 4e−10. It also prints
+seven possible second-tag links to pairs of A openings.
+
+| One view per date | Early | Later |
+| --- | ---: | ---: |
+| Coda rows / declared clicks / reconstructible clicks | 1,702 / 9,715 / 9,665 | 760 / 4,305 / 4,273 |
+| REC blocks before / after | 51 / 16 | 50 / 20 |
+| Nonwearer starts | 1,088 | 419 |
+| No prior A in 15 s / no B in 30 s | 151 / 334 | 62 / 139 |
+| Tied start / short opening / disputed B | 5 / 33 / 0 | 4 / 0 / 5 |
+| Overlap or less than 200 ms clearance | 274 | 133 |
+| Competing click / possible copy | 77 / 1 | 7 / 0 |
+| Missing sensor window after release guard | 8 | 0 |
+| Scored endpoints / distinct component rows / distinct B rows | 205 / 411 / 118 | 69 / 150 / 46 |
+
+Exclusions count the first failure. Stop reconstructing clicks at the
+first missing or nonpositive gap. Treat S19A starts as recorder seconds,
+round to ns for arithmetic, and index 10 Hz samples from zero. Screen all
+12 opening clicks against other rows within 2 ms. Veto a possible copy
+starting within 1 s with all three gaps within 2 ms, through issue only.
+For offline assignment QC, use the other six tag views (530 rows) to
+veto B series also credited to another wearer on that date with equal
+length and every stored gap <2 ms apart. There were 37 disputed B rows
+on 119a and eight on 090a before selecting triples. Five otherwise
+pending triples hit this veto. Use the [W02 release guard](dive.py) for
+the entire movement window. All eight lost windows were on 106a.
+REC is an annotation block. It need not be an independent encounter.
+The later command reads early rows again for fitting only.
+

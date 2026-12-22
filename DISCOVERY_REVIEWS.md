@@ -998,3 +998,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#798](https://github.com/DenisSergeevitch/whales2human/pull/798). No discovery changed. [T-798](theories/failed/depth-trail.md) increased recipient depth error on reused paired recordings. Even hindsight failed at the same daily update counts. Caller identity and direct arrivals remain uncertain.*
 
+*Reviewed 2026-12-21 in [#800](https://github.com/DenisSergeevitch/whales2human/pull/800). No discovery changed. [T-800](theories/failed/intervening.md) raised the five-second turn forecast error on both later dates. This failed exploratory participation test leaves the timing findings and progress bar unchanged.*
+
