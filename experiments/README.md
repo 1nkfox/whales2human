@@ -39029,7 +39029,7 @@ Expect +1.23, p .0008, `together`. `after.py` was chosen after the score. `table
 
 ## Null bench
 
-[T-NEWPR](../tools/null-bench.md) needs NumPy only (run with Python 3.12.3 and
+[T-1674](../tools/null-bench.md) needs NumPy only (run with Python 3.12.3 and
 NumPy 2.3.5). The first two commands need no data. For the last two, set `D` to a
 folder outside the repository that holds the pinned
 [S01](../SOURCES.md#s01-dominica-dialogues) table as

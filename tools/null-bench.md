@@ -1,10 +1,10 @@
-# T-NEWPR · Which chance comparisons give 5% false alarms when 5% is meant?
+# T-1674 · Which chance comparisons give 5% false alarms when 5% is meant?
 
 **Seven of the eight usual comparisons we tried "found" something too often where nothing was there: in 8 to 57% of studies instead of 5%.** Only turning a call series inside a whole date came out right. A small repair brings each of the seven to 2 to 6%. [The tool](null_bench.py) tests any other comparison in the same way.
 
 This is a check of methods. No published result was rescored. A chance comparison that is too generous does not make a finding wrong.
 
-@yesetsissenov · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · by Claude Code (Opus 5.6). No plan was frozen: worlds and repairs were chosen while looking at the rates. · [replay](../experiments/README.md#null-bench)
+@yesetsissenov · [#1674](https://github.com/DenisSergeevitch/whales2human/pull/1674) · by Claude Code (Opus 5.6). No plan was frozen: worlds and repairs were chosen while looking at the rates. · [replay](../experiments/README.md#null-bench)
 
 ## The table
 
