@@ -38129,3 +38129,61 @@ agrees on every count and flag, so it checks the arithmetic and not the
 identity of the duplicated coda, which the clock offset above establishes.
 Its float cross-check reports the one spent tail that sits exactly on the
 0.10 ms threshold, which the first command does not count as far.
+
+## T-360 Joint search
+
+[Plan](joint-search-plan.md) · [Results](../theories/failed/joint-search.md)
+
+Save [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains)
+outside the checkout. Run from the root with standard Python 3.11+.
+
+```sh
+python -I experiments/joint_search.py ../Supplement_data.csv --rows
+```
+
+The script checks SHA-256. No manual classification. Expect primary
+differences −0.00260091 and +0.02642604 and joint count 4062/49284.
+Primary lines give windows, switches, matched switches, hits, switch
+rate, mean control rate, difference, distinct ending B marks in both
+arms, distinct control windows, maximum reuse and distinct B and A
+regular marks. Trial lines give B tag, B and A source keys, respective
+ages in ms, A buzz key (zero for continuation), ms to B end from s,
+block, nearby B buzz and quality flags. Match lines give B, A and buzz
+keys, ms to B end, outcome, control hits and control count. Phase lines
+give day, offset in ms, boundary and interior differences.
+
+A separate local calculation using decimal times and rational weights
+recovered all 7,613 nominal windows, both primary differences and the
+first-switch and control weighting checks.
+
+## T-367 Stroke halving
+
+[Plan](halving-plan.md) · [Evidence](../theories/current/halving.md)
+
+Save the pinned [S160W Supplementary_data.Rdata](../SOURCES.md#s160w-norway-2019-paired-tags)
+one directory above the checkout. In a fresh Python 3.14 environment
+run from the repository root.
+
+```sh
+python -m pip install rdata==1.0.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+python -I experiments/halving.py ../Supplementary_data.Rdata --details
+```
+
+SHA-256 checked before reading. POSIXct and POSIXt fallback warnings
+are expected. Use numeric times directly. No R execution or manual
+labels. Expect 86, 5, 8 and 8 matched cues and joint 5643522/7030400.
+
+Score lines give retained arm rows before sensitivity restrictions,
+cue count after restrictions, matched cues, hits, weighted control
+rate, difference, earlier difference, unique controls, maximum reuse
+and distinct positives. Match rows give B tag, B and A row, outcome,
+control hits and B control rows. Device codes give anchor then replica
+outcome. Support lines give five successive counts, earlier halvings,
+maximum earlier count and earlier decline rates for cues and controls.
+Offsets are in minutes.
+
+A separate local pass checked contiguity, selected A by time
+inequalities, enumerated eligible control rows directly and used
+rational weights. It reproduced all 107 match lists, outcomes,
+four primary contrasts and both device tables.
+

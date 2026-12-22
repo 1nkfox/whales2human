@@ -429,5 +429,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-175 · Paired buzz gaps](paired-lull.md) | Test gaps after confirmed starts on both wearers in new deployments. |
 | [T-181 · Buzz bins](buzz-bin.md) | Compare original audio audits at internal rate changes and test new pairs. |
 | [T-289 · Calf ascent](calf-ascent.md) | Compare first-year and older recipients of the same adult's clicks with synchronized pressure histories. |
+| [T-367 Stroke halving](halving.md) | Only one pair reached 20 matches. Test sharp reductions on synchronized motion records with pre-arrival trends. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
