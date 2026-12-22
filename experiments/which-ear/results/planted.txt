@@ -1,0 +1,8 @@
+Roll:  0 degrees found in 0.010 of sets
+Roll:  2 degrees found in 0.700 of sets
+Roll:  5 degrees found in 1.000 of sets
+Roll: 10 degrees found in 1.000 of sets
+Turn:  0 degrees found in 0.015 of sets
+Turn:  2 degrees found in 0.255 of sets
+Turn:  5 degrees found in 0.940 of sets
+Turn: 10 degrees found in 1.000 of sets
