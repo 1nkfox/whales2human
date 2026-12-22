@@ -1,4 +1,4 @@
-# T-1349 · Does the wearer start after another voice's onset has reached it? (plan)
+# T-NEW · Does the wearer start after another voice's onset has reached it? (plan)
 
 Owner: @maxoon-netizen. Agent: Claude Code (Opus 5.5) under the repository's [`$autoresearch`](../.agents/skills/autoresearch/SKILL.md) skill. **Frozen plan, committed before any statistic below is computed.** Later changes go in a dated *Revisions* section.
 

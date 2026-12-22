@@ -1,4 +1,4 @@
-# T-1349 · Does anything the other voices click predict when the tag wearer calls next? (plan)
+# T-NEW · Does anything the other voices click predict when the tag wearer calls next? (plan)
 
 Owner: @maxoon-netizen. Agent: Claude Code (Opus 5.5), run autonomously under the repository's [`$autoresearch`](../.agents/skills/autoresearch/SKILL.md) skill. **This file is the frozen plan. It is committed before any outcome is scored.** Later changes go in a dated *Revisions* section below and never overwrite this text.
 
