@@ -1,11 +1,12 @@
-"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions [--procs N] | --runs | --figure]
+"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions | --runs | --runs-test | --figure] [--procs N]
 
 Descriptions added to T-1315 after its plan was frozen: near codas on the beat by tag, by date and for other windows;
 whether the silence remains without them. DATA_DIR is the one of miscredit.py. --figure draws hidden-beat.svg: where
 hidden codas of the wearer, far codas and near codas lie between two codas of the wearer. --companions implements the
 plan's amendment: how often the readings mislead if other whales fall onto the wearer's beat more often than by chance.
 --runs repeats the count so that wrong labels in a row are found too: the neighbours of a coda are then taken from the
-codas of the wearer and of its own kind (near or far) together.
+codas of the wearer and of its own kind (near or far) together. --runs-test applies the plan's rule to that count, with
+wrong labels in runs of one, two and three.
 """
 
 import argparse
@@ -136,6 +137,59 @@ def runs(cohorts):
                 )
 
 
+def in_a_row(job):
+    name, kind, level, joins, run, number = job
+    rng = np.random.default_rng(
+        (mc.SEED, 11, number, run, *(round(1000 * x) for x in (level, joins)), *kind.encode(), *name.encode())
+    )
+    tags, got = mc.world(_JOB[name], rng, joins=joins, share=level if kind == "mistakes" else 0, run=run)
+    if kind != "mistakes":
+        tags = [hb.hold(t, rng, level, kind == "returns") for t in tags]
+    n, hit = np.sum([in_line(t, False) for t in tags], 0)
+    return hit / max(n, 1), *hb.statistics(tags)[1:], got
+
+
+def runs_test(cohorts, procs, each=200):
+    print("== The plan's rule with the count that finds mistakes in a row")
+    _JOB.update(cohorts)
+    for name, tags in cohorts.items():
+        n, hit = np.sum([in_line(t, False) for t in tags], 0)
+        seen = np.array([hit / n, *hb.statistics(tags)[1:]])
+        made = {}
+        cells = [("mistakes", f, j, run) for run in (1, 2, 3) for f in mc.SHARES for j in mc.JOINS]
+        cells += [(a, k, j, 1) for a in mc.ANSWERS for k in hb.KEPT for j in mc.JOINS]
+        with multiprocessing.get_context("fork").Pool(procs) as pool:
+            got = iter(pool.map(in_a_row, [(name, *c, i) for c in cells for i in range(each)], chunksize=20))
+        for kind, level, j, run in cells:
+            made[name, kind if kind != "mistakes" else f"runs of {run}", level, j, 0] = np.array(
+                [next(got) for _ in range(each)]
+            )
+        print(
+            f"  {name}, real: {100 * seen[0]:.1f}% of the near codas in line; starts after near codas {np.exp(seen[1]):.2f}"
+        )
+        for run in (1, 2, 3):
+            w = hb.alike(made, name, (f"runs of {run}",), seen, hb.BEATS)
+            p = (1 + (w[:, hb.SILENCE] <= seen[hb.SILENCE]).sum()) / (1 + len(w))
+            mid, low, high = np.exp(np.percentile(w[:, hb.SILENCE], (50, 5, 95)))
+            a, b = 100 * np.percentile(w[:, hb.SHARE], (5, 95))
+            deep = np.concatenate([x for k, x in made.items() if k[1] == f"runs of {run}"])
+            deep = deep[np.argsort(np.abs(deep[:, hb.SILENCE] - seen[hb.SILENCE]))[: len(deep) // mc.MATCHED]]
+            print(
+                f"    wrong labels in runs of {run}: with as many in line, {a:.1f} to {b:.1f}% wrong labels and starts of {mid:.2f} ({low:.2f}-{high:.2f}), p {p:.4f}; "
+                + "with as deep a silence, {:.0f}% ({:.0f}-{:.0f}) in line".format(
+                    *(100 * np.percentile(deep[:, hb.BEATS], (50, 5, 95)))
+                )
+            )
+        w = hb.alike(made, name, mc.ANSWERS, seen, hb.SILENCE)
+        p = (1 + (w[:, hb.BEATS] >= seen[hb.BEATS]).sum()) / (1 + len(w))
+        print(
+            "    holding back after near codas, with as deep a silence: {:.0f}% ({:.0f}-{:.0f}) in line, ".format(
+                *(100 * np.percentile(w[:, hb.BEATS], (50, 5, 95)))
+            )
+            + f"p {p:.4f}"
+        )
+
+
 def on(x, window=hb.BEAT):
     return (x.min(1) > window[0]) & (x.max(1) < window[1]) if len(x) else np.zeros(0, bool)
 
@@ -232,11 +286,14 @@ def main():
     ap.add_argument("--figure", action="store_true")
     ap.add_argument("--companions", action="store_true")
     ap.add_argument("--runs", action="store_true")
+    ap.add_argument("--runs-test", action="store_true")
     ap.add_argument("--procs", type=int, default=1)
     args = ap.parse_args()
     cohorts = mc.load(args.data)
     if args.figure:
         return figure(cohorts["S19A"])
+    if args.runs_test:
+        return runs_test(cohorts, args.procs)
     if args.runs:
         return runs(cohorts)
     if args.companions:
