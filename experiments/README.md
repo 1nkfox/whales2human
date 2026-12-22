@@ -10501,6 +10501,28 @@ python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
 
 Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
 
+## A companion falls silent
+
+[T-1229](../theories/current/companion-stop.md) · [plan and definitions](companion-stop/plan.md) ·
+[expected output](companion-stop/output.txt). Input: `clall.txt` of
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (417 MB), linked under Related Files in the
+supplement and saved as `$D/S429C/clall.txt`. Every script checks its SHA-256. No manual steps.
+
+```sh
+D="$HOME/whales2human-inputs"
+P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 python -I)
+"${P[@]}" experiments/companion-stop/companion_stop.py "$D/S429C/clall.txt" --plan
+"${P[@]}" experiments/companion-stop/companion_stop.py "$D/S429C/clall.txt"
+"${P[@]}" experiments/companion-stop/checks.py "$D/S429C/clall.txt"
+"${P[@]}" experiments/companion-stop/recount.py "$D/S429C/clall.txt"
+```
+
+`--plan` prints the counts and the planted effects and never scores the true clock. Expect 43 cases on seven dates,
+an effect of −1.27 minutes and p = .0376. The checks begin with −0.83 and p = .101 against shuffled dives, then −1.02 and p = .153 against the
+listener's other dives. `checks.py` takes about a minute on a laptop, the others less.
+[recount.py](companion-stop/recount.py) is the independent recount written from the plan alone. It needs pandas and gives
+the same cases, −1.26 minutes and p = .0395.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·
@@ -13510,6 +13532,13 @@ same 2,874 targets as T-547, ordered flags gave .472404 mean loss
 against .473854 after averaging all orders. A +15 s shift reversed
 the gain. [Recount](buzz-order/check.py) all three clocks and
 [swap the clock direction](buzz-order/clocks.py) with the tags.
+
+## Weighting recent feeding buzzes
+
+[T-1226](../theories/failed/buzz-weights.md) · [plan](buzz-weights/plan.md) · [replay, checks and proof](buzz-weights/README.md).
+On 2,871 common targets, recent marks helped under all 81 clock settings.
+Only six gains met the .001 minimum. Even allowing any order of the
+five bounded weights left the worst gain below .000886.
 
 ## Within-dive buzz timing
 
@@ -30933,3 +30962,88 @@ and four model sets, flanking links and all 4,242 single-tag decisions.
 It prints the effect of weighting, dropping zero-event dates and
 reversing the outcomes. It does not rescore alternate clocks or the
 buzz depth comparison.
+
+## Activity switch
+
+[T02 report](../theories/failed/activity-switch.md) · [Plan](activity-switch-plan.md)
+· [Scorer](activity_switch.py) · [Separate replay](activity_switch_check.py)
+
+Run from the root with Python 3.13 (tested 3.13.7) and curl. Set `D`
+to a new empty absolute directory outside the clone. The only downloads
+for the main result are the two Norwegian tables from
+[Isojunno and the field teams](../SOURCES.md#s148m-norwegian-minute-records)
+and [Wensveen et al.](../SOURCES.md#s160w-norway-2019-paired-tags).
+Both readers check the pinned hashes. No hand alignment. Keep the
+per-window audit local and use fresh output names on repeat runs.
+
+~~~sh
+python3.13 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 rdata==1.1.0 pyreadr==0.5.9 pandas==3.1.2 xarray==2026.12.0 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$PY" -I experiments/activity_switch.py "$D" --tags-only --audit "$D/tags.jsonl"
+"$PY" -I experiments/activity_switch_check.py "$D" "$D/tags.jsonl"
+~~~
+
+The scorer uses the [T-368 reader and logistic fit](buzz-direction/score.py).
+Both histories include five bins. Use B's three older start flags and
+its recent stable state. For Norway use the endpoint depth, log of
+one plus nonnegative depth, last signed and absolute vertical step,
+net motion, total vertical travel, last and mean stroke rates. Context
+adds the corresponding A movements, lag and absolute depth difference.
+It also gets A's oldest flag, k and k times B's state. The final A state
+is determined by eligibility. Of the three A bins preceding that final
+one, k are in B's state. Add `log(1.5) × (fresh − k/3)` to the context
+log odds. For the older comparison substitute the first of those three
+bins for the third. The binary variable in each case records agreement
+with B's current state. Standardize on the training rows only. Fit
+summed logistic loss with slope penalty 10, unpenalized intercept.
+
+Each group line shows forecasts, switches, rows in cells with both
+flags and four mean squared errors (B alone, context, fresh, older).
+On the four 2019 pairs expect 338 forecasts and 88 switches, 0.20643962
+to 0.20544413, 176/999 matching shifts. Each group has equal weight.
+Clock perturbations are tenths of a second. The checker uses the
+[T-1006 second reader](buzz-timing/check.py) with pyreadr, arithmetic
+time offsets and BFGS to check each primary forecast. It uses rdata
+for the R row labels. Its four additional losses are post hoc running
+rates before and after the same update, first on selected windows,
+then on B history alone (0.17476825 to 0.17453939). The 30-minute
+control gives 134/999. No raw tracks or source data are included.
+
+For the separate coda analysis add the following original files under
+`D`. The code checks only the referenced SHA-256 values.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) `S01/sperm-whale-dialogues.csv`
+  from [inputs](inputs.sha256), [S19A](../SOURCES.md#s19a-retagged-deployment)
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv` from
+  [the identity manifest](audience-identity.sha256) and
+  [S81A](../SOURCES.md#s81a-april-annotations) `S81A/Shane_Annotations.xlsx`
+  (ledger hash in the scorer).
+- [S04](../SOURCES.md#s04-may-recordings) `S04/` with all 30 May
+  worksheet and FLAC pairs, [21 from May 20](#paired-tag-snr)
+  and `sw143a_Coda_1` through `_9`. Verify the union of
+  [inputs](inputs.sha256), [audio](may-audio.sha256) and
+  [additional views](sensor-shape.sha256). Only FLAC durations are used.
+- Optional `--clips` verifies [S07](../SOURCES.md#s07-wham-clips)
+  `S07/1.wav` through `1501.wav` from [clips](lead-runs/clips.sha256)
+  and [more](lead-runs/more.sha256) and all 33 [S62R](../SOURCES.md#s62r-remote-codas)
+  `Remote/*.xls` in [paired-opening](paired-opening.sha256).
+
+~~~sh
+"$PY" -I experiments/activity_switch.py "$D" --clips --audit "$D/all.jsonl"
+~~~
+
+The first mark of each exact REC starts the grid (file zero for May).
+Split sw061b00 by S01 section within 0.1 ms as in
+[#1028](half-second/sections.py). Use half-open bins. Flag a window
+if a role is missing or another same-day tag has a focal sequence
+of equal length within 2 ms on every gap. For S01, S19A and S81A
+also flag nonpositive gaps and sums off duration by over 0.5 ms. Check all May views before
+omitting b19/21/26. B is Whale 1 for S01 or explicit Focal otherwise.
+One other stream pools the remaining labels. Expect 644, 601, 603
+and 58 forecasts respectively at the original grid origin. Audit
+locators are R rows in Norway and zero-based bins per section for
+codas. The half-step rerun uses its own grid.
+
