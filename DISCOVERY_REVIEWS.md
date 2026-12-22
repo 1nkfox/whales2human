@@ -1800,6 +1800,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1093](https://github.com/DenisSergeevitch/whales2human/pull/1093). No discovery changed. A pre-registered [forecast](theories/failed/unit-arrival.md) of another unit's next-day presence from identity-coda share failed on 40 reserved dates (−0.0052 nats per date, p = 0.363). The progress bar is unchanged and the listener stage stays at 0/4. Updated 2026-12-22: a transfer check on the 2019–20 catalogue was not scorable (at most 8 qualifying dates against a minimum of 25), so nothing was scored.*
 
+2026-12-22 · @weals-theater · [#1547](https://github.com/DenisSergeevitch/whales2human/pull/1547). No discovery changed. [T-1547](theories/failed/coda-1547.md) After A resumed regular spacing, B’s orientation forecast lost to shared motion history and a rotated cue. Source and reception remain uncertain.
+
 2026-12-22 · @weals-theater · [#1095](https://github.com/DenisSergeevitch/whales2human/pull/1095). No discovery changed. [T-1095](theories/current/coda-1095.md) The later panel had one usable conflict and the proposed predictor lost to all three controls on the early panel.
 
 2026-12-22 · @weals-theater · [#1096](https://github.com/DenisSergeevitch/whales2human/pull/1096). No discovery changed. [T-1096](theories/failed/coda-1096.md) The release contains no qualifying adjacent copies at these lengths. Zero runs lack annotations and cannot identify the cause or explain marked clicks.
