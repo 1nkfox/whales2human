@@ -1,4 +1,4 @@
-# Most clicks in large-class visits in the Gulf have no class label
+# Most click bins in large-class visits in the Gulf have no class label
 
 22 December 2026, @yesetsissenov, [#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665). A note on the data of [T-397](../../theories/failed/gulf-presence.md). Exploratory. No visit length from 2014 to 2017 was read.
 
@@ -15,6 +15,8 @@ Mean share of bins with clicks but no label, per visit:
 | small (presumed female groups) | 3% of 1,201 visits | 3% of 1,088 | 2% and 5% |
 | middle | 19% of 125 | 14% of 133 | 10% and 24% |
 | large (presumed adult males) | **63% of 40** | **64% of 85** | 53% and 73% |
+
+These are shares of bins, not of clicks. Unlabelled bins are the quiet ones: they hold 24% of the clicks of the early large-class visits and 33% in the later ones (39% and 47% as a mean over visits). For the small class it is 2% as a mean and under 0.5% of all clicks.
 
 Most bins are unlabelled in 33 of the 40 early large visits and 62 of the 85 later ones. In the later years the share is 58% to 66% at each site. Without visits, giving each bin the class of the nearest label within 3 h, the large class still lacks labels in 37% to 58% of bins, by year, and the small class in 2% to 6%.
 
@@ -49,7 +51,9 @@ Every version stays far below the 30 warnings its plan asked for, and in every v
 | gap of 6 h | 1.34 (0.86 to 2.11) |
 | 3 h, unlabelled clicks dropped | 2.19 (1.36 to 3.53) |
 
-The last row alone would have looked like a finding. In 200 draws of small visits renamed large, dropping unlabelled clicks never raised the ratio by as much (median 1.3 times, against 2.2).
+The last row alone would have looked like a finding. As a control we took the small-class visits alone and renamed 40 of them large, as many per site as there are real ones. In 200 such draws dropping unlabelled clicks left the ratio where it was (1.01 times, median, and 1.19 at most), against 2.20 for the real large class. Few of their bins lack a label, so the control shows that chance does not make the jump. It does not test the cause.
+
+*Corrected on 22 December 2026 after review by @DenisSergeevitch: the first version of this control left the 40 real large-class visits in the renamed group and gave a median of 1.3. The title said "clicks" for "click bins".*
 
 ## Using these labels
 

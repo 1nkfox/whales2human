@@ -6669,11 +6669,27 @@ the examples and detector design in
   interval groups annotated by Solsona-Berga and Posdaljian.
   Use these as interpretation limits and note the MC move.
   No assumption of exact correspondence to the later paper's labels.
-- **Alba Solsona-Berga and colleagues** (2024),
-  [Marine Ecology Progress Series 746:121–140](https://doi.org/10.3354/meps14693).
+- **Alba Solsona-Berga, Kaitlin E. Frasier, Natalie Posdaljian,
+  Simone Baumann-Pickering, Sean Wiggins, Melissa Soldevilla,
+  Lance Garrison and John A. Hildebrand** (2024), [Accounting for
+  sperm whale population demographics in density estimation using
+  passive acoustic monitoring](https://doi.org/10.3354/meps14693).
+  Marine Ecology Progress Series 746:121–140. Open access,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Uses the 2022 classes, counts unassigned bins by site (Table 2)
   and warns that few clicks leave middle and large classes
-  unassigned. Link only.
+  unassigned. Linked, not copied.
+- **Searched by keyword for a share of unassigned bins by class,
+  none found:** the two papers above, Posdaljian et al. (2022),
+  [Changes in sea ice and range expansion of sperm whales in the
+  eclipse sound region of Baffin Bay, Canada](https://doi.org/10.1111/gcb.16166),
+  CC BY-NC; Posdaljian et al. (2024), [Sperm whale demographics in
+  the Gulf of Alaska and Bering Sea/Aleutian Islands: An overlooked
+  female habitat](https://doi.org/10.1371/journal.pone.0285068),
+  CC BY; Solsona-Berga et al. (2026), [Shifting responses of
+  goose-beaked whales (Ziphius cavirostris) to long-standing naval
+  sonar exposure opens new perspectives for research and
+  mitigation](https://doi.org/10.1038/s41598-026-59072-y), CC BY 4.0.
 - **Missing labels.** 23,110 of 311,227 bins with clicks have no
   class flag. On average 63–64% of click bins in a visit of the
   large class have none, 3% in one of the small class. An empty

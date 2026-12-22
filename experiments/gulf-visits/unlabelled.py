@@ -104,6 +104,9 @@ if __name__ == "__main__":
             pooled = (rows[np.concatenate([g for *_, g in w]), 3] <= 0).mean()
             print(f"{lo}-{hi} {name:6s} {len(w):4d} visits  {q.mean():4.0%} ({pooled:4.0%})  mostly unlabelled {(q > .5).sum()}  | by site",
                   *(f"{SITES[s]} {np.mean(share([x for x in w if x[0] == s], rows)):.0%} of {sum(x[0] == s for x in w)}" for s in range(3) if any(x[0] == s for x in w)))
+            n = [rows[g, 2] * np.c_[rows[g, 3] <= 0, np.ones(len(g))].T for *_, g in w]
+            print("   of the clicks, in bins without a label: mean over visits "
+                  f"{np.mean([a.sum() / b.sum() for a, b in n]):.0%}, pooled {sum(a.sum() for a, _ in n) / sum(b.sum() for _, b in n):.0%}")
         for y in range(lo, hi + 1):
             print("  ", y, *(f"{name} {np.mean(z):.0%} of {len(z)}  " for c, name in NAMES.items()
                              if len(z := share([x for x in v if x[1] == c and year[x[2][0]] == y], rows))))

@@ -2,15 +2,21 @@ rows 1639263 | with clicks 311227 | no label 23110 | flags not known 8 | two or 
 
 1. Bins with clicks but no label inside a visit, by class of the visit: mean over visits (all bins pooled)
 2010-2013 small  1201 visits    3% (  2%)  mostly unlabelled 20  | by site DT 1% of 170 GC 2% of 468 MC 5% of 563
+   of the clicks, in bins without a label: mean over visits 2%, pooled 0%
 2010-2013 middle  125 visits   19% ( 18%)  mostly unlabelled 23  | by site DT 7% of 35 GC 17% of 47 MC 30% of 43
+   of the clicks, in bins without a label: mean over visits 10%, pooled 6%
 2010-2013 large    40 visits   63% ( 58%)  mostly unlabelled 33  | by site DT 62% of 20 GC 46% of 4 MC 68% of 16
+   of the clicks, in bins without a label: mean over visits 39%, pooled 24%
    2010 small 3% of 159   middle 24% of 23   large 63% of 4  
    2011 small 2% of 373   middle 16% of 30   large 53% of 10  
    2012 small 4% of 399   middle 17% of 33   large 62% of 16  
    2013 small 4% of 270   middle 20% of 39   large 73% of 10  
 2014-2017 small  1088 visits    3% (  2%)  mostly unlabelled 23  | by site DT 3% of 154 GC 4% of 356 MC 2% of 578
+   of the clicks, in bins without a label: mean over visits 2%, pooled 0%
 2014-2017 middle  133 visits   14% ( 12%)  mostly unlabelled 18  | by site DT 9% of 49 GC 13% of 51 MC 21% of 33
+   of the clicks, in bins without a label: mean over visits 7%, pooled 3%
 2014-2017 large    85 visits   64% ( 62%)  mostly unlabelled 62  | by site DT 58% of 21 GC 65% of 53 MC 66% of 11
+   of the clicks, in bins without a label: mean over visits 47%, pooled 33%
    2014 small 2% of 260   middle 10% of 32   large 66% of 17  
    2015 small 3% of 402   middle 15% of 45   large 60% of 11  
    2016 small 5% of 287   middle 16% of 38   large 64% of 48  
