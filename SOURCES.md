@@ -1344,7 +1344,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1403](https://github.com/DenisSergeevitch/whales2human/pull/1403) | [T02 · Click positions across receivers](theories/failed/cross-phase.md) | Reused Gubnitsky, Mevorach, Gero, Gruber and Diamant, Project CETI and DSWP [S04](#s04-may-recordings). Seven worksheets and four recordings from the same two tags on 20 May 2018. No audio or worksheets bundled. |
 | 2026-12-22 | @Danikanik · [#1434](https://github.com/DenisSergeevitch/whales2human/pull/1434) | [Ending together](theories/failed/end-together.md) | Reuse [S06](#s06-depth-and-posture) p and fs of 11 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b), hashes in [inputs.sha256](experiments/end-together/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). [dives-061.csv](experiments/end-together/dives-061.csv) includes start, turn and end of 13 dives of 061b and 061c (Jacobs et al., CC BY 4.0). No traces included. |
 | 2026-12-22 | @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) | [Hush, then call](theories/current/hush-then-call.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z and [S19A](#s19a-retagged-deployment) Tag, TsTo and Focal for 106a, 106b, 114b, 085a, 097a, 100a, 100b, 103a and 115b, both at pinned checksums. The same for nine tags of five earlier dates, with [S06](#s06-depth-and-posture) p and fs, to set and check the estimate of the departure. Counts only, no times included. |
-| 2026-12-22 | @Danikanik · [#PR](PRURL) | [Taking turns at the surface](theories/failed/dive-in-turns.md) | First use of [S-GOC](#s-goc-gulf-of-california-depth-tags), depth of eight whales tagged 27 March and 2 April 2007, GPS for distances. Both dates now count as development. Hashes in [inputs.sha256](experiments/dive-in-turns/inputs.sha256). CC0, no traces included. |
+| 2026-12-22 | @Danikanik · [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540) | [Taking turns at the surface](theories/failed/dive-in-turns.md) | First use of [S-GOC](#s-goc-gulf-of-california-depth-tags), depth of eight whales tagged 27 March and 2 April 2007, GPS for distances. Both dates now count as development. Hashes in [inputs.sha256](experiments/dive-in-turns/inputs.sha256). CC0, no traces included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6922,9 +6922,9 @@ Metadata search only; no separate data license obtained. No article text, source
 
 **Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios and Tomas M. Follett** (2019), [Data from: Sperm whale dive behavior characteristics derived from intermediate-duration archival tag data](https://doi.org/10.5441/001/1.rj857167), Movebank Data Repository, CC0 1.0.
 Paper: Ladd Irvine, Daniel M. Palacios, Jorge Urbán and Bruce Mate (2017), [Ecology and Evolution 7, 7822–7837](https://doi.org/10.1002/ece3.3322).
-Read 22 December 2026 for [#PR](PRURL).
+Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540).
 
 - Depth once a second in steps of 1 m and Fastloc GPS, times in UTC. No sound, no acceleration.
 - Ten recovered tags. Tagged 27 March 2007: 4405963, 4405841, 4405843, 4400837, mostly within about 2 km of each other while their records overlap in the first two days. Tagged 2 April 2007: 4400829, 4405883, 4405910, 4405922, mostly kilometres apart. The two tags of 2008 do not overlap.
 - The table `accessory` of 4405963 has 4 breaks, the longest 50 s. The other nine have none.
-- Used by the project so far: both dates of 2007 in [T-NEW](theories/failed/dive-in-turns.md).
+- Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).

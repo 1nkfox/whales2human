@@ -1,11 +1,11 @@
-# T-NEW · Companions did not take turns at the surface, and what brought them up together was strongest just after tagging
+# T-1540 · Companions did not take turns at the surface, and what brought them up together was strongest just after tagging
 
 **Taking turns is not supported.** Four sperm whales hunted close together in the Gulf of California. They were up at the same time more than chance predicts, not less: +1.23 minutes per joint hour (chance +.05, −.47 to +.66, p = .0008). By the rule fixed before scoring this reads "together".
 
 **That is not yet a finding about natural behaviour.** Most of the excess lies in the first six hours of the window, which opened 0.4 to 1.6 hours after the whales were tagged. Without those hours it falls to +.50 and is no longer shown (p = .14).
 A shared reaction to the boat and the tags would leave the same pattern.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/dive-in-turns/plan.md)
+@Danikanik · [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/dive-in-turns/plan.md)
 · [output](../../experiments/dive-in-turns/output.txt) · [replay](../../experiments/README.md#dive-in-turns)
 
 ## Why we asked
