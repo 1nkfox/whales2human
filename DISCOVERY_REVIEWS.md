@@ -1798,6 +1798,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#823](https://github.com/DenisSergeevitch/whales2human/pull/823). No discovery changed. [T-823](theories/current/coda-823.md) The list has denser sampling than its control and every prediction needs the future flank. No listener claim changes.
 
+2026-12-22 · @weals-theater · [#1548](https://github.com/DenisSergeevitch/whales2human/pull/1548). No discovery changed. [T-1548](theories/failed/coda-1548.md) The pooled rescue rate concealed six failures by date. Spans alone sufficed on these selected pairs at their observed spacing. No actual annotation error inferred.
+
 *Reviewed 2026-12-22 in [#1093](https://github.com/DenisSergeevitch/whales2human/pull/1093). No discovery changed. A pre-registered [forecast](theories/failed/unit-arrival.md) of another unit's next-day presence from identity-coda share failed on 40 reserved dates (−0.0052 nats per date, p = 0.363). The progress bar is unchanged and the listener stage stays at 0/4. Updated 2026-12-22: a transfer check on the 2019–20 catalogue was not scorable (at most 8 qualifying dates against a minimum of 25), so nothing was scored.*
 
 2026-12-22 · @weals-theater · [#1547](https://github.com/DenisSergeevitch/whales2human/pull/1547). No discovery changed. [T-1547](theories/failed/coda-1547.md) After A resumed regular spacing, B’s orientation forecast lost to shared motion history and a rotated cue. Source and reception remain uncertain.
