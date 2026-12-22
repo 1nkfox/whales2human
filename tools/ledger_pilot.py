@@ -23,7 +23,30 @@ from pathlib import Path
 PR_FILE_RE = re.compile(r"^(\d+)\.md$")
 DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 OWNER_RE = re.compile(r"@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")
-LINK_RE = re.compile(r"\]\(([^)#]+)")
+INLINE_LINK_RE = re.compile(r"\]\(([^)]+)\)")
+REF_DEF_RE = re.compile(r"^\s*\[[^\]]+\]:\s*(\S+)", re.MULTILINE)
+
+
+def extract_markdown_targets(text: str) -> list[str]:
+    """Extract link destinations from inline links (stripping titles/anchors) and ref definitions."""
+    cleaned = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    cleaned = re.sub(r"`[^`]*`", "", cleaned)
+    targets: list[str] = []
+    for raw in INLINE_LINK_RE.findall(cleaned):
+        dest = raw.strip()
+        if dest.startswith("<"):
+            end = dest.find(">")
+            dest = dest[1:end] if end != -1 else dest[1:]
+        else:
+            dest = dest.split()[0] if dest.split() else ""
+        dest = dest.split("#", 1)[0].strip()
+        if dest:
+            targets.append(dest)
+    for raw in REF_DEF_RE.findall(cleaned):
+        dest = raw.strip().strip("<>").split("#", 1)[0].strip()
+        if dest:
+            targets.append(dest)
+    return targets
 
 SHARED_LEDGERS = frozenset({
     "DISCOVERY_REVIEWS.md",
@@ -407,31 +430,34 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
     #    and check theories/failed/README.md row column count if modified
     if base:
         mb = run_git(root, ["merge-base", base, "HEAD"])
-        if mb.returncode == 0:
+        if mb.returncode != 0:
+            errors.append(f"could not resolve --base ref '{base}': {mb.stderr.strip()}")
+        else:
             diff = run_git(root, ["diff", "--name-only", mb.stdout.strip(), "HEAD"])
-            changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
-            for rel in changed_files:
-                if rel == "theories/failed/README.md":
-                    ftxt = (root / rel).read_text(encoding="utf-8")
-                    t_pat = re.compile(rf"\bT-{pr_num}\b")
-                    frows = [ln for ln in ftxt.splitlines() if ln.strip().startswith("|") and (t_pat.search(ln) or pr_url in ln)]
-                    for row in frows:
-                        cols = split_markdown_row(row)
-                        if len(cols) != 3:
-                            errors.append(f"theories/failed/README.md: row for PR #{pr_num} has {len(cols)} columns (expected 3)")
-                if rel in SHARED_LEDGERS or not rel.endswith(".md"):
-                    continue
-                md_path = root / rel
-                if not md_path.exists():
-                    continue
-                raw_md = re.sub(r"```.*?```", "", md_path.read_text(encoding="utf-8"), flags=re.DOTALL)
-                raw_md = re.sub(r"`[^`]*`", "", raw_md)
-                for target in LINK_RE.findall(raw_md):
-                    if target.startswith(("http://", "https://", "mailto:")):
+            if diff.returncode != 0:
+                errors.append(f"git diff against '{base}' failed: {diff.stderr.strip()}")
+            else:
+                changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
+                for rel in changed_files:
+                    if rel == "theories/failed/README.md":
+                        ftxt = (root / rel).read_text(encoding="utf-8")
+                        t_pat = re.compile(rf"\bT-{pr_num}\b")
+                        frows = [ln for ln in ftxt.splitlines() if ln.strip().startswith("|") and (t_pat.search(ln) or pr_url in ln)]
+                        for row in frows:
+                            cols = split_markdown_row(row)
+                            if len(cols) != 3:
+                                errors.append(f"theories/failed/README.md: row for PR #{pr_num} has {len(cols)} columns (expected 3)")
+                    if rel in SHARED_LEDGERS or not rel.endswith(".md"):
                         continue
-                    resolved = (md_path.parent / target).resolve()
-                    if not resolved.is_relative_to(root) or not resolved.exists():
-                        errors.append(f"{rel}: broken relative link '{target}'")
+                    md_path = root / rel
+                    if not md_path.exists():
+                        continue
+                    for target in extract_markdown_targets(md_path.read_text(encoding="utf-8")):
+                        if target.startswith(("http://", "https://", "mailto:")):
+                            continue
+                        resolved = (md_path.parent / target).resolve()
+                        if not resolved.is_relative_to(root) or not resolved.exists():
+                            errors.append(f"{rel}: broken relative link '{target}'")
 
     if errors:
         for err in errors:
