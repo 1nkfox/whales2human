@@ -2,20 +2,20 @@
 
 T-1647 · owner @yesetsissenov with Claude · [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) · exploratory, no plan was public before the count
 
-**In 71 minutes of open tag sound from two days in May 2018, the published sheets leave out at least 11% of codas of 4 to 10 clicks: 13% on one day, 2% on the other. No error range can be given from two days. Almost none of the missing ones are loud: about 1% among codas more than 55 dB above the background.** Two AI judges checked the finds. No person has.
+**In 71 minutes of open tag sound from two days in May 2018, the published sheets, made by a detector and checked by hand, lack about 10% of the codas of 4 to 10 clicks that we can find: 11% by two blind AI judges, 10% by counts against reversed time. By the judges it is 13% on one day and 2% on the other, and no error range can be given from two days. Most are quiet codas of whales other than the wearer. Among codas more than 55 dB above the background about 1% are missing.** Three AI judges checked the finds, all of one kind of model. No person has.
 
 ## Limits first
 
-- **Two days that disagree**, three days apart, so one encounter by our 3-day rule. 13% on 20 May, 2% on 23 May. The 11% describes these recordings. It is not a rate for other years or other tables. Drawing the files again, with overlapping views kept together, gives 4.8 to 16.3%. That shows how uneven the files are. It is not an error range, because files of one day are not independent. We first gave such a range as 95% uncertainty, and that was wrong.
-- **The judges are two AI agents of the same kind of model.** They can share a blind spot. Their agreement is not an expert's.
+- **Two days that disagree**, three days apart, so one encounter by our 3-day rule. 13% on 20 May, 2% on 23 May. The share describes these recordings. It is not a rate for other years or other tables. Drawing the files again, with overlapping views kept together, gives 4.8 to 16.3%. That shows how uneven the files are. It is not an error range, because files of one day are not independent. We first gave such a range as 95% uncertainty, and that was wrong.
+- **The judges are three AI agents of the same kind of model.** They can share a blind spot. Their agreement is not an expert's.
 - **Three recordings hold 67% of the misses** (sw140b 27, 28 and 36). Without them the share is 5%.
 - **The sheets used by most listener tests are better.** They mark the wearer. Those 19 sheets lack 6%, and 2.3% without sheet 27. The eight sheets with no wearer mark lack 20%.
-- **"At least" holds only if the judges are right.** The search is nearly deaf below 20 dB, so it misses more than it finds. But if only the answer "yes" counts, and not "probable", the share is 9%.
+- **The share leans on the judges.** They accept nearly every find with the 1+1+3 rhythm and about 4 in 10 of the others. A floor that needs no judge is 7%, from that rhythm alone. If only the answer "yes" counts, and not "probable", the share is 9%. The search is nearly deaf below 20 dB, so more may be missing than it finds. We first wrote "at least 11%". That was too strong.
 - **The second judge mistyped four answers** and corrected them after opening the key, from notes written before. One concerns a find: "yes" became "probable". The count of accepted finds is 101 either way. [Both versions](../../experiments/missed-codas/answers.csv) are kept.
 - **The second judge knew the first estimate** (18%) and that faint codas were said to be missed more often.
 - **The clips were chosen because they hold codas.** Long quiet stretches are untested.
 
-This is not a complaint about the sheets. [Gubnitsky and colleagues](../../SOURCES.md#s04-may-recordings) made them to teach and test a detector. We found no promise that they are complete.
+This is not a complaint about the sheets. [Gubnitsky and colleagues](../../SOURCES.md#s04-may-recordings) found the 2018 codas with their automatic detector and then verified them by hand. They report 843, and the 30 sheets hold 847 rows. The paper does not say the sheets are complete. We first wrote here that the sheets were made to teach and test a detector. That was wrong.
 
 ## What was counted
 
@@ -55,7 +55,7 @@ One accepted find lies on the edges of a listed coda and is not counted, so 101 
 
 The sound of the clicks played backwards in order should hold no codas, so it shows how often chance makes one. The same search finds 105 there on 20 May and 1 on 23 May. In true order it finds 159 and 8.
 
-That looks bad for 20 May, but the control is not clean. **39 of the 105 are accepted finds read backwards**: they share at least half their clicks. An evenly spaced coda survives reversal. Judge two, blind, accepted 15 of 16 items of that sort and 1 of 29 others. Taking off an error of 1 in 29 lowers the share from 11.0% to 10.8%.
+That looks bad for 20 May, but the control is not clean. **39 of the 105 are accepted finds read backwards**: they share at least half their clicks. An evenly spaced coda survives reversal. Judge two, blind, accepted 15 of 16 items of that sort and 1 of 29 others. Taking off an error of 1 in 29 lowers the share from 11.0% to 10.8%. Counting alone, without a judge, gives [9.8%](#third-judge-and-counts-without-a-judge-22-december-2026).
 
 The judge also saw 13 reversed groups that the rules for true finds would have thrown out: 11 with a score under zero (none accepted) and 2 dropped by the screens (both accepted). They are left out here. We first counted them, which gave 3 of 42 and 10.6%.
 
@@ -64,11 +64,44 @@ The judges agree poorly on reversed finds (12 of 17, kappa .21), which is one mo
 ## Other explanations
 
 - **Echoes.** None of the 101 accepted finds trails a louder copy of itself at one delay of 15 to 600 ms. The check recovered 40 of 40 planted copies.
-- **Whales too far away to matter.** Possible for the faint ones. The claim is about the sheet, not about what the tagged whale heard or answered.
+- **Whales too far away to matter.** Likely for many: where the wearer is marked, 36 of 43 finds are at least 6 dB below its quietest coda. The sheets do list codas of other whales, and we found no rule in the paper that leaves out distant ones. The claim is about the sheet, not about what the tagged whale heard or answered.
 - **Two tags, no search and no judge.** On 20 May two pairs of clips overlap. Of 64 codas listed on one tag and heard on the other, 4 have no row there (6%).
 - **The other tag as a witness.** Nine faint finds could be looked up on it. All their clicks are there, but judge two had rejected every one. One accepted find is listed in the other tag's sheet.
 
 Marks missing from these sheets were seen before: four loud codas in [#404](https://github.com/DenisSergeevitch/whales2human/pull/404), 39 and 36 faint groups in [#888](https://github.com/DenisSergeevitch/whales2human/pull/888) and [#997](https://github.com/DenisSergeevitch/whales2human/pull/997). New here are the rate by loudness, all 30 recordings, the decoys and the blind judging. Open [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) finds whole exchanges missing at the surface in another table, S19A.
+
+## Third judge and counts without a judge (22 December 2026)
+
+A separate agent checked this page with its own click detector, pictures and [rule](../../experiments/missed-codas/judge-3-rule.txt), [fixed](../../experiments/missed-codas/judge-3.sha256) before any picture was drawn. A fresh judge saw only the pictures and these [instructions](../../experiments/missed-codas/judge-3-instructions.txt). The set was the 153 finds, 153 listed codas of like loudness, 153 empty places with a click at both edges, 66 reversed finds that are not accepted codas read backwards (the screens would drop two of them), and 24 repeats.
+
+| | Judge 1 | Judge 2 | Judge 3 |
+| --- | --- | --- | --- |
+| Finds accepted | 32 of 45 | 102 of 153, 101 counted | 105 of 153, 104 counted |
+| Share missing | | 11.0% | 11.3% |
+| Only plain "yes" | | 84 finds, 9.3% | 82 finds, 9.1% |
+| Listed codas accepted | | 80 of 80 | 150 of 153 |
+| Empty places accepted | | 0 of 45 | 2 of 153 |
+| Other reversed finds accepted | | 1 of 29 | 5 of 66 |
+| Kappa with judge 3 on the finds | .64 (45) | .93 (153) | |
+
+Judges 2 and 3 both accept 100 of the counted finds. All 24 repeats got the same reading. Judge 3 took about four minutes for 549 items, so this is a quick look by the same kind of model, not an expert's opinion. A fixed numerical rule was tried too. It could not tell finds from reversed finds (it took 50 of the 66), so it says nothing.
+
+**Counts without a judge.** After the screens the search has 153 finds in true order and 104 in reversed time. Of those 104, 40 are codas that judge 2 accepted, read backwards. That includes the find on a listed coda, which is a real coda too. The other 64 are the chance level. That leaves 89 finds, or **9.8%**. About 42% of the finds would then be chance, while judge 2 turned down 33%. A judge is still used here to say which reversed finds are real. If all 104 were chance, the share would be 5.7%.
+
+**A floor from one rhythm.** We thought of this after seeing the results. Two slow gaps and then two fast ones (1+1+3) do not survive reversal, so reversed time is a clean chance level for that rhythm and no judge is needed. The search finds it 75 times in true order and 12 times reversed. The surplus of 63 alone is **7.2%** of all codas.
+
+**The judges favour that rhythm.**
+
+| Accepted | 1+1+3 | Other rhythms |
+| --- | --- | --- |
+| Finds, judge 2 | 74 of 75 | 28 of 78 |
+| Finds, judge 3 | 74 of 75 | 31 of 78 |
+| Listed codas, judge 3 | 75 of 75 | 75 of 78 |
+| Other reversed finds, judge 3 | 0 of 10 | 5 of 56 |
+
+Judge 3 said that it leaned on this rhythm where codas overlap. The listed codas and the reversed finds do not show such a lean. The finds with other rhythms may be mostly chance, or the judges may be too strict with them. A person has to say.
+
+**Also checked, outside the replay.** No find trails a louder copy at any delay from 10 ms to 6 s (one could not be measured, and this check was not tested with planted copies). No find is counted on both tags. The first step of the authors' published detector keeps only the 20 strongest clicks of a window. At its default window of 3 s, 95% of the finds keep at least three quarters of their clicks, so that step does not explain most of the gap. The rest of the detector was not run.
 
 ## What it means for pages that use S04
 
@@ -100,11 +133,13 @@ For new tests: use the sheets that mark the wearer, leave out sheet 27, and take
 
 | Finds the person accepts | Missing among codas of 40 dB or louder | Reading |
 | --- | --- | --- |
-| 53 | 6.2% | Both judges were right. |
+| 53 | 6.2% | The judges were right. |
 | 40 or more | 4.8% or more | The claim stands. |
 | 27 to 39 | 3.3 to 4.7% | Smaller gap, rewrite the claim. |
 | Under 27 | under 3.3% | The judges cannot be trusted. Withdraw the claim. |
 
+**Give the results separately for 1+1+3 and for the rest.** Of the 53 finds, 38 have that rhythm and 15 do not. The key marks it.
+
 If the person rejects more than 5 of the 53 listed codas, the task was too hard to read from the sound, and nothing is settled.
 
-[Replay](../../experiments/README.md#missing-codas) · [Expected output](../../experiments/missed-codas/output.txt)
+[Replay](../../experiments/README.md#missing-codas) · [Expected output](../../experiments/missed-codas/output.txt) · [Third judge](../../experiments/missed-codas/output-judge3.txt)

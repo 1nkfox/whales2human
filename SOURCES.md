@@ -1600,7 +1600,7 @@ tables redistributed.
 
 [T-1099](theories/failed/last-round.md) reads the worksheets as [#1085](https://github.com/DenisSergeevitch/whales2human/pull/1085) does: click times for coda starts and ends, and `Focal` for the wearer. No worksheets included.
 
-[T-1647](theories/current/missing-codas.md) in [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) searches all 30 FLACs for codas of 4 to 10 clicks that the 30 first sheets do not list. Two blind AI judges find at least 11% missing, 1.3% among codas over 55 dB and 2.3% in the 18 launch sheets that mark the wearer, sheet 27 left out. No row here is therefore weak evidence that no faint coda was made. No separate dataset license identified, so we give counts and code. The times of the finds stay outside the tree.
+[T-1647](theories/current/missing-codas.md) in [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) searches all 30 FLACs for codas of 4 to 10 clicks that the 30 first sheets do not list. The paper says the 2018 codas were found by the authors' automatic detector and verified by hand (843 codas; the 30 sheets hold 847 rows). About 10% of the codas we can find are missing: 11% by blind AI judges (three, one kind of model), 9.8% by counts against reversed time. Most are quiet codas of whales other than the wearer. By the judges 1.3% are missing among codas over 55 dB and 2.3% in the 18 launch sheets that mark the wearer, sheet 27 left out. No row here is therefore weak evidence that no faint coda was made. No separate dataset license identified, so we give counts and code. The times of the finds stay outside the tree.
 
 ## S05 Birth encounter
 

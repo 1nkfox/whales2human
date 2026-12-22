@@ -47,6 +47,8 @@ $ find.py
 minutes 71.3, listed codas of 4 to 10 clicks 818
 day 140: finds 159, after the screens 148, accepted 97; finds in reversed time 105, of these on accepted codas 39
 day 143: finds 8, after the screens 5, accepted 4; finds in reversed time 1, of these on accepted codas 0
+no judge, all rhythms: finds 153, reversed 64, share 9.8%
+no judge, 1+1+3 only: finds 75, reversed 12, share 7.2%
 accepted finds that trail a louder copy: 0, that lead one (chance): 0
 listed on one tag of 20 May and heard on the other: 64, with no row there: 4
 sheet for a listener: 53 accepted finds at 40 dB or louder and 53 listed codas

@@ -27,6 +27,11 @@ def marks(path):
     return sorted(out, key=lambda t: t[0])
 
 
+def two_slow_two_fast(d):
+    """The common 1+1+3 rhythm, from the gaps. It does not survive reversal."""
+    return len(d) == 4 and max(d[2:]) < .75 * min(d[:2])
+
+
 def clicks(path):
     """Peaks of the 1 ms envelope, 1.7 x the local background, 15 ms apart: time, level in dB, ratio to background, spectrum."""
     x, fs = soundfile.read(path, always_2d=True, dtype="float32")
@@ -148,7 +153,7 @@ def search(job):
             j = np.argmin(np.abs(t - u - .0002))
             lab[j] |= abs(t[j] - u - .0002) < .004
     loud = [float(20 * np.log10(np.median(q[[np.argmin(abs(t - a)) for a in m]]))) for m in listed]
-    size = [(m[0], m[-1], len(m), l) for m, l in zip(listed, loud) if NMIN <= len(m) <= NMAX]
+    size = [(m[0], m[-1], len(m), l, two_slow_two_fast(np.diff(m))) for m, l in zip(listed, loud) if NMIN <= len(m) <= NMAX]
     if back:
         t, lv, q, sp, lab, listed = dur - t[::-1], lv[::-1], q[::-1], sp[::-1], lab[::-1], [np.sort(dur - m) for m in listed]
     C, X = chains(t, lv, q, sp, book)
@@ -173,7 +178,7 @@ def search(job):
                    for a, l in sets)
         o = t[np.setdiff1d(np.flatnonzero((t > tt[0] - 2.5) & (t < tt[-1] + 2.5) & (np.abs(lv - med) < 6)), c)]
         run = sum(bool(len(o) and np.min(np.abs(o - x)) < .1 * g) for x in (tt[0] - g, tt[0] - 2 * g, tt[-1] + g, tt[-1] + 2 * g))
-        out.append(dict(rec=name, t0=float(tt[0]), t1=float(tt[-1]), n=len(c), snr=float(20 * np.log10(np.median(q[c]))), score=float(s[i]),
+        out.append(dict(rec=name, t0=float(tt[0]), t1=float(tt[-1]), n=len(c), snr=float(20 * np.log10(np.median(q[c]))), score=float(s[i]), r113=bool(two_slow_two_fast(d)),
                         clicks=[len(t) - 1 - j for j in c] if back else c, screened=bool(shadow or echo or (d.max() / d.min() < 1.35 and run >= 3))))
     return name, back, dur, size, out
 
@@ -228,6 +233,13 @@ def main():
         on = sum(any(y["rec"] == x["rec"] and 2 * len(set(x["clicks"]) & set(y["clicks"])) >= len(x["clicks"]) for y in yes) for x in B)
         print(f"day {d}: finds {len(F)}, after the screens {sum(not x['screened'] for x in F)}, accepted {sum(y['rec'][2:5] == d for y in yes)}; "
               f"finds in reversed time {len(B)}, of these on accepted codas {on}")
+    # Chance without a judge: finds after the screens against reversed ones. A find on the edges of a listed coda (s) is a real coda too.
+    real = {n: [set(x["clicks"]) for x, k in zip([x for x in L if not x["screened"]], ans[n]["second_judge"]) if k != "n"] for n, L in new.items()}
+    B = [x for _, b, _, _, o in R if b for x in o if x["score"] >= 0 and not x["screened"]]
+    T = [x for L in new.values() for x in L if not x["screened"]]
+    clean = [x for x in B if not any(2 * len(c & set(x["clicks"])) >= len(x["clicks"]) for c in real[x["rec"]])]
+    for name, up, down in (("all rhythms", len(T), len(clean)), ("1+1+3 only", sum(x["r113"] for x in T), sum(x["r113"] for x in B))):
+        print(f"no judge, {name}: finds {up}, reversed {down}, share {100 * (up - down) / (len(listed) + up - down):.1f}%")
     late = [0, 0]
     for n in {y["rec"] for y in yes}:
         t, lv = clicks(f"{data}/S04/{n}.flac")[:2]
@@ -242,16 +254,16 @@ def main():
     pool, rows = list(listed), []
     for x in pick:
         j = min(range(len(pool)), key=lambda k: abs(pool[k][4] - x["snr"]))
-        n, a, b, m, l = pool.pop(j)
-        rows += [("find", x["rec"], x["t0"], x["t1"], x["n"], x["snr"]), ("listed", n, a, b, m, l)]
+        n, a, b, m, l, r = pool.pop(j)
+        rows += [("find", x["rec"], x["t0"], x["t1"], x["n"], x["snr"], x["r113"]), ("listed", n, a, b, m, l, r)]
     rows = [rows[i] for i in np.random.default_rng(20261222).permutation(len(rows))]
     os.makedirs(dest, exist_ok=True)
     with open(dest + "/sheet.csv", "w") as f, open(dest + "/key.csv", "w") as k:
         f.write("item,recording,first_click_s,last_click_s,your_answer\n")
-        k.write("item,kind,recording,clicks,loudness_db\n")
-        for i, (kind, n, a, b, m, l) in enumerate(rows, 1):
+        k.write("item,kind,recording,clicks,loudness_db,rhythm_1_1_3\n")
+        for i, (kind, n, a, b, m, l, r) in enumerate(rows, 1):
             f.write(f"{i},{n},{a:.3f},{b:.3f},\n")
-            k.write(f"{i},{kind},{n},{m},{l:.1f}\n")
+            k.write(f"{i},{kind},{n},{m},{l:.1f},{int(r)}\n")
     print(f"sheet for a listener: {len(pick)} accepted finds at 40 dB or louder and {len(rows) - len(pick)} listed codas")
 
 
