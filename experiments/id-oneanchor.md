@@ -100,3 +100,33 @@ revision for the lag sibling. Run its fetch, first and second steps.
 Append --extra after ../inputs to the original Python command and
 compare with id-oneanchor-repeat.txt. The raw peaks are extracted
 directly from the FLACs in this mode.
+
+## Review without recordings
+
+[Derived blocks](id-oneanchor-blocks.jsonl.gz) · [Independent check](id_oneanchor_check.py) · [Output](id-oneanchor-check.txt)
+
+The gzip JSON lines file includes all 68 transfer and 77 interior
+multi-seed windows. Each row gives the two filenames, zero-based block,
+all AMAR384 marks as time and track pairs, sparse AMAR705 peaks and
+pooled AMAR705 marks. Times are seconds relative to the corrected
+20 s block. Sparse seed delays are in milliseconds. Each query lists
+its time, track and the ordered spectrum ranking as seed and radius-pass
+pairs, including the runner-up for masked scoring.
+
+The independent checker reconstructs eligibility, recomputes both
+delay grids by interval searches, drops masked seeds, applies each
+decision rule and checks the daily and total rows against the original
+counts. This tests the decision logic conditional on the supplied
+marks, peaks and spectral ranks. It cannot verify track labels, raw
+audio processing, spectrum extraction or the singleton cases.
+With Python and NumPy run
+
+```sh
+python3 -IB experiments/id_oneanchor_check.py
+```
+
+After the recording-based replay of both panels above, regenerate with
+
+```sh
+python3 -IB experiments/id_oneanchor_export.py ../research-id-twoarrays/experiments ../research-id-lagtag/experiments ../research-id-crossmono/experiments ../inputs experiments/id-oneanchor-blocks.jsonl.gz
+```
