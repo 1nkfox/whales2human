@@ -101,12 +101,16 @@ def run(x,dives,shift):
                 print('lost follow-up',d,i)
                 continue
             all_marks.append(loss)
+            if not shift:
+                print('all',i,'s from zoom start,depth,history,target',
+                      *np.round([i/10-lo,h[0],h[-1],excursion(x,i)],3))
             if not options:
                 print('no decoy',d,i)
                 continue
             dist,lag,j = min(options)
             used.append(j)
             errors.append(np.r_[loss,score(x,j)])
+            print('indices',shift,i,j,'benefit',loss[0]>loss[1])
             if not shift:
                 print('case',d,i,j,round(dist,3),'pre,history,target,decoy history,target,max pitch',
                       *np.round([excursion(x,i-71),h[-1],excursion(x,i),excursion(x,j-50),

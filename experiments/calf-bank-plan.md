@@ -55,3 +55,11 @@ convention). This loses rotation around vertical and is only a
 diagnostic. Recount from source locators, omit steep target cases,
 and check if blue angle marks are already present by the decision.
 Do not use those checks to select or refit a replacement rule.
+
+## Sensitivity to the five-degree choice
+
+Two of five updates helped. To check whether a smaller adjustment
+could save this particular comparison, calculate the right derivative
+of equal-dive absolute error at zero and the first saturation point.
+Use convexity only up to that point. This is a post hoc bound on
+the same five observations. No new threshold or replication claim.
