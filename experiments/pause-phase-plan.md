@@ -73,3 +73,15 @@ the all-arrival short-switch counts do not decide the result. Report any
 reversal. Recheck independently and show individual errors. Replay with
 `python3 -IB experiments/pause_phase.py "$D" --details` using the
 [parent inputs](README.md#who-calls-next-after-a-pause-t-1268).
+
+## Additional diagnostics during the run
+
+I have seen the observed scores and the first simulated gain (0.004152
+with the span fixed). Before reading the aggregate, record two descriptive
+counts for the same 999 fixed-span draws. Changing the fitted range can
+change which dates qualify. How many draws retain exactly the 11 observed
+scored dates, and how many of those reach observed G? Separately, among
+draws with at least six dates, count those reaching observed G **and**
+improving at least two thirds of dates with a positive mean after dropping
+any one date. These counts leave the decision unchanged. They do not
+repeat the parent's separate permutation test inside each draw.
