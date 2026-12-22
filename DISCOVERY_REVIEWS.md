@@ -910,3 +910,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#731](https://github.com/DenisSergeevitch/whales2human/pull/731). No discovery changed. [T-731](theories/current/hidden-third.md) measures agreement on one reused date without known arrivals. No progress change.*
 
+*Reviewed 2026-12-21 in [#732](https://github.com/DenisSergeevitch/whales2human/pull/732). No discovery changed. [T-732](theories/failed/depthreach.md) · The proposed direction and minimum gain both failed. No progress change.*
+
