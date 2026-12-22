@@ -107,3 +107,12 @@ absolute last-only error within stratum and cell, then differences equally
 by cell within date and equally across dates. Report available cells and
 days including zero, and whether deleting any date changes direction.
 Descriptive support check only.
+
+## After paired comparison
+
+All eight days favored shorter gaps for the first contrast. Recount it
+independently and repeat with no cap and with exactly one case per cell
+and stratum (first eligible by onset). Check dependence on the dominant
+named type by dropping 1+1+3, and sensitivity to unusually large errors
+by clipping each absolute log error at log(1.15), the jump definition.
+Use the same date and cell aggregation. No threshold search.
