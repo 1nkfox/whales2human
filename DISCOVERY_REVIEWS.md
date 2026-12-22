@@ -1801,3 +1801,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1214](https://github.com/DenisSergeevitch/whales2human/pull/1214). No discovery changed. [Past-context links](theories/current/past-context-links.md) recovered 174/227 of #1175 retrospective contexts, below 80%, 176/227 excluding center residual. Five of 54 #9 cases have complete alternate input links on one date, none estimated 10 ms early at cue fifth. Conditional annotation/clock diagnostic, not recipient behavior.*
