@@ -7,7 +7,7 @@ is the released table, DATA_DIR/raw/*.tsv.gz are the authors' daily detections o
 
 Prints 1. whether the rule rebuilds the released rows, 2. what it does to planted trains, 3. what it does to runs in the
 real detections that are found by a rule equally strict at every pace. Added after the plan: 4. released runs as
-even as a machine.
+even as a machine. Added after review: 5. how many of them there are on each date and at other gaps.
 Dates after 10 December 2018 are never opened.
 """
 
@@ -92,7 +92,7 @@ def main(data):
         g = np.diff(rows[:, 0])
         theirs, ours = released(g), steady(g)
         rows_in += sum(b - a for a, b in theirs)
-        even += [(g[a:b].mean(), b - a, day) for a, b in theirs if b - a >= 10 and g[a:b].std() <= EVEN]
+        even += [(g[a:b].mean(), b - a, day, g[a:b].std()) for a, b in theirs if b - a >= 10 and g[a:b].std() <= EVEN]
         a, b = mask(theirs, len(g)), mask(ours, len(g))
         mine = np.round(rows[1:, 0][a], 3)
         real = np.round(table.get(day, np.array([])), 3)
@@ -143,6 +143,14 @@ def main(data):
     print("  ", ", ".join(f"{values[k]:.2f}: {np.bincount(where, size)[k]:.0f}" for k in top))
     half = [e for e in even if abs(e[0] - 0.5) < 0.003]
     print("   gap within 3 ms of 0.5 s:", sum(e[1] for e in half), "clicks on", *sorted({str(e[2]) for e in half}))
+    print("5. added after review: runs, clicks and SD of the gaps (ms, median) on each of these dates:")
+    for day in sorted({e[2] for e in half}):
+        some = [e for e in half if e[2] == day]
+        print(f"   {day}: {len(some)}, {sum(e[1] for e in some)}, {1000 * np.median([e[3] for e in some]):.1f}")
+    print("   the same runs within 3 ms of other gaps, s: runs, clicks, dates")
+    for k in range(44, 59):
+        some = [e for e in even if abs(e[0] - k / 100) < 0.003]
+        print(f"   {k / 100:.2f}: {len(some)}, {sum(e[1] for e in some)}, {len({e[2] for e in some})}")
 
 
 if __name__ == "__main__":

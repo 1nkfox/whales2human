@@ -32,3 +32,25 @@ answer of the archive that it has no such file or no sound at that time counts a
 
 Everything was fetched again with the new programs: key, half-minutes, pulse counts and the rule's output are the same byte for
 byte. No date after 10 December 2018 was opened, and no number of the result changes.
+
+## Added on 22 December 2026, after review of the result
+
+Points of @DenisSergeevitch and of an automatic review. No half-minute was drawn again and no mark was changed.
+
+- **Judge 2 called 13 of 27 loud plants clicks.** The text above and the card said 12. The output always had 13.
+- **Weights.** The plan weights a half-minute by the size of its group. As a group takes at most one per visit, the chance of a
+  half-minute also depends on how many its visit has there. [The chances](monterey-accuracy-chances.csv) are now computed from the
+  table. The score prints the plan's version unchanged and the corrected one after it. **If a person marks the pictures later, the
+  corrected weights count.** This is fixed before any such marks exist.
+- **Shared background.** The pilot's half-minutes without whales were not kept out of the main draw, and both draws began from the
+  same seed. One half-minute and one more date are in both. The score now also prints the two checks without them, and without all
+  shared months. `draw --fresh SEED` makes a new sample in which pilot and main draw share no visit and no empty month. The
+  published draw stays reproducible as it was.
+- **Key.** `sheets` used to overwrite the published key and half-minutes. It now writes to the data folder and says whether they
+  equal the published ones. `score` stops if the key is not the one the marks were made for, and `pulses` stops if the clips are of
+  another draw.
+- **The 0.500 s trains.** Nine dates were too many. Only 25 to 28 July 2016 stands out (200 of 205 trains). A machine is likely
+  there and not established.
+- **How this was checked.** The rule program and the chances were run again without 10 December 2018, because our register of used
+  dates keeps a distance of a week from the reserved visits. For the chances, the half-minutes of that day were taken from the
+  published group sizes. The trains at 0.500 s come out the same with and without that day.

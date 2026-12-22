@@ -4,14 +4,19 @@ Is the public Monterey sperm whale click table (S470O) right? A stratified sampl
 heard again on MBARI's public sound (S470M). DATA_DIR/clicks_soldeg.csv is the pinned table. Steps, in this order:
 
 reserve  writes monterey-accuracy-reserved.csv, the visits of 2019-2022 kept for later plans, from dates alone
-draw     draws the half-minutes by seed (add --pilot for the few used to set up the method)
+draw     draws the published half-minutes by seed (add --pilot for the few used to set up the method). For a new sample add
+         --fresh SEED: then no month without visits serves both the pilot and the main draw, as happened here
+chances  writes monterey-accuracy-chances.csv from the table: how likely each half-minute was to be drawn, and what
+         background of the main draw the pilot had used
 fetch    streams their sound, finds clicks, keeps small numbered clips in DATA_DIR/clips (--procs N)
-sheets   shuffles the marks to be judged, writes them to monterey-accuracy-key.csv and draws them under numbers alone
+sheets   shuffles the marks to be judged, draws them under numbers alone and writes key and half-minutes to DATA_DIR. The
+         published key stays as it is, and the step says whether the new one is the same
 train    draws 24 pilot marks with their answers, planted clicks and empty moments only, to show a new judge first
 pulses   added after the judging failed: what our finder and the table share without any judge, with a shifted control;
          needs the clips and DATA_DIR/raw, the authors' daily detections (see monterey_table_rule.py)
 raw      fetches those daily detections, listed with their git hashes in monterey-accuracy-raw.txt, and keeps three columns
-score    joins monterey-accuracy-marks.csv (number, one column per judge: click, unsure or no) to the key; no sound needed
+score    joins monterey-accuracy-marks.csv (number, one column per judge: click, unsure or no) to the published key and
+         stops if that key was changed; no sound needed
 test     breaks downloads on purpose, without network, and checks that a partial set is refused
 
 If a download fails, fetch and raw end with an error; run them again to fill the gaps. The steps that read the sound or the
@@ -33,7 +38,7 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from unittest import mock
 
@@ -56,8 +61,10 @@ PLANTS, PLANT_DB = 40, (8.0, 22.0)
 BLANKS = 50
 AROUND, NEAR, SHEET = 4.0, 0.06, 12  # s on each side in the two pictures of a mark, marks per sheet
 MATCHED = 0.3  # least correlation between the two recordings of a half-minute; all but one have 0.6 or more
+JUDGES = ["judge3"], ["judge1"], ["judge2"], ["judge1", "judge2"]  # judge3 decides, see the note
 STEPS = (12, 15, 18)  # dB, edges of the loudness groups
 TABLE = "7c57ec6b599ea4409b9076fd798ace28fcb9fa067e61e8091e1a55955dd14904"  # SHA-256 of the pinned table
+KEY = "3a130a79a13daa415b55c87055efa9940ff5c59b699287b19d483a2e37397085"  # SHA-256 of the key that the saved marks were made for
 RAW = "https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54/data/BLED/"
 LOW = "https://pacific-sound-16khz.s3.amazonaws.com/"
 HIGH = "https://pacific-sound-256khz-{}.s3.us-west-2.amazonaws.com/"
@@ -115,10 +122,10 @@ def reserve(data):
     print(len(rows), "visits,", len(kept), "dates reserved;", len(visits([d for d in days if d <= LAST])), "visits left")
 
 
-def draw(data, pilot):
-    """Half-minutes by year, quarter of the day and listed clicks, one per visit in a cell. Pilot visits are left out."""
+def pools(data, seed=SEED):
+    """{cell: its half-minutes}, the pilot visits, and the random state after drawing them."""
     days, clicks = table(data)
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     unit = {d: str(v[0]) for v in visits([d for d in days if d <= LAST]) for d in v}
     names = sorted(set(unit.values()))
     trial = set(rng.choice(names, 8, replace=False))
@@ -130,9 +137,20 @@ def draw(data, pilot):
         kind = np.digitize(n, [1, 10, 20]) + 1 if d in unit else np.zeros(len(n), int)
         for i in range(1, len(n) - 1):
             cells[d.year, i * SPAN // 21600, kind[i]].append((u, d, i * SPAN, int(n[i])))
+    return cells, trial, rng
+
+
+def draw(data, pilot, fresh=None):
+    """Half-minutes by year, quarter of the day and listed clicks, one per visit in a cell. Pilot visits are left out.
+    In the published draw the pilot's background was not left out. In a fresh one it is, by month."""
+    cells, trial, rng = pools(data, SEED if fresh is None else fresh)
+    if fresh is not None:
+        away = sorted({(year, q[0]) for (year, _, kind), some in cells.items() if kind == 0 for q in some})
+        trial |= {rng.choice([u for y, u in away if y == year]) for year in sorted({y for y, _ in away})}
+        rng = np.random.default_rng([fresh, pilot])
     rows = []
     for (year, block, kind), some in sorted(cells.items()):
-        some = [q for q in some if (q[0] in trial) == pilot or kind == 0]
+        some = [q for q in some if (q[0] in trial) == pilot or (kind == 0 and fresh is None)]
         used = set()
         want = 1 if pilot else PER * 3  # spares follow, for half-minutes without sound
         for k in rng.permutation(len(some)):
@@ -145,6 +163,59 @@ def draw(data, pilot):
         out.writerow("id visit date second year block kind listed cell order".split())
         out.writerows(rows)
     print(len(rows), "half-minutes drawn,", len({r[1] for r in rows}), "visits or empty months")
+
+
+def chance(sizes, k):
+    """How likely each visit is to be among the first k different ones (up to 3) when half-minutes are drawn at random."""
+    p = np.array(sizes, float) / np.sum(sizes)
+    if len(p) <= k:
+        return np.ones(len(p))
+    out = p.copy()
+    if k > 1:
+        second = p / (1 - p)
+        out += p * (second.sum() - second)
+    if k > 2:
+        rest = 1 - p[:, None] - p[None]
+        np.fill_diagonal(rest, np.inf)
+        both = p[:, None] * p[None] / (1 - p[:, None]) / rest
+        out += p * (both.sum() - both.sum(0) - both.sum(1))
+    return out
+
+
+def chances(data):
+    """One row per half-minute of the key or the sample. A cell takes one half-minute per visit, so one of a long visit is
+    less likely to be drawn than one of a short visit. Visits skipped for want of sound are not allowed for."""
+    cells, trial, _ = pools(data)
+    draws = {}
+    for name in ("draw", "draw-pilot"):
+        with (data / f"{name}.csv").open() as f:
+            draws[name] = list(csv.DictReader(f))
+    pilot = [r for r in draws["draw-pilot"] if r["kind"] == CLASSES[0]]
+    sample, clips = saved("windows"), {r["clip"] for r in saved("key")}
+    held = Counter((r["year"], r["block"], r["kind"]) for r in sample)
+    drawn = {r["id"]: r for r in draws["draw"]}
+    if any(any(drawn[w["id"]][c] != w[c] for c in ("visit", "date", "second", "cell")) for w in sample):
+        raise SystemExit("draw.csv is not the published draw")
+    rows = []
+    for i in sorted({w["id"] for w in sample} | clips, key=int):
+        r = drawn[i]
+        kind = CLASSES.index(r["kind"])
+        size = Counter(q[0] for q in cells[int(r["year"]), int(r["block"]), kind] if kind == 0 or q[0] not in trial)
+        units = sorted(size)
+        p = chance([size[u] for u in units], held[r["year"], r["block"], r["kind"]])[units.index(r["visit"])]
+        seen = next((word for word, same in (("moment", ("date", "second")), ("date", ("date",)), ("month", ("visit",)))
+                     if any(all(q[c] == r[c] for c in same) for q in pilot)), "") if kind == 0 else ""
+        rows.append([i, len(units), size[r["visit"]], f"{p:.6g}", f"{p / size[r['visit']]:.6g}", seen])
+    with (HERE / "monterey-accuracy-chances.csv").open("w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow("id visits size visit_chance chance pilot".split())
+        out.writerows(rows)
+    print(len(rows), "half-minutes; background shared with the pilot:", dict(Counter(r[-1] for r in rows if r[-1])))
+
+
+def saved(name):
+    with (HERE / f"monterey-accuracy-{name}.csv").open() as f:
+        return list(csv.DictReader(f))
 
 
 def pcm(url, start, seconds):
@@ -469,16 +540,18 @@ def sheets(data, pilot):
         fig.tight_layout(h_pad=0.4)
         fig.savefig(out / f"sheet{s // SHEET + 1:02d}.png", dpi=62)
         plt.close(fig)
-    folder = data if pilot else HERE
-    with (folder / "monterey-accuracy-key.csv").open("w", newline="") as f:
+    with (data / "monterey-accuracy-key.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow("number kind clip second db".split())
         w.writerows([i + 1, q[0], q[1], f"{q[2]:.4f}", f"{q[3]:.1f}"] for i, q in enumerate(items))
-    with (folder / "monterey-accuracy-windows.csv").open("w", newline="") as f:
+    with (data / "monterey-accuracy-windows.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow("id visit date second year block kind listed cell order table own extra both ahead fit offsets".split())
         w.writerows(windows)
     print(len(items), "marks on", -(-len(items) // SHEET), "sheets;", len(windows), "half-minutes;", len(waves), "waveforms")
+    if not pilot:
+        same = all((data / q).read_bytes() == (HERE / q).read_bytes() for q in ("monterey-accuracy-key.csv", "monterey-accuracy-windows.csv"))
+        print("the published key:", "the saved marks belong to these pictures" if same else "NO, the saved marks do not belong to these pictures")
 
 
 def train(data):
@@ -517,7 +590,9 @@ def pulses(data):
     rng, rows = np.random.default_rng(SEED + 4), []
     clicks, daily = table(data)[1], detections(data)
     complete(data, False)
-    for w in csv.DictReader((HERE / "monterey-accuracy-windows.csv").open()):
+    if other := [w["id"] for w in saved("windows") if not intact(data / "clips" / f"{w['id']}.npz", w)]:
+        raise SystemExit(f"{len(other)} clips are not of the published draw (first: {other[0]})")
+    for w in saved("windows"):
         if float(w["fit"]) < MATCHED:
             continue
         with np.load(data / "clips" / f"{w['id']}.npz") as z:
@@ -593,13 +668,22 @@ def limits(rows, pick=lambda q: True, times=2000):
     return np.nanpercentile(draws, [2.5, 97.5], axis=0).T
 
 
+def marked(judges):
+    """The published key with the marks of these judges, only if it is the key they were made for."""
+    if hashlib.sha256((HERE / "monterey-accuracy-key.csv").read_bytes()).hexdigest() != KEY:
+        raise SystemExit("monterey-accuracy-key.csv is not the key that the saved marks belong to")
+    key, marks = saved("key"), {r["number"]: [r[j] for j in judges] for r in saved("marks")}
+    if [r["number"] for r in key] != list(marks):
+        raise SystemExit("key and marks do not have the same numbers")
+    return key, marks
+
+
 def score(judges, loose=False):
     """The result by the marks of these judges. Half-minutes whose two clocks could not be matched are left out."""
-    read = lambda name: list(csv.DictReader((HERE / f"monterey-accuracy-{name}.csv").open()))
-    marks = {r["number"]: [r[j] for j in judges] for r in read("marks")}
-    windows = [w for w in read("windows") if float(w["fit"]) >= MATCHED]
-    spoilt = {w["id"] for w in read("windows")} - {w["id"] for w in windows}
-    key = [r for r in read("key") if r["clip"] not in spoilt]
+    key, marks = marked(judges)
+    windows = [w for w in saved("windows") if float(w["fit"]) >= MATCHED]
+    spoilt = {w["id"] for w in saved("windows")} - {w["id"] for w in windows}
+    key = [r for r in key if r["clip"] not in spoilt]
     marks = {r["number"]: marks[r["number"]] for r in key}
     print(f"\n== {' and '.join(judges)}{', unsure counted as click' if loose else ''}; {len(spoilt)} half-minutes left out")
     by, flags = defaultdict(dict), {}
@@ -653,12 +737,70 @@ def score(judges, loose=False):
     print("daily 16 kHz file against 256 kHz file, s:", {float(a): int(b) for a, b in zip(*np.unique(whole.round(3), return_counts=True))})
 
 
+def rescore():
+    """Added after review: every half-minute weighted by its true chance of being drawn, and the two checks of the judging
+    without background that the pilot had used."""
+    odds = {r["id"]: r for r in saved("chances")}
+    print("\n== Added after review: weights from the chance of being drawn, one half-minute per visit and cell")
+    for judges, loose in (*((j, False) for j in JUDGES), (JUDGES[0], True)):
+        key, marks = marked(judges)
+        got = defaultdict(dict)
+        for r in key:
+            got[r["clip"]][r["kind"]] = (real(marks[r["number"]], loose), float(r["db"]))
+        whole = saved("windows")
+        windows = [w for w in whole if float(w["fit"]) >= MATCHED]
+        cell = lambda w: (w["year"], w["block"], w["kind"])
+        held, left = Counter(map(cell, whole)), Counter(map(cell, windows))
+        rows = [
+            (w["visit"], held[cell(w)] / left[cell(w)] / float(odds[w["id"]]["chance"]), int(w["table"]), got[w["id"]].get("listed"), int(w["extra"]), got[w["id"]].get("own"))
+            for w in windows
+        ]
+        (a, b), ((c, d), (e, f)) = (100 * np.array(q) for q in (rates(rows), limits(rows)))
+        print(f"{' and '.join(judges)}{', unsure counted as click' * loose}: listed are real {a:.0f}% ({c:.0f} to {d:.0f}), real are listed {b:.0f}% ({e:.0f} to {f:.0f})")
+        for word, out in (("moment or date", ("moment", "date")), ("month", ("moment", "date", "month"))):
+            use = [r for r in key if odds[r["clip"]]["pilot"] not in out]
+            loud = [real(marks[r["number"]], loose) for r in use if r["kind"] == "planted" and float(r["db"]) >= LEVEL]
+            blank = [real(marks[r["number"]], loose) for r in use if r["kind"] == "blank"]
+            print(f"   without background of a {word} of the pilot: planted at 12 dB or more {sum(loud)}/{len(loud)}, blank {sum(blank)}/{len(blank)}")
+
+
 def refusal(step, *args):
     try:
         step(*args)
     except SystemExit as e:
         return str(e.code)
     raise AssertionError(f"{step.__name__} accepted a partial set")
+
+
+def test_draw():
+    """The chance of being drawn against a simulated draw, and the weights it gives for a cell with one long visit."""
+    rng, sizes = np.random.default_rng(0), [60, 25, 10, 4, 1]
+    owner = np.repeat(np.arange(5), sizes)
+    for k in (1, 2, 3):
+        seen = np.zeros(5)
+        for _ in range(20000):
+            order = owner[rng.permutation(len(owner))]
+            seen[order[np.sort(np.unique(order, return_index=True)[1])[:k]]] += 1
+        assert np.abs(seen / 20000 - chance(sizes, k)).max() < 0.015, k
+    some = [(str(u), n / c, 1, (u == 0, 20.0), 0, None) for u, (n, c) in enumerate(zip([98, 1, 1], chance([98, 1, 1], 3)))]
+    assert abs(rates(some)[0] - 0.98) < 1e-9  # 98 good half-minutes of one visit, a bad one in each of two others
+
+    days = [LAST - dt.timedelta(7 * i) for i in range(170)][::-1]
+    with tempfile.TemporaryDirectory() as folder, mock.patch.dict(globals(), table=lambda _: (days, {d: np.array([50.0]) for d in days})):
+        read = lambda name: {r["visit"] for r in csv.DictReader((Path(folder) / name).open())}
+        for seed in range(2):
+            draw(Path(folder), False, seed)
+            draw(Path(folder), True, seed)
+            assert not read("draw.csv") & read("draw-pilot.csv"), "a visit or month without visits in both"
+    with tempfile.TemporaryDirectory() as folder:
+        for name in ("key", "marks"):
+            (Path(folder) / f"monterey-accuracy-{name}.csv").write_bytes((HERE / f"monterey-accuracy-{name}.csv").read_bytes())
+        with mock.patch.dict(globals(), HERE=Path(folder)):
+            marked(["judge3"])
+            path = Path(folder) / "monterey-accuracy-key.csv"
+            lines = path.read_text().splitlines(True)
+            path.write_text("".join([lines[0], lines[2], lines[1], *lines[3:]]))
+            assert "not the key" in refusal(marked, ["judge3"])
 
 
 def self_test():
@@ -713,22 +855,25 @@ def self_test():
             raw(data, 1)
             assert np.loadtxt(detections(data)[day], ndmin=2, delimiter="\t").tolist() == [[0.5, 0.6, 1.0]]
         assert refusal(detections, data).startswith("1197 of 1197")
+    test_draw()
     print("self-test passed")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
-    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "train", "raw", "pulses", "score", "test"))
+    ap.add_argument("step", choices=("reserve", "draw", "chances", "fetch", "sheets", "train", "raw", "pulses", "score", "test"))
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--fresh", type=int, metavar="SEED", help="with draw: a new sample instead of the published one")
     ap.add_argument("--procs", type=int, default=2)
     a = ap.parse_args()
     if a.step == "fetch":
         fetch(a.data, a.pilot, a.procs)
     elif a.step == "score":
-        for judges in (["judge3"], ["judge1"], ["judge2"], ["judge1", "judge2"]):  # judge3 decides, see the note
+        for judges in JUDGES:
             score(judges)
-        score(["judge3"], True)
+        score(JUDGES[0], True)
+        rescore()
     elif a.step == "pulses":
         pulses(a.data)
     elif a.step == "raw":
@@ -740,7 +885,9 @@ def main():
     elif a.step == "sheets":
         sheets(a.data, a.pilot)
     elif a.step == "draw":
-        draw(a.data, a.pilot)
+        draw(a.data, a.pilot, a.fresh)
+    elif a.step == "chances":
+        chances(a.data)
     else:
         reserve(a.data)
 

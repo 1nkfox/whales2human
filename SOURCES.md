@@ -3621,6 +3621,12 @@ authors' [daily detections](https://github.com/woestreich/cachalot_seasonal/tree
 The rule in presence.R rebuilds the released rows exactly but favours paces near a
 quarter second. **Visits from 17 December 2018 to the end of 2022 are
 [reserved](experiments/monterey-accuracy-reserved.csv) for later tests.**
+Already seen of them: 48 half-minutes of 2019 to 2022 by [#470](https://github.com/DenisSergeevitch/whales2human/pull/470), one
+minute every four hours by [#1568](https://github.com/DenisSergeevitch/whales2human/pull/1568), and rows, dates and trains per
+visit by an earlier count of ours. The four visits of December 2018
+are spent, so [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) and [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673) leave them out.
+On 25 to 28 July 2016 the table has 3,801 clicks in trains of exactly
+0.500 s. A machine is likely, the source is not checked.
 
 ## S358G Unit labels
 

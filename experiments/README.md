@@ -6171,7 +6171,8 @@ python3 -s -E experiments/monterey_accuracy.py "$D" score
 ```
 
 Expect the first part of [this file](monterey-accuracy-score.txt): judge 3 calls 13 of 27 loud planted
-clicks and 0 of 48 empty moments a click, "judging usable: False".
+clicks and 0 of 48 empty moments a click, "judging usable: False". The last block has the [true chances](monterey-accuracy-chances.csv)
+of being drawn as weights (judge 1: 87%, 78 to 95) and leaves out background that the pilot had used.
 
 For the rule, `D` holds the pinned [table](../SOURCES.md#s470o-monterey-catalogue) as `clicks_soldeg.csv` and the
 authors' daily detections of 2015 to 2018, cut to begin, end and occupancy of the spectrogram rows:
@@ -6183,12 +6184,14 @@ python3 -s -E experiments/monterey_accuracy.py "$D" raw --procs 3
 python3 -s -E experiments/monterey_table_rule.py "$D"
 ```
 
-Expect 415,537 rows rebuilt with none missing or extra. `raw` checks each of the 1,197 days against [its git hash](monterey-accuracy-raw.txt).
+Expect 415,537 rows rebuilt with none missing or extra, and 205 even trains at 0.500 s, 200 of them on 25 to 28 July 2016. `raw` checks each of the 1,197 days against [its git hash](monterey-accuracy-raw.txt).
 The sound steps are `draw --pilot`, `fetch --pilot`, `draw`, `fetch`, `train`, `sheets` and `pulses`. They stream
-about 14 GB from MBARI. `sheets` writes key and half-minutes anew. The pictures are not included.
+about 14 GB from MBARI. `sheets` writes key and half-minutes to `D` and says whether
+they are the published ones. The pictures are not included. `chances` needs the table and both draws, no sound.
+`draw --fresh SEED` makes a new sample instead of the published one.
 
 If a download fails, `fetch` and `raw` end with an error. Run them again and they fetch what is missing. The later steps stop
-unless everything is there. `test` breaks downloads on purpose and checks this, without network.
+unless everything is there. `test` breaks downloads on purpose and checks this, and checks the chances and the fresh draw, without network.
 
 ## Monterey overlap
 
