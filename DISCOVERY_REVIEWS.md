@@ -436,3 +436,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#408](https://github.com/DenisSergeevitch/whales2human/pull/408). No discovery changed. [T-408](theories/failed/pitch-phase.md) raised error for the listener's next tilt. W02 concerns the caller's dive and W03 the order of sounds.*
 
+*Reviewed 2026-12-20 in [#416](https://github.com/DenisSergeevitch/whales2human/pull/416). No discovery changed. [The chorus-join test](theories/current/chorus-join.md) is an evidence gap: only one date had five overlaps between other whales (8/24 wearer starts vs 93/296 after single codas after post hoc review fixes 1–6, below the minimum data, with a negative Brier gain; 3/13 vs 61/180 after fixes 1–5, whose unbounded end for zero-gap codas reversed the sign; 8/25 vs 101/315 after fixes 1–4; 8/25 vs 101/318 after fixes 1–3; first scored 9/26 vs 111/345). The post hoc `--positive-gaps` sensitivity (credited to @vezmenov) gives 8/25 vs 101/314. Post hoc fix 7 stops a skipped shuffle null from satisfying the support gate. It changed no number. The verdict did not change.*
+
