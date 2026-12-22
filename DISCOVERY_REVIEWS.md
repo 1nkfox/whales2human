@@ -557,6 +557,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #427](https://github.com/DenisSergeevitch/whales2human/pull/427). No discovery changed. The [magnetic projection](theories/failed/second-sensor.md) also crossed late for five of 14 pitch delays. Both forecasts lost, with limited sensitivity to doubling the odds. No progress check passed.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #256](https://github.com/DenisSergeevitch/whales2human/pull/256). No discovery changed and the progress bar is unchanged. [Does an interrupted whale wait longer before its next coda?](theories/failed/interrupted-yields.md) is retired: corrected gain −0.00030 on 5/7 dates (frozen −0.00011 on 1/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [PR #436](https://github.com/DenisSergeevitch/whales2human/pull/436). No discovery changed. The [paired swing forecast](theories/failed/paired-swing.md) lost to even odds on both the earlier recordings and the April check. No progress check passed.*
 
 *Reviewed 2026-12-21 in [#437](https://github.com/DenisSergeevitch/whales2human/pull/437). No discovery changed. [The masking check](experiments/masked-overlap.md) constrains offline reconstruction on one birth recording day and leaves the original negative transfer result unchanged.*
@@ -637,6 +639,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#499](https://github.com/DenisSergeevitch/whales2human/pull/499). No discovery changed. [Monotone adjustments](theories/failed/third-shape.md) miss the 2 ms target even with hindsight on the original seven dates. The limit does not extend to the three later dates. No progress stage changes.*
 
 *Reviewed 2026-12-21 in [#500](https://github.com/DenisSergeevitch/whales2human/pull/500). No discovery changed. [T02 · phase-entry](theories/failed/phase-entry.md) — 3/70 vs 2/70. Equal-date gain 1.25 points vs 1.28 at −5 s. May 0/15 vs 0/15. This tests starts inside a pause, not the joint switches in W03.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #257](https://github.com/DenisSergeevitch/whales2human/pull/257). No discovery changed and the progress bar is unchanged. [When a whale copies the other's coda type, does the other repeat it?](theories/failed/matched-repeats.md) is retired: corrected gain −0.00080 on 5/7 dates (frozen −0.00004 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-21 in [#508](https://github.com/DenisSergeevitch/whales2human/pull/508), resubmitted from [#484](https://github.com/DenisSergeevitch/whales2human/pull/484). No discovery changed. [T-508 Backtracking](theories/failed/backtrack.md) increased forecast error on three of four reused pairs. No listener check passed.*
 
@@ -789,6 +793,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-21 · [#571](https://github.com/DenisSergeevitch/whales2human/pull/571) · No discovery changed. The [T-571](theories/failed/final-buzz.md) lull raised prediction error on reused tags and passes no listener check.
 
 *Reviewed 2026-12-21 in [#572](https://github.com/DenisSergeevitch/whales2human/pull/572). No discovery changed. [T-572](theories/current/swing.md) had nine complete pairs against 15 required. Reducing forecasts helped at control times too. No listener check passed.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #259](https://github.com/DenisSergeevitch/whales2human/pull/259). No discovery changed and the progress bar is unchanged. [Does a long first gap in a coda invite a reply?](theories/failed/opening-pause-invites.md) is retired: corrected gain −0.00058 on 4/7 dates (frozen −0.00062 on 4/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-21 in [#574](https://github.com/DenisSergeevitch/whales2human/pull/574). No discovery changed. Only four [prompt second starts](theories/failed/second-call.md) on two dates left the timing forecast inconclusive.*
 
@@ -1748,6 +1754,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
 *Reviewed 2026-12-21 in [#772](https://github.com/DenisSergeevitch/whales2human/pull/772). No discovery changed. [Two protocols on the same clock](theories/current/ipiclock.md) · A repeated time key cannot establish an acoustic source or change an existing biological finding.*
 *Reviewed 2026-12-21 in [#796](https://github.com/DenisSergeevitch/whales2human/pull/796). No discovery changed. [Predicting near full scale](theories/failed/crest-limit.md) lost to an earlier threshold flag on both dates. No converter or behavior inference.*
+
+2026-12-22 · @weals-theater · [#1382](https://github.com/DenisSergeevitch/whales2human/pull/1382). No discovery changed. [T-1382](theories/failed/coda-1382.md) Synthetic mixtures give a negative label recovery result under known edges. No caller or receiver was assigned.
+
 *Reviewed 2026-12-21 in [#803](https://github.com/DenisSergeevitch/whales2human/pull/803). No discovery changed. [Local spectral order](theories/current/spectral-rank.md) held as a within-receiver comparison on two dates. The sound path remains unresolved. No new pattern stage check or caller assignment.*
 *Reviewed 2026-12-21 in [#838](https://github.com/DenisSergeevitch/whales2human/pull/838). No discovery changed. [Three spectral forecasts](theories/current/spectral-forecast.md) failed to clear every guard. These are receiver measurements without listener evidence.*
 *Reviewed 2026-12-21 in [#918](https://github.com/DenisSergeevitch/whales2human/pull/918). No discovery changed. [W02 measurement check](discoveries/dive-measurement.md) kept all five disagreements under the tested pressure shifts. Two second views also preserve the March 31 classes. [Two exchanges](discoveries/dive-overlap.md) can produce a tie. Pulse intervals favor the original grouping. No verified target audio or new encounter. The progress bar stays put.*
