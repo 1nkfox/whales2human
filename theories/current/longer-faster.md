@@ -10,7 +10,7 @@ We compared codas **within one day of one group**, in ten groups from the Caribb
 
 By the rule we froze, the verdict is **unresolved**. A general rule needed 8 of 10 groups and none against it. "Dialect" needed two groups against it.
 
-PR number pending · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, reused recordings ·
+[#1298](https://github.com/DenisSergeevitch/whales2human/pull/1298) · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, reused recordings ·
 [plan, committed before the real score](../../experiments/longer-faster-plan.md) · [scorer](../../experiments/longer_faster.py) ·
 [second program and later checks](../../experiments/longer_faster_check.py) · [how to repeat](../../experiments/README.md#longer-faster)
 
