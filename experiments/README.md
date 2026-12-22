@@ -17125,6 +17125,55 @@ python3 -I experiments/offset_site.py "$D" --rows
 
 Expect Pacific 8 ms accuracies 0.65528308, 0.62317152 and 0.62767009, with 30, 115 and 6 ties. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## Paired tag SNR
+
+[T02 report](../theories/current/paired-snr.md) · [Plan](paired-snr-plan.md)
+· [Measurement](paired_snr.py) · [Checks](paired_snr_check.py)
+
+From [S04](../SOURCES.md#s04-may-recordings), put the original
+[worksheets](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+and [audio](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE)
+together in a single directory outside the repository. Keep original names
+and bytes. The folders did not specify separate data terms. Each stem has
+one `.xls` and one `.flac`, e.g. `sw140a_Coda_15.xls` and
+`sw140a_Coda_15.flac`.
+
+| Prefix | Numbers for 20 May 2018 |
+| --- | --- |
+| `sw140a_Coda_` | 2, 3, 15, 16 |
+| `sw140b_Coda_` | 7, 8, 11, 12, 13, 14, 19, 21, 25, 26, 27, 28, 30, 31, 33, 36, 38 |
+
+The scripts take the union of the `sw140` entries in [inputs.sha256](inputs.sha256),
+[may-audio.sha256](may-audio.sha256) and [sensor-shape.sha256](sensor-shape.sha256).
+They verify all 42 hashes and require mono 60 kHz PCM16 audio. We used
+Python 3.12.12 and FFmpeg 7.1.1 on PATH. From the repository root, set
+`DATA` to that directory. The environment also goes outside the tree.
+
+```sh
+DATA=/path/to/originals
+ENV_DIR="$(mktemp -d)"
+python3.12 -m venv "$ENV_DIR"
+"$ENV_DIR/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.13.1 xlrd==2.0.2
+"$ENV_DIR/bin/python" -I experiments/paired_snr.py "$DATA" --details
+"$ENV_DIR/bin/python" -I experiments/paired_snr_check.py "$DATA"
+```
+
+The first command with `--details` prints one inventory record per view
+with file duration, digest pair, counts and prior subsets, plus diagnostics
+for all joined rows and per-click levels. Omit the flag for totals and the
+two candidate cues. `a15.2` means row 2 of the first sheet for A clip 15.
+Hours of overlap and attachment are unknown. All views share one
+exploratory date.
+
+Expect 675 series, 3,986 marks, 25 possible links, 19 reciprocal aligned
+matches and two with both focal flags zero. Rows 2 and 6 in A15/B19 give
+B minus A of 3.71069 and 10.67289 dB. Both outcomes are `abstain`.
+The prefix check keeps only row 6. The second script reads the sheets
+again and decodes the two target FLACs with FFmpeg. Expect 22 matches
+on the earlier seven clips, narrow-band Hann differences of 3.8265 and
+10.7605 dB and 10 and 12 pairs of unassigned later peaks. Selection
+requires no manual listening or individual assignment.
+
 ## Extra gap
 
 [T-703 · Compare seven and eight clicks](../theories/failed/extra-gap.md) · [plan](extra-gap-plan.md) · [script](extra_gap.py).
