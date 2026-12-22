@@ -9,7 +9,7 @@ import argparse
 import csv
 import json
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction as Q
 from hashlib import sha256
 from itertools import product
@@ -439,12 +439,29 @@ def compare_age(panel, marks):
             recent=float(latest),
             older=float(older),
             difference=str(latest - older),
-            per_day={d: dict(n=len(g), difference=float(diff[d])) for d, g in days(batch).items()},
+            per_day={d: dict(n=len(g), difference=str(diff[d])) for d, g in days(batch).items()},
         )
 
     return dict(
         common=summarize(available), full=summarize(full), refusals=dict(rejected)
     ), available
+
+
+def neutral_distance(panel, bank, matched, marks):
+    """Hold the roster fixed, remove both P gaps and the P start lag from matching."""
+
+    def drop_p(q):
+        return replace(q, vec=tuple(v if j not in (1, 2, 5) else 0 for j, v in enumerate(q.vec)))
+
+    reduced = [drop_p(q) for q in bank]
+    new = [predict(drop_p(r["decision"]), reduced, full=True) for r in panel]
+    result, chosen = compare_age(new, marks)
+    assert [(r["decision"].key, r["old_id"]) for r in matched] == [
+        (r["decision"].key, r["old_id"]) for r in chosen
+    ]
+    result["new_centres"] = sum(a["med"] != b["med"] for a, b in zip(matched, chosen, strict=True))
+    result["new_events"] = sum(a["Y"] != b["Y"] for a, b in zip(matched, chosen, strict=True))
+    return result
 
 
 def run(path, show=False):
@@ -478,6 +495,15 @@ def run(path, show=False):
     )
     age, matched = compare_age(main, marks)
     result["age"] = age
+    result["neutral"] = neutral_distance(main, bank, matched, marks)
+    for mode in ("age", "neutral"):
+        common = result[mode]["common"]
+        diff = {d: Q(s["difference"]) for d, s in common["per_day"].items()}
+        common["omit"] = {d: float(mean(v for k, v in diff.items() if k != d)) for d in diff}
+    print("Without P in distance", result["neutral"]["common"])
+    print(
+        "New medians and events", result["neutral"]["new_centres"], result["neutral"]["new_events"]
+    )
     base = mean(mean((r["p"] - r["Y"]) ** 2 for r in g) for g in days(main).values())
     flat = mean(mean((Q(159, 509) - r["Y"]) ** 2 for r in g) for g in days(main).values())
     result["loss"] = dict(
