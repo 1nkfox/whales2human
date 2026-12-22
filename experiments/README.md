@@ -428,6 +428,38 @@ python3 -I "$F/check.py" "$S19" "$S05"
 
 Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Later dates gave 0/2 and 1/12 respectively. No eligible five-turn case tested the second prediction.
 
+## Reply source check
+
+[T-1199](../theories/current/reply-source.md) · [Plan](reply-source/plan.md)
+· [Additional checks](reply-source/challenge.md) · [Independent count](reply-source/check.py)
+
+Create an external directory `$D/S04`. Download all 30 original worksheets
+and eight mono recordings from [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings).
+Use the 27 S04 sheets from [inputs.sha256](inputs.sha256), the three
+additional sheets and all seven FLACs in [sensor-shape.sha256](sensor-shape.sha256)
+and `sw143a_Coda_8.flac` in [may-audio.sha256](may-audio.sha256). Original
+names, one directory. The script verifies all digests. The additional
+recording is for the follow-up after the worksheet result.
+
+From the repository root in an isolated Python environment (tested
+with 3.14.7, including SciPy for the T-202 imports) run
+
+```sh
+python3 -m pip install xlrd==2.0.2 numpy==2.5.3 scipy==1.18.1 soundfile==0.14.0
+python3 -IB experiments/reply-source/transfer.py "$D" --details
+python3 -IB experiments/reply-source/check.py "$D/S04"
+```
+
+Expect 9 + 13 linked series, 11 complementary assignments and no
+alternating three-turn chain. The launch panel gives 35 returns,
+1/16 vs 0/7 slow repeats, zero matches and no fifth-turn test.
+Removing two disputed clips gives 0/9 vs 0/7. Both original marks
+and local peaks give a slow return for sw143a clip 8 rows 3/4/6.
+The independent check uses only xlrd and the sheets. It recounts
+in 60 kHz samples instead of nanoseconds. The other archives in
+[the eligibility table](../theories/current/reply-source.md#which-records-could-answer-it)
+are manual coverage checks and are not inputs to the score.
+
 ## T-1003 When can the long-stay test pass?
 
 [Plan](stay-resolution/plan.md) · [Reproduction](stay-resolution/) · [Results](../theories/current/stay-resolution.md)
