@@ -7,6 +7,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
 
 *Reviewed 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed. The public coda tables [largely hold the same codas](experiments/table-overlap.md). The 1981–1995 codas behind [W04 on new encounters](discoveries/fourth-click-new-encounters.md) and [Watkins pace](discoveries/watkins-pace.md) are one set. The two pages ask different questions, and neither confirms the other.*
+*Reviewed 2026-12-22 in [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481). No discovery changed and the progress bar is unchanged. [Magnetic storms](theories/failed/magnetic.md) showed no link with call length or number of clicks on 383 dates.*
 
 *Reviewed 2026-12-22 in [#1449](https://github.com/DenisSergeevitch/whales2human/pull/1449). No discovery changed and the progress bar is unchanged. [W01 to W04 were rebuilt](experiments/from-words/README.md) from their published descriptions without our programs. All four main contrasts came back. The W02 page names a rule for calls credited to two whales and does not define it. The differences in W04 have other causes.*
 
@@ -1873,6 +1874,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#624](https://github.com/DenisSergeevitch/whales2human/pull/624). No discovery changed. The [echo timing test](theories/failed/echo-pace.md) lost on later dives by one whale and has no identified listener.*
 
 2026-12-22 · @weals-theater · [#1123](https://github.com/DenisSergeevitch/whales2human/pull/1123). No discovery changed. [T-1123](theories/failed/coda-1123.md) All targets were planted. The known pulse, noiseless prior, paired cutoffs and reused components cannot establish natural audibility or a rate of missed biological events.
+
+2026-12-22 · @weals-theater · [#1491](https://github.com/DenisSergeevitch/whales2human/pull/1491). No discovery changed. [T-1491](theories/failed/coda-1491.md) The added gap sometimes improved forecasts for B and sometimes hurt. Predicting A’s own break or joint order gave larger mean gains. The original annotated endpoint cannot be checked here.
 
 *Reviewed 2026-12-21 in [#629](https://github.com/DenisSergeevitch/whales2human/pull/629). No discovery changed. Adding a buzz to the [layer crossing forecast](theories/failed/layer-pass.md) raised error and reception is unverified.*
 
