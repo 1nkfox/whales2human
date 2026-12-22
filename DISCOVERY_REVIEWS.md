@@ -1213,3 +1213,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @artkruglov in [#1050](https://github.com/DenisSergeevitch/whales2human/pull/1050). No discovery changed. The [T02 forecast](theories/failed/trio-replies.md) lost to prior activity and tempo. A [corrected pulse lookup](theories/failed/caller-transfer.md) and a short audio overlap clarify coverage without establishing the recipient. No progress stage changed.*
 
+*Reviewed 2026-12-21 by @artkruglov in [#1051](https://github.com/DenisSergeevitch/whales2human/pull/1051). No discovery changed. The [T02 stereo comparison](theories/failed/channel-abx.md) missed its correction target in both directions. Matching synchronized windows cannot establish source identity or listener behavior.*
+

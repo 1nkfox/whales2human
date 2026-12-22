@@ -693,6 +693,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @AlexVolkov31 · [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047) | [T-1047 · unit-order](theories/failed/unit-order.md) | [S01](#s01-dominica-dialogues) · S01 DominicaCodas only. Keep five-click rows, normalize four intervals, withhold units, dates and known animal IDs and permute whole-unit labels. Normalize date separators before grouping and exclusions. |
 | 2026-12-21 | @AlexVolkov31 · [#1049](https://github.com/DenisSergeevitch/whales2human/pull/1049) | [T02 · local-echo](theories/current/local-echo.md) | [S01](#s01-dominica-dialogues) · [S19A](#s19a-retagged-deployment) · [S28V](#s28v-caribbean-repertoires) · Fit fixed reference rhythms to six historical S01 units. Compare opening forecasts on S19A. Reuse the S28V context mapping reported in T-358 only. |
 | 2026-12-21 | @artkruglov · [#1050](https://github.com/DenisSergeevitch/whales2human/pull/1050) | [T02 · Next caller](theories/failed/trio-replies.md) · [Identity check](theories/failed/caller-transfer.md) | Reuse [S01](#s01-dominica-dialogues) development and spent dates. Match [S19A](#s19a-retagged-deployment) by time and gaps, check pulse spacing and clocks against the [S06](#s06-depth-and-posture) inventory. Join [S58B](#s58b-spectral-labels) and [S182C](#s182c-click-spectra) by coda ID. Check historical records against [S82R](#s82r-recording-identifiers), with attribution limits from [S24G](#s24g-identity-cues). Inspect 219 [S07](#s07-wham-clips) stereo clips at a2e5d6d, including the 1362/1382 join. [S28V](#s28v-caribbean-repertoires) year inventory only. No raw files or trained prototypes included. |
+| 2026-12-21 | @artkruglov · [#1051](https://github.com/DenisSergeevitch/whales2human/pull/1051) | [T02 stereo matching](theories/failed/channel-abx.md) | Reuse [S07](#s07-wham-clips) pinned by T-83 for duplicate components, five delayed pulse windows and non-target offsets. [SABX](#sabx-speech-comparisons) inspired the choice and channel normalization. No audio redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4111,6 +4112,16 @@ No original files or exact locations redistributed.
   and Gliding-model_Estimates_individual.csv (956fs v1). Compare
   individual, image group and tag IDs. Credit the field, drone and
   tag teams for the original assignments.
+
+## SABX Speech comparisons
+
+[Zero Resource Speech Challenge 2017, Tasks and Goals](https://zerospeech.com/challenge_archive/2017/tasks/)
+by the ZeroSpeech organizers motivates the ABX choice. Martin Westphal,
+[The use of cepstral means in conversational speech recognition](https://doi.org/10.21437/Eurospeech.1997-120),
+Eurospeech 1997, motivates compensation for additive differences in log spectra.
+Consulted 2026-12-21, methodological references only. The T02 adaptation tests
+synchronized pulse windows with an earlier three-event calibration. No source
+text, software, models or speech recordings redistributed.
 
 ## Adding credit
 
