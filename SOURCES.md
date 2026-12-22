@@ -321,6 +321,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @vezmenov · [PR #469](https://github.com/DenisSergeevitch/whales2human/pull/469) | [T02 / #469](theories/current/two-tag-pause.md) | [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture). DSWP calls retagged by Assayag et al., wearer and nonwearer timing for 119a/b, 078a/c, 090a/b and 091a/b. Jacobs et al. v2 depth histories. Compare label and clock conflicts using [T-244 offsets](theories/failed/vowel-move.md). No source files included. |
 | 2026-12-21 | @embriodead · [#471](https://github.com/DenisSergeevitch/whales2human/pull/471) | [T-471](theories/failed/buzz-history.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) as in [#246](https://github.com/DenisSergeevitch/whales2human/pull/246). Isojunno and Miller’s Data Sheet 1, seven tags. Use btab audited bounds and ltab half-second rates and depths to predict endings across deployments. Reuse #119 clock offsets and joint bounds via T-246 only. No new source or raw material redistributed. |
 | 2026-12-21 | @gulldan · [#476](https://github.com/DenisSergeevitch/whales2human/pull/476) | [T-476 · Reply sensitivity](experiments/reply-sensitivity.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, Whale, TsTo, Duration) on 13 tags, one per date. We rotated one label within each recording, moved its codas to follow the other label at a set rate and scored date-held-out forecasts of the next start. Synthetic time lines stay in memory. No new data and no source files redistributed. |
+| 2026-12-21 | @gulldan · [#478](https://github.com/DenisSergeevitch/whales2human/pull/478) | [T-478 · Sonar rate control](theories/failed/sonar-rate.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) `datetime`, `ind`, `BUZZ_pres`, `state`, `TS`, `NS`, `SEL_max_incr` and both fit masks on 15 tags. Reuse [S164F](#s164f-double-deployments) to drop the second devices 248a and 250b. The scoring rules are those of @siriusfreak's open [#449](https://github.com/DenisSergeevitch/whales2human/pull/449), reimplemented from our plan. We labelled sessions, formed pre-exposure references and placebo windows and compared buzz minutes. No source rows or supplied code redistributed or run. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1327,6 +1328,12 @@ Link only. No raw tracks, code or tables redistributed.
   for [T-174](theories/failed/gulf-ascent.md). Use datetime, ind,
   depth_first, BUZZ_pres and both analysis masks on 241a/b, 244a and
   245a, 255b/c and 259a/b to train and check ascent predictions.
+
+  Reuse for the [sonar rate control](theories/failed/sonar-rate.md). Use
+  datetime, ind, BUZZ_pres, state, TS, NS, SEL_max_incr and both fit masks
+  on the 15 tags inside the masks. A session is a run of positive
+  SEL_max_incr or of NS. The reference is the same tag's record before its
+  first session. Read with the `rdata` parser. No supplied R code executed.
 
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.

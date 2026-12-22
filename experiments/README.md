@@ -9424,3 +9424,36 @@ and with them the expected numbers. Seed 140. These are the numbers of
 the run corrected after review.
 
 
+## Sonar rate control
+
+[Plan](sonar-rate/plan.md) · [analysis](sonar-rate/rate.py) · [recount and post hoc checks](sonar-rate/check.py) · [result](../theories/failed/sonar-rate.md).
+Exploratory positive control. Set D outside this checkout. Python 3.12 with
+`rdata` 1.1.0, plus pandas and NumPy for the check. `rdata` parses the file
+and no supplied R code is run. Both scripts check the hash of
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+
+```sh
+mkdir -p "$D/S160W"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/S160W/Supplementary_data.Rdata"
+python3 -m venv "$D/sonar-env"
+"$D/sonar-env/bin/python" -m pip install rdata==1.1.0 numpy pandas
+"$D/sonar-env/bin/python" -I experiments/sonar-rate/rate.py "$D/S160W/Supplementary_data.Rdata" --episodes
+"$D/sonar-env/bin/python" -I experiments/sonar-rate/check.py "$D/S160W/Supplementary_data.Rdata"
+```
+
+`rate.py`: expect 15 tags, 15,711 minutes after dropping 232 without a buzz
+annotation, 27 sonar and 3 no-sonar episodes and one `baseline<20`
+exclusion. EXPOSURE 26 episodes, 9 clusters, O 303, E 295.3802, ratio
+1.0258, p 0.83203, CI 0.6418–2.1229, leave one out 0.9155–1.3785. CONTROL
+O 30, E 6.4207, ratio 4.6724. `VERDICT NOT_SENSITIVE_ENOUGH`. The variants
+give 0.8446 (local), 0.7726 (state), 1.0730 (wide), p 0.77246 by tag,
+0.8713 first and 1.1910 later sessions. `--episodes` lists every episode
+with its first table row, minutes, stratum, reference counts, O, E and the
+highest `SEL_max_incr`.
+
+`check.py`: part 1 reproduces O, E, ratio, p and the leave-one-out range
+(its bootstrap uses another generator, 0.642–2.145). Part 2, post hoc: 134
+placebo windows, ratio 0.878, by stratum 5.351, 0.577 and 0.512. Part 3,
+post hoc: matched expectation, sonar 0.998, no-sonar 0.593, placebo 0.911.
+About 11 s each. No manual steps.
+
