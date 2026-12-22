@@ -10250,3 +10250,34 @@ history and updated probabilities, dialogue agreement, clear match,
 second-tag partner line (0 absent) and stable flag. The inherited
 opening audit prints counts before the posture gate.
 
+## Spacing change
+
+[T-526](../theories/current/spacing-change.md) · [Plan](spacing-change-plan.md) · [Later checks](spacing-change-audit.md)
+
+Python 3.12 standard library, repository root. Use Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) with the embedded hash check.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/input.csv"
+python3 -I experiments/spacing_change.py "$D/input.csv"
+```
+
+Expect 67 rows on six scored dates, equal-date errors 3.052538 vs 2.917268,
+rotation tail 158/999. The printed table locates every miss by CSV line
+(header is line 1). Negative gain marks worse predictions. No manual labels.
+
+For the separate post hoc movement check, place the six
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture) files
+`sw14_106aprh10.mat`, `sw14_119aprh10.mat`, `sw15_061bprh10.mat`,
+`sw15_078aprh10.mat`, `sw15_085aprh10.mat` and `sw15_090aprh10.mat`
+under `$D/S06`. The script verifies [hashes](inputs.sha256).
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.0.1 scipy==1.18.0
+"$D/env/bin/python" -I experiments/spacing_change.py "$D/input.csv" "$D"
+```
+
+Expect 62 covered returns, gains 0.159132 without motion and 0.147512
+with motion. The second argument selects this diagnostic alone.
+

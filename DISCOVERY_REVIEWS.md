@@ -549,3 +549,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#525](https://github.com/DenisSergeevitch/whales2human/pull/525). No discovery changed. [T-525](theories/current/side-roll.md) had eight development banks below the ten required and no shortening gap in either separate-date forecast.*
 
+*Reviewed 2026-12-21 in [#526](https://github.com/DenisSergeevitch/whales2human/pull/526). No discovery changed. [T-526](theories/current/spacing-change.md) saved 0.135 points against a 0.5 minimum on reused dates. The post hoc movement comparison saved 0.148. The timing evidence for W03 and all progress checks stand.*
+
