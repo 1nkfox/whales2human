@@ -24279,6 +24279,10 @@ calls. CSV and worksheet locators count the header as line one.
 
 ## Birth coda specificity screen
 [T-118](../theories/failed/birth-coda-specificity.md) · @crimeacs · [#118](https://github.com/DenisSergeevitch/whales2human/pull/118) · [Plan](birth-specificity-plan.md)
-The [script](birth_specificity.py) (originally named `castra2_word_specificity.py` in the pre-PR plan; local commits `1739634`, `e65910e`, and `c69fabd` were local pre-PR development commits) screens 40 acoustic coda rules against the [S05](../SOURCES.md#s05-birth-encounter) birth encounter Haifa annotations (`S05/codas_from_Haifa_2023.csv`) and the seven [S01](../SOURCES.md#s01-dominica-dialogues) development dates (`S01/DominicaCodas.csv`), verifying both SHA-256 digests before scoring. Run from the repository root with an explicit `--out` path outside the checkout:
+The [script](birth_specificity.py) (originally named `castra2_word_specificity.py` in the pre-PR plan; local commits `1739634`, `e65910e`, and `c69fabd` were local pre-PR development commits) screens 40 acoustic coda rules against the [S05](../SOURCES.md#s05-birth-encounter) birth encounter Haifa annotations (`S05/Haifa_annotations.csv`) and the seven [S01](../SOURCES.md#s01-dominica-dialogues) development dates (`S01/sperm-whale-dialogues.csv`), verifying both SHA-256 digests before scoring. Run from the repository root with an explicit `--out` path outside the checkout:
+
+```sh
 python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /tmp/birth_coda_specificity_760.csv
+```
+
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
