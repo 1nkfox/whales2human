@@ -1801,6 +1801,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1203](https://github.com/DenisSergeevitch/whales2human/pull/1203). No discovery changed. The [steadier stroke forecast](theories/failed/steady-strokes.md) lost to the second whale’s history overall on three reused groups. The tags do not establish hearing. The progress bar stays unchanged.*
+
 *Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
 
 *Reviewed 2026-12-20 in [#413](https://github.com/DenisSergeevitch/whales2human/pull/413). No discovery changed. [Return history](theories/failed/return-history.md) improves a timing comparator on reused annotations. Continuing clicks failed and no paired pattern change or hearing was verified.*
