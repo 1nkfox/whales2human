@@ -7,3 +7,13 @@ Require at most one false acceptance on each missing set (12 and 13),
 90% known precision and 25% known correct coverage on the chronological
 replay. Count each 2007 channel separately. The labels and baseline
 outcomes were inspected previously. Do not select among slopes.
+
+## After seeing the daily counts
+
+Feb 18 provided 27/28 chronological veto hits. Report omissions of
+each scored day with predictions fixed. Separately refit the Feb 18
+test without each earlier training day, preserving all queries.
+Count any loss of gallery support explicitly. Show results by true
+label. Repeat after excluding training clips sharing exact waveform
+blocks with another training clip, and tabulate overlap among test
+clips separately. This diagnoses dependence, not new replication.
