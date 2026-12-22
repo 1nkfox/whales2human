@@ -24,7 +24,7 @@ def check(path, digest, columns):
             if not (group < b < earlier or earlier < b < group):
                 continue
             # Expand the frozen history polynomial directly in metres.
-            base = (D(290) + 332*v + 189*u - b/4 - 29*min(b, 300)/100
+            base = (D(290) + 332*v + 189*u - b/4 - 29*min(b, D(300))/100
                     - 66*b*b/250000) / 1000
             inc = min(abs(group-b), abs(earlier-b))*D("0.000256")
             residual = future - base if group > b else base - future
