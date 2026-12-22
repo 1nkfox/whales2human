@@ -424,6 +424,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1621 · Rest in step](asleep/README.md)
 
+[T-1685 · Contrast or style between the calls of one clan](contrast/README.md)
+
 [T-1644 · Simple ratios in the rhythm of calls](ratios/README.md)
 
 [T-1609 · Calls and wind](wind/README.md)
@@ -447,6 +449,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1480 · Filtering peaks before track recovery](id-clutter.md)
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
+
+[T-1687 · Reciprocal matching with a missing path](id-mutual.md)
 
 [T-1424 · Pulse deviations across tags](id-retag.md)
 
@@ -12620,6 +12624,24 @@ Per-date values are on the [result page](../theories/current/wearer-join.md#by-d
 | [2, 3) s | 61 | 89.4743 |
 
 The checker prints the same numbers (coefficients to 10 decimals). It counts 455 flagged rows (wearer 280) instead of 457, because it also compares the padding columns beyond a coda's own gaps (sw119b line 3608 has a stray `ICI40`). Every case and score is unchanged. Its `--rotations 0` run prints `p unknown` and `VERDICT: inconclusive`. No manual steps.
+
+## Range of wearer joining
+
+[Result](../theories/current/wearer-join-interval.md) · [plan](wearer-join-interval-plan.md) · [first program](wearer_join_interval.py), [output](wearer-join-interval.txt) · [second program](wearer_join_interval_check.py), [output](wearer-join-interval-check.txt). After review: [second plan](wearer-join-coverage-plan.md) · [coverage program](wearer_join_coverage.py), [output](wearer-join-coverage.txt). Inputs and checksums as in [wearer joining](#wearer-joining-beyond-its-own-cycle). Python 3.11+ with numpy 2.3.5.
+
+```sh
+python3 -s -E experiments/wearer_join_interval.py "$D" --procs 8                # about 1.5 min
+python3 -s -E experiments/wearer_join_interval_check.py "$D" --ranges           # 3 s
+python3 -s -E experiments/wearer_join_interval_check.py "$D" --coverage --studies 300 --procs 5   # 1 min
+python3 -s -E experiments/wearer_join_interval.py "$D" --recheck 5000 --procs 6 # post hoc, 1.5 min
+python3 -s -E experiments/wearer_join_coverage.py "$D" --procs 12               # after review, 4 min
+python3 -s -E experiments/wearer_join_interval_check.py "$D" --wearers --studies 240 --procs 12   # after review, 1 min
+python3 -s -E experiments/wearer_join_interval_check.py "$D" --selftest         # input check, 1 s
+```
+
+The first program uses `wearer_join.py` to build the silences and stops unless it finds the published 0.931412, 0.062694 and 2.2446 to 2.8699. Expect `published SE / model SE = 0.7871`, `replacement range: wearer jackknife, t, 2.0560 to 3.1332` and coverage of 91.85% and 85.75%. Seeds are fixed. `--recheck` was added after the first score and changes nothing else. No manual steps.
+
+The coverage program ends with `LABEL of the replacement range: SENSITIVITY RANGE, NOT CALIBRATED` and `1.8481 to 3.4858`. Both programs stop if an input file does not have the SHA-256 in [wearer-join.sha256](wearer-join.sha256). The second one prints what it found, and `--selftest` shows that a changed byte or a missing entry stops it.
 
 ## May wearer joining
 
@@ -38381,6 +38403,22 @@ with cue. Keep pitch.csv private. It includes source lines a and b,
 predictions and outcomes for every miss and hit. The check prints
 zero passing offsets and a minimum at fraction zero with and without
 clipping. It assumes the same links and recomputes the forecast.
+
+### Paired pitch rhythm
+
+[T-1689](../theories/failed/paired-pitch-rhythm.md) · [Plan and dated follow-up](paired-pitch-rhythm-plan.md) · [Scorer](paired_pitch_rhythm.py) · [Synthetic checks](test_paired_pitch_rhythm.py) · [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689)
+
+Use the same [paired swing inputs](#paired-swing) as #1361, with the retagged S19A CSV and eight S06 v2 MAT files directly in an external directory `D`. The existing pairing code verifies their hashes. Use Python with NumPy and SciPy, keeping assertions enabled. Tested with Python 3.12.14, NumPy 2.4.6 and SciPy 1.15.3. No manual matching.
+
+```sh
+python3 -I -B -m unittest discover -s experiments -p 'test_paired_pitch_rhythm.py'
+python3 -I -B experiments/paired_pitch_rhythm.py "$D"
+python3 -I -B experiments/paired_pitch_rhythm.py "$D" --details > "$D/rhythm.txt"
+```
+
+Expect six tests, 158 eligible links, 103 scored series and 97 forecasts changed. Grouped correlation falls from .14114489 to .11569912. The two primary rotation counts are 980 and 982 out of 999. The negative-sign control gained .01608424. Its earlier comparison, rotations and wearer omissions are post hoc.
+
+Each `case` gives date, B tag, S19A rows A and B (header is 1), regular opening, competing mark, both histories clear, largest offset residual in seconds, two frequencies in Hz, then the nine values named in `columns` from `own` onward. Gains are relative to the corresponding B-only forecast. `minus` and `plus` shift A's curve by half a second. In selection counts 1 means regular. Keep detailed output local.
 
 ## Coherent donor buzz shifts (T01, [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366))
 
