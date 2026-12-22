@@ -281,6 +281,8 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 
 ## Which recordings count
 
+The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
+
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
 One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
@@ -7980,6 +7982,19 @@ this file.
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
+
+## Partner-gap benchmark
+
+[Original plan](partner-gap-plan.md) · [correction](partner-gap-correction.md) · [comparison by date](partner-gap-results.md) · [failed prediction](../theories/failed/partner-gap.md).
+Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues) file from [Start with one file](#start-with-one-file).
+
+```sh
+CSV="$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/partner_gap.py "$CSV"
+S01_CSV="$CSV" python3 -B -m unittest discover -s experiments -p 'test_partner_gap.py'
+```
+
+The retrospective selection scored 138 of 206 forecasts. With the correction, expect 218 issued and 144 scored across 32 REC labels. On six scored dates, repeating B averaged 0.08864 absolute log error, versus 0.23519 with current A and 0.26156 with previous A. All ten tests run when the CSV is supplied.
 
 ## Opening gap change
 
@@ -31603,3 +31618,26 @@ The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` 
 ## T02 · Two tagged whales and a spectral category
 
 [Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+
+## Glider overlap
+
+[Plan](glider-plan.md) · [Results and bounds](../theories/current/glider.md)
+· [S321G](../SOURCES.md#s321g-glider-field-example).
+Use Python 3.14.8 from the repository root. Set D to an empty
+external directory. No manual annotation.
+
+```sh
+mkdir -p "$D"
+curl -fLsS --retry 2 https://pmc-oa-opendata.s3.amazonaws.com/PMC13125230.1/PMC13125230.1.pdf -o "$D/glider.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3 pillow==13.0.0
+"$P" -I experiments/glider.py "$D/glider.pdf" > "$D/glider.log"
+"$P" -m experiments.glider_check "$D/glider.pdf" > "$D/check.log"
+cat "$D/glider.log" "$D/check.log"
+```
+
+Expect 37 markers, 13 decisions, one warning, and 379 of 999 timing
+perturbations gaining over B alone. Per-decision index is one-based
+within colour, t and P are seconds. The check gives minimum radius
+11/10 pixels and one loss among 74 one-pixel moves.
