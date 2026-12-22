@@ -86,6 +86,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5). No discovery changed. The last gap assigned to the wearer beat the [updated forecast](theories/failed/latest-gap.md) on each date. The [earlier listener test](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) remains unchanged. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
+*Reviewed 2026-12-20 in [#24](https://github.com/DenisSergeevitch/whales2human/pull/24). No discovery changed. The [corrected forecast](experiments/partner-gap-results.md) scored 144 returns instead of 138. Repeating B's last gap still won on all six dates. The 2026-12-22 [source correction](SOURCES.md#s24m-heard-coda-manifest) pins the 21 shared pairs without changing scores.*
+
 *Reviewed 2026-12-20 in [PR #18](https://github.com/DenisSergeevitch/whales2human/pull/18). The [T-18 acceleration forecast](theories/failed/acceleration.md) leaves the four discoveries unchanged. The [movement test](theories/current/entry-motion.md) in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) remains inconclusive. The [April array check](theories/failed/vertical-order.md) in [#43](https://github.com/DenisSergeevitch/whales2human/pull/43) found no usable pair. The [Hawaii forecast](theories/current/pacific-arrival.md) in [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) lacked paired trains on the reserved dates.*
 
 *Reviewed 2026-12-20 in [#22](https://github.com/DenisSergeevitch/whales2human/pull/22). No discovery changed. The [5 ms timing adjustment](theories/failed/click-separation.md) increased error on six of seven scored dates. The [birth labels](experiments/README.md#overlapping-clicks) depend on later marks, limiting S05 to a retrospective check.*
@@ -170,6 +172,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #164](https://github.com/DenisSergeevitch/whales2human/pull/164). No discovery changed. [Two instruments on one whale](theories/failed/two-tags.md) agreed on 558 of 558 overlapping minutes.*
 
+*Reviewed 2026-12-20 in [#142](https://github.com/DenisSergeevitch/whales2human/pull/142). No discovery changed. The register checks overlap without scoring new encounters. [Evidence](tools/encounter-register.md).*
+
 *Reviewed 2026-12-20 in [#39](https://github.com/DenisSergeevitch/whales2human/pull/39). No discovery changed. The [fourth-click turn forecast](theories/current/fourth-turn.md) fell short of the 0.5° target on both samples.*
 
 *Reviewed 2026-12-20 in [PR #174](https://github.com/DenisSergeevitch/whales2human/pull/174). No discovery changed. The [four-minute ascent forecast](theories/failed/gulf-ascent.md) worsened for all three whales on the Gulf plot.*
@@ -177,6 +181,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). No discovery changed. The [feeding pace adjustment](theories/failed/search-time.md#recording-origins) still raised forecast error on both days after correcting recording times.*
 
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
+
+*Reviewed 2026-12-20 in [#144](https://github.com/DenisSergeevitch/whales2human/pull/144). No discovery changed. The optional helper drafts records and checks PR links without changing the evidence or publication rules. [Evidence](tools/evidence-cards.md).*
 
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
@@ -186,6 +192,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#293](https://github.com/DenisSergeevitch/whales2human/pull/293). No discovery changed. The [paired spectra](theories/current/paired-turns.md) show that spectral categories can differ across likely receptions. This does not revise the published timing or dive results.*
 
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
+
+*Reviewed 2026-12-20 in [#146](https://github.com/DenisSergeevitch/whales2human/pull/146). No discovery changed. The optional research guides add no whale observations. [Evidence](tools/research-skills.md).*
 *Reviewed 2026-12-20 in [#302](https://github.com/DenisSergeevitch/whales2human/pull/302). No discovery changed. The [slower restatement test](theories/failed/slower-restatement.md) found one hit per group and no advantage after removing 2 March.*
 
 *Reviewed 2026-12-22 in [#1084](https://github.com/DenisSergeevitch/whales2human/pull/1084) by @rtalyutin. No discovery changed. The [last-rhythm advantage](theories/current/noise-repeats.md) grew after a label shift and reversed on a separate date. Too few equal-count disagreements to test copying reliably.*
