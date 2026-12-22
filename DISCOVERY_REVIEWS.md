@@ -953,6 +953,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#654](https://github.com/DenisSergeevitch/whales2human/pull/654). No discovery changed. [Reconstructing click four](theories/failed/hidden-time.md) requires a known edit and later marks. It does not test the prospective W04 or W01 rules.*
 
+*Reviewed 2026-12-22 on [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). No discovery changed. [Following into a dive](theories/failed/dive-follow.md) finds that a sperm whale's dive start is not followed by another's within two minutes more often than chance, in 36 held-out pairs. After review the excluded habit is 25% of dive starts, not 20%, and [every recording searched](experiments/dive-starts/recordings.csv) is listed with its checksum. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#655](https://github.com/DenisSergeevitch/whales2human/pull/655). No discovery changed. [T-655](theories/failed/mark-visibility.md) found no within-excerpt contrast of receiver labels and no evidence of what a whale heard.*
 
 *Reviewed 2026-12-21 in [#656](https://github.com/DenisSergeevitch/whales2human/pull/656). No discovery changed. [Unit transfer](theories/failed/unit-transfer.md) conditions on five marks and supplied caller codes. It cannot test W04 length or W03 coordination.*
@@ -2527,5 +2529,3 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
-
-*Reviewed 2026-12-22 on [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). No discovery changed. [Following into a dive](theories/failed/dive-follow.md) finds that a sperm whale's dive start is not followed by another's within two minutes more often than chance, in 36 held-out pairs. After review the excluded habit is 25% of dive starts, not 20%, and [every recording searched](experiments/dive-starts/recordings.csv) is listed with its checksum. The progress bar is unchanged.*
