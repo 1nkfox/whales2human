@@ -2050,4 +2050,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1265](https://github.com/DenisSergeevitch/whales2human/pull/1265). No discovery changed. [Buzz timing](theories/failed/buzz-retrace.md) lost to the second whale's own history on four reused deployments overall. The listener stage remains open.*
 
 
-*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Whose shared clicks?](theories/current/click-maker.md) offers a way to tell which of two tagged whales made clicks that both tags list. It agreed with the order of arrival in 45 of 45 stretches on one Norwegian pair. It is a method check on one date, not a finding about communication. No progress check moves.*
+*Reviewed 2026-12-22 in [#1338](https://github.com/DenisSergeevitch/whales2human/pull/1338). No discovery changed. [Whose shared clicks?](theories/current/click-maker.md) offers a way to tell which of two tagged whales made clicks that both tags list. It agreed with the order of arrival in 45 of 45 stretches on one Norwegian pair. It is a method check on one date, not a finding about communication. No progress check moves.*

@@ -1,4 +1,4 @@
-# When two tags list the same clicks, the unbroken rhythm tells whose they are
+# T-1338 · When two tags list the same clicks, the unbroken rhythm tells whose they are
 
 **On the one pair where it could be checked, the rhythm named the right whale in 45 of 45 stretches** (p = .0001).
 The click table S429C sometimes lists one whale's clicks on two tags. That has undermined tests on close pairs, because a dive may seem to begin
@@ -10,7 +10,7 @@ The same holds in reverse where a stretch begins inside a train.
 **The check.** Sound reaches the maker's own tag first. Off Norway (sw19_241a/b) the two tags hear a click up to seconds apart, far enough to see who was first.
 The cue uses only gaps on each list, never that delay.
 
-@Danikanik · [#PR](PRURL). Cue, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/click-maker/plan.md)
+@Danikanik · [#1338](https://github.com/DenisSergeevitch/whales2human/pull/1338). Cue, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/click-maker/plan.md)
 · [output](../../experiments/click-maker/output.txt) · [replay](../../experiments/README.md#click-maker). One pair on one date, with recordings that other tests here have used.
 
 ## Trying to break it
