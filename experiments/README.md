@@ -3201,6 +3201,76 @@ gain. Expect 12 and 3 distinct late controls. Under fixed totals
 and independent doubled odds the chance of both gains being
 positive is .39096.
 
+## Paired swing
+
+[Evidence](../theories/failed/paired-swing.md) · [Plan and recorded decisions](paired-swing-plan.md)
+· [Scorer](paired_swing.py) · [Reconstruction](paired_swing_check.py).
+From repository root with Python 3.14.8 and D set to an empty
+external directory. Get Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+and eight Jacobs et al. [S06](../SOURCES.md#s06-depth-and-posture)
+v2 sensor files (about 400 MB). Both [launch](inputs.sha256)
+and [additional](recipient-pace.sha256) checksum lists are used.
+S19A appears as S14 in the latter. The download loop retries
+short error responses. If unavailable, obtain the same named
+files from the v2 release. The fifth pair has no eligible roles
+and needs only the annotation table.
+
+```sh
+mkdir -p "$D"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+while read -r name id; do
+  sha=$(awk -v path="S06/$name" '$2 == path { print $1; exit }' experiments/inputs.sha256 experiments/recipient-pace.sha256)
+  for suffix in '' '?version=2' '' '?version=2'; do
+    if [ -f "$D/$name" ] && printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c -; then
+      break
+    fi
+    curl -fsSL --retry 3 "$base/$id/file_downloaded$suffix" -o "$D/$name.part" || continue
+    if printf '%s  %s\n' "$sha" "$D/$name.part" | shasum -a 256 -c -; then
+      mv "$D/$name.part" "$D/$name"
+    else
+      sleep 3
+    fi
+  done
+  printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c - || exit 1
+done <<'FILES'
+sw14_119aprh10.mat db0de7b4-56c8-41eb-826a-b4d0aa7cbc72
+sw14_119bprh10.mat aee25f53-1201-420d-abaf-8125b012f5c8
+sw15_078aprh10.mat db5224fd-a9de-4309-a43d-734e19d1a3d3
+sw15_078cprh10.mat ada762ea-9210-4f48-af5c-1316204ad967
+sw15_090aprh10.mat b3458fd3-b4bd-416a-ac1f-814f1c34def1
+sw15_090bprh10.mat 47108743-c5e1-4ebc-a4c4-f35ef2bf8df0
+sw15_091aprh10.mat f002e98a-51bc-4a7e-adf4-414984bdb90b
+sw15_091bprh10.mat d93e9108-2c46-4301-b5cc-4563c22951cf
+FILES
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/paired_swing.py "$D" > "$D/earlier.log"
+"$P" -I experiments/paired_swing.py "$D" --later > "$D/all.log"
+grep -E '^(clock|filter|result)' "$D/all.log"
+"$P" -I experiments/paired_swing_check.py "$D" "$D/all.log"
+```
+
+Clock rows give day, gap matches, best support and offset, clock
+matches, exclusions and eligible pairs. Case rows in all.log
+give A, B, table lines, B issue in seconds, signed control shift,
+match distance, three swings (older, previous, next) in degrees
+at cue and control, recording bracket flag, overlap flag, reuse
+flag and three wins (before, raw, change). Result rows give
+cases, dates, wins, equal-date win shares (change, before, raw),
+log loss, saving versus even odds and sign-flip tail. Earlier
+and later should give 24/50 and 12/28 with gains −.0359948
+and −.1084020 nats.
+
+The second script checks all 78 control shifts and three outcomes
+independently. Verified rows repeat the primary results through
+the saving versus even odds. Date rows give counts and wins for primary,
+earlier controls, within 30 s and both restrictions together.
+Common gives the intersection size and wins in that order.
+All-win counts cues winning under every selection.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
