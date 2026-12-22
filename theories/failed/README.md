@@ -339,5 +339,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-766 · Click order across receivers](audio-index.md) | Shape, energy and delayed windows each recovered 10/22 exact orders on two receivers. | Use synchronized unclipped receivers on another day and blinded marks, with the same energy and late controls. |
 | [T-770 · Which features carry into a wearer reply?](repeat-transfer.md) | Matching counts, opening range and a stretched ending all increased wearer error. After count changes the turn update saved .03095 Brier points on 25 but lost .01194 without March 19. | Test new localized exchanges with changed and unchanged counts matched on prior activity. |
 | [T-777 · Signed pitch lead](sweep-lag.md) | On ten dates signed error rose from .036663 to .036783. Zero gave .021192. | Count both transitions, calibrate motion timing and require independent source attribution. |
+| [T-779 · Keeping the nearest depth neighbour](triad-rank.md) | Giving every nearer animal the same retention bonus beat choosing by recent feeding marks in both trios. | Test a separately calibrated forecast with real event times on another trio. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

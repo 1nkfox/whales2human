@@ -17485,3 +17485,27 @@ gain after deleting a scored date and number of winning dates.
 Expect 595 rows and .036663159 versus .036782821 on the signed
 panel. A separate program checks 2,602 targets across five panels.
 
+## Keeping the nearest depth neighbour
+
+[T-779 plan](triad-rank-plan.md) · [Report](../theories/failed/triad-rank.md).
+Obtain [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S174G](../SOURCES.md#s174g-gulf-trio) as `Manuscript_mtab_etab.Rd`
+and `3041.pdf` under a private directory `$D`. Tested with Python
+3.14.6, NumPy 2.5.5, SciPy 1.18.1, rdata 1.1.0, pandas 3.1.2,
+pypdf 7.4.2 and Pillow 13.0.0. The programs verify both files and
+the PDF image. The first uses [T-174's reader](gulf_ascent.py).
+The second extracts the traces independently and checks the local
+rows, including the 36-pixel and shifted variants.
+
+```sh
+python3 -IB experiments/triad_rank.py "$D/Manuscript_mtab_etab.Rd" "$D/3041.pdf" --details "$D/triad.tsv"
+python3 -IB experiments/triad_rank_check.py "$D/Manuscript_mtab_etab.Rd" "$D/3041.pdf" "$D/triad.tsv"
+```
+
+Expect 68 and 22 decisions. Brier losses with the near mark are
+.105629 and .221001 against .100790 and .220926 giving the bonus
+every time. Omitting one decision removes the gain over history
+in 0 and 2 cases. In the local file, minute 1 is the first sample
+of tag a or the top panel, and role indices 0, 1, 2 denote a/b/c
+or the top, middle and bottom panels.
+
