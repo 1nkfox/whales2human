@@ -1,13 +1,18 @@
-"""Usage: python3 -I experiments/miscredit_posthoc.py DATA_DIR [--procs N] | --figure
+"""Usage: python3 -I experiments/miscredit_posthoc.py DATA_DIR [--audio | --measure] [--procs N] | --figure
 
 Additions to T-1232 after the plan was frozen. (1) Where the frozen readings mislead, as @DenisSergeevitch asked in
 review: wrong labels with strange pulse intervals, and wrong labels together with holding back. (2) What the hazard
 ratios of the real recordings mean if nobody responds and all labels are right: the reference that earlier pages took to
 be 1. (3) What either explanation predicts, next to the real ratios. (4) The same ratios without the tag that supplies
 most starts. DATA_DIR is the one of miscredit.py. --figure draws miscredit.svg from the recorded output of (2) and (3).
+
+--audio repeats the primary test on S04 with the pulse intervals of miscredit-audio-ipi.tsv instead of the worksheets'.
+--measure prints that table: the audio intervals of #1059, by its unchanged code. It needs the inputs of that script.
 """
 
 import argparse
+import contextlib
+import io
 import multiprocessing
 import re
 import sys
@@ -92,14 +97,74 @@ def figure():
     (here / "miscredit.svg").write_text("\n".join(out) + "\n")
 
 
+def measure(data):
+    """Every sample coda of S04 with its interval measured from the audio, empty if #1059 calls it unreliable."""
+    import audio_caller_check as sound
+
+    sound.load(data)
+    with contextlib.redirect_stdout(io.StringIO()):
+        sample, clip_of, *_ = sound.cohort(data)
+        found = sound.audio(data / "S04", sample, clip_of)
+    print("tag\tclip\trow\tfocal\taudio_ipi_ms")
+    for r in sample:
+        ipi = found[r["line"]]
+        print(*clip_of[r["line"]], r["line"], r["focal"], "" if ipi is None else f"{float(ipi):.4f}", sep="\t")
+
+
+def from_audio(data):
+    """The S04 tags with near and far decided by the audio intervals; a coda without one counts as near."""
+    import catch_up as cu
+
+    table = [x.split("\t") for x in Path(__file__).with_name("miscredit-audio-ipi.tsv").read_text().splitlines()[1:]]
+    ipi = {int(row): float(v) if v else None for _, _, row, _, v in table}
+    m, oc = cu.load(data)
+    cohorts, _, clip_of = cu.cohorts(m, oc, data)
+    _, flagged, _, _, ctx = cohorts["S04"]
+    for c in ctx.values():
+        for r in c["group"]:
+            r["ipi"] = ipi[r["line"]]
+    known = cu.signatures({"S04": cohorts["S04"]}, clip_of)
+    return [
+        mc.Tag(oc.U, c["group"], c["clusters"], c["blocks"], flagged, mc.distant("S04", t, c, known, clip_of))
+        for t, c in sorted(ctx.items())
+    ]
+
+
+def audio(data, procs):
+    cohorts = {"S04": from_audio(data)}
+    tags, seen = cohorts["S04"], mc.measure(cohorts["S04"])
+    made = mc.worlds(cohorts, procs)
+    print("== S04 with pulse intervals measured from the audio (#1059)")
+    print(
+        f"  {sum((~t.far).sum() for t in tags)} near or not measurable and {sum(t.far.sum() for t in tags)} far codas; {sum(t.own_far.sum() for t in tags)} of the wearer's {sum(len(t.start) for t in tags)} look far"
+    )
+    print("  real: " + "; ".join(f"{n} {np.exp(x):.2f}" for n, x in zip(mc.NAMES, seen, strict=True)))
+    p = mc.verdict(made, "S04", seen)
+    print(f"  p of wrong labels {p[0]:.4f}, p of holding back after every coda alike {p[1]:.4f}: {mc.reading(p)}")
+    for kinds, column, words in (
+        (("mistakes",), mc.FAR, "far codas, wrong labels"),
+        (mc.ANSWERS, mc.CLOSE, "near codas, holding back"),
+    ):
+        mid, low, high = expected(made, "S04", kinds, seen, column)
+        print(f"  after {words}: {mid:.2f} ({low:.2f}-{high:.2f}); real {np.exp(seen[column]):.2f}")
+    print(f"  how often each reading comes out: {'; '.join(mc.READINGS.values())}")
+    for kind, level in (("mistakes", 0.1), ("mistakes", 0.2), ("lost", 0.7), ("lost", 0.6)):
+        print(f"    {kind} {level}, 15% joins: {rates(made, 'S04', made['S04', kind, level, 0.15][: mc.WORLDS // 2])}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path, nargs="?")
-    ap.add_argument("--figure", action="store_true")
+    for option in ("--figure", "--audio", "--measure"):
+        ap.add_argument(option, action="store_true")
     ap.add_argument("--procs", type=int, default=1)
     args = ap.parse_args()
     if args.figure:
         return figure()
+    if args.measure:
+        return measure(args.data)
+    if args.audio:
+        return audio(args.data, args.procs)
     cohorts = mc.load(args.data)
     made = mc.worlds(cohorts, args.procs)
     _JOB.update(cohorts)
