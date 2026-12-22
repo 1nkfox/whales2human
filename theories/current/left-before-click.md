@@ -1,4 +1,4 @@
-# T-NUM · Most second whales had left the surface before the first click, often together with the first whale
+# T-1384 · Most second whales had left the surface before the first click, often together with the first whale
 
 **Read from pressure, 10 of 14 second whales had left the surface before anyone clicked** (by luck 2.7, p = .002). Our rule asked for 80% to
 rule out the first click as the cue. It was 71%, so the verdict is **mixed**.
@@ -6,7 +6,7 @@ rule out the first click as the cue. It was 71%, so the verdict is **mixed**.
 **Found after the score: companions often leave at the same moment.** Of 28 dives begun while the companion was also up, it left within
 **10 seconds in 8** (by luck 0.2) and within a minute in 11 (by luck 1.1). The first sonar click comes about two and a half minutes later.
 
-@tutaf with Claude Opus 5.6 · [#NUM](https://github.com/DenisSergeevitch/whales2human/pull/NUM) · [plan, committed before the score](../../experiments/left-before-click/plan.md) ·
+@tutaf with Claude Opus 5.6 · [#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) · [plan, committed before the score](../../experiments/left-before-click/plan.md) ·
 [output](../../experiments/left-before-click/output.txt) · [replay](../../experiments/README.md#left-before-the-click). Exploratory: five dates used here before.
 
 ## The question
