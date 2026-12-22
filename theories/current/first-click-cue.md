@@ -44,7 +44,7 @@ Even a solid excess would not show hearing. A whale that simply leaves a minute 
 
 *Added 2026-12-22.* @tutaf took this up in [#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384), with a plan pushed before the score. The rule gives the same 16 joint starts there, 14 with pressure for the second whale.
 
-- **10 of the 14 had left before the first click** (2.7 by luck, p = .002). Our estimate from 2 m/s finds 9 of the 10 and never errs the other way. At 71% the rule still says "mixed".
+- **10 of the 14 had left before the first click** (71%, by luck 33%, p = .034 as corrected there). Our estimate from 2 m/s finds 9 of the 10 and never errs the other way. At 71% the rule still says "mixed".
 - **The other four are what luck gives** (5.4). No follower shows on these dates.
 - **The two whales often leave at the same moment.** Of 23 dives begun while the companion was also up, it left within 10 seconds in 8, against 0.2 by luck (found after the score, count corrected there). The first click comes about two and a half minutes later.
 
