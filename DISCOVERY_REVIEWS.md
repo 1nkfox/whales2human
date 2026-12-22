@@ -137,6 +137,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
 *Reviewed 2026-12-20 in [#80](https://github.com/DenisSergeevitch/whales2human/pull/80), author @zom-2018. No discovery changed. The [retrospective recipient-latency replay](theories/failed/recipient-latency.md) and [disputed-wearer sensitivity](theories/failed/recipient-latency.md#post-freeze-disputed-wearer-sensitivity) remain inconclusive: the original 127 starts and filtered 126 starts do not establish a reliable forecast, so no launch finding changes.*
+*Reviewed 2026-12-20 in [#145](https://github.com/DenisSergeevitch/whales2human/pull/145). No discovery changed. The examples test the limits of timing and source attribution. [Evidence](tools/whale-checks.md).*
+
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
 
 *Reviewed 2026-12-20 in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). No discovery changed. [Giving the nearer companion a 10 m advantage](theories/failed/trio-choice.md) after a feeding mark raised error in both trios despite beating the average shifted forecast.*
@@ -329,5 +331,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#105](https://github.com/DenisSergeevitch/whales2human/pull/105). No discovery changed. The [entry timing forecast](theories/current/entry-phase.md) lost to a shorter period on development data and to the baseline on all four transfer dates. Both samples fell short of 60 returns.*
 
 *Reviewed 2026-12-21 in [#113](https://github.com/DenisSergeevitch/whales2human/pull/113). No discovery changed. Added an exploratory one-event negative check of rapid impulses before a filmed headbutt ([T-113](theories/failed/gudbk.md)): the annotated fast train (`RC nf`, 552–568 s) starts after both whales are already approaching (547/548 s), and the three overlapping target detector completions in a single 81 ms interval are not specific relative to earlier placebo windows.*
+
+*Reviewed 2026-12-21 in [#130](https://github.com/DenisSergeevitch/whales2human/pull/130). No discovery changed. The [four-time correction](theories/failed/sparring.md#what-moved-at-35-seconds) kept all 30 scores. Adding received level still increased error in one encounter.*
+
+*Reviewed 2026-12-21 in [#150](https://github.com/DenisSergeevitch/whales2human/pull/150). No discovery changed. After [correcting both clocks](theories/current/peak-position.md#recording-origins), the cue lost to rotations on both pairs. The gain fell short of two points per pair.*
 
 *Reviewed 2026-12-22 in [#1079](https://github.com/DenisSergeevitch/whales2human/pull/1079). No discovery changed. [T-1079](theories/failed/same-call.md) asked whether two listeners move alike after alike codas. We found no sign of it (p = .29 on 14 reused dates). A lead that appeared after dropping one unlabelled tag did not appear in six other listeners (p = .58, or .62 with the fit @abarsegov asked for). No progress check moves.*

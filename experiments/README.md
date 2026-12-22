@@ -6013,6 +6013,90 @@ For a direct check on row 3228 use tick 100093 in sw14_106a. Average unit vector
 
 [GUDBK tests and reproduction](../theories/failed/gudbk.md) compare first contact with two earlier windows. See the [plan](gudbk-plan.md), [audit replay](gudbk.py) and [remote waveform screen](gudbk_audio.py).
 
+## Ali and Daren
+
+[T-130](../theories/failed/sparring.md) reads the embedded plots directly
+from [S130](../SOURCES.md#s130-mauritius-sparring). From the checkout in
+a Python 3.11 virtual environment, keep the original PDF outside the tree.
+
+```sh
+D="$HOME/whales2human-inputs/S130"
+mkdir -p "$D"
+python3 -m pip install pypdf==6.0.0 Pillow==11.3.0 numpy==1.26.4 scipy==1.16.2
+curl -fLsS --retry 2 https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
+python3 -I experiments/sparring.py "$D/paper.pdf" --details
+python3 -I experiments/sparring.py "$D/paper.pdf" --details --review-times 34.52444 34.65073 34.76273 34.99713
+```
+
+The script checks the file hash, panel dimensions and all four track
+counts. It reads the original pixel arrays without rendering a PDF page.
+Tick centers and color calibration are fixed in the
+[plan](sparring-plan.md). No manual point selection. Expect Ali/Daren
+counts 102/95 and 82/53. Of 31 forecasts, 30 have marked targets. With
+equal scene weights, both trends give 0.76875 clicks mean absolute error
+and adding level gives 0.90561. Expect 138/200 rotations no worse.
+
+Each detail row gives the boundary in recording seconds, both half-second
+counts for Ali then Daren, change in Daren’s peak dB, baseline and updated
+forecasts, target or `missing`, then absolute errors in header order.
+Omission locators give the scene, whale and column relative to pixel
+964 of the embedded image. The first run uses only the figures.
+
+The second run substitutes the four track 4 seconds in the
+[review](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142)
+for their unique matches within one pixel. It keeps the plotted levels.
+Expect the same 30 scores, changed histories at 35.0, 35.5 and 36.0 s
+and equal-scene errors 0.75625 vs 0.87648 with 128/200 rotations no worse.
+This checks the specified boundary. The full validated files were unavailable.
+
+## Peak position
+
+[T-150](../theories/current/peak-position.md) uses the [S101B supplement](../SOURCES.md#s101b-buzz-tables)
+and [S101T experiment windows](../SOURCES.md#s101t-paired-tag-times).
+The default uses [recording origins](../theories/current/peak-position.md#recording-origins)
+from [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+Run from the checkout with Python 3.11 or newer. No third-party packages.
+Keep the original ZIP outside the repository. The script verifies its
+SHA-256 and reads only the two CSVs.
+
+```sh
+D="$HOME/whales2human-inputs/S101B"
+mkdir -p "$D"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -I experiments/peak_position.py "$D/feed1.zip" --details
+python3 -I experiments/peak_position.py "$D/feed1.zip" --attachment-clock --details
+```
+
+With recording origins expect 48/66 on 182 and 17/52 on 186.
+History → adjusted vs rotated gives 18.7866 → 17.8309 vs 17.6116
+and 10.4389 → 9.7688 vs 8.9609 percentage points. Equal-pair gain
+0.8129. Of 58 old scored cases, 36 keep their assignments, 14 change
+donor and 8 drop out. Fifteen enter.
+
+With attachment times expect 41/60 and 17/52 scored forecasts. Mean absolute errors in percentage
+points of a buzz are 18.1938 → 17.2655 vs 17.0129 rotated on pair 182
+and 10.4389 → 9.7688 vs 8.9609 rotated on 186. Equal-pair gain 0.7992.
+The script also reports ties, clock shifts, depth restrictions and omissions.
+
+Each detail line gives the window number in the [plan](peak-position-plan.md),
+two prior B row IDs, A and target IDs, seconds since A ended and both
+forecasts as percentages. Then come the observed percentage and five
+errors or an exclusion reason. No hand edits. Table 3.7 prints 17:0035 for
+the 17:00:35 attachment. Both nights have been studied previously.
+
+To recheck the origins, run the existing [clock audit](buzz_clock_check.py)
+on the same ZIP and the minute archive. We tested the following optional
+step in a Python 3.11 environment.
+
+```sh
+python3 -m pip install rdata==1.1.0 numpy==1.26.4 pandas==2.2.3 xarray==2024.10.0
+curl -fLsS --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/minute.Rd"
+python3 -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/minute.Rd"
+```
+
+In tag order 182a, 182b, 186a, 186b expect offsets of −282, 0, 0,
++5 seconds and 141, 87, 182, 278 covered starts matched respectively.
+
 ## Alike codas, alike moves
 
 [T-1079](../theories/failed/same-call.md) · [plan and definitions](same-call/plan.md) ·
