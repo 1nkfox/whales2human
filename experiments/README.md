@@ -21624,3 +21624,15 @@ within-segment substitution gave .623781 and .937810. This checks
 arithmetic on the same observations. The commands above reproduce
 the main analysis and diagnostics.
 
+## T-1047 · Sorting the four gaps preserved all 12 Caribbean unit classifications
+
+[Plan](unit-order-plan.md) · [Method](unit_order.py) · [Results](../theories/failed/unit-order.md) · @AlexVolkov31 · [#1047](https://github.com/DenisSergeevitch/whales2human/pull/1047)
+
+Use [S01](../SOURCES.md#s01-dominica-dialogues). Python 3.12 standard library, pinned input hashes. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/unit_order.py "$D/S01/DominicaCodas.csv"
+```
+
+Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. Retire the added-order prediction. Test an independent EC2 collection with non-acoustic labels.
+
