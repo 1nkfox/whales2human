@@ -49,3 +49,14 @@ mark on each other primary date. If a training density lacks a cut,
 omit that fold and report it. In prediction train the cut on other
 linked dates, restart counts at every reset, and use only the first
 linked click per bin even when pressure at it fails.
+
+## Post hoc tempo check
+
+The nearest other long gap, 1650, has similar medians on both sides,
+unlike 892. After seeing these cases and the first scores, scan every
+primary S19A chain without using row boundaries. For gaps of 300–800 ms
+with three neighbours on either side all below 300 ms, compare medians
+before and after. List cases of at least threefold acceleration, and
+repeat with four prior and thirteen later gaps for the full 5+14 shape.
+Report the reverse and larger pauses too (800 exclusive lower bound to
+2,000 ms). These ranges come from the case. No independent significance.
