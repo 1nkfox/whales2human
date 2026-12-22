@@ -24741,3 +24741,42 @@ enter the scores. Verify these outputs.
   13/18/22. Tight hits list one-based channels and zero-based frames.
   The ungated stereo check gives 0, 1 and 2 two-channel files for
   actual, reversed and delayed patterns.
+
+## Roll and return
+
+[T-536](../theories/failed/roll-return.md) · [Plan](roll-return-plan.md) ·
+[Follow-ups](roll-return-checks.md). Use Python 3.14, NumPy 2.5.5 and
+SciPy 1.18.1. No fitting choices or manual annotations are needed.
+
+1. Put [S19A](../SOURCES.md#s19a-retagged-deployment) in
+   `$D/S19A/retag.csv`. Keep all original rows.
+2. From [S06 v2](../SOURCES.md#s06-depth-and-posture) put the 12
+   `prh10.mat` files for tags 106a 114b 119a 061b 078a 085a 090a 091a
+   097a 100a 103a 115b from [these hashes](translator/sensors.sha256)
+   in `$D/S06`. Leave the original names unchanged.
+3. For the optional final check use the original [S01](../SOURCES.md#s01-dominica-dialogues)
+   dialogue file. Inputs are checked against SHA-256 before reading.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+OUT=$(mktemp -d)
+python3 -I experiments/roll_return.py "$D" --details "$OUT/rows.tsv" \
+  --s01 "$D/S01/sperm-whale-dialogues.csv"
+~~~
+
+For the [post-review comparison](roll-return-review.md), run
+`python3 -I experiments/roll_shuffle.py "$D"` with S19A and S06.
+Expect forward mean shuffled gain −.033347 and lower count
+5,356/10,000, backward mean −.002155 and upper count 34/10,000.
+The script refits the augmented ridge by block elimination and
+checks five draws per direction against full solves. Use decimal
+medians with strict >0.05 ms. Exclude each adjacent pair where
+either start is shared by any other row on that tag.
+
+Expect 254 primary pairs and 80 flags. Summary rows give cases, flagged
+cases, dates, dates with both states and mean squared errors in order
+persistence, baseline, augmented. Expected primary gain −0.033440347.
+The new TSV gives S19A lines (header = 1), zero-based 10 Hz anchors,
+cue, observed log measure, three forecasts and per-pair gain. Negative
+values in the gain column indicate larger squared error after adding
+the flag. No raw data or per-case outcomes are distributed.
