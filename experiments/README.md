@@ -21029,3 +21029,50 @@ curl -fLsS https://www.frontiersin.org/files/Articles/873888/xml-images/fmars-09
 
 Expect 13 groups. PDF blue 10 retains 2/2/4 with an inconclusive decision. PDF ink 175 gives 5/4/4 with a failed comparison. Lines headed 123 weight all stations equally, 23 omits the first and so on. The five errors use readable pairs only. The three ranges give best-constant error minus matched error in metres for all plotted times with 0/2/4 pixels of tolerance. Joined-core uncertainty applies even at zero. A missing reference is allowed anywhere on the depth axis. Point lines give station, x, acoustic y, inferred recorder y and bracket or reason for abstention, then three bar readings.
 
+## Birth encounter and remote endings
+
+[T-993](../theories/current/birth-endings.md) · [Plan](birth-endings-plan.md).
+Set D and P to [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv
+and [S02](../SOURCES.md#s02-pacific-codas) v2 pacific_coda_data.csv,
+H to [S05](../SOURCES.md#s05-birth-encounter) Haifa_annotations.csv and
+R to a folder containing the 33 [S62R](../SOURCES.md#s62r-remote-codas)
+XLS files directly under their original names. See
+[paired-opening](paired-opening.sha256) for the file list and
+[coda-sonar](coda-sonar.sha256) for the twelve earlier files.
+No audio needed. Keep originals outside Git under the cited terms.
+Python 3.14 with NumPy and xlrd. Both scripts check hashes.
+
+```sh
+python3 -IB experiments/birth_endings.py "$D" "$P" "$H" "$R"
+python3 -IB experiments/birth_endings_check.py "$D" "$P" "$H" "$R"
+```
+
+Expect 386 birth calls, 146 additional CETI23 calls, 5,139,120
+pairings and 4,788 predictions. Loss lines give standardized slope
+then Brier for history, added cue, frequency and matched donor.
+Omission ranges pair minima and maxima of each comparator minus
+augmented loss. Maxima lines show gap rounding then mark rounding.
+Rare lines list remote sheet, row from one, three outcomes and
+minimum gap in milliseconds. Miss lines show the largest loss
+against matched donor with actual label and both forecasts.
+
+## Birth and remote repeated locations
+
+[T-993 follow-up](../theories/current/birth-endings.md#sensitivity-to-repeated-locations)
+· [Plan](birth-endings-repeat-plan.md).
+Use the same D, P, H and R as in [the original run](#birth-encounter-and-remote-endings).
+This command works from a clean checkout with those inputs and
+requires no audio, previous outputs or code from other PRs.
+
+```sh
+python3 -IB experiments/birth_endings_repeats.py "$D" "$P" "$H" "$R"
+```
+
+Expect ten CETI23 overlap pairs and seven S05 pairs. Unique removes
+complete repeats and separate keeps one row per shared location
+component. Expect 146/139/136 and 386/383/379. Events give unique,
+strict and loose counts. Clock gives gap and time rates, then counts.
+Loss gives Brier for history, added cue, frequency and matched.
+The independent score checks cover 1,314 and 3,474 forecasts before
+subsetting and each of the resulting mean losses.
+

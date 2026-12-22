@@ -1175,3 +1175,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#989](https://github.com/DenisSergeevitch/whales2human/pull/989). No discovery changed. The [pinger test](theories/failed/within-station-depth.md) lacked enough readable pressure values. An exploratory reconstruction lost to a constant within each stop. No animals were scored.*
 
+*Reviewed 2026-12-21 in [#993](https://github.com/DenisSergeevitch/whales2human/pull/993). No discovery changed. [Birth encounter](theories/current/birth-endings.md) tests within-call measurements on one dated encounter and undated files without recipient assignments. [Repeated locations](theories/current/birth-endings.md#sensitivity-to-repeated-locations) leave the comparison directions unchanged.*
+
