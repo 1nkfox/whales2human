@@ -14,8 +14,17 @@ its pitch, its own calling and the bout's activity. Adding the caller's size
 class did not help. The equal-date gain in mean squared error was
 **−0.177 m²** (−0.64% of the baseline). It was positive on **1 of 4** scored
 dates. The rotation p was **0.569** (999 draws). The fitted effect was
-**−0.03 m** of extra rise. A planted rise of 2 m on the same anchors would
-have passed every bar (post hoc).
+**−0.03 m** of extra rise. A uniform planted rise of 2 m on the same anchors
+would have passed the rule, and 1 m would not (post hoc). The placebo gate
+adds nothing to that check.
+
+What was tested is a pooled effect that carries over between dates. The test
+rests mainly on one tag: 061b on 2015-03-02 holds 34 of the 64 small-caller
+anchors, probably from one bout and a few callers. Three other dates add 5,
+11 and 7 anchors. Read the result as "no transferable rise detected on
+essentially one informative tag." It does not show that small callers have no
+effect. Post hoc checks of the within-date contrasts and of a calf-range cue
+(IPI ≤2.0 ms) point the same way (see below).
 
 Both arms of the comparison contain a heard coda, so "a call happened" is held
 fixed. This avoids the 80% cue prevalence that limited
@@ -87,6 +96,33 @@ So on these anchors the design would detect an extra rise of about 2 m in
 30 s. It would probably miss an extra rise of 1 m. The plant shifts every S=1
 anchor by the same amount, which is easier to detect than a variable response.
 
+### Checks added after an independent review (post hoc)
+
+A reviewer raised five problems. The cue might mostly be ordinary adult
+variation in IPI. The pooled leave-one-date-out gain cannot see effects that
+differ from date to date. The near-surface floor could favour the null. Anchor
+attrition was not reported. And the power check's placebo gate is passed
+trivially. We wrote
+[small_caller_rise_review.py](../../experiments/small_caller_rise_review.py)
+after all of the results above. It imports the scorer unchanged. The earlier
+output and the verdict are unchanged.
+
+| Check | Result |
+| --- | --- |
+| R1 · Calf-range cue: a heard coda IPI of 0.8–2.0 ms, absolute | 42 S=1 anchors, 3 scored dates. Gain **−0.6268** (2/3 positive: +0.0326, +0.0102; 2015-03-02 −1.9233). Coefficient **+0.28 m**, meaning deeper, the wrong direction |
+| R2 · Within-date contrast: mean baseline residual for S=1 minus S=0, baseline fitted on the other dates | 2015-03-02 −0.34 m, 2015-03-19 +0.40 m, 2015-03-26 +0.57 m, 2016-04-12 −2.28 m. Within-date permutation p is 0.56–0.78 on every date. The anchors within a date are not independent, so this is only a guide |
+| R3 · Depth floor 0.5 m instead of 2 m | 364 anchors, 67 S=1, gain −0.1604 (1/4), coefficient +0.05 m |
+| R4 · Attrition | 2,310 heard codas on the 19 tags. 386 candidate anchors after the 30 s rule. 347 eligible. 39 dropped for depth outside 2–300 m, missing depth or pitch, or the end of the prh |
+| R5 · Small-coda IPIs on 061b (signature 3.09 ms) | 170 codas, spread from 1.10 to 2.50 ms. 121 fall in the bins up to 2.00 ms (0.05 ms bins). So this is not one cluster just under the adult range |
+
+R2 answers the concern about effects that differ between dates. Once the
+wearer's own state is accounted for, the raw +20 m difference on 2016-04-12
+shrinks to −2.3 m, which is not distinguishable from label shuffles. No date
+shows a contrast that the pooled test could have missed. In the power check
+(above), the placebo gate passes automatically because G_pre is negative and
+was hard-coded at its observed value. Planting a rise does not change the
+pre-trend outcome, but the gate still adds nothing there.
+
 ## What this cannot show
 
 - **Reused recordings.** This owner and others have already used every date
@@ -112,8 +148,20 @@ anchor by the same amount, which is easier to detect than a variable response.
   annotation is not treated as silence.
 - **Recount scope.** The same agent wrote the recount, in separate code. It
   reproduces the anchors, the primary gain, the date signs, the coefficient,
-  the pre-trend placebo, a 199-draw rotation and the verdict. It does not
-  recompute the sensitivities or the power check.
+  the pre-trend placebo and the verdict. Its rotation p (0.595, 199 draws,
+  another seed) is not the scorer's 0.569. It only falls on the same side of
+  both thresholds. The recount reimplements the same prh handling: the
+  release cuts, the median filter and the pitch-sign rule from
+  `heard_coda_surfacing.py`. So it checks the code, not the input
+  conventions. It does not recompute the sensitivities, the power check or
+  the post hoc review checks.
+- **Choices made after the census.** The census script was committed only
+  with the results, although the plan quotes its output. The census printed
+  counts at 0.3 and 0.6 ms, and 0.6 ms was chosen. The 0.8 ms IPI floor and
+  the 10 s cue window were set without separate justification. Only cue
+  counts were read, but these are still choices made on the same tags.
+- **Split.** The plan did not list dates by split. All 13 dates are reused,
+  and the four scored dates follow from a count rule applied after the run.
 
 ## Related work
 
