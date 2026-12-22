@@ -807,6 +807,27 @@ independent; the date interval keeps S02 fixed. The first command also
 prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
 source rows republished.
 
+## S03 misfit diagnosis
+
+[Plan](s03-misfit-diagnosis-plan.md) · [analysis](s03_misfit_diagnosis.py) · [independent check](s03_misfit_diagnosis_check.py) · [result](../discoveries/s03-misfit-diagnosis.md).
+[T-229](https://github.com/DenisSergeevitch/whales2human/pull/229) fits separate
+clan mixtures to [S03](../SOURCES.md#s03-galapagos-codas) classified and
+unclassified subsets, using [S02](../SOURCES.md#s02-pacific-codas) GAL clan
+lengths. SHA-256 checked. Standard library only.
+
+```sh
+python3 -I experiments/s03_misfit_diagnosis.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/s03-misfit-diagnosis.csv --boot 300 --seed 229
+python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect classified n=374 TV 0.179 and unclassified n=313 TV 0.110. The
+date-bootstrap intervals are [0.108, 0.269] and [0.060, 0.206]. Each subset
+has its own fitted mixture and a fixed bootstrap seed. The check prints `OK: independent recount agrees on
+every decisive count.` No source rows republished.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
@@ -1552,6 +1573,94 @@ and observed value on each row to nine printed decimals.
 span in seconds, depths and saving in metres. Negative gain means a
 miss versus H. D projects the caller's vertical change onto B, L projects
 B's own change. The exact shift counts include the original arrangement.
+
+## Young whales and tilt
+
+[T-287 evidence and counterexamples](../theories/current/young-tilt.md)
+· [plan](young-tilt-plan.md) · [scorer](young_tilt.py)
+· [independent check](young_tilt_check.py)
+
+From the repository root with curl and CPython 3.14.6, use an empty
+external directory. The data require about 500 MB. Do not use Python
+optimization (the checker uses assertions).
+
+```sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1
+"$PY" -IB experiments/young_tilt.py "$D" --fetch
+"$PY" -IB experiments/young_tilt.py "$D" > "$D/dev.txt"
+"$PY" -IB experiments/young_tilt.py "$D" --later > "$D/later.txt"
+"$PY" -IB experiments/young_tilt_check.py "$D" "$D/dev.txt" "$D/later.txt"
+```
+
+The first command after installation uses the [T02 fetcher](lead-runs/fetch.py).
+It verifies the [S01 and S19A hashes](lead-runs/inputs.tsv) and
+[ten S06 files](young-tilt-files.txt) (name, SHA-256, bytes, first
+and last byte within the v2 ZIP, alternate URL). For manual retrieval
+put S01 `sperm-whale-dialogues.csv` in D as `marks.csv`, the entire
+S19A retagged CSV as `roles.csv`, and the ten MAT files with their
+original names beside them. The full archive on [Mendeley](https://doi.org/10.17632/msvscjgtfp.2)
+is an alternative if individual downloads expire or the ZIP order
+changes. No notebooks, saved models or data from other PRs needed.
+
+**Manual check.** Compare the date, names and field stages in
+[Tønnesen et al. Table 1](../SOURCES.md#s-t18-tag-wearers) with
+`DEV` and `LATER` in the scorer. On 078 use Fork and Tweak, on 133
+Jocasta and presumed Calf J. The adult comparisons are Sally and TBB,
+Pinchy and Fork, TBB and Sam. The assignment of 133b is conditional.
+There is no hand selection of individual calls.
+
+### What entered the score
+
+Use [Assayag et al.](../SOURCES.md#s19a-retagged-deployment) rows
+for the two tagged views. Count clicks to the first nonpositive gap
+(line 3641 stops early). Match the first two intervals, each ≥15 ms
+and differing by ≤1 ms across recorders. Use the unique most common
+rounded second of onset difference with ≥5 links. Every anchored
+link was one-to-one. The decoys sum links at all 20 other integer
+offsets within ten seconds. Rows and clicks count both views,
+whereas links and scores count a call once.
+
+| Tags | Rows / clicks | Usable openings | Possible / anchored | Offset (s) | Decoys | Both / neither focal | Young caller | Other credit | Shared marks | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 119a/b | 189 / 951 | 189 | 81 / 76 | 1870 | 1 | 37 / 13 | 0 | 0 | 0 | 26 |
+| 078a/c | 240 / 1421 | 240 | 14 / 13 | 2467 | 0 | 0 / 4 | 3 | 0 | 4 | 2 |
+| 090a/b | 628 / 3603 | 624 | 244 / 201 | 1450 | 4 | 8 / 108 | 0 | 0 | 5 | 80 |
+| 091a/b | 247 / 1468 | 246 | 113 / 60 | 2000 | 1 | 6 / 2 | 0 | 4 | 2 | 46 |
+| 133a/b | 209 / 1176 | 209 | 14 / 10 | 109 | 0 | 0 / 0 | 0 | 0 | 0 | 10 |
+
+A needs role 1, Focal 1 and the adult's ID. B needs another role,
+ID zero and no positive flag. Cross-check [S01](../SOURCES.md#s01-dominica-dialogues)
+by REC, onset to 0.1 µs after the 133a correction, role and two
+intervals to 1 µs. Neither filter removed further cases. Screen all
+same-day tags including 078b for competing wearer credits on full
+sequences (equal length, all gaps <2 ms apart). This conservative
+screen can exclude similar calls at quite different times. Roles,
+duplicate screening and clock anchoring are retrospective. Remove
+marks shared to within 2 ms with any other row through local click
+three. Every remaining link had finite sensor coverage for the full
+history and follow-up. Do not infer silence from missing annotations.
+
+Use trailing one-second medians of pressure depth and pitch in degrees
+through A click one and B click three, indexed separately at 10 Hz
+(12.5 Hz on 133b). Apply the [W02](dive.py) release buffers.
+Compare the pair now with the same pair 10 to 180 seconds earlier
+in five-second steps. Use the [plan's scales](young-tilt-plan.md)
+and earlier recorded starts on each tag. The five closest states'
+outcomes all end at least six seconds before prediction. This is
+within-encounter history, with no fitting across dates.
+
+**Expected checks.** `case` gives S19A and S01 lines (header 1),
+tags, span, adult pitch, B pitch, H, Fixed, Pace, measured B pitch,
+Pace minus observation, saving and prior approach. `shared` gives
+excluded cases for sensitivity only. Expect 108 + 56 cases and 9 + 2
+shared. The scorer checks predictions again on truncated histories.
+The independent checker uses decimal timestamps, scalar medians,
+sorted distances and linear programming for the hindsight bounds.
+It checks every forecast, reports the two young savings −0.664384°
+and −1.069429°, and prints `young rotation tail 13 / 20`.
 
 ## Vertical gap
 
@@ -6204,6 +6313,23 @@ and reduction in squared error. Recipient counts use (donor, target).
 Date rows show day, donor shift in seconds, first-use restriction, count,
 baseline Brier loss, gain and mean rotated gain. Both dates have zero
 baseline loss and gain about -0.000451. No manual labels required.
+
+## One pulse during overlap
+
+[Plan](overlap-pulse-plan.md) · [T03 report](../theories/failed/overlap-pulse.md) · [#283](https://github.com/DenisSergeevitch/whales2human/pull/283).
+
+Use an external directory D. Put the original 27 [S04 worksheets](#other-recordings) in D/S04. From the [authors' audio folder](../SOURCES.md#s04-may-recordings) add six FLAC files there with stems sw140a_Coda_15, sw140a_Coda_2, sw140b_Coda_11, sw140b_Coda_13, sw140b_Coda_25 and sw143a_Coda_4. Both implementations verify [sheet](inputs.sha256) and [audio](may-audio.sha256) hashes. The manual step is selecting the original files. No listener labels or manual waveform adjustments are needed. Tested with Python 3.14.6 from the repository root.
+
+```sh
+python3 -m venv "$D/overlap-pulse-env"
+P="$D/overlap-pulse-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/overlap_pulse.py "$D" > "$D/primary.tsv" 2> "$D/pulse-summary.txt"
+"$P" -I experiments/pulse_recount.py "$D" > "$D/second.tsv"
+"$P" -I experiments/check_overlap_pulse.py "$D/primary.tsv" "$D/second.tsv"
+```
+
+Expect all four lists to agree on 33 decisions. In pulse-summary.txt the .70 sw140 line has 15 positives with 7 B only, 1 A only, 1 both and 6 neither. The sw143 line has 1 neither. The headerless TSV columns are clip, B row, k, A row, j, delay to the next B mark, B and A centers, shifted B and A centers and clean flag. Rows include the header, clicks count from one. Center lists are comma-separated samples relative to k (shifted lists relative to k plus two seconds), at 60 samples per ms. NA is no next mark or no candidate in a complete search. X means unavailable search. As an optional cross-check pass the [#242 cases file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_overlap_pulse.py.
 
 ## T-597 Coda-vowel coarticulation depth audit
 
