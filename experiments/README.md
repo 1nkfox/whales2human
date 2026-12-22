@@ -24544,3 +24544,34 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Skipped replies
+
+[T02 · Can intervening search starts hide replies?](../theories/failed/skipped-replies.md)
+uses [S299R](../SOURCES.md#s299r-regular-search-trains), the
+[3S data processed by Isojunno et al.](https://doi.org/10.1111/mms.12890).
+[Plan](skipped-replies-plan.md) · [Clock diagnostics](skipped-replies-checks.md).
+Use [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv)
+outside the checkout. SHA-256
+`6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+No source rows or coordinates redistributed. The two overnight pairs,
+time origins and coverage follow [Sound travel](#sound-travel) with
+a 150 s trim, one b-clock per deployment and fixed membership across shifts.
+Use CPython 3.12.16 and NumPy 2.3.5. The primary code imports the existing
+[sound_travel.py](sound_travel.py) reader from #649, SHA-256
+`057f8fae0b64f3161d908753f4bbf64c9f06f9bf8ad01ff9a1cbe914d1f22136`.
+From the repository root with the CSV in the parent directory, use new
+output paths outside the checkout.
+
+```sh
+python3 -IB experiments/test_skipped_replies.py
+python3 -IB experiments/skipped_replies.py ../Supplement_data.csv > ../primary.json
+python3 -IB experiments/recount_skipped.py ../Supplement_data.csv > ../recount.json
+python3 -IB experiments/test_skipped_replies.py ../primary.json ../recount.json
+```
+
+Expect 10 tests, then 812 matching counts and corrections per deployment.
+The primary JSON gives selection counts, examples, tested clocks, signed
+shift scores, corrections in microseconds and hour deletions. K is 2 vs
+median 3 for 182 (187/202 shifts at least as high), 16 vs 18 for 186
+(165/202). Best adjacent-only counts are 1 and 2. Reversing time preserves
+the symmetric score. No identified response follows from such a match.
