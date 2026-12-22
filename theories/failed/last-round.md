@@ -4,7 +4,7 @@
 
 **No. Whales do not time their next coda by how the last round went, and the last rounds explain only about 15% of the effect (−8% to 38%).** Something in the current round matters.
 
-**At least in 2014–2016, starts within 0.15 s are as over-represented as later ones, sooner than any measured dolphin reply.** That rests mainly on one date, 2 March 2015. On two days in 2018 the fastest starts are not over-represented (4 against 4.8 expected), but so few cases could not show an excess of this size.
+**At least in 2014–2016, starts within 0.15 s are as over-represented as later ones. A reply should take longer, judging by one study of three trained dolphins (at best 175–213 ms on average).** That rests mainly on one date, 2 March 2015. On two days in 2018 the fastest starts are not over-represented (4 against 4.8 expected), but so few cases could not show an excess of this size.
 
 ## Why this test
 
@@ -69,7 +69,7 @@ The finer rows are post hoc. A reaction would leave the top of the table without
 | 2014–2016, others listen | 23, 15.6 expected | 94, 78.6 expected |
 | **May 2018, wearer listens** | **4, 4.8 expected** | **46, 21.5 expected** |
 
-With the excess of 2014–2016, about 8 starts would be expected in the last row, and 4 or fewer would still come up in 9% of cases. A third collection, the remote recordings of [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068), shows no joining at all: 6 against 7.2 expected within 0.2 s, 20 against 18.3 later.
+With the excess of 2014–2016, about 8 starts would be expected in the last row, and 4 or fewer would still come up in 9% of cases. A third collection, the remote recordings of [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068), is inconclusive: 6 against 7.2 expected within 0.2 s and 20 against 18.3 later, with a ratio of up to 1.76 within 1 s not excluded.
 
 ## What this leaves
 
