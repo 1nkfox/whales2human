@@ -150,6 +150,11 @@ the far-plausible share between 10% and 20%, the verdict is **inconclusive**.
 
 ## Population B (extension, descriptive)
 
+Not published in this PR (owner's decision after the pre-push reviews): the
+extension was descriptive only, was not used for the verdict, and its sample
+definition did not match its implementation. The original text follows for
+the record.
+
 All valid codas with 4–40 clicks whose final gap is at least 1.5 times the median
 of the earlier gaps and at least 60 ms: is the last click the same voice? Same
 assay with `m = 1` and `core` = clicks `1 … n − 2`. Not used for the verdict;
@@ -163,3 +168,44 @@ sample is small and mostly one whale on one day for the focal set. The birth
 encounter and May 2018 have no IPI columns, so there is no independent
 encounter for this assay. No result here changes W01's forecast score; it bears
 on who produced the clicks the forecast counts.
+
+## Notes added after review (2026-12-20; not part of the frozen rule)
+
+- "Standard deviation" is the population standard deviation of the regular
+  clicks' IPI.
+- The table records 40 gaps and 40 IPIs per row. One development row has 54
+  clicks. The primary flow sets it aside as unassayable; `--long-rows` scores
+  it on its 40 recorded clicks and 39 recorded gaps as a sensitivity (the
+  40th gap column is zero padding; corrected after a pre-push review).
+- A tail distance exactly equal to the threshold is not far. Every IPI
+  threshold comparison uses one helper with a 1 ns tolerance so float noise
+  cannot decide it (added after a pre-push review). The paired up/down
+  direction compares the two distances after rounding their difference to
+  1e-9 ms, so an exact tie in the input decimals stays a tie.
+- One view per coda. After review, a cross-tag pattern pair counts as one coda
+  only when the two starts also agree with the day's inter-tag clock offset
+  (the 1 s bin holding most same-pattern pairs of that day, at least ten
+  pairs; tolerance 1.5 s). `--dedupe gaps` restores the pattern-only rule of
+  `closing.py`, which the recount also uses.
+- Resolving power (challenge 2). A voice is another role in the same recording
+  with at least five clean codas (a clean coda has at least three valid IPIs
+  with a population standard deviation of at most 0.05 ms); its spacing is the
+  median of the coda medians. An
+  event counts as "every voice distinguishable" when all such voices lie more
+  than 0.10 ms from the caller and as "at least one" when any does. Events
+  without another such voice are reported apart: a companion's click could
+  have passed unnoticed only where a companion voice is present and not every
+  voice is distinguishable (19 of 30 development focal events).
+- The verdict on the result page departs from the numeric rule above; the
+  page states why.
+- Notes added after a pre-push review (2026-12-22). The retagged REC column
+  `sw061b00` pools three S01 recordings. Voices are therefore grouped by the
+  S01 recording label, matched by exact start time, when the S01 table is
+  passed; the split for development focal events is then 3 events with every
+  voice distinguishable, 6 mixed, 20 with none and 1 without another voice,
+  and a companion's click could have passed unnoticed in 26. With the REC
+  column alone the split was 10, 6, 13, 1 (19 events). "Plausible" is
+  measured against the median of all regular clicks, as stated above.
+- Rows with a blank `Focal` (157, all `sw133b`; three of them spent events)
+  are neither focal nor non-focal: they form their own group and enter
+  neither spread control (added after a pre-push review).
