@@ -455,5 +455,13 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-881 · Hidden opening order](skew-sign.md) | Inferred type vs direct vote 51.02% vs 54.46% in Mediterranean calls and 57.40% vs 58.43% in Pacific calls. | Retire the type step. Test direct recovery on new recordings with independently set types. |
 | [T-882 · File membership](file-vote.md) | Actual files gave 61.47% agreement vs 61.56% after regrouping and 59.92% pooled. | Retire the file effect. Seek independent labels and balanced files on new dates. |
 | [T-893 · Sixth-click transfers](crossings.md) | Five cues for the timing of click six each failed at least one control on both Dominica and Galápagos tests trained in the Pacific. | Match openings and substitute the next interval before attributing a gain to rhythm. |
+| [T-898 · Third interval ratio](pair-ratio.md) | Borrowed interval pairs beat the fitted cue in all six transfers and all six filtered refits. | Preserve the shared reference in controls for apparent repetition. |
+| [T-577 · Search clicks around one crossing](nearby-search-runs.md) | 452 matches reduced to three stretches. Neither local stretch preceded the crossing. A corrected B lead disappears under 1 s uncertainty. | Check synchronization on both sides of the event. |
+| [T-900 · Following pace during a pursuit](within-pursuit.md) | Following the other tag lost to following the wearer's own trend on all three deployments. | Check the range and time available for the particular bins used. |
+| [T-913 · Four endings tests](pair-tests.md) | After Pacific training, endings from 25 dates beat three cues in Dominica and the fourth in the Mediterranean. | Test an opening against complete observed endings and ordinary variation in the opening. |
+| [T-915 · Majority above the first gap](trio-majority.md) | The simple count or 25 borrowed triples beat a majority rule in every direction. | Check the threshold shared between early and late comparisons. |
+| [T-923 · Four timing patterns](trio-shape.md) | The four cues beat the initial linear models in both directions. Each lost at least one Mediterranean comparison under both training choices. | Test the grid cue on fresh dates with the minimum gap fixed. |
+| [T-928 · Two clocks at mark four](clock-choice.md) | A boundary model or an empirical reference beat the cue in five of six archive transfers. | Test rules with different fifth and sixth predictions on fresh dates. |
+| [T-938 · Choosing two future marks](choice-pairs.md) | Four rule choices each lost at least one external transfer. | Check calibration against simple date templates on new recordings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
