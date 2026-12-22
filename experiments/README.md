@@ -29551,6 +29551,47 @@ grep -E '^(flow 0 0|score 0 |mean|no_span 0 0)' "$D/pairs.log"
 
 Expect 6,584 identical case lines for unfiltered clocks. The check uses relative origins, a separate forward scan and binary augmented least squares. Case lists B shift in seconds, date, A and B suffixes, decision ns relative to first tag, B outcome and losses in order of constant, B, context, gap, rotated. Flow gives shift, copy exclusion flag, date, direction, kept, span, B, depth and copy exclusions. Score gives shift, flag, date, n, breaks and the five losses. No_span drops elapsed fraction. Mean gives supported dates, mean gap minus context and extremes when omitting one date. Expect 1,311 decisions and −.00034243 at nominal time.
 
+Run the added check from the repository root. Set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv, revision e454459. To reproduce the active-only cutoff, remove the NS label from the filter and change the two expected seconds to 89693 and 117172.
+
+```sh
+PYTHONPATH=experiments python3 -B - "$CLICKS" "$TRAIN" <<'PY'
+from pathlib import Path
+import csv,sys
+from datetime import datetime
+from hashlib import file_digest
+import numpy as np
+from coda_1525 import sample, tracks, S, losses
+path = Path(sys.argv[2])
+with path.open('rb') as f:
+    assert file_digest(f,'sha256').hexdigest()=='6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d'
+first = {}
+with path.open(newline='') as f:
+    for r in csv.DictReader(f):
+        if r['ind'] not in ('sw17_182a','sw17_182b','sw17_186a','sw17_186b'):
+            continue
+        if r['ExposureType'] in ('CAS','HPS','MPS','NS'):
+            d = r['ind'][2:-1]
+            start = datetime.strptime('20'+d,'%Y_%j')
+            t = int((datetime.fromisoformat(r['GMTtime'])-start).total_seconds())*S
+            first[d] = min(t,first.get(d,t))
+assert first=={'17_182':80562*S,'17_186':101679*S}
+data = dict(tracks(Path(sys.argv[1])))
+rows = sample(data,0,0)
+keep = [r for r in rows if r[0] not in first or r[2]<first[r[0]]]
+print('pre_flag',len(rows)-len(keep),sum(r[0] in first for r in keep))
+loss = losses(keep)
+delta = []
+for day in sorted(set(r[0] for r in keep)-first.keys()):
+    mask = [r[0]==day for r in keep]
+    values = loss[mask].mean(0)
+    delta.append(values[3]-values[2])
+    print('pre_day',day,sum(mask),f'{delta[-1]:+.8f}')
+print('pre_mean',f'{np.mean(delta):+.8f}')
+PY
+```
+
+Earlier training only gives two gains in five and reverses the mean to +.000746.
+
 ## Fourth click on May peaks
 
 [T-981](../theories/current/peak-returns.md) retimes the first four
