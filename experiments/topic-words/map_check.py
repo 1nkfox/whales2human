@@ -1,11 +1,22 @@
 """Second calculation for the second plan, no shared code. Usage: map_check.py S02.csv  (NumPy, SciPy)"""
 import csv
+import hashlib
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations
 
 import numpy as np
 from scipy.stats import rankdata
+
+if len(sys.argv) != 2:
+    sys.exit("usage: map_check.py S02.csv")
+for name, path, want in zip(("S02", "S01"), sys.argv[1:], (
+    "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",)):
+    with open(path, "rb") as f:
+        got = hashlib.file_digest(f, "sha256").hexdigest()
+    if got != want:
+        sys.exit(f"{name}: SHA-256 {got}, expected {want}")
+    print(f"{name} verified, SHA-256 {got}")
 
 rng = np.random.default_rng(11)
 days, clicks = defaultdict(Counter), {}

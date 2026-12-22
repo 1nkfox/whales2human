@@ -13,6 +13,8 @@ python3 -I experiments/topic-words/map.py "$D/S02.csv" "$D/S01.csv" --real
 python3 -I experiments/topic-words/map_check.py "$D/S02.csv"
 ```
 
+`check.py` and `map_check.py` verify the digests of their inputs by themselves, print them and stop if a file is missing or differs.
+
 Written after the scores: `why.py` and `which.py` (why the two programs of the first plan disagree), `repeat.py` (does the map of a clan repeat). All three take both files. `--planted` instead of `--real` shows what the tests can find. `mediterranean.py` with S782M and `--count` or `--planted` shows why that sea was not scored.
 
 Expect r +0.01 (p 0.4317) and −0.03 (p 0.3887) for bunching, p 0.0023 and 0.4269 in the second program, and r +0.032 (p 0.2501) for the map.

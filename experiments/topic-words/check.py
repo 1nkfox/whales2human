@@ -4,11 +4,23 @@ On how many days does a type occur, against the number if the calls of a group w
 Ranks inside the group; mean product over pairs of groups; chance deals the types of a group anew.
 """
 import csv
+import hashlib
 import random
 import statistics as st
 import sys
 from collections import Counter, defaultdict
 from itertools import combinations
+
+if len(sys.argv) != 3:
+    sys.exit("usage: check.py S02.csv S01.csv")
+for name, path, want in zip(("S02", "S01"), sys.argv[1:], (
+    "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
+    "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45")):
+    with open(path, "rb") as f:
+        got = hashlib.file_digest(f, "sha256").hexdigest()
+    if got != want:
+        sys.exit(f"{name}: SHA-256 {got}, expected {want}")
+    print(f"{name} verified, SHA-256 {got}")
 
 random.seed(5)
 seas = {"Pacific": defaultdict(list), "Dominica": defaultdict(list)}
