@@ -91,3 +91,8 @@ independent event tests. No promotion without independent data.
 supersedes the inherited unrestricted gap rule. Use raw Whale=2 marks.
 For disjoint checks reserve A through E (A through D for gaps).
 Count ID wins by mean paired cell error difference within ID.
+
+2026-12-22 post-score sensitivity. After seeing the 12/22 cells from
+5151 and two of four ID gains, delete each ID in turn from both reference
+and evaluation and rebuild all eligible comparisons. Same scoring.
+Also report equal-ID means of original cell gains. No new success rule.
