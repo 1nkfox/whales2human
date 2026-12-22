@@ -36526,3 +36526,19 @@ of +0.0586 to +0.5083 (peers re-selected) and +0.0305 to +0.4315
 113.17 on the same 129; and 262/278 vs 241.90 (INCONCLUSIVE) without
 either of the near-identical rows 19537 and 19539. `coda_type` and
 `clan_name` are read only to describe the peers.
+
+Lines marked `[second review]` were added after a second independent
+review. The matched-peer comparison above is not like for like:
+`closing.py` drops matched peers that crossed 100 ms at the trigger
+gap, and 6.33 of the template's 10 peers on those 129 did cross. With
+the same exclusion, 106 forecasts keep a template peer, and the
+template expects 79.73 against the matched peers' 83.50 (101/106
+observed). Leaving `#N/A` peers out of the label shares gives 40.3% of
+labelled peer slots with the forecast's `coda_type` (19.5% of slots
+are `#N/A`) and 43.3% with its clan. More than half of the ten peers
+share the type in 41 forecasts (excess +0.0268) and not in 238
+(+0.0798). The excess draws of the two-way bootstraps have medians of
++0.1019 (peers re-selected; 30.6% at or below +0.0720) and +0.0849
+(peers kept; 39.9% at or below). *Replaced: "matched peers 123/129 vs
+105.17 with the template at 113.17 on the same 129" was listed
+without the caveat.*

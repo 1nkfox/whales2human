@@ -18,6 +18,15 @@ Sections:
   6. the published within-date matched peers (the plan's second reference)
   7. near-identical rows
 
+Lines marked [second review] were added after a second independent
+review, which pointed out that (a) the template-versus-matched-peer
+comparison in section 6 was not like for like (closing.py drops every
+matched peer that crossed 100 ms at the trigger gap; the template keeps
+them), (b) the label shares in section 2 counted peers without a label
+as "different", and (c) the two-way intervals in section 4 are skewed.
+They are post hoc like everything else here. Earlier lines are kept
+unchanged, so every number quoted before stays reproducible.
+
 python3 -I experiments/w01_rhythm_template_posthoc.py S02/pacific_coda_data.csv
 Saved output: w01-rhythm-template-posthoc-output.txt
 """
@@ -161,6 +170,37 @@ def main():
         sc = [r["same_clan"] for r in s if r["same_clan"] is not None]
         print(f"  {name} third: same coda_type {mean(st):.3f} (n {len(st)}), "
               f"same clan {mean(sc):.3f} (n {len(sc)})")
+    # [second review] The shares above count a peer labelled #N/A as
+    # "different". Here peers without the label are left out of the share.
+    print("  [second review] the shares above count peers labelled #N/A as different:")
+    for i, name in ((0, "coda_type"), (1, "clan_name")):
+        own = [r for r in fc if labels[r["c"]["row"]][i] != "#N/A"]
+        pslots = [(labels[r["c"]["row"]][i], labels[p["row"]][i]) for r in own for p in r["peers"]]
+        lab = [(a, b) for a, b in pslots if b != "#N/A"]
+        print(f"    {name}: {len(own)} forecasts with the label, {len(pslots)} peer slots, "
+              f"{1 - len(lab) / len(pslots):.1%} of them #N/A; of the {len(lab)} labelled "
+              f"peer slots {mean(a == b for a, b in lab):.1%} share the forecast's label")
+        for tname, s in zip(("closest", "middle", "farthest"), thirds):
+            sl = [(labels[r["c"]["row"]][i], labels[p["row"]][i]) for r in s
+                  if labels[r["c"]["row"]][i] != "#N/A" for p in r["peers"]]
+            sl = [(a, b) for a, b in sl if b != "#N/A"]
+            print(f"      {tname} third: {mean(a == b for a, b in sl):.1%} of {len(sl)} labelled peer slots")
+    for i, name in ((0, "coda_type"), (1, "clan_name")):
+        for how in ("of all its peers", "of its labelled peers"):
+            most = []
+            for r in fc:
+                t = labels[r["c"]["row"]][i]
+                if t == "#N/A":
+                    continue
+                pl = [labels[p["row"]][i] for p in r["peers"]]
+                if how == "of its labelled peers":
+                    pl = [x for x in pl if x != "#N/A"]
+                if pl and mean(x == t for x in pl) > .5:
+                    most.append(r)
+            ids = {r["c"]["row"] for r in most}
+            rest = [r for r in fc if r["c"]["row"] not in ids]
+            print(f"    more than half {how} share the forecast's {name}: {oe(most)}; "
+                  f"all other scored forecasts: {oe(rest)}")
 
     # 3. Length split. A forecast in a coda of at most 11 clicks cannot miss.
     print("\n3. Length split at the click-11 ceiling (#184, #93)")
@@ -208,6 +248,10 @@ def main():
         print(f"  two-way, {label} (1,999 draws of {len(years)} years): point excess {e0:+.4f}, "
               f"{q(ex, .025):+.4f} to {q(ex, .975):+.4f}; point C {c0:+.4f}, "
               f"{q(cs, .025):+.4f} to {q(cs, .975):+.4f}")
+        # [second review] How far the draws sit above the point estimate.
+        print(f"    [second review] excess draws: median {q(ex, .5):+.4f}, "
+              f"{mean(v <= e0 for v in ex):.1%} at or below the point {e0:+.4f}; "
+              f"C draws: median {q(cs, .5):+.4f}, {mean(v <= c0 for v in cs):.1%} at or below {c0:+.4f}")
 
     # 5. Peers restricted to those that crossed 100 ms at the trigger gap.
     print("\n5. Peers restricted to those that crossed 100 ms at the trigger gap")
@@ -266,6 +310,27 @@ def main():
           f"{sum(r['M'] for r in sub):.2f} (excess {(o - sum(r['M'] for r in sub)) / len(sub):+.4f}), "
           f"rhythm template expects {sum(r['E'] for r in sub):.2f} "
           f"(excess {(o - sum(r['E'] for r in sub)) / len(sub):+.4f})")
+    # [second review] closing.py skips every matched peer with
+    # max(h[7:k]) >= .100, i.e. any that crossed 100 ms up to and including
+    # the trigger gap. Template peers may cross at the trigger gap. Apply the
+    # same exclusion to the template: keep only its peers whose gap k is
+    # below 100 ms, on forecasts that have at least one such peer.
+    ntr = mean(sum(p["gaps"][r["c"]["k"] - 1] >= TRIG for p in r["peers"]) for r in sub)
+    like = []
+    for r in sub:
+        k = r["c"]["k"]
+        un = [p for p in r["peers"] if p["gaps"][k - 1] < TRIG]
+        if un:
+            like.append(dict(r, U=mean(left_ok(p, k) for p in un), nu=len(un)))
+    o, nl = sum(r["hit"] for r in like), len(like)
+    eu, em, ee = (sum(r[x] for r in like) for x in ("U", "M", "E"))
+    print(f"  [second review] on those {len(sub)}, template peers that crossed 100 ms at the "
+          f"trigger gap: {ntr:.2f} per forecast on average; closing.py's rule excludes such peers")
+    print(f"  [second review] same exclusion for the template: {nl} of {len(sub)} forecasts "
+          f"keep at least one template peer (mean {mean(r['nu'] for r in like):.2f}); observed {o}/{nl}; "
+          f"template from those peers expects {eu:.2f} (excess {(o - eu) / nl:+.4f}), matched peers "
+          f"{em:.2f} (excess {(o - em) / nl:+.4f}), full template (all its peers) {ee:.2f} "
+          f"(excess {(o - ee) / nl:+.4f})")
 
     # 7. Near-identical eligible rows (same length, every gap within 0.1 ms).
     print("\n7. Near-identical eligible rows (same click count, every gap within 0.1 ms)")
