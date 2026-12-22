@@ -35477,13 +35477,14 @@ Needs the 11 `prh10.mat` files named in [inputs.sha256](last-minute/inputs.sha25
 ```sh
 P="$D/env/bin/python"; E=experiments/last-minute
 "$P" -I $E/last_minute.py "$D/S06" "$D/retag.csv" --plan
+"$P" -I $E/review.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/last_minute.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/after.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
 ```
 
-About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usual last step`. `after.py` was written after the score.
+About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usual last step`. `after.py` was written after the score, `review.py` after @abarsegov's comment.
 
 ## Last minute new pair
 
