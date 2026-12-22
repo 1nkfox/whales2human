@@ -141,7 +141,7 @@ This is a calculation check on the same data, not a replication.
 
 ## Holdout check on the May 2018 tags
 
-The unchanged model was frozen again and scored on the independent S04 May 2018 tags (different whales, dates and annotators): see [the holdout page](may-wearer-join.md). The wearer started a coda in the second after a non-wearer coda's first click at about 2.1× the rate of other moments at equal own elapsed time, but without the near-coincident (0–0.2 s) excess seen here. Details, the independent checker and the limits are on that page.
+The unchanged model was frozen again and scored on the S04 May 2018 tags (different dates, recordings and annotation release; wearer identity was not checked, so they may include whales also tagged in 2014–2016; *corrected after review*: an earlier version said "different whales"): see [the holdout page](may-wearer-join.md). The wearer started a coda in the second after a non-wearer coda's first click at about 2.1× the rate of other moments at equal own elapsed time, but without the near-coincident (0–0.2 s) excess seen here. Details, the independent checker and the limits are on that page.
 
 ## Third-party checks (not recomputed here)
 

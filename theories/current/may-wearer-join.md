@@ -19,12 +19,17 @@ elapsed, and no minimum reaction latency is established for sperm whales
 (see [two-tag order](two-tag-order.md)). Reaction versus shared
 anticipation stays unresolved, and annotation remains a live alternative.
 
-This page applies the **same model, unchanged**, to other whales on other
-days, annotated by another team. These are the May 2018 worksheets of
+This page applies the **same model, unchanged**, to other tags on other
+days, annotated in a separate release. These are the May 2018 worksheets of
 Gubnitsky et al. ([S04](../../SOURCES.md#s04-may-recordings)): sw140a and
 sw140b on 20 May 2018, and sw143a on 23 May 2018. On these tags
 [#404](https://github.com/DenisSergeevitch/whales2human/pull/404) checked
-the wearer marks against the audio.
+the wearer marks against the audio. *Corrected after review (#737):* an
+earlier version said these were other whales. Wearer identity was not
+checked: no source we use identifies the animals carrying sw140a, sw140b or
+sw143a, or whether any of them was also tagged in 2014–2016. In S04
+`Focal` is an annotation role, not proof of identity. The holdout is
+independent in dates and recordings, not demonstrably in animals.
 
 ## What was measured
 
