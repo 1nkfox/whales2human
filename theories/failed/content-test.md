@@ -38,7 +38,7 @@ For people a "coda" is a run of words between pauses, and its type is the first 
 | **S04, May 2018** | 2 (1) | 157 | 20.9 | **.114** |
 | Without 20 May, the larger date | 1 (1) | 50 | 3.6 | .612 |
 
-**Dates and encounters** (*corrected 2026-12-22*). We first wrote 14 dates as if each were a separate meeting. Dates at most three days apart are now one encounter: 31 March with 1 April 2015, 7 with 10 April 2015, and 12 with 13 May 2016. That leaves 11. In S04, 20 and 23 May 2018 become one, so leaving out 20 May does not test a second encounter.
+**Dates and encounters** (*corrected 2026-12-22*). We first wrote 14 dates as if each were a separate meeting. Dates at most three days apart are now counted as one encounter: 31 March with 1 April 2015, 7 with 10 April 2015, and 12 with 13 May 2016. This is a cautious rule on the calendar, not a record of who was met: on 31 March the S01 catalogue names units F and U, on 1 April unit S. That leaves 11. In S04, 20 and 23 May 2018 become one, so leaving out 20 May does not test a second encounter.
 
 - **The p values above do not change.** They come from turning A's types within blocks of eight calls, and dates are never counted there.
 - **Two side statistics use dates.** With encounters in their place, the held-out forecast keeps p = .012 and agreement across dates p = .071.
