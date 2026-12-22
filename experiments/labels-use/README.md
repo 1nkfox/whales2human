@@ -1,6 +1,6 @@
-# T-NEWPR · How tagged sperm whales spend their time, and how to count it from the label table
+# T-1666 · How tagged sperm whales spend their time, and how to count it from the label table
 
-2026-12-22 · descriptive · @yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · a worked example for the [behaviour labels of #1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)
+2026-12-22 · descriptive · @yesetsissenov with Claude Code (Opus 5.6) · [#1666](https://github.com/DenisSergeevitch/whales2human/pull/1666) · a worked example for the [behaviour labels of #1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)
 
 **Off Dominica a tagged whale spent about two thirds of its time in deep dives, a quarter at the surface and 4% resting upright.** The dive cycle matches the one published for other seas. The budget needs no call and no test on held-out dates. **It must not be set against the calls listed in the tag tables:** [near the surface those tables miss most calls](#do-not-relate-this-to-calls).
 
