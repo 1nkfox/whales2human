@@ -83,3 +83,36 @@ sorted draws 250 and 9,750 of 10,000. The 2018 check has just two
 dates. The same physical start can enter multiple windows.
 Neither the number of comparisons nor the number of starts counts
 independent animals.
+
+## Final past-control check · 22 December 2026
+
+Post hoc. We have seen the original scores, including the subset
+with |u−t| > 21 s that still allowed later controls. This last check
+returns to all eligible cues on the [same panels](plan.md#reused-inputs).
+It does not select a subset of the old matches or change the original
+decision.
+
+Run `score.py D --past-only --details`. Use the [same rules](plan.md#rules)
+for histories, count tolerances, masks, and ranking. Process cues t
+in time order within each tag and recording. Before ranking, require
+the entire control window [u−10,u+11] to end **strictly before** the
+cue history begins at t−10. Thus t−u must exceed 21 s. Even a shared
+endpoint fails. The eleventh second is the original advance check.
+
+Use each full window once. If the cue span intersects any earlier
+retained span in that recording, skip it. Exclude intersecting controls
+from the candidate set before taking the best remaining one. Censor
+flagged follow-ups after matching, without trying a second control.
+Reserve both closed spans for each retained pair. Recordings have
+local clocks. Do not compare time coordinates across files. These
+constraints concern the comparison windows. The input labels and
+coverage screen remain retrospective.
+
+Report one strict result per panel, per-date and total counts, the
+equal-date ten-second contrast, original timing checks, date omissions
+and the original S19A date bootstrap. Keep the +0.20 benchmark and
+minimum support (30 pairs on five dates, five per May date). Compare
+with the original estimate on the retained dates to show changes in
+date composition. We cannot isolate the effect of time order from
+that of preventing reuse. No new tuning, alternative window lengths
+or further experiments.
