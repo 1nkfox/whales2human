@@ -15,7 +15,7 @@ LATE = "091a 097a 100b 103a 115b 133a 134a".split()
 RELEASE = dict(zip(EARLY, (30655, 23390, 33470, 26830, 35600, 34260)))
 db = sqlite3.connect(":memory:")
 db.row_factory = sqlite3.Row
-roles = {}
+roles, wearers = {}, {}
 
 
 def rebuild(root, tags):
@@ -51,6 +51,8 @@ def rebuild(root, tags):
             if tag not in tags:
                 continue
             roles[i] = int(r["Whale"])
+            if r["Whale"] == "1":
+                wearers[tag] = r["IDN"]
             t, x, y = [float(r[k] or 0) for k in ["TsTo", "ICI1", "ICI2"]]
             n = int(r["codaNUM2018"])
             disputed = any(lo <= n <= hi for lo, hi in [(7284, 7288), (7452, 7454),
@@ -115,6 +117,26 @@ def check(lines, tags, label):
         gains.append(loss(p)-min(f(0), sol.fun, f(1)))
     print(label, len(turns), sum(d), sum(y), "loss", loss(p), loss(q), w@shift,
           "gain", loss(p)-loss(q), "ceilings", gains[0], sum(gains[1:]))
+
+    # Post-score diagnostics. Keep original date weights for the two contributions.
+    dates = np.array([v[0] for v in data.values()])
+    gain = (p-y)**2 - (q-y)**2
+    print("agreement, disagreement", w @ ((1-d)*gain), w @ (d*gain))
+    mixed = [k for k in counts if len(set(d[dates == k])) == 2]
+    print("mixed dates", len(mixed), np.average(gain, weights=w*np.isin(dates, mixed)))
+    people = [wearers[k] for k in dates]
+    print("wearer mean", np.average(gain, weights=[1/people.count(k) for k in people]))
+    for k in sorted(counts):
+        keep = dates != k
+        slope = w[keep] @ ((d-p)*(y-p))[keep]
+        curvature = w[keep] @ ((d-p)**2)[keep]
+        opt = np.clip(slope/curvature, 0, 1)
+        bound = (2*opt*slope-opt*opt*curvature)/sum(w[keep])
+        on = dates == k
+        print(k, "reversed/total by D", [(int(y[on & (d==i)].sum()), int(sum(on & (d==i))))
+              for i in (0, 1)], "best gain without date", bound)
+    print("worst/best lines and raw gain", [(list(data)[i], gain[i])
+                                            for i in (gain.argmin(), gain.argmax())])
 
 
 if __name__ == "__main__":
