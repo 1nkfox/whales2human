@@ -5568,6 +5568,27 @@ and events with a pooled contrast. Delete gives those three gains
 for the remaining clips on that date. Expect −.004254 per row
 on May 23 with 250 ms advance.
 
+## Timing the same pause twice
+
+[T02 · #1529](https://github.com/DenisSergeevitch/whales2human/pull/1529) ·
+[Result](../theories/current/pause-alignment.md) ·
+[Arrival plan](pause-alignment-plan.md) · [Local plan](pause-local-plan.md) ·
+[Code](pause_alignment.py)
+
+Set `CSV` to the external [S19A](../SOURCES.md#s19a-retagged-deployment)
+table at `aab40e2`. From the root with Python 3.11+:
+
+```sh
+python3 -I experiments/pause_alignment.py "$CSV" --local
+python3 -I experiments/pause_alignment.py "$CSV" --local --details
+```
+
+Expect 94 and 17,160 lines. Of 552 exclusive warnings in
+[the original test](#two-tag-pauses), three survived the credit screen.
+Fitting first arrivals outside two minutes on either side removed
+those three and added four. Check the seven cases on each recorder
+separately. Five lack a consistent block.
+
 ## Two-tag pauses
 
 [Result](../theories/current/two-tag-pause.md) · [Plan](two-tag-pause-plan.md)

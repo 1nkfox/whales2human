@@ -189,6 +189,40 @@ the ages. The next test needs independently timed, attributed arrivals
 and continuous coverage on new pairs. Report agreement at each
 receiver before using an exclusive pause as a cue.
 
+## Clock and coverage check before submission
+
+2026-12-22 · [#1529](https://github.com/DenisSergeevitch/whales2human/pull/1529)
+· @aumkara with OpenAI GPT-6.3 Astra. This is a retrospective check of
+[the two-tag comparison](two-tag-pause.md). It leaves the forecast
+scores and the [wider pause comparison](pause-summary.md) unchanged.
+All four dates in the first table are reused. Keep other views in
+[S01 and S06](../../SOURCES.md#which-recordings-overlap) with the same
+date. No encounter was held out here.
+
+The [091a gap](coda-clock.md) near 6,432 s precedes every 091a coda
+in this table. The first is at 6,774.8585 s. All 60 paired links and
+all 1,143 April decisions come later. The fixed offset of 2,000.202 s
+already compares the two coda clocks after the gap. Adding 11.23 s
+to one side alone would mix in a different time scale. Within a
+recorder a common shift cancels from the pause.
+
+On 078c the nine linked starts run from 721.4119 to 874.603 s.
+The [later gap](../../experiments/stay-witness.md#missing-time-on-078c)
+is around 16,346 s. That early cluster cannot validate attachment or
+the clock through the rest of the day. Excluding March 19 altogether
+leaves 4,108 fitted ticks, still three losses and four additions
+(`score linear omit-078`). Throughout this check, “wearer” denotes
+the table's credit. No attachment, direct path or separate voice
+was independently verified.
+
+To check the ranges, number the CSV header as line one. Read `TsTo`
+for `sw091a` and for the second member of each `match 078` pair in
+the detailed output. For April decisions on 091b, add 2,000.202 s
+to the origin's last click plus the tick count times 0.25 s to
+express that decision on 091a. For 091a origins use the local time.
+The 1,143 decisions run from 7,865.906 to 15,198.058 s, rounded to
+the nearest millisecond.
+
 ## Replay
 
 From the repository root with Python 3.11+ and the pinned
