@@ -367,6 +367,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
+[T-1609 · Calls and wind](wind/README.md)
+
 [T-1607 · The last call of an exchange](last-word/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
