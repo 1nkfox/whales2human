@@ -350,5 +350,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-798 · Earlier depth after even gaps](depth-trail.md) | All 12 updates worsened April forecasts. | Test independent arrivals and both depth directions. |
 | [T-800 · A rhythm change after the wearer joins in](intervening.md) | Five-second turn error increased on both later dates. Only one block offered paired evidence for both A openings. | Separate recent participation from long-term familiarity with independent caller locations and association histories. |
 | [T-804 · Reassign cues before the third click](cue-timing.md) | A 2 ms saving required 15.89 s of lead. Held-date misses rose from 22.95 to 26.26 ms. | Check available cues before matching. |
+| [T-810 · Extra weight after a restart](restart-repeat.md) | Two of four pairs improved. No common positive increment can meet both the 1% and three-pair thresholds. | Check direct arrivals and individual repeats on new pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

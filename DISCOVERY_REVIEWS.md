@@ -1006,3 +1006,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#805](https://github.com/DenisSergeevitch/whales2human/pull/805). No discovery changed. The [file comparison](theories/current/file-split.md) qualifies sampling assumptions for a catalogue without identifying recipients or forecasting behaviour.*
 
+*Reviewed 2026-12-21 in [#810](https://github.com/DenisSergeevitch/whales2human/pull/810). No discovery changed. The [restart adjustment](theories/failed/restart-repeat.md) improved two of four pair forecasts. No common positive weight satisfies both performance thresholds. No listener check passed.*
+
