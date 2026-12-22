@@ -28131,6 +28131,8 @@ P="$D/env/bin/python"
 
 Tested with Python 3.13.3 on macOS. The scored run takes 20 seconds, the recount one, the post hoc checks a minute.
 
+To check the codas of the scored legs against the [single clicks](far-groups-clicks.csv) they are made of, each tied to one of NOAA's files, run `"$P" -I experiments/far_groups_clicks.py`. All 995 runs come out identical.
+
 To rebuild the coda table from NOAA's recordings, which needs the `flac` command, passes 80 GB through and keeps 7 GB:
 
 ```sh

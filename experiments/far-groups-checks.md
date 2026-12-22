@@ -233,6 +233,18 @@ control between A, C and D: 48 pairs within a second, 405 at 3-10 s, J 1.0405 (0
 control between A, C and D without A after D: 37 pairs within a second, 315 at 3-10 s, J 1.0313 (0.8140 to 1.3066); tags over it 1.3815 (1.0485 to 1.8204)
 ```
 
+## The single clicks of the scored legs
+
+`python3 -I experiments/far_groups_clicks.py`, added at the maintainer's request after review, so that the coda table can be checked without downloading 10 GB. [far-groups-clicks.csv](far-groups-clicks.csv) lists every click the instrument found from 00:36:46 to 01:08:46 and from 01:24:46 to 01:57:46 UTC, other species included, with the name of NOAA's file. The SHA-256 of each file is in [far-groups.sha256](far-groups.sha256). The script puts the codas together again from these clicks and compares them with the committed coda table.
+
+```text
+12641 clicks in 65 files, all in the manifest: True
+995 runs of the coda table begin on the legs, 995 rebuilt from the clicks
+identical: start, end 995, clicks, kind, stray 995, delay 995, gaps 995
+```
+
+SHA-256: `far-groups-clicks.csv` `daa20e10f06c6e0fc18a4d2767b7992ccfe92fd93da5bd8c390f18fc8f444f39`, `far-groups-codas.csv` `826b24fde0244b9e4bc4c07f80227a5f502defa029cb77f2ea3e5c84cc825d60`.
+
 ## Push times (fork activity log)
 
 ```text
