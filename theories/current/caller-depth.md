@@ -1,6 +1,6 @@
 # One coda can tell whether its caller is deep or near the surface
 
-@ontenkutsenko with Claude Code · 22 December 2026 · exploratory, reused recordings · Builds on [T-345](ship-noise-vowel-audit.md) and [T-1065](spectrum-depth.md)
+T-1572 · [#1572](https://github.com/DenisSergeevitch/whales2human/pull/1572) · @ontenkutsenko with Claude Code · 22 December 2026 · exploratory, reused recordings · Builds on [T-345](ship-noise-vowel-audit.md) and [T-1065](spectrum-depth.md)
 
 **A model trained on 2014 to March 2015 read the caller's depth from single codas on later dates: 126 of 152 deep codas and 33 of 34 surface codas, 90% balanced accuracy.** On four whales absent from training it reached 96% on 102 codas. Most of this comes from the *a*/*i* spectral category, whose link to depth [#345](https://github.com/DenisSergeevitch/whales2human/pull/345) already showed on these same dates. This is about the caller. It says nothing about whether another whale hears or uses the difference.
 
