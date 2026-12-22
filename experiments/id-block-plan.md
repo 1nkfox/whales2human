@@ -34,3 +34,20 @@ daily errors, pooled and equal-ID-within-day sensitivity. Four reused
 dates with overlapping training sets limit inference. Channel stability
 and acoustic labelling can mimic voice. Independent labels on a new
 receiver would be needed to test that explanation.
+
+## Post hoc natural outsider check
+
+Known before this addendum are the primary errors, the reviewed peak rule,
+the #1410 controls and the 12 first appearances of ID 5130 alongside 17
+known clips on February 1. No new data. For all 153 clips after the first
+date, keep the same earlier-only training. Compare forced timing plus
+profile and maximum class probability at least .90 with nearest prior
+median peak (in samples, lower ID breaks ties), forced, within 4.41 samples,
+and additionally requiring the two nearest medians to differ by more than
+8.82 samples. These are #1410's 0.10 and 0.20 ms rules at 44.1 kHz.
+Count correct, wrong and withheld by prior date support (zero, one, two
+or more), pooled and for the February 1 mixture. Compare the ordering of
+known versus absent examples that day using max probability and negative
+nearest distance, giving ties half credit. A score at or below chance
+fails to rank known clips ahead. Report loss of correct decisions alongside
+false assignments. One omitted class on one date cannot validate rejection.
