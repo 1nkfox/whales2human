@@ -2348,3 +2348,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
+
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [One depth in one dive?](theories/failed/same-depth.md) compares hunting depths of two companions in the same dive with neighbouring dives, on pressure. 35 cases, seven pairs, 3% nearer, one-sided p .16, not shown. Over the day they agree (23% against 31% apart, p .003, after the score), as in #1401. A slow common layer is enough to explain it. No progress check moves.*

@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · One depth in one dive?](same-depth.md) | Companions' hunting depths were only 3% nearer in the same dive than in neighbouring dives (35 cases, p = .16). | They agree over the day, which a slow layer of food explains. Test jumps of depth on new pairs. |
 | [T-1443 · The type a wearer just heard](wearer-heard-type.md) | Holding out whole wearer-date groups, adding the heard type to the wearer's own last type lost 0.0286 bits on 155 opportunities (shuffle p .62). | Test many more opportunities on new encounters; this one reliably detects only a copy rate near 30% or more. |
 | [T03 · W04 with a missing first click](w04-first-mark.md) | Left deletion creates two sharp seven-click hits in S02. Neither qualifies for a mild peer under intact or left-deleted readings. | Repeat marking of W04 starts blind on continuous audio. |
 | [T-1409 · Calls differ at the weekend](weekend.md) | −4.7% clicks off Dominica (p .019), but +1.2% on 57 new dates and −4.6% in the open Pacific. | Compare the effect with the control's effect, not their p values. |
