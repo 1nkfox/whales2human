@@ -35,3 +35,16 @@ of IDs within each date, and deletion of each available training date
 with refitting. Keep the original test folds and rows, skip the held
 date itself if deleted, and require every remaining target still has
 training examples. Report the full range without changing the primary rule.
+
+## Post-review nearest median check
+
+[Reviewer @yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312)
+reports 157 hits and 81.80% from the single strongest delay alone.
+This result was known before our reproduction. For each of the same
+190 trials take all training clips per label and choose the closest
+median peak delay. Break ties by ascending ID. Also report ties,
+the median of training-date medians, and the most frequent training
+label. Show all labels separately. Repeat with strictly earlier dates
+on the 103 eligible trials of #1411. No changes to original scoring.
+If the nearest median matches or beats the profile, the added complexity
+is unsupported. Use sample units throughout to avoid float tie drift.
