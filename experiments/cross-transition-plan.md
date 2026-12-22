@@ -1,4 +1,4 @@
-# T-1645 · Does the caller's coda type help predict the type of the reply?
+# T-NEW · Does the caller's coda type help predict the type of the reply?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [cross_transition.py](cross_transition.py), committed with this plan.
 

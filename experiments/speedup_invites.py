@@ -1,4 +1,4 @@
-"""T-1645: When a whale speeds up a repeated coda, does another reply sooner? See speedup-invites-plan.md.
+"""T-NEW: When a whale speeds up a repeated coda, does another reply sooner? See speedup-invites-plan.md.
 
 Usage: python3 -I experiments/speedup_invites.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

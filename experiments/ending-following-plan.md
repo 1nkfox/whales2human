@@ -1,4 +1,4 @@
-# T-1645 · Does the reply copy the caller's final slowdown?
+# T-NEW · Does the reply copy the caller's final slowdown?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [ending_following.py](ending_following.py), committed with this plan.
 

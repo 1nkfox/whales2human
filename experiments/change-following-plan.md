@@ -1,4 +1,4 @@
-# T-1645 · When a whale lengthens its coda, does the reply lengthen too?
+# T-NEW · When a whale lengthens its coda, does the reply lengthen too?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [change_following.py](change_following.py), committed with this plan.
 

@@ -1,4 +1,4 @@
-"""T-1645: Does the first coda after a silence draw a reply? See opener-invites-plan.md.
+"""T-NEW: Does the first coda after a silence draw a reply? See opener-invites-plan.md.
 
 Usage: python3 -I experiments/opener_invites.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
