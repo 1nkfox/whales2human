@@ -4,6 +4,7 @@ Later addition to T-1232, fixed before the near codas were looked at (miscredit-
 Are codas labelled "another whale" that match the wearer's pulse interval really the wearer's? sw061b, 2 March 2015, is
 the only tag of S19A with public stereo audio. The two hydrophones give every coda a direction. DATA_DIR is the one of
 miscredit.py plus S07/1204.wav to 1422.wav. The directions come from the unchanged code of #914. Needs soundfile too.
+Below the reading, two things we looked at afterwards: how loud these codas are, and how many separate runs they form.
 Nothing is written.
 """
 
@@ -65,15 +66,40 @@ def wrong(k, n, own, others, rng, draws=20000):
     return (k - n * rate[1]) / (rate[0] - rate[1]), min(np.flatnonzero(fits)), max(np.flatnonzero(fits))
 
 
+def loudness(data):
+    """Level of every coda of the stereo part: median peak of its clicks, dB re full scale."""
+    import soundfile as sf
+    from scipy.signal import butter, sosfiltfilt
+
+    sos, out = butter(4, [2000, 45000], fs=stereo.FS, btype="bandpass", output="sos"), {}
+    for clip, c in stereo.join_clips(stereo.load_rows(data / stereo.S19A_NAME, TAG)):
+        y = np.abs(sosfiltfilt(sos, sf.read(str(data / "S07" / f"{clip}.wav"), always_2d=True)[0], axis=0))
+        at = np.round((c["t"] - c["start"] + 0.5) * stereo.FS).astype(int)
+        out[c["line"]] = 20 * np.log10(np.median([y[max(k - 240, 0) : k + 241].max() for k in at]))
+    return out
+
+
+def runs(codas, found, kind):
+    """The codas of one kind that count, joined to a run if less than 30 s separate their starts: lines and matches."""
+    start = {line: s for line, s, *_ in codas}
+    some, out = sorted((start[int(line)], int(line), off <= SAME) for line, _, off in found[kind]), []
+    for t, line, hit in some:
+        if not out or t - out[-1][-1][0] >= 30:
+            out.append([])
+        out[-1].append((t, line, hit))
+    return [([line for _, line, _ in r], sum(h for *_, h in r)) for r in out]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
     args = ap.parse_args()
-    codas, count = directions(args.data), {}
+    codas, count, found = directions(args.data), {}, {}
     for kind in ("wearer", "far", "near"):
         r = against_wearer(codas, kind)
         r = r[(r[:, 1] >= APART) & ~np.isnan(r[:, 2])]
         count[kind] = int((r[:, 2] <= SAME).sum()), len(r)
+        found[kind] = r
         others = ", ".join(f"{(r[:, 2] <= x).sum()} within {x} us" for x in (2, 3, 6))
         total = sum(c[3] == kind for c in codas)
         print(
@@ -91,6 +117,24 @@ def main():
     )
     few, many = high < need["one in twenty"], low >= need["one in twenty"]
     print(f"READING: {'too few wrong labels here' if few else 'enough wrong labels here' if many else 'undecided'}")
+    print("== Looked at afterwards")
+    level = loudness(args.data)
+    own = {line: s for line, s, _, kind, _ in codas if kind == "wearer"}
+    spread = np.percentile([level[n] for n in own], (5, 50, 95))
+    print("  wearer codas: 5%, median, 95% of the level " + ", ".join(f"{x:.0f}" for x in spread) + " dB re full scale")
+    start = {line: s for line, s, *_ in codas}
+    for line, _, off in found["near"]:
+        close = sorted(own, key=lambda n: abs(own[n] - start[line]))[:5]
+        less = level[line] - np.median([level[n] for n in close])
+        print(
+            f"  near coda in line {line:.0f}: {less:+.0f} dB against the five closest wearer codas{', same direction' if off <= SAME else ''}"
+        )
+    for kind in ("near", "far"):
+        some = runs(codas, found, kind)
+        hits = [lines for lines, k in some if 2 * k > len(lines)]
+        print(
+            f"  {kind} codas form {len(some)} runs with less than 30 s between starts; {len(hits)} mostly from the wearer's direction: {hits}"
+        )
 
 
 if __name__ == "__main__":
