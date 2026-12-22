@@ -163,20 +163,25 @@ def corrected_case(task):
     for index, row in enumerate(rows):
         groups[row["group"]].append(index)
     rng = np.random.default_rng(SEED)
-    above = 0
+    above = fixed = 0
     for _ in range(SHIFTS):
-        moved = partner.copy()
+        source = np.arange(len(rows))
         for index in groups.values():
             if len(index) > 1:
-                moved[index] = partner[np.roll(index, rng.integers(1, len(index)))]
+                source[index] = np.roll(index, rng.integers(1, len(index)))
+        moved = partner[source]
         above += (base - score(np.column_stack([own, moved]), y, day, days, absolute)).mean() >= gain.mean()
+        if wider:  # rotate only the partner's opening: the ratio keeps this turn's own opening, own[:, 0]
+            moved[:, -1] += own[source, 0] - own[:, 0]
+            fixed += (base - score(np.column_stack([own, moved]), y, day, days, absolute)).mean() >= gain.mean()
     p = (1 + above) / (1 + SHIFTS)
+    partner_only = f" p_partner_only={(1 + fixed) / (1 + SHIFTS):.3f}" if wider else ""
     copy = np.mean([np.mean(np.abs(y[day == d])) for d in days])
     met = [gain.mean() > 0, (gain > 0).sum() * 3 >= 2 * len(days), min(leave) > 0, p <= 0.05]
     return (f"{label:22s} {'absolute' if absolute else 'squared ':8s} {'+opening' if wider else 'T-1215  '} "
             f"n={len(rows)} base={base.mean():.4f} partner={full.mean():.4f} copy={copy:.4f} gain={gain.mean():+.5f} "
             f"dates={int((gain > 0).sum())}/{len(days)} loo=[{min(leave):+.5f}, {max(leave):+.5f}] p={p:.3f} "
-            f"conditions={''.join('Y' if m else 'n' for m in met)}")
+            f"conditions={''.join('Y' if m else 'n' for m in met)}{partner_only}")
 
 
 def corrected(path):

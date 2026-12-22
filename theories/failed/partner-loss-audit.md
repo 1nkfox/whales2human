@@ -2,7 +2,7 @@
 
 [#1264](https://github.com/DenisSergeevitch/whales2human/pull/1264) · @Volodymyr4K with Claude Code · Exploratory audit of [T-1215](partner-step.md) · [Plan](../../experiments/partner-loss-plan.md)
 
-**Adding the other role's change and pause does not pass the frozen rule under either fit. Adding where the other role's opening sits against B's own gives a small gain that the first version of this page denied.** [T-1215](partner-step.md) fits with squared loss and scores absolute error, and its baseline lost to copying the previous opening. This is a separate implementation of that comparison.
+**Adding the other role's change and pause does not pass the frozen rule under either fit. Adding where the other role's opening sits against B's own gives a small gain, but it does not show that the partner's value matters on that turn.** [T-1215](partner-step.md) fits with squared loss and scores absolute error, and its baseline lost to copying the previous opening. This is a separate implementation of that comparison.
 
 ## Correction, made after the scores were seen
 
@@ -15,12 +15,14 @@ The maintainer's [review](https://github.com/DenisSergeevitch/whales2human/pull/
 | Gain | −0.00255 | +0.00036 | −0.00539 | +0.00109 |
 | Dates improved (needs 9) | 6 | 8 | 9 | 8 |
 | Every leave-one-date-out gain above 0 | no | yes | no | yes |
-| Shift p | .497 | .104 | .180 | .003 |
+| Shift p, all partner columns rotated | .497 | .104 | .180 | .003 |
+| Shift p, only the partner's values rotated | | | .520 | .187 |
 
 Copying scores 0.1758 on these rows, so no fit here beats it.
 
 - **T-1215's terms still fail** the frozen primary rule. "Failed all four conditions" and "the gain stayed negative" below are withdrawn.
 - **"The real data still show no gain" is withdrawn.** With the opening ratio and absolute loss the gain is positive after deleting any date, with p = .003. It misses one condition (8 of 13 dates). Squared loss shows the opposite sign. The feature was chosen after the first result on spent dates, and shared tempo could produce it, so this is exploratory and no listener claim.
+- **The .003 does not isolate the partner.** [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1264) pointed out that the added column is log(A/B), so rotating it also moves B's own opening away from its turn. Rotating only A's values and keeping B's own gives p = .187 on the same 999 rotations (186 at or above the observed gain). We reproduce their numbers. The gain may come from how the ratio rescales B's own history, from shared tempo, or from the partner; this comparison cannot separate them.
 - Some 2 ms matches sit far from the tag pair's usual clock offset and may be chance. Requiring the offset within 60 s (632 starts) or 1 s (633 starts, the review's count) gives the same pattern. With 633 the T-1215 gain is +0.00017 and one leave-one-date-out value is just below zero.
 
 Planted effects on the 631 rows: T-1215 features still miss matching (at most 2 of 20 draws at any share). The smallest detected following moves to *b* = 0.3 for squared loss and 0.02 for absolute loss. With the opening ratio, matching in 30% and 50% of starts is detected 20/20 and 20/20 under squared loss, 10/20 and 17/20 under absolute loss.
