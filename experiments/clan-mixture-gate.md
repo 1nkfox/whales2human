@@ -167,13 +167,14 @@ the same size against the full reference:
 Read with the frozen rule's thresholds (post hoc, after independent review),
 this split gives *gate supported*: one median (1999, 0.118) is above 0.10, and
 S03's TV (0.141, or 0.140–0.149 at the same sizes) is above every median. The
-fractions of splits above 0.10 are not part of the frozen rule. S03 fits the
-S02 clan mixture worse than a held-out half of any S02 year does, but not worse
-than whole held-out 1999, whose clan is rarely recorded in other years.
+fractions of splits above 0.10 are not part of the frozen rule. This
+comparison leaves out S03's own date uncertainty (see the S03 bootstrap below).
 
 *Replaced after independent review:* "Even with the year's own clans in the
 reference, half-years exceed 0.10 in 2–62% of splits, so 0.10 is not a safe cut
-on these data."
+on these data." · "S03 fits the S02 clan mixture worse than a held-out half of
+any S02 year does, but not worse than a whole held-out year whose clan is
+rarely recorded in other years (1999)."
 
 ## Post hoc after review
 
