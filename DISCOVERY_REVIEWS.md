@@ -100,6 +100,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151). No discovery changed. [An early opening](theories/failed/duration-before-entry.md) lost to repeating the recipient’s last duration on transfer.*
 
+*Reviewed 2026-12-22 in [#1234](https://github.com/DenisSergeevitch/whales2human/pull/1234). No discovery changed. [All 4,096 choices of marked endings](experiments/duration-boundaries.md) on the same seven dates leave the original duration forecast below its 5% threshold against history. No new encounter or progress check.*
+
 *Reviewed 2026-12-20 in [PR #225](https://github.com/DenisSergeevitch/whales2human/pull/225). No discovery changed. [Count repetition after overlap](theories/current/overlap-repeat.md) remains inconclusive. The [matching audit](theories/current/repeat-bounds.md) shows why the whole-date test needs new dates.*
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
