@@ -124,3 +124,24 @@ for name, score in (("probability", prob), ("negative distance", -distance)):
     print("Feb1 known ahead", name, "wins ties losses", np.sum(diff > 0),
           np.sum(diff == 0), np.sum(diff < 0), "AUC",
           np.mean(diff > 0) + .5*np.mean(diff == 0))
+
+# Post hoc comparisons requested by @yesetsissenov on #1411.
+from scipy.stats import t as student
+
+constant, fractional = [], []
+for d, train, test, prior, primary in folds:
+    if not primary:
+        continue
+    ids, counts = np.unique(y[train], return_counts=True)
+    constant.append(np.mean(y[test] == ids[counts.argmax()]))
+    centers = np.array([np.median(peak[train & (y == label)]) for label in ids])
+    diff = abs(peak[test, None]-centers)
+    best = diff == diff.min(axis=1, keepdims=True)
+    credit = ((y[test, None] == ids) & best).sum(1)/best.sum(1)
+    fractional.append(credit.mean())
+    adults = np.isin(y[test], ["5560", "5561"])
+    print("review", d, constant[-1], fractional[-1], sum(best.sum(1) > 1),
+          sum(adults), credit[adults].sum(), sum(y[test] == "5560"),
+          sum(~adults), credit[~adults].sum())
+print("review means", np.mean(constant), np.mean(fractional), delta,
+      delta.mean() + np.array([-1, 1])*student.ppf(.975, 3)*delta.std(ddof=1)/2)

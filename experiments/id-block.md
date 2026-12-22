@@ -6,8 +6,8 @@ On four reused dates, fitting only on earlier dates gave **67.64%**
 mean daily accuracy for timing plus the delay profile versus **56.85%**
 for timing alone. The planned rule passed narrowly. A single peak
 reached **67.48%**. The 0.16 percentage point margin over that simpler
-model disappears if February 17 is dropped. Channel effects and acoustic
-criteria for the catalogue labels could explain agreement. The test
+model disappears if February 17 is dropped. Channel effects and the use of pulse spacing
+to assign catalogue labels could explain agreement. The test
 cannot establish who produced the calls.
 
 ## Errors on the same 103 clips
@@ -94,8 +94,17 @@ in #1399. On this same forward split the nearest rule yields eight ties.
 Giving half credit yields 76/103 and 68.36% mean daily accuracy versus
 71/103 and 67.64% for the profile. Lower ID first gives 80/103 (75.91%)
 and higher ID first 72/103 (60.80%). See the T-1399 replay below.
-The planned gain over timing stands. Extra complexity over a single
-delay is unsupported.
+The gain over timing was positive on three of four dates. Extra complexity
+over a single delay is unsupported.
+
+Following @yesetsissenov on #1411, the main replay also prints gains of
++27.66, −16.67, +25.00 and +7.14 percentage points. A descriptive
+t interval (mean ± 3.182 sample standard errors, 3 df) spans −21.7 to
++43.3 points. Four dates and overlapping histories limit that approximation.
+Always choosing the most common earlier ID scores 48.94%, 75%, 75%
+and 0%, averaging 49.73%. Nearest median gets 33/33 on 5703 and 5727
+but 43/70 on 5560 and 5561, where always choosing 5560 gets 44/70.
+These post hoc comparisons reuse all four dates.
 
 Run the [review checks](https://github.com/alitsvin/whales2human/blob/2a43d2c8328a99713644f3a027bfd279f8c2ff11/experiments/id_pulse_checks.py) alongside the pinned id_pulse.py, passing the same data root and waveform script. Read the earlier-only section.
 
