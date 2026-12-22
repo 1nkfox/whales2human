@@ -26232,3 +26232,36 @@ and compare the 203 minute rows and 15 motion rows. The tables
 allow a recount from selected windows. Checking sample selection,
 the 10 Hz inputs or the magnetic projection itself requires the originals.
 
+## Observing the three-second wait
+
+[T-403 denominator audit](../theories/failed/obs403.md) · [initial plan](obs403-plan.md) · [post hoc steps](obs403-addendum.md). Use Python 3.12 with NumPy, tested 2.3.5. D contains S01/DominicaCodas.csv, S01/sperm-whale-dialogues.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv from [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). The small placement and review schedules in this checkout are also hash checked. No WAVs required for these conditional intersections.
+
+```sh
+D="$HOME/whales2human-inputs"
+O="$(mktemp -d)"
+python3 -I experiments/obs403.py "$D" "$O"
+python3 -I experiments/test_obs403.py "$D" "$O"
+```
+
+Expect both parsers to agree on 2,510 decisions, MH −0.146021951, 0/162 certified and 199 paired links outside the target check. CSV outputs include per-window evidence, intervals, arm and date counts, counterexamples, directional matches, bounds, hypothetical onsets and conditional priorities. Header counts as row 1. Use operator.csv to request 5 s of context either side. Hold it separately from rater.csv. Rater times are seconds from clip start, target (5,8]. No recordings have been rated.
+
+## May later-mark check
+
+[Method and observed example](../theories/failed/obs403.md#may-clicks-and-coda-starts) · [plan](obs403-may-plan.md) · [S890M](../SOURCES.md#s890m-may-benchmark-exports). Python 3.12 standard library. Run from the project root. Only the three pinned data files are needed from #296. The script verifies SHA-256 and checks the manifest's 13 XLS and FLAC hash pairs against this project's inventories. It does not retrieve those source files or run an external model.
+
+```sh
+D="$(mktemp -d)"
+O="$(mktemp -d)"
+U=https://raw.githubusercontent.com/crimeacs/whales2human/8e7a4c7dec1dcc85a437da45240f448e32ff9989/experiments/phasehunter-coda
+for f in split_manifest_sha256.json seed137_per_window_disjoint_sw143a.json seed137_per_window_same_encounter_sw140a.json
+do
+    curl -fLsS "$U/$f" -o "$D/$f"
+done
+python3 -I experiments/obs403_may.py "$D" "$O"
+python3 -I experiments/test_obs403_may.py "$D"
+```
+
+Read may_windows.csv for the file-clock locators and may_summary.csv for per-file results. The cue rows restrict anchors to detected starts. The all rows retain every reference anchor. The full rows require nominal coverage through the deadline. On sw143a expect 6/87 contradictions with a later mark and 1/8 on fully represented targets. On sw140a expect 6/38 (five strict) and 0/2. These are coda-start labels with no attribution to a particular wearer.
+
+The [post hoc click check](../theories/failed/obs403.md#click-predictions-in-all-six-cases) prints two crop views for each of six sw143a reference starts. Times are file seconds. Click offsets are milliseconds from the reference start in that crop. Expect five cases with a click within 0.7 ms in both views. At 47.4914 s neither view has one within the benchmark's 15 ms tolerance. Both detect the next four marked clicks. The original two CSVs still count coda starts only.
+

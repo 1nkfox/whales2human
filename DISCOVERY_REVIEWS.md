@@ -1513,3 +1513,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#531](https://github.com/DenisSergeevitch/whales2human/pull/531). No discovery changed. [Last ascent](theories/current/last-ascent.md) tests pressure as a reason to exclude a window. A later cross-date comparison found no acceleration advantage over pitch. The magnetic check reproduces 14.85 turns on 061c without establishing detachment. The corrected pressure and click grids keep both complete warning losses. The W02 flags and the #509 forecasts remain unchanged.*
 
+*2026-12-21 · [#890](https://github.com/DenisSergeevitch/whales2human/pull/890) · @weals-theater. No discovery changed. [T-403 follow-up](theories/failed/obs403.md) reproduces the annotation score. Missing quality and review masks leave 0/162 negatives certified. A separate May 23 check found six cases with clicks detected, coda start not labelled. One appeared among eight negatives with full crop support and a later detection. No new recipient claim or progress check.*
+
