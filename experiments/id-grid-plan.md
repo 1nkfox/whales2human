@@ -69,3 +69,31 @@ diagnostic mixes channel, noise and path effects. A positive primary
 result still needs independent instruments and calibrated known pulses.
 
 Replay with `python3 -IB experiments/id_grid.py ../inputs`.
+
+## Post-score screen for ambiguous peaks
+
+Exploratory after seeing the 22 refined errors above 50 µs and four
+above 100 µs in b4418061c. Adapt the competing-peak idea of
+[#1140](../theories/failed/coda-1140.md) to the same 216 measured
+rows. This offline screen ranks a completed file. The primary cohort's
+native clipping and mark exclusions remain fixed. Neither dense nor
+native lag, error, role or worksheet delay can enter a ranking.
+
+On the 44.1 kHz mean absolute normalized autocorrelation alone, use the
+same integer maximum in 2–5 ms. Subtract the height of the highest
+other local maximum at least 50 µs away (at least three samples).
+Include one-sided endpoints and take the first index of a plateau
+(strictly above left and at least as high as right). Use zero for
+a missing competitor. Compare this absolute difference to the height
+of the winning bin alone. Withhold the lowest floor(N/4) in each file
+under each rule, breaking ties by withholding earlier sheet rows first.
+Small files may retain all rows. No tuning or alternate budgets.
+
+Report support and retained refined errors strictly above 50 and
+100 µs by file and date against both full coverage and matched strength.
+Require fewer retained errors above 50 µs than strength on each date,
+a strict pooled advantage after deleting any one file, and no increase
+above 100 µs versus strength on either date. Otherwise retire. Require
+the frozen cohort and counts or stop. A similar-looking alternative
+peak can reflect channel noise. The outcome is same-waveform numerical
+agreement and cannot establish the correct physical delay.
