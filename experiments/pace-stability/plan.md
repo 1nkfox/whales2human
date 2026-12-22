@@ -89,3 +89,18 @@ roster is drawn from retained old rows. In all comparisons score each
 query, average within target day then across days. Permutation tail tests
 are inclusive. Random-split perfect agreement can involve fewer eligible
 triples after ranking ties, so count perfect results on all 11 too.
+
+## After main scores
+
+Short references won on average in all five lag comparisons. Test the
+strongest context rival on the selected cases. Restrict all three focal
+marks to one depth band, then also one REC (restore sw061b00 using the
+unique S01 sw061b REC characters 7–9 within 0.1 ms of TsTo as #1723).
+Keep caps fixed, no replacements. Repeat with first case per tag and
+equal case counts for the two daily references. Compare shorter vs older
+error wins with ties half. Test paired sign flips of date differences
+(all 2^D, two-sided absolute mean, inclusive). Descriptive, not independent.
+Depth plus unit supported 127 rows. On these same queries and same names
+in unit compare type vs depth-matched training. Remove roster singletons
+in the catalogue. Both are post-score. Report the worst influence of one
+date. ID accuracies reported as means over dates, not raw pooled counts.
