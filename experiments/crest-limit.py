@@ -9,10 +9,30 @@ import numpy as np
 import soundfile as sf
 import xlrd
 
-PINS = {
-    'inputs.sha256': '1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b',
-    'may-audio.sha256': '79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86'
-}
+def checked_files(root, folder):
+    # Pin only these 13 pairs. Other studies can extend either manifest.
+    clips = {'sw140a': (2, 3, 15, 16), 'sw143a': range(1, 10)}
+    for name, suffix, expected in [
+        ('inputs.sha256', 'xls', '20e9192f503a153608cb09eec3ba76121dcad974d96c5ac05feadc8c91e9fb3e'),
+        ('may-audio.sha256', 'flac', '3e414f2cf2058322430dc6cc76656b37123683143391fa65100ca3bc830bdd23'),
+    ]:
+        wanted = {f'S04/{tag}_Coda_{i}.{suffix}' for tag in clips for i in clips[tag]}
+        rows = []
+        for line in (folder/name).read_text(encoding='utf-8').splitlines():
+            fields = line.split()
+            if len(fields) == 2 and fields[1] in wanted:
+                rows.append((fields[1], fields[0]))
+        rows.sort()
+        canonical = ''.join(f'{h}  {rel}\n' for rel, h in rows)
+        if sha256(canonical.encode()).hexdigest() != expected:
+            raise ValueError(f'Changed or missing S04 entries in {name}')
+        for rel, digest in rows:
+            path = root / Path(rel).name
+            if sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(path)
+            yield path
+
+
 RULES = {
     'peaks': [0,1], 'crest': [0,1,2], 'indicator': [0,1,3], 'RMS': [0,1,4],
     'expanded': [0,1,3,4,5,6], 'expanded+crest': [0,1,3,4,5,6,2],
@@ -30,20 +50,7 @@ class Row(NamedTuple):
 
 
 def collect(folder,manifest):
-    stems = set()
-    for filename,digest in PINS.items():
-        sheet = manifest/filename
-        if sha256(sheet.read_bytes()).hexdigest()!=digest:
-            raise ValueError(sheet)
-        for line in sheet.read_text().splitlines():
-            if 'S04/sw140a' not in line and 'S04/sw143a' not in line:
-                continue
-            pin,relative = line.split()
-            path = folder/Path(relative).name
-            if sha256(path.read_bytes()).hexdigest()!=pin:
-                raise ValueError(relative)
-            stems.add(path.stem)
-    assert len(stems)==13
+    stems = {p.stem for p in checked_files(folder, manifest)}
     result = []
     for stem in sorted(stems):
         wave,fs = sf.read(folder/(stem+'.flac'))

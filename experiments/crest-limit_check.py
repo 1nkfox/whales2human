@@ -10,19 +10,32 @@ import soundfile as sf
 import xlrd
 
 
+def checked_files(root, folder):
+    # Pin only these 13 pairs. Other studies can extend either manifest.
+    clips = {'sw140a': (2, 3, 15, 16), 'sw143a': range(1, 10)}
+    for name, suffix, expected in [
+        ('inputs.sha256', 'xls', '20e9192f503a153608cb09eec3ba76121dcad974d96c5ac05feadc8c91e9fb3e'),
+        ('may-audio.sha256', 'flac', '3e414f2cf2058322430dc6cc76656b37123683143391fa65100ca3bc830bdd23'),
+    ]:
+        wanted = {f'S04/{tag}_Coda_{i}.{suffix}' for tag in clips for i in clips[tag]}
+        rows = []
+        for line in (folder/name).read_text(encoding='utf-8').splitlines():
+            fields = line.split()
+            if len(fields) == 2 and fields[1] in wanted:
+                rows.append((fields[1], fields[0]))
+        rows.sort()
+        canonical = ''.join(f'{h}  {rel}\n' for rel, h in rows)
+        if sha256(canonical.encode()).hexdigest() != expected:
+            raise ValueError(f'Changed or missing S04 entries in {name}')
+        for rel, digest in rows:
+            path = root / Path(rel).name
+            if sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(path)
+            yield path
+
+
 def crest(root,manifest):
-    pins={'inputs.sha256':'1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b',
-          'may-audio.sha256':'79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86'}
-    paths = {}
-    for name,digest in pins.items():
-        text = (manifest/name).read_bytes()
-        assert sha256(text).hexdigest()==digest
-        for line in text.decode().splitlines():
-            if any(s in line for s in ('sw140a_Coda','sw143a_Coda')):
-                h,filename = line.split()
-                file = root/Path(filename).name
-                assert sha256(file.read_bytes()).hexdigest()==h
-                paths[file.name] = file
+    paths = {p.name: p for p in checked_files(root, manifest)}
     data = defaultdict(list)
     assert len(paths)==26
     for name,xls in paths.items():
