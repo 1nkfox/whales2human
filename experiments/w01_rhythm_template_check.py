@@ -142,6 +142,46 @@ def main():
                "RIVAL EXPLAINS" if ex <= .01 or (lo <= 0 and ex < .03) else "INCONCLUSIVE")
     print("recount verdict:", verdict)
 
+    # Post hoc, after the blind review: abstentions, per-year counts,
+    # the wider 2007-2008 drop, leaving out 1985, and peers restricted to
+    # those that also crossed 100 ms at the trigger gap.
+    print(f"POST HOC abstain {len(fc) - len(scored)} (fewer than 5 peers)")
+    byy = {}
+    for f, c in scored:
+        o, e = byy.get(f["year"], (0, 0.0))
+        byy[f["year"]] = (o + (len(f["ici"]) - f["trig"] <= 2),
+                          e + statistics.mean(t[3] for t in c[:10]))
+    for y in sorted(byy):
+        n = sum(1 for f, _ in scored if f["year"] == y)
+        print(f"POST HOC year {y}: {byy[y][0]}/{n} vs {byy[y][1]:.2f}")
+    d3 = without(lambda f: not (f["year"] in ("2007", "2008") and f["loc"] != "GAL"))
+    print(f"POST HOC without all non-GAL 2007-2008 blocks {d3:+.4f}")
+    no85 = [(f, c) for f, c in scored if f["year"] != "1985"]
+    e85 = without(lambda f: f["year"] != "1985")
+    fy2 = sorted({f["year"] for f, _ in no85})
+    rng = random.Random(13)
+    vals = []
+    for _ in range(9999):
+        num = den = 0.0
+        for y in (rng.choice(fy2) for _ in fy2):
+            for f, c in no85:
+                if f["year"] == y:
+                    num += (len(f["ici"]) - f["trig"] <= 2) - statistics.mean(t[3] for t in c[:10])
+                    den += 1
+        vals.append(num / den)
+    vals.sort()
+    print(f"POST HOC without 1985: excess {e85:+.4f} on {len(no85)} "
+          f"(one-way year bootstrap {vals[249]:+.4f} to {vals[9749]:+.4f})")
+    so = se = sn = 0
+    for f, c in fc:
+        tp = [t for t in c if t[4]][:10]
+        if len(tp) >= 5:
+            so += len(f["ici"]) - f["trig"] <= 2
+            se += statistics.mean(t[3] for t in tp)
+            sn += 1
+    print(f"POST HOC peers that also crossed 100 ms at the trigger gap: "
+          f"{so}/{sn} vs {se:.2f}, excess {(so - se) / sn:+.4f}")
+
     # Post hoc: two-way bootstrap over all years in the pool.
     rng = random.Random(11)
     exs, cs = [], []

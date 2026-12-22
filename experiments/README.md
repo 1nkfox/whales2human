@@ -29862,4 +29862,8 @@ bootstrap -0.0095 to +0.1170)`, contrast +0.1966 and `VERDICT
 (pre-declared): INCONCLUSIVE`. S01 gives 64/67 against 39.85. The
 recount prints the same primary numbers, a one-way interval of −0.0060
 to +0.1168 with its own seed, and the post hoc two-way interval of
-+0.0190 to +0.2595. The main run takes about a minute.
++0.0190 to +0.2595. The main run takes about a minute. Post hoc lines
+added after the blind review print 6 abstentions, the twelve per-year
+counts, +0.0670 for the wider drop, +0.0897 without 1985 (+0.0577 to
++0.1265) and `251/264 vs 255.31, excess -0.0163` for peers that also
+slowed.
