@@ -974,3 +974,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#780](https://github.com/DenisSergeevitch/whales2human/pull/780). No discovery changed. [Locating a missing click](theories/failed/splice-slot.md) failed the low-rate stress test after excluding shared material. No listener claim.*
 
+*Reviewed 2026-12-21 in [#781](https://github.com/DenisSergeevitch/whales2human/pull/781). No discovery changed. [T-781](theories/failed/even-opening.md) tested the next marked return, a different outcome from paired starts. An even reference matched the apparent gain. The [follow-up](experiments/rhythm-specificity.md) had only four contrasts against prior openings.*
+

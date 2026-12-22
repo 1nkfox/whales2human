@@ -341,5 +341,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-777 · Signed pitch lead](sweep-lag.md) | On ten dates signed error rose from .036663 to .036783. Zero gave .021192. | Count both transitions, calibrate motion timing and require independent source attribution. |
 | [T-779 · Keeping the nearest depth neighbour](triad-rank.md) | Giving every nearer animal the same retention bonus beat choosing by recent feeding marks in both trios. | Test a separately calibrated forecast with real event times on another trio. |
 | [T-780 · Locating a missing click](splice-slot.md) | After removing shared dates the library located 137/184 deletions and flagged 16/817 unedited fives. | Test blind against independent audible marks and unaltered controls at a measured omission rate. |
+| [T-781 · The intervening voice selects a returning rhythm](even-opening.md) | A constant scored .002300 vs .002353 across 256 returns. | Compare selectors on independently localized calls where they disagree. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
