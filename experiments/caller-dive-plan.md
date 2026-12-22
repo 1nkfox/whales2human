@@ -140,6 +140,26 @@ dates; the rival's feature list was fixed here without fitting.
 - #1577 / #1593 (Danikanik): a coda and staying at the surface (outcome
   within a minute, surface codas). Different risk set and outcome.
 
+## Clarifications before held-out scoring (second commit)
+
+Written after the development-only run below and before any held-out
+outcome was computed. None changes the cue, outcome, rival or verdict.
+
+- *Common clock for clusters and cross-tag credits:* S19A `TagOnTime` +
+  file seconds (the plan said "file clocks"; different tags start at
+  different times). Single-tag dates without a tag-on time use 0; a
+  same-date pair without one stops the script.
+- sw134a's prh file is sampled at 12.5 Hz; windows scale with `fs`.
+- The funnel prints one count for both exclusion rules together.
+
+Development-only run (`--dev`, no held-out outcome read): 574 dev
+codas in 46 excursions; dev-fit fast coefficient +1.027 (standardized);
+leave-one-date-out gains +0.189, −0.001, +0.016, +0.030, +0.022, +0.017,
++0.016 nats (6 of 7 positive, mean +0.041). Funnel over all tags:
+947 eligible, 173 excluded as conflicts or double credits, none for
+coverage. Held-out scored codas: sw091a 29, sw091b 42, sw097a 12,
+sw100a 19, sw100b 26, sw103a 40, sw115b 0, sw133a 27, sw134a 5.
+
 ## Inputs
 
 S19A retagged table (`retag.csv`, SHA-256 `17b37605…9856`), S06 prh
