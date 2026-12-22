@@ -52,11 +52,14 @@ Everything here was chosen after the score.
 - **One of the 3 hits was certain.** The rest of 134a is so short that every turn fills the earlier window. Without it: 0 against 4.4 and 2 against 7.0 (p = .005).
 - **Both together,** 15 rests: 0 against 3.7 (p = .007) and 2 against 6.0 (p = .02). The verdict stays, on less evidence than the first table suggests.
 
-## A lead: the dive comes five to ten minutes after the last coda
+## Withdrawn after a comment: the dive comes five to ten minutes after the last coda
 
-12 of 19 rests, on six dates, ended 5 to 10 minutes after another whale's last coda, against 5.4 by chance (p = .0002). **We picked this window after seeing the numbers,** so the p-value is too good.
+We had listed this as a lead. 12 of 19 rests ended 5 to 10 minutes after another whale's last coda, against 5.4 by chance (p = .0002), in a window picked after seeing the numbers.
 
-There is a plain reading. On the same tags a rest without any listed coda lasts 9.9 minutes in the middle case. The silence between the last coda and the dive lasts 7.7. So a whale may finish its exchange, take something close to an ordinary pause between dives, and go. That is a fact about the whale's own routine, not a message. And a forecaster does not know that a coda is the last one until the silence has lasted.
+@abarsegov [showed](https://github.com/DenisSergeevitch/whales2human/pull/1606) that the quiet ends of a rest are enough for it. We checked with [a program of our own](../../experiments/deaf-minute/quiet-edges-output.txt) and get the same numbers. If the codas of a rest slide as one block, with no turning round, 8.2 are expected (p = .03).
+If each rest also keeps what we already knew, whether its first and its last five minutes hold a coda, **12.3 are expected and 12 were seen**. So the pile says nothing beyond the silence before leaving. The main result above does not use this window.
+
+The comment also reports a warning that does not need to know which coda is the last: 13 of 31 warnings were followed by a dive, and the gain was about zero without 31 March 2015. We have not recounted that part.
 
 ## What this cannot say
 
@@ -70,6 +73,6 @@ A correction to the plan: of its 22 tags, 061c has no row in the coda table, and
 
 ## What would settle it
 
-Tags with sound, checked for codas through whole rests. Freeze one forecast: once another whale's codas have stopped for five minutes, a dive below 200 m follows within the next five. Compare it with the whale's own usual pause. It fails if the time since the last coda adds nothing to the time since coming up.
+Tags with sound, checked for codas through whole rests, on dates not used here. Then the two bold rows can be scored without a listing correction, with rests that two tags share counted once.
 
 Data: depth from [Jacobs et al., S06](../../SOURCES.md#s06-depth-and-posture) (CC BY 4.0), codas from [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment), field recordings by the Dominica Sperm Whale Project. No source rows published.
