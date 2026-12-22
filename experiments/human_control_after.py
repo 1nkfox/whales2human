@@ -5,13 +5,14 @@
     python -I experiments/human_control_after.py states RETAG AMI
     python -I experiments/human_control_after.py credits RETAG AMI [FIRST DRAWS]
     python -I experiments/human_control_after.py compare SCORES
-    python -I experiments/human_control_after.py copy-people|copy-whales RETAG AMI [FIRST DRAWS]
+    python -I experiments/human_control_after.py copy-people|copy-whales|copy-all-whales RETAG AMI [FIRST DRAWS]
     python -I experiments/human_control_after.py all-size|all-act RETAG AMI
 
 `credits` leaves out the codas that the source credits to both wearers of a
 date, and cuts the people to the smaller size that remains. `compare` reads
 human_control_scores.csv and sets the whales against the people. `copy-` plants copies of the last call heard
-where nobody replies: strangers, or whales with the other voices shifted in time.
+where nobody replies: strangers, or whales with the other voices shifted in time
+(`copy-all-whales` keeps the codas credited to both wearers).
 `all-` uses every gap of the 32 groups, with one group held out at a time.
 """
 import csv
@@ -117,15 +118,15 @@ elif job == "credits":
     for i in range(first, first + many):
         recs, rng = draw(i)
         print(json.dumps(dict(draw=i, **hc.one(recs, ["when"], 0, rng, 1, big))), flush=True)
-elif job in ("copy-people", "copy-whales"):
+elif job in ("copy-people", "copy-whales", "copy-all-whales"):
     first, n = (int(x) for x in sys.argv[4:6])
-    one_credit = single_credit(retag)[0]
-    whale = job == "copy-whales"
+    base = whales if job == "copy-all-whales" else single_credit(retag)[0]
+    whale = job != "copy-people"
     for share in ((0, .3, .5, .6, .7, .8, .9) if whale else (.2, .3, .4, .5)):
         for i in range(first, first + n):
             rng = np.random.default_rng([2026, 12, 23, int(100 * share), i])
             if whale:
-                recs = [dict(r, own=list(r["own"]), other=[tuple(e) for e in hc.shifted(r, rng)]) for r in one_credit]
+                recs = [dict(r, own=list(r["own"]), other=[tuple(e) for e in hc.shifted(r, rng)]) for r in base]
             else:
                 recs = hc.human_sample(people, shape, rng, 1, True)
             test = "whale classes" if whale else "size"

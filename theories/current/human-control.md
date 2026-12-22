@@ -5,7 +5,7 @@
 **One of them would. The other misses ordinary conversation.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
 
 - **"When does the listener call next?" sees people.** It finds that they respond in 99 of 100 samples. On whales the same test failed its threshold, though its timing part passed. That does not exclude a gain.
-- **"What does it call next?" misses people talking** in 100 of 100 samples. More data would not change that: how long one remark is says almost nothing about how long the next will be. The test can see copying. In whales it would notice it only if a whale copied more than about half of the codas it heard. So its failure on whales excludes only strong copying. It is no evidence that codas carry no message.
+- **"What does it call next?" misses people talking** in 100 of 100 samples. More data would hardly change that: how long one remark is says almost nothing about how long the next will be. The test can see copying. In whales it finds copying reliably only when about 60 to 70% or more of the heard codas are copied. So its failure on whales excludes only copying that strong. It is no evidence that codas carry no message.
 - **The first test can be fooled.** With a quarter of the calls credited to the wrong voice, it reports a response in 19 of 20 samples where nobody was responding to anybody.
 
 This says nothing new about what whales mean. It says which of our negative results can be trusted.
@@ -44,7 +44,7 @@ The verdicts for whales are the same in both versions: only the timing part pass
 | its size | +0.005 (0.003 to 0.006) | 0.02 |
 | what kind of remark it is | +0.022 (0.018 to 0.025) | 0.02 |
 
-By size there is almost nothing to find, with any amount of data. By kind of remark there is a small link, too small for a sample of 991 gaps.
+By size this test has almost nothing to find, even with 50 times the data. By kind of remark there is a small link, too small for a sample of 991 gaps.
 
 ## How far below people are the whales?
 
@@ -72,16 +72,17 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 
 1. **Do not cite T-896 as evidence against a message.** A test of *what* comes next needs a check on data where the answer is known. This one can only exclude strong copying. *Checked after the score,* with copies of the last call heard planted where nobody replies:
 
-| Heard calls copied | Found, people | Found, whales (915 gaps) |
-| ---: | ---: | ---: |
-| none | 0 of 100 | 0 of 20 |
-| 20% | 1 of 20 | |
-| 30% | 15 of 20 | 0 of 20 |
-| 40% | 19 of 20 | |
-| 50% | 20 of 20 | 8 of 20 |
-| 60% | | 19 of 20 |
+| Heard calls copied | Found, people | Found, whales, all 991 gaps | Whales without codas credited to both wearers, 915 gaps |
+| ---: | ---: | ---: | ---: |
+| none | 0 of 100 | 0 of 20 | 0 of 20 |
+| 20% | 1 of 20 | | |
+| 30% | 15 of 20 | 0 of 20 | 0 of 20 |
+| 40% | 19 of 20 | | |
+| 50% | 20 of 20 | 7 of 20 | 8 of 20 |
+| 60% | | 10 of 20 | 19 of 20 |
+| 70% | | 18 of 20 | 19 of 20 |
 
-   Copying is harder to see in whales because 81% of the wearers' codas have five clicks, so most copies look like the usual call. [@yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1419) puts the limit at about 70% with separate code. We have not traced the difference.
+   Copying is harder to see in whales because 81% of the wearers' codas have five clicks, so most copies look like the usual call. [@yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1419) found the limit in review with separate code, 71% for a detection rate of 80%. On all 991 gaps ours agrees. The disputed codas make copying harder to see.
 
 2. **A yes from the "when" test needs verified callers.** *Checked after the score,* with labels swapped at random and nobody responding:
 
@@ -101,7 +102,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 - Without other runs that start within half a second of the person's own: 20 of 20.
 - With 10% or 25% of labels swapped, people are still found in 20 of 20.
 - *After the score:* maybe the "what" model just fits noise. With penalties 10, 100 and 1,000 times stronger it still finds people by size in 0 of 50 each time. Told the kind of remark, it finds them in 4, 9 and 1 of 50.
-- Replies planted among strangers, in 30% of the gaps where something was heard. Before the score, answers 0.4 s later were found by "when" in 4 of 4 samples. Copies were found by "what" in 3 of 5 by size and 4 of 5 by kind of remark. With nothing planted: 0 of 6 and 0 of 8. *Repeated after review on more samples:* answers in 8 of 10 (timing part 10 of 10), copies in 25 of 40 by size and 32 of 40 by kind of remark.
+- Replies planted among strangers, in 30% of the gaps where something was heard. Before the score, answers 0.4 s later were found by "when" in 4 of 4 samples. Copies were found by "what" in 3 of 5 by size and 4 of 5 by kind of remark. With nothing planted: 0 of 6 and 0 of 8. *Repeated after review on more samples:* answers in 8 of 10 (timing part 10 of 10), copies in 25 of 40 by size and 32 of 40 by kind of remark. (The table above has 15 of 20 at 30%, from other random draws.)
 - A second program recounted two samples from the raw files and refitted them with another method. All gains agree to 0.0005 bits.
 
 ## Limits

@@ -8,7 +8,7 @@
 - The **placebo**, the next other-voice coda that starts *after* the wearer's coda and so cannot have been heard, scored −0.167. At the frozen penalty it scored slightly worse than the heard coda. At every stronger penalty in the post hoc check below, it scored better. So what little the other voices share with the wearer's choice is not specific to something just heard. It may come from shared repertoire or bout state, or from the other whale responding to the wearer's coda, since the placebo coda starts after it (wording corrected 2026-12-22 after review; it first named only shared repertoire or bout state).
 - The reused later dates agree: −0.031, positive on 2 of 7.
 
-*Later check, 2026-12-22:* the same test [misses people talking](../current/human-control.md) in 100 of 100 samples of this size. It can detect strong copying. With copies planted in these recordings it found them in 0 of 20 samples when 30% of the heard codas were copied, in 8 of 20 at 50% and in 19 of 20 at 60%. So its failure here excludes only strong copying, not a message.
+*Later check, 2026-12-22:* the same test [misses people talking](../current/human-control.md) in 100 of 100 samples of this size. It can detect strong copying. With copies planted in these recordings, on the same 991 gaps and with the other voices shifted in time, it found them in 0 of 20 samples when 30% of the heard codas were copied, in 10 of 20 at 60% and in 18 of 20 at 70%. So its failure here excludes only copying of about 70% or more, as @yesetsissenov found in review, not a message.
 
 ## For someone new to whales
 
