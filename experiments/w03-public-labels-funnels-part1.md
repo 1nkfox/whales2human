@@ -15,7 +15,7 @@ tag material with recorder roles, not public labels). This pass runs W03's
 **frozen definitions verbatim-in-spirit** on the public table, plus the
 disproof attempts so a small count cannot hide which gate starves it, plus
 W03's own margin test ("did the later voice start before click two could
-arrive") and a frozen T02 forecast with the named rival (shared bout
+arrive") and a frozen T02 co-occurrence check with the named rival (shared bout
 transition).
 
 The funnel was corrected on 2026-12-22. W03's regular-five opening gate
@@ -61,7 +61,7 @@ and on the F0 strict floor, descriptive. A negative margin follows from a
 short lag plus a split-five first gap, so it is not evidence beyond the lag
 (recorded in #778).
 
-T02 forecast (frozen): over F2 opportunities (the usable sample; F0 is a
+T02 as a co-occurrence check, not a forecast: over F2 opportunities (the usable sample; F0 is a
 14-row floor), outcome = later new call split-five; cue A = earlier new call
 split-five shape (known before the later start: the earlier call finished
 before the pair); cue B = the named rival in paired-starts.md ("both voices
@@ -89,8 +89,11 @@ F1 relax prev-regular gate       opps= 907 close=324 far=583 joint_close=29 join
 == margins (frozen): did the later voice start before click two could arrive ==
 F2_close_pairs=324 negative_margin=273/324(0.843) le_minus50ms=243/324(0.750) | F2_far negative=83/583(0.142)
 F0_strict_floor: opps=14 close=3 far=11 joint_close=2 joint_far=0 (floor, n=14)
-== T02 forecast (frozen): earlier call's shape vs bout-proximity rival, on F2 ==
+== T02 as a co-occurrence check (frozen), not a forecast: earlier call's split-five shape vs bout-proximity rival, on F2 ==
 n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_within_1s AUC=0.499 p_rot=0.248 | reading=no_signal
+== co-occurrence check (frozen), not a T02 forecast: earlier call's split-five shape carries no pre-later-start info for 145 of 169 split-five earlier calls (only 24 finished by the later start) ==
+restricted-to-already-heard n=24 cueA AUC=0.500 (floor, n too small to rank)
+cueA_co-occurrence_note: cue A would only be a forecast where the earlier call finished by the later start (24 of 169 split-five earlier calls on F2). Over all F2 it is a co-occurrence count, deliberately NOT labelled a T02 forecast.
 ```
 
 ## What the funnel says (the autopsy, pre-stated gates)
@@ -132,7 +135,7 @@ n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_within_1s AUC=0
    the new rhythm" cannot discriminate coordination from shared bout density
    here. (Direct-path, ~0 travel assumption stated, same as W03's own
    computation.)
-5. T02 forecast: on the F2 sample (n=907, the frozen population) cue A
+5. T02 co-occurrence check: on the F2 sample (n=907, the frozen population) cue A
    (earlier call split-five shape) AUC 0.577, within-REC rotation p=0.247
    (exploratory, no multiplicity guard); cue B (named rival: previous calls
    of the two roles ended within 1.0 s) AUC 0.499, p=0.248. With average
@@ -157,7 +160,7 @@ n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_within_1s AUC=0
   biggest public sample): 84.3% negative close -- the discriminator fails on
   the population, and on the funnel's own close sample it is a 3-of-4
   default; descriptive, pre-stated rule.
-- T02 forecast with average-rank AUC and a one-sided HIGH cue rotation: no
+- T02 co-occurrence check with average-rank AUC and a one-sided HIGH cue rotation: no
   signal at the corrected p.
 
 ## Claim limit (frozen wording carried over)
@@ -197,3 +200,38 @@ six-gap median is the pairwise average, and Dominica needs the DATES tag map
 plus the (tag, nClicks) duplicate-view de-dup that closing.py does) -- so its
 permutation numbers were uninterpretable. Not run, not cited. This file's
 funnels do not depend on it.
+## Review response (2026-12-22, PR #1258, round 2)
+
+- Date split (not pooled). The 907 F2 pairs split at 2015-04-01 (repo dev/scored
+  boundary): dev 240 (24/240 close joint vs 17/480 far, one-sided Fisher p=0.0006)
+  vs already-scored 187 (5/84 close vs 4/103 far, p=0.37); 31 of the 50 joint
+  changes come from 2015-03-02. Both groups and the by-date counts are reported,
+  not pooled. Reproduce: `python3 -I experiments/w03-part5-date-split.py
+  <csv> experiments/s01-recording-dates.tsv` (the committed map covers 123/219
+  RECs; un-mapped RECs abstain and are counted). The reviewer's complete-map
+  recount (24/240 etc.) is the reference for the groups the partial map cannot
+  yet date. Two-tag dedup: same-exchange two-recorder pairs are counted once per
+  recorder in F2; the script's approximate dedup (rounded start tuples within a
+  date) collapses 3 F2 opps (0 joint) -- a tag-identity map is needed before any
+  held claim.
+- Co-occurrence, not T02 co-occurrence check. w03-part1-funnels.py:52-53 "earlier finished
+  before the later start" holds for only 24 of the 169 split-five earlier F2
+  calls; cue A is therefore a co-occurrence count over F2 (label/verbatim
+  changed), printed as the only-24 already-heard floor, not a forecast.
+- Circular margin claim withdrawn. "75% default inside the funnel" is circular:
+  the 3 negative close margins are the 3 joint changes; the only other close pair
+  is +28.9 ms. No margin-share claim is made inside the funnel; the population
+  84.3% close-negative remains the reported margin fact. Removed from part1/2/3
+  notes, paired-starts.md, shared-rhythm.md (including "WITHOUT regard to any
+  switch").
+- Wording. The part-1 intro now says the rule was corrected after review and
+  frozen before this run's counts (not "fixed before any number"). part3 script
+  docstring no longer gates new calls by regular-five (prev-call regular gate is
+  W03's). PR description carries the corrected numbers.
+- Script changes (rules+output): w03-part1-funnels.py header/frozen_note + the
+  24/169 co-occurrence floor print; w03-part2-geography.py header/docstring tag;
+  w03-part3-tag-own-19.py docstring gate; new w03-part5-date-split.py + the
+  s01-recording-dates.tsv map. The printed part-1 block now includes the
+  co-occurrence line; the verbatim blocks in the notes follow.
+- Records. LOG.md row links #1258 (and #778 in the README row). README two-voices
+  row cut to one undated sentence citing #778. SOURCES use-log row links #1258.

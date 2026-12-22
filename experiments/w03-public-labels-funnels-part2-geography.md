@@ -24,7 +24,7 @@ F0_strict: n=14 close=3 far=11 joint_close=2 joint_far=0 (W03 as written: prev r
 codas=3840 split5=541(0.1409) regular_opening=185(0.0482)
 nClicks=5: 2949/3840 (0.768) of which split5 0.1835
 RECs_two_labels_each_ge2_codas=114
-== T02 on F2 (EXPLORATORY: frozen rules; midrank ties; one-sided HIGH cue rotation) ==
+== T02 co-occurrence check on F2 (EXPLORATORY, not a forecast: frozen rules; midrank ties; one-sided HIGH cue rotation) ==
 cue_rows=907
 n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_1s AUC=0.499 p_rot=0.248 | reading=no_clear_order
 ```
@@ -97,7 +97,7 @@ n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_1s AUC=0.499 p_
   public sample): 84.3% negative close -- the discriminator fails on the
   population and is the funnel's own close default; descriptive, pre-stated
   rule.
-- T02 forecast with average-rank AUC and a one-sided HIGH cue rotation: no
+- T02 co-occurrence check with average-rank AUC and a one-sided HIGH cue rotation: no
   signal at the corrected p.
 
 ## Claim limit (frozen wording carried over)

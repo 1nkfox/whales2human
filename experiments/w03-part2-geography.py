@@ -188,7 +188,7 @@ print("nClicks=5: %d/%d (%.3f) of which split5 %.4f" % (n5, tot, n5 / tot, sp5_n
 rec2 = sum(1 for rec in recs.values() if len({r["Whale"] for r in rec}) >= 2 and all(len([x for x in rec if x["Whale"] == w]) >= 2 for w in {r["Whale"] for r in rec}) and sum(1 for w in {r["Whale"] for r in rec}) >= 2)
 print("RECs_two_labels_each_ge2_codas=%d" % rec2)
 
-print("== T02 on F2 (EXPLORATORY: frozen rules; midrank ties; one-sided HIGH cue rotation) ==")
+print("== T02 co-occurrence check on F2 (EXPLORATORY, not a forecast: frozen rules; midrank ties; one-sided HIGH cue rotation) ==")
 cue_rows = []
 for a, b in f1:
     pa = max([x for x in recs[a["REC"]] if x["Whale"] == a["Whale"] and end(x) <= min(to(a), to(b))], key=to, default=None)

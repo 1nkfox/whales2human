@@ -10,8 +10,7 @@ the later voice began before click two could arrive over a direct path -
 W03's own discriminator, its events -115.5/-77.0/-48.7 ms), both_split
 (joint split-five switch). Because the table is already the strict-funnel
 output (W03's frozen definitions: adjacent cross-voice starts <=1.5s, both
-roles' previous calls finished/16s/regular, new calls >=2 clicks and
-regular opening), the F0/F1/F2 *gates* do not re-apply to it; what applies
+roles' previous calls finished/16s/regular, new calls >=2 clicks only -- the regular-five gate belongs to the previous calls (W03 as written), not the new calls), the F0/F1/F2 *gates* do not re-apply to it; what applies
 is everything the part-1/2 findings need a tag-side answer to:
 
 1. Reproduce W03's headline count from the file (frozen: close = lag<=250ms,
@@ -33,7 +32,7 @@ is everything the part-1/2 findings need a tag-side answer to:
    that share calls - the CSV row grouping may not reproduce 252 exactly;
    both numbers are reported, any divergence is recorded, not silently
    matched).
-5. Floor note: T02 forecast on 19 is a floor (4 close) and is not run.
+5. Floor note: T02 co-occurrence check on 19 is a floor (4 close) and is not run.
 
 Exploratory-labeled throughout: part-1/2 outcomes were already seen when
 this file was written; the sign/AUC/rotation RULES are the frozen ones from
@@ -100,6 +99,6 @@ for _ in range(nperm):
 print("rotation_null_ge3_joint_close: hits=%d/%d=%.3f (paper reports 4 of 252 reach three)" % (
     hits, nperm, hits / nperm))
 print("reference_public_F2: close_neg=84.3%%(273/324) le50=75.0%%(243/324) far_neg=14.2%%(83/583), F2_close_joint 29/324=9.0%% vs far 21/583=3.6%%, independence E_close=10.65, Fisher p=0.0008 exploratory no guard (part-2 script).")
-print("verdict_line: funnel-local margin<->joint association on the 19 is perfect (%d/%d joint events negative-margin, %d/%d negative margins are joint events) while the same sign is the close-start DEFAULT on public labels (84%%); the discriminator is therefore funnel-local, not population evidence. W03 headline reproduced exactly from the repo CSV (3/4 vs 0/15). T02 forecast on 19 = floor (4 close), not run." % (
+print("verdict_line: funnel-local margin<->joint association on the 19 is perfect (%d/%d joint events negative-margin, %d/%d negative margins are joint events) while the same sign is the close-start DEFAULT on public labels (84%%); the discriminator is therefore funnel-local, not population evidence. W03 headline reproduced exactly from the repo CSV (3/4 vs 0/15). T02 on 19 is a 4-close floor (co-occurrence), not run." % (
     neg_of_joint, all_joint, joint_of_neg, len(neg_idx)))
 print("exploratory_label: post-funnel 19 from the repo file used as-is; rules frozen in parts 1-2; not a held test, not a transfer; divergence of the 252-vs-product combo count is recorded, not matched.")

@@ -50,11 +50,11 @@ reference_public_F2: close_neg=84.3%(273/324) le50=75.0%(243/324) far_neg=14.2%(
    close pairs 3/4 (75%) are negative and 2/4 (50%) by 50 ms or more. The
    margin<0 <-> joint association is perfect (3/3 joint events negative,
    3/3 negative margins are joint events), but the funnel's own close
-   sample is 75% margin-negative WITHOUT regard to any switch -- the 3
+   sample's 3 joint changes are margin-negative and the single non-joint close pair is margin-positive (+28.9 ms), so a 'funnel margin default' among 4 close pairs is circular (n=1 non-joint); no margin-share claim is made inside the funnel. The 3
    events sit on a 3-of-4 default. Public F2 close baseline is 84.3%
    negative (273/324; 75.0% by 50 ms+), so "the later voice started before
    click two could arrive" is the close-start default on the population AND
-   the 75% default inside the funnel's own 4. And a negative margin follows
+   the one non-joint close pair is margin-positive (+28.9 ms). And a negative margin follows
    from a short lag plus the split-five first gap, so it carries no evidence
    beyond the lag (already shown in #778). Margin sign carries no
    discriminating information anywhere: it co-occurs with the 3 events and
@@ -88,7 +88,7 @@ input + the part-2 numbers. What would close W03's own sentence is the
 one-line correction the numbers authorize today, as a PR whenever wanted
 (no commit/push from this run): "three events on two dates in the funnel;
 the negative-margin 'before click two' fact is the close-start default on
-the public table (84%) and the 75% default inside the funnel's own close
+the public table (84%) (the funnel's own 4 close pairs are too few -- 3 joint changes all margin-negative by construction, one non-joint positive at +28.9 ms -- for any 'default inside the funnel' margin-share claim)
 sample, and it adds no evidence beyond the lag (#778), so it is not the
 discriminator the finding's sentence reads as; what survives verbatim is
 the count (3/4 close vs 0/15 far, ~1.6-1.9% rotation) and the public local
