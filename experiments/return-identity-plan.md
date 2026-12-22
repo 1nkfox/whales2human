@@ -98,3 +98,47 @@ the two pattern flags. Check first scored occurrence per observation
 for repeated windows by pairing closest-in-time long and short events
 without sharing any of their three rows. Report insufficient support
 instead of searching for new cutoffs. No new primary hypothesis.
+
+## Does the count result improve a forecast? 2026-12-22
+
+Exploratory continuation after the table above, on the same branch.
+The counts and sign reversal on May 23 with exact matching are known.
+Unlike #225 (overlap) or #1159 (opening changes and advance pause
+prediction), at the **first marked click of the return** predict whether
+the completed series will have the same count as the previous B. Keep
+the event rule, panels, single views, 10 s threshold and 60 s cap above.
+Use published nClicks for S19A and timestamp count for S04. No movements
+or identities inferred. Evaluate 103a (12 April 2016, EC2, all 14 RECs)
+once separately. Its metadata and other published analyses are known,
+its count result here is unseen. No pristine confirmation set.
+
+A common count, a stable run or A using the same count could explain
+persistence. Estimate repeat probability with one added hit and miss
+per cell defined by previous B count being five, B having repeated
+its count on the last two completed marks (same recording, prior onset
+within 60 s of previous B, missing grouped with no), and A matching
+the previous B count. Compare against halving these odds on long
+returns. Score Brier loss on long returns only (unchanged elsewhere).
+Leave out the target date among the seven early views, use all seven
+only for each other panel. Average dates equally within panel.
+Candidate requires at least .005 gain in early and spent EC1 panels
+and improvement on both May days, with >=5 long returns on each May
+day and >=2 supported dates per EC1 panel. Retire the fixed update
+if adequately covered and worse on either EC1 panel or both May days.
+Otherwise inconclusive. Show each date, misses, deletion range and
+exact signs under symmetric date effects. EC2 descriptive only.
+
+Additional comparisons, no selection. Score history without A versus
+history with A on all returns, separately with the long adjustment.
+On the same long returns check removing ongoing competitors, omitting
+the two disputed May sheets, deleting sw061b00, using B role 1 only
+and shifting other starts and ends by +/-100 ms. Fit on unchanged
+training dates and vary evaluation eligibility. For a retrospective
+control permute target counts within recording, B role and pause class.
+Compare observed repeat rate to the exact mean over all permutations
+in each class (including fixed points), using only strata with >=2
+of each class and the same mixed weights as above. This preserves
+count diversity but breaks adjacency. Report weak support as such.
+Reconstruct and rescore from raw files with a second implementation.
+Run python -m experiments.return_count "$D" and replay the check
+below with --may. No further cutoff searches.
