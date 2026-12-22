@@ -898,3 +898,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#723](https://github.com/DenisSergeevitch/whales2human/pull/723). No discovery changed. [T-723](theories/failed/rejected-rhythm.md) found that the proposed advantage is common under label reassignment within date and duration groups.*
 
+*Reviewed 2026-12-21 in [#724](https://github.com/DenisSergeevitch/whales2human/pull/724). No discovery changed. [T-724](theories/current/older-templates.md) finds only one later date with conflicting in-library names. A template is not a validated label.*
+
