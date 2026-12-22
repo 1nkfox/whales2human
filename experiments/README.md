@@ -25335,3 +25335,26 @@ To trace every original row, add `--audit-rows "$O/$s-audit.csv"` to the checker
 ## T02 · Whole-track designations
 
 [Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Some refits permit losses under adverse evaluation choices.
+
+## T-1115
+
+[Ten company studies](../theories/failed/company-signals.md) · [Plan](company-signals-plan.md) · [Replay](company_signals.py)
+
+Use Python 3.12 and openpyxl 3.1.5. Set `D` to an external directory with
+[DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues),
+[Unit_presence_absence.csv](../SOURCES.md#s120-dominica-pulse-intervals)
+and [rsos211737_si_002.xlsx](../SOURCES.md#s28v-caribbean-repertoires).
+The script checks each digest. No raw audio or location data required.
+
+```sh
+python -I experiments/company_signals.py "$D"
+```
+
+Expect 4,985 eligible S01 rows on 77 dates. Study sizes are
+19, 24, 10, 10, 24, 13, 9, 16, 15 and 8. No study returns `lead`.
+Each `case` gives study, focal code, paired dates, signed gain and row count.
+`components` and `means` use the order in the report. The study line gives
+the sign tail, range after dropping each focal unit, largest-case deletion
+and a separate same-year match count and gain. The last check does not
+apply to study 9. Its `forecast` rows give baseline, adjusted probability
+and next-calendar-day outcome for the current companion.

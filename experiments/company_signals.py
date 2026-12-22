@@ -153,6 +153,8 @@ def matched(test, data, log, same_year=False):
                 shared = sorted(x[7].keys() & y[7].keys())
                 if not shared:
                     continue
+                left = mean(x[7][k] for k in shared)
+                right = mean(y[7][k] for k in shared)
                 effect = mean(x[7][k] - y[7][k] for k in shared)
             elif test == 8:
                 if len(log[d]) != 2:
@@ -164,16 +166,20 @@ def matched(test, data, log, same_year=False):
 
                 def closer(k):
                     return math.dist(y[8], norms[k]) - math.dist(x[8], norms[k])
-                effect = closer(partner) - mean(map(closer, rivals))
+                left, right = closer(partner), mean(map(closer, rivals))
+                effect = left - right
             else:
-                effect = x[test] - y[test]
-            candidates.append((abs((d-s).days), d, s, u, effect, x["n"] + y["n"]))
+                left, right = x[test], y[test]
+                effect = left - right
+                if test in (3, 4):  # present duration and spread in their natural units
+                    left, right = -left, -right
+            candidates.append((abs((d-s).days), d, s, u, effect, x["n"] + y["n"], left, right))
     used, pairs = set(), []
-    for _, d, s, u, effect, n in sorted(candidates):
+    for _, d, s, u, effect, n, left, right in sorted(candidates):
         if d in used or s in used:
             continue
         used.update((d, s))
-        pairs.append((u, d, s, effect, n))
+        pairs.append((u, d, s, effect, n, left, right))
     return pairs
 
 
@@ -210,15 +216,16 @@ def retention(data, log):
             continue
         outcome = int(b in log[d+DAY])
         print("forecast", d, u, b, f"{p:.6f}", f"{q:.6f}", outcome)
-        scores.append((u, d, d+DAY, (p-outcome)**2 - (q-outcome)**2, x["n"]))
+        old, new = (p-outcome)**2, (q-outcome)**2
+        scores.append((u, d, d+DAY, old - new, x["n"], old, new))
     print("forecast exclusions", dict(skips))
     return scores
 
 
-def effects(cases):
+def effects(cases, col=3):
     by_unit = defaultdict(list)
-    for u, _, _, value, _ in cases:
-        by_unit[u].append(value)
+    for case in cases:
+        by_unit[case[0]].append(case[col])
     return [mean(x) for x in by_unit.values()]
 
 
@@ -227,17 +234,19 @@ def average(cases):
 
 
 def report(test, cases, annual):
-    for u, d, s, diff, n in cases:
+    for u, d, s, diff, n, left, right in cases:
         print(f"case {test} {u} {d} {s} {diff:.9f} {n}")
+        print(f"components {test} {u} {d} {left:.8f} {right:.8f}")
     if not cases:
         print("study", test, "no eligible cases")
         return
     xs = effects(cases)
+    print(f"means {test} {mean(effects(cases, 5)):.7f} {mean(effects(cases, 6)):.7f}")
     flips = itertools.product((-1, 1), repeat=len(xs))
     tail = sum(sum(a*b for a, b in zip(xs, sign)) >= sum(xs)-1e-12 for sign in flips)
     p = tail / 2**len(xs)
     drops = [mean(xs[:i]+xs[i+1:]) for i in range(len(xs))] if len(xs) > 1 else [math.nan]
-    biggest = max(cases, key=lambda x: x[-1])
+    biggest = max(cases, key=lambda x: x[4])
     trimmed = average([r for r in cases if r != biggest])
     lead = (len(xs) >= 5 and min(drops) > 0 and trimmed > 0 and p <= .005
             and (test == 9 or average(annual) > 0))

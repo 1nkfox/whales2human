@@ -832,6 +832,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008) | [T-1008](theories/current/hidden-time.md) | Transfer fractional times of masked marks between [Sharma et al. S01](#s01-dominica-dialogues) and [Hersh et al. S02](#s02-pacific-codas), then test on [Hersh et al. S782M](#s782m-mediterranean-dialects), [Beguš S03](#s03-galapagos-codas) and [Vachon et al. S28V](#s28v-caribbean-repertoires). Dates and six opening gaps. No raw records distributed. |
 | 2026-12-20 | @Grisha-Pochuev · [#223](https://github.com/DenisSergeevitch/whales2human/pull/223) | [W01 advance warning](theories/failed/advance-warning.md) | Reuse [S01](#s01-dominica-dialogues) development annotations and [S02](#s02-pacific-codas), plus a secondary replay on [S03](#s03-galapagos-codas). Use only click intervals, duplicate identifiers and recording dates to evaluate advance alerts. No new animal observations; no source rows redistributed. |
 | 2026-12-21 | @ZabelinK · [#980](https://github.com/DenisSergeevitch/whales2human/pull/980) | [T02 · Which track gets its own category?](experiments/track-roles.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for sections, local tracks, onset cells and a gap-based screen across tags. Use dates from Sharma and colleagues in [S01](#s01-dominica-dialogues) for the [track comparison](experiments/track-roles.md). |
+| 2026-12-22 | @AlexVolkov31 · [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115) | [T-1115](theories/failed/company-signals.md) | [S01](#s01-dominica-dialogues) DominicaCodas call counts, types, timing and single codes joined by date with [S120](#s120-dominica-pulse-intervals) daily unit presence for paired comparisons and one-day retention. [S28V](#s28v-caribbean-repertoires) 2018–20 FULL dates, FVUnit and four normalized intervals for spread. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1465,6 +1466,15 @@ models or source rows redistributed.
 [T-1056](theories/current/remote-shortage.md) reads `Date`, `Name` and the sheet name, post hoc, to date 12 of the 33 [S62R](#s62r-remote-codas) recordings by exact name and place them in units A, R and F&U. It uses no IPIs from the workbook. Same file and SHA-256. Link only; nothing redistributed.
 
 [T-120](theories/failed/pulse-order.md) uses 2022 and 2023 dates, sheet and recording identifiers, recording type, arrival time, phase IPI and the two other IPI estimates. Rebuild histories independently under each phase limit. Separate systematic and first-click samples. The March 2023 subset overlaps [T-126](theories/current/coda-sonar.md).
+
+[T-1115](theories/failed/company-signals.md) uses Mevorach, Gero and
+colleagues' [Unit_presence_absence.csv](https://github.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/blob/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/Unit_presence_absence.csv),
+SHA-256 `e51b2361abfebf0857cee7e579634df2d68068fe67d6e52c778bc6ec3283a664`.
+Credit the Dominica Sperm Whale Project for survey observations and
+Mevorach et al. for the daily indicators. Join 907 logged dates from
+2004–24 by ISO calendar date to S01. Use earlier transitions for a
+smoothed companion forecast. Same release used by [#1093](https://github.com/DenisSergeevitch/whales2human/pull/1093).
+No separate file licence identified. Link only.
 
 ## S196T Tag inventory
 
