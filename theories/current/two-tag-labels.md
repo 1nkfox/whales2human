@@ -1,6 +1,6 @@
 # Can arrival time on two tags label the caller without loudness?
 
-[T-749] · [#749](https://github.com/DenisSergeevitch/whales2human/pull/749) · @egbred · 2026-12-21 · reanalysis of reused recordings · evidence gap
+[T-749] · [#749](https://github.com/DenisSergeevitch/whales2human/pull/749) · @egbred · 2026-12-21, revised 2026-12-22 after review · reanalysis of reused recordings · evidence gap
 
 **Not on the public recordings, and we can say why.** The only public
 audio from two whales tagged at once is two overlapping clip pairs from
@@ -13,11 +13,14 @@ exchanged:
 
 - **The label-free clock zero is set by other whales.** The plan took
   the midpoint of the two most extreme delay clusters as zero, assuming
-  those are the two wearers. In a15/b19 those two persistent tracks are
-  16.6–28.5 dB below the level at which each tag records its wearer
-  (both tags, all three long trains), so they are other whales. Moving
-  the zero by its own uncertainty puts every decided view on one side
-  (0/27 or 21/0).
+  those are the two wearers. In a15/b19 the three long trains of those
+  two tracks are 48–55 dB below the codas credited to tag a's wearer on
+  tag a, and 42–51 dB below those credited to b's wearer on tag b. The
+  credited codas reach full scale, so the true gap is larger. The tracks
+  are other whales. Moving the zero by its own uncertainty puts every
+  decided view on one side (0/27 or 21/0). The first version gave
+  16.6–28.5 dB, measured from the loudest quarter of matched trains
+  rather than from the wearers' level ([corrected after review](#levels-corrected-after-review)).
 - **The credited calls are too close in delay.** Codas credited to the
   two wearers differ in inter-tag delay by at most 3 ms within 30 s, and
   by 0.2–1.7 ms within 10 s. One source's own delay wanders by a median
@@ -29,9 +32,11 @@ exchanged:
 
 Every frozen test is **inconclusive**: the focal flags (S1, 4 decided
 focal views in one window, 20 needed across both), the "loudest =
-wearer" rule (S2, 4 and 2 decided loud trains, 10 needed) and the
+wearer" rule (S2, 4 and 2 decided loud trains, 10 needed; 1 and 0 after
+the post hoc level correction) and the
 [caller-from-audio tool](https://github.com/DenisSergeevitch/whales2human/pull/748)
-(S3, 8 decided views, not scorable). This is an evidence gap, not a
+(S3, 8 decided views, not scorable; provisional, because the tool and
+its features come from open #748). This is an evidence gap, not a
 negative result about the labels. [What data would settle it](#what-would-settle-it).
 
 [Plan and every attempt](../../experiments/two-tag-labels-plan.md) ·
@@ -66,7 +71,17 @@ with the frozen text unchanged above them.
   recount read the same call up to 35 ms apart on the two tags. It was
   replaced by a link recount that times each annotated mark on its own
   tag and does no cross-tag matching.
-- Everything in [Without a clock zero](#exploratory-without-a-clock-zero)
+- **Level reference (after review, 2026-12-22).** The plan defined
+  loudness "as in caller-audio: 75th-percentile reference of all its
+  clicks in the overlap clip". The script instead used the median of the
+  top quartile of matched-train levels. Neither is the level at which a
+  tag records its wearer, but the first version of this page called it
+  that. Levels are
+  now given relative to the codas credited to each tag's wearer on that
+  tag, and S2 is rescored post hoc. The frozen S2 score stays in the
+  table. See [Levels, corrected after review](#levels-corrected-after-review).
+- Everything in [Levels](#levels-corrected-after-review),
+  [Without a clock zero](#exploratory-without-a-clock-zero)
   and [Pulse intervals](#exploratory-pulse-intervals) was added after
   the score and is exploratory.
 
@@ -93,17 +108,53 @@ A synthetic pair with 30 ppm drift and a weak far-tag first pulse is
 recovered at 29.3 ppm with every side right.
 
 The delays in a15/b19 form two persistent tracks near +2.5 to +2.7 ms
-and −2.9 ms (52–144 clicks each), with small trains out to −11 and
-+7 ms. After scoring we checked their levels: −16.6 to −23.3 dB on tag a
-and −19.3 to −28.5 dB on tag b, relative to each tag's reference, where
-wearer-credited clicks sit near 0 dB. They are not the wearers' own
-clicks, so their midpoint is not the clock zero, and moving the offset
-by ±h puts every decided view on one side (0/27 or 21/0).
-Small trains at the extremes behave more like the wearers: −11.3 ms
-(9 clicks, −1.6 dB on tag b) and +6.9 to +7.2 ms (4–5 clicks, about
-−1.8 dB on tag a) are near wearer level on their nearer tag. They are
-too few to set a zero, and their 7–11 dB level difference between tags
-is small for a whale's own clicks, so they do not settle it.
+and −2.9 ms (three long trains of 52–144 clicks), with small trains out
+to −11 and +7 ms. After scoring we checked their levels against the
+codas credited to each tag's wearer on that tag (next section): the long
+trains are 48.6–55.2 dB below on tag a and 42.2–51.4 dB below on tag b.
+They are not the wearers' own clicks, so their midpoint is not the clock
+zero, and moving the offset by ±h puts every decided view on one side
+(0/27 or 21/0). The small trains at the extremes do not help either.
+The −11.3 ms train (9 clicks) is 24 dB below the credited codas on
+tag b, its nearer tag. The +6.9 and +7.2 ms trains (4 and 5 clicks) are
+34 dB below them on tag a. They are too faint to be the wearers' own
+clicks and too few to set a zero.
+
+### Levels, corrected after review
+
+The first version of this page measured levels from the median of the
+top quartile of matched-train levels on each tag and called that 0 dB
+"wearer level". The plan had specified the 75th percentile of all
+clicks in the clip, "as in caller-audio", although caller-audio's own
+reference is the top quartile of annotated codas on each tag, not of
+all clicks. Neither of the first two is a wearer level: most matched
+trains and most clicks come from other whales. The levels above are now relative to the
+**codas credited to that tag's wearer on that tag** (`Focal` = 1,
+median level of the detected clicks at their marks). These credits are
+used only as a level mark for the loudest calls each tag records.
+Whether they name the caller is what S1 tests.
+
+| Tag | Credited codas: median (range), with a clipped click | Reference the score used | Plan's wording (all clicks) |
+| --- | --- | ---: | ---: |
+| a15 | +0.3 dBFS (0.0 to +0.5), 8 of 9 | −31.7 dBFS | −35.3 dBFS |
+| b19 | −2.1 dBFS (−7.4 to +1.1), 4 of 8 | −25.0 dBFS | −34.2 dBFS |
+| a16 | 0.0 dBFS (−5.9 to +0.5), 7 of 13 | −14.9 dBFS | −32.3 dBFS |
+| b21 | −0.4 dBFS (−4.2 to +0.2), 4 of 15 | −12.6 dBFS | −26.2 dBFS |
+
+So the frozen 0 dB sat 12–32 dB below the credited codas, and the
+plan's wording 26–36 dB below. Printed by `--stage levels`.
+
+**What supports attachment.** S04 gives no tag-on or tag-off times.
+Each tag records codas credited to its wearer at or near full scale
+throughout both windows: from 34.5 to 152.0 s on tag a and 34.5 to
+146.7 s on tag b in a15/b19, and from 9.8 to 125.8 s and 20.1 to
+136.9 s in a16/b21 (a clock). A tag on its whale's body is expected
+to record such levels, and the matched trains stay delay-consistent
+through each overlap. Outside those spans attachment is not checked.
+This does not change the result. The long train at 67–127 s lies
+inside the span and is 48.6 dB (a) and 47.5 dB (b) below the credited
+codas. All four decided focal views (35–45 s and 121 s) and the one
+train still loud after the correction (38.5–39.9 s) are inside too.
 
 ### Controls that can land on the same click train
 
@@ -126,8 +177,28 @@ unrelated clips. Per-pair counts are printed by `--stage recheck`.
 | Test | Decided units | Result | Verdict |
 | --- | --- | --- | --- |
 | S1 · focal flag on the other side | 4 focal views, a15/b19 only; a16/b21 decided none | 3/4 | inconclusive (one window, fewer than 20) |
-| S2 · loud on a tag, other side | 4 trains on a (3 a15/b19, 1 a16/b21), 2 on b (a15/b19) | 1/4, 0/2 | inconclusive (fewer than 10) |
-| S3 · tool vs physics side | 8 views, a15/b19 only | tool 0.333 abstaining, 0.533 forced; level only 0.375 and 0.533 | not scorable |
+| S2 · loud on a tag, other side (frozen; superseded, see below) | 4 trains on a (3 a15/b19, 1 a16/b21), 2 on b (a15/b19) | 1/4, 0/2 | inconclusive (fewer than 10) |
+| S2 rescored post hoc · level relative to credited codas | 1 train on a (a15/b19, 38.5–39.9 s, clipped), 0 on b | 1/1, 0/0 | inconclusive (fewer than 10) |
+| S3 · tool vs physics side (provisional on open [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)) | 8 views, a15/b19 only | tool 0.333 abstaining, 0.533 forced; level only 0.375 and 0.533 | not scorable |
+
+**S2 after the level correction (post hoc).** The frozen S2 called a
+train loud within 3 dB of the score's reference, which was not a wearer
+level. Two of the three loud decided a15/b19 trains on tag a were the
++6.9 and +7.2 ms trains, 34 dB below the credited codas. The a16/b21
+one was 16.5 dB below. Against the credited codas only one decided train
+is loud on tag a: the clipped link at 38.5–39.9 s, on b's side. It is the
+train of a15 row 5, one of the three clipped S1 contradictions below. No decided
+train is loud on tag b, and without clipped trains none is loud on
+either tag. S2 stays inconclusive. The plan's wording puts the
+reference 26–36 dB below the credited codas. Under it, tag a would read
+3/11 on the other side, which meets the frozen "fails" bar. Those three
+trains are the same clipped link and two trains 35 and 38 dB below the
+credited codas, which are not the loudest sounds on the tag. That reading
+does not test "loudest = wearer", so it is reported here and not used.
+The frozen 1/4 and 0/2 are superseded because their reference was not
+a wearer level. Relative to the credited codas, the louder tag disagrees
+with the arrival side in 5/20 (a15/b19) and 6/14 (a16/b21) decided
+trains, against 12/20 and 3/14 in the frozen output.
 
 All four decided focal views contain a clipped click; no unclipped
 focal view was decided in either window. The three S1 "contradictions"
@@ -144,6 +215,12 @@ pulse choice. Clipping, which
 [#389](https://github.com/DenisSergeevitch/whales2human/pull/389) found
 in the same window, changes these clicks' levels but can move a timed
 peak by only a fraction of a millisecond.
+
+S3 and the [pulse intervals](#exploratory-pulse-intervals) use the
+caller-from-audio tool and its per-view features from open
+[#748](https://github.com/DenisSergeevitch/whales2human/pull/748). They
+are provisional until that PR is decided. Every other measurement on
+this page is rebuilt from the S04 files alone.
 
 ## Exploratory: without a clock zero
 
@@ -174,14 +251,16 @@ over 7–10 s and 0.58 ms over 15–25 s (95th percentiles 1.5–1.8 ms),
 from movement and timing noise. The nearest pair in time, 0.8 s apart,
 has the expected sign. The reversals are 3.3–26 s apart. So loudness
 and arrival order disagree in a16/b21 (as in the 6/13 of the
-caller-from-audio links), never in a15/b19, and no disagreement is
-larger than what movement, body geometry or one pulse slip produces.
+caller-from-audio links in open #748), never in a15/b19, and no
+disagreement is larger than what movement, body geometry or one pulse
+slip produces.
 
 ## Exploratory: pulse intervals
 
-Audio pulse intervals measured with the caller-from-audio estimator
-([#748](https://github.com/DenisSergeevitch/whales2human/pull/748))
-point the same way (already seen before this plan, descriptive only):
+Provisional on open [#748](https://github.com/DenisSergeevitch/whales2human/pull/748),
+whose estimator and per-view values these are. Audio pulse intervals
+measured with the caller-from-audio estimator point the same way
+(already seen before this plan, descriptive only):
 calls credited to A only read 3.30 and 3.25 ms in the two windows,
 calls credited to B only 3.36 and 3.33 ms, and for most of these calls
 the two tags agree within 0.05 ms. That fits two emitters a few metres
@@ -194,16 +273,16 @@ differences of 0.4–2.7 m.
 ## What this means
 
 - The 20 May focal flags can be neither confirmed nor contradicted by
-  arrival time. The caller-from-audio links (9/9 and 6/13) were real
-  patterns in the marks, and the full click sample does not turn them
-  into identity evidence.
+  arrival time. The caller-from-audio links (9/9 and 6/13, open #748)
+  were real patterns in the marks, and the full click sample does not
+  turn them into identity evidence.
 - The louder tag and the earlier tag disagree in some a16/b21 pairs, but
   only within the uncertainty set by close range and clipping. This does
   not show that a loud companion was credited as the wearer, and it does
   not show the opposite.
 - The caller-from-audio tool cannot be scored against physics on these
   recordings. Its level-only twin scores the same on the eight decided
-  views.
+  views. Both are provisional on open #748.
 - The same limit appears on the 2015 tag pairs, from annotated marks
   only: open [#395](https://github.com/DenisSergeevitch/whales2human/pull/395)
   finds no two shared calls more than 2 ms apart in arrival difference

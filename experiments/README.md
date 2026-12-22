@@ -18478,7 +18478,12 @@ and [worksheet](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSk
 folders into `$D/S04` (the analysis reads the 21 sw140 clips and the
 worksheets of a15, a16, b19 and b21); the script checks them against
 [may-audio.sha256](may-audio.sha256), [sensor-shape.sha256](sensor-shape.sha256)
-and [inputs.sha256](inputs.sha256). Python 3.10 with NumPy 2.2.6,
+and [inputs.sha256](inputs.sha256) before every stage except the
+self-test and `--skip-verify` runs, and stops on any mismatch; a full
+check prints `S04 files verified 60, not in manifests []`. Clicks,
+trains and annotated views are rebuilt from these original FLACs and
+worksheets; nothing is recomputed from a published summary except the
+#748 features named below. Python 3.10 with NumPy 2.2.6,
 SciPy 1.15.3, soundfile 0.14.0 and xlrd 2.0.2 in a virtual environment.
 
 ```sh
@@ -18488,6 +18493,7 @@ P=.venv/bin/python
 "$P" -I experiments/two_tag_labels.py --s04 "$D/S04" --stage score --views "$O/views.csv"
 "$P" -I experiments/two_tag_recount.py "$D/S04"
 "$P" -I experiments/two_tag_labels.py --s04 "$D/S04" --stage recheck --skip-verify
+"$P" -I experiments/two_tag_labels.py --s04 "$D/S04" --stage levels
 ```
 
 The self-test prints drift `29.3 ppm` (true 30) and sides `50/50`. The
@@ -18498,8 +18504,10 @@ clip pairs and finds two overlaps, `sw140a_Coda_15 / sw140b_Coda_19`
 stage (about two minutes on a 2019 laptop CPU) then prints 921 and 414
 accepted click pairs, 29 and 39 trains, drift `+19.3 ppm` (bootstrap
 `+16.0..+42.9`) and `+0.0 ppm` (`-87.3..+146.5`); S1 `H = 3/4` in one
-window (inconclusive); S2 `1/4` and `0/2` loud trains on the other side;
-S3 tool balanced accuracy `0.333` abstaining and `0.533` forced; K1
+window (inconclusive); S2 `1/4` and `0/2` loud trains on the other side
+(frozen, superseded by the levels stage);
+S3 tool balanced accuracy `0.333` abstaining and `0.533` forced
+(provisional on open #748); K1
 decoys keep 56–117 of 921 and 0–20 of 414 pairs; K3 sides `0/27` and
 `21/0`; then the per-view listing with row locators and the offset-free
 contrasts. Its full output has SHA-256 `ae2d7def6917503c…` (prefix).
@@ -18509,7 +18517,17 @@ a15/b19 and `expected 2, reversed 2, unresolved 0` for a16/b21 (output
 SHA-256 prefix `1f01f2b424d05da2`). The post hoc recheck matches the 16
 best-scoring a/b clip pairs at their best lag: 921 and 414 for the two
 overlaps, 5–149 for the other 14 (a16/b27 `149`, and `107`–`149` at its
-K1 shifts), with the K1 shifts on each.
+K1 shifts), with the K1 shifts on each. The levels stage (post hoc,
+after review; same inputs, no `--views`) prints three level references
+per tag: the one the score used (`run`, `-31.70` and `-25.01` dBFS on
+a15 and b19), the plan's wording (`planned`, all clicks, `-35.27` and
+`-34.20`) and the codas credited to each tag's wearer (`credited`,
+`+0.25` and `-2.14`; a16/b21 `-14.92`, `-32.28`, `+0.00` on a and
+`-12.58`, `-26.22`, `-0.38` on b). It lists every train with its level
+relative to the credited codas, then S2 under each reference: `run`
+gives the frozen `1/4` and `0/2`, `planned` `3/11` and `3/7`, and
+`credited` `1/1` and `0/0` (louder tag against arrival side `5/20` and
+`6/14`). Its output has SHA-256 prefix `6e2c3c4c176863be`.
 `--out DIR` writes per-click and per-unit tables; keep them outside the
 checkout. No manual steps.
 
@@ -18518,7 +18536,8 @@ table IPI, tool probability) from the `views.csv` written by
 `caller_audio.py --out "$O"` in
 [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
 (SHA-256 `947bf8b203377adc1b340175297827ab43ca4e42fabef5574c9541db2c27dd9a` at that PR's head).
-That is the only input from another analysis: the S3 level-only model
+#748 is still open, so S3 and the pulse intervals on the page are
+provisional on it. That is the only input from another analysis: the S3 level-only model
 uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that
 these two tables were skipped.

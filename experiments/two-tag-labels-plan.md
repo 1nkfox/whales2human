@@ -348,3 +348,30 @@ No rule, threshold or unit above was changed to rescue a result.
    0–19) stand out. The next candidate, a3/b8 (τ0 +1.26 s, 41 pairs
    against 12–18 for decoys), has scattered delays and no rhythm link
    between its worksheets, so it is not counted as an overlap.
+7. **Level reference, corrected after the maintainer's review
+   (2026-12-22, post hoc).** Deviation from the plan: S2 above says
+   `f1` is relative to the "75th-percentile reference of all its
+   clicks in the overlap clip", "as in caller-audio" (whose own
+   reference is the top quartile of annotated codas on each tag), but
+   `label_pair` set 0 dB at the median of the top quartile
+   of matched-train levels on each tag (−31.7 and −25.0 dBFS on a15 and
+   b19, −14.9 and −12.6 on a16 and b21). Neither is the wearer's level.
+   The plan's wording gives −35.3, −34.2, −32.3 and −26.2 dBFS, while
+   the codas credited to each tag's wearer (`Focal` = 1) sit at +0.3,
+   −2.1, 0.0 and −0.4 dBFS (median; 23 of 45 have a clipped click). Item 3
+   called the frozen reference the tag's "loud reference", and the page
+   called it "wearer level". Measured from the credited codas, the long
+   a15/b19 tracks are 48.6–55.2 dB below on tag a and 42.2–51.4 dB on
+   tag b, not 17–28 dB. The small extreme trains are 34 dB (a, +6.9 and
+   +7.2 ms) and 24 dB (b, −11.3 ms) below. S2 was rescored with `f1`
+   relative to the credited codas, a post hoc change. Loud decided
+   trains: 1 on a (the clipped link at 38.5–39.9 s, other side, 1/1)
+   and 0 on b, so S2 is inconclusive. Under the plan's wording, tag a
+   reads 3/11 on the other side, which meets the frozen "fails" bar.
+   Those three trains are that clipped link and two trains 35 and
+   38 dB below the credited codas, so that reading does not test
+   "loudest = wearer" and is reported, not used. The frozen 1/4 and
+   0/2 stay in the score output and are superseded. `--stage levels`
+   prints all three references and each S2 version. It does not
+   change the score stage, whose output is byte-identical. S3 and the
+   pulse intervals rest on open #748 and are marked provisional on it.
