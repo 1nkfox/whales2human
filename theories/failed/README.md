@@ -11,6 +11,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Wait until regular is impossible](regular-deadline.md) | The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. | The distinct pair fits. Test shorter expectations. |
 | [T-1156 · Faster endings predict earlier vertical travel](early-travel.md) | Equal travel beat the cue across three earlier dates. | Check timing on new synchronized pairs. |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
+| [T02 · Complementary rhythms](complementary.md) | Fewer gaps filled than shifted, less regular pooled clicks and no gain forecasting a pause at click three. | Check localized pairs at matched activity. |
 | [T-1144 · Staying away from an earlier stroke count](stroke-break.md) | Buzz update lost on three of four pairs. | Verify pre-cue pace and arrivals. |
 | [T-1153 · Uneven clicks predict a bend in depth](click-brake.md) | Missed 1% on both later dates. Shifted cues did better. | Use pressure on a fixed grid. |
 | [T-1173 · Later buzz, later slowdown](buzz-travel-order.md) | The order update lost to B’s history on all four pairs and to both histories on three. | Compare two future depth changes after verified arrivals. |
