@@ -28,3 +28,5 @@ python3 -I experiments/sleeping-heart/rising.py "$D/S06" "$D/clall.txt" "$D/S19A
 Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 22 of 27 glides with a beat. `rising.py` was written after that score: 13.8 a minute in the upper and 10.9 in the lower third of 14 glides.
 
 [Third plan](plan-3.md): `python3 -I experiments/sleeping-heart/new.py DIR "$D/clall.txt"` runs everything on tags in `DIR` that were not used before. On `sw15_061a`, `sw15_061c` and `sw16_115a` it finds no rest and no glide. It is meant for tags of other teams.
+
+`python3 -I experiments/sleeping-heart/rivals.py "$D/S06" "$D/clall.txt"` was written after an independent check: random phases as chance level (28 of 28 rests, 22 of 27 glides) and the stroke rate of each tag against its beat.

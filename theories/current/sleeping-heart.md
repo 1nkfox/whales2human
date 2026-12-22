@@ -42,8 +42,22 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That i
 
 - **Waves.** They would push two neighbors alike. In the common rests PINCHY and FORK beat at 14.9 and 12.4, 14.6 and 11.4, 14.3 and 11.5 and so on, LAIUS and SOPH at 16.0 and 13.3. The two records do not run together at any small lag. Pressure, which feels waves, has no such rhythm.
 - **The electronics of the tag.** A pulse of the tag would go on when the whale wakes. Looked at afterwards in windows of 4 minutes: asleep a beat is found in 60 to 100% of windows, and 67 to 100% of these lie within 10% of the usual rate. Awake something periodic is found in about half of the windows, strokes for the most part, and only 7 to 33% of these lie there. The compass of the same tag shows nothing while the whale sleeps.
-- **Slow movements of the tail.** The push has the same shape over three axes, within a tenth of a second, for a quarter of an hour. In different rests of one tag the mean shapes are alike (r .74 to .93). We know of no such stroke. This rival is unlikely and not excluded.
+- **Slow movements of the tail.** The push has the same shape over three axes, within a tenth of a second, for a quarter of an hour. Across tags the beat does not follow the stroke rate of the same whale while it swims (rank correlation −.24 asleep and −.31 in glides). But strokes in dives can take 4.5 to 6.3 s, the same range as the beat. A faint, regular fanning of the tail is **the main rival left**. *(An earlier version also counted it as evidence that mean shapes are alike between rests of one tag. An independent check showed that a nearly blank tag gives such likeness too, .87. That argument is withdrawn.)*
+- **A stricter chance level.** Copies with random phases keep the spectra of the axes and the ringing of the filter. All 28 held-out rests stand above 99% of 200 such copies, and the same 22 of 27 glides.
 - **The method.** A second program without a filter or autocorrelation agrees within one beat in 24 of 28 rests, as the plan asked. But by its own test it finds a beat in only 19. It misses all five of 090b and all but one of 100b, where the push is weakest. So on two tags we depend on the first method.
+
+## An independent check from the raw data
+
+Before asking anyone outside, we had a second AI agent start from the raw files, without our code, plan or numbers, with the task to explain the rhythm by something else. It built its own beat tracker on other bands and other chance levels.
+
+- It finds a real train of bursts in **six of the eight tags** and puts the heart at about 90%, by ruling out the rest. Its rates agree with ours: 14 to 16 for 100a, 11 to 11.5 for 078a, 12.5 to 14 for 085a, 14 to 15 for 090a, 10.7 for 078b, about 14 for 114a.
+- In five tags separate axes of the sensor find the same beats, 47 to 96% of them, against 19 to 24% by chance. Beat to beat the interval varies by 1 to 2.5%.
+- **It does not accept 090b as a detection by itself, and in 100b only a rate and no single beats.** These are the two tags on which our own second program fails. Read our counts with that in mind: 19 of the 28 held-out rests are on tags that every method accepts.
+- In 14 tags off the whale it finds no rhythm in some 870 windows of a minute.
+- **Odd for a heart:** each push rings for 1.5 to 2 s, which needs the suction cup or the blubber to swing. LAIUS slows down through a rest while FORK speeds up.
+- **What would settle it:** the sound of the same tags at full rate. Low heart sounds locked to the beats would prove it. Noise of water or tail locked to them would sink it. The public files hold no sound.
+
+It is the same kind of AI as ours and not a human referee.
 
 **Size.** In mammals larger bodies have slower hearts. The spacing of pulses in clicks tells the size of a sperm whale. The largest of the five, NALGENE (3.9 ms), has the slowest beat, 10.9, the smallest, LAIUS (3.2 ms), the fastest, 15.7. The rank correlation is −.70. With five whales that is a hint (p = .19).
 
@@ -93,8 +107,9 @@ The archive holds three more tags, 061a, 061c and 115a. A [third plan](../../exp
 ## What to test next
 
 1. Tags of other teams, on resting sperm whales, by the program as it stands: a beat between 8 and 20 a minute in 80% of rests of 500 s.
-2. An electrode and an accelerometer on one whale. Only that would prove it.
-3. Faster near the surface: on new glides of 4 minutes or more the upper third should beat faster than the lower in four of five.
+2. The original sound and acceleration of these tags at full rate, held by the teams that made them. Heart sounds at the beats would be proof enough to start with.
+3. An electrode and an accelerometer on one whale.
+4. Faster near the surface: on new glides of 4 minutes or more the upper third should beat faster than the lower in four of five.
 
 ## Limits
 
