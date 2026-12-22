@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1767 · A late click before a pause](late-click.md) | A pause follows a hunting click that is 10 to 40% late 2.7 times as often as usual, but a forecast for unseen places gains little (area .713 to .733). Fails on new tags if the ratio of late to even gaps is below 2. |
 | [T-1512 · When silence in a tag table means silence](covered-calls.md) | In exchanges annotated on both tags, calls of a close whale that overlap the wearer's own are listed (30 of 30, 15 overlaps in four runs, starts within 0.4 s). Away from listed calls an empty table says nothing, at any depth: annotation is often missing. |
 | [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T-1572 · Caller depth from one coda](caller-depth.md) | The same codas recorded by the caller's tag and by a distant receiver on new dates, to test whether the depth cue reaches a listener. |

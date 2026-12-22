@@ -1,4 +1,4 @@
-# T-NNNN · A late click before a pause
+# T-1767 · A late click before a pause
 
 [Result](../../theories/current/late-click.md) · [Plan](plan.md) · [Saved output](results/)
 

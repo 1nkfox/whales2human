@@ -1,8 +1,8 @@
-# T-NNNN · Can you hear one click ahead that a hunting whale will stop?
+# T-1767 · Can you hear one click ahead that a hunting whale will stop?
 
 **A little. By our own rule the forecast is undecided, but the link behind it is plain.** A hunting sperm whale clicks with an even beat and pauses every minute or two. When a click comes 10 to 40% late, a pause follows 2.7 times as often as usual. When it comes on time or slightly early, half as often. The step from on time to 5 to 40% late points the same way in 147 of 148 tagged whales. As a forecast for places it has not seen, lateness adds little: the area under the curve goes from .713 to .733 (+.019, −.002 to +.039). Eight of 100 alarms are right, against one by chance and five without lateness.
 
-2026-12-23 · exploratory, used data · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/late-click/plan.md) in [94a0f50](https://github.com/boris-timofeenko/whales2human/commit/94a0f505c0d8c55f0ae5fad5734a1455f89a8189), before any forecast was scored · [Output](../../experiments/late-click/results/)
+2026-12-23 · exploratory, used data · @boris-timofeenko · [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767) · follows [T-1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/late-click/plan.md) in [94a0f50](https://github.com/boris-timofeenko/whales2human/commit/94a0f505c0d8c55f0ae5fad5734a1455f89a8189), before any forecast was scored · [Output](../../experiments/late-click/results/)
 
 ## Why ask
 
