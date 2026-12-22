@@ -752,6 +752,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#622](https://github.com/DenisSergeevitch/whales2human/pull/622) | [T-622](theories/failed/peak-carry.md) | [S622Z](#s622z-dominica-peak-rates) · Use Zaffina et al. 1.0.0 DSWP and CETI event summaries for the same wearer’s next duration. Rebuild DSWP peak rates from detector times and perturb one click. No source rows distributed. |
 | 2026-12-21 | @TeaOwl · [#630](https://github.com/DenisSergeevitch/whales2human/pull/630) | [T-630 Azores order](theories/failed/azores-order.md) | [S365O](#s365o-azores-arrival-angles) via [#365](https://github.com/DenisSergeevitch/whales2human/pull/365). Group cross and orange columns, match nearest groups and test order bounds and circular shifts. |
 | 2026-12-21 | @weals-theater · [#639](https://github.com/DenisSergeevitch/whales2human/pull/639) | [T-639](theories/current/spectral-step.md) | Reuse [Beguš S03](#s03-galapagos-codas) dates, coda keys, first four intervals and first five per-click spectral codes. Compare the first two gap orders and check timing precision and interior clicks. No input rows redistributed. |
+| 2026-12-21 | @eugeneasib · [PR #649](https://github.com/DenisSergeevitch/whales2human/pull/649) | [T02 · Sound travel](theories/failed/sound-travel.md) | [S299R](#s299r-regular-search-trains) onsets, durations, motion and position estimates for path checks and restart forecasts. Reuse [S101T](#s101t-paired-tag-times) windows and schedules and [S101C](#s101c-clock-comparison) origins via [S148M](#s148m-norwegian-minute-records) as tabulated in #385. No new decoding of the clock archive. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3048,6 +3049,32 @@ No clear separate CSV license. Link only. [T-498](experiments/ten-forecasts.md)
 uses regular and buzz labels, onsets, durations, starting depths and counts
 on sw17_182a/b and sw17_186a/b to derive [restart windows](experiments/search-pause/README.md)
 and [joint search transitions](experiments/forage-start/README.md).
+
+Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890).
+Marine Mammal Science 38 (2022), 682–704, online 2021.
+Credit 3S field crews for deployments and tracking, the research team
+for acoustic audits, train detection, movement processing and track
+reconstruction. [Methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1).
+
+[Isojunno, MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+Supplement_data.csv SHA-256
+`6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+No separate data license identified. Link only. Same file as
+[S292R](https://github.com/DenisSergeevitch/whales2human/pull/292)
+and S299R in [#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+and [#385](https://github.com/DenisSergeevitch/whales2human/pull/385).
+Use the latter's [timing and geometry checks](https://github.com/9yocat-rgb/whales2human/blob/865dd196a9e7988838f724badaa30f42023c1da3/experiments/buzz-arrival/README.md#positions-and-clocks)
+by @9yocat-rgb, including clock corrections by @Waland2 and @vezmenov.
+Read the key, tag, UTC and elapsed starts, label, duration, initial depth
+and pitch, estimated horizontal coordinates and detection count for
+sw17_182a/b and sw17_186a/b only. No source rows or locations included.
+Use [NOAA's approximate underwater sound speed](https://oceanservice.noaa.gov/facts/sound.html)
+as a nominal scenario (Ocean Service, accessed 2026-12-21). No local
+sound-speed profile was inferred from these tracks.
 
 ## S441A ADRIFT encounters
 

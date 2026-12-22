@@ -1325,3 +1325,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#639](https://github.com/DenisSergeevitch/whales2human/pull/639). No discovery changed. The [spectral step test](theories/current/spectral-step.md) missed its gain and sign criteria on reused dates and establishes no listener response.*
 
+*Reviewed 2026-12-21 · [PR #649](https://github.com/DenisSergeevitch/whales2human/pull/649). No discovery changed. [Travel-time warnings](theories/failed/sound-travel.md) lost on the expanded sample. The conditional exclusions concern two reused search recordings. No progress check changed.*
+

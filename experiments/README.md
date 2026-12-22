@@ -23347,3 +23347,40 @@ Expect 264 scored test calls, 36 changes and equal-date Brier
 error .135345 without timing order vs .133792 with it. The
 independent check compares 700 predictions including sensitivities.
 
+## Sound travel
+
+[Result](../theories/failed/sound-travel.md) · [Plan](sound-travel-plan.md) ·
+[Additional checks](sound-travel-checks.md) · [Credit and terms](../SOURCES.md#s299r-regular-search-trains)
+
+Run at the root in Python 3.12 with NumPy 2.3.5. No manual annotation.
+The script checks the original bytes. Keep all raw data and details outside the checkout.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$D/trains.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install numpy==2.3.5
+"$P" -IB experiments/test_sound_travel.py
+OPENBLAS_NUM_THREADS=1 "$P" -IB experiments/sound_travel.py "$D/trains.csv" --details "$D/details.csv" > "$D/scores.json"
+```
+
+Expect eleven tests, including a check that RC and BUZZ history counts
+exclude starts exactly 120 s old and include starts at the prediction time.
+For 182 and 186, primary forecast hits 0/243 and
+3/428, expanded 10/271 and 49/568. In primary → chains → tests → all,
+sum_1 is 21/87 and 166/211. Gains compare with the context forecast,
+positive for improvement. The optional new CSV records the run label,
+chain keys, gaps in seconds, chords in metres, nominal leg failure,
+bounded and total failure at 1 km. Grid records give B suffix, UTC ms
+from first midnight, B key, new-start flag, own and contextual probabilities
+then warnings in CLOCKS order. Split runs at their labels. For grids the
+two deployments occur in 182,186 order and each begins with B suffix b,
+then a. Within each rotation run seed 2112 is shared in that order,
+b then a by increasing UTC hour. Injections use seed 2113.
+
+OpenAI Codex planned and implemented this analysis for @eugeneasib.
+Separate code using decimal timestamps, the half-angle chord identity
+and SciPy optimization reproduced the counts and forecast losses.
+This checks computation on the same two overnight records.
+
