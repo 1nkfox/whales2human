@@ -25141,6 +25141,31 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Missing cue bounds
+
+[T-992](../theories/current/cue-envelope.md) uses Python 3.11+,
+NumPy, xlrd and SciPy. Obtain under the original terms
+
+- [S19A](../SOURCES.md#s19a-retagged-deployment) as D/S19A/retag.csv
+- [S58B](../SOURCES.md#s58b-spectral-labels) codasp.csv and codamd.csv in D/S58B
+- 27 [S04](../SOURCES.md#s04-may-recordings) .xls files listed in [inputs.sha256](inputs.sha256) in D/S04
+- [S03](../SOURCES.md#s03-galapagos-codas) codasp.galapagos.20260423.csv in D/S03
+- [S120](../SOURCES.md#s120-dominica-pulse-intervals) IPI_dataset.xlsx in D/S120
+
+```sh
+python3 -IB experiments/cue_envelope.py "$D"
+python3 -IB experiments/cue_sources.py "$D"
+```
+
+Both runs check hashes and require assertions. The first needs
+only S19A, S58B and S04. Expect 181 training examples for delay
+and 17+19 potential May turns. Read the two history limits in
+each bound line at half and full coverage. For fourth-cross on
+May 23 the best full-pool gain is −.001289. The second script
+uses frequencies from 178 five-click S03 sequences in a hypothetical
+stress test of three cues.
+Its stress lines give the minimum then maximum gain over history.
+
 ## Predicting delayed sound
 
 [T-991 plan](echo-shape-plan.md) · [Report](../theories/failed/echo-shape.md)

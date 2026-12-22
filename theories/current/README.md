@@ -261,5 +261,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-981 · Fourth click on May peaks](peak-returns.md) | All 16 end-gate returns on 23 May agree under two peak methods. Adding the median flag still loses. Check fresh dates with per-click pulses and spectral labels. |
 | [T-983 · Remote endings](remote-endings.md) | The longest-gap sensitivity threshold fails in the Mediterranean. Remote annotations have four rare outcomes on two dates. Check short gaps against waveforms. |
 | [T02 · May arrival order](may-arrival-order.md) | Check the 20.575 ms gap in sw143a clip 8 with independent direct-path times and caller assignments. |
+| [T-992 · Missing cue bounds](cue-envelope.md) | Even the best flag assignment on all 16 May 23 returns scores .016176 vs .014887 for timing. Five unmeasured cues remain unresolved. Seek role-linked per-click labels and pulses on fresh dates. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
