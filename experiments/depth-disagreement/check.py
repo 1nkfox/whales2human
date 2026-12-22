@@ -14,6 +14,7 @@ def check(path, digest, columns):
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Wrong version of {path.name}")
     days, full = defaultdict(list), defaultdict(list)
+    opposite = []
     with path.open(newline="") as stream:
         table = csv.reader(stream)
         next(table)
@@ -33,6 +34,8 @@ def check(path, digest, columns):
             if not disagree:
                 continue
             inc = min(abs(group-b), abs(earlier-b))*D("0.000256")
+            if abs(base) < inc:
+                opposite.append((line, future*(group-b) > 0))
             residual = future - base if group > b else base - future
             days[row[1][3:]].append((inc*residual, inc**2, residual**2, line, int(future != 0 and
                                       (future > 0) == (group > b))))
@@ -45,6 +48,7 @@ def check(path, digest, columns):
     print("own, current, older", *(round(z, 9) for z in (own, own+q-2*a, own+q+2*a)))
     print("gains, ceiling", *(round(z, 12) for z in (4*a, 2*a-q, max(D(0), a)**2/q)))
     print("largest miss and win lines", min(rows)[3], max(rows)[3])
+    print("opposite movement lines, current correct", opposite)
     print("all rows, away minus current", round(mean(mean(d) for d in full.values()), 12))
 
 

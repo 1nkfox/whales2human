@@ -108,6 +108,25 @@ def all_rows(table, field):
               "negative", sum(v < -1e-12 for v in diff), "CI", draws[499], draws[19499])
 
 
+def movement_signs(table, field, original):
+    """Where do the two corrections also predict opposite movement signs?"""
+    print("miss lines", *(i for i, r in original.items() if r["current"] > r["older"]))
+    opposite, correct, zero_prediction, zero_outcome = 0, 0, 0, 0
+    for i in original:
+        row = table[i-2]
+        p, _, _, side, step, _ = score["forecasts"](row, field)
+        current, older = p + side*step, p - side*step
+        y = float(row["next_rate"])
+        zero_prediction += current * older == 0
+        if current * older < 0:
+            print("opposite movements", i, row["recording"], current, older, y)
+            opposite += 1
+            correct += current * y > 0
+            zero_outcome += y == 0
+    print("zero forecasts", zero_prediction, "opposite movements, current correct, observed zero",
+          opposite, correct, zero_outcome)
+
+
 def replay(folder, series, minutes, column, validate):
     print(series)
     table = score["read"](folder / series)
@@ -138,6 +157,7 @@ def replay(folder, series, minutes, column, validate):
             r["rec_day"] = r["day"]
         groups.append({r["line"]: r for r in rows})
     before, after = groups
+    movement_signs(table, column, before)
     for side in (-1, 1):
         chosen = [r for r in before.values() if r["side"] == side]
         print("original side", side, "wins/n", score["wins"](chosen), len(chosen))

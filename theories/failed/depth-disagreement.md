@@ -51,6 +51,12 @@ losses. A win means the observed speed fell on A's side **of the history
 forecast**. Actual movement pointed toward A's depth in 100/155 and
 66/150 cases. The current update beat history itself in 93 and 68 cases.
 
+**How often did the forecasts actually say up versus down?** Only
+[6/155 and 2/150 times](../../experiments/depth-disagreement/dates.md#when-one-forecast-says-up-and-the-other-says-down).
+In this post hoc audit the current side got 3/6 and 1/2 directions
+right. In the other 297 rows the two forecasts predicted the same
+direction at different speeds. All 305 count in the planned score.
+
 ## The planned comparison
 
 Mean squared error in (m/s)², weighting UTC dates equally. Smaller is

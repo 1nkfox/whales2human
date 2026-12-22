@@ -64,3 +64,34 @@ supply both sides. A single disagreement at SAV on 17 August 2020
 contributes a date's full weight. Dropping that site leaves +.008126
 against the older layer. On 6 October 2018 the neighbours were deeper
 on all 24 disagreements, yet B's next movement pointed down only four times.
+
+## When one forecast says up and the other says down
+
+[Post hoc audit](https://github.com/Dmitlaw/whales2human/blob/8dcb03d977f9801fbf352a2c715ebc77d2e52ea3/experiments/depth-disagreement/challenge.md#which-cases-really-predict-opposite-movements)
+of all 305 original disagreements. Compare the **signs of the two
+predicted rates** after adding the corrections. There were no zero
+predictions. Here are all eight with opposite signs, in file order.
+Positive means descent, in m/s. Five decimal places are for checking
+the calculation. The forecasts can sit very close to zero.
+
+| UTC file date | CSV line | Current | Older | Observed | Correct sign |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2020-06-15 | [194](../adeon/vertical-forecasts.csv#L194) | +0.03798 | −0.02192 | +0.47390 | Current |
+| 2020-06-15 | [197](../adeon/vertical-forecasts.csv#L197) | +0.02409 | −0.00996 | −0.64400 | Older |
+| 2020-07-03 | [433](../adeon/vertical-forecasts.csv#L433) | +0.00143 | −0.06544 | −0.32560 | Older |
+| 2020-07-06 | [552](../adeon/vertical-forecasts.csv#L552) | −0.00459 | +0.00837 | +0.30580 | Older |
+| 2020-07-06 | [558](../adeon/vertical-forecasts.csv#L558) | −0.03598 | +0.00477 | −0.11210 | Current |
+| 2020-07-06 | [574](../adeon/vertical-forecasts.csv#L574) | −0.01771 | +0.00861 | −0.17900 | Current |
+| 2018-09-11 | [500](https://github.com/abarsegov/whales2human/blob/56e231918903c93610a7bf8ee9c3705003bcce44/experiments/adeon/season-dives.csv#L500) | +0.00088 | −0.02981 | +0.84578 | Current |
+| 2018-10-06 | [640](https://github.com/abarsegov/whales2human/blob/56e231918903c93610a7bf8ee9c3705003bcce44/experiments/adeon/season-dives.csv#L640) | +0.01665 | −0.01637 | −0.77243 | Older |
+
+For line 194, B was at 669.3 m. The current neighbours were deeper
+(786.3 m), the older layer shallower (515.2 m). B was already going
+down and continued. On line 197 of the same table, the geometry and
+previous direction were similar, but B turned up. The recording starts
+are 20 minutes apart. On line 500 of the earlier table, the current
+forecast got the direction right by just 0.00088 m/s above zero.
+Lines 552 and 558 share one file. Line 433 is grouped by the recording
+start just before midnight. The forecast itself fell on 4 July.
+There are only five recording dates here. Neither the 3/6 nor the 1/2
+split estimates the accuracy of a general turn detector.

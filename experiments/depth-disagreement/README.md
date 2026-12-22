@@ -31,8 +31,13 @@ python3 -I experiments/depth-disagreement/earlier.py "$D"
   identity older loss minus current loss = 4sa(y−p). Expect +.012548989
   and −.018509045. Its all-row check compares the current side to always
   shifting away from the earlier depth (−.001499044 and −.006750112).
+  It checks for opposite predicted movements by testing whether the
+  absolute history forecast is smaller than the step.
 - The [post hoc checks](earlier.py) recover 617 earlier depths within
   0.055 m. With one reference rule expect 155 and 141 disagreements.
+  The script also lists every original miss by CSV line (60 and 81)
+  and all eight cases with opposite predicted movement signs (3/6
+  and 1/2 correct for the current correction).
   The last two comparisons for each season show results on all available
   rows with the original reference and with completed earlier files.
   No manual choices. These checks reproduce results **from the tables**.
