@@ -33170,7 +33170,7 @@ No manual labels or source redistribution.
 
 ## Before the final click
 
-[T02 report](../theories/current/before-final.md) · [Plan](before-final-plan.md)
+[T02 report](../theories/failed/before-final.md) · [Plan](before-final-plan.md)
 · [Scorer](before_final.py) · [Second calculation](before_final_check.py)
 · [Additional checks](before-final-audit.md) · [Audio](before_final_audio.py)
 
@@ -33209,7 +33209,11 @@ The audit has one-based input ordinals within each REC, relative times
 in 100 ns units (arithmetic only), gates, flags and probabilities. For
 the main scores expect 927 development and 122 later windows, 34 and 1
 post-end starts, 6 later early entries and 657/999 matching rotations.
-Later error goes from 0.03230793 to 0.03443310. The checker rebuilds
+Later error goes from 0.03230793 to 0.03443310. The checker's support
+lines first count timing opportunities using the recorded Duration
+and Focal columns, then after interval checks and finally after all
+gates. The later panel has 150, 150 and 122 windows. Requiring any
+B mark in the same REC gives 69, 69 and 51. The checker rebuilds
 the S19A sample from the CSVs, masks future clicks for features with
 fixed role assignments, indexes the MAT time vectors and uses BFGS.
 It checks all 1,049 histories, outcomes and flags and the four later

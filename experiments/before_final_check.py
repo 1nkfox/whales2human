@@ -37,6 +37,7 @@ def read(root):
         if v["REC"][:6] == "sw061b"
     ]
     byrec = defaultdict(list)
+    raw = defaultdict(list)
     bysize = defaultdict(list)
     for line, r in enumerate(csv.DictReader(paths["S19A"].open(encoding="utf-8-sig")), 2):
         rec = r["REC"]
@@ -48,6 +49,7 @@ def read(root):
         for k in range(1, int(r["nClicks"])):
             seq.append(seq[-1] + round(Decimal(r.get("ICI" + str(k)) or "0") * D))
         who = int(float(r["Focal"])) if r["Focal"] else -1
+        raw[rec].append((seq, who, seq[0] + round(D * Decimal(r["Duration"]))))
         gaps = np.diff(seq)
         if not len(gaps) or min(gaps) <= 0 or abs(sum(gaps) / D - float(r["Duration"])) > 0.0005:
             who = -1
@@ -60,11 +62,46 @@ def read(root):
             if any(u != tag and max(abs(g - h)) <= 20000 for u, _, h in group):
                 conflict.add(i)
     print("S19A records, disputed", len(byrec), len(conflict))
-    return paths, byrec, conflict
+    return paths, byrec, conflict, raw
 
 
-def reconstruct(root):
-    paths, recs, bad = read(root)
+def support(recs, scored, use_column=False):
+    """Review recount. Count windows without looking at movement or fitting any model."""
+    totals = defaultdict(Counter)
+    for name, rows in recs.items():
+        tag = name[2:6]
+        era = "early" if tag[:3] in {"106", "114", "119", "061", "078", "085", "090"} else "later"
+        focal = [q for q, w, _ in rows if w == 1]
+        for n, (q, w, field) in enumerate(rows, 1):
+            t = q[0]
+            end = field if use_column else q[-1]
+            if w != 0 or len(q) < 2 or not 0.65 * D <= end - t <= 1.5 * D or q[1] - t > D // 2:
+                continue
+            if any(abs(u - t) <= D // 2 for b in focal for u in b):
+                continue
+            b0 = min((b[0] for b in focal if b[0] > t + D // 2), default=t + 3 * D)
+            hit = int(end <= b0 < end + D // 2)
+            for panel in ("as marked",) if use_column else ("valid", "kept"):
+                if panel == "kept" and (name, n) not in scored:
+                    continue
+                totals[era, panel].update(
+                    dict(
+                        windows=1,
+                        with_B=int(bool(focal)),
+                        no_B=int(not focal),
+                        before=int(b0 < end),
+                        after=hit,
+                        on_061=hit * int(tag == "061b"),
+                    )
+                )
+    for k, c in sorted(totals.items()):
+        print("support", *k, dict(c))
+
+
+def reconstruct(root, scored):
+    paths, recs, bad, raw = read(root)
+    support(raw, scored, use_column=True)
+    support(recs, scored)
     flags = dict(
         zip(
             ("061b", "078a", "085a", "090b", "106a", "106b", "114b", "119a", "119b"),
@@ -183,7 +220,7 @@ def main(root, file):
         (r["rec"], r["i"]): r for r in map(json.loads, file) if r["run"] in ("development", "test")
     }
     train, test = [], []
-    for key, t, kind, delta, x, rise, old in reconstruct(root):
+    for key, t, kind, delta, x, rise, old in reconstruct(root, audited):
         r = audited.pop(key)
         assert [r[k] for k in ("t", "kind", "margin", "rise", "old")] == [t, kind, delta, rise, old]
         np.testing.assert_allclose(x, r["both"], rtol=0, atol=1e-9)

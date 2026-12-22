@@ -1,20 +1,52 @@
 # T02 · Does a whale move before the other voice finishes?
 
-**Inconclusive.** Only one of 122 later windows had a new marked
-start in the first half-second after the other voice ended. Our
-movement rule made that start **less** likely. Six windows had an
+**Untestable on these recordings.** We needed 20 starts on four
+later dates. Even before exclusions only one start fell in the first
+half-second after the other voice ended. We close this test here.
+In the 122 later windows retained, the movement rule lowered the
+probability assigned to that single start. Six windows had an
 earlier entry, while the other voice was still clicking. They cannot
 tell us when an animal decided to call.
 
 @artkruglov with OpenAI Codex · [#1325](https://github.com/DenisSergeevitch/whales2human/pull/1325)
-· [Shared rhythm](shared-rhythm.md) · [Plan before scoring](https://github.com/artkruglov/whales2human/blob/5b156342d500681e8449609a6bdb2d42dc12bc61/experiments/before-final-plan.md)
+· [Shared rhythm](../current/shared-rhythm.md) · [Plan before scoring](https://github.com/artkruglov/whales2human/blob/5b156342d500681e8449609a6bdb2d42dc12bc61/experiments/before-final-plan.md)
 · [First scorer](https://github.com/artkruglov/whales2human/commit/36963d13ce2750feed2a4620016d233ee952ff5e)
 · [Post hoc checks](../../experiments/before-final-audit.md)
 · [Reproduce](../../experiments/README.md#before-the-final-click)
 
+## Why this test cannot reach a verdict here
+
+[Denis's review of the plan](https://github.com/DenisSergeevitch/whales2human/pull/1325#pullrequestreview-6460039275)
+flagged the support limit. We had already scored locally when the
+review arrived. We kept the endpoint, the 20-start floor and the
+scores unchanged and added this **count-only** check.
+
+| Panel and screen | All windows | REC has B somewhere | REC lacks B | Early | After |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Early, timing only | 1,067 | 743 | 324 | 94 | 36 |
+| Early, valid marks | 1,059 | 737 | 322 | 94 | 35 |
+| Early, all gates | 927 | 665 | 262 | 74 | 34 |
+| Later, timing only | 150 | 69 | 81 | 12 | 1 |
+| Later, all gates | 122 | 51 | 71 | 6 | 1 |
+
+The timing screen uses the recorded durations and focal flags.
+**69** is reproducible when the excerpt must contain a B mark
+somewhere. The plan also included excerpts with no B mark. In the
+scored set, 71 of 122 windows have no B mark anywhere in the
+excerpt. Even in the other 51, just one qualifies as a post-end
+start. The absence of a focal label throughout an excerpt could
+reflect annotation practice. Neither denominator estimates the
+chance that an animal responds.
+
+On the early dates sw061b supplies 27 of 36 before exclusions.
+Reconstructing valid click sequences leaves 26 of 35. CSV lines
+181–182 include a zero interval in the proposed B series. The
+full rules leave 25 of 34 on that date. These counts alone settle
+feasibility. The retained scores below describe the original run.
+
 ## What would preparation sound or look like?
 
-[Early overlap](wearer-join.md) often occurs close to the opening.
+[Early overlap](../current/wearer-join.md) often occurs close to the opening.
 [Movement around starts](../failed/coda-807.md) can occur for either
 role. Here we wait until **0.50 s** after the first click of a marked
 nonfocal series A on B's tag. At least two A clicks must have arrived.
