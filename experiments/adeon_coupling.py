@@ -209,7 +209,7 @@ def turned(A, by, bins):
     new = bp.Train(A.name, t, np.zeros(len(t)))
     new.loud = A.loud[inside][order][np.append(True, np.diff(t) > bp.REPEAT)]
     new.seam = by * bp.BIN
-    seam = np.searchsorted(t, by * bp.BIN) - 1  # the interval across the seam never happened
+    seam = np.searchsorted(new.t, new.seam) - 1  # the interval across the seam never happened
     if 0 <= seam < len(new.ok):
         new.ok[seam] = False
     new.way = {(b + by) % bins: v for b, v in A.way.items() if b < bins}
