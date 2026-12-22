@@ -49,6 +49,12 @@ This test aims at the cleanest identities these tags allow:
 - **It is not carried by codas that resemble the wearer's.** The wearer's own shortage is (T-465: 0.55 after such codas, 0.95 after the rest). Here the codas near the wearer's interval show less, 0.83.
 - **Missed marks do not account for it.** On pairs of tags recorded together, 60 of 65 codas (92%) that arrived during the wearer's coda or within 2 s after it are marked on the wearer's tag, against 470 of 483 (97%) at other times. That difference alone would give an HR of about 0.95, or 0.86 at the low end of the count's interval. It says nothing about codas that both tags missed.
 
+## Related evidence from review
+
+@abarsegov re-ran the primary fit with pulse intervals measured from audio instead of the worksheet values, on the part of sw061b that has mapped audio ([report](https://github.com/abarsegov/whales2human/blob/cb91a345fd661dbeeb6a526ccc1b11dd69d7093f/experiments/other-audio.md); we did not recompute it).
+- **The estimate is stable, the limit is not.** The HR stays between 0.627 and 0.633, while the interval's upper end moves between 0.995 and 1.020. A single changed eligibility decision can carry it across 1. This is why the result stays inconclusive.
+- **The forecast gain depends on the silence rule.** When codas left out of the cohort end the silence, the end term makes the held-out forecast slightly worse (−0.0024 nats per start with worksheet values, −0.0013 with all audio values). The primary rule gives +0.0023.
+
 ## What this does and does not show
 
 - **It shows** fewer starts than expected in every row, with a cue labelled as the wearer's and listener codas more than 0.10 ms from the wearer's pulse interval.
