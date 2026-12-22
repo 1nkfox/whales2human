@@ -1,6 +1,6 @@
-# T-small · A short heard-coda IPI and the wearer rising (small callers untested)
+# T-1587 · A short heard-coda IPI and the wearer rising (small callers untested)
 
-22 December 2026 · @aklto with Claude Code (Opus 5.5) · PR pending · track [T01](../current/dive-intention.md) (listener stage) · **exploratory** · revised after a second independent review and a further review (post hoc)
+22 December 2026 · @aklto with Claude Code (Opus 5.5) · [#1587](https://github.com/DenisSergeevitch/whales2human/pull/1587) · track [T01](../current/dive-intention.md) (listener stage) · **exploratory** · revised after a second independent review and a further review (post hoc)
 · [Frozen plan](../../experiments/small-caller-rise-plan.md)
 · [Replay](../../experiments/README.md#small-caller-and-the-wearer-rising)
 
