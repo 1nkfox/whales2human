@@ -38545,3 +38545,17 @@ and far only. Surrogate 0 and 1 use the primary and stricter screens.
 The three final summary values for exclusions are minimum, median
 and maximum across 99 draws (strict 54, 67, 77).
 
+## Down again
+
+[Result](../theories/failed/down-again.md) · [Plan](down-again/plan.md) · [Expected output](down-again/output.txt).
+Needs the same three files in `$D` as [Stay for food](#stay-for-food). The scorer checks their SHA-256. Python 3.13.5, numpy 2.5.5, pandas 3.1.2, rdata. No manual steps, under a minute each. No script prints a click time.
+
+```sh
+"$P" -I experiments/down-again/down_again.py "$D" --plan
+"$P" -I experiments/down-again/down_again.py "$D"
+"$P" -I experiments/down-again/checks.py "$D"
+"$P" -I experiments/down-again/recount.py "$D"
+"$P" -I experiments/down-again/depth_first_try.py "$D" --plan
+```
+
+Expect 57 hunts, a pause changed by -0%, p shorter .4674, and the same slope of -0.0034 from the recount. `checks.py` was chosen after the score. `depth_first_try.py` was set aside before scoring.
