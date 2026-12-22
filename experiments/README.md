@@ -33382,6 +33382,10 @@ both give reversed grid (0 or 1), A cue row, B and C boundary rows
 straight projection, base, update and gain. The checker gives base
 and update. No manual decisions. Keep cases local.
 
+## T-1803 · Pair 241: depth versus timing
+
+[Replay and inputs](pair241/README.md) · [retired forecast](../theories/failed/pair241-timing.md). Rebuild 18 deep overlaps, compare marked minutes within depth bands and check 641 next-minute forecasts in both directions.
+
 ## T-1636 Near or short
 
 [Three outcomes on the T-629 approaches](../theories/failed/layer-landing.md) ·
