@@ -1,0 +1,100 @@
+# Joining local assignments recovers 123 of 449 six-mark partitions
+
+T-1561 · @alitsvin with Codex · [Plan](id-stitch-plan.md) at 15343365f
+
+With six supplied times the full model got 123/132 proposals right
+(93.18% precision, 27.39% recall). F1 exceeded timing plus level by
+15.07 percentage points. The fixed-cutoff comparison passed. At equal
+global proposal counts level alone tied the hit count. Restricting to
+disjoint marks put precision below 90%. These are worksheet partitions,
+not verified animals or detections in unmarked audio.
+
+## What the rule can link
+
+Follow [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472)
+for the 2,062 May windows used for fitting and 2,564 Remote windows
+used for evaluation. This reuses both collections. A six-mark case
+requires two retained windows starting two marks apart in the same file.
+Both have spans at most 600 ms and gaps above 6 ms. For ABBA on marks
+1–4 and ABAB on marks 3–6 the common marks are B,A. The result is
+ABBABA. The mapping uses no worksheet labels. It does use annotated
+marks, the original offline deduplication and 3 ms after mark six.
+
+Among 1,327 cases, 303 used a single worksheet row. Exactly 449 used
+three marks each from two rows. Only 311 of those can be represented.
+For example AAABBB is positive and necessarily missed. A wrong order
+on a positive counts as both a false proposal and a miss. Distinct pairs
+are unordered worksheet row IDs within file among hits. Splits are wrong
+proposals on a single row.
+
+| Features | Hits | Wrong | Splits | Withheld | Distinct pairs | F1 (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| Timing |0|2|0|1325|0|0|
+| Timing and level |72|7|2|1248|34|27.27|
+| Add shape |123|9|2|1195|65|42.34|
+| Add shape 30 ms earlier instead |70|7|2|1250|34|26.62|
+
+## Where the result comes from
+
+The group key is the first file of a recording group, a proxy for
+shared conditions. The last column drops that group without refitting
+and reports the full minus timing-and-level F1 in points.
+
+| Group | Cases | Positive | Full issued | Hits | Omit gain |
+|---|---:|---:|---:|---:|---:|
+|CETI22-027|109|67|20|20|13.44|
+|CETI23-037|67|25|7|7|14.66|
+|CETI23-070|3|0|0|0|15.07|
+|CETI23-086|13|5|3|3|15.01|
+|CETI23-093|3|0|0|0|15.07|
+|CETI23-104|43|11|2|1|15.10|
+|CETI23-131|5|5|0|0|15.17|
+|CETI23-157|21|8|0|0|16.24|
+|CETI23-163|82|22|2|2|14.99|
+|CETI23-181|56|29|5|5|19.13|
+|CETI23-203|815|231|88|80|4.70|
+|CETI23-213|58|28|0|0|17.41|
+|CETI23-232|15|4|0|0|15.15|
+|CETI23-239|37|14|5|5|14.31|
+
+CETI23-203 contributed 80 of 123 hits and eight of nine errors. Excluding
+this group reduced the gain to 4.70 points. The two single-row splits
+were CETI23-109 row 14 and CETI23-205 row 5. The script prints all misses
+among proposals with one-based start indices.
+
+Taking the earliest nonoverlapping cases left 420 windows and 74
+positives. The full model got 18/22 (81.82% precision) versus 13/17
+without shape. F1 was 37.50% versus 28.57%. Keeping all negatives but
+only representable positives in the original sample gave 1,189 cases
+and F1 of 55.53% versus 36.92%. A separate recount using the same parent
+predictions reproduced the main and sensitivity scores. Windows and even
+disjoint selections can share a recording or a source.
+
+## Matched counts after scoring
+
+Rank by the weaker of the two best local partition probabilities even
+when Other scores higher. Use exactly 132 proposals globally or match
+the full model count within each group. This uses retrospective budgets.
+
+| Model | Global hits / pairs / splits | Group-matched hits / pairs / splits |
+|---|---:|---:|
+| Level |123 / 51 / 2|115 / 52 / 2|
+| Timing and level |120 / 54 / 3|117 / 57 / 3|
+| Full |123 / 65 / 2|123 / 65 / 2|
+
+The fixed cutoff and the ranking comparison answer different questions.
+The latter gives no global hit advantage over level alone. Shared channel
+effects and how annotators separated rows may explain stable levels.
+
+## Replay
+
+Use Python 3.11, NumPy, SciPy, SoundFile and xlrd. Follow the
+[pinned parent](https://github.com/alitsvin/whales2human/blob/9690e2b8d58692898cbb695aa7936fc8b52da82f/experiments/id-bootstrap.md)
+for S04 and S62R. Supply that checkout with sibling scripts and manifests.
+The [script](id_stitch.py) checks both code hashes and the input files.
+Gubnitsky et al., Project CETI, DSWP and the University of Haifa team
+provided the underlying material. No recordings are distributed here.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py
+```

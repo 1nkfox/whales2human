@@ -80,3 +80,32 @@ if __name__ == "__main__":
     for t in trials:
         if t["emit"][2] and not t["hit"][2]:
             print("error", t["pair"], "one-based start", t["k"]+1)
+
+    # Post-score check at the full model's number of proposals.
+    sibling = script.with_name("id_bootstrap_levels.py")
+    assert sha256(sibling.read_bytes()).hexdigest() == (
+        "fd1b56ffcf8e39877afbacce29acaadda04efcd407fd90617282078334411983")
+    levels = runpy.run_path(str(sibling))
+    x, z = [np.array([r["x"] for r in data]) for data in (train, test)]
+    y = np.array([r["y"] for r in train])
+    loc = {(r["name"], r["k"]): i for i, r in enumerate(test)}
+    for model, cols in levels["MODELS"].items():
+        prob = levels["fit"](x[:, cols], y, z[:, cols])[:, 1:]
+        chosen = 1 + prob.argmax(axis=1)
+        scores = prob.max(axis=1)
+        options = list(windows(test, chosen[:, None], blocks))
+        for t in options:
+            t["score"] = min(scores[loc[t["pair"][0], t["k"]+a]] for a in (0, 2))
+        options.sort(key=lambda t: (-t["score"], t["pair"][0], t["k"]))
+        for grouped in (False, True):
+            key = lambda t: t["group"] if grouped else "pooled"
+            budget = Counter(key(t) for t in trials if t["emit"][2])
+            selected = []
+            for t in options:
+                if budget[key(t)] > 0:
+                    selected.append(t)
+                    budget[key(t)] -= 1
+            hits = [t for t in selected if t["hit"][0]]
+            print(model, "grouped", grouped, "issued hits distinct single", len(selected),
+                  len(hits), len({t["pair"] for t in hits}),
+                  sum(len(t["pair"]) == 2 for t in selected))
