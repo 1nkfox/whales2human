@@ -103,3 +103,18 @@ The [first version](https://github.com/lemonleks/whales2human/blob/22f196905/exp
 ## Checks
 
 `--gate` reproduces the two published hazard ratios and prints the simulated recordings. A separate agent recounts from this plan without reading the scorer. The scored run happens once, on GitHub's machine, from the pushed commit.
+
+## Later addition: direction of the near codas
+
+*Written on 22 December 2026 after the scored run had given "only wrong labels fit" for S19A, and before the direction of any near coda was looked at. It changes no reading above.*
+
+Two explanations are left for S19A: wrong labels, or a whale that holds back only after whales of its own size. One tag can tell them apart. sw061b (2 March 2015) supplies 378 of the 959 starts and shows the same pattern alone (0.63 after near codas, 0.96 after far ones). The first 218 of its codas have public stereo audio. [T-914](../theories/current/stereo-caller-label.md) measured the direction of each from the delay between the tag's two hydrophones. [miscredit_direction.py](miscredit_direction.py) uses its code unchanged.
+
+- **Which codas.** 43 of the 218 are near codas. 28 of them overlap a coda of the wearer, so they cannot be its own. Only those at least 1 s away from any wearer coda can be. The wearer's own codas are closer than that in 0.5% of cases.
+- **Same direction:** the delay differs by at most 4 µs (T-914's cut) from the closest wearer coda in time.
+- **How sharp is it?** Looked at beforehand: consecutive codas of the wearer agree this well in 96% of cases up to 5 s apart and in 92% from 5 to 10 s. Far codas 2 s or more from the wearer do in 2 of 27.
+- **Estimate.** From the matches among the near codas, and the rates of the wearer's codas and of far codas at least 1 s away, with 95% limits for the number of wrong labels among the 43.
+- **Needed.** 11% wrong labels among all codas (half of the simulated recordings reach the published silence) are 28% of the near ones, here 11.9 of 43. 5% (one in twenty) are 12.6%, here 5.4.
+- **Reading.** Upper limit below 5.4: **too few wrong labels here**. Lower limit at least 5.4: **enough wrong labels here**. Otherwise **undecided**.
+
+It is one whale in two hours, with more overlapping codas than usual. So it can tell what the near codas are there, not on the other tags.
