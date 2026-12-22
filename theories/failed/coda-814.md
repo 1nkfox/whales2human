@@ -27,7 +27,7 @@ Measure the natural log of RMS acceleration step length plus 1e−10. Both sampl
 1. H1 chooses the larger preparation rise over baseline. Compare with higher preparation alone.
 2. H2 chooses the larger fall from preparation to production. Compare with lower production alone.
 3. H3 chooses the larger rise from production to recovery. Compare with higher recovery alone.
-4. H4 chooses the mark with median positive finite within-count IPI nearer the historical reference, unless the H1 contrast exceeds log(2) in absolute value. In that case choose H1. Use the median of the latest three eligible wearer call medians by onset on this tag, with each call ending strictly before the pair begins. Require both target medians. The REC-only history variant is a sensitivity analysis decided before scoring.
+4. H4 chooses the mark with median positive finite within-count IPI nearer the historical reference, unless the H1 contrast exceeds log(2) in absolute value. In that case choose H1. Use the median of the latest three eligible wearer call medians by onset on this tag, with each call ending strictly before the pair begins. Require both target medians. Restricting that history to the same REC (H4rec) was an unplanned sensitivity analysis. Its first record is the [scoring commit](https://github.com/weals-theater/whales2human/commit/07ed29b3e8bc688a064c793879b9f64e5aec09a3).
 
 H1–H3 require ≥60% accuracy and a five percentage point gain over the corresponding level rule. H4 requires five points over each standalone rule on the same cases. All must also beat chance and the earlier version. Use the date rules above against every comparator.
 
@@ -42,7 +42,7 @@ H1–H3 require ≥60% accuracy and a five percentage point gain over the corres
 |later|H2|105|5|0.4888|0.4263|0.4042|0.5000|3 / 4 / 2|+0.0281 / +0.0307 / -0.0390|
 |later|H3|105|5|0.5604|0.5212|0.3996|0.5000|3 / 5 / 3|+0.0240 / +0.1260 / -0.0161|
 
-H1 recovered fewer than half the assignments in development. H2 did worse than production alone there and fell below chance later. H3 missed 60% in both sets and lost to its own earlier version in development.
+H1 recovered 41.0% of the development assignments. In the 37 pairs where the earlier call reached into the later preparation window it recovered only 16.0% across four dates (post hoc, below). H2 did worse than production alone there and fell below chance later. H3 missed 60% in both sets and lost to its own earlier version in development.
 
 |Panel|Test|n|Dates|Combined|H1|Pulse|Earlier|Chance|Wins|Minimum gain after dropping a date|
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -112,7 +112,18 @@ The later call’s preparation intersects the earlier call in 37 of 196 developm
 |H3|6 / 3|0.5000 vs 0.5000|8 / 4|0.4167 vs 0.8333|
 |H4|6 / 3|1.0000 vs 0.5000|7 / 4|0.8958 vs 0.5833|
 
-No clean subset reaches the original twenty-pair minimum. These numbers cannot distinguish movement preparation from another call shaking the tag.
+The two-clock screen leaves fewer than twenty pairs per test and panel. These numbers cannot distinguish movement preparation from another call shaking the tag.
+
+### What if we check only H1's actual windows?
+
+This post hoc check suggested by the maintainer keeps the original pairs. For both candidates screen only the baseline and preparation windows at their recorded times, using the same overlap rule. The eight-second shift belongs to the earlier-motion control. Leaving those shifted windows unscreened means we can compare H1 with the level rule here but cannot claim a clean earlier-motion comparison.
+
+| H1 subset | Development pairs / dates | Rise vs level | Later pairs / dates | Rise vs level |
+|---|---:|---:|---:|---:|
+| Neither candidate has another mark in the two actual windows | 34 / 4 | .7080 vs .6239 | 24 / 5 | .7086 vs .8629 |
+| Earlier call reaches the later preparation window | 37 / 4 | .1595 vs .1929 | 6 / 4 | .7500 vs .2500 |
+
+The second row isolates one specific overlap. The two rows do not exhaust the pairs. As before, dates have equal weight. Even with only the actual windows screened, H1 loses to the level rule later and fails. The six later overlaps fall below the twenty-pair minimum. These contrasts reuse the scored calls. Changing the mix of dates, labels or call spacings can change accuracy without any interference effect.
 
 ### Opposite sign for H2
 

@@ -64,6 +64,14 @@ def compute(tag):
             delta.append([who*(p-q) for p,q in zip(g,x)])
             level.append([who*(p-q) for p,q in zip(h,y)])
             busy = [p or q or r for p,q,r in zip(busy,j,z)]
+            if shift == 0:
+                actual_clear = not any(busy[:2])
+        # Post hoc H1 vs level, keeping all original matches. No shifted window veto.
+        h1 = [vote(delta[0][0]), vote(level[0][0]), int(f.own)]
+        if actual_clear:
+            out['actual1'].append(h1)
+        if f.end >= l.t-1:
+            out['intrusion1'].append(h1)
         def record(k,values,windows):
             out['all'+str(k)].append(values+[int(f.own)])
             if not any(busy[i] for i in windows):
