@@ -29841,3 +29841,14 @@ passes. A day with no pair prints empty date totals. `omit` gives
 pairs, surviving reversals and surviving speed exceptions after leaving
 out that date. All output, including source locators, can stay outside
 the checkout.
+
+## Surface opening and the wearer's departure
+
+[Result](../theories/current/surface-opening.md) · [Frozen plan](surface-opening-plan.md) · @aklto. Place the [S19A table](../SOURCES.md#s19a-retagged-deployment) at `$D/S01/retag.csv` (SHA-256 `17b37605…9856`, the file T-514 names `dswp-2014-2016-retagged-maor-2025.csv`) and the 14 [S06](../SOURCES.md#s06-depth-and-posture) files of `lead-runs/motion.tsv` in `$D/S06/`. Both scripts check every SHA-256 before reading. The scorer imports `surface_chorus.py` (T-514) unchanged for anchors, outcome, baseline, fit and score, and uses the standard library only. The check needs numpy, scipy and pandas. Tested with Python 3.14.
+
+```sh
+python3 -I experiments/surface_opening.py "$D"
+python3 -I experiments/surface_opening_check.py "$D"
+```
+
+Expect **191** development anchors with a five-click opening (**33** fast) in **13** surface intervals on 5 dates, and **41** later anchors (**10** fast) in **3** intervals on 2 dates. The development F coefficient is **−0.0093**. Later gains are **+0.002939** (2015-04-01) and **+0.001159** (2015-04-10), G **+0.002049**, shift 0/1000 (seed 20261222). The verdict is **INCONCLUSIVE (abstain)**: 2 < 3 later dates with both F values and 3 < 10 later intervals. Secondary: leave-one-date-out −0.059172 (1/5 dates), movement screen +0.003968, continuous cue +0.067139. The check prints the same counts, coefficient, per-date gains and abstention. It does not recompute the shift or the secondary lines.
