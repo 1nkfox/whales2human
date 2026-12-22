@@ -92,7 +92,8 @@ def winners(options, width=len(METHODS)):
     out = []
     for col in np.array(list(options.values())).T:
         top = col.max()
-        ok = np.isfinite(top) and (col >= top - TOL).sum() == 1
+        # The absolute tolerance alone can reward an exact distance tie at high RMS.
+        ok = np.isfinite(top) and np.isclose(col, top, rtol=TOL, atol=TOL).sum() == 1
         out.append(names[col.argmax()] if ok else None)
     return out
 

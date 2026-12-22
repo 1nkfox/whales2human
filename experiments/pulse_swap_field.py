@@ -11,7 +11,7 @@ import numpy as np
 
 def library():
     file = Path(__file__).with_name("pulse_swap.py")
-    digest = "aa021b2f132db03f424ab92b47d395d17bd8a440a50d58e2e629a61210a321f4"
+    digest = "a338c9156699809abfe1e0683210de8e5d31b1da1fc37b623bc21ba6c845657f"
     if not __debug__ or file.is_symlink() or not file.is_file() or file.stat().st_size > 100_000:
         raise ValueError("Check interpreter flags and module path")
     if sha256(file.read_bytes()).hexdigest() != digest:
@@ -19,7 +19,7 @@ def library():
     return SimpleNamespace(**runpy.run_path(str(file)))
 
 
-def visible(reader, release, file, x, role):
+def visible(release, file, x, role):
     for i, (credit, t) in release.sheets[file].items():
         if (role == credit and len(t) >= 3 and (file, i) not in release.dupes
                 and t[0] >= 180 and t[2]+180 <= len(x) and t[2]-t[0] > 4800):
@@ -57,7 +57,7 @@ def freeze(lib, reader, release):
     for file in reader.allfiles:
         x = release.decode(file)
         results[file], primary[file] = {}, {}
-        for i, a, c in visible(reader, release, file, x, 0):
+        for i, a, c in visible(release, file, x, 0):
             record = locate(lib, reader, x[:c+180], a, c)
             results[file][i] = record
             pos, choices, controls, shifted = record
@@ -92,7 +92,7 @@ def rival_check(lib, reader, release, file, predicted):
     """After locking predictions, ask how many targets had an opposing candidate."""
     ann = release.sheets[file]
     x = release.decode(file)
-    refs = list(visible(reader, release, file, x, 0))
+    refs = list(visible(release, file, x, 0))
     stats, ratios = Counter(), []
     for i, (pos, choices, controls, _) in predicted.items():
         a, b, c = ann[i][1][:3]
@@ -128,7 +128,7 @@ def rival_check(lib, reader, release, file, predicted):
                 mean = x[a+2400:c-2400].mean()
                 ratios.append(abs(float(x[j])-mean) / abs(float(x[k])-mean))
                 stats["forced"] += 1
-                stats["quieter"] += ratios[-1] < 1
+                stats["quieter"] += int(ratios[-1] < 1)
 
         # A reference in the same file with its last anchor fully in the past.
         prior = [(v, -j, u) for j, u, v in refs if v+180 < a-180]
