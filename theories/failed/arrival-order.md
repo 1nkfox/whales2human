@@ -2,11 +2,11 @@
 
 [PR #902](https://github.com/DenisSergeevitch/whales2human/pull/902) · @maxoon-netizen · 2026-12-21 · exploratory reanalysis · [frozen plan](../../experiments/arrival-order-plan.md) · [reproduce](../../experiments/README.md#arrival-order-on-the-wearers-tag)
 
-**The whales' calls start together far more often than their rhythms explain. On the wearer's own tag, though, the other voice does not usually arrive first. The prediction that the wearer reacts to a heard onset failed.**
+**The whales' calls start together far more often than their rhythms explain. Other-voice onsets arriving just *before* the wearer's start are themselves well above chance, but the excess just *after* it is larger. The frozen prediction that the wearer reacts to a heard onset, which required more excess before than after, failed. That does not support a wearer-specific reaction and does not exclude one: reactions in both directions would give this pattern too.**
 
 - On the 7 development dates, other-voice onsets within 50–500 ms of a wearer start were **about twice** as common as under a rhythm-preserving null: 317 against 155 expected, with none of 1,000 null replicates as high. This **co-onset** recurred on the reused later dates (99 against 41).
-- If the wearer reacted to what it heard, the excess should sit **before** its start (window H). Instead it was larger **after** it. The excess was +59.9 in H and +102.0 in M, an asymmetry of −42.1. 993 of 1,000 null replicates gave at least that much (share 0.993). The asymmetry was positive on only 3 of 7 dates and stayed negative without the largest date. The frozen verdict is **co-onset without a hearing order**.
-- On the reused dates the asymmetry was +7.9, not significant (share 0.152, 4 of 7 dates). There is no consistent hearing order there either.
+- If the wearer reacted to what it heard, the excess should sit **before** its start (window H). Instead it was larger **after** it. The excess was +59.9 in H and +102.0 in M, an asymmetry of −42.1. 993 of 1,000 null replicates gave at least that much (share 0.993). The asymmetry was positive on only 3 of 7 dates and stayed negative without the largest date. The frozen verdict is **co-onset without a hearing order**: no before-over-after advantage. The "before" window on its own was far above chance (136 against a null 97.5% of 105, share 0.000), so a wearer reaction is not excluded.
+- On the reused dates the asymmetry was +7.9, not significant (share 0.152, 4 of 7 dates). There is no consistent hearing order there either, but "before" again exceeded chance (53 against a null 97.5% of 30, share 0.000).
 
 ## Why the wearer's tag settles one direction
 
@@ -52,13 +52,14 @@ In 50 ms bins the excess runs from about −200 ms to +550 ms, with the null nea
 
 ## What this rules out, and what it does not
 
-- **Ruled out on these annotations:** a general tendency for the wearer to start *after hearing* another voice's onset. On the development dates the excess is larger the other way round.
+- **Not supported (originally written as "ruled out", corrected 2026-12-22 after review):** a wearer-specific reaction, in the sense of more excess before the wearer's start than after it. On the development dates the excess is larger after. This does **not** rule out a wearer reaction. The "before" window was itself above chance (+59.9 development, +33.1 reused), and simultaneous starts plus travel time would not fill it. If both whales sometimes react to each other, both windows rise and the asymmetry test fails.
 - **Found (exploratory):** a strong co-onset. Codas from different voices start within half a second of each other about twice as often as their rhythms predict, on both the development and reused dates. This is a timing correlation. It passes no progress-bar check at the listener stage.
-- **Still open:** whether the co-onset reflects nearly simultaneous emission (a shared trigger or beat, which would appear as "wearer first" on each whale's own tag because of travel time), or the other whale reacting to the wearer. Separating them needs the other caller's own tag or a localisation.
+- **Still open:** whether the co-onset reflects nearly simultaneous emission (a shared trigger or beat, which would appear as "wearer first" on each whale's own tag because of travel time), the other whale reacting to the wearer, the wearer reacting to the other whale, or **reactions in both directions**. The "before" excess fits the wearer reacting; the larger "after" excess fits simultaneous emission or the other whale reacting. Separating them needs the other caller's own tag or a localisation.
+- **Outside check (not ours):** [@abarsegov applied this count to the two May 2018 S04 dates](https://github.com/DenisSergeevitch/whales2human/pull/902#issuecomment-7917044577) and added a local-rotation control within two-second blocks. The S19A development and reused excesses clear that stricter control; May (47 pairs) does not.
 
 ## Limits
 
-This is a reanalysis of annotations already used many times, with no new encounter. "Other voices" pools every non-focal whale. Pairs share codas and are not independent trials, so the null shifts carry the uncertainty. The tag is a few metres from the ears and the wearer hears poorly while clicking. The plan said the double-credit rule might remove many cues. It removed one on the development dates.
+This is a reanalysis of annotations already used many times, with no new encounter. "Other voices" pools every non-focal whale. Pairs share codas and are not independent trials, so the null shifts carry the uncertainty. The tag is a few metres from the ears and the wearer hears poorly while clicking. The plan said the double-credit rule might remove many cues. It removed one on the development dates. **Disclosed after review (2026-12-22):** on 2015-03-31, two counted pairs appear on both sw090a and sw090b with the same roles, because both the wearer coda and the other-voice coda are credited the same way on both tags (recordings 001 and 004, δ = +0.348 and +0.153 s, both in M). Counting each once gives M 179 and an asymmetry of about −40. The verdict does not change.
 
 ## Next decisive test
 
