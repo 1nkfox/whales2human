@@ -63,16 +63,18 @@ def inventory(path):
             windows[rec[:6]].append(tuple(five))
     return rows,windows,cnt
 
-def pairs(left,right):
-    """First flank relative to center gives a necessary 20-ms index bound."""
-    right=sorted(right,key=lambda w:w[0].time-w[2].time)
-    keys=[w[0].time-w[2].time for w in right];out=[]
+def pairs(left,right,flanks_only=False):
+    """Use a necessary 20-ms index bound; original center constraint by default."""
+    # The post-score variant indexes by two flanks, not the tested opening.
+    anchor=1 if flanks_only else 2
+    right=sorted(right,key=lambda w:w[0].time-w[anchor].time)
+    keys=[w[0].time-w[anchor].time for w in right];out=[]
     for a in left:
-        k=a[0].time-a[2].time
+        k=a[0].time-a[anchor].time
         for b in right[bisect.bisect_left(keys,k-.020000001):bisect.bisect_right(keys,k+.020000001)]:
             offsets=[y.time-x.time for x,y in zip(a,b)]
             mid=S.median(offsets[:2]+offsets[3:])
-            if max(abs(x-mid) for x in offsets)<=.010:
+            if max(abs(x-mid) for x in (offsets[:2]+offsets[3:] if flanks_only else offsets))<=.010:
                 out.append((a[2].row,b[2].row))
     return out
 
@@ -80,13 +82,13 @@ def unique_links(raw):
     a=C.Counter(x for x,y in raw);b=C.Counter(y for x,y in raw)
     return [(x,y) for x,y in raw if a[x]==b[y]==1]
 
-def matches(windows):
+def matches(windows,flanks_only=False):
     links=[]; decoys=[]; same_n=control_n=ns=nc=0; report=[]
     for p,(day,alts) in DAYS.items():
         a=windows[p]
         b=[w for t in alts for w in windows[t]]
         other=[w for t,d in TAGS.items() if d!=day for w in windows[t]]
-        raw=pairs(a,b);ctrl=pairs(a,other)
+        raw=pairs(a,b,flanks_only);ctrl=pairs(a,other,flanks_only)
         good=unique_links(raw);cgood=unique_links(ctrl);links+=good;decoys+=cgood
         same_n+=len(a)*len(b);control_n+=len(a)*len(other);ns+=len(raw);nc+=len(ctrl)
         report.append(dict(date=day,primary=p,centers=len(a),alt_centers=len(b),same_candidates=len(raw),unique=len(good),ambiguous_centers=len({x for x,y in raw})-len(good),unmatched_centers=len(a)-len({x for x,y in raw}),control_centers=len(other),control_candidates=len(ctrl),control_unique=len(cgood)))
@@ -107,8 +109,19 @@ def load_parent(path,source):
     assert len(events)==54
     return events
 
-def analyze(path,parent,details):
-    rows,windows,counts=inventory(path); links,decoys,match_report,control=matches(windows)
+def analyze(path,parent,details,flanks_only=False):
+    rows,windows,counts=inventory(path); links,decoys,match_report,control=matches(windows,flanks_only)
+    if flanks_only:
+        print("POST-SCORE SENSITIVITY: four-flank residuals only; frozen window gates retained")
+        primary=set(matches(windows)[0])
+        alternate=set(links)
+        window_by_row={w[2].row:w for group in windows.values() for w in group}
+        for x,y in sorted(alternate-primary):
+            offsets=[b.time-a.time for a,b in zip(window_by_row[x],window_by_row[y])]
+            residual=(offsets[2]-S.median(offsets[:2]+offsets[3:]))*1000
+            print("ADDED",x,y,"opening residual ms",residual,"counts",rows[x].n,rows[y].n,
+                  "spans",rows[x].span,rows[y].span,score_pair(rows[x],rows[y]))
+        print("REMOVED",sorted(primary-alternate))
     by=C.defaultdict(C.Counter); roles=C.Counter(); issues=[]; mapping=dict(links)
     for x,y in links:
         a,b=rows[x],rows[y];d=TAGS[a.tag];s=score_pair(a,b);by[d][s]+=1
@@ -193,6 +206,6 @@ def explain_disagreements(source,links):
         print("POSTHOC one-mark deletion",short,long,"delete click",i,"of",len(b),"max residual ms",err)
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("source");p.add_argument("--parent",required=True);p.add_argument("--details");p.add_argument("--explain-disagreements",action="store_true")
-    a=p.parse_args();links,_,_=analyze(a.source,a.parent,a.details)
+    p=argparse.ArgumentParser();p.add_argument("source");p.add_argument("--parent",required=True);p.add_argument("--details");p.add_argument("--explain-disagreements",action="store_true");p.add_argument("--flanks-only",action="store_true",help="Post-score sensitivity, not the frozen analysis")
+    a=p.parse_args();links,_,_=analyze(a.source,a.parent,a.details,a.flanks_only)
     if a.explain_disagreements:explain_disagreements(a.source,links)

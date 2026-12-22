@@ -5,7 +5,7 @@ from decimal import Decimal as D, InvalidOperation
 from pathlib import Path
 import numpy as np
 
-def main(source,scorer,detail):
+def main(source,scorer,detail,flanks_only=False):
     assert hashlib.sha256(Path(source).read_bytes()).hexdigest()=="1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
     assert hashlib.sha256(Path(scorer).read_bytes()).hexdigest()=="5bc8433d073521173f62cb4d41f9a700155a0d9537ab3c3da41bb12033c7e015"
     roster=[("2014-04-16","106a","106b"),("2014-04-24","114a","114b"),
@@ -44,12 +44,13 @@ def main(source,scorer,detail):
         keep=[]
         for start in range(0,len(a),128):
             delta=bb[None,:,:]-aa[start:start+128,None,:]
-            mask=(np.ptp(delta,axis=2)<=.020000001)
+            tested=delta[:,:,[0,1,3,4]] if flanks_only else delta
+            mask=(np.ptp(tested,axis=2)<=.020000001)
             for i,j in np.argwhere(mask):
                 x=a[start+int(i)];y=b[int(j)]
                 offsets=[v-u for u,v in zip(x[1],y[1])]
                 flank=sorted(offsets[:2]+offsets[3:]);mid=(flank[1]+flank[2])/2
-                if all(abs(z-mid)<=D(".010") for z in offsets):keep.append((x[0],y[0]))
+                if all(abs(z-mid)<=D(".010") for z in (flank if flanks_only else offsets)):keep.append((x[0],y[0]))
         return keep
     def unambiguous(q):
         return [(a,b) for a,b in q if sum(x==a for x,y in q)==1 and sum(y==b for x,y in q)==1]
@@ -90,4 +91,10 @@ def main(source,scorer,detail):
     print("CHECK_PR9",dict(counts))
     for e in complete:print("CHECK_FULL",e)
     assert counts==Counter(cases=54,cue_link=4,target_link=4,cue_target_valid=4,full=4,A_agrees=4,B_agrees=4,both_agree=4)
-if __name__=="__main__":main(*sys.argv[1:])
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("source");parser.add_argument("scorer");parser.add_argument("detail")
+    parser.add_argument("--flanks-only",action="store_true")
+    args=parser.parse_args()
+    main(args.source,args.scorer,args.detail,args.flanks_only)
