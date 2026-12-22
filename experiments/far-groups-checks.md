@@ -222,14 +222,15 @@ It reported these choices where the plan left room. None changes a reading.
 
 ## Post hoc
 
-`python3 -I experiments/far_groups_posthoc.py`, written after scoring.
+`python3 -I experiments/far_groups_posthoc.py`, written after scoring. The last line was added after the maintainer's review: the plan says that no reaction between these groups can arrive within a second, but the gate's earliest lag of A after D is 0.9 s at minute 50 and 0.2 s at minute 100.
 
 ```text
 groups that call at random: pairs over shifted pairs 1.089, p <= 0.05 in 0.067 of 300 days
 each pair of groups against its own average: largest D after A, 16-18 s, 43 codas, z +2.59, p 0.6179
 legs 1-4, codas at all lags up to 40 s over the shifted ones: C after A 1.34, D after A 1.31, A after C 1.24, D after C 0.67, A after D 1.25, C after D 1.50
 legs 5a-5c, codas at all lags up to 40 s over the shifted ones: C after A 0.99, D after A 1.08, A after C 0.85, D after C 0.91, A after D 1.34, C after D 1.14
-control between groups A, C and D only: 48 pairs within a second, 405 at 3-10 s, J 1.0405 (0.7842 to 1.3808)
+control between A, C and D: 48 pairs within a second, 405 at 3-10 s, J 1.0405 (0.7842 to 1.3808); tags over it 1.3692 (0.9978 to 1.8788)
+control between A, C and D without A after D: 37 pairs within a second, 315 at 3-10 s, J 1.0313 (0.8140 to 1.3066); tags over it 1.3815 (1.0485 to 1.8204)
 ```
 
 ## Push times (fork activity log)

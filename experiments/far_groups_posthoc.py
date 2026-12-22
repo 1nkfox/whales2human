@@ -5,7 +5,8 @@ Post hoc, after far_groups.py was scored; nothing here enters a reading. Imports
 Its shifts have two weaknesses. They lose pairs of codas at the ends of a leg, and they undo any tendency of two groups
 to call in the same half-minutes. This measures the first on groups that call at random, and repeats question 1 with
 every ordered pair of groups measured against its own average over all lags. It also repeats the control with codas of
-the three located groups only.
+the three located groups only, and then without A after D: A lies almost on the way from D to the ship, so its answer
+to D could follow D's coda at the array within a second (far_groups.py --gate, earliest lags).
 """
 
 import importlib.util
@@ -17,6 +18,8 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("far_groups", HERE / "far_groups.py")
 fg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fg)
+
+TAGS = (537 / 0.85) / (3104 / 7), 0.072317  # joining on the tags and the error of its logarithm, by the recount
 
 
 def main():
@@ -65,10 +68,14 @@ def main():
     i, j = (k[x] for x in np.triu_indices(len(k), 1))
     lag, far = c.t[j] - c.t[i], np.abs(c.angle[i] - c.angle[j]) >= fg.APART
     use = far & (group[i] != group[j]) & (np.abs(fg.wrap(c.heading[i] - c.heading[j])) < 10)
-    count = [((lag[use] >= a) & (lag[use] < b)).sum() for a, b in (fg.NEAR, fg.LOCAL)]
-    raw = fg.ratio(lag[use], (c.t[i][use] // fg.BLOCK).astype(int))
-    print(f"control between groups A, C and D only: {count[0]} pairs within a second, {count[1]} at 3-10 s, "
-          + fg.show("J", *fg.corrected(*raw)))  # fmt: skip
+    for name, keep in (
+        ("A, C and D", use),
+        ("A, C and D without A after D", use & ~((group[i] == "D") & (group[j] == "A"))),
+    ):
+        count = [((lag[keep] >= a) & (lag[keep] < b)).sum() for a, b in (fg.NEAR, fg.LOCAL)]
+        ours, se = fg.corrected(*fg.ratio(lag[keep], (c.t[i][keep] // fg.BLOCK).astype(int)))
+        print(f"control between {name}: {count[0]} pairs within a second, {count[1]} at 3-10 s, " + fg.show("J", ours, se)
+              + "; " + fg.show("tags over it", TAGS[0] / ours, np.hypot(se, TAGS[1])))  # fmt: skip
 
 
 if __name__ == "__main__":

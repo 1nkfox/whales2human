@@ -23423,5 +23423,5 @@ cmp "$D/far-groups-codas.csv" experiments/far-groups-codas.csv
 - **Question 1.** Largest count: group C after D, 8–10 s, 12 against 3.9, p 0.0810. "READING 1: no answers found".
 - **Question 2.** 61 far pairs within a second and 529 at 3–10 s, J 1.0124 (0.7996 to 1.2818), tags 1.4247 (1.2610 to 1.6098). "READING 2: joining needs whales near enough to react". The recount leaves out real dates and gets 1.2364 to 1.6417 for the tags.
 - **Recount.** The same pairs and J, p 0.0699, the same readings.
-- **Post hoc.** 1.089 and 0.067 for groups that call at random, p 0.6179 against each pair's own average, and J 1.0405 (0.7842 to 1.3808) between the three located groups only.
+- **Post hoc.** 1.089 and 0.067 for groups that call at random, and p 0.6179 against each pair's own average. The control between the three located groups gives J 1.0405 (0.7842 to 1.3808), and without A after D 1.0313 (0.8140 to 1.3066).
 
