@@ -28018,3 +28018,24 @@ and a separate same-year match count and gain. The last check does not
 apply to study 9. Its `forecast` rows give baseline, adjusted probability
 and next-calendar-day outcome for the current companion.
 
+
+## Joining tempo
+
+[T-PRNUM](../theories/current/joiner-tempo.md) follows its [frozen plan](joiner-tempo-plan.md).
+Input: Assayag et al.'s table ([S19A](../SOURCES.md#s19a-retagged-deployment)) at
+`$D/S14/`; both scripts check its SHA-256. The scorer uses the standard library;
+the recount needs NumPy (tested with Python 3.13.18, NumPy 2.5.3).
+
+```sh
+F=dswp-2014-2016-retagged-maor-2025.csv
+python3 -I experiments/joiner_tempo.py --self-check
+python3 -I experiments/joiner_tempo.py "$D/S14/$F" --details
+python3 -I experiments/joiner_tempo_check.py "$D/S14/$F"
+```
+
+Expected: joining **77**, continuing **960**, slopes +0.561 and +0.519,
+**D +0.042 [−0.134, +0.781]**, forecast error 0.05500 to 0.03338, `inconclusive`;
+later dates 17 and 221, D −0.154. The later forecast is cross-validated among the
+later dates themselves. The recount shares no code and prints 77, 960, 0.5610,
+0.5191 and 0.0418, then the two post hoc checks. `--details` lists every joining
+pair by CSV row (header = 1). No manual steps.
