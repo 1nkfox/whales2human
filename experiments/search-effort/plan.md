@@ -145,3 +145,25 @@ The [report](../../theories/failed/search-effort.md) also gives post hoc
 pooled counts of activity increases for intuition. We separated the
 three follow-up counters (all zero), clarified output labels and
 checked the primary CSVs against the originals. No rule changed.
+
+## Replay after review, 2026-12-22
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/687#pullrequestreview-6453473313)
+could not obtain 061c. Publish derived S06 movement summaries for the
+primary comparisons, check them against the original inputs and keep
+all per-forecast outputs local. S687C is [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+S01, S06 and S19A overlap these [same recordings](../../SOURCES.md#which-recordings-overlap).
+No additional dates, partial dates or independent evidence enter here.
+
+Both original scores are known. Before recomputing, follow the
+[revised clocks in #429](https://github.com/lazarevtill/whales2human/blob/4bc282693c5733bff0049f198d68748dbe4ec3aa/theories/failed/next-click.md#a-clock-that-is-11-seconds-off)
+and [#531's step sizes](../ascent-steps.md). Expect the retirement to
+survive. Keep the first tag's 10 s grid in elapsed time. Restore 11.23 s
+on 078c clicks and sensors from 16345.6 s and on 091a sensors alone
+from 6432.4 s. Use the last available sample at or before each cutoff.
+Abstain in both directions if the joint 60 s history or 10 s follow-up
+touches the missing interval between samples. Keep all other rules.
+Refit development, rotations, omissions, plant and April. Also cross
+9, 11.23, 13 and 17 s in March with 11.23 and 11.268 s in April,
+reporting primary errors at every setting. These are sensitivity
+checks on the same recordings. Keep any reversal visible.
