@@ -2,7 +2,7 @@
 
 **A little, and the link behind it held in a new whale.** A hunting sperm whale clicks with an even beat and pauses every minute or two. When a click comes 10 to 40% late, a pause follows 2.7 times as often as usual. When it comes on time or slightly early, half as often. The step from on time to 5 to 40% late points the same way in 147 of 148 tagged whales. As a forecast for places it has not seen, lateness adds little: the area under the curve goes from .713 to .733 (+.019, −.002 to +.039). Eight of 100 alarms are right, against one by chance and five without lateness. By our rule that forecast is undecided. **The link itself was then predicted for whales outside these data. One such sperm whale was found, and there a pause follows a late click 5.7 times as often as one on time (4.2 to 8.0).** Risso's dolphins lean the same way, undecided.
 
-2026-12-23 · exploratory, then one frozen prediction on a new whale · @boris-timofeenko · [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767) · follows [T-1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/late-click/plan.md) in [94a0f50](https://github.com/boris-timofeenko/whales2human/commit/94a0f505c0d8c55f0ae5fad5734a1455f89a8189), before any forecast was scored, [second plan](../../experiments/late-click/plan-2.md) in [a3956c4](https://github.com/boris-timofeenko/whales2human/commit/a3956c4e6bd827f54ea7bd1a2aa5e282a31bf403), before a late gap was compared with a pause in the new records · [Output](../../experiments/late-click/results/)
+2026-12-23 · exploratory, then one frozen prediction on a new whale · @boris-timofeenko · [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767) · follows [T-1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/late-click/plan.md) in [94a0f50](https://github.com/boris-timofeenko/whales2human/commit/94a0f505c0d8c55f0ae5fad5734a1455f89a8189), before any forecast was scored, [second plan](../../experiments/late-click/plan-2.md) in [a3956c4](https://github.com/boris-timofeenko/whales2human/commit/a3956c4e6bd827f54ea7bd1a2aa5e282a31bf403), before a late gap was compared with a pause in the new records, [third plan](../../experiments/late-click/plan-3.md) in [561f7f1](https://github.com/boris-timofeenko/whales2human/commit/561f7f1a4acb8e52d445fe1cbb4ce78a23a03251), before any movement near a pause was measured · [Output](../../experiments/late-click/results/)
 
 ## Why ask
 
@@ -64,20 +64,40 @@ This page had predicted: in tags outside S429C a pause follows gaps 5 to 40% lat
 
 Tags 13 and 14 of the dolphin table are one record, number for number up to row 55,414. We noticed it by equal counts and left 14 out. Our plan says 10 tags. It is 9, the 777 pauses are right. Others who use that table should know.
 
+## Air, or a change of mind?
+
+Two plain readings of a late last click. *Air:* pressure in the nose is falling and the next click takes longer. *A decision:* the whale has begun a turn or a stroke and the click waits for it. In the second case the body should move more before the last click. We looked at 21 tags off Dominica that have both clicks and movement ([S06](../../SOURCES.md#s06-depth-and-posture)), 4,278 pauses against calm moments inside series at like depth.
+
+| In the 2 s before the last click, planned | Change (97.5% over dates) | By the rule |
+| --- | ---: | --- |
+| Turning of the body | +3.3% (−0.6 to +7.5) | not moving yet, a rise of 10% is excluded |
+| Jerk | +7.9% (+4.5 to +12.4), up in all 21 tags | undecided |
+
+A second program without the compass finds a little more turning (+2.9 points of yes, +1.0 to +4.9). **So something small stirs before a stop, and no real turn.** A late click that no pause follows goes with no change of movement at all (+0.3% and −1.2%). Clicks do not simply wait for the body.
+
+**There seem to be two kinds of pause.** Looked at afterwards, without a vote:
+
+- Before a pause that a late click announces, the body moves *less* than before one that comes after an even click: turning −11% (−16 to −5), jerk −12% (−17 to −5).
+- In all 148 tags the announced pauses follow longer series (+9%), are shorter (−18%) and lie 88 m deeper on average.
+
+That fits a routine stop to move the air back, slow to come and calm, against an abrupt stop when something else calls. It is a sketch and no test. Abrupt stops are more common on the way down, and the way down differs in depth, movement and length of series all at once. We have not taken the phase of the dive out.
+
 ## What it may mean
 
-- The stop seems to be under way one or two clicks before it is there. The clicks may slow because pressure in the head is falling, or because the whale has begun to do something else.
+- The stop seems to be under way one or two clicks before it is there. The clicks may slow because pressure in the head is falling. The movement of the body speaks a little for that and against a change of mind, see above.
 - **For this project:** a hunting whale's next pause is a fair test bed for forecasts. It has 31,321 outcomes, and beating .713 is a clear task.
 - A pause says nothing about calls or their meaning, and nobody has shown that whales listen for a late click.
 
 ## What to test next
 
 1. The same prediction on more new sperm whales: a ratio of 2 or more in three quarters of the tags with 10 pauses. One of one so far.
-2. More dolphins, or porpoises, with 100 pauses in each tag. Prediction: above 1 and below the 4.9 of sperm whales.
+2. Two kinds of pause: at the bottom of the dive alone, announced pauses should still be calmer (turning at least 5% less before the last click) and follow longer series than abrupt ones.
+3. More dolphins, or porpoises, with 100 pauses in each tag. Prediction: above 1 and below the 4.9 of sperm whales.
 
 ## Limits
 
 - The same series gave the idea in T-1762. In the first part only the direction in time and the held-out places are new.
+- Three of the 27 tags of S06 have one compass axis with the wrong sign. That can distort turning. The second program does not use the compass.
 - For dolphins and beaked whales we had to choose what counts as a pause: six usual gaps. For sperm whales it stayed at 3 s.
 - Clicks were found by people and programs of others. If faint clicks at the end of a series are missed more often, some pauses start later than listed.
 - Tags of one place and year are often one group of whales. The intervals of the forecast allow for that, those of the table draw single tags.
@@ -85,4 +105,4 @@ Tags 13 and 14 of the dolphin table are one record, number for number up to row 
 
 ## Credit
 
-Click times: Marques and colleagues and the teams behind the tags, [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). New records: Tønnesen, Oliveira, Johnson and Madsen, Arranz and colleagues, Visser and colleagues, all [CC0](../../SOURCES.md#s1767c-click-times-outside-s429c). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Click times: Marques and colleagues and the teams behind the tags, [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Movement: Jacobs and colleagues, [S06](../../SOURCES.md#s06-depth-and-posture). New records: Tønnesen, Oliveira, Johnson and Madsen, Arranz and colleagues, Visser and colleagues, all [CC0](../../SOURCES.md#s1767c-click-times-outside-s429c). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

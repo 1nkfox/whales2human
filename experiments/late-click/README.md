@@ -26,3 +26,15 @@ python3 -I experiments/late-click/species_check.py "$D/sw17.mat" "$D/risso.xlsx"
 ```
 
 Expect 5.71 times (4.16 to 8.02) for the new sperm whale, 1.77 (0.93 to 3.40) for nine dolphins. After the score one fix was made: dolphin tag 14 was meant to be left out, but the program looked for an exact copy of tag 13 and missed one with 60 more rows. With it the dolphins stood at 1.74 (1.00 to 3.07), which is undecided as well.
+
+## Movement before a pause
+
+[Third plan](plan-3.md). `clall.txt` and a folder with the 2014 to 2016 tag files of [S06](../../SOURCES.md#s06-depth-and-posture), sw15_090c included.
+
+```sh
+python3 -I experiments/late-click/move.py "$D/clall.txt" "$D/S06" --real
+python3 -I experiments/late-click/move_check.py "$D/clall.txt" "$D/S06"
+python3 -I experiments/late-click/kinds.py "$D/clall.txt"
+```
+
+Expect +3.3% (−0.6 to +7.5) for turning and +7.9% (+4.5 to +12.4) for jerk, and +2.9 points in the second program. `kinds.py` was written after the score and compares pauses after late and after even clicks.
