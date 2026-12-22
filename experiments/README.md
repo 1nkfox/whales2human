@@ -360,6 +360,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1392 · Rival days and false names](id-veto.md)
 
+[T-1477 · Interleavings without supplied marks](id-detector.md)
+
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
 [T-1410 · Similarity on two dates](id-distance.md)
