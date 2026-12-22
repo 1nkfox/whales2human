@@ -67,13 +67,30 @@ def scores(x, d, y, e, end, wrap=None):
     return same, start, stop, prod, -np.mean(abs(d[i] - e[j]) - far)
 
 
-def make(tags, rng, n, apart):
+def joined(A, B, o, share, rng):
+    """a true link for the power: a share of B's later hunts moves to begin with A's nearest hunt, if that is within 30 min"""
+    C = Tag.__new__(Tag)
+    C.x, C.d, C.long = B.x.copy(), B.d, B.long
+    for i in range(1, len(C.x)):
+        j = abs(A.x[:, 0] - C.x[i, 0] - o).argmin()
+        by = A.x[j, 0] - C.x[i, 0] - o
+        if abs(by) <= 30 and rng.random() < share:
+            C.x[i] += by
+    C.x = C.x[np.argsort(C.x[:, 0])]
+    return C
+
+
+def make(tags, rng, n, apart, least=0, join=0):
     """`n` stranger pairs; the second whale's first hunt begins up to `apart` minutes before or after the first whale's.
     Returns the true scores and DRAWS scores of chance for every null."""
-    names, real, null = sorted(tags), [], []
+    names, real, null = sorted(tags), [], []                # least, join: only for checks.py
     while len(real) < n:
         a, b = rng.choice(names, 2, replace=False)
         A, B, o = tags[a], tags[b], rng.uniform(-apart, apart)
+        if least:
+            o = np.sign(o) * rng.uniform(least, apart)
+        if join:
+            B = joined(A, B, o, join, rng)
         end = min(A.long, B.long + o)
         if end < SHARED:
             continue
@@ -100,6 +117,22 @@ def singles(path):
     return {k: t for k, t in tags.items() if len(t.x) >= LEAST and t.long >= SHARED}
 
 
+def memoryless(tags, rng):
+    """made-up whales without memory or hours: hunts and pauses drawn afresh from one pool"""
+    size = np.concatenate([t.x[:, 1] - t.x[:, 0] for t in tags.values()])
+    gap = np.concatenate([t.x[1:, 0] - t.x[:-1, 1] for t in tags.values()])
+    gap, deep = gap[gap < 60], np.concatenate([t.d for t in tags.values()])
+    fake = {}
+    for k, t in tags.items():
+        n = len(t.x)
+        s, q = rng.choice(size, n), np.r_[0, rng.choice(gap, n - 1)]
+        a = np.cumsum(q) + np.r_[0, np.cumsum(s)[:-1]]
+        u = Tag.__new__(Tag)
+        u.x, u.d, u.long = np.c_[a, a + s], rng.choice(deep, n), a[-1] + s[-1]
+        fake[k] = u
+    return {k: t for k, t in fake.items() if t.long >= SHARED}
+
+
 def show(a):
     print("   " + " " * 9 + "".join(f"{t:>20s}" for t in TESTS))
     for i, h in enumerate(NULLS):
@@ -110,19 +143,8 @@ def main():
     tags = singles(sys.argv[1])
     print(f"{len(tags)} tags, each the only one of its date, {sum(len(t.x) for t in tags.values())} hunts, records of {np.median([t.long for t in tags.values()]) / 60:.1f} h (median)")
     if "--plan" in sys.argv:
-        rng = np.random.default_rng(1)                      # whales without memory or hours: hunts and pauses drawn afresh from one pool
-        size = np.concatenate([t.x[:, 1] - t.x[:, 0] for t in tags.values()])
-        gap = np.concatenate([t.x[1:, 0] - t.x[:-1, 1] for t in tags.values()])
-        gap, deep = gap[gap < 60], np.concatenate([t.d for t in tags.values()])
-        fake = {}
-        for k, t in tags.items():
-            n = len(t.x)
-            s, q = rng.choice(size, n), np.r_[0, rng.choice(gap, n - 1)]
-            a = np.cumsum(q) + np.r_[0, np.cumsum(s)[:-1]]
-            u = Tag.__new__(Tag)
-            u.x, u.d, u.long = np.c_[a, a + s], rng.choice(deep, n), a[-1] + s[-1]
-            fake[k] = u
-        fake = {k: t for k, t in fake.items() if t.long >= SHARED}
+        rng = np.random.default_rng(1)
+        fake = memoryless(tags, rng)
         print("made-up whales without memory, first hunts up to 3 h apart: share of studies that pass .05 and .01")
         show(alarms(*make(fake, rng, 300, 180), rng))
         return
