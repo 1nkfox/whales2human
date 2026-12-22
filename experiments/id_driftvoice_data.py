@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import shared_audio
 
 
-def chosen():
+def chosen(middle=False):
     days = defaultdict(list)
     for row in Path(__file__).with_name('shared-repeat.sha256').read_text().splitlines():
         fields = row.split()
@@ -17,6 +17,10 @@ def chosen():
     assert len(days) == 23
     for _,rows in sorted(days.items()):
         group = sorted(rows,key=lambda r:r[2])
+        if middle:
+            if len(group)>=3:
+                yield group[len(group)//2]
+            continue
         yield group[0]
         if len(group)>1:
             yield group[-1]
@@ -41,7 +45,7 @@ if __name__ == '__main__':
     index,total = map(int,sys.argv[2:4])
     assert 0<=index<total
     with ThreadPoolExecutor(2) as pool:
-        for path in pool.map(download,list(chosen())[index::total]):
+        for path in pool.map(download,list(chosen('--middle' in sys.argv))[index::total]):
             out = path.with_suffix('.npz')
             if not out.exists():
                 shared_audio.build(path,out)

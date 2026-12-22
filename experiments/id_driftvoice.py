@@ -115,12 +115,12 @@ def report(rows,title):
 
 
 if __name__ == '__main__':
-    folder,output = map(Path,sys.argv[1:])
+    folder,output = map(Path,sys.argv[1:3])
     rows = []
     with output.open('w') as f:
         writer = csv.writer(f)
         writer.writerow('station file day disjoint a1 a2 a3 a4 b1 b2 b3 b4 a5 b5 target spectrum level timing early right wrong masked'.split())
-        for _,station,name,*_ in chosen():
+        for _,station,name,*_ in chosen('--middle' in sys.argv):
             trials_here = list(evaluate(folder/name))
             print('file',station,name,len(trials_here)//2,flush=True)
             writer.writerows([[station]+r for r in trials_here])
