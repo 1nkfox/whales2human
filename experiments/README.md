@@ -18690,3 +18690,7 @@ for equal dates (10 ms 0.666872 vs 0.526906). The next block removes
 and show 9 and 29 pairs. Details give CSV lines, click numbers, signed
 errors and pair scores. No manual choices.
 
+## Two recordings and two dates
+
+[T-848 method and results](../theories/failed/two-recordings.md) · Using openpyxl 3.1.5 and D set to the directory of [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers), run `python3 -I experiments/two_recordings.py "$D/DominicaCodas.csv" "$D/Results.xlsx"`. Expect 27 matched unit-days, 66.48% vs 66.08%.
+

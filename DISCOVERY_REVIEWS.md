@@ -1035,3 +1035,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#847](https://github.com/DenisSergeevitch/whales2human/pull/847). No discovery changed. [T-847](theories/failed/copied-mark.md) tested synthetic timing changes only and could not assign real shared marks.*
 
+*Reviewed 2026-12-21 in [#848](https://github.com/DenisSergeevitch/whales2human/pull/848). No discovery changed. [T-848](theories/failed/two-recordings.md) tests recording selection on already catalogued types. No new recipient evidence.*
+
