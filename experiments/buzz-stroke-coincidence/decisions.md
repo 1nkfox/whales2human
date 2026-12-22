@@ -28,3 +28,9 @@
    at the stricter .5 limit, under the same rotations and across
    the 81 clock settings. This can only qualify the descriptive
    component. The planned four-outcome rule is retired.
+6. Binary gain changed to −.00003282 without 241 and −.00000236
+   with the stricter matches. All 81 alignments lost on 828 common
+   targets even at the recorded offsets. Changing the sample alone
+   can erase the small binary gain. Rotation tails were .6295 for
+   the joint score and .4085 for the binary component. Stop here.
+   No measured arrivals or unused encounters in this comparison.
