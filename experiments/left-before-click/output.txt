@@ -1,0 +1,48 @@
+$ left_before_click.py clall.txt S06 --plan
+joint starts on the five dates: 16, second whale with pressure: 14, 7 of them beside clicks on both lists
+  sw14_119 1, sw15_061 3, sw15_078 2, sw15_090 4, sw15_091 4
+first whale leaves while its companion is up: 42 dives; from leaving to its first click: median 154 s
+
+$ left_before_click.py clall.txt S06
+left before the first click, by pressure: 10 of 14 (71%, dates resampled at least 45%)  -> mixed
+  the same starts by the 2 m/s estimate of #1362: 9 of 14; estimate says gone but pressure does not: 0
+  beside clicks on both lists 7 of 7, others 3 of 7
+  by date: sw14_119 0 of 1, sw15_061 3 of 3, sw15_078 1 of 2, sw15_090 4 of 4, sw15_091 2 of 4
+  surface taken as above 5 m: 10 of 14
+  surface taken as above 25 m: 10 of 14
+  surface taken as above 50 m: 10 of 14
+  joint starts                  14, by luck  8.1, as many in 0.043
+  left before the first click   10, by luck  2.7, as many in 0.002
+  left after it                  4, by luck  5.4, as many in 0.783
+second reading: 42 dives of one whale while its companion was still up
+  companion left before the first click 13, in the 120 s before it 2, in the 120 s after it 3, later or never 26
+
+$ checks.py clall.txt S06
+  dives with the companion above 10 m   28, by luck 17.7, as many in 0.027
+  companion leaves within 1 min         12, by luck  1.1, as many in 0.001
+  later, before the first click          1, by luck  2.7, as many in 0.935
+  within 2 min after the first click     3, by luck  2.1, as many in 0.342
+  later, within 10 min                   8, by luck  4.0, as many in 0.085
+
+$ together.py clall.txt S06
+one whale's day moved by 20 to 90 min
+  companion leaves within 10 s                   8 of  28, by luck  0.2, p 0.00100
+  companion leaves within 30 s                  10 of  28, by luck  0.6, p 0.00100
+  companion leaves within 60 s                  11 of  28, by luck  1.1, p 0.00100
+  companion leaves within 120 s                 11 of  28, by luck  2.2, p 0.00100
+  within 60 s, without sw14_119                 10 of  24, by luck  0.9, p 0.00100
+  within 60 s, without sw15_061                  7 of  23, by luck  1.0, p 0.00400
+  within 60 s, without sw15_078                 11 of  19, by luck  0.7, p 0.00100
+  within 60 s, without sw15_090                  7 of  22, by luck  1.0, p 0.00200
+  within 60 s, without sw15_091                  9 of  24, by luck  0.9, p 0.00200
+stricter: both whales up at once as they were, the companion leaving at any moment of its own stay with equal chance
+  within 60 s, all                              11 of  28, by luck  2.1, p 0.00001
+  within 60 s, both stays under 25 min           8 of  22, by luck  1.9, p 0.00033
+  within 60 s, a stay of 25 min or more          2 of   5, by luck  0.1, p 0.00308
+  by date: sw14_119 1 of 4, sw15_061 4 of 5, sw15_078 0 of 9, sw15_090 4 of 6, sw15_091 2 of 4
+  first to leave: 14_119ab 1, 15_061bc 1, 15_061cb 3, 15_090ab 1, 15_090ba 3, 15_091ab 2
+
+$ recount.py clall.txt S06
+14 joint starts with pressure, second whale gone before the first click in 10
+pairs of departures within 10 s of each other: 8
+pairs of departures within 60 s of each other: 12
