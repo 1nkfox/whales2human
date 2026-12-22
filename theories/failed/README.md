@@ -52,6 +52,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T02 · Complementary rhythms](complementary.md) | Fewer gaps filled than shifted, less regular pooled clicks and no gain forecasting a pause at click three. | Check localized pairs at matched activity. |
 | [T-1144 · Staying away from an earlier stroke count](stroke-break.md) | Buzz update lost on three of four pairs. | Verify pre-cue pace and arrivals. |
+| [T-1581 · Faster clicking predicts motion toward the other tag's depth](depth-direction.md) | Adding pace order raised error 1.32% over 716 forecasts. Pressure recovered 93 harder cases. | Keep pressure measurements through gaps in detection. |
 | [T-1153 · Uneven clicks predict a bend in depth](click-brake.md) | Missed 1% on both later dates. Shifted cues did better. | Use pressure on a fixed grid. |
 | [T-1173 · Later buzz, later slowdown](buzz-travel-order.md) | The order update lost to B’s history on all four pairs and to both histories on three. | Compare two future depth changes after verified arrivals. |
 | [T01 / #1396 · Feeding buzzes and vertical speed](speed-swing.md) | Adding the buzz raised squared error from 430.031 to 430.652. The difference in movement was larger before the cue minute. | Check measured arrivals and prior motion on new close pairs. |

@@ -144,6 +144,23 @@ def forecast(x, y, q, train, test):
     return base[test], beta
 
 
+def diagnostics(rows, records):
+    """Look at B before either cue bin. Keep the axis fixed at issue."""
+    for faster in (True, False):
+        pre = []
+        for day, order, start, _, _, _, _, q, _, *features in rows:
+            sign = features[9]
+            if (q > 0) != faster:
+                continue
+            pair, cs = PAIRS[day]
+            offset = cs*(S//100) if order[1] == pair[1] else 0
+            prior = next(bins(records[day+order[1]], (start-10)*S-offset, 1))
+            if (len(prior) >= 2 and prior[-1][0]-prior[0][0] >= 6*S
+                    and math.isfinite(motion(prior))):
+                pre.append(sign*motion(prior))
+        print("faster" if faster else "slower", "B before, n / mean", len(pre), np.mean(pre))
+
+
 def evaluate(rows, output=None):
     days, pairs = np.array([r[:2] for r in rows]).T
     q, y, *cols = np.array([r[7:] for r in rows]).T
@@ -166,7 +183,10 @@ def evaluate(rows, output=None):
         w.writerow("date direction start A B first last q outcome history fixed fitted".split())
         for row, preds in zip(rows, scores.T):
             w.writerow([*row[:9], preds[1], preds[2], preds[4]])
-    print(table)
+    print("MSE by date", table)
+    print("correct directions, history / fixed", (base*y > 0).sum(), (scores[2]*y > 0).sum())
+    for i in np.flatnonzero(base*scores[2] < 0):
+        print("direction changed", rows[i][:9], base[i], scores[2, i])
     print("distinct blocks", len({(r[0], r[2]) for r in rows}))
     gain = table[:, 1] - table[:, 2]
     print("mean saving, fraction, delete one", gain.mean(), gain.mean()/table[:, 1].mean(),
@@ -176,16 +196,17 @@ def evaluate(rows, output=None):
     print("95% date interval", np.quantile(gain[indices].mean(axis=0), [.025, .975]))
     for mask in (q > 0, q < 0, q == 0):
         if mask.any():
-            print("n, B1 B2 B3 target, better/worse/tie", mask.sum(),
+            diff = losses[1, mask]-losses[2, mask]
+            print("n, B1 B2 B3 target, better/worse/tie, toward", mask.sum(),
                   np.column_stack((x[:, 3:6], y))[mask].mean(axis=0),
-                  np.unique(np.sign(losses[1, mask]-losses[2, mask]), return_counts=True))
+                  (diff > 0).sum(), (diff < 0).sum(), (diff == 0).sum(), (y[mask] > 0).sum())
     for i in [np.argmax(losses[2]-losses[1]), np.argmax(losses[1]-losses[2])]:
         print("example", rows[i][:9], scores[:, i])
     late = np.logical_or.reduce(groups[3:])
     base_late, _ = forecast(x, y, q, ~late, late)
     err = y[late]-base_late
     forward = [[np.mean((err[g[late]]-v*q[g])**2) for v in (0, .5)] for g in groups[3:]]
-    print("forward", forward, np.mean(forward, axis=0))
+    print("forward", np.array(forward), np.mean(forward, axis=0))
     rng = np.random.default_rng(429)
     null = np.zeros(999)
     for g in groups:
@@ -195,6 +216,7 @@ def evaluate(rows, output=None):
             residual = y[use]-base[use]
             shifts = rng.integers(1, len(u), size=len(null))
             moved = u[(np.arange(len(u))-shifts[:, None]) % len(u)]
+            # Saving = residual² minus (residual - 0.5 * shifted cue)².
             null += (moved*residual-.25*moved**2).sum(axis=1)/g.sum()/len(groups)
     count = np.count_nonzero(null >= gain.mean())
     print("shift mean, >= actual, tail", null.mean(), count, (1+count)/1000)
@@ -204,6 +226,7 @@ if __name__ == "__main__":
     data = load(Path(sys.argv[1]))
     primary = list(cases(data, audit=True))
     evaluate(primary, Path(sys.argv[2]))
+    diagnostics(primary, data)
     for shift, stricter in [(-2, False), (2, False), (0, True)]:
         print("second clock shift, strict", shift, stricter)
         alternate = list(cases(data, shift, stricter))
