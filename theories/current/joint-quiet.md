@@ -60,6 +60,17 @@ All 51 were usable. These controls overlap and are descriptive. Two
 implementations agreed on daily counts. There is no independent split
 or calibrated significance test.
 
+## Third-party check (@aklto, same dates)
+
+A [separately coded recheck](../../experiments/joint-quiet-recheck.md)
+rebuilt the same 51 cues and 17 hits. Against shifts matched on each
+tag's pre-window level, the gain without April 1 is 24.3 points
+(36.7% vs 12.4%), so regression to the mean from a busy pre-window does
+not explain it. Three hits (2196, 2200, 2207) do look like regression
+cases. The single-tag rule after 242 other external codas on the same
+tags shows no gain over matched shifts (+4.9 points, p ≈ 0.12). The
+effect belongs to codas logged on both tags. Why remains open.
+
 Seek repeated events on several new dates with verified source and
 wearer clocks. Match on prior pitch trend, swimming phase and activity
 before the call. Require the margin after removing any one date.
