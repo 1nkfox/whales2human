@@ -1327,3 +1327,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 · [PR #649](https://github.com/DenisSergeevitch/whales2human/pull/649). No discovery changed. [Travel-time warnings](theories/failed/sound-travel.md) lost on the expanded sample. The conditional exclusions concern two reused search recordings. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#678](https://github.com/DenisSergeevitch/whales2human/pull/678). No discovery changed. [Pixel bounds](theories/current/sparring-clock.md) limit two new timing forecasts on one pair.*
+
