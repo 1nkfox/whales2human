@@ -785,6 +785,28 @@ python3 -I experiments/recipient_latency.py --self-check
 
 The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
 
+## Galapagos clan mixture
+
+[Plan](galapagos-clan-mixture-plan.md) · [analysis](galapagos_clan_mixture.py) · [independent check](galapagos_clan_mixture_check.py) · [result](../discoveries/galapagos-clan-mixture.md).
+[T-203](https://github.com/DenisSergeevitch/whales2human/pull/203) fits a
+non-negative mixture of the seven [S02](../SOURCES.md#s02-pacific-codas) GAL clan
+length distributions to [S03](../SOURCES.md#s03-galapagos-codas). SHA-256 checked.
+Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/galapagos_clan_mixture.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/galapagos-clan-mixture.csv --pboot 300 --dboot 300 --seed 202
+python3 -I experiments/galapagos_clan_mixture_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect N=687, TV at the likelihood fit 0.14076, chi-square 67.73, parametric
+p=0.0033 and date-bootstrap TV 95% CI [0.083, 0.217]. The p-value treats calls as
+independent; the date interval keeps S02 fixed. The first command also
+prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
+source rows republished.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
