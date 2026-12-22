@@ -24801,6 +24801,44 @@ python3 -IB experiments/coda_811_revise.py "$MAY"
 
 Case rows give file names, screen, worksheet row numbers, step count, waveform similarities on A and B and absolute level errors from transfer, B alone and A alone. Means average rows equally. Gain gives B-only error minus transfer error, omission limits and positive rows. Expect −0.3661464 and +0.0894007 dB on the two main samples.
 
+## Coda 813
+
+[Choosing a local role at an observed start](../theories/failed/coda-813.md) · [Plan](https://github.com/weals-theater/whales2human/blob/7a45a21425e9092ccaa0c9675d986ca97870d98b/experiments/voiceprior-plan.md)
+
+Python 3.11+. Use [S19A](../SOURCES.md#s19a-retagged-deployment)
+dswp-2014-2016-retagged-maor-2025.csv at aab40e2.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_813.py "$RETAG"
+python3 -IB experiments/coda_813_check.py "$RETAG"
+```
+
+Expect H1 .6346883 vs .6527123 through March 2015 and .6577033
+vs .6835502 thereafter. Compare the 24 means rows giving panel,
+period, test number, starts, excerpts, dates and scores in report
+order. The strict panel removes excerpts with cross-role marks
+within 2 ms. The first panel changes H1 to earliest start in the
+window. Add --dates to the first command for daily scores.
+
+**22 December 2026 amendment.** Run the extra comparison and the independent
+replay with the same pinned file.
+
+```sh
+python3 -IB experiments/coda_813_revise.py "$RETAG" --dates
+python3 -IB experiments/coda_813_check.py "$RETAG"
+```
+
+After the original 24 means rows, the replay gives 48 additional
+rows. Compare them up to the gain column in the extra comparison.
+Whole and local specify the exclusion rule. Small and split give the
+tie rule. Screen 5 restricts H1 to disagreements (32 and 24 under
+the original exclusions). Screen 6 restricts it to two candidates.
+Expect 1,129 and 305 starts for local H1. The date lines list date,
+screen, starts and means in report order.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
