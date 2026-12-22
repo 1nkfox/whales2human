@@ -28979,3 +28979,18 @@ and outcomes including misses.
 
 [Audit the field notes against the film table](nursery-mew/README.md). Two PDF parsers agree on 127 filmed records. Neither parser can recover a call timestamp from a table that did not record calls.
 
+## Heard coda and next count
+
+[T-896](../theories/failed/heard-count.md) · [frozen plan](omnibus-form-plan.md) · [PR #896](https://github.com/DenisSergeevitch/whales2human/pull/896). Input: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` saved as `$D/S19A/retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`, checked by both scripts). Both need NumPy and SciPy. We used Python 3.9.6, NumPy 2.0.2 and SciPy 1.13.1 in an isolated environment.
+
+```sh
+python3 -m venv "$D/granger-env"
+"$D/granger-env/bin/python" -m pip install numpy==2.0.2 scipy==1.13.1
+"$D/granger-env/bin/python" -I experiments/omnibus_form.py "$D/S19A/retag.csv" --nulls 200 --details --sensitivity --reused   # about 5 min
+"$D/granger-env/bin/python" -I experiments/omnibus_form_check.py "$D/S19A/retag.csv"   # independent recount and Newton refit, under 1 s
+"$D/granger-env/bin/python" -I experiments/omnibus_form.py "$D/S19A/retag.csv" --lam 1000   # post hoc penalty check (also 10, 100)
+"$D/granger-env/bin/python" -I experiments/omnibus_form.py "$D/S19A/retag.csv" --drop-disputed --nulls 200 --sensitivity --reused   # post hoc, after review
+```
+
+Expect 991 opportunities (406 with a heard cue, 585 without; 18 gaps over 30 s excluded) and target classes ≤3/4/5/6/7/≥8 = 5/30/807/49/14/86. Date-mean gains in bits per wearer coda: heard coda M2−M1 **−0.1404** (2/7 dates, without 2015-03-02 −0.1211), omnibus M2−M0 −0.1502 and placebo P−M1 −0.1669. With 200 shifts (seed 896) the M2−M1 null 95th percentile is −0.0232, share ≥ observed 0.940, and `FROZEN VERDICT (primary M2-M1): fails`. In the sensitivity run (260 cues) the gain is −0.0732. On the 256 reused-date opportunities the gains are −0.0314, −0.0863 and −0.1675. With the post hoc penalties 10, 100 and 1000 the heard-coda gains are −0.0490, −0.0055 and +0.0020, and the placebo gains −0.0471, +0.0019 and +0.0051. The checker prints the same counts and agrees on every date gain within 0.0005 bits. With `--drop-disputed` (post hoc, after review) expect `disputed credit 76`, 915 opportunities (398 with a cue), heard coda −0.1346, placebo −0.1521, null 95th percentile −0.0200 and share 0.945, sensitivity −0.0810, and on the reused dates `disputed credit 16`, 240 opportunities and −0.0101.
+

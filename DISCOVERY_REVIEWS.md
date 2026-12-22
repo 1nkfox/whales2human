@@ -1734,3 +1734,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @Grisha-Pochuev in [#544](https://github.com/DenisSergeevitch/whales2human/pull/544). No discovery changed. The [Mauritius mew comparison](theories/current/nursery-mew.md) documents observable approaches, nursing and play, but no source-resolved cue and subsequent listener movement on a common clock. No progress-bar check changed.*
 
+*Reviewed 2026-12-21 in [#896](https://github.com/DenisSergeevitch/whales2human/pull/896). No discovery changed. In [T-896](theories/failed/heard-count.md), the last coda a tag wearer could have heard worsened forecasts of its next click count (−0.140 bits per coda; 188 of 200 shifted streams did as well). Under heavier post hoc regularisation, an unheard placebo coda did better than the heard one. After review, dropping 76 targets with disputed wearer credits gave −0.135 and the verdict stands; the result is a failed 0.02-bit threshold in one model family, not evidence of no relationship (2026-12-22). No progress-bar check moved: this is a failed listener forecast on reused annotations.*
+
