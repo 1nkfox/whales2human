@@ -511,5 +511,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-960 · One pulse on a straight array](array-chord.md) | The original lags and weak alternative both fail a straight-array direct path with a 1 ms error range at the four tested speeds from 1,400 to 1,536 m/s. | Use calibrated receiver positions, relative clocks and independently marked paths. |
 | [T-967 · Gap distributions](gap-domains.md) | The earlier gain for gaps above the previous maximum reversed on both May dates. | Seek new encounters with two identified callers. |
 | [T-971 · Timing given the previous noise class](noise-carry.md) | Position features raised loss in all eleven date deletions after allowing for label persistence. | Retire this gain. Check independently timed exposure changes including the first change. |
+| [T-977 · Running pace](online-pace.md) | Repeating the wearer's last score beat all 17 fitted forecasts on the earlier dates. Removing one date reversed both primary gains over history in May. | Recheck late gaps against audio on fresh independently attributed turns. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

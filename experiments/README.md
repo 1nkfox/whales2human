@@ -25141,6 +25141,34 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Deviations from running pace
+
+[T-977 plan](online-pace-plan.md) · [Report](../theories/failed/online-pace.md)
+
+R is the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV.
+D contains the [27 S04 worksheets](#other-recordings) under S04/.
+Both programs verify the file hashes and pin the 27 selected rows
+in the [manifest](inputs.sha256).
+Keep originals outside the checkout. Tested with Python 3.14.6,
+NumPy 2.5.5 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/online_pace.py "$R" "$D"
+python3 -IB experiments/online_pace_check.py "$R" "$D"
+```
+
+Expect 115 returns then 85 without row reuse. All 17 result lines
+say fail. Day lines give history, added, median, previous wearer
+and substituted cue losses and the signed standardised coefficient.
+Miss lines trace the greatest extra loss over history, source rows
+(header is one), observed score and forecasts. Support pairs count
+varying dates and nonmodal observations for cue then target. Bounds
+list lower and upper limits then minimum and maximum omission gains
+in the order history, median, previous wearer and replacement. The
+posthoc block refits after dropping 31 March 2015. Expect 51 checked
+lines (17 scores for each row policy and for the extra omission)
+with differences below 1e−10. No interactive choices.
+
 ## Rounding and order
 
 [T-975 plan](round-order-plan.md) · [Report](../theories/current/round-order.md)
