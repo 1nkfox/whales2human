@@ -19,3 +19,11 @@ Whales turn back more often after a coda heard on the way down than at the same 
 1. **Too few dives.** Fewer than 20 dives called off, or fewer than five whales with one: no score.
 2. **Too few codas.** Fewer than 10 descents, called off or not, during which another whale's coda was heard: no score.
 3. **One score.** No second cut of these recordings, whatever it says.
+
+## Definitions, fixed on depth alone
+
+- **A dive has begun** when the whale leaves the top 10 m and reaches 30 m as fast as its hunting dives do: faster than the slowest 5% of all descents that go below 300 m.
+- **Called off** means back above 10 m without having passed 150 m.
+- **Heard on the way down** means that another whale's coda starts after the whale left 10 m and before it passed 150 m or turned.
+
+The counts for the stop rules come from [called_off_dives.py](called_off_dives.py), on all 27 tags with public depth. It does not print whether the dives with a coda are the ones that were called off.
