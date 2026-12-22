@@ -45,11 +45,15 @@ S02 | S19 | 1978: 42, 40, 40, 1; 1985: 1649, 1456, 1456, 23; 1987: 2386, 2241, 2
 S19 | S782M | 2004: 84, 85, 84, 3; 2005: 353, 105, 12, 3; 2006: 15, 203, 15, 1; 2013: 1175, 14, 12, 2; 2014: 856, 89, 5, 2; 2017: 3, 5, 3, 1; 2018: 701, 5, 5, 1
 
 Same printed coda number among S01 history and S19A matches: 3372 of 3374 with a number
+Joined by coda number instead: 3374 S19A codas have the same date, clicks and gaps under the same number
 S19 codas left after taking out S01 history: 16168
 S19 codas left after taking out S28V: 13046
 S19 codas left after taking out S02: 136
 S19 codas left after taking out S782M: 0
 Balearic codas of 3 | 4 | 5+ clicks in S19, in S782M, same: | 202, 318, 202 | 1411, 2221, 1411 | 136, 213, 136
 S28V 1981-1995: 1973 of them in S19: 1899
+Scored by Watkins pace (S19 CAR to 1995): 1485 on 14 dates; of them in S28V: 1485
+S28V 1981-1995 beyond those: 488 | AtPAN: 312 on 1 dates, 1993-1993; GOM: 102 on 1 dates, 1992-1992; not in S19: 74 on 5 dates, 1981-1993
+S28V codas on the dates of Watkins pace: 1513
 S28V outside 2005-2016: 8661 of them in S01 history on the same date: 0
 S19A sw103a: 91 in S01 dialogues 0 | in S01 history 91

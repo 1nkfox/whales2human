@@ -112,6 +112,10 @@ def main(folder):
         if sum(n.values()): print(a, b, "; ".join(f"{y}: {A[y]}, {B[y]}, {n[y]}, {d[y]}" for y in sorted(d)), sep=" | ")
     s = [p for v in keep["S01 history", "S19A"].values() for p in v]; keyed = [p for p in s if p[1].key]
     print("\nSame printed coda number among S01 history and S19A matches:", sum(float(p[0].key) == float(p[1].key) for p in keyed), "of", len(keyed), "with a number")
+    history, retag = T["S01 history"], T["S19A"]; near = lambda c, d: c.date == d.date and c.n == d.n and all(abs(g - h) <= TOL for g, h in zip(c.gaps, d.gaps))
+    number = collections.defaultdict(list)
+    for c in history: number[float(c.key)].append(c)
+    print("Joined by coda number instead:", sum(any(near(c, d) for d in number.get(float(c.key), ())) for c in retag if c.key), "S19A codas have the same date, clicks and gaps under the same number")
     left = T["S19"]
     for b in ("S01 history", "S28V", "S02", "S782M"):
         gone = {id(p[0]) for v in shared(left, T[b]).values() for p in v}; left = [c for c in left if id(c) not in gone]
@@ -119,6 +123,13 @@ def main(folder):
     print("Balearic codas of 3 | 4 | 5+ clicks in S19, in S782M, same:", *(f"{len(x)}, {len(y)}, {sum(map(len, shared(x, y).values()))}" for lo, hi in ((3, 3), (4, 4), (5, 99))
           for x, y in [[[c for c in every[t] if c.place == 'BAL' and lo <= c.n <= hi] for t in ("S19", "S782M")]]), sep=" | ")
     old = [c for c in T["S28V"] if c.date < "1996"]; print("S28V 1981-1995:", len(old), "of them in S19:", sum(map(len, shared(old, T["S19"]).values())))
+    pace = [c for c in T["S19"] if c.place == "CAR" and c.date < "1996"]; hit = {id(p[0]) for v in shared(old, pace).values() for p in v}    # the rows watkins-pace.md scored
+    print("Scored by Watkins pace (S19 CAR to 1995):", len(pace), "on", len(days(pace)), "dates; of them in S28V:", len(hit))
+    named = {id(p[0]): p[1].place for v in shared(old, T["S19"]).values() for p in v}; rest = collections.defaultdict(list)
+    for c in old:
+        if id(c) not in hit: rest[named.get(id(c), "not in S19")].append(c.date)
+    print("S28V 1981-1995 beyond those:", sum(map(len, rest.values())), "|", "; ".join(f"{k}: {len(v)} on {len(set(v))} dates, {min(v)[:4]}-{max(v)[:4]}" for k, v in sorted(rest.items())))
+    on = sum(c.date in days(pace) for c in old); print("S28V codas on the dates of Watkins pace:", on)
     out = [c for c in T["S28V"] if not "2005" <= c.date[:4] <= "2016"]; print("S28V outside 2005-2016:", len(out), "of them in S01 history on the same date:", sum(map(len, shared(out, T["S01 history"]).values())))
     apr = [c for c in T["S19A"] if c.date == "2016-04-12"]; print("S19A sw103a:", len(apr), "in S01 dialogues", len(match(apr, T["S01 dialogues"])), "| in S01 history", sum(map(len, shared(apr, T["S01 history"]).values())))
 

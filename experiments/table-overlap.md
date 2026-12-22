@@ -8,7 +8,7 @@ T-1662 · [#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662) ·
 
 Two rows are the same coda if they have the same date, the same number of clicks (five or more) and every gap equal within 1.01 ms, one step of the coarsest rounding. Each row is used once. For chance, the second table's dates are moved by 1 to 10 of its own dates.
 
-Chance gives at most 9 matches where the tables give thousands. In S01 and S19A, which both print a coda number, 3,372 of 3,374 matched rows carry the same one.
+Chance gives at most 9 matches where the tables give thousands. In S01 and S19A, which both print a coda number, 3,372 of 3,374 matched rows carry the same one. Some rows have several equal partners, so that count depends on which is paired. Joined by number instead, all 3,374 have the same date, clicks and gaps.
 
 ## Overlap
 
@@ -30,7 +30,7 @@ Codas of five or more clicks with all gaps present. Pairs left out share none.
 | S19 | S782M | 13 | 136 | 0.0 | 1% | 10% |
 
 - **S19 is a union.** Take out the codas found in S01, S28V, S02 and S782M, and none of its 23,793 is left. Its Balearic rows of three and four clicks (202 and 1,411) are all in S782M too.
-- **The "Watkins" codas are one set under two names.** Of 1,973 codas of 1981–1995 in S28V, 1,899 are in S19.
+- **The older "Watkins" codas overlap, but are not one set.** [Watkins pace](../discoveries/watkins-pace.md) scored only the `CAR` rows of S19 up to 1995: 1,485 codas on 14 dates. All 1,485 are in S28V, which has 1,973 codas for those years. The other 488 are 312 `AtPAN` codas (one date in 1993), 102 `GOM` codas (one date in 1992) and 74 without a match in S19. On the 14 dates S28V has 1,513 codas, so 28 of the 74 are there.
 - **The rest of the dialogue tables is mostly not new either.** `DominicaCodas.csv` stops at nine gaps, so it cannot hold calls of eleven or more clicks.
 - Counts by year are in the [output](table-overlap.txt).
 
@@ -44,9 +44,9 @@ No result was recounted. We searched the pages for tables that overlap and read 
 
 | Page | Links in | What overlaps | Does the page say so? |
 | --- | ---: | --- | --- |
-| [W04 on new encounters](../discoveries/fourth-click-new-encounters.md) and [Watkins pace](../discoveries/watkins-pace.md) | 9, 8 | Their 1981–1995 codas are the same set (S28V, S19). They ask different questions, so neither confirms the other | No |
+| [W04 on new encounters](../discoveries/fourth-click-new-encounters.md) and [Watkins pace](../discoveries/watkins-pace.md) | 9, 8 | All 1,485 codas that Watkins pace scored are among the 1,973 of 1981–1995 in S28V, from which W04 took its older cases. They ask different questions, so neither confirms the other | In part. Watkins pace already said that the sources of [#28](https://github.com/DenisSergeevitch/whales2human/pull/28), the W04 page, "may share underlying recording families" with its rows. This count confirms it |
 | [Click avoidance](../theories/current/click-avoidance.md) | 7 | "Independent check" of [#22](https://github.com/DenisSergeevitch/whales2human/pull/22): S19A against S01, seven shared dates | Yes, further down |
-| [Longer codas off three islands](../theories/current/longer-faster-caribbean.md), ours | 7 | Nothing with S01, as planned. Its 1981–1995 rows are the Watkins codas above, already read for other questions | Added here |
+| [Longer codas off three islands](../theories/current/longer-faster-caribbean.md), ours | 7 | Nothing with S01, as planned. Its 1981–1995 rows include the 1,485 codas of Watkins pace, already read for other questions | Added here |
 | [Balearic pace](../discoveries/balearic-pace.md) and the pages on S782M | 6 | All Balearic codas of S19 are in S782M | No |
 | [Width library](../theories/current/width-library.md) | 5 | The library (S01 history) held 933 of 980 test cases (S19A) | Yes, corrected there |
 | [Same W01 endings](https://github.com/DenisSergeevitch/whales2human/pull/1187) | – | 51 of 51 targets of the retagged check are S01 codas | Yes |

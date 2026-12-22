@@ -36526,7 +36526,7 @@ Expect **−0.269**, then **6 faster, 1 slower, 10 groups -> unresolved**, and t
 python -I experiments/table_overlap.py "$D"
 ```
 
-Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at the end. About 20 seconds.
+Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at the end, and 1,485 codas of Watkins pace, all in S28V. About 20 seconds.
 
 <a id="longer-faster-transfer"></a>
 
