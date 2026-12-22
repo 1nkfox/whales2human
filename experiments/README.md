@@ -948,6 +948,113 @@ The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
 
+## Four-buoy arrival order
+
+[F01 · December 29](../theories/failed/s09-arrival-order.md) asks whether two particular marks could represent a cue and an acoustic response. Read the [selection history](s09-order-reversal-plan.md) before interpreting the checks. The [replay](s09_order_reversal.py) uses Python 3.11+ with NumPy and SciPy. We tested Python 3.12.10, NumPy 2.5.5 and SciPy 1.18.1. Run the synthetic test without recordings.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D"
+python3 -m venv "$D/s09-env"
+P="$D/s09-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/s09_order_reversal.py --self-test
+```
+
+Expect `PASS synthetic four-buoy triangle inequality and sign reversal`.
+
+### Extract the published slice
+
+Use [S09, Jörg Rychen and colleagues, WhaleSonic](../SOURCES.md#s09-whalesonic), ETH Zürich, 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [archive edition 0.5](https://doi.org/10.3929/ethz-b-000722140), HDF5 format 1.1. The original recording starts at 17:12:53 UTC on 29 December 2023. Take samples [48,000,000, 60,000,000) at 100 kHz, giving 120 s from 17:20:53 UTC. Preserve float32 pressure in pascals in row order Tetra-A, Tetra-B, Tetra-C, Tetra-Top. Use the 1 Hz tracks at seconds 480 through 600 inclusive for interpolation and the 17:27:49 sound-speed cast. Keep all source files, including navigation data, private and outside the checkout.
+
+The following optional extraction uses h5py to read selected datasets directly from the [ETH archive file](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/Recordings/2023-12-29--17-12-53--01-55-12.hdf5). It checks HTTP 206, byte ranges, sizes and ETag, caps transfer at 1.5 GiB, and lets HDF5 verify chunk checksums. Allow about 2.5 GiB free. Use an absent output directory. Keep the key order and fixed-width Unicode timestamps to reproduce the hashes. No downloaded code or pickled objects are needed.
+
+```sh
+"$P" -m pip install h5py==3.16.0
+"$P" -I - "$D/S09" <<'PY'
+import io, sys, tempfile
+from pathlib import Path
+from urllib.request import Request, urlopen
+import h5py
+import numpy as np
+
+url = ("https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/"
+       "Recordings/2023-12-29--17-12-53--01-55-12.hdf5")
+etag = '"0bec7fd4992cfac22512ecd5b78ae64c"'
+size, block = 28211313439, 1 << 20
+out = Path(sys.argv[1])
+out.mkdir(parents=True, exist_ok=False)
+
+class Ranges(io.RawIOBase):
+    def __init__(self, cache):
+        self.cache, self.pos, self.requests = Path(cache), 0, 0
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, offset, whence=0):
+        self.pos = (0, self.pos, size)[whence] + offset
+        if not 0 <= self.pos <= size:
+            raise ValueError("Seek outside archive")
+        return self.pos
+
+    def readinto(self, buf):
+        done = 0
+        while done < len(buf) and self.pos < size:
+            start = self.pos // block * block
+            end = min(start + block, size) - 1
+            path = self.cache / str(start)
+            if not path.exists():
+                self.requests += 1
+                if self.requests > 1536:
+                    raise IOError("Transfer limit exceeded")
+                req = Request(url, headers={"Range": f"bytes={start}-{end}",
+                              "If-Match": etag, "Accept-Encoding": "identity"})
+                with urlopen(req, timeout=90) as r:
+                    if (r.status != 206 or r.headers.get("ETag") != etag or
+                        r.headers.get("Content-Range") != f"bytes {start}-{end}/{size}"):
+                        raise IOError("Unexpected version or range")
+                    data = r.read(end - start + 2)
+                    if len(data) != end - start + 1:
+                        raise IOError("Wrong byte count")
+                    path.write_bytes(data)
+            n = min(len(buf) - done, end + 1 - self.pos)
+            with path.open("rb") as f:
+                f.seek(self.pos - start)
+                buf[done:done+n] = f.read(n)
+            self.pos += n
+            done += n
+        return done
+
+with tempfile.TemporaryDirectory() as tmp, h5py.File(Ranges(tmp), "r") as f:
+    cast = f["depth_profiles/2023-12-29--17-27-49"]
+    keys = ("depth", "sound_velocity", "temperature", "salinity", "z")
+    np.savez(out / "sound_speed.npz", **{k: cast[k][:] for k in keys})
+    for b in "ABCD":
+        rec = f[f"recorders/Rec-{b}"]
+        tr = rec["track"]
+        values = {k: tr[k][:] for k in ("x","y","z","lat","lon","tide","depth")}
+        values["time"] = tr["time"].asstr()[:].astype("<U19")
+        np.savez(out / f"Rec-{b}_track_fixed.npz", **values)
+        audio = np.empty((4, 12000000), dtype="<f4")
+        for i, ch in enumerate(("Tetra-A","Tetra-B","Tetra-C","Tetra-Top")):
+            audio[i] = rec["channels"][ch][48000000:60000000]
+        np.save(out / f"Rec-{b}_480_600.npy", audio, allow_pickle=False)
+PY
+```
+
+### Replay and expected results
+
+```sh
+"$P" -I experiments/s09_order_reversal.py --inputs-dir "$D/S09"
+```
+
+The default input directory is `$HOME/whales2human-inputs/S09`. The script verifies SHA-256 for all four audio arrays, four fixed-width navigation archives and one cast before analysis. It recomputes every detection. Stop and check the source version and extraction if any digest differs.
+
+- All four elements at A give negative N minus E. All twelve at B, C and D give positive differences. The pooled differences are **−214.78, +98.15, +96.84 and +521.89 ms**.
+- The nominal 0.50 m geometry yields zero triples. The exploratory 0.40 m side produces 342 predictions inside D coverage, 114 joint matches, 111 distinct D peaks and 108 distinct peaks after ambiguous windows are excluded. Corresponding means under 199 shifts are 25.99, 25.48 and 25.00.
+- Two of eight close combinations reverse order with a 20 ms guard. Omission errors for the chosen marks reach 4.362 ms. The normalized surface check agrees within 0.5 ms at three buoys for E and none for N. The conditional inference depends on which arrivals were marked.
+
 ## T-21 · Audit role 1
 
 Use the [S01 download above](#start-with-one-file). Standard library only;
@@ -3248,6 +3355,33 @@ python3 -I experiments/role_from_voice_check.py "$D/S01/DominicaCodas.csv"
 
 It prints AUC 0.7111, `within-unit perm 62 / 360`, `pooled MW 240 / 2002`, `LOUO ... BA 0.7889`, `guard AUC 0.7778 5 vs 9`, `c* 4.337` and `B specificity 8 / 10`. Its last line, appended in review, prints the pair split `pooled 32 / 45 | same-unit 12 / 15 ... | cross-unit 20 / 30`. The age labels inside both scripts come from [S27G](../SOURCES.md#s27g-gero-thesis) and [S27K](../SOURCES.md#s27k-konrad-thesis); manual decisions are limited to those labels, fixed in the plan before scoring.
 
+## Clan timing
+
+[T-46](https://github.com/DenisSergeevitch/whales2human/pull/46) scores [W01](../discoveries/closing.md) separately inside each vocal clan of the [Pacific archive](../SOURCES.md#s02-pacific-codas), using the `clan_name` column of the source. The [frozen plan](clan-timing-plan.md) came first. [clan_timing.py](clan_timing.py) imports `opening` from closing.py and copies its trigger and peer search, grouping by clan and date. It needs only the standard library and checks SHA-256 before reading.
+
+```sh
+python3 -I experiments/clan_timing.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --dominica "$D/S01/DominicaCodas.csv" --by-date experiments/clan-timing-by-date.csv
+```
+
+Expect the implementation check to print **354 eligible, 268/285, matched 123/129 vs 105.17** and `PASS`. Then the frozen per-clan score:
+
+| Clan | Matched | Within two | Expected | Dates up / tied / down | Frozen verdict |
+| --- | ---: | ---: | ---: | --- | --- |
+| PALI | 84 | 84 | 74.00 | 3 / 6 / 0 | holds |
+| RI | 18 | 17 | 17.00 | 0 / 4 / 0 | fails |
+| SH | 17 | 13 | 5.83 | 4 / 6 / 0 | holds |
+
+The pattern line reads `DIALECT-SPECIFIC`, and the next line flags that the failing RI comparator is near its ceiling (expected per forecast 0.94 > 0.90), so the label is not an established difference between clans; the flag was added in review and changes no count or verdict. The rest of the output gives the dates, the field-effort split, the click counts remaining, the heterogeneity permutation (p = 0.2836 with seed 20261220), the counterexamples, W04 per clan and a labelled post hoc follow-up. [clan-timing-by-date.csv](clan-timing-by-date.csv) holds counts only, with expectations in sixths. Read the [argument](../theories/failed/clan-shared-ending.md) before quoting the verdict.
+
+A checking agent wrote [clan_timing_check.py](clan_timing_check.py) from the frozen plan and the launch rule without reading clan_timing.py. It shares no code with it:
+
+```sh
+python3 -I experiments/clan_timing_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+It prints the same implementation check, per-clan counts, verdicts, field-effort splits, exact-one counts, post hoc counts, six misses and heterogeneity statistic 4.212. Its random draws differ, so expect permutation p = 0.2835 and an SH bootstrap interval of 1.00 to 14.33 instead of 2.00 to 14.33. Neither enters the verdict. Both scripts expect the S02 table with SHA-256 `96bbf264…` at `$D/S02/`.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
@@ -4324,6 +4458,77 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+## Partner call and fluke strokes
+## W03 voice check
+## Reply direction
+
+[Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b` and `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256). Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
+
+```sh
+.venv/bin/python -I experiments/partner_fluke.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --onsets
+```
+
+Expect **5 eligible partner episodes, O 3, E 1.17, P(X>=O) 0.0743**, and the verdict *INCONCLUSIVE (fewer than 15 eligible partner episodes)*. The third-whale result is 1 episode, O 1, E 0.07. A second implementation written only from the [plan](partner-fluke-plan.md) reproduced every count, onset and sensitivity value.
+
+```sh
+python3 -I experiments/w03_voices.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [plan](w03-voices-plan.md) was frozen before any W03 IPI was viewed. Expect 12 joined S01 opportunities, 1 not joined, 6 May abstentions. Rows 1784/1785 are **distinct** (0.3500 ms). Rows 1917/1918 are **ambiguous** (0.0917 ms). Verdict *UNRESOLVED*; no pair is echo-like. A separate recount from the raw columns gave the same click IPIs.
+
+The May pair addendum ([plan](w03-voices-may-plan.md)) needs `sw140b_Coda_27.flac` from the [S04 audio folder](../SOURCES.md#s04-may-recordings) (SHA-256 `d3edd51e6ef61723d626b478cb50713821feb881e2262722135ead9908221ed0`), the matching worksheet, and NumPy, SciPy, `soundfile` and `xlrd==2.0.2`.
+
+```sh
+.venv/bin/python -I experiments/w03_may_ipi.py "$D/S04audio/sw140b_Coda_27.flac" "$D/S04/sw140b_Coda_27.xls"
+```
+
+Expect 3,933 detected clicks. The positive control is **32/74** (fails the 70 % rule), with **14,937** A6/b6 candidates at 6 start times. Verdict *ABSTAIN*. We kept the failed method as frozen rather than retuning it on this clip.
+
+[Whales avoid replying within two seconds](../theories/current/reply-gap.md) uses the S19A table (download as in the [voice marker audit](#voice-marker-audit)). Standard library only; about 10 s.
+
+```sh
+python3 -I experiments/reply_direction.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect, on 10 dates:
+
+- **W (the wearer replies):** turns 144 against 291.8, O/E 0.493; overlaps O/E 1.706.
+- **N (another whale replies):** turns 144 against 287.3, O/E 0.501.
+- **Δ:** −0.016, date bootstrap −0.162 to +0.328.
+
+Verdict *A supported*. The without-sw061b and no-voice-check runs give the same verdict. A second implementation written only from the [plan](reply-direction-plan.md) reproduced the counts. The plan's criterion for the travel-time explanation had the wrong sign; see the report.
+
+## Reply direction on 2018 tags
+
+```sh
+.venv/bin/python -I experiments/reply_direction_2018.py "$D/S04"
+```
+
+Uses the 27 [S04](../SOURCES.md#s04-may-recordings) worksheets above, checked against [inputs.sha256](inputs.sha256), and `xlrd==2.0.2`. Expect:
+
+- 243 sw140b rows with blank `Focal`, dropped;
+- **W 0.629 [0.350–0.889]**;
+- **N 0.783 [0.619–1.054]**;
+- verdict *INCONCLUSIVE*;
+- the no-voice-check run: *REPLICATES*.
+
+The second implementation, written from the [plan](reply-direction-2018-plan.md), gave 0.638 and 0.810 because it uses its own random stream.
+
+## Near-coincident codas
+
+```sh
+python3 -I experiments/near_overlap.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect:
+
+- 440 near codas, 38.0 % same voice;
+- 1,866 far codas, 32.8 %;
+- Fisher p 0.02323;
+- 0 gap copies;
+- verdict *INCONCLUSIVE*.
+
+[Plan](near-overlap-plan.md).
 
 ## Buzzes during vertical travel
 
