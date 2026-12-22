@@ -111,9 +111,12 @@ Errors in each cell follow the order B, R, RB, RP, RBP.
 | Feb 17 |16/12/13/8/10|16/6/6/6/6|16/6/6/6/6|16/6/6/6/6|
 | Feb 18 |28/11/19/3/3|28/2/6/0/0|28/2/7/0/0|28/2/6/0/0|
 
-The reviewer's forest ranges were 60.6–61.9% for RB and 72.1–75.3%
-for RBP. Our pinned replay agrees on the smaller increment. The exact
-ranges differ for an unresolved reason. The three seeds reuse the same
+The reviewer's original forests (60.6–61.9% RB and 72.1–75.3% RBP)
+used balanced class weights and seeds 0–2. Our replay used no class
+weights and seeds 1–3. With the latter settings, the reviewer reproduced
+the first two gains exactly. For seed 3 the newer scikit-learn run
+gave +7.42 versus +7.63 points here, a one-clip difference.
+The three seeds reuse the same
 recordings. Neither the forest nor the peak check rules out a channel
 effect.
 
