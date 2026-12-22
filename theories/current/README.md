@@ -116,5 +116,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-647 Prior delay](prior-delay.md) | Seek switches and repeats in the same paired recordings on several dates. None of six retained recordings had both. |
 | [T-659 · Paired clan labels](clan-pairs.md) | Compare earlier timing references with their midpoint on independently assigned repertoires in new areas. |
 | [T-663 Paired endings](paired-ending.md) | Seek several dates with both outcomes in the same direction. Final gap ratio won five of nine comparisons on one date. |
+| [T-677 · Stereo delay and level](stereo-lead.md) | Obtain calibrated stereo recordings with verified timing and at least 12 changed forecasts across independent deployments. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

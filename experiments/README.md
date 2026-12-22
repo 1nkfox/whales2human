@@ -15802,3 +15802,25 @@ Excluding GAL gives 11 and 30 dates and errors .111250, .096365
 and .098735. The check verifies 7,300 draw records across both
 panels, which reuse the same samples on common dates.
 
+## Stereo delay and level
+
+[T-677 report](../theories/current/stereo-lead.md) · [Original plan](stereo-lead-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Paradise et al. S07](../SOURCES.md#s07-wham-clips) for stereo lag and energy on the linked subset. Place 1.wav through 1501.wav in `$D/S07/`.
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+
+Use S07 revision `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be`, rename the S19A table to `retag.csv` and run from the checkout with [the pinned index](recipient/wham.csv). The checker remeasures every chosen group from its source file.
+
+```sh
+python3 -IB experiments/stereo-lead.py "$D" > "$D/stereo-lead.txt"
+python3 -IB experiments/stereo-lead_check.py "$D" "$D/stereo-lead.txt"
+```
+
+Only 4 of 22 forecasts changed. Mean absolute error rose from 0.087959 to 0.140239 dB on one date.
+
