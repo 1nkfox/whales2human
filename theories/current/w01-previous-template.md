@@ -4,16 +4,16 @@
 
 [Plan](../../experiments/w01-previous-template-plan.md) (committed before any fit) · [Replay](../../experiments/README.md#w01-previous-coda-template-against-the-counting-rival) · [Scorer](../../experiments/w01_previous_template.py) · [Independent recount](../../experiments/w01_previous_template_check.py) · [Post hoc diagnostics](../../experiments/w01_previous_template_diag.py)
 
-**Inconclusive, and the gain rests on one year.** At each click from nine
+**No stable gain over the counting rival: inconclusive, and what gain there is rests on one year.** At each click from nine
 onward of a rapid coda, we forecast whether at most two clicks remain. The
 rival is [T-1177](../failed/w01-count-clock.md)'s R2. It counts clicks and
 tracks elapsed time, the current gap and recent tempo. We added what the
 **previous coda in the same recording** says: whether its opening rhythm
 matches this one, and if so whether its length puts the end within two
-clicks or already behind. Fitted on Caribbean development dates and
-tested on the Pacific, this saved **0.114 bits per coda** (3.8% of R2). Fitted
-on other Pacific years, it saved **0.143** (5.5%). Both whole-year 95%
-intervals include zero. Under the plan, that is **INCONCLUSIVE**. Most of
+clicks or already behind. On average this saved 0.114 bits per coda
+(fitted on Caribbean development dates, tested on the Pacific) and 0.143
+(fitted on other Pacific years), but it lost on more dates than it won
+(26/30 and 25/31) and both whole-year 95% intervals include zero. Under the plan, that is **INCONCLUSIVE**. Most of
 the gain comes from **1989** (five dates). Without it, the gain is about
 −0.02 in split A and +0.03 in split B. The Pattern stage's "settled" check
 **does not pass**.
@@ -58,7 +58,10 @@ within two clicks / all):
 PASS needed a positive gain with an interval above zero in both splits. A
 also fails the omit-one-year rule. The independent recount uses its own
 selection, its own linkage and a SciPy fit. It reproduces every loss and
-gain to five decimals, and also returns INCONCLUSIVE.
+gain of R2 and P, the bootstrap ranges, block removals and placebo for R2
+against P, and returns INCONCLUSIVE. (After review, its `--extra` option
+also recomputes the secondaries, the state table, dates won and lost, and
+the 1989 split below; all agree.)
 
 **Secondary (planned).** All values are R2-side gains in bits per coda,
 first split A and then B.
@@ -91,6 +94,48 @@ In B, much of it could come from the date's repertoire.
   rhythm-matched opportunities. In A, the gain is split evenly between
   matched and other opportunities (+0.056 each). The A model shifts its
   intercept for the "not matched" state as well.
+
+## After the blind review (post hoc)
+
+A reviewer subagent that did not see our reasoning reran every command and
+found no verdict-changing problem. Its points, and what we did:
+
+- **Wording.** The first version led with the average gain. It now leads
+  with "no stable gain", and the record lines were reworded to match.
+- **Half of split A's gain is not template information.** In A, +0.057 of
+  +0.114 sits at the 637 opportunities where all three template features
+  are zero. Fitting P jointly moves R2's other coefficients and its
+  intercept. With only 115 Dominica codas, that is partly recalibration.
+  The random-earlier placebo carries the same columns and averages +0.032
+  in A, so at most about +0.08 of A's gain could be about the call
+  before. No recalibration-only control was run, because it would need
+  Pacific data to set the intercept.
+- **The placebo explains more than half of B.** Its mean of +0.080 is 56%
+  of B's +0.143. The placebo pool includes the true previous coda, which
+  slightly inflates the placebo.
+- **R3 is not a stronger counter.** It scores worse than R2 on held-out
+  data, so P3's gain over R3 partly repairs R3's overfit. It is not
+  evidence against a richer counter.
+- **The planned block checks missed the dominant year.** The plan named
+  Galápagos 2013 and Ogasawara 2007–08, and removing either raises the
+  gain. The year that carries the gain is 1989. Only A's omit-one-year
+  rule caught it. B's omit-one-year range stays positive (+0.026 to
+  +0.198), because removing 1989 still leaves +0.026. The 1989 dates
+  include consecutive days (1989-05-02 and 05-03, the two best dates),
+  so they are probably one group's sequence. The year bootstrap treats
+  1989 as one cluster.
+- **S02 dates are not single recordings.** The plan's "23,284 of 23,980"
+  counts consecutive same-date rows in file order, reading the digits of
+  the 3,113 non-numeric `coda_number` values (such as `TON0001`). The
+  scorer never parses `coda_number`, so the parsing issue corrected in
+  [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599)
+  does not affect it. A "previous coda" on the same date can still come
+  from another recording or group, and nothing here separates that.
+- **Recount scope.** The recount originally covered only R2, P and the
+  verdict. It now has an `--extra` option for the secondaries and
+  diagnostics. The recount uses the same file-order rule and linkage
+  definition as the scorer, so it checks the arithmetic, not those
+  assumptions.
 
 ## What this says and does not say
 
@@ -129,4 +174,4 @@ opportunities and use the whole-encounter bootstrap. A positive interval there,
 with a sequence-specific gain above the random-earlier placebo, would pass the
 settled check for a forecast beyond counting.
 
-Related: [#1591](https://github.com/DenisSergeevitch/whales2human/pull/1591) (rhythm-matched other-year peers for W01, inconclusive; there the information is the coda's own prefix matched across years, here it is the call before in the same recording), [T-1177](../failed/w01-count-clock.md) (the rival), [T-1530](../failed/call-memory.md), [#422](https://github.com/DenisSergeevitch/whales2human/pull/422), [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111), [#593](https://github.com/DenisSergeevitch/whales2human/pull/593), [#1170](https://github.com/DenisSergeevitch/whales2human/pull/1170) (forecasting the next coda's kind or count at its start on S01/S19A; none asks whether that history adds to an in-call stopping model, and none uses S02), [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) (W01 length ceiling).
+Related: [#1591](https://github.com/DenisSergeevitch/whales2human/pull/1591) (rhythm-matched other-year peers for W01, inconclusive; there the information is the coda's own prefix matched across years, here it is the call before in the same recording), [T-1177](../failed/w01-count-clock.md) (the rival), [T-1530](../failed/call-memory.md), [#422](https://github.com/DenisSergeevitch/whales2human/pull/422), [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111), [#593](https://github.com/DenisSergeevitch/whales2human/pull/593), [#1170](https://github.com/DenisSergeevitch/whales2human/pull/1170) (forecasting the next coda's kind or count at its start on S01/S19A; none asks whether that history adds to an in-call stopping model, and none uses S02), [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) (W01 length ceiling). Added after review: [#206](https://github.com/DenisSergeevitch/whales2human/pull/206) (does the W01 slowdown track annotation batch or clan; bears on the annotation-habit rival here), [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) (opening tempo and Pacific closing slowdown by clan) and [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) (another whale's call does not change a call's ending). None uses the previous coda as a feature.

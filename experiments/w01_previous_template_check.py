@@ -98,7 +98,17 @@ def feats(c, prev, model):
                np.log(np.mean(g[j - 5:j - 2])), np.log(eb + cur)]
         # the scorer's bins start at 10 (9 is the reference); drop the j==9 column
         row = row[1:]
-        if model == "P":
+        if model in ("W", "PW"):
+            row.append(float(cur >= 0.1))
+        if model in ("R3", "P3"):
+            lc = np.log(cur)
+            row += [lc, lc * (j - 9), lc * lc]
+        if model == "P0":
+            h = a0 = e0 = 0.0
+            if prev is not None:
+                h = 1.0; a0 = float(j <= prev[0] <= j + 2); e0 = float(prev[0] < j)
+            row += [h, a0, e0]
+        if model in ("P", "PW", "P3"):
             m = a = e = 0.0
             if prev is not None:
                 npv, gp = prev
@@ -200,6 +210,45 @@ def main():
         print(f"placebo {name} ({draws} draws): mean {pg.mean():+.5f}, share >= observed {np.mean(pg >= gains[name]):.3f}")
     v = "PASS" if all(oks) else "FAIL" if any(fails) else "INCONCLUSIVE"
     print("recount verdict:", v)
+    if "--extra" in sys.argv:
+        extra(dom, pac)
+
+
+def extra(dom, pac):
+    """Post hoc, added after the blind review: secondaries and diagnostics."""
+    print("\n-- extra (post hoc after review) --")
+    for name, codas in (("Dominica", dom), ("Pacific", pac)):
+        st = defaultdict(lambda: [0, 0])
+        for c in codas:
+            prev = c["prev"]
+            g = c["g"]; n = len(g) + 1
+            for j in range(9, n + 1):
+                if prev is None:
+                    k = "none"
+                else:
+                    npv, gp = prev
+                    m = False
+                    if npv >= 9:
+                        d = [abs(np.log(g[i] / gp[i])) for i in range(min(j - 1, npv - 1)) if gp[i] > 0]
+                        m = bool(d) and np.median(d) <= 0.20
+                    k = ("unmatched" if not m else "match-ahead" if j <= npv <= j + 2
+                         else "match-exceeded" if npv < j else "match-more")
+                st[k][0] += 1; st[k][1] += int(n - j <= 2)
+                if g[j - 2] >= 0.1:
+                    break
+        print(f"{name} states:", ", ".join(f"{k} {v[1]}/{v[0]}" for k, v in sorted(st.items())))
+    for name in ("A", "B"):
+        L = {m: per_date(pac, split(name, dom, pac, m, "prev")) for m in ("R2", "P", "P0", "W", "PW", "R3", "P3")}
+        days = sorted(L["R2"])
+        mean = {m: np.mean([L[m][d] for d in days]) for m in L}
+        print(f"{name}: " + ", ".join(f"{m} {mean[m]:.5f}" for m in L))
+        for b, a in (("R2", "P0"), ("R2", "W"), ("P", "PW"), ("R3", "P3")):
+            print(f"  {b}-{a} {mean[b] - mean[a]:+.5f}")
+        diff = {d: L["R2"][d] - L["P"][d] for d in days}
+        won = sum(v > 1e-12 for v in diff.values()); lost = sum(v < -1e-12 for v in diff.values())
+        c89 = sum(v for d, v in diff.items() if d.startswith("1989")) / len(days)
+        rest = np.mean([v for d, v in diff.items() if not d.startswith("1989")])
+        print(f"  R2-P won/lost {won}/{lost}; 1989 contribution {c89:+.5f}; gain without 1989 {rest:+.5f}")
 
 
 if __name__ == "__main__":

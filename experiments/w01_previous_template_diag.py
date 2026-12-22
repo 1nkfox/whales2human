@@ -1,7 +1,8 @@
 """Post hoc diagnostics (run after the frozen verdict) for w01_previous_template.py.
 
 Per-year gains, the dates that dominate, coda weighting, and where the gain
-sits (W01 trigger clicks vs other opportunities). Not part of the verdict.
+sits (rhythm-matched template opportunities vs all others; docstring
+corrected after review). Not part of the verdict.
 
 python3 -I experiments/w01_previous_template_diag.py --dominica S01/sperm-whale-dialogues.csv --pacific S02/pacific_coda_data.csv
 """

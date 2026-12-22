@@ -37787,7 +37787,11 @@ also needs SciPy. No manual steps. S02 row order is taken as recording order
 python3 -I experiments/w01_previous_template.py --dominica "$S01" --pacific "$S02"
 python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50
 python3 -I experiments/w01_previous_template_diag.py --dominica "$S01" --pacific "$S02"   # post hoc
+python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50 --extra             # post hoc, after review
 ```
+The `--extra` run (added after review) also recomputes P0, W, PW, R3 and P3,
+the template-state table, dates won and lost (26/30, 25/31) and the 1989
+split (+0.13492 and +0.11926; without 1989 −0.02347 and +0.02587).
 The scorer takes about a minute with 200 placebo draws (`--placebo 0` skips
 them). Expect 115 Dominica and 354 Pacific codas, R2 3.00358 and P 2.89003
 (gain +0.11355, year interval −0.17102 to +0.53163) in A, R2 2.59794 and P
