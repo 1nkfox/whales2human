@@ -169,5 +169,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-904 · DTAG frame QC](frame-qc.md) | Independent mount and motion labels for gradual changes and concurrent turns. |
 | [T-910 · Wearer codes](other-role.md) | Timed five-click labels and identified partners on independent dates. Three forecasts lost to a training median in 32 examples. Four still lack coverage. |
 | [T-916 · First gaps and acceleration](step-radius.md) | The 1.25% timing gain remains uncertain. Test new dates with assigned sources and synchronized tags. The ratio alone has no unique interpretation. |
+| [T02 · First mark from earlier calls](first-mark-history.md) | Which of two parallel peak sequences agrees with an independent direct arrival? |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

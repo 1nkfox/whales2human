@@ -1103,3 +1103,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#917](https://github.com/DenisSergeevitch/whales2human/pull/917). No discovery changed. [Only six of 21 complete links](theories/failed/pre-entry-cues.md) had the three marks in time on both tags. This limits a retrospective cue test on reused records.*
 
+*Reviewed 2026-12-21 in [#919](https://github.com/DenisSergeevitch/whales2human/pull/919). No discovery changed. [First-mark recovery](theories/current/first-mark-history.md) worked on isolated worksheet labels. Even at 0.10 ms error, 10/16 searches admitted two parallel peak sequences with conflicting first times. No direct arrival or caller was verified.*
+
