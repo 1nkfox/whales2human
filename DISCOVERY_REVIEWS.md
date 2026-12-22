@@ -376,3 +376,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#327](https://github.com/DenisSergeevitch/whales2human/pull/327) by @ildarshidullin-png. No discovery changed. [T-327](theories/failed/rhythm-peak-change.md) · The conditional change in a recorded spectral peak concerns a different outcome from W03’s paired timing.*
 
+*Reviewed 2026-12-20 in [#328](https://github.com/DenisSergeevitch/whales2human/pull/328) by @ildarshidullin-png. No discovery changed. [T-328](theories/failed/overlap-gap-repair.md) · An interval in the next annotated coda tests neither W03’s onset order nor a continuation of the current train.*
+
