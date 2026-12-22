@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1700](https://github.com/DenisSergeevitch/whales2human/pull/1700).* No discovery changed. The [advance-warning sensitivity](theories/current/w01-tail-omission.md) bounds hypothetical final-mark corrections on spent dates. The inclusive W01 comparison and actual frequency of omissions are outside its scope.
