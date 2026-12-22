@@ -918,3 +918,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#738](https://github.com/DenisSergeevitch/whales2human/pull/738). No discovery changed. [T-738](theories/current/own-cycle-2018.md) reproduced [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516)'s transfer of T-465's own-cycle model to the 2018 tags and matches #516 except E_rot (hazard ratio 0.68; our clip jackknife 0.43–1.06 includes 1). Its caller, running-coda and same-cluster checks are sensitivity analyses on data #516 had already analysed: #516 was public before this plan froze. The own pause's share of the shortage is undetermined, and the result is an association with annotated coda ends, not a real-time forecast.*
 
+*Reviewed 2026-12-21 in [#739](https://github.com/DenisSergeevitch/whales2human/pull/739). No discovery changed. [T-739 Donor switch](theories/failed/donor-switch.md) found larger errors for both buzz sources than for prior motion alone in one recording period.*
+
