@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1442 · Hush, then call](hush-then-call.md) | On seven unused tags a listed coda came only after leaving the surface in 7 of 22 dives, only before in 1 (p = .035). Calls after hold, silence before does not. Score 133a/b with pressure next. |
+| [T-1442 · Hush, then call](hush-then-call.md) | On seven unused tags a listed coda came only after leaving the surface in 7 of 22 dives, only before in 1 (p = .035). Calls after hold, silence before does not. Test calls after alone on new dates with pressure. |
 | [T-1388 · The last gap of a call](last-gap.md) | Slow endings are loosely tied to the opening in two seas. Separately, in Dominica calls without a slow ending the last gap stays alike within one caller for seconds. Find slow endings with known callers. |
 | [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |

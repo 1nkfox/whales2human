@@ -45,5 +45,6 @@ The minute around the estimate is left out. Before means 150 to 30 s before it, 
 
 ## What would settle it
 
-133a and 133b (12 May 2016) have pressure on both whales and a [frozen plan](https://github.com/Danikanik/whales2human/blob/research/last-minute-new-pair/experiments/last-minute-new-pair/plan.md). They were kept out of this test.
-Beyond that, someone with the audio should check the last minutes at the surface for codas that the table lacks.
+133a and 133b (12 May 2016) were kept out of this test for a [plan of their own](https://github.com/Danikanik/whales2human/blob/research/last-minute-new-pair/experiments/last-minute-new-pair/plan.md) about leaving together. It gave no verdict ([#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452)): they never left together after a shared stay.
+Their single departures, counted after that score, have a coda in the two minutes after in 2 of 10, against 0.6 at random times.
+New dates with pressure are needed, frozen on "calls after" alone. Someone with the audio should check the last minutes at the surface for codas that the table lacks.

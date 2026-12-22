@@ -1053,7 +1053,7 @@
 | T02 | [Movement before an exchange](theories/current/pair-motion.md), open | Seek independently identified switches and same-caller repetitions with clear earlier controls on synchronized tags. | @artkruglov with OpenAI Codex · [#1375](https://github.com/DenisSergeevitch/whales2human/pull/1375) |
 | T-1376 | [Does the last dive count more?](theories/current/dive-memory.md) | Repeat the unchanged score on new warm-water tags, one per date. Position and prey echoes, to tell a food layer from the whale's own habit. | @Danikanik · [#1376](https://github.com/DenisSergeevitch/whales2human/pull/1376) |
 | T-1387 | [Back to the depth of a good hunt?](theories/failed/good-hunt.md), retired | Freeze the opposite prediction, more buzzes and a larger change of depth, on new tags with buzz marks. Use the depth of each buzz. | @Danikanik · [#1387](https://github.com/DenisSergeevitch/whales2human/pull/1387) |
-| T-1442 | [Hush, then call](theories/current/hush-then-call.md) | Score 133a/b with pressure by its frozen plan. Check the audio for unlisted codas in the last minutes at the surface. | @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) |
+| T-1442 | [Hush, then call](theories/current/hush-then-call.md) | New dates with pressure, frozen on calls after alone (133a/b gave no verdict, #1452). Check the audio for unlisted codas in the last minutes at the surface. | @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
