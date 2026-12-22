@@ -1935,3 +1935,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
+*Reviewed 2026-12-22 in [#1279](https://github.com/DenisSergeevitch/whales2human/pull/1279). No discovery changed. The [T-515 audit](theories/failed/buzz-ceiling.md) bounds one adjustment on reused pairs. It supplies no independent listener evidence.*
