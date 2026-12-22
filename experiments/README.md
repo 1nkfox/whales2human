@@ -5588,6 +5588,43 @@ gain is C loss minus F loss. Matched row is the other B case in
 the local comparison. The summary's bound gives the slope of loss at
 zero, best nonnegative coefficient and resulting saving.
 
+## Buzzes and depth intervals
+
+[T-1166 result](../theories/failed/buzz-interval.md) · [Plan and hashes](buzz-interval-plan.md)
+· [#1166](https://github.com/DenisSergeevitch/whales2human/pull/1166)
+
+Set `D` to a writable folder outside the checkout. Save Isojunno's
+[Manuscript_mtab_etab.Rd](../SOURCES.md#s148m-norwegian-minute-records)
+(CC BY 4.0) and Wensveen et al.'s
+[Supplementary_data.Rdata](../SOURCES.md#s160w-norway-2019-paired-tags)
+(revision `0a36e4c7cccc514bf19796b3ae5f087bda9d4904`, separate data
+licence unclear) there under those names. Use Python 3.11 in a clean
+environment. From the repository root run
+
+```sh
+python -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 scipy==1.16.2
+python -I experiments/buzz_interval.py "$D" "$D/cases.csv"
+python -I experiments/buzz_interval_check.py "$D" "$D/cases.csv"
+python -I experiments/buzz_interval_scale.py "$D/cases.csv"
+```
+
+Both readers check SHA-256 before parsing. Expected POSIXct/POSIXt
+warnings leave numeric Unix seconds. The scorer checks 60 s spacing,
+tag day and contiguous row names. It writes all 2,450 decisions,
+including misses, and the clock changes in `cases.-15.csv` and
+`cases.+15.csv`. Keep all three private. In the main CSV, `ar` is the R
+row of A's cue minute and `br` is B's decision row. The next row of B
+gives the endpoint. Group consecutive `br` within B to count runs.
+
+Expect 1,325 training cases, H/C/F scores 121.343954 / 132.743610 /
+134.549403 and 916 of 1,999 rotations at least as good as observed.
+The checker rebuilds both sets from the source tables, finds neighbours
+with a heap and interpolates the limits directly. It checks every test
+locator, flag, depth change, q, interval and loss. Both implementations
+give zero for the best planned hindsight coefficient. The separate
+post hoc scale check gives a = .8904617, b = 0, score 130.9418324.
+No manual selections or new audio annotations.
+
 ## Midpoint forecast
 
 [T-91](../theories/failed/midpoint.md) reuses only the [S01 dialogues](../SOURCES.md#s01-dominica-dialogues).

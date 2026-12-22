@@ -1401,6 +1401,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1088](https://github.com/DenisSergeevitch/whales2human/pull/1088). No discovery changed. [T-1088](theories/failed/buzz-depth-pull.md) raised one-minute depth error overall. The [within-stretch check](theories/failed/buzz-depth-pull.md#did-the-right-buzz-matter-in-the-right-minute) left the timing gain on 186b uncertain. Corrected one prior-movement count. Reception remains unknown. No progress check changed.*
 
+*Reviewed 2026-12-22 in [#1166](https://github.com/DenisSergeevitch/whales2human/pull/1166). No discovery changed. [T-1166](theories/failed/buzz-interval.md) covered more movements but worsened the interval score on all four reused pairs. Reception remains unverified.*
+
 *Reviewed 2026-12-21 in [#851](https://github.com/DenisSergeevitch/whales2human/pull/851). No discovery changed. The [third-click minimum](theories/failed/tick-lock.md) fails in four-click catalogues and does not test the existing fourth-click forecast or any listener response. The revised checker allows missing types when pooling. No eligible type was missing in either archive.*
 
 *Reviewed 2026-12-21 in [#854](https://github.com/DenisSergeevitch/whales2human/pull/854). No discovery changed. [T-854](theories/current/week-apart.md) compares archive schedules. The direction changes with the spacing rule.*
