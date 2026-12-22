@@ -330,6 +330,17 @@ def challenge(root,bank):
         folds = predictive(train,test,False)
         gain_parts(folds,lambda r:r.u.count!=r.v.count)
         gain_parts(folds,lambda r:r.u.count!=r.p.count)
+        if test is train:
+            # Reviewer check. Allocate the full date-balanced saving before refitting.
+            parts = [(r,(err[1]**2-err[2]**2)/len(group)/len(folds))
+                     for _,group,errors in folds for r,err in zip(group,errors)]
+            single = [g for r,g in parts if r.v.line==3232]
+            rest = [g for r,g in parts if r.u.count!=r.p.count and r.v.line!=3232]
+            assert len(single)==1 and len(rest)==4
+            net = sum(g for r,g in parts)
+            shares = [float(sum(z)/net) for z in (single,rest)]
+            assert .97421 < shares[0] < .97423 and .01491 < shares[1] < .01493
+            print('share of net gain for 3232 and four other mismatches',shares)
         for tag,group,e in folds:
             for r,err in zip(group,e):
                 if r.u.count!=r.p.count or r.v.line in (3232,3901,3906):

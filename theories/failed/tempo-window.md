@@ -4,7 +4,7 @@ T02 · Failed forecast and selection audit · @ZabelinK with OpenAI Codex
 
 B makes a coda. A makes one of the same type. At B's next marked start, does knowing how long A took help forecast how long B will take?
 
-Adding the other role's duration to a forecast based on the starter's history **cut mean squared error by 33% on the development dates and increased it by 5% on later dates**. Five development cases with different supplied click counts for the two older codas accounted for 98.9% of the net saving. No such case appeared on the primary later dates. The largest apparent gain tells us little about pace at fixed count.
+Adding the other role's duration to a forecast based on the starter's history **cut mean squared error by 33% on the development dates and increased it by 5% on later dates**. One start on 106a, line 3232, supplied **97.4% of the development saving**. Removing that start from training and scoring reduces the saving from 33.0% to 9.1%. Both panels reuse dates already studied.
 
 This started from a narrower problem. [#473](rubato-pull.md) used an overlapping call as a control. The outcome duration decides how much time that call has to start. Substituting the previous duration changes five cases and reverses the fitted comparison. That reversal fails its stability checks. Neither forecast rescues the original prediction.
 
@@ -46,7 +46,9 @@ Fit on the development dates, leaving out the scored date during development. Av
 
 We required at least 1% less squared error than both alternatives on both panels, improvement against history after each test date omission, no loss in absolute error and at least five dates. The later panel fails. Leaving out one date at a time with forecasts fixed, the change in later squared error against history ranges from a 10.08% loss to a .56% saving.
 
-**Count can masquerade as pace.** After seeing the result, split the .057567 s² development saving by whether b0 and a1 have the same supplied click count. Five unequal cases on four dates contribute .056942 s². One of those cases has 23 and 10 reported clicks under the same type, followed by five clicks. Refit on equal counts and the result barely beats repetition in development (.010744 vs .010746 s²), with worse absolute error. Once both past counts enter the regression, adding the duration difference increases both errors on both panels. A count field can disagree with the marked gaps. We retain questionable rows in the primary analysis and check exclusions separately.
+**One extreme start dominates the saving.** After scoring, we split the .057567 s² development saving by whether b0 and a1 have the same supplied click count. Five unequal cases contributed .056942 s² (98.9%). On 106a, two older calls labelled 10i had 23 and 10 reported clicks. B then made a five-click 5R1 at line 3232. Both models overpredicted its .3271 s duration, by 1.834 s for history and 1.478 s with a1. This was one of three starts on one of seven dates, giving it weight 1/21. Its reduction in squared error alone contributed .056083 s² (97.4%). The other four unequal cases together supplied 1.5%. There were no unequal cases among the primary later inputs. This one start cannot tell us whether count differences generally look like pace matching.
+
+Refit on equal counts and the result barely beats repetition in development (.010744 vs .010746 s²), with worse absolute error. Once both past counts enter the regression, adding the duration difference increases both errors on both panels. A count field can disagree with the marked gaps. We retain questionable rows in the primary analysis and check exclusions separately.
 
 ## Why even a good match can lose a forecast
 
