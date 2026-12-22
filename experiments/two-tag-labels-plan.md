@@ -377,3 +377,9 @@ No rule, threshold or unit above was changed to rescue a result.
    prints all three references and each S2 version. It does not
    change the score stage, whose output is byte-identical. S3 and the
    pulse intervals rest on open #748 and are marked provisional on it.
+8. **#748 merged (2026-12-22, wording only).** [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
+   was merged on 2026-12-22, and its [replay](README.md#caller-from-tag-audio)
+   writes the same `views.csv` (SHA-256 prefix `947bf8b2`) that S3 and the
+   pulse intervals read, so they are no longer provisional. Item 7 is kept
+   as written; no rule, unit or number changed
+   ([#1238](https://github.com/DenisSergeevitch/whales2human/pull/1238)).
