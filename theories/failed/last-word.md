@@ -1,8 +1,8 @@
-# T-NNNN · Does anything announce that an exchange of calls is about to end?
+# T-1607 · Does anything announce that an exchange of calls is about to end?
 
 **Not shown, and for speed the answer is close.** People slow down on the last word before a pause. Sperm whales do not do this with their calls: the last call before a silence was as long as other late calls of the same whale and type, to within 3%. It was not of another type more often either, and the whale that opened the exchange did not get the last word more often. In these recordings exchanges simply run out.
 
-2026-12-22 · exploratory, on spent dates · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/last-word/plan.md) frozen in [6f11257](https://github.com/boris-timofeenko/whales2human/commit/6f112573b1683d62a17162576e95bb84f4f2a6b8) before any last call was compared with other calls · [Output](../../experiments/last-word/results/)
+2026-12-22 · exploratory, on spent dates · @boris-timofeenko · [#1607](https://github.com/DenisSergeevitch/whales2human/pull/1607) · [Plan](../../experiments/last-word/plan.md) frozen in [6f11257](https://github.com/boris-timofeenko/whales2human/commit/6f112573b1683d62a17162576e95bb84f4f2a6b8) before any last call was compared with other calls · [Output](../../experiments/last-word/results/)
 
 ## Why ask
 
