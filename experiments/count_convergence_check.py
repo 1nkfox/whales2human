@@ -88,6 +88,8 @@ for mode in ("main", "0.5", "2", "10"):
     n = sizes if mode == "main" else {
         k: v-sum(g*1000 <= Decimal(mode) for g in gaps[k]) for k, v in sizes.items()}
     checked = Counter()
+    observed, shuffled = Counter(), Counter()
+    partial = partial_null = F()
     details = defaultdict(list)
     steps = defaultdict(list)
     for (day, rec), triples in events.items():
@@ -99,10 +101,15 @@ for mode in ("main", "0.5", "2", "10"):
                           for value, others in zip(score(original), zip(*choices)))
             assert expected.pop((mode, (p, a, b))) == original+delta
             checked["step"] += 1
+            partial += score(original)[1]
+            partial_null += score(original)[1]-delta[1]
             if n[p] != n[a]:
                 other = [n[y] for x, y, _ in triples if roles[x] == roles[p]
                          and roles[y] == roles[a] and n[x] == n[p] and n[y] != n[p]]
                 edges = [score((n[p], cue, n[b]))[0] for cue in other]
+                observed[score(original)[0]] += 1
+                for sign_value, freq in Counter(edges).items():
+                    shuffled[sign_value] += F(freq, len(edges))
                 steps[day].append(score(original)[0]-F(sum(edges), len(edges)))
             if any(v == p and w == a for _, v, w in triples):
                 continue
@@ -125,6 +132,8 @@ for mode in ("main", "0.5", "2", "10"):
                     chance = F(sum(map(gradual, ref)), len(ref))
                     details[day].append((p, delta[0], bounded, chance, actual))
     print("verified", mode, checked)
+    print("unequal steps", mode, [(s, observed[s], float(shuffled[s])) for s in (1, 0, -1)],
+          "partial (all)", partial, float(partial_null))
     for panel in panels:
         ds = panel.split()
         flat = [r for d in ds for r in details[d]]
