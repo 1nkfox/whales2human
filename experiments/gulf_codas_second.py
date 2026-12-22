@@ -3,8 +3,8 @@
        python3 -I experiments/gulf_codas_second.py
 
 The second look of gulf-codas-second.md. --draw writes sheets of twelve pictures and the truth, --join puts the answers of the
-judges beside the truth into gulf-codas-second.csv, and no flag counts joins, order and the W01 rule among confirmed calls.
-Needs numpy. --draw also needs scipy, matplotlib and the `flac` program.
+judges beside the truth into gulf-codas-second.csv, and no flag counts joins, order and the W01 rule among confirmed calls, and
+where one rhythm of 7 July returns. Needs numpy. --draw also needs scipy, matplotlib and the `flac` program.
 """
 
 import csv
@@ -151,6 +151,35 @@ def score():
         some = [f for v in runs.values() for f in W.forecasts(v)]
         peer = [f for f in some if f[1] == f[1]]
         print(f"W01, runs {name}: {sum(map(len, runs.values()))} on {len(runs)} dates, forecasts {len(some)}, right {sum(f[0] for f in some)}; matched {len(peer)}, right {sum(f[0] for f in peer)}, peers {sum(f[1] for f in peer):.2f}")
+
+    runs = {}
+    for h, v in G.load(lead=-99).items():
+        for q in v:
+            g = [round(x, 7) for x in np.diff(q[3])]
+            pace = W.W01["opening"](g)
+            if pace is not None:
+                runs.setdefault(h[:10], []).append((g, pace, of(h, q)))
+    part = {k: [] for k in (2, 1, 0)}
+    for v in runs.values():
+        for f, who in zip(W.forecasts([r[:2] for r in v]), [r[2] for r in v if W.cross(r[0])]):
+            if f[1] == f[1]:
+                part[who].append(f[0] - f[1])
+    print("W01, where the gain of test 3 comes from:", "; ".join(f"{k} judges yes: {len(x)} matched, {sum(x):+.2f} right over peers" for k, x in part.items()))
+    print("rhythm of a close pair and two wide gaps, no judge needed: that rhythm / all four-click calls")
+    for name, path in (("7 July", G.HERE / "gulf-codas-7july.csv"), ("40 hours", G.CALLS)):
+        n, a = pair_and_two(path)
+        print(f"  {name}: {sum(a.values())} / {sum(n.values())};", ", ".join(f"{h[5:16]} {a[h]} / {n[h]}" for h in sorted(a) if a[h]))
+
+
+def pair_and_two(path):
+    """Four-click calls in each hour, and those with gaps of about 40, 270 and 240 ms."""
+    n, a = Counter(), Counter()
+    for r in csv.DictReader(open(path)):
+        if r["kind"] == "coda" and r["clicks"] == "4":
+            g = [float(x) for x in r["gaps_ms"].split()]
+            n[r["hour"]] += 1
+            a[r["hour"]] += all(lo <= x <= hi for x, (lo, hi) in zip(g, ((36, 65), (215, 300), (170, 290))))
+    return n, a
 
 
 if __name__ == "__main__":
