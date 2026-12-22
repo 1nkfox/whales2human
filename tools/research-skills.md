@@ -10,8 +10,9 @@ Provide offline guidance for hypothesis design, critical appraisal, power planni
 
 The existing [autoresearch entry](../.agents/skills/autoresearch/SKILL.md)
 routes to five short instructions as needed. They work as plain text in a clone.
-Claude clients can use the relative .claude/skills link. Clients without
-automatic discovery can open the same SKILL.md files directly.
+The five guides live only in `.agents/skills/` as regular files.
+Clients without automatic discovery can open the linked SKILL.md files
+directly. There is no separate Claude directory or symbolic link.
 
 - [Hypotheses](../.agents/skills/hypothesis-generation/SKILL.md) turns a rival into a testable disagreement.
 - [Power](../.agents/skills/statistical-power/SKILL.md) checks independent support and plans a simulation.
