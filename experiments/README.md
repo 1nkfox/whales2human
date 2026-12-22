@@ -31580,3 +31580,30 @@ Standard library only; we used Python 3.14.10 and it takes about six seconds wit
 Three implementation choices are not spelled out in the plan: gaps are rounded to 7 decimals before the cut-offs, a duplicate view needs every gap within strictly < 2 ms, and the S01 implementation check applies no row checks. An independent second implementation written from the plan tested each alternative (≤ 2 ms, 2.1 ms, 5 ms; no rounding; row checks on) and every count stayed the same. It also reproduced every number above and both CSV checksums. A second analyst, @siriusfreak, [replayed this script and a separately written reader](https://github.com/DenisSergeevitch/whales2human/pull/28#issuecomment-7888222569) and matched all 24 sharp cases and both checksums.
 
 The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` for cases, `00b83d9c…e195` for the per-date table). They are derived from S28V and carry its CC BY 4.0 licence; credit Vachon et al. 2022. The Mediterranean counts are derived from S28M and carry CC BY-SA 4.0. The `expected_sixths` column works as in [fourth-by-day.csv](fourth-by-day.csv): divide its sum by six. The `unit` column of the cases table shows `SGUnit`, or `FVUnit` where `SGUnit` is blank; it is descriptive and left unchanged so the checksum holds. Use `--units` for both columns as recorded.
+
+## T-1265 Buzz timing and backtracking
+
+[Plan](buzz-retrace/plan.md) · [Results and exclusions](../theories/failed/buzz-retrace.md)
+· [Wensveen et al. S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the repository root with uv and Python 3.14.2, keep the data and
+case list outside the checkout. Both programs verify the release SHA-256.
+The R time-class warnings are expected. The programs use numeric UTC seconds.
+
+```sh
+D="$(mktemp -d)"
+F="$D/Supplementary_data.Rdata"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$F"
+uv venv --python 3.14.2 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 scipy==1.18.1 xarray==2026.12.0
+"$P" -I experiments/buzz-retrace/score.py "$F" "$D/cases.csv"
+"$P" -I experiments/buzz-retrace/check.py "$F" "$D/cases.csv"
+```
+
+Expect RETIRE, 91/318 later vs 80/316 earlier, H/C/F losses
+.561584/.567091/.566124, rotation tail .346. The checker independently
+joins timestamps, computes backtracking from excess travel over net
+displacement and refits by BFGS. Expect 634 windows, 171 hits and
+520 distinct marked minutes. No manual labels. In the CSV, lastA and
+startB are R row names for A's second minute and B's first forecast
+minute. Filter miss=True for all 201 timing-model errors at 50%.

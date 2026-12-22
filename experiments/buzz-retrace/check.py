@@ -83,7 +83,8 @@ def rebuild(data):
                     and np.isfinite(pre).all()
                     and all(v.use == 1 for v in focal[j - 7 : j - 4])
                 )
-                marks.add(donor[i - 2 + int(pos[1])].Index)
+                mark = donor[i - 2 + int(pos[1])].Index
+                marks.add(mark)
                 future.update(v.Index for v in focal[j : j + 3])
                 c = h + extra + [lag[i], abs(r.depth_first - donor[i].depth_first)]
                 rows.append(
@@ -97,6 +98,10 @@ def rebuild(data):
                         "hit": retraced(depth[3:]),
                         "pre": retraced(pre),
                         "prior": retraced(depth[:4]),
+                        "mark": mark,
+                        "margin": min(
+                            i - 5, j - 5, len(donor) - 1 - i, len(focal) - 1 - j - 3
+                        ),
                         "own": h,
                         "both": c,
                     }
@@ -132,7 +137,7 @@ def check(source, output):
         raise ValueError("Wrong S160W release")
     d = rebuild(rdata.read_rda(source))
     saved = pd.read_csv(output).sort_values("startB").reset_index(drop=True)
-    for col in d.columns.drop(["own", "both"]):
+    for col in d.columns.drop(["own", "both", "margin", "mark"]):
         np.testing.assert_array_equal(d[col], saved[col])
     for key in d.pair.unique():
         test = d.pair.to_numpy() == key
@@ -147,6 +152,12 @@ def check(source, output):
     np.testing.assert_array_equal((d.F >= 0.5) != d.hit, saved.miss)
     loss = -np.log(1 - d[list("HCF")].sub(d.hit, axis=0).abs())
     print(len(d), "windows", d.hit.sum(), "hits", loss.groupby(d.pair).mean().mean())
+    print("Miss counts", ((d[list("HCF")] >= 0.5).ne(d.hit, axis=0)).sum())
+    for name, keep in [
+        ("single use", ~d.mark.duplicated(keep=False)),
+        ("interior", d.margin >= 10),
+    ]:
+        print(name, keep.sum(), loss[keep].groupby(d.pair).mean().mean())
 
 
 if __name__ == "__main__":
