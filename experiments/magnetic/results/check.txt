@@ -1,0 +1,6 @@
+Pacific       tempo rank link +0.160  p 0.1969
+Pacific       count rank link +0.042  p 0.7484
+Mediterranean tempo rank link -0.160  p 0.1906
+Mediterranean count rank link +0.201  p 0.1736
+Dominica      tempo rank link -0.067  p 0.5881
+Dominica      count rank link +0.211  p 0.0833
