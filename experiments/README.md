@@ -46,6 +46,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1155 · Spectrum at matched depths](matched-phase.md)
 
+[T-1183 · Within-day rhythm dispersion](juvenile-support.md)
+
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
 ## Ten forecasts of another whale's next action
