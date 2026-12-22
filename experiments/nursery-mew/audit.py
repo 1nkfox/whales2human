@@ -12,6 +12,7 @@ from pathlib import Path
 import fitz
 
 EXPECTED = "23b02be5f3fde2b41ca7437d6708f29af1fcdfebb6207e6cba1f4f72d051a7f3"
+LANDSCAPE = "3492c5d8184bfea3c84e26cd82d7c890430830779e86e67ea7604a08f7f8898a"
 YEAR = re.compile(r"20[12]\d")
 CLOCK = re.compile(r"(\d?\d)[:h](\d\d)([ap])m", re.I)
 
@@ -31,8 +32,9 @@ def norm(s):
 
 
 def two_parses(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != EXPECTED:
-        raise ValueError("not the pinned journal PDF")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest not in (EXPECTED, LANDSCAPE):
+        raise ValueError("not a pinned journal PDF")
     # Tables on PDF pages 24-27 are turned sideways. The printed year identifies
     # a row; column limits are in native PDF coordinates, specified for this hash.
     columns = [(680,710),(652,675),(510,627),(420,511),(355,420),(309,351),
@@ -41,6 +43,17 @@ def two_parses(path):
     with fitz.open(path) as doc:
         for page in list(doc)[23:27]:
             words = page.get_text("words")
+            # The publisher's second PDF has landscape-oriented supplement pages.
+            if digest == LANDSCAPE:
+                cols = [(70,101),(102,141),(142,278),(279,380),(381,449),(450,510),
+                        (511,539),(540,592),(593,640),(641,683),(684,730)]
+                years = sorted((w for w in words if YEAR.fullmatch(w[4]) and 70<w[0]<101),
+                               key=lambda w:w[1])
+                for yr in years:
+                    row = sorted((w for w in words if abs(w[1]-yr[1])<1.6),key=lambda w:w[0])
+                    coord.append(tuple(norm(" ".join(w[4] for w in row if lo<w[0]<hi))
+                                       for lo,hi in cols))
+                continue
             for y in (w for w in words if YEAR.fullmatch(w[4]) and 680<w[1]<710):
                 row = sorted((w for w in words if abs(w[0]-y[0])<1.6),key=lambda w:-w[1])
                 coord.append(tuple(norm(" ".join(w[4] for w in row if lo<w[1]<hi))
@@ -150,6 +163,7 @@ GROUP_START = {
 
 
 def main_native(path):
+    landscape = hashlib.sha256(path.read_bytes()).hexdigest() == LANDSCAPE
     result = []
     with fitz.open(path) as doc:
         for index in (6, 7):
@@ -157,15 +171,23 @@ def main_native(path):
             words = page.get_text("words")
             lines = (shape["rect"] for shape in page.get_drawings())
             dividers = sorted({round(r.y0, 1) for r in lines
-                               if r.width > 4 and r.height < 1.6 and r.x0 < 134 and r.x1 > 113})
-            expected = ([162.7, 176.9, 215.2, 609.0] if index == 6 else [124.8, 208.4, 384.3])
+                               if r.width > 4 and r.height < 1.6
+                               and r.x0 < (100 if landscape else 134) and r.x1 > 113})
+            if landscape:
+                expected = [113.5, 129.0, 171.0, 602.2] if index == 6 else [72.0, 163.5, 356.1]
+                roles = ((140, 315), (340, 515))
+                ylo, yhi = (171, 700) if index == 6 else (72, 517)
+            else:
+                expected = [162.7, 176.9, 215.2, 609.0] if index == 6 else [124.8, 208.4, 384.3]
+                roles = ((145, 300), (326, 480))
+                ylo, yhi = (215, 710) if index == 6 else (125, 530)
             if dividers != expected:
                 raise ValueError(f"Table 2 posture dividers changed on page {index+1}")
-            for role, (xlo, xhi) in zip(ROLES, ((145, 300), (326, 480))):
+            for role, (xlo, xhi) in zip(ROLES, roles):
                 for x, y, _, _, token, *_ in words:
                     if not (xlo <= x < xlo+10 and token in ("1", "2", "3")):
                         continue
-                    if not (215 <= y < 710 if index == 6 else 125 <= y < 530):
+                    if not (ylo <= y < yhi):
                         continue
                     cells = sorted((w[0], w[4].upper()) for w in words
                                    if xlo <= w[0] < xhi and abs(w[1]-y) < 1.9)
