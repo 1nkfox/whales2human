@@ -71,3 +71,15 @@ least one unique fit passing the pulse audit on each of two dates.
 Below support, report insufficient coverage. Never infer absence of
 parallel exchanges, identities, causality or the meaning of a call.
 Verify both diagnostics independently from the pinned CSV.
+
+## Diagnostics added after counting
+
+We saw 104 repeats over 209 comparisons in 47 mixed chains on just two
+dates and four unique partitions in 15 windows. No promotion from these
+checks. One all-distinct chain is mixed but always produces zero repeats.
+Report the mixed result as specified and a sensitivity excluding that
+chain. To test local drift use each consecutive triple of followers in
+mixed chains, comparing whether the last matches the middle vs the first.
+Keep both or neither. Also remove each Tag/REC/Bout in turn and check
+the range of the original date mean over deletions that preserve support.
+Report losses of dates. No new sample or time cutoff.
