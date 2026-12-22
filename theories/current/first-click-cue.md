@@ -36,6 +36,16 @@ Even a solid excess would not show hearing. A whale that simply leaves a minute 
 - Only sonar clicks are in the table. A coda, a touch or a look before the dive would not show.
 - A second program sharing no code found the same 38 and 14.
 
+## Checked with pressure on five of the dates
+
+*Added 2026-12-22.* @tutaf took this up in [#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384), with a plan pushed before the score. The rule gives the same 16 joint starts there, 14 with pressure for the second whale.
+
+- **10 of the 14 had left before the first click** (2.7 by luck, p = .002). Our estimate from 2 m/s finds 9 of the 10 and never errs the other way. At 71% the rule still says "mixed".
+- **The other four are what luck gives** (5.4). No follower shows on these dates.
+- **The two whales often leave at the same moment.** Of 28 dives begun while the companion was also up, it left within 10 seconds in 8, against 0.2 by luck (found after the score). The first click comes about two and a half minutes later.
+
+These numbers are @tutaf's and we have not repeated them. They move the question from the first click to the last minute at the surface.
+
 ## What would settle it
 
 The 24. On tags with sound and pressure, find when the second whale turned down, and whether that follows the first click it could hear or the first whale's own departure. The two differ by the minutes the first whale swims before it clicks.
