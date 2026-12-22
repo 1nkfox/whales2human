@@ -32101,9 +32101,10 @@ the two T-1248 commands above in the same shell.
 
 Expect 145, 103 and 61 matched pairs with equal-group differences
 −.090347, −.110219 and +.043651. Both matching methods must agree.
+
 ## Opening-matched wearer joining
 
-[Plan](join-opening-match-plan.md) · [Checks and blind recount](join-opening-match-checks.md) · [Result](../theories/failed/join-opening-match.md)
+[T-1297 result](../theories/failed/join-opening-match.md) · [#1297](https://github.com/DenisSergeevitch/whales2human/pull/1297) · [Plan](join-opening-match-plan.md) · [Checks and blind recount](join-opening-match-checks.md)
 
 Requires `S01/DominicaCodas.csv`, `S19A/dswp-2014-2016-retagged-maor-2025.csv`, and (for the May 2018 S04 transfer) the 30 `S04/*.xls` worksheets pinned in [join-opening-match.sha256](join-opening-match.sha256) (27 launch files plus screen-only `sw140b_Coda_19`, `21`, `26`). Standard library only for `--test` and `--s19a`; `--s04` and `--all` require `xlrd==2.0.2` in an external virtual environment.
 

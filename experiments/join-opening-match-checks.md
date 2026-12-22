@@ -1,5 +1,6 @@
 # Checks and verbatim outputs: opening-matched wearer joining
 
+Track / PR: [T-1297](../theories/failed/join-opening-match.md) · [#1297](https://github.com/DenisSergeevitch/whales2human/pull/1297) · Owner: @Against61.
 Parent plan: [join-opening-match-plan.md](join-opening-match-plan.md) (frozen before downloading inputs, commit `b8bef347e`).
 Primary scorer: [join_opening_match.py](join_opening_match.py) (committed with passing synthetic self-tests before scoring real data, commit `167f0adab`; S04 clip-jackknife risk-set fix disclosed below).
 Independent blind verifier: [join_opening_match_check.py](join_opening_match_check.py) (written from the frozen plan alone by a separate agent that never read `join_opening_match.py` or its output).
