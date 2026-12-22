@@ -1456,7 +1456,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
 
+*Reviewed 2026-12-22 in [#1430](https://github.com/DenisSergeevitch/whales2human/pull/1430). No discovery changed. [T-1430](theories/current/id-refine.md) The planned shuffle criterion failed. We judged the evidence inconclusive after scoring because no tie could exchange offsets across labels.*
+
 *Reviewed 2026-12-22 in [#1194](https://github.com/DenisSergeevitch/whales2human/pull/1194). No discovery changed. [T-1194](theories/current/unit-convergence.md) One date at each end is inconclusive.*
+
+*Reviewed 2026-12-22 in [#1438](https://github.com/DenisSergeevitch/whales2human/pull/1438). No discovery changed. [T-1438](theories/current/id-grid.md) This is a numerical improvement on the same sound.*
 
 *Reviewed 2026-12-22 in [#1074](https://github.com/DenisSergeevitch/whales2human/pull/1074). No discovery changed. [T-1074](theories/current/silent-repeat.md) had insufficient matched windows to resolve repeat frequency.*
 
@@ -1823,9 +1827,18 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1118](https://github.com/DenisSergeevitch/whales2human/pull/1118). No discovery changed. [T-1118](theories/current/coda-1118.md) The difference qualifies catalogue sampling. It does not identify social avoidance or a listener.
 
 *Reviewed 2026-12-21 in [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008). No discovery changed. [Deliberate masking](theories/current/hidden-time.md) conditions on a known missing slot. The primary timing rule loses on Caribbean recordings.*
+
+2026-12-22 · @weals-theater · [#1440](https://github.com/DenisSergeevitch/whales2human/pull/1440). No discovery changed. [T-1440](theories/current/coda-1440.md) One extra date had two scorable complete starts, both predictions matched the latest baseline. No transfer verdict or claim about responses.
+
 *Reviewed 2026-12-21 in [#699](https://github.com/DenisSergeevitch/whales2human/pull/699). No discovery changed. [Next buzz roll speed](theories/current/buzz-roll.md) still overshot all 194 targets after restoring the planned penalty of 10 on 22 December. Adding the cue saved 0.000268 rad/s against history and lost to repetition. The first run used penalty 1 in error.*
+
+2026-12-22 · @weals-theater · [#1433](https://github.com/DenisSergeevitch/whales2human/pull/1433). No discovery changed. [T-1433](theories/failed/coda-1433.md) Transferring a pair of indices failed to improve label prediction as planned. These are reused catalogue labels.
+
 *Reviewed 2026-12-21 in [#727](https://github.com/DenisSergeevitch/whales2human/pull/727). No discovery changed. [T-727](theories/failed/full-train-window.md) bounds alignment on preselected links without testing a launch endpoint or recipient behavior. No stage check changes.*
 *Reviewed 2026-12-21 in [#745](https://github.com/DenisSergeevitch/whales2human/pull/745). No discovery changed. The [masked spectral label](theories/current/bridgesound.md) test uses both sides of a missing annotation. Order was inconclusive in Galápagos. In Dominica it lost to counting the outer labels, including on the 149 calls with unlike outer labels. Retire the order advantage on transfer. There is no evidence here of a recipient response or a real-time cue.*
+
+2026-12-22 · @weals-theater · [#1431](https://github.com/DenisSergeevitch/whales2human/pull/1431). No discovery changed. [T-1431](theories/failed/coda-1431.md) The cue slightly improved a weaker shared forecast. B alone predicted best on every date. These repeated encounters cannot establish reception.
+
 *Reviewed 2026-12-21 in [#756](https://github.com/DenisSergeevitch/whales2human/pull/756). No discovery changed. [T-756](theories/failed/hydrocue.md) · The acoustic width signal did not yield reliable movement forecasts. No progress change.*
 
 2026-12-22 · @weals-theater · [#1393](https://github.com/DenisSergeevitch/whales2human/pull/1393). No discovery changed. [T-1393](theories/failed/coda-1393.md) The start lists disagree on 145 recorded windows without establishing the right clock, a caller, an arrival or an action. T-1196 remains open.
