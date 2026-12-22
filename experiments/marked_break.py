@@ -145,6 +145,19 @@ def score(rows, details):
                   delta[i], stale[i], base[i], *pred[i])
 
 
+def supported(row):
+    """Post hoc #429 correction. Keep whole blocks on measured links."""
+    day, order, t = row[:3]
+    if day != "sw15_078":
+        return True
+    pair = "".join(sorted(order))
+    if pair in ("ac", "bc"):
+        return (t+40)*100-PAIRS[day][pair] <= 1634600
+    if pair == "cd":
+        return t >= 16346
+    return pair == "ab"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
@@ -154,3 +167,6 @@ if __name__ == "__main__":
     score(rows, args.details)
     print("six or more marks")
     score([r for r in rows if r[6] >= 6], False)
+
+    print("post hoc measured clocks, refit all folds")
+    score([r for r in rows if supported(r)], False)

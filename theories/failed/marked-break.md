@@ -76,6 +76,21 @@ matched or beat the actual cue. Shifts preserve order within each
 series but break alignment to dive phase and between shared views.
 This is a timing comparison, not an independent sample.
 
+## Post hoc correction for March 19
+
+The [#429 clock correction](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7924180692) identifies a 9–17 s skip at 16,346 s on 078c. The
+original scores above used the original offsets. This can move A's
+latest change past the decision. Repeat training and testing with
+whole blocks only. Keep a/b throughout, a/c and b/c through 16,346 s
+on c, and c/d afterward (measured at only one time). Exclude a/d
+and b/d. Of 1,359 March forecasts, 804 lose support and 555 remain
+with 31 long intervals. Across eight dates 142 of 2,288 remain long.
+
+Refitting every fold gives .059516 history, .059642 recent and
+.059701 stale. Only 119 and 215 favor recent over both controls.
+This reproduces [@abarsegov’s check](https://github.com/abarsegov/whales2human/blob/676d8e1029c15f68ea4b99d2d3c2c0c9373fc50c/experiments/paired-clocks.md).
+The verdict holds.
+
 These are provisional wearer assignments. Shared dive state, echoes,
 omitted clicks and detector changes can affect both streams. The
 offsets use retrospective evidence, including disputed April timing.
