@@ -9,9 +9,12 @@ coda bout. Another whale's coda in the previous 10 s did not improve the
 forecast that the wearer would reach the surface layer (≤1 m) within 30 s.
 The forecast already used the wearer's depth, vertical speed, pitch, time
 since it was last at the surface, its own calling and the bout's activity.
-The cue made the held-out Brier score worse on average (gain −0.001233, equal
-weight per date). It was positive on 1 of 8 scored dates. The rotation null
-gave p = 0.712 (499 draws).
+The cue gave no measurable held-out gain: equal-date Brier gain −0.001233,
+positive on 1 of 8 scored dates, rotation p = 0.712 (499 draws). The
+negative sign comes from one 11-point date (2014-04-16, −0.009685). The other
+seven dates lie within ±0.00022 of zero. Without that date the gain is
++0.000049 (4/7). Read this as "no gain detected," not as "the cue hurts." The
+design has little power (see below).
 
 ## Counts
 
@@ -54,13 +57,13 @@ coefficient is the standardized weight of H in that fold.
 | Delete each scored date and refit | −.002462 to +.000049. The only positive value comes from deleting 2014-04-16 (11 points), giving 4/7 dates |
 | Drop heard codas within 2 s of a wearer coda | −.001684, 1/7 dates |
 | Placebo: heard coda in (t+30, t+40] | +.005353, against −.000396 for the cue on the same points. Confounded; see below |
-| Separate recount (pandas, scipy L-BFGS, 199 rotations) | 997 / 796 / 130 points; gain −.001232; 1/8; p = .720; NOT SUPPORTED |
+| Separate recount (pandas, scipy L-BFGS, 199 rotations) | 997 / 796 / 130 points; gain −.001232; 1/8; p = .720; NOT SUPPORTED. Date deletion and the interleaving check (−.001683, 1/7) were added after review and agree |
 
 ### The planned placebo does not measure what it was meant to (post hoc)
 
 The plan used a heard coda *after* the outcome window as a placebo for
-shared context. It required the bout to continue to t+40 s. That condition
-depends on the outcome. Annotated bouts usually ended when the wearer
+shared context. It required the bout to continue to t+40 s. That rule was in
+the plan. We saw only after scoring that it depends on the outcome. Annotated bouts usually ended when the wearer
 surfaced: 2015-03-02 has 29 surfacing points, but none among the 211 points
 whose bout continued for 40 s. The fitted placebo coefficient was negative
 on every scored date (−1.08 to −16.2). Where the wearer surfaced, other
@@ -70,7 +73,22 @@ heard codas stop after the wearer surfaces. It is not evidence for shared
 context. We cannot tell from the annotation whether calling stopped or
 recording conditions changed at the surface. A past placebo, a heard coda in
 (t−40, t−30], scored −.003454 against −.001161 for the cue on the same points
-(post hoc).
+(post hoc). That comparison is dominated by the two smallest dates, so it
+tells us little.
+
+### Checks added after an independent review (post hoc)
+
+A reviewer flagged four design issues. We ran these checks after the results
+above, and the earlier output is unchanged.
+
+| Check | Result |
+| --- | --- |
+| P4 · Causal coverage: frozen eligibility needs a coda at or after t, which a forecaster cannot know. Here a point needs only a coda in (t−60, t] | 1,240 points (835 heard, 172 surfacing), gain **+.000270** (4/9). Rotation with covered time extended by 60 s: p = **.255** (199 draws). The plan rule gives NOT SUPPORTED (p > .20), though only narrowly |
+| P5 · Rotation that also moves the heard codas inside the activity count | null mean −.000459, p = .670 (199 draws) |
+| P6 · One tag per date (the tag with most points), removing the same events heard on two tags | gain −.001653 (2/6) |
+
+Under causal coverage the sign flips, but the gain stays well below the
+planned +0.002 and the rotation p stays above 0.20. The verdict is the same.
 
 The verdict does not depend on the placebo: the cue gain was negative and the
 rotation p was above 0.20, so the frozen rule gives NOT SUPPORTED either way.
@@ -92,7 +110,25 @@ rotation p was above 0.20, so the frozen rule gives NOT SUPPORTED either way.
   from any whale at any range, or be a misattributed echo. The interleaving
   check removes only codas within 2 s of a wearer coda.
 - **The outcome is depth, not breath.** A raw depth ≤1.0 m means at most
-  about 2 m true depth, given surface offsets down to −1.2 m.
+  about 2 m true depth, given surface offsets down to −1.2 m. The threshold
+  is not calibrated per tag, and the model has no date term. Base rates
+  range from 0/84 (2014-04-29) to 47/235 (2015-03-31). This date-level noise
+  dominates the Brier score and can hide a small cue effect.
+- **Shared events.** On dates with several tags, one coda can be "heard" on
+  one tag and "own" on another. Date folds keep such tags together, but the
+  points within a date are pooled. P6 keeps one tag per date.
+- **The rotation null** moves heard codas within each tag separately, even
+  when tags on one date heard the same events. It cannot exclude bout
+  context.
+- **Recount scope.** The separate recount reproduces the points, the primary
+  gain, the date signs, the date deletion, the interleaving check, a
+  199-draw rotation and the verdict. It does not recompute the placebo or
+  the post hoc P1–P6. In the recount, deleting 2015-03-26 leaves 2/7 dates
+  positive, against 1/7 in the scorer, because a near-zero gain changes sign
+  between the two optimizers.
+- **Filing.** This is filed under failed theories as a prediction that was
+  not supported on these recordings. It is not a demonstration that heard
+  codas have no effect on surfacing.
 
 ## Related work
 

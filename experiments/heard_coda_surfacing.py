@@ -90,7 +90,7 @@ def count_in(sorted_t, lo, hi):
     return int(np.searchsorted(sorted_t, hi, "right") - np.searchsorted(sorted_t, lo, "right"))
 
 
-def build_points(tag, codas, rec):
+def build_points(tag, codas, rec, extend=0.0):
     fs, dep, pit = rec["fs"], rec["depth"], rec["pitch"]
     n = len(dep)
     tend = n / fs
@@ -103,7 +103,7 @@ def build_points(tag, codas, rec):
     pts, bl = [], bouts(allt)
     for (a, b) in bl:
         t = math.ceil((a + CUE_WIN) / STEP) * STEP
-        while t <= b:
+        while t <= b or (extend and t < b + extend):
             i = int(math.floor(fs * t))
             i5 = int(math.floor(fs * (t - 5)))
             j = int(math.floor(fs * (t + HORIZON)))
@@ -248,6 +248,71 @@ def posthoc(pts, rf, common, heard):
         print(f"{d}: after surfacing {sum(a1)}/{len(a1)}  without {sum(a0)}/{len(a0)}")
 
 
+def posthoc_review(pts, codas, recs, cover, heard, ownt, G):
+    """Post hoc after review (2026-12-22), written after P1-P3.
+
+    P4. Causal coverage: a point needs only a coda in (t-60, t] (bout known at t),
+        so points up to 60 s after a bout's last coda are added.
+    P5. Rotation that also moves heard codas inside the activity count
+        (activity = own starts + rotated heard starts + unlabelled starts), 199 draws.
+    P6. One tag per date: keep the tag with the most points on each date.
+    """
+    print("\n## POST HOC P4: causal coverage (points up to 60 s after the last coda of a bout)")
+    cp = []
+    for tag in cover:
+        cp += build_points(tag, codas[tag], recs[tag], extend=BOUT_GAP)[0]
+    r = lodo(cp, "H")
+    g, pn, n = summary(r)
+    print(f"points {len(cp)} cue+ {sum(p['H'] for p in cp)} surfacing {sum(p['y'] for p in cp)}; "
+          f"gain {g:+.6f} ({pn}/{n}); per date: "
+          + " ".join(f"{d}:{v['bb'] - v['bc']:+.6f}" for d, v in scored(r).items()))
+    s4 = list(scored(r))
+    cover4 = {t: [(a, b + BOUT_GAP) for a, b in iv] for t, iv in cover.items()}
+    rng4 = np.random.default_rng(SEED + 4)
+    null4 = []
+    for _ in range(199):
+        rh = rotate_heard(cp, cover4, heard, rng4)
+        for p in cp:
+            p["Hr"] = int(count_in(rh[p["tag"]], p["t"] - CUE_WIN, p["t"]) > 0)
+        rr = lodo(cp, "Hr", dates=s4)
+        null4.append(float(np.mean([rr[d]["bb"] - rr[d]["bc"] for d in s4 if d in rr])))
+    null4 = np.array(null4)
+    p4 = (1 + int((null4 >= g).sum())) / (1 + len(null4))
+    print(f"P4 rotation (199 draws, covered time extended by 60 s): null mean {null4.mean():+.6f} p={p4:.3f}; "
+          f"plan rule on P4 (placebo not rerun): "
+          f"{'NOT SUPPORTED' if g <= 0 or p4 > 0.20 else 'INCONCLUSIVE' if g < 0.002 or p4 > 0.05 else 'check placebo'}")
+
+    print("\n## POST HOC P5: rotation with activity recomputed from rotated heard codas (199 draws)")
+    other = {t: np.array(sorted(c[0] for c in codas[t] if c[1] not in (0, 1))) for t in cover}
+    sc = list(scored(lodo(pts, "H")))
+    rng = np.random.default_rng(SEED + 5)
+    null = []
+    saved = [p["activity"] for p in pts]
+    for _ in range(199):
+        rh = rotate_heard(pts, cover, heard, rng)
+        for p in pts:
+            tg, t = p["tag"], p["t"]
+            p["Hr"] = int(count_in(rh[tg], t - CUE_WIN, t) > 0)
+            p["activity"] = (count_in(rh[tg], t - 60, t) + count_in(ownt[tg], t - 60, t)
+                             + count_in(other[tg], t - 60, t))
+        rr = lodo(pts, "Hr", dates=sc)
+        null.append(float(np.mean([rr[d]["bb"] - rr[d]["bc"] for d in sc if d in rr])))
+    for p, s in zip(pts, saved):
+        p["activity"] = s
+    null = np.array(null)
+    print(f"null mean {null.mean():+.6f} 95th pct {np.percentile(null, 95):+.6f} "
+          f"p={(1 + int((null >= G).sum())) / (1 + len(null)):.3f}")
+
+    print("\n## POST HOC P6: one tag per date (most points)")
+    best = {}
+    for p in pts:
+        best.setdefault(p["date"], defaultdict(int))[p["tag"]] += 1
+    keep = {d: max(v, key=v.get) for d, v in best.items()}
+    r6 = lodo([p for p in pts if p["tag"] == keep[p["date"]]], "H")
+    g6, p6, n6 = summary(r6)
+    print(f"tags {sorted(keep.values())}; gain {g6:+.6f} ({p6}/{n6})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--retag", required=True)
@@ -258,7 +323,7 @@ def main():
                          "a past-window placebo and the surfacing-to-later-coda reading")
     a = ap.parse_args()
     codas = load_retag(a.retag)
-    pts, cover, heard, ownt = [], {}, {}, {}
+    pts, cover, heard, ownt, recs = [], {}, {}, {}, {}
     print("## Inputs and eligibility")
     for tag in sorted(DATE):
         c = codas.get(tag, [])
@@ -273,6 +338,7 @@ def main():
         p, bl, h, o = build_points(tag, c, rec)
         pts += p
         cover[tag], heard[tag], ownt[tag] = bl, h, o
+        recs[tag] = rec
         print(f"{tag} {DATE[tag]} {rec['file']} sha256={rec['sha']} codas={len(c)} (heard {nf0}, own {nf1}) "
               f"bouts={len(bl)} points={len(p)} cue+={sum(x['H'] for x in p)} surfacing={sum(x['y'] for x in p)}")
     print(f"total points {len(pts)}, cue-positive {sum(p['H'] for p in pts)}, surfacing {sum(p['y'] for p in pts)}")
@@ -338,6 +404,7 @@ def main():
 
     if a.posthoc:
         posthoc(pts, rf, common, heard)
+        posthoc_review(pts, codas, recs, cover, heard, ownt, G)
 
     print("\n## Verdict (plan rule)")
     if nd < 3:

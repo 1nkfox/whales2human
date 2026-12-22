@@ -131,6 +131,18 @@ def main():
     G = float(np.mean(list(g.values())))
     npos = sum(v > 0 for v in g.values())
     print(f"equal-date gain {G:+.6f}; positive on {npos}/{len(g)}")
+    # added post hoc after review: date deletion and interleaving sensitivity
+    for day in g:
+        gd = gains(df[df.day != day], "H")
+        print(f"without {day}: {np.mean(list(gd.values())):+.6f} ({sum(v > 0 for v in gd.values())}/{len(gd)})")
+    df["Hi"] = 0.0
+    for tag, q in df.groupby("tag"):
+        cd = r[r.Tag == tag]
+        h, o = cd.TsTo[cd.Focal == 0].values, cd.TsTo[cd.Focal == 1].values
+        h = h[[not (np.abs(o - x) <= 2.0).any() for x in h]]
+        df.loc[q.index, "Hi"] = [float(((h > t - 10) & (h <= t)).any()) for t in q.t.values]
+    gi = gains(df, "Hi")
+    print(f"interleaving: {np.mean(list(gi.values())):+.6f} ({sum(v > 0 for v in gi.values())}/{len(gi)})")
     rng = np.random.default_rng(7)
     null = []
     for _ in range(draws):
