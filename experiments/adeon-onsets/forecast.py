@@ -67,6 +67,21 @@ def copy_lock(x,y):
     v=np.sort(lag[abs(lag)<1.20])
     return bool(len(v)>=5 and (np.searchsorted(v,v+.025)-np.arange(len(v))).max()>=5)
 
+def ghost(v, t, i, tracks):
+    # Search all previously observed trains for an earlier copy, even if the
+    # competing track would not itself qualify as a sender or recipient.
+    x=v[-10:,0]
+    for h,w in tracks.items():
+        if h==i or w[0,0]>=x[-1]: continue
+        n=w[:,0].searchsorted(t-.016,'right')
+        if n<10:continue
+        y=w[:n,0]
+        lags=x[:,None]-y[None,y.searchsorted(x[0]-1.2):]
+        a=np.sort(lags[(lags>.012)&(lags<1.20)])
+        if len(a)>=6 and (np.searchsorted(a,a+.024)-np.arange(len(a))).max()>=6:
+            return True
+    return False
+
 def eligible(tracks,flags,stats):
     # Use latest history available at close of the frame. One control per B / 15s,
     # separately one cue per B / 15s. Controls never suppress a future exposure.
@@ -111,6 +126,9 @@ def eligible(tracks,flags,stats):
                 continue
             past=starts[starts<=t]
             recent=sum(int(h.searchsorted(t,'right')-h.searchsorted(t-10,'right')) for h,_ in cache.values() if h[9]<=t)
+            if ghost(x,t,i,tracks) or ghost(z,t,k,tracks):
+                if cue:stats['leading_copy']+=1
+                continue
             lock[k,cue]=t
             rows.append(dict(t=t,A=i,B=k,ia=j,ib=n-1,cue=cue,angle=angle,m=m,
                              trend=(gaps[-2:].mean()-gaps[:4].mean())/m,cv=gaps.std()/m,
@@ -118,7 +136,7 @@ def eligible(tracks,flags,stats):
                              rate=sum(b>t-10),activity=np.log1p(recent)))
     return rows
 
-def outcome(r,tr,flags):
+def outcome(r,tr,flags,duration):
     t,j,m=r['t'],r['ib'],r['m']
     times=tr[:,0]
     # Define the endpoint on the detector clock. Require coverage through last
@@ -131,17 +149,20 @@ def outcome(r,tr,flags):
             ok=times[n-3]>=t+3
             return int(ok),'hit' if ok else 'early',n
         last=times[n]
+    if t+13>duration:return '?','edge',-1
     if t+13-last>1.35*m:return '?','lost',-1
     return 0,'observed',-1
 
-def analyze(a):
+def analyze(a,duration):
     tr=separate(a)
     states_by_id={i:states(v) for i,v in tr.items()}
     counts=Counter(trains=len(tr),starts=sum(int((v==2).sum()) for v in states_by_id.values()))
     rows=eligible(tr,states_by_id,counts)
     for r in rows:
         k=r['B']
-        y,why,n=outcome(r,tr[k],states_by_id[k])
+        y,why,n=outcome(r,tr[k],states_by_id[k],duration)
+        if n>=0 and ghost(tr[k][:n+1],ready(tr[k][n,0]),k,tr):
+            y,why='?','copy_at_outcome'
         r.update(y=y,reason=why,end=n)
         # Placebo exposures, never used in eligibility or M0/M1.
         h=ready(tr[r['A']][states_by_id[r['A']]==2,0])-r['t']
@@ -158,11 +179,11 @@ def run(root,split,out):
         info=dict(file=name,**{k:f[k] for k in ('date','site','dep','split','group')},
                   calibrated=int((f['site'],f['dep']) in ok),deep=int(f['site'] in ('BLE','SAV')))
         b=select(a['0'])
-        rows,tr,counts=analyze(b)
+        rows,tr,counts=analyze(b,int(a['frames'])/FS)
         summary.append(dict(**info,seconds=int(a['frames'])/FS,physical=len(b),
-                            **{k:counts[k] for k in 'trains starts active_pairs unstable_B old_or_locked close echo_risk'.split()},
+                            **{k:counts[k] for k in 'trains starts active_pairs unstable_B old_or_locked close echo_risk leading_copy'.split()},
                             opportunities=len(rows),exposed=sum(r['cue'] for r in rows),
-                            shifted=sum(len(analyze(select(a[str(i)]))[0]) for i in (1,2)) if split=='train' else ''))
+                            shifted=sum(len(analyze(select(a[str(i)]),int(a['frames'])/FS)[0]) for i in (1,2)) if split=='train' else ''))
         for r in rows:
             event=name.split('.')[1]+'-'+str(len(results))
             results.append(dict(event=event,**info,**r))
