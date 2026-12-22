@@ -6595,3 +6595,38 @@ lacks a corresponding time and falls outside all scored windows.
 Age grouping, panel labels and approximate audio origins are fixed
 in the plan. No manual marking or original drone tracks needed.
 
+## Other whales after the wearer's coda
+
+[Plan](other-shortage-plan.md) · [scorer](other_shortage.py) · [independent recount](other_shortage_check.py) · [recorded outputs](other-shortage-checks.md) · [result](../theories/current/other-shortage.md).
+
+The inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) table and [S01](../SOURCES.md#s01-dominica-dialogues)'s `DominicaCodas.csv`. The scorer imports `join_cycle.py` from open PR #548, unchanged and checked by SHA-256, and needs only the standard library. The recount does not use it and needs NumPy.
+
+```sh
+(
+set -euo pipefail
+D=/path/to/inputs   # set this
+mkdir -p "$D/S01" "$D/S19A" "$D/t548"
+R=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$R/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "$R/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+for f in join_cycle.py join-cycle.sha256; do curl -fsSL --retry 2 "$R/Takexito/whales2human/ac71332f17fc70c5a177012e5c03218cd2b164c8/experiments/$f" -o "$D/t548/$f"; done
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5
+P="$D/env/bin/python"
+"$P" -I experiments/other_shortage.py "$D" --test
+"$P" -I experiments/other_shortage.py "$D" --gate
+"$P" -I experiments/other_shortage.py "$D" --procs 6
+"$P" -I experiments/other_shortage.py "$D" --marks
+"$P" -I experiments/other_shortage_check.py "$D"
+)
+```
+
+Tested with Python 3.13.3 on macOS. The rotations use `fork`, so run it on Linux or macOS. The scored run takes about 4 minutes with 6 processes, every other command under 30 s.
+
+**Expected output.**
+- **Gate.** The three anchors pass. Primary cohort: 1,106 silences, 957 starts, 137 voices.
+- **Scored run.** O 93, E_own 140.370065, c −0.457859, HR 0.632637 (0.392394 to 1.019968), held-out gain 0.002289, p_lower 0.0020. It ends its primary part with "VERDICT: inconclusive".
+- **`--marks`.** 60 of 65 during or within 2 s after the wearer's coda, 470 of 483 otherwise.
+- **Recount.** The same numbers, without rotations.
+

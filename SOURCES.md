@@ -238,6 +238,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#309](https://github.com/DenisSergeevitch/whales2human/pull/309) | [T-309](theories/failed/turn-sign.md) | Reuse [T-49](theories/current/convergence.md) pairs. [S01](#s01-dominica-dialogues) from Sharma et al. supplies onsets, roles and four opening intervals. [S06](#s06-depth-and-posture) from Jacobs et al. supplies 10 Hz heading in radians, pitch and pressure coverage. [S19A](#s19a-retagged-deployment) from Assayag et al. checks the roles on both recorders. No raw files distributed. |
 | 2026-12-20 | @kotinder · [#314](https://github.com/DenisSergeevitch/whales2human/pull/314) | [T-314](theories/failed/sequence-heldout.md) | Reuse [S19A](#s19a-retagged-deployment) and its public notebook at commit aab40e2 for the sequence-vector definitions and split check. Build 411 non-overlapping focal-to-nonfocal pairs; fit date-held-out ridge models and a future-sequence placebo. No source table or source code redistributed. |
 | 2026-12-20 | @Waland2 · [#320](https://github.com/DenisSergeevitch/whales2human/pull/320) | [T-320](theories/failed/age-distance.md) | Reuse [T-237](theories/failed/newborn-contact.md) inputs and clock estimates. [S05](#s05-birth-encounter) field ages and five-click spans on 282, 283 and 292 against [S237M](#s237m-newborn-contacts) individual distances (4E) and sample times (S8D). |
+| 2026-12-22 | @lemonleks · [#1083](https://github.com/DenisSergeevitch/whales2human/pull/1083) | [T-1083 Other whales after the wearer's coda](theories/current/other-shortage.md) | Reuse [S19A](#s19a-retagged-deployment) (`Tag`, `REC`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `IPI1`–`IPI40`, `Focal`, `Whale`) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` for dates by `codaNUM2018`, both checked by SHA-256, with #548's script at `ac71332f`. No new sources; nothing redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -271,6 +272,8 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 - The article carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). At the pinned revision the repository contains no LICENSE file or standalone dataset license, so separate table and code terms are not explicit. We link to its files and do not bundle them. The replay scripts use the seven development dates in [the methods](experiments/README.md#which-recordings-count). F04 preserves the original one-time score on six later dates.
 
 - [T01](theories/current/one-minute-departure.md) reuses the spent F04 dates. The [Zenodo copy](https://doi.org/10.5281/zenodo.10817697) lists CC BY 4.0 and has the same dialogue CSV checksum.
+
+- [T-1083](theories/current/other-shortage.md) reads `codaNUM2018` and `Date` from `DominicaCodas.csv` to date the S19A tags, as #548 does.
 
 ## S02 Pacific codas
 
@@ -611,6 +614,8 @@ eighth S06 file, `sw16_103aprh10.mat`.
 
 
 For [T-103](theories/failed/turn-reversal.md) we selected sw106a, sw114b and sw119b in 2014, sw061b, sw078a, sw085a and sw090b in 2015, and sw103a in 2016. We used `Tag`, `Focal` and `Whale` for local roles, `TsTo`, `nClicks` and up to 40 ICI fields for arrivals, and IPI1–IPI3 to screen pulse spacing. The 12 April 2016 recording (`sw103a`) also appears in [#37](https://github.com/DenisSergeevitch/whales2human/pull/37), [#39](https://github.com/DenisSergeevitch/whales2human/pull/39) and [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). Reusing it adds no independent encounter. The seven earlier dates overlap [S01](#s01-dominica-dialogues). The pinned repository’s [README](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/README.md) says MIT while its license file says Apache 2.0. No separate data terms assumed.
+
+[T-1083](theories/current/other-shortage.md) takes each labelled non-wearer voice (`Tag`, `REC`, `Whale`) as a listener and the wearer's codas (`Focal`) as cues, and compares median `IPI1`–`IPI40` values to keep listeners clearly unlike the wearer. It also counts, on four pairs of tags recorded together, how often a coda known from the partner's tag is marked on the wearer's. These recordings were used by its parent tests, so this adds no independent encounters. No source data are redistributed.
 
 ## S24G Identity cues
 
