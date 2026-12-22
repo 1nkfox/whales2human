@@ -27146,6 +27146,19 @@ python -B experiments/coda_1108_check.py /path/to/S07 /path/to/S04
 
 Expect 394,307 forward and 394,910 reversed comparisons within offset, zero surviving pairs in either arm, 919 known conversions recovered and 0/18 dated alarms. An independent waveform implementation reads floating-point samples, screens training correlations in a different order and refits with a polynomial slope. It uses the same verified PCM component map. Both calculations agree on all seven candidates, validation errors to five decimals, conversion counts and all dated rejections.
 
+## T-1109 Early crossings after filtering
+
+[Report](../theories/failed/coda-1109.md) · [Plan](filter-precursor-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1 plus soundfile 0.14.0 and xlrd 2.0.2. Place files directly in the named input folders. From the repository root run
+
+```sh
+python -B experiments/coda_1109.py /path/to/S04
+python -B experiments/coda_1109_check.py /path/to/S04
+```
+
+Expect 34,011 and 14,568 windows, 1,693 and 725 blank alarms per method, 32,318 and 13,843 new early detections in both advanced-time arms, and none for raw or uncorrected causal at amplitude 20. The separate calculation decodes floating-point audio, filters the full mixtures directly with polynomial coefficients and ranks cutoff pairs independently. Its magnitude discrepancy was 6.97 × 10⁻¹¹. It reproduced the rounded delay, support and all four primary counts in each of 27 files.
+
 ## Azores buzz order
 
 Use the command below in this checkout. The plan records the script name before the T-630 filename conflict.
@@ -27655,6 +27668,10 @@ program also prints median similarities within click count.
 
 See [S01](../SOURCES.md#s01-dominica-dialogues),
 [S82R](../SOURCES.md#s82r-recording-identifiers) and [S358G](../SOURCES.md#s358g-unit-labels).
+
+## Coda fourth-gap contour before shallow exit
+
+[PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039) · [Frozen plan](coda-exit-contour-plan.md) · [coverage report and replay](../theories/current/coda-exit-contour.md). Reuses S01 and PR #2 pressure-derived index, not original sensor samples. Commands: `python3 experiments/coda_exit_contour.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`, then `python3 experiments/coda_exit_contour_verify.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`. Three pairs on two dates out of 85 eligible windows; two not testable (one tag), sole testable pair only far-linked, minimum ten on four dates not met. No fit, no biological inference; no source data bundled.
 
 ## Feeding buzz and time-directed vertical movement
 
