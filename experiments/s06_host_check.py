@@ -7,12 +7,15 @@ version 2) without one. This script:
 1. reads that host's catalogue for version 2 and compares every file's
    `sha256_hash` with each SHA-256 pinned for the same file name in this
    repository's text files;
-2. optionally downloads named files from the host and hashes the bytes.
+2. optionally downloads named files from the host, hashes the bytes and
+   writes a file to --out (a folder outside the repository) only when its
+   SHA-256 equals both the catalogue hash and the pin here.
 
-Standard library only. Nothing is written except files named with --download.
+Exits with an error if any pin differs from the catalogue or any download
+differs. Standard library only.
 
     python3 experiments/s06_host_check.py
-    python3 experiments/s06_host_check.py --download sw15_061cprh10.mat sw16_115aprh10.mat
+    python3 experiments/s06_host_check.py --out ../s06 --download sw15_061cprh10.mat sw16_115aprh10.mat
 """
 
 import argparse
@@ -75,7 +78,15 @@ def pins(names):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--download", nargs="*", default=[], metavar="NAME")
+    ap.add_argument("--out", type=Path, help="folder for downloaded files, outside the repository")
     a = ap.parse_args()
+    if a.download:
+        if a.out is None:
+            ap.error("--download needs --out DIR")
+        out = a.out.resolve()
+        if out.is_relative_to(ROOT):
+            ap.error("Choose an output folder outside the repository.")
+        out.mkdir(parents=True, exist_ok=True)
 
     status, body = get(CATALOG)
     cat = {x["filename"]: x for x in json.loads(body)}
@@ -84,8 +95,10 @@ def main():
     pinned = [n for n in cat if repo[n]]
     agree = [n for n in pinned if repo[n] == {cat[n]["content_details"]["sha256_hash"]}]
     print(f"pinned in this repository: {len(pinned)}; every pin equals the catalogue hash: {len(agree)}")
+    bad = False
     for n in sorted(set(pinned) - set(agree)):
         print("  differs:", n, sorted(repo[n]), cat[n]["content_details"]["sha256_hash"])
+        bad = True
     for n in sorted(set(cat) - set(pinned)):
         print("  not pinned here:", n)
 
@@ -94,8 +107,16 @@ def main():
         status, data = get(FILE.format(x["id"]))
         h = sha256(data).hexdigest()
         want = x["content_details"]["sha256_hash"]
-        Path(n).write_bytes(data)
-        print(f"{n}: HTTP {status}, {len(data):,} bytes, sha256 {h}, catalogue {'match' if h == want else 'MISMATCH'}")
+        ok = h == want and repo[n] == {h}
+        print(f"{n}: HTTP {status}, {len(data):,} bytes, sha256 {h}, "
+              f"catalogue {'match' if h == want else 'MISMATCH'}, pin {'match' if repo[n] == {h} else 'MISMATCH'}")
+        if ok:
+            (out / n).write_bytes(data)
+        else:
+            print(f"  not written: {n}")
+            bad = True
+    if bad:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
