@@ -25,3 +25,5 @@ Bound the horizontal separation by combining both onset gaps. If X has not arriv
 ## Additional conditional check before replay
 
 The same analyst proposed relaxing a minimum source distance to b−a ≤ 5 m, with a,b in [0,15] and f ≤ 15 m, and reported preliminary positive margins at 15° in a nearest-sample sensitivity. Add this check and the 3 m variant. For ±0.1 s trace alignment, each nearest tick is among the three ticks centred on the floor tick. Allow the worst pressure in each triplet and 0.05 s in recorded units on each side for travel from the tick to the true mark. Keep α relative to the original sampled pitch. Also give the worst triplet pitch variant. Neither comparative distance restriction is measured.
+
+Before scoring, include two proposed tightenings of the static triangle cap. For fixed source and recorder positions, intersect timing bounds across all ranks separately for X and Y. Further bound the X to B distance using the squared distance to a point at fraction f/b along B to Y. Report both the basic triangle and tightened thresholds. Use a horizontal range grid of 0.01 m, angle steps of 0.1°, and require both strictly opposite margins.
