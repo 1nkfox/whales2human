@@ -10,6 +10,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1742](https://github.com/DenisSergeevitch/whales2human/pull/1742). No discovery changed and the progress bar is unchanged. [A clan's calls near strangers](theories/current/near-strangers.md) are not more typical of the clan. A difference in manner the other way passed its limit but is not shown among calls of one type.*
 
+*Reviewed 2026-12-22 in [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767). No discovery changed and the progress bar is unchanged. [A late click before a pause](theories/current/late-click.md) of hunting whales held in one new sperm whale as predicted and is undecided in dolphins. Pauses announced by a late click and abrupt pauses differ at the bottom of the dive. The planned forecast is undecided, and no listener is involved.*
+
 *Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
 
 *Reviewed 2026-12-22 in [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685), revised after a review by @RenatBogdanov: shuffle bands are no longer called intervals, the mixing of the shuffle is checked, and the claim is limited to these seven clans. No discovery changed and the progress bar is unchanged. [Calls of one clan](theories/current/contrast.md) resemble each other more than chance in the Pacific. Exploratory, one ocean.*
@@ -1052,6 +1054,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#655](https://github.com/DenisSergeevitch/whales2human/pull/655). No discovery changed. [T-655](theories/failed/mark-visibility.md) found no within-excerpt contrast of receiver labels and no evidence of what a whale heard.*
 
+*Reviewed 2026-12-23 in [#1769](https://github.com/DenisSergeevitch/whales2human/pull/1769). No discovery changed. [T02 · Mark quality](theories/failed/mark-quality.md) by @eugeneasib. The click-level noise result reuses published observations. All 102 external rows lack noise classes and the label agreement criterion failed.*
+
 *Reviewed 2026-12-21 in [#656](https://github.com/DenisSergeevitch/whales2human/pull/656). No discovery changed. [Unit transfer](theories/failed/unit-transfer.md) conditions on five marks and supplied caller codes. It cannot test W04 length or W03 coordination.*
 
 *Reviewed 2026-12-21 in [#657](https://github.com/DenisSergeevitch/whales2human/pull/657). No discovery changed. [T-657](theories/failed/endpoint-pulse.md) supplied both marked endpoints. Shape missed its direction target and cannot validate a boundary. No progress change.*
@@ -1586,6 +1590,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 by @artkruglov with OpenAI Codex in [#1063](https://github.com/DenisSergeevitch/whales2human/pull/1063). No discovery changed. In [T02 · Two listeners](theories/current/two-listeners.md), one later series had support on both tags, but none of the 73 windows had noise labels for both wearers. The proposed listener prediction remains untested.*
 
 *Reviewed 2026-12-22 in [#1112](https://github.com/DenisSergeevitch/whales2human/pull/1112). No discovery changed. [T02 · Joint settling](theories/current/joint-quiet.md) by @eugeneasib. One April window supplies 25 of the 31.25 points above shifted controls.*
+
+*Reviewed 2026-12-23 in [#1768](https://github.com/DenisSergeevitch/whales2human/pull/1768). No discovery changed. [T02 · Matched settling](theories/failed/matched-settling.md) by @eugeneasib. Without April 1 the gain falls to 3.52 points, below the ten required. Same four dates as #1112.*
 
 *Reviewed 2026-12-22 in [#1535](https://github.com/DenisSergeevitch/whales2human/pull/1535). No discovery changed. [T-1535](theories/failed/id-outsiders.md) The 10% limit failed on conditionally linked clips.*
 
