@@ -105,6 +105,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
+[T-1365 · Calls and the moon](moon/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
