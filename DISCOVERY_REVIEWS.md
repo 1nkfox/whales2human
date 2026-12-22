@@ -2491,4 +2491,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542). No discovery changed. [T-1542](theories/failed/pace-bracket.md) failed to beat persistence on reused anonymous streams. No listener check passed.*
 
-*Reviewed 2026-12-22 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM), author @egbred. No discovery changed. The [S06 entry](SOURCES.md#s06-depth-and-posture) now names a host that serves the v2 files to scripts, with a check that its catalogue hashes equal all 57 pins in this repository. No analysis was run.*
+*Reviewed 2026-12-22 in [#1515](https://github.com/DenisSergeevitch/whales2human/pull/1515), author @egbred. No discovery changed. The [S06 entry](SOURCES.md#s06-depth-and-posture) now names a host that serves the v2 files to scripts, with a check that its catalogue hashes equal all 57 pins in this repository. No analysis was run.*
