@@ -661,6 +661,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#951](https://github.com/DenisSergeevitch/whales2human/pull/951) | [T-951](theories/failed/duet-shape.md) | Join [Assayag et al. S19A](#s19a-retagged-deployment) roles, timing, click counts, wearer credits and gaps to [Beguš et al. S58B](#s58b-spectral-labels) labels and [Beguš and Sprouse S182C](#s182c-click-spectra) spectral bins by coda number. Compare aligned and shifted spectra. No data redistributed. |
 | 2026-12-21 | @weals-theater · [#954](https://github.com/DenisSergeevitch/whales2human/pull/954) | [T-954](theories/failed/rear-transfer.md) | Compare final-quarter changes and last-gap shares using onsets, roles, wearer credits and gaps in [Assayag et al. S19A](#s19a-retagged-deployment) and [Gubnitsky et al. S04](#s04-may-recordings). No inputs included. |
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#957](https://github.com/DenisSergeevitch/whales2human/pull/957) | [T-957 · Assigning two pulse estimates](theories/failed/pulse-pairs.md) | Reuse [S120](#s120-dominica-pulse-intervals), Mevorach et al. (2025). Use the original workbook, file and date fields, times and three within-click spacing estimates for disjoint six-mark blocks. No source files redistributed. |
+| 2026-12-21 | @GusevV1987 · [#958](https://github.com/DenisSergeevitch/whales2human/pull/958) | [T-958](theories/failed/azores-strokes.md) | [S300Z](#t-958-use-of-s300z). Reuse the two overlaps and UTC axes from [#300](https://github.com/DenisSergeevitch/whales2human/pull/300). Read the published acoustic and stroke marks, compare depth paths and check time origins. On 22 December [recheck](experiments/azores-strokes/audit.md) earlier movement, label changes and the effect of removing later or edge marks. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3956,6 +3957,36 @@ and [bioRxiv preprint](https://doi.org/10.1101/2024.10.31.621071)
 [T-945](theories/failed/wearer-transfer.md) compares the reported
 sample size with S81A to investigate overlap. No WhaleLM sensor
 data, code or model weights obtained. Separate data terms unknown.
+
+## T-958 use of S300Z
+
+Reuse the [S300Z record merged in @lazarevtill’s #300](https://github.com/DenisSergeevitch/whales2human/blob/a5fe80ee656e55994b5c19f8a8a4ee40085e5a55/SOURCES.md#s300z-azores-overlap-and-short-depth-bins).
+[T-958](theories/failed/azores-strokes.md) adds the stroke drawing
+to that use. Both theses are publicly readable. We found no separate
+data license. Link to the originals. No PDF, artwork, coordinates or
+extracted time series are redistributed.
+
+- Cláudia Inês Botelho de Oliveira, [Behavioural ecology of the sperm
+  whale (Physeter macrocephalus) in the North Atlantic Ocean](https://hdl.handle.net/10400.3/3354),
+  Universidade dos Açores, PhD thesis, 2014. [June title-page version](https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content),
+  SHA-256 `867a0e4d11e59f46eb615aef2b4c0119301a97ecd41f29ed50b175bfca5013b4`.
+  Credit the Azores field and DTAG teams named in the acknowledgements
+  for collection, Oliveira for the analysis and plotted assignments,
+  and Mark Johnson for the spectrogram tool. Chapter II, pp. 23–25
+  and 28–30, gives methods, summaries, deployment durations and UTC
+  axes. On pm10_222a/b and pm10_228a/b we read the usual-click lines,
+  buzz and coda marks of Figure II.1 (p. 30), stroke fills of Figure
+  II.6 (p. 34) and both depth paths. We used these to form four-minute
+  counts, history features, clock checks and forecast errors.
+  Chapter III, Tables III.I and III.II (pp. 45 and 49), lists coda
+  deployments and totals. We checked coverage against the plot.
+- Sarah Kather, [Analysis of sperm whale (Physeter macrocephalus)
+  vocalisations in the Azores: coda repertoires and their behavioural
+  context](https://hdl.handle.net/10400.3/6754), Universidade dos Açores,
+  master's thesis, 2022. [Repository PDF](https://repositorio.uac.pt/server/api/core/bitstreams/b2df2f81-3d08-4acd-9002-11a39def1ef4/content),
+  SHA-256 `870c5296de7fb63a29f6a82fc55918e14f1db891b726f255e59455c84b5431e2`.
+  Table 2 (p. 23) is an adapted tag inventory. We checked its coverage
+  of the start times. It provides no start for 228b or independent clock.
 
 ## Adding credit
 
