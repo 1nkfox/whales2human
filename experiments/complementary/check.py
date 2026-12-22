@@ -33,6 +33,7 @@ def variation(points):
 
 
 gaps, blocks, feats = defaultdict(list), defaultdict(list), []
+any_click, coarse = defaultdict(list), defaultdict(list)
 for rec, events in records.items():
     day = rec[2:5]
     start = min(events)[0]
@@ -48,6 +49,11 @@ for rec, events in records.items():
             scores = [variation(y + [(u+d) % L for u in x]) for d in range(0, L, T//8)]
             best = min(variation(x), variation(y))
             blocks[day].append([scores[0] < best, scores[0], best, mean(scores)])
+            # Post-score diagnostic. Use only starts for regularity.
+            sa, sb = ([p % L for p, _ in onsets[w, role]] for role in (a, b))
+            union = [variation(sb + [(p+d) % L for p in sa]) for d in range(0, L, T//8)]
+            single = min(variation(sa), variation(sb))
+            coarse[day].append([union[0] < single, union[0], single, mean(union)])
             for h, j in [(a, b), (b, a)]:
                 seq = onsets[w, h]
                 for (_, u), (v, _) in pairwise(seq):
@@ -55,6 +61,9 @@ for rec, events in records.items():
                         offsets = {d for p, _ in onsets[w, j] for d in range(0, L, T//8)
                                    if u-w*L < (p+d) % L < v-w*L}
                         gaps[day].append([0 in offsets, len(offsets)/128])
+                        landed = {d for p in clicks[w, j] for d in range(0, L, T//8)
+                                  if u-w*L < (p+d) % L < v-w*L}
+                        any_click[day].append([0 in landed, len(landed)/128])
 
     for s, i, a, xs in events:
         if len(xs) < 3:
@@ -86,7 +95,8 @@ for rec, events in records.items():
                                (before[-1]-prev[0])/T, idx+1, len(other), age/T,
                                period/T, sin(angle), cos(angle)]))
 
-for label, data in [('fill', gaps), ('CV', blocks)]:
+for label, data in [('fill', gaps), ('CV', blocks),
+                    ('any click', any_click), ('starts CV', coarse)]:
     print(label, sum(len(v) for v in data.values()), sum(r[0] for v in data.values() for r in v),
           np.mean([np.mean(v, axis=0) for v in data.values()], axis=0))
 days, y, features = map(np.asarray, zip(*feats))
