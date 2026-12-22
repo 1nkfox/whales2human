@@ -176,6 +176,29 @@ coded missing pulse values occur in three other rows. Check wearer IDs
 against [Table 1](../SOURCES.md#s-t18-tag-wearers) manually. All data
 files are hash-checked. No audio files or new annotation required.
 
+## T02 Opening changes
+
+[Report](../theories/failed/role-delta.md) · [Plan and audit](role_delta/PLAN.md) · [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771)
+
+Use Python 3.11+ with the standard library. Save the linked files outside
+the checkout and set D to their directory. Save [S19A](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+as `retagged.csv` and [S01](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv)
+as `dialogues.csv`. The script verifies both digests and those of
+`deployments.csv` and `retag_context.csv` in the [Dominica extension](galapagos-ocean/extensions/DOMINICA.md).
+
+```sh
+python3 -I experiments/role_delta/tests.py
+python3 -I experiments/role_delta/compare.py "$D/retagged.csv" --dialogues "$D/dialogues.csv"
+```
+
+Expect nine tests and `pooled 367 13 0.2465757 0.2662315 -0.0196559`.
+The last number is repeat minus update. Six starts account for 0.57068
+of the net loss. Among 361 starts with paired cues, using S01 cue gaps
+removes 0.54747 of the excess error. The output includes exclusions,
+dates, affected rows and both controls. Add `--cases` for all S19A
+rows B, B0, A1 and A0 (header 1) and both errors. Omit `--dialogues`
+and its argument to run the original comparison alone.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
@@ -1697,6 +1720,27 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 ## Paired starts
+
+For the [250 ms comparison](../discoveries/paired-starts.md#what-does-the-second-start-add-at-250-ms),
+run `python3 -I experiments/w03_landmark.py` from the root. Expect 3, 1, 1 and 0
+errors for always no, A waiting, B started and both. No date has both B
+states among waiting pairs. The script checks the published CSV from
+`6d0c3f90566582f755696ef01762554cc5de6648` by SHA-256 after normalizing
+line endings and stripping terminal newlines. No downloads or extra packages.
+
+For the [broader dialogue check](../discoveries/paired-starts.md#does-b-help-when-the-earlier-rhythm-can-vary),
+download the original [S01 dialogue CSV](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv)
+outside the checkout. Preserve its bytes. From the repository root run
+
+```sh
+python3 -I experiments/w03_dialogue_control.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Use Python 3.11+ with no external packages. The script checks the CSV and
+[date map](w03-part5-date-split-output.txt) hashes. Expect 907 eligible,
+40 copies removed and 867 retained. Later errors are 9, 63, 79 and 31
+(always no, A waiting, B started, both). The later date mean is −6.46 points.
+The final block is a post hoc sensitivity check excluding exact onset ties.
 
 Run `python3 -I experiments/regular_deadline.py` for the [deadline test](../theories/failed/regular-deadline.md). Expect 3/3 compatible at onset, 1/3 at 200 ms and 0/3 at click two under W03 caller assignments and direct paths. The only voice-separated pair fits the deadline.
 
@@ -20033,6 +20077,8 @@ date has four errors divided by the visible span, the same errors in
 ms and a direction score of 0, 0.5 or 1. No manual selection.
 
 ## Receiver class and second annotations
+
+[Related T02 audit · Vessel noise, spectral consistency and paired marks](mark-quality/README.md) · [#1769](https://github.com/DenisSergeevitch/whales2human/pull/1769)
 
 [T-655](../theories/failed/mark-visibility.md) · [Plan](mark-visibility-plan.md) · [Follow-up](mark-visibility-checks.md)
 
