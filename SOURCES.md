@@ -153,6 +153,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #157](https://github.com/DenisSergeevitch/whales2human/pull/157) | [T-95](theories/failed/shared-foraging.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Check a common two-hour shift using [S148M](#s148m-norwegian-minute-records) and compare the two depth fields. |
 | 2026-12-20 | @vezmenov · [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180) | [T-180](theories/failed/gulf-click-clock.md) | [S174G](#s174g-gulf-trio), [S180C](#s180c-gulf-clocks) · Compare Gulf deployment times, digitize echolocation periods and score an early end against bout age. |
 | 2026-12-20 | @vezmenov · [PR #277](https://github.com/DenisSergeevitch/whales2human/pull/277) | [T02](theories/failed/background-tempo.md) | [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Independently replay [#269](https://github.com/DenisSergeevitch/whales2human/pull/269) and separate older nonfocal tempo from B history. Reuse S01 development roles, times and intervals including alternate credit checks, sw103a in S19A, 27 May sheets and 12 [FLACs](experiments/early-audio.sha256) for a waveform check. No raw material redistributed. |
+| 2026-12-20 | @vezmenov · [PR #160](https://github.com/DenisSergeevitch/whales2human/pull/160) | [T-95 transfer](theories/failed/delayed-buzz.md) | [S160W](#s160w-norway-2019-paired-tags) · Check the older control from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) on four new 2019 groups using the individual clocks and baseline minutes. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @khakhulin · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) | [T02 · Delayed starts](theories/failed/recipient-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues on 106a, 114b, 119a, 061b, 078a, 085a and 090a for grouped training. Reuse [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch sheets as in [T-213](theories/failed/next-turn.md). Reconstruct local starts and ends, match elapsed time, rotate streams and score quarter-second forecasts. No raw data added. |
 | 2026-12-20 | @vezmenov · [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361) | [W03](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) | Recheck Jacobs et al. [S06](#s06-depth-and-posture) methods and 30 deployment 1 WAVs. Correct the #43 sediment attribution and compare speed assumptions for the same matches. |
@@ -1420,10 +1421,16 @@ Link only. No raw tracks, code or tables redistributed.
   SEL_max_incr or of NS. The reference is the same tag's record before its
   first session. Read with the `rdata` parser. No supplied R code executed.
 
+  Use mtab datetime, ind, BUZZ_pres, depth_first, fluken, DW_2h,
+  UPAS_2h and TS with fitBool_baseline. Fit experiments 4–6, compare
+  earlier buzz residuals and subsequent starts across tags on experiments
+  1, 3, 8 and 9 with the exclusions in [T-95](theories/failed/delayed-buzz.md).
+
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
 
+  Also checked the GMT convention for the [delayed forecast](theories/failed/delayed-buzz.md).
 ### T-442 paired minutes
 
 [T-442](theories/failed/buzz-layer.md) · [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). Reuse the versions, terms and field-team credits

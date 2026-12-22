@@ -594,3 +594,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). No discovery changed. A [feeding buzz](theories/failed/buzz-strokes.md) did not improve the forecast of another whale’s tail strokes on either test day.*
 
+*Reviewed 2026-12-20 in [PR #160](https://github.com/DenisSergeevitch/whales2human/pull/160). No discovery changed. The [delayed buzz prediction](theories/failed/delayed-buzz.md) helped two new pairs and hurt two.*
+
