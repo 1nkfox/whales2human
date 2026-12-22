@@ -41,3 +41,7 @@ Use 10 Hz pressure p in metres, sample zero at zero. Assume total alignment erro
 ### Post-score precision check, 23 December
 
 The sole surviving margin clears 0.10 ms plus two samples by only 0.000000033… ms. [#748](../../theories/current/audio-ipi.md) reports quantization to 1/120 ms. Preserve the decimal result. Round each valid IPI to the nearest whole 120 kHz frame before medians (ties to even), including histories. Recount the strict >12 and >14 frame tests and nearest-role votes in exact frame units for all ten cases, with the original 10 ms and zero shift. Repeat the 3+2 split counts at >12 and ≥240. No new classifier or tuned cutoff.
+
+### Post-score check of the split alarm, 23 December
+
+Line 22's fifth mark alone changes the 3+2 delay comparison. Check whether the same peak is present in the overlapping crop for 23. Use the exact shared PCM shift within ten frames of the predicted start difference (#1583), with a complete 22 ms cut in both. For each picker compare the fifth delay with the median of the first four on 22 and the median on 23 using only marks at least 10 ms earlier than this fifth mark and requiring three accepted delays per reference. Use the same quality checks and show both absolute distances. These are two views of one signal. A closer neighbor could be a miscredit, a changed path or another source. This test was chosen after seeing the split and the 22/23 prefix separation.
