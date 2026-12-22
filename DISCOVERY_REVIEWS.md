@@ -1405,5 +1405,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#962](https://github.com/DenisSergeevitch/whales2human/pull/962). No discovery changed. [Rounding click times](theories/current/click-rounding.md) tests precision sensitivity within annotated calls. It cannot identify a biological timing rule or a recipient.*
 
-*Reviewed 2026-12-21 in [#1082](https://github.com/DenisSergeevitch/whales2human/pull/1082). No discovery changed. Source ledger update cataloging planned low-frequency (`<150 Hz`) baleen/SOFAR reference [S1082B](SOURCES.md#s1082b-iwc-sorp-acoustic-trends-bluefin-library) (IWC-SORP/AADC `AcousticTrends_BlueFinLibrary`, Miller et al. 2021, and derived BioDCASE 2025 Task 2 Zenodo splits); no recordings were reanalyzed.*
+*Reviewed 2026-12-21 in [#1082](https://github.com/DenisSergeevitch/whales2human/pull/1082). No discovery changed. Source ledger update cataloging planned low-frequency (`<150 Hz`) baleen/SOFAR reference [S1082B](SOURCES.md#s1082b-iwc-sorp-acoustic-trends-bluefin-library) (IWC-SORP/AADC `AcousticTrends_BlueFinLibrary`, Miller et al. 2021, BioDCASE 2025 Task 2 Dev set `15092732` repackaging those 11 site-years, and separate Eval set `15533492` covering `ddu2021` and `kerguelen2020`, all CC BY 4.0); no recordings were reanalyzed.*
 
