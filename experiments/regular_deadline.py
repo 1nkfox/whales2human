@@ -28,7 +28,9 @@ print("B minus earliest possible arrival (ms): onset, overdue, click two")
 for event in events:
     print(*event[:2], *(f"{float(x)/10:+.1f}" for x in margins(event)))
     assert min(map(abs, margins(event))) > 2  # even 0.2 ms perturbation
-for label, group in [("all", events), ("omit weak", events[:2])] + [
+for label, group in [("all", events), ("planned omit 1784/1785", events[:2]),
+        ("review omit 1917/1918", events[1:]),
+        ("voice-separated only", events[2:])] + [
         (date, [e for e in events if e[0] == date])
         for date in sorted({e[0] for e in events})]:
     print(label, "n =", len(group), "compatible =", score(group))
