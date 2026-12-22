@@ -2992,6 +2992,27 @@ the main cases. Times in seconds, source rows count headers. No manual
 matching. A separate decimal-time enumeration with augmented least squares
 checked all 1,557 row selections and predictions including diagnostics.
 
+### Choice of ending in the duration forecast
+
+[T-151 · #1234](https://github.com/DenisSergeevitch/whales2human/pull/1234) ·
+@aumkara · [Plan](duration-boundaries-plan.md) · [Results](duration-boundaries.md).
+Use the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV above and
+the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV together
+in an external directory `D`. Both hashes are checked. Python 3.14,
+NumPy 2.4.4. No May sheets or manual matching needed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/duration_boundaries.py \
+  "$D/sperm-whale-dialogues.csv" \
+  "$D/dswp-2014-2016-retagged-maor-2025.csv" --details
+```
+
+Expect 5,314 lines. All 554 development targets link. Twelve gap
+sums differ. Look for `combinations 4096 saving % range 0.844833
+4.356500 reach 5% 0`. Row 3608 on 119b also serves as the previous
+call for 3610. Only there would the alternate sum break the 400 ms
+margin. Omit `--details` for 83 lines.
+
 ## Overlap and count repetition
 
 Use the S01 file from [Start with one file](#start-with-one-file). From the
