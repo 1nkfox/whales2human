@@ -39213,3 +39213,21 @@ P="$D/env/bin/python"; E=experiments/dive-in-turns
 
 Expect +1.23, p .0008, `together`. `after.py` was chosen after the score. `table.py --check` needs no download: it recomputes the score from the committed `dives.csv` and gives the same +1.23, p .0008, and +.50, two-sided p .17 without the first six hours.
 
+## T-775 Clock correction
+
+[Plan](pace-transfer-clock-plan.md) · [Results](../theories/failed/pace-transfer.md#march-clock-correction)
+
+Use the [T-775 input and environment](#t-775-pace-transfer) and D.
+The original command reproduces the superseded sample. For the
+corrected scores run
+
+```sh
+python -I experiments/pace_transfer_clock.py "$D/clall.txt" --rows
+```
+
+Expect 509 March forecasts and 2,034 total. The measured fit gives
+.011020, .011161, .011272, .011047, .010104 and .010114 in the
+original column order. Case lines follow the same schema. The extent
+lines show elapsed seconds on each tag. The history-only check issues
+2,332 decisions and scores 2,028. No manual steps.
+
