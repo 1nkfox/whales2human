@@ -263,3 +263,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#198](https://github.com/DenisSergeevitch/whales2human/pull/198). No discovery changed. The [May audio audit](theories/failed/may-opening.md) found overlapping calls attributed to the same whale. Repeating its last opening gap still gave the smallest average error.*
 
 *Reviewed 2026-12-20 in [#209](https://github.com/DenisSergeevitch/whales2human/pull/209). No discovery changed. A sharp fourth click still helped predict the caller’s length in the early sample. On two May dates, [predicting a later return by the other voice](theories/failed/fourth-return.md) did no better than shifting the cue among calls.*
+
+*Reviewed 2026-12-20 in [#211](https://github.com/DenisSergeevitch/whales2human/pull/211). No discovery changed. For [another whale's time underwater](theories/failed/long-return.md), five clicks predicted 30 of 34 trips correctly and the whale's earlier descent speed predicted 32.*
