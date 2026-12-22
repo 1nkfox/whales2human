@@ -293,3 +293,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#248](https://github.com/DenisSergeevitch/whales2human/pull/248). No discovery changed. [Pooled roles and local numbers](theories/failed/hidden-turns.md) give opposite forecast rankings on disjoint pairs. Neither identifies individual callers independently.*
 
 *Reviewed 2026-12-20 in [PR #272](https://github.com/DenisSergeevitch/whales2human/pull/272). No discovery changed. The [duet history test](theories/failed/duet-history.md) found the prior wearer rhythm more informative than the earlier cue. W03 concerns entry order.*
+
+*Reviewed 2026-12-20 in [#276](https://github.com/DenisSergeevitch/whales2human/pull/276). No discovery changed. The [25% movement increase](theories/failed/later-motion.md) raised error on four of six dates and overall. Requiring explicit nonfocal labels reversed the average but the gain depended on one date.*
