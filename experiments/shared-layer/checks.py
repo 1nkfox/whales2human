@@ -74,3 +74,16 @@ for name, D in (("Together in warm water", Z), ("the same without the course of 
     got, _, p = sl.test(W, D, rng)
     n, d = sl.parts(W, {t: z[None] for t, z in D.items()})
     print("%-42s %2d pairs  %+.2f  p %.4f   (each pair the same %+.2f)" % (name, len(W), got, p, (n / d).mean()))
+
+# Whales of one date are not independent, so the course is counted again with one number per date.
+print("\nTHE SAME COURSE, one slope per date (mean over its whales, at least 4 hunts each)")
+for name, north in (("warm water", False), ("off Norway", True)):
+    by = {}
+    for t in own:
+        if t.startswith(NORTH) == north and len(own[t]) >= 4:
+            by.setdefault(t[:8], []).append(np.polyfit(own[t][:, 0] / 3600, Z[t], 1)[0])
+    v = np.array([np.mean(x) for x in by.values()])
+    boot = v[rng.integers(len(v), size=(9999, len(v)))].mean(1)
+    signs = rng.choice([-1, 1], size=(9999, len(v))) @ np.abs(v) / len(v)
+    print("%s: %+.1f m per hour (95%% %+.1f to %+.1f), shallower on %d of %d dates, sign-flip p %.4f, median %+.1f" % (
+        name, v.mean(), *np.quantile(boot, [.025, .975]), (v < 0).sum(), len(v), (1 + (np.abs(signs) >= abs(v.mean())).sum()) / 10000, np.median(v)))

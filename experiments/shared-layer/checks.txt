@@ -34,3 +34,7 @@ THE COURSE OF THE DAY THAT STRANGERS SHARE, warm water
   12 to 30 h after tag-on:  -64 m against the whale's own mean, 4 whales
 Together in warm water                     14 pairs  +0.55  p 0.0001   (each pair the same +0.52)
 the same without the course of strangers   14 pairs  +0.56  p 0.0001   (each pair the same +0.54)
+
+THE SAME COURSE, one slope per date (mean over its whales, at least 4 hunts each)
+warm water: -13.0 m per hour (95% -21.4 to -3.5), shallower on 11 of 13 dates, sign-flip p 0.0233, median -18.3
+off Norway: +1.2 m per hour (95% -10.4 to +13.3), shallower on 3 of 5 dates, sign-flip p 1.0000, median -2.6
