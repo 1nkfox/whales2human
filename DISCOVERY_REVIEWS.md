@@ -1091,3 +1091,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#908](https://github.com/DenisSergeevitch/whales2human/pull/908). No discovery changed. [Pulse recovery](theories/failed/pulse-recovery.md) found a detector bias on reused recordings. The wearer forecast lost on May 23 and the original callers remain uncertain.*
 
+*Reviewed 2026-12-21 in [#910](https://github.com/DenisSergeevitch/whales2human/pull/910). No discovery changed. [T-910](theories/current/other-role.md) tests conditional timing in annotated local roles and establishes no listener result.*
+

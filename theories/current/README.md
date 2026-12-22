@@ -165,5 +165,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-888 · Faint codas and previous gap in 2018](own-cycle-2018-robust.md) | Exploratory. Under frozen rules, neither validated faint codas from other whales (0.68) nor a baseline split by the wearer's previous gap (0.59) removed the own-cycle residual of [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516); clip intervals include 1. The drop to 0.59 comes from the activity clusters, not the previous gap. Who adjusts: open PR #901 found pre-committed ends cannot separate the accounts. |
 | [T-894 · The longest third interval](return-bounds.md) | Three of 72 returns and none of 33 in May had a strictly longest third gap. Seek new independently assigned data. The alternate range forecast failed on May 23. |
 | [T-904 · DTAG frame QC](frame-qc.md) | Independent mount and motion labels for gradual changes and concurrent turns. |
+| [T-910 · Wearer codes](other-role.md) | Timed five-click labels and identified partners on independent dates. Three forecasts lost to a training median in 32 examples. Four still lack coverage. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
