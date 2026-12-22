@@ -55,3 +55,17 @@ Insufficient support leaves that part open. A failed numerical
 condition retires its specific prediction. Do not promote a pattern
 selected on these same data. Independently recheck the primary
 classifications from the original rows.
+
+## After seeing the first scores
+
+Pair 5–6 scored 40.40% vs 46.29% for 1–2. Demeaning the
+windows gave 26.97% vs 32.25%. Only one pair shared two dates.
+Only seven calls had earlier-year references. Five changes of
+correctness explain the 38.79% to 72.73% jump. No new replication.
+
+Check whether the overlapping middle alone, or chronological order,
+explains that jump. Repeat with gaps 3–4 alone, then sort each
+four-gap window independently within each coda before building and
+testing templates. Report matched calls gained and lost, and how
+much the five changes contribute under equal weighting. This is
+descriptive. Keep the original gates and scores.
