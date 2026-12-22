@@ -1,4 +1,4 @@
-# T-NEW · Whales tagged side by side hunt at the same time
+# T-1351 · Whales tagged side by side hunt at the same time
 
 **On nine dates, whales tagged near each other clicked for prey in the same minutes far more than their own rhythms give by chance** (correlation +.39, chance .00, p = .0002).
 Whales 5 to 54 km apart on two dates did not (-.06).
@@ -6,7 +6,7 @@ Whales 5 to 54 km apart on two dates did not (-.06).
 This is coordination, not yet a signal. It says there is something for a listener test to explain. Several tests here took it for granted:
 [T-373](dive-phase.md), [T-1229](companion-stop.md), [T-1284](../failed/sonar-on.md) and [T-1328](silence-or-schedule.md).
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/hunt-together/plan.md)
+@Danikanik · [#1351](https://github.com/DenisSergeevitch/whales2human/pull/1351). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/hunt-together/plan.md)
 · [output](../../experiments/hunt-together/output.txt) · [replay](../../experiments/README.md#hunt-together). Exploratory: every date has been used here before.
 
 ## The score
