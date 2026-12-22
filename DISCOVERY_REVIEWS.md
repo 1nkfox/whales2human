@@ -1157,3 +1157,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#964](https://github.com/DenisSergeevitch/whales2human/pull/964). No discovery changed. [T-964](theories/current/opening-effort.md) reuses six scored dates and compares hypothetical future designs. No new response was tested.*
 
+*Reviewed 2026-12-21 in [#965](https://github.com/DenisSergeevitch/whales2human/pull/965). No discovery changed. [T-965](theories/current/linked-answers.md) constrains achievable scores on reused cases. Conditional bounds and synthetic changes provide no new observations.*
+

@@ -20728,3 +20728,7 @@ Expect 606 same-date late-switch pairs, 58 local pairs with six
 rows, zero with different outcomes. No earlier panel has five dates
 with joint variation. The separate check compares 352 losses to 1e−9.
 
+## T-965 When an answer enters another forecast
+
+[Plan](reused-outcomes-plan.md), [pinned parent code and replay](linked-answers/), [limits and counterexamples](../theories/current/linked-answers.md). Repeated inputs constrain achievable scores on S01 and S19A even without fixing outcome totals.
+
