@@ -1425,3 +1425,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048). No discovery changed. [T03 · sixth-abroad](theories/failed/sixth-abroad.md) — Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. The target is a sixth click within 300 ms, separate from W01's late slowdown and W04's length forecast.*
 
+*Reviewed 2026-12-22 in [PR #1098](https://github.com/DenisSergeevitch/whales2human/pull/1098). No discovery changed. [Skipped replies](theories/failed/skipped-replies.md) found no excess of timing-compatible chains on either reused deployment. The shortening rule pointed in opposite directions.*
+
