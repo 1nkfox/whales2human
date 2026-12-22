@@ -296,6 +296,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
 
+[T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md)
+
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
