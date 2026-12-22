@@ -271,6 +271,24 @@ case `k` = 1 of line 2605, where the 1.4 µs gap is the outcome itself.
 Such a case stays in and is clipped, because screening on the outcome
 is not allowed.
 
+## May 2018 transfer of the attraction lead
+
+[T-1792](../../experiments/click-attraction-results.md) froze the post hoc
+attraction direction and fitted both models on 4,053 quality-screened S19A
+opportunities (raw `x` coefficient −6.612 ms per unit), then applied them
+unchanged to May 2018. Only **14 near opportunities** qualified: 11 on 20 May
+and 3 on 23 May, below the planned 30 total and 10 per date.
+
+The lead did not transfer. The overall sign contrast was **−1.644 ms**
+(attraction requires positive); fixed M0/M1 squared errors were
+**394.420/394.915**, and the coda-level attraction tail was **p = .637**.
+The sign was positive on 20 May but negative on 23 May. All four transfer
+gates failed; with the frozen coverage shortfall the verdict is
+**inconclusive**, not a powered refutation and not partial confirmation.
+The [plan](../../experiments/click-attraction-plan.md) and scorer preceded
+these T-451-model May outcomes. The simpler T-22 toward result was already
+known, so this remains exploratory reuse, not blind biological replication.
+
 ## Commands
 
 ```sh

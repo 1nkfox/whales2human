@@ -41667,3 +41667,7 @@ P="$D/env/bin/python"; E=experiments/far-depth
 
 Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companions`.
 
+## Click attraction transfer
+
+[T-1792](../theories/current/click-avoidance.md#may-2018-transfer-of-the-attraction-lead) · [Frozen plan](click-attraction-plan.md) · [Scores and inputs](click-attraction-results.md) · [Scorer](click_attraction.py). Python 3.11+ and xlrd; pinned S01, S19A and S04 sources stay outside Git. Run `--gate`, then `--details`. Expected: 14 May near opportunities, fixed M0/M1 squared error 394.420208/394.914899, attraction p .63654, inconclusive.
+

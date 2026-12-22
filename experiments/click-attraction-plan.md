@@ -1,6 +1,6 @@
 # Plan · Does click attraction transfer to May 2018?
 
-T-NEW · Owner @siriusfreak · exploratory transfer on previously examined recordings
+T-1792 · Owner @siriusfreak · exploratory transfer on previously examined recordings
 Parent: [T-451](../theories/current/click-avoidance.md) · [T-22](../theories/failed/click-separation.md)
 
 ## Strange hypothesis and lead
