@@ -37799,3 +37799,14 @@ C2 −4.6066 and `chosen C1`. `--held` (about a minute) prints 264 held points
 same gains, placebo +3.5693, rotation p 0.120 and `RECOUNT VERDICT: INCONCLUSIVE`.
 No manual steps.
 
+Post hoc, after the result and after review (verdict unchanged):
+
+```sh
+python3 -I experiments/caller_own_turn_posthoc.py --retag "$D/S01/retag.csv" --tags "$D/S06"
+```
+
+It prints the reference rerun with 499 draws (+2.8292, p 0.134). P1 drops 109
+double-credited own codas: +3.5999, 2/4, p 0.144. P2 adds a surface-state
+rival: +1.5473, 3/4, p 0.156. P3 uses a past-only steep gate: +2.3277, 3/4,
+p 0.134. P4 lists the covered time per held tag; none is 120 s or shorter.
+

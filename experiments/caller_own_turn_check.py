@@ -27,9 +27,23 @@ CUTS = {"078a": 35570, "106a": 30625, "106b": 32145, "119a": 33440, "119b": 3159
 COLS = ["turn0", "turn1", "depth", "vspeed", "pitch", "absroll", "rollsd", "activity", "ownhist", "elapsed"]
 
 
+def known_hashes():
+    """Post hoc after review: S06 hashes from experiments/inputs.sha256 (+ 134a from S06 v2)."""
+    out = {"sw16_134aprh13.mat": "c325460e2ad22bbdc32c7c736cf769d5f2fdedbf7959d04efdc71ea652349ed6"}
+    for line in (Path(__file__).resolve().parent / "inputs.sha256").read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1].startswith("S06/"):
+            out[parts[1][4:]] = parts[0]
+    return out
+
+
+HASHES = known_hashes()
+
+
 def prh(folder, code):
     f = list(Path(folder).glob(f"sw1?_{code}prh*.mat"))
     assert len(f) == 1, code
+    assert hashlib.sha256(f[0].read_bytes()).hexdigest() == HASHES[f[0].name], f[0].name
     m = loadmat(f[0], squeeze_me=True)
     fs = float(m["fs"])
     p, pit, rol, hd = (np.asarray(m[k], float).ravel() for k in ("p", "pitch", "roll", "head"))
