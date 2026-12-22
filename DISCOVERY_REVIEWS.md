@@ -1477,6 +1477,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
+2026-12-22 · @weals-theater · [#809](https://github.com/DenisSergeevitch/whales2human/pull/809). No discovery changed. [T-809](theories/failed/coda-809.md) A small endpoint advantage reversed after a date omission. In a post hoc check only controls overlapping another marked wearer coda showed that advantage.
+
 2026-12-22 · @weals-theater · [#818](https://github.com/DenisSergeevitch/whales2human/pull/818). No discovery changed. [T-818](theories/failed/coda-818.md) The step forecasts lost to simpler comparisons on previously examined dates.
 
 2026-12-22 · @weals-theater · [#824](https://github.com/DenisSergeevitch/whales2human/pull/824). No discovery changed. [T-824](theories/failed/coda-824.md) Pacific span and spacing gains did not transfer to Dominica.
