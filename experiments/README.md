@@ -5869,6 +5869,72 @@ gain is C loss minus F loss. Matched row is the other B case in
 the local comparison. The summary's bound gives the slope of loss at
 zero, best nonnegative coefficient and resulting saving.
 
+## Feeding clicks and extra strokes
+
+[T-1263](../theories/failed/buzz-stroke-coincidence.md) · [Plan](buzz-stroke-coincidence/plan.md)
+· [Decisions](buzz-stroke-coincidence/decisions.md) · [Scorer](buzz-stroke-coincidence/score.py)
+· [Independent recount](buzz-stroke-coincidence/check.py)
+
+Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags). See the [15 tag
+intervals and SHA-256 values](buzz-interval-plan.md#freeze-the-recordings)
+and [T-1263 split](buzz-stroke-coincidence/plan.md#prior-evidence-and-split).
+From the repository root in Bash with Python 3.11 (tested on 3.11.18)
+and curl, keep the two original files and detailed results outside
+the checkout.
+
+```sh
+D=$(mktemp -d)
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/buzz-stroke-coincidence/score.py "$D" "$D/minutes.csv"
+"$P" -I experiments/buzz-stroke-coincidence/check.py "$D" "$D/minutes.csv"
+```
+
+Both programs verify the digests before parsing. No R code or manual
+joins. The [T-368 readers](buzz-direction/) supply minute data. The
+scorer uses [T-1208 histories](buzz-placement/score.py) and [T-1233
+matching](buzz-dive-swap/score.py). The recount walks forward from A
+in native seconds, selects substitutes again, rebuilds neighbours and
+checks the four outcomes, all model probabilities, losses and errors.
+It repeats the rotations via actual and reversed predictions. A second
+run on Python 3.10.12 with rdata 0.11.2 and xarray 2024.7.0 gave the
+same CSV byte for byte.
+
+Start with one opportunity per B minute. Exclude from left to right on
+the reported clocks. History includes incomplete baseline, missing data
+or no aligned A slot. Split later exclusions by actual A flag 0/1.
+Training uses all eligible histories without matching. No further B
+outcomes were missing.
+
+| Tags | Minutes | B history | B <20 m | A history | A <20 m | No match | Distance >1 | Off mask | Kept |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 199a/b/c | 3,110 | 498 | 878 | 275 | 559 | — | — | 0/0 | 900 |
+| 182a/b | 1,951 | 1,241 | 300 | 2 | 115 | — | — | 0/0 | 293 |
+| 186a/b | 1,834 | 762 | 203 | 443 | 90 | — | — | 1/0 | 335 |
+| 241a/b | 2,660 | 621 | 673 | 69 | 282 | 7/4 | 250/240 | 1/3 | 510 |
+| 244a/245a | 2,848 | 528 | 693 | 1,151 | 109 | 20/8 | 78/39 | 0/0 | 222 |
+| 255b/c | 1,551 | 245 | 358 | 220 | 210 | 12/18 | 101/119 | 0/0 | 268 |
+| 259a/b | 1,715 | 379 | 313 | 637 | 32 | 34/37 | 79/120 | 0/0 | 84 |
+
+Expect `RETIRE`, 1,528 training rows and 3,258 checked forecasts
+across three offsets, including 1,084 at zero. Mean Brier loss
+H/C/F/R .505518/.533244/.533339/.533559. Gain −.000095. The CSV gives
+the R row names for A, the substitute and B, flags X/Z, the outcome Y
+(0 neither, 1 stroke rise, 2 buzz, 3 both), probabilities and misses.
+Show all 461 F errors on the original clocks with
+
+```sh
+"$P" -I -c 'import pandas as pd, sys
+d = pd.read_csv(sys.argv[1])
+print(d.loc[(d.offset == 0) & d.missF].to_csv(index=False))' "$D/minutes.csv"
+```
+
+
 ## Buzzes and vertical slowdowns
 
 [T-1197 result](../theories/failed/buzz-slowdown.md) · [Plan](buzz-slowdown-plan.md)
