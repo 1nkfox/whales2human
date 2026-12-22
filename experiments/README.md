@@ -1086,6 +1086,31 @@ learned away from each date increases error from 22.951 to 23.574 ms.
 The replay needs the S01 and S19A annotation tables and the S04
 worksheets. No birth record or audio is needed.
 
+## Recent source coverage
+
+[Research sequence](recent-source-plan.md) · [Result and proof](../theories/failed/recent-source.md) · [Program](recent_source.py)
+
+Use Python 3.11 or later, standard library only. Under D put
+`S01/DominicaCodas.csv` from [Sharma et al., Project CETI and the
+Dominica Sperm Whale Project](../SOURCES.md#s01-dominica-dialogues)
+and `S19A/dswp-2014-2016-retagged-maor-2025.csv` from [Assayag,
+Gero, Paradise and Diamant](../SOURCES.md#s19a-retagged-deployment).
+The script checks both hashes. The first supplies dates and the
+second supplies the local calls, marks and roles. Set X to a fresh output
+directory outside this repository. No raw rows are written.
+
+```sh
+python3 -I experiments/recent_source.py
+python3 -I experiments/recent_source.py "$D" --output "$X/comparisons.json"
+```
+
+Expect 250 exhaustive checks. The two startup rows have 1,774
+and 1,779 intervals and 1,617 starts each. The 250 ms comparison
+counts are 242, 112, 66, 48 and 16. Allowing any cue aged 0.25
+to under 2 seconds yields at most 205 starts, nine off 2 March
+2015. The upper age must exceed 4.757619 seconds to allow four
+dates with five examples. The zero-lead bound is 4.6229 seconds.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.

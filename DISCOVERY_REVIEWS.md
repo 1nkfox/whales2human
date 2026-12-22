@@ -777,3 +777,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#647](https://github.com/DenisSergeevitch/whales2human/pull/647). No discovery changed. [T-647 Prior delay](theories/current/prior-delay.md) lacked within-record outcome variation and gained on one example only.*
 
+*Reviewed 2026-12-21 in [#648](https://github.com/DenisSergeevitch/whales2human/pull/648). No discovery changed. [The same-role comparison](theories/failed/recent-source.md) lacks independent date support even under generous matching within the preceding two seconds. It does not change the pooled start association or any progress stage.*
+
