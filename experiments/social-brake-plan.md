@@ -1,6 +1,6 @@
 # Plan · Is a companion's late click a social brake for abrupt pauses?
 
-T-NEW · Owner @siriusfreak · exploratory interaction test on reused paired tags
+T-1804 · Owner @siriusfreak · exploratory interaction test on reused paired tags
 Parent: [T-1767 late-click warning](https://github.com/DenisSergeevitch/whales2human/pull/1767) and [LC-02 cross-tag forecast](https://github.com/abarsegov/whales2human/blob/1bf35fc932099b68f6dd89e7f495bce0b42f2b47/experiments/late-companion.md)
 
 ## Hypothesis

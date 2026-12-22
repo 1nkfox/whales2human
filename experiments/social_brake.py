@@ -20,7 +20,7 @@ ANNOUNCED = "announced"
 
 def mask(rows, state):
     if state == ABRUPT:
-        return np.abs(rows[:, ELL]) <= np.log(1.02) + 1e-12
+        return (rows[:, ELL] >= np.log(.98) - 1e-12) & (rows[:, ELL] <= np.log(1.02) + 1e-12)
     return (rows[:, ELL] >= np.log(1.05) - 1e-12) & (rows[:, ELL] <= np.log(1.4) + 1e-12)
 
 
