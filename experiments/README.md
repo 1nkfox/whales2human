@@ -6253,6 +6253,33 @@ and checks both endpoints and extrema by direct refits. No manual
 classification or model files needed. The original T-244 CSV reader
 needs `-X utf8` on systems with a different default encoding.
 
+## Spectral glide
+
+[T-644 plan](spectral-glide-plan.md) · [result](../theories/failed/spectral-glide.md).
+Use Python 3.12 with NumPy and SciPy (tested with 2.5.5 and 1.18.1).
+Put these eleven files under external directory D. See [vowel and movement](#vowel-and-movement)
+for sensor download instructions. The scorer checks SHA-256 against the
+ledger and [sensor manifest](inputs.sha256).
+
+- [S19A](../SOURCES.md#s19a-retagged-deployment) at `S19A/dswp-2014-2016-retagged-maor-2025.csv`.
+- [S58B](../SOURCES.md#s58b-spectral-labels) at `S58B/codamd.csv` and
+  [S182C](../SOURCES.md#s182c-click-spectra) at `S182C/clickspec.csv`.
+- Eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files under `S06`.
+  Append `prh10.mat` to each of `sw14_119a`, `sw14_119b`, `sw15_078a`,
+  `sw15_078c`, `sw15_090a`, `sw15_090b`, `sw15_091a`, `sw15_091b`.
+
+```sh
+python3 -I experiments/spectral_glide.py "$D" --rows
+python3 -I experiments/spectral_glide.py "$D" --clock 091a
+python3 -I experiments/spectral_glide.py "$D" --clock 091b
+```
+
+No manual matching. Expect 150 linked calls, equal-date squared log error
+.560134 → .560552, repetition .546180 and 558/999 rotations at least as
+good. The row list gives both S19A locators, predictions, errors and
+exclusions. The two optional sensor timing checks give .561527 → .557996
+and .505812 → .503342.
+
 ## Moved boundary
 
 [T03](../theories/current/moved-boundary.md) rejoins neighboring rows and scores [W01](../discoveries/closing.md) again. It needs the [S01](../SOURCES.md#s01-dominica-dialogues) and [S05](../SOURCES.md#s05-birth-encounter) CSV files from [Other recordings](#other-recordings) and only the standard library. Tested with Python 3.11.9.
