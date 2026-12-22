@@ -5,6 +5,7 @@
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations. A narrow exploratory test of whether a split-five opening predicts which role starts next [failed on reused development recordings](../failed/next-role.md); it does not close this broader joint-change question.
 
 [A pause helped identify the next role](role-recovery.md) once a call began. Letting timing effects change after a repeat gave little extra warning of the other role's return.
+A duration-matching audit ([T-177](../failed/rubato-overlap.md)) found that nearby non-overlapping cross-role codas match in duration about as closely as overlapping ones (0.104 s overlap against 0.112 s near on seven development dates, p .31; +0.8 ms without 2015-03-02), and that each whale's own previous coda is three to four times closer still (0.020–0.034 s), so duration similarity alone does not show following.
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
@@ -120,6 +121,25 @@ also cautions against attributing the gain to a listener. On new
 recordings, track elapsed coverage and simulate sequences of starts
 so one return counts in every window it reaches.
 
+## Could one displaced click explain the disagreement between tags?
+
+In [#303](../failed/phase-witness.md), two receivers agreed on the
+opening of B in 37 cases. Only 16 also preserved the opening of A
+and the half of B's interval in which A clicked. Twelve failed on
+A's intervals. [@aumkara's #1343](https://github.com/DenisSergeevitch/whales2human/pull/1343)
+finds that a constant clock rate can reconcile just one of the
+twelve, even allowing a different rate per case. Moving one interior
+mark instead could reconcile four. All four are on 2015-03-31.
+
+At click 4 on S01 lines 2128 and 2413, two adjacent gaps disagree
+by +9.6117 and −9.5223 ms. Together they differ by only .0894 ms.
+Check the [four candidate clicks](../../experiments/prefix-timing.md#what-to-inspect-in-the-audio)
+on both waveforms without telling the annotator which way to move
+them. Look for competing pulses and changes of sound path. Timing
+alone cannot tell which mark is right. Even perfect gap agreement
+with the same B pairs, local cues, indices and halves would give at
+most 3/5 and 23/30 on the two qualifying dates, below 80% on each.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
@@ -157,6 +177,9 @@ A [relative level and delay check](../failed/level-delay.md) found no joint pass
 A [quick second click test](paired-opening.md) at the next start missed the development support floor. Even an apparent gain at that time would leave the earlier decision to enter unresolved.
 
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
+
+[Sound or beat](off-beat-join.md) ([#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336)) finds that starting together does not depend on whether
+the caller kept its own beat. This is about any close start, not the joint switch to a split five.
 
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
 
