@@ -14447,3 +14447,38 @@ With three catalogue matches the EC1 savings are +2.33 and −15.96 ms.
 On triples with agreement between S01 dialogue and S19A annotations,
 expect 141 and 38 returns with savings of −9.68 and −15.25 ms.
 
+## T-612 Reciprocal speed
+
+[Plan](recipient-side-plan.md) · [Additional checks](recipient-side-check.md)
+· [Report](../theories/failed/recipient-side.md). Follow [Paired descent](#paired-descent)
+for S01 and six S06 files. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+table as below. All inputs checked against [inputs.sha256](inputs.sha256).
+Tested with Python 3.14.
+
+```sh
+mkdir -p "$D/S19A"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+python -m venv "$D/side-env"
+"$D/side-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/side-env/bin/python" -I experiments/recipient_side.py "$D" --rows
+```
+
+Expect 97 paired openings, 95 matched to both S19A marks. Primary
+contrast .029314 m/s vs .028640 rotated, 339/696 shifts at least as
+large. The parallel sign counts group by fast, original non-tie,
+parallel non-tie and positive product. Ignore product signs on ties.
+Case lines give sample shift, A/B rows, tags, fast indicator, focal
+checks, absolute errors (A own then midpoint, B own then midpoint),
+B minus A gain, capped gain contrast, squared gain contrast, reduction
+in absolute speed gap and parallel-motion contrast. No manual selection.
+Post-review output includes rotation median, population SD and 95th
+percentile, deletion ranges and 26 March 31 episode keys. Expect
+9,865 usable bootstrap draws and a contrast of .00063 m/s when
+weighting episodes equally within tempo.
+
+The T-599 comparison prints the Pearson correlation of B's gain from
+always using the midpoint with D over all 97 links (.772232). The B
+gain is already one term in D. These are the same S01/S06 events as
+in [#599](https://github.com/DenisSergeevitch/whales2human/pull/599).
+

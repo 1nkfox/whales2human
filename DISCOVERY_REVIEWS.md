@@ -731,3 +731,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#611](https://github.com/DenisSergeevitch/whales2human/pull/611). No discovery changed. The [regional ending estimate](theories/failed/dialect-clock.md) helped predict the caller's remaining time, but using it for the other whale's next start raised error on 10 of 12 scored EC1 dates. The one EC2 return cannot establish a clan difference.*
 
+*Reviewed 2026-12-21 in [#612](https://github.com/DenisSergeevitch/whales2human/pull/612). No discovery changed. [T-612 Reciprocal speed](theories/failed/recipient-side.md) cannot identify who followed whom and its timing gain reversed under the second annotation screen.*
+

@@ -260,5 +260,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-607 · The middle step reveals time direction](middle-order.md) | After discarding both outer gaps, the shape rule scored 51.75% on 195 Pacific dates and failed. Net trend scored 76.58% or 23.42% depending on the training weights. | Test the trend on fixed windows with blind source assignments. |
 | [T-609 · Pulse variability separates returning wearers](pulse-passport.md) | Both rules scored 5/6 at S19A resolution. Rejecting every wrong name retained zero hits on the export and at most one in 1,000 rounding checks. | Test rejection on localized sources outside the reference set. |
 | [T-611 · A regional ending estimate times the other whale's return](dialect-clock.md) | Local openings timed the caller's remaining clicks well. Using that estimate for the wearer's next start increased error on 10 of 12 scored EC1 dates. | Match the wearer's own cycle on fresh paired tags in both clans. |
+| [T-612 Reciprocal speed](recipient-side.md) | The contrast tracks shared motion and 339/696 rotations reached it. | Separate common motion from a narrowing gap. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
