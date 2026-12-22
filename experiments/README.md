@@ -22459,3 +22459,30 @@ all misses. Young gains +.01698791 and +.00527445, rotation counts
 6/8 and 34/144. The last lines identify 13 shared codas and six others
 on 4 May 2008. The timing rule accepts 0 and 6 respectively.
 
+## T-350 Search endings
+
+[Plan](search-stop-plan.md) · [Results](../theories/current/search-stop.md)
+
+Save [S299R Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains)
+outside the checkout. From the root with Python 3.11+ run
+
+```sh
+python -I experiments/search_stop.py ../Supplement_data.csv --rows
+```
+
+No extra packages or manual decisions. Expect primary differences
+.04941059 and .04827232, and no mixed cells on either predecessor
+line. Trial lines give B tag, B and A keys, A buzz flag, milliseconds
+from A onset to B end, age and depth bins, block index, nearby buzz
+and quality indicators. Cell lines give B tag, age, depth and cue
+group (0 buzz, 1 regular), followed by B/A/outcome triples. Score
+lines give eligible trials, hits and matched counts for buzz then
+regular, both weighted rates and their difference. Lines starting
+with `earlier` give total, true positives, missed
+buzzes, false positives and true negatives.
+
+A separate local pass used decimal times, allocated B starts between
+successive A marks, and scored every comparison with rational weights.
+It recovered all 529 at-risk rows, both primary contrasts, all 444
+shifted scores and the preceding-activity confusion tables.
+

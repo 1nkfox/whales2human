@@ -1272,3 +1272,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#324](https://github.com/DenisSergeevitch/whales2human/pull/324). No discovery changed. The [age comparison](theories/current/age-direction.md) used W03's timing limits across days. One date reversed the gain and the test cannot establish turn order.*
 
+*Reviewed 2026-12-21 in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350). No discovery changed. [T-350](theories/current/search-stop.md) cannot separate new sounds from prior activity on the other tag.*
+
