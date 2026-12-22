@@ -8,6 +8,12 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 
+*Reviewed 2026-12-22 in [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605). No discovery changed and the progress bar is unchanged. [Common calls](theories/failed/worn-words.md) are not shown to be shorter than rare ones of the same type.*
+
+*Reviewed 2026-12-22 in [#1607](https://github.com/DenisSergeevitch/whales2human/pull/1607). No discovery changed and the progress bar is unchanged. [The last call of an exchange](theories/failed/last-word.md) is not slower and not of another type than other late calls.*
+
+*Reviewed 2026-12-22 in [#1609](https://github.com/DenisSergeevitch/whales2human/pull/1609). No discovery changed and the progress bar is unchanged. [Wind](theories/failed/wind.md) showed no link with clicks, length or repeats of calls on 379 dates.*
+
 *Reviewed 2026-12-22 in [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471). No discovery changed. A correction gives 223 calls without a place name on three dates to Dominica in the [weekend repeat](theories/failed/weekend.md). Its verdict is the same.*
 
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
@@ -404,6 +410,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#189](https://github.com/DenisSergeevitch/whales2human/pull/189). No discovery changed. The [T-189 identity-coda test](theories/failed/identity-reply.md) found that a 1+1+3 call did not help forecast when the other whale would call next (−0.0007 log10 error over seven dates, 349/1,000 shuffles as good). A post hoc review correction screens disputed wearer credits before splitting by wearer, and the verdict is unchanged.*
 
 *2026-12-22 · @Nafarion · [#1287](https://github.com/DenisSergeevitch/whales2human/pull/1287). No discovery changed. [Rhythm roles](theories/failed/rhythm-roles.md) missed all three thresholds on reused recordings. The two-return forecast leaves the earlier paired-start examples intact. No progress check changes.*
+
+*2026-12-22 · @ERuban · [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604). No discovery changed. [Paired return times](experiments/duet/README.md) tests when both labels start again, not the initial switch in W03. The gain over a stricter shared clock depended on one date and the planned update failed in May.*
 
 *2026-12-22 · @Nafarion · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360). No discovery changed. [Duration and shape](theories/failed/duration-shape.md) failed the planned robustness tests on reused recordings. The selected 8i exception lacks independent replication. No listener or progress check changes.*
 
@@ -1219,6 +1227,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#794](https://github.com/DenisSergeevitch/whales2human/pull/794). No discovery changed. The [fixed-clock forecast](theories/failed/marked-grid.md) improved on six later dates but lost on May 23. A marked start does not identify a listener or a response.*
 
 *Reviewed 2026-12-21 in [#795](https://github.com/DenisSergeevitch/whales2human/pull/795). No discovery changed. [Time on both sides of one buzz](theories/current/split-budget.md) is bounded under disjoint annotation and alignment assumptions. No identified recipient or independent field confirmation.*
+
+*Reviewed 2026-12-22 on [#1613](https://github.com/DenisSergeevitch/whales2human/pull/1613). **One measurement finding added, one earlier result qualified.** [Three Dominica tags](discoveries/compass-repair.md) have a sign error in one sensor, so their published headings and turns are wrong. After the repair prediction 1 of [T-429](theories/current/stillness.md) is inconclusive under its own rule. Thirteen other programs keep their verdict. The progress bar does not move.*
 
 *Reviewed 2026-12-21 in [#797](https://github.com/DenisSergeevitch/whales2human/pull/797). No discovery changed. The [same-site opening tempo](theories/current/footprint.md) test uses archival order and location, with no identified listener, message or action. Checking every location label changed neither exclusion result.*
 
@@ -2662,5 +2672,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1594](https://github.com/DenisSergeevitch/whales2human/pull/1594) (@aklto). The [Galápagos clan mixture](discoveries/galapagos-clan-mixture.md) finding is qualified, not withdrawn. [On held-out S02 Galápagos years](experiments/clan-mixture-gate.md), the frozen rule printed "gate uncalibrated" because held-out 1999 (median TV 0.144) scored above S03 (0.141). After independent review (post hoc), that crossing comes mostly from a 38-row SI reference: 1999 is 98% SI, and a 38-row SI reference from 1999 itself gives 0.126. Without 1999, only 2013 (0.107, marginal) is above 0.10 and S03 is above every median. S03's own TV moves with the reference (0.110–0.144 against six of the seven reduced references) and falls to 0.085 only without 1999, when SI is 38 codas from a single 1987 date; that dependence is what qualifies T-203's verdict. T-203's p < 0.01 arm fires in most draws of 6 of 7 held-out years, so S03's p = 0.0033 does not single it out; this lowers the weight of that p, not the verdict, which T-203's addendum bases on the TV gate alone. Replaced: "S03's own TV falls to 0.085 when 1999's SI rows leave the reference" and "its 0.10 TV gate also fires on held-out S02 Galápagos years … so a fixed 0.10 cut is not calibrated … it is worse than the other five held-out years". The finding is not in the README table. Exploratory reanalysis of the same recordings; no progress check changed.*
 
 2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
+
+*Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
+
 
 *Reviewed 2026-12-22 in [#1710](https://github.com/DenisSergeevitch/whales2human/pull/1710). No discovery changed. [A call before leaving](theories/failed/calling-together.md) does not forecast that two resting companions leave together. With a coda while coming up: 6 of 10 joint rests and 2 of 15 apart, within dates p .30, and none of 5 calling rests on four other dates, 4 of them from one pair. The count of #1405 for whole rests, 8 of 10 against 2 of 15, is +.23 over equal time, p .19. No progress check moves.*
