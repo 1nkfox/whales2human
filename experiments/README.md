@@ -24740,6 +24740,27 @@ the test. Expect S02 H2 means 130.440726, 87.262039, 51.071786 and
 66.241972 ms. The second command repeats all 60 means rows independently.
 Source line numbers include the header as line one.
 
+## Coda 1131
+
+[Early variety and later timing spread](../theories/failed/coda-1131.md) · [Plan](https://github.com/weals-theater/whales2human/blob/879a52d22d7d42f31f5088f6cfc3584722d1ea4d/experiments/individual-range-plan.md)
+
+Python 3.11+ standard library. Use [S01](../SOURCES.md#s01-dominica-dialogues), DominicaCodas.csv at 7228c8e. Use older-era age facts embedded from T-27, [S27G](../SOURCES.md#s27g-gero-thesis) and [S27K](../SOURCES.md#s27k-konrad-thesis). The thesis copyrights stay with the authors. No thesis files required.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1131.py "$DOMINICA"
+python3 -IB experiments/coda_1131_check.py "$DOMINICA"
+```
+
+Compare eight means lines showing the peer population, calendar
+restriction, early days, candidate counts, matched pairs, units and
+accuracies for own and peer variety. Expect 11 candidates, 7 pairs,
+3 units and .111111111 vs .444444444 first. Last four retain
+near-copies. Exact early labels come from T-27's older-era mapping
+in experiments/role_from_voice.py (source revision aa6b8794).
+
 ## Coda 824
 
 [Can two outer gaps retrieve a hidden interior from another call?](../theories/failed/coda-824.md) · [Plan](https://github.com/weals-theater/whales2human/blob/be5cbe3c1176bdfd93dd5419c86ffd8928361077/experiments/outer-key-plan.md)
@@ -24869,6 +24890,147 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
+
+## Full train window
+
+[T-727](../theories/failed/full-train-window.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/full_train_window.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 274 trials and hits 226, 222, 222, 226, 223, 233, 273 in
+the printed order. Details give prior A/B lines, target lines, both
+click counts, hit bits in this order and target lag spread in ms.
+
+## Third path
+
+[T-726](../theories/current/third-path.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Requires NumPy and SciPy (tested 2.3.5 and 1.17.0).
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/third_path.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 11 uncredited tests plus 50 masked controls. Each detail
+lists A/B rows, credit, coverage, minimum errors in ms (references,
+free, A, B, then reversed free/A/B for nonfocal targets) and reference
+line pairs. Ten targets admit both and one fails free at 1 ms. The
+solver uses a 0.0000001 ms comparison allowance. The post hoc
+opportunity check fixes reference error at 1 ms and omits the
+target lag. Expect zero minimum travel time for all 11 targets
+and 50 masked controls at each onset rate. At 4 ms/s the opposite
+endpoint also fits 45 of the 50 controls.
+
+## Change code
+
+[T-720 · Code the next tempo change](../theories/failed/change-code.md) · [plan](change-code-plan.md) · [script](change_code.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/change_code.py "$D" --rows
+```
+
+Expect 38,146 Pacific predictions. Date-weighted losses are 1.84979163, 1.56353636, 1.55649807 and 1.56247761 bits. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+
+## Seconds of low vertical change
+
+[Plan](still-time-plan.md) · [Report](../theories/current/still-time.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/still_time.py "$D"
+```
+
+Expect 1,294 rows and errors .912968 to .902727 s versus .703198 for persistence.
+The script verifies labels and fits twice.
+
+## Return and reversal
+
+[Plan](onset-race-plan.md) · [Report](../theories/current/onset-race.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/onset_race.py "$D"
+```
+
+Expect 340 returns after the original exclusions and ties. Brier .028675 to .029107.
+The script reports both exposure groups and the gain after dropping
+each scored date at fixed predictions. The second run removes disputed
+wearer credits before rebuilding histories and outcomes as a post hoc
+review check. Expect 337 returns and Brier .029133 to .029547.
+The program checks event order and predictions by two routes.
+
+## Next buzz roll speed
+
+[T-699 report](../theories/current/buzz-roll.md) · [Original plan](buzz-roll-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Zaffina et al. S699R](../SOURCES.md#s699r-buzz-roll-speed) for released roll speeds, timing, click rates, counts, ramp durations, dive order and prior movement. Place data/manifest.csv, data/dswp/buzz_events.csv and data/ceti2024/buzz_features.csv in `$D/`.
+
+Keep paths relative to the [release root](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e). The log lists every test triple by unit, dive and central order, then the target, persistence, history, augmented and rotated forecasts in rad/s. The checker rebuilds the triples and independently verifies the two fitted models.
+
+```sh
+python3 -IB experiments/buzz-roll.py "$D" > "$D/buzz-roll.txt"
+python3 -IB experiments/buzz-roll_check.py "$D" "$D/buzz-roll.txt"
+```
+
+At the planned penalty of 10 both models overshot all 194 targets. MAE fell from 0.229747 to 0.229479 rad/s with the cue, versus 0.050956 for repetition.
+
+The primary solver adds 10 to the diagonal for the standardized slopes.
+The checker appends slope rows scaled by √10 and leaves the intercept free.
+Expect a cue coefficient of +0.010178, a gain of +0.000268 rad/s and a
+95% tag bootstrap interval of [−0.002279, +0.002502]. The log also lists
+the gain after omitting each test tag. The [Original penalty-1 run](https://github.com/weals-theater/whales2human/blob/c18b5caa4718f363691917e254dd43842ab79ff5/theories/current/buzz-roll.md)
+departed from the plan. Its gain was +0.000281 rad/s.
 
 ## Depth order in the Gulf
 
