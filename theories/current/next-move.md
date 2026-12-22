@@ -1,10 +1,10 @@
-# T-NEW · While codas are heard, a whale does not leave the surface. A companion's dive forecasts little
+# T-1577 · While codas are heard, a whale does not leave the surface. A companion's dive forecasts little
 
 **A coda in the last minute forecast that a whale would stay.** On six Dominica dates a forecast that already knew the whale's own movement and its companion's got better when told of codas (+.21 bits per departure, p = .023, planned limit .025), on all six dates. None of 60 departures followed a listed coda within the minute, where about 8 were expected.
 **This is not yet a listener.** The codas include the whale's own. For another whale's codas alone, while the whale itself was silent, it is not shown (p = .06 to .09). Whales in a calling bout at the surface may simply not be about to dive, whoever calls.
 **The companion's movement did not carry over** from the Gulf of California to Dominica (+.020 bits, p = .09).
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen model, public before the score](../../experiments/next-move/plan.md)
+@Danikanik · [#1577](https://github.com/DenisSergeevitch/whales2human/pull/1577). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen model, public before the score](../../experiments/next-move/plan.md)
 · [output](../../experiments/next-move/output.txt) · [replay](../../experiments/README.md#next-move)
 
 ## Why we asked
