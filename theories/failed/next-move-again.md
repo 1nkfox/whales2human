@@ -4,6 +4,8 @@
 **This is no evidence against it either.** The nine whales had a listed coda in only 6 of 48 rests. The forecast expected 0.2 departures right after a coda. None came. Even a true effect as strong as before would have passed this test in about 1% of tries.
 **We promised more than the data could give.** The plan named a power of 54%, measured on the old tags as stand-ins. The new tags hold a fifth of the moments after a coda (88 against 397).
 
+**Corrected after review.** The frozen weights carried an error from T-1577: an 11 s recording gap on one old tag was read as a surfacing. @yesetsissenov [found it](https://github.com/DenisSergeevitch/whales2human/pull/1593#issuecomment-7963055361). With weights fitted again the result is +.0046 bits, p = .20, still not repeated.
+
 @Danikanik · [#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen weights, public before the download](../../experiments/next-move-again/plan.md)
 · [output](../../experiments/next-move-again/output.txt) · [replay](../../experiments/README.md#next-move-again)
 
@@ -19,6 +21,8 @@ Depth is S06 (Jacobs et al., CC BY 4.0), codas are S19A (link only). Ten tags we
 | Another whale's, the wearer silent for five minutes | 2 of 3,834 | 0 | – | −.003 | .46 | no decision |
 
 41 departures, seven dates.
+
+**With the corrected weights,** chosen after the score: any coda x0.28 instead of x0.18, +.0046 bits, p = .20. Another whale's x0.53 instead of x0.45, −.0018 bits, p = .46. No verdict changes. The other checks below use the frozen weights and were not run again.
 
 ## Why these tags cannot answer
 
@@ -45,6 +49,7 @@ Every count points the same way as before, and none of them is beyond luck.
 
 - T-1577 stays an unrepeated result on six reused dates. It is neither stronger nor weaker.
 - **Its listener question needs other data.** Another whale called while the wearer was silent in 2 of 3,834 moments here.
+- **At least three departures must be expected after a coda** before seeing none is rarer than 5%. At the rate of rests of the same date and age it was 0.6 here (0.7 in the review), so luck alone gives none about half the time.
 - For any plan on codas at the surface: count the moments with the cue before promising power. The coda table alone would have warned us.
 
 ## Limits
@@ -53,4 +58,4 @@ All seven dates are in the project's register as development or spent. T-1442 ha
 
 ## What would settle it
 
-Recordings with many codas at the surface and depth for the same whale, at least a few hundred ten-second moments after a coda. The [frozen weights](../../experiments/next-move-again/frozen.json) can be scored there as they are.
+Recordings with many codas at the surface and depth for the same whale, at least a few hundred ten-second moments after a coda. Use the [corrected weights](../../experiments/next-move-again/frozen-held.json) there, not the [first ones](../../experiments/next-move-again/frozen.json), which are kept as the record of this test.
