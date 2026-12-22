@@ -42,9 +42,13 @@ onset, 5 after an unheard one) and 31 March 2015 (1.32 vs 1.75).
   about 59% of the cue's log hazard ratio.
 - **Within half a second the two directions are equal** (post hoc D1): 1.04 (0.80–1.34). The
   asymmetry comes from a shortage of other onsets 0.5–1 s *after* the wearer starts.
-- **The shortage is not masking by the wearer's own coda** (post hoc D2). It is deeper after
-  codas that ended within 0.5 s (10 / 14.27 = 0.70, 162 starts) than after codas still running
-  past 1 s (57 / 54.01 = 1.06, 511 starts).
+- **D2 did not support masking by the wearer's own coda, but cannot rule it out** (post hoc,
+  corrected after review). The shortage looked deeper after codas that ended within 0.5 s
+  (10 / 14.27 = 0.70, 162 starts) than after codas still running past 1 s (57 / 54.01 = 1.06,
+  511 starts). Ten starts are too few: a simple Poisson interval for 0.70 is about 0.34–1.29.
+  An audio check by @abarsegov on part of sw061b found that late pulses are also recovered less
+  often after long codas (see [Limits](#limits)). *Earlier wording: "The shortage is not masking
+  by the wearer's own coda."*
 
 ## Result on May 2018 (S04, scored once)
 
@@ -62,6 +66,18 @@ Reproduction gate passed: 258 intervals, 248 starts, O 53, E_own 28.14, the #737
 - **P2, a shortage 0.5–1 s after the start: fails.** The ratio was 19 / 16.93 = **1.12** (0.65–1.54).
 - The shared-click screen removed no cue row on these tags. D2 had too few cases (E_own 2.41 and
   9.02) to read.
+
+**Duplicate-screen sensitivity (added after scoring).** Here we followed #737 and left the
+overlapping sw140b clips 19, 21 and 26 out entirely. [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516)
+instead reads them for the cross-view duplicate screen only, after review. That screen flags
+41 rows instead of 2 and leaves 244 intervals and 234 starts (`--views`). Results:
+
+- #737's heard cue: 51 / 27.54, HR 2.07.
+- Lag/lead: 2.12 vs 1.18, ratio **1.79 (0.86–4.15)**, still inconclusive.
+- P1: 1.35 (0.58–3.77). P2: 1.10, still fails.
+- Profile from −1 s to +1 s: 2.22, 2.07, 0.90 | 1.22, 1.16, 1.10.
+
+No conclusion changes.
 
 ## Lag profile in both collections
 
@@ -104,9 +120,11 @@ The #737 association reproduces exactly on both collections. On S19A, much of it
 that does not need hearing. That bunching did not transfer to May 2018, and neither did the S19A
 shortage after the start. So the S19A argument for "co-timing only" is not confirmed either. What
 survives in both collections is a pattern, not yet a tested prediction: the wearer starts more
-often 0.2–1 s after another whale's onset has reached it. It does not start more often just
-before an onset it has not heard. The May sample is too small to separate the two directions
-(bootstrap interval 0.82–3.69).
+often 0.2–1 s after another whale's onset has reached it. It also starts more often in the
+second before an onset it has not heard: 272 starts against 201.12 expected on S19A (HR 1.91).
+On May that HR is 1.23, too imprecise to show either an excess or its absence. The May sample is
+too small to separate the two directions (bootstrap interval 0.82–3.69). *Corrected after
+review; earlier wording: "It does not start more often just before an onset it has not heard."*
 
 ## Limits
 
@@ -114,7 +132,23 @@ before an onset it has not heard. The May sample is too small to separate the tw
   tests. On S19A, D1 and D2 were chosen after seeing the profile. On May, only the verdict, P1
   and P2 were advance predictions.
 - Other voices are annotated rows on the wearer's tag, not identified whales. Annotation
-  completeness near wearer codas is still unchecked against audio.
+  completeness near wearer codas is only partly checked against audio, by @abarsegov in the
+  #865 discussion, with the #908 detector. On the S07-covered part of sw061b, inserted late
+  pulses were recovered less often after long wearer codas too (65.46% vs 90.37% earlier). The
+  short-coda bound (0.620–0.980) allows a 30% loss, so D2 cannot separate masking from other
+  causes. On May, recovery 225–975 ms *before* a return barely changed against comparison times
+  (−1.24 and −0.49 points), but *after* it fell by 15.33 and 11.70 points. A detector can
+  therefore skew a lag–lead comparison by losing later pulses. The same check found that this
+  does not explain the earlier-onset excess. No hazard correction follows from it.
+  ([late-window bounds](https://github.com/abarsegov/whales2human/blob/17d945c287c2fafe4716bf190def67a4c7fbf18f/experiments/sw061b-visibility-results.md#the-late-comparison-has-different-limits),
+  [May comparison](https://github.com/abarsegov/whales2human/blob/9270e58332482ba8dfcc4d9a22b47e6c71899226/experiments/may-risk-audio-results.md))
+- **Independence and attachment.** May 2018 gives separate dates and encounters from 2014–2016,
+  with another annotation team ([overlap table](../../SOURCES.md#which-recordings-overlap)). It
+  is the same Dominica population, so individuals and units may recur. The May plan's "other
+  whales" is not established. The wearer is whoever the source teams labelled `Focal` = 1. In
+  S19A these are high-amplitude codas on the tag; the S04 wearer marks were audio-checked in
+  #404. We did not check tag attachment over each interval separately (no release or slippage
+  screen). A start credited to the wearer after a slip would be a misassigned voice.
 - An onset's arrival on the tag is arrival at the wearer. The other whale may still have
   given earlier cues (echolocation clicks, movement) that the annotation does not contain.
 - The unit is a wearer silence interval. sw061b supplies 39% of S19A starts, and sw140b 44% of
