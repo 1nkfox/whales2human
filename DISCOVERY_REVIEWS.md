@@ -531,3 +531,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#515](https://github.com/DenisSergeevitch/whales2human/pull/515). No discovery changed. [T-515 Stroke and depth changes](theories/failed/effort-shift.md) occurred more often after repeats on all four reused pairs, but the fixed update raised forecast error on three. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#517](https://github.com/DenisSergeevitch/whales2human/pull/517). No discovery changed. [Fifth spectrum](theories/failed/fifth-spectrum.md) failed to rank matches on previously examined audio. One alternative failed a background check affected by another pulse. On 23 other clips the background correction missed its target.*
+

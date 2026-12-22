@@ -10018,3 +10018,40 @@ Expected (after review correction 1: sw140b 19, 21 and 26 are read for the dupli
 
 Earlier version (before review correction 1; omitted views not read): 2 flagged rows, duplicate flag 1, no follow-up 14, retained 258; intervals 258, events 248, O 31, E_own 42.15903626; HR 0.64025492; gain 0.00919803; profile HR 0.42869420–0.92880700; power 0.35138106; E_rot 60.87174349 (checker default 60.98997996), O/E_rot 0.50926749, p_lower 0.002, p_upper 1.000; supported (transferred, exploratory).
 
+## Fifth spectrum
+
+[T-517](../theories/failed/fifth-spectrum.md) uses the same seven pairs
+of files as [T-202](#spectra-across-receivers). From the public
+[S04 worksheet and audio folders](../SOURCES.md#s04-may-recordings),
+put the seven XLS and seven FLAC files in one flat folder `S04`. See
+[sensor-shape.sha256](sensor-shape.sha256) for names and checked hashes.
+No manual peak selection. Use Python 3.12+ (tested on 3.14.6 with
+libsndfile 1.2.2) from the repository root.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.13.1
+"$D/env/bin/python" -I experiments/fifth_spectrum.py S04
+```
+
+Expect 24 unique links before reading either fifth mark. In a15/b19
+the change scores 0.544444 vs 0.588889 and 0.577778. First choices are
+0, 2 and 1. In a16/b21 only three qualify. The [additional checks](fifth-spectrum-plan.md)
+leave the proposed replacement below the signal threshold (2.358).
+Its background share near the neighboring mark is 0.9043345.
+
+For the [background follow-up](background-transfer-plan.md), add the
+14 sw140b and nine sw143a worksheet/audio pairs listed in
+[inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256)
+to the same flat folder. Use the same environment.
+
+```sh
+"$D/env/bin/python" -I experiments/background_transfer.py S04
+```
+
+The output lists each clip, original misses among exposed marks and all
+filter changes. Expect 3,952 marks, 34 exposed targets on May 20, seven
+failures there and three changes to pass vs 329/26,520 for equal-length
+deletions. May 23 has zero exposures. The original ranking stays fixed.
+
