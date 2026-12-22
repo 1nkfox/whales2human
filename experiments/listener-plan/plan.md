@@ -120,6 +120,8 @@ The **angle** of axes a and b is arccos(a·b / √(|a|²·|b|² + 10⁻¹²)) in
 
 One tag a date, the one with most heard codas. 24 April 2014 (sw114b) has fewer than 16 moments and is left out.
 
+**Added on 23 December 2026, before scoring:** 13 and 14 dates are both right: 13 dates are scored, while the tags cover 14, because 24 April 2014 only helps to train the movement forecast (its tag lists 22 heard codas, but none of its exchanges gives 16 moments, so it has 0). No rule or number changed.
+
 | Date | Tag | on | off | Heard | Own | Moments |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | 2014-04-16 | 14_106a | 9925 | 30598 | 20 | 23 | 31 |
