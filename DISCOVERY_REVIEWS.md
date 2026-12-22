@@ -794,6 +794,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#572](https://github.com/DenisSergeevitch/whales2human/pull/572). No discovery changed. [T-572](theories/current/swing.md) had nine complete pairs against 15 required. Reducing forecasts helped at control times too. No listener check passed.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #259](https://github.com/DenisSergeevitch/whales2human/pull/259). No discovery changed and the progress bar is unchanged. [Does a long first gap in a coda invite a reply?](theories/failed/opening-pause-invites.md) is retired: corrected gain −0.00058 on 4/7 dates (frozen −0.00062 on 4/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#574](https://github.com/DenisSergeevitch/whales2human/pull/574). No discovery changed. Only four [prompt second starts](theories/failed/second-call.md) on two dates left the timing forecast inconclusive.*
 
 *Reviewed 2026-12-21 in [#575](https://github.com/DenisSergeevitch/whales2human/pull/575). No discovery changed. [T-575](theories/current/search-posture.md) increased posture error on three groups and lacked short searches on one. No progress check passed or was withdrawn.*

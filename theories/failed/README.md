@@ -301,6 +301,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-521 · Stroke stop](stroke-stop.md) | Neither drop preceded zero stroke detections. Both pairs lost to movement and activity history. |
 | [T01 · Change in regular clicking and strokes](search-stroke-change.md) | Adding the change in click time raised error on both pairs. The one improved direction lost to the second whale's own history. | Compare individual strokes around measured arrivals on new pairs. |
 | [T-522 · Next feeding minute depth](buzz-step.md) | Buzz depth raised error versus mean depth on three of four pairs. | Verify exact depth at each buzz. |
+| [T-259 · Does a long first gap in a coda invite a reply?](opening-pause-invites.md) | Corrected gain −0.00058 on 4/7 development dates, shuffled p = 0.9201. | A stretched opening gap did not improve the forecast of an annotated start within 2 s. |
 | [T-524 · Longest gap position](gap-position.md) | Adding A raised squared error from .103099 to .103997 on 75 returns. | Use new localized pairs. |
 | [T-533 · Extra clicks reset the wearer's pause](overhang.md) | Average error across dates rose for 307 early and 94 later returns. | Both May dates improved against context. Check caller credits and negative duration estimates before interpreting those gains. |
 | [T-542 · Level and duration](level-duration.md) | A signed change in received voltage made the wearer duration forecast worse on both dates. | Check direct arrivals, range and orientation on new tags. |
