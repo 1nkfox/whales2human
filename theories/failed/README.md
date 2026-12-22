@@ -4,7 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-NEW · A buzz's sound marks the caller's last buzz of the dive](last-buzz.md) | On ten held-out 2024 tags, log loss rose from 0.741 to 0.780 (6 of 10 tags improved). A single one-buzz tag decided the sign. | Duration repeated its direction and rate did not. Freeze single-buzz handling and test on another buzz collection. |
+| [T-NEW · A buzz's sound marks the caller's last buzz of the dive](last-buzz.md) | On ten held-out 2024 tags, log loss rose from 0.741 to 0.780 (6 of 10 tags improved). A single one-buzz tag decided the sign. | Neither sound feature helped alone on all 2024 tags (duration −0.0055, rate −0.0347), and the within-dive direction counts are weak (12/18 longer, p ≈ 0.24). Freeze single-buzz handling and test on another buzz collection. |
 | [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T02 · Disagreement predicts reversal](reversal.md) | No common cue weight met both motion-adjusted criteria on 48 later turns. | Test the gain over B's recent reversal rate on localized pairs. |
 | [T-1093 · A unit's identity codas forecast another unit the next day](unit-arrival.md) | On 40 reserved dates the cue lost 0.0052 nats per date to the presence log alone (p = 0.363). Its fitted sign was the opposite of the prediction. A 2019–20 transfer check on S28V stopped at the audit: at most 8 qualifying dates against a minimum of 25. | Time codas against the first sighting of a second unit within the day, on field days not yet annotated. |
