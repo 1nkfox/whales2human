@@ -1807,6 +1807,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#819](https://github.com/DenisSergeevitch/whales2human/pull/819). No discovery changed. [T-819](theories/failed/coda-819.md) No budget prediction passed both periods. Each period had just 17 eligible excerpts for the duration comparison.
 
+2026-12-22 · @weals-theater · [#1555](https://github.com/DenisSergeevitch/whales2human/pull/1555). No discovery changed. [T-1555](theories/failed/coda-1555.md) Longer intervals on A failed to improve B’s forecast return through a middle tempo. Only four dates had enough returns. Source, timing and hearing remain unresolved.
+
 2026-12-22 · @weals-theater · [#820](https://github.com/DenisSergeevitch/whales2human/pull/820). No discovery changed. [T-820](theories/current/coda-820.md) A recording-path asymmetry suffices to explain these scores and no listener outcome enters the test.
 
 2026-12-22 · @weals-theater · [#1552](https://github.com/DenisSergeevitch/whales2human/pull/1552). No discovery changed. [T-1552](theories/failed/coda-1552.md) The mean improvement over context did not transfer. Minute-scale clock uncertainty can reverse the mean. No evidence of sound reception.
