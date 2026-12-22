@@ -14,13 +14,18 @@ Q1. Who sets the small label? A caller is (`REC`, `Whale`) on one tag: a role
     that tag, using valid IPIs only (0.8-4.5 ms, the scorer's rule). The
     review's version, which also kept invalid values such as 65535, is printed
     as "all IPIs" where it differs. Pulse consistency is the sample SD of a
-    coda's IPIs.
+    coda's valid IPIs (each 0.8-4.5 ms). #748's band rates on sw061b give the
+    expected number of wrong table values among the small codas.
 Q2. S=1 anchors set by a small coda from a caller whose median IPI is also
-    small ("caller-confirmed"), and by a coda that is also consistent
-    (SD <= 0.1 ms). Both are scored as cues with the frozen pipeline and rule.
-Q3. Power if the rise is planted only on the caller-confirmed anchors. The
-    frozen label S is kept, with 199 rotations as in small_caller_rise_power.py;
-    G_pre is recomputed (the plant does not touch it).
+    small ("caller-median small"), by such a coda that is also consistent
+    (SD <= 0.1 ms), and a strict tier: a small coda from a caller with at
+    least 3 valid codas on the tag, at least 80% of them small. Each anchor of
+    the caller-median-small cue is listed with its caller's valid codas. All
+    are scored as cues with the frozen pipeline and rule.
+Q3. Power if the rise is planted only on the caller-median-small anchors, or
+    only on the strict tier. The frozen label S is kept, with 199 rotations as
+    in small_caller_rise_power.py; G_pre is recomputed (the plant does not
+    touch it).
 Q4. Tweak (wearer of 078c, a juvenile male in S-T18) heard on Fork's tag 078a:
     codas matched across the two tags by click count and ICI1-3 (within 2 ms).
 Q5. Wearers of the scored dates, and the callers behind the small codas on
@@ -28,6 +33,15 @@ Q5. Wearers of the scored dates, and the callers behind the small codas on
 Q6. Heard codas that may be the wearer's own: IPI within 0.10 ms of the
     signature (the abstain band of T-403), and the anchors they set.
 Q7. The census rule (strict "<", no 0.8 ms floor) against the scorer's rule.
+Q8. The within-date residual contrast of small_caller_rise_review.py (R2)
+    split into its two terms: mean residual for S=1 and for S=0 on each
+    scored date (+ = deeper than forecast).
+
+Revised after a further review: the within-coda SD now drops invalid IPIs
+(it had kept placeholders such as 65535), #748's band edges are its own
+(1.692 and 2.717 ms, not 1.69 and 2.72), "caller-confirmed" is renamed
+"caller-median small", and the strict tier, the #748 expectation and Q8 are
+new.
 
     python3 -I experiments/small_caller_rise_posthoc.py --retag RETAG.csv --tags S06_DIR
 """
@@ -47,7 +61,11 @@ THR = 0.6          # frozen small threshold below the wearer's signature (ms)
 SD_MAX = 0.1       # consistent pulses: within-coda IPI SD at most this (ms)
 NEAR = 10.0        # same-caller adult-IPI coda within this many seconds (onsets)
 BAND = 0.10        # possible wearer coda: |IPI - signature| <= BAND (ms)
-EDGE748 = (1.69, 2.72)  # #748's error-model bands for sw061b table IPIs
+# #748's error-model bands for sw061b table IPIs t, as its README prints them:
+# "half" t <= 1.692 ms, "partial" 1.692 < t <= 2.717 ms, with P(wrong) per band
+EDGE748 = (1.692, 2.717)
+P748 = (0.375, 0.429)
+STRICT_N, STRICT_SHARE = 3, 0.8  # strict tier: >= 3 valid codas, >= 80% small
 ICI_TOL = 0.002    # cross-tag match on ICI1-3 (s)
 DRAWS = 199
 
@@ -64,13 +82,14 @@ def read_rows(path):
                 continue
             v = [num(r[f"IPI{k}"]) for k in range(1, 41)]
             v = [x for x in v if np.isfinite(x) and x > 0]
+            ok = [x for x in v if sc.IPI_LO <= x <= sc.IPI_HI]  # drops placeholders such as 65535
             f = r["Focal"]
             on = float(r["TsTo"])
             out[r["Tag"]].append({
                 "on": on, "end": on + float(r["Duration"]),
                 "f": int(float(f)) if f not in ("", "NaN", "nan") else -1,
-                "ipi": float(np.median(v)) if v else math.nan,
-                "sd": float(np.std(v, ddof=1)) if len(v) > 1 else math.nan,
+                "ipi": float(np.median(v)) if v else math.nan,  # the scorer's coda IPI
+                "sd": float(np.std(ok, ddof=1)) if len(ok) > 1 else math.nan,
                 "caller": (r["REC"], r["Whale"]), "n": int(float(r["nClicks"])),
                 "ici": tuple(num(r[f"ICI{k}"]) for k in (1, 2, 3)),
                 "tagon": r["TagOnTime"], "name": r["Name"]})
@@ -191,6 +210,7 @@ def main():
         tot.update(small=len(sm), adult=adult, adult_all=adult_all, near=near, near_any=near_any, le=le)
         print(f"{tag} sig {s:.3f} threshold {thr:.3f}: small {len(sm)}, from callers with median IPI above the "
               f"threshold {adult}" + (f" (all IPIs {adult_all})" if adult_all != adult else "")
+              + f", from callers whose median is also small {len(sm) - adult}"
               + f", with a same-caller valid IPI above the threshold within {NEAR:.0f} s {near}"
               + (f" (counting IPIs above {sc.IPI_HI} ms {near_any})" if near_any != near else "")
               + f", at or below {EDGE748[1]} ms {le}")
@@ -201,15 +221,19 @@ def main():
     s, thr = sig[tag], sig[tag] - THR
     sm = [c for c in heard[tag] if c["small"]]
     ac = [c["cm"] for c in sm if c["cm"] > thr]
+    b1 = sum(c["ipi"] <= EDGE748[0] for c in sm)
+    b2 = sum(EDGE748[0] < c["ipi"] <= EDGE748[1] for c in sm)
+    exp = P748[0] * b1 + P748[1] * b2
     print(f"{tag}: small codas {len(sm)}, IPI {min(c['ipi'] for c in sm):.3f}-{max(c['ipi'] for c in sm):.3f} ms; "
-          f"<= {EDGE748[0]} ms {sum(c['ipi'] <= EDGE748[0] for c in sm)}, "
-          f"{EDGE748[0]}-{EDGE748[1]} ms {sum(EDGE748[0] < c['ipi'] <= EDGE748[1] for c in sm)}")
+          f"<= {EDGE748[0]} ms {b1}, {EDGE748[0]}-{EDGE748[1]} ms {b2}; expected wrong under #748's band rates "
+          f"({P748[0]}, {P748[1]}) {exp:.1f} of {len(sm)} ({100 * exp / len(sm):.0f}%)")
     print(f"{tag}: {len(ac)} of {len(sm)} come from callers whose median IPI is {min(ac):.3f}-{max(ac):.3f} ms "
           f"(signature {s:.3f}); callers involved {len({c['caller'] for c in sm})}")
     md = lambda v: float(np.nanmedian(v))  # noqa: E731
     own = [c for c in rows[tag] if c["f"] == 1]
-    print(f"{tag}: median within-coda IPI SD (ms): small {md([c['sd'] for c in sm]):.3f}, other heard "
-          f"{md([c['sd'] for c in heard[tag] if not c['small']]):.3f}, wearer {md([c['sd'] for c in own]):.3f}")
+    print(f"{tag}: median within-coda SD of valid IPIs (ms): small {md([c['sd'] for c in sm]):.3f}, other heard "
+          f"{md([c['sd'] for c in heard[tag] if not c['small']]):.3f}, wearer {md([c['sd'] for c in own]):.3f}; "
+          f"small codas with SD <= {SD_MAX} ms {sum(c['sd'] <= SD_MAX for c in sm)} of {len(sm)}")
     k = Counter(c["caller"] for c in sm).most_common(1)[0][0]
     seq = [c for c in heard[tag] if c["caller"] == k]
     i0 = next(i for i, c in enumerate(seq) if c["small"])
@@ -220,41 +244,74 @@ def main():
           + " (* small)")
 
     print("\n## Q2 S=1 anchors whose small coda comes from a caller with a small median IPI")
+    cstat = {}  # (tag, caller) -> valid heard-coda IPIs of that caller on the tag
+    for tag in recs:
+        for c in heard[tag]:
+            if valid(c["ipi"]):
+                cstat.setdefault((tag, c["caller"]), []).append(c["ipi"])
+
+    def strict(tag, caller):
+        v = cstat.get((tag, caller), [])
+        return len(v) >= STRICT_N and sum(is_small(x, sig[tag]) for x in v) >= STRICT_SHARE * len(v)
+
+    def window(p):
+        return [c for c in heard[p["tag"]] if c["small"] and p["t"] - sc.CUE_WIN < c["end"] <= p["t"]]
+
     for key, name in (("cm", "valid IPIs"), ("cm_all", "all IPIs")):
         by = defaultdict(Counter)
         for p in pts:
             p["Sc"] = p["Sb"] = p["Sc_" + key] = 0
             if not p["S"]:
                 continue
-            w = [c for c in heard[p["tag"]] if c["small"] and p["t"] - sc.CUE_WIN < c["end"] <= p["t"]]
+            w = window(p)
             thr = sig[p["tag"]] - THR
             p["Sc"] = int(any(c[key] <= thr for c in w))
             p["Sb"] = int(any(c[key] <= thr and c["sd"] <= SD_MAX for c in w))
             p["Sc_" + key] = p["Sc"]
             by[p["tag"]].update(S1=1, conf=p["Sc"], both=p["Sb"])
         print(f"caller median from {name}: " + "; ".join(
-            f"{t} {by[t]['S1']}/{by[t]['conf']}/{by[t]['both']}" for t in sorted(by)) + " (S1/confirmed/also SD)")
-        print(f"total: S1 {sum(p['S'] for p in pts)}, caller-confirmed {sum(p['Sc'] for p in pts)}, "
+            f"{t} {by[t]['S1']}/{by[t]['conf']}/{by[t]['both']}" for t in sorted(by))
+            + " (S1/caller-median small/also SD)")
+        print(f"total: S1 {sum(p['S'] for p in pts)}, caller-median small {sum(p['Sc'] for p in pts)}, "
               f"also SD <= {SD_MAX} {sum(p['Sb'] for p in pts)}")
-        score_cue(pts, "Sc", f"cue = caller-confirmed small coda ({name})")
-        score_cue(pts, "Sb", f"cue = caller-confirmed and SD <= {SD_MAX} ms ({name})")
+        score_cue(pts, "Sc", f"cue = small coda from a caller-median-small caller ({name})")
+        score_cue(pts, "Sb", f"cue = caller-median small and SD <= {SD_MAX} ms ({name})")
+    for p in pts:
+        p["Ss"] = int(bool(p["S"]) and any(strict(p["tag"], c["caller"]) for c in window(p)))
+    print(f"caller-median-small anchors (valid IPIs) and their callers: valid codas, small ones, IPI ranges (ms); "
+          f"strict = at least {STRICT_N} valid codas, at least {STRICT_SHARE:.0%} small")
+    for p in pts:
+        if not p["Sc_cm"]:
+            continue
+        thr = sig[p["tag"]] - THR
+        parts = []
+        for k in sorted({c["caller"] for c in window(p) if c["cm"] <= thr}):
+            v = sorted(cstat[(p["tag"], k)])
+            lo = [x for x in v if x <= thr]
+            hi = [x for x in v if x > thr]
+            parts.append(f"REC {k[0]} Whale {k[1]}: {len(v)} valid, {len(lo)} small "
+                         f"({lo[0]:.2f}-{lo[-1]:.2f})" + (f", {len(hi)} above ({hi[0]:.2f}-{hi[-1]:.2f})" if hi else ""))
+        print(f"  {p['tag']} {p['t']:.1f} s ({p['date']}): " + "; ".join(parts)
+              + f" | all IPIs: {'yes' if p['Sc_cm_all'] else 'no'} | strict: {'yes' if p['Ss'] else 'no'}")
+    score_cue(pts, "Ss", f"cue = strict tier (caller with >= {STRICT_N} valid codas, >= {STRICT_SHARE:.0%} small)")
 
-    print("\n## Q3 planted rise on the caller-confirmed anchors only (frozen label S kept)")
+    print("\n## Q3 planted rise on the caller-median-small or strict-tier anchors only (frozen label S kept)")
     res = sc.score(pts)
     dates = list(sc.scored(res))
     Gp = g_pre(pts, "S", dates)
     print(f"G_pre {Gp:+.4f} (unchanged by the plant); rotation {DRAWS} draws, seed {sc.SEED + 1}")
     y0 = [p["y"] for p in pts]
-    for key, name in (("cm", "valid IPIs"), ("cm_all", "all IPIs")):
+    for key, name in (("Sc_cm", "caller-median small, valid IPIs"), ("Sc_cm_all", "caller-median small, all IPIs"),
+                      ("Ss", "strict tier")):
         for delta in (2.0, 5.0, 10.0):
             for p, y in zip(pts, y0):
-                p["y"] = y - delta * p["Sc_" + key]
+                p["y"] = y - delta * p[key]
             res = sc.score(pts)
             G, npos, nd, MB = sc.summ(res)
             beta = sc.coef_all(pts)
             pv = rotation_p(pts, G, list(sc.scored(res)), sc.SEED + 1)
             v = verdict(G, npos, nd, MB, beta, pv, Gp)
-            print(f"{name}: planted rise {delta:.0f} m on {sum(p['Sc_' + key] for p in pts)} anchors: G {G:+.4f} "
+            print(f"{name}: planted rise {delta:.0f} m on {sum(p[key] for p in pts)} anchors: G {G:+.4f} "
                   f"({100 * G / MB:+.2f}%) positive {npos}/{nd} beta {beta:+.2f} rotation p {pv:.3f} -> "
                   f"{'passes' if v.startswith('SUPPORTED') else 'does not pass'} ({v})")
             print("   per date: " + ", ".join(f"{d} {r['mb'] - r['mc']:+.4f}" for d, r in sc.scored(res).items()))
@@ -350,6 +407,15 @@ def main():
           + f"; heard IPIs below {sc.IPI_LO} ms on these tags {low}; codas exactly on the threshold: "
           + (", ".join(edge) if edge else "none") + " (the scorer counts it through '<='; the census's strict '<'"
           + " counts it only through floating-point rounding of its subtraction)")
+
+    print("\n## Q8 within-date residual by arm (R2 of small_caller_rise_review.py split; + = deeper than forecast)")
+    X, y, s, d = sc.arrays(pts)
+    for date in sc.scored(sc.score(pts)):
+        te = d == date
+        r = y[te] - sc.pred(sc.ols(X[~te], y[~te]), X[te])
+        r1, r0 = r[s[te] == 1].mean(), r[s[te] == 0].mean()
+        print(f"{date}: mean residual S=1 {r1:+.2f} m ({int(s[te].sum())}), S=0 {r0:+.2f} m "
+              f"({int((s[te] == 0).sum())}), S=1 minus S=0 {r1 - r0:+.2f} m")
 
 
 if __name__ == "__main__":
