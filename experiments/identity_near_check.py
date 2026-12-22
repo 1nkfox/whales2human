@@ -54,8 +54,9 @@ def table(reps, radius=1000, same_place=False, unit=1):
     return out
 
 
-def compare(t, deal=None, skip=(), weigh=False):
-    """Mean over ordered clan pairs of the neighbour's share near and far. With weigh, every repertoire counts once, not every place."""
+def compare(t, deal=None, skip=(), weigh=False, marked=False):
+    """Mean over ordered clan pairs of the neighbour's share near and far. With weigh, every repertoire counts once, not every place.
+    With marked, neighbours without any identity type are left out."""
     def mean(v):
         return sum(s * n for s, n in v) / sum(n for _, n in v)
     x, y = [], []
@@ -64,7 +65,7 @@ def compare(t, deal=None, skip=(), weigh=False):
         if deal:
             deal.shuffle(near)
         for b in CLANS:
-            if b == a or a in skip or b in skip:
+            if b == a or a in skip or b in skip or marked and b not in MARK.values():
                 continue
             one = [(p[0][b], p[3] if weigh else 1) for p, n in zip(places, near) if b in n]
             two = [(p[0][b], p[3] if weigh else 1) for p, n in zip(places, near) if b not in n]
@@ -134,6 +135,10 @@ for least in (15, 5):
     part = table(build(rows))
     line("   only those types", part)
     line("   only those types, every repertoire once", part, weigh=True)
+for least in (15, 5):
+    good = rule(least)
+    MARK = {t: c for t, c in ALL.items() if t in good}
+    line("minrep %d, only neighbours with such types" % least, table(build(rows)), marked=True)
 MARK = ALL
 print("places with the largest share of another clan's identity codas:")
 top = sorted(((p[0][b], a, p[2][0], b, b in p[1]) for a, v in base.items() for p in v for b in CLANS if b != a), reverse=True)[:8]
