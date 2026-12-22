@@ -1377,3 +1377,19 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#881](https://github.com/DenisSergeevitch/whales2human/pull/881). No discovery changed. [T-881](theories/failed/skew-sign.md) · Reconstructing a hidden second click does not test a fourth-click forecast or a listener.*
 
+*Reviewed 2026-12-21 in [#882](https://github.com/DenisSergeevitch/whales2human/pull/882). No discovery changed. [T-882](theories/failed/file-vote.md) · The test concerns labels in a catalogue of completed calls. No listener was assigned.*
+
+*Reviewed 2026-12-21 in [#893](https://github.com/DenisSergeevitch/whales2human/pull/893). No discovery changed. [Five transfer rules](theories/failed/crossings.md) condition on click six and provide no evidence about an ending or a listener.*
+
+*Reviewed 2026-12-21 in [#898](https://github.com/DenisSergeevitch/whales2human/pull/898). No discovery changed. [Predicting a third interval ratio](theories/failed/pair-ratio.md) requires a seven-click series and does not establish a response or a continuation forecast.*
+
+*Reviewed 2026-12-21 in [#899](https://github.com/DenisSergeevitch/whales2human/pull/899). No discovery changed. [Three stretches](theories/failed/nearby-search-runs.md) provide no two-sided local check on the April pressure order. The revised #429 favors B first. Within-tag depth agreement can reflect a shared lookup and pressure recovery alone missed the planned precision.*
+
+*Reviewed 2026-12-21 in [#900](https://github.com/DenisSergeevitch/whales2human/pull/900). No discovery changed. [Following a change in feeding clicks](theories/failed/within-pursuit.md) lost to the wearer's own trend on all three deployments. The modeled timing check left no eligible 2017 case. These reused records do not establish a listener response.*
+
+*Reviewed 2026-12-21 in [#913](https://github.com/DenisSergeevitch/whales2human/pull/913). No discovery changed. [Four endings tests](theories/failed/pair-tests.md) condition on seven marks and provide no evidence of a listener response.*
+
+*Reviewed 2026-12-21 in [#915](https://github.com/DenisSergeevitch/whales2human/pull/915). No discovery changed. [Majority above the first gap](theories/failed/trio-majority.md) conditions on eight marked clicks and has no assigned recipient.*
+
+*Reviewed 2026-12-21 in [#923](https://github.com/DenisSergeevitch/whales2human/pull/923). No discovery changed. [Four timing patterns](theories/failed/trio-shape.md) fail broad transfer on calls already known to reach eight clicks. There is no assigned recipient.*
+
