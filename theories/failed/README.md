@@ -316,5 +316,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-710 · Must timing uncertainty alone break five-click labels?](timing-collisions.md) | At ±5 ms no raw conflict across dates. Rescaling gives 192 and 190 disjoint conflicts. | Check timing differences between independent annotators and retain absolute duration. |
 | [T-713 · Linear delay through a coda](interior-delay.md) | 0.33827 vs 0.35150 ms over five dates. 248/340 wins, gain 3.76%. | Retire the 10% claim. Validate interior errors on independently reviewed paths. |
 | [T-714 · One-to-one roles on two tags](role-permutation.md) | 30/279 losses vs 101 by deployment and 73.18 under rotation. All 30 on one date. | Retire universal transport. Verify independent calls where one wearer has no marks. |
+| [T-718 · After two starts by A, does B follow their opening order?](double-order.md) | Transferring half of A’s change raised absolute log error from .145577 to .163257 on 122 returns and from .118297 to .122215 on 28 later returns. | Test caller-specific amounts on new localized exchanges. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -888,3 +888,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#717](https://github.com/DenisSergeevitch/whales2human/pull/717). No discovery changed. [T-717](theories/current/track-rejection.md) had just six matched outside marks on 23 May. No progress change.*
 
+*Reviewed 2026-12-21 in [#718](https://github.com/DenisSergeevitch/whales2human/pull/718). No discovery changed. [T-718](theories/failed/double-order.md) fails to beat repetition even with the best development fraction at the preselected margin.*
+

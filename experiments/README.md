@@ -16528,3 +16528,24 @@ and age order. Each event line gives clip, worksheet row and click index,
 age in samples, comparisons and four rates. Omit `--details` to suppress
 event lines.
 
+## Double order
+
+[T-718](../theories/failed/double-order.md) · [plan](double-order-plan.md) · [additional check](double-order-check.md)
+· [script](double_order.py). Python 3.11+ standard library. Use the
+[Assayag et al. S19A table](../SOURCES.md#s19a-retagged-deployment)
+from DSWP recordings. Repository Apache 2.0. Separate data terms
+unclear. Link only and keep inputs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/double_order.py "$D/S19A/roles.csv" --details
+```
+
+The script checks the pinned hash. No manual selection. Transferring half of A’s change raised absolute log error from .145577 to .163257 on 122 returns and from .118297 to .122215 on 28 later returns.
+Development runs first. Within each panel the table prints case and
+date counts, then the listed metrics. Row IDs count the header as 1.
+Remove `--details` to omit individual rows. Timing uses rounded
+nanoseconds for arithmetic only.
+
