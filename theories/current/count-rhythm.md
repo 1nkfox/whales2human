@@ -1,6 +1,6 @@
 # T-1650 · Do codas of five and six clicks share a rhythm?
 
-**Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 over 62 Pacific encounters, p .0001. The 95% interval is +.40 to +.77, and +.24 to +.80 when whole place-years are redrawn. In this table, click count and rhythm are not independent. A link beyond place is not shown.
+**Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 over 62 Pacific encounters, p .0001. The 95% interval is +.40 to +.77, and +.24 to +.80 when whole place-years are redrawn. The page claims only a rhythm shared within an encounter, beyond clan; it does not show that click count and rhythm depend on each other. A link beyond place is not shown.
 
 This is about how codas are built. It does not show that a rhythm means anything or that a whale responds to it.
 
