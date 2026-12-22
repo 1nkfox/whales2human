@@ -3,6 +3,7 @@
     python3 -I experiments/unanswered_check.py TABLE
 """
 import csv
+import hashlib
 import math
 import random
 import sys
@@ -15,6 +16,8 @@ DAY = {"061": "0302", "078": "0319", "085": "0326", "090": "0331", "091": "0401"
 
 
 def read(path):
+    if hashlib.sha256(open(path, "rb").read()).hexdigest()[:16] != "17b37605e56a21fb":
+        sys.exit("checksum mismatch")
     whales = defaultdict(list)
     for row in csv.DictReader(open(path, encoding="utf-8-sig")):
         if row["Tag"] == "sw133b":
