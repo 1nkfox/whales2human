@@ -40116,3 +40116,18 @@ P="$D/env/bin/python"; E=experiments/calling-together
 ```
 
 Expect 1 of 9 on the new dates, and +0.233 with p 0.1861 over equal time. Second test: 6 of 10 and 2 of 15, p 0.3000, and 5 of 9 on the new dates. `checks.py` and `checks_2.py` were chosen after their scores.
+
+## Come closer
+
+[Result](../theories/failed/come-closer.md) · [Plan](come-closer/plan.md) · [Expected output](come-closer/output.txt).
+Needs `latte.pdf` and `swss.pdf` in `$D`, and the environment of [measured companion](#measured-companion). Under a minute.
+
+```sh
+P="$D/env/bin/python"; E=experiments/come-closer
+"$P" -I $E/come_closer.py "$D" --plan
+"$P" -I $E/come_closer.py "$D"
+"$P" -I $E/checks.py "$D"
+"$P" -I $E/recount.py "$D"
+```
+
+Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327. `checks.py` was chosen after the score.
