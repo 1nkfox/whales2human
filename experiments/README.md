@@ -4,6 +4,27 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## Level-invariant physical wearer-vs-other attribution
+
+[T-1418 report](../theories/current/wearer-physics.md) · [Frozen plan](wearer-physics-plan.md) · [SHA-256 manifest](wearer-physics-archives.sha256)
+
+Fast offline replay (`3.56 s`, zero audio downloads required) and independent zero-shared-code check (pure-NumPy Newton-Raphson solver, exact pairwise Mann-Whitney U AUC):
+
+```sh
+python3 -I experiments/wearer_physics_replay_table.py --tsv experiments/wearer-physics-rows.tsv --sha experiments/wearer-physics-archives.sha256
+python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-rows.tsv --raw-sample 0
+```
+
+Expect `642` SHA-256 entries, `1,427` derived rows (`710` primary eligible across `2015-03-02`, `2018-05-20`, `2018-05-23`), `M2_phys6` equal-date AUC `0.8605`, `M1_rel` `0.9687`, `M3` `0.9732`, unclipped `M2` `0.8921`, stratified perm `p = 0.0410`, SNR-equalized `M2` `0.8709`, `+-3 dB` `34/53` vs `43/53`, boat OOD `39/344` (`>= 0.5`) / `0/344` (`>= 0.8`), gates `G1=True G2=False G3=False G4=True G5=False G6=True -> INCONCLUSIVE`.
+
+To re-stream raw audio (requires `numpy`, `scipy`, `ffmpeg`, and an external directory `$D` outside the checkout; deletes each file immediately after hashing/extraction, peak disk `< 25 MB`):
+
+```sh
+python3 -I experiments/wearer_physics.py --work-dir "$D" --ffmpeg "$(command -v ffmpeg)" --out-tsv "$D/rows.tsv" --out-sha "$D/archives.sha256"
+python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D" --raw-sample 12
+python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D"
+```
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
