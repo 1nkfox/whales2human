@@ -24665,6 +24665,24 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## One click per Pacific date
+
+[T-691 plan](pivot-stress-plan.md) · [Report](../theories/current/pivot-stress.md).
+Put the original [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+CSV in an external `$D/S02`. Python 3.14.6 standard library tested.
+The first program uses [closing.py](closing.py), the second reads
+the CSV directly. Both check SHA-256. Keep the same Python version
+for floating sums near comparison boundaries.
+
+```sh
+python3 -IB experiments/pivot_stress.py "$D/S02/pacific_coda_data.csv" --details
+python3 -IB experiments/pivot_stress_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 12,154 moves on 28 dates. Equal-date gain .155271, minimum
+.119557 for one move overall and .112885 for up to one per date.
+Twenty moves affect another row, with a maximum of six rows.
+
 ## Double interval midpoints
 
 The frozen plan records the original script name. Use the renamed script below for this test.
