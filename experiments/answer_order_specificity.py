@@ -11,7 +11,7 @@ import sys
 
 source = Path(__file__).with_name('answer_order.py')
 if not __debug__ or source.is_symlink() or sha256(source.read_bytes()).hexdigest()!=(
-        '183a54235f17235b406b1045c8a9311899f0cb615bfb2c5b64839eab20396c4a'):
+        'e57565a5b4bbff0afc0ced66f22b4fae925d8678d7c9934190a9e6905bff31d1'):
     raise ValueError('Check flags and companion script')
 api = runpy.run_path(str(source))
 

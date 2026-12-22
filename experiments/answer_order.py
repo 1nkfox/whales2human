@@ -329,7 +329,7 @@ def assay(data,tags,mode,support):
         print('alternate cues',*(fmt(power(hist,2,subset=k)) for k in (0,1)))
     if mode=='loose':
         print('any law M2 upper',Fraction(2**span(hist),19+2**span(hist)))
-    return hist,totals
+    return hist,totals,sum(span(h)>0 for h,_ in panels)
 
 
 def main(root):
@@ -344,9 +344,9 @@ def main(root):
           'movable exposed-movable mixed-direction chains (loose only)')
     for mode in ('plan','sizes','counts','tight','bins','loose'):
         for tags in (TRAIN,LATE,ALT,TRAIN+LATE) if mode=='plan' else (LATE,ALT,TRAIN):
-            hist,counts = assay(data,tags,mode,support)
+            hist,counts,varying = assay(data,tags,mode,support)
             if mode=='plan' and tags==LATE:
-                if power(hist,2)<Fraction(4,5):
+                if power(hist,2)<Fraction(4,5) or varying<5:
                     print('Stop at calibration. No test of observed agreement.')
 
 
