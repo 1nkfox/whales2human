@@ -203,3 +203,5 @@ The unchanged model was frozen again and scored on the S04 May 2018 tags (differ
 ## Boundary and assignment audit
 
 On the same spent S19A tags, symmetric cluster and annotation-span guards leave a lag/lead hazard ratio of 1.56 (date jackknife 1.14–2.12; 1.37 without 2015-03-02), close to #865's 1.57. Removing shared clicks and wearer-like pulse intervals lowers it to 1.34. Future other-voice onsets retain an association (HR 1.95 before the source screen). [Audit, ablations and replay](../../experiments/wearer-onset-direction/README.md) · [#1715](https://github.com/DenisSergeevitch/whales2human/pull/1715).
+
+After review, eight of nine disputed sw106a marks contributed guarded starts. Omitting their outcomes, censoring at disputed marks, reassigning all nine or removing sw106a gave ratios from 1.52 to 1.59. [Review sensitivity and replay](../../experiments/wearer-onset-direction/README.md#post-hoc-review-of-nine-disputed-wearer-assignments).

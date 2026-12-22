@@ -56,3 +56,25 @@ From the repository root run with Python 3.11+:
     python -I experiments/wearer-onset-direction/score.py DATA_ROOT
 
 The first command tests exact cue and guard edges. The second checks the two input digests and prints the counts, date results, ablations and all deletion estimates. Expect 930 starts and HR ratio 1.55602400. A separate direct scan using T-737's independent input reader and interval builder matched all event categories exactly and all date expectations to 1e−8. The independently accumulated model matched the primary coefficients to the printed precision. Neither check adds new observations.
+
+## Post hoc review of nine disputed wearer assignments
+
+2026-12-22 · [@abarsegov's review](https://github.com/DenisSergeevitch/whales2human/pull/1715#issuecomment-7965778130) questioned whether nine sw106a codas were made by the wearer. All nine have the 1+1+3 mark and begin after 30,000 s on the tag clock. Eight entered the original fit as wearer starts and all eight survived the symmetric screen. Eight of the nine supplied own-interval origins. None of the nine was already duplicate-flagged. Among the eight surviving starts, two had a prior apparent other onset only and six had neither cue. The [review plan](review-plan.md) froze these stress tests before scoring. Both tables are the same pinned inputs used above.
+
+| Treatment | Intervals | Guarded starts | Lag HR | Lead HR | Ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 1,002 | 930 | 3.039 | 1.953 | 1.556 |
+| Omit disputed starts from fit only | 1,002 | 922 | 3.042 | 1.969 | 1.545 |
+| Censor around disputed marks | 986 | 914 | 3.013 | 1.940 | 1.553 |
+| Reassign all nine to apparent other voice | 994 | 922 | 2.979 | 1.955 | 1.524 |
+| Remove entire sw106a deployment | 956 | 888 | 3.038 | 1.906 | 1.594 |
+
+Censoring removes 16 intervals, changes one retained interval and changes 24 of the surviving risk sets. Reassignment removes eight intervals, changes three retained intervals and changes 33 surviving risk sets. Removing sw106a removes 46 intervals and 42 guarded starts, with no change in retained risk sets on other tags. No scenario adds an interval or risk set. The eight-outcome omission leaves all remaining risk sets intact.
+
+The fitted ratio stays between 1.524 and 1.594 across these four post hoc perturbations. This bounds the observed sensitivity to the specified marks under these treatments. It leaves source and annotation uncertainties on other marks, and the fitted lead association remains substantial. Independently localized sources on new recordings remain the next test.
+
+Replay from the repository root, using the same DATA_ROOT:
+
+    python -I experiments/wearer-onset-direction/review_roles.py DATA_ROOT
+
+The separate direct-scan checker reproduced the guarded event counts, contrast and interval/risk-set changes for all four variants.
