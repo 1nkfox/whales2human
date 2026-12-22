@@ -104,7 +104,7 @@ def predict(test,training):
     return out
 
 
-def evaluate(rows,equal=True,verbose=False):
+def evaluate(rows,equal=True,verbose=False,verify=False):
     freq = Counter(r.trial.tag for r in rows)
     w = np.array([1/(len(freq)*freq[r.trial.tag]) if equal else 1/len(rows) for r in rows])
     losses = np.array([r.losses for r in rows])
@@ -116,13 +116,18 @@ def evaluate(rows,equal=True,verbose=False):
         stats[r.p] += v*np.array([t.covariance,t.norm,t.upper])
     a,b,upper = np.array(list(stats.values())).T
     risk = sum(r.trial.risk*v for r,v in zip(rows,w))
-    best,free = ceiling(np.column_stack([a,b]),verbose)
-    optimistic,_ = ceiling(np.column_stack([upper,b]),verbose)
+    best,free = ceiling(np.column_stack([a,b]),verify)
+    optimistic,_ = ceiling(np.column_stack([upper,b]),verify)
+    # Monotone nonnegative weights are sums of upper-tail indicators.
+    tails = a[::-1].cumsum()[::-1]
+    if tails.max()<=0:
+        assert best<1e-12
     assert best<=free+1e-12 and optimistic>=best-1e-12
     label,tail = savings.sum(0)
     agreement = np.array([r.trial.earlier==r.trial.now for r in rows])
     support = np.array([r.support>=2 for r in rows])
     if verbose:
+        print('upper tails',list(zip(map(str,pkeys),tails.tolist())))
         print('observed',len(rows),'unique p',len(pkeys),'risk',risk)
         print('best ordered, free, favorable (absolute)',best,free,optimistic)
         print('brier baseline, update',np.einsum('n,njk->jk',w,losses).flatten())
@@ -135,11 +140,13 @@ def evaluate(rows,equal=True,verbose=False):
     def restricted(select):
         if not select.any():
             return np.nan
+        if not equal:
+            return losses[select,0,0].mean()-losses[select,1,0].mean()
         counts = Counter(r.trial.tag for r,keep in zip(rows,select) if keep)
         return sum((r.losses[0,0]-r.losses[1,0])/counts[r.trial.tag] for r,k in zip(rows,select) if k)/len(counts)
 
     return np.array([best/risk,free/risk,optimistic,label,tail,
-                     restricted(agreement),restricted(support)])
+                     restricted(agreement),restricted(support),tails.max()])
 
 
 def choices(panel):
@@ -150,7 +157,7 @@ def main(root):
     _,groups,names = api['build'](root)
     bydate = {t:[summarize(e) for e in events] for t,events in groups.items()}
     dev,later = choices(DEV),choices(LATER)
-    print('order: MSE fraction ordered / free, upper absolute, Brier gain for label / next gap / label within same opening class / label with support')
+    print('order: MSE fraction ordered / free, upper absolute, Brier gain for label / next gap / label within same opening class / label with support, max upper tail')
     summary = defaultdict(list)
     for disjoint in [False,True]:
         for train in dev:
@@ -167,29 +174,26 @@ def main(root):
                     scored.extend(predict(bydate[t],[r for d in sel for r in bydate[d]]))
                 if detailed:
                     print('extreme',panel,train_label,view)
-                full = evaluate(scored,verbose=detailed)
+                full = evaluate(scored,verbose=detailed,verify=True)
                 summary[panel,disjoint].append(full)
                 print('combination',panel,disjoint,train_label,view,*full)
-                if detailed:
-                    print('per-case',*evaluate(scored,equal=False))
+                if not disjoint:
+                    pooled = evaluate(scored,equal=False)
+                    summary[panel,'case weights'].append(pooled)
                     drops = np.array([evaluate([r for r in scored if r.trial.tag!=t])
                                       for t in sorted({r.trial.tag for r in scored})])
-                    print('drop min',*drops.min(0))
-                    print('drop max',*drops.max(0))
-                elif not disjoint:
-                    for key in sorted({r.trial.tag for r in scored}):
-                        subset = [r for r in scored if r.trial.tag!=key]
-                        # Same predictions. Only re-average the held-out dates.
-                        summary[panel,'omission'].append(evaluate(subset))
-                if detailed:
                     summary[panel,'omission'].extend(drops)
+                    if detailed:
+                        print('per-case',*pooled)
+                        print('drop min',*drops.min(0))
+                        print('drop max',*drops.max(0))
     for (panel,kind),m in summary.items():
         scores = np.array(m)
         print('summary',panel,kind,len(m))
         print('minimum',*scores.min(0))
         print('maximum',*scores.max(0))
-        print('MSE clears 1% / absolute upper positive / Brier gain positive',
-              *np.sum(scores>[.01,.01,0,0,0,0,0],axis=0))
+        print('MSE clears 1% / absolute upper positive / Brier gain positive / upper tail positive',
+              *np.sum(scores>[.01,.01,0,0,0,0,0,0],axis=0))
 
 
 if __name__=='__main__':

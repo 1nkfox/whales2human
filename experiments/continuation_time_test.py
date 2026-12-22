@@ -68,7 +68,14 @@ def check():
     intact = case._replace(count=3)
     assert intact.bounds()[0]==intact.bounds()[1]
     assert np.allclose(case.bounds(),intact.bounds(True))
-    print('clock, history, masked prefix, donor and suffix checks passed')
+    # Direct optimum for monotone confidence. The two middle bins must pool.
+    profile = run_path(str(Path(__file__).with_name('continuation_calibration.py')))
+    ceiling = profile['ceiling']
+    assert np.allclose(ceiling([(0.,1.),(1.,1.),(0.,1.),(1.,1.)],True),(1.5,2.))
+    # No upper tail of the cross term is positive.
+    assert np.allclose(ceiling([(1.,1.),(-2.,1.)],True),(0.,1.))
+    assert ceiling([(0.,0.)],True)==(0.,0.)
+    print('clock, history, masked prefix, donor, suffix and monotone checks passed')
 
 
 if __name__=='__main__':
