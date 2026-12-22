@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1401 · A shared hunting depth](shared-layer.md) | Pairs tagged on one day in warm water, several kilometres apart. Side by side whales agree (+.36, p .015), apart it is not shown (+.10, p .30), and 7 pairs apart are too few to tell. |
+| [T-1401 · A shared hunting depth](shared-layer.md) | Pairs tagged on one day in warm water, several kilometres apart. Pairs taken as companions agree (+.36, p .015), apart it is not shown (+.10, p .30), and 7 pairs apart are too few to tell. For two companion pairs nothing shows they were near. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |

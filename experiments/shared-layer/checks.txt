@@ -38,3 +38,15 @@ the same without the course of strangers   14 pairs  +0.56  p 0.0001   (each pai
 THE SAME COURSE, one slope per date (mean over its whales, at least 4 hunts each)
 warm water: -13.0 m per hour (95% -21.4 to -3.5), shallower on 11 of 13 dates, sign-flip p 0.0233, median -18.3
 off Norway: +1.2 m per hour (95% -10.4 to +13.3), shallower on 3 of 5 dates, sign-flip p 1.0000, median -2.6
+
+WHAT CARRIES THE SCORE
+241a/b has 73% of the weight of Together
+241a/b alone                        1 pairs  +0.29  p 0.1242   each pair the same +0.29  p 0.1319
+the other 14 pairs                 14 pairs  +0.55  p 0.0001   each pair the same +0.52  p 0.0002
+8 pairs that clearly share clicks   8 pairs  +0.32  p 0.0591   each pair the same +0.50  p 0.0009
+6 pairs above every wrong clock     6 pairs  +0.33  p 0.0660   each pair the same +0.61  p 0.0004
+7 pairs that do not                 7 pairs  +0.58  p 0.0022   each pair the same +0.50  p 0.0089
+apart, 2014-04-24  1 pairs  +0.87   4% of the weight
+apart, 2015-03-19  2 pairs  +0.05   0% of the weight
+apart, 2017-07-05  1 pairs  +0.14  40% of the weight
+apart, 2019-09-12  3 pairs  +0.02  56% of the weight

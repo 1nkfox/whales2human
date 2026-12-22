@@ -87,3 +87,23 @@ for name, north in (("warm water", False), ("off Norway", True)):
     signs = rng.choice([-1, 1], size=(9999, len(v))) @ np.abs(v) / len(v)
     print("%s: %+.1f m per hour (95%% %+.1f to %+.1f), shallower on %d of %d dates, sign-flip p %.4f, median %+.1f" % (
         name, v.mean(), *np.quantile(boot, [.025, .975]), (v < 0).sum(), len(v), (1 + (np.abs(signs) >= abs(v.mean())).sum()) / 10000, np.median(v)))
+
+# After @yesetsissenov's review of #1401. near.py shows which pairs share more clicks than wrong clocks give.
+print("\nWHAT CARRIES THE SCORE")
+T, A = sl.links(H, sl.TOGETHER), sl.links(H, sl.APART)
+WEAK = {("sw02_254a", "sw02_254b"), ("sw02_254a", "sw02_254c"), ("sw02_254b", "sw02_254c"), ("pm10_222a", "pm10_222b"),
+        ("pm10_228a", "pm10_228b"), ("sw15_078a", "sw15_078c"), ("sw15_078a", "sw15_078d")}
+LESS = WEAK | {("sw18_140a", "sw18_140b"), ("sw21_215a", "sw21_215b")}
+n, d = (v[:, 0] for v in sl.parts(T, one))
+print("241a/b has %.0f%% of the weight of Together" % (100 * d[[k[1] == "sw19_241a" for k in T]].sum() / d.sum()))
+for name, keep in (("241a/b alone", lambda p: p[0] == "sw19_241a"), ("the other 14 pairs", lambda p: p[0] != "sw19_241a"),
+                   ("8 pairs that clearly share clicks", lambda p: p not in WEAK), ("6 pairs above every wrong clock", lambda p: p not in LESS),
+                   ("7 pairs that do not", lambda p: p in WEAK)):
+    L = {k: w for k, w in T.items() if keep(k[1:])}
+    got, _, p = sl.test(L, Z, rng)
+    e, null = even(L, one)[0], even(L, sl.turned(Z, rng, 9999))
+    print("%-34s %2d pairs  %+.2f  p %.4f   each pair the same %+.2f  p %.4f" % (name, len(L), got, p, e, (1 + (null >= e - 1e-12).sum()) / 10000))
+n, d = (v[:, 0] for v in sl.parts(A, one))
+for q in sorted({k[0] for k in A}):
+    m = np.array([k[0] == q for k in A])
+    print("apart, %s  %d pairs  %+.2f  %2.0f%% of the weight" % (q, m.sum(), n[m].sum() / d[m].sum(), 100 * d[m].sum() / d.sum()))
