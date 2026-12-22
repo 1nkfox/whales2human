@@ -43,4 +43,4 @@ An interval grew with depth because we had measured a surface echo. Each is desc
 - We removed the days on which old and new landers recorded side by side, after scoring the first test site with them. That earlier score, 220,434 forecasts, was: chi² 7.9 on 10, r = -0.001, pauses 885 against 882.2, approach 2 m less than by chance.
 - Three whales with tags in Norway gave the same answer for feeding buzzes ([T-95](shared-foraging.md)).
 
-[Commands](../../experiments/README.md#neighbour-clicks) · [Sources](../../SOURCES.md#sadeon-adeon-four-channel-landers)
+[Commands](../../experiments/README.md#neighbour-clicks) · [Sources](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
