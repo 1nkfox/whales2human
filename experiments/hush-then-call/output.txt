@@ -39,3 +39,8 @@ first coda after the dive: by the wearer in 4 of 7; codas in these windows, medi
 
 $ recount.py clall.txt retag.csv
 22 dives, only after 7, only before 1
+
+$ review.py clall.txt retag.csv
+without 085a: 19 dives, a coda in the 2 min before 1, in the 2 min after 5; only after 5, only before 1, one-sided p 0.1094
+no listed coda in either window: 14 of 22
+first click at any depth: 23 dives, a coda in the 2 min before 1, in the 2 min after 7; only after 7, only before 1, one-sided p 0.0352

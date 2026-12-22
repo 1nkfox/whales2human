@@ -1,9 +1,10 @@
-# T-1442 · Codas come just after a whale leaves the surface, also on dates that did not suggest it
+# T-1442 · Listed codas come just after a whale leaves the surface, also on dates that did not suggest it
 
 **The planned test held, narrowly.** On seven tags that were not used to find the pattern, 7 of 22 dives had a listed coda only in the two minutes after leaving the surface, and 1 only in the two minutes before (one-sided p = .035).
 **The part that holds is "calls after", not "silence before".** At random times 1.8 of 22 windows would hold a coda. After the dive it is 7 (p = .0008). Before the dive it is 1, no fewer than luck gives (p = .45).
 
-It is weaker than on the five dates that suggested it: 7 of 22 against 17 of 27. This is an order of events. It shows no response and no meaning.
+It is weaker than on the five dates that suggested it: 7 of 22 against 17 of 27. In 14 of the 22 dives neither window holds a listed coda.
+**That whales call here is not new.** [Tyack 2005](https://www.whoi.edu/?p=23691), a magazine article on the first sound tags, says that codas are made near the surface and at the start of descents and the end of ascents. [T-362](deep-rise.md) found annotated codas in descents on most of these tags. New is only the planned count around the departure. This is an order of events. It shows no response and no meaning.
 
 @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/hush-then-call/plan.md)
 · [output](../../experiments/hush-then-call/output.txt) · [replay](../../experiments/README.md#hush-then-call)
@@ -15,7 +16,7 @@ If calls come on the way down, a study that asks what a coda makes the other wha
 
 ## The test
 
-These tags have clicks and codas on hand, but we had no pressure for them. The departure is the first click of a hunt, after five minutes of silence, less its depth at 1.4 m/s. On 52 dives with pressure this is right within 30 s in 85% and within 60 s in all.
+S06 has pressure for these tags, but we had not downloaded it. The departure is estimated as the first click of a hunt, after five minutes of silence, less its depth at 1.4 m/s. On 52 dives with pressure this is right within 30 s in 85% and within 60 s in all.
 The minute around the estimate is left out. Before means 150 to 30 s before it, after means 30 to 150 s after it.
 
 | Date | Dives | Coda only after | Coda only before |
@@ -31,7 +32,10 @@ The minute around the estimate is left out. Before means 150 to 30 s before it, 
 
 - **It is a narrow pass.** Leaving out one date moves p between .016 and .11. With dates as units p = .06, and .03 is the lowest five dates can give.
 - **The estimate matters.** Moved 30 s earlier the result is the same, 60 s earlier it is 8 to 0. Moved 30 s later it is 5 to 1 (p = .11), and 60 s later the pattern is gone (2 to 1). That is what we expect if the calls start soon after the dive, but an error of that size would hide or make a part of it.
+- **Measured departures make it clearer.** @yesetsissenov [repeated it](https://github.com/DenisSergeevitch/whales2human/pull/1442) with separate code and the pressure of all seven tags: 8 to 0 (p = .004, by date .031), and still no shown silence before (0 of 26 stays, 1.9 expected, p = .085). The one coda "before" came from a poor estimate. We have not repeated this part.
+- **One whale is not new.** 085a is the whale of 078a and 090b, two tags that suggested the pattern. Without it 5 to 1 (p = .11), and by their measured departures 6 to 0 (p = .016).
 - Windows of one and three minutes give 7 to 1 and 8 to 1.
+- The code asks for a first click below 30 m, which the plan does not say. Without that there are 23 dives, still 7 to 1.
 - **The diving whale is one of the callers.** Codas credited to the wearer alone give 7 to 1, those of others 6 to 1 (p = .06). The first coda is the wearer's in 4 of 7. So this may be how a whale itself behaves on the way down.
 - A second program sharing no code gives 22 dives, 7 and 1.
 
