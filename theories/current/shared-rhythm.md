@@ -25,6 +25,12 @@ first matches came once on return one, twice on two and never on
 three. Only five of 17 changes had complete follow-up. Seek localized
 pairs where the first role does not repeat before the match.
 
+[At the next marked start](../failed/older-rhythm.md), adding the
+other label's earlier opening at the returning label's tempo raised
+error from 25.58 to 26.17 ms. The small gain for unscaled gaps after
+a change and return vanished without March 2. Seek independent
+exchanges with both sources localized through the entire change.
+
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
 In [#1089](../failed/reversal.md), the cue improved on B's recent reversal
@@ -47,6 +53,25 @@ The [turn and call forecast](../failed/section-support.md) lost on four of five 
 In a [two-tag timing check](../failed/click-order.md), both recorders put click three after the other start in 19 of 28 pairs. One date supplied 26 pairs. The second tag ruled out no additional clicks. Order alone missed every simulated shift of 10 ms or less.
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
+
+## Does the cue predict reply tempo?
+
+At the marked reply start, adding the cue's tempo reduced error
+in the predicted log mean gap on all seven development dates in
+[@yesetsissenov's #269](https://github.com/DenisSergeevitch/whales2human/pull/269).
+In 459 of 1,018 pairs another role was already calling when the cue
+started. [@aumkara's #1250](https://github.com/DenisSergeevitch/whales2human/pull/1250)
+[applied the written exclusion](../../experiments/tempo-controls.md)
+to the same [S01](../../SOURCES.md#s01-dominica-dialogues) marks.
+The gain rose from .007488 to .012822, but shuffled cues also
+improved. Six of 1,000 shuffles matched or beat the gain, up from
+zero. The resulting .00699 exceeds the planned .00238 cutoff.
+
+That leaves the test inconclusive. Repeated replies alone cannot
+reverse the mean at fixed predictions. [Earlier voices](../failed/background-tempo.md)
+also failed to improve a separate wearer forecast on later dates.
+The joint change question needs a forecast before the second start,
+with recent tempo and sound arrival checked on new localized pairs.
 
 ## Proposed test
 
@@ -133,3 +158,5 @@ The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at on
 ## A two-tag sampling limit
 
 In the [spectral comparison](../../experiments/category-return.md), 116 calls were marked on both tags. At most five pairs of opposite categories share timing type, direction and recent activity with more than 34 s between decisions on the second device. This is too little for the planned test. Seek more contrasts across separate paired deployments.
+
+In a [glider example](glider.md), a single pixel changed the only flagged return. Use original click times to test projected collisions.
