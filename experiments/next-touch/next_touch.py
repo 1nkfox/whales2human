@@ -94,32 +94,42 @@ def draw_shifts(films, copies, rng):
     return np.vstack([np.zeros((1, films), int), moved])
 
 
-def simulate(rng, films, days, mean_len, coda_rate, rate, effect=1.0, slow=0.6, burst=1.0, after_touch=1.4):
+def simulate(
+    rng, films, days, mean_len, coda_rate, rate, effect=1.0, slow=0.6, burst=1.0, after_touch=1.4, closing=None
+):
     """A made-up log.
 
     slow: films differ in how busy they are, for codas and touches alike. burst: half-minute spells that raise both.
-    after_touch: codas are commoner while whales touch. effect: true rise of the touch rate for 10 s after a coda.
+    after_touch: codas are commoner while whales touch. effect: true rise of the rate for 10 s after a coda.
+    closing: each touch follows an approach of 5 to 15 s, in which codas are this many times commoner. Then `rate` and
+    `effect` act on the start of the approach.
     """
     length = np.clip(rng.gamma(1.6, mean_len / 1.6, films), 25, 370).astype(int)
     seconds = length.max()
     day = rng.choice(days, films, p=rng.dirichlet(np.full(days, 1.5)))
     busy = np.exp(rng.normal(0, slow, films) - slow**2 / 2)
     lively = rng.random((films, seconds // 30 + 2)) < 0.3
-    coda, onset, touching = (np.zeros((films, seconds), bool) for _ in range(3))
+    coda, onset, touching, nearing = (np.zeros((films, seconds), bool) for _ in range(4))
     left = np.where(rng.random(films) < 0.35, rng.exponential(8, films), 0).astype(int)
+    near = np.zeros(films, int)  # seconds of an approach still to go
     heard = np.full(films, -(10**6))
     phase = rng.integers(0, 30, films)
     for s in range(seconds):
         up = np.where(lively[np.arange(films), (s + phase) // 30], burst, 1.0)
         pull = np.where(s - heard <= WIN, effect, 1.0)
-        start = (left == 0) & (rng.random(films) < rate * busy * up * pull)
+        start = (left == 0) & (near == 0) & (rng.random(films) < rate * busy * up * pull)
+        if closing is not None:
+            begun, start = start, near == 1
+            near = np.where(begun, rng.integers(5, 16, films), np.maximum(near - 1, 0))
+            nearing[:, s] = near > 0
         onset[:, s] = start
         left = np.where(start, 1 + rng.exponential(8, films).astype(int), np.maximum(left - 1, 0))
         touching[:, s] = left > 0
-        coda[:, s] = rng.random(films) < coda_rate * busy * up * np.where(touching[:, s], after_touch, 1.0)
+        rise = np.where(touching[:, s], after_touch, np.where(near > 0, closing or 1.0, 1.0))
+        coda[:, s] = rng.random(films) < coda_rate * busy * up * rise
         heard = np.where(coda[:, s], s, heard)
     inside = np.arange(seconds) < length[:, None]
-    return length, day, touching & inside, onset & inside, coda & inside, np.zeros((films, seconds), bool)
+    return length, day, touching & inside, onset & inside, coda & inside, nearing & inside
 
 
 CASES = [
@@ -129,37 +139,50 @@ CASES = [
     ("touch makes codas 4x commoner", {"after_touch": 4.0}),
     ("a coda doubles the rate", {"effect": 2.0}),
     ("a coda triples the rate", {"effect": 3.0}),
+    ("codas 4x commoner on approach", {"closing": 4.0}),
+    ("a coda doubles new approaches", {"closing": 1.0, "effect": 2.0}),
 ]
+THESIS = {"films": 224, "days": 72, "mean_len": 86, "coda_rate": 0.024}
+PAPER = {"films": 1070, "days": 114, "mean_len": 86, "coda_rate": 0.0135}
 LOGS = [
-    ("thesis log: 224 films, 72 days, 464 codas", {"films": 224, "days": 72, "mean_len": 86, "coda_rate": 0.024}),
-    ("2020 log: 1,324 codas in 7 h 44 min", {"films": 324, "days": 77, "mean_len": 86, "coda_rate": 0.045}),
+    ("size of the thesis log: 464 codas in 5 h 20 min on 72 days", THESIS, (5, 10, 20)),
+    ("size of the 2020 log: 1,324 codas in 25 h 33 min on 114 days", PAPER, (5, 10)),
 ]
+RATES = {5: 0.005, 10: 0.0105, 20: 0.0223}  # per second, for a start in 5, 10 or 20% of 10-second windows
 
 
 def job(task):
     seed, log, case, rate, copies = task
     rng = np.random.default_rng(seed)
-    length, day, touching, onset, coda, blind = simulate(rng, rate=rate, **log, **case)
-    num, den, usable, after, _ = tables(length, touching, onset, coda, blind, draw_shifts(length.size, copies, rng))
-    v = verdict(day, num, den, usable, rng, 200)
-    return v["say"], v["ratio"], after.sum(), coda.sum()
+    length, day, touching, onset, coda, nearing = simulate(rng, rate=rate, **log, **case)
+    readings = [(touching, onset, np.zeros_like(coda))]
+    if case.get("closing"):  # second reading: the start of an approach, with touches as unclear picture
+        readings.append((nearing, nearing & ~np.pad(nearing, ((0, 0), (1, 0)))[:, :-1], touching))
+    out = []
+    for event, start, blind in readings:
+        num, den, usable, after, _ = tables(length, event, start, coda, blind, draw_shifts(length.size, copies, rng))
+        v = verdict(day, num, den, usable, rng, 200)
+        out.append((v["say"], v["ratio"], after.sum(), coda.sum()))
+    return out
 
 
 def run_simulation(runs, copies, procs):
     with mp.get_context("fork").Pool(procs) as pool:
-        for log_name, log in LOGS:
+        for log_name, log, rates in LOGS:
             print(f"\n{log_name}")
-            print(
-                "touches begin in  truth                             yes    no  cannot tell  ratio  after a coda  codas"
-            )
-            for rate, label in ((0.005, " 5% of 10 s"), (0.0105, "10% of 10 s"), (0.0223, "20% of 10 s")):
+            print(f"{'starts in':10s} {'truth':30s} {'event':9s}  yes   no  cannot tell  ratio  after a coda  codas")
+            for rate in rates:
                 for name, case in CASES:
-                    tasks = [(7919 * i + 13, log, case, rate, copies) for i in range(runs)]
-                    say, ratio, after, codas = zip(*pool.map(job, tasks, chunksize=4), strict=True)
-                    share = {k: v / runs for k, v in collections.Counter(say).items()}
-                    shares = "  ".join(f"{share.get(k, 0):4.0%}" for k in ("yes", "no", "cannot tell"))
-                    middle = f"{np.nanmedian(ratio):5.2f}  {np.median(after):12.0f}  {np.median(codas):5.0f}"
-                    print(f"{label}       {name:32s} {shares}         {middle}", flush=True)
+                    tasks = [(7919 * i + 13, log, case, RATES[rate], copies) for i in range(runs)]
+                    readings = zip(*pool.map(job, tasks, chunksize=4), strict=True)
+                    for event, results in zip(("touch", "approach"), readings, strict=False):
+                        say, ratio, after, codas = zip(*results, strict=True)
+                        yes, no, open_ = (say.count(k) / runs for k in ("yes", "no", "cannot tell"))
+                        print(
+                            f"{rate:2d}% of 10 s {name:30s} {event:9s} {yes:4.0%} {no:4.0%} {open_:12.0%} "
+                            f"{np.nanmedian(ratio):6.2f} {np.median(after):13.0f} {np.median(codas):6.0f}",
+                            flush=True,
+                        )
 
 
 def plain(length, touching, onset, coda, blind):
@@ -185,8 +208,8 @@ def self_test():
     rng = np.random.default_rng(5)
     checked = 0
     for _ in range(20):
-        length, day, touching, onset, coda, blind = simulate(rng, 30, 8, 90, 0.05, 0.02, effect=2.0, burst=2.0)
-        blind = (rng.random(blind.shape) < 0.01) & (np.arange(blind.shape[1]) < length[:, None])
+        length, day, touching, onset, coda, _ = simulate(rng, 30, 8, 90, 0.05, 0.02, effect=2.0, burst=2.0)
+        blind = (rng.random(coda.shape) < 0.01) & (np.arange(coda.shape[1]) < length[:, None])
         num, den, usable, _, _ = tables(length, touching, onset, coda, blind, draw_shifts(30, 2, rng))
         for f in range(30):
             n, d, u = plain(length[f], touching[f], onset[f], coda[f], blind[f])
@@ -199,8 +222,9 @@ def self_test():
     num, den, _, after, every = tables(np.array([200]), onset, onset, coda, no_blind, np.zeros((1, 1), int))
     assert after[0] == every[0] == 3 and num[0, 0] > 0 and den[0, 0] == 0
     # Logs with nothing to compare must never come out as "no" or "yes".
-    length, day, touching, onset, coda, blind = simulate(rng, 120, 30, 90, 0.05, 0.02)
+    length, day, touching, onset, coda, _ = simulate(rng, 120, 30, 90, 0.05, 0.02)
     none, full = np.zeros_like(coda), np.arange(coda.shape[1]) < length[:, None]
+    blind = none
     empty = {
         "all blind": (day, touching, onset, coda, full),
         "no touches": (day, none, none, coda, blind),
@@ -251,7 +275,7 @@ def write_example(folder):
     """A made-up log in which a coda doubles the touch rate."""
     out = pathlib.Path(folder)
     out.mkdir(parents=True, exist_ok=True)
-    length, day, touching, onset, coda, _ = simulate(np.random.default_rng(77), rate=0.0223, effect=2.0, **LOGS[1][1])
+    length, day, touching, onset, coda, _ = simulate(np.random.default_rng(77), rate=RATES[20], effect=2.0, **THESIS)
     names = [f"f{i:03d}" for i in range(length.size)]
     touches = []
     for i, s in zip(*np.nonzero(onset), strict=True):
@@ -266,7 +290,7 @@ def write_example(folder):
         ],
         "touches": [("film", "start_s", "stop_s"), *touches],
         "codas": [("film", "start_s"), *((names[i], s) for i, s in zip(*np.nonzero(coda), strict=True))],
-        "blind": [("film", "start_s", "stop_s"), ("f003", 20, 30), ("f010", 0, 12)],
+        "blind": [("film", "start_s", "stop_s"), ("f003", 5, 20), ("f010", 0, 12)],
     }
     for name, table in files.items():
         with open(out / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
