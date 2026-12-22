@@ -2,9 +2,9 @@
 (the centre of the plateau of equal scores; spectral resolution 0.125 Hz, so +-0.06 Hz)
 (covers 50 and 60 Hz and their x4/3 images 66.7 and 80 Hz) and the comb score at fixed candidates.
 If the header clock is right, a 60 Hz-family line sits near 60 Hz; if the samples really ran at 3/4 of
-the header rate (the catalogue's 4/3 durations), the same line would read 80 Hz. The hum may have
-entered at a copy or playback stage, so a line near 60 Hz shows that the file clock agrees with the
-transfer's mains, not that the transfer ran at the field recording's speed.
+the header rate (the catalogue's 4/3 durations), the same line would read 80 Hz. Mains hum measures
+speed relative to whatever stage added it (field, playback or transfer equipment), so a line near
+60 Hz shows that the file clock agrees with that hum, not that the tape ran at field speed.
 usage: humcheck.py file.flac ..."""
 import sys, numpy as np, soundfile as sf
 from scipy.signal import welch

@@ -2,7 +2,8 @@
 text (40 kHz read, band-pass 2-15 kHz, Teager-Kaiser, 0.5 ms average, K = 20 MAD per 2 s block,
 10 ms spacing, reference = channel with the best median peak-to-median envelope ratio, trains
 split at 0.6 s) and the opening rule of discoveries/closing.md, importing nothing from this
-folder. Written by a reviewer of this PR. It checks the shared front end that check.py takes from
+folder. Written separately by an internal reviewer of this PR (a separate Claude session for the
+same owner, not independent of us). It checks the shared front end that check.py takes from
 sep.py; the delay-based separation itself is checked only by the injection control.
 usage: python3 -I check_mono.py D groups.txt O   (compares with O/by_date.csv; prints per-date counts only)"""
 import sys, os, collections
