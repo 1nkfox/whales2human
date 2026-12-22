@@ -16,6 +16,27 @@ import numpy as np
 import xlrd
 
 
+def may_rows(manifest):
+    # Only these 27 named recordings belong to the study.
+    clips = {
+        'sw140a': (2, 3, 15, 16),
+        'sw140b': (7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38),
+        'sw143a': range(1, 10),
+    }
+    wanted = {f'S04/{tag}_Coda_{i}.xls' for tag in clips for i in clips[tag]}
+    expected = '95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c'
+    rows = []
+    for line in manifest.read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] in wanted:
+            rows.append((parts[1], parts[0]))
+    rows.sort()
+    canonical = ''.join(f'{h}  {path}\n' for path, h in rows)
+    if sha256(canonical.encode()).hexdigest() != expected:
+        raise ValueError(f'Changed or missing entries in {manifest.name}')
+    return [(h, path) for path, h in rows]
+
+
 def records(table, root, manifest):
     digest = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
     if sha256(table.read_bytes()).hexdigest() != digest:
@@ -37,23 +58,21 @@ def records(table, root, manifest):
             dates[day].append(dict(tag=r["Tag"], rec=r["REC"], row=i, first=round(Decimal(r["TsTo"])*10**7),
                                    g=gaps, wearer=focal, other=other, animal=name))
     sheets = 0
-    for pair in manifest.read_text().splitlines():
-        hashval, filename = pair.split()
-        if filename.startswith("S04/") and filename.endswith(".xls"):
-            path = root / filename
-            if sha256(path.read_bytes()).hexdigest() != hashval:
-                raise ValueError(path.name)
-            book = xlrd.open_workbook(str(path))
-            sheet = book.sheet_by_name(book.sheet_names()[0])
-            day = date(2018, 1, 1) + timedelta(days=int(path.stem[2:5])-1)
-            for j in range(1, sheet.nrows):
-                marks = [round(sheet.cell_value(j, k)*60000) for k in range(4, sheet.ncols)
-                         if sheet.cell_value(j, k) != ""]
-                flag = sheet.cell_value(j, 1)
-                dates[day].append(dict(tag=path.stem[:6], rec=path.stem, row=j+1, first=marks[0],
-                                       g=[b-a for a, b in pairwise(marks)], wearer=flag == 1,
-                                       other=flag == 0, animal=1))
-            sheets += 1
+    for hashval, filename in may_rows(manifest):
+        path = root / filename
+        if sha256(path.read_bytes()).hexdigest() != hashval:
+            raise ValueError(path.name)
+        book = xlrd.open_workbook(str(path))
+        sheet = book.sheet_by_name(book.sheet_names()[0])
+        day = date(2018, 1, 1) + timedelta(days=int(path.stem[2:5])-1)
+        for j in range(1, sheet.nrows):
+            marks = [round(sheet.cell_value(j, k)*60000) for k in range(4, sheet.ncols)
+                     if sheet.cell_value(j, k) != ""]
+            flag = sheet.cell_value(j, 1)
+            dates[day].append(dict(tag=path.stem[:6], rec=path.stem, row=j+1, first=marks[0],
+                                   g=[b-a for a, b in pairwise(marks)], wearer=flag == 1,
+                                   other=flag == 0, animal=1))
+        sheets += 1
     assert sheets == 27
     return dates
 
@@ -181,8 +200,6 @@ if __name__=='__main__':
     import online_pace as main
     table,root = map(Path,sys.argv[1:3])
     manifest = Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).with_name('inputs.sha256')
-    if sha256(manifest.read_bytes()).hexdigest()!='1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b':
-        raise ValueError('Input list changed')
     src = records(table,root,manifest)
     for mode in ('full','thin','omit'):
         thin = mode=='thin'

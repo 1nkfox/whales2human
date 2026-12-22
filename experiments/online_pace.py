@@ -35,6 +35,27 @@ class Call(NamedTuple):
         return self.start + sum(self.gaps)
 
 
+def may_rows(manifest):
+    # Only these 27 named recordings belong to the study.
+    clips = {
+        'sw140a': (2, 3, 15, 16),
+        'sw140b': (7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38),
+        'sw143a': range(1, 10),
+    }
+    wanted = {f'S04/{tag}_Coda_{i}.xls' for tag in clips for i in clips[tag]}
+    expected = '95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c'
+    rows = []
+    for line in manifest.read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] in wanted:
+            rows.append((parts[1], parts[0]))
+    rows.sort()
+    canonical = ''.join(f'{h}  {path}\n' for path, h in rows)
+    if sha256(canonical.encode()).hexdigest() != expected:
+        raise ValueError(f'Changed or missing entries in {manifest.name}')
+    return [(h, path) for path, h in rows]
+
+
 def read(table, folder, pins):
     if sha256(table.read_bytes()).hexdigest() != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856":
         raise ValueError("Check S19A version")
@@ -54,10 +75,7 @@ def read(table, folder, pins):
                 0 if r["Focal"] == "0.0" and r["Whale"] == "2" and ident == 0 else -1)
             days[day.isoformat()].append(Call(i, tag, r["REC"], round(float(r["TsTo"])*10**7),
                                               gaps, role, ident))
-    for line in pins.read_text().splitlines():
-        digest, name = line.split()
-        if not name.startswith("S04/") or not name.endswith(".xls"):
-            continue
+    for digest, name in may_rows(pins):
         path = folder / name
         if sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(name)
@@ -258,8 +276,6 @@ def evaluate(rows, label, key, j, thin=False, training=None):
 
 if __name__=='__main__':
     pins = Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).with_name('inputs.sha256')
-    if sha256(pins.read_bytes()).hexdigest()!='1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b':
-        raise ValueError('check input manifest')
     data = read(Path(sys.argv[1]),Path(sys.argv[2]),pins)
     panels = {}
     for thin in (False,True):
