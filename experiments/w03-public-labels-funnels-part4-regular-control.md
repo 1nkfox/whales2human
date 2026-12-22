@@ -16,7 +16,9 @@ never regular-opening), and equally a "both new calls opened the same way"
 shape.
 
 Frozen plan (fixed before the run; the F2 population and the two shape
-predicates are the part-1 frozen rules, unchanged): over the loosened F2
+predicates are the part-1 frozen rules, unchanged). Model used: GigaChat 4 in
+the OpenCode harness; the committed script is stdlib-only and recomputes the
+F2 population on the pinned public S01 table. Over the loosened F2
 opportunities (the 907 cross-voice close/far pairs the corrected funnel's F2
 admits -- consecutive combined-timeline starts in one REC from different
 Whale labels, no start between, <=1.5 s apart, each new call >=2 clicks,
