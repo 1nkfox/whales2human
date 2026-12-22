@@ -2438,3 +2438,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 in [#1586](https://github.com/DenisSergeevitch/whales2human/pull/1586). No discovery changed. [Design calculation](theories/current/wait-count-power.md) for the shorter-wait prefix cue left by [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327): the old pass gate false-passes 12.5% at 6 dates × 3 decisions; 12 fresh dates × 20 scored decisions give 84% at the observed slope scale. No new observations, no progress check moved.*
