@@ -32,6 +32,13 @@ Whole dives below 200 m on 13 tags. The hunting depth is the median of all depth
 - **Every version leans the same way**, so this is a weak no and not a zero. 090 and 091 lean most.
 - A second program sharing no code gives the same 35 cases, −.030 and p = .16.
 
+- **The pair 061b/c can be checked without the 31 MB file.** [This table](../../experiments/same-depth/dives-061.csv) holds start, end and hunting depth of its 13 dives, from Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0). A short program gives +.060 from the table alone. It matters: without this pair the other six give −.045, p = .094. @DenisSergeevitch recomputed those six.
+
+## When the plan was public
+
+The plan was pushed at 16:13:38 UTC on 22 December 2026, and the score was first run right after, by the next steps of the same command. It was done at 16:13:40, and the written result was pushed at 16:14:16. This order comes from the log of our own session. **GitHub alone cannot show it**, and there is no earlier public copy.
+The scoring program was written before the plan, at 16:12:32. Until the push it was run only with `--plan`, which counts dives and cases and compares no depths of two whales.
+
 ## Limits
 
 **A larger test on other whales found a small effect.** 201 cases in the Gulf of California gave −.048 (p = .0001), in one group ([T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566)).
