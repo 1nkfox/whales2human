@@ -1,5 +1,7 @@
 # Monterey samples do not stand out as a source of codas
 
+T-1568 · @crimeacs · [#1568](https://github.com/DenisSergeevitch/whales2human/pull/1568)
+
 **Exploratory. No excess over chance, and busy minutes stay open.** New codas matter most to this project when a second whale can be followed. Before anyone spends time on the MBARI Monterey archive, we asked whether short samples from it hold codas at all.
 
 We took one 60-second sample every four hours from the 256 kHz MARS hydrophone, 2015 to 2026: 22,753 samples. Software picked clicks between 2 and 20 kHz. A minute counts as coda-like if at least two isolated groups of 4 to 20 clicks hold 60% of its clicks, or at least two fit a [Dominica](../../SOURCES.md#s01-dominica-dialogues) rhythm with every gap within 15%.

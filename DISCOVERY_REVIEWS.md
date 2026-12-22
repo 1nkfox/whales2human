@@ -2421,3 +2421,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 in [#1568](https://github.com/DenisSergeevitch/whales2human/pull/1568). No discovery changed and the progress bar is unchanged. [Monterey samples](theories/failed/monterey-codas.md) hold no more coda-like minutes than chance, 195 against 252 with gaps shuffled. The search finds only half of planted codas in busy minutes.*

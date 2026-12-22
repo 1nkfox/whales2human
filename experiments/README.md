@@ -37244,3 +37244,23 @@ clear of masking and returned flags, 12 features in plan order and
 five probabilities (constant, Own, Context, Risk, mean replacement).
 Loss vectors follow those five with the mean rotation loss and
 Context and Risk on phone 4. Smaller is better.
+
+## Codas in Monterey samples
+
+[Results](../theories/failed/monterey-codas.md) · [search](monterey-codas/search.py) ·
+[first search, which was blind](monterey-codas/first_search.py). No plan was
+committed before the score, so this is exploratory. Set D to an external
+directory. Python 3.11, numpy, pandas and pyarrow.
+
+```sh
+curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/37ca122bfae96a414c25229bef9e19ac26b6cd61/extra/monterey-codas/monterey_clicks.parquet -o "$D/monterey_clicks.parquet"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+python3 experiments/monterey-codas/search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+python3 experiments/monterey-codas/first_search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
+```
+
+Expect 131 real against 149 shuffled in 1,326 minutes with 4 to 49 clicks,
+and 64 against 103 in 272 minutes with 50 to 399. Three planted codas are
+found in 92% and 51% of them. The first search flags 0 real minutes and 1%
+of quiet minutes with ten planted codas. This repeats the search from saved
+click times. Picking the clicks from the archive is not included.
