@@ -3271,6 +3271,51 @@ earlier controls, within 30 s and both restrictions together.
 Common gives the intersection size and wins in that order.
 All-win counts cues winning under every selection.
 
+## Lone arrival
+
+[Evidence](../theories/failed/lone-arrival.md) · [Plan and decisions](lone-arrival-plan.md)
+· [Scorer](lone_arrival.py) · [Second calculation and audio](lone_check.py).
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. Put the 27 first-sheet [S04](../SOURCES.md#s04-may-recordings)
+.xls files in "$D/S04" with original names as in [inputs.sha256](inputs.sha256).
+Include seven FLACs in the same folder for the last command.
+Use sw140a clips 2 and 15, sw140b 11, 12, 13 and 25, sw143a
+7 from [may-audio.sha256](may-audio.sha256). The first two runs
+need only [S19A](../SOURCES.md#s19a-retagged-deployment), checked
+against [paired-opening.sha256](paired-opening.sha256).
+
+```sh
+mkdir -p "$D/retagged"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.14.0
+"$P" -m experiments.lone_arrival "$D" > "$D/early.log"
+"$P" -m experiments.lone_arrival "$D" --conventional > "$D/contrast.log"
+"$P" -m experiments.lone_arrival "$D" --later > "$D/later.log"
+grep -E '^(score (earlier|later|May) |control)' "$D/"*.log
+"$P" -m experiments.lone_check "$D" "$D/later.log"
+```
+
+Roster gives raw and selected series, B, blocked B and records.
+Case rows give day, record, source line (sheet row in May), flags
+(primary, any rank, older, ≥100 ms lead, collision), observed log
+seconds and five predictions. Scores give openings, records, the
+five flag counts, helped, then mean squared errors for Last,
+Median, Own, Shared, delay, reverse, any rank, older, ≥100 ms and
+the primary saving. Controls give rotation tail and date omission
+range. Expect 40/82 and 6/17 helped, then 16/18 in May. The
+second script checks all 1,110 cases, prints sample, flags and
+A2 by B2 counts, savings and ceilings in baseline order. Wave
+flags are sharp A1, B1, B2, all three, IPI separation and both
+checks. Totals should be 17, 18, 18, 17, 10, 10. Pulse gives
+absolute worksheet IPI differences in ms. Bias gives n, helped,
+mean log residual and median actual gap in ms, flagged then
+unflagged above 400 ms prior Median then at or below it. Decoy
+gives expected saving and simulated fraction reaching .000379.
+Expect .000424, .000344 and .000294 for slow, mix and clip.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

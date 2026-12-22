@@ -457,3 +457,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#438](https://github.com/DenisSergeevitch/whales2human/pull/438). No discovery changed. The [movement replay check](experiments/README.md#movement-input-check) preserves all 21 turn and 26 pitch forecasts on the same 2016 deployment when the shared input list changes.*
 
+*Reviewed 2026-12-21 in [PR #439](https://github.com/DenisSergeevitch/whales2human/pull/439). No discovery changed. The [first-interval delay](theories/failed/lone-arrival.md) missed on both S19A panels. Pace and clip controls recover most of the May gain. No progress check passed.*
+
