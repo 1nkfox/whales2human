@@ -129,6 +129,9 @@ else:
         return np.exp(warm[0][-5:] / M.std(0)[-5:])
     print("whales   ", dict(zip(names, odds(whales).round(2).tolist())))
     print("whales, no double credits", dict(zip(names, odds(single_credit(retag)[0]).round(2).tolist())))
+    near = [dict(r, other=[e for e in r["other"] if not r["own"] or
+                           min(abs(e[0] - o[0]) for o in r["own"]) >= 0.5]) for r in whales]
+    print("whales, no near starts", dict(zip(names, odds(near).round(2).tolist())), flush=True)
     v = np.array([odds(draw(i)[0]) for i in range(40)])
     s = np.array([odds(draw(i, True)[0]) for i in range(40)])
     for who, a in (("people", v), ("strangers", s)):

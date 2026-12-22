@@ -4,8 +4,8 @@
 
 **One of them would. The other misses ordinary conversation.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
 
-- **"When does the listener call next?" sees people.** It finds that they respond in 99 of 100 samples. On whales the same test found nothing.
-- **"What does it call next?" misses people talking** in 100 of 100 samples. It can catch strong copying: when we made 30% of the calls copy the last one heard, it found that in 3 of 5 samples. So its failure on whales speaks at most against strong copying. It is no evidence that codas carry no message.
+- **"When does the listener call next?" sees people.** It finds that they respond in 99 of 100 samples. On whales the same test failed its threshold, though its timing part passed. That does not exclude a gain.
+- **"What does it call next?" misses people talking** in 100 of 100 samples. It can detect strong copying. We made people copy the last call they heard in 30% of the cases where they had heard one, about 13% of all gaps. The test found that in 25 of 40 samples. So its failure on whales speaks at most against strong copying. It is no evidence that codas carry no message.
 - **The first test can be fooled.** With a quarter of the calls credited to the wrong voice, it reports a response in 19 of 20 samples where nobody was responding to anybody.
 
 This says nothing new about what whales mean. It says which of our negative results can be trusted.
@@ -39,7 +39,7 @@ The verdicts for whales are the same in both versions: only the timing part pass
 
 ## How far below people are the whales?
 
-Below the typical human sample, but not below every one. *Checked after the score,* for the first test. For the 915 gaps we cut 100 new human samples to the same smaller size.
+Below the typical human sample, but not below every one. *Checked after the score,* for the first test. For the 915 gaps we redrew the 100 human samples at the smaller size.
 
 | How dates are averaged | Whales, 991 | Lowest and typical human sample | As low as whales | Whales, 915 | Lowest and typical human sample | As low as whales |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Below the typical human sample, but not below every one. *Checked after the scor
 | By number of gaps | +0.048 | +0.049, +0.140 | 0 of 100 | **+0.056** | +0.031, +0.141 | **1 of 100** |
 | By gaps, without the date with 23 | +0.057 | +0.047, +0.141 | 1 of 100 | +0.066 | +0.033, +0.140 | 4 of 100 |
 
-The planned average makes the difference look larger than it is, because one whale date with 23 gaps pulls it down. By number of gaps the whales reach about 40% of the typical human gain. An earlier version of this page said they lie below every human sample. Without the disputed codas that no longer holds.
+The planned average makes the difference look larger than it is, because one whale date with 23 gaps pulls it down. By number of gaps the whales reach about 40% of the typical human gain. An earlier version of this page said they lie below every human sample. Without the disputed codas that no longer holds. For the timing part alone, 1, 2 and 8 of 100 human samples are as low as the whales at 915 gaps.
 
 *Also after the score:* the two differ in kind. The odds of starting a call in the next quarter second, against a time when the others have been silent for 8 s. All 991 gaps are used here. Without the disputed codas the whale odds are 1.87, 0.58 and 0.39.
 
@@ -57,7 +57,7 @@ The planned average makes the difference look larger than it is, because one wha
 | ended 0 to 1 s ago | 0.58 | 1.52 (1.16 to 1.99) |
 | ended 1 to 2 s ago | 0.39 | 1.00 (0.83 to 1.41) |
 
-People wait and then speak. In the whale labels a call comes *during* the other's, then a pause follows. That whales overlap is known ([Schulz et al. 2008](../../SOURCES.md#s-schulz-2008)). Most of the 1.91 comes from starts within half a second of each other: without them it is 0.86. The pause may come from wrong labels ([T-1232](wrong-labels.md)). So this is a description, not a finding about whales.
+People wait and then speak. In the whale labels a call comes *during* the other's, then a pause follows. That whales overlap is known ([Schulz et al. 2008](../../SOURCES.md#s-schulz-2008)). Most of the 1.91 comes from starts within half a second of each other: without them it is 0.86. Wrong labels could make such a pause ([T-1232](wrong-labels.md)), but [T-1315](hidden-beat.md) found that scattered ones are not its main reason in 2014–2016. So this is a description, not a finding about whales.
 
 ## What follows for the next tests
 
@@ -70,7 +70,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 | 10% | 3 of 20 | +0.009 |
 | 25% | 19 of 20 | +0.056 |
 
-   A caller pauses after its own call. If that call is credited to another voice, the pause looks like a response. The whale timing gain of +0.022, or +0.027 without the disputed codas, is no larger than the most that 10% of wrong labels gave in these samples (timing part, +0.027). T-1232 estimated about one in ten.
+   A caller pauses after its own call. If that call is credited to another voice, the pause looks like a response. The whale timing gain of +0.022, or +0.027 without the disputed codas, is no larger than the most that 10% of wrong labels gave in these samples (timing part, +0.027). [T-1232](wrong-labels.md) calculated that about one wrong label in ten would be needed to explain the whale silence. It did not show that so many are wrong, and [T-1315](hidden-beat.md) speaks against scattered ones as the main reason.
 
 3. **An unheard call that forecasts as well does not rule out a response.** T-896 also tried the other whale's *next* call, which had not been heard yet, and it did about as well. In people the unheard call beats the heard one in 92 of 100 samples by size.
 
@@ -80,7 +80,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 - Without other runs that start within half a second of the person's own: 20 of 20.
 - With 10% or 25% of labels swapped, people are still found in 20 of 20.
 - *After the score:* maybe the "what" model just fits noise. With penalties 10, 100 and 1,000 times stronger it still finds people by size in 0 of 50 each time. Told the kind of remark, it finds them in 4, 9 and 1 of 50.
-- Replies planted among strangers, before the score. Answers to 30% of calls: "when" found them in 4 of 4 samples. Copies in 30% of calls: "what" found them by size in 3 of 5 and by kind of remark in 4 of 5. With nothing planted: 0 of 6 and 0 of 8.
+- Replies planted among strangers, in 30% of the gaps where something was heard. Before the score, answers 0.4 s later were found by "when" in 4 of 4 samples. Copies were found by "what" in 3 of 5 by size and 4 of 5 by kind of remark. With nothing planted: 0 of 6 and 0 of 8. *Repeated after review on more samples:* answers in 8 of 10 (timing part 10 of 10), copies in 25 of 40 by size and 32 of 40 by kind of remark.
 - A second program recounted two samples from the raw files and refitted them with another method. All gains agree to 0.0005 bits.
 
 ## Limits
