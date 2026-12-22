@@ -34216,3 +34216,20 @@ P="$D/env/bin/python"; E=experiments/stay-in-step
 ```
 
 Up to two minutes each. Expect p 0.0004 with the first start kept and p 0.7648 with the starts after rests kept too, `in step only through shared starts`.
+
+## First click cue
+
+[Result](../theories/current/first-click-cue.md) · [Plan](first-click-cue/plan.md) · [Expected output](first-click-cue/output.txt).
+Same input and environment as [Hunt together](#hunt-together).
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-click-cue
+"$P" -I $E/first_click_cue.py "$D/clall.txt" --plan
+"$P" -I $E/first_click_cue.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt" 600
+"$P" -I $E/checks.py "$D/clall.txt" 300 strangers
+"$P" -I $E/recount.py "$D/clall.txt"
+```
+
+Up to a minute and a half each. Expect 38 joint starts, the second whale already gone in 14, `it may be`.

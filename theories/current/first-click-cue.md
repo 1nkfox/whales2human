@@ -1,0 +1,41 @@
+# T-NEW · When companions resume hunting together, over a third leave before anyone clicks
+
+**The first click cannot be the whole story, but it is not ruled out as a cue.** Whales tagged side by side began to hunt within ten minutes of each other 38 times, twice as often as by luck (19).
+In **14** of the 38 the second whale was already too deep to have left after the first click. It had gone before there was anything to hear. By luck that happens about 3 times.
+In the other **24** it could have heard the click first. We expected the click to be ruled out in at least 80% of cases. It was in 37%, so **that prediction failed**.
+
+@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/first-click-cue/plan.md)
+· [output](../../experiments/first-click-cue/output.txt) · [replay](../../experiments/README.md#first-click-cue). Exploratory: nine dates that have been used here before.
+
+## The idea
+
+[T-1357](../failed/stay-in-step.md) found that companions resume hunting together. The simplest signal would be the first whale's sonar on its way down. But a listener has to swim down before its own tag logs a click at depth.
+If it is at 200 m ten seconds after the first click, it left the surface before that click. We allowed 2 m/s, faster than a usual descent, so 14 is a cautious count.
+
+| Joint starts, after five silent minutes on both tags | Seen | By luck | p |
+| --- | ---: | ---: | ---: |
+| All | 38 | 18.6 | .001 |
+| **Second whale left before the first click** | **14** | **3.4** | **.001** |
+| Second whale could have left after it | 24 | 15.2 | .036 |
+| Whales 5 to 54 km apart, all | 3 | 5.6 | .92 |
+
+By luck: one whale's day moved by 20 to 90 minutes, 999 times. The split of the 24 and the far pairs were added after the score.
+
+## Is there a follower among the 24?
+
+Perhaps, on thin evidence. The excess is about nine starts. **Without the 2002 Gulf trio it is gone** (p = .41), and that trio counts each joint start of three whales up to three times.
+It does not gather clearly in the first minute after the click either (5 against 2.2, p = .09). With ten silent minutes instead of five the picture is the same: 17 against 9.6, p = .026, and .36 without the trio.
+
+Even a solid excess would not show hearing. A whale that simply leaves a minute or two after its companion, by sight or habit, looks the same.
+
+## Limits
+
+- Starts beside clicks heard on both tags (13 of the 38) were selected by both whales being under water. Nine of them were early departures. Among the other 25 it is 5, as often as luck gives.
+  **So most of the early departures come from that selected group.** This is the main reason not to generalise the 37%.
+- The plan says those 13 were known to pass. Four did not, because the first click on either list came earlier than the shared ones.
+- Only sonar clicks are in the table. A coda, a touch or a look before the dive would not show.
+- A second program sharing no code found the same 38 and 14.
+
+## What would settle it
+
+The 24. On tags with sound and pressure, find when the second whale turned down, and whether that follows the first click it could hear or the first whale's own departure. The two differ by the minutes the first whale swims before it clicks.
