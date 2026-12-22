@@ -27,6 +27,8 @@ The [turn and call forecast](../failed/section-support.md) lost on four of five 
 
 In a [two-tag timing check](../failed/click-order.md), both recorders put click three after the other start in 19 of 28 pairs. One date supplied 26 pairs. The second tag ruled out no additional clicks. Order alone missed every simulated shift of 10 ms or less.
 
+The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
@@ -104,3 +106,5 @@ The [whole-track check](../../experiments/track-roles.md) found a small timing g
 Allow general clustering. After two starts 1–5 ticks apart, do the next two roles start close together more often than after longer gaps? Holding both timing distributions and the order fixed in law, [a design calculation](../../experiments/recurrence-power.md) finds at most 27.44% and 31.38% power at 5% size on two views, even optimizing disjoint forecast times for a specified contrast. This failed the 80% requirement before scoring the association. More separate encounters and a model that generates successive histories are needed.
 
 The [cross-voice tempo forecast and shape sensitivity](../failed/tempo-forecast.md#review-correction-cross-tag-focal-claims) ([PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9)) also failed after excluding a disputed focal opportunity identified in review. On 54 opportunities from five development dates, the wearer’s last span beat both forecasts; shifted cues also beat actual ones. This does not test joint starts or movement. New independently assigned paired tags remain needed. This overlaps the [merged recipient-pace test (#6)](../failed/recipient-pace.md) on 31/54 cue/target pairs; neither is independent evidence. [Comparison](../failed/tempo-forecast.md#relation-to-the-merged-recipient-pace-test-6).
+
+@ignatnikitenko ([#491](https://github.com/DenisSergeevitch/whales2human/pull/491)) tested [waiting until a regular opening is impossible](../failed/regular-deadline.md). The 200 ms wait fails only if W03’s caller assignments and direct paths hold. The [voice check](https://github.com/DenisSergeevitch/whales2human/pull/77) leaves March 1917/1918 ambiguous and May A6/b6 unlocated in the audio. March 1784/1785, the only pair separated by voice, fits. Test shorter expectations against B’s own rhythm on new dates.
