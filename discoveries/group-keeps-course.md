@@ -3,7 +3,7 @@
 A sperm whale's clicks give away where it is and how it moves. We asked whether that tells where **another** whale goes in the next two minutes. **It does, in three seasons. But all we can measure of it was already in the course that whales there had kept over the last hour and a half.
 What the neighbours are doing right now adds nothing to that.**
 
-Owner @abarsegov, with a Claude Code agent. Branch [`claude/adeon-first-season`](https://github.com/abarsegov/whales2human/tree/claude/adeon-first-season), PR pending. Builds on the [shared course](shared-course.md) and the [shared depth](shared-depth.md).
+Owner @abarsegov, with a Claude Code agent. [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). Builds on the [shared course](shared-course.md) and the [shared depth](shared-depth.md).
 The [plan](../experiments/adeon/season-plan.md) was frozen before any sound of the new season was read, and changed in the open before scoring. The comparison behind the last sentence above was made **after scoring**, so read it as exploratory.
 
 ![Whales near one lander shared a course in all three seasons. Neighbours predict the next two minutes, but not beyond the course the group already had.](../experiments/adeon/season.png)
