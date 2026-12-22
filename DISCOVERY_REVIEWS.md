@@ -723,3 +723,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#604](https://github.com/DenisSergeevitch/whales2human/pull/604). No discovery changed. [Timing misses](theories/failed/missed-beat.md) remained associated with the alert within previous-miss groups on development after review. Only eight later alerts were available. The proposed odds update missed the development target and lost on later recordings.*
 
+*Reviewed 2026-12-22 in [#1085](https://github.com/DenisSergeevitch/whales2human/pull/1085). No discovery changed. [Has the other coda ended?](theories/failed/coda-end.md) compared starts at the same time since another whale's coda began, while it was still running and after it had ended. They were equally common (z +0.92, p 0.67). If the reported joining and holding back followed the coda's end, simulations say this test would have shown it. The coda's start is enough to explain both.*
