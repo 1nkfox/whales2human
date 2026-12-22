@@ -1,13 +1,18 @@
 """How sensitive is T-403 (size and reply) to the non-focal table-IPI error profile?
 
 Imports experiments/size_reply.py from the checkout (merged on main) unchanged,
-perturbs the IPI of non-wearer codas after loading (table -> plausible truth:
-with probability RATE, half of errors are doubled, the rest divided by
-U(0.64, 0.91), matching the adjudicated S19A non-focal profile), rebuilds the
-cases with T-403's own functions and reports the development counts
-(larger / smaller, replies) and the pooled risk difference.
+perturbs the IPI of non-wearer codas after loading (table -> plausible truth),
+rebuilds the cases with T-403's own functions and reports the development
+counts (larger / smaller, replies) and the pooled risk difference.
 
-    python -I experiments/audio_ipi_bound_t403.py --data "$D" [--draws 200]
+Error model (post-review correction 2026-12-22): --model takes the JSON
+written by audio_ipi_errors.py (measured sw061b profile: error probability
+tied to the table value, measured ratios), with --ceiling for "every value
+at or below the edge wrong". --model uniform is the pre-review model (rate
+RATE on every non-wearer value, half doubled, the rest divided by
+U(0.64, 0.91)), kept only as an unrealistic worst case.
+
+    python -I experiments/audio_ipi_bound_t403.py --data "$D" --model "$Q/error-model.json" [--ceiling] [--draws 200]
 """
 import argparse
 import random
@@ -36,10 +41,15 @@ def main():
     ap.add_argument("--code", default=str(__import__("pathlib").Path(__file__).resolve().parent))
     ap.add_argument("--data", required=True)
     ap.add_argument("--draws", type=int, default=200)
-    ap.add_argument("--rate", type=float, default=0.225, help="non-wearer table error rate (S19A census estimate)")
+    ap.add_argument("--model", required=True, help="error-model JSON from audio_ipi_errors.py, or 'uniform'")
+    ap.add_argument("--ceiling", action="store_true", help="every value at or below the edge is wrong")
+    ap.add_argument("--rate", type=float, default=0.225, help="uniform model only: non-wearer error rate")
     a = ap.parse_args()
     sys.path.insert(0, a.code)
     import size_reply as sr
+    import audio_ipi_errors as ae
+    model = ae.load_model(a.model, rate=a.rate, ceiling=a.ceiling)
+    print(f"error model {model.describe()}")
     sr.IPI_MODE = "grid"
     codas, tagdate = sr.load(a.data)
     sr.flag_duplicates(codas, tagdate)   # timing only, independent of IPI
@@ -52,15 +62,20 @@ def main():
     for _ in range(a.draws):
         for c in codas:
             v = base[id(c)]
-            if c.focal == 0 and v is not None and rng.random() < a.rate:
-                v = v * 2 if rng.random() < 0.5 else Fraction(v) / Fraction(rng.uniform(0.64, 0.91)).limit_denominator(1000)
+            if c.focal == 0 and v is not None:
+                q = model.draw(float(v), rng)
+                if q is not None:
+                    v = Fraction(v) / Fraction(q).limit_denominator(1000)
             c.ipi = v
         res.append(counts(sr, codas, tagdate))
     for c in codas:
         c.ipi = base[id(c)]
     diffs = sorted(kl / nl - ks / ns for nl, kl, ns, ks in res if nl and ns)
     nls = sorted(r[0] for r in res)
-    print(f"perturbed non-wearer IPIs (rate {a.rate}, {a.draws} draws): larger n median {nls[len(nls) // 2]} "
+    nw = [float(c.ipi) for c in codas if c.focal == 0 and c.ipi is not None and tagdate[c.tag] in sr.DEV]
+    print(f"development-date non-wearer IPIs {len(nw)}; expected wrong under the model "
+          f"{sum(model.p(t) for t in nw):.1f} ({sum(model.p(t) for t in nw) / len(nw):.1%})")
+    print(f"perturbed non-wearer IPIs ({a.draws} draws): larger n median {nls[len(nls) // 2]} "
           f"(range {nls[0]}-{nls[-1]}); reply-rate difference larger minus smaller median "
           f"{diffs[len(diffs) // 2]:+.3f} (2.5-97.5 % {diffs[int(.025 * len(diffs))]:+.3f} to "
           f"{diffs[int(.975 * len(diffs)) - 1]:+.3f}); draws with difference > 0: {sum(d > 0 for d in diffs)}")

@@ -247,3 +247,38 @@ clip was also judged by R2, the two readers' verdicts are compared.
 Census readings (23 views; 22 read as a point or range, 1 ambiguous)
 recorded before the key was opened, SHA-256
 `0ece228e1880aa7844cd73ecd5240b1e66abc6373c9a21b0eca1ee14380255e5`.
+
+## Addendum · Part 3 error model corrected after the maintainer's review (2026-12-22)
+
+The maintainer's review of #748 found that the bound scripts did not use
+the measured profile Part 3 asks for. They made 22.5 % of all non-wearer
+values wrong at random and doubled half of the errors. In the census, the
+wrong values sit at low table values: 19 of 20 are too low, all at
+2.72 ms or below, and one is too high, at 4.33 ms. About a quarter are
+halves. This addendum was written after the census was scored and before
+the bounds were re-run under the corrected model. It is post hoc.
+
+- **Model** ([audio_ipi_errors.py](audio_ipi_errors.py)), derived from the
+  99 sw061b non-wearer views of the census. The table value is cut into
+  three bands, at the largest table value of a half error and at the
+  largest table value of any too-low error. In each band the error
+  probability is the stratum-weighted census rate: the agreement stratum
+  counts as right, the small stratum takes its sampled rate, and
+  ambiguous readings are left out. A wrong value takes one of the
+  measured ratios (table / reading) of its band, with equal weight. The
+  plausible truth is the table value divided by that ratio.
+- **Self-test.** Simulated on the same 99 values, the model must reproduce
+  the measured rate within 1 point and the share too low and the share
+  of halves within 3 points, weighted and raw. The too-low errors must
+  stay inside the measured range of table values.
+- **Bounds.** T-176, T-403 and pair voice are re-run with this model, with
+  the same draws and seed as before. Pair voice imports main's
+  `pair_voice.py`, which includes the #747 equivalence check, and the
+  bound runs that check where the one-voice condition holds. A ceiling
+  run makes every value at or below the edge wrong. The 10 % sensitivity
+  rule is unchanged. The pre-review runs stay reproducible with
+  `--model uniform` and are reported only as an unrealistic worst case.
+- **Limit, stated before the re-run.** The model is tied to sw061b's table
+  values. On a day whose whales have longer IPIs, an error of the same
+  relative size can land above the edge, where the model puts only the
+  rare too-high error. No public audio exists to measure that.
