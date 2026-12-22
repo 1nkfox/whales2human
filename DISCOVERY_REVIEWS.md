@@ -498,3 +498,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#481](https://github.com/DenisSergeevitch/whales2human/pull/481). No discovery changed. [Staying near a feeding depth](theories/current/layer-stay.md) was harder to predict on average after the buzz adjustment in both tests. Only two groups in each met the minimum coverage. The two extra pairs on one reused date gave opposite gains per forecast. Three overlapping forecasts covered [one ascent](theories/current/layer-stay.md#one-ascent-three-forecasts). Both pairs lost with [equal weight per episode](theories/current/layer-stay.md#equal-weight-per-episode).*
 
+*Reviewed 2026-12-21 in [#482](https://github.com/DenisSergeevitch/whales2human/pull/482). No discovery changed. [T02 · Skipped turns](theories/current/skipped-turns.md) · The nine gaps test waiting for a recorded return. They cannot establish who heard an omission or change the earlier timing findings. No progress check changed.*
+
