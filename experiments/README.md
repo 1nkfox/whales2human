@@ -168,6 +168,18 @@ python3 -I experiments/dive.py
 
 The [45 derived events](dive-events.csv) have source row locators and three binary decisions. `fast` means the fifth click arrived under half a second from the first. `descending` means prior downward speed reached 0.9 m/s. `away` means at least 20 minutes to the next sustained visit to the top 10 m. This script recomputes **42 sound hits, 43 movement hits and 26.24 expected**. It counts every possible reassignment of fast labels within a tag and compares whole dates separately.
 
+### Equal-date W02 sensitivity
+
+The [frozen plan](dive-equal-date-plan.md) and [exploratory result](../discoveries/dive-equal-date.md) test whether the sound forecast keeps its advantage when each of the seven dates has equal weight. This uses only the tracked manifest and the standard library:
+
+```sh
+python3 -I experiments/dive_equal_date.py
+python3 -IB experiments/test_dive_equal_date.py
+python3 -I experiments/dive_equal_date_check.py
+```
+
+Expected sound gain is **56207/198450 (+0.283230 per event)**. The independent checker directly enumerates fast-label placements and also verifies **4/128 raw sign flips (1/32)**, every per-date gain, and the leave-one-out range. Input SHA-256 is `12b3e74147c3ee497712ee967bd9b88346ae4936aa61e3519be10cac7efb1429`. The original sensor replay remains the optional command above.
+
 For the original sensor replay, download the 12 processed 2014 and 2015 `prh10.mat` files listed under S06 in [inputs.sha256](inputs.sha256) from [Jacobs et al.](../SOURCES.md#s06-depth-and-posture). Put them in `$D/S06`. Together they occupy about 577 MB. Install NumPy and SciPy in an isolated environment. The example also installs the optional May reader.
 
 ```sh
