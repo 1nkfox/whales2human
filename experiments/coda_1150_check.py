@@ -67,25 +67,26 @@ def reject(x,angles,phasors,noise,choose):
     return np.column_stack(results)
 
 
-def detect(z):
-    choices=[i for i in range(1,60) if z[i]>max(z[i-1],z[i+1])]
+def detect(z,directions):
+    choices=1+np.flatnonzero(z[1:-1]>np.maximum(z[:-2],z[2:]))
     if len(choices)<2:
         return 0,(-100,-100)
     i,j=sorted(choices,key=lambda k:-z[k])[:2]
-    return z[j]/z[i],(min(i,j)-30,max(i,j)-30)
+    return z[j]/z[i],(directions[min(i,j)],directions[max(i,j)])
 
 
-def layout(x,angles,phasors,noise,choose):
+def layout(x,angles,phasors,noise,choose,steps=1):
+    directions=np.array([i/steps for i in range(-30*steps,30*steps+1)])
     results=[]
     audit=[]
     for f in (3,4):
         for axis in [np.linspace(0,x[-1],4),np.array([0,.17,.58,1])*x[-1]]:
-            bank=array(axis,np.arange(-30,31),f).conj()
+            bank=array(axis,directions,f).conj()
             bg=noise[:,:,:4]+array(axis,angles,f)*phasors[:,0,:,None]
             for delta in (0,2,4,8):
                 v=bg+array(axis,angles+delta,f)*phasors[:,1,:,None] if delta else bg
                 power=sum(abs(v[:,j]@bank[:,j].T)**2 for j in range(16))
-                ratios,loc=zip(*map(detect,power))
+                ratios,loc=zip(*(detect(row,directions) for row in power))
                 if delta:
                     e=np.array(loc)-angles[:,None]-[0,delta]
                     accepted=choose(blank,ratios)
@@ -94,7 +95,8 @@ def layout(x,angles,phasors,noise,choose):
                     audit.append((int(accepted.sum()),int(aligned.sum())))
                 else:
                     blank=ratios
-    if angles[0]%1:
+                    assert choose(blank,blank).sum()==12
+    if steps==1 and angles[0]%1:
         print("off-grid passed, located",audit)
     return np.column_stack(results)
 

@@ -268,7 +268,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-873 · Order of shared gaps](shared-order.md) | Test the first shared interval on independently segmented matched references. |
 | [T-920 · Prefix and timing type](prefix-order.md) | Independently localized revisits with personal transition histories before changes of type. |
 | [T-947 · Third-gap thresholds](threshold-transfer.md) | Median crossing helped earlier pooled forecasts. The 58 additions were inconclusive. Test on independent dates with competing voices assigned. |
-| [T-1150 · Array sensitivity to angular alignment](coda-1150.md) | Predefine a dense or continuous angle search, vary offsets randomly and test independent calibration passes with surveyed receiver positions. |
+| [T-1150 · Array sensitivity to angular alignment](coda-1150.md) | Freeze the search step and thresholds on a separate calibration pass. Test paired sources at independently surveyed bearings with measured receiver positions and timing errors. |
 | [T-972 · Rounding May sound](sound-grid.md) | Zero to 20 later matches on 491 waveform-linked calls. Test independently identified direct arrivals on fresh dates. |
 | [T-975 · Rounding and order](round-order.md) | On mixed-precision data nine passed, two stayed open and six failed. With fractional precision the split was 11/4/2. Check tied ranks separately from strict reversals on new recordings. |
 | [T-981 · Fourth click on May peaks](peak-returns.md) | All 16 end-gate returns on 23 May agree under two peak methods. Adding the median flag still loses. Check fresh dates with per-click pulses and spectral labels. |

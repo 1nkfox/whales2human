@@ -108,25 +108,26 @@ def beam(x,angles,signals,noise,choose):
     return np.stack(hits,axis=1)
 
 
-def resolve(power):
+def resolve(power,directions):
     mask=(power[:,1:-1]>power[:,2:])&(power[:,1:-1]>power[:,:-2])
     peaks=power[:,1:-1]*mask
     k=np.argsort(-peaks,axis=1,kind="stable")[:,:2]
     a,b=np.take_along_axis(peaks,k,axis=1).T
-    return b/np.maximum(a,1e-30),np.sort(k,axis=1)-29
+    return b/np.maximum(a,1e-30),directions[np.sort(k,axis=1)+1]
 
 
-def spacing(x,angles,signals,noise,choose):
+def spacing(x,angles,signals,noise,choose,steps=1):
+    directions=np.arange(-30*steps,30*steps+1)/steps
     result=[]
     audit=[]
     for base in (3,4):
         for grid in ((0,1/3,2/3,1),(0,.17,.58,1)):
             pos=x[-1]*np.array(grid)
-            weights=manifold(pos,np.arange(-30,31),base).conj()
+            weights=manifold(pos,directions,base).conj()
             blank=manifold(pos,angles,base)*signals[:,0,:,None]+noise[:,:,:4]
             def infer(y):
                 bank=np.einsum("lfc,nfc->nlf",weights,y)/4
-                return resolve((abs(bank)**2).mean(axis=-1))
+                return resolve((abs(bank)**2).mean(axis=-1),directions)
             threshold,_=infer(blank)
             for delta in (2,4,8):
                 signal=manifold(pos,angles+delta,base)*signals[:,1,:,None]
@@ -136,7 +137,7 @@ def spacing(x,angles,signals,noise,choose):
                 aligned=(abs(pred-truth)<=1).all(axis=1)
                 result.append(accepted&aligned)
                 audit.append((int(accepted.sum()),int(aligned.sum())))
-    if angles[0]%1:
+    if steps==1 and angles[0]%1:
         print("off-grid passed, located",audit)
     return np.stack(result,axis=1)
 
@@ -145,6 +146,10 @@ def run(fns):
     allocation,reflected,beam,spacing,choose=fns
     stats=[]
     off_grid=[]
+    # Added after scoring. One offset per trial for its single and both sources,
+    # common to all layouts, bands and separations. Preserve the original draws.
+    offsets=np.random.default_rng(1150).uniform(-.5,.5,(len(LINES),240))
+    fine={"fixed":[],"random":[]}
     for idx,(date,(a,b,c,d,e)) in enumerate(LINES.items(),1):
         x=np.array([0,a+d-b,c,a+d-e,a,a+d])
         rows=cases(idx)
@@ -165,10 +170,16 @@ def run(fns):
         perturbed=spacing(x,rows[-1]+.4,rows[8],rows[9],choose)
         off_grid.append(perturbed.sum(axis=0))
         print("off-grid",off_grid[-1])
+        for label,shift in (("fixed",.4),("random",offsets[idx-1])):
+            hits=spacing(x,rows[-1]+shift,rows[8],rows[9],choose,steps=20)
+            fine[label].append(hits.sum(axis=0))
+            print("post-score 0.05 deg",label,date,fine[label][-1])
         stats.append(np.r_[pol.mean(axis=0),jack.mean(axis=0),proj.mean(axis=0),first])
     stats=np.array(stats)
     np.set_printoptions(precision=7,linewidth=256)
     print("off-grid overall",np.sum(off_grid,axis=0))
+    for label,counts in fine.items():
+        print("post-score 0.05 deg",label,"overall",np.sum(counts,axis=0))
     print("mean",stats.mean(axis=0))
     print("geometry",np.average(stats,axis=0,weights=[1,1,.5,.5,1]))
     pos=stats[:,[1,6,5,16,20,22]]-stats[:,[0,4,7,17,21,23]]
