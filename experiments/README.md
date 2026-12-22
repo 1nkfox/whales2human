@@ -60,6 +60,25 @@ Expect 16,654 primary donor rows, intact 4/6 versus 5 expected, right-deleted
 seven and none matching. The intact result with four-click rows restored is
 5/19 versus 4, and the three newcomers still have no qualifying mild peers.
 
+## Oregon Offshore hydrophones
+
+[Result](oregon-pair/README.md) · [S-OOI](../SOURCES.md#s-ooi-oregon-offshore-hydrophones) · [output](oregon-pair/output.txt).
+Tables and figure need Python 3.11 or newer and nothing else. Reading sound also needs numpy, scipy,
+numba and obspy. `check.py` imports its neighbours, so use `-s -E`, not `-I`.
+
+```sh
+O=experiments/oregon-pair
+python3 -I $O/table.py            # dates.csv and all counts, no download, a second
+python3 -I $O/figure.py           # presence.svg
+"$P" -s -E $O/check.py            # three files of each hydrophone read again, 0.2 GB
+"$P" -s -E $O/check.py --files 20 # 20 more at random; --all OUT.csv reads everything
+```
+
+Expect [output.txt](oregon-pair/output.txt), with `files with a whale 61 of 606 (10%)` for autumn, and `0 differences`.
+With Python 3.12.3, numpy 2.3.5, scipy 1.16.3, numba 0.68.1 and obspy 1.5.2, 10 of 10 files, the three and seven at random, came out equal to `files.csv`.
+No sound is stored. The planting and the shuffled copies are described in the page, with their
+results in [planting.csv](oregon-pair/planting.csv); they and the pictures for the judges are not repeated by these commands.
+
 ## Codas off California
 
 [Results](../theories/current/california-codas.md) · [Plan](california-codas-plan.md) and

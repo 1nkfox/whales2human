@@ -1573,6 +1573,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1569](https://github.com/DenisSergeevitch/whales2human/pull/1569) | [T02 · Early continuation and the next gap](theories/failed/two-bin.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Sharma et al. [S01](#s01-dominica-dialogues) for 838 recording labels, and Gubnitsky et al. [S04](#s04-may-recordings) first worksheets. DSWP and Project CETI. Seven earlier and seven later dates plus two May dates. Predict the next same-row gap or its absence with A continuation known. |
 | 2026-12-22 | @ZabelinK · [#1610](https://github.com/DenisSergeevitch/whales2human/pull/1610) | [T02 · Click allocation on an external clock](theories/failed/external-clock.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Sharma et al. [S01](#s01-dominica-dialogues) recording labels, Jacobs et al. [S06](#s06-depth-and-posture) v2 durations and Gubnitsky et al. [S04](#s04-may-recordings) marks and recording lengths. DSWP and Project CETI. Integrated 200 ms clock scores on seven earlier, seven later and two May dates. |
 | 2026-12-22 | @egbred · [#1680](https://github.com/DenisSergeevitch/whales2human/pull/1680) | [W01 on the four-channel Watkins Dominica audio](experiments/w01-watkins-gap/README.md) | [S63W](#s63w-watkins-database) reused from [#63](https://github.com/DenisSergeevitch/whales2human/pull/63), [#456](https://github.com/DenisSergeevitch/whales2human/pull/456) and [#459](https://github.com/DenisSergeevitch/whales2human/pull/459) through the Internet Archive copy `wmmsdb`: the catalogue `raw-source.csv` (same SHA-256 as #456 and #459) and 157 FLACs pinned in [inputs.sha256](experiments/w01-watkins-gap/inputs.sha256), 150 of them the same bytes as #456's and #459's pins. They are the 148 channel cuts of all 37 public four-channel 40 kHz groups from Dominica (eight dates, 1984–1995) and nine Kay-rate cuts for a mains-hum check of their clock. Derived: click detections, source labels from delays between hydrophones, counts of W01 openings up to click nine (also recounted without separation by separate code), mains-hum frequencies. The header rate and frame count of every Dominica FLAC, and of every catalogue row in the item, were read by 1 KB range requests and compared with the catalogue's rate and length. Only counts, classes and cut numbers are published; no audio and no catalogue rows, with cut numbers and recording dates as locators and catalogue lengths only as per-date sums. The resulting cautions (catalogue lengths 4/3 of the file on Kay-rate cuts; 43,900 Hz headers on 90039001 and 90039002, the second found by vezmenov in #63; 71 other rate mismatches in the item; hum as the clock of whatever stage added it, not of the field recording) are on the result page and in a paragraph at the end of the [S63W entry](#s63w-watkins-database); a dated note on [#459's page](theories/current/paired-cut.md). [S01](#s01-dominica-dialogues) reused: `sperm-whale-dialogues.csv` at the pinned SHA-256 on the seven development dates, recounting W01 by issue click for the ratio 51/115 of matched forecasts at click 12 or later to eligible openings. |
+| 2026-12-22 | @yesetsissenov · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) | [T-NEWPR · Oregon Offshore, a second site](experiments/oregon-pair/README.md) | New [S-OOI](#s-ooi-oregon-offshore-hydrophones): five-minute files of two hydrophones, September to December 2023 and April to August 2024, presence only. [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): clicks of 31 development dates, planted to test the detector. No audio included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7609,6 +7610,38 @@ pitch, p and fs using [#429](https://github.com/DenisSergeevitch/whales2human/pu
 offsets. Add 1870.17, 3833.84, 2466.84 and 1449.72 seconds to second
 tags of 119ab, 061bc, 078ac and 090ab respectively.
 [File pins](experiments/gap-sweep/files.sha256).
+
+## S-OOI Oregon Offshore hydrophones
+
+**NSF Ocean Observatories Initiative (OOI)**. 2014.
+[Oregon Offshore Cabled Benthic Experiment Package](https://oceanobservatories.org/site/ce04osbp/),
+Broadband Acoustic Receiver (Hydrophone), CE04OSBP-LJ01C, HYDBBA105 and
+HYDBBA110, data from 2023-09-05 to 2023-12-31 and from 2024-04-01 to
+2024-08-15. Raw Data Archive,
+[rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C](https://rawdata.oceanobservatories.org/files/CE04OSBP/LJ01C/).
+[doi:10.58046/OOI-CE04OSBP](https://doi.org/10.58046/OOI-CE04OSBP),
+accessed 2026-12-22.
+
+- **Used:** 1,577 five-minute files of HYDBBA105 from April to June
+  2024, HYDBBA110 for 150 of them, and 963 slots of both from September to
+  December 2023 and July to August 2024, listed in
+  [files.csv](experiments/oregon-pair/files.csv). Streamed, not kept.
+- **Terms:** "All OOI data are freely available to everyone who has an
+  Internet connection. The only requirement for use of OOI data is to
+  acknowledge OOI as its source, provide citations where appropriate,
+  and include acknowledgment of the US National Science Foundation's
+  support." No named licence. Read in
+  [how to use, acknowledge and cite](https://oceanobservatories.org/how-to-use-acknowledge-and-cite-data/)
+  and [user terms 1102-00020 v2-00](https://oceanobservatories.org/wp-content/uploads/2022/12/1102-00020_Data_User_Terms_Conditions_OOI_2019-01-02_Ver_2-00.pdf),
+  which also forbid using the OOI name to endorse products. We publish
+  counts and times we computed, and no audio.
+- **Acknowledgement:** This material is based upon work supported by
+  the Ocean Observatories Initiative (OOI), a major facility fully
+  funded by the US National Science Foundation under Cooperative
+  Agreement No. 2244833, and the Woods Hole Oceanographic Institution
+  OOI Program Office.
+- **Reserved, not opened:** 2024-01-08 to 2024-03-24 and all dates from
+  2025-01-01, for a later repeat of #1651 and #1673.
 
 ## S-GOC Gulf of California depth tags
 
