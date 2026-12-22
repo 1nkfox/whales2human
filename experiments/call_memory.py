@@ -26,12 +26,17 @@ BETA = np.array([.05, .1, .2, .4, .8, 1.6, 3.2])  # weight of the general mix fr
 MIN_TARGETS, GAIN, ALPHA = 20, .01, .025
 
 
+LONG = 1.5                                    # longest over shortest gap of a call that is not regular
+
+
 def kind(gaps):
-    """Click count, and which gaps are long if the longest is 1.5 x the shortest."""
+    """Click count, and which gaps are long if the longest is LONG x the shortest."""
+    if LONG is None:
+        return str(min(len(gaps) + 1, 11))
     n = len(gaps) + 1
     if n > 10:
         return "11+"
-    if len(gaps) < 2 or max(gaps) < 1.5 * min(gaps):
+    if len(gaps) < 2 or max(gaps) < LONG * min(gaps):
         return f"{n}R"
     cut = (max(gaps) * min(gaps)) ** .5
     return f"{n}" + "".join("L" if g > cut else "s" for g in gaps)
@@ -266,7 +271,10 @@ def main():
     a.add_argument("--simulate", type=int, nargs="?", const=20, default=0)
     a.add_argument("--part", type=int, help="run one planted world by number, 0 to 10")
     a.add_argument("--turns", type=int, default=200)
+    a.add_argument("--kinds", choices=("plan", "count", "fine"), default="plan", help="post hoc: click count only, or a 1.3 limit")
     a = a.parse_args()
+    global LONG
+    LONG = {"plan": 1.5, "count": None, "fine": 1.3}[a.kinds]
     rows = load(a.dialogues)
     lay = Layout(rows)
     last = lay.dk == 0
