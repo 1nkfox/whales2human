@@ -1,0 +1,5 @@
+calls 57, roll of  0 degrees: M1 tilt -0.8 found 0.01 | M2 slow push -0.2 found 0.01
+calls 57, roll of  5 degrees: M1 tilt -0.3 found 0.03 | M2 slow push +0.2 found 0.01
+calls 57, roll of 10 degrees: M1 tilt +2.4 found 0.04 | M2 slow push +0.1 found 0.04
+calls 57, roll of 20 degrees: M1 tilt +9.4 found 0.60 | M2 slow push +0.3 found 0.01
+calls 57, roll of 40 degrees: M1 tilt +21.0 found 1.00 | M2 slow push +0.8 found 0.01
