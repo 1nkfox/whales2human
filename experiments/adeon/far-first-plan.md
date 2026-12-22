@@ -42,7 +42,7 @@ What we will say afterwards:
 | Failed | Two planned tests failed. The shared course stays a finding at one site, and we stop looking here |
 | No verdict | The question stays open |
 
-Reported without a vote: every unread day of both seasons together, each site alone and left out, same side against opposite sides, without the two heaviest days, days in a row as one, six wrong verticals, and how much days differ from each other beyond the chance of few pairs.
+Reported without a vote: the mean over station-days when each counts the same, as @SeiOkami [did for BLE](https://github.com/DenisSergeevitch/whales2human/pull/1731), every unread day of both seasons together, each site alone and left out, same side against opposite sides, without the two heaviest days, days in a row as one, six wrong verticals, and how much days differ from each other beyond the chance of few pairs.
 
 ## Rivals
 
