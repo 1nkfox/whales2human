@@ -1,0 +1,23 @@
+# counts
+sw061b 51 bouts; deep 212 codas 1109 clicks 30 bouts; surface 74 codas 383 clicks 12 bouts; between 85 codas 456 clicks 18 bouts
+sw085a 32 bouts; deep 22 codas 139 clicks 6 bouts; surface 32 codas 173 clicks 4 bouts; between 142 codas 728 clicks 26 bouts
+sw090a 21 bouts; deep 34 codas 184 clicks 7 bouts; surface 14 codas 78 clicks 5 bouts; between 85 codas 427 clicks 12 bouts
+sw078a 13 bouts; deep 4 codas 34 clicks 1 bouts; surface 18 codas 118 clicks 4 bouts; between 47 codas 245 clicks 12 bouts
+
+# ends
+end codas left out, spectra and click count differ: [5092, 5096, 7184]
+sw061b: surface 383 clicks sd 0.234 middle 0.026; deep 1094 sd 0.206 middle 0.069; separation 4.53 SD; bout, coda, click SD [0.136 0.15  0.073]; used in the controls [0.15 0.15 0.08]
+sw085a: surface 173 clicks sd 0.155 middle 0.006; deep 139 sd 0.111 middle 0.000; separation 7.42 SD; bout, coda, click SD [0.082 0.101 0.053]; used in the controls [0.082 0.101 0.053]
+sw090a: surface 78 clicks sd 0.087 middle 0.000; deep 178 sd 0.280 middle 0.067; separation 4.82 SD; bout, coda, click SD [0.136 0.144 0.116]; used in the controls [0.15  0.144 0.116]
+
+# control
+world slide: two kinds 0.000, slide 0.868, undetermined 0.133 (no answer possible 0.000), two tags left 0.000, mean K 1.03, sd 0.09
+world coda: two kinds 0.877, slide 0.000, undetermined 0.122 (no answer possible 0.000), two tags left 0.000, mean K -0.01, sd 0.11
+world half: two kinds 0.000, slide 0.000, undetermined 1.000 (no answer possible 0.000), two tags left 0.000, mean K 0.55, sd 0.11
+world click: two kinds 0.995, slide 0.000, undetermined 0.005 (no answer possible 0.000), two tags left 0.000, mean K 0.01, sd 0.07
+world impure: two kinds 0.873, slide 0.000, undetermined 0.128 (no answer possible 0.000), two tags left 0.000, mean K 0.00, sd 0.10
+world quarter: two kinds 0.092, slide 0.000, undetermined 0.907 (no answer possible 0.000), two tags left 0.000, mean K 0.29, sd 0.11
+world wander: two kinds 0.172, slide 0.000, undetermined 0.828 (no answer possible 0.000), two tags left 0.000, mean K 0.18, sd 0.20
+world step: two kinds 0.000, slide 0.055, undetermined 0.945 (no answer possible 0.007), two tags left 0.532, mean K 0.35, sd 10.25
+blend slide: 200 of 200 tables, tags with too few range clicks left out, mean K 1.158 (1.048 to 1.264), left out {'sw085a': 64}
+blend coda: 200 of 200 tables, tags with too few range clicks left out, mean K 0.007 (-0.038 to 0.059), left out {}
