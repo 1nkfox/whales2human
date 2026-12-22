@@ -2893,3 +2893,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
 
+2026-12-23 · [#1824](https://github.com/DenisSergeevitch/whales2human/pull/1824) · No discovery changed. [Two starts before the wearer joins](theories/failed/two-before.md) excludes a simple surface return under stated budgets, but two outside callers remain unassigned on one reused date.

@@ -24977,6 +24977,29 @@ Expect [T-912](../theories/current/arrival-bank.md) to give 17 vs
 sample 12011 on 085a and zero of 20 shifted triples beating or
 matching each of the five audio triples on either channel.
 
+## Two starts before the wearer joins
+
+[T02 report](../theories/failed/two-before.md) · [Plan and subsequent checks](two-before/plan.md).
+Use Python 3.13, NumPy 2.5.5 and SciPy 1.18.1. In an external directory D
+stage [S19A and S07](#stereo-caller-label) as below, using the full CSV filename.
+Add [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+[sw15_061bprh10.mat](https://data.mendeley.com/public-files/datasets/msvscjgtfp/files/85d44da1-2cd0-4687-88bf-d35bede7abf4/file_downloaded)
+under S06/. Run from the repository root. No manual matching.
+
+```sh
+python3 -I experiments/two-before/audit.py "$D"
+python3 -I experiments/two-before/surface.py "$D"
+python3 -I experiments/two-before/check.py "$D"
+```
+
+All inputs are checked against the [stereo manifest](stereo-caller-label.sha256)
+or [sensor hash](inputs.sha256). Expect 0/10 windows covered, 1166 alone
+passing the decimal proxy, role 3 tied with B, 125/529 outside splits
+above 0.10 ms, 35/42 vs 2/124 primary stereo separations and 4/10 triples
+excluding all surface pairs. The independent script reports a 14.000004
+to 14 sample change, minimum surface margins 40.768 and 13.615 m and
+a fifth-mark distance of 19.921875 vs 0 µs.
+
 ## Stereo caller label
 
 [Page](../theories/current/stereo-caller-label.md) · [plan](stereo-caller-label-plan.md) ·

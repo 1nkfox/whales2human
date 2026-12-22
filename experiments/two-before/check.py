@@ -215,3 +215,13 @@ for split in (False, True):
         if (i, j) in ((22, 22), (178, 178), (204, 205)):
             print("stereo", i, j, d)
     print("split", split, len(pairs), result)
+
+# Post hoc independent check of the signed-delay outlier in the fifth mark.
+target = lags[22][-1]
+print(
+    "fifth vs own and neighbor",
+    target,
+    abs(target - median(lags[22][:4])),
+    abs(target - median(lags[23][:5])),
+)
+assert abs(target - median(lags[22][:4])) > 19 and target == median(lags[23][:5])

@@ -330,6 +330,44 @@ def contrast(series, i, j, n, m, picker, tail=False):
         return median(x) - median(y)
 
 
+def split_alarm(clips, marks, times, delays):
+    """Post hoc check of a split involving just one displaced click."""
+    left, right = clips[22], clips[23]
+    shift = round((marks[23][0][0] - marks[22][0][0]) * FS)
+    (offset,) = [
+        k
+        for k in range(shift - 10, shift + 11)
+        if np.array_equal(left[k : k + len(right)], right[: len(left) - k])
+    ]
+    t = marks[22][4][0]
+    k = 60000 + round((t - marks[22][0][0]) * FS)
+    assert np.array_equal(
+        left[k - 1440 : k + 1200], right[k - offset - 1440 : k - offset + 1200]
+    )
+    repeated = measure(right, k - offset, close(times, t), Counter())
+    assert repeated == delays[22][4]
+    for picker, value in enumerate(repeated):
+        refs = [
+            [
+                d[picker]
+                for (u, _), d in zip(marks[j], delays[j], strict=True)
+                if u + 10 * MS <= t and d[picker] is not None
+            ]
+            for j in (22, 23)
+        ]
+        print(
+            "split alarm",
+            offset,
+            picker,
+            value,
+            [len(z) for z in refs],
+            [
+                abs(value - median(z)) if len(z) >= 3 and value is not None else None
+                for z in refs
+            ],
+        )
+
+
 def stereo(rows, marks, clips, n, m):
     times = sorted(t for z in marks.values() for t, _ in z)
     quality = Counter()
@@ -341,6 +379,7 @@ def stereo(rows, marks, clips, n, m):
             for t, _ in marks[i]
         ]
     print("quality", quality)
+    split_alarm(clips, marks, times, delays)
     for i in (22, 42, 43, 140, 141, 178, 204, 205):
         print("first five delay pairs", i, delays[i][:5])
     groups = defaultdict(list)
