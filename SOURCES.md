@@ -58,6 +58,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-20 | @khakhulin · [#85](https://github.com/DenisSergeevitch/whales2human/pull/85) | T-85 · [Turn forecast](theories/failed/pulse-turn-5s.md) and [two-tag check](discoveries/pulse-views.md) | Reused [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) for pulse contrasts, role marks and timing matches across tags. Reused [S01](#s01-dominica-dialogues) for annotation checks, [S06](#s06-depth-and-posture) for turns and a separate array test, [S07](#s07-wham-clips) for a timing search, [S09](#s09-whalesonic) from F01 for a [sound-path test](experiments/pulse-path.md) and [S12](#s12-autoresearch) for the workflow. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
+| 2026-12-20 | @vezmenov · [PR #272](https://github.com/DenisSergeevitch/whales2human/pull/272) | [T02](theories/failed/duet-history.md) | [S272S](#s272s-duet-transitions), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) · Bound the historical duet comparison, check calendar overlap with both catalogues and score recent rhythms. Reuse S19A and S04 roles, times and pulses, plus two May FLACs. |
 | 2026-12-20 | @Bzunami · [#162](https://github.com/DenisSergeevitch/whales2human/pull/162) | [T02](theories/failed/sustained-lead.md) | [S19A](#s19a-retagged-deployment) timing and sources, [S01](#s01-dominica-dialogues) alternate calls and catalogue, [S04](#s04-may-recordings) transfer and unlabelled check, [S05](#s05-birth-encounter) attribution limit, [S06](#s06-depth-and-posture) motion, [S07](#s07-wham-clips) crop links, [S-T18](#s-t18-tag-wearers) wearers, [S-B25](#s-b25-dialogue-locators) earlier dialogue, [S-LR](#s-lr-coverage-search) source search and scale. |
 | 2026-12-20 | @ildarshidullin-png · [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) | [T-158](theories/current/partner-switch.md) | Reuse [S19A](#s19a-retagged-deployment) and [S58B](#s58b-spectral-labels) from [T-58](theories/current/spectral-entry.md) for role, focal and pulse checks on seven development dates plus sw103a. Compare earlier matched replies and audit simultaneous tag views. Use [S05](#s05-birth-encounter) from [#62](theories/current/paired-opening.md) as one local-role stress test. Check historical time-field availability only in [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md). No source data distributed. |
 | 2026-12-20 | @Doma-Sapiens · [#176](https://github.com/DenisSergeevitch/whales2human/pull/176) | [T-176](theories/current/alternating-voices.md) | Reuse [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md) and [S19A](#s19a-retagged-deployment) from [T-58](theories/current/spectral-entry.md). Check the grouping of four codas in [#24](https://github.com/DenisSergeevitch/whales2human/pull/24) using within-click pulse intervals. |
@@ -1298,6 +1299,31 @@ Require at least ten other valid focal openings per reference,
 reference medians >0.20 ms apart and both views within 0.10 ms of
 the presumed caller's reference. These annotations do not establish
 an independent source identity. No third-party data or code bundled.
+
+## S272S Duet transitions
+
+**Tyler Michael Schulz** (2007), [The Production and Exchange of Sperm
+Whale Coda Vocalizations](https://dalspace.library.dal.ca/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/download),
+PhD thesis, Dalhousie University. © Tyler Michael Schulz.
+Credit Schulz for the acoustic analysis, his field collaborators,
+Shane Gero for Group of Seven photo-identification, and Luke Rendell
+for the Unit T recordings. PDF SHA-256
+`9e52443864dee156527c97d5809a03172f48a2a585340fbf90f48d3acd40e031`.
+Following [S-LR](#s-lr-coverage-search), inspected Table 8.2
+and used Chapter 5 methods and Tables 5.4 and 5.6 (printed pages
+111 and 113). [Duet history](theories/failed/duet-history.md)
+derives binary agreement counts and bounds. No tables or original
+recordings included. Use the repository copy under the original terms.
+
+The dates in S01 DominicaCodas and S02 include the same regions
+and seasons. We checked dates for possible reuse only. Modern tests
+use S19A on seven development tags plus sw103a (including alternate
+views for attribution), all 27 S04 worksheets under the [input
+rules](experiments/README.md#other-recordings) and
+`sw140b_Coda_11.flac` and `sw140b_Coda_25.flac` from the
+[existing audio inventory](experiments/early-audio.sha256).
+See the [plan](experiments/duet-history-plan.md) for role, timing,
+pulse and waveform checks. No redistribution.
 
 ## Adding credit
 
