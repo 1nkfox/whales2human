@@ -75,31 +75,37 @@ def close(roles, bounds):
     return d
 
 
-def limits(gaps):
+def limits(gaps, margin=0):
     roles = sorted({role for g in gaps for role in (g.a, g.b)})
     d = {(a, b): D(0) if a == b else D("Infinity") for a, b in product(roles, repeat=2)}
     for g in gaps:
         d[g.a, g.b] = min(d[g.a, g.b], 10 - g.step)
-        d[g.b, g.a] = min(d[g.b, g.a], g.pause)
+        clearance = margin if g.a != g.b else 0
+        d[g.b, g.a] = min(d[g.b, g.a], g.pause - clearance)
     return roles, close(roles, d)
 
 
-def place(roles, d, switches, budget):
+def place(roles, d, switches, budget, margin):
     """Find a joint placement with at most 'budget' short switches."""
-    if budget < 0:
+    if budget < 0 or any(d[r, r] < 0 for r in roles):
         return None
     if not switches:
         # Distances from any one role satisfy all the difference bounds.
         return {r: d[roles[0], r] for r in roles}
     g, *rest = switches
-    if g.pause + d[g.a, g.b] >= CUT:
+    if g.pause + d[g.a, g.b] >= CUT + margin:
         # Make this gap long. Its new lower bound is an upper bound in reverse.
         key = g.b, g.a
-        tighter = {**d, key: min(d[key], g.pause - CUT)}
-        found = place(roles, close(roles, tighter), rest, budget)
+        tighter = {**d, key: min(d[key], g.pause - CUT - margin)}
+        found = place(roles, close(roles, tighter), rest, budget, margin)
         if found is not None:
             return found
-    return place(roles, d, rest, budget - 1)
+    # Spend one short switch. Only the clearance check needs a forbidden
+    # band between the two branches.
+    if margin:
+        key = g.a, g.b
+        d = close(roles, {**d, key: min(d[key], CUT - margin - g.pause)})
+    return place(roles, d, rest, budget - 1, margin)
 
 
 def proof(gaps):
@@ -136,22 +142,26 @@ def proof(gaps):
     return fixed, pairs
 
 
-def analyze(run, details=False):
+def analyze(run, details=False, margin=0):
     gaps = [Gap(y.line, x.role, y.role, y.start - x.start - x.duration, y.start - x.start)
             for x, y in pairwise(run)]
     roles, d = limits(gaps)
     changes = [g for g in gaps[2:] if g.a != g.b]
     fixed, pairs = proof(gaps)
     floor = len(fixed) + len(pairs)
-    shifts = place(roles, d, changes, floor)
+    bounds = limits(gaps, margin)[1] if margin else d
+    shifts = place(roles, bounds, changes, floor, margin)
     if shifts is None:
         raise ArithmeticError(f"unverified lower bound at line {run[0].line}")
     moved = {}
     for g in gaps:
         delta = shifts[g.b] - shifts[g.a]
         moved[g.line] = g.pause + delta
-        if moved[g.line] < 0 or g.step + delta > 10:
+        clearance = margin if g.a != g.b else 0
+        if moved[g.line] < clearance or g.step + delta > 10:
             raise ArithmeticError(f"invalid placement at line {g.line}")
+    if any(abs(moved[g.line] - CUT) < margin for g in changes):
+        raise ArithmeticError("placement too close to the cutoff")
     if sum(moved[g.line] < CUT for g in changes) != floor:
         raise ArithmeticError("placement and proof disagree")
     if details:
@@ -161,21 +171,23 @@ def analyze(run, details=False):
     for j, g in enumerate(gaps[2:], 3):
         a, b = g.a, g.b
         lo, hi = g.pause - d[b, a], g.pause + d[a, b]
-        four = g.pause + limits(gaps[j - 3:j])[1][a, b]
-        prefix = g.pause + limits(gaps[:j])[1][a, b]
+        _, window_bounds = limits(gaps[j - 3:j])
+        _, prefix_bounds = limits(gaps[:j])
+        four = g.pause + window_bounds[a, b]
+        prefix = g.pause + prefix_bounds[a, b]
         if (a != b and hi < CUT) != (g.line in fixed):
             raise ArithmeticError(f"single-gap proof mismatch at line {g.line}")
         yield g, lo, hi, four, prefix, moved[g.line]
 
 
-def score(groups, strict=False, details=False):
+def score(groups, strict=False, details=False, margin=0):
     by_tag = defaultdict(Counter)
     targets = {}
     for (date, tag, rec), marks in sorted(groups.items()):
         for run in runs(marks, strict):
             c = by_tag[date, tag]
             c["runs"] += 1
-            for g, lo, hi, four, prefix, moved in analyze(run, details):
+            for g, lo, hi, four, prefix, moved in analyze(run, details, margin):
                 change = g.a != g.b
                 targets[g.line] = (date, tag, rec, change, float(g.pause))
                 c["n"] += 1
@@ -200,7 +212,7 @@ def net(c):
 
 def report(by_tag):
     daily = defaultdict(list)
-    for (date, tag), c in by_tag.items():
+    for (date, _), c in by_tag.items():
         daily[date].append(c)
     totals = {day: sum(cs, Counter()) for day, cs in daily.items()}
     pooled = sum(totals.values(), Counter())
@@ -234,7 +246,9 @@ def check_parent(root, targets):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
-    p.add_argument("--details", action="store_true")
+    p.add_argument("--details", action="store_true", help="print placements, proof and targets")
+    p.add_argument("--interior", action="store_true",
+                   help="require a 1 ms margin at zero and the cutoff for shifted switches")
     args = p.parse_args()
     root = args.root.resolve()
     if root.is_relative_to(HERE.parent):
@@ -242,11 +256,14 @@ def main():
     groups = read_marks(root)
     if args.details:
         print("target date tag REC first_line line change gap min max four_max prefix_max joint_gap")
-    tags, targets = score(groups, details=args.details)
+    margin = D("0.001") if args.interior else 0
+    tags, targets = score(groups, details=args.details, margin=margin)
     check_parent(root, targets)
     print("scoring recordings", len({row[:3] for row in targets.values()}))
     report(tags)
-    strict, kept = score(groups, strict=True)
+    if args.interior:
+        print("1 ms clearance verified in every run")
+    strict, kept = score(groups, strict=True, margin=margin)
     if (tags, targets) == (strict, kept):
         print("breaking at omitted marks keeps every target and count")
     else:

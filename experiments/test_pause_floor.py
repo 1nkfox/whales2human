@@ -32,6 +32,13 @@ class TestPauseFloor(unittest.TestCase):
         self.assertEqual(four, prefix)
         self.assertGreaterEqual(prefix, CUT)
 
+    def test_exactly_five_seconds_leaves_no_room_for_a_margin(self):
+        run = marks("AAABA", [0, 2, 4, 6, 11])
+        with self.assertRaises(ArithmeticError):
+            list(analyze(run, margin=D("0.001")))
+        run = marks("AAABA", [0, 2, 4, 6, "11.002"])
+        self.assertEqual([r[-1] for r in analyze(run, margin=D("0.001"))], [D("2.501")] * 2)
+
     def test_four_roles_close_a_loop(self):
         rows = list(analyze(marks("ABCDA", [0, 2, 4, 6, 8])))
         self.assertEqual([r[2] for r in rows], [4, 4])
