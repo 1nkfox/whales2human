@@ -22,3 +22,15 @@ each date omitted. If the sign reverses, limit the recent-shape
 advantage to the original matching scheme. In either case the changed
 labels make this a separate sensitivity test. Do not substitute its
 scores for the six-date result.
+
+## Direct timing as a diagnostic
+
+After the reduced distance check, 90 medians and five events had
+changed. The advantage for the miss forecast remained positive.
+The [synthetic example](selection.py) shows that a difference can
+arise without predictive information about the future gap itself.
+As a final check on that interpretation, compare the two projected
+intervals directly against the observed gap on the same 108 rows.
+Use equal-day absolute error in milliseconds, no clipping, weight
+fitting or new exclusions. This diagnostic cannot qualify a warning
+for the Brier target or establish a response between animals.
