@@ -14311,3 +14311,38 @@ three of 37 outside 31 March. In the original anchored set,
 omitting 1 April gives seven, six and four correct out of eight
 for prior period, elapsed time and always late on each clock.
 
+## Middle order
+
+[T-607](../theories/failed/middle-order.md) · [Plan](middle-order-plan.md)
+· [Dominica signs](middle-order-training.md) · [Code](middle_order.py).
+Use the original files with their published line endings. All three
+checksums are verified. Standard library only, tested on Python 3.12.16.
+
+- [Sharma et al.](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv`
+- [Hersh et al.](../SOURCES.md#s02-pacific-codas) `$D/S02/pacific_coda_data.csv`
+- [Beguš](../SOURCES.md#s03-galapagos-codas) `$D/S03/codasp.galapagos.20260423.csv`
+
+```sh
+python3 -I experiments/middle_order.py "$D"
+python3 -I experiments/middle_order.py "$D" --rows
+```
+
+Expect training signs `(-1, 1)` for shape and trend. S02 seven-click
+interiors give 2,360 rows, 195 dates and scores of 0.517470 and
+0.765841. S03 gives 48 rows, 17 dates and 0.452941 and 0.862745.
+The second command lists each retained seven- and nine-click example
+with date, CSV line (header = 1) and both outcomes in that order.
+Each tie is half a point. No manual choices.
+
+The [review checks](middle-order-review.md) use the same three files
+and Python standard library. Tested on Python 3.14.6.
+
+```sh
+python3 -I experiments/middle_order.py "$D" --review
+```
+
+Expect 9,064 of 10,000 S01 date draws with positive trend, .234159
+on S02 dates after choosing the sign by S01 row, all 15 S02 types
+and six stability summaries. Shape scores .521081 and .509844 on
+votes stable to ±2 and ±5 ms respectively. No primary score changes.
+

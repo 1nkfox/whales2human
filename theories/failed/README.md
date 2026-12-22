@@ -257,5 +257,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-126 · Finer crop timing](fractional-crops.md) | No new clock in eleven names. The best weaker half reached 5/11 over all constant shifts. | Get the extraction indices before matching individual peaks. |
 | [T-599 Vertical speed matching](pace-adjustment.md) | Moving toward the other speed after fast openings gave .07277 m/s error vs .07269 after moving tempo labels. | Check both tempos within the same diving state on new pairs. |
 | [T-603 · Match four clicks on a second receiver](click-permutation.md) | A pattern of delays recovered 2/19 complete orders, relative level three. The two exact hits are compatible with random ordering. The count gates have low power. | Check paths and known callers across days before using a pulse as a voice marker. |
+| [T-607 · The middle step reveals time direction](middle-order.md) | After discarding both outer gaps, the shape rule scored 51.75% on 195 Pacific dates and failed. Net trend scored 76.58% or 23.42% depending on the training weights. | Test the trend on fixed windows with blind source assignments. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

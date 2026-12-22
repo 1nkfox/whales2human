@@ -725,3 +725,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#606](https://github.com/DenisSergeevitch/whales2human/pull/606). No discovery changed. [T-606](experiments/return-views.md) had no paired waits far enough apart for the planned contradiction. All 17 additional nonfocal links come from one date. Missing focal attribution remains possible.*
 
+*Reviewed 2026-12-21 in [#607](https://github.com/DenisSergeevitch/whales2human/pull/607). No discovery changed. [T-607](theories/failed/middle-order.md) scored 51.75% for middle-step shape vs 76.58% for net trend in Pacific seven-click interiors. After review the failed shape test leads. The rival has no pass rule and changes with training weights and type mix. Choosing between two orders of a completed row cannot validate a forecast or an independent boundary. No progress check changed.*
+
