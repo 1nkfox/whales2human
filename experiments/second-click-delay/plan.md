@@ -120,3 +120,24 @@ start, never silence. This test concerns annotated timing only.
 Run with Python 3.11+ and xlrd 2.0.2, D holding S19A and S04 as in the
 manifest. `python3 -IB experiments/second-click-delay/score.py "$D"`
 will report the flow and errors including line locators.
+
+## Implementation notes, 22 December 2026, still before scoring
+
+[T02 · #1703](https://github.com/DenisSergeevitch/whales2human/pull/1703).
+Use decimal seconds as read (shortest round-trip text for numeric
+worksheet cells). If a gap vector runs short, use the recovered prefix.
+Treat any nonincreasing worksheet times as an input error. A start by a
+second B row in [t,t+e] vetoes that opportunity. Absence of the first
+later A by 500 ms, including no later A at all, is one abstention
+category for real entries. It does not prevent use as a comparison.
+Do not drop an opening based on marks after its own decision when
+building a control pool. Verify the full choice by redoing each match
+from prefixes cut at the appropriate age for each potential B row.
+
+In the duplicate screen, compare reconstructed gap vectors, using
+inclusive limits throughout. Skip blank Focal values. Run the disjoint
+target check separately on complete pairs, declining a pair if either B
+row has already been used, regardless of side. Report precursor
+differences as the signed real minus control differences in m and both
+counts. "Positive in both challenges" refers to the on-time and
+mark-screened subsets separately. An empty subset cannot pass.
