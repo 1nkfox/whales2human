@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · @SeiOkami · [#1737](https://github.com/DenisSergeevitch/whales2human/pull/1737) · No discovery changed. The T-1213 [suffix-shape audit](experiments/suffix-scaling/README.md) yielded 2/13 vs 0/26 strict matches and 1/13 vs 5/26 magnitude matches. Two dates had both arms, below the frozen support floor.
