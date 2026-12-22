@@ -831,3 +831,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#680](https://github.com/DenisSergeevitch/whales2human/pull/680). No discovery changed. The [opening shapes across areas](theories/current/crossclan.md) test compares archival labels that can encode repertoire. Independent clan assignment is missing. Neither an online forecast nor a listener response is established.*
 
+*Reviewed 2026-12-21 in [#681](https://github.com/DenisSergeevitch/whales2human/pull/681). No discovery changed. [Intervening starts and spectral drift](theories/failed/shape-return.md) failed the stated direction and accuracy tests on reused days.*
+

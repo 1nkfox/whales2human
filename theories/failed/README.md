@@ -295,5 +295,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-674 · Coda label disagreement](label-dispute.md) | Brier loss fell from 0.051669 to 0.051127 on 723 codas but the coefficient was negative in every fold. | Ask blind raters to classify the same localized recordings including uncertain and mixed cases on new dates. |
 | [T-675 · Steadier movement above two marked tracks](upper-smooth.md) | Reducing every forecast beat waiting for both marks, 33.83 vs 36.41 m error. | Compare equal-length windows on independent trios. |
 | [T-676 · Unfamiliar openings](unseen.md) | Adding entropy reduced absolute error from .102057 to .100020 on 43 later dates. Excluding GAL it rose from .096365 to .098735. | Collect balanced, independently dated inventories across sites. |
+| [T-681 · Intervening starts and spectral drift](shape-return.md) | Mean absolute error was 0.0282608 from history and 0.0282622 with the cue. All 11 fitted coefficients were negative. | Use new localized encounters with source angle measured independently and match prior spectral movement before forecasting. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

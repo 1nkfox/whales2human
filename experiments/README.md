@@ -15863,3 +15863,26 @@ verifies every row, averages analytically over donor subsets and
 enumerates all 3,456 target-label permutations. The integrated gain
 over place is 1.075650 bits and the integrated tail is 64/3,456.
 
+## Intervening starts and spectral drift
+
+[T-681 report](../theories/failed/shape-return.md) · [Original plan](shape-return-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+- [Beguš and Sprouse S182C](../SOURCES.md#s182c-click-spectra) for per-click spectral shapes for clicks 1 to 3. Place clickspec.csv in `$D/S182C/`.
+- [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture) for sensor history before onset. Place swYY_TAGprh10.mat in `$D/S06/`.
+
+Use the twelve S06 v2 files in [the pinned manifest](translator/sensors.sha256) matching the [plan](shape-return-plan.md), with their original filenames. Rename the S19A table to `retag.csv`. The log contains both row locators, cue, outcome, predictions and history per pair. The checker recomputes distances and solves the regressions independently.
+
+```sh
+python3 -IB experiments/shape-return.py "$D" > "$D/shape-return.txt"
+python3 -IB experiments/shape-return_check.py "$D" "$D/shape-return.txt"
+```
+
+Mean absolute error was 0.0282608 from history and 0.0282622 with the cue. All 11 fitted coefficients were negative.
+
