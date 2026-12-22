@@ -17098,3 +17098,15 @@ Errors use milliseconds. Each bin line starts at 8 ms in 1 ms steps with 24
 ms included at the right endpoint. The final number is the fraction in the
 two edge bins.
 
+## Triplet
+
+[T-754 · Triplets at both ends](../theories/failed/triplet.md) · [plan](triplet-plan.md) · [script](triplet.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/triplet.py "$D" --rows
+```
+
+Expect 3,395 Pacific rows with primary H1–H3 scores .17597980, .29962130 and .34969034. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+

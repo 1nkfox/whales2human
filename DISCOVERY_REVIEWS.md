@@ -934,3 +934,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#753](https://github.com/DenisSergeevitch/whales2human/pull/753). No discovery changed. [T-753](theories/failed/late-replica.md) concerns ambiguous secondary matches in two windows on a single date. No progress change.*
 
+*Reviewed 2026-12-21 in [#754](https://github.com/DenisSergeevitch/whales2human/pull/754). No discovery changed. [Triplets at both ends](theories/failed/triplet.md) failed its own T03 test. These tests cannot identify perceived groups or settle the W01 ending question.*
+
