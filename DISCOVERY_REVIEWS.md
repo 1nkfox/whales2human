@@ -1927,3 +1927,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *2026-12-22 · Local T02, owner and PR unassigned. No discovery changed. [Gap magnitude](theories/failed/gap-size.md) missed the forecast margin on reused dates.*
+
+*2026-12-22 · Local T02 follow-ups, owner and PR unassigned. No discovery changed. [Boundary and encounter checks](theories/failed/gap-size-checks.md) also missed the margin.*
