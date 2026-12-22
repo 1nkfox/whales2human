@@ -50,3 +50,9 @@ Separately I compare all 224 identifiers with their registry records: does the i
 I correct every confirmed error on its page in this PR, with a note in the report. Results, thresholds and verdicts of other contributors stay as they are. If an error touches the reason for a verdict, I say so and tell the owner in the PR.
 
 Limits known now: two readers of one model family can share a blind spot, which only the control measures. Closed papers drop out and may be the ones read least carefully. The writer of this plan also decides the disagreements.
+
+## Amendment before any reader started, 22 December 2026
+
+- **Texts.** 41 of the 56 papers were available in full and 14 as an abstract. One (Schulz et al. 2008, rank 33) had no text I could get, so that statement is not checked. I did not work around sites that refuse automated downloads, which leaves some open papers as abstracts only.
+- **Which altered statements count.** "Readable" was vague. All 16 go to the readers. The control uses the first 12, in the order of [plants.csv](plants.csv), whose true version the readers could check. An altered statement that comes back as *not checked* counts as missed.
+- **What readers see.** An altered statement replaces the true one inside its block, so the block does not give it away. Links are removed. Eight readers work in four pairs on 16 to 21 statements each.
