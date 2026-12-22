@@ -1264,3 +1264,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#299](https://github.com/DenisSergeevitch/whales2human/pull/299). No discovery changed. The [first search interval update](theories/failed/first-gap.md) lost on both dates. The timing contradiction affects unfiltered single-detection rows outside the source paper's analysis.*
 
+*Reviewed 2026-12-20 in [PR #316](https://github.com/DenisSergeevitch/whales2human/pull/316). No discovery changed. The [opening level update](theories/failed/search-level.md) lost on both pairs after the target quality check. The recurring association concerns detection quality.*
+

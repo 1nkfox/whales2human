@@ -177,6 +177,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #313](https://github.com/DenisSergeevitch/whales2human/pull/313) | [T02](theories/failed/hawaii-witness.md) | [S08](#s08-hawaiian-array) · Test overlap and forecast front delays from rear marks in detection 60. |
 | 2026-12-20 | @9yocat-rgb · [#331](https://github.com/DenisSergeevitch/whales2human/pull/331) | [T-331](theories/failed/dive-layer.md) | Reuse Isojunno and 3S [S148M](#s148m-norwegian-minute-records) from [#216](https://github.com/DenisSergeevitch/whales2human/pull/216) on 199a/b, 182a/b and 186a/b with field context from [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times). Reuse Wensveen et al. [S160W](#s160w-norway-2019-paired-tags) from [#164](https://github.com/DenisSergeevitch/whales2human/pull/164), experiments 1, 3, 8 (b/c) and 9, following [S164F](#s164f-double-deployments) exclusions. Read UTC, wearer, baseline mask, first depth, strokes and buzz starts to forecast excursion depth and rotate marks within movement classes. No source rows redistributed. |
 | 2026-12-20 | @vezmenov · [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344) | [T01](theories/failed/measured-companion.md) | [S174G](#s174g-gulf-trio), [S344L](#s344l-three-tag-distances), [S23](#s23-norway-sonar-states). Use S23 maxima to check another possible trio, then align S344L with S174G Fig. 5.7.6. Check deployment and ranging against [S344J](#s344j-simultaneous-tags) and test estimated pair ranges in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). |
+| 2026-12-20 | @vezmenov · [PR #316](https://github.com/DenisSergeevitch/whales2human/pull/316) | [T-316](theories/failed/search-level.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison) · Align regular trains, cap opening levels and check the count/rate contrast on 11 other tags. |
 | 2026-12-20 | @vezmenov · [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) | [T02](theories/current/return-clock.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) launch sheets from W03. Add [S19A](#s19a-retagged-deployment) sw103a. Convert marked clicks and role labels to conditional next-start forecasts. [Correction](theories/current/return-clock.md#two-tag-correction) matches focal S01 gap vectors before selecting a view and refits with disputed histories withheld. |
 | 2026-12-20 | @khakhulin · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) | [T02 · Delayed starts](theories/failed/recipient-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues on 106a, 114b, 119a, 061b, 078a, 085a and 090a for grouped training. Reuse [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch sheets as in [T-213](theories/failed/next-turn.md). Reconstruct local starts and ends, match elapsed time, rotate streams and score quarter-second forecasts. No raw data added. |
 | 2026-12-20 | @vezmenov · [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361) | [W03](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) | Recheck Jacobs et al. [S06](#s06-depth-and-posture) methods and 30 deployment 1 WAVs. Correct the #43 sediment attribution and compare speed assumptions for the same matches. |
@@ -2766,6 +2767,38 @@ review and movement processing.
   sw17_186a/b. Check boundaries against adjacent marks on all 15
   tags. No separate data license identified. No table, locations,
   upstream code or PDF redistributed.
+
+Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller (online 2021).
+[Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+Marine Mammal Science. Credit the 3S fieldwork teams, auditors
+and researchers for click detection, review and tag processing.
+[Methods §§2.2–2.3 and results §3.3](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1)
+provide the first-click measurement and censoring rationale.
+Article copyright under publisher terms.
+
+- [MaskingIndicators e454459](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+  Supplement_data.csv SHA-256
+  `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+  [T-316](theories/failed/search-level.md) compares first-click
+  levels from the four paired 2017 tags and checks detection counts
+  and rates on all 11 other tags. Use RC timestamps, durations,
+  zpeak0, ClickN, depth_first, pitch_first, rms1_25 and ExposureType.
+- [Authors' analysis, lines 105–135](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/3_Lombard_nimble_fit.R#L105-L135),
+  SHA-256 `24cee2b1fac61c9839b211ef9400d44c0770e3c3ac858fc3a7c40573a0f2332c`.
+  Read only for the count, rate and clipping limits. No external
+  code run, no inferred-state filter. No separate repository or
+  dataset license identified. No source material redistributed.
+
+Thanks to @Waland2 [#292](https://github.com/DenisSergeevitch/whales2human/pull/292)
+for the regular train lead and @TeaOwl
+[#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+for the source ID and warning about duplicates and sparse detections.
+The [recording clock audit](experiments/pursuit_origins.py) in #101
+supplies origins. Verify them against GMTtime in this release.
 
 ## S441A ADRIFT encounters
 
