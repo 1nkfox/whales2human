@@ -37686,3 +37686,18 @@ P="$D/env/bin/python"; E=experiments/leaving-or-hearing
 
 Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` and `deaf.py` were written after the score.
 
+## Who waits
+
+[Result](../theories/failed/who-waits.md) · [Plan](who-waits/plan.md) · [Expected output](who-waits/output.txt).
+Needs the 13 files named in [inputs.sha256](who-waits/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/who-waits
+"$P" -I $E/who_waits.py "$D/S06" --plan
+"$P" -I $E/who_waits.py "$D/S06"
+"$P" -I $E/checks.py "$D/S06"
+"$P" -I $E/recount.py "$D/S06"
+"$P" -I $E/after.py "$D/S06"
+```
+
+Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
