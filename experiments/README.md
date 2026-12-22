@@ -10734,3 +10734,48 @@ pairs and an equally sized vertex cover by excerpt and N row.
 `separated` shows both intervening row lists. The May exclusion
 reuses the original cross-tag screen. No manual row decisions.
 
+## Variety in four calls
+
+[T-546](../theories/current/variety-next.md) · [Plan](variety-next-plan.md) ·
+[Scorer](variety_next.py). Use Python 3.12 (tested on 3.12.16). Set
+`D` to an external folder. Get [Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues)
+and [Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment) at the
+pinned revisions. Download the 15 processed tag files listed below
+from [Jacobs et al., S06 version 2](https://doi.org/10.17632/msvscjgtfp.2)
+into `$D/S06`, preserving the filenames. The script checks every SHA-256
+using [inputs.sha256](inputs.sha256) (S19A entry `retag.csv`) and
+[recipient-pace.sha256](recipient-pace.sha256). No manual alignments.
+
+```sh
+mkdir -p "$D/S01" "$D/S06"
+s01=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
+for f in DominicaCodas.csv sperm-whale-dialogues.csv; do
+  curl -fLsS "$s01/$f" -o "$D/S01/$f"
+done
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+```
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119bprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_078cprh10.mat
+sw15_085aprh10.mat  sw15_090aprh10.mat  sw15_091bprh10.mat
+sw15_097aprh10.mat  sw15_100bprh10.mat  sw16_103aprh10.mat
+sw16_115bprh10.mat  sw16_133aprh10.mat  sw16_134aprh13.mat
+```
+
+```sh
+python3 -m venv "$D/variety-env"
+"$D/variety-env/bin/python" -m pip install numpy==2.4.6 scipy==1.17.1
+"$D/variety-env/bin/python" -I experiments/variety_next.py "$D" --details
+```
+
+Expect 51 development turns on six dates with four switches, Brier
+.02012383 → .01826741. All 14 later calls repeated. The first detail
+table uses S01 types, the second click counts. Line numbers refer to
+S19A with header 1. Omit `--details` for summaries. Diagnostics at the
+end were added after scoring. A separate implementation using decimal
+time parsing and a trust-region fit reproduced all 65 cue/target pairs
+and both sets of switch outcomes. Printed probabilities agreed within
+2 × 10⁻⁹. This checks computation on the same recordings.
+

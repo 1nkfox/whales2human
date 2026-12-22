@@ -574,3 +574,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#545](https://github.com/DenisSergeevitch/whales2human/pull/545). No discovery changed. [T-545](theories/failed/pause-direction.md) found no gain from revealing gap order. The only separated direct May comparison has uncertain sources, and the pressure check does not reassign W03.*
 
+*Reviewed 2026-12-21 in [#546](https://github.com/DenisSergeevitch/whales2human/pull/546). No discovery changed. The [four-call variety forecast](theories/current/variety-next.md) improved on one of four changes and lost its average advantage without that turn.*
+
