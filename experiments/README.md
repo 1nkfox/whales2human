@@ -10172,6 +10172,106 @@ Expected output:
 
 Earlier version (post hoc correction after review): add `--full-row-eligibility` to either script to check gaps and conflicting clicks on every click of a row, as first published. It gives 150 shallow and 73 conflicting-click exclusions. Every other number is unchanged. Add `--cue-window-only` to reproduce the first duplicate block, which missed a flagged cue row starting before its excursion start. It changes nothing on these data. With both flags, the output matches the first published run.
 
+## Wearer joining beyond its own cycle
+
+[T-737](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).
+
+```sh
+python3 -I experiments/wearer_join.py --test                       # synthetic self-tests, about 2 min
+python3 -I experiments/wearer_join.py "$D" --procs 2 --cases scorer.tsv   # primary, 499 rotations
+python3 -I experiments/wearer_join.py "$D" --posthoc               # post hoc onset-age table
+python3 -I experiments/wearer_join_check.py "$D" --procs 3 --cases check.tsv  # independent check
+```
+
+The primary run takes about 1,000 CPU seconds for the rotations. Expected output, primary:
+
+- Tag dates come from S01. sw115b is 2016-04-24, sw133b is 2016-05-12 and sw134a is 2016-05-13.
+- `duplicate-flagged rows: 457 (wearer 281)`.
+- Candidate wearer rows 1,580 = focal unknown 157 + unknown end 2 + duplicate flag 363 + own overlap 0 + origin blocked 6 + no follow-up 50 + retained 1,002.
+- The duplicate rule excludes 363 intervals and censors 5 retained ones. Without it, 1,342 would be retained.
+- 959 events, 43 censored.
+- Dominant tag sw061b: 378 of 959 events, 135 of 262 cue events.
+- Full β (z_on, z_end, a, b, w) = 0.931412, −0.264517, −0.215795, 0.322005, −0.236867. HR cue 2.5381.
+- Base β = −0.270359, 0.055060, 0.128621, −0.213043.
+- Held-out gain 0.06543156 nats per event. The only negative scored date is 2014-04-24 (−0.07152424).
+- Jackknife SE 0.062694, HR 95% CI 2.2446 to 2.8699. Power at HR 2.0: 1.000.
+- Without 2015-03-02: β 0.926212 (HR 2.5249).
+- Rotations 499: E_rot 153.1002, rotated β median 0.075940, mean 0.071621. p_upper 0.0020, p_lower 1.0000.
+- O 262, E_own 135.9031 (1.9278), O/E_rot 1.7113. `VERDICT: supported`.
+- Sensitivity:
+  - Cue first click 0.2–1 s old: HR 2.2144 (O 183, E_own 99.2112).
+  - Without sw061b: HR 2.5249 (O 127, E_own 67.3105).
+  - Shared-click screen, 154 rows dropped: HR 1.9879 (O 211, E_own 126.2348).
+  - Pulse-interval split, other rows like 862, unlike 1,487, unknown 4: HR like 2.7410 (O 108, E_own 48.2504), HR unlike/unknown 2.1350 (O 160, E_own 90.5714).
+
+Per tag (intervals, events, O, E_own):
+
+| Tag | Values |
+| --- | --- |
+| sw061b | 393, 378, 135, 68.5926 |
+| sw078a | 42, 41, 9, 7.3188 |
+| sw078b | 7, 7, 0, 0 |
+| sw078c | 12, 12, 2, 0.4687 |
+| sw085a | 189, 184, 36, 19.4303 |
+| sw090a | 47, 47, 7, 4.7486 |
+| sw090b | 13, 12, 2, 2.0899 |
+| sw091a | 18, 17, 10, 3.9161 |
+| sw091b | 5, 4, 1, 1.3667 |
+| sw097a | 15, 13, 7, 3.3753 |
+| sw100a | 22, 20, 2, 0.7505 |
+| sw100b | 49, 47, 14, 5.8197 |
+| sw103a | 42, 40, 10, 4.1824 |
+| sw106a | 46, 44, 6, 3.1769 |
+| sw106b | 31, 29, 8, 2.6890 |
+| sw114b | 24, 23, 0, 1.2365 |
+| sw115b | 7, 6, 1, 0.6429 |
+| sw119a | 4, 2, 0, 0 |
+| sw133a | 19, 18, 5, 2.4981 |
+| sw134a | 17, 15, 7, 3.6003 |
+
+Per-date values are on the [result page](../theories/current/wearer-join.md#by-date-intervals-events-o-e_own).
+
+`--posthoc` (added after scoring) gives O / E_own by the age of the other coda's first click:
+
+| Age | O | E_own |
+| --- | ---: | ---: |
+| [0, 0.2) s | 82 | 38.4666 |
+| [0.2, 0.5) s | 81 | 44.6615 |
+| [0.5, 1) s | 106 | 56.3622 |
+| [1, 2) s | 69 | 80.6356 |
+| [2, 3) s | 61 | 89.4743 |
+
+The checker prints the same numbers (coefficients to 10 decimals). It counts 455 flagged rows (wearer 280) instead of 457, because it also compares the padding columns beyond a coda's own gaps (sw119b line 3608 has a stray `ICI40`). Every case and score is unchanged. Its `--rotations 0` run prints `p unknown` and `VERDICT: inconclusive`. No manual steps.
+
+## May wearer joining
+
+[T-737](../theories/current/may-wearer-join.md) · [plan](may-wearer-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not used). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both are hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
+
+```sh
+"$D/s04-env/bin/python" -I experiments/may_wearer_join.py --test                 # synthetic self-tests, about 1 min
+"$D/s04-env/bin/python" -I experiments/may_wearer_join.py "$D" --rotations 0     # everything except the rotation null, about 1 min
+"$D/s04-env/bin/python" -I experiments/may_wearer_join.py "$D" --procs 2         # frozen score with 499 rotations, about 8 min
+"$D/s04-env/bin/python" -I experiments/may_wearer_join.py "$D" --posthoc         # post hoc lag table and closest-click diagnostic
+"$D/s04-env/bin/python" -I experiments/may_wearer_join_check.py "$D"             # independent check
+```
+
+Expected output:
+
+- **Input and rows.** 27 sheets, 8 without roles (243 rows). 758 rows, 0 unknown-end rows. 2 flagged rows (sw140a_Coda_16:21, sw140b_Coda_27:58). All 241 non-wearer rows are unscreened (0 shared, 0 echo).
+- **Candidates.** Focal unknown 243, unknown end 0, duplicate flag 1, own overlap 1, origin blocked 0, no follow-up 14, retained 258. Total 517 = 274 + 243. The duplicate rule excluded 1 case and censored 1.
+- **Counts.** Intervals 258, events 248, O 53, E_own 28.14111010.
+  - By date: 20 May 152, 143, 37, 18.50343517; 23 May 106, 105, 16, 9.63767493.
+  - By tag: sw140a 36, 33, 8, 3.96851484; sw140b 116, 110, 29, 14.53492032.
+  - Lag bins: 7 / 6.88416764, 19 / 8.79570941, 27 / 12.46123305.
+- **Fit.** Full β (z_on, z_end, a, b, w) = 0.74290652, −0.54838536, −0.20892992, 0.48709659, −0.41863451 (HR 2.10203625).
+  - Held-out gain 0.02745914 (20 May 0.04455627, 23 May 0.00417448).
+  - β_on on 20 May alone 0.87107280, on 23 May alone 0.48343807. Without sw140b 0.59209483, with gain 0.00652730.
+  - Profile HR 1.50828610–2.88805578. Approximate power 0.99453911.
+- **Rotations.** E_rot 32.05811623, O/E_rot 1.65324748, p_upper 0.002, p_lower 1.000.
+- **Verdict.** Supported (transferred, exploratory).
+
+The checker prints the same values. No manual steps.
+
 ## Sudden movement after a coda
 
 [T-286](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
