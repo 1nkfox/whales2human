@@ -1826,6 +1826,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1122](https://github.com/DenisSergeevitch/whales2human/pull/1122). No discovery changed. [T-1122](theories/failed/coda-1122.md) Transfer lost to the other-type majority and the advantage over chance reversed under unit omissions.
 
+2026-12-22 · @weals-theater · [#1490](https://github.com/DenisSergeevitch/whales2human/pull/1490). No discovery changed. [T-1490](theories/failed/coda-1490.md) The leading rule lost on 12 dates. A high replacement outscored an actual following gap. The median's provenance is unresolved.
+
 *Reviewed 2026-12-21 in [#651](https://github.com/DenisSergeevitch/whales2human/pull/651). No discovery changed. [T-651](theories/failed/finish-order.md) concerns the order of two annotated endings. Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. The annotations do not identify a listener.*
 
 2026-12-22 · @weals-theater · [#1121](https://github.com/DenisSergeevitch/whales2human/pull/1121). No discovery changed. [T-1121](theories/current/coda-1121.md) Only one area qualified for a three-area test. The local slope was positive.
