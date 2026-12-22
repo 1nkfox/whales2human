@@ -14332,7 +14332,6 @@ the 16 s lookback through the decision. The 8 s activity count
 excludes B. Exact half probabilities count as positive.
 
 ## Return deadlines on two tags
-## Has the other coda ended
 
 [T-606](return-views.md) compares independently
 selected targets after one linked cue.
@@ -17054,6 +17053,7 @@ The independent script reads integer waveforms at the fixed linked
 rows. The follow-up prints a/b rows, target contrast to reference,
 two hits and full-link membership. Expect loudness 8/10 and 12/12.
 
+## Has the other coda ended
 
 [Plan](coda-end-plan.md) · [scorer](coda_end.py) · [independent recount](coda_end_check.py) · [post hoc simulations](coda_end_posthoc.py) · [recorded outputs](coda-end-checks.md) · [result](../theories/failed/coda-end.md).
 
