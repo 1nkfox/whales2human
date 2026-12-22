@@ -35983,6 +35983,7 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 ```
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
+
 ## Pacific form tempo across clans
 
 [T-1298 follow-up](../theories/current/pacific-form-tempo.md) · [Frozen plan](pacific-form-tempo-plan.md) · [#1460](https://github.com/DenisSergeevitch/whales2human/pull/1460).
