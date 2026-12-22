@@ -19764,3 +19764,30 @@ P=.venv/bin/python
   - post hoc `--estimators`: `d197edc5e71608d8`
 - No manual steps.
 
+## First gaps and acceleration
+
+[T-916 plan](step-radius-plan.md) · [Report](../theories/current/step-radius.md)
+
+Under an external folder D put the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
+at `S19A/retag.csv` and the twelve [S06 v2](../SOURCES.md#s06-depth-and-posture)
+MAT files in `S06/`. Use the filenames in [the sensor list](translator/sensors.sha256)
+for 106a, 114a, 119a, 061b, 078a, 085a, 090a, 091a, 097a,
+100a, 103a and 115b. Both scripts check the file hashes through
+[the shared reader](step_windows.py). Tested with Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/step_radius.py "$D"
+python3 -IB experiments/step_radius_check.py "$D"
+```
+
+Expect 137 windows on nine dates. The five errors per date are
+the original base and ratio, stronger base and ratio, then the
+stronger base with the other role's first log gap in place of
+the ratio. Compare all 90 date losses. The forward summaries
+should give .135206 and .133516 for the stronger comparison.
+Gain lines show mean, central 95% limits, omission extrema
+and number of dates with positive gain. The first script also
+prints the standardized slope, the largest miss and the maximum
+difference between the two unpenalized forecasts.
+

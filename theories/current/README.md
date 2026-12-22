@@ -168,5 +168,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-894 · The longest third interval](return-bounds.md) | Three of 72 returns and none of 33 in May had a strictly longest third gap. Seek new independently assigned data. The alternate range forecast failed on May 23. |
 | [T-904 · DTAG frame QC](frame-qc.md) | Independent mount and motion labels for gradual changes and concurrent turns. |
 | [T-910 · Wearer codes](other-role.md) | Timed five-click labels and identified partners on independent dates. Three forecasts lost to a training median in 32 examples. Four still lack coverage. |
+| [T-916 · First gaps and acceleration](step-radius.md) | The 1.25% timing gain remains uncertain. Test new dates with assigned sources and synchronized tags. The ratio alone has no unique interpretation. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
