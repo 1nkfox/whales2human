@@ -32852,6 +32852,30 @@ decisions with a mark, and 86 eligible decisions. The latter alignment
 gives 26.060 → 24.384 m on marked cases vs 18.035 → 19.166 m with the
 full-speed check on the whole grid.
 
+## Late click load
+
+[T02 result](../theories/failed/late-click-load.md) · [Frozen plan and input](late-click-load-plan.md).
+Save the linked [S19A](../SOURCES.md#s19a-retagged-deployment) CSV outside
+the checkout as `$D/r.csv`. The program verifies its checksum.
+
+```sh
+python3 -I experiments/late_click_load.py "$D/r.csv" > "$D/out.json"
+```
+
+Expect 523 trials. JSON `means` gives equal-date Brier losses for own
+history, context, timing and augmented models, then timing minus augmented
+(−0.000605204). `days` prepends scored, focal, dense and training slope.
+`guard` repeats that layout. `drop` gives refitted means by omitted date.
+`limits` gives date SD and one-sided limits. `null` lists 199 gains.
+`audit` partitions unscored CSV lines (header 1, suffix 1 means dense).
+`trials` maps cue line to target line, focal outcome, density flag,
+guard inclusion and four probabilities in model order.
+
+For the descriptive support check, group the scored rows returned by
+`opportunities` by `keys` and separately by (tag, rec). Count groups
+containing both dense values. An unseen cell has no equal keys on any
+other tag. No outside data or fitted quantities enter this check.
+
 ## MBARC_FLIP 4-HARP archive feasibility audit (SMBARC)
 
 [#1207](https://github.com/DenisSergeevitch/whales2human/pull/1207) · [exploratory plan](mbarc-flip-audit-plan.md) · [report](../theories/failed/mbarc-flip-array.md) · [core checksums](mbarc-flip-audit.sha256) (53 unmodified GCS files/slices, 165.53 MB) · [optional FLIP07-1N LTSA checksums](mbarc-flip-ltsa.sha256) (7 unmodified files, 401.40 MB). Requires Python 3.11+ with `numpy` and `scipy`, plus `flac` (or `ffmpeg`) on `PATH` to decode mid-file FLAC byte-range slices bit-for-bit without modifying files on disk.
