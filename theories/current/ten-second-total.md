@@ -9,7 +9,9 @@
 the tag wearer often started one in the first second. Did that leave
 more starts in total ten seconds later? The estimate changed sharply
 with the weight given to four dates with just six comparisons. The
-two May checks went in opposite directions.
+two original May checks went in opposite directions. The [final check
+with earlier controls](#final-check-with-earlier-controls) found fewer
+starts after the cue in both panels.
 
 ## An early start can replace a later one
 
@@ -120,6 +122,53 @@ gave −0.278 (225 on seven dates) and +0.075 (41 on both May dates).
 Date composition changes too. The seven retained dates already gave
 −0.109 before the separation filter. We cannot attribute the change
 to overlap alone.
+
+## Final check with earlier controls
+
+**The proposed increase did not survive.** The [last rule](https://github.com/storozhukkk/whales2human/blob/1a3586f2c4019a38d99b9aa9c1452d4fff25019c/experiments/ten-second-total/decisions.md#final-past-control-check--22-december-2026)
+was committed after seeing the original results and before this
+recount. We returned to the same [S19A](../../SOURCES.md#s19a-retagged-deployment)
+and [S04](../../SOURCES.md#s04-may-recordings) records. We matched
+each cue anew, using only earlier controls whose full observation
+ended before the cue history began. No two retained windows in a
+recording could share even an endpoint. The [replay](../../experiments/README.md#t-1239-ten-second-totals)
+checks all 112 spans.
+
+| Date | Pairs | Starts after cue | Starts at control |
+| --- | ---: | ---: | ---: |
+| 2014-04-16 | 2 | 4 | 4 |
+| 2015-03-02 | 28 | 46 | 47 |
+| 2015-03-19 | 4 | 6 | 9 |
+| 2015-03-26 | 6 | 12 | 11 |
+| 2015-03-31 | 4 | 6 | 5 |
+| 2015-04-10 | 2 | 5 | 6 |
+| 2016-04-12 | 1 | 0 | 2 |
+| **2014–16** | **47** | **79** | **84** |
+| 2018-05-20 | 6 | 12 | 14 |
+| 2018-05-23 | 3 | 4 | 5 |
+| **May 2018** | **9** | **16** | **19** |
+
+On the seven main dates, the pooled first second favoured cues
+17 to 15 and the next nine seconds favoured controls 69 to 62.
+There were 17 increases, 10 ties and 20 decreases. At S19A line
+1783 both windows had one prior wearer start and two prior
+other-voice starts. The cue was followed by zero wearer starts
+versus three in the earlier control.
+
+Giving each date equal weight yielded 1.592 vs 2.002 starts,
+**−0.410** against the proposed **+0.20**. The central 95% of
+whole-date resamples ran from −1.012 to +0.048. Every single-date
+omission stayed negative (−0.520 to −0.145), including −0.472 without
+2 March. The two timing controls gave −0.410 and −0.685. In May
+both dates gave −0.333, but 23 May fell short of five matches.
+
+The original +0.480 covered 13 dates. Keeping just the seven dates
+represented here, the original matches already gave **−0.109**
+(287 pairs). The last check also changes control direction and
+prevents reuse, so the reversal cannot be attributed to overlap
+alone. This post hoc result weakens the extra-start prediction.
+It does not establish suppression. The original verdict remains
+inconclusive.
 
 ## Which comparison is possible?
 

@@ -62,11 +62,19 @@ def duration(h):
     return h.last.end - h.last.t
 
 
-def match(h, endings):
+def clear_window(anchor, used):
+    """Closed spans [anchor-10s, anchor+11s] must not even touch."""
+    return all(abs(anchor-other) > 21*S for other in used)
+
+
+def match(h, endings, *, past_used=None):
     candidates = []
     for p, b in endings:
         u = b.end + (h.anchor-h.last.end)
-        if abs(u-h.anchor) < 11*S:
+        if past_used is not None:
+            if u+11*S >= h.anchor-10*S or not clear_window(u, past_used):
+                continue
+        elif abs(u-h.anchor) < 11*S:
             continue
         k = p.history(u, False)
         if isinstance(k, str) or k.last is not b:
@@ -98,7 +106,7 @@ def compare(x, y):
                 trim=trim-kept, move=move)
 
 
-def collect(pieces, audit, details):
+def collect(pieces, audit, details, *, past_only=False):
     endings = [(p, b) for p in pieces for b in p.marks if b.role == 1 and not b.bad]
     used = []
     for p in pieces:
@@ -110,7 +118,10 @@ def collect(pieces, audit, details):
             if isinstance(h, str):
                 audit[h] += 1
                 continue
-            choice = match(h, endings)
+            if past_only and not clear_window(t, used):
+                audit['cue window used'] += 1
+                continue
+            choice = match(h, endings, past_used=used if past_only else None)
             if not choice:
                 audit['no match'] += 1
                 continue
@@ -131,7 +142,7 @@ def collect(pieces, audit, details):
             scores['separate'] = abs(t-u) > 21*S
             scores['overlap'] = abs(t-u) < 20*S  # positive duration, ignoring endpoint contact
             scores['disjoint'] = all(abs(a-b) >= 10*S for a in (t, u) for b in used)
-            if scores['disjoint']:
+            if past_only or scores['disjoint']:
                 used.extend([t, u])
             if details:
                 print('PAIR', m.day, m.tag, m.rec, m.line, t, u, h.last.line, k.last.line,
@@ -140,7 +151,7 @@ def collect(pieces, audit, details):
             yield scores
 
 
-def report(panel, rows, audit):
+def report(panel, rows, audit, *, past_only=False):
     print(panel, 'A starts', sum(audit.values()), dict(audit))
     by_day = {d: samples for d, samples in sorted(rows.items()) if samples}
     all_rows = [x for group in by_day.values() for x in group]
@@ -159,22 +170,25 @@ def report(panel, rows, audit):
         print(key, 'equal-date', round(estimate, 6), 'sum', sum(x[key] for x in all_rows))
     print('First-second totals', sum(x['cue_first'] for x in all_rows),
           sum(x['control_first'] for x in all_rows), 'timing moves', sum(x['move'] for x in all_rows))
-    print('Post hoc history overlap <20 s', sum(x['overlap'] for x in all_rows))
-    for check in ['backed', 'disjoint', 'same_piece', 'exact', 'separate']:
+    if not past_only:
+        print('Post hoc history overlap <20 s', sum(x['overlap'] for x in all_rows))
+    checks = ['backed'] if past_only else ['backed', 'disjoint', 'same_piece', 'exact', 'separate']
+    for check in checks:
         kept = [[x['net'] for x in g if x[check]] for g in by_day.values()]
         values = [mean(g) for g in kept if g]
         print(check, sum(map(len, kept)), len(values), round(mean(values), 6) if values else None)
     means = {d: mean(x['net'] for x in g) for d, g in by_day.items()}
     retained = [d for d, g in by_day.items() if any(x['separate'] for x in g)]
-    if retained:
+    if retained and not past_only:
         print('Before separation on retained dates', sum(len(by_day[d]) for d in retained),
               round(mean(means[d] for d in retained), 6))
     print('Post hoc pooled per pair', round(mean(x['net'] for x in all_rows), 6))
-    for minimum in (2, 3):
-        days = [d for d in means if len(by_day[d]) >= minimum]
-        print('Post hoc dates with at least', minimum, 'pairs:', len(days), 'dates,',
-              sum(len(by_day[d]) for d in days), 'pairs,',
-              round(mean(means[d] for d in days), 6) if days else None)
+    if not past_only:
+        for minimum in (2, 3):
+            days = [d for d in means if len(by_day[d]) >= minimum]
+            print('Post hoc dates with at least', minimum, 'pairs:', len(days), 'dates,',
+                  sum(len(by_day[d]) for d in days), 'pairs,',
+                  round(mean(means[d] for d in days), 6) if days else None)
     if len(means) > 1:
         print('Omit date', {d: round(mean(v for k, v in means.items() if k != d), 6)
                             for d in means})
@@ -186,6 +200,8 @@ def report(panel, rows, audit):
 
 
 def run(args):
+    if args.past_only:
+        print('T-1239 final check: past controls, disjoint closed spans within each recording')
     grouped = defaultdict(list)
     for marks in records['streams'](args.root, args.inventory):
         m = marks[0]
@@ -200,8 +216,8 @@ def run(args):
         rows, audit = defaultdict(list), Counter()
         for (day, tag, rec), pieces in grouped.items():
             if day.startswith('2018') == (panel == 'S04'):
-                rows[day].extend(collect(pieces, audit, args.details))
-        report(panel, rows, audit)
+                rows[day].extend(collect(pieces, audit, args.details, past_only=args.past_only))
+        report(panel, rows, audit, past_only=args.past_only)
 
 
 if __name__ == '__main__':
@@ -209,4 +225,6 @@ if __name__ == '__main__':
     parser.add_argument('root', type=Path)
     parser.add_argument('--details', action='store_true')
     parser.add_argument('--inventory', action='store_true')
+    parser.add_argument('--past-only', action='store_true',
+                        help='rematch to earlier controls, with no overlapping full spans')
     run(parser.parse_args())

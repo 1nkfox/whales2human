@@ -10736,6 +10736,24 @@ aggregate output only. All comparisons and misses are available locally
 in the `PAIR` lines. The last three subset checks (same piece, exact
 history counts, full separation) and sparse-date analysis are post hoc.
 
+For the [final rematch](../theories/current/ten-second-total.md#final-check-with-earlier-controls)
+run these two commands in the same environment. The original commands
+above still reproduce the original scores.
+
+```sh
+"$P" -I experiments/ten-second-total/score.py "$D" --past-only --details > "$D/past.txt"
+"$P" -I experiments/ten-second-total/test_score.py --past-only "$D/past.txt"
+grep -Ev '^(PAIR |CENSORED )' "$D/past.txt"
+```
+
+Expect 47 main pairs (79 vs 84, equal-date −0.409864, interval
+−1.011905 to +0.047619) and 9 May pairs (16 vs 19, −0.333333).
+The test verifies strict ordering and all 112 closed spans within
+recording, then checks the independent digest for the 56 matches.
+To reproduce the original estimate on these same dates, average
+the seven original daily differences on dates scored in both main
+runs, retaining unrounded ratios of count difference to pairs.
+
 ## Wearer joining beyond its own cycle
 
 [T-737](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).

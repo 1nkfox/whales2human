@@ -116,3 +116,22 @@ with the original estimate on the retained dates to show changes in
 date composition. We cannot isolate the effect of time order from
 that of preventing reuse. No new tuning, alternative window lengths
 or further experiments.
+
+### Final recount
+
+The original history and coverage checks left 401 main and 81 May
+cue candidates. In time order within each recording, 105 and 15
+intersected a reserved span. Another 232 and 57 lacked a qualifying
+unused earlier control. In S19A, flags in the follow-up censored two
+cue windows only, 14 controls only and one pair on both sides. None
+were censored in May. That left 47 and 9 pairs. The closest anchor
+spacings were 21.022275 s and 23.746483 s. The 21 s rule includes
+the extra second for the boundary check.
+
+A second Codex worker adapted the independent recount to this rule.
+All 56 pairs agreed on recording, timing, source locators and twelve
+window counts. The [test](test_score.py) checks the recount fingerprint
+and verifies the chronological order and absence of intersections
+directly from the exported anchors. [Results by date](../../theories/current/ten-second-total.md#final-check-with-earlier-controls).
+The main estimate missed the proposed minimum. Only three comparisons
+survived on 23 May. This closes the exploratory check on these records.
