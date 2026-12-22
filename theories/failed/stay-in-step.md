@@ -1,4 +1,4 @@
-# T-NEW · Companions start hunting together but do not adjust dive by dive
+# T-1357 · Companions start hunting together but do not adjust dive by dive
 
 **Failed: that whales tagged side by side keep in step by adjusting to each other's dives.** [T-1351](../current/hunt-together.md) found them hunting in the same minutes.
 Keep only their common starts after a rest, put each whale's own hunts and pauses in between in another order, and they coincide just as much: +.31 against the real +.29 (p = .76).
@@ -6,7 +6,7 @@ Keep only their common starts after a rest, put each whale's own hunts and pause
 **What survives is narrower and more useful.** Companions rest and resume together. With only the first start of the day kept, chance falls to +.09 (p = .0004). So a listener test should look at the end of a rest,
 when somebody has to go first, and not at every dive.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/stay-in-step/plan.md)
+@Danikanik · [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/stay-in-step/plan.md)
 · [output](../../experiments/stay-in-step/output.txt) · [replay](../../experiments/README.md#stay-in-step). Exploratory: every date has been used here before.
 
 ## Why this test
