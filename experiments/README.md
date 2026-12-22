@@ -28826,6 +28826,42 @@ test prediction, outcome and last history row on both tags.
 [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
 
 
+## Cross-voice tempo
+
+[PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9) tests the wearer's next opening span, conditional on an annotated return. The [original plan](tempo-pr9-plan.md), [shape plan](tempo-shape-plan.md) and [review correction plan](tempo-identity-plan.md) preserve the frozen decisions; [report](../theories/failed/tempo-forecast.md#review-correction-cross-tag-focal-claims) compares the original and corrected results. Use the same pinned S01 dialogue CSV and SHA-256 as above, with D set to the external data directory.
+
+```sh
+python3 -I experiments/tempo_forecast.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --events "$D/tempo-corrected.csv" --identity-pairs "$D/tempo-identity-pairs.csv" --identity-exclusions "$D/tempo-identity-exclusions.csv"
+python3 -I experiments/tempo_shape.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --events "$D/tempo-shape-corrected.csv"
+python3 -m venv "$D/tempo-verify-env"
+"$D/tempo-verify-env/bin/python" -m pip install numpy==2.0.2
+"$D/tempo-verify-env/bin/python" -I experiments/tempo_verify.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --events "$D/tempo-corrected.csv" --identity-pairs "$D/tempo-identity-pairs.csv" --identity-exclusions "$D/tempo-identity-exclusions.csv"
+"$D/tempo-verify-env/bin/python" -I experiments/tempo_shape_verify.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --original-events "$D/tempo-corrected.csv" --shape-events "$D/tempo-shape-corrected.csv"
+```
+
+Expect 47 candidate dual-focal pairs, 90 distinct flagged annotations on two dates, one withheld opportunity (cue 2262, target 2263; histories 2259 and 2261); 54 scored across 22 REC groups / five dates. The independent verifier compares all pair locators, gap differences, excluded opportunities, held-date forecasts and rotations. History RMSE .228978 vs .225440 + cue, persistence .191371. 0/5 positive slopes; primary rotation .163904 actual vs .160319 shifted (45 rows). This is conditional on annotated returns, not a test of silence, distinct voices or biological replication. No additional data distributed.
+
+### Cross-voice tempo shape sensitivity
+
+The second command and verification above add four scale-independent regularity flags to both fits and rotate within recording and cue-regularity stratum. Expect corrected .269231 vs .259100 equal-date RMSE (3.76% improvement but loses to .191371 persistence), 0/5 positive slopes; rotation .249047 actual vs .244317 shifted (42 rows); three both-regular cases on two dates, underpowered. NumPy independently verifies 54 paired source locators, all predictions and 42 shifted forecasts to 1e-9.
+
+To reproduce the **historical, unscreened** 55-event results (known disputed identity, for audit only), rerun the first two scripts and the primary verification script with `--legacy-unscreened`, using separate output paths for all manifests and exclusions; pass the corresponding original/shape event paths to the shape verifier. Expect .223584 vs .221402, .268529 vs .258422, persistence .190398. Historical manifests were checked byte for byte against the first publication. No scientific criterion or source data changed.
+
+### Cross-voice tempo tag-view sensitivity
+
+[Follow-up plan](tempo-tag-plan.md) and [report](../theories/failed/tempo-forecast.md#does-the-choice-of-tag-change-the-verdict). On the same pinned S01 dialogue file, enumerate all 48 one-tag-per-date development selections using the corrected focal screen and both original models; no new data or spent dates. Reproduce the [96-row summary](tempo-tag-configurations.csv) and audit the selected event tuples outside the checkout:
+
+```sh
+python3 -I experiments/tempo_tag_sensitivity.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --table "$D/tempo-tag-configurations.csv" --event-audit "$D/tempo-tag-audit.csv"
+"$D/tempo-verify-env/bin/python" -I experiments/tempo_tag_verify.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --table "$D/tempo-tag-configurations.csv" --event-audit "$D/tempo-tag-audit.csv"
+```
+
+Expect 47 candidate focal pairs, 90 distinct marked rows, two disputed opportunities across the union of all views, no cross-REC start conflicts, and 62 selected tuples. The 48 selections reduce to 16 distinct contributing tag sets (14 failed, 2 underpowered, per model); all cue models lose to persistence. The independent implementation uses NumPy least squares on a ridge-augmented design and verifies both models, all aggregate metrics, rotations and verdicts to 1e-9. The published table is derived, not source data; all raw data remain outside the tree.
+
+[Selection overlap with #6](../theories/failed/tempo-forecast.md#relation-to-the-merged-recipient-pace-test-6): `python3 experiments/tempo_overlap.py --dialogues "$D/S01/sperm-whale-dialogues.csv"` (NumPy/SciPy), expect 31 shared of 54 and 114; add `--sensor-root "$D"` for the complete #6 sensor gate. No forecasts refitted.
+
+The original PR #9 plan is preserved byte-for-byte as `tempo-pr9-plan.md` because another contributor's `tempo-plan.md` already exists on main. The old filename in the frozen scorer's docstring refers to this relocated plan.
+
 ## Joining beyond the own cycle
 
 [T-548](../theories/current/join-cycle.md) follows the
@@ -29264,3 +29300,47 @@ Expect for development: 1 exclusion, 29 recordings under 20 s, 107 tag-recording
 
 [Reproduce the named-pair and source-timing audit](adult-contact-r04/README.md). Knowing that Delphine called before she and Caroline touched does not show who started swimming over. The published reports provide no matched estimate for the stated five-second onset.
 
+
+## Chorus before a dive
+
+[Plan](chorus-dive-plan.md) · [analysis](chorus_dive.py) · [result](../theories/current/chorus-dive.md).
+Exploratory replication. Set D outside this checkout. Python 3.11 or newer
+with NumPy and SciPy. The script checks the hash of
+[S19A](../SOURCES.md#s19a-retagged-deployment) and of every
+[S06](../SOURCES.md#s06-depth-and-posture) file listed in
+[inputs.sha256](inputs.sha256), and prints the hash of those that are not
+listed there. The following uses the public **Download All** ZIP (about
+3 GB) and extracts the depth files of all 23 tags: 14 for the planned
+reading and 9 more for one post hoc line.
+
+```sh
+mkdir -p "$D/retagged" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for f in sw14_106aprh10 sw14_114bprh10 sw14_119bprh10 sw15_061bprh10 sw15_078aprh10 sw15_085aprh10 sw15_090bprh10 sw15_091bprh10 sw15_097aprh10 sw15_100bprh10 sw16_103aprh10 sw16_115bprh10 sw16_133bprh13 sw16_134aprh13 \
+    sw14_106bprh10 sw14_114aprh10 sw14_119aprh10 sw15_078bprh10 sw15_078cprh10 sw15_090aprh10 sw15_091aprh10 sw15_100aprh10 sw16_133aprh10
+do
+    unzip -jn "$D/S06-v2.zip" "*/${f}.mat" -d "$D/S06"
+done
+python3 -I experiments/chorus_dive.py "$D/retagged/codas.csv" "$D/S06" --details
+```
+
+Expect 14 tags, one hash note (134a) and 89 bouts with
+3 outside the record and 1 without follow-up. All bouts: all-`1+1+3` 6/15,
+other 19/70, difference +0.1286, tail 0.1834. Shallow bouts: 5/7 and 16/35,
++0.2571, tail 0.2440. Leave one date out +0.0410 to +0.3121. Section 2:
+baseline log loss 0.7974, pooled gain −0.03038, shuffle 95th percentile
++0.07041, tail 0.6120, 4 dates with both kinds. Verdict inconclusive. All
+tags: 13/23 and 29/101. Section 3, post hoc after review: scored once the
+bout is known to be over 6/15 and 21/70, +0.1000, tail 0.2200; date
+bootstrap −0.0953 to +0.5692; sw133b never reaches 300 m (max 287 m) and
+without it 6/10 and 19/66; two bouts without real follow-up, without them
+6/14 and 19/69; Fisher power 0.18, 0.69 and 0.85; 384 choices of one tag
+per date with differences +0.0664 to +0.4697 and median +0.2510; long
+`1+1+3` only, every coda at least 1.075 s, 6/13 and 19/72, +0.1976, tail
+0.0859, with the two moved bouts named. The 134a note appears there again.
+The other files that earlier runs reported are now in `inputs.sha256`. With only
+the first 14 files present the planned numbers are the same, and the "all
+tags" and tag-choice lines repeat the main one. Details list each scored
+bout with tag, end time, codas, outcome, label, share and the wearer's
+state. About 6 s. No manual steps.
