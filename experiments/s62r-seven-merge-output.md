@@ -139,3 +139,30 @@ $ python3 -I experiments/s62r_seven_merge_posthoc.py "$D/S62R" "$D/S62R/wav"
   6-click by key (keys with >= 10 rows): CETI23-163 4/11, CETI23-164 2/11, CETI23-222 3/18, CETI23-223 7/19
   7-click by key (keys with >= 10 rows): CETI23-163 4/11, CETI23-203 6/11, CETI23-222 4/31, CETI23-223 16/41
 ```
+
+## Separate recount (written after the score, without importing the scorer, w04_remote.py or remote_shortage.py)
+
+Its first run kept 1,093 rows and found 8 matched cases, because it compared unrounded gaps with the 2 ms duplicate tolerance. On the 1 ms click grid, a 2 ms difference then falls just below 2 ms. #1058 rounds gaps to 1 µs first. After that one change:
+
+```text
+$ python3 -I experiments/s62r_seven_merge_check.py "$D/S62R" "$D/S62R/wav"
+kept 1099; sharp sevens 9; mild sevens 4; matched cases 7
+  sharp CETI23-104:5: single-source
+  sharp CETI23-104:6: unresolved
+  sharp CETI23-203b:18: two-source
+  sharp CETI23-203b:31: unresolved
+  sharp CETI23-222:57: unresolved
+  sharp CETI23-223:205: unresolved
+  sharp CETI23-223:35: unresolved
+  sharp CETI23-223:47: unresolved
+  sharp CETI23-223:52: unresolved
+  mild CETI23-203:82: unresolved
+  mild CETI23-222:22: single-source
+  mild CETI23-222:64: single-source
+  mild CETI23-225:40: single-source
+primary: two-source 1, single 1, unresolved 7 -> UNRESOLVED
+rescore (unresolved as annotated): 5/7 vs 0.00
+rescore (unresolved fail): 0/7 vs 0.00
+```
+
+The recount does not cover the synthetic controls, the mirror check, the all-rows description or the post hoc sections. None of these decides the primary verdict. The power gate only affects single-source calls, and with 1 single-source row the verdict is UNRESOLVED whether the gate passes or fails.
