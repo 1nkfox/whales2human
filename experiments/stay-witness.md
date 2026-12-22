@@ -32,6 +32,15 @@ We ask whether examples from **other dates** can explain both
 extra hits without losing any of the other ten, and how much
 the two studies share. All outcomes were known.
 
+**What 12 cases can establish.** As [#1003](../theories/current/stay-resolution.md)
+shows, 12 perfect answers could pass the planned test in some
+layouts. Here, removing March 31 leaves dates of sizes 1, 1 and
+3. Even allowing any number of fast openings per date, that leaves
+at most three placements within dates, before splitting by movement.
+The [failed comparison](../theories/failed/paired-stay.md) stands.
+Our question is whether a movement rule from a different study
+could also get every answer right.
+
 ## What changed when we removed one day
 
 Five trips vote. For each B, exclude every tag on its date. Take
@@ -169,6 +178,11 @@ prefix on 078a even without restricting the time difference.
 Projection is conditional on the coda clock skipping the same
 time as 078c pressure and on the early offset otherwise holding.
 Neither drift nor travel time is bounded by the early offsets.
+The [later correction](../theories/failed/next-click.md#078c-skips-too-and-that-touched-this-test)
+and [search for shared clicks](../theories/failed/thirty-checks.md)
+leave the gap unresolved. Adding 11.23 s borrows the duration of a
+different break on 091a. None of the scenarios below establishes
+the time of an individual click on the second tag.
 
 For 1532 add **2,466.8232–2,466.8862 s plus 9–17 s** to the
 078c times to read 078a. Keep local times fixed on each tag.
@@ -219,11 +233,12 @@ dates. Restricting the join to eligible tags fixed the error.
 Use Sharma et al., CETI and DSWP [S01](../SOURCES.md#s01-dominica-dialogues)
 `sperm-whale-dialogues.csv` and Jacobs et al. [S06](../SOURCES.md#s06-depth-and-posture)
 v2, CC BY 4.0. Set `D` to the external directory with `S01/`
-and `S06/` as in [W02](README.md#dive-forecasts). Use the twelve
-10 Hz files in [inputs.sha256](inputs.sha256) plus `sw15_091a`,
-`sw15_091b`, `sw15_100a`, `sw15_100b` with suffix `prh10.mat`.
-Save [#211's 48-row manifest](https://raw.githubusercontent.com/Waland2/whales2human/c641318259bf452743d501aa2f6e9a0bb1eeff18/experiments/long-return.csv)
-as `$D/T211/long-return.csv`. The [script](stay_witness.py) checks
+and `S06/` as in [W02](README.md#dive-forecasts). Use the
+[listed files](inputs.sha256) with suffix `prh10.mat`: `sw14_`
+106a/b, 114b and 119a/b, and `sw15_` 061b, 078a/b/c, 085a,
+090a/b, 091a/b and 100a/b. Copy [#211's 48-row manifest](long-return.csv)
+to `$D/T211/long-return.csv`. It matches the [original](https://github.com/Waland2/whales2human/blob/c641318259bf452743d501aa2f6e9a0bb1eeff18/experiments/long-return.csv)
+byte for byte. The [script](stay_witness.py) checks
 all hashes. Link only for S01 and the manifest; no separate table
 license assumed. Tested with Python 3.14.11, NumPy 2.4.4 and SciPy 1.17.1.
 
@@ -281,3 +296,34 @@ decision, two warnings, full vote, six votes in `omit-order`, peers,
 depth, descent, pitch and vote depth. `duration` adds the gap in
 nanoseconds. An independent recount intersected the three sampling
 intervals for each possible triple and checked all 361 added lines.
+
+## What the pressure files contain
+
+The [#332 plan](calf-stay-plan.md#input-exception-before-scoring)
+reports missing pitch on 100b and 133b. I checked the [same file
+hashes](calf-stay.sha256) on 2026-12-22. Both files contain `pitch`,
+with 382,230 and 411,041 finite values respectively, each the same
+length as pressure. This says nothing about orientation quality.
+100a/b had only one clock link, below five. On 133b one of the
+[three candidate openings](../theories/current/calf-stay.md) was
+already shallow and two lacked follow-up. Neither file adds a
+trial. To check the fields
+separately, also put `sw16_133bprh13.mat` under `$D/S06/`:
+
+```sh
+python3 -I - "$D/S06" <<'PY'
+import hashlib, sys
+from pathlib import Path
+import numpy as np
+from scipy.io import loadmat, whosmat
+hashes = {name: h for h, name in (s.split() for s in
+          Path("experiments/calf-stay.sha256").read_text().splitlines())}
+for name in ("sw15_100bprh10.mat", "sw16_133bprh13.mat"):
+    path = Path(sys.argv[1]) / name
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == hashes[name]
+    assert "pitch" in {key for key, shape, kind in whosmat(path)}
+    data = loadmat(path, variable_names=["pitch", "p", "fs"], squeeze_me=True)
+    assert data["pitch"].shape == data["p"].shape
+    print(name, data["fs"], np.isfinite(data["pitch"]).sum())
+PY
+```
