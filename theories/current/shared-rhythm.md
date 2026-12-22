@@ -89,6 +89,10 @@ test of which cycle contains the next wearer start.
 
 The [whole-track check](../../experiments/track-roles.md) found a small timing gain even under the least favorable assignment of a single role in each section, with the original training labels and clock fixed. All 59 rapid links in the two-choice sections switch either way. Some refits permit losses under adverse evaluation choices. This leaves the joint change of rhythm open.
 
+## Does an extra final click favor a later change?
+
+[Comparing directions on the same calls](../../experiments/ornament-time.md) adds a paired check to [#115](https://github.com/DenisSergeevitch/whales2human/pull/115), [#116](https://github.com/DenisSergeevitch/whales2human/pull/116) and [#1034](https://github.com/DenisSergeevitch/whales2human/pull/1034). On all S01 recorders the forward excess exceeds the backward excess for every maximum pairing. With one recorder per date, some equally large pairings reverse the difference. Even the original difference is not unusual under a whole-date symmetry check. Pairing itself can use a future start. For a listener test, identify the two callers independently and forecast the other caller's behavior using only information available at issue time.
+
 ## Can both timing laws stay the same?
 
 At one decision, a gain in predicting who starts first can coexist with identical distributions for each role's own next start, including when it comes second. The [two-wait comparison](../../experiments/margin-timing.md) keeps 84% of a screened gain that way. Repeating the same rules after each start breaks the equality. Test the complete sequence with independently identified callers, observed second entries and a shared-activity control.
