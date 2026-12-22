@@ -12,3 +12,5 @@ python3 -I experiments/dialect-map/check.py "$D/S02.csv"
 ```
 
 Expect +29% with p 0.1604 for form and +10% with p 0.0320 for choice, and p 0.2245 and 0.5730 in the second program. Each takes less than half a minute.
+
+`python3 -I experiments/dialect-map/check_power.py "$D/S02.csv"` was written in review. It shows what the second program can find: a rise of 10% in choice in 34% of tries, 20% in 77%. It also lists the 46 sites by clan.
