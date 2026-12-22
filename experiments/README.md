@@ -34985,6 +34985,19 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 - **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
 - **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
+## Side by side, never met
+
+[Program](beat_never_met.py) · [second scorer](beat_never_met_check.py) · [sums](beat-never-met.csv) · [result](../theories/current/side-by-side.md#does-the-comparison-find-a-push-where-none-is-possible) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). How often the comparison of [Side by side](#side-by-side) gives a low p for whales that could not hear each other. Needs numpy only, from this repository alone:
+
+```sh
+python3 -I experiments/beat_never_met.py
+python3 -I experiments/beat_never_met.py --check 12
+```
+
+The first takes seconds and prints the real pairs (p 0.010), then the never-met sets: 0.059 and 0.055 at p ≤ 0.05. The second works out 12 random rows of the table again from the tracks, with the scorer of #1171 and with ours, and prints the largest difference. It takes a few minutes. `--data "$D"` does the same for the added recordings, with the click tables of [Side by side](#side-by-side) in `$D/S08K`. Tested with Python 3.13 and numpy 2.3.5 on Linux.
+
+Each row of the table is one move: the kind of pairs, the encounter of A and of B, the move of A in bins of 10 s, then the sum of score minus expectation and the information, for the scorer as published, without the track ends, and for the copies that #1171 leaves out of real pairs.
+
 ## After another whale's coda
 
 [Plan](hawaii-coda-effect-plan.md) · [scorer](hawaii_coda_effect.py) · [second scorer](hawaii_coda_effect_check.py) · [held-out clicks as text](hawaii-coda-effect-clicks.txt) and their [reader](hawaii_coda_effect_tables.py) · [detections, encounters, wiring and what was left out](hawaii-coda-effect-detections.csv) · [minutes with MD5](hawaii-coda-effect-minutes.txt) · [clicks from audio](hawaii_coda_effect_clicks.py) · [by encounter](hawaii_coda_effect_encounters.py) · [recorded outputs](hawaii-coda-effect-checks.md) · [result](../theories/current/hawaii-coda-effect.md).
