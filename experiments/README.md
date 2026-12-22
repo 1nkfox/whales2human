@@ -24839,6 +24839,38 @@ the original exclusions). Screen 6 restricts it to two candidates.
 Expect 1,129 and 305 starts for local H1. The date lines list date,
 screen, starts and means in report order.
 
+## Coda 815
+
+[Local continuity in the Dominica catalogue](../theories/current/coda-815.md) · [Plan](https://github.com/weals-theater/whales2human/blob/10b873c269af37c7ec5debab5acc45cc7116b382/experiments/catalogue-neighbors-plan.md)
+
+Python 3.11+ and openpyxl. Use [S82R](../SOURCES.md#s82r-recording-identifiers) Results.xlsx
+at 3c0fe9dc49c08c315995ae92e4de9045e07f2b82.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_815.py "$BOOK"
+python3 -IB experiments/coda_815_check.py "$BOOK"
+```
+
+Expect 3,260 rows in 186 sequences and H1 .8185486 vs .6665339.
+Compare the 20 means rows, each giving filter, screen, unit-days,
+dates, units, observation and control. Add --dates to the first
+command to see date means and unit-omission gains. A positive gain
+favours the prediction. Both readers use the allcodas sheet.
+
+**22 December 2026 amendment.** The same commands now also print six H2 rows.
+The suffix H2-2 means exactly two names, H2-3 at least three.
+Expect main-H2-3 .6348485 vs .7519829 from 41 triples on 11 dates.
+The known-H2-3 repeat is below minimum coverage. Add --dates to
+the first command for daily values, unit means and omissions.
+
+```sh
+python3 -IB experiments/coda_815.py "$BOOK" --dates
+python3 -IB experiments/coda_815_check.py "$BOOK"
+```
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
