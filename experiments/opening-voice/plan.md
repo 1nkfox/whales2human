@@ -65,3 +65,27 @@ date. Drop dominant date, omit both FORK days and shift nonwearers
 ±2 ms with reselection. Supported gains must persist. Sparse tests
 are inconclusive. No hearing, silence or address claim. Independently
 check cases from pinned rows. Report failures and counts.
+
+## Additional checks after scoring
+
+The raw opening scored 39.59% vs 33.00% for count, but held-ID
+opening gave 36.03% vs 40.09%. Centered closing ID gave 25.98%
+vs 27.19%. Shape worsened Brier on the broader prefix sample.
+The local closing change worsened wait error by 4 ms. Same-role
+history lacked a fourth date. No change to the primary verdict.
+
+* Rebuild the catalogue predictions and timing panels independently.
+  Show count and ID outcomes jointly and inspect direct W04 overlap
+  (two initial gaps at least .220 s, third in [.015,.160), sharp
+  below one third of the two-gap mean) in the broad prefix sample.
+  Contrast with the same screen on all S01 development dialogue
+  marks. Count only. This is not the matched W04 estimator.
+* Five clicks might be too short for our original closing feature.
+  Repeat the timing comparison with all 7–9 click cues and prior
+  same-length same-role references, using Euclidean change in the
+  centered first vs last three intervals. Keep the same sample floor.
+  Include a separate 103a coverage check with development-trained
+  models for the original five-click comparison where feasible.
+* The catalogue mean may blur different opening families. Repeat
+  the two primary contrasts on the same calls using nearest individual
+  training call rather than mean templates. Keep original guesses.
