@@ -424,6 +424,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1621 · Rest in step](asleep/README.md)
 
+[T-1685 · Contrast or style between the calls of one clan](contrast/README.md)
+
 [T-1644 · Simple ratios in the rhythm of calls](ratios/README.md)
 
 [T-1609 · Calls and wind](wind/README.md)
