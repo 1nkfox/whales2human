@@ -34,6 +34,11 @@ Each question is answered on its own. L1 failing in the Mediterranean would make
 
 Shuffle calls inside dates, 200 times: L4 must pass in 2 to 8% of sets. Shuffle calls between dates of a stratum: the date share must average below 2%.
 
+## Added after the results
+
+- 51 codas credited to the wearers of two tags are left out of L5 and of `habit.py`, both copies. This was added after the first L5 figure.
+- L5 turned out to contain no call with a slow last gap. It answers the question for other call types only.
+
 ## Checks
 
 A second program with rank correlations for L1 and L4 and medians over groups. It must give the same answers. We also leave out the stratum with the most calls.
