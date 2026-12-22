@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T-1264 follow-up: can the comparison see a planted partner effect? See partner-power-plan.md.
 
-Usage: python3 -I experiments/partner-power.py /path/to/sperm-whale-dialogues.csv
+Usage: python3 -I experiments/partner-power.py /path/to/sperm-whale-dialogues.csv [--dedup]
 Requires NumPy. Reads the file only; writes nothing. Takes several minutes.
 """
 import runpy
@@ -19,6 +19,8 @@ score = base_script["score"]
 def prepare(path):
     recordings = base_script["load"](path)
     rows, _ = base_script["build"](recordings)
+    if "--dedup" in sys.argv[2:]:
+        rows, _ = base_script["second_views"](rows)
     y = np.array([r["y"] for r in rows])
     day = np.array([r["date"] for r in rows])
     own = np.array([r["own"] for r in rows], float)

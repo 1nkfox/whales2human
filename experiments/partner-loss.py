@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T-1215 audit: separate implementation, squared and absolute loss. See partner-loss-plan.md.
 
-Usage: python3 -I experiments/partner-loss.py /path/to/sperm-whale-dialogues.csv
+Usage: python3 -I experiments/partner-loss.py /path/to/sperm-whale-dialogues.csv [--dedup]
 Requires NumPy. Reads the file only; writes nothing.
 """
 import csv
@@ -9,6 +9,7 @@ import hashlib
 import math
 import sys
 from collections import defaultdict
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -35,8 +36,35 @@ def load(path):
             recordings[row["REC"]].append({
                 "t": start, "end": start + float(row["Duration"]),
                 "role": int(row["Whale"]), "n": int(row["nClicks"]),
-                "open": float(row["ICI1"])})
+                "open": float(row["ICI1"]), "tag": row["REC"][:6],
+                "gaps": [float(row[f"ICI{k}"]) for k in range(1, int(row["nClicks"]))]})
     return recordings
+
+
+def second_views(rows, drift=None):
+    """Split off targets already kept from another tag that day: equal length, gaps within 2 ms.
+
+    The rule is the one in "Which recordings count". With `drift`, a match also has to sit within
+    that many seconds of the tag pair's median clock offset, so that chance rhythm matches stay.
+    """
+    def same(row, k):
+        a, b = row["call"], k["call"]
+        return (row["date"] == k["date"] and a["tag"] != b["tag"] and len(a["gaps"]) == len(b["gaps"])
+                and all(abs(x - y) < 0.002 for x, y in zip(a["gaps"], b["gaps"])))
+
+    offsets = defaultdict(list)
+    for row in rows:
+        for k in rows:
+            if same(row, k):
+                offsets[row["call"]["tag"], k["call"]["tag"]].append(row["call"]["t"] - k["call"]["t"])
+    typical = {pair: np.median(values) for pair, values in offsets.items()}
+    kept, extra = [], []
+    for row in rows:  # rows are in REC order, so the first tag's view is kept
+        match = any(same(row, k) and (drift is None or abs(
+            row["call"]["t"] - k["call"]["t"] - typical[row["call"]["tag"], k["call"]["tag"]]) <= drift)
+            for k in kept)
+        (extra if match else kept).append(row)
+    return kept, extra
 
 
 def build(recordings):
@@ -80,7 +108,7 @@ def build(recordings):
                 "own": [math.log(b1["open"]), math.log(b1["open"] / b2["open"]),
                         math.log(pause_b), recent, math.log(max(delay, 0.001))],
                 "partner": [math.log(a1["open"] / a2["open"]), math.log(pause_a)],
-                "match": math.log(a1["open"] / b1["open"])})
+                "match": math.log(a1["open"] / b1["open"]), "call": new})
     return rows, dict(skipped)
 
 
@@ -117,6 +145,52 @@ def score(x, y, day, days, absolute):
         guess = fit_predict(x[train], y[train], weight, x[test], absolute)
         errors.append(np.mean(np.abs(y[test] - guess)))
     return np.array(errors)
+
+
+def corrected_case(task):
+    """One deduplicated refit: the four primary conditions, reported for both losses."""
+    rows, label, wider, absolute = task
+    y = np.array([r["y"] for r in rows])
+    day = np.array([r["date"] for r in rows])
+    days = sorted(set(day.tolist()))
+    own = np.array([r["own"] for r in rows], float)
+    partner = np.array([r["partner"] + ([r["match"]] if wider else []) for r in rows], float)
+    base = score(own, y, day, days, absolute)
+    full = score(np.column_stack([own, partner]), y, day, days, absolute)
+    gain = base - full
+    leave = [np.delete(gain, i).mean() for i in range(len(days))]
+    groups = defaultdict(list)
+    for index, row in enumerate(rows):
+        groups[row["group"]].append(index)
+    rng = np.random.default_rng(SEED)
+    above = 0
+    for _ in range(SHIFTS):
+        moved = partner.copy()
+        for index in groups.values():
+            if len(index) > 1:
+                moved[index] = partner[np.roll(index, rng.integers(1, len(index)))]
+        above += (base - score(np.column_stack([own, moved]), y, day, days, absolute)).mean() >= gain.mean()
+    p = (1 + above) / (1 + SHIFTS)
+    copy = np.mean([np.mean(np.abs(y[day == d])) for d in days])
+    met = [gain.mean() > 0, (gain > 0).sum() * 3 >= 2 * len(days), min(leave) > 0, p <= 0.05]
+    return (f"{label:22s} {'absolute' if absolute else 'squared ':8s} {'+opening' if wider else 'T-1215  '} "
+            f"n={len(rows)} base={base.mean():.4f} partner={full.mean():.4f} copy={copy:.4f} gain={gain.mean():+.5f} "
+            f"dates={int((gain > 0).sum())}/{len(days)} loo=[{min(leave):+.5f}, {max(leave):+.5f}] p={p:.3f} "
+            f"conditions={''.join('Y' if m else 'n' for m in met)}")
+
+
+def corrected(path):
+    """Correction made after the first scores were seen: count each call once."""
+    rows, _ = build(load(path))
+    tasks = []
+    for label, drift in (("repository rule", None), ("offset within 60 s", 60), ("offset within 1 s", 1)):
+        kept, extra = second_views(rows, drift)
+        print(f"{label}: {len(extra)} second views removed, {len(kept)} starts")
+        tasks += [(kept, label, wider, absolute) for wider in (False, True) for absolute in (True, False)]
+    with get_context("fork").Pool() as pool:
+        print("conditions: gain>0, two thirds of dates, every leave-one-date-out>0, shift p<=.05")
+        for line in pool.map(corrected_case, tasks):
+            print(line)
 
 
 def main(path):
@@ -161,4 +235,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    (corrected if "--dedup" in sys.argv[2:] else main)(sys.argv[1])
