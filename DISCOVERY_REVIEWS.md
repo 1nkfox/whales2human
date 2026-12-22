@@ -2427,3 +2427,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 on PR pending. No discovery changed. [Do tagged whales share a course?](theories/current/tagged-course.md) is inconclusive on four dates (+0.185, +0.278 needed), and the answer hangs on one tag with a broken compass. The progress bar is unchanged.*
