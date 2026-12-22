@@ -1,6 +1,6 @@
 # Plan · Do near codas sit on the wearer's own beat?
 
-@ID@ · Frozen before the near codas are looked at · Scorer: [hidden_beat.py](hidden_beat.py), on top of [miscredit.py](miscredit.py) · Parent: [T-1232](../theories/current/wrong-labels.md)
+T-1315 · Frozen before the near codas are looked at · Scorer: [hidden_beat.py](hidden_beat.py), on top of [miscredit.py](miscredit.py) · Parent: [T-1232](../theories/current/wrong-labels.md)
 
 ## Question
 
@@ -27,23 +27,51 @@ We chose the window on hidden and far codas alone:
 
 **S19A decides.** S04 is reported by the same rules but is too small.
 
-## From the share on the beat to a share of wrong labels
+## Simulated recordings
 
-T-1232's simulated recordings, unchanged. The wearer's codas stay, the other voices of a bout move by 3 to 10 s, and other codas are made to begin just before 15, 30 or 45% of the wearer's. Then 0 to 30% of the labels "another whale" go to codas that are really the wearer's. 400 recordings per combination. We count the near codas on the beat in each.
+T-1232's code, unchanged. The wearer's codas stay, the other voices of a bout move together by 3 to 10 s, and other codas are made to begin just before 0, 15, 30 or 45% of the wearer's. Then one of the two:
 
-The 95% limits are the shares of wrong labels whose simulated recordings reach the real count, from below and from above, in at least 2.5% of cases, the wider ones over the three amounts of joining. The count stops growing at about 10% wrong labels, so the upper limit is searched from the top.
+1. **Wrong labels.** 0 to 30% of the labels "another whale", in 11 steps, go to codas that are really the wearer's. 400 recordings per combination.
+2. **Holding back after near codas only.** The wearer makes 100 to 20% of its starts within 2 s of the end of a near coda, in 6 steps. The other starts are lost, or come back 2 to 4 s after that end. 200 per combination.
+
+A whale that skips its turn also leaves a double gap with that coda inside. That is why the second explanation is judged by the same measure.
 
 ## Reading, fixed now
 
-T-1232 found how many wrong labels the silence needs. So:
+As in T-1232, we compare the real recordings with the simulated ones most like them, one in forty.
 
-- **Too few wrong labels to explain the silence:** at the upper limit, at most 5% of the simulated recordings reach the published silence, for every amount of joining.
-- **Enough wrong labels to explain the silence:** at the lower limit, at least 5% reach it, for every amount of joining.
-- **Undecided:** otherwise.
+- **p of wrong labels.** Among recordings with wrong labels that put as many near codas on the beat (and have as much joining), how often is the silence after near codas as deep as the real one?
+- **p of holding back.** Among recordings with holding back after near codas that have as deep a silence (and as much joining), how often are as many near codas on the beat?
 
-**The strongest rival.** A whale that skips its turn after another whale's coda leaves a double gap too, with that coda inside. So we count the same in T-1232's recordings with holding back (80 to 50% of the starts made, the others lost or returning). We report the largest p with which such recordings reach the real count. If it is above 0.05, "enough" is not a proof of wrong labels, and we say so.
+| p of wrong labels | p of holding back | Reading |
+| ---: | ---: | --- |
+| > 0.05 | > 0.05 | not separable |
+| > 0.05 | ≤ 0.05 | only wrong labels fit |
+| ≤ 0.05 | > 0.05 | only holding back fits |
+| ≤ 0.05 | ≤ 0.05 | neither fits: both together, or something else |
 
-@GATE@
+Without a reading we also print which share of the 207 codas is the wearer's, if its hidden codas (60%) and far codas (2.9%) are the measure, and the share of wrong labels in the matching simulated recordings.
+
+## Error rates
+
+From the [gate](hidden-beat-checks.md), 200 new simulated recordings per case, with 31 and 39% joining (between the steps above):
+
+| True in the simulated recordings | Reading | S19A | S04 |
+| --- | --- | ---: | ---: |
+| 5 to 20% wrong labels | only wrong labels fit | 93–100% | 38–65% |
+| 5 to 20% wrong labels | only holding back fits | 0% | 1–5% |
+| 5 to 20% wrong labels | not separable | 0% | 29–61% |
+| 5 to 20% wrong labels | neither fits | 0–7% | 0–5% |
+| Holding back after near codas, 35 to 65% of the starts made | only holding back fits | 89–99% | 28–89% |
+| Holding back after near codas, 35 to 65% of the starts made | only wrong labels fit | 0–4% | 3–6% |
+| Holding back after near codas, 35 to 65% of the starts made | not separable | 0–4% | 9–68% |
+| Holding back after near codas, 35 to 65% of the starts made | neither fits | 1–9% | 0–5% |
+| 5% wrong labels and 65% of the starts made | only wrong labels fit | 71–97% | 32–33% |
+| 5% wrong labels and 65% of the starts made | only holding back fits | 0% | 18–27% |
+| 5% wrong labels and 65% of the starts made | not separable | 0% | 39–48% |
+| 5% wrong labels and 65% of the starts made | neither fits | 3–28% | 1% |
+
+So S19A can decide between the two. But a mixture of both mostly reads as "only wrong labels fit". That reading does not exclude a response on top.
 
 ## What we already knew
 
@@ -54,7 +82,7 @@ T-1232 found how many wrong labels the silence needs. So:
 ## Limits known in advance
 
 - **A companion that takes over the wearer's beat** would look like the wearer. Far codas do not do it (2.9%).
-- **It covers codas between two wearer codas with a known beat.** Those are 207 of 843 near codas on S19A. Near codas that overlap the wearer cannot be its own. For the rest the simulated recordings assume the same share of wrong labels.
+- **It covers codas between two wearer codas with a known beat.** Those are 207 of 843 near codas on S19A. The simulated recordings treat the others alike.
 - **Wrong labels are random in the simulated recordings.**
 
 ## Checks
