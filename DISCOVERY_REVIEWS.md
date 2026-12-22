@@ -1719,6 +1719,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1142](https://github.com/DenisSergeevitch/whales2human/pull/1142). No discovery changed. [T-1142](theories/current/coda-1142.md) Survey composition can explain the result. Neither transmission nor listener behaviour was measured.
 
+2026-12-22 · @weals-theater · [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192). No discovery changed. [T-1192](theories/failed/coda-1192.md) The short-profile choice lost to the same-clan average on reused archive labels. No independent recipient or behavior was measured.
+
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*
 
 2026-12-22 · @weals-theater · [#1141](https://github.com/DenisSergeevitch/whales2human/pull/1141). No discovery changed. [T-1141](theories/current/coda-1141.md) One date lacked enough long intervals and the period substitution outperformed the proposed contrast on both panels.
@@ -1730,6 +1732,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039). No discovery changed. [Coverage audit](theories/current/coda-exit-contour.md) found three matched coda contour pairs, two not testable (one tag), sole testable pair only far-linked; insufficient for a model fit. No translation-progress check changed.*
 
 2026-12-22 · @weals-theater · [#1140](https://github.com/DenisSergeevitch/whales2human/pull/1140). No discovery changed. [T-1140](theories/failed/coda-1140.md) The comparison uses transformed backgrounds with known interventions and one masked-sample task. It establishes no second source or listener action.
+
+2026-12-22 · @weals-theater · [#1191](https://github.com/DenisSergeevitch/whales2human/pull/1191). No discovery changed. [T-1191](theories/failed/coda-1191.md) The steady-train update lost to B alone. Detection streams do not establish who called or heard a sound.
 
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
