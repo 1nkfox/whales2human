@@ -1402,6 +1402,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526) | [Who waits?](theories/failed/who-waits.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/who-waits/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), 133b from shared codas of [S19A](#s19a-retagged-deployment) (#1452), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). `output.txt` lists single gaps and rests, credit to Jacobs et al., CC BY 4.0. No traces included. |
 | 2026-12-22 | @loglapa · [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542) | [T-1542](theories/failed/pace-bracket.md) | Reuse [S19A](#s19a-retagged-deployment) as in [#1443](theories/failed/wearer-heard-type.md). Select one tag per date and reconstruct first gaps by REC and Focal from TsTo and ICI1. Link only. |
 | 2026-12-22 | @Danikanik · [#1546](https://github.com/DenisSergeevitch/whales2human/pull/1546) | [Joint departures after tagging](theories/current/after-tagging.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/after-tagging/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md) and #1452. `output.txt` lists the hours of joint departures, credit to Jacobs et al., CC BY 4.0. No traces included. |
+| 2026-12-20 | @TeaOwl [#170](https://github.com/DenisSergeevitch/whales2human/pull/170) | [T-170](theories/current/stroke-restart.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Match baseline minutes in experiments 1, 3, 8 and 9, forecast stroke detection following zero strokes and rotate donor buzz flags. |
+| 2026-12-20 | @TeaOwl [#175](https://github.com/DenisSergeevitch/whales2human/pull/175) | [T-175](theories/current/paired-lull.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) and [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). Predict two-minute gaps after marked starts. Rotate flags and refit after deleting time blocks. |
 | 2026-12-21 | @abarsegov · [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) | [Shared course](discoveries/shared-course.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): click times and bearings measured from the audio of ten deployments, three of them not usable. [SMONACO](#smonaco-bahamas-workshop-recordings): 24 audio files of data set 1 and the hydrophone positions. [SAUTEC](#sautec-tongue-of-the-ocean-currents): one current speed. No audio included, only derived tables. |
 | 2026-12-21 | @abarsegov · [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) | [Shared depth](discoveries/shared-depth.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): surface-echo delays and ranges of the tracks made for the [shared course](discoveries/shared-course.md). Nothing further downloaded. |
 | 2026-12-22 | @abarsegov · [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522) | [Neighbours and the older course](discoveries/group-keeps-course.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): click times, bearings and echo delays measured from the audio of six recorders of 2017-2018, two of them not usable, and the tracks of 2018-2020 again. No audio included, only derived tables. [SHYCOM](#shycom-ocean-currents-from-a-global-model): model currents at the recorders, as a rival explanation. |
@@ -2969,6 +2971,18 @@ proposed splitting the saving and checking the full minute.
 independently recounted both panels and suggested simpler comparisons.
 We recomputed those checks from S160W and S148M. The [forecasts, time shifts and bound](experiments/buzz-layer/README.md)
 are our reanalysis. No input rows, locations or third-party code included.
+
+For [#170](https://github.com/DenisSergeevitch/whales2human/pull/170), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
+
+Credit the separate [verification by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/170#issuecomment-7891018648) for the S160W replay at 9e7f254.
+
+For [#175](https://github.com/DenisSergeevitch/whales2human/pull/175), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
 
 ## S368P Buzz direction comparison
 
