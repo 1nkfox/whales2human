@@ -8230,6 +8230,10 @@ retained targets touching them (all 2015-03-31). It then applies the
 to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
 recordings (3,969 label 1), 0 mismatches.
 
+## Three boundaries
+
+[Plan](punctuation/plan.md) and [replay](../theories/failed/punctuation.md#replay). Expect 17 early starts and 32 five-second pauses.
+
 ## Duration and shape
 
 The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275

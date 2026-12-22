@@ -50,3 +50,7 @@ Pooled difference +24.4 points fell to +4.0 on paired dates.
 Separate place and date, then clan, require five per group as a
 sensitivity analysis. Compare equal-stratum and matched-size weights.
 Inspect dates and quantify ties. No new discovery claim.
+
+Date audit correction after scoring: initial Pacific groups used raw
+date strings. Exclude all 37 ledger exceptions (year-only or
+inconsistent) in the final stratified comparisons. Keep pooled totals.

@@ -104,3 +104,21 @@ for label in ['early','pause']:
             np.testing.assert_allclose(np.clip(a[~train]@fit,0,1),expected[~train,2+j],atol=1e-9)
     print('verified',label,len(y),sum(y))
 print('penultimate',late)
+
+for keys in [('date',),('loc','date'),('loc','date','clan_name')]:
+    strata = defaultdict(lambda:[[],[]])
+    with pacific.open(encoding='utf-8-sig') as stream:
+        for row in csv.DictReader(stream):
+            if len(row["date"])!=10 or row["date"][:4]!=row["year"]:
+                continue
+            n = int(row['nclicks'])
+            if 5<=n<=31:
+                g = [D(row[f'ICI{j}']) for j in range(1,n)]
+                if min(g)>0:
+                    strata[tuple(row[k] for k in keys)][int(n>5)].append(int(g[-1]>g[-2]))
+    for minimum in (1,5,10):
+        pairs = [(fmean(b)-fmean(a),min(len(a),len(b))) for a,b in strata.values() if min(len(a),len(b))>=minimum]
+        diff,weight = zip(*pairs)
+        print('strata',keys,minimum,len(pairs),sum(v>0 for v in diff),sum(v==0 for v in diff),
+              round(fmean(diff),4),round(float(np.average(diff,weights=weight)),4))
+print('dates',sorted({d for d,g in groups['Pacific'] if len(d)!=10})[:8])
