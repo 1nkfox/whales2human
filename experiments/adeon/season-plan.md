@@ -11,7 +11,7 @@ a neighbour is only a copy of the past. The four recorders set aside for this qu
 ## Data
 
 Six recorders of the first season, four hydrophones each: BLE AMAR501 and AMAR508, SAV AMAR510 and AMAR505, WIL AMAR511 and AMAR379
-([source](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). BLE AMAR508, SAV AMAR505 and WIL AMAR379 recorded 58 of every 60 minutes.
+([source](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). BLE AMAR508, SAV AMAR505 and WIL AMAR379 recorded 43 of every 60 minutes (two files of 19 min and one of 5). *Corrected before any scoring, the first version said 58.*
 
 - **Seen so far:** file names, sizes and stream headers. No sound, click, bearing or whale.
 - **Another year.** Nothing overlaps the 2018-2020 recordings used before. The same whales may return, as in every season.
