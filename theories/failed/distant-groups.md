@@ -72,3 +72,11 @@ Only the last row rules out a reaction within a second. The result is the same. 
 ## Next test
 
 **Whales inside group A, one by one.** Its callers are a few degrees and perhaps a kilometre apart, and their pulse intervals differ. Where direction and pulse interval together name the caller, joining can be tested against distance without any tag.
+
+## Two candidate groups after the same coda
+
+[#1702](https://github.com/DenisSergeevitch/whales2human/pull/1702) compared the first marked onset from each of two candidate groups
+after the same coda on these reused records. Propagation ruled out the
+recorder-first candidate on 24 of 47 triplets at the 0.25 s margin. No
+triplet met the frozen requirement to exclude the first mark and retain
+a compatible second. [Details and replay](../../experiments/coda-candidate-order/README.md).

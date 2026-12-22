@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 by @SeiOkami with OpenAI Codex in [#1702](https://github.com/DenisSergeevitch/whales2human/pull/1702). No discovery changed. The [two-candidate travel-time audit](experiments/coda-candidate-order/README.md) excluded the recorder-first mark in 24 of 47 triplets at the 0.25 s margin, but no triplet retained a compatible second mark under both fits. One spent encounter.*
