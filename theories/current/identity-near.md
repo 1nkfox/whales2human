@@ -7,7 +7,7 @@ Hersh and colleagues (2022) report that Pacific clans sharing more space use eac
 - **Within clans, at the places themselves:** a neighbour's identity codas make up 1.4% of codas near that neighbour and 2.0% far from it. The direction fits the claim, *p* = .22.
   In 15 of 24 clan pairs they are *more* common nearby.
 - **"Identity codas yes, other codas no" is not shown.** The difference between the two links has one-sided *p* = .09.
-- **Our place test is weak.** It finds a drop of three quarters every time, a halving in about 6 of 10 worlds.
+- **Our place test is weak.** It finds a drop of three quarters every time, a halving in about half of the worlds.
 
 PR number pending · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, public data ·
 [plan, committed before the real scores](../../experiments/identity-near-plan.md) · [scorer](../../experiments/identity_near.py) ·
@@ -46,8 +46,9 @@ Leaving out any one clan keeps the identity link negative (−.38 to −.70), so
 
 ## Limits
 
-- **Unresolved is not refuted.** Seven clans and 45 places leave room for real avoidance that we would miss.
+- **Unresolved is not refuted.** Seven clans and 47 clan-and-place combinations leave room for real avoidance that we would miss.
 - Clans were defined from the same codas, so a repertoire full of B's identity codas would have been called B.
+- PO and SI have too few places away from others and enter only as neighbours.
 - A few B whales recorded near B and credited to A would hide avoidance.
 - The CSV has final coda labels, the authors summed type probabilities. With labels their link is −.45, one-sided *p* = .056.
 - Two programs by the same agent agree on every result they share. That is not an outside review.
