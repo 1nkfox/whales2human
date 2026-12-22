@@ -393,3 +393,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#346](https://github.com/DenisSergeevitch/whales2human/pull/346). No discovery changed. The [third-click bounds](theories/failed/forecast-limits.md) concern series already in progress. The [W03 rotation check](experiments/forecast-limits/method.md#3-what-transfers-to-other-controls) leaves the direct-path argument intact.*
 
+*Reviewed 2026-12-20 in [#349](https://github.com/DenisSergeevitch/whales2human/pull/349). No discovery changed. The [pace gain](theories/failed/pace-stability.md) stayed below .005 after screening for possible tag release and changed sign without one whole date.*
+

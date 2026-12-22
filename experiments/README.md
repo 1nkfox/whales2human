@@ -7012,3 +7012,26 @@ for [T-346](../theories/failed/forecast-limits.md). Run
 Expect best gains of 0.954 and 1.949 ms against context. The optional
 transfer separates 106 other cases from the 644 birth rows.
 
+## Pace stability
+
+[T02 · #349](../theories/failed/pace-stability.md) · [Plan](pace-stability-plan.md)
+
+Follow [One more mark](#one-more-mark) for Python 3.11+, xlrd 2.0.2,
+the 29 files outside the repository and the variables D, P and O.
+The two parent readers check all files. Only S01 development decisions
+enter the following calculations. From the repository root run
+
+```sh
+"$P" -I experiments/pace_stability.py "$D" > "$O/stability.txt" 2> "$O/stability.log"
+"$P" -I experiments/pace_stability_check.py "$D" > "$O/alternate.txt" 2> "$O/alternate.log"
+"$P" -I experiments/verify_pace_stability.py "$O/stability.txt" "$O/alternate.txt"
+```
+
+Expect 51 matching scenarios and 38 deletions preserving every date,
+none with nonpositive gain. Two other deletions remove a date and one
+reverses the gain. Both logs identify excluded lines 3227 and 3228.
+The first log gives all eight original decisions on 16 April.
+The score files list counts and four losses for the parent, fixed fits,
+refit, zero margin, seven screened dates and 40 refitted omissions.
+No manual matching is required.
+
