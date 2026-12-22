@@ -8,6 +8,11 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
+[Testing both next starts](../failed/rhythm-roles.md) gave worse
+held-date predictions when the model knew whether the preceding
+five clicks were 1+1+3. Only one date supported a comparison of
+paired pitch changes with five marks of each kind.
+
 [Start order at click four](../failed/onset-order.md) also lost to B's
 own rhythm. In 32 of 40 pairs scored in both directions, both series
 shortened their intervals. [Holding dates and opening classes fixed](../../experiments/onset-order/shape.md)
@@ -70,6 +75,11 @@ The [turn and call forecast](../failed/section-support.md) lost on four of five 
 In a [two-tag timing check](../failed/click-order.md), both recorders put click three after the other start in 19 of 28 pairs. One date supplied 26 pairs. The second tag ruled out no additional clicks. Order alone missed every simulated shift of 10 ms or less.
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
+
+[Across a common gap](../failed/quiet-clock.md) close endings and
+restarts each exceeded local timing controls by less than three
+percentage points. A common beat predicted both returns with 925 ms
+error vs 899 ms for a shared period with separate starting times.
 
 ## Does the cue predict reply tempo?
 
@@ -181,3 +191,7 @@ In a [glider example](glider.md), a single pixel changed the only flagged return
 ## Can both timing laws stay the same?
 
 At one decision, a gain in predicting who starts first can coexist with identical distributions for each role's own next start, including when it comes second. The [two-wait comparison](../../experiments/margin-timing.md) keeps 84% of a screened gain that way. Repeating the same rules after each start breaks the equality. Test the complete sequence with independently identified callers, observed second entries and a shared-activity control.
+
+## How much of a co-onset excess needs specific caller labels?
+
+On the selected S01 recordings used in [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), [bounds over all relabelings](../../experiments/co-onset-limits.md) preserve a pooled half-second excess above the independent shift mean if overlapping codas must have different labels and the number of labels stays limited. The trend across halves can reverse. To distinguish common activity from a response, identify callers independently and forecast the next mark against both callers' recent timing.
