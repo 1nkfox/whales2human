@@ -1305,6 +1305,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#966](https://github.com/DenisSergeevitch/whales2human/pull/966). No discovery changed. [Paired movement forecasts](theories/failed/motion-links.md) lose to the training median on previously used dates.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #267](https://github.com/DenisSergeevitch/whales2human/pull/267). No discovery changed and the progress bar is unchanged. [Does a run of identical codas silence the others?](theories/failed/stereotyped-run.md) is retired: corrected gain −0.00127 on 2/7 dates (frozen −0.00122 on 2/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#968](https://github.com/DenisSergeevitch/whales2human/pull/968). No discovery changed. [Hiding one click](theories/failed/hidden-beats.md) failed to forecast the next three gaps' best residual balance reliably and supplies no evidence of an actual missing click or a recipient.*
 
 *Reviewed 2026-12-21 in [#974](https://github.com/DenisSergeevitch/whales2human/pull/974). No discovery changed. [Second recorder returns](theories/current/second-return.md) demonstrate sensitivity of a return annotation. No caller assignment or W03 entry timing revised.*
