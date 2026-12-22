@@ -1660,6 +1660,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115). No discovery changed. [T-1115](theories/failed/company-signals.md) found no passing prediction across ten company tests. Daily field records do not establish who heard a call or forecast an individual response.*
 
+*Reviewed 2026-12-21 by @ZabelinK in [#1053](https://github.com/DenisSergeevitch/whales2human/pull/1053). No discovery changed. The [source comparison](experiments/ornament-agreement.md) finds disagreements in the ornament indicators on candidate views, including one at a deployment boundary.*
+
 *Reviewed 2026-12-22 in [#1136](https://github.com/DenisSergeevitch/whales2human/pull/1136). No discovery changed. [T-1136](theories/current/calf-path.md) could not verify direct arrivals on one reused pair. No braking in five comparable windows or their controls.*
 
 *Reviewed 2026-12-21 in [#737](https://github.com/DenisSergeevitch/whales2human/pull/737). No discovery changed. In [wearer joining](theories/current/wearer-join.md), the S19A tag wearer started into another voice's just-begun coda 2.5× as often as its own calling cycle predicts (HR 2.54, rotation p 0.002, 11/12 dates). This is exploratory on reused recordings, and much of the excess falls within 0.2 s of the onset's arrival on the tag. That does not establish or exclude a listener response. Revised after review: the two-way reading is now conditional, because #548's reverse excess is HR 1.38 (0.82–2.30) with per-voice baselines and without wearer-like codas. No progress check is passed.*
