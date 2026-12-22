@@ -2083,3 +2083,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328). No discovery changed. [Silence or a shared schedule?](theories/current/silence-or-schedule.md) tested the lead of [T-1229](theories/current/companion-stop.md) before and after a companion stops clicking. The frozen rule gives no verdict on nine dates (13 ends vs 8.82 after the stop, 3 vs 2.45 before), and the result depends on dives whose start may be the other whale's clicks. No progress check moves.*
 
+*Reviewed 2026-12-22 in [#1341](https://github.com/DenisSergeevitch/whales2human/pull/1341). No discovery changed. [One-second coda warning](theories/failed/own-start.md) failed on the later dates. The immediate association also appears for nonfocal starts and cannot establish preparation or revise [W03](discoveries/paired-starts.md).*
