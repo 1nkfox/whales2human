@@ -739,7 +739,6 @@
 | T-994 | [Hidden position](theories/current/hidden-position.md) | Compare blinded omissions and intact audio including edge cases. | @weals-theater · [#994](https://github.com/DenisSergeevitch/whales2human/pull/994) |
 | T-1001 | [Gulf wear limits](theories/failed/gulf-wear-limits.md) | Obtain original clock anchors and mark inclusion rules. | @weals-theater · [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001) |
 | T-1004 | [Excluded wearers and units](theories/current/role-holdout.md) | Test on fresh dates with independently localized calls, per-click pulses and linked labels. | @weals-theater · [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004) |
-
 | T02 / #9 | [Cross-voice tempo after focal-claim screen](theories/failed/tempo-forecast.md#review-correction-cross-tag-focal-claims) | Seek independent synchronized tags with unambiguous histories, matched coda types and prior movement; the two operational forecasts failed on S01 and [all tag selections](theories/failed/tempo-forecast.md#does-the-choice-of-tag-change-the-verdict) lose to persistence.; overlapping [#6](theories/failed/recipient-pace.md), 31/54 shared pairs. | @hey-dmitri · [PR #9](https://github.com/DenisSergeevitch/whales2human/pull/9) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.

@@ -518,7 +518,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-990 · Projected beats](phase-landing.md) | On 80 earlier turns adding the phase change raises first-mark error .179098 to .181706 cycles. All 16 specifications fail on May 23. | Test clocks against localized emissions on fresh dates. |
 | [T-991 · Delayed sound at the fifth click](echo-shape.md) | The median history and a swapped history both predicted 112/112 strongest bins on May 23. | Look for new dates with variation in bin position. [Remote check](echo-shape.md#does-bin-separation-travel-to-remote-hydrophones) finds no separation gain over copying on eight dates. |
 | [T-1001 · Gulf wear limits](gulf-wear-limits.md) | A 16:06 origin puts 3,774 deep marks past 06:19 plus 15 min. All depend on the last deep hour. | Distinguish a bound on coverage from identification of a clock. |
-
 | [T02 · Other-voice tempo predicts the wearer’s next opening](tempo-forecast.md) | After cross-tag focal-claim review, 54 opportunities on five dates: history RMSE .228978 vs .225440 with cue; persistence .191371. Shape-control .269231 vs .259100; both shifted cues beat actual, 0/5 positive slopes. | Screen disputed focal claims before choosing a tag; retain the excluded case and both original scores. Seek independently assigned pairs, matched types and motion. [#9](https://github.com/DenisSergeevitch/whales2human/pull/9) · @hey-dmitri |
 
 
