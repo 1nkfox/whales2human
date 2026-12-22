@@ -12,7 +12,7 @@ from statistics import mean, median
 DIGEST = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
 
 
-def audit(path):
+def audit(path, include_unlabelled=False):
     if sha256(path.read_bytes()).hexdigest() != DIGEST:
         raise ValueError("Wrong S01 file")
     vectors = defaultdict(list)
@@ -35,7 +35,8 @@ def audit(path):
             continue
         (unit, call_type, name), = labels
         if (len(unit) == 1 and unit.isalpha() and call_type and "NOISE" not in call_type
-                and len(name) == 4 and name.isdecimal() and int(name) not in {0, 9999}):
+                and (include_unlabelled or (len(name) == 4 and name.isdecimal()
+                                            and int(name) not in {0, 9999}))):
             batches[(unit, call_type, len(gaps) + 1), day].append((gaps, name))
 
     all_days = defaultdict(set)
@@ -43,26 +44,44 @@ def audit(path):
     slow_days = defaultdict(set)
     peers = defaultdict(set)
     max_slow_ratio = None
+    slow_groups = []
     for (group, day), rows in batches.items():
-        caller_count = Counter(name for _, name in rows)
-        enough = sorted(name for name, count in caller_count.items() if count >= 2)
-        for pair in combinations(enough, 2):
-            peers[group, pair].add(day)
+        if not include_unlabelled:
+            caller_count = Counter(name for _, name in rows)
+            enough = sorted(name for name, count in caller_count.items() if count >= 2)
+            for pair in combinations(enough, 2):
+                peers[group, pair].add(day)
         if len(rows) < 8:
             continue
         middles = [median(gaps[i] for gaps, _ in rows) for i in range(group[-1] - 1)]
-        remaining = [gaps for gaps, _ in rows if all(center <= 2 * gap <= 3 * center
-                                                    for gap, center in zip(gaps, middles))]
+        remaining = [(gaps, name) for gaps, name in rows
+                     if all(center <= 2 * gap <= 3 * center for gap, center in zip(gaps, middles))]
         if len(remaining) < 8:
             continue
         all_days[group].add(day)
-        *head, last = [mean(column) for column in zip(*remaining)]
+        *head, last = [mean(column) for column in zip(*(gaps for gaps, _ in remaining))]
         if 10 * max(head) < 13 * min(head):
             even_days[group].add(day)
             ratio = last / median(head)
             max_slow_ratio = ratio if max_slow_ratio is None else max(max_slow_ratio, ratio)
             if 10 * last > 13 * median(head):
                 slow_days[group].add(day)
+                if include_unlabelled:
+                    slow_groups.append((group, day, len(rows), len(remaining), ratio,
+                                        Counter(name for _, name in remaining)))
+
+    print("screened calls", sum(map(len, batches.values())))
+    print("screened stratum-dates", len(batches))
+    print("evaluable stratum-dates", sum(map(len, all_days.values())))
+    print("even opening stratum-dates", sum(map(len, even_days.values())))
+    print("maximum last/opening ratio on an evaluable even opening", max_slow_ratio)
+    print("slow stratum-dates", sum(map(len, slow_days.values())))
+    if include_unlabelled:
+        print("Post hoc geometry only: IDN screen omitted")
+        for (unit, call_type, clicks), day, before, after, ratio, ids in sorted(slow_groups):
+            print(f"{unit} {call_type} {clicks} clicks {day}: n={after}/{before}, "
+                  f"ratio={ratio:.6f}, retained IDN counts={dict(sorted(ids.items()))}")
+        return
 
     eligible = set()
     for group, day in batches:
@@ -73,12 +92,6 @@ def audit(path):
     scored = [(day, pair) for (group, pair), days in peers.items() if len(days) >= 3
               for day in days if (group, day) in eligible]
 
-    print("screened calls", sum(map(len, batches.values())))
-    print("screened stratum-dates", len(batches))
-    print("evaluable stratum-dates", sum(map(len, all_days.values())))
-    print("even opening stratum-dates", sum(map(len, even_days.values())))
-    print("maximum last/opening ratio on an evaluable even opening", max_slow_ratio)
-    print("slow stratum-dates", sum(map(len, slow_days.values())))
     print("slow strata", sum(bool(days) for days in slow_days.values()))
     print("slow stratum-date count by stratum (nonzero)", sorted(len(days) for days in slow_days.values() if days))
     print("slow-qualified test stratum-dates", len(eligible))
@@ -93,4 +106,7 @@ def audit(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    audit(parser.parse_args().source)
+    parser.add_argument("--include-unlabelled", action="store_true",
+                        help="Post hoc geometry audit with only the IDN screen omitted")
+    args = parser.parse_args()
+    audit(args.source, include_unlabelled=args.include_unlabelled)

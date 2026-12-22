@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. [Historical Dominica coverage](theories/current/slow-ending-caller.md) yielded zero slow-ending cells among 51 adequately sampled cells, so there was no caller comparison.
+*Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 
 *Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls with a slow ending. A separate result covers Dominica calls without a slow ending: there it stays alike for some seconds within one caller. Both are exploratory.*
 

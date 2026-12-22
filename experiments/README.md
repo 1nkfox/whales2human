@@ -35606,7 +35606,15 @@ python -IB experiments/slow-ending-caller/run.py PATH_TO_DOMINICA_CODAS
 python -IB experiments/slow-ending-caller/check_support.py PATH_TO_DOMINICA_CODAS
 ```
 
-Expect 1,508 screened calls, 177 stratum-dates and 51 cells with enough calls to judge geometry. The independent decimal recount finds 14 even openings, with a maximum last-gap ratio of 1.13414634. Both programs find zero slow endings among evaluable cells and zero scored pairs.
+Expect 1,508 screened calls with eligible caller IDs, 177 stratum-dates and 51 cells with enough calls to judge geometry. The independent decimal recount finds 14 even openings, with a maximum last-gap ratio of 1.13414634. Both programs find zero qualifying slow-ending cells and zero scored pairs under the frozen screen.
+
+Replay the post hoc geometry check with only the caller ID screen removed:
+
+```sh
+python -IB experiments/slow-ending-caller/check_support.py PATH_TO_DOMINICA_CODAS --include-unlabelled
+```
+
+Expect 4,546 calls, 471 stratum-dates and three slow-ending cells among 130 evaluable cells. Every retained call in the three qualifying cells has `IDN=0`. The script reports sample sizes after and before geometry trimming, the last-gap ratio and the retained IDN counts for each qualifying cell.
 
 ## Good hunt
 
