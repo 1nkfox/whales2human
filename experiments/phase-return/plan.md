@@ -34,3 +34,13 @@ or retire. Overlapping cases, no formal significance. Check phase without
 shared starts, timing ±2 ms, and date breakdown. Verify case rows by
 independent decimal enumeration. Run run.py INPUT_DIR > OUT then
 check.py INPUT_DIR OUT with python3 -I. Print REC and source line identifiers.
+
+## Sensitivity after first phase pass
+
+Only 9/16 disruptions had a usable next pair (3 old wins). Before any tempo
+scores, add an exploratory phase pass with baseline tolerance .15 P and
+displacement at least .10 P. Keep the original recovery band and controls.
+For a sensitivity to missed marks define quiet as no other role starting
+strictly after B's last start up through issue except A. Also isolate cases
+with a third role seen in the preceding eight seconds. REC coverage uses
+any role. Shuffle only the tested pair in both analyses.
