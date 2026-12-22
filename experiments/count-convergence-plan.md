@@ -78,3 +78,19 @@ subset in start order for paths. Report support losses. Check
 chronology and count the primary contrasts again separately using
 the pinned parent selector and explicit enumeration. Do not tune
 cutoffs. Run python -I experiments/count_convergence.py "$D".
+
+## Post-score diagnostics
+
+The registered early and May path contrasts were negative. Two paths
+(085a 1720 and sw143a_Coda_7 row 22) reached final gaps of 16 and
+18. None of 81 paths strictly narrowed at every step. Check leverage
+by removing each path in turn and, separately, the two named examples.
+With all paths retained replace the size of shrinkage by a bounded
+score (+1 closer, 0 tied, −1 wider) on both actual and reference.
+Also tabulate the nonincreasing sequences with a strict net decrease,
+and condition descriptively on unequal starting counts for both tests,
+keeping identical starts in each reference. Count uncertainty from
+the same three resolutions. No change of primary endpoint or decision.
+Check that timing-only eligibility is unchanged after hiding later
+onsets and the target's gaps. Compare every primary and resolution row
+with the pinned #1170 parser and separately enumerated controls.
