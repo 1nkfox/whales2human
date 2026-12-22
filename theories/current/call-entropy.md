@@ -2,6 +2,8 @@
 
 **In all seven Pacific clans the next call is easier to guess than repeats alone allow.** Order takes 0.28 to 0.69 bits off the 1.9 to 3.2 bits of a call. With every repeat cut out, the true order is still 0.10 bits a call below shuffled ones (z = 11, second program z = 10.5). **But nothing in it points forward as a grammar would.** Read backward, the records look the same.
 
+**Corrected the same day:** a missed click turns a six into a five among sixes and makes such order too. With calls one click apart cut out, 0.029 bits remain (z = 4.0), clear in three clans of seven (SH, SI, FP) and near zero in PO, REG and RI. So "all seven" holds for the tables and not surely for the whales.
+
 2026-12-23 · exploratory, on spent tables · test 1 passed, test 2 did not · @boris-timofeenko · [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805) · [Plan](../../experiments/call-entropy/plan.md) in [6bdcd1e](https://github.com/boris-timofeenko/whales2human/commit/6bdcd1e377f68fc234fbee69ff69a8f54db96731), before any order was scored · [Output](../../experiments/call-entropy/results/)
 
 ## Why ask
@@ -46,9 +48,11 @@ Looked at after the score.
 - **Not only drift within minutes.** Shuffles in blocks of four leave 0.053 bits (z = 7.4).
 - **Not made by our letters.** With click counts alone 0.053 bits (z = 9.7).
 
+- **Partly near-equal calls.** Neighbours one click apart were cut to one call, and forbidden in the shuffles. With click counts as letters the order then takes 0.029 bits in place of 0.053. By clan: SH 0.059, SI 0.071, FP 0.048, PALI 0.022, PO 0.004, REG 0.000, RI −0.004. The cause may be missed clicks or whales that vary a call by a click. This check came from [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813).
+
 **The simplest reading:** a whale moves back and forth among a few calls that go together for a while. That is a set of the moment and not a sentence. Slow change shorter than four calls, or groups of whales heard by turns, would look the same.
 
-**Next decisive test.** Single callers of another clan. Frozen: with repeats cut out, A B A is more common than in shuffles inside blocks of ten, and the record does not differ from itself read backward at p < .025.
+**Next decisive test.** Single callers of another clan. Frozen: with repeats and neighbours one click apart cut out, A B A is more common than in shuffles inside blocks of ten, and the record does not differ from itself read backward at p < .025.
 
 ## What to preserve
 

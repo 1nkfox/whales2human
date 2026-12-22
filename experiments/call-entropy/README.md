@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy, pandas and SciPy. Inputs: the Pacific table of 
 python3 -I experiments/call-entropy/score.py S02.csv S19A.csv --real     # also --count --planted
 python3 -I experiments/call-entropy/check.py S02.csv
 python3 -I experiments/call-entropy/attack.py S02.csv S19A.csv
+python3 -I experiments/call-entropy/miscount.py S02.csv                 # neighbours one click apart cut out
 ```
 
 Expect +0.0956 bits a call beyond repeats (z 11.0) and p 0.52 for the direction in the Pacific.
