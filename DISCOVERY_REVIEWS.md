@@ -1990,6 +1990,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1279](https://github.com/DenisSergeevitch/whales2human/pull/1279). No discovery changed. The [T-515 audit](theories/failed/buzz-ceiling.md) bounds one adjustment on reused pairs. It supplies no independent listener evidence.*
 
 *Reviewed 2026-12-20 in [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321). No discovery changed. The [glider example](theories/current/glider.md) had one projected collision and no independent source identities. Moving one centre a pixel changed the outcome.*
+
+*Reviewed 2026-12-22 ([#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289)). No discovery changed. In Dominica, the late gaps of [W04](discoveries/fourth-click.md)’s sharp sevens [repeat across bouts](discoveries/fourth-click-tails.md) (.085 against .225 for real neighboring calls merged). Accidental merging is an unlikely main source. Selective merging and a longer coda type remain open, and the recordings are reused.*
+
 2026-12-22 · [#1248](https://github.com/DenisSergeevitch/whales2human/pull/1248) · No discovery changed. [T-1248 Two minutes after one buzz](theories/failed/same-buzz.md) increased error on three deployments separate from #1241. The later-peak contrast reversed in a small separated-window check. No verified listener response or progress change.
 *Reviewed 2026-12-20 in [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305). No discovery changed. The [calf depth forecast](theories/failed/jocasta.md) failed against existing motion. The 133a time discrepancy concerns a different deployment from the five-click discovery.*
 *Reviewed 2026-12-20 in [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365). No discovery changed. [The Azores break forecast](theories/failed/azores-angles.md) lost on four dates after restricting inputs to earlier columns.*
