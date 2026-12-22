@@ -2,6 +2,8 @@
 
 sonar_on.py clall.txt --plan   counts, spread and power on wrong clocks only; the true clock is never scored
 sonar_on.py clall.txt          the same, then the score and its checks
+sonar_on.py clall.txt --drop shared.txt   post hoc: the score without the onsets listed on two tags
+                               (shared.txt: local output of check.py --rows)
 
 Rules and thresholds: plan.md. Needs numpy.
 """
@@ -104,13 +106,15 @@ def residual(v, tag, t):
 
 
 class Table:
-    def __init__(self, clicks, dates, strict=False, gate=GATE, speed=SPEED):
+    def __init__(self, clicks, dates, strict=False, gate=GATE, speed=SPEED, drop=()):
         self.dates, self.clicks = dates, clicks
         rows = []
         for date, clock in dates.items():
             for b, ob in clock.items():
                 mine = []
                 for t, z in openings(*clicks[b], strict):
+                    if (b, round(t, 1)) in drop:
+                        continue
                     when = t - max(0.0, z - gate) / speed + ob
                     near = [a for a, oa in clock.items() if a != b
                             and clicks[a][0][0] + oa <= when <= clicks[a][0][-1] + oa]
@@ -144,7 +148,7 @@ class Table:
 
     def slope(self, c, keep=slice(None)):
         rc = residual(c, self.tag, self.t)[keep]
-        return rc @ self.ry[keep] / (rc @ rc) if rc @ rc > 0 else np.nan
+        return rc @ self.ry[keep] / (rc @ rc) if rc @ rc > 1e-9 else np.nan
 
 
 def null(table, draws=DRAWS):
@@ -154,7 +158,7 @@ def null(table, draws=DRAWS):
 
 def report(name, table, draws, plan):
     n = len(table.rows)
-    print(f"\n== {name}: {n} dives, {len(set(table.tag))} whales, {len(set(table.date))} dates")
+    print(f"\n== {name}: {n} dives, {len(set(table.tag))} tags, {len(set(table.date))} dates")
     moved = null(table, draws)
     b0 = np.array([table.slope(c) for c in moved])
     b0 = b0[np.isfinite(b0)]
@@ -175,6 +179,15 @@ def report(name, table, draws, plan):
 def main():
     plan = "--plan" in sys.argv
     clicks = read(sys.argv[1])
+    if "--drop" in sys.argv:
+        with open(sys.argv[sys.argv.index("--drop") + 1]) as f:
+            words = [line.split() for line in f if " s, onset " in line]
+        drop = {(w[0], float(w[1])) for w in words}
+        assert drop, "no onsets listed: make this file with check.py --rows"
+        print(f"post hoc: {len(drop)} onsets with clicks listed on two tags left out")
+        report("PRIMARY without them", Table(clicks, MEASURED, drop=drop), DRAWS, False)
+        report("SECOND SET without them", Table(clicks, MEASURED | NOMINAL, drop=drop), 1000, False)
+        return
     primary = Table(clicks, MEASURED)
     cue = primary.cue()
     print("date                 dives  companion clicking / silent (of these: under water / near the surface)")
@@ -197,7 +210,11 @@ def main():
     for d in MEASURED:
         k = primary.date == d
         print(f"  {d:20s} {k.sum():3d} dives  {primary.slope(c, k):+7.1f} m   without it {primary.slope(c, ~k):+6.1f} m")
-    print("\nper whale"); [print(f"  {w} {np.sum(primary.tag == w):3d} dives {primary.slope(c, primary.tag == w):+7.1f} m") for w in np.unique(primary.tag)]
+    print("\nper whale (a dash: the cue never changed)")
+    for w in np.unique(primary.tag):
+        k = primary.tag == w
+        one = primary.slope(c, k)
+        print(f"  {w} {k.sum():3d} dives " + (f"{one:+7.1f} m" if np.isfinite(one) else "      -"))
     print("\nsound or movement? mean residual depth by the companion's state")
     for s in ("clicking", "under water", "near the surface"):
         k = where == s
