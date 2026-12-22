@@ -1150,3 +1150,20 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#954](https://github.com/DenisSergeevitch/whales2human/pull/954). No discovery changed. [Last-quarter timing](theories/failed/rear-transfer.md) lost to no change on earlier data and on both May dates.*
 
 *Reviewed 2026-12-22 · @admitricks · PR unassigned. No discovery changed. The [T02 veto](theories/failed/veto.md) lost to own history and rotated cues on reused dates. No progress check changed.*
+
+*Reviewed 2026-12-21 in [#957](https://github.com/DenisSergeevitch/whales2human/pull/957). No discovery changed. [T-957 · Assigning two pulse estimates](theories/failed/pulse-pairs.md) found a small, uncertain advantage on a masked measurement task. No biological or listener outcome.*
+
+*Reviewed 2026-12-21 in [#958](https://github.com/DenisSergeevitch/whales2human/pull/958). No discovery changed. On the printed drawings and clocks, the [Azores buzz test](theories/failed/azores-strokes.md) failed to beat the other whale’s own history on either date. The [22 December checks](experiments/azores-strokes/audit.md) show that moving both b clocks five minutes later reverses that comparison on 10 August. The buzz still loses to shared history there. No listener check or other progress level changes.*
+
+*Reviewed 2026-12-21 in [#961](https://github.com/DenisSergeevitch/whales2human/pull/961). No discovery changed. [Local contrasts](theories/current/local-contrasts.md) show a shortfall in dates with both cue and outcome variation. All seven questions remain open.*
+
+*Reviewed 2026-12-21 in [#964](https://github.com/DenisSergeevitch/whales2human/pull/964). No discovery changed. [T-964](theories/current/opening-effort.md) reuses six scored dates and compares hypothetical future designs. No new response was tested.*
+
+*Reviewed 2026-12-21 in [#965](https://github.com/DenisSergeevitch/whales2human/pull/965). No discovery changed. [T-965](theories/current/linked-answers.md) constrains achievable scores on reused cases. Conditional bounds and synthetic changes provide no new observations.*
+
+*Reviewed 2026-12-21 in [#966](https://github.com/DenisSergeevitch/whales2human/pull/966). No discovery changed. [Paired movement forecasts](theories/failed/motion-links.md) lose to the training median on previously used dates.*
+
+*Reviewed 2026-12-21 in [#968](https://github.com/DenisSergeevitch/whales2human/pull/968). No discovery changed. [Hiding one click](theories/failed/hidden-beats.md) failed to forecast the next three gaps' best residual balance reliably and supplies no evidence of an actual missing click or a recipient.*
+
+*Reviewed 2026-12-21 in [#974](https://github.com/DenisSergeevitch/whales2human/pull/974). No discovery changed. [Second recorder returns](theories/current/second-return.md) demonstrate sensitivity of a return annotation. No caller assignment or W03 entry timing revised.*
+

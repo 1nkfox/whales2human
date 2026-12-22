@@ -6017,6 +6017,10 @@ by date (upper tail 0.2626). Concordance and mirrored change were
 inconclusive. Direct copying and a later [exchange test](exchange-plan.md)
 failed. No manual matching. Keep all detailed outputs private.
 
+## T-964 Equal recording hours for quick openings
+
+[Plan](opening-effort/plan.md), [replay and equal-time simulations](opening-effort/), [interpretation](../theories/current/opening-effort.md). The design uses #62 on the seven S01 development views only. S19A is a cluster check. Treat simulated budgets as scenarios.
+
 ## Paired opening test
 
 [Plan](paired-opening-plan.md) · [analysis](paired_opening.py) · [results](../theories/current/paired-opening.md).
@@ -20536,4 +20540,292 @@ Subset rows give dates, cases and losses. PA short requires both
 calls short. Gains show wins, mean, central 95% limits and omission
 range. Expect MAE .020293 against no change .016377 earlier.
 The second command checks 115 full and 85 disjoint cases.
+
+## Assigning two pulse estimates
+
+[T-957](../theories/failed/pulse-pairs.md) · Use [S120](../SOURCES.md#s120-dominica-pulse-intervals) and NumPy. Run `python3 -IB experiments/pulse_pairs.py /path/to/IPI_dataset.xlsx`. Expect 7,272 later pairs on 22 dates, accuracy .5174131 vs .5053336 for interpolation. Add `--misses` for all cases where interpolation alone was correct in that comparison. Add `--round9` separately for the exploratory precision check.
+
+## T-958 Azores buzzes and stroke marks
+
+[Result](../theories/failed/azores-strokes.md) ·
+[Advance plan](azores-strokes/plan.md) ·
+[Boundary, movement and clock checks](azores-strokes/audit.md) ·
+[Source S300Z](../SOURCES.md#t-958-use-of-s300z)
+
+Use Python 3.12 with NumPy 2.4.6 and pypdf 7.4.2. Keep the original
+[Oliveira thesis](https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content)
+outside the repository. The reader checks its SHA-256 before parsing.
+From the root, with D set to an external input directory, run
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S300Z"
+curl -fLsS https://repositorio.uac.pt/server/api/core/bitstreams/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content -o "$D/S300Z/oliveira.pdf"
+python3 -I experiments/azores-strokes/check.py
+python3 -I experiments/azores-strokes/replay.py "$D/S300Z/oliveira.pdf"
+```
+
+Expect the synthetic checks to pass, then JSON with the verdict
+`retire specified update on drawings`. Add `--details` for every
+miss by zero-based grid number and all 49 clock settings. The
+ordered errors are B alone, shared history, buzz, opposite sign and
+future buzz. The shared and buzz errors are 6.1623 and 6.2106 on
+222, then 8.6907 and 8.5905 on 228. The rotation tail is 0.687.
+Add `--without-a-strokes` for the independent reader’s initial
+interpretation. It omits only the three A stroke rates in the shared
+models. The corresponding buzz errors are 6.1604 and 8.3592. This
+is a post-score check.
+
+### Which marks entered?
+
+The [reader](azores-strokes/figures.py) uses the paths in PDF pages
+50 and 54. The manual choices are the four panel labels, tick values,
+colour keys and time origins recorded in the plan and reader.
+No tracing or installation of an external research notebook is
+needed. Printed time resolution is coarse. The table gives seconds
+per horizontal drawing unit on the acoustic and motion panels, then
+the marks retained inside each panel and Table II.I duration.
+Ignore ink outside either bound. Coincidences count extra stroke
+fills with identical centres, then extra fills with identical times.
+Other marks can overlap visually without sharing an exact centre.
+
+| Tag | Seconds per unit | Buzz / coda fills | Stroke fills | Coincidences |
+| --- | ---: | ---: | ---: | ---: |
+| 222a | 37.2 / 33.3 | 129 / 61 | 3,015 | 72 / 2,346 |
+| 222b | 84.9 / 46.2 | 200 / 167 | 3,914 | 136 / 3,215 |
+| 228a | 116.9 / 112.3 | 274 / 117 | 6,843 | 439 / 6,210 |
+| 228b | 85.3 / 76.7 | 239 / 0 | 4,908 | 241 / 4,244 |
+
+The rows above report **extra** marks per group. Counting every
+member of a group with a shared time gives 2,890, 3,774, 6,699 and
+4,733 stroke marks, respectively. Repeat this count by giving
+`check.py` the same PDF argument as `replay.py`.
+
+**Why is 228b blank for codas?** We checked the drawing again after
+scoring. In the section containing 228b, all 1,912 curve commands
+form 239 filled circles and 239 outlines. Every one is grey. There
+are zero orange colour settings for either fills or outlines.
+The other 24 closed, filled paths have straight sides and belong
+to the red seafloor squares drawn for both panels. A second parser
+grouped shapes by horizontal position, without relying on the
+section break. It also found 239 grey circles on 228b and 117 orange
+ones on 228a. The [reader](azores-strokes/figures.py) now stops if
+the shape count or colour check fails.
+
+Oliveira’s [Tables III.I and III.II](../SOURCES.md#t-958-use-of-s300z)
+list 228a among the animals producing codas and omit 228b. There
+is no 228b count there to verify. The tables give 62, 294 and 171
+codas on 222a, 222b and 228a, exceeding the 61, 167 and 117 orange
+marks we found. Coda history is therefore a measure of printed ink
+only. Its indicators on 228b are all zero. We cannot infer silence.
+
+The initial parser stopped because it expected a fill and its
+outline to have exactly the same centre. They agree in number
+and order. Outlines sit about half a drawing unit left and up,
+nearly a minute horizontally on the coarsest panel. We verified
+that displacement and used only the planned fills. A blue search
+vertex is the start or endpoint of a straight segment. A new
+drawing command that repeats a depth path’s previous endpoint adds
+no new depth measurement.
+
+The red line of Figure II.6 is continuous through each frame.
+The last labelled hour on 222b is 8, with a frame extending to
+9 hours. Only the initial 358 minutes overlap 222a. No stretching.
+Median absolute depth differences in metres below use the same
+four-minute boundaries for every shift on a tag. Read the acoustic
+panel at the stated offset relative to the motion panel. Of 25
+offsets from −12 through +12 minutes, zero alone minimized the
+difference in each case. A tie extending beyond ±2 minutes would
+have failed.
+
+| Tag | Boundaries | −12 min | Printed | +12 min |
+| --- | ---: | ---: | ---: | ---: |
+| 222a | 87 | 388.65 | 8.98 | 420.28 |
+| 222b | 86 | 365.69 | 12.58 | 277.80 |
+| 228a | 217 | 340.77 | 13.95 | 306.30 |
+| 228b | 211 | 197.21 | 8.58 | 183.53 |
+
+Both right-hand panels use the depth values printed on their left
+neighbours, applied to the long ticks on each panel's own axis. A
+second reading put zero at the next short tick on Figure II.1 for
+222a and 228b. That gave 20.17 and 39.81 m at zero shift. Including
+the instant the overlap ends on 228a gave 218 points and 13.70 m.
+We reproduced these differences. A separate reading of the PDF
+drawing commands confirmed all 25 offsets on each tag using the
+long ticks and excluding the right endpoint as above. All readings
+picked zero. Forecasts use only Figure II.6 depths.
+
+### Which decisions entered?
+
+The [scorer](azores-strokes/replay.py) starts with all B grid times
+inside its duration. Exclude in order. The 52-minute span covers
+28 minutes of earlier marks and 24 minutes through the end of the
+future control. Use frame limits without selecting on later activity.
+
+| B | Grid | Outside paired span | No A search vertex | B shallower than 100 m | Kept |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 222a | 94 | 17 | 22 | 11 | 44 |
+| 222b | 227 | 150 | 24 | 16 | 37 |
+| 228a | 299 | 94 | 83 | 46 | 76 |
+| 228b | 218 | 13 | 70 | 50 | 85 |
+
+No additional frame or history-depth exclusions. All 183 rows with
+a buzz and 59 without had follow-up depth ink. The change in B’s
+stroke rate between the two blocks before A’s cue, without / with
+a buzz, was −1.42 / +0.36 on 222a, +0.56 / −0.25 on 222b,
++1.31 / −0.17 on 228a and −0.67 / +0.45 on 228b. B could already
+be changing its effort. These are descriptive checks.
+
+### Independent calculation
+
+OpenAI Codex designed the test, implemented the parser and scored
+the two dates. Grok checked the source and wrote an independent
+implementation from the PDF and the plan. Both calculations gave
+the same sample sizes, all five errors on each date, hindsight
+bounds and date gains at all 49 clock settings when using the same
+features. Each also reproduced the other reading of A’s history.
+At the printed times the two implementations matched all 242
+decisions, buzz flags and observed rates exactly under each reading.
+All 1,210 forecasts and 242 buzz residuals agreed within 10⁻¹⁰
+per reading. This checks the calculations on the same drawings.
+
+The simulated rotation tail differed (0.687 versus 0.678). The
+replay takes positive shifts to the right and draws in order of
+B within date as planned. Shifting left and drawing in order of A
+reproduced the second value. To check without randomness we also
+counted every shift combination. Form the 44 × 37 sums of the
+two wearer gains on 10 August and the 76 × 85 sums on 16 August.
+For each sum from the first date, count sums from the second whose
+combined total reaches the observed one. This gives 7,146,285 of
+10,516,880. That check followed the disagreement. It does not
+replace the advance comparison or add an encounter.
+
+## Local contrasts
+
+[T-961 plan](local-contrasts-plan.md) · [Report](../theories/current/local-contrasts.md)
+
+Under external D place [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S58B/codasp.csv and S58B/codamd.csv](../SOURCES.md#s58b-spectral-labels)
+and all 27 [S04 May sheets](../SOURCES.md#s04-may-recordings)
+named in [inputs.sha256](inputs.sha256). Both commands check the
+input hashes. Tested with Python 3.14.6, NumPy 2.5.5 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/local_contrasts.py "$D"
+python3 -IB experiments/local_contrasts_check.py "$D"
+```
+
+Counts show triples, dates, recordings, distinct source rows and
+singleton dates removed. Day rows show date, triple count, then
+five pair counts with different cues. These count same date, same
+recording, six distinct rows, any extra match on end status, and
+different outcome. Coverage gives totals and dates with at least
+one such pair. Case rows give date, tag, recording, source lines,
+end status, cue, outcome and losses for history, augmented, constant,
+swap and optionally zero. Selected rows give dates, dates with
+different outcomes, mean losses and mean slope. Gains against each
+control include central 95% limits and omission limits where defined.
+
+Expect 606 same-date late-switch pairs, 58 local pairs with six
+rows, zero with different outcomes. No earlier panel has five dates
+with joint variation. The separate check compares 352 losses to 1e−9.
+
+## T-965 When an answer enters another forecast
+
+[Plan](reused-outcomes-plan.md), [pinned parent code and replay](linked-answers/), [limits and counterexamples](../theories/current/linked-answers.md). Repeated inputs constrain achievable scores on S01 and S19A even without fixing outcome totals.
+
+## Motion links
+
+[T-966 plan](motion-links-plan.md) · [Report](../theories/failed/motion-links.md)
+
+Under external D place [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment)
+and [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files in S06
+for tags 106a, 114a, 119a, 061b, 078a, 085a, 090a, 091a, 097a,
+100a, 103a and 115b from [the sensor list](translator/sensors.sha256).
+Both scripts check the input hashes. Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/motion_links.py "$D"
+python3 -IB experiments/motion_links_check.py "$D"
+python3 -IB experiments/motion_links.py "$D" --omit-maximum
+python3 -IB experiments/motion_links_check.py "$D" --omit-maximum
+```
+
+Optionally pass the sensor list path as the second positional argument.
+Selection on stderr gives proposed, retained and exclusions. False
+uses all 137 windows, True the first of each prior opening (106).
+Summary rows give panel, thinning, key, windows, dates, mean absolute
+errors for history, added cue, training median, persistence and
+substitution, standardized slope, date wins against history, weakest
+lower resampling and omission bounds, and verdict. Day rows give count,
+errors and slope. Bounds list lower then upper resampling limits,
+minimum then maximum omitted gains for history, median, persistence
+and substitution in that order. Miss rows show largest loss increase
+over history, date, P and A CSV lines, outcome and both forecasts.
+
+Expect primary pressure overlap 0.069416 to 0.069674, all 16 retired.
+The separate check reports 274 windows counting history, 2,192 main
+and 1,696 thinned observations across the 16 outcomes, and 49,536
+and 29,760 substitutions within 1e−8.
+
+## Hiding one click
+
+[T-968 plan](hidden-beats-plan.md) · [Report](../theories/failed/hidden-beats.md)
+
+Use D for [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues)
+and P for [S02 Pacific v2](../SOURCES.md#s02-pacific-codas). Use original
+files outside the repository. SHA-256 checked. Tested with Python 3.14
+and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/hidden_beats.py "$D" "$P"
+python3 -IB experiments/hidden_beats_check.py "$D" "$P"
+```
+
+Day and summary rows identify the test archive and key. False marks
+the full, unthinned sample. Error columns follow history, with cue,
+constant, repeat and shift, then the standardized cue slope. Summaries
+also show counts, days beating history, minimum lower bound, minimum
+omission gain and verdict. Bounds list four lower, four upper, four
+omission minima and four maxima in control order, skipping the augmented
+column. Miss rows report largest deterioration against history, date,
+line counting the header, target and two predictions. Support rows
+show both panels and the earlier test-only reading. The checker's
+binary counts give positive calls and dates with variation.
+
+Expect best .155164 against .155151 shifted on S02 and .142641
+against .127233 constant on S01. Fifteen failures, two unsupported
+questions. Check 126,072 comparisons across the same 17 tasks.
+
+## Second recorder returns
+
+[T-974 plan](second-return-plan.md) · [Alignment](second-return-extra-plan.md) · [Precision](second-return-clock-plan.md) · [Report](../theories/current/second-return.md)
+
+Under an external D place [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment)
+and [S58B/codasp.csv and S58B/codamd.csv](../SOURCES.md#s58b-spectral-labels).
+The readers verify SHA-256 digests. Use Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/second_return.py "$D"
+python3 -IB experiments/second_return_check.py "$D"
+python3 -IB experiments/second_return_marks.py "$D"
+```
+
+Expect 278 clean anchor pairs. Offset rows give candidate, unique,
+fitted and displaced counts. Panel rows give eligible triples, dates
+and singletons omitted. Case columns after date give P/A/B lines,
+alternate A/B lines, B agreement status, opposite credit, cue, both
+outcomes and both sets of losses (history, added, constant, replaced
+cue and optionally zero). Count the header as one. Scores give view
+0 or 1, varying dates, nonmodal cue and target counts and date means.
+Gain columns after view and control index give mean, central 95%
+limits and omission range. The second calculation checks 1,370
+losses within 1e−9.
+
+Distance columns give short and long line, count difference, best
+maximum error in ms and number of passing alignments for A and B
+origins. Precision rows give allowed offsets in ms. Expect 55
+ordered comparisons, 38 unordered. Lines 2033 and 2318 miss the
+A-origin limit by 0.0026 ms. Two unordered matches depend on the
+onset correction under the stated rounding assumption.
 

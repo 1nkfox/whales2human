@@ -17,6 +17,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Pause warning](end-warning.md) | A recent pause helped rank returns on both May dates. With a 250 ms lead it hurt on one. Test continuous coverage. |
 | [T02 · Two-tag pause](two-tag-pause.md) | Separate the warning from B’s own call. The three remaining exclusive warnings fit inside 5 ms of a boundary. |
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
+| [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T03 · Endings](endings.md) | [All 77 birth successors](birth-layers.md) can be recovered from timing. Check caller identity independently. Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
 | [T-395 · Roles and arrival difference](role-arrival.md) | In one two-tag recording the arrival difference went with the role label, for calls numbered 1 on one tag. One pair clears the allowance for tag motion and 37 of 41 recordings gave no contrast. Localize the same calls independently on an array. |
@@ -179,5 +180,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-936 · Gap position and acceleration](motion-transfer-test.md) | The first gap beat unordered timing on only one of two omitted dates. Add new dates with synchronized motion and identified roles. |
 | [T-946 · Other numbered roles](role-transfer.md) | Pooling additional roles makes two forecasts testable and both lose to constants. Seek independent dates for the five sparse role 2 forecasts. |
 | [T-949 · Catch-up forecast](catch-up-forecast.md) | The catch-up shape gained only +0.003 nats per start on held-out dates (weak or mixed; exploratory). Within activity clusters −0.0007, a sign set by one tag-date. Freeze the score for new tags with same-cluster risk sets co-primary. |
+| [T-961 · Local contrasts](local-contrasts.md) | None of seven forecasts allows both cue and outcome to differ within the same recording on five dates without row reuse. Seek independent recordings with repeated opportunities. |
+| [T-965 · When an answer enters another forecast](linked-answers.md) | Save input IDs and paired forecasts at issue time on independent dates. |
+| [T-974 · Second recorder returns](second-return.md) | Five versus seven marks changed an opening ratio by 3.55 log units. Check the two internal marks on 31 March audio. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
