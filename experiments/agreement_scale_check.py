@@ -34,6 +34,7 @@ total = {d: sum(mix[d].values()) for d in day}
 mean = lambda v: sum(v) / len(v)
 
 found, switch, curve = defaultdict(list), defaultdict(list), defaultdict(lambda: defaultdict(list))
+one_clock = defaultdict(list)            # post hoc: the day comparison only inside one file
 for c in calls:
     others = [o for o in episode[c["ep"]] if o["who"] != c["who"]]
     just = [o for o in others if 0 < c["t"] - o["t"] <= 5]
@@ -55,6 +56,10 @@ for c in calls:
     w = [(len(e) / len(day[c["day"]][e[0]["ep"]]), agree(e)) for e in rest]
     found[c["day"]].append((agree(just), agree(away), sum(a * b for a, b in w) / sum(a for a, _ in w),
                             mean([mix[d][c["form"]] / total[d] for d in day if d != c["day"]])))
+    near_rest = [e for e in rest if e[0]["tape"] == c["tape"]]
+    if near_rest:
+        w = [(len(e) / len(day[c["day"]][e[0]["ep"]]), agree(e)) for e in near_rest]
+        one_clock[c["day"]].append((agree(just), agree(away), sum(a * b for a, b in w) / sum(a for a, _ in w)))
     mine = [o for o in episode[c["ep"]] if o["who"] == c["who"] and o["t"] < c["t"]]
     if mine:
         last, heard = max(mine, key=lambda o: o["t"])["form"], max(just, key=lambda o: o["t"])["form"]
@@ -99,3 +104,7 @@ for k in sorted(curve):
     low = int(k) if k < 1e9 else 0
 both = [d for d in curve[5] if all(len(curve[k][d]) >= 15 for k in (5, 15, 30, 60))]
 print(f"  the same {len(both)} dates up to 60 s:", ", ".join(f"{k:.0f} s {mean([mean(curve[k][d]) for d in both]):.3f}" for k in (5, 15, 30, 60)))
+kept = {d: v for d, v in one_clock.items() if len(v) >= 15}
+print("POST HOC, day comparison only inside one file:", ", ".join(
+    f"{n} {mean([mean([x[i] for x in v]) for v in kept.values()]):.3f}" for i, n in enumerate(names[:3])),
+    f"on {len(kept)} dates, {sum(map(len, kept.values()))} calls")

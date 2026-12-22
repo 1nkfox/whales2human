@@ -14,10 +14,10 @@ Nor did a whale **switch** to what it had just heard more often than to the othe
 | --- | ---: | --- |
 | another caller's call that started in the 5 s before | .516 | +.006 [−.036, +.048], 5/11 dates |
 | other callers' calls of the episode, over 15 s away | .510 | **+.105 [+.031, +.176]**, 8/11 dates |
-| calls of other episodes that day, over 5 min away | .405 | +.014 [−.046, +.080], 4/11 dates |
+| calls of other episodes that day (over 5 min away if in the same file) | .405 | +.014 [−.046, +.080], 4/11 dates |
 | calls of other days | .391 | |
 
-The moment holds .05 of the whole excess, with an interval that ends at .27. The plan called this MOSTLY SETTING if it ended below .5.
+The moment holds .05 of the whole excess, **95% interval −1.08 to .27**. The plan called this MOSTLY SETTING if the upper end lay below .5. The share divides by a small number (.125), so its lower end is loose. Read it next to the raw step of +.006 [−.036, +.048].
 
 **No fading within a minute.** On the 12 dates with enough pairs at each distance, agreement with an earlier call of another voice was .49 up to 5 s, .49 up to 15 s, .49 up to 30 s and .50 up to 60 s (looked at after the result).
 
@@ -27,7 +27,9 @@ The moment holds .05 of the whole excess, with an interval that ends at .27. The
 
 - **Copying one call in ten would usually have shown.** Planted before scoring, it raised the moment above the episode in 37 of 40 worlds, and the switching test found it in 29. Rarer copying could be missed.
 - **Counting calls equally leaves more room.** The largest dates lean toward the moment. With calls equal in place of dates, the step is +3.9 points [−1.7, +7.6], and switching stays at +0.8 [−2.1, +4.4]. We looked at this after the result.
-- **Definitions.** Moments of 3 or 10 s and an episode distance of 30 s give the same verdict. With kinds by click count only, or with a finer limit for a long gap, whales in a moment did not agree reliably more than on other days, so there was nothing to divide. The moment stayed level with the episode or slightly below.
+- **Definitions.** Moments of 3 or 10 s and an episode distance of 30 s give the same verdict. With kinds by click count only, or with a finer limit for a long gap, whales in a moment did not agree reliably more than on other days, so there was nothing to divide: the shares run from −10.07 to .32 and from −8.00 to .31 and mean nothing. The moment stayed level with the episode or slightly below.
+- **An independent recount agrees on the verdict.** @YevgeniyMovsesov's agent [rebuilt the test from the plan text alone](https://github.com/DenisSergeevitch/whales2human/pull/1560) and got .514, .504, .403 and .390 on 1,964 calls, a share of .079 with an upper end of .30, and no reliable switching (907 calls, p .27). The small differences come from rules the plan left open. They are [now written out](../../experiments/agreement-scale-plan.md#rules-the-plan-left-open).
+- **Separate clocks do not matter here.** Files of one date need not share a clock, so the 5 min rule can only work inside a file. With the day comparison kept inside one file (after the result, 1,266 calls, 11 dates), the four values are .503, .507, .395 and .391.
 - **Both halves agree.** Moment and episode are .559 and .545 on the seven development dates, .442 and .450 on the four later ones.
 
 ## What to do with it

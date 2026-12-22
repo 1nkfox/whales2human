@@ -54,7 +54,7 @@ def load(path, rule="plan"):
 class Layout:
     """For every scored call, the weight of all other calls in each of four comparisons."""
 
-    def __init__(self, rows, near=NEAR, far=FAR):
+    def __init__(self, rows, near=NEAR, far=FAR, one_file=False):
         self.rows, n = rows, len(rows)
         t = np.array([r["t"] for r in rows])
         get = lambda k: np.unique([r[k] for r in rows], return_inverse=True)[1]
@@ -71,7 +71,7 @@ class Layout:
             other = (rec == rec[i]) & (who != who[i])
             m = other & (lag(i) > 0) & (lag(i) <= near)
             e = other & (np.abs(lag(i)) > far)
-            d = (date == date[i]) & (rec != rec[i]) & ((file != file[i]) | (np.abs(lag(i)) > APART))
+            d = (date == date[i]) & (rec != rec[i]) & (((file != file[i]) & (not one_file)) | ((file == file[i]) & (np.abs(lag(i)) > APART)))
             if not (m.any() and e.any() and d.any()):
                 continue
             self.idx.append(i)
@@ -184,13 +184,14 @@ def main():
     a.add_argument("--dialogues", required=True)
     a.add_argument("--count", action="store_true")
     a.add_argument("--simulate", type=int, nargs="?", const=100, default=0)
+    a.add_argument("--one-file", action="store_true", help="post hoc: day comparison only inside one file, which has one clock")
     a.add_argument("--part", type=int, choices=(0, 1, 2))
     a.add_argument("--kinds", choices=("plan", "count", "fine"), default="plan")
     a.add_argument("--near", type=float, default=NEAR)
     a.add_argument("--far", type=float, default=FAR)
     a = a.parse_args()
     rows = load(a.dialogues, a.kinds)
-    lay = Layout(rows, a.near, a.far)
+    lay = Layout(rows, a.near, a.far, a.one_file)
     c = Counter(lay.names[d] for d in lay.date[lay.idx])
     print(f"{len(rows)} calls; {len(lay.idx)} have all four comparisons, in {len({rows[i]['rec'] for i in lay.idx})} episodes; by date {dict(c)}; "
           f"{len(lay.dates)} dates with at least {MIN_CALLS}")

@@ -51,3 +51,13 @@ Copying in one call of ten would usually show. A shared state that drifts within
 A second script without shared code. Leave out the best date. Seven development and six later dates apart. Kinds by click count only and with a limit of 1.3, moments of 3 and 10 s. Regular calls and `1+1+3` apart if the switch is found.
 
 Limits: retrospective caller labels, partial annotation, no evidence that a call was heard. Nothing about intent.
+
+## Rules the plan left open
+
+Added on 22 December 2026, after scoring and after the recount by @YevgeniyMovsesov. The text above is unchanged. These rules were already in the code committed with the plan.
+
+- **One view of a call seen twice.** Two rows of one date are the same call if they have the same click count, every gap agrees within 2 ms, and they are either on different tags or in the same episode with starts less than 0.5 s apart. The first row in the file stays.
+- **More than 5 min away.** This applies only inside one file, the part of `REC` before `_`. Files need not share a clock, so calls from another file of the date count without a time condition. The table above did not say so.
+- **X** is the caller's own latest earlier call in the episode. **Y**, the call just heard, is the latest call another caller started in the 5 s before. Only calls with Y different from X count.
+- **Kinds from elsewhere** are those of other callers' calls in the episode more than 15 s away on either side, leaving out kind X. The chance level is the share of them that has the kind the caller then made.
+- **Calls for the switching test** also need all four comparisons. A date needs at least 5 such calls.
