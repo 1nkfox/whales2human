@@ -76,6 +76,25 @@ Also report the unmatched (any pre level) ±12 s single-tag gain, so the
 size of the regression effect is visible. Same recordings, so this is
 not independent of Test 1's dates.
 
+## Closest open PRs (searched before scoring)
+
+Searched open-PR titles and bodies for joint quiet, settling, pitch,
+posture, both tags, external coda, shifted controls and #1112/#454. No
+open PR rechecks #1112 or tests pitch variation after a coda.
+
+- #809 (@weals-theater): a last-click advantage in wearer activity
+  appeared only where shifted controls overlapped another wearer coda.
+  Same lesson (shifted controls can mislead); different outcome and cue.
+- #576 (@Oyshoboy): buzz length did not improve a heading–pitch
+  dispersion forecast. Pitch outcome, but buzz cue, not a shared coda.
+- #1098 (@eugeneasib, the #1112 author): chains of search trains versus
+  time-shifted recordings. Different outcome; shows shift-null limits.
+- #383 (@khakhulin): two-tag click order on the same March 31 pair.
+  Same date, different question.
+
+This section was added after the first plan commit and before any new
+number was computed.
+
 ## What this cannot exclude
 
 Shared stimuli, synchronized swimming and wearer clicking are untouched.
