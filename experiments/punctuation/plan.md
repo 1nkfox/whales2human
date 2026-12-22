@@ -31,3 +31,15 @@ free intercept, clip. Need .002 equal-date saving with positive
 coefficient and gains on most dates, at least 20 positives across
 four days and direction retained in secondary checks. Check removal
 of each date. Overlap, shared activity and segmentation are rivals.
+
+## After seeing development results
+
+137/139 at six or more vs 270/720 at five. One gap is implausibly
+short. Rebuild with decimal CSV times, test every gap >=10 ms,
+inspect other roles separately and S02 Pacific v2 by length and date
+(no speaker claim). Report a within-day comparison for days with
+both five and longer calls. Also check at the penultimate click
+rather than just click three. Restrict to 50+ ms left, no other
+role through that click. Count joins within 50 ms. This selection
+uses future boundaries and is descriptive only. Verify primary
+held-day predictions separately with augmented least squares.
