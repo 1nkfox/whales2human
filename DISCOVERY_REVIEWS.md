@@ -408,3 +408,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#377](https://github.com/DenisSergeevitch/whales2human/pull/377). No discovery changed. [T-377](theories/failed/rate-direction.md) raised heading forecast error on both dates.*
 
+*Reviewed 2026-12-21 in [#379](https://github.com/DenisSergeevitch/whales2human/pull/379). No discovery changed. [T-379](theories/failed/buzz-bend.md) missed the speed prediction on July 5.*
+

@@ -149,5 +149,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [Opening contour](opening-contour.md) | Direction gained only .002334, lost to repeating B, and reversed under two challenges. | Use independent arrival clocks and new encounters. |
 | [T-369 · A rare coda makes the listener turn](rare-turn.md) | On four later dates, rarity gave no improvement over within-tag shuffles in 20 s turning forecasts (gain −0.00815 on 44 cases from all 22 sensor files; earlier versions on 15 files −0.00806 and +0.00057). | No collision, rarity or tag-set reading passes. Add a caller bearing. |
 | [T-377 Rate direction](rate-direction.md) | Higher forecasts after faster endings increased heading error by 2.04% and 0.84%. | Measure motion around verified sound arrivals on new pairs. |
+| [T-379 Vertical speed](buzz-bend.md) | Larger changes after feeding starts on another tag in 12/18 vs 50% and 3/7 vs 60% on adequate dates. | Check continuous pressure around measured arrivals. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
