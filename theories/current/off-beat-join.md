@@ -8,7 +8,7 @@ comparison no longer separates before from after.
 
 Exploratory, on recordings used many times before. No listener check passes and the progress bar
 stays where it is. @sergekzhr with Claude Opus 5.6 ·
-[#@@PR@@](https://github.com/DenisSergeevitch/whales2human/pull/@@PR@@) · 22 December 2026 · parent [T02](shared-rhythm.md), builds on [T-737](wearer-join.md) ·
+[#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336) · 22 December 2026 · parent [T02](shared-rhythm.md), builds on [T-737](wearer-join.md) ·
 [Plan, frozen before scoring](../../experiments/off-beat/plan.md) ·
 [Challenges chosen afterwards](../../experiments/off-beat/challenges.md) ·
 [Replay](../../experiments/README.md#off-beat-starts)
@@ -71,7 +71,8 @@ hide 30% of the other starts, so the plan was tightened first
 
 **What held.** The off-beat ratio stayed between 1.93 and 2.96 in every variant
 ([all rows](../../experiments/off-beat/results/score.txt)). Its interval reached below 1 in one: leaving
-out the whale tagged on three dates (5151) gave 2.77 (0.76–10.08), where one date supplies 378 of the 722 starts.
+out the whale tagged on three dates (5151) gave 2.77 (0.76–10.08), where one date supplies 378 of
+the 722 starts.
 
 | Variant | Off-beat heard | Heard / not yet heard | On-beat / off-beat |
 | --- | ---: | ---: | ---: |

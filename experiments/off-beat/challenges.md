@@ -21,7 +21,8 @@ weaken the frozen reading. They cannot strengthen it.
 - **Challenge 3 was wrong as first run.** It counted a coda as missing on the first tag even
   when that tag had recorded it and credited it to its *own* wearer. Both tags claim the same
   coda 98 times. The count now sets those aside and fits a clock line to each pair. The first
-  version said 33/75 before and 34/80 after, and is withdrawn.
+  version said 33/75 before and 34/80 after, and is withdrawn. The corrected count was run before
+  this note was committed.
 - **An exact tie.** One onset sits exactly 0.5 s off its beat. The plan includes it as on the
   beat. Floating point put it outside. Fixed in `score.py`; the independent check had it right.
 5. **How hidden would a beat have to be?** The frozen worlds planted a beat weaker than the

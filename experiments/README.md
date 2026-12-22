@@ -33471,7 +33471,7 @@ theory page. No manual steps.
 ## Off-beat starts
 
 [Result](../theories/current/off-beat-join.md) · [Plan and amendment](off-beat/plan.md) ·
-[Later challenges](off-beat/challenges.md) · [#@@PR@@](https://github.com/DenisSergeevitch/whales2human/pull/@@PR@@). Uses the
+[Later challenges](off-beat/challenges.md) · [#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336). Uses the
 [S19A](../SOURCES.md#s19a-retagged-deployment) table and the `Date` column of
 [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against
 [wearer-join.sha256](wearer-join.sha256). Python 3.11 or newer with NumPy, and SciPy for `check.py`.

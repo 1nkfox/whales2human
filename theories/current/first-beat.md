@@ -73,7 +73,7 @@ Freeze the later-due comparison on new synchronized recordings with both callers
 
 If B stays on schedule through late and missing A turns, that favors a shared rhythm. If B shifts with the arrival of A’s unexpectedly early or late click, after accounting for shared events, that favors an onset cue. Repeated starts by B before the earliest possible arrival of A would rule out a reaction to that particular click. To implicate the sound itself, the waveform must improve forecasts beyond arrival time and both histories on new dates. None of these tests alone identifies a recipient or a meaning.
 
-**Tried on existing recordings.** [Sound or beat](off-beat-join.md) ([#@@PR@@](https://github.com/DenisSergeevitch/whales2human/pull/@@PR@@)) compares A's early, late
+**Tried on existing recordings.** [Sound or beat](off-beat-join.md) ([#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336)) compares A's early, late
 and on-time starts at equal time in B's cycle. B started about 2.5 times as often after each. That
 retires a beat readable from A's last two periods. It does not separate a reaction from a moment
 both whales respond to.
