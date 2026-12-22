@@ -20,6 +20,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Joint settling](joint-quiet.md) | Seek more synchronized pairs per date with known third callers. One April window supplies 25 of the 31.25 points above shifted controls. |
 | [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
 | [T02 · Monterey overlap](monterey-overlap.md) | Can a second receiver distinguish missed detections from pauses? Aligned mixtures missed 2.62 points more, below ten. |
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
@@ -229,15 +230,18 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
 | [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
+| [T-1102 · Bursty background and peak detection](coda-1102.md) | Test a locally adaptive detector on independently dated clips with verified background labels, calibrating thresholds on separate recordings. |
 | [T-817 · Pair totals in a five-click coda](coda-817.md) | Compare these contrasts on new dates against a smooth tempo model measured on separate calls with independent timing. |
 | [T-811 · Can the receiver level difference carry to the next click?](coda-811.md) | Repeat on separate synchronized deployments with calibrated hydrophones and verified direct arrivals. Compare against a gain estimated from the full earlier part of the row. |
 | [T-815 · Local continuity in the Dominica catalogue](coda-815.md) | Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training. |
 | [T-820 · Time direction inside a pulse](coda-820.md) | Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction. |
 | [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
+| [T-1095 · Which opening matches the return after an overlap?](coda-1095.md) | Collect new synchronized views with independently localized callers, confirmed breaks in production and follow-up beyond the mark. Keep the same opposition and return rules. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
 | [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
 | [T-691 · Timing error in Pacific ending controls](pivot-stress.md) | One interior 1 ms shift per matched date leaves 11.29 points. Estimate joint timing and segmentation errors from independent annotations. |
+| [T-1106 · Weak stereo neighbours](coda-1106.md) | Use new recordings with timed two-channel injections at known levels and establish sensitivity before revisiting any field candidate. |
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |
 | [T-1008 · Hidden time](hidden-time.md) | Three of five timing candidates beat all controls in mean error on all nine transfers. None clears every lower bound. Test natural omissions. |
 | [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
@@ -267,5 +271,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
 | [T-1022 · Missing marks on seven dates](hidden-dates.md) | Averaging dates equally, all five rules beat the longest gap in May (160 calls) and lost in March (20 calls). Separate edge and middle omissions on audio. |
 | [T-1023 · Orienting a waveform](wave-arrow.md) | Check absolute first differences on new unclipped recordings. The gain over the fourth alone fails the uncertainty check. |
+| [T-168 · Vowel matching between tagged whales](vowel-match.md) | Evidence gap: 27 units on two dates. More simultaneous tag pairs with both wearers spectrally labelled, blind to the other tag. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
