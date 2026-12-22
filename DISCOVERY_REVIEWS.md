@@ -650,3 +650,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #468](https://github.com/DenisSergeevitch/whales2human/pull/468). No discovery changed. The [Taiwan extension](theories/failed/taiwan-pulses.md) lost on all five later dates with targets. Repeated shapes and copied channels cannot identify a listener. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#492](https://github.com/DenisSergeevitch/whales2human/pull/492). No discovery changed. [Sea range](theories/failed/sea-range.md) rules out a simple delay shortcut on controlled transmissions. No whale response was measured.*
+

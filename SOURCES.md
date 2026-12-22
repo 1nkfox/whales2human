@@ -405,6 +405,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @vezmenov · [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456) | [T02 / #456](theories/failed/four-channel-pace.md) | [S63W](#s63w-watkins-database). Reuse the archive from [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). Select all 39 four-channel coda groups on nine dates. Test paths, clocks, timing forecasts and single-channel displacement. [File list](experiments/four-channel.sha256). No archive material bundled. |
 | 2026-12-21 | @vezmenov · [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462) | [T02 / #462](theories/current/mariana.md) | [S462M](#s462m-mariana-detections). Join two reference lists by UID and score next-gap timing for detector 1 on 14 Pm110 events. Compare angular uncertainty and alternate alignments. [Hashes](experiments/mariana.sha256). No source files included. |
 | 2026-12-21 | @vezmenov · [PR #468](https://github.com/DenisSergeevitch/whales2human/pull/468) | [T02 / #468](theories/failed/taiwan-pulses.md) | [S468T](#s468t-taiwan-audio). Check copies and channels on 114 WAVs. Derive recurrent pulse shapes and time the next matching mark in 64 clips. [Hashes](experiments/taiwan.sha256). |
+| 2026-12-21 | @weals-theater · [#492](https://github.com/DenisSergeevitch/whales2human/pull/492) | [T-492](theories/failed/sea-range.md) | [S492G](#s492g-controlled-transmissions) measured delays and GPS range for 31 disjoint within-trial changes, previous trends and shifted controls. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3448,6 +3449,12 @@ reads successive colored marker runs as candidate tracks on
 19 July 2007. Uses separate fill, outline and connecting path
 coordinates for 15 s bearing forecasts. Public report. No reuse
 license assumed. No figure, waveform or point list redistributed.
+
+## S492G Controlled transmissions
+
+**Guy Gubnitsky and Roee Diamant**, [Dynamic programming-based range-depth estimation of sperm whale echolocation clicks using a two-element array](https://doi.org/10.1016/j.apor.2026.105075), *Applied Ocean Research* 171, 105075 (2026). [Project CETI release](https://github.com/Project-CETI/Sperm_whale_localization/tree/cc24c43284ac3bacfaa36bf073da4d8af551f0a0), revision cc24c43 (2025). The [sea experiment driver](https://github.com/Project-CETI/Sperm_whale_localization/blob/cc24c43284ac3bacfaa36bf073da4d8af551f0a0/SW_localize_Sea_Experiment.m) identifies the GPS ranges. [The field calculation](https://github.com/Project-CETI/Sperm_whale_localization/blob/cc24c43284ac3bacfaa36bf073da4d8af551f0a0/Functions/Evaluate_Emissions.m) scales measured delays from milliseconds. No separate repository data license identified. Link only, no source files or code redistributed.
+
+[T-492](theories/failed/sea-range.md) uses Ranges_GT.mat and TDOA_measured.mat for Exp_260, Exp_470 and Exp_790 ([hashes](experiments/sea-range.sha256)). We independently compare changes in median absolute delay to changes in GPS range within each trial. No locations, simulated arrivals, reference delays or trial labels enter the predictor.
 
 ## Adding credit
 

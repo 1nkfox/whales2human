@@ -227,5 +227,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-318 Depth forecast errors](depth-spread.md) | Every constant positive widening after a buzz lost in three experiments. | Calibrate by dive phase on new pairs. |
 | [T-339 · A feeding buzz is a cue for another whale's next minute](buzz-copy.md) | Positive on three of seven dates, and one pair diving in step carried the pooled +0.0265. With the recipient held fixed, no whale led (p = .24). | A pooled time-reversed score reuses the forward minute pairs with the roles swapped and cannot show direction, so hold the recipient fixed. The 7.5% bound holds only for a planted model in which every whale copies every other. Check separation before treating simultaneous tags as companions. |
 | [T01 · Feeding buzz and turning back toward a layer](buzz-turnback.md) | The cue increased Brier loss from .129758 to .131573 across four distinct tag pairs. | Test received sound and actual separation on new paired days. |
+| [T-492 · Sea range](sea-range.md) | Typical delay magnitude tracked GPS direction in 13/31 groups vs 23/31 for the previous GPS trend. | Separate paths and calibrate reference error. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -13097,3 +13097,26 @@ lines after `REVIEW` after the reviews. Everything before `REVIEW` is
 byte-identical to the revision reviewed. Add `--fast` for a quick pass
 with fewer draws and different tails.
 
+## Sea range
+
+[T-492 results](../theories/failed/sea-range.md) · [Plan](sea-range-plan.md)
+· [S492G](../SOURCES.md#s492g-controlled-transmissions) · [SHA-256](sea-range.sha256).
+From the root, fetch only the six measured delay and GPS files outside
+the checkout. Python 3.14.6 was used. No MATLAB code is run.
+
+~~~sh
+D=$(mktemp -d)
+src=https://raw.githubusercontent.com/Project-CETI/Sperm_whale_localization/cc24c43284ac3bacfaa36bf073da4d8af551f0a0
+while read -r digest name; do
+    mkdir -p "$D/$(dirname "$name")"
+    curl -fsSL "$src/$name" -o "$D/$name"
+done < experiments/sea-range.sha256
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/env/bin/python" -I experiments/sea_range.py "$D"
+~~~
+
+The script checks all hashes. Expect 11, 10 and 10 groups, delay score
+sums +1, −4 and −1 vs previous GPS trend +3, +6 and +6. Verdict fail.
+No manual choices, simulated data, GPS coordinates or cached models.
+
