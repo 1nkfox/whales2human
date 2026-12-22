@@ -9564,6 +9564,16 @@ of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
 
+## T-1244 · Onset and form
+
+[Question and input links](../theories/failed/onset-and-form.md) · [Plan](onset-and-form-plan.md) · [Date scores](onset-and-form-dates.csv) · S19A, S06. Python 3.13 with NumPy 2.3.5.
+
+```sh
+python3 -I experiments/onset-and-form.py /path/to/retagged.csv
+```
+
+755/3,923 bins contained a focal start. Brier rose from 0.121324 to 0.121485. Own history beat other history on 12 dates for each form measure.
+
 ## T-865 lead placebo for wearer joining
 
 [T-865](../theories/current/lead-placebo.md) · [plan](lead-placebo-plan.md) · [#865](https://github.com/DenisSergeevitch/whales2human/pull/865).
