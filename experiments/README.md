@@ -15742,3 +15742,26 @@ In order of steady, latest and opening predictions expect mean errors
 .307233, .396741, .474674 and .255130, .501208, .394944. The check
 rebuilds all 1,744 original and millisecond rows including swaps.
 
+## Coda label disagreement
+
+[T-674 report](../theories/failed/label-dispute.md) · [Original plan](label-dispute-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+- [Beguš et al. S58B](../SOURCES.md#s58b-spectral-labels) for handv and autovbycoda on focal rows. Place codamd.csv and codasp.csv in `$D/S58B/`.
+- [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture) for sensor history before onset. Place swYY_TAGprh10.mat in `$D/S06/`.
+
+Use the twelve S06 v2 files in [the pinned manifest](translator/sensors.sha256) matching the [plan](label-dispute-plan.md), with their original filenames. Rename the S19A table to `retag.csv`. The log includes data row, exposure, outcome, two predictions and history for every case. The independent checker derives labels from the automatic per-click strings and refits on those histories.
+
+```sh
+python3 -IB experiments/label-dispute.py "$D" > "$D/label-dispute.txt"
+python3 -IB experiments/label-dispute_check.py "$D" "$D/label-dispute.txt"
+```
+
+Brier loss fell from 0.051669 to 0.051127 on 723 codas but the coefficient was negative in every fold.
+

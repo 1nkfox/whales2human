@@ -292,5 +292,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-668 · If both return, which comes first?](both-return.md) | Opening similarity raised error on 77 pairs. Four later pairs. | Avoid reuse and localize three sources. |
 | [T-669 Turn memory](turn-memory.md) | 59.33% by date vs 64.35% always switching. Only 39/174 segments could change score under fixed transition counts. | Check both date weighting and local spacing. |
 | [T-671 · Opening after a pause](restart.md) | Steady timing beat the opening ratio .307233 to .474674 on 815 S02 calls and .255130 to .394944 on 60 S03 calls. | Check independently marked continuations, including short gaps and overlaps. |
+| [T-674 · Coda label disagreement](label-dispute.md) | Brier loss fell from 0.051669 to 0.051127 on 723 codas but the coefficient was negative in every fold. | Ask blind raters to classify the same localized recordings including uncertain and mixed cases on new dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

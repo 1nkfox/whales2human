@@ -819,3 +819,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#671](https://github.com/DenisSergeevitch/whales2human/pull/671). No discovery changed. The [opening after a pause](theories/failed/restart.md) test failed on two archives. It forecasts spacing after click five. Existing ending and click-count results stand.*
 
+*Reviewed 2026-12-21 in [#674](https://github.com/DenisSergeevitch/whales2human/pull/674). No discovery changed. [Coda label disagreement](theories/failed/label-dispute.md) failed its predicted direction on nine reused dates.*
+
