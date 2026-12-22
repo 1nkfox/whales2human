@@ -1430,6 +1430,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1112](https://github.com/DenisSergeevitch/whales2human/pull/1112). No discovery changed. [T02 · Joint settling](theories/current/joint-quiet.md) by @eugeneasib. One April window supplies 25 of the 31.25 points above shifted controls.*
 
+*Reviewed 2026-12-22 in [#1410](https://github.com/DenisSergeevitch/whales2human/pull/1410). No discovery changed. [T-1410](theories/failed/id-distance.md) Retire this gate.*
+
 *Reviewed 2026-12-21 in [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066). No discovery changed. [T-1066](theories/failed/spectrum-posture.md) — The test concerns a caller label rather than a paired start.*
 
 *Reviewed 2026-12-22 in [#1441](https://github.com/DenisSergeevitch/whales2human/pull/1441). No discovery changed. [T-1441](theories/failed/id-candidates.md) The 90% inclusion requirement failed.*
@@ -2311,5 +2313,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1362](https://github.com/DenisSergeevitch/whales2human/pull/1362). No discovery changed. [Can the first click tell a companion to leave?](theories/current/first-click-cue.md) counts 38 joint starts of hunting on nine reused dates, twice as many as by luck. In 14 the second whale had left before the first click of the pair. A third whale had clicked before in 3 of them, 6 cannot be checked for lack of a clock, and 5 have no earlier click on any tag of the date. In 24 it could have heard it, and that small excess rests on one trio. The planned claim that the click is not the cue failed. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
+*Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
 
 *Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
