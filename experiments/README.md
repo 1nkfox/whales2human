@@ -38469,3 +38469,27 @@ to .701, 2.216, 1.993 and .696 s. Direction rows name B's tag.
 Recording pair rows name the omitted pair. Each prints retained cue
 rows, reset wins against cycle and the four mean errors.
 
+## T-746 Buzz recency
+
+[Plan](buzz-recency-746-plan.md) · [Matching checks](buzz-recency-check.md) · [Report](../theories/failed/buzz-recency-746.md)
+
+Use the unmodified [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata in an external directory D. Python 3.14.7,
+rdata 1.0.0, NumPy 2.5.5 and pandas 3.1.2. The scorer imports the
+T-368 tag and clock definitions, checks SHA-256 and needs no manual
+decisions or other input.
+
+```sh
+python -I experiments/buzz_recency_746.py "$D/Supplementary_data.Rdata" --rows
+```
+
+Expect 104 greedy pairs and 47 wins. Equal deployment score .42454,
+bounds .32753–.43014 on 106 pairs of maximum total size. Case fields
+are B tag, recent and older B row names, corresponding last A row
+names, flagged minute count, A and B directions (+1 deeper, −1 up,
+0 level), previous B flag, matching cost, disjoint subset indicator,
+recent then older outcomes in metres and three win scores. Outcomes
+in order are change in absolute travel, next absolute travel and the
+earlier change. Summary columns follow that order. Bounds show maximum
+pair count then minimum and maximum wins.
+
