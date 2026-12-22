@@ -18718,3 +18718,31 @@ on 4,738 cases trained only on earlier years. The second calculation
 uses Cholesky solves and the two eigenspaces of the equal-correlation
 matrix. It checks every prediction and recomputes the means.
 
+## Bounds at the fifth mark
+
+[T-853](../theories/failed/pulse-range.md) · [Plan](pulse-range-plan.md).
+A is the original [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+retagged CSV. Both scripts verify the ledger hash. Use Python 3.10+
+and NumPy 1.22+ at the repository root.
+
+```sh
+python3 -IB experiments/pulse_range.py "$A"
+python3 -IB experiments/pulse_range_check.py "$A"
+python3 -IB experiments/pulse_range_test.py
+```
+
+Read the four errors as baseline, added, upper bound and clipped
+baseline for gain. For change the last two columns are training
+median and the last-change fit. True denotes trimming. Expect 832
+rows, 794 after trimming. Compare all 12 dates and the mean of
+each column. Full gain errors begin .041775380, .005888220,
+.004054107 and .024343015 ms. Full change errors are .039684140,
+.038039194, .021322825 and .021908271 ms. The checker also omits
+each date before refitting.
+
+After the [receiver-ranking review](https://github.com/DenisSergeevitch/whales2human/pull/853#discussion_r5002091029)
+the checker reports 47 sentinel rows on sw103a and no changed
+receiver in 14 dates. Three synthetic tests require no CSV. They
+check a false winner, a tie and a date with one eligible row after
+the cross-tag duplicate check.
+

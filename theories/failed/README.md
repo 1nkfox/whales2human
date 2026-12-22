@@ -360,5 +360,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-847 · Rhythm identifies a moved shared mark](copied-mark.md) | 66.69% at 10 ms versus 52.69% for midpoint, below 70% on six dates. | Check signed offsets against independently resolved clicks. |
 | [T-848 · Two recordings and two dates](two-recordings.md) | The two-day gain was 0.39 points against a two-point target. | Retire this rule. Match duration and caller coverage across days. |
 | [T-852 · Six gap correlations](gap-covariance.md) | Year-weighted agreement with Pacific types was 61.82% vs 62.46% with a single shared correlation. | Keep the shared control. Freeze labels before testing independent recordings. |
+| [T-853 · Bounds at the fifth mark](pulse-range.md) | The upper bound and training median beat the added cues on 832 rows from 12 dates. | Recover pulse estimates on both receivers on new dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
