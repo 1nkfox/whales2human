@@ -66,3 +66,53 @@ python3 -IB experiments/id_pulseshape.py ../inputs ../research-id-verifier/exper
 python3 -IB experiments/id_pulseshape_score.py ../inputs/pulseshape.npz > ../inputs/shape.txt
 cmp ../inputs/shape.txt experiments/id-pulseshape-counts.txt
 ```
+
+## Both IDs and dates excluded from fitting
+
+[Follow-up plans](id-pulseshape-unseen-plan.md) · [Unseen folds](id-pulseshape-unseen.txt) · [Type controls](id-pulseshape-type.txt) · [Peak diagnostic](id-pulseshape-peak.txt)
+
+After the score above, hold out both candidate IDs and both dates
+while fitting the pair rule. Each candidate must occur on both dates.
+Compare each later clip with each earlier gallery, averaging scores
+within the earlier ID. Equal weight per later ID, then date pair,
+then ID pair. Award ties half credit. This is a new task. It supplies
+the correct name among two and is not an open-set recognition rate.
+
+Across ten folds covering four ID pairs, forced choice gave 79.85%
+for normalized audio gaps, 75.28% for the original verifier, 76.55%
+for waveform, 77.82% for magnitude and 79.14% with earlier sound.
+The waveform rule accepted 45.11% of true and 20.55% of false
+matches when tested separately at .80. Requiring two clips per
+ID per date retained seven folds across three ID pairs. Waveform
+scored 72.66%, below rhythm at 73.83%.
+
+In a further diagnostic, the frequency of the query's catalogue
+type in each earlier gallery alone scored 75.56%. Restricting
+queries and galleries to 1+1+3 retained three pairs and seven
+folds. The unrestricted training clips still exclude both IDs and
+both dates. Rhythm fell to 56.05% and waveform tied the original at
+73.33%. The earlier-only fitting sensitivity additionally drops
+training dates after the query.
+
+The single strongest 2–5 ms autocorrelation lag gave 93.09% on that
+same-type comparison. **It failed independent acceptance.** Using
+.80 for each name accepted 18.52% of true and 12.96% of false
+matches. The 5560/5561 pair alone gave 80.66% forced accuracy and
+38.89% false acceptance. Its earlier median lags differed by just
+0.045 ms. Both pairs containing 5727 had median gaps of at least
+0.578 ms and no .80 acceptances, true or false. Direct comparison
+to the closer median gave 87.07%. Accepting within 0.10 ms instead
+gave 65.74% true and 15.31% false acceptance.
+
+A #1544-style check dropped both sides of any detected exact
+nonconstant 1,102-sample block match across all 231 clips. Only
+126 clips remained including training examples. Only 5560/5561
+still supported a same-type comparison. Peak forced accuracy was
+80%, false acceptance 30%. Annotation may itself use pulse spacing.
+These reused catalogue labels are not independent validation.
+
+```sh
+python3 -IB experiments/id_pulseshape_unseen.py ../inputs/pulseshape.npz
+python3 -IB experiments/id_pulseshape_type.py ../inputs/pulseshape.npz ../inputs/S01/DominicaCodas.csv
+python3 -IB experiments/id_pulseshape_peak.py ../inputs/pulseshape.npz ../inputs/S01/DominicaCodas.csv
+```
