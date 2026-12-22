@@ -42,3 +42,16 @@ both outcomes. Check grouping both FORK dates, drop-one-day
 refits, five and twelve seconds and alternate tree labels. These
 are tests of annotation sequences with overlapping histories,
 not prospective replication, real-time listening or causation.
+
+## After primary results
+
+62/116 negative slopes, 25/329 switches, 13/180 after matched
+other-role histories. Drift and instability both raised loss.
+Test one forecast per run (at third), compare training prevalence,
+unscaled binary columns and pooled calls to equal-day scores.
+Check how often a new other cue actually arrived during the
+current series or since its predecessor ended. For cue reuse
+retain only first forecast per cue. Also restrict to no overlap
+(cue completed before current onset). Check 1+1+3 separately.
+Reconstruct clocks and histories using decimal times and compare
+with augmented least squares. No additional dates or primary tests.
