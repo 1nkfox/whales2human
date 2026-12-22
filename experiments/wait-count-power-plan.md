@@ -90,3 +90,29 @@ pass at β = 0 spans 36.75% to 51.5%. The two-gate rule's false pass
 stays at or below 5% at 8 dates × 20 decisions (4.5%), 12 × 10 (3.75%)
 and 12 × 20 (3.5%); it exceeds 10% at 6 × 3 (12.5%) and 8 × 3 or 5
 (11.25%).
+
+## Correction protocol · 2026-12-22, after the first grid
+
+The [first report](https://github.com/IvanMihienko/whales2human/blob/696853ebaa291d7497cb81eba76c9f3788046b05/theories/current/wait-count-power.md)
+contradicted the reading rule: it recommended a schedule despite four
+null rates above 10%. Withdraw that recommendation. The rule applies
+across the entire grid, not just to the offending cells. This is a
+correction on seen results, not a second preregistration.
+
+- The intended pool is exactly #1327 `screen`. Issue at A start + 600 ms;
+  the next marked B start must be in **(0, 10] s after issue**, not
+  (0.6, 10] s. The lower bound in the prose above was wrong. Both
+  original programs used the former; 29/110 waits are at most 0.6 s.
+  This is not a forecast of the probability of a response.
+- Replay the literal planned noise SD 1.4238. Keep the first run with
+  residual SD fitted on the pooled rows (1.4203 rounded) separately.
+  Use the same draws, estimator and thresholds. Neither variant includes
+  #1327’s permutation test; neither can calibrate that full test.
+- Print null counts and pointwise 95% Wilson Monte Carlo intervals and
+  enforce the global stop before any sizing. Keep all raw simulation
+  summaries outside the checkout for audit. Check all 24 null counts
+  by a separate event reader and direct least squares on the same draws;
+  retain the earlier seed-777 check as a numerical check only. Also flag
+  samples with a rank-deficient training fold; keep them in the original
+  denominator and bound passes by treating them all as failures. No
+  substitution of a new test, data set or power target.
