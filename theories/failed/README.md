@@ -387,5 +387,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-941 · Sound at the tag](sound-at-the-tag.md) | Exposure saved 1.1 cm against schedule over seven deployments. Repeating the last depth change beat it by 1.20 m. | Align individual transmissions with local measurements and movement before the sound. |
 | [T-945 · Holding out wearers](wearer-transfer.md) | At fixed model weights the order average edged the first gap on 46 alternate windows. | The ranking reverses with one example per earlier wearer call. |
 | [T-951 · Spectra and gap pairs](duet-shape.md) | Nearest-pair cue lost to timing controls, angle cue to a median. | Require fresh dates with independent role assignments. |
+| [T-954 · Last-quarter timing](rear-transfer.md) | No change beat the cue on ten of twelve earlier dates and both May dates. | Test fresh encounters with longer calls and controls for the final gap. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

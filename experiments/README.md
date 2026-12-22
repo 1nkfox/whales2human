@@ -20509,3 +20509,29 @@ agreeing within 1e−9. The checker shares reading and history and
 independently selects triples, constructs both geometry outcomes,
 new controls and spectral contrasts and fits in unscaled units.
 
+## Last-quarter timing
+
+[T-954 plan](rear-transfer-plan.md) · [Report](../theories/failed/rear-transfer.md)
+
+Set R to [S19A retag.csv](../SOURCES.md#s19a-retagged-deployment),
+and put the 27 May spreadsheets from [S04](../SOURCES.md#s04-may-recordings)
+under external D following [inputs.sha256](inputs.sha256).
+Both readers check the source digests. Use Python 3.14, NumPy
+2.5.5 and xlrd.
+
+```sh
+python3 -IB experiments/rear_transfer.py "$R" "$D"
+python3 -IB experiments/rear_transfer_check.py "$R" "$D"
+```
+
+An optional third argument locates a copy of inputs.sha256.
+The disjoint flag precedes each date, count and number of distinct
+cue values. Loss indices 0–7 are history, cue, donor, strong history,
+strong cue, strong donor, training median and no change, followed
+by standardized cue slopes. Misses identify the two indices compared,
+recording, row numbers, gap counts, cue, outcome and eight losses.
+Subset rows give dates, cases and losses. PA short requires both
+calls short. Gains show wins, mean, central 95% limits and omission
+range. Expect MAE .020293 against no change .016377 earlier.
+The second command checks 115 full and 85 disjoint cases.
+

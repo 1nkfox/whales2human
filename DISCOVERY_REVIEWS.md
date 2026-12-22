@@ -1147,3 +1147,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#951](https://github.com/DenisSergeevitch/whales2human/pull/951). No discovery changed. [Spectra and gap pairs](theories/failed/duet-shape.md) loses to timing controls or training medians on reused dates. No identified listener.*
 
+*Reviewed 2026-12-21 in [#954](https://github.com/DenisSergeevitch/whales2human/pull/954). No discovery changed. [Last-quarter timing](theories/failed/rear-transfer.md) lost to no change on earlier data and on both May dates.*
+
