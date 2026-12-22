@@ -2517,3 +2517,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#568](https://github.com/DenisSergeevitch/whales2human/pull/568). No discovery changed. [T-568](theories/failed/search-jitter.md) increased error over shared history on three of four reused dates. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#610](https://github.com/DenisSergeevitch/whales2human/pull/610). No discovery changed. [Matching search clicks](theories/current/shared-search.md) left the caller uncertain. With one caller per bout the turn forecast lost to holding direction on all four contributing dates. No listener check passed.*
+
