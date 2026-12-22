@@ -50,6 +50,25 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
+## Onset order at click four
+
+[Plan](onset-order/plan.md) · [Results and exclusions](../theories/failed/onset-order.md).
+Run from the root with Python 3.11+ and an existing writable directory
+`D` outside the checkout. The two linked tables remain with their authors.
+The scorer verifies both inputs against [inputs.sha256](inputs.sha256)
+before using each one. Keep the detailed local output outside the repository.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A.csv"
+python3 -I experiments/onset-order/score.py "$D/S01.csv" "$D/S19A.csv" --details > "$D/details.txt"
+python3 -I experiments/onset-order/check.py "$D/S01.csv" "$D/S19A.csv" "$D/details.txt"
+```
+
+Expect 137 verified forecasts from five scored S01 dates (37.208871 vs
+39.008303 ms) and 13 on sw103a (13.751115 vs 14.135731 ms). The SQL
+check compares every scored key and error. No manual row selection.
+
 ## Ten forecasts of another whale's next action
 
 [T-498](ten-forecasts.md) links each frozen plan, scorer, exact replay,

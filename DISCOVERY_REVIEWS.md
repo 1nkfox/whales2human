@@ -1802,3 +1802,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
 *Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
+
+*2026-12-22 · @Nafarion · PR pending. No discovery changed. [Start order at click four](theories/failed/onset-order.md) raised error by 1.80 ms across five scored dates. This tests a later adjustment and leaves W03's arrival ordering and the progress checks unchanged.*

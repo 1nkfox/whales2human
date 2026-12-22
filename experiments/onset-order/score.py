@@ -173,6 +173,35 @@ def rotate(items):
           "tail", (1+sum(v >= actual for v in null))/10000)
 
 
+def paired(items):
+    """Post hoc checks on the same two rows, whichever was the target."""
+    pairs = groups(items, lambda x: tuple(sorted((x.a, x.b))))
+    recs = {x.rec for x in items}
+    print("scored RECs, unordered pairs", len(recs), len(pairs))
+    print("wins by sign", Counter((x.sign, x.gain() > 0) for x in items))
+    print("pooled gain", fmean(map(Trial.gain, items)))
+    days = groups(pairs.values(), lambda pair: pair[0].tag)
+    print("pair-weighted gain", fmean(
+        fmean(fmean(map(Trial.gain, pair)) for pair in day) for day in days.values()))
+    for sign in (-1, 1):
+        display(f"prefer {sign}", [next((x for x in p if x.sign == sign), p[0])
+                                    for p in pairs.values()])
+    joint, closer = Counter(), Counter()
+    for key, pair in pairs.items():
+        if len(pair) != 2:
+            continue
+        lead, lag = sorted(pair, key=lambda x: x.start)
+        joint[tuple("short" if x.actual < x.base else "long" if x.actual > x.base
+                    else "equal" for x in (lead, lag))] += 1
+        before = (lag.start + lag.first + lag.last -
+                  lead.start - lead.first - lead.last)
+        after = before + lag.actual - lead.actual
+        closer[lead.tag, abs(after) < abs(before)] += 1
+        if key in ((1784, 1785), (1917, 1918)):
+            print("W03", key, "B3, B4 separation", abs(before)/MS, abs(after)/MS)
+    print("earlier, later", joint, "closer", closer)
+
+
 def panel(path, tags, details):
     records = read(path, tags)
     issued = trials(records, audit=True)
@@ -195,6 +224,7 @@ def panel(path, tags, details):
                     if x.actual is not None else ()))
     if not scored:
         return
+    paired(scored)
     steps = {0, 30} | {x.sign*(x.actual-x.base)/MS for x in scored}
     best = max((fmean(fmean(x.gain(k) for x in d) for d in days.values()), -k)
                for k in steps if 0 <= k <= 30)

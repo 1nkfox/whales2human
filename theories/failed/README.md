@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T02 · Start order at click four](onset-order.md) | Shortening the later starter's gap and lengthening the earlier one's raised error from 37.21 to 39.01 ms in 137 forecasts. | Compare to each role's usual change within rhythm type on localized pairs. |
 | [T-1156 · Faster endings predict earlier vertical travel](early-travel.md) | Equal travel beat the cue across three earlier dates. | Check timing on new synchronized pairs. |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T-1144 · Staying away from an earlier stroke count](stroke-break.md) | Buzz update lost on three of four pairs. | Verify pre-cue pace and arrivals. |

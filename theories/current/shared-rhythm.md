@@ -6,6 +6,11 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
+[Start order at click four](../failed/onset-order.md) also lost to B's
+own rhythm. In 32 of 40 pairs scored in both directions, both series
+shortened their intervals. Check the expected change within each rhythm
+type on new localized pairs before inferring that one follows the other.
+
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
 In [#1089](../failed/reversal.md), the cue improved on B's recent reversal
