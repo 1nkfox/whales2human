@@ -14277,3 +14277,37 @@ Adding the alert gives .13519 and .12428. A history stays within
 the 16 s lookback through the decision. The 8 s activity count
 excludes B. Exact half probabilities count as positive.
 
+## Return deadlines on two tags
+
+[T-606](return-views.md) compares independently
+selected targets after one linked cue.
+[Plan](return-views-plan.md) · [Additional checks](return-views-checks.md)
+· [Script](return_views.py) · [S19A terms](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+ standard library. Fetch the pinned file outside the repo.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/S19A/roles.csv"
+python3 -I experiments/return_views.py "$D/S19A/roles.csv" --details
+python3 -I experiments/return_opportunities.py "$D/S19A/roles.csv"
+```
+
+Expect 128 aligned origins, 34 paired targets with zero deadline
+disagreements and another 34 A-only targets. Of those, 17 link to a
+nonfocal B mark. Both prior-interval forecasts score 25/29. Details
+give row numbers including the CSV header, local waits in seconds,
+history rows, predictions, links and excluded examples. The script
+verifies SHA-256 and performs all selection automatically.
+
+The [review check](return-opportunities-plan.md) rebuilds the cases
+from the same file. Expect no observed wait separation of 200 ms
+or more, 31/34 patterns within 10 ms and earlier B focal starts in
+30/34 paired vs 0/34 A-only cases within their B cue excerpts.
+
+The [follow-up](return-review-plan.md) runs in the same command.
+Expect 70 linked cases among 388, 31 nonfocal on both tags,
+three of 37 outside 31 March. In the original anchored set,
+omitting 1 April gives seven, six and four correct out of eight
+for prior period, elapsed time and always late on each clock.
+

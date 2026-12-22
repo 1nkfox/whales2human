@@ -723,3 +723,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#604](https://github.com/DenisSergeevitch/whales2human/pull/604). No discovery changed. [Timing misses](theories/failed/missed-beat.md) remained associated with the alert within previous-miss groups on development after review. Only eight later alerts were available. The proposed odds update missed the development target and lost on later recordings.*
 
+*Reviewed 2026-12-21 in [#606](https://github.com/DenisSergeevitch/whales2human/pull/606). No discovery changed. [T-606](experiments/return-views.md) had no paired waits far enough apart for the planned contradiction. All 17 additional nonfocal links come from one date. Missing focal attribution remains possible.*
+
