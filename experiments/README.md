@@ -5763,6 +5763,30 @@ weights were true. These post hoc checks use the same commands.
 Expect 30, 1 and 17 cued hits with a contrast in sections mode and
 expected gains .001449, .000811 and .003184, all below .005.
 
+## Warning deadlines
+
+[T02 · #1602](https://github.com/DenisSergeevitch/whales2human/pull/1602) ·
+[Result and input retrieval](../theories/current/warning-deadlines.md#replay) ·
+[Deadline plan](warning-deadlines-plan.md) · [Window budget plan](warning-schedule-plan.md) ·
+[Scorer](warning_deadlines.py)
+
+Use Python 3.11+ with `xlrd==2.0.2`. Put the nine sw143a worksheets
+from [Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings) in
+`$D/S04`. Set `JSON` to the external seed 137 sw143a export from
+[#296](https://github.com/DenisSergeevitch/whales2human/pull/296).
+The program checks all ten input hashes. No audio is needed.
+
+```sh
+python3 -I experiments/warning_deadlines.py "$D/S04" "$JSON"
+python3 -I experiments/warning_deadlines.py "$D/S04" "$JSON" --details --schedule
+```
+
+Expect 149 and 1,972 lines. Both clicks were available by the
+[pause warning](#end-warning) deadline in 2/10 warned returns at
+onset and 1/11 with 250 ms lead. Even with perfect detection the
+published windows cover 109/252 warned positions. With hindsight
+60 windows suffice for all 252 across five clips on this one date.
+
 ## End warning
 
 [Result](../theories/current/end-warning.md) · [Plan and challenges](end-warning-plan.md)

@@ -58,6 +58,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · One displaced click on two tags](shared-rhythm.md#could-one-displaced-click-explain-the-disagreement-between-tags) | Re-mark the four candidate clicks on both receivers blind to the expected shifts. Check direct paths and competing pulses. |
 | [T02 · Two wearer starts](twin-start.md) | Find paired tags with both hits and misses at the same time since a recipient started. All 12 comparisons tied here. |
 | [T02 · Pause warning](end-warning.md) | A recent pause helped rank returns on both May dates. With a 250 ms lead it hurt on one. Test continuous coverage. |
+| [T02 · Warning deadlines](warning-deadlines.md) | On May 23 the detector found both clicks for all ten warned returns. Its windows finished in time for two. Test a schedule fixed in advance. |
 | [T02 · Two-tag pause](two-tag-pause.md) | Separate the warning from B’s own call. The three remaining exclusive warnings fit inside 5 ms of a boundary. |
 | [T02 · Timing the same pause twice](pause-alignment.md) | Aligning on other calls removed three warnings and added four. Two checkable pauses fell short on both recorders. Verify the other five with independent arrival times. |
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |

@@ -672,6 +672,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #466](https://github.com/DenisSergeevitch/whales2human/pull/466). No discovery changed. The [pause warning](theories/current/end-warning.md) helped at the instant of a marked return on two dates, but lost on one with a 250 ms lead. This conditional timing association passes no listener or other progress check.*
 
+*Reviewed 2026-12-22 in [PR #1602](https://github.com/DenisSergeevitch/whales2human/pull/1602). No discovery changed. The [detector windows](theories/current/warning-deadlines.md) supplied both clicks by the next call in 2 of 10 warned returns on one reused date. This constrains a recording analysis. It gives no evidence of what a whale heard and passes no progress check.*
+
 *Reviewed 2026-12-21 in [#467](https://github.com/DenisSergeevitch/whales2human/pull/467). No discovery changed. The [T-244 pitch lead](theories/failed/pitch-labels.md) failed on the same 172 calls. An exploratory gain on nonoverlapping windows reversed without one exchange. No listener check passed.*
 
 *Reviewed 2026-12-21 in [PR #469](https://github.com/DenisSergeevitch/whales2human/pull/469). No discovery changed. The [separate-tag pause](theories/current/two-tag-pause.md) missed the margin over the wearer’s history. All three exclusive warnings after cleaning vanish under one 5 ms shift. No progress check passed.*
