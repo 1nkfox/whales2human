@@ -1984,6 +1984,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 *Reviewed 2026-12-21 by @ZabelinK in [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031). No discovery changed. The [timing comparison](experiments/margin-timing.md) separates a first-entry gain from a necessary change to either role's own timing forecast at one decision. The construction does not extend to reissuing those rules after every mark.*
 
+*Reviewed 2026-12-22 in [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262). No discovery changed. [T-1262](theories/current/role-recovery.md) reproduced the pause result on reused recordings. Shifting the repeat labels often matched the additional gain at both prediction times. No progress check changed.*
 
 *Reviewed 2026-12-22 in [#1263](https://github.com/DenisSergeevitch/whales2human/pull/1263). No discovery changed. [A joint forecast of feeding buzzes and extra strokes](theories/failed/buzz-stroke-coincidence.md) lost on three of four reused pairs and the small improvement for both events alone disappeared without the largest pair. No verified arrival or listener response. The progress bar is unchanged.*
 
