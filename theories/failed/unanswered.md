@@ -90,4 +90,4 @@ After 132 of 153 unanswered codas the wearer called again within a minute, so si
 
 Keep the backward run. Here a contrast of 13.7% against 6.2% with p = .011 would have looked like turn-taking without it. Any claim that one whale's silence or call changes when another stops can be put through the same check.
 
-A better test needs synchronized tags on both whales, with the pauses checked in the audio. By the spread above, detecting a 10% reaction in four studies of five would take roughly 2.5 times as many unanswered codas, an estimate from square-root scaling. Related: [matched reply](matched-reply.md), [omnibus voices](omnibus-voices.md).
+A better test needs synchronized tags on both whales, with the pauses checked in the audio. By the spread above, detecting a 10% reaction in four studies of five would take roughly 2.5 times as many unanswered codas, an estimate from square-root scaling. Related: [matched reply](matched-reply.md), [omnibus voices](omnibus-voices.md), [crowd pause](crowd-pause.md), [who calls next after a pause](../current/shared-pause.md).
