@@ -216,6 +216,20 @@ python3 -I "$F/check.py" "$S" "$R" "$D/S06"
 
 Seven of 112 paired openings qualified. None accelerated. One recipient turned with the caller, one turned against and five were neutral. The broad screen kept two accelerations out of 20, both from one pair on one date.
 
+## T-357 · What follows a shorter reply?
+
+[T-357](../theories/current/clarification-repeat.md) · [Plan](clarification-repeat/plan.md) · [Analysis](clarification-repeat/repair.py) · [Check](clarification-repeat/check.py)
+
+Set `S19` to the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged `dswp-2014-2016-retagged-maor-2025.csv` and `S05` to the [S05](../SOURCES.md#s05-birth-encounter) original `Haifa_annotations.csv`, both outside the tree. Python 3.14.7 standard library.
+
+```sh
+F=experiments/clarification-repeat
+python3 -I "$F/repair.py" "$S19" "$S05" --details
+python3 -I "$F/check.py" "$S19" "$S05"
+```
+
+Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Later dates gave 0/2 and 1/12 respectively. No eligible five-turn case tested the second prediction.
+
 ## Paired descent
 
 [T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)
