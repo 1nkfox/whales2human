@@ -51,7 +51,7 @@ def forecast(rows, starts, marks, j):
     (h, b, p), (i, a, x) = rows[j-1:j+1]
     if a == b or min(a, b) <= 0:
         return "roles"
-    if len(x) < 3 or len(p) < 3:
+    if len(x) < 3 or len(p) < 3 or p[2] > x[2]:
         return "short"
     if x[0]-p[0] > 5000 or x[0]-p[2] < 100:
         return "spacing"
@@ -117,6 +117,12 @@ def extract(records, details, may_panel=False):
         marks = sorted((t, k) for k, _, times in rows for t in times)
         for j, (i, a, xs) in enumerate(rows):
             result = forecast(rows, starts, marks, j)
+            if details and len(xs) >= 3:
+                end = xs[2]
+                prefix = [(k, r, tuple(t for t in times if t <= end))
+                          for k, r, times in rows if times[0] <= end]
+                visible = [m for m in marks if m[0] <= end]
+                assert result == forecast(prefix, starts[:len(prefix)], visible, j)
             if isinstance(result, str):
                 reject[result] += 1
                 continue
@@ -175,6 +181,24 @@ def counts(turns):
     return " | ".join(parts)
 
 
+def ordinary(test):
+    groups = defaultdict(list)
+    rows = [t for t in test if t.before == 0]
+    for t in rows:
+        groups[t.key].append(t)
+    same = movable = expected = 0
+    for group in groups.values():
+        signs = Counter(t.warning for t in group)
+        for t in group:
+            if t.outcome:
+                expected += signs[t.outcome]/len(group)
+                if t.warning == t.outcome:
+                    same += 1
+                    movable += len(signs) > 1
+    print("ordinary P", counts(rows), "same", same, "movable", movable,
+          "expected", round(expected, 4))
+
+
 def report(test, train, verbose=True):
     dates = sorted({t.day for t in test})
     scores = []
@@ -188,6 +212,8 @@ def report(test, train, verbose=True):
         return
     base, update, shift, offsets = map(fmean, zip(*scores))
     if verbose:
+        print("prior same", sum(t.warning == t.outcome == t.before != 0 for t in test))
+        ordinary(test)
         print("all", counts(test), "same", sum(t.warning*t.outcome > 0 for t in test),
               "opposite", sum(t.warning*t.outcome < 0 for t in test))
         print("loss", *(f"{v:.6f}" for v in (base, update, shift, offsets, base-update)))
@@ -203,6 +229,8 @@ def main():
     s01 = "S01/sperm-whale-dialogues.csv"
     dev = extract(read(args.s01, DEV, s01), args.rows)
     report(dev, dev)
+    print("excluding March 2")
+    ordinary([t for t in dev if t.day != "061b"])
     for day in DEV:
         rest = [t for t in dev if t.day != day]
         print("omit", day, f"{report(rest, rest, False):+.6f}")
