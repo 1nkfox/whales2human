@@ -93,3 +93,20 @@ wearer is infinity. Define period-distance as absolute difference between
 period and age. Sort cap by onset then CSV line. SD below 1e-12 uses 1.
 Add an available-history-only score for recurrence after role 2 has been
 absent for >1 s before issue (restrict main predictions, no refitting).
+
+## After response scoring
+
+The complete-history model lost to timing. Fit nested controls on the
+same rows with the same training rule. Compare role 2 timing only (age,
+age squared, count, period, distance), age and age squared only, last
+plus wearer gap and count, last plus role 2 timing, full timing with
+no run features, and full timing plus run. Also test full timing plus
+*only* the additional run acoustics (earlier mean log pace and count,
+type repeat fraction). Repeat with lexicographically first tag contributing
+anchors per date, refit, and on anchors with prior role 2 age >1 second
+and run length >=3 (restrict main scores). No primary verdict upgrades.
+For position, report concentration by date and same-type contrasts.
+Resegment by fixed start-to-start <6 seconds (roughly 5 plus one series)
+to check dependence on subtracting the prior duration. Still require
+eligible positive gap and same REC. Test the same fully bounded runs
+definition, report all and homogeneous runs. No threshold search.
