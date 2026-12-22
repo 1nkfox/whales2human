@@ -82,3 +82,48 @@ for d, row, omit in zip(g['score_days'], rows, (gain.sum()-gain)/5):
 print('total', *np.sum(rows, axis=0))
 print('equal-date precision', *(np.mean(1-errors/k) for errors in (c,r)))
 print('pooled precision', *(1-errors.sum()/k.sum() for errors in (c,r)))
+
+# Post-review comparator by @yesetsissenov. All delays in sample units.
+peak = p['peak']
+for forward in (False, True):
+    total, sensitivity = [], []
+    print("earlier only", forward)
+    for date in g["score_days"]:
+        train = days < date if forward else days != date
+        test = (days == date) & keep
+        if forward:
+            test &= np.array([len(set(days[train & (y == a)])) >= 2 for a in y])
+        if len(set(y[test])) < 2:
+            continue
+        labels = sorted(set(y[train]))
+        pooled, daily, size = [], [], []
+        for label in labels:
+            mask = train & (y == label)
+            pooled.append(np.median(peak[mask]))
+            daily.append(np.median([np.median(peak[mask & (days == d)])
+                                    for d in sorted(set(days[mask]))]))
+            size.append(mask.sum())
+        gap = abs(peak[test, None] - np.array(pooled))
+        ties = (gap == gap.min(axis=1, keepdims=True)).sum(axis=1) > 1
+        other = abs(peak[test, None] - np.array(daily))
+        hits = np.stack((np.array(labels)[gap.argmin(1)] == y[test],
+                         np.array(labels)[other.argmin(1)] == y[test],
+                         labels[np.argmax(size)] == y[test]), axis=1)
+        # Post hoc numerical audit. A 44100 Hz sample is the measurement unit.
+        nearest = gap == gap.min(axis=1, keepdims=True)
+        match = y[test, None] == np.array(labels)
+        fractional = (nearest & match).sum(axis=1) / nearest.sum(axis=1)
+        reverse = np.array(labels[::-1])[gap[:, ::-1].argmin(1)] == y[test]
+        seconds = peak / 44100.
+        med = [np.median(seconds[train & (y == a)]) for a in labels]
+        floating = np.array(labels)[abs(seconds[test, None]-med).argmin(1)] == y[test]
+        sensitivity.append(np.c_[fractional, reverse, floating, hits[:, 0] & ~ties])
+        total.append((y[test], hits, ties))
+        print(date, len(hits), hits.sum(0), "ties", ties.sum())
+    print("mean", np.mean([h.mean(0) for _, h, _ in total], axis=0))
+    print("fractional, reverse, seconds, untied hits", np.vstack(sensitivity).sum(0),
+          np.mean([s.mean(0) for s in sensitivity], axis=0))
+    truth, hits, ties = map(np.concatenate, zip(*total))
+    for label in sorted(set(truth)):
+        take = truth == label
+        print(label, take.sum(), hits[take].sum(0), "ties", ties[take].sum())

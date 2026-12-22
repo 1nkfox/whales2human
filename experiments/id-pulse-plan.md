@@ -48,3 +48,8 @@ label. Show all labels separately. Repeat with strictly earlier dates
 on the 103 eligible trials of #1411. No changes to original scoring.
 If the nearest median matches or beats the profile, the added complexity
 is unsupported. Use sample units throughout to avoid float tie drift.
+
+Our first fit gave 146 hits and 30 exact ties. Diagnosing the discrepancy
+on these same rows showed that changing units can reproduce the review
+number. Report fractional credit, reverse ties, conversion to seconds
+and abstention. Do not select tie direction by accuracy.

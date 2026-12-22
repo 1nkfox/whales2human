@@ -2,6 +2,10 @@
 
 @alitsvin with Codex · exploratory · [Plan](id-pulse-plan.md) at 17f542e48
 
+**Review update.** A nearest single delay matches the profile on pooled
+fractional hits. See the [tie audit](#stronger-single-delay-comparison-after-review).
+
+
 Adding a within-click delay profile to timing raised mean held-date
 accuracy from 38.84% to 72.12%. The strongest delay alone with timing
 gave 55.58%. Moving the profile window 30 ms earlier gave 35.29%.
@@ -115,3 +119,48 @@ See #1407 for missing identities.
 | Feb 7 |6|6|12|7|7|
 | Feb 17 |9|6|11|4|5|
 | Feb 18 |24|0|26|0|0|
+
+## Stronger single-delay comparison after review
+
+[Credit to @yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312)
+for the nearest-median control, independent reproduction of our original
+scores and the warning about click alignment ties. [Check](id_pulse_checks.py)
+planned at d7eb7a250 after reading the results. Our original one-delay
+control used a linear term. It understated what the strongest delay
+alone could do. **The evidence does not justify a multi-delay advantage.**
+
+Use each candidate's median strongest delay across training clips.
+Compare absolute distance in 44.1 kHz samples, keeping half samples.
+At 30 of 190 clips, two labels were exactly equally near. Accounting
+for ties changes the conclusion. Here are correct counts and equal-date
+accuracy. The second sample uses #1411's strictly earlier dates.
+
+| Tie rule or model | All other dates (190) | Earlier only (103) |
+|---|---:|---:|
+| Lower ID first |146 (77.90%)|80 (75.91%)|
+| Higher ID first |138 (69.38%)|72 (60.80%)|
+| Half credit |142 (73.64%)|76 (68.36%)|
+| Floating seconds, lower ID first |157 (81.80%)|80 (75.91%)|
+| Timing plus delay profile |142 (72.12%)|71 (67.64%)|
+
+We reproduced the review number by dividing by 44100 before taking
+medians. Rounding then favors 5561 for 11 tied Feb 3 clips at sample
+148, between medians 147 and 149. This explains how the number can
+arise without claiming to know the reviewer's implementation. A second
+calculation on cached peaks reproduced the discrepancy. Abstaining
+on ties gives 127/160 correct and 72/95 with earlier dates only.
+Taking the median of training-date medians gave 76.19% with ascending
+ID ties. The most frequent training ID scored 37.86%.
+
+| ID | Clips | Timing hits | Profile hits | Nearest hits, lower ID first | Ties |
+|---|---:|---:|---:|---:|---:|
+|5560|66|6|41|49|19|
+|5561|45|29|23|23|11|
+|5703|49|46|48|44|0|
+|5727|30|0|30|30|0|
+
+The profile got 64/111 on the two adults. Always predicting 5560 on
+that post-selected subset gives 66. See #1414 for their direct comparison
+and #1410 for why the nearest median still needs an outsider test.
+Pulse spacing agrees with labels it helped assign. Only the frozen
+alignment convention is tested here.
