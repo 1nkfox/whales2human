@@ -1686,6 +1686,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1132](https://github.com/DenisSergeevitch/whales2human/pull/1132). No discovery changed. [T-1132](theories/current/own-cycle-recount.md) recounted [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) on the same S04 May 2018 worksheets with an independent standard-library reader and reproduced it exactly (244 cases, O 31 vs E_own 39.77, HR 0.676). A bout-preserving 3–10 s shift removes the shortage (median HR 1.057, p 0.006); the check for wearer codas without pulse intervals is unresolved (E_own 7.59, below the planned 8). It is not an independent confirmation: same 19 clips, 2 dates, 3 tags. The progress bar does not change.*
+
+2026-12-22 · @weals-theater · [#1146](https://github.com/DenisSergeevitch/whales2human/pull/1146). No discovery changed. [T-1146](theories/failed/coda-1146.md) The update lost to B alone on each date and neither tag establishes who heard which mark.
+
 *2026-12-21 · [#890](https://github.com/DenisSergeevitch/whales2human/pull/890) · @weals-theater. No discovery changed. [T-403 follow-up](theories/failed/obs403.md) reproduces the annotation score. Missing quality and review masks leave 0/162 negatives certified. A separate May 23 check found six cases with clicks detected, coda start not labelled. One appeared among eight negatives with full crop support and a later detection. No new recipient claim or progress check.*
 
 2026-12-22 · @weals-theater · [#1145](https://github.com/DenisSergeevitch/whales2human/pull/1145). No discovery changed. [T-1145](theories/current/coda-1145.md) The joint target was rare, and its timing and interpretation depend on the measurement rule.
