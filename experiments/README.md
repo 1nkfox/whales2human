@@ -25141,6 +25141,31 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Tempo midpoints
+
+[T-1007 plan](tempo-midpoint-plan.md) · [Results](../theories/failed/tempo-midpoint.md)
+
+Use Python 3.11+ with NumPy and xlrd. Obtain Assayag et al.
+[S19A](../SOURCES.md#s19a-retagged-deployment) as D/S19A/retag.csv
+and Gubnitsky et al. [S04](../SOURCES.md#s04-may-recordings) 27
+.xls files as D/S04 matching [input hashes](inputs.sha256).
+Both readers pin just these 27 rows in the shared list.
+Keep external files outside the checkout. Use assertions.
+
+```sh
+python3 -IB experiments/tempo_midpoint.py "$D/S19A/retag.csv" "$D"
+python3 -IB experiments/tempo_midpoint_check.py "$D/S19A/retag.csv" "$D"
+```
+
+Expect 114 triples or 84 disjoint. Day lines give counts, errors
+for H, C, M, Z, E and D in that order and the slope. Midpoint lines
+count strict improvements over the nearer endpoint at tolerance
+1e−12. Summary lines include average losses, slopes, number of gains
+over H, minimum lower and date omission limits and panel result.
+The two May dates are shown separately with no interval. Miss
+locators give REC and rows starting at one including headers.
+Expect 16 failures and 32 successful checks including disjoint runs.
+
 ## Excluding wearers and units
 
 [T-1004 plan](role-holdout-plan.md) · [Results](../theories/current/role-holdout.md)
