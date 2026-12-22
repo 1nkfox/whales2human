@@ -26,17 +26,6 @@ p = o["pulse"]
 y, day, keep = p["y"], p["days"], p["keep"]
 x = v["features"](p)
 x[:, 9:39] = [c["profile"](p, i, -88) for i in p["g"]["idx"]]
-records = []
-for t in p["g"]["score_days"]:
-    test = (day == t) & keep
-    for hide in sorted(set(y[test])):
-        train = (day != t) & (y != hide)
-        pred, _ = v["verify"](x[train], y[train], day[train], x[test])
-        records.extend((t, hide, a, b) for a, b in zip(y[test], pred))
-records = np.array(records, dtype=object)
-print("masked", v["counts"](records))
-v["report"](records, p["g"]["score_days"])
-
 # Keep the original lag and anchor checks during stereo extraction.
 extract = p["extract"]
 
@@ -49,20 +38,49 @@ def substitute(i):
 p["extract"] = substitute
 idx, queries = u["external"](o, v)
 p["extract"] = extract
-pred, _ = v["verify"](x, y, day, queries)
-print("outsiders", list(zip(idx, pred[:13], pred[13:])))
-total = np.zeros(5, dtype=int)
-for t in sorted(set(day)):
-    train, test = day < t, day == t
-    if len(set(day[train])) < 2:
-        print("unsupported", t, test.sum())
-        continue
-    pred, _ = v["verify"](x[train], y[train], day[train], x[test])
-    known = np.isin(y[test], y[train])
-    issued = np.array([a is not None for a in pred])
-    correct = y[test] == np.array(pred, dtype=object)
-    counts = [correct.sum(), (known & issued & ~correct).sum(), (known & ~issued).sum(),
-              (~known & issued).sum(), (~known & ~issued).sum()]
-    print(t, counts)
-    total += counts
-print("chronological right wrong withheld false rejected", total)
+
+_, baseline = u["external"](o, v)
+both = np.c_[v["features"](p), x]
+
+
+def agree(train, labels, dates, test):
+    first, _ = v["verify"](train[:, :40], labels, dates, test[:, :40])
+    second, _ = v["verify"](train[:, 40:], labels, dates, test[:, 40:])
+    return [a if a == b else None for a, b in zip(first, second)], None
+
+
+def replay(x, queries, verify):
+    records = []
+    for t in p["g"]["score_days"]:
+        test = (day == t) & keep
+        for hide in sorted(set(y[test])):
+            train = (day != t) & (y != hide)
+            pred, _ = verify(x[train], y[train], day[train], x[test])
+            records.extend((t, hide, a, b) for a, b in zip(y[test], pred))
+    records = np.array(records, dtype=object)
+    print("masked", v["counts"](records))
+    v["report"](records, p["g"]["score_days"])
+
+    pred, _ = verify(x, y, day, queries)
+    print("outsiders", list(zip(idx, pred[:13], pred[13:])))
+    total = np.zeros(5, dtype=int)
+    for t in sorted(set(day)):
+        train, test = day < t, day == t
+        if len(set(day[train])) < 2:
+            print("unsupported", t, test.sum())
+            continue
+        pred, _ = verify(x[train], y[train], day[train], x[test])
+        known = np.isin(y[test], y[train])
+        issued = np.array([a is not None for a in pred])
+        correct = y[test] == np.array(pred, dtype=object)
+        counts = [correct.sum(), (known & issued & ~correct).sum(), (known & ~issued).sum(),
+                  (~known & issued).sum(), (~known & ~issued).sum()]
+        print(t, counts)
+        total += counts
+    print("chronological right wrong withheld false rejected", total)
+
+
+print("cepstrum")
+replay(x, queries, v["verify"])
+print("agreement")
+replay(both, np.c_[baseline, queries], agree)

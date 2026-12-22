@@ -113,3 +113,31 @@ as sibling checkouts. Script digests are checked at runtime.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_cepstrum_open.py ../inputs ../research-id-verifier/experiments/id_verifier_transfer.py ../research-id-outsiders/experiments/id_outsiders.py
 ```
+
+## Agreement reduces false assignments but misses transfer targets
+
+After both separate scores, require both models to issue the same name.
+This rule passed all three masked thresholds even on deleting any one
+date's scores. It failed the chronological coverage and 2007 controls.
+
+| Masked date | Missing named | Known correct / wrong / withheld |
+|---|---:|---:|
+| Jan 23 |4/78|79 / 0 / 155|
+| Jan 26 |0/9|0 / 0 / 9|
+| Feb 3 |1/47|11 / 0 / 83|
+| Feb 7 |0/12|3 / 0 / 9|
+| Feb 17 |2/16|3 / 2 / 11|
+| Feb 18 |0/28|27 / 0 / 1|
+| Total |7/190|123 / 2 / 268|
+
+Known precision was 123/125 (98.4%) with 31.30% correct coverage.
+By actual label the correct counts were 2/133 for 5560, 15/105 for
+5561, 77/91 for 5703 and 29/64 for 5727. Pooled scores conceal very
+low adult coverage. The inputs and training pairs are shared. Agreement
+does not give two independent identifications.
+
+Earlier-only agreement rejected 12/12 missing trials but recovered
+30/132 known trials (22.73%, target 25%), one wrong and 101 withheld.
+Removing Feb 18 leaves just 3/104 correct. The 2007 check named 802 and
+808 as 5727 (2/13, maximum one). Both were linked to 5981. No threshold
+was changed. Use the same optional replay above for both versions.
