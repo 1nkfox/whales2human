@@ -47,6 +47,11 @@ and phase at click three failed to improve the pause forecast.
 
 In [T02-10](../failed/entry-density.md), four clicks by 400 ms failed to improve the main forecast of an early entry. On two later dates, shifting the cues preserved the apparent gain. Only eight May cases could vary under that comparison. The first-click question below remains open. Seek recordings with both opening speeds in the same localized exchanges and continuous coverage of each animal.
 
+[Caller identification by type](caller-by-type.md) used one complete
+series per decision. With the target date held out, 5R1 beat guessing
+among eight IDs. Restricting candidates to peers of the same unit and
+historical age class erased the advantage.
+
 A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
 
 The [two-tag check](../failed/recipient-pace.md#can-we-check-who-made-all-three-calls) found five candidate turns within 22 seconds on 2015-04-01. The two animals were already descending. A new test needs multiple encounters and motion history for both animals.
