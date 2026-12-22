@@ -9253,6 +9253,70 @@ q = +0.11 m on 090a–090b (linear clock, 7.94 h) and third-voice residuals
 of −4.1 to +4.2 ms. Each bout line lists its first and last S01 row (the
 header is row 1), its links in each direction, change, standard error and
 depth separations. No manual steps.
+
+## T-865 lead placebo for wearer joining
+
+[T-865](../theories/current/lead-placebo.md) · [plan](lead-placebo-plan.md) · [#865](https://github.com/DenisSergeevitch/whales2human/pull/865).
+Uses the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and the
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (Date only), the same files as #737.
+Standard library only. Tested with Python 3.15.3 on Windows. Runtime about 1.5 minutes.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -I experiments/lead_placebo.py --test
+python3 -I experiments/lead_placebo.py "$D"
+```
+
+The script checks both SHA-256 values. It first rebuilds the #737 model and stops unless it
+reproduces 1,002 intervals, 959 events, O 262, E_own 135.90 and β_on 0.9314. Expect 457 flagged
+rows and these lines, among the per-date table, lag profile and sensitivity runs:
+
+```text
+[run] primary: events 959; lag O 262 E_own 135.90 (1.93x) HR 2.99; lead O 272 E_own 201.12 (1.35x) HR 1.91; HR_lag/HR_lead 1.57 [1.12, 2.19]
+[run] dates favouring lag: 10 of 12 scored
+[run] VERDICT: directional (supports H_cue)
+[run] D1 near windows +-0.5 s: events 959; lag O 162 E_own 82.06 (1.97x) HR 2.62; lead O 199 E_own 104.97 (1.90x) HR 2.52; HR_lag/HR_lead 1.04 [0.80, 1.34]
+[run] D2 short (ends by t+0.5 s): events 162, onset in (t+0.5, t+1] O 10 / E_own 14.27 = 0.70
+[run] D2 long (runs past t+1 s): events 511, onset in (t+0.5, t+1] O 57 / E_own 54.01 = 1.06
+```
+
+A separate recount read `TsTo` as floating point straight from the CSV and scanned onsets by
+brute force on the same intervals. It gave lag 261 / 135.88 and lead 273 / 201.14. Four other-voice
+onsets fall exactly on a wearer start. Exact arithmetic puts them in (t − 1, t], and rounding
+moved one of them across. No manual steps.
+
+May 2018 transfer, scored once ([plan](lead-placebo-may-plan.md)). Fetch the 27 S04 first-sheet
+worksheets listed in [inputs.sha256](inputs.sha256) from the
+[S04 annotation folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+into `$D/S04`. Install `xlrd==2.0.2` in a virtual environment. The run takes about 7.5 minutes
+because of 2 × 999 bootstrap refits.
+
+```sh
+"$D/venv/bin/python" -I experiments/lead_placebo_may.py "$D"
+```
+
+```text
+[run] gate: intervals 258, events 248, O 53, E_own 28.1411, HR 2.10
+[run] primary: events 248; lag O 53 E_own 28.14 HR 2.16; lead O 41 E_own 34.12 HR 1.23; HR_lag/HR_lead 1.76 [0.82, 3.69]
+[run] VERDICT (frozen lag/lead): inconclusive
+[run] P1 windows +-0.5 s: events 248; lag O 26 E_own 15.68 HR 1.59; lead O 22 E_own 17.36 HR 1.19; HR_lag/HR_lead 1.34 [0.56, 3.27]
+[run] P2 onset in (t+0.5, t+1]: O 19 / E_own 16.93 = 1.12 [0.65, 1.54]: fails
+```
+
+Post-review duplicate-screen sensitivity: also put sw140b clips 19, 21 and 26 (hashes in
+[sensor-shape.sha256](sensor-shape.sha256)) into `$D/S04` and add `--views`. They feed the
+cross-view duplicate screen only, as in T-516. Expect `gate: intervals 244, events 234, O 51,
+E_own 27.5374, HR 2.07`, the ratio `HR_lag/HR_lead 1.79 [0.86, 4.15]` and the verdict
+`inconclusive`.
+
+Audit addendum, post hoc ([plan](lead-placebo-plan.md#audit-addendum-2026-12-22-written-before-running-it-post-hoc-exploratory)):
+`python3 -I experiments/lead_placebo_audit.py "$D"`, about 2 minutes. Expect `A1 delta: HR_lag/HR_lead
+1.57; date jackknife [1.12, 2.19] (14 groups); wearer jackknife [1.06, 2.31] (15 groups)`, the A2
+wearer-like line `heard 108/48.25=2.24, unheard 131/87.55=1.50`, and `A3 shift +50 ms: 40 of 959
+events change a cue`.
 [T-528 onset doublets](../theories/current/doublets.md#replay) · [plan](doublets-plan.md) · [scorer](doublets.py)
 
 [T-684 length retrieval](../theories/failed/opening-memory.md) uses [opening_memory.py](opening_memory.py) with the pinned S01 dialogue file above. [Timer audit and replay](../theories/failed/opening-memory.md#reproduce-the-follow-up) also use the seven S04 clips and worksheets. The [caller audit](../theories/failed/opening-voice.md#replay) uses those files alone for signed waveform, gain and pulse checks.
