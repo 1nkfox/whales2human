@@ -3,7 +3,7 @@ no preferred size: even, 35% missed                dates 29.0  D +0.01 (-0.28 to
 no preferred size: even, fading                    dates 29.0  D +0.06 (-0.19 to +0.34)  sure -0.09  main 0.04  one size 0.00
 no preferred size: unsteady clock                  dates 29.0  D -0.06 (-0.36 to +0.24)  sure -0.07  main 0.01  one size 0.01
 no preferred size: even, fading every 4            dates 29.0  D +5.11 (+4.31 to +6.03)  sure +0.07  main 1.00  one size 0.00
-no preferred size: even, fading every 3            dates 29.0  D +4.98 (+4.26 to +5.63)  sure -0.02  main 1.00  one size 0.00
+no preferred size: even, fading every 3            dates 29.0  D +4.98 (+4.26 to +5.63)  sure -0.01  main 1.00  one size 0.00
 10% in one size; 4 voices a date                   dates 28.9  D +0.35 (-0.01 to +0.74)  sure +0.20  main 0.23  one size 0.09
 20% in one size; 4 voices a date                   dates 29.0  D +1.17 (+0.71 to +1.69)  sure +0.54  main 0.94  one size 0.71
 30% in one size; 4 voices a date                   dates 29.0  D +2.34 (+1.70 to +3.00)  sure +0.96  main 1.00  one size 0.98
@@ -14,8 +14,8 @@ no preferred size: even, fading every 3            dates 29.0  D +4.98 (+4.26 to
 30%; 8 voices; missed 10%, false 0%                dates 29.0  D +1.41 (+0.95 to +1.93)  sure +0.80  main 0.99  one size 0.92
 50%; 8 voices; missed 10%, false 0%                dates 29.0  D +3.31 (+2.74 to +3.98)  sure +1.63  main 1.00  one size 1.00
 20%; 8 voices; missed 20%, false 0%                dates 29.0  D +0.29 (-0.06 to +0.68)  sure +0.35  main 0.19  one size 0.08
-30%; 8 voices; missed 20%, false 0%                dates 29.0  D +0.56 (+0.22 to +0.97)  sure +0.58  main 0.56  one size 0.44
+30%; 8 voices; missed 20%, false 0%                dates 29.0  D +0.56 (+0.22 to +0.97)  sure +0.58  main 0.56  one size 0.43
 50%; 8 voices; missed 20%, false 0%                dates 29.0  D +1.38 (+0.96 to +1.93)  sure +1.05  main 1.00  one size 0.98
 20%; 8 voices; missed 10%, false 10%               dates 29.0  D +0.31 (-0.03 to +0.69)  sure +0.23  main 0.27  one size 0.12
 30%; 8 voices; missed 10%, false 10%               dates 29.0  D +0.69 (+0.32 to +1.09)  sure +0.41  main 0.72  one size 0.43
-50%; 8 voices; missed 10%, false 10%               dates 29.0  D +1.72 (+1.21 to +2.25)  sure +0.91  main 0.99  one size 0.99
+50%; 8 voices; missed 10%, false 10%               dates 29.0  D +1.72 (+1.21 to +2.27)  sure +0.91  main 0.99  one size 0.99

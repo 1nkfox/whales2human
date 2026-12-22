@@ -9,36 +9,43 @@ null    in every train the same clicks and the same number of groups, dealt out 
         likely. This is a renewal process: gaps shuffled inside the train, with the number of lone clicks kept.
 D       (seen - expected) / SD, summed over the voices of an encounter first. Above 0: more equal than chance.
 Test: mean D over encounters against 9,999 draws from the null.
+Times are compared in whole ticks of 1/80,000 s, so a gap exactly on a limit never hangs on rounding.
 Run without arguments for the self-tests."""
 import math
 import numpy as np
 
 BREAK, LONGEST, LEAST, DRAWS, NEAR = 1.2, 25.0, 8, 9999, .2
+TICK = 80000          # per second: whole for the samples of S09 (1/16,000 s) and the four decimals of the AEON list
+
+
+def ticks(t): return np.rint(np.asarray(t, float) * TICK).astype(np.int64)
+def percent(x): return round(100 * x)
 
 
 def beat(t):
-    g = np.diff(t); g = g[(g > 2.5) & (g < 8)]
-    return float(np.median(g[g < 1.5 * np.quantile(g, .25)])) if len(g) >= 5 else None
+    g = np.diff(ticks(t)); g = g[(g > 2.5 * TICK) & (g < 8 * TICK)]          # quarters of a tick are exact in floats
+    return float(np.median(g[g < 1.5 * np.quantile(g, .25)])) / TICK if len(g) >= 5 else None
 
 
 def steady(t, m):
     """At least 40% of the gaps up to 25 s lie within a tenth of the beat."""
-    g = np.diff(t); g = g[g <= LONGEST]
-    return len(g) > 0 and np.mean(abs(g / m - 1) <= .1) >= .4
+    g = np.diff(ticks(t)); g = g[g <= LONGEST * TICK]; twice = ticks(2 * m)
+    return len(g) > 0 and 5 * (10 * abs(2 * g - twice) <= twice).sum() >= 2 * len(g)
 
 
 def groups(t, m, end, cut=BREAK, sure=False):
     """Group sizes per train. A group that the start or end of the file may have cut is left out.
     sure: a gap within a fifth of a beat (NEAR) of 2, 3, ... beats may hide missed clicks of an even series. It then ends the
     train, and the groups on both sides of it are left out."""
-    out, n, torn = [[]], 1, t[0] < cut * m
+    t, twice = ticks(t), int(ticks(2 * m)); limit = percent(cut) * twice          # limit: 200 times the longest gap inside a group
+    out, n, torn = [[]], 1, 200 * t[0] < limit
     for d in np.diff(t):
-        r = d / m; hides = sure and d <= LONGEST and r > 1.5 and abs(r - round(r)) <= NEAR
-        if r <= cut: n += 1; continue
+        k = round(2 * d / twice); hides = sure and d <= LONGEST * TICK and k > 1 and 100 * abs(2 * d - k * twice) <= percent(NEAR) * twice
+        if 200 * d <= limit: n += 1; continue
         if not torn and not hides: out[-1].append(n)
         n, torn = 1, hides
-        if hides or d > LONGEST: out.append([])
-    if not torn and end - t[-1] >= cut * m: out[-1].append(n)
+        if hides or d > LONGEST * TICK: out.append([])
+    if not torn and 200 * (ticks(end) - t[-1]) >= limit: out[-1].append(n)
     return [g for g in out if g]
 
 
@@ -82,7 +89,7 @@ def test(encounters, seed=20261222, draws=DRAWS, score=same):
                 without_best=float(np.sort(d)[:-1].mean()) if len(d) > 1 else math.nan, d=d)
 
 
-def main(a): return a["n"] > 0 and a["p"] <= .05 and a["positive"] >= .6 * a["n"] and a["without_best"] > 0
+def main(a): return a["n"] > 0 and a["p"] <= .05 and 5 * a["positive"] >= 3 * a["n"] and a["without_best"] > 0
 
 
 def verdict(a, b):
@@ -99,6 +106,14 @@ if __name__ == "__main__":
     assert groups(t, 4.5, t[-1] + 1)[-1] == [2] and groups(t - 19, 4.5, 600)[0] == [3, 3]
     q = np.cumsum([20, 5, 5, 7, 5, 5, 10, 5, 5, 7, 5, 5, 8, 5])         # the gap of 10 may hide a click
     assert groups(q, 5., 600) == [[3, 3, 3, 3, 2]] and groups(q, 5., 600, sure=True) == [[3], [3, 2]]
+    # a value exactly on a limit is decided by the rule, wherever in the file it lies
+    for first in rng.integers(6 * 16000, 300 * 16000, 300) / 16000:
+        at = lambda *gaps: np.round(np.cumsum([first, *gaps]) * 16000) / 16000
+        assert groups(at(5, 6, 5, 25, 5), 5., 600) == [[4, 2]]                     # 1.2 beats stays inside, 25 s does not end a train
+        for gap, whole in ((9, 0), (11, 0), (14, 0), (16, 0), (8.9999375, 1), (11.0000625, 1)):      # 1.8, 2.2, 2.8 and 3.2 beats are not sure
+            assert groups(at(5, gap, 5), 5., 600, sure=True) == ([[2, 2]] if whole else [])
+        assert steady(at(5.5, 4.5, 7, 7, 7), 5.) and not steady(at(5.5, 4.4999375, 7, 7, 7), 5.)      # a tenth, 40%
+        assert beat(at(2.5, 8, 5, 5, 5, 5, 5)) == 5 and beat(at(2.5, 8, 5, 5, 5, 5)) is None           # 2.5 and 8 s are out
     a = deal([3, 3, 2], 30000, rng); assert (a.sum(1) == 8).all() and a.min() == 2
     u, n = np.unique(a, axis=0, return_counts=True); assert len(u) == 6 and n.min() > 4700     # 6 ways, equally likely
     # gaps shuffled inside a train, kept when no click is alone, give the same chances

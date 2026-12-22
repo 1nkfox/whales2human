@@ -39019,7 +39019,7 @@ python3 experiments/slow_groups_aeon.py       # 14 July 2023: D +9.1, sure +6.4 
 python3 experiments/slow_groups_power.py 200 3 | diff - experiments/slow-groups-power.txt
 ```
 
-The self-test of `slow_groups_sound.py` reads no recording and needs `flac`. It also breaks a download on purpose: a partial scan is refused by the scan and by the scorer. Fetching needs `curl` and `flac`, see the plan. The held-out part is scored once, after the plan is public. Development expects D +0.13, p .3491 on 7 dates.
+The self-test of `slow_groups_sound.py` reads no recording and needs `flac`. It also breaks a download on purpose: a partial scan is refused by the scan and by the scorer. Fetching needs `curl` and `flac`, see the plan. The held-out part is scored once, after the plan is public. Development expects D +0.33, p .1907 on 7 dates (+0.13, p .3491 before a rounding error was repaired).
 
 ## After tagging
 

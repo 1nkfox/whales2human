@@ -21,6 +21,11 @@ FS, C, LOW = 16000, 1470., 0.
 CLUSTER = dict(A=(0, 1, 2), B=(4, 5, 6))
 
 
+def samples(s):
+    """Seconds in whole samples: a difference exactly on a limit must not hang on rounding."""
+    return np.rint(np.asarray(s) * FS)
+
+
 def places():
     """Positions from the archive's own channel list."""
     text = urllib.request.urlopen(URL + "BottomHydrophones/channels.yaml", timeout=60).read().decode()
@@ -69,7 +74,7 @@ def voices(m, step=.006, wait=60.):
         for i in k:
             for j, v in enumerate(V):
                 l = m[v[-1]]
-                if m[i, 0] - l[0] <= wait and abs(m[i, 1:3] - l[1:3]).max() <= step and (best is None or len(v) > best[0]): best = len(v), j, i
+                if samples(m[i, 0] - l[0]) <= samples(wait) and samples(abs(m[i, 1:3] - l[1:3]).max()) <= samples(step) and (best is None or len(v) > best[0]): best = len(v), j, i
         if best: V[best[1]].append(best[2]); label[best[2]] = best[1]
         else:
             for i in k: V.append([i]); label[i] = len(V) - 1
@@ -79,9 +84,9 @@ def voices(m, step=.006, wait=60.):
 def lone(t, lev):
     """Which sounds of one voice are slow clicks. The first within 0.6 s counts. Of two sounds closer than 2 s the stronger
     counts; one with two or more others at least a quarter as strong (-6 dB) that close is a usual click."""
-    k = np.flatnonzero(np.r_[True, np.diff(t) > .6]); near = (abs(t[k][:, None] - t[k]) < 2) & ~np.eye(len(k), dtype=bool)
+    t = samples(t); near2 = samples(2); k = np.flatnonzero(np.r_[True, np.diff(t) > samples(.6)]); near = (abs(t[k][:, None] - t[k]) < near2) & ~np.eye(len(k), dtype=bool)
     k = k[(near & (lev[k][None] >= lev[k][:, None] - 6)).sum(1) < 2]
-    near = (abs(t[k][:, None] - t[k]) < 2) & ~np.eye(len(k), dtype=bool)
+    near = (abs(t[k][:, None] - t[k]) < near2) & ~np.eye(len(k), dtype=bool)
     return k[~(near & (lev[k][None] + 1e-6 * k[None] > lev[k][:, None] + 1e-6 * k[:, None])).any(1)]
 
 
@@ -97,10 +102,10 @@ def find(z, place):
         for v in sorted(np.unique(lab[lab >= 0]), key=lambda v: -(lab == v).sum()):
             q = m[lab == v]; k = lone(q[:, 0], q[:, 3])
             if len(k) < 5 or np.median(lows[q[k, 4].astype(int)]) < LOW: continue
-            q = q[k]; n = np.flatnonzero((a > q[0, 0] - 30) & (a < q[-1, 0] + 30)); d = [np.interp(a[n], q[:, 0], q[:, j]) for j in (1, 2)]
-            hit = sum(np.array([len(p) and abs(p[:, 0] / FS - x - y).min() <= .010 for x, y in zip(a[n], e)], bool).astype(int) for p, e in zip(P[1:], d))
+            q = q[k]; s, u = P[0][:, 0], samples(q[:, :3]); n = np.flatnonzero((s > u[0, 0] - 30 * FS) & (s < u[-1, 0] + 30 * FS)); d = [np.interp(s[n], u[:, 0], u[:, j]) for j in (1, 2)]
+            hit = sum(np.array([len(p) and abs(p[:, 0] - x - y).min() <= .010 * FS + 1e-7 for x, y in zip(s[n], e)], bool).astype(int) for p, e in zip(P[1:], d))
             n = n[hit > 0]; k = n[lone(a[n], P[0][n, 1])]
-            if any(len(np.intersect1d(k, o)) > .3 * len(k) for o in taken): continue      # the same whale found twice
+            if any(10 * len(np.intersect1d(k, o)) > 3 * len(k) for o in taken): continue      # the same whale found twice
             taken.append(k); rows += [(a[i], np.interp(a[i], q[:, 0], q[:, 1]), np.interp(a[i], q[:, 0], q[:, 2]), P[0][i, 1], lows[i], len(taken)) for i in k]
         out[c] = np.array(rows).reshape(-1, 6)
     return out
@@ -200,6 +205,12 @@ def selftest():
     q = find(z, place)["A"]; best = max((q[q[:, 5] == v] for v in np.unique(q[:, 5])), key=len)
     assert len(best) >= len(slow_t) - 1 and all(abs(slow_t - t).min() < .01 for t in best[:, 0]), best
     assert len(q) == len(best), "usual clicks taken for slow ones"
+    for first in rng.integers(0, 500 * FS, 300):         # exactly on a limit, wherever in the file: 6 ms and 60 s join, 2 s and 0.6 s are out
+        row = lambda s, d, n: (s / FS, d / FS, d / FS, 20., n)
+        assert len(set(voices(np.array([row(first, 960, 0), row(first + 5 * FS, 1056, 1), row(first + 65 * FS, 960, 2)])))) == 1
+        assert len(set(voices(np.array([row(first, 960, 0), row(first + 5 * FS, 1057, 1)])))) == 2
+        assert len(lone(np.array([first, first + 2 * FS]) / FS, np.array([20., 20.]))) == 2 and len(lone(np.array([first, first + 2 * FS - 1]) / FS, np.array([20., 20.]))) == 1
+        assert list(lone(np.array([first, first + 9600]) / FS, np.array([20., 30.]))) == [0]
     print("self-test passes:", len(best), "of", len(slow_t), "slow clicks found, no usual click taken")
 
 

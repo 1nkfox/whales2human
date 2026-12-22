@@ -14,7 +14,7 @@ Male sperm whales make *slow clicks*, one every 4 to 7 s. On one day in 2023 the
 - It fades as the break grows: D +12.1 at 1.1 beats, +3.7 at 1.5.
 - Several trains may be the same whale.
 
-In a development week off Norway (16 to 22 December 2023, 28 usable trains) the pattern was **not** seen: D +0.13, p .35.
+In a development week off Norway (16 to 22 December 2023, 29 usable trains) the pattern was **not** seen: D +0.33, p .19. It was +0.13, p .35, with 28 trains before a [rounding error](../../experiments/slow-groups-plan.md#changes-before-scoring) was repaired.
 
 ## A description: at least two animals at once
 
