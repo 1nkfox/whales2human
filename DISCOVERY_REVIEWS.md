@@ -785,3 +785,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#653](https://github.com/DenisSergeevitch/whales2human/pull/653). No discovery changed. The [pitch forecast](theories/failed/pitch-continuity.md) failed on reused dates. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#654](https://github.com/DenisSergeevitch/whales2human/pull/654). No discovery changed. [Reconstructing click four](theories/failed/hidden-time.md) requires a known edit and later marks. It does not test the prospective W04 or W01 rules.*
+

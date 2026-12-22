@@ -278,5 +278,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-650 · Agreement improves wearer assignment by five points](credit-check.md) | Gains of 4.82 and 1.93 points at matched coverage. | Keep cases where both tags mark someone else and compare different history buffers. |
 | [T-652 · One tracking mistake costs at least one more](track-drift.md) | Forcing the first marked click onto the wrong row cost 25 later hits in 84 trials. | Five mistakes lost all three later hits. Check natural mistakes with independent source labels. |
 | [T-653 · Pitch continuity](pitch-continuity.md) | An off-center second click improved no development date and changed no later forecast. | Verify arrivals on new tags at similar prior pitch and opening span. |
+| [T-654 · Hidden fourth click](hidden-time.md) | Pacific timing error was 11.97 ms with all four gaps vs 9.47 ms with the nearest two. | Test known misses on paired channels. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
