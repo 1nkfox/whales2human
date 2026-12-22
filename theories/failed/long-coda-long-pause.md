@@ -71,7 +71,7 @@ Held-out cases where adding the cue changed the loss most, at most one per date.
 
 ## Transfer to three new dates
 
-**Inconclusive on the new dates.** The gain is +0.00124 (0.11% of baseline error) with p = 0.37, and 23 May still gets worse.
+**Descriptive only. The p-values, the verdicts and the power of this transfer are withdrawn.** The gain is +0.00124 (0.11% of baseline error), and 23 May gets worse. The 122 cases have only 105 distinct reply codas. Both nulls and the planned power draw every case independently, which breaks that link. A valid null would have to generate whole sequences of starts and rebuild the windows. The printed lines are kept below as a record of what was run.
 
 ### Corrected replay, 2026-12-22
 
