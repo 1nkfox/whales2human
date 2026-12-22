@@ -42,7 +42,8 @@ the 40% target. The advantage over reversal stayed positive omitting
 any date but missed the 20-point requirement. Shifted receiving
 windows issued 8/512. Only 1/18 first occurrences of track pairs
 was recovered. None of the eight separate clock-screen queries was
-recovered. Independent extraction and scoring reproduced the counts.
+recovered. The [separate recount](id-crossmono-recount.txt) reproduces
+the primary channel 2, channel 1, pooled and reversed recovery counts.
 
 ## Extra checks after seeing the raw failure
 
@@ -82,8 +83,9 @@ queries. None of these alternatives cleared all targets.
 The receiving channel participates in the four-channel reference.
 Early matching and late partner presence select the queries. The
 experiments cannot estimate accuracy for arbitrary queries, verify
-species or establish identity. The next useful comparison would
-test peak quality on held days with independent event references.
+species or establish identity. [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622)
+tests peak quality on a held site using the same inferred event
+references. A test against independent event labels is still needed.
 
 ## Replay
 
@@ -147,11 +149,26 @@ The delayed control repeats the check 50 ms later.
 
 Directional compatibility is suggestive for 14 picks. The same array
 and model helped build the reference. Echoes and nearby sources remain
-possible. **All 40 remain errors.** An independent implementation
-also reproduced the dense and sparse two-interval results before
-these diagnostic checks.
+possible. **All 40 remain errors.** The separate recount covers the dense and
+sparse two-interval searches before the delay filter. It does not
+test the directional audit.
 
 ```sh
 python3 -IB experiments/id_crossmono_repeat.py "$src" "$study" "$data" "$peaks" --verify
 python3 -IB experiments/id_crossmono_audit.py "$src" "$study" "$data" "$peaks" ../inputs/dual-audio
+```
+
+## Separate recount
+
+The [recount script](id_crossmono_recount.py) uses the same query CSV,
+reference marks and receiver audio as the main study. It extracts
+peaks from the FLACs and accumulates grid votes without importing
+the original scorers. It does not reconstruct the upstream reference
+tracks. The [output](id-crossmono-recount.txt) reports the one-interval
+methods and both two-interval peak densities. Shifted counts apply
+the named method to the other eight windows per query.
+
+```sh
+python3 -IB experiments/id_crossmono_recount.py "$src/id-twoarrays.csv" "$study/id-relink.csv" ../inputs > ../inputs/crossmono-check.txt
+cmp ../inputs/crossmono-check.txt experiments/id-crossmono-recount.txt
 ```
