@@ -10701,6 +10701,74 @@ Expected output:
 
 Earlier version (post hoc correction after review): add `--full-row-eligibility` to either script to check gaps and conflicting clicks on every click of a row, as first published. It gives 150 shallow and 73 conflicting-click exclusions. Every other number is unchanged. Add `--cue-window-only` to reproduce the first duplicate block, which missed a flagged cue row starting before its excursion start. It changes nothing on these data. With both flags, the output matches the first published run.
 
+## T-1239 Ten-second totals
+
+[Result and dates](../theories/current/ten-second-total.md) ·
+[plan](ten-second-total/plan.md) · [exclusions and correction](ten-second-total/decisions.md).
+Count every marked wearer start against a matched moment in the
+same recording. Tested on Python 3.11.1 and xlrd 2.0.2.
+
+From the repository root, use a POSIX shell. Keep inputs and all
+row outputs outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01.csv"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+mkdir "$D/S04"
+echo "$D/S04"
+```
+
+Manually save all 30 original `.xls` files from the [May annotation folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+in that directory, preserving names and formats. No audio needed.
+[Input reader](ten-second-total/records.py) checks [S01](../SOURCES.md#s01-dominica-dialogues)
+and the 27 launch [S04](../SOURCES.md#s04-may-recordings) sheets
+against [inputs.sha256](inputs.sha256), the three overlapping views
+against [sensor-shape.sha256](sensor-shape.sha256) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) against
+[wearer-join.sha256](wearer-join.sha256). Continue in the same shell.
+
+```sh
+"$P" -I experiments/ten-second-total/score.py "$D" --inventory --details > "$D/pairs.txt"
+"$P" -I experiments/ten-second-total/test_score.py "$D/pairs.txt"
+grep -Ev '^(VIEW |PAIR |CENSORED )' "$D/pairs.txt"
+```
+
+Expect 302 main comparisons (581 vs 558 starts, equal-date difference
++0.479864, bootstrap −0.008333 to +1.061146) and 69 May comparisons
+(138 vs 129, +0.061111). **Inconclusive.** The [test](ten-second-total/test_score.py)
+checks synthetic timing shifts, insertion, censoring and a fingerprint
+of the independent recount. SHA-256 covers sorted space-separated
+UTF-8 lines with LF, one per match. Fields in [scorer](ten-second-total/score.py)
+header order from day through reference B row, six B counts at each
+anchor, later-A coverage and same-piece indicator. Expect 371 matches.
+Rows are one-based including the header. Omit both optional flags for
+aggregate output only. All comparisons and misses are available locally
+in the `PAIR` lines. The last three subset checks (same piece, exact
+history counts, full separation) and sparse-date analysis are post hoc.
+
+For the [final rematch](../theories/current/ten-second-total.md#final-check-with-earlier-controls)
+run these two commands in the same environment. The original commands
+above still reproduce the original scores.
+
+```sh
+"$P" -I experiments/ten-second-total/score.py "$D" --past-only --details > "$D/past.txt"
+"$P" -I experiments/ten-second-total/test_score.py --past-only "$D/past.txt"
+grep -Ev '^(PAIR |CENSORED )' "$D/past.txt"
+```
+
+Expect 47 main pairs (79 vs 84, equal-date −0.409864, interval
+−1.011905 to +0.047619) and 9 May pairs (16 vs 19, −0.333333).
+The test verifies strict ordering and all 112 closed spans within
+recording, then checks the independent digest for the 56 matches.
+To reproduce the original estimate on these same dates, average
+the seven original daily differences on dates scored in both main
+runs, retaining unrounded ratios of count difference to pairs.
+
 ## Wearer joining beyond its own cycle
 
 [T-737](../theories/current/wearer-join.md) · [plan](wearer-join-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, saved as `$D/S19A/` and `$D/S01/`. Both scripts verify [wearer-join.sha256](wearer-join.sha256). Standard library only (Python 3.11+; tested on 3.12.3).
