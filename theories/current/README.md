@@ -348,5 +348,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Glider overlap](glider.md) | Match native marks to independently estimated angles. One pixel changes the only flagged outcome. |
 | [T-429 · Heard call](heard-call.md) | Inconclusive by its frozen rule, retired when counted by whole dates. New paired tags with continuous audio. Match calls to moments when the listener was already moving the same way, and score only the change at the call. |
 | [T-429 · Stillness](stillness.md) | Two frozen tests on reused dates found slightly less rotation 2 to 4 s after another whale's call, but a similar dip comes before it. On new paired tags, require a deeper dip after the call, and only for calls the listener received. |
+| [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

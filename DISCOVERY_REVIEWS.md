@@ -1966,3 +1966,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
+*Reviewed 2026-12-22 for the longer, faster PR (number pending). No discovery changed and the progress bar is unchanged. [Longer codas are faster](theories/current/longer-faster.md) within a day in six of ten groups, so the reported linguistic law is not general.*
