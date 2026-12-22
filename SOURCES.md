@@ -1707,7 +1707,8 @@ SHA-256 `eafc86ec9aa42ecdfee20407cf0fd3b76e8719639d92e3a7e447365044d7bd29`.
 Use the recording identifiers in `allcodas` for historical
 [S01](#s01-dominica-dialogues) codas and check the keys, units,
 dates, individual codes, click counts and first gaps. The independent
-calculation uses the workbook intervals. No noise estimates used.
+calculation uses the workbook intervals and no noise estimates. Later uses
+of the `URN` label are listed below.
 No separate license found in this repository at the linked revision.
 Use original links only. Neither dataset is redistributed.
 

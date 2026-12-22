@@ -18,11 +18,13 @@ the run [corrected after review](#changes-after-review).
 sources [S19A](../../SOURCES.md#s19a-retagged-deployment) and
 [S82R](../../SOURCES.md#s82r-recording-identifiers)
 
-Related open work, found after the plan was committed:
-[#124](https://github.com/DenisSergeevitch/whales2human/pull/124) and
+Related work, found after the plan was committed:
+[#124](https://github.com/DenisSergeevitch/whales2human/pull/124), since merged as
+[the reply gap](reply-gap.md), and the open
 [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) establish
 the turn deficit and the overlap excess with a within-whale interval null
-and bout-level rotations. [#345](https://github.com/DenisSergeevitch/whales2human/pull/345)
+and bout-level rotations. [#345](https://github.com/DenisSergeevitch/whales2human/pull/345),
+since merged as [the label audit](ship-noise-vowel-audit.md),
 audits the same noise labels against depth. This page adds one thing: the
 comparison of those two timing scores between noise and quiet bouts.
 
@@ -140,7 +142,7 @@ matched the script on both conditions.
 
 ## Changes after review
 
-Both follow the [automated review of this PR](https://github.com/DenisSergeevitch/whales2human/pull/477#pullrequestreview-6436065768). The verdict did not change.
+The first two follow the [automated review of this PR](https://github.com/DenisSergeevitch/whales2human/pull/477#pullrequestreview-6436065768), the last the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/477#pullrequestreview-6453448971), which recomputed the corrected numbers with separate code. The verdict did not change.
 
 - **Rotation null.** The plan rotated each date's labels by a non-zero
   offset. That leaves out every joint rotation in which some date stays
@@ -157,3 +159,7 @@ Both follow the [automated review of this PR](https://github.com/DenisSergeevitc
   337.0. Differences −0.028 (tail 0.162) and +0.065 (tail 0.120). Bootstrap
   −0.058 to −0.002 and +0.024 to +0.125. The noise row and all counts of
   bouts, pairs, overlaps and turns are unchanged.
+- **Index row, 2026-12-22.** The row for this page in the
+  [index of current theories](README.md) still gave the first version's
+  tails, 0.12 and 0.16. It now gives 0.15 and 0.18 and says that the
+  planned bar of 0.025 was not reached. No number on this page changed.
