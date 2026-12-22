@@ -5594,6 +5594,41 @@ gain is C loss minus F loss. Matched row is the other B case in
 the local comparison. The summary's bound gives the slope of loss at
 zero, best nonnegative coefficient and resulting saving.
 
+## Buzzes and vertical slowdowns
+
+[T-1197 result](../theories/failed/buzz-slowdown.md) · [Plan](buzz-slowdown-plan.md)
+· [#1197](https://github.com/DenisSergeevitch/whales2human/pull/1197)
+
+Set `D` to a writable directory outside the checkout. Save Isojunno's
+[Manuscript_mtab_etab.Rd](../SOURCES.md#s148m-norwegian-minute-records)
+(CC BY 4.0) and Wensveen et al.'s
+[Supplementary_data.Rdata](../SOURCES.md#s160w-norway-2019-paired-tags)
+(revision `0a36e4c7cccc514bf19796b3ae5f087bda9d4904`, no separate
+data licence identified) there under those names. In a Python 3.11
+environment run from the repository root
+
+```sh
+python -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 scipy==1.16.2
+python -I experiments/buzz_slowdown.py "$D" "$D/slow.csv"
+python -I experiments/buzz_slowdown_check.py "$D" "$D/slow.csv"
+```
+
+Both scripts verify [SHA-256](buzz-interval-plan.md#freeze-the-recordings)
+before parsing. POSIXct/POSIXt warnings leave numeric Unix seconds.
+The readers check deployment day, row order and 60 s spacing. No
+manual matching. Keep output private. In `slow.csv`, ar and br are
+R row names for A's cue and B's decision, x marks A's start and
+y = 2 × B start + slowdown. H, C and F are four-cell losses, suffixes
+0–3 give probabilities in y order, joint scores y = 3, and miss marks
+a wrong most likely choice. The −15 and +15 s clock comparisons
+write changed joins to `slow.-15.csv` and `slow.+15.csv`.
+
+Expect 897 training and 1,446 test cases, 33/420 vs 62/1,026 with
+both events. H/C/F errors .389375/.431549/.434191, 409/456/457
+misses, rotation tail .9975 and verdict `Retire`. The forward check
+verifies all 1,446 forecasts and gives .058470/.062001/.061778 for
+the two events together. The extra 11 diagnostics are post hoc.
+
 ## Buzzes and depth intervals
 
 [T-1166 result](../theories/failed/buzz-interval.md) · [Plan and hashes](buzz-interval-plan.md)
