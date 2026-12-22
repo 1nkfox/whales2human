@@ -16200,3 +16200,24 @@ python3 -IB experiments/label-motion_check.py "$D" "$D/label-motion.txt"
 
 181 of 952 codas had mixed labels. Adding recent rotation raised Brier loss from 0.233303 to 0.233779.
 
+## Middle gap reversals
+
+[T-697 report](../theories/failed/rhythm-bend.md) · [Original plan](rhythm-bend-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+
+Use the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment) renamed to `retag.csv`. The log lists each pair of data rows, cue, reversal, predictions and history. The checker verifies the exact ratio signs, exposure and both fits.
+
+```sh
+python3 -IB experiments/rhythm-bend.py "$D" > "$D/rhythm-bend.txt"
+python3 -IB experiments/rhythm-bend_check.py "$D" "$D/rhythm-bend.txt"
+```
+
+The middle gap switched sides in 40 of 520 exposed and 40 of 336 other pairs. Brier loss rose from 0.103391 to 0.104417.
+

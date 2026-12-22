@@ -304,5 +304,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-693 · Vertical backtracking after openings](depth-retrace.md) | Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero. | Compare independently located calls during active vertical reversals using calibrated depth noise on separate dates. |
 | [T-695 · Early stroke share](stroke-share.md) | Adding four points after a feeding mark raised error on all four pairs. | Calibrate stroke measurements on independent pairs. |
 | [T-696 · Rotation and mixed labels](label-motion.md) | 181 of 952 codas had mixed labels. Adding recent rotation raised Brier loss from 0.233303 to 0.233779. | Compare the same calls on independently oriented receivers and score blinded labels on separate dates. |
+| [T-697 · Middle gap reversals](rhythm-bend.md) | The middle gap switched sides in 40 of 520 exposed and 40 of 336 other pairs. Brier loss rose from 0.103391 to 0.104417. | Validate the fourth click and its source on new synchronized receivers before testing rhythm reversals. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
