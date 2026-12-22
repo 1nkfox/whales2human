@@ -2,15 +2,15 @@
 
 [T02 · Shared rhythm](../current/shared-rhythm.md) · @ZabelinK with OpenAI Codex · exploratory · [Plan](../../experiments/arrival-time-plan.md) · [Replay](../../experiments/README.md#which-clicks-could-have-arrived)
 
-**With the production and reception points of the later caller both within 11 m of its pressure sensor, the first sound has time to arrive in all three close cases.** Even the closest leaves over 1 ms if the hydrophone is within 0.2 m of that sensor. This assumes direct paths, marks accurate to ±5 ms and the credited callers. The next closest allows only the first click through before the second caller starts, too little for one complete interclick interval.
+**The planned 15 m guarantee failed at the closest start.** Two stationary reconstructions fit the same acoustic marks while giving opposite orders of first arrival and second emission. The tags were descending, so neither reconstruction describes the whole encounter. At the next closest start, the bounds allow exactly one prior click. No complete interval could have arrived there.
 
-The acoustic marks alone left room for a reversal under the original 15 m test. Depth and pitch narrow the possibilities. The examples below use assumed distances. They establish neither individual body dimensions nor perception.
+Assume direct paths at ≥1400 m/s, speeds ≤15 m/s for the relevant points, recorder rates within 100 ppm, marks accurate to ±5 ms and correct caller credits. In a **post hoc** check, reducing the allowed distances from the later caller's pressure sensor to its production and reception points to 11 m each and allowing 0.2 m to its hydrophone leaves over 1 ms even in the closest case. Those distances are hypothetical. Neither timing nor posture establishes perception.
 
 ## Three close pairs
 
 [#1182](https://github.com/DenisSergeevitch/whales2human/pull/1182) reports three close pairs with opposite wearer credits, all sequential under its two-way travel model. Its sample was inconclusive. Using [#81](../current/two-tag-order.md)'s matching rule on Assayag, Gero, Paradise and Diamant's [S19A](../../SOURCES.md#s19a-retagged-deployment), Dominica Sperm Whale Project, we recover the same three mean start gaps. The wider inventories differ, including 57 links here versus 55 on April 1. Treat this as a sensitivity check of these examples.
 
-[#383](click-order.md) tested which clicks were too late. Here we also bound the time a sound had to reach a nearby starter. All three are from **1 April 2015**. X is the earlier and Y the later marked train by mean start time. Count X clicks arriving at Y's potential reception point strictly before Y emits. A range is an outer bound. One click supplies no complete interclick interval.
+[#383](click-order.md) tested which clicks were too late. [#57](https://github.com/DenisSergeevitch/whales2human/pull/57) tests direct paths on W03, and [#1258](https://github.com/DenisSergeevitch/whales2human/pull/1258) checks label margins there. Here we also bound the time a sound had to reach a nearby starter using the two receivers and the measured descent. All three are from **1 April 2015**. X is the earlier and Y the later marked train by mean start time. Count X clicks arriving at Y's potential reception point strictly before Y emits. A range is an outer bound. One click supplies no complete interclick interval.
 
 | Mean recorded gap | X and Y rows on the tag credited with X | 10 m, ±1 ms | 15 m, ±5 ms | Time after first arrival at 15 m, ±5 ms |
 | --- | --- | ---: | ---: | ---: |
