@@ -684,5 +684,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Three-click acceleration](three-click-acceleration.md) | .155310 → .154560 Brier vs .005 gain floor; wrong slope in 11/12 held dates, shifted cue better. | Fixed prefix on new independently localized, continuously observed pairs with movement history. |
 | [T02 · Latest observed gap trend](observed-tail-opening.md) | 42 returns, gain .001209 vs history; own persistence was better. | Use independently localized arrivals and prior movement. |
 | [T01 · Buzz label-budget bound](buzz-label-budget.md) | 5% isolated cue-column cap only 2.888% positive oracle gain; shuffled median 2.572%, all 200 below 5%; minimum cap 16/217 ordinary among shuffled controls. | 1,751/1,766 cue rows also feed histories; not a bound for consistent record relabels or refits. Verify actual cue error and direct arrivals. |
+| [T02 · Faster prefix predicts a nominated track's start](prefix-opportunity-calibration.md) | Kogia strict 5 positives/83, inconclusive. Coalesced 87/645, Brier gain .000440 vs .005, 0/9 positive slopes. | Distinct timestamps; nominate before cue, count all eligible starts/nonmarks, verify receiver movement/arrival on Physeter. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
