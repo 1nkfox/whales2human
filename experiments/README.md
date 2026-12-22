@@ -248,6 +248,34 @@ grep -E '  S01/sperm|  S06/' experiments/inputs.sha256 | (cd data && shasum -a 2
 
 Run in order. The opposite-direction check reads matched.txt and analogues.txt. Both simulation clocks read calibration.txt. In bounds.txt look for the two zero-shift primary fixed rows, with capacities 7 and 12. In overlap.txt the 200-sample horizon gives maxima of 2,757 and 3,389 tenths of a second for twenty anchors. The primary 0 row in forecast.txt has errors 8.92736 and 9.16498. Compare screen and clock rows for simulation counts. In speed.txt, score all 0 gives the four errors for click-five speed and bound all 0 gives the best hindsight correction. The plans linked in the results distinguish exploratory follow-ups and preserve the original criteria.
 
+## Listener annotation audit
+
+[F05 comparisons](../theories/failed/listener-clock.md) · [plan](listener-clock-plan.md) · [script](listener_clock.py).
+Use the [listener setup](#listener-depth) with just the seven primary
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` and
+[S01 dialogues](#start-with-one-file). The filenames in [inputs.sha256](inputs.sha256)
+end in `106aprh10.mat`, `114bprh10.mat`, `119bprh10.mat`, `061bprh10.mat`,
+`078aprh10.mat`, `085aprh10.mat` and `090bprh10.mat`. Keep the year prefixes.
+Add the [S19A table](../SOURCES.md#s19a-retagged-deployment) directly in D.
+Tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+"$D/listener-env/bin/python" -I experiments/listener_clock.py "$D" --details
+```
+
+Hashes are checked before analysis. Expect 2,417 unique links,
+2,405 with usable intervals. Of the 44 longer S19A sequences, 25 match
+S01 after removing 31 extra gaps. Expect 37 S01 and 38 S19A forecasts,
+37 each after collapsing close marks. Brier savings then
+−.00001585 and −.00033782. Each `==` starts a fresh selection.
+`residual` prints S01 row, S19A row and extra intervals in µs.
+`history change` gives both rows and the two prior (wearer, other)
+counts. CSV rows include the header, sensor samples start at zero.
+See [listener depth](#listener-depth) for the forecast and error columns.
+No manual row edits.
+
 ## One-minute departures
 
 For [T01](../theories/current/one-minute-departure.md), follow the [frozen plan](recipient-plan.md). Prepare the S01 file as [above](#start-with-one-file). Download the `prh` files listed under S06 in the [W02](inputs.sha256) and [additional](recipient/inputs.sha256) manifests from [Jacobs et al., v2](../SOURCES.md#s06-depth-and-posture) into `$D/S06`. The primary and alternate runs read 11 W02 sensor files (all except 078b) and nine later files. For the call-first test, only `--extra` needs `sw16_103aprh10.mat`. The archive's **Download All** ZIP also works. Keep only the listed sensor files. The program checks hashes before parsing.
@@ -785,6 +813,49 @@ python3 -m venv "$D/overlap-env"
 ```
 
 [Plan and checks](overlap-plan.md). Expect 38 tagged pairs, 24 complete (12 vs 12 breaks) and 382 birth pairs, 181 complete (120 vs 125). Each `pair` line gives date, recording, recipient row, click number, entrant row, reference row, entrant lead in ms, exposed and reference outcomes, then the earlier check if possible. Rows include the header. One means a break. `end` and `conflict` are unknown. A separate local recount using full timestamp arrays and a direct match search agreed on all 420 pairs and their outcomes. No manual matching required.
+
+### Shared click audit
+
+[T-11 audit](../theories/failed/overlap-audit.md) · [plan and later checks](overlap-audit-plan.md)
+· [code](overlap_audit.py). Python 3.11+ from the repository root.
+For the birth check alone use only the standard library. Download
+[S05](../SOURCES.md#s05-birth-encounter) outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S05"
+curl -fLsS 'https://drive.usercontent.google.com/download?id=15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn&export=download&confirm=t' -o "$D/S05/Haifa_annotations.csv"
+python3 -I experiments/overlap_audit.py "$D" --birth-only
+```
+
+Expect 629 times shared across rows, 140 pairs sharing at least three
+times and zero such pairs at each nonzero offset. Expect opposite
+break labels at CSV rows 2005 and 2006, 120 vs 125 breaks in 181
+complete pairs and 121 vs 126 in 183 after withholding all affected
+rows and rematching. The birth ending score goes from 79/84 to 74/79.
+
+For the full replay use the [same 29 inputs as #11](#ongoing-trains).
+The optional `--workbook` check needs the original supplementary file
+and openpyxl. Tested with Python 3.11.18 and 3.14.6. All inputs are hash checked.
+
+```sh
+f=41598_2025_27438_MOESM1_ESM.xlsx
+curl -fLsS "https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/$f" -o "$D/S05/$f"
+python3 -m venv "$D/audit-env"
+P="$D/audit-env/bin/python"
+"$P" -m pip install xlrd==2.0.2 openpyxl==3.1.5
+"$P" -I experiments/overlap.py "$D" --details
+"$P" -I experiments/overlap_audit.py "$D" --workbook --details
+```
+
+Expect 5,731 rows to agree and all 24 complete tagged pairs to
+survive, 12 breaks on each side. With `--details`, each `pair` line
+lists run, recording, B row, click number, A row, control row and
+the two break flags (1 or 0, `end` or `conflict` if unknown). Rows
+count the CSV or worksheet header as 1. Add one for the S05 workbook.
+`entry`, `strict` and `broad` filter the original pairs successively.
+The replay prints exclusions and both shifted and unshifted comparisons.
+No manual reassignment is needed.
 
 ## Paired orientation
 
@@ -1824,6 +1895,29 @@ and squared error saved. An independent forward search from each A
 minute and augmented least squares with reordered features agreed on
 all 1,083 keys and both sets of predictions and savings within .00000051.
 A fresh environment reproduced the printed results. No manual joins.
+
+## Gulf click clock test
+
+[Report](../theories/failed/gulf-click-clock.md) · [Plan](gulf-click-clock-plan.md) ·
+[S174G](../SOURCES.md#s174g-gulf-trio) · [S180C](../SOURCES.md#s180c-gulf-clocks).
+Use an empty external D, Python 3.14.8 and curl from the repository root.
+
+```sh
+curl -fsSL --retry 2 'https://www.cetus.ucsd.edu/docs/reports/HildebrandNRDA-July2012.pdf' -o "$D/bars.pdf"
+curl -fsSL --retry 2 'https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf' -o "$D/check.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pypdf==7.4.2 pillow==13.0.0
+"$P" -I experiments/gulf_click_clock.py "$D/bars.pdf" "$D/check.pdf" --details
+```
+
+Check the published tag names and times manually against the listed
+tables. Read the diamond in Miller Figure 4 for positive buzz rates in
+both exposure phases. The program measures Figure 1 and Hildebrand
+Figure 8 using their original JPEG columns. Expect maximum boundary
+error 4.63 min on 165b, 35 and 38 field-compatible decisions on
+254b/c and Brier saving −.002251. Each case lists alignment,
+recipient, native x, bout age, donor flags, target and probabilities.
 
 ## First voice
 
