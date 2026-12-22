@@ -41637,3 +41637,16 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
 
 Check the synthetic controls before the measured counts. At 3 ms, budget 3, J737 gives 29 full and 22 opening, J548 gives 13 and 7. A switch tuple lists zero-based gain indices in lexicographic low, unity, high order, gap in doubled ticks and minimum weighted correlation. The counts under one common weighting use fixed original acceptance. The last table gives rotation bounds. Filter to `omitted=all` for the whole deployment. Omitted labels with more than a REC name describe retrospective credit or roster changes in the report.
 
+## Next move again
+
+[Result](../theories/failed/next-move-again.md) · [Plan](next-move-again/plan.md) · [Expected output](next-move-again/output.txt).
+Needs the ten files named in [inputs.sha256](next-move-again/inputs.sha256) and, for the frozen weights, power and `why`, the 13 of [next-move](next-move/inputs.sha256), all from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/next-move-again
+"$P" $E/again.py --freeze "$D/S06" "$D/retag.csv"
+for f in power again checks why recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
+```
+
+Expect +0.0002, p .196, `not repeated`, and 0 departures after a coda against 0.2 expected. `--freeze` rewrites `frozen.json` with the same numbers. `why` was chosen after the score. `held.py` (after the review, same two arguments) writes the corrected `frozen-held.json`: x0.28, +0.0046, p .2298. The p of `again.py` moves between about .196 and .21 from run to run. `rests.py` (after the review) counts scored moments and codas per rest.
+
